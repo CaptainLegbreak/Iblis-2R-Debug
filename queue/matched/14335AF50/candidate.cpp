@@ -437,73 +437,73 @@ void sub_00000001433C1D90(void*, void*, void*, void*, void*);   // 0x00000001433
 extern int g_00000001481A4510[];   // 0x00000001481A4510
 
 // 0x000000014335AF50
-void* sub_000000014335AF50(Object_14335AF50_1* pArg1, Object_14335AF50_31* pArg2, Object_14335AF50* pArg3, Object_14335AF50_32* pArg4)
+void* sub_000000014335AF50(Object_14335AF50_1* pArg1, Object_14335AF50_31* pArg2, Object_14335AF50* pArg3, Object_14335AF50_32* outPipeline)
 {
-    Object_14335AF50_3* pLocal1 = (Object_14335AF50_3*)pArg3->p00;
-    Object_14335AF50_2 tLocal2;
-    sub_0000000143321C30((Object_143321C30*)(&tLocal2), pArg1->p10);
-    void* pLocal3;
-    sub_000000014336F5B0(&tLocal2, &pLocal3);
-    void* pLocal4;
-    sub_000000014336F7B0(&tLocal2, &pLocal4, (void*)(unsigned long long)pLocal1->n20);
-    sub_000000014332E790((Object_14332E790*)(&tLocal2));
-    Object_14335AF50_6* pLocal5 = (Object_14335AF50_6*)sub_000000014336E450(&tLocal2, pLocal3);
-    Object_14335AF50_4 tLocal6;
+    Object_14335AF50_3* rootSignature = (Object_14335AF50_3*)pArg3->p00;
+    Object_14335AF50_2 allocator;
+    sub_0000000143321C30((Object_143321C30*)(&allocator), pArg1->p10);
+    void* pipelineOffset;
+    sub_000000014336F5B0(&allocator, &pipelineOffset);
+    void* boundsOffset;
+    sub_000000014336F7B0(&allocator, &boundsOffset, (void*)(unsigned long long)rootSignature->n20);
+    sub_000000014332E790((Object_14332E790*)(&allocator));
+    Object_14335AF50_6* pipeline = (Object_14335AF50_6*)sub_000000014336E450(&allocator, pipelineOffset);
+    Object_14335AF50_4 guard;
     Object_14335AF50_5 tLocal7;
-    sub_00000001433772C0(&tLocal6, sub_0000000143379120(&tLocal7, pArg1, &pLocal5));
-    pLocal5->p20 = sub_000000014336EFD0(&tLocal2, pLocal4, (void*)(unsigned long long)pLocal1->n20);
-    pLocal5->n28 = pLocal1->n20;
-    void* aLocal8[] = { pArg3->p88, pArg3->p90, pArg3->p98, pArg3->pA0, pArg3->pA8 };
-    sub_00000001433993F0((Object_1433993F0*)pLocal5->p20, pLocal1->n20, (Object_1433993F0_1*)pLocal1->p18, (unsigned long long)(unsigned int)sub_00000001433765F0(aLocal8), (Object_1433993F0_3**)aLocal8);
-    Object_14335AF50_7 tLocal9;
-    tLocal9.p00 = pLocal1->p10;
+    sub_00000001433772C0(&guard, sub_0000000143379120(&tLocal7, pArg1, &pipeline));
+    pipeline->p20 = sub_000000014336EFD0(&allocator, boundsOffset, (void*)(unsigned long long)rootSignature->n20);
+    pipeline->n28 = rootSignature->n20;
+    void* shaders[] = { pArg3->p88, pArg3->p90, pArg3->p98, pArg3->pA0, pArg3->pA8 };
+    sub_00000001433993F0((Object_1433993F0*)pipeline->p20, rootSignature->n20, (Object_1433993F0_1*)rootSignature->p18, (unsigned long long)(unsigned int)sub_00000001433765F0(shaders), (Object_1433993F0_3**)shaders);
+    Object_14335AF50_7 d3dDesc;
+    d3dDesc.p00 = rootSignature->p10;
     Object_14335AF50_8 tLocal36 = {};
     Object_14335AF50_10 tLocal11;
     unsigned char nLocal10;
-    *(Object_14335AF50_9*)(&tLocal9.n08) = *(Object_14335AF50_9*)sub_0000000143384170(&nLocal10, &tLocal11, pArg3->p88);
+    *(Object_14335AF50_9*)(&d3dDesc.n08) = *(Object_14335AF50_9*)sub_0000000143384170(&nLocal10, &tLocal11, pArg3->p88);
     Object_14335AF50_11 tLocal12;
-    *(Object_14335AF50_9*)(&tLocal9.n18) = *(Object_14335AF50_9*)sub_0000000143384170(&nLocal10, &tLocal12, pArg3->p90);
+    *(Object_14335AF50_9*)(&d3dDesc.n18) = *(Object_14335AF50_9*)sub_0000000143384170(&nLocal10, &tLocal12, pArg3->p90);
     Object_14335AF50_12 tLocal13;
-    *(Object_14335AF50_9*)(&tLocal9.n28) = *(Object_14335AF50_9*)sub_0000000143384170(&nLocal10, &tLocal13, pArg3->p98);
+    *(Object_14335AF50_9*)(&d3dDesc.n28) = *(Object_14335AF50_9*)sub_0000000143384170(&nLocal10, &tLocal13, pArg3->p98);
     Object_14335AF50_13 tLocal14;
-    *(Object_14335AF50_9*)(&tLocal9.n38) = *(Object_14335AF50_9*)sub_0000000143384170(&nLocal10, &tLocal14, pArg3->pA0);
+    *(Object_14335AF50_9*)(&d3dDesc.n38) = *(Object_14335AF50_9*)sub_0000000143384170(&nLocal10, &tLocal14, pArg3->pA0);
     Object_14335AF50_14 tLocal15;
-    *(Object_14335AF50_9*)(&tLocal9.n48) = *(Object_14335AF50_9*)sub_0000000143384170(&nLocal10, &tLocal15, pArg3->pA8);
-    void* pLocal16 = _alloca((unsigned long long)pArg3->nC8 * 24);
+    *(Object_14335AF50_9*)(&d3dDesc.n48) = *(Object_14335AF50_9*)sub_0000000143384170(&nLocal10, &tLocal15, pArg3->pA8);
+    void* soEntries = _alloca((unsigned long long)pArg3->nC8 * 24);
     unsigned int nLocal17 = 0;
     for (; nLocal17 < pArg3->nC8; ++nLocal17)
     {
-        Object_14335AF50_18* pLocal18 = (Object_14335AF50_18*)((Object_14335AF50_15*)pArg3->pD0 + nLocal17);
-        Object_14335AF50_17* pLocal19 = (Object_14335AF50_17*)(&((Object_14335AF50_16*)pLocal16)[nLocal17].n00);
-        pLocal19->n00 = pLocal18->n00;
-        pLocal19->p08 = pLocal18->p08;
-        pLocal19->n10 = pLocal18->n10;
-        pLocal19->n14 = pLocal18->n14;
-        pLocal19->n15 = pLocal18->n15;
-        pLocal19->n16 = pLocal18->n16;
+        Object_14335AF50_18* entryDesc = (Object_14335AF50_18*)((Object_14335AF50_15*)pArg3->pD0 + nLocal17);
+        Object_14335AF50_17* d3dEntry = (Object_14335AF50_17*)(&((Object_14335AF50_16*)soEntries)[nLocal17].n00);
+        d3dEntry->n00 = entryDesc->n00;
+        d3dEntry->p08 = entryDesc->p08;
+        d3dEntry->n10 = entryDesc->n10;
+        d3dEntry->n14 = entryDesc->n14;
+        d3dEntry->n15 = entryDesc->n15;
+        d3dEntry->n16 = entryDesc->n16;
     }
-    tLocal9.p58 = pLocal16;
-    tLocal9.n60 = pArg3->nC8;
-    tLocal9.p68 = pArg3->pE0;
-    tLocal9.n70 = pArg3->nD8;
-    tLocal9.n74 = pArg3->nE8;
-    tLocal9.n78 = pArg3->n08;
-    tLocal9.n7C = pArg3->n09;
+    d3dDesc.p58 = soEntries;
+    d3dDesc.n60 = pArg3->nC8;
+    d3dDesc.p68 = pArg3->pE0;
+    d3dDesc.n70 = pArg3->nD8;
+    d3dDesc.n74 = pArg3->nE8;
+    d3dDesc.n78 = pArg3->n08;
+    d3dDesc.n7C = pArg3->n09;
     unsigned int nLocal20 = 0;
     Object_14335AF50_20 tLocal22;
     for (; nLocal20 < pArg3->n70; ++nLocal20)
     {
-        Object_14335AF50_22* pLocal21 = (Object_14335AF50_22*)(&pArg3->a0A[nLocal20]);
-        tLocal22.a00[nLocal20].n00 = pLocal21->n00;
+        Object_14335AF50_22* blendi = (Object_14335AF50_22*)(&pArg3->a0A[nLocal20]);
+        tLocal22.a00[nLocal20].n00 = blendi->n00;
         tLocal22.a00[nLocal20].n04 = 0;
-        tLocal22.a00[nLocal20].n08 = ((int*)g_00000001481A4D20)[(unsigned int)pLocal21->n01];
-        tLocal22.a00[nLocal20].n0C = ((int*)g_00000001481A4D20)[(unsigned int)pLocal21->n02];
-        tLocal22.a00[nLocal20].n10 = ((int*)g_00000001481A4D08)[(unsigned int)pLocal21->n03];
-        tLocal22.a00[nLocal20].n14 = ((int*)g_00000001481A4D20)[(unsigned int)pLocal21->n04];
-        tLocal22.a00[nLocal20].n18 = ((int*)g_00000001481A4D20)[(unsigned int)pLocal21->n05];
-        tLocal22.a00[nLocal20].n1C = ((int*)g_00000001481A4D08)[(unsigned int)pLocal21->n06];
+        tLocal22.a00[nLocal20].n08 = ((int*)g_00000001481A4D20)[(unsigned int)blendi->n01];
+        tLocal22.a00[nLocal20].n0C = ((int*)g_00000001481A4D20)[(unsigned int)blendi->n02];
+        tLocal22.a00[nLocal20].n10 = ((int*)g_00000001481A4D08)[(unsigned int)blendi->n03];
+        tLocal22.a00[nLocal20].n14 = ((int*)g_00000001481A4D20)[(unsigned int)blendi->n04];
+        tLocal22.a00[nLocal20].n18 = ((int*)g_00000001481A4D20)[(unsigned int)blendi->n05];
+        tLocal22.a00[nLocal20].n1C = ((int*)g_00000001481A4D08)[(unsigned int)blendi->n06];
         tLocal22.a00[nLocal20].n20 = 4;
-        tLocal22.a00[nLocal20].n24 = pLocal21->n07;
+        tLocal22.a00[nLocal20].n24 = blendi->n07;
     }
     unsigned int nLocal23 = pArg3->n70;
     for (; nLocal23 < 8; ++nLocal23)
@@ -547,46 +547,46 @@ void* sub_000000014335AF50(Object_14335AF50_1* pArg1, Object_14335AF50_31* pArg2
     tLocal22.n198 = ((int*)g_00000001481A4DE0)[(unsigned int)pArg3->n6D];
     tLocal22.n19C = ((int*)g_00000001481A4DE0)[(unsigned int)pArg3->n6E];
     tLocal22.n1A0 = ((int*)g_00000001481A4CC8)[(unsigned int)pArg3->n6B];
-    unsigned int nLocal25 = 0;
-    unsigned int nLocal26 = 0;
-    Object_14335AF50_28 aLocal32[32];
-    for (; nLocal26 < pArg3->nB0; ++nLocal26)
+    unsigned int elemCount = 0;
+    unsigned int bufferIndex = 0;
+    Object_14335AF50_28 elems[32];
+    for (; bufferIndex < pArg3->nB0; ++bufferIndex)
     {
-        Object_14335AF50_25* pLocal27 = (Object_14335AF50_25*)((long long*)pArg3->pB8)[nLocal26];
-        Object_14335AF50_26* pLocal28 = (Object_14335AF50_26*)pLocal27->p10;
-        unsigned int nLocal29 = 0;
-        for (; nLocal29 < pLocal28->n08; ++nLocal29)
+        Object_14335AF50_25* vbf = (Object_14335AF50_25*)((long long*)pArg3->pB8)[bufferIndex];
+        Object_14335AF50_26* vbfDesc = (Object_14335AF50_26*)vbf->p10;
+        unsigned int attrIndex = 0;
+        for (; attrIndex < vbfDesc->n08; ++attrIndex)
         {
-            Object_14335AF50_29* pLocal30 = (Object_14335AF50_29*)((Object_14335AF50_27*)pLocal28->p10 + nLocal29);
-            Object_14335AF50_30* pLocal31 = (Object_14335AF50_30*)(&aLocal32[nLocal25]);
-            ++nLocal25;
-            if (pLocal30->p10)
+            Object_14335AF50_29* attr = (Object_14335AF50_29*)((Object_14335AF50_27*)vbfDesc->p10 + attrIndex);
+            Object_14335AF50_30* elem = (Object_14335AF50_30*)(&elems[elemCount]);
+            ++elemCount;
+            if (attr->p10)
             {
-                pLocal31->p00 = pLocal30->p10;
-                pLocal31->n08 = pLocal30->n18;
+                elem->p00 = attr->p10;
+                elem->n08 = attr->n18;
             }
             else
             {
-                pLocal31->p00 = (void*)"Attr";
-                pLocal31->n08 = pLocal30->n00;
+                elem->p00 = (void*)"Attr";
+                elem->n08 = attr->n00;
             }
-            pLocal31->n0C = g_00000001481A4510[(unsigned int)pLocal30->n04];
-            pLocal31->n10 = nLocal26;
-            pLocal31->n14 = pLocal30->n08;
-            if (pLocal28->n04 == E8())
+            elem->n0C = g_00000001481A4510[(unsigned int)attr->n04];
+            elem->n10 = bufferIndex;
+            elem->n14 = attr->n08;
+            if (vbfDesc->n04 == E8())
             {
-                pLocal31->n18 = 0;
-                pLocal31->n1C = 0;
+                elem->n18 = 0;
+                elem->n1C = 0;
             }
             else
             {
-                pLocal31->n18 = 1;
-                pLocal31->n1C = 1;
+                elem->n18 = 1;
+                elem->n1C = 1;
             }
         }
     }
-    tLocal22.n1B0 = nLocal25;
-    tLocal22.p1A8 = nLocal25 ? aLocal32 : 0;
+    tLocal22.n1B0 = elemCount;
+    tLocal22.p1A8 = elemCount ? elems : 0;
     tLocal22.n1B8 = 0;
     if (pArg3->nC0 == (E8)5)
     {
@@ -595,7 +595,7 @@ void* sub_000000014335AF50(Object_14335AF50_1* pArg1, Object_14335AF50_31* pArg2
 #line 2363 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx12\\dx12_backend.cpp"
         D2_ASSERT_TEXT(pArg3->pA0, "desc.hullShader");
         tLocal22.n1BC = 4;
-        pLocal5->n18 = pArg3->nC4 + 32;
+        pipeline->n18 = pArg3->nC4 + 32;
     }
     else
     {
@@ -604,7 +604,7 @@ void* sub_000000014335AF50(Object_14335AF50_1* pArg1, Object_14335AF50_31* pArg2
 #line 2370 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx12\\dx12_backend.cpp"
         D2_ASSERT_TEXT(!pArg3->pA0, "!desc.hullShader");
         tLocal22.n1BC = ((int*)g_00000001481A4D98)[(unsigned int)(int)pArg3->nC0];
-        pLocal5->n18 = ((int*)g_00000001481A4DB0)[(unsigned int)(int)pArg3->nC0];
+        pipeline->n18 = ((int*)g_00000001481A4DB0)[(unsigned int)(int)pArg3->nC0];
     }
     tLocal22.n1C0 = pArg3->n70;
     unsigned int nLocal33 = 0;
@@ -624,18 +624,18 @@ void* sub_000000014335AF50(Object_14335AF50_1* pArg1, Object_14335AF50_31* pArg2
     tLocal22.p1F8 = 0;
     tLocal22.p200 = 0;
     tLocal22.n208 = 0;
-    void* pLocal35;
-    sub_00000001433C1D90(pArg1, &pLocal35, pArg3, &tLocal9, pLocal5);
-    if (!sub_000000014101F7F0((unsigned char*)(&pLocal35)))
+    void* r;
+    sub_00000001433C1D90(pArg1, &r, pArg3, &d3dDesc, pipeline);
+    if (!sub_000000014101F7F0((unsigned char*)(&r)))
     {
-        pArg2->p00 = pLocal35;
-        sub_000000014337F2E0(&tLocal6);
+        pArg2->p00 = r;
+        sub_000000014337F2E0(&guard);
         return pArg2;
     }
-    sub_0000000143362DD0(pArg1, (Target_143362DD0*)pLocal5->p10, (char const*)pArg3->p80);
-    pArg4->p00 = pLocal5;
-    sub_0000000143391B20(&tLocal6);
+    sub_0000000143362DD0(pArg1, (Target_143362DD0*)pipeline->p10, (char const*)pArg3->p80);
+    outPipeline->p00 = pipeline;
+    sub_0000000143391B20(&guard);
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
-    sub_000000014337F2E0(&tLocal6);
+    sub_000000014337F2E0(&guard);
     return pArg2;
 }

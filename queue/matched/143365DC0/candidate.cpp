@@ -2,13 +2,14 @@
 
 
 bool sub_00000001433A01C0(void*, void*);   // 0x00000001433A01C0
+// iblis: differs the types here are placeholders, and the code is the same
 bool sub_00000001433A05C0(void*);   // 0x00000001433A05C0
 
 // 0x0000000143365DC0
-bool sub_0000000143365DC0(void* pArg1, void* pArg2)
+bool sub_0000000143365DC0(void* residencySet, void* managedObject)
 {
-    if (pArg2 && sub_00000001433A05C0(pArg2))
+    if (managedObject && sub_00000001433A05C0(managedObject))
     {
-        return sub_00000001433A01C0(pArg1, pArg2);
+        return sub_00000001433A01C0(residencySet, managedObject);
     }
 }

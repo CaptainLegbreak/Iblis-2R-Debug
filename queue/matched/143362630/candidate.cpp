@@ -2,8 +2,8 @@
 #include <cstring>
 
 // 0x0000000143362630
-void* sub_0000000143362630(void* pArg1, long long nArg2, int nArg3, void* pArg4)
+void* sub_0000000143362630(void* pArg1, long long sbt, int recordOffset, void* identifier)
 {
-    long long nLocal1 = nArg2 + (unsigned long long)(unsigned int)nArg3;
-    return memcpy((void*)nLocal1, pArg4, 32);
+    long long record = sbt + (unsigned long long)(unsigned int)recordOffset;
+    return memcpy((void*)record, identifier, 32);
 }

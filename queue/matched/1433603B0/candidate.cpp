@@ -29,18 +29,18 @@ void sub_00000001433989F0(void*, void*);   // 0x00000001433989F0
 bool sub_00000001433A05C0(void*);   // 0x00000001433A05C0
 
 // 0x00000001433603B0
-void sub_00000001433603B0(Object_1433603B0_1* pArg1, Object_1433603B0* pArg2)
+void sub_00000001433603B0(Object_1433603B0_1* pArg1, Object_1433603B0* buffer_)
 {
-    Object_1433603B0* pLocal1 = pArg2;
-    if (pLocal1)
+    Object_1433603B0* buffer = buffer_;
+    if (buffer)
     {
-        if (sub_00000001433A05C0(&pLocal1->n28))
-            sub_00000001433989F0(&pArg1->n2D0, &pLocal1->n28);
-        if (pLocal1->p10)
+        if (sub_00000001433A05C0(&buffer->n28))
+            sub_00000001433989F0(&pArg1->n2D0, &buffer->n28);
+        if (buffer->p10)
         {
-            pLocal1->p10->Slot2();
-            pLocal1->p10 = nullptr;
+            buffer->p10->Slot2();
+            buffer->p10 = nullptr;
         }
-        sub_000000014336CBC0(pArg1->p10, pLocal1);
+        sub_000000014336CBC0(pArg1->p10, buffer);
     }
 }

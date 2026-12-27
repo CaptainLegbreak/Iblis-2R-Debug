@@ -74,8 +74,11 @@ struct Object_1432F7F20
 
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 void* LogFmt(void*, void*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001432F6BD0(void*, void*, int);   // 0x00000001432F6BD0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001432F6C30(void*, void*, void*);   // 0x00000001432F6C30
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001433038F0(void*);   // 0x00000001433038F0
 void* sub_000000014331B6A0(void*, void*);   // 0x000000014331B6A0
 void* sub_000000014331DB70(void*, void*, void*);   // 0x000000014331DB70
@@ -88,56 +91,56 @@ void* sub_0000000143350970(void*);   // 0x0000000143350970
 void sub_0000000143352C70(void*, void*);   // 0x0000000143352C70
 
 // 0x00000001432F7F20
-void* sub_00000001432F7F20(Object_1432F7F20_1* pArg1, Object_14101D360* pArg2, Object_1432F7F20_4* pArg3, Object_1432F7F20** pArg4)
+void* sub_00000001432F7F20(Object_1432F7F20_1* pArg1, Object_14101D360* pArg2, Object_1432F7F20_4* pArg3, Object_1432F7F20** outQueryPool)
 {
-    Object_1432F7F20* pLocal1 = (Object_1432F7F20*)sub_00000001433038F0(pArg1->p10);
+    Object_1432F7F20* pool = (Object_1432F7F20*)sub_00000001433038F0(pArg1->p10);
     Object_1432F7F20_2 tLocal2;
-    Object_1432F7F20_3 tLocal3;
-    sub_000000014331B6A0(&tLocal3, sub_000000014331DB70(&tLocal2, pArg1, &pLocal1));
-    void* pLocal4;
-    sub_0000000143320830(&pLocal4, 3, 0);
-    pLocal1->n10 = pArg3->n00;
-    sub_0000000143352C70(&pLocal1->n30, (void*)(unsigned long long)pArg3->n04);
-    void* pLocal5 = &pLocal1->n30;
+    Object_1432F7F20_3 guard;
+    sub_000000014331B6A0(&guard, sub_000000014331DB70(&tLocal2, pArg1, &pool));
+    void* disjointDesc;
+    sub_0000000143320830(&disjointDesc, 3, 0);
+    pool->n10 = pArg3->n00;
+    sub_0000000143352C70(&pool->n30, (void*)(unsigned long long)pArg3->n04);
+    void* pLocal5 = &pool->n30;
     void** pLocal6 = (void**)sub_0000000143350030(pLocal5);
     for (void** pLocal7 = (void**)sub_0000000143350970(pLocal5); pLocal6 != pLocal7; ++pLocal6)
     {
-        void** pLocal8 = pLocal6;
-        int nLocal9 = pArg1->p58->Slot24(&pLocal4, pLocal8);
+        void** disjoint = pLocal6;
+        int nLocal9 = pArg1->p58->Slot24(&disjointDesc, disjoint);
         if (nLocal9 < 0)
         {
             void* pLocal10;
             LogFmt(pArg1, pArg2, 2, (void*)"pm_dx11::Device::CreateTimestampQueryPool", *(void**)sub_00000001432F6BD0(pArg1, &pLocal10, nLocal9), (void*)"CreateQuery(%s) Failed", "Disjoint");
-            sub_0000000143322A80(&pLocal4);
-            sub_0000000143322510(&tLocal3);
+            sub_0000000143322A80(&disjointDesc);
+            sub_0000000143322510(&guard);
             return pArg2;
         }
-        sub_00000001432F6C30(pArg1, *pLocal8, pArg3->p08);
+        sub_00000001432F6C30(pArg1, *disjoint, pArg3->p08);
     }
-    void* pLocal11;
-    sub_0000000143320830(&pLocal11, 2, 0);
-    sub_0000000143352C70(&pLocal1->n18, (void*)(unsigned long long)(pArg3->n04 << 1));
-    void* pLocal12 = &pLocal1->n18;
+    void* timestampDesc;
+    sub_0000000143320830(&timestampDesc, 2, 0);
+    sub_0000000143352C70(&pool->n18, (void*)(unsigned long long)(pArg3->n04 << 1));
+    void* pLocal12 = &pool->n18;
     Object_1432F7F20_6* pLocal13 = (Object_1432F7F20_6*)sub_0000000143350030(pLocal12);
     for (Object_1432F7F20_6* pLocal14 = (Object_1432F7F20_6*)sub_0000000143350970(pLocal12); pLocal13 != pLocal14; ++pLocal13)
     {
-        Object_1432F7F20_6* pLocal15 = pLocal13;
-        int nLocal16 = pArg1->p58->Slot24(&pLocal11, pLocal15);
+        Object_1432F7F20_6* query = pLocal13;
+        int nLocal16 = pArg1->p58->Slot24(&timestampDesc, query);
         if (nLocal16 < 0)
         {
             void* pLocal17;
             LogFmt(pArg1, pArg2, 2, (void*)"pm_dx11::Device::CreateTimestampQueryPool", *(void**)sub_00000001432F6BD0(pArg1, &pLocal17, nLocal16), (void*)"CreateQuery(%s) Failed", "Timestamp");
-            sub_0000000143322A80(&pLocal11);
-            sub_0000000143322A80(&pLocal4);
-            sub_0000000143322510(&tLocal3);
+            sub_0000000143322A80(&timestampDesc);
+            sub_0000000143322A80(&disjointDesc);
+            sub_0000000143322510(&guard);
             return pArg2;
         }
     }
-    *pArg4 = pLocal1;
-    sub_000000014332D060(&tLocal3);
+    *outQueryPool = pool;
+    sub_000000014332D060(&guard);
     sub_000000014101D360(pArg2, 0);
-    sub_0000000143322A80(&pLocal11);
-    sub_0000000143322A80(&pLocal4);
-    sub_0000000143322510(&tLocal3);
+    sub_0000000143322A80(&timestampDesc);
+    sub_0000000143322A80(&disjointDesc);
+    sub_0000000143322510(&guard);
     return pArg2;
 }

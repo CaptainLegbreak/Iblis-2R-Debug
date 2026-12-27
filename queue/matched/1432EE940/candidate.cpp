@@ -95,52 +95,52 @@ void sub_0000000143340980(void*, void*, int, int, int, int, unsigned char, unsig
 extern int g_00000001481A0340[];   // 0x00000001481A0340
 
 // 0x00000001432EE940
-void* sub_00000001432EE940(Object_1432EE940_1* pArg1, void* pArg2, Object_1432EE940* pArg3, Object_1432EE940_8* pArg4)
+void* sub_00000001432EE940(Object_1432EE940_1* pArg1, void* pArg2, Object_1432EE940* desc, Object_1432EE940_8* outBufferView)
 {
-    Object_1432EE940_5* pLocal1 = (Object_1432EE940_5*)pArg3->p00;
-    Object_1432EE940_7* pLocal2 = (Object_1432EE940_7*)sub_0000000143302FA0(pArg1->p10);
+    Object_1432EE940_5* pLocal1 = (Object_1432EE940_5*)desc->p00;
+    Object_1432EE940_7* bufferView = (Object_1432EE940_7*)sub_0000000143302FA0(pArg1->p10);
     Object_1432EE940_3 tLocal4;
-    Object_1432EE940_2 tLocal3;
-    sub_000000014331B3E0(&tLocal3, sub_000000014331D4A0(&tLocal4, pArg1, &pLocal2));
-    Object_1432EE940_4 tLocal5 = {};
-    switch (pArg3->n08)
+    Object_1432EE940_2 guard;
+    sub_000000014331B3E0(&guard, sub_000000014331D4A0(&tLocal4, pArg1, &bufferView));
+    Object_1432EE940_4 srvDesc = {};
+    switch (desc->n08)
     {
     case 0:
-        tLocal5.n04 = 11;
-        tLocal5.n00 = 39;
-        tLocal5.n08 = pArg3->n0C / 4;
-        tLocal5.n0C = pArg3->n10 / 4;
-        tLocal5.n10 = 1;
+        srvDesc.n04 = 11;
+        srvDesc.n00 = 39;
+        srvDesc.n08 = desc->n0C / 4;
+        srvDesc.n0C = desc->n10 / 4;
+        srvDesc.n10 = 1;
         break;
     case 1:
-        tLocal5.n04 = 1;
-        tLocal5.n00 = 0;
-        tLocal5.n08 = pArg3->n0C;
-        tLocal5.n0C = pArg3->n10;
+        srvDesc.n04 = 1;
+        srvDesc.n00 = 0;
+        srvDesc.n08 = desc->n0C;
+        srvDesc.n0C = desc->n10;
         break;
     case 2:
-        tLocal5.n04 = 1;
-        tLocal5.n00 = g_00000001481A0340[pArg3->n14];
-        tLocal5.n08 = pArg3->n0C;
-        tLocal5.n0C = pArg3->n10;
+        srvDesc.n04 = 1;
+        srvDesc.n00 = g_00000001481A0340[desc->n14];
+        srvDesc.n08 = desc->n0C;
+        srvDesc.n0C = desc->n10;
     }
     void* pLocal6 = 0;
     if (pLocal1)
     {
-        int nLocal7 = ((Interface_1432EE940*)pArg1->p58)->vf7(pLocal1->p10, &tLocal5, &pLocal6);
-        if (nLocal7 < 0)
+        int hr = ((Interface_1432EE940*)pArg1->p58)->vf7(pLocal1->p10, &srvDesc, &pLocal6);
+        if (hr < 0)
         {
             void* pLocal8;
-            pmApiObject::LogFmt(pArg1, pArg2, 2, (void*)"pm_dx11::Device::CreateBufferView", ((Object_1432EE940_6*)sub_00000001432F6BD0(pArg1, &pLocal8, nLocal7))->p00, (void*)"CreateShaderResourceView Failed");
-            sub_0000000143322250(&tLocal3);
+            pmApiObject::LogFmt(pArg1, pArg2, 2, (void*)"pm_dx11::Device::CreateBufferView", ((Object_1432EE940_6*)sub_00000001432F6BD0(pArg1, &pLocal8, hr))->p00, (void*)"CreateShaderResourceView Failed");
+            sub_0000000143322250(&guard);
             return pArg2;
         }
     }
-    sub_0000000143340980(&pLocal2->n10, pLocal6, 0, 1, 0, 1, 1, 0);
-    sub_00000001432F6C30(pArg1, pLocal6, pArg3->p18);
-    pArg4->p00 = pLocal2;
-    sub_000000014332CF00(&tLocal3);
+    sub_0000000143340980(&bufferView->n10, pLocal6, 0, 1, 0, 1, 1, 0);
+    sub_00000001432F6C30(pArg1, pLocal6, desc->p18);
+    outBufferView->p00 = bufferView;
+    sub_000000014332CF00(&guard);
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
-    sub_0000000143322250(&tLocal3);
+    sub_0000000143322250(&guard);
     return pArg2;
 }

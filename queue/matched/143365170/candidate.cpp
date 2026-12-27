@@ -12,12 +12,12 @@ struct Object_143365170
 };
 
 // 0x0000000143365170
-void sub_0000000143365170(Object_143365170* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6)
+void sub_0000000143365170(Object_143365170* barrier, void* pArg2, int nArg3, int nArg4, int oldState, int newState)
 {
-    pArg1->n00 = 0;
-    pArg1->n04 = nArg4;
-    pArg1->p08 = pArg2;
-    pArg1->n10 = nArg3;
-    pArg1->n14 = nArg5;
-    pArg1->n18 = nArg6;
+    barrier->n00 = 0;
+    barrier->n04 = nArg4;
+    barrier->p08 = pArg2;
+    barrier->n10 = nArg3;
+    barrier->n14 = oldState;
+    barrier->n18 = newState;
 }

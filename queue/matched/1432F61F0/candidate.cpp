@@ -63,33 +63,34 @@ void* sub_0000000140A26B90(void*, void*);   // 0x0000000140A26B90
 void sub_0000000140A26BD0(void*);   // 0x0000000140A26BD0
 // iblis: differs a destructor, called for a part of the object
 void sub_00000001432F6CA0(void*, void*);   // 0x00000001432F6CA0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001432F61F0
-bool sub_00000001432F61F0(Object_1432F61F0_1* pArg1, Object_1432F61F0* pArg2)
+bool sub_00000001432F61F0(Object_1432F61F0_1* pArg1, Object_1432F61F0* cpuFence_)
 {
-    Object_1432F61F0* pLocal1 = pArg2;
+    Object_1432F61F0* cpuFence = cpuFence_;
     if (pArg1->n4D8)
     {
-        Object_1432F61F0_2 tLocal2;
-        sub_0000000140A26B90(&tLocal2, &pArg1->n548);
-        bool bLocal3 = pLocal1->n18 != 1;
-        sub_0000000140A26BD0(&tLocal2);
+        Object_1432F61F0_2 l;
+        sub_0000000140A26B90(&l, &pArg1->n548);
+        bool bLocal3 = cpuFence->n18 != 1;
+        sub_0000000140A26BD0(&l);
         return bLocal3;
     }
     else
     {
-        int nLocal4 = 0;
-        void* pLocal5;
-        sub_0000000140A26B90(&pLocal5, &pArg1->n30);
-        int nLocal6 = pArg1->p80->Slot29(pLocal1->p10, &nLocal4, 4, 0);
-        if (nLocal6 != 0)
+        int data = 0;
+        void* lock;
+        sub_0000000140A26B90(&lock, &pArg1->n30);
+        int hr = pArg1->p80->Slot29(cpuFence->p10, &data, 4, 0);
+        if (hr != 0)
         {
             bool bLocal7 = false;
-            sub_0000000140A26BD0(&pLocal5);
+            sub_0000000140A26BD0(&lock);
             return bLocal7;
         }
-        sub_00000001432F6CA0(pArg1, pLocal1);
-        sub_0000000140A26BD0(&pLocal5);
+        sub_00000001432F6CA0(pArg1, cpuFence);
+        sub_0000000140A26BD0(&lock);
     }
     return true;
 }

@@ -108,47 +108,47 @@ void sub_000000014332E790(Object_14332E790*);   // 0x000000014332E790
 void* sub_0000000143341800(void*, Object_143341800_1*, void*);   // 0x0000000143341800
 
 // 0x00000001432F3A40
-void* sub_00000001432F3A40(Object_1432F3A40* pArg1, void* pArg2, Object_1432F3A40_2* pArg3, Object_1432F3A40_13* pArg4)
+void* sub_00000001432F3A40(Object_1432F3A40* pArg1, void* pArg2, Object_1432F3A40_2* desc, Object_1432F3A40_13* outVBF)
 {
-    Object_1432F3A40_1 tLocal1;
-    sub_0000000143321C30((Object_143321C30*)(&tLocal1), pArg1->p10);
-    void* pLocal2;
-    sub_00000001433068F0(&tLocal1, (Object_1433068F0*)(&pLocal2));
-    void* pLocal3;
-    sub_00000001433069B0(&tLocal1, &pLocal3);
-    void* pLocal4;
-    sub_0000000143306CC0(&tLocal1, (Object_143306CC0*)(&pLocal4), (void*)(unsigned long long)pArg3->n08);
-    void* pLocal5 = _alloca((unsigned long long)pArg3->n08 << 3);
+    Object_1432F3A40_1 allocator;
+    sub_0000000143321C30((Object_143321C30*)(&allocator), pArg1->p10);
+    void* vbfOffset;
+    sub_00000001433068F0(&allocator, (Object_1433068F0*)(&vbfOffset));
+    void* descOffset;
+    sub_00000001433069B0(&allocator, &descOffset);
+    void* attributesOffset;
+    sub_0000000143306CC0(&allocator, (Object_143306CC0*)(&attributesOffset), (void*)(unsigned long long)desc->n08);
+    void* nameOffsets = _alloca((unsigned long long)desc->n08 << 3);
     unsigned int nLocal6 = 0;
-    for (; nLocal6 < pArg3->n08; ++nLocal6)
+    for (; nLocal6 < desc->n08; ++nLocal6)
     {
-        Object_1432F3A40_4* pLocal7 = (Object_1432F3A40_4*)((Object_1432F3A40_3*)pArg3->p10 + nLocal6);
+        Object_1432F3A40_4* pLocal7 = (Object_1432F3A40_4*)((Object_1432F3A40_3*)desc->p10 + nLocal6);
         if (pLocal7->p10)
         {
             void* pLocal8;
-            *(Object_1432F3A40_5*)&((long long*)pLocal5)[nLocal6] = *(Object_1432F3A40_5*)&((Object_1432F3A40_6*)sub_0000000143341800(&tLocal1, (Object_143341800_1*)(&pLocal8), pLocal7->p10))->p00;
+            *(Object_1432F3A40_5*)&((long long*)nameOffsets)[nLocal6] = *(Object_1432F3A40_5*)&((Object_1432F3A40_6*)sub_0000000143341800(&allocator, (Object_143341800_1*)(&pLocal8), pLocal7->p10))->p00;
         }
     }
-    sub_000000014332E790((Object_14332E790*)(&tLocal1));
-    Object_1432F3A40_9* pLocal9 = (Object_1432F3A40_9*)sub_0000000143303970(&tLocal1, pLocal2);
+    sub_000000014332E790((Object_14332E790*)(&allocator));
+    Object_1432F3A40_9* vbf = (Object_1432F3A40_9*)sub_0000000143303970(&allocator, vbfOffset);
     Object_1432F3A40_8 tLocal11;
-    Object_1432F3A40_7 tLocal10;
-    sub_000000014331B2E0(&tLocal10, sub_000000014331D1C0(&tLocal11, pArg1, &pLocal9));
-    void* pLocal12 = sub_0000000143300A20((Object_14334D610*)(&tLocal1), pLocal4, (Object_143300A20_1*)pArg3->p10, (unsigned long long)pArg3->n08);
-    pLocal9->p10 = (Object_1432F3A40_10*)sub_00000001433009B0(&tLocal1, pLocal3, pArg3);
-    pLocal9->p10->p10 = pLocal12;
+    Object_1432F3A40_7 guard;
+    sub_000000014331B2E0(&guard, sub_000000014331D1C0(&tLocal11, pArg1, &vbf));
+    void* attributes = sub_0000000143300A20((Object_14334D610*)(&allocator), attributesOffset, (Object_143300A20_1*)desc->p10, (unsigned long long)desc->n08);
+    vbf->p10 = (Object_1432F3A40_10*)sub_00000001433009B0(&allocator, descOffset, desc);
+    vbf->p10->p10 = attributes;
     unsigned int nLocal13 = 0;
-    for (; nLocal13 < pArg3->n08; ++nLocal13)
+    for (; nLocal13 < desc->n08; ++nLocal13)
     {
-        Object_1432F3A40_11* pLocal14 = (Object_1432F3A40_11*)((Object_1432F3A40_3*)pArg3->p10 + nLocal13);
+        Object_1432F3A40_11* pLocal14 = (Object_1432F3A40_11*)((Object_1432F3A40_3*)desc->p10 + nLocal13);
         if (pLocal14->p10)
         {
-            ((Object_1432F3A40_12*)pLocal12)[nLocal13].p10 = sub_000000014332C9E0((Object_14332C9E0*)(&tLocal1), ((long long*)pLocal5)[nLocal13], pLocal14->p10);
+            ((Object_1432F3A40_12*)attributes)[nLocal13].p10 = sub_000000014332C9E0((Object_14332C9E0*)(&allocator), ((long long*)nameOffsets)[nLocal13], pLocal14->p10);
         }
     }
-    pArg4->p00 = pLocal9;
-    sub_000000014332CEA0(&tLocal10);
+    outVBF->p00 = vbf;
+    sub_000000014332CEA0(&guard);
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
-    sub_0000000143322150(&tLocal10);
+    sub_0000000143322150(&guard);
     return pArg2;
 }

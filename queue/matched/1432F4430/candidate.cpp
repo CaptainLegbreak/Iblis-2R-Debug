@@ -88,56 +88,56 @@ struct Object_1432F4430
 void sub_0000000143300F70(void*, void*);   // 0x0000000143300F70
 
 // 0x00000001432F4430
-void sub_00000001432F4430(Object_1432F4430_10* pArg1, Object_1432F4430* pArg2)
+void sub_00000001432F4430(Object_1432F4430_10* pArg1, Object_1432F4430* pipeline_)
 {
-    Object_1432F4430* pLocal1 = pArg2;
-    if (pLocal1)
+    Object_1432F4430* pipeline = pipeline_;
+    if (pipeline)
     {
-        if (pLocal1->p18)
+        if (pipeline->p18)
         {
-            pLocal1->p18->Slot2();
-            pLocal1->p18 = nullptr;
+            pipeline->p18->Slot2();
+            pipeline->p18 = nullptr;
         }
-        if (pLocal1->p20)
+        if (pipeline->p20)
         {
-            pLocal1->p20->Slot2();
-            pLocal1->p20 = nullptr;
+            pipeline->p20->Slot2();
+            pipeline->p20 = nullptr;
         }
-        if (pLocal1->p28)
+        if (pipeline->p28)
         {
-            pLocal1->p28->Slot2();
-            pLocal1->p28 = nullptr;
+            pipeline->p28->Slot2();
+            pipeline->p28 = nullptr;
         }
-        if (pLocal1->p30)
+        if (pipeline->p30)
         {
-            pLocal1->p30->Slot2();
-            pLocal1->p30 = nullptr;
+            pipeline->p30->Slot2();
+            pipeline->p30 = nullptr;
         }
-        if (pLocal1->p38)
+        if (pipeline->p38)
         {
-            pLocal1->p38->Slot2();
-            pLocal1->p38 = nullptr;
+            pipeline->p38->Slot2();
+            pipeline->p38 = nullptr;
         }
-        if (pLocal1->p10)
+        if (pipeline->p10)
         {
-            pLocal1->p10->Slot2();
-            pLocal1->p10 = nullptr;
+            pipeline->p10->Slot2();
+            pipeline->p10 = nullptr;
         }
-        if (pLocal1->p40)
+        if (pipeline->p40)
         {
-            pLocal1->p40->Slot2();
-            pLocal1->p40 = nullptr;
+            pipeline->p40->Slot2();
+            pipeline->p40 = nullptr;
         }
-        if (pLocal1->p50)
+        if (pipeline->p50)
         {
-            pLocal1->p50->Slot2();
-            pLocal1->p50 = nullptr;
+            pipeline->p50->Slot2();
+            pipeline->p50 = nullptr;
         }
-        if (pLocal1->p58)
+        if (pipeline->p58)
         {
-            pLocal1->p58->Slot2();
-            pLocal1->p58 = nullptr;
+            pipeline->p58->Slot2();
+            pipeline->p58 = nullptr;
         }
-        sub_0000000143300F70(pArg1->p10, pLocal1);
+        sub_0000000143300F70(pArg1->p10, pipeline);
     }
 }

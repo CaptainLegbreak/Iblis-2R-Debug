@@ -12,12 +12,12 @@ struct Object_143365070
 extern int g_00000001481A4510[];   // 0x00000001481A4510
 
 // 0x0000000143365070
-void* sub_0000000143365070(Object_143365070* pArg1, unsigned char nArg2, float fArg3)
+void* sub_0000000143365070(Object_143365070* pArg1, unsigned char format, float depth)
 {
-    Object_143365070 tLocal1;
-    tLocal1.n00 = g_00000001481A4510[(unsigned long long)(unsigned int)nArg2];
-    tLocal1.f04 = fArg3;
-    tLocal1.n08 = 0;
-    *pArg1 = tLocal1;
+    Object_143365070 value;
+    value.n00 = g_00000001481A4510[(unsigned long long)(unsigned int)format];
+    value.f04 = depth;
+    value.n08 = 0;
+    *pArg1 = value;
     return pArg1;
 }

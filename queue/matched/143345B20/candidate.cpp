@@ -21,8 +21,8 @@ struct Object_143345B20_1
 bool sub_0000000143341060(void*);   // 0x0000000143341060
 
 // 0x0000000143345B20
-void sub_0000000143345B20(Object_143345B20_1* pArg1, unsigned int nArg2, void* pArg3)
+void sub_0000000143345B20(Object_143345B20_1* pArg1, unsigned int slot, void* view)
 {
-    *(Object_143345B20*)(&pArg1->a1818[nArg2]) = *(Object_143345B20*)pArg3;
-    pArg1->p2018 = (void*)((long long)pArg1->p2018 & ~((long long)((void*)1) << nArg2) | (unsigned long long)(unsigned int)sub_0000000143341060(pArg3) << nArg2);
+    *(Object_143345B20*)(&pArg1->a1818[slot]) = *(Object_143345B20*)view;
+    pArg1->p2018 = (void*)((long long)pArg1->p2018 & ~((long long)((void*)1) << slot) | (unsigned long long)(unsigned int)sub_0000000143341060(view) << slot);
 }

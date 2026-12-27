@@ -13,7 +13,7 @@ struct Object_14333FDD0_1
 };
 
 // 0x000000014333FDD0
-void sub_000000014333FDD0(Object_14333FDD0_1* pArg1, Object_14333FDD0* pArg2)
+void sub_000000014333FDD0(Object_14333FDD0_1* pArg1, Object_14333FDD0* desc)
 {
-    *pArg2 = pArg1->tA8;
+    *desc = pArg1->tA8;
 }

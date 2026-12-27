@@ -117,6 +117,7 @@ struct Interface_143358DC0
 };
 
 extern char g_00000001481AB0C0[];   // 0x00000001481AB0C0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
@@ -137,45 +138,45 @@ void sub_0000000143391AE0(void*);   // 0x0000000143391AE0
 void sub_00000001433993F0(Object_1433993F0*, int, Object_1433993F0_1*, long long, Object_1433993F0_3**);   // 0x00000001433993F0
 
 // 0x0000000143358DC0
-void* sub_0000000143358DC0(Object_143358DC0_1* pArg1, void* pArg2, Object_143358DC0* pArg3, Object_143358DC0_11* pArg4)
+void* sub_0000000143358DC0(Object_143358DC0_1* pArg1, void* pArg2, Object_143358DC0* pArg3, Object_143358DC0_11* outPipeline)
 {
-    Object_143358DC0_3* pLocal1 = (Object_143358DC0_3*)pArg3->p00;
-    Object_143358DC0_2 tLocal2;
-    sub_0000000143321C30((Object_143321C30*)(&tLocal2), pArg1->p10);
-    void* pLocal3;
-    sub_000000014336F550(&tLocal2, (Object_14336F550*)(&pLocal3));
-    void* pLocal4;
-    sub_000000014336F7B0(&tLocal2, &pLocal4, (void*)(unsigned long long)pLocal1->n20);
-    sub_000000014332E790((Object_14332E790*)(&tLocal2));
-    Object_143358DC0_6* pLocal5 = (Object_143358DC0_6*)sub_000000014336DEE0(&tLocal2, pLocal3);
+    Object_143358DC0_3* rootSignature = (Object_143358DC0_3*)pArg3->p00;
+    Object_143358DC0_2 allocator;
+    sub_0000000143321C30((Object_143321C30*)(&allocator), pArg1->p10);
+    void* pipelineOffset;
+    sub_000000014336F550(&allocator, (Object_14336F550*)(&pipelineOffset));
+    void* boundsOffset;
+    sub_000000014336F7B0(&allocator, &boundsOffset, (void*)(unsigned long long)rootSignature->n20);
+    sub_000000014332E790((Object_14332E790*)(&allocator));
+    Object_143358DC0_6* pipeline = (Object_143358DC0_6*)sub_000000014336DEE0(&allocator, pipelineOffset);
     Object_143358DC0_5 tLocal7;
-    Object_143358DC0_4 tLocal6;
-    sub_0000000143377240(&tLocal6, sub_0000000143378FA0(&tLocal7, pArg1, &pLocal5));
-    pLocal5->p18 = sub_000000014336EFD0(&tLocal2, pLocal4, (void*)(unsigned long long)pLocal1->n20);
-    pLocal5->n20 = pLocal1->n20;
-    void* pLocal8 = pArg3->p08;
-    sub_00000001433993F0((Object_1433993F0*)pLocal5->p18, pLocal1->n20, (Object_1433993F0_1*)pLocal1->p18, (unsigned long long)(unsigned int)sub_00000001433765D0(&pLocal8), (Object_1433993F0_3**)(&pLocal8));
-    Object_143358DC0_7 tLocal9 = {};
-    tLocal9.p00 = pLocal1->p10;
+    Object_143358DC0_4 guard;
+    sub_0000000143377240(&guard, sub_0000000143378FA0(&tLocal7, pArg1, &pipeline));
+    pipeline->p18 = sub_000000014336EFD0(&allocator, boundsOffset, (void*)(unsigned long long)rootSignature->n20);
+    pipeline->n20 = rootSignature->n20;
+    void* shaders = pArg3->p08;
+    sub_00000001433993F0((Object_1433993F0*)pipeline->p18, rootSignature->n20, (Object_1433993F0_1*)rootSignature->p18, (unsigned long long)(unsigned int)sub_00000001433765D0(&shaders), (Object_1433993F0_3**)(&shaders));
+    Object_143358DC0_7 d3dDesc = {};
+    d3dDesc.p00 = rootSignature->p10;
 #line 1648 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx12\\dx12_backend.cpp"
     D2_ASSERT_TEXT(pArg3->p08, "desc.computeShader");
-    *(Object_143358DC0_8*)(&tLocal9.n08) = *(Object_143358DC0_8*)(&pArg3->p08->n38);
-    tLocal9.n18 = 0;
-    tLocal9.p20 = 0;
-    tLocal9.p28 = 0;
-    tLocal9.n30 = 0;
-    int nLocal10 = ((Interface_143358DC0*)pArg1->p68)->vf11(&tLocal9, g_00000001481AB0C0, sub_000000014336DB30(&pLocal5->p10));
-    if (nLocal10 < 0)
+    *(Object_143358DC0_8*)(&d3dDesc.n08) = *(Object_143358DC0_8*)(&pArg3->p08->n38);
+    d3dDesc.n18 = 0;
+    d3dDesc.p20 = 0;
+    d3dDesc.p28 = 0;
+    d3dDesc.n30 = 0;
+    int hr = ((Interface_143358DC0*)pArg1->p68)->vf11(&d3dDesc, g_00000001481AB0C0, sub_000000014336DB30(&pipeline->p10));
+    if (hr < 0)
     {
         void* pLocal11;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateComputePipeline", ((Object_143358DC0_10*)sub_0000000143362D60((Object_143362D60*)pArg1, &pLocal11, nLocal10))->p00, (void*)"CreateComputePipelineState Failed");
-        sub_000000014337F260(&tLocal6);
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateComputePipeline", ((Object_143358DC0_10*)sub_0000000143362D60((Object_143362D60*)pArg1, &pLocal11, hr))->p00, (void*)"CreateComputePipelineState Failed");
+        sub_000000014337F260(&guard);
         return pArg2;
     }
-    sub_0000000143362DD0(pArg1, (Target_143362DD0*)pLocal5->p10, (char const*)pArg3->p10);
-    pArg4->p00 = pLocal5;
-    sub_0000000143391AE0(&tLocal6);
+    sub_0000000143362DD0(pArg1, (Target_143362DD0*)pipeline->p10, (char const*)pArg3->p10);
+    outPipeline->p00 = pipeline;
+    sub_0000000143391AE0(&guard);
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
-    sub_000000014337F260(&tLocal6);
+    sub_000000014337F260(&guard);
     return pArg2;
 }

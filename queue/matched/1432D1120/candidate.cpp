@@ -39,25 +39,25 @@ void* D2Value140ABE9B0Strc(void*, int);   // 0x00000001432D3CE0
 // 0x00000001432D1120
 void* sub_00000001432D1120(Object_1432D1120* pArg1, void* pArg2, Object_1432D1120_1* pArg3)
 {
-    int nLocal1 = 0;
+    int presentFlags = 0;
     if (pArg1->n80 && !pArg3->n50 && !pArg3->n38 && pArg3->n39)
     {
-        nLocal1 |= 512;
+        presentFlags |= 512;
     }
-    int nLocal2;
+    int hr;
     __try
     {
-        nLocal2 = pArg3->p00->vf8(pArg3->n50, nLocal1);
+        hr = pArg3->p00->vf8(pArg3->n50, presentFlags);
     }
     __except (1)
     {
         sub_000000014101D360(pArg2, 4);
         return pArg2;
     }
-    if (nLocal2 < 0)
+    if (hr < 0)
     {
         void* pLocal3;
-        LogFmt(pArg1, pArg2, 2, "pm_dxgi::Instance::Present", ((Object_1432D1120_2*)D2Value140ABE9B0Strc(&pLocal3, nLocal2))->p00, "Present Failed");
+        LogFmt(pArg1, pArg2, 2, "pm_dxgi::Instance::Present", ((Object_1432D1120_2*)D2Value140ABE9B0Strc(&pLocal3, hr))->p00, "Present Failed");
         return pArg2;
     }
     sub_000000014101D360(pArg2, 0);

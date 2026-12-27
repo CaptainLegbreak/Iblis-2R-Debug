@@ -135,108 +135,108 @@ void sub_000000014337F0A0(void*);   // 0x000000014337F0A0
 void sub_0000000143391A60(void*);   // 0x0000000143391A60
 
 // 0x000000014335FBF0
-void* sub_000000014335FBF0(Object_14335FBF0_3* pArg1, void* pArg2, void* pArg3, Object_14335FBF0_9* pArg4)
+void* sub_000000014335FBF0(Object_14335FBF0_3* pArg1, void* pArg2, void* desc_, Object_14335FBF0_9* outTextureView)
 {
-    Object_14335FBF0_1 tLocal1;
-    *(Object_14335FBF0*)(&tLocal1.p38) = *(Object_14335FBF0*)pArg3;
-    tLocal1.p28 = (Object_14335FBF0_2*)tLocal1.p38;
-    sub_0000000143365B10(&tLocal1.p38, tLocal1.p28 ? &tLocal1.p28->n18 : 0);
-    tLocal1.p30 = (Object_14335FBF0_6*)sub_000000014336E7B0(pArg1->p10);
-    Object_14335FBF0_4 tLocal2;
+    Object_14335FBF0_1 srvDesc;
+    *(Object_14335FBF0*)(&srvDesc.p38) = *(Object_14335FBF0*)desc_;
+    srvDesc.p28 = (Object_14335FBF0_2*)srvDesc.p38;
+    sub_0000000143365B10(&srvDesc.p38, srvDesc.p28 ? &srvDesc.p28->n18 : 0);
+    srvDesc.p30 = (Object_14335FBF0_6*)sub_000000014336E7B0(pArg1->p10);
+    Object_14335FBF0_4 guard;
     Object_14335FBF0_5 tLocal3;
-    sub_00000001433770C0(&tLocal2, sub_0000000143378CE0(&tLocal3, pArg1, &tLocal1.p30));
-    void* pLocal4 = tLocal1.p28 ? tLocal1.p28->p10 : 0;
-    Object_14335FBF0_7 tLocal5;
-    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&tLocal1.p30->p10), (Object_143353F60_2*)(&tLocal5), sub_0000000142D8FC10(&tLocal1.n58)))
+    sub_00000001433770C0(&guard, sub_0000000143378CE0(&tLocal3, pArg1, &srvDesc.p30));
+    void* resource = srvDesc.p28 ? srvDesc.p28->p10 : 0;
+    Object_14335FBF0_7 srvGpuHandle;
+    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&srvDesc.p30->p10), (Object_143353F60_2*)(&srvGpuHandle), sub_0000000142D8FC10(&srvDesc.n58)))
     {
         void* pLocal7;
         void* pLocal6 = &pLocal7;
         LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateTextureView", ((Object_14335FBF0_8*)sub_000000014101D360((Object_14101D360*)pLocal6, 2))->p00, (void*)"AllocDescriptors Failed");
-        sub_000000014337F0A0(&tLocal2);
+        sub_000000014337F0A0(&guard);
         return pArg2;
     }
-    tLocal1.n00 = sub_0000000143364990(tLocal1.n41, tLocal1.n55);
-    tLocal1.n08 = 0x1688;
-    switch ((int)tLocal1.n40)
+    srvDesc.n00 = sub_0000000143364990(srvDesc.n41, srvDesc.n55);
+    srvDesc.n08 = 0x1688;
+    switch ((int)srvDesc.n40)
     {
     case 0:
-        tLocal1.n04 = 2;
-        tLocal1.n10 = tLocal1.n44;
-        tLocal1.n14 = tLocal1.n48;
-        tLocal1.f18 = 0.0f;
+        srvDesc.n04 = 2;
+        srvDesc.n10 = srvDesc.n44;
+        srvDesc.n14 = srvDesc.n48;
+        srvDesc.f18 = 0.0f;
         break;
     case 1:
-        tLocal1.n04 = 3;
-        tLocal1.n10 = tLocal1.n44;
-        tLocal1.n14 = tLocal1.n48;
-        *(int*)&tLocal1.f18 = tLocal1.n4C;
-        *(int*)&tLocal1.f1C = tLocal1.n50;
-        tLocal1.f20 = 0.0f;
+        srvDesc.n04 = 3;
+        srvDesc.n10 = srvDesc.n44;
+        srvDesc.n14 = srvDesc.n48;
+        *(int*)&srvDesc.f18 = srvDesc.n4C;
+        *(int*)&srvDesc.f1C = srvDesc.n50;
+        srvDesc.f20 = 0.0f;
         break;
     case 2:
-        tLocal1.n04 = 4;
-        tLocal1.n10 = tLocal1.n44;
-        tLocal1.n14 = tLocal1.n48;
-        *(int*)&tLocal1.f18 = tLocal1.n55;
-        tLocal1.f1C = 0.0f;
+        srvDesc.n04 = 4;
+        srvDesc.n10 = srvDesc.n44;
+        srvDesc.n14 = srvDesc.n48;
+        *(int*)&srvDesc.f18 = srvDesc.n55;
+        srvDesc.f1C = 0.0f;
         break;
     case 3:
-        tLocal1.n04 = 5;
-        tLocal1.n10 = tLocal1.n44;
-        tLocal1.n14 = tLocal1.n48;
-        *(int*)&tLocal1.f18 = tLocal1.n4C;
-        *(int*)&tLocal1.f1C = tLocal1.n50;
-        *(int*)&tLocal1.f20 = tLocal1.n55;
-        tLocal1.f24 = 0.0f;
+        srvDesc.n04 = 5;
+        srvDesc.n10 = srvDesc.n44;
+        srvDesc.n14 = srvDesc.n48;
+        *(int*)&srvDesc.f18 = srvDesc.n4C;
+        *(int*)&srvDesc.f1C = srvDesc.n50;
+        *(int*)&srvDesc.f20 = srvDesc.n55;
+        srvDesc.f24 = 0.0f;
         break;
     case 4:
-        tLocal1.n04 = 6;
+        srvDesc.n04 = 6;
         break;
     case 5:
-        tLocal1.n04 = 7;
-        tLocal1.n10 = tLocal1.n4C;
-        tLocal1.n14 = tLocal1.n50;
+        srvDesc.n04 = 7;
+        srvDesc.n10 = srvDesc.n4C;
+        srvDesc.n14 = srvDesc.n50;
         break;
     case 6:
-        tLocal1.n04 = 9;
-        tLocal1.n10 = tLocal1.n44;
-        tLocal1.n14 = tLocal1.n48;
-        tLocal1.f18 = 0.0f;
+        srvDesc.n04 = 9;
+        srvDesc.n10 = srvDesc.n44;
+        srvDesc.n14 = srvDesc.n48;
+        srvDesc.f18 = 0.0f;
         break;
     case 7:
-        tLocal1.n04 = 10;
-        tLocal1.n10 = tLocal1.n44;
-        tLocal1.n14 = tLocal1.n48;
-        *(int*)&tLocal1.f18 = tLocal1.n4C;
-        *(int*)&tLocal1.f1C = tLocal1.n50 / 6;
-        tLocal1.f20 = 0.0f;
+        srvDesc.n04 = 10;
+        srvDesc.n10 = srvDesc.n44;
+        srvDesc.n14 = srvDesc.n48;
+        *(int*)&srvDesc.f18 = srvDesc.n4C;
+        *(int*)&srvDesc.f1C = srvDesc.n50 / 6;
+        srvDesc.f20 = 0.0f;
         break;
     case 8:
-        tLocal1.n04 = 8;
-        tLocal1.n10 = tLocal1.n44;
-        tLocal1.n14 = tLocal1.n48;
-        tLocal1.f18 = 0.0f;
+        srvDesc.n04 = 8;
+        srvDesc.n10 = srvDesc.n44;
+        srvDesc.n14 = srvDesc.n48;
+        srvDesc.f18 = 0.0f;
         break;
     default:
     {
             void* pLocal9;
         void* pLocal8 = &pLocal9;
-        int nLocal10 = tLocal1.n40;
+        int nLocal10 = srvDesc.n40;
         LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateTextureView", ((Object_14335FBF0_8*)sub_000000014101D360((Object_14101D360*)pLocal8, 1))->p00, (void*)"Invalid texture type: %u", nLocal10);
-        sub_000000014337F0A0(&tLocal2);
+        sub_000000014337F0A0(&guard);
         return pArg2;
     }
     }
-    void* pLocal11 = tLocal1.p30->p10;
-    ((Interface_14335FBF0*)pArg1->p68)->vf18(pLocal4, &tLocal1, pLocal11);
-    sub_0000000143323350((Object_143323350*)(&tLocal1.p30->n20), (void**)(&tLocal1.n58));
-    if (tLocal1.p28)
+    void* pLocal11 = srvDesc.p30->p10;
+    ((Interface_14335FBF0*)pArg1->p68)->vf18(resource, &srvDesc, pLocal11);
+    sub_0000000143323350((Object_143323350*)(&srvDesc.p30->n20), (void**)(&srvDesc.n58));
+    if (srvDesc.p28)
     {
-        tLocal1.p30->p48 = tLocal1.p28->p68;
+        srvDesc.p30->p48 = srvDesc.p28->p68;
     }
-    pArg4->p00 = tLocal1.p30;
-    sub_0000000143391A60(&tLocal2);
+    outTextureView->p00 = srvDesc.p30;
+    sub_0000000143391A60(&guard);
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
-    sub_000000014337F0A0(&tLocal2);
+    sub_000000014337F0A0(&guard);
     return pArg2;
 }

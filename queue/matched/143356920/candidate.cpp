@@ -504,61 +504,61 @@ extern int g_00000001481A4E40[];   // 0x00000001481A4E40
 void* sub_0000000143356920(Object_143356920* pArg1, void* pArg2)
 {
     void* pLocal1 = pArg1->p68;
-    int nLocal2 = sub_0000000143353D00((Object_143353D00_1*)(&pArg1->n4D8), (Object_143353D00_2*)pArg1);
-    if (nLocal2 < 0)
+    int hr = sub_0000000143353D00((Object_143353D00_1*)(&pArg1->n4D8), (Object_143353D00_2*)pArg1);
+    if (hr < 0)
     {
         Object_143356920_2 tLocal3;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_1*)sub_0000000143362D60((Object_143362D60*)pArg1, &tLocal3, nLocal2))->p00, (void*)"CreateDescriptorHeap(%s) Failed", (void*)"RTV");
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_1*)sub_0000000143362D60((Object_143362D60*)pArg1, &tLocal3, hr))->p00, (void*)"CreateDescriptorHeap(%s) Failed", (void*)"RTV");
         return pArg2;
     }
-    nLocal2 = sub_0000000143353D00((Object_143353D00_1*)(&pArg1->n5E0), (Object_143353D00_2*)pArg1);
-    if (nLocal2 < 0)
+    hr = sub_0000000143353D00((Object_143353D00_1*)(&pArg1->n5E0), (Object_143353D00_2*)pArg1);
+    if (hr < 0)
     {
         Object_143356920_3 tLocal4;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_1*)sub_0000000143362D60((Object_143362D60*)pArg1, &tLocal4, nLocal2))->p00, (void*)"CreateDescriptorHeap(%s) Failed", (void*)"DSV");
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_1*)sub_0000000143362D60((Object_143362D60*)pArg1, &tLocal4, hr))->p00, (void*)"CreateDescriptorHeap(%s) Failed", (void*)"DSV");
         return pArg2;
     }
-    nLocal2 = sub_0000000143353D00((Object_143353D00_1*)(&pArg1->n6E8), (Object_143353D00_2*)pArg1);
-    if (nLocal2 < 0)
+    hr = sub_0000000143353D00((Object_143353D00_1*)(&pArg1->n6E8), (Object_143353D00_2*)pArg1);
+    if (hr < 0)
     {
         Object_143356920_4 tLocal5;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_1*)sub_0000000143362D60((Object_143362D60*)pArg1, &tLocal5, nLocal2))->p00, (void*)"CreateDescriptorHeap(%s) Failed", (void*)"CPU Sampler");
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_1*)sub_0000000143362D60((Object_143362D60*)pArg1, &tLocal5, hr))->p00, (void*)"CreateDescriptorHeap(%s) Failed", (void*)"CPU Sampler");
         return pArg2;
     }
-    nLocal2 = sub_0000000143353D00((Object_143353D00_1*)(&pArg1->n7F0), (Object_143353D00_2*)pArg1);
-    if (nLocal2 < 0)
+    hr = sub_0000000143353D00((Object_143353D00_1*)(&pArg1->n7F0), (Object_143353D00_2*)pArg1);
+    if (hr < 0)
     {
         Object_143356920_5 tLocal6;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_1*)sub_0000000143362D60((Object_143362D60*)pArg1, &tLocal6, nLocal2))->p00, (void*)"CreateDescriptorHeap(%s) Failed", (void*)"GPU Sampler");
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_1*)sub_0000000143362D60((Object_143362D60*)pArg1, &tLocal6, hr))->p00, (void*)"CreateDescriptorHeap(%s) Failed", (void*)"GPU Sampler");
         return pArg2;
     }
-    nLocal2 = sub_0000000143353D00((Object_143353D00_1*)(&pArg1->n8F8), (Object_143353D00_2*)pArg1);
-    if (nLocal2 < 0)
+    hr = sub_0000000143353D00((Object_143353D00_1*)(&pArg1->n8F8), (Object_143353D00_2*)pArg1);
+    if (hr < 0)
     {
         Object_143356920_6 tLocal7;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_1*)sub_0000000143362D60((Object_143362D60*)pArg1, &tLocal7, nLocal2))->p00, (void*)"CreateDescriptorHeap(%s) Failed", (void*)"CPU General");
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_1*)sub_0000000143362D60((Object_143362D60*)pArg1, &tLocal7, hr))->p00, (void*)"CreateDescriptorHeap(%s) Failed", (void*)"CPU General");
         return pArg2;
     }
-    nLocal2 = sub_0000000143353D00((Object_143353D00_1*)(&pArg1->nA00), (Object_143353D00_2*)pArg1);
-    if (nLocal2 < 0)
+    hr = sub_0000000143353D00((Object_143353D00_1*)(&pArg1->nA00), (Object_143353D00_2*)pArg1);
+    if (hr < 0)
     {
         ErrorText_143356920 tError0;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_1*)sub_0000000143362D60((Object_143362D60*)pArg1, &tError0, nLocal2))->p00, (void*)"CreateDescriptorHeap(%s) Failed", (void*)"GPU General");
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_1*)sub_0000000143362D60((Object_143362D60*)pArg1, &tError0, hr))->p00, (void*)"CreateDescriptorHeap(%s) Failed", (void*)"GPU General");
         return pArg2;
     }
-    unsigned int nLocal9 = 0;
-    for (; nLocal9 < (unsigned int)sub_00000001433765C0(pArg1->a4B0); ++nLocal9)
+    unsigned int i = 0;
+    for (; i < (unsigned int)sub_00000001433765C0(pArg1->a4B0); ++i)
     {
-        nLocal2 = ((Interface_143356920*)pLocal1)->vf9(g_00000001481A4E40[nLocal9], g_00000001481AB050, sub_000000014336DA20(&pArg1->a4B0[nLocal9]));
-        if (nLocal2 < 0)
+        hr = ((Interface_143356920*)pLocal1)->vf9(g_00000001481A4E40[i], g_00000001481AB050, sub_000000014336DA20(&pArg1->a4B0[i]));
+        if (hr < 0)
         {
             ErrorText_143356920 tError1;
-            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_1*)sub_0000000143362D60((Object_143362D60*)pArg1, &tError1, nLocal2))->p00, (void*)"CreateCommandAllocator Failed");
+            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_1*)sub_0000000143362D60((Object_143362D60*)pArg1, &tError1, hr))->p00, (void*)"CreateCommandAllocator Failed");
             return pArg2;
         }
         ErrorText_143356920 tText;
         void* pLocal10 = &tText;
-        sub_0000000143362DD0(pArg1, (Target_143362DD0*)(*(long long*)((char*)pArg1 + (unsigned long long)nLocal9 * 8 + 1200)), (char const*)((Object_143356920_9*)sub_0000000141430210(pLocal10, (void*)"Initial Command Allocator"))->p00);
+        sub_0000000143362DD0(pArg1, (Target_143362DD0*)(*(long long*)((char*)pArg1 + (unsigned long long)i * 8 + 1200)), (char const*)((Object_143356920_9*)sub_0000000141430210(pLocal10, (void*)"Initial Command Allocator"))->p00);
     }
     IndirectArgumentDesc tArg0;
     __stosb((unsigned char*)(&tArg0), 0, 16);
@@ -568,11 +568,11 @@ void* sub_0000000143356920(Object_143356920* pArg1, void* pArg2)
     tLocal12.n04 = 1;
     tLocal12.p08 = &tArg0;
     tLocal12.n10 = 0;
-    nLocal2 = ((Interface_143356920*)pLocal1)->vf41(&tLocal12, 0, g_00000001481AB068, sub_000000014336DA50(&pArg1->nB08));
-    if (nLocal2 < 0)
+    hr = ((Interface_143356920*)pLocal1)->vf41(&tLocal12, 0, g_00000001481AB068, sub_000000014336DA50(&pArg1->nB08));
+    if (hr < 0)
     {
         ErrorText_143356920 tError2;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_1*)sub_0000000143362D60((Object_143362D60*)pArg1, &tError2, nLocal2))->p00, (void*)"CreateCommandSignature(%s) Failed", (void*)"DrawIndirect");
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_1*)sub_0000000143362D60((Object_143362D60*)pArg1, &tError2, hr))->p00, (void*)"CreateCommandSignature(%s) Failed", (void*)"DrawIndirect");
         return pArg2;
     }
     IndirectArgumentDesc tArg1;
@@ -583,11 +583,11 @@ void* sub_0000000143356920(Object_143356920* pArg1, void* pArg2)
     tLocal13.n04 = 1;
     tLocal13.p08 = &tArg1;
     tLocal13.n10 = 0;
-    nLocal2 = ((Interface_143356920*)pLocal1)->vf41(&tLocal13, 0, g_00000001481AB068, sub_000000014336DA50(&pArg1->nB10));
-    if (nLocal2 < 0)
+    hr = ((Interface_143356920*)pLocal1)->vf41(&tLocal13, 0, g_00000001481AB068, sub_000000014336DA50(&pArg1->nB10));
+    if (hr < 0)
     {
         Object_143356920_13 tLocal14;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_1*)sub_0000000143362D60((Object_143362D60*)pArg1, &tLocal14, nLocal2))->p00, (void*)"CreateCommandSignature(%s) Failed", (void*)"DrawIndexedIndirect");
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_1*)sub_0000000143362D60((Object_143362D60*)pArg1, &tLocal14, hr))->p00, (void*)"CreateCommandSignature(%s) Failed", (void*)"DrawIndexedIndirect");
         return pArg2;
     }
     IndirectArgumentDesc tArg2;
@@ -598,22 +598,22 @@ void* sub_0000000143356920(Object_143356920* pArg1, void* pArg2)
     tLocal15.n04 = 1;
     tLocal15.p08 = &tArg2;
     tLocal15.n10 = 0;
-    nLocal2 = ((Interface_143356920*)pLocal1)->vf41(&tLocal15, 0, g_00000001481AB068, sub_000000014336DA50(&pArg1->nB18));
-    if (nLocal2 < 0)
+    hr = ((Interface_143356920*)pLocal1)->vf41(&tLocal15, 0, g_00000001481AB068, sub_000000014336DA50(&pArg1->nB18));
+    if (hr < 0)
     {
         Object_143356920_15 tLocal16;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_1*)sub_0000000143362D60((Object_143362D60*)pArg1, &tLocal16, nLocal2))->p00, (void*)"CreateCommandSignature(%s) Failed", (void*)"DispatchIndirect");
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_1*)sub_0000000143362D60((Object_143362D60*)pArg1, &tLocal16, hr))->p00, (void*)"CreateCommandSignature(%s) Failed", (void*)"DispatchIndirect");
         return pArg2;
     }
     if (pArg1->pA8)
     {
-        bool nLocal17 = 0;
-        Object_143356920_16 tLocal18 = {};
-        if (((Interface_143356920_1*)pArg1->p68)->vf13(32, &tLocal18, 8) >= 0)
+        bool meshShadersSupported = 0;
+        Object_143356920_16 data = {};
+        if (((Interface_143356920_1*)pArg1->p68)->vf13(32, &data, 8) >= 0)
         {
-            nLocal17 = tLocal18.n00 != 0;
+            meshShadersSupported = data.n00 != 0;
         }
-        if (nLocal17)
+        if (meshShadersSupported)
         {
             IndirectArgumentDesc tArg3;
             __stosb((unsigned char*)(&tArg3), 0, 16);
@@ -623,11 +623,11 @@ void* sub_0000000143356920(Object_143356920* pArg1, void* pArg2)
             tLocal19.n04 = 1;
             tLocal19.p08 = &tArg3;
             tLocal19.n10 = 0;
-            nLocal2 = ((Interface_143356920*)pLocal1)->vf41(&tLocal19, 0, g_00000001481AB068, sub_000000014336DA50(&pArg1->nB20));
-            if (nLocal2 < 0)
+            hr = ((Interface_143356920*)pLocal1)->vf41(&tLocal19, 0, g_00000001481AB068, sub_000000014336DA50(&pArg1->nB20));
+            if (hr < 0)
             {
                 Object_143356920_18 tLocal20;
-                LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_1*)sub_0000000143362D60((Object_143362D60*)pArg1, &tLocal20, nLocal2))->p00, (void*)"CreateCommandSignature(%s) Failed", (void*)"DrawMeshIndirect");
+                LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_1*)sub_0000000143362D60((Object_143362D60*)pArg1, &tLocal20, hr))->p00, (void*)"CreateCommandSignature(%s) Failed", (void*)"DrawMeshIndirect");
                 return pArg2;
             }
         }
@@ -670,30 +670,30 @@ void* sub_0000000143356920(Object_143356920* pArg1, void* pArg2)
         LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_21*)sub_000000014101D360((Object_14101D360*)pLocal32, 2))->p00, (void*)"AllocDescriptors Failed");
         return pArg2;
     }
-    Object_143356920_28 tLocal34 = {};
-    tLocal34.n00 = 42;
-    tLocal34.n04 = 4;
-    tLocal34.n08 = 0;
-    tLocal34.n0C = 0;
+    Object_143356920_28 uavDesc = {};
+    uavDesc.n00 = 42;
+    uavDesc.n04 = 4;
+    uavDesc.n08 = 0;
+    uavDesc.n0C = 0;
     void* pLocal35 = pArg1->pB48;
-    ((Interface_143356920*)pLocal1)->vf19(0, 0, &tLocal34, pLocal35);
-    Object_143356920_29 tLocal36;
-    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n4D8), 1, (Object_143353F60_1*)(&pArg1->pB58), (Object_143353F60_2*)(&tLocal36), (void*)"Null RTV"))
+    ((Interface_143356920*)pLocal1)->vf19(0, 0, &uavDesc, pLocal35);
+    Object_143356920_29 rtvGpuHandle;
+    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n4D8), 1, (Object_143353F60_1*)(&pArg1->pB58), (Object_143353F60_2*)(&rtvGpuHandle), (void*)"Null RTV"))
     {
         Object_143356920_30 tLocal38;
         void* pLocal37 = &tLocal38;
         LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_21*)sub_000000014101D360((Object_14101D360*)pLocal37, 2))->p00, (void*)"AllocDescriptors Failed");
         return pArg2;
     }
-    Object_143356920_31 tLocal39;
-    tLocal39.n00 = 28;
-    tLocal39.n04 = 4;
-    tLocal39.n08 = 0;
-    tLocal39.n0C = 0;
+    Object_143356920_31 rtvDesc;
+    rtvDesc.n00 = 28;
+    rtvDesc.n04 = 4;
+    rtvDesc.n08 = 0;
+    rtvDesc.n0C = 0;
     void* pLocal40 = pArg1->pB58;
-    ((Interface_143356920*)pLocal1)->vf20(0, &tLocal39, pLocal40);
-    Object_143356920_32 tLocal41;
-    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n5E0), 1, (Object_143353F60_1*)(&pArg1->pB68), (Object_143353F60_2*)(&tLocal41), (void*)"Null DSV"))
+    ((Interface_143356920*)pLocal1)->vf20(0, &rtvDesc, pLocal40);
+    Object_143356920_32 dsvGpuHandle;
+    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n5E0), 1, (Object_143353F60_1*)(&pArg1->pB68), (Object_143353F60_2*)(&dsvGpuHandle), (void*)"Null DSV"))
     {
         Object_143356920_33 tLocal43;
         void* pLocal42 = &tLocal43;
@@ -741,18 +741,18 @@ void* sub_0000000143356920(Object_143356920* pArg1, void* pArg2)
     aResource->n60 = 0;
     aResource->n64 = 1;
     aResource->n68 = 0;
-    int aLocal51[] = { 1, 0, 0, 1, 1 };
-    int nLocal49 = 0;
+    int heapProperties[] = { 1, 0, 0, 1, 1 };
+    int heapFlags = 0;
     if (pArg1->pA8)
     {
-        sub_00000001433867D0(&nLocal49, 0x1000);
+        sub_00000001433867D0(&heapFlags, 0x1000);
     }
     int nLocal50 = 256;
-    nLocal2 = ((Interface_143356920*)pLocal1)->vf27(aLocal51, nLocal49, aResource, nLocal50, 0, g_00000001481AB080, sub_000000014336DB50(&pArg1->pB88));
-    if (nLocal2 < 0)
+    hr = ((Interface_143356920*)pLocal1)->vf27(heapProperties, heapFlags, aResource, nLocal50, 0, g_00000001481AB080, sub_000000014336DB50(&pArg1->pB88));
+    if (hr < 0)
     {
         Object_143356920_36 tLocal52;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_1*)sub_0000000143362D60((Object_143362D60*)pArg1, &tLocal52, nLocal2))->p00, (void*)"CreateCommittedResource Failed");
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateResources", ((Object_143356920_1*)sub_0000000143362D60((Object_143362D60*)pArg1, &tLocal52, hr))->p00, (void*)"CreateCommittedResource Failed");
         return pArg2;
     }
     pArg1->pB90 = ((Interface_143356920_2*)pArg1->pB88)->vf11();

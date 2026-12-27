@@ -53,12 +53,12 @@ extern "C" __declspec(dllimport) void* GetProcAddress(void*, void*);
 extern "C" __declspec(dllimport) void* LoadLibraryW(void*);
 
 // 0x00000001432EB4E0
-void* sub_00000001432EB4E0(Object_1432EB4E0* pArg1, Object_14101D360* pArg2, Object_1432EB4E0_2* pArg3)
+void* sub_00000001432EB4E0(Object_1432EB4E0* pArg1, Object_14101D360* pArg2, Object_1432EB4E0_2* desc)
 {
-    pArg1->t30 = pArg3->t14;
-    pArg1->t48 = pArg3->t30;
-    pArg1->n68 = pArg3->n50;
-    pArg1->t6C = pArg3->t68;
+    pArg1->t30 = desc->t14;
+    pArg1->t48 = desc->t30;
+    pArg1->n68 = desc->n50;
+    pArg1->t6C = desc->t68;
     pArg1->p70 = LoadLibraryW((void*)L"d3d11.dll");
     if (!pArg1->p70)
     {

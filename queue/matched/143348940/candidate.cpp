@@ -3,7 +3,7 @@
 void sub_0000000143328904(void*, int, int, void*);   // 0x0000000143328904
 
 // 0x0000000143348940
-void sub_0000000143348940(void* pArg1, int nArg2, int nArg3, void* pArg4)
+void sub_0000000143348940(void* context, int startSlot, int numViews, void* views)
 {
-    sub_0000000143328904(pArg1, nArg2, nArg3, pArg4);
+    sub_0000000143328904(context, startSlot, numViews, views);
 }

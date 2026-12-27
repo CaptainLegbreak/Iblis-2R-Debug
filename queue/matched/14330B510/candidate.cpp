@@ -20,14 +20,14 @@ struct Object_14330B510
 void* sub_0000000143306890(void*);   // 0x0000000143306890
 
 // 0x000000014330B510
-void* sub_000000014330B510(Object_14330B510_1* pArg1, int nArg2)
+void* sub_000000014330B510(Object_14330B510_1* pArg1, int op)
 {
-    Object_14330B510* pLocal1 = (Object_14330B510*)sub_0000000143306890(&pArg1->n60);
-    pLocal1->n00 = nArg2;
-    pLocal1->n04 = 56;
+    Object_14330B510* cmd = (Object_14330B510*)sub_0000000143306890(&pArg1->n60);
+    cmd->n00 = op;
+    cmd->n04 = 56;
     int nLocal2 = pArg1->nB0 + 1;
     pArg1->nB0 = nLocal2;
-    pLocal1->n08 = nLocal2;
-    pLocal1->n0C = 0;
-    return pLocal1;
+    cmd->n08 = nLocal2;
+    cmd->n0C = 0;
+    return cmd;
 }

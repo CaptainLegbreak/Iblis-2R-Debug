@@ -156,93 +156,93 @@ void sub_000000014337F020(void*);   // 0x000000014337F020
 void sub_0000000143391A40(void*);   // 0x0000000143391A40
 
 // 0x000000014335E7B0
-void* sub_000000014335E7B0(Object_14335E7B0_3* pArg1, void* pArg2, void* pArg3, Object_14335E7B0_13* pArg4)
+void* sub_000000014335E7B0(Object_14335E7B0_3* pArg1, void* pArg2, void* desc_, Object_14335E7B0_13* outRWTextureView)
 {
-    Object_14335E7B0 tLocal1;
-    tLocal1 = *(Object_14335E7B0*)pArg3;
-    Object_14335E7B0_2* pLocal2 = (Object_14335E7B0_2*)tLocal1.p00;
-    sub_0000000143365B10(&tLocal1, pLocal2 ? &pLocal2->n18 : 0);
+    Object_14335E7B0 desc;
+    desc = *(Object_14335E7B0*)desc_;
+    Object_14335E7B0_2* pLocal2 = (Object_14335E7B0_2*)desc.p00;
+    sub_0000000143365B10(&desc, pLocal2 ? &pLocal2->n18 : 0);
     Object_14335E7B0_6* pLocal3 = (Object_14335E7B0_6*)sub_000000014336E350(pArg1->p10);
     Object_14335E7B0_5 tLocal5;
-    Object_14335E7B0_4 tLocal4;
-    sub_0000000143377040(&tLocal4, sub_0000000143378AE0(&tLocal5, pArg1, &pLocal3));
-    pLocal3->n38 = tLocal1.n09;
-    void* pLocal6 = pLocal2 ? pLocal2->p10 : 0;
-    pLocal3->p10 = pLocal6;
-    Object_14335E7B0_7 tLocal7;
-    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&pLocal3->p18), (Object_143353F60_2*)(&tLocal7), sub_0000000142D8FC10(&tLocal1.n20)))
+    Object_14335E7B0_4 guard;
+    sub_0000000143377040(&guard, sub_0000000143378AE0(&tLocal5, pArg1, &pLocal3));
+    pLocal3->n38 = desc.n09;
+    void* resource = pLocal2 ? pLocal2->p10 : 0;
+    pLocal3->p10 = resource;
+    Object_14335E7B0_7 uavGpuHandle;
+    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&pLocal3->p18), (Object_143353F60_2*)(&uavGpuHandle), sub_0000000142D8FC10(&desc.n20)))
     {
         void* pLocal9;
         void* pLocal8 = &pLocal9;
         LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateRWTextureView", ((Object_14335E7B0_8*)sub_000000014101D360((Object_14101D360*)pLocal8, 2))->p00, (void*)"AllocDescriptors Failed");
-        sub_000000014337F020(&tLocal4);
+        sub_000000014337F020(&guard);
         return pArg2;
     }
-    Object_14335E7B0_9 tLocal10 = {};
-    tLocal10.n00 = sub_0000000143364990(tLocal1.n09, tLocal1.n1D);
-    switch ((int)tLocal1.n08)
+    Object_14335E7B0_9 uavDesc = {};
+    uavDesc.n00 = sub_0000000143364990(desc.n09, desc.n1D);
+    switch ((int)desc.n08)
     {
     case 0:
-        tLocal10.n04 = 2;
-        tLocal10.n08 = tLocal1.n0C;
+        uavDesc.n04 = 2;
+        uavDesc.n08 = desc.n0C;
         break;
     case 1:
-        tLocal10.n04 = 3;
-        tLocal10.n08 = tLocal1.n0C;
-        tLocal10.n0C = tLocal1.n14;
-        tLocal10.n10 = tLocal1.n18;
+        uavDesc.n04 = 3;
+        uavDesc.n08 = desc.n0C;
+        uavDesc.n0C = desc.n14;
+        uavDesc.n10 = desc.n18;
         break;
     case 2:
-        tLocal10.n04 = 4;
-        tLocal10.n08 = tLocal1.n0C;
-        tLocal10.n0C = tLocal1.n1D;
+        uavDesc.n04 = 4;
+        uavDesc.n08 = desc.n0C;
+        uavDesc.n0C = desc.n1D;
         break;
     case 3:
     case 6:
     case 7:
-        tLocal10.n04 = 5;
-        tLocal10.n08 = tLocal1.n0C;
-        tLocal10.n0C = tLocal1.n14;
-        tLocal10.n10 = tLocal1.n18;
-        tLocal10.n14 = tLocal1.n1D;
+        uavDesc.n04 = 5;
+        uavDesc.n08 = desc.n0C;
+        uavDesc.n0C = desc.n14;
+        uavDesc.n10 = desc.n18;
+        uavDesc.n14 = desc.n1D;
         break;
     case 8:
-        tLocal10.n04 = 8;
-        tLocal10.n08 = tLocal1.n0C;
-        tLocal10.n0C = tLocal1.n14;
-        tLocal10.n10 = -1;
+        uavDesc.n04 = 8;
+        uavDesc.n08 = desc.n0C;
+        uavDesc.n0C = desc.n14;
+        uavDesc.n10 = -1;
         break;
     default:
     {
             void* pLocal12;
         void* pLocal11 = &pLocal12;
-        int nLocal13 = tLocal1.n08;
+        int nLocal13 = desc.n08;
         LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateRWTextureView", ((Object_14335E7B0_8*)sub_000000014101D360((Object_14101D360*)pLocal11, 1))->p00, (void*)"Invalid texture type: %u", nLocal13);
-        sub_000000014337F020(&tLocal4);
+        sub_000000014337F020(&guard);
         return pArg2;
     }
     }
     void* pLocal14 = pLocal3->p18;
-    ((Interface_14335E7B0*)pArg1->p68)->vf19(pLocal6, 0, &tLocal10, pLocal14);
+    ((Interface_14335E7B0*)pArg1->p68)->vf19(resource, 0, &uavDesc, pLocal14);
     Object_14335E7B0_10 tLocal15;
-    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->nA00), 1, (Object_143353F60_1*)(&tLocal15.p08), (Object_143353F60_2*)(&pLocal3->n28), sub_0000000142D8FC10(&tLocal1.n20)))
+    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->nA00), 1, (Object_143353F60_1*)(&tLocal15.p08), (Object_143353F60_2*)(&pLocal3->n28), sub_0000000142D8FC10(&desc.n20)))
     {
         void* pLocal16 = &tLocal15;
         LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateRWTextureView", ((Object_14335E7B0_8*)sub_000000014101D360((Object_14101D360*)pLocal16, 2))->p00, (void*)"AllocDescriptors Failed");
-        sub_000000014337F020(&tLocal4);
+        sub_000000014337F020(&guard);
         return pArg2;
     }
     void* pLocal17 = pLocal3->p18;
     void* pLocal18 = tLocal15.p08;
     ((void (*)(void*, int, void*, void*, int))pArg1->p68->p00->pC0)(&pArg1->p68->p00, 1, pLocal18, pLocal17, 0);
-    sub_0000000143323350((Object_143323350*)(&pLocal3->n40), (void**)(&tLocal1.n20));
+    sub_0000000143323350((Object_143323350*)(&pLocal3->n40), (void**)(&desc.n20));
     if (pLocal2)
     {
         pLocal3->p68 = pLocal2->p68;
     }
-    pArg4->p00 = pLocal3;
-    sub_0000000143391A40(&tLocal4);
+    outRWTextureView->p00 = pLocal3;
+    sub_0000000143391A40(&guard);
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
-    sub_000000014337F020(&tLocal4);
+    sub_000000014337F020(&guard);
     return pArg2;
 }

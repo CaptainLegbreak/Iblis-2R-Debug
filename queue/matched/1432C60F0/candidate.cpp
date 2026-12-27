@@ -14,16 +14,17 @@ struct Object_1432C60F0
 };
 
 void sub_00000001432C65A0(void*, int, void*, ...);   // 0x00000001432C65A0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001432C71B0(void*);   // 0x00000001432C71B0
 
 // 0x00000001432C60F0
-void sub_00000001432C60F0(Object_1432C60F0* pArg1, int nArg2)
+void sub_00000001432C60F0(Object_1432C60F0* pArg1, int msgType)
 {
     if (0)
-        sub_00000001432C71B0(&nArg2);
-    sub_00000001432C65A0(pArg1, nArg2, (void*)"%s: ------ Memory data ---------------\n", pArg1->p40);
-    sub_00000001432C65A0(pArg1, nArg2, (void*)"%s: Data memory allocated: %zu bytes\n", pArg1->p40, pArg1->p90);
-    sub_00000001432C65A0(pArg1, nArg2, (void*)"%s: Data memory in use: %zu bytes\n", pArg1->p40, pArg1->p98);
-    sub_00000001432C65A0(pArg1, nArg2, (void*)"%s: Warning count: %i\n", pArg1->p40, pArg1->nB0);
-    sub_00000001432C65A0(pArg1, nArg2, (void*)"%s: Error count: %i\n", pArg1->p40, pArg1->nB4);
+        sub_00000001432C71B0(&msgType);
+    sub_00000001432C65A0(pArg1, msgType, (void*)"%s: ------ Memory data ---------------\n", pArg1->p40);
+    sub_00000001432C65A0(pArg1, msgType, (void*)"%s: Data memory allocated: %zu bytes\n", pArg1->p40, pArg1->p90);
+    sub_00000001432C65A0(pArg1, msgType, (void*)"%s: Data memory in use: %zu bytes\n", pArg1->p40, pArg1->p98);
+    sub_00000001432C65A0(pArg1, msgType, (void*)"%s: Warning count: %i\n", pArg1->p40, pArg1->nB0);
+    sub_00000001432C65A0(pArg1, msgType, (void*)"%s: Error count: %i\n", pArg1->p40, pArg1->nB4);
 }

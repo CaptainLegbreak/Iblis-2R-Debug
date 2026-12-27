@@ -1,0 +1,65 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_1432CFC90;
+struct Object_1432CFC90_1;
+struct Object_1432CFC90_2;
+struct Object_1432CFC90_3;
+struct Object_1432CFC90_3
+{
+    char _unk0x00;
+};
+struct Object_1432CFC90_2
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10(void*);
+};
+struct Object_1432CFC90_1
+{
+    char _unk0x00[0x110];
+    void* p110;                             // 0x110
+    char _unk0x118[0x8];
+    void* p120;                             // 0x120
+    char _unk0x128[0x18];
+};
+struct Object_1432CFC90
+{
+    void* p00;                              // 0x00
+    char _unk0x08[0x10];
+    void* p18;                              // 0x18
+    char _unk0x20[0x10];
+};
+
+void sub_00000001432D9440(void*, void*, void*);   // 0x00000001432D9440
+
+// 0x00000001432CFC90
+void* sub_00000001432CFC90(void* pArg1, Object_1432CFC90* pArg2, Object_1432CFC90_2* pArg3, void* pArg4, void* pArg5, unsigned char nArg6)
+{
+    Object_1432CFC90 tLocal1 = {};
+    Object_1432CFC90_1 tLocal2;
+    pArg3->Slot10(&tLocal2);
+    if (nArg6)
+    {
+        tLocal1.p00 = tLocal2.p120;
+        tLocal1.p18 = nullptr;
+    }
+    else
+    {
+        tLocal1.p00 = tLocal2.p110;
+        tLocal1.p18 = tLocal2.p120;
+    }
+    Object_1432CFC90_3 tLocal3 = {};
+    unsigned char nLocal4;
+    sub_00000001432D9440(&nLocal4, &tLocal1, pArg4);
+    sub_00000001432D9440(&nLocal4, &tLocal1.p18, pArg5);
+    *pArg2 = tLocal1;
+    return pArg2;
+}

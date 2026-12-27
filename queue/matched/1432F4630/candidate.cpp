@@ -32,21 +32,21 @@ struct Object_1432F4630
 void sub_0000000143300FD0(void*, void*);   // 0x0000000143300FD0
 
 // 0x00000001432F4630
-void sub_00000001432F4630(Object_1432F4630_3* pArg1, Object_1432F4630* pArg2)
+void sub_00000001432F4630(Object_1432F4630_3* pArg1, Object_1432F4630* renderTargetView_)
 {
-    Object_1432F4630* pLocal1 = pArg2;
-    if (pLocal1)
+    Object_1432F4630* renderTargetView = renderTargetView_;
+    if (renderTargetView)
     {
-        if (pLocal1->p18)
+        if (renderTargetView->p18)
         {
-            pLocal1->p18->Slot2();
-            pLocal1->p18 = nullptr;
+            renderTargetView->p18->Slot2();
+            renderTargetView->p18 = nullptr;
         }
-        if (pLocal1->p28)
+        if (renderTargetView->p28)
         {
-            pLocal1->p28->Slot2();
-            pLocal1->p28 = nullptr;
+            renderTargetView->p28->Slot2();
+            renderTargetView->p28 = nullptr;
         }
-        sub_0000000143300FD0(pArg1->p10, pLocal1);
+        sub_0000000143300FD0(pArg1->p10, renderTargetView);
     }
 }

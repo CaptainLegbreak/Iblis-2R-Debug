@@ -8,7 +8,7 @@ struct Object_1432C47F0
 };
 
 // 0x00000001432C47F0
-bool sub_00000001432C47F0(Object_1432C47F0* pArg1)
+bool sub_00000001432C47F0(Object_1432C47F0* gpu)
 {
-    return (unsigned long long)pArg1->n60 == 336;
+    return (unsigned long long)gpu->n60 == 336;
 }

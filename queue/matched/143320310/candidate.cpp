@@ -11,9 +11,9 @@ struct Object_143320310
 void* sub_0000000143321520(void*);   // 0x0000000143321520
 
 // 0x0000000143320310
-void* sub_0000000143320310(Object_143320310* pArg1, unsigned char nArg2, void** pArg3)
+void* sub_0000000143320310(Object_143320310* pArg1, unsigned char nArg2, void** x)
 {
-    pArg1->p00 = *pArg3;
+    pArg1->p00 = *x;
     __stosb((unsigned char*)(&pArg1->n08), 0, 48);
     sub_0000000143321520(&pArg1->n08);
     return pArg1;

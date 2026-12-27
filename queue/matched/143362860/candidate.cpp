@@ -21,9 +21,9 @@ struct Interface_143362860
 
 
 // 0x0000000143362860
-void sub_0000000143362860(void* pArg1, void* pArg2)
+void sub_0000000143362860(void* pArg1, void* gpuFence_)
 {
-    Object_143362860* pLocal1 = (Object_143362860*)pArg2;
-    void* pLocal2 = pLocal1->p10;
-    ((Interface_143362860*)pLocal2)->vf8();
+    Object_143362860* gpuFence = (Object_143362860*)gpuFence_;
+    void* d3dFence = gpuFence->p10;
+    ((Interface_143362860*)d3dFence)->vf8();
 }

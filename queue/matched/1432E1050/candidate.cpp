@@ -4,14 +4,14 @@ void sub_000000014041A880(void*);   // 0x000000014041A880
 void sub_000000014327FE30(void*);   // 0x000000014327FE30
 
 // 0x00000001432E1050
-void sub_00000001432E1050(void* pArg1, void* pArg2, int nArg3, void* pArg4, void* pArg5)
+void sub_00000001432E1050(void* pArg1, void* accel, int accelOffset, void* dest, void* destOffset)
 {
     if (0)
-        sub_000000014327FE30(&pArg2);
+        sub_000000014327FE30(&accel);
     if (0)
-        sub_000000014041A880(&nArg3);
+        sub_000000014041A880(&accelOffset);
     if (0)
-        sub_000000014327FE30(&pArg4);
+        sub_000000014327FE30(&dest);
     if (0)
-        sub_000000014041A880(&pArg5);
+        sub_000000014041A880(&destOffset);
 }

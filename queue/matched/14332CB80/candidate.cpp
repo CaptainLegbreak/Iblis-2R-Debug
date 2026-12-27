@@ -19,11 +19,11 @@ void sub_000000014332CB40(Object_14332CB40_1*, Object_14332CB40*);   // 0x000000
 // 0x000000014332CB80
 void sub_000000014332CB80(Object_14332CB80* pArg1)
 {
-    Object_14332CB80_1* pLocal1 = (Object_14332CB80_1*)pArg1->p08;
-    while (pLocal1)
+    Object_14332CB80_1* chunk = (Object_14332CB80_1*)pArg1->p08;
+    while (chunk)
     {
-        void* pLocal2 = pLocal1->p00;
-        sub_000000014332CB40((Object_14332CB40_1*)pArg1->p00, (Object_14332CB40*)pLocal1);
-        pLocal1 = (Object_14332CB80_1*)pLocal2;
+        void* next = chunk->p00;
+        sub_000000014332CB40((Object_14332CB40_1*)pArg1->p00, (Object_14332CB40*)chunk);
+        chunk = (Object_14332CB80_1*)next;
     }
 }

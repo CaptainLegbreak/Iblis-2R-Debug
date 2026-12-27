@@ -29,10 +29,10 @@ void* sub_000000014331B0A0(void*, void*, void*);   // 0x000000014331B0A0
 int sub_000000014331B120(void*);   // 0x000000014331B120
 
 // 0x000000014332B670
-void* sub_000000014332B670(void* pArg1, void* pArg2, Object_14332B670_3* pArg3)
+void* sub_000000014332B670(void* pArg1, void* renderTargetView_, Object_14332B670_3* clearValue)
 {
-    Object_14332B670_1* pLocal1 = (Object_14332B670_1*)pArg2;
-    Object_14332B670* pLocal2 = (Object_14332B670*)sub_0000000143307550(pArg1, 7);
-    pLocal2->p10 = pLocal1->p18;
-    return sub_000000014331B0A0(&((Object_14332B670_2*)(&pLocal2->n18))->n00, &pArg3->n00, (void*)(unsigned long long)(unsigned int)sub_000000014331B120(&pLocal2->n18));
+    Object_14332B670_1* pLocal1 = (Object_14332B670_1*)renderTargetView_;
+    Object_14332B670* cmd = (Object_14332B670*)sub_0000000143307550(pArg1, 7);
+    cmd->p10 = pLocal1->p18;
+    return sub_000000014331B0A0(&((Object_14332B670_2*)(&cmd->n18))->n00, &clearValue->n00, (void*)(unsigned long long)(unsigned int)sub_000000014331B120(&cmd->n18));
 }

@@ -15,13 +15,13 @@ struct Object_1432D9440
 };
 
 // 0x00000001432D9440
-void sub_00000001432D9440(void* pArg1, Object_1432D9440_1* pArg2, Object_1432D9440* pArg3)
+void sub_00000001432D9440(void* pArg1, Object_1432D9440_1* segment, Object_1432D9440* pArg3)
 {
     if (pArg3->n00 != 0)
     {
-        pArg2->n08 = pArg3->n00;
-        pArg2->p10 = pArg3->p08;
+        segment->n08 = pArg3->n00;
+        segment->p10 = pArg3->p08;
         return;
     }
-    pArg2->n08 = (unsigned long long)(pArg2->n00 * 9) / 10;
+    segment->n08 = (unsigned long long)(segment->n00 * 9) / 10;
 }

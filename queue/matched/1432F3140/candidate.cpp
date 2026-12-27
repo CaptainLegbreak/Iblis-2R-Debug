@@ -98,34 +98,34 @@ void sub_0000000143322190(void*);   // 0x0000000143322190
 void sub_000000014332CEC0(void*);   // 0x000000014332CEC0
 
 // 0x00000001432F3140
-void* sub_00000001432F3140(Object_1432F3140* pArg1, void* pArg2, Object_1432F3140_4* pArg3, unsigned char nArg4, Object_1432F3140_9* pArg5)
+void* sub_00000001432F3140(Object_1432F3140* pArg1, void* pArg2, Object_1432F3140_4* desc, unsigned char initialState, Object_1432F3140_9* outTexture)
 {
     if (false)
     {
-        sub_00000001432E66E0(&nArg4);
+        sub_00000001432E66E0(&initialState);
     }
-    Object_1432F3140_3* pLocal1 = (Object_1432F3140_3*)sub_00000001433037F0(pArg1->p10);
-    Object_1432F3140_1 tLocal2;
+    Object_1432F3140_3* texture = (Object_1432F3140_3*)sub_00000001433037F0(pArg1->p10);
+    Object_1432F3140_1 guard;
     Object_1432F3140_2 tLocal3;
-    sub_000000014331B320(&tLocal2, sub_000000014331D200(&tLocal3, pArg1, &pLocal1));
-    sub_00000001432B3BE0((Object_1432B3BE0*)(&pLocal1->n18), (Object_1432B3BE0_1*)pArg3);
-    switch ((int)pArg3->n00)
+    sub_000000014331B320(&guard, sub_000000014331D200(&tLocal3, pArg1, &texture));
+    sub_00000001432B3BE0((Object_1432B3BE0*)(&texture->n18), (Object_1432B3BE0_1*)desc);
+    switch ((int)desc->n00)
     {
     case 0:
     case 1:
     {
         Object_1432F3140_5 tLocal4 = {};
-        sub_00000001432EA960((Object_1432EA960*)(&tLocal4), (Object_1432EA880*)pArg3);
-            void* pLocal6;
-        int nLocal5 = ((Interface_1432F3140*)pArg1->p58)->vf4(&tLocal4, 0, &pLocal6);
+        sub_00000001432EA960((Object_1432EA960*)(&tLocal4), (Object_1432EA880*)desc);
+            void* tex1D;
+        int nLocal5 = ((Interface_1432F3140*)pArg1->p58)->vf4(&tLocal4, 0, &tex1D);
         if (nLocal5 < 0)
         {
                 void* pLocal7;
             LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateTexture", ((Object_1432F3140_6*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal7, nLocal5))->p00, (void*)"CreateTexture1D Failed");
-            sub_0000000143322190(&tLocal2);
+            sub_0000000143322190(&guard);
             return pArg2;
         }
-        pLocal1->p10 = pLocal6;
+        texture->p10 = tex1D;
         break;
     }
     case 2:
@@ -136,39 +136,39 @@ void* sub_00000001432F3140(Object_1432F3140* pArg1, void* pArg2, Object_1432F314
     case 7:
     {
         Object_1432F3140_7 tLocal8 = {};
-        sub_00000001432EAA20((Object_1432EAA20*)(&tLocal8), (Object_1432EA880*)pArg3);
-            void* pLocal10;
-        int nLocal9 = ((Interface_1432F3140*)pArg1->p58)->vf5(&tLocal8, 0, &pLocal10);
+        sub_00000001432EAA20((Object_1432EAA20*)(&tLocal8), (Object_1432EA880*)desc);
+            void* tex2D;
+        int nLocal9 = ((Interface_1432F3140*)pArg1->p58)->vf5(&tLocal8, 0, &tex2D);
         if (nLocal9 < 0)
         {
                 void* pLocal11;
             LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateTexture", ((Object_1432F3140_6*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal11, nLocal9))->p00, (void*)"CreateTexture2D Failed");
-            sub_0000000143322190(&tLocal2);
+            sub_0000000143322190(&guard);
             return pArg2;
         }
-        pLocal1->p10 = pLocal10;
+        texture->p10 = tex2D;
         break;
     }
     case 8:
     {
         Object_1432F3140_8 tLocal12 = {};
-        sub_00000001432EAB70((Object_1432EAB70*)(&tLocal12), (Object_1432EA880*)pArg3);
-            void* pLocal14;
-        int nLocal13 = ((Interface_1432F3140*)pArg1->p58)->vf6(&tLocal12, 0, &pLocal14);
+        sub_00000001432EAB70((Object_1432EAB70*)(&tLocal12), (Object_1432EA880*)desc);
+            void* tex3D;
+        int nLocal13 = ((Interface_1432F3140*)pArg1->p58)->vf6(&tLocal12, 0, &tex3D);
         if (nLocal13 < 0)
         {
                 void* pLocal15;
             LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateTexture", ((Object_1432F3140_6*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal15, nLocal13))->p00, (void*)"CreateTexture3D Failed");
-            sub_0000000143322190(&tLocal2);
+            sub_0000000143322190(&guard);
             return pArg2;
         }
-        pLocal1->p10 = pLocal14;
+        texture->p10 = tex3D;
     }
     }
-    sub_00000001432F6C30(pArg1, (Object_1432F6C30*)pLocal1->p10, pArg3->p40);
-    pArg5->p00 = pLocal1;
-    sub_000000014332CEC0(&tLocal2);
+    sub_00000001432F6C30(pArg1, (Object_1432F6C30*)texture->p10, desc->p40);
+    outTexture->p00 = texture;
+    sub_000000014332CEC0(&guard);
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
-    sub_0000000143322190(&tLocal2);
+    sub_0000000143322190(&guard);
     return pArg2;
 }

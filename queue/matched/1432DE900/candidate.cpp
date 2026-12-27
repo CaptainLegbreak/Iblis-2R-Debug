@@ -21,10 +21,10 @@ struct Object_1432DE900
 void sub_00000001432E68E0(void*);   // 0x00000001432E68E0
 
 // 0x00000001432DE900
-void* sub_00000001432DE900(void* pArg1, Object_1432DE900* pArg2, void* pArg3)
+void* sub_00000001432DE900(void* pArg1, Object_1432DE900* pArg2, void* desc)
 {
     if (0)
-        sub_00000001432E68E0(pArg3);
+        sub_00000001432E68E0(desc);
     pArg2->n00 = 0;
     pArg2->n04 = 0;
     pArg2->n08 = 0;

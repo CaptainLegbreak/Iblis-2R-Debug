@@ -8,7 +8,7 @@ struct Object_143323400
 };
 
 // 0x0000000143323400
-bool sub_0000000143323400(Object_143323400* pArg1, int nArg2)
+bool sub_0000000143323400(Object_143323400* pArg1, int otherSlot)
 {
-    return pArg1->n10 == nArg2;
+    return pArg1->n10 == otherSlot;
 }

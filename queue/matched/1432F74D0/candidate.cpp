@@ -47,17 +47,17 @@ void* sub_000000014068D970(void*, void*);   // 0x000000014068D970
 extern "C" __declspec(dllimport) void Sleep(int);
 
 // 0x00000001432F74D0
-int sub_00000001432F74D0(Object_1432F74D0* pArg1, void* pArg2, void* pArg3, int nArg4, void* pArg5)
+int sub_00000001432F74D0(Object_1432F74D0* pArg1, void* query, void* data, int size, void* timeout)
 {
     void* pLocal1 = sub_00000001403EE5A0();
-    void* pLocal2 = pLocal1;
+    void* start = pLocal1;
     for (;;)
     {
-        int nLocal3 = pArg1->p80->Slot29(pArg2, pArg3, nArg4, 0);
+        int hr = pArg1->p80->Slot29(query, data, size, 0);
         void* pLocal4;
         void* pLocal5;
-        if (nLocal3 != 1 || (pLocal4 = (pLocal5 = sub_00000001403EE5A0(), sub_000000014068D970(pLocal5, pLocal2)), sub_0000000140388CF0((long long)pLocal4, (long long)pArg5)))
-            return nLocal3;
+        if (hr != 1 || (pLocal4 = (pLocal5 = sub_00000001403EE5A0(), sub_000000014068D970(pLocal5, start)), sub_0000000140388CF0((long long)pLocal4, (long long)timeout)))
+            return hr;
         Sleep(1);
     }
 }

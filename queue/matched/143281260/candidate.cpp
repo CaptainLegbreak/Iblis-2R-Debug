@@ -44,18 +44,18 @@ struct Object_143281260
 void pmLog(void*, unsigned char, void*, void*, int, void*, ...);   // 0x0000000143280880
 
 // 0x0000000143281260
-void sub_0000000143281260(void* pArg1, Object_143281260_1* pArg2)
+void sub_0000000143281260(void* pArg1, Object_143281260_1* info)
 {
     Object_143281260 tLocal1 = {};
-    pmLog(pArg1, 0, nullptr, tLocal1.p00, 0, (void*)"gpu.total: %u MiB", pArg2->n00 / 0x400 / 0x400);
+    pmLog(pArg1, 0, nullptr, tLocal1.p00, 0, (void*)"gpu.total: %u MiB", info->n00 / 0x400 / 0x400);
     Object_143281260_2 tLocal2 = {};
-    pmLog(pArg1, 0, nullptr, tLocal2.p00, 0, (void*)"gpu.budget: %u MiB", pArg2->n08 / 0x400 / 0x400);
+    pmLog(pArg1, 0, nullptr, tLocal2.p00, 0, (void*)"gpu.budget: %u MiB", info->n08 / 0x400 / 0x400);
     Object_143281260_3 tLocal3 = {};
-    pmLog(pArg1, 0, nullptr, tLocal3.p00, 0, (void*)"gpu.used: %u MiB", pArg2->n10 / 0x400 / 0x400);
+    pmLog(pArg1, 0, nullptr, tLocal3.p00, 0, (void*)"gpu.used: %u MiB", info->n10 / 0x400 / 0x400);
     Object_143281260_4 tLocal4 = {};
-    pmLog(pArg1, 0, nullptr, tLocal4.p00, 0, (void*)"shared.total: %u MiB", pArg2->n18 / 0x400 / 0x400);
+    pmLog(pArg1, 0, nullptr, tLocal4.p00, 0, (void*)"shared.total: %u MiB", info->n18 / 0x400 / 0x400);
     Object_143281260_5 tLocal5 = {};
-    pmLog(pArg1, 0, nullptr, tLocal5.p00, 0, (void*)"shared.budget: %u MiB", pArg2->n20 / 0x400 / 0x400);
+    pmLog(pArg1, 0, nullptr, tLocal5.p00, 0, (void*)"shared.budget: %u MiB", info->n20 / 0x400 / 0x400);
     Object_143281260_6 tLocal6 = {};
-    pmLog(pArg1, 0, nullptr, tLocal6.p00, 0, (void*)"shared.used: %u MiB", pArg2->n28 / 0x400 / 0x400);
+    pmLog(pArg1, 0, nullptr, tLocal6.p00, 0, (void*)"shared.used: %u MiB", info->n28 / 0x400 / 0x400);
 }

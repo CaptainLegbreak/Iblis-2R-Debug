@@ -3,8 +3,8 @@
 void sub_00000001433757D0(void*, void*);   // 0x00000001433757D0
 
 // 0x0000000143365CF0
-void sub_0000000143365CF0(void* pArg1, void* pArg2)
+void sub_0000000143365CF0(void* residencySet, void* managedObject)
 {
     if (0 != 0)
-        sub_00000001433757D0(&pArg1, &pArg2);
+        sub_00000001433757D0(&residencySet, &managedObject);
 }

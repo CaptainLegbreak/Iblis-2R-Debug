@@ -141,147 +141,147 @@ int sub_00000001433C7FD0(unsigned char);   // 0x00000001433C7FD0
 extern int g_00000001481A0340[];   // 0x00000001481A0340
 
 // 0x00000001432F0920
-void* sub_00000001432F0920(Object_1432F0920_3* pArg1, void* pArg2, void* pArg3, Object_1432F0920_11* pArg4)
+void* sub_00000001432F0920(Object_1432F0920_3* pArg1, void* pArg2, void* desc_, Object_1432F0920_11* outRenderTargetView)
 {
-    Object_1432F0920 tLocal1;
-    tLocal1 = *(Object_1432F0920*)pArg3;
-    Object_1432F0920_2* pLocal2 = (Object_1432F0920_2*)tLocal1.p00;
-    sub_00000001432FA510(&tLocal1, pLocal2 ? &pLocal2->n18 : 0);
-    Object_1432F0920_6* pLocal3 = (Object_1432F0920_6*)sub_0000000143303580((Object_143303580*)pArg1->p10);
+    Object_1432F0920 desc;
+    desc = *(Object_1432F0920*)desc_;
+    Object_1432F0920_2* pLocal2 = (Object_1432F0920_2*)desc.p00;
+    sub_00000001432FA510(&desc, pLocal2 ? &pLocal2->n18 : 0);
+    Object_1432F0920_6* renderTargetView = (Object_1432F0920_6*)sub_0000000143303580((Object_143303580*)pArg1->p10);
     Object_1432F0920_5 tLocal5;
-    Object_1432F0920_4 tLocal4;
-    sub_000000014331B4E0(&tLocal4, sub_000000014331D640(&tLocal5, pArg1, &pLocal3));
-    void* pLocal6 = pLocal2 ? pLocal2->p10 : 0;
-    pLocal3->p10 = pLocal6;
-    pLocal3->n38 = tLocal1.n09;
-    pLocal3->n39 = (unsigned char)sub_00000001432E99D0((Object_1432E99D0*)(&pLocal2->n18));
-    pLocal3->n3C = sub_000000014332CAE0(tLocal1.n0C, tLocal1.n14, tLocal1.n10);
-    if (sub_00000001432B1720(pmGetFormatTypeFlags(sub_00000001433C7FD0(tLocal1.n09), 32)))
+    Object_1432F0920_4 guard;
+    sub_000000014331B4E0(&guard, sub_000000014331D640(&tLocal5, pArg1, &renderTargetView));
+    void* resource = pLocal2 ? pLocal2->p10 : 0;
+    renderTargetView->p10 = resource;
+    renderTargetView->n38 = desc.n09;
+    renderTargetView->n39 = (unsigned char)sub_00000001432E99D0((Object_1432E99D0*)(&pLocal2->n18));
+    renderTargetView->n3C = sub_000000014332CAE0(desc.n0C, desc.n14, desc.n10);
+    if (sub_00000001432B1720(pmGetFormatTypeFlags(sub_00000001433C7FD0(desc.n09), 32)))
     {
-        Object_1432F0920_7 tLocal7 = {};
-        tLocal7.n00 = g_00000001481A0340[(unsigned int)tLocal1.n09];
-        tLocal7.n08 = 0;
-        switch ((int)tLocal1.n08)
+        Object_1432F0920_7 dsvDesc = {};
+        dsvDesc.n00 = g_00000001481A0340[(unsigned int)desc.n09];
+        dsvDesc.n08 = 0;
+        switch ((int)desc.n08)
         {
         case 0:
-            tLocal7.n04 = 1;
-            tLocal7.n0C = tLocal1.n0C;
+            dsvDesc.n04 = 1;
+            dsvDesc.n0C = desc.n0C;
             break;
         case 1:
-            tLocal7.n04 = 2;
-            tLocal7.n0C = tLocal1.n0C;
-            tLocal7.n10 = tLocal1.n14;
-            tLocal7.n14 = tLocal1.n18;
+            dsvDesc.n04 = 2;
+            dsvDesc.n0C = desc.n0C;
+            dsvDesc.n10 = desc.n14;
+            dsvDesc.n14 = desc.n18;
             break;
         case 2:
-            tLocal7.n04 = 3;
-            tLocal7.n0C = tLocal1.n0C;
+            dsvDesc.n04 = 3;
+            dsvDesc.n0C = desc.n0C;
             break;
         case 3:
         case 6:
         case 7:
-            tLocal7.n04 = 4;
-            tLocal7.n0C = tLocal1.n0C;
-            tLocal7.n10 = tLocal1.n14;
-            tLocal7.n14 = tLocal1.n18;
+            dsvDesc.n04 = 4;
+            dsvDesc.n0C = desc.n0C;
+            dsvDesc.n10 = desc.n14;
+            dsvDesc.n14 = desc.n18;
             break;
         case 4:
-            tLocal7.n04 = 5;
+            dsvDesc.n04 = 5;
             break;
         case 5:
-            tLocal7.n04 = 6;
-            tLocal7.n0C = tLocal1.n14;
-            tLocal7.n10 = tLocal1.n18;
+            dsvDesc.n04 = 6;
+            dsvDesc.n0C = desc.n14;
+            dsvDesc.n10 = desc.n18;
             break;
         default:
         {
                 void* pLocal9;
             void* pLocal8 = &pLocal9;
-            int nLocal10 = tLocal1.n08;
+            int nLocal10 = desc.n08;
             LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderTargetView", ((Object_1432F0920_8*)sub_000000014101D360((Object_14101D360*)pLocal8, 1))->p00, (void*)"Invalid texture type: %u", nLocal10);
-            sub_0000000143322350(&tLocal4);
+            sub_0000000143322350(&guard);
             return pArg2;
         }
         }
-        tLocal7.n08 |= sub_0000000143324030((unsigned char)sub_0000000143324040(tLocal1.n1C, 1)) != 0;
-        tLocal7.n08 |= sub_0000000143324030((unsigned char)sub_0000000143324040(tLocal1.n1C, 2)) ? 2 : 0;
-        unsigned char nLocal11 = 1;
-        unsigned char nLocal12 = sub_0000000143324030((unsigned char)sub_0000000143324040(tLocal1.n1C, (unsigned char)sub_0000000143328820(1, 2))) ? false : true;
+        dsvDesc.n08 |= sub_0000000143324030((unsigned char)sub_0000000143324040(desc.n1C, 1)) != 0;
+        dsvDesc.n08 |= sub_0000000143324030((unsigned char)sub_0000000143324040(desc.n1C, 2)) ? 2 : 0;
+        unsigned char read = 1;
+        unsigned char write = sub_0000000143324030((unsigned char)sub_0000000143324040(desc.n1C, (unsigned char)sub_0000000143328820(1, 2))) ? false : true;
         void* pLocal13 = 0;
-        if (pLocal6)
+        if (resource)
         {
-            int nLocal14 = ((Interface_1432F0920*)pArg1->p58)->vf10(pLocal6, &tLocal7, &pLocal13);
+            int nLocal14 = ((Interface_1432F0920*)pArg1->p58)->vf10(resource, &dsvDesc, &pLocal13);
             if (nLocal14 < 0)
             {
                 void* pLocal15;
                 LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderTargetView", ((Object_1432F0920_9*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal15, nLocal14))->p00, (void*)"CreateDepthStencilView Failed");
-                sub_0000000143322350(&tLocal4);
+                sub_0000000143322350(&guard);
                 return pArg2;
             }
         }
-        sub_00000001433404A0((Object_1433404A0*)(&pLocal3->n28), pLocal13, tLocal1.n0C, 1, tLocal1.n14, tLocal1.n18, nLocal11, nLocal12);
-        sub_00000001432F6C30(pArg1, (Object_1432F6C30*)pLocal13, tLocal1.p20);
+        sub_00000001433404A0((Object_1433404A0*)(&renderTargetView->n28), pLocal13, desc.n0C, 1, desc.n14, desc.n18, read, write);
+        sub_00000001432F6C30(pArg1, (Object_1432F6C30*)pLocal13, desc.p20);
     }
     else
     {
-        Object_1432F0920_10 tLocal16 = {};
-        tLocal16.n00 = g_00000001481A0340[(unsigned int)tLocal1.n09];
-        switch ((int)tLocal1.n08)
+        Object_1432F0920_10 rtvDesc = {};
+        rtvDesc.n00 = g_00000001481A0340[(unsigned int)desc.n09];
+        switch ((int)desc.n08)
         {
         case 0:
-            tLocal16.n04 = 2;
-            tLocal16.n08 = tLocal1.n0C;
+            rtvDesc.n04 = 2;
+            rtvDesc.n08 = desc.n0C;
             break;
         case 1:
-            tLocal16.n04 = 3;
-            tLocal16.n08 = tLocal1.n0C;
-            tLocal16.n0C = tLocal1.n14;
-            tLocal16.n10 = tLocal1.n18;
+            rtvDesc.n04 = 3;
+            rtvDesc.n08 = desc.n0C;
+            rtvDesc.n0C = desc.n14;
+            rtvDesc.n10 = desc.n18;
             break;
         case 2:
-            tLocal16.n04 = 4;
-            tLocal16.n08 = tLocal1.n0C;
+            rtvDesc.n04 = 4;
+            rtvDesc.n08 = desc.n0C;
             break;
         case 3:
         case 6:
         case 7:
-            tLocal16.n04 = 5;
-            tLocal16.n08 = tLocal1.n0C;
-            tLocal16.n0C = tLocal1.n14;
-            tLocal16.n10 = tLocal1.n18;
+            rtvDesc.n04 = 5;
+            rtvDesc.n08 = desc.n0C;
+            rtvDesc.n0C = desc.n14;
+            rtvDesc.n10 = desc.n18;
             break;
         case 4:
-            tLocal16.n04 = 6;
+            rtvDesc.n04 = 6;
             break;
         case 5:
-            tLocal16.n04 = 7;
-            tLocal16.n08 = tLocal1.n14;
-            tLocal16.n0C = tLocal1.n18;
+            rtvDesc.n04 = 7;
+            rtvDesc.n08 = desc.n14;
+            rtvDesc.n0C = desc.n18;
             break;
         case 8:
-            tLocal16.n04 = 8;
-            tLocal16.n08 = tLocal1.n0C;
-            tLocal16.n0C = tLocal1.n14;
-            tLocal16.n10 = -1;
+            rtvDesc.n04 = 8;
+            rtvDesc.n08 = desc.n0C;
+            rtvDesc.n0C = desc.n14;
+            rtvDesc.n10 = -1;
         }
         void* pLocal17 = 0;
-        if (pLocal6)
+        if (resource)
         {
-            int nLocal18 = ((Interface_1432F0920*)pArg1->p58)->vf9(pLocal6, &tLocal16, &pLocal17);
+            int nLocal18 = ((Interface_1432F0920*)pArg1->p58)->vf9(resource, &rtvDesc, &pLocal17);
             if (nLocal18 < 0)
             {
                 void* pLocal19;
                 LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderTargetView", ((Object_1432F0920_9*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal19, nLocal18))->p00, (void*)"CreateRenderTargetView Failed");
-                sub_0000000143322350(&tLocal4);
+                sub_0000000143322350(&guard);
                 return pArg2;
             }
         }
-        sub_0000000143340710(&pLocal3->n18, pLocal17, tLocal1.n0C, 1, tLocal1.n14, tLocal1.n18, 1, 1);
-        sub_00000001432F6C30(pArg1, (Object_1432F6C30*)pLocal17, tLocal1.p20);
+        sub_0000000143340710(&renderTargetView->n18, pLocal17, desc.n0C, 1, desc.n14, desc.n18, 1, 1);
+        sub_00000001432F6C30(pArg1, (Object_1432F6C30*)pLocal17, desc.p20);
     }
-    pArg4->p00 = pLocal3;
-    sub_000000014332CF80(&tLocal4);
+    outRenderTargetView->p00 = renderTargetView;
+    sub_000000014332CF80(&guard);
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
-    sub_0000000143322350(&tLocal4);
+    sub_0000000143322350(&guard);
     return pArg2;
 }

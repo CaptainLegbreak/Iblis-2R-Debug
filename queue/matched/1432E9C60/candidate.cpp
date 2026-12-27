@@ -18,11 +18,11 @@ int sub_00000001432E9BB0(unsigned int*);   // 0x00000001432E9BB0
 int sub_00000001432E9F00(unsigned int*);   // 0x00000001432E9F00
 
 // 0x00000001432E9C60
-void sub_00000001432E9C60(void* pArg1, Object_1432E9C60* pArg2)
+void sub_00000001432E9C60(void* pArg1, Object_1432E9C60* desc)
 {
-    pArg2->n00 = (unsigned char)sub_00000001432E9800((int*)pArg1);
-    pArg2->n04 = sub_00000001432E9F00((unsigned int*)pArg1);
-    pArg2->n08 = sub_00000001432E96F0((unsigned int*)pArg1);
-    pArg2->n0C = sub_00000001432E9B70(pArg1);
-    pArg2->n10 = sub_00000001432E9BB0((unsigned int*)pArg1);
+    desc->n00 = (unsigned char)sub_00000001432E9800((int*)pArg1);
+    desc->n04 = sub_00000001432E9F00((unsigned int*)pArg1);
+    desc->n08 = sub_00000001432E96F0((unsigned int*)pArg1);
+    desc->n0C = sub_00000001432E9B70(pArg1);
+    desc->n10 = sub_00000001432E9BB0((unsigned int*)pArg1);
 }

@@ -8,9 +8,9 @@ struct Object_143361AE0
 };
 
 // 0x0000000143361AE0
-void* sub_0000000143361AE0(void* pArg1, void** pArg2, Object_143361AE0* pArg3)
+void* sub_0000000143361AE0(void* pArg1, void** pArg2, Object_143361AE0* buffer_)
 {
-    Object_143361AE0* pLocal1 = pArg3;
-    *pArg2 = pLocal1->p18;
+    Object_143361AE0* buffer = buffer_;
+    *pArg2 = buffer->p18;
     return pArg2;
 }

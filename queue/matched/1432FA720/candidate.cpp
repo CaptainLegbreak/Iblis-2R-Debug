@@ -8,9 +8,9 @@ struct Object_1432FA720
 };
 
 // 0x00000001432FA720
-void* sub_00000001432FA720(Object_1432FA720* pArg1)
+void* sub_00000001432FA720(Object_1432FA720* obj)
 {
-    if (pArg1)
-        pArg1->Slot1();
-    return pArg1;
+    if (obj)
+        obj->Slot1();
+    return obj;
 }

@@ -18,13 +18,13 @@ void sub_00000001432D9890(void*);   // 0x00000001432D9890
 void sub_000000014336D260(void*, void*);   // 0x000000014336D260
 
 // 0x0000000143360D00
-void sub_0000000143360D00(Object_143360D00_1* pArg1, Object_143360D00* pArg2)
+void sub_0000000143360D00(Object_143360D00_1* pArg1, Object_143360D00* shader_)
 {
-    Object_143360D00* pLocal1 = pArg2;
-    if (pLocal1)
+    Object_143360D00* shader = shader_;
+    if (shader)
     {
-        if (sub_000000014067AEF0(&pLocal1->n48))
-            sub_00000001432D9890(&pLocal1->n48);
-        sub_000000014336D260(pArg1->p10, pLocal1);
+        if (sub_000000014067AEF0(&shader->n48))
+            sub_00000001432D9890(&shader->n48);
+        sub_000000014336D260(pArg1->p10, shader);
     }
 }

@@ -19,10 +19,10 @@ struct Object_1432D86C0
 void* sub_00000001432D7E20(void*);   // 0x00000001432D7E20
 
 // 0x00000001432D86C0
-void sub_00000001432D86C0(Object_1432D86C0_1* pArg1, Object_1432D86C0_2* pArg2)
+void sub_00000001432D86C0(Object_1432D86C0_1* pArg1, Object_1432D86C0_2* b)
 {
-    Object_1432D86C0 tLocal1;
-    tLocal1 = *(Object_1432D86C0*)sub_00000001432D7E20(pArg1);
-    *pArg1 = *(Object_1432D86C0_1*)sub_00000001432D7E20(pArg2);
-    *pArg2 = *(Object_1432D86C0_2*)sub_00000001432D7E20(&tLocal1);
+    Object_1432D86C0 c;
+    c = *(Object_1432D86C0*)sub_00000001432D7E20(pArg1);
+    *pArg1 = *(Object_1432D86C0_1*)sub_00000001432D7E20(b);
+    *b = *(Object_1432D86C0_2*)sub_00000001432D7E20(&c);
 }

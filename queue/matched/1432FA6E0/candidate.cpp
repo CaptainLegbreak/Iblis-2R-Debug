@@ -8,7 +8,7 @@ struct Object_1432FA6E0
 };
 
 // 0x00000001432FA6E0
-void* sub_00000001432FA6E0(Object_1432FA6E0* pArg1)
+void* sub_00000001432FA6E0(Object_1432FA6E0* shader)
 {
-    return pArg1 ? pArg1->p10 : nullptr;
+    return shader ? shader->p10 : nullptr;
 }

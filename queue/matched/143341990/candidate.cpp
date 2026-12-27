@@ -11,9 +11,9 @@ struct Object_143341990
 void* sub_00000001433098F0(void*, int);   // 0x00000001433098F0
 
 // 0x0000000143341990
-void sub_0000000143341990(void* pArg1, void* pArg2, void* pArg3)
+void sub_0000000143341990(void* pArg1, void* srcView, void* dstView)
 {
-    Object_143341990* pLocal1 = (Object_143341990*)sub_00000001433098F0(pArg1, 11);
-    pLocal1->p10 = pArg2;
-    pLocal1->p18 = pArg3;
+    Object_143341990* cmd = (Object_143341990*)sub_00000001433098F0(pArg1, 11);
+    cmd->p10 = srcView;
+    cmd->p18 = dstView;
 }

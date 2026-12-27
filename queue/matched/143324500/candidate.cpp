@@ -4,8 +4,8 @@ extern "C" __declspec(dllimport) int __stdcall MultiByteToWideChar(int, int, voi
 
 
 // 0x0000000143324500
-void* sub_0000000143324500(void* pArg1, void* pArg2, void* pArg3, int nArg4)
+void* sub_0000000143324500(void* pArg1, void* wstr, void* str, int len)
 {
-    ((unsigned short*)pArg2)[MultiByteToWideChar(0xFDE9, 0, pArg3, nArg4, pArg2, nArg4)] = 0;
-    return pArg2;
+    ((unsigned short*)wstr)[MultiByteToWideChar(0xFDE9, 0, str, len, wstr, len)] = 0;
+    return wstr;
 }

@@ -15,15 +15,17 @@ struct Object_1432F5650
 };
 
 void sub_00000001432F6C30(void*, void*, void*);   // 0x00000001432F6C30
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143323350(void*, void*);   // 0x0000000143323350
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001432F5650
-void* sub_00000001432F5650(void* pArg1, Object_1432F5650* pArg2, void* pArg3)
+void* sub_00000001432F5650(void* pArg1, Object_1432F5650* pipeline_, void* name)
 {
-    Object_1432F5650* pLocal1 = pArg2;
-    sub_00000001432F6C30(pArg1, pLocal1->p10, pArg3);
-    sub_00000001432F6C30(pArg1, pLocal1->p50, pArg3);
-    sub_00000001432F6C30(pArg1, pLocal1->p58, pArg3);
-    sub_00000001432F6C30(pArg1, pLocal1->p40, pArg3);
-    return sub_0000000143323350(&pLocal1->nC0, &pArg3);
+    Object_1432F5650* pipeline = pipeline_;
+    sub_00000001432F6C30(pArg1, pipeline->p10, name);
+    sub_00000001432F6C30(pArg1, pipeline->p50, name);
+    sub_00000001432F6C30(pArg1, pipeline->p58, name);
+    sub_00000001432F6C30(pArg1, pipeline->p40, name);
+    return sub_0000000143323350(&pipeline->nC0, &name);
 }

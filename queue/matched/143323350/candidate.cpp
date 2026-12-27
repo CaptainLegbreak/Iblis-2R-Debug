@@ -12,8 +12,8 @@ void* sub_0000000140387B90(void*, void*);   // 0x0000000140387B90
 bool sub_0000000143323BB0(void*);   // 0x0000000143323BB0
 
 // 0x0000000143323350
-void* sub_0000000143323350(Object_143323350* pArg1, void** pArg2)
+void* sub_0000000143323350(Object_143323350* pArg1, void** str_)
 {
-    sub_0000000140387B90(&pArg1->n00, sub_0000000143323BB0(pArg2) ? *pArg2 : gszEmptyAssertText);
+    sub_0000000140387B90(&pArg1->n00, sub_0000000143323BB0(str_) ? *str_ : gszEmptyAssertText);
     return pArg1;
 }

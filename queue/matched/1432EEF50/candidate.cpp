@@ -38,20 +38,21 @@ void* sub_00000001432FA6E0(Object_1432FA6E0*);   // 0x00000001432FA6E0
 void* sub_00000001432FA720(Object_1432FA720*);   // 0x00000001432FA720
 void* sub_00000001433030A0(void*);   // 0x00000001433030A0
 void* sub_0000000143323350(void*, void*);   // 0x0000000143323350
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001432EEF50
-void* sub_00000001432EEF50(Object_1432EEF50_1* pArg1, Object_14101D360* pArg2, Object_1432EEF50_2* pArg3, Object_1432EEF50** pArg4)
+void* sub_00000001432EEF50(Object_1432EEF50_1* pArg1, Object_14101D360* pArg2, Object_1432EEF50_2* desc, Object_1432EEF50** outPipeline)
 {
-    Object_1432EEF50* pLocal1 = (Object_1432EEF50*)sub_00000001433030A0(pArg1->p10);
-    pLocal1->p10 = sub_00000001432FA720((Object_1432FA720*)sub_00000001432FA6E0(pArg3->p08));
-    if (pArg3->p08)
+    Object_1432EEF50* pipeline = (Object_1432EEF50*)sub_00000001433030A0(pArg1->p10);
+    pipeline->p10 = sub_00000001432FA720((Object_1432FA720*)sub_00000001432FA6E0(desc->p08));
+    if (desc->p08)
     {
-        Object_1432FA6E0* pLocal2 = pArg3->p08;
-        pLocal1->p20 = pLocal2->p18;
-        pLocal1->p18 = pLocal2->p20;
+        Object_1432FA6E0* computeShader = desc->p08;
+        pipeline->p20 = computeShader->p18;
+        pipeline->p18 = computeShader->p20;
     }
-    sub_0000000143323350(&pLocal1->n30, &pArg3->n10);
-    *pArg4 = pLocal1;
+    sub_0000000143323350(&pipeline->n30, &desc->n10);
+    *outPipeline = pipeline;
     sub_000000014101D360(pArg2, 0);
     return pArg2;
 }

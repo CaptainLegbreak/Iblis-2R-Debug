@@ -23,16 +23,16 @@ struct Object_1432F3DB0
 void sub_0000000143300B50(void*, void*);   // 0x0000000143300B50
 
 // 0x00000001432F3DB0
-void sub_00000001432F3DB0(Object_1432F3DB0_2* pArg1, Object_1432F3DB0* pArg2)
+void sub_00000001432F3DB0(Object_1432F3DB0_2* pArg1, Object_1432F3DB0* bufferView_)
 {
-    Object_1432F3DB0* pLocal1 = pArg2;
-    if (pLocal1)
+    Object_1432F3DB0* bufferView = bufferView_;
+    if (bufferView)
     {
-        if (pLocal1->p10)
+        if (bufferView->p10)
         {
-            pLocal1->p10->Slot2();
-            pLocal1->p10 = nullptr;
+            bufferView->p10->Slot2();
+            bufferView->p10 = nullptr;
         }
-        sub_0000000143300B50(pArg1->p10, pLocal1);
+        sub_0000000143300B50(pArg1->p10, bufferView);
     }
 }

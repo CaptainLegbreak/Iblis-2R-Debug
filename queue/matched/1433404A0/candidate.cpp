@@ -40,24 +40,24 @@ struct Interface_1433404A0_1
 void* sub_00000001403EE580(void*);   // 0x00000001403EE580
 
 // 0x00000001433404A0
-void sub_00000001433404A0(Object_1433404A0* pArg1, void* pArg2, int nArg3, unsigned int nArg4, int nArg5, unsigned int nArg6, unsigned char nArg7, unsigned char nArg8)
+void sub_00000001433404A0(Object_1433404A0* pArg1, void* nativeView_, int firstMip_, unsigned int nArg4, int firstArraySlice_, unsigned int nArg6, unsigned char read_, unsigned char write_)
 {
-    void* pLocal1 = 0;
-    if (pArg2)
+    void* resource = 0;
+    if (nativeView_)
     {
-        ((Interface_1433404A0*)pArg2)->vf7(&pLocal1);
-        ((Interface_1433404A0_1*)pLocal1)->vf2();
+        ((Interface_1433404A0*)nativeView_)->vf7(&resource);
+        ((Interface_1433404A0_1*)resource)->vf2();
     }
 #line 196 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx11\\dx11_state_cache.inl"
     D2_ASSERT_TEXT(nArg4 > 0, "numMips > 0");
 #line 197 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx11\\dx11_state_cache.inl"
     D2_ASSERT_TEXT(nArg6 > 0, "numSlices > 0");
-    pArg1->p00 = pArg2;
-    pArg1->n08 = (int)(long long)sub_00000001403EE580(pLocal1);
-    ((Bits32_0_4*)&pArg1->n0C)->b = nArg3;
-    ((Bits32_4_4*)&pArg1->n0C)->b = nArg3 + nArg4 - 1;
-    ((Bits32_8_11*)&pArg1->n0C)->b = nArg5;
-    ((Bits32_19_11*)&pArg1->n0C)->b = nArg5 + nArg6 - 1;
-    ((Bits32_30_1*)&pArg1->n0C)->b = nArg7 != 0;
-    ((Bits32_31_1*)&pArg1->n0C)->b = nArg8 != 0;
+    pArg1->p00 = nativeView_;
+    pArg1->n08 = (int)(long long)sub_00000001403EE580(resource);
+    ((Bits32_0_4*)&pArg1->n0C)->b = firstMip_;
+    ((Bits32_4_4*)&pArg1->n0C)->b = firstMip_ + nArg4 - 1;
+    ((Bits32_8_11*)&pArg1->n0C)->b = firstArraySlice_;
+    ((Bits32_19_11*)&pArg1->n0C)->b = firstArraySlice_ + nArg6 - 1;
+    ((Bits32_30_1*)&pArg1->n0C)->b = read_ != 0;
+    ((Bits32_31_1*)&pArg1->n0C)->b = write_ != 0;
 }

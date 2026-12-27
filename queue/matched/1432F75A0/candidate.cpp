@@ -177,96 +177,96 @@ void sub_0000000143340980(void*, void*, int, int, int, int, unsigned char, unsig
 void sub_0000000143340BF0(void*, void*, int, int, int, int, unsigned char, unsigned char);   // 0x0000000143340BF0
 
 // 0x00000001432F75A0
-void* sub_00000001432F75A0(Object_1432F75A0_6* pArg1, void* pArg2, Object_1432F75A0* pArg3, Object_1432F75A0_5* pArg4)
+void* sub_00000001432F75A0(Object_1432F75A0_6* pArg1, void* pArg2, Object_1432F75A0* swapChain, Object_1432F75A0_5* desc)
 {
-    void* pLocal1 = pArg3->p10;
-    void* pLocal2 = 0;
-    Object_1432F75A0_1 tLocal3;
+    void* dxgiSwapChain = swapChain->p10;
+    void* backBuffer = 0;
+    Object_1432F75A0_1 _scopeGuard0;
     void* pLocal4;
-    sub_000000014331B360(&tLocal3, sub_000000014331D360(&pLocal4, &pLocal2));
-    int nLocal5 = ((Interface_1432F75A0*)pLocal1)->vf9(0, g_00000001481A3D38, sub_0000000143302D30(&pLocal2));
-    if (nLocal5 < 0)
+    sub_000000014331B360(&_scopeGuard0, sub_000000014331D360(&pLocal4, &backBuffer));
+    int hr = ((Interface_1432F75A0*)dxgiSwapChain)->vf9(0, g_00000001481A3D38, sub_0000000143302D30(&backBuffer));
+    if (hr < 0)
     {
         void* pLocal6;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateSwapChainResources", ((Object_1432F75A0_2*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal6, nLocal5))->p00, (void*)"GetBuffer Failed");
-        sub_00000001433221D0(&tLocal3);
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateSwapChainResources", ((Object_1432F75A0_2*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal6, hr))->p00, (void*)"GetBuffer Failed");
+        sub_00000001433221D0(&_scopeGuard0);
         return pArg2;
     }
     void* pLocal8;
     void* pLocal7 = &pLocal8;
-    sub_00000001432F6C30(pArg1, (Object_1432F6C30*)pLocal2, ((Object_1432F75A0_3*)sub_0000000141430210(pLocal7, (void*)"Swap Chain"))->p00);
-    Object_1432F75A0_4 tLocal9;
-    tLocal9.n00 = sub_00000001432EA1B0(pArg4->n24, 0);
-    tLocal9.n04 = 4;
-    tLocal9.n08 = 0;
+    sub_00000001432F6C30(pArg1, (Object_1432F6C30*)backBuffer, ((Object_1432F75A0_3*)sub_0000000141430210(pLocal7, (void*)"Swap Chain"))->p00);
+    Object_1432F75A0_4 rtDesc;
+    rtDesc.n00 = sub_00000001432EA1B0(desc->n24, 0);
+    rtDesc.n04 = 4;
+    rtDesc.n08 = 0;
     void* pLocal10;
-    nLocal5 = ((Interface_1432F75A0_1*)pArg1->p58)->vf9(pLocal2, &tLocal9, &pLocal10);
-    if (nLocal5 < 0)
+    hr = ((Interface_1432F75A0_1*)pArg1->p58)->vf9(backBuffer, &rtDesc, &pLocal10);
+    if (hr < 0)
     {
         void* pLocal11;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateSwapChainResources", ((Object_1432F75A0_2*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal11, nLocal5))->p00, (void*)"CreateRenderTargetView Failed");
-        sub_00000001433221D0(&tLocal3);
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateSwapChainResources", ((Object_1432F75A0_2*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal11, hr))->p00, (void*)"CreateRenderTargetView Failed");
+        sub_00000001433221D0(&_scopeGuard0);
         return pArg2;
     }
-    sub_0000000143340710(&pArg3->pD8, pLocal10, 0, 1, 0, 1, 1, 1);
+    sub_0000000143340710(&swapChain->pD8, pLocal10, 0, 1, 0, 1, 1, 1);
     Object_1432F75A0_7 tLocal12;
-    ((Interface_1432F75A0_2*)pLocal2)->vf10(&tLocal12.n60);
+    ((Interface_1432F75A0_2*)backBuffer)->vf10(&tLocal12.n60);
     sub_000000014101D820((Object_14101D820*)(&tLocal12.n10));
-    tLocal12.n14 = pArg4->n30;
-    tLocal12.n18 = pArg4->n24;
+    tLocal12.n14 = desc->n30;
+    tLocal12.n18 = desc->n24;
     tLocal12.n24 = tLocal12.n60;
     tLocal12.n28 = tLocal12.n64;
-    sub_00000001432B3BE0((Object_1432B3BE0*)(&pArg3->nB0), (Object_1432B3BE0_1*)(&tLocal12.n10));
-    pArg3->nF8 = tLocal12.n18;
-    void* pLocal13;
-    ((Interface_1432F75A0_3*)pArg3->pD8)->vf7(&pLocal13);
-    ((Interface_1432F75A0_4*)pLocal13)->vf0(g_00000001481A3D38, &pArg3->pA8);
-    ((Interface_1432F75A0_4*)pLocal13)->vf2();
-    pArg3->pD0 = pArg3->pA8;
+    sub_00000001432B3BE0((Object_1432B3BE0*)(&swapChain->nB0), (Object_1432B3BE0_1*)(&tLocal12.n10));
+    swapChain->nF8 = tLocal12.n18;
+    void* res;
+    ((Interface_1432F75A0_3*)swapChain->pD8)->vf7(&res);
+    ((Interface_1432F75A0_4*)res)->vf0(g_00000001481A3D38, &swapChain->pA8);
+    ((Interface_1432F75A0_4*)res)->vf2();
+    swapChain->pD0 = swapChain->pA8;
     void* pLocal15;
     void* pLocal14 = &pLocal15;
     sub_00000001432F6C30(pArg1, (Object_1432F6C30*)pLocal10, ((Object_1432F75A0_3*)sub_0000000141430210(pLocal14, (void*)"Swap Chain"))->p00);
-    if (sub_00000001430C3A80(sub_00000001430C3AB0(pArg4->n30, 1)))
+    if (sub_00000001430C3A80(sub_00000001430C3AB0(desc->n30, 1)))
     {
-        Object_1432F75A0_8 tLocal16 = {};
-        tLocal16.n00 = sub_00000001432EA1B0(pArg4->n24, 0);
-        tLocal16.n04 = 4;
-        tLocal16.n08 = 0;
-        tLocal16.n0C = 1;
+        Object_1432F75A0_8 srvDesc = {};
+        srvDesc.n00 = sub_00000001432EA1B0(desc->n24, 0);
+        srvDesc.n04 = 4;
+        srvDesc.n08 = 0;
+        srvDesc.n0C = 1;
         void* pLocal17;
-        nLocal5 = ((Interface_1432F75A0_1*)pArg1->p58)->vf7(pLocal2, &tLocal16, &pLocal17);
-        if (nLocal5 < 0)
+        hr = ((Interface_1432F75A0_1*)pArg1->p58)->vf7(backBuffer, &srvDesc, &pLocal17);
+        if (hr < 0)
         {
             void* pLocal18;
-            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateSwapChainResources", ((Object_1432F75A0_2*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal18, nLocal5))->p00, (void*)"CreateShaderResourceView Failed");
-            sub_00000001433221D0(&tLocal3);
+            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateSwapChainResources", ((Object_1432F75A0_2*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal18, hr))->p00, (void*)"CreateShaderResourceView Failed");
+            sub_00000001433221D0(&_scopeGuard0);
             return pArg2;
         }
-        sub_0000000143340980(&pArg3->n110, pLocal17, 0, 1, 0, 1, 1, 0);
+        sub_0000000143340980(&swapChain->n110, pLocal17, 0, 1, 0, 1, 1, 0);
         void* pLocal20;
         void* pLocal19 = &pLocal20;
         sub_00000001432F6C30(pArg1, (Object_1432F6C30*)pLocal17, ((Object_1432F75A0_3*)sub_0000000141430210(pLocal19, (void*)"Swap Chain"))->p00);
     }
-    if (sub_00000001430C3A80(sub_00000001430C3AB0(pArg4->n30, 2)))
+    if (sub_00000001430C3A80(sub_00000001430C3AB0(desc->n30, 2)))
     {
-        Object_1432F75A0_9 tLocal21 = {};
-        tLocal21.n00 = sub_00000001432EA1B0(pArg4->n24, 0);
-        tLocal21.n04 = 4;
-        tLocal21.n08 = 0;
+        Object_1432F75A0_9 uavDesc = {};
+        uavDesc.n00 = sub_00000001432EA1B0(desc->n24, 0);
+        uavDesc.n04 = 4;
+        uavDesc.n08 = 0;
         void* pLocal22;
-        nLocal5 = ((Interface_1432F75A0_1*)pArg1->p58)->vf8(pLocal2, &tLocal21, &pLocal22);
-        if (nLocal5 < 0)
+        hr = ((Interface_1432F75A0_1*)pArg1->p58)->vf8(backBuffer, &uavDesc, &pLocal22);
+        if (hr < 0)
         {
             void* pLocal23;
-            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateSwapChainResources", ((Object_1432F75A0_2*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal23, nLocal5))->p00, (void*)"CreateUnorderedAccessView Failed");
-            sub_00000001433221D0(&tLocal3);
+            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateSwapChainResources", ((Object_1432F75A0_2*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal23, hr))->p00, (void*)"CreateUnorderedAccessView Failed");
+            sub_00000001433221D0(&_scopeGuard0);
             return pArg2;
         }
-        sub_0000000143340BF0(&pArg3->n130, pLocal22, 0, 1, 0, 1, 1, 1);
+        sub_0000000143340BF0(&swapChain->n130, pLocal22, 0, 1, 0, 1, 1, 1);
         void* pLocal24 = &tLocal12;
         sub_00000001432F6C30(pArg1, (Object_1432F6C30*)pLocal22, ((Object_1432F75A0_3*)sub_0000000141430210(pLocal24, (void*)"Swap Chain"))->p00);
     }
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
-    sub_00000001433221D0(&tLocal3);
+    sub_00000001433221D0(&_scopeGuard0);
     return pArg2;
 }

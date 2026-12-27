@@ -21,21 +21,23 @@ void* sub_0000000143377570(void*);   // 0x0000000143377570
 void* sub_000000014337BED0(void*, void*);   // 0x000000014337BED0
 bool sub_0000000143396A60(void*);   // 0x0000000143396A60
 void* sub_00000001433A1BC0(void*);   // 0x00000001433A1BC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001433A2A40(void*, void*);   // 0x00000001433A2A40
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143354C60
-void sub_0000000143354C60(Object_143354C60* pArg1, void* pArg2, long long nArg3)
+void sub_0000000143354C60(Object_143354C60* pArg1, void* fenceId, long long fenceValue)
 {
-    void* pLocal1;
-    sub_000000014337BED0(&pLocal1, sub_0000000143377570(&pArg1->n00));
-    while (!sub_0000000143396A60(&pLocal1))
+    void* pages;
+    sub_000000014337BED0(&pages, sub_0000000143377570(&pArg1->n00));
+    while (!sub_0000000143396A60(&pages))
     {
-        Object_1433543A0* pLocal2 = (Object_1433543A0*)sub_00000001433A1BC0(&pLocal1);
-        if (pLocal2->p30 == pArg2 && nArg3 - pLocal2->n38 >= 0)
+        Object_1433543A0* page = (Object_1433543A0*)sub_00000001433A1BC0(&pages);
+        if (page->p30 == fenceId && fenceValue - page->n38 >= 0)
         {
-            sub_00000001433543A0(pLocal2->p08, pLocal2);
+            sub_00000001433543A0(page->p08, page);
             continue;
         }
-        sub_00000001433A2A40(&pArg1->n00, pLocal2);
+        sub_00000001433A2A40(&pArg1->n00, page);
     }
 }

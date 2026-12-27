@@ -165,6 +165,7 @@ extern char g_00000001481A0B30[];   // 0x00000001481A0B30
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 bool sub_000000014101F7F0(unsigned char*);   // 0x000000014101F7F0
 void sub_00000001432F8BB0(void*, void*, void*, void*);   // 0x00000001432F8BB0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143303600(void*, void*);   // 0x0000000143303600
 void* sub_0000000143303C30(Object_14334D610*, void*, long long);   // 0x0000000143303C30
 void* sub_0000000143303D70(Object_14334D610*, void*, long long);   // 0x0000000143303D70
@@ -181,133 +182,133 @@ void sub_000000014332CEE0(void*);   // 0x000000014332CEE0
 void sub_000000014332E790(Object_14332E790*);   // 0x000000014332E790
 
 // 0x00000001432F1150
-void* sub_00000001432F1150(Object_1432F1150_3* pArg1, Object_1432F1150_17* pArg2, Object_1432F1150* pArg3, Object_1432F1150_18* pArg4)
+void* sub_00000001432F1150(Object_1432F1150_3* pArg1, Object_1432F1150_17* pArg2, Object_1432F1150* desc, Object_1432F1150_18* outRootSignature)
 {
-    unsigned int nLocal1 = 0;
+    unsigned int rangeCount = 0;
     unsigned int nLocal2 = 0;
-    for (; nLocal2 < pArg3->n00; ++nLocal2)
+    for (; nLocal2 < desc->n00; ++nLocal2)
     {
-        Object_1432F1150_2* pLocal3 = (Object_1432F1150_2*)((Object_1432F1150_1*)pArg3->p08 + nLocal2);
+        Object_1432F1150_2* pLocal3 = (Object_1432F1150_2*)((Object_1432F1150_1*)desc->p08 + nLocal2);
         switch (pLocal3->n00)
         {
         case 0:
-            nLocal1 += pLocal3->n08;
+            rangeCount += pLocal3->n08;
             break;
         case 1:
-            ++nLocal1;
+            ++rangeCount;
         }
     }
-    Object_1432F1150_4 tLocal4;
-    sub_0000000143321C30((Object_143321C30*)(&tLocal4), pArg1->p10);
-    void* pLocal5;
-    sub_00000001433065C0(&tLocal4, (Object_1433065C0*)(&pLocal5));
-    void* pLocal6;
-    sub_0000000143306A10(&tLocal4, (Object_143306A10*)(&pLocal6), (void*)(unsigned long long)(pArg3->n00 + 1));
-    void* pLocal7;
-    sub_0000000143306B70(&tLocal4, (Object_143306B70*)(&pLocal7), (void*)(unsigned long long)nLocal1);
-    void* pLocal8;
-    sub_0000000143306C50(&tLocal4, (Object_143306C50*)(&pLocal8), (void*)(unsigned long long)pArg3->n10);
-    sub_000000014332E790((Object_14332E790*)(&tLocal4));
-    Object_1432F1150_7* pLocal9 = (Object_1432F1150_7*)sub_0000000143303600(&tLocal4, pLocal5);
-    Object_1432F1150_5 tLocal10;
+    Object_1432F1150_4 allocator;
+    sub_0000000143321C30((Object_143321C30*)(&allocator), pArg1->p10);
+    void* rootSignatureOffset;
+    sub_00000001433065C0(&allocator, (Object_1433065C0*)(&rootSignatureOffset));
+    void* tableOffsetsOffset;
+    sub_0000000143306A10(&allocator, (Object_143306A10*)(&tableOffsetsOffset), (void*)(unsigned long long)(desc->n00 + 1));
+    void* rangesOffset;
+    sub_0000000143306B70(&allocator, (Object_143306B70*)(&rangesOffset), (void*)(unsigned long long)rangeCount);
+    void* samplersOffset;
+    sub_0000000143306C50(&allocator, (Object_143306C50*)(&samplersOffset), (void*)(unsigned long long)desc->n10);
+    sub_000000014332E790((Object_14332E790*)(&allocator));
+    Object_1432F1150_7* rootSignature = (Object_1432F1150_7*)sub_0000000143303600(&allocator, rootSignatureOffset);
+    Object_1432F1150_5 guard;
     Object_1432F1150_6 tLocal11;
-    sub_000000014331B3A0(&tLocal10, sub_000000014331D3F0(&tLocal11, pArg1, &pLocal9));
-    pLocal9->n10 = pArg3->n00;
-    pLocal9->n14 = nLocal1;
-    pLocal9->n18 = pArg3->n10;
-    pLocal9->p20 = sub_0000000143303C30((Object_14334D610*)(&tLocal4), pLocal6, (unsigned long long)(pArg3->n00 + 1));
-    pLocal9->p28 = sub_0000000143303D70((Object_14334D610*)(&tLocal4), pLocal7, (unsigned long long)nLocal1);
-    pLocal9->p30 = sub_0000000143303EB0((Object_14334D610*)(&tLocal4), pLocal8, (unsigned long long)pArg3->n10);
-    Object_1432F1150_12* pLocal12 = (Object_1432F1150_12*)pLocal9->p28;
+    sub_000000014331B3A0(&guard, sub_000000014331D3F0(&tLocal11, pArg1, &rootSignature));
+    rootSignature->n10 = desc->n00;
+    rootSignature->n14 = rangeCount;
+    rootSignature->n18 = desc->n10;
+    rootSignature->p20 = sub_0000000143303C30((Object_14334D610*)(&allocator), tableOffsetsOffset, (unsigned long long)(desc->n00 + 1));
+    rootSignature->p28 = sub_0000000143303D70((Object_14334D610*)(&allocator), rangesOffset, (unsigned long long)rangeCount);
+    rootSignature->p30 = sub_0000000143303EB0((Object_14334D610*)(&allocator), samplersOffset, (unsigned long long)desc->n10);
+    Object_1432F1150_12* backendRange = (Object_1432F1150_12*)rootSignature->p28;
     unsigned int nLocal13 = 0;
-    for (; nLocal13 < pArg3->n00; ++nLocal13)
+    for (; nLocal13 < desc->n00; ++nLocal13)
     {
-        Object_1432F1150_8* pLocal14 = (Object_1432F1150_8*)((Object_1432F1150_1*)pArg3->p08 + nLocal13);
-        ((unsigned char*)pLocal9->p20)[nLocal13] = (unsigned char)((long long)((char*)pLocal12 - (char*)pLocal9->p28) / 20);
+        Object_1432F1150_8* pLocal14 = (Object_1432F1150_8*)((Object_1432F1150_1*)desc->p08 + nLocal13);
+        ((unsigned char*)rootSignature->p20)[nLocal13] = (unsigned char)((long long)((char*)backendRange - (char*)rootSignature->p28) / 20);
         switch (pLocal14->n00)
         {
         case 0:
         {
-            Object_1432F1150_9* pLocal15 = (Object_1432F1150_9*)(&pLocal14->n08);
-            int nLocal16 = 0;
-            unsigned int nLocal17 = 0;
-            for (; nLocal17 < pLocal15->n00; ++nLocal17)
+            Object_1432F1150_9* descriptorTable = (Object_1432F1150_9*)(&pLocal14->n08);
+            int entryIndex = 0;
+            unsigned int rangeIndex = 0;
+            for (; rangeIndex < descriptorTable->n00; ++rangeIndex)
             {
-                Object_1432F1150_11* pLocal18 = (Object_1432F1150_11*)((Object_1432F1150_10*)pLocal15->p08 + nLocal17);
-                switch ((int)pLocal18->n00)
+                Object_1432F1150_11* range = (Object_1432F1150_11*)((Object_1432F1150_10*)descriptorTable->p08 + rangeIndex);
+                switch ((int)range->n00)
                 {
                 case 2:
-                    switch ((int)pLocal18->n02)
+                    switch ((int)range->n02)
                     {
                     case 0:
-                        pLocal9->p40 = (void*)((long long)pLocal9->p40 | (1ULL << pLocal18->n0C) - 1 << pLocal18->n04);
+                        rootSignature->p40 = (void*)((long long)rootSignature->p40 | (1ULL << range->n0C) - 1 << range->n04);
                         break;
                     case 1:
-                        pLocal9->p68 = (void*)((long long)pLocal9->p68 | (1ULL << pLocal18->n0C) - 1 << pLocal18->n04);
+                        rootSignature->p68 = (void*)((long long)rootSignature->p68 | (1ULL << range->n0C) - 1 << range->n04);
                         break;
                     case 2:
-                        pLocal9->p78 = (void*)((long long)pLocal9->p78 | (1ULL << pLocal18->n0C) - 1 << pLocal18->n04);
+                        rootSignature->p78 = (void*)((long long)rootSignature->p78 | (1ULL << range->n0C) - 1 << range->n04);
                         break;
                     case 3:
-                        pLocal9->p88 = (void*)((long long)pLocal9->p88 | (1ULL << pLocal18->n0C) - 1 << pLocal18->n04);
+                        rootSignature->p88 = (void*)((long long)rootSignature->p88 | (1ULL << range->n0C) - 1 << range->n04);
                         break;
                     case 6:
-                        pLocal9->p58 = (void*)((long long)pLocal9->p58 | (1ULL << pLocal18->n0C) - 1 << pLocal18->n04);
+                        rootSignature->p58 = (void*)((long long)rootSignature->p58 | (1ULL << range->n0C) - 1 << range->n04);
                         break;
                     case 7:
-                        pLocal9->pA0 = (void*)((long long)pLocal9->pA0 | (1ULL << pLocal18->n0C) - 1 << pLocal18->n04);
+                        rootSignature->pA0 = (void*)((long long)rootSignature->pA0 | (1ULL << range->n0C) - 1 << range->n04);
                     }
-                    pLocal12->n00 = ((int*)g_00000001481A0AB0)[(unsigned int)pLocal18->n02];
+                    backendRange->n00 = ((int*)g_00000001481A0AB0)[(unsigned int)range->n02];
                     break;
                 case 0:
                 case 1:
                 case 3:
                 case 8:
-                    switch ((int)pLocal18->n02)
+                    switch ((int)range->n02)
                     {
                     case 0:
-                        pLocal9->p38 = (void*)((long long)pLocal9->p38 | (1ULL << pLocal18->n0C) - 1 << pLocal18->n04);
+                        rootSignature->p38 = (void*)((long long)rootSignature->p38 | (1ULL << range->n0C) - 1 << range->n04);
                         break;
                     case 1:
-                        pLocal9->p60 = (void*)((long long)pLocal9->p60 | (1ULL << pLocal18->n0C) - 1 << pLocal18->n04);
+                        rootSignature->p60 = (void*)((long long)rootSignature->p60 | (1ULL << range->n0C) - 1 << range->n04);
                         break;
                     case 2:
-                        pLocal9->p70 = (void*)((long long)pLocal9->p70 | (1ULL << pLocal18->n0C) - 1 << pLocal18->n04);
+                        rootSignature->p70 = (void*)((long long)rootSignature->p70 | (1ULL << range->n0C) - 1 << range->n04);
                         break;
                     case 3:
-                        pLocal9->p80 = (void*)((long long)pLocal9->p80 | (1ULL << pLocal18->n0C) - 1 << pLocal18->n04);
+                        rootSignature->p80 = (void*)((long long)rootSignature->p80 | (1ULL << range->n0C) - 1 << range->n04);
                         break;
                     case 6:
-                        pLocal9->p48 = (void*)((long long)pLocal9->p48 | (1ULL << pLocal18->n0C) - 1 << pLocal18->n04);
+                        rootSignature->p48 = (void*)((long long)rootSignature->p48 | (1ULL << range->n0C) - 1 << range->n04);
                         break;
                     case 7:
-                        pLocal9->p90 = (void*)((long long)pLocal9->p90 | (1ULL << pLocal18->n0C) - 1 << pLocal18->n04);
+                        rootSignature->p90 = (void*)((long long)rootSignature->p90 | (1ULL << range->n0C) - 1 << range->n04);
                     }
-                    pLocal12->n00 = ((int*)g_00000001481A0AD0)[(unsigned int)pLocal18->n02];
+                    backendRange->n00 = ((int*)g_00000001481A0AD0)[(unsigned int)range->n02];
                     break;
                 case 4:
                 case 5:
                 case 6:
                 case 9:
-                    switch (pLocal18->n02)
+                    switch (range->n02)
                     {
                     case 6:
-                        pLocal9->p50 = (void*)((long long)pLocal9->p50 | (1ULL << pLocal18->n0C) - 1 << pLocal18->n04);
+                        rootSignature->p50 = (void*)((long long)rootSignature->p50 | (1ULL << range->n0C) - 1 << range->n04);
                         break;
                     case 7:
-                        pLocal9->p98 = (void*)((long long)pLocal9->p98 | (1ULL << pLocal18->n0C) - 1 << pLocal18->n04);
+                        rootSignature->p98 = (void*)((long long)rootSignature->p98 | (1ULL << range->n0C) - 1 << range->n04);
                     }
-                    pLocal12->n00 = ((int*)g_00000001481A0B30)[(unsigned int)pLocal18->n02];
+                    backendRange->n00 = ((int*)g_00000001481A0B30)[(unsigned int)range->n02];
                     break;
                 case 7:
-                    pLocal12->n00 = 28;
+                    backendRange->n00 = 28;
                 }
-                pLocal12->n04 = pLocal18->n02;
-                pLocal12->n08 = pLocal18->n04;
-                pLocal12->n0C = pLocal18->n0C;
-                pLocal12->n10 = nLocal16;
-                pLocal12 = (Object_1432F1150_12*)(&pLocal12->n14);
-                nLocal16 += pLocal18->n0C;
+                backendRange->n04 = range->n02;
+                backendRange->n08 = range->n04;
+                backendRange->n0C = range->n0C;
+                backendRange->n10 = entryIndex;
+                backendRange = (Object_1432F1150_12*)(&backendRange->n14);
+                entryIndex += range->n0C;
             }
             break;
         }
@@ -315,40 +316,40 @@ void* sub_00000001432F1150(Object_1432F1150_3* pArg1, Object_1432F1150_17* pArg2
         {
             if (pArg1->n270 >> 28 & 1)
             {
-                pLocal12->n00 = 33;
+                backendRange->n00 = 33;
             }
             else
             {
-                pLocal12->n00 = 32;
+                backendRange->n00 = 32;
             }
-            pLocal12->n04 = pLocal14->n08;
-            pLocal12->n08 = pLocal14->n0C;
-            pLocal12->n0C = 1;
-            pLocal12->n10 = -1;
-            pLocal12 = (Object_1432F1150_12*)(&pLocal12->n14);
+            backendRange->n04 = pLocal14->n08;
+            backendRange->n08 = pLocal14->n0C;
+            backendRange->n0C = 1;
+            backendRange->n10 = -1;
+            backendRange = (Object_1432F1150_12*)(&backendRange->n14);
         }
         }
     }
-    ((unsigned char*)pLocal9->p20)[pArg3->n00] = (unsigned char)((long long)((char*)pLocal12 - (char*)pLocal9->p28) / 20);
-    unsigned int nLocal19 = 0;
-    for (; nLocal19 < pArg3->n10; ++nLocal19)
+    ((unsigned char*)rootSignature->p20)[desc->n00] = (unsigned char)((long long)((char*)backendRange - (char*)rootSignature->p28) / 20);
+    unsigned int i = 0;
+    for (; i < desc->n10; ++i)
     {
-        Object_1432F1150_16* pLocal20 = (Object_1432F1150_16*)((Object_1432F1150_13*)pArg3->p18 + nLocal19);
-        Object_1432F1150_15* pLocal21 = (Object_1432F1150_15*)((Object_1432F1150_14*)pLocal9->p30 + nLocal19);
-        pLocal21->n00 = pLocal20->n28;
-        pLocal21->n04 = pLocal20->n2C;
-        void* pLocal22;
-        sub_00000001432F8BB0(pArg1, &pLocal22, pLocal20, &pLocal21->n08);
-        if (!sub_000000014101F7F0((unsigned char*)(&pLocal22)))
+        Object_1432F1150_16* samplerDesc = (Object_1432F1150_16*)((Object_1432F1150_13*)desc->p18 + i);
+        Object_1432F1150_15* pLocal21 = (Object_1432F1150_15*)((Object_1432F1150_14*)rootSignature->p30 + i);
+        pLocal21->n00 = samplerDesc->n28;
+        pLocal21->n04 = samplerDesc->n2C;
+        void* r;
+        sub_00000001432F8BB0(pArg1, &r, samplerDesc, &pLocal21->n08);
+        if (!sub_000000014101F7F0((unsigned char*)(&r)))
         {
-            pArg2->p00 = pLocal22;
-            sub_0000000143322210(&tLocal10);
+            pArg2->p00 = r;
+            sub_0000000143322210(&guard);
             return pArg2;
         }
     }
-    pArg4->p00 = pLocal9;
-    sub_000000014332CEE0(&tLocal10);
+    outRootSignature->p00 = rootSignature;
+    sub_000000014332CEE0(&guard);
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
-    sub_0000000143322210(&tLocal10);
+    sub_0000000143322210(&guard);
     return pArg2;
 }

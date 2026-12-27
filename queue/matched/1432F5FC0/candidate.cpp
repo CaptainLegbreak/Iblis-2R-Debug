@@ -28,53 +28,54 @@ void* sub_0000000140A26B90(void*, void*);   // 0x0000000140A26B90
 void sub_0000000140A26BD0(void*);   // 0x0000000140A26BD0
 // iblis: differs a destructor, called for a part of the object
 void sub_00000001432F6CA0(void*, void*);   // 0x00000001432F6CA0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001432F74D0(Object_1432F74D0*, void*, void*, int, void*);   // 0x00000001432F74D0
 void sub_00000001432F91A0(void*);   // 0x00000001432F91A0
 void sub_00000001432F91F0(void*);   // 0x00000001432F91F0
 unsigned char sub_0000000143796920(void*, void*, void*);   // 0x0000000143796920
 
 // 0x00000001432F5FC0
-bool sub_00000001432F5FC0(Object_1432F74D0* pArg1, Object_1432F5FC0* pArg2, void* pArg3)
+bool sub_00000001432F5FC0(Object_1432F74D0* pArg1, Object_1432F5FC0* cpuFence_, void* timeout)
 {
-    Object_1432F5FC0* pLocal1 = pArg2;
+    Object_1432F5FC0* cpuFence = cpuFence_;
     if (pArg1->n4D8)
     {
-        if (pLocal1->n18 == 1)
+        if (cpuFence->n18 == 1)
         {
             sub_00000001432F91A0(pArg1);
-            void* pLocal2 = sub_00000001403EE5A0();
-            void* pLocal3 = pLocal2;
-            void* pLocal4 = pLocal3;
-            void* pLocal5;
-            sub_0000000140A26B90(&pLocal5, &pArg1->n548);
+            void* start = sub_00000001403EE5A0();
+            void* pLocal3 = start;
+            void* now = pLocal3;
+            void* l;
+            sub_0000000140A26B90(&l, &pArg1->n548);
             void* pLocal6;
-            while (pLocal1->n18 == 1 && (pLocal6 = sub_000000014068D970(pLocal4, pLocal3), sub_0000000140388CB0((long long)pLocal6, (long long)pArg3)))
+            while (cpuFence->n18 == 1 && (pLocal6 = sub_000000014068D970(now, pLocal3), sub_0000000140388CB0((long long)pLocal6, (long long)timeout)))
             {
-                void* pLocal7 = sub_000000014068D970(pLocal4, pLocal3);
-                void* pLocal8 = sub_000000014068DA70(pArg3, pLocal7);
+                void* pLocal7 = sub_000000014068D970(now, pLocal3);
+                void* pLocal8 = sub_000000014068DA70(timeout, pLocal7);
                 sub_0000000143796920(&pArg1->n550, &pArg1->n548, pLocal8);
                 void* pLocal9 = sub_00000001403EE5A0();
-                pLocal4 = pLocal9;
+                now = pLocal9;
             }
             sub_00000001432F91F0(pArg1);
-            bool bLocal10 = pLocal1->n18 == 2;
-            sub_0000000140A26BD0(&pLocal5);
+            bool bLocal10 = cpuFence->n18 == 2;
+            sub_0000000140A26BD0(&l);
             return bLocal10;
         }
     }
     else
     {
-        void* pLocal11;
-        sub_0000000140A26B90(&pLocal11, &pArg1->n30);
-        int nLocal12 = 0;
-        if (sub_00000001432F74D0(pArg1, pLocal1->p10, &nLocal12, 4, pArg3))
+        void* lock;
+        sub_0000000140A26B90(&lock, &pArg1->n30);
+        int data = 0;
+        if (sub_00000001432F74D0(pArg1, cpuFence->p10, &data, 4, timeout))
         {
             bool bLocal13 = false;
-            sub_0000000140A26BD0(&pLocal11);
+            sub_0000000140A26BD0(&lock);
             return bLocal13;
         }
-        sub_00000001432F6CA0(pArg1, pLocal1);
-        sub_0000000140A26BD0(&pLocal11);
+        sub_00000001432F6CA0(pArg1, cpuFence);
+        sub_0000000140A26BD0(&lock);
     }
     return true;
 }

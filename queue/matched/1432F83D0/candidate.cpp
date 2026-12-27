@@ -30,28 +30,28 @@ void* sub_0000000143350030(void*);   // 0x0000000143350030
 void* sub_0000000143350970(void*);   // 0x0000000143350970
 
 // 0x00000001432F83D0
-void sub_00000001432F83D0(Object_1432F83D0_3* pArg1, Object_1432F83D0* pArg2)
+void sub_00000001432F83D0(Object_1432F83D0_3* pArg1, Object_1432F83D0* queryPool_)
 {
-    Object_1432F83D0* pLocal1 = pArg2;
-    if (pLocal1)
+    Object_1432F83D0* queryPool = queryPool_;
+    if (queryPool)
     {
-        Object_1432F83D0_1* pLocal2 = (Object_1432F83D0_1*)(&pLocal1->n18);
+        Object_1432F83D0_1* pLocal2 = (Object_1432F83D0_1*)(&queryPool->n18);
         Object_1432F83D0_1* pLocal3 = pLocal2;
         for (Object_1432F83D0_1* pLocal4 = pLocal2 + 2; pLocal3 != pLocal4; ++pLocal3)
         {
-            Object_1432F83D0_1* pLocal5 = pLocal3;
-            Object_1432F83D0_1* pLocal6 = pLocal5;
+            Object_1432F83D0_1* queries = pLocal3;
+            Object_1432F83D0_1* pLocal6 = queries;
             Object_1432F83D0_2** pLocal7 = (Object_1432F83D0_2**)sub_0000000143350030(pLocal6);
             for (Object_1432F83D0_2** pLocal8 = (Object_1432F83D0_2**)sub_0000000143350970(pLocal6); pLocal7 != pLocal8; ++pLocal7)
             {
-                Object_1432F83D0_2* pLocal9 = *pLocal7;
-                if (pLocal9)
+                Object_1432F83D0_2* query = *pLocal7;
+                if (query)
                 {
-                    pLocal9->Slot2();
-                    pLocal9 = nullptr;
+                    query->Slot2();
+                    query = nullptr;
                 }
             }
         }
-        sub_0000000143300E50(pArg1->p10, pLocal1);
+        sub_0000000143300E50(pArg1->p10, queryPool);
     }
 }

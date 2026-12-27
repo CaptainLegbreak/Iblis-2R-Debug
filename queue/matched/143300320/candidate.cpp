@@ -47,19 +47,19 @@ struct Object_143300320
 };
 
 // 0x0000000143300320
-bool sub_0000000143300320(Object_143300320* pArg1, Object_143300320_2* pArg2)
+bool sub_0000000143300320(Object_143300320* pArg1, Object_143300320_2* other)
 {
-    if (!pArg1->p00 || !pArg2->p00 || pArg1->n08 != pArg2->n08)
+    if (!pArg1->p00 || !other->p00 || pArg1->n08 != other->n08)
         return false;
-    unsigned char nLocal1 = (unsigned char)(((pArg1->n0C >> 4 & 0xF) < (pArg2->n0C & 0xF) ? 1 : 0) | ((pArg1->n0C & 0xF) > (pArg2->n0C >> 4 & 0xF) ? 1 : 0));
-    unsigned char nLocal2 = (unsigned char)(((pArg1->n0C >> 19 & 0x7FF) < (pArg2->n0C >> 8 & 0x7FF) ? 1 : 0) | ((pArg1->n0C >> 8 & 0x7FF) > (pArg2->n0C >> 19 & 0x7FF) ? 1 : 0));
-    if (nLocal1 | nLocal2)
+    unsigned char differentMips = (unsigned char)(((pArg1->n0C >> 4 & 0xF) < (other->n0C & 0xF) ? 1 : 0) | ((pArg1->n0C & 0xF) > (other->n0C >> 4 & 0xF) ? 1 : 0));
+    unsigned char differentSlices = (unsigned char)(((pArg1->n0C >> 19 & 0x7FF) < (other->n0C >> 8 & 0x7FF) ? 1 : 0) | ((pArg1->n0C >> 8 & 0x7FF) > (other->n0C >> 19 & 0x7FF) ? 1 : 0));
+    if (differentMips | differentSlices)
         return false;
-    Object_143300320_4* pLocal3;
-    pArg1->p00->Slot7(&pLocal3);
-    pLocal3->Slot2();
-    Object_143300320_4* pLocal4;
-    pArg2->p00->Slot7(&pLocal4);
-    pLocal4->Slot2();
-    return pLocal3 == pLocal4;
+    Object_143300320_4* resource;
+    pArg1->p00->Slot7(&resource);
+    resource->Slot2();
+    Object_143300320_4* otherResource;
+    other->p00->Slot7(&otherResource);
+    otherResource->Slot2();
+    return resource == otherResource;
 }

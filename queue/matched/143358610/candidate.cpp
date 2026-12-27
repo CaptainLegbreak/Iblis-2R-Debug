@@ -108,35 +108,35 @@ void sub_000000014337EC20(void*);   // 0x000000014337EC20
 void sub_00000001433918A0(void*);   // 0x00000001433918A0
 
 // 0x0000000143358610
-void* sub_0000000143358610(Object_143358610* pArg1, void* pArg2, Object_143358610_5* pArg3, Object_143358610_9* pArg4)
+void* sub_0000000143358610(Object_143358610* pArg1, void* pArg2, Object_143358610_5* desc, Object_143358610_9* outCBufferView)
 {
-    Object_143358610_3* pLocal1 = (Object_143358610_3*)sub_000000014336DF50(pArg1->p10);
-    Object_143358610_1 tLocal2;
+    Object_143358610_3* constantBufferView = (Object_143358610_3*)sub_000000014336DF50(pArg1->p10);
+    Object_143358610_1 guard;
     Object_143358610_2 tLocal3;
-    sub_0000000143376C80(&tLocal2, sub_0000000143378360(&tLocal3, pArg1, &pLocal1));
-    Object_143358610_4 tLocal4;
-    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&pLocal1->p10), (Object_143353F60_2*)(&tLocal4), sub_0000000142D8FC10(&pArg3->n10)))
+    sub_0000000143376C80(&guard, sub_0000000143378360(&tLocal3, pArg1, &constantBufferView));
+    Object_143358610_4 srvGpuHandle;
+    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&constantBufferView->p10), (Object_143353F60_2*)(&srvGpuHandle), sub_0000000142D8FC10(&desc->n10)))
     {
         void* pLocal6;
         void* pLocal5 = &pLocal6;
         LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateConstantBufferView", ((Object_143358610_6*)sub_000000014101D360((Object_14101D360*)pLocal5, 2))->p00, (void*)"AllocDescriptors Failed");
-        sub_000000014337EC20(&tLocal2);
+        sub_000000014337EC20(&guard);
         return pArg2;
     }
-    Object_143358610_7* pLocal7 = (Object_143358610_7*)pArg3->p00;
-    Object_143358610_8 tLocal8 = {};
-    if (pLocal7)
+    Object_143358610_7* buffer = (Object_143358610_7*)desc->p00;
+    Object_143358610_8 d3dCbvDesc = {};
+    if (buffer)
     {
-        pLocal1->p20 = (char*)pLocal7->p18 + pArg3->n08;
-        tLocal8.n08 = pArg3->n0C;
-        tLocal8.p00 = (char*)pLocal7->p18 + pArg3->n08;
-        pLocal1->p50 = pLocal7->p68;
+        constantBufferView->p20 = (char*)buffer->p18 + desc->n08;
+        d3dCbvDesc.n08 = desc->n0C;
+        d3dCbvDesc.p00 = (char*)buffer->p18 + desc->n08;
+        constantBufferView->p50 = buffer->p68;
     }
-    void* pLocal9 = pLocal1->p10;
-    ((Interface_143358610*)pArg1->p68)->vf17(&tLocal8, pLocal9);
-    pArg4->p00 = pLocal1;
-    sub_00000001433918A0(&tLocal2);
+    void* pLocal9 = constantBufferView->p10;
+    ((Interface_143358610*)pArg1->p68)->vf17(&d3dCbvDesc, pLocal9);
+    outCBufferView->p00 = constantBufferView;
+    sub_00000001433918A0(&guard);
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
-    sub_000000014337EC20(&tLocal2);
+    sub_000000014337EC20(&guard);
     return pArg2;
 }

@@ -57,36 +57,37 @@ struct Interface_1432D3840
 void* sub_00000001432C4B90(void*);   // 0x00000001432C4B90
 void* sub_00000001432C4C70(void*);   // 0x00000001432C4C70
 void* sub_00000001432D3540(void*, void*);   // 0x00000001432D3540
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001432DACE0(void*);   // 0x00000001432DACE0
 void* sub_00000001432DAE80(void*);   // 0x00000001432DAE80
 
 // 0x00000001432D3840
-void* sub_00000001432D3840(Object_1432D3840_2* pArg1, Object_1432D3840* pArg2)
+void* sub_00000001432D3840(Object_1432D3840_2* pArg1, Object_1432D3840* swapChain)
 {
-    void* pLocal2 = sub_00000001432D3540(pArg1, pArg2->p08);
-    if (pLocal2)
+    void* output = sub_00000001432D3540(pArg1, swapChain->p08);
+    if (output)
     {
-        Object_1432D3840_1 tLocal3;
-        ((Interface_1432D3840*)pLocal2)->vf7(&tLocal3);
+        Object_1432D3840_1 outputDesc;
+        ((Interface_1432D3840*)output)->vf7(&outputDesc);
         void* pLocal4 = &pArg1->n28;
         Object_1432D3840_3* pLocal5 = (Object_1432D3840_3*)sub_00000001432C4B90(pLocal4);
         void* pLocal6 = sub_00000001432C4C70(pLocal4);
         for (; pLocal5 != pLocal6; pLocal5 = (Object_1432D3840_3*)(&pLocal5->n08))
         {
-            Object_1432D3840_4* pLocal7 = (Object_1432D3840_4*)pLocal5->p00;
-            void* pLocal8 = &pLocal7->n138;
+            Object_1432D3840_4* gpu = (Object_1432D3840_4*)pLocal5->p00;
+            void* pLocal8 = &gpu->n138;
             Object_1432D3840_5* pLocal9 = (Object_1432D3840_5*)sub_00000001432DACE0(pLocal8);
             void* pLocal10 = sub_00000001432DAE80(pLocal8);
             for (; pLocal9 != pLocal10; pLocal9 = (Object_1432D3840_5*)(&pLocal9->n08))
             {
-                Object_1432D3840_6* pLocal1 = (Object_1432D3840_6*)pLocal9->p00;
-                if (pLocal1->p28 == tLocal3.p58)
+                Object_1432D3840_6* display = (Object_1432D3840_6*)pLocal9->p00;
+                if (display->p28 == outputDesc.p58)
                 {
-                    return pLocal1;
+                    return display;
                 }
             }
         }
-        ((Interface_1432D3840*)pLocal2)->vf2();
+        ((Interface_1432D3840*)output)->vf2();
     }
     return 0;
 }

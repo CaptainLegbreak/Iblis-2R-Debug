@@ -11,9 +11,9 @@ struct Object_14332D370
 void* sub_00000001433088B0(void*, int);   // 0x00000001433088B0
 
 // 0x000000014332D370
-void sub_000000014332D370(void* pArg1, void* pArg2, int nArg3)
+void sub_000000014332D370(void* pArg1, void* buffer, int offset)
 {
-    Object_14332D370* pLocal1 = (Object_14332D370*)sub_00000001433088B0(pArg1, 49);
-    pLocal1->p10 = pArg2;
-    pLocal1->n18 = nArg3;
+    Object_14332D370* cmd = (Object_14332D370*)sub_00000001433088B0(pArg1, 49);
+    cmd->p10 = buffer;
+    cmd->n18 = offset;
 }

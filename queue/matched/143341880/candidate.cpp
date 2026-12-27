@@ -16,11 +16,11 @@ struct Object_143341880
 // 0x0000000143341880
 void sub_0000000143341880(Object_143341880_1* pArg1)
 {
-    Object_143341880* pLocal1;
-    while (pLocal1 = pArg1->p10)
+    Object_143341880* chunk;
+    while (chunk = pArg1->p10)
     {
-        pArg1->p10 = pLocal1->p00;
-        pLocal1->p00 = pArg1->p08;
-        pArg1->p08 = pLocal1;
+        pArg1->p10 = chunk->p00;
+        chunk->p00 = pArg1->p08;
+        pArg1->p08 = chunk;
     }
 }

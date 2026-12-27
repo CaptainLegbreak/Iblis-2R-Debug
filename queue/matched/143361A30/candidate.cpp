@@ -20,13 +20,13 @@ struct Object_143361A30
 };
 
 // 0x0000000143361A30
-void* sub_0000000143361A30(void* pArg1, long long* pArg2, Object_143361A30* pArg3, unsigned int rangeIndex, int nArg5)
+void* sub_0000000143361A30(void* pArg1, long long* pArg2, Object_143361A30* table_, unsigned int rangeIndex, int descIndex)
 {
-    Object_143361A30* table = pArg3;
+    Object_143361A30* table = table_;
 #line 4106 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx12\\dx12_backend.cpp"
     D2_ASSERT(rangeIndex < table->rangeCount);
-    int nLocal1 = table->p40[(unsigned long long)rangeIndex] + nArg5;
-    int nLocal2 = table->p10->n100;
-    *pArg2 = (unsigned long long)(unsigned int)(nLocal1 * nLocal2) + table->n28;
+    int entryIndex = table->p40[(unsigned long long)rangeIndex] + descIndex;
+    int descriptorSize = table->p10->n100;
+    *pArg2 = (unsigned long long)(unsigned int)(entryIndex * descriptorSize) + table->n28;
     return pArg2;
 }

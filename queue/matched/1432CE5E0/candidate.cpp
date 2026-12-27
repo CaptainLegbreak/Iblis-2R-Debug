@@ -31,13 +31,13 @@ void sub_00000001432CC4D0(void*, void*);   // 0x00000001432CC4D0
 void sub_00000001432CC4E0(void*, void*);   // 0x00000001432CC4E0
 
 // 0x00000001432CE5E0
-void sub_00000001432CE5E0(Object_1432CE5E0* pArg1, Object_1432CE5E0_1* pArg2)
+void sub_00000001432CE5E0(Object_1432CE5E0* pArg1, Object_1432CE5E0_1* x)
 {
-    sub_00000001403390D0(&pArg1->n00, &pArg2->n00);
-    sub_00000001432CA110(&pArg1->n08, &pArg2->n08);
-    sub_00000001403390D0(&pArg1->n10, &pArg2->n10);
-    swap(&pArg1->n18, &pArg2->n18);
-    sub_00000001432CC4E0(pArg1, pArg2);
-    sub_00000001432CC4D0(pArg1, pArg2);
-    sub_00000001432CC4C0(pArg1, pArg2);
+    sub_00000001403390D0(&pArg1->n00, &x->n00);
+    sub_00000001432CA110(&pArg1->n08, &x->n08);
+    sub_00000001403390D0(&pArg1->n10, &x->n10);
+    swap(&pArg1->n18, &x->n18);
+    sub_00000001432CC4E0(pArg1, x);
+    sub_00000001432CC4D0(pArg1, x);
+    sub_00000001432CC4C0(pArg1, x);
 }

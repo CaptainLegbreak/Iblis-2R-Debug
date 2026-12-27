@@ -2,26 +2,26 @@
 
 struct Object_14101D360;
 
-void* sub_0000000140344000(void*, void*);   // 0x0000000140344000
+void* Min(void*, void*);   // 0x0000000140344000
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 
 // 0x00000001432C4260
-void* sub_00000001432C4260(Object_14101D360* pArg1, unsigned int* pArg2, void** pArg3, unsigned int nArg4, void** pArg5)
+void* sub_00000001432C4260(Object_14101D360* pArg1, unsigned int* destCount, void** dest, unsigned int sourceCount, void** pArg5)
 {
-    if (pArg3)
+    if (dest)
     {
-        bool bLocal1 = *pArg2 >= nArg4;
-        *pArg2 = *(unsigned int*)sub_0000000140344000(pArg2, &nArg4);
-        for (unsigned int nLocal2 = 0; nLocal2 < *pArg2; ++nLocal2)
+        bool result = *destCount >= sourceCount;
+        *destCount = *(unsigned int*)Min(destCount, &sourceCount);
+        for (unsigned int i = 0; i < *destCount; ++i)
         {
-            pArg3[(unsigned long long)nLocal2] = pArg5[(unsigned long long)nLocal2];
+            dest[(unsigned long long)i] = pArg5[(unsigned long long)i];
         }
-        sub_000000014101D360(pArg1, bLocal1 ? false : true);
+        sub_000000014101D360(pArg1, result ? false : true);
         return pArg1;
     }
     else
     {
-        *pArg2 = nArg4;
+        *destCount = sourceCount;
         sub_000000014101D360(pArg1, 0);
         return pArg1;
     }

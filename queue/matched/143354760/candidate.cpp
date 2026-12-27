@@ -38,16 +38,16 @@ struct Object_143354760_4
 bool sub_0000000143354680(Object_143354680*, unsigned int);   // 0x0000000143354680
 
 // 0x0000000143354760
-bool sub_0000000143354760(Object_143354760_1* pArg1, unsigned int nArg2, Object_143354760_3* pArg3, Object_143354760_4* pArg4)
+bool sub_0000000143354760(Object_143354760_1* pArg1, unsigned int count, Object_143354760_3* cpuHandle, Object_143354760_4* gpuHandle)
 {
-    if (!sub_0000000143354680((Object_143354680*)pArg1, nArg2))
+    if (!sub_0000000143354680((Object_143354680*)pArg1, count))
     {
         return false;
     }
     void* pLocal1 = (char*)pArg1->p10->p10 + ((unsigned int)(pArg1->p10->n48 * pArg1->p18->n100));
-    pArg3->p00 = pLocal1;
+    cpuHandle->p00 = pLocal1;
     void* pLocal2 = (char*)pArg1->p10->p20 + ((unsigned int)(pArg1->p10->n48 * pArg1->p18->n100));
-    pArg4->p00 = pLocal2;
-    pArg1->p10->n48 += nArg2;
+    gpuHandle->p00 = pLocal2;
+    pArg1->p10->n48 += count;
     return true;
 }

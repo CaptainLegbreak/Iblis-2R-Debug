@@ -57,34 +57,34 @@ struct Object_1432CF8C0
 };
 
 // 0x00000001432CF8C0
-void sub_00000001432CF8C0(void* pArg1, Object_1432CF8C0_1* pArg2)
+void sub_00000001432CF8C0(void* pArg1, Object_1432CF8C0_1* swapChain)
 {
-    Object_1432CF8C0* pLocal1 = pArg2->p00;
-    if (pArg2->n38 && pLocal1)
-        pLocal1->Slot10(0, 0);
-    if (pArg2->p10)
+    Object_1432CF8C0* dxgiSwapChain = swapChain->p00;
+    if (swapChain->n38 && dxgiSwapChain)
+        dxgiSwapChain->Slot10(0, 0);
+    if (swapChain->p10)
     {
-        pArg2->p10->Slot2();
-        pArg2->p10 = nullptr;
+        swapChain->p10->Slot2();
+        swapChain->p10 = nullptr;
     }
-    if (pArg2->p18)
+    if (swapChain->p18)
     {
-        pArg2->p18->Slot2();
-        pArg2->p18 = nullptr;
+        swapChain->p18->Slot2();
+        swapChain->p18 = nullptr;
     }
-    if (pArg2->p20)
+    if (swapChain->p20)
     {
-        pArg2->p20->Slot2();
-        pArg2->p20 = nullptr;
+        swapChain->p20->Slot2();
+        swapChain->p20 = nullptr;
     }
-    if (pArg2->p28)
+    if (swapChain->p28)
     {
-        pArg2->p28->Slot2();
-        pArg2->p28 = nullptr;
+        swapChain->p28->Slot2();
+        swapChain->p28 = nullptr;
     }
-    if (pArg2->p00)
+    if (swapChain->p00)
     {
-        pArg2->p00->Slot2();
-        pArg2->p00 = nullptr;
+        swapChain->p00->Slot2();
+        swapChain->p00 = nullptr;
     }
 }

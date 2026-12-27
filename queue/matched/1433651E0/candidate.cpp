@@ -9,9 +9,9 @@ struct Object_1433651E0
 };
 
 // 0x00000001433651E0
-void sub_00000001433651E0(Object_1433651E0* pArg1, void* pArg2)
+void sub_00000001433651E0(Object_1433651E0* barrier, void* pArg2)
 {
-    pArg1->n00 = 2;
-    pArg1->n04 = 0;
-    pArg1->p08 = pArg2;
+    barrier->n00 = 2;
+    barrier->n04 = 0;
+    barrier->p08 = pArg2;
 }

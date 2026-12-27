@@ -46,30 +46,31 @@ void sub_00000001433786E0(void*, void*);   // 0x00000001433786E0
 void sub_000000014337E240(void*);   // 0x000000014337E240
 // iblis: differs the object is seen here through a placeholder type of this unit
 void sub_0000000143383200(void*, void*, void*, int);   // 0x0000000143383200
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143361900
-void* sub_0000000143361900(void* pArg1, void* pArg2, Object_143361900_1* pArg3)
+void* sub_0000000143361900(void* pArg1, void* pArg2, Object_143361900_1* desc)
 {
-    Object_143361900 tLocal1;
-    sub_000000014337E240(&tLocal1);
-    void* pLocal2;
-    sub_00000001433786E0(&pLocal2, &tLocal1);
-    if (pArg3->n00)
+    Object_143361900 sbtSizes;
+    sub_000000014337E240(&sbtSizes);
+    void* CalcRecordSizes;
+    sub_00000001433786E0(&CalcRecordSizes, &sbtSizes);
+    if (desc->n00)
     {
-        sub_0000000143383200(&pLocal2, &tLocal1, pArg3->p08, pArg3->n00);
+        sub_0000000143383200(&CalcRecordSizes, &sbtSizes, desc->p08, desc->n00);
     }
-    if (pArg3->n10)
+    if (desc->n10)
     {
-        sub_0000000143383200(&pLocal2, &tLocal1.n0C, pArg3->p18, pArg3->n10);
+        sub_0000000143383200(&CalcRecordSizes, &sbtSizes.n0C, desc->p18, desc->n10);
     }
-    if (pArg3->n20)
+    if (desc->n20)
     {
-        sub_0000000143383200(&pLocal2, &tLocal1.n18, pArg3->p28, pArg3->n20);
+        sub_0000000143383200(&CalcRecordSizes, &sbtSizes.n18, desc->p28, desc->n20);
     }
-    if (pArg3->n30)
+    if (desc->n30)
     {
-        sub_0000000143383200(&pLocal2, &tLocal1.n24, pArg3->p38, pArg3->n30);
+        sub_0000000143383200(&CalcRecordSizes, &sbtSizes.n24, desc->p38, desc->n30);
     }
-    *(Object_143361900_2*)pArg2 = *(Object_143361900_2*)(&tLocal1);
+    *(Object_143361900_2*)pArg2 = *(Object_143361900_2*)(&sbtSizes);
     return pArg2;
 }

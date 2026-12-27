@@ -4,13 +4,13 @@
 void* Allocate(void*, int, int);   // 0x0000000143341710
 
 // 0x0000000143319880
-void* sub_0000000143319880(void* pArg1, void* pArg2, unsigned int nArg3)
+void* sub_0000000143319880(void* pArg1, void* x, unsigned int n)
 {
-    void* pLocal1 = Allocate(pArg1, nArg3, 1);
-    unsigned int nLocal2 = 0;
-    for (; nLocal2 < nArg3; ++nLocal2)
+    void* p = Allocate(pArg1, n, 1);
+    unsigned int i = 0;
+    for (; i < n; ++i)
     {
-        ((unsigned char*)pLocal1)[nLocal2] = ((unsigned char*)pArg2)[nLocal2];
+        ((unsigned char*)p)[i] = ((unsigned char*)x)[i];
     }
-    return pLocal1;
+    return p;
 }

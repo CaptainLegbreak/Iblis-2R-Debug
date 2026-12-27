@@ -8,10 +8,11 @@ struct Object_143361F20
 };
 
 void sub_0000000143362DD0(void*, void*, void*);   // 0x0000000143362DD0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143361F20
-void sub_0000000143361F20(void* pArg1, void* pArg2, void* pArg3)
+void sub_0000000143361F20(void* pArg1, void* renderTargetView_, void* name)
 {
-    Object_143361F20* pLocal1 = (Object_143361F20*)pArg2;
-    sub_0000000143362DD0(pArg1, pLocal1->p20, pArg3);
+    Object_143361F20* renderTargetView = (Object_143361F20*)renderTargetView_;
+    sub_0000000143362DD0(pArg1, renderTargetView->p20, name);
 }

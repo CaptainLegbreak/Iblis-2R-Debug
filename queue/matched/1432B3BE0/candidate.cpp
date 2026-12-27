@@ -41,17 +41,17 @@ struct Object_1432B3BE0_1
 
 
 // 0x00000001432B3BE0
-void sub_00000001432B3BE0(Object_1432B3BE0* pArg1, Object_1432B3BE0_1* pArg2)
+void sub_00000001432B3BE0(Object_1432B3BE0* pArg1, Object_1432B3BE0_1* desc)
 {
-    ((Bits32_0_16*)&pArg1->n00)->b = pArg2->n14 - 1;
-    ((Bits32_16_16*)&pArg1->n00)->b = pArg2->n18 - 1;
-    ((Bits32_0_4*)&pArg1->n04)->b = (int)pArg2->n00;
-    ((Bits32_4_8*)&pArg1->n04)->b = pArg2->n08;
-    ((Bits32_12_11*)&pArg1->n04)->b = (pArg2->n00 == (E8)8 ? pArg2->n1C : pArg2->n20) - 1;
-    ((Bits32_23_4*)&pArg1->n04)->b = pArg2->n24 - 1;
-    ((Bits32_27_3*)&pArg1->n04)->b = pArg2->n28;
-    ((Bits32_0_5*)&pArg1->n08)->b = pArg2->n04;
-    ((Bits32_5_1*)&pArg1->n08)->b = pArg2->n3C;
-    ((Bits32_6_1*)&pArg1->n08)->b = pArg2->n3D;
-    ((Bits32_7_1*)&pArg1->n08)->b = pArg2->n3E;
+    ((Bits32_0_16*)&pArg1->n00)->b = desc->n14 - 1;
+    ((Bits32_16_16*)&pArg1->n00)->b = desc->n18 - 1;
+    ((Bits32_0_4*)&pArg1->n04)->b = (int)desc->n00;
+    ((Bits32_4_8*)&pArg1->n04)->b = desc->n08;
+    ((Bits32_12_11*)&pArg1->n04)->b = (desc->n00 == (E8)8 ? desc->n1C : desc->n20) - 1;
+    ((Bits32_23_4*)&pArg1->n04)->b = desc->n24 - 1;
+    ((Bits32_27_3*)&pArg1->n04)->b = desc->n28;
+    ((Bits32_0_5*)&pArg1->n08)->b = desc->n04;
+    ((Bits32_5_1*)&pArg1->n08)->b = desc->n3C;
+    ((Bits32_6_1*)&pArg1->n08)->b = desc->n3D;
+    ((Bits32_7_1*)&pArg1->n08)->b = desc->n3E;
 }

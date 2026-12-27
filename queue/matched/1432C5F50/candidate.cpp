@@ -42,26 +42,27 @@ struct ReadGuard_140782640
 };
 void sub_0000000140345650(void*);   // 0x0000000140345650
 void sub_00000001432C5C20(void*, void*);   // 0x00000001432C5C20
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001432C65A0(Object_1432C65A0*, int, void*, ...);   // 0x00000001432C65A0
 extern "C" void* _ReturnAddress(void);
 #pragma intrinsic(_ReturnAddress)
 
 // 0x00000001432C5F50
-void sub_00000001432C5F50(Object_1432C5F50_1* pArg1, void* pArg2)
+void sub_00000001432C5F50(Object_1432C5F50_1* pArg1, void* ptr)
 {
-    if (!pArg2)
+    if (!ptr)
     {
         return;
     }
     Object_1432C5F50 tLocal1;
     ((ReadGuard_140782640*)(&tLocal1))->ReadGuard_140782640::ReadGuard_140782640((ReadWriteLock_140782640*)(&pArg1->n08));
-    Object_1432C5F50_2* pLocal2 = (Object_1432C5F50_2*)pArg1->p50;
-    while (pLocal2)
+    Object_1432C5F50_2* maj = (Object_1432C5F50_2*)pArg1->p50;
+    while (maj)
     {
-        Object_1432C5F50_3* pLocal3 = (Object_1432C5F50_3*)pLocal2->p30;
+        Object_1432C5F50_3* pLocal3 = (Object_1432C5F50_3*)maj->p30;
         while (pLocal3)
         {
-            if (pLocal3->p00 == pArg2)
+            if (pLocal3->p00 == ptr)
             {
                 sub_00000001432C5C20(pArg1, pLocal3);
                 sub_0000000140345650(&tLocal1);
@@ -69,9 +70,9 @@ void sub_00000001432C5F50(Object_1432C5F50_1* pArg1, void* pArg2)
             }
             pLocal3 = (Object_1432C5F50_3*)pLocal3->p20;
         }
-        pLocal2 = (Object_1432C5F50_2*)pLocal2->p10;
+        maj = (Object_1432C5F50_2*)maj->p10;
     }
     ++pArg1->nB4;
-    sub_00000001432C65A0((Object_1432C65A0*)pArg1, 1, (void*)"%s: ERROR: Bad %s(0x%p) called from 0x%p\n", pArg1->p40, (void*)"LibAlloc::Free", pArg2, _ReturnAddress());
+    sub_00000001432C65A0((Object_1432C65A0*)pArg1, 1, (void*)"%s: ERROR: Bad %s(0x%p) called from 0x%p\n", pArg1->p40, (void*)"LibAlloc::Free", ptr, _ReturnAddress());
     sub_0000000140345650(&tLocal1);
 }

@@ -12,12 +12,12 @@ struct Object_1433650F0
 extern int g_00000001481A4510[];   // 0x00000001481A4510
 
 // 0x00000001433650F0
-void* sub_00000001433650F0(Object_1433650F0* pArg1, unsigned char nArg2, unsigned char nArg3)
+void* sub_00000001433650F0(Object_1433650F0* pArg1, unsigned char format, unsigned char stencil)
 {
-    Object_1433650F0 tLocal1;
-    tLocal1.n00 = g_00000001481A4510[(unsigned long long)(unsigned int)nArg2];
-    tLocal1.f04 = 0.0f;
-    tLocal1.n08 = nArg3;
-    *pArg1 = tLocal1;
+    Object_1433650F0 value;
+    value.n00 = g_00000001481A4510[(unsigned long long)(unsigned int)format];
+    value.f04 = 0.0f;
+    value.n08 = stencil;
+    *pArg1 = value;
     return pArg1;
 }

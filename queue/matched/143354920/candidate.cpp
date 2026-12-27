@@ -17,7 +17,7 @@ struct Object_143354920
 void sub_0000000143375800(void*);   // 0x0000000143375800
 
 // 0x0000000143354920
-Object_143354920::Object_143354920(void* pArg2, void* pArg3) : _m0()
+Object_143354920::Object_143354920(void* pArg2, void* memoryManager) : _m0()
 {
     __stosb((unsigned char*)(&this->n10), 0, 16);
     this->p20 = pArg2;
@@ -25,7 +25,7 @@ Object_143354920::Object_143354920(void* pArg2, void* pArg3) : _m0()
     this->n2C = 0;
     if (false)
     {
-        sub_0000000143375800(pArg3);
+        sub_0000000143375800(memoryManager);
     }
     return;
 }

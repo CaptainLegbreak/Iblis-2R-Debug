@@ -23,40 +23,41 @@ struct Object_143312B20_1
 
 int sub_00000001432EAC30(void*, void*);   // 0x00000001432EAC30
 int sub_00000001432EAC60(void*, void*);   // 0x00000001432EAC60
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014330C490(Object_14330C490*, Object_14330C490_4*, int, unsigned int, void*);   // 0x000000014330C490
 
 // 0x0000000143312B20
-void sub_0000000143312B20(Object_143312B20* pArg1, void* pArg2)
+void sub_0000000143312B20(Object_143312B20* pArg1, void* queue)
 {
     if (!pArg1->p240)
     {
         return;
     }
-    unsigned int nLocal1;
-    sub_00000001432EAC30(&nLocal1, pArg1->p240);
-    unsigned int nLocal2;
-    sub_00000001432EAC60(&nLocal2, pArg1->p240);
-    int nLocal3 = nLocal2 - nLocal1;
-    unsigned int nLocal4 = nLocal1;
-    while (nLocal4 <= nLocal2)
+    unsigned int firstSlot;
+    sub_00000001432EAC30(&firstSlot, pArg1->p240);
+    unsigned int lastSlot;
+    sub_00000001432EAC60(&lastSlot, pArg1->p240);
+    int nLocal3 = lastSlot - firstSlot;
+    unsigned int slot = firstSlot;
+    while (slot <= lastSlot)
     {
-        unsigned int nLocal5;
-        if ((long long)pArg1->p240 & 1ULL << nLocal4)
+        unsigned int batchSize;
+        if ((long long)pArg1->p240 & 1ULL << slot)
         {
-            sub_00000001432EAC30(&nLocal5, (void*)((unsigned long long)(~(long long)pArg1->p240) >> nLocal4));
-            unsigned int nLocal6 = nLocal4;
-            for (; nLocal6 < nLocal4 + nLocal5; ++nLocal6)
+            sub_00000001432EAC30(&batchSize, (void*)((unsigned long long)(~(long long)pArg1->p240) >> slot));
+            unsigned int i = slot;
+            for (; i < slot + batchSize; ++i)
             {
                 Object_143312B20_1 tLocal7 = {};
-                *(Object_143312B20_1*)(&pArg1->a160[nLocal6]) = tLocal7;
+                *(Object_143312B20_1*)(&pArg1->a160[i]) = tLocal7;
             }
-            sub_000000014330C490((Object_14330C490*)pArg1, (Object_14330C490_4*)pArg2, nLocal4, nLocal5, &pArg1->a160[nLocal4]);
+            sub_000000014330C490((Object_14330C490*)pArg1, (Object_14330C490_4*)queue, slot, batchSize, &pArg1->a160[slot]);
         }
         else
         {
-            sub_00000001432EAC30(&nLocal5, (void*)((unsigned long long)pArg1->p240 >> nLocal4));
+            sub_00000001432EAC30(&batchSize, (void*)((unsigned long long)pArg1->p240 >> slot));
         }
-        nLocal4 += nLocal5;
+        slot += batchSize;
     }
     pArg1->p240 = 0;
 }

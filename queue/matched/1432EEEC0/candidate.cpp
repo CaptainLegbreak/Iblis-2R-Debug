@@ -22,14 +22,14 @@ void* sub_0000000143303020(void*);   // 0x0000000143303020
 void sub_0000000143340E60(Object_143340E60*, void*);   // 0x0000000143340E60
 
 // 0x00000001432EEEC0
-void* sub_00000001432EEEC0(Object_1432EEEC0_1* pArg1, Object_14101D360* pArg2, void* pArg3, Object_1432EEEC0** pArg4)
+void* sub_00000001432EEEC0(Object_1432EEEC0_1* pArg1, Object_14101D360* pArg2, void* desc, Object_1432EEEC0** outCmdPool)
 {
     if (0)
-        sub_00000001432E67A0(pArg3);
-    Object_1432EEEC0* pLocal1 = (Object_1432EEEC0*)sub_0000000143303020(pArg1->p10);
-    pLocal1->p10 = pArg1;
-    sub_0000000143340E60((Object_143340E60*)(&pLocal1->n18), pArg1->p10);
-    *pArg4 = pLocal1;
+        sub_00000001432E67A0(desc);
+    Object_1432EEEC0* cmdPool = (Object_1432EEEC0*)sub_0000000143303020(pArg1->p10);
+    cmdPool->p10 = pArg1;
+    sub_0000000143340E60((Object_143340E60*)(&cmdPool->n18), pArg1->p10);
+    *outCmdPool = cmdPool;
     sub_000000014101D360(pArg2, 0);
     return pArg2;
 }

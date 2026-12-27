@@ -13,9 +13,9 @@ struct Object_1433545A0
 void* sub_000000014337BF10(void*);   // 0x000000014337BF10
 
 // 0x00000001433545A0
-void* sub_00000001433545A0(Object_1433545A0* pArg1, void* pArg2, void* pArg3)
+void* sub_00000001433545A0(Object_1433545A0* pArg1, void* pArg2, void* memoryManager)
 {
-    pArg1->p00 = pArg3;
+    pArg1->p00 = memoryManager;
     sub_000000014337BF10(&pArg1->n08);
     pArg1->p10 = nullptr;
     pArg1->p18 = pArg2;

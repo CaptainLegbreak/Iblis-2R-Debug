@@ -97,57 +97,57 @@ void sub_0000000143340BF0(void*, void*, int, int, int, int, unsigned char, unsig
 extern int g_00000001481A0340[];   // 0x00000001481A0340
 
 // 0x00000001432F1CA0
-void* sub_00000001432F1CA0(Object_1432F1CA0_1* pArg1, void* pArg2, Object_1432F1CA0* pArg3, Object_1432F1CA0_8* pArg4)
+void* sub_00000001432F1CA0(Object_1432F1CA0_1* pArg1, void* pArg2, Object_1432F1CA0* desc, Object_1432F1CA0_8* outRWBufferView)
 {
-    Object_1432F1CA0_6* pLocal1 = (Object_1432F1CA0_6*)pArg3->p00;
-    Object_1432F1CA0_4* pLocal2 = (Object_1432F1CA0_4*)sub_0000000143303400(pArg1->p10);
+    Object_1432F1CA0_6* pLocal1 = (Object_1432F1CA0_6*)desc->p00;
+    Object_1432F1CA0_4* rwBufferView = (Object_1432F1CA0_4*)sub_0000000143303400(pArg1->p10);
     Object_1432F1CA0_3 tLocal4;
-    Object_1432F1CA0_2 tLocal3;
-    sub_000000014331B6E0(&tLocal3, sub_000000014331DBB0(&tLocal4, pArg1, &pLocal2));
-    Object_1432F1CA0_5 tLocal5 = {};
-    switch (pArg3->n08)
+    Object_1432F1CA0_2 guard;
+    sub_000000014331B6E0(&guard, sub_000000014331DBB0(&tLocal4, pArg1, &rwBufferView));
+    Object_1432F1CA0_5 uavDesc = {};
+    switch (desc->n08)
     {
     case 0:
-        pLocal2->n20 = 0;
-        tLocal5.n04 = 1;
-        tLocal5.n00 = 39;
-        tLocal5.n08 = pArg3->n0C / 4;
-        tLocal5.n0C = pArg3->n10 / 4;
-        tLocal5.n10 = 1;
+        rwBufferView->n20 = 0;
+        uavDesc.n04 = 1;
+        uavDesc.n00 = 39;
+        uavDesc.n08 = desc->n0C / 4;
+        uavDesc.n0C = desc->n10 / 4;
+        uavDesc.n10 = 1;
         break;
     case 1:
-        pLocal2->n20 = 0;
-        tLocal5.n04 = 1;
-        tLocal5.n00 = 0;
-        tLocal5.n08 = pArg3->n0C;
-        tLocal5.n0C = pArg3->n10;
-        tLocal5.n10 = 0;
+        rwBufferView->n20 = 0;
+        uavDesc.n04 = 1;
+        uavDesc.n00 = 0;
+        uavDesc.n08 = desc->n0C;
+        uavDesc.n0C = desc->n10;
+        uavDesc.n10 = 0;
         break;
     case 2:
-        pLocal2->n20 = pArg3->n14;
-        tLocal5.n04 = 1;
-        tLocal5.n00 = g_00000001481A0340[(unsigned int)pArg3->n14];
-        tLocal5.n08 = pArg3->n0C;
-        tLocal5.n0C = pArg3->n10;
-        tLocal5.n10 = 0;
+        rwBufferView->n20 = desc->n14;
+        uavDesc.n04 = 1;
+        uavDesc.n00 = g_00000001481A0340[(unsigned int)desc->n14];
+        uavDesc.n08 = desc->n0C;
+        uavDesc.n0C = desc->n10;
+        uavDesc.n10 = 0;
     }
     void* pLocal6 = 0;
     if (pLocal1)
     {
-        int nLocal7 = ((Interface_1432F1CA0*)pArg1->p58)->vf8(pLocal1->p10, &tLocal5, &pLocal6);
-        if (nLocal7 < 0)
+        int hr = ((Interface_1432F1CA0*)pArg1->p58)->vf8(pLocal1->p10, &uavDesc, &pLocal6);
+        if (hr < 0)
         {
             void* pLocal8;
-            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRWBufferView", ((Object_1432F1CA0_7*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal8, nLocal7))->p00, (void*)"CreateUnorderedAccessView Failed");
-            sub_0000000143322550(&tLocal3);
+            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRWBufferView", ((Object_1432F1CA0_7*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal8, hr))->p00, (void*)"CreateUnorderedAccessView Failed");
+            sub_0000000143322550(&guard);
             return pArg2;
         }
     }
-    sub_0000000143340BF0(&pLocal2->n10, pLocal6, 0, 1, 0, 1, 1, 1);
-    sub_00000001432F6C30(pArg1, (Object_1432F6C30*)pLocal6, pArg3->p18);
-    pArg4->p00 = pLocal2;
-    sub_000000014332D080(&tLocal3);
+    sub_0000000143340BF0(&rwBufferView->n10, pLocal6, 0, 1, 0, 1, 1, 1);
+    sub_00000001432F6C30(pArg1, (Object_1432F6C30*)pLocal6, desc->p18);
+    outRWBufferView->p00 = rwBufferView;
+    sub_000000014332D080(&guard);
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
-    sub_0000000143322550(&tLocal3);
+    sub_0000000143322550(&guard);
     return pArg2;
 }

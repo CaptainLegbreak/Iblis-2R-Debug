@@ -59,13 +59,13 @@ void sub_00000001432CEC40(Object_1432CEC40* pArg1)
         ((Interface_1432CEC40*)pArg1->p100)->vf2();
         pArg1->p100 = 0;
     }
-    Object_1432CEC40_1 tLocal1;
-    if (pArg1->pA0 && ((int (*)(int, void*, void*))pArg1->pA0)(0, g_0000000148198278, sub_00000001432D5980(&tLocal1)) >= 0)
+    Object_1432CEC40_1 dxgiDebug;
+    if (pArg1->pA0 && ((int (*)(int, void*, void*))pArg1->pA0)(0, g_0000000148198278, sub_00000001432D5980(&dxgiDebug)) >= 0)
     {
         OutputDebugStringW((void*)L"ReportLiveObjects:\n");
-        *(Object_1432CEC40_2*)(&tLocal1.n10) = *(Object_1432CEC40_2*)g_0000000148197458;
-        ((Interface_1432CEC40_1*)tLocal1.p00)->vf3(&tLocal1.n10, 7);
-        ((Interface_1432CEC40_1*)tLocal1.p00)->vf2();
+        *(Object_1432CEC40_2*)(&dxgiDebug.n10) = *(Object_1432CEC40_2*)g_0000000148197458;
+        ((Interface_1432CEC40_1*)dxgiDebug.p00)->vf3(&dxgiDebug.n10, 7);
+        ((Interface_1432CEC40_1*)dxgiDebug.p00)->vf2();
     }
     if (pArg1->pB0)
     {

@@ -151,75 +151,75 @@ void sub_0000000143391840(void*);   // 0x0000000143391840
 extern int g_00000001481A4510[];   // 0x00000001481A4510
 
 // 0x000000014335E2A0
-void* sub_000000014335E2A0(Object_14335E2A0_1* pArg1, void* pArg2, Object_14335E2A0* pArg3, Object_14335E2A0_12* pArg4)
+void* sub_000000014335E2A0(Object_14335E2A0_1* pArg1, void* pArg2, Object_14335E2A0* desc, Object_14335E2A0_12* outRWBufferView)
 {
-    Object_14335E2A0_4* pLocal1 = (Object_14335E2A0_4*)pArg3->p00;
-    Object_14335E2A0_5* pLocal2 = (Object_14335E2A0_5*)sub_000000014336E2D0(pArg1->p10);
+    Object_14335E2A0_4* buffer = (Object_14335E2A0_4*)desc->p00;
+    Object_14335E2A0_5* rwBufferView = (Object_14335E2A0_5*)sub_000000014336E2D0(pArg1->p10);
     Object_14335E2A0_3 tLocal4;
-    Object_14335E2A0_2 tLocal3;
-    sub_0000000143376BC0(&tLocal3, sub_00000001433782A0(&tLocal4, pArg1, &pLocal2));
-    void* pLocal5 = pLocal1 ? pLocal1->p10 : 0;
-    int nLocal6 = pLocal1 ? sub_00000001432E9BB0((unsigned int*)(&pLocal1->n20)) : 0;
-    pLocal2->p10 = pLocal5;
-    Object_14335E2A0_6 tLocal7;
-    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&pLocal2->p18), (Object_143353F60_2*)(&tLocal7), sub_0000000142D8FC10(&pArg3->n18)))
+    Object_14335E2A0_2 guard;
+    sub_0000000143376BC0(&guard, sub_00000001433782A0(&tLocal4, pArg1, &rwBufferView));
+    void* resource = buffer ? buffer->p10 : 0;
+    int stride = buffer ? sub_00000001432E9BB0((unsigned int*)(&buffer->n20)) : 0;
+    rwBufferView->p10 = resource;
+    Object_14335E2A0_6 uavGpuHandle;
+    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&rwBufferView->p18), (Object_143353F60_2*)(&uavGpuHandle), sub_0000000142D8FC10(&desc->n18)))
     {
         void* pLocal9;
         void* pLocal8 = &pLocal9;
         LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateRWBufferView", ((Object_14335E2A0_7*)sub_000000014101D360((Object_14101D360*)pLocal8, 2))->p00, (void*)"AllocDescriptors Failed");
-        sub_000000014337EB60(&tLocal3);
+        sub_000000014337EB60(&guard);
         return pArg2;
     }
-    Object_14335E2A0_8 tLocal10 = {};
-    tLocal10.n04 = 1;
-    tLocal10.p18 = 0;
-    switch (pArg3->n08)
+    Object_14335E2A0_8 uavDesc = {};
+    uavDesc.n04 = 1;
+    uavDesc.p18 = 0;
+    switch (desc->n08)
     {
     case 0:
-        pLocal2->n38 = 0;
-        tLocal10.n00 = 39;
-        tLocal10.p08 = (void*)(unsigned long long)(pArg3->n0C / 4);
-        tLocal10.n10 = pArg3->n10 / 4;
-        tLocal10.n14 = 0;
-        tLocal10.n20 = 1;
+        rwBufferView->n38 = 0;
+        uavDesc.n00 = 39;
+        uavDesc.p08 = (void*)(unsigned long long)(desc->n0C / 4);
+        uavDesc.n10 = desc->n10 / 4;
+        uavDesc.n14 = 0;
+        uavDesc.n20 = 1;
         break;
     case 1:
-        pLocal2->n38 = 0;
-        tLocal10.n00 = 0;
-        tLocal10.p08 = (void*)(unsigned long long)pArg3->n0C;
-        tLocal10.n10 = pArg3->n10;
-        tLocal10.n14 = nLocal6;
-        tLocal10.n20 = 0;
+        rwBufferView->n38 = 0;
+        uavDesc.n00 = 0;
+        uavDesc.p08 = (void*)(unsigned long long)desc->n0C;
+        uavDesc.n10 = desc->n10;
+        uavDesc.n14 = stride;
+        uavDesc.n20 = 0;
         break;
     case 2:
-        pLocal2->n38 = pArg3->n14;
-        tLocal10.n00 = g_00000001481A4510[(unsigned int)pArg3->n14];
-        tLocal10.p08 = (void*)(unsigned long long)pArg3->n0C;
-        tLocal10.n10 = pArg3->n10;
-        tLocal10.n14 = 0;
-        tLocal10.n20 = 0;
+        rwBufferView->n38 = desc->n14;
+        uavDesc.n00 = g_00000001481A4510[(unsigned int)desc->n14];
+        uavDesc.p08 = (void*)(unsigned long long)desc->n0C;
+        uavDesc.n10 = desc->n10;
+        uavDesc.n14 = 0;
+        uavDesc.n20 = 0;
     }
-    void* pLocal11 = pLocal2->p18;
-    ((Interface_14335E2A0*)pArg1->p68)->vf19(pLocal5, 0, &tLocal10, pLocal11);
+    void* pLocal11 = rwBufferView->p18;
+    ((Interface_14335E2A0*)pArg1->p68)->vf19(resource, 0, &uavDesc, pLocal11);
     Object_14335E2A0_9 tLocal12;
-    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->nA00), 1, (Object_143353F60_1*)(&tLocal12.p08), (Object_143353F60_2*)(&pLocal2->n28), sub_0000000142D8FC10(&pArg3->n18)))
+    if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->nA00), 1, (Object_143353F60_1*)(&tLocal12.p08), (Object_143353F60_2*)(&rwBufferView->n28), sub_0000000142D8FC10(&desc->n18)))
     {
         void* pLocal13 = &tLocal12;
         LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateRWBufferView", ((Object_14335E2A0_7*)sub_000000014101D360((Object_14101D360*)pLocal13, 2))->p00, (void*)"AllocDescriptors Failed");
-        sub_000000014337EB60(&tLocal3);
+        sub_000000014337EB60(&guard);
         return pArg2;
     }
-    void* pLocal14 = pLocal2->p18;
+    void* pLocal14 = rwBufferView->p18;
     void* pLocal15 = tLocal12.p08;
     ((void (*)(void*, int, void*, void*, int))pArg1->p68->p00->pC0)(&pArg1->p68->p00, 1, pLocal15, pLocal14, 0);
-    sub_0000000143323350((Object_143323350*)(&pLocal2->n40), (void**)(&pArg3->n18));
-    if (pLocal1)
+    sub_0000000143323350((Object_143323350*)(&rwBufferView->n40), (void**)(&desc->n18));
+    if (buffer)
     {
-        pLocal2->p68 = pLocal1->p68;
+        rwBufferView->p68 = buffer->p68;
     }
-    pArg4->p00 = pLocal2;
-    sub_0000000143391840(&tLocal3);
+    outRWBufferView->p00 = rwBufferView;
+    sub_0000000143391840(&guard);
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
-    sub_000000014337EB60(&tLocal3);
+    sub_000000014337EB60(&guard);
     return pArg2;
 }

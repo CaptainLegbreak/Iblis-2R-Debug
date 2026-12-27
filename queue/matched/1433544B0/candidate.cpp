@@ -32,22 +32,24 @@ void* sub_0000000143377570(void*);   // 0x0000000143377570
 void* sub_000000014337BED0(void*, void*);   // 0x000000014337BED0
 bool sub_0000000143396A60(void*);   // 0x0000000143396A60
 void* sub_00000001433A1BC0(void*);   // 0x00000001433A1BC0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001433A2A40(void*, void*);   // 0x00000001433A2A40
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001433544B0
 void sub_00000001433544B0(Object_1433544B0* pArg1)
 {
-    void* pLocal1;
-    sub_000000014337BED0(&pLocal1, sub_0000000143377570(&pArg1->nE8));
-    while (!sub_0000000143396A60(&pLocal1))
+    void* pages;
+    sub_000000014337BED0(&pages, sub_0000000143377570(&pArg1->nE8));
+    while (!sub_0000000143396A60(&pages))
     {
-        Object_1433544B0_1* pLocal2 = (Object_1433544B0_1*)sub_00000001433A1BC0(&pLocal1);
-        sub_0000000143354060(pArg1, (Object_143354060*)(&pLocal2->t10));
+        Object_1433544B0_1* page = (Object_1433544B0_1*)sub_00000001433A1BC0(&pages);
+        sub_0000000143354060(pArg1, (Object_143354060*)(&page->t10));
         Object_1433544B0_2 tLocal3 = {};
-        pLocal2->t10 = tLocal3;
+        page->t10 = tLocal3;
         Object_1433544B0_3 tLocal4 = {};
-        pLocal2->t20 = tLocal4;
-        pLocal2->n44 = 0;
-        sub_00000001433A2A40(&pArg1->nE8, pLocal2);
+        page->t20 = tLocal4;
+        page->n44 = 0;
+        sub_00000001433A2A40(&pArg1->nE8, page);
     }
 }

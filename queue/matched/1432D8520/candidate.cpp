@@ -17,27 +17,27 @@ struct Object_1432D8520_2
     char _unk0x00[0x2];
 };
 
-void* sub_0000000140344000(void*, void*);   // 0x0000000140344000
+void* Min(void*, void*);   // 0x0000000140344000
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 
 // 0x00000001432D8520
-void* sub_00000001432D8520(void* pArg1, Object_1432D8520* pArg2, void* pArg3, unsigned int nArg4, void* pArg5)
+void* sub_00000001432D8520(void* pArg1, Object_1432D8520* destCount, void* dest, unsigned int sourceCount, void* pArg5)
 {
-    if (pArg3)
+    if (dest)
     {
-        bool nLocal1 = pArg2->n00 >= nArg4;
-        pArg2->n00 = ((Object_1432D8520_1*)sub_0000000140344000(pArg2, &nArg4))->n00;
-        unsigned int nLocal2 = 0;
-        for (; nLocal2 < pArg2->n00; ++nLocal2)
+        bool result = destCount->n00 >= sourceCount;
+        destCount->n00 = ((Object_1432D8520_1*)Min(destCount, &sourceCount))->n00;
+        unsigned int i = 0;
+        for (; i < destCount->n00; ++i)
         {
-            *(Object_1432D8520_2*)&((unsigned short*)pArg3)[nLocal2] = *(Object_1432D8520_2*)&((unsigned short*)pArg5)[nLocal2];
+            *(Object_1432D8520_2*)&((unsigned short*)dest)[i] = *(Object_1432D8520_2*)&((unsigned short*)pArg5)[i];
         }
-        sub_000000014101D360((Object_14101D360*)pArg1, nLocal1 ? false : true);
+        sub_000000014101D360((Object_14101D360*)pArg1, result ? false : true);
         return pArg1;
     }
     else
     {
-        pArg2->n00 = nArg4;
+        destCount->n00 = sourceCount;
         sub_000000014101D360((Object_14101D360*)pArg1, 0);
         return pArg1;
     }

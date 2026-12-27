@@ -15,12 +15,12 @@ struct Object_1432F6C30
 extern char g_0000000148197518[];   // 0x0000000148197518
 
 // 0x00000001432F6C30
-void sub_00000001432F6C30(void* pArg1, Object_1432F6C30* pArg2, void* pArg3)
+void sub_00000001432F6C30(void* pArg1, Object_1432F6C30* object, void* pArg3)
 {
-    void* pLocal1 = pArg3;
-    if (pArg2 && pLocal1)
+    void* name = pArg3;
+    if (object && name)
     {
-        int nLocal2 = strlen((const char*)pLocal1);
-        pArg2->Slot5(g_0000000148197518, nLocal2, pLocal1);
+        int len = strlen((const char*)name);
+        object->Slot5(g_0000000148197518, len, name);
     }
 }

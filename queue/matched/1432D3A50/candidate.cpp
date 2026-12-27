@@ -85,37 +85,38 @@ struct Interface_1432D3A50_1
 
 extern char g_0000000148198400[];   // 0x0000000148198400
 void* sub_00000001432D3540(void*, void*);   // 0x00000001432D3540
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001432D5A00(void*);   // 0x00000001432D5A00
 
 // 0x00000001432D3A50
-void sub_00000001432D3A50(void* pArg1, Object_1432D3A50_2* pArg2, Object_1432D3A50_4* pArg3)
+void sub_00000001432D3A50(void* pArg1, Object_1432D3A50_2* swapChain, Object_1432D3A50_4* info)
 {
     Object_1432D3A50 tLocal1 = {};
-    *(Object_1432D3A50*)pArg3 = tLocal1;
-    void* pLocal2 = sub_00000001432D3540(pArg1, pArg2->p08);
-    if (pLocal2)
+    *(Object_1432D3A50*)info = tLocal1;
+    void* output = sub_00000001432D3540(pArg1, swapChain->p08);
+    if (output)
     {
-        void* pLocal3;
-        if (((Interface_1432D3A50*)pLocal2)->vf0(g_0000000148198400, sub_00000001432D5A00(&pLocal3)) >= 0)
+        void* output6;
+        if (((Interface_1432D3A50*)output)->vf0(g_0000000148198400, sub_00000001432D5A00(&output6)) >= 0)
         {
-            Object_1432D3A50_3 tLocal4;
-            if (((Interface_1432D3A50_1*)pLocal3)->vf27(&tLocal4) >= 0)
+            Object_1432D3A50_3 outputDesc;
+            if (((Interface_1432D3A50_1*)output6)->vf27(&outputDesc) >= 0)
             {
-                pArg3->n00 = tLocal4.n64 == 12 || tLocal4.n64 == 1 ? 1 : 0;
-                pArg3->f04 = tLocal4.f88;
-                pArg3->f08 = tLocal4.f8C;
-                pArg3->f0C = tLocal4.f90;
-                pArg3->f10 = tLocal4.a68[0];
-                pArg3->f14 = tLocal4.a68[1];
-                pArg3->f18 = tLocal4.a70[0];
-                pArg3->f1C = tLocal4.a70[1];
-                pArg3->f20 = tLocal4.a78[0];
-                pArg3->f24 = tLocal4.a78[1];
-                pArg3->f28 = tLocal4.a80[0];
-                pArg3->f2C = tLocal4.a80[1];
+                info->n00 = outputDesc.n64 == 12 || outputDesc.n64 == 1 ? 1 : 0;
+                info->f04 = outputDesc.f88;
+                info->f08 = outputDesc.f8C;
+                info->f0C = outputDesc.f90;
+                info->f10 = outputDesc.a68[0];
+                info->f14 = outputDesc.a68[1];
+                info->f18 = outputDesc.a70[0];
+                info->f1C = outputDesc.a70[1];
+                info->f20 = outputDesc.a78[0];
+                info->f24 = outputDesc.a78[1];
+                info->f28 = outputDesc.a80[0];
+                info->f2C = outputDesc.a80[1];
             }
-            ((Interface_1432D3A50_1*)pLocal3)->vf2();
+            ((Interface_1432D3A50_1*)output6)->vf2();
         }
-        ((Interface_1432D3A50*)pLocal2)->vf2();
+        ((Interface_1432D3A50*)output)->vf2();
     }
 }

@@ -123,16 +123,16 @@ void sub_000000014337E200(void*);   // 0x000000014337E200
 extern int g_00000001481A4E30[];   // 0x00000001481A4E30
 
 // 0x0000000143361750
-void* sub_0000000143361750(Object_143361750_2* pArg1, void* pArg2, Object_143361750* pArg3)
+void* sub_0000000143361750(Object_143361750_2* pArg1, void* pArg2, Object_143361750* inputs)
 {
-    int nLocal1 = sub_00000001433653D0(pArg3->n00, 0);
-    Object_143361750_1 tLocal2 = {};
-    tLocal2.n00 = 0;
-    tLocal2.n04 = nLocal1;
-    tLocal2.n08 = pArg3->n14;
-    tLocal2.n0C = g_00000001481A4E30[(unsigned int)pArg3->n04];
+    int buildFlags = sub_00000001433653D0(inputs->n00, 0);
+    Object_143361750_1 d3dInputs = {};
+    d3dInputs.n00 = 0;
+    d3dInputs.n04 = buildFlags;
+    d3dInputs.n08 = inputs->n14;
+    d3dInputs.n0C = g_00000001481A4E30[(unsigned int)inputs->n04];
     Object_143361750_3 tLocal3;
-    ((Interface_143361750*)pArg1->p98)->vf63(&tLocal2, &tLocal3);
+    ((Interface_143361750*)pArg1->p98)->vf63(&d3dInputs, &tLocal3);
     Object_143361750_4 tLocal4;
     sub_000000014337E200(&tLocal4);
     tLocal4.n00 = *(int*)((char*)&tLocal3 + 0);

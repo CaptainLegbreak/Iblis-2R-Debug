@@ -28,10 +28,10 @@ struct Object_1433628E0
 };
 
 // 0x00000001433628E0
-void sub_00000001433628E0(void* pArg1, Object_1433628E0* pArg2)
+void sub_00000001433628E0(void* pArg1, Object_1433628E0* cmdPool_)
 {
-    Object_1433628E0* pLocal1 = pArg2;
-    int nLocal2 = pLocal1->p10->Slot8();
+    Object_1433628E0* cmdPool = cmdPool_;
+    int nLocal2 = cmdPool->p10->Slot8();
 #line 4455 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx12\\dx12_backend.cpp"
     D2_ASSERT_TEXT(nLocal2 >= 0, "SUCCEEDED(hr)");
 }

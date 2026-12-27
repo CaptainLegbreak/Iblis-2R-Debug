@@ -21,17 +21,17 @@ void sub_00000001432F84F0(void*, void*);   // 0x00000001432F84F0
 // iblis: differs this caller does not show the class behind the pointer
 
 // 0x00000001432F4370
-void sub_00000001432F4370(void* pArg1, Object_1432F4370* pArg2)
+void sub_00000001432F4370(void* pArg1, Object_1432F4370* queryPool_)
 {
-    Object_1432F4370* pLocal1 = pArg2;
-    if (Byte(pLocal1->n10) == Byte(0))
+    Object_1432F4370* queryPool = queryPool_;
+    if (Byte(queryPool->n10) == Byte(0))
     {
-        sub_00000001432F83D0(pArg1, pArg2);
+        sub_00000001432F83D0(pArg1, queryPool_);
         return;
     }
-    if (Byte(pLocal1->n10) == Byte(1))
+    if (Byte(queryPool->n10) == Byte(1))
     {
-        sub_00000001432F84F0(pArg1, pArg2);
+        sub_00000001432F84F0(pArg1, queryPool_);
         return;
     }
 #line 2467 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx11\\dx11_backend.cpp"

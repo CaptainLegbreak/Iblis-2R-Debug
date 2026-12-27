@@ -115,32 +115,32 @@ void* sub_000000014336DB40(void*);   // 0x000000014336DB40
 void* sub_000000014336E250(void*);   // 0x000000014336E250
 
 // 0x0000000143359E60
-void* sub_0000000143359E60(Object_143359E60_2* pArg1, void* pArg2, Object_143359E60* pArg3, Object_143359E60_5* pArg4)
+void* sub_0000000143359E60(Object_143359E60_2* pArg1, void* pArg2, Object_143359E60* desc, Object_143359E60_5* outQueryPool)
 {
-    void* pLocal1 = 0;
-    Object_143359E60_1 tLocal3 = {};
-    int nLocal2 = 0;
-    if (pArg3->n00 == E8())
+    void* queryHeap = 0;
+    Object_143359E60_1 heapDesc = {};
+    int d3dType = 0;
+    if (desc->n00 == E8())
     {
-        nLocal2 = 0;
-        tLocal3.n00 = 0;
-        tLocal3.n04 = pArg3->n04;
+        d3dType = 0;
+        heapDesc.n00 = 0;
+        heapDesc.n04 = desc->n04;
     }
     else
     {
-        if (pArg3->n00 == (E8)1)
+        if (desc->n00 == (E8)1)
         {
-            nLocal2 = 2;
-            tLocal3.n00 = 1;
-            tLocal3.n04 = pArg3->n04 << 1;
+            d3dType = 2;
+            heapDesc.n00 = 1;
+            heapDesc.n04 = desc->n04 << 1;
         }
         else
         {
-            if (pArg3->n00 == (E8)2)
+            if (desc->n00 == (E8)2)
             {
-                nLocal2 = 3;
-                tLocal3.n00 = 2;
-                tLocal3.n04 = pArg3->n04 << 1;
+                d3dType = 3;
+                heapDesc.n00 = 2;
+                heapDesc.n04 = desc->n04 << 1;
             }
             else
             {
@@ -151,19 +151,19 @@ void* sub_0000000143359E60(Object_143359E60_2* pArg1, void* pArg2, Object_143359
             }
         }
     }
-    int nLocal4 = ((Interface_143359E60*)pArg1->p68)->vf39(&tLocal3, g_00000001481AB108, sub_000000014336DB40(&pLocal1));
-    if (nLocal4 < 0)
+    int hr = ((Interface_143359E60*)pArg1->p68)->vf39(&heapDesc, g_00000001481AB108, sub_000000014336DB40(&queryHeap));
+    if (hr < 0)
     {
         void* pLocal5;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateQueryPool", ((Object_143359E60_3*)sub_0000000143362D60((Object_143362D60*)pArg1, &pLocal5, nLocal4))->p00, (void*)"CreateQueryHeap Failed");
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateQueryPool", ((Object_143359E60_3*)sub_0000000143362D60((Object_143362D60*)pArg1, &pLocal5, hr))->p00, (void*)"CreateQueryHeap Failed");
         return pArg2;
     }
-    Object_143359E60_4* pLocal6 = (Object_143359E60_4*)sub_000000014336E250(pArg1->p10);
-    pLocal6->n10 = (unsigned char)pArg3->n00;
-    pLocal6->n14 = nLocal2;
-    pLocal6->p18 = pLocal1;
-    sub_0000000143362DD0(pArg1, (Target_143362DD0*)pLocal6->p18, (char const*)pArg3->p08);
-    pArg4->p00 = pLocal6;
+    Object_143359E60_4* pool = (Object_143359E60_4*)sub_000000014336E250(pArg1->p10);
+    pool->n10 = (unsigned char)desc->n00;
+    pool->n14 = d3dType;
+    pool->p18 = queryHeap;
+    sub_0000000143362DD0(pArg1, (Target_143362DD0*)pool->p18, (char const*)desc->p08);
+    outQueryPool->p00 = pool;
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
     return pArg2;
 }

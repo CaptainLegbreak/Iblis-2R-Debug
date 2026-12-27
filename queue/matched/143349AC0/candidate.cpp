@@ -55,35 +55,36 @@ void* sub_000000014331C140(void*, void*, void*);   // 0x000000014331C140
 void sub_0000000143340EB0(void*);   // 0x0000000143340EB0
 bool sub_0000000143341060(void*);   // 0x0000000143341060
 void sub_0000000143345B20(void*, int, void*);   // 0x0000000143345B20
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143348940(void*, int, int, void*);   // 0x0000000143348940
 
 // 0x0000000143349AC0
-void sub_0000000143349AC0(Object_143349AC0* pArg1, void* pArg2)
+void sub_0000000143349AC0(Object_143349AC0* pArg1, void* context)
 {
     if (!pArg1->n2024)
     {
         return;
     }
-    unsigned int nLocal1 = 0;
-    for (; nLocal1 < pArg1->n2024; ++nLocal1)
+    unsigned int i = 0;
+    for (; i < pArg1->n2024; ++i)
     {
-        unsigned int nLocal2 = pArg1->n2020 + nLocal1;
-        if (sub_0000000143341060(&pArg1->a1818[nLocal2]))
+        unsigned int slot = pArg1->n2020 + i;
+        if (sub_0000000143341060(&pArg1->a1818[slot]))
         {
-            if (sub_000000014331C140(pArg1->p1800, (Object_143349AC0_2*)pArg1->p1800 + pArg1->n1810, &nLocal2) == (Object_143349AC0_2*)pArg1->p1800 + pArg1->n1810 && sub_000000014331C140(pArg1->p1808, (Object_143349AC0_3*)pArg1->p1808 + pArg1->n1814, &nLocal2) == (Object_143349AC0_3*)pArg1->p1808 + pArg1->n1814)
+            if (sub_000000014331C140(pArg1->p1800, (Object_143349AC0_2*)pArg1->p1800 + pArg1->n1810, &slot) == (Object_143349AC0_2*)pArg1->p1800 + pArg1->n1810 && sub_000000014331C140(pArg1->p1808, (Object_143349AC0_3*)pArg1->p1808 + pArg1->n1814, &slot) == (Object_143349AC0_3*)pArg1->p1808 + pArg1->n1814)
             {
                 Object_143349AC0_5 tLocal3;
-                *(Object_143349AC0_4*)(&tLocal3) = *(Object_143349AC0_4*)(&pArg1->a1818[nLocal2]);
-                tLocal3.n10 = nLocal2;
+                *(Object_143349AC0_4*)(&tLocal3) = *(Object_143349AC0_4*)(&pArg1->a1818[slot]);
+                tLocal3.n10 = slot;
                 *(Object_143349AC0_6*)((Object_143349AC0_2*)pArg1->p1800 + pArg1->n1810) = *(Object_143349AC0_6*)(&tLocal3);
                 ++pArg1->n1810;
             }
-            sub_0000000143340EB0(&pArg1->a1818[nLocal2]);
-            sub_0000000143345B20(pArg1, nLocal2, &pArg1->a1818[nLocal2]);
+            sub_0000000143340EB0(&pArg1->a1818[slot]);
+            sub_0000000143345B20(pArg1, slot, &pArg1->a1818[slot]);
         }
     }
-    Object_143349AC0_7 tLocal4 = {};
-    sub_0000000143348940(pArg2, pArg1->n2020, pArg1->n2024, &tLocal4);
+    Object_143349AC0_7 nullViews = {};
+    sub_0000000143348940(context, pArg1->n2020, pArg1->n2024, &nullViews);
     pArg1->n2020 = 0;
     pArg1->n2024 = 0;
 }

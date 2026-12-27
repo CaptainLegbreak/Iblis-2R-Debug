@@ -19,9 +19,9 @@ struct Object_1433549E0
 unsigned char sub_0000000143353F60(Object_143353F60*, int, Object_143353F60_1*, Object_143353F60_2*, void*);   // 0x0000000143353F60
 
 // 0x00000001433549E0
-bool sub_00000001433549E0(Object_1433549E0* pArg1, int nArg2)
+bool sub_00000001433549E0(Object_1433549E0* pArg1, int count)
 {
     if (!pArg1->p08 && !sub_0000000143353F60(pArg1->p20, pArg1->n28, (Object_143353F60_1*)(&pArg1->n00), (Object_143353F60_2*)(&pArg1->n10), (void*)"BundleDescriptorStorage"))
         return false;
-    return pArg1->n2C + nArg2 <= pArg1->n28;
+    return pArg1->n2C + count <= pArg1->n28;
 }

@@ -32,14 +32,14 @@ bool sub_00000001433410A0(void*);   // 0x00000001433410A0
 extern "C" __declspec(dllimport) void WaitForSingleObjectEx(void*, int, int);
 
 // 0x00000001432F65D0
-void* sub_00000001432F65D0(void* pArg1, Object_1432F65D0_1* pArg2, Object_1432F65D0* pArg3)
+void* sub_00000001432F65D0(void* pArg1, Object_1432F65D0_1* pArg2, Object_1432F65D0* swapChain_)
 {
-    Object_1432F65D0* pLocal1 = pArg3;
-    if (pLocal1->p40)
-        WaitForSingleObjectEx(pLocal1->p40, 1000, 1);
-    pArg2->p00 = &pLocal1->n98;
-    pArg2->p08 = &pLocal1->nC0;
-    pArg2->p10 = sub_0000000143341060(&pLocal1->n110) ? &pLocal1->n100 : nullptr;
-    pArg2->p18 = sub_00000001433410A0(&pLocal1->n130) ? &pLocal1->n120 : nullptr;
+    Object_1432F65D0* swapChain = swapChain_;
+    if (swapChain->p40)
+        WaitForSingleObjectEx(swapChain->p40, 1000, 1);
+    pArg2->p00 = &swapChain->n98;
+    pArg2->p08 = &swapChain->nC0;
+    pArg2->p10 = sub_0000000143341060(&swapChain->n110) ? &swapChain->n100 : nullptr;
+    pArg2->p18 = sub_00000001433410A0(&swapChain->n130) ? &swapChain->n120 : nullptr;
     return pArg2;
 }

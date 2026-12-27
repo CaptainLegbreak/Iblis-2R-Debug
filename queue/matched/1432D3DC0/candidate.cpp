@@ -5,15 +5,15 @@
 extern int g_00000001481977E0[];   // 0x00000001481977E0
 
 // 0x00000001432D3DC0
-int sub_00000001432D3DC0(unsigned char nArg1)
+int sub_00000001432D3DC0(unsigned char f)
 {
-    switch (nArg1)
+    switch (f)
     {
     case 32:
         return 28;
     case 37:
         return 87;
     default:
-        return g_00000001481977E0[nArg1];
+        return g_00000001481977E0[f];
     }
 }

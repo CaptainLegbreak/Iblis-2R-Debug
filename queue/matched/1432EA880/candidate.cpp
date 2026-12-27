@@ -15,14 +15,14 @@ int sub_00000001432B1720(int);   // 0x00000001432B1720
 int sub_00000001433C7FD0(unsigned char);   // 0x00000001433C7FD0
 
 // 0x00000001432EA880
-int sub_00000001432EA880(Object_1432EA880* pArg1)
+int sub_00000001432EA880(Object_1432EA880* desc)
 {
-    int nLocal1 = 0;
-    if (sub_00000001430C3A80(sub_00000001430C3AB0(pArg1->n04, 1)))
-        nLocal1 |= 8;
-    if (sub_00000001430C3A80(sub_00000001430C3AB0(pArg1->n04, 2)))
-        nLocal1 |= 128;
-    if (sub_00000001430C3A80(sub_00000001430C3AB0(pArg1->n04, 4)))
-        nLocal1 |= sub_00000001432B1720(pmGetFormatTypeFlags(sub_00000001433C7FD0(pArg1->n08), 32)) ? 64 : 32;
-    return nLocal1;
+    int bindFlags = 0;
+    if (sub_00000001430C3A80(sub_00000001430C3AB0(desc->n04, 1)))
+        bindFlags |= 8;
+    if (sub_00000001430C3A80(sub_00000001430C3AB0(desc->n04, 2)))
+        bindFlags |= 128;
+    if (sub_00000001430C3A80(sub_00000001430C3AB0(desc->n04, 4)))
+        bindFlags |= sub_00000001432B1720(pmGetFormatTypeFlags(sub_00000001433C7FD0(desc->n08), 32)) ? 64 : 32;
+    return bindFlags;
 }

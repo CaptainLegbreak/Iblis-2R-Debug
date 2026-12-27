@@ -72,39 +72,39 @@ void* sub_00000001432C99C0(Object_1432C99C0*, void*, void*);   // 0x00000001432C
 void* sub_00000001432CB870(Object_1432CB870_3*, Object_1432CB870_1*, unsigned char);   // 0x00000001432CB870
 
 // 0x00000001432C8B50
-void* sub_00000001432C8B50(void* pArg1, Object_1432C8B50_7* pArg2, void* pArg3, unsigned char nArg4, void* pArg5, void* pArg6, Object_1432C8B50_4* pArg7, unsigned char nArg8)
+void* sub_00000001432C8B50(void* pArg1, Object_1432C8B50_7* pArg2, void* gpu, unsigned char api, void* apiInstance, void* desc, Object_1432C8B50_4* pArg7, unsigned char logErrors)
 {
-    Object_1432C8B50* pLocal1 = (Object_1432C8B50*)sub_00000001432C8680((Object_1432C8680_1*)pArg1, pArg3, nArg4);
-    bool nLocal2 = !pLocal1;
+    Object_1432C8B50* pLocal1 = (Object_1432C8B50*)sub_00000001432C8680((Object_1432C8680_1*)pArg1, gpu, api);
+    bool firstCheck = !pLocal1;
     if (!pLocal1)
     {
-        pLocal1 = (Object_1432C8B50*)sub_00000001432CB870((Object_1432CB870_3*)pArg1, (Object_1432CB870_1*)pArg3, nArg4);
+        pLocal1 = (Object_1432C8B50*)sub_00000001432CB870((Object_1432CB870_3*)pArg1, (Object_1432CB870_1*)gpu, api);
     }
-    void* pLocal3;
-    sub_000000014101D360((Object_14101D360*)(&pLocal3), 1);
-    if (nLocal2 || pLocal1->n11)
+    void* result;
+    sub_000000014101D360((Object_14101D360*)(&result), 1);
+    if (firstCheck || pLocal1->n11)
     {
         Object_1432C8B50_2 tLocal4;
-        pLocal3 = ((Object_1432C8B50_1*)((Interface_1432C8B50*)pArg5)->vf2(&tLocal4, pArg3, pArg6, pArg7, pLocal1))->p00;
-        if (sub_000000014101F7F0((unsigned char*)(&pLocal3)))
+        result = ((Object_1432C8B50_1*)((Interface_1432C8B50*)apiInstance)->vf2(&tLocal4, gpu, desc, pArg7, pLocal1))->p00;
+        if (sub_000000014101F7F0((unsigned char*)(&result)))
         {
             Object_1432C8B50_3 tLocal5;
             sub_00000001432C99C0((Object_1432C99C0*)(&pLocal1->n1C8), &tLocal5, &pArg7->n00);
         }
     }
-    if (nArg8 && !sub_000000014101F7F0((unsigned char*)(&pLocal3)))
+    if (logErrors && !sub_000000014101F7F0((unsigned char*)(&result)))
     {
         if (!pLocal1->n11)
         {
             Object_1432C8B50_5 tLocal6;
-            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&tLocal6), 2, (void*)"pm_api::PlatformInstance::CreateDevice", pLocal3, (void*)"Unsupported API Backend");
+            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&tLocal6), 2, (void*)"pm_api::PlatformInstance::CreateDevice", result, (void*)"Unsupported API Backend");
         }
         else
         {
             Object_1432C8B50_6 tLocal7;
-            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&tLocal7), 2, (void*)"pm_api::PlatformInstance::CreateDevice", pLocal3, (void*)"CreateDevice Failed");
+            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&tLocal7), 2, (void*)"pm_api::PlatformInstance::CreateDevice", result, (void*)"CreateDevice Failed");
         }
     }
-    pArg2->p00 = pLocal3;
+    pArg2->p00 = result;
     return pArg2;
 }

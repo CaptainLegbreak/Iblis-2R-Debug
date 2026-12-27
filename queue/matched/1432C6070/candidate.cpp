@@ -30,15 +30,15 @@ void sub_00000001432C6460(void*, void*);   // 0x00000001432C6460
 // 0x00000001432C6070
 void sub_00000001432C6070(Object_1432C6070* pArg1)
 {
-    void* pLocal1;
-    ((ReadGuard_140782640*)(&pLocal1))->ReadGuard_140782640::ReadGuard_140782640((ReadWriteLock_140782640*)(&pArg1->n08));
-    Object_1432C6070_1* pLocal2 = pArg1->p50;
-    while (pLocal2)
+    void* lock;
+    ((ReadGuard_140782640*)(&lock))->ReadGuard_140782640::ReadGuard_140782640((ReadWriteLock_140782640*)(&pArg1->n08));
+    Object_1432C6070_1* maj = pArg1->p50;
+    while (maj)
     {
-        Object_1432C6070_1* pLocal3 = pLocal2->p10;
-        if (!pLocal2->p30)
-            sub_00000001432C6460(pArg1, pLocal2);
-        pLocal2 = pLocal3;
+        Object_1432C6070_1* next = maj->p10;
+        if (!maj->p30)
+            sub_00000001432C6460(pArg1, maj);
+        maj = next;
     }
-    sub_0000000140345650(&pLocal1);
+    sub_0000000140345650(&lock);
 }

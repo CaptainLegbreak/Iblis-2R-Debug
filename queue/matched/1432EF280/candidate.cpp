@@ -78,43 +78,43 @@ void sub_000000014332E790(Object_14332E790*);   // 0x000000014332E790
 void sub_0000000143340EB0(void*);   // 0x0000000143340EB0
 
 // 0x00000001432EF280
-void* sub_00000001432EF280(Object_1432EF280_2* pArg1, void* pArg2, Object_1432EF280* pArg3, Object_1432EF280_8* pArg4)
+void* sub_00000001432EF280(Object_1432EF280_2* pArg1, void* pArg2, Object_1432EF280* desc, Object_1432EF280_8* outTable)
 {
-    unsigned int nLocal1 = 0;
+    unsigned int entryCount = 0;
     unsigned int nLocal2 = 0;
-    for (; nLocal2 < pArg3->n00; ++nLocal2)
+    for (; nLocal2 < desc->n00; ++nLocal2)
     {
-        nLocal1 += ((Object_1432EF280_1*)pArg3->p08)[nLocal2].n0C;
+        entryCount += ((Object_1432EF280_1*)desc->p08)[nLocal2].n0C;
     }
-    Object_1432EF280_3 tLocal3;
-    sub_0000000143321C30((Object_143321C30*)(&tLocal3), pArg1->p10);
-    void* pLocal4;
-    sub_0000000143306260(&tLocal3, (Object_143306260*)(&pLocal4));
-    void* pLocal5;
-    sub_0000000143306AC0(&tLocal3, (Object_143306AC0*)(&pLocal5), (void*)(unsigned long long)nLocal1);
-    void* pLocal6;
-    sub_0000000143306BE0(&tLocal3, (Object_143306BE0*)(&pLocal6), (void*)(unsigned long long)pArg3->n00);
-    sub_000000014332E790((Object_14332E790*)(&tLocal3));
-    Object_1432EF280_4* pLocal7 = (Object_1432EF280_4*)sub_0000000143303220(&tLocal3, pLocal4);
-    pLocal7->p10 = sub_0000000143303CD0((Object_14334D610*)(&tLocal3), pLocal5, (unsigned long long)nLocal1);
-    pLocal7->n18 = nLocal1;
-    pLocal7->n28 = pArg3->n00;
-    pLocal7->p20 = sub_0000000143303E10(&tLocal3, pLocal6, (unsigned long long)pArg3->n00);
+    Object_1432EF280_3 allocator;
+    sub_0000000143321C30((Object_143321C30*)(&allocator), pArg1->p10);
+    void* tableOffset;
+    sub_0000000143306260(&allocator, (Object_143306260*)(&tableOffset));
+    void* entriesOffset;
+    sub_0000000143306AC0(&allocator, (Object_143306AC0*)(&entriesOffset), (void*)(unsigned long long)entryCount);
+    void* rangesOffset;
+    sub_0000000143306BE0(&allocator, (Object_143306BE0*)(&rangesOffset), (void*)(unsigned long long)desc->n00);
+    sub_000000014332E790((Object_14332E790*)(&allocator));
+    Object_1432EF280_4* table = (Object_1432EF280_4*)sub_0000000143303220(&allocator, tableOffset);
+    table->p10 = sub_0000000143303CD0((Object_14334D610*)(&allocator), entriesOffset, (unsigned long long)entryCount);
+    table->n18 = entryCount;
+    table->n28 = desc->n00;
+    table->p20 = sub_0000000143303E10(&allocator, rangesOffset, (unsigned long long)desc->n00);
     unsigned int nLocal8 = 0;
-    for (; nLocal8 < pLocal7->n18; ++nLocal8)
+    for (; nLocal8 < table->n18; ++nLocal8)
     {
-        sub_0000000143340EB0(&((Object_1432EF280_5*)pLocal7->p10)[nLocal8].n00);
+        sub_0000000143340EB0(&((Object_1432EF280_5*)table->p10)[nLocal8].n00);
     }
-    int nLocal9 = 0;
+    int offset = 0;
     unsigned int nLocal10 = 0;
-    for (; nLocal10 < pArg3->n00; ++nLocal10)
+    for (; nLocal10 < desc->n00; ++nLocal10)
     {
-        Object_1432EF280_7* pLocal11 = (Object_1432EF280_7*)((Object_1432EF280_1*)pArg3->p08 + nLocal10);
-        ((Object_1432EF280_6*)pLocal7->p20)[nLocal10].n00 = nLocal9;
-        ((Object_1432EF280_6*)pLocal7->p20)[nLocal10].n04 = pLocal11->n0C;
-        nLocal9 += pLocal11->n0C;
+        Object_1432EF280_7* range = (Object_1432EF280_7*)((Object_1432EF280_1*)desc->p08 + nLocal10);
+        ((Object_1432EF280_6*)table->p20)[nLocal10].n00 = offset;
+        ((Object_1432EF280_6*)table->p20)[nLocal10].n04 = range->n0C;
+        offset += range->n0C;
     }
-    pArg4->p00 = pLocal7;
+    outTable->p00 = table;
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
     return pArg2;
 }

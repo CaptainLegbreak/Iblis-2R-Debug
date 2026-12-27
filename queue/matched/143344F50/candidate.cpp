@@ -10,8 +10,8 @@ struct Object_143344F50
 void* sub_0000000143309FD0(void*, int);   // 0x0000000143309FD0
 
 // 0x0000000143344F50
-void sub_0000000143344F50(void* pArg1, void* pArg2)
+void sub_0000000143344F50(void* pArg1, void* pipeline)
 {
-    Object_143344F50* pLocal1 = (Object_143344F50*)sub_0000000143309FD0(pArg1, 47);
-    pLocal1->p10 = pArg2;
+    Object_143344F50* cmd = (Object_143344F50*)sub_0000000143309FD0(pArg1, 47);
+    cmd->p10 = pipeline;
 }

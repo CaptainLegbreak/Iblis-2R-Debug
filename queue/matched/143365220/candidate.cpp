@@ -11,10 +11,10 @@ struct Object_143365220
 
 
 // 0x0000000143365220
-void sub_0000000143365220(Object_143365220* pArg1, void* pArg2, void* pArg3)
+void sub_0000000143365220(Object_143365220* barrier, void* pArg2, void* pArg3)
 {
-    pArg1->n00 = 1;
-    pArg1->n04 = 0;
-    pArg1->p08 = pArg2;
-    pArg1->p10 = pArg3;
+    barrier->n00 = 1;
+    barrier->n04 = 0;
+    barrier->p08 = pArg2;
+    barrier->p10 = pArg3;
 }

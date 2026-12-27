@@ -1,0 +1,60 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+#include "D2Assert.h"
+
+// An assert whose text uses names this unit does not have: the text is given beside the condition.
+#define D2_ASSERT_TEXT(expr, text) \
+    ((void)((expr) || ([](...) -> bool { \
+        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
+        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+
+enum class Byte : unsigned char {};
+struct Object_1432EA880;
+struct Object_1432EAA20;
+struct Object_1432EAA20
+{
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
+    int n14;                                // 0x14
+    char _unk0x18[0x4];
+    int n1C;                                // 0x1C
+    int n20;                                // 0x20
+    char _unk0x24[0x4];
+    int n28;                                // 0x28
+};
+struct Object_1432EA880
+{
+    unsigned char n00;                      // 0x00
+    char _unk0x01[0x13];
+    int n14;                                // 0x14
+    int n18;                                // 0x18
+    char _unk0x1C[0x4];
+    int n20;                                // 0x20
+    int n24;                                // 0x24
+    unsigned char n28;                      // 0x28
+};
+
+int sub_00000001432EA110(void*);   // 0x00000001432EA110
+int sub_00000001432EA880(Object_1432EA880*);   // 0x00000001432EA880
+unsigned char sub_00000001433CB2B0(unsigned char);   // 0x00000001433CB2B0
+int sub_00000001433CB450(unsigned char, int);   // 0x00000001433CB450
+
+// 0x00000001432EAA20
+void sub_00000001432EAA20(Object_1432EAA20* pArg1, Object_1432EA880* pArg2)
+{
+#line 311 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx11\\dx11_conversion.h"
+    D2_ASSERT_TEXT(Byte(pArg2->n00) == Byte(2) || Byte(pArg2->n00) == Byte(3) || Byte(pArg2->n00) == Byte(4) || Byte(pArg2->n00) == Byte(5) || Byte(pArg2->n00) == Byte(6) || Byte(pArg2->n00) == Byte(7), "desc.type == pmTextureType::_2D || desc.type == pmTextureType::_2DArray || desc.type == pmTextureType::_2DMultisample || desc.type == pmTextureType::_2DMultisampleArray || desc.type == pmTextureType::Cube || desc.type == pmTextureType::CubeArray");
+    pArg1->n00 = pArg2->n14;
+    pArg1->n04 = pArg2->n18;
+    pArg1->n08 = pArg2->n24;
+    pArg1->n0C = sub_00000001433CB450(pArg2->n00, pArg2->n20);
+    pArg1->n10 = sub_00000001432EA110(pArg2);
+    pArg1->n14 = 1 << pArg2->n28;
+    pArg1->n1C = 0;
+    pArg1->n20 = sub_00000001432EA880(pArg2);
+    pArg1->n28 = 0;
+    if (sub_00000001433CB2B0(pArg2->n00))
+        pArg1->n28 |= 4;
+}

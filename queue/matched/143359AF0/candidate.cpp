@@ -130,49 +130,49 @@ void sub_000000014339FA40(void*, void*, void*, void*);   // 0x000000014339FA40
 void sub_00000001433C1CF0(Object_1433C1CF0*, Object_1433C1CF0_1*, void*);   // 0x00000001433C1CF0
 
 // 0x0000000143359AF0
-void* sub_0000000143359AF0(Object_143359AF0_2* pArg1, void* pArg2, Object_143359AF0_1* pArg3, Object_143359AF0_7* pArg4)
+void* sub_0000000143359AF0(Object_143359AF0_2* pArg1, void* pArg2, Object_143359AF0_1* desc, Object_143359AF0_7* outHeap)
 {
-    Object_143359AF0 tLocal1 = {};
-    tLocal1.p00 = pArg3->p08;
-    tLocal1.p20 = (void*)(unsigned long long)pArg3->n04;
-    tLocal1.n08 = ((int*)g_00000001481A4BE8)[(unsigned int)pArg3->n00];
-    tLocal1.n0C = 0;
-    tLocal1.n10 = 0;
-    tLocal1.n14 = 1;
-    tLocal1.n18 = 1;
-    if (sub_0000000143380120((unsigned char)sub_00000001433807C0(pArg3->n01, (unsigned char)sub_0000000143386720(1, 2))))
+    Object_143359AF0 heapDesc = {};
+    heapDesc.p00 = desc->p08;
+    heapDesc.p20 = (void*)(unsigned long long)desc->n04;
+    heapDesc.n08 = ((int*)g_00000001481A4BE8)[(unsigned int)desc->n00];
+    heapDesc.n0C = 0;
+    heapDesc.n10 = 0;
+    heapDesc.n14 = 1;
+    heapDesc.n18 = 1;
+    if (sub_0000000143380120((unsigned char)sub_00000001433807C0(desc->n01, (unsigned char)sub_0000000143386720(1, 2))))
     {
-        sub_00000001433867D0(&tLocal1.n28, 4);
+        sub_00000001433867D0(&heapDesc.n28, 4);
     }
-    if (sub_0000000143380120((unsigned char)sub_00000001433807C0(pArg3->n01, 4)))
+    if (sub_0000000143380120((unsigned char)sub_00000001433807C0(desc->n01, 4)))
     {
-        sub_00000001433867D0(&tLocal1.n28, 128);
+        sub_00000001433867D0(&heapDesc.n28, 128);
     }
-    if (sub_0000000143380120((unsigned char)sub_00000001433807C0(pArg3->n01, 8)))
+    if (sub_0000000143380120((unsigned char)sub_00000001433807C0(desc->n01, 8)))
     {
-        sub_00000001433867D0(&tLocal1.n28, 64);
+        sub_00000001433867D0(&heapDesc.n28, 64);
     }
-    sub_00000001433C1CF0((Object_1433C1CF0*)pArg1, (Object_1433C1CF0_1*)(&tLocal1), pArg3);
-    Object_143359AF0_5* pLocal2 = (Object_143359AF0_5*)sub_000000014336E1D0(pArg1->p10);
-    Object_143359AF0_3 tLocal3;
+    sub_00000001433C1CF0((Object_1433C1CF0*)pArg1, (Object_1433C1CF0_1*)(&heapDesc), desc);
+    Object_143359AF0_5* heap = (Object_143359AF0_5*)sub_000000014336E1D0(pArg1->p10);
+    Object_143359AF0_3 guard;
     Object_143359AF0_4 tLocal4;
-    sub_0000000143376D40(&tLocal3, sub_0000000143378510(&tLocal4, pArg1, &pLocal2));
-    sub_00000001432E9940((Object_1432E9940*)(&pLocal2->n18), (Object_1432E9940_1*)pArg3);
-    int nLocal5 = ((Interface_143359AF0*)pArg1->p68)->vf28(&tLocal1, g_00000001481AB0F0, sub_000000014336DB10(&pLocal2->p10));
-    if (nLocal5 < 0)
+    sub_0000000143376D40(&guard, sub_0000000143378510(&tLocal4, pArg1, &heap));
+    sub_00000001432E9940((Object_1432E9940*)(&heap->n18), (Object_1432E9940_1*)desc);
+    int hr = ((Interface_143359AF0*)pArg1->p68)->vf28(&heapDesc, g_00000001481AB0F0, sub_000000014336DB10(&heap->p10));
+    if (hr < 0)
     {
         void* pLocal6;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateHeap", ((Object_143359AF0_6*)sub_0000000143362D60((Object_143362D60*)pArg1, &pLocal6, nLocal5))->p00, (void*)"CreateHeap Failed");
-        sub_000000014337ECE0(&tLocal3);
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateHeap", ((Object_143359AF0_6*)sub_0000000143362D60((Object_143362D60*)pArg1, &pLocal6, hr))->p00, (void*)"CreateHeap Failed");
+        sub_000000014337ECE0(&guard);
         return pArg2;
     }
-    sub_0000000143362DD0(pArg1, (Target_143362DD0*)pLocal2->p10, (char const*)pArg3->p10);
-    sub_000000014339FA40(&pLocal2->n28, pLocal2->p10, tLocal1.p00, 0);
-    sub_000000014338B7B0(&pArg1->n2D0, &pLocal2->n28);
-    pLocal2->p68 = &pLocal2->n28;
-    pArg4->p00 = pLocal2;
-    sub_0000000143391900(&tLocal3);
+    sub_0000000143362DD0(pArg1, (Target_143362DD0*)heap->p10, (char const*)desc->p10);
+    sub_000000014339FA40(&heap->n28, heap->p10, heapDesc.p00, 0);
+    sub_000000014338B7B0(&pArg1->n2D0, &heap->n28);
+    heap->p68 = &heap->n28;
+    outHeap->p00 = heap;
+    sub_0000000143391900(&guard);
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
-    sub_000000014337ECE0(&tLocal3);
+    sub_000000014337ECE0(&guard);
     return pArg2;
 }

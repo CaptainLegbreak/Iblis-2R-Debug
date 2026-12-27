@@ -16,9 +16,9 @@ struct Object_14332C790
 };
 
 // 0x000000014332C790
-void sub_000000014332C790(Object_14332C790* pArg1, Object_14332C790_1* pArg2)
+void sub_000000014332C790(Object_14332C790* dst, Object_14332C790_1* pArg2)
 {
-    pArg1->p00 = pArg2->p00;
-    pArg1->n08 = pArg2->n08 >> 4;
-    pArg1->n0C = pArg2->n0C >> 4;
+    dst->p00 = pArg2->p00;
+    dst->n08 = pArg2->n08 >> 4;
+    dst->n0C = pArg2->n0C >> 4;
 }

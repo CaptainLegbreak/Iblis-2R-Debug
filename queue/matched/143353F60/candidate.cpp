@@ -23,22 +23,24 @@ struct Object_143353F60
 };
 
 void* sub_00000001432C5120(void*, void*, void*, void*);   // 0x00000001432C5120
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001433544B0(void*);   // 0x00000001433544B0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143353F60
-unsigned char sub_0000000143353F60(Object_143353F60* pArg1, int nArg2, Object_143353F60_1* pArg3, Object_143353F60_2* pArg4, void* pArg5)
+unsigned char sub_0000000143353F60(Object_143353F60* pArg1, int nArg2, Object_143353F60_1* cpuHandle, Object_143353F60_2* gpuHandle, void* pArg5)
 {
-    long long* pLocal1 = (long long*)sub_00000001432C5120(pArg1, (void*)(unsigned long long)(unsigned int)nArg2, (void*)1, pArg5);
-    if (!pLocal1)
+    long long* allocatorHandle = (long long*)sub_00000001432C5120(pArg1, (void*)(unsigned long long)(unsigned int)nArg2, (void*)1, pArg5);
+    if (!allocatorHandle)
     {
         sub_00000001433544B0(pArg1);
-        pLocal1 = (long long*)sub_00000001432C5120(pArg1, (void*)(unsigned long long)(unsigned int)nArg2, (void*)1, pArg5);
-        if (!pLocal1)
+        allocatorHandle = (long long*)sub_00000001432C5120(pArg1, (void*)(unsigned long long)(unsigned int)nArg2, (void*)1, pArg5);
+        if (!allocatorHandle)
             return 0;
     }
-    pArg3->n00 = *pLocal1 * (unsigned long long)pArg1->n100 + pArg1->nC0;
-    pArg3->p08 = pLocal1;
-    pArg4->n00 = *pLocal1 * (unsigned long long)pArg1->n100 + pArg1->nC8;
-    pArg4->p08 = pLocal1;
+    cpuHandle->n00 = *allocatorHandle * (unsigned long long)pArg1->n100 + pArg1->nC0;
+    cpuHandle->p08 = allocatorHandle;
+    gpuHandle->n00 = *allocatorHandle * (unsigned long long)pArg1->n100 + pArg1->nC8;
+    gpuHandle->p08 = allocatorHandle;
     return 1;
 }

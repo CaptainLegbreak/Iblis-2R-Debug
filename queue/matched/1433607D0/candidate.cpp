@@ -31,21 +31,21 @@ struct Object_1433607D0
 void sub_000000014336CEA0(void*, void*);   // 0x000000014336CEA0
 
 // 0x00000001433607D0
-void sub_00000001433607D0(Object_1433607D0_3* pArg1, Object_1433607D0* pArg2)
+void sub_00000001433607D0(Object_1433607D0_3* pArg1, Object_1433607D0* gpuFence_)
 {
-    Object_1433607D0* pLocal1 = pArg2;
-    if (pLocal1)
+    Object_1433607D0* gpuFence = gpuFence_;
+    if (gpuFence)
     {
-        if (pLocal1->p18)
+        if (gpuFence->p18)
         {
-            pLocal1->p18->Slot2();
-            pLocal1->p18 = nullptr;
+            gpuFence->p18->Slot2();
+            gpuFence->p18 = nullptr;
         }
-        if (pLocal1->p10)
+        if (gpuFence->p10)
         {
-            pLocal1->p10->Slot2();
-            pLocal1->p10 = nullptr;
+            gpuFence->p10->Slot2();
+            gpuFence->p10 = nullptr;
         }
-        sub_000000014336CEA0(pArg1->p10, pLocal1);
+        sub_000000014336CEA0(pArg1->p10, gpuFence);
     }
 }

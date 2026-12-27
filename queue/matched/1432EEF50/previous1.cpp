@@ -1,0 +1,57 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_14101D360;
+struct Object_1432EEF50;
+struct Object_1432EEF50_1;
+struct Object_1432EEF50_2;
+struct Object_1432FA6E0;
+struct Object_1432FA720;
+struct Object_1432EEF50_2
+{
+    char _unk0x00[0x8];
+    Object_1432FA6E0* p08;                  // 0x08
+    unsigned char n10;                      // 0x10
+};
+struct Object_1432EEF50_1
+{
+    char _unk0x00[0x10];
+    void* p10;                              // 0x10
+};
+struct Object_1432EEF50
+{
+    char _unk0x00[0x10];
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
+    void* p20;                              // 0x20
+    char _unk0x28[0x8];
+    unsigned char n30;                      // 0x30
+};
+struct Object_1432FA6E0
+{
+    char _unk0x00[0x18];
+    void* p18;                              // 0x18
+    void* p20;                              // 0x20
+};
+
+void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
+void* sub_00000001432FA6E0(Object_1432FA6E0*);   // 0x00000001432FA6E0
+void* sub_00000001432FA720(Object_1432FA720*);   // 0x00000001432FA720
+void* sub_00000001433030A0(void*);   // 0x00000001433030A0
+void* sub_0000000143323350(void*, void*);   // 0x0000000143323350
+
+// 0x00000001432EEF50
+void* sub_00000001432EEF50(Object_1432EEF50_1* pArg1, Object_14101D360* pArg2, Object_1432EEF50_2* pArg3, Object_1432EEF50** pArg4)
+{
+    Object_1432EEF50* pLocal1 = (Object_1432EEF50*)sub_00000001433030A0(pArg1->p10);
+    pLocal1->p10 = sub_00000001432FA720((Object_1432FA720*)sub_00000001432FA6E0(pArg3->p08));
+    if (pArg3->p08)
+    {
+        Object_1432FA6E0* pLocal2 = pArg3->p08;
+        pLocal1->p20 = pLocal2->p18;
+        pLocal1->p18 = pLocal2->p20;
+    }
+    sub_0000000143323350(&pLocal1->n30, &pArg3->n10);
+    *pArg4 = pLocal1;
+    sub_000000014101D360(pArg2, 0);
+    return pArg2;
+}

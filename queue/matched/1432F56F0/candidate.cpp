@@ -10,17 +10,18 @@ struct Object_1432F56F0
 };
 
 void sub_00000001432F6C30(void*, void*, void*);   // 0x00000001432F6C30
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001432F56F0
-void sub_00000001432F56F0(void* pArg1, void* pArg2, void* pArg3)
+void sub_00000001432F56F0(void* pArg1, void* renderTargetView_, void* name)
 {
-    Object_1432F56F0* pLocal1 = (Object_1432F56F0*)pArg2;
-    if (pLocal1->p18)
+    Object_1432F56F0* renderTargetView = (Object_1432F56F0*)renderTargetView_;
+    if (renderTargetView->p18)
     {
-        sub_00000001432F6C30(pArg1, pLocal1->p18, pArg3);
+        sub_00000001432F6C30(pArg1, renderTargetView->p18, name);
     }
-    if (pLocal1->p28)
+    if (renderTargetView->p28)
     {
-        sub_00000001432F6C30(pArg1, pLocal1->p28, pArg3);
+        sub_00000001432F6C30(pArg1, renderTargetView->p28, name);
     }
 }

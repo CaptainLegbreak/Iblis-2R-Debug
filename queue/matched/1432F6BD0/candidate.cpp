@@ -54,10 +54,10 @@ struct Object_1432F6BD0
 void* D2Value140ABE9B0Strc(void*, int);   // 0x00000001432D3CE0
 
 // 0x00000001432F6BD0
-void* sub_00000001432F6BD0(Object_1432F6BD0* pArg1, void* pArg2, int nArg3)
+void* sub_00000001432F6BD0(Object_1432F6BD0* pArg1, void* pArg2, int hr)
 {
-    if (nArg3 == 0x887A0005)
-        nArg3 = pArg1->p58->Slot39();
-    D2Value140ABE9B0Strc(pArg2, nArg3);
+    if (hr == 0x887A0005)
+        hr = pArg1->p58->Slot39();
+    D2Value140ABE9B0Strc(pArg2, hr);
     return pArg2;
 }

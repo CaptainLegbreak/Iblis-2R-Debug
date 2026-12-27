@@ -127,165 +127,165 @@ int sub_00000001432C7270(int, int);   // 0x00000001432C7270
 extern "C" void* _ReturnAddress();
 #pragma intrinsic(_ReturnAddress)
 // 0x00000001432C5120
-void* sub_00000001432C5120(Object_1432C5120* pArg1, void* pArg2, void* pArg3, void* pArg4)
+void* sub_00000001432C5120(Object_1432C5120* pArg1, void* pArg2, void* pArg3, void* debugLabel)
 {
     if (!sub_0000000140343EF0((long long)pArg3) || pArg3 > (void*)(unsigned long long)pArg1->n88)
     {
         ++pArg1->nB4;
-        sub_00000001432C65A0((Object_1432C65A0*)pArg1, 1, (void*)"%s: ERROR: Bad alignment %s(reqSize=%zu, alignment=%zu, label='%s') called from 0x%p\n", pArg1->p40, (void*)"LibAlloc::AllocateHandle", pArg2, pArg3, pArg4 ? (void*)pArg4 : (void*)g_0000000148196CBC, _ReturnAddress());
+        sub_00000001432C65A0((Object_1432C65A0*)pArg1, 1, (void*)"%s: ERROR: Bad alignment %s(reqSize=%zu, alignment=%zu, label='%s') called from 0x%p\n", pArg1->p40, (void*)"LibAlloc::AllocateHandle", pArg2, pArg3, debugLabel ? (void*)debugLabel : (void*)g_0000000148196CBC, _ReturnAddress());
         return 0;
     }
-    void* pLocal2 = (char*)pArg2 - 1 + (long long)pArg3;
+    void* size = (char*)pArg2 - 1 + (long long)pArg3;
     ReadGuard_140782640 guard((ReadWriteLock_140782640*)(&pArg1->n08));
-    if (!pLocal2)
+    if (!size)
     {
         ++pArg1->nB0;
         sub_00000001432C65A0((Object_1432C65A0*)pArg1, 2, (void*)"%s: WARNING: alloc(0) called from 0x%p\n", pArg1->p40, _ReturnAddress());
-        return sub_00000001432C5120(pArg1, (void*)1, pArg3, pArg4);
+        return sub_00000001432C5120(pArg1, (void*)1, pArg3, debugLabel);
     }
     if (!pArg1->p50)
     {
-        pArg1->p50 = sub_00000001432C6290((Object_1432C65A0*)pArg1, (unsigned long long)pLocal2);
+        pArg1->p50 = sub_00000001432C6290((Object_1432C65A0*)pArg1, (unsigned long long)size);
         if (!pArg1->p50)
         {
             return 0;
         }
     }
-    Object_1432C5120_3* pLocal6 = (Object_1432C5120_3*)pArg1->p50;
-    int nLocal7 = 0;
-    void* pLocal8 = 0;
+    Object_1432C5120_3* maj = (Object_1432C5120_3*)pArg1->p50;
+    int startedBet = 0;
+    void* bestSize = 0;
     if (pArg1->p58)
     {
-        pLocal8 = (void*)((char*)pArg1->p58->p20 - (char*)pArg1->p58->p28);
-        if (pLocal8 > pLocal2)
+        bestSize = (void*)((char*)pArg1->p58->p20 - (char*)pArg1->p58->p28);
+        if (bestSize > size)
         {
-            pLocal6 = (Object_1432C5120_3*)pArg1->p58;
-            nLocal7 = 1;
+            maj = (Object_1432C5120_3*)pArg1->p58;
+            startedBet = 1;
         }
     }
-    while (pLocal6)
+    while (maj)
     {
-        void* pLocal9;
-        if (pLocal8 < (pLocal9 = (void*)((char*)pLocal6->p20 - (char*)pLocal6->p28)))
+        void* diff;
+        if (bestSize < (diff = (void*)((char*)maj->p20 - (char*)maj->p28)))
         {
-            pArg1->p58 = (Object_1432C5120_2*)pLocal6;
-            pLocal8 = pLocal9;
+            pArg1->p58 = (Object_1432C5120_2*)maj;
+            bestSize = diff;
         }
-        if (pLocal9 < pLocal2)
+        if (diff < size)
         {
-            if (pLocal6->p10)
+            if (maj->p10)
             {
-                pLocal6 = (Object_1432C5120_3*)pLocal6->p10;
+                maj = (Object_1432C5120_3*)maj->p10;
                 continue;
             }
-            if (nLocal7 == 1)
+            if (startedBet == 1)
             {
-                pLocal6 = (Object_1432C5120_3*)pArg1->p50;
-                nLocal7 = 0;
+                maj = (Object_1432C5120_3*)pArg1->p50;
+                startedBet = 0;
                 continue;
             }
-            pLocal6->p10 = (Object_1432C5120_4*)sub_00000001432C6290((Object_1432C65A0*)pArg1, (unsigned long long)pLocal2);
-            if (!pLocal6->p10)
+            maj->p10 = (Object_1432C5120_4*)sub_00000001432C6290((Object_1432C65A0*)pArg1, (unsigned long long)size);
+            if (!maj->p10)
             {
                 break;
             }
-            pLocal6->p10->p08 = pLocal6;
-            pLocal6 = (Object_1432C5120_3*)pLocal6->p10;
+            maj->p10->p08 = maj;
+            maj = (Object_1432C5120_3*)maj->p10;
         }
-        if (!pLocal6->p30)
+        if (!maj->p30)
         {
-            pLocal6->p30 = (Object_1432C5120_5*)sub_00000001432C6E40((Object_1432C6E40_1*)pArg1, (Object_1432C6E40*)(&pArg1->n70), (Object_1432C6E40_6*)(&pArg1->n78), pLocal6->p00);
-            pLocal6->p30->n40 = -0x3FFE3F22;
-            pLocal6->p30->p18 = 0;
-            pLocal6->p30->p20 = 0;
-            pLocal6->p30->p28 = pLocal6;
-            pLocal6->p30->p30 = pLocal2;
-            pLocal6->p30->p38 = pArg2;
-            pLocal6->p28 = (void*)((long long)pLocal6->p28 + (long long)pLocal2);
-            pArg1->p98 = (void*)((long long)pArg1->p98 + (long long)pLocal2);
-            void* handle1 = sub_00000001432C6220(pArg1, (Object_1432C6220*)pLocal6->p30, (long long)pArg3, pArg4);
+            maj->p30 = (Object_1432C5120_5*)sub_00000001432C6E40((Object_1432C6E40_1*)pArg1, (Object_1432C6E40*)(&pArg1->n70), (Object_1432C6E40_6*)(&pArg1->n78), maj->p00);
+            maj->p30->n40 = -0x3FFE3F22;
+            maj->p30->p18 = 0;
+            maj->p30->p20 = 0;
+            maj->p30->p28 = maj;
+            maj->p30->p30 = size;
+            maj->p30->p38 = pArg2;
+            maj->p28 = (void*)((long long)maj->p28 + (long long)size);
+            pArg1->p98 = (void*)((long long)pArg1->p98 + (long long)size);
+            void* handle1 = sub_00000001432C6220(pArg1, (Object_1432C6220*)maj->p30, (long long)pArg3, debugLabel);
             return handle1;
         }
-        pLocal9 = (void*)((char*)pLocal6->p30->p10 - (char*)pLocal6->p00);
-        if (pLocal9 >= pLocal2)
+        diff = (void*)((char*)maj->p30->p10 - (char*)maj->p00);
+        if (diff >= size)
         {
-            pLocal6->p30->p18 = (Object_1432C5120_6*)sub_00000001432C6E40((Object_1432C6E40_1*)pArg1, (Object_1432C6E40*)(&pArg1->n70), (Object_1432C6E40_6*)(&pArg1->n78), pLocal6->p00);
-            pLocal6->p30->p18->p20 = pLocal6->p30;
-            pLocal6->p30 = (Object_1432C5120_5*)pLocal6->p30->p18;
-            pLocal6->p30->n40 = -0x3FFE3F22;
-            pLocal6->p30->p18 = 0;
-            pLocal6->p30->p28 = pLocal6;
-            pLocal6->p30->p30 = pLocal2;
-            pLocal6->p30->p38 = pArg2;
-            pLocal6->p28 = (void*)((long long)pLocal6->p28 + (long long)pLocal2);
-            pArg1->p98 = (void*)((long long)pArg1->p98 + (long long)pLocal2);
-            void* handle2 = sub_00000001432C6220(pArg1, (Object_1432C6220*)pLocal6->p30, (long long)pArg3, pArg4);
+            maj->p30->p18 = (Object_1432C5120_6*)sub_00000001432C6E40((Object_1432C6E40_1*)pArg1, (Object_1432C6E40*)(&pArg1->n70), (Object_1432C6E40_6*)(&pArg1->n78), maj->p00);
+            maj->p30->p18->p20 = maj->p30;
+            maj->p30 = (Object_1432C5120_5*)maj->p30->p18;
+            maj->p30->n40 = -0x3FFE3F22;
+            maj->p30->p18 = 0;
+            maj->p30->p28 = maj;
+            maj->p30->p30 = size;
+            maj->p30->p38 = pArg2;
+            maj->p28 = (void*)((long long)maj->p28 + (long long)size);
+            pArg1->p98 = (void*)((long long)pArg1->p98 + (long long)size);
+            void* handle2 = sub_00000001432C6220(pArg1, (Object_1432C6220*)maj->p30, (long long)pArg3, debugLabel);
             return handle2;
         }
-        Object_1432C5120_7* pLocal14 = (Object_1432C5120_7*)pLocal6->p30;
+        Object_1432C5120_7* pLocal14 = (Object_1432C5120_7*)maj->p30;
         while (pLocal14)
         {
             if (!pLocal14->p20)
             {
-                pLocal9 = (void*)((long long)pLocal6->p00 + (long long)pLocal6->p20);
-                pLocal9 = (char*)pLocal9 - ((long long)pLocal14->p10 + (long long)pLocal14->p30);
-                if (pLocal9 >= pLocal2)
+                diff = (void*)((long long)maj->p00 + (long long)maj->p20);
+                diff = (char*)diff - ((long long)pLocal14->p10 + (long long)pLocal14->p30);
+                if (diff >= size)
                 {
                     pLocal14->p20 = (Object_1432C5120_8*)sub_00000001432C6E40((Object_1432C6E40_1*)pArg1, (Object_1432C6E40*)(&pArg1->n70), (Object_1432C6E40_6*)(&pArg1->n78), (void*)((long long)pLocal14->p10 + (long long)pLocal14->p30));
                     pLocal14->p20->p18 = pLocal14;
                     pLocal14 = (Object_1432C5120_7*)pLocal14->p20;
                     pLocal14->p20 = 0;
                     pLocal14->n40 = -0x3FFE3F22;
-                    pLocal14->p28 = pLocal6;
-                    pLocal14->p30 = pLocal2;
+                    pLocal14->p28 = maj;
+                    pLocal14->p30 = size;
                     pLocal14->p38 = pArg2;
-                    pLocal6->p28 = (void*)((long long)pLocal6->p28 + (long long)pLocal2);
-                    pArg1->p98 = (void*)((long long)pArg1->p98 + (long long)pLocal2);
-                    void* handle3 = sub_00000001432C6220(pArg1, (Object_1432C6220*)pLocal14, (long long)pArg3, pArg4);
+                    maj->p28 = (void*)((long long)maj->p28 + (long long)size);
+                    pArg1->p98 = (void*)((long long)pArg1->p98 + (long long)size);
+                    void* handle3 = sub_00000001432C6220(pArg1, (Object_1432C6220*)pLocal14, (long long)pArg3, debugLabel);
                     return handle3;
                 }
             }
             if (pLocal14->p20)
             {
-                pLocal9 = pLocal14->p20->p10;
-                pLocal9 = (char*)pLocal9 - ((long long)pLocal14->p10 + (long long)pLocal14->p30);
-                if (pLocal9 >= pLocal2)
+                diff = pLocal14->p20->p10;
+                diff = (char*)diff - ((long long)pLocal14->p10 + (long long)pLocal14->p30);
+                if (diff >= size)
                 {
-                    Object_1432C5120_9* pLocal17 = (Object_1432C5120_9*)sub_00000001432C6E40((Object_1432C6E40_1*)pArg1, (Object_1432C6E40*)(&pArg1->n70), (Object_1432C6E40_6*)(&pArg1->n78), (void*)((long long)pLocal14->p10 + (long long)pLocal14->p30));
-                    pLocal17->n40 = -0x3FFE3F22;
-                    pLocal17->p20 = pLocal14->p20;
-                    pLocal17->p18 = pLocal14;
-                    pLocal17->p30 = pLocal2;
-                    pLocal17->p38 = pArg2;
-                    pLocal17->p28 = pLocal6;
-                    pLocal14->p20->p18 = pLocal17;
-                    pLocal14->p20 = (Object_1432C5120_8*)pLocal17;
-                    pLocal6->p28 = (void*)((long long)pLocal6->p28 + (long long)pLocal2);
-                    pArg1->p98 = (void*)((long long)pArg1->p98 + (long long)pLocal2);
-                    void* handle4 = sub_00000001432C6220(pArg1, (Object_1432C6220*)pLocal17, (long long)pArg3, pArg4);
+                    Object_1432C5120_9* newMin = (Object_1432C5120_9*)sub_00000001432C6E40((Object_1432C6E40_1*)pArg1, (Object_1432C6E40*)(&pArg1->n70), (Object_1432C6E40_6*)(&pArg1->n78), (void*)((long long)pLocal14->p10 + (long long)pLocal14->p30));
+                    newMin->n40 = -0x3FFE3F22;
+                    newMin->p20 = pLocal14->p20;
+                    newMin->p18 = pLocal14;
+                    newMin->p30 = size;
+                    newMin->p38 = pArg2;
+                    newMin->p28 = maj;
+                    pLocal14->p20->p18 = newMin;
+                    pLocal14->p20 = (Object_1432C5120_8*)newMin;
+                    maj->p28 = (void*)((long long)maj->p28 + (long long)size);
+                    pArg1->p98 = (void*)((long long)pArg1->p98 + (long long)size);
+                    void* handle4 = sub_00000001432C6220(pArg1, (Object_1432C6220*)newMin, (long long)pArg3, debugLabel);
                     return handle4;
                 }
             }
             pLocal14 = (Object_1432C5120_7*)pLocal14->p20;
         }
-        if (!pLocal6->p10)
+        if (!maj->p10)
         {
-            if (nLocal7 == 1)
+            if (startedBet == 1)
             {
-                pLocal6 = (Object_1432C5120_3*)pArg1->p50;
-                nLocal7 = 0;
+                maj = (Object_1432C5120_3*)pArg1->p50;
+                startedBet = 0;
                 continue;
             }
-            pLocal6->p10 = (Object_1432C5120_4*)sub_00000001432C6290((Object_1432C65A0*)pArg1, (unsigned long long)pLocal2);
-            if (!pLocal6->p10)
+            maj->p10 = (Object_1432C5120_4*)sub_00000001432C6290((Object_1432C65A0*)pArg1, (unsigned long long)size);
+            if (!maj->p10)
             {
                 break;
             }
-            pLocal6->p10->p08 = pLocal6;
+            maj->p10->p08 = maj;
         }
-        pLocal6 = (Object_1432C5120_3*)pLocal6->p10;
+        maj = (Object_1432C5120_3*)maj->p10;
     }
-    sub_00000001432C65A0((Object_1432C65A0*)pArg1, sub_00000001432C7270(8, 2), (void*)"%s: WARNING: %s(%zu) returning nullptr.\n", pArg1->p40, (void*)"LibAlloc::AllocateHandle", pLocal2);
+    sub_00000001432C65A0((Object_1432C65A0*)pArg1, sub_00000001432C7270(8, 2), (void*)"%s: WARNING: %s(%zu) returning nullptr.\n", pArg1->p40, (void*)"LibAlloc::AllocateHandle", size);
     sub_00000001432C60F0((Object_1432C60F0*)pArg1, sub_00000001432C7270(8, 2));
     return 0;
 }

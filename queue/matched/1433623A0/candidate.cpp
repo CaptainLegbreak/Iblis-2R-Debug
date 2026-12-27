@@ -72,25 +72,25 @@ struct Object_14336DB90_1
 void sub_000000014336DB90(Object_14336DB90*, int, Object_14336DB90_1*);   // 0x000000014336DB90
 
 // 0x00000001433623A0
-void sub_00000001433623A0(Object_1433623A0_3* pArg1, Object_14336DB90* pArg2, unsigned int rangeIndex, int nArg4, int count, Object_1433623A0_1* pArg6)
+void sub_00000001433623A0(Object_1433623A0_3* pArg1, Object_14336DB90* table_, unsigned int rangeIndex, int descIndex, int count, Object_1433623A0_1* cBufferViews)
 {
-    Object_14336DB90* table = pArg2;
+    Object_14336DB90* table = table_;
 #line 4335 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx12\\dx12_backend.cpp"
     D2_ASSERT(rangeIndex < table->rangeCount);
-    int entryIndex = table->p40[(unsigned long long)rangeIndex] + nArg4;
+    int entryIndex = table->p40[(unsigned long long)rangeIndex] + descIndex;
 #line 4337 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx12\\dx12_backend.cpp"
     D2_ASSERT(entryIndex + count <= table->entryCount);
-    unsigned int nLocal1 = table->p10->n100;
-    long long nLocal2 = (unsigned long long)(entryIndex * nLocal1) + table->n18;
-    for (unsigned int nLocal3 = 0; nLocal3 < count; ++nLocal3)
+    unsigned int descriptorSize = table->p10->n100;
+    long long destDescriptor = (unsigned long long)(entryIndex * descriptorSize) + table->n18;
+    for (unsigned int i = 0; i < count; ++i)
     {
-        Object_1433623A0_1* pLocal4 = &pArg6[(unsigned long long)nLocal3];
-        Object_14336DB90_1* pLocal5 = pLocal4->p00;
-        Object_1433623A0_2 tLocal6 = {};
-        tLocal6.n08 = pLocal4->n0C;
-        tLocal6.n00 = (unsigned long long)pLocal4->n08 + pLocal5->n18;
-        pArg1->p68->Slot17(&tLocal6, (void*)nLocal2);
-        nLocal2 = nLocal2 + (unsigned long long)nLocal1;
-        sub_000000014336DB90(table, entryIndex + nLocal3, pLocal5);
+        Object_1433623A0_1* cBufferView = &cBufferViews[(unsigned long long)i];
+        Object_14336DB90_1* buffer = cBufferView->p00;
+        Object_1433623A0_2 d3dCbvDesc = {};
+        d3dCbvDesc.n08 = cBufferView->n0C;
+        d3dCbvDesc.n00 = (unsigned long long)cBufferView->n08 + buffer->n18;
+        pArg1->p68->Slot17(&d3dCbvDesc, (void*)destDescriptor);
+        destDescriptor = destDescriptor + (unsigned long long)descriptorSize;
+        sub_000000014336DB90(table, entryIndex + i, buffer);
     }
 }

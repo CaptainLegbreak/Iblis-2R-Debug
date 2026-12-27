@@ -397,96 +397,96 @@ void sub_000000014332D120(void*);   // 0x000000014332D120
 extern int g_00000001481A0340[];   // 0x00000001481A0340
 
 // 0x00000001432EF8C0
-void* sub_00000001432EF8C0_Create(Object_1432EF8C0* pArg1, void* pArg2, Object_1432EF8C0_3* pArg3, Object_1432EF8C0_30* pArg4)
+void* sub_00000001432EF8C0_Create(Object_1432EF8C0* pArg1, void* pArg2, Object_1432EF8C0_3* pArg3, Object_1432EF8C0_30* outPipeline)
 {
-    Object_1432EF8C0_12* pLocal1 = (Object_1432EF8C0_12*)sub_0000000143303500(pArg1->p10);
-    Object_1432EF8C0_1 tLocal2;
+    Object_1432EF8C0_12* pipeline = (Object_1432EF8C0_12*)sub_0000000143303500(pArg1->p10);
+    Object_1432EF8C0_1 guard;
     Object_1432EF8C0_2 tLocal3;
-    sub_000000014331B820(&tLocal2, sub_000000014331DE30(&tLocal3, pArg1, &pLocal1));
-    int nLocal13;
+    sub_000000014331B820(&guard, sub_000000014331DE30(&tLocal3, pArg1, &pipeline));
+    int hr;
     if (pArg3->nB0)
     {
-        unsigned int nLocal4 = 0;
-        unsigned int nLocal5 = 0;
-        Object_1432EF8C0_7 tLocal11;
-        for (; nLocal5 < pArg3->nB0; ++nLocal5)
+        unsigned int elemCount = 0;
+        unsigned int bufferIndex = 0;
+        Object_1432EF8C0_7 elems;
+        for (; bufferIndex < pArg3->nB0; ++bufferIndex)
         {
-            Object_1432EF8C0_4* pLocal6 = (Object_1432EF8C0_4*)((long long*)pArg3->pB8)[nLocal5];
-            Object_1432EF8C0_5* pLocal7 = (Object_1432EF8C0_5*)pLocal6->p10;
-            unsigned int nLocal8 = 0;
-            for (; nLocal8 < pLocal7->n08; ++nLocal8)
+            Object_1432EF8C0_4* vbf = (Object_1432EF8C0_4*)((long long*)pArg3->pB8)[bufferIndex];
+            Object_1432EF8C0_5* vbfDesc = (Object_1432EF8C0_5*)vbf->p10;
+            unsigned int attrIndex = 0;
+            for (; attrIndex < vbfDesc->n08; ++attrIndex)
             {
-                Object_1432EF8C0_9* pLocal9 = (Object_1432EF8C0_9*)((Object_1432EF8C0_6*)pLocal7->p10 + nLocal8);
-                Object_1432EF8C0_10* pLocal10 = (Object_1432EF8C0_10*)(&tLocal11.a00[nLocal4]);
-                ++nLocal4;
-                if (pLocal9->p10)
+                Object_1432EF8C0_9* attr = (Object_1432EF8C0_9*)((Object_1432EF8C0_6*)vbfDesc->p10 + attrIndex);
+                Object_1432EF8C0_10* elem = (Object_1432EF8C0_10*)(&elems.a00[elemCount]);
+                ++elemCount;
+                if (attr->p10)
                 {
-                    pLocal10->p00 = pLocal9->p10;
-                    pLocal10->n08 = pLocal9->n18;
+                    elem->p00 = attr->p10;
+                    elem->n08 = attr->n18;
                 }
                 else
                 {
-                    pLocal10->p00 = (void*)"Attr";
-                    pLocal10->n08 = pLocal9->n00;
+                    elem->p00 = (void*)"Attr";
+                    elem->n08 = attr->n00;
                 }
-                pLocal10->n0C = g_00000001481A0340[(unsigned int)pLocal9->n04];
-                pLocal10->n10 = nLocal5;
-                pLocal10->n14 = pLocal9->n08;
-                if (pLocal7->n04 == E8())
+                elem->n0C = g_00000001481A0340[(unsigned int)attr->n04];
+                elem->n10 = bufferIndex;
+                elem->n14 = attr->n08;
+                if (vbfDesc->n04 == E8())
                 {
-                    pLocal10->n18 = 0;
-                    pLocal10->n1C = 0;
+                    elem->n18 = 0;
+                    elem->n1C = 0;
                 }
                 else
                 {
-                    pLocal10->n18 = 1;
-                    pLocal10->n1C = 1;
+                    elem->n18 = 1;
+                    elem->n1C = 1;
                 }
             }
         }
-        Object_1432EF8C0_11* pLocal12 = (Object_1432EF8C0_11*)pArg3->p88;
-        nLocal13 = ((Interface_1432EF8C0*)pArg1->p58)->vf11(&tLocal11, nLocal4, pLocal12->p30, (void*)(unsigned long long)pLocal12->n38, &pLocal1->p10);
-        if (nLocal13 < 0)
+        Object_1432EF8C0_11* vs = (Object_1432EF8C0_11*)pArg3->p88;
+        hr = ((Interface_1432EF8C0*)pArg1->p58)->vf11(&elems, elemCount, vs->p30, (void*)(unsigned long long)vs->n38, &pipeline->p10);
+        if (hr < 0)
         {
             void* pLocal14;
-            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderPipeline", ((Object_1432EF8C0_13*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal14, nLocal13))->p00, (void*)"CreateInputLayout Failed");
-            sub_0000000143322690(&tLocal2);
+            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderPipeline", ((Object_1432EF8C0_13*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal14, hr))->p00, (void*)"CreateInputLayout Failed");
+            sub_0000000143322690(&guard);
             return pArg2;
         }
-        sub_00000001432F6C30(pArg1, (Object_1432F6C30*)pLocal1->p10, pArg3->p80);
+        sub_00000001432F6C30(pArg1, (Object_1432F6C30*)pipeline->p10, pArg3->p80);
     }
-    pLocal1->p18 = sub_00000001432FA7A0(sub_00000001432FA760(pArg3->p88));
-    pLocal1->p20 = sub_00000001432FA820(sub_00000001432FA7E0(pArg3->p90));
-    pLocal1->p28 = sub_00000001432FA8A0(sub_00000001432FA860(pArg3->p98));
-    pLocal1->p30 = sub_00000001432FA920(sub_00000001432FA8E0(pArg3->pA0));
-    pLocal1->p38 = sub_00000001432FA9A0(sub_00000001432FA960(pArg3->pA8));
+    pipeline->p18 = sub_00000001432FA7A0(sub_00000001432FA760(pArg3->p88));
+    pipeline->p20 = sub_00000001432FA820(sub_00000001432FA7E0(pArg3->p90));
+    pipeline->p28 = sub_00000001432FA8A0(sub_00000001432FA860(pArg3->p98));
+    pipeline->p30 = sub_00000001432FA920(sub_00000001432FA8E0(pArg3->pA0));
+    pipeline->p38 = sub_00000001432FA9A0(sub_00000001432FA960(pArg3->pA8));
     if (pArg3->nC8 > 0)
     {
-        if (pLocal1->p38)
+        if (pipeline->p38)
         {
-            ((Interface_1432EF8C0_1*)pLocal1->p38)->vf2();
-            pLocal1->p38 = 0;
+            ((Interface_1432EF8C0_1*)pipeline->p38)->vf2();
+            pipeline->p38 = 0;
         }
-        Object_1432EF8C0_18* pLocal15 = (Object_1432EF8C0_18*)pArg3->pA8;
-        void* pLocal16 = _alloca((unsigned long long)pArg3->nC8 * 24);
+        Object_1432EF8C0_18* gs = (Object_1432EF8C0_18*)pArg3->pA8;
+        void* soEntries = _alloca((unsigned long long)pArg3->nC8 * 24);
         unsigned int nLocal17 = 0;
         for (; nLocal17 < pArg3->nC8; ++nLocal17)
         {
-            Object_1432EF8C0_17* pLocal18 = (Object_1432EF8C0_17*)((Object_1432EF8C0_14*)pArg3->pD0 + nLocal17);
-            Object_1432EF8C0_16* pLocal19 = (Object_1432EF8C0_16*)(&((Object_1432EF8C0_15*)pLocal16)[nLocal17].n00);
-            pLocal19->n00 = pLocal18->n00;
-            pLocal19->p08 = pLocal18->p08;
-            pLocal19->n10 = pLocal18->n10;
-            pLocal19->n14 = pLocal18->n14;
-            pLocal19->n15 = pLocal18->n15;
-            pLocal19->n16 = pLocal18->n16;
+            Object_1432EF8C0_17* entryDesc = (Object_1432EF8C0_17*)((Object_1432EF8C0_14*)pArg3->pD0 + nLocal17);
+            Object_1432EF8C0_16* d3dEntry = (Object_1432EF8C0_16*)(&((Object_1432EF8C0_15*)soEntries)[nLocal17].n00);
+            d3dEntry->n00 = entryDesc->n00;
+            d3dEntry->p08 = entryDesc->p08;
+            d3dEntry->n10 = entryDesc->n10;
+            d3dEntry->n14 = entryDesc->n14;
+            d3dEntry->n15 = entryDesc->n15;
+            d3dEntry->n16 = entryDesc->n16;
         }
-        nLocal13 = ((Interface_1432EF8C0*)pArg1->p58)->vf14(pLocal15->p30, (unsigned long long)pLocal15->n38, pLocal16, pArg3->nC8, pArg3->pE0, pArg3->nD8, pArg3->nE8, 0, &pLocal1->p38);
-        if (nLocal13 < 0)
+        hr = ((Interface_1432EF8C0*)pArg1->p58)->vf14(gs->p30, (unsigned long long)gs->n38, soEntries, pArg3->nC8, pArg3->pE0, pArg3->nD8, pArg3->nE8, 0, &pipeline->p38);
+        if (hr < 0)
         {
             void* pLocal20;
-            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderPipeline", ((Object_1432EF8C0_13*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal20, nLocal13))->p00, (void*)"CreateGeometryShaderWithStreamOutput Failed");
-            sub_0000000143322690(&tLocal2);
+            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderPipeline", ((Object_1432EF8C0_13*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal20, hr))->p00, (void*)"CreateGeometryShaderWithStreamOutput Failed");
+            sub_0000000143322690(&guard);
             return pArg2;
         }
     }
@@ -496,25 +496,25 @@ void* sub_00000001432EF8C0_Create(Object_1432EF8C0* pArg1, void* pArg2, Object_1
     unsigned int nLocal22 = 0;
     for (; nLocal22 < 8; ++nLocal22)
     {
-        Object_1432EF8C0_22* pLocal23 = (Object_1432EF8C0_22*)(&pArg3->a0A[nLocal22]);
-        tLocal21.a08[nLocal22].n00 = pLocal23->n00;
-        tLocal21.a08[nLocal22].n04 = ((int*)g_00000001481A0A20)[(unsigned int)pLocal23->n01];
-        tLocal21.a08[nLocal22].n08 = ((int*)g_00000001481A0A20)[(unsigned int)pLocal23->n02];
-        tLocal21.a08[nLocal22].n0C = ((int*)g_00000001481A0A08)[(unsigned int)pLocal23->n03];
-        tLocal21.a08[nLocal22].n10 = ((int*)g_00000001481A0A20)[(unsigned int)pLocal23->n04];
-        tLocal21.a08[nLocal22].n14 = ((int*)g_00000001481A0A20)[(unsigned int)pLocal23->n05];
-        tLocal21.a08[nLocal22].n18 = ((int*)g_00000001481A0A08)[(unsigned int)pLocal23->n06];
-        tLocal21.a08[nLocal22].n1C = pLocal23->n07;
+        Object_1432EF8C0_22* blendi = (Object_1432EF8C0_22*)(&pArg3->a0A[nLocal22]);
+        tLocal21.a08[nLocal22].n00 = blendi->n00;
+        tLocal21.a08[nLocal22].n04 = ((int*)g_00000001481A0A20)[(unsigned int)blendi->n01];
+        tLocal21.a08[nLocal22].n08 = ((int*)g_00000001481A0A20)[(unsigned int)blendi->n02];
+        tLocal21.a08[nLocal22].n0C = ((int*)g_00000001481A0A08)[(unsigned int)blendi->n03];
+        tLocal21.a08[nLocal22].n10 = ((int*)g_00000001481A0A20)[(unsigned int)blendi->n04];
+        tLocal21.a08[nLocal22].n14 = ((int*)g_00000001481A0A20)[(unsigned int)blendi->n05];
+        tLocal21.a08[nLocal22].n18 = ((int*)g_00000001481A0A08)[(unsigned int)blendi->n06];
+        tLocal21.a08[nLocal22].n1C = blendi->n07;
     }
-    nLocal13 = ((Interface_1432EF8C0*)pArg1->p58)->vf20(&tLocal21, &pLocal1->p50);
-    if (nLocal13 < 0)
+    hr = ((Interface_1432EF8C0*)pArg1->p58)->vf20(&tLocal21, &pipeline->p50);
+    if (hr < 0)
     {
         void* pLocal24;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderPipeline", ((Object_1432EF8C0_13*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal24, nLocal13))->p00, (void*)"CreateBlendState Failed");
-        sub_0000000143322690(&tLocal2);
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderPipeline", ((Object_1432EF8C0_13*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal24, hr))->p00, (void*)"CreateBlendState Failed");
+        sub_0000000143322690(&guard);
         return pArg2;
     }
-    sub_00000001432F6C30(pArg1, (Object_1432F6C30*)pLocal1->p50, pArg3->p80);
+    sub_00000001432F6C30(pArg1, (Object_1432F6C30*)pipeline->p50, pArg3->p80);
     Object_1432EF8C0_23 tLocal25;
     tLocal25.n00 = pArg3->n4C ? 2 : 3;
     tLocal25.n04 = ((int*)g_00000001481A0A68)[(unsigned int)pArg3->n4D];
@@ -526,15 +526,15 @@ void* sub_00000001432EF8C0_Create(Object_1432EF8C0* pArg1, void* pArg2, Object_1
     tLocal25.n1C = 1;
     tLocal25.n20 = 0;
     tLocal25.n24 = 0;
-    nLocal13 = ((Interface_1432EF8C0*)pArg1->p58)->vf22(&tLocal25, &pLocal1->p58);
-    if (nLocal13 < 0)
+    hr = ((Interface_1432EF8C0*)pArg1->p58)->vf22(&tLocal25, &pipeline->p58);
+    if (hr < 0)
     {
         void* pLocal26;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderPipeline", ((Object_1432EF8C0_13*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal26, nLocal13))->p00, (void*)"CreateRasterizerState Failed");
-        sub_0000000143322690(&tLocal2);
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderPipeline", ((Object_1432EF8C0_13*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal26, hr))->p00, (void*)"CreateRasterizerState Failed");
+        sub_0000000143322690(&guard);
         return pArg2;
     }
-    sub_00000001432F6C30(pArg1, (Object_1432F6C30*)pLocal1->p58, pArg3->p80);
+    sub_00000001432F6C30(pArg1, (Object_1432F6C30*)pipeline->p58, pArg3->p80);
     Object_1432EF8C0_24 tLocal27 = {};
     tLocal27.n00 = pArg3->n60;
     tLocal27.n04 = pArg3->n61 != 0;
@@ -550,23 +550,23 @@ void* sub_00000001432EF8C0_Create(Object_1432EF8C0* pArg1, void* pArg2, Object_1
     tLocal27.n28 = ((int*)g_00000001481A0A90)[(unsigned int)pArg3->n6D];
     tLocal27.n2C = ((int*)g_00000001481A0A90)[(unsigned int)pArg3->n6E];
     tLocal27.n30 = ((int*)g_00000001481A09E8)[(unsigned int)pArg3->n6B];
-    pLocal1->n48 = pArg3->n63;
-    nLocal13 = ((Interface_1432EF8C0*)pArg1->p58)->vf21(&tLocal27, &pLocal1->p40);
-    if (nLocal13 < 0)
+    pipeline->n48 = pArg3->n63;
+    hr = ((Interface_1432EF8C0*)pArg1->p58)->vf21(&tLocal27, &pipeline->p40);
+    if (hr < 0)
     {
         void* pLocal28;
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderPipeline", ((Object_1432EF8C0_13*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal28, nLocal13))->p00, (void*)"CreateDepthStencilState Failed");
-        sub_0000000143322690(&tLocal2);
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx11::Device::CreateRenderPipeline", ((Object_1432EF8C0_13*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal28, hr))->p00, (void*)"CreateDepthStencilState Failed");
+        sub_0000000143322690(&guard);
         return pArg2;
     }
-    sub_00000001432F6C30(pArg1, (Object_1432F6C30*)pLocal1->p40, pArg3->p80);
+    sub_00000001432F6C30(pArg1, (Object_1432F6C30*)pipeline->p40, pArg3->p80);
     if (pArg3->nC0 == (E8)5)
     {
 #line 1350 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx11\\dx11_backend.cpp"
         D2_ASSERT_TEXT(pArg3->p98, "desc.domainShader");
 #line 1351 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx11\\dx11_backend.cpp"
         D2_ASSERT_TEXT(pArg3->pA0, "desc.hullShader");
-        pLocal1->n60 = pArg3->nC4 + 32;
+        pipeline->n60 = pArg3->nC4 + 32;
     }
     else
     {
@@ -574,38 +574,38 @@ void* sub_00000001432EF8C0_Create(Object_1432EF8C0* pArg1, void* pArg2, Object_1
         D2_ASSERT_TEXT(!pArg3->p98, "!desc.domainShader");
 #line 1357 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx11\\dx11_backend.cpp"
         D2_ASSERT_TEXT(!pArg3->pA0, "!desc.hullShader");
-        pLocal1->n60 = ((int*)g_00000001481A0A78)[(unsigned int)(int)pArg3->nC0];
+        pipeline->n60 = ((int*)g_00000001481A0A78)[(unsigned int)(int)pArg3->nC0];
     }
     if (pArg3->p88)
     {
-        pLocal1->p68 = pArg3->p88->p20;
-        pLocal1->p70 = pArg3->p88->p28;
+        pipeline->p68 = pArg3->p88->p20;
+        pipeline->p70 = pArg3->p88->p28;
     }
     if (pArg3->p90)
     {
-        pLocal1->p80 = pArg3->p90->p18;
-        pLocal1->p78 = pArg3->p90->p20;
-        pLocal1->p88 = pArg3->p90->p28;
+        pipeline->p80 = pArg3->p90->p18;
+        pipeline->p78 = pArg3->p90->p20;
+        pipeline->p88 = pArg3->p90->p28;
     }
     if (pArg3->pA0)
     {
-        pLocal1->p90 = pArg3->pA0->p20;
-        pLocal1->p98 = pArg3->pA0->p28;
+        pipeline->p90 = pArg3->pA0->p20;
+        pipeline->p98 = pArg3->pA0->p28;
     }
     if (pArg3->p98)
     {
-        pLocal1->pA0 = pArg3->p98->p20;
-        pLocal1->pA8 = pArg3->p98->p28;
+        pipeline->pA0 = pArg3->p98->p20;
+        pipeline->pA8 = pArg3->p98->p28;
     }
     if (pArg3->pA8)
     {
-        pLocal1->pB0 = pArg3->pA8->p20;
-        pLocal1->pB8 = pArg3->pA8->p28;
+        pipeline->pB0 = pArg3->pA8->p20;
+        pipeline->pB8 = pArg3->pA8->p28;
     }
-    sub_0000000143323350((Object_143323350*)(&pLocal1->nC0), &pArg3->p80);
-    pArg4->p00 = pLocal1;
-    sub_000000014332D120(&tLocal2);
+    sub_0000000143323350((Object_143323350*)(&pipeline->nC0), &pArg3->p80);
+    outPipeline->p00 = pipeline;
+    sub_000000014332D120(&guard);
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
-    sub_0000000143322690(&tLocal2);
+    sub_0000000143322690(&guard);
     return pArg2;
 }

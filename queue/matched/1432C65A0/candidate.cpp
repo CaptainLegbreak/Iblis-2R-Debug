@@ -19,14 +19,14 @@ int sub_00000001432C7210(int, int);   // 0x00000001432C7210
 void bcOutputDebugString(char const*);   // 0x0000000143781D40
 
 // 0x00000001432C65A0
-void sub_00000001432C65A0(Object_1432C65A0* pArg1, int nArg2, void* pArg3, ...)
+void sub_00000001432C65A0(Object_1432C65A0* pArg1, int msgType, void* fmt, ...)
 {
-    if (sub_00000001432C7200(sub_00000001432C7210(nArg2, pArg1->nB8)))
+    if (sub_00000001432C7200(sub_00000001432C7210(msgType, pArg1->nB8)))
         return;
-    va_list pLocal1;
-    va_start(pLocal1, pArg3);
-    Object_1432C65A0_1 tLocal2;
-    sub_00000001432C71C0(&tLocal2, pArg3, pLocal1);
-    va_end(pLocal1);
-    bcOutputDebugString((char const*)(&tLocal2));
+    va_list arglist;
+    va_start(arglist, fmt);
+    Object_1432C65A0_1 msg;
+    sub_00000001432C71C0(&msg, fmt, arglist);
+    va_end(arglist);
+    bcOutputDebugString((char const*)(&msg));
 }

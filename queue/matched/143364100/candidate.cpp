@@ -29,25 +29,27 @@ struct Object_14101D360
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 bool sub_000000014101F7F0(unsigned char*);   // 0x000000014101F7F0
 void sub_0000000143362DD0(void*, void*, void*);   // 0x0000000143362DD0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143390710(void*, void*, int);   // 0x0000000143390710
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001433C5C00(void*, void*, void*);   // 0x00000001433C5C00
 
 // 0x0000000143364100
 void* sub_0000000143364100(Object_143364100* pArg1, Object_14101D360* pArg2, Object_143364100_1* pArg3)
 {
-    void* pLocal1;
-    sub_0000000143390710(pArg1, &pLocal1, 3);
-    if (!sub_000000014101F7F0((unsigned char*)(&pLocal1)))
+    void* r;
+    sub_0000000143390710(pArg1, &r, 3);
+    if (!sub_000000014101F7F0((unsigned char*)(&r)))
     {
-        pArg2->p00 = pLocal1;
+        pArg2->p00 = r;
         return pArg2;
     }
     sub_0000000143362DD0(pArg1->p28, pArg1->p30, pArg3->p10);
     void* pLocal2;
-    pLocal1 = *(void**)sub_00000001433C5C00(pArg1, &pLocal2, pArg3);
-    if (!sub_000000014101F7F0((unsigned char*)(&pLocal1)))
+    r = *(void**)sub_00000001433C5C00(pArg1, &pLocal2, pArg3);
+    if (!sub_000000014101F7F0((unsigned char*)(&r)))
     {
-        pArg2->p00 = pLocal1;
+        pArg2->p00 = r;
         return pArg2;
     }
     pArg1->nC0 = pArg3->n08;

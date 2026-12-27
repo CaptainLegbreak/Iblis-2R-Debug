@@ -67,29 +67,29 @@ int sub_00000001432E9840(unsigned int*);   // 0x00000001432E9840
 int sub_00000001432EA020(int*);   // 0x00000001432EA020
 
 // 0x000000014336AF10
-void sub_000000014336AF10(void* pArg1, Object_14336AF10* pArg2, Object_14336AF10_2** pArg3, Object_14336AF10_1* pArg4)
+void sub_000000014336AF10(void* pArg1, Object_14336AF10* endingAccess, Object_14336AF10_2** attachment, Object_14336AF10_1* action)
 {
-    pArg2->n00 = g_00000001481A4E10[(unsigned long long)(unsigned int)pArg4->n01];
-    if (Byte(pArg4->n01) == Byte(2) || Byte(pArg4->n01) == Byte(3))
+    endingAccess->n00 = g_00000001481A4E10[(unsigned long long)(unsigned int)action->n01];
+    if (Byte(action->n01) == Byte(2) || Byte(action->n01) == Byte(3))
     {
-        Object_14336AF10_2* pLocal1 = *pArg3;
-        Object_14336AF10_3* pLocal2 = pArg4->p08;
-        Object_14336AF10_4 tLocal3;
-        tLocal3.n00 = pLocal1->n34;
-        tLocal3.n04 = pLocal2->n34;
-        tLocal3.n08 = 0;
-        tLocal3.n0C = 0;
-        tLocal3.n10 = 0;
-        tLocal3.n14 = 0;
-        tLocal3.n18 = sub_00000001432EA020((int*)(&pLocal1->n28));
-        tLocal3.n1C = sub_00000001432E9840((unsigned int*)(&pLocal1->n28));
-        Object_14336AF10_5* pLocal4 = (Object_14336AF10_5*)(&pArg2->n08);
-        pLocal4->p00 = pLocal1->p20;
-        pLocal4->p08 = pLocal2->p20;
-        pLocal4->n10 = 1;
-        pLocal4->p18 = &tLocal3;
-        pLocal4->n20 = g_00000001481A4510[(unsigned long long)(unsigned int)(unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&pLocal2->n28))];
-        pLocal4->n24 = 3;
-        pLocal4->n28 = Byte(pArg4->n01) == Byte(3) ? 1 : 0;
+        Object_14336AF10_2* srcView = *attachment;
+        Object_14336AF10_3* dstView = action->p08;
+        Object_14336AF10_4 subresource;
+        subresource.n00 = srcView->n34;
+        subresource.n04 = dstView->n34;
+        subresource.n08 = 0;
+        subresource.n0C = 0;
+        subresource.n10 = 0;
+        subresource.n14 = 0;
+        subresource.n18 = sub_00000001432EA020((int*)(&srcView->n28));
+        subresource.n1C = sub_00000001432E9840((unsigned int*)(&srcView->n28));
+        Object_14336AF10_5* resolve = (Object_14336AF10_5*)(&endingAccess->n08);
+        resolve->p00 = srcView->p20;
+        resolve->p08 = dstView->p20;
+        resolve->n10 = 1;
+        resolve->p18 = &subresource;
+        resolve->n20 = g_00000001481A4510[(unsigned long long)(unsigned int)(unsigned char)sub_00000001432B3A10((Object_1432B3A10*)(&dstView->n28))];
+        resolve->n24 = 3;
+        resolve->n28 = Byte(action->n01) == Byte(3) ? 1 : 0;
     }
 }

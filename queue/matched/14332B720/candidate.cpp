@@ -19,12 +19,12 @@ struct Object_14332B720
 void* sub_0000000143307370(void*, int);   // 0x0000000143307370
 
 // 0x000000014332B720
-void sub_000000014332B720(void* pArg1, Object_14332B720* pArg2, unsigned char nArg3, float fArg4, unsigned char nArg5)
+void sub_000000014332B720(void* pArg1, Object_14332B720* renderTargetView_, unsigned char clearPlanes, float depthValue, unsigned char stencilValue)
 {
-    Object_14332B720* pLocal1 = pArg2;
-    Object_14332B720_1* pLocal2 = (Object_14332B720_1*)sub_0000000143307370(pArg1, 8);
-    pLocal2->p10 = pLocal1->p28;
-    pLocal2->n18 = nArg3;
-    pLocal2->f1C = fArg4;
-    pLocal2->n20 = nArg5;
+    Object_14332B720* renderTargetView = renderTargetView_;
+    Object_14332B720_1* cmd = (Object_14332B720_1*)sub_0000000143307370(pArg1, 8);
+    cmd->p10 = renderTargetView->p28;
+    cmd->n18 = clearPlanes;
+    cmd->f1C = depthValue;
+    cmd->n20 = stencilValue;
 }

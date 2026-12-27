@@ -74,7 +74,9 @@ extern int g_00000001481A4BF8[];   // 0x00000001481A4BF8
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 bool sub_000000014101F7F0(unsigned char*);   // 0x000000014101F7F0
 void sub_00000001432E9860(void*, void*);   // 0x00000001432E9860
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_0000000143362DD0(void*, void*, void*);   // 0x0000000143362DD0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143365730(Object_14101D360*, Object_143365730*, Object_143365730_1*);   // 0x0000000143365730
 void* sub_000000014336DD60(void*);   // 0x000000014336DD60
 void* sub_0000000143376F00(void*, void*);   // 0x0000000143376F00
@@ -82,40 +84,41 @@ void* sub_0000000143378930(void*, void*, void*);   // 0x0000000143378930
 void sub_000000014337EEE0(void*);   // 0x000000014337EEE0
 void sub_00000001433919C0(void*);   // 0x00000001433919C0
 void* sub_00000001433C1AB0(void*, void*, void*, void*, void*, void*, void*);   // 0x00000001433C1AB0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143357FE0
-void* sub_0000000143357FE0(Object_143357FE0_1* pArg1, Object_14101D360* pArg2, Object_143357FE0_4** pArg3, Object_143365730_1* pArg4, unsigned char nArg5, Object_143357FE0** pArg6)
+void* sub_0000000143357FE0(Object_143357FE0_1* pArg1, Object_14101D360* pArg2, Object_143357FE0_4** address, Object_143365730_1* desc, unsigned char initialState, Object_143357FE0** outBuffer)
 {
-    Object_143357FE0* pLocal1 = (Object_143357FE0*)sub_000000014336DD60(pArg1->p10);
+    Object_143357FE0* buffer = (Object_143357FE0*)sub_000000014336DD60(pArg1->p10);
     Object_143357FE0_2 tLocal2;
-    Object_143357FE0_3 tLocal3;
-    sub_0000000143376F00(&tLocal3, sub_0000000143378930(&tLocal2, pArg1, &pLocal1));
-    sub_00000001432E9860(&pLocal1->n20, pArg4);
+    Object_143357FE0_3 guard;
+    sub_0000000143376F00(&guard, sub_0000000143378930(&tLocal2, pArg1, &buffer));
+    sub_00000001432E9860(&buffer->n20, desc);
     Object_143365730 tLocal4;
     void* pLocal5;
-    sub_0000000143365730((Object_14101D360*)(&pLocal5), &tLocal4, pArg4);
+    sub_0000000143365730((Object_14101D360*)(&pLocal5), &tLocal4, desc);
     if (!sub_000000014101F7F0((unsigned char*)(&pLocal5)))
     {
         pArg2->p00 = pLocal5;
-        sub_000000014337EEE0(&tLocal3);
+        sub_000000014337EEE0(&guard);
         return pArg2;
     }
-    int nLocal6 = g_00000001481A4BF8[(unsigned long long)(unsigned int)nArg5];
-    Object_143357FE0_4* pLocal7 = *pArg3;
-    Object_143357FE0_5 tLocal8;
-    pLocal5 = *(void**)sub_00000001433C1AB0(pArg1, &tLocal8, pLocal7, pArg3, &tLocal4, &nLocal6, pLocal1);
+    int d3dInitialState = g_00000001481A4BF8[(unsigned long long)(unsigned int)initialState];
+    Object_143357FE0_4* heap = *address;
+    Object_143357FE0_5 r;
+    pLocal5 = *(void**)sub_00000001433C1AB0(pArg1, &r, heap, address, &tLocal4, &d3dInitialState, buffer);
     if (!sub_000000014101F7F0((unsigned char*)(&pLocal5)))
     {
         pArg2->p00 = pLocal5;
-        sub_000000014337EEE0(&tLocal3);
+        sub_000000014337EEE0(&guard);
         return pArg2;
     }
-    sub_0000000143362DD0(pArg1, pLocal1->p10, pArg4->p18);
-    pLocal1->p18 = pLocal1->p10->Slot11();
-    pLocal1->p68 = &pLocal7->n28;
-    *pArg6 = pLocal1;
-    sub_00000001433919C0(&tLocal3);
+    sub_0000000143362DD0(pArg1, buffer->p10, desc->p18);
+    buffer->p18 = buffer->p10->Slot11();
+    buffer->p68 = &heap->n28;
+    *outBuffer = buffer;
+    sub_00000001433919C0(&guard);
     sub_000000014101D360(pArg2, 0);
-    sub_000000014337EEE0(&tLocal3);
+    sub_000000014337EEE0(&guard);
     return pArg2;
 }

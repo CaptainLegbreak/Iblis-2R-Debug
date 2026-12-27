@@ -13,11 +13,12 @@ struct Object_1432D1220_1
 };
 
 bool sub_0000000140FB2D00(void*, void*, void*);   // 0x0000000140FB2D00
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001432DA0C0(void*, void***);   // 0x00000001432DA0C0
 
 // 0x00000001432D1220
-bool sub_00000001432D1220(Object_1432D1220_1* pArg1, Object_1432D1220* pArg2)
+bool sub_00000001432D1220(Object_1432D1220_1* pArg1, Object_1432D1220* swapChain)
 {
-    void* pLocal1 = sub_00000001432DA0C0(pArg1, (void***)pArg2->p00);
-    return !sub_0000000140FB2D00(&pArg1->nD9, pLocal1, (void*)32);
+    void* presentFunc = sub_00000001432DA0C0(pArg1, (void***)swapChain->p00);
+    return !sub_0000000140FB2D00(&pArg1->nD9, presentFunc, (void*)32);
 }

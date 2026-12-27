@@ -3,12 +3,12 @@
 void* Allocate(void*, int, int);   // 0x0000000143341710
 
 // 0x00000001433199B0
-void* sub_00000001433199B0(void* pArg1, void** pArg2, int nArg3)
+void* sub_00000001433199B0(void* pArg1, void** x, int n)
 {
-    void** pLocal1 = (void**)Allocate(pArg1, (int)((unsigned long long)(unsigned int)nArg3 << 3), 8);
-    for (unsigned int nLocal2 = 0; nLocal2 < nArg3; ++nLocal2)
+    void** p = (void**)Allocate(pArg1, (int)((unsigned long long)(unsigned int)n << 3), 8);
+    for (unsigned int i = 0; i < n; ++i)
     {
-        pLocal1[(unsigned long long)nLocal2] = pArg2[(unsigned long long)nLocal2];
+        p[(unsigned long long)i] = x[(unsigned long long)i];
     }
-    return pLocal1;
+    return p;
 }

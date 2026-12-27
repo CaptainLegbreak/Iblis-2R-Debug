@@ -51,22 +51,22 @@ struct Object_143301450_6
 void sub_000000014330C490(Object_14330C490*, Object_14330C490_4*, int, unsigned int, void*);   // 0x000000014330C490
 
 // 0x0000000143301450
-void sub_0000000143301450(Object_143301450* pArg1, void* pArg2, void* pArg3)
+void sub_0000000143301450(Object_143301450* pArg1, void* queue, void* cbMask)
 {
-    Object_143301450_2* pLocal1 = (Object_143301450_2*)pArg1->a08;
-    while (pLocal1 != (void*)(&pArg1->a08[pArg1->n158]))
+    Object_143301450_2* it = (Object_143301450_2*)pArg1->a08;
+    while (it != (void*)(&pArg1->a08[pArg1->n158]))
     {
-        unsigned int nLocal2 = 0;
-        unsigned int nLocal3 = 0;
+        unsigned int batchSize = 0;
+        unsigned int firstSlot = 0;
         do
         {
-            unsigned int nLocal4 = pLocal1->n10;
-            if ((long long)pArg3 & 1ULL << nLocal4)
+            unsigned int slot = it->n10;
+            if ((long long)cbMask & 1ULL << slot)
             {
-                Object_143301450_5* pLocal5 = (Object_143301450_5*)pLocal1;
-                *(Object_143301450_3*)(&pArg1->a160[nLocal4]) = *(Object_143301450_3*)pLocal5;
+                Object_143301450_5* cbv = (Object_143301450_5*)it;
+                *(Object_143301450_3*)(&pArg1->a160[slot]) = *(Object_143301450_3*)cbv;
                 int nLocal6;
-                if (pLocal5->p00)
+                if (cbv->p00)
                 {
                     nLocal6 = 1;
                 }
@@ -74,26 +74,26 @@ void sub_0000000143301450(Object_143301450* pArg1, void* pArg2, void* pArg3)
                 {
                     nLocal6 = 0;
                 }
-                pArg1->p240 = (void*)((long long)pArg1->p240 & ~(1ULL << nLocal4) | (long long)(nLocal6 << nLocal4));
-                if (!nLocal2)
+                pArg1->p240 = (void*)((long long)pArg1->p240 & ~(1ULL << slot) | (long long)(nLocal6 << slot));
+                if (!batchSize)
                 {
-                    nLocal3 = pLocal1->n10;
+                    firstSlot = it->n10;
                 }
-                ++nLocal2;
+                ++batchSize;
             }
             else
             {
-                if (nLocal2)
+                if (batchSize)
                 {
-                    pLocal1 = (Object_143301450_2*)(&pLocal1->n18);
+                    it = (Object_143301450_2*)(&it->n18);
                     break;
                 }
             }
-            pLocal1 = (Object_143301450_2*)(&pLocal1->n18);
-        } while (pLocal1 < (void*)(&pArg1->a08[pArg1->n158]) && ((Object_143301450_6*)pLocal1)[-1].n10 + 1 == pLocal1->n10);
-        if (nLocal2 > 0)
+            it = (Object_143301450_2*)(&it->n18);
+        } while (it < (void*)(&pArg1->a08[pArg1->n158]) && ((Object_143301450_6*)it)[-1].n10 + 1 == it->n10);
+        if (batchSize > 0)
         {
-            sub_000000014330C490((Object_14330C490*)pArg1, (Object_14330C490_4*)pArg2, nLocal3, nLocal2, &pArg1->a160[nLocal3]);
+            sub_000000014330C490((Object_14330C490*)pArg1, (Object_14330C490_4*)queue, firstSlot, batchSize, &pArg1->a160[firstSlot]);
         }
     }
     pArg1->n158 = 0;

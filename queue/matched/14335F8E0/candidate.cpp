@@ -121,56 +121,56 @@ int sub_00000001433C7FD0(unsigned char);   // 0x00000001433C7FD0
 extern int g_00000001481A4510[];   // 0x00000001481A4510
 
 // 0x000000014335F8E0
-void* sub_000000014335F8E0(Object_14335F8E0* pArg1, Object_14335F8E0_6* pArg2, Object_14335F8E0_8* pArg3, Object_14335F8E0_7* pArg4, unsigned char nArg5, Object_14335F8E0_12* pArg6)
+void* sub_000000014335F8E0(Object_14335F8E0* pArg1, Object_14335F8E0_6* pArg2, Object_14335F8E0_8* address, Object_14335F8E0_7* desc, unsigned char initialState, Object_14335F8E0_12* outTexture)
 {
-    Object_14335F8E0_3* pLocal1 = (Object_14335F8E0_3*)sub_000000014336E730(pArg1->p10);
-    Object_14335F8E0_1 tLocal2;
+    Object_14335F8E0_3* texture = (Object_14335F8E0_3*)sub_000000014336E730(pArg1->p10);
+    Object_14335F8E0_1 guard;
     Object_14335F8E0_2 tLocal3;
-    sub_0000000143377200(&tLocal2, sub_0000000143378E70(&tLocal3, pArg1, &pLocal1));
-    sub_00000001432B3BE0((Object_1432B3BE0*)(&pLocal1->n18), (Object_1432B3BE0_1*)pArg4);
-    Object_14335F8E0_4 tLocal4;
-    Object_143363630_1(&tLocal4);
+    sub_0000000143377200(&guard, sub_0000000143378E70(&tLocal3, pArg1, &texture));
+    sub_00000001432B3BE0((Object_1432B3BE0*)(&texture->n18), (Object_1432B3BE0_1*)desc);
+    Object_14335F8E0_4 textureLayout;
+    Object_143363630_1(&textureLayout);
     void* pLocal5;
     Object_14335F8E0_5 tLocal6;
-    sub_0000000143365820(&pLocal5, (Object_143365820_1*)(&tLocal6), &tLocal4, (Object_143365820*)pArg4, 1);
+    sub_0000000143365820(&pLocal5, (Object_143365820_1*)(&tLocal6), &textureLayout, (Object_143365820*)desc, 1);
     if (!sub_000000014101F7F0((unsigned char*)(&pLocal5)))
     {
         pArg2->p00 = pLocal5;
-        sub_000000014337F220(&tLocal2);
+        sub_000000014337F220(&guard);
         return pArg2;
     }
-    sub_00000001433C2E20(pArg1, (Object_1433C2E20_1*)pLocal1, (Object_1433C2E20*)(&tLocal4));
-    int nLocal7 = sub_0000000143364E40(pArg4->n08, nArg5);
-    Object_14335F8E0_11* pLocal8 = (Object_14335F8E0_11*)pArg3->p00;
-    void* pLocal9 = 0;
-    if (sub_00000001430C3A80(sub_00000001430C3AB0(pArg4->n04, 4)))
+    sub_00000001433C2E20(pArg1, (Object_1433C2E20_1*)texture, (Object_1433C2E20*)(&textureLayout));
+    int d3dInitialState = sub_0000000143364E40(desc->n08, initialState);
+    Object_14335F8E0_11* heap = (Object_14335F8E0_11*)address->p00;
+    void* pClearValue = 0;
+    if (sub_00000001430C3A80(sub_00000001430C3AB0(desc->n04, 4)))
     {
-        Object_14335F8E0_9 tLocal10;
-        pLocal9 = &tLocal10;
-        tLocal10.n00 = g_00000001481A4510[(unsigned int)pArg4->n08];
-        if (sub_00000001432B1720(pmGetFormatTypeFlags(sub_00000001433C7FD0(pArg4->n08), 32)))
+        Object_14335F8E0_9 clearValue;
+        pClearValue = &clearValue;
+        clearValue.n00 = g_00000001481A4510[(unsigned int)desc->n08];
+        if (sub_00000001432B1720(pmGetFormatTypeFlags(sub_00000001433C7FD0(desc->n08), 32)))
         {
-            tLocal10.f04 = pArg4->f2C;
-            tLocal10.n08 = pArg4->n30;
+            clearValue.f04 = desc->f2C;
+            clearValue.n08 = desc->n30;
         }
         else
         {
-            sub_000000014331B0A0(&tLocal10.f04, &pArg4->f2C, (void*)4);
+            sub_000000014331B0A0(&clearValue.f04, &desc->f2C, (void*)4);
         }
     }
-    void* pLocal11;
-    pLocal5 = ((Object_14335F8E0_10*)sub_00000001433C1BD0((Object_1433C1BD0_3*)pArg1, &pLocal11, (Object_1433C1BD0*)pLocal8, (Object_1433C1BD0_1*)pArg3, &tLocal6, (Object_1433C1BD0_2*)(&nLocal7), pLocal9, (Object_1433C1BD0_4*)pLocal1))->p00;
+    void* r;
+    pLocal5 = ((Object_14335F8E0_10*)sub_00000001433C1BD0((Object_1433C1BD0_3*)pArg1, &r, (Object_1433C1BD0*)heap, (Object_1433C1BD0_1*)address, &tLocal6, (Object_1433C1BD0_2*)(&d3dInitialState), pClearValue, (Object_1433C1BD0_4*)texture))->p00;
     if (!sub_000000014101F7F0((unsigned char*)(&pLocal5)))
     {
         pArg2->p00 = pLocal5;
-        sub_000000014337F220(&tLocal2);
+        sub_000000014337F220(&guard);
         return pArg2;
     }
-    sub_0000000143362DD0(pArg1, (Target_143362DD0*)pLocal1->p10, (char const*)pArg4->p40);
-    pLocal1->p68 = &pLocal8->n28;
-    pArg6->p00 = pLocal1;
-    sub_0000000143391AC0(&tLocal2);
+    sub_0000000143362DD0(pArg1, (Target_143362DD0*)texture->p10, (char const*)desc->p40);
+    texture->p68 = &heap->n28;
+    outTexture->p00 = texture;
+    sub_0000000143391AC0(&guard);
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
-    sub_000000014337F220(&tLocal2);
+    sub_000000014337F220(&guard);
     return pArg2;
 }

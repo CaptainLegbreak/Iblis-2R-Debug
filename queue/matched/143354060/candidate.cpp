@@ -8,9 +8,10 @@ struct Object_143354060
 };
 
 void sub_00000001432C5C20(void*, void*);   // 0x00000001432C5C20
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143354060
-void sub_0000000143354060(void* pArg1, Object_143354060* pArg2)
+void sub_0000000143354060(void* pArg1, Object_143354060* cpuHandle)
 {
-    sub_00000001432C5C20(pArg1, pArg2->p08);
+    sub_00000001432C5C20(pArg1, cpuHandle->p08);
 }

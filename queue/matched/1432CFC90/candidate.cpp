@@ -39,27 +39,28 @@ struct Object_1432CFC90
 };
 
 void sub_00000001432D9440(void*, void*, void*);   // 0x00000001432D9440
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001432CFC90
-void* sub_00000001432CFC90(void* pArg1, Object_1432CFC90* pArg2, Object_1432CFC90_2* pArg3, void* pArg4, void* pArg5, unsigned char nArg6)
+void* sub_00000001432CFC90(void* pArg1, Object_1432CFC90* pArg2, Object_1432CFC90_2* adapter, void* local, void* nonLocal, unsigned char uma)
 {
-    Object_1432CFC90 tLocal1 = {};
-    Object_1432CFC90_1 tLocal2;
-    pArg3->Slot10(&tLocal2);
-    if (nArg6)
+    Object_1432CFC90 info = {};
+    Object_1432CFC90_1 adapterDesc1;
+    adapter->Slot10(&adapterDesc1);
+    if (uma)
     {
-        tLocal1.p00 = tLocal2.p120;
-        tLocal1.p18 = nullptr;
+        info.p00 = adapterDesc1.p120;
+        info.p18 = nullptr;
     }
     else
     {
-        tLocal1.p00 = tLocal2.p110;
-        tLocal1.p18 = tLocal2.p120;
+        info.p00 = adapterDesc1.p110;
+        info.p18 = adapterDesc1.p120;
     }
     Object_1432CFC90_3 tLocal3 = {};
     unsigned char nLocal4;
-    sub_00000001432D9440(&nLocal4, &tLocal1, pArg4);
-    sub_00000001432D9440(&nLocal4, &tLocal1.p18, pArg5);
-    *pArg2 = tLocal1;
+    sub_00000001432D9440(&nLocal4, &info, local);
+    sub_00000001432D9440(&nLocal4, &info.p18, nonLocal);
+    *pArg2 = info;
     return pArg2;
 }

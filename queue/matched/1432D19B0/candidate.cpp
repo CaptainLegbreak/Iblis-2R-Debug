@@ -121,42 +121,42 @@ void sub_00000001432D19B0(Object_1432D19B0* pArg1)
     Object_1432D19B0_1** pLocal2 = (Object_1432D19B0_1**)sub_00000001432C4B90(pLocal1);
     for (Object_1432D19B0_1** pLocal3 = (Object_1432D19B0_1**)sub_00000001432C4C70(pLocal1); pLocal2 != pLocal3; ++pLocal2)
     {
-        Object_1432D19B0_1* pLocal4 = *pLocal2;
-        if (pLocal4->pE8)
+        Object_1432D19B0_1* gpu = *pLocal2;
+        if (gpu->pE8)
         {
-            pLocal4->pE8->Slot2();
-            pLocal4->pE8 = nullptr;
+            gpu->pE8->Slot2();
+            gpu->pE8 = nullptr;
         }
-        if (pLocal4->pF0)
+        if (gpu->pF0)
         {
-            pLocal4->pF0->Slot2();
-            pLocal4->pF0 = nullptr;
+            gpu->pF0->Slot2();
+            gpu->pF0 = nullptr;
         }
-        if (pLocal4->pF8)
+        if (gpu->pF8)
         {
-            pLocal4->pF8->Slot2();
-            pLocal4->pF8 = nullptr;
+            gpu->pF8->Slot2();
+            gpu->pF8 = nullptr;
         }
-        if (pLocal4->p100)
+        if (gpu->p100)
         {
-            pLocal4->p100->Slot2();
-            pLocal4->p100 = nullptr;
+            gpu->p100->Slot2();
+            gpu->p100 = nullptr;
         }
-        void* pLocal5 = &pLocal4->n138;
+        void* pLocal5 = &gpu->n138;
         Object_1432D19B0_6** pLocal6 = (Object_1432D19B0_6**)sub_00000001432DACE0(pLocal5);
         for (Object_1432D19B0_6** pLocal7 = (Object_1432D19B0_6**)sub_00000001432DAE80(pLocal5); pLocal6 != pLocal7; ++pLocal6)
         {
-            Object_1432D19B0_6* pLocal8 = *pLocal6;
-            void* pLocal9 = &pLocal8->nB0;
+            Object_1432D19B0_6* display = *pLocal6;
+            void* pLocal9 = &display->nB0;
             void** pLocal10 = (void**)sub_00000001432DAD00(pLocal9);
             for (void** pLocal11 = (void**)sub_00000001432DAEB0(pLocal9); pLocal10 != pLocal11; ++pLocal10)
             {
-                void* pLocal12 = *pLocal10;
-                sub_00000001432D5870(pArg1->p10, pLocal12);
+                void* displayMode = *pLocal10;
+                sub_00000001432D5870(pArg1->p10, displayMode);
             }
-            sub_00000001432D5810(pArg1->p10, pLocal8);
+            sub_00000001432D5810(pArg1->p10, display);
         }
-        sub_00000001432D58D0(pArg1->p10, pLocal4);
+        sub_00000001432D58D0(pArg1->p10, gpu);
     }
     sub_00000001432DAD40(&pArg1->n28);
     if (pArg1->p48)

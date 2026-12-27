@@ -29,19 +29,20 @@ struct Object_14330C330
 };
 
 void sub_000000014332C790(void*, void*);   // 0x000000014332C790
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014330C330
-void sub_000000014330C330(Object_14330C330* pArg1, unsigned int rangeIndex, int nArg3, int count, Object_14330C330_3* pArg5)
+void sub_000000014330C330(Object_14330C330* table_, unsigned int rangeIndex, int descIndex, int count, Object_14330C330_3* objs)
 {
-    Object_14330C330* table = pArg1;
+    Object_14330C330* table = table_;
 #line 861 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx11\\dx11_backend.h"
     D2_ASSERT(rangeIndex < table->rangeCount);
-    unsigned int entryIndex = table->p20[(unsigned long long)rangeIndex].n00 + nArg3;
+    unsigned int entryIndex = table->p20[(unsigned long long)rangeIndex].n00 + descIndex;
 #line 863 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx11\\dx11_backend.h"
     D2_ASSERT(entryIndex + count <= table->entryCount);
-    Object_14330C330_2* pLocal1 = &table->p10[(unsigned long long)entryIndex];
-    for (unsigned int nLocal2 = 0; nLocal2 < count; ++nLocal2)
+    Object_14330C330_2* dst = &table->p10[(unsigned long long)entryIndex];
+    for (unsigned int i = 0; i < count; ++i)
     {
-        sub_000000014332C790(&pLocal1[(unsigned long long)nLocal2], &pArg5[(unsigned long long)nLocal2]);
+        sub_000000014332C790(&dst[(unsigned long long)i], &objs[(unsigned long long)i]);
     }
 }

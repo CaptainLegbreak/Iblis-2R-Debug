@@ -185,23 +185,23 @@ struct ShaderResourceViewDesc
 };
 
 // 0x0000000143362EB0
-void* sub_0000000143362EB0(Object_143362EB0_4* pArg1, Object_143362EB0_2* pArg2, Object_143362EB0* pArg3, Object_143362EB0_1* pArg4)
+void* sub_0000000143362EB0(Object_143362EB0_4* pArg1, Object_143362EB0_2* pArg2, Object_143362EB0* swapChain, Object_143362EB0_1* desc)
 {
-    pArg3->nAC = pArg4->n28;
-    pArg3->nA8 = 0;
-    unsigned int nLocal1 = 0;
-    for (; nLocal1 < pArg3->nAC; ++nLocal1)
+    swapChain->nAC = desc->n28;
+    swapChain->nA8 = 0;
+    unsigned int i = 0;
+    for (; i < swapChain->nAC; ++i)
     {
-        void* pLocal2;
-        sub_00000001433C3090((Object_1433C3090_1*)pArg1, &pLocal2, (Object_1433C3090_5*)pArg3, (Object_1433C3090_2*)pArg4, nLocal1);
-        if (!sub_000000014101F7F0((unsigned char*)(&pLocal2)))
+        void* r;
+        sub_00000001433C3090((Object_1433C3090_1*)pArg1, &r, (Object_1433C3090_5*)swapChain, (Object_1433C3090_2*)desc, i);
+        if (!sub_000000014101F7F0((unsigned char*)(&r)))
         {
-            pArg2->p00 = pLocal2;
+            pArg2->p00 = r;
             return pArg2;
         }
-        Object_143362EB0_5* pLocal3 = (Object_143362EB0_5*)(&((Object_143362EB0_3*)pArg3)[nLocal1].nB0);
-        Object_143362EB0_6 tLocal4;
-        if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n4D8), 1, (Object_143353F60_1*)(&pLocal3->p80), (Object_143353F60_2*)(&tLocal4), (void*)"Swap Chain"))
+        Object_143362EB0_5* pLocal3 = (Object_143362EB0_5*)(&((Object_143362EB0_3*)swapChain)[i].nB0);
+        Object_143362EB0_6 gpuHandle;
+        if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n4D8), 1, (Object_143353F60_1*)(&pLocal3->p80), (Object_143353F60_2*)(&gpuHandle), (void*)"Swap Chain"))
         {
             void* pLocal6;
             void* pLocal5 = &pLocal6;
@@ -209,7 +209,7 @@ void* sub_0000000143362EB0(Object_143362EB0_4* pArg1, Object_143362EB0_2* pArg2,
             return pArg2;
         }
         RenderTargetViewDesc tRtv;
-        tRtv.Format = sub_0000000143364990(pArg4->n24, 0);
+        tRtv.Format = sub_0000000143364990(desc->n24, 0);
         tRtv.ViewDimension = 4;
         tRtv.MipSlice = 0;
         tRtv.PlaneSlice = 0;
@@ -217,10 +217,10 @@ void* sub_0000000143362EB0(Object_143362EB0_4* pArg1, Object_143362EB0_2* pArg2,
         ((Interface_143362EB0*)pArg1->p68)->vf20(pLocal3->p10, &tRtv, pLocal7);
         pLocal3->p90 = pLocal3->p10;
         *(Object_143362EB0_8*)(&pLocal3->n98) = *(Object_143362EB0_8*)(&pLocal3->n18);
-        if (sub_00000001430C3A80(sub_00000001430C3AB0(pArg4->n30, 1)))
+        if (sub_00000001430C3A80(sub_00000001430C3AB0(desc->n30, 1)))
         {
-            Object_143362EB0_9 tLocal9;
-            if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&pLocal3->pC0), (Object_143353F60_2*)(&tLocal9), (void*)"Swap Chain"))
+            Object_143362EB0_9 srvGpuHandle;
+            if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&pLocal3->pC0), (Object_143353F60_2*)(&srvGpuHandle), (void*)"Swap Chain"))
             {
                 void* pLocal11;
                 void* pLocal10 = &pLocal11;
@@ -228,7 +228,7 @@ void* sub_0000000143362EB0(Object_143362EB0_4* pArg1, Object_143362EB0_2* pArg2,
                 return pArg2;
             }
             ShaderResourceViewDesc tSrv;
-            tSrv.Format = sub_0000000143364990(pArg4->n24, 0);
+            tSrv.Format = sub_0000000143364990(desc->n24, 0);
             tSrv.Shader4ComponentMapping = 0x1688;
             tSrv.ViewDimension = 4;
             tSrv.MostDetailedMip = 0;
@@ -238,23 +238,23 @@ void* sub_0000000143362EB0(Object_143362EB0_4* pArg1, Object_143362EB0_2* pArg2,
             void* pLocal12 = pLocal3->pC0;
             ((Interface_143362EB0*)pArg1->p68)->vf18(pLocal3->p10, &tSrv, pLocal12);
         }
-        if (sub_00000001430C3A80(sub_00000001430C3AB0(pArg4->n30, 2)))
+        if (sub_00000001430C3A80(sub_00000001430C3AB0(desc->n30, 2)))
         {
-            Object_143362EB0_10 tLocal13;
-            if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&pLocal3->p118), (Object_143353F60_2*)(&tLocal13), (void*)"Swap Chain"))
+            Object_143362EB0_10 uavGpuHandle;
+            if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->n8F8), 1, (Object_143353F60_1*)(&pLocal3->p118), (Object_143353F60_2*)(&uavGpuHandle), (void*)"Swap Chain"))
             {
                 void* pLocal15;
                 void* pLocal14 = &pLocal15;
                 LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dx12::Device::CreateSwapChainResources", ((Object_143362EB0_7*)sub_000000014101D360((Object_14101D360*)pLocal14, 2))->p00, (void*)"AllocDescriptors Failed");
                 return pArg2;
             }
-            Object_143362EB0_11 tLocal16 = {};
-            tLocal16.n00 = sub_0000000143364990(pArg4->n24, 0);
-            tLocal16.n04 = 4;
-            tLocal16.n08 = 0;
-            tLocal16.n0C = 0;
+            Object_143362EB0_11 uavDesc = {};
+            uavDesc.n00 = sub_0000000143364990(desc->n24, 0);
+            uavDesc.n04 = 4;
+            uavDesc.n08 = 0;
+            uavDesc.n0C = 0;
             void* pLocal17 = pLocal3->p118;
-            ((Interface_143362EB0*)pArg1->p68)->vf19(pLocal3->p10, 0, &tLocal16, pLocal17);
+            ((Interface_143362EB0*)pArg1->p68)->vf19(pLocal3->p10, 0, &uavDesc, pLocal17);
             Object_143362EB0_12 tLocal18;
             if (!sub_0000000143353F60((Object_143353F60*)(&pArg1->nA00), 1, (Object_143353F60_1*)(&tLocal18.p08), (Object_143353F60_2*)(&pLocal3->n128), (void*)"Swap Chain"))
             {

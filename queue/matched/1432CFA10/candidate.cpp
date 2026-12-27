@@ -65,62 +65,62 @@ void* sub_00000001432D5A00(void*);   // 0x00000001432D5A00
 void* sub_00000001432D8520(void*, Object_1432D8520*, void*, unsigned int, void*);   // 0x00000001432D8520
 
 // 0x00000001432CFA10
-void* Query(void* pArg1, void* pArg2, int nArg3, void* pArg4, void* pArg5, void* pArg6)
+void* Query(void* pArg1, void* pArg2, int featureLevel, void* nativeViewHandle, void* count, void* formats)
 {
-    Object_1432CFA10 tLocal1;
-    sub_0000000142C8E260(&tLocal1);
+    Object_1432CFA10 swapChainFormats;
+    sub_0000000142C8E260(&swapChainFormats);
     alignas(2) unsigned short nLocal2;
     sub_000000014101D7B0((Object_14101D7B0*)(&nLocal2), 31, 0);
-    sub_000000014102BB10(&tLocal1, &nLocal2);
+    sub_000000014102BB10(&swapChainFormats, &nLocal2);
     alignas(2) unsigned short nLocal3;
     sub_000000014101D7B0((Object_14101D7B0*)(&nLocal3), 32, 0);
-    sub_000000014102BB10(&tLocal1, &nLocal3);
+    sub_000000014102BB10(&swapChainFormats, &nLocal3);
     alignas(2) unsigned short nLocal4;
     sub_000000014101D7B0((Object_14101D7B0*)(&nLocal4), 36, 0);
-    sub_000000014102BB10(&tLocal1, &nLocal4);
+    sub_000000014102BB10(&swapChainFormats, &nLocal4);
     alignas(2) unsigned short nLocal5;
     sub_000000014101D7B0((Object_14101D7B0*)(&nLocal5), 37, 0);
-    sub_000000014102BB10(&tLocal1, &nLocal5);
-    if (nArg3 >= 0xA000)
+    sub_000000014102BB10(&swapChainFormats, &nLocal5);
+    if (featureLevel >= 0xA000)
     {
         alignas(2) unsigned short nLocal6;
         sub_000000014101D7B0((Object_14101D7B0*)(&nLocal6), 50, 1);
-        sub_000000014102BB10(&tLocal1, &nLocal6);
+        sub_000000014102BB10(&swapChainFormats, &nLocal6);
         alignas(2) unsigned short nLocal7;
         sub_000000014101D7B0((Object_14101D7B0*)(&nLocal7), 38, 0);
-        sub_000000014102BB10(&tLocal1, &nLocal7);
+        sub_000000014102BB10(&swapChainFormats, &nLocal7);
     }
-    void* pLocal8 = sub_00000001432D3540((Object_1432D3540_1*)pArg1, pArg4);
-    if (pLocal8)
+    void* output = sub_00000001432D3540((Object_1432D3540_1*)pArg1, nativeViewHandle);
+    if (output)
     {
-        void* pLocal9;
-        if (((Interface_1432CFA10*)pLocal8)->vf0(g_0000000148198400, sub_00000001432D5A00(&pLocal9)) >= 0)
+        void* output6;
+        if (((Interface_1432CFA10*)output)->vf0(g_0000000148198400, sub_00000001432D5A00(&output6)) >= 0)
         {
-            Object_1432CFA10_1 tLocal10;
-            if (((Interface_1432CFA10_1*)pLocal9)->vf27(&tLocal10) >= 0)
+            Object_1432CFA10_1 outputDesc;
+            if (((Interface_1432CFA10_1*)output6)->vf27(&outputDesc) >= 0)
             {
-                if (tLocal10.n64 == 12)
+                if (outputDesc.n64 == 12)
                 {
                     alignas(2) unsigned short nLocal11;
                     sub_000000014101D7B0((Object_14101D7B0*)(&nLocal11), 50, 2);
-                    sub_000000014102BB10(&tLocal1, &nLocal11);
+                    sub_000000014102BB10(&swapChainFormats, &nLocal11);
                     alignas(2) unsigned short nLocal12;
                     sub_000000014101D7B0((Object_14101D7B0*)(&nLocal12), 38, 4);
-                    sub_000000014102BB10(&tLocal1, &nLocal12);
+                    sub_000000014102BB10(&swapChainFormats, &nLocal12);
                 }
-                if (tLocal10.n64 == 1)
+                if (outputDesc.n64 == 1)
                 {
                     unsigned short nLocal13;
                     sub_000000014101D7B0((Object_14101D7B0*)(&nLocal13), 50, 2);
-                    sub_000000014102BB10(&tLocal1, &nLocal13);
+                    sub_000000014102BB10(&swapChainFormats, &nLocal13);
                 }
             }
-            ((Interface_1432CFA10_1*)pLocal9)->vf2();
+            ((Interface_1432CFA10_1*)output6)->vf2();
         }
-        ((Interface_1432CFA10*)pLocal8)->vf2();
+        ((Interface_1432CFA10*)output)->vf2();
     }
-    void* pLocal14 = sub_0000000141029290(&tLocal1);
-    sub_00000001432D8520(pArg2, (Object_1432D8520*)pArg5, pArg6, (unsigned int)(long long)sub_000000014102C220(&tLocal1), pLocal14);
-    sub_0000000142C9E0C0(&tLocal1);
+    void* pLocal14 = sub_0000000141029290(&swapChainFormats);
+    sub_00000001432D8520(pArg2, (Object_1432D8520*)count, formats, (unsigned int)(long long)sub_000000014102C220(&swapChainFormats), pLocal14);
+    sub_0000000142C9E0C0(&swapChainFormats);
     return pArg2;
 }

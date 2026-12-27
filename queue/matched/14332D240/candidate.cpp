@@ -12,10 +12,10 @@ struct Object_14332D240
 void* sub_00000001433086D0(void*, int);   // 0x00000001433086D0
 
 // 0x000000014332D240
-void sub_000000014332D240(void* pArg1, int nArg2, int nArg3, int nArg4)
+void sub_000000014332D240(void* pArg1, int countX, int countY, int countZ)
 {
-    Object_14332D240* pLocal1 = (Object_14332D240*)sub_00000001433086D0(pArg1, 48);
-    pLocal1->n10 = nArg2;
-    pLocal1->n14 = nArg3;
-    pLocal1->n18 = nArg4;
+    Object_14332D240* cmd = (Object_14332D240*)sub_00000001433086D0(pArg1, 48);
+    cmd->n10 = countX;
+    cmd->n14 = countY;
+    cmd->n18 = countZ;
 }

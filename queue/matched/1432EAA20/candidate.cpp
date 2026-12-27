@@ -37,24 +37,25 @@ struct Object_1432EA880
 };
 
 int sub_00000001432EA110(void*);   // 0x00000001432EA110
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001432EA880(Object_1432EA880*);   // 0x00000001432EA880
 unsigned char sub_00000001433CB2B0(unsigned char);   // 0x00000001433CB2B0
 int sub_00000001433CB450(unsigned char, int);   // 0x00000001433CB450
 
 // 0x00000001432EAA20
-void sub_00000001432EAA20(Object_1432EAA20* pArg1, Object_1432EA880* pArg2)
+void sub_00000001432EAA20(Object_1432EAA20* d3dDesc, Object_1432EA880* pArg2)
 {
 #line 311 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx11\\dx11_conversion.h"
     D2_ASSERT_TEXT(Byte(pArg2->n00) == Byte(2) || Byte(pArg2->n00) == Byte(3) || Byte(pArg2->n00) == Byte(4) || Byte(pArg2->n00) == Byte(5) || Byte(pArg2->n00) == Byte(6) || Byte(pArg2->n00) == Byte(7), "desc.type == pmTextureType::_2D || desc.type == pmTextureType::_2DArray || desc.type == pmTextureType::_2DMultisample || desc.type == pmTextureType::_2DMultisampleArray || desc.type == pmTextureType::Cube || desc.type == pmTextureType::CubeArray");
-    pArg1->n00 = pArg2->n14;
-    pArg1->n04 = pArg2->n18;
-    pArg1->n08 = pArg2->n24;
-    pArg1->n0C = sub_00000001433CB450(pArg2->n00, pArg2->n20);
-    pArg1->n10 = sub_00000001432EA110(pArg2);
-    pArg1->n14 = 1 << pArg2->n28;
-    pArg1->n1C = 0;
-    pArg1->n20 = sub_00000001432EA880(pArg2);
-    pArg1->n28 = 0;
+    d3dDesc->n00 = pArg2->n14;
+    d3dDesc->n04 = pArg2->n18;
+    d3dDesc->n08 = pArg2->n24;
+    d3dDesc->n0C = sub_00000001433CB450(pArg2->n00, pArg2->n20);
+    d3dDesc->n10 = sub_00000001432EA110(pArg2);
+    d3dDesc->n14 = 1 << pArg2->n28;
+    d3dDesc->n1C = 0;
+    d3dDesc->n20 = sub_00000001432EA880(pArg2);
+    d3dDesc->n28 = 0;
     if (sub_00000001433CB2B0(pArg2->n00))
-        pArg1->n28 |= 4;
+        d3dDesc->n28 |= 4;
 }

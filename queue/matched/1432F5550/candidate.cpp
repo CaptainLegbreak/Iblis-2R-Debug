@@ -8,10 +8,11 @@ struct Object_1432F5550
 };
 
 void* sub_0000000143323350(void*, void*);   // 0x0000000143323350
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001432F5550
-void* sub_00000001432F5550(void* pArg1, Object_1432F5550* pArg2, void* pArg3)
+void* sub_00000001432F5550(void* pArg1, Object_1432F5550* cBufferView_, void* name)
 {
-    Object_1432F5550* pLocal1 = pArg2;
-    return sub_0000000143323350(&pLocal1->n28, &pArg3);
+    Object_1432F5550* cBufferView = cBufferView_;
+    return sub_0000000143323350(&cBufferView->n28, &name);
 }

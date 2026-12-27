@@ -46,8 +46,10 @@ struct Object_14101D360
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 bool sub_000000014101F7F0(unsigned char*);   // 0x000000014101F7F0
 void sub_0000000143362DD0(void*, void*, void*);   // 0x0000000143362DD0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001433907A0(void*, void*, int);   // 0x00000001433907A0
 void* sub_0000000143391040(void*);   // 0x0000000143391040
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143363D40
 void* Object_143363D40::sub_0000000143363D40(Object_14101D360* pArg2, Object_143363D40_2* pArg3)
@@ -57,11 +59,11 @@ void* Object_143363D40::sub_0000000143363D40(Object_14101D360* pArg2, Object_143
     D2_ASSERT(m_cmdQueue);
 #line 5189 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx12\\dx12_backend.cpp"
     D2_ASSERT_TEXT(this->m_cmdQueue->n38 == 0, "m_cmdQueue->m_type == pmCmdQueueType::Default");
-    void* pLocal1;
-    sub_00000001433907A0(this, &pLocal1, 0);
-    if (!sub_000000014101F7F0((unsigned char*)(&pLocal1)))
+    void* r;
+    sub_00000001433907A0(this, &r, 0);
+    if (!sub_000000014101F7F0((unsigned char*)(&r)))
     {
-        pArg2->p00 = pLocal1;
+        pArg2->p00 = r;
         return pArg2;
     }
     sub_0000000143362DD0(this->p28, this->p30, pArg3->p08);

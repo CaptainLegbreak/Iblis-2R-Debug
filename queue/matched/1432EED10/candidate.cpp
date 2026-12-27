@@ -23,17 +23,19 @@ struct Object_1432EED10
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 void sub_00000001432E66F0(void*);   // 0x00000001432E66F0
 void* sub_00000001433039E0(void*, void*);   // 0x00000001433039E0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143323350(void*, void*);   // 0x0000000143323350
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001432EED10
-void* sub_00000001432EED10(Object_1432EED10_1* pArg1, Object_14101D360* pArg2, Object_1432EED10* pArg3, Object_1432EED10_2** pArg4)
+void* sub_00000001432EED10(Object_1432EED10_1* pArg1, Object_14101D360* pArg2, Object_1432EED10* desc, Object_1432EED10_2** outCmdList)
 {
     if (0)
-        sub_00000001432E66F0(pArg3);
+        sub_00000001432E66F0(desc);
     Object_1432EED10_1* pLocal1 = pArg1;
-    Object_1432EED10_2* pLocal2 = (Object_1432EED10_2*)sub_00000001433039E0(pArg1->p10, &pLocal1);
-    sub_0000000143323350(&pLocal2->n28, &pArg3->n08);
-    *pArg4 = pLocal2;
+    Object_1432EED10_2* cmdList = (Object_1432EED10_2*)sub_00000001433039E0(pArg1->p10, &pLocal1);
+    sub_0000000143323350(&cmdList->n28, &desc->n08);
+    *outCmdList = cmdList;
     sub_000000014101D360(pArg2, 0);
     return pArg2;
 }

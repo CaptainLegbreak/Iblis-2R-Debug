@@ -121,25 +121,25 @@ void* sub_00000001433509F0(void*);   // 0x00000001433509F0
 void* sub_0000000143352DC0(void*);   // 0x0000000143352DC0
 
 // 0x00000001432F6CA0
-void sub_00000001432F6CA0(void* pArg1, Object_1432F6CA0* pArg2)
+void sub_00000001432F6CA0(void* pArg1, Object_1432F6CA0* cpuFence)
 {
-    void* pLocal1 = &pArg2->n20;
+    void* pLocal1 = &cpuFence->n20;
     Object_1432F6CA0_1* pLocal2 = (Object_1432F6CA0_1*)sub_0000000143350090(pLocal1);
     void* pLocal3 = sub_00000001433509D0(pLocal1);
     for (; pLocal2 != pLocal3; pLocal2 = (Object_1432F6CA0_1*)(&pLocal2->n28))
     {
         Object_1432F6CA0_2* pLocal4 = (Object_1432F6CA0_2*)pLocal2;
         Object_1432F6CA0_3* pLocal5 = (Object_1432F6CA0_3*)pLocal4->p00;
-        void* pLocal6 = &pLocal4->n10;
+        void* queries = &pLocal4->n10;
 #line 4902 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx11\\dx11_backend.cpp"
         D2_ASSERT_TEXT(pLocal5->p20, "buffer->cpuMemory");
         void* pLocal7 = (void**)pLocal5->p20 + ((unsigned long long)pLocal4->n08 / 8);
         void* pLocal8 = g_00000001481A02E0;
         unsigned long long nLocal9 = 0;
-        for (; (void*)nLocal9 < sub_0000000143352DC0(pLocal6); ++nLocal9)
+        for (; (void*)nLocal9 < sub_0000000143352DC0(queries); ++nLocal9)
         {
-            void* pLocal10 = ((Object_1432F6CA0_4*)sub_0000000143323B40(pLocal6, (void*)nLocal9))->p00;
-            int nLocal11 = sub_00000001432F74D0((Object_1432F74D0*)pArg1, pLocal10, (void**)pLocal7 + (nLocal9), ((Interface_1432F6CA0*)pLocal10)->vf7(), pLocal8);
+            void* query = ((Object_1432F6CA0_4*)sub_0000000143323B40(queries, (void*)nLocal9))->p00;
+            int nLocal11 = sub_00000001432F74D0((Object_1432F74D0*)pArg1, query, (void**)pLocal7 + (nLocal9), ((Interface_1432F6CA0*)query)->vf7(), pLocal8);
             if (nLocal11)
             {
                 void* pLocal13;
@@ -148,8 +148,8 @@ void sub_00000001432F6CA0(void* pArg1, Object_1432F6CA0* pArg2)
             }
         }
     }
-    sub_00000001433502B0(&pArg2->n20);
-    void* pLocal14 = &pArg2->n38;
+    sub_00000001433502B0(&cpuFence->n20);
+    void* pLocal14 = &cpuFence->n38;
     Object_1432F6CA0_6* pLocal15 = (Object_1432F6CA0_6*)sub_00000001433500B0(pLocal14);
     void* pLocal16 = sub_00000001433509F0(pLocal14);
     for (; pLocal15 != pLocal16; pLocal15 = (Object_1432F6CA0_6*)(&pLocal15->n20))
@@ -165,11 +165,11 @@ void sub_00000001432F6CA0(void* pArg1, Object_1432F6CA0* pArg2)
         unsigned int nLocal20 = 0;
         for (; nLocal20 < pLocal17->n14; ++nLocal20)
         {
-            unsigned int nLocal21 = nLocal20 + pLocal17->n10;
-            unsigned int nLocal22 = nLocal21 << 1;
-            unsigned int nLocal23 = nLocal20 << 1;
+            unsigned int disjointIndex = nLocal20 + pLocal17->n10;
+            unsigned int queryIndex = disjointIndex << 1;
+            unsigned int bufferIndex = nLocal20 << 1;
             int nLocal24 = 0;
-            nLocal24 = sub_00000001432F74D0((Object_1432F74D0*)pArg1, ((Object_1432F6CA0_4*)sub_0000000143323B40(&pLocal17->p00->n30, (void*)(unsigned long long)nLocal21))->p00, &tLocal25, 16, pLocal19);
+            nLocal24 = sub_00000001432F74D0((Object_1432F74D0*)pArg1, ((Object_1432F6CA0_4*)sub_0000000143323B40(&pLocal17->p00->n30, (void*)(unsigned long long)disjointIndex))->p00, &tLocal25, 16, pLocal19);
             if (nLocal24)
             {
                 void* pLocal26;
@@ -178,7 +178,7 @@ void sub_00000001432F6CA0(void* pArg1, Object_1432F6CA0* pArg2)
             }
             else
             {
-                nLocal24 = sub_00000001432F74D0((Object_1432F74D0*)pArg1, ((Object_1432F6CA0_4*)sub_0000000143323B40(&pLocal17->p00->n18, (void*)(unsigned long long)nLocal22))->p00, &((Object_1432F6CA0_11*)((void**)pLocal18 + nLocal23))->n00, 8, pLocal19);
+                nLocal24 = sub_00000001432F74D0((Object_1432F74D0*)pArg1, ((Object_1432F6CA0_4*)sub_0000000143323B40(&pLocal17->p00->n18, (void*)(unsigned long long)queryIndex))->p00, &((Object_1432F6CA0_11*)((void**)pLocal18 + bufferIndex))->n00, 8, pLocal19);
                 if (nLocal24)
                 {
                     void* pLocal28;
@@ -187,7 +187,7 @@ void sub_00000001432F6CA0(void* pArg1, Object_1432F6CA0* pArg2)
                 }
                 else
                 {
-                    nLocal24 = sub_00000001432F74D0((Object_1432F74D0*)pArg1, ((Object_1432F6CA0_4*)sub_0000000143323B40(&pLocal17->p00->n18, (void*)(unsigned long long)(nLocal22 + 1)))->p00, &((Object_1432F6CA0_12*)((void**)pLocal18 + (nLocal23 + 1)))->n00, 8, pLocal19);
+                    nLocal24 = sub_00000001432F74D0((Object_1432F74D0*)pArg1, ((Object_1432F6CA0_4*)sub_0000000143323B40(&pLocal17->p00->n18, (void*)(unsigned long long)(queryIndex + 1)))->p00, &((Object_1432F6CA0_12*)((void**)pLocal18 + (bufferIndex + 1)))->n00, 8, pLocal19);
                     if (nLocal24)
                     {
                         void* pLocal31;
@@ -198,20 +198,20 @@ void sub_00000001432F6CA0(void* pArg1, Object_1432F6CA0* pArg2)
                     {
                         if (tLocal25.n08)
                         {
-                            ((long long*)pLocal18)[nLocal23 + 1] = 0;
-                            ((long long*)pLocal18)[nLocal23] = 0;
+                            ((long long*)pLocal18)[bufferIndex + 1] = 0;
+                            ((long long*)pLocal18)[bufferIndex] = 0;
                         }
                         else
                         {
 #line 4957 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx11\\dx11_backend.cpp"
                             D2_ASSERT_TEXT(tLocal25.p00, "disjointData.Frequency");
-                            ((long long*)pLocal18)[nLocal23] = (unsigned long long)((double)(unsigned long long)((long long*)pLocal18)[nLocal23] * (1000000000.0 / (double)(unsigned long long)tLocal25.p00));
-                            ((long long*)pLocal18)[nLocal23 + 1] = (unsigned long long)((double)(unsigned long long)((long long*)pLocal18)[nLocal23 + 1] * (1000000000.0 / (double)(unsigned long long)tLocal25.p00));
+                            ((long long*)pLocal18)[bufferIndex] = (unsigned long long)((double)(unsigned long long)((long long*)pLocal18)[bufferIndex] * (1000000000.0 / (double)(unsigned long long)tLocal25.p00));
+                            ((long long*)pLocal18)[bufferIndex + 1] = (unsigned long long)((double)(unsigned long long)((long long*)pLocal18)[bufferIndex + 1] * (1000000000.0 / (double)(unsigned long long)tLocal25.p00));
                         }
                     }
                 }
             }
         }
     }
-    sub_0000000143350310(&pArg2->n38);
+    sub_0000000143350310(&cpuFence->n38);
 }

@@ -71,7 +71,9 @@ struct Object_1432F7CB0
 extern int g_00000001481A0BD0[];   // 0x00000001481A0BD0
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 void* LogFmt(void*, void*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_00000001432F6BD0(void*, void*, int);   // 0x00000001432F6BD0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143303300(void*);   // 0x0000000143303300
 void* sub_000000014331B560(void*, void*);   // 0x000000014331B560
 void* sub_000000014331D6C0(void*, void*, void*);   // 0x000000014331D6C0
@@ -84,39 +86,39 @@ void* sub_0000000143350970(void*);   // 0x0000000143350970
 void sub_0000000143352C70(void*, void*);   // 0x0000000143352C70
 
 // 0x00000001432F7CB0
-void* sub_00000001432F7CB0(Object_1432F7CB0_1* pArg1, Object_14101D360* pArg2, Object_1432F7CB0_4* pArg3, Object_1432F7CB0** pArg4)
+void* sub_00000001432F7CB0(Object_1432F7CB0_1* pArg1, Object_14101D360* pArg2, Object_1432F7CB0_4* pArg3, Object_1432F7CB0** outQueryPool)
 {
-    Object_1432F7CB0* pLocal1 = (Object_1432F7CB0*)sub_0000000143303300(pArg1->p10);
+    Object_1432F7CB0* pool = (Object_1432F7CB0*)sub_0000000143303300(pArg1->p10);
     Object_1432F7CB0_2 tLocal2;
-    Object_1432F7CB0_3 tLocal3;
-    sub_000000014331B560(&tLocal3, sub_000000014331D6C0(&tLocal2, pArg1, &pLocal1));
-    for (unsigned int nLocal4 = 0; nLocal4 < 2; ++nLocal4)
+    Object_1432F7CB0_3 guard;
+    sub_000000014331B560(&guard, sub_000000014331D6C0(&tLocal2, pArg1, &pool));
+    for (unsigned int i = 0; i < 2; ++i)
     {
-        void* pLocal5;
-        sub_0000000143320830(&pLocal5, g_00000001481A0BD0[(unsigned long long)nLocal4], 0);
-        sub_0000000143352C70(&pLocal1[(unsigned long long)nLocal4] + 1, (void*)(unsigned long long)pArg3->n04);
-        Object_1432F7CB0* pLocal6 = &pLocal1[(unsigned long long)nLocal4] + 1;
+        void* queryDesc;
+        sub_0000000143320830(&queryDesc, g_00000001481A0BD0[(unsigned long long)i], 0);
+        sub_0000000143352C70(&pool[(unsigned long long)i] + 1, (void*)(unsigned long long)pArg3->n04);
+        Object_1432F7CB0* pLocal6 = &pool[(unsigned long long)i] + 1;
         Object_1432F7CB0_5* pLocal7 = (Object_1432F7CB0_5*)sub_0000000143350030(pLocal6);
         for (Object_1432F7CB0_5* pLocal8 = (Object_1432F7CB0_5*)sub_0000000143350970(pLocal6); pLocal7 != pLocal8; ++pLocal7)
         {
-            Object_1432F7CB0_5* pLocal9 = pLocal7;
-            int nLocal10 = pArg1->p58->Slot24(&pLocal5, pLocal9);
-            if (nLocal10 < 0)
+            Object_1432F7CB0_5* query = pLocal7;
+            int hr = pArg1->p58->Slot24(&queryDesc, query);
+            if (hr < 0)
             {
                 void* pLocal11;
-                LogFmt(pArg1, pArg2, 2, (void*)"pm_dx11::Device::CreateOcclusionQueryPool", *(void**)sub_00000001432F6BD0(pArg1, &pLocal11, nLocal10), (void*)"CreateQuery(%s) Failed", "Occlusion");
-                sub_0000000143322A80(&pLocal5);
-                sub_00000001433223D0(&tLocal3);
+                LogFmt(pArg1, pArg2, 2, (void*)"pm_dx11::Device::CreateOcclusionQueryPool", *(void**)sub_00000001432F6BD0(pArg1, &pLocal11, hr), (void*)"CreateQuery(%s) Failed", "Occlusion");
+                sub_0000000143322A80(&queryDesc);
+                sub_00000001433223D0(&guard);
                 return pArg2;
             }
         }
-        sub_0000000143322A80(&pLocal5);
+        sub_0000000143322A80(&queryDesc);
     }
-    pLocal1->n10 = pArg3->n00;
-    sub_0000000143352C70(pLocal1 + 3, (void*)(unsigned long long)pArg3->n04);
-    *pArg4 = pLocal1;
-    sub_000000014332CFC0(&tLocal3);
+    pool->n10 = pArg3->n00;
+    sub_0000000143352C70(pool + 3, (void*)(unsigned long long)pArg3->n04);
+    *outQueryPool = pool;
+    sub_000000014332CFC0(&guard);
     sub_000000014101D360(pArg2, 0);
-    sub_00000001433223D0(&tLocal3);
+    sub_00000001433223D0(&guard);
     return pArg2;
 }

@@ -63,32 +63,32 @@ struct Interface_1432C6E40
 
 
 // 0x00000001432C6E40
-void* sub_00000001432C6E40(Object_1432C6E40_1* pArg1, Object_1432C6E40* pArg2, Object_1432C6E40_6* pArg3, void* pArg4)
+void* sub_00000001432C6E40(Object_1432C6E40_1* pArg1, Object_1432C6E40* firstFreeBlock, Object_1432C6E40_6* lastFreeBlock, void* dataPtr)
 {
-    Object_1432C6E40_7* pLocal1 = (Object_1432C6E40_7*)pArg2->p00;
-    if (!pLocal1)
+    Object_1432C6E40_7* block = (Object_1432C6E40_7*)firstFreeBlock->p00;
+    if (!block)
     {
-        Object_1432C6E40_3* pLocal2 = (Object_1432C6E40_3*)((Interface_1432C6E40*)pArg1->p30)->vf1(0x4000, 16);
+        Object_1432C6E40_3* newPage = (Object_1432C6E40_3*)((Interface_1432C6E40*)pArg1->p30)->vf1(0x4000, 16);
         pArg1->pA0 = (Object_1432C6E40_2*)(&pArg1->pA0->n4000);
-        pLocal1 = (Object_1432C6E40_7*)(&((void**)pLocal2)[1]);
-        pArg2->p00 = pLocal1;
-        pLocal2->p00 = pArg1->p48;
-        pArg1->p48 = pLocal2;
+        block = (Object_1432C6E40_7*)(&((void**)newPage)[1]);
+        firstFreeBlock->p00 = block;
+        newPage->p00 = pArg1->p48;
+        pArg1->p48 = newPage;
         pArg1->pA8 = (Object_1432C6E40_4*)(&pArg1->pA8->n08);
-        ((Object_1432C6E40_5*)pLocal1)[226].p20 = 0;
-        pArg3->p00 = &((Object_1432C6E40_5*)pLocal1)[226];
-        unsigned int nLocal3 = 1;
-        for (; nLocal3 < 227; ++nLocal3)
+        ((Object_1432C6E40_5*)block)[226].p20 = 0;
+        lastFreeBlock->p00 = &((Object_1432C6E40_5*)block)[226];
+        unsigned int i = 1;
+        for (; i < 227; ++i)
         {
-            ((Object_1432C6E40_5*)pLocal1)[nLocal3 - 1].p20 = &((Object_1432C6E40_5*)pLocal1)[nLocal3];
+            ((Object_1432C6E40_5*)block)[i - 1].p20 = &((Object_1432C6E40_5*)block)[i];
         }
     }
-    pLocal1->p10 = pArg4;
-    pArg2->p00 = pLocal1->p20;
-    if (!pLocal1->p20)
+    block->p10 = dataPtr;
+    firstFreeBlock->p00 = block->p20;
+    if (!block->p20)
     {
-        pArg3->p00 = 0;
+        lastFreeBlock->p00 = 0;
     }
     pArg1->pA8 = (Object_1432C6E40_4*)(&pArg1->pA8->n48);
-    return pLocal1;
+    return block;
 }

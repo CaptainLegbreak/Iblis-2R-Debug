@@ -57,7 +57,7 @@ struct Object_14336F820_6
 void* sub_0000000143380410(void*, void*);   // 0x0000000143380410
 
 // 0x000000014336F820
-void sub_000000014336F820(Object_14336F820* pArg1, unsigned int nArg2, unsigned int nArg3, int nArg4, unsigned int nArg5, void* pArg6)
+void sub_000000014336F820(Object_14336F820* pArg1, unsigned int nArg2, unsigned int nArg3, int nArg4, unsigned int nArg5, void* views)
 {
 #line 517 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx12\\dx12_backend.cpp"
     D2_ASSERT_TEXT(nArg2 < pArg1->n38, "slot < m_slotCount");
@@ -69,12 +69,12 @@ void sub_000000014336F820(Object_14336F820* pArg1, unsigned int nArg2, unsigned 
     D2_ASSERT_TEXT(pLocal2->n0C != -1, "range.count != pmDescriptorRange::Unbounded");
 #line 522 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx12\\dx12_backend.cpp"
     D2_ASSERT_TEXT(nArg4 + nArg5 <= pLocal2->n0C, "descIndex + count <= range.count");
-    void* pLocal3 = sub_0000000143380410(&pArg1->n40, (void*)(unsigned long long)(unsigned int)(pLocal1->n10 + pLocal2->n08 + nArg4));
-    unsigned int nLocal4 = 0;
-    for (; nLocal4 < nArg5; ++nLocal4)
+    void* cpuHandles = sub_0000000143380410(&pArg1->n40, (void*)(unsigned long long)(unsigned int)(pLocal1->n10 + pLocal2->n08 + nArg4));
+    unsigned int i = 0;
+    for (; i < nArg5; ++i)
     {
-        Object_14336F820_6* pLocal5 = (Object_14336F820_6*)((long long*)pArg6)[nLocal4];
-        *(Object_14336F820_5*)&((long long*)pLocal3)[nLocal4] = *(Object_14336F820_5*)&pLocal5->p10;
+        Object_14336F820_6* view = (Object_14336F820_6*)((long long*)views)[i];
+        *(Object_14336F820_5*)&((long long*)cpuHandles)[i] = *(Object_14336F820_5*)&view->p10;
     }
     pArg1->p08 = (void*)((long long)pArg1->p08 | (long long)((void*)((void*)1)) << nArg2);
 }

@@ -10,9 +10,9 @@ struct Object_14336DCD0
 void sub_00000001433757E0(void*);   // 0x00000001433757E0
 
 // 0x000000014336DCD0
-void sub_000000014336DCD0(Object_14336DCD0* pArg1, int nArg2, void* pArg3)
+void sub_000000014336DCD0(Object_14336DCD0* table, int entryIndex, void* obj)
 {
     if (0)
-        sub_00000001433757E0(&pArg3);
-    pArg1->p50[(unsigned long long)(unsigned int)nArg2] = nullptr;
+        sub_00000001433757E0(&obj);
+    table->p50[(unsigned long long)(unsigned int)entryIndex] = nullptr;
 }

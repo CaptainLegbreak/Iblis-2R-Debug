@@ -23,16 +23,16 @@ struct Object_143360920
 void sub_000000014336CF60(void*, void*);   // 0x000000014336CF60
 
 // 0x0000000143360920
-void sub_0000000143360920(Object_143360920_2* pArg1, Object_143360920* pArg2)
+void sub_0000000143360920(Object_143360920_2* pArg1, Object_143360920* queryPool_)
 {
-    Object_143360920* pLocal1 = pArg2;
-    if (pLocal1)
+    Object_143360920* queryPool = queryPool_;
+    if (queryPool)
     {
-        if (pLocal1->p18)
+        if (queryPool->p18)
         {
-            pLocal1->p18->Slot2();
-            pLocal1->p18 = nullptr;
+            queryPool->p18->Slot2();
+            queryPool->p18 = nullptr;
         }
-        sub_000000014336CF60(pArg1->p10, pLocal1);
+        sub_000000014336CF60(pArg1->p10, queryPool);
     }
 }

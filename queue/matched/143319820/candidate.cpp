@@ -9,9 +9,9 @@ struct Object_143319820
 void* Allocate(void*, int, int);   // 0x0000000143341710
 
 // 0x0000000143319820
-void* sub_0000000143319820(void* pArg1, void* pArg2)
+void* sub_0000000143319820(void* pArg1, void* x)
 {
-    void* pLocal1 = Allocate(pArg1, 64, 8);
-    *(Object_143319820*)pLocal1 = *(Object_143319820*)pArg2;
-    return pLocal1;
+    void* p = Allocate(pArg1, 64, 8);
+    *(Object_143319820*)p = *(Object_143319820*)x;
+    return p;
 }

@@ -10,8 +10,8 @@ struct Object_143348090
 void* sub_000000014330B1F0(void*, int);   // 0x000000014330B1F0
 
 // 0x0000000143348090
-void sub_0000000143348090(void* pArg1, unsigned char nArg2)
+void sub_0000000143348090(void* pArg1, unsigned char value)
 {
-    Object_143348090* pLocal1 = (Object_143348090*)sub_000000014330B1F0(pArg1, 43);
-    pLocal1->n10 = nArg2;
+    Object_143348090* cmd = (Object_143348090*)sub_000000014330B1F0(pArg1, 43);
+    cmd->n10 = value;
 }

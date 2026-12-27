@@ -1,0 +1,89 @@
+// Written from the disassembly by a translator (chat 2d-8osc); names without a source are placeholders.
+
+struct Object_14101D360;
+struct Object_14335EF00;
+struct Object_14335EF00_1;
+struct Object_14335EF00_2;
+struct Object_14335EF00_3;
+#pragma pack(push, 1)
+struct Object_14335EF00_3
+{
+    char _unk0x00[0x10];
+    unsigned char n10;                      // 0x10
+    char _unk0x11[0x3];
+    void* ap14[1];                          // 0x14
+    char _unk0x1C[0x1C];
+    void* p38;                              // 0x38
+    void* p40;                              // 0x40
+    unsigned char n48;                      // 0x48
+};
+#pragma pack(pop)
+struct Object_14335EF00_2
+{
+    char _unk0x00[0x10];
+    void* p10;                              // 0x10
+    char _unk0x18[0xB80];
+    unsigned char nB98;                     // 0xB98
+};
+struct Object_14335EF00_1
+{
+    char _unk0x00[0x1];
+    unsigned char n01;                      // 0x01
+    char _unk0x02[0x6];
+    Object_14335EF00* p08;                  // 0x08
+};
+struct Object_14335EF00
+{
+    int n00;                                // 0x00
+    char _unk0x04[0x4];
+    unsigned char n08;                      // 0x08
+    char _unk0x09[0x7];
+    unsigned char n10;                      // 0x10
+    char _unk0x11[0xF];
+    unsigned char n20;                      // 0x20
+    char _unk0x21[0x7];
+    unsigned char n28;                      // 0x28
+    char _unk0x29[0x7];
+    unsigned char n30;                      // 0x30
+};
+
+void* sub_0000000140380FA0(void*);   // 0x0000000140380FA0
+void sub_000000014076A120(void*, void*);   // 0x000000014076A120
+void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
+void* LogFmt(void*, void*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
+// iblis: differs a placeholder: the class name of an earlier unit is not the function's name
+void* sub_000000014332CB10(void*);   // 0x000000014332CB10
+int sub_0000000143348FC0(void*);   // 0x0000000143348FC0
+void* sub_000000014336E630(void*);   // 0x000000014336E630
+void* sub_000000014338F640(unsigned int, void**);   // 0x000000014338F640
+void sub_00000001433B8340(void*, void*);   // 0x00000001433B8340
+
+// 0x000000014335EF00
+void* sub_000000014335EF00(Object_14335EF00_2* pArg1, Object_14101D360* pArg2, Object_14335EF00_1* pArg3, Object_14335EF00_3** pArg4, void* pArg5)
+{
+    Object_14335EF00* pLocal1 = pArg3->p08;
+    if (pLocal1->n00 != 3)
+    {
+        void* pLocal2;
+        Object_14101D360* pLocal3 = (Object_14101D360*)(&pLocal2);
+        LogFmt(pArg1, pArg2, 2, (void*)"pm_dx12::Device::CreateShader", *(void**)sub_000000014101D360(pLocal3, 1), (void*)"Invalid Shader Version: %u", pLocal1->n00);
+        return pArg2;
+    }
+    Object_14335EF00_3* pLocal4 = (Object_14335EF00_3*)sub_000000014336E630(pArg1->p10);
+    pLocal4->n10 = pArg3->n01;
+    void* pLocal5 = sub_000000014338F640(1, (void**)(&pLocal1->n28));
+    pLocal4->ap14[0] = pLocal5;
+    void* pLocal6 = sub_000000014338F640(1, (void**)(&pLocal1->n08));
+    pLocal4->ap14[2] = pLocal6;
+    void* pLocal7 = sub_000000014338F640(2, (void**)(&pLocal1->n10));
+    pLocal4->ap14[1] = pLocal7;
+    void* pLocal8 = sub_000000014338F640(1, (void**)(&pLocal1->n20));
+    pLocal4->ap14[3] = pLocal8;
+    pLocal4->p38 = sub_000000014332CB10(&pLocal1->n30);
+    pLocal4->p40 = (void*)(unsigned long long)(unsigned int)sub_0000000143348FC0(&pLocal1->n30);
+    sub_000000014076A120(&pLocal4->n48, sub_0000000140380FA0(pArg5));
+    sub_00000001433B8340(&pArg1->nB98, pArg3);
+    *pArg4 = pLocal4;
+    sub_000000014101D360(pArg2, 0);
+    return pArg2;
+}

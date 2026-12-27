@@ -42,26 +42,26 @@ struct Object_1432F82C0
 };
 
 // 0x00000001432F82C0
-void sub_00000001432F82C0(void* pArg1, void* pArg2)
+void sub_00000001432F82C0(void* pArg1, void* swapChain)
 {
-    if (((Object_1432F82C0*)pArg2)->pA8)
+    if (((Object_1432F82C0*)swapChain)->pA8)
     {
-        ((Object_1432F82C0*)pArg2)->pA8->Slot2();
-        ((Object_1432F82C0*)pArg2)->pA8 = nullptr;
+        ((Object_1432F82C0*)swapChain)->pA8->Slot2();
+        ((Object_1432F82C0*)swapChain)->pA8 = nullptr;
     }
-    if (((Object_1432F82C0*)pArg2)->pD8)
+    if (((Object_1432F82C0*)swapChain)->pD8)
     {
-        ((Object_1432F82C0*)pArg2)->pD8->Slot2();
-        ((Object_1432F82C0*)pArg2)->pD8 = nullptr;
+        ((Object_1432F82C0*)swapChain)->pD8->Slot2();
+        ((Object_1432F82C0*)swapChain)->pD8 = nullptr;
     }
-    if (((Object_1432F82C0*)pArg2)->p110)
+    if (((Object_1432F82C0*)swapChain)->p110)
     {
-        ((Object_1432F82C0*)pArg2)->p110->Slot2();
-        ((Object_1432F82C0*)pArg2)->p110 = nullptr;
+        ((Object_1432F82C0*)swapChain)->p110->Slot2();
+        ((Object_1432F82C0*)swapChain)->p110 = nullptr;
     }
-    if (((Object_1432F82C0*)pArg2)->p130)
+    if (((Object_1432F82C0*)swapChain)->p130)
     {
-        ((Object_1432F82C0*)pArg2)->p130->Slot2();
-        ((Object_1432F82C0*)pArg2)->p130 = nullptr;
+        ((Object_1432F82C0*)swapChain)->p130->Slot2();
+        ((Object_1432F82C0*)swapChain)->p130 = nullptr;
     }
 }

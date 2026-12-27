@@ -41,42 +41,44 @@ struct Object_14101D360
 void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x000000014101D360
 bool sub_000000014101F7F0(unsigned char*);   // 0x000000014101F7F0
 void* sub_0000000143362EB0(void*, void*, void*, void*);   // 0x0000000143362EB0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014336E6B0(void*);   // 0x000000014336E6B0
 void* sub_0000000143376DC0(void*, void*);   // 0x0000000143376DC0
 void* sub_00000001433785D0(void*, void*, void*);   // 0x00000001433785D0
 void sub_000000014337ED60(void*);   // 0x000000014337ED60
 void sub_0000000143391940(void*);   // 0x0000000143391940
 void* sub_00000001433C2A80(void*, void*, void*, void*, void*);   // 0x00000001433C2A80
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014335F140
-void* sub_000000014335F140(Object_14335F140_2* pArg1, Object_14101D360* pArg2, Object_14335F140* pArg3, Object_14335F140_1** pArg4)
+void* sub_000000014335F140(Object_14335F140_2* pArg1, Object_14101D360* pArg2, Object_14335F140* desc, Object_14335F140_1** outSwapChain)
 {
-    void* pLocal1 = pArg3->p10;
-    Object_14335F140_1* pLocal2 = (Object_14335F140_1*)sub_000000014336E6B0(pArg1->p10);
-    Object_14335F140_3 tLocal3;
+    void* cmdQueue = desc->p10;
+    Object_14335F140_1* swapChain = (Object_14335F140_1*)sub_000000014336E6B0(pArg1->p10);
+    Object_14335F140_3 guard;
     Object_14335F140_4 tLocal4;
-    sub_0000000143376DC0(&tLocal3, sub_00000001433785D0(&tLocal4, pArg1, &pLocal2));
-    pLocal2->p98 = pLocal1;
-    pLocal2->nAC = pArg3->n28;
-    void* pLocal5;
-    sub_00000001433C2A80(pArg1, &pLocal5, pLocal2, pArg3, pLocal1);
-    if (!sub_000000014101F7F0((unsigned char*)(&pLocal5)))
+    sub_0000000143376DC0(&guard, sub_00000001433785D0(&tLocal4, pArg1, &swapChain));
+    swapChain->p98 = cmdQueue;
+    swapChain->nAC = desc->n28;
+    void* r;
+    sub_00000001433C2A80(pArg1, &r, swapChain, desc, cmdQueue);
+    if (!sub_000000014101F7F0((unsigned char*)(&r)))
     {
-        pArg2->p00 = pLocal5;
-        sub_000000014337ED60(&tLocal3);
+        pArg2->p00 = r;
+        sub_000000014337ED60(&guard);
         return pArg2;
     }
     void* pLocal6;
-    pLocal5 = *(void**)sub_0000000143362EB0(pArg1, &pLocal6, pLocal2, pArg3);
-    if (!sub_000000014101F7F0((unsigned char*)(&pLocal5)))
+    r = *(void**)sub_0000000143362EB0(pArg1, &pLocal6, swapChain, desc);
+    if (!sub_000000014101F7F0((unsigned char*)(&r)))
     {
-        pArg2->p00 = pLocal5;
-        sub_000000014337ED60(&tLocal3);
+        pArg2->p00 = r;
+        sub_000000014337ED60(&guard);
         return pArg2;
     }
-    *pArg4 = pLocal2;
-    sub_0000000143391940(&tLocal3);
+    *outSwapChain = swapChain;
+    sub_0000000143391940(&guard);
     sub_000000014101D360(pArg2, 0);
-    sub_000000014337ED60(&tLocal3);
+    sub_000000014337ED60(&guard);
     return pArg2;
 }

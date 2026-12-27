@@ -62,108 +62,108 @@ int sub_00000001433C7FD0(unsigned char);   // 0x00000001433C7FD0
 extern int g_00000001481A0340[];   // 0x00000001481A0340
 
 // 0x00000001432F4B30
-int sub_00000001432F4B30(Object_1432F4B30* pArg1, unsigned char nArg2, E8 nArg3)
+int sub_00000001432F4B30(Object_1432F4B30* pArg1, unsigned char format, E8 sampleCount)
 {
-    int nLocal1 = 0;
-    int nLocal2 = g_00000001481A0340[(unsigned int)nArg2];
-    if (!nLocal2)
+    int formatCaps = 0;
+    int dxgiFormat = g_00000001481A0340[(unsigned int)format];
+    if (!dxgiFormat)
     {
-        return nLocal1;
+        return formatCaps;
     }
-    int nLocal3 = sub_00000001433C7FD0(nArg2);
-    int nLocal4 = 0;
+    int formatTypeFlags = sub_00000001433C7FD0(format);
+    int formatSupport1 = 0;
     int nLocal5 = 0;
-    ((Interface_1432F4B30*)pArg1->p58)->vf29(nLocal2, &nLocal4);
-    Object_1432F4B30_1 tLocal6 = {};
-    tLocal6.n00 = nLocal2;
-    if (((Interface_1432F4B30*)pArg1->p58)->vf33(3, &tLocal6, 8) >= 0)
+    ((Interface_1432F4B30*)pArg1->p58)->vf29(dxgiFormat, &formatSupport1);
+    Object_1432F4B30_1 data = {};
+    data.n00 = dxgiFormat;
+    if (((Interface_1432F4B30*)pArg1->p58)->vf33(3, &data, 8) >= 0)
     {
-        nLocal5 = tLocal6.n04;
+        nLocal5 = data.n04;
     }
-    int nLocal7 = nLocal4;
-    if (sub_00000001432B1720(pmGetFormatTypeFlags(nLocal3, 32)))
+    int viewFormatSupport1 = formatSupport1;
+    if (sub_00000001432B1720(pmGetFormatTypeFlags(formatTypeFlags, 32)))
     {
-        int nLocal8 = sub_00000001432EA1B0(nArg2, 0);
-        ((Interface_1432F4B30*)pArg1->p58)->vf29(nLocal8, &nLocal7);
+        int viewFormat = sub_00000001432EA1B0(format, 0);
+        ((Interface_1432F4B30*)pArg1->p58)->vf29(viewFormat, &viewFormatSupport1);
     }
-    if (nLocal4 & 4)
+    if (formatSupport1 & 4)
     {
-        sub_00000001433288A0(&nLocal1, 1);
+        sub_00000001433288A0(&formatCaps, 1);
     }
-    if (nLocal4 & 2)
+    if (formatSupport1 & 2)
     {
-        sub_00000001433288A0(&nLocal1, 2);
+        sub_00000001433288A0(&formatCaps, 2);
     }
-    if (nLocal4 & 16)
+    if (formatSupport1 & 16)
     {
-        sub_00000001433288A0(&nLocal1, 4);
+        sub_00000001433288A0(&formatCaps, 4);
     }
-    if (nLocal4 & 32)
+    if (formatSupport1 & 32)
     {
-        sub_00000001433288A0(&nLocal1, 8);
+        sub_00000001433288A0(&formatCaps, 8);
     }
-    if (nLocal4 & 64)
+    if (formatSupport1 & 64)
     {
-        sub_00000001433288A0(&nLocal1, 16);
+        sub_00000001433288A0(&formatCaps, 16);
     }
-    if (nLocal4 & 128)
+    if (formatSupport1 & 128)
     {
-        sub_00000001433288A0(&nLocal1, 32);
+        sub_00000001433288A0(&formatCaps, 32);
     }
-    if (nLocal4 & 128 && pArg1->n278 >= 0xA100)
+    if (formatSupport1 & 128 && pArg1->n278 >= 0xA100)
     {
-        sub_00000001433288A0(&nLocal1, 64);
+        sub_00000001433288A0(&formatCaps, 64);
     }
-    if (nLocal7 & 256)
+    if (viewFormatSupport1 & 256)
     {
-        sub_00000001433288A0(&nLocal1, 128);
+        sub_00000001433288A0(&formatCaps, 128);
     }
-    if (nLocal4 & 0x2000000)
+    if (formatSupport1 & 0x2000000)
     {
-        sub_00000001433288A0(&nLocal1, 256);
+        sub_00000001433288A0(&formatCaps, 256);
     }
-    if (nLocal4 & 0x4000)
+    if (formatSupport1 & 0x4000)
     {
-        sub_00000001433288A0(&nLocal1, 0x400);
+        sub_00000001433288A0(&formatCaps, 0x400);
     }
-    if (nLocal4 & 0x10000)
+    if (formatSupport1 & 0x10000)
     {
-        sub_00000001433288A0(&nLocal1, 0x800);
+        sub_00000001433288A0(&formatCaps, 0x800);
     }
-    sub_00000001433288A0(&nLocal1, 0x1000);
-    sub_00000001433288A0(&nLocal1, 0x2000);
-    if (nLocal4 & 0x8000)
+    sub_00000001433288A0(&formatCaps, 0x1000);
+    sub_00000001433288A0(&formatCaps, 0x2000);
+    if (formatSupport1 & 0x8000)
     {
-        sub_00000001433288A0(&nLocal1, 0x4000);
+        sub_00000001433288A0(&formatCaps, 0x4000);
     }
-    if (nLocal7 & 0x40000)
+    if (viewFormatSupport1 & 0x40000)
     {
-        sub_00000001433288A0(&nLocal1, 0x10000);
+        sub_00000001433288A0(&formatCaps, 0x10000);
     }
-    if (nLocal7 & 512)
+    if (viewFormatSupport1 & 512)
     {
-        sub_00000001433288A0(&nLocal1, 0x20000);
+        sub_00000001433288A0(&formatCaps, 0x20000);
     }
-    if (nLocal7 & 0x400)
+    if (viewFormatSupport1 & 0x400)
     {
-        sub_00000001433288A0(&nLocal1, 0x40000);
+        sub_00000001433288A0(&formatCaps, 0x40000);
     }
     if (nLocal5 & 128)
     {
-        sub_00000001433288A0(&nLocal1, 0x80000);
+        sub_00000001433288A0(&formatCaps, 0x80000);
     }
-    int nLocal9 = 63;
-    if ((nLocal5 & nLocal9) == nLocal9)
+    int atomicOps = 63;
+    if ((nLocal5 & atomicOps) == atomicOps)
     {
-        sub_00000001433288A0(&nLocal1, 0x100000);
+        sub_00000001433288A0(&formatCaps, 0x100000);
     }
-    if (nArg3 != E8())
+    if (sampleCount != E8())
     {
-        unsigned int nLocal10 = 0;
-        if (((Interface_1432F4B30*)pArg1->p58)->vf30(nLocal2, 1 << (int)nArg3, &nLocal10) >= 0 && nLocal10 > 0)
+        unsigned int numQualityLevels = 0;
+        if (((Interface_1432F4B30*)pArg1->p58)->vf30(dxgiFormat, 1 << (int)sampleCount, &numQualityLevels) >= 0 && numQualityLevels > 0)
         {
-            sub_00000001433288A0(&nLocal1, 0x8000);
+            sub_00000001433288A0(&formatCaps, 0x8000);
         }
     }
-    return nLocal1;
+    return formatCaps;
 }

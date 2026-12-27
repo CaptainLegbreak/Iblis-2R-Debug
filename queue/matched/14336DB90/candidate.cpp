@@ -14,7 +14,7 @@ struct Object_14336DB90
 };
 
 // 0x000000014336DB90
-void sub_000000014336DB90(Object_14336DB90* pArg1, int nArg2, Object_14336DB90_1* pArg3)
+void sub_000000014336DB90(Object_14336DB90* table, int nArg2, Object_14336DB90_1* pArg3)
 {
-    pArg1->p50[(unsigned long long)(unsigned int)nArg2] = pArg3->p68;
+    table->p50[(unsigned long long)(unsigned int)nArg2] = pArg3->p68;
 }

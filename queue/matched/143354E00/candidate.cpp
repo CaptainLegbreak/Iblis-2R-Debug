@@ -63,49 +63,51 @@ void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x00000001410
 bool sub_000000014101F7F0(unsigned char*);   // 0x000000014101F7F0
 bool sub_00000001432C47F0(Object_1432C47F0*);   // 0x00000001432C47F0
 void sub_00000001433557A0(void*, void*, void*, void*, void*);   // 0x00000001433557A0
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014336EA60(void*, void*, void*, void*);   // 0x000000014336EA60
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_0000000143376FC0(void*, void*);   // 0x0000000143376FC0
 void* sub_0000000143378A20(void*, void*, void*);   // 0x0000000143378A20
 void sub_000000014337EFA0(void*);   // 0x000000014337EFA0
 void sub_0000000143391A00(void*);   // 0x0000000143391A00
 
 // 0x0000000143354E00
-void* sub_0000000143354E00(Object_143354E00* pArg1, Object_14101D360* pArg2, Object_1432C47F0* pArg3, void* pArg4, Object_143354E00_4* pArg5, void* pArg6)
+void* sub_0000000143354E00(Object_143354E00* pArg1, Object_14101D360* pArg2, Object_1432C47F0* gpu_, void* desc, Object_143354E00_4* objects, void* deviceData)
 {
-    Object_1432C47F0* pLocal1 = pArg3;
-    if (!sub_00000001432C47F0(pLocal1))
+    Object_1432C47F0* gpu = gpu_;
+    if (!sub_00000001432C47F0(gpu))
     {
         sub_000000014101D360(pArg2, 1);
         return pArg2;
     }
     Object_143354E00* pLocal2 = pArg1;
-    Object_143354E00_1* pLocal3 = (Object_143354E00_1*)sub_000000014336EA60(pArg1->p10, &pLocal2, &pLocal1, pArg4);
+    Object_143354E00_1* device = (Object_143354E00_1*)sub_000000014336EA60(pArg1->p10, &pLocal2, &gpu, desc);
     Object_143354E00_2 tLocal4;
-    Object_143354E00_3 tLocal5;
-    sub_0000000143376FC0(&tLocal5, sub_0000000143378A20(&tLocal4, pArg1, &pLocal3));
-    void* pLocal6;
-    sub_00000001433557A0(pLocal3, &pLocal6, pLocal1, pArg4, pArg6);
-    if (!sub_000000014101F7F0((unsigned char*)(&pLocal6)))
+    Object_143354E00_3 guard;
+    sub_0000000143376FC0(&guard, sub_0000000143378A20(&tLocal4, pArg1, &device));
+    void* r;
+    sub_00000001433557A0(device, &r, gpu, desc, deviceData);
+    if (!sub_000000014101F7F0((unsigned char*)(&r)))
     {
-        pArg2->p00 = pLocal6;
-        sub_000000014337EFA0(&tLocal5);
+        pArg2->p00 = r;
+        sub_000000014337EFA0(&guard);
         return pArg2;
     }
-    pArg5->p00 = pLocal3;
-    for (unsigned int nLocal7 = 0; nLocal7 < pLocal3->n2B8; ++nLocal7)
+    objects->p00 = device;
+    for (unsigned int nLocal7 = 0; nLocal7 < device->n2B8; ++nLocal7)
     {
-        pArg5->ap08[(unsigned long long)nLocal7] = &pLocal3->p2A0[(unsigned long long)nLocal7];
+        objects->ap08[(unsigned long long)nLocal7] = &device->p2A0[(unsigned long long)nLocal7];
     }
-    for (unsigned int nLocal8 = 0; nLocal8 < pLocal3->n2BC; ++nLocal8)
+    for (unsigned int nLocal8 = 0; nLocal8 < device->n2BC; ++nLocal8)
     {
-        pArg5->ap48[(unsigned long long)nLocal8] = &pLocal3->p2A8[(unsigned long long)nLocal8];
+        objects->ap48[(unsigned long long)nLocal8] = &device->p2A8[(unsigned long long)nLocal8];
     }
-    for (unsigned int nLocal9 = 0; nLocal9 < pLocal3->n2C0; ++nLocal9)
+    for (unsigned int nLocal9 = 0; nLocal9 < device->n2C0; ++nLocal9)
     {
-        pArg5->ap88[(unsigned long long)nLocal9] = &pLocal3->p2B0[(unsigned long long)nLocal9];
+        objects->ap88[(unsigned long long)nLocal9] = &device->p2B0[(unsigned long long)nLocal9];
     }
-    sub_0000000143391A00(&tLocal5);
+    sub_0000000143391A00(&guard);
     sub_000000014101D360(pArg2, 0);
-    sub_000000014337EFA0(&tLocal5);
+    sub_000000014337EFA0(&guard);
     return pArg2;
 }

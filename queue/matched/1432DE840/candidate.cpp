@@ -11,11 +11,11 @@ struct Object_1432DE840
 void sub_00000001432E6730(void*);   // 0x00000001432E6730
 
 // 0x00000001432DE840
-void* sub_00000001432DE840(void* pArg1, Object_1432DE840* pArg2, void* pArg3)
+void* sub_00000001432DE840(void* pArg1, Object_1432DE840* pArg2, void* inputs)
 {
     if (false)
     {
-        sub_00000001432E6730(pArg3);
+        sub_00000001432E6730(inputs);
     }
     pArg2->n00 = 0;
     pArg2->n04 = 0;

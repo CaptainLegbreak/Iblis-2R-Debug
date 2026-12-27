@@ -14,7 +14,7 @@ struct Object_14336DC10
 };
 
 // 0x000000014336DC10
-void sub_000000014336DC10(Object_14336DC10* pArg1, int nArg2, Object_14336DC10_1* pArg3)
+void sub_000000014336DC10(Object_14336DC10* table, int nArg2, Object_14336DC10_1* pArg3)
 {
-    pArg1->p50[(unsigned long long)(unsigned int)nArg2] = pArg3->p50;
+    table->p50[(unsigned long long)(unsigned int)nArg2] = pArg3->p50;
 }

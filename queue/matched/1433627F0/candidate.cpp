@@ -23,10 +23,10 @@ struct Object_1433627F0
 };
 
 // 0x00000001433627F0
-bool sub_00000001433627F0(void* pArg1, Object_1433627F0* pArg2)
+bool sub_00000001433627F0(void* pArg1, Object_1433627F0* fence_)
 {
-    Object_1433627F0* pLocal1 = pArg2;
-    Object_1433627F0_1* pLocal2 = pLocal1->p10;
-    void* pLocal3 = pLocal2->Slot8();
-    return pLocal3 >= pLocal1->p20;
+    Object_1433627F0* cpuFence = fence_;
+    Object_1433627F0_1* d3dFence = cpuFence->p10;
+    void* completedValue = d3dFence->Slot8();
+    return completedValue >= cpuFence->p20;
 }

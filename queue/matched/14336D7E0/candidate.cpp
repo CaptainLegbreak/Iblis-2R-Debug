@@ -32,50 +32,57 @@ struct Object_14336D7E0
 void* sub_0000000143376A80(void*, void*);   // 0x0000000143376A80
 void* sub_0000000143377FF0(void*, void*, void*);   // 0x0000000143377FF0
 void* sub_000000014337DC80(void*, void*);   // 0x000000014337DC80
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014337EA20(void*);   // 0x000000014337EA20
 void sub_000000014337FCE0(Object_14337FCE0**);   // 0x000000014337FCE0
 void sub_0000000143381B30(Object_143381B30*);   // 0x0000000143381B30
 void* sub_00000001433911B0(void*);   // 0x00000001433911B0
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001433917C0(void*);   // 0x00000001433917C0
 int sub_0000000143398D80(void*, void*, void*, void*);   // 0x0000000143398D80
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014339D3E0(void*, void*);   // 0x000000014339D3E0
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_000000014339D740(void*, void*, void*);   // 0x000000014339D740
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_000000014339E460(Object_14339E460*);   // 0x000000014339E460
 void sub_00000001433A1E90(void*, void*);   // 0x00000001433A1E90
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001433ACEF0(void*, void*, void*);   // 0x00000001433ACEF0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014336D7E0
-int sub_000000014336D7E0(Object_14336D7E0_2* pArg1, void* pArg2, void* pArg3, Object_143381B30* pArg4)
+int sub_000000014336D7E0(Object_14336D7E0_2* pArg1, void* Queue, void* pMasterSet, Object_143381B30* func)
 {
-    Object_14336D7E0 tLocal1;
+    Object_14336D7E0 guard;
     Object_14336D7E0_1 tLocal2;
-    sub_0000000143376A80(&tLocal1, sub_0000000143377FF0(&tLocal2, pArg1, &pArg3));
-    int nLocal3 = 0;
-    void* pLocal4 = nullptr;
-    nLocal3 = sub_000000014339D740(pArg1, pArg2, &pLocal4);
-    if (nLocal3 >= 0)
+    sub_0000000143376A80(&guard, sub_0000000143377FF0(&tLocal2, pArg1, &pMasterSet));
+    int hr = 0;
+    void* QueueFence = nullptr;
+    hr = sub_000000014339D740(pArg1, Queue, &QueueFence);
+    if (hr >= 0)
     {
-        void* pLocal5;
-        sub_000000014337DC80(&pLocal5, &pArg1->n148);
-        sub_00000001433917C0(&tLocal1);
-        nLocal3 = sub_0000000143398D80(pArg1, pArg3, pArg1->p80, pArg1->pA8);
+        void* Lock;
+        sub_000000014337DC80(&Lock, &pArg1->n148);
+        sub_00000001433917C0(&guard);
+        hr = sub_0000000143398D80(pArg1, pMasterSet, pArg1->p80, pArg1->pA8);
         if (pArg1->pD0 || pArg1->pD8)
         {
-            void* pLocal6 = sub_00000001433911B0(pArg1);
-            sub_00000001433A1E90(pArg1, pLocal6);
+            void* pWorkload = sub_00000001433911B0(pArg1);
+            sub_00000001433A1E90(pArg1, pWorkload);
         }
-        if (nLocal3 >= 0)
+        if (hr >= 0)
         {
-            nLocal3 = sub_000000014339D3E0(&pArg1->n78, pArg2);
+            hr = sub_000000014339D3E0(&pArg1->n78, Queue);
             if (!pArg1->pD0)
                 sub_000000014339E460((Object_14339E460*)(&pArg1->n78));
         }
-        sub_0000000143381B30(pArg4);
-        if (nLocal3 >= 0)
-            nLocal3 = sub_00000001433ACEF0(pArg1, pArg2, pLocal4);
-        sub_000000014337FCE0((Object_14337FCE0**)(&pLocal5));
+        sub_0000000143381B30(func);
+        if (hr >= 0)
+            hr = sub_00000001433ACEF0(pArg1, Queue, QueueFence);
+        sub_000000014337FCE0((Object_14337FCE0**)(&Lock));
     }
-    int nLocal7 = nLocal3;
-    sub_000000014337EA20(&tLocal1);
+    int nLocal7 = hr;
+    sub_000000014337EA20(&guard);
     return nLocal7;
 }

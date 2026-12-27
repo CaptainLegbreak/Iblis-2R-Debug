@@ -57,24 +57,25 @@ struct Object_143312550
 void* sub_0000000143306B30(void*, int);   // 0x0000000143306B30
 void* sub_000000014330A610(void*, int);   // 0x000000014330A610
 void sub_000000014332C790(void*, void*);   // 0x000000014332C790
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x0000000143312550
-void sub_0000000143312550(Object_143312550_3* pArg1, Object_143312550* rootSignature, int nArg3, unsigned int rangeIndex, int nArg5, unsigned int nArg6, Object_143312550_5* pArg7)
+void sub_0000000143312550(Object_143312550_3* pArg1, Object_143312550* rootSignature, int slot, unsigned int rangeIndex, int nArg5, unsigned int nArg6, Object_143312550_5* objs)
 {
-    rangeIndex += rootSignature->p20[(unsigned long long)(unsigned int)nArg3];
+    rangeIndex += rootSignature->p20[(unsigned long long)(unsigned int)slot];
 #line 889 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx11\\dx11_backend.h"
     D2_ASSERT(rangeIndex < rootSignature->rangeCount);
     Object_143312550_1* pLocal1 = &rootSignature->p28[(unsigned long long)rangeIndex];
 #line 891 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx11\\dx11_backend.h"
     D2_ASSERT_TEXT(nArg5 + nArg6 <= pLocal1->n0C, "descIndex + count <= range.count");
-    Object_143312550_2* pLocal2 = (Object_143312550_2*)sub_000000014330A610(pArg1, pLocal1->n00);
-    pLocal2->n10 = pLocal1->n04;
-    pLocal2->n14 = pLocal1->n08 + nArg5;
-    pLocal2->n18 = nArg6;
-    pLocal2->p20 = (Object_143312550_4*)sub_0000000143306B30(&pArg1->n88, nArg6);
-    Object_143312550_4* pLocal3 = pLocal2->p20;
-    for (unsigned int nLocal4 = 0; nLocal4 < nArg6; ++nLocal4)
+    Object_143312550_2* cmd = (Object_143312550_2*)sub_000000014330A610(pArg1, pLocal1->n00);
+    cmd->n10 = pLocal1->n04;
+    cmd->n14 = pLocal1->n08 + nArg5;
+    cmd->n18 = nArg6;
+    cmd->p20 = (Object_143312550_4*)sub_0000000143306B30(&pArg1->n88, nArg6);
+    Object_143312550_4* dst = cmd->p20;
+    for (unsigned int i = 0; i < nArg6; ++i)
     {
-        sub_000000014332C790(&pLocal3[(unsigned long long)nLocal4], &pArg7[(unsigned long long)nLocal4]);
+        sub_000000014332C790(&dst[(unsigned long long)i], &objs[(unsigned long long)i]);
     }
 }

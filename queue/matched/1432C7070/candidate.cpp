@@ -19,13 +19,13 @@ struct Object_1432C7070
 };
 
 // 0x00000001432C7070
-void sub_00000001432C7070(Object_1432C7070_1* pArg1, Object_1432C7070* pArg2, Object_1432C7070** pArg3, Object_1432C7070** pArg4)
+void sub_00000001432C7070(Object_1432C7070_1* pArg1, Object_1432C7070* block, Object_1432C7070** pArg3, Object_1432C7070** pArg4)
 {
-    pArg2->p10 = nullptr;
+    block->p10 = nullptr;
     if (*pArg4)
-        (*pArg4)->p10 = pArg2;
-    *pArg4 = pArg2;
+        (*pArg4)->p10 = block;
+    *pArg4 = block;
     if (!*pArg3)
-        *pArg3 = pArg2;
+        *pArg3 = block;
     --pArg1->pA8;
 }

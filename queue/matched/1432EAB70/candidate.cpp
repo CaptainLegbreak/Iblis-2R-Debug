@@ -32,18 +32,19 @@ struct Object_1432EA880
 };
 
 int sub_00000001432EA110(void*);   // 0x00000001432EA110
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001432EA880(Object_1432EA880*);   // 0x00000001432EA880
 
 // 0x00000001432EAB70
-void sub_00000001432EAB70(Object_1432EAB70* pArg1, Object_1432EA880* pArg2)
+void sub_00000001432EAB70(Object_1432EAB70* d3dDesc, Object_1432EA880* pArg2)
 {
 #line 329 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\prism\\2afda49\\runtime\\src\\api\\dx11\\dx11_conversion.h"
     D2_ASSERT_TEXT(Byte(pArg2->n00) == Byte(8), "desc.type == pmTextureType::_3D");
-    pArg1->n00 = pArg2->n14;
-    pArg1->n04 = pArg2->n18;
-    pArg1->n08 = pArg2->n1C;
-    pArg1->n0C = pArg2->n24;
-    pArg1->n10 = sub_00000001432EA110(pArg2);
-    pArg1->n14 = 0;
-    pArg1->n18 = sub_00000001432EA880(pArg2);
+    d3dDesc->n00 = pArg2->n14;
+    d3dDesc->n04 = pArg2->n18;
+    d3dDesc->n08 = pArg2->n1C;
+    d3dDesc->n0C = pArg2->n24;
+    d3dDesc->n10 = sub_00000001432EA110(pArg2);
+    d3dDesc->n14 = 0;
+    d3dDesc->n18 = sub_00000001432EA880(pArg2);
 }

@@ -35,18 +35,19 @@ struct Object_14336C450
 extern int g_00000001481A4E00[];   // 0x00000001481A4E00
 int sub_00000001432B3A10(Object_1432B3A10*);   // 0x00000001432B3A10
 void* sub_0000000143365070(void*, unsigned char, float);   // 0x0000000143365070
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014336C450
-void sub_000000014336C450(void* pArg1, Object_14336C450* pArg2, Object_14336C450_2** pArg3, Object_14336C450_1* pArg4)
+void sub_000000014336C450(void* pArg1, Object_14336C450* beginningAccess, Object_14336C450_2** attachment, Object_14336C450_1* action)
 {
-    pArg2->n00 = g_00000001481A4E00[(unsigned long long)(unsigned int)pArg4->n00];
-    if (Byte(pArg4->n00) == Byte(2))
+    beginningAccess->n00 = g_00000001481A4E00[(unsigned long long)(unsigned int)action->n00];
+    if (Byte(action->n00) == Byte(2))
     {
-        Object_14336C450_2* pLocal1 = *pArg3;
-        unsigned char nLocal2 = sub_00000001432B3A10((Object_1432B3A10*)(&pLocal1->n28));
+        Object_14336C450_2* renderTargetView = *attachment;
+        unsigned char format = sub_00000001432B3A10((Object_1432B3A10*)(&renderTargetView->n28));
         Object_14336C450_3 tLocal3;
         Object_14336C450_4 tLocal4;
-        tLocal3 = *(Object_14336C450_3*)sub_0000000143365070(&tLocal4, nLocal2, pArg4->f10);
-        pArg2->t04 = tLocal3;
+        tLocal3 = *(Object_14336C450_3*)sub_0000000143365070(&tLocal4, format, action->f10);
+        beginningAccess->t04 = tLocal3;
     }
 }

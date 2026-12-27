@@ -32,20 +32,20 @@ struct Object_1432F46D0
 void sub_0000000143301030(void*, void*);   // 0x0000000143301030
 
 // 0x00000001432F46D0
-void sub_00000001432F46D0(Object_1432F46D0_3* pArg1, Object_1432F46D0* pArg2)
+void sub_00000001432F46D0(Object_1432F46D0_3* pArg1, Object_1432F46D0* rootSignature_)
 {
-    Object_1432F46D0* pLocal1 = pArg2;
-    if (pLocal1)
+    Object_1432F46D0* rootSignature = rootSignature_;
+    if (rootSignature)
     {
-        for (unsigned int nLocal2 = 0; nLocal2 < pLocal1->n18; ++nLocal2)
+        for (unsigned int i = 0; i < rootSignature->n18; ++i)
         {
-            Object_1432F46D0_1* pLocal3 = &pLocal1->p30[(unsigned long long)nLocal2];
-            if (pLocal3->p08)
+            Object_1432F46D0_1* sampler = &rootSignature->p30[(unsigned long long)i];
+            if (sampler->p08)
             {
-                pLocal3->p08->Slot2();
-                pLocal3->p08 = nullptr;
+                sampler->p08->Slot2();
+                sampler->p08 = nullptr;
             }
         }
-        sub_0000000143301030(pArg1->p10, pLocal1);
+        sub_0000000143301030(pArg1->p10, rootSignature);
     }
 }

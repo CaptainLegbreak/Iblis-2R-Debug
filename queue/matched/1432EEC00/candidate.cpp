@@ -32,14 +32,14 @@ void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x00000001410
 void* sub_0000000143303120(void*);   // 0x0000000143303120
 
 // 0x00000001432EEC00
-void* sub_00000001432EEC00(Object_1432EEC00_1* pArg1, void* pArg2, Object_1432EEC00* pArg3, Object_1432EEC00_3* pArg4)
+void* sub_00000001432EEC00(Object_1432EEC00_1* pArg1, void* pArg2, Object_1432EEC00* desc, Object_1432EEC00_3* outCBufferView)
 {
-    void* pLocal1 = pArg3->p00;
-    Object_1432EEC00_2* pLocal2 = (Object_1432EEC00_2*)sub_0000000143303120(pArg1->p10);
-    pLocal2->p10 = pLocal1;
-    pLocal2->n18 = pArg3->n08;
-    pLocal2->n1C = pArg3->n0C;
-    pArg4->p00 = pLocal2;
+    void* buffer = desc->p00;
+    Object_1432EEC00_2* cBufferView = (Object_1432EEC00_2*)sub_0000000143303120(pArg1->p10);
+    cBufferView->p10 = buffer;
+    cBufferView->n18 = desc->n08;
+    cBufferView->n1C = desc->n0C;
+    outCBufferView->p00 = cBufferView;
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
     return pArg2;
 }

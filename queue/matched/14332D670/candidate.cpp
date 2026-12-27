@@ -14,12 +14,12 @@ struct Object_14332D670
 void* sub_0000000143308DB0(void*, int);   // 0x0000000143308DB0
 
 // 0x000000014332D670
-void sub_000000014332D670(void* pArg1, void* pArg2, int nArg3, int nArg4, void* pArg5, int nArg6)
+void sub_000000014332D670(void* pArg1, void* argsBuffer, int argsOffset, int maxDrawCount, void* countBuffer, int countOffset)
 {
-    Object_14332D670* pLocal1 = (Object_14332D670*)sub_0000000143308DB0(pArg1, 40);
-    pLocal1->p10 = pArg2;
-    pLocal1->n18 = nArg3;
-    pLocal1->n1C = nArg4;
-    pLocal1->p20 = pArg5;
-    pLocal1->n28 = nArg6;
+    Object_14332D670* cmd = (Object_14332D670*)sub_0000000143308DB0(pArg1, 40);
+    cmd->p10 = argsBuffer;
+    cmd->n18 = argsOffset;
+    cmd->n1C = maxDrawCount;
+    cmd->p20 = countBuffer;
+    cmd->n28 = countOffset;
 }

@@ -6,12 +6,12 @@ void* sub_0000000140335550(void*, void*);   // 0x0000000140335550
 void* sub_000000014334D610(Object_14334D610*, void*);   // 0x000000014334D610
 
 // 0x0000000143303C30
-void* sub_0000000143303C30(Object_14334D610* pArg1, void* pArg2, long long nArg3)
+void* sub_0000000143303C30(Object_14334D610* pArg1, void* o, long long n)
 {
-    long long nLocal1 = (long long)sub_000000014334D610(pArg1, pArg2);
-    for (long long nLocal2 = 0; (unsigned long long)nLocal2 < nArg3; ++nLocal2)
+    long long p = (long long)sub_000000014334D610(pArg1, o);
+    for (long long i = 0; (unsigned long long)i < n; ++i)
     {
-        void* pLocal3 = sub_0000000140335550((void*)1, (void*)(nLocal1 + nLocal2));
+        void* pLocal3 = sub_0000000140335550((void*)1, (void*)(p + i));
     }
-    return (void*)nLocal1;
+    return (void*)p;
 }

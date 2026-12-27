@@ -34,32 +34,33 @@ struct Object_1432C65A0
 
 void sub_00000001432C65A0(Object_1432C65A0*, int, void*, ...);   // 0x00000001432C65A0
 void* sub_00000001432C6C10(void*, void*, void*, void*);   // 0x00000001432C6C10
+// iblis: differs the types here are placeholders, and the code is the same
 int sub_00000001432C7270(int, int);   // 0x00000001432C7270
 
 // 0x00000001432C6290
-void* sub_00000001432C6290(Object_1432C65A0* pArg1, unsigned long long nArg2)
+void* sub_00000001432C6290(Object_1432C65A0* pArg1, unsigned long long size)
 {
-    unsigned long long nLocal1 = nArg2 / (unsigned long long)pArg1->n80;
-    if (nLocal1 * (unsigned long long)pArg1->n80 < nArg2)
-        ++nLocal1;
-    if (nLocal1 < (unsigned long long)pArg1->n84)
-        nLocal1 = pArg1->n84;
-    void* pLocal2;
-    void* pLocal3;
-    if (!pArg1->Slot1(&pLocal3, &pLocal2, (void*)nLocal1))
+    unsigned long long pagesCount = size / (unsigned long long)pArg1->n80;
+    if (pagesCount * (unsigned long long)pArg1->n80 < size)
+        ++pagesCount;
+    if (pagesCount < (unsigned long long)pArg1->n84)
+        pagesCount = pArg1->n84;
+    void* freePtr;
+    void* dataPtr;
+    if (!pArg1->Slot1(&dataPtr, &freePtr, (void*)pagesCount))
     {
         ++pArg1->nB0;
-        sub_00000001432C65A0(pArg1, sub_00000001432C7270(8, 2), (void*)"%s: WARNING: AllocateData(%zu) return NULL\n", pArg1->p40, nLocal1);
+        sub_00000001432C65A0(pArg1, sub_00000001432C7270(8, 2), (void*)"%s: WARNING: AllocateData(%zu) return NULL\n", pArg1->p40, pagesCount);
         return nullptr;
     }
-    Object_1432C6290* pLocal4 = (Object_1432C6290*)sub_00000001432C6C10(pArg1, &pArg1->n60, &pArg1->n68, pLocal3);
-    pLocal4->p08 = nullptr;
-    pLocal4->p10 = nullptr;
-    pLocal4->n18 = nLocal1;
-    pLocal4->n20 = nLocal1 * (unsigned long long)pArg1->n80;
-    pLocal4->p28 = nullptr;
-    pLocal4->p30 = nullptr;
-    pLocal4->p38 = pLocal2;
-    pArg1->n90 += pLocal4->n20;
-    return pLocal4;
+    Object_1432C6290* maj = (Object_1432C6290*)sub_00000001432C6C10(pArg1, &pArg1->n60, &pArg1->n68, dataPtr);
+    maj->p08 = nullptr;
+    maj->p10 = nullptr;
+    maj->n18 = pagesCount;
+    maj->n20 = pagesCount * (unsigned long long)pArg1->n80;
+    maj->p28 = nullptr;
+    maj->p30 = nullptr;
+    maj->p38 = freePtr;
+    pArg1->n90 += maj->n20;
+    return maj;
 }

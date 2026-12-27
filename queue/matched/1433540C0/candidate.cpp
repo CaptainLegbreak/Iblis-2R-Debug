@@ -62,62 +62,62 @@ void* sub_00000001433A1BC0(Object_1433A1BC0*);   // 0x00000001433A1BC0
 void sub_00000001433A2A40(Object_1433A2A40*, void**);   // 0x00000001433A2A40
 
 // 0x00000001433540C0
-void* sub_00000001433540C0(Object_1433540C0* pArg1, int nArg2)
+void* sub_00000001433540C0(Object_1433540C0* pArg1, int reqSize)
 {
-    int nLocal1 = (unsigned int)(nArg2 + pArg1->n80 - 1) / (unsigned int)pArg1->n80;
-    unsigned int nLocal2 = nLocal1 * pArg1->n80;
-    void* pLocal3;
-    sub_000000014337BED0(&pLocal3, sub_0000000143377570(&pArg1->nE8));
-    void* pLocal4 = 0;
-    Object_1433540C0_2* pLocal5 = 0;
-    while (!sub_0000000143396A60(&pLocal3))
+    int pagesCount = (unsigned int)(reqSize + pArg1->n80 - 1) / (unsigned int)pArg1->n80;
+    unsigned int size = pagesCount * pArg1->n80;
+    void* pages;
+    sub_000000014337BED0(&pages, sub_0000000143377570(&pArg1->nE8));
+    void* unallocatedPage = 0;
+    Object_1433540C0_2* page = 0;
+    while (!sub_0000000143396A60(&pages))
     {
-        Object_1433540C0_1* pLocal6 = (Object_1433540C0_1*)sub_00000001433A1BC0((Object_1433A1BC0*)(&pLocal3));
-        if (!pLocal6->n44)
+        Object_1433540C0_1* testPage = (Object_1433540C0_1*)sub_00000001433A1BC0((Object_1433A1BC0*)(&pages));
+        if (!testPage->n44)
         {
-            sub_0000000143377580(&pLocal6, &pLocal4);
+            sub_0000000143377580(&testPage, &unallocatedPage);
         }
         else
         {
-            if (pLocal6->n44 >= nLocal2 && (!pLocal5 || pLocal5->n44 > pLocal6->n44))
+            if (testPage->n44 >= size && (!page || page->n44 > testPage->n44))
             {
-                sub_0000000143377580(&pLocal6, &pLocal5);
+                sub_0000000143377580(&testPage, &page);
             }
         }
-        if (pLocal6)
+        if (testPage)
         {
-            sub_00000001433A2A40((Object_1433A2A40*)(&pArg1->nE8), (void**)pLocal6);
+            sub_00000001433A2A40((Object_1433A2A40*)(&pArg1->nE8), (void**)testPage);
         }
     }
-    if (!pLocal5)
+    if (!page)
     {
-        pLocal5 = (Object_1433540C0_2*)pLocal4;
-        if (!pLocal5)
+        page = (Object_1433540C0_2*)unallocatedPage;
+        if (!page)
         {
-            pLocal5 = (Object_1433540C0_2*)((Interface_1433540C0*)pArg1->p30)->vf1(80, 16);
-            pLocal5->p08 = pArg1;
+            page = (Object_1433540C0_2*)((Interface_1433540C0*)pArg1->p30)->vf1(80, 16);
+            page->p08 = pArg1;
             Object_1433540C0_3 tLocal7 = {};
-            *(Object_1433540C0_3*)(&pLocal5->p10) = tLocal7;
+            *(Object_1433540C0_3*)(&page->p10) = tLocal7;
             Object_1433540C0_3 tLocal8 = {};
-            *(Object_1433540C0_3*)(&pLocal5->n20) = tLocal8;
-            pLocal5->p30 = 0;
-            pLocal5->n44 = 0;
+            *(Object_1433540C0_3*)(&page->n20) = tLocal8;
+            page->p30 = 0;
+            page->n44 = 0;
         }
-        if (!sub_0000000143353F60((Object_143353F60*)pArg1, nLocal2, (Object_143353F60_1*)(&pLocal5->p10), (Object_143353F60_2*)(&pLocal5->n20), (void*)"DescriptorMemoryStreamPage"))
+        if (!sub_0000000143353F60((Object_143353F60*)pArg1, size, (Object_143353F60_1*)(&page->p10), (Object_143353F60_2*)(&page->n20), (void*)"DescriptorMemoryStreamPage"))
         {
-            sub_00000001433A2A40((Object_1433A2A40*)(&pArg1->nE8), (void**)pLocal5);
+            sub_00000001433A2A40((Object_1433A2A40*)(&pArg1->nE8), (void**)page);
             return 0;
         }
-        pLocal5->n40 = (unsigned int)(int)(long long)((char*)pLocal5->p10 - (char*)pArg1->pC0) / (unsigned int)pArg1->n100;
-        pLocal5->n44 = nLocal2;
+        page->n40 = (unsigned int)(int)(long long)((char*)page->p10 - (char*)pArg1->pC0) / (unsigned int)pArg1->n100;
+        page->n44 = size;
     }
     else
     {
-        if (pLocal4)
+        if (unallocatedPage)
         {
-            sub_00000001433A2A40((Object_1433A2A40*)(&pArg1->nE8), (void**)pLocal4);
+            sub_00000001433A2A40((Object_1433A2A40*)(&pArg1->nE8), (void**)unallocatedPage);
         }
     }
-    pLocal5->n48 = 0;
-    return pLocal5;
+    page->n48 = 0;
+    return page;
 }

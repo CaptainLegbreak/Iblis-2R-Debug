@@ -10,8 +10,8 @@ struct Object_143340460
 void* sub_00000001403EE580(void*);   // 0x00000001403EE580
 
 // 0x0000000143340460
-void sub_0000000143340460(Object_143340460* pArg1, void* pArg2)
+void sub_0000000143340460(Object_143340460* pArg1, void* nativeResource_)
 {
-    pArg1->p00 = pArg2;
-    pArg1->n08 = (int)sub_00000001403EE580(pArg2);
+    pArg1->p00 = nativeResource_;
+    pArg1->n08 = (int)sub_00000001403EE580(nativeResource_);
 }

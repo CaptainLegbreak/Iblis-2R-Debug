@@ -16,9 +16,9 @@ struct Object_1432AE980_1
 void sub_00000001432AF3A0(void*);   // 0x00000001432AF3A0
 
 // 0x00000001432AE980
-void* sub_00000001432AE980(Object_1432AE980* pArg1, unsigned char nArg2, Object_1432AE980_1* pArg3)
+void* sub_00000001432AE980(Object_1432AE980* pArg1, unsigned char nArg2, Object_1432AE980_1* x)
 {
-    pArg1->p00 = pArg3->p00;
+    pArg1->p00 = x->p00;
     __stosb((unsigned char*)(&pArg1->n08), 0, 40);
     sub_00000001432AF3A0(&pArg1->n08);
     return pArg1;

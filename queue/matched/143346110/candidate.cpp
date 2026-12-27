@@ -14,11 +14,11 @@ struct Object_143346110
 void* sub_000000014330A890(void*, int);   // 0x000000014330A890
 
 // 0x0000000143346110
-void sub_0000000143346110(void* pArg1, void* pArg2, int nArg3, int nArg4, unsigned char nArg5)
+void sub_0000000143346110(void* pArg1, void* buffer, int offset, int size, unsigned char type)
 {
-    Object_143346110* pLocal1 = (Object_143346110*)sub_000000014330A890(pArg1, 34);
-    pLocal1->p10 = pArg2;
-    pLocal1->n18 = nArg3;
-    pLocal1->n1C = nArg4;
-    pLocal1->n20 = Byte(nArg5) == Byte(0) ? 57 : 42;
+    Object_143346110* cmd = (Object_143346110*)sub_000000014330A890(pArg1, 34);
+    cmd->p10 = buffer;
+    cmd->n18 = offset;
+    cmd->n1C = size;
+    cmd->n20 = Byte(type) == Byte(0) ? 57 : 42;
 }

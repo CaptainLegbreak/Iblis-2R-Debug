@@ -34,8 +34,10 @@ struct Object_1432F69F0
 };
 
 void sub_00000001432D1390(void*);   // 0x00000001432D1390
+// iblis: differs the types here are placeholders, and the code is the same
 void* sub_000000014331D7B0(void*, void*, void*, void*);   // 0x000000014331D7B0
 void sub_00000001433264F0(void*);   // 0x00000001433264F0
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x00000001432F69F0
 void sub_00000001432F69F0(Object_1432F69F0* pArg1)
@@ -43,17 +45,17 @@ void sub_00000001432F69F0(Object_1432F69F0* pArg1)
     sub_00000001432D1390(pArg1->p20->p28);
     if (!pArg1->p288)
         return;
-    long long nLocal1 = (long long)pArg1->p288->Slot8();
-    if (nLocal1 == 0)
+    long long messageCount = (long long)pArg1->p288->Slot8();
+    if (messageCount == 0)
         return;
-    for (long long nLocal2 = 0; (unsigned long long)nLocal2 < nLocal1; ++nLocal2)
+    for (long long i = 0; (unsigned long long)i < messageCount; ++i)
     {
-        void* pLocal3;
-        int nLocal4;
-        if ((nLocal4 = pArg1->p288->Slot5((void*)nLocal2, 0, &pLocal3)) < 0)
+        void* messageLength;
+        int hr;
+        if ((hr = pArg1->p288->Slot5((void*)i, 0, &messageLength)) < 0)
             continue;
         Object_1432F69F0_3 tLocal5;
-        sub_00000001433264F0(sub_000000014331D7B0(&tLocal5, &pLocal3, pArg1, &nLocal2));
+        sub_00000001433264F0(sub_000000014331D7B0(&tLocal5, &messageLength, pArg1, &i));
     }
     pArg1->p288->Slot4();
 }

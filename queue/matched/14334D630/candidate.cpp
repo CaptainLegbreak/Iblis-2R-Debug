@@ -10,9 +10,9 @@ struct Object_14334D630
 void* sub_0000000140343850(void*, void*);   // 0x0000000140343850
 
 // 0x000000014334D630
-void* sub_000000014334D630(Object_14334D630* pArg1, long long nArg2, void* pArg3)
+void* sub_000000014334D630(Object_14334D630* pArg1, long long n, void* align)
 {
-    long long nLocal1 = (long long)sub_0000000140343850((void*)pArg1->n08, pArg3);
-    pArg1->n08 = nLocal1 + nArg2;
-    return (void*)nLocal1;
+    long long offset = (long long)sub_0000000140343850((void*)pArg1->n08, align);
+    pArg1->n08 = offset + n;
+    return (void*)offset;
 }

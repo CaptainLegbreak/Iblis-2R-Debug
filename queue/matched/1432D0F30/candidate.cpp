@@ -82,23 +82,23 @@ struct Interface_1432D0F30
 
 
 // 0x00000001432D0F30
-void sub_00000001432D0F30(void* pArg1, Object_1432D0F30* pArg2, Object_1432D0F30_1* pArg3)
+void sub_00000001432D0F30(void* pArg1, Object_1432D0F30* swapChain, Object_1432D0F30_1* metadata)
 {
-    if (pArg2->p28)
+    if (swapChain->p28)
     {
-        Object_1432D0F30_2 tLocal1;
-        tLocal1.a00[0] = (unsigned short)(int)(pArg3->f00 * 50000.0f);
-        tLocal1.a00[1] = (unsigned short)(int)(pArg3->f04 * 50000.0f);
-        tLocal1.a04[0] = (unsigned short)(int)(pArg3->f08 * 50000.0f);
-        tLocal1.a04[1] = (unsigned short)(int)(pArg3->f0C * 50000.0f);
-        tLocal1.a08[0] = (unsigned short)(int)(pArg3->f10 * 50000.0f);
-        tLocal1.a08[1] = (unsigned short)(int)(pArg3->f14 * 50000.0f);
-        tLocal1.a0C[0] = (unsigned short)(int)(pArg3->f18 * 50000.0f);
-        tLocal1.a0C[1] = (unsigned short)(int)(pArg3->f1C * 50000.0f);
-        tLocal1.n10 = (int)(long long)(pArg3->f24 * 10000.0f);
-        tLocal1.n14 = (int)(long long)(pArg3->f20 * 10000.0f);
-        tLocal1.n18 = (unsigned short)(int)pArg3->f28;
-        tLocal1.n1A = (unsigned short)(int)pArg3->f2C;
-        ((Interface_1432D0F30*)pArg2->p28)->vf40(1, 28, &tLocal1);
+        Object_1432D0F30_2 dxgiMetadata;
+        dxgiMetadata.a00[0] = (unsigned short)(int)(metadata->f00 * 50000.0f);
+        dxgiMetadata.a00[1] = (unsigned short)(int)(metadata->f04 * 50000.0f);
+        dxgiMetadata.a04[0] = (unsigned short)(int)(metadata->f08 * 50000.0f);
+        dxgiMetadata.a04[1] = (unsigned short)(int)(metadata->f0C * 50000.0f);
+        dxgiMetadata.a08[0] = (unsigned short)(int)(metadata->f10 * 50000.0f);
+        dxgiMetadata.a08[1] = (unsigned short)(int)(metadata->f14 * 50000.0f);
+        dxgiMetadata.a0C[0] = (unsigned short)(int)(metadata->f18 * 50000.0f);
+        dxgiMetadata.a0C[1] = (unsigned short)(int)(metadata->f1C * 50000.0f);
+        dxgiMetadata.n10 = (int)(long long)(metadata->f24 * 10000.0f);
+        dxgiMetadata.n14 = (int)(long long)(metadata->f20 * 10000.0f);
+        dxgiMetadata.n18 = (unsigned short)(int)metadata->f28;
+        dxgiMetadata.n1A = (unsigned short)(int)metadata->f2C;
+        ((Interface_1432D0F30*)swapChain->p28)->vf40(1, 28, &dxgiMetadata);
     }
 }

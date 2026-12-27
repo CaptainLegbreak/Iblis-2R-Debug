@@ -25,18 +25,18 @@ struct Object_1432E2BC0
 };
 
 // 0x00000001432E2BC0
-void sub_00000001432E2BC0(Object_1432E2BC0_1* pArg1, Object_1432E2BC0* pArg2)
+void sub_00000001432E2BC0(Object_1432E2BC0_1* texDesc, Object_1432E2BC0* viewDesc)
 {
-    if (Byte(pArg2->n08) != Byte(9))
-        pArg1->n00 = pArg2->n08;
-    if (Byte(pArg2->n09) != Byte(136))
-        pArg1->n08 = pArg2->n09;
-    if (pArg2->n10 != 0)
-        pArg1->n24 = pArg2->n10 + pArg2->n0C;
-    if (pArg2->n18 != 0)
+    if (Byte(viewDesc->n08) != Byte(9))
+        texDesc->n00 = viewDesc->n08;
+    if (Byte(viewDesc->n09) != Byte(136))
+        texDesc->n08 = viewDesc->n09;
+    if (viewDesc->n10 != 0)
+        texDesc->n24 = viewDesc->n10 + viewDesc->n0C;
+    if (viewDesc->n18 != 0)
     {
-        pArg1->n20 = pArg2->n18 + pArg2->n14;
-        if (Byte(pArg1->n00) == Byte(6) || Byte(pArg1->n00) == Byte(7))
-            pArg1->n20 /= 6;
+        texDesc->n20 = viewDesc->n18 + viewDesc->n14;
+        if (Byte(texDesc->n00) == Byte(6) || Byte(texDesc->n00) == Byte(7))
+            texDesc->n20 /= 6;
     }
 }

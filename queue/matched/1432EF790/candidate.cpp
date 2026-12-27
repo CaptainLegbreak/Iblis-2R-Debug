@@ -10,16 +10,16 @@ void* sub_00000001432F7F20(void*, void*, void*, void*);   // 0x00000001432F7F20
 // iblis: differs this caller does not show the class behind the pointer
 
 // 0x00000001432EF790
-void* sub_00000001432EF790(void* pArg1, Object_14101D360* pArg2, unsigned char* pArg3, void* pArg4)
+void* sub_00000001432EF790(void* pArg1, Object_14101D360* pArg2, unsigned char* desc, void* outQueryPool)
 {
-    if (Byte(*pArg3) == Byte(0))
+    if (Byte(*desc) == Byte(0))
     {
-        sub_00000001432F7CB0(pArg1, pArg2, pArg3, pArg4);
+        sub_00000001432F7CB0(pArg1, pArg2, desc, outQueryPool);
         return pArg2;
     }
-    else if (Byte(*pArg3) == Byte(1))
+    else if (Byte(*desc) == Byte(1))
     {
-        sub_00000001432F7F20(pArg1, pArg2, pArg3, pArg4);
+        sub_00000001432F7F20(pArg1, pArg2, desc, outQueryPool);
         return pArg2;
     }
     sub_000000014101D360(pArg2, 1);

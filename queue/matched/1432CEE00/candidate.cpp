@@ -243,94 +243,94 @@ extern "C" void* memcpy(void*, const void*, unsigned long long);
 extern int g_0000000148197C38[];   // 0x0000000148197C38
 
 // 0x00000001432CEE00
-void* sub_00000001432CEE00(Object_1432CEE00_3* pArg1, void* pArg2, Object_1432CEE00* pArg3, Object_1432CEE00_1* pArg4, void* pArg5, int nArg6)
+void* sub_00000001432CEE00(Object_1432CEE00_3* pArg1, void* pArg2, Object_1432CEE00* swapChain, Object_1432CEE00_1* desc, void* deviceOrCmdQueue, int nArg6)
 {
-    pArg3->p08 = pArg4->p00;
-    pArg3->n50 = pArg4->n2C;
-    Object_1432CEE00_2 tLocal1;
-    tLocal1.p08 = (Object_1432CEE00_6*)pArg4->p08;
-    pArg3->n3C = pArg1->n78;
-    pArg3->n38 = pArg4->p08 != 0 ? 1 : 0;
-    tLocal1.p00 = 0;
-    pArg3->n39 = ((Interface_1432CEE00*)pArg5)->vf0(g_0000000148198388, sub_00000001432D5930(&tLocal1)) < 0 ? 1 : 0;
-    if (tLocal1.p00)
+    swapChain->p08 = desc->p00;
+    swapChain->n50 = desc->n2C;
+    Object_1432CEE00_2 device;
+    device.p08 = (Object_1432CEE00_6*)desc->p08;
+    swapChain->n3C = pArg1->n78;
+    swapChain->n38 = desc->p08 != 0 ? 1 : 0;
+    device.p00 = 0;
+    swapChain->n39 = ((Interface_1432CEE00*)deviceOrCmdQueue)->vf0(g_0000000148198388, sub_00000001432D5930(&device)) < 0 ? 1 : 0;
+    if (device.p00)
     {
-        ((Interface_1432CEE00_1*)tLocal1.p00)->vf2();
-        tLocal1.p00 = 0;
+        ((Interface_1432CEE00_1*)device.p00)->vf2();
+        device.p00 = 0;
     }
-    int nLocal2 = 32;
-    if (sub_00000001430C3A80(sub_00000001430C3AB0(pArg4->n30, 1)))
+    int bufferUsage = 32;
+    if (sub_00000001430C3A80(sub_00000001430C3AB0(desc->n30, 1)))
     {
-        nLocal2 |= 16;
+        bufferUsage |= 16;
     }
-    if (sub_00000001430C3A80(sub_00000001430C3AB0(pArg4->n30, 2)))
+    if (sub_00000001430C3A80(sub_00000001430C3AB0(desc->n30, 2)))
     {
-        nLocal2 |= 0x400;
+        bufferUsage |= 0x400;
     }
-    unsigned char nLocal3 = 0;
-    if (pArg1->p58 && pArg3->n39)
+    unsigned char waitableObject = 0;
+    if (pArg1->p58 && swapChain->n39)
     {
-        nLocal3 = 1;
+        waitableObject = 1;
     }
     Object_1432CEE00_4 tLocal6;
     if (pArg1->p50)
     {
-        int nLocal4 = pArg1->n80 && pArg3->n39 ? 4 : 0;
-        int nLocal5 = g_0000000148197C38[(unsigned int)pArg4->n34];
-        if (nLocal4 != 4 && nLocal4 != 3)
+        int swapEffect = pArg1->n80 && swapChain->n39 ? 4 : 0;
+        int scaling = g_0000000148197C38[(unsigned int)desc->n34];
+        if (swapEffect != 4 && swapEffect != 3)
         {
-            nLocal5 = 0;
+            scaling = 0;
         }
         __stosb((unsigned char*)(&tLocal6.n60), 0, 48);
-        tLocal6.n60 = pArg4->n18;
-        tLocal6.n64 = pArg4->n1C;
-        tLocal6.n68 = sub_00000001432D3DC0(pArg4->n24);
+        tLocal6.n60 = desc->n18;
+        tLocal6.n64 = desc->n1C;
+        tLocal6.n68 = sub_00000001432D3DC0(desc->n24);
         tLocal6.n6C = 0;
         tLocal6.n70 = 1;
         tLocal6.n74 = 0;
-        tLocal6.n78 = nLocal2;
-        tLocal6.n7C = pArg4->n28;
-        tLocal6.n80 = nLocal5;
+        tLocal6.n78 = bufferUsage;
+        tLocal6.n7C = desc->n28;
+        tLocal6.n80 = scaling;
         tLocal6.n88 = 0;
-        tLocal6.n84 = nLocal4;
+        tLocal6.n84 = swapEffect;
         tLocal6.n8C = 0;
-        if (sub_00000001432D92A0(sub_00000001432D92B0(pArg4->n20, 1)))
+        if (sub_00000001432D92A0(sub_00000001432D92B0(desc->n20, 1)))
         {
             tLocal6.n8C |= 2;
         }
-        if (nLocal3)
+        if (waitableObject)
         {
             tLocal6.n8C |= 64;
         }
-        if (pArg1->n80 && nLocal4 == 4)
+        if (pArg1->n80 && swapEffect == 4)
         {
             tLocal6.n8C |= 0x800;
         }
-        Object_1432CEE00_5 tLocal7;
-        if (tLocal1.p08)
+        Object_1432CEE00_5 dxgiFullscreenDesc;
+        if (device.p08)
         {
-            tLocal7.n10 = 0;
-            tLocal1.n10 = tLocal1.p08->n18;
-            tLocal1.n14 = tLocal1.p08->n1C;
-            tLocal7.p00 = (void*)(*(long long*)((char*)&tLocal1 + 16));
-            tLocal7.n0C = 0;
-            tLocal7.n08 = 0;
-            if (GetForegroundWindow() != pArg4->p00)
+            dxgiFullscreenDesc.n10 = 0;
+            device.n10 = device.p08->n18;
+            device.n14 = device.p08->n1C;
+            dxgiFullscreenDesc.p00 = (void*)(*(long long*)((char*)&device + 16));
+            dxgiFullscreenDesc.n0C = 0;
+            dxgiFullscreenDesc.n08 = 0;
+            if (GetForegroundWindow() != desc->p00)
             {
-                ShowWindow(pArg4->p00, 6);
-                ShowWindow(pArg4->p00, 9);
+                ShowWindow(desc->p00, 6);
+                ShowWindow(desc->p00, 9);
             }
         }
         void* pLocal8;
-        if (pArg4->p08)
+        if (desc->p08)
         {
-            pLocal8 = &tLocal7;
+            pLocal8 = &dxgiFullscreenDesc;
         }
         else
         {
             pLocal8 = 0;
         }
-        int nLocal9 = ((Interface_1432CEE00_2*)pArg1->p50)->vf15(pArg5, pArg4->p00, &tLocal6.n60, pLocal8, 0, &pArg3->p10);
+        int nLocal9 = ((Interface_1432CEE00_2*)pArg1->p50)->vf15(deviceOrCmdQueue, desc->p00, &tLocal6.n60, pLocal8, 0, &swapChain->p10);
         if (nLocal9 < 0)
         {
             void* pLocal10;
@@ -339,37 +339,37 @@ void* sub_00000001432CEE00(Object_1432CEE00_3* pArg1, void* pArg2, Object_1432CE
         }
         if (!pArg1->nD8)
         {
-            memcpy(&pArg1->nD9, sub_00000001432DA0C0(pArg1, (void***)pArg3->p10), 32);
+            memcpy(&pArg1->nD9, sub_00000001432DA0C0(pArg1, (void***)swapChain->p10), 32);
             pArg1->nD8 = 1;
         }
-        pArg3->p00 = pArg3->p10;
-        ((Interface_1432CEE00_3*)pArg3->p00)->vf1();
+        swapChain->p00 = swapChain->p10;
+        ((Interface_1432CEE00_3*)swapChain->p00)->vf1();
     }
     else
     {
         __stosb((unsigned char*)(&tLocal6.n10), 0, 72);
         tLocal6.n2C = 1;
         tLocal6.n30 = 0;
-        tLocal6.n34 = nLocal2;
-        tLocal6.n38 = pArg4->n28;
-        tLocal6.p40 = pArg4->p00;
+        tLocal6.n34 = bufferUsage;
+        tLocal6.n38 = desc->n28;
+        tLocal6.p40 = desc->p00;
         tLocal6.n4C = 0;
         tLocal6.n50 = 0;
-        if (sub_00000001432D92A0(sub_00000001432D92B0(pArg4->n20, 1)))
+        if (sub_00000001432D92A0(sub_00000001432D92B0(desc->n20, 1)))
         {
             tLocal6.n50 |= 2;
         }
-        if (tLocal1.p08)
+        if (device.p08)
         {
-            *(Object_1432CEE00_8*)(&tLocal6.n10) = *(Object_1432CEE00_8*)(&tLocal1.p08->n28);
+            *(Object_1432CEE00_8*)(&tLocal6.n10) = *(Object_1432CEE00_8*)(&device.p08->n28);
             tLocal6.n48 = 0;
         }
         else
         {
-            tLocal6.n20 = sub_00000001432D3DC0(pArg4->n24);
+            tLocal6.n20 = sub_00000001432D3DC0(desc->n24);
             tLocal6.n48 = 1;
         }
-        int nLocal11 = ((Interface_1432CEE00_4*)pArg1->p48)->vf10(pArg5, &tLocal6.n10, &pArg3->p00);
+        int nLocal11 = ((Interface_1432CEE00_4*)pArg1->p48)->vf10(deviceOrCmdQueue, &tLocal6.n10, &swapChain->p00);
         if (nLocal11 < 0)
         {
             void* pLocal12;
@@ -378,31 +378,31 @@ void* sub_00000001432CEE00(Object_1432CEE00_3* pArg1, void* pArg2, Object_1432CE
         }
         if (!pArg1->nD8)
         {
-            memcpy(&pArg1->nD9, sub_00000001432DA0C0(pArg1, (void***)pArg3->p00), 32);
+            memcpy(&pArg1->nD9, sub_00000001432DA0C0(pArg1, (void***)swapChain->p00), 32);
             pArg1->nD8 = 1;
         }
-        ((Interface_1432CEE00_3*)pArg3->p00)->vf0(g_00000001481983A0, sub_00000001432D5A10(&pArg3->p10));
+        ((Interface_1432CEE00_3*)swapChain->p00)->vf0(g_00000001481983A0, sub_00000001432D5A10(&swapChain->p10));
     }
-    ((Interface_1432CEE00_3*)pArg3->p00)->vf0(g_00000001481983B8, sub_00000001432D5A20(&pArg3->p18));
-    ((Interface_1432CEE00_3*)pArg3->p00)->vf0(g_00000001481983D0, sub_00000001432D5A30(&pArg3->n20));
-    ((Interface_1432CEE00_3*)pArg3->p00)->vf0(g_00000001481983E8, sub_00000001432D5A40(&pArg3->n28));
-    ((Interface_1432CEE00_4*)pArg1->p48)->vf8(pArg4->p00, 6);
-    if (nLocal3)
+    ((Interface_1432CEE00_3*)swapChain->p00)->vf0(g_00000001481983B8, sub_00000001432D5A20(&swapChain->p18));
+    ((Interface_1432CEE00_3*)swapChain->p00)->vf0(g_00000001481983D0, sub_00000001432D5A30(&swapChain->n20));
+    ((Interface_1432CEE00_3*)swapChain->p00)->vf0(g_00000001481983E8, sub_00000001432D5A40(&swapChain->n28));
+    ((Interface_1432CEE00_4*)pArg1->p48)->vf8(desc->p00, 6);
+    if (waitableObject)
     {
-        pArg3->p30 = ((Interface_1432CEE00_5*)pArg3->p18)->vf33();
+        swapChain->p30 = ((Interface_1432CEE00_5*)swapChain->p18)->vf33();
     }
-    if (pArg3->p30)
+    if (swapChain->p30)
     {
-        int nLocal13 = ((Interface_1432CEE00_5*)pArg3->p18)->vf31(nArg6);
+        int nLocal13 = ((Interface_1432CEE00_5*)swapChain->p18)->vf31(nArg6);
         if (nLocal13 < 0)
         {
             LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dxgi::Instance::InitSwapChain", ((Object_1432CEE00_7*)D2Value140ABE9B0Strc(&tLocal6, nLocal13))->p00, (void*)"SetMaximumFrameLatency Failed");
             return pArg2;
         }
     }
-    GetClientRect(pArg3->p08, &pArg3->n40);
-    sub_00000001432D39B0(pArg1, (Object_1432D39B0*)pArg3, pArg4->n25);
-    sub_00000001432D3A50(pArg1, (Object_1432D3A50_2*)pArg3, (Object_1432D3A50_4*)(&pArg3->n54));
+    GetClientRect(swapChain->p08, &swapChain->n40);
+    sub_00000001432D39B0(pArg1, (Object_1432D39B0*)swapChain, desc->n25);
+    sub_00000001432D3A50(pArg1, (Object_1432D3A50_2*)swapChain, (Object_1432D3A50_4*)(&swapChain->n54));
     sub_000000014101D360((Object_14101D360*)pArg2, 0);
     return pArg2;
 }

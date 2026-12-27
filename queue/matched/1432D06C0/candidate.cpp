@@ -150,6 +150,7 @@ void* sub_000000014101D360(Object_14101D360*, unsigned char);   // 0x00000001410
 void* LogFmt(Object_14327DCC0*, Object_14327DCC0_1*, unsigned char, void*, void*, void*, ...);   // 0x000000014327DCC0
 // iblis: differs it takes any number of arguments after these
 void* sub_00000001432D3540(void*, void*);   // 0x00000001432D3540
+// iblis: differs the types here are placeholders, and the code is the same
 void sub_00000001432D39B0(void*, Object_1432D39B0*, unsigned char);   // 0x00000001432D39B0
 void sub_00000001432D3A50(void*, Object_1432D3A50_2*, Object_1432D3A50_4*);   // 0x00000001432D3A50
 void* D2Value140ABE9B0Strc(void*, int);   // 0x00000001432D3CE0
@@ -158,147 +159,147 @@ void* sub_00000001432D9840(void*, void*);   // 0x00000001432D9840
 void sub_00000001432D9890(void*);   // 0x00000001432D9890
 
 // 0x00000001432D06C0
-void* sub_00000001432D06C0(Object_1432D06C0_6* pArg1, void* pArg2, Object_1432D06C0* pArg3, Object_1432D06C0_1* pArg4, void* pArg5, void* pArg6)
+void* sub_00000001432D06C0(Object_1432D06C0_6* pArg1, void* pArg2, Object_1432D06C0* swapChain, Object_1432D06C0_1* desc, void* releaseResources, void* createResources)
 {
     Object_1432D06C0_2 tLocal2;
-    if (pArg3->p08 != pArg4->p00)
+    if (swapChain->p08 != desc->p00)
     {
         void* pLocal1 = &tLocal2;
         LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dxgi::Instance::UpdateSwapChain", ((Object_1432D06C0_3*)sub_000000014101D360((Object_14101D360*)pLocal1, 1))->p00, (void*)"HWND does not match");
         return pArg2;
     }
-    unsigned char nLocal3 = 0;
-    Object_1432D06C0_4* pLocal4 = (Object_1432D06C0_4*)pArg4->p08;
-    int nLocal5 = 0;
-    int nLocal6 = 0;
-    if (pArg4->n18 && pArg4->n1C)
+    unsigned char updated = 0;
+    Object_1432D06C0_4* pLocal4 = (Object_1432D06C0_4*)desc->p08;
+    int width = 0;
+    int height = 0;
+    if (desc->n18 && desc->n1C)
     {
-        nLocal5 = pArg4->n18;
-        nLocal6 = pArg4->n1C;
+        width = desc->n18;
+        height = desc->n1C;
     }
     else
     {
         if (pLocal4)
         {
-            nLocal5 = pLocal4->n10;
-            nLocal6 = pLocal4->n14;
+            width = pLocal4->n10;
+            height = pLocal4->n14;
         }
         else
         {
-            GetClientRect(pArg4->p00, &tLocal2.n120);
-            nLocal5 = tLocal2.n128 - tLocal2.n120;
-            nLocal6 = tLocal2.n12C - tLocal2.n124;
+            GetClientRect(desc->p00, &tLocal2.n120);
+            width = tLocal2.n128 - tLocal2.n120;
+            height = tLocal2.n12C - tLocal2.n124;
         }
     }
-    int nLocal7 = sub_00000001432D3DC0(pArg4->n24);
+    int format = sub_00000001432D3DC0(desc->n24);
     __stosb((unsigned char*)(&tLocal2.n130), 0, 72);
-    ((Interface_1432D06C0*)pArg3->p00)->vf12(&tLocal2.n130);
-    int nLocal8 = tLocal2.n130;
-    int nLocal9 = tLocal2.n134;
-    int nLocal10 = tLocal2.n140;
-    if (nLocal8 != nLocal5 || nLocal9 != nLocal6 || nLocal10 != nLocal7)
+    ((Interface_1432D06C0*)swapChain->p00)->vf12(&tLocal2.n130);
+    int currentWidth = tLocal2.n130;
+    int currentHeight = tLocal2.n134;
+    int currentFormat = tLocal2.n140;
+    if (currentWidth != width || currentHeight != height || currentFormat != format)
     {
-        nLocal3 = 1;
+        updated = 1;
     }
-    int nLocal11 = 0;
-    void* pLocal12 = 0;
-    int nLocal13 = ((Interface_1432D06C0*)pArg3->p00)->vf11(&nLocal11, &pLocal12);
-    if (nLocal13 < 0)
+    int fullscreen = 0;
+    void* currentFullscreenOutput = 0;
+    int hr = ((Interface_1432D06C0*)swapChain->p00)->vf11(&fullscreen, &currentFullscreenOutput);
+    if (hr < 0)
     {
-        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dxgi::Instance::UpdateSwapChain", ((Object_1432D06C0_5*)D2Value140ABE9B0Strc(&tLocal2.n08, nLocal13))->p00, (void*)"GetFullscreenState Failed");
+        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dxgi::Instance::UpdateSwapChain", ((Object_1432D06C0_5*)D2Value140ABE9B0Strc(&tLocal2.n08, hr))->p00, (void*)"GetFullscreenState Failed");
         return pArg2;
     }
-    bool nLocal14 = pLocal4 != 0;
-    bool nLocal15 = (nLocal11 != 0) != nLocal14;
-    void* pLocal16 = 0;
-    if (nLocal14)
+    bool exclusiveFullscreen = pLocal4 != 0;
+    bool needFullscreenUpdate = (fullscreen != 0) != exclusiveFullscreen;
+    void* output = 0;
+    if (exclusiveFullscreen)
     {
-        pLocal16 = sub_00000001432D3540(pArg1, pArg4->p00);
+        output = sub_00000001432D3540(pArg1, desc->p00);
     }
-    if (pLocal12)
+    if (currentFullscreenOutput)
     {
-        if (pLocal16 && !nLocal15)
+        if (output && !needFullscreenUpdate)
         {
-            ((Interface_1432D06C0_1*)pLocal12)->vf7(&tLocal2.n40);
-            ((Interface_1432D06C0_2*)pLocal16)->vf7(&tLocal2.nA0);
-            nLocal15 = tLocal2.pF8 != tLocal2.p98;
+            ((Interface_1432D06C0_1*)currentFullscreenOutput)->vf7(&tLocal2.n40);
+            ((Interface_1432D06C0_2*)output)->vf7(&tLocal2.nA0);
+            needFullscreenUpdate = tLocal2.pF8 != tLocal2.p98;
         }
-        ((Interface_1432D06C0_1*)pLocal12)->vf2();
+        ((Interface_1432D06C0_1*)currentFullscreenOutput)->vf2();
     }
-    if (nLocal15 || nLocal14)
+    if (needFullscreenUpdate || exclusiveFullscreen)
     {
-        void* pLocal17;
-        *(int*)((char*)&pLocal17 + 0) = 0;
-        (*(int*)((char*)&pLocal17 + 4)) = 0;
+        void* refreshRate;
+        *(int*)((char*)&refreshRate + 0) = 0;
+        (*(int*)((char*)&refreshRate + 4)) = 0;
         if (pLocal4)
         {
             void* pLocal19;
             *(int*)((char*)&pLocal19 + 0) = pLocal4->n18;
             (*(int*)((char*)&pLocal19 + 4)) = pLocal4->n1C;
-            pLocal17 = pLocal19;
+            refreshRate = pLocal19;
         }
-        tLocal2.n100 = nLocal5;
-        tLocal2.n104 = nLocal6;
-        tLocal2.p108 = pLocal17;
-        tLocal2.n110 = sub_00000001432D3DC0(pArg4->n24);
+        tLocal2.n100 = width;
+        tLocal2.n104 = height;
+        tLocal2.p108 = refreshRate;
+        tLocal2.n110 = sub_00000001432D3DC0(desc->n24);
         tLocal2.n118 = 0;
         tLocal2.n114 = 0;
-        nLocal13 = ((Interface_1432D06C0*)pArg3->p00)->vf14(&tLocal2.n100);
-        if (nLocal13 < 0)
+        hr = ((Interface_1432D06C0*)swapChain->p00)->vf14(&tLocal2.n100);
+        if (hr < 0)
         {
-            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dxgi::Instance::UpdateSwapChain", ((Object_1432D06C0_5*)D2Value140ABE9B0Strc(&tLocal2.n10, nLocal13))->p00, (void*)"ResizeTarget Failed");
+            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dxgi::Instance::UpdateSwapChain", ((Object_1432D06C0_5*)D2Value140ABE9B0Strc(&tLocal2.n10, hr))->p00, (void*)"ResizeTarget Failed");
             return pArg2;
         }
-        if (nLocal15)
+        if (needFullscreenUpdate)
         {
-            nLocal3 = 1;
-            SetFocus(pArg4->p00);
-            nLocal13 = ((Interface_1432D06C0*)pArg3->p00)->vf10(nLocal14, pLocal16);
-            if (nLocal13 >= 0)
+            updated = 1;
+            SetFocus(desc->p00);
+            hr = ((Interface_1432D06C0*)swapChain->p00)->vf10(exclusiveFullscreen, output);
+            if (hr >= 0)
             {
-                if (pArg3->n39)
+                if (swapChain->n39)
                 {
                     void* pLocal21;
                     *(int*)((char*)&pLocal21 + 0) = 0;
                     (*(int*)((char*)&pLocal21 + 4)) = 0;
                     tLocal2.p108 = pLocal21;
-                    nLocal13 = ((Interface_1432D06C0*)pArg3->p00)->vf14(&tLocal2.n100);
-                    if (nLocal13 < 0)
+                    hr = ((Interface_1432D06C0*)swapChain->p00)->vf14(&tLocal2.n100);
+                    if (hr < 0)
                     {
-                        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&tLocal2.n20), 2, (void*)"pm_dxgi::Instance::UpdateSwapChain", ((Object_1432D06C0_5*)D2Value140ABE9B0Strc(&tLocal2.n18, nLocal13))->p00, (void*)"ResizeTarget Failed");
+                        LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&tLocal2.n20), 2, (void*)"pm_dxgi::Instance::UpdateSwapChain", ((Object_1432D06C0_5*)D2Value140ABE9B0Strc(&tLocal2.n18, hr))->p00, (void*)"ResizeTarget Failed");
                     }
                 }
             }
             else
             {
-                LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dxgi::Instance::UpdateSwapChain", ((Object_1432D06C0_5*)D2Value140ABE9B0Strc(&tLocal2.n28, nLocal13))->p00, (void*)"SetFullscreenState Failed");
+                LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dxgi::Instance::UpdateSwapChain", ((Object_1432D06C0_5*)D2Value140ABE9B0Strc(&tLocal2.n28, hr))->p00, (void*)"SetFullscreenState Failed");
                 return pArg2;
             }
         }
     }
-    if (pLocal16)
+    if (output)
     {
-        ((Interface_1432D06C0_2*)pLocal16)->vf2();
+        ((Interface_1432D06C0_2*)output)->vf2();
     }
-    if (nLocal3)
+    if (updated)
     {
-        sub_00000001432D9890(pArg5);
-        nLocal13 = ((Interface_1432D06C0*)pArg3->p00)->vf13(pArg4->n28, nLocal5, nLocal6, nLocal7, tLocal2.n170);
-        if (nLocal13 < 0)
+        sub_00000001432D9890(releaseResources);
+        hr = ((Interface_1432D06C0*)swapChain->p00)->vf13(desc->n28, width, height, format, tLocal2.n170);
+        if (hr < 0)
         {
-            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dxgi::Instance::UpdateSwapChain", ((Object_1432D06C0_5*)D2Value140ABE9B0Strc(&tLocal2.n30, nLocal13))->p00, (void*)"ResizeBuffers Failed");
+            LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)pArg2, 2, (void*)"pm_dxgi::Instance::UpdateSwapChain", ((Object_1432D06C0_5*)D2Value140ABE9B0Strc(&tLocal2.n30, hr))->p00, (void*)"ResizeBuffers Failed");
             return pArg2;
         }
     }
-    pArg3->n3C = pArg1->n78;
-    pArg3->n38 = pArg4->p08 != 0 ? 1 : 0;
-    GetClientRect(pArg3->p08, &pArg3->n40);
-    pArg3->n50 = pArg4->n2C;
-    sub_00000001432D39B0(pArg1, (Object_1432D39B0*)pArg3, pArg4->n25);
-    sub_00000001432D3A50(pArg1, (Object_1432D3A50_2*)pArg3, (Object_1432D3A50_4*)(&pArg3->n54));
-    if (nLocal3)
+    swapChain->n3C = pArg1->n78;
+    swapChain->n38 = desc->p08 != 0 ? 1 : 0;
+    GetClientRect(swapChain->p08, &swapChain->n40);
+    swapChain->n50 = desc->n2C;
+    sub_00000001432D39B0(pArg1, (Object_1432D39B0*)swapChain, desc->n25);
+    sub_00000001432D3A50(pArg1, (Object_1432D3A50_2*)swapChain, (Object_1432D3A50_4*)(&swapChain->n54));
+    if (updated)
     {
-        sub_00000001432D9840(pArg6, pArg2);
+        sub_00000001432D9840(createResources, pArg2);
         return pArg2;
     }
     else

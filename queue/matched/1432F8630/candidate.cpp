@@ -112,109 +112,109 @@ void sub_0000000143351C30(void*, void*);   // 0x0000000143351C30
 extern int g_00000001481A0340[];   // 0x00000001481A0340
 
 // 0x00000001432F8630
-void* sub_00000001432F8630(Object_1432F8630_6* pArg1, Object_1432F8630_2* pArg2, unsigned char nArg3, unsigned char nArg4, Object_1432F8630_1* pArg5, unsigned char nArg6)
+void* sub_00000001432F8630(Object_1432F8630_6* pArg1, Object_1432F8630_2* cmdPool, unsigned char type, unsigned char format, Object_1432F8630_1* extent, unsigned char writeAccess)
 {
-    Object_1432F8630 tLocal2;
-    tLocal2.p00 = 0;
-    switch (nArg3)
+    Object_1432F8630 key;
+    key.p00 = 0;
+    switch (type)
     {
     case 0:
-        *(int*)((char*)&tLocal2 + 0) &= 0xFFFFFFFC;
+        *(int*)((char*)&key + 0) &= 0xFFFFFFFC;
         break;
     case 8:
-        *(int*)((char*)&tLocal2 + 0) = *(int*)((char*)&tLocal2 + 0) & 0xFFFFFFFC | 2;
+        *(int*)((char*)&key + 0) = *(int*)((char*)&key + 0) & 0xFFFFFFFC | 2;
         break;
     default:
-        *(int*)((char*)&tLocal2 + 0) = *(int*)((char*)&tLocal2 + 0) & 0xFFFFFFFC | 1;
+        *(int*)((char*)&key + 0) = *(int*)((char*)&key + 0) & 0xFFFFFFFC | 1;
     }
-    ((Bits32_2_14*)&*(int*)((char*)&tLocal2 + 0))->b = pArg5->n00;
-    ((Bits32_16_14*)&*(int*)((char*)&tLocal2 + 0))->b = pArg5->n04;
-    ((Bits32_0_11*)&*(int*)((char*)&tLocal2 + 4))->b = pArg5->n08;
-    ((Bits32_11_8*)&*(int*)((char*)&tLocal2 + 4))->b = nArg4;
-    ((Bits32_19_1*)&*(int*)((char*)&tLocal2 + 4))->b = nArg6;
-    Object_1432F8630_3* pLocal3 = (Object_1432F8630_3*)sub_0000000143323970(&pArg2->n30, &tLocal2);
-    void* pLocal1;
-    if (!sub_0000000143350800(&pLocal3->n00))
+    ((Bits32_2_14*)&*(int*)((char*)&key + 0))->b = extent->n00;
+    ((Bits32_16_14*)&*(int*)((char*)&key + 0))->b = extent->n04;
+    ((Bits32_0_11*)&*(int*)((char*)&key + 4))->b = extent->n08;
+    ((Bits32_11_8*)&*(int*)((char*)&key + 4))->b = format;
+    ((Bits32_19_1*)&*(int*)((char*)&key + 4))->b = writeAccess;
+    Object_1432F8630_3* group = (Object_1432F8630_3*)sub_0000000143323970(&cmdPool->n30, &key);
+    void* stagingResource;
+    if (!sub_0000000143350800(&group->n00))
     {
-        pLocal1 = ((Object_1432F8630_4*)sub_000000014334FD80(&pLocal3->n00))->p00;
-        sub_00000001433519E0(&pLocal3->n00);
+        stagingResource = ((Object_1432F8630_4*)sub_000000014334FD80(&group->n00))->p00;
+        sub_00000001433519E0(&group->n00);
     }
     else
     {
-        int nLocal4 = nArg6 ? 0x10000 : 0x20000;
-        switch (nArg3)
+        int CPUAccessFlags = writeAccess ? 0x10000 : 0x20000;
+        switch (type)
         {
-            int nLocal7;
+            int hr;
         case 0:
         {
             Object_1432F8630_5 tLocal5 = {};
-            tLocal5.n00 = pArg5->n00;
+            tLocal5.n00 = extent->n00;
             tLocal5.n04 = 1;
             tLocal5.n08 = 1;
-            tLocal5.n0C = g_00000001481A0340[(unsigned int)nArg4];
+            tLocal5.n0C = g_00000001481A0340[(unsigned int)format];
             tLocal5.n10 = 3;
             tLocal5.n14 = 0;
-            tLocal5.n18 = nLocal4;
+            tLocal5.n18 = CPUAccessFlags;
             void* pLocal6 = 0;
-            nLocal7 = ((Interface_1432F8630*)pArg1->p58)->vf4(&tLocal5, 0, &pLocal6);
-            pLocal1 = pLocal6;
-            if (nLocal7 < 0)
+            hr = ((Interface_1432F8630*)pArg1->p58)->vf4(&tLocal5, 0, &pLocal6);
+            stagingResource = pLocal6;
+            if (hr < 0)
             {
                     void* pLocal8;
                     void* pLocal9;
-                LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&pLocal8), 2, (void*)"pm_dx11::Device::CreateStagingTexture", ((Object_1432F8630_7*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal9, nLocal7))->p00, (void*)"CreateTexture1D Failed");
+                LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&pLocal8), 2, (void*)"pm_dx11::Device::CreateStagingTexture", ((Object_1432F8630_7*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal9, hr))->p00, (void*)"CreateTexture1D Failed");
             }
             break;
         }
         case 8:
         {
             Object_1432F8630_8 tLocal10 = {};
-            tLocal10.n00 = pArg5->n00;
-            tLocal10.n04 = pArg5->n04;
-            tLocal10.n08 = pArg5->n08;
+            tLocal10.n00 = extent->n00;
+            tLocal10.n04 = extent->n04;
+            tLocal10.n08 = extent->n08;
             tLocal10.n0C = 1;
-            tLocal10.n10 = g_00000001481A0340[(unsigned int)nArg4];
+            tLocal10.n10 = g_00000001481A0340[(unsigned int)format];
             tLocal10.n14 = 3;
             tLocal10.n18 = 0;
-            tLocal10.n1C = nLocal4;
+            tLocal10.n1C = CPUAccessFlags;
             void* pLocal11 = 0;
-            nLocal7 = ((Interface_1432F8630*)pArg1->p58)->vf6(&tLocal10, 0, &pLocal11);
-            pLocal1 = pLocal11;
-            if (nLocal7 < 0)
+            hr = ((Interface_1432F8630*)pArg1->p58)->vf6(&tLocal10, 0, &pLocal11);
+            stagingResource = pLocal11;
+            if (hr < 0)
             {
                     void* pLocal13;
                     void* pLocal12;
-                LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&pLocal12), 2, (void*)"pm_dx11::Device::CreateStagingTexture", ((Object_1432F8630_7*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal13, nLocal7))->p00, (void*)"CreateTexture3D Failed");
+                LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&pLocal12), 2, (void*)"pm_dx11::Device::CreateStagingTexture", ((Object_1432F8630_7*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal13, hr))->p00, (void*)"CreateTexture3D Failed");
             }
             break;
         }
         default:
         {
             Object_1432F8630_9 tLocal14 = {};
-            tLocal14.n00 = pArg5->n00;
-            tLocal14.n04 = pArg5->n04;
+            tLocal14.n00 = extent->n00;
+            tLocal14.n04 = extent->n04;
             tLocal14.n08 = 1;
             tLocal14.n0C = 1;
-            tLocal14.n10 = g_00000001481A0340[(unsigned int)nArg4];
+            tLocal14.n10 = g_00000001481A0340[(unsigned int)format];
             tLocal14.n14 = 1;
             tLocal14.n1C = 3;
             tLocal14.n20 = 0;
-            tLocal14.n24 = nLocal4;
+            tLocal14.n24 = CPUAccessFlags;
             void* pLocal15 = 0;
-            nLocal7 = ((Interface_1432F8630*)pArg1->p58)->vf5(&tLocal14, 0, &pLocal15);
-            pLocal1 = pLocal15;
-            if (nLocal7 < 0)
+            hr = ((Interface_1432F8630*)pArg1->p58)->vf5(&tLocal14, 0, &pLocal15);
+            stagingResource = pLocal15;
+            if (hr < 0)
             {
                     void* pLocal17;
                     void* pLocal16;
-                LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&pLocal16), 2, (void*)"pm_dx11::Device::CreateStagingTexture", ((Object_1432F8630_7*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal17, nLocal7))->p00, (void*)"CreateTexture2D Failed");
+                LogFmt((Object_14327DCC0*)pArg1, (Object_14327DCC0_1*)(&pLocal16), 2, (void*)"pm_dx11::Device::CreateStagingTexture", ((Object_1432F8630_7*)sub_00000001432F6BD0((Object_1432F6BD0*)pArg1, &pLocal17, hr))->p00, (void*)"CreateTexture2D Failed");
             }
         }
         }
     }
-    if (pLocal1)
+    if (stagingResource)
     {
-        sub_0000000143351C30(&pLocal3->n18, &pLocal1);
+        sub_0000000143351C30(&group->n18, &stagingResource);
     }
-    return pLocal1;
+    return stagingResource;
 }

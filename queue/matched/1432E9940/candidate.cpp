@@ -21,10 +21,10 @@ struct Object_1432E9940_1
 
 
 // 0x00000001432E9940
-void sub_00000001432E9940(Object_1432E9940* pArg1, Object_1432E9940_1* pArg2)
+void sub_00000001432E9940(Object_1432E9940* pArg1, Object_1432E9940_1* desc)
 {
-    ((Bits32_0_2*)&pArg1->n00)->b = pArg2->n00;
-    ((Bits32_2_4*)&pArg1->n00)->b = pArg2->n01;
-    pArg1->n04 = pArg2->n04;
-    pArg1->p08 = pArg2->p08;
+    ((Bits32_0_2*)&pArg1->n00)->b = desc->n00;
+    ((Bits32_2_4*)&pArg1->n00)->b = desc->n01;
+    pArg1->n04 = desc->n04;
+    pArg1->p08 = desc->p08;
 }

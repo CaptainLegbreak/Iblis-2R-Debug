@@ -11,15 +11,16 @@ struct Object_14334B9E0
 
 int sub_00000001432EAC30(void*, void*);   // 0x00000001432EAC30
 int sub_00000001432EAC60(void*, void*);   // 0x00000001432EAC60
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014334B9E0
 void sub_000000014334B9E0(Object_14334B9E0* pArg1)
 {
     pArg1->n2020 = 0;
     pArg1->n2024 = 0;
-    int nLocal1;
-    if (sub_00000001432EAC30(&nLocal1, pArg1->p2018))
-        pArg1->n2020 = nLocal1;
-    if (sub_00000001432EAC60(&nLocal1, pArg1->p2018))
-        pArg1->n2024 = nLocal1 - pArg1->n2020 + 1;
+    int bitIndex;
+    if (sub_00000001432EAC30(&bitIndex, pArg1->p2018))
+        pArg1->n2020 = bitIndex;
+    if (sub_00000001432EAC60(&bitIndex, pArg1->p2018))
+        pArg1->n2024 = bitIndex - pArg1->n2020 + 1;
 }

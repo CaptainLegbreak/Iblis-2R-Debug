@@ -57,33 +57,34 @@ int sub_0000000143348FC0(void*);   // 0x0000000143348FC0
 void* sub_000000014336E630(void*);   // 0x000000014336E630
 void* sub_000000014338F640(unsigned int, void**);   // 0x000000014338F640
 void sub_00000001433B8340(void*, void*);   // 0x00000001433B8340
+// iblis: differs the types here are placeholders, and the code is the same
 
 // 0x000000014335EF00
-void* sub_000000014335EF00(Object_14335EF00_2* pArg1, Object_14101D360* pArg2, Object_14335EF00_1* pArg3, Object_14335EF00_3** pArg4, void* pArg5)
+void* sub_000000014335EF00(Object_14335EF00_2* pArg1, Object_14101D360* pArg2, Object_14335EF00_1* desc, Object_14335EF00_3** pArg4, void* fnShaderDataRelease)
 {
-    Object_14335EF00* pLocal1 = pArg3->p08;
-    if (pLocal1->n00 != 3)
+    Object_14335EF00* header = desc->p08;
+    if (header->n00 != 3)
     {
         void* pLocal2;
         Object_14101D360* pLocal3 = (Object_14101D360*)(&pLocal2);
-        LogFmt(pArg1, pArg2, 2, (void*)"pm_dx12::Device::CreateShader", *(void**)sub_000000014101D360(pLocal3, 1), (void*)"Invalid Shader Version: %u", pLocal1->n00);
+        LogFmt(pArg1, pArg2, 2, (void*)"pm_dx12::Device::CreateShader", *(void**)sub_000000014101D360(pLocal3, 1), (void*)"Invalid Shader Version: %u", header->n00);
         return pArg2;
     }
-    Object_14335EF00_3* pLocal4 = (Object_14335EF00_3*)sub_000000014336E630(pArg1->p10);
-    pLocal4->n10 = pArg3->n01;
-    void* pLocal5 = sub_000000014338F640(1, (void**)(&pLocal1->n28));
-    pLocal4->ap14[0] = pLocal5;
-    void* pLocal6 = sub_000000014338F640(1, (void**)(&pLocal1->n08));
-    pLocal4->ap14[2] = pLocal6;
-    void* pLocal7 = sub_000000014338F640(2, (void**)(&pLocal1->n10));
-    pLocal4->ap14[1] = pLocal7;
-    void* pLocal8 = sub_000000014338F640(1, (void**)(&pLocal1->n20));
-    pLocal4->ap14[3] = pLocal8;
-    pLocal4->p38 = sub_000000014332CB10(&pLocal1->n30);
-    pLocal4->p40 = (void*)(unsigned long long)(unsigned int)sub_0000000143348FC0(&pLocal1->n30);
-    sub_000000014076A120(&pLocal4->n48, sub_0000000140380FA0(pArg5));
-    sub_00000001433B8340(&pArg1->nB98, pArg3);
-    *pArg4 = pLocal4;
+    Object_14335EF00_3* shader = (Object_14335EF00_3*)sub_000000014336E630(pArg1->p10);
+    shader->n10 = desc->n01;
+    void* pLocal5 = sub_000000014338F640(1, (void**)(&header->n28));
+    shader->ap14[0] = pLocal5;
+    void* pLocal6 = sub_000000014338F640(1, (void**)(&header->n08));
+    shader->ap14[2] = pLocal6;
+    void* pLocal7 = sub_000000014338F640(2, (void**)(&header->n10));
+    shader->ap14[1] = pLocal7;
+    void* pLocal8 = sub_000000014338F640(1, (void**)(&header->n20));
+    shader->ap14[3] = pLocal8;
+    shader->p38 = sub_000000014332CB10(&header->n30);
+    shader->p40 = (void*)(unsigned long long)(unsigned int)sub_0000000143348FC0(&header->n30);
+    sub_000000014076A120(&shader->n48, sub_0000000140380FA0(fnShaderDataRelease));
+    sub_00000001433B8340(&pArg1->nB98, desc);
+    *pArg4 = shader;
     sub_000000014101D360(pArg2, 0);
     return pArg2;
 }

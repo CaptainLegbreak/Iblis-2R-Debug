@@ -78,22 +78,22 @@ void sub_00000001433508B0(void*, void*);   // 0x00000001433508B0
 void* sub_00000001433509A0(void*);   // 0x00000001433509A0
 
 // 0x00000001432F3F50
-void sub_00000001432F3F50(Object_1432F3F50_7* pArg1, void* pArg2)
+void sub_00000001432F3F50(Object_1432F3F50_7* pArg1, void* cmdPool_)
 {
-    Object_1432F3F50* pLocal1 = (Object_1432F3F50*)pArg2;
-    if (pLocal1)
+    Object_1432F3F50* cmdPool = (Object_1432F3F50*)cmdPool_;
+    if (cmdPool)
     {
-        void* pLocal2 = &pLocal1->n30;
-        Object_1432F3F50_1 tLocal3;
-        sub_000000014334FEF0(pLocal2, &tLocal3);
+        void* pLocal2 = &cmdPool->n30;
+        Object_1432F3F50_1 entry;
+        sub_000000014334FEF0(pLocal2, &entry);
         Object_1432F3F50_2 tLocal4;
         sub_00000001433508B0(pLocal2, &tLocal4);
-        for (; sub_0000000143323770(&tLocal3, &tLocal4); sub_0000000143323D70(&tLocal3))
+        for (; sub_0000000143323770(&entry, &tLocal4); sub_0000000143323D70(&entry))
         {
-            sub_00000001433202B0(&tLocal4.n18, sub_0000000143323C10(&tLocal3));
+            sub_00000001433202B0(&tLocal4.n18, sub_0000000143323C10(&entry));
             Object_1432F3F50_3 tLocal6;
-            Object_1432F3F50_5* pLocal5 = (Object_1432F3F50_5*)(&tLocal6);
-            void* pLocal7 = pLocal5;
+            Object_1432F3F50_5* group = (Object_1432F3F50_5*)(&tLocal6);
+            void* pLocal7 = group;
             Object_1432F3F50_4* pLocal8 = (Object_1432F3F50_4*)sub_0000000143350070(pLocal7);
             void* pLocal9 = sub_00000001433509A0(pLocal7);
             for (; pLocal8 != pLocal9; pLocal8 = (Object_1432F3F50_4*)(&pLocal8->n08))
@@ -101,7 +101,7 @@ void sub_00000001432F3F50(Object_1432F3F50_7* pArg1, void* pArg2)
                 void* pLocal10 = pLocal8->p00;
                 ((Interface_1432F3F50*)pLocal10)->vf2();
             }
-            void* pLocal11 = &pLocal5->n18;
+            void* pLocal11 = &group->n18;
             Object_1432F3F50_6* pLocal12 = (Object_1432F3F50_6*)sub_0000000143350070(pLocal11);
             void* pLocal13 = sub_00000001433509A0(pLocal11);
             for (; pLocal12 != pLocal13; pLocal12 = (Object_1432F3F50_6*)(&pLocal12->n08))
@@ -111,7 +111,7 @@ void sub_00000001432F3F50(Object_1432F3F50_7* pArg1, void* pArg2)
             }
             sub_0000000143322870(&tLocal4.n18);
         }
-        sub_000000014332ADA0(&pLocal1->n18);
-        sub_0000000143300BB0(pArg1->p10, pLocal1);
+        sub_000000014332ADA0(&cmdPool->n18);
+        sub_0000000143300BB0(pArg1->p10, cmdPool);
     }
 }
