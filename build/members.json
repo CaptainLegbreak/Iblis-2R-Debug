@@ -17428,23 +17428,23 @@
 ]
 },
 "D2SeedStrc": {
-"n00": [
+"dwHigh": [
+4,
+4,
+"unsigned int dwHigh;",
+"D2R/Seed.h"
+],
+"dwLow": [
 0,
 4,
-"unsigned int n00;",
-"0x00000001403A9280"
-],
-"n04": [
-4,
-4,
-"unsigned int n04;",
-"0x00000001403A9280"
+"unsigned int dwLow;",
+"D2R/Seed.h"
 ],
 "n08": [
 8,
 4,
 "int n08;",
-"0x00000001403A9280"
+"D2R/Seed.h"
 ]
 },
 "D2SeqFrameStrc": {
@@ -22841,66 +22841,406 @@
 "0x000000014533B280"
 ]
 },
-"DRLG_ROOM": {
-"nHeight": [
-116,
-4,
-"int nHeight;",
-"0x000000014109E980"
+"DRLG": {
+"aptTiles": [
+16,
+256,
+"void* aptTiles[32];",
+"D2R/Drlg.h"
 ],
-"nType": [
+"at130": [
+304,
+1824,
+"DRLG_ROOM at130[4];",
+"D2R/Drlg.h"
+],
+"n0C": [
+12,
+4,
+"int n0C;",
+"D2R/Drlg.h"
+],
+"n110": [
+272,
+4,
+"int n110;",
+"D2R/Drlg.h"
+],
+"n120": [
+288,
+4,
+"int n120;",
+"D2R/Drlg.h"
+],
+"n124": [
+292,
+1,
+"unsigned char n124;",
+"D2R/Drlg.h"
+],
+"n850": [
+2128,
+1,
+"unsigned char n850;",
+"D2R/Drlg.h"
+],
+"n860": [
+2144,
+4,
+"int n860;",
+"D2R/Drlg.h"
+],
+"n864": [
+2148,
+1,
+"unsigned char n864;",
+"D2R/Drlg.h"
+],
+"n870": [
+2160,
+4,
+"int n870;",
+"D2R/Drlg.h"
+],
+"n880": [
+2176,
+4,
+"int n880;",
+"D2R/Drlg.h"
+],
+"n884": [
+2180,
+4,
+"int n884;",
+"D2R/Drlg.h"
+],
+"n890": [
+2192,
+1,
+"unsigned char n890;",
+"D2R/Drlg.h"
+],
+"n894": [
+2196,
+4,
+"int n894;",
+"D2R/Drlg.h"
+],
+"p118": [
+280,
+8,
+"void* p118;",
+"D2R/Drlg.h"
+],
+"p858": [
+2136,
+8,
+"void* p858;",
+"D2R/Drlg.h"
+],
+"p868": [
+2152,
+8,
+"DRLG_ROOM* p868;",
+"D2R/Drlg.h"
+],
+"p898": [
+2200,
+8,
+"void* p898;",
+"D2R/Drlg.h"
+],
+"ptLevelFirst": [
+2184,
+8,
+"DRLG_LEVEL* ptLevelFirst;",
+"D2R/Drlg.h"
+],
+"tSeed": [
+0,
+12,
+"D2SeedStrc tSeed;",
+"D2R/Drlg.h"
+]
+},
+"DRLG_LEVEL": {
+"an208": [
+520,
+36,
+"int an208[9];",
+"D2R/Drlg.h"
+],
+"at34": [
+52,
+384,
+"DrlgPosition at34[32];",
+"D2R/Drlg.h"
+],
+"eDrlgType": [
+0,
+4,
+"int eDrlgType;",
+"D2R/Drlg.h"
+],
+"eLevelId": [
+504,
+4,
+"int eLevelId;",
+"D2R/Drlg.h"
+],
+"n04": [
+4,
+4,
+"int n04;",
+"D2R/Drlg.h"
+],
+"n08": [
+8,
+4,
+"int n08;",
+"D2R/Drlg.h"
+],
+"n0C": [
+12,
+4,
+"int n0C;",
+"D2R/Drlg.h"
+],
+"n1D0": [
+464,
+4,
+"int n1D0;",
+"D2R/Drlg.h"
+],
+"n1E0": [
+480,
+4,
+"int n1E0;",
+"D2R/Drlg.h"
+],
+"n1FC": [
+508,
+4,
+"int n1FC;",
+"D2R/Drlg.h"
+],
+"n204": [
+516,
+4,
+"int n204;",
+"D2R/Drlg.h"
+],
+"nPositions": [
+512,
+4,
+"int nPositions;",
+"D2R/Drlg.h"
+],
+"p18": [
+24,
+8,
+"void* p18;",
+"D2R/Drlg.h"
+],
+"p1C0": [
+448,
+8,
+"void* p1C0;",
+"D2R/Drlg.h"
+],
+"p1F0": [
+496,
+8,
+"void* p1F0;",
+"D2R/Drlg.h"
+],
+"p258": [
+600,
+8,
+"int* p258;",
+"D2R/Drlg.h"
+],
+"pnJungleDefs": [
+472,
+8,
+"int* pnJungleDefs;",
+"D2R/Drlg.h"
+],
+"ptDrlg": [
+456,
+8,
+"DRLG* ptDrlg;",
+"D2R/Drlg.h"
+],
+"ptNext": [
+440,
+8,
+"DRLG_LEVEL* ptNext;",
+"D2R/Drlg.h"
+],
+"ptRoomFirst": [
+16,
+8,
+"DRLG_ROOM* ptRoomFirst;",
+"D2R/Drlg.h"
+],
+"tCoords": [
+36,
+16,
+"DrlgCoords tCoords;",
+"D2R/Drlg.h"
+],
+"tDontSpawn": [
+556,
+40,
+"DrlgDontSpawn tDontSpawn;",
+"D2R/Drlg.h"
+],
+"tSeed": [
+484,
+12,
+"D2SeedStrc tSeed;",
+"D2R/Drlg.h"
+]
+},
+"DRLG_ROOM": {
+"an28": [
+40,
+8,
+"unsigned short an28[4];",
+"D2R/Drlg.h"
+],
+"bZoneCurr": [
+120,
+1,
+"unsigned char bZoneCurr;",
+"D2R/Drlg.h"
+],
+"dwFlags": [
+88,
+4,
+"int dwFlags;",
+"D2R/Drlg.h"
+],
+"eRoomType": [
 124,
 4,
-"int nType;",
-"0x00000001410A4C80"
+"int eRoomType;",
+"D2R/Drlg.h"
 ],
-"nWidth": [
-112,
-4,
-"int nWidth;",
-"0x000000014109E980"
-],
-"nX": [
-104,
-4,
-"int nX;",
-"0x00000001410A4C80"
-],
-"nY": [
-108,
-4,
-"int nY;",
-"0x00000001410A4C80"
-],
-"pNode": [
-72,
-8,
-"RoomNode* pNode;",
-"0x00000001410A4C80"
-],
-"pRoomEx": [
+"hRoom": [
 96,
 8,
-"RoomEx* pRoomEx;",
-"0x00000001410A4C80"
+"ROOM* hRoom;",
+"D2R/Drlg.h"
 ],
-"pTiles": [
+"n08": [
+8,
+4,
+"int n08;",
+"D2R/Drlg.h"
+],
+"n88": [
+136,
+4,
+"int n88;",
+"D2R/Drlg.h"
+],
+"nA8": [
+168,
+4,
+"int nA8;",
+"D2R/Drlg.h"
+],
+"nB8": [
+184,
+1,
+"unsigned char nB8;",
+"D2R/Drlg.h"
+],
+"p00": [
+0,
+8,
+"void* p00;",
+"D2R/Drlg.h"
+],
+"p1B8": [
+440,
+8,
+"DRLG_ROOM* p1B8;",
+"D2R/Drlg.h"
+],
+"p40": [
+64,
+8,
+"DRLG_ROOM* p40;",
+"D2R/Drlg.h"
+],
+"p48": [
+72,
+8,
+"void* p48;",
+"D2R/Drlg.h"
+],
+"pA0": [
+160,
+8,
+"void* pA0;",
+"D2R/Drlg.h"
+],
+"pB0": [
+176,
+8,
+"void* pB0;",
+"D2R/Drlg.h"
+],
+"ptDrlgLevel": [
+152,
+8,
+"DRLG_LEVEL* ptDrlgLevel;",
+"D2R/Drlg.h"
+],
+"ptDrlgTiles": [
 144,
 8,
-"RoomTiles* pTiles;",
-"0x000000014109E980"
+"void* ptDrlgTiles;",
+"D2R/Drlg.h"
 ],
-"tId": [
+"ptNext": [
+80,
+8,
+"DRLG_ROOM* ptNext;",
+"D2R/Drlg.h"
+],
+"ptVisibleRooms": [
+16,
+24,
+"unsigned char ptVisibleRooms[0x18];",
+"D2R/Drlg.h"
+],
+"ptWarps": [
+128,
+8,
+"void* ptWarps;",
+"D2R/Drlg.h"
+],
+"tCoords": [
+104,
+16,
+"DrlgCoords tCoords;",
+"D2R/Drlg.h"
+],
+"tSeed": [
+48,
+12,
+"D2SeedStrc tSeed;",
+"D2R/Drlg.h"
+],
+"uniqueId": [
 448,
 8,
-"RoomId tId;",
-"0x000000014109E980"
-],
-"tKey": [
-448,
-8,
-"RoomKey tKey;",
-"0x00000001410A4C80"
+"unsigned long long uniqueId;",
+"D2R/Drlg.h"
 ]
 },
 "DXGI_ADAPTER_DESC1": {
@@ -27590,171 +27930,183 @@
 "ItemData": {
 "an50": [
 80,
-2,
-"unsigned short an50[1];",
-"0x0000000140A3FB10"
+6,
+"unsigned short an50[3];",
+"D2R/ItemData.h"
 ],
 "an56": [
 86,
-2,
-"unsigned short an56[1];",
-"0x0000000140A3FCB0"
+6,
+"unsigned short an56[3];",
+"D2R/ItemData.h"
 ],
-"bA4": [
-164,
-1,
-"bool bA4;",
-"0x0000000140A44E00"
+"dwDebugTag": [
+0,
+4,
+"unsigned int dwDebugTag;",
+"D2R/ItemData.h"
 ],
 "n04": [
 4,
 4,
 "int n04;",
-"0x0000000140A3F7E0"
-],
-"n08": [
-8,
-1,
-"unsigned char n08;",
-"0x0000000140A3F4C0"
+"D2R/ItemData.h"
 ],
 "n14": [
 20,
 4,
 "int n14;",
-"0x0000000140A40C90"
+"D2R/ItemData.h"
 ],
 "n18": [
 24,
 4,
-"int n18;",
-"0x0000000140A3F650"
+"unsigned int n18;",
+"D2R/ItemData.h"
 ],
 "n1C": [
 28,
 4,
 "int n1C;",
-"0x0000000140A40430"
+"D2R/ItemData.h"
 ],
 "n20": [
 32,
 4,
 "int n20;",
-"0x0000000140A40170"
+"D2R/ItemData.h"
 ],
 "n34": [
 52,
 1,
 "unsigned char n34;",
-"0x0000000140A40AB0"
+"D2R/ItemData.h"
 ],
 "n38": [
 56,
 4,
 "int n38;",
-"0x0000000140C09B00"
+"D2R/ItemData.h"
 ],
 "n3C": [
 60,
 4,
 "int n3C;",
-"0x0000000140A40920"
+"D2R/ItemData.h"
 ],
 "n40": [
 64,
 4,
 "int n40;",
-"0x0000000140A407B0"
+"D2R/ItemData.h"
 ],
 "n48": [
 72,
 2,
 "unsigned short n48;",
-"0x0000000140A4A770"
+"D2R/ItemData.h"
 ],
 "n4A": [
 74,
 2,
 "unsigned short n4A;",
-"0x0000000140A3FE50"
+"D2R/ItemData.h"
 ],
 "n4C": [
 76,
 2,
 "unsigned short n4C;",
-"0x0000000140A3FFE0"
+"D2R/ItemData.h"
 ],
 "n4E": [
 78,
 2,
 "unsigned short n4E;",
-"0x0000000140A3F980"
+"D2R/ItemData.h"
 ],
 "n5C": [
 92,
 1,
 "unsigned char n5C;",
-"0x0000000140A3F330"
+"D2R/ItemData.h"
 ],
 "n5D": [
 93,
 1,
 "unsigned char n5D;",
-"0x0000000140A43D20"
+"D2R/ItemData.h"
+],
+"n5E": [
+94,
+1,
+"unsigned char n5E;",
+"D2R/ItemData.h"
 ],
 "n60": [
 96,
 4,
 "int n60;",
-"0x0000000140A43EB0"
+"D2R/ItemData.h"
 ],
 "n64": [
 100,
 1,
 "unsigned char n64;",
-"0x0000000140A44040"
+"D2R/ItemData.h"
 ],
 "n65": [
 101,
 1,
 "unsigned char n65;",
-"0x0000000140A44360"
+"D2R/ItemData.h"
 ],
 "n66": [
 102,
 1,
 "unsigned char n66;",
-"0x0000000140A44620"
+"D2R/ItemData.h"
 ],
 "n67": [
 103,
 1,
 "unsigned char n67;",
-"0x0000000140A441D0"
+"D2R/ItemData.h"
 ],
 "nA4": [
 164,
 1,
 "unsigned char nA4;",
-"0x0000000140A44ED0"
+"D2R/ItemData.h"
 ],
 "nA8": [
-168,
+165,
 1,
 "unsigned char nA8;",
-"0x0000000140A73050"
+"D2R/ItemData.h"
+],
+"nExpireFrame": [
+68,
+4,
+"int nExpireFrame;",
+"D2R/ItemData.h"
 ],
 "pD8": [
 216,
 8,
 "void* pD8;",
-"0x0000000140A44C70"
+"D2R/ItemData.h"
 ],
 "t24": [
 36,
 16,
-"Object_140A40AB0 t24;",
-"0x0000000140A40AB0"
+"unsigned char t24[16];",
+"D2R/ItemData.h"
+],
+"tSeed": [
+8,
+12,
+"D2SeedStrc tSeed;",
+"D2R/ItemData.h"
 ]
 },
 "ItemModifier": {
@@ -75220,71 +75572,95 @@
 ]
 },
 "ROOM": {
+"an58": [
+88,
+16,
+"int an58[4];",
+"D2R/Drlg.h"
+],
+"n20": [
+32,
+1,
+"unsigned char n20;",
+"D2R/Drlg.h"
+],
 "n40": [
 64,
 4,
 "int n40;",
-"0x000000014090C2A0"
+"D2R/Drlg.h"
+],
+"n44": [
+68,
+4,
+"int n44;",
+"D2R/Drlg.h"
 ],
 "n54": [
 84,
 4,
 "int n54;",
-"0x000000014090C2A0"
+"D2R/Drlg.h"
 ],
 "n68": [
 104,
 1,
 "unsigned char n68;",
-"0x000000014090CEC0"
-],
-"n80": [
-128,
-1,
-"unsigned char n80;",
-"0x000000014090DEA0"
-],
-"nA0": [
-160,
-1,
-"unsigned char nA0;",
-"0x000000014090DF90"
+"D2R/Drlg.h"
 ],
 "p00": [
 0,
 8,
 "ROOM** p00;",
-"0x000000014090C2A0"
+"D2R/Drlg.h"
+],
+"p08": [
+8,
+8,
+"void* p08;",
+"D2R/Drlg.h"
 ],
 "p18": [
 24,
 8,
-"Object_14036A0A0_1* p18;",
-"0x000000014036A0A0"
+"DRLG_ROOM* p18;",
+"D2R/Drlg.h"
 ],
 "p28": [
 40,
 8,
-"Object_14090CBB0* p28;",
-"0x000000014090CBB0"
+"void* p28;",
+"D2R/Drlg.h"
 ],
 "p48": [
 72,
 8,
-"Object_14090CBB0_1* p48;",
-"0x000000014090CBB0"
+"void* p48;",
+"D2R/Drlg.h"
 ],
 "pB0": [
 176,
 8,
 "UNIT* pB0;",
-"0x000000014090E3E0"
+"D2R/Drlg.h"
 ],
 "pB8": [
 184,
 8,
 "ROOM* pB8;",
-"0x000000014090AF00"
+"D2R/Drlg.h"
+],
+"tCoords": [
+128,
+32,
+"RoomCoords tCoords;",
+"D2R/Drlg.h"
+],
+"tSeed": [
+160,
+12,
+"D2SeedStrc tSeed;",
+"D2R/Drlg.h"
 ]
 },
 "ROOM_EX": {

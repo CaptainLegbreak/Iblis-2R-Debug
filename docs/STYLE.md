@@ -19,6 +19,9 @@ In Debug the original's form is visible, so the rule is simple: write what is th
 - Call helpers; don't write their bodies into the caller. A helper you define is compared, so it is as real as the function.
 - `UnitHandle` and `Unit*` are different in Blizzard's source: a function takes a handle, checks it, and copies it to a pointer.
 - One definition per struct, with the members and offsets of `Source/Include/D2R/Structs.h`. Name the gaps `_unk0x<offset>`.
+- Structs with a header of their own come from it, never copied: `#include "D2R/Drlg.h"` (`DRLG`, `DRLG_LEVEL`, `DRLG_ROOM`, `ROOM`), `"D2R/ItemData.h"`, `"D2R/Seed.h"` (`D2SeedStrc`). ReleaseAssert lays them out
+  differently, because Debug's seed counts its rolls in 4 extra bytes; the headers know both. A wrong or missing member is fixed in the header.
+- `if (!x) { sub_00000001409A7A00(); ...assert...; sub_00000001409AC000(); exit(-1); }` is the older assert: `#include "D2HaltAssert.h"` and write `D2_HALT_ASSERT(x);` below its `#line`. ReleaseAssert has none of them.
 - No unused declarations, no casts the code doesn't need, nothing that is there only to move bytes. If a match needs something odd, the source isn't found yet: say so in a comment.
 
 ## Files

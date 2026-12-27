@@ -67,6 +67,7 @@ Hand in whole batches (`submit.py <VA> <VA> ...`, `release.py --batch <file>`): 
   whether a virtual call loads the function before or after its arguments.
 - `// iblis: eh:sc` when the brief says the function has C++ exception handling. `// iblis: lang:c` for C libraries.
 - `Source/Include/D2R/Structs.h` lists the members verified functions prove. Copy what you need, with its names and offsets.
+  The dungeon's structs, `ROOM`, `ItemData` and `D2SeedStrc` have headers to include instead (`docs/STYLE.md`).
 - Forbidden: inline assembly, `#pragma optimize`, `code_seg` or `section`, naked functions, code as byte arrays, and any change of switches.
 
 ## Several chats at once

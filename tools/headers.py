@@ -84,6 +84,9 @@ def members(block):
     return out
 
 
+# Headers written by hand that sources include: the structs in them have one definition, for Debug and ReleaseAssert both. They
+# are not collected from sources; Structs.h includes these files, and build/members.json has their members as Debug lays them out.
+SHARED = ['D2R/Seed.h', 'D2R/Drlg.h', 'D2R/ItemData.h']
 CACHE = os.path.join(ROOT, 'build', '.member_probes.json')     # source sha -> probe results (git-ignored)
 
 
@@ -170,6 +173,33 @@ def probe(src, tag='probe'):
     return result
 
 
+def shared_members():
+    """{struct: {member: (offset, size, declaration, 'the header')}} of the SHARED headers, as the Debug switches lay them out"""
+    out = {}
+    for h in SHARED:
+        path = os.path.join(ROOT, 'Source', 'Include', *h.split('/'))
+        if not os.path.exists(path):
+            continue
+        src = re.sub(r'(?ms)^#else\b.*?^#endif[^\n]*\n', '#endif\n', open(path).read())        # `#ifndef NDEBUG` is Debug's side
+        src = re.sub(r'(?m)^(?:#|static_assert)[^\n]*\n', '', src)
+        want = [(n, f, decl) for n, (k, b) in blocks(src).items() if k == 'struct' for f, decl in members(b) if not f.startswith('_unk')]
+        tmp = os.path.join('/tmp', 'iblis_headers')
+        os.makedirs(tmp, exist_ok=True)
+        p = os.path.join(tmp, 'shared_%d.cpp' % os.getpid())
+        open(p, 'w').write('#include "%s"\n' % h + ''.join(
+            'extern "C" const int iblis_off_%d = (int)__builtin_offsetof(%s, %s);\nextern "C" const int iblis_size_%d = (int)sizeof(((%s*)0)->%s);\n'
+            % (i, n, f, i, n, f) for i, (n, f, _) in enumerate(want)))
+        ok, log = compile_unit(p, p[:-4] + '.obj')
+        if not ok:
+            die('%s does not compile:\n%s' % (h, log[-1500:]))
+        obj = Obj(p[:-4] + '.obj')
+        val = {s['name']: struct.unpack_from('<i', obj.sections[s['sec'] - 1]['data'], s['value'])[0]
+               for s in obj.symbols.values() if s['name'].startswith('iblis_') and s['sec'] > 0}
+        for i, (n, f, decl) in enumerate(want):
+            out.setdefault(n, {})[f] = (val['iblis_off_%d' % i], val['iblis_size_%d' % i], decl, h)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true')
@@ -177,6 +207,7 @@ def main():
     units = collections.defaultdict(set)        # struct -> the units that prove a member of it
     proved = collections.defaultdict(dict)      # struct -> member -> (offset, size, decl, va)
     conflicts, aliases, alias_from = [], {}, {}
+    shared = shared_members()
     scalars = {}                                # va -> {alias: the built-in type it means in that source}
     mdir = os.path.join(ROOT, 'queue', 'matched')
     tmp = os.path.join('/tmp', 'iblis_headers')
@@ -224,6 +255,8 @@ def main():
             print('%s: probe did not compile, skipped' % d)
             continue
         for n, f, off, size, decl in found:
+            if n in shared:
+                continue
             decl = plain_decl(decl)
             if ',' in decl and '<' not in decl.split(',', 1)[0]:
                 mm = re.match(r'^(.+?[\s\*])\w+\s*,', decl)
@@ -250,6 +283,7 @@ def main():
         if name not in aliases:
             aliases[name], alias_from[name] = t, None
     _flush_cache()
+    proved.update(shared)
     table = lambda: {n: {f: [o, sz, decl, va] for f, (o, sz, decl, va) in mem.items()} for n, mem in proved.items()}
     if not a.check:
         json.dump(table(), open(os.path.join(ROOT, 'build', ALL_MEMBERS), 'w'), indent=0, sort_keys=True)
@@ -257,6 +291,8 @@ def main():
         del proved[n]
     if not a.check:
         json.dump(table(), open(os.path.join(ROOT, 'build', 'members.json'), 'w'), indent=0, sort_keys=True)
+    for n in shared:
+        del proved[n]                           # Structs.h has them by its #include lines
     # one source's other name for a built-in type can be another's struct (`Size`: unsigned long long in most, a width and a
     # height in 0x1402D61F0). The header can only declare the struct, so a member keeps the built-in type its own source means
     for n, mem in proved.items():
@@ -300,7 +336,7 @@ def main():
             if m and '*' not in decl and m.group(1) not in BUILTIN:
                 t = m.group(1)
                 byval[n].add(t)
-                if t not in proved and t not in aliases:
+                if t not in proved and t not in aliases and t not in shared:
                     count = int(m.group(3), 0) if m.group(3) and re.match(r'^(0x[0-9A-Fa-f]+|\d+)$', m.group(3)) else 1
                     sizes_only.setdefault(t, (sz // max(count, 1), va))
     order, seen = [], set()
@@ -318,7 +354,7 @@ def main():
     refs = set()
     TYPE_WORDS = {'const', 'struct', 'union', 'enum', 'class', 'volatile', 'unsigned', 'signed', 'long', 'short', 'int',
                   'char', 'float', 'double', 'bool', 'void', 'wchar_t', 'mutable'}
-    known = set(names) | set(aliases) | BUILTIN | TYPE_WORDS
+    known = set(names) | set(shared) | set(aliases) | BUILTIN | TYPE_WORDS
 
     def undeclared(decl):
         """True when a member holds by value a type the header neither defines nor aliases (an enum or a struct
@@ -338,7 +374,8 @@ def main():
             '// D2R build 91923 x64 struct members proved by verified functions. Generated by tools/headers.py from',
             '// queue/matched; do not edit by hand. Each member names the verified function whose match proves its',
             '// offset. Gaps are unknown bytes, not unused ones. Copy what a candidate needs: candidates stay',
-            '// self-contained, so nothing includes this file yet.', '']
+            '// self-contained, so nothing includes this file yet. The structs of the headers below are written by hand and',
+            '// shared: include those headers instead.', ''] + ['#include "%s"' % h for h in SHARED] + ['']
     defs = []
     for n in names:
         if n not in proved:
