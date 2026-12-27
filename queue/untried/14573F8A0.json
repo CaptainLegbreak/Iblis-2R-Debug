@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-25 02:08:34Z",
   "reason": "library code: protobuf's own descriptor.pb.cc"
+ },
+ {
+  "chat": "2d-q7x4",
+  "contributor": "claude",
+  "time": "2026-12-27 04:34:35Z",
+  "reason": "library code; the right source is docs/notes/ready/14573F8A0.cpp"
  }
 ]
