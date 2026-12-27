@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C29730",
+ "target": "SUNITDMG_DistributePartyExperience",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C29730"
+ ],
+ "imports": {},
+ "source_sha256": "72d5adb7a1b987c788aec6f77b28a7105a5757b71c694675c37c0466b0e5b71c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:11:11",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

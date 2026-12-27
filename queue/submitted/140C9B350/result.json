@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C9B350",
+ "target": "SUNIT_GetTargetUnit",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C9B350"
+ ],
+ "imports": {},
+ "source_sha256": "935db2d4c86705fa34ec8c77939f8c64906d173c58fb0b6a9e1b0187130647c6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:11:26",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

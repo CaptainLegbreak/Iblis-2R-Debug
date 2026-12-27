@@ -1,0 +1,23 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CA8180",
+ "target": "GAME_GenerateUniqueMonster",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CA8180",
+  "0x0000000140CBC920",
+  "0x0000000140CBCA90",
+  "0x0000000140CBD330",
+  "0x0000000140CBD470"
+ ],
+ "imports": {},
+ "source_sha256": "ed65d6425bd7215e75d781cc6557ab6e7f0b5db92aa2a5cd32f02827c4854ddc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 23:11:30",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

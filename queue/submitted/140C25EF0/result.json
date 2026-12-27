@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C25EF0",
+ "target": "SUNITDMG_AddMonTypeDamagePercent",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C25EF0"
+ ],
+ "imports": {},
+ "source_sha256": "c3b3ba38326477547e585baaae91f4140fe04ade6009a09e4718f0be0eea3f82",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:11:10",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CB1CE0",
+ "target": "MONSTERUNIQUE_ScarabModeChange",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CB1CE0"
+ ],
+ "imports": {},
+ "source_sha256": "d9bb6668801c294b74824a41db71c4a5dc2eeac8bc243fd04c49b643e3ca032a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:11:33",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

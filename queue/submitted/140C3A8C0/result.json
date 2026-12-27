@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C3A8C0",
+ "target": "MISSMODE_SrvHit09_ImmolationArrow",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C3A8C0"
+ ],
+ "imports": {},
+ "source_sha256": "dbca01de0584ed0838648c2eb18f3936bc03a752800eba32906c3fcc8ae78575",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 23:11:14",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

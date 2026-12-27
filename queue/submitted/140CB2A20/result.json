@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CB2A20",
+ "target": "MONSTERUNIQUE_LightningEnchantedModeChange",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CB2A20"
+ ],
+ "imports": {},
+ "source_sha256": "1a1a5d84b033562154ac0249becb0bfeaa3b2cf70d93b8c19bb660989538bb58",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:11:33",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

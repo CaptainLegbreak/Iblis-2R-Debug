@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C9B2D0",
+ "target": "SUNIT_SetCombatMode",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C9B2D0"
+ ],
+ "imports": {},
+ "source_sha256": "17fea7d9f689b181f84d0d2e356c41b803bbe580efa405a0dcc6e54d5e84c29e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:11:26",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

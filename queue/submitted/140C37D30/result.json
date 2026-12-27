@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C37D30",
+ "target": "MISSMODE_SrvDo_RegenerateLifeAndMana",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C37D30"
+ ],
+ "imports": {},
+ "source_sha256": "f0094b5fac31ca36bc269c88b9aa419ee5720918adf18b0f66ce50922ac8a5c1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 23:11:13",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

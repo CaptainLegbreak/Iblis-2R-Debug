@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C646C0",
+ "target": "D2GAME_DoKeyCheck",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C646C0",
+  "0x0000000140C73690",
+  "0x0000000140C73E70"
+ ],
+ "imports": {},
+ "source_sha256": "ecf2aa66ab376f81e79b7486c4afc04a985f9cd5bd349646aa1d5f7404b40cf1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:11:16",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

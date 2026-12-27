@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C86D70",
+ "target": "ClientSetRoom",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C86D70",
+  "0x0000000140C8C490"
+ ],
+ "imports": {},
+ "source_sha256": "b122ab408e3eacb7b833596084f88ef2c6eedbb03e835d17c8f2cfa1c924f25f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:11:22",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

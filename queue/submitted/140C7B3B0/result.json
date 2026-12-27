@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C7B3B0",
+ "target": "SCMD_SendMonsterAssign",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C7B3B0",
+  "0x0000000140C81300",
+  "0x0000000140C81340",
+  "0x0000000140C81650",
+  "0x0000000140C817D0",
+  "0x0000000140C818F0",
+  "0x0000000140C819F0"
+ ],
+ "imports": {},
+ "source_sha256": "43d0c162a7ce70deda3f37f604633db1baeadf78ec840ab377ed71b66f872339",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:11:18",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

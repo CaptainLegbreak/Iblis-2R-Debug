@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C2FB30",
+ "target": "MISSMODE_SrvDmgHitHandler",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C2FB30"
+ ],
+ "imports": {},
+ "source_sha256": "5ba98992d74f9acb2b29b92c8069fe2edf4b85175c8215121ad79bc8153b193c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 23:11:11",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CB3100",
+ "target": "MONSTERUNIQUE_KillUnitOrRemovePet",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CB3100"
+ ],
+ "imports": {},
+ "source_sha256": "80d4cd3c022e8c6691e5c28711538834a1aef67f743da507c4c233a257e00954",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:11:34",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

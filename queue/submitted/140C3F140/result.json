@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C3F140",
+ "target": "MISSMODE_SrvHit35_OrbMist",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C3F140"
+ ],
+ "imports": {},
+ "source_sha256": "4a775f0a0e619a6c9ea4d32c56df7180c9dda85c93316c65ce6cefafbc98ab67",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:11:15",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

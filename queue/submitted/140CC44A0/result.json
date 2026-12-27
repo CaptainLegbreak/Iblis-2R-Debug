@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CC44A0",
+ "target": "AIGENERAL_GetMinionOwner",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CC44A0"
+ ],
+ "imports": {},
+ "source_sha256": "37f26572d08f02c30ecae96d10423b7d0a594bbd218f07fc58027f29cecf2252",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:11:37",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

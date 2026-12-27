@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CB0A60",
+ "target": "MONSTERUNIQUE_CastCorpseExplode",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CB0A60"
+ ],
+ "imports": {},
+ "source_sha256": "6a8751fc7f4fb894f53b082a9c79dbc009984f439b38b4339d00518e0f9c9448",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 23:11:32",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

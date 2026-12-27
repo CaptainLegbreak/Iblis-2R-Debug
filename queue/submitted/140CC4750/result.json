@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CC4750",
+ "target": "AIGENERAL_AllocMinionList",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CC4750"
+ ],
+ "imports": {},
+ "source_sha256": "8058e55d1932752a9b67d3365878221a4db8a9b107a7667812b38875204a4803",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:11:37",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

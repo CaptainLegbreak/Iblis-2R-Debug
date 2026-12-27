@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C85800",
+ "target": "sub_0000000140C85800_AddPlayerToGame",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C85800",
+  "0x0000000140C8CA50",
+  "0x0000000140C8CD90"
+ ],
+ "imports": {},
+ "source_sha256": "e5a24ba559af0232be96c71362fa35591beca0e98d02d18e8287fdc641e20e67",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-26 23:11:21",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}

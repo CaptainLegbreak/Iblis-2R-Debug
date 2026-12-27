@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C90F40",
+ "target": "LEVEL_UpdateQueuedUnitsInAllActs",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C90F40",
+  "0x0000000140C93640"
+ ],
+ "imports": {},
+ "source_sha256": "20dfadf7280591d3b7291259bd3cee9172baaf5b48ae1d97cd8bbdfc7e2b3c7b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-26 23:11:24",
+ "contributor": "claude",
+ "chat": "2d-q7x4",
+ "attempts": 1,
+ "history": []
+}
