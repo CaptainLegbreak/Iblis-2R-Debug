@@ -171837,10 +171837,10 @@
 "text": "void* sub_00000001406E5320(Object_1406E5320* pArg1, Object_1406E5320_1* pArg2);"
 },
 "0x00000001406E53E0": {
-"name": "Object_14068CC20::Object_14068CC20",
-"proto": "(Object_14068CC20 const&)",
+"name": "Object_14068CC20::operator=",
+"proto": "Object_14068CC20&(Object_14068CC20 const&)",
 "source": "definition in 0x00000001406E53E0",
-"text": "Object_14068CC20::Object_14068CC20(const Object_14068CC20& tOther);"
+"text": "Object_14068CC20& Object_14068CC20::operator=(const Object_14068CC20& tOther);"
 },
 "0x00000001406E5500": {
 "name": "sub_00000001406E5500",
