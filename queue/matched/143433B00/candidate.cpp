@@ -2507,11 +2507,7 @@ public:
     void setLastChar(UChar c) {
         *(limit-1)=c;
     }
-    UBool append(UChar32 c, uint8_t cc, UErrorCode &errorCode) {
-        return (c<=0xffff) ?
-            appendBMP((UChar)c, cc, errorCode) :
-            appendSupplementary(c, cc, errorCode);
-    }
+    UBool append(UChar32 c, uint8_t cc, UErrorCode &errorCode);
     UBool append(const UChar *s, int32_t length,
                  uint8_t leadCC, uint8_t trailCC,
                  UErrorCode &errorCode);
@@ -2969,41 +2965,10 @@ inline UBool UVector::operator!=(const UVector& other) {
 extern "C++" {
 namespace icu_58 {
 // 0x0000000143433B00
-UBool ReorderingBuffer::append(const UChar *s, int32_t length,
-                               uint8_t leadCC, uint8_t trailCC,
-                               UErrorCode &errorCode) {
-    if(length==0) {
-        return 1;
-    }
-    if(remainingCapacity<length && !resize(length, errorCode)) {
-        return 0;
-    }
-    remainingCapacity-=length;
-    if(lastCC<=leadCC || leadCC==0) {
-        if(trailCC<=1) {
-            reorderStart=limit+length;
-        } else if(leadCC<=1) {
-            reorderStart=limit+1;
-        }
-        const UChar *sLimit=s+length;
-        do { *limit++=*s++; } while(s!=sLimit);
-        lastCC=trailCC;
-    } else {
-        int32_t i=0;
-        UChar32 c;
-        { (c)=(s)[(i)++]; if((((c)&0xfffffc00)==0xd800)) { uint16_t __c2; if((i)!=(length) && (((__c2=(s)[(i)])&0xfffffc00)==0xdc00)) { ++(i); (c)=(((UChar32)((c))<<10UL)+(UChar32)(__c2)-((0xd800<<10UL)+0xdc00-0x10000)); } } };
-        insert(c, leadCC);
-        while(i<length) {
-            { (c)=(s)[(i)++]; if((((c)&0xfffffc00)==0xd800)) { uint16_t __c2; if((i)!=(length) && (((__c2=(s)[(i)])&0xfffffc00)==0xdc00)) { ++(i); (c)=(((UChar32)((c))<<10UL)+(UChar32)(__c2)-((0xd800<<10UL)+0xdc00-0x10000)); } } };
-            if(i<length) {
-                leadCC=Normalizer2Impl::getCCFromYesOrMaybe(impl.getNorm16(c));
-            } else {
-                leadCC=trailCC;
-            }
-            append(c, leadCC, errorCode);
-        }
-    }
-    return 1;
+UBool ReorderingBuffer::append(UChar32 c, uint8_t cc, UErrorCode &errorCode) {
+    return (c<=0xffff) ?
+        appendBMP((UChar)c, cc, errorCode) :
+        appendSupplementary(c, cc, errorCode);
 }
 
 struct CanonIterData : public UMemory {

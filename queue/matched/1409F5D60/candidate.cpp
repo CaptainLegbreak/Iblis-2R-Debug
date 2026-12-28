@@ -1,5 +1,5 @@
 #include "D2Assert.h"
-#include "D2R/Structs.h"
+#include "D2R/Unit.h"
 
 // Clears the unit's reference without freeing the list.
 // 0x00000001409F5D60

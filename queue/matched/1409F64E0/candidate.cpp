@@ -1,5 +1,7 @@
 #include "D2Assert.h"
-#include "D2R/Structs.h"
+#include "D2R/Unit.h"
+
+struct D2SkillStrc;
 
 D2SkillStrc* SKILLS_GetUsedSkillFromSkillList(D2SkillListStrc* pList); // 0x00000001409D4A20
 

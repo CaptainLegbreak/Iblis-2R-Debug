@@ -246747,7 +246747,7 @@
 "text": "void* sub_0000000140C51700(Object_140C51700* pArg1, void* pArg2, void* pArg3);"
 },
 "0x0000000140C51820": {
-"name": "D2SendMissilesStrc::operator",
+"name": "D2SendMissilesStrc::operator()",
 "proto": "void(D2ClientStrc*) const",
 "source": "definition in 0x0000000140C51820",
 "text": "void D2SendMissilesStrc::operator()(D2ClientStrc* ptClient) const;"
@@ -246759,7 +246759,7 @@
 "text": "void sub_0000000140C51E50(Object_140C51E50* pArg1, void* pArg2);"
 },
 "0x0000000140C51FF0": {
-"name": "D2FindTargetStrc::operator",
+"name": "D2FindTargetStrc::operator()",
 "proto": "int(UNIT*) const",
 "source": "definition in 0x0000000140C51FF0",
 "text": "int D2FindTargetStrc::operator()(UNIT* hMissile) const;"
@@ -246789,7 +246789,7 @@
 "text": "void sub_0000000140C52A80(Object_140C52A80_1* pArg1, void* pArg2);"
 },
 "0x0000000140C52B40": {
-"name": "operator",
+"name": "operator()",
 "proto": null,
 "source": "declarations in 1 unit(s)",
 "text": null
@@ -254187,7 +254187,7 @@
 "text": "bool sub_0000000140CC71A0(Object_140CC71A0* pArg1, int nArg2);"
 },
 "0x0000000140CC7270": {
-"name": "operator",
+"name": "operator()",
 "proto": "void(void*,void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000140CC7270(void*, void*);"
@@ -255819,7 +255819,7 @@
 "text": "bool sub_0000000140CF9CC0(void* pArg1, Object_140CF9CC0* pArg2, Object_140CF9CC0_1* pArg3);"
 },
 "0x0000000140CF9D80": {
-"name": "operator",
+"name": "operator()",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -386835,7 +386835,7 @@
 "text": "void sub_00000001416E1570(Object_1416E1570_2* pArg1, unsigned char nArg2);"
 },
 "0x00000001416E1850": {
-"name": "Add_1416E1850::operator",
+"name": "Add_1416E1850::operator()",
 "proto": "void(unsigned long long,Font_1416E1850 const&,Size_1416E1850 const&,int,int) const",
 "source": "definition in 0x00000001416E1850",
 "text": "void Add_1416E1850::operator()(unsigned long long nIndex, const Font_1416E1850& tFont, const Size_1416E1850& tSize, int nX, int nWidth) const;"
@@ -517107,7 +517107,7 @@
 "text": "void sub_0000000142F85BD0(Object_142F85BD0* pArg1, int nArg2, void* pArg3, Object_142E88100* pArg4, Object_142F85BD0_3* pArg5);"
 },
 "0x0000000142F85DB0": {
-"name": "operator",
+"name": "operator()",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -585256,9 +585256,9 @@
 },
 "0x0000000143433B00": {
 "name": "ReorderingBuffer::append",
-"proto": "signed char(wchar_t const*,int,unsigned char,unsigned char,UErrorCode&)",
+"proto": "signed char(int,unsigned char,UErrorCode&)",
 "source": "definition in 0x0000000143433B00",
-"text": "UBool ReorderingBuffer::append(const UChar *s, int32_t length, uint8_t leadCC, uint8_t trailCC, UErrorCode &errorCode);"
+"text": "UBool ReorderingBuffer::append(UChar32 c, uint8_t cc, UErrorCode &errorCode);"
 },
 "0x0000000143433B90": {
 "name": "sub_0000000143433B90",
@@ -600675,7 +600675,7 @@
 "text": "bool sub_0000000143514070(void*, ...);"
 },
 "0x0000000143514120": {
-"name": "operator",
+"name": "operator()",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -667899,7 +667899,7 @@
 "text": "void TileOffsets::getTileOrder(int dx_table[],int dy_table[],int lx_table[],int ly_table[]) const;"
 },
 "0x00000001439A4940": {
-"name": "TileOffsets::operator",
+"name": "TileOffsets::operator()",
 "proto": "unsigned long long&(int,int,int,int)",
 "source": "definition in 0x00000001439A4940",
 "text": "Int64 & TileOffsets::operator() (int dx, int dy, int lx, int ly);"
@@ -682123,12 +682123,6 @@
 "proto": "void(void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000143C49BD0(void*);"
-},
-"0x0000000143C49CE0": {
-"name": "Clear",
-"proto": "template void google :: protobuf :: RepeatedPtrField<Blizzard :: Telemetry :: Fenway :: Client :: Item>::()",
-"source": "declarations in 1 unit(s)",
-"text": "extern template void google::protobuf::RepeatedPtrField<Blizzard::Telemetry::Fenway::Client::Item>::Clear();"
 },
 "0x0000000143C49D70": {
 "name": "sub_0000000143C49D70",
