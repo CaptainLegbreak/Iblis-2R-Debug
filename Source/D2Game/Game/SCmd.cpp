@@ -9,6 +9,7 @@
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
 #include "Fog/NarrowCast.h"
+#include "D2R/Records.h"
 #include "D2Game/GamePrivate.h"
 
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -35,15 +36,11 @@ struct D2MiddleStatStrc;
 struct D2MonsterPacketStrc;
 struct D2MonsterTargetPacketStrc;
 struct D2PathStrc;
-struct D2PlayerDataStrc;
-struct D2PlayerDataStrc_in7DC40;
 struct D2PlayerInfoStrc;
 struct D2SCmdItemCtx;
 struct D2ShortStatStrc;
-struct D2SkillListStrc;
 struct D2SkillRowStrc;
 struct D2SkillRowsStrc;
-struct D2StatListStrc;
 struct D2VerifySite;
 struct Fld_1;
 struct Fld_2;
@@ -215,7 +212,7 @@ struct Object_140C7DA10_2;
 struct Object_140C7DA80_Arg2;
 struct Object_140C7DA80_Arg2_in79B00;
 struct Object_140C7DB00;
-struct Object_140C7DB00_in7DC40;
+struct Object_140C7DB00_PlayerUpdateItemStateList;
 struct Object_140C7DBB0;
 struct Object_140C7E1A0;
 struct Object_140C7E1A0_1;
@@ -233,7 +230,6 @@ struct Object_140C868E0;
 struct Object_140C86920;
 struct Object_140C86960;
 struct Object_140C9BA40;
-struct Object_140C9ED20;
 struct Object_1419F3AF0;
 struct Object_1419F3B90;
 struct Object_1419F3BD0;
@@ -342,22 +338,13 @@ struct D2MonsterTargetPacketStrc
     unsigned char abPath[60];               // 0x17
 };
 #pragma pack(pop)
-struct D2PlayerDataStrc_in7DC40
-{
-    char _unk0x00[0xC4];
-    unsigned int nRightSkillId;             // 0xC4
-    unsigned int nLeftSkillId;              // 0xC8
-    int nRightSkillItemId;                  // 0xCC
-    int nLeftSkillItemId;                   // 0xD0
-    char _unk0xD4[0x14];
-    Object_140C7DB00_in7DC40* pItemStateList;       // 0xE8
-};
 struct D2SCmdItemCtx
 {
     void* p00;                              // 0x00
 
     D2SCmdItemCtx();   // 0x0000000140BC1730
 };
+#pragma pack(push, 1)
 struct D2ShortStatStrc
 {
     unsigned char nCmd;                     // 0x00
@@ -365,6 +352,7 @@ struct D2ShortStatStrc
     unsigned short nStat;                   // 0x02
     unsigned short nLayer;                  // 0x04
 };
+#pragma pack(pop)
 struct D2SkillRowStrc
 {
     unsigned short n00;                     // 0x00
@@ -1824,13 +1812,13 @@ struct Object_140C7DB00
     char _unk0x08[0x4];
     unsigned char n0C;                      // 0x0C
 };
-struct Object_140C7DB00_in7DC40
+struct Object_140C7DB00_PlayerUpdateItemStateList
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
     int n08;                                // 0x08
     char _unk0x0C[0x4];
-    Object_140C7DB00_in7DC40* p10;                  // 0x10
+    Object_140C7DB00_PlayerUpdateItemStateList* p10;                  // 0x10
 };
 struct Object_140C7DBB0
 {
@@ -2191,7 +2179,7 @@ void D2GAME_PACKETS_SendPacket0x68Ex(void* pArg1, unsigned char nArg2, int nArg3
     tLocal1.n05 = nArg4;
     tLocal1.n0A = nArg5;
     tLocal1.n0B = nArg6;
-    void* hUnit = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)ClientGetGame((D2ClientStrc*)pArg1)), 1, nArg3);
+    void* hUnit = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((D2ClientStrc*)pArg1), 1, nArg3);
 #line 507 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
     D2_ASSERT_TEXT(hUnit, "hUnit");
     if (!hUnit)
@@ -2384,7 +2372,7 @@ void sub_0000000140C76590(D2ClientStrc* pArg1)
 // 0x0000000140C767F0
 void sub_0000000140C767F0(void* pArg1, unsigned char nArg2, int nArg3, unsigned short nArg4, unsigned short nArg5, unsigned short nArg6, unsigned short nArg7, int nArg8, unsigned short nArg9, unsigned char nArg10)
 {
-    void* hUnit = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)ClientGetGame((D2ClientStrc*)pArg1)), 1, nArg3);
+    void* hUnit = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((D2ClientStrc*)pArg1), 1, nArg3);
 #line 2620 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
     D2_ASSERT_TEXT(hUnit, "hUnit");
     if (!hUnit)
@@ -2413,11 +2401,11 @@ void sub_0000000140C767F0(void* pArg1, unsigned char nArg2, int nArg3, unsigned 
 // 0x0000000140C76980
 void sub_0000000140C76980(void* pArg1, unsigned char nArg2, int nArg3, unsigned char nArg4, int nArg5, unsigned short nArg6, unsigned short nArg7, unsigned short nArg8, unsigned short nArg9, unsigned char nArg10, int nArg11)
 {
-    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)ClientGetGame((D2ClientStrc*)pArg1)), nArg4, nArg5);
+    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((D2ClientStrc*)pArg1), nArg4, nArg5);
     unsigned char nLocal2 = sub_0000000140C7E430((D2ClientStrc*)pArg1, (UNIT*)pLocal1);
     if (nLocal2)
     {
-        void* hUnit = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)ClientGetGame((D2ClientStrc*)pArg1)), 1, nArg3);
+        void* hUnit = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((D2ClientStrc*)pArg1), 1, nArg3);
 #line 2670 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
         D2_ASSERT_TEXT(hUnit, "hUnit");
         if (!hUnit)
@@ -2479,7 +2467,7 @@ void D2GAME_PACKETS_SendPacket0x09(void* pArg1, unsigned char nArg2, unsigned ch
 // 0x0000000140C76D90
 void D2GAME_PACKETS_SendPacket0x51(void* pArg1, unsigned char nArg2, unsigned char nArg3, int nArg4, unsigned short nArg5, unsigned short nArg6, unsigned short nArg7, unsigned char nArg8, unsigned char nArg9)
 {
-    void* hUnit = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)ClientGetGame((D2ClientStrc*)pArg1)), nArg3, nArg4);
+    void* hUnit = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((D2ClientStrc*)pArg1), nArg3, nArg4);
 #line 908 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
     D2_ASSERT_TEXT(hUnit, "hUnit");
     Object_140C76D90 tLocal2;
@@ -3024,7 +3012,7 @@ void sub_0000000140C78A40(void* pArg1, int nArg2, unsigned char nArg3, void* pAr
     tLocal1.n45 = nArg6;
     ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 71);
     void* pLocal2 = ClientGetControlUnit((D2ClientStrc*)pArg1, 0);
-    void* pLocal3 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)ClientGetGame((D2ClientStrc*)pArg1)), 0, nArg2);
+    void* pLocal3 = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((D2ClientStrc*)pArg1), 0, nArg2);
     if (pLocal3 && !StatsGetState((UNIT*)pLocal3, 186))
     {
         SCMD_Send0x75_PartyRosterUpdate(pLocal2, pLocal3);
@@ -3137,7 +3125,7 @@ void SCMD_SendUnitActionAtPosition(void* pArg1, unsigned char nArg2, int nArg3, 
 // 0x0000000140C79040
 void SCMD_SendSkillUseOnUnit(void* pArg1, unsigned char nArg2, int nArg3, unsigned char nArg4, int nArg5, unsigned short nArg6, unsigned short nArg7, unsigned short nArg8, unsigned short nArg9, unsigned char nArg10, int nArg11)
 {
-    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)ClientGetGame((D2ClientStrc*)pArg1)), nArg4, nArg5);
+    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((D2ClientStrc*)pArg1), nArg4, nArg5);
     unsigned char nLocal2 = sub_0000000140C7E430((D2ClientStrc*)pArg1, (UNIT*)pLocal1);
     if (nLocal2)
     {
@@ -4647,10 +4635,10 @@ static int PlayerUpdateItemStateList(UNIT* pArg1, UNIT* pArg2, int nArg3, int nA
     unsigned short nLocal2 = PARTY_GetPartyIdForUnitOwner(pLocal1, pArg1);
     if (nLocal2 == 0xFFFF || nLocal2 != PARTY_GetPartyIdForUnitOwner(pLocal1, pArg2))
         return 0;
-    D2PlayerDataStrc_in7DC40* pLocal3 = ((D2PlayerDataStrc_in7DC40*(*)(UNIT*))UnitGetPlayerInfo)(pArg1);
+    D2PlayerDataStrc* pLocal3 = UnitGetPlayerInfo(pArg1);
     if (!pLocal3)
         return 0;
-    Object_140C7DB00_in7DC40* pLocal4 = pLocal3->pItemStateList;
+    Object_140C7DB00_PlayerUpdateItemStateList* pLocal4 = (*(Object_140C7DB00_PlayerUpdateItemStateList**)&pLocal3->pItemStateList);
     int nLocal5 = 1;
     int nLocal6 = ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0x765);
     while (nLocal5 != 0 && pLocal4)
@@ -4662,9 +4650,9 @@ static int PlayerUpdateItemStateList(UNIT* pArg1, UNIT* pArg2, int nArg3, int nA
     }
     if (nLocal5 != 0)
     {
-        pLocal4 = (Object_140C7DB00_in7DC40*)sub_0000000140C80BB0(sub_0000000141A00380());
-        pLocal4->p10 = pLocal3->pItemStateList;
-        pLocal3->pItemStateList = pLocal4;
+        pLocal4 = (Object_140C7DB00_PlayerUpdateItemStateList*)sub_0000000140C80BB0(sub_0000000141A00380());
+        pLocal4->p10 = (*(Object_140C7DB00_PlayerUpdateItemStateList**)&pLocal3->pItemStateList);
+        (*(Object_140C7DB00_PlayerUpdateItemStateList**)&pLocal3->pItemStateList) = pLocal4;
         pLocal4->n00 = nLocal6;
     }
     if (pLocal4->n08 != nArg4)
@@ -4673,7 +4661,7 @@ static int PlayerUpdateItemStateList(UNIT* pArg1, UNIT* pArg2, int nArg3, int nA
         pLocal4->n08 = nArg4;
         return 1;
     }
-    return ((int(*)(void*, void*, Object_140C7DB00_in7DC40*, int))sub_0000000140C7DB00)(pArg1, pArg2, pLocal4, nArg3);
+    return ((int(*)(void*, void*, Object_140C7DB00_PlayerUpdateItemStateList*, int))sub_0000000140C7DB00)(pArg1, pArg2, pLocal4, nArg3);
 }
 
 // 0x0000000140C7DDF0

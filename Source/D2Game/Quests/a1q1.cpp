@@ -5,12 +5,11 @@
 #include "D2R/Quest.h"
 #include "D2Assert.h"
 #include "D2R/Game.h"
+#include "D2R/Records.h"
 #include "D2Game/QuestsPrivate.h"
 
 
 struct D2BitBufferStrc;
-struct D2MonsterRegionListStrc;
-struct D2MonsterRegionStrc;
 struct Object_140DA09B0;
 struct Object_140F14AA0;
 struct Object_140F14AA0_1;
@@ -29,14 +28,6 @@ struct Quest;
 
 
 typedef void (*Fn_140F14C60)(void*);
-struct D2MonsterRegionStrc
-{
-    int _unk0x00;
-    int n04;                                // 0x04
-    char _unk0x08[0x2C4];
-    int n2CC;                               // 0x2CC
-    int n2D0;                               // 0x2D0
-};
 struct Object_140F14AA0
 {
     char _unk0x00[0x10];

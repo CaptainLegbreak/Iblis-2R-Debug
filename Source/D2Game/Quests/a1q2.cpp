@@ -8,7 +8,6 @@
 #include "D2Game/QuestsPrivate.h"
 
 
-struct Object_140C9ED20;
 struct Object_140DA0860;
 struct Object_140F15E60;
 struct Object_140F15E60_1;
@@ -242,7 +241,7 @@ static int ACT1Q2_UnitIterate_SetRewardPending(D2GameStrc* pArg1, UNIT* pArg2, v
     Object_140F163D0* pLocal2 = (Object_140F163D0*)(&pQuestInfo->tState);
     if (!pLocal2->n02)
         return 0;
-    UNIT* pLocal3 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 1, pLocal2->n08);
+    UNIT* pLocal3 = (UNIT*)SUNIT_GetServerUnit(pArg1, 1, pLocal2->n08);
     ROOM* pLocal4 = UnitGetRoom(pLocal3);
     if (pLocal1)
     {

@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 26 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/Records.h"
 #include "D2R/Quest.h"
 #include "D2Assert.h"
 #include "D2R/Game.h"
@@ -11,8 +12,6 @@
 
 struct D2Act2Quest6StateStrc;
 struct D2BitBufferStrc;
-struct D2ItemPlaceStrc;
-struct D2ObjectsTxt;
 struct D2OrificePacketStrc;
 struct D2OrificeReplyGuardStrc;
 struct D2OrificeReplyStrc;
@@ -22,7 +21,6 @@ struct D2QuestObjectArgStrc;
 struct Game;
 struct Object_14090C150;
 struct Object_140C9B880;
-struct Object_140C9ED20;
 struct Object_140EA1770;
 struct Object_140EA1770_1;
 struct Object_140EA1820;
@@ -70,27 +68,11 @@ struct D2Act2Quest6StateStrc
     char _unk0x024[0x4];
     int nDoorGUID;                          // 0x028
 };
-struct D2ItemPlaceStrc
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc();   // 0x0000000140A6A010
-};
 enum D2ObjectMode
 {
     OBJECT_MODE_NEUTRAL = 0,
     OBJECT_MODE_OPERATING = 1,
     OBJECT_MODE_OPENED = 2
-};
-struct D2ObjectsTxt
-{
-    char _unk0x00[0x98];
-    unsigned int dwFrameCnt[8];             // 0x98
-    char _unk0xB8[0x46];
-    unsigned char abOperable[2];            // 0xFE
 };
 #pragma pack(push, 1)
 struct D2OrificePacketStrc
@@ -937,7 +919,7 @@ void ACT2Q6_Callback08_MonsterKilled(void* pArg1, D2QuestArgStrc* pArg2)
     SUNIT_IterateUnitsOfType((D2GameStrc*)((Object_140C9B880*)pLocal1->pGame), 0, 0, (void*)ACT2Q6_UnitIterate_SetCustom1FlagForPartyMembers);
     if (pLocal4->n05)
     {
-        void* pLocal5 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pLocal1->pGame), 2, pLocal4->n2C);
+        void* pLocal5 = SUNIT_GetServerUnit((D2GameStrc*)pLocal1->pGame, 2, pLocal4->n2C);
         if (pLocal5)
         {
             UNITS_ChangeAnimMode((UNIT*)((UNIT*)pLocal5), 1);

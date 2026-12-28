@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 13 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/Records.h"
 #include "D2R/Quest.h"
 #include "D2R/Game.h"
 #include "D2Assert.h"
@@ -19,10 +20,8 @@ struct D2ForgeRewardStrc;
 struct D2ForgeSoundGuardStrc;
 struct D2ForgeSoundStrc;
 struct D2ItemMatchStrc;
-struct D2ItemsTxt;
 struct D2NoValueStrc;
-struct D2ObjectsTxt;
-struct D2QuestDataStrc_in2BAE0;
+struct D2QuestDataStrc_a4q3;
 struct D2QuestObjectArgStrc;
 struct OBJECT_MODE_NEUTRAL;
 struct Object_1409F3E10;
@@ -142,18 +141,6 @@ struct D2ItemMatchStrc
     D2ItemMatchStrc(D2NoValueStrc tNone);   // 0x0000000140DA52F0
     D2ItemMatchStrc(const D2ItemMatchStrc& tOther);
 };
-struct D2ItemsTxt
-{
-    char _unk0x00[0x80];
-    int n80;                                // 0x80
-    char _unk0x84[0x60];
-    int nE4;                                // 0xE4
-    char _unk0xE8[0x4C];
-    short n134;                             // 0x134
-    char _unk0x136[0x4];
-    unsigned char n13A;                     // 0x13A
-    unsigned char bQuestDifficulty;         // 0x13B
-};
 struct D2NoValueStrc
 {
     char n00;                               // 0x00
@@ -164,14 +151,7 @@ enum D2ObjectMode
     OBJECT_MODE_OPERATING = 1,
     OBJECT_MODE_OPENED = 2
 };
-struct D2ObjectsTxt
-{
-    char _unk0x00[0x98];
-    unsigned int dwFrameCnt[8];             // 0x98
-    char _unk0xB8[0x46];
-    unsigned char abOperable[2];            // 0xFE
-};
-struct D2QuestDataStrc_in2BAE0
+struct D2QuestDataStrc_a4q3
 {
     char _unk0x00[0x14];
     unsigned char fState;                   // 0x14
@@ -469,7 +449,7 @@ static int ACT4Q3_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pArg1, void* pAr
     void* pLocal1 = sub_0000000140BC9360(pArg1, pArg2);
     if (sub_00000001409A5180(pLocal1, 27, 0) == 1 || sub_00000001409A5180(pLocal1, 27, 1) == 1)
         return 0;
-    D2QuestDataStrc_in2BAE0* pLocal2 = ((D2QuestDataStrc_in2BAE0*)QUESTS_GetQuestData(pArg1, 24));
+    D2QuestDataStrc_a4q3* pLocal2 = ((D2QuestDataStrc_a4q3*)QUESTS_GetQuestData(pArg1, 24));
     if (pLocal2)
     {
         if (pLocal2->fState == 2)

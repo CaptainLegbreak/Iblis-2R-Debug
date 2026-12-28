@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 24 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/Records.h"
 #include "D2R/Quest.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
@@ -9,17 +10,15 @@
 
 
 struct D2Act1Quest5StateStrc;
-struct D2ObjectsTxt;
 struct D2QuestObjectArgStrc;
 struct Game;
 struct Object_1409F7650_1;
-struct Object_140C9ED20;
 struct Object_140F11CF0;
 struct Object_140F11CF0_1;
 struct Object_140F1B4D0;
 struct Object_140F1B570;
-struct Object_140F1B570_in1B940;
-struct Object_140F1B570_in1C200;
+struct Object_140F1B570_ACT1Q5_Callback11_ScrollMessage;
+struct Object_140F1B570_ACT1Q5_Callback03_ChangedLevel;
 struct Object_140F1B6B0;
 struct Object_140F1B940;
 struct Object_140F1BC40;
@@ -50,13 +49,6 @@ struct D2Act1Quest5StateStrc
 {
     char _unk0x000[0x11B];
     unsigned char bRead;                    // 0x11B
-};
-struct D2ObjectsTxt
-{
-    char _unk0x00[0x98];
-    unsigned int dwFrameCnt[8];             // 0x98
-    char _unk0xB8[0x46];
-    unsigned char abOperable[2];            // 0xFE
 };
 struct D2QuestObjectArgStrc
 {
@@ -114,13 +106,13 @@ struct Object_140F1B570
     char _unk0x38[0x2C];
     unsigned short n64;                     // 0x64
 };
-struct Object_140F1B570_in1B940
+struct Object_140F1B570_ACT1Q5_Callback11_ScrollMessage
 {
     char _unk0x00[0x11A];
     unsigned char n11A;                     // 0x11A
     unsigned char n11B;                     // 0x11B
 };
-struct Object_140F1B570_in1C200
+struct Object_140F1B570_ACT1Q5_Callback03_ChangedLevel
 {
     char _unk0x00[0x30];
     unsigned short n30;                     // 0x30
@@ -480,7 +472,7 @@ void ACT1Q5_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140F1B940* p
     D2QuestDataStrc* pLocal1 = pArg1;
     short nLocal2 = pArg2->n28;
     unsigned short nLocal3 = pArg2->n30;
-    Object_140F1B570_in1B940* pLocal4 = (Object_140F1B570_in1B940*)(&pLocal1->tState);
+    Object_140F1B570_ACT1Q5_Callback11_ScrollMessage* pLocal4 = (Object_140F1B570_ACT1Q5_Callback11_ScrollMessage*)(&pLocal1->tState);
     if (nLocal3 == 127 && pLocal1->bNotIntro)
     {
         unsigned char nLocal5 = 0;
@@ -519,7 +511,7 @@ void ACT1Q5_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140F1B940* p
             (*(Fn_140F1B940*)&pLocal1->pfnStatus)(pLocal1);
         }
         int nLocal7 = ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg2->p18, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q5.cpp", 297);
-        if (((int(*)(void*, int, int))sub_0000000140F1B6B0)(pLocal4, nLocal7, 1) && ((int(*)(Object_140F1B570_in1B940*, int, int))ACT1Q5_UpdateUnitGUIDLists)(pLocal4, nLocal7, 1))
+        if (((int(*)(void*, int, int))sub_0000000140F1B6B0)(pLocal4, nLocal7, 1) && ((int(*)(Object_140F1B570_ACT1Q5_Callback11_ScrollMessage*, int, int))ACT1Q5_UpdateUnitGUIDLists)(pLocal4, nLocal7, 1))
             ((void(*)(void*, int, int))sub_0000000140F1B4D0)(pLocal4, nLocal7, 0);
     }
 }
@@ -686,8 +678,8 @@ void ACT1Q5_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, Object_140F1C200* pA
         }
         if (pLocal1->fState == 5 && pLocal1->bNotIntro)
         {
-            Object_140F1B570_in1C200* pLocal5 = (Object_140F1B570_in1C200*)(&pLocal1->tState);
-            if (((int(*)(Object_140F1B570_in1C200*, int, int))ACT1Q5_UpdateUnitGUIDLists)(pLocal5, ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg2->p18, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q5.cpp", 577), 0) && !pLocal5->n30 && !pLocal5->n64)
+            Object_140F1B570_ACT1Q5_Callback03_ChangedLevel* pLocal5 = (Object_140F1B570_ACT1Q5_Callback03_ChangedLevel*)(&pLocal1->tState);
+            if (((int(*)(Object_140F1B570_ACT1Q5_Callback03_ChangedLevel*, int, int))ACT1Q5_UpdateUnitGUIDLists)(pLocal5, ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg2->p18, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q5.cpp", 577), 0) && !pLocal5->n30 && !pLocal5->n64)
                 pLocal1->bActive = 0;
         }
     }
@@ -805,7 +797,7 @@ static void ACT1Q5_SpawnTowerChestMissiles(D2QuestDataStrc* pArg1, Object_140F1C
     int nLocal2 = 0;
     for (; nLocal2 < pArg2->n88; ++nLocal2)
     {
-        void* pLocal3 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)(*(void**)&pArg1->pGame)), 2, pArg2->a68[nLocal2]);
+        void* pLocal3 = SUNIT_GetServerUnit((D2GameStrc*)(*(void**)&pArg1->pGame), 2, pArg2->a68[nLocal2]);
         if (pLocal3)
         {
             Object_140F1C910_2 tLocal4;

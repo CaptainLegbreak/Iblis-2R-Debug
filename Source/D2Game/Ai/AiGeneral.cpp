@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <cstring>
 #include <new>
+#include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Assert.h"
 #include "intrin.h"
@@ -15,16 +16,10 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Buffer_140077640;
-struct D2AiControlStrc;
-struct D2AiControlStrc_inC45A0;
-struct D2AiControlStrc_inC5260;
-struct D2AiPendingListStrc;
-struct D2AiPendingStrc;
 struct D2MapAIStrc;
 struct D2MinionStrc;
 struct D2PoolStrc;
 struct IAllocator;
-struct Object_140C9ED20;
 struct Object_140CC4310;
 struct Object_140CC45A0;
 struct Object_140CC4750;
@@ -57,76 +52,6 @@ struct Object_140CC7020;
 struct Object_140CC71A0;
 
 
-struct D2AiPendingListStrc
-{
-    D2AiPendingStrc* First();   // 0x0000000140CC4080
-    void Remove(D2AiPendingStrc* ptPending);   // 0x0000000140CC40F0
-    unsigned long long GetCount() const;   // 0x0000000140CC4280
-};
-struct D2AiControlStrc
-{
-    int n00;                                // 0x00
-    void* p08;                              // 0x08
-    int _unk0x10;
-    int nSpecialState;                      // 0x14
-    int _unk0x18;
-    bool bTakingPending;                    // 0x1C
-    char _unk0x1D[0x3];
-    D2AiPendingListStrc tPending;           // 0x20
-    char _unk0x21[0x17];
-    unsigned short n38;                     // 0x38
-    int nLinkedUnitId;                      // 0x3C
-    int nLinkedUnitType;                    // 0x40
-    int nParam0;                            // 0x44
-    int nParam1;                            // 0x48
-    int nParam2;                            // 0x4C
-    Object_140CC5730* p50;                  // 0x50
-    Object_140CC5640* p58;                  // 0x58
-    D2GameStrc* ptGame;                     // 0x60
-    int n68;                                // 0x68
-    int n6C;                                // 0x6C
-    D2MinionStrc* ptMinions;                // 0x70
-    D2MapAIStrc* pMapAi;                    // 0x78
-    int n80;                                // 0x80
-    int _unk0x84;
-    unsigned char n88;                      // 0x88
-};
-struct D2AiControlStrc_inC45A0
-{
-    char _unk0x00[0x60];
-    void* p60;                              // 0x60
-    int n68;                                // 0x68
-    int n6C;                                // 0x6C
-    Object_140CC45A0* ptParty;              // 0x70
-};
-struct D2AiControlStrc_inC5260
-{
-    int n00;                                // 0x00
-    void* p08;                              // 0x08
-    int _unk0x10;
-    int nSpecialState;                      // 0x14
-    int _unk0x18;
-    bool bTakingPending;                    // 0x1C
-    char _unk0x1D[0x3];
-    D2AiPendingListStrc tPending;           // 0x20
-    char _unk0x21[0x17];
-    unsigned short n38;                     // 0x38
-    int nLinkedUnitId;                      // 0x3C
-    int nLinkedUnitType;                    // 0x40
-    int nParam0;                            // 0x44
-    int nParam1;                            // 0x48
-    int nParam2;                            // 0x4C
-    Object_140CC5730_inC5260* p50;                  // 0x50
-    Object_140CC5640* p58;                  // 0x58
-    D2GameStrc* ptGame;                     // 0x60
-    int n68;                                // 0x68
-    int n6C;                                // 0x6C
-    D2MinionStrc* ptMinions;                // 0x70
-    D2MapAIStrc* pMapAi;                    // 0x78
-    int n80;                                // 0x80
-    int _unk0x84;
-    unsigned char n88;                      // 0x88
-};
 struct D2MinionStrc
 {
     int nGUID;                              // 0x00
@@ -383,7 +308,7 @@ UNIT* AIGENERAL_GetMinionOwner(UNIT* pArg1)
     {
         return 0;
     }
-    return (UNIT*)(SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)(*(void**)&pLocal1->ptGame)), pLocal1->n6C, pLocal1->n68));
+    return (UNIT*)(SUNIT_GetServerUnit((D2GameStrc*)(*(void**)&pLocal1->ptGame), pLocal1->n6C, pLocal1->n68));
 }
 
 // 0x0000000140CC4520
@@ -409,7 +334,7 @@ void sub_0000000140CC45A0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, 
 {
     if (UnitGetType(pArg2) != 1)
         return;
-    D2AiControlStrc_inC45A0* ptAi = ((D2AiControlStrc_inC45A0*)CMNACCESS_GetMonsterUnk30(pArg2));
+    D2AiControlStrc* ptAi = CMNACCESS_GetMonsterUnk30(pArg2);
     UNIT* pLocal1 = (UNIT*)AIGENERAL_GetMinionOwner(pArg2);
     if (pLocal1 && UnitGetIdEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiGeneral.cpp", 447) != nArg3 && UnitGetType(pLocal1) == 1)
     {
@@ -420,10 +345,10 @@ void sub_0000000140CC45A0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, 
         }
         else
         {
-            D2AiControlStrc_inC45A0* pLocal2 = ((D2AiControlStrc_inC45A0*)CMNACCESS_GetMonsterUnk30(pLocal1));
+            D2AiControlStrc* pLocal2 = CMNACCESS_GetMonsterUnk30(pLocal1);
             if (pLocal2)
             {
-                for (Object_140CC45A0* pLocal3 = pLocal2->ptParty; pLocal3; pLocal3 = pLocal3->p08)
+                for (Object_140CC45A0* pLocal3 = (*(Object_140CC45A0**)&pLocal2->ptParty); pLocal3; pLocal3 = pLocal3->p08)
                 {
 #line 459 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiGeneral.cpp"
                     D2_ASSERT_TEXT(pLocal3->n00 != UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiGeneral.cpp", 459), "partyNode->dwId != UnitGetIdEx(hUnit, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Ai\\\\AiGeneral.cpp\", 459u)");
@@ -431,11 +356,11 @@ void sub_0000000140CC45A0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, 
             }
         }
     }
-    AIUTIL_ToggleAiControlFlag((D2AiControlStrc*)ptAi, 2, nArg6);
-    AIUTIL_ToggleAiControlFlag((D2AiControlStrc*)ptAi, 1, nArg5);
+    AIUTIL_ToggleAiControlFlag(ptAi, 2, nArg6);
+    AIUTIL_ToggleAiControlFlag(ptAi, 1, nArg5);
     ptAi->n68 = nArg3;
     ptAi->n6C = nArg4;
-    ptAi->p60 = pArg1;
+    (*(void**)&ptAi->ptGame) = pArg1;
 }
 
 // 0x0000000140CC4750
@@ -448,11 +373,11 @@ void AIGENERAL_AllocMinionList(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
     D2AiControlStrc* pLocal1 = (D2AiControlStrc*)CMNACCESS_GetMonsterUnk30(pArg2);
     Object_140CC4750* pLocal2 = (Object_140CC4750*)sub_0000000140CC6880(sub_0000000141A00380());
     pLocal2->n00 = UnitGetIdEx(pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiGeneral.cpp", 520);
-    if ((*(void**)&pLocal1->ptMinions))
+    if (pLocal1->ptParty)
     {
-        pLocal2->p08 = (*(void**)&pLocal1->ptMinions);
+        pLocal2->p08 = pLocal1->ptParty;
     }
-    (*(void**)&pLocal1->ptMinions) = pLocal2;
+    pLocal1->ptParty = pLocal2;
 }
 
 // 0x0000000140CC47F0
@@ -471,7 +396,7 @@ void sub_0000000140CC47F0(UNIT* pArg1, void* pArg2)
     }
     D2AiControlStrc* pLocal2 = CMNACCESS_GetMonsterUnk30(pLocal1);
     D2GameStrc* pLocal3 = pLocal2->ptGame;
-    D2MinionStrc* pLocal4 = pLocal2->ptMinions;
+    D2MinionStrc* pLocal4 = (*(D2MinionStrc**)&pLocal2->ptParty);
     while (pLocal4)
     {
         D2MinionStrc* pLocal5 = pLocal4->pNext;
@@ -500,13 +425,13 @@ void sub_0000000140CC48E0(UNIT* pArg1)
         return;
     }
     D2AiControlStrc* pLocal2 = (D2AiControlStrc*)CMNACCESS_GetMonsterUnk30((UNIT*)pLocal1);
-    Object_140CC48E0_1* pLocal3 = (Object_140CC48E0_1*)(*(void**)&pLocal2->ptMinions);
+    Object_140CC48E0_1* pLocal3 = (Object_140CC48E0_1*)pLocal2->ptParty;
     void* pLocal4 = (*(void**)&pLocal2->ptGame);
-    (*(void**)&pLocal2->ptMinions) = 0;
+    pLocal2->ptParty = 0;
     while (pLocal3)
     {
         void* pLocal5 = pLocal3->p08;
-        void* pLocal6 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pLocal4), 1, pLocal3->n00);
+        void* pLocal6 = SUNIT_GetServerUnit((D2GameStrc*)pLocal4, 1, pLocal3->n00);
         if (pLocal6)
         {
             sub_0000000140CC45A0((D2GameStrc*)pLocal4, (UNIT*)pLocal6, -1, 1, 0, 0);
@@ -539,10 +464,10 @@ void AIGENERAL_FreeMinionList(UNIT* pArg1)
     if (UnitGetType(pLocal1) != 1)
         return;
     D2AiControlStrc* pLocal2 = CMNACCESS_GetMonsterUnk30(pLocal1);
-    D2MinionStrc* pLocal3 = pLocal2->ptMinions;
+    D2MinionStrc* pLocal3 = (*(D2MinionStrc**)&pLocal2->ptParty);
     D2MinionStrc* pLocal4 = nullptr;
     int nLocal5 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiGeneral.cpp", 546);
-    Object_140C9ED20* pLocal6 = (*(Object_140C9ED20**)&pLocal2->ptGame);
+    D2GameStrc* pLocal6 = pLocal2->ptGame;
     while (pLocal3)
     {
         if (pLocal3->nGUID == nLocal5)
@@ -550,10 +475,10 @@ void AIGENERAL_FreeMinionList(UNIT* pArg1)
             if (pLocal4)
                 pLocal4->pNext = pLocal3->pNext;
             else
-                pLocal2->ptMinions = pLocal3->pNext;
-            void* pLocal7 = SUNIT_GetServerUnit((D2GameStrc*)pLocal6, 1, pLocal3->nGUID);
+                (*(D2MinionStrc**)&pLocal2->ptParty) = pLocal3->pNext;
+            void* pLocal7 = SUNIT_GetServerUnit(pLocal6, 1, pLocal3->nGUID);
             if (pLocal7)
-                sub_0000000140CC45A0((D2GameStrc*)pLocal6, (UNIT*)pLocal7, -1, 1, 0, 0);
+                sub_0000000140CC45A0(pLocal6, (UNIT*)pLocal7, -1, 1, 0, 0);
             void* pLocal8 = sub_0000000141A00380();
             Free(pLocal8, pLocal3);
             break;
@@ -582,9 +507,9 @@ void AIGENERAL_GetAiControlInfo(UNIT* pArg1, int* pArg2, int* pArg3, int* pArg4,
     *pArg3 = pLocal2->n6C;
     *pArg4 = AIUTIL_CheckAiControlFlag(pLocal2, 1);
     *pArg5 = AIUTIL_CheckAiControlFlag(pLocal2, 2);
-    *pArg6 = (*(void**)&pLocal2->ptMinions);
+    *pArg6 = pLocal2->ptParty;
     pLocal2->n68 = -1;
-    (*(void**)&pLocal2->ptMinions) = nullptr;
+    pLocal2->ptParty = nullptr;
 }
 
 // 0x0000000140CC4CD0
@@ -597,9 +522,9 @@ void sub_0000000140CC4CD0(void* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nA
     {
     case 1:
         pLocal1 = CMNACCESS_GetMonsterUnk30(pArg2);
-        sub_0000000140CC4A10(pArg1, (*(void**)&pLocal1->ptMinions));
+        sub_0000000140CC4A10(pArg1, pLocal1->ptParty);
         sub_0000000140CC45A0((D2GameStrc*)pArg1, pArg2, nArg3, nArg4, nArg5, nArg6);
-        (*(void**)&pLocal1->ptMinions) = pArg7;
+        pLocal1->ptParty = pArg7;
     }
 }
 
@@ -698,7 +623,7 @@ void sub_0000000140CC5180(void* pArg1, void* pArg2)
     {
         return;
     }
-    while ((*(void**)&pLocal1->p58))
+    while (pLocal1->p58)
     {
         sub_0000000140CC5640((D2GameStrc*)pArg1, (UNIT*)pArg2);
     }
@@ -726,10 +651,10 @@ void sub_0000000140CC5260(D2GameStrc* pArg1, UNIT* pArg2, Object_140CC5260_1* pA
         return;
     if (UnitGetType(pLocal1) != 1)
         return;
-    D2AiControlStrc_inC5260* pLocal2 = (D2AiControlStrc_inC5260*)CMNACCESS_GetMonsterUnk30(pLocal1);
+    D2AiControlStrc* pLocal2 = CMNACCESS_GetMonsterUnk30(pLocal1);
     if (!pLocal2)
         return;
-    D2MinionStrc* pLocal3 = pLocal2->ptMinions;
+    D2MinionStrc* pLocal3 = (*(D2MinionStrc**)&pLocal2->ptParty);
     while (pLocal3)
     {
         UNIT* pLocal4 = SUNIT_GetServerUnit(pLocal2->ptGame, 1, pLocal3->nGUID);
@@ -750,7 +675,7 @@ void sub_0000000140CC5260(D2GameStrc* pArg1, UNIT* pArg2, Object_140CC5260_1* pA
 D2MapAIStrc** AIGENERAL_GetMapAiFromUnit(UNIT* pUnit)
 {
     D2AiControlStrc* pAiControl = CMNACCESS_GetMonsterUnk30(pUnit);
-    return &pAiControl->pMapAi;
+    return (D2MapAIStrc**)&pAiControl->pMapAi;
 }
 
 // 0x0000000140CC53A0
@@ -807,7 +732,7 @@ D2AiCmdStrc* sub_0000000140CC5540(UNIT* pArg1)
     D2AiControlStrc* pLocal1 = CMNACCESS_GetMonsterUnk30(pArg1);
     if (!pLocal1)
         return nullptr;
-    return (D2AiCmdStrc*)((*(void**)&pLocal1->p50));
+    return (D2AiCmdStrc*)(pLocal1->p50);
 }
 
 // 0x0000000140CC5580
@@ -842,15 +767,15 @@ void sub_0000000140CC5640(D2GameStrc* pArg1, UNIT* pArg2)
         return;
     if (pLocal2 != pLocal2->p00)
     {
-        if (pLocal1->p58 == pLocal2)
-            pLocal1->p58 = pLocal2->p00;
+        if ((*(Object_140CC5640**)&pLocal1->p58) == pLocal2)
+            (*(Object_140CC5640**)&pLocal1->p58) = pLocal2->p00;
         (*(Object_140CC5640**)&pLocal1->p50) = pLocal2->p00;
         pLocal2->p08->p00 = pLocal2->p00;
         pLocal2->p00->p08 = pLocal2->p08;
     }
     else
     {
-        pLocal1->p58 = nullptr;
+        (*(Object_140CC5640**)&pLocal1->p58) = nullptr;
         (*(Object_140CC5640**)&pLocal1->p50) = nullptr;
     }
     void* pLocal3 = sub_0000000141A00380();
@@ -865,10 +790,10 @@ void sub_0000000140CC5730(UNIT* pArg1, int nArg2, Object_140CC5730* pArg3)
         return;
     if (pArg3)
     {
-        pLocal1->p50 = pArg3;
+        (*(Object_140CC5730**)&pLocal1->p50) = pArg3;
         return;
     }
-    Object_140CC5730* pLocal2 = pLocal1->p50;
+    Object_140CC5730* pLocal2 = (*(Object_140CC5730**)&pLocal1->p50);
     if (!pLocal2)
         return;
     if (nArg2 < 0)
@@ -887,7 +812,7 @@ void sub_0000000140CC5730(UNIT* pArg1, int nArg2, Object_140CC5730* pArg3)
             --nArg2;
         }
     }
-    pLocal1->p50 = pLocal2;
+    (*(Object_140CC5730**)&pLocal1->p50) = pLocal2;
 }
 
 // 0x0000000140CC5800
@@ -920,11 +845,11 @@ static void sub_0000000140CC5800(void* pArg1, Object_140CC5800* pArg2)
 // 0x0000000140CC5900
 static void AIGENERAL_ChangeLeader(UNIT* hUnit, D2AiControlStrc* ptAiControl)
 {
-    if (!ptAiControl->ptMinions)
+    if (!(*(D2MinionStrc**)&ptAiControl->ptParty))
         return;
     D2GameStrc* ptGame = ptAiControl->ptGame;
     UNIT* hLeader = nullptr;
-    D2MinionStrc* ptMinion = ptAiControl->ptMinions;
+    D2MinionStrc* ptMinion = (*(D2MinionStrc**)&ptAiControl->ptParty);
     while (ptMinion)
     {
         hLeader = SUNIT_GetServerUnit(ptGame, 1, ptMinion->nGUID);
@@ -935,8 +860,8 @@ static void AIGENERAL_ChangeLeader(UNIT* hUnit, D2AiControlStrc* ptAiControl)
     if (!ptMinion)
         return;
     int nLeaderGUID = ptMinion->nGUID;
-    D2MinionStrc* ptOld = ptAiControl->ptMinions;
-    ptAiControl->ptMinions = nullptr;
+    D2MinionStrc* ptOld = (*(D2MinionStrc**)&ptAiControl->ptParty);
+    (*(D2MinionStrc**)&ptAiControl->ptParty) = nullptr;
     sub_0000000140CC45A0(ptGame, hLeader, nLeaderGUID, 1, 1, 1);
     sub_0000000140CC45A0(ptGame, hUnit, nLeaderGUID, 1, 0, 0);
     AIGENERAL_AllocMinionList(ptGame, hLeader, hUnit);
@@ -1056,7 +981,7 @@ void sub_0000000140CC7060(D2GameStrc** pArg1, UNIT* pArg2)
 // 0x0000000140CC71A0
 static bool sub_0000000140CC71A0(Object_140CC71A0* pArg1, int nArg2)
 {
-    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1->p00), 1, nArg2);
+    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)pArg1->p00, 1, nArg2);
     return sub_0000000140CC5AF0(pArg1->p08, pLocal1);
 }
 

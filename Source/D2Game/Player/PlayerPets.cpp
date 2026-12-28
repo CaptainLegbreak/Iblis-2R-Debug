@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <initializer_list>
 #include <new>
+#include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Assert.h"
 #include "D2Common/CmnAccess.h"
@@ -31,29 +32,20 @@ struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2PetInfoStrc;
 struct D2PetTypeTxt;
-struct D2PlayerDataStrc;
 struct D2PlayerPairStrc;
 struct D2PlayerPairStrc_in78D60;
-struct D2PlayerPairStrc_in7CBC0;
-struct D2PlayerPairStrc_in7CF30;
+struct D2PlayerPairStrc_New;
 struct D2PlayerPetEntryStrc;
 struct D2PlayerPetListStrc;
 struct D2PlayerPetListStrc_in78D60;
-struct D2SkillListStrc;
-struct D2SkillStrc;
-struct D2SkillsTxt_in77830;
 struct D2UnitStrc;
-struct D2WaypointDataStrc;
 struct IAllocator;
 struct Object_140958DA0;
 struct Object_1409D5AE0;
-struct Object_140BE9080_1;
-struct Object_140BE9080_2;
 struct Object_140C16DB0;
 struct Object_140C16F40;
 struct Object_140C18400_1;
 struct Object_140C9BA40;
-struct Object_140C9ED20;
 struct Object_140D76B60_2;
 struct Object_140D76CE0_1;
 struct Object_140D76CE0_2;
@@ -185,44 +177,6 @@ struct D2PetTypeTxt
     int _unk0x00;
     unsigned char an04[1];                  // 0x04
 };
-struct Object_140BE9080_2
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-};
-struct D2PlayerDataStrc
-{
-    char szName[64];                        // 0x00
-    long long ahQuestRecords[1];            // 0x40
-    char _unk0x48[0x10];
-    D2WaypointDataStrc* pWaypointData[3];   // 0x58
-    char _unk0x70[0x28];
-    D2PlayerPetListStrc* pPetList;          // 0x98
-    int nPortalDestLevelId;                 // 0xA0
-    long long pPlayerIntro[3];              // 0xA8
-    int nIntroCount;                        // 0xC0
-    int nRightSkillId;                      // 0xC4
-    int nLeftSkillId;                       // 0xC8
-    int nRightSkillItemId;                  // 0xCC
-    int nLeftSkillItemId;                   // 0xD0
-    int nSwitchRightSkillId;                // 0xD4
-    int nSwitchLeftSkillId;                 // 0xD8
-    int nSwitchRightSkillItemId;            // 0xDC
-    int nSwitchLeftSkillItemId;             // 0xE0
-    void* pItemStateList;                   // 0xE8
-    char _unk0xF0[0x18];
-    unsigned char n108;                     // 0x108
-    char _unk0x109[0x7];
-    unsigned char nPosHistoryIndex;         // 0x110
-    Object_140BE9080_1* dwLastMoveTick;     // 0x118
-    Object_140BE9080_2 atMoves[1];          // 0x120
-    char _unk0x128[0xCC];
-    int n1F4;                               // 0x1F4
-    char _unk0x1F8[0xC];
-    unsigned char n204;                     // 0x204
-    char _unk0x205[0x3];
-    unsigned char n208;                     // 0x208
-};
 struct D2PlayerPairStrc
 {
     int n00 = 0;                            // 0x00
@@ -235,17 +189,12 @@ struct D2PlayerPairStrc_in78D60
     int n00;                                // 0x00
     char _unk0x04[0x14];
 };
-struct D2PlayerPairStrc_in7CBC0
+struct D2PlayerPairStrc_New
 {
     void* p00;                              // 0x00
     void* p08;                              // 0x08
     void* p10 = nullptr;                    // 0x10
     void* p18 = nullptr;                    // 0x18
-};
-struct D2PlayerPairStrc_in7CF30
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x14];
 };
 struct D2PlayerPetEntryStrc
 {
@@ -263,18 +212,6 @@ struct D2PlayerPetListStrc_in78D60
     D2PlayerPetEntryStrc* pEntries;         // 0x00
     D2PlayerPairStrc_in78D60* ptPools;              // 0x08
 };
-struct D2SkillsTxt_in77830
-{
-    char _unk0x00[0x24];
-    unsigned char anFlags[1];               // 0x24
-    char _unk0x25[0xED];
-    char bPetType;                          // 0x112
-    unsigned int dwPetMax;                  // 0x114
-    char _unk0x118[0xF2];
-    short nItemEffect;                      // 0x20A
-    char _unk0x20C[0x30];
-    short n23C;                             // 0x23C
-};
 struct IAllocator
 {
     void* p00;                              // 0x00
@@ -286,11 +223,6 @@ struct Object_140958DA0
 {
     void* sub_0000000140ACE690(unsigned long long, void*);   // 0x0000000140ACE690
     void* _unk0x00[1];
-};
-struct Object_140C9ED20
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
 };
 struct Object_140D76B60_2
 {
@@ -1004,7 +936,7 @@ void sub_0000000140D76850(D2GameStrc* pArg1, UNIT* pArg2)
     void* pLocal1 = nullptr;
 #line 466 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
     D2_ASSERT(ptInfo);
-    pLocal1 = (*(void**)&ptInfo->pPetList);
+    pLocal1 = ptInfo->pPetList;
     if (!pLocal1)
         return;
     for (int nLocal2 = 1; nLocal2 < DataTablesGetNumPetTypes(pArg1->gameVersion); ++nLocal2)
@@ -1021,7 +953,7 @@ void PLAYERPETS_FreePetsFromPlayerData(D2GameStrc* pArg1, UNIT* pArg2)
     D2PlayerPetListStrc* pLocal1 = nullptr;
 #line 496 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
     D2_ASSERT(ptInfo);
-    pLocal1 = ptInfo->pPetList;
+    pLocal1 = (*(D2PlayerPetListStrc**)&ptInfo->pPetList);
     if (!pLocal1)
         return;
     for (int nLocal2 = 1; nLocal2 < DataTablesGetNumPetTypes(pArg1->gameVersion); ++nLocal2)
@@ -1036,7 +968,7 @@ void PLAYERPETS_FreePetsFromPlayerData(D2GameStrc* pArg1, UNIT* pArg2)
     sub_0000000140D7C5A0(pLocal5, pLocal6);
     void* pLocal7 = sub_0000000141A00380();
     sub_0000000140D7C360(pLocal7, pLocal1);
-    ptInfo->pPetList = nullptr;
+    (*(D2PlayerPetListStrc**)&ptInfo->pPetList) = nullptr;
 }
 
 // 0x0000000140D76B10
@@ -1054,7 +986,7 @@ void sub_0000000140D76B60(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4)
     void* pLocal3 = 0;
 #line 636 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
     D2_ASSERT_TEXT(ptInfo, "ptInfo");
-    pLocal2 = (*(void**)&ptInfo->pPetList);
+    pLocal2 = ptInfo->pPetList;
     if (!pLocal2)
     {
         return;
@@ -1085,7 +1017,7 @@ void sub_0000000140D76CE0(Object_140D76CE0_1* pArg1, void* pArg2, void* pArg3)
 #line 675 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
     D2_ASSERT_TEXT(ptInfo, "ptInfo");
     int nLocal4 = UnitGetIdEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp", 677);
-    pLocal1 = (*(void**)&ptInfo->pPetList);
+    pLocal1 = ptInfo->pPetList;
     if (!pLocal1)
     {
         return;
@@ -1137,7 +1069,7 @@ int sub_0000000140D76F80(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
 #line 728 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
     D2_ASSERT(ptInfo);
     int nLocal3 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp", 730);
-    pLocal1 = (*(void**)&ptInfo->pPetList);
+    pLocal1 = ptInfo->pPetList;
     if (!pLocal1)
         return 0;
     int nLocal4 = sub_0000000140D771C0(pArg2, nLocal3);
@@ -1179,7 +1111,7 @@ int sub_0000000140D771C0(UNIT* pArg1, int nArg2)
     void* pLocal1 = nullptr;
 #line 1051 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
     D2_ASSERT(ptInfo);
-    pLocal1 = (*(void**)&ptInfo->pPetList);
+    pLocal1 = ptInfo->pPetList;
     if (!pLocal1)
         return 0;
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
@@ -1207,7 +1139,7 @@ void* PLAYERPETS_GetPetInfoFromPetGUID(UNIT* pArg1, int nArg2)
     void* pLocal1 = nullptr;
 #line 1138 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
     D2_ASSERT(ptInfo);
-    pLocal1 = (*(void**)&ptInfo->pPetList);
+    pLocal1 = ptInfo->pPetList;
     if (!pLocal1)
         return nullptr;
     for (int nLocal2 = 1; nLocal2 < DataTablesGetNumPetTypes(UnitGetGameVersion((UNIT const*)pArg1)); ++nLocal2)
@@ -1234,7 +1166,7 @@ int sub_0000000140D773F0(D2GameStrc* pArg1, void* pArg2, void* pArg3)
     void* pLocal2 = 0;
 #line 1088 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
     D2_ASSERT_TEXT(ptInfo, "ptInfo");
-    pLocal2 = (*(void**)&ptInfo->pPetList);
+    pLocal2 = ptInfo->pPetList;
     if (!pLocal2)
     {
         return 0;
@@ -1274,7 +1206,7 @@ int sub_0000000140D773F0(D2GameStrc* pArg1, void* pArg2, void* pArg3)
 void sub_0000000140D77610(UNIT* pArg1, int nArg2, int nArg3, Object_140D77610_1* pArg4)
 {
     D2PlayerDataStrc* pLocal1 = UnitGetPlayerInfo(pArg1);
-    void* pLocal2 = (*(void**)&pLocal1->pPetList);
+    void* pLocal2 = pLocal1->pPetList;
     if (!pLocal2)
         return;
     Object_140D77610** pLocal3 = (Object_140D77610**)sub_0000000140D78CD0(UnitGetGameVersion((UNIT const*)pArg1), (D2PlayerPetListStrc*)pLocal2, nArg2);
@@ -1299,11 +1231,11 @@ bool sub_0000000140D776F0(UNIT* pArg1, int nArg2, int nArg3)
     D2PlayerDataStrc* playerInfo = UnitGetPlayerInfo(pArg1);
 #line 1016 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
     D2_ASSERT(playerInfo);
-    if (!(*(void**)&playerInfo->pPetList))
+    if (!playerInfo->pPetList)
         return false;
     for (int nLocal1 = 1; nLocal1 < DataTablesGetNumPetTypes(UnitGetGameVersion((UNIT const*)pArg1)); ++nLocal1)
     {
-        void* pLocal2 = (*(void**)&playerInfo->pPetList);
+        void* pLocal2 = playerInfo->pPetList;
         unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg1);
         Object_140D776F0** pLocal4 = (Object_140D776F0**)sub_0000000140D78CD0(nLocal3, (D2PlayerPetListStrc*)pLocal2, nLocal1);
         if (pLocal4)
@@ -1332,7 +1264,7 @@ void sub_0000000140D77830(D2GameStrc* pArg1, void* pArg2)
     {
         return;
     }
-    void* pLocal2 = (*(void**)&pLocal1->pPetList);
+    void* pLocal2 = pLocal1->pPetList;
     if (!pLocal2)
     {
         return;
@@ -1356,8 +1288,8 @@ void sub_0000000140D77830(D2GameStrc* pArg1, void* pArg2)
         int nLocal9 = sub_00000001409D54B0((D2SkillStrc*)pLocal7, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp", 0x4B1);
         int nLocal10 = SkillsGetLevel((UNIT*)pArg2, (D2SkillStrc*)((Object_1409D5AE0*)pLocal7), 1, 0);
         pLocal7 = pLocal8;
-        D2SkillsTxt_in77830* pLocal11 = (D2SkillsTxt_in77830*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal9);
-        if (!pLocal11 || pLocal11->dwPetMax == -1)
+        D2SkillsTxt* pLocal11 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal9);
+        if (!pLocal11 || (*(unsigned int*)&pLocal11->dwPetMax) == -1)
         {
             continue;
         }
@@ -1365,7 +1297,7 @@ void sub_0000000140D77830(D2GameStrc* pArg1, void* pArg2)
         {
             continue;
         }
-        int nLocal12 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, pLocal11->dwPetMax, nLocal9, nLocal10);
+        int nLocal12 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (*(unsigned int*)&pLocal11->dwPetMax), nLocal9, nLocal10);
         nLocal12 = nLocal12 < 1 ? 1 : nLocal12;
         if (nLocal12 > ((Object_140D77830_4*)((Class_140597370*)(&tLocal4))->operator[]((void*)(unsigned long long)(unsigned int)(unsigned char)pLocal11->bPetType))->n00)
         {
@@ -1401,7 +1333,7 @@ void sub_0000000140D77830(D2GameStrc* pArg1, void* pArg2)
 void sub_0000000140D77CD0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
     D2PlayerDataStrc* pLocal1 = UnitGetPlayerInfo(pArg2);
-    void* pLocal2 = (*(void**)&pLocal1->pPetList);
+    void* pLocal2 = pLocal1->pPetList;
     if (!pLocal2)
         return;
     ROOM* pLocal3 = UnitGetRoom(pArg2);
@@ -1424,20 +1356,20 @@ void sub_0000000140D77CD0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 }
 
 // 0x0000000140D77E60
-void sub_0000000140D77E60(Object_140C9ED20* pArg1, UNIT* pArg2)
+void sub_0000000140D77E60(D2GameStrc* pArg1, UNIT* pArg2)
 {
     D2PlayerDataStrc* pLocal1 = UnitGetPlayerInfo(pArg2);
-    void* pLocal2 = (*(void**)&pLocal1->pPetList);
+    void* pLocal2 = pLocal1->pPetList;
     if (!pLocal2)
         return;
-    sub_0000000140D7AB30((D2GameStrc*)pArg1, pArg2, pLocal2);
+    sub_0000000140D7AB30(pArg1, pArg2, pLocal2);
     D2ClientStrc* pLocal3 = UnitGetClient(pArg2);
-    for (int nLocal4 = 1; nLocal4 < DataTablesGetNumPetTypes(pArg1->n106); ++nLocal4)
+    for (int nLocal4 = 1; nLocal4 < DataTablesGetNumPetTypes(pArg1->gameVersion); ++nLocal4)
     {
-        Object_140D77E60** pLocal5 = (Object_140D77E60**)sub_0000000140D78CD0(pArg1->n106, (D2PlayerPetListStrc*)pLocal2, nLocal4);
+        Object_140D77E60** pLocal5 = (Object_140D77E60**)sub_0000000140D78CD0(pArg1->gameVersion, (D2PlayerPetListStrc*)pLocal2, nLocal4);
         if (!pLocal5)
             continue;
-        D2PetTypeTxt* pLocal6 = (D2PetTypeTxt*)((unsigned long long)sub_0000000140512730(pArg1->n106, nLocal4));
+        D2PetTypeTxt* pLocal6 = (D2PetTypeTxt*)((unsigned long long)sub_0000000140512730(pArg1->gameVersion, nLocal4));
         if (!pLocal6)
             continue;
         if (!(pLocal6->an04[0] & gdwBitMasks[2]))
@@ -1447,7 +1379,7 @@ void sub_0000000140D77E60(Object_140C9ED20* pArg1, UNIT* pArg2)
         {
             if (!(pLocal7->n00 & 1))
             {
-                void* pLocal8 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 1, pLocal7->n04);
+                void* pLocal8 = SUNIT_GetServerUnit(pArg1, 1, pLocal7->n04);
                 if (pLocal8)
                     SCMD_SendUnitLifeAndPositionUpdate(pLocal3, pLocal8);
             }
@@ -1460,7 +1392,7 @@ void sub_0000000140D77E60(Object_140C9ED20* pArg1, UNIT* pArg2)
 void sub_0000000140D77FF0(D2GameStrc* pArg1, void* pArg2, void* pArg3, void* pArg4, unsigned char nArg5)
 {
     D2PlayerDataStrc* pLocal1 = (D2PlayerDataStrc*)UnitGetPlayerInfo((UNIT*)pArg2);
-    void* pLocal2 = (*(void**)&pLocal1->pPetList);
+    void* pLocal2 = pLocal1->pPetList;
     if (!pLocal2)
     {
         return;
@@ -1480,7 +1412,7 @@ void sub_0000000140D77FF0(D2GameStrc* pArg1, void* pArg2, void* pArg3, void* pAr
 void sub_0000000140D780D0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, void* pArg4, int nArg5, unsigned char nArg6)
 {
     D2PlayerDataStrc* pLocal1 = UnitGetPlayerInfo(pArg2);
-    void* pLocal2 = (*(void**)&pLocal1->pPetList);
+    void* pLocal2 = pLocal1->pPetList;
     if (!pLocal2)
         return;
     Object_140D780D0* pLocal3 = (Object_140D780D0*)sub_0000000140D78CD0(pArg1->gameVersion, (D2PlayerPetListStrc*)pLocal2, nArg5);
@@ -1515,7 +1447,7 @@ UNIT* sub_0000000140D78200(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     {
         return 0;
     }
-    Object_140D78200_2* pLocal2 = (Object_140D78200_2*)(*(void**)&pLocal1->pPetList);
+    Object_140D78200_2* pLocal2 = (Object_140D78200_2*)pLocal1->pPetList;
     if (!pLocal2)
     {
         return 0;
@@ -1538,7 +1470,7 @@ UNIT* sub_0000000140D78200(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     {
         return 0;
     }
-    return (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 1, pLocal4->n04);
+    return (UNIT*)SUNIT_GetServerUnit(pArg1, 1, pLocal4->n04);
 }
 
 // 0x0000000140D78350
@@ -1551,7 +1483,7 @@ int sub_0000000140D78350_GetPetTotal(UNIT* pPlayer)
         return 0;
     }
 
-    D2PlayerPetListStrc* pPetList = pPlayerData->pPetList;
+    D2PlayerPetListStrc* pPetList = (*(D2PlayerPetListStrc**)&pPlayerData->pPetList);
     if (!pPetList)
     {
         return 0;
@@ -1573,7 +1505,7 @@ int sub_0000000140D78400(UNIT* pArg1, int nArg2, unsigned char nArg3)
     D2PlayerDataStrc* pLocal1 = UnitGetPlayerInfo(pArg1);
     if (!pLocal1)
         return 0;
-    void* pLocal2 = (*(void**)&pLocal1->pPetList);
+    void* pLocal2 = pLocal1->pPetList;
     if (!pLocal2)
         return 0;
     Object_140D78400* pLocal3 = (Object_140D78400*)sub_0000000140D78CD0(UnitGetGameVersion((UNIT const*)pArg1), (D2PlayerPetListStrc*)pLocal2, nArg2);
@@ -1605,7 +1537,7 @@ void PLAYERPETS_SendPetsToClient(void* pArg1, UNIT* pArg2)
             {
                 if (!(pLocal8->n00 & 1))
                 {
-                    UNIT* pLocal9 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pLocal2), 1, pLocal8->n04);
+                    UNIT* pLocal9 = (UNIT*)SUNIT_GetServerUnit(pLocal2, 1, pLocal8->n04);
                     if (pLocal9)
                     {
                         if (nLocal6 != 7)
@@ -1627,7 +1559,7 @@ void PLAYERPETS_SendPetsToClient(void* pArg1, UNIT* pArg2)
 int PLAYERPETS_HasLivingHireling(D2GameStrc* pArg1, UNIT* pArg2)
 {
     D2PlayerDataStrc* pLocal1 = UnitGetPlayerInfo(pArg2);
-    void* pLocal2 = (*(void**)&pLocal1->pPetList);
+    void* pLocal2 = pLocal1->pPetList;
     if (!pLocal2)
         return 0;
     Object_140D78760 tLocal3;
@@ -1649,7 +1581,7 @@ bool PlayerPetsIsPetOfType(UNIT* pArg1, int nArg2, int nArg3, unsigned char nArg
     D2PlayerDataStrc* pLocal1 = UnitGetPlayerInfo(pArg1);
     if (!pLocal1)
         return false;
-    void* pLocal2 = (*(void**)&pLocal1->pPetList);
+    void* pLocal2 = pLocal1->pPetList;
     if (!pLocal2)
         return false;
     Object_140D78830* pLocal3 = (Object_140D78830*)sub_0000000140D78CD0(UnitGetGameVersion((UNIT const*)pArg1), (D2PlayerPetListStrc*)pLocal2, nArg3);
@@ -1692,7 +1624,7 @@ int sub_0000000140D78980(UNIT* pArg1, int nArg2, unsigned char nArg3)
     D2PlayerDataStrc* pLocal1 = UnitGetPlayerInfo(pArg1);
     if (!pLocal1)
         return 0;
-    void* pLocal2 = (*(void**)&pLocal1->pPetList);
+    void* pLocal2 = pLocal1->pPetList;
     if (!pLocal2)
         return 0;
     Object_140D78980* pLocal3 = (Object_140D78980*)sub_0000000140D78CD0(UnitGetGameVersion((UNIT const*)pArg1), (D2PlayerPetListStrc*)pLocal2, nArg2);
@@ -1721,7 +1653,7 @@ static void sub_0000000140D78A80(void* pArg1, void* pArg2, void* pArg3)
 // 0x0000000140D78B10
 static void PLAYERPETS_KillPet(D2GameStrc* pArg1, int nArg2)
 {
-    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 1, nArg2);
+    void* pLocal1 = SUNIT_GetServerUnit(pArg1, 1, nArg2);
     if (pLocal1)
     {
         sub_0000000140C9CED0(pArg1, (UNIT*)pLocal1);
@@ -1852,7 +1784,7 @@ static void PLAYERPETS_ClearPetList(void* pArg1, void* pArg2, Object_140D79100* 
         void* pLocal2 = pLocal1->p18;
         if (nArg4)
         {
-            void* pLocal3 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 1, pLocal1->n04);
+            void* pLocal3 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 1, pLocal1->n04);
             if (pLocal3)
             {
                 Object_140D79100_2 tLocal4;
@@ -2029,7 +1961,7 @@ static void sub_0000000140D79A10(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int 
     D2_ASSERT(ptInfo);
     if (nArg3 == 1 && nMax != 1)
         return;
-    void* pLocal1 = (*(void**)&ptInfo->pPetList);
+    void* pLocal1 = ptInfo->pPetList;
     if (!pLocal1)
         return;
     Object_140D79A10* pLocal2 = (Object_140D79A10*)sub_0000000140D78CD0(pArg1->gameVersion, (D2PlayerPetListStrc*)pLocal1, nArg3);
@@ -2077,7 +2009,7 @@ static void sub_0000000140D79BA0(void* pArg1, Object_140D79BA0* pArg2, int nArg3
             memset(&tLocal3, 0, 28);
             tLocal3.n00 = nArg3;
             SUNIT_IterateLivingPlayers((Object_140C9BA40*)pArg1, (void(*)(void*,void*,void*))sub_0000000140D78A80, &tLocal3);
-            void* pLocal4 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 1, pLocal2->n04);
+            void* pLocal4 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 1, pLocal2->n04);
             if (pLocal4)
             {
                 if (nArg4)
@@ -2226,7 +2158,7 @@ static void sub_0000000140D7A330(D2GameStrc* pArg1, void* pArg2, void* pArg3, in
     {
         return;
     }
-    void* pLocal2 = (*(void**)&ptInfo->pPetList);
+    void* pLocal2 = ptInfo->pPetList;
     if (!pLocal2)
     {
         return;
@@ -2324,7 +2256,7 @@ static void sub_0000000140D7A920(void* pArg1, void* pArg2, Object_140D7A920* pAr
         pLocal3 = pLocal2->p18;
         if (!(pLocal2->n00 & 1))
         {
-            pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 1, pLocal2->n04);
+            pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 1, pLocal2->n04);
             if (pLocal1)
             {
                 int nLocal5 = UnitGetGameY((UNIT*)pLocal1);
@@ -2383,7 +2315,7 @@ static void sub_0000000140D7AB30(D2GameStrc* pArg1, void* pArg2, void* pArg3)
                 while (pLocal4)
                 {
                     void* pLocal5 = pLocal4->p18;
-                    pLocal2 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 1, pLocal4->n04);
+                    pLocal2 = SUNIT_GetServerUnit(pArg1, 1, pLocal4->n04);
                     if (!pLocal2 || UnitIsDead((UNIT*)pLocal2))
                     {
                         sub_0000000140D76B60(pArg1, pArg2, pLocal4->n04, 0);
@@ -2495,7 +2427,7 @@ void* sub_0000000140D7CA50(Object_140D7CA50_1* pArg1, long long nArg2)
 // 0x0000000140D7CBC0
 D2PlayerPairStrc* sub_0000000140D7CBC0_New(void* pThis, unsigned long long nCount)
 {
-    D2PlayerPairStrc_in7CBC0* atEntries = new (sub_0000000141A00430()->sub_0000000140D7CA50(nCount)) D2PlayerPairStrc_in7CBC0[nCount]();
+    D2PlayerPairStrc_New* atEntries = new (sub_0000000141A00430()->sub_0000000140D7CA50(nCount)) D2PlayerPairStrc_New[nCount]();
     return (D2PlayerPairStrc*)(atEntries);
 }
 
@@ -2516,14 +2448,14 @@ void* sub_0000000140D7CDA0(void* pArg1, void* pArg2, void* pArg3, unsigned char 
 // 0x0000000140D7CF30
 static void* sub_0000000140D7CF30(D2PlayerPairStrc* pArg1, void* pArg2, int nArg3)
 {
-    for (; ((D2PlayerPairStrc_in7CF30*)pArg1) != pArg2; pArg1 = (D2PlayerPairStrc*)(((D2PlayerPairStrc_in7CF30*)pArg1) + 1))
+    for (; ((D2PlayerPairStrc_in78D60*)pArg1) != pArg2; pArg1 = (D2PlayerPairStrc*)(((D2PlayerPairStrc_in78D60*)pArg1) + 1))
     {
-        if (sub_0000000140D7C070((int*)(&nArg3), (int*)((D2PlayerPairStrc_in7CF30*)pArg1)))
+        if (sub_0000000140D7C070((int*)(&nArg3), (int*)((D2PlayerPairStrc_in78D60*)pArg1)))
         {
             break;
         }
     }
-    return ((D2PlayerPairStrc_in7CF30*)pArg1);
+    return ((D2PlayerPairStrc_in78D60*)pArg1);
 }
 
 // 0x0000000140D7D210

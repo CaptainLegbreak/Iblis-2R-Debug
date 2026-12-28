@@ -7,6 +7,7 @@
 #include <new>
 #include "D2R/Game.h"
 #include "D2Assert.h"
+#include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "Fog/NarrowCast.h"
 #include "D2R/ItemData.h"
@@ -24,24 +25,18 @@ struct D2AllowedItemsStrc;
 struct D2ClockNowStrc;
 struct D2ClockSpanStrc;
 struct D2CodeStrc;
-struct D2CoordStrc;
 struct D2DynamicPathStrc;
 struct D2GuidStrc;
 struct D2HoursStrc;
 struct D2InventoryStrc;
 struct D2ItemBelowStrc;
-struct D2ItemCreateStrc;
-struct D2ItemDropStrc;
 struct D2ItemRecordsStrc;
 struct D2ItemTypesTxt;
 struct D2ItemsTable;
 struct D2ItemsTableStrc;
-struct D2ItemsTxt;
 struct D2MagicFindStrc;
-struct D2MonStatsTxt;
 struct D2MonsterDataStrc;
 struct D2ObjectInfoStrc;
-struct D2ObjectsTxt;
 struct D2PlayerInfoStrc;
 struct D2SpawnerStrc;
 struct D2StatListExStrc;
@@ -56,7 +51,6 @@ struct D2UnitStrc;
 struct Game;
 struct Object_14090DF90;
 struct Object_1409F3E10;
-struct Object_1409F4B40;
 struct Object_1409F7650_1;
 struct Object_140A04F50;
 struct Object_140A40AB0;
@@ -130,7 +124,6 @@ struct Object_140C156C0;
 struct Object_140C156C0_1;
 struct Object_140C166B0;
 struct Object_140C9BA40;
-struct Object_140C9ED20;
 struct Object_140E79820;
 struct Original;
 struct Room;
@@ -187,11 +180,6 @@ struct D2CodeStrc
     char c2;                                // 0x02
     char c3;                                // 0x03
 };
-struct D2CoordStrc
-{
-    int nX;                                 // 0x00
-    int nY;                                 // 0x04
-};
 struct D2GuidStrc
 {
     unsigned char an00[16];                 // 0x00
@@ -208,65 +196,6 @@ struct D2ItemBelowStrc
 
     D2ItemBelowStrc(int& bIsExpansion);   // 0x0000000140C14F30
 };
-struct D2ItemCreateStrc
-{
-    UNIT* hSpawner;                         // 0x00
-    void* pSeed;                            // 0x08
-    D2GameStrc* ptGame;                     // 0x10
-    int nItemLevel;                         // 0x18
-    int _unk0x1C;
-    int nItemId;                            // 0x20
-    int nMode;                              // 0x24
-    int nX;                                 // 0x28
-    int nY;                                 // 0x2C
-    ROOM* hRoom;                            // 0x30
-    unsigned short nInitFlags;              // 0x38
-    unsigned short nVersion;                // 0x3A
-    int bFromStream;                        // 0x3C
-    int nQuality;                           // 0x40
-    unsigned int nValue;                    // 0x44
-    unsigned int nDurability;               // 0x48
-    unsigned int nMaxDurability;            // 0x4C
-    unsigned int nFileIndex;                // 0x50
-    int dwItemFlags;                        // 0x54
-    int nSeed;                              // 0x58
-    int nModSeed;                           // 0x5C
-    unsigned char nEarLevel;                // 0x60
-    int n64;                                // 0x64
-    char szPlayerName[64];                  // 0x68
-    int anPrefixLevels[3];                  // 0xA8
-    int anSuffixLevels[3];                  // 0xB4
-    unsigned int dwFlags;                   // 0xC0
-};
-struct D2ItemDropStrc
-{
-    void* hUnit;                            // 0x00
-    D2SeedStrc* pSeed;                      // 0x08
-    D2GameStrc* pGame;                      // 0x10
-    int nItemLvl;                           // 0x18
-    int _unk0x1C;
-    int nId;                                // 0x20
-    int nSpawnType;                         // 0x24
-    int nX;                                 // 0x28
-    int nY;                                 // 0x2C
-    char _unk0x30[0x8];
-    unsigned short wUnitInitFlags;          // 0x38
-    unsigned short wItemFormat;             // 0x3A
-    int bForce;                             // 0x3C
-    int nQuality;                           // 0x40
-    int nQuantity;                          // 0x44
-    int nMinDur;                            // 0x48
-    int nMaxDur;                            // 0x4C
-    unsigned int nItemIndex;                // 0x50
-    unsigned int dwFlags1;                  // 0x54
-    unsigned int dwSeed;                    // 0x58
-    unsigned int dwItemSeed;                // 0x5C
-    unsigned char eEarLvl;                  // 0x60
-    char _unk0x61[0x7];
-    char szName[61];                        // 0x68
-    char _unk0xA5[0x1B];
-    unsigned int dwFlags2;                  // 0xC0
-};
 struct D2ItemRecordsStrc
 {
     const D2ItemsTxt& operator[](unsigned long long nIndex) const;   // 0x000000014098BBE0
@@ -282,56 +211,11 @@ struct D2ItemsTableStrc
 {
     D2ItemRecordsStrc tRecords;             // 0x00
 };
-struct D2ItemsTxt
-{
-    char _unk0x00[0x80];
-    int n80;                                // 0x80
-    char _unk0x84[0x50];
-    int nD4;                                // 0xD4
-    unsigned int nD8;                       // 0xD8
-    int _unk0xDC;
-    int nE0;                                // 0xE0
-    int nE4;                                // 0xE4
-    char _unk0xE8[0x10];
-    int nF8;                                // 0xF8
-    char _unk0xFC[0x2];
-    unsigned short nVersion;                // 0xFE
-    int _unk0x100;
-    int n104;                               // 0x104
-    char _unk0x108[0x5];
-    unsigned char n10D;                     // 0x10D
-    char _unk0x10E[0x1];
-    unsigned char nMinDamage;               // 0x10F
-    unsigned char nMaxDamage;               // 0x110
-    unsigned char n111;                     // 0x111
-    unsigned char n112;                     // 0x112
-    unsigned char n113;                     // 0x113
-    unsigned char n114;                     // 0x114
-    char _unk0x115[0xB];
-    unsigned char n120;                     // 0x120
-    unsigned char n121;                     // 0x121
-    unsigned char n122;                     // 0x122
-    char _unk0x123[0xB];
-    short nGemOffset;                       // 0x12E
-    char _unk0x130[0x9];
-    unsigned char n139;                     // 0x139
-    unsigned char n13A;                     // 0x13A
-    unsigned char bQuestDifficulty;         // 0x13B
-    char _unk0x13C[0x14];
-    unsigned char n150;                     // 0x150
-    char _unk0x151[0x6C];
-    E8 n1BD;                                // 0x1BD
-};
 struct D2MagicFindStrc
 {
     unsigned short anChances[6];            // 0x00
 
     D2MagicFindStrc& operator=(const D2MagicFindStrc& tOther);   // 0x0000000140C149F0
-};
-struct D2MonStatsTxt
-{
-    char _unk0x00[0x36];
-    unsigned short nNameStr;                // 0x36
 };
 struct D2MonsterDataStrc
 {
@@ -341,11 +225,6 @@ struct D2MonsterDataStrc
 struct D2ObjectInfoStrc
 {
     D2ObjectsTxt* ptObjectsTxt;             // 0x00
-};
-struct D2ObjectsTxt
-{
-    char _unk0x00[0x42];
-    char szName[64];                        // 0x42
 };
 struct D2PlayerInfoStrc
 {
@@ -1279,7 +1158,7 @@ UNIT* GAME_CreateItemEx(D2GameStrc* ptGame, D2ItemCreateStrc* ptCreate, int bKee
             switch (((D2SpawnerStrc*)ptCreate->hSpawner)->nType)
             {
             case UNIT_MONSTER:
-                sub_0000000140A446E0(hNewItem, ((D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord((unsigned char)(*(GameVersion*)&ptGame->gameVersion), ((D2SpawnerStrc*)ptCreate->hSpawner)->nClass))->nNameStr);
+                sub_0000000140A446E0(hNewItem, ((D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord((unsigned char)(*(GameVersion*)&ptGame->gameVersion), ((D2SpawnerStrc*)ptCreate->hSpawner)->nClass))->wNameStr);
                 if (MonsterUniqueTestFlag(ptCreate->hSpawner, 2))
                 {
                     D2MonsterDataStrc* ptMonsterData = ((D2MonsterDataStrc*)UnitGetMonsterData(ptCreate->hSpawner));
@@ -1440,11 +1319,11 @@ void ITEMS_FillItemDrop(D2GameStrc* pGame, D2ItemDropStrc* pItemDrop, UNIT* pIte
     pItemDrop->wUnitInitFlags = 1;
     pItemDrop->dwSeed = ((unsigned int(*)(UNIT*))sub_00000001409F4D90)(pItem);
     pItemDrop->dwItemSeed = ItemGetModSeed(pItem);
-    (*(int*)&pItemDrop->nItemIndex) = ItemGetFileIndex(pItem);
+    pItemDrop->nItemIndex = ItemGetFileIndex(pItem);
     pItemDrop->dwFlags1 = ((unsigned int(*)(UNIT*))ITEMSDataGetFlags)(pItem);
     pItemDrop->nMinDur = StatsGetCurrentStat(pItem, 72, 0);
     pItemDrop->nMaxDur = STATLIST_GetUnitBaseStat(pItem, 73, 0);
-    (*(int*)&pItemDrop->nItemIndex) = ItemGetFileIndex(pItem);
+    pItemDrop->nItemIndex = ItemGetFileIndex(pItem);
     pItemDrop->bForce = 0;
     if (ITEMSGetType(pItem) == 7)
     {
@@ -1874,7 +1753,7 @@ void sub_0000000140C085E0(Object_140C085E0* pArg1)
 // 0x0000000140C086C0
 int sub_0000000140C086C0(void* pArg1, void* pArg2, void* pArg3, Object_140C086C0* pArg4)
 {
-    void* pLocal1 = pArg3 ? pArg3 : UNITS_GetInventory((UNIT*)((Object_1409F4B40*)pArg1), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0xC33);
+    void* pLocal1 = pArg3 ? pArg3 : UNITS_GetInventory((UNIT*)pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0xC33);
     unsigned int nLocal2 = sub_0000000140C10750(pLocal1, pArg2);
     if (pArg4)
     {
@@ -1887,7 +1766,7 @@ int sub_0000000140C086C0(void* pArg1, void* pArg2, void* pArg3, Object_140C086C0
 void* sub_0000000140C08760(D2GameStrc* pArg1, void* pArg2, int nArg3)
 {
     unsigned char nLocal1 = pArg1->bDifficultyLevel;
-    void* pLocal2 = UNITS_GetInventory((UNIT*)((Object_1409F4B40*)pArg2), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0xC9D);
+    void* pLocal2 = UNITS_GetInventory((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0xC9D);
     return sub_0000000140C087C0((D2InventoryStrc*)pLocal2, nArg3, nLocal1);
 }
 
@@ -1948,7 +1827,7 @@ void* sub_0000000140C089B0(UNIT* hUnit, int nArg2)
 int sub_0000000140C08B10(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5)
 {
     Object_140C08B10_2* pLocal2 = (Object_140C08B10_2*)((const D2ItemsTable*)DATATBLS_GetItemsTable((unsigned char)(*(E8*)&pArg1->gameVersion)));
-    void* pLocal3 = (void*)((long long)((char*)pLocal2->p20 - (char*)data(&pLocal2->n00)) / 448);
+    void* pLocal3 = (void*)((long long)((char*)pLocal2->p20 - (char*)sub_00000001409994E0(&pLocal2->n00)) / 448);
     unsigned long long nLocal4 = (long long)((char*)pLocal2->p28 - (char*)pLocal2->p20) / 448;
     int nLocal5 = 0;
     void* ptItemStats = pLocal2->p20;
@@ -1987,7 +1866,7 @@ int sub_0000000140C08B10(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, i
 int sub_0000000140C08D80(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5)
 {
     Object_140C08D80_1* pLocal1 = (Object_140C08D80_1*)((const D2ItemsTable*)DATATBLS_GetItemsTable((unsigned char)(*(E8*)&pArg1->gameVersion)));
-    void* pLocal2 = (void*)((long long)((char*)pLocal1->p18 - (char*)data(&pLocal1->n00)) / 448);
+    void* pLocal2 = (void*)((long long)((char*)pLocal1->p18 - (char*)sub_00000001409994E0(&pLocal1->n00)) / 448);
     unsigned long long nLocal3 = (long long)((char*)pLocal1->p20 - (char*)pLocal1->p18) / 448;
     int nLocal4 = 0;
     void* ptItemStats = pLocal1->p18;
@@ -2125,7 +2004,7 @@ void sub_0000000140C094B0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
                         sub_0000000140C0A390(pArg3, UnitGetClient(pArg2), 1, 70, 0, 0);
                         sub_0000000140BE7A20(pArg1, pArg2);
                     }
-                    pArg3 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, nLocal3);
+                    pArg3 = (UNIT*)SUNIT_GetServerUnit(pArg1, 4, nLocal3);
                     if (pArg3 && ITEMSGetMaxStack(pArg3) > 0)
                     {
                         sub_0000000140C0B090((Game*)pArg1, pArg3);
@@ -2863,7 +2742,7 @@ static int sub_0000000140C0C980(unsigned char nArg1, void* pArg2, Object_140C0C9
 int sub_0000000140C0CA60(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6)
 {
     Object_140C0CA60_2* pLocal2 = (Object_140C0CA60_2*)((const D2ItemsTable*)DATATBLS_GetItemsTable((unsigned char)(*(E8*)&pArg1->gameVersion)));
-    void* pLocal3 = (void*)((long long)((char*)pLocal2->p28 - (char*)data(&pLocal2->n00)) / 448);
+    void* pLocal3 = (void*)((long long)((char*)pLocal2->p28 - (char*)sub_00000001409994E0(&pLocal2->n00)) / 448);
     void* pLocal4 = (void*)((char*)sub_00000001409A1B90((D2ItemsTableStrc*)(&pLocal2->n00)) - (char*)pLocal3);
     int nLocal5 = 0;
     void* ptItemStats = pLocal2->p28;
@@ -2996,7 +2875,7 @@ static void ITEMS_RollArmorClass(UNIT* pArg1)
 #line 456 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
     D2_ASSERT(ptItemStats);
     int nLocal3 = ptItemStats->nD4;
-    unsigned int nMaxAC = ptItemStats->nD8;
+    unsigned int nMaxAC = (*(unsigned int*)&ptItemStats->nD8);
     int nLocal4 = nMaxAC - nLocal3 + 1;
     unsigned int nACValue = sub_0000000140C16730(UNITS_GetSeed(pArg1), nLocal3, nLocal4);
 #line 461 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
@@ -3133,10 +3012,10 @@ static int ITEMS_RollUniqueItem(D2GameStrc* pArg1, UNIT* pArg2, D2ItemDropStrc* 
     }
     if (pArg3->bForce != 0)
     {
-        Object_140C0D7B0_2* ptUnique = (Object_140C0D7B0_2*)sub_000000014040F100(pArg1->gameVersion, pArg3->nItemIndex);
+        Object_140C0D7B0_2* ptUnique = (Object_140C0D7B0_2*)sub_000000014040F100(pArg1->gameVersion, (*(unsigned int*)&pArg3->nItemIndex));
         if (!ptUnique)
             return 0;
-        ITEMS_SetItemRow(pArg2, pArg3->nItemIndex);
+        ITEMS_SetItemRow(pArg2, (*(unsigned int*)&pArg3->nItemIndex));
         if (ptUnique->n28 != ptItemStats->n80)
             return 1;
 #line 674 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
@@ -3164,7 +3043,7 @@ static int ITEMS_RollUniqueItem(D2GameStrc* pArg1, UNIT* pArg2, D2ItemDropStrc* 
                     continue;
                 if (!(pLocal7->an2C[0] & gdwBitMasks[0]))
                     continue;
-                if (pLocal7->n90 != -1 && !sub_0000000140AE78B0(pArg1->gameVersion, (UNIT*)(pArg3->hUnit), (unsigned int)(pLocal7->n90)))
+                if (pLocal7->n90 != -1 && !sub_0000000140AE78B0(pArg1->gameVersion, (UNIT*)((*(void**)&pArg3->hUnit)), (unsigned int)(pLocal7->n90)))
                     continue;
                 if (!ITEMS_HasUniqueBeenDroppedAlready((Object_140C0D3A0*)pArg1, ((int(*)(void*))sub_0000000140382210)((void*)nLocal6)) || ptItemStats->n13A)
                 {
@@ -3193,14 +3072,14 @@ static int ITEMS_RollUniqueItem(D2GameStrc* pArg1, UNIT* pArg2, D2ItemDropStrc* 
                     continue;
                 if (pLocal12->n38 > ItemGetItemLevel(pArg2))
                     continue;
-                if (pArg3->nItemIndex > 0 && (long long)(int)(pArg3->nItemIndex - 1) == nLocal11)
+                if ((*(unsigned int*)&pArg3->nItemIndex) > 0 && (long long)(int)((*(unsigned int*)&pArg3->nItemIndex) - 1) == nLocal11)
                 {
                     nLocal10 = ((int(*)(void*))sub_0000000140382210)((void*)nLocal11);
                     break;
                 }
                 if (!(pLocal12->an2C[0] & gdwBitMasks[0]))
                     continue;
-                if (pLocal12->n90 != -1 && !sub_0000000140AE78B0(pArg1->gameVersion, (UNIT*)(pArg3->hUnit), (unsigned int)(pLocal12->n90)))
+                if (pLocal12->n90 != -1 && !sub_0000000140AE78B0(pArg1->gameVersion, (UNIT*)((*(void**)&pArg3->hUnit)), (unsigned int)(pLocal12->n90)))
                     continue;
                 g_0000000149E9FD00[nLocal8].n00 = ((int(*)(void*))sub_0000000140382210)((void*)nLocal11);
                 g_0000000149E9FD00[nLocal8].n04 = nLocal9;
@@ -4030,7 +3909,7 @@ static void ITEMS_RemoveItemFromInventory(D2InventoryStrc* pArg1, UNIT* hItem)
 static void ITEMS_PlayerIterateCallback_RemoveItem(void* pArg1, void* pArg2, void* pArg3)
 {
     void* pLocal1 = pArg3;
-    void* pLocal2 = UNITS_GetInventory((UNIT*)((Object_1409F4B40*)pArg2), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0xBFA);
+    void* pLocal2 = UNITS_GetInventory((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0xBFA);
     ITEMS_RemoveItemFromInventory((D2InventoryStrc*)pLocal2, (UNIT*)pLocal1);
 }
 

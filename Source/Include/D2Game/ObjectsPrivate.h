@@ -8,6 +8,8 @@
 #include "D2R/ItemData.h"
 #include "D2R/Game.h"
 #include "D2Game/Damage.h"
+#include "D2R/Quest.h"
+#include "D2R/Records.h"
 
 enum class GameVersion : unsigned char { Invalid = 0, Classic = 1, First = Classic, Expansion = 2, Garden = 3, Last = Garden };
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
@@ -15,24 +17,13 @@ enum class E8 : unsigned char {};
 
 struct D2ActLevelsStrc;
 struct D2ActLevelsTableStrc;
-struct D2CoordStrc;
 struct D2HoverTextStrc;
 struct D2InventoryStrc;
-struct D2ItemCellStrc;
-struct D2ItemCreateStrc;
-struct D2ItemsTxt;
-struct D2MonsterRegionStrc;
 struct D2ObjectControlStrc;
 struct D2ObjectInitStrc;
-struct D2ObjectParamStrc;
-struct D2ObjectsTxt;
-struct D2PlayerDataStrc;
-struct D2RegionMonsterStrc;
 struct D2RoomCoordsStrc;
 struct D2ShrineTextStrc;
 struct D2ShrinesTxt;
-struct D2SkillStrc;
-struct D2StatListStrc;
 struct D2TreasureClassStrc;
 struct D2UnitStrc;
 struct D2Value_140D97070;
@@ -50,7 +41,6 @@ struct Object_140AE6180;
 struct Object_140BC19B0;
 struct Object_140C1F9A0;
 struct Object_140C78580;
-struct Object_140C9ED20;
 struct Object_140D8F560;
 struct Object_140D8FA10;
 struct Object_140D93A90;
@@ -64,7 +54,7 @@ struct sub_00000001409FF2C0_Record;
 void OBJEVAL_ApplyTrapObjectDamage(D2GameStrc* pArg1, UNIT* pArg2, UNIT* hEnemy, int nArg4);   // 0x0000000140F43D80
 
 // ObjMode.cpp
-void sub_0000000140E810A0(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3);   // 0x0000000140E810A0
+void sub_0000000140E810A0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);   // 0x0000000140E810A0
 int sub_0000000140E81360(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3);   // 0x0000000140E81360
 int sub_0000000140E81460(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, unsigned char nArg5);   // 0x0000000140E81460
 void sub_0000000140E81790(D2GameStrc* pArg1, UNIT* pArg2, int nArg3);   // 0x0000000140E81790
@@ -311,7 +301,7 @@ void* SUNIT_GetNextUnitFromList(void*);   // 0x0000000140C99A20
 UNIT* SUNIT_GetServerUnit(D2GameStrc*, int, int);   // 0x0000000140C99C80
 void sub_0000000140C9A170(D2GameStrc*, UNIT*, UNIT*);   // 0x0000000140C9A170
 void SUNIT_AttachSound(UNIT*, unsigned short, UNIT*);   // 0x0000000140C9A500
-void* SUNIT_GetPortalOwner(Object_140C9ED20*, Unit*);   // 0x0000000140C9B580
+void* SUNIT_GetPortalOwner(D2GameStrc*, Unit*);   // 0x0000000140C9B580
 D2GameStrc* SUNIT_GetGameFromUnit(UNIT*);   // 0x0000000140C9CF50
 void D2GAME_SetSparkChest(UNIT*, unsigned char);   // 0x0000000140C9D080
 bool D2GAME_CheckIfSparklyChest(UNIT*);   // 0x0000000140C9D0F0

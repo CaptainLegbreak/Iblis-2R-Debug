@@ -260,6 +260,17 @@
 - 0x140BCFF30 undoes its work unless it gets to the end: a guard object with Release(), as in 0x140DF63C0. The logging lambdas of PlrMsg.cpp still build and free their
   text by hand and should become an object too.
 - A function that returns a record can't be called through a cast in a conditional: the cast makes another copy (0x140CDBDC0).
-- `X_in12345` still stands for 663 disagreements about a struct in D2Game's files. They are the next thing to settle.
 - tools/file_check.py starts each function from what the last clean run of the same object proved; PlrMsg.cpp (720 functions) went from over 20 minutes to about 3.
   A wrong constant, two swapped markers and a wrong global address were still reported.
+
+## D2Game: one definition per record (27 Dec 2026)
+
+- D2R/Records.h joins 32 records from about 1,180 sources of D2Game and D2Common. Row sizes come from the tables' own element access. The private versions `X_in12345` went from 1,056 to 63,
+  mostly placeholders. Another 191 types belong to one function and carry its name. All 9,192 functions equal; ReleaseAssert 1,734 of 5,226 from the files.
+- D2MissileStrc is 0x98 bytes and has a default constructor, 0x14057F5D0. Some 80 sources called it as a function right after the declaration.
+- D2ItemPlaceStrc is {mode, page, cell, body location} with five constructors: 0x140A6A010 (), 0x140A6A180 (UNIT*), 0x140A6A120 (page, cell), 0x140A6A060 (int body location), 0x140A6A0C0
+  (unsigned short belt slot). The judge can't tell the last two from the others (it goes by a class in the first parameter), so they are called as functions that return one. Changing the judge is the owner's call.
+- D2R/Game.h had the unit lists 8 bytes too low. They start at 0x2238 (players), 0x2638, 0x2A38, 0x2E38 (items), 0x3238 (missiles); the tiles are at 0x3638. 0x140C9ED20 proves it. No equal function had used the wrong ones.
+- The pet AI's settings (AiPet.cpp) were two structs and are one, D2PetAiParamsStrc, with its default values. +0x08 is a speed: one source had called it a teleport delay.
+- Left over: 0x140C6CF20 and 0x140E7A240 read the skill row's +0x38 as 6-byte elements; D2QuestItemStrc and D2FiredStrc have constructors that differ only in && .
+- D2Common's files still have private versions of the same rows; Records.h is meant for them too.

@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
+#include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Assert.h"
 #include "D2Common/CmnAccess.h"
@@ -19,11 +20,8 @@ struct D2UnitFindStrc;
 struct D2UnitsFoundStrc;
 struct Game;
 struct MissileParams;
-struct Object_14057F5D0_inB3210;
-struct Object_14057F5D0_inB32D0;
 struct Object_140AE6180;
 struct Object_140EB32D0;
-struct Record_1400C5F30;
 struct Unit;
 
 
@@ -64,48 +62,10 @@ struct D2UnitFindStrc
     D2UnitsFoundStrc tUnits;                // 0x00
     D2UnitFindDataStrc tData;               // 0x18
 };
-struct Object_14057F5D0_inB3210
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x4];
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-    char _unk0x18[0x8];
-    int n20;                                // 0x20
-    char _unk0x24[0x1C];
-    int n40;                                // 0x40
-    char _unk0x44[0x18];
-    int n5C;                                // 0x5C
-    char _unk0x60[0x8];
-    int n68;                                // 0x68
-    char _unk0x6C[0x34];
-};
-struct Object_14057F5D0_inB32D0
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x4];
-    UNIT* p08;                              // 0x08
-    UNIT* p10;                              // 0x10
-    char _unk0x18[0x8];
-    int n20;                                // 0x20
-    char _unk0x24[0x8];
-    int n2C;                                // 0x2C
-    int n30;                                // 0x30
-    char _unk0x34[0xC];
-    int n40;                                // 0x40
-    char _unk0x44[0x24];
-    int n68;                                // 0x68
-    char _unk0x6C[0x34];
-};
 struct Object_140EB32D0
 {
     char _unk0x00[0x98];
     unsigned int an98[1];                   // 0x98
-};
-struct Record_1400C5F30
-{
-    char _unk0x00[0xBC];
-    int nBC;                                // 0xBC
 };
 
 
@@ -123,13 +83,12 @@ void QUESTSFX_Bloodraven(D2GameStrc* pGame, UNIT* pUnit)
 // 0x0000000140EB3210
 void QUESTSFX_SpawnMephistoDeathControlMissile(D2GameStrc* pArg1, void* pArg2)
 {
-    Object_14057F5D0_inB3210 tLocal1;
-    sub_000000014057F5D0((Object_14057F5D0*)(&tLocal1));
-    memset(&tLocal1, 0, 152);
-    tLocal1.n00 = 0x8000;
+    D2MissileStrc tLocal1;
+    memset(&tLocal1, 0, sizeof(D2MissileStrc));
+    tLocal1.nFlags = 0x8000;
     tLocal1.n20 = 299;
-    tLocal1.p08 = pArg2;
-    tLocal1.p10 = pArg2;
+    (*(void**)&tLocal1.p08) = pArg2;
+    (*(void**)&tLocal1.p10) = pArg2;
     tLocal1.n40 = 1;
     tLocal1.n68 = -1;
     tLocal1.n5C = 100;
@@ -142,15 +101,14 @@ void QUESTSFX_SpawnCompellingOrbMissile(D2GameStrc* pArg1, UNIT* pArg2)
     UNIT* hStairs = (UNIT*)UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(pArg2), 2, 386);
 #line 143 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\QuestsFX.cpp"
     D2_ASSERT(hStairs);
-    Object_14057F5D0_inB32D0 tLocal1;
-    ((void*(*)(Object_14057F5D0_inB32D0*))sub_000000014057F5D0)(&tLocal1);
-    memset(&tLocal1, 0, 152);
-    tLocal1.n00 = 0x420;
+    D2MissileStrc tLocal1;
+    memset(&tLocal1, 0, sizeof(D2MissileStrc));
+    tLocal1.nFlags = 0x420;
     tLocal1.n20 = 368;
     tLocal1.p08 = pArg2;
     tLocal1.p10 = pArg2;
-    tLocal1.n2C = UnitGetGameX(hStairs);
-    tLocal1.n30 = UnitGetGameY(hStairs);
+    tLocal1.nDX = UnitGetGameX(hStairs);
+    tLocal1.nDY = UnitGetGameY(hStairs);
     tLocal1.n40 = 1;
     tLocal1.n68 = -1;
     UNIT* pLocal2 = MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal1));
@@ -178,8 +136,8 @@ void QUESTSFX_Andariel(D2GameStrc* pGame, UNIT* pUnit)
 // 0x0000000140EB3540
 void* QUESTSFX_SpawnRadamentDeathMissile(D2GameStrc* pArg1, UNIT* pArg2)
 {
-    Record_1400C5F30* pLocal1 = ((Record_1400C5F30*)DataTables_GetMissileTxt(pArg1->gameVersion, 347));
-    int nLocal2 = sub_0000000140AE7410(pArg1->gameVersion, nullptr, nullptr, (unsigned int)(pLocal1->nBC), 347, 1);
+    D2MissilesTxt* pLocal1 = ((D2MissilesTxt*)DataTables_GetMissileTxt(pArg1->gameVersion, 347));
+    int nLocal2 = sub_0000000140AE7410(pArg1->gameVersion, nullptr, nullptr, (unsigned int)(pLocal1->dwRangeCalc), 347, 1);
     QUESTSFX_MainHandler(pArg1, pArg2, 35, 40, nLocal2 - 100 < 100 ? 100 : nLocal2 - 100, 0);
     int nLocal3 = GameGetNextCastId(pArg1);
     int nLocal4 = UnitGetGameY(pArg2);

@@ -9,6 +9,7 @@
 #include "D2R/Game.h"
 #include "D2Game/Damage.h"
 #include "D2R/Quest.h"
+#include "D2R/Records.h"
 
 enum class GameVersion : unsigned char { Invalid = 0, Classic = 1, First = Classic, Expansion = 2, Garden = 3, Last = Garden };
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
@@ -21,7 +22,6 @@ struct D2BitBufferStrc;
 struct D2BusyError;
 struct D2ChronicleStrc;
 struct D2ClientGlobalsStrc;
-struct D2CoordStrc;
 struct D2DataTables;
 struct D2DeadError;
 struct D2DifficultyLevelsTxt;
@@ -37,17 +37,11 @@ struct D2HoverTextStrc;
 struct D2InventoryStrc;
 struct D2IsInput;
 struct D2IsReforged;
-struct D2ItemCellStrc;
-struct D2ItemCreateStrc;
-struct D2ItemDropStrc;
-struct D2ItemPlaceStrc;
 struct D2ItemSpotStrc;
 struct D2ItemUseTxt;
 struct D2ItemsTableStrc;
-struct D2ItemsTxt;
 struct D2MoveError;
 struct D2PathStrc;
-struct D2PlayerDataStrc;
 struct D2PlayerPairStrc;
 struct D2PlayerPetListStrc;
 struct D2PropertyStrc;
@@ -59,10 +53,7 @@ struct D2Record140A1D890Strc;
 struct D2ReviveIdStrc;
 struct D2SellCallStrc;
 struct D2SellEventStrc;
-struct D2SkillListStrc;
-struct D2SkillStrc;
 struct D2StatListExStrc;
-struct D2StatListStrc;
 struct D2StringStrc;
 struct D2StringViewStrc;
 struct D2StringsStrc;
@@ -169,7 +160,6 @@ struct Object_140C868E0;
 struct Object_140C871D0;
 struct Object_140C8F930;
 struct Object_140C903A0;
-struct Object_140C9ED20;
 struct Object_140CAAA80;
 struct Object_140CCBEC0_2;
 struct Object_140CE4140_3;
@@ -314,9 +304,9 @@ void sub_0000000140BE1990(UNIT* pArg1, D2ClientStrc* pArg2);   // 0x0000000140BE
 int PLAYER_IsBusy(void* pArg1);   // 0x0000000140BE1CB0
 void PLAYER_SetUniqueIdInPlayerData(void* hPlayer, int nArg2);   // 0x0000000140BE1D40
 int PLAYER_GetUniqueIdFromPlayerData(void* hPlayer);   // 0x0000000140BE1DE0
-void PLAYER_RemoveTownPortal(Object_140C9ED20* pArg1, UNIT* hPlayer);   // 0x0000000140BE1E70
+void PLAYER_RemoveTownPortal(D2GameStrc* pArg1, UNIT* hPlayer);   // 0x0000000140BE1E70
 void PLAYER_PlaceCorpse(D2GameStrc* pGame, ROOM* hRoom, int nPlayerGUID, D2CoordStrc* pCoord);   // 0x0000000140BE2040
-int PLAYER_DropGold(Object_140C9ED20* pArg1, UNIT* pArg2, int nArg3, unsigned int nArg4);   // 0x0000000140BE2220
+int PLAYER_DropGold(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, unsigned int nArg4);   // 0x0000000140BE2220
 int sub_0000000140BE2440(void* pArg1, int nArg2);   // 0x0000000140BE2440
 void sub_0000000140BE2490(int nArg1);   // 0x0000000140BE2490
 int sub_0000000140BE24C0(D2GameStrc* pArg1);   // 0x0000000140BE24C0
@@ -353,7 +343,7 @@ void sub_0000000140D77610(UNIT* pArg1, int nArg2, int nArg3, Object_140D77610_1*
 bool sub_0000000140D776F0(UNIT* pArg1, int nArg2, int nArg3);   // 0x0000000140D776F0
 void sub_0000000140D77830(D2GameStrc* pArg1, void* pArg2);   // 0x0000000140D77830
 void sub_0000000140D77CD0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140D77CD0
-void sub_0000000140D77E60(Object_140C9ED20* pArg1, UNIT* pArg2);   // 0x0000000140D77E60
+void sub_0000000140D77E60(D2GameStrc* pArg1, UNIT* pArg2);   // 0x0000000140D77E60
 void sub_0000000140D77FF0(D2GameStrc* pArg1, void* pArg2, void* pArg3, void* pArg4, unsigned char nArg5);   // 0x0000000140D77FF0
 void sub_0000000140D780D0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, void* pArg4, int nArg5, unsigned char nArg6);   // 0x0000000140D780D0
 UNIT* sub_0000000140D78200(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140D78200
@@ -445,7 +435,7 @@ int Handle_CCMD_INSERTITEMINVGRID(void* pArg1, void* pArg2, void* pArg3, int nAr
 int sub_0000000140CD3C80_StackInStash(D2GameStrc* ptGame, UNIT* hPlayer, int nItemId, int nUnitId, int nOtherId, int nPlace, int bOther);   // 0x0000000140CD3C80
 int sub_0000000140CD4390_TakeFromStack(D2GameStrc* ptGame, UNIT* hPlayer, int nItemId, int nUnitId, int nTo);   // 0x0000000140CD4390
 int sub_0000000140CD4BC0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, unsigned int nArg6);   // 0x0000000140CD4BC0
-int sub_0000000140CD4CF0(Object_140C9ED20* pArg1, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140CD4CF0
+int sub_0000000140CD4CF0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140CD4CF0
 void Handle_CCMD_ADVANCEDSTASHITEMCMD(void* pArg1, void* pArg2, void* pArg3, int nArg4);   // 0x0000000140CD5420
 int Handle_CCMD_INSERTSHAREDSTASHITEM(void* pArg1, void* pArg2, void* pArg3, int nArg4);   // 0x0000000140CD5730
 void* sub_0000000140CF7FC0(Object_140CF7FC0* pArg1, void* pArg2, void* pArg3, void* pArg4);   // 0x0000000140CF7FC0
@@ -576,7 +566,7 @@ int PLRSAVE2_WritePlrIntroSection(D2GameStrc* ptGame, UNIT* hPlayer, unsigned ch
 int sub_0000000140DC9D30(D2GameStrc* pArg1, void* pArg2, Object_140DC9D30* pArg3, unsigned long long nArg4);   // 0x0000000140DC9D30
 int PLRSAVE2_WriteSkillSection(D2GameStrc* pArg1, void* pArg2, Object_140DCA6B0* pArg3, unsigned long long nArg4);   // 0x0000000140DCA6B0
 int PLRSAVE2_WriteItemSection(void* pArg1, UNIT* pArg2, long long* pArg3, long long nArg4, int nArg5, int nArg6, int nArg7);   // 0x0000000140DCA7F0
-int PLRSAVE2_WriteCorpsesSection(Object_140C9ED20* pArg1, UNIT* pArg2, UNIT** pArg3);   // 0x0000000140DCA8C0
+int PLRSAVE2_WriteCorpsesSection(D2GameStrc* pArg1, UNIT* pArg2, UNIT** pArg3);   // 0x0000000140DCA8C0
 int sub_0000000140DCAAC0(void* pArg1, void* pArg2, void* pArg3, Object_140DCAAC0_1* pArg4, unsigned long long nArg5, int nArg6, int nArg7, int nArg8);   // 0x0000000140DCAAC0
 int PLRSAVE2_WriteMercSection(D2GameStrc* pArg1, UNIT* pArg2, short** pArg3, void* pArg4, int nArg5, int nArg6, int nArg7);   // 0x0000000140DCAC80
 int PLRSAVE2_WriteIronGolemSection(D2GameStrc* pArg1, void* pArg2, Object_140DCAD70* pArg3, void* pArg4, int nArg5, int nArg6);   // 0x0000000140DCAD70
@@ -604,8 +594,8 @@ int PLRSAVE2_ReadPetSection(D2GameStrc* pArg1, void* pArg2, void* pArg3, Object_
 int PLRSAVE2_CreateItem(D2GameStrc* pArg1, void* pArg2, Object_140DCFB20_1* pArg3, Object_140DCFB20* pArg4, void* pArg5, int nArg6);   // 0x0000000140DCFB20
 int sub_0000000140DD0050(Object_140DD0050_1* pArg1, void* pArg2, Object_140DD0050* pArg3, void* pArg4, int nArg5);   // 0x0000000140DD0050
 int sub_0000000140DD10B0_ReadPet(D2GameStrc* ptGame, UNIT* hPlayer, const unsigned char** ppData, const unsigned char* pEnd, unsigned int nSaveVersion);   // 0x0000000140DD10B0
-int PLRSAVE2_GetItemGUIDFromIndex(Object_140C9ED20* pArg1, UNIT* pArg2, int nArg3);   // 0x0000000140DD15C0
-void PLRSAVE2_InitializeStats(Object_140C9ED20* pArg1, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140DD1790
+int PLRSAVE2_GetItemGUIDFromIndex(D2GameStrc* pArg1, UNIT* pArg2, int nArg3);   // 0x0000000140DD15C0
+void PLRSAVE2_InitializeStats(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140DD1790
 void* sub_0000000140DD4B90(Object_140DD4B90* pArg1, void* pArg2, void* pArg3);   // 0x0000000140DD4B90
 void sub_0000000140DD4D90(void* pArg1, void* pArg2, Object_140DD4D90* pArg3, unsigned char nArg4);   // 0x0000000140DD4D90
 void* sub_0000000140DD5090(void* pArg1, long long nArg2, int nArg3);   // 0x0000000140DD5090
@@ -1587,7 +1577,7 @@ void SUNIT_ValidateTargetUnit(void*, void*);   // 0x0000000140C9B0C0
 int SUNIT_UpdateUnitPath(void*, UNIT*);   // 0x0000000140C9B210
 int SUNIT_SetCombatMode(D2GameStrc*, void*, int);   // 0x0000000140C9B2D0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350
-void* SUNIT_GetPortalOwner(void*, void*);   // 0x0000000140C9B580
+void* SUNIT_GetPortalOwner(D2GameStrc*, void*);   // 0x0000000140C9B580
 void D2GAME_DeletePlayerPerFrameEvents(D2GameStrc*, UNIT*);   // 0x0000000140C9BBE0
 void SUNIT_ScheduleAnimationEvents(void*, UNIT*);   // 0x0000000140C9BC30
 void SUNIT_ResetRecurringModeChangeEvent(void*, void*);   // 0x0000000140C9BF50

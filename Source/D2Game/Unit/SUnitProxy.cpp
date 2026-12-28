@@ -7,16 +7,15 @@
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2R/Game.h"
+#include "D2R/Records.h"
 #include "D2Assert.h"
 #include "D2Game/UnitPrivate.h"
 
 
-struct D2CoordStrc;
 struct D2ItemsTable;
 struct D2MercenaryListStrc;
 struct D2MercenaryStrc;
 struct D2NpcRecordStrc;
-struct D2PlayerDataStrc;
 struct Fn_140C9BA40;
 struct Frame_140D7E550_1;
 struct Frame_140D7E550_2;
@@ -24,7 +23,6 @@ struct Object_140387770;
 struct Object_14095E090_1;
 struct Object_140A3EBC0;
 struct Object_140C9BA40;
-struct Object_140C9ED20;
 struct Object_140D7DFD0;
 struct Object_140D7DFD0_1;
 struct Object_140D7DFD0_2;
@@ -57,7 +55,6 @@ struct Object_140D7F660_1;
 struct Object_140D7F750;
 struct Object_140D7FAE0;
 struct Object_140D7FAE0_1;
-struct Object_140D893E0;
 struct Object_140DF8EE0;
 
 enum class Byte : unsigned char {};
@@ -66,19 +63,14 @@ enum
     MAX_NPC_INVENTORY = 17,
 };
 
-struct D2CoordStrc
-{
-    int nX;                                 // 0x00
-    int nY;                                 // 0x04
-};
 struct D2MercenaryListStrc
 {
     void* ap00[3];                          // 0x00
 
-    unsigned long long size();   // 0x0000000140E01660
-    D2MercenaryStrc& operator[](unsigned long long nIndex);   // 0x0000000140DFF3C0
     bool empty();   // 0x0000000140E01080
     D2MercenaryStrc* data();   // 0x0000000140E00F20
+    unsigned long long size();   // 0x0000000140E01660
+    D2MercenaryStrc& operator[](unsigned long long nIndex);   // 0x0000000140DFF3C0
 };
 struct D2NpcRecordStrc
 {
@@ -91,29 +83,6 @@ struct D2NpcRecordStrc
     unsigned char n35;                      // 0x35
     Object_140D7F0C0_7* p38;                // 0x38
     char _unk0x40[0x38];
-};
-struct D2PlayerDataStrc
-{
-    char szName[16];                        // 0x00
-    char _unk0x10[0x78];
-    Object_140D893E0* p88;                  // 0x88
-    int _unk0x90;
-    int n94;                                // 0x94
-    char _unk0x98[0x58];
-    D2ClientStrc* pClient;                  // 0xF0
-    int nF8;                                // 0xF8
-    int nFC;                                // 0xFC
-    unsigned char n100;                     // 0x100
-    char _unk0x101[0x7];
-    unsigned char n108;                     // 0x108
-    char _unk0x109[0x7];
-    unsigned char nPosHistoryIndex;         // 0x110
-    unsigned long long dwLastMoveTick;      // 0x118
-    D2CoordStrc atMoves[20];                // 0x120
-    int dwAntiCheatDestX;                   // 0x1C0
-    int dwAntiCheatDestY;                   // 0x1C4
-    char _unk0x1C8[0x3C];
-    int n204;                               // 0x204
 };
 struct Frame_140D7E550_1
 {
@@ -670,7 +639,7 @@ static void sub_0000000140D7F0C0(Object_140D7F0C0_2* pArg1, D2NpcRecordStrc* pAr
     Object_140D7F0C0_4* pLocal1 = (Object_140D7F0C0_4*)sub_0000000140A8D100(pArg1->p08->p00->gameVersion, pArg2->n00);
     if (pLocal1 && pLocal1->n0A == pArg1->p10->n00 && (pLocal1->n09 || pLocal1->n08) && pArg2->n30 && pArg2->n34)
     {
-        void* pLocal2 = SUNIT_GetServerUnit((Object_140C9ED20*)pArg1->p08->p00, 1, pArg2->n04);
+        void* pLocal2 = SUNIT_GetServerUnit((D2GameStrc*)pArg1->p08->p00, 1, pArg2->n04);
         if (pArg1->p18->n00 && pLocal2 && !sub_0000000140E07BE0((UNIT*)pLocal2, -1))
         {
             MONSTERAI_CloseNpcInteractions((UNIT*)pLocal2, 0);

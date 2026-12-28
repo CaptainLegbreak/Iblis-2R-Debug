@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Common/CmnAccess.h"
+#include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnRand.h"
 #include "D2Assert.h"
@@ -13,20 +14,11 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct D2AiCmdStrc;
-struct D2AiControlStrc;
 struct D2AiFindStrc;
-struct D2AiTickStrc;
-struct D2CoordStrc;
 struct D2DynamicPathStrc;
 struct D2GameCreateInfoStrc;
 struct D2MonStats2Txt;
-struct D2MonStatsTxt;
-struct D2SkillStrc;
-struct D2SkillsTxt_inB42D0;
-struct D2SkillsTxt_inB4B10;
 struct D2UnitStrc;
-struct Object_140C9ED20;
 struct Object_140CC5110_1;
 struct Object_140E041B0_3;
 struct Object_140E041B0_6;
@@ -72,127 +64,17 @@ struct Object_140EB9850_3;
 struct Object_140EB9970;
 struct Object_140EB9970_1;
 struct Object_140EB9970_2;
-struct Object_140EB9970_inB6F20;
+struct Object_140EB9970_AIBAAL_SummonClone;
 struct Object_140EB9D80;
 struct Room_140263330;
 
 
-struct D2AiCmdStrc
-{
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-    int eCmd;                               // 0x10
-    int nX;                                 // 0x14
-    int nY;                                 // 0x18
-    int nTargetX;                           // 0x1C
-    int nTargetY;                           // 0x20
-    int n24;                                // 0x24
-};
-struct D2AiTickStrc
-{
-    D2AiControlStrc* ptAiControl;           // 0x00
-    char _unk0x08[0x8];
-    UNIT* hTarget;                          // 0x10
-    char _unk0x18[0x8];
-    int nDistance;                          // 0x20
-    int bCombat;                            // 0x24
-    D2MonStatsTxt* ptStats;                 // 0x28
-    D2MonStats2Txt* ptStats2;               // 0x30
-    unsigned char nDifficulty;              // 0x38
-};
 struct D2GameCreateInfoStrc
 {
     unsigned char nDifficulty = 0;          // 0x00
     GameVersion nVersion = GameVersion::Invalid;   // 0x01
     int n04 = 0;                            // 0x04
     unsigned char n08 = 0;                  // 0x08
-};
-struct D2MonStatsTxt
-{
-    char _unk0x00[0x70];
-    short nMissile1;                        // 0x70
-    short nMissile2;                        // 0x72
-    char _unk0x74[0x15];
-    unsigned char nThreat;                  // 0x89
-    char _unk0x8A[0x6];
-    short anAiParams1[3];                   // 0x90
-    short anAiParams2[3];                   // 0x96
-    short anAiParams3[3];                   // 0x9C
-    short anAiParams4[3];                   // 0xA2
-    short anAiParams5[3];                   // 0xA8
-    short anAiParams6[3];                   // 0xAE
-    short anAiParams7[3];                   // 0xB4
-    char _unk0xBA[0x42];
-    short anLevels[3];                      // 0xFC
-    char _unk0x102[0xC2];
-    short nSkills[8];                       // 0x1C4
-    char nSkillModes[8];                    // 0x1D4
-};
-struct D2SkillsTxt_inB42D0
-{
-    char _unk0x00[0x24];
-    unsigned char anFlags[8];               // 0x24
-    char _unk0x2C[0x22];
-    short wSrvDoFunc;                       // 0x4E
-    char _unk0x50[0x16];
-    short nSrvMissile;                      // 0x66
-    short anSrvMissiles[3];                 // 0x68
-    char _unk0x6E[0x6];
-    short anAuraStats[6];                   // 0x74
-    int _unk0x80;
-    int dwAuraRangeCalc;                    // 0x84
-    char _unk0x88[0x18];
-    short nAuraState;                       // 0xA0
-    short nAuraTargetState;                 // 0xA2
-    char _unk0xA4[0x6C];
-    short nSummonClass;                     // 0x110
-    char nPetType;                          // 0x112
-    int nPetMax;                            // 0x114
-    char _unk0x118[0x78];
-    int anParams[8];                        // 0x190
-    char _unk0x1B0[0x64];
-    short nAiRating;                        // 0x214
-    char _unk0x216[0x1A];
-    unsigned char nAiBonus;                 // 0x230
-    int dwCost1Calc;                        // 0x234
-    char _unk0x238[0x4C];
-    unsigned char n284;                     // 0x284
-    char _unk0x285[0x53];
-    unsigned char nAiKind;                  // 0x2D8
-    short n2DA;                             // 0x2DA
-};
-struct D2SkillsTxt_inB4B10
-{
-    char _unk0x00[0x24];
-    unsigned char anFlags[8];               // 0x24
-    char _unk0x2C[0x22];
-    short wSrvDoFunc;                       // 0x4E
-    char _unk0x50[0x16];
-    short nSrvMissile;                      // 0x66
-    short anSrvMissiles[3];                 // 0x68
-    char _unk0x6E[0x6];
-    short anAuraStats[6];                   // 0x74
-    int _unk0x80;
-    int dwAuraRangeCalc;                    // 0x84
-    char _unk0x88[0x18];
-    short nAuraState;                       // 0xA0
-    short nAuraTargetState;                 // 0xA2
-    char _unk0xA4[0x6C];
-    short nSummonClass;                     // 0x110
-    char nPetType;                          // 0x112
-    int nPetMax;                            // 0x114
-    char _unk0x118[0x78];
-    int anParams[8];                        // 0x190
-    char _unk0x1B0[0x64];
-    short nAiRating;                        // 0x214
-    char _unk0x216[0x1A];
-    unsigned char nAiBonus;                 // 0x230
-    int dwCost1Calc;                        // 0x234
-    char _unk0x238[0x4C];
-    unsigned char n284;                     // 0x284
-    char _unk0x285[0x53];
-    unsigned char nAiKind;                  // 0x2D8
-    short n2DA;                             // 0x2DA
 };
 struct Object_140EB4150
 {
@@ -464,10 +346,10 @@ struct Object_140EB9970_2
 {
     void* _unk0x00[3];
 };
-struct Object_140EB9970_inB6F20
+struct Object_140EB9970_AIBAAL_SummonClone
 {
-    Object_140EB9970_inB6F20(Object_140EB9970_1*);   // 0x0000000140EB9970
-    Object_140EB9970_inB6F20(const Object_140EB9970_inB6F20&);
+    Object_140EB9970_AIBAAL_SummonClone(Object_140EB9970_1*);   // 0x0000000140EB9970
+    Object_140EB9970_AIBAAL_SummonClone(const Object_140EB9970_AIBAAL_SummonClone&);
     void* _unk0x00[4];
 };
 struct Object_140EB9D80
@@ -582,8 +464,8 @@ void sub_0000000140EB42D0(D2GameStrc* pArg1, void* pArg2, Object_140EB42D0_1* pA
     Object_140EB42D0_2* pLocal7 = (Object_140EB42D0_2*)pArg3->p28;
     if ((short)pLocal7->a1C4[7] >= 0)
     {
-        D2SkillsTxt_inB42D0* pLocal8 = (D2SkillsTxt_inB42D0*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, (short)pLocal7->a1C4[7]);
-        if (pLocal8 && pLocal8->nAuraState >= 0 && !StatsGetState((UNIT*)pArg2, pLocal8->nAuraState))
+        D2SkillsTxt* pLocal8 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, (short)pLocal7->a1C4[7]);
+        if (pLocal8 && pLocal8->wAuraState >= 0 && !StatsGetState((UNIT*)pArg2, pLocal8->wAuraState))
         {
             sub_0000000140CC7D20(pArg1, (UNIT*)pArg2, pLocal7->a1D4[7], (short)pLocal7->a1C4[7], 0, 0, 0, 0);
             return;
@@ -697,13 +579,13 @@ static int AIBAAL_GetUberTargetScore(UNIT* hUnit, UNIT* hTarget)
     int nLeftBonus = 0;
     int nRightBonus = 0;
     unsigned char nVersion = UnitGetGameVersion(hUnit);
-    D2SkillsTxt_inB4B10* ptSkillsTxt;
+    D2SkillsTxt* ptSkillsTxt;
     D2SkillStrc* ptLeftSkill = UNITS_GetLeftSkill(hTarget);
     if (ptLeftSkill)
     {
         nLeftLevel = SkillsGetLevel(hTarget, ptLeftSkill, 1, 0);
 #line 118 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiBaal.cpp"
-        ptSkillsTxt = ((D2SkillsTxt_inB4B10*)SKILLS_GetSkillsTxtRecord(nVersion, sub_00000001409D54B0(ptLeftSkill, __FILE__, __LINE__)));
+        ptSkillsTxt = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nVersion, sub_00000001409D54B0(ptLeftSkill, __FILE__, __LINE__)));
         nLeftBonus = ptSkillsTxt->nAiBonus;
     }
     D2SkillStrc* ptRightSkill = UNITS_GetRightSkill(hTarget);
@@ -711,7 +593,7 @@ static int AIBAAL_GetUberTargetScore(UNIT* hUnit, UNIT* hTarget)
     {
         nRightLevel = SkillsGetLevel(hTarget, ptRightSkill, 1, 0);
 #line 125 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiBaal.cpp"
-        ptSkillsTxt = ((D2SkillsTxt_inB4B10*)SKILLS_GetSkillsTxtRecord(nVersion, sub_00000001409D54B0(ptRightSkill, __FILE__, __LINE__)));
+        ptSkillsTxt = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nVersion, sub_00000001409D54B0(ptRightSkill, __FILE__, __LINE__)));
         nRightBonus = ptSkillsTxt->nAiBonus;
     }
     int nSkillScore = (nLeftLevel * nLeftBonus + nRightLevel * nRightBonus) / 4;
@@ -1089,7 +971,7 @@ static int AIBAAL_RollRandomAiParam(D2GameStrc* pArg1, UNIT* pArg2, Object_140EB
     if (!UnitGetType(pArg4))
     {
         int nLocal7 = PLAYER_GetUniqueIdFromPlayerData(pArg4);
-        pLocal5 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 2, nLocal7);
+        pLocal5 = (UNIT*)SUNIT_GetServerUnit(pArg1, 2, nLocal7);
         if (pLocal5 && RoomGetLevelID(UnitGetRoom(pLocal5)) == 132 && (!pArg7 || (unsigned int)sub_00000001409A27E0(pLocal5, pArg7->n14, pArg7->n18) < 75))
             nLocal6 = 1;
     }
@@ -1257,7 +1139,7 @@ static int sub_0000000140EB6B70(void* pArg1, void* pArg2, Object_140EB6B70* pArg
     if (!UnitGetType((UNIT*)pArg4))
     {
         int nLocal7 = PLAYER_GetUniqueIdFromPlayerData(pArg4);
-        pLocal5 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 2, nLocal7);
+        pLocal5 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 2, nLocal7);
         if (pLocal5 && RoomGetLevelID((ROOM*)(UnitGetRoom((UNIT*)pLocal5))) == 132 && (!pArg7 || (unsigned int)sub_00000001409A27E0((UNIT*)pLocal5, pArg7->n14, pArg7->n18) < 75))
         {
             nLocal6 = 1;
@@ -1318,7 +1200,7 @@ static bool AIBAAL_SummonClone(D2GameStrc* pArg1, UNIT* pArg2, Object_140EB6F20_
     sub_0000000140EB9630(&tLocal3, (void*)AIBAAL_CountLivingMinions, g_0000000145D776B3, &pArg2, &pLocal2);
     Object_140EB6F20_1 tLocal5;
     void* pLocal4 = &tLocal5;
-    void* pLocal6 = ((void*(*)(void*, Object_140EB9970_inB6F20))sub_0000000140EB90E0)(pLocal4, Object_140EB9970_inB6F20((Object_140EB9970_1*)(&tLocal3)));
+    void* pLocal6 = ((void*(*)(void*, Object_140EB9970_AIBAAL_SummonClone))sub_0000000140EB90E0)(pLocal4, Object_140EB9970_AIBAAL_SummonClone((Object_140EB9970_1*)(&tLocal3)));
     void* pLocal7 = pArg2;
     ((void(*)(void*, void*))sub_0000000140CC47F0)(pLocal7, pLocal6);
     if (nLocal1)

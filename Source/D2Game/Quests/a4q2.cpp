@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
+#include "D2R/Records.h"
 #include "D2R/Quest.h"
 #include "D2R/Game.h"
 #include "D2Assert.h"
@@ -15,13 +16,10 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2Act4Quest2StateStrc;
-struct D2CoordStrc;
-struct D2ObjectsTxt;
 struct D2QuestObjectArgStrc;
 struct D2SealClosedStrc;
 struct D2UnitStrc;
 struct Object_140C833A0;
-struct Object_140C9ED20;
 struct Object_140F26F30;
 struct Object_140F26F30_1;
 struct Object_140F29A10;
@@ -33,7 +31,7 @@ struct Object_140F2A070;
 struct Object_140F2A0F0;
 struct Object_140F2A0F0_1;
 struct Object_140F2A1E0_1;
-struct Object_140F2A1E0_1_in2A310;
+struct Object_140F2A1E0_1_ACT4Q2_SpawnDiablo;
 struct Object_140F2A310;
 struct Object_140F2A5E0;
 struct Object_140F2A8D0;
@@ -64,23 +62,11 @@ struct D2Act4Quest2StateStrc
     unsigned char bPortalOpen;              // 0x55
     int nBosses;                            // 0x58
 };
-struct D2CoordStrc
-{
-    int nX;                                 // 0x00
-    int nY;                                 // 0x04
-};
 enum D2ObjectMode
 {
     OBJECT_MODE_NEUTRAL = 0,
     OBJECT_MODE_OPERATING = 1,
     OBJECT_MODE_OPENED = 2
-};
-struct D2ObjectsTxt
-{
-    char _unk0x00[0x98];
-    unsigned int dwFrameCnt[8];             // 0x98
-    char _unk0xB8[0x46];
-    unsigned char abOperable[2];            // 0xFE
 };
 struct D2QuestObjectArgStrc
 {
@@ -103,11 +89,6 @@ struct D2UnitStrc
     int nFrameCount;                        // 0x64
     char _unk0x68[0xBC];
     unsigned int dwFlags;                   // 0x124
-};
-struct Object_140C9ED20
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
 };
 struct Object_140F26F30
 {
@@ -197,7 +178,7 @@ struct Object_140F2A1E0_1
     char _unk0x00[0x11];
     unsigned char n11;                      // 0x11
 };
-struct Object_140F2A1E0_1_in2A310
+struct Object_140F2A1E0_1_ACT4Q2_SpawnDiablo
 {
     char _unk0x00[0x1];
     unsigned char n01;                      // 0x01
@@ -216,7 +197,7 @@ struct Object_140F2A1E0_1_in2A310
 struct Object_140F2A310
 {
     char _unk0x00[0x8];
-    Object_140C9ED20* p08;                  // 0x08
+    D2GameStrc* p08;                  // 0x08
     char _unk0x10[0x10];
     unsigned char n20;                      // 0x20
 };
@@ -687,7 +668,7 @@ void* ACT4Q2_TrySpawnDiablo(void* pArg1, void* pArg2, int nArg3, int nArg4, Obje
 // 0x0000000140F2A310
 static bool ACT4Q2_SpawnDiablo(D2GameStrc* pArg1, Object_140F2A310* pArg2)
 {
-    Object_140F2A1E0_1_in2A310* pLocal1 = (Object_140F2A1E0_1_in2A310*)(&pArg2->n20);
+    Object_140F2A1E0_1_ACT4Q2_SpawnDiablo* pLocal1 = (Object_140F2A1E0_1_ACT4Q2_SpawnDiablo*)(&pArg2->n20);
     if (pLocal1->n02)
     {
         void* pLocal2 = sub_00000001403622E0((void*)1);
@@ -696,8 +677,8 @@ static bool ACT4Q2_SpawnDiablo(D2GameStrc* pArg1, Object_140F2A310* pArg2)
             return false;
         if (pLocal1->n06)
         {
-            UNIT* pLocal3 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)(pArg2->p08), 2, pLocal1->n08);
-            Object_140C9ED20* pLocal4;
+            UNIT* pLocal3 = (UNIT*)SUNIT_GetServerUnit(pArg2->p08, 2, pLocal1->n08);
+            D2GameStrc* pLocal4;
             ROOM* pLocal5;
             int nLocal6;
             int nLocal7;
@@ -719,7 +700,7 @@ static bool ACT4Q2_SpawnDiablo(D2GameStrc* pArg1, Object_140F2A310* pArg2)
             pLocal1->n01 = 0;
             pLocal1->n03 = 0;
             pLocal1->n04 = 0;
-            if (Byte(pArg2->p08->n106) == Byte(1))
+            if (Byte(pArg2->p08->gameVersion) == Byte(1))
                 sub_0000000140B99AD0(pArg1, nullptr);
         }
         else
@@ -730,7 +711,7 @@ static bool ACT4Q2_SpawnDiablo(D2GameStrc* pArg1, Object_140F2A310* pArg2)
             {
                 if (pLocal1->n05)
                 {
-                    if (Byte(pArg2->p08->n106) == Byte(1))
+                    if (Byte(pArg2->p08->gameVersion) == Byte(1))
                         ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pArg1, 0, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT4Q2_UnitIterate_WarpToTownEndGame);
                     pLocal1->n05 = 0;
                 }

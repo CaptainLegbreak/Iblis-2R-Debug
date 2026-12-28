@@ -2,12 +2,11 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 16 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/Records.h"
 #include "D2Assert.h"
 #include "D2Game/UnitPrivate.h"
 
 
-struct D2CoordStrc;
-struct D2PlayerDataStrc;
 struct Fn_140C9BA40;
 struct Object_140C9BA40;
 struct Object_140D88A10;
@@ -26,38 +25,10 @@ struct Object_140D89290;
 struct Object_140D89290_1;
 struct Object_140D89300;
 struct Object_140D89300_1;
-struct Object_140D89300_in88E00;
+struct Object_140D89300_PLAYERLIST_CheckFlag;
 struct Object_140D893E0;
 
 
-struct D2CoordStrc
-{
-    int nX;                                 // 0x00
-    int nY;                                 // 0x04
-};
-struct D2PlayerDataStrc
-{
-    char szName[16];                        // 0x00
-    char _unk0x10[0x78];
-    Object_140D893E0* p88;                  // 0x88
-    int _unk0x90;
-    int n94;                                // 0x94
-    char _unk0x98[0x58];
-    D2ClientStrc* pClient;                  // 0xF0
-    int nF8;                                // 0xF8
-    int nFC;                                // 0xFC
-    unsigned char n100;                     // 0x100
-    char _unk0x101[0x7];
-    unsigned char n108;                     // 0x108
-    char _unk0x109[0x7];
-    unsigned char nPosHistoryIndex;         // 0x110
-    unsigned long long dwLastMoveTick;      // 0x118
-    D2CoordStrc atMoves[20];                // 0x120
-    int dwAntiCheatDestX;                   // 0x1C0
-    int dwAntiCheatDestY;                   // 0x1C4
-    char _unk0x1C8[0x3C];
-    int n204;                               // 0x204
-};
 struct Object_140D88A10
 {
     char _unk0x00[0x18];
@@ -147,7 +118,7 @@ struct Object_140D89300_1
     char _unk0x04[0x14];
     void* p18;                          // 0x18
 };
-struct Object_140D89300_in88E00
+struct Object_140D89300_PLAYERLIST_CheckFlag
 {
     int n00;                                // 0x00
     int dwFlags;                            // 0x04
@@ -220,8 +191,8 @@ void PLAYERLIST_AllocPlayerList(void* pArg1, void* pArg2, void* pArg3)
     {
         pLocal2->n10 = 1;
     }
-    pLocal2->p18 = (*(void**)&pLocal1->p88);
-    (*(void**)&pLocal1->p88) = pLocal2;
+    pLocal2->p18 = pLocal1->p88;
+    pLocal1->p88 = pLocal2;
 }
 
 // 0x0000000140D88C10
@@ -273,7 +244,7 @@ void PLAYERLIST_ToggleFlag(void* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4, int
 // 0x0000000140D88E00
 int PLAYERLIST_CheckFlag(void* hPlayer, void* hOther, int nFlag)
 {
-    Object_140D89300_in88E00* ptEntry = (Object_140D89300_in88E00*)sub_0000000140D89300(hPlayer, hOther);
+    Object_140D89300_PLAYERLIST_CheckFlag* ptEntry = (Object_140D89300_PLAYERLIST_CheckFlag*)sub_0000000140D89300(hPlayer, hOther);
     if (hPlayer == hOther)
         return 0;
     if (ptEntry)
@@ -367,7 +338,7 @@ void PLAYERLIST_ResetPendingPartyInvitations(D2GameStrc* pArg1, UNIT* pArg2)
     {
         if (pLocal2->n10 == 2)
         {
-            UNIT* pLocal3 = SUNIT_GetServerUnit((Object_140C9ED20*)pArg1, 0, pLocal2->n00);
+            UNIT* pLocal3 = SUNIT_GetServerUnit(pArg1, 0, pLocal2->n00);
             if (pLocal3)
             {
                 if (PARTY_GetPartyIdForUnitOwner(pArg1, pLocal3) != 0xFFFF)
@@ -455,7 +426,7 @@ static void sub_0000000140D893E0(void* pArg1, UNIT* pArg2, UNIT* pArg3)
     PLAYERLIST_SendPartyState(pLocal3, pArg2);
     PLAYERLIST_SendPartyState(pArg2, pLocal3);
     pLocal1 = UnitGetPlayerInfo(pArg2);
-    pLocal2 = pLocal1->p88;
+    pLocal2 = (*(Object_140D893E0**)&pLocal1->p88);
     while (pLocal2)
     {
         D2GAME_PACKETS_SendPacket0x8C(pLocal3, nLocal4, pLocal2->n00, pLocal2->n04);

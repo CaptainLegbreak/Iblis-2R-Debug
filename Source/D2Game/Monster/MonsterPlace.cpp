@@ -4,16 +4,12 @@
 // iblis: std:c++17
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
+#include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Game/MonsterPrivate.h"
 
 
 struct D2ActInfoStrc;
-struct D2CoordStrc;
-struct D2LevelsTxt;
-struct D2MonsterRegionListStrc;
-struct D2MonsterRegionStrc;
-struct D2RegionMonsterStrc;
 struct Element_1403B01F0;
 struct Game;
 struct Object_14090D790;
@@ -28,7 +24,6 @@ struct Object_140D8CB70;
 struct Object_140D8CB70_1;
 struct Object_140D8CB70_2;
 struct Object_140D8CB70_in8C3A0;
-struct Object_140D8CB70_in8CEC0;
 struct Object_140D8CCB0;
 struct Object_140D8CCB0_1;
 struct Object_140D8CCB0_2;
@@ -43,71 +38,12 @@ struct Object_140E7F720;
 struct Unit;
 struct Vector_1403B01F0;
 struct Vector_1403B01F0_in8DF40;
-struct Vector_1403B01F0_in8E140;
 
 
 struct D2ActInfoStrc
 {
     char _unk0x00[0x24];
     int nChance;                            // 0x24
-};
-struct D2LevelsTxt
-{
-    char _unk0x00[0xD];
-    unsigned char nAct;                     // 0x0D
-    char _unk0x0E[0xA];
-    short anMonsterLevel[3];                // 0x18
-    short anMonsterLevelEx[3];              // 0x1E
-    int anMonsters[4];                      // 0x24
-    char _unk0x34[0x2];
-    unsigned char nMonsters;                // 0x36
-    char _unk0x37[0x1];
-    unsigned char n38;                      // 0x38
-};
-struct D2RegionMonsterStrc
-{
-    short wClassId;                         // 0x00
-    unsigned char nRarity;                  // 0x02
-    unsigned char n03;                      // 0x03
-    char _unk0x04[0x30];
-};
-struct D2MonsterRegionStrc
-{
-    unsigned char nAct;                     // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n00C;                               // 0x0C
-    unsigned char nMonsters;                // 0x10
-    unsigned char n11;                      // 0x11
-    unsigned char n12;                      // 0x12
-    char _unk0x13[0x1];
-    D2RegionMonsterStrc atMonsters[13];     // 0x14
-    int n2B8;                               // 0x2B8
-    unsigned char n2BC;                     // 0x2BC
-    unsigned char n2BD;                     // 0x2BD
-    unsigned char n2BE;                     // 0x2BE
-    int nLevel;                             // 0x2C0
-    int n2C4;                               // 0x2C4
-    int n2C8;                               // 0x2C8
-    int n2CC;                               // 0x2CC
-    int n2D0;                               // 0x2D0
-    int n2D4;                               // 0x2D4
-    unsigned char n2D8;                     // 0x2D8
-    int nMonsterLevel;                      // 0x2DC
-    int n2E0;                               // 0x2E0
-    int _unk0x2E4;
-    bool tDesecratedData;                   // 0x2E8
-    int n2EC;                               // 0x2EC
-    unsigned char n2F0;                     // 0x2F0
-    char _unk0x2F1[0xB];
-    int n2FC;                               // 0x2FC
-    int n300;                               // 0x300
-    float f304;                             // 0x304
-    char _unk0x308[0x8];
-    unsigned char n310;                     // 0x310
-    char _unk0x311[0x6D7];
-    int n9E8;                               // 0x9E8
-    char _unk0x9EC[0x4];
 };
 struct Game
 {
@@ -189,11 +125,6 @@ struct Object_140D8CB70_in8C3A0
     char _unk0x00[0x28];
     int n28;                                // 0x28
 };
-struct Object_140D8CB70_in8CEC0
-{
-    char _unk0x00[0x28];
-    int n28;                                // 0x28
-};
 struct Object_140D8CCB0
 {
     int an00[1];                            // 0x00
@@ -256,11 +187,6 @@ struct Vector_1403B01F0
     D2ActInfoStrc& operator[](int nIndex);   // 0x00000001403B01F0
 };
 struct Vector_1403B01F0_in8DF40
-{
-    Element_1403B01F0& operator[](unsigned long long);   // 0x00000001403B01F0
-    void* _unk0x00[1];
-};
-struct Vector_1403B01F0_in8E140
 {
     Element_1403B01F0& operator[](unsigned long long);   // 0x00000001403B01F0
     void* _unk0x00[1];
@@ -731,7 +657,7 @@ void MONSTERPLACE_PopulateRoom(D2GameStrc* ptGame, ROOM* hRoom)
         return;
     if (!ptLevel->nMonsters)
         return;
-    if (!ptLevel->anMonsters[ptGame->bDifficultyLevel])
+    if (!((int*)&ptLevel->anMonsterSpawn)[ptGame->bDifficultyLevel])
         return;
     sub_0000000140D8E140(ptGame, hRoom, nLevelId, ptLevel);
 }
@@ -803,12 +729,12 @@ static int sub_0000000140D8CEC0(void* pArg1, ROOM* pArg2, Object_140D8CB70* pArg
     int nLocal2;
     int nLocal3;
     int nLocal4;
-    sub_0000000140D8CB70(pArg2, (Object_140D8CB70*)((Object_140D8CB70_in8CEC0*)pArg3), &nLocal3, &nLocal1, &nLocal4, &nLocal2);
+    sub_0000000140D8CB70(pArg2, (Object_140D8CB70*)((Object_140D8CB70_in8C3A0*)pArg3), &nLocal3, &nLocal1, &nLocal4, &nLocal2);
     int nLocal5 = 0;
     int nLocal6 = 0;
-    if (((Object_140D8CB70_in8CEC0*)pArg3))
+    if (((Object_140D8CB70_in8C3A0*)pArg3))
     {
-        nLocal6 = ((Object_140D8CB70_in8CEC0*)pArg3)->n28;
+        nLocal6 = ((Object_140D8CB70_in8C3A0*)pArg3)->n28;
         nLocal5 = 1;
     }
     void* pLocal7 = sub_000000014090DF90(pArg2);
@@ -831,7 +757,7 @@ static int sub_0000000140D8CEC0(void* pArg1, ROOM* pArg2, Object_140D8CB70* pArg
                     nLocal12 = 0;
                     break;
                 }
-                if (!((void*(*)(void*, void*, void*, int, int, int, int, int, unsigned short))sub_0000000140CA3F90)(pArg1, pArg2, ((Object_140D8CB70_in8CEC0*)pArg3), nLocal9 + pLocal13->n00, nLocal10 + pLocal13->n04, nArg4, 1, -1, 1))
+                if (!((void*(*)(void*, void*, void*, int, int, int, int, int, unsigned short))sub_0000000140CA3F90)(pArg1, pArg2, ((Object_140D8CB70_in8C3A0*)pArg3), nLocal9 + pLocal13->n00, nLocal10 + pLocal13->n04, nArg4, 1, -1, 1))
                 {
                     nLocal12 = 0;
                     break;
@@ -1108,11 +1034,11 @@ static void sub_0000000140D8E140(D2GameStrc* pArg1, ROOM* pArg2, int nArg3, D2Le
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion);
     int nLocal3 = sub_0000000140491090((D2SeedStrc*)sub_000000014090DF90(pArg2), 100);
     void* pLocal4;
-    if (nLocal3 < ((Object_140D8E140_2*)&((Vector_1403B01F0_in8E140*)(pLocal4 = (unsigned char*)&pLocal2->tbl0100))->operator[]((unsigned long long)(unsigned int)nLocal1))->n1C)
+    if (nLocal3 < ((Object_140D8E140_2*)&((Vector_1403B01F0_in8DF40*)(pLocal4 = (unsigned char*)&pLocal2->tbl0100))->operator[]((unsigned long long)(unsigned int)nLocal1))->n1C)
     {
         D2MonsterRegionStrc* pLocal5 = (D2MonsterRegionStrc*)MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&((Object_140D8E140_4*)&pArg1->aptMonsterRegions)[0]), nArg3);
         void* pLocal6 = (unsigned char*)&pLocal2->tbl0100;
-        if (pLocal5->n2C4 >= ((Object_140D8E140_2*)&((Vector_1403B01F0_in8E140*)pLocal6)->operator[]((unsigned long long)(unsigned int)nLocal1))->n20)
+        if (pLocal5->n2C4 >= ((Object_140D8E140_2*)&((Vector_1403B01F0_in8DF40*)pLocal6)->operator[]((unsigned long long)(unsigned int)nLocal1))->n20)
         {
             return;
         }

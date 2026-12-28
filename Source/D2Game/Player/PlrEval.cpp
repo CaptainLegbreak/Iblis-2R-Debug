@@ -285,7 +285,7 @@ static void sub_0000000140DB0AB0(void* pArg1, void* pArg2, void* pArg3)
 // 0x0000000140DB0AF0
 static void sub_0000000140DB0AF0(void* pGame, void* pContext)
 {
-    ((void(*)(void*, void (*)(), void*))SUNIT_IterateLivingPlayers)(pGame, (void (*)())((void(*)())sub_0000000140DB0AB0), pContext);
+    SUNIT_IterateLivingPlayers(pGame, (void (*)(void*, void*, void*))(void (*)())((void(*)())sub_0000000140DB0AB0), pContext);
 }
 
 // 0x0000000140DB0B20

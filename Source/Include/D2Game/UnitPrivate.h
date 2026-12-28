@@ -8,6 +8,8 @@
 #include "D2R/ItemData.h"
 #include "D2R/Game.h"
 #include "D2Game/Damage.h"
+#include "D2R/Quest.h"
+#include "D2R/Records.h"
 
 enum class GameVersion : unsigned char { Invalid = 0, Classic = 1, First = Classic, Expansion = 2, Garden = 3, Last = Garden };
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
@@ -17,7 +19,6 @@ struct D2AnimSeqTxt;
 struct D2AssertSite;
 struct D2BitBufferStrc;
 struct D2BucketTable;
-struct D2CoordStrc;
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2FoundPlaceStrc;
@@ -29,18 +30,12 @@ struct D2HoverTextStrc;
 struct D2InactiveMonsterStrc;
 struct D2InventoryGridInfoStrc;
 struct D2InventoryStrc;
-struct D2ItemCellStrc;
-struct D2ItemPlaceStrc;
 struct D2ItemsTable;
-struct D2ItemsTxt;
 struct D2MapAIStrc;
 struct D2MonsterLevelOverrideStrc;
 struct D2NpcRecordStrc;
-struct D2PlayerDataStrc;
-struct D2SkillStrc;
 struct D2StatEx;
 struct D2StatListExStrc;
-struct D2StatListStrc;
 struct D2UnitLevelSettingsStrc;
 struct D2UnitStrc;
 struct Game;
@@ -88,7 +83,6 @@ struct Object_140C9CD50;
 struct Object_140C9D150;
 struct Object_140C9D150_2;
 struct Object_140C9E4F0;
-struct Object_140C9ED20;
 struct Object_140C9EF80;
 struct Object_140C9F150_1;
 struct Object_140CA1C60;
@@ -136,7 +130,7 @@ void GAME_InitParty(Object_140D866F0* ptGame);   // 0x0000000140D866F0
 void PARTY_FreePartyControl(Object_140D867D0_3* ptGame);   // 0x0000000140D867D0
 unsigned short PARTY_CreateParty(D2GameStrc* pArg1);   // 0x0000000140D86930
 void PARTY_RemoveParty(D2GameStrc* pArg1, unsigned short nArg2);   // 0x0000000140D86A10
-int PARTY_AddPlayerToParty(Object_140C9ED20* pArg1, unsigned short nArg2, UNIT* hPlayer);   // 0x0000000140D86B00
+int PARTY_AddPlayerToParty(D2GameStrc* pArg1, unsigned short nArg2, UNIT* hPlayer);   // 0x0000000140D86B00
 void PARTY_LeaveParty(D2GameStrc* pArg1, UNIT* hPlayer);   // 0x0000000140D86CF0
 int PARTY_GetPartyMemberCount(void* pArg1, unsigned short nArg2);   // 0x0000000140D86EC0
 int sub_0000000140D86F40(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140D86F40
@@ -176,7 +170,7 @@ void sub_0000000140C999B0(Object_140C999B0* pArg1, void* pArg2);   // 0x00000001
 void* SUNIT_GetNextUnitFromList(UNIT* pArg1);   // 0x0000000140C99A20
 void sub_0000000140C99A80(UNIT* pArg1, Object_140C9EF80* pArg2, int nArg3);   // 0x0000000140C99A80
 D2UnitLevelSettingsStrc sub_0000000140C99B60(D2GameStrc* pGame, UNIT* pUnit);   // 0x0000000140C99B60
-UNIT* SUNIT_GetServerUnit(Object_140C9ED20* ptGame, int nArg2, int nArg3);   // 0x0000000140C99C80
+UNIT* SUNIT_GetServerUnit(D2GameStrc* ptGame, int nArg2, int nArg3);   // 0x0000000140C99C80
 UNIT* SUNIT_GetOwner(D2GameStrc* pArg1, UNIT* hUnit);   // 0x0000000140C99D50
 UNIT* SUNIT_GetLastAttacker(D2GameStrc* pArg1, UNIT* pArg2);   // 0x0000000140C99DF0
 void SUNIT_ClearUpdateData(void* pArg1, UNIT* pArg2);   // 0x0000000140C99E80
@@ -186,12 +180,12 @@ void SUNIT_AttachSound(UNIT* ptUnit, unsigned short nSoundId, UNIT* pTarget);   
 void SUNIT_SynchronizeRoomClients(D2GameStrc* pArg1, UNIT* pArg2, ROOM* pArg3);   // 0x0000000140C9A590
 void SUNIT_InitializeAnimation(UNIT* pArg1);   // 0x0000000140C9A960
 void sub_0000000140C9AB00(Object_140C9AB00* ptGame, ROOM* pArg2);   // 0x0000000140C9AB00
-void SUNIT_ValidateTargetUnit(Object_140C9ED20* ptGame, UNIT* hUnit);   // 0x0000000140C9B0C0
+void SUNIT_ValidateTargetUnit(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140C9B0C0
 int SUNIT_UpdateUnitPath(void* ptGame, UNIT* pArg2);   // 0x0000000140C9B210
 int SUNIT_SetCombatMode(D2GameStrc* pArg1, UNIT* pArg2, int nArg3);   // 0x0000000140C9B2D0
 UNIT* SUNIT_GetTargetUnit(void* pArg1, void* pArg2);   // 0x0000000140C9B350
 void SUNIT_LinkPortalCoordinates(UNIT* pArg1, UNIT* pArg2);   // 0x0000000140C9B3B0
-UNIT* SUNIT_GetPortalOwner(Object_140C9ED20* pArg1, UNIT* pArg2);   // 0x0000000140C9B580
+UNIT* SUNIT_GetPortalOwner(D2GameStrc* pArg1, UNIT* pArg2);   // 0x0000000140C9B580
 void sub_0000000140C9B700(void* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x0000000140C9B700
 void sub_0000000140C9B7A0(void* hUnit, void* pArg2);   // 0x0000000140C9B7A0
 void* UnitGetEventList(void* hUnit);   // 0x0000000140C9B810
@@ -1027,8 +1021,8 @@ void sub_0000000140E00810(void*);   // 0x0000000140E00810
 void sub_0000000140E00830(void*);   // 0x0000000140E00830
 void sub_0000000140E00870(void*);   // 0x0000000140E00870
 void sub_0000000140E00EC0(void*);   // 0x0000000140E00EC0
-void* data(void*);   // 0x0000000140E00F20
-bool empty(void*);   // 0x0000000140E01080
+void* sub_0000000140E00F20(void*);   // 0x0000000140E00F20
+bool sub_0000000140E01080(void*);   // 0x0000000140E01080
 void sub_0000000140E01510(void*, void*);   // 0x0000000140E01510
 void sub_0000000140E01630(void*, void*);   // 0x0000000140E01630
 void* sub_0000000140E01680(void*);   // 0x0000000140E01680

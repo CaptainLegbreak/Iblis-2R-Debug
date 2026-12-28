@@ -7,6 +7,7 @@
 #include "D2R/Game.h"
 #include "D2Assert.h"
 #include "D2Common/CmnAccess.h"
+#include "D2R/Records.h"
 #include "D2Game/DebugPrivate.h"
 
 
@@ -18,12 +19,9 @@ struct D2DebugWriter;
 struct D2DrlgRoomStrc;
 struct D2InventoryStrc;
 struct D2MinionFunction;
-struct D2MonsterRegionListStrc;
-struct D2MonsterRegionStrc;
 struct D2PetDebugData;
 struct D2StatArray;
 struct D2StatEntryStrc;
-struct D2StatListStrc;
 struct D2SubstTxt;
 struct D2WriteMinion;
 struct D2WriteStats;
@@ -124,12 +122,6 @@ struct D2MinionFunction
     D2MinionFunction(D2WriteMinion tWrite);   // 0x0000000140DACC10
     D2MinionFunction(const D2MinionFunction& tOther);
     ~D2MinionFunction();
-};
-struct D2MonsterRegionStrc
-{
-    char _unk0x00[0x2EC];
-    int n2EC;                               // 0x2EC
-    unsigned char n2F0;                     // 0x2F0
 };
 struct D2PetDebugData
 {
@@ -1062,14 +1054,14 @@ static void sub_0000000140DAE210(Object_140DAE210* pArg1, Object_140DAE210_1* pA
             sub_0000000140B15870(pLocal42, pLocal44, nLocal43, nLocal20);
             if (!pLocal39->n00)
             {
-                clear(&tLocal40);
+                sub_00000001403965F0(&tLocal40);
                 sub_00000001404109E0(&tLocal40, (void*)"DesecrateDiff#HTMinionMonster%d", nLocal37);
                 void* pLocal45 = pArg1->p00;
                 int nLocal46 = pLocal39->n08;
                 void* pLocal47 = sub_000000014033DC20(&tLocal40);
                 sub_0000000140B15870(pLocal45, pLocal47, nLocal46, nLocal20);
             }
-            clear(&tLocal40);
+            sub_00000001403965F0(&tLocal40);
             sub_00000001404109E0(&tLocal40, (void*)"DesecrateDiff#HTAlwaysInclude%d", nLocal37);
             void* pLocal48 = pArg1->p00;
             unsigned char nLocal49 = pLocal39->n04;
@@ -1077,20 +1069,20 @@ static void sub_0000000140DAE210(Object_140DAE210* pArg1, Object_140DAE210_1* pA
             sub_0000000140B157D0(pLocal48, pLocal50, nLocal49, nLocal20);
             if (!pLocal39->n04)
             {
-                clear(&tLocal40);
+                sub_00000001403965F0(&tLocal40);
                 sub_00000001404109E0(&tLocal40, (void*)"DesecrateDiff#HTMinionChance%d", nLocal37);
                 void* pLocal51 = pArg1->p00;
                 int nLocal52 = pLocal39->n0C;
                 void* pLocal53 = sub_000000014033DC20(&tLocal40);
                 sub_0000000140B15870(pLocal51, pLocal53, nLocal52, nLocal20);
             }
-            clear(&tLocal40);
+            sub_00000001403965F0(&tLocal40);
             sub_00000001404109E0(&tLocal40, (void*)"DesecrateDiff#HTMinionMin%d", nLocal37);
             void* pLocal54 = pArg1->p00;
             int nLocal55 = pLocal39->n10;
             void* pLocal56 = sub_000000014033DC20(&tLocal40);
             sub_0000000140B15870(pLocal54, pLocal56, nLocal55, nLocal20);
-            clear(&tLocal40);
+            sub_00000001403965F0(&tLocal40);
             sub_00000001404109E0(&tLocal40, (void*)"DesecrateDiff#HTMinionMax%d", nLocal37);
             void* pLocal57 = pArg1->p00;
             int nLocal58 = pLocal39->n14;
@@ -1119,7 +1111,7 @@ static void sub_0000000140DAE210(Object_140DAE210* pArg1, Object_140DAE210_1* pA
             sub_0000000140B15870(pLocal70, (void*)"DesecrateDiff#HTUniqueModBoostBehavior%d", nLocal71, nLocal20);
             if (!pLocal64->n08)
             {
-                clear(&tLocal65);
+                sub_00000001403965F0(&tLocal65);
                 sub_00000001404109E0(&tLocal65, (void*)"DesecrateDiff#HTUniqueModBoostBoost%d", nLocal62);
                 void* pLocal72 = pArg1->p00;
                 int nLocal73 = pLocal64->n04;

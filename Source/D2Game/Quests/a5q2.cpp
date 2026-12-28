@@ -9,7 +9,7 @@
 #include "D2Game/QuestsPrivate.h"
 
 
-struct D2QuestDataStrc_in10AE0;
+struct D2QuestDataStrc_a5q2;
 struct Game;
 struct Object_14090BA80;
 struct Object_1409F7650_1;
@@ -54,7 +54,7 @@ struct Unit;
 enum class Byte : unsigned char {};
 
 typedef bool (*Fn_140E10E30)(void*);
-struct D2QuestDataStrc_in10AE0
+struct D2QuestDataStrc_a5q2
 {
     char _unk0x00[0x8];
     D2GameStrc* pGame;                      // 0x08
@@ -878,7 +878,7 @@ void ACT5Q2_Callback08_MonsterKilled(D2QuestDataStrc* pArg1, Object_140E107C0_1*
 // 0x0000000140E10AE0
 void ACT5Q2_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg2)
 {
-    D2QuestDataStrc_in10AE0* pLocal1 = ((D2QuestDataStrc_in10AE0*)pArg1);
+    D2QuestDataStrc_a5q2* pLocal1 = ((D2QuestDataStrc_a5q2*)pArg1);
     int nLocal2 = pArg2->nOldLevelId;
     int nLocal3 = pArg2->nNewLevelId;
     if (nLocal3 >= 111 && nLocal3 <= 112 && pLocal1->bNotIntro && pLocal1->nC8 < 5)
@@ -886,13 +886,13 @@ void ACT5Q2_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg
         unsigned char nLocal4 = 0;
         if (pLocal1->fState == 1 || pLocal1->fState == 2)
         {
-            ((void(*)(D2QuestDataStrc_in10AE0*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q2.cpp", 567);
+            ((void(*)(D2QuestDataStrc_a5q2*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q2.cpp", 567);
             nLocal4 = 1;
         }
         if (!pLocal1->n13)
         {
             pLocal1->nStatusFlags = 0;
-            ((void(*)(D2QuestDataStrc_in10AE0*, int, UNIT*, int (*)(D2GameStrc*, UNIT*, void*), bool))QUESTS_UnitIterate)(pLocal1, 1, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT5Q2_UnitIterate_StatusCyclerEx, true);
+            ((void(*)(D2QuestDataStrc_a5q2*, int, UNIT*, int (*)(D2GameStrc*, UNIT*, void*), bool))QUESTS_UnitIterate)(pLocal1, 1, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT5Q2_UnitIterate_StatusCyclerEx, true);
             pLocal1->ap270[2] = nullptr;
             nLocal4 = 1;
         }
@@ -908,12 +908,12 @@ void ACT5Q2_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg
             void* pLocal5 = ((void*(*)(void*, void*))sub_0000000140BC9360)((*(void**)&pArg2->ptGame), (*(void**)&pArg2->hPlayer));
             if (sub_00000001409A5180(pLocal5, pLocal1->nQuestFlag, 0) == 1 || sub_00000001409A5180(pLocal5, pLocal1->nQuestFlag, 1) == 1)
                 return;
-            ((void(*)(D2QuestDataStrc_in10AE0*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q2.cpp", 594);
+            ((void(*)(D2QuestDataStrc_a5q2*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q2.cpp", 594);
             ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pLocal1->pGame, 0, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140E0FD50);
             if (!pLocal1->n13 && pLocal1->bNotIntro && pLocal1->nC8 < 5)
             {
                 pLocal1->nStatusFlags = 0;
-                ((void(*)(D2QuestDataStrc_in10AE0*, int, UNIT*, int (*)(D2GameStrc*, UNIT*, void*), bool))QUESTS_UnitIterate)(pLocal1, 1, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT5Q2_UnitIterate_StatusCyclerEx, true);
+                ((void(*)(D2QuestDataStrc_a5q2*, int, UNIT*, int (*)(D2GameStrc*, UNIT*, void*), bool))QUESTS_UnitIterate)(pLocal1, 1, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT5Q2_UnitIterate_StatusCyclerEx, true);
                 pLocal1->ap270[2] = nullptr;
             }
         }

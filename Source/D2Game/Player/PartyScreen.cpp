@@ -442,7 +442,7 @@ bool PARTYSCREEN_ToggleHostile(void* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4)
         {
             PLAYERLIST_SetHostileDelay(pArg2, pArg3, &((Object_140F25590*)((unsigned long long(*)())sub_0000000143701610)())->nEA60);
             PARTYSCREEN_OpenHostilityWithPlayerOrParty(pArg1, pArg2, pArg3);
-            PLAYER_RemoveTownPortal((Object_140C9ED20*)pArg1, pArg2);
+            PLAYER_RemoveTownPortal((D2GameStrc*)pArg1, pArg2);
         }
     }
     else

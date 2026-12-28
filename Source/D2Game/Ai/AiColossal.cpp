@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <new>
 #include "D2Common/CmnAccess.h"
+#include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Assert.h"
 #include "D2Common/CmnRand.h"
@@ -23,28 +24,17 @@
         static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
         __VA_ARGS__ }() && (__debugbreak(), 0)))
 
-struct D2AiControlStrc;
-struct D2AiTickStrc;
 struct D2AssertSite;
 struct D2DynamicPathStrc;
 struct D2LinkCollideStrc;
-struct D2MissilesTxt;
 struct D2ModeChangeStrc;
 struct D2MonStats2Txt;
-struct D2MonStatsTxt;
-struct D2SkillStrc;
-struct D2SkillStrc_in973A0;
-struct D2SkillsTxt_in973A0;
-struct D2SkillsTxt_in97DF0;
-struct D2SkillsTxt_in989D0;
-struct D2SkillsTxt_in9AA50;
 struct IAllocator_415AEB00;
 struct Object_140385240;
 struct Object_140696260;
 struct Object_140696260_1;
 struct Object_1409D5AE0;
 struct Object_140BF58D0;
-struct Object_140C9ED20;
 struct Object_140D81190;
 struct Object_140D812D0;
 struct Object_140E416B0_1;
@@ -126,18 +116,6 @@ struct Object_140E9DD50_1;
 
 
 typedef int (*D2TargetFilter)(UNIT* hUnit, UNIT* hTarget);
-struct D2AiTickStrc
-{
-    D2AiControlStrc* ptAiControl;           // 0x00
-    char _unk0x08[0x8];
-    UNIT* hTarget;                          // 0x10
-    char _unk0x18[0x8];
-    int nDistance;                          // 0x20
-    int bCombat;                            // 0x24
-    D2MonStatsTxt* ptStats;                 // 0x28
-    D2MonStats2Txt* ptStats2;               // 0x30
-    unsigned char nDifficulty;              // 0x38
-};
 struct D2LinkCollideStrc
 {
     int nSize;                              // 0x00
@@ -145,13 +123,6 @@ struct D2LinkCollideStrc
     int n08;                                // 0x08
 
     D2LinkCollideStrc();   // 0x0000000140C507A0
-};
-struct D2MissilesTxt
-{
-    char _unk0x00[0xBC];
-    int dwRangeCalc;                        // 0xBC
-    char _unk0xC0[0xF2];
-    unsigned char nSize;                    // 0x1B2
 };
 struct D2ModeChangeStrc
 {
@@ -163,176 +134,6 @@ struct D2ModeChangeStrc
     unsigned char b20;                      // 0x20
     unsigned char nSpeed;                   // 0x21
     int n24;                                // 0x24
-};
-struct D2MonStatsTxt
-{
-    char _unk0x00[0x70];
-    short nMissile1;                        // 0x70
-    short nMissile2;                        // 0x72
-    char _unk0x74[0x15];
-    unsigned char nThreat;                  // 0x89
-    char _unk0x8A[0x6];
-    short anAiParams1[3];                   // 0x90
-    short anAiParams2[3];                   // 0x96
-    short anAiParams3[3];                   // 0x9C
-    short anAiParams4[3];                   // 0xA2
-    short anAiParams5[3];                   // 0xA8
-    short anAiParams6[3];                   // 0xAE
-    short anAiParams7[3];                   // 0xB4
-    char _unk0xBA[0x42];
-    short anLevels[3];                      // 0xFC
-    char _unk0x102[0xC2];
-    short nSkills[8];                       // 0x1C4
-    char nSkillModes[8];                    // 0x1D4
-};
-struct D2SkillStrc
-{
-    char _unk0x00[0x2C];
-    int n2C;                                // 0x2C
-    int _unk0x30;
-    unsigned char quantity;                 // 0x34
-    void* p38;                              // 0x38
-    char _unk0x40[0xC];
-    int nOwnerGUID;                         // 0x4C
-    int _unk0x50;
-    int n54;                                // 0x54
-};
-struct D2SkillStrc_in973A0
-{
-    char _unk0x00[0x38];
-    void (*pfnDone)(D2GameStrc* ptGame, UNIT* hUnit);   // 0x38
-};
-struct D2SkillsTxt_in973A0
-{
-    char _unk0x00[0x24];
-    unsigned char anFlags[8];               // 0x24
-    char _unk0x2C[0x22];
-    short wSrvDoFunc;                       // 0x4E
-    char _unk0x50[0x16];
-    short nSrvMissile;                      // 0x66
-    short anSrvMissiles[3];                 // 0x68
-    char _unk0x6E[0x6];
-    short anAuraStats[6];                   // 0x74
-    int _unk0x80;
-    int dwAuraRangeCalc;                    // 0x84
-    char _unk0x88[0x18];
-    short nAuraState;                       // 0xA0
-    short nAuraTargetState;                 // 0xA2
-    char _unk0xA4[0x6C];
-    short nSummonClass;                     // 0x110
-    char nPetType;                          // 0x112
-    int nPetMax;                            // 0x114
-    char _unk0x118[0x78];
-    int anParams[8];                        // 0x190
-    char _unk0x1B0[0x64];
-    short nAiRating;                        // 0x214
-    char _unk0x216[0x1A];
-    unsigned char nAiBonus;                 // 0x230
-    int dwCost1Calc;                        // 0x234
-    char _unk0x238[0x4C];
-    unsigned char n284;                     // 0x284
-    char _unk0x285[0x53];
-    unsigned char nAiKind;                  // 0x2D8
-    short n2DA;                             // 0x2DA
-};
-struct D2SkillsTxt_in97DF0
-{
-    char _unk0x00[0x24];
-    unsigned char anFlags[8];               // 0x24
-    char _unk0x2C[0x22];
-    short wSrvDoFunc;                       // 0x4E
-    char _unk0x50[0x16];
-    short nSrvMissile;                      // 0x66
-    short anSrvMissiles[3];                 // 0x68
-    char _unk0x6E[0x6];
-    short anAuraStats[6];                   // 0x74
-    int _unk0x80;
-    int dwAuraRangeCalc;                    // 0x84
-    char _unk0x88[0x18];
-    short nAuraState;                       // 0xA0
-    short nAuraTargetState;                 // 0xA2
-    char _unk0xA4[0x6C];
-    short nSummonClass;                     // 0x110
-    char nPetType;                          // 0x112
-    int nPetMax;                            // 0x114
-    char _unk0x118[0x78];
-    int anParams[8];                        // 0x190
-    char _unk0x1B0[0x64];
-    short nAiRating;                        // 0x214
-    char _unk0x216[0x1A];
-    unsigned char nAiBonus;                 // 0x230
-    int dwCost1Calc;                        // 0x234
-    char _unk0x238[0x4C];
-    unsigned char n284;                     // 0x284
-    char _unk0x285[0x53];
-    unsigned char nAiKind;                  // 0x2D8
-    short n2DA;                             // 0x2DA
-};
-struct D2SkillsTxt_in989D0
-{
-    char _unk0x00[0x24];
-    unsigned char anFlags[8];               // 0x24
-    char _unk0x2C[0x22];
-    short wSrvDoFunc;                       // 0x4E
-    char _unk0x50[0x16];
-    short nSrvMissile;                      // 0x66
-    short anSrvMissiles[3];                 // 0x68
-    char _unk0x6E[0x6];
-    short anAuraStats[6];                   // 0x74
-    int _unk0x80;
-    int dwAuraRangeCalc;                    // 0x84
-    char _unk0x88[0x18];
-    short nAuraState;                       // 0xA0
-    short nAuraTargetState;                 // 0xA2
-    char _unk0xA4[0x6C];
-    short nSummonClass;                     // 0x110
-    char nPetType;                          // 0x112
-    int nPetMax;                            // 0x114
-    char _unk0x118[0x78];
-    int anParams[8];                        // 0x190
-    char _unk0x1B0[0x64];
-    short nAiRating;                        // 0x214
-    char _unk0x216[0x1A];
-    unsigned char nAiBonus;                 // 0x230
-    int dwCost1Calc;                        // 0x234
-    char _unk0x238[0x4C];
-    unsigned char n284;                     // 0x284
-    char _unk0x285[0x53];
-    unsigned char nAiKind;                  // 0x2D8
-    short n2DA;                             // 0x2DA
-};
-struct D2SkillsTxt_in9AA50
-{
-    char _unk0x00[0x24];
-    unsigned char anFlags[8];               // 0x24
-    char _unk0x2C[0x22];
-    short wSrvDoFunc;                       // 0x4E
-    char _unk0x50[0x16];
-    short nSrvMissile;                      // 0x66
-    short anSrvMissiles[3];                 // 0x68
-    char _unk0x6E[0x6];
-    short anAuraStats[6];                   // 0x74
-    int _unk0x80;
-    int dwAuraRangeCalc;                    // 0x84
-    char _unk0x88[0x18];
-    short nAuraState;                       // 0xA0
-    short nAuraTargetState;                 // 0xA2
-    char _unk0xA4[0x6C];
-    short nSummonClass;                     // 0x110
-    char nPetType;                          // 0x112
-    int nPetMax;                            // 0x114
-    char _unk0x118[0x78];
-    int anParams[8];                        // 0x190
-    char _unk0x1B0[0x64];
-    short nAiRating;                        // 0x214
-    char _unk0x216[0x1A];
-    unsigned char nAiBonus;                 // 0x230
-    int dwCost1Calc;                        // 0x234
-    char _unk0x238[0x4C];
-    unsigned char n284;                     // 0x284
-    char _unk0x285[0x53];
-    unsigned char nAiKind;                  // 0x2D8
-    short n2DA;                             // 0x2DA
 };
 struct Object_140D81190
 {
@@ -804,7 +605,7 @@ void sub_0000000140E96DC0(Object_140D81190* pArg1)
     {
         if (pLocal1->an0C[nLocal2] != 0 && !sub_0000000140E9A100(pArg1, pLocal1->an0C[nLocal2]))
             SUNITINACTIVE_DeleteSingleListNode(pArg1, 1, (unsigned short)(nLocal2 + 745), 4);
-        UNIT* pLocal3 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 2, pLocal1->an00[nLocal2]);
+        UNIT* pLocal3 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)pArg1, 2, pLocal1->an00[nLocal2]);
         if (pLocal3)
             UNITS_ChangeAnimMode(pLocal3, 0);
         pLocal1->an18[nLocal2] = 0;
@@ -824,7 +625,7 @@ void sub_0000000140E96DC0(Object_140D81190* pArg1)
     pLocal1->n70 = 0;
     pLocal1->nC0 = -1;
     pLocal1->n24 = 0;
-    UNIT* pLocal8 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 2, pLocal1->n28);
+    UNIT* pLocal8 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)pArg1, 2, pLocal1->n28);
     if (pLocal8)
         UNITS_ChangeAnimMode(pLocal8, pLocal1->n24);
 }
@@ -847,7 +648,7 @@ void sub_0000000140E96FF0(Object_140E96FF0_1* pArg1, UNIT* pArg2)
         for (; pLocal4 != pLocal5; pLocal4 = pLocal4 + 1)
         {
             Object_140E96FF0_4* pLocal6 = (Object_140E96FF0_4*)pLocal4;
-            void* pLocal7 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 1, pLocal6->n00);
+            void* pLocal7 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 1, pLocal6->n00);
             if (!pLocal7)
             {
                 continue;
@@ -874,7 +675,7 @@ void sub_0000000140E96FF0(Object_140E96FF0_1* pArg1, UNIT* pArg2)
     }
     if (pArg1->n1A680)
     {
-        void* pLocal14 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 1, ((Object_140E96FF0_6*)sub_0000000140E9CD40(&pArg1->n1A640))->n00);
+        void* pLocal14 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 1, ((Object_140E96FF0_6*)sub_0000000140E9CD40(&pArg1->n1A640))->n00);
         if (pLocal14)
         {
             sub_00000001409F4550(pLocal14, 0);
@@ -927,10 +728,10 @@ void AICOLOSSAL_Think_Leaper(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTi
     if (AiHasSkill(hUnit, ptStats->nSkills[3]))
     {
 #line 699 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
-        D2SkillsTxt_in973A0* ptSkill = ((D2SkillsTxt_in973A0*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, ptStats->nSkills[3]));
+        D2SkillsTxt* ptSkill = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, ptStats->nSkills[3]));
 #line 700 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
         D2_ASSERT(ptSkill);
-        if (ptSkill && !StatsGetState(hUnit, ptSkill->nAuraState) && sub_0000000140CC7D20(ptGame, hUnit, ptStats->nSkillModes[3], ptStats->nSkills[3], hTarget, 0, 0, 0))
+        if (ptSkill && !StatsGetState(hUnit, ptSkill->wAuraState) && sub_0000000140CC7D20(ptGame, hUnit, ptStats->nSkillModes[3], ptStats->nSkills[3], hTarget, 0, 0, 0))
             return;
     }
     if (sub_0000000140E9A770(ptGame, hUnit, ptTick, nFrame))
@@ -949,25 +750,25 @@ void AICOLOSSAL_Think_Leaper(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTi
             break;
         if (sub_0000000140E9DCF0(hUnit, 1))
         {
-            D2SkillStrc_in973A0* ptSummon = ((D2SkillStrc_in973A0*)SKILLS_GetHighestLevelSkillFromUnitAndId(hUnit, ptStats->nSkills[1], 0));
+            D2SkillStrc* ptSummon = SKILLS_GetHighestLevelSkillFromUnitAndId(hUnit, ptStats->nSkills[1], 0);
             if (ptSummon)
             {
                 int nMaxSummoned = ptStats->anAiParams6[2];
                 int nSummoned = sub_0000000140E9DC40((Object_140E9DC40_1*)ptGame, hUnit);
-                if (nSummoned < nMaxSummoned && sub_0000000140E416B0(ptGame, hUnit, 748, (D2SkillStrc*)ptSummon))
+                if (nSummoned < nMaxSummoned && sub_0000000140E416B0(ptGame, hUnit, 748, ptSummon))
                     sub_0000000140E9DD50((Object_140E9DD50_1*)ptGame, hUnit, 1);
             }
-            D2SkillsTxt_in973A0* ptSkillsTxt = ((D2SkillsTxt_in973A0*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, ptStats->nSkills[0]));
+            D2SkillsTxt* ptSkillsTxt = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, ptStats->nSkills[0]));
             if (ptSkillsTxt)
             {
-                int nChance = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->anParams[4]), ptStats->nSkills[0], ptStats->anLevels[0]);
+                int nChance = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(((int*)&ptSkillsTxt->dwCalc)[4]), ptStats->nSkills[0], ptStats->awLevel[0]);
                 int nRoll = sub_0000000140491090(UNITS_GetSeed(hUnit), 100);
                 bool bSuccess = nRoll < nChance ? true : false;
                 sub_0000000140BC6210(ptGame, hUnit, nullptr, "Escalation 2 Skill Success", nRoll, "<", nChance, bSuccess);
                 if (bSuccess)
                 {
-                    int nCount = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->anParams[6]), ptStats->nSkills[0], ptStats->anLevels[0]);
-                    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->anParams[3]), ptStats->nSkills[0], ptStats->anLevels[0]);
+                    int nCount = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(((int*)&ptSkillsTxt->dwCalc)[6]), ptStats->nSkills[0], ptStats->awLevel[0]);
+                    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(((int*)&ptSkillsTxt->dwCalc)[3]), ptStats->nSkills[0], ptStats->awLevel[0]);
                     sub_0000000140E42AB0(ptGame, hUnit, nCount, nRange);
                 }
             }
@@ -980,11 +781,11 @@ void AICOLOSSAL_Think_Leaper(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTi
         int nDivisor = nLength ? nLength : 1;
         nOffsetX = nOffsetX * ptStats->anAiParams4[2] / nDivisor;
         nOffsetY = nOffsetY * ptStats->anAiParams4[2] / nDivisor;
-        D2SkillStrc_in973A0* ptLeap = ((D2SkillStrc_in973A0*)SKILLS_GetHighestLevelSkillFromUnitAndId(hUnit, ptStats->nSkills[0], 0));
-        ptLeap->pfnDone = ((void(*)(D2GameStrc*, UNIT*))sub_0000000140E9A6F0);
+        D2SkillStrc* ptLeap = SKILLS_GetHighestLevelSkillFromUnitAndId(hUnit, ptStats->nSkills[0], 0);
+        (*(void (**)(D2GameStrc*, UNIT*))&ptLeap->pfnDone) = ((void(*)(D2GameStrc*, UNIT*))sub_0000000140E9A6F0);
         D2ModeChangeStrc tModeChange;
         MONSTERMODE_GetModeChangeInfo(hUnit, ptStats->nSkillModes[0], &tModeChange);
-        UNITS_SetUsedSkill(hUnit, (D2SkillStrc*)ptLeap, GameGetNextCastId(ptGame));
+        UNITS_SetUsedSkill(hUnit, ptLeap, GameGetNextCastId(ptGame));
         PATH_SetStepNum((D2DynamicPathStrc*)(UnitGetPath(hUnit)), (unsigned char)true);
         tModeChange.nX = nTargetX + nOffsetX;
         tModeChange.nY = nTargetY + nOffsetY;
@@ -1036,19 +837,19 @@ void AICOLOSSAL_Think_Caster(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTi
     if (AiHasSkill(hUnit, ptStats->nSkills[2]))
     {
 #line 877 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
-        D2SkillsTxt_in97DF0* ptSkill = ((D2SkillsTxt_in97DF0*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, ptStats->nSkills[2]));
+        D2SkillsTxt* ptSkill = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, ptStats->nSkills[2]));
 #line 878 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
         D2_ASSERT(ptSkill);
-        if (ptSkill && !StatsGetState(hUnit, ptSkill->nAuraState) && sub_0000000140CC7D20(ptGame, hUnit, ptStats->nSkillModes[2], ptStats->nSkills[2], hTarget, 0, 0, 0))
+        if (ptSkill && !StatsGetState(hUnit, ptSkill->wAuraState) && sub_0000000140CC7D20(ptGame, hUnit, ptStats->nSkillModes[2], ptStats->nSkills[2], hTarget, 0, 0, 0))
             return;
     }
     if (sub_0000000140E9DCF0(hUnit, 2) && AiHasSkill(hUnit, ptStats->nSkills[3]))
     {
 #line 892 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
-        D2SkillsTxt_in97DF0* ptSkill = ((D2SkillsTxt_in97DF0*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, ptStats->nSkills[3]));
+        D2SkillsTxt* ptSkill = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, ptStats->nSkills[3]));
 #line 893 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
         D2_ASSERT(ptSkill);
-        if (ptSkill && !StatsGetState(hUnit, ptSkill->nAuraState) && sub_0000000140CC7D20(ptGame, hUnit, ptStats->nSkillModes[3], ptStats->nSkills[3], hTarget, 0, 0, 0))
+        if (ptSkill && !StatsGetState(hUnit, ptSkill->wAuraState) && sub_0000000140CC7D20(ptGame, hUnit, ptStats->nSkillModes[3], ptStats->nSkills[3], hTarget, 0, 0, 0))
             return;
     }
     if (sub_0000000140E9D630(ptGame, hUnit, ptStats, (unsigned long long)4))
@@ -1067,12 +868,12 @@ void AICOLOSSAL_Think_Caster(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTi
         int nSkillId = ptStats->nSkills[0];
         if (nSkillId <= 0)
             break;
-        D2SkillsTxt_in97DF0* ptSkillsTxt = ((D2SkillsTxt_in97DF0*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId));
+        D2SkillsTxt* ptSkillsTxt = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId));
         if (!ptSkillsTxt)
             break;
-        if (ptSkillsTxt->nAuraState > 0 && ptSkillsTxt->nAuraState <= DataTablesGetNumStates(ptGame->gameVersion) && StatsGetState(hUnit, ptSkillsTxt->nAuraState))
+        if (ptSkillsTxt->wAuraState > 0 && ptSkillsTxt->wAuraState <= DataTablesGetNumStates(ptGame->gameVersion) && StatsGetState(hUnit, ptSkillsTxt->wAuraState))
             break;
-        if (ptSkillsTxt->nAuraTargetState > 0 && ptSkillsTxt->nAuraTargetState <= DataTablesGetNumStates(ptGame->gameVersion) && hTarget && StatsGetState(hTarget, ptSkillsTxt->nAuraTargetState))
+        if (ptSkillsTxt->wAuraTargetState > 0 && ptSkillsTxt->wAuraTargetState <= DataTablesGetNumStates(ptGame->gameVersion) && hTarget && StatsGetState(hTarget, ptSkillsTxt->wAuraTargetState))
             break;
         if (sub_0000000140491090(pSeed, 100) >= ptStats->anAiParams3[2])
             break;
@@ -1167,10 +968,10 @@ void sub_0000000140E989D0(D2GameStrc* pArg1, void* pArg2, D2AiTickStrc* pArg3)
     }
     if (AiHasSkill((UNIT*)pArg2, (short)pLocal1->a1C4[2]))
     {
-        D2SkillsTxt_in989D0* ptSkill = (D2SkillsTxt_in989D0*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, (short)pLocal1->a1C4[2]);
+        D2SkillsTxt* ptSkill = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, (short)pLocal1->a1C4[2]);
 #line 1113 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
         D2_ASSERT_TEXT(ptSkill, "ptSkill");
-        if (ptSkill && !StatsGetState((UNIT*)pArg2, ptSkill->nAuraState) && sub_0000000140CC7D20(pArg1, (UNIT*)pArg2, pLocal1->a1D4[2], (short)pLocal1->a1C4[2], (UNIT*)pLocal5, 0, 0, 0))
+        if (ptSkill && !StatsGetState((UNIT*)pArg2, ptSkill->wAuraState) && sub_0000000140CC7D20(pArg1, (UNIT*)pArg2, pLocal1->a1D4[2], (short)pLocal1->a1C4[2], (UNIT*)pLocal5, 0, 0, 0))
         {
             return;
         }
@@ -1275,7 +1076,7 @@ void sub_0000000140E992B0(Object_140E992B0_3* pArg1, void* pArg2, Object_140E992
     D2_ASSERT_TEXT(hSummonSkill, "hSummonSkill");
     if (hSummonSkill)
     {
-        hSummonSkill->p38 = (void*)((void(*)(Object_140E9A6F0*, void*))sub_0000000140E9A6F0);
+        hSummonSkill->pfnDone = (void*)((void(*)(Object_140E9A6F0*, void*))sub_0000000140E9A6F0);
     }
     bool nLocal5 = sub_0000000140E9BB70(sub_0000000140CC7920(&pArg1->n1A640), sub_0000000140CC7960(&pArg1->n1A640), &nLocal1) == sub_0000000140CC7960(&pArg1->n1A640);
     if (nLocal5)
@@ -1600,10 +1401,10 @@ static void sub_0000000140E9AA50(UNIT* pArg1, D2AiTickStrc* pArg2)
     D2MonStatsTxt* pLocal1 = pArg2->ptStats;
     int nLocal2 = ((short*)&pLocal1->nSkills)[5];
     unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg1);
-    D2SkillsTxt_in9AA50* ptSkill = (D2SkillsTxt_in9AA50*)SKILLS_GetSkillsTxtRecord(nLocal3, nLocal2);
+    D2SkillsTxt* ptSkill = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal3, nLocal2);
 #line 628 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
     D2_ASSERT(ptSkill);
-    if (ptSkill && !StatsGetState(pArg1, ptSkill->nAuraState))
+    if (ptSkill && !StatsGetState(pArg1, ptSkill->wAuraState))
         D2GAME_AssignSkill(pArg1, 0, ((short*)&pLocal1->nSkills)[5], -1);
 }
 

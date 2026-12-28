@@ -21,7 +21,6 @@
 
 struct D2InventoryStrc;
 struct Object_140A70680;
-struct Object_140C9ED20;
 struct Object_140D866F0;
 struct Object_140D867D0;
 struct Object_140D867D0_1;
@@ -286,11 +285,11 @@ struct VerifySite
 
 
 
-void PARTY_IteratePartyMembersInSameLevel(Object_140C9ED20* pArg1, UNIT* pArg2, Fn_140D87110 pArg3, void* pArg4);   // 0x0000000140D87110
+void PARTY_IteratePartyMembersInSameLevel(D2GameStrc* pArg1, UNIT* pArg2, Fn_140D87110 pArg3, void* pArg4);   // 0x0000000140D87110
 // iblis: differs the caller's types
 
 static int sub_0000000140D877A0(D2GameStrc* pArg1);
-static void sub_0000000140D87870(Object_140C9ED20* pArg1, Object_140D87870* ptParty);
+static void sub_0000000140D87870(D2GameStrc* pArg1, Object_140D87870* ptParty);
 static void* PARTY_FindParty(D2GameStrc* pArg1, unsigned short nArg2);
 static int sub_0000000140D87A40(Object_140D87A40* ptParty, int nArg2);
 static void sub_0000000140D87AD0(void* pArg1, void* pArg2, void* pArg3);
@@ -380,7 +379,7 @@ void PARTY_RemoveParty(D2GameStrc* pArg1, unsigned short nArg2)
                 pLocal2->p10 = pLocal1->p10;
             else
                 ptSystem->p08 = pLocal1->p10;
-            sub_0000000140D87870((Object_140C9ED20*)pArg1, (Object_140D87870*)pLocal1);
+            sub_0000000140D87870(pArg1, (Object_140D87870*)pLocal1);
             break;
         }
         pLocal2 = pLocal1;
@@ -389,10 +388,10 @@ void PARTY_RemoveParty(D2GameStrc* pArg1, unsigned short nArg2)
 }
 
 // 0x0000000140D86B00
-int PARTY_AddPlayerToParty(Object_140C9ED20* pArg1, unsigned short nArg2, UNIT* hPlayer)
+int PARTY_AddPlayerToParty(D2GameStrc* pArg1, unsigned short nArg2, UNIT* hPlayer)
 {
     void* pLocal1 = nullptr;
-    Object_140D86B00* ptParty = (Object_140D86B00*)PARTY_FindParty((D2GameStrc*)pArg1, nArg2);
+    Object_140D86B00* ptParty = (Object_140D86B00*)PARTY_FindParty(pArg1, nArg2);
     Object_140D86B00_1* ptNode = nullptr;
     int nLocal2 = UnitGetIdEx(hPlayer, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp", 247);
     if (!ptParty || UnitGetType(hPlayer))
@@ -489,7 +488,7 @@ int PARTY_GetPartyMemberCount(void* pArg1, unsigned short nArg2)
 int sub_0000000140D86F40(D2GameStrc* pGame, UNIT* pUnit)
 {
     int nCount = 0;
-    ((void(*)(D2GameStrc*, UNIT*, void (*)(), int*))PARTY_IteratePartyMembersInSameLevel)(pGame, pUnit, (void (*)())((void(*)())sub_0000000140D87B40), &nCount);
+    PARTY_IteratePartyMembersInSameLevel(pGame, pUnit, (Fn_140D87110)(void (*)())((void(*)())sub_0000000140D87B40), &nCount);
     return nCount;
 }
 
@@ -504,7 +503,7 @@ int PARTY_AddLivingMemberLevelCallback(void* pArg1, void* pArg2)
     }
     else
     {
-        PARTY_IteratePartyMembersInSameLevel((Object_140C9ED20*)pArg1, (UNIT*)pArg2, (Fn_140D87110)((void(*)(void*,void*,void*))sub_0000000140D87AD0), &tLocal1);
+        PARTY_IteratePartyMembersInSameLevel((D2GameStrc*)pArg1, (UNIT*)pArg2, (Fn_140D87110)((void(*)(void*,void*,void*))sub_0000000140D87AD0), &tLocal1);
     }
     return tLocal1.n00;
 }
@@ -526,7 +525,7 @@ void PARTY_IteratePartyMembers(void* pArg1, unsigned short nArg2, void* pArg3, v
     Object_140D86FF0_1* pLocal2 = (Object_140D86FF0_1*)pLocal1->p08;
     while (pLocal2)
     {
-        void* hUnit = SUNIT_GetServerUnit((Object_140C9ED20*)pArg1, 0, pLocal2->n00);
+        void* hUnit = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 0, pLocal2->n00);
 #line 431 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
         D2_ASSERT_TEXT(hUnit, "hUnit");
         if (hUnit)
@@ -538,7 +537,7 @@ void PARTY_IteratePartyMembers(void* pArg1, unsigned short nArg2, void* pArg3, v
 }
 
 // 0x0000000140D87110
-void PARTY_IteratePartyMembersInSameLevel(Object_140C9ED20* pArg1, UNIT* pArg2, Fn_140D87110 pArg3, void* pArg4)
+void PARTY_IteratePartyMembersInSameLevel(D2GameStrc* pArg1, UNIT* pArg2, Fn_140D87110 pArg3, void* pArg4)
 {
     ROOM* pLocal1 = UnitGetRoom(pArg2);
     if (!pLocal1)
@@ -553,7 +552,7 @@ void PARTY_IteratePartyMembersInSameLevel(Object_140C9ED20* pArg1, UNIT* pArg2, 
         pArg3(pArg1, pArg2, pArg4);
         return;
     }
-    Object_140D87110* pLocal4 = (Object_140D87110*)PARTY_FindParty((D2GameStrc*)pArg1, nLocal3);
+    Object_140D87110* pLocal4 = (Object_140D87110*)PARTY_FindParty(pArg1, nLocal3);
     if (!pLocal4)
         return;
     Object_140D87110_1* pLocal5 = pLocal4->p08;
@@ -601,7 +600,7 @@ int sub_0000000140D872D0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
     Object_140D872D0_1* pLocal8 = pLocal5->p08;
     while (pLocal8)
     {
-        UNIT* pLocal9 = (UNIT*)SUNIT_GetServerUnit((Object_140C9ED20*)pArg1, 0, pLocal8->n00);
+        UNIT* pLocal9 = (UNIT*)SUNIT_GetServerUnit(pArg1, 0, pLocal8->n00);
         if (pLocal9 && pLocal9 != pArg2)
         {
             ROOM* pLocal10 = UnitGetRoom(pLocal9);
@@ -637,7 +636,7 @@ void PARTY_SynchronizeWithClient(D2GameStrc* pArg1, UNIT* pArg2)
     Object_140D87550_1* pLocal4 = pLocal3->p08;
     while (pLocal4)
     {
-        UNIT* pLocal5 = SUNIT_GetServerUnit((Object_140C9ED20*)pArg1, 0, pLocal4->n00);
+        UNIT* pLocal5 = SUNIT_GetServerUnit(pArg1, 0, pLocal4->n00);
         if (pLocal5 && pLocal5 != pArg2)
             SCMD_SendUnitLifeAndPositionUpdate(pLocal1, pLocal5);
         pLocal4 = pLocal4->p08;
@@ -707,7 +706,7 @@ static int sub_0000000140D877A0(D2GameStrc* pArg1)
 }
 
 // 0x0000000140D87870
-static void sub_0000000140D87870(Object_140C9ED20* pArg1, Object_140D87870* ptParty)
+static void sub_0000000140D87870(D2GameStrc* pArg1, Object_140D87870* ptParty)
 {
 #line 146 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
     D2_ASSERT(ptParty);

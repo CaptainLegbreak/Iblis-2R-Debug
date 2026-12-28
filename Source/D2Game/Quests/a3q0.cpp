@@ -8,7 +8,6 @@
 
 
 struct D2MapAIStrc;
-struct Object_140C9ED20;
 struct Object_140F31E60;
 struct Object_140F31E60_1;
 struct Object_140F32020;
@@ -86,7 +85,7 @@ void sub_0000000140F31E60(Object_140F31E60* pArg1)
         UNIT* pLocal4;
         if (pLocal2->n00)
         {
-            pLocal4 = (UNIT*)((void*(*)(Object_140C9ED20*, int, int))SUNIT_GetServerUnit)((Object_140C9ED20*)pArg1->p00, 1, pLocal2->n0C);
+            pLocal4 = (UNIT*)((void*(*)(D2GameStrc*, int, int))SUNIT_GetServerUnit)((D2GameStrc*)pArg1->p00, 1, pLocal2->n0C);
             if (pLocal4)
                 return;
             else
@@ -122,7 +121,7 @@ void sub_0000000140F32020(Object_140F32020* pArg1)
             UNIT* pLocal4;
             if (pLocal2->n00)
             {
-                pLocal4 = (UNIT*)((void*(*)(Object_140C9ED20*, int, int))SUNIT_GetServerUnit)((Object_140C9ED20*)pArg1->p00, 1, pLocal2->n0C);
+                pLocal4 = (UNIT*)((void*(*)(D2GameStrc*, int, int))SUNIT_GetServerUnit)((D2GameStrc*)pArg1->p00, 1, pLocal2->n0C);
                 if (pLocal4)
                 {
                     pLocal2->n03 = 1;

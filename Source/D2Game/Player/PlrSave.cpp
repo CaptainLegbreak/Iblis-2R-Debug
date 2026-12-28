@@ -9,6 +9,7 @@
 #include "D2Assert.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
+#include "D2R/Records.h"
 #include "intrin.h"
 #include "Fog/NarrowCast.h"
 #include "D2R/ItemData.h"
@@ -42,17 +43,11 @@ struct D2AssertSite;
 struct D2ClientGlobalsStrc;
 struct D2InventoryStrc;
 struct D2ItemSpotStrc;
-struct D2ItemsTxt;
 struct D2LegacyItemSave;
 struct D2LegacyItemSeen;
-struct D2PlayerDataStrc;
-struct D2PlayerPetListStrc;
 struct D2Record140311AA0Strc;
 struct D2RollbackGuard;
-struct D2SkillsTxt_inD6700;
-struct D2StatListStrc;
 struct D2UnitStrc;
-struct D2WaypointDataStrc;
 struct Element_140BE0B40;
 struct Game;
 struct Guid;
@@ -192,14 +187,11 @@ struct Object_140BE0F30_1;
 struct Object_140BE0F30_2;
 struct Object_140BE0F30_3;
 struct Object_140BE12E0;
-struct Object_140BE12E0_inD0A40;
-struct Object_140BE9080_1;
-struct Object_140BE9080_2;
+struct Object_140BE12E0_PLRSAVE_CreateAndPlaceLegacyCorpseItem;
 struct Object_140C05090;
 struct Object_140C83770;
 struct Object_140C837A0;
 struct Object_140C83A00;
-struct Object_140C9ED20;
 struct Object_140D77610_1;
 struct Object_1419F3B90;
 struct Registry_1409A3300;
@@ -241,37 +233,6 @@ struct Array_140BE0B40
     Element_140BE0B40& operator[](unsigned long long);   // 0x0000000140BE0B40
     void* _unk0x00[1];
 };
-struct D2ItemsTxt
-{
-    char ac00[1];                           // 0x00
-    char _unk0x01[0x1F];
-    char ac20[1];                           // 0x20
-    char _unk0x21[0x1F];
-    char ac40[1];                           // 0x40
-    char _unk0x41[0x1F];
-    char ac60[1];                           // 0x60
-    char _unk0x61[0x1F];
-    int n80;                                // 0x80
-    int n84;                                // 0x84
-    unsigned int n88;                       // 0x88
-    unsigned int n8C;                       // 0x8C
-    char _unk0x90[0x50];
-    int nE0;                                // 0xE0
-    char _unk0xE4[0x1A];
-    unsigned short nVersion;                // 0xFE
-    char _unk0x100[0xD];
-    unsigned char n10D;                     // 0x10D
-    char _unk0x10E[0x13];
-    unsigned char n121;                     // 0x121
-    char _unk0x122[0x18];
-    unsigned char n13A;                     // 0x13A
-    unsigned char bQuestDifficulty;         // 0x13B
-    char _unk0x13C[0x6];
-    unsigned char n142;                     // 0x142
-    unsigned char bSpawnable;               // 0x143
-    char _unk0x144[0x79];
-    unsigned char n1BD;                     // 0x1BD
-};
 #pragma pack(push, 1)
 struct D2LegacyItemSave
 {
@@ -296,44 +257,6 @@ struct D2LegacyItemSeen
     unsigned int n28;                       // 0x0C
     unsigned int n2C;                       // 0x10
 };
-struct Object_140BE9080_2
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-};
-struct D2PlayerDataStrc
-{
-    char szName[64];                        // 0x00
-    long long ahQuestRecords[1];            // 0x40
-    char _unk0x48[0x10];
-    D2WaypointDataStrc* pWaypointData[3];   // 0x58
-    char _unk0x70[0x28];
-    D2PlayerPetListStrc* pPetList;          // 0x98
-    int nPortalDestLevelId;                 // 0xA0
-    long long pPlayerIntro[3];              // 0xA8
-    int nIntroCount;                        // 0xC0
-    int nRightSkillId;                      // 0xC4
-    int nLeftSkillId;                       // 0xC8
-    int nRightSkillItemId;                  // 0xCC
-    int nLeftSkillItemId;                   // 0xD0
-    int nSwitchRightSkillId;                // 0xD4
-    int nSwitchLeftSkillId;                 // 0xD8
-    int nSwitchRightSkillItemId;            // 0xDC
-    int nSwitchLeftSkillItemId;             // 0xE0
-    void* pItemStateList;                   // 0xE8
-    char _unk0xF0[0x18];
-    unsigned char n108;                     // 0x108
-    char _unk0x109[0x7];
-    unsigned char nPosHistoryIndex;         // 0x110
-    Object_140BE9080_1* dwLastMoveTick;     // 0x118
-    Object_140BE9080_2 atMoves[1];          // 0x120
-    char _unk0x128[0xCC];
-    int n1F4;                               // 0x1F4
-    char _unk0x1F8[0xC];
-    unsigned char n204;                     // 0x204
-    char _unk0x205[0x3];
-    unsigned char n208;                     // 0x208
-};
 struct D2Record140311AA0Strc
 {
     int nUnknown;                           // 0x00
@@ -346,18 +269,6 @@ struct D2RollbackGuard
     D2RollbackGuard(void* pAction);   // 0x0000000140BE0790
     ~D2RollbackGuard();   // 0x0000000140BE0AA0
     void Release();   // 0x0000000140BE1300
-};
-struct D2SkillsTxt_inD6700
-{
-    char _unk0x00[0x24];
-    unsigned char anFlags[1];               // 0x24
-    char _unk0x25[0xED];
-    char bPetType;                          // 0x112
-    unsigned int dwPetMax;                  // 0x114
-    char _unk0x118[0xF2];
-    short nItemEffect;                      // 0x20A
-    char _unk0x20C[0x30];
-    short n23C;                             // 0x23C
 };
 struct Game
 {
@@ -1124,7 +1035,7 @@ struct Object_140BE12E0
     char _unk0x00[0x10];
     unsigned char n10;                      // 0x10
 };
-struct Object_140BE12E0_inD0A40
+struct Object_140BE12E0_PLRSAVE_CreateAndPlaceLegacyCorpseItem
 {
     void* _unk0x00[3];
 };
@@ -2373,7 +2284,7 @@ static int PLRSAVE_CreateAndPlaceLegacyCorpseItem(D2GameStrc* pArg1, void* pArg2
     if (!pLocal1)
         return 13;
     Object_140BD0A40_1 tLocal2;
-    Object_140BE12E0_inD0A40 tLocal3;
+    Object_140BE12E0_PLRSAVE_CreateAndPlaceLegacyCorpseItem tLocal3;
     sub_0000000140BE0750(&tLocal3, sub_0000000140BE07F0(&tLocal2, &pArg1, &pLocal1));
     Object_140BD0A40_2 tLocal4;
     Object_140BD0A40_3 tLocal5;
@@ -3269,7 +3180,7 @@ int PLRSAVE_WriteCorpseSection(void* pArg1, void* pArg2, Object_140BD3120* pArg3
     if (pLocal5)
     {
         int nLocal6 = sub_0000000140A728E0(pLocal5);
-        pLocal2 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 0, nLocal6);
+        pLocal2 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 0, nLocal6);
         if (pLocal2)
         {
             nLocal3 = 1;
@@ -3365,7 +3276,7 @@ static void GameSaveClient(D2GameStrc* pArg1, void* pArg2, void* pArg3, void* pA
         void* pLocal4 = sub_0000000140A6AB50(UNITS_GetInventory((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0xA82));
         for (; pLocal4; pLocal4 = sub_0000000140A6AB70(pLocal4))
         {
-            void* pLocal5 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 0, SharedInventoryGetProxyUnitId((int*)pLocal4));
+            void* pLocal5 = SUNIT_GetServerUnit(pArg1, 0, SharedInventoryGetProxyUnitId((int*)pLocal4));
 #line 2696 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
             D2_ASSERT_TEXT((!StatsGetState((UNIT*)pLocal5, 209) || IsFeatureAvailable((unsigned char)(*(E8*)&pArg1->gameVersion), 2)), "IsFeatureAvailable(ptGame->gameVersion, D2Feature::AdvancedSharedStash)");
             nLocal3 = PlrSave2_SerializeHireling(pArg1, pLocal5, (Object_140DC6ED0_2*)(sub_0000000140486430(&tLocal2)), 0);
@@ -4660,7 +4571,7 @@ int sub_0000000140BD6700(Object_140BD6700* pArg1, void* pArg2, void* pArg3, unsi
                     int nLocal45 = (unsigned short)(tLocal39.a00[nLocal41].n00 & 0xFFFF);
                     int nLocal46 = nLocal45 >> pLocal44->nShiftedStuff;
                     int nLocal47 = nLocal45 & pLocal44->nStuff;
-                    D2SkillsTxt_inD6700* pLocal48 = (D2SkillsTxt_inD6700*)((const D2SkillsTxt_inD6700*)SKILLS_GetSkillsTxtRecord(pArg1->n106, nLocal46));
+                    D2SkillsTxt* pLocal48 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->n106, nLocal46);
                     if (!pLocal48 || pLocal48->nItemEffect <= 0)
                     {
                         nLocal1 = 1;
@@ -4691,7 +4602,7 @@ int sub_0000000140BD6700(Object_140BD6700* pArg1, void* pArg2, void* pArg3, unsi
                     int nLocal52 = nLocal50 & pLocal49->nStuff;
                     int nLocal53 = nLocal43 >> 8;
                     int nLocal54 = nLocal43 & 255;
-                    void* pLocal55 = (void*)((const D2SkillsTxt_inD6700*)SKILLS_GetSkillsTxtRecord(pArg1->n106, nLocal51));
+                    void* pLocal55 = (void*)SKILLS_GetSkillsTxtRecord(pArg1->n106, nLocal51);
                     if (!pLocal55)
                     {
                         nLocal1 = 1;
@@ -5471,7 +5382,7 @@ int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, u
         void* pLocal83 = &((Array_140BE0B40*)aLocal3)->operator[](nLocal81);
         if (!ITEMMODE_EquipCursorItem((UNIT*)pArg2, (D2ItemPlaceStrc*)pLocal83, pLocal82, (void*)1, 0))
         {
-            GameFreeUnit(pArg1, (UNIT*)((D2UnitStrc*)SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, ((Object_140BD8740_12*)sub_0000000140BE0AE0(aLocal78, (void*)nLocal81))->n00)));
+            GameFreeUnit(pArg1, (UNIT*)((D2UnitStrc*)SUNIT_GetServerUnit(pArg1, 4, ((Object_140BD8740_12*)sub_0000000140BE0AE0(aLocal78, (void*)nLocal81))->n00)));
         }
     }
     if (pArg7)

@@ -6,6 +6,7 @@
 #include "D2R/Game.h"
 #include "D2Assert.h"
 #include "D2Common/CmnAccess.h"
+#include "D2R/Records.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/AiPrivate.h"
 
@@ -14,24 +15,17 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct D2AiControlStrc;
-struct D2AiControlStrc_inBFC80;
-struct D2AiFunctionRecordStrc_inBFC80;
+struct D2AiControlStrc_AITHINK_ExecuteAi;
+struct D2AiFunctionRecordStrc_AITHINK_ExecuteAi;
 struct D2AiPendingListStrc;
 struct D2AiPendingStrc;
-struct D2AiTickBaseStrc_inBFC80;
-struct D2AiTickStrc;
-struct D2AiTickStrc_inBFC80;
+struct D2AiTickBaseStrc_AITHINK_ExecuteAi;
+struct D2AiTickStrc_AITHINK_ExecuteAi;
 struct D2DynamicPathStrc;
 struct D2GameCreateInfoStrc;
-struct D2LevelsTxt;
-struct D2MapAIStrc;
-struct D2MinionStrc;
 struct D2MonStats2Txt;
-struct D2MonStatsTxt;
 struct Object_14090D750;
 struct Object_140ADBD30;
-struct Object_140C9ED20;
 struct Object_140CC00A0;
 struct Object_140CC00A0_1;
 struct Object_140CC00A0_2;
@@ -69,8 +63,6 @@ struct Object_140CC39D0;
 struct Object_140CC40F0;
 struct Object_140CC40F0_1;
 struct Object_140CC40F0_2;
-struct Object_140CC5640;
-struct Object_140CC5730;
 struct Room;
 
 enum
@@ -86,38 +78,10 @@ struct D2AiPendingListStrc
     void Remove(D2AiPendingStrc* ptPending);   // 0x0000000140CC40F0
     unsigned long long GetCount() const;   // 0x0000000140CC4280
 };
-struct D2AiControlStrc
-{
-    int n00;                                // 0x00
-    void* p08;                              // 0x08
-    int _unk0x10;
-    int nSpecialState;                      // 0x14
-    int _unk0x18;
-    bool bTakingPending;                    // 0x1C
-    char _unk0x1D[0x3];
-    D2AiPendingListStrc tPending;           // 0x20
-    char _unk0x21[0x17];
-    unsigned short n38;                     // 0x38
-    int nLinkedUnitId;                      // 0x3C
-    int nLinkedUnitType;                    // 0x40
-    int nParam0;                            // 0x44
-    int nParam1;                            // 0x48
-    int nParam2;                            // 0x4C
-    Object_140CC5730* p50;                  // 0x50
-    Object_140CC5640* p58;                  // 0x58
-    D2GameStrc* ptGame;                     // 0x60
-    int n68;                                // 0x68
-    int n6C;                                // 0x6C
-    D2MinionStrc* ptMinions;                // 0x70
-    D2MapAIStrc* pMapAi;                    // 0x78
-    int n80;                                // 0x80
-    int _unk0x84;
-    unsigned char n88;                      // 0x88
-};
-struct D2AiControlStrc_inBFC80
+struct D2AiControlStrc_AITHINK_ExecuteAi
 {
     char _unk0x000[0x8];
-    void (*pfnAi)(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc_inBFC80* ptTick);// 0x008
+    void (*pfnAi)(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc_AITHINK_ExecuteAi* ptTick);// 0x008
     char _unk0x010[0x4];
     int nSpecialState;                      // 0x014
     char _unk0x018[0x4];
@@ -125,10 +89,10 @@ struct D2AiControlStrc_inBFC80
     char _unk0x01D[0x3];
     D2AiPendingListStrc tPending;           // 0x020
 };
-struct D2AiFunctionRecordStrc_inBFC80
+struct D2AiFunctionRecordStrc_AITHINK_ExecuteAi
 {
     int nKind;                              // 0x00
-    void (*pfnAi)(D2GameStrc*, UNIT*, D2AiTickStrc_inBFC80*, void*);// 0x08
+    void (*pfnAi)(D2GameStrc*, UNIT*, D2AiTickStrc_AITHINK_ExecuteAi*, void*);// 0x08
 };
 struct D2AiPendingStrc
 {
@@ -140,9 +104,9 @@ struct D2AiPendingStrc
         bool IsMet(UNIT* hUnit, int nAiState);   // 0x0000000140CC35E0
     } tCondition;                           // 0x08
 };
-struct D2AiTickBaseStrc_inBFC80
+struct D2AiTickBaseStrc_AITHINK_ExecuteAi
 {
-    D2AiControlStrc_inBFC80* ptAiControl;           // 0x00
+    D2AiControlStrc_AITHINK_ExecuteAi* ptAiControl;           // 0x00
     void* p08;                              // 0x08
     UNIT* hTarget;                          // 0x10
     void* p18;                              // 0x18
@@ -151,18 +115,6 @@ struct D2AiTickBaseStrc_inBFC80
     D2MonStatsTxt* ptStats;                 // 0x28
     D2MonStats2Txt* ptStats2;               // 0x30
 };
-struct D2AiTickStrc
-{
-    D2AiControlStrc* ptAiControl;           // 0x00
-    char _unk0x08[0x8];
-    UNIT* hTarget;                          // 0x10
-    char _unk0x18[0x8];
-    int nDistance;                          // 0x20
-    int bCombat;                            // 0x24
-    D2MonStatsTxt* ptStats;                 // 0x28
-    D2MonStats2Txt* ptStats2;               // 0x30
-    unsigned char nDifficulty;              // 0x38
-};
 struct D2GameCreateInfoStrc
 {
     unsigned char n00 = 0;                  // 0x00
@@ -170,7 +122,7 @@ struct D2GameCreateInfoStrc
     int n04 = 0;                            // 0x04
     unsigned char n08 = 0;                  // 0x08
 };
-struct D2AiTickStrc_inBFC80 : D2AiTickBaseStrc_inBFC80
+struct D2AiTickStrc_AITHINK_ExecuteAi : D2AiTickBaseStrc_AITHINK_ExecuteAi
 {
     D2GameCreateInfoStrc tInfo;             // 0x38
 };
@@ -182,16 +134,6 @@ struct D2DynamicPathStrc
     unsigned short wPosY;                   // 0x06
     char _unk0x08[0x18];
     ROOM* p20;                              // 0x20
-};
-struct D2LevelsTxt
-{
-    char _unk0x00[0x37];
-    unsigned char n37;                      // 0x37
-};
-struct Object_140C9ED20
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
 };
 struct Object_140CC00A0
 {
@@ -417,7 +359,6 @@ extern Object_140CC09C0_1 g_00000001499D2810[];   // 0x00000001499D2810
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 
 
-int D2GAME_AICORE_MinionLeash(Object_140C9ED20* pArg1, UNIT* pArg2, Object_140CC0E60** pArg3);   // 0x0000000140CC0E60
 
 static bool sub_0000000140CC0A80(void* pArg1, int nArg2);
 static bool sub_0000000140CC0AD0(void* pArg1);
@@ -433,8 +374,8 @@ void AITHINK_ExecuteAi(D2GameStrc* ptGame, UNIT* hUnit, int nParam1, int nParam2
         sub_0000000140CC9980(ptGame, hUnit, 15);
         return;
     }
-    D2AiTickStrc_inBFC80 tAiParms = {};
-    tAiParms.ptAiControl = (D2AiControlStrc_inBFC80*)(CMNACCESS_GetMonsterUnk30(hUnit));
+    D2AiTickStrc_AITHINK_ExecuteAi tAiParms = {};
+    tAiParms.ptAiControl = (D2AiControlStrc_AITHINK_ExecuteAi*)(CMNACCESS_GetMonsterUnk30(hUnit));
     tAiParms.tInfo = ((D2GameCreateInfoStrc(*)(D2GameStrc*, UNIT*))sub_0000000140C99B60)(ptGame, hUnit);
 #line 996 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp"
     tAiParms.ptStats = ((D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__)));
@@ -444,7 +385,7 @@ void AITHINK_ExecuteAi(D2GameStrc* ptGame, UNIT* hUnit, int nParam1, int nParam2
     D2_ASSERT(tAiParms.ptStats && tAiParms.ptStats2);
     if (!tAiParms.ptStats || !tAiParms.ptStats2)
         return;
-    D2AiFunctionRecordStrc_inBFC80* ptRecord = ((D2AiFunctionRecordStrc_inBFC80*)sub_0000000140CC0970(tAiParms.ptAiControl->nSpecialState));
+    D2AiFunctionRecordStrc_AITHINK_ExecuteAi* ptRecord = ((D2AiFunctionRecordStrc_AITHINK_ExecuteAi*)sub_0000000140CC0970(tAiParms.ptAiControl->nSpecialState));
     if (AITHINK_CheckAiTickPreconditions(ptGame, hUnit, (D2AiTickStrc*)(&tAiParms)))
         return;
     if (sub_0000000140CC10A0(ptGame, hUnit, (Object_140CC10A0*)(&tAiParms)))
@@ -782,19 +723,19 @@ int AITHINK_TryOpenNearbyDoor(D2GameStrc* pArg1, void* pArg2, Object_140CC0CC0* 
 }
 
 // 0x0000000140CC0E60
-int D2GAME_AICORE_MinionLeash(Object_140C9ED20* pArg1, UNIT* pArg2, Object_140CC0E60** pArg3)
+int D2GAME_AICORE_MinionLeash(D2GameStrc* pArg1, UNIT* pArg2, Object_140CC0E60** pArg3)
 {
     Object_140CC0E60* pLocal1 = *pArg3;
     if (pLocal1->n3C != -1)
     {
         int nLocal2;
         unsigned char nLocal3;
-        if (!(nLocal2 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp", 679), (nLocal3 = pArg1->n106, sub_000000014049F0B0(nLocal3, nLocal2, 2))))
+        if (!(nLocal2 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp", 679), (nLocal3 = pArg1->gameVersion, sub_000000014049F0B0(nLocal3, nLocal2, 2))))
         {
             pLocal1->n3C = -1;
             return 0;
         }
-        UNIT* pLocal4 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)pArg1, pLocal1->n40, pLocal1->n3C);
+        UNIT* pLocal4 = (UNIT*)SUNIT_GetServerUnit(pArg1, pLocal1->n40, pLocal1->n3C);
         if (!pLocal4)
         {
             pLocal1->n3C = -1;
@@ -808,15 +749,15 @@ int D2GAME_AICORE_MinionLeash(Object_140C9ED20* pArg1, UNIT* pArg2, Object_140CC
         int nLocal5 = AIUTIL_GetDistanceToCoordinates_FullUnitSize(pArg2, pLocal4);
         if (nLocal5 <= 1 && pLocal1->n40 == 0)
         {
-            if (sub_0000000140CC88D0((D2GameStrc*)pArg1, pArg2, pLocal4, 19, 1))
+            if (sub_0000000140CC88D0(pArg1, pArg2, pLocal4, 19, 1))
                 return 1;
-            D2GAME_AICORE_WalkToOwner((D2GameStrc*)pArg1, pArg2, pLocal4, 19, 0);
+            D2GAME_AICORE_WalkToOwner(pArg1, pArg2, pLocal4, 19, 0);
             return 1;
         }
         if (nLocal5 > 20)
         {
             sub_0000000140CC9B00(pArg2, 7, 0, 40);
-            D2GAME_AICORE_WalkToOwner((D2GameStrc*)pArg1, pArg2, pLocal4, 19, 0);
+            D2GAME_AICORE_WalkToOwner(pArg1, pArg2, pLocal4, 19, 0);
             return 1;
         }
     }
@@ -835,7 +776,7 @@ int AITHINK_CheckAiTickPreconditions(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickStr
     {
         return 1;
     }
-    if (D2GAME_AICORE_MinionLeash((Object_140C9ED20*)pArg1, pArg2, (Object_140CC0E60**)pArg3))
+    if (D2GAME_AICORE_MinionLeash(pArg1, pArg2, (Object_140CC0E60**)pArg3))
     {
         return 1;
     }
@@ -883,7 +824,7 @@ int AITHINK_TryBossTauntOnSight(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickStrc* pA
     unsigned char nLocal3 = pArg1->gameVersion;
     if (sub_00000001403A8E10(nLocal3, (int)nLocal2) == 250)
         nLocal1 = 1;
-    if (nLocal1 != 0 && (*(unsigned int*)&pArg3->nDistance) < 20 && !UnitGetType(pArg3->hTarget) && !AIUTIL_CheckAiControlFlag(pArg3->ptAiControl, 16))
+    if (nLocal1 != 0 && pArg3->nDistance < 20 && !UnitGetType(pArg3->hTarget) && !AIUTIL_CheckAiControlFlag(pArg3->ptAiControl, 16))
     {
         SUNIT_AttachSound(pArg2, 17, nullptr);
         AIUTIL_ToggleAiControlFlag((D2AiControlStrc*)(pArg3->ptAiControl), 16, 1);
@@ -916,7 +857,7 @@ int AITHINK_TryTeleportAway(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickStrc* pArg3)
         nLocal6 = 1;
     }
     int nLocal7 = sub_00000001409F8B50(pArg2);
-    if (nLocal7 < 30 || nLocal6 == 0 && (*(unsigned int*)&pArg3->nDistance) < 10)
+    if (nLocal7 < 30 || nLocal6 == 0 && pArg3->nDistance < 10)
     {
         if (sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 100) >= 15)
             return 0;
@@ -972,7 +913,7 @@ int AITHINK_HandleMonsterAiPreActions(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickSt
         unsigned int nLocal9 = pLocal8->n37;
         if ((int)nLocal9 <= 0)
             break;
-        if ((*(unsigned int*)&pArg3->nDistance) <= nLocal9)
+        if (pArg3->nDistance <= nLocal9)
             break;
         void* pLocal10 = (*(void**)&pArg3->hTarget);
         if (AIUTIL_HasClearApproachToTarget(pArg2, pLocal10))
@@ -988,7 +929,7 @@ int AITHINK_HandleMonsterAiPreActions(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickSt
             return 1;
         }
         (*(void**)&pArg3->hTarget) = tLocal11.p00;
-        (*(unsigned int*)&pArg3->nDistance) = tLocal11.n18;
+        pArg3->nDistance = tLocal11.n18;
         break;
     }
     return 0;

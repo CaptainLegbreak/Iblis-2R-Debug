@@ -6,6 +6,7 @@
 #include <cmath>
 #include <new>
 #include <intrin.h>
+#include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Assert.h"
 #include "D2Common/CmnAccess.h"
@@ -25,26 +26,20 @@
 #define StatsGetState StatsGetState
 
 struct D2BitBufferStrc;
-struct D2CoordStrc;
 struct D2DynamicPathStrc;
 struct D2HoverTextStrc;
 struct D2InventoryStrc;
 struct D2ItemStatCostTxt;
-struct D2MonStatsTxt;
 struct D2ObjectDataStrc;
-struct D2ObjectsTxt;
-struct D2PlayerDataStrc;
 struct D2StatEx;
 struct D2StatePacketStrc;
 struct D2StateStatStrc;
 struct D2StateStatsStrc;
 struct D2StatesPacketStrc;
-struct D2StatesTxt;
 struct D2UnitStrc;
 struct Object_140B19410;
 struct Object_140B194B0;
 struct Object_140C78580;
-struct Object_140D893E0;
 struct Object_140DEDC30;
 struct Object_140DEDE30;
 struct Object_140DEE000;
@@ -70,11 +65,6 @@ struct D2BitBufferStrc
 {
     void* ap00[6];                          // 0x00
 };
-struct D2CoordStrc
-{
-    int nX;                                 // 0x00
-    int nY;                                 // 0x04
-};
 struct D2ItemStatCostTxt
 {
     int _unk0x00;
@@ -82,50 +72,10 @@ struct D2ItemStatCostTxt
     unsigned char bSendBits;                // 0x08
     unsigned char bSendParamBits;           // 0x09
 };
-struct D2MonStatsTxt
-{
-    char _unk0x00[0x3C];
-    unsigned char anFlags[4];               // 0x3C
-    char _unk0x40[0x10];
-    short wMonStatsEx;                      // 0x50
-    char _unk0x52[0x38];
-    unsigned char anAIDelay[3];             // 0x8A
-    char _unk0x8D[0x133];
-    unsigned char anSkillFlags[4];          // 0x1C0
-    short anSkills[8];                      // 0x1C4
-};
 struct D2ObjectDataStrc
 {
     D2ObjectsTxt* ptObjectsTxt;             // 0x00
     unsigned char nInteractType;            // 0x08
-};
-struct D2ObjectsTxt
-{
-    char _unk0x00[0x127];
-    unsigned char nOperateFlags;            // 0x127
-};
-struct D2PlayerDataStrc
-{
-    char szName[16];                        // 0x00
-    char _unk0x10[0x78];
-    Object_140D893E0* p88;                  // 0x88
-    int _unk0x90;
-    int n94;                                // 0x94
-    char _unk0x98[0x58];
-    D2ClientStrc* pClient;                  // 0xF0
-    int nF8;                                // 0xF8
-    int nFC;                                // 0xFC
-    unsigned char n100;                     // 0x100
-    char _unk0x101[0x7];
-    unsigned char n108;                     // 0x108
-    char _unk0x109[0x7];
-    unsigned char nPosHistoryIndex;         // 0x110
-    unsigned long long dwLastMoveTick;      // 0x118
-    D2CoordStrc atMoves[20];                // 0x120
-    int dwAntiCheatDestX;                   // 0x1C0
-    int dwAntiCheatDestY;                   // 0x1C4
-    char _unk0x1C8[0x3C];
-    int n204;                               // 0x204
 };
 struct D2StatEx
 {
@@ -175,11 +125,6 @@ struct D2StatesPacketStrc
     unsigned char abData[244];              // 0x07
 };
 #pragma pack(pop)
-struct D2StatesTxt
-{
-    char _unk0x00[0x10];
-    unsigned char anFlags[4];               // 0x10
-};
 struct D2UnitStrc
 {
     int dwType;                             // 0x00
@@ -407,7 +352,7 @@ void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, D2ClientStrc* hC
     switch (ptUnit->dwType)
     {
     case 0:
-        sub_0000000140C78A40(hClient, ptUnit->dwId, ptUnit->nClassId, ((D2PlayerDataStrc*)ptUnit->pData)->szName, tCoords.nX, tCoords.nY);
+        sub_0000000140C78A40(hClient, ptUnit->dwId, ptUnit->nClassId, ((char*)&((D2PlayerDataStrc*)ptUnit->pData)->szName), tCoords.nX, tCoords.nY);
         break;
     case 4:
         if (sub_00000001409F4AB0(hUnit))
@@ -431,7 +376,7 @@ void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, D2ClientStrc* hC
             unsigned char nLevelId = 0;
             if (nClassId == 59)
             {
-                UNIT* hOwner = SUNIT_GetPortalOwner((Object_140C9ED20*)ptGame, hUnit);
+                UNIT* hOwner = SUNIT_GetPortalOwner(ptGame, hUnit);
                 if (hOwner)
                 {
                     ROOM* hRoom = UnitGetRoom(hOwner);
@@ -444,7 +389,7 @@ void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, D2ClientStrc* hC
             SCMD_SendPortalState(hClient, hUnit, nLevelId, tOwner.nX, tOwner.nY);
             if (nClassId == 59)
             {
-                UNIT* hOwner = SUNIT_GetPortalOwner((Object_140C9ED20*)ptGame, hUnit);
+                UNIT* hOwner = SUNIT_GetPortalOwner(ptGame, hUnit);
                 int nOwnerGUID = -1;
                 if (hOwner)
                 {
@@ -477,7 +422,7 @@ void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, D2ClientStrc* hC
             {
                 if (!(ptMonStatsTxt->anSkillFlags[i >> 3] & gdwBitMasks[i & 7]))
                     continue;
-                short nSkillId = ptMonStatsTxt->anSkills[i];
+                short nSkillId = ptMonStatsTxt->nSkills[i];
                 if (nSkillId < 0 || nSkillId >= DataTablesGetNumSkills(ptGame->gameVersion))
                     continue;
                 void* hSkill = SKILLS_GetHighestLevelSkillFromUnitAndId(hUnit, nSkillId, 0);
@@ -523,7 +468,7 @@ void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, D2ClientStrc* hC
         if (bCorpse)
         {
 #line 333 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-            D2GAME_PACKETS_SendPacket0x74(hClient, SUNIT_GetServerUnit((Object_140C9ED20*)ptGame, 0, INVENTORYGetLinkUnitId(UNITS_GetInventory(hUnit, __FILE__, __LINE__))), hUnit, UnitTestFlagEx(hUnit, 0x1000));
+            D2GAME_PACKETS_SendPacket0x74(hClient, SUNIT_GetServerUnit(ptGame, 0, INVENTORYGetLinkUnitId(UNITS_GetInventory(hUnit, __FILE__, __LINE__))), hUnit, UnitTestFlagEx(hUnit, 0x1000));
         }
         else
         {
@@ -852,7 +797,7 @@ void SUNITMSG_QueueSkillStop(UNIT* pArg1, unsigned int nArg2)
     if (!UnitGetType(pArg1))
     {
         D2PlayerDataStrc* pLocal2 = UnitGetPlayerInfo(pArg1);
-        pLocal1->n1C = pLocal2->n204;
+        pLocal1->n1C = (*(int*)&pLocal2->n204);
     }
     else
         pLocal1->n1C = 0;

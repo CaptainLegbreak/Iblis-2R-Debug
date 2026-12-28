@@ -7,6 +7,7 @@
 #include "D2Assert.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
+#include "D2R/Records.h"
 #include "D2Game/GamePrivate.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
@@ -28,11 +29,8 @@
 
 struct Class_140BA3D00;
 struct D2AssertSite;
-struct D2CoordStrc;
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
-struct D2MonsterRegionListStrc;
-struct D2MonsterRegionStrc;
 struct D2SubstTxt;
 struct Group_140C8EFB0_12;
 struct Object_140387700;
@@ -114,11 +112,6 @@ struct Class_140BA3D00
 {
     void* operator[](void*);   // 0x0000000140BA3D00
     void* _unk0x00[1];
-};
-struct D2MonsterRegionStrc
-{
-    char _unk0x00[0x2EC];
-    int n2EC;                               // 0x2EC
 };
 struct D2SubstTxt
 {

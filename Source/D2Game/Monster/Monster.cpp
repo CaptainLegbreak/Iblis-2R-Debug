@@ -7,6 +7,7 @@
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Assert.h"
+#include "D2R/Records.h"
 #include "D2Game/MonsterPrivate.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
@@ -18,23 +19,16 @@
 #define D2_ATLEAST(a, b) ((a) < (b) ? (b) : (a))
 
 struct Class_140BA3D00;
-struct D2AiControlStrc;
 struct D2DynamicPathStrc;
-struct D2GameStrc_in048F0;
-struct D2GameStrc_in05440;
 struct D2HoverTextStrc;
 struct D2InventoryStrc;
 struct D2MonPropTxt;
 struct D2MonStats2Txt;
-struct D2MonStatsTxt;
 struct D2MonsterBonusStrc;
 struct D2MonsterInitStrc;
 struct D2MonsterLevelOverrideStrc;
-struct D2MonsterRegionListStrc;
 struct D2PropertyStrc;
-struct D2SkillStrc;
 struct D2StatListExStrc;
-struct D2TreasureClassesStrc;
 struct Game;
 struct GameCreateInfo;
 struct Local;
@@ -89,20 +83,6 @@ struct Class_140BA3D00
     void* operator[](void*);   // 0x0000000140BA3D00
     void* _unk0x00[1];
 };
-struct D2GameStrc_in048F0
-{
-    char _unk0x000[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
-};
-struct D2GameStrc_in05440
-{
-    char _unk0x000[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
-};
 struct D2PropertyStrc
 {
     short tId;                              // 0x00
@@ -121,58 +101,6 @@ struct D2MonStats2Txt
     char nSizeX;                            // 0x08
     char _unk0x09[0x1];
     unsigned char nSpawnCollision;          // 0x0A
-};
-struct D2TreasureClassesStrc
-{
-    unsigned short awTreasure[8];           // 0x00
-};
-struct D2MonStatsTxt
-{
-    char _unk0x00[0x3C];
-    unsigned char anFlags[4];               // 0x3C
-    char _unk0x40[0x10];
-    short wMonStatsEx;                      // 0x50
-    char _unk0x52[0x8];
-    short awSpawn[2];                       // 0x5A
-    char _unk0x5E[0x6];
-    unsigned char nRarity;                  // 0x64
-    char _unk0x65[0x22];
-    unsigned char nAlign;                   // 0x87
-    char _unk0x88[0x2];
-    unsigned char anAIDelay[3];             // 0x8A
-    char _unk0x8D[0x3];
-    short awDelay[3];                       // 0x90
-    char _unk0x96[0x6];
-    short anAiParams3[3];                   // 0x9C
-    short awRange[3];                       // 0xA2
-    char _unk0xA8[0x12];
-    short awChance[3];                      // 0xBA
-    D2TreasureClassesStrc atTreasure[3];    // 0xC0
-    unsigned char nTreasureQuest;           // 0xF0
-    unsigned char nTreasureQuestStep;       // 0xF1
-    char _unk0xF2[0x3];
-    unsigned char anBlock[3];               // 0xF5
-    int _unk0xF8;
-    short awLevel[3];                       // 0xFC
-    char _unk0x102[0x4E];
-    unsigned char anElementMode[3];         // 0x150
-    unsigned char anElementType[3];         // 0x153
-    unsigned char anElementChance[3][3];    // 0x156
-    short awMinimum[3][3];                  // 0x160
-    short awMaximum[3][3];                  // 0x172
-    char _unk0x184[0x12];
-    short awResistPhysical[3];              // 0x196
-    short awResistMagic[3];                 // 0x19C
-    short awResistFire[3];                  // 0x1A2
-    short awResistLightning[3];             // 0x1A8
-    short awResistCold[3];                  // 0x1AE
-    short awResistPoison[3];                // 0x1B4
-    char _unk0x1BA[0xA];
-    short awSkill[8];                       // 0x1C4
-    unsigned char anSkillMode[8];           // 0x1D4
-    char _unk0x1DC[0x10];
-    char anSkillLevel[8];                   // 0x1EC
-    int nRegenRate;                         // 0x1F4
 };
 struct D2MonsterBonusStrc
 {
@@ -907,7 +835,7 @@ static void MONSTER_InitializeStats(D2GameStrc* ptGame, UNIT* hUnit, D2MonsterLe
     D2MonStatsTxt* ptStats = (D2MonStatsTxt*)sub_0000000140C1DDE0(hUnit);
     if (!ptStats)
         return;
-    D2MonStats2Txt* ptStats2 = (D2MonStats2Txt*)sub_00000001403A83B0(((D2GameStrc_in048F0*)ptGame)->gameVersion, nClassId);
+    D2MonStats2Txt* ptStats2 = (D2MonStats2Txt*)sub_00000001403A83B0(ptGame->gameVersion, nClassId);
     if (!ptStats2)
         return;
     if (ptAttributes->bDesecrated)
@@ -936,7 +864,7 @@ static void MONSTER_InitializeStats(D2GameStrc* ptGame, UNIT* hUnit, D2MonsterLe
     int nDesecratedLevel = ptAttributes->nDesecratedLevel;
     D2MonsterInitStrc tInit = {};
 #line 206 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp"
-    DATATBLS_CalculateMonsterStatsByLevel(((D2GameStrc_in048F0*)ptGame)->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__), bExpansion, nDifficulty, nLevel, 7, &tInit, nDesecratedLevel);
+    DATATBLS_CalculateMonsterStatsByLevel(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__), bExpansion, nDifficulty, nLevel, 7, &tInit, nDesecratedLevel);
     int nMinimum = tInit.nMinimumLife;
     int nMaximum = tInit.nMaximumLife;
     int nLife = sub_0000000140491100(UNITS_GetSeed(hUnit), nMaximum - nMinimum + 1) + nMinimum;
@@ -966,7 +894,7 @@ static void MONSTER_InitializeStats(D2GameStrc* ptGame, UNIT* hUnit, D2MonsterLe
         if (ptStats->anFlags[1] & gdwBitMasks[1])
         {
             int nRecord;
-            sub_0000000140DF8F60(hUnit, (Object_140DF8F60_2*)SUNITPROXY_GetNpcRecordFromClassId(((D2GameStrc_in048F0*)ptGame), sub_00000001403A8E10(((D2GameStrc_in048F0*)ptGame)->gameVersion, nClassId), &nRecord));
+            sub_0000000140DF8F60(hUnit, (Object_140DF8F60_2*)SUNITPROXY_GetNpcRecordFromClassId(ptGame, sub_00000001403A8E10(ptGame->gameVersion, nClassId), &nRecord));
         }
         else
         {
@@ -976,13 +904,13 @@ static void MONSTER_InitializeStats(D2GameStrc* ptGame, UNIT* hUnit, D2MonsterLe
     sub_00000001409F5DC0(hUnit);
     for (int i = 0; i < 8; ++i)
     {
-        if (ptStats->awSkill[i] >= 0 && ptStats->anSkillLevel[i] > 0)
+        if (ptStats->nSkills[i] >= 0 && ptStats->anSkillLevel[i] > 0)
         {
-            sub_0000000140BF28F0(hUnit, ptStats->awSkill[i], ptStats->anSkillLevel[i] + tBonus.nSkillLevels, 0);
-            if (((char*)&ptStats->anSkillMode)[i] >= 0)
+            sub_0000000140BF28F0(hUnit, ptStats->nSkills[i], ptStats->anSkillLevel[i] + tBonus.nSkillLevels, 0);
+            if (ptStats->nSkillModes[i] >= 0)
             {
-                int nSkillMode = ((char*)&ptStats->anSkillMode)[i];
-                void* hSkill = SKILLS_GetHighestLevelSkillFromUnitAndId(hUnit, ptStats->awSkill[i], 0);
+                int nSkillMode = ptStats->nSkillModes[i];
+                void* hSkill = SKILLS_GetHighestLevelSkillFromUnitAndId(hUnit, ptStats->nSkills[i], 0);
                 SKILLS_SetSkillMode((D2SkillStrc*)hSkill, nSkillMode);
             }
         }
@@ -993,7 +921,7 @@ static void MONSTER_InitializeStats(D2GameStrc* ptGame, UNIT* hUnit, D2MonsterLe
     if (ptStats->anFlags[2] & gdwBitMasks[3])
         sub_00000001409F5AB0(hUnit, 1);
 #line 293 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp"
-    D2MonPropTxt* ptMonProp = ((D2MonPropTxt*(*)(unsigned char, int))MONSTER_GetMonPropTxtRecord)(((D2GameStrc_in048F0*)ptGame)->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__));
+    D2MonPropTxt* ptMonProp = ((D2MonPropTxt*(*)(unsigned char, int))MONSTER_GetMonPropTxtRecord)(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__));
     if (ptMonProp)
     {
         for (int i = 0; i < 6; ++i)
@@ -1006,7 +934,7 @@ static void MONSTER_InitializeStats(D2GameStrc* ptGame, UNIT* hUnit, D2MonsterLe
             sub_0000000140B1C070(0, nullptr, hUnit, nullptr, 0, 0, ptProperty, 0, 64, nullptr);
         }
     }
-    SKILLS_EquipMonsterFromTable((D2GameStrc*)((D2GameStrc_in048F0*)ptGame), nullptr, hUnit, -1, nLevel, nLevel, 1);
+    SKILLS_EquipMonsterFromTable(ptGame, nullptr, hUnit, -1, nLevel, nLevel, 1);
     sub_0000000140E04850(hUnit, ptAttributes);
 }
 
@@ -1016,16 +944,16 @@ static D2MonsterLevelOverrideStrc MONSTER_GetInitAttributes(D2GameStrc* ptGame, 
 #line 329 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp"
     int nClassId = UnitGetClassEx(hUnit, __FILE__, __LINE__);
     D2MonStatsTxt* ptStats = (D2MonStatsTxt*)sub_0000000140C1DDE0(hUnit);
-    void* ptStats2 = ((void*)sub_00000001403A83B0(((D2GameStrc_in05440*)ptGame)->gameVersion, nClassId));
+    void* ptStats2 = ((void*)sub_00000001403A83B0(ptGame->gameVersion, nClassId));
     if (!ptStats || !ptStats2)
         return D2MonsterLevelOverrideStrc{};
-    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60((D2GameStrc*)((D2GameStrc_in05440*)ptGame), hUnit);
+    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
     int nLevelId = RoomGetLevelID(hRoom);
     int nDifficulty = D2_MIN(D2_MAX(gameCreateInfo.bDifficultyLevel, 0), 2);
     if (MonsterIsHireable(hUnit))
         nDifficulty = 0;
-    bool bDesecratedLevel = GameLevelIsDesecrated((D2GameStrc*)((D2GameStrc_in05440*)ptGame), nLevelId);
-    if (bDesecratedLevel && !sub_0000000140C906C0((D2GameStrc*)((D2GameStrc_in05440*)ptGame), nLevelId))
+    bool bDesecratedLevel = GameLevelIsDesecrated(ptGame, nLevelId);
+    if (bDesecratedLevel && !sub_0000000140C906C0(ptGame, nLevelId))
     {
 #line 350 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp"
         LogWrite("\"Desecrate\"", 3, __FILE__, __LINE__, "sMonsterInitAttributes Could not fix desecrate!");
@@ -1037,15 +965,15 @@ static D2MonsterLevelOverrideStrc MONSTER_GetInitAttributes(D2GameStrc* ptGame, 
     int nLevel = ptStats->awLevel[nDifficulty];
     bool bAreaLevel = gameCreateInfo.bVersion != GameVersion::Classic && nDifficulty > 0 && !(ptStats->anFlags[0] & gdwBitMasks[2]) && !(ptStats->anFlags[0] & gdwBitMasks[6]);
     if (bDesecrated && !bAreaLevel)
-        nLevel = MonsterRegion_AdjustMonsterLevel((D2GameStrc*)((D2GameStrc_in05440*)((D2GameStrc_in05440*)ptGame)), nLevelId, nLevel);
+        nLevel = MonsterRegion_AdjustMonsterLevel(ptGame, nLevelId, nLevel);
     else if (bDesecrated || bAreaLevel)
-        nLevel = sub_0000000140D8A3C0((D2GameStrc*)((D2GameStrc_in05440*)ptGame), nLevelId, gameCreateInfo.bDifficultyLevel, gameCreateInfo.bVersion != GameVersion::Classic);
-    int nDesecratedLevel = bDesecrated ? sub_0000000140D8A590((D2GameStrc*)((D2GameStrc_in05440*)ptGame), nLevelId) : 0;
+        nLevel = sub_0000000140D8A3C0(ptGame, nLevelId, gameCreateInfo.bDifficultyLevel, gameCreateInfo.bVersion != GameVersion::Classic);
+    int nDesecratedLevel = bDesecrated ? sub_0000000140D8A590(ptGame, nLevelId) : 0;
     D2MonsterLevelOverrideStrc tAttributes;
     tAttributes.tSettings = gameCreateInfo;
     tAttributes.nLevel = nLevel;
     tAttributes.nLevelId = nLevelId;
-    MONSTER_GetPlayerCountBonus((Object_140E041B0_6*)((D2GameStrc_in05440*)ptGame), (Object_140E041B0_3*)&tAttributes.tBonus, hRoom, hUnit);
+    MONSTER_GetPlayerCountBonus((Object_140E041B0_6*)ptGame, (Object_140E041B0_3*)&tAttributes.tBonus, hRoom, hUnit);
     tAttributes.bDesecrated = bDesecrated;
     tAttributes.nDesecratedLevel = nDesecratedLevel;
     return tAttributes;

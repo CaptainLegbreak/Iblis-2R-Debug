@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
+#include "D2R/Records.h"
 #include "D2Assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Game.h"
@@ -13,16 +14,11 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct D2CoordStrc;
 struct D2DifficultyLevelsTxt;
 struct D2DynamicPathStrc;
 struct D2GameCreateInfoStrc;
 struct D2HoverTextStrc;
 struct D2InventoryStrc;
-struct D2ItemsTxt;
-struct D2PlayerDataStrc;
-struct D2PlayerPetListStrc;
-struct D2WaypointDataStrc;
 struct Frame_140BE18C0_1;
 struct Game;
 struct Object_1409F7650_1;
@@ -40,26 +36,17 @@ struct Object_140BE34F0_1;
 struct Object_140BE37B0;
 struct Object_140BE37B0_1;
 struct Object_140BE37B0_inE2760;
-struct Object_140BE37B0_inE3920;
 struct Object_140BE3920;
 struct Object_140BE3B10;
 struct Object_140BE3B90;
 struct Object_140BE40A0;
 struct Object_140BE40F0;
-struct Object_140BE9080_1;
-struct Object_140BE9080_2;
 struct Object_140C9BA40;
-struct Object_140C9ED20;
 struct Object_140E08F60;
 struct sub_0000000140A6AC50_Record;
 
 enum class Byte : unsigned char {};
 
-struct D2CoordStrc
-{
-    int nX;                                 // 0x00
-    int nY;                                 // 0x04
-};
 struct D2DifficultyLevelsTxt
 {
     char _unk0x00[0x8];
@@ -71,75 +58,6 @@ struct D2GameCreateInfoStrc
     GameVersion nVersion = GameVersion::Invalid;   // 0x01
     int n04 = 0;                            // 0x04
     unsigned char n08 = 0;                  // 0x08
-};
-struct D2ItemsTxt
-{
-    char ac00[1];                           // 0x00
-    char _unk0x01[0x1F];
-    char ac20[1];                           // 0x20
-    char _unk0x21[0x1F];
-    char ac40[1];                           // 0x40
-    char _unk0x41[0x1F];
-    char ac60[1];                           // 0x60
-    char _unk0x61[0x1F];
-    int n80;                                // 0x80
-    int n84;                                // 0x84
-    unsigned int n88;                       // 0x88
-    unsigned int n8C;                       // 0x8C
-    char _unk0x90[0x50];
-    int nE0;                                // 0xE0
-    char _unk0xE4[0x1A];
-    unsigned short nVersion;                // 0xFE
-    char _unk0x100[0xD];
-    unsigned char n10D;                     // 0x10D
-    char _unk0x10E[0x13];
-    unsigned char n121;                     // 0x121
-    char _unk0x122[0x18];
-    unsigned char n13A;                     // 0x13A
-    unsigned char bQuestDifficulty;         // 0x13B
-    char _unk0x13C[0x6];
-    unsigned char n142;                     // 0x142
-    unsigned char bSpawnable;               // 0x143
-    char _unk0x144[0x79];
-    unsigned char n1BD;                     // 0x1BD
-};
-struct Object_140BE9080_2
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-};
-struct D2PlayerDataStrc
-{
-    char szName[64];                        // 0x00
-    long long ahQuestRecords[1];            // 0x40
-    char _unk0x48[0x10];
-    D2WaypointDataStrc* pWaypointData[3];   // 0x58
-    char _unk0x70[0x28];
-    D2PlayerPetListStrc* pPetList;          // 0x98
-    int nPortalDestLevelId;                 // 0xA0
-    long long pPlayerIntro[3];              // 0xA8
-    int nIntroCount;                        // 0xC0
-    int nRightSkillId;                      // 0xC4
-    int nLeftSkillId;                       // 0xC8
-    int nRightSkillItemId;                  // 0xCC
-    int nLeftSkillItemId;                   // 0xD0
-    int nSwitchRightSkillId;                // 0xD4
-    int nSwitchLeftSkillId;                 // 0xD8
-    int nSwitchRightSkillItemId;            // 0xDC
-    int nSwitchLeftSkillItemId;             // 0xE0
-    void* pItemStateList;                   // 0xE8
-    char _unk0xF0[0x18];
-    unsigned char n108;                     // 0x108
-    char _unk0x109[0x7];
-    unsigned char nPosHistoryIndex;         // 0x110
-    Object_140BE9080_1* dwLastMoveTick;     // 0x118
-    Object_140BE9080_2 atMoves[1];          // 0x120
-    char _unk0x128[0xCC];
-    int n1F4;                               // 0x1F4
-    char _unk0x1F8[0xC];
-    unsigned char n204;                     // 0x204
-    char _unk0x205[0x3];
-    unsigned char n208;                     // 0x208
 };
 struct Frame_140BE18C0_1
 {
@@ -228,19 +146,6 @@ struct Object_140BE37B0_1
 };
 #pragma pack(push, 1)
 struct Object_140BE37B0_inE2760
-{
-    char _unk0x00[0x2];
-    int n02;                                // 0x02
-    char _unk0x06[0x4];
-    unsigned short n0A;                     // 0x0A
-    unsigned char n0C;                      // 0x0C
-    int n0D;                                // 0x0D
-    short n11;                              // 0x11
-    char _unk0x13[0x5];
-};
-#pragma pack(pop)
-#pragma pack(push, 1)
-struct Object_140BE37B0_inE3920
 {
     char _unk0x00[0x2];
     int n02;                                // 0x02
@@ -487,14 +392,14 @@ int PLAYER_GetUniqueIdFromPlayerData(void* hPlayer)
 }
 
 // 0x0000000140BE1E70
-void PLAYER_RemoveTownPortal(Object_140C9ED20* pArg1, UNIT* hPlayer)
+void PLAYER_RemoveTownPortal(D2GameStrc* pArg1, UNIT* hPlayer)
 {
 #line 657 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
     D2_ASSERT(hPlayer);
     D2PlayerDataStrc* ptPlayerInfo = UnitGetPlayerInfo(hPlayer);
 #line 660 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
     D2_ASSERT(ptPlayerInfo);
-    UNIT* pLocal1 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)pArg1, 2, ptPlayerInfo->nPortalDestLevelId);
+    UNIT* pLocal1 = (UNIT*)SUNIT_GetServerUnit(pArg1, 2, ptPlayerInfo->nPortalDestLevelId);
     if (!pLocal1)
         return;
     if (UnitGetClassEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 668) != 59)
@@ -504,7 +409,7 @@ void PLAYER_RemoveTownPortal(Object_140C9ED20* pArg1, UNIT* hPlayer)
     ROOM* pLocal3 = UnitGetRoom(pLocal1);
     if (pLocal3)
         DUNGEON_AllocDrlgDelete(pLocal3, 2, UnitGetIdEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 676));
-    GameFreeUnit((D2GameStrc*)pArg1, pLocal1);
+    GameFreeUnit(pArg1, pLocal1);
     DUNGEON_ToggleHasPortalFlag(pLocal3, 1);
     if (pLocal2)
     {
@@ -512,7 +417,7 @@ void PLAYER_RemoveTownPortal(Object_140C9ED20* pArg1, UNIT* hPlayer)
         ROOM* pLocal4 = UnitGetRoom(pLocal2);
         if (pLocal4)
             DUNGEON_AllocDrlgDelete(pLocal4, 2, UnitGetIdEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 686));
-        GameFreeUnit((D2GameStrc*)pArg1, pLocal2);
+        GameFreeUnit(pArg1, pLocal2);
         DUNGEON_ToggleHasPortalFlag(pLocal4, 1);
     }
 }
@@ -552,9 +457,9 @@ void PLAYER_PlaceCorpse(D2GameStrc* pGame, ROOM* hRoom, int nPlayerGUID, D2Coord
 }
 
 // 0x0000000140BE2220
-int PLAYER_DropGold(Object_140C9ED20* pArg1, UNIT* pArg2, int nArg3, unsigned int nArg4)
+int PLAYER_DropGold(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, unsigned int nArg4)
 {
-    UNIT* pLocal1 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)pArg1, 0, nArg3);
+    UNIT* pLocal1 = (UNIT*)SUNIT_GetServerUnit(pArg1, 0, nArg3);
     if (pLocal1 != pArg2)
         return 0;
     if (nArg4 > 0x7FFFFFFF)
@@ -1028,7 +933,7 @@ static void sub_0000000140BE3920(Object_140BE3920* pArg1, UNIT* pArg2, UNIT* pAr
         if (nLocal2 < 0 || nLocal2 > 8)
             return;
     }
-    Object_140BE37B0_inE3920 tLocal3;
+    Object_140BE37B0_inE2760 tLocal3;
     sub_0000000140BE37B0(item, (Object_140BE37B0*)(&tLocal3));
     void* chronData = PlayerGetChronicleData(pArg2);
 #line 499 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
@@ -1102,14 +1007,14 @@ static void PLAYER_ApplyDeathGoldLoss(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg
             StatsSetCurrentStat(pArg2, 15, nLocal3 - (nLocal7 - nLocal2));
             StatsSetCurrentStat(pArg2, 14, nLocal7);
         }
-        PLAYER_DropGold((Object_140C9ED20*)pArg1, pArg2, UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 938), nLocal7);
+        PLAYER_DropGold(pArg1, pArg2, UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 938), nLocal7);
     }
     else
     {
         if (nLocal7 <= nLocal2)
         {
             int nLocal11 = nLocal2 - nLocal7;
-            PLAYER_DropGold((Object_140C9ED20*)pArg1, pArg2, UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 951), nLocal11);
+            PLAYER_DropGold(pArg1, pArg2, UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 951), nLocal11);
         }
         else if (Byte((*(unsigned char*)&pArg1->nGameType)) != Byte(3))
             StatsSetCurrentStat(pArg2, 15, nLocal3 - (nLocal7 - nLocal2));

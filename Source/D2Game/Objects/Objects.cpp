@@ -5,6 +5,7 @@
 #include <initializer_list>
 #include <cstring>
 #include <new>
+#include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Assert.h"
 #include "D2Common/CmnRand.h"
@@ -18,12 +19,9 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2ActListStrc;
-struct D2CoordStrc;
 struct D2HoverTextStrc;
-struct D2LevelsTxt;
 struct D2ObjOperateFnStrc;
 struct D2ObjectInitStrc;
-struct D2ObjectsTxt;
 struct D2RoomCoordsStrc;
 struct D2TombAllocatorStrc;
 struct D2TombEntryStrc;
@@ -127,19 +125,6 @@ struct D2ActListStrc
 {
     void*& operator[](unsigned long long nAct);   // 0x0000000140BA3D00
 };
-struct D2CoordStrc
-{
-    int nX;                                 // 0x00
-    int nY;                                 // 0x04
-};
-struct D2LevelsTxt
-{
-    char _unk0x00[0xD];
-    unsigned char nAct;                     // 0x0D
-    char _unk0x0E[0xDF];
-    unsigned char aED[8];                   // 0xED
-    unsigned char aF5[1];                   // 0xF5
-};
 struct D2ObjOperateFnStrc
 {
     D2GameStrc* pGame;                      // 0x00
@@ -157,27 +142,6 @@ struct D2ObjectInitStrc
     D2ObjectsTxt* ptObjectsTxt;             // 0x20
     int nX;                                 // 0x28
     int nY;                                 // 0x2C
-};
-struct D2ObjectsTxt
-{
-    char _unk0x00[0x85];
-    unsigned char a85[11];                  // 0x85
-    int nSizeX;                             // 0x90
-    int nSizeY;                             // 0x94
-    unsigned int dwFrameCnt[8];             // 0x98
-    char _unk0xB8[0x10];
-    unsigned char abHasCollision[8];        // 0xC8
-    char _unk0xD0[0x2C];
-    unsigned char nFC;                      // 0xFC
-    char _unk0xFD[0x1];
-    unsigned char abOperable[8];            // 0xFE
-    char _unk0x106[0x1C];
-    unsigned char n122;                     // 0x122
-    unsigned char n123;                     // 0x123
-    char _unk0x124[0x3];
-    unsigned char nOperateFlags;            // 0x127
-    char _unk0x128[0xC];
-    int anParams[8];                        // 0x134
 };
 struct D2RoomCoordsStrc
 {

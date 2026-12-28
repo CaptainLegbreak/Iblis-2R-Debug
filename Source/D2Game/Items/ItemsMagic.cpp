@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <cstring>
 #include <new>
+#include "D2R/Records.h"
 #include "D2Assert.h"
 #include "Fog/NarrowCast.h"
 #include "D2R/Game.h"
@@ -18,8 +19,6 @@
 
 struct Array_140E7EF00;
 struct D2DynamicPathStrc;
-struct D2ItemCreateStrc;
-struct D2ItemsTxt;
 struct D2RareAffixTable;
 struct D2SetItemsTxt;
 struct D2SkillsTxt_in7A240;
@@ -38,8 +37,6 @@ struct Object_140E79820_4;
 struct Object_140E79DE0;
 struct Object_140E79E40;
 struct Object_140E79E40_in7B110;
-struct Object_140E79E40_in7B930;
-struct Object_140E79E40_in7BB70;
 struct Object_140E79ED0;
 struct Object_140E7A240;
 struct Object_140E7A240_3;
@@ -86,76 +83,6 @@ struct Array_140E7EF00
     Element_140E7EF00& operator[](unsigned long long);   // 0x0000000140E7EF00
     void* _unk0x00[1];
 };
-struct D2ItemCreateStrc
-{
-    UNIT* hSpawner;                         // 0x00
-    void* pSeed;                            // 0x08
-    D2GameStrc* ptGame;                     // 0x10
-    int nItemLevel;                         // 0x18
-    int _unk0x1C;
-    int nItemId;                            // 0x20
-    int nMode;                              // 0x24
-    int nX;                                 // 0x28
-    int nY;                                 // 0x2C
-    ROOM* hRoom;                            // 0x30
-    unsigned short nInitFlags;              // 0x38
-    unsigned short nVersion;                // 0x3A
-    int bFromStream;                        // 0x3C
-    int nQuality;                           // 0x40
-    unsigned int nValue;                    // 0x44
-    unsigned int nDurability;               // 0x48
-    unsigned int nMaxDurability;            // 0x4C
-    unsigned int nFileIndex;                // 0x50
-    int dwItemFlags;                        // 0x54
-    int nSeed;                              // 0x58
-    int nModSeed;                           // 0x5C
-    unsigned char nEarLevel;                // 0x60
-    int n64;                                // 0x64
-    char szPlayerName[64];                  // 0x68
-    int anPrefixLevels[3];                  // 0xA8
-    int anSuffixLevels[3];                  // 0xB4
-    unsigned int dwFlags;                   // 0xC0
-};
-struct D2ItemsTxt
-{
-    char _unk0x00[0x80];
-    int n80;                                // 0x80
-    char _unk0x84[0x50];
-    int nD4;                                // 0xD4
-    unsigned int nD8;                       // 0xD8
-    int _unk0xDC;
-    int nE0;                                // 0xE0
-    int nE4;                                // 0xE4
-    char _unk0xE8[0x10];
-    int nF8;                                // 0xF8
-    char _unk0xFC[0x2];
-    unsigned short nVersion;                // 0xFE
-    int _unk0x100;
-    int n104;                               // 0x104
-    char _unk0x108[0x5];
-    unsigned char n10D;                     // 0x10D
-    char _unk0x10E[0x1];
-    unsigned char nMinDamage;               // 0x10F
-    unsigned char nMaxDamage;               // 0x110
-    unsigned char n111;                     // 0x111
-    unsigned char n112;                     // 0x112
-    unsigned char n113;                     // 0x113
-    unsigned char n114;                     // 0x114
-    char _unk0x115[0xB];
-    unsigned char n120;                     // 0x120
-    unsigned char n121;                     // 0x121
-    unsigned char n122;                     // 0x122
-    char _unk0x123[0xB];
-    short nGemOffset;                       // 0x12E
-    char _unk0x130[0x9];
-    unsigned char n139;                     // 0x139
-    unsigned char n13A;                     // 0x13A
-    unsigned char bQuestDifficulty;         // 0x13B
-    char _unk0x13C[0x14];
-    unsigned char n150;                     // 0x150
-    char _unk0x151[0x6C];
-    E8 n1BD;                                // 0x1BD
-};
 struct D2RareAffixTable
 {
     unsigned char n00;                      // 0x00
@@ -186,18 +113,11 @@ struct Object_140E7A240_5
 };
 struct D2SkillsTxt_in7A240
 {
-    short n00;                              // 0x00
-    char _unk0x02[0x22];
-    unsigned char anFlags[8];               // 0x24
-    char nCharClass;                        // 0x2C
-    char _unk0x2D[0x7];
-    char n34;                               // 0x34
-    char _unk0x35[0x3];
-    Object_140E7A240_5 a38[1];              // 0x38
-    char _unk0x3E[0x62];
-    short nAuraState;                       // 0xA0
-    char _unk0xA2[0x172];
-    short nAiRating;                        // 0x214
+    short n00;                          // 0x00
+    char _unk0x02[0x36];
+    Object_140E7A240_5 a38[1];          // 0x38
+    char _unk0x3E[0x1D6];
+    short n214;                         // 0x214
 };
 struct D2WeightedRowStrc
 {
@@ -275,14 +195,6 @@ struct Object_140E79E40
     char _unk0x00[0x10];
 };
 struct Object_140E79E40_in7B110
-{
-    char _unk0x00[0x2000];
-};
-struct Object_140E79E40_in7B930
-{
-    char _unk0x00[0x2000];
-};
-struct Object_140E79E40_in7BB70
 {
     char _unk0x00[0x2000];
 };
@@ -977,7 +889,7 @@ static void ITEMS_AssignModernStaffMods(D2GameStrc* pArg1, void* pArg2, int nArg
                 int nLocal15 = 18;
                 int nLocal16 = 24;
                 int nLocal17 = 30;
-                switch ((int)pLocal11->nAiRating)
+                switch ((int)pLocal11->n214)
                 {
                 case 1:
                 {
@@ -1387,7 +1299,7 @@ static int SKILLITEM_RollRareAffixLegacy(UNIT* pArg1, int nArg2)
     else
         nLocal5 = pLocal2->p20 - pLocal2->p18;
     int nLocal7 = 0;
-    Object_140E79E40_in7B930 tLocal9;
+    Object_140E79E40_in7B110 tLocal9;
     for (unsigned long long nLocal8 = 0; nLocal8 < nLocal5; ++nLocal8)
     {
         Object_140B1B990* pLocal10 = &pLocal3[nLocal8];
@@ -1398,7 +1310,7 @@ static int SKILLITEM_RollRareAffixLegacy(UNIT* pArg1, int nArg2)
     }
     if (nLocal7 == 0)
         return 0;
-    int* pLocal11 = (int*)((unsigned long long(*)(Object_140E79E40_in7B930*, int, int))sub_0000000140E79E40)(&tLocal9, sub_0000000140C16730(ITEMS_GetItemSeed(pArg1), 0, nLocal7), nLocal7);
+    int* pLocal11 = (int*)((unsigned long long(*)(Object_140E79E40_in7B110*, int, int))sub_0000000140E79E40)(&tLocal9, sub_0000000140C16730(ITEMS_GetItemSeed(pArg1), 0, nLocal7), nLocal7);
     if (!pLocal11)
         return 0;
     return *pLocal11 + 1;
@@ -1424,7 +1336,7 @@ static int SKILLITEM_RollRareAffix(UNIT* pArg1, int nArg2)
     else
         nLocal5 = pLocal2->p20 - pLocal2->p18;
     int nLocal7 = 0;
-    Object_140E79E40_in7BB70 tLocal9;
+    Object_140E79E40_in7B110 tLocal9;
     for (unsigned long long nLocal8 = 0; nLocal8 < nLocal5; ++nLocal8)
     {
         Object_140B1B990* pLocal10 = &pLocal3[nLocal8];
@@ -1436,7 +1348,7 @@ static int SKILLITEM_RollRareAffix(UNIT* pArg1, int nArg2)
     if (nLocal7 == 0)
         return 0;
     int nLocal11 = sub_0000000140C16730(ITEMS_GetItemSeed(pArg1), 0, nLocal7);
-    int* pLocal12 = (int*)((unsigned long long(*)(Object_140E79E40_in7BB70*, int, int))sub_0000000140E79E40)(&tLocal9, nLocal11, nLocal7);
+    int* pLocal12 = (int*)((unsigned long long(*)(Object_140E79E40_in7B110*, int, int))sub_0000000140E79E40)(&tLocal9, nLocal11, nLocal7);
     if (!pLocal12)
         return 0;
     return *pLocal12 + 1;

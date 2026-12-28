@@ -8346,7 +8346,7 @@ int sub_00000001409E6060(unsigned char nArg1, int nArg2)
 // 0x00000001409E60C0
 int sub_00000001409E60C0(unsigned char nArg1, int nArg2, int nArg3)
 {
-    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nArg1, nArg2);
+    const D2SkillsTxtRow* pLocal1 = (const D2SkillsTxtRow*)SKILLS_GetSkillsTxtRecord(nArg1, nArg2);
     if (!pLocal1)
     {
         return 0;
@@ -8355,7 +8355,7 @@ int sub_00000001409E60C0(unsigned char nArg1, int nArg2, int nArg3)
     {
         return 0;
     }
-    return pLocal1->dwParam[10] + (nArg3 - 1) * pLocal1->dwParam[11];
+    return pLocal1->anParam[10] + (nArg3 - 1) * pLocal1->anParam[11];
 }
 
 // 0x00000001409E6160
@@ -8383,7 +8383,7 @@ int sub_00000001409E61C0(unsigned char nArg1, int nArg2)
 // 0x00000001409E6220
 int sub_00000001409E6220(unsigned char nArg1, int nArg2, int nArg3)
 {
-    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nArg1, nArg2);
+    const D2SkillsTxtRow* pLocal1 = (const D2SkillsTxtRow*)SKILLS_GetSkillsTxtRecord(nArg1, nArg2);
     if (!pLocal1)
     {
         return 0;
@@ -8392,13 +8392,13 @@ int sub_00000001409E6220(unsigned char nArg1, int nArg2, int nArg3)
     {
         return 0;
     }
-    return pLocal1->dwParam[6] + (nArg3 - 1) * pLocal1->dwParam[7];
+    return pLocal1->anParam[6] + (nArg3 - 1) * pLocal1->anParam[7];
 }
 
 // 0x00000001409E62C0
 int sub_00000001409E62C0(unsigned char nArg1, int nArg2, int nArg3)
 {
-    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nArg1, nArg2);
+    const D2SkillsTxtRow* pLocal1 = (const D2SkillsTxtRow*)SKILLS_GetSkillsTxtRecord(nArg1, nArg2);
     if (!pLocal1)
     {
         return 0;
@@ -8407,7 +8407,7 @@ int sub_00000001409E62C0(unsigned char nArg1, int nArg2, int nArg3)
     {
         return 0;
     }
-    return pLocal1->dwParam[8] + (nArg3 - 1) * pLocal1->dwParam[9];
+    return pLocal1->anParam[8] + (nArg3 - 1) * pLocal1->anParam[9];
 }
 
 // 0x00000001409E71A0

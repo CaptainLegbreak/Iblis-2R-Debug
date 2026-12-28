@@ -6,10 +6,11 @@
 #include <intrin.h>
 #include <cstddef>
 #include <new>
+#include "D2R/Records.h"
+#include "D2R/Game.h"
 #include "D2Assert.h"
 #include "D2R/ItemData.h"
 #include "D2Common/CmnAccess.h"
-#include "D2R/Game.h"
 #include "D2Game/ItemsPrivate.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
@@ -28,46 +29,27 @@ struct D2Array_140C73160;
 struct D2Array_140C731C0;
 struct D2AssertSite;
 struct D2BoolByte;
-struct D2CoordStrc;
 struct D2CorpseItemsStrc;
 struct D2CorpseStrc;
 struct D2DynamicPathStrc;
 struct D2FoundMoverStrc;
 struct D2FoundPlaceStrc;
-struct D2GameStrc_in61690;
-struct D2GameStrc_in63EA0;
-struct D2GameStrc_in6DC50;
-struct D2GameStrc_in6DD00;
 struct D2GuidStrc;
 struct D2InventoryStrc;
 struct D2ItemAuraListStrc;
 struct D2ItemAuraStrc;
-struct D2ItemAuraStrc_in6DC50;
-struct D2ItemAuraStrc_in72700;
-struct D2ItemAuraStrc_in74350;
-struct D2ItemCellStrc;
 struct D2ItemMoverStrc;
-struct D2ItemPlaceStrc;
 struct D2ItemSpotStrc;
 struct D2ItemStatCostTxt;
-struct D2ItemsTxt;
 struct D2MonStatsStrc;
 struct D2MovedItemsStrc;
 struct D2NoValueStrc;
-struct D2PlayerDataStrc;
 struct D2QuestItemStrc;
 struct D2QuestItemStrc_in6AB60;
 struct D2QuestItemStrc_in6B250;
-struct D2QuestItemStrc_in71B40;
-struct D2QuestItemStrc_in71BA0;
-struct D2QuestItemStrc_in725C0;
-struct D2QuestItemStrc_in72AF0;
 struct D2RunesTxt;
 struct D2SameAuraStrc;
 struct D2SameUniqueStrc;
-struct D2SkillListStrc;
-struct D2SkillStrc;
-struct D2SkillsTxt_in61690;
 struct D2SkillsTxt_in6CF20;
 struct D2StaticCoordStrc;
 struct D2TradeStateStrc;
@@ -76,7 +58,6 @@ struct D2UniqueItemsTxt;
 struct D2UnknownStrc;
 struct Game;
 struct Local;
-struct Object_1409F4B40;
 struct Object_140A6B1B0;
 struct Object_140A6CA10;
 struct Object_140A71E90;
@@ -233,8 +214,6 @@ struct Object_140C746F0_2;
 struct Object_140C74950;
 struct Object_140C74DB0;
 struct Object_140C75030;
-struct Object_140C9ED20;
-struct Object_140E7A240_5;
 struct Room;
 struct Unit;
 struct VerifySite;
@@ -292,40 +271,16 @@ struct D2FoundPlaceStrc
     D2FoundPlaceStrc(D2ItemPlaceStrc&& tPlace);   // 0x00000001404C82D0
     ~D2FoundPlaceStrc();   // 0x00000001404C8680
 };
+struct D2GuidStrc
+{
+    unsigned char an00[16];                 // 0x00
+};
 struct D2ItemAuraListStrc
 {
     D2ItemAuraStrc* First();   // 0x0000000140C74C10
     D2ItemAuraStrc* End();   // 0x0000000140C74CE0
     void Remove(D2ItemAuraStrc* ptAura);   // 0x0000000140C74D00
     void Add(const D2ItemAuraStrc& tAura);   // 0x0000000140C74DF0
-};
-struct D2GameStrc_in61690
-{
-    char _unk0x000[0x1A900];
-    D2ItemAuraListStrc tItemAuras;          // 0x1A900
-};
-struct D2GameStrc_in63EA0
-{
-    char _unk0x000[0x101];
-    GameType nGameType;                    // 0x101
-    char _unk0x102[0x4];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x1];
-    int bIsLadderGame;                         // 0x108
-};
-struct D2GameStrc_in6DC50
-{
-    char _unk0x00[0x1A900];
-    unsigned char tItemAuras;           // 0x1A900
-};
-struct D2GameStrc_in6DD00
-{
-    char _unk0x00[0x1A900];
-    unsigned char n1A900;                   // 0x1A900
-};
-struct D2GuidStrc
-{
-    unsigned char an00[16];                 // 0x00
 };
 struct D2ItemAuraStrc
 {
@@ -335,36 +290,7 @@ struct D2ItemAuraStrc
     int nSkill;                             // 0x0C
     int nCastId;                            // 0x10
 
-    D2ItemAuraStrc();   // 0x0000000140C73090
-};
-struct D2ItemAuraStrc_in6DC50
-{
-    int nItemGUID;                          // 0x00
-    int nState;                             // 0x04
-    int _unk0x08;
-    int nSkill;                             // 0x0C
-    char _unk0x10[0x4];
-};
-struct D2ItemAuraStrc_in72700
-{
-    int nItemGUID;                          // 0x00
-    int nState;                             // 0x04
-    int _unk0x08;
-    int nSkill;                             // 0x0C
-    char _unk0x10[0x4];
-};
-struct D2ItemAuraStrc_in74350
-{
-    int nItemGUID;                          // 0x00
-    int nState;                             // 0x04
-    int _unk0x08;
-    int nSkill;                             // 0x0C
-    char _unk0x10[0x4];
-};
-struct D2ItemCellStrc
-{
-    unsigned short nX;                      // 0x00
-    unsigned short nY;                      // 0x02
+    D2ItemAuraStrc();                       // 0x0000000140C73090
 };
 struct D2ItemMoverStrc
 {
@@ -374,16 +300,6 @@ struct D2ItemMoverStrc
     char _unk0x18[0xC];
     unsigned char n24;                      // 0x24
     char _unk0x25[0x4863];
-};
-struct D2ItemPlaceStrc
-{
-    int nPlace;                             // 0x00
-    int nInventory;                         // 0x04
-    int nXY;                                // 0x08
-    int nBodyLoc;                           // 0x0C
-
-    D2ItemPlaceStrc();   // 0x0000000140A6A010
-    D2ItemPlaceStrc(UNIT* hItem);   // 0x0000000140A6A180
 };
 struct D2ItemSpotStrc
 {
@@ -399,46 +315,6 @@ struct D2ItemStatCostTxt
     short anEvents[2];                      // 0x44
     short anFunctions[2];                   // 0x48
 };
-struct D2ItemsTxt
-{
-    char _unk0x00[0x80];
-    int n80;                                // 0x80
-    char _unk0x84[0x50];
-    int nD4;                                // 0xD4
-    unsigned int nD8;                       // 0xD8
-    int _unk0xDC;
-    int nE0;                                // 0xE0
-    int nE4;                                // 0xE4
-    char _unk0xE8[0x10];
-    int nF8;                                // 0xF8
-    char _unk0xFC[0x2];
-    unsigned short nVersion;                // 0xFE
-    int _unk0x100;
-    int n104;                               // 0x104
-    char _unk0x108[0x5];
-    unsigned char n10D;                     // 0x10D
-    char _unk0x10E[0x1];
-    unsigned char nMinDamage;               // 0x10F
-    unsigned char nMaxDamage;               // 0x110
-    unsigned char n111;                     // 0x111
-    unsigned char n112;                     // 0x112
-    unsigned char n113;                     // 0x113
-    unsigned char n114;                     // 0x114
-    char _unk0x115[0xB];
-    unsigned char n120;                     // 0x120
-    unsigned char n121;                     // 0x121
-    unsigned char n122;                     // 0x122
-    char _unk0x123[0xB];
-    short nGemOffset;                       // 0x12E
-    char _unk0x130[0x9];
-    unsigned char n139;                     // 0x139
-    unsigned char n13A;                     // 0x13A
-    unsigned char bQuestDifficulty;         // 0x13B
-    char _unk0x13C[0x14];
-    unsigned char n150;                     // 0x150
-    char _unk0x151[0x6C];
-    E8 n1BD;                                // 0x1BD
-};
 struct D2MonStatsStrc
 {
     char _unk0x00[0x1F4];
@@ -453,11 +329,6 @@ struct D2MovedItemsStrc
 struct D2NoValueStrc
 {
     char n00;                               // 0x00
-};
-struct D2PlayerDataStrc
-{
-    char _unk0x00[0x40];
-    void* ahQuestRecords[3];                // 0x40
 };
 struct D2QuestItemStrc
 {
@@ -477,26 +348,6 @@ struct D2QuestItemStrc_in6B250
     unsigned char n13A;                   // 0x04
 
     D2QuestItemStrc_in6B250(int&& dwCode, unsigned char& nNumber);   // 0x0000000140C719B0
-};
-struct D2QuestItemStrc_in71B40
-{
-    int n00;                                // 0x00
-    unsigned char n13A;                     // 0x04
-};
-struct D2QuestItemStrc_in71BA0
-{
-    int n00;                                // 0x00
-    unsigned char n13A;                     // 0x04
-};
-struct D2QuestItemStrc_in725C0
-{
-    int n00;                                // 0x00
-    unsigned char n13A;                     // 0x04
-};
-struct D2QuestItemStrc_in72AF0
-{
-    int n00;                                // 0x00
-    unsigned char n13A;                     // 0x04
 };
 struct D2RunesTxt
 {
@@ -521,49 +372,17 @@ struct D2SameUniqueStrc
 
     D2SameUniqueStrc(D2UniqueItemsTxt*& ptUnique, unsigned char& nVersion);   // 0x0000000140C72C10
 };
-struct D2SkillListStrc
+struct Object_140C6CF20_1
 {
-    char _unk0x00[0x18];
-    void* p18;                              // 0x18
-};
-struct D2SkillStrc
-{
-    char _unk0x00[0x40];
-    int n40;                                // 0x40
-};
-struct Object_140E7A240_5
-{
-    char _unk0x00[0x6];
-};
-struct D2SkillsTxt_in61690
-{
-    short n00;                              // 0x00
-    char _unk0x02[0x22];
-    unsigned char anFlags[8];               // 0x24
-    char nCharClass;                        // 0x2C
-    char _unk0x2D[0x7];
-    char n34;                               // 0x34
-    char _unk0x35[0x3];
-    Object_140E7A240_5 a38[1];              // 0x38
-    char _unk0x3E[0x62];
-    short nAuraState;                       // 0xA0
-    char _unk0xA2[0x172];
-    short nAiRating;                        // 0x214
+    short an00[1];                          // 0x00
+    char _unk0x02[0x4];
 };
 struct D2SkillsTxt_in6CF20
 {
-    short n00;                              // 0x00
-    char _unk0x02[0x22];
-    unsigned char anFlags[8];               // 0x24
-    char nCharClass;                        // 0x2C
-    char _unk0x2D[0x7];
-    char n34;                               // 0x34
+    char _unk0x00[0x34];
+    char n34;                           // 0x34
     char _unk0x35[0x3];
-    Object_140E7A240_5 a38[1];              // 0x38
-    char _unk0x3E[0x62];
-    short nAuraState;                       // 0xA0
-    char _unk0xA2[0x172];
-    short nAiRating;                        // 0x214
+    Object_140C6CF20_1 at38[1];             // 0x38
 };
 struct D2StaticCoordStrc
 {
@@ -1199,11 +1018,6 @@ struct Object_140C6C290
     int n08;                                // 0x08
     int n0C;                                // 0x0C
 };
-struct Object_140C6CF20_1
-{
-    short an00[1];                          // 0x00
-    char _unk0x02[0x4];
-};
 struct Object_140C6D160
 {
     char _unk0x00[0x80];
@@ -1550,10 +1364,10 @@ static void* sub_0000000140C746F0(Object_140C746F0_1* pArg1, Object_140C746F0* p
 void ITEMMODE_ServerStatlistCallback(D2GameStrc* ptData, UNIT* hUnit, UNIT* hItem, unsigned int dwStatKey, int nOldValue, int nNewValue)
 {
 #line 87 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
-    D2_ASSERT_TEXT(((D2GameStrc_in61690*)ptData) && hUnit, "ptData && hUnit");
-    if (!((D2GameStrc_in61690*)ptData) || !hUnit)
+    D2_ASSERT(ptData && hUnit);
+    if (!ptData || !hUnit)
         return;
-    D2GameStrc_in61690* ptGame = ((D2GameStrc_in61690*)ptData);
+    D2GameStrc* ptGame = ptData;
     int nStat = (dwStatKey >> 16) & 0xFFFF;
     unsigned char ver = UnitGetGameVersion(hUnit);
     D2DataTablesStrc* ptDataTables = (D2DataTablesStrc*)((char*)DataTablesGetInstance(ver));
@@ -1567,9 +1381,9 @@ void ITEMMODE_ServerStatlistCallback(D2GameStrc* ptData, UNIT* hUnit, UNIT* hIte
     if (ptStatCost->anEvents[0] >= 0)
     {
         if (nNewValue)
-            sub_0000000140BF4B40((D2GameStrc*)ptGame, hUnit, dwStatKey, 2, dwStatKey, ptStatCost->anEvents, ptStatCost->anFunctions, 2);
+            sub_0000000140BF4B40(ptGame, hUnit, dwStatKey, 2, dwStatKey, ptStatCost->anEvents, ptStatCost->anFunctions, 2);
         else
-            SUNITEVENT_Unregister((D2GameStrc*)ptGame, hUnit, 2, dwStatKey);
+            SUNITEVENT_Unregister(ptGame, hUnit, 2, dwStatKey);
     }
     switch (nStat)
     {
@@ -1634,7 +1448,7 @@ void ITEMMODE_ServerStatlistCallback(D2GameStrc* ptData, UNIT* hUnit, UNIT* hIte
     case 107:
     {
         int nSkill = (unsigned short)(dwStatKey & 0xFFFF);
-        D2SkillsTxt_in61690* ptSkillsTxt = ((D2SkillsTxt_in61690*)SKILLS_GetSkillsTxtRecord(ver, nSkill));
+        D2SkillsTxt* ptSkillsTxt = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ver, nSkill));
         if (!nSkill)
             return;
 #line 219 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
@@ -1725,29 +1539,29 @@ void ITEMMODE_ServerStatlistCallback(D2GameStrc* ptData, UNIT* hUnit, UNIT* hIte
         int nAuraSkill = (unsigned short)(dwStatKey & 0xFFFF);
         int nAuraLevel = nNewValue;
         int nAuraState = -1;
-        D2SkillsTxt_in61690* ptSkillsTxt = ((D2SkillsTxt_in61690*)SKILLS_GetSkillsTxtRecord(ver, nAuraSkill));
-        if (ptSkillsTxt && (ptSkillsTxt->anFlags[0] & gdwBitMasks[5]) && ptSkillsTxt->nAuraState >= 0 && ptSkillsTxt->nAuraState < DataTablesGetNumStates(ver))
-            nAuraState = ptSkillsTxt->nAuraState;
+        D2SkillsTxt* ptSkillsTxt = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ver, nAuraSkill));
+        if (ptSkillsTxt && (ptSkillsTxt->anFlags[0] & gdwBitMasks[5]) && ptSkillsTxt->wAuraState >= 0 && ptSkillsTxt->wAuraState < DataTablesGetNumStates(ver))
+            nAuraState = ptSkillsTxt->wAuraState;
         if (nNewValue)
         {
-            D2ItemAuraStrc* ptAura = ptGame->tItemAuras.End();
+            D2ItemAuraStrc* ptAura = (*(D2ItemAuraListStrc*)&ptGame->tItemAuras).End();
             if (UnitTestFlagEx(hUnit, (unsigned int)0x80000000))
             {
                 D2SameAuraStrc tKey(nItemGUID, nAuraState, nAuraSkill);
-                ptAura = ((D2ItemAuraStrc*(*)(D2ItemAuraStrc*, D2ItemAuraStrc*, D2SameAuraStrc))sub_0000000140C72700)(ptGame->tItemAuras.First(), ptGame->tItemAuras.End(), tKey);
+                ptAura = ((D2ItemAuraStrc*(*)(D2ItemAuraStrc*, D2ItemAuraStrc*, D2SameAuraStrc))sub_0000000140C72700)((*(D2ItemAuraListStrc*)&ptGame->tItemAuras).First(), (*(D2ItemAuraListStrc*)&ptGame->tItemAuras).End(), tKey);
             }
-            if (ptAura != ptGame->tItemAuras.End())
+            if (ptAura != (*(D2ItemAuraListStrc*)&ptGame->tItemAuras).End())
             {
                 int nCastId = ptAura->nCastId;
-                SKILLITEM_ActivateAura((D2GameStrc*)ptGame, hUnit, nItemGUID, nAuraSkill, nAuraLevel, nCastId);
-                EVENT_DeleteEvent((D2GameStrc*)ptGame, hUnit, 9, nItemGUID);
+                SKILLITEM_ActivateAura(ptGame, hUnit, nItemGUID, nAuraSkill, nAuraLevel, nCastId);
+                EVENT_DeleteEvent(ptGame, hUnit, 9, nItemGUID);
                 int nTimer = ptAura->nTimer;
-                EVENT_SetEvent((D2GameStrc*)ptGame, hUnit, 9, nTimer, nItemGUID, nAuraSkill, nCastId);
-                ptGame->tItemAuras.Remove(ptAura);
+                EVENT_SetEvent(ptGame, hUnit, 9, nTimer, nItemGUID, nAuraSkill, nCastId);
+                (*(D2ItemAuraListStrc*)&ptGame->tItemAuras).Remove(ptAura);
             }
             else
             {
-                SKILLITEM_ActivateAura((D2GameStrc*)ptGame, hUnit, nItemGUID, nAuraSkill, nAuraLevel, GameGetNextCastId((D2GameStrc*)ptGame));
+                SKILLITEM_ActivateAura(ptGame, hUnit, nItemGUID, nAuraSkill, nAuraLevel, GameGetNextCastId(ptGame));
             }
         }
         else if (UnitTestFlagEx(hUnit, (unsigned int)0x80000000) && nAuraState >= 0 && StatsGetState(hUnit, nAuraState))
@@ -1763,14 +1577,14 @@ void ITEMMODE_ServerStatlistCallback(D2GameStrc* ptData, UNIT* hUnit, UNIT* hIte
             else
             {
                 tAura.nTimer = 0;
-                tAura.nCastId = GameGetNextCastId((D2GameStrc*)ptGame);
+                tAura.nCastId = GameGetNextCastId(ptGame);
             }
             tAura.nSkill = nAuraSkill;
-            ptGame->tItemAuras.Add(tAura);
+            (*(D2ItemAuraListStrc*)&ptGame->tItemAuras).Add(tAura);
         }
         else
         {
-            SKILLITEM_DeactivateAura((D2GameStrc*)ptGame, hUnit, nItemGUID, nAuraSkill);
+            SKILLITEM_DeactivateAura(ptGame, hUnit, nItemGUID, nAuraSkill);
         }
         return;
     }
@@ -1917,7 +1731,7 @@ void D2GAME_ITEMS_UpdateTransferredProperties(D2GameStrc* pArg1, UNIT* pArg2, UN
     tLocal1.p18 = 0;
     if (!tLocal1.n10)
     {
-        tLocal1.p18 = UNITS_GetInventory((UNIT*)((Object_1409F4B40*)hUnit), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 1010);
+        tLocal1.p18 = UNITS_GetInventory(hUnit, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 1010);
     }
     if (tLocal1.n10 == 1)
     {
@@ -2163,16 +1977,16 @@ bool sub_0000000140C63960(D2GameStrc* pArg1, void* pArg2)
 void sub_0000000140C63D40(void* pArg1, void* pArg2)
 {
     int nLocal1 = -1;
-    void* portal = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 2, sub_0000000140C72660(&((Object_140C63D40*)UnitGetPlayerInfo((UNIT*)pArg2))->nA4, &nLocal1));
+    void* portal = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 2, sub_0000000140C72660(&((Object_140C63D40*)UnitGetPlayerInfo((UNIT*)pArg2))->nA4, &nLocal1));
 #line 1944 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
     D2_ASSERT_TEXT(portal, "portal");
-    PLAYER_RemoveTownPortal((Object_140C9ED20*)pArg1, (UNIT*)pArg2);
+    PLAYER_RemoveTownPortal((D2GameStrc*)pArg1, (UNIT*)pArg2);
     PLAYER_SetUniqueIdInPlayerData(pArg2, UnitGetIdEx((UNIT*)portal, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x79A));
     sub_0000000140D8FA40((UNIT*)portal, UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x79B));
     int nLocal3 = UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x79C);
-    void* pLocal4 = SUNIT_GetPortalOwner((Object_140C9ED20*)pArg1, (Unit*)portal);
+    void* pLocal4 = SUNIT_GetPortalOwner((D2GameStrc*)pArg1, (Unit*)portal);
     sub_0000000140D8FA40((UNIT*)pLocal4, nLocal3);
-    sub_0000000140E0B8A0(pArg1, SUNIT_GetPortalOwner((Object_140C9ED20*)pArg1, (Unit*)portal));
+    sub_0000000140E0B8A0(pArg1, SUNIT_GetPortalOwner((D2GameStrc*)pArg1, (Unit*)portal));
     sub_0000000140E0B8A0(pArg1, portal);
     SUNIT_AttachSound((UNIT*)pArg2, 7, 0);
 }
@@ -2180,10 +1994,10 @@ void sub_0000000140C63D40(void* pArg1, void* pArg2)
 // 0x0000000140C63EA0
 int ITEMMODE_PlaceCursorItemInBelt(D2GameStrc* ptGame, UNIT* hPlayer, int nHandGUID, int nItemGUID, bool bNoLimit)
 {
-    UNIT* hand = SUNIT_GetServerUnit((D2GameStrc*)((D2GameStrc_in63EA0*)ptGame), 4, nHandGUID);
+    UNIT* hand = SUNIT_GetServerUnit(ptGame, 4, nHandGUID);
     if (!hand)
         return 0;
-    UNIT* hItem = SUNIT_GetServerUnit((D2GameStrc*)((D2GameStrc_in63EA0*)ptGame), 4, nItemGUID);
+    UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, nItemGUID);
     if (!hItem)
         return 0;
 #line 1966 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
@@ -2195,7 +2009,7 @@ int ITEMMODE_PlaceCursorItemInBelt(D2GameStrc* ptGame, UNIT* hPlayer, int nHandG
     if (((bool(*)(UNIT*))sub_0000000140A47FA0)(hand) && !bNoLimit)
     {
 #line 1976 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
-        D2ItemsTxt* ptItemsTxt = DataTables_GetItemsTxt(((D2GameStrc_in63EA0*)ptGame)->gameVersion, UnitGetClassEx(hand, __FILE__, __LINE__));
+        D2ItemsTxt* ptItemsTxt = DataTables_GetItemsTxt(ptGame->gameVersion, UnitGetClassEx(hand, __FILE__, __LINE__));
         if (ptItemsTxt)
         {
             int nGem = ptItemsTxt->nGemOffset;
@@ -2221,7 +2035,7 @@ int ITEMMODE_PlaceCursorItemInBelt(D2GameStrc* ptGame, UNIT* hPlayer, int nHandG
     if (!Inventory_RemoveItem(UNITS_GetInventory(hItem, __FILE__, __LINE__), hand, 1))
         return 0;
     sub_00000001409F4720(hand, 0);
-    sub_0000000140C6CCB0((D2GameStrc*)((D2GameStrc_in63EA0*)ptGame), hand, hItem, 0);
+    sub_0000000140C6CCB0(ptGame, hand, hItem, 0);
     sub_0000000140915AD0(hand, hItem);
     UNITS_ChangeAnimMode(hand, 6);
     ItemSetBodyLoc(hand, 0);
@@ -2232,11 +2046,11 @@ int ITEMMODE_PlaceCursorItemInBelt(D2GameStrc* ptGame, UNIT* hPlayer, int nHandG
 #line 2019 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
     if (!ITEMSDataTestFlagsDebug(hItem, 0x4000000, __LINE__, __FILE__))
     {
-        bool bNotHere = TEST_MODE(ptRunesTxt->anModes, GAME_MODE(((D2GameStrc_in63EA0*)ptGame)));
+        bool bNotHere = TEST_MODE(ptRunesTxt->anModes, GAME_MODE(ptGame));
         if (bNotHere)
             return 1;
     }
-    if (!sub_0000000140B995C0((D2GameStrc*)((D2GameStrc_in63EA0*)ptGame), (short)(ptRunesTxt->nSeasonFirst), (short)(ptRunesTxt->nSeasonLast)))
+    if (!sub_0000000140B995C0(ptGame, (short)(ptRunesTxt->nSeasonFirst), (short)(ptRunesTxt->nSeasonLast)))
         return 1;
     if (StatsGetState(hPlayer, 186))
     {
@@ -2265,8 +2079,8 @@ D2_ASSERT(result && sizeof(fixupGuid) == sizeof(tGuid));
             ItemSetGUID(hItem, &tGuid);
         }
     }
-    sub_0000000140C0AFE0((Game*)((D2GameStrc_in63EA0*)ptGame), hItem);
-    sub_0000000140C0B090((Game*)((D2GameStrc_in63EA0*)ptGame), hItem);
+    sub_0000000140C0AFE0((Game*)ptGame, hItem);
+    sub_0000000140C0B090((Game*)ptGame, hItem);
     return 1;
 }
 
@@ -2303,7 +2117,7 @@ int D2GAME_DoKeyCheck(void* ptGame, void* hUnit)
     D2_ASSERT_TEXT(ptGame, "ptGame");
 #line 2238 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
     D2_ASSERT_TEXT(hUnit, "hUnit");
-    void* pLocal1 = UNITS_GetInventory((UNIT*)((Object_1409F4B40*)hUnit), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x8C0);
+    void* pLocal1 = UNITS_GetInventory((UNIT*)hUnit, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x8C0);
     if (INVENTORYGetHandItem((D2InventoryStrc*)pLocal1))
     {
         return 0;
@@ -2369,7 +2183,7 @@ void sub_0000000140C64B10(UNIT* hUnit, void* hItem)
 // 0x0000000140C64BC0
 int sub_0000000140C64BC0(void* pArg1, int nArg2, void* pArg3, void* pArg4)
 {
-    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, nArg2);
+    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 4, nArg2);
     if (!pLocal1)
     {
         return 1;
@@ -2551,7 +2365,7 @@ void sub_0000000140C654A0(void* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x0000000140C65520
-bool sub_0000000140C65520(Object_140C9ED20* pArg1, UNIT* pArg2, int nArg3, int nArg4)
+bool sub_0000000140C65520(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
     int nLocal1 = StatsGetCurrentStat(pArg2, nArg3, 0) + 1;
     if (nLocal1 <= nArg4)
@@ -2560,7 +2374,7 @@ bool sub_0000000140C65520(Object_140C9ED20* pArg1, UNIT* pArg2, int nArg3, int n
         int nLocal2 = ItemGetOwnerGUID(pArg2);
         if (nLocal2 != -1)
         {
-            UNIT* hPlayer = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)pArg1, 0, nLocal2);
+            UNIT* hPlayer = (UNIT*)SUNIT_GetServerUnit(pArg1, 0, nLocal2);
 #line 2140 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
             D2_ASSERT(hPlayer);
             if (!StatsGetState(hPlayer, 7))
@@ -2746,7 +2560,7 @@ bool ITEMMODE_PickUpItem(UNIT* hPlayer, int nItemGUID, bool bInventory, unsigned
     if (!sub_00000001409F4610(hPlayer))
         SUNIT_AttachSound(hPlayer, 1, hPlayer);
     int nFlags = 0;
-    switch (tPlace.nPlace)
+    switch (tPlace.nMode)
     {
     case 0:
         nFlags = 128;
@@ -2761,7 +2575,7 @@ bool ITEMMODE_PickUpItem(UNIT* hPlayer, int nItemGUID, bool bInventory, unsigned
         nFlags = 64;
         break;
     }
-    ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(SUNIT_GetGameFromUnit(hPlayer), hPlayer, hItem, 0, nFlags, tPlace.nPlace, tPlace.nInventory, tPlace.nBodyLoc, tPlace.nXY);
+    ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(SUNIT_GetGameFromUnit(hPlayer), hPlayer, hItem, 0, nFlags, tPlace.nMode, tPlace.nPage, tPlace.nBodyLoc, (*(int*)&tPlace.tCell));
     UNITS_RefreshInventory(hPlayer, 1);
     return true;
 }
@@ -2803,16 +2617,16 @@ bool sub_0000000140C664A0(void* pArg1, void* pArg2, void* pArg3, void* pArg4, vo
 {
     long long nLocal1 = 0;
     void* pLocal2 = StatsGetState((UNIT*)pArg1, 7) ? (void*)ClientGetControlUnit(UnitGetClient((UNIT*)pArg1), 0) : pArg1;
-    void* pLocal3 = INVENTORY_GetFirstCorpse((D2InventoryStrc*)UNITS_GetInventory((UNIT*)((Object_1409F4B40*)pLocal2), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xD76));
+    void* pLocal3 = INVENTORY_GetFirstCorpse((D2InventoryStrc*)UNITS_GetInventory((UNIT*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xD76));
     Object_140C664A0_1 tLocal9;
     for (; pLocal3; pLocal3 = sub_0000000140A72870((D2CorpseStrc*)((Object_140A72870*)pLocal3)))
     {
         int nLocal4 = sub_0000000140A728E0((D2CorpseStrc*)pLocal3);
         void* pLocal5 = SUNIT_GetGameFromUnit((UNIT*)pArg1);
-        void* pLocal6 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pLocal5), 0, nLocal4);
-        if (pLocal6 && UNITS_GetInventory((UNIT*)((Object_1409F4B40*)pLocal6), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xD79))
+        void* pLocal6 = SUNIT_GetServerUnit((D2GameStrc*)pLocal5, 0, nLocal4);
+        if (pLocal6 && UNITS_GetInventory((UNIT*)pLocal6, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xD79))
         {
-            void* pLocal7 = INVENTORY_GetFirstItem((D2InventoryStrc const*)UNITS_GetInventory((UNIT*)((Object_1409F4B40*)pLocal6), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xD7A));
+            void* pLocal7 = INVENTORY_GetFirstItem((D2InventoryStrc const*)UNITS_GetInventory((UNIT*)pLocal6, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xD7A));
             for (; pLocal7; pLocal7 = ItemGetNextItem((UNIT*)pLocal7))
             {
                 void* pLocal8 = (void*)nLocal1;
@@ -2823,7 +2637,7 @@ bool sub_0000000140C664A0(void* pArg1, void* pArg2, void* pArg3, void* pArg4, vo
     }
     void* pLocal10 = GetData(&tLocal9);
     void* pLocal11 = SUNIT_GetGameFromUnit((UNIT*)pArg1);
-    void* pLocal12 = UNITS_GetInventory((UNIT*)((Object_1409F4B40*)pArg1), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xD7D);
+    void* pLocal12 = UNITS_GetInventory((UNIT*)pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xD7D);
     Object_140C664A0_2 tLocal13;
     sub_0000000140C67CE0(&tLocal13, pArg1, pLocal12, (D2GameStrc*)pLocal11, pLocal10, nLocal1);
     if (!sub_0000000140C74DB0((Object_140C74DB0*)(&tLocal13)))
@@ -2895,13 +2709,13 @@ bool sub_0000000140C664A0(void* pArg1, void* pArg2, void* pArg3, void* pArg4, vo
         {
             int nLocal27 = ((int*)pArg4)[nLocal26];
             void* pLocal28 = SUNIT_GetGameFromUnit((UNIT*)pArg1);
-            sub_0000000140C64B10((UNIT*)pArg1, SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pLocal28), 4, nLocal27));
+            sub_0000000140C64B10((UNIT*)pArg1, SUNIT_GetServerUnit((D2GameStrc*)pLocal28, 4, nLocal27));
         }
         if (!sub_0000000140C61640((D2ItemSpotStrc*)((Object_140C61640*)(&((Object_140C664A0_5*)pArg2)[nLocal26]))) && sub_0000000140C61640((D2ItemSpotStrc*)((Object_140C61640*)(&((Object_140C664A0_7*)pArg3)[nLocal26]))))
         {
             int nLocal29 = ((int*)pArg4)[nLocal26];
             void* pLocal30 = SUNIT_GetGameFromUnit((UNIT*)pArg1);
-            sub_0000000140C64A60((UNIT*)pArg1, SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pLocal30), 4, nLocal29));
+            sub_0000000140C64A60((UNIT*)pArg1, SUNIT_GetServerUnit((D2GameStrc*)pLocal30, 4, nLocal29));
         }
     }
     sub_0000000140C65960((UNIT*)pArg1);
@@ -2981,16 +2795,16 @@ bool ITEMMODE_EquipCursorItem(void* pArg1, void* pArg2, void* pArg3, void* pArg4
 {
     unsigned long long nLocal1 = 0;
     void* pLocal2 = StatsGetState((UNIT*)pArg1, 7) ? (void*)ClientGetControlUnit(UnitGetClient((UNIT*)pArg1), 0) : pArg1;
-    void* pLocal3 = INVENTORY_GetFirstCorpse((D2InventoryStrc*)UNITS_GetInventory((UNIT*)((Object_1409F4B40*)pLocal2), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x550));
+    void* pLocal3 = INVENTORY_GetFirstCorpse((D2InventoryStrc*)UNITS_GetInventory((UNIT*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x550));
     Object_140C67340_1 tLocal9;
     for (; pLocal3; pLocal3 = sub_0000000140A72870((D2CorpseStrc*)((Object_140A72870*)pLocal3)))
     {
         int nLocal4 = sub_0000000140A728E0((D2CorpseStrc*)pLocal3);
         void* pLocal5 = SUNIT_GetGameFromUnit((UNIT*)pArg1);
-        void* pLocal6 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pLocal5), 0, nLocal4);
-        if (pLocal6 && UNITS_GetInventory((UNIT*)((Object_1409F4B40*)pLocal6), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x553))
+        void* pLocal6 = SUNIT_GetServerUnit((D2GameStrc*)pLocal5, 0, nLocal4);
+        if (pLocal6 && UNITS_GetInventory((UNIT*)pLocal6, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x553))
         {
-            void* pLocal7 = INVENTORY_GetFirstItem((D2InventoryStrc const*)UNITS_GetInventory((UNIT*)((Object_1409F4B40*)pLocal6), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x554));
+            void* pLocal7 = INVENTORY_GetFirstItem((D2InventoryStrc const*)UNITS_GetInventory((UNIT*)pLocal6, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x554));
             for (; pLocal7; pLocal7 = ItemGetNextItem((UNIT*)pLocal7))
             {
                 void* pLocal8 = (void*)nLocal1;
@@ -3001,7 +2815,7 @@ bool ITEMMODE_EquipCursorItem(void* pArg1, void* pArg2, void* pArg3, void* pArg4
     }
     void* pLocal10 = GetData(&tLocal9);
     void* pLocal11 = SUNIT_GetGameFromUnit((UNIT*)pArg1);
-    void* pLocal12 = UNITS_GetInventory((UNIT*)((Object_1409F4B40*)pArg1), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x557);
+    void* pLocal12 = UNITS_GetInventory((UNIT*)pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x557);
     Object_140C67340_2 tLocal13;
     ((void(*)(void*, void*, void*, void*, void*, void*))sub_0000000140C67CE0)(&tLocal13, pArg1, pLocal12, pLocal11, pLocal10, (void*)nLocal1);
     if (!sub_0000000140C74DB0((Object_140C74DB0*)(&tLocal13)))
@@ -3019,7 +2833,7 @@ bool ITEMMODE_EquipCursorItem(void* pArg1, void* pArg2, void* pArg3, void* pArg4
     {
         int nLocal19 = pLocal17->n00;
         void* pLocal20 = SUNIT_GetGameFromUnit((UNIT*)pArg1);
-        void* item = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pLocal20), 4, nLocal19);
+        void* item = SUNIT_GetServerUnit((D2GameStrc*)pLocal20, 4, nLocal19);
 #line 1378 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
         D2_ASSERT_TEXT(item, "item");
 #line 1379 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
@@ -3051,7 +2865,7 @@ bool ITEMMODE_EquipCursorItem(void* pArg1, void* pArg2, void* pArg3, void* pArg4
     {
         int nLocal26 = ((int*)pArg3)[nLocal25];
         void* pLocal27 = SUNIT_GetGameFromUnit((UNIT*)pArg1);
-        void* pLocal28 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pLocal27), 4, nLocal26);
+        void* pLocal28 = SUNIT_GetServerUnit((D2GameStrc*)pLocal27, 4, nLocal26);
         if (sub_0000000140C61640((D2ItemSpotStrc*)((Object_140C61640*)(&((Object_140C67340_6*)pArg2)[nLocal25]))))
         {
             sub_0000000140C64A60((UNIT*)pArg1, pLocal28);
@@ -4048,7 +3862,7 @@ bool sub_0000000140C6BFE0(UNIT* pArg1)
     int nLocal1 = UnitGetClassEx(pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xDF8);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     D2ItemsTxt* pLocal3 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal2, nLocal1);
-    return pLocal3->n1BD != E8() ? true : false;
+    return (*(E8*)&pLocal3->n1BD) != E8() ? true : false;
 }
 
 // 0x0000000140C6C050
@@ -4343,7 +4157,7 @@ static int sub_0000000140C6CF20(UNIT* pArg1, void* pArg2)
         return 0;
     int nLocal2;
     unsigned char nLocal3;
-    if ((&((Object_140C6CF20_1*)&pLocal1->a38)[0])->an00[0] <= 0 || !(nLocal2 = (&((Object_140C6CF20_1*)&pLocal1->a38)[0])->an00[0], (nLocal3 = UnitGetGameVersion((UNIT const*)pArg1), ITEMS_CheckType(nLocal3, nLocal2, 48))))
+    if ((&pLocal1->at38[0])->an00[0] <= 0 || !(nLocal2 = (&pLocal1->at38[0])->an00[0], (nLocal3 = UnitGetGameVersion((UNIT const*)pArg1), ITEMS_CheckType(nLocal3, nLocal2, 48))))
         return 0;
     if (pLocal1->n34 != 2)
         return 0;
@@ -4580,14 +4394,14 @@ void sub_0000000140C6DAC0(void* pArg1, void* pArg2)
 // 0x0000000140C6DC50
 static void sub_0000000140C6DC50(D2GameStrc* pArg1, void* pArg2)
 {
-    void* pLocal1 = &((D2GameStrc_in6DC50*)pArg1)->tItemAuras;
-    D2ItemAuraStrc_in6DC50* pLocal2 = (D2ItemAuraStrc_in6DC50*)First(pLocal1);
-    for (D2ItemAuraStrc_in6DC50* pLocal3 = (D2ItemAuraStrc_in6DC50*)End(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    void* pLocal1 = &pArg1->tItemAuras;
+    D2ItemAuraStrc* pLocal2 = (D2ItemAuraStrc*)First(pLocal1);
+    for (D2ItemAuraStrc* pLocal3 = (D2ItemAuraStrc*)End(pLocal1); pLocal2 != pLocal3; ++pLocal2)
     {
-        D2ItemAuraStrc_in6DC50* pLocal4 = pLocal2;
-        SKILLITEM_DeactivateAura((D2GameStrc*)((D2GameStrc_in6DC50*)pArg1), (UNIT*)pArg2, pLocal4->nItemGUID, pLocal4->nSkill);
+        D2ItemAuraStrc* pLocal4 = pLocal2;
+        SKILLITEM_DeactivateAura(pArg1, (UNIT*)pArg2, pLocal4->nItemGUID, pLocal4->nSkill);
     }
-    sub_0000000140C74C30(&((D2GameStrc_in6DC50*)pArg1)->tItemAuras);
+    sub_0000000140C74C30(&pArg1->tItemAuras);
 }
 
 // 0x0000000140C6DD00
@@ -4599,7 +4413,7 @@ void GAME_ProcessItemMode(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
     ITEMMODE_SaveEquipmentRefreshState(pArg2, &tLocal1);
     UNIT* pLocal2 = (UNIT*)((void*(*)(Object_140A6CA10*))INVENTORY_GetLeftHandWeapon)((Object_140A6CA10*)((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x67D));
 #line 1664 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
-    D2_ASSERT_TEXT(sub_0000000140C74CA0(&((D2GameStrc_in6DD00*)pArg1)->n1A900), "ptGame->savedActiveItemAuras.empty()");
+    D2_ASSERT_TEXT(sub_0000000140C74CA0(&pArg1->tItemAuras), "ptGame->savedActiveItemAuras.empty()");
     D2InventoryStrc* pLocal3 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x682);
     if (!pLocal3)
         return;
@@ -4610,7 +4424,7 @@ void GAME_ProcessItemMode(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
         if (pLocal5 && sub_0000000140A725A0(pLocal4) == 1 && sub_0000000140A4A520(pLocal5, pArg2) && !((void*(*)(UNIT*, int*))sub_0000000140913120)(pLocal5, nullptr) && sub_0000000140C6D960(pArg2, pLocal5))
         {
             ItemSetFlags(pLocal5, 0x4000, 0);
-            ITEMMODE_UpdateEquippedItemStats(((D2GameStrc_in6DD00*)pArg1), pArg2, pLocal5);
+            ITEMMODE_UpdateEquippedItemStats(pArg1, pArg2, pLocal5);
         }
         pLocal4 = (UNIT*)((void*(*)(UNIT*))ItemGetNextItem)(pLocal4);
     }
@@ -4625,7 +4439,7 @@ void GAME_ProcessItemMode(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
             continue;
         ItemSetFlags(pLocal7, 0x4000, 1);
         UNITS_SetFlag(pArg2, 0x80000000, 1);
-        ((void(*)(D2GameStrc_in6DD00*, UNIT*, UNIT*))ITEMMODE_DetachItemAndUpdate)(((D2GameStrc_in6DD00*)pArg1), pArg2, pLocal7);
+        ITEMMODE_DetachItemAndUpdate(pArg1, pArg2, pLocal7);
         UNITS_SetFlag(pArg2, 0x80000000, 0);
     }
     int nLocal8 = 0;
@@ -4648,7 +4462,7 @@ void GAME_ProcessItemMode(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
                 continue;
             ItemSetFlags(pLocal11, 0x4000, 0);
             UNITS_SetFlag(pArg2, 0x80000000, 1);
-            ITEMMODE_UpdateEquippedItemStats(((D2GameStrc_in6DD00*)pArg1), pArg2, pLocal11);
+            ITEMMODE_UpdateEquippedItemStats(pArg1, pArg2, pLocal11);
             UNITS_SetFlag(pArg2, 0x80000000, 0);
             nLocal9 = 1;
         }
@@ -4660,17 +4474,17 @@ void GAME_ProcessItemMode(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
             if (ItemGetQuality(pLocal13) != 5 || ITEMSDataTestFlagsDebug(pLocal13, 256, 0x6E5, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp") || ITEMSDataTestFlagsDebug(pLocal13, 0x4000, 0x6E5, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"))
                 continue;
             UNITS_SetFlag(pArg2, 0x80000000, 1);
-            ((void(*)(D2GameStrc_in6DD00*, UNIT*, UNIT*, int, int))D2GAME_ITEMS_UpdateTransferredProperties)(((D2GameStrc_in6DD00*)pArg1), pLocal13, pArg2, 1, 1);
-            ((void(*)(void*, void*, void*, int))sub_0000000140C6CCB0)(((D2GameStrc_in6DD00*)pArg1), pLocal13, pArg2, 1);
+            D2GAME_ITEMS_UpdateTransferredProperties(pArg1, pLocal13, pArg2, 1, 1);
+            ((void(*)(void*, void*, void*, int))sub_0000000140C6CCB0)(pArg1, pLocal13, pArg2, 1);
             UNITS_SetFlag(pArg2, 0x80000000, 0);
         }
         if (nLocal9 == 0)
             nLocal8 = nLocal8 == 0 ? 1 : 0;
     } while (nLocal9 != 0 || nLocal8 != 0);
     ITEMMODE_RestoreSelectedSkills(pArg2, (Object_140C631F0*)(&tLocal1));
-    sub_0000000140C6DAC0(((D2GameStrc_in6DD00*)pArg1), pArg2);
-    sub_0000000140D77830(((D2GameStrc_in6DD00*)pArg1), pArg2);
-    ((void(*)(void*, void*))sub_0000000140C6DC50)(((D2GameStrc_in6DD00*)pArg1), pArg2);
+    sub_0000000140C6DAC0(pArg1, pArg2);
+    sub_0000000140D77830(pArg1, pArg2);
+    ((void(*)(void*, void*))sub_0000000140C6DC50)(pArg1, pArg2);
     ((void(*)(void*, int))UNITS_RefreshInventory)(pArg2, 1);
     if (nArg3 != 0)
     {
@@ -4686,7 +4500,7 @@ static int sub_0000000140C6E350(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4, 
     int nLocal1 = StatsGetCurrentStat(pArg2, nArg3, 0);
     if (nLocal1 == 0)
         return 0;
-    if (sub_0000000140C65520((Object_140C9ED20*)pArg1, pArg2, nArg4, nArg5))
+    if (sub_0000000140C65520((D2GameStrc*)pArg1, pArg2, nArg4, nArg5))
     {
         int nLocal2 = 0x9C4 / nLocal1 + 1;
         if (nLocal2 < 125)
@@ -4753,15 +4567,15 @@ void* sub_0000000140C71AD0(Object_140C71AD0* pArg1, void* pArg2, void* pArg3)
 // 0x0000000140C71B40
 void* sub_0000000140C71B40(D2QuestItemStrc* pArg1, Object_140C71B40_2* pArg2)
 {
-    ((D2QuestItemStrc_in71B40*)pArg1)->n00 = ((Object_140C71B40_1*)sub_0000000140485570(&pArg2->n00))->n00;
-    ((D2QuestItemStrc_in71B40*)pArg1)->n13A = ((Object_140C71B40_3*)sub_00000001404D39D0(&pArg2->n04))->n00;
-    return ((D2QuestItemStrc_in71B40*)pArg1);
+    ((D2QuestItemStrc_in6AB60*)pArg1)->n00 = ((Object_140C71B40_1*)sub_0000000140485570(&pArg2->n00))->n00;
+    ((D2QuestItemStrc_in6AB60*)pArg1)->n13A = ((Object_140C71B40_3*)sub_00000001404D39D0(&pArg2->n04))->n00;
+    return ((D2QuestItemStrc_in6AB60*)pArg1);
 }
 
 // 0x0000000140C71BA0
 bool sub_0000000140C71BA0(D2QuestItemStrc* pArg1, Object_140C71BA0_1* pArg2)
 {
-    return ((D2QuestItemStrc_in71BA0*)pArg1)->n00 == pArg2->n00 && ((D2QuestItemStrc_in71BA0*)pArg1)->n13A == pArg2->n04;
+    return ((D2QuestItemStrc_in6AB60*)pArg1)->n00 == pArg2->n00 && ((D2QuestItemStrc_in6AB60*)pArg1)->n13A == pArg2->n04;
 }
 
 // 0x0000000140C71C00
@@ -4875,9 +4689,9 @@ static bool sub_0000000140C72540(Object_140C72540* pArg1, void* pArg2, unsigned 
 unsigned long long sub_0000000140C725C0(D2QuestItemStrc* pArg1, D2QuestItemStrc* pArg2, void* pArg3)
 {
     unsigned long long nLocal1 = 0;
-    for (; ((D2QuestItemStrc_in725C0*)pArg1) != ((void*)pArg2); pArg1 = (D2QuestItemStrc*)(((D2QuestItemStrc_in725C0*)pArg1) + 1))
+    for (; ((D2QuestItemStrc_in6AB60*)pArg1) != ((void*)pArg2); pArg1 = (D2QuestItemStrc*)(((D2QuestItemStrc_in6AB60*)pArg1) + 1))
     {
-        if (sub_0000000140C71BA0((D2QuestItemStrc*)((D2QuestItemStrc_in725C0*)pArg1), (Object_140C71BA0_1*)pArg3))
+        if (sub_0000000140C71BA0((D2QuestItemStrc*)((D2QuestItemStrc_in6AB60*)pArg1), (Object_140C71BA0_1*)pArg3))
         {
             ++nLocal1;
         }
@@ -4896,14 +4710,14 @@ void* sub_0000000140C726B0(Object_140C726B0_1* pArg1, void* pArg2)
 // 0x0000000140C72700
 static D2ItemAuraStrc* sub_0000000140C72700(D2ItemAuraStrc* pArg1, D2ItemAuraStrc* pArg2, void* pArg3)
 {
-    for (; ((D2ItemAuraStrc_in72700*)pArg1) != ((void*)pArg2); pArg1 = (D2ItemAuraStrc*)(((D2ItemAuraStrc_in72700*)pArg1) + 1))
+    for (; pArg1 != ((void*)pArg2); pArg1 = pArg1 + 1)
     {
-        if (sub_0000000140C74350((Object_140C74350_1*)pArg3, (D2ItemAuraStrc*)((D2ItemAuraStrc_in72700*)pArg1)))
+        if (sub_0000000140C74350((Object_140C74350_1*)pArg3, pArg1))
         {
             break;
         }
     }
-    return (D2ItemAuraStrc*)(((D2ItemAuraStrc_in72700*)pArg1));
+    return (D2ItemAuraStrc*)(pArg1);
 }
 
 // 0x0000000140C72770
@@ -4951,19 +4765,19 @@ void* sub_0000000140C72A10(unsigned short* pArg1, unsigned short* pArg2, int* pA
 // 0x0000000140C72AF0
 D2QuestItemStrc* sub_0000000140C72AF0(D2QuestItemStrc* pArg1, D2QuestItemStrc* pArg2, void* pArg3)
 {
-    for (; ((D2QuestItemStrc_in72AF0*)pArg1) != ((D2QuestItemStrc_in72AF0*)pArg2); ++*(D2QuestItemStrc_in72AF0**)&pArg1)
+    for (; ((D2QuestItemStrc_in6AB60*)pArg1) != ((D2QuestItemStrc_in6AB60*)pArg2); ++*(D2QuestItemStrc_in6AB60**)&pArg1)
     {
-        if (sub_0000000140C71BA0((D2QuestItemStrc*)((D2QuestItemStrc_in72AF0*)pArg1), (Object_140C71BA0_1*)pArg3))
+        if (sub_0000000140C71BA0((D2QuestItemStrc*)((D2QuestItemStrc_in6AB60*)pArg1), (Object_140C71BA0_1*)pArg3))
             break;
     }
-    D2QuestItemStrc_in72AF0* pLocal1 = ((D2QuestItemStrc_in72AF0*)pArg1);
-    for (; ((D2QuestItemStrc_in72AF0*)pArg1) != ((D2QuestItemStrc_in72AF0*)pArg2); ++*(D2QuestItemStrc_in72AF0**)&pArg1)
+    D2QuestItemStrc_in6AB60* pLocal1 = ((D2QuestItemStrc_in6AB60*)pArg1);
+    for (; ((D2QuestItemStrc_in6AB60*)pArg1) != ((D2QuestItemStrc_in6AB60*)pArg2); ++*(D2QuestItemStrc_in6AB60**)&pArg1)
     {
-        if (!sub_0000000140C71BA0((D2QuestItemStrc*)((D2QuestItemStrc_in72AF0*)pArg1), (Object_140C71BA0_1*)pArg3))
+        if (!sub_0000000140C71BA0((D2QuestItemStrc*)((D2QuestItemStrc_in6AB60*)pArg1), (Object_140C71BA0_1*)pArg3))
         {
-            D2QuestItemStrc_in72AF0* pLocal2 = pLocal1;
+            D2QuestItemStrc_in6AB60* pLocal2 = pLocal1;
             ++pLocal1;
-            sub_0000000140C73100(pLocal2, sub_0000000140C72910(((D2QuestItemStrc_in72AF0*)pArg1)));
+            sub_0000000140C73100(pLocal2, sub_0000000140C72910(((D2QuestItemStrc_in6AB60*)pArg1)));
         }
     }
     return (D2QuestItemStrc*)(pLocal1);
@@ -5100,7 +4914,7 @@ static void* sub_0000000140C74030(Object_140C74030_1* pArg1, Object_140C74030* p
 // 0x0000000140C74350
 static bool sub_0000000140C74350(Object_140C74350_1* pArg1, D2ItemAuraStrc* pArg2)
 {
-    return ((D2ItemAuraStrc_in74350*)pArg2)->nItemGUID == pArg1->n00 && ((D2ItemAuraStrc_in74350*)pArg2)->nState == pArg1->n04 && ((D2ItemAuraStrc_in74350*)pArg2)->nSkill == pArg1->n08;
+    return pArg2->nItemGUID == pArg1->n00 && pArg2->nState == pArg1->n04 && pArg2->nSkill == pArg1->n08;
 }
 
 // 0x0000000140C746F0

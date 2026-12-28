@@ -9,6 +9,7 @@
 #include "D2Common/CmnRand.h"
 #include "D2R/Quest.h"
 #include "D2Common/CmnAccess.h"
+#include "D2R/Records.h"
 #include "intrin.h"
 #include "D2Game/QuestsPrivate.h"
 
@@ -18,17 +19,9 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2AllocatorStrc;
-struct D2CoordStrc;
 struct D2InventoryStrc;
-struct D2ItemCellStrc;
-struct D2ItemPlaceStrc;
-struct D2ItemPlaceStrc_in9FF00;
-struct D2ItemsTxt;
-struct D2LevelsTxt;
-struct D2ObjectsTxt;
-struct D2PlayerDataStrc;
 struct D2QuestCountsStrc;
-struct D2QuestDataStrc_in9AFE0;
+struct D2QuestDataStrc_Quests;
 struct D2QuestDifficultyStrc;
 struct D2QuestHeadStrc;
 struct D2QuestInfoStrc;
@@ -49,7 +42,6 @@ struct Object_140A3EBC0;
 struct Object_140B00AA0;
 struct Object_140B00C70;
 struct Object_140B00C70_1;
-struct Object_140C9ED20;
 struct Object_140D9AFE0;
 struct Object_140D9B350;
 struct Object_140D9B350_1;
@@ -175,64 +167,11 @@ struct D2AllocatorStrc
 {
     void Free(void* pMemory);   // 0x0000000140DA4F70
 };
-struct D2CoordStrc
-{
-    int nX;                                 // 0x00
-    int nY;                                 // 0x04
-};
-struct D2ItemCellStrc
-{
-    short nX;                               // 0x00
-    short nY;                               // 0x02
-};
-struct D2ItemPlaceStrc
-{
-    int nPlace;                             // 0x00
-    int nInventory;                         // 0x04
-    int nXY;                                // 0x08
-    int nBodyLoc;                           // 0x0C
-
-    D2ItemPlaceStrc(UNIT* hItem);   // 0x0000000140A6A180
-};
-struct D2ItemPlaceStrc_in9FF00
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_in9FF00();   // 0x0000000140A6A010
-    D2ItemPlaceStrc_in9FF00(int nPage, D2ItemCellStrc tCell);   // 0x0000000140A6A120
-};
-struct D2ItemsTxt
-{
-    char _unk0x00[0x80];
-    int n80;                                // 0x80
-    char _unk0x84[0x60];
-    int nE4;                                // 0xE4
-    char _unk0xE8[0x4C];
-    short n134;                             // 0x134
-    char _unk0x136[0x4];
-    unsigned char n13A;                     // 0x13A
-    unsigned char bQuestDifficulty;         // 0x13B
-};
-struct D2LevelsTxt
-{
-    char _unk0x00[0x38];
-    unsigned char n38;                      // 0x38
-};
 enum D2ObjectMode
 {
     OBJECT_MODE_NEUTRAL = 0,
     OBJECT_MODE_OPERATING = 1,
     OBJECT_MODE_OPENED = 2
-};
-struct D2ObjectsTxt
-{
-    char _unk0x00[0x98];
-    unsigned int dwFrameCnt[8];             // 0x98
-    char _unk0xB8[0x46];
-    unsigned char abOperable[2];            // 0xFE
 };
 struct D2QuestCountsStrc
 {
@@ -243,7 +182,7 @@ struct D2QuestCountsStrc
     void resize(unsigned long long nSize, const int& nValue);   // 0x0000000140ACE690
     int& operator[](unsigned long long nIndex);   // 0x0000000140597370
 };
-struct D2QuestDataStrc_in9AFE0
+struct D2QuestDataStrc_Quests
 {
     char _unk0x00[0x11];
     unsigned char bNotIntro;                // 0x11
@@ -1137,23 +1076,23 @@ bool sub_0000000140D9AFE0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4
     int nLocal6 = 67;
     int nLocal7 = 69;
     int nLocal8 = 42;
-    D2QuestDataStrc_in9AFE0* pLocal9;
-    D2QuestDataStrc_in9AFE0* pLocal10;
-    D2QuestDataStrc_in9AFE0* pLocal11;
-    D2QuestDataStrc_in9AFE0* pLocal12;
+    D2QuestDataStrc_Quests* pLocal9;
+    D2QuestDataStrc_Quests* pLocal10;
+    D2QuestDataStrc_Quests* pLocal11;
+    D2QuestDataStrc_Quests* pLocal12;
     switch (nArg4)
     {
     case 127:
-        pLocal9 = ((D2QuestDataStrc_in9AFE0*)QUESTS_GetQuestData(pArg1, 5));
+        pLocal9 = ((D2QuestDataStrc_Quests*)QUESTS_GetQuestData(pArg1, 5));
         return pLocal3->n15E == 6 && UnitGetMode((UNIT const*)pArg2) > 0 && pLocal9 && pLocal9->bNotIntro;
     case 20002:
-        pLocal12 = ((D2QuestDataStrc_in9AFE0*)QUESTS_GetQuestData(pArg1, 35));
+        pLocal12 = ((D2QuestDataStrc_Quests*)QUESTS_GetQuestData(pArg1, 35));
         return pLocal12 && (!pLocal12->bNotIntro || pLocal12->fState < 4) && pLocal3->n15E == 65 && UnitGetMode((UNIT const*)pArg2) > 0 && pLocal12->n6C == 2;
     case 20169:
-        pLocal11 = ((D2QuestDataStrc_in9AFE0*)QUESTS_GetQuestData(pArg1, 35));
+        pLocal11 = ((D2QuestDataStrc_Quests*)QUESTS_GetQuestData(pArg1, 35));
         return pLocal11 && pLocal11->n64 == 0 && pLocal11->n20 && pLocal11->bNotIntro && pLocal3->n15E == 69 && sub_00000001409A5180(sub_0000000140BC9360(pArg1, pArg3), 39, 0) && !sub_00000001409A5180(sub_0000000140BC9360(pArg1, pArg3), 39, 4);
     case 20131:
-        pLocal10 = ((D2QuestDataStrc_in9AFE0*)QUESTS_GetQuestData(pArg1, 33));
+        pLocal10 = ((D2QuestDataStrc_Quests*)QUESTS_GetQuestData(pArg1, 33));
         return pLocal10 && pLocal3->n15E == 67 && pLocal10->bNotIntro && pLocal10->nC4 && !sub_0000000140C08760(pArg1, pArg3, 0x20656369);
     case 396:
         return pLocal3->n15E == 42 && UnitGetMode((UNIT const*)pArg2) > 0;
@@ -1432,7 +1371,7 @@ void sub_0000000140D9BD00(D2GameStrc* pArg1, void* pArg2, void* pArg3)
             sub_0000000140CC4520((UNIT*)pArg3, &nLocal3, &nLocal4);
             if (!nLocal4)
             {
-                tLocal2.p18 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), nLocal4, nLocal3);
+                tLocal2.p18 = SUNIT_GetServerUnit(pArg1, nLocal4, nLocal3);
             }
         }
     }
@@ -2140,7 +2079,7 @@ void sub_0000000140D9E050(void* pArg1, void* pArg2, int nArg3, unsigned short nA
     }
     else
     {
-        tLocal1.p10 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 1, nArg3);
+        tLocal1.p10 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 1, nArg3);
         if (tLocal1.p10)
         {
             tLocal1.p28 = (void*)(unsigned long long)(unsigned int)UnitGetClassEx((UNIT*)tLocal1.p10, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp", 0x5F3);
@@ -2616,23 +2555,23 @@ void QUESTS_DeleteItem(D2GameStrc* ptGame, UNIT* hPlayer, int dwCode, D2QuestDif
         D2_ASSERT(success);
         if (0)
             sub_0000000140BBFFF0(&success);
-        switch (tPlace.nPlace)
+        switch (tPlace.nMode)
         {
         case 0:
-            ItemSetItemCell(hItem, tPlace.nInventory);
-            ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 32, 4, tPlace.nPlace, tPlace.nInventory, tPlace.nBodyLoc, tPlace.nXY);
+            ItemSetItemCell(hItem, tPlace.nPage);
+            ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 32, 4, tPlace.nMode, tPlace.nPage, tPlace.nBodyLoc, (*(int*)&tPlace.tCell));
             ItemSetItemCell(hItem, 0);
             break;
         case 2:
-            ItemSetSavedBodyLoc(hItem, (unsigned short)tPlace.nXY);
-            ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 32, 0x800, tPlace.nPlace, tPlace.nInventory, tPlace.nBodyLoc, tPlace.nXY);
+            ItemSetSavedBodyLoc(hItem, (unsigned short)(*(int*)&tPlace.tCell));
+            ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 32, 0x800, tPlace.nMode, tPlace.nPage, tPlace.nBodyLoc, (*(int*)&tPlace.tCell));
             ItemSetSavedBodyLoc(hItem, 0);
             break;
         case 4:
             sub_0000000140C7D2F0(UnitGetClient(hPlayer), hPlayer);
             break;
         case 1:
-            ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 32, 16, tPlace.nPlace, tPlace.nInventory, tPlace.nBodyLoc, tPlace.nXY);
+            ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 32, 16, tPlace.nMode, tPlace.nPage, tPlace.nBodyLoc, (*(int*)&tPlace.tCell));
             break;
         }
         ITEMS_RemoveFromAllPlayers(ptGame, hItem);
@@ -2672,7 +2611,7 @@ UNIT* QUESTS_CreateItem(D2GameStrc* ptGame, UNIT* hPlayer, int dwCode, int nItem
         sub_00000001409127B0(hItem, 72, nDurability, 0);
 #line 2581 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
     int anItemGUIDs[1] = { UnitGetIdEx(hItem, __FILE__, __LINE__) };
-    D2ItemPlaceStrc_in9FF00 atPlaces[1];
+    D2ItemPlaceStrc atPlaces[1];
     int nInventory = sub_00000001409F8DC0(hPlayer, 0, (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Classic);
     int nX;
     int nY;
@@ -2681,13 +2620,13 @@ UNIT* QUESTS_CreateItem(D2GameStrc* ptGame, UNIT* hPlayer, int dwCode, int nItem
     if (INVENTORY_GetFreePosition(hInventory, hItem, nInventory, &nX, &nY, 0))
     {
         D2ItemCellStrc tCell;
-        tCell.nX = nX;
-        tCell.nY = nY;
-        atPlaces[0] = D2ItemPlaceStrc_in9FF00(0, tCell);
+        (*(short*)&tCell.nX) = nX;
+        (*(short*)&tCell.nY) = nY;
+        atPlaces[0] = D2ItemPlaceStrc(0, tCell);
     }
-    if (atPlaces->n00 == 0 && ((unsigned char(*)(void*, void*, void*, int, unsigned char))ITEMMODE_EquipCursorItem)(hPlayer, atPlaces, anItemGUIDs, 1, 0))
+    if (atPlaces->nMode == 0 && ((unsigned char(*)(void*, void*, void*, int, unsigned char))ITEMMODE_EquipCursorItem)(hPlayer, atPlaces, anItemGUIDs, 1, 0))
     {
-        ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 1, 2, atPlaces->n00, atPlaces->n04, atPlaces->n0C, atPlaces->n08);
+        ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 1, 2, atPlaces->nMode, atPlaces->nPage, atPlaces->nBodyLoc, (*(int*)&atPlaces->tCell));
         sub_0000000140C637A0(ptGame, hPlayer, hItem, 0);
         if (sub_0000000140A4A520(hItem, hPlayer))
             D2GAME_ITEMS_UpdateInventoryItems(ptGame, hPlayer, 0, 0);

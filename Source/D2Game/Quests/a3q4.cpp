@@ -4,15 +4,14 @@
 // iblis: std:c++17
 #include "D2R/Quest.h"
 #include "D2R/Game.h"
+#include "D2R/Records.h"
 #include "D2Game/QuestsPrivate.h"
 
 
 struct D2Act3Quest4StateStrc;
 struct D2ItemMatchStrc;
-struct D2ItemMatchStrc_in3B2B0;
-struct D2ItemsTxt;
+struct D2ItemMatchStrc_ACT3Q4_Callback13_PlayerStartedGame;
 struct D2NoValueStrc;
-struct D2PlayerDataStrc;
 struct Object_140E1D750;
 struct Object_140F33A30;
 struct Object_140F33B70;
@@ -60,34 +59,17 @@ struct D2ItemMatchStrc
     D2ItemMatchStrc(D2NoValueStrc tNone);   // 0x0000000140DA52F0
     D2ItemMatchStrc(const D2ItemMatchStrc& tOther);
 };
-struct D2ItemMatchStrc_in3B2B0
+struct D2ItemMatchStrc_ACT3Q4_Callback13_PlayerStartedGame
 {
     unsigned char n00;                      // 0x00
     unsigned char n01;                      // 0x01
 
-    D2ItemMatchStrc_in3B2B0(unsigned char&& nValue);   // 0x0000000140E1D750
-    D2ItemMatchStrc_in3B2B0(const D2ItemMatchStrc_in3B2B0& tOther);
-};
-struct D2ItemsTxt
-{
-    char _unk0x00[0x80];
-    int n80;                                // 0x80
-    char _unk0x84[0x60];
-    int nE4;                                // 0xE4
-    char _unk0xE8[0x4C];
-    short n134;                             // 0x134
-    char _unk0x136[0x4];
-    unsigned char n13A;                     // 0x13A
-    unsigned char bQuestDifficulty;         // 0x13B
+    D2ItemMatchStrc_ACT3Q4_Callback13_PlayerStartedGame(unsigned char&& nValue);   // 0x0000000140E1D750
+    D2ItemMatchStrc_ACT3Q4_Callback13_PlayerStartedGame(const D2ItemMatchStrc_ACT3Q4_Callback13_PlayerStartedGame& tOther);
 };
 struct D2NoValueStrc
 {
     char n00;                               // 0x00
-};
-struct D2PlayerDataStrc
-{
-    char _unk0x00[0x40];
-    void* ahQuestRecords[3];                // 0x40
 };
 struct Object_140F33A30
 {
@@ -708,11 +690,11 @@ void ACT3Q4_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData, D2QuestArg
     for (int nDifficulty = 0; nDifficulty < 3; ++nDifficulty)
     {
         if (!sub_00000001409A5180(UnitGetPlayerInfo(pArgs->hPlayer)->ahQuestRecords[nDifficulty], 20, 5))
-            ((void(*)(void*, void*, int, D2ItemMatchStrc_in3B2B0))QUESTS_DeleteItem)(pArgs->ptGame, pArgs->hPlayer, ' zyx', (unsigned char)nDifficulty);
+            ((void(*)(void*, void*, int, D2ItemMatchStrc_ACT3Q4_Callback13_PlayerStartedGame))QUESTS_DeleteItem)(pArgs->ptGame, pArgs->hPlayer, ' zyx', (unsigned char)nDifficulty);
         if (sub_00000001409A5180(UnitGetPlayerInfo(pArgs->hPlayer)->ahQuestRecords[nDifficulty], 20, 0))
         {
-            ((void(*)(void*, void*, int, D2ItemMatchStrc_in3B2B0))QUESTS_DeleteItem)(pArgs->ptGame, pArgs->hPlayer, ' 43g', (unsigned char)nDifficulty);
-            ((void(*)(void*, void*, int, D2ItemMatchStrc_in3B2B0))QUESTS_DeleteItem)(pArgs->ptGame, pArgs->hPlayer, ' 43j', (unsigned char)nDifficulty);
+            ((void(*)(void*, void*, int, D2ItemMatchStrc_ACT3Q4_Callback13_PlayerStartedGame))QUESTS_DeleteItem)(pArgs->ptGame, pArgs->hPlayer, ' 43g', (unsigned char)nDifficulty);
+            ((void(*)(void*, void*, int, D2ItemMatchStrc_ACT3Q4_Callback13_PlayerStartedGame))QUESTS_DeleteItem)(pArgs->ptGame, pArgs->hPlayer, ' 43j', (unsigned char)nDifficulty);
         }
     }
     D2QuestDataStrc* pQuest = pQuestData;

@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
+#include "D2R/Records.h"
 #include "D2Assert.h"
 #include "D2Game/MonsterPrivate.h"
 
@@ -15,9 +16,6 @@ struct D2HirelingDataStrc;
 struct D2HirelingStrc;
 struct D2MercStatsTxt;
 struct D2PetInfoStrc;
-struct D2PlayerDataStrc;
-struct D2SkillListStrc;
-struct D2SkillsTxt_in06E90;
 struct D2UnitStrc;
 struct MonsterData;
 struct Object_1409D5AE0;
@@ -92,32 +90,6 @@ struct D2PetInfoStrc
     int nSeed;                              // 0x00
     int nName;                              // 0x04
     int nId;                                // 0x08
-};
-struct D2PlayerDataStrc
-{
-    char _unk0x00[0xF8];
-    int nF8;                                // 0xF8
-};
-struct D2SkillListStrc
-{
-    Object_1409D5AE0* p00;                  // 0x00
-};
-struct D2SkillsTxt_in06E90
-{
-    char _unk0x00[0x68];
-    short awSrvMissile[3];                  // 0x68
-    char _unk0x6E[0x6];
-    short anAuraStats[1];                   // 0x74
-    char _unk0x76[0xA];
-    int dwAuraLenCalc;                      // 0x80
-    int dwAuraRangeCalc;                    // 0x84
-    int adwAuraStatCalc[1];                 // 0x88
-    char _unk0x8C[0x16];
-    short wAuraTargetState;                 // 0xA2
-    char _unk0xA4[0xEC];
-    int dwCalc[6];                          // 0x190
-    char _unk0x1A8[0x6C];
-    short wReqLevel;                        // 0x214
 };
 struct MonsterData
 {
@@ -310,8 +282,8 @@ void MONSTERAI_UpdateMercStatsAndSkills(D2GameStrc* ptGame, UNIT* hPlayer, UNIT*
         if (ptMercStats->bSkillMode[i] >= NUM_MONSTERMODES)
             break;
         int nSkillId = ptMercStats->nSkill[i];
-        const D2SkillsTxt_in06E90* ptSkill = (const D2SkillsTxt_in06E90*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
-        if (ptSkill && nLevel >= ptSkill->wReqLevel)
+        const D2SkillsTxt* ptSkill = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
+        if (ptSkill && nLevel >= ptSkill->nAiRating)
         {
             int nSkillLevel = ptMercStats->nSkillLevel[i] + (ptMercStats->nSkillLevelPerLevel[i] * nLevels >> 5);
             nSkillLevel = D2_MAX(nSkillLevel, 0);
@@ -367,7 +339,7 @@ void MONSTERAI_SendMercStats(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
     D2SkillListStrc* pLocal5 = UNITS_GetSkillList(pLocal1);
     if (!pLocal5)
         return;
-    Object_1409D5AE0* pLocal6 = pLocal5->p00;
+    Object_1409D5AE0* pLocal6 = (*(Object_1409D5AE0**)&pLocal5->p00);
     while (pLocal6)
     {
         int nLocal7 = sub_00000001409D54B0(pLocal6, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterAI.cpp", 239);

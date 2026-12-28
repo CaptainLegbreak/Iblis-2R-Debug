@@ -4,10 +4,10 @@
 // iblis: std:c++17
 #include "D2R/Quest.h"
 #include "D2R/Game.h"
+#include "D2R/Records.h"
 #include "D2Game/QuestsPrivate.h"
 
 
-struct D2CoordStrc;
 struct Object_140DA0860;
 struct Object_140F1D010;
 struct Object_140F1D010_1;
@@ -29,11 +29,6 @@ struct Object_140F1E540_1;
 struct Quest;
 
 
-struct D2CoordStrc
-{
-    int nX;                                 // 0x00
-    int nY;                                 // 0x04
-};
 struct Object_140F1D010
 {
     char _unk0x00[0x10];

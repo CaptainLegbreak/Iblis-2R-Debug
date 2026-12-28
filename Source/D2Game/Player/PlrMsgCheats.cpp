@@ -8,6 +8,7 @@
 #include <new>
 #include "stdarg.h"
 #include "D2Assert.h"
+#include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
 #include "Fog/NarrowCast.h"
@@ -32,29 +33,18 @@
 struct Buffer;
 struct Class_14098BBE0;
 struct Class_140BA3D00;
-struct D2AiControlStrc;
 struct D2ClientGlobalsStrc;
-struct D2CoordStrc;
 struct D2GameNameStrc;
 struct D2InventoryStrc;
-struct D2ItemCellStrc;
-struct D2ItemCreateStrc;
-struct D2ItemDropStrc;
-struct D2ItemPlaceStrc;
 struct D2ItemSpotStrc;
 struct D2ItemsTable;
 struct D2ItemsTableStrc;
-struct D2ItemsTxt;
 struct D2ItemsVector;
-struct D2PlayerDataStrc;
-struct D2PlayerPetListStrc;
 struct D2PropertyIdStrc;
 struct D2RecipeOutput;
 struct D2RecipeParam;
 struct D2RecipeStrc;
-struct D2SkillsTxt_inB85A0;
 struct D2StashFillTask;
-struct D2StatListStrc;
 struct D2StatPairStrc;
 struct D2StatPairsStrc;
 struct D2StringStrc;
@@ -64,7 +54,6 @@ struct D2TaskHandle;
 struct D2TaskQueueStrc;
 struct D2TextMessageStrc;
 struct D2UnitStrc;
-struct D2WaypointDataStrc;
 struct Extra2_140BC1360;
 struct Game;
 struct Group_140BB3080_1;
@@ -79,7 +68,6 @@ struct Object_140339790;
 struct Object_14039A230;
 struct Object_1404819E0;
 struct Object_1404819E0_1;
-struct Object_14057F5D0_inB96D0;
 struct Object_14090CB40;
 struct Object_140915950;
 struct Object_14095E090_1;
@@ -307,12 +295,9 @@ struct Object_140BC35A0;
 struct Object_140BC35A0_2;
 struct Object_140BC3AF0;
 struct Object_140BC45E0;
-struct Object_140BE9080_1;
-struct Object_140BE9080_2;
 struct Object_140C78580;
 struct Object_140C8F930;
 struct Object_140C903A0;
-struct Object_140C9ED20;
 struct Object_140CAAA80;
 struct Object_1419755C0;
 struct Object_1419D9380;
@@ -339,54 +324,9 @@ struct Class_140BA3D00
     void* operator[](void*);   // 0x0000000140BA3D00
     void* _unk0x00[1];
 };
-struct D2AiControlStrc
-{
-    char _unk0x00[0x60];
-    void* ptGame;                           // 0x60
-    char _unk0x68[0x8];
-    void* ptMinions;                        // 0x70
-};
-struct D2CoordStrc
-{
-    int nX;                                 // 0x00
-    int nY;                                 // 0x04
-};
 struct D2GameNameStrc
 {
     unsigned char ab00[3];                  // 0x00
-};
-struct D2ItemCellStrc
-{
-    unsigned short nX;                      // 0x00
-    unsigned short nY;                      // 0x02
-};
-struct D2ItemDropStrc
-{
-    UNIT* hUnit;                            // 0x00
-    D2SeedStrc* pSeed;                      // 0x08
-    D2GameStrc* pGame;                      // 0x10
-    int nItemLvl;                           // 0x18
-    int n1C;                                // 0x1C
-    int nId;                                // 0x20
-    int nSpawnType;                         // 0x24
-    int nX;                                 // 0x28
-    int nY;                                 // 0x2C
-    ROOM* hRoom;                            // 0x30
-    unsigned short wUnitInitFlags;          // 0x38
-    unsigned short wItemFormat;             // 0x3A
-    int bForce;                             // 0x3C
-    int nQuality;                           // 0x40
-    int nQuantity[33];                      // 0x44
-};
-struct D2ItemPlaceStrc
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc();   // 0x0000000140A6A010
-    D2ItemPlaceStrc(int nPage, D2ItemCellStrc tCell);   // 0x0000000140A6A120
 };
 struct D2ItemsTable
 {
@@ -410,75 +350,6 @@ struct D2ItemsTableStrc
     D2ItemsTxt* ptArmor;                    // 0x18
     void* p20;                              // 0x20
     D2ItemsTxt* ptMisc;                     // 0x28
-};
-struct D2ItemsTxt
-{
-    char ac00[1];                           // 0x00
-    char _unk0x01[0x1F];
-    char ac20[1];                           // 0x20
-    char _unk0x21[0x1F];
-    char ac40[1];                           // 0x40
-    char _unk0x41[0x1F];
-    char ac60[1];                           // 0x60
-    char _unk0x61[0x1F];
-    int n80;                                // 0x80
-    int n84;                                // 0x84
-    unsigned int n88;                       // 0x88
-    unsigned int n8C;                       // 0x8C
-    char _unk0x90[0x50];
-    int nE0;                                // 0xE0
-    char _unk0xE4[0x1A];
-    unsigned short nVersion;                // 0xFE
-    char _unk0x100[0xD];
-    unsigned char n10D;                     // 0x10D
-    char _unk0x10E[0x13];
-    unsigned char n121;                     // 0x121
-    char _unk0x122[0x18];
-    unsigned char n13A;                     // 0x13A
-    unsigned char bQuestDifficulty;         // 0x13B
-    char _unk0x13C[0x6];
-    unsigned char n142;                     // 0x142
-    unsigned char bSpawnable;               // 0x143
-    char _unk0x144[0x79];
-    unsigned char n1BD;                     // 0x1BD
-};
-struct Object_140BE9080_2
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-};
-struct D2PlayerDataStrc
-{
-    char szName[64];                        // 0x00
-    long long ahQuestRecords[1];            // 0x40
-    char _unk0x48[0x10];
-    D2WaypointDataStrc* pWaypointData[3];   // 0x58
-    char _unk0x70[0x28];
-    D2PlayerPetListStrc* pPetList;          // 0x98
-    int nPortalDestLevelId;                 // 0xA0
-    long long pPlayerIntro[3];              // 0xA8
-    int nIntroCount;                        // 0xC0
-    int nRightSkillId;                      // 0xC4
-    int nLeftSkillId;                       // 0xC8
-    int nRightSkillItemId;                  // 0xCC
-    int nLeftSkillItemId;                   // 0xD0
-    int nSwitchRightSkillId;                // 0xD4
-    int nSwitchLeftSkillId;                 // 0xD8
-    int nSwitchRightSkillItemId;            // 0xDC
-    int nSwitchLeftSkillItemId;             // 0xE0
-    void* pItemStateList;                   // 0xE8
-    char _unk0xF0[0x18];
-    unsigned char n108;                     // 0x108
-    char _unk0x109[0x7];
-    unsigned char nPosHistoryIndex;         // 0x110
-    Object_140BE9080_1* dwLastMoveTick;     // 0x118
-    Object_140BE9080_2 atMoves[1];          // 0x120
-    char _unk0x128[0xCC];
-    int n1F4;                               // 0x1F4
-    char _unk0x1F8[0xC];
-    unsigned char n204;                     // 0x204
-    char _unk0x205[0x3];
-    unsigned char n208;                     // 0x208
 };
 #pragma pack(push, 1)
 struct D2PropertyIdStrc
@@ -538,18 +409,6 @@ struct D2RecipeStrc
     D2RecipeOutput atOutputs[3];            // 0x4C
 };
 #pragma pack(pop)
-struct D2SkillsTxt_inB85A0
-{
-    char _unk0x00[0x24];
-    unsigned char anFlags[1];               // 0x24
-    char _unk0x25[0xED];
-    char bPetType;                          // 0x112
-    unsigned int dwPetMax;                  // 0x114
-    char _unk0x118[0xF2];
-    short nItemEffect;                      // 0x20A
-    char _unk0x20C[0x30];
-    short n23C;                             // 0x23C
-};
 struct D2StashFillTask
 {
     char ab00[0x100];                       // 0x00
@@ -662,21 +521,6 @@ struct Object_140339790
     Object_140339790(void*);   // 0x0000000140339790
     Object_140339790(const Object_140339790&);
     void* _unk0x00[5];
-};
-struct Object_14057F5D0_inB96D0
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x4];
-    UNIT* p08;                              // 0x08
-    char _unk0x10[0x10];
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-    int n28;                                // 0x28
-    char _unk0x2C[0x14];
-    int n40;                                // 0x40
-    char _unk0x44[0x24];
-    int n68;                                // 0x68
-    char _unk0x6C[0x34];
 };
 struct Object_140A40BB0
 {
@@ -1975,7 +1819,7 @@ struct Object_140BC20D0
     int n14;                                // 0x14
     void* p18;                              // 0x18
     Object_140BC20D0_2 t20;                 // 0x20
-    Object_140C9ED20* pE8;                  // 0xE8
+    D2GameStrc* pE8;                  // 0xE8
     int nF0;                                // 0xF0
     unsigned char nF4;                      // 0xF4
     char _unk0xF5[0x3];
@@ -2053,11 +1897,6 @@ struct Object_140BC3AF0
 struct Object_140BC45E0
 {
     unsigned char n00;                  // 0x00
-};
-struct Object_140C9ED20
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
 };
 struct ROOM_inAD620
 {
@@ -2159,7 +1998,7 @@ int sub_0000000140BAA850(Object_140BBA320* pArg1, void* pArg2, void* pArg3);
 int sub_0000000140BAAB80(D2GameStrc* pGame, UNIT* pPlayer, const char* szArgs);
 int sub_0000000140BAABE0(D2GameStrc* pGame, UNIT* pPlayer, const char* szArgs);
 int sub_0000000140BAAC50(D2GameStrc* pGame, UNIT* pPlayer, const char* szArgs);
-int sub_0000000140BAACA0(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3);
+int sub_0000000140BAACA0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);
 int sub_0000000140BAB100(D2GameStrc* pGame, UNIT* pPlayer, const char* szArgs);
 int sub_0000000140BAB140(void* pArg1, void* pArg2, void* pArg3);
 int sub_0000000140BAB1E0(D2GameStrc* pGame, UNIT* pPlayer, const char* szArgs);
@@ -2423,7 +2262,7 @@ int sub_0000000140BAAC50(D2GameStrc* pGame, UNIT* pPlayer, const char* szArgs)
 }
 
 // 0x0000000140BAACA0
-int sub_0000000140BAACA0(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3)
+int sub_0000000140BAACA0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
 {
     Object_140BAACA0 tLocal1;
     sub_0000000140BC1300(&tLocal1);
@@ -2457,7 +2296,7 @@ int sub_0000000140BAACA0(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3)
     for (int* pLocal14 = (int*)sub_0000000140BC4450(pLocal12); pLocal13 != pLocal14; ++pLocal13)
     {
         int* pLocal15 = pLocal13;
-        ((void(*)(void*, void*))ITEMS_RemoveFromAllPlayers)(pArg1, ((void*(*)(Object_140C9ED20*, int, int))SUNIT_GetServerUnit)(pArg1, 4, *pLocal15));
+        ((void(*)(void*, void*))ITEMS_RemoveFromAllPlayers)(pArg1, ((void*(*)(D2GameStrc*, int, int))SUNIT_GetServerUnit)(pArg1, 4, *pLocal15));
     }
     int nLocal16 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x8D7);
     unsigned char nLocal17 = UnitGetType(pArg2);
@@ -3670,10 +3509,10 @@ int sub_0000000140BAE000(D2GameStrc* pArg1, void* pArg2, void* pArg3)
                         sub_0000000140BAF070_ParseDummyStats(pArg1, (const char*)pArg3, (D2StatPairsStrc*)(&tLocal10));
                         ((void(*)(UNIT*, Object_140BC1490_inAE000))sub_0000000140BAF290)((UNIT*)pLocal50, Object_140BC1490_inAE000(&tLocal10));
                         D2AiControlStrc* pLocal56 = (D2AiControlStrc*)CMNACCESS_GetMonsterUnk30((UNIT*)pLocal50);
-                        Object_140BAE000_15* pLocal57 = (Object_140BAE000_15*)pLocal56->ptMinions;
+                        Object_140BAE000_15* pLocal57 = (Object_140BAE000_15*)pLocal56->ptParty;
                         while (pLocal57)
                         {
-                            void* pLocal58 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pLocal56->ptGame), 1, pLocal57->n00);
+                            void* pLocal58 = SUNIT_GetServerUnit((D2GameStrc*)(*(void**)&pLocal56->ptGame), 1, pLocal57->n00);
                             if (pLocal58)
                             {
                                 sub_0000000140CC0620(pArg1, pLocal58, nLocal48);
@@ -3704,10 +3543,10 @@ int sub_0000000140BAE000(D2GameStrc* pArg1, void* pArg2, void* pArg3)
                         sub_0000000140CC0620(pArg1, pLocal50, nLocal48);
                         ((void(*)(UNIT*, Object_140BC1490_inAE000))sub_0000000140BAF290)((UNIT*)pLocal50, Object_140BC1490_inAE000(&tLocal10));
                         D2AiControlStrc* pLocal61 = (D2AiControlStrc*)CMNACCESS_GetMonsterUnk30((UNIT*)pLocal50);
-                        Object_140BAE000_17* pLocal62 = (Object_140BAE000_17*)pLocal61->ptMinions;
+                        Object_140BAE000_17* pLocal62 = (Object_140BAE000_17*)pLocal61->ptParty;
                         while (pLocal62)
                         {
-                            void* pLocal63 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pLocal61->ptGame), 1, pLocal62->n00);
+                            void* pLocal63 = SUNIT_GetServerUnit((D2GameStrc*)(*(void**)&pLocal61->ptGame), 1, pLocal62->n00);
                             if (pLocal63)
                             {
                                 sub_0000000140CC0620(pArg1, pLocal63, nLocal48);
@@ -5009,13 +4848,13 @@ int sub_0000000140BB3310(D2GameStrc* pArg1, void* pArg2, void* pArg3)
                     D2ItemsTxt* pLocal16 = (D2ItemsTxt*)sub_000000014098BBE0(tLocal11.p20, (void*)nLocal12);
                     if (pLocal9->n00 & 512)
                     {
-                        pLocal16 = (D2ItemsTxt*)DataTablesGetItemStatsByCode(pArg1->gameVersion, pLocal16->n88, (Object_14095E090_1*)(&nLocal17));
+                        pLocal16 = (D2ItemsTxt*)DataTablesGetItemStatsByCode(pArg1->gameVersion, (*(unsigned int*)&pLocal16->n88), (Object_14095E090_1*)(&nLocal17));
                     }
                     else
                     {
                         if (pLocal9->n00 & 0x400)
                         {
-                            pLocal16 = (D2ItemsTxt*)DataTablesGetItemStatsByCode(pArg1->gameVersion, pLocal16->n8C, (Object_14095E090_1*)(&nLocal17));
+                            pLocal16 = (D2ItemsTxt*)DataTablesGetItemStatsByCode(pArg1->gameVersion, (*(unsigned int*)&pLocal16->n8C), (Object_14095E090_1*)(&nLocal17));
                         }
                     }
                     if (!pLocal16->bSpawnable)
@@ -5521,7 +5360,7 @@ int sub_0000000140BB50A0(void* pArg1, void* pArg2, void* pArg3)
     {
         return 0;
     }
-    void* pLocal5 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), nLocal3, nLocal4);
+    void* pLocal5 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, nLocal3, nLocal4);
     if (!pLocal5)
     {
         return 0;
@@ -5986,7 +5825,7 @@ int sub_0000000140BB7A50_StashFill(D2GameStrc* ptGame, UNIT* hPlayer, const char
                         if (((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, &tHand, &tTo, &nItemId, nOne, false))
                         {
                             ItemSetFlags(hItem, 0x4000, 0);
-                            ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 1, 2, tTo.nPage, tTo.n04, tTo.n0C, tTo.tCell);
+                            ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 1, 2, tTo.nMode, tTo.nPage, tTo.nBodyLoc, tTo.tCell);
                             UNITS_RefreshInventory(hPlayer, 1);
                         }
                     }
@@ -6027,13 +5866,13 @@ int PlrMsgCheats::StashWipe(void* pArg1, void* pArg2, void* pArg3)
     {
         if (nLocal1 == (++nLocal2) || nLocal1 < 0)
         {
-            void* pLocal6 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 0, SharedInventoryGetProxyUnitId((int*)pLocal5));
+            void* pLocal6 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 0, SharedInventoryGetProxyUnitId((int*)pLocal5));
             unsigned char nLocal7 = StatsGetState((UNIT*)pLocal6, 209) ? true : false;
             if (nLocal7)
             {
                 break;
             }
-            sub_0000000140BAACA0((Object_140C9ED20*)pArg1, (UNIT*)pLocal6, pArg3);
+            sub_0000000140BAACA0((D2GameStrc*)pArg1, (UNIT*)pLocal6, pArg3);
         }
     }
     return 1;
@@ -6101,7 +5940,7 @@ int sub_0000000140BB85A0(unsigned char nArg1, void* pArg2)
         return nLocal2;
     for (int nLocal3 = 0; nLocal3 < DataTablesGetNumSkills(nArg1); ++nLocal3)
     {
-        D2SkillsTxt_inB85A0* pLocal4 = (D2SkillsTxt_inB85A0*)((const D2SkillsTxt_inB85A0*)SKILLS_GetSkillsTxtRecord(nArg1, nLocal3));
+        D2SkillsTxt* pLocal4 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nArg1, nLocal3);
         if (!pLocal4)
             continue;
         int nLocal5 = pLocal4->n23C;
@@ -6458,14 +6297,13 @@ int sub_0000000140BB93F0(D2GameStrc* pArg1, void* pArg2, void* pArg3)
 // 0x0000000140BB96D0
 int sub_0000000140BB96D0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7)
 {
-    Object_14057F5D0_inB96D0 tLocal1;
-    sub_000000014057F5D0((Object_14057F5D0*)(&tLocal1));
+    D2MissileStrc tLocal1;
     int nLocal2 = UnitGetGameX(pArg2);
     int nLocal3 = UnitGetGameY(pArg2);
     if (nLocal2 == 0 || nLocal3 == 0)
         return 0;
-    memset(&tLocal1, 0, 152);
-    tLocal1.n00 = 1;
+    memset(&tLocal1, 0, sizeof(D2MissileStrc));
+    tLocal1.nFlags = 1;
     tLocal1.p08 = pArg2;
     tLocal1.n40 = nArg3;
     tLocal1.n68 = nArg4;
@@ -7378,12 +7216,12 @@ bool sub_0000000140BC20D0(Object_140BC20D0* pArg1)
         if (pArg1->nF0 == nLocal7 || pArg1->nF0 < 0)
         {
             int nLocal10 = SharedInventoryGetProxyUnitId((int*)pLocal9);
-            Object_140C9ED20* pLocal11 = pArg1->pE8;
-            UNIT* pLocal12 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)pLocal11, 0, nLocal10);
+            D2GameStrc* pLocal11 = pArg1->pE8;
+            UNIT* pLocal12 = (UNIT*)SUNIT_GetServerUnit(pLocal11, 0, nLocal10);
             unsigned char nLocal13 = StatsGetState(pLocal12, 209) ? true : false;
             if (nLocal13)
                 break;
-            int nLocal14 = sub_00000001409F8DC0(pLocal12, pArg1->nF4, Byte(pArg1->pE8->n106) != Byte(1) ? 1 : 0);
+            int nLocal14 = sub_00000001409F8DC0(pLocal12, pArg1->nF4, Byte(pArg1->pE8->gameVersion) != Byte(1) ? 1 : 0);
             unsigned char nLocal15 = pArg1->nF4;
             Object_140A74310* pLocal16 = (Object_140A74310*)UNITS_GetInventory(pLocal12, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x1882);
             UNIT* pLocal17;

@@ -8,14 +8,14 @@
 #include "D2R/ItemData.h"
 #include "D2R/Game.h"
 #include "D2Game/Damage.h"
+#include "D2R/Quest.h"
+#include "D2R/Records.h"
 
 enum class GameVersion : unsigned char { Invalid = 0, Classic = 1, First = Classic, Expansion = 2, Garden = 3, Last = Garden };
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
 enum class E8 : unsigned char {};
 
 struct D2InventoryStrc;
-struct D2ItemCellStrc;
-struct Object_1409F4B40;
 struct Object_140A70680;
 
 // InvMode.cpp
@@ -36,7 +36,7 @@ void sub_00000001409F4940(void*, int);   // 0x00000001409F4940
 int sub_00000001409F4970(void*);   // 0x00000001409F4970
 int sub_00000001409F49A0(void*);   // 0x00000001409F49A0
 void sub_00000001409F49D0(UNIT*, int);   // 0x00000001409F49D0
-void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
+void* UNITS_GetInventory(UNIT*, void*, int);   // 0x00000001409F4B40
 void UNITS_SetXForStaticUnit(void*, int);   // 0x00000001409F6C50
 void UNITS_SetYForStaticUnit(void*, int);   // 0x00000001409F6DB0
 void UNITS_RefreshInventory(void*, int);   // 0x00000001409F8860

@@ -92,11 +92,6 @@ struct D2Record1412C6E60Strc
     unsigned char pad0x00[0x8];         // 0x00
     unsigned char nField;               // 0x08
 };
-struct D2SkillsTxt
-{
-    char _unk0x00[0x1B8];
-    int dwParam[4];
-};
 struct Object_140335480
 {
     void* p00;                          // 0x00
@@ -992,7 +987,7 @@ inline int sub_000000014063A140(void* pArg1, int nArg2, int nArg3)
 // 0x000000014063A2C0
 inline int MISSILE_GetSkillMissileRange(unsigned char nArg1, int nArg2, int nArg3)
 {
-    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nArg1, nArg2);
+    const D2SkillsTxtRow* pLocal1 = (const D2SkillsTxtRow*)SKILLS_GetSkillsTxtRecord(nArg1, nArg2);
     if (!pLocal1)
     {
         return 0;
@@ -1001,7 +996,7 @@ inline int MISSILE_GetSkillMissileRange(unsigned char nArg1, int nArg2, int nArg
     {
         return 0;
     }
-    return pLocal1->dwParam[2] + (nArg3 - 1) * pLocal1->dwParam[3];
+    return pLocal1->anParam[2] + (nArg3 - 1) * pLocal1->anParam[3];
 }
 
 // 0x0000000140680250
@@ -1070,7 +1065,7 @@ inline void* sub_000000014086F3F0(Object_14086F3F0_1* pArg1)
 // 0x00000001408AC130
 inline int sub_00000001408AC130(unsigned char nArg1, int nArg2, int nArg3)
 {
-    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nArg1, nArg2);
+    const D2SkillsTxtRow* pLocal1 = (const D2SkillsTxtRow*)SKILLS_GetSkillsTxtRecord(nArg1, nArg2);
     if (!pLocal1)
     {
         return 0;
@@ -1079,7 +1074,7 @@ inline int sub_00000001408AC130(unsigned char nArg1, int nArg2, int nArg3)
     {
         return 0;
     }
-    return pLocal1->dwParam[4] + (nArg3 - 1) * pLocal1->dwParam[5];
+    return pLocal1->anParam[4] + (nArg3 - 1) * pLocal1->anParam[5];
 }
 
 // 0x0000000140956B70

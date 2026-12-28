@@ -8,6 +8,7 @@
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
+#include "D2R/Records.h"
 #include "D2Game/MonsterPrivate.h"
 
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -16,11 +17,7 @@
 
 struct D2DamageStrc_140E76FB0;
 struct D2ExtraDamageStrc;
-struct D2GameStrc_in77240;
-struct D2MonStatsTxt;
 struct D2MonsterInitStrc;
-struct D2StatListStrc;
-struct D2TreasureClassesStrc;
 struct DamageHeader_140E76FB0;
 struct GameCreateInfo;
 struct Local;
@@ -60,65 +57,6 @@ struct D2ExtraDamageStrc
     int nMinimum;                           // 0x00
     int nMaximum;                           // 0x04
     int nAttackRating;                      // 0x08
-};
-struct D2GameStrc_in77240
-{
-    char _unk0x000[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
-};
-struct D2TreasureClassesStrc
-{
-    unsigned short awTreasure[8];           // 0x00
-};
-struct D2MonStatsTxt
-{
-    char _unk0x00[0x3C];
-    unsigned char anFlags[4];               // 0x3C
-    char _unk0x40[0x10];
-    short wMonStatsEx;                      // 0x50
-    char _unk0x52[0x8];
-    short awSpawn[2];                       // 0x5A
-    char _unk0x5E[0x6];
-    unsigned char nRarity;                  // 0x64
-    char _unk0x65[0x22];
-    unsigned char nAlign;                   // 0x87
-    char _unk0x88[0x2];
-    unsigned char anAIDelay[3];             // 0x8A
-    char _unk0x8D[0x3];
-    short awDelay[3];                       // 0x90
-    char _unk0x96[0x6];
-    short anAiParams3[3];                   // 0x9C
-    short awRange[3];                       // 0xA2
-    char _unk0xA8[0x12];
-    short awChance[3];                      // 0xBA
-    D2TreasureClassesStrc atTreasure[3];    // 0xC0
-    unsigned char nTreasureQuest;           // 0xF0
-    unsigned char nTreasureQuestStep;       // 0xF1
-    char _unk0xF2[0x3];
-    unsigned char anBlock[3];               // 0xF5
-    int _unk0xF8;
-    short awLevel[3];                       // 0xFC
-    char _unk0x102[0x4E];
-    unsigned char anElementMode[3];         // 0x150
-    unsigned char anElementType[3];         // 0x153
-    unsigned char anElementChance[3][3];    // 0x156
-    short awMinimum[3][3];                  // 0x160
-    short awMaximum[3][3];                  // 0x172
-    char _unk0x184[0x12];
-    short awResistPhysical[3];              // 0x196
-    short awResistMagic[3];                 // 0x19C
-    short awResistFire[3];                  // 0x1A2
-    short awResistLightning[3];             // 0x1A8
-    short awResistCold[3];                  // 0x1AE
-    short awResistPoison[3];                // 0x1B4
-    char _unk0x1BA[0xA];
-    short awSkill[8];                       // 0x1C4
-    unsigned char anSkillMode[8];           // 0x1D4
-    char _unk0x1DC[0x10];
-    char anSkillLevel[8];                   // 0x1EC
-    int nRegenRate;                         // 0x1F4
 };
 struct D2MonsterInitStrc
 {
@@ -269,8 +207,8 @@ void MONSTERMODE_UpdateModeAttackStats(UNIT* hMonster, int nMode)
     if (!hStatList)
         return;
     sub_0000000140915380(UnitGetGameVersion(hMonster), (D2StatListStrc*)hStatList);
-    D2GameStrc_in77240* ptGame = ((D2GameStrc_in77240*)SUNIT_GetGameFromUnit(hMonster));
-    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60((D2GameStrc*)ptGame, hMonster);
+    D2GameStrc* ptGame = SUNIT_GetGameFromUnit(hMonster);
+    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hMonster);
     int nDifficulty = gameCreateInfo.bDifficultyLevel;
 #line 123 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterEval.cpp"
     D2_ASSERT(gameCreateInfo.bDifficultyLevel < (3));

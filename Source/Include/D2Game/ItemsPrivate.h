@@ -8,6 +8,8 @@
 #include "D2R/ItemData.h"
 #include "D2R/Game.h"
 #include "D2Game/Damage.h"
+#include "D2R/Quest.h"
+#include "D2R/Records.h"
 
 enum class GameVersion : unsigned char { Invalid = 0, Classic = 1, First = Classic, Expansion = 2, Garden = 3, Last = Garden };
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
@@ -15,28 +17,20 @@ enum class E8 : unsigned char {};
 
 struct D2ClockNowStrc;
 struct D2ClockSpanStrc;
-struct D2CoordStrc;
 struct D2CorpseStrc;
 struct D2DynamicPathStrc;
 struct D2FoundPlaceStrc;
 struct D2GuidStrc;
 struct D2HoursStrc;
 struct D2InventoryStrc;
-struct D2ItemCreateStrc;
-struct D2ItemDropStrc;
 struct D2ItemMoverStrc;
-struct D2ItemPlaceStrc;
 struct D2ItemSpotStrc;
 struct D2ItemTypesTxt;
 struct D2ItemsTableStrc;
-struct D2ItemsTxt;
-struct D2PlayerDataStrc;
 struct D2QuestItemStrc;
 struct D2RareAffixTable;
 struct D2RunesTxt;
 struct D2SetItemsTxt;
-struct D2SkillListStrc;
-struct D2SkillStrc;
 struct D2StatListExStrc;
 struct D2SuperUniquesTxt;
 struct D2TextStrc;
@@ -101,7 +95,6 @@ struct Object_140C73220;
 struct Object_140C74950;
 struct Object_140C74DB0;
 struct Object_140C75030;
-struct Object_140C9ED20;
 struct Object_140E79820;
 struct Object_140E7ED40;
 struct Object_140E7EDF0;
@@ -141,7 +134,7 @@ int sub_0000000140C65280(int nArg1);   // 0x0000000140C65280
 void D2GAME_UpdatePlayerItems(void* pArg1, void* pArg2, int nArg3);   // 0x0000000140C65320
 void ITEMMODE_ResetBookScrollSkillQuantity(UNIT* pArg1, UNIT* pArg2);   // 0x0000000140C65380
 void sub_0000000140C654A0(void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140C654A0
-bool sub_0000000140C65520(Object_140C9ED20* pArg1, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140C65520
+bool sub_0000000140C65520(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140C65520
 int D2GAME_RechargeItem(D2GameStrc* pArg1, void* pArg2, void* pArg3);   // 0x0000000140C656A0
 void sub_0000000140C65920(unsigned char nArg1, void* pArg2, void* pArg3);   // 0x0000000140C65920
 void sub_0000000140C65960(UNIT* pArg1);   // 0x0000000140C65960
@@ -371,7 +364,7 @@ void* sub_000000014095ED90(unsigned char, int);   // 0x000000014095ED90
 void* sub_000000014095EE10(unsigned char);   // 0x000000014095EE10
 int sub_000000014095EE40(unsigned char, int);   // 0x000000014095EE40
 void* sub_0000000140999440(void*);   // 0x0000000140999440
-void* data(void*);   // 0x00000001409994E0
+void* sub_00000001409994E0(void*);   // 0x00000001409994E0
 void* sub_0000000140999580(void*);   // 0x0000000140999580
 D2SetItemsTxt* sub_00000001409995C0(void*);   // 0x00000001409995C0
 void* sub_00000001409A1AF0(void*);   // 0x00000001409A1AF0
@@ -654,7 +647,7 @@ unsigned char sub_0000000140BC68E0(int*, int*);   // 0x0000000140BC68E0
 bool sub_0000000140BC6920(int*);   // 0x0000000140BC6920
 void sub_0000000140BCBCC0(void*, void*, void*, void*, unsigned int);   // 0x0000000140BCBCC0
 void PLAYER_SetUniqueIdInPlayerData(void*, int);   // 0x0000000140BE1D40
-void PLAYER_RemoveTownPortal(Object_140C9ED20*, UNIT*);   // 0x0000000140BE1E70
+void PLAYER_RemoveTownPortal(D2GameStrc*, UNIT*);   // 0x0000000140BE1E70
 int sub_0000000140BE24C0(D2GameStrc*);   // 0x0000000140BE24C0
 void sub_0000000140BE2760(D2ClientStrc*, UNIT*);   // 0x0000000140BE2760
 void sub_0000000140BE2980(void*, void*);   // 0x0000000140BE2980
@@ -735,7 +728,7 @@ void* SUNIT_GetNextUnitFromList(void*);   // 0x0000000140C99A20
 UNIT* SUNIT_GetServerUnit(D2GameStrc*, int, int);   // 0x0000000140C99C80
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
 void SUNIT_AttachSound(UNIT*, unsigned short, UNIT*);   // 0x0000000140C9A500
-void* SUNIT_GetPortalOwner(Object_140C9ED20*, Unit*);   // 0x0000000140C9B580
+void* SUNIT_GetPortalOwner(D2GameStrc*, Unit*);   // 0x0000000140C9B580
 void sub_0000000140C9CED0(void*, UNIT*);   // 0x0000000140C9CED0
 D2GameStrc* SUNIT_GetGameFromUnit(UNIT*);   // 0x0000000140C9CF50
 unsigned short sub_0000000140C9E490(void*);   // 0x0000000140C9E490

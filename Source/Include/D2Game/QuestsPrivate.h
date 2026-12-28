@@ -9,23 +9,19 @@
 #include "D2R/Game.h"
 #include "D2Game/Damage.h"
 #include "D2R/Quest.h"
+#include "D2R/Records.h"
 
 enum class GameVersion : unsigned char { Invalid = 0, Classic = 1, First = Classic, Expansion = 2, Garden = 3, Last = Garden };
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
 enum class E8 : unsigned char {};
 
-struct D2CoordStrc;
 struct D2DynamicPathStrc;
 struct D2EventClockStrc;
 struct D2EventTimeStrc;
 struct D2ForgeRewardCallStrc;
 struct D2ForgeRewardStrc;
 struct D2InventoryStrc;
-struct D2ItemsTxt;
 struct D2MapAIStrc;
-struct D2MonsterRegionListStrc;
-struct D2MonsterRegionStrc;
-struct D2PlayerDataStrc;
 struct D2QuestDifficultyStrc;
 struct D2QuestObjectArgStrc;
 struct D2QuestRewardCallStrc;
@@ -41,7 +37,6 @@ struct Object_140B00AA0;
 struct Object_140B00C70;
 struct Object_140B00C70_1;
 struct Object_140C903A0;
-struct Object_140C9ED20;
 struct Object_140D9B790_1;
 struct Object_140D9CD70;
 struct Object_140D9CD70_2;
@@ -568,7 +563,7 @@ void sub_0000000140BBFFF0(void*);   // 0x0000000140BBFFF0
 void* sub_0000000140BC35A0(void*, void*);   // 0x0000000140BC35A0
 void* sub_0000000140BC9360(D2GameStrc*, void*);   // 0x0000000140BC9360
 int PLAYER_GetUniqueIdFromPlayerData(void*);   // 0x0000000140BE1DE0
-void PLAYER_RemoveTownPortal(Object_140C9ED20*, UNIT*);   // 0x0000000140BE1E70
+void PLAYER_RemoveTownPortal(D2GameStrc*, UNIT*);   // 0x0000000140BE1E70
 int PLAYER_DropGold(void*, void*, int, unsigned int);   // 0x0000000140BE2220
 int sub_0000000140BE2440(void*, int);   // 0x0000000140BE2440
 void sub_0000000140BE26F0(D2GameStrc*, UNIT*);   // 0x0000000140BE26F0

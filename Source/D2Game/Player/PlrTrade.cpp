@@ -7,6 +7,7 @@
 #include <new>
 #include "D2Assert.h"
 #include "D2Common/CmnAccess.h"
+#include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "Fog/NarrowCast.h"
 #include "D2Game/PlayerPrivate.h"
@@ -31,11 +32,7 @@ struct D2InventoryStrc;
 struct D2IsInput;
 struct D2IsReforged;
 struct D2IsRoom;
-struct D2ItemCellStrc;
-struct D2ItemDropStrc;
-struct D2ItemPlaceStrc;
 struct D2ItemsTable;
-struct D2ItemsTxt;
 struct D2PackedListStrc;
 struct D2PackedTradeStrc;
 struct D2PropertyIdStrc;
@@ -71,7 +68,6 @@ struct Object_140C83F60;
 struct Object_140C83FA0;
 struct Object_140C86070;
 struct Object_140C9BA40;
-struct Object_140C9ED20;
 struct Object_140DB13D0;
 struct Object_140DB13D0_1;
 struct Object_140DB13D0_2;
@@ -404,75 +400,6 @@ struct D2IsRoom
     ROOM** phRoom;                          // 0x00
 
     D2IsRoom(ROOM*& hRoom);   // 0x0000000140DC2ED0
-};
-struct D2ItemCellStrc
-{
-    unsigned short nX;                      // 0x00
-    unsigned short nY;                      // 0x02
-};
-struct D2ItemDropStrc
-{
-    UNIT* hUnit;                            // 0x00
-    char _unk0x08[0x8];
-    D2GameStrc* pGame;                     // 0x10
-    int nItemLvl;                         // 0x18
-    char _unk0x1C[0x4];
-    int nId;                            // 0x20
-    int nSpawnType;                              // 0x24
-    int nX;                                 // 0x28
-    int nY;                                 // 0x2C
-    void* hRoom;                            // 0x30
-    unsigned short wUnitInitFlags;              // 0x38
-    unsigned short wItemFormat;                // 0x3A
-    char _unk0x3C[0x4];
-    int nQuality;                           // 0x40
-    char _unk0x44[0xC];
-    int nItemIndex;                         // 0x50
-    char _unk0x54[0x54];
-    int anPrefixes[3];                      // 0xA8
-    int anSuffixes[3];                      // 0xB4
-    unsigned int dwFlags;                   // 0xC0
-};
-struct D2ItemPlaceStrc
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc();   // 0x0000000140A6A010
-    D2ItemPlaceStrc(UNIT* hItem);   // 0x0000000140A6A180
-};
-struct D2ItemsTxt
-{
-    char ac00[1];                           // 0x00
-    char _unk0x01[0x1F];
-    char ac20[1];                           // 0x20
-    char _unk0x21[0x1F];
-    char ac40[1];                           // 0x40
-    char _unk0x41[0x1F];
-    char ac60[1];                           // 0x60
-    char _unk0x61[0x1F];
-    int n80;                                // 0x80
-    int n84;                                // 0x84
-    unsigned int n88;                       // 0x88
-    unsigned int n8C;                       // 0x8C
-    char _unk0x90[0x50];
-    int nE0;                                // 0xE0
-    char _unk0xE4[0x1A];
-    unsigned short nVersion;                // 0xFE
-    char _unk0x100[0xD];
-    unsigned char n10D;                     // 0x10D
-    char _unk0x10E[0x13];
-    unsigned char n121;                     // 0x121
-    char _unk0x122[0x18];
-    unsigned char n13A;                     // 0x13A
-    unsigned char bQuestDifficulty;         // 0x13B
-    char _unk0x13C[0x6];
-    unsigned char n142;                     // 0x142
-    unsigned char bSpawnable;               // 0x143
-    char _unk0x144[0x79];
-    unsigned char n1BD;                     // 0x1BD
 };
 #pragma pack(push, 1)
 struct D2PackedListStrc
@@ -1880,7 +1807,7 @@ static int PLRTRADE_CountCubeItems(void* pArg1);
 int sub_0000000140DB6D80(void* pArg1, void* pArg2, void* pArg3);
 int sub_0000000140DB6E10(Game* game, UNIT* unit, QuestArgs* args);
 static bool sub_0000000140DB6E60(D2GameStrc* pArg1, D2ClientStrc* pArg2, UNIT* pArg3, int nArg4, Object_140DB6E60** pArg5, D2ClientStrc** pArg6, UNIT** pArg7);
-static bool sub_0000000140DB7030(Object_140C9ED20* pArg1, Object_140DB7030* pArg2, D2TradeStateStrc** pArg3, D2ClientStrc** pArg4, UNIT** pArg5);
+static bool sub_0000000140DB7030(D2GameStrc* pArg1, Object_140DB7030* pArg2, D2TradeStateStrc** pArg3, D2ClientStrc** pArg4, UNIT** pArg5);
 static void* sub_0000000140DB70E0(void* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6);
 static bool sub_0000000140DB78F0_CanTrade(UNIT* hPlayer, UNIT* hOther);
 static void sub_0000000140DB7A60(D2GameStrc* pArg1, UNIT* pArg2);
@@ -1993,7 +1920,7 @@ int sub_0000000140DB14A0(void* pArg1, void* pArg2, void* pArg3, int nArg4)
     D2TradeStateStrc* pLocal17 = 0;
     ClientGetTradeState((D2ClientStrc*)((Object_140C83F60*)hClient), (D2TradeStateStrc**)((void**)(&pLocal17)));
     Object_140DB14A0_2 tLocal19 = {};
-    void* pLocal18 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 0, pLocal15->n09);
+    void* pLocal18 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 0, pLocal15->n09);
     if (pLocal18 && !StatsGetState((UNIT*)pLocal18, 186) && !StatsGetState((UNIT*)pLocal18, 7) && pLocal18 != pArg2)
     {
         tLocal19.p00 = UnitGetClient((UNIT*)pLocal18);
@@ -2146,7 +2073,7 @@ int sub_0000000140DB1DB0_HandleTrade(D2GameStrc* ptGame, UNIT* hPlayer, const vo
         D2ClientStrc* ptOtherClient = nullptr;
         D2TradeStateStrc* ptOtherState = nullptr;
         UNIT* hOther = nullptr;
-        if (!sub_0000000140DB7030((Object_140C9ED20*)ptGame, (Object_140DB7030*)ptState, &ptOtherState, &ptOtherClient, &hOther))
+        if (!sub_0000000140DB7030(ptGame, (Object_140DB7030*)ptState, &ptOtherState, &ptOtherClient, &hOther))
             return sub_0000000140DB7D40_AnswerTrade(ptGame, hPlayer, hClient, (D2TradeRequestStrc*)ptState, false);
         ptState->tItems.clear();
         D2TradeMoveStrc* ptMoves = (D2TradeMoveStrc*)(ptTrade + 1);
@@ -2671,7 +2598,7 @@ UNIT* PLRTRADE_CreateCubeOutputs(D2GameStrc* pGame, UNIT* hPlayer, D2RecipeStrc*
                 tDrop.nSpawnType = 4;
                 tDrop.nX = 0;
                 tDrop.nY = 0;
-                tDrop.hRoom = nullptr;
+                (*(void**)&tDrop.hRoom) = nullptr;
                 tDrop.wUnitInitFlags = 1;
                 tDrop.nQuality = nQuality;
                 tDrop.nItemIndex = nItemIndex;
@@ -2681,13 +2608,13 @@ UNIT* PLRTRADE_CreateCubeOutputs(D2GameStrc* pGame, UNIT* hPlayer, D2RecipeStrc*
                 for (int i = 0; i < 3; ++i)
                     tDrop.anSuffixes[i] = ptOutput->anSuffixes[i];
                 if ((ptOutput->wFlags & 2) && ptOutput->nQuantity == 0)
-                    tDrop.dwFlags |= 16;
+                    tDrop.dwFlags2 |= 16;
                 else
-                    tDrop.dwFlags |= 8;
+                    tDrop.dwFlags2 |= 8;
                 if (ptOutput->wFlags & 4)
-                    tDrop.dwFlags |= 4;
+                    tDrop.dwFlags2 |= 4;
                 else
-                    tDrop.dwFlags |= 2;
+                    tDrop.dwFlags2 |= 2;
                 bool bHasOne = false;
                 int nIndex = tDrop.nItemIndex - 1;
                 if (tDrop.nQuality == 7 && nIndex >= 0)
@@ -2824,7 +2751,7 @@ UNIT* PLRTRADE_CreateCubeOutputs(D2GameStrc* pGame, UNIT* hPlayer, D2RecipeStrc*
         for (unsigned long long i = 0; i < nItems + nRecreate; ++i)
         {
             UNIT* hItem = SUNIT_GetServerUnit(pGame, 4, anItems[i]);
-            ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(pGame, hPlayer, hItem, 32, 4, atItems[i].nPage, atItems[i].n04, atItems[i].n0C, atItems[i].tCell);
+            ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(pGame, hPlayer, hItem, 32, 4, atItems[i].nMode, atItems[i].nPage, atItems[i].nBodyLoc, atItems[i].tCell);
             if (i < nItems)
                 ITEMS_RemoveFromAllPlayers(pGame, hItem);
         }
@@ -2851,7 +2778,7 @@ UNIT* PLRTRADE_CreateCubeOutputs(D2GameStrc* pGame, UNIT* hPlayer, D2RecipeStrc*
                 continue;
             tGuard.Dismiss();
             ItemSetFlags(hNewItems[ii], 16, 1);
-            ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(pGame, hPlayer, hNewItems[ii], 0, 2, atTo->nPage, atTo->n04, atTo->n0C, atTo->tCell);
+            ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(pGame, hPlayer, hNewItems[ii], 0, 2, atTo->nMode, atTo->nPage, atTo->nBodyLoc, atTo->tCell);
 #line 1153 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
             D2ItemsTxt* ptItem = ((D2ItemsTxt*(*)(GameVersion, int))DataTables_GetItemsTxt)((*(GameVersion*)&pGame->gameVersion), UnitGetClassEx(hNewItems[ii], __FILE__, __LINE__));
             if (ptItem->n13A)
@@ -2890,7 +2817,7 @@ UNIT* PLRTRADE_CreateCubeOutputs(D2GameStrc* pGame, UNIT* hPlayer, D2RecipeStrc*
             if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, atTo, anItem, 1, false))
                 continue;
             tGuard.Dismiss();
-            ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(pGame, hPlayer, hRemovedGems[ii], 0, 2, atTo->nPage, atTo->n04, atTo->n0C, atTo->tCell);
+            ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(pGame, hPlayer, hRemovedGems[ii], 0, 2, atTo->nMode, atTo->nPage, atTo->nBodyLoc, atTo->tCell);
         }
         return hNewItems[0];
     }
@@ -3007,18 +2934,18 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                     }
                     else
                     {
-                        if (nLocal12 == pLocal11->n88)
+                        if (nLocal12 == (*(unsigned int*)&pLocal11->n88))
                         {
-                            if (pLocal5->n80 != pLocal11->n84 && pLocal5->n80 != pLocal11->n88)
+                            if (pLocal5->n80 != pLocal11->n84 && pLocal5->n80 != (*(unsigned int*)&pLocal11->n88))
                             {
                                 continue;
                             }
                         }
                         else
                         {
-                            if (nLocal12 == pLocal11->n8C)
+                            if (nLocal12 == (*(unsigned int*)&pLocal11->n8C))
                             {
-                                if (pLocal5->n80 != pLocal11->n84 && pLocal5->n80 != pLocal11->n88 && pLocal5->n80 != pLocal11->n8C)
+                                if (pLocal5->n80 != pLocal11->n84 && pLocal5->n80 != (*(unsigned int*)&pLocal11->n88) && pLocal5->n80 != (*(unsigned int*)&pLocal11->n8C))
                                 {
                                     continue;
                                 }
@@ -3101,14 +3028,14 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
         {
             if (pLocal1->n00 & 512)
             {
-                if (nLocal12 != pLocal11->n88)
+                if (nLocal12 != (*(unsigned int*)&pLocal11->n88))
                 {
                     continue;
                 }
             }
             else
             {
-                if (pLocal1->n00 & 0x400 && nLocal12 != pLocal11->n8C)
+                if (pLocal1->n00 & 0x400 && nLocal12 != (*(unsigned int*)&pLocal11->n8C))
                 {
                     continue;
                 }
@@ -3386,9 +3313,9 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                     ((Object_140DB5450_19*)pArg5)[nLocal40].n08 = UnitGetClassEx((UNIT*)pLocal8, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp", 531);
                     if (pLocal39->n04 & 128)
                     {
-                        if (pLocal11->n88 != 0x20202020)
+                        if ((*(unsigned int*)&pLocal11->n88) != 0x20202020)
                         {
-                            unsigned int nLocal41 = pLocal11->n88;
+                            unsigned int nLocal41 = (*(unsigned int*)&pLocal11->n88);
                             void* pLocal42 = ((Object_140DB5450_21*)DataTablesGetInstance((unsigned char)pArg1->n106))->p220;
                             int nLocal43 = FOG_GetLinkIndexByCode((Object_1419D8BC0*)pLocal42, nLocal41, 0);
                             if (nLocal43 >= 0)
@@ -3403,9 +3330,9 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                     }
                     else
                     {
-                        if (pLocal39->n04 & 256 && pLocal11->n8C != 0x20202020)
+                        if (pLocal39->n04 & 256 && (*(unsigned int*)&pLocal11->n8C) != 0x20202020)
                         {
-                            unsigned int nLocal45 = pLocal11->n8C;
+                            unsigned int nLocal45 = (*(unsigned int*)&pLocal11->n8C);
                             void* pLocal46 = ((Object_140DB5450_21*)DataTablesGetInstance((unsigned char)pArg1->n106))->p220;
                             int nLocal47 = FOG_GetLinkIndexByCode((Object_1419D8BC0*)pLocal46, nLocal45, 0);
                             if (nLocal47 >= 0)
@@ -3427,9 +3354,9 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                         ((Object_140DB5450_19*)pArg5)[nLocal40].n08 = -1;
                         if (pLocal39->n04 & 128)
                         {
-                            if (pLocal11->n88 != 0x20202020)
+                            if ((*(unsigned int*)&pLocal11->n88) != 0x20202020)
                             {
-                                unsigned int nLocal49 = pLocal11->n88;
+                                unsigned int nLocal49 = (*(unsigned int*)&pLocal11->n88);
                                 void* pLocal50 = ((Object_140DB5450_21*)DataTablesGetInstance((unsigned char)pArg1->n106))->p220;
                                 int nLocal51 = FOG_GetLinkIndexByCode((Object_1419D8BC0*)pLocal50, nLocal49, 0);
                                 if (nLocal51 >= 0)
@@ -3444,9 +3371,9 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                         }
                         else
                         {
-                            if (pLocal39->n04 & 256 && pLocal11->n8C != 0x20202020)
+                            if (pLocal39->n04 & 256 && (*(unsigned int*)&pLocal11->n8C) != 0x20202020)
                             {
-                                unsigned int nLocal53 = pLocal11->n8C;
+                                unsigned int nLocal53 = (*(unsigned int*)&pLocal11->n8C);
                                 void* pLocal54 = ((Object_140DB5450_21*)DataTablesGetInstance((unsigned char)pArg1->n106))->p220;
                                 int nLocal55 = FOG_GetLinkIndexByCode((Object_1419D8BC0*)pLocal54, nLocal53, 0);
                                 if (nLocal55 >= 0)
@@ -3591,11 +3518,11 @@ static bool sub_0000000140DB6E60(D2GameStrc* pArg1, D2ClientStrc* pArg2, UNIT* p
 }
 
 // 0x0000000140DB7030
-static bool sub_0000000140DB7030(Object_140C9ED20* pArg1, Object_140DB7030* pArg2, D2TradeStateStrc** pArg3, D2ClientStrc** pArg4, UNIT** pArg5)
+static bool sub_0000000140DB7030(D2GameStrc* pArg1, Object_140DB7030* pArg2, D2TradeStateStrc** pArg3, D2ClientStrc** pArg4, UNIT** pArg5)
 {
     if (pArg2->n00 == 0 || pArg2->n08 == -1)
         return false;
-    UNIT* pLocal1 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)pArg1, 0, pArg2->n08);
+    UNIT* pLocal1 = (UNIT*)SUNIT_GetServerUnit(pArg1, 0, pArg2->n08);
     if (!pLocal1)
         return false;
     D2ClientStrc* pLocal2 = UnitGetClient(pLocal1);
@@ -3687,7 +3614,7 @@ static void* sub_0000000140DB70E0(void* pArg1, void* pArg2, void* pArg3, void* p
     for (; pLocal57 != pLocal58; pLocal57 = (Object_140DB70E0_6*)(&pLocal57->n10))
     {
         Object_140DB70E0_7* pLocal59 = (Object_140DB70E0_7*)pLocal57;
-        void* hItem = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg2), 4, pLocal59->n00);
+        void* hItem = SUNIT_GetServerUnit((D2GameStrc*)pArg2, 4, pLocal59->n00);
 #line 1913 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
         D2_ASSERT_TEXT(hItem, "hItem");
         ItemSetItemCell((UNIT*)hItem, 1);
@@ -3704,7 +3631,7 @@ static void* sub_0000000140DB70E0(void* pArg1, void* pArg2, void* pArg3, void* p
     for (; pLocal63 != pLocal64; pLocal63 = (Object_140DB70E0_9*)(&pLocal63->n10))
     {
         Object_140DB70E0_10* pLocal65 = (Object_140DB70E0_10*)pLocal63;
-        void* hItem = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg2), 4, pLocal65->n00);
+        void* hItem = SUNIT_GetServerUnit((D2GameStrc*)pArg2, 4, pLocal65->n00);
 #line 1941 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
         D2_ASSERT_TEXT(hItem, "hItem");
         D2ItemCellStrc tLocal67;
@@ -3826,7 +3753,7 @@ static int sub_0000000140DB7D40_AnswerTrade(D2GameStrc* ptGame, UNIT* hPlayer, D
     D2ClientStrc* ptOther = nullptr;
     D2TradeRequestStrc* ptOtherRequest = nullptr;
     UNIT* hOther = nullptr;
-    bool bFound = sub_0000000140DB7030((Object_140C9ED20*)ptGame, (Object_140DB7030*)ptRequest, (D2TradeStateStrc**)(&ptOtherRequest), &ptOther, &hOther);
+    bool bFound = sub_0000000140DB7030(ptGame, (Object_140DB7030*)ptRequest, (D2TradeStateStrc**)(&ptOtherRequest), &ptOther, &hOther);
     if (!bFound)
         bFound = sub_0000000140DB6E60(ptGame, ptClient, hPlayer, ptRequest->nId, (Object_140DB6E60**)(&ptOtherRequest), &ptOther, &hOther);
     if (bFound)
@@ -3944,7 +3871,7 @@ static bool sub_0000000140DB83F0(void* pArg1, Object_140DB83F0* pArg2, void* pAr
     for (; pLocal2 != pLocal3; pLocal2 = (Object_140DB83F0_1*)(&pLocal2->n0C))
     {
         Object_140DB83F0_2* pLocal4 = (Object_140DB83F0_2*)pLocal2;
-        void* pLocal5 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, pLocal4->n00);
+        void* pLocal5 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 4, pLocal4->n00);
         if (!pLocal5)
         {
             return false;
@@ -3997,7 +3924,7 @@ static bool sub_0000000140DB83F0(void* pArg1, Object_140DB83F0* pArg2, void* pAr
     for (; pLocal14 != pLocal15; pLocal14 = (Object_140DB83F0_10*)(&pLocal14->n10))
     {
         Object_140DB83F0_11* pLocal16 = (Object_140DB83F0_11*)pLocal14;
-        void* pLocal17 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, pLocal16->n00);
+        void* pLocal17 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 4, pLocal16->n00);
         if (!pLocal17)
         {
             return false;
@@ -4679,11 +4606,11 @@ static int sub_0000000140DBAD90(UNIT* pArg1, int nArg2)
             return nLocal1;
         break;
     case 1:
-        if (nLocal3 == (*(int*)&pLocal2->n88))
+        if (nLocal3 == pLocal2->n88)
             return nLocal1;
         break;
     case 2:
-        if (nLocal3 == (*(int*)&pLocal2->n8C))
+        if (nLocal3 == pLocal2->n8C)
             return nLocal1;
         break;
     case 3:
@@ -4815,7 +4742,7 @@ static bool sub_0000000140DBDE20(void* pArg1, Object_140DBDE20* pArg2, Object_14
 // 0x0000000140DBDEB0
 static bool sub_0000000140DBDEB0(Object_140DBDEB0_1* pArg1, Object_140DBDEB0_2* pArg2)
 {
-    return !SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1->p00->p00), 4, pArg2->n00);
+    return !SUNIT_GetServerUnit((D2GameStrc*)pArg1->p00->p00, 4, pArg2->n00);
 }
 
 // 0x0000000140DBDFB0
@@ -4839,7 +4766,7 @@ bool sub_0000000140DBE080(Object_140DBE080* pArg1, void* pArg2)
 // 0x0000000140DBE150
 bool sub_0000000140DBE150(Object_140DBE150_1* pArg1, Object_140DBE150_2* pArg2)
 {
-    return SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1->p00->p00), 4, pArg2->n00) ? true : false;
+    return SUNIT_GetServerUnit((D2GameStrc*)pArg1->p00->p00, 4, pArg2->n00) ? true : false;
 }
 
 // 0x0000000140DBE3C0

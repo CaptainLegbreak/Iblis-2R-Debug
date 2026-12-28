@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <cstring>
 #include <new>
+#include "D2R/Records.h"
 #include "D2Assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
@@ -25,15 +26,8 @@ struct D2DesecratedDataStrc;
 struct D2DesecratedModsStrc;
 struct D2DesecratedMonstersStrc;
 struct D2LevelMonstersStrc;
-struct D2LevelsTxt;
-struct D2MonStatsTxt;
-struct D2MonsterRegionListStrc;
-struct D2MonsterRegionStrc;
-struct D2MonsterRegionStrc_in89960;
 struct D2MonsterRegionStrc_in8A880;
-struct D2RegionMonsterStrc;
 struct D2RegionMonstersStrc;
-struct D2TreasureClassesStrc;
 struct IAllocator;
 struct Object_140D89DC0_1;
 struct Object_140D8A2C0;
@@ -94,144 +88,6 @@ struct D2LevelMonstersStrc
     unsigned char nNightmareMonsters;       // 0x3C
     short awMonsters[25];                   // 0x3E
     short awNightmareMonsters[25];          // 0x70
-};
-struct D2LevelsTxt
-{
-    char _unk0x00[0xD];
-    unsigned char nAct;                     // 0x0D
-    char _unk0x0E[0xA];
-    short anMonsterLevel[3];                // 0x18
-    short anMonsterLevelEx[3];              // 0x1E
-    int an24[3];                            // 0x24
-    unsigned char an30[3];                  // 0x30
-    unsigned char an33[3];                  // 0x33
-    unsigned char n36;                      // 0x36
-    char _unk0x37[0x1];
-    unsigned char n38;                      // 0x38
-};
-struct D2TreasureClassesStrc
-{
-    unsigned short awTreasure[8];           // 0x00
-};
-struct D2MonStatsTxt
-{
-    char _unk0x00[0x3C];
-    unsigned char anFlags[4];               // 0x3C
-    char _unk0x40[0x10];
-    short wMonStatsEx;                      // 0x50
-    char _unk0x52[0x8];
-    short awSpawn[2];                       // 0x5A
-    char _unk0x5E[0x6];
-    unsigned char nRarity;                  // 0x64
-    char _unk0x65[0x22];
-    unsigned char nAlign;                   // 0x87
-    char _unk0x88[0x2];
-    unsigned char anAIDelay[3];             // 0x8A
-    char _unk0x8D[0x3];
-    short awDelay[3];                       // 0x90
-    char _unk0x96[0x6];
-    short anAiParams3[3];                   // 0x9C
-    short awRange[3];                       // 0xA2
-    char _unk0xA8[0x12];
-    short awChance[3];                      // 0xBA
-    D2TreasureClassesStrc atTreasure[3];    // 0xC0
-    unsigned char nTreasureQuest;           // 0xF0
-    unsigned char nTreasureQuestStep;       // 0xF1
-    char _unk0xF2[0x3];
-    unsigned char anBlock[3];               // 0xF5
-    int _unk0xF8;
-    short awLevel[3];                       // 0xFC
-    char _unk0x102[0x4E];
-    unsigned char anElementMode[3];         // 0x150
-    unsigned char anElementType[3];         // 0x153
-    unsigned char anElementChance[3][3];    // 0x156
-    short awMinimum[3][3];                  // 0x160
-    short awMaximum[3][3];                  // 0x172
-    char _unk0x184[0x12];
-    short awResistPhysical[3];              // 0x196
-    short awResistMagic[3];                 // 0x19C
-    short awResistFire[3];                  // 0x1A2
-    short awResistLightning[3];             // 0x1A8
-    short awResistCold[3];                  // 0x1AE
-    short awResistPoison[3];                // 0x1B4
-    char _unk0x1BA[0xA];
-    short awSkill[8];                       // 0x1C4
-    unsigned char anSkillMode[8];           // 0x1D4
-    char _unk0x1DC[0x10];
-    char anSkillLevel[8];                   // 0x1EC
-    int nRegenRate;                         // 0x1F4
-};
-struct D2MonsterRegionListStrc
-{
-    D2MonsterRegionStrc* apRegions[1];      // 0x00
-};
-struct D2RegionMonsterStrc
-{
-    short wClassId;                         // 0x00
-    unsigned char nRarity;                  // 0x02
-    unsigned char n03;                      // 0x03
-    char _unk0x04[0x30];
-};
-struct D2MonsterRegionStrc
-{
-    unsigned char nAct;                     // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n00C;                               // 0x0C
-    unsigned char nMonsters;                // 0x10
-    unsigned char n11;                      // 0x11
-    unsigned char n12;                      // 0x12
-    char _unk0x13[0x1];
-    D2RegionMonsterStrc atMonsters[13];     // 0x14
-    int n2B8;                               // 0x2B8
-    unsigned char n2BC;                     // 0x2BC
-    unsigned char n2BD;                     // 0x2BD
-    unsigned char n2BE;                     // 0x2BE
-    int nLevel;                             // 0x2C0
-    int n2C4;                               // 0x2C4
-    int n2C8;                               // 0x2C8
-    int n2CC;                               // 0x2CC
-    int n2D0;                               // 0x2D0
-    int n2D4;                               // 0x2D4
-    unsigned char n2D8;                     // 0x2D8
-    int nMonsterLevel;                      // 0x2DC
-    int n2E0;                               // 0x2E0
-    int _unk0x2E4;
-    bool tDesecratedData;                   // 0x2E8
-    int n2EC;                               // 0x2EC
-    unsigned char n2F0;                     // 0x2F0
-    char _unk0x2F1[0xB];
-    int n2FC;                               // 0x2FC
-    int n300;                               // 0x300
-    float f304;                             // 0x304
-    char _unk0x308[0x8];
-    unsigned char n310;                     // 0x310
-    char _unk0x311[0x6D7];
-    int n9E8;                               // 0x9E8
-    char _unk0x9EC[0x4];
-};
-struct D2MonsterRegionStrc_in89960
-{
-    unsigned char nAct;                     // 0x000
-    char _unk0x001[0xB];
-    int n00C;                               // 0x00C
-    unsigned char nMonsters;                // 0x010
-    char _unk0x011[0x3];
-    D2RegionMonsterStrc atMonsters[13];     // 0x014
-    int n2B8;                               // 0x2B8
-    unsigned char n2BC;                     // 0x2BC
-    unsigned char n2BD;                     // 0x2BD
-    unsigned char n2BE;                     // 0x2BE
-    char _unk0x2BF[0x1];
-    int nLevel;                             // 0x2C0
-    char _unk0x2C4[0x10];
-    int n2D4;                               // 0x2D4
-    unsigned char n2D8;                     // 0x2D8
-    char _unk0x2D9[0x3];
-    int nMonsterLevel;                      // 0x2DC
-    int n2E0;                               // 0x2E0
-    char _unk0x2E4[0x4];
-    D2DesecratedDataStrc tDesecratedData;   // 0x2E8
 };
 struct D2MonsterRegionStrc_in8A880
 {
@@ -356,20 +212,20 @@ static void MONSTERREGION_PickMonsters(unsigned char nVersion, D2LevelMonstersSt
 void MonsterRegion_InitActRegions(unsigned char nVersion, D2MonsterRegionStrc** aptRegions, D2SeedStrc* ptSeed, int nSeed, unsigned char nDifficulty, int bExpansion)
 {
     sub_0000000140A3EC10(ptSeed, nSeed);
-    ++*(D2MonsterRegionStrc_in89960***)&aptRegions;
+    ++aptRegions;
     const void* pctDifficultyLevel = ((const void*)DATATBLS_GetDifficultyLevelsTxtRecord(nVersion, nDifficulty));
 #line 132 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterRegion.cpp"
     BC_VERIFIED(pctDifficultyLevel, "pctDifficultyLevel");
     for (int i = 1; i < DataTablesGetNumLevels(nVersion); ++i)
     {
-        D2MonsterRegionStrc_in89960* ptRegion = ((D2MonsterRegionStrc_in89960*)D2MonsterRegionStrc_ctor(sub_0000000141A00380()));
+        D2MonsterRegionStrc* ptRegion = D2MonsterRegionStrc_ctor(sub_0000000141A00380());
         const D2LevelsTxt* ptLevel = (const D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(nVersion, i);
         ptRegion->nAct = ptLevel->nAct;
         ptRegion->nLevel = i;
-        ptRegion->n2B8 = ptLevel->an24[nDifficulty];
+        ptRegion->n2B8 = ptLevel->anMonsterSpawn[nDifficulty];
         ptRegion->n2BC = ptLevel->an30[nDifficulty];
         ptRegion->n2BD = ptLevel->an33[nDifficulty];
-        ptRegion->n2BE = ptLevel->n36;
+        ptRegion->n2BE = ptLevel->nMonsters;
         ptRegion->n2D8 = ptLevel->n38;
         ptRegion->n2D4 = -1;
         ptRegion->n00C = -1;
@@ -383,16 +239,16 @@ void MonsterRegion_InitActRegions(unsigned char nVersion, D2MonsterRegionStrc** 
             ptRegion->nMonsterLevel = ptLevel->anMonsterLevel[nDifficulty];
             ptRegion->n2E0 = ptLevel->anMonsterLevel[nDifficulty];
         }
-        ptRegion->tDesecratedData = D2DesecratedDataStrc{};
+        (*(D2DesecratedDataStrc*)&ptRegion->tDesecratedData) = D2DesecratedDataStrc{};
         MONSTERREGION_PickMonsters(nVersion, (D2LevelMonstersStrc*)ptLevel, (D2RegionMonstersStrc*)ptRegion, ptSeed, nDifficulty > 0 ? 1 : 0);
-        D2RegionMonsterStrc* ptMonster = ptRegion->atMonsters;
+        D2RegionMonsterStrc* ptMonster = ((D2RegionMonsterStrc*)&ptRegion->atMonsters);
         for (int j = 0; j < ptRegion->nMonsters; ++j)
         {
             sub_0000000140BCA290(nVersion, ptSeed, ptMonster, 3);
             ++ptMonster;
         }
-        *aptRegions = (D2MonsterRegionStrc*)(ptRegion);
-        ++*(D2MonsterRegionStrc_in89960***)&aptRegions;
+        *aptRegions = ptRegion;
+        ++aptRegions;
     }
 }
 
@@ -434,11 +290,11 @@ void* MonsterRegion_GetMonData(D2MonsterRegionListStrc* pArg1, ROOM* pArg2, UNIT
     D2MonsterRegionStrc* pLocal3 = MonsterRegion_GetByLevelId(pArg1, RoomGetLevelID(pArg2));
     if (!pLocal3)
         return nullptr;
-    D2RegionMonsterStrc* pLocal4 = &((D2RegionMonsterStrc*)&pLocal3->atMonsters)[0];
+    D2RegionMonsterStrc* pLocal4 = &pLocal3->atMonsters[0];
     int nLocal5 = 0;
     for (; nLocal5 < pLocal3->n12; ++nLocal5)
     {
-        if (pLocal4->wClassId == nLocal1)
+        if (pLocal4->nMonsterId == nLocal1)
             return pLocal4;
         ++pLocal4;
     }
@@ -447,7 +303,7 @@ void* MonsterRegion_GetMonData(D2MonsterRegionListStrc* pArg1, ROOM* pArg2, UNIT
     Object_140D89DC0_1* pLocal6 = (Object_140D89DC0_1*)((void*)sub_00000001403A83B0(nLocal2, nLocal1));
     if (pLocal6 && pLocal6->nEC > 2)
     {
-        pLocal4->wClassId = nLocal1;
+        pLocal4->nMonsterId = nLocal1;
         ++pLocal3->n12;
         sub_0000000140BCA290(nLocal2, (D2SeedStrc*)(UNITS_GetSeed(pArg3)), pLocal4, 3);
     }
@@ -737,7 +593,7 @@ static void MONSTERREGION_PickMonsters(unsigned char nVersion, D2LevelMonstersSt
         D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nVersion, wClassId));
         if (!ptMonsterStats || !(ptMonsterStats->anFlags[0] & gdwBitMasks[0]))
             continue;
-        ptMonster->wClassId = wClassId;
+        ptMonster->nMonsterId = wClassId;
         ptMonster->nRarity = ptMonsterStats->nRarity;
         ptRegion->nRarity = ptRegion->nRarity + ptMonsterStats->nRarity;
         ++ptRegion->n12;

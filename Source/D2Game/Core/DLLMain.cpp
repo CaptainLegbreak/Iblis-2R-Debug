@@ -7,7 +7,6 @@
 #include "D2Game/CorePrivate.h"
 
 
-struct D2AiControlStrc;
 struct Object_140B91C50;
 struct Object_140B91C50_1;
 struct Object_140B91C50_3;

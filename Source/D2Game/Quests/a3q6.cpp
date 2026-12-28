@@ -4,18 +4,17 @@
 // iblis: std:c++17
 #include "D2R/Quest.h"
 #include "D2R/Game.h"
+#include "D2R/Records.h"
 #include "D2Game/QuestsPrivate.h"
 
 
 struct D2Act3Quest6StateStrc;
 struct D2MapAIStrc;
-struct D2ObjectsTxt;
-struct D2QuestDataStrc_in3DE40;
-struct D2QuestDataStrc_in3E150;
-struct D2QuestDataStrc_in3E3B0;
+struct D2QuestDataStrc_ACT3Q6_Callback11_ScrollMessage;
+struct D2QuestDataStrc_ACT3Q6_UnitIterate_SetPrimaryGoalDone;
+struct D2QuestDataStrc_ACT3Q6_Callback08_MonsterKilled;
 struct Frame_140F3D690_1;
 struct Game;
-struct Object_140C9ED20;
 struct Object_140F31C60;
 struct Object_140F31C60_1;
 struct Object_140F31C60_2;
@@ -48,14 +47,7 @@ struct D2Act3Quest6StateStrc
     char _unk0x019[0x3];
     int nPlayers;                           // 0x01C
 };
-struct D2ObjectsTxt
-{
-    char _unk0x00[0x98];
-    unsigned int dwFrameCnt[8];             // 0x98
-    char _unk0xB8[0x46];
-    unsigned char abOperable[2];            // 0xFE
-};
-struct D2QuestDataStrc_in3DE40
+struct D2QuestDataStrc_ACT3Q6_Callback11_ScrollMessage
 {
     char _unk0x00[0x1C];
     unsigned char nStatusFlags;             // 0x1C
@@ -64,12 +56,12 @@ struct D2QuestDataStrc_in3DE40
     char _unk0x24[0x1C4];
     unsigned char n1E8;                     // 0x1E8
 };
-struct D2QuestDataStrc_in3E150
+struct D2QuestDataStrc_ACT3Q6_UnitIterate_SetPrimaryGoalDone
 {
     char _unk0x00[0x3C];
     int n3C;                            // 0x3C
 };
-struct D2QuestDataStrc_in3E3B0
+struct D2QuestDataStrc_ACT3Q6_Callback08_MonsterKilled
 {
     char _unk0x000[0x8];
     D2GameStrc* pGame;                      // 0x008
@@ -224,7 +216,7 @@ void sub_0000000140F31C60(Object_140F31C60* pArg1)
         UNIT* pLocal3 = nullptr;
         if (pLocal2->n20)
         {
-            pLocal3 = (UNIT*)((void*(*)(Object_140C9ED20*, int, int))SUNIT_GetServerUnit)((Object_140C9ED20*)pArg1->p00, 1, pLocal2->n34);
+            pLocal3 = (UNIT*)((void*(*)(D2GameStrc*, int, int))SUNIT_GetServerUnit)((D2GameStrc*)pArg1->p00, 1, pLocal2->n34);
             if (pLocal3 && UnitGetClassEx(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q6.cpp", 824) == 297)
                 return;
         }
@@ -445,7 +437,7 @@ void ACT3Q6_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg
 // 0x0000000140F3DE40
 void ACT3Q6_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140F3DE40* pArg2)
 {
-    D2QuestDataStrc_in3DE40* pLocal1 = ((D2QuestDataStrc_in3DE40*)pArg1);
+    D2QuestDataStrc_ACT3Q6_Callback11_ScrollMessage* pLocal1 = ((D2QuestDataStrc_ACT3Q6_Callback11_ScrollMessage*)pArg1);
     short nLocal2 = pArg2->n28;
     unsigned short nLocal3 = pArg2->n30;
     void* pLocal4 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArg2->p00, pArg2->p18);
@@ -454,9 +446,9 @@ void ACT3Q6_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140F3DE40* p
     if (nLocal2 == 255 && nLocal3 == 628)
     {
         if (((int(*)(void*, int, int))sub_0000000140D9DFB0)(pArg2->p00, 17, 13) == 1)
-            ((void(*)(D2QuestDataStrc_in3DE40*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q6.cpp", 427);
+            ((void(*)(D2QuestDataStrc_ACT3Q6_Callback11_ScrollMessage*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q6.cpp", 427);
         else
-            ((void(*)(D2QuestDataStrc_in3DE40*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q6.cpp", 431);
+            ((void(*)(D2QuestDataStrc_ACT3Q6_Callback11_ScrollMessage*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q6.cpp", 431);
         pLocal1->n23 = 1;
         QUESTS_NPCActivateSpeeches(pArg2->p00, pArg2->p18, pArg2->p10);
     }
@@ -467,8 +459,8 @@ void ACT3Q6_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140F3DE40* p
             if (sub_00000001409A5180(pLocal4, 22, 13))
             {
                 pLocal1->nStatusFlags = 0;
-                ((void(*)(D2QuestDataStrc_in3DE40*, int, UNIT*, int (*)(D2GameStrc*, UNIT*, void*), bool))QUESTS_UnitIterate)(pLocal1, 13, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT3Q6_UnitIterate_StatusCyclerEx, false);
-                ((void(*)(D2QuestDataStrc_in3DE40*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 7, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q6.cpp", 445);
+                ((void(*)(D2QuestDataStrc_ACT3Q6_Callback11_ScrollMessage*, int, UNIT*, int (*)(D2GameStrc*, UNIT*, void*), bool))QUESTS_UnitIterate)(pLocal1, 13, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT3Q6_UnitIterate_StatusCyclerEx, false);
+                ((void(*)(D2QuestDataStrc_ACT3Q6_Callback11_ScrollMessage*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 7, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q6.cpp", 445);
             }
             sub_00000001409A52B0(pLocal4, 22, 11);
             ((void(*)(void*, int))QUESTS_AddPlayerGUID)(&pLocal1->n1E8, ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg2->p18, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q6.cpp", 448));
@@ -510,7 +502,7 @@ void ACT3Q6_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pArg1, void* pArg2, void*
         return;
     }
     ACT3Q6_SetCompletionStates(pArg1, (UNIT*)pArg2, pLocal1);
-    D2QuestDataStrc_in3E150* pLocal5 = (D2QuestDataStrc_in3E150*)((D2QuestDataStrc_in3E150*)QUESTS_GetQuestData(pArg1, 20));
+    D2QuestDataStrc_ACT3Q6_UnitIterate_SetPrimaryGoalDone* pLocal5 = (D2QuestDataStrc_ACT3Q6_UnitIterate_SetPrimaryGoalDone*)((D2QuestDataStrc_ACT3Q6_UnitIterate_SetPrimaryGoalDone*)QUESTS_GetQuestData(pArg1, 20));
     if (pLocal5)
     {
         ++pLocal5->n3C;
@@ -557,7 +549,7 @@ static int ACT3Q6_UnitIterate_AttachCompletionSound(void* pArg1, void* pArg2, vo
 // 0x0000000140F3E3B0
 void ACT3Q6_Callback08_MonsterKilled(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pArgs)
 {
-    D2QuestDataStrc_in3E3B0* pQuest = ((D2QuestDataStrc_in3E3B0*)pQuestData);
+    D2QuestDataStrc_ACT3Q6_Callback08_MonsterKilled* pQuest = ((D2QuestDataStrc_ACT3Q6_Callback08_MonsterKilled*)pQuestData);
 #line 563 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q6.cpp"
     QUESTS_DebugOutput(pQuest->pGame, (void*)"killed boss for quest", __FILE__, __LINE__);
 #line 564 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q6.cpp"

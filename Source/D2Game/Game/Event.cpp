@@ -5,6 +5,7 @@
 #include <cstring>
 #include <new>
 #include "D2Assert.h"
+#include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "intrin.h"
 #include "D2Game/GamePrivate.h"
@@ -15,9 +16,7 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2EventTimerQueueStrc;
-struct D2EventTimerStrc;
 struct D2EventTimerStrc_in95990;
-struct D2GameStrc_in95080;
 struct Game;
 struct IAllocator;
 struct Object_140C94700;
@@ -58,23 +57,6 @@ struct D2EventTimerQueueStrc
     D2EventTimerStrc* pCurrent;             // 0x1430
     Object_140C956A0* p1438;                // 0x1438
 };
-struct D2EventTimerStrc
-{
-    unsigned char n00;                      // 0x00
-    unsigned char nUnk01;                   // 0x01
-    unsigned short nFlags;                  // 0x02
-    int nUnitType;                          // 0x04
-    UNIT* pUnit;                            // 0x08
-    int n10;                                // 0x10
-    int nExpireFrame;                       // 0x14
-    int an18[1];                            // 0x18
-    char _unk0x1C[0xC];
-    D2EventTimerStrc* pNextFreeEventTimer;  // 0x28
-    D2EventTimerStrc* pPreviousQueuedTimer; // 0x30
-    D2EventTimerStrc* pNext;                // 0x38
-    D2EventTimerStrc* pPrevious;            // 0x40
-    Fn_140C96130 p48;                       // 0x48
-};
 struct D2EventTimerStrc_in95990
 {
     char _unk0x00[0x2];
@@ -86,11 +68,6 @@ struct D2EventTimerStrc_in95990
     char _unk0x18[0x20];
     D2EventTimerStrc_in95990* pNext;            // 0x38
     void* pPrevious;                    // 0x40
-};
-struct D2GameStrc_in95080
-{
-    char _unk0x00[0x188];
-    Object_140C95080_1* hEvents;            // 0x188
 };
 struct Object_140C94700
 {
@@ -356,7 +333,7 @@ void sub_0000000140C94C80(D2GameStrc* pArg1, void* pArg2, int nArg3, void* pArg4
         D2EventTimerStrc* pLocal2 = pLocal1->pNext;
 #line 412 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
         D2_ASSERT_TEXT((*(void**)&pLocal1->pUnit) == pArg2, "ptEvent->hUnit == hUnit");
-        if (pLocal1->n00 == nArg3 && pArg4 == (*(void**)&pLocal1->p48))
+        if (pLocal1->n00 == nArg3 && pArg4 == pLocal1->p48)
             sub_0000000140C957A0(pArg1, pLocal1);
         pLocal1 = pLocal2;
     }
@@ -407,12 +384,12 @@ void sub_0000000140C94E70(D2GameStrc* pArg1)
 void GAME_InitEvents(D2GameStrc* ptGame)
 {
 #line 820 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT_TEXT(!((D2GameStrc_in95080*)ptGame)->hEvents, "!ptGame->hEvents");
-    if (((D2GameStrc_in95080*)ptGame)->hEvents)
-        sub_0000000140C95120((D2GameStrc*)((D2GameStrc_in95080*)ptGame));
+    D2_ASSERT(!ptGame->hEvents);
+    if ((*(Object_140C95080_1**)&ptGame->hEvents))
+        sub_0000000140C95120(ptGame);
     Object_140C95080_1* pLocal1 = (Object_140C95080_1*)sub_0000000140C97C00(sub_0000000141A00380());
-    pLocal1->p1438 = sub_0000000140C95480(((D2GameStrc_in95080*)ptGame));
-    ((D2GameStrc_in95080*)ptGame)->hEvents = pLocal1;
+    pLocal1->p1438 = sub_0000000140C95480(ptGame);
+    (*(Object_140C95080_1**)&ptGame->hEvents) = pLocal1;
 }
 
 // 0x0000000140C95120
@@ -681,8 +658,8 @@ static void sub_0000000140C96130(D2GameStrc* pArg1, D2EventTimerQueueStrc* pArg2
                 pArg3->nFlags |= 1;
 #line 610 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
                 D2_ASSERT_TEXT(!(pArg3->nFlags & 2), "!(ptEvent->wFlags & EVENT_UNREGISTERED_FLAG)");
-                if (pArg3->p48)
-                    pArg3->p48(pArg1, (*(void**)&pArg3->pUnit), *(bool*)&pArg3->n00, pArg3->an18[0], pArg3->an18[1]);
+                if ((*(Fn_140C96130*)&pArg3->p48))
+                    (*(Fn_140C96130*)&pArg3->p48)(pArg1, (*(void**)&pArg3->pUnit), *(bool*)&pArg3->n00, pArg3->an18[0], pArg3->an18[1]);
                 else
                     sub_0000000140E81050(pArg1, (*(void**)&pArg3->pUnit), pArg3->n00);
                 pArg3->nFlags &= -2;
@@ -698,8 +675,8 @@ static void sub_0000000140C96130(D2GameStrc* pArg1, D2EventTimerQueueStrc* pArg2
         pArg3->nFlags |= 1;
 #line 636 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
         D2_ASSERT_TEXT(!(pArg3->nFlags & 2), "!(ptEvent->wFlags & EVENT_UNREGISTERED_FLAG)");
-        if (pArg3->p48)
-            pArg3->p48(pArg1, (*(void**)&pArg3->pUnit), *(bool*)&pArg3->n00, pArg3->an18[0], pArg3->an18[1]);
+        if ((*(Fn_140C96130*)&pArg3->p48))
+            (*(Fn_140C96130*)&pArg3->p48)(pArg1, (*(void**)&pArg3->pUnit), *(bool*)&pArg3->n00, pArg3->an18[0], pArg3->an18[1]);
         else
             sub_0000000140E81050(pArg1, (*(void**)&pArg3->pUnit), pArg3->n00);
         pArg3->nFlags &= -2;
@@ -758,7 +735,7 @@ static void Event(D2GameStrc* ptGame, UNIT* hUnit, int eEventType, int nArg4, vo
     pLocal2->an18[0] = nArg6;
     pLocal2->an18[1] = nArg7;
     pLocal2->an18[2] = nArg8;
-    (*(void**)&pLocal2->p48) = pArg5;
+    pLocal2->p48 = pArg5;
     D2EventTimerStrc** pLocal3 = sub_0000000140C95390(ptGame, pLocal2->nExpireFrame, pLocal2->nUnitType);
     pLocal2->pNextFreeEventTimer = nullptr;
     pLocal2->pPreviousQueuedTimer = *pLocal3;
@@ -791,7 +768,7 @@ static void EVENT_InsertInfiniteTimer(D2GameStrc* ptGame, UNIT* hUnit, int eEven
     pLocal1->an18[0] = nArg5;
     pLocal1->an18[1] = nArg6;
     pLocal1->an18[2] = nArg7;
-    (*(void**)&pLocal1->p48) = pArg4;
+    pLocal1->p48 = pArg4;
     void* pLocal2 = sub_0000000140C95290(ptGame, UnitGetType(hUnit), -1);
     sub_0000000140C95530(pLocal1, (Object_140C95530*)pLocal2);
 }

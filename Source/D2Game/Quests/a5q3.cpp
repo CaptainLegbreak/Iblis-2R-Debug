@@ -5,6 +5,7 @@
 #include "D2R/Quest.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Game.h"
+#include "D2R/Records.h"
 #include "D2Game/QuestsPrivate.h"
 
 
@@ -14,10 +15,8 @@ struct D2DynamicPathStrc;
 struct D2EventClockStrc;
 struct D2EventQueueStrc;
 struct D2EventTimeStrc;
-struct D2ItemsTxt;
 struct D2MapAIStrc;
-struct D2PlayerDataStrc;
-struct D2QuestDataStrc_in09D50;
+struct D2QuestDataStrc_a5q3;
 struct D2QuestRewardCallStrc;
 struct D2QuestRewardStrc;
 struct D2QuestStatePacketStrc;
@@ -25,8 +24,6 @@ struct D2UnitStrc;
 struct Game;
 struct Object_1409F3E10;
 struct Object_1409F7650_1;
-struct Object_140C9ED20;
-struct Object_140C9ED20_in1D9D0;
 struct Object_140D81190;
 struct Object_140DA52F0;
 struct Object_140E09A10;
@@ -72,14 +69,13 @@ struct Object_140E13410_4;
 struct Object_140E13720_1;
 struct Object_140E13790;
 struct Object_140E13790_1;
-struct Object_140E13790_in13840;
+struct Object_140E13790_ACT5Q3_StatusFilterCallback;
 struct Object_140E139D0;
 struct Object_140E139D0_2;
 struct Object_140E1D5D0;
 struct Object_140E1D750;
 struct Object_140E1D9D0;
 struct Object_140E1D9D0_1;
-struct Object_140E1D9D0_in1D9D0;
 struct Quest;
 struct QuestHead;
 struct Unit;
@@ -148,19 +144,7 @@ struct D2EventTimeStrc
 
     D2EventTimeStrc(const D2EventTimeStrc& tOther);
 };
-struct D2ItemsTxt
-{
-    char _unk0x00[0x80];
-    int n80;                                // 0x80
-    char _unk0x84[0x60];
-    int nE4;                                // 0xE4
-    char _unk0xE8[0x4C];
-    short n134;                             // 0x134
-    char _unk0x136[0x4];
-    unsigned char n13A;                     // 0x13A
-    unsigned char bQuestDifficulty;         // 0x13B
-};
-struct D2QuestDataStrc_in09D50
+struct D2QuestDataStrc_a5q3
 {
     char _unk0x00[0x11];
     unsigned char bNotIntro;            // 0x11
@@ -208,22 +192,12 @@ struct Object_1409F7650_1
     ROOM* p08;                              // 0x08
     UNIT* p10;                              // 0x10
     D2MapAIStrc** p18;                      // 0x18
-    Object_140C9ED20* p20;                  // 0x20
+    D2GameStrc* p20;                  // 0x20
     UNIT* p28;                              // 0x28
     ROOM* p30;                              // 0x30
     void* _unk0x38[2];
     int n48;                                // 0x48
     int n4C;                                // 0x4C
-};
-struct Object_140C9ED20
-{
-    char _unk0x00[0x170];
-    int n170;                               // 0x170
-};
-struct Object_140C9ED20_in1D9D0
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
 };
 struct Object_140E09A10
 {
@@ -571,7 +545,7 @@ struct Object_140E13790_1
     char _unk0x00[0xE2];
     unsigned char nE2;                      // 0xE2
 };
-struct Object_140E13790_in13840
+struct Object_140E13790_ACT5Q3_StatusFilterCallback
 {
     char _unk0x00[0x11];
     unsigned char n11;                      // 0x11
@@ -604,6 +578,13 @@ struct Object_140E139D0_2
     char _unk0x00[0x8];
     void* p08;                              // 0x08
 };
+struct Object_140E1D9D0
+{
+    int n00;                                // 0x00
+    char _unk0x04[0x4];
+    D2GameStrc* p08;                  // 0x08
+    int n10;                                // 0x10
+};
 struct Object_140E1D9D0_1
 {
     unsigned char n00;                      // 0x00
@@ -611,13 +592,6 @@ struct Object_140E1D9D0_1
     unsigned char n02;                      // 0x02
     char _unk0x03;
     short n04;                              // 0x04
-};
-struct Object_140E1D9D0_in1D9D0
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x4];
-    Object_140C9ED20_in1D9D0* p08;                  // 0x08
-    int n10;                                // 0x10
 };
 struct Value_140E130E0
 {
@@ -657,7 +631,7 @@ void ACT5Q3_Callback13_PlayerStartedGame(void* pArg1, Object_140E130E0_1* pArg2)
 void ACT5Q3_Callback14_PlayerJoinedGame(void* pArg1, Object_140E13410_1* pArg2);
 static int ACT5Q3_HasDefrostPotion(Object_140E13790* pArg1, void* pArg2);
 bool ACT5Q3_StatusFilterCallback(Object_140E13790* pArg1, void* pArg2, void* pArg3, void* pArg4, unsigned char* pArg5);
-static bool ACT5Q3_SpawnDrehyaIcedMonsterOutsideTown(Object_140C9ED20* pArg1, D2QuestDataStrc* pArg2);
+static bool ACT5Q3_SpawnDrehyaIcedMonsterOutsideTown(D2GameStrc* pArg1, D2QuestDataStrc* pArg2);
 void sub_0000000140E1D9D0(Object_140E1D9D0* pArg1, unsigned char nArg2);
 
 
@@ -713,7 +687,7 @@ int sub_0000000140E09A10(Object_140E09A10* pArg1)
 // 0x0000000140E09D50
 void sub_0000000140E09D50(Object_140E09D50* pArg1)
 {
-    D2QuestDataStrc_in09D50* pLocal1 = (D2QuestDataStrc_in09D50*)((D2QuestDataStrc_in09D50*)QUESTS_GetQuestData((D2GameStrc*)pArg1->p00, 33));
+    D2QuestDataStrc_a5q3* pLocal1 = (D2QuestDataStrc_a5q3*)((D2QuestDataStrc_a5q3*)QUESTS_GetQuestData((D2GameStrc*)pArg1->p00, 33));
     if (pLocal1)
     {
         pLocal1->n11C = UnitGetIdEx((UNIT*)pArg1->p08, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q3.cpp", 0x708);
@@ -990,18 +964,18 @@ static void ACT5Q3_SpawnDrehyaInTown(D2QuestDataStrc* pArg1, Object_140E11790* p
 {
     if (pArg2->nE1 == 1)
     {
-        UNIT* pLocal1 = (UNIT*)((void*(*)(Object_140C9ED20*, int, int))SUNIT_GetServerUnit)((*(Object_140C9ED20**)&pArg1->pGame), 2, pArg2->nE4);
+        UNIT* pLocal1 = (UNIT*)((void*(*)(D2GameStrc*, int, int))SUNIT_GetServerUnit)(pArg1->pGame, 2, pArg2->nE4);
         if (pLocal1)
         {
             Object_1409F7650_1 tLocal2;
             tLocal2.p28 = pLocal1;
-            tLocal2.p20 = (*(Object_140C9ED20**)&pArg1->pGame);
+            tLocal2.p20 = pArg1->pGame;
             tLocal2.p30 = UnitGetRoom(pLocal1);
             tLocal2.n48 = UnitGetGameX(pLocal1);
             tLocal2.n4C = UnitGetGameY(pLocal1);
             if (!pArg2->n91)
             {
-                UNIT* pLocal3 = (UNIT*)QUESTS_SpawnCriticalMonster((*(Object_140C9ED20**)&pArg1->pGame), tLocal2.n48, tLocal2.n4C, tLocal2.p30, 1, 512);
+                UNIT* pLocal3 = (UNIT*)QUESTS_SpawnCriticalMonster(pArg1->pGame, tLocal2.n48, tLocal2.n4C, tLocal2.p30, 1, 512);
                 if (pLocal3)
                 {
                     pArg2->n94 = ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q3.cpp", 286);
@@ -1016,7 +990,7 @@ static void ACT5Q3_SpawnDrehyaInTown(D2QuestDataStrc* pArg1, Object_140E11790* p
                     tLocal2.p08 = COLLISION_GetRoomBySubTileCoordinates(UnitGetRoom(pLocal3), tLocal2.n00, tLocal2.n04);
                     if (tLocal2.p08)
                     {
-                        tLocal2.p10 = (UNIT*)((void*(*)(int, int, int, int, D2GameStrc*, UNIT*, unsigned short, int, int, void*))sub_0000000140C98E50)(2, 189, tLocal2.n00, tLocal2.n04, (D2GameStrc*)(*(Object_140C9ED20**)&pArg1->pGame), (UNIT*)tLocal2.p08, 1, 1, 0, nullptr);
+                        tLocal2.p10 = (UNIT*)((void*(*)(int, int, int, int, D2GameStrc*, UNIT*, unsigned short, int, int, void*))sub_0000000140C98E50)(2, 189, tLocal2.n00, tLocal2.n04, (D2GameStrc*)pArg1->pGame, (UNIT*)tLocal2.p08, 1, 1, 0, nullptr);
                         if (tLocal2.p10)
                         {
                             pArg2->nB2 = 1;
@@ -1051,13 +1025,13 @@ static void ACT5Q3_RemoveTownNpcs(D2QuestDataStrc* pArg1)
     Object_140E11B00* pLocal1 = (Object_140E11B00*)(&pArg1->tState);
     if (pLocal1->n91 && pLocal1->n84 != 2)
     {
-        UNIT* pLocal2 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)((*(Object_140C9ED20**)&pArg1->pGame)), 1, pLocal1->n94);
+        UNIT* pLocal2 = (UNIT*)SUNIT_GetServerUnit(pArg1->pGame, 1, pLocal1->n94);
         if (pLocal2)
         {
             MONSTERAI_CloseNpcInteractions(pLocal2, 1);
             D2MonsterModeEvent tLocal3;
             MONSTERMODE_GetModeChangeInfo(pLocal2, 12, &tLocal3);
-            D2GAME_ModeChange((D2GameStrc*)(*(Object_140C9ED20**)&pArg1->pGame), &tLocal3, 1);
+            D2GAME_ModeChange((D2GameStrc*)pArg1->pGame, &tLocal3, 1);
             int nLocal4 = pLocal1->n94;
             int nLocal5 = UnitGetType(pLocal2);
             ROOM* pLocal6 = UnitGetRoom(pLocal2);
@@ -1066,21 +1040,21 @@ static void ACT5Q3_RemoveTownNpcs(D2QuestDataStrc* pArg1)
             UNITROOM_RemoveUnitFromRoom((UNIT*)((D2UnitStrc*)pLocal2));
         }
         else
-            SUNITINACTIVE_DeleteSingleListNode((Object_140D81190*)(*(Object_140C9ED20**)&pArg1->pGame), 1, 512, 4);
+            SUNITINACTIVE_DeleteSingleListNode((Object_140D81190*)pArg1->pGame, 1, 512, 4);
         pLocal1->n91 = 0;
     }
     if (pLocal1->n93)
     {
-        UNIT* pLocal7 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)((*(Object_140C9ED20**)&pArg1->pGame)), 1, pLocal1->n9C);
+        UNIT* pLocal7 = (UNIT*)SUNIT_GetServerUnit(pArg1->pGame, 1, pLocal1->n9C);
         if (pLocal7)
         {
             ACT5Q3_KillNihlathakInTown(pArg1, pLocal7);
-            Unit* pLocal8 = (Unit*)SUNIT_GetServerUnit((D2GameStrc*)((*(Object_140C9ED20**)&pArg1->pGame)), 2, pLocal1->n11C);
+            Unit* pLocal8 = (Unit*)SUNIT_GetServerUnit(pArg1->pGame, 2, pLocal1->n11C);
             if (pLocal8)
-                EVENT_SetEvent((D2GameStrc*)((Game*)(*(Object_140C9ED20**)&pArg1->pGame)), (UNIT*)pLocal8, 7, (*(Object_140C9ED20**)&pArg1->pGame)->n170 + 1, 0, 0, 0);
+                EVENT_SetEvent((D2GameStrc*)((Game*)pArg1->pGame), (UNIT*)pLocal8, 7, pArg1->pGame->nFrame + 1, 0, 0, 0);
         }
         else
-            SUNITINACTIVE_DeleteSingleListNode((Object_140D81190*)(*(Object_140C9ED20**)&pArg1->pGame), 1, 514, 4);
+            SUNITINACTIVE_DeleteSingleListNode((Object_140D81190*)pArg1->pGame, 1, 514, 4);
         pLocal1->n93 = 0;
     }
     if (pLocal1->n88 == 0)
@@ -1521,12 +1495,12 @@ bool ACT5Q3_StatusFilterCallback(Object_140E13790* pArg1, void* pArg2, void* pAr
         return true;
     if (sub_00000001409A5180(pArg4, 37, 1) || sub_00000001409A5180(pArg4, 37, 13))
     {
-        if (sub_00000001409A5180(pArg4, ((Object_140E13790_in13840*)pArg1)->n2F0, 8) && !sub_00000001409A5180(pArg4, ((Object_140E13790_in13840*)pArg1)->n2F0, 9))
+        if (sub_00000001409A5180(pArg4, ((Object_140E13790_ACT5Q3_StatusFilterCallback*)pArg1)->n2F0, 8) && !sub_00000001409A5180(pArg4, ((Object_140E13790_ACT5Q3_StatusFilterCallback*)pArg1)->n2F0, 9))
         {
             *pArg5 = 6;
             return true;
         }
-        else if (!sub_00000001409A5180(pArg4, ((Object_140E13790_in13840*)pArg1)->n2F0, 8))
+        else if (!sub_00000001409A5180(pArg4, ((Object_140E13790_ACT5Q3_StatusFilterCallback*)pArg1)->n2F0, 8))
         {
             *pArg5 = 5;
             return true;
@@ -1535,9 +1509,9 @@ bool ACT5Q3_StatusFilterCallback(Object_140E13790* pArg1, void* pArg2, void* pAr
             *pArg5 = 13;
         return true;
     }
-    if (!((Object_140E13790_in13840*)pArg1)->n11)
+    if (!((Object_140E13790_ACT5Q3_StatusFilterCallback*)pArg1)->n11)
         return true;
-    if (ACT5Q3_HasDefrostPotion((Object_140E13790*)((Object_140E13790_in13840*)pArg1), pArg2))
+    if (ACT5Q3_HasDefrostPotion((Object_140E13790*)((Object_140E13790_ACT5Q3_StatusFilterCallback*)pArg1), pArg2))
     {
         *pArg5 = 4;
         return true;
@@ -1547,21 +1521,21 @@ bool ACT5Q3_StatusFilterCallback(Object_140E13790* pArg1, void* pArg2, void* pAr
         *pArg5 = 12;
         return true;
     }
-    if (((Object_140E13790_in13840*)pArg1)->n14 < 5)
+    if (((Object_140E13790_ACT5Q3_StatusFilterCallback*)pArg1)->n14 < 5)
     {
-        *pArg5 = ((Object_140E13790_in13840*)pArg1)->n13;
+        *pArg5 = ((Object_140E13790_ACT5Q3_StatusFilterCallback*)pArg1)->n13;
         return true;
     }
     return true;
 }
 
 // 0x0000000140E139D0
-static bool ACT5Q3_SpawnDrehyaIcedMonsterOutsideTown(Object_140C9ED20* pArg1, D2QuestDataStrc* pArg2)
+static bool ACT5Q3_SpawnDrehyaIcedMonsterOutsideTown(D2GameStrc* pArg1, D2QuestDataStrc* pArg2)
 {
     Object_140E139D0* pLocal1 = (Object_140E139D0*)(&pArg2->tState);
     if (!pLocal1->n90)
     {
-        UNIT* pLocal2 = (UNIT*)((void*(*)(Object_140C9ED20*, int, int))SUNIT_GetServerUnit)(pArg1, 2, pLocal1->nFC);
+        UNIT* pLocal2 = (UNIT*)((void*(*)(D2GameStrc*, int, int))SUNIT_GetServerUnit)(pArg1, 2, pLocal1->nFC);
         if (pLocal1->n8C == 0)
         {
             if (pLocal2)
@@ -1606,13 +1580,13 @@ static bool ACT5Q3_SpawnDrehyaIcedMonsterOutsideTown(Object_140C9ED20* pArg1, D2
 // 0x0000000140E1D9D0
 void sub_0000000140E1D9D0(Object_140E1D9D0* pArg1, unsigned char nArg2)
 {
-    UNIT* pLocal1 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)(((Object_140E1D9D0_in1D9D0*)pArg1)->p08), 0, ((Object_140E1D9D0_in1D9D0*)pArg1)->n00);
+    UNIT* pLocal1 = (UNIT*)SUNIT_GetServerUnit(pArg1->p08, 0, pArg1->n00);
     if (pLocal1)
     {
         int nLocal2 = ITEMS_GetItemLevelForNewItem(pLocal1, 0);
-        int nLocal3 = ((Object_140E1D9D0_in1D9D0*)pArg1)->n10;
-        Object_140C9ED20_in1D9D0* pLocal4 = ((Object_140E1D9D0_in1D9D0*)pArg1)->p08;
-        UNIT* pLocal5 = (UNIT*)QUESTS_CreateItem((D2GameStrc*)pLocal4, pLocal1, nLocal3, nLocal2, 6, 1);
+        int nLocal3 = pArg1->n10;
+        D2GameStrc* pLocal4 = pArg1->p08;
+        UNIT* pLocal5 = (UNIT*)QUESTS_CreateItem(pLocal4, pLocal1, nLocal3, nLocal2, 6, 1);
         if (pLocal5)
         {
             Object_140E1D9D0_1 tLocal6 = {};
@@ -1620,7 +1594,7 @@ void sub_0000000140E1D9D0(Object_140E1D9D0* pArg1, unsigned char nArg2)
             tLocal6.n02 = 16;
             tLocal6.n01 = 33;
             int nLocal7 = UnitGetClassEx(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q3.cpp", 797);
-            unsigned char nLocal8 = ((Object_140E1D9D0_in1D9D0*)pArg1)->p08->n106;
+            unsigned char nLocal8 = pArg1->p08->gameVersion;
             D2ItemsTxt* pLocal9 = DataTables_GetItemsTxt(nLocal8, nLocal7);
             if (pLocal9 && pLocal9->n134 > 0)
                 tLocal6.n04 = pLocal9->n134;

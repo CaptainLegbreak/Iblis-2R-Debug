@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 4 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/Records.h"
 #include "D2Assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
@@ -13,8 +14,6 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct D2MonsterRegionStrc;
-struct D2RegionMonsterStrc;
 struct Object_140BCA290_1;
 struct Object_140BCA290_2;
 struct Object_140BCA290_3;
@@ -25,51 +24,6 @@ struct Object_140BCA880_3;
 struct Object_140BCA880_4;
 
 
-struct D2RegionMonsterStrc
-{
-    short wClassId;                         // 0x00
-    unsigned char nRarity;                  // 0x02
-    unsigned char n03;                      // 0x03
-    char _unk0x04[0x30];
-};
-struct D2MonsterRegionStrc
-{
-    unsigned char nAct;                     // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n00C;                               // 0x0C
-    unsigned char nMonsters;                // 0x10
-    unsigned char n11;                      // 0x11
-    unsigned char n12;                      // 0x12
-    char _unk0x13[0x1];
-    D2RegionMonsterStrc atMonsters[13];     // 0x14
-    int n2B8;                               // 0x2B8
-    unsigned char n2BC;                     // 0x2BC
-    unsigned char n2BD;                     // 0x2BD
-    unsigned char n2BE;                     // 0x2BE
-    int nLevel;                             // 0x2C0
-    int n2C4;                               // 0x2C4
-    int n2C8;                               // 0x2C8
-    int n2CC;                               // 0x2CC
-    int n2D0;                               // 0x2D0
-    int n2D4;                               // 0x2D4
-    unsigned char n2D8;                     // 0x2D8
-    int nMonsterLevel;                      // 0x2DC
-    int n2E0;                               // 0x2E0
-    int _unk0x2E4;
-    bool tDesecratedData;                   // 0x2E8
-    int n2EC;                               // 0x2EC
-    unsigned char n2F0;                     // 0x2F0
-    char _unk0x2F1[0xB];
-    int n2FC;                               // 0x2FC
-    int n300;                               // 0x300
-    float f304;                             // 0x304
-    char _unk0x308[0x8];
-    unsigned char n310;                     // 0x310
-    char _unk0x311[0x6D7];
-    int n9E8;                               // 0x9E8
-    char _unk0x9EC[0x4];
-};
 struct Object_140BCA290_1
 {
     char _unk0x00[0x15];
@@ -138,7 +92,7 @@ void sub_0000000140BCA290(unsigned char nArg1, D2SeedStrc* hRand, D2RegionMonste
     D2_ASSERT_TEXT(hRand, "hRand");
 #line 112 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterChoose.cpp"
     D2_ASSERT_TEXT(ptMonsterNode, "ptMonsterNode");
-    Object_140BCA290_1* pLocal1 = (Object_140BCA290_1*)((void*)sub_00000001403A83B0(nArg1, ptMonsterNode->wClassId));
+    Object_140BCA290_1* pLocal1 = (Object_140BCA290_1*)((void*)sub_00000001403A83B0(nArg1, ptMonsterNode->nMonsterId));
     if (!pLocal1)
     {
         return;

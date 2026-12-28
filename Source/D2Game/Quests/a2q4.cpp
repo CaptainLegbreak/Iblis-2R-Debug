@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 23 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2R/Quest.h"
 #include "D2Common/CmnAccess.h"
@@ -10,14 +11,11 @@
 
 
 struct D2Act2Quest4StateStrc;
-struct D2CoordStrc;
-struct D2ObjectsTxt;
-struct D2QuestDataStrc_inA1290;
+struct D2QuestDataStrc_a2q4;
 struct D2QuestObjectArgStrc;
 struct Game;
 struct Group_140EA33B0_4;
 struct Object_1409F7650_1;
-struct Object_140C9ED20;
 struct Object_140EA1A10;
 struct Object_140EA1A10_2;
 struct Object_140EA33B0;
@@ -59,19 +57,7 @@ struct D2Act2Quest4StateStrc
     unsigned short nSanctuaryMode;          // 0x46
     unsigned short nPalaceMode;             // 0x48
 };
-struct D2CoordStrc
-{
-    int nX;                                 // 0x00
-    int nY;                                 // 0x04
-};
-struct D2ObjectsTxt
-{
-    char _unk0x00[0x98];
-    unsigned int dwFrameCnt[8];             // 0x98
-    char _unk0xB8[0x46];
-    unsigned char abOperable[2];            // 0xFE
-};
-struct D2QuestDataStrc_inA1290
+struct D2QuestDataStrc_a2q4
 {
     char _unk0x000[0x8];
     D2GameStrc* pGame;                      // 0x008
@@ -345,7 +331,7 @@ int OBJECTS_OperateHorazonsJournal(D2QuestObjectArgStrc* pObjectParam)
         EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 1, pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
     }
     QUESTS_SendScrollMessage(pObjectParam->ptGame, pObjectParam->hPlayer, pObjectParam->hObject, 396);
-    D2QuestDataStrc_inA1290* pQuest = ((D2QuestDataStrc_inA1290*)QUESTS_GetQuestData(pObjectParam->ptGame, 11));
+    D2QuestDataStrc_a2q4* pQuest = ((D2QuestDataStrc_a2q4*)QUESTS_GetQuestData(pObjectParam->ptGame, 11));
     pQuest->hRoom = UnitGetRoom(pObjectParam->hObject);
     if (!pQuest->bNotIntro)
         return 1;
@@ -688,7 +674,7 @@ static void ACT2Q4_OpenPalace(D2QuestDataStrc* pArg1, Object_140EA9660* pArg2)
     ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pArg1->pGame, 0, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140EA9440);
     if (pArg2->n15 == 1)
     {
-        UNIT* pLocal1 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1->pGame), 2, pArg2->n3C);
+        UNIT* pLocal1 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)pArg1->pGame, 2, pArg2->n3C);
         if (pLocal1)
             UNITS_ChangeAnimMode(pLocal1, 2);
     }
@@ -700,29 +686,29 @@ static void sub_0000000140EA9710(D2QuestDataStrc* pArg1, void* pArg2, ROOM* pArg
     Object_140EA9710* pLocal1 = (Object_140EA9710*)(&pArg1->tState);
     if (pLocal1->n10 == 1)
     {
-        void* pLocal2 = SUNIT_GetServerUnit((D2GameStrc*)((*(Object_140C9ED20**)&pArg1->pGame)), 1, pLocal1->n40);
+        void* pLocal2 = SUNIT_GetServerUnit(pArg1->pGame, 1, pLocal1->n40);
         if (pLocal2)
         {
             void* pLocal3 = sub_0000000140E07BE0((UNIT*)pLocal2, -1);
             MONSTERAI_CloseNpcInteractions((UNIT*)pLocal2, 1);
             if (pLocal3)
                 return;
-            sub_0000000140B996F0(pLocal2, (*(Object_140C9ED20**)&pArg1->pGame));
+            sub_0000000140B996F0(pLocal2, pArg1->pGame);
             pLocal1->n10 = 0;
         }
     }
     if (pLocal1->n11 == 1)
         return;
-    if (ACT2Q6_IsJerhynTalkDone((D2GameStrc*)(*(Object_140C9ED20**)&pArg1->pGame)))
+    if (ACT2Q6_IsJerhynTalkDone((D2GameStrc*)pArg1->pGame))
         pArg4->n00 += 15;
     else
         pArg4->n00 -= 10;
     pArg4->n04 -= 3;
     ROOM* pLocal4 = COLLISION_GetRoomBySubTileCoordinates(pArg3, pArg4->n00, pArg4->n04);
-    ((void(*)(void*, void*, void*, int, int, void*, int, int))QUESTS_GetFreePosition)((*(Object_140C9ED20**)&pArg1->pGame), pArg3, pArg4, 3, 256, &pLocal4, 9, 100);
-    UNIT* pLocal5 = (UNIT*)D2GAME_SpawnMonster((*(Object_140C9ED20**)&pArg1->pGame), pLocal4, pArg4->n00, pArg4->n04, 201, 1, -1, 0);
+    ((void(*)(void*, void*, void*, int, int, void*, int, int))QUESTS_GetFreePosition)(pArg1->pGame, pArg3, pArg4, 3, 256, &pLocal4, 9, 100);
+    UNIT* pLocal5 = (UNIT*)D2GAME_SpawnMonster(pArg1->pGame, pLocal4, pArg4->n00, pArg4->n04, 201, 1, -1, 0);
     if (!pLocal5)
-        pLocal5 = (UNIT*)D2GAME_SpawnMonster((*(Object_140C9ED20**)&pArg1->pGame), pLocal4, pArg4->n00, pArg4->n04, 201, 1, 2, 0);
+        pLocal5 = (UNIT*)D2GAME_SpawnMonster(pArg1->pGame, pLocal4, pArg4->n00, pArg4->n04, 201, 1, 2, 0);
     if (pLocal5)
     {
         pLocal5->dwFlags |= 0x3000000;

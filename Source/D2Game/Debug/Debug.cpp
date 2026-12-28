@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include "D2Assert.h"
 #include "D2R/Game.h"
+#include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/DebugPrivate.h"
 
@@ -15,11 +16,6 @@
 struct Buffer;
 struct Class_140BA3D00;
 struct D2DynamicPathStrc;
-struct D2ItemsTxt;
-struct D2MonStatsTxt;
-struct D2PlayerDataStrc;
-struct D2SkillsTxt_inC54A0;
-struct D2StatListStrc;
 struct Object_140336000;
 struct Object_14038C1A0;
 struct Object_140877F30;
@@ -104,8 +100,6 @@ struct Object_140BC9360_2;
 struct Object_140BC9B00;
 struct Object_140BC9B00_1;
 struct Object_140BC9B00_2;
-struct Object_140C9ED20;
-struct Record_1400C5F30;
 struct sub_0000000140914D20_Object;
 struct sub_0000000140914D70_Object;
 struct sub_0000000140914DC0_Object;
@@ -158,21 +152,6 @@ struct D2DynamicPathStrc
     unsigned char n204;                     // 0x204
 };
 #pragma pack(pop)
-struct D2ItemsTxt
-{
-    char _unk0x00[0xFC];
-    short wNameStr;                         // 0xFC
-};
-struct D2MonStatsTxt
-{
-    char _unk0x00[0x36];
-    unsigned short nNameStr;                // 0x36
-};
-struct D2SkillsTxt_inC54A0
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                      // 0x02
-};
 struct Object_140336000
 {
     void* sub_0000000140691AC0(unsigned long long, long long, unsigned char);   // 0x0000000140691AC0
@@ -602,11 +581,6 @@ struct Object_140BC9B00_2
     Object_140BC9B00* p08;                  // 0x08
     Object_140BC9B00* p10;                  // 0x10
 };
-struct Object_140C9ED20
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
-};
 struct sub_0000000140BC9910_Vector
 {
     void sub_0000000140BC9910();   // 0x0000000140BC9910
@@ -643,7 +617,7 @@ void* DEBUG_GetUnitFromTypeAndGUID(int nArg1, int nArg2)
     {
         return 0;
     }
-    void* pLocal2 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)ptGame), nArg1, nArg2);
+    void* pLocal2 = SUNIT_GetServerUnit((D2GameStrc*)ptGame, nArg1, nArg2);
     return pLocal2;
 }
 
@@ -668,7 +642,7 @@ int sub_0000000140BC4DB0(int nArg1, int nArg2)
     {
         return 0;
     }
-    void* pLocal2 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)ptGame), nArg1, nArg2);
+    void* pLocal2 = SUNIT_GetServerUnit((D2GameStrc*)ptGame, nArg1, nArg2);
     return (int)(long long)sub_0000000140BC9360((D2GameStrc*)ptGame, pLocal2);
 }
 
@@ -827,7 +801,7 @@ void sub_0000000140BC54A0(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4
     int nLocal11 = sub_0000000140BC86C0(pArg9->n08);
     if (nLocal10 > 0 && nLocal10 < DataTablesGetNumMissileStats(pArg1->gameVersion))
     {
-        Object_140BC54A0_4* pLocal12 = (Object_140BC54A0_4*)((Record_1400C5F30*)DataTables_GetMissileTxt(pArg1->gameVersion, pArg9->n10));
+        Object_140BC54A0_4* pLocal12 = (Object_140BC54A0_4*)((D2MissilesTxt*)DataTables_GetMissileTxt(pArg1->gameVersion, pArg9->n10));
         if (pLocal12)
         {
             pLocal9 = &pLocal12->n02;
@@ -837,7 +811,7 @@ void sub_0000000140BC54A0(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4
     {
         if (nLocal11 > -1 && nLocal11 < DataTablesGetNumSkills(pArg1->gameVersion))
         {
-            D2SkillsTxt_inC54A0* pLocal13 = (D2SkillsTxt_inC54A0*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, pArg9->n08);
+            D2SkillsTxt* pLocal13 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, pArg9->n08);
             if (pLocal13)
             {
                 pLocal9 = &pLocal13->n02;
@@ -1246,7 +1220,7 @@ void sub_0000000140BC6AA0(void* pArg1)
 // 0x0000000140BC6EB0
 void* sub_0000000140BC6EB0(void* pArg1, void* pArg2)
 {
-    clear(pArg2);
+    sub_00000001403965F0(pArg2);
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     switch (UnitGetType((UNIT*)pArg1))
     {
@@ -1260,8 +1234,8 @@ void* sub_0000000140BC6EB0(void* pArg1, void* pArg2)
     case 1:
     {
         D2MonStatsTxt* pLocal5 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal1, (short)UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\Debug.cpp", 208)));
-        void* pLocal6 = StrGetStringById(pLocal5->nNameStr);
-        if (!sub_0000000140BC93D0(pLocal5->nNameStr) && pLocal6)
+        void* pLocal6 = StrGetStringById(pLocal5->wNameStr);
+        if (!sub_0000000140BC93D0(pLocal5->wNameStr) && pLocal6)
         {
             sub_00000001404109E0(pArg2, (void*)"%s (%d)", pLocal6, UnitGetIdEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\Debug.cpp", 212));
         }
@@ -1277,7 +1251,7 @@ void* sub_0000000140BC6EB0(void* pArg1, void* pArg2)
         break;
     case 3:
     {
-        Object_140BC6EB0_1* pLocal9 = (Object_140BC6EB0_1*)((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal1, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\Debug.cpp", 229)));
+        Object_140BC6EB0_1* pLocal9 = (Object_140BC6EB0_1*)((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal1, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\Debug.cpp", 229)));
         void* pLocal10 = &pLocal9->n02;
         if (pLocal10)
         {
@@ -1318,7 +1292,7 @@ static void sub_0000000140BC71D0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, in
 }
 
 // 0x0000000140BC7290
-void* sub_0000000140BC7290(Object_140C9ED20* pArg1, sub_0000000140914D20_Object* pArg2, unsigned char* pArg3, unsigned char* pArg4)
+void* sub_0000000140BC7290(D2GameStrc* pArg1, sub_0000000140914D20_Object* pArg2, unsigned char* pArg3, unsigned char* pArg4)
 {
     pArg3[0] = 0;
     pArg4[0] = 0;
@@ -1326,22 +1300,22 @@ void* sub_0000000140BC7290(Object_140C9ED20* pArg1, sub_0000000140914D20_Object*
     if (nLocal1 != -1)
     {
         ((void*(*)(void*, void*, void*))bcStrCopy)(pArg3, (void*)128, (void*)"skill");
-        Object_140BC7290* pLocal2 = (Object_140BC7290*)sub_000000014038E6C0(pArg1->n106, nLocal1);
+        Object_140BC7290* pLocal2 = (Object_140BC7290*)sub_000000014038E6C0(pArg1->gameVersion, nLocal1);
         ((void*(*)(void*, void*, void*))bcStrCopy)(pArg4, (void*)128, StrGetStringById(pLocal2->an08[0]));
     }
     int nLocal3 = sub_0000000140914D70((sub_0000000140914D70_Object*)pArg2);
     if (nLocal3 != -1)
     {
         ((void*(*)(void*, void*, void*))bcStrCopy)(pArg3, (void*)128, (void*)"missile");
-        ((void*(*)(void*, void*, void*))bcStrCopy)(pArg4, (void*)128, sub_00000001419D95A0(((D2DataTablesStrc*)DataTablesGetInstance(pArg1->n106))->hMissileStatsIdx, nLocal3, 0));
+        ((void*(*)(void*, void*, void*))bcStrCopy)(pArg4, (void*)128, sub_00000001419D95A0(((D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion))->hMissileStatsIdx, nLocal3, 0));
     }
     int nLocal4 = sub_0000000140914DC0((sub_0000000140914DC0_Object*)pArg2);
     if (nLocal4 != -1)
     {
         ((void*(*)(void*, void*, void*))bcStrCopy)(pArg3, (void*)128, (void*)"item");
-        UNIT* pLocal5 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)pArg1, 4, nLocal4);
-        D2ItemsTxt* pLocal6 = DataTables_GetItemsTxt(pArg1->n106, pLocal5->dwClassId);
-        return ((void*(*)(void*, void*, void*))bcStrCopy)(pArg4, (void*)128, StrGetStringById(pLocal6->wNameStr));
+        UNIT* pLocal5 = (UNIT*)SUNIT_GetServerUnit(pArg1, 4, nLocal4);
+        D2ItemsTxt* pLocal6 = DataTables_GetItemsTxt(pArg1->gameVersion, pLocal5->dwClassId);
+        return ((void*(*)(void*, void*, void*))bcStrCopy)(pArg4, (void*)128, StrGetStringById((*(short*)&pLocal6->wNameStr)));
     }
 }
 
@@ -1422,7 +1396,7 @@ static void sub_0000000140BC90F0(Object_140BC90F0* pArg1, D2StatListStrc* pArg2)
     sub_0000000140BC6EB0(*pArg1->p08, &tLocal2);
     Object_140BC90F0_3 tLocal3;
     Object_140BC90F0_4 tLocal4;
-    sub_0000000140BC7290((Object_140C9ED20*)(*pArg1->p00), (sub_0000000140914D20_Object*)pArg2, (unsigned char*)(&tLocal3), (unsigned char*)(&tLocal4));
+    sub_0000000140BC7290((D2GameStrc*)(*pArg1->p00), (sub_0000000140914D20_Object*)pArg2, (unsigned char*)(&tLocal3), (unsigned char*)(&tLocal4));
     Object_140BC90F0_5 tLocal5;
     sub_0000000140381040(&tLocal5, (void*)"POISON: %s takes %d poison damage from %s %s", sub_000000014033DC20(&tLocal2), nLocal1, &tLocal3, &tLocal4);
     sub_0000000140BC71D0((D2GameStrc*)(*pArg1->p00), nullptr, &tLocal5, 4);

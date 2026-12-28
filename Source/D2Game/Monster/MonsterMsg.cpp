@@ -12,7 +12,6 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2DynamicPathStrc;
-struct D2SkillStrc;
 struct D2UnitStrc;
 struct Group_140E9DEE0_13;
 struct Object_1409D5AE0;

@@ -3,14 +3,13 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/Quest.h"
+#include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Game/QuestsPrivate.h"
 
 
 struct D2Act3Quest2StateStrc;
-struct D2ObjectsTxt;
-struct D2QuestDataStrc_in36AB0;
-struct Object_140C9ED20;
+struct D2QuestDataStrc_a3q2;
 struct Object_140F323B0;
 struct Object_140F323B0_1;
 struct Object_140F36270;
@@ -30,14 +29,7 @@ struct D2Act3Quest2StateStrc
     int nObjectGUID;                        // 0x004
     int nMode;                              // 0x008
 };
-struct D2ObjectsTxt
-{
-    char _unk0x00[0x98];
-    unsigned int dwFrameCnt[8];             // 0x98
-    char _unk0xB8[0x46];
-    unsigned char abOperable[2];            // 0xFE
-};
-struct D2QuestDataStrc_in36AB0
+struct D2QuestDataStrc_a3q2
 {
     char _unk0x00[0x21];
     unsigned char n21;                      // 0x21
@@ -372,7 +364,7 @@ static void ACT3Q2_Callback02_NpcDeactivate(D2QuestDataStrc* pArg1, Object_140F3
 // 0x0000000140F36AB0
 void sub_0000000140F36AB0(D2QuestDataStrc* pArg1, Object_140F36AB0* pArg2)
 {
-    D2QuestDataStrc_in36AB0* pLocal1 = ((D2QuestDataStrc_in36AB0*)pArg1);
+    D2QuestDataStrc_a3q2* pLocal1 = ((D2QuestDataStrc_a3q2*)pArg1);
     short nLocal2 = pArg2->n28;
     unsigned short nLocal3 = pArg2->n30;
     void* pLocal4 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArg2->p00, pArg2->p18);
@@ -381,7 +373,7 @@ void sub_0000000140F36AB0(D2QuestDataStrc* pArg1, Object_140F36AB0* pArg2)
         switch (nLocal3)
         {
         case 543:
-            ((void(*)(D2QuestDataStrc_in36AB0*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q2.cpp", 462);
+            ((void(*)(D2QuestDataStrc_a3q2*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q2.cpp", 462);
             sub_00000001409A5220(pLocal4, 18, 2);
             pLocal1->n21 = 1;
             pLocal1->ap270[2] = (void*)ACT3Q2_Callback02_NpcDeactivate;
@@ -407,7 +399,7 @@ void sub_0000000140F36AB0(D2QuestDataStrc* pArg1, Object_140F36AB0* pArg2)
 // 0x0000000140F43930
 void* sub_0000000140F43930(Object_140F43930* pArg1, unsigned char nArg2)
 {
-    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1->p08), 0, pArg1->n00);
+    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)pArg1->p08, 0, pArg1->n00);
     if (pLocal1)
     {
         return QUESTS_CreateItem((D2GameStrc*)(pArg1->p08), (UNIT*)pLocal1, 0x206E6972, pArg1->n10, 6, 1);

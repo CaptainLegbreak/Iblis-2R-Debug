@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 6 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Assert.h"
 #include "D2Common/CmnAccess.h"
@@ -10,22 +11,12 @@
 
 
 struct D2DynamicPathStrc;
-struct D2SkillsTxt_in78860;
 
 enum class D2ItemTargetType : unsigned char
 {
     None = 0
 };
 
-struct D2SkillsTxt_in78860
-{
-    char _unk0x00[0x24];
-    unsigned char an24[6];                  // 0x24
-    char _unk0x2A[0x14E];
-    D2ItemTargetType nItemTarget;           // 0x178
-    char _unk0x179[0x91];
-    short nItemEffect;                      // 0x20A
-};
 
 
 
@@ -86,14 +77,14 @@ int sub_0000000140E786F0(UNIT* hUnit, int nSkillId, int nSkillLevel, int nX, int
 // 0x0000000140E78860
 int sub_0000000140E78860(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel, UNIT* hTarget, int nX, int nY, int* pnTargetType, int* pnTargetId, int* pnTargetX, int* pnTargetY, int bSecond)
 {
-    const D2SkillsTxt_in78860* ptSkill = (const D2SkillsTxt_in78860*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
+    const D2SkillsTxt* ptSkill = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
     if (!nSkillId)
         return 0;
 #line 136 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItemEffect.cpp"
     D2_ASSERT(ptSkill->nItemEffect != 0);
     if (ptSkill->nItemEffect == 0)
         return 0;
-    if ((ptSkill->an24[4] & gdwBitMasks[1]) && !sub_00000001409D8800(hUnit, nSkillId))
+    if ((((unsigned char*)&ptSkill->anFlags)[4] & gdwBitMasks[1]) && !sub_00000001409D8800(hUnit, nSkillId))
         return 0;
     UNIT* hOldTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     int nOldX = sub_00000001409F5770(hUnit);
@@ -116,7 +107,7 @@ int sub_0000000140E78860(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     int nResult = 0;
     int nCastId = -1;
     int nOldCastId = GetUnitCastId(hUnit);
-    switch (ptSkill->nItemTarget)
+    switch ((*(D2ItemTargetType*)&ptSkill->nItemTarget))
     {
     case (D2ItemTargetType)1:
         UNITS_SetTargetUnitForDynamicUnit(hUnit, hUnit);
@@ -152,7 +143,7 @@ int sub_0000000140E78860(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     }
     nCastId = GameGetNextCastId(ptGame);
     UnitSetCastId(hUnit, nCastId);
-    if ((ptSkill->an24[4] & gdwBitMasks[2]) && !SKILLS_StartSkill(ptGame, hUnit, nSkillId, nSkillLevel, 1))
+    if ((((unsigned char*)&ptSkill->anFlags)[4] & gdwBitMasks[2]) && !SKILLS_StartSkill(ptGame, hUnit, nSkillId, nSkillLevel, 1))
     {
         goto Restore;
     }

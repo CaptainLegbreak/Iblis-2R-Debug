@@ -9,6 +9,7 @@
 #include "D2R/Game.h"
 #include "D2Game/Damage.h"
 #include "D2R/Quest.h"
+#include "D2R/Records.h"
 
 enum class GameVersion : unsigned char { Invalid = 0, Classic = 1, First = Classic, Expansion = 2, Garden = 3, Last = Garden };
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
@@ -20,7 +21,6 @@ struct Array_140DAA1E0;
 struct Buffer;
 struct D2AssertSite;
 struct D2ClientFunction;
-struct D2CoordStrc;
 struct D2DrlgActStrc;
 struct D2DurationStrc;
 struct D2DynamicPathStrc;
@@ -29,26 +29,18 @@ struct D2ElementAllocator;
 struct D2ElementVector_140C8BBE0;
 struct D2ElementVector_140C8BE80;
 struct D2EventTablePtr;
-struct D2EventTimerStrc;
 struct D2GameCallback;
 struct D2GlobalInitParams;
 struct D2InventoryStrc;
-struct D2ItemsTxt;
 struct D2LocalMsg;
 struct D2MessageCallback;
-struct D2MonsterRegionListStrc;
-struct D2MonsterRegionStrc;
 struct D2MsgServerStrc;
 struct D2NewGameStrc;
 struct D2PathStrc;
-struct D2PlayerDataStrc;
 struct D2QueuedMsg;
 struct D2RealmStrc;
-struct D2SkillListStrc;
 struct D2SkillRowStrc;
 struct D2SkillRowsStrc;
-struct D2SkillStrc;
-struct D2StatListStrc;
 struct D2StringView;
 struct D2TelemetryEntryStrc;
 struct D2TimeSpecStrc;
@@ -210,7 +202,6 @@ struct Object_140C941A0_1;
 struct Object_140C942D0;
 struct Object_140C942D0_2;
 struct Object_140C9AB00;
-struct Object_140C9ED20;
 struct Object_140D7DFD0;
 struct Object_140D7E210_2;
 struct Object_140D81190;
@@ -272,7 +263,7 @@ void sub_0000000140DAA620(Object_140DAA620* pArg1);   // 0x0000000140DAA620
 // Clients.cpp
 D2GameStrc* ClientGetGame(D2ClientStrc* pArg1);   // 0x0000000140C82120
 int ClientGetID(int* pArg1);   // 0x0000000140C82180
-void sub_0000000140C821E0(D2ClientStrc* hClient, UNIT* hUnit, Object_140C9ED20* ptGame, ROOM* hRoom, int nArg5, int nArg6);   // 0x0000000140C821E0
+void sub_0000000140C821E0(D2ClientStrc* hClient, UNIT* hUnit, D2GameStrc* ptGame, ROOM* hRoom, int nArg5, int nArg6);   // 0x0000000140C821E0
 void sub_0000000140C82790(D2ClientStrc* pArg1, UNIT* pArg2);   // 0x0000000140C82790
 UNIT* ClientGetControlUnit(D2ClientStrc* pArg1, int nArg2);   // 0x0000000140C82910
 void* ClientGetCachedUnit(D2GameStrc* pArg1, D2ClientStrc* pArg2);   // 0x0000000140C82A00
@@ -445,7 +436,7 @@ void SrvSendActInit(Object_140B99150_1* pArg1, D2ClientStrc* pArg2);   // 0x0000
 void GameHirelingCache_Insert(Object_140B99300_1* pArg1, int nArg2, Object_140B99300* pArg3);   // 0x0000000140B99300
 int GameHirelingCache_Find(Object_140B99370* pArg1, int nArg2);   // 0x0000000140B99370
 int GameHirelingCache_Erase(Object_140B993D0* pArg1, int nArg2);   // 0x0000000140B993D0
-void sub_0000000140B99410(Object_140C9ED20* pArg1, UNIT* pArg2);   // 0x0000000140B99410
+void sub_0000000140B99410(D2GameStrc* pArg1, UNIT* pArg2);   // 0x0000000140B99410
 bool sub_0000000140B995C0(D2GameStrc* pArg1, short nArg2, short nArg3);   // 0x0000000140B995C0
 int GameGetNextCastId(D2GameStrc* pArg1);   // 0x0000000140B99640
 bool sub_0000000140B996A0(D2GameStrc* pArg1);   // 0x0000000140B996A0
@@ -812,7 +803,7 @@ void sub_0000000140396610(void*);   // 0x0000000140396610
 void* sub_00000001403977C0(void*);   // 0x00000001403977C0
 void sub_00000001403990B0(void*, void*);   // 0x00000001403990B0
 void sub_00000001403999F0(void*);   // 0x00000001403999F0
-void* size(void*);   // 0x000000014039A0F0
+void* sub_000000014039A0F0(void*);   // 0x000000014039A0F0
 void* sub_00000001403B5EB0(void*, void*);   // 0x00000001403B5EB0
 void* Erase(void*, void*);   // 0x00000001403BFE60
 bool sub_000000014040C4B0(D2AssertSite*, const char*);   // 0x000000014040C4B0

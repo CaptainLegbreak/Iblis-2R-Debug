@@ -9,6 +9,7 @@
 #include "D2R/Game.h"
 #include "D2Game/Damage.h"
 #include "D2R/Quest.h"
+#include "D2R/Records.h"
 
 enum class GameVersion : unsigned char { Invalid = 0, Classic = 1, First = Classic, Expansion = 2, Garden = 3, Last = Garden };
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
@@ -16,36 +17,22 @@ enum class E8 : unsigned char {};
 
 struct AiPetParams;
 struct Buffer_140077640;
-struct D2AiCmdStrc;
-struct D2AiControlStrc;
 struct D2AiFunctionRecordStrc;
 struct D2AiParamStrc;
 struct D2AiSearchStrc;
-struct D2AiTickStrc;
 struct D2AssertSite;
-struct D2CoordStrc;
 struct D2DynamicPathStrc;
 struct D2HirelingAttackStrc;
 struct D2HirelingTxt;
 struct D2HoverTextStrc;
 struct D2IsRecentTarget;
-struct D2ItemCellStrc;
-struct D2LevelsTxt;
 struct D2LinkCollideStrc;
 struct D2MapAIStrc;
 struct D2ModeChangeStrc;
-struct D2MonStatsTxt;
-struct D2MonsterRegionListStrc;
-struct D2MonsterRegionStrc;
-struct D2ObjectsTxt;
-struct D2PlayerDataStrc;
 struct D2PlayerEntryStrc;
 struct D2RecentTargetStrc;
 struct D2SearchStrc;
 struct D2ShadowFindStrc;
-struct D2SkillListStrc;
-struct D2SkillStrc;
-struct D2StatListStrc;
 struct D2UnitFindArgStrc;
 struct D2UnitFindStrc;
 struct D2UnitStrc;
@@ -68,6 +55,7 @@ struct Object_140CC00A0_1;
 struct Object_140CC0680;
 struct Object_140CC07B0;
 struct Object_140CC0CC0;
+struct Object_140CC0E60;
 struct Object_140CC10A0;
 struct Object_140CC2AE0;
 struct Object_140CC2EE0;
@@ -175,6 +163,7 @@ struct Object_140EC50A0;
 struct Object_140EC5470;
 struct Object_140EC5730;
 struct Object_140EC5970;
+struct Object_140EC5B40;
 struct Object_140EC6040;
 struct Object_140EC6800;
 struct Object_140EC71D0;
@@ -192,6 +181,7 @@ struct Object_140ECAEB0_1;
 struct Object_140ECB150;
 struct Object_140ECB540;
 struct Object_140ECB6B0;
+struct Object_140ECBC40;
 struct Object_140ECC420;
 struct Object_140ECC560;
 struct Object_140ECC9D0;
@@ -220,9 +210,11 @@ struct Object_140ED7250;
 struct Object_140ED7780;
 struct Object_140ED7C10;
 struct Object_140ED7EA0;
+struct Object_140ED8180;
 struct Object_140ED86B0;
 struct Object_140ED8990;
 struct Object_140ED8B00;
+struct Object_140ED8FD0;
 struct Object_140ED9270;
 struct Object_140ED9410;
 struct Object_140ED99A0;
@@ -232,6 +224,7 @@ struct Object_140EDA8D0;
 struct Object_140EDAB60_1;
 struct Object_140EDAC70;
 struct Object_140EDB180;
+struct Object_140EDB1B0;
 struct Object_140EDBA00;
 struct Object_140EDBAA0;
 struct Object_140EDBDA0;
@@ -281,6 +274,7 @@ struct Object_140EECE80_1;
 struct Object_140EEED20;
 struct Object_140EEF830;
 struct Object_140EEF8C0_1;
+struct Object_140EF0160_1;
 struct Object_140EF0A50;
 struct Object_140EF0DD0;
 struct Object_140EF1140;
@@ -487,6 +481,7 @@ int AITHINK_CanUnitSwitchAi(void* pArg1, void* pArg2, int nArg3);   // 0x0000000
 D2AiFunctionRecordStrc* sub_0000000140CC0970(int nArg1);   // 0x0000000140CC0970
 void* sub_0000000140CC09C0(void* pArg1, int nArg2);   // 0x0000000140CC09C0
 int AITHINK_TryOpenNearbyDoor(D2GameStrc* pArg1, void* pArg2, Object_140CC0CC0* pArg3);   // 0x0000000140CC0CC0
+int D2GAME_AICORE_MinionLeash(D2GameStrc* pArg1, UNIT* pArg2, Object_140CC0E60** pArg3);   // 0x0000000140CC0E60
 int AITHINK_CheckAiTickPreconditions(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickStrc* pArg3);   // 0x0000000140CC1010
 int sub_0000000140CC10A0(D2GameStrc* pArg1, UNIT* pArg2, Object_140CC10A0* pArg3);   // 0x0000000140CC10A0
 int AITHINK_TryBossTauntOnSight(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickStrc* pArg3);   // 0x0000000140CC1300
@@ -546,6 +541,7 @@ void sub_0000000140EC50A0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC50A0* pArg
 void sub_0000000140EC5470(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC5470* pArg3);   // 0x0000000140EC5470
 void sub_0000000140EC5730(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC5730* pArg3);   // 0x0000000140EC5730
 void sub_0000000140EC5970(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC5970* pArg3);   // 0x0000000140EC5970
+void sub_0000000140EC5B40(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC5B40* pArg3);   // 0x0000000140EC5B40
 void sub_0000000140EC6040(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC6040* pArg3);   // 0x0000000140EC6040
 void sub_0000000140EC6800(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC6800* pArg3);   // 0x0000000140EC6800
 void sub_0000000140EC71D0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC71D0* pArg3);   // 0x0000000140EC71D0
@@ -564,6 +560,7 @@ void sub_0000000140ECAEB0(D2GameStrc* pArg1, UNIT* pArg2, Object_140ECAEB0_1* pA
 void sub_0000000140ECB150(D2GameStrc* pArg1, void* pArg2, Object_140ECB150* pArg3);   // 0x0000000140ECB150
 void sub_0000000140ECB540(D2GameStrc* pArg1, UNIT* pArg2, Object_140ECB540* pArg3);   // 0x0000000140ECB540
 void sub_0000000140ECB6B0(D2GameStrc* pArg1, UNIT* pArg2, Object_140ECB6B0* pArg3);   // 0x0000000140ECB6B0
+void sub_0000000140ECBC40(D2GameStrc* pArg1, UNIT* pArg2, Object_140ECBC40* pArg3);   // 0x0000000140ECBC40
 void sub_0000000140ECC420(D2GameStrc* pArg1, UNIT* pArg2, Object_140ECC420* pArg3);   // 0x0000000140ECC420
 void sub_0000000140ECC560(D2GameStrc* pArg1, UNIT* pArg2, Object_140ECC560* pArg3);   // 0x0000000140ECC560
 void sub_0000000140ECC9D0(D2GameStrc* pArg1, UNIT* pArg2, Object_140ECC9D0* pArg3);   // 0x0000000140ECC9D0
@@ -594,9 +591,11 @@ void sub_0000000140ED7250(D2GameStrc* pArg1, void* pArg2, Object_140ED7250* pArg
 void sub_0000000140ED7780(D2GameStrc* pArg1, UNIT* pArg2, Object_140ED7780* pArg3);   // 0x0000000140ED7780
 void sub_0000000140ED7C10(D2GameStrc* pArg1, UNIT* pArg2, Object_140ED7C10* pArg3);   // 0x0000000140ED7C10
 void sub_0000000140ED7EA0(void* pArg1, void* pArg2, Object_140ED7EA0* pArg3);   // 0x0000000140ED7EA0
+void sub_0000000140ED8180(D2GameStrc* pArg1, UNIT* pArg2, Object_140ED8180* pArg3);   // 0x0000000140ED8180
 void sub_0000000140ED86B0(D2GameStrc* pArg1, UNIT* pArg2, Object_140ED86B0* pArg3);   // 0x0000000140ED86B0
 void sub_0000000140ED8990(D2GameStrc* pArg1, UNIT* pArg2, Object_140ED8990* pArg3);   // 0x0000000140ED8990
 void sub_0000000140ED8B00(D2GameStrc* pArg1, UNIT* pArg2, Object_140ED8B00* pArg3);   // 0x0000000140ED8B00
+void sub_0000000140ED8FD0(D2GameStrc* pArg1, UNIT* pArg2, Object_140ED8FD0* pArg3);   // 0x0000000140ED8FD0
 void sub_0000000140ED9270(D2GameStrc* pArg1, UNIT* pArg2, Object_140ED9270* pArg3);   // 0x0000000140ED9270
 void sub_0000000140ED9410(D2GameStrc* pArg1, UNIT* pArg2, Object_140ED9410* pArg3);   // 0x0000000140ED9410
 void sub_0000000140ED99A0(void* pArg1, void* pArg2, Object_140ED99A0* pArg3);   // 0x0000000140ED99A0
@@ -606,6 +605,7 @@ void sub_0000000140EDA8D0(D2GameStrc* pArg1, void* pArg2, Object_140EDA8D0* pArg
 void sub_0000000140EDAB60(void* pArg1, void* pArg2, Object_140EDAB60_1* pArg3);   // 0x0000000140EDAB60
 void sub_0000000140EDAC70(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDAC70* pArg3);   // 0x0000000140EDAC70
 void sub_0000000140EDB180(void* pArg1, void* pArg2, Object_140EDB180** pArg3);   // 0x0000000140EDB180
+void sub_0000000140EDB1B0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDB1B0* pArg3);   // 0x0000000140EDB1B0
 void sub_0000000140EDBA00(void* pArg1, void* pArg2, Object_140EDBA00* pArg3);   // 0x0000000140EDBA00
 void sub_0000000140EDBAA0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDBAA0* pArg3);   // 0x0000000140EDBAA0
 void sub_0000000140EDBDA0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDBDA0* pArg3);   // 0x0000000140EDBDA0
@@ -635,6 +635,7 @@ void sub_0000000140EDF970(void* pArg1, void* pArg2, void* pArg3, void* pArg4);  
 int sub_0000000140EDF9F0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4, int nArg5, int nArg6, unsigned char nArg7);   // 0x0000000140EDF9F0
 void sub_0000000140EE0360(void* pArg1, void* pArg2, D2AiTickStrc* pArg3);   // 0x0000000140EE0360
 void sub_0000000140EE0870(void* pArg1, void* pArg2, D2AiTickStrc* pArg3);   // 0x0000000140EE0870
+UNIT* sub_0000000140EE0DE0(D2GameStrc* pArg1, UNIT* pArg2, D2SkillsTxt* pArg3);   // 0x0000000140EE0DE0
 bool sub_0000000140EE1070(UNIT* pArg1, D2SkillsTxt* pArg2);   // 0x0000000140EE1070
 void AITHINK_HirelingFight(D2GameStrc* ptGame, UNIT* hUnit, short nClass, int nHireDifficulty, UNIT* hTarget, D2SeedStrc* pSeed, D2HirelingAttackStrc* ptAttack);   // 0x0000000140EE10E0
 void sub_0000000140EE18C0(D2GameStrc* pArg1, UNIT* pArg2, unsigned short nArg3, UNIT* pArg4, UNIT* pArg5, void* pArg6, Object_140EE18C0* pArg7, short* pArg8);   // 0x0000000140EE18C0
@@ -689,6 +690,7 @@ void AITHINK_Fn111_CycleOfLife(D2GameStrc* pArg1, void* pArg2, D2AiTickStrc* pAr
 void AITHINK_InitializeRaven(void* pArg1, void* pArg2, Object_140EEF830* pArg3);   // 0x0000000140EEF830
 void AITHINK_Fn107_Raven(D2GameStrc* pArg1, UNIT* pArg2, Object_140EEF8C0_1* pArg3);   // 0x0000000140EEF8C0
 void AITHINK_Fn108_DruidWolf(void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140EF00F0
+void AITHINK_Fn112_DruidBear(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF0160_1* pArg3);   // 0x0000000140EF0160
 void AITHINK_Fn109_Totem(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickStrc* pArg3);   // 0x0000000140EF06D0
 void sub_0000000140EF0A50(Object_140E7F720* pArg1, UNIT* pArg2, Object_140EF0A50* pArg3);   // 0x0000000140EF0A50
 void AITHINK_Fn126_CatapultSpotter(D2GameStrc* pArg1, void* pArg2, Object_140EF0DD0* pArg3);   // 0x0000000140EF0DD0
@@ -718,6 +720,7 @@ int sub_0000000140EF65A0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, D2ShadowFi
 int sub_0000000140EF67F0(UNIT* pArg1, int nArg2);   // 0x0000000140EF67F0
 int AITHINK_UseShadowMasterSkill(void* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, void* pArg6, int nArg7, int nArg8);   // 0x0000000140EF68E0
 int sub_0000000140EF6A70(void* pArg1, void* pArg2, void* pArg3, unsigned char nArg4, int nArg5);   // 0x0000000140EF6A70
+void sub_0000000140EF6B00(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickStrc* pArg3);   // 0x0000000140EF6B00
 void sub_0000000140EF7330(D2GameStrc* pArg1, void* pArg2, D2AiTickStrc* pArg3);   // 0x0000000140EF7330
 int sub_0000000140EF7D30(void* pArg1, UNIT* pArg2);   // 0x0000000140EF7D30
 void AITHINK_AncientBarb1SkillHandler(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF7F70_1* pArg3);   // 0x0000000140EF7F70

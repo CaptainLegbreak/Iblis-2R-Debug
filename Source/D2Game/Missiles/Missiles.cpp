@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <cstring>
 #include "D2Assert.h"
+#include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
@@ -13,14 +14,11 @@
 struct D2CollisionTypeStrc;
 struct D2DynamicPathStrc;
 struct D2MissileEntryStrc;
-struct D2MissileLinkStrc;
 struct D2MissilePacketStrc;
 struct D2MissilePathStrc;
 struct D2MissileUnitStrc;
 struct D2MissileValueStrc;
-struct D2MissilesTxt;
 struct D2StatEx;
-struct D2StatListStrc;
 struct D2UnitStrc;
 struct MissileParams;
 struct Object_140A3EC90;
@@ -32,7 +30,6 @@ struct Object_140DDB830;
 struct Object_140DDB860;
 struct Object_140DDC790;
 struct Object_140DDCFA0;
-struct Record_1400C5F30;
 struct UNIT_PLAYER;
 
 
@@ -46,10 +43,12 @@ struct D2MissileValueStrc
 {
     int nValue;                             // 0x00
 };
+#pragma pack(push, 1)
 struct D2MissilePathStrc
 {
     char _unk0x00[0x10];
 };
+#pragma pack(pop)
 #pragma pack(push, 1)
 struct D2MissileEntryStrc
 {
@@ -95,55 +94,6 @@ struct D2MissileUnitStrc
 {
     char _unk0x00[0x1B4];
     unsigned char bSync;                    // 0x1B4
-};
-struct D2MissilesTxt
-{
-    char _unk0x00[0x24];
-    unsigned char an24[4];                  // 0x24
-    char _unk0x28[0x6];
-    short wSrvHitFunc;                      // 0x2E
-    char _unk0x30[0xA];
-    short awSubMissile[3];                  // 0x3A
-    char _unk0x40[0x6];
-    short awHitSubMissile[1];               // 0x46
-    char _unk0x48[0x10];
-    short wHitOverlay;                      // 0x58
-    int dwPar[5];                           // 0x5C
-    int dwHitPar[2];                        // 0x70
-    char _unk0x78[0x24];
-    int n9C[1];                             // 0x9C
-    int _unk0xA0;
-    int dwCalc[1];                          // 0xA4
-    int _unk0xA8;
-    int dwSubCalc[1];                       // 0xAC
-    int _unk0xB0;
-    int dwB4[1];                            // 0xB4
-    int _unk0xB8;
-    int dwRangeCalc;                        // 0xBC
-    unsigned char nVelocity;                // 0xC0
-    unsigned char nVelocityPerLevel;        // 0xC1
-    unsigned char nMaxVelocity;             // 0xC2
-    short wAcceleration;                    // 0xC4
-    char _unk0xC6[0xA];
-    int dwHitFlags;                         // 0xD0
-    unsigned short wResultFlags;            // 0xD4
-    char _unk0xD6[0x88];
-    unsigned char nActivate;                // 0x15E
-    char _unk0x15F[0x49];
-    unsigned char b1A8;                     // 0x1A8
-    unsigned char b1A9;                     // 0x1A9
-    unsigned char b1AA;                     // 0x1AA
-    unsigned char nCollideType;             // 0x1AB
-    unsigned char bSize;                    // 0x1AC
-    char _unk0x1AD[0x1];
-    unsigned char bCollideKill;             // 0x1AE
-    char _unk0x1AF[0x1];
-    unsigned char bNextHit;                 // 0x1B0
-    unsigned char nNextDelay;               // 0x1B1
-    char _unk0x1B2[0xE];
-    int n1C0;                               // 0x1C0
-    int _unk0x1C4;
-    int dwHoming;                           // 0x1C8
 };
 struct D2StatEx
 {
@@ -205,11 +155,6 @@ struct Object_140DDC790
 struct Object_140DDCFA0
 {
     char _unk0x00[0x90];
-};
-struct Record_1400C5F30
-{
-    char _unk0x00[0x24];
-    unsigned char an24[1];                  // 0x24
 };
 
 extern Object_140C339E0_1 gtMissileCollision[];   // 0x00000001499C85B0
@@ -282,7 +227,7 @@ UNIT* MISSILES_CreateMissileFromParams(D2GameStrc* ptGame, MissileParams* ptCrea
     D2_ASSERT(UnitGetType(ptCreate->hSource) == UNIT_PLAYER || UnitGetType(ptCreate->hSource) == UNIT_MONSTER);
     if (UnitGetType(ptCreate->hSource) != UNIT_PLAYER && UnitGetType(ptCreate->hSource) != UNIT_MONSTER)
         return nullptr;
-    D2MissilesTxt* ptStats = (D2MissilesTxt*)((Record_1400C5F30*)DataTables_GetMissileTxt(ptGame->gameVersion, ptCreate->eClass));
+    D2MissilesTxt* ptStats = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(ptGame->gameVersion, ptCreate->eClass));
 #line 240 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp"
     D2_ASSERT(ptStats);
     if (!ptStats)
@@ -382,8 +327,8 @@ UNIT* MISSILES_CreateMissileFromParams(D2GameStrc* ptGame, MissileParams* ptCrea
     else
     {
         nFrames = sub_0000000140AE7410(ptGame->gameVersion, hMissile, ptCreate->hSource, (unsigned int)(ptStats->dwRangeCalc), ptCreate->eClass, ptCreate->nLevel);
-        if (ptCreate->nFlags & 8 && ptStats->b1A8)
-            nFrames += ptCreate->n44 * (ptStats->b1AA - ptStats->b1A9);
+        if (ptCreate->nFlags & 8 && ptStats->n1A8)
+            nFrames += ptCreate->n44 * (ptStats->n1AA - ptStats->n1A9);
         if (nPercent && nPercent != 100)
             nFrames += nFrames * 100 / nPercent;
     }
@@ -521,7 +466,7 @@ void MISSILES_SyncToClient(D2ClientStrc* ptClient, D2GameStrc* ptGame, UNIT* hMi
     if (!hOwner)
         return;
 #line 585 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp"
-    D2MissilesTxt* ptStats = (D2MissilesTxt*)((Record_1400C5F30*)DataTables_GetMissileTxt(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__)));
+    D2MissilesTxt* ptStats = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__)));
 #line 586 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp"
     D2_ASSERT(ptStats);
     if (!ptStats || (!(ptStats->an24[0] & gdwBitMasks[5]) && !((D2MissileUnitStrc*)hMissile)->bSync && !sub_0000000140AF4F00(hMissile, ptClient->n270)))
@@ -615,7 +560,7 @@ static void sub_0000000140DDD070(D2GameStrc* pArg1, UNIT* hMissile, UNIT* hSourc
         return;
     int nLocal1 = UnitGetClassEx(hMissile, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp", 125);
     unsigned char nLocal2 = pArg1->gameVersion;
-    Record_1400C5F30* ptStats = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal2, nLocal1));
+    D2MissilesTxt* ptStats = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
 #line 126 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp"
     D2_ASSERT(ptStats);
     if (!(ptStats->an24[0] & gdwBitMasks[2]))

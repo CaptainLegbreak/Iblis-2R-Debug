@@ -8,6 +8,7 @@
 #include "D2Assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
+#include "D2R/Records.h"
 #include "D2Game/Damage.h"
 #include "intrin.h"
 #include "Fog/NarrowCast.h"
@@ -39,55 +40,22 @@
 
 struct Array_140CBB9F0;
 struct Array_140CBBA50;
-struct D2AiControlStrc;
 struct D2AssertSite;
-struct D2CoordStrc;
 struct D2DifficultyLevelsTxt;
 struct D2DynamicPathStrc;
-struct D2GameStrc_inA8C80;
-struct D2GameStrc_inA9870;
-struct D2GameStrc_inA9FA0;
-struct D2GameStrc_inAB7C0;
-struct D2GameStrc_inABB80;
-struct D2GameStrc_inAD540;
-struct D2GameStrc_inAE8F0;
-struct D2GameStrc_inAECA0;
-struct D2GameStrc_inAF070;
-struct D2GameStrc_inAF460;
-struct D2GameStrc_inAF850;
-struct D2GameStrc_inAFFC0;
-struct D2GameStrc_inB0A60;
-struct D2GameStrc_inB1AE0;
-struct D2GameStrc_inB2BB0;
-struct D2GameStrc_inB2D50;
-struct D2GameStrc_inB3230;
-struct D2GameStrc_inB3760;
-struct D2GameStrc_inB3B30;
-struct D2MissilesTxt;
 struct D2MonLvlTxt;
-struct D2MonStatsTxt;
 struct D2MonUModTxt;
 struct D2MonsterInitStrc;
 struct D2MonsterLevelOverrideStrc;
-struct D2MonsterRegionListStrc;
-struct D2MonsterRegionStrc;
-struct D2RegionMonsterStrc;
-struct D2SkillsTxt_inB0460;
-struct D2SkillsTxt_inB0850;
-struct D2SkillsTxt_inB0EA0;
 struct D2SpawnClassStrc;
 struct D2StatListExStrc;
-struct D2StatListStrc;
 struct D2SuperUniqueTreasureStrc;
 struct D2SuperUniquesTxt;
-struct D2TreasureClassesStrc;
 struct D2UModCallbacksStrc;
 struct D2UModPickStrc;
 struct D2UModWeightStrc;
 struct D2UModWeightsStrc;
-struct D2UModWeightsStrc_inA8180;
-struct D2UModWeightsStrc_inA8C80;
-struct D2UModWeightsStrc_inA9870;
+struct D2UModWeightsStrc_inAB7C0;
 struct D2UnitStrc;
 struct Element_140CBB9F0;
 struct Element_140CBBA50;
@@ -98,8 +66,6 @@ struct Iterator;
 struct Local;
 struct MissileParams;
 struct MonsterData;
-struct Object_14057F5D0_inB1470;
-struct Object_14057F5D0_inB1D60;
 struct Object_1409D5AE0;
 struct Object_1409E9060;
 struct Object_1409E9090;
@@ -227,7 +193,6 @@ struct Object_140CBBAB0_1;
 struct Object_140CBBC30;
 struct Object_140CBBC30_1;
 struct Object_140CBBC30_inB4E70;
-struct Object_140CBBC30_inB5000;
 struct Object_140CBBC30_inB5190;
 struct Object_140CBC330;
 struct Object_140CBC330_1;
@@ -244,7 +209,6 @@ struct Object_140CBF120_5;
 struct Object_140CBF120_6;
 struct Object_140D8CB70;
 struct Object_1419D9380;
-struct Record_1400C5F30;
 struct UNIQUEMOD_NONE;
 struct Unit;
 struct VerifySiteMessage;
@@ -279,213 +243,16 @@ struct Array_140CBBA50
     Element_140CBBA50& operator[](unsigned long long);   // 0x0000000140CBBA50
     void* _unk0x00[1];
 };
-struct D2CoordStrc
-{
-    int nX;                                 // 0x00
-    int nY;                                 // 0x04
-};
 struct D2DifficultyLevelsTxt
 {
     char _unk0x00[0x60];
     int nCorpseExplosion;                   // 0x60
     int n64;                                // 0x64
 };
-struct D2GameStrc_inA8C80
-{
-    char _unk0x000[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
-};
-struct D2GameStrc_inA9870
-{
-    char _unk0x000[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
-};
-struct D2GameStrc_inA9FA0
-{
-    char _unk0x000[0x104];
-    unsigned char bDifficultyLevel;         // 0x104
-    char _unk0x105[0x1];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
-};
-struct D2GameStrc_inAB7C0
-{
-    char _unk0x000[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
-};
-struct D2GameStrc_inABB80
-{
-    char _unk0x000[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
-};
-struct D2GameStrc_inAD540
-{
-    char _unk0x000[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
-};
-struct D2GameStrc_inAE8F0
-{
-    char _unk0x000[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
-};
-struct D2GameStrc_inAECA0
-{
-    char _unk0x000[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
-};
-struct D2GameStrc_inAF070
-{
-    char _unk0x000[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
-};
-struct D2GameStrc_inAF460
-{
-    char _unk0x000[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
-};
-struct D2GameStrc_inAF850
-{
-    char _unk0x000[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
-};
-struct D2GameStrc_inAFFC0
-{
-    char _unk0x000[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
-};
-struct D2GameStrc_inB0A60
-{
-    char _unk0x000[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
-};
-struct D2GameStrc_inB1AE0
-{
-    char _unk0x000[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
-};
-struct D2GameStrc_inB2BB0
-{
-    char _unk0x000[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int nFrame;                        // 0x170
-};
-struct D2GameStrc_inB2D50
-{
-    char _unk0x000[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int nFrame;                        // 0x170
-};
-struct D2GameStrc_inB3230
-{
-    char _unk0x000[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
-};
-struct D2GameStrc_inB3760
-{
-    char _unk0x000[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
-};
-struct D2GameStrc_inB3B30
-{
-    char _unk0x000[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
-};
-struct D2MissilesTxt
-{
-    char _unk0x00[0x24];
-    unsigned char an24[4];                  // 0x24
-};
 struct D2MonLvlTxt
 {
     char _unk0x00[0x48];
     int anDamage[2][3];                     // 0x48
-};
-struct D2TreasureClassesStrc
-{
-    unsigned short awTreasure[8];           // 0x00
-};
-struct D2MonStatsTxt
-{
-    char _unk0x00[0x3C];
-    unsigned char anFlags[4];               // 0x3C
-    char _unk0x40[0x10];
-    short wMonStatsEx;                      // 0x50
-    char _unk0x52[0x8];
-    short awSpawn[2];                       // 0x5A
-    char _unk0x5E[0x6];
-    unsigned char nRarity;                  // 0x64
-    char _unk0x65[0x22];
-    unsigned char nAlign;                   // 0x87
-    char _unk0x88[0x2];
-    unsigned char anAIDelay[3];             // 0x8A
-    char _unk0x8D[0x3];
-    short awDelay[3];                       // 0x90
-    char _unk0x96[0x6];
-    short anAiParams3[3];                   // 0x9C
-    short awRange[3];                       // 0xA2
-    char _unk0xA8[0x12];
-    short awChance[3];                      // 0xBA
-    D2TreasureClassesStrc atTreasure[3];    // 0xC0
-    unsigned char nTreasureQuest;           // 0xF0
-    unsigned char nTreasureQuestStep;       // 0xF1
-    char _unk0xF2[0x3];
-    unsigned char anBlock[3];               // 0xF5
-    int _unk0xF8;
-    short awLevel[3];                       // 0xFC
-    char _unk0x102[0x4E];
-    unsigned char anElementMode[3];         // 0x150
-    unsigned char anElementType[3];         // 0x153
-    unsigned char anElementChance[3][3];    // 0x156
-    short awMinimum[3][3];                  // 0x160
-    short awMaximum[3][3];                  // 0x172
-    char _unk0x184[0x12];
-    short awResistPhysical[3];              // 0x196
-    short awResistMagic[3];                 // 0x19C
-    short awResistFire[3];                  // 0x1A2
-    short awResistLightning[3];             // 0x1A8
-    short awResistCold[3];                  // 0x1AE
-    short awResistPoison[3];                // 0x1B4
-    char _unk0x1BA[0xA];
-    short awSkill[8];                       // 0x1C4
-    unsigned char anSkillMode[8];           // 0x1D4
-    char _unk0x1DC[0x10];
-    char anSkillLevel[8];                   // 0x1EC
-    int nRegenRate;                         // 0x1F4
 };
 struct D2MonUModTxt
 {
@@ -521,102 +288,6 @@ struct D2MonsterLevelOverrideStrc
 
     D2MonsterLevelOverrideStrc();   // 0x0000000140A04F50
 };
-struct D2RegionMonsterStrc
-{
-    short wClassId;                         // 0x00
-    unsigned char nRarity;                  // 0x02
-    unsigned char n03;                      // 0x03
-    char _unk0x04[0x30];
-};
-struct D2MonsterRegionStrc
-{
-    unsigned char nAct;                     // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n00C;                               // 0x0C
-    unsigned char nMonsters;                // 0x10
-    unsigned char n11;                      // 0x11
-    unsigned char n12;                      // 0x12
-    char _unk0x13[0x1];
-    D2RegionMonsterStrc atMonsters[13];     // 0x14
-    int n2B8;                               // 0x2B8
-    unsigned char n2BC;                     // 0x2BC
-    unsigned char n2BD;                     // 0x2BD
-    unsigned char n2BE;                     // 0x2BE
-    int nLevel;                             // 0x2C0
-    int n2C4;                               // 0x2C4
-    int n2C8;                               // 0x2C8
-    int n2CC;                               // 0x2CC
-    int n2D0;                               // 0x2D0
-    int n2D4;                               // 0x2D4
-    unsigned char n2D8;                     // 0x2D8
-    int nMonsterLevel;                      // 0x2DC
-    int n2E0;                               // 0x2E0
-    int _unk0x2E4;
-    bool tDesecratedData;                   // 0x2E8
-    int n2EC;                               // 0x2EC
-    unsigned char n2F0;                     // 0x2F0
-    char _unk0x2F1[0xB];
-    int n2FC;                               // 0x2FC
-    int n300;                               // 0x300
-    float f304;                             // 0x304
-    char _unk0x308[0x8];
-    unsigned char n310;                     // 0x310
-    char _unk0x311[0x6D7];
-    int n9E8;                               // 0x9E8
-    char _unk0x9EC[0x4];
-};
-struct D2SkillsTxt_inB0460
-{
-    char _unk0x00[0x68];
-    short awSrvMissile[3];                  // 0x68
-    char _unk0x6E[0x6];
-    short anAuraStats[1];                   // 0x74
-    char _unk0x76[0xA];
-    int dwAuraLenCalc;                      // 0x80
-    int dwAuraRangeCalc;                    // 0x84
-    int adwAuraStatCalc[1];                 // 0x88
-    char _unk0x8C[0x16];
-    short wAuraTargetState;                 // 0xA2
-    char _unk0xA4[0xEC];
-    int dwCalc[6];                          // 0x190
-    char _unk0x1A8[0x6C];
-    short wReqLevel;                        // 0x214
-};
-struct D2SkillsTxt_inB0850
-{
-    char _unk0x00[0x68];
-    short awSrvMissile[3];                  // 0x68
-    char _unk0x6E[0x6];
-    short anAuraStats[1];                   // 0x74
-    char _unk0x76[0xA];
-    int dwAuraLenCalc;                      // 0x80
-    int dwAuraRangeCalc;                    // 0x84
-    int adwAuraStatCalc[1];                 // 0x88
-    char _unk0x8C[0x16];
-    short wAuraTargetState;                 // 0xA2
-    char _unk0xA4[0xEC];
-    int dwCalc[6];                          // 0x190
-    char _unk0x1A8[0x6C];
-    short wReqLevel;                        // 0x214
-};
-struct D2SkillsTxt_inB0EA0
-{
-    char _unk0x00[0x68];
-    short awSrvMissile[3];                  // 0x68
-    char _unk0x6E[0x6];
-    short anAuraStats[1];                   // 0x74
-    char _unk0x76[0xA];
-    int dwAuraLenCalc;                      // 0x80
-    int dwAuraRangeCalc;                    // 0x84
-    int adwAuraStatCalc[1];                 // 0x88
-    char _unk0x8C[0x16];
-    short wAuraTargetState;                 // 0xA2
-    char _unk0xA4[0xEC];
-    int dwCalc[6];                          // 0x190
-    char _unk0x1A8[0x6C];
-    short wReqLevel;                        // 0x214
-};
 struct D2SpawnClassStrc
 {
     int nKind;                              // 0x00
@@ -646,7 +317,7 @@ struct D2SuperUniquesTxt
 };
 struct D2UModCallbacksStrc
 {
-    UModCallback apfnCallbacks[6];          // 0x00
+    void* apfnCallbacks[6];                 // 0x00
 };
 struct D2UModPickStrc
 {
@@ -666,35 +337,30 @@ struct D2UModWeightsStrc
         void* p08;                          // 0x08
         void* p10;                          // 0x10
 
+        D2UModWeightStrc* operator->();     // 0x0000000140CBC040
+        bool operator!=(const Iterator& tOther) const;   // 0x0000000140CBB9A0
+    };
+    void* ap00[4];                          // 0x00
+
+    D2UModWeightsStrc();                    // 0x0000000140CBB780
+    D2UModWeightsStrc(const D2UModWeightsStrc& tOther);   // 0x0000000140CBB730
+    ~D2UModWeightsStrc();                   // 0x0000000140CBB980
+    Iterator end();                         // 0x0000000140CBED60
+    Iterator find(const int& nMod);         // 0x0000000140CBEDF0
+};
+struct D2UModWeightsStrc_inAB7C0
+{
+    struct Iterator
+    {
+        void* p00;                          // 0x00
+        void* p08;                          // 0x08
+        void* p10;                          // 0x10
+
         D2UModWeightStrc* operator->();   // 0x0000000140CBC040
         bool operator!=(const Iterator& tOther) const;   // 0x0000000140CBB9A0
     };
     Iterator end();   // 0x0000000140CBED60
     Iterator find(const int& nMod);   // 0x0000000140CBEDF0
-};
-struct D2UModWeightsStrc_inA8180
-{
-    void* ap00[4];                          // 0x00
-
-    D2UModWeightsStrc_inA8180();   // 0x0000000140CBB780
-    D2UModWeightsStrc_inA8180(const D2UModWeightsStrc_inA8180& tOther);   // 0x0000000140CBB730
-    ~D2UModWeightsStrc_inA8180();   // 0x0000000140CBB980
-};
-struct D2UModWeightsStrc_inA8C80
-{
-    void* ap00[4];                          // 0x00
-
-    D2UModWeightsStrc_inA8C80();   // 0x0000000140CBB780
-    D2UModWeightsStrc_inA8C80(const D2UModWeightsStrc_inA8C80& tOther);   // 0x0000000140CBB730
-    ~D2UModWeightsStrc_inA8C80();   // 0x0000000140CBB980
-};
-struct D2UModWeightsStrc_inA9870
-{
-    void* ap00[4];                          // 0x00
-
-    D2UModWeightsStrc_inA9870();   // 0x0000000140CBB780
-    D2UModWeightsStrc_inA9870(const D2UModWeightsStrc_inA9870& tOther);   // 0x0000000140CBB730
-    ~D2UModWeightsStrc_inA9870();   // 0x0000000140CBB980
 };
 struct Game
 {
@@ -716,46 +382,6 @@ struct GameCreateInfo_inA9FA0
     GameVersion bVersion = GameVersion::Classic;   // 0x01
     int bExpansion = 0;                     // 0x04
     GameType eGameType = GameType::Local;   // 0x08
-};
-struct Object_14057F5D0_inB1470
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x4];
-    UNIT* p08;                              // 0x08
-    char _unk0x10[0x10];
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-    int n28;                                // 0x28
-    int n2C;                                // 0x2C
-    int n30;                                // 0x30
-    char _unk0x34[0xC];
-    int n40;                                // 0x40
-    char _unk0x44[0x24];
-    int n68;                                // 0x68
-    char _unk0x6C[0x4];
-    int n70;                                // 0x70
-    int n74;                                // 0x74
-    char _unk0x78[0x28];
-};
-struct Object_14057F5D0_inB1D60
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x4];
-    UNIT* p08;                              // 0x08
-    char _unk0x10[0x10];
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-    int n28;                                // 0x28
-    int n2C;                                // 0x2C
-    int n30;                                // 0x30
-    char _unk0x34[0xC];
-    int n40;                                // 0x40
-    char _unk0x44[0x24];
-    int n68;                                // 0x68
-    char _unk0x6C[0x4];
-    int n70;                                // 0x70
-    int n74;                                // 0x74
-    char _unk0x78[0x28];
 };
 struct Object_140A3EBC0
 {
@@ -1407,10 +1033,6 @@ struct Object_140CBBC30_inB4E70
 {
     void* _unk0x00[5];
 };
-struct Object_140CBBC30_inB5000
-{
-    void* _unk0x00[5];
-};
 struct Object_140CBBC30_inB5190
 {
     void* _unk0x00[4];
@@ -1477,11 +1099,6 @@ struct Object_140CBF120_6
 {
     char _unk0x00[0x8];
     unsigned char n08;                  // 0x08
-};
-struct Record_1400C5F30
-{
-    char _unk0x00[0x24];
-    unsigned char an24[1];                  // 0x24
 };
 struct VerifySiteMessage
 {
@@ -1684,11 +1301,11 @@ UNIT* GAME_GenerateUniqueMonster(D2GameStrc* ptGame, ROOM* hRoom, int nX, int nY
 #line 3626 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
     D2_ASSERT(nK < (UNIQUE_MAX_MODS - (4 + ptGame->bDifficultyLevel)));
     {
-        D2UModWeightsStrc_inA8180 tWeights;
+        D2UModWeightsStrc tWeights;
         sub_0000000140CAB6B0(ptGame, hUnit, &tWeights);
         for (int i = 0; i < ptGame->bDifficultyLevel; ++i)
         {
-            int nUMod = ((int(*)(D2GameStrc*, UNIT*, unsigned char*, D2UModWeightsStrc_inA8180*))MONSTERUNIQUE_RollNonChampionUMod)(ptGame, hUnit, abUsed, &tWeights);
+            int nUMod = ((int(*)(D2GameStrc*, UNIT*, unsigned char*, D2UModWeightsStrc*))MONSTERUNIQUE_RollNonChampionUMod)(ptGame, hUnit, abUsed, &tWeights);
             if (!nUMod)
                 break;
             *ptMods = nUMod;
@@ -1775,15 +1392,15 @@ UNIT* GAME_GenerateUniqueMonster(D2GameStrc* ptGame, ROOM* hRoom, int nX, int nY
 // 0x0000000140CA8C80
 UNIT* MONSTERUNIQUE_SpawnRandomUnique(D2GameStrc* ptGame, ROOM* hRoom, D2CoordStrc* ptCoord, int nArg4, int nArg5, unsigned short nX, unsigned short nY, int nArg8, unsigned short wFlags)
 {
-    UNIT* hUnit = (UNIT*)sub_0000000140CAC910(((D2GameStrc_inA8C80*)ptGame), hRoom, ptCoord, nX, nY, nArg4, nArg8, wFlags);
+    UNIT* hUnit = (UNIT*)sub_0000000140CAC910(ptGame, hRoom, ptCoord, nX, nY, nArg4, nArg8, wFlags);
     if (!hUnit)
         return nullptr;
-    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60((D2GameStrc*)((D2GameStrc_inA8C80*)ptGame), hUnit);
-    D2UModWeightsStrc_inA8C80 tWeights;
-    sub_0000000140CAB6B0((D2GameStrc*)((D2GameStrc_inA8C80*)((D2GameStrc_inA8C80*)ptGame)), hUnit, &tWeights);
-    ((void(*)(D2GameStrc_inA8C80*, UNIT*, int, int, int, D2UModWeightsStrc_inA8C80))MONSTERUNIQUE_AssignRandomUMods)(((D2GameStrc_inA8C80*)ptGame), hUnit, nArg5, gameCreateInfo.bDifficultyLevel + 1, gameCreateInfo.bDifficultyLevel + 1, tWeights);
-    MONSTERUNIQUE_SpawnMinionGroup((D2GameStrc*)((D2GameStrc_inA8C80*)ptGame), hRoom, ptCoord, hUnit, 3, 6, wFlags);
-    sub_0000000140CAFF80(((D2GameStrc_inA8C80*)ptGame), hRoom, ptCoord, hUnit);
+    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
+    D2UModWeightsStrc tWeights;
+    sub_0000000140CAB6B0(ptGame, hUnit, &tWeights);
+    ((void(*)(D2GameStrc*, UNIT*, int, int, int, D2UModWeightsStrc))MONSTERUNIQUE_AssignRandomUMods)(ptGame, hUnit, nArg5, gameCreateInfo.bDifficultyLevel + 1, gameCreateInfo.bDifficultyLevel + 1, tWeights);
+    MONSTERUNIQUE_SpawnMinionGroup(ptGame, hRoom, ptCoord, hUnit, 3, 6, wFlags);
+    sub_0000000140CAFF80(ptGame, hRoom, ptCoord, hUnit);
     return hUnit;
 }
 
@@ -1991,12 +1608,12 @@ void MONSTERUNIQUE_MakeUnique(D2GameStrc* ptGame, UNIT* hUnit)
     if (!ptMods)
         return;
     MonsterUniqueSetFlag(hUnit, 1, 1);
-    MONSTERUNIQUE_MarkUnique((Object_140CAB2E0*)((D2GameStrc_inA9870*)ptGame), hUnit);
-    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60((D2GameStrc*)((D2GameStrc_inA9870*)ptGame), hUnit);
-    D2UModWeightsStrc_inA9870 tWeights;
-    sub_0000000140CAB6B0((D2GameStrc*)((D2GameStrc_inA9870*)((D2GameStrc_inA9870*)ptGame)), hUnit, &tWeights);
-    ((void(*)(D2GameStrc_inA9870*, UNIT*, int, int, int, D2UModWeightsStrc_inA9870))MONSTERUNIQUE_AssignRandomUMods)(((D2GameStrc_inA9870*)ptGame), hUnit, 1, gameCreateInfo.bDifficultyLevel + 1, gameCreateInfo.bDifficultyLevel + 1, tWeights);
-    sub_0000000140CAFF80(((D2GameStrc_inA9870*)ptGame), UnitGetRoom(hUnit), nullptr, hUnit);
+    MONSTERUNIQUE_MarkUnique((Object_140CAB2E0*)ptGame, hUnit);
+    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
+    D2UModWeightsStrc tWeights;
+    sub_0000000140CAB6B0(ptGame, hUnit, &tWeights);
+    ((void(*)(D2GameStrc*, UNIT*, int, int, int, D2UModWeightsStrc))MONSTERUNIQUE_AssignRandomUMods)(ptGame, hUnit, 1, gameCreateInfo.bDifficultyLevel + 1, gameCreateInfo.bDifficultyLevel + 1, tWeights);
+    sub_0000000140CAFF80(ptGame, UnitGetRoom(hUnit), nullptr, hUnit);
     sub_00000001409F5990(hUnit, 1);
     MonsterSetSummonerFlag(hUnit, 8, 1);
 }
@@ -2120,7 +1737,7 @@ void MONSTERUNIQUE_ApplyTerrorZone(D2GameStrc* ptGame, UNIT* hUnit, ROOM* hRoom,
     int nLevelId = RoomGetLevelID(hRoom);
     if (bBoss && !bUnique)
     {
-        int nZoneLevel = sub_0000000140D8A3C0((D2GameStrc*)((D2GameStrc_inA9FA0*)ptGame), nLevelId, ((D2GameStrc_inA9FA0*)ptGame)->bDifficultyLevel, (D2DataSet)((D2GameStrc_inA9FA0*)ptGame)->gameVersion != D2DataSet::Classic) + 3;
+        int nZoneLevel = sub_0000000140D8A3C0(ptGame, nLevelId, ptGame->bDifficultyLevel, (D2DataSet)ptGame->gameVersion != D2DataSet::Classic) + 3;
         int nOldLevel = StatsGetCurrentStat(hUnit, 12, 0);
         int nHighest = D2_MAX(nZoneLevel, nOldLevel);
         int nLevel = ((const int&(*)(const int&, const int&, const int&))sub_0000000140502C70)(nOldLevel + 3, nOldLevel, nHighest);
@@ -2135,15 +1752,15 @@ void MONSTERUNIQUE_ApplyTerrorZone(D2GameStrc* ptGame, UNIT* hUnit, ROOM* hRoom,
     }
     if (!bBoss && !bUnique)
     {
-        int nUMod = sub_0000000140D8A7C0((D2GameStrc*)((D2GameStrc_inA9FA0*)ptGame), nLevelId);
-        if (nUMod > 0 && nUMod < DataTablesGetNumMonUniqueMods(((D2GameStrc_inA9FA0*)ptGame)->gameVersion) && !sub_0000000140CA97F0(hUnit, nUMod))
+        int nUMod = sub_0000000140D8A7C0(ptGame, nLevelId);
+        if (nUMod > 0 && nUMod < DataTablesGetNumMonUniqueMods(ptGame->gameVersion) && !sub_0000000140CA97F0(hUnit, nUMod))
         {
-            const GameCreateInfo_inA9FA0& gameCreateInfo = ((GameCreateInfo_inA9FA0(*)(D2GameStrc_inA9FA0*, UNIT*))sub_0000000140C99B60)(((D2GameStrc_inA9FA0*)ptGame), hUnit);
-            if (MONSTERUNIQUE_CanAssignUMod(hUnit, (Object_140CAB3E0*)((D2MonUModTxt*)((void*)sub_0000000140CBDAE0(((D2GameStrc_inA9FA0*)ptGame)->gameVersion, nUMod))), gameCreateInfo.bVersion != GameVersion::Classic))
+            const GameCreateInfo_inA9FA0& gameCreateInfo = ((GameCreateInfo_inA9FA0(*)(D2GameStrc*, UNIT*))sub_0000000140C99B60)(ptGame, hUnit);
+            if (MONSTERUNIQUE_CanAssignUMod(hUnit, (Object_140CAB3E0*)((D2MonUModTxt*)((void*)sub_0000000140CBDAE0(ptGame->gameVersion, nUMod))), gameCreateInfo.bVersion != GameVersion::Classic))
             {
                 if (nUMod == 30 && !bUnique && ((UModFunction*)gapfnAuraEnchanted)[1])
                     ((UModFunction*)gapfnAuraEnchanted)[1](hUnit, 1, 0);
-                D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)((D2GameStrc_inA9FA0*)ptGame), hUnit, nUMod, 0);
+                D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, nUMod, 0);
             }
         }
     }
@@ -2562,10 +2179,10 @@ static void sub_0000000140CAB6B0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
 static int MONSTERUNIQUE_RollChampionUMod(D2GameStrc* ptGame, UNIT* hUnit, D2UModWeightsStrc& tWeights)
 {
 #line 425 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT_TEXT(((D2GameStrc_inAB7C0*)ptGame) != nullptr, "ptGame != nullptr");
-    if (!((D2GameStrc_inAB7C0*)ptGame))
+    D2_ASSERT(ptGame != nullptr);
+    if (!ptGame)
         return 0;
-    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60((D2GameStrc*)((D2GameStrc_inAB7C0*)ptGame), hUnit);
+    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
 #line 433 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
     D2_ASSERT(gameCreateInfo.bDifficultyLevel < (3));
     if (gameCreateInfo.bDifficultyLevel >= 3)
@@ -2575,18 +2192,18 @@ static int MONSTERUNIQUE_RollChampionUMod(D2GameStrc* ptGame, UNIT* hUnit, D2UMo
     D2UModPickStrc tPick[256];
     int nPicks = 0;
     int nTotal = 0;
-    D2MonUModTxt* ptUModTxt = (D2MonUModTxt*)((void*)sub_0000000140CBDAE0(((D2GameStrc_inAB7C0*)ptGame)->gameVersion, 0));
+    D2MonUModTxt* ptUModTxt = (D2MonUModTxt*)((void*)sub_0000000140CBDAE0(ptGame->gameVersion, 0));
     if (!ptUModTxt)
         return 0;
-    int nUMods = DataTablesGetMonsterUniqueCount(((D2GameStrc_inAB7C0*)ptGame)->gameVersion);
+    int nUMods = DataTablesGetMonsterUniqueCount(ptGame->gameVersion);
     for (int i = 0; i < nUMods; ++i, ++ptUModTxt)
     {
         if (!ptUModTxt->bChampion)
             continue;
         int nMod = i;
         int nWeight = ptUModTxt->awChampionPick[nDifficulty];
-        D2UModWeightsStrc::Iterator tFound = tWeights.find(nMod);
-        if (tFound != tWeights.end())
+        D2UModWeightsStrc_inAB7C0::Iterator tFound = ((D2UModWeightsStrc_inAB7C0&)tWeights).find(nMod);
+        if (tFound != ((D2UModWeightsStrc_inAB7C0&)tWeights).end())
             nWeight += tFound->nWeight;
         if (nWeight <= 0)
             continue;
@@ -2618,10 +2235,10 @@ static int MONSTERUNIQUE_RollChampionUMod(D2GameStrc* ptGame, UNIT* hUnit, D2UMo
 static int MONSTERUNIQUE_RollNonChampionUMod(D2GameStrc* ptGame, UNIT* hUnit, unsigned char* pUsed, D2UModWeightsStrc& tWeights)
 {
 #line 517 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT_TEXT(((D2GameStrc_inABB80*)ptGame) != nullptr, "ptGame != nullptr");
-    if (!((D2GameStrc_inABB80*)ptGame))
+    D2_ASSERT(ptGame != nullptr);
+    if (!ptGame)
         return 0;
-    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60((D2GameStrc*)((D2GameStrc_inABB80*)ptGame), hUnit);
+    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
 #line 525 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
     D2_ASSERT(gameCreateInfo.bDifficultyLevel < (3));
     if (gameCreateInfo.bDifficultyLevel >= 3)
@@ -2631,8 +2248,8 @@ static int MONSTERUNIQUE_RollNonChampionUMod(D2GameStrc* ptGame, UNIT* hUnit, un
     D2UModPickStrc tPick[256];
     int nPicks = 0;
     int nTotal = 0;
-    D2MonUModTxt* ptUModTxt = (D2MonUModTxt*)((void*)sub_0000000140CBDAE0(((D2GameStrc_inABB80*)ptGame)->gameVersion, 0));
-    int nUMods = DataTablesGetMonsterUniqueCount(((D2GameStrc_inABB80*)ptGame)->gameVersion);
+    D2MonUModTxt* ptUModTxt = (D2MonUModTxt*)((void*)sub_0000000140CBDAE0(ptGame->gameVersion, 0));
+    int nUMods = DataTablesGetMonsterUniqueCount(ptGame->gameVersion);
     for (int i = 0; i < nUMods; ++i, ++ptUModTxt)
     {
         if (ptUModTxt->bChampion)
@@ -2640,8 +2257,8 @@ static int MONSTERUNIQUE_RollNonChampionUMod(D2GameStrc* ptGame, UNIT* hUnit, un
         int nMod = i;
         int nWeight = ptUModTxt->awUniquePick[nDifficulty];
         bool bForced = false;
-        D2UModWeightsStrc::Iterator tFound = tWeights.find(nMod);
-        if (tFound != tWeights.end())
+        D2UModWeightsStrc_inAB7C0::Iterator tFound = ((D2UModWeightsStrc_inAB7C0&)tWeights).find(nMod);
+        if (tFound != ((D2UModWeightsStrc_inAB7C0&)tWeights).end())
         {
             if (tFound->nWeight == 0x80000000)
             {
@@ -3096,14 +2713,14 @@ void MONSTERUNIQUE_UMod36_Ghostly(UNIT* hUnit, int nUMod, int bUnique)
     D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != UNIT_MONSTER)
         return;
-    D2GameStrc_inAD540* ptGame = ((D2GameStrc_inAD540*)SUNIT_GetGameFromUnit(hUnit));
+    D2GameStrc* ptGame = SUNIT_GetGameFromUnit(hUnit);
 #line 1174 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
     D2_ASSERT(ptGame);
     if (!ptGame)
         return;
     if (!bUnique)
         return;
-    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60((D2GameStrc*)ptGame, hUnit);
+    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
     MonsterUniqueSetFlag(hUnit, 64, 1);
     STATLIST_SetUnitStat(hUnit, 36, 80, 0);
     MONSTERUNIQUE_ApplyMonsterPenalty(hUnit, nUMod, bUnique);
@@ -3408,12 +3025,12 @@ void MONSTERUNIQUE_UMod9_FireEnchanted(UNIT* hUnit, int nUMod, int bUnique)
     D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != UNIT_MONSTER)
         return;
-    D2GameStrc_inAE8F0* ptGame = ((D2GameStrc_inAE8F0*)SUNIT_GetGameFromUnit(hUnit));
+    D2GameStrc* ptGame = SUNIT_GetGameFromUnit(hUnit);
 #line 1632 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
     D2_ASSERT(ptGame);
     if (!ptGame)
         return;
-    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60((D2GameStrc*)ptGame, hUnit);
+    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
     int nDifficulty = D2_MIN(D2_MAX(gameCreateInfo.bDifficultyLevel, 0), 2);
     int bExpansion = gameCreateInfo.eGameType == GameType::Local && gameCreateInfo.bExpansion == 0 ? 0 : 1;
     unsigned char nVersion = UnitGetGameVersion(hUnit);
@@ -3446,12 +3063,12 @@ void MONSTERUNIQUE_UMod17_LightningEnchanted(UNIT* hUnit, int nUMod, int bUnique
     D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != UNIT_MONSTER)
         return;
-    D2GameStrc_inAECA0* ptGame = ((D2GameStrc_inAECA0*)SUNIT_GetGameFromUnit(hUnit));
+    D2GameStrc* ptGame = SUNIT_GetGameFromUnit(hUnit);
 #line 1685 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
     D2_ASSERT(ptGame);
     if (!ptGame)
         return;
-    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60((D2GameStrc*)ptGame, hUnit);
+    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
     int nDifficulty = D2_MIN(D2_MAX(gameCreateInfo.bDifficultyLevel, 0), 2);
     int bExpansion = gameCreateInfo.eGameType == GameType::Local && gameCreateInfo.bExpansion == 0 ? 0 : 1;
     int nLevel = StatsGetCurrentStat(hUnit, 12, 0);
@@ -3483,12 +3100,12 @@ void MONSTERUNIQUE_UMod18_ColdEnchanted(UNIT* hUnit, int nUMod, int bUnique)
     D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != UNIT_MONSTER)
         return;
-    D2GameStrc_inAF070* ptGame = ((D2GameStrc_inAF070*)SUNIT_GetGameFromUnit(hUnit));
+    D2GameStrc* ptGame = SUNIT_GetGameFromUnit(hUnit);
 #line 1736 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
     D2_ASSERT(ptGame);
     if (!ptGame)
         return;
-    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60((D2GameStrc*)ptGame, hUnit);
+    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
     int nDifficulty = D2_MIN(D2_MAX(gameCreateInfo.bDifficultyLevel, 0), 2);
     int bExpansion = gameCreateInfo.eGameType == GameType::Local && gameCreateInfo.bExpansion == 0 ? 0 : 1;
     int nLevel = StatsGetCurrentStat(hUnit, 12, 0);
@@ -3521,12 +3138,12 @@ void MONSTERUNIQUE_UMod23_PoisonEnchanted(UNIT* hUnit, int nUMod, int bUnique)
     D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != UNIT_MONSTER)
         return;
-    D2GameStrc_inAF460* ptGame = ((D2GameStrc_inAF460*)SUNIT_GetGameFromUnit(hUnit));
+    D2GameStrc* ptGame = SUNIT_GetGameFromUnit(hUnit);
 #line 1788 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
     D2_ASSERT(ptGame);
     if (!ptGame)
         return;
-    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60((D2GameStrc*)ptGame, hUnit);
+    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
     int nDifficulty = D2_MIN(D2_MAX(gameCreateInfo.bDifficultyLevel, 0), 2);
     int bExpansion = gameCreateInfo.eGameType == GameType::Local && gameCreateInfo.bExpansion == 0 ? 0 : 1;
     int nLevel = StatsGetCurrentStat(hUnit, 12, 0);
@@ -3559,12 +3176,12 @@ void MONSTERUNIQUE_UMod25_ManaSteal(UNIT* hUnit, int nUMod, int bUnique)
     D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != UNIT_MONSTER)
         return;
-    D2GameStrc_inAF850* ptGame = ((D2GameStrc_inAF850*)SUNIT_GetGameFromUnit(hUnit));
+    D2GameStrc* ptGame = SUNIT_GetGameFromUnit(hUnit);
 #line 1840 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
     D2_ASSERT(ptGame);
     if (!ptGame)
         return;
-    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60((D2GameStrc*)ptGame, hUnit);
+    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
     int nDifficulty = D2_MIN(D2_MAX(gameCreateInfo.bDifficultyLevel, 0), 2);
     int bExpansion = gameCreateInfo.eGameType == GameType::Local && gameCreateInfo.bExpansion == 0 ? 0 : 1;
     int nLevel = StatsGetCurrentStat(hUnit, 12, 0);
@@ -3668,7 +3285,7 @@ static void MONSTERUNIQUE_ApplyElementalDamageStats(D2GameStrc* ptGame, UNIT* hU
     if (UnitGetType(hUnit) == UNIT_MISSILE)
     {
 #line 2035 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-        D2MissilesTxt* ptStats = (D2MissilesTxt*)((Record_1400C5F30*)DataTables_GetMissileTxt(((D2GameStrc_inAFFC0*)ptGame)->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__)));
+        D2MissilesTxt* ptStats = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__)));
 #line 2036 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
         D2_ASSERT(ptStats);
         if (!ptStats)
@@ -3676,24 +3293,24 @@ static void MONSTERUNIQUE_ApplyElementalDamageStats(D2GameStrc* ptGame, UNIT* hU
         if (ptStats->an24[1] & gdwBitMasks[5])
             return;
     }
-    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60((D2GameStrc*)((D2GameStrc_inAFFC0*)ptGame), hUnit);
+    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
     int nDifficulty = D2_MIN(D2_MAX(gameCreateInfo.bDifficultyLevel, 0), 2);
     int bExpansion = gameCreateInfo.eGameType == GameType::Local && gameCreateInfo.bExpansion == 0 ? 0 : 1;
     int nLevel = StatsGetCurrentStat(hUnit, 12, 0);
-    nLevel = D2_MIN(D2_MAX(nLevel, 1), sub_0000000140AC1780(((D2GameStrc_inAFFC0*)ptGame)->gameVersion) - 1);
-    D2MonLvlTxt* ptMonLvlTxt = (D2MonLvlTxt*)((void*)sub_0000000140AC17C0(((D2GameStrc_inAFFC0*)ptGame)->gameVersion, nLevel));
+    nLevel = D2_MIN(D2_MAX(nLevel, 1), sub_0000000140AC1780(ptGame->gameVersion) - 1);
+    D2MonLvlTxt* ptMonLvlTxt = (D2MonLvlTxt*)((void*)sub_0000000140AC17C0(ptGame->gameVersion, nLevel));
     if (!ptMonLvlTxt)
         return;
     int nMinimum = ptMonLvlTxt->anDamage[bExpansion][nDifficulty];
     int nMaximum = ptMonLvlTxt->anDamage[bExpansion][nDifficulty];
-    nMinimum = nMinimum * sub_0000000140CAB0B0(((D2GameStrc_inAFFC0*)ptGame)->gameVersion, 28) / 100;
-    nMaximum = nMaximum * sub_0000000140CAB0B0(((D2GameStrc_inAFFC0*)ptGame)->gameVersion, 31) / 100;
+    nMinimum = nMinimum * sub_0000000140CAB0B0(ptGame->gameVersion, 28) / 100;
+    nMaximum = nMaximum * sub_0000000140CAB0B0(ptGame->gameVersion, 31) / 100;
     void* hStatList = nullptr;
     if (UnitGetType(hUnit) == UNIT_MONSTER)
     {
         hStatList = sub_0000000140912C50(hUnit, 1);
-        StatListSetStat(((D2GameStrc_inAFFC0*)ptGame)->gameVersion, hStatList, nMinStat, nMinimum, 0);
-        StatListSetStat(((D2GameStrc_inAFFC0*)ptGame)->gameVersion, hStatList, nMaxStat, nMaximum, 0);
+        StatListSetStat(ptGame->gameVersion, hStatList, nMinStat, nMinimum, 0);
+        StatListSetStat(ptGame->gameVersion, hStatList, nMaxStat, nMaximum, 0);
     }
     else
     {
@@ -3704,7 +3321,7 @@ static void MONSTERUNIQUE_ApplyElementalDamageStats(D2GameStrc* ptGame, UNIT* hU
     {
         int nLength = StatsGetCurrentStat(hUnit, nLengthStat, 0) + 40;
         if (UnitGetType(hUnit) == UNIT_MONSTER)
-            StatListSetStat(((D2GameStrc_inAFFC0*)ptGame)->gameVersion, hStatList, nLengthStat, nLength, 0);
+            StatListSetStat(ptGame->gameVersion, hStatList, nLengthStat, nLength, 0);
         else
             STATLIST_SetUnitStat(hUnit, nLengthStat, nLength, 0);
     }
@@ -3716,12 +3333,12 @@ static void MONSTERUNIQUE_CurseCallback_ApplyAmplifyDamage(D2GameStrc* ptGame, U
     if (!sub_0000000140C9D9E0(ptGame, pArg2, pArg3))
         return;
     int nLocal1 = 66;
-    D2SkillsTxt_inB0460* ptSkill = (D2SkillsTxt_inB0460*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nLocal1);
+    D2SkillsTxt* ptSkill = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nLocal1);
     if (!ptSkill)
         return;
 #line 2114 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT_TEXT(ptSkill->anAuraStats[0] >= -1 && ptSkill->anAuraStats[0] < DataTablesGetNumStats(ptGame->gameVersion), "ptSkill->wAuraStat[0] >= -1 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ptGame->gameVersion)");
-    if (ptSkill->anAuraStats[0] < -1 || ptSkill->anAuraStats[0] >= DataTablesGetNumStats(ptGame->gameVersion))
+    D2_ASSERT_TEXT(((short*)&ptSkill->wAuraStat)[0] >= -1 && ((short*)&ptSkill->wAuraStat)[0] < DataTablesGetNumStats(ptGame->gameVersion), "ptSkill->wAuraStat[0] >= -1 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ptGame->gameVersion)");
+    if (((short*)&ptSkill->wAuraStat)[0] < -1 || ((short*)&ptSkill->wAuraStat)[0] >= DataTablesGetNumStats(ptGame->gameVersion))
         return;
 #line 2119 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
     D2_ASSERT(ptSkill->wAuraTargetState >= 0 && ptSkill->wAuraTargetState < DataTablesGetNumStates(ptGame->gameVersion));
@@ -3734,8 +3351,8 @@ static void MONSTERUNIQUE_CurseCallback_ApplyAmplifyDamage(D2GameStrc* ptGame, U
     tLocal2.n10 = nLocal1;
     tLocal2.n14 = nArg4;
     tLocal2.n18 = sub_0000000140AE7590(ptGame->gameVersion, pArg2, (unsigned int)(ptSkill->dwAuraLenCalc), nLocal1, nArg4);
-    tLocal2.n1C = ptSkill->anAuraStats[0];
-    tLocal2.n20 = sub_0000000140AE7590(ptGame->gameVersion, pArg2, (unsigned int)(ptSkill->adwAuraStatCalc[0]), nLocal1, nArg4);
+    tLocal2.n1C = ((short*)&ptSkill->wAuraStat)[0];
+    tLocal2.n20 = sub_0000000140AE7590(ptGame->gameVersion, pArg2, (unsigned int)(((int*)&ptSkill->dwAuraStatCalc)[0]), nLocal1, nArg4);
     tLocal2.n24 = ptSkill->wAuraTargetState;
     tLocal2.p28 = nullptr;
     void* pLocal3 = SKILLS_ApplyStateEffect(&tLocal2);
@@ -3743,11 +3360,11 @@ static void MONSTERUNIQUE_CurseCallback_ApplyAmplifyDamage(D2GameStrc* ptGame, U
         return;
     for (int nLocal4 = 1; nLocal4 < 6; ++nLocal4)
     {
-        if (ptSkill->anAuraStats[nLocal4] >= 0 && ptSkill->anAuraStats[nLocal4] < DataTablesGetNumStats(ptGame->gameVersion))
+        if (((short*)&ptSkill->wAuraStat)[nLocal4] >= 0 && ((short*)&ptSkill->wAuraStat)[nLocal4] < DataTablesGetNumStats(ptGame->gameVersion))
         {
-            int nLocal5 = sub_0000000140AE7590(ptGame->gameVersion, pArg2, (unsigned int)(ptSkill->adwAuraStatCalc[nLocal4]), nLocal1, nArg4);
+            int nLocal5 = sub_0000000140AE7590(ptGame->gameVersion, pArg2, (unsigned int)(((int*)&ptSkill->dwAuraStatCalc)[nLocal4]), nLocal1, nArg4);
             if (nLocal5 != 0)
-                StatListSetStat(ptGame->gameVersion, pLocal3, ptSkill->anAuraStats[nLocal4], nLocal5, 0);
+                StatListSetStat(ptGame->gameVersion, pLocal3, ((short*)&ptSkill->wAuraStat)[nLocal4], nLocal5, 0);
         }
     }
 }
@@ -3762,7 +3379,7 @@ void MONSTERUNIQUE_CastAmplifyDamage(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, 
     int nLocal1 = 66;
     int nLocal2 = StatsGetCurrentStat(pArg2, 12, 0) / 5 + 1;
     nLocal2 = nLocal2 < 1 ? 1 : nLocal2;
-    D2SkillsTxt_inB0850* pLocal3 = (D2SkillsTxt_inB0850*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal1);
+    D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal1);
     if (!pLocal3)
         return;
     int nLocal4 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(pLocal3->dwAuraRangeCalc), nLocal1, nLocal2);
@@ -3788,16 +3405,16 @@ void MONSTERUNIQUE_CastCorpseExplode(D2GameStrc* ptGame, UNIT* hUnit, int nUMod,
 {
     int nX = UnitGetGameX(hUnit);
     int nY = UnitGetGameY(hUnit);
-    int nCastId = GameGetNextCastId((D2GameStrc*)((D2GameStrc_inB0A60*)((D2GameStrc_inB0A60*)ptGame)));
-    UNIT* hMissile = SKILLS_CreateMissileAtOffset((D2GameStrc*)((D2GameStrc_inB0A60*)ptGame), 117, hUnit, 0, 1, nCastId, 0, 0, nX, nY, 1);
+    int nCastId = GameGetNextCastId(ptGame);
+    UNIT* hMissile = SKILLS_CreateMissileAtOffset(ptGame, 117, hUnit, 0, 1, nCastId, 0, 0, nX, nY, 1);
     if (!hMissile)
         return;
-    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60((D2GameStrc*)((D2GameStrc_inB0A60*)ptGame), hUnit);
+    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
     int bExpansion = gameCreateInfo.eGameType == GameType::Local && gameCreateInfo.bExpansion == 0 ? 0 : 1;
     D2MonsterInitStrc tInit = {};
 #line 2232 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    DATATBLS_CalculateMonsterStatsByLevel(((D2GameStrc_inB0A60*)ptGame)->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__), bExpansion, gameCreateInfo.bDifficultyLevel, StatsGetCurrentStat(hUnit, 12, 0), 1, &tInit, 0);
-    D2DifficultyLevelsTxt* ptDifficulty = (D2DifficultyLevelsTxt*)DATATBLS_GetDifficultyLevelsTxtRecord(((D2GameStrc_inB0A60*)ptGame)->gameVersion, gameCreateInfo.bDifficultyLevel);
+    DATATBLS_CalculateMonsterStatsByLevel(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__), bExpansion, gameCreateInfo.bDifficultyLevel, StatsGetCurrentStat(hUnit, 12, 0), 1, &tInit, 0);
+    D2DifficultyLevelsTxt* ptDifficulty = (D2DifficultyLevelsTxt*)DATATBLS_GetDifficultyLevelsTxtRecord(ptGame->gameVersion, gameCreateInfo.bDifficultyLevel);
     if (!ptDifficulty)
         return;
 #line 2240 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
@@ -3813,7 +3430,7 @@ void MONSTERUNIQUE_CastCorpseExplode(D2GameStrc* ptGame, UNIT* hUnit, int nUMod,
     tDamage.nPhysicalDamage = nPhysical << 6;
     tDamage.nFireDamage = nFire << 6;
     int nFlags = 0x581;
-    SUNITDMG_SetMissileDamageFlagsForNearbyUnits((D2GameStrc*)((D2GameStrc_inB0A60*)ptGame), hMissile, nX, nY, nRange, &tDamage, 0, 0, nullptr, nFlags);
+    SUNITDMG_SetMissileDamageFlagsForNearbyUnits(ptGame, hMissile, nX, nY, nRange, &tDamage, 0, 0, nullptr, nFlags);
 }
 
 // 0x0000000140CB0EA0
@@ -3823,10 +3440,10 @@ void MONSTERUNIQUE_CastCorpseExplode2(D2GameStrc* ptGame, UNIT* hUnit, int nUMod
     int nY = UnitGetGameY(hUnit);
     const D2DataTablesStrc* ptDataTables = DataTablesGetInstance(ptGame->gameVersion);
     int nSkillId = sub_00000001419D9380((Object_1419D9380*)ptDataTables->pSkillLink, (char*)"FireGolem", 0);
-    const D2SkillsTxt_inB0EA0* ptSkill = nSkillId <= 0 ? nullptr : ((const D2SkillsTxt_inB0EA0*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId));
+    const D2SkillsTxt* ptSkill = nSkillId <= 0 ? nullptr : SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
     int nMissileId = 117;
-    if (ptSkill && ptSkill->awSrvMissile[0] > 0)
-        nMissileId = ptSkill->awSrvMissile[0];
+    if (ptSkill && ((short*)&ptSkill->wSrvMissileEx)[0] > 0)
+        nMissileId = ((short*)&ptSkill->wSrvMissileEx)[0];
     int nCastId = GameGetNextCastId(ptGame);
     UNIT* hMissile = SKILLS_CreateMissileAtOffset(ptGame, nMissileId, hUnit, 0, 1, nCastId, 0, 0, nX, nY, 1);
     if (!hMissile)
@@ -3896,10 +3513,9 @@ static void MONSTERUNIQUE_CastLightUniqueMissile(D2GameStrc* pArg1, UNIT* pArg2,
     MonsterUniqueSetFlag(pArg2, 256, true);
     int nLocal2 = StatsGetCurrentStat(pArg2, 12, 0) / 2;
     nLocal2 = nLocal2 < 1 ? 1 : nLocal2;
-    Object_14057F5D0_inB1470 tLocal3;
-    sub_000000014057F5D0((Object_14057F5D0*)(&tLocal3));
-    memset(&tLocal3, 0, 152);
-    tLocal3.n00 = 33;
+    D2MissileStrc tLocal3;
+    memset(&tLocal3, 0, sizeof(D2MissileStrc));
+    tLocal3.nFlags = 33;
     tLocal3.p08 = pArg2;
     tLocal3.n24 = UnitGetGameX(pArg2);
     tLocal3.n28 = UnitGetGameY(pArg2);
@@ -3916,8 +3532,8 @@ static void MONSTERUNIQUE_CastLightUniqueMissile(D2GameStrc* pArg1, UNIT* pArg2,
         for (int nLocal9 = 0; nLocal9 < 2; ++nLocal9)
         {
             tLocal3.n74 = nLocal9;
-            tLocal3.n2C = nLocal7;
-            tLocal3.n30 = nLocal8;
+            tLocal3.nDX = nLocal7;
+            tLocal3.nDY = nLocal8;
             MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal3));
         }
     }
@@ -4007,13 +3623,13 @@ void MONSTERUNIQUE_AddMinionMissileDamage(D2GameStrc* ptGame, UNIT* hMissile, in
     int nMaximum = StatsGetCurrentStat(hMissile, 22, 0);
     if (nMaximum <= 0)
         return;
-    UNIT* hOwner = SUNIT_GetOwner((D2GameStrc*)((D2GameStrc_inB1AE0*)ptGame), hMissile);
+    UNIT* hOwner = SUNIT_GetOwner(ptGame, hMissile);
     if (!hOwner)
         return;
-    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60((D2GameStrc*)((D2GameStrc_inB1AE0*)ptGame), hMissile);
+    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hMissile);
 #line 2559 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(((D2GameStrc_inB1AE0*)ptGame)->gameVersion, (short)UnitGetClassEx(hOwner, __FILE__, __LINE__)));
-    if (ptMonsterStats && ptMonsterStats->awRange[gameCreateInfo.bDifficultyLevel])
+    D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, (short)UnitGetClassEx(hOwner, __FILE__, __LINE__)));
+    if (ptMonsterStats && ptMonsterStats->anAiParams4[gameCreateInfo.bDifficultyLevel])
     {
         nMinimum += StatsGetCurrentStat(hOwner, 185, 0) << 8;
         nMaximum += StatsGetCurrentStat(hOwner, 186, 0) << 8;
@@ -4040,10 +3656,9 @@ void MONSTERUNIQUE_ScarabModeChange(D2GameStrc* pArg1, void* pArg2, int nArg3, i
 // 0x0000000140CB1D60
 void MONSTERUNIQUE_CastBugLightningMissile(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
-    Object_14057F5D0_inB1D60 tLocal1;
-    sub_000000014057F5D0((Object_14057F5D0*)(&tLocal1));
-    memset(&tLocal1, 0, 152);
-    tLocal1.n00 = 33;
+    D2MissileStrc tLocal1;
+    memset(&tLocal1, 0, sizeof(D2MissileStrc));
+    tLocal1.nFlags = 33;
     tLocal1.p08 = pArg2;
     tLocal1.n24 = UnitGetGameX(pArg2);
     tLocal1.n28 = UnitGetGameY(pArg2);
@@ -4060,8 +3675,8 @@ void MONSTERUNIQUE_CastBugLightningMissile(D2GameStrc* pArg1, UNIT* pArg2, int n
         for (int nLocal5 = 0; nLocal5 < 2; ++nLocal5)
         {
             tLocal1.n74 = nLocal5;
-            tLocal1.n2C = nLocal3;
-            tLocal1.n30 = nLocal4;
+            tLocal1.nDX = nLocal3;
+            tLocal1.nDY = nLocal4;
             MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal1));
         }
     }
@@ -4150,7 +3765,7 @@ void MONSTERUNIQUE_QuestCompleteModeChange(D2GameStrc* ptGame, UNIT* hUnit, int 
 void MONSTERUNIQUE_CastQueenPoisonCloudMissile(void* pArg1, void* pArg2, int nArg3, int nArg4)
 {
     Object_140CB23E0 tLocal1;
-    sub_000000014057F5D0((Object_14057F5D0*)(&tLocal1));
+    sub_000000014057F5D0((Object_14057F5D0*)((D2MissileStrc*)(&tLocal1)));
     memset(&tLocal1, 0, 152);
     tLocal1.n00 = 33;
     tLocal1.p08 = pArg2;
@@ -4197,7 +3812,7 @@ void MONSTERUNIQUE_CreateMultishotMissiles(D2GameStrc* pArg1, UNIT* pArg2, int n
     UNIT* pLocal2 = SUNIT_GetOwner(pArg1, pArg2);
     if (!pLocal2)
         return;
-    Record_1400C5F30* pLocal3 = ((Record_1400C5F30*)DataTables_GetMissileTxt(pArg1->gameVersion, nLocal1));
+    D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(pArg1->gameVersion, nLocal1));
     if (!pLocal3)
         return;
     if (pLocal3->an24[1] & gdwBitMasks[4])
@@ -4300,20 +3915,20 @@ void MONSTERUNIQUE_ScheduleSelfResurrection(D2GameStrc* ptGame, UNIT* hUnit, int
         return;
     if (StatsGetAlignment(hUnit) != 0)
         return;
-    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60((D2GameStrc*)((D2GameStrc_inB2BB0*)ptGame), hUnit);
+    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
 #line 2979 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(((D2GameStrc_inB2BB0*)ptGame)->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__)));
-    EVENT_DeleteEvent((D2GameStrc*)((D2GameStrc_inB2BB0*)ptGame), hUnit, 7, 0);
+    D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__)));
+    EVENT_DeleteEvent(ptGame, hUnit, 7, 0);
     if (sub_0000000140491090(UNITS_GetSeed(hUnit), 100) < ptMonsterStats->awChance[gameCreateInfo.bDifficultyLevel])
-        EVENT_SetEvent((Game*)((D2GameStrc_inB2BB0*)ptGame), (UNIT*)((Unit*)hUnit), 7, ((D2GameStrc_inB2BB0*)ptGame)->nFrame + 1 + ptMonsterStats->awDelay[gameCreateInfo.bDifficultyLevel] * 10, nUMod, 0, 0);
+        EVENT_SetEvent((Game*)ptGame, (UNIT*)((Unit*)hUnit), 7, ptGame->nFrame + 1 + ptMonsterStats->anAiParams1[gameCreateInfo.bDifficultyLevel] * 10, nUMod, 0, 0);
 }
 
 // 0x0000000140CB2D50
 void MONSTERUNIQUE_TrySelfResurrection(D2GameStrc* ptGame, UNIT* hUnit, int nUMod, int nArg4)
 {
 #line 2995 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(((D2GameStrc_inB2D50*)ptGame)->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__)));
-    EVENT_DeleteEvent((D2GameStrc*)((D2GameStrc_inB2D50*)ptGame), hUnit, 2, 0);
+    D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__)));
+    EVENT_DeleteEvent(ptGame, hUnit, 2, 0);
     if (UnitIsDead(hUnit))
     {
         if (sub_00000001409D30D0(hUnit) || MonsterUniqueTestFlag(hUnit, 8) || StatsGetAlignment(hUnit) == 2)
@@ -4321,18 +3936,18 @@ void MONSTERUNIQUE_TrySelfResurrection(D2GameStrc* ptGame, UNIT* hUnit, int nUMo
         int bFree = sub_0000000140A35740(UnitGetRoom(hUnit), UnitGetGameX(hUnit), UnitGetGameY(hUnit), 1, 0x3C01) == 0;
         if (!bFree)
         {
-            const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60((D2GameStrc*)((D2GameStrc_inB2D50*)ptGame), hUnit);
-            EVENT_SetEvent((Game*)((D2GameStrc_inB2D50*)ptGame), (UNIT*)((Unit*)hUnit), 7, ((D2GameStrc_inB2D50*)ptGame)->nFrame + 1 + ptMonsterStats->awDelay[gameCreateInfo.bDifficultyLevel] * 10, nUMod, 0, 0);
+            const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
+            EVENT_SetEvent((Game*)ptGame, (UNIT*)((Unit*)hUnit), 7, ptGame->nFrame + 1 + ptMonsterStats->anAiParams1[gameCreateInfo.bDifficultyLevel] * 10, nUMod, 0, 0);
             return;
         }
         if (AIGENERAL_GetAiControlParam(hUnit, 1) < 2 && SkillsCheckRaisableCorpse(hUnit, 0) && StatsGetAlignment(hUnit) == 0)
         {
-            sub_0000000140CC7D20((D2GameStrc*)((D2GameStrc_inB2D50*)ptGame), hUnit, 8, 293, nullptr, 0, 0, 0);
+            sub_0000000140CC7D20(ptGame, hUnit, 8, 293, nullptr, 0, 0, 0);
             sub_00000001409F45B0(hUnit, 0);
             sub_00000001409F4550(hUnit, 0);
             AIGENERAL_SetAiControlParam(hUnit, 1, AIGENERAL_GetAiControlParam(hUnit, 1) + 1);
-            EVENT_DeleteEvent((D2GameStrc*)((D2GameStrc_inB2D50*)ptGame), hUnit, 2, 0);
-            EVENT_SetEvent((Game*)((D2GameStrc_inB2D50*)ptGame), (UNIT*)((Unit*)hUnit), 2, ((D2GameStrc_inB2D50*)ptGame)->nFrame + 51, 0, 0, 0);
+            EVENT_DeleteEvent(ptGame, hUnit, 2, 0);
+            EVENT_SetEvent((Game*)ptGame, (UNIT*)((Unit*)hUnit), 2, ptGame->nFrame + 51, 0, 0, 0);
         }
     }
 }
@@ -4377,8 +3992,8 @@ void MONSTERUNIQUE_SetTrapDamage(D2GameStrc* ptGame, UNIT* hUnit, int nUMod, int
     int nLevelId = RoomGetLevelID((ROOM*)(UnitGetRoom(hUnit)));
     if (nLevelId)
     {
-        const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60((D2GameStrc*)((D2GameStrc_inB3230*)ptGame), hUnit);
-        nLevel = sub_0000000140D8A3C0((D2GameStrc*)((D2GameStrc_inB3230*)((D2GameStrc_inB3230*)ptGame)), nLevelId, gameCreateInfo.bDifficultyLevel, gameCreateInfo.bVersion != GameVersion::Classic);
+        const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
+        nLevel = sub_0000000140D8A3C0(ptGame, nLevelId, gameCreateInfo.bDifficultyLevel, gameCreateInfo.bVersion != GameVersion::Classic);
         nLevel = nLevel > 1 ? nLevel : 1;
     }
     int nToHit = ((const int&(*)(const int&, const int&))sub_0000000140618580)(nLevel + 50, 90);
@@ -4391,29 +4006,29 @@ void MONSTERUNIQUE_SetTrapDamage(D2GameStrc* ptGame, UNIT* hUnit, int nUMod, int
     switch ((unsigned int)UnitGetClassEx(hUnit, __FILE__, __LINE__))
     {
     case 326:
-        StatListSetStat(((D2GameStrc_inB3230*)ptGame)->gameVersion, hStatList, 21, 0, 0);
-        StatListSetStat(((D2GameStrc_inB3230*)ptGame)->gameVersion, hStatList, 22, 0, 0);
-        StatListSetStat(((D2GameStrc_inB3230*)ptGame)->gameVersion, hStatList, 48, nLevel >> 1, 0);
-        StatListSetStat(((D2GameStrc_inB3230*)ptGame)->gameVersion, hStatList, 49, nLevel * 3 >> 1, 0);
+        StatListSetStat(ptGame->gameVersion, hStatList, 21, 0, 0);
+        StatListSetStat(ptGame->gameVersion, hStatList, 22, 0, 0);
+        StatListSetStat(ptGame->gameVersion, hStatList, 48, nLevel >> 1, 0);
+        StatListSetStat(ptGame->gameVersion, hStatList, 49, nLevel * 3 >> 1, 0);
         break;
     case 327:
     case 328:
-        StatListSetStat(((D2GameStrc_inB3230*)ptGame)->gameVersion, hStatList, 21, ((const int&(*)(const int&, const int&))sub_0000000140618580)(nLevel, (nLevel >> 1) + 1), 0);
-        StatListSetStat(((D2GameStrc_inB3230*)ptGame)->gameVersion, hStatList, 22, nLevel, 0);
+        StatListSetStat(ptGame->gameVersion, hStatList, 21, ((const int&(*)(const int&, const int&))sub_0000000140618580)(nLevel, (nLevel >> 1) + 1), 0);
+        StatListSetStat(ptGame->gameVersion, hStatList, 22, nLevel, 0);
         break;
     case 329:
-        StatListSetStat(((D2GameStrc_inB3230*)ptGame)->gameVersion, hStatList, 21, 0, 0);
-        StatListSetStat(((D2GameStrc_inB3230*)ptGame)->gameVersion, hStatList, 22, 0, 0);
-        StatListSetStat(((D2GameStrc_inB3230*)ptGame)->gameVersion, hStatList, 57, nLevel, 0);
-        StatListSetStat(((D2GameStrc_inB3230*)ptGame)->gameVersion, hStatList, 58, nLevel << 1, 0);
-        StatListSetStat(((D2GameStrc_inB3230*)ptGame)->gameVersion, hStatList, 59, nLevel << 1, 0);
+        StatListSetStat(ptGame->gameVersion, hStatList, 21, 0, 0);
+        StatListSetStat(ptGame->gameVersion, hStatList, 22, 0, 0);
+        StatListSetStat(ptGame->gameVersion, hStatList, 57, nLevel, 0);
+        StatListSetStat(ptGame->gameVersion, hStatList, 58, nLevel << 1, 0);
+        StatListSetStat(ptGame->gameVersion, hStatList, 59, nLevel << 1, 0);
         break;
     case 330:
     case 369:
-        StatListSetStat(((D2GameStrc_inB3230*)ptGame)->gameVersion, hStatList, 21, 0, 0);
-        StatListSetStat(((D2GameStrc_inB3230*)ptGame)->gameVersion, hStatList, 22, 0, 0);
-        StatListSetStat(((D2GameStrc_inB3230*)ptGame)->gameVersion, hStatList, 50, nLevel >> 1, 0);
-        StatListSetStat(((D2GameStrc_inB3230*)ptGame)->gameVersion, hStatList, 51, nLevel * 3 >> 1, 0);
+        StatListSetStat(ptGame->gameVersion, hStatList, 21, 0, 0);
+        StatListSetStat(ptGame->gameVersion, hStatList, 22, 0, 0);
+        StatListSetStat(ptGame->gameVersion, hStatList, 50, nLevel >> 1, 0);
+        StatListSetStat(ptGame->gameVersion, hStatList, 51, nLevel * 3 >> 1, 0);
         break;
     }
 }
@@ -4423,8 +4038,8 @@ void MONSTERUNIQUE_ApplyCorpseFireDamage(D2GameStrc* ptGame, UNIT* hUnit, int nU
 {
 #line 3140 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
     short nClassId = UnitGetClassEx(hUnit, __FILE__, __LINE__);
-    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60((D2GameStrc*)((D2GameStrc_inB3760*)ptGame), hUnit);
-    D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(((D2GameStrc_inB3760*)ptGame)->gameVersion, nClassId);
+    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
+    D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, nClassId);
     int nDamage = sub_0000000140491100(UNITS_GetSeed(hUnit), ptMonsterStats->awMaximum[0][0] - ptMonsterStats->awMinimum[0][0]) + ptMonsterStats->awMinimum[0][0];
     nDamage <<= 8;
     int nRange = ptMonsterStats->anAiParams3[gameCreateInfo.bDifficultyLevel] * StatsGetCurrentStat(hUnit, 12, 0);
@@ -4432,7 +4047,7 @@ void MONSTERUNIQUE_ApplyCorpseFireDamage(D2GameStrc* ptGame, UNIT* hUnit, int nU
     tDamage.nFireDamage = nDamage;
     int nX = UnitGetGameX(hUnit);
     int nY = UnitGetGameY(hUnit);
-    SUNITDMG_SetMissileDamageFlagsForNearbyUnits((D2GameStrc*)((D2GameStrc_inB3760*)ptGame), hUnit, nX, nY, nRange, &tDamage, 0, 0, nullptr, 0);
+    SUNITDMG_SetMissileDamageFlagsForNearbyUnits(ptGame, hUnit, nX, nY, nRange, &tDamage, 0, 0, nullptr, 0);
 }
 
 // 0x0000000140CB3A10
@@ -4454,15 +4069,15 @@ void MONSTERUNIQUE_SuicideModeChange(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, 
 void MONSTERUNIQUE_CastSuicideExplodeMissile(D2GameStrc* ptGame, UNIT* hUnit, int nUMod, int nArg4)
 {
 #line 3191 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(((D2GameStrc_inB3B30*)ptGame)->gameVersion, (short)UnitGetClassEx(hUnit, __FILE__, __LINE__)));
-    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60((D2GameStrc*)((D2GameStrc_inB3B30*)ptGame), hUnit);
+    D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, (short)UnitGetClassEx(hUnit, __FILE__, __LINE__)));
+    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
     UNIT* hMissile = nullptr;
-    int nKind = ptMonsterStats->awDelay[gameCreateInfo.bDifficultyLevel];
+    int nKind = ptMonsterStats->anAiParams1[gameCreateInfo.bDifficultyLevel];
     int bExpansion = gameCreateInfo.eGameType == GameType::Local && gameCreateInfo.bExpansion == 0 ? 0 : 1;
     int nDifficulty = gameCreateInfo.bDifficultyLevel;
     D2MonsterInitStrc tInit = {};
 #line 3202 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    DATATBLS_CalculateMonsterStatsByLevel(((D2GameStrc_inB3B30*)ptGame)->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__), bExpansion, nDifficulty, StatsGetCurrentStat(hUnit, 12, 0), 8, &tInit, 0);
+    DATATBLS_CalculateMonsterStatsByLevel(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__), bExpansion, nDifficulty, StatsGetCurrentStat(hUnit, 12, 0), 8, &tInit, 0);
     int nMinimum = tInit.nMinimumDamage;
     int nMaximum = tInit.nMaximumDamage;
     int nDamage = nMinimum + sub_0000000140491100(UNITS_GetSeed(hUnit), nMaximum - nMinimum);
@@ -4470,28 +4085,28 @@ void MONSTERUNIQUE_CastSuicideExplodeMissile(D2GameStrc* ptGame, UNIT* hUnit, in
     D2DamageStrc tDamage = {};
     tDamage.nPhysicalDamage = nDamage;
     tDamage.wResultFlags |= 8;
-    int nCastId = GameGetNextCastId((D2GameStrc*)((D2GameStrc_inB3B30*)ptGame));
+    int nCastId = GameGetNextCastId(ptGame);
     if (nKind == 1)
     {
         tDamage.nFireDamage = nDamage;
-        hMissile = SKILLS_CreateMissileAtOffset((D2GameStrc*)((D2GameStrc_inB3B30*)ptGame), 427, hUnit, 0, 1, nCastId, 0, 0, UnitGetGameX(hUnit), UnitGetGameY(hUnit), 1);
+        hMissile = SKILLS_CreateMissileAtOffset(ptGame, 427, hUnit, 0, 1, nCastId, 0, 0, UnitGetGameX(hUnit), UnitGetGameY(hUnit), 1);
     }
     else if (nKind >= 2)
     {
         tDamage.nColdDamage = nDamage;
         tDamage.nColdLength = nKind;
-        hMissile = SKILLS_CreateMissileAtOffset((D2GameStrc*)((D2GameStrc_inB3B30*)ptGame), 428, hUnit, 0, 1, nCastId, 0, 0, UnitGetGameX(hUnit), UnitGetGameY(hUnit), 1);
+        hMissile = SKILLS_CreateMissileAtOffset(ptGame, 428, hUnit, 0, 1, nCastId, 0, 0, UnitGetGameX(hUnit), UnitGetGameY(hUnit), 1);
     }
     else
     {
-        hMissile = SKILLS_CreateMissileAtOffset((D2GameStrc*)((D2GameStrc_inB3B30*)ptGame), 426, hUnit, 0, 1, nCastId, 0, 0, UnitGetGameX(hUnit), UnitGetGameY(hUnit), 1);
+        hMissile = SKILLS_CreateMissileAtOffset(ptGame, 426, hUnit, 0, 1, nCastId, 0, 0, UnitGetGameX(hUnit), UnitGetGameY(hUnit), 1);
     }
     int nX = UnitGetGameX(hUnit);
     int nY = UnitGetGameY(hUnit);
-    int nRange = ptMonsterStats->awRange[nDifficulty];
+    int nRange = ptMonsterStats->anAiParams4[nDifficulty];
     int nFlags = 0x581;
     if (hMissile)
-        SUNITDMG_SetMissileDamageFlagsForNearbyUnits((D2GameStrc*)((D2GameStrc_inB3B30*)ptGame), hMissile, nX, nY, nRange, &tDamage, 0, 0, nullptr, nFlags);
+        SUNITDMG_SetMissileDamageFlagsForNearbyUnits(ptGame, hMissile, nX, nY, nRange, &tDamage, 0, 0, nullptr, nFlags);
 }
 
 // 0x0000000140CB40D0
@@ -4529,8 +4144,8 @@ static void MONSTERUNIQUE_ExecuteUModCallbacks(D2GameStrc* ptGame, UNIT* hUnit, 
             bool hasMod = sub_0000000140CA97F0(hUnit, nUMod);
 #line 3363 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
             D2_ASSERT_FORMAT(hasMod, ((bool(*)(D2AssertSite*, const char*, const int&, const unsigned int&))sub_0000000140CB9790), "Monster, %u, does not have unique mod, %u, but an EVENT_UNIQUE_DO is being called on it", UnitGetClassEx(hUnit, __FILE__, __LINE__), (unsigned int)nUMod);
-            if (hasMod && gaUModCallbacks[nUMod].apfnCallbacks[eEvent])
-                gaUModCallbacks[nUMod].apfnCallbacks[eEvent](ptGame, hUnit, nUMod, bChampion);
+            if (hasMod && ((UModCallback*)&gaUModCallbacks[nUMod].apfnCallbacks)[eEvent])
+                ((UModCallback*)&gaUModCallbacks[nUMod].apfnCallbacks)[eEvent](ptGame, hUnit, nUMod, bChampion);
         }
         return;
     }
@@ -4539,8 +4154,8 @@ static void MONSTERUNIQUE_ExecuteUModCallbacks(D2GameStrc* ptGame, UNIT* hUnit, 
         for (int i = 0; i < 9; ++i)
         {
             int nUMod = ptMods[i];
-            if (gaUModCallbacks[nUMod].apfnCallbacks[eEvent])
-                gaUModCallbacks[nUMod].apfnCallbacks[eEvent](ptGame, hUnit, nUMod, bChampion);
+            if (((UModCallback*)&gaUModCallbacks[nUMod].apfnCallbacks)[eEvent])
+                ((UModCallback*)&gaUModCallbacks[nUMod].apfnCallbacks)[eEvent](ptGame, hUnit, nUMod, bChampion);
         }
         return;
     }
@@ -4549,8 +4164,8 @@ static void MONSTERUNIQUE_ExecuteUModCallbacks(D2GameStrc* ptGame, UNIT* hUnit, 
         for (int i = 0; i < 9; ++i)
         {
             int nUMod = ptMods[i];
-            if (gaUModCallbacks[nUMod].apfnCallbacks[5])
-                gaUModCallbacks[nUMod].apfnCallbacks[5](ptGame, hMissile, nUMod, bChampion);
+            if (((UModCallback*)&gaUModCallbacks[nUMod].apfnCallbacks)[5])
+                ((UModCallback*)&gaUModCallbacks[nUMod].apfnCallbacks)[5](ptGame, hMissile, nUMod, bChampion);
         }
     }
 }
@@ -4786,7 +4401,7 @@ static void sub_0000000140CB5000(void* pArg1, UNIT* pArg2, Object_140CB5000* pAr
     int nLocal2 = sub_0000000140491100(pLocal1, pArg3->n08 - pArg3->n04 + 1) + pArg3->n04;
     if (nLocal2 <= 0)
         return;
-    Object_140CBBC30_inB5000 tLocal3;
+    Object_140CBBC30_inB4E70 tLocal3;
     sub_0000000140CBB6E0(&tLocal3);
     sub_0000000140CBFA80(&tLocal3, sub_0000000140CBFC20(&pArg3->n10));
     for (int nLocal4 = 0; nLocal4 < nLocal2; ++nLocal4)

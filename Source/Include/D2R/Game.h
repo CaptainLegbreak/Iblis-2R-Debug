@@ -51,18 +51,18 @@ struct D2GameStrc
     unsigned char tActs;                    // 0x190
     char _unk0x191[0x27];
     unsigned char n1B8;                     // 0x1B8
-    char _unk0x1B9[0x1F];
+    char _unk0x1B9[0x17];
+    int n1D0;                               // 0x1D0
     D2MonsterRegionStrc* aptMonsterRegions[1];// 0x1D8
     char _unk0x1E0[0x1FF8];
     D2ObjectControlStrc* pObjectControl;    // 0x21D8
     D2QuestInfoStrc* pQuestControl;         // 0x21E0
-    char _unk0x21E8[0x48];
-    UNIT* pPlayerList[128];                 // 0x2230
-    UNIT* pMonsterList[128];                // 0x2630
-    UNIT* pObjectList[128];                 // 0x2A30
-    UNIT* pItemList[128];                   // 0x2E30
-    UNIT* pMissileList[128];                // 0x3230
-    char _unk0x3630[0x8];
+    char _unk0x21E8[0x50];
+    UNIT* pPlayerList[128];                 // 0x2238
+    UNIT* pMonsterList[128];                // 0x2638
+    UNIT* pObjectList[128];                 // 0x2A38
+    UNIT* pItemList[128];                   // 0x2E38
+    UNIT* pMissileList[128];                // 0x3238
     UNIT* pTileList;                        // 0x3638
     unsigned int anUniques[32];             // 0x3640
     char _unk0x36C0[0x1FA8];
@@ -107,7 +107,9 @@ struct D2GameStrc
     char _unk0x1A6AC[0x3C];
     int bProcessingClientMessage;           // 0x1A6E8
     unsigned char platformSessions;         // 0x1A6EC
-    char _unk0x1A6ED[0x36B];
+    char _unk0x1A6ED[0x213];
+    unsigned char tItemAuras;               // 0x1A900
+    char _unk0x1A901[0x157];
     unsigned char pfnCallback;              // 0x1AA58
     char _unk0x1AA59[0x1F];
     unsigned char tListA;                   // 0x1AA78

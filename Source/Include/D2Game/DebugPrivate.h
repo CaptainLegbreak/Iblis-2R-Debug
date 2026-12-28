@@ -8,6 +8,8 @@
 #include "D2R/ItemData.h"
 #include "D2R/Game.h"
 #include "D2Game/Damage.h"
+#include "D2R/Quest.h"
+#include "D2R/Records.h"
 
 enum class GameVersion : unsigned char { Invalid = 0, Classic = 1, First = Classic, Expansion = 2, Garden = 3, Last = Garden };
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
@@ -18,13 +20,8 @@ struct Buffer;
 struct D2DrlgRoomStrc;
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
-struct D2ItemsTxt;
 struct D2MinionFunction;
-struct D2MonsterRegionListStrc;
-struct D2MonsterRegionStrc;
-struct D2PlayerDataStrc;
 struct D2StatEntryStrc;
-struct D2StatListStrc;
 struct Object_14038C1A0;
 struct Object_140877F30;
 struct Object_14090BC00;
@@ -43,7 +40,6 @@ struct Object_140BC9B00;
 struct Object_140BC9B00_1;
 struct Object_140BC9B00_2;
 struct Object_140C941A0_1;
-struct Object_140C9ED20;
 struct Object_140DAA7F0_3;
 struct Object_140DAD380;
 struct Object_140DAD600;
@@ -84,7 +80,7 @@ bool sub_0000000140BC6920(int* pArg1);   // 0x0000000140BC6920
 void sub_0000000140BC6980(UNIT* pArg1);   // 0x0000000140BC6980
 void sub_0000000140BC6AA0(void* pArg1);   // 0x0000000140BC6AA0
 void* sub_0000000140BC6EB0(void* pArg1, void* pArg2);   // 0x0000000140BC6EB0
-void* sub_0000000140BC7290(Object_140C9ED20* pArg1, sub_0000000140914D20_Object* pArg2, unsigned char* pArg3, unsigned char* pArg4);   // 0x0000000140BC7290
+void* sub_0000000140BC7290(D2GameStrc* pArg1, sub_0000000140914D20_Object* pArg2, unsigned char* pArg3, unsigned char* pArg4);   // 0x0000000140BC7290
 void* sub_0000000140BC80B0(Object_140BC80B0** pArg1, Object_140BC80B0* pArg2, void* pArg3, void* pArg4);   // 0x0000000140BC80B0
 void* sub_0000000140BC83A0(void*, void*, void*);   // 0x0000000140BC83A0
 void* sub_0000000140BC8640(void*, void*, void*);   // 0x0000000140BC8640
@@ -120,7 +116,7 @@ int sub_0000000140381040(void*, void*, ...);   // 0x0000000140381040
 float sub_0000000140386330(void*);   // 0x0000000140386330
 void* sub_000000014038C1A0(void*, Object_14038C1A0*);   // 0x000000014038C1A0
 void* sub_000000014038E6C0(unsigned char, int);   // 0x000000014038E6C0
-void clear(void*);   // 0x00000001403965F0
+void sub_00000001403965F0(void*);   // 0x00000001403965F0
 void* sub_00000001403FBB10(void*);   // 0x00000001403FBB10
 void* sub_00000001404109E0(void*, void*, ...);   // 0x00000001404109E0
 void sub_000000014046CB80(void*);   // 0x000000014046CB80

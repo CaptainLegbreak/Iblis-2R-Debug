@@ -7,6 +7,7 @@
 #include <new>
 #include "D2R/Game.h"
 #include "D2Assert.h"
+#include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
 #include "D2R/ItemData.h"
@@ -26,15 +27,10 @@ struct Big_140CDC510;
 struct Buffer;
 struct Class_140A6A550;
 struct Closure_140D15180;
-struct Closure_140D15180_in15180;
 struct Closure_140D31D10;
-struct Closure_140D31D10_in31D10;
 struct Closure_140D43A00;
-struct Closure_140D43A00_in43A00;
 struct Closure_140D4CD90;
-struct Closure_140D4CD90_in4CD90;
 struct Closure_140D6C280;
-struct Closure_140D6C280_in6C280;
 struct Command_140CED540;
 struct Context_140D05880;
 struct D2AddError;
@@ -78,280 +74,239 @@ struct D2ClockHolderStrc;
 struct D2CloneError;
 struct D2ConfigAllocator;
 struct D2ConfigId;
-struct D2CoordStrc;
 struct D2CountError;
-struct D2CountError_inDBDC0;
+struct D2CountError_STACKITEM;
 struct D2DeadError;
 struct D2DropError;
 struct D2DynamicPathStrc;
 struct D2Error10;
-struct D2Error10_inD7090;
-struct D2Error10_inD7820;
-struct D2Error10_inD8280;
-struct D2Error10_inD9710;
-struct D2Error10_inDA160;
-struct D2Error10_inE0350;
-struct D2Error10_inEA8D0;
-struct D2Error10_inEBC30;
+struct D2Error10_GRIDTOBODY;
+struct D2Error10_GRIDTOBODYRMVOPP;
+struct D2Error10_BODYTOGRID;
+struct D2Error10_SWAPGRIDTOBODY;
+struct D2Error10_DOUBLESWAPGRIDTOBODY;
+struct D2Error10_UseItem;
+struct D2Error10_GRIDHIREABLETRANSACTION;
+struct D2Error10_BELTTOGRIDORGROUND;
 struct D2Error11;
-struct D2Error11_inD7820;
-struct D2Error11_inD9710;
-struct D2Error11_inDA160;
-struct D2Error11_inE0350;
-struct D2Error11_inEA8D0;
-struct D2Error11_inEBC30;
+struct D2Error11_GRIDTOBODYRMVOPP;
+struct D2Error11_SWAPGRIDTOBODY;
+struct D2Error11_DOUBLESWAPGRIDTOBODY;
+struct D2Error11_UseItem;
+struct D2Error11_GRIDHIREABLETRANSACTION;
+struct D2Error11_BELTTOGRIDORGROUND;
 struct D2Error12;
-struct D2Error12_inD9710;
-struct D2Error12_inDA160;
-struct D2Error12_inE0350;
-struct D2Error12_inEA8D0;
-struct D2Error12_inEBC30;
+struct D2Error12_SWAPGRIDTOBODY;
+struct D2Error12_DOUBLESWAPGRIDTOBODY;
+struct D2Error12_UseItem;
+struct D2Error12_GRIDHIREABLETRANSACTION;
+struct D2Error12_BELTTOGRIDORGROUND;
 struct D2Error13;
-struct D2Error13_inD9710;
-struct D2Error13_inDA160;
-struct D2Error13_inE0350;
+struct D2Error13_SWAPGRIDTOBODY;
+struct D2Error13_DOUBLESWAPGRIDTOBODY;
+struct D2Error13_UseItem;
 struct D2Error14;
-struct D2Error14_inD9710;
-struct D2Error14_inDA160;
-struct D2Error14_inE0350;
+struct D2Error14_SWAPGRIDTOBODY;
+struct D2Error14_DOUBLESWAPGRIDTOBODY;
+struct D2Error14_UseItem;
 struct D2Error15;
-struct D2Error15_inD9710;
-struct D2Error15_inDA160;
-struct D2Error15_inE0350;
+struct D2Error15_SWAPGRIDTOBODY;
+struct D2Error15_DOUBLESWAPGRIDTOBODY;
+struct D2Error15_UseItem;
 struct D2Error16;
-struct D2Error16_inD9710;
-struct D2Error16_inDA160;
-struct D2Error16_inE0350;
+struct D2Error16_SWAPGRIDTOBODY;
+struct D2Error16_DOUBLESWAPGRIDTOBODY;
+struct D2Error16_UseItem;
 struct D2Error17;
-struct D2Error17_inE0350;
+struct D2Error17_UseItem;
 struct D2Error18;
-struct D2Error18_inE0350;
+struct D2Error18_UseItem;
 struct D2Error19;
 struct D2Error1;
-struct D2Error1_inD2C30;
-struct D2Error1_inD3440;
-struct D2Error1_inD3C80;
-struct D2Error1_inD5F10;
-struct D2Error1_inD7090;
-struct D2Error1_inD7820;
-struct D2Error1_inD8280;
-struct D2Error1_inD8FF0;
-struct D2Error1_inD9710;
-struct D2Error1_inDA160;
-struct D2Error1_inE0350;
-struct D2Error1_inE3010;
-struct D2Error1_inEA8D0;
-struct D2Error1_inEB600;
-struct D2Error1_inEBC30;
-struct D2Error1_inEC840;
-struct D2Error1_inED070;
+struct D2Error1_OPERATEITEMTOCUBE;
+struct D2Error1_BODYORGRIDTOGROUND;
+struct D2Error1_StackInStash;
+struct D2Error1_GRIDSHAREDSTASHTRANSACTION;
+struct D2Error1_GRIDTOBODY;
+struct D2Error1_GRIDTOBODYRMVOPP;
+struct D2Error1_BODYTOGRID;
+struct D2Error1_DOUBLESWAPITEMBODY;
+struct D2Error1_SWAPGRIDTOBODY;
+struct D2Error1_DOUBLESWAPGRIDTOBODY;
+struct D2Error1_UseItem;
+struct D2Error1_INVTRANSMOGRIFYBOX;
+struct D2Error1_GRIDHIREABLETRANSACTION;
+struct D2Error1_GRIDTOBELT;
+struct D2Error1_BELTTOGRIDORGROUND;
+struct D2Error1_POPULATEBELT;
+struct D2Error1_GRIDTOGRID;
 struct D2Error20;
 struct D2Error21;
 struct D2Error22;
 struct D2Error23;
 struct D2Error2;
-struct D2Error2_inD2C30;
-struct D2Error2_inD3C80;
-struct D2Error2_inD5F10;
-struct D2Error2_inD7090;
-struct D2Error2_inD7820;
-struct D2Error2_inD8280;
-struct D2Error2_inD8FF0;
-struct D2Error2_inD9710;
-struct D2Error2_inDA160;
-struct D2Error2_inE0350;
-struct D2Error2_inE3010;
-struct D2Error2_inEA8D0;
-struct D2Error2_inEB600;
-struct D2Error2_inEBC30;
-struct D2Error2_inEC840;
-struct D2Error2_inED070;
+struct D2Error2_OPERATEITEMTOCUBE;
+struct D2Error2_StackInStash;
+struct D2Error2_GRIDSHAREDSTASHTRANSACTION;
+struct D2Error2_GRIDTOBODY;
+struct D2Error2_GRIDTOBODYRMVOPP;
+struct D2Error2_BODYTOGRID;
+struct D2Error2_DOUBLESWAPITEMBODY;
+struct D2Error2_SWAPGRIDTOBODY;
+struct D2Error2_DOUBLESWAPGRIDTOBODY;
+struct D2Error2_UseItem;
+struct D2Error2_INVTRANSMOGRIFYBOX;
+struct D2Error2_GRIDHIREABLETRANSACTION;
+struct D2Error2_GRIDTOBELT;
+struct D2Error2_BELTTOGRIDORGROUND;
+struct D2Error2_POPULATEBELT;
+struct D2Error2_GRIDTOGRID;
 struct D2Error3;
-struct D2Error3_inD3440;
-struct D2Error3_inD5F10;
-struct D2Error3_inD7090;
-struct D2Error3_inD7820;
-struct D2Error3_inD8280;
-struct D2Error3_inD8FF0;
-struct D2Error3_inD9710;
-struct D2Error3_inDA160;
-struct D2Error3_inE0350;
-struct D2Error3_inE3010;
-struct D2Error3_inEA8D0;
-struct D2Error3_inEB600;
-struct D2Error3_inEBC30;
-struct D2Error3_inEC840;
-struct D2Error3_inED070;
+struct D2Error3_BODYORGRIDTOGROUND;
+struct D2Error3_GRIDSHAREDSTASHTRANSACTION;
+struct D2Error3_GRIDTOBODY;
+struct D2Error3_GRIDTOBODYRMVOPP;
+struct D2Error3_BODYTOGRID;
+struct D2Error3_DOUBLESWAPITEMBODY;
+struct D2Error3_SWAPGRIDTOBODY;
+struct D2Error3_DOUBLESWAPGRIDTOBODY;
+struct D2Error3_UseItem;
+struct D2Error3_INVTRANSMOGRIFYBOX;
+struct D2Error3_GRIDHIREABLETRANSACTION;
+struct D2Error3_GRIDTOBELT;
+struct D2Error3_BELTTOGRIDORGROUND;
+struct D2Error3_POPULATEBELT;
+struct D2Error3_GRIDTOGRID;
 struct D2Error4;
-struct D2Error4_inD2C30;
-struct D2Error4_inD3440;
-struct D2Error4_inD3C80;
-struct D2Error4_inD5F10;
-struct D2Error4_inD7090;
-struct D2Error4_inD7820;
-struct D2Error4_inD8280;
-struct D2Error4_inD8FF0;
-struct D2Error4_inD9710;
-struct D2Error4_inDA160;
-struct D2Error4_inE0350;
-struct D2Error4_inEA8D0;
-struct D2Error4_inEB600;
-struct D2Error4_inEBC30;
-struct D2Error4_inEC840;
-struct D2Error4_inED070;
+struct D2Error4_OPERATEITEMTOCUBE;
+struct D2Error4_BODYORGRIDTOGROUND;
+struct D2Error4_StackInStash;
+struct D2Error4_GRIDSHAREDSTASHTRANSACTION;
+struct D2Error4_GRIDTOBODY;
+struct D2Error4_GRIDTOBODYRMVOPP;
+struct D2Error4_BODYTOGRID;
+struct D2Error4_DOUBLESWAPITEMBODY;
+struct D2Error4_SWAPGRIDTOBODY;
+struct D2Error4_DOUBLESWAPGRIDTOBODY;
+struct D2Error4_UseItem;
+struct D2Error4_GRIDHIREABLETRANSACTION;
+struct D2Error4_GRIDTOBELT;
+struct D2Error4_BELTTOGRIDORGROUND;
+struct D2Error4_POPULATEBELT;
+struct D2Error4_GRIDTOGRID;
 struct D2Error5;
-struct D2Error5_inD5F10;
-struct D2Error5_inD7090;
-struct D2Error5_inD7820;
-struct D2Error5_inD8280;
-struct D2Error5_inD9710;
-struct D2Error5_inDA160;
-struct D2Error5_inE0350;
-struct D2Error5_inEA8D0;
-struct D2Error5_inEB600;
-struct D2Error5_inEBC30;
-struct D2Error5_inEC840;
-struct D2Error5_inED070;
+struct D2Error5_GRIDSHAREDSTASHTRANSACTION;
+struct D2Error5_GRIDTOBODY;
+struct D2Error5_GRIDTOBODYRMVOPP;
+struct D2Error5_BODYTOGRID;
+struct D2Error5_SWAPGRIDTOBODY;
+struct D2Error5_DOUBLESWAPGRIDTOBODY;
+struct D2Error5_UseItem;
+struct D2Error5_GRIDHIREABLETRANSACTION;
+struct D2Error5_GRIDTOBELT;
+struct D2Error5_BELTTOGRIDORGROUND;
+struct D2Error5_POPULATEBELT;
+struct D2Error5_GRIDTOGRID;
 struct D2Error6;
-struct D2Error6_inD5F10;
-struct D2Error6_inD7090;
-struct D2Error6_inD7820;
-struct D2Error6_inD8280;
-struct D2Error6_inD9710;
-struct D2Error6_inDA160;
-struct D2Error6_inE0350;
-struct D2Error6_inEA8D0;
-struct D2Error6_inEB600;
-struct D2Error6_inEBC30;
-struct D2Error6_inEC840;
+struct D2Error6_GRIDSHAREDSTASHTRANSACTION;
+struct D2Error6_GRIDTOBODY;
+struct D2Error6_GRIDTOBODYRMVOPP;
+struct D2Error6_BODYTOGRID;
+struct D2Error6_SWAPGRIDTOBODY;
+struct D2Error6_DOUBLESWAPGRIDTOBODY;
+struct D2Error6_UseItem;
+struct D2Error6_GRIDHIREABLETRANSACTION;
+struct D2Error6_GRIDTOBELT;
+struct D2Error6_BELTTOGRIDORGROUND;
+struct D2Error6_POPULATEBELT;
 struct D2Error7;
-struct D2Error7_inD5F10;
-struct D2Error7_inD7090;
-struct D2Error7_inD7820;
-struct D2Error7_inD8280;
-struct D2Error7_inD9710;
-struct D2Error7_inDA160;
-struct D2Error7_inE0350;
-struct D2Error7_inEA8D0;
-struct D2Error7_inEB600;
-struct D2Error7_inEBC30;
-struct D2Error7_inEC840;
+struct D2Error7_GRIDSHAREDSTASHTRANSACTION;
+struct D2Error7_GRIDTOBODY;
+struct D2Error7_GRIDTOBODYRMVOPP;
+struct D2Error7_BODYTOGRID;
+struct D2Error7_SWAPGRIDTOBODY;
+struct D2Error7_DOUBLESWAPGRIDTOBODY;
+struct D2Error7_UseItem;
+struct D2Error7_GRIDHIREABLETRANSACTION;
+struct D2Error7_GRIDTOBELT;
+struct D2Error7_BELTTOGRIDORGROUND;
+struct D2Error7_POPULATEBELT;
 struct D2Error8;
-struct D2Error8_inD5F10;
-struct D2Error8_inD7090;
-struct D2Error8_inD7820;
-struct D2Error8_inD8280;
-struct D2Error8_inD9710;
-struct D2Error8_inDA160;
-struct D2Error8_inE0350;
-struct D2Error8_inEA8D0;
-struct D2Error8_inEB600;
-struct D2Error8_inEBC30;
-struct D2Error8_inEC840;
+struct D2Error8_GRIDSHAREDSTASHTRANSACTION;
+struct D2Error8_GRIDTOBODY;
+struct D2Error8_GRIDTOBODYRMVOPP;
+struct D2Error8_BODYTOGRID;
+struct D2Error8_SWAPGRIDTOBODY;
+struct D2Error8_DOUBLESWAPGRIDTOBODY;
+struct D2Error8_UseItem;
+struct D2Error8_GRIDHIREABLETRANSACTION;
+struct D2Error8_GRIDTOBELT;
+struct D2Error8_BELTTOGRIDORGROUND;
+struct D2Error8_POPULATEBELT;
 struct D2Error9;
-struct D2Error9_inD5F10;
-struct D2Error9_inD7090;
-struct D2Error9_inD7820;
-struct D2Error9_inD8280;
-struct D2Error9_inD9710;
-struct D2Error9_inDA160;
-struct D2Error9_inE0350;
-struct D2Error9_inEA8D0;
-struct D2Error9_inEBC30;
-struct D2Error9_inEC840;
+struct D2Error9_GRIDSHAREDSTASHTRANSACTION;
+struct D2Error9_GRIDTOBODY;
+struct D2Error9_GRIDTOBODYRMVOPP;
+struct D2Error9_BODYTOGRID;
+struct D2Error9_SWAPGRIDTOBODY;
+struct D2Error9_DOUBLESWAPGRIDTOBODY;
+struct D2Error9_UseItem;
+struct D2Error9_GRIDHIREABLETRANSACTION;
+struct D2Error9_BELTTOGRIDORGROUND;
+struct D2Error9_POPULATEBELT;
 struct D2EventClockStrc;
 struct D2EventQueueStrc;
 struct D2EventTimeStrc;
 struct D2FindError;
 struct D2GameConfigPtr;
 struct D2GameConfigStrc;
-struct D2GameStrc_in15180;
-struct D2GameStrc_in31D10;
-struct D2GameStrc_in43A00;
-struct D2GameStrc_in4CD90;
-struct D2GameStrc_in6C280;
 struct D2GetError;
-struct D2GuardA_inCD7E0;
-struct D2GuardA_inD1E40;
-struct D2GuardA_inD7090;
-struct D2GuardA_inEA8D0;
-struct D2GuardB_inCD7E0;
-struct D2GuardB_inD1E40;
-struct D2GuardB_inD7090;
-struct D2GuardB_inEA8D0;
-struct D2GuardC_inCD7E0;
-struct D2GuardC_inD1E40;
-struct D2GuardC_inEA8D0;
-struct D2GuardD_inCD7E0;
+struct D2GuardA;
+struct D2GuardA_SWAPITEMSHAREDSTASH;
+struct D2GuardA_GRIDTOBODY;
+struct D2GuardA_GRIDHIREABLETRANSACTION;
+struct D2GuardB;
+struct D2GuardB_SWAPITEMSHAREDSTASH;
+struct D2GuardB_GRIDTOBODY;
+struct D2GuardB_GRIDHIREABLETRANSACTION;
+struct D2GuardC;
+struct D2GuardC_SWAPITEMSHAREDSTASH;
+struct D2GuardC_GRIDHIREABLETRANSACTION;
+struct D2GuardD;
 struct D2GuardMove;
 struct D2HandError;
-struct D2HandError_inD4390;
-struct D2HeightError_inD1E40;
-struct D2HeightError_inDAF50;
+struct D2HandError_TakeFromStack;
+struct D2HeightError;
+struct D2HeightError_SWAPITEMINVGRID;
 struct D2HireDescStrc;
 struct D2InventoryStrc;
 struct D2IsMove;
-struct D2ItemCellStrc;
-struct D2ItemDropStrc;
 struct D2ItemError;
-struct D2ItemError_inD3C80;
-struct D2ItemError_inD4390;
-struct D2ItemError_inE5730;
-struct D2ItemPlaceStrc;
-struct D2ItemPlaceStrc_inCD7E0;
-struct D2ItemPlaceStrc_inD1E40;
-struct D2ItemPlaceStrc_inD2C30;
-struct D2ItemPlaceStrc_inD31E0;
-struct D2ItemPlaceStrc_inD3440;
-struct D2ItemPlaceStrc_inD3C80;
-struct D2ItemPlaceStrc_inD4390;
-struct D2ItemPlaceStrc_inD5F10;
-struct D2ItemPlaceStrc_inD6B30;
-struct D2ItemPlaceStrc_inD7090;
-struct D2ItemPlaceStrc_inD7820;
-struct D2ItemPlaceStrc_inD8280;
-struct D2ItemPlaceStrc_inD8C90;
-struct D2ItemPlaceStrc_inD8FF0;
-struct D2ItemPlaceStrc_inD9710;
-struct D2ItemPlaceStrc_inDA160;
-struct D2ItemPlaceStrc_inDAF50;
-struct D2ItemPlaceStrc_inDB660;
-struct D2ItemPlaceStrc_inDBDC0;
-struct D2ItemPlaceStrc_inDFCE0;
-struct D2ItemPlaceStrc_inE0070;
-struct D2ItemPlaceStrc_inE0350;
-struct D2ItemPlaceStrc_inE3010;
-struct D2ItemPlaceStrc_inE5730;
-struct D2ItemPlaceStrc_inE9400;
-struct D2ItemPlaceStrc_inEA8D0;
-struct D2ItemPlaceStrc_inEB600;
-struct D2ItemPlaceStrc_inEBC30;
-struct D2ItemPlaceStrc_inEC840;
-struct D2ItemPlaceStrc_inED070;
+struct D2ItemError_StackInStash;
+struct D2ItemError_TakeFromStack;
+struct D2ItemError_DoQuestService;
 struct D2ItemSpotStrc;
 struct D2ItemUseTxt;
-struct D2ItemsTxt;
 struct D2KindError1;
 struct D2KindError2;
 struct D2KindError3;
 struct D2KindError;
-struct D2KindError_inE5730;
+struct D2KindError_DoQuestService;
 struct D2LeftError;
 struct D2LeftSkillError;
-struct D2LevelsTxt;
 struct D2MoveError1;
 struct D2MoveError2;
 struct D2MoveError3;
 struct D2MoveError4;
 struct D2MoveError;
-struct D2MoveError_inD3C80;
-struct D2MoveError_inD6B30;
-struct D2MoveError_inD8C90;
-struct D2MoveError_inDAF50;
-struct D2MoveError_inDBDC0;
-struct D2MoveError_inDFCE0;
-struct D2MoveError_inE5730;
-struct D2MoveError_inE9400;
+struct D2MoveError_StackInStash;
+struct D2MoveError_INSERTRMVOPPITEMBODY;
+struct D2MoveError_SWAPITEMBODY;
+struct D2MoveError_SWAPITEMINVGRID;
+struct D2MoveError_STACKITEM;
+struct D2MoveError_REMOVEITEMBELT;
+struct D2MoveError_DoQuestService;
+struct D2MoveError_WEAPONSWAP;
 struct D2MoveKindStrc;
 struct D2NameStrc;
 struct D2NpcError;
@@ -363,12 +318,10 @@ struct D2ParamError;
 struct D2ParamMessageStrc;
 struct D2PartyError;
 struct D2PathStrc;
-struct D2PlaceError_inE5730;
-struct D2PlaceLess_inDB660;
-struct D2PlayerDataStrc;
+struct D2PlaceError;
+struct D2PlaceLess;
 struct D2PlayerError;
 struct D2PlayerInfoStrc;
-struct D2PlayerPetListStrc;
 struct D2QuestCommandStrc;
 struct D2QuestError;
 struct D2QuestFlagsStrc;
@@ -379,51 +332,45 @@ struct D2RewardError;
 struct D2RightError;
 struct D2RightSkillError;
 struct D2RoomError;
-struct D2RoomError_inE5730;
+struct D2RoomError_DoQuestService;
 struct D2SellCallStrc;
 struct D2SellEventStrc;
 struct D2ServiceDoneStrc;
 struct D2ServiceError;
 struct D2SideError;
 struct D2SizeError;
-struct D2SizeError_inDAF50;
-struct D2SkillListStrc;
-struct D2SkillStrc;
-struct D2SkillsTxt_inCF5C0;
-struct D2SkillsTxt_inCF8C0;
+struct D2SizeError_SWAPITEMINVGRID;
 struct D2StashError;
 struct D2StatListExStrc;
-struct D2StatListStrc;
 struct D2StateError;
-struct D2SwapError_inDAF50;
-struct D2SwapError_inDBDC0;
-struct D2SwapError_inE0070;
+struct D2SwapError;
+struct D2SwapError_STACKITEM;
+struct D2SwapError_SWAPITEMBELT;
 struct D2TakeError;
 struct D2TakeFromStackError;
 struct D2ThreeItemsStrc;
 struct D2ToBeltStrc;
 struct D2TransmuteStrc;
-struct D2UndoA_inCD7E0;
-struct D2UndoA_inD1E40;
-struct D2UndoA_inD7090;
-struct D2UndoA_inEA8D0;
-struct D2UndoB_inCD7E0;
-struct D2UndoB_inD1E40;
-struct D2UndoB_inD7090;
-struct D2UndoB_inEA8D0;
-struct D2UndoC_inCD7E0;
-struct D2UndoC_inD1E40;
-struct D2UndoC_inEA8D0;
-struct D2UndoD_inCD7E0;
+struct D2UndoA;
+struct D2UndoA_SWAPITEMSHAREDSTASH;
+struct D2UndoA_GRIDTOBODY;
+struct D2UndoA_GRIDHIREABLETRANSACTION;
+struct D2UndoB;
+struct D2UndoB_SWAPITEMSHAREDSTASH;
+struct D2UndoB_GRIDTOBODY;
+struct D2UndoB_GRIDHIREABLETRANSACTION;
+struct D2UndoC;
+struct D2UndoC_SWAPITEMSHAREDSTASH;
+struct D2UndoC_GRIDHIREABLETRANSACTION;
+struct D2UndoD;
 struct D2UndoMove;
 struct D2UnitStrc;
 struct D2UseItemStrc;
 struct D2VersionError;
-struct D2WaypointDataStrc;
-struct D2WearError_inD6B30;
-struct D2WearError_inD8C90;
-struct D2WidthError_inD1E40;
-struct D2WidthError_inDAF50;
+struct D2WearError;
+struct D2WearError_SWAPITEMBODY;
+struct D2WidthError;
+struct D2WidthError_SWAPITEMINVGRID;
 struct Game;
 struct Grid_140CED540;
 struct Group_140CE9FD0_15;
@@ -447,15 +394,9 @@ struct Object_140B00C70_1;
 struct Object_140B10880;
 struct Object_140B99210;
 struct Object_140BE8BA0_3;
-struct Object_140BE9080_1;
-struct Object_140BE9080_2;
 struct Object_140C6BB50;
 struct Object_140C868E0;
 struct Object_140C871D0;
-struct Object_140C9ED20;
-struct Object_140C9ED20_in16010;
-struct Object_140C9ED20_inD17F0;
-struct Object_140C9ED20_inE4B20;
 struct Object_140CCAE30;
 struct Object_140CCAF70;
 struct Object_140CCB9F0;
@@ -1064,8 +1005,8 @@ struct Object_140D01040;
 struct Object_140D01040_1;
 struct Object_140D01040_2;
 struct Object_140D01040_3;
-struct Object_140D01040_3_inE4B20;
-struct Object_140D01040_inE4B20;
+struct Object_140D01040_3_IDENTIFY_TRANSACTION;
+struct Object_140D01040_IDENTIFY_TRANSACTION;
 struct Object_140D01AF0;
 struct Object_140D01AF0_1;
 struct Object_140D01AF0_2;
@@ -1086,7 +1027,7 @@ struct Object_140D08BC0;
 struct Object_140D08BC0_1;
 struct Object_140D08BC0_2;
 struct Object_140D0A530;
-struct Object_140D0A530_inE4B20;
+struct Object_140D0A530_IDENTIFY_TRANSACTION;
 struct Object_140D0A6B0;
 struct Object_140D0A6B0_1;
 struct Object_140D0AA70;
@@ -1161,9 +1102,9 @@ struct Object_140D0F5A0_3;
 struct Object_140D0F910;
 struct Object_140D0F910_1;
 struct Object_140D0F910_2;
-struct Object_140D0F910_2_inE7180;
+struct Object_140D0F910_2_STATCHANGE;
 struct Object_140D0F910_3;
-struct Object_140D0F910_3_inE7180;
+struct Object_140D0F910_3_STATCHANGE;
 struct Object_140D0F910_3_packed;
 struct Object_140D0FC50;
 struct Object_140D0FD70;
@@ -1266,7 +1207,6 @@ struct Object_140D15C40_2;
 struct Object_140D15C40_3;
 struct Object_140D16010;
 struct Object_140D16010_1;
-struct Object_140D16010_1_in16010;
 struct Object_140D163B0;
 struct Object_140D163B0_1;
 struct Object_140D163B0_2;
@@ -2809,7 +2749,7 @@ struct Object_140D75BD0;
 struct Object_140D75BD0_1;
 struct Object_140D75BD0_2;
 struct Object_140D76420;
-struct Object_140D76420_inE4B20;
+struct Object_140D76420_IDENTIFY_TRANSACTION;
 struct Object_140D765F0;
 struct Object_140D9CD70_2;
 struct Object_140DF3700_Arg7;
@@ -2873,35 +2813,35 @@ struct Class_140A6A550
     bool operator!=(void*);   // 0x0000000140A6A550
     void* _unk0x00[1];
 };
-struct Closure_140D15180_in15180
+struct Closure_140D15180
 {
-    D2GameStrc_in15180** pptGame;                   // 0x00
+    D2GameStrc** pptGame;                   // 0x00
     UNIT** phPlayer;                        // 0x08
     D2BeltMessageStrc* ptMessage;           // 0x10
     int* pnEntry;                           // 0x18
 };
-struct Closure_140D31D10_in31D10
+struct Closure_140D31D10
 {
-    D2GameStrc_in31D10** pptGame;                   // 0x00
+    D2GameStrc** pptGame;                   // 0x00
     UNIT** phPlayer;                        // 0x08
     D2BeltMessageStrc* ptMessage;           // 0x10
     int* pnEntry;                           // 0x18
 };
-struct Closure_140D43A00_in43A00
+struct Closure_140D43A00
 {
-    D2GameStrc_in43A00** pptGame;                   // 0x00
+    D2GameStrc** pptGame;                   // 0x00
     UNIT** phPlayer;                        // 0x08
 };
-struct Closure_140D4CD90_in4CD90
+struct Closure_140D4CD90
 {
-    D2GameStrc_in4CD90** pptGame;                   // 0x00
+    D2GameStrc** pptGame;                   // 0x00
     UNIT** phPlayer;                        // 0x08
     D2BeltMessageStrc* ptMessage;           // 0x10
     int* pnEntry;                           // 0x18
 };
-struct Closure_140D6C280_in6C280
+struct Closure_140D6C280
 {
-    D2GameStrc_in6C280** pptGame;                   // 0x00
+    D2GameStrc** pptGame;                   // 0x00
     UNIT** phPlayer;                        // 0x08
     D2ParamMessageStrc* ptMessage;          // 0x10
 };
@@ -3325,22 +3265,17 @@ struct D2ConfigId
     D2ConfigId(const char* szId, const D2ConfigAllocator& tAllocator = D2ConfigAllocator());   // 0x00000001403353E0
     ~D2ConfigId();   // 0x0000000140335510
 };
-struct D2CoordStrc
-{
-    int nX;                                 // 0x00
-    int nY;                                 // 0x04
-};
 struct D2CountError
 {
     void* ap00[4];                          // 0x00
 
     D2CountError(D2GameStrc*& ptGame, UNIT*& hPlayer, int& nItemId, int& nUnitId);   // 0x0000000140D00810
 };
-struct D2CountError_inDBDC0
+struct D2CountError_STACKITEM
 {
     void* ap00[6];                          // 0x00
 
-    D2CountError_inDBDC0(D2GameStrc*& ptGame, UNIT*& hPlayer, int& nCount, int& nStackCount, int& nMax, UNIT*& hStack);   // 0x0000000140D083B0
+    D2CountError_STACKITEM(D2GameStrc*& ptGame, UNIT*& hPlayer, int& nCount, int& nStackCount, int& nMax, UNIT*& hStack);   // 0x0000000140D083B0
 };
 struct D2DeadError
 {
@@ -3381,53 +3316,53 @@ struct D2Error10
 
     D2Error10(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDSHAREDSTASHTRANSACTION& command);   // 0x0000000140D07020
 };
-struct D2Error10_inD7090
+struct D2Error10_GRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error10_inD7090(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODY& command);   // 0x0000000140D03FA0
+    D2Error10_GRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODY& command);   // 0x0000000140D03FA0
 };
-struct D2Error10_inD7820
+struct D2Error10_GRIDTOBODYRMVOPP
 {
     void* ap00[3];                          // 0x00
 
-    D2Error10_inD7820(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140CFFCB0
+    D2Error10_GRIDTOBODYRMVOPP(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140CFFCB0
 };
-struct D2Error10_inD8280
+struct D2Error10_BODYTOGRID
 {
     void* ap00[3];                          // 0x00
 
-    D2Error10_inD8280(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYTOGRID& command);   // 0x0000000140D02880
+    D2Error10_BODYTOGRID(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYTOGRID& command);   // 0x0000000140D02880
 };
-struct D2Error10_inD9710
+struct D2Error10_SWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error10_inD9710(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D02740
+    D2Error10_SWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D02740
 };
-struct D2Error10_inDA160
+struct D2Error10_DOUBLESWAPGRIDTOBODY
 {
     void* ap00[4];                          // 0x00
 
-    D2Error10_inDA160(D2GameStrc*& ptGame, UNIT*& hPlayer, D2ThreeItemsStrc& tItems, D2ItemPlaceStrc_inDA160 (&atFrom)[3]);   // 0x0000000140D08F70
+    D2Error10_DOUBLESWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2ThreeItemsStrc& tItems, D2ItemPlaceStrc (&atFrom)[3]);   // 0x0000000140D08F70
 };
-struct D2Error10_inE0350
+struct D2Error10_UseItem
 {
     void* ap00[3];                          // 0x00
 
-    D2Error10_inE0350(D2GameStrc*& ptGame, UNIT*& hPlayer, D2UseItemStrc*& ptCommand);   // 0x0000000140D02160
+    D2Error10_UseItem(D2GameStrc*& ptGame, UNIT*& hPlayer, D2UseItemStrc*& ptCommand);   // 0x0000000140D02160
 };
-struct D2Error10_inEA8D0
+struct D2Error10_GRIDHIREABLETRANSACTION
 {
     void* ap00[3];                          // 0x00
 
-    D2Error10_inEA8D0(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDHIREABLETRANSACTION& command);   // 0x0000000140D04530
+    D2Error10_GRIDHIREABLETRANSACTION(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDHIREABLETRANSACTION& command);   // 0x0000000140D04530
 };
-struct D2Error10_inEBC30
+struct D2Error10_BELTTOGRIDORGROUND
 {
     void* ap00[3];                          // 0x00
 
-    D2Error10_inEBC30(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BELTTOGRIDORGROUND& command);   // 0x0000000140D032C0
+    D2Error10_BELTTOGRIDORGROUND(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BELTTOGRIDORGROUND& command);   // 0x0000000140D032C0
 };
 struct D2Error11
 {
@@ -3435,41 +3370,41 @@ struct D2Error11
 
     D2Error11(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDSHAREDSTASHTRANSACTION& command);   // 0x0000000140D07430
 };
-struct D2Error11_inD7820
+struct D2Error11_GRIDTOBODYRMVOPP
 {
     void* ap00[3];                          // 0x00
 
-    D2Error11_inD7820(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140D07790
+    D2Error11_GRIDTOBODYRMVOPP(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140D07790
 };
-struct D2Error11_inD9710
+struct D2Error11_SWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error11_inD9710(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D04200
+    D2Error11_SWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D04200
 };
-struct D2Error11_inDA160
+struct D2Error11_DOUBLESWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error11_inDA160(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140D09840
+    D2Error11_DOUBLESWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140D09840
 };
-struct D2Error11_inE0350
+struct D2Error11_UseItem
 {
     void* ap00[3];                          // 0x00
 
-    D2Error11_inE0350(D2GameStrc*& ptGame, UNIT*& hPlayer, D2UseItemStrc*& ptCommand);   // 0x0000000140D05DB0
+    D2Error11_UseItem(D2GameStrc*& ptGame, UNIT*& hPlayer, D2UseItemStrc*& ptCommand);   // 0x0000000140D05DB0
 };
-struct D2Error11_inEA8D0
+struct D2Error11_GRIDHIREABLETRANSACTION
 {
     void* ap00[3];                          // 0x00
 
-    D2Error11_inEA8D0(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDHIREABLETRANSACTION& command);   // 0x0000000140D09A90
+    D2Error11_GRIDHIREABLETRANSACTION(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDHIREABLETRANSACTION& command);   // 0x0000000140D09A90
 };
-struct D2Error11_inEBC30
+struct D2Error11_BELTTOGRIDORGROUND
 {
     void* ap00[3];                          // 0x00
 
-    D2Error11_inEBC30(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BELTTOGRIDORGROUND& command);   // 0x0000000140D04990
+    D2Error11_BELTTOGRIDORGROUND(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BELTTOGRIDORGROUND& command);   // 0x0000000140D04990
 };
 struct D2Error12
 {
@@ -3477,35 +3412,35 @@ struct D2Error12
 
     D2Error12(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140D00390
 };
-struct D2Error12_inD9710
+struct D2Error12_SWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error12_inD9710(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D05A90
+    D2Error12_SWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D05A90
 };
-struct D2Error12_inDA160
+struct D2Error12_DOUBLESWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error12_inDA160(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140D06040
+    D2Error12_DOUBLESWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140D06040
 };
-struct D2Error12_inE0350
+struct D2Error12_UseItem
 {
     void* ap00[3];                          // 0x00
 
-    D2Error12_inE0350(D2GameStrc*& ptGame, UNIT*& hPlayer, D2UseItemStrc*& ptCommand);   // 0x0000000140D02940
+    D2Error12_UseItem(D2GameStrc*& ptGame, UNIT*& hPlayer, D2UseItemStrc*& ptCommand);   // 0x0000000140D02940
 };
-struct D2Error12_inEA8D0
+struct D2Error12_GRIDHIREABLETRANSACTION
 {
     void* ap00[3];                          // 0x00
 
-    D2Error12_inEA8D0(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDHIREABLETRANSACTION& command);   // 0x0000000140D09580
+    D2Error12_GRIDHIREABLETRANSACTION(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDHIREABLETRANSACTION& command);   // 0x0000000140D09580
 };
-struct D2Error12_inEBC30
+struct D2Error12_BELTTOGRIDORGROUND
 {
     void* ap00[3];                          // 0x00
 
-    D2Error12_inEBC30(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BELTTOGRIDORGROUND& command);   // 0x0000000140D003F0
+    D2Error12_BELTTOGRIDORGROUND(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BELTTOGRIDORGROUND& command);   // 0x0000000140D003F0
 };
 struct D2Error13
 {
@@ -3513,23 +3448,23 @@ struct D2Error13
 
     D2Error13(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140D07490
 };
-struct D2Error13_inD9710
+struct D2Error13_SWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error13_inD9710(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D037B0
+    D2Error13_SWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D037B0
 };
-struct D2Error13_inDA160
+struct D2Error13_DOUBLESWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error13_inDA160(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140D02580
+    D2Error13_DOUBLESWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140D02580
 };
-struct D2Error13_inE0350
+struct D2Error13_UseItem
 {
     void* ap00[2];                          // 0x00
 
-    D2Error13_inE0350(D2GameStrc*& ptGame, UNIT*& hPlayer);   // 0x0000000140D05E80
+    D2Error13_UseItem(D2GameStrc*& ptGame, UNIT*& hPlayer);   // 0x0000000140D05E80
 };
 struct D2Error14
 {
@@ -3537,23 +3472,23 @@ struct D2Error14
 
     D2Error14(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140D06D40
 };
-struct D2Error14_inD9710
+struct D2Error14_SWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error14_inD9710(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D058E0
+    D2Error14_SWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D058E0
 };
-struct D2Error14_inDA160
+struct D2Error14_DOUBLESWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error14_inDA160(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140D02BF0
+    D2Error14_DOUBLESWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140D02BF0
 };
-struct D2Error14_inE0350
+struct D2Error14_UseItem
 {
     void* ap00[3];                          // 0x00
 
-    D2Error14_inE0350(D2GameStrc*& ptGame, UNIT*& hPlayer, D2UseItemStrc*& ptCommand);   // 0x0000000140D09150
+    D2Error14_UseItem(D2GameStrc*& ptGame, UNIT*& hPlayer, D2UseItemStrc*& ptCommand);   // 0x0000000140D09150
 };
 struct D2Error15
 {
@@ -3561,23 +3496,23 @@ struct D2Error15
 
     D2Error15(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140D09360
 };
-struct D2Error15_inD9710
+struct D2Error15_SWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error15_inD9710(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D03D20
+    D2Error15_SWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D03D20
 };
-struct D2Error15_inDA160
+struct D2Error15_DOUBLESWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error15_inDA160(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140D057C0
+    D2Error15_DOUBLESWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140D057C0
 };
-struct D2Error15_inE0350
+struct D2Error15_UseItem
 {
     void* ap00[3];                          // 0x00
 
-    D2Error15_inE0350(D2GameStrc*& ptGame, UNIT*& hPlayer, D2UseItemStrc*& ptCommand);   // 0x0000000140D097E0
+    D2Error15_UseItem(D2GameStrc*& ptGame, UNIT*& hPlayer, D2UseItemStrc*& ptCommand);   // 0x0000000140D097E0
 };
 struct D2Error16
 {
@@ -3585,23 +3520,23 @@ struct D2Error16
 
     D2Error16(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140D02AD0
 };
-struct D2Error16_inD9710
+struct D2Error16_SWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error16_inD9710(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D05A00
+    D2Error16_SWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D05A00
 };
-struct D2Error16_inDA160
+struct D2Error16_DOUBLESWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error16_inDA160(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140D09A30
+    D2Error16_DOUBLESWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140D09A30
 };
-struct D2Error16_inE0350
+struct D2Error16_UseItem
 {
     void* ap00[3];                          // 0x00
 
-    D2Error16_inE0350(D2GameStrc*& ptGame, UNIT*& hPlayer, UNIT*& hItem);   // 0x0000000140D0A400
+    D2Error16_UseItem(D2GameStrc*& ptGame, UNIT*& hPlayer, UNIT*& hItem);   // 0x0000000140D0A400
 };
 struct D2Error17
 {
@@ -3609,11 +3544,11 @@ struct D2Error17
 
     D2Error17(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140D02DA0
 };
-struct D2Error17_inE0350
+struct D2Error17_UseItem
 {
     void* ap00[2];                          // 0x00
 
-    D2Error17_inE0350(D2GameStrc*& ptGame, UNIT*& hPlayer);   // 0x0000000140D014C0
+    D2Error17_UseItem(D2GameStrc*& ptGame, UNIT*& hPlayer);   // 0x0000000140D014C0
 };
 struct D2Error18
 {
@@ -3621,11 +3556,11 @@ struct D2Error18
 
     D2Error18(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140D035E0
 };
-struct D2Error18_inE0350
+struct D2Error18_UseItem
 {
     void* ap00[3];                          // 0x00
 
-    D2Error18_inE0350(D2GameStrc*& ptGame, UNIT*& hPlayer, D2UseItemStrc*& ptCommand);   // 0x0000000140D04590
+    D2Error18_UseItem(D2GameStrc*& ptGame, UNIT*& hPlayer, D2UseItemStrc*& ptCommand);   // 0x0000000140D04590
 };
 struct D2Error19
 {
@@ -3633,107 +3568,107 @@ struct D2Error19
 
     D2Error19(D2GameStrc*& ptGame, UNIT*& hPlayer, D2UseItemStrc*& ptCommand);   // 0x0000000140D02EC0
 };
-struct D2Error1_inD2C30
+struct D2Error1_OPERATEITEMTOCUBE
 {
     void* ap00[3];                          // 0x00
 
-    D2Error1_inD2C30(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_OPERATEITEMTOCUBE& command);   // 0x0000000140D03C00
+    D2Error1_OPERATEITEMTOCUBE(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_OPERATEITEMTOCUBE& command);   // 0x0000000140D03C00
 };
-struct D2Error1_inD3440
+struct D2Error1_BODYORGRIDTOGROUND
 {
     void* ap00[3];                          // 0x00
 
-    D2Error1_inD3440(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYORGRIDTOGROUND& command);   // 0x0000000140D09FC0
+    D2Error1_BODYORGRIDTOGROUND(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYORGRIDTOGROUND& command);   // 0x0000000140D09FC0
 };
-struct D2Error1_inD3C80
+struct D2Error1_StackInStash
 {
     void* ap00[5];                          // 0x00
 
-    D2Error1_inD3C80(D2GameStrc*& ptGame, UNIT*& hPlayer, int& nItemId, int& nUnitId, int& nOtherId);   // 0x0000000140D00200
+    D2Error1_StackInStash(D2GameStrc*& ptGame, UNIT*& hPlayer, int& nItemId, int& nUnitId, int& nOtherId);   // 0x0000000140D00200
 };
-struct D2Error1_inD5F10
+struct D2Error1_GRIDSHAREDSTASHTRANSACTION
 {
     void* ap00[3];                          // 0x00
 
-    D2Error1_inD5F10(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDSHAREDSTASHTRANSACTION& command);   // 0x0000000140D05820
+    D2Error1_GRIDSHAREDSTASHTRANSACTION(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDSHAREDSTASHTRANSACTION& command);   // 0x0000000140D05820
 };
-struct D2Error1_inD7090
+struct D2Error1_GRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error1_inD7090(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODY& command);   // 0x0000000140D07D20
+    D2Error1_GRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODY& command);   // 0x0000000140D07D20
 };
-struct D2Error1_inD7820
+struct D2Error1_GRIDTOBODYRMVOPP
 {
     void* ap00[3];                          // 0x00
 
-    D2Error1_inD7820(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140D080A0
+    D2Error1_GRIDTOBODYRMVOPP(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140D080A0
 };
-struct D2Error1_inD8280
+struct D2Error1_BODYTOGRID
 {
     void* ap00[3];                          // 0x00
 
-    D2Error1_inD8280(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYTOGRID& command);   // 0x0000000140D09D00
+    D2Error1_BODYTOGRID(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYTOGRID& command);   // 0x0000000140D09D00
 };
-struct D2Error1_inD8FF0
+struct D2Error1_DOUBLESWAPITEMBODY
 {
     void* ap00[5];                          // 0x00
 
-    D2Error1_inD8FF0(D2GameStrc*& ptGame, UNIT*& hPlayer, D2ThreeItemsStrc& tItems, D2ItemPlaceStrc_inD8FF0 (&atFrom)[3], int& nError);   // 0x0000000140D05380
+    D2Error1_DOUBLESWAPITEMBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2ThreeItemsStrc& tItems, D2ItemPlaceStrc (&atFrom)[3], int& nError);   // 0x0000000140D05380
 };
-struct D2Error1_inD9710
+struct D2Error1_SWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error1_inD9710(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D051E0
+    D2Error1_SWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D051E0
 };
-struct D2Error1_inDA160
+struct D2Error1_DOUBLESWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error1_inDA160(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140D015F0
+    D2Error1_DOUBLESWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140D015F0
 };
-struct D2Error1_inE0350
+struct D2Error1_UseItem
 {
     void* ap00[2];                          // 0x00
 
-    D2Error1_inE0350(D2GameStrc*& ptGame, UNIT*& hPlayer);   // 0x0000000140D008B0
+    D2Error1_UseItem(D2GameStrc*& ptGame, UNIT*& hPlayer);   // 0x0000000140D008B0
 };
-struct D2Error1_inE3010
+struct D2Error1_INVTRANSMOGRIFYBOX
 {
     void* ap00[4];                          // 0x00
 
-    D2Error1_inE3010(D2GameStrc*& ptGame, UNIT*& hPlayer, int (&anItems)[2], int& nError);   // 0x0000000140D0A1C0
+    D2Error1_INVTRANSMOGRIFYBOX(D2GameStrc*& ptGame, UNIT*& hPlayer, int (&anItems)[2], int& nError);   // 0x0000000140D0A1C0
 };
-struct D2Error1_inEA8D0
+struct D2Error1_GRIDHIREABLETRANSACTION
 {
     void* ap00[3];                          // 0x00
 
-    D2Error1_inEA8D0(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDHIREABLETRANSACTION& command);   // 0x0000000140D05940
+    D2Error1_GRIDHIREABLETRANSACTION(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDHIREABLETRANSACTION& command);   // 0x0000000140D05940
 };
-struct D2Error1_inEB600
+struct D2Error1_GRIDTOBELT
 {
     void* ap00[3];                          // 0x00
 
-    D2Error1_inEB600(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBELT& command);   // 0x0000000140CFFD10
+    D2Error1_GRIDTOBELT(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBELT& command);   // 0x0000000140CFFD10
 };
-struct D2Error1_inEBC30
+struct D2Error1_BELTTOGRIDORGROUND
 {
     void* ap00[3];                          // 0x00
 
-    D2Error1_inEBC30(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BELTTOGRIDORGROUND& command);   // 0x0000000140D00B30
+    D2Error1_BELTTOGRIDORGROUND(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BELTTOGRIDORGROUND& command);   // 0x0000000140D00B30
 };
-struct D2Error1_inEC840
+struct D2Error1_POPULATEBELT
 {
     void* ap00[3];                          // 0x00
 
-    D2Error1_inEC840(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_POPULATEBELT& command);   // 0x0000000140D04BE0
+    D2Error1_POPULATEBELT(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_POPULATEBELT& command);   // 0x0000000140D04BE0
 };
-struct D2Error1_inED070
+struct D2Error1_GRIDTOGRID
 {
     void* ap00[3];                          // 0x00
 
-    D2Error1_inED070(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOGRID& command);   // 0x0000000140D08B00
+    D2Error1_GRIDTOGRID(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOGRID& command);   // 0x0000000140D08B00
 };
 struct D2Error2
 {
@@ -3765,101 +3700,101 @@ struct D2Error23
 
     D2Error23(D2GameStrc*& ptGame, UNIT*& hPlayer, D2UseItemStrc*& ptCommand);   // 0x0000000140CFFF90
 };
-struct D2Error2_inD2C30
+struct D2Error2_OPERATEITEMTOCUBE
 {
     void* ap00[3];                          // 0x00
 
-    D2Error2_inD2C30(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_OPERATEITEMTOCUBE& command);   // 0x0000000140D063A0
+    D2Error2_OPERATEITEMTOCUBE(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_OPERATEITEMTOCUBE& command);   // 0x0000000140D063A0
 };
-struct D2Error2_inD3C80
+struct D2Error2_StackInStash
 {
     void* ap00[5];                          // 0x00
 
-    D2Error2_inD3C80(D2GameStrc*& ptGame, UNIT*& hPlayer, int& nItemId, int& nUnitId, int& nOtherId);   // 0x0000000140D06200
+    D2Error2_StackInStash(D2GameStrc*& ptGame, UNIT*& hPlayer, int& nItemId, int& nUnitId, int& nOtherId);   // 0x0000000140D06200
 };
-struct D2Error2_inD5F10
+struct D2Error2_GRIDSHAREDSTASHTRANSACTION
 {
     void* ap00[3];                          // 0x00
 
-    D2Error2_inD5F10(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDSHAREDSTASHTRANSACTION& command);   // 0x0000000140CFFE70
+    D2Error2_GRIDSHAREDSTASHTRANSACTION(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDSHAREDSTASHTRANSACTION& command);   // 0x0000000140CFFE70
 };
-struct D2Error2_inD7090
+struct D2Error2_GRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error2_inD7090(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODY& command);   // 0x0000000140D08440
+    D2Error2_GRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODY& command);   // 0x0000000140D08440
 };
-struct D2Error2_inD7820
+struct D2Error2_GRIDTOBODYRMVOPP
 {
     void* ap00[3];                          // 0x00
 
-    D2Error2_inD7820(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140CFF350
+    D2Error2_GRIDTOBODYRMVOPP(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140CFF350
 };
-struct D2Error2_inD8280
+struct D2Error2_BODYTOGRID
 {
     void* ap00[3];                          // 0x00
 
-    D2Error2_inD8280(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYTOGRID& command);   // 0x0000000140CFF5A0
+    D2Error2_BODYTOGRID(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYTOGRID& command);   // 0x0000000140CFF5A0
 };
-struct D2Error2_inD8FF0
+struct D2Error2_DOUBLESWAPITEMBODY
 {
     void* ap00[4];                          // 0x00
 
-    D2Error2_inD8FF0(D2GameStrc*& ptGame, UNIT*& hPlayer, D2ThreeItemsStrc& tItems, D2ItemPlaceStrc_inD8FF0 (&atFrom)[3]);   // 0x0000000140D033E0
+    D2Error2_DOUBLESWAPITEMBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2ThreeItemsStrc& tItems, D2ItemPlaceStrc (&atFrom)[3]);   // 0x0000000140D033E0
 };
-struct D2Error2_inD9710
+struct D2Error2_SWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error2_inD9710(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D03E70
+    D2Error2_SWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D03E70
 };
-struct D2Error2_inDA160
+struct D2Error2_DOUBLESWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error2_inDA160(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140D044D0
+    D2Error2_DOUBLESWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140D044D0
 };
-struct D2Error2_inE0350
+struct D2Error2_UseItem
 {
     void* ap00[4];                          // 0x00
 
-    D2Error2_inE0350(D2GameStrc*& ptGame, UNIT*& hPlayer, UNIT*& hItem, D2UseItemStrc*& ptCommand);   // 0x0000000140D03B30
+    D2Error2_UseItem(D2GameStrc*& ptGame, UNIT*& hPlayer, UNIT*& hItem, D2UseItemStrc*& ptCommand);   // 0x0000000140D03B30
 };
-struct D2Error2_inE3010
+struct D2Error2_INVTRANSMOGRIFYBOX
 {
     void* ap00[3];                          // 0x00
 
-    D2Error2_inE3010(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_INVTRANSMOGRIFYBOX& command);   // 0x0000000140D00160
+    D2Error2_INVTRANSMOGRIFYBOX(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_INVTRANSMOGRIFYBOX& command);   // 0x0000000140D00160
 };
-struct D2Error2_inEA8D0
+struct D2Error2_GRIDHIREABLETRANSACTION
 {
     void* ap00[3];                          // 0x00
 
-    D2Error2_inEA8D0(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDHIREABLETRANSACTION& command);   // 0x0000000140D08650
+    D2Error2_GRIDHIREABLETRANSACTION(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDHIREABLETRANSACTION& command);   // 0x0000000140D08650
 };
-struct D2Error2_inEB600
+struct D2Error2_GRIDTOBELT
 {
     void* ap00[3];                          // 0x00
 
-    D2Error2_inEB600(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBELT& command);   // 0x0000000140D04380
+    D2Error2_GRIDTOBELT(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBELT& command);   // 0x0000000140D04380
 };
-struct D2Error2_inEBC30
+struct D2Error2_BELTTOGRIDORGROUND
 {
     void* ap00[3];                          // 0x00
 
-    D2Error2_inEBC30(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BELTTOGRIDORGROUND& command);   // 0x0000000140D0A460
+    D2Error2_BELTTOGRIDORGROUND(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BELTTOGRIDORGROUND& command);   // 0x0000000140D0A460
 };
-struct D2Error2_inEC840
+struct D2Error2_POPULATEBELT
 {
     void* ap00[3];                          // 0x00
 
-    D2Error2_inEC840(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_POPULATEBELT& command);   // 0x0000000140D09420
+    D2Error2_POPULATEBELT(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_POPULATEBELT& command);   // 0x0000000140D09420
 };
-struct D2Error2_inED070
+struct D2Error2_GRIDTOGRID
 {
     void* ap00[3];                          // 0x00
 
-    D2Error2_inED070(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOGRID& command);   // 0x0000000140D03810
+    D2Error2_GRIDTOGRID(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOGRID& command);   // 0x0000000140D03810
 };
 struct D2Error3
 {
@@ -3867,95 +3802,95 @@ struct D2Error3
 
     D2Error3(D2GameStrc*& ptGame, UNIT*& hPlayer, unsigned int& nDistance);   // 0x0000000140D099D0
 };
-struct D2Error3_inD3440
+struct D2Error3_BODYORGRIDTOGROUND
 {
     void* ap00[3];                          // 0x00
 
-    D2Error3_inD3440(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYORGRIDTOGROUND& command);   // 0x0000000140D01A30
+    D2Error3_BODYORGRIDTOGROUND(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYORGRIDTOGROUND& command);   // 0x0000000140D01A30
 };
-struct D2Error3_inD5F10
+struct D2Error3_GRIDSHAREDSTASHTRANSACTION
 {
     void* ap00[3];                          // 0x00
 
-    D2Error3_inD5F10(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDSHAREDSTASHTRANSACTION& command);   // 0x0000000140D00AD0
+    D2Error3_GRIDSHAREDSTASHTRANSACTION(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDSHAREDSTASHTRANSACTION& command);   // 0x0000000140D00AD0
 };
-struct D2Error3_inD7090
+struct D2Error3_GRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error3_inD7090(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODY& command);   // 0x0000000140CFEC40
+    D2Error3_GRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODY& command);   // 0x0000000140CFEC40
 };
-struct D2Error3_inD7820
+struct D2Error3_GRIDTOBODYRMVOPP
 {
     void* ap00[3];                          // 0x00
 
-    D2Error3_inD7820(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140CFE4D0
+    D2Error3_GRIDTOBODYRMVOPP(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140CFE4D0
 };
-struct D2Error3_inD8280
+struct D2Error3_BODYTOGRID
 {
     void* ap00[3];                          // 0x00
 
-    D2Error3_inD8280(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYTOGRID& command);   // 0x0000000140D00E90
+    D2Error3_BODYTOGRID(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYTOGRID& command);   // 0x0000000140D00E90
 };
-struct D2Error3_inD8FF0
+struct D2Error3_DOUBLESWAPITEMBODY
 {
     void* ap00[5];                          // 0x00
 
-    D2Error3_inD8FF0(D2GameStrc*& ptGame, UNIT*& hPlayer, int& nX, int& nY, D2CCmd_DOUBLESWAPITEMBODY& command);   // 0x0000000140D04180
+    D2Error3_DOUBLESWAPITEMBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, int& nX, int& nY, D2CCmd_DOUBLESWAPITEMBODY& command);   // 0x0000000140D04180
 };
-struct D2Error3_inD9710
+struct D2Error3_SWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error3_inD9710(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D01970
+    D2Error3_SWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D01970
 };
-struct D2Error3_inDA160
+struct D2Error3_DOUBLESWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error3_inDA160(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140CFFA20
+    D2Error3_DOUBLESWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140CFFA20
 };
-struct D2Error3_inE0350
+struct D2Error3_UseItem
 {
     void* ap00[4];                          // 0x00
 
-    D2Error3_inE0350(D2GameStrc*& ptGame, UNIT*& hPlayer, D2ItemsTxt*& ptItem, UNIT*& hItem);   // 0x0000000140D06BD0
+    D2Error3_UseItem(D2GameStrc*& ptGame, UNIT*& hPlayer, D2ItemsTxt*& ptItem, UNIT*& hItem);   // 0x0000000140D06BD0
 };
-struct D2Error3_inE3010
+struct D2Error3_INVTRANSMOGRIFYBOX
 {
     void* ap00[3];                          // 0x00
 
-    D2Error3_inE3010(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_INVTRANSMOGRIFYBOX& command);   // 0x0000000140D007B0
+    D2Error3_INVTRANSMOGRIFYBOX(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_INVTRANSMOGRIFYBOX& command);   // 0x0000000140D007B0
 };
-struct D2Error3_inEA8D0
+struct D2Error3_GRIDHIREABLETRANSACTION
 {
     void* ap00[3];                          // 0x00
 
-    D2Error3_inEA8D0(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDHIREABLETRANSACTION& command);   // 0x0000000140D018B0
+    D2Error3_GRIDHIREABLETRANSACTION(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDHIREABLETRANSACTION& command);   // 0x0000000140D018B0
 };
-struct D2Error3_inEB600
+struct D2Error3_GRIDTOBELT
 {
     void* ap00[3];                          // 0x00
 
-    D2Error3_inEB600(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBELT& command);   // 0x0000000140D07970
+    D2Error3_GRIDTOBELT(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBELT& command);   // 0x0000000140D07970
 };
-struct D2Error3_inEBC30
+struct D2Error3_BELTTOGRIDORGROUND
 {
     void* ap00[3];                          // 0x00
 
-    D2Error3_inEBC30(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BELTTOGRIDORGROUND& command);   // 0x0000000140D02A70
+    D2Error3_BELTTOGRIDORGROUND(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BELTTOGRIDORGROUND& command);   // 0x0000000140D02A70
 };
-struct D2Error3_inEC840
+struct D2Error3_POPULATEBELT
 {
     void* ap00[3];                          // 0x00
 
-    D2Error3_inEC840(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_POPULATEBELT& command);   // 0x0000000140D02620
+    D2Error3_POPULATEBELT(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_POPULATEBELT& command);   // 0x0000000140D02620
 };
-struct D2Error3_inED070
+struct D2Error3_GRIDTOGRID
 {
     void* ap00[3];                          // 0x00
 
-    D2Error3_inED070(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOGRID& command);   // 0x0000000140D03000
+    D2Error3_GRIDTOGRID(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOGRID& command);   // 0x0000000140D03000
 };
 struct D2Error4
 {
@@ -3963,101 +3898,101 @@ struct D2Error4
 
     D2Error4(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPITEMSHAREDSTASH& command);   // 0x0000000140D04D10
 };
-struct D2Error4_inD2C30
+struct D2Error4_OPERATEITEMTOCUBE
 {
     void* ap00[3];                          // 0x00
 
-    D2Error4_inD2C30(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_OPERATEITEMTOCUBE& command);   // 0x0000000140D040C0
+    D2Error4_OPERATEITEMTOCUBE(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_OPERATEITEMTOCUBE& command);   // 0x0000000140D040C0
 };
-struct D2Error4_inD3440
+struct D2Error4_BODYORGRIDTOGROUND
 {
     void* ap00[3];                          // 0x00
 
-    D2Error4_inD3440(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYORGRIDTOGROUND& command);   // 0x0000000140D011E0
+    D2Error4_BODYORGRIDTOGROUND(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYORGRIDTOGROUND& command);   // 0x0000000140D011E0
 };
-struct D2Error4_inD3C80
+struct D2Error4_StackInStash
 {
     void* ap00[5];                          // 0x00
 
-    D2Error4_inD3C80(D2GameStrc*& ptGame, UNIT*& hPlayer, int& nItemId, int& nUnitId, int& nOtherId);   // 0x0000000140D02E40
+    D2Error4_StackInStash(D2GameStrc*& ptGame, UNIT*& hPlayer, int& nItemId, int& nUnitId, int& nOtherId);   // 0x0000000140D02E40
 };
-struct D2Error4_inD5F10
+struct D2Error4_GRIDSHAREDSTASHTRANSACTION
 {
     void* ap00[3];                          // 0x00
 
-    D2Error4_inD5F10(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDSHAREDSTASHTRANSACTION& command);   // 0x0000000140D00D80
+    D2Error4_GRIDSHAREDSTASHTRANSACTION(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDSHAREDSTASHTRANSACTION& command);   // 0x0000000140D00D80
 };
-struct D2Error4_inD7090
+struct D2Error4_GRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error4_inD7090(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODY& command);   // 0x0000000140D09640
+    D2Error4_GRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODY& command);   // 0x0000000140D09640
 };
-struct D2Error4_inD7820
+struct D2Error4_GRIDTOBODYRMVOPP
 {
     void* ap00[3];                          // 0x00
 
-    D2Error4_inD7820(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140D06E00
+    D2Error4_GRIDTOBODYRMVOPP(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140D06E00
 };
-struct D2Error4_inD8280
+struct D2Error4_BODYTOGRID
 {
     void* ap00[3];                          // 0x00
 
-    D2Error4_inD8280(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYTOGRID& command);   // 0x0000000140D03260
+    D2Error4_BODYTOGRID(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYTOGRID& command);   // 0x0000000140D03260
 };
-struct D2Error4_inD8FF0
+struct D2Error4_DOUBLESWAPITEMBODY
 {
     void* ap00[4];                          // 0x00
 
-    D2Error4_inD8FF0(D2GameStrc*& ptGame, UNIT*& hPlayer, D2ThreeItemsStrc& tItems, D2ItemPlaceStrc_inD8FF0 (&atFrom)[3]);   // 0x0000000140D08F00
+    D2Error4_DOUBLESWAPITEMBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2ThreeItemsStrc& tItems, D2ItemPlaceStrc (&atFrom)[3]);   // 0x0000000140D08F00
 };
-struct D2Error4_inD9710
+struct D2Error4_SWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error4_inD9710(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D04000
+    D2Error4_SWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D04000
 };
-struct D2Error4_inDA160
+struct D2Error4_DOUBLESWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error4_inDA160(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140D03C60
+    D2Error4_DOUBLESWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140D03C60
 };
-struct D2Error4_inE0350
+struct D2Error4_UseItem
 {
     void* ap00[2];                          // 0x00
 
-    D2Error4_inE0350(D2GameStrc*& ptGame, UNIT*& hPlayer);   // 0x0000000140D01710
+    D2Error4_UseItem(D2GameStrc*& ptGame, UNIT*& hPlayer);   // 0x0000000140D01710
 };
-struct D2Error4_inEA8D0
+struct D2Error4_GRIDHIREABLETRANSACTION
 {
     void* ap00[3];                          // 0x00
 
-    D2Error4_inEA8D0(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDHIREABLETRANSACTION& command);   // 0x0000000140D073D0
+    D2Error4_GRIDHIREABLETRANSACTION(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDHIREABLETRANSACTION& command);   // 0x0000000140D073D0
 };
-struct D2Error4_inEB600
+struct D2Error4_GRIDTOBELT
 {
     void* ap00[3];                          // 0x00
 
-    D2Error4_inEB600(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBELT& command);   // 0x0000000140D09700
+    D2Error4_GRIDTOBELT(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBELT& command);   // 0x0000000140D09700
 };
-struct D2Error4_inEBC30
+struct D2Error4_BELTTOGRIDORGROUND
 {
     void* ap00[3];                          // 0x00
 
-    D2Error4_inEBC30(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BELTTOGRIDORGROUND& command);   // 0x0000000140D08710
+    D2Error4_BELTTOGRIDORGROUND(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BELTTOGRIDORGROUND& command);   // 0x0000000140D08710
 };
-struct D2Error4_inEC840
+struct D2Error4_POPULATEBELT
 {
     void* ap00[4];                          // 0x00
 
-    D2Error4_inEC840(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_POPULATEBELT& command, int& nIndex);   // 0x0000000140CFF4D0
+    D2Error4_POPULATEBELT(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_POPULATEBELT& command, int& nIndex);   // 0x0000000140CFF4D0
 };
-struct D2Error4_inED070
+struct D2Error4_GRIDTOGRID
 {
     void* ap00[3];                          // 0x00
 
-    D2Error4_inED070(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOGRID& command);   // 0x0000000140D07270
+    D2Error4_GRIDTOGRID(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOGRID& command);   // 0x0000000140D07270
 };
 struct D2Error5
 {
@@ -4065,77 +4000,77 @@ struct D2Error5
 
     D2Error5(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_OPERATEITEMTOCUBE& command);   // 0x0000000140D01590
 };
-struct D2Error5_inD5F10
+struct D2Error5_GRIDSHAREDSTASHTRANSACTION
 {
     void* ap00[3];                          // 0x00
 
-    D2Error5_inD5F10(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDSHAREDSTASHTRANSACTION& command);   // 0x0000000140CFF410
+    D2Error5_GRIDSHAREDSTASHTRANSACTION(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDSHAREDSTASHTRANSACTION& command);   // 0x0000000140CFF410
 };
-struct D2Error5_inD7090
+struct D2Error5_GRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error5_inD7090(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODY& command);   // 0x0000000140D03200
+    D2Error5_GRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODY& command);   // 0x0000000140D03200
 };
-struct D2Error5_inD7820
+struct D2Error5_GRIDTOBODYRMVOPP
 {
     void* ap00[3];                          // 0x00
 
-    D2Error5_inD7820(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140D06DA0
+    D2Error5_GRIDTOBODYRMVOPP(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140D06DA0
 };
-struct D2Error5_inD8280
+struct D2Error5_BODYTOGRID
 {
     void* ap00[3];                          // 0x00
 
-    D2Error5_inD8280(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYTOGRID& command);   // 0x0000000140D095E0
+    D2Error5_BODYTOGRID(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYTOGRID& command);   // 0x0000000140D095E0
 };
-struct D2Error5_inD9710
+struct D2Error5_SWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error5_inD9710(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D06A30
+    D2Error5_SWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D06A30
 };
-struct D2Error5_inDA160
+struct D2Error5_DOUBLESWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error5_inDA160(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140D08500
+    D2Error5_DOUBLESWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140D08500
 };
-struct D2Error5_inE0350
+struct D2Error5_UseItem
 {
     void* ap00[2];                          // 0x00
 
-    D2Error5_inE0350(D2GameStrc*& ptGame, UNIT*& hPlayer);   // 0x0000000140D09480
+    D2Error5_UseItem(D2GameStrc*& ptGame, UNIT*& hPlayer);   // 0x0000000140D09480
 };
-struct D2Error5_inEA8D0
+struct D2Error5_GRIDHIREABLETRANSACTION
 {
     void* ap00[3];                          // 0x00
 
-    D2Error5_inEA8D0(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDHIREABLETRANSACTION& command);   // 0x0000000140D009B0
+    D2Error5_GRIDHIREABLETRANSACTION(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDHIREABLETRANSACTION& command);   // 0x0000000140D009B0
 };
-struct D2Error5_inEB600
+struct D2Error5_GRIDTOBELT
 {
     void* ap00[3];                          // 0x00
 
-    D2Error5_inEB600(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBELT& command);   // 0x0000000140D05B60
+    D2Error5_GRIDTOBELT(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBELT& command);   // 0x0000000140D05B60
 };
-struct D2Error5_inEBC30
+struct D2Error5_BELTTOGRIDORGROUND
 {
     void* ap00[3];                          // 0x00
 
-    D2Error5_inEBC30(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BELTTOGRIDORGROUND& command);   // 0x0000000140D0A020
+    D2Error5_BELTTOGRIDORGROUND(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BELTTOGRIDORGROUND& command);   // 0x0000000140D0A020
 };
-struct D2Error5_inEC840
+struct D2Error5_POPULATEBELT
 {
     void* ap00[4];                          // 0x00
 
-    D2Error5_inEC840(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_POPULATEBELT& command, int& nIndex);   // 0x0000000140D029A0
+    D2Error5_POPULATEBELT(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_POPULATEBELT& command, int& nIndex);   // 0x0000000140D029A0
 };
-struct D2Error5_inED070
+struct D2Error5_GRIDTOGRID
 {
     void* ap00[3];                          // 0x00
 
-    D2Error5_inED070(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOGRID& command);   // 0x0000000140CFF7A0
+    D2Error5_GRIDTOGRID(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOGRID& command);   // 0x0000000140CFF7A0
 };
 struct D2Error6
 {
@@ -4143,71 +4078,71 @@ struct D2Error6
 
     D2Error6(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_OPERATEITEMTOCUBE& command);   // 0x0000000140D03320
 };
-struct D2Error6_inD5F10
+struct D2Error6_GRIDSHAREDSTASHTRANSACTION
 {
     void* ap00[3];                          // 0x00
 
-    D2Error6_inD5F10(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDSHAREDSTASHTRANSACTION& command);   // 0x0000000140D01D80
+    D2Error6_GRIDSHAREDSTASHTRANSACTION(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDSHAREDSTASHTRANSACTION& command);   // 0x0000000140D01D80
 };
-struct D2Error6_inD7090
+struct D2Error6_GRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error6_inD7090(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODY& command);   // 0x0000000140D05180
+    D2Error6_GRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODY& command);   // 0x0000000140D05180
 };
-struct D2Error6_inD7820
+struct D2Error6_GRIDTOBODYRMVOPP
 {
     void* ap00[3];                          // 0x00
 
-    D2Error6_inD7820(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140CFE8F0
+    D2Error6_GRIDTOBODYRMVOPP(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140CFE8F0
 };
-struct D2Error6_inD8280
+struct D2Error6_BODYTOGRID
 {
     void* ap00[3];                          // 0x00
 
-    D2Error6_inD8280(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYTOGRID& command);   // 0x0000000140CFF2F0
+    D2Error6_BODYTOGRID(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYTOGRID& command);   // 0x0000000140CFF2F0
 };
-struct D2Error6_inD9710
+struct D2Error6_SWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error6_inD9710(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D07EA0
+    D2Error6_SWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D07EA0
 };
-struct D2Error6_inDA160
+struct D2Error6_DOUBLESWAPGRIDTOBODY
 {
     void* ap00[5];                          // 0x00
 
-    D2Error6_inDA160(D2GameStrc*& ptGame, UNIT*& hPlayer, D2ThreeItemsStrc& tItems, D2ItemPlaceStrc_inDA160 (&atFrom)[3], int& nError);   // 0x0000000140D08270
+    D2Error6_DOUBLESWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2ThreeItemsStrc& tItems, D2ItemPlaceStrc (&atFrom)[3], int& nError);   // 0x0000000140D08270
 };
-struct D2Error6_inE0350
+struct D2Error6_UseItem
 {
     void* ap00[3];                          // 0x00
 
-    D2Error6_inE0350(D2GameStrc*& ptGame, UNIT*& hPlayer, D2UseItemStrc*& ptCommand);   // 0x0000000140D04DD0
+    D2Error6_UseItem(D2GameStrc*& ptGame, UNIT*& hPlayer, D2UseItemStrc*& ptCommand);   // 0x0000000140D04DD0
 };
-struct D2Error6_inEA8D0
+struct D2Error6_GRIDHIREABLETRANSACTION
 {
     void* ap00[3];                          // 0x00
 
-    D2Error6_inEA8D0(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDHIREABLETRANSACTION& command);   // 0x0000000140D01850
+    D2Error6_GRIDHIREABLETRANSACTION(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDHIREABLETRANSACTION& command);   // 0x0000000140D01850
 };
-struct D2Error6_inEB600
+struct D2Error6_GRIDTOBELT
 {
     void* ap00[3];                          // 0x00
 
-    D2Error6_inEB600(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBELT& command);   // 0x0000000140D05FE0
+    D2Error6_GRIDTOBELT(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBELT& command);   // 0x0000000140D05FE0
 };
-struct D2Error6_inEBC30
+struct D2Error6_BELTTOGRIDORGROUND
 {
     void* ap00[3];                          // 0x00
 
-    D2Error6_inEBC30(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BELTTOGRIDORGROUND& command);   // 0x0000000140D07C50
+    D2Error6_BELTTOGRIDORGROUND(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BELTTOGRIDORGROUND& command);   // 0x0000000140D07C50
 };
-struct D2Error6_inEC840
+struct D2Error6_POPULATEBELT
 {
     void* ap00[4];                          // 0x00
 
-    D2Error6_inEC840(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_POPULATEBELT& command, int& nIndex);   // 0x0000000140D05AF0
+    D2Error6_POPULATEBELT(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_POPULATEBELT& command, int& nIndex);   // 0x0000000140D05AF0
 };
 struct D2Error7
 {
@@ -4215,71 +4150,71 @@ struct D2Error7
 
     D2Error7(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_OPERATEITEMTOCUBE& command);   // 0x0000000140D091B0
 };
-struct D2Error7_inD5F10
+struct D2Error7_GRIDSHAREDSTASHTRANSACTION
 {
     void* ap00[3];                          // 0x00
 
-    D2Error7_inD5F10(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDSHAREDSTASHTRANSACTION& command);   // 0x0000000140D04120
+    D2Error7_GRIDSHAREDSTASHTRANSACTION(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDSHAREDSTASHTRANSACTION& command);   // 0x0000000140D04120
 };
-struct D2Error7_inD7090
+struct D2Error7_GRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error7_inD7090(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODY& command);   // 0x0000000140D06C40
+    D2Error7_GRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODY& command);   // 0x0000000140D06C40
 };
-struct D2Error7_inD7820
+struct D2Error7_GRIDTOBODYRMVOPP
 {
     void* ap00[3];                          // 0x00
 
-    D2Error7_inD7820(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140D09E30
+    D2Error7_GRIDTOBODYRMVOPP(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140D09E30
 };
-struct D2Error7_inD8280
+struct D2Error7_BODYTOGRID
 {
     void* ap00[3];                          // 0x00
 
-    D2Error7_inD8280(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYTOGRID& command);   // 0x0000000140D088B0
+    D2Error7_BODYTOGRID(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYTOGRID& command);   // 0x0000000140D088B0
 };
-struct D2Error7_inD9710
+struct D2Error7_SWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error7_inD9710(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D0A340
+    D2Error7_SWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D0A340
 };
-struct D2Error7_inDA160
+struct D2Error7_DOUBLESWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error7_inDA160(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140CFE400
+    D2Error7_DOUBLESWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140CFE400
 };
-struct D2Error7_inE0350
+struct D2Error7_UseItem
 {
     void* ap00[3];                          // 0x00
 
-    D2Error7_inE0350(D2GameStrc*& ptGame, UNIT*& hPlayer, D2UseItemStrc*& ptCommand);   // 0x0000000140D055D0
+    D2Error7_UseItem(D2GameStrc*& ptGame, UNIT*& hPlayer, D2UseItemStrc*& ptCommand);   // 0x0000000140D055D0
 };
-struct D2Error7_inEA8D0
+struct D2Error7_GRIDHIREABLETRANSACTION
 {
     void* ap00[3];                          // 0x00
 
-    D2Error7_inEA8D0(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDHIREABLETRANSACTION& command);   // 0x0000000140D03E10
+    D2Error7_GRIDHIREABLETRANSACTION(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDHIREABLETRANSACTION& command);   // 0x0000000140D03E10
 };
-struct D2Error7_inEB600
+struct D2Error7_GRIDTOBELT
 {
     void* ap00[3];                          // 0x00
 
-    D2Error7_inEB600(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBELT& command);   // 0x0000000140D08AA0
+    D2Error7_GRIDTOBELT(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBELT& command);   // 0x0000000140D08AA0
 };
-struct D2Error7_inEBC30
+struct D2Error7_BELTTOGRIDORGROUND
 {
     void* ap00[3];                          // 0x00
 
-    D2Error7_inEBC30(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BELTTOGRIDORGROUND& command);   // 0x0000000140D036E0
+    D2Error7_BELTTOGRIDORGROUND(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BELTTOGRIDORGROUND& command);   // 0x0000000140D036E0
 };
-struct D2Error7_inEC840
+struct D2Error7_POPULATEBELT
 {
     void* ap00[4];                          // 0x00
 
-    D2Error7_inEC840(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_POPULATEBELT& command, int& nIndex);   // 0x0000000140D03870
+    D2Error7_POPULATEBELT(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_POPULATEBELT& command, int& nIndex);   // 0x0000000140D03870
 };
 struct D2Error8
 {
@@ -4287,71 +4222,71 @@ struct D2Error8
 
     D2Error8(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_OPERATEITEMTOCUBE& command);   // 0x0000000140D030D0
 };
-struct D2Error8_inD5F10
+struct D2Error8_GRIDSHAREDSTASHTRANSACTION
 {
     void* ap00[3];                          // 0x00
 
-    D2Error8_inD5F10(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDSHAREDSTASHTRANSACTION& command);   // 0x0000000140D09280
+    D2Error8_GRIDSHAREDSTASHTRANSACTION(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDSHAREDSTASHTRANSACTION& command);   // 0x0000000140D09280
 };
-struct D2Error8_inD7090
+struct D2Error8_GRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error8_inD7090(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODY& command);   // 0x0000000140D023A0
+    D2Error8_GRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODY& command);   // 0x0000000140D023A0
 };
-struct D2Error8_inD7820
+struct D2Error8_GRIDTOBODYRMVOPP
 {
     void* ap00[5];                          // 0x00
 
-    D2Error8_inD7820(D2GameStrc*& ptGame, UNIT*& hPlayer, int (&anItems)[2], D2CCmd_GRIDTOBODYRMVOPP& command, D2ItemPlaceStrc_inD7820 (&atFrom)[2]);   // 0x0000000140CFFBD0
+    D2Error8_GRIDTOBODYRMVOPP(D2GameStrc*& ptGame, UNIT*& hPlayer, int (&anItems)[2], D2CCmd_GRIDTOBODYRMVOPP& command, D2ItemPlaceStrc (&atFrom)[2]);   // 0x0000000140CFFBD0
 };
-struct D2Error8_inD8280
+struct D2Error8_BODYTOGRID
 {
     void* ap00[3];                          // 0x00
 
-    D2Error8_inD8280(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYTOGRID& command);   // 0x0000000140D03130
+    D2Error8_BODYTOGRID(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYTOGRID& command);   // 0x0000000140D03130
 };
-struct D2Error8_inD9710
+struct D2Error8_SWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error8_inD9710(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D02820
+    D2Error8_SWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D02820
 };
-struct D2Error8_inDA160
+struct D2Error8_DOUBLESWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error8_inDA160(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140D05CF0
+    D2Error8_DOUBLESWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140D05CF0
 };
-struct D2Error8_inE0350
+struct D2Error8_UseItem
 {
     void* ap00[3];                          // 0x00
 
-    D2Error8_inE0350(D2GameStrc*& ptGame, UNIT*& hPlayer, D2UseItemStrc*& ptCommand);   // 0x0000000140D081D0
+    D2Error8_UseItem(D2GameStrc*& ptGame, UNIT*& hPlayer, D2UseItemStrc*& ptCommand);   // 0x0000000140D081D0
 };
-struct D2Error8_inEA8D0
+struct D2Error8_GRIDHIREABLETRANSACTION
 {
     void* ap00[3];                          // 0x00
 
-    D2Error8_inEA8D0(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDHIREABLETRANSACTION& command);   // 0x0000000140D05630
+    D2Error8_GRIDHIREABLETRANSACTION(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDHIREABLETRANSACTION& command);   // 0x0000000140D05630
 };
-struct D2Error8_inEB600
+struct D2Error8_GRIDTOBELT
 {
     void* ap00[3];                          // 0x00
 
-    D2Error8_inEB600(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBELT& command);   // 0x0000000140D084A0
+    D2Error8_GRIDTOBELT(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBELT& command);   // 0x0000000140D084A0
 };
-struct D2Error8_inEBC30
+struct D2Error8_BELTTOGRIDORGROUND
 {
     void* ap00[3];                          // 0x00
 
-    D2Error8_inEBC30(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BELTTOGRIDORGROUND& command);   // 0x0000000140D00A70
+    D2Error8_BELTTOGRIDORGROUND(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BELTTOGRIDORGROUND& command);   // 0x0000000140D00A70
 };
-struct D2Error8_inEC840
+struct D2Error8_POPULATEBELT
 {
     void* ap00[4];                          // 0x00
 
-    D2Error8_inEC840(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_POPULATEBELT& command, int& nIndex);   // 0x0000000140D01D10
+    D2Error8_POPULATEBELT(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_POPULATEBELT& command, int& nIndex);   // 0x0000000140D01D10
 };
 struct D2Error9
 {
@@ -4359,65 +4294,65 @@ struct D2Error9
 
     D2Error9(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_OPERATEITEMTOCUBE& command);   // 0x0000000140D04C40
 };
-struct D2Error9_inD5F10
+struct D2Error9_GRIDSHAREDSTASHTRANSACTION
 {
     void* ap00[3];                          // 0x00
 
-    D2Error9_inD5F10(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDSHAREDSTASHTRANSACTION& command);   // 0x0000000140D087D0
+    D2Error9_GRIDSHAREDSTASHTRANSACTION(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDSHAREDSTASHTRANSACTION& command);   // 0x0000000140D087D0
 };
-struct D2Error9_inD7090
+struct D2Error9_GRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error9_inD7090(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODY& command);   // 0x0000000140CFF600
+    D2Error9_GRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODY& command);   // 0x0000000140CFF600
 };
-struct D2Error9_inD7820
+struct D2Error9_GRIDTOBODYRMVOPP
 {
     void* ap00[3];                          // 0x00
 
-    D2Error9_inD7820(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140D049F0
+    D2Error9_GRIDTOBODYRMVOPP(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDTOBODYRMVOPP& command);   // 0x0000000140D049F0
 };
-struct D2Error9_inD8280
+struct D2Error9_BODYTOGRID
 {
     void* ap00[3];                          // 0x00
 
-    D2Error9_inD8280(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYTOGRID& command);   // 0x0000000140CFEFF0
+    D2Error9_BODYTOGRID(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYTOGRID& command);   // 0x0000000140CFEFF0
 };
-struct D2Error9_inD9710
+struct D2Error9_SWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error9_inD9710(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D05400
+    D2Error9_SWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPGRIDTOBODY& command);   // 0x0000000140D05400
 };
-struct D2Error9_inDA160
+struct D2Error9_DOUBLESWAPGRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2Error9_inDA160(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140CFF6C0
+    D2Error9_DOUBLESWAPGRIDTOBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DOUBLESWAPGRIDTOBODY (&command)[1]);   // 0x0000000140CFF6C0
 };
-struct D2Error9_inE0350
+struct D2Error9_UseItem
 {
     void* ap00[3];                          // 0x00
 
-    D2Error9_inE0350(D2GameStrc*& ptGame, UNIT*& hPlayer, D2UseItemStrc*& ptCommand);   // 0x0000000140D06650
+    D2Error9_UseItem(D2GameStrc*& ptGame, UNIT*& hPlayer, D2UseItemStrc*& ptCommand);   // 0x0000000140D06650
 };
-struct D2Error9_inEA8D0
+struct D2Error9_GRIDHIREABLETRANSACTION
 {
     void* ap00[3];                          // 0x00
 
-    D2Error9_inEA8D0(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDHIREABLETRANSACTION& command);   // 0x0000000140D09B70
+    D2Error9_GRIDHIREABLETRANSACTION(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_GRIDHIREABLETRANSACTION& command);   // 0x0000000140D09B70
 };
-struct D2Error9_inEBC30
+struct D2Error9_BELTTOGRIDORGROUND
 {
     void* ap00[3];                          // 0x00
 
-    D2Error9_inEBC30(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BELTTOGRIDORGROUND& command);   // 0x0000000140D069D0
+    D2Error9_BELTTOGRIDORGROUND(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BELTTOGRIDORGROUND& command);   // 0x0000000140D069D0
 };
-struct D2Error9_inEC840
+struct D2Error9_POPULATEBELT
 {
     void* ap00[3];                          // 0x00
 
-    D2Error9_inEC840(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_POPULATEBELT& command);   // 0x0000000140D016B0
+    D2Error9_POPULATEBELT(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_POPULATEBELT& command);   // 0x0000000140D016B0
 };
 struct D2EventClockStrc
 {
@@ -4475,215 +4410,190 @@ struct D2GameConfigStrc
     virtual void Slot48();
     virtual bool IsEnabled(const D2ConfigId& tId);
 };
-struct D2GameStrc_in15180
-{
-    char _unk0x000[0x1AAB0];
-    D2GameConfigPtr ptConfig;               // 0x1AAB0
-};
-struct D2GameStrc_in31D10
-{
-    char _unk0x000[0x1AAB0];
-    D2GameConfigPtr ptConfig;               // 0x1AAB0
-};
-struct D2GameStrc_in43A00
-{
-    char _unk0x000[0x1AAB0];
-    D2GameConfigPtr ptConfig;               // 0x1AAB0
-};
-struct D2GameStrc_in4CD90
-{
-    char _unk0x000[0x1AAB0];
-    D2GameConfigPtr ptConfig;               // 0x1AAB0
-};
-struct D2GameStrc_in6C280
-{
-    char _unk0x000[0x1AAB0];
-    D2GameConfigPtr ptConfig;               // 0x1AAB0
-};
 struct D2GetError
 {
     void* ap00[4];                          // 0x00
 
     D2GetError(D2GameStrc*& ptGame, UNIT*& hPlayer, int& nItemId, int& nUnitId);   // 0x0000000140D06B00
 };
-struct D2UndoA_inCD7E0
+struct D2UndoA
 {
     void* ap00[4];                          // 0x00
 
-    D2UndoA_inCD7E0(UNIT*&, D2ItemPlaceStrc_inCD7E0*&, int*&, const unsigned long long&);   // 0x0000000140D098A0
+    D2UndoA(UNIT*&, D2ItemPlaceStrc*&, int*&, const unsigned long long&);   // 0x0000000140D098A0
 };
-struct D2GuardA_inCD7E0
+struct D2GuardA
 {
-    D2UndoA_inCD7E0 tUndo;                         // 0x00
+    D2UndoA tUndo;                         // 0x00
     bool bActive;                           // 0x20
 
-    D2GuardA_inCD7E0(D2UndoA_inCD7E0&& tUndo);   // 0x0000000140CFCED0
-    ~D2GuardA_inCD7E0();   // 0x0000000140D0BDF0
+    D2GuardA(D2UndoA&& tUndo);   // 0x0000000140CFCED0
+    ~D2GuardA();   // 0x0000000140D0BDF0
     void Dismiss();   // 0x0000000140D75860
 };
-struct D2UndoA_inD1E40
+struct D2UndoA_SWAPITEMSHAREDSTASH
 {
     void* ap00[3];                          // 0x00
 
-    D2UndoA_inD1E40(UNIT*&, D2ItemPlaceStrc_inD1E40 (&)[1], int (&)[1]);   // 0x0000000140CFEAF0
+    D2UndoA_SWAPITEMSHAREDSTASH(UNIT*&, D2ItemPlaceStrc (&)[1], int (&)[1]);   // 0x0000000140CFEAF0
 };
-struct D2GuardA_inD1E40
+struct D2GuardA_SWAPITEMSHAREDSTASH
 {
-    D2UndoA_inD1E40 tUndo;                         // 0x00
+    D2UndoA_SWAPITEMSHAREDSTASH tUndo;                         // 0x00
     bool bActive;                           // 0x18
 
-    D2GuardA_inD1E40(D2UndoA_inD1E40&& tUndo);   // 0x0000000140CFC750
-    ~D2GuardA_inD1E40();   // 0x0000000140D0B670
+    D2GuardA_SWAPITEMSHAREDSTASH(D2UndoA_SWAPITEMSHAREDSTASH&& tUndo);   // 0x0000000140CFC750
+    ~D2GuardA_SWAPITEMSHAREDSTASH();   // 0x0000000140D0B670
     void Dismiss();   // 0x0000000140D754A0
 };
-struct D2UndoA_inD7090
+struct D2UndoA_GRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2UndoA_inD7090(UNIT*&, D2ItemPlaceStrc_inD7090&, int (&)[1]);   // 0x0000000140D08E40
+    D2UndoA_GRIDTOBODY(UNIT*&, D2ItemPlaceStrc&, int (&)[1]);   // 0x0000000140D08E40
 };
-struct D2GuardA_inD7090
+struct D2GuardA_GRIDTOBODY
 {
-    D2UndoA_inD7090 tUndo;                         // 0x00
+    D2UndoA_GRIDTOBODY tUndo;                         // 0x00
     bool bActive;                           // 0x18
 
-    D2GuardA_inD7090(D2UndoA_inD7090&& tUndo);   // 0x0000000140CFCE10
-    ~D2GuardA_inD7090();   // 0x0000000140D0BD30
+    D2GuardA_GRIDTOBODY(D2UndoA_GRIDTOBODY&& tUndo);   // 0x0000000140CFCE10
+    ~D2GuardA_GRIDTOBODY();   // 0x0000000140D0BD30
     void Dismiss();   // 0x0000000140D75800
 };
-struct D2UndoA_inEA8D0
+struct D2UndoA_GRIDHIREABLETRANSACTION
 {
     void* ap00[4];                          // 0x00
 
-    D2UndoA_inEA8D0(UNIT*&, D2ItemPlaceStrc_inEA8D0 (&)[1], int (&)[1], unsigned long long&);   // 0x0000000140D03190
+    D2UndoA_GRIDHIREABLETRANSACTION(UNIT*&, D2ItemPlaceStrc (&)[1], int (&)[1], unsigned long long&);   // 0x0000000140D03190
 };
-struct D2GuardA_inEA8D0
+struct D2GuardA_GRIDHIREABLETRANSACTION
 {
-    D2UndoA_inEA8D0 tUndo;                         // 0x00
+    D2UndoA_GRIDHIREABLETRANSACTION tUndo;                         // 0x00
     bool bActive;                           // 0x20
 
-    D2GuardA_inEA8D0(D2UndoA_inEA8D0&& tUndo);   // 0x0000000140CFCA90
-    ~D2GuardA_inEA8D0();   // 0x0000000140D0B9B0
+    D2GuardA_GRIDHIREABLETRANSACTION(D2UndoA_GRIDHIREABLETRANSACTION&& tUndo);   // 0x0000000140CFCA90
+    ~D2GuardA_GRIDHIREABLETRANSACTION();   // 0x0000000140D0B9B0
     void Dismiss();   // 0x0000000140D75640
 };
-struct D2UndoB_inCD7E0
+struct D2UndoB
 {
     void* ap00[4];                          // 0x00
 
-    D2UndoB_inCD7E0(UNIT*&, D2ItemPlaceStrc_inCD7E0 (&)[2], int*&, const unsigned long long&);   // 0x0000000140D03060
+    D2UndoB(UNIT*&, D2ItemPlaceStrc (&)[2], int*&, const unsigned long long&);   // 0x0000000140D03060
 };
-struct D2GuardB_inCD7E0
+struct D2GuardB
 {
-    D2UndoB_inCD7E0 tUndo;                         // 0x00
+    D2UndoB tUndo;                         // 0x00
     bool bActive;                           // 0x20
 
-    D2GuardB_inCD7E0(D2UndoB_inCD7E0&& tUndo);   // 0x0000000140CFCA50
-    ~D2GuardB_inCD7E0();   // 0x0000000140D0B970
+    D2GuardB(D2UndoB&& tUndo);   // 0x0000000140CFCA50
+    ~D2GuardB();   // 0x0000000140D0B970
     void Dismiss();   // 0x0000000140D75620
 };
-struct D2UndoB_inD1E40
+struct D2UndoB_SWAPITEMSHAREDSTASH
 {
     void* ap00[3];                          // 0x00
 
-    D2UndoB_inD1E40(UNIT*&, D2ItemPlaceStrc_inD1E40 (&)[1], int (&)[1]);   // 0x0000000140D04260
+    D2UndoB_SWAPITEMSHAREDSTASH(UNIT*&, D2ItemPlaceStrc (&)[1], int (&)[1]);   // 0x0000000140D04260
 };
-struct D2GuardB_inD1E40
+struct D2GuardB_SWAPITEMSHAREDSTASH
 {
-    D2UndoB_inD1E40 tUndo;                         // 0x00
+    D2UndoB_SWAPITEMSHAREDSTASH tUndo;                         // 0x00
     bool bActive;                           // 0x18
 
-    D2GuardB_inD1E40(D2UndoB_inD1E40&& tUndo);   // 0x0000000140CFCB50
-    ~D2GuardB_inD1E40();   // 0x0000000140D0BA70
+    D2GuardB_SWAPITEMSHAREDSTASH(D2UndoB_SWAPITEMSHAREDSTASH&& tUndo);   // 0x0000000140CFCB50
+    ~D2GuardB_SWAPITEMSHAREDSTASH();   // 0x0000000140D0BA70
     void Dismiss();   // 0x0000000140D756A0
 };
-struct D2UndoB_inD7090
+struct D2UndoB_GRIDTOBODY
 {
     void* ap00[3];                          // 0x00
 
-    D2UndoB_inD7090(UNIT*&, D2ItemPlaceStrc_inD7090&, int (&)[1]);   // 0x0000000140D07B20
+    D2UndoB_GRIDTOBODY(UNIT*&, D2ItemPlaceStrc&, int (&)[1]);   // 0x0000000140D07B20
 };
-struct D2GuardB_inD7090
+struct D2GuardB_GRIDTOBODY
 {
-    D2UndoB_inD7090 tUndo;                         // 0x00
+    D2UndoB_GRIDTOBODY tUndo;                         // 0x00
     bool bActive;                           // 0x18
 
-    D2GuardB_inD7090(D2UndoB_inD7090&& tUndo);   // 0x0000000140CFCCD0
-    ~D2GuardB_inD7090();   // 0x0000000140D0BBF0
+    D2GuardB_GRIDTOBODY(D2UndoB_GRIDTOBODY&& tUndo);   // 0x0000000140CFCCD0
+    ~D2GuardB_GRIDTOBODY();   // 0x0000000140D0BBF0
     void Dismiss();   // 0x0000000140D75760
 };
-struct D2UndoB_inEA8D0
+struct D2UndoB_GRIDHIREABLETRANSACTION
 {
     void* ap00[4];                          // 0x00
 
-    D2UndoB_inEA8D0(UNIT*&, D2ItemPlaceStrc_inEA8D0&, int (&)[1], unsigned long long&);   // 0x0000000140CFE720
+    D2UndoB_GRIDHIREABLETRANSACTION(UNIT*&, D2ItemPlaceStrc&, int (&)[1], unsigned long long&);   // 0x0000000140CFE720
 };
-struct D2GuardB_inEA8D0
+struct D2GuardB_GRIDHIREABLETRANSACTION
 {
-    D2UndoB_inEA8D0 tUndo;                         // 0x00
+    D2UndoB_GRIDHIREABLETRANSACTION tUndo;                         // 0x00
     bool bActive;                           // 0x20
 
-    D2GuardB_inEA8D0(D2UndoB_inEA8D0&& tUndo);   // 0x0000000140CFC690
-    ~D2GuardB_inEA8D0();   // 0x0000000140D0B5B0
+    D2GuardB_GRIDHIREABLETRANSACTION(D2UndoB_GRIDHIREABLETRANSACTION&& tUndo);   // 0x0000000140CFC690
+    ~D2GuardB_GRIDHIREABLETRANSACTION();   // 0x0000000140D0B5B0
     void Dismiss();   // 0x0000000140D75440
 };
-struct D2UndoC_inCD7E0
+struct D2UndoC
 {
     void* ap00[5];                          // 0x00
 
-    D2UndoC_inCD7E0(UNIT*&, D2ItemPlaceStrc_inCD7E0 (&)[2], D2ItemPlaceStrc_inCD7E0 (&)[2], int*&, const unsigned long long&);   // 0x0000000140D09AF0
+    D2UndoC(UNIT*&, D2ItemPlaceStrc (&)[2], D2ItemPlaceStrc (&)[2], int*&, const unsigned long long&);   // 0x0000000140D09AF0
 };
-struct D2GuardC_inCD7E0
+struct D2GuardC
 {
-    D2UndoC_inCD7E0 tUndo;                         // 0x00
+    D2UndoC tUndo;                         // 0x00
     bool bActive;                           // 0x28
 
-    D2GuardC_inCD7E0(D2UndoC_inCD7E0&& tUndo);   // 0x0000000140CFCF10
-    ~D2GuardC_inCD7E0();   // 0x0000000140D0BE30
+    D2GuardC(D2UndoC&& tUndo);   // 0x0000000140CFCF10
+    ~D2GuardC();   // 0x0000000140D0BE30
     void Dismiss();   // 0x0000000140D75880
 };
-struct D2UndoC_inD1E40
+struct D2UndoC_SWAPITEMSHAREDSTASH
 {
     void* ap00[3];                          // 0x00
 
-    D2UndoC_inD1E40(UNIT*&, D2ItemPlaceStrc_inD1E40 (&)[1], int (&)[1]);   // 0x0000000140CFF3B0
+    D2UndoC_SWAPITEMSHAREDSTASH(UNIT*&, D2ItemPlaceStrc (&)[1], int (&)[1]);   // 0x0000000140CFF3B0
 };
-struct D2GuardC_inD1E40
+struct D2GuardC_SWAPITEMSHAREDSTASH
 {
-    D2UndoC_inD1E40 tUndo;                         // 0x00
+    D2UndoC_SWAPITEMSHAREDSTASH tUndo;                         // 0x00
     bool bActive;                           // 0x18
 
-    D2GuardC_inD1E40(D2UndoC_inD1E40&& tUndo);   // 0x0000000140CFC790
-    ~D2GuardC_inD1E40();   // 0x0000000140D0B6B0
+    D2GuardC_SWAPITEMSHAREDSTASH(D2UndoC_SWAPITEMSHAREDSTASH&& tUndo);   // 0x0000000140CFC790
+    ~D2GuardC_SWAPITEMSHAREDSTASH();   // 0x0000000140D0B6B0
     void Dismiss();   // 0x0000000140D754C0
 };
-struct D2UndoC_inEA8D0
+struct D2UndoC_GRIDHIREABLETRANSACTION
 {
     void* ap00[4];                          // 0x00
 
-    D2UndoC_inEA8D0(UNIT*&, D2ItemPlaceStrc_inEA8D0 (&)[1], int (&)[1], unsigned long long&);   // 0x0000000140D01170
+    D2UndoC_GRIDHIREABLETRANSACTION(UNIT*&, D2ItemPlaceStrc (&)[1], int (&)[1], unsigned long long&);   // 0x0000000140D01170
 };
-struct D2GuardC_inEA8D0
+struct D2GuardC_GRIDHIREABLETRANSACTION
 {
-    D2UndoC_inEA8D0 tUndo;                         // 0x00
+    D2UndoC_GRIDHIREABLETRANSACTION tUndo;                         // 0x00
     bool bActive;                           // 0x20
 
-    D2GuardC_inEA8D0(D2UndoC_inEA8D0&& tUndo);   // 0x0000000140CFC890
-    ~D2GuardC_inEA8D0();   // 0x0000000140D0B7B0
+    D2GuardC_GRIDHIREABLETRANSACTION(D2UndoC_GRIDHIREABLETRANSACTION&& tUndo);   // 0x0000000140CFC890
+    ~D2GuardC_GRIDHIREABLETRANSACTION();   // 0x0000000140D0B7B0
     void Dismiss();   // 0x0000000140D75540
 };
-struct D2UndoD_inCD7E0
+struct D2UndoD
 {
     void* ap00[4];                          // 0x00
 
-    D2UndoD_inCD7E0(UNIT*&, D2ItemPlaceStrc_inCD7E0 (&)[2], int*&, const unsigned long long&);   // 0x0000000140D07CB0
+    D2UndoD(UNIT*&, D2ItemPlaceStrc (&)[2], int*&, const unsigned long long&);   // 0x0000000140D07CB0
 };
-struct D2GuardD_inCD7E0
+struct D2GuardD
 {
-    D2UndoD_inCD7E0 tUndo;                         // 0x00
+    D2UndoD tUndo;                         // 0x00
     bool bActive;                           // 0x20
 
-    D2GuardD_inCD7E0(D2UndoD_inCD7E0&& tUndo);   // 0x0000000140CFCD10
-    ~D2GuardD_inCD7E0();   // 0x0000000140D0BC30
+    D2GuardD(D2UndoD&& tUndo);   // 0x0000000140CFCD10
+    ~D2GuardD();   // 0x0000000140D0BC30
     void Dismiss();   // 0x0000000140D75780
 };
 struct D2UndoMove
@@ -4707,23 +4617,23 @@ struct D2HandError
 
     D2HandError(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_BODYORGRIDTOGROUND& command);   // 0x0000000140D056F0
 };
-struct D2HandError_inD4390
+struct D2HandError_TakeFromStack
 {
     void* ap00[4];                          // 0x00
 
-    D2HandError_inD4390(D2GameStrc*& ptGame, UNIT*& hPlayer, int& nItemId, int& nUnitId);   // 0x0000000140D06A90
+    D2HandError_TakeFromStack(D2GameStrc*& ptGame, UNIT*& hPlayer, int& nItemId, int& nUnitId);   // 0x0000000140D06A90
 };
-struct D2HeightError_inD1E40
+struct D2HeightError
 {
     void* ap00[6];                          // 0x00
 
-    D2HeightError_inD1E40(D2GameStrc*& ptGame, UNIT*& hPlayer, D2ItemPlaceStrc_inD1E40 (&atTo)[1], unsigned char& nHeight, D2ItemPlaceStrc_inD1E40 (&atFrom)[1], unsigned char& nOldHeight);   // 0x0000000140D02270
+    D2HeightError(D2GameStrc*& ptGame, UNIT*& hPlayer, D2ItemPlaceStrc (&atTo)[1], unsigned char& nHeight, D2ItemPlaceStrc (&atFrom)[1], unsigned char& nOldHeight);   // 0x0000000140D02270
 };
-struct D2HeightError_inDAF50
+struct D2HeightError_SWAPITEMINVGRID
 {
     void* ap00[6];                          // 0x00
 
-    D2HeightError_inDAF50(D2GameStrc*& ptGame, UNIT*& hPlayer, D2ItemPlaceStrc_inDAF50 (&atTo)[2], unsigned char& nHeight, D2ItemPlaceStrc_inDAF50 (&atFrom)[2], unsigned char& nBagHeight);   // 0x0000000140D07580
+    D2HeightError_SWAPITEMINVGRID(D2GameStrc*& ptGame, UNIT*& hPlayer, D2ItemPlaceStrc (&atTo)[2], unsigned char& nHeight, D2ItemPlaceStrc (&atFrom)[2], unsigned char& nBagHeight);   // 0x0000000140D07580
 };
 struct D2HireDescStrc
 {
@@ -4736,379 +4646,34 @@ struct D2IsMove
 {
     bool operator()(const D2BeltMoveStrc& tMove) const;
 };
-struct D2ItemCellStrc
-{
-    unsigned short nX;                      // 0x00
-    unsigned short nY;                      // 0x02
-};
-struct D2ItemDropStrc
-{
-    int an00[2];                            // 0x00
-    D2SeedStrc* pSeed;                      // 0x08
-    D2GameStrc* pGame;                      // 0x10
-    int nItemLvl;                           // 0x18
-    char ab1C[0x1E];                        // 0x1C
-    unsigned short wItemFormat;             // 0x3A
-    int bForce;                             // 0x3C
-    int nQuality;                           // 0x40
-    char ab44[0x7C];                        // 0x44
-    unsigned int dwFlags2;                  // 0xC0
-    int anC4[3];                            // 0xC4
-};
 struct D2ItemError
 {
     void* ap00[4];                          // 0x00
 
     D2ItemError(D2GameStrc*& ptGame, UNIT*& hPlayer, int (&anItems)[1], int (&anStashItems)[1]);   // 0x0000000140D03530
 };
-struct D2ItemError_inD3C80
+struct D2ItemError_StackInStash
 {
     void* ap00[4];                          // 0x00
 
-    D2ItemError_inD3C80(D2GameStrc*& ptGame, UNIT*& hPlayer, int& nItemId, int& nUnitId);   // 0x0000000140D04B70
+    D2ItemError_StackInStash(D2GameStrc*& ptGame, UNIT*& hPlayer, int& nItemId, int& nUnitId);   // 0x0000000140D04B70
 };
-struct D2ItemError_inD4390
+struct D2ItemError_TakeFromStack
 {
     void* ap00[4];                          // 0x00
 
-    D2ItemError_inD4390(D2GameStrc*& ptGame, UNIT*& hPlayer, int& nItemId, int& nUnitId);   // 0x0000000140D034C0
+    D2ItemError_TakeFromStack(D2GameStrc*& ptGame, UNIT*& hPlayer, int& nItemId, int& nUnitId);   // 0x0000000140D034C0
 };
-struct D2ItemError_inE5730
+struct D2ItemError_DoQuestService
 {
     void* ap00[4];                          // 0x00
 
-    D2ItemError_inE5730(D2GameStrc*& ptGame, UNIT*& hPlayer, UNIT*& item, D2QuestCommandStrc*& ptCommand);   // 0x0000000140D02510
-};
-struct D2ItemPlaceStrc
-{
-    int nPage;                              // 0x00
-    int nInventory;                         // 0x04
-    int nXY;                                // 0x08
-    int nBodyLoc;                           // 0x0C
-};
-struct D2ItemPlaceStrc_inCD7E0
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inCD7E0();   // 0x0000000140A6A010
-};
-struct D2ItemPlaceStrc_inD1E40
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inD1E40();   // 0x0000000140A6A010
-    D2ItemPlaceStrc_inD1E40(int nPage, D2ItemCellStrc tCell);   // 0x0000000140A6A120
-};
-struct D2ItemPlaceStrc_inD2C30
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inD2C30(UNIT* hItem);   // 0x0000000140A6A180
-};
-struct D2ItemPlaceStrc_inD31E0
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inD31E0();   // 0x0000000140A6A010
-    D2ItemPlaceStrc_inD31E0(unsigned short nCell);   // 0x0000000140A6A0C0
-};
-struct D2ItemPlaceStrc_inD3440
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inD3440();   // 0x0000000140A6A010
-    D2ItemPlaceStrc_inD3440(int nPage, D2ItemCellStrc tCell);   // 0x0000000140A6A120
-};
-struct D2ItemPlaceStrc_inD3C80
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inD3C80(UNIT* hItem);   // 0x0000000140A6A180
-};
-struct D2ItemPlaceStrc_inD4390
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inD4390();   // 0x0000000140A6A010
-    D2ItemPlaceStrc_inD4390(UNIT* hItem);   // 0x0000000140A6A180
-};
-struct D2ItemPlaceStrc_inD5F10
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inD5F10(int nPage, D2ItemCellStrc tCell);   // 0x0000000140A6A120
-};
-struct D2ItemPlaceStrc_inD6B30
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inD6B30();   // 0x0000000140A6A010
-    D2ItemPlaceStrc_inD6B30(int nBodyLoc);   // 0x0000000140A6A060
-};
-struct D2ItemPlaceStrc_inD7090
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inD7090();   // 0x0000000140A6A010
-    D2ItemPlaceStrc_inD7090(int nPage, D2ItemCellStrc tCell);   // 0x0000000140A6A120
-};
-struct D2ItemPlaceStrc_inD7820
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inD7820(int nPage, D2ItemCellStrc tCell);   // 0x0000000140A6A120
-};
-struct D2ItemPlaceStrc_inD8280
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inD8280(int nPage, D2ItemCellStrc tCell);   // 0x0000000140A6A120
-};
-struct D2ItemPlaceStrc_inD8C90
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inD8C90();   // 0x0000000140A6A010
-    D2ItemPlaceStrc_inD8C90(int nBodyLoc);   // 0x0000000140A6A060
-};
-struct D2ItemPlaceStrc_inD8FF0
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inD8FF0();   // 0x0000000140A6A010
-    D2ItemPlaceStrc_inD8FF0(int nPage, D2ItemCellStrc tCell);   // 0x0000000140A6A120
-};
-struct D2ItemPlaceStrc_inD9710
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inD9710(int nPage, D2ItemCellStrc tCell);   // 0x0000000140A6A120
-};
-struct D2ItemPlaceStrc_inDA160
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inDA160();   // 0x0000000140A6A010
-    D2ItemPlaceStrc_inDA160(int nPage, D2ItemCellStrc tCell);   // 0x0000000140A6A120
-};
-struct D2ItemPlaceStrc_inDAF50
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inDAF50();   // 0x0000000140A6A010
-    D2ItemPlaceStrc_inDAF50(int nPage, D2ItemCellStrc tCell);   // 0x0000000140A6A120
-};
-struct D2ItemPlaceStrc_inDB660
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inDB660();   // 0x0000000140A6A010
-};
-struct D2ItemPlaceStrc_inDBDC0
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inDBDC0();   // 0x0000000140A6A010
-    D2ItemPlaceStrc_inDBDC0(int nPage, D2ItemCellStrc tCell);   // 0x0000000140A6A120
-};
-struct D2ItemPlaceStrc_inDFCE0
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inDFCE0();   // 0x0000000140A6A010
-    D2ItemPlaceStrc_inDFCE0(unsigned short nCell);   // 0x0000000140A6A0C0
-};
-struct D2ItemPlaceStrc_inE0070
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inE0070();   // 0x0000000140A6A010
-    D2ItemPlaceStrc_inE0070(unsigned short nCell);   // 0x0000000140A6A0C0
-};
-struct D2ItemPlaceStrc_inE0350
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inE0350();   // 0x0000000140A6A010
-};
-struct D2ItemPlaceStrc_inE3010
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inE3010();   // 0x0000000140A6A010
-    D2ItemPlaceStrc_inE3010(int nPage, D2ItemCellStrc tCell);   // 0x0000000140A6A120
-};
-struct D2ItemPlaceStrc_inE5730
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inE5730();   // 0x0000000140A6A010
-    D2ItemPlaceStrc_inE5730(int nPage, D2ItemCellStrc tCell);   // 0x0000000140A6A120
-};
-struct D2ItemPlaceStrc_inE9400
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inE9400();   // 0x0000000140A6A010
-    D2ItemPlaceStrc_inE9400(int nBodyLoc);   // 0x0000000140A6A060
-};
-struct D2ItemPlaceStrc_inEA8D0
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inEA8D0(int nPage, D2ItemCellStrc tCell);   // 0x0000000140A6A120
-};
-struct D2ItemPlaceStrc_inEB600
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inEB600(int nPage, D2ItemCellStrc tCell);   // 0x0000000140A6A120
-};
-struct D2ItemPlaceStrc_inEBC30
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inEBC30();   // 0x0000000140A6A010
-    D2ItemPlaceStrc_inEBC30(int nPage, D2ItemCellStrc tCell);   // 0x0000000140A6A120
-};
-struct D2ItemPlaceStrc_inEC840
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inEC840();   // 0x0000000140A6A010
-    D2ItemPlaceStrc_inEC840(int nPage, D2ItemCellStrc tCell);   // 0x0000000140A6A120
-};
-struct D2ItemPlaceStrc_inED070
-{
-    int nPage;                              // 0x00
-    int n04;                                // 0x04
-    D2ItemCellStrc tCell;                   // 0x08
-    int n0C;                                // 0x0C
-
-    D2ItemPlaceStrc_inED070(int nPage, D2ItemCellStrc tCell);   // 0x0000000140A6A120
+    D2ItemError_DoQuestService(D2GameStrc*& ptGame, UNIT*& hPlayer, UNIT*& item, D2QuestCommandStrc*& ptCommand);   // 0x0000000140D02510
 };
 struct D2ItemUseTxt
 {
     int n00;                                // 0x00
     int nUses;                              // 0x04
-};
-struct D2ItemsTxt
-{
-    char ac00[1];                           // 0x00
-    char _unk0x01[0x1F];
-    char ac20[1];                           // 0x20
-    char _unk0x21[0x1F];
-    char ac40[1];                           // 0x40
-    char _unk0x41[0x1F];
-    char ac60[1];                           // 0x60
-    char _unk0x61[0x1F];
-    int n80;                                // 0x80
-    int n84;                                // 0x84
-    unsigned int n88;                       // 0x88
-    unsigned int n8C;                       // 0x8C
-    char _unk0x90[0x50];
-    int nE0;                                // 0xE0
-    char _unk0xE4[0x1A];
-    unsigned short nVersion;                // 0xFE
-    char _unk0x100[0xD];
-    unsigned char n10D;                     // 0x10D
-    char _unk0x10E[0x13];
-    unsigned char n121;                     // 0x121
-    char _unk0x122[0x18];
-    unsigned char n13A;                     // 0x13A
-    unsigned char bQuestDifficulty;         // 0x13B
-    char _unk0x13C[0x6];
-    unsigned char n142;                     // 0x142
-    unsigned char bSpawnable;               // 0x143
-    char _unk0x144[0x79];
-    unsigned char n1BD;                     // 0x1BD
 };
 struct D2KindError
 {
@@ -5134,11 +4699,11 @@ struct D2KindError3
 
     D2KindError3(D2GameStrc*& ptGame, UNIT*& hPlayer, D2QuestCommandStrc*& ptCommand);   // 0x0000000140CFF470
 };
-struct D2KindError_inE5730
+struct D2KindError_DoQuestService
 {
     void* ap00[3];                          // 0x00
 
-    D2KindError_inE5730(D2GameStrc*& ptGame, UNIT*& hPlayer, D2QuestCommandStrc*& ptCommand);   // 0x0000000140D07140
+    D2KindError_DoQuestService(D2GameStrc*& ptGame, UNIT*& hPlayer, D2QuestCommandStrc*& ptCommand);   // 0x0000000140D07140
 };
 struct D2LeftError
 {
@@ -5151,13 +4716,6 @@ struct D2LeftSkillError
     void* ap00[4];                          // 0x00
 
     D2LeftSkillError(D2GameStrc*& ptGame, UNIT*& hPlayer, D2SkillStrc*& ptSkill, D2CCmd_WEAPONSWAP& command);   // 0x0000000140D05BC0
-};
-struct D2LevelsTxt
-{
-    char _unk0x00[0xD];
-    unsigned char nAct;                     // 0x0D
-    char _unk0x0E[0xDE];
-    unsigned char nEC;                      // 0xEC
 };
 struct D2MoveError
 {
@@ -5189,53 +4747,53 @@ struct D2MoveError4
 
     D2MoveError4(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPITEMSHAREDSTASH& command);   // 0x0000000140D05320
 };
-struct D2MoveError_inD3C80
+struct D2MoveError_StackInStash
 {
     void* ap00[5];                          // 0x00
 
-    D2MoveError_inD3C80(D2GameStrc*& ptGame, UNIT*& hPlayer, UNIT*& hSource, int& nItemId, int& nUnitId);   // 0x0000000140D01E40
+    D2MoveError_StackInStash(D2GameStrc*& ptGame, UNIT*& hPlayer, UNIT*& hSource, int& nItemId, int& nUnitId);   // 0x0000000140D01E40
 };
-struct D2MoveError_inD6B30
+struct D2MoveError_INSERTRMVOPPITEMBODY
 {
     void* ap00[4];                          // 0x00
 
-    D2MoveError_inD6B30(D2GameStrc*& ptGame, UNIT*& hPlayer, int (&anItems)[2], D2ItemPlaceStrc_inD6B30 (&atPlaces)[2]);   // 0x0000000140D05110
+    D2MoveError_INSERTRMVOPPITEMBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, int (&anItems)[2], D2ItemPlaceStrc (&atPlaces)[2]);   // 0x0000000140D05110
 };
-struct D2MoveError_inD8C90
+struct D2MoveError_SWAPITEMBODY
 {
     void* ap00[4];                          // 0x00
 
-    D2MoveError_inD8C90(D2GameStrc*& ptGame, UNIT*& hPlayer, int (&anItems)[2], D2ItemPlaceStrc_inD8C90 (&atPlaces)[2]);   // 0x0000000140D00280
+    D2MoveError_SWAPITEMBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, int (&anItems)[2], D2ItemPlaceStrc (&atPlaces)[2]);   // 0x0000000140D00280
 };
-struct D2MoveError_inDAF50
+struct D2MoveError_SWAPITEMINVGRID
 {
     void* ap00[5];                          // 0x00
 
-    D2MoveError_inDAF50(D2GameStrc*& ptGame, UNIT*& hPlayer, int (&anItems)[2], D2ItemPlaceStrc_inDAF50 (&atFrom)[2], D2ItemPlaceStrc_inDAF50 (&atTo)[2]);   // 0x0000000140CFF8E0
+    D2MoveError_SWAPITEMINVGRID(D2GameStrc*& ptGame, UNIT*& hPlayer, int (&anItems)[2], D2ItemPlaceStrc (&atFrom)[2], D2ItemPlaceStrc (&atTo)[2]);   // 0x0000000140CFF8E0
 };
-struct D2MoveError_inDBDC0
+struct D2MoveError_STACKITEM
 {
     void* ap00[3];                          // 0x00
 
-    D2MoveError_inDBDC0(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_STACKITEM& command);   // 0x0000000140CFFC50
+    D2MoveError_STACKITEM(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_STACKITEM& command);   // 0x0000000140CFFC50
 };
-struct D2MoveError_inDFCE0
+struct D2MoveError_REMOVEITEMBELT
 {
     void* ap00[3];                          // 0x00
 
-    D2MoveError_inDFCE0(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_REMOVEITEMBELT& command);   // 0x0000000140D059A0
+    D2MoveError_REMOVEITEMBELT(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_REMOVEITEMBELT& command);   // 0x0000000140D059A0
 };
-struct D2MoveError_inE5730
+struct D2MoveError_DoQuestService
 {
     void* ap00[3];                          // 0x00
 
-    D2MoveError_inE5730(D2GameStrc*& ptGame, UNIT*& hPlayer, D2QuestCommandStrc*& ptCommand);   // 0x0000000140D082F0
+    D2MoveError_DoQuestService(D2GameStrc*& ptGame, UNIT*& hPlayer, D2QuestCommandStrc*& ptCommand);   // 0x0000000140D082F0
 };
-struct D2MoveError_inE9400
+struct D2MoveError_WEAPONSWAP
 {
     void* ap00[2];                          // 0x00
 
-    D2MoveError_inE9400(D2GameStrc*& ptGame, UNIT*& hPlayer);   // 0x0000000140D072D0
+    D2MoveError_WEAPONSWAP(D2GameStrc*& ptGame, UNIT*& hPlayer);   // 0x0000000140D072D0
 };
 struct D2MoveKindStrc
 {
@@ -5306,53 +4864,15 @@ struct D2PartyError
 
     D2PartyError(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_PARTYPARAM& command);   // 0x0000000140D019D0
 };
-struct D2PlaceError_inE5730
+struct D2PlaceError
 {
     void* ap00[6];                          // 0x00
 
-    D2PlaceError_inE5730(D2GameStrc*& ptGame, UNIT*& hPlayer, int& nX, int& nY, D2ItemPlaceStrc_inE5730& tTo, D2QuestCommandStrc*& ptCommand);   // 0x0000000140D0A230
+    D2PlaceError(D2GameStrc*& ptGame, UNIT*& hPlayer, int& nX, int& nY, D2ItemPlaceStrc& tTo, D2QuestCommandStrc*& ptCommand);   // 0x0000000140D0A230
 };
-struct D2PlaceLess_inDB660
+struct D2PlaceLess
 {
-    bool operator()(const D2ItemPlaceStrc_inDB660& tFirst, const D2ItemPlaceStrc_inDB660& tSecond) const;   // 0x0000000140CF9D80
-};
-struct Object_140BE9080_2
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-};
-struct D2PlayerDataStrc
-{
-    char szName[64];                        // 0x00
-    long long ahQuestRecords[1];            // 0x40
-    char _unk0x48[0x10];
-    D2WaypointDataStrc* pWaypointData[3];   // 0x58
-    char _unk0x70[0x28];
-    D2PlayerPetListStrc* pPetList;          // 0x98
-    int nPortalDestLevelId;                 // 0xA0
-    long long pPlayerIntro[3];              // 0xA8
-    int nIntroCount;                        // 0xC0
-    int nRightSkillId;                      // 0xC4
-    int nLeftSkillId;                       // 0xC8
-    int nRightSkillItemId;                  // 0xCC
-    int nLeftSkillItemId;                   // 0xD0
-    int nSwitchRightSkillId;                // 0xD4
-    int nSwitchLeftSkillId;                 // 0xD8
-    int nSwitchRightSkillItemId;            // 0xDC
-    int nSwitchLeftSkillItemId;             // 0xE0
-    void* pItemStateList;                   // 0xE8
-    char _unk0xF0[0x18];
-    unsigned char n108;                     // 0x108
-    char _unk0x109[0x7];
-    unsigned char nPosHistoryIndex;         // 0x110
-    Object_140BE9080_1* dwLastMoveTick;     // 0x118
-    Object_140BE9080_2 atMoves[1];          // 0x120
-    char _unk0x128[0xCC];
-    int n1F4;                               // 0x1F4
-    char _unk0x1F8[0xC];
-    unsigned char n204;                     // 0x204
-    char _unk0x205[0x3];
-    unsigned char n208;                     // 0x208
+    bool operator()(const D2ItemPlaceStrc& tFirst, const D2ItemPlaceStrc& tSecond) const;   // 0x0000000140CF9D80
 };
 struct D2PlayerError
 {
@@ -5411,11 +4931,11 @@ struct D2RoomError
 
     D2RoomError(D2GameStrc*& ptGame, UNIT*& hPlayer, int& nItemId, int& nUnitId);   // 0x0000000140D04880
 };
-struct D2RoomError_inE5730
+struct D2RoomError_DoQuestService
 {
     void* ap00[3];                          // 0x00
 
-    D2RoomError_inE5730(D2GameStrc*& ptGame, UNIT*& hPlayer, D2QuestCommandStrc*& ptCommand);   // 0x0000000140D01350
+    D2RoomError_DoQuestService(D2GameStrc*& ptGame, UNIT*& hPlayer, D2QuestCommandStrc*& ptCommand);   // 0x0000000140D01350
 };
 struct D2SellCallStrc
 {
@@ -5456,42 +4976,11 @@ struct D2SizeError
 
     D2SizeError(D2GameStrc*& ptGame, UNIT*& hPlayer, UNIT*& hItem, UNIT*& hStashItem);   // 0x0000000140D01B60
 };
-struct D2SizeError_inDAF50
+struct D2SizeError_SWAPITEMINVGRID
 {
     void* ap00[4];                          // 0x00
 
-    D2SizeError_inDAF50(D2GameStrc*& ptGame, UNIT*& hPlayer, UNIT*& hItem, UNIT*& hBagItem);   // 0x0000000140D08100
-};
-struct D2SkillStrc
-{
-    char _unk0x00[0x24];
-    int nParam1;                            // 0x24
-    char _unk0x28[0x8];
-    int n30;                                // 0x30
-};
-struct D2SkillsTxt_inCF5C0
-{
-    char _unk0x00[0x24];
-    unsigned char anFlags[1];               // 0x24
-    char _unk0x25[0xED];
-    char bPetType;                          // 0x112
-    unsigned int dwPetMax;                  // 0x114
-    char _unk0x118[0xF2];
-    short nItemEffect;                      // 0x20A
-    char _unk0x20C[0x30];
-    short n23C;                             // 0x23C
-};
-struct D2SkillsTxt_inCF8C0
-{
-    char _unk0x00[0x24];
-    unsigned char anFlags[1];               // 0x24
-    char _unk0x25[0xED];
-    char bPetType;                          // 0x112
-    unsigned int dwPetMax;                  // 0x114
-    char _unk0x118[0xF2];
-    short nItemEffect;                      // 0x20A
-    char _unk0x20C[0x30];
-    short n23C;                             // 0x23C
+    D2SizeError_SWAPITEMINVGRID(D2GameStrc*& ptGame, UNIT*& hPlayer, UNIT*& hItem, UNIT*& hBagItem);   // 0x0000000140D08100
 };
 struct D2StashError
 {
@@ -5505,23 +4994,23 @@ struct D2StateError
 
     D2StateError(D2GameStrc*& ptGame, UNIT*& hPlayer);   // 0x0000000140CFE6E0
 };
-struct D2SwapError_inDAF50
+struct D2SwapError
 {
     void* ap00[5];                          // 0x00
 
-    D2SwapError_inDAF50(D2GameStrc*& ptGame, UNIT*& hPlayer, int (&anItems)[2], D2ItemPlaceStrc_inDAF50 (&atFrom)[2], D2ItemPlaceStrc_inDAF50 (&atTo)[2]);   // 0x0000000140CFF180
+    D2SwapError(D2GameStrc*& ptGame, UNIT*& hPlayer, int (&anItems)[2], D2ItemPlaceStrc (&atFrom)[2], D2ItemPlaceStrc (&atTo)[2]);   // 0x0000000140CFF180
 };
-struct D2SwapError_inDBDC0
+struct D2SwapError_STACKITEM
 {
     void* ap00[5];                          // 0x00
 
-    D2SwapError_inDBDC0(D2GameStrc*& ptGame, UNIT*& hPlayer, int (&anItems)[2], D2ItemPlaceStrc_inDBDC0 (&atPlaces)[2], int& nError);   // 0x0000000140D09010
+    D2SwapError_STACKITEM(D2GameStrc*& ptGame, UNIT*& hPlayer, int (&anItems)[2], D2ItemPlaceStrc (&atPlaces)[2], int& nError);   // 0x0000000140D09010
 };
-struct D2SwapError_inE0070
+struct D2SwapError_SWAPITEMBELT
 {
     void* ap00[3];                          // 0x00
 
-    D2SwapError_inE0070(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPITEMBELT& command);   // 0x0000000140D038E0
+    D2SwapError_SWAPITEMBELT(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_SWAPITEMBELT& command);   // 0x0000000140D038E0
 };
 struct D2TakeError
 {
@@ -5574,29 +5063,29 @@ struct D2VersionError
 
     D2VersionError(D2GameStrc*& ptGame, UNIT*& hPlayer);   // 0x0000000140D054F0
 };
-struct D2WearError_inD6B30
+struct D2WearError
 {
     void* ap00[4];                          // 0x00
 
-    D2WearError_inD6B30(D2GameStrc*& ptGame, UNIT*& hPlayer, int (&anItems)[2], D2ItemPlaceStrc_inD6B30 (&atPlaces)[2]);   // 0x0000000140D07BE0
+    D2WearError(D2GameStrc*& ptGame, UNIT*& hPlayer, int (&anItems)[2], D2ItemPlaceStrc (&atPlaces)[2]);   // 0x0000000140D07BE0
 };
-struct D2WearError_inD8C90
+struct D2WearError_SWAPITEMBODY
 {
     void* ap00[5];                          // 0x00
 
-    D2WearError_inD8C90(D2GameStrc*& ptGame, UNIT*& hPlayer, int (&anItems)[2], D2ItemPlaceStrc_inD8C90 (&atPlaces)[2], int& nError);   // 0x0000000140CFF720
+    D2WearError_SWAPITEMBODY(D2GameStrc*& ptGame, UNIT*& hPlayer, int (&anItems)[2], D2ItemPlaceStrc (&atPlaces)[2], int& nError);   // 0x0000000140CFF720
 };
-struct D2WidthError_inD1E40
+struct D2WidthError
 {
     void* ap00[6];                          // 0x00
 
-    D2WidthError_inD1E40(D2GameStrc*& ptGame, UNIT*& hPlayer, D2ItemPlaceStrc_inD1E40 (&atTo)[1], unsigned char& nWidth, D2ItemPlaceStrc_inD1E40 (&atFrom)[1], unsigned char& nOldWidth);   // 0x0000000140D04A50
+    D2WidthError(D2GameStrc*& ptGame, UNIT*& hPlayer, D2ItemPlaceStrc (&atTo)[1], unsigned char& nWidth, D2ItemPlaceStrc (&atFrom)[1], unsigned char& nOldWidth);   // 0x0000000140D04A50
 };
-struct D2WidthError_inDAF50
+struct D2WidthError_SWAPITEMINVGRID
 {
     void* ap00[6];                          // 0x00
 
-    D2WidthError_inDAF50(D2GameStrc*& ptGame, UNIT*& hPlayer, D2ItemPlaceStrc_inDAF50 (&atTo)[2], unsigned char& nWidth, D2ItemPlaceStrc_inDAF50 (&atFrom)[2], unsigned char& nBagWidth);   // 0x0000000140D03AA0
+    D2WidthError_SWAPITEMINVGRID(D2GameStrc*& ptGame, UNIT*& hPlayer, D2ItemPlaceStrc (&atTo)[2], unsigned char& nWidth, D2ItemPlaceStrc (&atFrom)[2], unsigned char& nBagWidth);   // 0x0000000140D03AA0
 };
 struct Grid_140CED540 { unsigned short a00[16][16]; };
 struct Group_140CE9FD0_15
@@ -5639,30 +5128,6 @@ struct Interface_140CE4140
     virtual void vf12();
     virtual void vf13();
     virtual void* vf14();
-};
-struct Object_140C9ED20
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
-};
-struct Object_140C9ED20_in16010
-{
-    char _unk0x00[0x5668];
-    int n5668;                              // 0x5668
-    char _unk0x566C[0x15444];
-    unsigned char n1AAB0;                   // 0x1AAB0
-};
-struct Object_140C9ED20_inD17F0
-{
-    char _unk0x00[0x5668];
-    int n5668;                              // 0x5668
-};
-struct Object_140C9ED20_inE4B20
-{
-    char _unk0x00[0x5818];
-    unsigned char n5818;                    // 0x5818
-    char _unk0x5819[0x15297];
-    unsigned char n1AAB0;                   // 0x1AAB0
 };
 struct Object_140CCAE30
 {
@@ -8847,7 +8312,7 @@ struct Object_140D01040
     Object_140D01040_3 t2820;               // 0x2820
 };
 #pragma pack(push, 1)
-struct Object_140D01040_3_inE4B20
+struct Object_140D01040_3_IDENTIFY_TRANSACTION
 {
     char _unk0x00[0x1];
     int n01;                                // 0x01
@@ -8858,7 +8323,7 @@ struct Object_140D01040_3_inE4B20
     char _unk0x15[0x3];
 };
 #pragma pack(pop)
-struct Object_140D01040_inE4B20
+struct Object_140D01040_IDENTIFY_TRANSACTION
 {
     void* _unk0x00[1288];
 };
@@ -8975,7 +8440,7 @@ struct Object_140D0A530
 {
     unsigned char n00;                      // 0x00
 };
-struct Object_140D0A530_inE4B20
+struct Object_140D0A530_IDENTIFY_TRANSACTION
 {
     void* _unk0x00[1024];
 };
@@ -9554,11 +9019,11 @@ struct Object_140D0F910_2
     UNIT** p08;                             // 0x08
     Object_140D0F910_3* p10;                // 0x10
 };
-struct Object_140D0F910_2_inE7180
+struct Object_140D0F910_2_STATCHANGE
 {
     Object_140D0F910_1** p00;               // 0x00
     UNIT** p08;                             // 0x08
-    Object_140D0F910_3_inE7180* p10;                // 0x10
+    Object_140D0F910_3_STATCHANGE* p10;                // 0x10
 };
 #pragma pack(push, 1)
 struct Object_140D0F910_3
@@ -9568,7 +9033,7 @@ struct Object_140D0F910_3
     unsigned short n03;                     // 0x03
 };
 #pragma pack(pop)
-struct Object_140D0F910_3_inE7180
+struct Object_140D0F910_3_STATCHANGE
 {
     char _unk0x00;
     unsigned short n01;
@@ -10436,9 +9901,9 @@ struct Object_140D16010
     char _unk0x00[0x50];
     Fn_140D16010 p50;                       // 0x50
 };
-struct Object_140D16010_1_in16010
+struct Object_140D16010_1
 {
-    Object_140C9ED20_in16010** p00;                 // 0x00
+    D2GameStrc** p00;                 // 0x00
     UNIT** p08;                             // 0x08
     int* p10;                               // 0x10
 };
@@ -11563,7 +11028,7 @@ struct Object_140D1E3D0
 {
     int n00;                                // 0x00
     char _unk0x04[0x4];
-    Object_140C9ED20* p08;                  // 0x08
+    D2GameStrc* p08;                  // 0x08
     char _unk0x10[0x1];
     int n11;                                // 0x11
     int n15;                                // 0x15
@@ -12479,7 +11944,7 @@ struct Object_140D24AA0
 {
     int n00;                                // 0x00
     char _unk0x04[0x4];
-    Object_140C9ED20* p08;                  // 0x08
+    D2GameStrc* p08;                  // 0x08
     unsigned char n10;                      // 0x10
     char _unk0x11[0x7];
     long long n18;                          // 0x18
@@ -23611,7 +23076,7 @@ struct Object_140D76420
 {
     unsigned char n00;                      // 0x00
 };
-struct Object_140D76420_inE4B20
+struct Object_140D76420_IDENTIFY_TRANSACTION
 {
     void* _unk0x00[256];
 };
@@ -23661,46 +23126,18 @@ extern char g_0000000145D54B50[];   // 0x0000000145D54B50
 extern char g_0000000145D495F0[];   // 0x0000000145D495F0
 extern char gszEmptyAssertText[];   // 0x0000000145B8E87C
 
-bool operator!=(const D2ItemPlaceStrc_inD2C30& tFirst, const D2ItemPlaceStrc_inD2C30& tSecond);   // 0x0000000140A6A550
-// iblis: differs the records it compares
-bool operator!=(const D2ItemPlaceStrc_inD5F10& tFirst, const D2ItemPlaceStrc_inD5F10& tSecond);   // 0x0000000140A6A550
-// iblis: differs the records it compares
-bool operator!=(const D2ItemPlaceStrc_inD7090& tFirst, const D2ItemPlaceStrc_inD7090& tSecond);   // 0x0000000140A6A550
-// iblis: differs the records it compares
-bool operator!=(const D2ItemPlaceStrc_inD7820& tFirst, const D2ItemPlaceStrc_inD7820& tSecond);   // 0x0000000140A6A550
-// iblis: differs the records it compares
-bool operator!=(const D2ItemPlaceStrc_inD8280& tFirst, const D2ItemPlaceStrc_inD8280& tSecond);   // 0x0000000140A6A550
-// iblis: differs the records it compares
-bool operator!=(const D2ItemPlaceStrc_inD8FF0& tFirst, const D2ItemPlaceStrc_inD8FF0& tSecond);   // 0x0000000140A6A550
-// iblis: differs the records it compares
-bool operator!=(const D2ItemPlaceStrc_inD9710& tFirst, const D2ItemPlaceStrc_inD9710& tSecond);   // 0x0000000140A6A550
-// iblis: differs the records it compares
-bool operator!=(const D2ItemPlaceStrc_inDA160& tFirst, const D2ItemPlaceStrc_inDA160& tSecond);   // 0x0000000140A6A550
-// iblis: differs the records it compares
-bool operator!=(const D2ItemPlaceStrc_inE0350& tFirst, const D2ItemPlaceStrc_inE0350& tSecond);   // 0x0000000140A6A550
-// iblis: differs the records it compares
-bool operator!=(const D2ItemPlaceStrc_inE3010& tFirst, const D2ItemPlaceStrc_inE3010& tSecond);   // 0x0000000140A6A550
-// iblis: differs the records it compares
-bool operator!=(const D2ItemPlaceStrc_inEA8D0& tFirst, const D2ItemPlaceStrc_inEA8D0& tSecond);   // 0x0000000140A6A550
-// iblis: differs the records it compares
-bool operator!=(const D2ItemPlaceStrc_inEB600& tFirst, const D2ItemPlaceStrc_inEB600& tSecond);   // 0x0000000140A6A550
-// iblis: differs the records it compares
-bool operator!=(const D2ItemPlaceStrc_inEBC30& tFirst, const D2ItemPlaceStrc_inEBC30& tSecond);   // 0x0000000140A6A550
-// iblis: differs the records it compares
-bool operator!=(const D2ItemPlaceStrc_inEC840& tFirst, const D2ItemPlaceStrc_inEC840& tSecond);   // 0x0000000140A6A550
-// iblis: differs the records it compares
-bool operator!=(const D2ItemPlaceStrc_inED070& tFirst, const D2ItemPlaceStrc_inED070& tSecond);   // 0x0000000140A6A550
+bool operator!=(const D2ItemPlaceStrc& tFirst, const D2ItemPlaceStrc& tSecond);   // 0x0000000140A6A550
 // iblis: differs the records it compares
 bool operator!=(const Spot_140CED540&, const Spot_140CED540&);   // 0x0000000140A6A550
 // iblis: differs the records it compares
 namespace By_D3440
 {
-D2ItemPlaceStrc_inD3440 sub_0000000140A6A060(int);   // 0x0000000140A6A060
+D2ItemPlaceStrc sub_0000000140A6A060(int);   // 0x0000000140A6A060
 // iblis: differs it returns the record by value
 }
 namespace By_DBDC0
 {
-D2ItemPlaceStrc_inDBDC0 sub_0000000140A6A060(int);   // 0x0000000140A6A060
+D2ItemPlaceStrc sub_0000000140A6A060(int);   // 0x0000000140A6A060
 // iblis: differs it returns the record by value
 }
 
@@ -23760,7 +23197,7 @@ static void PLRMSG_SendCantDoThat(void* pArg1);
 static int PLRMSG_UseSkillAtPosition(UNIT* pArg1, Object_1409D4600** pArg2, unsigned int nArg3, unsigned int nArg4, int* pArg5, int* pArg6);
 static int sub_0000000140CCF800(void* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, int* pArg6);
 static int sub_0000000140CCF8C0(void* pArg1, void* pArg2, Object_140CCF8C0* pArg3, Object_140CCF8C0_2* pArg4, Object_140CCF8C0_1* pArg5, void*, Object_140CCF8C0_5* pArg7, Object_140CCF8C0_4* pArg8);
-static int sub_0000000140CCFC80(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7);
+static int sub_0000000140CCFC80(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7);
 static int sub_0000000140CCFE30(UNIT* pArg1, void** pArg2, int* pArg3);
 static void sub_0000000140CCFEE0(UNIT* pArg1, void* hSkill);
 static int sub_0000000140CCFFC0(void* pArg1, void* pArg2, unsigned short nArg3, unsigned short nArg4, void* pArg5, void* pArg6);
@@ -23786,8 +23223,8 @@ int Handle_CCMD_ATTACKSKILLID(void* pArg1, void* pArg2, void* pArg3, int nArg4);
 int Handle_CCMD_ATTACKSKILLIDSHIFT(void* pArg1, void* pArg2, void* pArg3, int nArg4);
 int Handle_CCMD_DEBUGCHEAT(void* pArg1, void* pArg2, unsigned long long nArg3, int nArg4);
 int Handle_CCMD_OPERATE_WARP(void* pArg1, void* pArg2, void* pArg3, int nArg4);
-int Handle_CCMD_OPERATE_OBJECT(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3, int nArg4);
-int Handle_CCMD_LOOTCORPSE(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3, int nArg4);
+int Handle_CCMD_OPERATE_OBJECT(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4);
+int Handle_CCMD_LOOTCORPSE(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4);
 int Handle_CCMD_SWAPITEMSHAREDSTASH(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData, int len);
 int Handle_CCMD_OPERATEITEM(void* pArg1, UNIT* pArg2, void* pArg3, int nArg4);
 int Handle_CCMD_OPERATEITEMTOCUBE(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData, int len);
@@ -23830,7 +23267,7 @@ int Handle_CCMD_QUEST_DIALOG(void* pArg1, void* pArg2, void* pArg3, int nArg4);
 int Handle_CCMD_PURCHASE_TRANSACTION(Object_140CE4140_8* pArg1, void* pArg2, void* pArg3, int nArg4);
 int Handle_CCMD_SELL_TRANSACTION(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData, int len);
 void Handle_CCMD_REPAIR_TRANSACTION(void* pArg1, void* pArg2, void* pArg3, int nArg4);
-int Handle_CCMD_IDENTIFY_TRANSACTION(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3, int nArg4);
+int Handle_CCMD_IDENTIFY_TRANSACTION(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4);
 int Handle_CCMD_HIRE_MERCENARY_TRANSACTION(void* pArg1, void* pArg2, void* pArg3, int nArg4);
 int Handle_CCMD_REZZ_MERCENARY_TRANSACTION(void* pArg1, void* pArg2, void* pArg3, int nArg4);
 int Handle_CCMD_TRAVEL(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4);
@@ -24535,8 +23972,8 @@ int UnitSendPlayerDataUpdate(UNIT* hPlayer, UNIT* hClientUnit, int nArg3)
     D2PlayerDataStrc* pLocal22 = UnitGetPlayerInfo(hPlayer);
     if (pLocal22)
     {
-        nLocal21 = *(int*)sub_0000000140547730(&nLocal21, &pLocal22->n204);
-        nLocal21 = *(int*)sub_0000000140547730(&nLocal21, &pLocal22->n208);
+        nLocal21 = *(int*)sub_0000000140547730(&nLocal21, (unsigned char*)&pLocal22->n204);
+        nLocal21 = *(int*)sub_0000000140547730(&nLocal21, (unsigned char*)&pLocal22->n208);
     }
     int nLocal23 = StatsGetCurrentStat(hPlayer, 10, 0) >> 8;
     int nLocal24 = StatsGetCurrentStat(hPlayer, 14, 0);
@@ -24662,7 +24099,7 @@ void sub_0000000140CCBAE0(D2GameStrc* pArg1, void* pArg2, int nArg3)
 // 0x0000000140CCBBA0
 int GameBroadcastSystemMessage(void* pArg0, void* pArg1)
 {
-    return GameIterateClients(pArg0, (void (*)(void*, void*))(int (*)(void*, void*))sub_0000000140CD1040, pArg1, nullptr);
+    return ((int(*)(void*, int (*)(void*, void*), void*, void*))GameIterateClients)(pArg0, (int (*)(void*, void*))sub_0000000140CD1040, pArg1, nullptr);
 }
 
 // 0x0000000140CCBBE0
@@ -25123,21 +24560,21 @@ static int sub_0000000140CCD7E0_SwapItems(UNIT* hUnit, UNIT* hOther, int* pnItem
 {
     const unsigned long long nOne = 1;
     const unsigned long long nTwo = 2;
-    D2ItemPlaceStrc_inCD7E0 atCursor[2] = { D2ItemPlaceStrc_inCD7E0(), (*(D2ItemPlaceStrc_inCD7E0**)&ptPlaces)[1] };
-    D2ItemPlaceStrc_inCD7E0 atSwap[2] = { (*(D2ItemPlaceStrc_inCD7E0**)&ptOtherPlaces)[0], D2ItemPlaceStrc_inCD7E0() };
-    if (!ITEMMODE_MoveItems(hOther, nullptr, (D2ItemPlaceStrc*)(&(*(D2ItemPlaceStrc_inCD7E0**)&ptPlaces)[0]), nullptr, &pnItemIds[0], 0, nOne, false))
+    D2ItemPlaceStrc atCursor[2] = { D2ItemPlaceStrc(), ptPlaces[1] };
+    D2ItemPlaceStrc atSwap[2] = { ptOtherPlaces[0], D2ItemPlaceStrc() };
+    if (!ITEMMODE_MoveItems(hOther, nullptr, &ptPlaces[0], nullptr, &pnItemIds[0], 0, nOne, false))
         return 1;
-    D2GuardA_inCD7E0 tGuardA(D2UndoA_inCD7E0(hOther, (*(D2ItemPlaceStrc_inCD7E0**)&ptPlaces), pnItemIds, nOne));
-    if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inCD7E0*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hUnit, &atCursor[0], &pnItemIds[0], nOne, false))
+    D2GuardA tGuardA(D2UndoA(hOther, ptPlaces, pnItemIds, nOne));
+    if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hUnit, &atCursor[0], &pnItemIds[0], nOne, false))
         return 2;
-    D2GuardB_inCD7E0 tGuardB(D2UndoB_inCD7E0(hUnit, atCursor, pnItemIds, nOne));
-    if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inCD7E0*, D2ItemPlaceStrc_inCD7E0*, int*, unsigned long long, bool))sub_0000000140C664A0)(hUnit, &atCursor[0], &atSwap[0], &pnItemIds[0], nTwo, false))
+    D2GuardB tGuardB(D2UndoB(hUnit, atCursor, pnItemIds, nOne));
+    if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, unsigned long long, bool))sub_0000000140C664A0)(hUnit, &atCursor[0], &atSwap[0], &pnItemIds[0], nTwo, false))
         return 5;
-    D2GuardC_inCD7E0 tGuardC(D2UndoC_inCD7E0(hUnit, atSwap, atCursor, pnItemIds, nTwo));
-    if (!ITEMMODE_MoveItems(hUnit, nullptr, (D2ItemPlaceStrc*)(&atCursor[0]), nullptr, &pnItemIds[1], 0, nOne, false))
+    D2GuardC tGuardC(D2UndoC(hUnit, atSwap, atCursor, pnItemIds, nTwo));
+    if (!ITEMMODE_MoveItems(hUnit, nullptr, &atCursor[0], nullptr, &pnItemIds[1], 0, nOne, false))
         return 3;
-    D2GuardD_inCD7E0 tGuardD(D2UndoD_inCD7E0(hUnit, atCursor, pnItemIds, nOne));
-    if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inCD7E0*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hOther, &(*(D2ItemPlaceStrc_inCD7E0**)&ptOtherPlaces)[1], &pnItemIds[1], nOne, false))
+    D2GuardD tGuardD(D2UndoD(hUnit, atCursor, pnItemIds, nOne));
+    if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hOther, &ptOtherPlaces[1], &pnItemIds[1], nOne, false))
         return 4;
     tGuardD.Dismiss();
     tGuardC.Dismiss();
@@ -25661,7 +25098,7 @@ static int PLRMSG_UseSkillAtPosition(UNIT* pArg1, Object_1409D4600** pArg2, unsi
         return 1;
     }
     int nLocal1 = SKILLS_GetUseState(pArg1, *pArg2);
-    D2SkillsTxt_inCF5C0* pLocal2 = (D2SkillsTxt_inCF5C0*)SKILLS_GetSkillsTxtRecordFromSkill(*pArg2);
+    D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(*pArg2);
     if (!pLocal2)
         return 2;
     switch (nLocal1)
@@ -25669,7 +25106,7 @@ static int PLRMSG_UseSkillAtPosition(UNIT* pArg1, Object_1409D4600** pArg2, unsi
     case 1:
     case 2:
     case 4:
-        if (pLocal2->anFlags[3] & gdwBitMasks[4])
+        if (((unsigned char*)&pLocal2->anFlags)[3] & gdwBitMasks[4])
         {
             *pArg2 = (Object_1409D4600*)sub_00000001409D4A50(pArg1, 0, -1);
             nLocal1 = SKILLS_GetUseState(pArg1, *pArg2);
@@ -25726,7 +25163,7 @@ static int sub_0000000140CCF8C0(void* pArg1, void* pArg2, Object_140CCF8C0* pArg
     case 17:
         return 1;
     }
-    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), pArg5->n00, pArg4->n00);
+    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, pArg5->n00, pArg4->n00);
     if (pLocal1 && StatsGetState((UNIT*)pLocal1, 143))
     {
         void* pLocal2 = SUNIT_GetOwner((D2GameStrc*)pArg1, (UNIT*)pLocal1);
@@ -25748,7 +25185,7 @@ static int sub_0000000140CCF8C0(void* pArg1, void* pArg2, Object_140CCF8C0* pArg
         return nLocal3;
     }
     int nLocal4 = SKILLS_GetUseState((UNIT*)pArg2, (Object_1409D5AE0*)pArg3->p00);
-    D2SkillsTxt_inCF8C0* pLocal5 = (D2SkillsTxt_inCF8C0*)SKILLS_GetSkillsTxtRecordFromSkill(pArg3->p00);
+    D2SkillsTxt* pLocal5 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pArg3->p00);
     if (!pLocal5)
     {
         return 2;
@@ -25759,7 +25196,7 @@ static int sub_0000000140CCF8C0(void* pArg1, void* pArg2, Object_140CCF8C0* pArg
     case 2:
     case 4:
     {
-        if (pLocal5->anFlags[3] & ((int*)gdwBitMasks)[4])
+        if (((unsigned char*)&pLocal5->anFlags)[3] & ((int*)gdwBitMasks)[4])
         {
             pArg3->p00 = sub_00000001409D4A50((UNIT*)pArg2, 0, -1);
             nLocal4 = SKILLS_GetUseState((UNIT*)pArg2, (Object_1409D5AE0*)pArg3->p00);
@@ -25776,7 +25213,7 @@ static int sub_0000000140CCF8C0(void* pArg1, void* pArg2, Object_140CCF8C0* pArg
     {
         return 2;
     }
-    if (!(pLocal5->anFlags[3] & ((int*)gdwBitMasks)[3]))
+    if (!(((unsigned char*)&pLocal5->anFlags)[3] & ((int*)gdwBitMasks)[3]))
     {
         switch (pArg5->n00)
         {
@@ -25804,14 +25241,14 @@ static int sub_0000000140CCF8C0(void* pArg1, void* pArg2, Object_140CCF8C0* pArg
 }
 
 // 0x0000000140CCFC80
-static int sub_0000000140CCFC80(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7)
+static int sub_0000000140CCFC80(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7)
 {
     int nLocal1 = 0;
     int nLocal2 = ((int(*)(void*, void*, void*, void*, void*, int, void*, void*))sub_0000000140CCF8C0)(pArg1, pArg2, &pArg3, &nArg5, &nArg4, nArg6, &nLocal1, &nArg7);
     if (nLocal2 != 0)
         return nLocal2;
     int nLocal3 = 0;
-    UNIT* pLocal4 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)pArg1, nArg4, nArg5);
+    UNIT* pLocal4 = (UNIT*)SUNIT_GetServerUnit(pArg1, nArg4, nArg5);
     if (nArg6 != 0 && pLocal4)
     {
         int nLocal5 = SKILLS_GetSkillRange(pArg2, pArg3);
@@ -25831,7 +25268,7 @@ static int sub_0000000140CCFC80(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg
         }
     }
     if (nLocal3 != 0)
-        return sub_0000000140CCD350((D2GameStrc*)pArg1, pArg2, nArg4, nArg5);
+        return sub_0000000140CCD350(pArg1, pArg2, nArg4, nArg5);
     return ((int(*)(void*, void*, void*, int, int, int, int, int))sub_0000000140BE5800)(pArg1, pArg2, pArg3, nLocal1, nArg4, nArg5, 0, nArg7);
 }
 
@@ -25923,7 +25360,7 @@ static int sub_0000000140CD0200(void* pArg1, UNIT* pArg2, int nArg3, int nArg4, 
     int nLocal3 = sub_0000000140CCFE30(pArg2, &pArg5, &nArg6);
     if (nLocal3 == 0)
     {
-        nLocal3 = sub_0000000140CCFC80((Object_140C9ED20*)pArg1, pArg2, pArg5, nArg3, nArg4, nArg7 == 0 ? 1 : 0, nArg6);
+        nLocal3 = sub_0000000140CCFC80((D2GameStrc*)pArg1, pArg2, pArg5, nArg3, nArg4, nArg7 == 0 ? 1 : 0, nArg6);
     }
     if (nLocal3 != 0)
     {
@@ -26281,20 +25718,20 @@ int Handle_CCMD_OPERATE_WARP(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 }
 
 // 0x0000000140CD1340
-int Handle_CCMD_OPERATE_OBJECT(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
+int Handle_CCMD_OPERATE_OBJECT(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
 {
 #line 2630 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     D2_ASSERT_TEXT((long long)nArg4 == 13, "len == sizeof(command)");
     Object_140CD1340 tLocal1;
     memcpy(&tLocal1, pArg3, nArg4);
-    UNIT* pLocal2 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)pArg1, 2, tLocal1.n01);
+    UNIT* pLocal2 = (UNIT*)SUNIT_GetServerUnit(pArg1, 2, tLocal1.n01);
     if (!pLocal2)
     {
         Object_140CD1340_1 tLocal3;
         return sub_0000000140D1BF90((Object_140D1BF90_2*)sub_0000000140D00100(&tLocal3, &pArg1, &pArg2, &tLocal1));
     }
     int nLocal4 = UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xA4B);
-    unsigned char nLocal5 = pArg1->n106;
+    unsigned char nLocal5 = pArg1->gameVersion;
     Object_140CD1340_2* pLocal6 = (Object_140CD1340_2*)sub_0000000140A82780(nLocal5, (unsigned int)nLocal4);
     if (!pLocal6)
     {
@@ -26311,7 +25748,7 @@ int Handle_CCMD_OPERATE_OBJECT(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3
         Object_140CD1340_5 tLocal9;
         return sub_0000000140D640F0((Object_140D640F0_2*)sub_0000000140D08560(&tLocal9, &pArg1, &pArg2, &pLocal2, &tLocal1));
     }
-    Object_140C9ED20* pLocal10;
+    D2GameStrc* pLocal10;
     UNIT* pLocal11;
     void* pLocal12;
     int nLocal13;
@@ -26319,7 +25756,7 @@ int Handle_CCMD_OPERATE_OBJECT(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3
     {
     case 5:
         pLocal12 = sub_00000001409D4A50(pArg2, 1, -1);
-        if (!pLocal12 || (nLocal13 = SKILLS_GetSkillMode(pLocal12), (pLocal11 = pArg2, (pLocal10 = pArg1, sub_0000000140BE7DA0((D2GameStrc*)pLocal10, pLocal11, nLocal13, pLocal12, 0)))))
+        if (!pLocal12 || (nLocal13 = SKILLS_GetSkillMode(pLocal12), (pLocal11 = pArg2, (pLocal10 = pArg1, sub_0000000140BE7DA0(pLocal10, pLocal11, nLocal13, pLocal12, 0)))))
         {
             Object_140CD1340_6 tLocal14;
             return sub_0000000140D0D360((Object_140D0D360_2*)sub_0000000140CFE560(&tLocal14, &pArg1, &pArg2, &tLocal1));
@@ -26332,7 +25769,7 @@ int Handle_CCMD_OPERATE_OBJECT(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3
     case 50:
     case 66:
     case 71:
-        if (sub_0000000140BE7DA0((D2GameStrc*)pArg1, pArg2, 2, nullptr, 0))
+        if (sub_0000000140BE7DA0(pArg1, pArg2, 2, nullptr, 0))
         {
             Object_140CD1340_7 tLocal15;
             return sub_0000000140D354A0((Object_140D354A0_2*)sub_0000000140D02FA0(&tLocal15, &pArg1, &pArg2, &tLocal1));
@@ -26341,11 +25778,11 @@ int Handle_CCMD_OPERATE_OBJECT(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3
     bool bLocal16 = UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xA66) == 152;
     if (!sub_00000001409FF940(pArg2, pLocal2) && !bLocal16 && UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xA68) != 561)
         return 4;
-    return sub_0000000140E81460((D2GameStrc*)pArg1, pArg2, tLocal1.n01, tLocal1.n09, !bLocal16 ? true : false);
+    return sub_0000000140E81460(pArg1, pArg2, tLocal1.n01, tLocal1.n09, !bLocal16 ? true : false);
 }
 
 // 0x0000000140CD17F0
-int Handle_CCMD_LOOTCORPSE(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
+int Handle_CCMD_LOOTCORPSE(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
 {
 #line 2676 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     D2_ASSERT_TEXT((long long)nArg4 == 9, "len == sizeof(command)");
@@ -26354,7 +25791,7 @@ int Handle_CCMD_LOOTCORPSE(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3, in
     if (UnitIsDead(pArg2) || StatsGetState(pArg2, 54) || ((UNIT*(*)(void*))INVENTORYGetHandItem)(((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xA77)))
     {
         Object_140CD17F0_1 tLocal2;
-        return sub_0000000140D49020((Object_140D49020_2*)sub_0000000140D05530(&tLocal2, &((Object_140C9ED20_inD17F0*)pArg1), &pArg2));
+        return sub_0000000140D49020((Object_140D49020_2*)sub_0000000140D05530(&tLocal2, &pArg1, &pArg2));
     }
     void** pLocal3 = nullptr;
     unsigned int nLocal4 = 0;
@@ -26371,22 +25808,22 @@ int Handle_CCMD_LOOTCORPSE(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3, in
     if (!pLocal5)
     {
         Object_140CD17F0_2 tLocal8;
-        return sub_0000000140D39230((Object_140D39230_2*)sub_0000000140D036A0(&tLocal8, &((Object_140C9ED20_inD17F0*)pArg1), &pArg2));
+        return sub_0000000140D39230((Object_140D39230_2*)sub_0000000140D036A0(&tLocal8, &pArg1, &pArg2));
     }
     if (!sub_00000001409F46F0(pLocal5))
     {
         Object_140CD17F0_3 tLocal9;
-        return sub_0000000140D1C700((Object_140D1C700_2*)sub_0000000140D001C0(&tLocal9, &((Object_140C9ED20_inD17F0*)pArg1), &pArg2));
+        return sub_0000000140D1C700((Object_140D1C700_2*)sub_0000000140D001C0(&tLocal9, &pArg1, &pArg2));
     }
     if ((unsigned int)sub_00000001409A2640(pArg2, pLocal5) > 50)
     {
         Object_140CD17F0_4 tLocal10;
-        return sub_0000000140D5D330((Object_140D5D330_2*)sub_0000000140D078B0(&tLocal10, &((Object_140C9ED20_inD17F0*)pArg1), &pArg2, &pLocal5));
+        return sub_0000000140D5D330((Object_140D5D330_2*)sub_0000000140D078B0(&tLocal10, &pArg1, &pArg2, &pLocal5));
     }
     if (!UnitIsDead(pLocal5) || !StatsGetState(pLocal5, 7))
     {
         Object_140CD17F0_5 tLocal11;
-        return sub_0000000140D1B1A0((Object_140D1B1A0_2*)sub_0000000140CFFF30(&tLocal11, &((Object_140C9ED20_inD17F0*)pArg1), &pArg2, &pLocal5));
+        return sub_0000000140D1B1A0((Object_140D1B1A0_2*)sub_0000000140CFFF30(&tLocal11, &pArg1, &pArg2, &pLocal5));
     }
     if ((unsigned int)sub_00000001409A2640(pArg2, pLocal5) > 8 || UNITS_TestCollisionBetweenInteractingUnits(pArg2, pLocal5, 0x804))
         return 4;
@@ -26395,21 +25832,21 @@ int Handle_CCMD_LOOTCORPSE(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3, in
     if (nLocal13 != tLocal1.n05)
     {
         Object_140CD17F0_6 tLocal14;
-        return sub_0000000140D1F680((Object_140D1F680_2*)sub_0000000140D006E0(&tLocal14, &((Object_140C9ED20_inD17F0*)pArg1), &pArg2, &nLocal13, &tLocal1));
+        return sub_0000000140D1F680((Object_140D1F680_2*)sub_0000000140D006E0(&tLocal14, &pArg1, &pArg2, &nLocal13, &tLocal1));
     }
     void* pLocal15;
     UNIT* pLocal16;
-    if (nLocal13 != UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xA98) && (!(((Object_140C9ED20_inD17F0*)pArg1)->n5668 & 0x800) || !(pLocal16 = pArg2, (pLocal15 = ((void*(*)(Object_140C9ED20_inD17F0*, int, int))SUNIT_GetServerUnit)(((Object_140C9ED20_inD17F0*)pArg1), 0, nLocal13), PLAYERLIST_CheckFlag(pLocal15, pLocal16, 1)))))
+    if (nLocal13 != UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xA98) && (!(pArg1->dwGameFlags & 0x800) || !(pLocal16 = pArg2, (pLocal15 = ((void*(*)(D2GameStrc*, int, int))SUNIT_GetServerUnit)(pArg1, 0, nLocal13), PLAYERLIST_CheckFlag(pLocal15, pLocal16, 1)))))
     {
         Object_140CD17F0_7 tLocal17;
-        return ((int(*)(void*))sub_0000000140D16010)(sub_0000000140CFF660(&tLocal17, &((Object_140C9ED20_inD17F0*)pArg1), &pArg2, &nLocal13));
+        return ((int(*)(void*))sub_0000000140D16010)(sub_0000000140CFF660(&tLocal17, &pArg1, &pArg2, &nLocal13));
     }
     Object_140CD17F0_8 tLocal18;
-    ((void(*)(void*, void*, void*, void*))sub_0000000140BE7000)(&tLocal18, ((Object_140C9ED20_inD17F0*)pArg1), pArg2, pLocal5);
+    ((void(*)(void*, void*, void*, void*))sub_0000000140BE7000)(&tLocal18, pArg1, pArg2, pLocal5);
     if (!sub_00000001406011D0(&tLocal18))
     {
         Object_140CD17F0_9 tLocal19;
-        int nLocal20 = sub_0000000140D23A60((Object_140D23A60_2*)sub_0000000140D00E50(&tLocal19, &((Object_140C9ED20_inD17F0*)pArg1), &pArg2));
+        int nLocal20 = sub_0000000140D23A60((Object_140D23A60_2*)sub_0000000140D00E50(&tLocal19, &pArg1, &pArg2));
         sub_00000001404B6510(&tLocal18);
         return nLocal20;
     }
@@ -26421,17 +25858,17 @@ int Handle_CCMD_LOOTCORPSE(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3, in
         return nLocal21;
     }
     int nLocal22 = UnitGetIdEx(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xAA4);
-    D2InventoryStrc* pLocal23 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)((UNIT*)((void*(*)(Object_140C9ED20_inD17F0*, int, int))SUNIT_GetServerUnit)(((Object_140C9ED20_inD17F0*)pArg1), 0, nLocal13), (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xAA4);
+    D2InventoryStrc* pLocal23 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)((UNIT*)((void*(*)(D2GameStrc*, int, int))SUNIT_GetServerUnit)(pArg1, 0, nLocal13), (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xAA4);
     sub_0000000140A70880(pLocal23, nLocal22, 1);
     int nLocal24 = UnitGetIdEx(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xAA5);
     ROOM* pLocal25 = UnitGetRoom(pLocal5);
     DUNGEON_AllocDrlgDelete(pLocal25, 0, nLocal24);
     int nLocal26 = UnitGetIdEx(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xAA6);
     int nLocal27 = nLocal13;
-    Object_140C9ED20_inD17F0* pLocal28 = ((Object_140C9ED20_inD17F0*)pArg1);
-    D2GAME_SendPacket0x8E_CorpseAssign_ToAllPlayers((D2GameStrc*)pLocal28, nLocal27, nLocal26, 0);
+    D2GameStrc* pLocal28 = pArg1;
+    D2GAME_SendPacket0x8E_CorpseAssign_ToAllPlayers(pLocal28, nLocal27, nLocal26, 0);
     UNITS_FreeCollisionPath(pLocal5);
-    ((void(*)(D2GameStrc*, D2UnitStrc*))GameFreeUnit)((D2GameStrc*)((Object_140C9ED20_inD17F0*)pArg1), (D2UnitStrc*)pLocal5);
+    ((void(*)(D2GameStrc*, D2UnitStrc*))GameFreeUnit)(pArg1, (D2UnitStrc*)pLocal5);
     SUNIT_AttachSound(pArg2, 100, pArg2);
     int nLocal29 = 0;
     sub_00000001404B6510(&tLocal18);
@@ -26447,10 +25884,10 @@ int Handle_CCMD_SWAPITEMSHAREDSTASH(D2GameStrc* ptGame, UNIT* hPlayer, const voi
     memcpy(&command, pData, len);
     int anItems[1] = { sub_0000000140CCD590(command.nItem) };
     int anStashItems[1] = { sub_0000000140CCD590(command.nStashItem) };
-    D2ItemPlaceStrc_inD1E40 atHand[1] = { D2ItemPlaceStrc_inD1E40() };
-    D2ItemPlaceStrc_inD1E40 atFrom[1] = { D2ItemPlaceStrc_inD1E40(4, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nStashPlace)) };
-    D2ItemPlaceStrc_inD1E40 atTo[1] = { D2ItemPlaceStrc_inD1E40(4, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)) };
-    D2ItemPlaceStrc_inD1E40 atNewHand[1] = { D2ItemPlaceStrc_inD1E40() };
+    D2ItemPlaceStrc atHand[1] = { D2ItemPlaceStrc() };
+    D2ItemPlaceStrc atFrom[1] = { D2ItemPlaceStrc(4, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nStashPlace)) };
+    D2ItemPlaceStrc atTo[1] = { D2ItemPlaceStrc(4, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)) };
+    D2ItemPlaceStrc atNewHand[1] = { D2ItemPlaceStrc() };
     UNIT* hStash = SUNIT_GetServerUnit(ptGame, 0, command.nStashId);
     switch (sub_0000000140CCD5A0(ptGame, hPlayer, hStash, 255, (unsigned char)true))
     {
@@ -26484,22 +25921,22 @@ int Handle_CCMD_SWAPITEMSHAREDSTASH(D2GameStrc* ptGame, UNIT* hPlayer, const voi
         if (!nWidth || !nOldWidth || !nHeight || !nOldHeight)
             return ((int(*)(const D2SizeError&))sub_0000000140D2A960)(D2SizeError(ptGame, hPlayer, hNew, hOld));
         if (!((unsigned int)(atFrom[0].tCell.nX + nOldWidth) > atTo[0].tCell.nX && (unsigned int)(atTo[0].tCell.nX + nWidth) >= atFrom[0].tCell.nX))
-            return ((int(*)(const D2WidthError_inD1E40&))sub_0000000140D445F0)(D2WidthError_inD1E40(ptGame, hPlayer, atTo, nWidth, atFrom, nOldWidth));
+            return ((int(*)(const D2WidthError&))sub_0000000140D445F0)(D2WidthError(ptGame, hPlayer, atTo, nWidth, atFrom, nOldWidth));
         if (!((unsigned int)(atFrom[0].tCell.nY + nOldHeight) > atTo[0].tCell.nY && (unsigned int)(atTo[0].tCell.nY + nHeight) >= atFrom[0].tCell.nY))
-            return ((int(*)(const D2HeightError_inD1E40&))sub_0000000140D2E140)(D2HeightError_inD1E40(ptGame, hPlayer, atTo, nHeight, atFrom, nOldHeight));
+            return ((int(*)(const D2HeightError&))sub_0000000140D2E140)(D2HeightError(ptGame, hPlayer, atTo, nHeight, atFrom, nOldHeight));
     }
     else
         return ((int(*)(const D2ItemError&))sub_0000000140D38330)(D2ItemError(ptGame, hPlayer, anItems, anStashItems));
-    if (!ITEMMODE_MoveItems(hStash, nullptr, (D2ItemPlaceStrc*)atFrom, nullptr, anStashItems, 0, 1, false))
+    if (!ITEMMODE_MoveItems(hStash, nullptr, atFrom, nullptr, anStashItems, 0, 1, false))
         return ((int(*)(const D2MoveError1&))sub_0000000140D6B4D0)(D2MoveError1(ptGame, hPlayer, command));
-    D2GuardA_inD1E40 tGuardA(D2UndoA_inD1E40(hStash, atFrom, anStashItems));
-    if (!ITEMMODE_MoveItems(hPlayer, nullptr, (D2ItemPlaceStrc*)atHand, nullptr, anItems, 0, 1, false))
+    D2GuardA_SWAPITEMSHAREDSTASH tGuardA(D2UndoA_SWAPITEMSHAREDSTASH(hStash, atFrom, anStashItems));
+    if (!ITEMMODE_MoveItems(hPlayer, nullptr, atHand, nullptr, anItems, 0, 1, false))
         return ((int(*)(const D2MoveError2&))sub_0000000140D13130)(D2MoveError2(ptGame, hPlayer, command));
-    D2GuardB_inD1E40 tGuardB(D2UndoB_inD1E40(hPlayer, atHand, anItems));
-    if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inD1E40*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hStash, atTo, anItems, 1, false))
+    D2GuardB_SWAPITEMSHAREDSTASH tGuardB(D2UndoB_SWAPITEMSHAREDSTASH(hPlayer, atHand, anItems));
+    if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hStash, atTo, anItems, 1, false))
         return ((int(*)(const D2MoveError3&))sub_0000000140D68740)(D2MoveError3(ptGame, hPlayer, command));
-    D2GuardC_inD1E40 tGuardC(D2UndoC_inD1E40(hStash, atTo, anItems));
-    if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inD1E40*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, atNewHand, anStashItems, 1, false))
+    D2GuardC_SWAPITEMSHAREDSTASH tGuardC(D2UndoC_SWAPITEMSHAREDSTASH(hStash, atTo, anItems));
+    if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, atNewHand, anStashItems, 1, false))
         return ((int(*)(const D2MoveError4&))sub_0000000140D47E00)(D2MoveError4(ptGame, hPlayer, command));
     tGuardC.Dismiss();
     tGuardB.Dismiss();
@@ -26507,13 +25944,13 @@ int Handle_CCMD_SWAPITEMSHAREDSTASH(D2GameStrc* ptGame, UNIT* hPlayer, const voi
     sub_0000000140C7D2F0(UnitGetClient(hPlayer), hPlayer);
     UNIT* hStashItem = SUNIT_GetServerUnit(ptGame, 4, anStashItems[0]);
     ItemSetFlags(hStashItem, 0x4000, 0);
-    ItemSetItemCell(hStashItem, atFrom[0].n04);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hStashItem, 32, 4, atFrom[0].nPage, atFrom[0].n04, atFrom[0].n0C, atFrom[0].tCell);
+    ItemSetItemCell(hStashItem, atFrom[0].nPage);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hStashItem, 32, 4, atFrom[0].nMode, atFrom[0].nPage, atFrom[0].nBodyLoc, atFrom[0].tCell);
     ItemSetItemCell(hStashItem, 0);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hStashItem, 1, 0x100000, atNewHand[0].nPage, atNewHand[0].n04, atNewHand[0].n0C, atNewHand[0].tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hStashItem, 1, 0x100000, atNewHand[0].nMode, atNewHand[0].nPage, atNewHand[0].nBodyLoc, atNewHand[0].tCell);
     UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, anItems[0]);
     ItemSetFlags(hItem, 0x4000, 0);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hStash, hItem, 1, 2, atTo[0].nPage, atTo[0].n04, atTo[0].n0C, atTo[0].tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hStash, hItem, 1, 2, atTo[0].nMode, atTo[0].nPage, atTo[0].nBodyLoc, atTo[0].tCell);
     UNITS_RefreshInventory(hPlayer, 1);
     UNITS_RefreshInventory(hStash, 1);
     return 0;
@@ -26585,9 +26022,9 @@ int Handle_CCMD_OPERATEITEMTOCUBE(D2GameStrc* ptGame, UNIT* hPlayer, const void*
         }
     }
     if (!hItem)
-        return ((int(*)(const D2Error1_inD2C30&))sub_0000000140D3BFB0)(D2Error1_inD2C30(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error1_OPERATEITEMTOCUBE&))sub_0000000140D3BFB0)(D2Error1_OPERATEITEMTOCUBE(ptGame, hPlayer, command));
     if (UnitGetGameX(hItem) != command.nX || UnitGetGameY(hItem) != command.nY)
-        return ((int(*)(const D2Error2_inD2C30&))sub_0000000140D51BB0)(D2Error2_inD2C30(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error2_OPERATEITEMTOCUBE&))sub_0000000140D51BB0)(D2Error2_OPERATEITEMTOCUBE(ptGame, hPlayer, command));
     unsigned int nDistance = ((unsigned int(*)(UNIT*, UNIT*))sub_00000001409A2640)(hPlayer, hItem);
     if (nDistance > 50)
         return ((int(*)(const D2Error3&))sub_0000000140D6E940)(D2Error3(ptGame, hPlayer, nDistance));
@@ -26595,21 +26032,21 @@ int Handle_CCMD_OPERATEITEMTOCUBE(D2GameStrc* ptGame, UNIT* hPlayer, const void*
         return 4;
     UNIT* hBox = sub_0000000140A71480(hPlayer);
     if (!hBox)
-        return ((int(*)(const D2Error4_inD2C30&))sub_0000000140D3EB20)(D2Error4_inD2C30(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error4_OPERATEITEMTOCUBE&))sub_0000000140D3EB20)(D2Error4_OPERATEITEMTOCUBE(ptGame, hPlayer, command));
     UNIT* hNamed = SUNIT_GetServerUnit(ptGame, 4, command.nBox);
     if (!hNamed || hNamed != hBox)
         return ((int(*)(const D2Error5&))sub_0000000140D26ED0)(D2Error5(ptGame, hPlayer, command));
     if (UnitGetItemCode(hBox) != ' xob')
         return ((int(*)(const D2Error6&))sub_0000000140D37150)(D2Error6(ptGame, hPlayer, command));
-    if (D2ItemPlaceStrc_inD2C30(hBox) != ((D2ItemPlaceStrc_inD2C30(*)(int, D2ItemCellStrc))sub_0000000140A6A120)(0, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nBoxCell)))
+    if (D2ItemPlaceStrc(hBox) != ((D2ItemPlaceStrc(*)(int, D2ItemCellStrc))sub_0000000140A6A120)(0, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nBoxCell)))
         return ((int(*)(const D2Error7&))sub_0000000140D6A190)(D2Error7(ptGame, hPlayer, command));
-    D2ItemPlaceStrc_inD2C30 atTo[1] = { ((D2ItemPlaceStrc_inD2C30(*)(int, D2ItemCellStrc))sub_0000000140A6A120)(3, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)) };
+    D2ItemPlaceStrc atTo[1] = { ((D2ItemPlaceStrc(*)(int, D2ItemCellStrc))sub_0000000140A6A120)(3, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)) };
     int nX;
     int nY;
     int nGrid = sub_00000001409F8DC0(hPlayer, 3, (*(GameVersion*)&ptGame->gameVersion) != (GameVersion)1 ? 1 : 0);
 #line 2926 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     void* hInventory = UNITS_GetInventory(hPlayer, __FILE__, __LINE__);
-    if (!INVENTORY_GetFreePosition(hInventory, hItem, nGrid, &nX, &nY, 3) || ((D2ItemPlaceStrc_inD2C30(*)(int, D2ItemCellStrc))sub_0000000140A6A120)(3, ((D2ItemCellStrc(*)(unsigned int, unsigned int))sub_0000000140CCD4C0)(nX, nY)) != atTo[0])
+    if (!INVENTORY_GetFreePosition(hInventory, hItem, nGrid, &nX, &nY, 3) || ((D2ItemPlaceStrc(*)(int, D2ItemCellStrc))sub_0000000140A6A120)(3, ((D2ItemCellStrc(*)(unsigned int, unsigned int))sub_0000000140CCD4C0)(nX, nY)) != atTo[0])
         return ((int(*)(const D2Error8&))sub_0000000140D35CD0)(D2Error8(ptGame, hPlayer, command));
     const bool bFree = false;
     const bool bBox = true;
@@ -26626,9 +26063,9 @@ int Handle_CCMD_DROPITEMGROUND(D2GameStrc* ptGame, UNIT* hPlayer, const void* pD
 #line 2945 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     D2_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
-    D2ItemPlaceStrc_inD31E0 tFrom;
+    D2ItemPlaceStrc tFrom;
     int anItems[1] = { command.nItem };
-    if (!ITEMMODE_MoveItems(hPlayer, nullptr, (D2ItemPlaceStrc*)(&tFrom), nullptr, anItems, 0, 1, false))
+    if (!ITEMMODE_MoveItems(hPlayer, nullptr, &tFrom, nullptr, anItems, 0, 1, false))
         return ((int(*)(const D2DropError&))sub_0000000140D59240)(D2DropError(ptGame, hPlayer, command));
     UNIT* hUnit = hPlayer;
     D2ClientStrc* ptClient = UnitGetClient(hPlayer);
@@ -26659,7 +26096,7 @@ int Handle_CCMD_BODYORGRIDTOGROUND(D2GameStrc* ptGame, UNIT* player, const void*
     D2_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int nPage = sub_0000000140CCD530(command.nPage);
-    D2ItemPlaceStrc_inD3440 tFrom = nPage == 255 ? By_D3440::sub_0000000140A6A060(sub_0000000140CCD560(command.nPlace)) : D2ItemPlaceStrc_inD3440(nPage, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace));
+    D2ItemPlaceStrc tFrom = nPage == 255 ? By_D3440::sub_0000000140A6A060(sub_0000000140CCD560(command.nPlace)) : D2ItemPlaceStrc(nPage, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace));
     int anItems[1] = { command.nItem };
     UNIT* sourceUnit = player;
     UNIT* hOther = nullptr;
@@ -26668,7 +26105,7 @@ int Handle_CCMD_BODYORGRIDTOGROUND(D2GameStrc* ptGame, UNIT* player, const void*
         hOther = SUNIT_GetServerUnit(ptGame, 0, command.nUnitId);
         if (hOther)
         {
-            switch (sub_0000000140CCD5A0(ptGame, player, hOther, tFrom.n04, (unsigned char)false))
+            switch (sub_0000000140CCD5A0(ptGame, player, hOther, tFrom.nPage, (unsigned char)false))
             {
             case 0:
                 break;
@@ -26677,11 +26114,11 @@ int Handle_CCMD_BODYORGRIDTOGROUND(D2GameStrc* ptGame, UNIT* player, const void*
                 D2_ASSERT(false);
                 break;
             case 1:
-                return ((int(*)(const D2Error1_inD3440&))sub_0000000140D72000)(D2Error1_inD3440(ptGame, player, command));
+                return ((int(*)(const D2Error1_BODYORGRIDTOGROUND&))sub_0000000140D72000)(D2Error1_BODYORGRIDTOGROUND(ptGame, player, command));
             case 3:
-                return ((int(*)(const D2Error3_inD3440&))sub_0000000140D2A000)(D2Error3_inD3440(ptGame, player, command));
+                return ((int(*)(const D2Error3_BODYORGRIDTOGROUND&))sub_0000000140D2A000)(D2Error3_BODYORGRIDTOGROUND(ptGame, player, command));
             case 4:
-                return ((int(*)(const D2Error4_inD3440&))sub_0000000140D251B0)(D2Error4_inD3440(ptGame, player, command));
+                return ((int(*)(const D2Error4_BODYORGRIDTOGROUND&))sub_0000000140D251B0)(D2Error4_BODYORGRIDTOGROUND(ptGame, player, command));
             }
             sourceUnit = hOther;
         }
@@ -26689,21 +26126,21 @@ int Handle_CCMD_BODYORGRIDTOGROUND(D2GameStrc* ptGame, UNIT* player, const void*
 #line 3014 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     if (INVENTORYGetHandItem((D2InventoryStrc*)(UNITS_GetInventory(player, __FILE__, __LINE__))))
         return ((int(*)(const D2HandError&))sub_0000000140D4A4D0)(D2HandError(ptGame, player, command));
-    if (!ITEMMODE_MoveItems(sourceUnit, nullptr, (D2ItemPlaceStrc*)(&tFrom), nullptr, anItems, 0, 1, false))
+    if (!ITEMMODE_MoveItems(sourceUnit, nullptr, &tFrom, nullptr, anItems, 0, 1, false))
         return ((int(*)(const D2MoveError&))sub_0000000140D2B280)(D2MoveError(ptGame, player, command));
     UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, anItems[0]);
     ItemSetFlags(hItem, 0x4000, 0);
     if (nPage != 255)
     {
-        ItemSetItemCell(hItem, tFrom.n04);
-        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, sourceUnit, hItem, 32, 4, tFrom.nPage, tFrom.n04, tFrom.n0C, tFrom.tCell);
+        ItemSetItemCell(hItem, tFrom.nPage);
+        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, sourceUnit, hItem, 32, 4, tFrom.nMode, tFrom.nPage, tFrom.nBodyLoc, tFrom.tCell);
         ItemSetItemCell(hItem, 0);
     }
     else
     {
 #line 3031 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
         D2_ASSERT(player == sourceUnit);
-        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, player, hItem, 1, 16, 4, 255, tFrom.n0C, D2ItemCellStrc());
+        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, player, hItem, 1, 16, 4, 255, tFrom.nBodyLoc, D2ItemCellStrc());
         sub_0000000140C7D2F0(UnitGetClient(player), player);
     }
     ItemSetInvPage(hItem, 255);
@@ -26746,7 +26183,7 @@ int Handle_CCMD_INSERTITEMINVGRID(void* pArg1, void* pArg2, void* pArg3, int nAr
         Object_140CD3A80_3 tLocal8;
         return sub_0000000140D67C80(sub_0000000140D08D10(&tLocal8, &pArg1, &pArg2, aLocal2, &tLocal7));
     }
-    void* pLocal9 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, aLocal2[0]);
+    void* pLocal9 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 4, aLocal2[0]);
     ItemSetFlags((UNIT*)pLocal9, 0x4000, 0);
     ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(pArg1, pArg2, pLocal9, 1, 2, tLocal7.n00, tLocal7.n04, tLocal7.n0C, tLocal7.n08);
     UNITS_RefreshInventory((UNIT*)pArg2, 1);
@@ -26764,7 +26201,7 @@ int sub_0000000140CD3C80_StackInStash(D2GameStrc* ptGame, UNIT* hPlayer, int nIt
     int anItems[1] = { nItemId };
     UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, anItems[0]);
     if (!hItem)
-        return ((int(*)(const D2ItemError_inD3C80&))sub_0000000140D44D40)(D2ItemError_inD3C80(ptGame, hPlayer, nItemId, nUnitId));
+        return ((int(*)(const D2ItemError_StackInStash&))sub_0000000140D44D40)(D2ItemError_StackInStash(ptGame, hPlayer, nItemId, nUnitId));
     if (!sub_0000000140C6BFE0(hItem))
     {
 #line 3108 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
@@ -26773,8 +26210,8 @@ int sub_0000000140CD3C80_StackInStash(D2GameStrc* ptGame, UNIT* hPlayer, int nIt
     }
 #line 3112 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     int nClass = UnitGetClassEx(hItem, __FILE__, __LINE__);
-    D2ItemPlaceStrc_inD3C80 atFrom[1] = { D2ItemPlaceStrc_inD3C80(hItem) };
-    D2ItemPlaceStrc_inD3C80 tHand = ((D2ItemPlaceStrc_inD3C80(*)(unsigned short))sub_0000000140A6A0C0)(4);
+    D2ItemPlaceStrc atFrom[1] = { D2ItemPlaceStrc(hItem) };
+    D2ItemPlaceStrc tHand = sub_0000000140A6A0C0((short)4);
     if (bOther)
     {
         UNIT* hOther = SUNIT_GetServerUnit(ptGame, 0, nOtherId);
@@ -26783,13 +26220,13 @@ int sub_0000000140CD3C80_StackInStash(D2GameStrc* ptGame, UNIT* hPlayer, int nIt
         case 0:
             break;
         case 1:
-            return ((int(*)(const D2Error1_inD3C80&))sub_0000000140D1C9D0)(D2Error1_inD3C80(ptGame, hPlayer, nItemId, nUnitId, nOtherId));
+            return ((int(*)(const D2Error1_StackInStash&))sub_0000000140D1C9D0)(D2Error1_StackInStash(ptGame, hPlayer, nItemId, nUnitId, nOtherId));
         case 2:
-            return ((int(*)(const D2Error2_inD3C80&))sub_0000000140D50E10)(D2Error2_inD3C80(ptGame, hPlayer, nItemId, nUnitId, nOtherId));
+            return ((int(*)(const D2Error2_StackInStash&))sub_0000000140D50E10)(D2Error2_StackInStash(ptGame, hPlayer, nItemId, nUnitId, nOtherId));
         case 4:
-            return ((int(*)(const D2Error4_inD3C80&))sub_0000000140D34AC0)(D2Error4_inD3C80(ptGame, hPlayer, nItemId, nUnitId, nOtherId));
+            return ((int(*)(const D2Error4_StackInStash&))sub_0000000140D34AC0)(D2Error4_StackInStash(ptGame, hPlayer, nItemId, nUnitId, nOtherId));
         }
-        atFrom[0] = ((D2ItemPlaceStrc_inD3C80(*)(int, D2ItemCellStrc))sub_0000000140A6A120)(4, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(nPlace));
+        atFrom[0] = ((D2ItemPlaceStrc(*)(int, D2ItemCellStrc))sub_0000000140A6A120)(4, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(nPlace));
         hSource = hOther;
     }
     bool bStacked = sub_0000000140C6BCC0(hStash, nClass);
@@ -26799,11 +26236,11 @@ int sub_0000000140CD3C80_StackInStash(D2GameStrc* ptGame, UNIT* hPlayer, int nIt
         SUNIT_AttachSound(hPlayer, 20, nullptr);
         return 0;
     }
-    if (!ITEMMODE_MoveItems(hSource, nullptr, (D2ItemPlaceStrc*)atFrom, nullptr, anItems, 0, nOne, false))
-        return ((int(*)(const D2MoveError_inD3C80&))sub_0000000140D2C190)(D2MoveError_inD3C80(ptGame, hPlayer, hSource, nItemId, nUnitId));
+    if (!ITEMMODE_MoveItems(hSource, nullptr, atFrom, nullptr, anItems, 0, nOne, false))
+        return ((int(*)(const D2MoveError_StackInStash&))sub_0000000140D2C190)(D2MoveError_StackInStash(ptGame, hPlayer, hSource, nItemId, nUnitId));
     ItemSetFlags(hItem, 0x4000, 0);
-    ItemSetItemCell(hItem, atFrom->n04);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hSource, hItem, 32, 4, atFrom->nPage, atFrom->n04, atFrom->n0C, atFrom->tCell);
+    ItemSetItemCell(hItem, atFrom->nPage);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hSource, hItem, 32, 4, atFrom->nMode, atFrom->nPage, atFrom->nBodyLoc, atFrom->tCell);
     ItemSetItemCell(hItem, 0);
     if (!bStacked)
     {
@@ -26816,7 +26253,7 @@ int sub_0000000140CD3C80_StackInStash(D2GameStrc* ptGame, UNIT* hPlayer, int nIt
     UNIT* hNew = sub_0000000140C6BE50(hStash, nClass);
     if (!hNew)
     {
-        bool success = ((bool(*)(UNIT*, D2ItemPlaceStrc_inD3C80*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hSource, &tHand, anItems, nOne, false);
+        bool success = ((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hSource, &tHand, anItems, nOne, false);
         if (false)
             sub_0000000140BBFFF0(&success);
 #line 3177 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
@@ -26829,7 +26266,7 @@ int sub_0000000140CD3C80_StackInStash(D2GameStrc* ptGame, UNIT* hPlayer, int nIt
         hItem = nullptr;
     }
     sub_00000001409F4940(hNew, 1);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hStash, hNew, 0x2000, 2, tHand.nPage, tHand.n04, tHand.n0C, tHand.tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hStash, hNew, 0x2000, 2, tHand.nMode, tHand.nPage, tHand.nBodyLoc, tHand.tCell);
     sub_00000001409F4940(hNew, 0);
     UNITS_RefreshInventory(hSource, 1);
     UNITS_RefreshInventory(hStash, 1);
@@ -26847,13 +26284,13 @@ int sub_0000000140CD4390_TakeFromStack(D2GameStrc* ptGame, UNIT* hPlayer, int nI
     UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, anItems[0]);
 #line 3213 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     int itemClass = UnitGetClassEx(hItem, __FILE__, __LINE__);
-    D2ItemPlaceStrc_inD4390 tFrom(hItem);
+    D2ItemPlaceStrc tFrom(hItem);
     D2TakeTo nWhere = (D2TakeTo)nTo;
     bool itemExistsInStash = sub_0000000140C6BCC0(hStash, itemClass);
 #line 3218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     D2_ASSERT(itemExistsInStash);
     if (!itemExistsInStash)
-        return ((int(*)(const D2ItemError_inD4390&))sub_0000000140D37FF0)(D2ItemError_inD4390(ptGame, hPlayer, nItemId, nUnitId));
+        return ((int(*)(const D2ItemError_TakeFromStack&))sub_0000000140D37FF0)(D2ItemError_TakeFromStack(ptGame, hPlayer, nItemId, nUnitId));
     if (!sub_0000000140C6BF30(hStash, itemClass))
         return ((int(*)(const D2CountError&))sub_0000000140D20110)(D2CountError(ptGame, hPlayer, nItemId, nUnitId));
     D2GameStrc* ptUnitGame = SUNIT_GetGameFromUnit(hPlayer);
@@ -26874,19 +26311,19 @@ int sub_0000000140CD4390_TakeFromStack(D2GameStrc* ptGame, UNIT* hPlayer, int nI
         GameFreeUnit(ptUnitGame, clonedItem);
         return ((int(*)(const D2ClassError&))sub_0000000140D52D20)(D2ClassError(ptGame, hPlayer, nItemId, nUnitId));
     }
-    D2ItemPlaceStrc_inD4390 tTo;
+    D2ItemPlaceStrc tTo;
 #line 3247 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     int nCloneId = UnitGetIdEx(clonedItem, __FILE__, __LINE__);
     if (nWhere == (D2TakeTo)1 || nWhere == (D2TakeTo)2)
     {
-        tTo.nPage = 0;
-        tTo.n04 = nWhere == (D2TakeTo)1 ? 0 : 3;
+        tTo.nMode = 0;
+        tTo.nPage = nWhere == (D2TakeTo)1 ? 0 : 3;
         int nX;
         int nY;
-        int nGrid = sub_00000001409F8DC0(hPlayer, (unsigned char)tTo.n04, (*(GameVersion*)&ptGame->gameVersion) != (GameVersion)1 ? 1 : 0);
+        int nGrid = sub_00000001409F8DC0(hPlayer, (unsigned char)tTo.nPage, (*(GameVersion*)&ptGame->gameVersion) != (GameVersion)1 ? 1 : 0);
 #line 3255 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
         void* hInventory = UNITS_GetInventory(hPlayer, __FILE__, __LINE__);
-        if (!INVENTORY_GetFreePosition(hInventory, clonedItem, nGrid, &nX, &nY, (unsigned char)tTo.n04))
+        if (!INVENTORY_GetFreePosition(hInventory, clonedItem, nGrid, &nX, &nY, (unsigned char)tTo.nPage))
         {
             sub_0000000140C6BE50(hStash, itemClass);
             GameFreeUnit(ptUnitGame, clonedItem);
@@ -26901,26 +26338,26 @@ int sub_0000000140CD4390_TakeFromStack(D2GameStrc* ptGame, UNIT* hPlayer, int nI
 #line 3268 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
         sub_0000000140A6DDF0(UNITS_GetInventory(hPlayer, __FILE__, __LINE__), hItem, &nSlot, true);
         int nBeltSlot = sub_0000000140CCD4C0(nSlot, 0);
-        tTo = ((D2ItemPlaceStrc_inD4390(*)(unsigned short))sub_0000000140A6A0C0)((unsigned short)nBeltSlot);
+        tTo = sub_0000000140A6A0C0((short)((unsigned short)nBeltSlot));
     }
-    if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inD4390*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, &tTo, &nCloneId, nOne, false))
+    if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, &tTo, &nCloneId, nOne, false))
     {
         sub_0000000140C6BE50(hStash, itemClass);
         GameFreeUnit(ptUnitGame, clonedItem);
         SUNIT_AttachSound(hPlayer, 20, nullptr);
-        return ((int(*)(const D2HandError_inD4390&))sub_0000000140D55CD0)(D2HandError_inD4390(ptGame, hPlayer, nItemId, nUnitId));
+        return ((int(*)(const D2HandError_TakeFromStack&))sub_0000000140D55CD0)(D2HandError_TakeFromStack(ptGame, hPlayer, nItemId, nUnitId));
     }
     ItemSetFlags(hItem, 0x4000, 0);
     sub_00000001409F49D0(hItem, 1);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hStash, hItem, 32, 4, tFrom.nPage, tFrom.n04, tFrom.n0C, tFrom.tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hStash, hItem, 32, 4, tFrom.nMode, tFrom.nPage, tFrom.nBodyLoc, tFrom.tCell);
     sub_00000001409F49D0(hItem, 0);
     ItemSetItemCell(hItem, 0);
     if (nWhere == (D2TakeTo)1 || nWhere == (D2TakeTo)2)
-        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, clonedItem, 0, 2, tTo.nPage, tTo.n04, tTo.n0C, tTo.tCell);
+        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, clonedItem, 0, 2, tTo.nMode, tTo.nPage, tTo.nBodyLoc, tTo.tCell);
     else if (nWhere == (D2TakeTo)3)
-        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, clonedItem, 0, 0x400, tTo.nPage, tTo.n04, tTo.n0C, tTo.tCell);
+        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, clonedItem, 0, 0x400, tTo.nMode, tTo.nPage, tTo.nBodyLoc, tTo.tCell);
     else
-        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, clonedItem, 0, 0x100000, tTo.nPage, tTo.n04, tTo.n0C, tTo.tCell);
+        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, clonedItem, 0, 0x100000, tTo.nMode, tTo.nPage, tTo.nBodyLoc, tTo.tCell);
     UNITS_RefreshInventory(hPlayer, 1);
     UNITS_RefreshInventory(hStash, 1);
     return 0;
@@ -26932,7 +26369,7 @@ int sub_0000000140CD4BC0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nAr
     void* pLocal1 = (void*)1;
     int aLocal2[1];
     *(int*)((char*)&aLocal2 + 0) = nArg3;
-    void* pLocal3 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, aLocal2[0]);
+    void* pLocal3 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 4, aLocal2[0]);
     int nLocal4 = 0;
     unsigned int nLocal5 = 0;
     for (; nLocal5 < nArg6; ++nLocal5)
@@ -26957,10 +26394,10 @@ int sub_0000000140CD4BC0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nAr
 }
 
 // 0x0000000140CD4CF0
-int sub_0000000140CD4CF0(Object_140C9ED20* pArg1, UNIT* pArg2, int nArg3, int nArg4)
+int sub_0000000140CD4CF0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
-    UNIT* pLocal1 = (UNIT*)((void*(*)(Object_140C9ED20*, int, int))SUNIT_GetServerUnit)(pArg1, 0, nArg3);
-    UNIT* pLocal2 = (UNIT*)((void*(*)(Object_140C9ED20*, int, int))SUNIT_GetServerUnit)(pArg1, 0, nArg4);
+    UNIT* pLocal1 = (UNIT*)((void*(*)(D2GameStrc*, int, int))SUNIT_GetServerUnit)(pArg1, 0, nArg3);
+    UNIT* pLocal2 = (UNIT*)((void*(*)(D2GameStrc*, int, int))SUNIT_GetServerUnit)(pArg1, 0, nArg4);
     if (!pLocal1 || !pLocal2)
     {
         Object_140CD4CF0 tLocal3;
@@ -27068,7 +26505,7 @@ void Handle_CCMD_ADVANCEDSTASHITEMCMD(void* pArg1, void* pArg2, void* pArg3, int
     D2_ASSERT_TEXT((long long)nArg4 == 25, "len == sizeof(command)");
     Object_140CD5420 tLocal1;
     memcpy(&tLocal1, pArg3, (long long)nArg4);
-    void* pLocal2 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 0, tLocal1.n09);
+    void* pLocal2 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 0, tLocal1.n09);
     switch (sub_0000000140CCD6C0(pArg1, (UNIT*)pArg2, (UNIT*)pLocal2, 1))
     {
     case 0:
@@ -27102,7 +26539,7 @@ void Handle_CCMD_ADVANCEDSTASHITEMCMD(void* pArg1, void* pArg2, void* pArg3, int
         sub_0000000140CD4BC0(pArg1, pArg2, tLocal1.n05, tLocal1.n09, tLocal1.n0D, (unsigned int)(tLocal1.n11));
         return;
     case 3:
-        sub_0000000140CD4CF0((Object_140C9ED20*)pArg1, (UNIT*)pArg2, tLocal1.n05, tLocal1.n09);
+        sub_0000000140CD4CF0((D2GameStrc*)pArg1, (UNIT*)pArg2, tLocal1.n05, tLocal1.n09);
         return;
     default:
         Object_140CD5420_5 tLocal7;
@@ -27117,7 +26554,7 @@ int Handle_CCMD_INSERTSHAREDSTASHITEM(void* pArg1, void* pArg2, void* pArg3, int
     D2_ASSERT_TEXT((long long)nArg4 == 13, "len == sizeof(command)");
     Object_140CD5730 tLocal1;
     memcpy(&tLocal1, pArg3, (long long)nArg4);
-    void* pLocal2 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 0, tLocal1.n05);
+    void* pLocal2 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 0, tLocal1.n05);
     switch (sub_0000000140CCD5A0((D2GameStrc*)pArg1, (UNIT*)pArg2, (UNIT*)pLocal2, 255, 1))
     {
     case 0:
@@ -27157,7 +26594,7 @@ int Handle_CCMD_INSERTSHAREDSTASHITEM(void* pArg1, void* pArg2, void* pArg3, int
         Object_140CD5730_7 tLocal13;
         return sub_0000000140D71830((Object_140D71830_2*)sub_0000000140D09EF0(&tLocal13, &pArg1, &pArg2, &tLocal1));
     }
-    void* pLocal14 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, aLocal7[0]);
+    void* pLocal14 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 4, aLocal7[0]);
     void* pLocal15 = pArg2;
     void* pLocal16 = UnitGetClient((UNIT*)pArg2);
     sub_0000000140C7D2F0((D2ClientStrc*)pLocal16, (UNIT*)pLocal15);
@@ -27175,7 +26612,7 @@ int Handle_CCMD_REMOVESHAREDSTASHITEM(void* pArg1, void* pArg2, void* pArg3, int
     D2_ASSERT_TEXT((long long)nArg4 == 13, "len == sizeof(command)");
     Object_140CD5B30 tLocal1;
     memcpy(&tLocal1, pArg3, (long long)nArg4);
-    void* pLocal2 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 0, tLocal1.n05);
+    void* pLocal2 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 0, tLocal1.n05);
     switch (sub_0000000140CCD5A0((D2GameStrc*)pArg1, (UNIT*)pArg2, (UNIT*)pLocal2, 255, 0))
     {
     case 0:
@@ -27212,7 +26649,7 @@ int Handle_CCMD_REMOVESHAREDSTASHITEM(void* pArg1, void* pArg2, void* pArg3, int
         Object_140CD5B30_6 tLocal12;
         return sub_0000000140D107B0((Object_140D107B0_2*)sub_0000000140CFECA0(&tLocal12, &pArg1, &pArg2, &tLocal1));
     }
-    void* pLocal13 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, aLocal6[0]);
+    void* pLocal13 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 4, aLocal6[0]);
     ItemSetItemCell((UNIT*)pLocal13, *(unsigned char*)((char*)&tLocal8 + 4));
     ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(pArg1, pLocal2, pLocal13, 32, 4, tLocal8.n00, tLocal8.n04, tLocal8.n0C, tLocal8.n08);
     ItemSetItemCell((UNIT*)pLocal13, 0);
@@ -27234,8 +26671,8 @@ int Handle_CCMD_GRIDSHAREDSTASHTRANSACTION(D2GameStrc* ptGame, UNIT* hPlayer, co
     int nToPage = sub_0000000140CCD530(command.nToPage);
     const unsigned long long nOne = 1;
     int anItems[1] = { command.nItem };
-    D2ItemPlaceStrc_inD5F10 tFrom(nPage, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace));
-    D2ItemPlaceStrc_inD5F10 atTo[1] = { D2ItemPlaceStrc_inD5F10(nToPage, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nToPlace)) };
+    D2ItemPlaceStrc tFrom(nPage, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace));
+    D2ItemPlaceStrc atTo[1] = { D2ItemPlaceStrc(nToPage, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nToPlace)) };
     UNIT* hSource = hPlayer;
     UNIT* hTarget = hStash;
     bool bTake = command.bTake ? true : false;
@@ -27244,40 +26681,40 @@ int Handle_CCMD_GRIDSHAREDSTASHTRANSACTION(D2GameStrc* ptGame, UNIT* hPlayer, co
         hSource = hStash;
         hTarget = hPlayer;
     }
-    switch (sub_0000000140CCD5A0(ptGame, hPlayer, hStash, bTake ? tFrom.n04 : atTo->n04, (unsigned char)(!bTake ? true : false)))
+    switch (sub_0000000140CCD5A0(ptGame, hPlayer, hStash, bTake ? tFrom.nPage : atTo->nPage, (unsigned char)(!bTake ? true : false)))
     {
     case 0:
         break;
     case 3:
-        return ((int(*)(const D2Error1_inD5F10&))sub_0000000140D4B020)(D2Error1_inD5F10(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error1_GRIDSHAREDSTASHTRANSACTION&))sub_0000000140D4B020)(D2Error1_GRIDSHAREDSTASHTRANSACTION(ptGame, hPlayer, command));
     case 1:
-        return ((int(*)(const D2Error2_inD5F10&))sub_0000000140D1AA40)(D2Error2_inD5F10(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error2_GRIDSHAREDSTASHTRANSACTION&))sub_0000000140D1AA40)(D2Error2_GRIDSHAREDSTASHTRANSACTION(ptGame, hPlayer, command));
     case 2:
-        return ((int(*)(const D2Error3_inD5F10&))sub_0000000140D21950)(D2Error3_inD5F10(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error3_GRIDSHAREDSTASHTRANSACTION&))sub_0000000140D21950)(D2Error3_GRIDSHAREDSTASHTRANSACTION(ptGame, hPlayer, command));
     case 4:
-        return ((int(*)(const D2Error4_inD5F10&))sub_0000000140D23420)(D2Error4_inD5F10(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error4_GRIDSHAREDSTASHTRANSACTION&))sub_0000000140D23420)(D2Error4_GRIDSHAREDSTASHTRANSACTION(ptGame, hPlayer, command));
     }
     if (nPage == nToPage)
-        return ((int(*)(const D2Error5_inD5F10&))sub_0000000140D14A60)(D2Error5_inD5F10(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error5_GRIDSHAREDSTASHTRANSACTION&))sub_0000000140D14A60)(D2Error5_GRIDSHAREDSTASHTRANSACTION(ptGame, hPlayer, command));
 #line 3670 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     if (INVENTORYGetHandItem((D2InventoryStrc*)(UNITS_GetInventory(hPlayer, __FILE__, __LINE__))))
-        return ((int(*)(const D2Error6_inD5F10&))sub_0000000140D2BA30)(D2Error6_inD5F10(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error6_GRIDSHAREDSTASHTRANSACTION&))sub_0000000140D2BA30)(D2Error6_GRIDSHAREDSTASHTRANSACTION(ptGame, hPlayer, command));
     UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, anItems[0]);
     if (!hItem)
-        return ((int(*)(const D2Error7_inD5F10&))sub_0000000140D3EF80)(D2Error7_inD5F10(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error7_GRIDSHAREDSTASHTRANSACTION&))sub_0000000140D3EF80)(D2Error7_GRIDSHAREDSTASHTRANSACTION(ptGame, hPlayer, command));
     int nX;
     int nY;
-    int nGrid = sub_00000001409F8DC0(hTarget, (unsigned char)atTo[0].n04, (*(GameVersion*)&ptGame->gameVersion) != (GameVersion)1 ? 1 : 0);
+    int nGrid = sub_00000001409F8DC0(hTarget, (unsigned char)atTo[0].nPage, (*(GameVersion*)&ptGame->gameVersion) != (GameVersion)1 ? 1 : 0);
 #line 3678 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    if (!INVENTORY_GetFreePosition(UNITS_GetInventory(hTarget, __FILE__, __LINE__), hItem, nGrid, &nX, &nY, (unsigned char)atTo[0].n04) || atTo[0] != D2ItemPlaceStrc_inD5F10(atTo[0].n04, ((D2ItemCellStrc(*)(unsigned int, unsigned int))sub_0000000140CCD4C0)(nX, nY)))
-        return ((int(*)(const D2Error8_inD5F10&))sub_0000000140D6A8F0)(D2Error8_inD5F10(ptGame, hPlayer, command));
+    if (!INVENTORY_GetFreePosition(UNITS_GetInventory(hTarget, __FILE__, __LINE__), hItem, nGrid, &nX, &nY, (unsigned char)atTo[0].nPage) || atTo[0] != D2ItemPlaceStrc(atTo[0].nPage, ((D2ItemCellStrc(*)(unsigned int, unsigned int))sub_0000000140CCD4C0)(nX, nY)))
+        return ((int(*)(const D2Error8_GRIDSHAREDSTASHTRANSACTION&))sub_0000000140D6A8F0)(D2Error8_GRIDSHAREDSTASHTRANSACTION(ptGame, hPlayer, command));
     if (StatsGetState(hTarget, 209) && !sub_0000000140C6BFE0(hItem))
-        return ((int(*)(const D2Error9_inD5F10&))sub_0000000140D652E0)(D2Error9_inD5F10(ptGame, hPlayer, command));
-    if (!ITEMMODE_MoveItems(hSource, nullptr, (D2ItemPlaceStrc*)(&tFrom), nullptr, anItems, 0, nOne, false))
+        return ((int(*)(const D2Error9_GRIDSHAREDSTASHTRANSACTION&))sub_0000000140D652E0)(D2Error9_GRIDSHAREDSTASHTRANSACTION(ptGame, hPlayer, command));
+    if (!ITEMMODE_MoveItems(hSource, nullptr, &tFrom, nullptr, anItems, 0, nOne, false))
         return ((int(*)(const D2Error10&))sub_0000000140D58970)(D2Error10(ptGame, hPlayer, command));
-    if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inD5F10*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hTarget, atTo, anItems, nOne, false))
+    if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hTarget, atTo, anItems, nOne, false))
     {
-        bool success = ((bool(*)(UNIT*, D2ItemPlaceStrc_inD5F10*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hSource, &tFrom, anItems, nOne, false);
+        bool success = ((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hSource, &tFrom, anItems, nOne, false);
         if (false)
             sub_0000000140BBFFF0(&success);
 #line 3692 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
@@ -27285,10 +26722,10 @@ int Handle_CCMD_GRIDSHAREDSTASHTRANSACTION(D2GameStrc* ptGame, UNIT* hPlayer, co
         return ((int(*)(const D2Error11&))sub_0000000140D5B270)(D2Error11(ptGame, hPlayer, command));
     }
     ItemSetFlags(hItem, 0x4000, 0);
-    ItemSetItemCell(hItem, tFrom.n04);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hSource, hItem, 32, 4, tFrom.nPage, tFrom.n04, tFrom.n0C, tFrom.tCell);
+    ItemSetItemCell(hItem, tFrom.nPage);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hSource, hItem, 32, 4, tFrom.nMode, tFrom.nPage, tFrom.nBodyLoc, tFrom.tCell);
     ItemSetItemCell(hItem, 0);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hTarget, hItem, 1, 2, atTo->nPage, atTo->n04, atTo->n0C, atTo->tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hTarget, hItem, 1, 2, atTo->nMode, atTo->nPage, atTo->nBodyLoc, atTo->tCell);
     UNITS_RefreshInventory(hSource, 1);
     UNITS_RefreshInventory(hTarget, 1);
     return 0;
@@ -27315,7 +26752,7 @@ int Handle_CCMD_REMOVEITEMINVGRID(void* pArg1, void* pArg2, void* pArg3, int nAr
         Object_140CD66F0_3 tLocal8;
         return sub_0000000140D1E770((Object_140D1E770_2*)sub_0000000140D00540(&tLocal8, &pArg1, &pArg2, aLocal2, &tLocal6));
     }
-    void* pLocal9 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, aLocal2[0]);
+    void* pLocal9 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 4, aLocal2[0]);
     ItemSetFlags((UNIT*)pLocal9, 0x4000, 0);
     ItemSetItemCell((UNIT*)pLocal9, *(unsigned char*)((char*)&tLocal6 + 4));
     ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(pArg1, pArg2, pLocal9, 32, 4, tLocal6.n00, tLocal6.n04, tLocal6.n0C, tLocal6.n08);
@@ -27343,7 +26780,7 @@ int Handle_CCMD_INSERTITEMBODY(void* pArg1, void* pArg2, void* pArg3, int nArg4)
         Object_140CD6960_3 tLocal5;
         return sub_0000000140D24100((Object_140D24100_2*)sub_0000000140D00EF0(&tLocal5, &pArg1, &pArg2, aLocal2, &tLocal4));
     }
-    void* pLocal6 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, aLocal2[0]);
+    void* pLocal6 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 4, aLocal2[0]);
     ItemSetFlags((UNIT*)pLocal6, 0x4000, 0);
     ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(pArg1, pArg2, pLocal6, 1, 8, tLocal4.n00, tLocal4.n04, tLocal4.n0C, tLocal4.n08);
     UNITS_RefreshInventory((UNIT*)pArg2, 1);
@@ -27358,17 +26795,17 @@ int Handle_CCMD_INSERTRMVOPPITEMBODY(D2GameStrc* ptGame, UNIT* hPlayer, const vo
     D2_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int anItems[2] = { sub_0000000140CCD590(command.nItem), sub_0000000140CCD590(command.nOtherItem) };
-    D2ItemPlaceStrc_inD6B30 atFrom[2] = { D2ItemPlaceStrc_inD6B30(), D2ItemPlaceStrc_inD6B30(sub_0000000140CCD560(command.nBodyLoc) == 5 ? 4 : 5) };
-    D2ItemPlaceStrc_inD6B30 atTo[2] = { D2ItemPlaceStrc_inD6B30(sub_0000000140CCD560(command.nBodyLoc) == 5 ? 5 : 4), D2ItemPlaceStrc_inD6B30() };
+    D2ItemPlaceStrc atFrom[2] = { D2ItemPlaceStrc(), ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc) == 5 ? 4 : 5) };
+    D2ItemPlaceStrc atTo[2] = { ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc) == 5 ? 5 : 4), D2ItemPlaceStrc() };
     UNIT* hNew = SUNIT_GetServerUnit(ptGame, 4, anItems[0]);
     UNIT* hOld = SUNIT_GetServerUnit(ptGame, 4, anItems[1]);
-    if (hNew && hOld && sub_0000000140A716B0(hPlayer, hNew, hOld, atTo[0].n0C))
-        return sub_0000000140D5EDF0((const D2WearError&)(D2WearError_inD6B30(ptGame, hPlayer, anItems, atFrom)));
-    if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inD6B30*, D2ItemPlaceStrc_inD6B30*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, anItems, 2, false))
-        return ((int(*)(const D2MoveError_inD6B30&))sub_0000000140D46B40)(D2MoveError_inD6B30(ptGame, hPlayer, anItems, atFrom));
+    if (hNew && hOld && sub_0000000140A716B0(hPlayer, hNew, hOld, atTo[0].nBodyLoc))
+        return sub_0000000140D5EDF0(D2WearError(ptGame, hPlayer, anItems, atFrom));
+    if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, anItems, 2, false))
+        return ((int(*)(const D2MoveError_INSERTRMVOPPITEMBODY&))sub_0000000140D46B40)(D2MoveError_INSERTRMVOPPITEMBODY(ptGame, hPlayer, anItems, atFrom));
     UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, anItems[0]);
     ItemSetFlags(hItem, 0x4000, 0);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, int))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 1, 0x10000, atTo->n00, atTo->n04, atTo->n0C, atTo->n08);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, int))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 1, 0x10000, atTo->nMode, atTo->nPage, atTo->nBodyLoc, (*(int*)&atTo->tCell));
     UNITS_RefreshInventory(hPlayer, 1);
     return 0;
 }
@@ -27393,7 +26830,7 @@ int Handle_CCMD_REMOVEITEMBODY(D2GameStrc* pArg1, void* pArg2, void* pArg3, int 
         Object_140CD6E50_5 tLocal6;
         return sub_0000000140D47720((Object_140D47720_2*)sub_0000000140D05240(&tLocal6, &pArg1, &pArg2, aLocal2, &tLocal3));
     }
-    void* pLocal7 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, aLocal2[0]);
+    void* pLocal7 = SUNIT_GetServerUnit(pArg1, 4, aLocal2[0]);
     ItemSetFlags((UNIT*)pLocal7, 0x4000, 0);
     ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(pArg1, pArg2, pLocal7, sub_0000000140A4B040(pLocal7, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xEE2) != 0, 16, tLocal4.n00, tLocal4.n04, tLocal3.n0C, tLocal4.n08);
     UNITS_RefreshInventory((UNIT*)pArg2, 1);
@@ -27408,9 +26845,9 @@ int Handle_CCMD_GRIDTOBODY(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
     D2_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int anItems[1] = { sub_0000000140CCD590(command.nItem) };
-    D2ItemPlaceStrc_inD7090 tFrom(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace));
-    D2ItemPlaceStrc_inD7090 tHand;
-    D2ItemPlaceStrc_inD7090 atTo[1] = { ((D2ItemPlaceStrc_inD7090(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc)) };
+    D2ItemPlaceStrc tFrom(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace));
+    D2ItemPlaceStrc tHand;
+    D2ItemPlaceStrc atTo[1] = { ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc)) };
     UNIT* hSource = hPlayer;
     UNIT* hOther = nullptr;
     if (command.nUnitId != -1)
@@ -27418,7 +26855,7 @@ int Handle_CCMD_GRIDTOBODY(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
         hOther = SUNIT_GetServerUnit(ptGame, 0, command.nUnitId);
         if (hOther)
         {
-            switch (sub_0000000140CCD5A0(ptGame, hPlayer, hOther, tFrom.n04, (unsigned char)false))
+            switch (sub_0000000140CCD5A0(ptGame, hPlayer, hOther, tFrom.nPage, (unsigned char)false))
             {
             case 0:
                 break;
@@ -27427,11 +26864,11 @@ int Handle_CCMD_GRIDTOBODY(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
                 D2_ASSERT(false);
                 break;
             case 1:
-                return ((int(*)(const D2Error1_inD7090&))sub_0000000140D5F5E0)(D2Error1_inD7090(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error1_GRIDTOBODY&))sub_0000000140D5F5E0)(D2Error1_GRIDTOBODY(ptGame, hPlayer, command));
             case 3:
-                return ((int(*)(const D2Error2_inD7090&))sub_0000000140D634B0)(D2Error2_inD7090(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error2_GRIDTOBODY&))sub_0000000140D634B0)(D2Error2_GRIDTOBODY(ptGame, hPlayer, command));
             case 4:
-                return ((int(*)(const D2Error3_inD7090&))sub_0000000140D10470)(D2Error3_inD7090(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error3_GRIDTOBODY&))sub_0000000140D10470)(D2Error3_GRIDTOBODY(ptGame, hPlayer, command));
             }
             hSource = hOther;
         }
@@ -27439,33 +26876,33 @@ int Handle_CCMD_GRIDTOBODY(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
     bool bOther = hSource == hOther;
 #line 3855 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     if (INVENTORYGetHandItem((D2InventoryStrc*)(UNITS_GetInventory(hPlayer, __FILE__, __LINE__))))
-        return ((int(*)(const D2Error4_inD7090&))sub_0000000140D6CE50)(D2Error4_inD7090(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error4_GRIDTOBODY&))sub_0000000140D6CE50)(D2Error4_GRIDTOBODY(ptGame, hPlayer, command));
     UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, anItems[0]);
     if (!hItem)
-        return ((int(*)(const D2Error5_inD7090&))sub_0000000140D365B0)(D2Error5_inD7090(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error5_GRIDTOBODY&))sub_0000000140D365B0)(D2Error5_GRIDTOBODY(ptGame, hPlayer, command));
     int nBodyLoc;
-    if (!sub_0000000140A43490(hPlayer, hItem, &nBodyLoc, 1, 0) || atTo[0] != ((D2ItemPlaceStrc_inD7090(*)(int))sub_0000000140A6A060)(nBodyLoc))
-        return ((int(*)(const D2Error6_inD7090&))sub_0000000140D46E80)(D2Error6_inD7090(ptGame, hPlayer, command));
+    if (!sub_0000000140A43490(hPlayer, hItem, &nBodyLoc, 1, 0) || atTo[0] != ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(nBodyLoc))
+        return ((int(*)(const D2Error6_GRIDTOBODY&))sub_0000000140D46E80)(D2Error6_GRIDTOBODY(ptGame, hPlayer, command));
     if (bOther)
     {
-        if (!ITEMMODE_MoveItems(hOther, nullptr, (D2ItemPlaceStrc*)(&tFrom), nullptr, anItems, 0, 1, false))
-            return ((int(*)(const D2Error7_inD7090&))sub_0000000140D56A20)(D2Error7_inD7090(ptGame, hPlayer, command));
-        D2GuardA_inD7090 tGuardA(D2UndoA_inD7090(hOther, tFrom, anItems));
-        if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inD7090*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, &tHand, anItems, 1, false))
-            return ((int(*)(const D2Error8_inD7090&))sub_0000000140D2EBC0)(D2Error8_inD7090(ptGame, hPlayer, command));
-        D2GuardB_inD7090 tGuardB(D2UndoB_inD7090(hPlayer, tHand, anItems));
-        if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inD7090*, D2ItemPlaceStrc_inD7090*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, &tHand, atTo, anItems, 1, false))
-            return ((int(*)(const D2Error9_inD7090&))sub_0000000140D15C40)(D2Error9_inD7090(ptGame, hPlayer, command));
+        if (!ITEMMODE_MoveItems(hOther, nullptr, &tFrom, nullptr, anItems, 0, 1, false))
+            return ((int(*)(const D2Error7_GRIDTOBODY&))sub_0000000140D56A20)(D2Error7_GRIDTOBODY(ptGame, hPlayer, command));
+        D2GuardA_GRIDTOBODY tGuardA(D2UndoA_GRIDTOBODY(hOther, tFrom, anItems));
+        if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, &tHand, anItems, 1, false))
+            return ((int(*)(const D2Error8_GRIDTOBODY&))sub_0000000140D2EBC0)(D2Error8_GRIDTOBODY(ptGame, hPlayer, command));
+        D2GuardB_GRIDTOBODY tGuardB(D2UndoB_GRIDTOBODY(hPlayer, tHand, anItems));
+        if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, &tHand, atTo, anItems, 1, false))
+            return ((int(*)(const D2Error9_GRIDTOBODY&))sub_0000000140D15C40)(D2Error9_GRIDTOBODY(ptGame, hPlayer, command));
         tGuardB.Dismiss();
         tGuardA.Dismiss();
     }
-    else if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inD7090*, D2ItemPlaceStrc_inD7090*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, &tFrom, atTo, anItems, 1, false))
-        return ((int(*)(const D2Error10_inD7090&))sub_0000000140D3E040)(D2Error10_inD7090(ptGame, hPlayer, command));
+    else if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, &tFrom, atTo, anItems, 1, false))
+        return ((int(*)(const D2Error10_GRIDTOBODY&))sub_0000000140D3E040)(D2Error10_GRIDTOBODY(ptGame, hPlayer, command));
     ItemSetFlags(hItem, 0x4000, 0);
-    ItemSetItemCell(hItem, tFrom.n04);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hSource, hItem, 32, 4, tFrom.nPage, tFrom.n04, tFrom.n0C, tFrom.tCell);
+    ItemSetItemCell(hItem, tFrom.nPage);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hSource, hItem, 32, 4, tFrom.nMode, tFrom.nPage, tFrom.nBodyLoc, tFrom.tCell);
     ItemSetItemCell(hItem, 0);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 1, 8, atTo->nPage, atTo->n04, atTo->n0C, atTo->tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 1, 8, atTo->nMode, atTo->nPage, atTo->nBodyLoc, atTo->tCell);
     UNITS_RefreshInventory(hPlayer, 1);
     if (bOther)
         UNITS_RefreshInventory(hOther, 1);
@@ -27480,8 +26917,8 @@ int Handle_CCMD_GRIDTOBODYRMVOPP(D2GameStrc* ptGame, UNIT* hPlayer, const void* 
     D2_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int anItems[2] = { sub_0000000140CCD590(command.nItem), sub_0000000140CCD590(command.nWorn) };
-    D2ItemPlaceStrc_inD7820 atFrom[2] = { D2ItemPlaceStrc_inD7820(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)), ((D2ItemPlaceStrc_inD7820(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc) == 5 ? 4 : 5) };
-    D2ItemPlaceStrc_inD7820 atTo[2] = { ((D2ItemPlaceStrc_inD7820(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc) == 5 ? 5 : 4), D2ItemPlaceStrc_inD7820(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nToPlace)) };
+    D2ItemPlaceStrc atFrom[2] = { D2ItemPlaceStrc(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)), ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc) == 5 ? 4 : 5) };
+    D2ItemPlaceStrc atTo[2] = { ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc) == 5 ? 5 : 4), D2ItemPlaceStrc(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nToPlace)) };
     UNIT* hTarget = hPlayer;
     UNIT* hOther = nullptr;
     if (command.nUnitId != -1)
@@ -27489,18 +26926,18 @@ int Handle_CCMD_GRIDTOBODYRMVOPP(D2GameStrc* ptGame, UNIT* hPlayer, const void* 
         hOther = SUNIT_GetServerUnit(ptGame, 0, command.nUnitId);
         if (hOther)
         {
-            switch (sub_0000000140CCD5A0(ptGame, hPlayer, hOther, atFrom->n04, (unsigned char)true))
+            switch (sub_0000000140CCD5A0(ptGame, hPlayer, hOther, atFrom->nPage, (unsigned char)true))
             {
             case 0:
                 break;
             case 1:
-                return ((int(*)(const D2Error1_inD7820&))sub_0000000140D614F0)(D2Error1_inD7820(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error1_GRIDTOBODYRMVOPP&))sub_0000000140D614F0)(D2Error1_GRIDTOBODYRMVOPP(ptGame, hPlayer, command));
             case 2:
-                return ((int(*)(const D2Error2_inD7820&))sub_0000000140D14490)(D2Error2_inD7820(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error2_GRIDTOBODYRMVOPP&))sub_0000000140D14490)(D2Error2_GRIDTOBODYRMVOPP(ptGame, hPlayer, command));
             case 3:
-                return ((int(*)(const D2Error3_inD7820&))sub_0000000140D0CEE0)(D2Error3_inD7820(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error3_GRIDTOBODYRMVOPP&))sub_0000000140D0CEE0)(D2Error3_GRIDTOBODYRMVOPP(ptGame, hPlayer, command));
             case 4:
-                return ((int(*)(const D2Error4_inD7820&))sub_0000000140D57920)(D2Error4_inD7820(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error4_GRIDTOBODYRMVOPP&))sub_0000000140D57920)(D2Error4_GRIDTOBODYRMVOPP(ptGame, hPlayer, command));
             }
             hTarget = hOther;
         }
@@ -27508,29 +26945,29 @@ int Handle_CCMD_GRIDTOBODYRMVOPP(D2GameStrc* ptGame, UNIT* hPlayer, const void* 
     bool bOther = hTarget == hOther;
 #line 3945 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     if (INVENTORYGetHandItem((D2InventoryStrc*)(UNITS_GetInventory(hPlayer, __FILE__, __LINE__))))
-        return ((int(*)(const D2Error5_inD7820&))sub_0000000140D57490)(D2Error5_inD7820(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error5_GRIDTOBODYRMVOPP&))sub_0000000140D57490)(D2Error5_GRIDTOBODYRMVOPP(ptGame, hPlayer, command));
     UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, anItems[0]);
     UNIT* hWorn = SUNIT_GetServerUnit(ptGame, 4, anItems[1]);
     if (!hItem)
-        return ((int(*)(const D2Error6_inD7820&))sub_0000000140D0EAF0)(D2Error6_inD7820(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error6_GRIDTOBODYRMVOPP&))sub_0000000140D0EAF0)(D2Error6_GRIDTOBODYRMVOPP(ptGame, hPlayer, command));
     if (!hWorn)
-        return ((int(*)(const D2Error7_inD7820&))sub_0000000140D70FF0)(D2Error7_inD7820(ptGame, hPlayer, command));
-    if (hItem && hWorn && sub_0000000140A716B0(hPlayer, hItem, hWorn, atTo[0].n0C))
-        return ((int(*)(const D2Error8_inD7820&))sub_0000000140D19350)(D2Error8_inD7820(ptGame, hPlayer, anItems, command, atFrom));
+        return ((int(*)(const D2Error7_GRIDTOBODYRMVOPP&))sub_0000000140D70FF0)(D2Error7_GRIDTOBODYRMVOPP(ptGame, hPlayer, command));
+    if (hItem && hWorn && sub_0000000140A716B0(hPlayer, hItem, hWorn, atTo[0].nBodyLoc))
+        return ((int(*)(const D2Error8_GRIDTOBODYRMVOPP&))sub_0000000140D19350)(D2Error8_GRIDTOBODYRMVOPP(ptGame, hPlayer, anItems, command, atFrom));
     int nBodyLoc;
-    if (!sub_0000000140A43490(hPlayer, hItem, &nBodyLoc, 1, 0) || atTo[0] != ((D2ItemPlaceStrc_inD7820(*)(int))sub_0000000140A6A060)(nBodyLoc))
-        return ((int(*)(const D2Error9_inD7820&))sub_0000000140D441A0)(D2Error9_inD7820(ptGame, hPlayer, command));
+    if (!sub_0000000140A43490(hPlayer, hItem, &nBodyLoc, 1, 0) || atTo[0] != ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(nBodyLoc))
+        return ((int(*)(const D2Error9_GRIDTOBODYRMVOPP&))sub_0000000140D441A0)(D2Error9_GRIDTOBODYRMVOPP(ptGame, hPlayer, command));
     D2ItemCellStrc tCell;
-    if (!sub_0000000140A6E520(hTarget, hItem, hWorn, nullptr, &tCell, nullptr) || atTo[1] != D2ItemPlaceStrc_inD7820(atTo[1].n04, tCell))
-        return ((int(*)(const D2Error10_inD7820&))sub_0000000140D19AE0)(D2Error10_inD7820(ptGame, hPlayer, command));
+    if (!sub_0000000140A6E520(hTarget, hItem, hWorn, nullptr, &tCell, nullptr) || atTo[1] != D2ItemPlaceStrc(atTo[1].nPage, tCell))
+        return ((int(*)(const D2Error10_GRIDTOBODYRMVOPP&))sub_0000000140D19AE0)(D2Error10_GRIDTOBODYRMVOPP(ptGame, hPlayer, command));
     if (bOther)
     {
-        switch (sub_0000000140CCD7E0_SwapItems(hPlayer, hOther, anItems, (D2ItemPlaceStrc*)atFrom, (D2ItemPlaceStrc*)atTo))
+        switch (sub_0000000140CCD7E0_SwapItems(hPlayer, hOther, anItems, atFrom, atTo))
         {
         case 0:
             break;
         case 1:
-            return ((int(*)(const D2Error11_inD7820&))sub_0000000140D5C7E0)(D2Error11_inD7820(ptGame, hPlayer, command));
+            return ((int(*)(const D2Error11_GRIDTOBODYRMVOPP&))sub_0000000140D5C7E0)(D2Error11_GRIDTOBODYRMVOPP(ptGame, hPlayer, command));
         case 2:
             return ((int(*)(const D2Error12&))sub_0000000140D1D830)(D2Error12(ptGame, hPlayer, command));
         case 3:
@@ -27541,17 +26978,17 @@ int Handle_CCMD_GRIDTOBODYRMVOPP(D2GameStrc* ptGame, UNIT* hPlayer, const void* 
             return ((int(*)(const D2Error15&))sub_0000000140D6B080)(D2Error15(ptGame, hPlayer, command));
         }
     }
-    else if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inD7820*, D2ItemPlaceStrc_inD7820*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, anItems, 2, false))
+    else if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, anItems, 2, false))
         return ((int(*)(const D2Error16&))sub_0000000140D327D0)(D2Error16(ptGame, hPlayer, command));
     ItemSetFlags(hItem, 0x4000, 0);
     ItemSetFlags(hWorn, 0x4000, 0);
-    ItemSetItemCell(hItem, atFrom[0].n04);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hTarget, hItem, 32, 4, atFrom[0].nPage, atFrom[0].n04, atFrom[0].n0C, atFrom[0].tCell);
+    ItemSetItemCell(hItem, atFrom[0].nPage);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hTarget, hItem, 32, 4, atFrom[0].nMode, atFrom[0].nPage, atFrom[0].nBodyLoc, atFrom[0].tCell);
     ItemSetItemCell(hItem, 0);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 1, 0x10000, atTo[0].nPage, atTo[0].n04, atTo[0].n0C, atTo[0].tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 1, 0x10000, atTo[0].nMode, atTo[0].nPage, atTo[0].nBodyLoc, atTo[0].tCell);
     if (bOther)
         sub_0000000140C7D2F0(UnitGetClient(hPlayer), hPlayer);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hTarget, hWorn, 1, 2, atTo[1].nPage, atTo[1].n04, atTo[1].n0C, atTo[1].tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hTarget, hWorn, 1, 2, atTo[1].nMode, atTo[1].nPage, atTo[1].nBodyLoc, atTo[1].tCell);
     UNITS_RefreshInventory(hPlayer, 1);
     if (bOther)
         UNITS_RefreshInventory(hOther, 1);
@@ -27566,8 +27003,8 @@ int Handle_CCMD_BODYTOGRID(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
     D2_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int anItems[1] = { sub_0000000140CCD590(command.nItem) };
-    D2ItemPlaceStrc_inD8280 atFrom[1] = { ((D2ItemPlaceStrc_inD8280(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc)) };
-    D2ItemPlaceStrc_inD8280 atTo[1] = { D2ItemPlaceStrc_inD8280(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)) };
+    D2ItemPlaceStrc atFrom[1] = { ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc)) };
+    D2ItemPlaceStrc atTo[1] = { D2ItemPlaceStrc(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)) };
     UNIT* hTarget = hPlayer;
     UNIT* hOther = nullptr;
     if (command.nUnitId != -1)
@@ -27575,18 +27012,18 @@ int Handle_CCMD_BODYTOGRID(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
         hOther = SUNIT_GetServerUnit(ptGame, 0, command.nUnitId);
         if (hOther)
         {
-            switch (sub_0000000140CCD5A0(ptGame, hPlayer, hOther, atTo->n04, (unsigned char)true))
+            switch (sub_0000000140CCD5A0(ptGame, hPlayer, hOther, atTo->nPage, (unsigned char)true))
             {
             case 0:
                 break;
             case 1:
-                return ((int(*)(const D2Error1_inD8280&))sub_0000000140D705D0)(D2Error1_inD8280(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error1_BODYTOGRID&))sub_0000000140D705D0)(D2Error1_BODYTOGRID(ptGame, hPlayer, command));
             case 2:
-                return ((int(*)(const D2Error2_inD8280&))sub_0000000140D15870)(D2Error2_inD8280(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error2_BODYTOGRID&))sub_0000000140D15870)(D2Error2_BODYTOGRID(ptGame, hPlayer, command));
             case 3:
-                return ((int(*)(const D2Error3_inD8280&))sub_0000000140D23D30)(D2Error3_inD8280(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error3_BODYTOGRID&))sub_0000000140D23D30)(D2Error3_BODYTOGRID(ptGame, hPlayer, command));
             case 4:
-                return ((int(*)(const D2Error4_inD8280&))sub_0000000140D369C0)(D2Error4_inD8280(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error4_BODYTOGRID&))sub_0000000140D369C0)(D2Error4_BODYTOGRID(ptGame, hPlayer, command));
             }
             hTarget = hOther;
         }
@@ -27594,35 +27031,35 @@ int Handle_CCMD_BODYTOGRID(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
     bool bOther = hTarget == hOther;
 #line 4049 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     if (INVENTORYGetHandItem((D2InventoryStrc*)(UNITS_GetInventory(hPlayer, __FILE__, __LINE__))))
-        return ((int(*)(const D2Error5_inD8280&))sub_0000000140D6CA80)(D2Error5_inD8280(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error5_BODYTOGRID&))sub_0000000140D6CA80)(D2Error5_BODYTOGRID(ptGame, hPlayer, command));
     UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, anItems[0]);
     if (!hItem)
-        return ((int(*)(const D2Error6_inD8280&))sub_0000000140D140C0)(D2Error6_inD8280(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error6_BODYTOGRID&))sub_0000000140D140C0)(D2Error6_BODYTOGRID(ptGame, hPlayer, command));
     int nX;
     int nY;
-    int nGrid = sub_00000001409F8DC0(hTarget, (unsigned char)atTo[0].n04, (*(GameVersion*)&ptGame->gameVersion) != (GameVersion)1 ? 1 : 0);
+    int nGrid = sub_00000001409F8DC0(hTarget, (unsigned char)atTo[0].nPage, (*(GameVersion*)&ptGame->gameVersion) != (GameVersion)1 ? 1 : 0);
 #line 4057 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    if (!INVENTORY_GetFreePosition(UNITS_GetInventory(hTarget, __FILE__, __LINE__), hItem, nGrid, &nX, &nY, (unsigned char)atTo[0].n04) || atTo[0] != D2ItemPlaceStrc_inD8280(atTo->n04, ((D2ItemCellStrc(*)(unsigned int, unsigned int))sub_0000000140CCD4C0)(nX, nY)))
-        return ((int(*)(const D2Error7_inD8280&))sub_0000000140D657F0)(D2Error7_inD8280(ptGame, hPlayer, command));
+    if (!INVENTORY_GetFreePosition(UNITS_GetInventory(hTarget, __FILE__, __LINE__), hItem, nGrid, &nX, &nY, (unsigned char)atTo[0].nPage) || atTo[0] != D2ItemPlaceStrc(atTo->nPage, ((D2ItemCellStrc(*)(unsigned int, unsigned int))sub_0000000140CCD4C0)(nX, nY)))
+        return ((int(*)(const D2Error7_BODYTOGRID&))sub_0000000140D657F0)(D2Error7_BODYTOGRID(ptGame, hPlayer, command));
     if (bOther)
     {
-        if (!ITEMMODE_MoveItems(hPlayer, nullptr, (D2ItemPlaceStrc*)atFrom, nullptr, anItems, 0, 1, false))
-            return ((int(*)(const D2Error8_inD8280&))sub_0000000140D360F0)(D2Error8_inD8280(ptGame, hPlayer, command));
-        if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inD8280*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hOther, atTo, anItems, 1, false))
+        if (!ITEMMODE_MoveItems(hPlayer, nullptr, atFrom, nullptr, anItems, 0, 1, false))
+            return ((int(*)(const D2Error8_BODYTOGRID&))sub_0000000140D360F0)(D2Error8_BODYTOGRID(ptGame, hPlayer, command));
+        if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hOther, atTo, anItems, 1, false))
         {
-        bool success = ((bool(*)(UNIT*, D2ItemPlaceStrc_inD8280*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, atFrom, anItems, 1, false);
+        bool success = ((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, atFrom, anItems, 1, false);
         if (false)
             sub_0000000140BBFFF0(&success);
 #line 4068 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
         D2_ASSERT(success);
-        return ((int(*)(const D2Error9_inD8280&))sub_0000000140D12660)(D2Error9_inD8280(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error9_BODYTOGRID&))sub_0000000140D12660)(D2Error9_BODYTOGRID(ptGame, hPlayer, command));
         }
     }
-    else if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inD8280*, D2ItemPlaceStrc_inD8280*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, anItems, 1, false))
-        return ((int(*)(const D2Error10_inD8280&))sub_0000000140D31340)(D2Error10_inD8280(ptGame, hPlayer, command));
+    else if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, anItems, 1, false))
+        return ((int(*)(const D2Error10_BODYTOGRID&))sub_0000000140D31340)(D2Error10_BODYTOGRID(ptGame, hPlayer, command));
     ItemSetFlags(hItem, 0x4000, 0);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 32, 16, atTo->nPage, atTo->n04, atFrom->n0C, atTo->tCell);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hTarget, hItem, 1, 2, atTo->nPage, atTo->n04, atTo->n0C, atTo->tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 32, 16, atTo->nMode, atTo->nPage, atFrom->nBodyLoc, atTo->tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hTarget, hItem, 1, 2, atTo->nMode, atTo->nPage, atTo->nBodyLoc, atTo->tCell);
     UNITS_RefreshInventory(hPlayer, 1);
     if (bOther)
         UNITS_RefreshInventory(hOther, 1);
@@ -27632,8 +27069,8 @@ int Handle_CCMD_BODYTOGRID(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
 // 0x0000000140CD89C0
 static int sub_0000000140CD89C0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
-    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, nArg3);
-    void* pLocal2 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, nArg4);
+    void* pLocal1 = SUNIT_GetServerUnit(pArg1, 4, nArg3);
+    void* pLocal2 = SUNIT_GetServerUnit(pArg1, 4, nArg4);
     if (pLocal1 && pLocal2)
     {
         if (ITEMSGetType((UNIT*)pLocal1) == 22 && ITEMSGetType((UNIT*)pLocal2) == 18 && StatsGetCurrentStat((UNIT*)pLocal2, 70, 0) < ITEMSGetMaxStack((UNIT*)pLocal2) && ItemGetMagicSuffix((UNIT*)pLocal1, 0) == ItemGetMagicSuffix((UNIT*)pLocal2, 0))
@@ -27666,19 +27103,19 @@ int Handle_CCMD_SWAPITEMBODY(D2GameStrc* ptGame, UNIT* hPlayer, const void* pDat
     D2_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int anItems[2] = { sub_0000000140CCD590(command.nItem), sub_0000000140CCD590(command.nWornItem) };
-    D2ItemPlaceStrc_inD8C90 atFrom[2] = { D2ItemPlaceStrc_inD8C90(), D2ItemPlaceStrc_inD8C90(sub_0000000140CCD560(command.nBodyLoc)) };
-    D2ItemPlaceStrc_inD8C90 atTo[2] = { D2ItemPlaceStrc_inD8C90(sub_0000000140CCD560(command.nBodyLoc)), D2ItemPlaceStrc_inD8C90() };
+    D2ItemPlaceStrc atFrom[2] = { D2ItemPlaceStrc(), ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc)) };
+    D2ItemPlaceStrc atTo[2] = { ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc)), D2ItemPlaceStrc() };
     int nError = sub_0000000140CD89C0(ptGame, hPlayer, anItems[0], anItems[1]);
     if (nError)
-        return ((int(*)(const D2WearError_inD8C90&))sub_0000000140D16850)(D2WearError_inD8C90(ptGame, hPlayer, anItems, atTo, nError));
-    if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inD8C90*, D2ItemPlaceStrc_inD8C90*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, anItems, 2, false))
-        return ((int(*)(const D2MoveError_inD8C90&))sub_0000000140D1CD70)(D2MoveError_inD8C90(ptGame, hPlayer, anItems, atTo));
+        return ((int(*)(const D2WearError_SWAPITEMBODY&))sub_0000000140D16850)(D2WearError_SWAPITEMBODY(ptGame, hPlayer, anItems, atTo, nError));
+    if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, anItems, 2, false))
+        return ((int(*)(const D2MoveError_SWAPITEMBODY&))sub_0000000140D1CD70)(D2MoveError_SWAPITEMBODY(ptGame, hPlayer, anItems, atTo));
     UNIT* hWornItem = SUNIT_GetServerUnit(ptGame, 4, anItems[1]);
     ItemSetFlags(hWornItem, 0x4000, 0);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, int))sub_0000000140DD98E0)(ptGame, hPlayer, hWornItem, 129, 32, atTo[1].n00, atTo[1].n04, atFrom[1].n0C, atTo[1].n08);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, int))sub_0000000140DD98E0)(ptGame, hPlayer, hWornItem, 129, 32, atTo[1].nMode, atTo[1].nPage, atFrom[1].nBodyLoc, (*(int*)&atTo[1].tCell));
     UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, anItems[0]);
     ItemSetFlags(hItem, 0x4000, 0);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, int))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 65, 32, atTo[0].n00, atTo[0].n04, atTo[0].n0C, atTo[0].n08);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, int))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 65, 32, atTo[0].nMode, atTo[0].nPage, atTo[0].nBodyLoc, (*(int*)&atTo[0].tCell));
     UNITS_RefreshInventory(hPlayer, 1);
     return 0;
 }
@@ -27691,31 +27128,31 @@ int Handle_CCMD_DOUBLESWAPITEMBODY(D2GameStrc* ptGame, UNIT* hPlayer, const void
     D2_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     D2ThreeItemsStrc tItems = { sub_0000000140CCD590(command.nItem), sub_0000000140CCD590(command.nWorn), sub_0000000140CCD590(command.nOtherWorn) };
-    D2ItemPlaceStrc_inD8FF0 atFrom[3] = { D2ItemPlaceStrc_inD8FF0(), ((D2ItemPlaceStrc_inD8FF0(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc) == 5 ? 5 : 4), ((D2ItemPlaceStrc_inD8FF0(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc) == 5 ? 4 : 5) };
-    D2ItemPlaceStrc_inD8FF0 atTo[3] = { atFrom[1], atFrom[0], D2ItemPlaceStrc_inD8FF0(0, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)) };
+    D2ItemPlaceStrc atFrom[3] = { D2ItemPlaceStrc(), ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc) == 5 ? 5 : 4), ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc) == 5 ? 4 : 5) };
+    D2ItemPlaceStrc atTo[3] = { atFrom[1], atFrom[0], D2ItemPlaceStrc(0, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)) };
     int nError = sub_0000000140CD89C0(ptGame, hPlayer, tItems.an[0], tItems.an[1]);
     if (nError)
-        return ((int(*)(const D2Error1_inD8FF0&))sub_0000000140D481D0)(D2Error1_inD8FF0(ptGame, hPlayer, tItems, atFrom, nError));
-    if (sub_0000000140A716B0(hPlayer, SUNIT_GetServerUnit(ptGame, 4, tItems.an[0]), SUNIT_GetServerUnit(ptGame, 4, tItems.an[2]), atTo[0].n0C))
-        return ((int(*)(const D2Error2_inD8FF0&))sub_0000000140D37870)(D2Error2_inD8FF0(ptGame, hPlayer, tItems, atFrom));
+        return ((int(*)(const D2Error1_DOUBLESWAPITEMBODY&))sub_0000000140D481D0)(D2Error1_DOUBLESWAPITEMBODY(ptGame, hPlayer, tItems, atFrom, nError));
+    if (sub_0000000140A716B0(hPlayer, SUNIT_GetServerUnit(ptGame, 4, tItems.an[0]), SUNIT_GetServerUnit(ptGame, 4, tItems.an[2]), atTo[0].nBodyLoc))
+        return ((int(*)(const D2Error2_DOUBLESWAPITEMBODY&))sub_0000000140D37870)(D2Error2_DOUBLESWAPITEMBODY(ptGame, hPlayer, tItems, atFrom));
     int nX;
     int nY;
     UNIT* hOff = SUNIT_GetServerUnit(ptGame, 4, tItems.an[2]);
     int nGrid = sub_00000001409F8DC0(hPlayer, 0, (*(GameVersion*)&ptGame->gameVersion) != (GameVersion)1 ? 1 : 0);
 #line 4168 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    if (!INVENTORY_GetFreePosition(UNITS_GetInventory(hPlayer, __FILE__, __LINE__), hOff, nGrid, &nX, &nY, 0) || atTo[2] != D2ItemPlaceStrc_inD8FF0(0, ((D2ItemCellStrc(*)(unsigned int, unsigned int))sub_0000000140CCD4C0)(nX, nY)))
-        return ((int(*)(const D2Error3_inD8FF0&))sub_0000000140D3F3A0)(D2Error3_inD8FF0(ptGame, hPlayer, nX, nY, command));
-    if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inD8FF0*, D2ItemPlaceStrc_inD8FF0*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, tItems.an, 3, false))
-        return sub_0000000140D68B10((const D2Error4&)(D2Error4_inD8FF0(ptGame, hPlayer, tItems, atFrom)));
+    if (!INVENTORY_GetFreePosition(UNITS_GetInventory(hPlayer, __FILE__, __LINE__), hOff, nGrid, &nX, &nY, 0) || atTo[2] != D2ItemPlaceStrc(0, ((D2ItemCellStrc(*)(unsigned int, unsigned int))sub_0000000140CCD4C0)(nX, nY)))
+        return ((int(*)(const D2Error3_DOUBLESWAPITEMBODY&))sub_0000000140D3F3A0)(D2Error3_DOUBLESWAPITEMBODY(ptGame, hPlayer, nX, nY, command));
+    if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, tItems.an, 3, false))
+        return sub_0000000140D68B10((const D2Error4&)(D2Error4_DOUBLESWAPITEMBODY(ptGame, hPlayer, tItems, atFrom)));
     UNIT* hBagItem = SUNIT_GetServerUnit(ptGame, 4, tItems.an[2]);
     ItemSetFlags(hBagItem, 0x4000, 0);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hBagItem, 1, 0x4000, atTo[2].nPage, atTo[2].n04, atFrom[2].n0C, atTo[2].tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hBagItem, 1, 0x4000, atTo[2].nMode, atTo[2].nPage, atFrom[2].nBodyLoc, atTo[2].tCell);
     UNIT* hHandItem = SUNIT_GetServerUnit(ptGame, 4, tItems.an[1]);
     ItemSetFlags(hHandItem, 0x4000, 0);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hHandItem, 1, 16, atTo[1].nPage, atTo[1].n04, atFrom[1].n0C, atTo[1].tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hHandItem, 1, 16, atTo[1].nMode, atTo[1].nPage, atFrom[1].nBodyLoc, atTo[1].tCell);
     UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, tItems.an[0]);
     ItemSetFlags(hItem, 0x4000, 0);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 9, 8, atTo[0].nPage, atTo[0].n04, atTo[0].n0C, atTo[0].tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 9, 8, atTo[0].nMode, atTo[0].nPage, atTo[0].nBodyLoc, atTo[0].tCell);
     UNITS_RefreshInventory(hPlayer, 1);
     return 0;
 }
@@ -27728,8 +27165,8 @@ int Handle_CCMD_SWAPGRIDTOBODY(D2GameStrc* ptGame, UNIT* hPlayer, const void* pD
     D2_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int anItems[2] = { sub_0000000140CCD590(command.nItem), sub_0000000140CCD590(command.nWorn) };
-    D2ItemPlaceStrc_inD9710 atFrom[2] = { D2ItemPlaceStrc_inD9710(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)), ((D2ItemPlaceStrc_inD9710(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc)) };
-    D2ItemPlaceStrc_inD9710 atTo[2] = { ((D2ItemPlaceStrc_inD9710(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc)), D2ItemPlaceStrc_inD9710(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nToPlace)) };
+    D2ItemPlaceStrc atFrom[2] = { D2ItemPlaceStrc(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)), ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc)) };
+    D2ItemPlaceStrc atTo[2] = { ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc)), D2ItemPlaceStrc(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nToPlace)) };
     UNIT* hTarget = hPlayer;
     UNIT* hOther = nullptr;
     if (command.nUnitId != -1)
@@ -27737,18 +27174,18 @@ int Handle_CCMD_SWAPGRIDTOBODY(D2GameStrc* ptGame, UNIT* hPlayer, const void* pD
         hOther = SUNIT_GetServerUnit(ptGame, 0, command.nUnitId);
         if (hOther)
         {
-            switch (sub_0000000140CCD5A0(ptGame, hPlayer, hOther, atFrom->n04, (unsigned char)true))
+            switch (sub_0000000140CCD5A0(ptGame, hPlayer, hOther, atFrom->nPage, (unsigned char)true))
             {
             case 0:
                 break;
             case 1:
-                return ((int(*)(const D2Error1_inD9710&))sub_0000000140D47250)(D2Error1_inD9710(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error1_SWAPGRIDTOBODY&))sub_0000000140D47250)(D2Error1_SWAPGRIDTOBODY(ptGame, hPlayer, command));
             case 2:
-                return ((int(*)(const D2Error2_inD9710&))sub_0000000140D3D580)(D2Error2_inD9710(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error2_SWAPGRIDTOBODY&))sub_0000000140D3D580)(D2Error2_SWAPGRIDTOBODY(ptGame, hPlayer, command));
             case 3:
-                return ((int(*)(const D2Error3_inD9710&))sub_0000000140D29870)(D2Error3_inD9710(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error3_SWAPGRIDTOBODY&))sub_0000000140D29870)(D2Error3_SWAPGRIDTOBODY(ptGame, hPlayer, command));
             case 4:
-                return ((int(*)(const D2Error4_inD9710&))sub_0000000140D3E410)(D2Error4_inD9710(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error4_SWAPGRIDTOBODY&))sub_0000000140D3E410)(D2Error4_SWAPGRIDTOBODY(ptGame, hPlayer, command));
             }
             hTarget = hOther;
         }
@@ -27756,50 +27193,50 @@ int Handle_CCMD_SWAPGRIDTOBODY(D2GameStrc* ptGame, UNIT* hPlayer, const void* pD
     bool bOther = hTarget == hOther;
 #line 4230 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     if (INVENTORYGetHandItem((D2InventoryStrc*)(UNITS_GetInventory(hPlayer, __FILE__, __LINE__))))
-        return ((int(*)(const D2Error5_inD9710&))sub_0000000140D55880)(D2Error5_inD9710(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error5_SWAPGRIDTOBODY&))sub_0000000140D55880)(D2Error5_SWAPGRIDTOBODY(ptGame, hPlayer, command));
     int nError = sub_0000000140CD89C0(ptGame, hPlayer, anItems[0], anItems[1]);
     if (nError)
-        return ((int(*)(const D2Error6_inD9710&))sub_0000000140D60440)(D2Error6_inD9710(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error6_SWAPGRIDTOBODY&))sub_0000000140D60440)(D2Error6_SWAPGRIDTOBODY(ptGame, hPlayer, command));
     UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, anItems[0]);
     UNIT* hWorn = SUNIT_GetServerUnit(ptGame, 4, anItems[1]);
     if (!hItem)
-        return ((int(*)(const D2Error7_inD9710&))sub_0000000140D73B80)(D2Error7_inD9710(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error7_SWAPGRIDTOBODY&))sub_0000000140D73B80)(D2Error7_SWAPGRIDTOBODY(ptGame, hPlayer, command));
     if (!hWorn)
-        return ((int(*)(const D2Error8_inD9710&))sub_0000000140D30EF0)(D2Error8_inD9710(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error8_SWAPGRIDTOBODY&))sub_0000000140D30EF0)(D2Error8_SWAPGRIDTOBODY(ptGame, hPlayer, command));
     int nBodyLoc;
-    if (!sub_0000000140A43490(hPlayer, hItem, &nBodyLoc, 1, 0) || atTo[0] != ((D2ItemPlaceStrc_inD9710(*)(int))sub_0000000140A6A060)(nBodyLoc))
-        return ((int(*)(const D2Error9_inD9710&))sub_0000000140D48590)(D2Error9_inD9710(ptGame, hPlayer, command));
+    if (!sub_0000000140A43490(hPlayer, hItem, &nBodyLoc, 1, 0) || atTo[0] != ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(nBodyLoc))
+        return ((int(*)(const D2Error9_SWAPGRIDTOBODY&))sub_0000000140D48590)(D2Error9_SWAPGRIDTOBODY(ptGame, hPlayer, command));
     D2ItemCellStrc tCell;
-    if (!sub_0000000140A6E520(hTarget, hItem, hWorn, nullptr, &tCell, nullptr) || atTo[1] != D2ItemPlaceStrc_inD9710(atTo[1].n04, tCell))
-        return ((int(*)(const D2Error10_inD9710&))sub_0000000140D309B0)(D2Error10_inD9710(ptGame, hPlayer, command));
+    if (!sub_0000000140A6E520(hTarget, hItem, hWorn, nullptr, &tCell, nullptr) || atTo[1] != D2ItemPlaceStrc(atTo[1].nPage, tCell))
+        return ((int(*)(const D2Error10_SWAPGRIDTOBODY&))sub_0000000140D309B0)(D2Error10_SWAPGRIDTOBODY(ptGame, hPlayer, command));
     if (bOther)
     {
-        switch (sub_0000000140CCD7E0_SwapItems(hPlayer, hOther, anItems, (D2ItemPlaceStrc*)atFrom, (D2ItemPlaceStrc*)atTo))
+        switch (sub_0000000140CCD7E0_SwapItems(hPlayer, hOther, anItems, atFrom, atTo))
         {
         case 0:
             break;
         case 1:
-            return ((int(*)(const D2Error11_inD9710&))sub_0000000140D3F740)(D2Error11_inD9710(ptGame, hPlayer, command));
+            return ((int(*)(const D2Error11_SWAPGRIDTOBODY&))sub_0000000140D3F740)(D2Error11_SWAPGRIDTOBODY(ptGame, hPlayer, command));
         case 2:
-            return ((int(*)(const D2Error12_inD9710&))sub_0000000140D4C940)(D2Error12_inD9710(ptGame, hPlayer, command));
+            return ((int(*)(const D2Error12_SWAPGRIDTOBODY&))sub_0000000140D4C940)(D2Error12_SWAPGRIDTOBODY(ptGame, hPlayer, command));
         case 3:
-            return ((int(*)(const D2Error13_inD9710&))sub_0000000140D399C0)(D2Error13_inD9710(ptGame, hPlayer, command));
+            return ((int(*)(const D2Error13_SWAPGRIDTOBODY&))sub_0000000140D399C0)(D2Error13_SWAPGRIDTOBODY(ptGame, hPlayer, command));
         case 4:
-            return ((int(*)(const D2Error14_inD9710&))sub_0000000140D4B740)(D2Error14_inD9710(ptGame, hPlayer, command));
+            return ((int(*)(const D2Error14_SWAPGRIDTOBODY&))sub_0000000140D4B740)(D2Error14_SWAPGRIDTOBODY(ptGame, hPlayer, command));
         case 5:
-            return ((int(*)(const D2Error15_inD9710&))sub_0000000140D3C930)(D2Error15_inD9710(ptGame, hPlayer, command));
+            return ((int(*)(const D2Error15_SWAPGRIDTOBODY&))sub_0000000140D3C930)(D2Error15_SWAPGRIDTOBODY(ptGame, hPlayer, command));
         }
     }
-    else if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inD9710*, D2ItemPlaceStrc_inD9710*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, anItems, 2, false))
-        return ((int(*)(const D2Error16_inD9710&))sub_0000000140D4C470)(D2Error16_inD9710(ptGame, hPlayer, command));
+    else if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, anItems, 2, false))
+        return ((int(*)(const D2Error16_SWAPGRIDTOBODY&))sub_0000000140D4C470)(D2Error16_SWAPGRIDTOBODY(ptGame, hPlayer, command));
     ItemSetFlags(hItem, 0x4000, 0);
     ItemSetFlags(hWorn, 0x4000, 0);
-    ItemSetItemCell(hItem, atFrom[0].n04);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hTarget, hItem, 32, 4, atFrom[0].nPage, atFrom[0].n04, atFrom[0].n0C, atFrom[0].tCell);
+    ItemSetItemCell(hItem, atFrom[0].nPage);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hTarget, hItem, 32, 4, atFrom[0].nMode, atFrom[0].nPage, atFrom[0].nBodyLoc, atFrom[0].tCell);
     ItemSetItemCell(hItem, 0);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hWorn, 160, 32, atTo[1].nPage, atTo[1].n04, atFrom[1].n0C, atTo[1].tCell);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 65, 32, atTo[0].nPage, atTo[0].n04, atTo[0].n0C, atTo[0].tCell);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hTarget, hWorn, 1, 2, atTo[1].nPage, atTo[1].n04, atTo[1].n0C, atTo[1].tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hWorn, 160, 32, atTo[1].nMode, atTo[1].nPage, atFrom[1].nBodyLoc, atTo[1].tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 65, 32, atTo[0].nMode, atTo[0].nPage, atTo[0].nBodyLoc, atTo[0].tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hTarget, hWorn, 1, 2, atTo[1].nMode, atTo[1].nPage, atTo[1].nBodyLoc, atTo[1].tCell);
     UNITS_RefreshInventory(hPlayer, 1);
     if (bOther)
         UNITS_RefreshInventory(hOther, 1);
@@ -27814,9 +27251,9 @@ int Handle_CCMD_DOUBLESWAPGRIDTOBODY(D2GameStrc* ptGame, UNIT* hPlayer, const vo
     D2_ASSERT(len == sizeof(command));
     memcpy(command, pData, len);
     D2ThreeItemsStrc tItems = { sub_0000000140CCD590(command->nItem), sub_0000000140CCD590(command->nWorn), sub_0000000140CCD590(command->nOtherWorn) };
-    D2ItemPlaceStrc_inDA160 atFrom[3] = { D2ItemPlaceStrc_inDA160(sub_0000000140CCD530(command->nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command->nPlace)), ((D2ItemPlaceStrc_inDA160(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command->nBodyLoc) == 5 ? 5 : 4), ((D2ItemPlaceStrc_inDA160(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command->nBodyLoc) == 5 ? 4 : 5) };
-    D2ItemPlaceStrc_inDA160 atHeld[3] = { D2ItemPlaceStrc_inDA160(), atFrom[1], atFrom[2] };
-    D2ItemPlaceStrc_inDA160 atTo[3] = { atFrom[1], D2ItemPlaceStrc_inDA160(sub_0000000140CCD530(command->nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command->nToPlace)), D2ItemPlaceStrc_inDA160(sub_0000000140CCD530(command->nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command->nOtherToPlace)) };
+    D2ItemPlaceStrc atFrom[3] = { D2ItemPlaceStrc(sub_0000000140CCD530(command->nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command->nPlace)), ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command->nBodyLoc) == 5 ? 5 : 4), ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command->nBodyLoc) == 5 ? 4 : 5) };
+    D2ItemPlaceStrc atHeld[3] = { D2ItemPlaceStrc(), atFrom[1], atFrom[2] };
+    D2ItemPlaceStrc atTo[3] = { atFrom[1], D2ItemPlaceStrc(sub_0000000140CCD530(command->nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command->nToPlace)), D2ItemPlaceStrc(sub_0000000140CCD530(command->nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command->nOtherToPlace)) };
     UNIT* hTarget = hPlayer;
     UNIT* hOther = nullptr;
     if (command->nUnitId != -1)
@@ -27824,18 +27261,18 @@ int Handle_CCMD_DOUBLESWAPGRIDTOBODY(D2GameStrc* ptGame, UNIT* hPlayer, const vo
         hOther = SUNIT_GetServerUnit(ptGame, 0, command->nUnitId);
         if (hOther)
         {
-            switch (sub_0000000140CCD5A0(ptGame, hPlayer, hOther, atFrom->n04, (unsigned char)true))
+            switch (sub_0000000140CCD5A0(ptGame, hPlayer, hOther, atFrom->nPage, (unsigned char)true))
             {
             case 0:
                 break;
             case 1:
-                return ((int(*)(const D2Error1_inDA160&))sub_0000000140D272F0)(D2Error1_inDA160(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error1_DOUBLESWAPGRIDTOBODY&))sub_0000000140D272F0)(D2Error1_DOUBLESWAPGRIDTOBODY(ptGame, hPlayer, command));
             case 2:
-                return ((int(*)(const D2Error2_inDA160&))sub_0000000140D40D60)(D2Error2_inDA160(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error2_DOUBLESWAPGRIDTOBODY&))sub_0000000140D40D60)(D2Error2_DOUBLESWAPGRIDTOBODY(ptGame, hPlayer, command));
             case 3:
-                return ((int(*)(const D2Error3_inDA160&))sub_0000000140D18380)(D2Error3_inDA160(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error3_DOUBLESWAPGRIDTOBODY&))sub_0000000140D18380)(D2Error3_DOUBLESWAPGRIDTOBODY(ptGame, hPlayer, command));
             case 4:
-                return ((int(*)(const D2Error4_inDA160&))sub_0000000140D3C2B0)(D2Error4_inDA160(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error4_DOUBLESWAPGRIDTOBODY&))sub_0000000140D3C2B0)(D2Error4_DOUBLESWAPGRIDTOBODY(ptGame, hPlayer, command));
             }
             hTarget = hOther;
         }
@@ -27843,61 +27280,61 @@ int Handle_CCMD_DOUBLESWAPGRIDTOBODY(D2GameStrc* ptGame, UNIT* hPlayer, const vo
     bool bOther = hTarget == hOther;
 #line 4335 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     if (INVENTORYGetHandItem((D2InventoryStrc*)(UNITS_GetInventory(hPlayer, __FILE__, __LINE__))))
-        return ((int(*)(const D2Error5_inDA160&))sub_0000000140D63C50)(D2Error5_inDA160(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error5_DOUBLESWAPGRIDTOBODY&))sub_0000000140D63C50)(D2Error5_DOUBLESWAPGRIDTOBODY(ptGame, hPlayer, command));
     int nError = sub_0000000140CD89C0(ptGame, hPlayer, tItems.an[0], tItems.an[1]);
     if (nError)
-        return sub_0000000140D62630((const D2Error6&)(D2Error6_inDA160(ptGame, hPlayer, tItems, atFrom, nError)));
+        return sub_0000000140D62630((const D2Error6&)(D2Error6_DOUBLESWAPGRIDTOBODY(ptGame, hPlayer, tItems, atFrom, nError)));
     UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, tItems.an[0]);
     UNIT* hWorn = SUNIT_GetServerUnit(ptGame, 4, tItems.an[1]);
     UNIT* hOtherWorn = SUNIT_GetServerUnit(ptGame, 4, tItems.an[2]);
     if (!hItem)
-        return ((int(*)(const D2Error7_inDA160&))sub_0000000140D0C700)(D2Error7_inDA160(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error7_DOUBLESWAPGRIDTOBODY&))sub_0000000140D0C700)(D2Error7_DOUBLESWAPGRIDTOBODY(ptGame, hPlayer, command));
     if (!hWorn)
-        return ((int(*)(const D2Error8_inDA160&))sub_0000000140D4DE80)(D2Error8_inDA160(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error8_DOUBLESWAPGRIDTOBODY&))sub_0000000140D4DE80)(D2Error8_DOUBLESWAPGRIDTOBODY(ptGame, hPlayer, command));
     if (!hOtherWorn)
-        return ((int(*)(const D2Error9_inDA160&))sub_0000000140D163B0)(D2Error9_inDA160(ptGame, hPlayer, command));
-    if (sub_0000000140A716B0(hPlayer, hItem, hOtherWorn, atTo[0].n0C))
-        return sub_0000000140D68E90((const D2Error10&)(D2Error10_inDA160(ptGame, hPlayer, tItems, atFrom)));
+        return ((int(*)(const D2Error9_DOUBLESWAPGRIDTOBODY&))sub_0000000140D163B0)(D2Error9_DOUBLESWAPGRIDTOBODY(ptGame, hPlayer, command));
+    if (sub_0000000140A716B0(hPlayer, hItem, hOtherWorn, atTo[0].nBodyLoc))
+        return sub_0000000140D68E90((const D2Error10&)(D2Error10_DOUBLESWAPGRIDTOBODY(ptGame, hPlayer, tItems, atFrom)));
     int nBodyLoc;
-    if (!sub_0000000140A43490(hPlayer, hItem, &nBodyLoc, 1, 0) || atTo[0] != ((D2ItemPlaceStrc_inDA160(*)(int))sub_0000000140A6A060)(nBodyLoc))
-        return ((int(*)(const D2Error11_inDA160&))sub_0000000140D6DD40)(D2Error11_inDA160(ptGame, hPlayer, command));
+    if (!sub_0000000140A43490(hPlayer, hItem, &nBodyLoc, 1, 0) || atTo[0] != ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(nBodyLoc))
+        return ((int(*)(const D2Error11_DOUBLESWAPGRIDTOBODY&))sub_0000000140D6DD40)(D2Error11_DOUBLESWAPGRIDTOBODY(ptGame, hPlayer, command));
     D2ItemCellStrc tCell;
     D2ItemCellStrc tOtherCell;
-    if (!sub_0000000140A6E520(hTarget, hItem, hWorn, hOtherWorn, &tCell, &tOtherCell) || atTo[1] != D2ItemPlaceStrc_inDA160(atTo[1].n04, tCell) || atTo[2] != D2ItemPlaceStrc_inDA160(atTo[2].n04, tOtherCell))
-        return ((int(*)(const D2Error12_inDA160&))sub_0000000140D4FDD0)(D2Error12_inDA160(ptGame, hPlayer, command));
+    if (!sub_0000000140A6E520(hTarget, hItem, hWorn, hOtherWorn, &tCell, &tOtherCell) || atTo[1] != D2ItemPlaceStrc(atTo[1].nPage, tCell) || atTo[2] != D2ItemPlaceStrc(atTo[2].nPage, tOtherCell))
+        return ((int(*)(const D2Error12_DOUBLESWAPGRIDTOBODY&))sub_0000000140D4FDD0)(D2Error12_DOUBLESWAPGRIDTOBODY(ptGame, hPlayer, command));
     if (bOther)
     {
         unsigned long long nWorn = 2;
         unsigned long long nGrid = 1;
-        switch (((int(*)(UNIT*, UNIT*, int*, D2ItemPlaceStrc_inDA160*, D2ItemPlaceStrc_inDA160*, D2ItemPlaceStrc_inDA160*, unsigned long long, unsigned long long))sub_0000000140CCDC80)(hPlayer, hOther, tItems.an, atFrom, atTo, atHeld, nWorn, nGrid))
+        switch (((int(*)(UNIT*, UNIT*, int*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, unsigned long long, unsigned long long))sub_0000000140CCDC80)(hPlayer, hOther, tItems.an, atFrom, atTo, atHeld, nWorn, nGrid))
         {
         case 0:
             break;
         case 1:
-            return ((int(*)(const D2Error13_inDA160&))sub_0000000140D2FAD0)(D2Error13_inDA160(ptGame, hPlayer, command));
+            return ((int(*)(const D2Error13_DOUBLESWAPGRIDTOBODY&))sub_0000000140D2FAD0)(D2Error13_DOUBLESWAPGRIDTOBODY(ptGame, hPlayer, command));
         case 2:
-            return ((int(*)(const D2Error14_inDA160&))sub_0000000140D33410)(D2Error14_inDA160(ptGame, hPlayer, command));
+            return ((int(*)(const D2Error14_DOUBLESWAPGRIDTOBODY&))sub_0000000140D33410)(D2Error14_DOUBLESWAPGRIDTOBODY(ptGame, hPlayer, command));
         case 3:
-            return ((int(*)(const D2Error15_inDA160&))sub_0000000140D4AB80)(D2Error15_inDA160(ptGame, hPlayer, command));
+            return ((int(*)(const D2Error15_DOUBLESWAPGRIDTOBODY&))sub_0000000140D4AB80)(D2Error15_DOUBLESWAPGRIDTOBODY(ptGame, hPlayer, command));
         case 4:
-            return ((int(*)(const D2Error16_inDA160&))sub_0000000140D6EC40)(D2Error16_inDA160(ptGame, hPlayer, command));
+            return ((int(*)(const D2Error16_DOUBLESWAPGRIDTOBODY&))sub_0000000140D6EC40)(D2Error16_DOUBLESWAPGRIDTOBODY(ptGame, hPlayer, command));
         case 5:
             return ((int(*)(const D2Error17&))sub_0000000140D34300)(D2Error17(ptGame, hPlayer, command));
         }
     }
-    else if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inDA160*, D2ItemPlaceStrc_inDA160*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, tItems.an, 3, false))
+    else if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, tItems.an, 3, false))
         return ((int(*)(const D2Error18&))sub_0000000140D38950)(D2Error18(ptGame, hPlayer, command));
     ItemSetFlags(hItem, 0x4000, 0);
     ItemSetFlags(hWorn, 0x4000, 0);
     ItemSetFlags(hOtherWorn, 0x4000, 0);
-    ItemSetItemCell(hItem, atFrom[0].n04);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hTarget, hItem, 32, 4, atFrom[0].nPage, atFrom[0].n04, atFrom[0].n0C, atFrom[0].tCell);
+    ItemSetItemCell(hItem, atFrom[0].nPage);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hTarget, hItem, 32, 4, atFrom[0].nMode, atFrom[0].nPage, atFrom[0].nBodyLoc, atFrom[0].tCell);
     ItemSetItemCell(hItem, 0);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hOtherWorn, 32, 16, atTo[2].nPage, atTo[2].n04, atFrom[2].n0C, atTo[2].tCell);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hTarget, hOtherWorn, 1, 2, atTo[2].nPage, atTo[2].n04, atTo[2].n0C, atTo[2].tCell);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hWorn, 32, 16, atTo[1].nPage, atTo[1].n04, atFrom[1].n0C, atTo[1].tCell);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hTarget, hWorn, 1, 2, atTo[1].nPage, atTo[1].n04, atTo[1].n0C, atTo[1].tCell);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 9, 8, atTo[0].nPage, atTo[0].n04, atTo[0].n0C, atTo[0].tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hOtherWorn, 32, 16, atTo[2].nMode, atTo[2].nPage, atFrom[2].nBodyLoc, atTo[2].tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hTarget, hOtherWorn, 1, 2, atTo[2].nMode, atTo[2].nPage, atTo[2].nBodyLoc, atTo[2].tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hWorn, 32, 16, atTo[1].nMode, atTo[1].nPage, atFrom[1].nBodyLoc, atTo[1].tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hTarget, hWorn, 1, 2, atTo[1].nMode, atTo[1].nPage, atTo[1].nBodyLoc, atTo[1].tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 9, 8, atTo[0].nMode, atTo[0].nPage, atTo[0].nBodyLoc, atTo[0].tCell);
     UNITS_RefreshInventory(hPlayer, 1);
     if (bOther)
         UNITS_RefreshInventory(hOther, 1);
@@ -27912,10 +27349,10 @@ int Handle_CCMD_SWAPITEMINVGRID(D2GameStrc* ptGame, UNIT* hPlayer, const void* p
     D2_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int anItems[2] = { sub_0000000140CCD590(command.nItem), sub_0000000140CCD590(command.nBagItem) };
-    D2ItemPlaceStrc_inDAF50 atFrom[2] = { D2ItemPlaceStrc_inDAF50(), D2ItemPlaceStrc_inDAF50(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nBagPlace)) };
-    D2ItemPlaceStrc_inDAF50 atTo[2] = { D2ItemPlaceStrc_inDAF50(atFrom[1].n04, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)), D2ItemPlaceStrc_inDAF50() };
+    D2ItemPlaceStrc atFrom[2] = { D2ItemPlaceStrc(), D2ItemPlaceStrc(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nBagPlace)) };
+    D2ItemPlaceStrc atTo[2] = { D2ItemPlaceStrc(atFrom[1].nPage, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)), D2ItemPlaceStrc() };
     if (sub_0000000140CD89C0(ptGame, hPlayer, anItems[0], anItems[1]))
-        return ((int(*)(const D2SwapError_inDAF50&))sub_0000000140D13580)(D2SwapError_inDAF50(ptGame, hPlayer, anItems, atFrom, atTo));
+        return ((int(*)(const D2SwapError&))sub_0000000140D13580)(D2SwapError(ptGame, hPlayer, anItems, atFrom, atTo));
     UNIT* hNew = SUNIT_GetServerUnit(ptGame, 4, anItems[0]);
     UNIT* hOld = SUNIT_GetServerUnit(ptGame, 4, anItems[1]);
     if (hNew && hOld)
@@ -27928,24 +27365,24 @@ int Handle_CCMD_SWAPITEMINVGRID(D2GameStrc* ptGame, UNIT* hPlayer, const void* p
         ITEMS_GetDimensions(hNew, &nWidth, &nHeight, __FILE__, 1964);
         ITEMS_GetDimensions(hOld, &nOldWidth, &nOldHeight, __FILE__, 1964);
         if (!nWidth || !nOldWidth || !nHeight || !nOldHeight)
-            return ((int(*)(const D2SizeError_inDAF50&))sub_0000000140D61940)(D2SizeError_inDAF50(ptGame, hPlayer, hNew, hOld));
+            return ((int(*)(const D2SizeError_SWAPITEMINVGRID&))sub_0000000140D61940)(D2SizeError_SWAPITEMINVGRID(ptGame, hPlayer, hNew, hOld));
         if (!((unsigned int)(atFrom[1].tCell.nX + nOldWidth) > atTo[0].tCell.nX && (unsigned int)(atTo[0].tCell.nX + nWidth) >= atFrom[1].tCell.nX))
-            return ((int(*)(const D2WidthError_inDAF50&))sub_0000000140D3B530)(D2WidthError_inDAF50(ptGame, hPlayer, atTo, nWidth, atFrom, nOldWidth));
+            return ((int(*)(const D2WidthError_SWAPITEMINVGRID&))sub_0000000140D3B530)(D2WidthError_SWAPITEMINVGRID(ptGame, hPlayer, atTo, nWidth, atFrom, nOldWidth));
         if (!((unsigned int)(atFrom[1].tCell.nY + nOldHeight) > atTo[0].tCell.nY && (unsigned int)(atTo[0].tCell.nY + nHeight) >= atFrom[1].tCell.nY))
-            return ((int(*)(const D2HeightError_inDAF50&))sub_0000000140D5BE90)(D2HeightError_inDAF50(ptGame, hPlayer, atTo, nHeight, atFrom, nOldHeight));
+            return ((int(*)(const D2HeightError_SWAPITEMINVGRID&))sub_0000000140D5BE90)(D2HeightError_SWAPITEMINVGRID(ptGame, hPlayer, atTo, nHeight, atFrom, nOldHeight));
     }
-    if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inDAF50*, D2ItemPlaceStrc_inDAF50*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, anItems, 2, false))
-        return sub_0000000140D177E0((const D2MoveError&)(D2MoveError_inDAF50(ptGame, hPlayer, anItems, atFrom, atTo)));
+    if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, anItems, 2, false))
+        return sub_0000000140D177E0((const D2MoveError&)(D2MoveError_SWAPITEMINVGRID(ptGame, hPlayer, anItems, atFrom, atTo)));
     sub_0000000140C7D2F0(UnitGetClient(hPlayer), hPlayer);
     UNIT* hBagItem = SUNIT_GetServerUnit(ptGame, 4, anItems[1]);
     ItemSetFlags(hBagItem, 0x4000, 0);
-    ItemSetItemCell(hBagItem, atFrom[1].n04);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hBagItem, 32, 4, atFrom[1].nPage, atFrom[1].n04, atFrom[1].n0C, atFrom[1].tCell);
+    ItemSetItemCell(hBagItem, atFrom[1].nPage);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hBagItem, 32, 4, atFrom[1].nMode, atFrom[1].nPage, atFrom[1].nBodyLoc, atFrom[1].tCell);
     ItemSetItemCell(hBagItem, 0);
     UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, anItems[0]);
     ItemSetFlags(hItem, 0x4000, 0);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 1, 2, atTo[0].nPage, atTo[0].n04, atTo[0].n0C, atTo[0].tCell);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hBagItem, 1, 0x100000, atTo[1].nPage, atTo[1].n04, atTo[1].n0C, atTo[1].tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 1, 2, atTo[0].nMode, atTo[0].nPage, atTo[0].nBodyLoc, atTo[0].tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hBagItem, 1, 0x100000, atTo[1].nMode, atTo[1].nPage, atTo[1].nBodyLoc, atTo[1].tCell);
     UNITS_RefreshInventory(hPlayer, 1);
     return 0;
 }
@@ -27954,16 +27391,16 @@ int Handle_CCMD_SWAPITEMINVGRID(D2GameStrc* ptGame, UNIT* hPlayer, const void* p
 static int sub_0000000140CDB660_Transmute(D2GameStrc* ptGame, UNIT* hPlayer, const D2TransmuteStrc* ptCommand, bool bKeep)
 {
     int anItems[257];
-    D2ItemPlaceStrc_inDB660 atPlaces[257];
+    D2ItemPlaceStrc atPlaces[257];
     unsigned long long nItems = 0;
 #line 4474 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     if (UnitIsDead(hPlayer) || StatsGetState(hPlayer, 54) || INVENTORYGetHandItem((D2InventoryStrc*)(UNITS_GetInventory(hPlayer, __FILE__, __LINE__))))
         return 1;
-    D2PlaceLess_inDB660 tLess = {};
+    D2PlaceLess tLess = {};
     const unsigned long long nCount = (unsigned long long)ptCommand->nLast + 1;
     for (; nItems < nCount; nItems++)
     {
-        atPlaces[nItems] = ((D2ItemPlaceStrc_inDB660(*)(int, D2ItemCellStrc))sub_0000000140A6A120)(3, ((D2ItemCellStrc(*)(unsigned char))sub_0000000140CCD4F0)(ptCommand->atItems[nItems].nCell));
+        atPlaces[nItems] = ((D2ItemPlaceStrc(*)(int, D2ItemCellStrc))sub_0000000140A6A120)(3, ((D2ItemCellStrc(*)(unsigned char))sub_0000000140CCD4F0)(ptCommand->atItems[nItems].nCell));
         anItems[nItems] = ptCommand->atItems[nItems].nItem;
         if (nItems && !tLess(atPlaces[nItems - 1], atPlaces[nItems]))
             return 1;
@@ -27977,10 +27414,10 @@ static int sub_0000000140CDB660_Transmute(D2GameStrc* ptGame, UNIT* hPlayer, con
     }
     if (nInBox != nItems)
         return 1;
-    atPlaces[nItems] = ((D2ItemPlaceStrc_inDB660(*)(int, D2ItemCellStrc))sub_0000000140A6A120)(sub_0000000140CCD530(ptCommand->nPage), ((D2ItemCellStrc(*)(unsigned char))sub_0000000140CCD4F0)(ptCommand->nCell));
+    atPlaces[nItems] = ((D2ItemPlaceStrc(*)(int, D2ItemCellStrc))sub_0000000140A6A120)(sub_0000000140CCD530(ptCommand->nPage), ((D2ItemCellStrc(*)(unsigned char))sub_0000000140CCD4F0)(ptCommand->nCell));
     anItems[nItems] = ptCommand->nBox;
     nItems++;
-    if (!ITEMMODE_MoveItems(hPlayer, (D2ItemPlaceStrc*)atPlaces, nullptr, anItems, nullptr, nItems, 0, false))
+    if (!ITEMMODE_MoveItems(hPlayer, atPlaces, nullptr, anItems, nullptr, nItems, 0, false))
         return 1;
     if (UnitGetItemCode(SUNIT_GetServerUnit(ptGame, 4, ptCommand->nBox)) != ' xob')
         return 1;
@@ -27990,10 +27427,10 @@ static int sub_0000000140CDB660_Transmute(D2GameStrc* ptGame, UNIT* hPlayer, con
         return 1;
     if (!bKeep)
     {
-        if (!ITEMMODE_MoveItems(hPlayer, nullptr, (D2ItemPlaceStrc*)atPlaces, nullptr, anItems, 0, nItems - 1, false))
+        if (!ITEMMODE_MoveItems(hPlayer, nullptr, atPlaces, nullptr, anItems, 0, nItems - 1, false))
             return 1;
         sub_0000000140B99950(ptGame);
-        bool added = ((bool(*)(UNIT*, D2ItemPlaceStrc_inDB660*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, atPlaces, anItems, nItems - 1, false);
+        bool added = ((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, atPlaces, anItems, nItems - 1, false);
 #line 4514 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
         D2_ASSERT(added);
         if (false)
@@ -28036,24 +27473,24 @@ int Handle_CCMD_STACKITEM(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData, 
     D2_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int anItems[2] = { sub_0000000140CCD590(command.nItem), sub_0000000140CCD590(command.nStack) };
-    D2ItemPlaceStrc_inDBDC0 atPlaces[2] = { D2ItemPlaceStrc_inDBDC0(), sub_0000000140CCD530(command.nPage) == 255 ? By_DBDC0::sub_0000000140A6A060(sub_0000000140CCD560(command.nPlace)) : D2ItemPlaceStrc_inDBDC0(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)) };
+    D2ItemPlaceStrc atPlaces[2] = { D2ItemPlaceStrc(), sub_0000000140CCD530(command.nPage) == 255 ? By_DBDC0::sub_0000000140A6A060(sub_0000000140CCD560(command.nPlace)) : D2ItemPlaceStrc(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)) };
     int nError = sub_0000000140CD89C0(ptGame, hPlayer, anItems[0], anItems[1]);
     if (nError != 2)
-        return ((int(*)(const D2SwapError_inDBDC0&))sub_0000000140D69240)(D2SwapError_inDBDC0(ptGame, hPlayer, anItems, atPlaces, nError));
+        return ((int(*)(const D2SwapError_STACKITEM&))sub_0000000140D69240)(D2SwapError_STACKITEM(ptGame, hPlayer, anItems, atPlaces, nError));
     UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, anItems[0]);
     UNIT* hStack = SUNIT_GetServerUnit(ptGame, 4, anItems[1]);
     int nCount = StatsGetCurrentStat(hItem, 70, 0);
     int nStackCount = StatsGetCurrentStat(hStack, 70, 0);
     int nMax = ITEMSGetMaxStack(hStack);
     if (nCount < 0 || nStackCount < 0 || nMax < 0 || sub_0000000140875C20() - nStackCount < nCount)
-        return ((int(*)(const D2CountError_inDBDC0&))sub_0000000140D63150)(D2CountError_inDBDC0(ptGame, hPlayer, nCount, nStackCount, nMax, hStack));
+        return ((int(*)(const D2CountError_STACKITEM&))sub_0000000140D63150)(D2CountError_STACKITEM(ptGame, hPlayer, nCount, nStackCount, nMax, hStack));
     int nSum = nCount + nStackCount;
     int nMoved = ((const int&(*)(const int&, const int&))sub_00000001403BE3A0)(nSum, nMax) - nStackCount;
     bool bAll = nSum <= nMax;
     if (bAll != (command.bRemove ? true : false))
         return ((int(*)(const D2RemoveError&))sub_0000000140D662C0)(D2RemoveError(ptGame, hPlayer, bAll, command));
-    if (!ITEMMODE_MoveItems(hPlayer, (D2ItemPlaceStrc*)(&atPlaces[bAll]), (D2ItemPlaceStrc*)atPlaces, &anItems[bAll], anItems, 2 - (unsigned long long)bAll, bAll, false))
-        return ((int(*)(const D2MoveError_inDBDC0&))sub_0000000140D19710)(D2MoveError_inDBDC0(ptGame, hPlayer, command));
+    if (!ITEMMODE_MoveItems(hPlayer, &atPlaces[bAll], atPlaces, &anItems[bAll], anItems, 2 - (unsigned long long)bAll, bAll, false))
+        return ((int(*)(const D2MoveError_STACKITEM&))sub_0000000140D19710)(D2MoveError_STACKITEM(ptGame, hPlayer, command));
     if (ITEMSGetType(hItem) == 18 && ITEMSGetType(hStack) == 18)
         sub_0000000140C64DD0(ptGame, hPlayer, hStack, nMoved);
     else
@@ -28082,7 +27519,7 @@ int Handle_CCMD_STACKITEM(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData, 
         }
         ITEMS_RemoveFromAllPlayers(ptGame, hItem);
     }
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hStack, bAll ? 0 : 8, 256, atPlaces[1].nPage, atPlaces[1].n04, atPlaces[1].n0C, atPlaces[1].tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hStack, bAll ? 0 : 8, 256, atPlaces[1].nMode, atPlaces[1].nPage, atPlaces[1].nBodyLoc, atPlaces[1].tCell);
     UNITS_RefreshInventory(hPlayer, 1);
     return 0;
 }
@@ -28143,7 +27580,7 @@ static int sub_0000000140CDC510(D2GameStrc* pArg1, void* pArg2, int nArg3, int n
     void* pLocal13 = INVENTORY_GetFirstItem((D2InventoryStrc const*)UNITS_GetInventory((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x121D));
     for (; pLocal13; pLocal13 = ItemGetNextItem((UNIT*)pLocal13))
     {
-        if (!UnitGetMode((UNIT const*)pLocal13) && !ItemGetInvPage((UNIT*)pLocal13) && ((*(int*)&pArg7 && *(int*)&pArg7 != 1) || pArg9->nInventory || UnitGetIdEx((UNIT*)pLocal13, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1221) != nArg4))
+        if (!UnitGetMode((UNIT const*)pLocal13) && !ItemGetInvPage((UNIT*)pLocal13) && ((*(int*)&pArg7 && *(int*)&pArg7 != 1) || pArg9->nPage || UnitGetIdEx((UNIT*)pLocal13, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1221) != nArg4))
         {
             Object_140CDC510_6 tLocal14;
             sub_0000000140A72100(pLocal13, (Object_140A72100_1*)sub_0000000140A6A180((Object_140A6A180*)(&tLocal14), pLocal13), tLocal15);
@@ -28153,15 +27590,15 @@ static int sub_0000000140CDC510(D2GameStrc* pArg1, void* pArg2, int nArg3, int n
     tLocal4_n18 = (unsigned char)(*(E8*)&pArg1->gameVersion);
     Object_140CDC510_9 tLocal16;
     sub_0000000140B0CE20(tLocal4_n18, tLocal2_n38, 0, &tLocal16);
-    tLocal4_p08 = nArg3 != -1 ? SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, nArg3) : 0;
+    tLocal4_p08 = nArg3 != -1 ? SUNIT_GetServerUnit(pArg1, 4, nArg3) : 0;
     void* tLocal17_p00;
     int tLocal17_n08;
-    tLocal17_p00 = nArg4 != -1 ? SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, nArg4) : 0;
+    tLocal17_p00 = nArg4 != -1 ? SUNIT_GetServerUnit(pArg1, 4, nArg4) : 0;
     if (*(int*)&pArg7 == 2 || *(int*)&pArg7 == 1)
     {
         if (tLocal4_p08 && pArg10)
         {
-            if (!pArg10->nInventory)
+            if (!pArg10->nPage)
             {
                 sub_0000000140A72100(tLocal4_p08, (Object_140A72100_1*)pArg10, tLocal15);
             }
@@ -28224,7 +27661,7 @@ static int sub_0000000140CDC510(D2GameStrc* pArg1, void* pArg2, int nArg3, int n
             __stosb((unsigned char*)(&tLocal30_n00), 0, 4);
             Object_140CDC510_28 tLocal31;
             sub_0000000140A6A120((Object_140A6A120*)(&tLocal31), 0, tLocal30_n00);
-            void* pLocal32 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, aLocal27[nLocal3]);
+            void* pLocal32 = SUNIT_GetServerUnit(pArg1, 4, aLocal27[nLocal3]);
             if (!pLocal32 || !sub_0000000140A71E90(pLocal32, (Object_140A71E90_3*)(&tLocal31), (Object_140A71E90*)(&tLocal16), tLocal15) || ((Class_140A6A550*)(&tLocal31))->operator!=(&tLocal7[nLocal3]))
             {
                 Object_140CDC510_29 tLocal33;
@@ -28269,7 +27706,7 @@ static int sub_0000000140CDC510(D2GameStrc* pArg1, void* pArg2, int nArg3, int n
             __stosb((unsigned char*)(&tLocal1_n00), 0, 4);
             Object_140CDC510_39 tLocal42;
             sub_0000000140A6A120((Object_140A6A120*)(&tLocal42), 0, tLocal1_n00);
-            void* pLocal43 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, aLocal40[tLocal4_n00]);
+            void* pLocal43 = SUNIT_GetServerUnit(pArg1, 4, aLocal40[tLocal4_n00]);
             if (!pLocal43 || sub_0000000140A71E90(pLocal43, (Object_140A71E90_3*)(&tLocal42), (Object_140A71E90*)(&tLocal16), tLocal15) || ((Class_140A6A550*)(&tLocal42))->operator!=(&tLocal8[tLocal4_n00]))
             {
                 Object_140CDC510_40 tLocal44;
@@ -28530,12 +27967,12 @@ static int sub_0000000140CDC510(D2GameStrc* pArg1, void* pArg2, int nArg3, int n
     {
         ItemSetFlags((UNIT*)tLocal17_p00, 0x4000, 0);
         ItemSetItemCell((UNIT*)tLocal17_p00, *(unsigned char*)((char*)pArg9 + 4));
-        ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(pArg1, pArg2, tLocal17_p00, 32, 4, pArg9->nPage, pArg9->nInventory, pArg9->nBodyLoc, pArg9->nXY);
+        ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(pArg1, pArg2, tLocal17_p00, 32, 4, pArg9->nMode, pArg9->nPage, pArg9->nBodyLoc, (*(int*)&pArg9->tCell));
     }
     tLocal4_n10 = 0;
     for (; (unsigned long long)tLocal4_n10 < tLocal4_n00; ++tLocal4_n10)
     {
-        void* pLocal96 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, aLocal40[tLocal4_n10]);
+        void* pLocal96 = SUNIT_GetServerUnit(pArg1, 4, aLocal40[tLocal4_n10]);
         if (tLocal6[tLocal4_n10].n00 == 2)
         {
             ItemSetSavedBodyLoc((UNIT*)pLocal96, *(unsigned short*)&tLocal6[tLocal4_n10].n08);
@@ -28574,7 +28011,7 @@ static int sub_0000000140CDC510(D2GameStrc* pArg1, void* pArg2, int nArg3, int n
     long long nLocal103 = 0;
     for (; (unsigned long long)nLocal103 < nLocal3; ++nLocal103)
     {
-        tLocal11_p08 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, aLocal27[nLocal103]);
+        tLocal11_p08 = SUNIT_GetServerUnit(pArg1, 4, aLocal27[nLocal103]);
         if (tLocal5[nLocal103].n00 == 2)
         {
             ItemSetSavedBodyLoc((UNIT*)tLocal11_p08, *(unsigned short*)&tLocal5[nLocal103].n08);
@@ -28599,7 +28036,7 @@ static int sub_0000000140CDC510(D2GameStrc* pArg1, void* pArg2, int nArg3, int n
         ItemSetSavedBodyLoc((UNIT*)tLocal4_p08, 8);
         if (*(int*)&pArg7 == 2 || *(int*)&pArg7 == 1)
         {
-            ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(pArg1, pArg2, tLocal4_p08, 160, 32, pArg10->nPage, pArg10->nInventory, pArg10->nBodyLoc, pArg10->nXY);
+            ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(pArg1, pArg2, tLocal4_p08, 160, 32, pArg10->nMode, pArg10->nPage, pArg10->nBodyLoc, (*(int*)&pArg10->tCell));
         }
         else
         {
@@ -28627,7 +28064,7 @@ static int sub_0000000140CDC510(D2GameStrc* pArg1, void* pArg2, int nArg3, int n
         }
         if (*(int*)&pArg7 == 2 || *(int*)&pArg7 == 1)
         {
-            ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(pArg1, pArg8, tLocal4_p08, 1, 2, pArg10->nPage, pArg10->nInventory, pArg10->nBodyLoc, pArg10->nXY);
+            ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(pArg1, pArg8, tLocal4_p08, 1, 2, pArg10->nMode, pArg10->nPage, pArg10->nBodyLoc, (*(int*)&pArg10->tCell));
         }
     }
     else
@@ -28700,7 +28137,7 @@ int Handle_CCMD_QUICKDISPLACEITEMS(D2GameStrc* pArg1, void* pArg2, void* pArg3, 
     void* pLocal6 = 0;
     if (tLocal2.n01 != -1 && (nLocal4 == 2 || nLocal4 == 1))
     {
-        pLocal6 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 0, tLocal2.n01);
+        pLocal6 = SUNIT_GetServerUnit(pArg1, 0, tLocal2.n01);
         if (pLocal6)
         {
             unsigned char nLocal7 = nLocal4 == 2 ? tLocal2.n16 : tLocal2.n17;
@@ -28743,7 +28180,7 @@ int Handle_CCMD_QUICKDISPLACEITEMS(D2GameStrc* pArg1, void* pArg2, void* pArg3, 
                 Object_140CDECC0_7 tLocal18;
             return sub_0000000140D2A3F0((Object_140D2A3F0_2*)sub_0000000140D01A90(&tLocal18, &pArg1, &pArg2, &tLocal2));
         }
-        pLocal16 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, tLocal2.n0D);
+        pLocal16 = SUNIT_GetServerUnit(pArg1, 4, tLocal2.n0D);
         if (!pLocal16)
         {
                 Object_140CDECC0_8 tLocal19;
@@ -28770,8 +28207,8 @@ int Handle_CCMD_QUICKDISPLACEITEMS(D2GameStrc* pArg1, void* pArg2, void* pArg3, 
                 Object_140CDECC0_12 tLocal28;
             return sub_0000000140D52830((Object_140D52830_2*)sub_0000000140D06520(&tLocal28, &pArg1, &pArg2, &tLocal2));
         }
-        pLocal16 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, tLocal2.n0D);
-        pLocal17 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, tLocal2.n05);
+        pLocal16 = SUNIT_GetServerUnit(pArg1, 4, tLocal2.n0D);
+        pLocal17 = SUNIT_GetServerUnit(pArg1, 4, tLocal2.n05);
         if (!pLocal16)
         {
                 Object_140CDECC0_13 tLocal29;
@@ -28828,7 +28265,7 @@ int Handle_CCMD_QUICKDISPLACEITEMS(D2GameStrc* pArg1, void* pArg2, void* pArg3, 
                 Object_140CDECC0_24 tLocal56;
             return sub_0000000140D5E100((Object_140D5E100_2*)sub_0000000140D07A30(&tLocal56, &pArg1, &pArg2, &tLocal2));
         }
-        pLocal17 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, tLocal2.n05);
+        pLocal17 = SUNIT_GetServerUnit(pArg1, 4, tLocal2.n05);
         if (!pLocal17)
         {
                 Object_140CDECC0_25 tLocal57;
@@ -28862,7 +28299,7 @@ int Handle_CCMD_QUICKDISPLACEITEMS(D2GameStrc* pArg1, void* pArg2, void* pArg3, 
                 Object_140CDECC0_30 tLocal73;
             return sub_0000000140D42E50((Object_140D42E50_2*)sub_0000000140D04820(&tLocal73, &pArg1, &pArg2, &tLocal2));
         }
-        pLocal17 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, tLocal2.n05);
+        pLocal17 = SUNIT_GetServerUnit(pArg1, 4, tLocal2.n05);
         if (!pLocal17)
         {
                 Object_140CDECC0_31 tLocal74;
@@ -28937,7 +28374,7 @@ int Handle_CCMD_INSERTITEMBELT(void* pArg1, void* pArg2, void* pArg3, int nArg4)
     {
         return sub_0000000140D65F80((Object_140D65F80_2*)sub_0000000140D08970(&tLocal1.n28, &pArg1, &pArg2, &tLocal1.n40));
     }
-    tLocal1.p10 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, aLocal2[0]);
+    tLocal1.p10 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 4, aLocal2[0]);
     ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(pArg1, pArg2, tLocal1.p10, 0, 0x400, tLocal1.n00, tLocal1.n04, tLocal1.n0C, tLocal1.n08);
     UNITS_RefreshInventory((UNIT*)pArg2, 1);
     return 0;
@@ -28952,22 +28389,22 @@ int Handle_CCMD_REMOVEITEMBELT(D2GameStrc* ptGame, UNIT* hPlayer, const void* pD
     memcpy(&command, pData, len);
     unsigned long long nItems = 0;
     D2BeltItemsStrc tItems;
-    D2ItemPlaceStrc_inDFCE0 atFrom[4];
-    D2ItemPlaceStrc_inDFCE0 atTo[4];
-    if (!sub_0000000140CFB680(hPlayer, (Object_140CFB680*)(&command), (Object_140CFB680_7*)(&nItems), (Object_140CFB680_9*)(tItems.anItems), (D2ItemPlaceStrc*)atFrom, (D2ItemPlaceStrc*)atTo))
+    D2ItemPlaceStrc atFrom[4];
+    D2ItemPlaceStrc atTo[4];
+    if (!sub_0000000140CFB680(hPlayer, (Object_140CFB680*)(&command), (Object_140CFB680_7*)(&nItems), (Object_140CFB680_9*)(tItems.anItems), atFrom, atTo))
         return ((int(*)(const D2FindError&))sub_0000000140D2F390)(D2FindError(ptGame, hPlayer, command));
-    if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inDFCE0*, D2ItemPlaceStrc_inDFCE0*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, tItems.anItems, nItems, false))
-        return ((int(*)(const D2MoveError_inDFCE0&))sub_0000000140D4C0B0)(D2MoveError_inDFCE0(ptGame, hPlayer, command));
+    if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, tItems.anItems, nItems, false))
+        return ((int(*)(const D2MoveError_REMOVEITEMBELT&))sub_0000000140D4C0B0)(D2MoveError_REMOVEITEMBELT(ptGame, hPlayer, command));
     UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, tItems.anItems[0]);
-    ItemSetSavedBodyLoc(hItem, (unsigned short)atFrom[0].n08);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, int))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 0, 0x800, atTo[0].n00, atTo[0].n04, atTo[0].n0C, atFrom[0].n08);
+    ItemSetSavedBodyLoc(hItem, (unsigned short)(*(int*)&atFrom[0].tCell));
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, int))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 0, 0x800, atTo[0].nMode, atTo[0].nPage, atTo[0].nBodyLoc, (*(int*)&atFrom[0].tCell));
     ItemSetSavedBodyLoc(hItem, 0);
     for (unsigned long long i = 1; i < nItems; i++)
     {
         UNIT* hMoved = SUNIT_GetServerUnit(ptGame, 4, tItems.anItems[i]);
         ItemSetFlags(hMoved, 0x400, 1);
         ItemSetFlags(hMoved, 0x4000, 0);
-        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, int))sub_0000000140DD98E0)(ptGame, hPlayer, hMoved, 1, 0, atTo[i].n00, atTo[i].n04, atTo[i].n0C, atTo[i].n08);
+        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, int))sub_0000000140DD98E0)(ptGame, hPlayer, hMoved, 1, 0, atTo[i].nMode, atTo[i].nPage, atTo[i].nBodyLoc, (*(int*)&atTo[i].tCell));
     }
     UNITS_RefreshInventory(hPlayer, 1);
     return 0;
@@ -28982,14 +28419,14 @@ int Handle_CCMD_SWAPITEMBELT(D2GameStrc* ptGame, UNIT* hPlayer, const void* pDat
     memcpy(&command, pData, len);
     int anItems[2] = { sub_0000000140CCD590(command.nItem), sub_0000000140CCD590(command.nBeltItem) };
     int nSlot;
-    D2ItemPlaceStrc_inE0070 atFrom[2] = { D2ItemPlaceStrc_inE0070(), D2ItemPlaceStrc_inE0070((unsigned short)(nSlot = sub_0000000140CCD4C0(command.nSlot, 0))) };
-    D2ItemPlaceStrc_inE0070 atTo[2] = { atFrom[1], atFrom[0] };
-    if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inE0070*, D2ItemPlaceStrc_inE0070*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, anItems, 2, false))
-        return ((int(*)(const D2SwapError_inE0070&))sub_0000000140D3A580)(D2SwapError_inE0070(ptGame, hPlayer, command));
+    D2ItemPlaceStrc atFrom[2] = { D2ItemPlaceStrc(), sub_0000000140A6A0C0((short)((unsigned short)(nSlot = sub_0000000140CCD4C0(command.nSlot, 0)))) };
+    D2ItemPlaceStrc atTo[2] = { atFrom[1], atFrom[0] };
+    if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, anItems, 2, false))
+        return ((int(*)(const D2SwapError_SWAPITEMBELT&))sub_0000000140D3A580)(D2SwapError_SWAPITEMBELT(ptGame, hPlayer, command));
     UNIT* hBeltItem = SUNIT_GetServerUnit(ptGame, 4, anItems[1]);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, int))sub_0000000140DD98E0)(ptGame, hPlayer, hBeltItem, 0, 0x1000, atTo[1].n00, atTo[1].n04, atTo[1].n0C, atTo[1].n08);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, int))sub_0000000140DD98E0)(ptGame, hPlayer, hBeltItem, 0, 0x1000, atTo[1].nMode, atTo[1].nPage, atTo[1].nBodyLoc, (*(int*)&atTo[1].tCell));
     UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, anItems[0]);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, int))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 0, 0x1000, atTo[0].n00, atTo[0].n04, atTo[0].n0C, atTo[0].n08);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, int))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 0, 0x1000, atTo[0].nMode, atTo[0].nPage, atTo[0].nBodyLoc, (*(int*)&atTo[0].tCell));
     UNITS_RefreshInventory(hPlayer, 1);
     return 0;
 }
@@ -28999,91 +28436,91 @@ static int sub_0000000140CE0350_UseItem(D2GameStrc* ptGame, UNIT* hPlayer, D2Use
 {
     unsigned long long nItems = 0;
     int anItems[5];
-    D2ItemPlaceStrc_inE0350 atFrom[5];
-    D2ItemPlaceStrc_inE0350 atTo[5];
+    D2ItemPlaceStrc atFrom[5];
+    D2ItemPlaceStrc atTo[5];
     if (StatsGetState(hPlayer, 54) || UnitIsDead(hPlayer))
-        return ((int(*)(const D2Error1_inE0350&))sub_0000000140D204D0)(D2Error1_inE0350(ptGame, hPlayer));
+        return ((int(*)(const D2Error1_UseItem&))sub_0000000140D204D0)(D2Error1_UseItem(ptGame, hPlayer));
     UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, ptCommand->nItem);
     if (!hItem || !ITEMS_CheckIfUseable(hItem) || (bool)ptCommand->bRemove != sub_0000000140923CC0(hItem))
-        return ((int(*)(const D2Error2_inE0350&))sub_0000000140D3B8A0)(D2Error2_inE0350(ptGame, hPlayer, hItem, ptCommand));
+        return ((int(*)(const D2Error2_UseItem&))sub_0000000140D3B8A0)(D2Error2_UseItem(ptGame, hPlayer, hItem, ptCommand));
 #line 5264 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     D2ItemsTxt* ptItem = DataTables_GetItemsTxt((unsigned char)(*(GameVersion*)&ptGame->gameVersion), UnitGetClassEx(hItem, __FILE__, __LINE__));
     if (ptItem->n13A && ptItem->bQuestDifficulty && StatsGetCurrentStat(hItem, 356, 0) != ptGame->bDifficultyLevel)
     {
         SUNIT_AttachSound(hPlayer, 20, hPlayer);
-        return ((int(*)(const D2Error3_inE0350&))sub_0000000140D56650)(D2Error3_inE0350(ptGame, hPlayer, ptItem, hItem));
+        return ((int(*)(const D2Error3_UseItem&))sub_0000000140D56650)(D2Error3_UseItem(ptGame, hPlayer, ptItem, hItem));
     }
     if (!ptCommand->bRemove || ptCommand->nFrom != 2)
     {
         anItems[nItems] = ptCommand->nItem;
-        atTo[nItems] = D2ItemPlaceStrc_inE0350();
+        atTo[nItems] = D2ItemPlaceStrc();
         D2IsMove tIsMove = {};
         if (((bool(*)(D2BeltMoveStrc*, D2BeltMoveStrc*, D2IsMove))sub_0000000140CFC260)(ptCommand->tMoves.begin(), ptCommand->tMoves.end(), tIsMove))
-            return ((int(*)(const D2Error4_inE0350&))sub_0000000140D27E10)(D2Error4_inE0350(ptGame, hPlayer));
+            return ((int(*)(const D2Error4_UseItem&))sub_0000000140D27E10)(D2Error4_UseItem(ptGame, hPlayer));
         if (ptCommand->nFrom == 0)
         {
             if (ptCommand->nPage == 3)
-                return ((int(*)(const D2Error5_inE0350&))sub_0000000140D6BBA0)(D2Error5_inE0350(ptGame, hPlayer));
-            atFrom[nItems] = ((D2ItemPlaceStrc_inE0350(*)(int, D2ItemCellStrc))sub_0000000140A6A120)(sub_0000000140CCD530(ptCommand->nPage), ((D2ItemCellStrc(*)(unsigned int, unsigned int))sub_0000000140CCD4C0)(ptCommand->nX, ptCommand->nY));
+                return ((int(*)(const D2Error5_UseItem&))sub_0000000140D6BBA0)(D2Error5_UseItem(ptGame, hPlayer));
+            atFrom[nItems] = ((D2ItemPlaceStrc(*)(int, D2ItemCellStrc))sub_0000000140A6A120)(sub_0000000140CCD530(ptCommand->nPage), ((D2ItemCellStrc(*)(unsigned int, unsigned int))sub_0000000140CCD4C0)(ptCommand->nX, ptCommand->nY));
         }
         else if (ptCommand->nFrom == 4)
         {
             if (ptCommand->nX || ptCommand->nY || ptCommand->nPage != 255)
-                return ((int(*)(const D2Error6_inE0350&))sub_0000000140D46100)(D2Error6_inE0350(ptGame, hPlayer, ptCommand));
-            atFrom[nItems] = D2ItemPlaceStrc_inE0350();
+                return ((int(*)(const D2Error6_UseItem&))sub_0000000140D46100)(D2Error6_UseItem(ptGame, hPlayer, ptCommand));
+            atFrom[nItems] = D2ItemPlaceStrc();
         }
         else if (ptCommand->nFrom == 2)
         {
             if (ptCommand->nPage != 255 || ptCommand->nY)
-                return ((int(*)(const D2Error7_inE0350&))sub_0000000140D49880)(D2Error7_inE0350(ptGame, hPlayer, ptCommand));
-            atFrom[nItems] = ((D2ItemPlaceStrc_inE0350(*)(unsigned short))sub_0000000140A6A0C0)(ptCommand->nX);
+                return ((int(*)(const D2Error7_UseItem&))sub_0000000140D49880)(D2Error7_UseItem(ptGame, hPlayer, ptCommand));
+            atFrom[nItems] = sub_0000000140A6A0C0((short)(ptCommand->nX));
         }
         else
-            return ((int(*)(const D2Error8_inE0350&))sub_0000000140D62060)(D2Error8_inE0350(ptGame, hPlayer, ptCommand));
+            return ((int(*)(const D2Error8_UseItem&))sub_0000000140D62060)(D2Error8_UseItem(ptGame, hPlayer, ptCommand));
         if (!ptCommand->bRemove)
             atTo[nItems] = atFrom[nItems];
         nItems++;
     }
-    else if (ptCommand->nY || !sub_0000000140CFB1D0(hPlayer, (Object_140CFB1D0*)ptCommand, (Object_140CFB1D0_7*)(&nItems), (Object_140CFB1D0_8*)(&anItems[nItems]), (D2ItemPlaceStrc*)(&atFrom[nItems]), (D2ItemPlaceStrc*)(&atTo[nItems])))
-        return ((int(*)(const D2Error9_inE0350&))sub_0000000140D533E0)(D2Error9_inE0350(ptGame, hPlayer, ptCommand));
+    else if (ptCommand->nY || !sub_0000000140CFB1D0(hPlayer, (Object_140CFB1D0*)ptCommand, (Object_140CFB1D0_7*)(&nItems), (Object_140CFB1D0_8*)(&anItems[nItems]), &atFrom[nItems], &atTo[nItems]))
+        return ((int(*)(const D2Error9_UseItem&))sub_0000000140D533E0)(D2Error9_UseItem(ptGame, hPlayer, ptCommand));
     UNIT* hTarget = nullptr;
     UNIT* hTargetItem = nullptr;
     if (ptCommand->nTargetKind == 0)
     {
 #line 5308 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
         if (ptCommand->nTargetId != UnitGetIdEx(hPlayer, __FILE__, __LINE__))
-            return ((int(*)(const D2Error10_inE0350&))sub_0000000140D2DAF0)(D2Error10_inE0350(ptGame, hPlayer, ptCommand));
+            return ((int(*)(const D2Error10_UseItem&))sub_0000000140D2DAF0)(D2Error10_UseItem(ptGame, hPlayer, ptCommand));
         if (ptCommand->nTargetPage != 255 || ptCommand->nTargetX || ptCommand->nTargetY)
-            return ((int(*)(const D2Error11_inE0350&))sub_0000000140D4E6D0)(D2Error11_inE0350(ptGame, hPlayer, ptCommand));
+            return ((int(*)(const D2Error11_UseItem&))sub_0000000140D4E6D0)(D2Error11_UseItem(ptGame, hPlayer, ptCommand));
         if (ptCommand->nFrom != 0 && ptCommand->nFrom != 2)
-            return ((int(*)(const D2Error12_inE0350&))sub_0000000140D31A10)(D2Error12_inE0350(ptGame, hPlayer, ptCommand));
+            return ((int(*)(const D2Error12_UseItem&))sub_0000000140D31A10)(D2Error12_UseItem(ptGame, hPlayer, ptCommand));
         hTarget = hPlayer;
     }
     else if (ptCommand->nTargetKind == 1)
     {
         if ((*(GameVersion*)&ptGame->gameVersion) == (GameVersion)1)
-            return ((int(*)(const D2Error13_inE0350&))sub_0000000140D4ED10)(D2Error13_inE0350(ptGame, hPlayer));
+            return ((int(*)(const D2Error13_UseItem&))sub_0000000140D4ED10)(D2Error13_UseItem(ptGame, hPlayer));
         if (ptCommand->nTargetPage != 255 || ptCommand->nTargetX || ptCommand->nTargetY)
-            return ((int(*)(const D2Error14_inE0350&))sub_0000000140D69DE0)(D2Error14_inE0350(ptGame, hPlayer, ptCommand));
+            return ((int(*)(const D2Error14_UseItem&))sub_0000000140D69DE0)(D2Error14_UseItem(ptGame, hPlayer, ptCommand));
         if (ptCommand->nFrom != 4 && ptCommand->nFrom != 2 && ptCommand->nFrom != 0)
-            return ((int(*)(const D2Error15_inE0350&))sub_0000000140D6DA40)(D2Error15_inE0350(ptGame, hPlayer, ptCommand));
+            return ((int(*)(const D2Error15_UseItem&))sub_0000000140D6DA40)(D2Error15_UseItem(ptGame, hPlayer, ptCommand));
         if (!ITEMSIsA(hItem, 77) && !ITEMSIsA(hItem, 82) && !ITEMSIsA(hItem, 81))
-            return ((int(*)(const D2Error16_inE0350&))sub_0000000140D74330)(D2Error16_inE0350(ptGame, hPlayer, hItem));
+            return ((int(*)(const D2Error16_UseItem&))sub_0000000140D74330)(D2Error16_UseItem(ptGame, hPlayer, hItem));
         UNIT* hHireling = sub_0000000140D78200(ptGame, hPlayer, 7, 0);
 #line 5326 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
         if (hHireling && UnitGetIdEx(hHireling, __FILE__, __LINE__) == ptCommand->nTargetId)
             hTarget = hHireling;
         else
-            return ((int(*)(const D2Error17_inE0350&))sub_0000000140D26880)(D2Error17_inE0350(ptGame, hPlayer));
+            return ((int(*)(const D2Error17_UseItem&))sub_0000000140D26880)(D2Error17_UseItem(ptGame, hPlayer));
     }
     else if (ptCommand->nTargetKind == 4)
     {
         if (ptCommand->nFrom != 0 && ptCommand->nFrom != 2)
-            return ((int(*)(const D2Error18_inE0350&))sub_0000000140D41620)(D2Error18_inE0350(ptGame, hPlayer, ptCommand));
+            return ((int(*)(const D2Error18_UseItem&))sub_0000000140D41620)(D2Error18_UseItem(ptGame, hPlayer, ptCommand));
         hTarget = hPlayer;
         hTargetItem = SUNIT_GetServerUnit(ptGame, 4, ptCommand->nTargetId);
         anItems[nItems] = ptCommand->nTargetId;
-        atTo[nItems] = ((D2ItemPlaceStrc_inE0350(*)(int, D2ItemCellStrc))sub_0000000140A6A120)(sub_0000000140CCD530(ptCommand->nTargetPage), ((D2ItemCellStrc(*)(unsigned int, unsigned int))sub_0000000140CCD4C0)(ptCommand->nTargetX, ptCommand->nTargetY));
+        atTo[nItems] = ((D2ItemPlaceStrc(*)(int, D2ItemCellStrc))sub_0000000140A6A120)(sub_0000000140CCD530(ptCommand->nTargetPage), ((D2ItemCellStrc(*)(unsigned int, unsigned int))sub_0000000140CCD4C0)(ptCommand->nTargetX, ptCommand->nTargetY));
         atFrom[nItems] = atTo[nItems];
         nItems++;
     }
@@ -29096,11 +28533,11 @@ static int sub_0000000140CE0350_UseItem(D2GameStrc* ptGame, UNIT* hPlayer, D2Use
     if (!sub_0000000140E66500(ptGame, hTarget, hItem, hTargetItem))
         return ((int(*)(const D2Error21&))sub_0000000140D280E0)(D2Error21(ptGame, hPlayer));
     D2GuardMove tGuard(D2UndoMove(ptGame, hPlayer));
-    if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inE0350*, D2ItemPlaceStrc_inE0350*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, anItems, nItems, false))
+    if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, anItems, nItems, false))
         return ((int(*)(const D2Error22&))sub_0000000140D2E570)(D2Error22(ptGame, hPlayer));
-    if (ptCommand->bRemove && !ITEMMODE_MoveItems(hPlayer, nullptr, (D2ItemPlaceStrc*)atTo, nullptr, anItems, 0, 1, false))
+    if (ptCommand->bRemove && !ITEMMODE_MoveItems(hPlayer, nullptr, atTo, nullptr, anItems, 0, 1, false))
     {
-        bool success = ((bool(*)(UNIT*, D2ItemPlaceStrc_inE0350*, D2ItemPlaceStrc_inE0350*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atTo, atFrom, anItems, nItems, false);
+        bool success = ((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atTo, atFrom, anItems, nItems, false);
         if (false)
             sub_0000000140BBFFF0(&success);
 #line 5373 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
@@ -29115,12 +28552,12 @@ static int sub_0000000140CE0350_UseItem(D2GameStrc* ptGame, UNIT* hPlayer, D2Use
         sub_0000000140B99950(ptGame);
         if (ptCommand->bRemove)
         {
-            bool success = ((bool(*)(UNIT*, D2ItemPlaceStrc_inE0350*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, atTo, anItems, 1, false);
+            bool success = ((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, atTo, anItems, 1, false);
             if (false)
                 sub_0000000140BBFFF0(&success);
 #line 5387 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
             D2_ASSERT(success);
-            success = ((bool(*)(UNIT*, D2ItemPlaceStrc_inE0350*, D2ItemPlaceStrc_inE0350*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atTo, atFrom, anItems, nItems, false);
+            success = ((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atTo, atFrom, anItems, nItems, false);
             if (false)
                 sub_0000000140BBFFF0(&success);
 #line 5390 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
@@ -29135,16 +28572,16 @@ static int sub_0000000140CE0350_UseItem(D2GameStrc* ptGame, UNIT* hPlayer, D2Use
     tGuard.Dismiss();
     if (ptCommand->bRemove)
     {
-        if (atFrom->nPage == 0)
+        if (atFrom->nMode == 0)
         {
-            ItemSetItemCell(hItem, atFrom->n04);
-            ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 32, 4, atFrom->nPage, atFrom->n04, atFrom->n0C, atFrom->tCell);
+            ItemSetItemCell(hItem, atFrom->nPage);
+            ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 32, 4, atFrom->nMode, atFrom->nPage, atFrom->nBodyLoc, atFrom->tCell);
             ItemSetItemCell(hItem, 0);
         }
-        else if (atFrom->nPage == 2)
+        else if (atFrom->nMode == 2)
         {
             ItemSetSavedBodyLoc(hItem, atFrom->tCell.nX);
-            ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 32, 0x800, atFrom->nPage, atFrom->n04, atFrom->n0C, atFrom->tCell);
+            ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 32, 0x800, atFrom->nMode, atFrom->nPage, atFrom->nBodyLoc, atFrom->tCell);
             ItemSetSavedBodyLoc(hItem, 0);
         }
         else
@@ -29154,12 +28591,12 @@ static int sub_0000000140CE0350_UseItem(D2GameStrc* ptGame, UNIT* hPlayer, D2Use
     }
     for (unsigned long long i = 1; i < nItems; i++)
     {
-        if (atTo[i].nPage == 2 && atTo[i] != atFrom[i])
+        if (atTo[i].nMode == 2 && atTo[i] != atFrom[i])
         {
             UNIT* hMoved = SUNIT_GetServerUnit(ptGame, 4, anItems[i]);
             ItemSetFlags(hMoved, 0x400, 1);
             ItemSetFlags(hMoved, 0x4000, 0);
-            ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hMoved, 1, 0, atTo[i].nPage, atTo[i].n04, atTo[i].n0C, atTo[i].tCell);
+            ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hMoved, 1, 0, atTo[i].nMode, atTo[i].nPage, atTo[i].nBodyLoc, atTo[i].tCell);
         }
     }
     return 0;
@@ -29201,7 +28638,7 @@ int Handle_CCMD_BANKGOLD(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
             Object_140CE1720_3 tLocal9;
             return sub_0000000140D38680((Object_140D38680_2*)sub_0000000140D035A0(&tLocal9, &pArg1, &pArg2));
         }
-        pLocal8 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 0, tLocal1.n01);
+        pLocal8 = SUNIT_GetServerUnit(pArg1, 0, tLocal1.n01);
         if (!pLocal8 || !StatsGetState((UNIT*)pLocal8, 186) || INVENTORYGetLinkUnitId((D2InventoryStrc*)((Object_140A70680*)UNITS_GetInventory((UNIT*)pLocal8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x156F))) != UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x156F))
         {
             Object_140CE1720_4 tLocal10;
@@ -29348,12 +28785,12 @@ static int sub_0000000140CE1F10(D2GameStrc* pArg1, void* pArg2, Object_140CE1F10
         Object_140CE1F10_10 tLocal19;
         return sub_0000000140D61160((Object_140D61160_2*)sub_0000000140D08030(&tLocal19, &pArg1, &pArg2, &pArg3, &restoredInserted));
     }
-    void* pLocal20 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, pArg3->n05);
+    void* pLocal20 = SUNIT_GetServerUnit(pArg1, 4, pArg3->n05);
     if (ITEMSDataTestFlagsDebug((UNIT*)pLocal20, 0x4000000, 0x15E7, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"))
     {
         if (!nArg4 || ITEMS_GetRunesTxtRecordFromItem((UNIT*)pLocal20) != pArg5->p00)
         {
-            void* rune = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, pArg3->n01);
+            void* rune = SUNIT_GetServerUnit(pArg1, 4, pArg3->n01);
             if (!nArg4)
             {
                 sub_0000000140B99950(pArg1);
@@ -29539,10 +28976,10 @@ int Handle_CCMD_INVADDSCROLLTOBOOK(void* pArg1, void* pArg2, void* pArg3, int nA
     void* pLocal12 = pArg2;
     void* pLocal13 = UnitGetClient((UNIT*)pArg2);
     sub_0000000140C7D2F0((D2ClientStrc*)pLocal13, (UNIT*)pLocal12);
-    void* pLocal14 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, aLocal2[0]);
+    void* pLocal14 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 4, aLocal2[0]);
     void* pLocal15 = pArg1;
     ITEMS_RemoveFromAllPlayers((D2GameStrc*)pLocal15, (UNIT*)pLocal14);
-    void* pLocal16 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, aLocal3[0]);
+    void* pLocal16 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 4, aLocal3[0]);
     void* pLocal17 = pArg2;
     void* pLocal18 = pArg1;
     sub_0000000140C64DD0((D2GameStrc*)pLocal18, (UNIT*)pLocal17, (UNIT*)pLocal16, 1);
@@ -29557,21 +28994,21 @@ int Handle_CCMD_INVTRANSMOGRIFYBOX(D2GameStrc* ptGame, UNIT* hPlayer, const void
     D2_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int anItems[2] = { sub_0000000140CCD590(command.nItem), sub_0000000140CCD590(command.nBox) };
-    D2ItemPlaceStrc_inE3010 atFrom[2] = { D2ItemPlaceStrc_inE3010(), D2ItemPlaceStrc_inE3010(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)) };
-    D2ItemPlaceStrc_inE3010 atTo[2] = { D2ItemPlaceStrc_inE3010(3, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nBoxPlace)), D2ItemPlaceStrc_inE3010(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)) };
+    D2ItemPlaceStrc atFrom[2] = { D2ItemPlaceStrc(), D2ItemPlaceStrc(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)) };
+    D2ItemPlaceStrc atTo[2] = { D2ItemPlaceStrc(3, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nBoxPlace)), D2ItemPlaceStrc(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)) };
     int nError = sub_0000000140CD89C0(ptGame, hPlayer, anItems[0], anItems[1]);
     if (nError != 4)
-        return ((int(*)(const D2Error1_inE3010&))sub_0000000140D73030)(D2Error1_inE3010(ptGame, hPlayer, anItems, nError));
+        return ((int(*)(const D2Error1_INVTRANSMOGRIFYBOX&))sub_0000000140D73030)(D2Error1_INVTRANSMOGRIFYBOX(ptGame, hPlayer, anItems, nError));
     int nX;
     int nY;
 #line 5763 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    if (!INVENTORY_GetFreePosition(UNITS_GetInventory(hPlayer, __FILE__, __LINE__), SUNIT_GetServerUnit(ptGame, 4, anItems[0]), sub_00000001409F8DC0(hPlayer, 3, (*(GameVersion*)&ptGame->gameVersion) != (GameVersion)1 ? 1 : 0), &nX, &nY, 3) || D2ItemPlaceStrc_inE3010(3, ((D2ItemCellStrc(*)(unsigned int, unsigned int))sub_0000000140CCD4C0)(nX, nY)) != atTo[0])
-        return ((int(*)(const D2Error2_inE3010&))sub_0000000140D1C330)(D2Error2_inE3010(ptGame, hPlayer, command));
-    if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inE3010*, D2ItemPlaceStrc_inE3010*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, anItems, 2, false))
-        return ((int(*)(const D2Error3_inE3010&))sub_0000000140D1FD40)(D2Error3_inE3010(ptGame, hPlayer, command));
+    if (!INVENTORY_GetFreePosition(UNITS_GetInventory(hPlayer, __FILE__, __LINE__), SUNIT_GetServerUnit(ptGame, 4, anItems[0]), sub_00000001409F8DC0(hPlayer, 3, (*(GameVersion*)&ptGame->gameVersion) != (GameVersion)1 ? 1 : 0), &nX, &nY, 3) || D2ItemPlaceStrc(3, ((D2ItemCellStrc(*)(unsigned int, unsigned int))sub_0000000140CCD4C0)(nX, nY)) != atTo[0])
+        return ((int(*)(const D2Error2_INVTRANSMOGRIFYBOX&))sub_0000000140D1C330)(D2Error2_INVTRANSMOGRIFYBOX(ptGame, hPlayer, command));
+    if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, anItems, 2, false))
+        return ((int(*)(const D2Error3_INVTRANSMOGRIFYBOX&))sub_0000000140D1FD40)(D2Error3_INVTRANSMOGRIFYBOX(ptGame, hPlayer, command));
     UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, anItems[0]);
     ItemSetFlags(hItem, 0x4000, 0);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 1, 2, atTo->nPage, atTo->n04, atTo->n0C, atTo->tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 1, 2, atTo->nMode, atTo->nPage, atTo->nBodyLoc, atTo->tCell);
     UNITS_RefreshInventory(hPlayer, 1);
     return 0;
 }
@@ -29910,38 +29347,38 @@ void Handle_CCMD_REPAIR_TRANSACTION(void* pArg1, void* pArg2, void* pArg3, int n
 }
 
 // 0x0000000140CE4B20
-int Handle_CCMD_IDENTIFY_TRANSACTION(Object_140C9ED20* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
+int Handle_CCMD_IDENTIFY_TRANSACTION(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
 {
 #line 6127 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     D2_ASSERT_TEXT((long long)nArg4 == 21, "len == sizeof(command)");
-    Object_140D01040_3_inE4B20 tLocal1;
+    Object_140D01040_3_IDENTIFY_TRANSACTION tLocal1;
     memcpy(&tLocal1, pArg3, nArg4);
-    Object_140D0A530_inE4B20 tLocal2;
+    Object_140D0A530_IDENTIFY_TRANSACTION tLocal2;
     sub_0000000140D0A530((Object_140D0A530*)(&tLocal2));
     Object_140CE4B20 tLocal3;
     sub_0000000140D76460(&tLocal2, sub_0000000140A6A010(&tLocal3));
     int nLocal4 = -1;
-    Object_140D76420_inE4B20 tLocal5;
+    Object_140D76420_IDENTIFY_TRANSACTION tLocal5;
     sub_0000000140D76420((Object_140D76420*)(&tLocal5), &nLocal4);
     bool bLocal6 = tLocal1.n09 != -1;
     UNIT* pLocal7 = (UNIT*)sub_0000000140A71480(pArg2);
     if (!pLocal7 && bLocal6)
     {
         Object_140CE4B20_1 tLocal8;
-        return sub_0000000140D3E750((Object_140D3E750_2*)sub_0000000140D04060(&tLocal8, &((Object_140C9ED20_inE4B20*)pArg1), &pArg2, &tLocal1));
+        return sub_0000000140D3E750((Object_140D3E750_2*)sub_0000000140D04060(&tLocal8, &pArg1, &pArg2, &tLocal1));
     }
     if (pLocal7)
     {
-        UNIT* pLocal9 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20_inE4B20*)pArg1), 4, tLocal1.n09);
+        UNIT* pLocal9 = (UNIT*)SUNIT_GetServerUnit(pArg1, 4, tLocal1.n09);
         if (!pLocal9 || pLocal9 != pLocal7)
         {
             Object_140CE4B20_2 tLocal10;
-            return sub_0000000140D61C90((Object_140D61C90_2*)sub_0000000140D08170(&tLocal10, &((Object_140C9ED20_inE4B20*)pArg1), &pArg2, &tLocal1));
+            return sub_0000000140D61C90((Object_140D61C90_2*)sub_0000000140D08170(&tLocal10, &pArg1, &pArg2, &tLocal1));
         }
         if (UnitGetItemCode(pLocal7) != 0x20786F62)
         {
             Object_140CE4B20_3 tLocal11;
-            return sub_0000000140D6BE70((Object_140D6BE70_2*)sub_0000000140D094C0(&tLocal11, &((Object_140C9ED20_inE4B20*)pArg1), &pArg2, &tLocal1));
+            return sub_0000000140D6BE70((Object_140D6BE70_2*)sub_0000000140D094C0(&tLocal11, &pArg1, &pArg2, &tLocal1));
         }
         int nLocal12 = sub_0000000140CCD490(tLocal1.n11);
         int nLocal13 = nLocal12;
@@ -29953,7 +29390,7 @@ int Handle_CCMD_IDENTIFY_TRANSACTION(Object_140C9ED20* pArg1, UNIT* pArg2, void*
         if (sub_0000000140A6A550(pLocal18, pLocal16))
         {
             Object_140CE4B20_6 tLocal19;
-            return sub_0000000140D42110((Object_140D42110_2*)sub_0000000140D046B0(&tLocal19, &((Object_140C9ED20_inE4B20*)pArg1), &pArg2, &tLocal1));
+            return sub_0000000140D42110((Object_140D42110_2*)sub_0000000140D046B0(&tLocal19, &pArg1, &pArg2, &tLocal1));
         }
     }
     int nLocal20;
@@ -29972,7 +29409,7 @@ int Handle_CCMD_IDENTIFY_TRANSACTION(Object_140C9ED20* pArg1, UNIT* pArg2, void*
         nLocal20 = INVENTORYCountUnidentified(pLocal26, 0, pLocal25, pLocal24, 0);
     }
     void* pLocal27 = (void*)(long long)nLocal20;
-    Object_140CE4B20_7* pLocal28 = (Object_140CE4B20_7*)sub_0000000140BA3EF0(&((Object_140C9ED20_inE4B20*)pArg1)->n1AAB0);
+    Object_140CE4B20_7* pLocal28 = (Object_140CE4B20_7*)sub_0000000140BA3EF0(&pArg1->eventTable);
     void* pLocal29 = pLocal28->Slot14();
     unsigned char nLocal30;
     if (pLocal7)
@@ -29981,14 +29418,14 @@ int Handle_CCMD_IDENTIFY_TRANSACTION(Object_140C9ED20* pArg1, UNIT* pArg2, void*
         nLocal30 = 0;
     void* pLocal31 = sub_0000000140DF8C70(pArg2, tLocal1.n01, 50);
     UNIT* pLocal32 = pArg2;
-    Object_140C9ED20_inE4B20* pLocal33 = ((Object_140C9ED20_inE4B20*)pArg1);
+    D2GameStrc* pLocal33 = pArg1;
     int nLocal34 = sub_0000000140DF7530(pLocal33, pLocal32, pLocal31, tLocal1.n05, 0, nLocal30);
     if (nLocal34 != 4)
         return nLocal34;
-    void* pLocal35 = &((Object_140C9ED20_inE4B20*)pArg1)->n5818;
-    Object_140D01040_inE4B20 tLocal36;
+    void* pLocal35 = &pArg1->tEvents;
+    Object_140D01040_IDENTIFY_TRANSACTION tLocal36;
     void* pLocal37;
-    void* pLocal38 = sub_0000000140CFDDD0(&pLocal37, sub_0000000140D01040((Object_140D01040*)(&tLocal36), UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1814), (void**)(&((Object_140C9ED20_inE4B20*)pArg1)), (unsigned char*)(&bLocal6), &pLocal27, (Object_140D01040_1*)(&tLocal2), (Object_140D01040_2*)(&tLocal5), (Object_140D01040_3*)(&tLocal1)));
+    void* pLocal38 = sub_0000000140CFDDD0(&pLocal37, sub_0000000140D01040((Object_140D01040*)(&tLocal36), UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1814), (void**)(&pArg1), (unsigned char*)(&bLocal6), &pLocal27, (Object_140D01040_1*)(&tLocal2), (Object_140D01040_2*)(&tLocal5), (Object_140D01040_3*)(&tLocal1)));
     void* pLocal39;
     void* pLocal40 = sub_0000000140CFDD50(&pLocal39, &pLocal29);
     sub_0000000140CFD610(pLocal35, g_0000000145BDCC78, pLocal40, pLocal38);
@@ -30102,22 +29539,22 @@ static int sub_0000000140CE5730_DoQuestService(D2GameStrc* ptGame, UNIT* hPlayer
     UNIT* hNpc = sub_0000000140DF8C70(hPlayer, ptCommand->nNpcId, 50);
     const unsigned long long nOne = 1;
     int anItems[1] = { ptCommand->nItem };
-    D2ItemPlaceStrc_inE5730 tHand;
-    D2ItemPlaceStrc_inE5730 tTo = ptCommand->bToBag ? D2ItemPlaceStrc_inE5730(0, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(ptCommand->nPlace)) : D2ItemPlaceStrc_inE5730();
+    D2ItemPlaceStrc tHand;
+    D2ItemPlaceStrc tTo = ptCommand->bToBag ? D2ItemPlaceStrc(0, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(ptCommand->nPlace)) : D2ItemPlaceStrc();
     UNIT* item = SUNIT_GetServerUnit(ptGame, 4, anItems[0]);
 #line 6263 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     if (!item || !((int(*)(UNIT*, int, int, const char*))ITEMSDataTestFlagsDebug)(item, 16, __LINE__, __FILE__))
-        return ((int(*)(const D2ItemError_inE5730&))sub_0000000140D2F6D0)(D2ItemError_inE5730(ptGame, hPlayer, item, ptCommand));
+        return ((int(*)(const D2ItemError_DoQuestService&))sub_0000000140D2F6D0)(D2ItemError_DoQuestService(ptGame, hPlayer, item, ptCommand));
     int nX;
     int nY;
 #line 6265 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     if (((int(*)(void*, UNIT*, int, int*, int*, unsigned char))INVENTORY_GetFreePosition)(((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(hPlayer, __FILE__, __LINE__), item, sub_00000001409F8DC0(hPlayer, 0, (*(GameVersion*)&ptGame->gameVersion) != (GameVersion)1 ? 1 : 0), &nX, &nY, 0))
     {
         if (!ptCommand->bToBag || tTo.tCell.nX != nX || tTo.tCell.nY != nY)
-            return ((int(*)(const D2PlaceError_inE5730&))sub_0000000140D73430)(D2PlaceError_inE5730(ptGame, hPlayer, nX, nY, tTo, ptCommand));
+            return ((int(*)(const D2PlaceError&))sub_0000000140D73430)(D2PlaceError(ptGame, hPlayer, nX, nY, tTo, ptCommand));
     }
     else if (ptCommand->bToBag || ptCommand->nPlace)
-        return ((int(*)(const D2RoomError_inE5730&))sub_0000000140D25E10)(D2RoomError_inE5730(ptGame, hPlayer, ptCommand));
+        return ((int(*)(const D2RoomError_DoQuestService&))sub_0000000140D25E10)(D2RoomError_DoQuestService(ptGame, hPlayer, ptCommand));
     if (!hNpc)
         return ((int(*)(const D2NpcError&))sub_0000000140D43680)(D2NpcError(ptGame, hPlayer, ptCommand));
 #line 6275 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
@@ -30143,7 +29580,7 @@ static int sub_0000000140CE5730_DoQuestService(D2GameStrc* ptGame, UNIT* hPlayer
             return ((int(*)(const D2KindError3&))sub_0000000140D14E80)(D2KindError3(ptGame, hPlayer, ptCommand));
         break;
     default:
-        return ((int(*)(const D2KindError_inE5730&))sub_0000000140D595C0)(D2KindError_inE5730(ptGame, hPlayer, ptCommand));
+        return ((int(*)(const D2KindError_DoQuestService&))sub_0000000140D595C0)(D2KindError_DoQuestService(ptGame, hPlayer, ptCommand));
     }
     if (!bKeep && ptReward->nService != 3 && ptReward->nQuest)
     {
@@ -30166,10 +29603,10 @@ static int sub_0000000140CE5730_DoQuestService(D2GameStrc* ptGame, UNIT* hPlayer
             if (!bPending)
                 sub_00000001409A52B0(sub_0000000140BC9360(ptGame, hPlayer), 35, 15);
         }
-        if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inE5730*, D2ItemPlaceStrc_inE5730*, int*, int*, unsigned long long, unsigned long long, bool))ITEMMODE_MoveItems)(hPlayer, nullptr, &tHand, nullptr, anItems, 0, nOne, false))
+        if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, int*, unsigned long long, unsigned long long, bool))ITEMMODE_MoveItems)(hPlayer, nullptr, &tHand, nullptr, anItems, 0, nOne, false))
             return 1;
         sub_0000000140B99950(ptGame);
-        bool added = ((bool(*)(UNIT*, D2ItemPlaceStrc_inE5730*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, &tHand, anItems, nOne, false);
+        bool added = ((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, &tHand, anItems, nOne, false);
 #line 6361 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
         D2_ASSERT(added);
         if (false)
@@ -30188,9 +29625,9 @@ static int sub_0000000140CE5730_DoQuestService(D2GameStrc* ptGame, UNIT* hPlayer
         }
         return 4;
     }
-    if (tTo.nPage != 4 && ptReward->nService != 1 && !((bool(*)(UNIT*, D2ItemPlaceStrc_inE5730*, D2ItemPlaceStrc_inE5730*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, &tHand, &tTo, anItems, nOne, false))
-        return ((int(*)(const D2MoveError_inE5730&))sub_0000000140D62A30)(D2MoveError_inE5730(ptGame, hPlayer, ptCommand));
-    if ((tTo.nPage == 4 || ptReward->nService == 1) && !((bool(*)(UNIT*, D2ItemPlaceStrc_inE5730*, D2ItemPlaceStrc_inE5730*, int*, int*, unsigned long long, unsigned long long, bool))ITEMMODE_MoveItems)(hPlayer, nullptr, &tHand, nullptr, anItems, 0, nOne, false))
+    if (tTo.nMode != 4 && ptReward->nService != 1 && !((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, &tHand, &tTo, anItems, nOne, false))
+        return ((int(*)(const D2MoveError_DoQuestService&))sub_0000000140D62A30)(D2MoveError_DoQuestService(ptGame, hPlayer, ptCommand));
+    if ((tTo.nMode == 4 || ptReward->nService == 1) && !((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, int*, unsigned long long, unsigned long long, bool))ITEMMODE_MoveItems)(hPlayer, nullptr, &tHand, nullptr, anItems, 0, nOne, false))
         return ((int(*)(const D2TakeError&))sub_0000000140D0E450)(D2TakeError(ptGame, hPlayer, ptCommand));
     switch (ptReward->nService)
     {
@@ -30224,8 +29661,8 @@ static int sub_0000000140CE5730_DoQuestService(D2GameStrc* ptGame, UNIT* hPlayer
         if (ptReward->nQuest)
             sub_0000000140F121E0(ptGame, hPlayer);
         bool success = true;
-        if (tTo.nPage == 0)
-            success = ((bool(*)(UNIT*, D2ItemPlaceStrc_inE5730*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, &tTo, anItems, nOne, false);
+        if (tTo.nMode == 0)
+            success = ((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, &tTo, anItems, nOne, false);
         if (false)
             ((void(*)(bool*))sub_0000000140BBFFF0)(&success);
 #line 6425 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
@@ -30288,7 +29725,7 @@ static int sub_0000000140CE5730_DoQuestService(D2GameStrc* ptGame, UNIT* hPlayer
     else
     {
         ItemSetFlags(item, 0x4000, 0);
-        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, item, 1, 2, tTo.nPage, tTo.n04, tTo.n0C, tTo.tCell);
+        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, item, 1, 2, tTo.nMode, tTo.nPage, tTo.nBodyLoc, tTo.tCell);
     }
     UNITS_RefreshInventory(hPlayer, 1);
     D2ServiceDoneStrc tDone;
@@ -30449,8 +29886,8 @@ int Handle_CCMD_STATCHANGE(void* pGame, UNIT* pUnit, void* pData, int len)
         D2GAME_ITEMS_UpdateInventoryItems(pGame, pUnit, 0, 0);
     if (nCount > command.n03)
     {
-        Object_140D0F910_2_inE7180 tLocal;
-        return sub_0000000140D0F910((Object_140D0F910_2*)((Object_140D0F910_2_inE7180*)sub_0000000140CFEA50(&tLocal, &pGame, &pUnit, &command)));
+        Object_140D0F910_2_STATCHANGE tLocal;
+        return sub_0000000140D0F910((Object_140D0F910_2*)((Object_140D0F910_2_STATCHANGE*)sub_0000000140CFEA50(&tLocal, &pGame, &pUnit, &command)));
     }
     return 0;
 }
@@ -30867,7 +30304,7 @@ int Handle_CCMD_PLAYERDROPGOLD(void* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
     int nLocal4 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1B36);
     UNIT* pLocal5 = pArg2;
     void* pLocal6 = pArg1;
-    int success = PLAYER_DropGold((Object_140C9ED20*)pLocal6, pLocal5, nLocal4, tLocal1.n05);
+    int success = PLAYER_DropGold((D2GameStrc*)pLocal6, pLocal5, nLocal4, tLocal1.n05);
 #line 6967 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     D2_ASSERT(success);
     return 0;
@@ -30998,8 +30435,8 @@ int Handle_CCMD_WEAPONSWAP(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
     memcpy(&command, pData, len);
     unsigned long long nItems = 0;
     int anItems[4];
-    D2ItemPlaceStrc_inE9400 atFrom[4];
-    D2ItemPlaceStrc_inE9400 atTo[4];
+    D2ItemPlaceStrc atFrom[4];
+    D2ItemPlaceStrc atTo[4];
     if ((*(GameVersion*)&ptGame->gameVersion) == (GameVersion)1)
         return sub_0000000140D48D80(D2VersionError(ptGame, hPlayer));
     if (UnitIsDead(hPlayer))
@@ -31044,29 +30481,29 @@ int Handle_CCMD_WEAPONSWAP(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
     if (command.nLeft != -1)
     {
         anItems[nItems] = command.nLeft;
-        atFrom[nItems] = D2ItemPlaceStrc_inE9400(5);
-        atTo[nItems] = D2ItemPlaceStrc_inE9400(12);
+        atFrom[nItems] = ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(5);
+        atTo[nItems] = ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(12);
         nItems = nItems + 1;
     }
     if (command.nRight != -1)
     {
         anItems[nItems] = command.nRight;
-        atFrom[nItems] = D2ItemPlaceStrc_inE9400(4);
-        atTo[nItems] = D2ItemPlaceStrc_inE9400(11);
+        atFrom[nItems] = ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(4);
+        atTo[nItems] = ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(11);
         nItems = nItems + 1;
     }
     if (command.nOtherLeft != -1)
     {
         anItems[nItems] = command.nOtherLeft;
-        atFrom[nItems] = D2ItemPlaceStrc_inE9400(12);
-        atTo[nItems] = D2ItemPlaceStrc_inE9400(5);
+        atFrom[nItems] = ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(12);
+        atTo[nItems] = ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(5);
         nItems = nItems + 1;
     }
     if (command.nOtherRight != -1)
     {
         anItems[nItems] = command.nOtherRight;
-        atFrom[nItems] = D2ItemPlaceStrc_inE9400(11);
-        atTo[nItems] = D2ItemPlaceStrc_inE9400(4);
+        atFrom[nItems] = ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(11);
+        atTo[nItems] = ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(4);
         nItems = nItems + 1;
     }
     int nLeftSkill = 0;
@@ -31077,22 +30514,22 @@ int Handle_CCMD_WEAPONSWAP(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
     UNITS_GetSwitchRightSkillDataResetRightSkill(hPlayer, &nC4, &nCC);
     UNITS_InitSwitchRightSkill(hPlayer);
     UNITS_InitSwitchLeftSkill(hPlayer);
-    if (nItems && !((bool(*)(UNIT*, D2ItemPlaceStrc_inE9400*, D2ItemPlaceStrc_inE9400*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, anItems, nItems, false))
+    if (nItems && !((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, anItems, nItems, false))
     {
         D2PlayerDataStrc* ptData = UnitGetPlayerInfo(hPlayer);
         ptData->nLeftSkillId = nLeftSkill;
         ptData->nLeftSkillItemId = nLeftItem;
         ptData->nRightSkillId = nC4;
         ptData->nRightSkillItemId = nCC;
-        return sub_0000000140D5A340((const D2MoveError&)(D2MoveError_inE9400(ptGame, hPlayer)));
+        return sub_0000000140D5A340((const D2MoveError&)(D2MoveError_WEAPONSWAP(ptGame, hPlayer)));
     }
     for (unsigned long long i = 0; i < nItems; i++)
     {
         UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, anItems[i]);
         ItemSetFlags(hItem, 0x4000, 0);
         int nFlags = 1;
-        nFlags |= atTo[i].n0C < 11 ? 64 : 128;
-        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, nFlags, 0x200000, atTo[i].nPage, atTo[i].n04, atTo[i].n0C, atTo[i].tCell);
+        nFlags |= atTo[i].nBodyLoc < 11 ? 64 : 128;
+        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, nFlags, 0x200000, atTo[i].nMode, atTo[i].nPage, atTo[i].nBodyLoc, atTo[i].tCell);
     }
     if (nItems)
         UNITS_RefreshInventory(hPlayer, 1);
@@ -31157,7 +30594,7 @@ int Handle_CCMD_GIVETOHIREABLE(D2GameStrc* pArg1, void* pArg2, void* pArg3, int 
     {
         Group_140CE9FD0_15 tGroup15;
         tGroup15.pLocal15 = pLocal3;
-        tGroup15.pLocal16 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, aLocal6[0]);
+        tGroup15.pLocal16 = SUNIT_GetServerUnit(pArg1, 4, aLocal6[0]);
         if (!sub_0000000140A42910((UNIT*)tGroup15.pLocal16, (UNIT*)tGroup15.pLocal15, 0, 0, 0, 0, 0))
         {
             SUNIT_AttachSound((UNIT*)pLocal3, 93, (UNIT*)pArg2);
@@ -31192,8 +30629,8 @@ int Handle_CCMD_GIVETOHIREABLE(D2GameStrc* pArg1, void* pArg2, void* pArg3, int 
     sub_0000000140D756E0(&tLocal19);
     sub_0000000140D755C0(&tLocal13);
     sub_0000000140D75660(&tLocal10);
-    void* pLocal22 = pLocal7 ? SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, aLocal6[0]) : 0;
-    void* pLocal23 = tLocal1.p10 ? SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, aLocal5[0]) : 0;
+    void* pLocal22 = pLocal7 ? SUNIT_GetServerUnit(pArg1, 4, aLocal6[0]) : 0;
+    void* pLocal23 = tLocal1.p10 ? SUNIT_GetServerUnit(pArg1, 4, aLocal5[0]) : 0;
     if (pLocal22)
     {
         ItemSetFlags((UNIT*)pLocal22, 0x4000, 0);
@@ -31245,68 +30682,68 @@ int Handle_CCMD_GRIDHIREABLETRANSACTION(D2GameStrc* ptGame, UNIT* hPlayer, const
     UNIT* hHireling = sub_0000000140D78200(ptGame, hPlayer, 7, 0);
 #line 7321 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     if (!hHireling || UnitGetIdEx(hHireling, __FILE__, __LINE__) != command.nHirelingId)
-        return ((int(*)(const D2Error1_inEA8D0&))sub_0000000140D4BC90)(D2Error1_inEA8D0(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error1_GRIDHIREABLETRANSACTION&))sub_0000000140D4BC90)(D2Error1_GRIDHIREABLETRANSACTION(ptGame, hPlayer, command));
     int anTaken[1] = { command.nHirelingItem };
     int anGiven[1] = { command.nItem };
     unsigned long long nTaken = anTaken[0] != -1 ? 1ull : 0ull;
     unsigned long long nGiven = anGiven[0] != -1 ? 1ull : 0ull;
-    D2ItemPlaceStrc_inEA8D0 atBody[1] = { ((D2ItemPlaceStrc_inEA8D0(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc)) };
-    D2ItemPlaceStrc_inEA8D0 tFrom(0, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace));
-    D2ItemPlaceStrc_inEA8D0 atTo[1] = { D2ItemPlaceStrc_inEA8D0(0, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nToPlace)) };
+    D2ItemPlaceStrc atBody[1] = { ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc)) };
+    D2ItemPlaceStrc tFrom(0, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace));
+    D2ItemPlaceStrc atTo[1] = { D2ItemPlaceStrc(0, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nToPlace)) };
     if (!nTaken && !nGiven)
-        return ((int(*)(const D2Error2_inEA8D0&))sub_0000000140D64890)(D2Error2_inEA8D0(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error2_GRIDHIREABLETRANSACTION&))sub_0000000140D64890)(D2Error2_GRIDHIREABLETRANSACTION(ptGame, hPlayer, command));
 #line 7336 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     if (INVENTORYGetHandItem((D2InventoryStrc*)(UNITS_GetInventory(hPlayer, __FILE__, __LINE__))))
-        return ((int(*)(const D2Error3_inEA8D0&))sub_0000000140D290D0)(D2Error3_inEA8D0(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error3_GRIDHIREABLETRANSACTION&))sub_0000000140D290D0)(D2Error3_GRIDHIREABLETRANSACTION(ptGame, hPlayer, command));
     UNIT* hGiven = nGiven ? SUNIT_GetServerUnit(ptGame, 4, anGiven[0]) : nullptr;
     UNIT* hTaken = nTaken ? SUNIT_GetServerUnit(ptGame, 4, anTaken[0]) : nullptr;
     if (nTaken && !hTaken)
-        return ((int(*)(const D2Error4_inEA8D0&))sub_0000000140D5AE50)(D2Error4_inEA8D0(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error4_GRIDHIREABLETRANSACTION&))sub_0000000140D5AE50)(D2Error4_GRIDHIREABLETRANSACTION(ptGame, hPlayer, command));
     if (nGiven && !hGiven)
-        return ((int(*)(const D2Error5_inEA8D0&))sub_0000000140D20E60)(D2Error5_inEA8D0(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error5_GRIDHIREABLETRANSACTION&))sub_0000000140D20E60)(D2Error5_GRIDHIREABLETRANSACTION(ptGame, hPlayer, command));
     if (hGiven)
     {
         int nBodyLoc;
-        if (!sub_0000000140A43490(hHireling, hGiven, &nBodyLoc, 1, 0) || atBody[0] != ((D2ItemPlaceStrc_inEA8D0(*)(int))sub_0000000140A6A060)(nBodyLoc))
-            return ((int(*)(const D2Error6_inEA8D0&))sub_0000000140D28CB0)(D2Error6_inEA8D0(ptGame, hPlayer, command));
+        if (!sub_0000000140A43490(hHireling, hGiven, &nBodyLoc, 1, 0) || atBody[0] != ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(nBodyLoc))
+            return ((int(*)(const D2Error6_GRIDHIREABLETRANSACTION&))sub_0000000140D28CB0)(D2Error6_GRIDHIREABLETRANSACTION(ptGame, hPlayer, command));
     }
     bool bFits = true;
     if (hGiven && hTaken)
     {
         D2ItemCellStrc tCell;
-        if (!sub_0000000140A6E520(hPlayer, hGiven, hTaken, nullptr, &tCell, nullptr) || atTo[0] != D2ItemPlaceStrc_inEA8D0(atTo[0].n04, tCell))
+        if (!sub_0000000140A6E520(hPlayer, hGiven, hTaken, nullptr, &tCell, nullptr) || atTo[0] != D2ItemPlaceStrc(atTo[0].nPage, tCell))
             bFits = false;
     }
     else if (hTaken)
     {
         int nX;
         int nY;
-        int nGrid = sub_00000001409F8DC0(hPlayer, (unsigned char)atTo[0].n04, (*(GameVersion*)&ptGame->gameVersion) != (GameVersion)1 ? 1 : 0);
+        int nGrid = sub_00000001409F8DC0(hPlayer, (unsigned char)atTo[0].nPage, (*(GameVersion*)&ptGame->gameVersion) != (GameVersion)1 ? 1 : 0);
 #line 7363 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        if (!INVENTORY_GetFreePosition(UNITS_GetInventory(hPlayer, __FILE__, __LINE__), hTaken, nGrid, &nX, &nY, (unsigned char)atTo[0].n04) || atTo[0] != D2ItemPlaceStrc_inEA8D0(atTo[0].n04, ((D2ItemCellStrc(*)(unsigned int, unsigned int))sub_0000000140CCD4C0)(nX, nY)))
+        if (!INVENTORY_GetFreePosition(UNITS_GetInventory(hPlayer, __FILE__, __LINE__), hTaken, nGrid, &nX, &nY, (unsigned char)atTo[0].nPage) || atTo[0] != D2ItemPlaceStrc(atTo[0].nPage, ((D2ItemCellStrc(*)(unsigned int, unsigned int))sub_0000000140CCD4C0)(nX, nY)))
             bFits = false;
     }
     if (!bFits)
-        return ((int(*)(const D2Error7_inEA8D0&))sub_0000000140D3D160)(D2Error7_inEA8D0(ptGame, hPlayer, command));
-    if (!ITEMMODE_MoveItems(hHireling, nullptr, (D2ItemPlaceStrc*)atBody, nullptr, anTaken, 0, nTaken, false))
-        return ((int(*)(const D2Error8_inEA8D0&))sub_0000000140D49BC0)(D2Error8_inEA8D0(ptGame, hPlayer, command));
-    D2GuardA_inEA8D0 tGuardA(D2UndoA_inEA8D0(hHireling, atBody, anTaken, nTaken));
-    if (!ITEMMODE_MoveItems(hPlayer, nullptr, (D2ItemPlaceStrc*)(&tFrom), nullptr, anGiven, 0, nGiven, false))
-        return ((int(*)(const D2Error9_inEA8D0&))sub_0000000140D6F690)(D2Error9_inEA8D0(ptGame, hPlayer, command));
-    D2GuardB_inEA8D0 tGuardB(D2UndoB_inEA8D0(hPlayer, tFrom, anGiven, nGiven));
+        return ((int(*)(const D2Error7_GRIDHIREABLETRANSACTION&))sub_0000000140D3D160)(D2Error7_GRIDHIREABLETRANSACTION(ptGame, hPlayer, command));
+    if (!ITEMMODE_MoveItems(hHireling, nullptr, atBody, nullptr, anTaken, 0, nTaken, false))
+        return ((int(*)(const D2Error8_GRIDHIREABLETRANSACTION&))sub_0000000140D49BC0)(D2Error8_GRIDHIREABLETRANSACTION(ptGame, hPlayer, command));
+    D2GuardA_GRIDHIREABLETRANSACTION tGuardA(D2UndoA_GRIDHIREABLETRANSACTION(hHireling, atBody, anTaken, nTaken));
+    if (!ITEMMODE_MoveItems(hPlayer, nullptr, &tFrom, nullptr, anGiven, 0, nGiven, false))
+        return ((int(*)(const D2Error9_GRIDHIREABLETRANSACTION&))sub_0000000140D6F690)(D2Error9_GRIDHIREABLETRANSACTION(ptGame, hPlayer, command));
+    D2GuardB_GRIDHIREABLETRANSACTION tGuardB(D2UndoB_GRIDHIREABLETRANSACTION(hPlayer, tFrom, anGiven, nGiven));
     if (nGiven && !sub_0000000140A42910(SUNIT_GetServerUnit(ptGame, 4, anGiven[0]), hHireling, 0, nullptr, nullptr, nullptr, 0))
     {
         SUNIT_AttachSound(hHireling, 93, hPlayer);
-        return ((int(*)(const D2Error10_inEA8D0&))sub_0000000140D41200)(D2Error10_inEA8D0(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error10_GRIDHIREABLETRANSACTION&))sub_0000000140D41200)(D2Error10_GRIDHIREABLETRANSACTION(ptGame, hPlayer, command));
     }
-    if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inEA8D0*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hHireling, atBody, anGiven, nGiven, false))
+    if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hHireling, atBody, anGiven, nGiven, false))
     {
         SUNIT_AttachSound(hHireling, 92, hPlayer);
-        return ((int(*)(const D2Error11_inEA8D0&))sub_0000000140D6F160)(D2Error11_inEA8D0(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error11_GRIDHIREABLETRANSACTION&))sub_0000000140D6F160)(D2Error11_GRIDHIREABLETRANSACTION(ptGame, hPlayer, command));
     }
-    D2GuardC_inEA8D0 tGuardC(D2UndoC_inEA8D0(hHireling, atBody, anGiven, nGiven));
-    if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inEA8D0*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, atTo, anTaken, nTaken, false))
-        return ((int(*)(const D2Error12_inEA8D0&))sub_0000000140D6C660)(D2Error12_inEA8D0(ptGame, hPlayer, command));
+    D2GuardC_GRIDHIREABLETRANSACTION tGuardC(D2UndoC_GRIDHIREABLETRANSACTION(hHireling, atBody, anGiven, nGiven));
+    if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, atTo, anTaken, nTaken, false))
+        return ((int(*)(const D2Error12_GRIDHIREABLETRANSACTION&))sub_0000000140D6C660)(D2Error12_GRIDHIREABLETRANSACTION(ptGame, hPlayer, command));
     tGuardC.Dismiss();
     tGuardB.Dismiss();
     tGuardA.Dismiss();
@@ -31316,16 +30753,16 @@ int Handle_CCMD_GRIDHIREABLETRANSACTION(D2GameStrc* ptGame, UNIT* hPlayer, const
         ItemSetFlags(hTaken, 0x4000, 0);
     if (hGiven)
     {
-        ItemSetItemCell(hGiven, tFrom.n04);
-        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hGiven, 32, 4, tFrom.nPage, tFrom.n04, tFrom.n0C, tFrom.tCell);
+        ItemSetItemCell(hGiven, tFrom.nPage);
+        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hGiven, 32, 4, tFrom.nMode, tFrom.nPage, tFrom.nBodyLoc, tFrom.tCell);
         ItemSetItemCell(hGiven, 0);
     }
     if (hTaken)
-        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hHireling, hTaken, 32, 16, atBody->nPage, atBody->n04, atBody->n0C, atBody->tCell);
+        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hHireling, hTaken, 32, 16, atBody->nMode, atBody->nPage, atBody->nBodyLoc, atBody->tCell);
     if (hGiven)
-        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hHireling, hGiven, 1, 8, atBody->nPage, atBody->n04, atBody->n0C, atBody->tCell);
+        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hHireling, hGiven, 1, 8, atBody->nMode, atBody->nPage, atBody->nBodyLoc, atBody->tCell);
     if (hTaken)
-        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hTaken, 1, 2, atTo->nPage, atTo->n04, atTo->n0C, atTo->tCell);
+        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hTaken, 1, 2, atTo->nMode, atTo->nPage, atTo->nBodyLoc, atTo->tCell);
     UNITS_RefreshInventory(hPlayer, 1);
     UNITS_RefreshInventory(hHireling, 1);
     EVENT_DeleteEvent(ptGame, hHireling, 3, 0);
@@ -31343,8 +30780,8 @@ int Handle_CCMD_GRIDTOBELT(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
     D2_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int anItems[1] = { sub_0000000140CCD590(command.nItem) };
-    D2ItemPlaceStrc_inEB600 atFrom[1] = { D2ItemPlaceStrc_inEB600(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)) };
-    D2ItemPlaceStrc_inEB600 atTo[1] = { ((D2ItemPlaceStrc_inEB600(*)(unsigned short))sub_0000000140A6A0C0)(((D2ItemCellStrc(*)(unsigned int, unsigned int))sub_0000000140CCD4C0)(command.nSlot, 0).nX) };
+    D2ItemPlaceStrc atFrom[1] = { D2ItemPlaceStrc(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)) };
+    D2ItemPlaceStrc atTo[1] = { sub_0000000140A6A0C0((short)(((D2ItemCellStrc(*)(unsigned int, unsigned int))sub_0000000140CCD4C0)(command.nSlot, 0).nX)) };
     UNIT* hSource = hPlayer;
     UNIT* hOther = nullptr;
     if (command.nUnitId != -1)
@@ -31352,7 +30789,7 @@ int Handle_CCMD_GRIDTOBELT(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
         hOther = SUNIT_GetServerUnit(ptGame, 0, command.nUnitId);
         if (hOther)
         {
-            switch (sub_0000000140CCD5A0(ptGame, hPlayer, hOther, atFrom->n04, (unsigned char)false))
+            switch (sub_0000000140CCD5A0(ptGame, hPlayer, hOther, atFrom->nPage, (unsigned char)false))
             {
             case 0:
                 break;
@@ -31361,41 +30798,41 @@ int Handle_CCMD_GRIDTOBELT(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
                 D2_ASSERT(false);
                 break;
             case 1:
-                return ((int(*)(const D2Error1_inEB600&))sub_0000000140D19F30)(D2Error1_inEB600(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error1_GRIDTOBELT&))sub_0000000140D19F30)(D2Error1_GRIDTOBELT(ptGame, hPlayer, command));
             case 3:
-                return ((int(*)(const D2Error2_inEB600&))sub_0000000140D402F0)(D2Error2_inEB600(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error2_GRIDTOBELT&))sub_0000000140D402F0)(D2Error2_GRIDTOBELT(ptGame, hPlayer, command));
             case 4:
-                return ((int(*)(const D2Error3_inEB600&))sub_0000000140D5D950)(D2Error3_inEB600(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error3_GRIDTOBELT&))sub_0000000140D5D950)(D2Error3_GRIDTOBELT(ptGame, hPlayer, command));
             }
             hSource = hOther;
         }
     }
 #line 7476 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     if (INVENTORYGetHandItem((D2InventoryStrc*)(UNITS_GetInventory(hPlayer, __FILE__, __LINE__))))
-        return ((int(*)(const D2Error4_inEB600&))sub_0000000140D6D560)(D2Error4_inEB600(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error4_GRIDTOBELT&))sub_0000000140D6D560)(D2Error4_GRIDTOBELT(ptGame, hPlayer, command));
     UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, anItems[0]);
     if (!hItem)
-        return ((int(*)(const D2Error5_inEB600&))sub_0000000140D4D120)(D2Error5_inEB600(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error5_GRIDTOBELT&))sub_0000000140D4D120)(D2Error5_GRIDTOBELT(ptGame, hPlayer, command));
     const bool bBelt = true;
     int nSlot = 0;
 #line 7484 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    if (!sub_0000000140A6DDF0(UNITS_GetInventory(hPlayer, __FILE__, __LINE__), hItem, &nSlot, bBelt) || ((D2ItemPlaceStrc_inEB600(*)(unsigned short))sub_0000000140A6A0C0)((unsigned short)nSlot) != atTo[0])
-        return ((int(*)(const D2Error6_inEB600&))sub_0000000140D4F9C0)(D2Error6_inEB600(ptGame, hPlayer, command));
-    if (!ITEMMODE_MoveItems(hSource, nullptr, (D2ItemPlaceStrc*)atFrom, nullptr, anItems, 0, 1, false))
-        return ((int(*)(const D2Error7_inEB600&))sub_0000000140D66A60)(D2Error7_inEB600(ptGame, hPlayer, command));
-    if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inEB600*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, atTo, anItems, 1, false))
+    if (!sub_0000000140A6DDF0(UNITS_GetInventory(hPlayer, __FILE__, __LINE__), hItem, &nSlot, bBelt) || sub_0000000140A6A0C0((short)((unsigned short)nSlot)) != atTo[0])
+        return ((int(*)(const D2Error6_GRIDTOBELT&))sub_0000000140D4F9C0)(D2Error6_GRIDTOBELT(ptGame, hPlayer, command));
+    if (!ITEMMODE_MoveItems(hSource, nullptr, atFrom, nullptr, anItems, 0, 1, false))
+        return ((int(*)(const D2Error7_GRIDTOBELT&))sub_0000000140D66A60)(D2Error7_GRIDTOBELT(ptGame, hPlayer, command));
+    if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, atTo, anItems, 1, false))
     {
-        bool success = ((bool(*)(UNIT*, D2ItemPlaceStrc_inEB600*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hSource, atFrom, anItems, 1, false);
+        bool success = ((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hSource, atFrom, anItems, 1, false);
         if (false)
             sub_0000000140BBFFF0(&success);
 #line 7493 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
         D2_ASSERT(success);
-        return ((int(*)(const D2Error8_inEB600&))sub_0000000140D63880)(D2Error8_inEB600(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error8_GRIDTOBELT&))sub_0000000140D63880)(D2Error8_GRIDTOBELT(ptGame, hPlayer, command));
     }
-    ItemSetItemCell(hItem, atFrom->n04);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hSource, hItem, 32, 4, atFrom->nPage, atFrom->n04, atFrom->n0C, atFrom->tCell);
+    ItemSetItemCell(hItem, atFrom->nPage);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hSource, hItem, 32, 4, atFrom->nMode, atFrom->nPage, atFrom->nBodyLoc, atFrom->tCell);
     ItemSetItemCell(hItem, 0);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 0, 0x400, atTo->nPage, atTo->n04, atTo->n0C, atTo->tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 0, 0x400, atTo->nMode, atTo->nPage, atTo->nBodyLoc, atTo->tCell);
     UNITS_RefreshInventory(hPlayer, 1);
     if (hSource == hOther)
         UNITS_RefreshInventory(hOther, 1);
@@ -31411,8 +30848,8 @@ int Handle_CCMD_BELTTOGRIDORGROUND(D2GameStrc* ptGame, UNIT* hPlayer, const void
     memcpy(&command, pData, len);
     unsigned long long nItems = 0;
     int anItems[4];
-    D2ItemPlaceStrc_inEBC30 atFrom[4];
-    D2ItemPlaceStrc_inEBC30 atTo[4];
+    D2ItemPlaceStrc atFrom[4];
+    D2ItemPlaceStrc atTo[4];
     int nPage = sub_0000000140CCD530(command.nPage);
     bool bGround = nPage == 255;
     UNIT* hTarget = hPlayer;
@@ -31427,13 +30864,13 @@ int Handle_CCMD_BELTTOGRIDORGROUND(D2GameStrc* ptGame, UNIT* hPlayer, const void
             case 0:
                 break;
             case 1:
-                return ((int(*)(const D2Error1_inEBC30&))sub_0000000140D21D70)(D2Error1_inEBC30(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error1_BELTTOGRIDORGROUND&))sub_0000000140D21D70)(D2Error1_BELTTOGRIDORGROUND(ptGame, hPlayer, command));
             case 2:
-                return ((int(*)(const D2Error2_inEBC30&))sub_0000000140D746C0)(D2Error2_inEBC30(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error2_BELTTOGRIDORGROUND&))sub_0000000140D746C0)(D2Error2_BELTTOGRIDORGROUND(ptGame, hPlayer, command));
             case 3:
-                return ((int(*)(const D2Error3_inEBC30&))sub_0000000140D323C0)(D2Error3_inEBC30(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error3_BELTTOGRIDORGROUND&))sub_0000000140D323C0)(D2Error3_BELTTOGRIDORGROUND(ptGame, hPlayer, command));
             case 4:
-                return ((int(*)(const D2Error4_inEBC30&))sub_0000000140D64FB0)(D2Error4_inEBC30(ptGame, hPlayer, command));
+                return ((int(*)(const D2Error4_BELTTOGRIDORGROUND&))sub_0000000140D64FB0)(D2Error4_BELTTOGRIDORGROUND(ptGame, hPlayer, command));
             }
             hTarget = hOther;
         }
@@ -31441,46 +30878,46 @@ int Handle_CCMD_BELTTOGRIDORGROUND(D2GameStrc* ptGame, UNIT* hPlayer, const void
     bool bOther = hTarget == hOther;
 #line 7552 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     if (INVENTORYGetHandItem((D2InventoryStrc*)(UNITS_GetInventory(hPlayer, __FILE__, __LINE__))))
-        return ((int(*)(const D2Error5_inEBC30&))sub_0000000140D723B0)(D2Error5_inEBC30(ptGame, hPlayer, command));
-    if (!sub_0000000140CFBB30(hPlayer, (Object_140CFBB30*)(&command), (Object_140CFBB30_7*)(&nItems), (Object_140CFBB30_9*)anItems, (D2ItemPlaceStrc*)atFrom, (D2ItemPlaceStrc*)atTo))
-        return ((int(*)(const D2Error6_inEBC30&))sub_0000000140D5F130)(D2Error6_inEBC30(ptGame, hPlayer, command));
-    atTo[0] = D2ItemPlaceStrc_inEBC30(nPage, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace));
+        return ((int(*)(const D2Error5_BELTTOGRIDORGROUND&))sub_0000000140D723B0)(D2Error5_BELTTOGRIDORGROUND(ptGame, hPlayer, command));
+    if (!sub_0000000140CFBB30(hPlayer, (Object_140CFBB30*)(&command), (Object_140CFBB30_7*)(&nItems), (Object_140CFBB30_9*)anItems, atFrom, atTo))
+        return ((int(*)(const D2Error6_BELTTOGRIDORGROUND&))sub_0000000140D5F130)(D2Error6_BELTTOGRIDORGROUND(ptGame, hPlayer, command));
+    atTo[0] = D2ItemPlaceStrc(nPage, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace));
     UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, anItems[0]);
     if (!hItem)
-        return ((int(*)(const D2Error7_inEBC30&))sub_0000000140D39540)(D2Error7_inEBC30(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error7_BELTTOGRIDORGROUND&))sub_0000000140D39540)(D2Error7_BELTTOGRIDORGROUND(ptGame, hPlayer, command));
     if (!bGround)
     {
         int nX;
         int nY;
-        int nGrid = sub_00000001409F8DC0(hTarget, (unsigned char)atTo[0].n04, (*(GameVersion*)&ptGame->gameVersion) != (GameVersion)1 ? 1 : 0);
+        int nGrid = sub_00000001409F8DC0(hTarget, (unsigned char)atTo[0].nPage, (*(GameVersion*)&ptGame->gameVersion) != (GameVersion)1 ? 1 : 0);
 #line 7569 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        if (!INVENTORY_GetFreePosition(UNITS_GetInventory(hTarget, __FILE__, __LINE__), hItem, nGrid, &nX, &nY, (unsigned char)atTo[0].n04) || atTo[0] != D2ItemPlaceStrc_inEBC30(atTo[0].n04, ((D2ItemCellStrc(*)(unsigned int, unsigned int))sub_0000000140CCD4C0)(nX, nY)))
-            return ((int(*)(const D2Error8_inEBC30&))sub_0000000140D21580)(D2Error8_inEBC30(ptGame, hPlayer, command));
+        if (!INVENTORY_GetFreePosition(UNITS_GetInventory(hTarget, __FILE__, __LINE__), hItem, nGrid, &nX, &nY, (unsigned char)atTo[0].nPage) || atTo[0] != D2ItemPlaceStrc(atTo[0].nPage, ((D2ItemCellStrc(*)(unsigned int, unsigned int))sub_0000000140CCD4C0)(nX, nY)))
+            return ((int(*)(const D2Error8_BELTTOGRIDORGROUND&))sub_0000000140D21580)(D2Error8_BELTTOGRIDORGROUND(ptGame, hPlayer, command));
     }
     if (bOther)
     {
-        if (!ITEMMODE_MoveItems(hPlayer, nullptr, (D2ItemPlaceStrc*)(&atFrom[0]), nullptr, &anItems[0], 0, 1, false))
-            return ((int(*)(const D2Error9_inEBC30&))sub_0000000140D55430)(D2Error9_inEBC30(ptGame, hPlayer, command));
-        if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inEBC30*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hOther, &atTo[0], &anItems[0], 1, false))
+        if (!ITEMMODE_MoveItems(hPlayer, nullptr, &atFrom[0], nullptr, &anItems[0], 0, 1, false))
+            return ((int(*)(const D2Error9_BELTTOGRIDORGROUND&))sub_0000000140D55430)(D2Error9_BELTTOGRIDORGROUND(ptGame, hPlayer, command));
+        if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hOther, &atTo[0], &anItems[0], 1, false))
         {
-        bool success = ((bool(*)(UNIT*, D2ItemPlaceStrc_inEBC30*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, &atFrom[0], &anItems[0], 1, false);
+        bool success = ((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, &atFrom[0], &anItems[0], 1, false);
         if (false)
             sub_0000000140BBFFF0(&success);
 #line 7582 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
         D2_ASSERT(success);
-        return ((int(*)(const D2Error10_inEBC30&))sub_0000000140D36D80)(D2Error10_inEBC30(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error10_BELTTOGRIDORGROUND&))sub_0000000140D36D80)(D2Error10_BELTTOGRIDORGROUND(ptGame, hPlayer, command));
         }
     }
     else if (bGround)
     {
-        if (!ITEMMODE_MoveItems(hPlayer, nullptr, (D2ItemPlaceStrc*)(&atFrom[0]), nullptr, &anItems[0], 0, 1, false))
-            return ((int(*)(const D2Error11_inEBC30&))sub_0000000140D43D90)(D2Error11_inEBC30(ptGame, hPlayer, command));
+        if (!ITEMMODE_MoveItems(hPlayer, nullptr, &atFrom[0], nullptr, &anItems[0], 0, 1, false))
+            return ((int(*)(const D2Error11_BELTTOGRIDORGROUND&))sub_0000000140D43D90)(D2Error11_BELTTOGRIDORGROUND(ptGame, hPlayer, command));
     }
     int nFirst = (!bOther && !bGround) ? 0 : 1;
-    if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inEBC30*, D2ItemPlaceStrc_inEBC30*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, &atFrom[nFirst], &atTo[nFirst], &anItems[nFirst], nItems - nFirst, false))
-        return ((int(*)(const D2Error12_inEBC30&))sub_0000000140D1DC80)(D2Error12_inEBC30(ptGame, hPlayer, command));
+    if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, &atFrom[nFirst], &atTo[nFirst], &anItems[nFirst], nItems - nFirst, false))
+        return ((int(*)(const D2Error12_BELTTOGRIDORGROUND&))sub_0000000140D1DC80)(D2Error12_BELTTOGRIDORGROUND(ptGame, hPlayer, command));
     ItemSetSavedBodyLoc(hItem, atFrom[0].tCell.nX);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 32, 0x800, atTo[0].nPage, atTo[0].n04, atTo[0].n0C, atFrom[0].tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 32, 0x800, atTo[0].nMode, atTo[0].nPage, atTo[0].nBodyLoc, atFrom[0].tCell);
     ItemSetSavedBodyLoc(hItem, 0);
     if (bGround)
     {
@@ -31499,13 +30936,13 @@ int Handle_CCMD_BELTTOGRIDORGROUND(D2GameStrc* ptGame, UNIT* hPlayer, const void
             ITEMS_RemoveFromAllPlayers(ptGame, hItem);
     }
     else
-        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hTarget, hItem, 1, 2, atTo[0].nPage, atTo[0].n04, atTo[0].n0C, atTo[0].tCell);
+        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hTarget, hItem, 1, 2, atTo[0].nMode, atTo[0].nPage, atTo[0].nBodyLoc, atTo[0].tCell);
     for (unsigned long long i = 1; i < nItems; i++)
     {
         UNIT* hMoved = SUNIT_GetServerUnit(ptGame, 4, anItems[i]);
         ItemSetFlags(hMoved, 0x400, 1);
         ItemSetFlags(hMoved, 0x4000, 0);
-        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hMoved, 1, 0, atTo[i].nPage, atTo[i].n04, atTo[i].n0C, atTo[i].tCell);
+        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hMoved, 1, 0, atTo[i].nMode, atTo[i].nPage, atTo[i].nBodyLoc, atTo[i].tCell);
     }
     UNITS_RefreshInventory(hPlayer, 1);
     if (bOther)
@@ -31522,15 +30959,15 @@ int Handle_CCMD_POPULATEBELT(D2GameStrc* ptGame, UNIT* hPlayer, const void* pDat
     memcpy(&command, pData, len);
 #line 7648 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     if (INVENTORYGetHandItem((D2InventoryStrc*)(UNITS_GetInventory(hPlayer, __FILE__, __LINE__))))
-        return ((int(*)(const D2Error1_inEC840&))sub_0000000140D45080)(D2Error1_inEC840(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error1_POPULATEBELT&))sub_0000000140D45080)(D2Error1_POPULATEBELT(ptGame, hPlayer, command));
     if (StatsGetState(hPlayer, 54) || UnitIsDead(hPlayer))
-        return ((int(*)(const D2Error2_inEC840&))sub_0000000140D6B8A0)(D2Error2_inEC840(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error2_POPULATEBELT&))sub_0000000140D6B8A0)(D2Error2_POPULATEBELT(ptGame, hPlayer, command));
     int anItems[16];
-    D2ItemPlaceStrc_inEC840 atFrom[16];
-    D2ItemPlaceStrc_inEC840 atTo[16];
+    D2ItemPlaceStrc atFrom[16];
+    D2ItemPlaceStrc atTo[16];
     unsigned long long nItems = command.nItems;
     if (nItems <= 0 || nItems > 16)
-        return ((int(*)(const D2Error3_inEC840&))sub_0000000140D30240)(D2Error3_inEC840(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error3_POPULATEBELT&))sub_0000000140D30240)(D2Error3_POPULATEBELT(ptGame, hPlayer, command));
 #line 7663 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     void* hInventory = UNITS_GetInventory(hPlayer, __FILE__, __LINE__);
     D2BeltSlotsStrc tTaken;
@@ -31538,31 +30975,31 @@ int Handle_CCMD_POPULATEBELT(D2GameStrc* ptGame, UNIT* hPlayer, const void* pDat
     {
         UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, command.atItems[i].nItem);
         if (!hItem)
-            return ((int(*)(const D2Error4_inEC840&))sub_0000000140D15180_Report)(D2Error4_inEC840(ptGame, hPlayer, command, i));
+            return ((int(*)(const D2Error4_POPULATEBELT&))sub_0000000140D15180_Report)(D2Error4_POPULATEBELT(ptGame, hPlayer, command, i));
         if (!ITEMSIsBeltable(hItem))
-            return ((int(*)(const D2Error5_inEC840&))sub_0000000140D31D10_Report)(D2Error5_inEC840(ptGame, hPlayer, command, i));
+            return ((int(*)(const D2Error5_POPULATEBELT&))sub_0000000140D31D10_Report)(D2Error5_POPULATEBELT(ptGame, hPlayer, command, i));
         if (!ITEMS_CheckIfUseable(hItem))
-            return ((int(*)(const D2Error6_inEC840&))sub_0000000140D4CD90_Report)(D2Error6_inEC840(ptGame, hPlayer, command, i));
-        atFrom[i] = D2ItemPlaceStrc_inEC840(0, ((D2ItemCellStrc(*)(UNIT*))sub_00000001409F7610)(hItem));
-        if (atFrom[i] != D2ItemPlaceStrc_inEC840(0, ((D2ItemCellStrc(*)(unsigned char))sub_0000000140CCD4F0)(command.atItems[i].nCell)))
-            return ((int(*)(const D2Error7_inEC840&))sub_0000000140D3A1E0)(D2Error7_inEC840(ptGame, hPlayer, command, i));
-        atTo[i] = ((D2ItemPlaceStrc_inEC840(*)(unsigned short))sub_0000000140A6A0C0)(command.atItems[i].nSlot);
+            return ((int(*)(const D2Error6_POPULATEBELT&))sub_0000000140D4CD90_Report)(D2Error6_POPULATEBELT(ptGame, hPlayer, command, i));
+        atFrom[i] = D2ItemPlaceStrc(0, ((D2ItemCellStrc(*)(UNIT*))sub_00000001409F7610)(hItem));
+        if (atFrom[i] != D2ItemPlaceStrc(0, ((D2ItemCellStrc(*)(unsigned char))sub_0000000140CCD4F0)(command.atItems[i].nCell)))
+            return ((int(*)(const D2Error7_POPULATEBELT&))sub_0000000140D3A1E0)(D2Error7_POPULATEBELT(ptGame, hPlayer, command, i));
+        atTo[i] = sub_0000000140A6A0C0((short)(command.atItems[i].nSlot));
         int nSlot;
-        if (!sub_0000000140A6EC70(hInventory, hItem, &nSlot, &tTaken) || ((D2ItemPlaceStrc_inEC840(*)(unsigned short))sub_0000000140A6A0C0)((unsigned short)nSlot) != atTo[i])
-            return ((int(*)(const D2Error8_inEC840&))sub_0000000140D2B630)(D2Error8_inEC840(ptGame, hPlayer, command, i));
+        if (!sub_0000000140A6EC70(hInventory, hItem, &nSlot, &tTaken) || sub_0000000140A6A0C0((short)((unsigned short)nSlot)) != atTo[i])
+            return ((int(*)(const D2Error8_POPULATEBELT&))sub_0000000140D2B630)(D2Error8_POPULATEBELT(ptGame, hPlayer, command, i));
 #line 7683 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
         anItems[i] = UnitGetIdEx(hItem, __FILE__, __LINE__);
         tTaken.push_back(atTo[i].tCell.nX);
     }
-    if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inEC840*, D2ItemPlaceStrc_inEC840*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, anItems, nItems, false))
-        return ((int(*)(const D2Error9_inEC840&))sub_0000000140D27AD0)(D2Error9_inEC840(ptGame, hPlayer, command));
+    if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, anItems, nItems, false))
+        return ((int(*)(const D2Error9_POPULATEBELT&))sub_0000000140D27AD0)(D2Error9_POPULATEBELT(ptGame, hPlayer, command));
     for (int i = 0; i < nItems; i++)
     {
         UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, anItems[i]);
-        ItemSetItemCell(hItem, atFrom[i].n04);
-        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 32, 4, atFrom[i].nPage, atFrom[i].n04, atFrom[i].n0C, atFrom[i].tCell);
+        ItemSetItemCell(hItem, atFrom[i].nPage);
+        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 32, 4, atFrom[i].nMode, atFrom[i].nPage, atFrom[i].nBodyLoc, atFrom[i].tCell);
         ItemSetItemCell(hItem, 0);
-        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 0, 0x400, atTo[i].nPage, atTo[i].n04, atTo[i].n0C, atTo[i].tCell);
+        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 0, 0x400, atTo[i].nMode, atTo[i].nPage, atTo[i].nBodyLoc, atTo[i].tCell);
     }
     return 0;
 }
@@ -31575,29 +31012,29 @@ int Handle_CCMD_GRIDTOGRID(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
     D2_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int anItems[1] = { sub_0000000140CCD590(command.nItem) };
-    D2ItemPlaceStrc_inED070 atFrom[1] = { D2ItemPlaceStrc_inED070(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)) };
-    D2ItemPlaceStrc_inED070 atTo[1] = { D2ItemPlaceStrc_inED070(sub_0000000140CCD530(command.nToPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nToPlace)) };
+    D2ItemPlaceStrc atFrom[1] = { D2ItemPlaceStrc(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)) };
+    D2ItemPlaceStrc atTo[1] = { D2ItemPlaceStrc(sub_0000000140CCD530(command.nToPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nToPlace)) };
 #line 7716 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     if (INVENTORYGetHandItem((D2InventoryStrc*)(UNITS_GetInventory(hPlayer, __FILE__, __LINE__))))
-        return ((int(*)(const D2Error1_inED070&))sub_0000000140D66EB0)(D2Error1_inED070(ptGame, hPlayer, command));
-    if (atFrom->n04 == atTo->n04)
-        return ((int(*)(const D2Error2_inED070&))sub_0000000140D39E10)(D2Error2_inED070(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error1_GRIDTOGRID&))sub_0000000140D66EB0)(D2Error1_GRIDTOGRID(ptGame, hPlayer, command));
+    if (atFrom->nPage == atTo->nPage)
+        return ((int(*)(const D2Error2_GRIDTOGRID&))sub_0000000140D39E10)(D2Error2_GRIDTOGRID(ptGame, hPlayer, command));
     UNIT* hItem = SUNIT_GetServerUnit(ptGame, 4, anItems[0]);
     if (!hItem)
-        return ((int(*)(const D2Error3_inED070&))sub_0000000140D35800)(D2Error3_inED070(ptGame, hPlayer, command));
+        return ((int(*)(const D2Error3_GRIDTOGRID&))sub_0000000140D35800)(D2Error3_GRIDTOGRID(ptGame, hPlayer, command));
     int nX;
     int nY;
-    int nGrid = sub_00000001409F8DC0(hPlayer, (unsigned char)atTo[0].n04, (*(GameVersion*)&ptGame->gameVersion) != (GameVersion)1 ? 1 : 0);
+    int nGrid = sub_00000001409F8DC0(hPlayer, (unsigned char)atTo[0].nPage, (*(GameVersion*)&ptGame->gameVersion) != (GameVersion)1 ? 1 : 0);
 #line 7727 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    if (!INVENTORY_GetFreePosition(UNITS_GetInventory(hPlayer, __FILE__, __LINE__), hItem, nGrid, &nX, &nY, (unsigned char)atTo[0].n04) || atTo[0] != D2ItemPlaceStrc_inED070(atTo[0].n04, ((D2ItemCellStrc(*)(unsigned int, unsigned int))sub_0000000140CCD4C0)(nX, nY)))
-        return ((int(*)(const D2Error4_inED070&))sub_0000000140D59F70)(D2Error4_inED070(ptGame, hPlayer, command));
-    if (!((bool(*)(UNIT*, D2ItemPlaceStrc_inED070*, D2ItemPlaceStrc_inED070*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, anItems, 1, false))
-        return ((int(*)(const D2Error5_inED070&))sub_0000000140D16BC0)(D2Error5_inED070(ptGame, hPlayer, command));
+    if (!INVENTORY_GetFreePosition(UNITS_GetInventory(hPlayer, __FILE__, __LINE__), hItem, nGrid, &nX, &nY, (unsigned char)atTo[0].nPage) || atTo[0] != D2ItemPlaceStrc(atTo[0].nPage, ((D2ItemCellStrc(*)(unsigned int, unsigned int))sub_0000000140CCD4C0)(nX, nY)))
+        return ((int(*)(const D2Error4_GRIDTOGRID&))sub_0000000140D59F70)(D2Error4_GRIDTOGRID(ptGame, hPlayer, command));
+    if (!((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atFrom, atTo, anItems, 1, false))
+        return ((int(*)(const D2Error5_GRIDTOGRID&))sub_0000000140D16BC0)(D2Error5_GRIDTOGRID(ptGame, hPlayer, command));
     ItemSetFlags(hItem, 0x4000, 0);
-    ItemSetItemCell(hItem, atFrom->n04);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 32, 4, atFrom->nPage, atFrom->n04, atFrom->n0C, atFrom->tCell);
+    ItemSetItemCell(hItem, atFrom->nPage);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 32, 4, atFrom->nMode, atFrom->nPage, atFrom->nBodyLoc, atFrom->tCell);
     ItemSetItemCell(hItem, 0);
-    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 1, 2, atTo->nPage, atTo->n04, atTo->n0C, atTo->tCell);
+    ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, hPlayer, hItem, 1, 2, atTo->nMode, atTo->nPage, atTo->nBodyLoc, atTo->tCell);
     UNITS_RefreshInventory(hPlayer, 1);
     return 0;
 }
@@ -31644,7 +31081,7 @@ int Handle_CCMD_REARRANGE_INVENTORY(D2GameStrc* pArg1, void* pArg2, void* pArg3,
     int tLocal11_n24;
     int tLocal11_n28;
     int tLocal11_n2C;
-    tLocal11_p08 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 0, command->n02);
+    tLocal11_p08 = SUNIT_GetServerUnit(pArg1, 0, command->n02);
     if (tLocal11_p08 != pArg2)
     {
         switch (sub_0000000140CCD5A0(pArg1, (UNIT*)pArg2, (UNIT*)tLocal11_p08, nLocal9, 1))
@@ -31692,7 +31129,7 @@ int Handle_CCMD_REARRANGE_INVENTORY(D2GameStrc* pArg1, void* pArg2, void* pArg3,
     int tLocal30_n00;
     for (; tLocal20_n00 < nLocal7; ++tLocal20_n00)
     {
-        void* pLocal21 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, command->a07[tLocal20_n00].n01);
+        void* pLocal21 = SUNIT_GetServerUnit(pArg1, 4, command->a07[tLocal20_n00].n01);
         if (!pLocal21)
         {
             Object_140CED540_15 tLocal23;
@@ -31715,7 +31152,7 @@ int Handle_CCMD_REARRANGE_INVENTORY(D2GameStrc* pArg1, void* pArg2, void* pArg3,
         sub_0000000140A6A120((Object_140A6A120*)(&tLocal31), nLocal9, tLocal30_n00);
         if (tLocal20_n00)
         {
-            void* pLocal32 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, command->a07[(tLocal20_n00 - 1)].n01);
+            void* pLocal32 = SUNIT_GetServerUnit(pArg1, 4, command->a07[(tLocal20_n00 - 1)].n01);
             if (sub_0000000140CF9A30(&tLocal33, &pLocal21, &pLocal32))
             {
                 Object_140CED540_30 tLocal34;
@@ -31736,8 +31173,8 @@ int Handle_CCMD_REARRANGE_INVENTORY(D2GameStrc* pArg1, void* pArg2, void* pArg3,
         unsigned short nLocal38 = tLocal8[tLocal6[tLocal11_n00].n08][tLocal6[tLocal11_n00].n0A];
         if ((unsigned long long)(unsigned int)nLocal38 != tLocal11_n00 && (unsigned long long)(unsigned int)nLocal38 < nLocal7)
         {
-            void* pLocal41 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, aLocal26[tLocal11_n00]);
-            void* pLocal42 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, aLocal26[(unsigned int)nLocal38]);
+            void* pLocal41 = SUNIT_GetServerUnit(pArg1, 4, aLocal26[tLocal11_n00]);
+            void* pLocal42 = SUNIT_GetServerUnit(pArg1, 4, aLocal26[(unsigned int)nLocal38]);
             unsigned char tLocal43;
             Object_140CED540_41 tLocal44;
             ITEMS_GetDimensions((UNIT*)pLocal41, &tLocal43, &tLocal44, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnItems.h"), 0x7AC);
@@ -31779,7 +31216,7 @@ int Handle_CCMD_REARRANGE_INVENTORY(D2GameStrc* pArg1, void* pArg2, void* pArg3,
             int tLocal30_n14 = tLocal5[tLocal20_n08].n0C;
             int tLocal30_n18 = tLocal5[tLocal20_n08].n04;
             int tLocal30_n1C = tLocal5[tLocal20_n08].n00;
-            void* pLocal57 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, aLocal26[tLocal20_n08]);
+            void* pLocal57 = SUNIT_GetServerUnit(pArg1, 4, aLocal26[tLocal20_n08]);
             void* pLocal58 = pArg1;
             ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(pLocal58, tLocal11_p08, pLocal57, 32, 4, tLocal30_n1C, tLocal30_n18, tLocal30_n14, tLocal30_n10);
         }
@@ -31796,7 +31233,7 @@ int Handle_CCMD_REARRANGE_INVENTORY(D2GameStrc* pArg1, void* pArg2, void* pArg3,
             int tLocal30_n30 = tLocal6[tLocal20_n10].n0C;
             int tLocal30_n34 = tLocal6[tLocal20_n10].n04;
             int tLocal30_n38 = tLocal6[tLocal20_n10].n00;
-            void* pLocal61 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 4, aLocal26[tLocal20_n10]);
+            void* pLocal61 = SUNIT_GetServerUnit(pArg1, 4, aLocal26[tLocal20_n10]);
             void* pLocal62 = pArg1;
             ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(pLocal62, tLocal11_p08, pLocal61, 0, 2, tLocal30_n38, tLocal30_n34, tLocal30_n30, tLocal30_n2C);
         }
@@ -32661,12 +32098,12 @@ void sub_0000000140D0C1E0(Object_140D0C1E0_2* pArg1)
     int nLocal1 = -1;
     int nLocal2 = sub_0000000140C72660(&((Object_140D0C1E0*)UnitGetPlayerInfo((UNIT*)pArg1->p08->p00))->nA4, &nLocal1);
     void* pLocal3 = pArg1->p00->p00;
-    void* pLocal4 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pLocal3), 2, nLocal2);
+    void* pLocal4 = SUNIT_GetServerUnit((D2GameStrc*)pLocal3, 2, nLocal2);
     if (!pLocal4)
     {
         return;
     }
-    void* other = SUNIT_GetPortalOwner((Object_140C9ED20*)pArg1->p00->p00, (Unit*)pLocal4);
+    void* other = SUNIT_GetPortalOwner((D2GameStrc*)pArg1->p00->p00, (Unit*)pLocal4);
 #line 5357 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     D2_ASSERT_TEXT(other, "other");
 #line 5358 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
@@ -33213,9 +32650,9 @@ static int sub_0000000140D14E80(Object_140D14E80_2* pArg1)
 // 0x0000000140D15180
 static int sub_0000000140D15180_Report(Closure_140D15180* pThis)
 {
-    if ((*((Closure_140D15180_in15180*)pThis)->pptGame)->ptConfig->IsEnabled("C08B4BBE-DE67-4906-BA78-567DDB984573"))
+    if ((*(D2GameConfigPtr*)&(*pThis->pptGame)->eventTable)->IsEnabled("C08B4BBE-DE67-4906-BA78-567DDB984573"))
 #line 7669 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        LOGMANAGER_LogWritePrefixedLine("MSGC", "\tC08B4BBE-DE67-4906-BA78-567DDB984573\tAccountCreated: %u\tCharacter: %s\tAddress: %u.%u.%u.%u\tInvalid item when auto populating belt. player: %u, count: %u, itemId: %u.", UnitGetClient(*((Closure_140D15180_in15180*)pThis)->phPlayer)->nAccountCreated, ((D2PlayerInfoStrc*)UnitGetPlayerInfo(*((Closure_140D15180_in15180*)pThis)->phPlayer)), UnitGetClient(*((Closure_140D15180_in15180*)pThis)->phPlayer)->anAddress[0], UnitGetClient(*((Closure_140D15180_in15180*)pThis)->phPlayer)->anAddress[1], UnitGetClient(*((Closure_140D15180_in15180*)pThis)->phPlayer)->anAddress[2], UnitGetClient(*((Closure_140D15180_in15180*)pThis)->phPlayer)->anAddress[3], UnitGetIdEx(*((Closure_140D15180_in15180*)pThis)->phPlayer, __FILE__, __LINE__), ((Closure_140D15180_in15180*)pThis)->ptMessage->nCount, ((Closure_140D15180_in15180*)pThis)->ptMessage->atEntries[*((Closure_140D15180_in15180*)pThis)->pnEntry].nItemId);
+        LOGMANAGER_LogWritePrefixedLine("MSGC", "\tC08B4BBE-DE67-4906-BA78-567DDB984573\tAccountCreated: %u\tCharacter: %s\tAddress: %u.%u.%u.%u\tInvalid item when auto populating belt. player: %u, count: %u, itemId: %u.", UnitGetClient(*pThis->phPlayer)->nAccountCreated, ((D2PlayerInfoStrc*)UnitGetPlayerInfo(*pThis->phPlayer)), UnitGetClient(*pThis->phPlayer)->anAddress[0], UnitGetClient(*pThis->phPlayer)->anAddress[1], UnitGetClient(*pThis->phPlayer)->anAddress[2], UnitGetClient(*pThis->phPlayer)->anAddress[3], UnitGetIdEx(*pThis->phPlayer, __FILE__, __LINE__), pThis->ptMessage->nCount, pThis->ptMessage->atEntries[*pThis->pnEntry].nItemId);
     return 1;
 }
 
@@ -33261,29 +32698,29 @@ static int sub_0000000140D15C40(Object_140D15C40_2* pArg1)
 // 0x0000000140D16010
 static int sub_0000000140D16010(Object_140D16010_1* pArg1)
 {
-    Object_140D16010** pLocal1 = (Object_140D16010**)sub_0000000140BA3EF0(&(*((Object_140D16010_1_in16010*)pArg1)->p00)->n1AAB0);
+    Object_140D16010** pLocal1 = (Object_140D16010**)sub_0000000140BA3EF0(&(*pArg1->p00)->eventTable);
     Buffer tLocal3;
     unsigned char nLocal4;
     bool bLocal5 = (*pLocal1)->p50(pLocal1, (sub_00000001403353E0(&tLocal3, (void const*)"03DDF1C7-21F9-4E17-8B8F-9024D811A96A", (unsigned long long)sub_0000000140335370(&nLocal4)), &tLocal3));
     FreeBuffer(tLocal3);
     if (bLocal5)
     {
-        void* pLocal6 = SUNIT_GetServerUnit((D2GameStrc*)(*((Object_140D16010_1_in16010*)pArg1)->p00), 0, *((Object_140D16010_1_in16010*)pArg1)->p10);
-        UNIT* pLocal7 = *((Object_140D16010_1_in16010*)pArg1)->p08;
+        void* pLocal6 = SUNIT_GetServerUnit(*pArg1->p00, 0, *pArg1->p10);
+        UNIT* pLocal7 = *pArg1->p08;
         int nLocal8 = PLAYERLIST_CheckFlag(pLocal7, pLocal6, 1);
         int nLocal9;
-        if (((*((Object_140D16010_1_in16010*)pArg1)->p00)->n5668 & 0x800) == 0x800)
+        if (((*pArg1->p00)->dwGameFlags & 0x800) == 0x800)
             nLocal9 = 1;
         else
             nLocal9 = 0;
-        int nLocal10 = *((Object_140D16010_1_in16010*)pArg1)->p10;
-        int nLocal11 = UnitGetIdEx(*((Object_140D16010_1_in16010*)pArg1)->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xA9A);
-        int nLocal12 = ((unsigned char*)&UnitGetClient(*((Object_140D16010_1_in16010*)pArg1)->p08)->anAddress)[3];
-        int nLocal13 = ((unsigned char*)&UnitGetClient(*((Object_140D16010_1_in16010*)pArg1)->p08)->anAddress)[2];
-        int nLocal14 = ((unsigned char*)&UnitGetClient(*((Object_140D16010_1_in16010*)pArg1)->p08)->anAddress)[1];
-        int nLocal15 = ((unsigned char*)&UnitGetClient(*((Object_140D16010_1_in16010*)pArg1)->p08)->anAddress)[0];
-        D2PlayerDataStrc* pLocal16 = UnitGetPlayerInfo(*((Object_140D16010_1_in16010*)pArg1)->p08);
-        int nLocal17 = UnitGetClient(*((Object_140D16010_1_in16010*)pArg1)->p08)->nAccountCreated;
+        int nLocal10 = *pArg1->p10;
+        int nLocal11 = UnitGetIdEx(*pArg1->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xA9A);
+        int nLocal12 = ((unsigned char*)&UnitGetClient(*pArg1->p08)->anAddress)[3];
+        int nLocal13 = ((unsigned char*)&UnitGetClient(*pArg1->p08)->anAddress)[2];
+        int nLocal14 = ((unsigned char*)&UnitGetClient(*pArg1->p08)->anAddress)[1];
+        int nLocal15 = ((unsigned char*)&UnitGetClient(*pArg1->p08)->anAddress)[0];
+        D2PlayerDataStrc* pLocal16 = UnitGetPlayerInfo(*pArg1->p08);
+        int nLocal17 = UnitGetClient(*pArg1->p08)->nAccountCreated;
         LOGMANAGER_LogWritePrefixedLine((char const*)"MSGC", (char const*)"\t03DDF1C7-21F9-4E17-8B8F-9024D811A96A\tAccountCreated: %u\tCharacter: %s\tAddress: %u.%u.%u.%u\tFlag checks for LootCorpse failed. player: %u, linkId: %u, flagHardcore: %u, playerlistFlagLootable: %u.", nLocal17, pLocal16, nLocal15, nLocal14, nLocal13, nLocal12, nLocal11, nLocal10, nLocal9, nLocal8);
     }
     return 1;
@@ -33729,7 +33166,7 @@ static int sub_0000000140D1E050(Object_140D1E050_2* pArg1)
 // 0x0000000140D1E3D0
 void sub_0000000140D1E3D0(Object_140D1E3D0* pArg1, unsigned char nArg2)
 {
-    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)(pArg1->p08), 0, pArg1->n00);
+    void* pLocal1 = SUNIT_GetServerUnit(pArg1->p08, 0, pArg1->n00);
     if (!pLocal1)
         return;
     void* pLocal2;
@@ -33768,7 +33205,7 @@ void sub_0000000140D1E3D0(Object_140D1E3D0* pArg1, unsigned char nArg2)
         int nLocal21 = pArg1->n15;
         void* pLocal22 = sub_0000000140DF8C70((UNIT*)pLocal1, pArg1->n19, 50);
         void* pLocal23 = pLocal1;
-        Object_140C9ED20* pLocal24 = pArg1->p08;
+        D2GameStrc* pLocal24 = pArg1->p08;
         ((int(*)(void*, void*, void*, int, int, unsigned int, Object_140DF3700_Arg7, int, unsigned char, unsigned char, unsigned char))sub_0000000140DF3700)(pLocal24, pLocal23, pLocal22, nLocal21, nLocal20, nLocal19, *(Object_140DF3700_Arg7*)(&tLocal13), nLocal7, nLocal6, nLocal5, 1);
     }
     sub_0000000140D0BAB0(&tLocal3);
@@ -34156,7 +33593,7 @@ static int sub_0000000140D247A0(Object_140D247A0_2* pArg1)
 // 0x0000000140D24AA0
 void sub_0000000140D24AA0(Object_140D24AA0* pArg1, unsigned char nArg2)
 {
-    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)(pArg1->p08), 0, pArg1->n00);
+    void* pLocal1 = SUNIT_GetServerUnit(pArg1->p08, 0, pArg1->n00);
     if (!pLocal1)
         return;
     void* pLocal2;
@@ -34193,7 +33630,7 @@ void sub_0000000140D24AA0(Object_140D24AA0* pArg1, unsigned char nArg2)
         int nLocal10 = pArg1->n2825;
         void* pLocal11 = sub_0000000140DF8C70((UNIT*)pLocal1, pArg1->n2821, 50);
         void* pLocal12 = pLocal1;
-        Object_140C9ED20* pLocal13 = pArg1->p08;
+        D2GameStrc* pLocal13 = pArg1->p08;
         sub_0000000140DF7530(pLocal13, pLocal12, pLocal11, nLocal10, 1, nLocal9);
     }
     sub_0000000140D0B6F0(&tLocal3);
@@ -34551,7 +33988,7 @@ static int sub_0000000140D2A3F0(Object_140D2A3F0_2* pArg1)
 // 0x0000000140D2A8E0
 int sub_0000000140D2A8E0(Object_140D2A8E0* pArg1, unsigned char nArg2)
 {
-    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1->p08), 0, pArg1->n00);
+    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)pArg1->p08, 0, pArg1->n00);
     if (pLocal1 && nArg2)
     {
         return sub_0000000140CE5730_DoQuestService((D2GameStrc*)(pArg1->p08), (UNIT*)pLocal1, (D2QuestCommandStrc*)(&pArg1->n10), (bool)1);
@@ -35064,9 +34501,9 @@ static int sub_0000000140D31A10(Object_140D31A10_2* pArg1)
 // 0x0000000140D31D10
 static int sub_0000000140D31D10_Report(Closure_140D31D10* pThis)
 {
-    if ((*((Closure_140D31D10_in31D10*)pThis)->pptGame)->ptConfig->IsEnabled("5CD1EC35-2BE4-496C-9074-40FBAAB9231C"))
+    if ((*(D2GameConfigPtr*)&(*pThis->pptGame)->eventTable)->IsEnabled("5CD1EC35-2BE4-496C-9074-40FBAAB9231C"))
 #line 7671 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        LOGMANAGER_LogWritePrefixedLine("MSGC", "\t5CD1EC35-2BE4-496C-9074-40FBAAB9231C\tAccountCreated: %u\tCharacter: %s\tAddress: %u.%u.%u.%u\tNon-beltable item when auto populating belt. player: %u, count: %u, itemId: %u.", UnitGetClient(*((Closure_140D31D10_in31D10*)pThis)->phPlayer)->nAccountCreated, ((D2PlayerInfoStrc*)UnitGetPlayerInfo(*((Closure_140D31D10_in31D10*)pThis)->phPlayer)), UnitGetClient(*((Closure_140D31D10_in31D10*)pThis)->phPlayer)->anAddress[0], UnitGetClient(*((Closure_140D31D10_in31D10*)pThis)->phPlayer)->anAddress[1], UnitGetClient(*((Closure_140D31D10_in31D10*)pThis)->phPlayer)->anAddress[2], UnitGetClient(*((Closure_140D31D10_in31D10*)pThis)->phPlayer)->anAddress[3], UnitGetIdEx(*((Closure_140D31D10_in31D10*)pThis)->phPlayer, __FILE__, __LINE__), ((Closure_140D31D10_in31D10*)pThis)->ptMessage->nCount, ((Closure_140D31D10_in31D10*)pThis)->ptMessage->atEntries[*((Closure_140D31D10_in31D10*)pThis)->pnEntry].nItemId);
+        LOGMANAGER_LogWritePrefixedLine("MSGC", "\t5CD1EC35-2BE4-496C-9074-40FBAAB9231C\tAccountCreated: %u\tCharacter: %s\tAddress: %u.%u.%u.%u\tNon-beltable item when auto populating belt. player: %u, count: %u, itemId: %u.", UnitGetClient(*pThis->phPlayer)->nAccountCreated, ((D2PlayerInfoStrc*)UnitGetPlayerInfo(*pThis->phPlayer)), UnitGetClient(*pThis->phPlayer)->anAddress[0], UnitGetClient(*pThis->phPlayer)->anAddress[1], UnitGetClient(*pThis->phPlayer)->anAddress[2], UnitGetClient(*pThis->phPlayer)->anAddress[3], UnitGetIdEx(*pThis->phPlayer, __FILE__, __LINE__), pThis->ptMessage->nCount, pThis->ptMessage->atEntries[*pThis->pnEntry].nItemId);
     return 1;
 }
 
@@ -36083,9 +35520,9 @@ static int sub_0000000140D43680(Object_140D43680_2* pArg1)
 // 0x0000000140D43A00
 static int sub_0000000140D43A00_Report(Closure_140D43A00* pThis)
 {
-    if ((*((Closure_140D43A00_in43A00*)pThis)->pptGame)->ptConfig->IsEnabled("D770E3C8-B22F-4574-B40E-AB5CC7129545"))
+    if ((*(D2GameConfigPtr*)&(*pThis->pptGame)->eventTable)->IsEnabled("D770E3C8-B22F-4574-B40E-AB5CC7129545"))
 #line 5910 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        LOGMANAGER_LogWritePrefixedLine("MSGC", "\tD770E3C8-B22F-4574-B40E-AB5CC7129545\tAccountCreated: %u\tCharacter: %s\tAddress: %u.%u.%u.%u\tPlayer is not in a good state. player: %u, isDead: %d, handItem: %d, isUniterruptable: %d.", UnitGetClient(*((Closure_140D43A00_in43A00*)pThis)->phPlayer)->nAccountCreated, ((D2PlayerInfoStrc*)UnitGetPlayerInfo(*((Closure_140D43A00_in43A00*)pThis)->phPlayer)), UnitGetClient(*((Closure_140D43A00_in43A00*)pThis)->phPlayer)->anAddress[0], UnitGetClient(*((Closure_140D43A00_in43A00*)pThis)->phPlayer)->anAddress[1], UnitGetClient(*((Closure_140D43A00_in43A00*)pThis)->phPlayer)->anAddress[2], UnitGetClient(*((Closure_140D43A00_in43A00*)pThis)->phPlayer)->anAddress[3], UnitGetIdEx(*((Closure_140D43A00_in43A00*)pThis)->phPlayer, __FILE__, __LINE__), UnitIsDead(*((Closure_140D43A00_in43A00*)pThis)->phPlayer), (int)(long long)INVENTORYGetHandItem((D2InventoryStrc*)(UNITS_GetInventory(*((Closure_140D43A00_in43A00*)pThis)->phPlayer, __FILE__, __LINE__))), StatsGetState(*((Closure_140D43A00_in43A00*)pThis)->phPlayer, 54));
+        LOGMANAGER_LogWritePrefixedLine("MSGC", "\tD770E3C8-B22F-4574-B40E-AB5CC7129545\tAccountCreated: %u\tCharacter: %s\tAddress: %u.%u.%u.%u\tPlayer is not in a good state. player: %u, isDead: %d, handItem: %d, isUniterruptable: %d.", UnitGetClient(*pThis->phPlayer)->nAccountCreated, ((D2PlayerInfoStrc*)UnitGetPlayerInfo(*pThis->phPlayer)), UnitGetClient(*pThis->phPlayer)->anAddress[0], UnitGetClient(*pThis->phPlayer)->anAddress[1], UnitGetClient(*pThis->phPlayer)->anAddress[2], UnitGetClient(*pThis->phPlayer)->anAddress[3], UnitGetIdEx(*pThis->phPlayer, __FILE__, __LINE__), UnitIsDead(*pThis->phPlayer), (int)(long long)INVENTORYGetHandItem((D2InventoryStrc*)(UNITS_GetInventory(*pThis->phPlayer, __FILE__, __LINE__))), StatsGetState(*pThis->phPlayer, 54));
     return 1;
 }
 
@@ -36267,7 +35704,7 @@ static int sub_0000000140D46470(Object_140D46470_2* pArg1)
 // 0x0000000140D46770
 void sub_0000000140D46770(Object_140D46770* pArg1, unsigned char nArg2)
 {
-    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1->p18), 0, pArg1->n00);
+    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)pArg1->p18, 0, pArg1->n00);
     if (pLocal1 && nArg2)
     {
         void* pLocal2 = sub_0000000140D0C150(&pArg1->n08);
@@ -36633,9 +36070,9 @@ static int sub_0000000140D4C940(Object_140D4C940_2* pArg1)
 // 0x0000000140D4CD90
 static int sub_0000000140D4CD90_Report(Closure_140D4CD90* pThis)
 {
-    if ((*((Closure_140D4CD90_in4CD90*)pThis)->pptGame)->ptConfig->IsEnabled("5CD1EC35-2BE4-496C-9074-40FBAAB9231C"))
+    if ((*(D2GameConfigPtr*)&(*pThis->pptGame)->eventTable)->IsEnabled("5CD1EC35-2BE4-496C-9074-40FBAAB9231C"))
 #line 7673 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        LOGMANAGER_LogWritePrefixedLine("MSGC", "\t5CD1EC35-2BE4-496C-9074-40FBAAB9231C\tAccountCreated: %u\tCharacter: %s\tAddress: %u.%u.%u.%u\tNon-useable item when auto populating belt. player: %u, count: %u, itemId: %u.", UnitGetClient(*((Closure_140D4CD90_in4CD90*)pThis)->phPlayer)->nAccountCreated, ((D2PlayerInfoStrc*)UnitGetPlayerInfo(*((Closure_140D4CD90_in4CD90*)pThis)->phPlayer)), UnitGetClient(*((Closure_140D4CD90_in4CD90*)pThis)->phPlayer)->anAddress[0], UnitGetClient(*((Closure_140D4CD90_in4CD90*)pThis)->phPlayer)->anAddress[1], UnitGetClient(*((Closure_140D4CD90_in4CD90*)pThis)->phPlayer)->anAddress[2], UnitGetClient(*((Closure_140D4CD90_in4CD90*)pThis)->phPlayer)->anAddress[3], UnitGetIdEx(*((Closure_140D4CD90_in4CD90*)pThis)->phPlayer, __FILE__, __LINE__), ((Closure_140D4CD90_in4CD90*)pThis)->ptMessage->nCount, ((Closure_140D4CD90_in4CD90*)pThis)->ptMessage->atEntries[*((Closure_140D4CD90_in4CD90*)pThis)->pnEntry].nItemId);
+        LOGMANAGER_LogWritePrefixedLine("MSGC", "\t5CD1EC35-2BE4-496C-9074-40FBAAB9231C\tAccountCreated: %u\tCharacter: %s\tAddress: %u.%u.%u.%u\tNon-useable item when auto populating belt. player: %u, count: %u, itemId: %u.", UnitGetClient(*pThis->phPlayer)->nAccountCreated, ((D2PlayerInfoStrc*)UnitGetPlayerInfo(*pThis->phPlayer)), UnitGetClient(*pThis->phPlayer)->anAddress[0], UnitGetClient(*pThis->phPlayer)->anAddress[1], UnitGetClient(*pThis->phPlayer)->anAddress[2], UnitGetClient(*pThis->phPlayer)->anAddress[3], UnitGetIdEx(*pThis->phPlayer, __FILE__, __LINE__), pThis->ptMessage->nCount, pThis->ptMessage->atEntries[*pThis->pnEntry].nItemId);
     return 1;
 }
 
@@ -37139,7 +36576,7 @@ static int sub_0000000140D54DA0(Object_140D54DA0_2* pArg1)
 // 0x0000000140D550F0
 void sub_0000000140D550F0(Object_140D550F0* pArg1, unsigned char nArg2)
 {
-    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1->p08), 0, pArg1->n00);
+    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)pArg1->p08, 0, pArg1->n00);
     if (!pLocal1)
     {
         return;
@@ -38453,9 +37890,9 @@ static int sub_0000000140D6BE70(Object_140D6BE70_2* pArg1)
 // 0x0000000140D6C280
 static int sub_0000000140D6C280_Report(Closure_140D6C280* pThis)
 {
-    if ((*((Closure_140D6C280_in6C280*)pThis)->pptGame)->ptConfig->IsEnabled("3D54D94F-AE02-49CD-8F72-7FB188467A08"))
+    if ((*(D2GameConfigPtr*)&(*pThis->pptGame)->eventTable)->IsEnabled("3D54D94F-AE02-49CD-8F72-7FB188467A08"))
 #line 5871 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        LOGMANAGER_LogWritePrefixedLine("MSGC", "\t3D54D94F-AE02-49CD-8F72-7FB188467A08\tAccountCreated: %u\tCharacter: %s\tAddress: %u.%u.%u.%u\tPlayer is not in a good state. player: %u, dwParam1: %u, isDead: %d, handItem: %d, isUniterruptable: %d.", UnitGetClient(*((Closure_140D6C280_in6C280*)pThis)->phPlayer)->nAccountCreated, ((D2PlayerInfoStrc*)UnitGetPlayerInfo(*((Closure_140D6C280_in6C280*)pThis)->phPlayer)), UnitGetClient(*((Closure_140D6C280_in6C280*)pThis)->phPlayer)->anAddress[0], UnitGetClient(*((Closure_140D6C280_in6C280*)pThis)->phPlayer)->anAddress[1], UnitGetClient(*((Closure_140D6C280_in6C280*)pThis)->phPlayer)->anAddress[2], UnitGetClient(*((Closure_140D6C280_in6C280*)pThis)->phPlayer)->anAddress[3], UnitGetIdEx(*((Closure_140D6C280_in6C280*)pThis)->phPlayer, __FILE__, __LINE__), ((Closure_140D6C280_in6C280*)pThis)->ptMessage->dwParam1, UnitIsDead(*((Closure_140D6C280_in6C280*)pThis)->phPlayer), (int)(long long)INVENTORYGetHandItem((D2InventoryStrc*)(UNITS_GetInventory(*((Closure_140D6C280_in6C280*)pThis)->phPlayer, __FILE__, __LINE__))), StatsGetState(*((Closure_140D6C280_in6C280*)pThis)->phPlayer, 54));
+        LOGMANAGER_LogWritePrefixedLine("MSGC", "\t3D54D94F-AE02-49CD-8F72-7FB188467A08\tAccountCreated: %u\tCharacter: %s\tAddress: %u.%u.%u.%u\tPlayer is not in a good state. player: %u, dwParam1: %u, isDead: %d, handItem: %d, isUniterruptable: %d.", UnitGetClient(*pThis->phPlayer)->nAccountCreated, ((D2PlayerInfoStrc*)UnitGetPlayerInfo(*pThis->phPlayer)), UnitGetClient(*pThis->phPlayer)->anAddress[0], UnitGetClient(*pThis->phPlayer)->anAddress[1], UnitGetClient(*pThis->phPlayer)->anAddress[2], UnitGetClient(*pThis->phPlayer)->anAddress[3], UnitGetIdEx(*pThis->phPlayer, __FILE__, __LINE__), pThis->ptMessage->dwParam1, UnitIsDead(*pThis->phPlayer), (int)(long long)INVENTORYGetHandItem((D2InventoryStrc*)(UNITS_GetInventory(*pThis->phPlayer, __FILE__, __LINE__))), StatsGetState(*pThis->phPlayer, 54));
     return 1;
 }
 

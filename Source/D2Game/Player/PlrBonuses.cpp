@@ -13,7 +13,6 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2StatListExStrc;
-struct D2StatListStrc;
 struct Game;
 struct Object_140915950;
 struct Object_140E94630;

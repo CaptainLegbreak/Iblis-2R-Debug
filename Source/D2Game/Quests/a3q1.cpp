@@ -5,12 +5,12 @@
 #include "D2R/Quest.h"
 #include "D2Assert.h"
 #include "D2R/Game.h"
+#include "D2R/Records.h"
 #include "D2Game/QuestsPrivate.h"
 
 
 struct D2ItemMatchStrc;
 struct D2NoValueStrc;
-struct D2PlayerDataStrc;
 struct Object_140DA0860;
 struct Object_140DA52F0;
 struct Object_140F30AE0;
@@ -52,11 +52,6 @@ struct D2ItemMatchStrc
 struct D2NoValueStrc
 {
     char n00;                               // 0x00
-};
-struct D2PlayerDataStrc
-{
-    char _unk0x00[0x40];
-    void* ahQuestRecords[3];                // 0x40
 };
 struct Object_140F30AE0
 {

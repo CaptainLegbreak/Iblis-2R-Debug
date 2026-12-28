@@ -8,6 +8,7 @@
 #include "D2Assert.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnRand.h"
+#include "D2R/Records.h"
 #include "D2Game/QuestsPrivate.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
@@ -22,14 +23,11 @@
 struct D2Act1Quest4StateStrc;
 struct D2Act1Quest4Strc;
 struct D2AssertSite;
-struct D2CoordStrc;
 struct D2EventClockStrc;
 struct D2EventQueueStrc;
 struct D2EventTimeStrc;
 struct D2ItemMatchStrc;
 struct D2NoValueStrc;
-struct D2ObjectsTxt;
-struct D2PlayerDataStrc;
 struct D2QuestObjectArgStrc;
 struct D2QuestRewardCallStrc;
 struct D2QuestRewardStrc;
@@ -37,7 +35,6 @@ struct D2UnitStrc;
 struct Game;
 struct Object_14090BA80;
 struct Object_1409F7650_1;
-struct Object_140C9ED20;
 struct Object_140D81190;
 struct Object_140DA0860;
 struct Object_140DA52F0;
@@ -172,11 +169,6 @@ struct D2Act1Quest4Strc
     char _unk0x4A[0xE];
     int nInifussTreeObjectMode;             // 0x58
 };
-struct D2CoordStrc
-{
-    int nX;                                 // 0x00
-    int nY;                                 // 0x04
-};
 struct D2EventClockStrc
 {
     virtual void Slot00();
@@ -224,13 +216,6 @@ enum D2ObjectMode
     OBJECT_MODE_NEUTRAL = 0,
     OBJECT_MODE_OPERATING = 1,
     OBJECT_MODE_OPENED = 2
-};
-struct D2ObjectsTxt
-{
-    char _unk0x00[0x98];
-    unsigned int dwFrameCnt[8];             // 0x98
-    char _unk0xB8[0x46];
-    unsigned char abOperable[2];            // 0xFE
 };
 struct D2QuestObjectArgStrc
 {
@@ -923,7 +908,7 @@ void sub_0000000140F0FDC0(D2GameStrc* pArg1, void* pArg2)
     pLocal2->n52 = 1;
     if (pLocal2->n74 == 1)
     {
-        UNIT* pLocal3 = (UNIT*)((void*(*)(Object_140C9ED20*, int, int))SUNIT_GetServerUnit)((Object_140C9ED20*)pArg1, 2, pLocal2->n70);
+        UNIT* pLocal3 = (UNIT*)((void*(*)(D2GameStrc*, int, int))SUNIT_GetServerUnit)(pArg1, 2, pLocal2->n70);
         if (pLocal3)
         {
             Object_140F11C10_in0FDC0 tLocal4;
@@ -935,7 +920,7 @@ void sub_0000000140F0FDC0(D2GameStrc* pArg1, void* pArg2)
             ((void(*)(Object_140F11C10_in0FDC0*))sub_0000000140F11C10)(&tLocal4);
             if (pLocal2->n51 == 1)
             {
-                UNIT* pLocal5 = (UNIT*)((void*(*)(Object_140C9ED20*, int, int))SUNIT_GetServerUnit)((Object_140C9ED20*)pArg1, 1, pLocal2->n6C);
+                UNIT* pLocal5 = (UNIT*)((void*(*)(D2GameStrc*, int, int))SUNIT_GetServerUnit)(pArg1, 1, pLocal2->n6C);
                 if (pLocal5)
                 {
                     Object_1409F7650_1 tLocal6;
@@ -1166,7 +1151,7 @@ int sub_0000000140F10A00(Object_140F10A00* pArg1)
     pLocal5->a10[pLocal5->n0C] = nLocal7;
     ++pLocal5->n0C;
     UNITS_ChangeAnimMode((UNIT*)pArg1->p08, 1);
-    void* pLocal8 = pLocal5->n49 ? SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1->p00), 2, pLocal5->n28) : 0;
+    void* pLocal8 = pLocal5->n49 ? SUNIT_GetServerUnit((D2GameStrc*)pArg1->p00, 2, pLocal5->n28) : 0;
     if (pLocal8)
     {
         UNITS_ChangeAnimMode((UNIT*)pLocal8, pLocal5->n0C + 1);
@@ -1910,7 +1895,7 @@ static void ACT1Q4_UnitIterate_RemoveCainFromTristram(Quest* pArg1, unsigned cha
     Object_140F198C0* pLocal1 = (Object_140F198C0*)(&pArg1->n20);
     if (pLocal1->n48 == 1)
     {
-        UNIT* pLocal2 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)((*(Object_140C9ED20**)&pArg1->p08)), 2, pLocal1->n34);
+        UNIT* pLocal2 = (UNIT*)SUNIT_GetServerUnit(pArg1->p08, 2, pLocal1->n34);
         if (pLocal2 && UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp", 641) == 26)
         {
             if (UnitGetMode((UNIT const*)pLocal2) != 3)
@@ -1926,7 +1911,7 @@ static void ACT1Q4_UnitIterate_RemoveCainFromTristram(Quest* pArg1, unsigned cha
         pLocal1->n54 = 3;
     if (pLocal1->n47 == 1)
     {
-        UNIT* pLocal3 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)((*(Object_140C9ED20**)&pArg1->p08)), 2, pLocal1->n30);
+        UNIT* pLocal3 = (UNIT*)SUNIT_GetServerUnit(pArg1->p08, 2, pLocal1->n30);
         if (pLocal3)
             UNITS_ChangeAnimMode(pLocal3, 1);
     }
@@ -1939,11 +1924,11 @@ static void ACT1Q4_UnitIterate_RemoveCainFromTristram(Quest* pArg1, unsigned cha
         }
     }
     else if (nArg3)
-        ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)((D2GameStrc*)(*(Object_140C9ED20**)&pArg1->p08), 1, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140F183C0);
+        ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)((D2GameStrc*)pArg1->p08, 1, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140F183C0);
     if (nArg3)
     {
         if (!pLocal1->n62)
-            SUNITINACTIVE_DeleteSingleListNode((Object_140D81190*)(*(Object_140C9ED20**)&pArg1->p08), 1, 146, 0);
+            SUNITINACTIVE_DeleteSingleListNode((Object_140D81190*)pArg1->p08, 1, 146, 0);
         if (!pLocal1->n51)
             pLocal1->n52 = 1;
     }
@@ -2004,7 +1989,7 @@ static void ACT1Q4_ResetInifussTree(D2QuestDataStrc* pQuestData)
         }
 
         pQuestData->nStatusFlags = 0;
-        QUESTS_UnitIterate(pQuestData, 1, nullptr, (QUESTUNITITERATE)(int (*)(D2GameStrc*, UNIT*, void*))ACT1Q4_UnitIterate_StatusCyclerEx, true);
+        QUESTS_UnitIterate(pQuestData, 1, nullptr, (int (*)(D2GameStrc*, UNIT*, void*))(QUESTUNITITERATE)ACT1Q4_UnitIterate_StatusCyclerEx, true);
         QUESTS_StateDebug(pQuestData, 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp", 787);
         pQuestDataEx->nInifussTreeObjectMode = 0;
         ((UNIT*(*)(D2GameStrc*, int, void*, QUESTUNITITERATE))SUNIT_IterateUnitsOfType)(pQuestData->pGame, 0, nullptr, (QUESTUNITITERATE)ACT1Q4_UnitIterate_UpdateQuestStateFlags);
@@ -2012,7 +1997,7 @@ static void ACT1Q4_ResetInifussTree(D2QuestDataStrc* pQuestData)
     else
     {
         pQuestData->nStatusFlags = 0;
-        QUESTS_UnitIterate(pQuestData, 1, nullptr, (QUESTUNITITERATE)(int (*)(D2GameStrc*, UNIT*, void*))ACT1Q4_UnitIterate_StatusCyclerEx, true);
+        QUESTS_UnitIterate(pQuestData, 1, nullptr, (int (*)(D2GameStrc*, UNIT*, void*))(QUESTUNITITERATE)ACT1Q4_UnitIterate_StatusCyclerEx, true);
         QUESTS_StateDebug(pQuestData, 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp", 795);
         pQuestDataEx->nInifussTreeObjectMode = 0;
     }
@@ -2073,7 +2058,7 @@ void sub_0000000140F1A030(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg2)
     {
         ((int(*)(void*, void*))QUESTS_QuickRemovePlayerGUID)(pLocal1, pArg2);
         QUESTS_FastRemovePlayerGUID((Object_140DA0860*)(&pLocal2->nC0), ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg2->hPlayer, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp", 927));
-        void* pLocal5 = ((void*(*)(void*, void*))sub_0000000140BC9360)((*(Object_140C9ED20**)&pArg2->ptGame), pArg2->hPlayer);
+        void* pLocal5 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArg2->ptGame, pArg2->hPlayer);
         if (sub_00000001409A5180(pLocal5, pLocal1->nQuestFlag, 0) == 1 || sub_00000001409A5180(pLocal5, pLocal1->nQuestFlag, 1) == 1)
             return;
         if (pLocal1->fState == 2)
@@ -2081,19 +2066,19 @@ void sub_0000000140F1A030(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg2)
     }
     if (nLocal4 == 1 && pLocal2->n74)
     {
-        UNIT* pLocal6 = (UNIT*)((void*(*)(Object_140C9ED20*, int, int))SUNIT_GetServerUnit)((*(Object_140C9ED20**)&pArg2->ptGame), 2, pLocal2->n70);
+        UNIT* pLocal6 = (UNIT*)((void*(*)(D2GameStrc*, int, int))SUNIT_GetServerUnit)(pArg2->ptGame, 2, pLocal2->n70);
         if (pLocal6 && pLocal2->n52 == 1 && !pLocal2->n51)
         {
             int nLocal7 = UnitGetGameY(pLocal6);
             int nLocal8 = UnitGetGameX(pLocal6);
             ROOM* pLocal9 = UnitGetRoom(pLocal6);
-            Object_140C9ED20* pLocal10 = (*(Object_140C9ED20**)&pArg2->ptGame);
+            D2GameStrc* pLocal10 = pArg2->ptGame;
             ((void(*)(void*, void*, int, int))sub_0000000140F184C0)(pLocal10, pLocal9, nLocal8, nLocal7);
         }
     }
     if (nLocal4 == 40)
     {
-        void* pLocal11 = ((void*(*)(void*, void*))sub_0000000140BC9360)((*(Object_140C9ED20**)&pArg2->ptGame), pArg2->hPlayer);
+        void* pLocal11 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArg2->ptGame, pArg2->hPlayer);
         if (sub_00000001409A5180(pLocal11, pLocal1->nQuestFlag, 0) == 1 || sub_00000001409A5180(pLocal11, pLocal1->nQuestFlag, 1) == 1)
             return;
         if (!pLocal2->n50 && pLocal1->fState < 6)
@@ -2114,7 +2099,7 @@ void sub_0000000140F1A030(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg2)
 static bool ACT1Q4_OpenPortalToTristram(void* pArg1, Object_140F1A400* pArg2)
 {
     Object_140F1A400_1* pLocal1 = (Object_140F1A400_1*)(&pArg2->n20);
-    void* pLocal2 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pArg1), 2, pLocal1->n40);
+    void* pLocal2 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 2, pLocal1->n40);
     if (pLocal2)
     {
         int nLocal3 = UnitGetGameY((UNIT*)pLocal2) + 4;

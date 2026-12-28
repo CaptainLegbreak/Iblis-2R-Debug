@@ -3,11 +3,11 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/Quest.h"
+#include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Game/QuestsPrivate.h"
 
 
-struct D2ItemsTxt;
 struct Object_140DA52F0;
 struct Object_140E9F7C0;
 struct Object_140EA5B90;
@@ -17,18 +17,6 @@ struct Object_140EA6360;
 struct Object_140EA6890;
 
 
-struct D2ItemsTxt
-{
-    char _unk0x00[0x80];
-    int n80;                                // 0x80
-    char _unk0x84[0x60];
-    int nE4;                                // 0xE4
-    char _unk0xE8[0x4C];
-    short n134;                             // 0x134
-    char _unk0x136[0x4];
-    unsigned char n13A;                     // 0x13A
-    unsigned char bQuestDifficulty;         // 0x13B
-};
 struct Object_140E9F7C0
 {
     char _unk0x00[0x18];

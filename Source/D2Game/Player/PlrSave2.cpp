@@ -9,6 +9,7 @@
 #include "D2R/Game.h"
 #include "D2Assert.h"
 #include "intrin.h"
+#include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/PlayerPrivate.h"
 
@@ -27,7 +28,6 @@
         return sub_00000001403AE1C0(&site, message); }() && (__debugbreak(), 0))))
 
 struct Buffer;
-struct D2AiControlStrc;
 struct D2AssertSite;
 struct D2ChronicleStrc;
 struct D2ClientGlobalsStrc;
@@ -39,9 +39,7 @@ struct D2MonsterCreateStrc;
 struct D2MonsterDataStrc;
 struct D2MonsterStatsStrc;
 struct D2PetHeadStrc;
-struct D2PlayerDataStrc;
 struct D2PlayerInfoStrc;
-struct D2PlayerPetListStrc;
 struct D2ReviveIdStrc;
 struct D2ReviveKindStrc;
 struct D2SaveHeadStrc;
@@ -51,23 +49,13 @@ struct D2SaveHotkeyStrc;
 struct D2SaveIntroSection;
 struct D2SaveLookStrc;
 struct D2SavedBytesStrc;
-struct D2SavedBytesStrc_inCB020;
-struct D2SavedBytesStrc_inCB610;
-struct D2SavedBytesStrc_inD10B0;
 struct D2SavedKindStrc;
 struct D2SavedModsStrc;
-struct D2SavedModsStrc_inD0990;
+struct D2SavedModsStrc_RestorePet;
 struct D2SavedPetStrc;
-struct D2SavedPetStrc_inCB020;
-struct D2SavedPetStrc_inCB610;
-struct D2SavedPetStrc_inD0990;
-struct D2SavedPetStrc_inD10B0;
+struct D2SavedPetStrc_WritePet;
+struct D2SavedPetStrc_RestorePet;
 struct D2SavedStatsStrc;
-struct D2SavedStatsStrc_inCB020;
-struct D2SavedStatsStrc_inCB610;
-struct D2SavedStatsStrc_inD10B0;
-struct D2SkillStrc;
-struct D2SkillsTxt_inD0050;
 struct D2StatListExStrc;
 struct D2StringStrc;
 struct D2StringView;
@@ -89,8 +77,6 @@ struct Object_140ABA9D0;
 struct Object_140B99370;
 struct Object_140B993D0;
 struct Object_140BE0A10;
-struct Object_140BE9080_1;
-struct Object_140BE9080_2;
 struct Object_140C05090;
 struct Object_140C83610;
 struct Object_140C83610_2;
@@ -100,7 +86,6 @@ struct Object_140C837A0;
 struct Object_140C837D0;
 struct Object_140C83A00;
 struct Object_140C83B00;
-struct Object_140C9ED20;
 struct Object_140CC00A0_1;
 struct Object_140D77610_1;
 struct Object_140DC67A0;
@@ -362,44 +347,6 @@ struct D2PetHeadStrc
 
     D2PetHeadStrc();   // 0x0000000140DD6130
 };
-struct Object_140BE9080_2
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-};
-struct D2PlayerDataStrc
-{
-    char szName[64];                        // 0x00
-    long long ahQuestRecords[1];            // 0x40
-    char _unk0x48[0x10];
-    D2WaypointDataStrc* pWaypointData[3];   // 0x58
-    char _unk0x70[0x28];
-    D2PlayerPetListStrc* pPetList;          // 0x98
-    int nPortalDestLevelId;                 // 0xA0
-    long long pPlayerIntro[3];              // 0xA8
-    int nIntroCount;                        // 0xC0
-    int nRightSkillId;                      // 0xC4
-    int nLeftSkillId;                       // 0xC8
-    int nRightSkillItemId;                  // 0xCC
-    int nLeftSkillItemId;                   // 0xD0
-    int nSwitchRightSkillId;                // 0xD4
-    int nSwitchLeftSkillId;                 // 0xD8
-    int nSwitchRightSkillItemId;            // 0xDC
-    int nSwitchLeftSkillItemId;             // 0xE0
-    void* pItemStateList;                   // 0xE8
-    char _unk0xF0[0x18];
-    unsigned char n108;                     // 0x108
-    char _unk0x109[0x7];
-    unsigned char nPosHistoryIndex;         // 0x110
-    Object_140BE9080_1* dwLastMoveTick;     // 0x118
-    Object_140BE9080_2 atMoves[1];          // 0x120
-    char _unk0x128[0xCC];
-    int n1F4;                               // 0x1F4
-    char _unk0x1F8[0xC];
-    unsigned char n204;                     // 0x204
-    char _unk0x205[0x3];
-    unsigned char n208;                     // 0x208
-};
 struct D2PlayerInfoStrc
 {
     char _unk0x00[0xA8];
@@ -535,40 +482,13 @@ struct D2SaveIntroSection
 #pragma pack(pop)
 struct D2SavedBytesStrc
 {
-    void* p00;                              // 0x00
-
-    const unsigned char* data() const;   // 0x0000000140486430
-    unsigned long long size() const;   // 0x000000014039A0F0
-};
-struct D2SavedBytesStrc_inCB020
-{
     void* ap00[3];                          // 0x00
 
-    void resize(unsigned long long nSize);   // 0x0000000140486560
-    unsigned char* begin();   // 0x0000000140396380
-    unsigned char* end();   // 0x00000001403977C0
-    unsigned long long size() const;   // 0x000000014039A0F0
-    unsigned char* data();   // 0x0000000140486430
-};
-struct D2SavedBytesStrc_inCB610
-{
-    void* ap00[3];                          // 0x00
-
-    void resize(unsigned long long nSize);   // 0x0000000140486560
-    unsigned char* begin();   // 0x0000000140396380
-    unsigned char* end();   // 0x00000001403977C0
-    unsigned long long size() const;   // 0x000000014039A0F0
-    unsigned char* data();   // 0x0000000140486430
-};
-struct D2SavedBytesStrc_inD10B0
-{
-    void* ap00[3];                          // 0x00
-
-    void resize(unsigned long long nSize);   // 0x0000000140486560
-    unsigned char* begin();   // 0x0000000140396380
-    unsigned char* end();   // 0x00000001403977C0
-    unsigned long long size() const;   // 0x000000014039A0F0
-    unsigned char* data();   // 0x0000000140486430
+    void resize(unsigned long long nSize);  // 0x0000000140486560
+    unsigned char* begin();                 // 0x0000000140396380
+    unsigned char* end();                   // 0x00000001403977C0
+    unsigned long long size() const;        // 0x000000014039A0F0
+    unsigned char* data() const;            // 0x0000000140486430
 };
 struct D2SavedKindStrc
 {
@@ -581,75 +501,32 @@ struct D2SavedModsStrc
     unsigned char* data();   // 0x0000000140DD8190
     unsigned int size() const;   // 0x0000000140DD4EB0
 };
-struct D2SavedModsStrc_inD0990
+struct D2SavedModsStrc_RestorePet
 {
     unsigned char ab00[16];                 // 0x00
 
     const void* data() const;   // 0x0000000140DD8300
 };
-struct D2SavedStatsStrc_inCB020
-{
-    char ab00[0x44];                        // 0x00
-
-    void sub_0000000140DD7310(const void* pData, const void* pStats);   // 0x0000000140DD7310
-};
-struct D2SavedPetStrc_inCB020
-{
-    unsigned short nStatBytes;              // 0x00
-    unsigned short nKind;                   // 0x02
-    unsigned short nId;                     // 0x04
-    unsigned short nName;                   // 0x06
-    unsigned short nMarks;                  // 0x08
-    unsigned short nVersion;                // 0x0A
-    D2SavedStatsStrc_inCB020 tStats;                // 0x0C
-    D2SavedModsStrc tMods;                  // 0x50
-    D2SavedBytesStrc_inCB020 stats;                 // 0x60
-};
-struct D2SavedStatsStrc_inCB610
-{
-    char ab00[0x44];                        // 0x00
-
-    void sub_0000000140DD7310(const void* pData, const void* pStats);   // 0x0000000140DD7310
-};
-struct D2SavedPetStrc_inCB610
-{
-    unsigned short nStatBytes;              // 0x00
-    unsigned short nKind;                   // 0x02
-    unsigned short nId;                     // 0x04
-    unsigned short nName;                   // 0x06
-    unsigned short nMarks;                  // 0x08
-    unsigned short n0A;                     // 0x0A
-    D2SavedStatsStrc_inCB610 tStats;                // 0x0C
-    D2SavedModsStrc tMods;                  // 0x50
-    D2SavedBytesStrc_inCB610 stats;                 // 0x60
-
-    D2SavedPetStrc_inCB610();   // 0x0000000140DD5F30
-    ~D2SavedPetStrc_inCB610();   // 0x0000000140DD62D0
-};
 struct D2SavedStatsStrc
 {
-    int n00;                                // 0x00
+    char ab00[0x44];                        // 0x00
 
+    void sub_0000000140DD7310(const void* pData, const void* pStats);   // 0x0000000140DD7310
     void sub_0000000140DD7540(D2MonsterStatsStrc* ptStats) const;   // 0x0000000140DD7540
 };
-struct D2SavedPetStrc_inD0990
+struct D2SavedPetStrc
 {
-    D2SavedKindStrc tKind;                  // 0x00
+    unsigned short nStatBytes;              // 0x00
+    unsigned short nKind;                   // 0x02
+    unsigned short nId;                     // 0x04
     unsigned short nName;                   // 0x06
     unsigned short nMarks;                  // 0x08
     unsigned short nVersion;                // 0x0A
     D2SavedStatsStrc tStats;                // 0x0C
-    char ab10[0x40];                        // 0x10
-    D2SavedModsStrc_inD0990 tMods;                  // 0x50
-    D2SavedBytesStrc tItems;                // 0x60
+    D2SavedModsStrc tMods;                  // 0x50
+    D2SavedBytesStrc stats;                 // 0x60
 };
-struct D2SavedStatsStrc_inD10B0
-{
-    char ab00[0x44];                        // 0x00
-
-    void sub_0000000140DD7310(const void* pData, const void* pStats);   // 0x0000000140DD7310
-};
-struct D2SavedPetStrc_inD10B0
+struct D2SavedPetStrc_WritePet
 {
     unsigned short nStatBytes;              // 0x00
     unsigned short nKind;                   // 0x02
@@ -657,24 +534,24 @@ struct D2SavedPetStrc_inD10B0
     unsigned short nName;                   // 0x06
     unsigned short nMarks;                  // 0x08
     unsigned short n0A;                     // 0x0A
-    D2SavedStatsStrc_inD10B0 tStats;                // 0x0C
+    D2SavedStatsStrc tStats;                // 0x0C
     D2SavedModsStrc tMods;                  // 0x50
-    D2SavedBytesStrc_inD10B0 stats;                 // 0x60
+    D2SavedBytesStrc stats;                 // 0x60
 
-    D2SavedPetStrc_inD10B0();   // 0x0000000140DD5F30
-    ~D2SavedPetStrc_inD10B0();   // 0x0000000140DD62D0
+    D2SavedPetStrc_WritePet();   // 0x0000000140DD5F30
+    ~D2SavedPetStrc_WritePet();   // 0x0000000140DD62D0
 };
-struct D2SkillsTxt_inD0050
+struct D2SavedPetStrc_RestorePet
 {
-    char _unk0x00[0x24];
-    unsigned char anFlags[1];               // 0x24
-    char _unk0x25[0xED];
-    char bPetType;                          // 0x112
-    unsigned int dwPetMax;                  // 0x114
-    char _unk0x118[0xF2];
-    short nItemEffect;                      // 0x20A
-    char _unk0x20C[0x30];
-    short n23C;                             // 0x23C
+    unsigned short nStatBytes;              // 0x00
+    unsigned short nKind;                   // 0x02
+    unsigned short nId;                     // 0x04
+    unsigned short nName;                   // 0x06
+    unsigned short nMarks;                  // 0x08
+    unsigned short nVersion;                // 0x0A
+    D2SavedStatsStrc tStats;                // 0x0C
+    D2SavedModsStrc_RestorePet tMods;                  // 0x50
+    D2SavedBytesStrc stats;                 // 0x60
 };
 struct D2StringStrc
 {
@@ -730,11 +607,6 @@ struct E_14351A280_120
 {
     ~E_14351A280_120();   // 0x00000001403871B0
     void* _unk0x00[1];
-};
-struct Object_140C9ED20
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
 };
 struct Object_140D77610_1
 {
@@ -1935,7 +1807,7 @@ int sub_0000000140DC67A0(D2GameStrc* pArg1, void* hClient, void* pArg3, int nArg
     {
         goto L_DC6DAF;
     }
-    PLRSAVE2_InitializeStats((Object_140C9ED20*)pArg1, (UNIT*)pLocal5, nLocal11, nLocal12);
+    PLRSAVE2_InitializeStats(pArg1, (UNIT*)pLocal5, nLocal11, nLocal12);
     nLocal3 = sub_0000000140DC6EB0(pArg1, pLocal5);
     return 0;
 L_DC6DAF:;
@@ -2617,7 +2489,7 @@ int PLRSAVE2_WriteQuestSection(void* pArg1, void* pArg2, Object_140DC9950* pArg3
     int nLocal4 = 0;
     for (; nLocal4 < 3; ++nLocal4)
     {
-        sub_00000001409A55B0((void**)pLocal2->ahQuestRecords[nLocal4], &tLocal3.a0A[nLocal4], 96, 1);
+        sub_00000001409A55B0((void**)((long long*)&pLocal2->ahQuestRecords)[nLocal4], &tLocal3.a0A[nLocal4], 96, 1);
     }
     memcpy(pLocal1, &tLocal3, 298);
     pArg3->p00 = &pLocal1->n12A;
@@ -2647,7 +2519,7 @@ int PLRSAVE2_WriteWaypointData(void* pGame, UNIT* pPlayer, unsigned char** ppSec
 
     for (int i = 0; i < 3; ++i)
     {
-        sub_0000000140B2B5D0(pPlayerData->pWaypointData[i], &waypointSaveData.waypoints[i].flags);
+        sub_0000000140B2B5D0(((D2WaypointDataStrc**)&pPlayerData->pWaypointData)[i], &waypointSaveData.waypoints[i].flags);
     }
 
     memcpy(pSection, &waypointSaveData, sizeof(D2WaypointSaveDataStrc));
@@ -2900,7 +2772,7 @@ int PLRSAVE2_WriteItemSection(void* pArg1, UNIT* pArg2, long long* pArg3, long l
 }
 
 // 0x0000000140DCA8C0
-int PLRSAVE2_WriteCorpsesSection(Object_140C9ED20* pArg1, UNIT* pArg2, UNIT** pArg3)
+int PLRSAVE2_WriteCorpsesSection(D2GameStrc* pArg1, UNIT* pArg2, UNIT** pArg3)
 {
     *pArg3 = nullptr;
     UNIT* pLocal1 = nullptr;
@@ -2913,7 +2785,7 @@ int PLRSAVE2_WriteCorpsesSection(Object_140C9ED20* pArg1, UNIT* pArg2, UNIT** pA
     while (pLocal5)
     {
         int nLocal6 = sub_0000000140A728E0(pLocal5);
-        pLocal1 = (UNIT*)((void*(*)(Object_140C9ED20*, int, int))SUNIT_GetServerUnit)(pArg1, 0, nLocal6);
+        pLocal1 = (UNIT*)((void*(*)(D2GameStrc*, int, int))SUNIT_GetServerUnit)(pArg1, 0, nLocal6);
         if (pLocal1)
         {
             D2InventoryStrc* pLocal7 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0x4E6);
@@ -3086,7 +2958,7 @@ static bool sub_0000000140DCB020_SavePet(D2GameStrc* ptGame, UNIT* hPlayer, D2Sa
     D2MonsterDataStrc* ptData = ((D2MonsterDataStrc*)UnitGetMonsterData(hPet));
     if (!ptData)
         return false;
-    D2SavedPetStrc_inCB020& tPet = ((D2SavedPetStrc_inCB020&)chunk);
+    D2SavedPetStrc& tPet = chunk;
     tPet.nKind = ptId->nKind;
     tPet.nId = ptId->nId + 1;
     const char* pMarks = ptData->ab18;
@@ -3101,18 +2973,18 @@ static bool sub_0000000140DCB020_SavePet(D2GameStrc* ptGame, UNIT* hPlayer, D2Sa
     MonsterUniqueTestFlag(hPet, 512) ? (tPet.nMarks |= 512) : (tPet.nMarks &= ~512);
     MonsterUniqueTestFlag(hPet, 0x400) ? (tPet.nMarks |= 0x400) : (tPet.nMarks &= ~0x400);
     void* pStats = ((void*)sub_00000001403A8F70(hPet));
-    D2SavedStatsStrc_inCB020* ptStats = &tPet.tStats;
+    D2SavedStatsStrc* ptStats = &tPet.tStats;
     ptStats->sub_0000000140DD7310(ptData->ab78, pStats);
-    D2SavedBytesStrc_inCB020* ptBytes = &((D2SavedPetStrc_inCB020&)chunk).stats;
+    D2SavedBytesStrc* ptBytes = &chunk.stats;
     ptBytes->resize(0x4000);
-    unsigned char* pEnd = ((D2SavedPetStrc_inCB020&)chunk).stats.begin();
-    int eError = ((int(*)(D2GameStrc*, UNIT*, unsigned char**, unsigned char*))PLRSAVE2_WritePlayerStats)(ptGame, hPet, &pEnd, ((D2SavedPetStrc_inCB020&)chunk).stats.end());
+    unsigned char* pEnd = chunk.stats.begin();
+    int eError = ((int(*)(D2GameStrc*, UNIT*, unsigned char**, unsigned char*))PLRSAVE2_WritePlayerStats)(ptGame, hPet, &pEnd, chunk.stats.end());
     if (eError)
         return false;
-    ((D2SavedPetStrc_inCB020&)chunk).stats.resize(((long long(*)(unsigned char*, unsigned char*))sub_0000000140503460)(((D2SavedPetStrc_inCB020&)chunk).stats.begin(), pEnd));
+    chunk.stats.resize(((long long(*)(unsigned char*, unsigned char*))sub_0000000140503460)(chunk.stats.begin(), pEnd));
 #line 1548 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp"
-    D2_ASSERT_TEXT(((D2SavedPetStrc_inCB020&)chunk).stats.size() < UINT16_MAX, "chunk.stats.size() < UINT16_MAX");
-    ((D2SavedPetStrc_inCB020&)chunk).nStatBytes = sub_00000001403A6640(((D2SavedPetStrc_inCB020&)chunk).stats.size());
+    D2_ASSERT(chunk.stats.size() < UINT16_MAX);
+    chunk.nStatBytes = sub_00000001403A6640(chunk.stats.size());
     return true;
 }
 
@@ -3127,7 +2999,7 @@ int sub_0000000140DCB610_WritePet(D2GameStrc* ptGame, UNIT* hPlayer, unsigned ch
     if (nLeft < 4)
         return 1;
     nLeft -= 4;
-    D2SavedPetStrc_inCB610 tPet;
+    D2SavedPetStrc_WritePet tPet;
     if (sub_0000000140DCB020_SavePet(ptGame, hPlayer, (D2SavedPetStrc&)tPet))
     {
         unsigned long long nBytes = tPet.stats.size() + 0x5C;
@@ -3146,7 +3018,7 @@ int sub_0000000140DCB610_WritePet(D2GameStrc* ptGame, UNIT* hPlayer, unsigned ch
         return 1;
     if (tHead.nPets > 0)
     {
-        if (!((bool(*)(unsigned char**, unsigned char*, const D2SavedPetStrc_inCB610&))sub_0000000140DCB920)(&pData, pEnd, tPet))
+        if (!((bool(*)(unsigned char**, unsigned char*, const D2SavedPetStrc_WritePet&))sub_0000000140DCB920)(&pData, pEnd, tPet))
             return 1;
         memcpy(pData, tPet.stats.data(), tPet.stats.size());
         pData += tPet.stats.size();
@@ -4456,7 +4328,7 @@ int sub_0000000140DD0050(Object_140DD0050_1* pArg1, void* pArg2, Object_140DD005
                 sub_0000000140DD61B0(&tLocal4);
                 return nLocal12;
             }
-            D2SkillsTxt_inD0050* pLocal13 = (D2SkillsTxt_inD0050*)SKILLS_GetSkillsTxtRecord((unsigned char)pArg1->n106, 90);
+            D2SkillsTxt* pLocal13 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord((unsigned char)pArg1->n106, 90);
             if (pLocal13->bPetType < 0 || pLocal13->bPetType >= DataTablesGetNumPetTypes((unsigned char)pArg1->n106))
             {
                 int nLocal14 = 23;
@@ -4499,7 +4371,7 @@ int sub_0000000140DD0050(Object_140DD0050_1* pArg1, void* pArg2, Object_140DD005
             SUNIT_SetAlignment((UNIT*)pLocal22, 2, 1);
             sub_00000001409F4550(pLocal22, 1);
             int nLocal24 = SkillsGetLevel((UNIT*)pArg2, (D2SkillStrc*)((Object_1409D5AE0*)pLocal7), 1, 0);
-            unsigned int nLocal25 = pLocal13->dwPetMax;
+            unsigned int nLocal25 = (*(unsigned int*)&pLocal13->dwPetMax);
             unsigned char nLocal26 = (unsigned char)pArg1->n106;
             int nLocal27;
             if (sub_0000000140AE7590(nLocal26, pArg2, nLocal25, 90, nLocal24) < 1)
@@ -4509,7 +4381,7 @@ int sub_0000000140DD0050(Object_140DD0050_1* pArg1, void* pArg2, Object_140DD005
             else
             {
                 int nLocal28 = SkillsGetLevel((UNIT*)pArg2, (D2SkillStrc*)((Object_1409D5AE0*)pLocal7), 1, 0);
-                unsigned int nLocal29 = pLocal13->dwPetMax;
+                unsigned int nLocal29 = (*(unsigned int*)&pLocal13->dwPetMax);
                 unsigned char nLocal30 = (unsigned char)pArg1->n106;
                 nLocal27 = sub_0000000140AE7590(nLocal30, pArg2, nLocal29, 90, nLocal28);
             }
@@ -4573,7 +4445,7 @@ static int sub_0000000140DD0910(Object_140DD0910_1* pArg1)
 // 0x0000000140DD0990
 static int sub_0000000140DD0990_RestorePet(D2GameStrc* ptGame, UNIT* hPlayer, const D2SavedPetStrc& tPet, int nSaveVersion)
 {
-    D2ReviveKindStrc tKind = ((D2ReviveKindStrc(*)(const D2SavedKindStrc&))sub_0000000140DD0910)(((const D2SavedPetStrc_inD0990&)tPet).tKind);
+    D2ReviveKindStrc tKind = ((D2ReviveKindStrc(*)(const D2SavedKindStrc&))sub_0000000140DD0910)((*(D2SavedKindStrc*)&((const D2SavedPetStrc_RestorePet&)tPet).nStatBytes));
     if ((*(D2ReviveKind*)&tKind.nKind) == (D2ReviveKind)0)
         return 0;
     const unsigned char bAny = 1;
@@ -4604,7 +4476,7 @@ static int sub_0000000140DD0990_RestorePet(D2GameStrc* ptGame, UNIT* hPlayer, co
     }
     if (nClass == -1)
         return 0;
-    const D2SavedPetStrc_inD0990& tSaved = ((const D2SavedPetStrc_inD0990&)tPet);
+    const D2SavedPetStrc_RestorePet& tSaved = ((const D2SavedPetStrc_RestorePet&)tPet);
     D2MonsterStatsStrc tStats = {};
     tSaved.tStats.sub_0000000140DD7540(&tStats);
     D2MonsterCreateStrc tCreate = {};
@@ -4636,8 +4508,8 @@ static int sub_0000000140DD0990_RestorePet(D2GameStrc* ptGame, UNIT* hPlayer, co
             GameFreeUnit(ptGame, hPet);
         else
         {
-            const unsigned char* pItems = ((const D2SavedPetStrc_inD0990&)tPet).tItems.data();
-            const unsigned char* pEnd = pItems + ((const D2SavedPetStrc_inD0990&)tPet).tItems.size();
+            const unsigned char* pItems = ((const D2SavedPetStrc_RestorePet&)tPet).stats.data();
+            const unsigned char* pEnd = pItems + ((const D2SavedPetStrc_RestorePet&)tPet).stats.size();
             int eError = ((int(*)(D2GameStrc*, UNIT*, const unsigned char**, const unsigned char*, int, int))sub_0000000140DCEBB0)(ptGame, hPet, &pItems, pEnd, nSaveVersion, tSaved.nVersion);
             if (eError == 0)
                 STATLIST_SetUnitStat(hPet, 6, StatsGetCurrentStat(hPet, 7, 0), 0);
@@ -4719,8 +4591,8 @@ int sub_0000000140DD10B0_ReadPet(D2GameStrc* ptGame, UNIT* hPlayer, const unsign
         return 29;
     if (!tHead.nPets)
         return 0;
-    D2SavedPetStrc_inD10B0 tPet;
-    if (!((bool(*)(const unsigned char**, const unsigned char*, D2SavedPetStrc_inD10B0&))sub_0000000140DD1550)(&pData, pEnd, tPet))
+    D2SavedPetStrc_WritePet tPet;
+    if (!((bool(*)(const unsigned char**, const unsigned char*, D2SavedPetStrc_WritePet&))sub_0000000140DD1550)(&pData, pEnd, tPet))
         return 5;
     unsigned long long nStatsLeft = ((long long(*)(const unsigned char*, const unsigned char*))sub_0000000140503460)(pData, pEnd);
     if (nStatsLeft < tPet.nStatBytes)
@@ -4728,7 +4600,7 @@ int sub_0000000140DD10B0_ReadPet(D2GameStrc* ptGame, UNIT* hPlayer, const unsign
     tPet.stats.resize(tPet.nStatBytes);
     memcpy(tPet.stats.data(), pData, tPet.stats.size());
     pData += tPet.stats.size();
-    int eError = ((int(*)(D2GameStrc*, UNIT*, const D2SavedPetStrc_inD10B0&, int, unsigned short))sub_0000000140DD0990_RestorePet)(ptGame, hPlayer, tPet, nSaveVersion, (unsigned short)nVersion);
+    int eError = ((int(*)(D2GameStrc*, UNIT*, const D2SavedPetStrc_WritePet&, int, unsigned short))sub_0000000140DD0990_RestorePet)(ptGame, hPlayer, tPet, nSaveVersion, (unsigned short)nVersion);
 #line 4494 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp"
     if (eError)
 #line 4495 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp"
@@ -4761,7 +4633,7 @@ static bool sub_0000000140DD1550(Object_140DD1550* pArg1, void* pArg2, void* pAr
 }
 
 // 0x0000000140DD15C0
-int PLRSAVE2_GetItemGUIDFromIndex(Object_140C9ED20* pArg1, UNIT* pArg2, int nArg3)
+int PLRSAVE2_GetItemGUIDFromIndex(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
 {
     D2InventoryStrc* pLocal1 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0x1198);
     if (!pLocal1)
@@ -4780,7 +4652,7 @@ int PLRSAVE2_GetItemGUIDFromIndex(Object_140C9ED20* pArg1, UNIT* pArg2, int nArg
     while (pLocal5)
     {
         int nLocal6 = sub_0000000140A728E0(pLocal5);
-        UNIT* pLocal7 = (UNIT*)((void*(*)(Object_140C9ED20*, int, int))SUNIT_GetServerUnit)(pArg1, 0, nLocal6);
+        UNIT* pLocal7 = (UNIT*)((void*(*)(D2GameStrc*, int, int))SUNIT_GetServerUnit)(pArg1, 0, nLocal6);
         if (pLocal7)
         {
             D2InventoryStrc* pLocal8 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pLocal7, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0x11B2);
@@ -4803,7 +4675,7 @@ int PLRSAVE2_GetItemGUIDFromIndex(Object_140C9ED20* pArg1, UNIT* pArg2, int nArg
 }
 
 // 0x0000000140DD1790
-void PLRSAVE2_InitializeStats(Object_140C9ED20* pArg1, UNIT* pArg2, int nArg3, int nArg4)
+void PLRSAVE2_InitializeStats(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
     D2ClientStrc* pLocal1 = UnitGetClient(pArg2);
     D2PlayerDataStrc* pLocal2 = UnitGetPlayerInfo(pArg2);
@@ -4856,7 +4728,7 @@ void PLRSAVE2_InitializeStats(Object_140C9ED20* pArg1, UNIT* pArg2, int nArg3, i
     STATLIST_SetUnitStat(pArg2, 69, 100, 0);
     int nLocal11 = STATLIST_GetUnitBaseStat(pArg2, 12, 0);
     int nLocal12 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0x1202);
-    unsigned char nLocal13 = pArg1->n106;
+    unsigned char nLocal13 = pArg1->gameVersion;
     int nLocal14 = DATATBLS_GetLevelThreshold(nLocal13, nLocal12, nLocal11);
     STATLIST_SetUnitStat(pArg2, 30, nLocal14, 0);
     if (ClientGetSwitchWeapon((D2ClientStrc*)((Object_140C83770*)pLocal1)))

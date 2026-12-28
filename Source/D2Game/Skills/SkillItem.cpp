@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <cstring>
 #include <new>
+#include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Assert.h"
 #include "D2Common/CmnAccess.h"
@@ -22,24 +23,16 @@
         static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
         return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 
-struct D2AiControlStrc;
 struct D2AssertSite;
 struct D2CrushingBlowStrc;
-struct D2CurseStrc;
 struct D2DynamicPathStrc;
-struct D2ItemsTxt;
-struct D2SkillsTxt_in65F50;
-struct D2SkillsTxt_in66160;
-struct D2SkillsTxt_in687B0;
 struct D2SpellStatCheck;
-struct D2StatListStrc;
 struct D2UnitStrc;
 struct Game;
 struct Object_140915950;
 struct Object_1409F65C0;
 struct Object_140ADBD30;
 struct Object_140C941A0_1;
-struct Object_140C9ED20;
 struct Object_140E662D0;
 struct Object_140E662D0_1;
 struct Object_140E66500;
@@ -92,299 +85,6 @@ struct D2CrushingBlowStrc
     int nHirelingDivisor;                   // 0x10
     unsigned char bRanged;                  // 0x14
 };
-struct D2CurseStrc
-{
-    UNIT* hOwner;                           // 0x00
-    UNIT* hUnit;                            // 0x08
-    int nSkillId;                           // 0x10
-    int nSkillLevel;                        // 0x14
-    int nLength;                            // 0x18
-    int nStat;                              // 0x1C
-    int nValue;                             // 0x20
-    int nState;                             // 0x24
-    void* pfnRemove;                        // 0x28
-};
-struct D2ItemsTxt
-{
-    char _unk0x00[0x98];
-    short wSpellState;                      // 0x98
-    unsigned char n9A;                      // 0x9A
-    char _unk0x9B[0x3];
-    short awSpellStat[3];                   // 0x9E
-    int adwSpellStatCalc[3];                // 0xA4
-    int dwSpellLenCalc;                     // 0xB0
-    char _unk0xB4[0x54];
-    int n108;                               // 0x108
-    char _unk0x10C[0x3];
-    unsigned char nMinDamage;               // 0x10F
-    unsigned char nMaxDamage;               // 0x110
-    char _unk0x111[0x33];
-    unsigned char n144;                     // 0x144
-};
-struct D2SkillsTxt_in65F50
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x20];
-    unsigned char anFlags[6];               // 0x24
-    char _unk0x2A[0x2];
-    char nCharClass;                        // 0x2C
-    char _unk0x2D[0x4];
-    char c31;                               // 0x31
-    char _unk0x32[0x4];
-    unsigned char n36;                      // 0x36
-    char _unk0x37[0x15];
-    short wSrvStFunc;                       // 0x4C
-    short wSrvDoFunc;                       // 0x4E
-    short awProgressiveFunc[3];             // 0x50
-    int adw58[3];                           // 0x58
-    unsigned char n64;                      // 0x64
-    short wSrvMissile;                      // 0x66
-    short awSrvMissile[1];                  // 0x68
-    char _unk0x6A[0x4];
-    short wTargetOverlay;                   // 0x6E
-    int dwAuraFilter;                       // 0x70
-    short awAuraStat[6];                    // 0x74
-    int dwAuraLenCalc;                      // 0x80
-    int dwAuraRangeCalc;                    // 0x84
-    int dwAuraStatCalc[6];                  // 0x88
-    short wAuraState;                       // 0xA0
-    short wAuraTargetState;                 // 0xA2
-    short awAuraEvent[4];                   // 0xA4
-    short awAuraEventFunc[4];               // 0xAC
-    short wAuraEvent;                       // 0xB4
-    short nB6;                              // 0xB6
-    unsigned char nB8;                      // 0xB8
-    short awPassiveStat[14];                // 0xBA
-    int dwPassiveCalc[14];                  // 0xD8
-    short wSummon;                          // 0x110
-    signed char bPetType;                   // 0x112
-    unsigned char bSummonMode;              // 0x113
-    int dwPetMax;                           // 0x114
-    short awPassiveState[6];                // 0x118
-    int adwSumSkillCalc[5];                 // 0x124
-    int dwSumUModCalc;                      // 0x138
-    short nSumOverlay;                      // 0x13C
-    char _unk0x13E[0x20];
-    short n15E;                             // 0x15E
-    char _unk0x160[0x2];
-    short wPrgOverlay;                      // 0x162
-    char _unk0x164[0x2];
-    short anOverlay[1];                     // 0x166
-    char _unk0x168[0x10];
-    unsigned char nItemTarget;              // 0x178
-    char _unk0x179[0x7];
-    int dwPeriodicDelayCalc;                // 0x180
-    char _unk0x184[0x2];
-    unsigned short wResultFlags;            // 0x186
-    unsigned int dwHitFlags;                // 0x188
-    int dwHitClass;                         // 0x18C
-    int dwCalc[6];                          // 0x190
-    char _unk0x1A8[0x10];
-    int dwParam[4];                         // 0x1B8
-    char _unk0x1C8[0x42];
-    short wSrvDoFunc2;                      // 0x20A
-    int _unk0x20C;
-    int dwSkillPoints;                      // 0x210
-    char _unk0x214[0x10];
-    short nStartMana;                       // 0x224
-    char _unk0x226[0x2];
-    short nManaShift;                       // 0x228
-    short nMana;                            // 0x22A
-    short nLevelMana;                       // 0x22C
-    char _unk0x22E[0x1];
-    unsigned char nDecrease;                // 0x22F
-    char _unk0x230[0x1];
-    unsigned char nSelectProc;              // 0x231
-    int dwCost1Calc;                        // 0x234
-    int dwCost2Calc;                        // 0x238
-    char _unk0x23C[0x10];
-    unsigned char nHitShift;                // 0x24C
-    unsigned char nSrcDamage;               // 0x24D
-    int nMinDamage;                         // 0x250
-    char _unk0x254[0x30];
-    unsigned char n284;                     // 0x284
-    char _unk0x285[0x4B];
-    unsigned char n2D0;                     // 0x2D0
-    char _unk0x2D1[0x15];
-    short n2E6;                             // 0x2E6
-    char _unk0x2E8[0x4];
-};
-struct D2SkillsTxt_in66160
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x20];
-    unsigned char anFlags[6];               // 0x24
-    char _unk0x2A[0x2];
-    char nCharClass;                        // 0x2C
-    char _unk0x2D[0x4];
-    char c31;                               // 0x31
-    char _unk0x32[0x4];
-    unsigned char n36;                      // 0x36
-    char _unk0x37[0x15];
-    short wSrvStFunc;                       // 0x4C
-    short wSrvDoFunc;                       // 0x4E
-    short awProgressiveFunc[3];             // 0x50
-    int adw58[3];                           // 0x58
-    unsigned char n64;                      // 0x64
-    short wSrvMissile;                      // 0x66
-    short awSrvMissile[1];                  // 0x68
-    char _unk0x6A[0x4];
-    short wTargetOverlay;                   // 0x6E
-    int dwAuraFilter;                       // 0x70
-    short awAuraStat[6];                    // 0x74
-    int dwAuraLenCalc;                      // 0x80
-    int dwAuraRangeCalc;                    // 0x84
-    int dwAuraStatCalc[6];                  // 0x88
-    short wAuraState;                       // 0xA0
-    short wAuraTargetState;                 // 0xA2
-    short awAuraEvent[4];                   // 0xA4
-    short awAuraEventFunc[4];               // 0xAC
-    short wAuraEvent;                       // 0xB4
-    short nB6;                              // 0xB6
-    unsigned char nB8;                      // 0xB8
-    short awPassiveStat[14];                // 0xBA
-    int dwPassiveCalc[14];                  // 0xD8
-    short wSummon;                          // 0x110
-    signed char bPetType;                   // 0x112
-    unsigned char bSummonMode;              // 0x113
-    int dwPetMax;                           // 0x114
-    short awPassiveState[6];                // 0x118
-    int adwSumSkillCalc[5];                 // 0x124
-    int dwSumUModCalc;                      // 0x138
-    short nSumOverlay;                      // 0x13C
-    char _unk0x13E[0x20];
-    short n15E;                             // 0x15E
-    char _unk0x160[0x2];
-    short wPrgOverlay;                      // 0x162
-    char _unk0x164[0x2];
-    short anOverlay[1];                     // 0x166
-    char _unk0x168[0x10];
-    unsigned char nItemTarget;              // 0x178
-    char _unk0x179[0x7];
-    int dwPeriodicDelayCalc;                // 0x180
-    char _unk0x184[0x2];
-    unsigned short wResultFlags;            // 0x186
-    unsigned int dwHitFlags;                // 0x188
-    int dwHitClass;                         // 0x18C
-    int dwCalc[6];                          // 0x190
-    char _unk0x1A8[0x10];
-    int dwParam[4];                         // 0x1B8
-    char _unk0x1C8[0x42];
-    short wSrvDoFunc2;                      // 0x20A
-    int _unk0x20C;
-    int dwSkillPoints;                      // 0x210
-    char _unk0x214[0x10];
-    short nStartMana;                       // 0x224
-    char _unk0x226[0x2];
-    short nManaShift;                       // 0x228
-    short nMana;                            // 0x22A
-    short nLevelMana;                       // 0x22C
-    char _unk0x22E[0x1];
-    unsigned char nDecrease;                // 0x22F
-    char _unk0x230[0x1];
-    unsigned char nSelectProc;              // 0x231
-    int dwCost1Calc;                        // 0x234
-    int dwCost2Calc;                        // 0x238
-    char _unk0x23C[0x10];
-    unsigned char nHitShift;                // 0x24C
-    unsigned char nSrcDamage;               // 0x24D
-    int nMinDamage;                         // 0x250
-    char _unk0x254[0x30];
-    unsigned char n284;                     // 0x284
-    char _unk0x285[0x4B];
-    unsigned char n2D0;                     // 0x2D0
-    char _unk0x2D1[0x15];
-    short n2E6;                             // 0x2E6
-    char _unk0x2E8[0x4];
-};
-struct D2SkillsTxt_in687B0
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x20];
-    unsigned char anFlags[6];               // 0x24
-    char _unk0x2A[0x2];
-    char nCharClass;                        // 0x2C
-    char _unk0x2D[0x4];
-    char c31;                               // 0x31
-    char _unk0x32[0x4];
-    unsigned char n36;                      // 0x36
-    char _unk0x37[0x15];
-    short wSrvStFunc;                       // 0x4C
-    short wSrvDoFunc;                       // 0x4E
-    short awProgressiveFunc[3];             // 0x50
-    int adw58[3];                           // 0x58
-    unsigned char n64;                      // 0x64
-    short wSrvMissile;                      // 0x66
-    short awSrvMissile[1];                  // 0x68
-    char _unk0x6A[0x4];
-    short wTargetOverlay;                   // 0x6E
-    int dwAuraFilter;                       // 0x70
-    short awAuraStat[6];                    // 0x74
-    int dwAuraLenCalc;                      // 0x80
-    int dwAuraRangeCalc;                    // 0x84
-    int dwAuraStatCalc[6];                  // 0x88
-    short wAuraState;                       // 0xA0
-    short wAuraTargetState;                 // 0xA2
-    short awAuraEvent[4];                   // 0xA4
-    short awAuraEventFunc[4];               // 0xAC
-    short wAuraEvent;                       // 0xB4
-    short nB6;                              // 0xB6
-    unsigned char nB8;                      // 0xB8
-    short awPassiveStat[14];                // 0xBA
-    int dwPassiveCalc[14];                  // 0xD8
-    short wSummon;                          // 0x110
-    signed char bPetType;                   // 0x112
-    unsigned char bSummonMode;              // 0x113
-    int dwPetMax;                           // 0x114
-    short awPassiveState[6];                // 0x118
-    int adwSumSkillCalc[5];                 // 0x124
-    int dwSumUModCalc;                      // 0x138
-    short nSumOverlay;                      // 0x13C
-    char _unk0x13E[0x20];
-    short n15E;                             // 0x15E
-    char _unk0x160[0x2];
-    short wPrgOverlay;                      // 0x162
-    char _unk0x164[0x2];
-    short anOverlay[1];                     // 0x166
-    char _unk0x168[0x10];
-    unsigned char nItemTarget;              // 0x178
-    char _unk0x179[0x7];
-    int dwPeriodicDelayCalc;                // 0x180
-    char _unk0x184[0x2];
-    unsigned short wResultFlags;            // 0x186
-    unsigned int dwHitFlags;                // 0x188
-    int dwHitClass;                         // 0x18C
-    int dwCalc[6];                          // 0x190
-    char _unk0x1A8[0x10];
-    int dwParam[4];                         // 0x1B8
-    char _unk0x1C8[0x42];
-    short wSrvDoFunc2;                      // 0x20A
-    int _unk0x20C;
-    int dwSkillPoints;                      // 0x210
-    char _unk0x214[0x10];
-    short nStartMana;                       // 0x224
-    char _unk0x226[0x2];
-    short nManaShift;                       // 0x228
-    short nMana;                            // 0x22A
-    short nLevelMana;                       // 0x22C
-    char _unk0x22E[0x1];
-    unsigned char nDecrease;                // 0x22F
-    char _unk0x230[0x1];
-    unsigned char nSelectProc;              // 0x231
-    int dwCost1Calc;                        // 0x234
-    int dwCost2Calc;                        // 0x238
-    char _unk0x23C[0x10];
-    unsigned char nHitShift;                // 0x24C
-    unsigned char nSrcDamage;               // 0x24D
-    int nMinDamage;                         // 0x250
-    char _unk0x254[0x30];
-    unsigned char n284;                     // 0x284
-    char _unk0x285[0x4B];
-    unsigned char n2D0;                     // 0x2D0
-    char _unk0x2D1[0x15];
-    short n2E6;                             // 0x2E6
-    char _unk0x2E8[0x4];
-};
 struct D2SpellStatCheck
 {
     D2GameStrc*& ptGame;                    // 0x00
@@ -396,13 +96,6 @@ struct Game
 {
     char _unk0x00[0x106];
     unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int n170;                               // 0x170
-};
-struct Object_140C9ED20
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
     char _unk0x107[0x69];
     int n170;                               // 0x170
 };
@@ -647,7 +340,7 @@ void SKILLITEM_ActivateAura(D2GameStrc* pArg1, UNIT* hUnit, int nArg3, int nArg4
     D2_ASSERT(hUnit);
     if (!hUnit)
         return;
-    D2SkillsTxt_in65F50* pLocal1 = (D2SkillsTxt_in65F50*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg4);
+    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg4);
     if (!pLocal1)
         return;
     if (!(((unsigned char*)&pLocal1->anFlags)[0] & gdwBitMasks[5]))
@@ -673,7 +366,7 @@ void SKILLITEM_DeactivateAura(D2GameStrc* pArg1, D2UnitStrc* hUnit, int nArg3, i
     D2_ASSERT(hUnit);
     if (!hUnit)
         return;
-    D2SkillsTxt_in66160* pLocal1 = (D2SkillsTxt_in66160*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg4);
+    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg4);
     if (!pLocal1)
         return;
     if (!(((unsigned char*)&pLocal1->anFlags)[0] & gdwBitMasks[5]))
@@ -1240,7 +933,7 @@ int SKILLITEM_EventFunc20_SkillOnAttackHitKill(D2GameStrc* pArg1, int nArg2, UNI
     sub_0000000140BC6210(pArg1, pArg3, pArg4, (void*)"OnHitOrAttack", nLocal7, (void*)"<", nLocal1, !nLocal8 ? true : false);
     if (nLocal8)
         return 0;
-    D2SkillsTxt_in687B0* pLocal9 = (D2SkillsTxt_in687B0*)((const D2SkillsTxt_in687B0*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal4));
+    D2SkillsTxt* pLocal9 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal4);
     if (!pLocal9)
         return 0;
     if (((unsigned char*)&pLocal9->anFlags)[3] & gdwBitMasks[5])
@@ -2116,17 +1809,17 @@ int sub_0000000140E6BF70(int nArg1, int* pArg2)
 }
 
 // 0x0000000140E6C120
-int SKILLITEM_TimerCallback_ReanimateMonster(Object_140C9ED20* pArg1, int nArg2, UNIT* pArg3, void* pArg4, void* pArg5, int nArg6, int nArg7)
+int SKILLITEM_TimerCallback_ReanimateMonster(D2GameStrc* pArg1, int nArg2, UNIT* pArg3, void* pArg4, void* pArg5, int nArg6, int nArg7)
 {
     if (!pArg3 || UnitGetType(pArg3) != 1)
         return 0;
-    UNIT* pLocal1 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)pArg1, 0, nArg7);
+    UNIT* pLocal1 = (UNIT*)SUNIT_GetServerUnit(pArg1, 0, nArg7);
     if (!pLocal1)
         return 0;
     if (!SkillsCheckRaisableCorpse(pArg3, 0))
         return 0;
     int nLocal2 = nArg6;
-    if (nLocal2 < 0 || nLocal2 >= DataTablesGetMonsterCount(pArg1->n106))
+    if (nLocal2 < 0 || nLocal2 >= DataTablesGetMonsterCount(pArg1->gameVersion))
         return 0;
     int nLocal3 = UnitGetGameX(pArg3);
     int nLocal4 = UnitGetGameY(pArg3);
@@ -2134,7 +1827,7 @@ int SKILLITEM_TimerCallback_ReanimateMonster(Object_140C9ED20* pArg1, int nArg2,
     pLocal5 = COLLISION_GetRoomBySubTileCoordinates(pLocal5, nLocal3, nLocal4);
     if (!pLocal5)
         return 0;
-    Object_140E6C120* pLocal6 = (Object_140E6C120*)((void*)sub_00000001403A83B0(pArg1->n106, nLocal2));
+    Object_140E6C120* pLocal6 = (Object_140E6C120*)((void*)sub_00000001403A83B0(pArg1->gameVersion, nLocal2));
     if (!pLocal6)
         return 0;
     int nLocal7 = PATH_GetUnitCollisionPattern(pArg3);
@@ -2151,19 +1844,19 @@ int SKILLITEM_TimerCallback_ReanimateMonster(Object_140C9ED20* pArg1, int nArg2,
     sub_00000001409F45B0(pLocal11, 1);
     sub_00000001409F4550(pLocal11, 1);
     sub_0000000140CC00A0(pArg1, pLocal11, CMNACCESS_GetMonsterUnk30(pLocal11), 0);
-    MONSTER_UpdateAiCallbackEvent((D2GameStrc*)pArg1, pLocal11, 0);
+    MONSTER_UpdateAiCallbackEvent(pArg1, pLocal11, 0);
     int nLocal12 = UnitGetType(pLocal1);
     int nLocal13 = UnitGetIdEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp", 0x8E2);
     sub_0000000140CC45A0(pArg1, pLocal11, nLocal13, nLocal12, 0, 0);
     AIUTIL_SetOwnerGUIDAndType(pLocal11, pLocal1);
-    EVENT_DeleteEvent((D2GameStrc*)pArg1, pLocal11, 2, 0);
-    EVENT_SetEvent((Game*)pArg1, (Unit*)pLocal11, 2, pArg1->n170 + 25, 0, 0, 0);
+    EVENT_DeleteEvent(pArg1, pLocal11, 2, 0);
+    EVENT_SetEvent((Game*)pArg1, (Unit*)pLocal11, 2, pArg1->nFrame + 25, 0, 0, 0);
     SUNIT_SetAlignment(pLocal11, 2, 0);
     sub_00000001409F3A00(pLocal11, 0x80000000, 1);
     SKILLS_GetPassiveState(pLocal11, 96, 1);
-    D2GAME_BOSSES_AssignUMod((D2GameStrc*)pArg1, pLocal11, 21, 0);
-    EVENT_SetEvent((Game*)pArg1, (Unit*)pLocal11, 7, pArg1->n170 + 0x5DC, 21, 0, 0);
-    sub_0000000140E7F4E0((D2GameStrc*)pArg1, pLocal11, 0, UnitGetTargetListNo(pLocal1));
+    D2GAME_BOSSES_AssignUMod(pArg1, pLocal11, 21, 0);
+    EVENT_SetEvent((Game*)pArg1, (Unit*)pLocal11, 7, pArg1->nFrame + 0x5DC, 21, 0, 0);
+    sub_0000000140E7F4E0(pArg1, pLocal11, 0, UnitGetTargetListNo(pLocal1));
     sub_00000001409E82A0(pLocal11);
     if (pLocal6->n10B == 14)
     {
@@ -2176,7 +1869,7 @@ int SKILLITEM_TimerCallback_ReanimateMonster(Object_140C9ED20* pArg1, int nArg2,
         (*(void**)&tLocal14.pOwner) = nullptr;
         tLocal14.nX = nLocal3;
         tLocal14.nY = nLocal4;
-        D2GAME_ModeChange((D2GameStrc*)pArg1, &tLocal14, 0);
+        D2GAME_ModeChange(pArg1, &tLocal14, 0);
     }
     SKILLS_GetPassiveState(pLocal11, 118, 1);
     SKILLS_GetPassiveState(pArg3, 173, 1);

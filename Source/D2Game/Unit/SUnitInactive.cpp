@@ -8,6 +8,7 @@
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Assert.h"
+#include "D2R/Records.h"
 #include "intrin.h"
 #include "D2Game/UnitPrivate.h"
 
@@ -22,13 +23,11 @@
 
 struct Class_140BA3D00;
 struct D2AssertSite;
-struct D2CoordStrc;
 struct D2DynamicPathStrc;
 struct D2InactiveItemStrc;
 struct D2InactiveListStrc;
 struct D2InactiveMonsterStrc;
 struct D2MapAIStrc;
-struct D2MonStatsTxt;
 struct D2ObjectDataStrc;
 struct D2PetTypeTxt;
 struct D2SavedItemStrc;
@@ -38,9 +37,7 @@ struct Game;
 struct IAllocator;
 struct Object_14090B9F0;
 struct Object_14090BC00;
-struct Object_1409F4B40;
 struct Object_140B3BC30;
-struct Object_140C9ED20;
 struct Object_140D80700;
 struct Object_140D80980;
 struct Object_140D80980_1;
@@ -111,11 +108,7 @@ struct Class_140BA3D00
     void* operator[](void*);   // 0x0000000140BA3D00
     void* _unk0x00[1];
 };
-struct D2CoordStrc
-{
-    int nX;                                 // 0x00
-    int nY;                                 // 0x04
-};
+#pragma pack(push, 1)
 struct D2InactiveItemStrc
 {
     D2InactiveItemStrc* p00;                // 0x00
@@ -124,6 +117,7 @@ struct D2InactiveItemStrc
     unsigned short nSize;                   // 0x10
     char acData[1];                         // 0x12
 };
+#pragma pack(pop)
 struct D2InactiveListStrc
 {
     void* ap00[2];                          // 0x00
@@ -156,18 +150,6 @@ struct D2InactiveMonsterStrc
     int nStat367;                           // 0xA8
     char tRoom[36];                         // 0xAC
     D2InactiveMonsterStrc* pNext;           // 0xD0
-};
-struct D2MonStatsTxt
-{
-    char _unk0x00[0x3C];
-    unsigned char anFlags[4];               // 0x3C
-    char _unk0x40[0x10];
-    short wMonStatsEx;                      // 0x50
-    char _unk0x52[0x38];
-    unsigned char anAIDelay[3];             // 0x8A
-    char _unk0x8D[0x133];
-    unsigned char anSkillFlags[4];          // 0x1C0
-    short anSkills[8];                      // 0x1C4
 };
 struct D2PetTypeTxt
 {
@@ -770,7 +752,7 @@ void SUNITINACTIVE_RestoreInactiveUnits(D2GameStrc* pArg1, void* pArg2)
         void* hUnit = 0;
         if (pLocal2->n1C & 256)
         {
-            hUnit = SUNIT_GetServerUnit((Object_140C9ED20*)pArg1, nLocal4, pLocal2->n20);
+            hUnit = SUNIT_GetServerUnit(pArg1, nLocal4, pLocal2->n20);
             if (hUnit)
             {
                 SUNIT_Restore((Game*)pArg1, (UNIT*)hUnit, (ROOM*)pArg2, pLocal2->n00, pLocal2->n04);
@@ -1053,7 +1035,7 @@ static void SUNITINACTIVE_RestoreInactiveMonsters(D2GameStrc* ptGame, ROOM* hRoo
         UNIT* hUnit = nullptr;
         if (ptInactive->dwFlagsEx & 256)
         {
-            hUnit = SUNIT_GetServerUnit((Object_140C9ED20*)ptGame, 1, ptInactive->nUnitGUID);
+            hUnit = SUNIT_GetServerUnit(ptGame, 1, ptInactive->nUnitGUID);
             if (hUnit)
                 SUNIT_Restore((Game*)ptGame, hUnit, hRoom, nX, nY);
             sub_0000000140CC4A10(ptGame, ptInactive->pMinionList);

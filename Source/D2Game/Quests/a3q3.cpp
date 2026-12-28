@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 18 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/Records.h"
 #include "D2R/Quest.h"
 #include "D2R/Game.h"
 #include "D2Game/QuestsPrivate.h"
@@ -12,11 +13,8 @@ struct D2EventClockStrc;
 struct D2EventQueueStrc;
 struct D2EventTimeStrc;
 struct D2ItemMatchStrc;
-struct D2ItemsTxt;
 struct D2NoValueStrc;
-struct D2ObjectsTxt;
-struct D2PlayerDataStrc;
-struct D2QuestDataStrc_in38710;
+struct D2QuestDataStrc_a3q3;
 struct D2QuestRewardCallStrc;
 struct D2QuestRewardStrc;
 struct Object_140ADBD30;
@@ -58,8 +56,8 @@ enum class D2Difficulty : unsigned char
     Hell
 };
 
-typedef void (*D2QuestCallback_in38710)(D2QuestDataStrc_in38710* pQuest, D2QuestArgStrc* pArgs);
-typedef void (*D2QuestStatusFunction_in38710)(D2QuestDataStrc_in38710* pQuest);
+typedef void (*D2QuestCallback_ACT3Q3_Callback11_ScrollMessage)(D2QuestDataStrc_a3q3* pQuest, D2QuestArgStrc* pArgs);
+typedef void (*D2QuestStatusFunction_ACT3Q3_Callback11_ScrollMessage)(D2QuestDataStrc_a3q3* pQuest);
 struct D2Act3Quest3StateStrc
 {
     char _unk0x000[0x6];
@@ -106,35 +104,11 @@ struct D2ItemMatchStrc
     D2ItemMatchStrc(D2NoValueStrc tNone);   // 0x0000000140DA52F0
     D2ItemMatchStrc(const D2ItemMatchStrc& tOther);
 };
-struct D2ItemsTxt
-{
-    char _unk0x00[0x80];
-    int n80;                                // 0x80
-    char _unk0x84[0x60];
-    int nE4;                                // 0xE4
-    char _unk0xE8[0x4C];
-    short n134;                             // 0x134
-    char _unk0x136[0x4];
-    unsigned char n13A;                     // 0x13A
-    unsigned char bQuestDifficulty;         // 0x13B
-};
 struct D2NoValueStrc
 {
     char n00;                               // 0x00
 };
-struct D2ObjectsTxt
-{
-    char _unk0x00[0x98];
-    unsigned int dwFrameCnt[8];             // 0x98
-    char _unk0xB8[0x46];
-    unsigned char abOperable[2];            // 0xFE
-};
-struct D2PlayerDataStrc
-{
-    char _unk0x00[0x40];
-    void* ahQuestRecords[3];                // 0x40
-};
-struct D2QuestDataStrc_in38710
+struct D2QuestDataStrc_a3q3
 {
     char _unk0x000[0x8];
     D2GameStrc* pGame;                      // 0x008
@@ -154,7 +128,7 @@ struct D2QuestDataStrc_in38710
     char _unk0x040[0x1A8];
     char tPlayerGUIDs[1];                   // 0x1E8
     char _unk0x1E9[0x11F];
-    D2QuestStatusFunction_in38710 pfnStatus;    // 0x308
+    D2QuestStatusFunction_ACT3Q3_Callback11_ScrollMessage pfnStatus;    // 0x308
 };
 struct D2QuestRewardCallStrc
 {
@@ -665,7 +639,7 @@ void ACT3Q3_UnitIterate_SetGidbinnBroughtBackQuestState(D2GameStrc* pArg1, void*
 // 0x0000000140F38710
 void ACT3Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pArgs)
 {
-    D2QuestDataStrc_in38710* pQuest = ((D2QuestDataStrc_in38710*)pQuestData);
+    D2QuestDataStrc_a3q3* pQuest = ((D2QuestDataStrc_a3q3*)pQuestData);
     short nNpcId = pArgs->nNpcId;
     unsigned short nMessage = pArgs->nMessage;
     void* hQuestRecord = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArgs->ptGame, pArgs->hPlayer);
@@ -690,11 +664,11 @@ void ACT3Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
             if (pQuest->bNotIntro)
                 sub_0000000140DA0740(pArgs->ptGame, 19, 13);
             pQuest->nStatusFlags = 0;
-            ((void(*)(D2QuestDataStrc_in38710*, int, UNIT*, int (*)(D2GameStrc*, UNIT*, void*), bool))QUESTS_UnitIterate)(pQuest, 13, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT3Q3_UnitIterate_StatusCyclerEx, false);
+            ((void(*)(D2QuestDataStrc_a3q3*, int, UNIT*, int (*)(D2GameStrc*, UNIT*, void*), bool))QUESTS_UnitIterate)(pQuest, 13, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT3Q3_UnitIterate_StatusCyclerEx, false);
             if (pQuest->bNotIntro && pQuest->fState != 5)
             {
 #line 569 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q3.cpp"
-                ((void(*)(D2QuestDataStrc_in38710*, int, const char*, int))QUESTS_StateDebug)(pQuest, 5, __FILE__, __LINE__);
+                ((void(*)(D2QuestDataStrc_a3q3*, int, const char*, int))QUESTS_StateDebug)(pQuest, 5, __FILE__, __LINE__);
                 pQuest->pfnStatus(pQuest);
             }
         }
@@ -735,7 +709,7 @@ void ACT3Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
         if (nMessage == 571)
         {
 #line 617 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q3.cpp"
-            ((void(*)(D2QuestDataStrc_in38710*, int, const char*, int))QUESTS_StateDebug)(pQuest, 2, __FILE__, __LINE__);
+            ((void(*)(D2QuestDataStrc_a3q3*, int, const char*, int))QUESTS_StateDebug)(pQuest, 2, __FILE__, __LINE__);
             pQuest->b01 = 1;
         }
         return;

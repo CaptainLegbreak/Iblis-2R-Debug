@@ -7,6 +7,7 @@
 #include "D2Assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Game.h"
+#include "D2R/Records.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/Damage.h"
 #include "intrin.h"
@@ -27,21 +28,13 @@
 
 struct D2AiParamStrc;
 struct D2AssertSite;
-struct D2CoordStrc;
 struct D2DifficultyLevelsTxt;
 struct D2DynamicPathStrc;
-struct D2GameStrc_in18790;
-struct D2GameStrc_in19EE0;
-struct D2GameStrc_in1A930;
 struct D2HoverTextStrc;
 struct D2ModeChangeStrc;
-struct D2MonStatsTxt;
 struct D2MonsterInitStrc;
-struct D2SkillStrc;
-struct D2StatListStrc;
 struct D2SuperUniqueTreasureStrc;
 struct D2SuperUniquesTxt;
-struct D2TreasureClassesStrc;
 struct D2UnitEventStrc;
 struct D2UnitStrc;
 struct Game;
@@ -111,7 +104,6 @@ struct Object_140C1D510;
 struct Object_140C1D510_1;
 struct Object_140C1F9A0;
 struct Object_140C9B2D0;
-struct Object_140C9ED20;
 struct Object_140E7FC10;
 struct Room;
 struct Unit;
@@ -132,45 +124,11 @@ struct D2AiParamStrc
     int n18;                                // 0x18
     int n1C;                                // 0x1C
 };
-struct D2CoordStrc
-{
-    int nX;                                 // 0x00
-    int nY;                                 // 0x04
-};
 struct D2DifficultyLevelsTxt
 {
     char _unk0x00[0x60];
     int nCorpseExplosion;                   // 0x60
     int n64;                                // 0x64
-};
-struct D2GameStrc_in18790
-{
-    char _unk0x000[0x104];
-    unsigned char bDifficultyLevel;         // 0x104
-    char _unk0x105[0x1];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
-};
-struct D2GameStrc_in19EE0
-{
-    char _unk0x000[0x104];
-    unsigned char bDifficultyLevel;         // 0x104
-    char _unk0x105[0x1];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int dwGameFrame;                        // 0x170
-    char _unk0x174[0x64];
-    void* apRegions[1];                     // 0x1D8
-    char _unk0x1E0[0x1A3F4];
-    int n1A5D4;                             // 0x1A5D4
-};
-struct D2GameStrc_in1A930
-{
-    char _unk0x000[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int nFrame;                        // 0x170
 };
 struct D2ModeChangeStrc
 {
@@ -179,58 +137,6 @@ struct D2ModeChangeStrc
     UNIT* hTarget;                          // 0x10
     char _unk0x18[0x8];
     unsigned char b20;                      // 0x20
-};
-struct D2TreasureClassesStrc
-{
-    unsigned short awTreasure[8];           // 0x00
-};
-struct D2MonStatsTxt
-{
-    char _unk0x00[0x3C];
-    unsigned char anFlags[4];               // 0x3C
-    char _unk0x40[0x10];
-    short wMonStatsEx;                      // 0x50
-    char _unk0x52[0x8];
-    short awSpawn[2];                       // 0x5A
-    char _unk0x5E[0x6];
-    unsigned char nRarity;                  // 0x64
-    char _unk0x65[0x22];
-    unsigned char nAlign;                   // 0x87
-    char _unk0x88[0x2];
-    unsigned char anAIDelay[3];             // 0x8A
-    char _unk0x8D[0x3];
-    short awDelay[3];                       // 0x90
-    char _unk0x96[0x6];
-    short anAiParams3[3];                   // 0x9C
-    short awRange[3];                       // 0xA2
-    char _unk0xA8[0x12];
-    short awChance[3];                      // 0xBA
-    D2TreasureClassesStrc atTreasure[3];    // 0xC0
-    unsigned char nTreasureQuest;           // 0xF0
-    unsigned char nTreasureQuestStep;       // 0xF1
-    char _unk0xF2[0x3];
-    unsigned char anBlock[3];               // 0xF5
-    int _unk0xF8;
-    short awLevel[3];                       // 0xFC
-    char _unk0x102[0x4E];
-    unsigned char anElementMode[3];         // 0x150
-    unsigned char anElementType[3];         // 0x153
-    unsigned char anElementChance[3][3];    // 0x156
-    short awMinimum[3][3];                  // 0x160
-    short awMaximum[3][3];                  // 0x172
-    char _unk0x184[0x12];
-    short awResistPhysical[3];              // 0x196
-    short awResistMagic[3];                 // 0x19C
-    short awResistFire[3];                  // 0x1A2
-    short awResistLightning[3];             // 0x1A8
-    short awResistCold[3];                  // 0x1AE
-    short awResistPoison[3];                // 0x1B4
-    char _unk0x1BA[0xA];
-    short awSkill[8];                       // 0x1C4
-    unsigned char anSkillMode[8];           // 0x1D4
-    char _unk0x1DC[0x10];
-    char anSkillLevel[8];                   // 0x1EC
-    int nRegenRate;                         // 0x1F4
 };
 struct D2MonsterInitStrc
 {
@@ -1196,7 +1102,7 @@ static void MONSTERMODE_CleanupDeath(D2GameStrc* pArg1, void* pArg2, unsigned ch
     unsigned char nLocal6 = pArg1->gameVersion;
     if (sub_00000001403A8D60(nLocal6, nLocal5, 21))
     {
-        sub_0000000140B99410((Object_140C9ED20*)pArg1, (UNIT*)pArg2);
+        sub_0000000140B99410(pArg1, (UNIT*)pArg2);
     }
     void* pLocal7 = UnitGetPath((UNIT*)pArg2);
     int nLocal8 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp", 366);
@@ -1218,16 +1124,16 @@ static void* MONSTERMODE_DropTreasure(D2GameStrc* ptGame, UNIT* hUnit, int nArg3
 #line 470 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     D2_ASSERT(hRoom);
     int nLevelId = RoomGetLevelID(hRoom);
-    unsigned char nAct = DrlgGetActNum(((D2GameStrc_in18790*)ptGame)->gameVersion, nLevelId);
+    unsigned char nAct = DrlgGetActNum(ptGame->gameVersion, nLevelId);
 #line 473 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(((D2GameStrc_in18790*)ptGame)->gameVersion, (short)UnitGetClassEx(hUnit, __FILE__, __LINE__)));
+    D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, (short)UnitGetClassEx(hUnit, __FILE__, __LINE__)));
 #line 474 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     D2_ASSERT(ptMonsterStats);
-    int nDifficulty = sub_0000000140C99B60((D2GameStrc*)((D2GameStrc_in18790*)ptGame), hUnit).bDifficultyLevel;
+    int nDifficulty = sub_0000000140C99B60(ptGame, hUnit).bDifficultyLevel;
     int nItemLevel = ITEMS_GetItemLevelForNewItem(hUnit, nLevelId);
     unsigned char bChampion = sub_0000000140ADC090(hUnit);
-    unsigned short wTreasure = MonsterGetTreasureClassIndex((D2GameStrc*)((D2GameStrc_in18790*)ptGame), hUnit, nDifficulty, bChampion);
-    if (ptMonsterStats->nTreasureQuest > 0 && ((unsigned short*)&ptMonsterStats->atTreasure[nDifficulty].awTreasure)[3] > 0)
+    unsigned short wTreasure = MonsterGetTreasureClassIndex(ptGame, hUnit, nDifficulty, bChampion);
+    if (ptMonsterStats->nTreasureQuest > 0 && ptMonsterStats->atTreasure[nDifficulty].awTreasure[3] > 0)
     {
         UNIT* hKiller = nullptr;
         if (ptModeChange)
@@ -1242,18 +1148,18 @@ static void* MONSTERMODE_DropTreasure(D2GameStrc* ptGame, UNIT* hUnit, int nArg3
             {
                 int nOwnerType = sub_0000000140914810((D2StatListStrc*)hStatList);
                 int nOwnerId = sub_0000000140914850((D2StatListStrc*)hStatList);
-                hOwner = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)((D2GameStrc_in18790*)ptGame)), nOwnerType, nOwnerId);
+                hOwner = (UNIT*)SUNIT_GetServerUnit(ptGame, nOwnerType, nOwnerId);
             }
             if (hOwner)
                 hKiller = hOwner;
         }
         void* ptQuests = nullptr;
         if (hKiller && UnitGetType(hKiller) == 0)
-            ptQuests = sub_0000000140BC9360((D2GameStrc*)((D2GameStrc_in18790*)ptGame), hKiller);
+            ptQuests = sub_0000000140BC9360(ptGame, hKiller);
         if (ptQuests && sub_00000001409A5180((void**)ptQuests, ptMonsterStats->nTreasureQuest, 15) != 1 && sub_00000001409A5180((void**)ptQuests, ptMonsterStats->nTreasureQuest, 1) != 1 && sub_00000001409A5180((void**)ptQuests, ptMonsterStats->nTreasureQuest, 0) != 1 && sub_00000001409A5180((void**)ptQuests, ptMonsterStats->nTreasureQuest, ptMonsterStats->nTreasureQuestStep) != 1)
-            wTreasure = ((unsigned short*)&ptMonsterStats->atTreasure[nDifficulty].awTreasure)[3];
+            wTreasure = ptMonsterStats->atTreasure[nDifficulty].awTreasure[3];
     }
-    return sub_0000000140C0C4D0((D2GameStrc*)((D2GameStrc_in18790*)ptGame), hUnit, ptModeChange->hTarget, wTreasure, 0, nItemLevel, nArg3, nullptr, nullptr, 0);
+    return sub_0000000140C0C4D0(ptGame, hUnit, ptModeChange->hTarget, wTreasure, 0, nItemLevel, nArg3, nullptr, nullptr, 0);
 }
 
 // 0x0000000140C18C00
@@ -1320,7 +1226,7 @@ void MONSTERMODE_ApplyStatRegen(D2GameStrc* ptGame, UNIT* hUnit, int nArg3, int 
         UNIT* hKiller = nullptr;
         if (hStatList)
         {
-            hKiller = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)ptGame), sub_0000000140914810((D2StatListStrc*)((Object_140914810*)hStatList)), sub_0000000140914850((D2StatListStrc*)hStatList));
+            hKiller = (UNIT*)SUNIT_GetServerUnit(ptGame, sub_0000000140914810((D2StatListStrc*)((Object_140914810*)hStatList)), sub_0000000140914850((D2StatListStrc*)hStatList));
         }
         if (StatsGetState(hUnit, 54))
         {
@@ -1558,7 +1464,7 @@ static void MONSTERMODE_HandleSiegeBeastDeath(D2GameStrc* ptGame, UNIT* hUnit)
     if (StatsGetAlignment(hUnit))
         bResult = 0;
     if (bResult)
-        bResult = sub_0000000140CC7D20(ptGame, hBeast, ptMonsterStats->anSkillMode[0], ptMonsterStats->awSkill[0], nullptr, tCoord.nX, tCoord.nY, 0);
+        bResult = sub_0000000140CC7D20(ptGame, hBeast, ((unsigned char*)&ptMonsterStats->nSkillModes)[0], ptMonsterStats->nSkills[0], nullptr, tCoord.nX, tCoord.nY, 0);
     if (bResult)
         EVENT_DeleteEvent(ptGame, hBeast, 2, 0);
     if (!bResult)
@@ -1569,33 +1475,33 @@ static void MONSTERMODE_HandleSiegeBeastDeath(D2GameStrc* ptGame, UNIT* hUnit)
 int MONSTERMODE_StartDeath(D2GameStrc* ptGame, D2ModeChangeStrc* ptModeChange)
 {
     UNIT* hUnit = ptModeChange->hUnit;
-    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60((D2GameStrc*)((D2GameStrc_in19EE0*)ptGame), hUnit);
-    SUNIT_SetCombatMode((D2GameStrc*)((D2GameStrc_in19EE0*)((D2GameStrc_in19EE0*)ptGame)), hUnit, 0);
-    MONSTERMODE_CleanupDeath((D2GameStrc*)((D2GameStrc_in19EE0*)((D2GameStrc_in19EE0*)ptGame)), hUnit, ptModeChange->b20);
-    MONSTERMODE_TryDropTreasure((D2GameStrc*)((D2GameStrc_in19EE0*)ptGame), ptModeChange, 0);
-    MONSTERREGION_RecordMonsterKill(&((D2GameStrc_in19EE0*)ptGame)->apRegions[0], hUnit);
+    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
+    SUNIT_SetCombatMode(ptGame, hUnit, 0);
+    MONSTERMODE_CleanupDeath(ptGame, hUnit, ptModeChange->b20);
+    MONSTERMODE_TryDropTreasure(ptGame, ptModeChange, 0);
+    MONSTERREGION_RecordMonsterKill(&((void**)&ptGame->aptMonsterRegions)[0], hUnit);
     ROOM* hRoom = UnitGetRoom(hUnit);
 #line 1120 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     sub_000000014090D850(hRoom, UnitGetIdEx(hUnit, __FILE__, __LINE__));
 #line 1122 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    if (MonsterClassTestFlag(((D2GameStrc_in19EE0*)ptGame)->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__), 20))
+    if (MonsterClassTestFlag(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__), 20))
     {
-        switch (sub_00000001403A8E10(((D2GameStrc_in19EE0*)ptGame)->gameVersion, sub_00000001403A8EA0(hUnit)))
+        switch (sub_00000001403A8E10(ptGame->gameVersion, sub_00000001403A8EA0(hUnit)))
         {
         case 212:
         {
             int nX = UnitGetGameX(hUnit);
             int nY = UnitGetGameY(hUnit);
-            int nCastId = GameGetNextCastId((D2GameStrc*)((D2GameStrc_in19EE0*)((D2GameStrc_in19EE0*)ptGame)));
-            UNIT* hMissile = SKILLS_CreateMissileAtOffset((D2GameStrc*)((D2GameStrc_in19EE0*)ptGame), 117, hUnit, 0, 1, nCastId, 0, 0, nX, nY, 1);
+            int nCastId = GameGetNextCastId(ptGame);
+            UNIT* hMissile = SKILLS_CreateMissileAtOffset(ptGame, 117, hUnit, 0, 1, nCastId, 0, 0, nX, nY, 1);
             if (!hMissile)
                 break;
-            D2DifficultyLevelsTxt* ptDifficulty = (D2DifficultyLevelsTxt*)DATATBLS_GetDifficultyLevelsTxtRecord(((D2GameStrc_in19EE0*)ptGame)->gameVersion, gameCreateInfo.bDifficultyLevel);
+            D2DifficultyLevelsTxt* ptDifficulty = (D2DifficultyLevelsTxt*)DATATBLS_GetDifficultyLevelsTxtRecord(ptGame->gameVersion, gameCreateInfo.bDifficultyLevel);
             if (!ptDifficulty)
                 break;
             D2MonsterInitStrc tInit = {};
 #line 1144 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-            DATATBLS_CalculateMonsterStatsByLevel(((D2GameStrc_in19EE0*)ptGame)->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__), gameCreateInfo.bExpansion, gameCreateInfo.bDifficultyLevel, StatsGetCurrentStat(hUnit, 12, 0), 1, &tInit, 0);
+            DATATBLS_CalculateMonsterStatsByLevel(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__), gameCreateInfo.bExpansion, gameCreateInfo.bDifficultyLevel, StatsGetCurrentStat(hUnit, 12, 0), 1, &tInit, 0);
 #line 1147 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
             int nLife = ((int(*)(int, int, int, const char*, int))sub_000000014040F460)(tInit.nMaximumLife, ptDifficulty->nCorpseExplosion, 100, __FILE__, __LINE__);
 #line 1148 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
@@ -1605,30 +1511,30 @@ int MONSTERMODE_StartDeath(D2GameStrc* ptGame, D2ModeChangeStrc* ptModeChange)
             D2DamageStrc tDamage = {};
             tDamage.nPhysicalDamage = nDamage;
             int nFlags = 0x581;
-            SUNITDMG_SetMissileDamageFlagsForNearbyUnits((D2GameStrc*)((D2GameStrc_in19EE0*)ptGame), hMissile, nX, nY, 5, &tDamage, 0, 0, nullptr, nFlags);
+            SUNITDMG_SetMissileDamageFlagsForNearbyUnits(ptGame, hMissile, nX, nY, 5, &tDamage, 0, 0, nullptr, nFlags);
         }
         break;
         case 441:
-            MONSTERMODE_HandleSiegeBeastDeath((D2GameStrc*)((D2GameStrc_in19EE0*)ptGame), hUnit);
+            MONSTERMODE_HandleSiegeBeastDeath(ptGame, hUnit);
             break;
         case 392:
         case 393:
         default:
-            MONSTERMODE_ApplyDeathAreaDamage((D2GameStrc*)((D2GameStrc_in19EE0*)ptGame), hUnit);
+            MONSTERMODE_ApplyDeathAreaDamage(ptGame, hUnit);
             break;
         }
     }
     if (sub_0000000140CAA430(hUnit))
     {
         int nLevelId = RoomGetLevelID(hRoom);
-        float fChance = sub_0000000140D8A670((D2GameStrc*)((D2GameStrc_in19EE0*)ptGame), nLevelId);
-        if (sub_0000000140CAA4F0((D2GameStrc*)((D2GameStrc_in19EE0*)ptGame), UNITS_GetSeed(hUnit), fChance))
-            sub_0000000140CAA5B0((D2GameStrc*)((D2GameStrc_in19EE0*)((D2GameStrc_in19EE0*)ptGame)));
+        float fChance = sub_0000000140D8A670(ptGame, nLevelId);
+        if (sub_0000000140CAA4F0(ptGame, UNITS_GetSeed(hUnit), fChance))
+            sub_0000000140CAA5B0(ptGame);
     }
     else if (MonsterUniqueTestFlag(hUnit, 0x200))
     {
-        int nMost = sub_0000000140A0D700(((D2GameStrc_in19EE0*)ptGame)->gameVersion, ((D2GameStrc_in19EE0*)ptGame)->bDifficultyLevel);
-        ((D2GameStrc_in19EE0*)ptGame)->n1A5D4 = ((const int&(*)(const int&, const int&, const int&))sub_0000000140502C70)(((D2GameStrc_in19EE0*)ptGame)->n1A5D4 + 1, 1, ((const int&(*)(const int&, const int&))bcMax)(nMost, 1));
+        int nMost = sub_0000000140A0D700(ptGame->gameVersion, ptGame->bDifficultyLevel);
+        ptGame->n1A5D4 = ((const int&(*)(const int&, const int&, const int&))sub_0000000140502C70)(ptGame->n1A5D4 + 1, 1, ((const int&(*)(const int&, const int&))bcMax)(nMost, 1));
     }
     return 1;
 }
@@ -1703,13 +1609,13 @@ int MONSTERMODE_StartDead(void* pArg1, Object_140C1A890* pArg2)
 static int MONSTERMODE_StartNeutral(D2GameStrc* ptGame, D2ModeChangeStrc* ptModeChange)
 {
     UNIT* hUnit = ptModeChange->hUnit;
-    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60((D2GameStrc*)((D2GameStrc_in1A930*)ptGame), hUnit);
-    SUNIT_SetCombatMode((D2GameStrc*)((Object_140C9B2D0*)((D2GameStrc_in1A930*)ptGame)), hUnit, 1);
-    if (EVENT_GetEventFrame(((D2GameStrc_in1A930*)ptGame), hUnit, 2, 0) > ((D2GameStrc_in1A930*)ptGame)->nFrame)
+    const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
+    SUNIT_SetCombatMode((D2GameStrc*)((Object_140C9B2D0*)ptGame), hUnit, 1);
+    if (EVENT_GetEventFrame(ptGame, hUnit, 2, 0) > ptGame->nFrame)
         return 1;
     if (StatsGetState(hUnit, 21))
     {
-        EVENT_SetEvent((Game*)((D2GameStrc_in1A930*)ptGame), (UNIT*)((Unit*)hUnit), 2, ((D2GameStrc_in1A930*)ptGame)->nFrame + 45, 0, 0, 0);
+        EVENT_SetEvent((Game*)ptGame, (UNIT*)((Unit*)hUnit), 2, ptGame->nFrame + 45, 0, 0, 0);
     }
     else
     {
@@ -1723,7 +1629,7 @@ static int MONSTERMODE_StartNeutral(D2GameStrc* ptGame, D2ModeChangeStrc* ptMode
                 nDelay = ptMonsterStats->anAIDelay[gameCreateInfo.bDifficultyLevel];
             if (nDelay <= 0)
                 nDelay = 15;
-            EVENT_SetEvent((Game*)((D2GameStrc_in1A930*)ptGame), (UNIT*)((Unit*)hUnit), 2, ((D2GameStrc_in1A930*)ptGame)->nFrame + nDelay, 0, 0, 0);
+            EVENT_SetEvent((Game*)ptGame, (UNIT*)((Unit*)hUnit), 2, ptGame->nFrame + nDelay, 0, 0, 0);
         }
     }
     return 1;
@@ -2012,7 +1918,7 @@ int sub_0000000140C1B6F0(void* pArg1, void* pArg2, int nArg3, int nArg4)
     int nLocal3 = 1;
     if (nLocal2 & 1)
     {
-        SUNIT_ValidateTargetUnit((Object_140C9ED20*)pArg1, (UNIT*)pArg2);
+        SUNIT_ValidateTargetUnit((D2GameStrc*)pArg1, (UNIT*)pArg2);
         if (SUNIT_UpdateUnitPath(pArg1, (UNIT*)pArg2) == 2)
         {
             SKILLS_SetFlags((D2SkillStrc*)pLocal1, nLocal2 | 2);

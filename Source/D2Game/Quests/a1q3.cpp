@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include "D2R/Quest.h"
 #include "D2Assert.h"
+#include "D2R/Records.h"
 #include "D2Game/QuestsPrivate.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
@@ -11,8 +12,6 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct D2PlayerDataStrc;
-struct Object_140C9ED20;
 struct Object_140DA0860;
 struct Object_140DA52F0;
 struct Object_140F11250;
@@ -43,7 +42,7 @@ struct Object_140F17CF0;
 struct Object_140F17DB0_1;
 struct Object_140F17E20;
 struct Object_140F17E20_1;
-struct Object_140F17E20_1_in17EE0;
+struct Object_140F17E20_1_ACT1Q3_StatusFilterCallback;
 struct Value_140F121E0;
 
 enum
@@ -53,11 +52,6 @@ enum
 
 typedef void (*Fn_140F17180)(void*);
 typedef bool (*Fn_140F18060)(void*);
-struct D2PlayerDataStrc
-{
-    char _unk0x00[0x40];
-    void* ahQuestRecords[3];                // 0x40
-};
 struct Object_140F11250
 {
     D2GameStrc* p00;                        // 0x00
@@ -251,7 +245,7 @@ struct Object_140F17E20_1
     char _unk0x10[0x10];
     unsigned char n20;                      // 0x20
 };
-struct Object_140F17E20_1_in17EE0
+struct Object_140F17E20_1_ACT1Q3_StatusFilterCallback
 {
     char _unk0x00[0x8];
     void* p08;                              // 0x08
@@ -560,7 +554,7 @@ static bool ACT1Q3_ResetMalus(void* pArg1)
     pLocal2->n08 = 0;
     if (pLocal2->n01 == 1)
     {
-        void* pLocal3 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)(*(void**)&pLocal1->pGame)), 2, pLocal2->n04);
+        void* pLocal3 = SUNIT_GetServerUnit((D2GameStrc*)(*(void**)&pLocal1->pGame), 2, pLocal2->n04);
         if (pLocal3 && UnitGetClassEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q3.cpp", 424) == 108)
         {
             UNITS_ChangeAnimMode((UNIT*)pLocal3, 0);
@@ -718,14 +712,14 @@ bool ACT1Q3_StatusFilterCallback(Object_140F17E20_1* pArg1, UNIT* pArg2, void* p
         *pArg5 = 10;
         return true;
     }
-    if (ACT1Q3_HasHoradricMalus((Object_140F17E20_1*)((Object_140F17E20_1_in17EE0*)pArg1), pArg2))
+    if (ACT1Q3_HasHoradricMalus((Object_140F17E20_1*)((Object_140F17E20_1_ACT1Q3_StatusFilterCallback*)pArg1), pArg2))
     {
         if (sub_00000001409A5180(pArg4, 3, 0))
             return true;
         *pArg5 = 2;
         return true;
     }
-    if (!((Object_140F17E20_1_in17EE0*)pArg1)->n11)
+    if (!((Object_140F17E20_1_ACT1Q3_StatusFilterCallback*)pArg1)->n11)
         return true;
     if (sub_00000001409A5180(pArg4, 3, 13))
     {
@@ -740,12 +734,12 @@ bool ACT1Q3_StatusFilterCallback(Object_140F17E20_1* pArg1, UNIT* pArg2, void* p
         *pArg5 = 12;
         return true;
     }
-    if (((Object_140F17E20_1_in17EE0*)pArg1)->n14 < 5)
+    if (((Object_140F17E20_1_ACT1Q3_StatusFilterCallback*)pArg1)->n14 < 5)
     {
-        *pArg5 = ((Object_140F17E20_1_in17EE0*)pArg1)->n13;
+        *pArg5 = ((Object_140F17E20_1_ACT1Q3_StatusFilterCallback*)pArg1)->n13;
         return true;
     }
-    if (sub_0000000140D9DFB0((D2GameStrc*)(((Object_140F17E20_1_in17EE0*)pArg1)->p08), 3, 13))
+    if (sub_0000000140D9DFB0((D2GameStrc*)(((Object_140F17E20_1_ACT1Q3_StatusFilterCallback*)pArg1)->p08), 3, 13))
     {
         if (STATLIST_GetUnitBaseStat(pArg2, 12, 0) < 8)
             *pArg5 = 4;

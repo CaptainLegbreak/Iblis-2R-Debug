@@ -2,14 +2,13 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 14 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2R/Quest.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/QuestsPrivate.h"
 
 
-struct D2CoordStrc;
-struct D2ObjectsTxt;
 struct Object_140C833A0;
 struct Object_140C903A0;
 struct Object_140E17400;
@@ -28,18 +27,6 @@ struct Object_140E18630;
 struct Object_140E18630_2;
 
 
-struct D2CoordStrc
-{
-    int nX;                                 // 0x00
-    int nY;                                 // 0x04
-};
-struct D2ObjectsTxt
-{
-    char _unk0x00[0x98];
-    unsigned int dwFrameCnt[8];             // 0x98
-    char _unk0xB8[0x46];
-    unsigned char abOperable[2];            // 0xFE
-};
 struct Object_140E17400
 {
     char _unk0x00[0x8];

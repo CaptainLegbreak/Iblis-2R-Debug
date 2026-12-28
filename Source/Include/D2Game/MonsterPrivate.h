@@ -8,13 +8,14 @@
 #include "D2R/ItemData.h"
 #include "D2R/Game.h"
 #include "D2Game/Damage.h"
+#include "D2R/Quest.h"
+#include "D2R/Records.h"
 
 enum class GameVersion : unsigned char { Invalid = 0, Classic = 1, First = Classic, Expansion = 2, Garden = 3, Last = Garden };
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
 enum class E8 : unsigned char {};
 
 struct D2AssertSite;
-struct D2CoordStrc;
 struct D2DynamicPathStrc;
 struct D2ExtraDamageStrc;
 struct D2HirelingDataStrc;
@@ -22,16 +23,9 @@ struct D2HirelingStrc;
 struct D2HoverTextStrc;
 struct D2InventoryStrc;
 struct D2ModeChangeStrc;
-struct D2MonsterRegionListStrc;
-struct D2MonsterRegionStrc;
 struct D2PetInfoStrc;
-struct D2PlayerDataStrc;
 struct D2RectStrc;
-struct D2RegionMonsterStrc;
-struct D2SkillListStrc;
-struct D2SkillStrc;
 struct D2StatListExStrc;
-struct D2StatListStrc;
 struct D2SuperUniquesTxt;
 struct D2UnitEventStrc;
 struct D2UnitStrc;
@@ -57,7 +51,6 @@ struct Object_140C17800_2;
 struct Object_140C18170;
 struct Object_140C18400_1;
 struct Object_140C1F9A0;
-struct Object_140C9ED20;
 struct Object_140CA4CD0;
 struct Object_140CA80A0;
 struct Object_140CA8E80;
@@ -508,7 +501,7 @@ void sub_0000000140B19370(void*);   // 0x0000000140B19370
 int sub_0000000140B196D0(void*, unsigned int);   // 0x0000000140B196D0
 bool sub_0000000140B1BD60(short*);   // 0x0000000140B1BD60
 void sub_0000000140B1C070(int, void*, UNIT*, void*, int, int, void*, int, int, void*);   // 0x0000000140B1C070
-void sub_0000000140B99410(Object_140C9ED20*, UNIT*);   // 0x0000000140B99410
+void sub_0000000140B99410(D2GameStrc*, UNIT*);   // 0x0000000140B99410
 int GameGetNextCastId(D2GameStrc*);   // 0x0000000140B99640
 void* sub_0000000140BA3D00(void*, void*);   // 0x0000000140BA3D00
 void* sub_0000000140BA5230(void*);   // 0x0000000140BA5230
@@ -588,7 +581,7 @@ UNIT* SUNIT_GetServerUnit(D2GameStrc*, int, int);   // 0x0000000140C99C80
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50
 void SUNIT_SynchronizeRoomClients(D2GameStrc*, UNIT*, ROOM*);   // 0x0000000140C9A590
 void SUNIT_InitializeAnimation(UNIT*);   // 0x0000000140C9A960
-void SUNIT_ValidateTargetUnit(void*, UNIT*);   // 0x0000000140C9B0C0
+void SUNIT_ValidateTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B0C0
 int SUNIT_UpdateUnitPath(void*, UNIT*);   // 0x0000000140C9B210
 int SUNIT_SetCombatMode(D2GameStrc*, void*, int);   // 0x0000000140C9B2D0
 UNIT* SUNIT_GetTargetUnit(D2GameStrc*, UNIT*);   // 0x0000000140C9B350

@@ -6,6 +6,7 @@
 #include "D2Assert.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
+#include "D2R/Records.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/AiPrivate.h"
 
@@ -14,25 +15,15 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct D2AiControlStrc;
 struct D2AiFindStrc;
-struct D2AiPendingListStrc;
-struct D2AiPendingStrc;
 struct D2AiSearchStrc;
 struct D2DynamicPathStrc;
-struct D2ItemCellStrc;
-struct D2MapAIStrc;
-struct D2MinionStrc;
-struct D2MonStatsTxt;
 struct Game;
 struct Object_14090BA80;
 struct Object_14090BDD0;
 struct Object_1409E96E0;
 struct Object_1409EA830;
 struct Object_1409EA860;
-struct Object_140C9ED20;
-struct Object_140CC5640;
-struct Object_140CC5730;
 struct Object_140E80040;
 struct Object_140E8E9D0;
 struct Object_140E8EBD0;
@@ -90,40 +81,6 @@ typedef int (*D2TargetCallback)(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, 
 typedef void* (*Fn_140E91870)(void*, void*, void*, void*);
 typedef void* (*Fn_140E91990)(void*, void*, void*, void*);
 typedef void (*Fn_140E93940)(void*, void*, void*, void*, void*, void*);
-struct D2AiPendingListStrc
-{
-    D2AiPendingStrc* First();   // 0x0000000140CC4080
-    void Remove(D2AiPendingStrc* ptPending);   // 0x0000000140CC40F0
-    unsigned long long GetCount() const;   // 0x0000000140CC4280
-};
-struct D2AiControlStrc
-{
-    int n00;                                // 0x00
-    void* p08;                              // 0x08
-    int _unk0x10;
-    int nSpecialState;                      // 0x14
-    int _unk0x18;
-    bool bTakingPending;                    // 0x1C
-    char _unk0x1D[0x3];
-    D2AiPendingListStrc tPending;           // 0x20
-    char _unk0x21[0x17];
-    unsigned short n38;                     // 0x38
-    int nLinkedUnitId;                      // 0x3C
-    int nLinkedUnitType;                    // 0x40
-    int nParam0;                            // 0x44
-    int nParam1;                            // 0x48
-    int nParam2;                            // 0x4C
-    Object_140CC5730* p50;                  // 0x50
-    Object_140CC5640* p58;                  // 0x58
-    D2GameStrc* ptGame;                     // 0x60
-    int n68;                                // 0x68
-    int n6C;                                // 0x6C
-    D2MinionStrc* ptMinions;                // 0x70
-    D2MapAIStrc* pMapAi;                    // 0x78
-    int n80;                                // 0x80
-    int _unk0x84;
-    unsigned char n88;                      // 0x88
-};
 struct D2AiFindStrc
 {
     unsigned char bFound;                   // 0x00
@@ -145,32 +102,6 @@ struct D2AiSearchStrc
     int nOtherDistance;                     // 0x1C
     int nMaxDistance;                       // 0x20
     char _unk0x24[0x4C];
-};
-struct D2ItemCellStrc
-{
-    unsigned short nX;                      // 0x00
-    unsigned short nY;                      // 0x02
-};
-struct D2MonStatsTxt
-{
-    char _unk0x00[0x70];
-    short nMissile1;                        // 0x70
-    short nMissile2;                        // 0x72
-    char _unk0x74[0x15];
-    unsigned char nThreat;                  // 0x89
-    char _unk0x8A[0x6];
-    short anAiParams1[3];                   // 0x90
-    short anAiParams2[3];                   // 0x96
-    short anAiParams3[3];                   // 0x9C
-    short anAiParams4[3];                   // 0xA2
-    short anAiParams5[3];                   // 0xA8
-    short anAiParams6[3];                   // 0xAE
-    short anAiParams7[3];                   // 0xB4
-    char _unk0xBA[0x42];
-    short anLevels[3];                      // 0xFC
-    char _unk0x102[0xC2];
-    short nSkills[8];                       // 0x1C4
-    char nSkillModes[8];                    // 0x1D4
 };
 struct Object_140E8E9D0
 {
@@ -426,7 +357,7 @@ void sub_0000000140E93940(Fn_140E93940* pArg1, void* pArg2, void* pArg3, void* p
 static int AIUTIL_CanSelectHostileTarget(void* pArg1, UNIT* pArg2, UNIT* pArg3);
 static int AIUTIL_ShouldUseAlternativeTarget(D2GameStrc* pArg1, UNIT* pArg2, void** pArg3, int* pArg4, UNIT* pArg5, int nArg6);
 static int sub_0000000140E90AF0(void* pArg1);
-static int AIUTIL_ResolveTargetOverride(Object_140C9ED20* pArg1, UNIT* pArg2, int nArg3, int nArg4, UNIT** pArg5, int* pArg6);
+static int AIUTIL_ResolveTargetOverride(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, UNIT** pArg5, int* pArg6);
 int sub_0000000140E91010(void* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140E91010* pArg4);
 static int AIUTIL_IsHostileTarget(void* pArg1, void* pArg2, void* pArg3);
 int AIUTIL_TargetCallback_SelectHostileTarget(void* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140E91170* pArg4);
@@ -644,7 +575,7 @@ UNIT* AIUTIL_SelectAiTargetWithCollisionCheck(D2GameStrc* ptGame, UNIT* hUnit, i
 {
     UNIT* hTarget;
     int nDistance;
-    int bForced = AIUTIL_ResolveTargetOverride((Object_140C9ED20*)ptGame, hUnit, 0, 1, &hTarget, &nDistance);
+    int bForced = AIUTIL_ResolveTargetOverride(ptGame, hUnit, 0, 1, &hTarget, &nDistance);
     if (!bForced)
     {
         D2AiSearchStrc tSearch;
@@ -716,7 +647,7 @@ void* sub_0000000140E8F560(void* pArg1, void* pArg2, void* pArg3, Object_140E8F5
     }
     void* pLocal5 = 0;
     int nLocal7;
-    int nLocal6 = AIUTIL_ResolveTargetOverride((Object_140C9ED20*)pArg1, (UNIT*)pArg2, nLocal4, 0, (UNIT**)(&pLocal5), &nLocal7);
+    int nLocal6 = AIUTIL_ResolveTargetOverride((D2GameStrc*)pArg1, (UNIT*)pArg2, nLocal4, 0, (UNIT**)(&pLocal5), &nLocal7);
     unsigned int nLocal8 = 0x7FFFFFFF;
     if (!nLocal6)
     {
@@ -1192,7 +1123,7 @@ static int sub_0000000140E90AF0(void* pArg1)
 }
 
 // 0x0000000140E90B70
-static int AIUTIL_ResolveTargetOverride(Object_140C9ED20* pArg1, UNIT* pArg2, int nArg3, int nArg4, UNIT** pArg5, int* pArg6)
+static int AIUTIL_ResolveTargetOverride(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, UNIT** pArg5, int* pArg6)
 {
     if (UnitGetType(pArg2) != 1)
         return 0;
@@ -1206,7 +1137,7 @@ static int AIUTIL_ResolveTargetOverride(Object_140C9ED20* pArg1, UNIT* pArg2, in
     switch (nLocal1)
     {
     case 1:
-        pLocal3 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)pArg1, 0, MonsterGetAiParam(pArg2));
+        pLocal3 = (UNIT*)SUNIT_GetServerUnit(pArg1, 0, MonsterGetAiParam(pArg2));
         if (pLocal3)
         {
             nLocal2 = AIUTIL_GetDistanceToCoordinates_FullUnitSize(pLocal3, pArg2);
@@ -1218,7 +1149,7 @@ static int AIUTIL_ResolveTargetOverride(Object_140C9ED20* pArg1, UNIT* pArg2, in
         }
         break;
     case 2:
-        pLocal3 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)pArg1, 1, MonsterGetAiParam(pArg2));
+        pLocal3 = (UNIT*)SUNIT_GetServerUnit(pArg1, 1, MonsterGetAiParam(pArg2));
         if (pLocal3)
         {
             nLocal2 = AIUTIL_GetDistanceToCoordinates_FullUnitSize(pLocal3, pArg2);
@@ -1230,7 +1161,7 @@ static int AIUTIL_ResolveTargetOverride(Object_140C9ED20* pArg1, UNIT* pArg2, in
         }
         break;
     case 4:
-        pLocal3 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)pArg1, 3, MonsterGetAiParam(pArg2));
+        pLocal3 = (UNIT*)SUNIT_GetServerUnit(pArg1, 3, MonsterGetAiParam(pArg2));
         if (pLocal3)
         {
             nLocal2 = AIUTIL_GetDistanceToCoordinates_FullUnitSize(pLocal3, pArg2);
@@ -1270,10 +1201,10 @@ static int AIUTIL_ResolveTargetOverride(Object_140C9ED20* pArg1, UNIT* pArg2, in
             tLocal4.n20 = 35;
             tLocal4.n28 = nLocal9;
             tLocal4.n30 = nArg3 != 0 ? true : false;
-            AIUTIL_FindTargetWithCallback((D2GameStrc*)pArg1, pArg2, (D2AiSearchStrc*)(&tLocal4), nullptr, 4);
+            AIUTIL_FindTargetWithCallback(pArg1, pArg2, (D2AiSearchStrc*)(&tLocal4), nullptr, 4);
         }
         else
-            AIUTIL_FindTargetWithCallback((D2GameStrc*)pArg1, pArg2, (D2AiSearchStrc*)(&tLocal4), nullptr, 5);
+            AIUTIL_FindTargetWithCallback(pArg1, pArg2, (D2AiSearchStrc*)(&tLocal4), nullptr, 5);
         pLocal3 = tLocal4.p00;
         nLocal2 = tLocal4.n18;
         SUNIT_SetAlignment(pArg2, (unsigned char)nLocal5, 1);

@@ -12,6 +12,7 @@
 #include "stdarg.h"
 #include "D2Common/CmnRand.h"
 #include "intrin.h"
+#include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/GamePrivate.h"
 
@@ -45,12 +46,7 @@ struct D2EventClockStrc;
 struct D2GSPacketSrv5A;
 struct D2GameServicePtr;
 struct D2GameServiceStrc;
-struct D2GameStrc_in9A060;
-struct D2GameStrc_in9BCF0;
-struct D2GameStrc_in9C6C0;
 struct D2InventoryStrc;
-struct D2ItemsTxt;
-struct D2MonStatsTxt;
 struct D2OptionalRealm;
 struct D2RealmStrc;
 struct D2TelemetryEntryStrc;
@@ -230,8 +226,6 @@ struct Object_140C90F40;
 struct Object_140C9AB00;
 struct Object_140C9BA40;
 struct Object_140C9CD50;
-struct Object_140C9ED20;
-struct Object_140C9ED20_in99410;
 struct Object_140D7E210_2;
 struct Object_140D81690;
 struct Object_140D867D0_3;
@@ -335,59 +329,6 @@ struct D2GameServiceStrc
     virtual void Slot18();
     virtual void OnClientJoined(unsigned int nGameId, unsigned long long nSession, const char* szName, unsigned short nClass, unsigned short nLevel, unsigned short nFlags, unsigned long long nAccountId, int n28, unsigned long long n20, bool bHost);
 };
-struct D2GameStrc_in9A060
-{
-    char _unk0x000[0x170];
-    int dwGameFrame;                        // 0x170
-    char _unk0x174[0x1A46C];
-    int nCrashTest;                         // 0x1A5E0
-    char _unk0x1A5E4[0x4AC];
-    void* p1AA90;                           // 0x1AA90
-    char _unk0x1AA98[0x18];
-    D2EventClockPtr ptClock;                // 0x1AAB0
-};
-struct D2GameStrc_in9BCF0
-{
-    char _unk0x000[0x8];
-    unsigned short nGameId;                 // 0x008
-    char _unk0x00A[0x106];
-    unsigned long long nHostAccountId;      // 0x110
-    char _unk0x118[0x20];
-    D2ClientStrc* ptClients;                // 0x138
-    char _unk0x140[0x50];
-    D2ActArray tActs;                       // 0x190
-    char _unk0x1B8[0x54B0];
-    unsigned int dwFlags;                   // 0x5668
-    char _unk0x566C[0x1A4];
-    long long nLastJoinTick;                // 0x5810
-    char _unk0x5818[0x14DCC];
-    int n1A5E4;                             // 0x1A5E4
-    char _unk0x1A5E8[0x4C8];
-    D2GameServicePtr ptService;             // 0x1AAB0
-};
-struct D2TelemetryQueueStrc
-{
-    void* ap00[5];                          // 0x00
-
-    bool empty();   // 0x0000000140BA7770
-};
-struct D2GameStrc_in9C6C0
-{
-    char _unk0x000[0x5818];
-    D2TelemetryQueueStrc tEvents;           // 0x5818
-    char _unk0x5840[0x15270];
-    D2EventClockPtr ptClock;                // 0x1AAB0
-};
-struct D2ItemsTxt
-{
-    char _unk0x00[0xFC];
-    unsigned short wNameStr;                // 0xFC
-};
-struct D2MonStatsTxt
-{
-    char _unk0x00[0x36];
-    unsigned short wNameStr;                // 0x36
-};
 struct D2OptionalRealm
 {
     unsigned char ab00[4];                  // 0x00
@@ -411,6 +352,12 @@ struct D2TelemetryEntryStrc
 {
     unsigned long long nId;                 // 0x00
     D2TelemetryPromiseStrc tResult;         // 0x08
+};
+struct D2TelemetryQueueStrc
+{
+    void* ap00[5];                          // 0x00
+
+    bool empty();   // 0x0000000140BA7770
 };
 struct Element_140BA5570
 {
@@ -1320,18 +1267,6 @@ struct Object_140BA9EE0
 struct Object_140BAA210
 {
     unsigned char n00;                      // 0x00
-};
-struct Object_140C9ED20
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
-};
-struct Object_140C9ED20_in99410
-{
-    char _unk0x00[0x5704];
-    int an5704[1];                          // 0x5704
-    char _unk0x5708[0xEC];
-    int n57F4;                              // 0x57F4
 };
 struct VerifySite
 {
@@ -2429,19 +2364,19 @@ void sub_0000000140B98E80(int nArg1)
 int sub_0000000140B98EB0(unsigned short nArg1, int nArg2, Object_140B98EB0* pArg3, int* pArg4, int* pArg5)
 {
     void* pLocal1 = GAME_IDToHandle(nArg1);
-    Object_140C9ED20* pLocal2 = (Object_140C9ED20*)GAME_LookupByHandleImpl(pLocal1);
+    D2GameStrc* pLocal2 = (D2GameStrc*)GAME_LookupByHandleImpl(pLocal1);
     int nLocal3 = 0;
     if (!pLocal2)
         return 0;
     for (int nLocal4 = 0; nLocal4 < nArg2; ++nLocal4)
     {
-        UNIT* pLocal5 = (UNIT*)SUNIT_GetServerUnit((D2GameStrc*)pLocal2, pArg4[nLocal4], pArg5[nLocal4]);
+        UNIT* pLocal5 = (UNIT*)SUNIT_GetServerUnit(pLocal2, pArg4[nLocal4], pArg5[nLocal4]);
         if (pLocal5)
         {
             SUNIT_FillUnitInfo(pLocal5, &pArg3[nLocal3]);
             if (pArg4[nLocal4] != 0)
             {
-                ((Fn_140B98EB0*)g_00000001499BFA30)[pArg4[nLocal4]](*(bool*)&pLocal2->n106, &pArg3[nLocal3].n24, UnitGetClassEx(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp", 0xE31));
+                ((Fn_140B98EB0*)g_00000001499BFA30)[pArg4[nLocal4]](*(bool*)&pLocal2->gameVersion, &pArg3[nLocal3].n24, UnitGetClassEx(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp", 0xE31));
             }
             ++nLocal3;
         }
@@ -2523,30 +2458,30 @@ int GameHirelingCache_Erase(Object_140B993D0* pArg1, int nArg2)
 }
 
 // 0x0000000140B99410
-void sub_0000000140B99410(Object_140C9ED20* pArg1, UNIT* pArg2)
+void sub_0000000140B99410(D2GameStrc* pArg1, UNIT* pArg2)
 {
-    if (!((Object_140C9ED20_in99410*)pArg1) || !pArg2)
+    if (!pArg1 || !pArg2)
         return;
     int nLocal1 = 0;
     if (!UnitIsDead(pArg2) || SkillsCheckRaisableCorpse(pArg2, 0))
         return;
-    int nLocal2 = ((Object_140C9ED20_in99410*)pArg1)->an5704[((Object_140C9ED20_in99410*)pArg1)->n57F4];
+    int nLocal2 = pArg1->an5704[pArg1->n57F4];
     UNIT* pLocal3 = nullptr;
     if (nLocal2 != -1)
-        pLocal3 = (UNIT*)((void*(*)(Object_140C9ED20_in99410*, int, int))SUNIT_GetServerUnit)(((Object_140C9ED20_in99410*)pArg1), 1, nLocal2);
+        pLocal3 = (UNIT*)((void*(*)(D2GameStrc*, int, int))SUNIT_GetServerUnit)(pArg1, 1, nLocal2);
     if (pLocal3)
     {
         (void)(UnitIsDead(pLocal3) && !SkillsCheckRaisableCorpse(pLocal3, 0) || (_wassert((wchar_t const*)L"UnitIsDead(oldMonsterCorpse) && !SkillsCheckRaisableCorpse(oldMonsterCorpse, allowDeathMode)", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp", 0x101E), 0));
         if (UnitIsDead(pLocal3) && !SkillsCheckRaisableCorpse(pLocal3, 0))
         {
-            sub_0000000140CC45A0(((Object_140C9ED20_in99410*)pArg1), pLocal3, -1, 1, 0, 0);
+            sub_0000000140CC45A0(pArg1, pLocal3, -1, 1, 0, 0);
             DUNGEON_AllocDrlgDelete(UnitGetRoom(pLocal3), 1, nLocal2);
-            ((void(*)(void*, void*))GameFreeUnit)(((Object_140C9ED20_in99410*)pArg1), pLocal3);
+            ((void(*)(void*, void*))GameFreeUnit)(pArg1, pLocal3);
         }
     }
     int nLocal4 = ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp", 0x1027);
-    ((Object_140C9ED20_in99410*)pArg1)->an5704[((Object_140C9ED20_in99410*)pArg1)->n57F4] = nLocal4;
-    ((Object_140C9ED20_in99410*)pArg1)->n57F4 = (((Object_140C9ED20_in99410*)pArg1)->n57F4 + 1) % 60;
+    pArg1->an5704[pArg1->n57F4] = nLocal4;
+    pArg1->n57F4 = (pArg1->n57F4 + 1) % 60;
 }
 
 // 0x0000000140B995C0
@@ -2819,32 +2754,32 @@ D2GameStrc* GAME_LookupByHandleImpl(void* pArg1)
 // 0x0000000140B9A060
 void GAME_GameTick(D2GameStrc* ptGame)
 {
-    ((D2GameStrc_in9A060*)ptGame)->dwGameFrame++;
-    if (((D2GameStrc_in9A060*)ptGame)->nCrashTest == 1)
+    ptGame->nFrame++;
+    if (ptGame->nCrashTest == 1)
         *(char*)nullptr = 0;
-    else if (((D2GameStrc_in9A060*)ptGame)->nCrashTest == 2)
+    else if (ptGame->nCrashTest == 2)
         *(char*)0xC0000001ull = 0;
-    else if (((D2GameStrc_in9A060*)ptGame)->nCrashTest == 3)
+    else if (ptGame->nCrashTest == 3)
         assert(0);
-    else if (((D2GameStrc_in9A060*)ptGame)->nCrashTest == 4)
+    else if (ptGame->nCrashTest == 4)
         void* pMemory = ((bc::IAllocator*)FOG_GetAllocator())->Alloc(0x70000000, 16);
-    ((D2GameStrc_in9A060*)ptGame)->ptClock->Update();
-    sub_00000001409A2380(&((D2GameStrc_in9A060*)ptGame)->p1AA90, ((D2GameStrc_in9A060*)ptGame)->dwGameFrame);
-    GAME_ProcessTelemetryEvents((D2GameStrc*)((D2GameStrc_in9A060*)ptGame));
-    GAME_UpdateEnvironment((D2GameStrc*)((Object_140B9C500*)((D2GameStrc_in9A060*)ptGame)));
-    sub_0000000140B9B7B0((D2GameStrc*)((D2GameStrc_in9A060*)ptGame));
-    sub_0000000140C94E70((D2GameStrc*)((D2GameStrc_in9A060*)ptGame));
-    SrvJoinAct((D2GameStrc*)((D2GameStrc_in9A060*)ptGame));
-    LEVEL_UpdateQueuedUnitsInAllActs((D2GameStrc*)((Object_140C90F40*)((D2GameStrc_in9A060*)ptGame)));
-    sub_0000000140C90E70((D2GameStrc*)((D2GameStrc_in9A060*)ptGame));
-    if (((D2GameStrc_in9A060*)ptGame)->dwGameFrame % 20 == 0)
-        QUESTS_RunTimers((D2GameStrc*)((D2GameStrc_in9A060*)ptGame));
-    if (((D2GameStrc_in9A060*)ptGame)->dwGameFrame % 12 == 0)
-        GAME_RemoveUntilableRooms((D2GameStrc*)((Object_140B9B960*)((D2GameStrc_in9A060*)ptGame)));
-    if (((D2GameStrc_in9A060*)ptGame)->dwGameFrame % 11 == 0)
-        GAME_FreeInactiveRooms((D2GameStrc*)((Object_140B9BAC0*)((D2GameStrc_in9A060*)ptGame)));
-    GAME_DeleteInactiveItems((D2GameStrc*)((Object_140B9BB80*)((D2GameStrc_in9A060*)ptGame)));
-    sUpdateClientShares((D2GameStrc*)((Object_140B9BC10*)((D2GameStrc_in9A060*)ptGame)));
+    (*(D2EventClockPtr*)&ptGame->eventTable)->Update();
+    sub_00000001409A2380((void**)&ptGame->tListB, ptGame->nFrame);
+    GAME_ProcessTelemetryEvents(ptGame);
+    GAME_UpdateEnvironment((D2GameStrc*)((Object_140B9C500*)ptGame));
+    sub_0000000140B9B7B0(ptGame);
+    sub_0000000140C94E70(ptGame);
+    SrvJoinAct(ptGame);
+    LEVEL_UpdateQueuedUnitsInAllActs((D2GameStrc*)((Object_140C90F40*)ptGame));
+    sub_0000000140C90E70(ptGame);
+    if (ptGame->nFrame % 20 == 0)
+        QUESTS_RunTimers(ptGame);
+    if (ptGame->nFrame % 12 == 0)
+        GAME_RemoveUntilableRooms((D2GameStrc*)((Object_140B9B960*)ptGame));
+    if (ptGame->nFrame % 11 == 0)
+        GAME_FreeInactiveRooms((D2GameStrc*)((Object_140B9BAC0*)ptGame));
+    GAME_DeleteInactiveItems((D2GameStrc*)((Object_140B9BB80*)ptGame));
+    sUpdateClientShares((D2GameStrc*)((Object_140B9BC10*)ptGame));
 }
 
 // 0x0000000140B9A240
@@ -3436,27 +3371,27 @@ static void sUpdateClientShares(D2GameStrc* pArg1)
 static void SrvJoinAct(D2GameStrc* ptGame)
 {
     int bTimeout = 0;
-    if (((D2GameStrc_in9BCF0*)ptGame)->nLastJoinTick)
+    if ((*(long long*)&ptGame->qwLastSaveTicks))
     {
-        long long nElapsed = ((unsigned long long(*)())sub_0000000143701610)() - ((D2GameStrc_in9BCF0*)ptGame)->nLastJoinTick;
+        long long nElapsed = ((unsigned long long(*)())sub_0000000143701610)() - (*(long long*)&ptGame->qwLastSaveTicks);
         if (nElapsed > 300000)
             bTimeout = 1;
     }
     else
-        ((D2GameStrc_in9BCF0*)ptGame)->nLastJoinTick = ((unsigned long long(*)())sub_0000000143701610)();
-    sub_0000000140B9BC00((D2GameStrc*)((D2GameStrc_in9BCF0*)ptGame));
+        (*(long long*)&ptGame->qwLastSaveTicks) = ((unsigned long long(*)())sub_0000000143701610)();
+    sub_0000000140B9BC00(ptGame);
     if (bTimeout)
     {
-        for (D2ClientStrc* ptWaiting = sub_0000000140C83BB0((D2GameStrc*)((D2GameStrc_in9BCF0*)ptGame)); ptWaiting; ptWaiting = CLIENTS_GetNext(ptWaiting))
+        for (D2ClientStrc* ptWaiting = sub_0000000140C83BB0(ptGame); ptWaiting; ptWaiting = CLIENTS_GetNext(ptWaiting))
         {
             if (ClientGetControlUnit(ptWaiting, 0))
             {
-                sub_0000000140B99950((D2GameStrc*)((D2GameStrc_in9BCF0*)ptGame));
+                sub_0000000140B99950(ptGame);
                 break;
             }
         }
     }
-    D2ClientStrc* ptCurrent = ((D2GameStrc_in9BCF0*)ptGame)->ptClients;
+    D2ClientStrc* ptCurrent = ptGame->pClientList;
     while (ptCurrent)
     {
         D2ClientStrc* ptClient = ptCurrent;
@@ -3466,15 +3401,15 @@ static void SrvJoinAct(D2GameStrc* ptGame)
         case 1:
             if (!ClientGetControlUnit(ptCurrent, 0) && ((*(unsigned int*)&ptCurrent->dwFlags) & 8))
             {
-                if (!ClientAddPlayerToGame(ptClient, (Object_140C84FB0_1*)((D2GameStrc_in9BCF0*)ptGame)))
+                if (!ClientAddPlayerToGame(ptClient, (Object_140C84FB0_1*)ptGame))
                 {
-                    SrvSendActInit((Object_140B99150_1*)((D2GameStrc_in9BCF0*)ptGame), ptClient);
-                    sub_0000000140C821E0(ptClient, ClientGetControlUnit(ptClient, 1), (Object_140C9ED20*)((D2GameStrc_in9BCF0*)ptGame), nullptr, 0, 0);
+                    SrvSendActInit((Object_140B99150_1*)ptGame, ptClient);
+                    sub_0000000140C821E0(ptClient, ClientGetControlUnit(ptClient, 1), ptGame, nullptr, 0, 0);
                     unsigned char nAct = ClientGetAct((D2ClientStrc*)((Object_140C837D0*)ptClient));
-                    sub_0000000140C91190(((D2GameStrc_in9BCF0*)ptGame)->tActs[nAct], ptClient);
-                    sub_0000000140C86B70((D2GameStrc*)((D2GameStrc_in9BCF0*)ptGame), ptCurrent);
+                    sub_0000000140C91190((*(D2ActArray*)&ptGame->tActs)[nAct], ptClient);
+                    sub_0000000140C86B70(ptGame, ptCurrent);
                     ClientSetState(ptClient, 3);
-                    SET_FLAG(((D2GameStrc_in9BCF0*)ptGame)->dwFlags, 17, 0);
+                    SET_FLAG((*(unsigned int*)&ptGame->dwGameFlags), 17, 0);
                     SrvPrint(6, "[JOIN 5] %u clientid, SrvJoinAct: Added to game.", ClientGetID((int*)ptClient));
                 }
                 else
@@ -3485,21 +3420,21 @@ static void SrvJoinAct(D2GameStrc* ptGame)
             }
             break;
         case 4:
-            sub_0000000140C86B70((D2GameStrc*)((D2GameStrc_in9BCF0*)ptGame), ptCurrent);
+            sub_0000000140C86B70(ptGame, ptCurrent);
             break;
         case 5:
-            sub_0000000140C86B70((D2GameStrc*)((D2GameStrc_in9BCF0*)ptGame), ptCurrent);
+            sub_0000000140C86B70(ptGame, ptCurrent);
             if (sub_000000014090CD40(ptCurrent->hRoom))
             {
                 D2GAME_PACKETS_SendHeaderOnlyPacket(ptClient, 4);
                 ClientSetState(ptClient, 4);
                 UNIT* hPlayer = ClientGetControlUnit(ptClient, 0);
                 if (hPlayer)
-                    D2GAME_ITEMS_UpdateInventoryItems((D2GameStrc*)((D2GameStrc_in9BCF0*)ptGame), hPlayer, 0, 1);
+                    D2GAME_ITEMS_UpdateInventoryItems(ptGame, hPlayer, 0, 1);
             }
             break;
         case 3:
-            sub_0000000140C86B70((D2GameStrc*)((D2GameStrc_in9BCF0*)ptGame), ptCurrent);
+            sub_0000000140C86B70(ptGame, ptCurrent);
             if (sub_000000014090CD40(ptCurrent->hRoom) && ClientGetControlUnit(ptClient, 0))
             {
                 SrvPrint(6, "[JOIN 6] %u clientid, sUpdateClients: SCMD_STARTACT - Player(%s)", ptCurrent->nId, ((char*)&ptCurrent->szName));
@@ -3507,16 +3442,16 @@ static void SrvJoinAct(D2GameStrc* ptGame)
                 ClientSetState(ptClient, 4);
                 UNIT* hPlayer = ClientGetControlUnit(ptClient, 0);
                 if (hPlayer)
-                    D2GAME_ITEMS_UpdateInventoryItems((D2GameStrc*)((D2GameStrc_in9BCF0*)ptGame), hPlayer, 0, 1);
-                SrvSendClients((D2GameStrc*)((D2GameStrc_in9BCF0*)ptGame), ptClient);
-                sub_0000000140B9B0C0((D2GameStrc*)((D2GameStrc_in9BCF0*)ptGame), ptClient);
-                PLAYERLIST_InitializePlayerRelations((D2GameStrc*)((D2GameStrc_in9BCF0*)ptGame), ClientGetControlUnit(ptClient, 1));
-                UNIT* hHireling = sub_0000000140D78200((D2GameStrc*)((D2GameStrc_in9BCF0*)ptGame), hPlayer, 7, 1);
+                    D2GAME_ITEMS_UpdateInventoryItems(ptGame, hPlayer, 0, 1);
+                SrvSendClients(ptGame, ptClient);
+                sub_0000000140B9B0C0(ptGame, ptClient);
+                PLAYERLIST_InitializePlayerRelations(ptGame, ClientGetControlUnit(ptClient, 1));
+                UNIT* hHireling = sub_0000000140D78200(ptGame, hPlayer, 7, 1);
                 if (hHireling && UnitIsDead(hHireling))
-                    sub_0000000140D76CE0((D2GameStrc*)((D2GameStrc_in9BCF0*)ptGame), hPlayer, hHireling);
+                    sub_0000000140D76CE0(ptGame, hPlayer, hHireling);
                 UNIT* hJoined = ClientGetControlUnit(ptClient, 0);
                 if (hJoined)
-                    ((D2GameStrc_in9BCF0*)ptGame)->ptService->OnClientJoined(((D2GameStrc_in9BCF0*)ptGame)->nGameId, ptCurrent->nSession, ((char*)&ptCurrent->szName), ptCurrent->nClass, STATLIST_GetUnitBaseStat(hJoined, 12, 0), ptCurrent->nCharFlags, ptCurrent->nAccountId, ptCurrent->n28, ptCurrent->n20, ptCurrent->nAccountId == ((D2GameStrc_in9BCF0*)ptGame)->nHostAccountId ? true : false);
+                    (*(D2GameServicePtr*)&ptGame->eventTable)->OnClientJoined((*(unsigned short*)&ptGame->wGameID), ptCurrent->nSession, ((char*)&ptCurrent->szName), ptCurrent->nClass, STATLIST_GetUnitBaseStat(hJoined, 12, 0), ptCurrent->nCharFlags, ptCurrent->nAccountId, ptCurrent->n28, ptCurrent->n20, ptCurrent->nAccountId == ptGame->nHostAccountId ? true : false);
                 D2GSPacketSrv5A msg = {};
                 msg.nHeader = 0x5A;
                 msg.nEvent = 2;
@@ -3524,11 +3459,11 @@ static void SrvJoinAct(D2GameStrc* ptGame)
                 msg.nArg = 0;
                 ClientGetCharacterId((D2ClientStrc*)((Object_140C83E40*)ptClient), (void**)&msg.nCharacterId);
                 msg.nAccountId = ptClient->nAccountId;
-                GameBroadcastSystemMessage((D2GameStrc*)((D2GameStrc_in9BCF0*)ptGame), &msg);
-                if (sub_0000000140C90050((D2GameStrc*)((Object_140C90050*)((D2GameStrc_in9BCF0*)ptGame))))
+                GameBroadcastSystemMessage(ptGame, &msg);
+                if (sub_0000000140C90050((D2GameStrc*)((Object_140C90050*)ptGame)))
                     sub_0000000140C76590(ptCurrent);
                 sub_0000000140C7C280(ptClient);
-                if (sub_0000000140336850() && (((D2GameStrc_in9BCF0*)ptGame)->n1A5E4 == 1 || ((D2GameStrc_in9BCF0*)ptGame)->n1A5E4 == 2))
+                if (sub_0000000140336850() && (ptGame->dcloneSpawnState == 1 || ptGame->dcloneSpawnState == 2))
                 {
                     msg = D2GSPacketSrv5A{};
                     msg.nHeader = 0x5A;
@@ -3589,11 +3524,11 @@ void GAME_UpdateEnvironment(D2GameStrc* pArg1)
 // 0x0000000140B9C6C0
 void GAME_ProcessTelemetryEvents(D2GameStrc* ptGame)
 {
-    while (!((D2GameStrc_in9C6C0*)ptGame)->tEvents.empty() && CleanupList_Front((Object_140BA8790*)(&((D2GameStrc_in9C6C0*)ptGame)->tEvents))->nId <= ((D2GameStrc_in9C6C0*)ptGame)->ptClock->GetOldestPending())
+    while (!(*(D2TelemetryQueueStrc*)&ptGame->tEvents).empty() && CleanupList_Front((Object_140BA8790*)((D2TelemetryQueueStrc*)&ptGame->tEvents))->nId <= (*(D2EventClockPtr*)&ptGame->eventTable)->GetOldestPending())
     {
-        bool bResult = ((D2GameStrc_in9C6C0*)ptGame)->ptClock->GetResult(CleanupList_Front((Object_140BA8790*)(&((D2GameStrc_in9C6C0*)ptGame)->tEvents))->nId);
-        CleanupList_Front((Object_140BA8790*)(&((D2GameStrc_in9C6C0*)ptGame)->tEvents))->tResult.SetResult(bResult);
-        CleanupList_PopFront((Object_140BA93D0*)(&((D2GameStrc_in9C6C0*)ptGame)->tEvents));
+        bool bResult = (*(D2EventClockPtr*)&ptGame->eventTable)->GetResult(CleanupList_Front((Object_140BA8790*)((D2TelemetryQueueStrc*)&ptGame->tEvents))->nId);
+        CleanupList_Front((Object_140BA8790*)((D2TelemetryQueueStrc*)&ptGame->tEvents))->tResult.SetResult(bResult);
+        CleanupList_PopFront((Object_140BA93D0*)((D2TelemetryQueueStrc*)&ptGame->tEvents));
     }
 }
 
