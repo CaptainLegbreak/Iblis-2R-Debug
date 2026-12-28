@@ -659,6 +659,95 @@ int sub_000000014060FB50(int* pArg1, unsigned char* pArg2, int* pArg3)
     return 0;
 }
 
+struct Object_14060FBD0_1;
+struct Object_14060FBD0_2;
+struct Object_14060FBD0_3;
+struct Object_14060FBD0
+{
+    unsigned short n00;                 // 0x00
+    char _unk0x02[0x2];
+    int n04;                            // 0x04
+};
+struct Object_14060FBD0_1
+{
+    char _unk0x00[0x4];
+    int n04;                            // 0x04
+    char _unk0x08[0x28];
+};
+struct Object_14060FBD0_2
+{
+    char _unk0x00[0x1C];
+    int n1C;                            // 0x1C
+    char _unk0x20[0x70];
+    int a90[18];
+    unsigned char aD8[6];
+    unsigned char aDE[6];
+    unsigned char aE4[1];
+};
+struct Object_14060FBD0_3
+{
+    int n00;                            // 0x00
+};
+
+// 0x000000014060FBD0
+void sub_000000014060FBD0(void* pArg1, Object_14060FBD0* pArg2, int nArg3)
+{
+    if (!pArg1)
+    {
+        return;
+    }
+    if (!pArg2)
+    {
+        return;
+    }
+    sub_00000001409F5930(pArg1, 1);
+    sub_00000001409F4720((UNIT*)pArg1, 1);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
+    int nLocal3 = sub_0000000140B00630(nLocal1, !sub_000000014036B040(), pArg2->n00);
+    Object_14060FBD0_1 tLocal7;
+    if (!sub_0000000140B000E0(!sub_000000014036B040(), (UNIT*)UnitGetControl(UnitGetControlIndex()), pArg2->n04, nLocal3, sub_000000014036AEC0(), (D2HirelingDataStrc*)(&tLocal7)))
+    {
+        return;
+    }
+    int nLocal8 = tLocal7.n04;
+    int nLocal9 = StatsGetCurrentStat((UNIT*)pArg1, 12, 0);
+    if (nLocal9 > 0)
+    {
+        nLocal8 = nLocal9;
+    }
+    Object_14060FBD0_2* pLocal11 = (Object_14060FBD0_2*)sub_0000000140A8CB10(nLocal1, !sub_000000014036B040(), nArg3, nLocal8);
+    if (!pLocal11)
+    {
+        return;
+    }
+    int nLocal12 = nLocal8 - pLocal11->n1C;
+    for (int nLocal13 = 0; nLocal13 < 6; ++nLocal13)
+    {
+        if (pLocal11->a90[nLocal13] <= 0)
+        {
+            break;
+        }
+        unsigned long long nLocal14 = (long long)nLocal13;
+        pLocal11->a90[nLocal14] < DataTablesGetNumSkills(nLocal1) || (_wassert(L"ptHireStats->nSkill[ii] < DataTablesGetNumSkills(ver)", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp", 0xB6B), 0);
+        unsigned long long nLocal15 = (long long)nLocal13;
+        if (pLocal11->a90[nLocal15] >= DataTablesGetNumSkills(nLocal1))
+        {
+            break;
+        }
+        (char)pLocal11->aD8[nLocal13] < 16 || (_wassert(L"ptHireStats->bSkillMode[ii] < NUM_MONSTERMODES", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp", 0xB70), 0);
+        int nLocal16 = pLocal11->a90[nLocal13];
+        int nLocal17 = (char)pLocal11->aDE[nLocal13] + ((char)pLocal11->aE4[nLocal13] * nLocal12 >> 5);
+        int nLocal18 = (char)pLocal11->aD8[nLocal13];
+        int nLocal19 = 1;
+        nLocal17 = ((Object_14060FBD0_3*)bcMax(&nLocal17, &nLocal19))->n00;
+        SKILLS_AssignSkill((UNIT*)pArg1, nLocal16, nLocal17, 0, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp", 0xB7A);
+        SKILLS_SetSkillMode((D2SkillStrc*)SKILLS_GetHighestLevelSkillFromUnitAndId(pArg1, nLocal16, 0), nLocal18);
+    }
+    sub_0000000140ADD870((UNIT*)pArg1, pArg2->n00);
+    ITEM_RefreshUnitEquipment(pArg1);
+    sub_00000001403AD220(UnitGetControlIndex(), pArg1, pArg2->n00);
+}
+
 // 0x000000014060FFE0
 void sub_000000014060FFE0(void* pArg1, int nArg2, int nArg3)
 {
@@ -2810,4 +2899,3 @@ float sub_0000000140618F90(Object_140618F90* pArg1)
     return sub_0000000143E32E70((void*)12);
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x000000014060FBD0

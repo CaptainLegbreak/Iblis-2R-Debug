@@ -3,6 +3,8 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
+void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
+// iblis: differs the placement form of <new>, by its own signature
 #include "bc/assert.h"
 #include "D2Client/UIPrivate.h"
 
@@ -208,7 +210,12 @@ struct IAllocator_415AEB00
 };
 struct LootFilterCodeSet
 {
+    unsigned long long nBucketCount;        // 0x00
+    void** ppBuckets;                       // 0x08
+    unsigned long long nSize;               // 0x10
+
     LootFilterInsertResult Insert(const int& nCode);   // 0x0000000140644300
+    void Erase(const unsigned int& nCode);  // 0x0000000140647810
 };
 struct LootFilterInsertResult
 {
@@ -1061,6 +1068,37 @@ void sub_0000000140640EA0_AddCode(LootFilterRule* pRule, int nCode, bool bEquipm
     }
 }
 
+struct DamageAllocator;
+struct DamageAllocatorVTable
+{
+    void (*pReserved[4])();
+    void (*pfFree)(DamageAllocator* pAllocator, void* pBlock);   // +0x20
+};
+struct DamageAllocator
+{
+    const DamageAllocatorVTable* pVTable;
+};
+__forceinline unsigned long long LootFilterHash(unsigned long long nHash)
+{
+    nHash ^= nHash >> 33;
+    nHash *= 0xFF51AFD7ED558CCD;
+    nHash ^= nHash >> 33;
+    nHash *= 0xC4CEB9FE1A85EC53;
+    return nHash;
+}
+struct LootFilterCodeNode
+{
+    LootFilterCodeNode* pNext;                         // +0x00
+    unsigned int nCode;                                // +0x08
+};
+
+// 0x0000000140640EF0
+void sub_0000000140640EF0_RemoveCode(LootFilterRule* pRule, unsigned int nCode, bool bEquipment)
+{
+    LootFilterCodeSet& tCodes = bEquipment ? pRule->tEquipmentCodes : pRule->tMiscItemCodes;
+    tCodes.Erase(nCode);
+}
+
 // 0x0000000140640F60
 void* sub_0000000140640F60(Object_140640F60* pArg1, int nArg2)
 {
@@ -1885,4 +1923,4 @@ void sub_0000000140649A00(Object_140649A00* pArg1, void* pArg2)
     ++pArg1->n08;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001406405F0, 0x0000000140640EF0, 0x0000000140644E60
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001406405F0, 0x0000000140644E60

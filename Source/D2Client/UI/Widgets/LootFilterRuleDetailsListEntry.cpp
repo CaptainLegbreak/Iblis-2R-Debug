@@ -3,6 +3,8 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
+void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
+// iblis: differs the placement form of <new>, by its own signature
 #include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "bc/assert.h"
@@ -1447,6 +1449,117 @@ void* sub_0000000143FCAD30(Object_143FD1200* pArg1, Object_143FCAD30* pArg2, voi
     return ((Object_143FD1200_inCAD30*)pArg1);
 }
 
+typedef void (*Fn_143FCAE20)(void*, bool, bool, int);
+struct Object_143FCAE20_1;
+struct Object_143FCAE20_2;
+struct Object_143FCAE20_3;
+struct Object_143FCAE20_3
+{
+    char _unk0x00[0x10];
+    Fn_143FCAE20 p10;                       // 0x10
+};
+struct Object_143FCAE20_2
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual int Slot13();
+};
+struct Object_143FCAE20_1
+{
+    char _unk0x00[0x2];
+    unsigned char n02;                      // 0x02
+    char _unk0x03[0x7];
+    unsigned char n0A;                      // 0x0A
+};
+struct Object_143FCAE20
+{
+    Object_143FCAE20_3* p00;                // 0x00
+    char _unk0x08[0x8];
+    Object_143FCAE20_1* p10;                // 0x10
+    char _unk0x18[0x10];
+    unsigned char n28;                      // 0x28
+    char _unk0x29[0xF];
+    void* p38;                              // 0x38
+    char _unk0x40[0x8];
+    unsigned char n48;                      // 0x48
+};
+extern unsigned char g_00000001489DA384;   // 0x00000001489DA384
+void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs its types are the ones of the function below
+bool sub_0000000143FCE0F0(void*, void*);   // 0x0000000143FCE0F0
+struct Interface_143FCAE20
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2(unsigned char nArg1, unsigned char nArg2, int nArg3);
+};
+
+// 0x0000000143FCAE20
+void sub_0000000143FCAE20(Object_143FCAE20* pArg1, unsigned char nArg2)
+{
+    if (!pArg1->p38 || !pArg1->p10)
+    {
+        LogWrite((char const*)"RuleDetailListEntry_Subcategory", 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListEntry.cpp", 270, (char const*)"Tried to refresh checkbox state when entry is not initialized yet");
+        return;
+    }
+    long long nLocal1 = (long long)sub_0000000143FBDAF0(&pArg1->n48);
+    if ((unsigned long long)nLocal1 < 1)
+    {
+        LogWrite((char const*)"RuleDetailListEntry_Subcategory", 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListEntry.cpp", 277, (char const*)"Failed to refresh checkbox, Subcategory %s has no child items", &pArg1->p10->n02);
+        return;
+    }
+    int nLocal2;
+    sub_0000000143FD1050(&nLocal2, g_00000001489DA384);
+    for (int nLocal3 = 0; (unsigned long long)(long long)nLocal3 < nLocal1; ++nLocal3)
+    {
+        void* pLocal4;
+        if (Byte(sub_0000000143F20AA0((pLocal4 = &pArg1->n48, sub_0000000143FD1570(pLocal4, (void*)(long long)nLocal3)))) == Byte(3))
+            continue;
+        if (pArg1->p10->n0A && sub_00000001406461D0(pArg1->p38))
+        {
+            void* pLocal5 = pArg1->p38;
+            void* pLocal6 = &pArg1->n48;
+            Object_143FCAE20_2* pLocal7 = (Object_143FCAE20_2*)sub_0000000143FD1570(pLocal6, (void*)(long long)nLocal3);
+            int nLocal8 = pLocal7->Slot13();
+            if (!sub_00000001406412E0(pLocal5, nLocal8))
+                continue;
+        }
+        if (!sub_0000000143FD15E0(&nLocal2))
+        {
+            void* pLocal9 = &pArg1->n48;
+            bool bLocal10 = sub_0000000143F20A80(sub_0000000143FD1570(pLocal9, (void*)(long long)nLocal3));
+            sub_0000000143FCE090(&nLocal2, &bLocal10);
+        }
+        else
+        {
+            void* pLocal11 = &pArg1->n48;
+            bool bLocal12 = sub_0000000143F20A80(sub_0000000143FD1570(pLocal11, (void*)(long long)nLocal3));
+            if (sub_0000000143FCE0F0(&bLocal12, &nLocal2))
+            {
+                unsigned char nLocal13 = 2;
+                sub_0000000143FCE090(&nLocal2, &nLocal13);
+                break;
+            }
+        }
+    }
+    if (sub_0000000143FD15E0(&nLocal2) && Byte(*(unsigned char*)sub_0000000143FD4250(&nLocal2)) != Byte(pArg1->n28))
+    {
+        ((Interface_143FCAE20*)pArg1)->vf2(*(unsigned char*)sub_0000000143FD4250(&nLocal2), nArg2, 0);
+    }
+    sub_0000000143FD1370(&nLocal2);
+}
+
 // 0x0000000143FCB120
 void sub_0000000143FCB120(Object_143FCB120* pArg1, void* pArg2)
 {
@@ -1876,6 +1989,82 @@ unsigned short sub_0000000143FCCAD0(Object_143FCCAD0* pArg1)
         }
     }
     return nLocal1;
+}
+
+typedef void (*Fn_143FCCB90)(void*, void*);
+struct Object_143FCCB90_1;
+struct Object_143FCCB90_2;
+struct Object_143FCCB90_3;
+struct Object_143FCCB90_4;
+struct Object_143FCCB90_4
+{
+    void* _unk0x00[5];
+};
+struct Object_143FCCB90_3
+{
+    char _unk0x00[0x78];
+    Fn_143FCCB90 p78;                       // 0x78
+};
+struct Object_143FCCB90_2
+{
+    char _unk0x00[0x8];
+    Object_143FCCB90_3* p08;                // 0x08
+};
+struct Object_143FCCB90_1
+{
+    unsigned char n00;                      // 0x00
+};
+struct Object_143FCCB90
+{
+    char _unk0x00[0x48];
+    unsigned char n48;                      // 0x48
+};
+struct Value_143FCCB90
+{
+    Value_143FCCB90(unsigned char);   // 0x0000000143FCDC80
+    Value_143FCCB90(const Value_143FCCB90&);
+    void* _unk0x00[5];
+};
+struct Interface_143FCCB90
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15(Value_143FCCB90 tArg1);
+};
+
+// 0x0000000143FCCB90
+void sub_0000000143FCCB90(Object_143FCCB90* pArg1)
+{
+    if (sub_0000000143F25430(pArg1))
+    {
+        Object_143FCCB90_1 tLocal1 = {};
+        void* pLocal2 = &pArg1->n48;
+        void* pLocal3;
+        sub_0000000143FBC4F0(pLocal2, &pLocal3);
+        void* pLocal4;
+        sub_0000000143FBC870(pLocal2, &pLocal4);
+        for (; sub_0000000143FB90A0(&pLocal3, &pLocal4); sub_0000000143FB92B0(&pLocal3))
+        {
+            Object_143FCCB90_2* pLocal5 = (Object_143FCCB90_2*)sub_0000000143FB9200(&pLocal3);
+            if (sub_0000000143F25430(&pLocal5->p08))
+            {
+                ((Interface_143FCCB90*)&pLocal5->p08)->vf15(Value_143FCCB90(tLocal1.n00));
+            }
+        }
+    }
 }
 
 // 0x0000000143FCE0F0
@@ -2347,4 +2536,4 @@ void* sub_0000000143FD3CA0(Object_143FD3CA0_1* pArg1, Object_143FD3CA0_2* pArg2,
     return pArg2;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143FCAE20, 0x0000000143FCCB90, 0x0000000143FD1660
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143FD1660

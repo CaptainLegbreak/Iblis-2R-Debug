@@ -349,6 +349,135 @@ Object_143F7EBD0_1 sub_000000014035B680_Arg(void*, void*);   // 0x000000014035B6
 // iblis: differs it returns the record by value
 }
 
+struct Object_140356B90_in7E7A0;
+struct Object_143F7E7A0_1;
+struct Object_143F7E7A0_2;
+struct Object_143F7E7A0_3;
+struct Object_143F7E7A0_4;
+struct Object_143F7E7A0_5;
+struct Object_143F7E7A0_6;
+struct Widget_in7E7A0;
+struct Name_14035B680;
+struct Name_14035B680_Base
+{
+    void* _unk0x00[17];
+};
+struct Name_14035B680 : Name_14035B680_Base
+{
+    Name_14035B680(void*, void*);   // 0x000000014035B680
+    char _unk0x88[0x8];
+};
+struct Object_143F7E7A0_6
+{
+    char _unk0x00[0x90];
+};
+struct Object_143F7E7A0_5
+{
+    char _unk0x00[0x90];
+};
+struct Object_143F7E7A0_4
+{
+    char _unk0x00[0x10];
+    int n10;                                // 0x10
+    char _unk0x14[0x4];
+    unsigned char n18;                      // 0x18
+};
+struct Object_143F7E7A0_3
+{
+    char _unk0x00[0x90];
+};
+struct Object_143F7E7A0_2
+{
+    char _unk0x00[0x90];
+};
+struct Object_143F7E7A0_1
+{
+    char _unk0x00[0x90];
+};
+struct Object_143F7E7A0
+{
+    char _unk0x00[0x88];
+    unsigned char n88;                      // 0x88
+};
+struct Object_140356B90_in7E7A0
+{
+    char _unk0x00[0x120];
+};
+struct Widget_in7E7A0
+{
+    void OnMessage(void*);   // 0x00000001415B04B0
+};
+void* sub_0000000140355A80(void*, Name_14035B680_Base, Name_14035B680_Base);   // 0x0000000140355A80
+// iblis: differs its types are the ones of the function below
+void sub_0000000140356B90(Object_140356B90_in7E7A0*);   // 0x0000000140356B90
+// iblis: differs its types are the ones of the function below
+
+
+void * sub_0000000140355A80(Object_140355A80 *,Object_143F7EBD0_1,Object_143F7EBD0_1);   // 0x0000000140355A80
+// iblis: differs its types are the ones of the function below
+void sub_0000000140356B90(Object_140356B90 *);   // 0x0000000140356B90
+// 0x0000000143F7E7A0
+void sub_0000000143F7E7A0(D2UIWidgetStrc* pArg1, Object_143F7E7A0* pArg2)
+{
+    Object_143F7E7A0* pLocal1 = pArg2;
+    Object_143F7E7A0_1 tLocal2;
+    Object_143F7E7A0_2 tLocal3;
+    void* pLocal4;
+    if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal3, (void*)"SystemMessage", (void*)13)) && (pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal2, (void*)"RenderingToHDChanged", (void*)20))))
+    {
+        Object_140356B90_in7E7A0 tLocal5;
+        void* pLocal6 = sub_0000000140355A80(&tLocal5, static_cast<const Name_14035B680_Base&>(Name_14035B680((void*)"PanelManager", (void*)12)), static_cast<const Name_14035B680_Base&>(Name_14035B680((void*)"UnloadPanel", (void*)11)));
+        UISystem::Broadcast(sub_0000000140390D80(pLocal6, (void*)"AdvancedStatsPanel"));
+        sub_0000000140356B90(&tLocal5);
+    }
+    else
+    {
+        Object_143F7E7A0* pLocal7 = pArg2;
+        Object_143F7E7A0_3 tLocal8;
+        if (sub_00000001403670A0(pLocal7, sub_000000014035B680_Arg(&tLocal8, (void*)"InputMessage", (void*)12)))
+        {
+            Object_143F7E7A0_4* pLocal9 = (Object_143F7E7A0_4*)sub_0000000140699530(pArg2);
+            bool bLocal10 = false;
+            void* pLocal11 = &pArg2->n88;
+            Object_143F7E7A0_5 tLocal12;
+            if (sub_00000001403670A0(pLocal11, sub_000000014035B680_Arg(&tLocal12, (void*)"KeyDown", (void*)7)))
+                bLocal10 = pLocal9->n10 == 27;
+            else
+            {
+                void* pLocal13 = &pArg2->n88;
+                Object_143F7E7A0_6 tLocal14;
+                if (sub_00000001403670A0(pLocal13, sub_000000014035B680_Arg(&tLocal14, (void*)"ControllerActionBegin", (void*)21)) && !sub_000000014158EA50())
+                {
+                    switch (pLocal9->n10)
+                    {
+                    case 6:
+                        sub_00000001415B5F80(pArg1);
+                        ((void(*)())sub_000000014158F900)();
+                        break;
+                    case 19:
+                    case 20:
+                    case 23:
+                        if (!pLocal9->n18)
+                            bLocal10 = true;
+                        break;
+                    case 10:
+                        bLocal10 = sub_00000001415B5DE0(pArg1);
+                    }
+                }
+            }
+            if (bLocal10)
+            {
+                Object_140356B90_in7E7A0 tLocal15;
+                void* pLocal16 = sub_0000000140355A80(&tLocal15, static_cast<const Name_14035B680_Base&>(Name_14035B680((void*)"PanelManager", (void*)12)), static_cast<const Name_14035B680_Base&>(Name_14035B680((void*)"ClosePanel", (void*)10)));
+                UISystem::Broadcast(sub_0000000140390D80(pLocal16, (void*)"AdvancedStatsPanel"));
+                sub_0000000140356B90(&tLocal15);
+                ((void(*)())sub_000000014158F900)();
+            }
+        }
+    }
+    ((Widget_in7E7A0*)pArg1)->OnMessage(pArg2);
+}
+
 
 static void* sub_0000000143F80710(void* pArg1, void* pArg2);
 
@@ -853,4 +982,3 @@ void sub_0000000143F81960(AdvancedStatsPanel* pThis)
     sub_00000001415B5CC0(pThis);
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F7E7A0

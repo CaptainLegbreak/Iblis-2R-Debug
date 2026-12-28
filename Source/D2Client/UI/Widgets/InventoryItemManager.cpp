@@ -4,6 +4,8 @@
 // iblis: std:c++17
 #include <xmmintrin.h>
 #include <new>
+void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
+// iblis: differs the placement form of <new>, by its own signature
 #include "D2Common/CmnAccess.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
@@ -1627,6 +1629,153 @@ void sub_000000014054C890(void* pArg1, void* pArg2, float fArg3, void* pArg4)
 void* sub_000000014054CAE0()
 {
     return sub_000000014054CB00(GetItemInCursor(), 0);
+}
+
+struct Object_1409F4B40;
+struct Object_14054CB00;
+struct Object_14054CB00_1;
+struct Object_14054CB00_2;
+struct Object_14054CB00_3;
+struct Object_14054CB00_4;
+struct Object_14054CB00_5;
+struct Object_14054CB00
+{
+    long long _unk0x00[28];
+};
+struct Object_14054CB00_1
+{
+    unsigned char n00;                  // 0x00
+    char _unk0x01[0xF];
+};
+struct Object_14054CB00_2
+{
+    char _unk0x00[0xC];
+    unsigned char n0C;                  // 0x0C
+    char _unk0x0D[0xB];
+    unsigned char n18;                  // 0x18
+    char _unk0x19[0xB];
+    int n24;                            // 0x24
+    int n28;                            // 0x28
+    char _unk0x2C[0x4];
+};
+struct Object_14054CB00_3
+{
+    long long _unk0x00[1];
+};
+struct Object_14054CB00_4
+{
+    int n00;                            // 0x00
+};
+struct Object_14054CB00_5
+{
+    long long _unk0x00[36];
+};
+
+// 0x000000014054CB00
+void* sub_000000014054CB00(void* pArg1, unsigned char nArg2)
+{
+    void* pLocal1 = 0;
+    if (pArg1 && !sub_00000001406509C0(pArg1))
+    {
+        Object_14054CB00 tLocal2;
+        sub_000000014055CD30(&tLocal2);
+        sub_0000000140554100((Object_14055B990*)(&tLocal2), (UNIT*)pArg1, nArg2);
+        if (nArg2)
+        {
+            if (!sub_00000001405612A0(&tLocal2))
+            {
+                void* pLocal3 = (Object_14054CB00_1*)sub_0000000140560FD0(&tLocal2) + (long long)sub_0000000140562560(&tLocal2);
+                void* pLocal4 = sub_0000000140560FD0(&tLocal2);
+                int nLocal5 = sub_000000014054C850((UNIT*)pArg1);
+                unsigned char nLocal6 = ItemGetInvPage((UNIT*)pArg1);
+                int nLocal7 = UnitGetIdEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 215);
+                int nLocal8 = sub_000000014049F170(0, 0);
+                sub_00000001404825A0(0, -1, -1, 255, nLocal8, nLocal7, nLocal6, nLocal5, pLocal4, pLocal3);
+            }
+            else
+            {
+                if (UnitGetMode((UNIT const*)pArg1) == 2)
+                {
+                    Object_14054CB00_2 tLocal9;
+                    sub_000000014064A870((Object_140656C00*)(&tLocal9), UnitGetInventoryEx((UNIT *)((Object_1409F4B40*)UnitGetControl(UnitGetControlIndex())), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 219), (UNIT*)pArg1);
+                    void* pLocal10 = sub_0000000140560FA0(&tLocal9.n18);
+                    void* pLocal11 = sub_0000000140560FA0(&tLocal9.n0C);
+                    void* pLocal12 = sub_0000000140560FA0(&tLocal9);
+                    sub_0000000140482920(94, tLocal9.n28, tLocal9.n24, -1, 0, 255, pLocal12, (Object_140482920_1*)pLocal11, (Object_140482920_3*)pLocal10);
+                }
+                else
+                {
+                    unsigned char nLocal13 = 0;
+                    Object_14054CB00_3 tLocal14;
+                    sub_0000000140550C10(&tLocal14);
+                    if (sub_0000000140561840(&tLocal14))
+                    {
+                        void* pLocal15 = UnitGetFromId(((Object_14054CB00_4*)sub_0000000140562960(&tLocal14))->n00, 0);
+                        if (pLocal15)
+                        {
+                            void* pLocal16 = UnitGetInventoryEx((UNIT *)((Object_1409F4B40*)pLocal15), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 232);
+                            if (pLocal16)
+                            {
+                                nLocal13 = INVENTORYHasItemTest(pLocal16, pArg1) ? true : false;
+                            }
+                        }
+                    }
+                    int nLocal17 = 0;
+                    unsigned char nLocal18 = (unsigned char)sub_0000000140554BF0(pArg1);
+                    if (nLocal18)
+                    {
+                        nLocal17 = ItemGetBodyLoc((UNIT*)pArg1);
+                    }
+                    else
+                    {
+                        nLocal17 = sub_000000014054C850((UNIT*)pArg1);
+                    }
+                    Object_14054CB00_5 tLocal19;
+                    sub_000000014055CD00(&tLocal19);
+                    if (nLocal18 && nLocal17 == 8)
+                    {
+                        sub_0000000140553BE0(&tLocal19, pArg1, 0, 0);
+                    }
+                    if (!sub_00000001405612A0(&tLocal19))
+                    {
+                        void* pLocal20 = (Object_14054CB00_1*)sub_0000000140560FD0(&tLocal19) + (long long)sub_0000000140562560(&tLocal19);
+                        void* pLocal21 = sub_0000000140560FD0(&tLocal19);
+                        int nLocal22 = sub_000000014049F170(0, 0);
+                        int nLocal23 = sub_000000014049F170(0, 0);
+                        int nLocal24 = UnitGetIdEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 258);
+                        sub_00000001404825A0(3, -1, nLocal24, 255, nLocal23, -1, 255, nLocal22, pLocal21, pLocal20);
+                    }
+                    else
+                    {
+                        int nLocal25 = nLocal13 ? ((Object_14054CB00_4*)sub_0000000140562960(&tLocal14))->n00 : -1;
+                        int nLocal26 = ItemGetInvPage((UNIT*)pArg1);
+                        int nLocal27 = UnitGetIdEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 263);
+                        sub_0000000140481FD0(92, nLocal27, nLocal25, nLocal26, nLocal17);
+                    }
+                    sub_000000014055D660(&tLocal19);
+                    sub_000000014055D6A0(&tLocal14);
+                }
+            }
+            sub_0000000140553760();
+        }
+        else
+        {
+            if (!sub_00000001405612A0(&tLocal2))
+            {
+                void* pLocal28 = (Object_14054CB00_1*)sub_0000000140560FD0(&tLocal2) + (long long)sub_0000000140562560(&tLocal2);
+                void* pLocal29 = sub_0000000140560FD0(&tLocal2);
+                int nLocal30 = UnitGetIdEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 270);
+                sub_00000001404824B0(-1, nLocal30, pLocal29, pLocal28);
+            }
+            else
+            {
+                sub_0000000140481EC0(23, UnitGetIdEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 274));
+            }
+        }
+        pLocal1 = pArg1;
+        sub_000000014055D680(&tLocal2);
+    }
+    return pLocal1;
 }
 
 // 0x000000014054D150
@@ -4693,4 +4842,4 @@ void sub_00000001405626A0(Object_1405626A0* pArg1, Object_1405626A0_1* pArg2)
     }
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x000000014054C4A0, 0x000000014054CA80, 0x000000014054CB00, 0x000000014055DCB0, 0x000000014055DD10
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x000000014054C4A0, 0x000000014054CA80, 0x000000014055DCB0, 0x000000014055DD10

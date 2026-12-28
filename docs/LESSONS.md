@@ -697,3 +697,17 @@ without one, each case has its own. So when only the table differs, a string or 
 - casc's hash is Bob Jenkins's lookup3.c as published, in C (0x14364F680, 0x143650800).
 - **Storm's Archive is C++14, the rest of Storm C++17** (Killshot's hint, tested): every matched function compiled once more under the other standard. Source/Storm/Archive: 206 match only as C++14, none only as C++17,
   443 as both. Source/Storm/Os and Source/Storm/Storm: 31 match only as C++17. Their 24 that match only as C++14 so far are written in a way that hides it; look for the C++17 form there.
+
+## From a C++14 source to a C++17 file
+
+C++17 fixes the order: the called function first, then the arguments; in an assignment the right side first. What was several statements in a C++14 source is often one expression in Blizzard's.
+
+- **10 bytes too long before a call through a pointer** (`mov rax,[x]; mov [y],rax`): don't keep the function pointer in a local. `(*f(x))(a, g(b))`, or a real virtual call on an interface, `((Interface_X*)p)->vf8(...)` (0x14038D9C0, 0x14088DE60).
+- **An argument is copied to a slot nobody reads** when a later argument has a call: the variable's address is taken somewhere in the function. Write `(unsigned short)n` for `*(unsigned short*)&n`, and a union for a struct that is also read as 8 bytes
+  (0x14049D3B0, 0x1404043D0). If nothing takes its address, the call or the `?:` belongs into an `if`/`else` before it (0x1404FB500), or the variable itself into the call: `f(ver, !g(), p->n00)` (0x14060FBD0).
+- **`lea rax,[t]; mov [p],rax; ... call; mov [q],rax; mov rdx,[q]`** is an object made for the argument: a class with a constructor, passed by value (0x14038D9C0, 0x143FCCB90).
+- **`p()[n]` loads p first, `p() + n` loads n first** (0x140479CF0, 0x14054CB00).
+- **An extra `rep movsb` per argument or assignment**: the two types differ. Give both sides the same type; a derived temporary passed as its base is `static_cast<const Base&>(Derived(...))` (0x143F7E7A0, 0x143F79310).
+- **`mov rcx, rax` right after a call, where a member call would keep `this` in a slot**: the operator is a function outside the class, `bool operator!=(const T&, const T&)` (0x1404D1950).
+- **`mov [rcx], al` right after a call, ours keeps al in a slot**: the right side has a cast. Let the callee return the type that is stored (0x14067E6F0).
+

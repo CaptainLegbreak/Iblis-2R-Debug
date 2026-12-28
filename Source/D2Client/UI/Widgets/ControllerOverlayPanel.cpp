@@ -732,4 +732,4 @@ void* sub_00000001406B7CA0(Object_1406B7CA0_1* pArg1, Object_1406B7CA0* pArg2)
     return pArg2;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001406B7B30, 0x00000001406B7BF0
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001406B7B30

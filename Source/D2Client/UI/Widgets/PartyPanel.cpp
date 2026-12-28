@@ -2377,4 +2377,4 @@ void sub_0000000143ED9550(Object_143ED9550* pArg1, Object_143ED9550_1* pArg2)
     pArg1->t5A8 = *pArg2;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143ED93D0, 0x0000000143ED9490
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143ED93D0

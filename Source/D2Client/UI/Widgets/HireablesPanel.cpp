@@ -913,6 +913,52 @@ void sub_000000014069B370(HireablesPanel* pThis, Object_14069B370* pArg2)
     }
 }
 
+struct Object_14069B610_1;
+struct Object_14069B610_2;
+struct Object_14069B610
+{
+    char _unk0x00[0x1C8];
+    Object_14069B610_2* p1C8;           // 0x1C8
+};
+struct Object_14069B610_1
+{
+    char _unk0x00[0x40];
+    void* p40;                          // 0x40
+};
+struct Object_14069B610_2
+{
+    Object_14069B610_1* p00;            // 0x00
+};
+struct Interface_14069B610
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual bool vf8(void* pArg1);
+};
+
+// 0x000000014069B610
+bool sub_000000014069B610(Object_14069B610* pArg1)
+{
+    void* pLocal1 = sub_000000014158F4B0();
+    void* pLocal4;
+    int nLocal5;
+    if (!sub_000000014036B040() && g_0000000149E89AE4 != 2 && pArg1->p1C8 && ((Interface_14069B610*)pArg1->p1C8)->vf8((*(int*)((char*)&pLocal4 + 0) = *(int*)((char*)&pLocal1 + 0), *(int*)((char*)&pLocal4 + 4) = *(int*)((char*)&pLocal1 + 4), pLocal4)))
+    {
+        nLocal5 = 1;
+    }
+    else
+    {
+        nLocal5 = 0;
+    }
+    return *(bool*)&*(unsigned char*)((char*)&nLocal5 + 0);
+}
+
 // 0x000000014069B6C0
 bool sub_000000014069B6C0(HireablesPanel* pThis)
 {
@@ -1389,4 +1435,4 @@ void sub_000000014069E8A0(Object_14069E8A0* pArg1)
     pArg1->p10 = (void*)((long long)pArg1->p10 | 0x8000000000000000ULL);
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140699C00, 0x000000014069A5F0, 0x000000014069B610, 0x000000014069E1C0, 0x000000014069E280
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140699C00, 0x000000014069A5F0, 0x000000014069E1C0

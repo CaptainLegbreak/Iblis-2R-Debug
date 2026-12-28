@@ -3,6 +3,8 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
+void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
+// iblis: differs the placement form of <new>, by its own signature
 #include <intrin.h>
 #include <cmath>
 #include <xmmintrin.h>
@@ -4638,6 +4640,351 @@ void sub_0000000140521920(Object_140521920_3* pArg1)
     sub_0000000140355D20((Object_140355D20*)(&tLocal1));
 }
 
+struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };
+struct Object_1403558F0_in21AB0;
+struct Object_140521AB0;
+struct Object_140521AB0_2;
+struct Object_140521AB0_3;
+struct Object_140521AB0_4;
+struct Object_140521AB0_5;
+struct Object_140521AB0_6;
+struct Object_1403558F0_in21AB0
+{
+    Object_1403558F0_in21AB0(void*);   // 0x00000001403558F0
+    Object_1403558F0_in21AB0(const Object_1403558F0_in21AB0&);
+    void* _unk0x00[38];
+};
+struct Object_140521AB0
+{
+    long long _unk0x00[66];
+};
+struct Object_140521AB0_1
+{
+    char _unk0x00[0x26E8];
+    unsigned char n26E8;                // 0x26E8
+};
+struct Object_140521AB0_2
+{
+    long long _unk0x00[12];
+};
+struct Object_140521AB0_3
+{
+    void* p00;                          // 0x00
+};
+struct Object_140521AB0_4
+{
+    char _unk0x00[0x10];
+    unsigned char n10;                  // 0x10
+};
+struct Object_140521AB0_5
+{
+    char _unk0x00[0x10];
+    unsigned char n10;                  // 0x10
+};
+struct Object_140521AB0_6
+{
+    int n00;                            // 0x00
+    int n04;                            // 0x04
+    unsigned char n08;                  // 0x08
+    char _unk0x09[0x3];
+    unsigned char n0C;                  // 0x0C
+    char _unk0x0D[0x3];
+    unsigned char n10;                  // 0x10
+    char _unk0x11[0x3];
+    unsigned char n14;                  // 0x14
+    char _unk0x15[0x3];
+    unsigned char n18;                  // 0x18
+    unsigned char n19;                  // 0x19
+    unsigned char n1A;                  // 0x1A
+    char _unk0x1B[0x1];
+    unsigned char n1C;                  // 0x1C
+    char _unk0x1D[0x3];
+    unsigned char n20;                  // 0x20
+    char _unk0x21[0x3];
+    unsigned char n24;                  // 0x24
+    char _unk0x25[0x3];
+    unsigned char n28;                  // 0x28
+    char _unk0x29[0x3];
+    float f2C;                          // 0x2C
+    unsigned char n30;                  // 0x30
+    unsigned char n31;                  // 0x31
+    unsigned char n32;                  // 0x32
+    char _unk0x33[0x1];
+    unsigned char n34;                  // 0x34
+    char _unk0x35[0x3];
+    unsigned char n38;                  // 0x38
+    char _unk0x39[0x7];
+    unsigned char n40;                  // 0x40
+    char _unk0x41[0xDF];
+    unsigned char n120;                 // 0x120
+    char _unk0x121[0xDF];
+    unsigned char n200;                 // 0x200
+};
+struct sub_0000000140535250_Vector
+{
+    void sub_0000000140535250();   // 0x0000000140535250
+    void* _unk0x00[1];
+};
+struct Vector_140531BC0_in21AB0
+{
+    Element_140531BC0& operator[](unsigned long long);   // 0x0000000140531BC0
+    void* _unk0x00[1];
+};
+extern unsigned char g_0000000149965121;   // 0x0000000149965121
+extern void* g_0000000149965130;   // 0x0000000149965130
+void* View(Object_14035E5A0*, void*);   // 0x000000014035E6F0
+int DataTablesGetNumSkills(unsigned char);   // 0x00000001404D4850
+unsigned char GuessGameVersion();   // 0x0000000140525FD0
+bool sub_0000000140529FB0(bcErrorRecord*, const char*, const void*, const void*);   // 0x0000000140529FB0
+// iblis: differs its types are the ones of the function below
+void sub_000000014052BD50(void*, void*, Object_14052BD50_2*);   // 0x000000014052BD50
+bool sub_000000014052CBF0(void*, void*, void*, int);   // 0x000000014052CBF0
+unsigned char sub_000000014052CEF0(void*, void*, float*, int);   // 0x000000014052CEF0
+void* sub_0000000140530090(Object_140530090*);   // 0x0000000140530090
+void sub_0000000140530DF0(void*);   // 0x0000000140530DF0
+float sub_0000000140535100(float);   // 0x0000000140535100
+void sub_0000000140535770(Object_140535770_1*, void*);   // 0x0000000140535770
+bool sub_00000001419C9270(FJSONUtils*, Object_1403558F0_in21AB0);   // 0x00000001419C9270
+// iblis: differs its types are the ones of the function below
+struct Object_140531E20_1_in21AB0;
+struct Object_140531E20_2_in21AB0;
+struct Object_140531E20_3_in21AB0;
+struct Object_140531E20_1_in21AB0
+{
+    char _unk0x00[0x26E8];
+    unsigned char n26E8;                // 0x26E8
+};
+struct Object_140531E20_2_in21AB0
+{
+    char _unk0x00[0x4];
+    unsigned char n04;                  // 0x04
+};
+struct Object_140531E20_3_in21AB0
+{
+    int n00;                            // 0x00
+};
+
+// 0x0000000140521AB0
+void sub_0000000140521AB0(Object_140521AB0_1* pArg1)
+{
+    g_0000000149965121 = 0;
+    unsigned char nLocal1 = GuessGameVersion();
+    Object_140521AB0 tLocal2;
+    sub_0000000140530090((Object_140530090*)(&tLocal2));
+    ((sub_0000000140535250_Vector*)(&pArg1->n26E8))->sub_0000000140535250();
+    int nLocal3 = sub_0000000140535AC0(&pArg1->n26E8);
+    for (; nLocal3 < DataTablesGetNumSkills(nLocal1); ++nLocal3)
+    {
+        void* pLocal4 = &pArg1->n26E8;
+        sub_0000000140535770((Object_140535770_1*)pLocal4, &tLocal2);
+    }
+    Object_140521AB0_2 tLocal5;
+    sub_0000000140354060((Object_140354060*)(&tLocal5), 0, (void*)1024, 0);
+    if (sub_00000001419C9270((FJSONUtils*)(&tLocal5), Object_1403558F0_in21AB0(g_0000000149965130)))
+    {
+        void* pLocal6;
+        sub_000000014035CE50(&tLocal5, &pLocal6, (void*)"controllerskilldata");
+        void* pLocal8;
+        void* pLocal7 = &pLocal8;
+        void* pLocal9;
+        if (sub_0000000140357070(&pLocal6, ((Object_140521AB0_3*)sub_00000001403541B0((void**)pLocal7, (void**)View((Object_14035E5A0*)(&tLocal5), &pLocal9)))->p00))
+        {
+            void* pLocal10 = &((Object_140521AB0_4*)sub_00000001403574D0(&pLocal6))->n10;
+            void* pLocal11;
+            sub_000000014044D900(pLocal10, &pLocal11);
+            Object_140521AB0_5* pLocal12 = (Object_140521AB0_5*)sub_0000000140450A00(&pLocal11);
+            for (; pLocal12 != sub_0000000140450BA0(&pLocal11); pLocal12 = (Object_140521AB0_5*)(&pLocal12->n10))
+            {
+                int nLocal13;
+                sub_000000014052CBF0(pLocal12, (void*)"id", &nLocal13, 0);
+#line 407 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
+                if (BC_VERIFY_WITH(nLocal13 >= 0 && nLocal13 < DataTablesGetNumSkills(nLocal1), "(index >= 0 && index < DataTablesGetNumSkills(ver))", "\"The skill index %i is invalid. Skipping loading this skill data\"\0index\0", sub_0000000140529620, "The skill index %i is invalid. Skipping loading this skill data", &nLocal13))
+                {
+                    int nLocal14 = 0;
+                    sub_000000014052CBF0(pLocal12, (void*)"usageType", &nLocal14, 1);
+#line 411 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
+                    if (BC_VERIFY_WITH(nLocal14 < 6, "(usageType < SKILL_USAGE_TYPE_MAX)", "\"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.\"\0index\0usageType\0", sub_0000000140529FB0, "The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.", &nLocal13, &nLocal14))
+                    {
+                        int nLocal15 = nLocal14;
+                        void* pLocal16 = &pArg1->n26E8;
+                        ((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal16)->operator[]((long long)nLocal13))->n00 = nLocal15;
+                    }
+                    void* pLocal17 = &pArg1->n26E8;
+                    sub_000000014052CBF0(pLocal12, (void*)"targetGroup", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal17)->operator[]((long long)nLocal13))->n04, 1);
+                    void* pLocal18 = &pArg1->n26E8;
+#line 417 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
+                    if (!BC_VERIFY_SAY(((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal18)->operator[]((long long)nLocal13))->n04 < 9, (&c0 = *(Object_140531E20_3_in21AB0*)(&nLocal13), &c1 = *(Object_140531E20_1_in21AB0*)pArg1), "(m_customSkillData[index].targetGroupIndex < TargetingController::TARGET_GROUP_TYPE_COUNT)", "\"The skill %i is set to an invalid targetGroupIndex value %i. Defaulting to no target group type.\"\0index\0m_customSkillData[index].targetGroupIndex\0", void* pLocal1 = &(&c1)->n26E8; void* pLocal2 = &((Object_140531E20_2_in21AB0*)&((Vector_140531BC0_in21AB0*)pLocal1)->operator[]((long long)(&c0)->n00))->n04; void* pLocal3 = (&c0); return sub_000000014052A2D0(&record, (void*)"The skill %i is set to an invalid targetGroupIndex value %i. Defaulting to no target group type.", pLocal3, pLocal2);))
+                    {
+                        void* pLocal19 = &pArg1->n26E8;
+                        ((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal19)->operator[]((long long)nLocal13))->n04 = -1;
+                    }
+                    void* pLocal20 = &pArg1->n26E8;
+                    sub_000000014052CEF0(pLocal12, (void*)"defaultTargetDistance", (float*)(&((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal20)->operator[]((long long)nLocal13))->n08), 1);
+                    void* pLocal21 = &pArg1->n26E8;
+                    sub_000000014052CEF0(pLocal12, (void*)"acceptableDistanceOffset", (float*)(&((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal21)->operator[]((long long)nLocal13))->n0C), 1);
+                    void* pLocal22 = &pArg1->n26E8;
+                    sub_000000014052CFF0(pLocal12, (void*)"useSkillScaledValueAsDefaultDist", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal22)->operator[]((long long)nLocal13))->n10, 1);
+                    void* pLocal23 = &pArg1->n26E8;
+                    sub_000000014052CBF0(pLocal12, (void*)"skillLevelLimitsScaledValueAsDefault", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal23)->operator[]((long long)nLocal13))->n14, 1);
+                    void* pLocal24 = &pArg1->n26E8;
+                    sub_000000014052CFF0(pLocal12, (void*)"alwaysIgnoreTarget", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal24)->operator[]((long long)nLocal13))->n18, 1);
+                    void* pLocal25 = &pArg1->n26E8;
+                    sub_000000014052CFF0(pLocal12, (void*)"ignoreTargetOnHold", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal25)->operator[]((long long)nLocal13))->n19, 1);
+                    void* pLocal26 = &pArg1->n26E8;
+                    sub_000000014052CFF0(pLocal12, (void*)"skillUsesDocking", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal26)->operator[]((long long)nLocal13))->n1A, 1);
+                    void* pLocal27 = &pArg1->n26E8;
+                    sub_000000014052CBF0(pLocal12, (void*)"meleeRangeAdjustor", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal27)->operator[]((long long)nLocal13))->n1C, 1);
+                    void* pLocal28 = &pArg1->n26E8;
+                    sub_000000014052CFF0(pLocal12, (void*)"toggleSlotState", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal28)->operator[]((long long)nLocal13))->n20, 1);
+                    void* pLocal29 = &pArg1->n26E8;
+                    sub_000000014052CBF0(pLocal12, (void*)"tapWindowMS", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal29)->operator[]((long long)nLocal13))->n24, 1);
+                    void* pLocal30 = &pArg1->n26E8;
+                    sub_000000014052CEF0(pLocal12, (void*)"maxTargetDistance", (float*)(&((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal30)->operator[]((long long)nLocal13))->n28), 1);
+                    void* pLocal31 = &pArg1->n26E8;
+                    sub_000000014052CEF0(pLocal12, (void*)"maxTargetAngleOffset", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal31)->operator[]((long long)nLocal13))->f2C, 1);
+                    void* pLocal32 = &pArg1->n26E8;
+                    float fLocal33 = sub_0000000140535100(((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal32)->operator[]((long long)nLocal13))->f2C);
+                    void* pLocal34 = &pArg1->n26E8;
+                    ((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal34)->operator[]((long long)nLocal13))->f2C = fLocal33;
+                    void* pLocal35 = &pArg1->n26E8;
+                    sub_000000014052CFF0(pLocal12, (void*)"useSkillScaledValueAsMaxDist", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal35)->operator[]((long long)nLocal13))->n30, 1);
+                    void* pLocal36 = &pArg1->n26E8;
+                    sub_000000014052CFF0(pLocal12, (void*)"useStickyFreeTarget", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal36)->operator[]((long long)nLocal13))->n31, 1);
+                    void* pLocal37 = &pArg1->n26E8;
+                    sub_000000014052CDF0(pLocal12, (void*)"holdRumbleDelayMS", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal37)->operator[]((long long)nLocal13))->n38, 1);
+                    void* pLocal38 = &pArg1->n26E8;
+                    sub_000000014052CBF0(pLocal12, (void*)"skillQueueDeadzoneMS", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal38)->operator[]((long long)nLocal13))->n34, 1);
+                    int nLocal39 = 0;
+                    sub_000000014052CCF0(pLocal12, (void*)"validationFlags", &nLocal39, 1);
+                    void* pLocal40 = &pArg1->n26E8;
+                    ((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal40)->operator[]((long long)nLocal13))->n32 = *(unsigned char*)((char*)&nLocal39 + 0);
+                    void* pLocal41 = &pArg1->n26E8;
+                    sub_000000014052BA50(pLocal12, (void*)"SkillUseRumble", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal41)->operator[]((long long)nLocal13))->n40);
+                    void* pLocal42 = &pArg1->n26E8;
+                    sub_000000014052BA50(pLocal12, (void*)"SkillSpecial1Rumble", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal42)->operator[]((long long)nLocal13))->n120);
+                    void* pLocal43 = &pArg1->n26E8;
+                    sub_000000014052BD50(pLocal12, (void*)"TriggerParams", (Object_14052BD50_2*)(&((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal43)->operator[]((long long)nLocal13))->n200));
+                }
+            }
+            sub_0000000140444B00(&pLocal11);
+        }
+    }
+    sub_0000000140355D20((Object_140355D20*)(&tLocal5));
+    sub_0000000140530DF0(&tLocal2);
+}
+
+struct Element_140531960;
+struct Object_1405224A0;
+struct Object_1405224A0_2;
+struct Object_1405224A0_3;
+struct Element_140531960;
+struct Object_1405224A0_5;
+struct Object_1405224A0
+{
+    void* p00;                          // 0x00
+};
+struct Object_1405224A0_1
+{
+    char _unk0x00[0x1F14];
+    unsigned char n1F14;                // 0x1F14
+};
+struct Object_1405224A0_2
+{
+    char _unk0x00[0x10];
+    unsigned char n10;                  // 0x10
+};
+struct Object_1405224A0_3
+{
+    char _unk0x00[0x10];
+    unsigned char n10;                  // 0x10
+};
+struct Element_140531960
+{
+    int n00 = 0x1000;                   // 0x00
+    int n04 = -1;                       // 0x04
+    int n08 = -1;                       // 0x08
+};
+struct Object_1405224A0_5
+{
+    int _unk0x00[3];
+};
+struct Array_140531960
+{
+    Element_140531960& operator[](unsigned long long);   // 0x0000000140531960
+    void* _unk0x00[1];
+};
+namespace Owner_14083F040 { 
+void* sub_00000001403FFE80(void*, void*);   // 0x00000001403FFE80
+// iblis: differs the records it takes are written out in this unit
+}
+
+// 0x00000001405224A0
+void sub_00000001405224A0(Object_1405224A0_1* pArg1, void* pArg2)
+{
+    void* pLocal1;
+    sub_00000001403FF7F0((Object_1403FF7F0*)pArg2, &pLocal1, (void*)"controllerSkillButtonMapping");
+    void* pLocal3;
+    void* pLocal2 = &pLocal3;
+    void* pLocal4;
+    if (sub_0000000140357070(&pLocal1, ((Object_1405224A0*)sub_00000001403541B0((void**)pLocal2, (void**)Owner_14083F040::sub_00000001403FFE80(pArg2, &pLocal4)))->p00))
+    {
+        void* pLocal5 = &pArg1->n1F14;
+        Element_140531960 tLocal6 = {};
+        sub_00000001405354A0((Object_1405354A0*)pLocal5, &tLocal6);
+        void* pLocal7 = &((Object_1405224A0_2*)sub_00000001403574D0(&pLocal1))->n10;
+        void* pLocal9;
+        void* pLocal8 = sub_000000014044D900(pLocal7, &pLocal9);
+        void* pLocal10 = sub_0000000140531860((void**)pLocal8, sub_000000014370A5D0() == 0x1000 ? 0 : 1);
+        sub_0000000140444B00(&pLocal9);
+        void* pLocal11;
+        sub_000000014044D900(pLocal10, &pLocal11);
+        void* pLocal12 = &pLocal11;
+        Object_1405224A0_3* pLocal13 = (Object_1405224A0_3*)sub_0000000140450A00(pLocal12);
+        void* pLocal14 = sub_0000000140450BA0(pLocal12);
+        for (; pLocal13 != pLocal14; pLocal13 = (Object_1405224A0_3*)(&pLocal13->n10))
+        {
+            void* pLocal15 = pLocal13;
+            Element_140531960 tLocal16 = {};
+            int nLocal17 = -1;
+            sub_000000014052CBF0(pLocal15, (void*)"controllerButton", &nLocal17, 1);
+            switch (nLocal17)
+            {
+            case 0:
+                tLocal16.n00 = 0x1000;
+                break;
+            case 1:
+                tLocal16.n00 = 0x2000;
+                break;
+            case 2:
+                tLocal16.n00 = 0x4000;
+                break;
+            case 3:
+                tLocal16.n00 = 0x8000;
+                break;
+            case 4:
+                tLocal16.n00 = 512;
+                break;
+            case 5:
+                tLocal16.n00 = 0x800;
+                break;
+            default:
+#line 287 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
+                BC_ASSERT_TEXT(false, "false", "Controller keys for skill button bindings must be either A, B, X, Y, R1, or R2, please check data");
+            }
+            int nLocal18 = -1;
+            sub_000000014052CBF0(pLocal15, (void*)"skillButton", &nLocal18, 1);
+            tLocal16.n04 = nLocal18;
+            int nLocal19 = -1;
+            sub_000000014052CBF0(pLocal15, (void*)"altSkillButton", &nLocal19, 1);
+            tLocal16.n08 = nLocal19;
+            void* pLocal20 = &pArg1->n1F14;
+            ((Array_140531960*)pLocal20)->operator[]((long long)nLocal17) = tLocal16;
+        }
+        sub_0000000140444B00(&pLocal11);
+    }
+    ((sub_00000001403FF9C0_Value*)pArg2)->sub_00000001403FF9C0_Value::~sub_00000001403FF9C0_Value();
+}
+
 // 0x00000001405227E0
 void sub_00000001405227E0(Object_1405227E0_5* pArg1, void* pArg2)
 {
@@ -6135,6 +6482,16 @@ static void* sub_000000014052DFB0(void* pArg1, Object_14052DFB0* pArg2, void* pA
     return pArg1;
 }
 
+typedef void (*Fn_14052E110_in2E110)(void*, void*);
+
+// 0x000000014052E110
+void sub_000000014052E110(Fn_14052E110_in2E110 pArg1, void* pArg2, void* pArg3)
+{
+    void* pLocal1 = *(void**)sub_000000014052E020(pArg2);
+    void* pLocal2;
+    pArg1(pLocal1, (pLocal2 = sub_00000001405038F0(pArg3), pLocal2));
+}
+
 // 0x000000014052E180
 void* sub_000000014052E180(void* pArg1, void* pArg2)
 {
@@ -7064,4 +7421,4 @@ void sub_0000000140535770(Object_140535770_1* pArg1, void* pArg2)
     ++pArg1->n08;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x000000014051DCC0, 0x0000000140521AB0, 0x00000001405224A0, 0x00000001405247A0, 0x00000001405256A0, 0x000000014052E110, 0x0000000140530D10, 0x0000000140531960, 0x00000001405319C0, 0x0000000140531AA0, 0x0000000140531B00, 0x0000000140531B60, 0x0000000140531BC0, 0x0000000140535250
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x000000014051DCC0, 0x00000001405247A0, 0x00000001405256A0, 0x0000000140530D10, 0x0000000140531960, 0x00000001405319C0, 0x0000000140531AA0, 0x0000000140531B00, 0x0000000140531B60, 0x0000000140531BC0, 0x0000000140535250

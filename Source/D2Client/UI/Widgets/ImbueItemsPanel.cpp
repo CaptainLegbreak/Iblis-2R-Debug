@@ -232,6 +232,139 @@ static void sub_00000001406989D0();
 static void sub_0000000140698A20();
 
 
+
+typedef bool (*Fn_1406972D0)(void*, void*);
+struct Object_1406972D0_1;
+struct Object_1406972D0_2;
+struct Object_1406972D0_3;
+struct Object_1406972D0_4;
+struct Object_1406972D0_5;
+struct Widget_in972D0;
+struct Object_1406972D0_5
+{
+    char _unk0x00[0x40];
+    Fn_1406972D0 p40;                       // 0x40
+};
+struct Object_1406972D0_4
+{
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+};
+struct Object_1406972D0_3
+{
+    char _unk0x00[0x4];
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    char _unk0x0C[0x4];
+    int n10;                                // 0x10
+};
+struct Object_1406972D0_2
+{
+    char _unk0x00[0x90];
+};
+struct Object_1406972D0_1
+{
+    char _unk0x00[0x90];
+};
+struct Object_1406972D0
+{
+    char _unk0x00[0x88];
+    unsigned char n88;                      // 0x88
+};
+struct D2UIWidgetStrc
+{
+    Object_1406972D0_5* pVTable;            // 0x00
+};
+struct Widget_in972D0
+{
+    void OnMessage(void*);   // 0x00000001415B04B0
+};
+void* Str_14035B680(void*, void*, void*);   // 0x000000014035B680
+void sub_00000001406985D0(void*);   // 0x00000001406985D0
+
+struct Interface_1406972D0
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual bool vf8(void* pArg1);
+};
+
+// 0x00000001406972D0
+void sub_00000001406972D0(D2UIWidgetStrc* pArg1, Object_1406972D0* pArg2)
+{
+    bool bLocal1 = false;
+    Object_1406972D0* pLocal2 = pArg2;
+    Object_1406972D0_1 tLocal3;
+    if (sub_00000001403670A0(pLocal2, Str_14035B680(&tLocal3, (void*)"ImbueItemPanelMessage", (void*)21)))
+    {
+        switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
+        {
+        case 0xB85774DC5D18FF0FULL:
+            sub_00000001406985D0(pArg1);
+            bLocal1 = true;
+            break;
+        case 0x5E8250FB85D64C23ULL:
+            sub_0000000140698970();
+            bLocal1 = true;
+            break;
+        default:
+#line 336 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ImbueItemsPanel.cpp"
+            BC_ASSERT(false, "Unknown imbue panel message");
+        }
+    }
+    else
+    {
+        Object_1406972D0* pLocal4 = pArg2;
+        Object_1406972D0_2 tLocal5;
+        if (sub_00000001403670A0(pLocal4, Str_14035B680(&tLocal5, (void*)"InputMessage", (void*)12)))
+        {
+            Object_1406972D0_3* pLocal6 = (Object_1406972D0_3*)sub_0000000140699530(pArg2);
+            Object_1406972D0_4 tLocal8;
+            int nLocal9;
+            switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
+            {
+            case 0x2D5172CAC7C938CULL:
+            case 0xBDF8DAFF2E44666FULL:
+                if (!((Interface_1406972D0*)pArg1)->vf8((tLocal8.n00 = pLocal6->n04, tLocal8.n04 = pLocal6->n08, (void*)*(long long*)&tLocal8)) && (unsigned long long)sub_0000000140699920(sub_000000014158F8B0()) != (unsigned long long)sub_000000014158F7B0(1))
+                    bLocal1 = true;
+                break;
+            case 0x1E439768F7DD4594ULL:
+                if (!sub_000000014158EA50())
+                {
+                    switch (pLocal6->n10)
+                    {
+                    case 5:
+                        sub_00000001415B5F80(pArg1);
+                        bLocal1 = true;
+                        break;
+                    case 23:
+                        if (sub_0000000140536D40() != 5)
+                        {
+                            sub_0000000140698970();
+                            bLocal1 = true;
+                        }
+                    }
+                }
+                break;
+            case 0x4969A1819CF7201AULL:
+                nLocal9 = *(int*)sub_0000000140699560(pArg2);
+                bLocal1 = nLocal9 == 59 || sub_00000001404D5100(nLocal9);
+            }
+        }
+    }
+    if (bLocal1)
+    {
+        ((void(*)())sub_000000014158F900)();
+        return;
+    }
+    ((Widget_in972D0*)pArg1)->OnMessage(pArg2);
+}
 // 0x00000001406975D0
 void sub_00000001406975D0(ImbueItemsPanel* pThis)
 {
@@ -662,4 +795,4 @@ void* Object_1406998B0(ImbueItemsPanel* pThis, void* pArg2, void* pArg3)
     return (Object_140699610*)pThis;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001406972D0, 0x00000001406997F0
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001406997F0

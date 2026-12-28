@@ -698,4 +698,4 @@ void* sub_0000000143EF37A0(FocusableWidget* pThis, void* pArg2)
     return Erase(&pThis->n460, pArg2);
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143EF3630, 0x0000000143EF36F0
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143EF3630

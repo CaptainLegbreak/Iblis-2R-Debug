@@ -4,6 +4,8 @@
 // iblis: std:c++17
 #include <cstring>
 #include <new>
+void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
+// iblis: differs the placement form of <new>, by its own signature
 #include <intrin.h>
 #include "D2UI/UISystem.h"
 #include "bc/assert.h"
@@ -3169,6 +3171,34 @@ static void sub_0000000140415660(void* pArg1)
     sub_0000000140415690(*(void**)sub_000000014041BA30(&tLocal1, &pArg1));
 }
 
+struct Buffer_14041C250
+{
+    Buffer_14041C250();   // 0x000000014041C250
+    ~Buffer_14041C250() {}
+    char a00[0x28];
+};
+struct Object_140415800
+{
+    int n00;
+    int n04;
+    Buffer_14041C250 t08;
+    Buffer_14041C250 t30;
+    Buffer_14041C250 t58;
+    Buffer_14041C250 t80;
+    Object_140415800* pNext;
+};
+void* operator new(unsigned long long);   // 0x00000001437D54F0
+
+// 0x0000000140415800
+void* sub_0000000140415800(int nArg1)
+{
+    Object_140415800* pLocal1 = new Object_140415800{};
+    pLocal1->n00 = nArg1;
+    pLocal1->pNext = (Object_140415800*)g_0000000149D3D4B0;
+    g_0000000149D3D4B0 = pLocal1;
+    return pLocal1;
+}
+
 // 0x0000000140415910
 static void* sub_0000000140415910(int nArg1)
 {
@@ -4489,4 +4519,4 @@ void* sub_0000000140420B80(void* pArg1)
     return (void*)0x7FFFFFFFFFFFFFF;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140415800, 0x000000014041B8C0, 0x000000014041C860, 0x000000014041CC50, 0x000000014041DEA0, 0x0000000140420E90
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x000000014041B8C0, 0x000000014041C860, 0x000000014041CC50, 0x000000014041DEA0, 0x0000000140420E90

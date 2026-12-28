@@ -3,6 +3,8 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
+void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
+// iblis: differs the placement form of <new>, by its own signature
 #include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
@@ -3764,7 +3766,7 @@ static int sub_00000001409DFB20(UNIT* pArg1, int nArg2);
 static int SKILLS_IsPointOutsideTown(void* pArg1, int nArg2, int nArg3);
 static bool sub_00000001409E2DF0(void* pArg1, Object_1409E2DF0* pArg2, Object_1409E2DF0_1* pArg3);
 void sub_00000001409E3970(Object_1409E3970* pArg1, Object_1409E3970* pArg2, unsigned char nArg3);
-void* sub_00000001409E3E40(void** pArg1, long long nArg2, long long nArg3, void* pArg4, void* pArg5);
+void* sub_00000001409E3E40(void** pArg1, long long nArg2, long long nArg3, void* pArg4, unsigned char nArg5);
 void sub_00000001409E4470(Object_1409E4470* pArg1, Object_1409E4470* pArg2, unsigned char nArg3);
 
 
@@ -8210,17 +8212,48 @@ void sub_00000001409E3D90(void* pArg1)
 }
 
 // 0x00000001409E3E40
-void* sub_00000001409E3E40(void** pArg1, long long nArg2, long long nArg3, void* pArg4, void* pArg5)
+void* sub_00000001409E3E40(void** pArg1, long long nArg2, long long nArg3, void* pArg4, unsigned char nArg5)
 {
     while (nArg3 > nArg2)
     {
         long long nLocal1 = nArg3 - 1 >> 1;
-        if (!sub_00000001409E2DF0(&pArg5, (Object_1409E2DF0*)(&pArg1[nLocal1]), (Object_1409E2DF0_1*)pArg4))
+        if (!sub_00000001409E2DF0(&nArg5, (Object_1409E2DF0*)(&pArg1[nLocal1]), (Object_1409E2DF0_1*)pArg4))
             break;
         sub_00000001409E4A10((Object_1409E4A10*)(&pArg1[nArg3]), (Object_1409E4A10_1*)(sub_00000001409E4460(&pArg1[nLocal1])));
         nArg3 = nLocal1;
     }
     return sub_00000001409E4A10((Object_1409E4A10*)(&pArg1[nArg3]), (Object_1409E4A10_1*)(sub_00000001409E4460(pArg4)));
+}
+
+struct Object_1409E4110;
+struct Object_1409E4110
+{
+    char _unk0x00[1];
+};
+
+// 0x00000001409E4110
+void* sub_00000001409E4110(void* pArg1, long long nArg2, long long nArg3, void* pArg4, void* pArg5)
+{
+    void* pLocal1 = (void*)nArg2;
+    long long nLocal2 = nArg2 * 2 + 2;
+    while (nLocal2 < nArg3)
+    {
+        if (sub_00000001409E2DF0(&pArg5, (Object_1409E2DF0*)((void**)pArg1 + (nLocal2)), (Object_1409E2DF0_1*)((char*)pArg1 + -8 + nLocal2 * 8)))
+        {
+            --nLocal2;
+        }
+        sub_00000001409E4A10((Object_1409E4A10*)((void**)pArg1 + (nArg2)), (Object_1409E4A10_1*)sub_00000001409E4460((void**)pArg1 + (nLocal2)));
+        nArg2 = nLocal2;
+        nLocal2 = nArg2 * 2 + 2;
+    }
+    if (nLocal2 == nArg3)
+    {
+        sub_00000001409E4A10((Object_1409E4A10*)((void**)pArg1 + (nArg2)), (Object_1409E4A10_1*)sub_00000001409E4460((char*)pArg1 + -8 + nLocal2 * 8));
+        nArg2 = nLocal2 - 1;
+    }
+    unsigned char nLocal3 = *(unsigned char*)&pArg5;
+    void* pLocal4 = sub_00000001409E4460(pArg4);
+    return sub_00000001409E3E40((void**)pArg1, (long long)pLocal1, nArg2, pLocal4, nLocal3);
 }
 
 // 0x00000001409E4400

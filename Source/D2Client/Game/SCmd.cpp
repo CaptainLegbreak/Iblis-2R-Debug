@@ -4,6 +4,8 @@
 // iblis: std:c++17
 #include <cstring>
 #include <new>
+void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
+// iblis: differs the placement form of <new>, by its own signature
 #include "bc/assert.h"
 #include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
@@ -6353,6 +6355,133 @@ void Handle_SCMD_UNITSTATE_ON_EX(Object_1404FB470* pArg1)
     PLRSKILLS_StartClientState(pLocal2, nLocal3);
 }
 
+struct D2ClientGlobalsStrc;
+struct Object_1404FB500_2;
+struct Object_1404FB500_2
+{
+    char _unk0x00[0x4];
+    unsigned char an04[1];                  // 0x04
+    char _unk0x05[0x3];
+    unsigned char n08;                      // 0x08
+    unsigned char n09;                      // 0x09
+};
+struct D2ClientGlobalsStrc
+{
+    char _unk0x00[0x9CF];
+    unsigned char n9CF;                     // 0x9CF
+};
+
+// 0x00000001404FB500
+void sub_00000001404FB500(Object_1404FB500* pArg1)
+{
+    Object_1404FB500* pLocal1 = pArg1;
+    void* pLocal2 = UnitGetFromId(pLocal1->n05, pLocal1->n01);
+    if (!pLocal2)
+    {
+        DebugTrace((char const*)"WARNING: sSCmd_UnitStateOnValEx, Attempt to change state on a unit the client doesn't have!  Type: %d, Id: %u\n", pLocal1->n01, pLocal1->n05);
+        return;
+    }
+    int nLocal3 = pLocal1->n03;
+    PLRSKILLS_BeginState(pLocal2, nLocal3);
+    D2BitBufferStrc tLocal4;
+    D2BitBufferStrc* pLocal5 = &tLocal4;
+    BITMANIP_Initialize(pLocal5, &pLocal1->n09, (__int64)((void*)((unsigned long long)(unsigned int)pLocal1->n02 - 9)));
+    void* pLocal6 = nullptr;
+    int nLocal7 = BITMANIP_Read(pLocal5, (void*)9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12BE);
+    unsigned char nLocal8 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
+    while (nLocal7 < 511)
+    {
+        Object_1404FB500_2* pLocal9 = (Object_1404FB500_2*)DataTablesGetItemStatCost(nLocal8, nLocal7);
+        if (!pLocal9)
+        {
+            DebugTrace((char const*)"WARNING: sSCmd_UnitStateOnValEx, Attempt to set an invalid stat!  Type: %d, Id: %u, Stat: %d\n", pLocal1->n01, pLocal1->n05, nLocal7);
+            return;
+        }
+        (void)(pLocal9->n08 > 0 || (_wassert((wchar_t const*)L"ptStat->bSendBits > 0", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12CA), 0));
+        if (pLocal9->n08 <= 0)
+        {
+            DebugTrace((char const*)"WARNING: sSCmd_UnitStateOnValEx, Attempt to set an invalid stat!  Type: %d, Id: %u, Stat: %d\n", pLocal1->n01, pLocal1->n05, nLocal7);
+            return;
+        }
+        short nLocal10 = 0;
+        if (pLocal9->n09 > 0)
+            nLocal10 = BITMANIP_ReadSigned(pLocal5, (void*)(unsigned long long)(unsigned int)pLocal9->n09, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12D5);
+        int nValue;
+        if (pLocal9->n08 < 32 && pLocal9->an04[0] & gdwBitMasks[1])
+            nValue = BITMANIP_ReadSigned(pLocal5, (void*)(unsigned long long)(unsigned int)pLocal9->n08, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12DA);
+        else
+            nValue = BITMANIP_Read(pLocal5, (void*)(unsigned long long)(unsigned int)pLocal9->n08, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12DE);
+        pLocal6 = PLRSKILLS_SetStateStat(pLocal2, pLocal6, nLocal3, nLocal7, nValue, nLocal10);
+        nLocal7 = BITMANIP_Read(pLocal5, (void*)9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12E2);
+    }
+    PLRSKILLS_StartClientState(pLocal2, nLocal3);
+}
+
+struct Object_1404FB890_2;
+struct Object_1404FB890_2
+{
+    char _unk0x00[0x4];
+    unsigned char an04[1];                  // 0x04
+    char _unk0x05[0x3];
+    unsigned char n08;                      // 0x08
+    unsigned char n09;                      // 0x09
+};
+
+// 0x00000001404FB890
+void sub_00000001404FB890(Object_1404FB890* pArg1)
+{
+    Object_1404FB890* pLocal1 = pArg1;
+    void* pLocal2 = UnitGetFromId(pLocal1->n02, pLocal1->n01);
+    if (!pLocal2)
+    {
+        DebugTrace((char const*)"WARNING: sSCmd_UnitStateAllEx, Attempt to change state on a unit the client doesn't have!  Type: %d, Id: %u\n", pLocal1->n01, pLocal1->n02);
+        return;
+    }
+    void* pLocal3 = (void*)1;
+    D2BitBufferStrc tLocal4;
+    D2BitBufferStrc* pLocal5 = &tLocal4;
+    BITMANIP_Initialize(pLocal5, &pLocal1->n07, (__int64)((void*)((unsigned long long)(unsigned int)pLocal1->n06 - 7)));
+    unsigned char nLocal6 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
+    int nLocal7 = BITMANIP_Read(pLocal5, (void*)9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1315);
+    while (nLocal7 < 511)
+    {
+        PLRSKILLS_BeginState(pLocal2, nLocal7);
+        int nLocal8 = BITMANIP_Read(pLocal5, (void*)1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x131A);
+        if (nLocal8 != 0)
+        {
+            void* pLocal9 = nullptr;
+            int nLocal10 = BITMANIP_Read(pLocal5, (void*)9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x131E);
+            while (nLocal10 < 511)
+            {
+                Object_1404FB890_2* pLocal11 = (Object_1404FB890_2*)DataTablesGetItemStatCost(nLocal6, nLocal10);
+                if (!pLocal11)
+                {
+                    DebugTrace((char const*)"WARNING: sSCmd_UnitStateAllEx, Attempt to set an invalid stat!  Type: %d, Id: %u, Stat: %d\n", pLocal1->n01, pLocal1->n02, nLocal10);
+                    return;
+                }
+                (void)(pLocal11->n08 > 0 || (_wassert((wchar_t const*)L"ptStat->bSendBits > 0", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1329), 0));
+                if (pLocal11->n08 <= 0)
+                {
+                    DebugTrace((char const*)"WARNING: sSCmd_UnitStateOnValEx, Attempt to set an invalid stat!  Type: %d, Id: %u, Stat: %d\n", pLocal1->n01, pLocal1->n02, nLocal10);
+                    return;
+                }
+                short nLocal12 = 0;
+                if (pLocal11->n09 > 0)
+                    nLocal12 = BITMANIP_ReadSigned(pLocal5, (void*)(unsigned long long)(unsigned int)pLocal11->n09, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1334);
+                int nValue;
+                if (pLocal11->n08 < 32 && pLocal11->an04[0] & gdwBitMasks[1])
+                    nValue = BITMANIP_ReadSigned(pLocal5, (void*)(unsigned long long)(unsigned int)pLocal11->n08, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1339);
+                else
+                    nValue = BITMANIP_Read(pLocal5, (void*)(unsigned long long)(unsigned int)pLocal11->n08, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x133D);
+                pLocal9 = PLRSKILLS_SetStateStat(pLocal2, pLocal9, nLocal7, nLocal10, nValue, nLocal12);
+                nLocal10 = BITMANIP_Read(pLocal5, (void*)9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1341);
+            }
+        }
+        PLRSKILLS_StartClientState(pLocal2, nLocal7);
+        nLocal7 = BITMANIP_Read(pLocal5, (void*)9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1346);
+    }
+}
+
 // 0x00000001404FBC10
 void sSCmd_HealthUpdate(Object_1404FBC10* pArg1)
 {
@@ -7841,4 +7970,4 @@ void* sub_000000014050A800(Object_14050A800* pArg1)
     return (void*)(pArg1->n08 - pArg1->n00);
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140501E20, 0x00000001405052C0, 0x0000000140505370, 0x00000001405054B0, 0x0000000140505520, 0x000000014050A880, 0x00000001404FB500, 0x00000001404FB890
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140501E20, 0x00000001405052C0, 0x0000000140505370, 0x00000001405054B0, 0x0000000140505520, 0x000000014050A880

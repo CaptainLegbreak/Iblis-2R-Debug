@@ -429,6 +429,251 @@ void sub_00000001408F2EB0(ChatPanel* pThis, void* pArg2, void* pArg3)
     CHAT_HandleChatCommand(c_str(pArg2), &tLocal3, pArg3, nLocal1);
 }
 
+struct Object_140355A80;
+struct Object_14039A230;
+struct Object_14040CB30;
+struct Object_14158E890_2;
+struct Object_1408F30D0;
+struct Object_1408F30D0_2;
+struct Object_1408F30D0_4;
+struct Object_1408F30D0_5;
+struct Object_1408F30D0_6;
+struct Object_1408F30D0_6;
+struct Object_1408F30D0_8;
+struct Object_1408F30D0_9;
+struct Object_1408F30D0_10;
+struct Object_1408F30D0_11;
+struct Object_1408F30D0_12;
+struct Object_1408F30D0
+{
+    char _unk0x00[0x10];
+    unsigned char n10;                  // 0x10
+};
+struct Object_1408F30D0_1
+{
+    char _unk0x00[0x168];
+    int n168;                           // 0x168
+    char _unk0x16C[0x4];
+    void* p170;                         // 0x170
+};
+struct Object_1408F30D0_2
+{
+    int n00;                            // 0x00
+};
+struct Object_1408F30D0_3
+{
+    char _unk0x00[0x88];
+    unsigned char n88;                  // 0x88
+};
+struct Object_1408F30D0_4
+{
+    void* _unk0x00[17];
+};
+struct Object_1408F30D0_5 : Object_1408F30D0_4
+{
+    char _more[8];
+};
+struct Object_1408F30D0_6
+{
+    void* _unk0x00[7];
+};
+struct Object_1408F30D0_8
+{
+    char _unk0x00[0x28];
+    int n28;                            // 0x28
+    unsigned char n2C;                  // 0x2C
+    char _unk0x2D[0xB];
+    unsigned char n38;                  // 0x38
+    char _unk0x39[0x27];
+    unsigned char n60;                  // 0x60
+    char _unk0x61[0x27];
+    unsigned char n88;                  // 0x88
+    char _unk0x89[0x27];
+};
+struct Object_1408F30D0_9
+{
+    long long _unk0x00[36];
+};
+struct Object_1408F30D0_10
+{
+    char _unk0x00[0x4];
+    unsigned char n04;                  // 0x04
+};
+struct Object_1408F30D0_11
+{
+    long long _unk0x00[36];
+};
+struct Object_1408F30D0_12
+{
+    int n00;                            // 0x00
+};
+struct Object_1408F46A0
+{
+    void* sub_00000001408F46A0(unsigned long long);   // 0x00000001408F46A0
+    void* _unk0x00[1];
+};
+struct Class_1403BD260
+{
+    void* _unk0x00[1];
+};
+struct Inner_141321170
+{
+    ~Inner_141321170();   // 0x0000000140386330
+    void* _unk0x00[1];
+};
+void FreeBuffer(Buffer&);   // 0x0000000140335510
+void* sub_0000000140355A80(Object_140355A80*, Object_1408F30D0_4, Object_1408F30D0_4);   // 0x0000000140355A80
+// iblis: differs its types are the ones of the function below
+void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
+Object_1408F30D0_5 sub_000000014035B680_Arg(void*, void*);   // 0x000000014035B680
+// iblis: differs its types are the ones of the function below
+void* substr(Object_14039A230*, void*, unsigned long long, void*);   // 0x000000014039A230
+void* sub_000000014040CB30(Object_14040CB30*, void*);   // 0x000000014040CB30
+void* sub_000000014055F7C0(Object_14055F7C0*);   // 0x000000014055F7C0
+void* SOUNDINST_PlaySound(int, UNIT*, int, int, unsigned char);   // 0x0000000140601530
+void sub_00000001408F2EB0(void*, void*, void*);   // 0x00000001408F2EB0
+void sub_00000001408F3A80(Object_1408F3A80_6*, void*);   // 0x00000001408F3A80
+void* sub_00000001408F4520(Object_1408F4520*, Object_1408F4520_1*);   // 0x00000001408F4520
+void sub_00000001408F4630(Object_1408F4630*);   // 0x00000001408F4630
+namespace UISystem { 
+}
+
+void OnMessage(Widget*, void*);   // 0x00000001415B04B0
+int sub_0000000143A6B4B0(char const*);   // 0x0000000143A6B4B0
+bool operator==(const Class_1403BD260&, const char*);   // 0x00000001403BD260
+// iblis: differs its types are the ones of the function below
+
+void * substr(void *,void *,void *,void *);   // 0x000000014039A230
+// iblis: differs its types are the ones of the function below
+// 0x00000001408F30D0
+void sub_00000001408F30D0(Object_1408F30D0_1* pArg1, Object_1408F30D0_3* pArg2)
+{
+    unsigned char nLocal1 = 0;
+    unsigned char nLocal2 = 0;
+    Object_1408F30D0_2* pLocal3 = (Object_1408F30D0_2*)(&((Object_1408F30D0*)sub_0000000140699530(pArg2))->n10);
+    void* pLocal4 = sub_00000001408F4370(pArg1->p170);
+    if (pLocal4)
+    {
+        if (pLocal3->n00 == 13)
+        {
+            sub_0000000141618FE0((Object_141618FE0*)pLocal4);
+            sub_0000000141618E90((Widget*)pLocal4, 0);
+        }
+        nLocal2 = (unsigned char)sub_0000000141618E50(pLocal4);
+    }
+    void* pLocal5 = sub_00000001408F4AB0((Object_1408F4AB0*)sub_00000001415BA5F0());
+    void* pLocal6 = &pArg2->n88;
+    if (sub_00000001403670A0(pLocal6, (void*)&(const Object_1408F30D0_5&)sub_000000014035B680_Arg((void*)"KeyDown", (void*)7)) && !sub_000000014158EA50() && !nLocal2)
+    {
+        switch (pLocal3->n00)
+        {
+        case 27:
+        {
+            sub_00000001404035E0(5, 0);
+            nLocal1 = 1;
+            break;
+        }
+        case 38:
+        {
+            if (sub_00000001408F4C60(pLocal5) > (void*)0)
+            {
+#line 232 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChatPanel.cpp"
+                BC_ASSERT_TEXT(pArg1->n168 >= 0 && (void*)(long long)pArg1->n168 < sub_00000001408F4C60(pLocal5), "m_currentStoredMessageIndex >= 0 && m_currentStoredMessageIndex < recentlySentMessages.size()", "Recently sent message index out of range");
+                sub_00000001408F3A80((Object_1408F3A80_6*)pArg1, ((Object_1408F46A0*)pLocal5)->sub_00000001408F46A0((long long)pArg1->n168));
+                sub_00000001408F4B10((Object_1408F4B10_1*)pArg1->p170);
+                sub_0000000141603B20((Object_141603B20*)pArg1->p170);
+                --pArg1->n168;
+                if (pArg1->n168 < 0)
+                {
+                    pArg1->n168 = (int)(long long)((char*)sub_00000001408F4C60(pLocal5) - 1);
+                }
+            }
+            nLocal1 = 1;
+            break;
+        }
+        case 40:
+        {
+            if (sub_00000001408F4C60(pLocal5) > (void*)0)
+            {
+                ++pArg1->n168;
+                if ((void*)(long long)pArg1->n168 >= sub_00000001408F4C60(pLocal5))
+                {
+                    pArg1->n168 = 0;
+                }
+#line 258 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChatPanel.cpp"
+                BC_ASSERT_TEXT(pArg1->n168 >= 0 && (void*)(long long)pArg1->n168 < sub_00000001408F4C60(pLocal5), "m_currentStoredMessageIndex >= 0 && m_currentStoredMessageIndex < recentlySentMessages.size()", "Recently sent message index out of range");
+                sub_00000001408F3A80((Object_1408F3A80_6*)pArg1, ((Object_1408F46A0*)pLocal5)->sub_00000001408F46A0((long long)pArg1->n168));
+                sub_00000001408F4B10((Object_1408F4B10_1*)pArg1->p170);
+                sub_0000000141603B20((Object_141603B20*)pArg1->p170);
+            }
+            nLocal1 = 1;
+            break;
+        }
+        case 13:
+        {
+                Object_1408F30D0_6 tLocal7;
+            tLocal7 = *(Object_1408F30D0_6*)sub_0000000140699530(pArg2);
+                Object_1408F30D0_8 tLocal8;
+            D2Value1414FAA90Strc(&tLocal8, sub_00000001408F4AF0(pArg1->p170));
+            unsigned char nLocal9 = (unsigned char)(*(const Class_1403BD260*)substr((Object_14039A230*)(&tLocal8), &tLocal8.n88, 0, (void*)5) == "spam ");
+            FreeBuffer(*(Buffer*)(&tLocal8.n88));
+            if (nLocal9)
+            {
+                substr((Object_14039A230*)(&tLocal8), &tLocal8.n60, 5, sub_0000000140363840(&tLocal8));
+                int nLocal10 = sub_0000000143A6B4B0((char const*)c_str(&tLocal8.n60));
+                    Object_1408F30D0_9 tLocal12;
+                void* pLocal11 = sub_0000000140355A80((Object_140355A80*)(&tLocal12), static_cast<const Object_1408F30D0_4&>(sub_000000014035B680_Arg((void*)"ChatListWidgetMessage", (void*)21)), static_cast<const Object_1408F30D0_4&>(sub_000000014035B680_Arg((void*)"SpamList", (void*)8)));
+                UISystem::Broadcast((Object_14158E890_2*)sub_000000014040CB30((Object_14040CB30*)pLocal11, &nLocal10));
+                sub_0000000140356B90((Object_140356B90*)(&tLocal12));
+                FreeBuffer(*(Buffer*)(&tLocal8.n60));
+            }
+            if (sub_00000001408F4C40(&((Object_1408F30D0_10*)sub_0000000141603D60((Object_141603D60*)pArg1->p170))->n04) && sub_0000000143C63550((int*)sub_000000014055F7C0((Object_14055F7C0*)sub_00000001415BA5F0())))
+            {
+                    Object_1408F30D0_11 tLocal13;
+                sub_00000001403BE870(&tLocal13, &tLocal8);
+                sub_00000001408F4520((Object_1408F4520*)(&tLocal8.n28), (Object_1408F4520_1*)sub_0000000141603D60((Object_141603D60*)pArg1->p170));
+                void* pLocal14 = c_str(&tLocal8.n38);
+                int nLocal15 = ((Object_1408F30D0_12*)sub_00000001408F4C80(&tLocal8.n2C))->n00;
+                void* pLocal16 = g_0000000145C83470;
+                sub_000000014033DA40(&tLocal13, (void*)"%s%d.%d.%s", pLocal16, tLocal8.n28, nLocal15, pLocal14);
+                if (sub_000000014033EFC0(&tLocal13) < (void*)256)
+                {
+                    Erase(&tLocal8, &tLocal13);
+                }
+                sub_00000001408F4630((Object_1408F4630*)(&tLocal8.n28));
+                ((Inner_141321170*)(&tLocal13))->Inner_141321170::~Inner_141321170();
+            }
+            sub_00000001404035E0(5, 0);
+            sub_00000001408F2EB0(pArg1, &tLocal8, &tLocal7);
+            SOUNDINST_PlaySound(6, (UNIT*)0, 0, 0, (unsigned char)0);
+            nLocal1 = 1;
+            FreeBuffer(*(Buffer*)(&tLocal8));
+            break;
+            FreeBuffer(*(Buffer*)(&tLocal8));
+        }
+        case 9:
+        {
+            if (pArg1->p170)
+            {
+                void* pLocal17 = sub_00000001408F4370(pArg1->p170);
+                if (pLocal17 && !sub_0000000141618E50(pLocal17))
+                {
+                    void* pLocal18 = sub_00000001415BA5F0();
+                    sub_00000001415BC0A0((Object_1415BC0A0*)pLocal18, OsInputIsKeyDown(16) ? true : false);
+                    nLocal1 = 1;
+                }
+            }
+        }
+        }
+    }
+    if (nLocal1)
+    {
+        ((void(*)())sub_000000014158F900)();
+        return;
+    }
+    OnMessage((Widget*)pArg1, pArg2);
+}
+
 // 0x00000001408F38A0
 void sub_00000001408F38A0(ChatPanel* pThis)
 {
@@ -545,4 +790,4 @@ bool sub_00000001408F4840(Object_1408F4840* pArg1, ...)
     return sub_0000000140334FE0((bcErrorRecord*)g_000000014998FDC0, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pArg1->p08->n18)));
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001408F30D0, 0x00000001408F46A0, 0x00000001408F4920
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001408F46A0, 0x00000001408F4920

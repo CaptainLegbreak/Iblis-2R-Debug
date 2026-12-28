@@ -244,6 +244,159 @@ void sub_0000000143F13530(LootFilterRuleSummaryListItem* pThis)
     }
 }
 
+struct Object_140356B90;
+struct Object_143F13980_1;
+struct Object_143F13980_2;
+struct Object_143F13980_3;
+struct Object_143F13980_4;
+struct Object_143F13980_5;
+struct StringView_1406013D0_in13980;
+struct Name_14035B680;
+struct Name_14035B680_Base
+{
+    void* _unk0x00[17];
+};
+struct Name_14035B680 : Name_14035B680_Base
+{
+    Name_14035B680(void*, void*);   // 0x000000014035B680
+    char _unk0x88[0x8];
+};
+struct Object_143F13980_5
+{
+    void* _unk0x00[2];
+};
+struct Object_143F13980_4
+{
+    void* _unk0x00[2];
+};
+struct Object_143F13980_3
+{
+    char _unk0x00[0x10];
+    int n10;                                // 0x10
+};
+struct Object_143F13980_2
+{
+    char _unk0x00[0x90];
+};
+struct Object_143F13980_1
+{
+    char _unk0x00[0x90];
+};
+struct Object_143F13980
+{
+    char _unk0x00[0x88];
+    unsigned char n88;                      // 0x88
+};
+struct StringView_1406013D0_in13980
+{
+    char _unk0x00[0x30];
+};
+struct Object_140356B90
+{
+    char _unk0x00[0x120];
+};
+struct D2UIWidgetStrc
+{
+    char _unk0x00[0x830];
+    Object_14074C0B0* p830;                 // 0x830
+    char _unk0x838[0x10];
+    void* p848;                             // 0x848
+    void* p850;                             // 0x850
+    void* p858;                             // 0x858
+};
+void String_143E5C680(void*, void const*, unsigned long long);   // 0x00000001403353E0
+void FreeBuffer(Buffer&);   // 0x0000000140335510
+void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
+void* Str_14035B680(void*, void*, void*);   // 0x000000014035B680
+void* from_c_str(void*, void*);   // 0x0000000140384160
+// iblis: differs its types are the ones of the function below
+bool sub_000000014074C0B0(Object_14074C0B0*);   // 0x000000014074C0B0
+
+void sub_00000001415DE3C0(Handler_1406013D0*, int, StringView_1406013D0_in13980 const*);   // 0x00000001415DE3C0
+// iblis: differs its types are the ones of the function below
+void sub_00000001415E6740(void*, void*);   // 0x00000001415E6740
+// iblis: differs its types are the ones of the function below
+void* sub_0000000143F148C0(void*, Name_14035B680_Base, Name_14035B680_Base, void*);   // 0x0000000143F148C0
+// iblis: differs its types are the ones of the function below
+bool sub_0000000143F15020(void*, int);   // 0x0000000143F15020
+
+// 0x0000000143F13980
+void sub_0000000143F13980(D2UIWidgetStrc* pArg1, Object_143F13980* pArg2)
+{
+    unsigned char nLocal1 = 0;
+    Object_143F13980* pLocal2 = pArg2;
+    Object_143F13980_1 tLocal3;
+    Object_143F13980_2 tLocal4;
+    void* pLocal5;
+    if (sub_00000001403670A0(pLocal2, Str_14035B680(&tLocal4, (void*)"InputMessage", (void*)12)) && (pLocal5 = &pArg2->n88, sub_00000001403670A0(pLocal5, Str_14035B680(&tLocal3, (void*)"ControllerActionBegin", (void*)21))) && !sub_000000014158EA50() && sub_00000001415E72F0(pArg1))
+    {
+        Object_143F13980_3* pLocal6 = (Object_143F13980_3*)sub_0000000140699530(pArg2);
+        if (pLocal6->n10 == 0 && pArg1->p830)
+        {
+            sub_00000001416A17F0(pArg1->p830);
+            Handler_1406013D0* pLocal7 = (Handler_1406013D0*)sub_00000001406B4530();
+            if (pLocal7)
+            {
+                unsigned char nLocal8;
+                void* pLocal9 = sub_0000000140335370(&nLocal8);
+                void* pLocal10;
+                if (sub_000000014074C0B0(pArg1->p830))
+                {
+                    Object_143F13980_4 tLocal11;
+                    Object_143F13980_4* pLocal12 = &tLocal11;
+                    pLocal10 = StrGetStringByKey(from_c_str(pLocal12, (void*)"LootFilterDisableRule"));
+                }
+                else
+                {
+                    Object_143F13980_5 tLocal13;
+                    Object_143F13980_5* pLocal14 = &tLocal13;
+                    pLocal10 = StrGetStringByKey(from_c_str(pLocal14, (void*)"LootFilterEnableRule"));
+                }
+                StringView_1406013D0_in13980 tLocal15;
+                String_143E5C680(&tLocal15, (void const*)pLocal10, (unsigned long long)pLocal9);
+                sub_00000001415DE3C0(pLocal7, 0, (StringView_1406013D0_in13980 const*)(&tLocal15));
+                FreeBuffer(*(Buffer*)(&tLocal15));
+            }
+            nLocal1 = 1;
+        }
+        if (pLocal6->n10 == 2 && pArg1->p858)
+        {
+            sub_00000001416A17F0(pArg1->p858);
+            nLocal1 = 1;
+        }
+        if (pLocal6->n10 == 1)
+        {
+            int nLocal16 = sub_00000001415A2C20((Object_1415A2C20*)pArg1);
+            Object_140356B90 tLocal17;
+            UISystem::Broadcast(sub_0000000143F148C0(&tLocal17, static_cast<const Name_14035B680_Base&>(Name_14035B680((void*)"LootFilterProfilePanelMessage", (void*)29)), static_cast<const Name_14035B680_Base&>(Name_14035B680((void*)"OpenEditRulePanel", (void*)17)), &nLocal16));
+            sub_0000000140356B90(&tLocal17);
+            nLocal1 = 1;
+        }
+        void* pLocal18;
+        int nLocal19;
+        unsigned char nLocal20;
+        if (pLocal6->n10 == 12 && pArg1->p848 && (nLocal20 = (pLocal18 = sub_0000000140512880(), (nLocal19 = UnitGetControlIndex(), sub_0000000143F15020(pLocal18, nLocal19)))))
+        {
+            sub_00000001416A17F0(pArg1->p848);
+            nLocal1 = 1;
+        }
+        void* pLocal21;
+        int nLocal22;
+        unsigned char nLocal23;
+        if (pLocal6->n10 == 13 && pArg1->p850 && (nLocal23 = (pLocal21 = sub_0000000140512880(), (nLocal22 = UnitGetControlIndex(), sub_0000000143F15020(pLocal21, nLocal22)))))
+        {
+            sub_00000001416A17F0(pArg1->p850);
+            nLocal1 = 1;
+        }
+    }
+    if (nLocal1)
+    {
+        ((void(*)())sub_000000014158F900)();
+        return;
+    }
+    sub_00000001415E6740(pArg1, pArg2);
+}
+
 // 0x0000000143F13EB0
 void sub_0000000143F13EB0(LootFilterRuleSummaryListItem* pThis)
 {
@@ -374,4 +527,4 @@ bool sub_0000000143F15020(void* pArg1, int nArg2)
     return sub_00000001405197A0(pArg1, nArg2, sub_0000000140519780(&((Object_143F15020*)sub_0000000140518BE0(pLocal1, (void*)(unsigned long long)(unsigned int)nArg2))->n38));
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F13980, 0x0000000143F14460, 0x0000000143F14EF0
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F14460, 0x0000000143F14EF0

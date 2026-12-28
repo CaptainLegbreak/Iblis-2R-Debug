@@ -5,6 +5,8 @@
 #include <cstring>
 #include <initializer_list>
 #include <new>
+void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
+// iblis: differs the placement form of <new>, by its own signature
 #include <stdarg.h>
 #include <emmintrin.h>
 #include <intrin.h>
@@ -9779,6 +9781,19 @@ void* sub_000000014038B090(void* pArg1, void* pArg2, void* pArg3)
     return pArg2;
 }
 
+#pragma warning(disable: 4716)
+
+// 0x000000014038BBF0
+void* sub_000000014038BBF0(void* pThis, void* pObject)
+{
+    void* pCopy = pObject;
+    void* pResult;
+    if (pCopy)
+        pResult = sub_000000014038CD70(pCopy, 1);
+    else
+        pResult = nullptr;
+}
+
 // 0x000000014038BCC0
 bool sub_000000014038BCC0(void* pArg1, void* pArg2, void* pArg3)
 {
@@ -9872,6 +9887,26 @@ void* sub_000000014038D700(Object_14038D700_1* pArg1, void* pArg2)
 void sub_000000014038D7B0(Object_14038D7B0_1* pArg1, void* pArg2)
 {
     ((void (*)(void*))((Object_14038D7B0*)sub_000000014038F2D0(&pArg1->n08))->p00)((((Object_14038D7B0_2*)sub_0000000140352190(pArg2))->p00));
+}
+
+struct Object_14038D9C0
+{
+    char _unk0x00[0x8];
+    unsigned char n08;                      // 0x08
+};
+struct Value_14038D9C0
+{
+    Value_14038D9C0(void*);   // 0x0000000140355A00
+    Value_14038D9C0(const Value_14038D9C0&);
+    int n00;
+};
+typedef void (*Fn_14038D9C0)(void*, Value_14038D9C0);
+
+// 0x000000014038D9C0
+void* sub_000000014038D9C0(Object_14038D9C0* pArg1, void* pArg2, void* pArg3)
+{
+    (*(Fn_14038D9C0*)sub_000000014038F2A0(&pArg1->n08))(pArg2, Value_14038D9C0(sub_0000000140352350(pArg3)));
+    return pArg2;
 }
 
 // 0x000000014038E6C0
@@ -10690,4 +10725,4 @@ void sub_000000014039A020(Object_14039A020* pArg1)
     pArg1->an10[0] |= 32;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140381F90, 0x0000000140382090, 0x0000000140382480, 0x00000001403832F0, 0x0000000140384E70, 0x0000000140385C40, 0x0000000140385C90, 0x00000001403874D0, 0x0000000140387ED0, 0x00000001403880B0, 0x0000000140388120, 0x0000000140388190, 0x0000000140388270, 0x0000000140388350, 0x00000001403883C0, 0x0000000140388430, 0x0000000140388510, 0x0000000140388900, 0x000000014038BBF0, 0x000000014038D9C0, 0x00000001403966E0, 0x0000000140399AE0, 0x0000000140399D20
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140381F90, 0x0000000140382090, 0x0000000140382480, 0x00000001403832F0, 0x0000000140384E70, 0x0000000140385C40, 0x0000000140385C90, 0x00000001403874D0, 0x0000000140387ED0, 0x00000001403880B0, 0x0000000140388120, 0x0000000140388190, 0x0000000140388270, 0x0000000140388350, 0x00000001403883C0, 0x0000000140388430, 0x0000000140388510, 0x0000000140388900, 0x00000001403966E0, 0x0000000140399AE0, 0x0000000140399D20

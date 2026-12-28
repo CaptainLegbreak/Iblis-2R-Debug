@@ -1071,6 +1071,87 @@ void sub_000000014049CF60(void* pArg1, unsigned short nArg2, unsigned short nArg
     }
 }
 
+// 0x000000014049D3B0
+void sub_000000014049D3B0(int nArg1, void* pArg2, int nArg3, int nArg4)
+{
+    switch (nArg1)
+    {
+    case 19:
+    case 22:
+    case 43:
+    case 47:
+    case 64:
+    case 65:
+        break;
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 14:
+    case 15:
+    case 16:
+    case 17:
+    case 18:
+    case 45:
+    {
+        D2SkillStrc* pLocal1 = (D2SkillStrc*)UNITS_GetUsedSkill((UNIT*)pArg2);
+        int nLocal2 = sub_00000001409D54B0(pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp", 778);
+        if (nLocal2 == 266 && pLocal1 && pLocal1->nParam1 > 1)
+        {
+            break;
+        }
+    }
+    default:
+    {
+        switch (nArg1)
+        {
+        case 1:
+        case 3:
+        case 8:
+        case 15:
+        {
+            unsigned char nLocal3 = 1;
+            sub_00000001404822B0((unsigned char)nArg1, (unsigned short)nArg3, (unsigned short)nArg4, UnitGetPath((UNIT*)pArg2), nLocal3);
+            return;
+        }
+        case 2:
+        case 4:
+        case 9:
+        case 10:
+        case 16:
+        case 17:
+        {
+            bool nLocal4 = UnitGetMode((UNIT const*)pArg2) != 1 && UnitGetMode((UNIT const*)pArg2) != 5;
+            sub_00000001404823B0((unsigned char)nArg1, nArg3, nArg4, UnitGetPath((UNIT*)pArg2), (unsigned char)nLocal4);
+            return;
+        }
+        case 6:
+        case 7:
+        case 13:
+        case 14:
+        case 18:
+        case 45:
+            MSG_SendTwoDwords((unsigned char)nArg1, nArg3, nArg4);
+            return;
+        case 66:
+        {
+            alignas(2) unsigned short nLocal5 = (unsigned short)UnitGetGameY((UNIT*)pArg2);
+            alignas(2) unsigned short nLocal6 = (unsigned short)UnitGetGameX((UNIT*)pArg2);
+            sub_0000000140483150((unsigned char)nArg1, (unsigned short)nArg3, nLocal6, nLocal5);
+            return;
+        }
+        default:
+            sub_0000000140481BD0((unsigned char)nArg1, (unsigned short)nArg3, (unsigned short)nArg4);
+        }
+    }
+    }
+}
+
 // 0x000000014049D6C0
 static int UNITMODE_IsTargetInRange(UNIT* pArg1, UNIT* pArg2, int nArg3)
 {
@@ -1280,4 +1361,3 @@ static void sub_000000014049EEB0(void* pArg1, UNIT* pArg2)
     sub_00000001404A1230(pArg2);
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x000000014049D3B0

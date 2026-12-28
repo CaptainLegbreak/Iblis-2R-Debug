@@ -3335,4 +3335,4 @@ void* sub_00000001408C2D20(Object_1408C2D20* pArg1, void* pArg2)
     return Erase(&pArg1->n108, pArg2);
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001408C2B30, 0x00000001408C2BF0
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001408C2B30

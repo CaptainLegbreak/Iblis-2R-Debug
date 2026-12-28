@@ -381,6 +381,121 @@ bool sub_00000001408C76E0(HoradricCubePanel* pThis, Object_1408C76E0* pArg2)
     }
 }
 
+typedef bool (*Fn_1408C77A0)(void*, void*);
+struct Object_1408C77A0;
+struct Object_1408C77A0_2;
+struct Object_1408C77A0_3;
+struct Unk_14010F420_UI;
+struct Widget_inC77A0;
+struct Object_1408C77A0_3
+{
+    char _unk0x00[0x40];
+    Fn_1408C77A0 p40;                       // 0x40
+};
+struct Object_1408C77A0_2
+{
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+};
+struct Object_1408C77A0_1
+{
+    char _unk0x00[0x88];
+    unsigned char n88;                      // 0x88
+};
+struct Object_1408C77A0
+{
+    char _unk0x00[0x4];
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    char _unk0x0C[0x4];
+    int n10;                                // 0x10
+};
+struct D2UIWidgetStrc
+{
+    Object_1408C77A0_3* pVTable;            // 0x00
+};
+struct Widget_inC77A0
+{
+    void OnMessage(void*);   // 0x00000001415B04B0
+};
+bool sub_00000001408C7A70(void*);   // 0x00000001408C7A70
+
+struct Interface_1408C77A0
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual bool vf8(void* pArg1);
+};
+
+// 0x00000001408C77A0
+void sub_00000001408C77A0(D2UIWidgetStrc* pArg1, Object_1408C77A0_1* pArg2)
+{
+    Object_1408C77A0* pLocal1 = (Object_1408C77A0*)sub_0000000140699530(pArg2);
+    unsigned char nLocal2 = 0;
+    Unk_14010F420_UI* pLocal3;
+    Object_1408C77A0_2 tLocal5;
+    int nLocal6;
+    switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
+    {
+    case 0x2D5172CAC7C938CULL:
+        if (((Interface_1408C77A0*)pArg1)->vf8((tLocal5.n00 = pLocal1->n04, tLocal5.n04 = pLocal1->n08, (void*)*(long long*)&tLocal5)))
+        {
+            UNIT* pLocal7 = UnitGetControl(UnitGetControlIndex());
+            if (pLocal7)
+                UNITSND_PlayPlayerSpeech(pLocal7, 20);
+            nLocal2 = 1;
+        }
+        break;
+    case 0x1E439768F7DD4594ULL:
+        if (!sub_000000014158EA50())
+        {
+            switch (pLocal1->n10)
+            {
+            case 5:
+                sub_00000001415B5F80(pArg1);
+                nLocal2 = 1;
+                break;
+            case 23:
+                if (sub_0000000140536D40() != 5)
+                {
+                    sub_00000001404035E0(25, 0);
+                    nLocal2 = 1;
+                }
+                break;
+            case 2:
+                sub_00000001408C7140();
+                if (!sub_00000001408C7A70(pArg1))
+                {
+                    sub_00000001408C7230();
+                    nLocal2 = 1;
+                }
+            }
+        }
+        break;
+    case 0x4969A1819CF7201AULL:
+        nLocal6 = *(int*)sub_0000000140699560(pArg2);
+        if ((nLocal6 == 59 || sub_00000001404D5100(nLocal6)) && (pLocal3 = (Unk_14010F420_UI *)UISystem::GetPropertyStore(), sub_000000014040C970(pLocal3, (void*)0x5C084B9ABBD8DF60)))
+        {
+            Unk_14010F420_UI* pLocal8 = (Unk_14010F420_UI *)UISystem::GetPropertyStore();
+            unsigned char nLocal9 = 0;
+            sub_00000001404A9F60(pLocal8, (void*)0x5C084B9ABBD8DF60, &nLocal9);
+            sub_00000001404035E0(25, 0);
+        }
+    }
+    if (nLocal2)
+    {
+        ((void(*)())sub_000000014158F900)();
+        return;
+    }
+    ((Widget_inC77A0*)pArg1)->OnMessage(pArg2);
+}
+
 // 0x00000001408C79D0
 void sub_00000001408C79D0(HoradricCubePanel* pThis, unsigned char nArg2)
 {
@@ -479,4 +594,17 @@ float sub_00000001408C9CD0(Object_1408C9CD0* pArg1)
     return pArg1->f140;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001408C77A0, 0x00000001408C9CF0
+
+void* operator new(size_t nSize);   // 0x00000001437D54F0
+struct sub_00000001408C9CF0_Object
+{
+    sub_00000001408C9CF0_Object();   // 0x0000000143BF9230
+
+    char _unk0x00[0x98];
+};
+
+// 0x00000001408C9CF0
+sub_00000001408C9CF0_Object* sub_00000001408C9CF0()
+{
+    return new sub_00000001408C9CF0_Object;
+}

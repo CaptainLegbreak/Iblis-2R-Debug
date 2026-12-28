@@ -1053,6 +1053,27 @@ void* sub_0000000143F2F820(Object_143F2F820* pArg1, void* pArg2, void* pArg3)
     return pArg1;
 }
 
+extern char g_00000001489C1AD8[];   // 0x00000001489C1AD8
+
+void* sub_0000000143F2EBB0(void*, void*);   // 0x0000000143F2EBB0
+struct Object_143F2FAD0
+{
+    const void* pVtable;                    // 0x00
+    char _unk0x08[0x8];
+    char aObject[0x48];                    // 0x10
+};
+
+// 0x0000000143F2FAD0
+void* sub_0000000143F2FAD0(Object_143F2FAD0* pThis, void* pArg2)
+{
+    sub_0000000140345250(pThis);
+    pThis->pVtable = g_00000001489C1AD8;
+    void* pObject = sub_0000000140335550((void*)0x48, pThis->aObject);
+    void* pFrom = *(void**)sub_0000000143F30550(pArg2);
+    sub_0000000143F2EBB0(pObject, pFrom);
+    return pThis;
+}
+
 // 0x0000000143F30430
 static void* sub_0000000143F30430(Object_143F30430* pArg1, Object_143F30430* pArg2, void* pArg3, int nArg4)
 {
@@ -1196,4 +1217,4 @@ void sub_0000000143F32AB0(Object_143F32AB0* pArg1)
     pArg1->p580 = nullptr;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F2FAD0, 0x0000000143F326A0
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F326A0

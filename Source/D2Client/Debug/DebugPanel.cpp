@@ -4,6 +4,8 @@
 // iblis: std:c++17
 #include <cstring>
 #include <new>
+void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
+// iblis: differs the placement form of <new>, by its own signature
 #include <intrin.h>
 #include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
@@ -8903,6 +8905,89 @@ static void sub_000000014067D6A0(Object_14067D6A0_2* pArg1, Object_14067D6A0_7* 
     sub_0000000140679C70(&tLocal1);
 }
 
+struct Object_14067E6F0_1;
+struct Object_14067E6F0_3;
+struct Object_14067E6F0_4;
+struct Object_14067E6F0_5;
+struct Object_14067E6F0
+{
+    unsigned char n00;                  // 0x00
+    char _unk0x01[0x2E];
+    unsigned char n2F;                  // 0x2F
+};
+struct Object_14067E6F0_1
+{
+    bool n00;                  // 0x00
+};
+struct Object_14067E6F0_2
+{
+    Object_14067E6F0_1* p00;            // 0x00
+    Object_14067E6F0_3* p08;            // 0x08
+    void* p10;                          // 0x10
+    void* p18;                          // 0x18
+    void* p20;                          // 0x20
+    Object_14067E6F0_5* p28;            // 0x28
+};
+struct Object_14067E6F0_3
+{
+    bool n00;                  // 0x00
+};
+struct Object_14067E6F0_4
+{
+    long long _unk0x00[5];
+};
+struct Object_14067E6F0_5
+{
+    int n00;                            // 0x00
+};
+void FreeBuffer(Buffer&);   // 0x0000000140335510
+void* sub_00000001403D4670(Object_1403D4670*, float, float);   // 0x00000001403D4670
+void* sub_000000014067A1B0(void*, void*);   // 0x000000014067A1B0
+
+// 0x000000014067E6F0
+void sub_000000014067E6F0(Object_14067E6F0_2* pArg1, Object_14067E6F0* pArg2)
+{
+    if (pArg2->n2F == g_0000000149E896B8)
+    {
+        if (!pArg1->p00->n00)
+        {
+            pArg1->p00->n00 = 1;
+            if (g_0000000149E896B0 == 2)
+            {
+                *(bool*)pArg1->p08 = ((bool(*)(void*))sub_0000000142959540)((void*)((long long*)g_0000000149972C50)[g_0000000149E896B8]);
+            }
+            else
+            {
+                *(bool*)pArg1->p08 = ((bool(*)(void*))sub_0000000142959540)(pArg1->p10);
+            }
+        }
+        if (pArg1->p08->n00)
+        {
+            Object_14067E6F0_4 tLocal1;
+            sub_000000014376CC50(&tLocal1, (void*)"(%s) Socketed %s", &pArg2->n00, pArg1->p10);
+            void* pLocal3;
+            void* pLocal2 = sub_00000001403D4670((Object_1403D4670*)(&pLocal3), 0.0f, 0.0f);
+            void* pLocal4 = sub_000000014033DC20(&tLocal1);
+            if (sub_000000014294EC40(pLocal4, pLocal2))
+            {
+                g_0000000149E896C8 = -1;
+                g_0000000149E896CC = -1;
+                g_0000000149E896D0 = -1;
+                g_0000000149E896D4 = -1;
+                g_0000000149E896C0 = (Object_14065F5E0*)pArg1->p18;
+                sub_000000014067A1B0(g_0000000149E896F8, pArg1->p20);
+                g_0000000149E896D8 = 0;
+                g_0000000149E896E0 = 0;
+                g_0000000149E896F0 = pArg2;
+                g_0000000149E896E8 = 0;
+                g_0000000149E89728 = pArg1->p28->n00;
+            }
+            FreeBuffer(*(Buffer*)(&tLocal1));
+        }
+    }
+    ++pArg1->p28->n00;
+}
+
 // 0x000000014067EB10
 void sub_000000014067EB10(void* pArg1, void* pArg2)
 {
@@ -9761,4 +9846,4 @@ int sub_000000014068C960()
     return s_n149E899F0;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001406675F0, 0x000000014066CB60, 0x000000014066CC00, 0x000000014066CC80, 0x000000014066CD70, 0x00000001406705F0, 0x0000000140670F50, 0x00000001406729E0, 0x0000000140675090, 0x00000001406781D0, 0x0000000140679890, 0x000000014067A820, 0x000000014067E6F0, 0x000000014067F070, 0x000000014067F0C0, 0x0000000140681150, 0x0000000140681210, 0x0000000140681A30, 0x0000000140681EC0, 0x0000000140681FF0, 0x0000000140682120, 0x0000000140682490, 0x0000000140682650, 0x0000000140688F10, 0x0000000140688FB0, 0x0000000140689AF0, 0x0000000140689DE0, 0x000000014068A2E0, 0x000000014068AC70, 0x000000014068AE70, 0x000000014068B480, 0x000000014068B5E0, 0x000000014068B750
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001406675F0, 0x000000014066CB60, 0x000000014066CC00, 0x000000014066CC80, 0x000000014066CD70, 0x00000001406705F0, 0x0000000140670F50, 0x00000001406729E0, 0x0000000140675090, 0x00000001406781D0, 0x0000000140679890, 0x000000014067A820, 0x000000014067F070, 0x000000014067F0C0, 0x0000000140681150, 0x0000000140681210, 0x0000000140681A30, 0x0000000140681EC0, 0x0000000140681FF0, 0x0000000140682120, 0x0000000140682490, 0x0000000140682650, 0x0000000140688F10, 0x0000000140688FB0, 0x0000000140689AF0, 0x0000000140689DE0, 0x000000014068A2E0, 0x000000014068AC70, 0x000000014068AE70, 0x000000014068B480, 0x000000014068B5E0, 0x000000014068B750

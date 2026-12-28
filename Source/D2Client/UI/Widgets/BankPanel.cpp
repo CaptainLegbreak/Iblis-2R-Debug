@@ -1961,4 +1961,4 @@ void sub_000000014074C120(Object_14074C120* pArg1, unsigned char nArg2)
     pArg1->n633 = nArg2;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140745C60, 0x000000014074BB00, 0x000000014074BF40, 0x000000014074C000
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140745C60, 0x000000014074BB00, 0x000000014074BF40

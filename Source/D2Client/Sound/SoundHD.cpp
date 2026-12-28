@@ -4,6 +4,8 @@
 // iblis: std:c++17
 #include <xmmintrin.h>
 #include <new>
+void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
+// iblis: differs the placement form of <new>, by its own signature
 #include "bc/assert.h"
 #include "intrin.h"
 #include "D2Client/SoundPrivate.h"
@@ -4689,6 +4691,39 @@ void sub_00000001406ED130(Object_1406ED130_1* pArg1, void* pArg2)
     sub_00000001406E5030(&tLocal1);
 }
 
+struct Object_14068CC20;
+struct Object_1406ED230;
+struct Map_1406ED230
+{
+    Object_14068CC20& operator[](void* pKey);   // 0x00000001406E5AE0
+    unsigned char n00;                      // 0x00
+};
+struct Object_1406ED230_1
+{
+    char _unk0x00[0x48];
+    Map_1406ED230 t48;                      // 0x48
+};
+struct Object_1406ED230
+{
+    char _unk0x00[0x110];
+};
+struct Object_14068CC20
+{
+    Object_14068CC20& operator=(const Object_14068CC20& tOther);   // 0x00000001406E53E0
+    // iblis: differs an assignment
+    char _unk0x00[0x110];
+};
+
+// 0x00000001406ED230
+void sub_00000001406ED230(Object_1406ED230_1* pArg1, void* pArg2)
+{
+    Object_1406ED230 tLocal1;
+    sub_00000001406E4120(&tLocal1, sub_00000001406DD8C0(sub_00000001406EA510((Object_1406EA510 *)(&pArg1->t48))));
+    pArg1->t48[pArg2] = *(Object_14068CC20*)sub_00000001406DD8C0(&tLocal1);
+    sub_00000001406ECB50((Object_1406ECB50 *)(&pArg1->t48));
+    sub_00000001406E5070((Object_140079380 *)&tLocal1);
+}
+
 // 0x00000001406ED330
 void sub_00000001406ED330(Object_1406ED330* pArg1, void* pArg2)
 {
@@ -4709,4 +4744,4 @@ void sub_00000001406ED430(Object_1406ED430_1* pArg1, void* pArg2)
     sub_00000001406ECE30((Object_1406ECE30*)(&pArg1->n48));
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001406D40B0, 0x00000001406D4120, 0x00000001406D4A70, 0x00000001406D4B10, 0x00000001406DA510, 0x00000001406DA710, 0x00000001406DE510, 0x00000001406E0610, 0x00000001406E53E0, 0x00000001406E8400, 0x00000001406E84F0, 0x00000001406E8AE0, 0x00000001406E9110, 0x00000001406E9240, 0x00000001406E9370, 0x00000001406ECCC0, 0x00000001406ED230
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001406D40B0, 0x00000001406D4120, 0x00000001406D4A70, 0x00000001406D4B10, 0x00000001406DA510, 0x00000001406DA710, 0x00000001406DE510, 0x00000001406E0610, 0x00000001406E53E0, 0x00000001406E8400, 0x00000001406E84F0, 0x00000001406E8AE0, 0x00000001406E9110, 0x00000001406E9240, 0x00000001406E9370, 0x00000001406ECCC0

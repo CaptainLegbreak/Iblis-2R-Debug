@@ -337,6 +337,197 @@ void sub_00000001407533A0(NotificationPanel* pThis)
     Update_1415B02A0(pThis);
 }
 
+struct Object_140356B90_in53890;
+struct Object_140753890_1;
+struct Object_140753890_2;
+struct Object_140753890_3;
+struct Object_140753890_4;
+struct Object_140753890_5;
+struct Object_140753890_6;
+struct Object_140753890_7;
+struct Object_140753890_8;
+struct Object_140753890_9;
+struct Widget_in53890;
+struct Name_14035B680;
+struct Name_14035B680_Base
+{
+    void* _unk0x00[17];
+};
+struct Name_14035B680 : Name_14035B680_Base
+{
+    Name_14035B680(void*, void*);   // 0x000000014035B680
+    char _unk0x88[0x8];
+};
+struct Object_140753890_9
+{
+    char _unk0x00[0x90];
+};
+struct Object_140753890_8
+{
+    char _unk0x00[0x90];
+};
+struct Object_140753890_7
+{
+    char _unk0x00[0x90];
+};
+struct Object_140753890_6
+{
+    char _unk0x00[0x90];
+};
+struct Object_140753890_5
+{
+    char _unk0x00[0x90];
+};
+struct Object_140753890_4
+{
+    char _unk0x00[0x90];
+};
+struct Object_140753890_3
+{
+    char _unk0x00[0x90];
+};
+struct Object_140753890_2
+{
+    char _unk0x00[0x10];
+    int n10;                                // 0x10
+};
+struct Object_140753890_1
+{
+    char _unk0x00[0x90];
+};
+struct Object_140753890
+{
+    char _unk0x00[0x88];
+    unsigned char n88;                      // 0x88
+};
+struct Object_140356B90_in53890
+{
+    char _unk0x00[0x120];
+};
+struct Widget_in53890
+{
+    void OnMessage(void*);   // 0x00000001415B04B0
+    char _unk0x00[0x170];
+    unsigned char n170;                     // 0x170
+    char _unk0x171[0x87];
+    unsigned char n1F8;                     // 0x1F8
+};
+void* sub_0000000140355A80(void*, Name_14035B680_Base, Name_14035B680_Base);   // 0x0000000140355A80
+// iblis: differs its types are the ones of the function below
+void sub_0000000140356B90(Object_140356B90_in53890*);   // 0x0000000140356B90
+// iblis: differs its types are the ones of the function below
+void* Str_14035B680(void*, void*, void*);   // 0x000000014035B680
+
+void sub_0000000140845840(void*, int);   // 0x0000000140845840
+
+
+// 0x0000000140753890
+void sub_0000000140753890(Widget_in53890* pArg1, Object_140753890* pArg2)
+{
+    Object_140753890* pLocal1 = pArg2;
+    Object_140753890_1 tLocal2;
+    if (sub_00000001403670A0(pLocal1, Str_14035B680(&tLocal2, (void*)"InputMessage", (void*)12)))
+    {
+        Object_140753890_2* pLocal3 = (Object_140753890_2*)sub_0000000140699530(pArg2);
+        void* pLocal4 = &pArg2->n88;
+        Object_140753890_3 tLocal5;
+        if (sub_00000001403670A0(pLocal4, Str_14035B680(&tLocal5, (void*)"ControllerActionBegin", (void*)21)) && pLocal3->n10 == 9)
+        {
+            if (sub_0000000140699710(&pArg1->n170) && sub_0000000140699710(&pArg1->n1F8))
+                UISystem::Broadcast((&pArg1->n170));
+            ((void(*)())sub_000000014158F900)();
+        }
+        else
+            pArg1->OnMessage(pArg2);
+        return;
+    }
+    Object_140753890* pLocal6 = pArg2;
+    Object_140753890_4 tLocal7;
+    if (sub_00000001403670A0(pLocal6, Str_14035B680(&tLocal7, (void*)"NotificationMessage", (void*)19)))
+    {
+        Object_140753890_5 tLocal8;
+        void* pLocal9;
+        if ((pLocal9 = &pArg2->n88, sub_00000001403670A0(pLocal9, Str_14035B680(&tLocal8, (void*)"LevelUp", (void*)7))))
+        {
+            if (sub_0000000140336790())
+            {
+                Object_140356B90_in53890 tLocal10;
+                void* pLocal11 = sub_0000000140355A80(&tLocal10, static_cast<const Name_14035B680_Base&>(Name_14035B680((void*)"PanelManager", (void*)12)), static_cast<const Name_14035B680_Base&>(Name_14035B680((void*)"OpenPanel", (void*)9)));
+                UISystem::Broadcast(sub_0000000140390D80(pLocal11, (void*)"UISwitcher"));
+                sub_0000000140356B90(&tLocal10);
+                void* pLocal12 = sub_00000001405B0EA0((void*)"UISwitcher");
+                if (pLocal12)
+                    sub_0000000140845840(pLocal12, 4);
+            }
+            else
+            {
+                ((void(*)(int, unsigned char))sub_00000001404035B0)(4, 0);
+                ((void(*)(int, unsigned char))sub_00000001404035B0)(2, 0);
+            }
+        }
+        else
+        {
+            void* pLocal13 = &pArg2->n88;
+            Object_140753890_6 tLocal14;
+            if (sub_00000001403670A0(pLocal13, Str_14035B680(&tLocal14, (void*)"LevelUpStats", (void*)12)))
+            {
+                if (sub_0000000140336790())
+                {
+                    Object_140356B90_in53890 tLocal15;
+                    void* pLocal16 = sub_0000000140355A80(&tLocal15, static_cast<const Name_14035B680_Base&>(Name_14035B680((void*)"PanelManager", (void*)12)), static_cast<const Name_14035B680_Base&>(Name_14035B680((void*)"OpenPanel", (void*)9)));
+                    UISystem::Broadcast(sub_0000000140390D80(pLocal16, (void*)"UISwitcher"));
+                    sub_0000000140356B90(&tLocal15);
+                    void* pLocal17 = sub_00000001405B0EA0((void*)"UISwitcher");
+                    if (pLocal17)
+                        sub_0000000140845840(pLocal17, 2);
+                }
+            }
+            else
+            {
+                void* pLocal18 = &pArg2->n88;
+                Object_140753890_7 tLocal19;
+                if (sub_00000001403670A0(pLocal18, Str_14035B680(&tLocal19, (void*)"QuestUpdate", (void*)11)))
+                {
+                    if (sub_0000000140336790())
+                    {
+                        Object_140356B90_in53890 tLocal20;
+                        void* pLocal21 = sub_0000000140355A80(&tLocal20, static_cast<const Name_14035B680_Base&>(Name_14035B680((void*)"PanelManager", (void*)12)), static_cast<const Name_14035B680_Base&>(Name_14035B680((void*)"OpenPanel", (void*)9)));
+                        UISystem::Broadcast(sub_0000000140390D80(pLocal21, (void*)"UISwitcher"));
+                        sub_0000000140356B90(&tLocal20);
+                        void* pLocal22 = sub_00000001405B0EA0((void*)"UISwitcher");
+                        if (pLocal22)
+                            sub_0000000140845840(pLocal22, 14);
+                    }
+                    else
+                        ((void(*)(int, unsigned char))sub_00000001404035B0)(14, 0);
+                }
+            }
+        }
+        Object_140356B90_in53890 tLocal23;
+        void* pLocal24 = sub_0000000140355A80(&tLocal23, static_cast<const Name_14035B680_Base&>(Name_14035B680((void*)"PanelManager", (void*)12)), static_cast<const Name_14035B680_Base&>(Name_14035B680((void*)"ClosePanel", (void*)10)));
+        UISystem::Broadcast(sub_0000000140390D80(pLocal24, (void*)"NotificationPanel"));
+        sub_0000000140356B90(&tLocal23);
+        return;
+    }
+    Object_140753890* pLocal25 = pArg2;
+    Object_140753890_8 tLocal26;
+    if (sub_00000001403670A0(pLocal25, Str_14035B680(&tLocal26, (void*)"SystemMessage", (void*)13)))
+    {
+        Object_140753890_9 tLocal27;
+        void* pLocal28;
+        if ((pLocal28 = &pArg2->n88, sub_00000001403670A0(pLocal28, Str_14035B680(&tLocal27, (void*)"InputMethodChanged", (void*)18))))
+        {
+            Object_140356B90_in53890 tLocal29;
+            void* pLocal30 = sub_0000000140355A80(&tLocal29, static_cast<const Name_14035B680_Base&>(Name_14035B680((void*)"PanelManager", (void*)12)), static_cast<const Name_14035B680_Base&>(Name_14035B680((void*)"ClosePanel", (void*)10)));
+            UISystem::Broadcast(sub_0000000140390D80(pLocal30, (void*)"NotificationPanel"));
+            sub_0000000140356B90(&tLocal29);
+        }
+        pArg1->OnMessage(pArg2);
+        return;
+    }
+    pArg1->OnMessage(pArg2);
+}
+
 // 0x00000001407541F0
 void sub_00000001407541F0(void* pArg1, void* pArg2)
 {
@@ -488,4 +679,4 @@ void* sub_0000000140755BD0(void* pArg1, void* pArg2)
     return ((void* (*)(void*, void*, int))pLocal1->p00->p08)(pLocal1, (void*)((long long)pArg2 * 568), 16);
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140753890, 0x00000001407553F0, 0x0000000140755440, 0x0000000140755500, 0x0000000140755730, 0x0000000140755AA0
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001407553F0, 0x0000000140755440, 0x0000000140755730, 0x0000000140755AA0

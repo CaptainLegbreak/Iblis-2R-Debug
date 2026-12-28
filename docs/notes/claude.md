@@ -332,3 +332,11 @@
 - `*(char const* const*)&pArg1` in an assert means our parameter is a `char*` where Blizzard has `const char*`.
 - Nine of the 56 functions left out of D2Client's files are in: the placement `operator new` has a mark of its own. The other 47 don't wait for the judge. Many are C++14 sources with calls through a function pointer, 10 bytes longer in
   C++17 (0x14038D9C0, 0x14088DE60): write a real virtual call. The rest have private types that differ from the file's.
+
+**2026-12-28: the 47 functions still left out of D2Client's files are in** (one of them, 0x1409E4110, belongs to D2Common's Skills.cpp)
+
+- Their own sources were C++14, the files are C++17. What made them equal is in LESSONS.md under "From a C++14 source to a C++17 file".
+- A private type whose name the file uses for something else carries `_in<the last five digits>`; a callee can be declared a second time with the types of the function below it.
+- 0x1406E53E0 is an assignment, not a copy constructor: 0x1406ED230 is `map[key] = value`, right side first, and its first member's function copies and swaps. Its source is corrected.
+- `LootFilterCodeSet` is 24 bytes; LootFilter.cpp had it empty, so its LootFilterRule had tMiscItemCodes at 0xC9 instead of 0xE0. The checks of equal functions had not touched that member. CircularQueue's max_size (0x1404F0F60) returns a 64-bit
+  number, and 0x1409E3E40's last parameter is a byte.

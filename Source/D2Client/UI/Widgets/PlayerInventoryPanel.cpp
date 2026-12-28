@@ -746,6 +746,180 @@ void sub_000000014072A100(PlayerInventoryPanel* pThis, Object_14072A100* pArg2)
     }
 }
 
+typedef bool (*Fn_14072A340)(void*, void*);
+struct Object_140356B90_in2A340;
+struct Object_14072A340;
+struct Object_14072A340_2;
+struct Object_14072A340_3;
+struct Unk_14010F420_UI;
+struct Widget_in2A340;
+struct Name_14035B680;
+struct Name_14035B680_Base
+{
+    void* _unk0x00[17];
+};
+struct Name_14035B680 : Name_14035B680_Base
+{
+    Name_14035B680(void*, void*);   // 0x000000014035B680
+    char _unk0x88[0x8];
+};
+struct Object_14072A340_3
+{
+    char _unk0x00[0x40];
+    Fn_14072A340 p40;                       // 0x40
+};
+struct Object_14072A340_2
+{
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+};
+struct Object_14072A340_1
+{
+    char _unk0x00[0x88];
+    unsigned char n88;                      // 0x88
+};
+struct Object_14072A340
+{
+    char _unk0x00[0x4];
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    char _unk0x0C[0x4];
+    int n10;                                // 0x10
+    char _unk0x14[0x5];
+    unsigned char n19;                      // 0x19
+};
+struct Object_140356B90_in2A340
+{
+    char _unk0x00[0x120];
+};
+struct D2UIWidgetStrc
+{
+    Object_14072A340_3* pVTable;            // 0x00
+};
+struct Widget_in2A340
+{
+    void OnMessage(void*);   // 0x00000001415B04B0
+};
+void* sub_0000000140355A80(void*, Name_14035B680_Base, Name_14035B680_Base);   // 0x0000000140355A80
+// iblis: differs its types are the ones of the function below
+void sub_0000000140356B90(Object_140356B90_in2A340*);   // 0x0000000140356B90
+// iblis: differs its types are the ones of the function below
+void sub_0000000140550480(void*, int);   // 0x0000000140550480
+void* GetImbueItem();   // 0x0000000140698380
+void* sub_0000000140699470(void*, void*);   // 0x0000000140699470
+void* sub_000000014072A8C0(void*);   // 0x000000014072A8C0
+void* sub_000000014072A9D0(void*);   // 0x000000014072A9D0
+int sub_000000014072C230(Object_14072C230*);   // 0x000000014072C230
+
+struct Interface_14072A340
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual bool vf8(void* pArg1);
+};
+
+// 0x000000014072A340
+void sub_000000014072A340(D2UIWidgetStrc* pArg1, Object_14072A340_1* pArg2)
+{
+    Object_14072A340* pLocal1 = (Object_14072A340*)sub_0000000140699530(pArg2);
+    unsigned char nLocal2 = 0;
+    Fn_14072A340 pLocal3;
+    Object_14072A340_2 tLocal4;
+    switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
+    {
+    case 0xBDF8DAFF2E44666FULL:
+        if (((Interface_14072A340*)pArg1)->vf8((tLocal4.n00 = pLocal1->n04, tLocal4.n04 = pLocal1->n08, (void*)*(long long*)&tLocal4)))
+        {
+            if (sub_00000001404032B0(13) && GetImbueItem() && !sub_00000001415E72B0(sub_0000000140699470(pArg1, (void*)"close")))
+                nLocal2 = 1;
+            else if (sub_000000014072A8C0(pArg1))
+            {
+                Unk_14010F420_UI* pLocal5 = (Unk_14010F420_UI *)UISystem::GetPropertyStore();
+                sub_00000001404CFFE0(sub_000000014040C970(pLocal5, (void*)-948060985116032494LL));
+                nLocal2 = 1;
+            }
+        }
+        break;
+    case 0x1E439768F7DD4594ULL:
+        if (!sub_000000014158EA50())
+        {
+            Unk_14010F420_UI* pLocal6;
+            bool bLocal7;
+            switch (pLocal1->n10)
+            {
+            case 6:
+                bLocal7 = sub_00000001404032B0(13) && GetImbueItem();
+                if (!bLocal7)
+                    sub_00000001415B5F80(pArg1);
+                nLocal2 = 1;
+                break;
+            case 0:
+                if (sub_000000014072A9D0(pArg1))
+                {
+                    Unk_14010F420_UI* pLocal8 = (Unk_14010F420_UI *)UISystem::GetPropertyStore();
+                    sub_00000001404CFFE0(sub_000000014040C970(pLocal8, (void*)-948060985116032494LL));
+                    nLocal2 = 1;
+                }
+                else if (GetImbueItem() && sub_00000001415B5DE0(pArg1))
+                    nLocal2 = 1;
+                break;
+            case 1:
+                if (GetItemInCursor() && !GetImbueItem() && !sub_00000001404032B0(22) && !pLocal1->n19)
+                {
+                    sub_000000014054CAE0();
+                    nLocal2 = 1;
+                }
+                break;
+            case 23:
+                pLocal6 = (Unk_14010F420_UI *)UISystem::GetPropertyStore();
+                if (sub_000000014040C970(pLocal6, (void*)0x182055E62062653))
+                {
+                    sub_00000001404035E0(1, 0);
+                    Object_140356B90_in2A340 tLocal9;
+                    void* pLocal10 = sub_0000000140355A80(&tLocal9, static_cast<const Name_14035B680_Base&>(Name_14035B680((void*)"PanelManager", (void*)12)), static_cast<const Name_14035B680_Base&>(Name_14035B680((void*)"ClosePanel", (void*)10)));
+                    UISystem::Broadcast(sub_0000000140390D80(pLocal10, (void*)"ControllerOverlay"));
+                    sub_0000000140356B90(&tLocal9);
+                    nLocal2 = 1;
+                }
+                break;
+            case 3:
+                if (!sub_00000001404032B0(25) && !GetItemInCursor())
+                {
+                    if (sub_00000001404032B0(11))
+                    {
+                        Object_14072C230* pLocal11 = (Object_14072C230*)sub_000000014072BB20((void*)"VendorPanelLayout");
+                        if (pLocal11 && sub_000000014072C230(pLocal11) == 2)
+                        {
+                            Object_140356B90_in2A340 tLocal12;
+                            UISystem::Broadcast(sub_0000000140355A80(&tLocal12, static_cast<const Name_14035B680_Base&>(Name_14035B680((void*)"VendorPanelMessage", (void*)18)), static_cast<const Name_14035B680_Base&>(Name_14035B680((void*)"RefreshAll", (void*)10))));
+                            sub_0000000140356B90(&tLocal12);
+                        }
+                        break;
+                    }
+                    void* pLocal13 = sub_0000000140A71480(UnitGetControl(UnitGetControlIndex()));
+                    if (pLocal13)
+                    {
+                        sub_0000000140550480(pLocal13, sub_0000000140729CF0());
+                        nLocal2 = 1;
+                    }
+                }
+            }
+        }
+    }
+    if (nLocal2)
+    {
+        ((void(*)())sub_000000014158F900)();
+        return;
+    }
+    ((Widget_in2A340*)pArg1)->OnMessage(pArg2);
+}
+
 // 0x000000014072A8C0
 void* sub_000000014072A8C0(PlayerInventoryPanel* pThis)
 {
@@ -885,4 +1059,4 @@ void* sub_000000014072C290(Object_14072C290* pArg1, void* pArg2)
     return Erase(&pArg1->n310, pArg2);
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001407293F0, 0x000000014072A340, 0x000000014072C100
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001407293F0, 0x000000014072C100

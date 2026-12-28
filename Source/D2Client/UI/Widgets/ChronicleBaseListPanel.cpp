@@ -1330,4 +1330,4 @@ void sub_0000000143EEEFB0(void* pArg1, void* pArg2)
     ((void (*)(void*, void*, int))pLocal1->p00->p08)(pLocal1, (void*)((long long)pArg2 * 488), 16);
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143EED540, 0x0000000143EEDF00, 0x0000000143EEE2F0
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143EED540, 0x0000000143EEDF00

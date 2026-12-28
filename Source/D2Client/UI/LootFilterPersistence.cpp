@@ -3,6 +3,8 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
+void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
+// iblis: differs the placement form of <new>, by its own signature
 #include <cstring>
 #include "bc/assert.h"
 #include "D2Client/UIPrivate.h"
@@ -3065,6 +3067,60 @@ bool sub_0000000140479C60(Object_140479C60* pArg1)
     return (pArg1->n0E & 8) != 0;
 }
 
+struct Object_140479CF0;
+struct Object_140479CF0_1;
+struct Object_140479CF0_1
+{
+    void* _unk0x00[2];
+};
+struct Object_140479CF0
+{
+    char _unk0x00[0x20];
+};
+struct Object_14035E5A0
+{
+    unsigned int n00;                       // 0x00
+};
+
+// 0x0000000140479CF0
+void* sub_0000000140479CF0(Object_14035E5A0* pArg1, void* pArg2, void* pArg3)
+{
+#line 1473 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
+    BC_ASSERT_TEXT(sub_000000014035E5A0(pArg1), "IsObject()");
+#line 1474 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
+    BC_ASSERT_TEXT(pArg1->n00 > 0, "data_.o.size > 0");
+#line 1475 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
+    BC_ASSERT_TEXT(sub_000000014035DD90(pArg1), "GetMembersPointer() != 0");
+    void* pLocal1;
+    void* pLocal2 = &pLocal1;
+    void* pLocal3;
+    void* pLocal4 = *(void**)sub_00000001403541B0((void**)pLocal2, (void**)sub_000000014035E670(pArg1, &pLocal3));
+    void* pLocal5;
+    void* pLocal6;
+    void* pLocal7;
+    void* pLocal8;
+#line 1476 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
+    BC_ASSERT_TEXT(sub_0000000140478730((void**)pArg3, pLocal4) && (pLocal7 = *(void**)(pLocal8 = &pLocal6, sub_00000001403541B0((void**)pLocal8, (void**)View(pArg1, &pLocal5))), sub_00000001404786E0((void**)pArg3, pLocal7)), "m >= MemberBegin() && m < MemberEnd()");
+    void* pLocal9;
+    sub_00000001403541E0(&pLocal9, (Object_140479CF0*)sub_000000014035DD90(pArg1) + (pArg1->n00 - 1));
+    Object_140479CF0_1 tLocal10;
+    void* pLocal11;
+    Object_140479CF0_1* pLocal12;
+    if (pArg1->n00 > 1 && (pLocal11 = *(void**)(pLocal12 = &tLocal10, sub_00000001403541B0((void**)pLocal12, &pLocal9)), sub_0000000140357070(pArg3, pLocal11)))
+    {
+        void* pLocal13 = sub_0000000140477C30(&pLocal9);
+        sub_0000000140477560((Object_140477560 *)sub_0000000140477C30(pArg3), (Object_140477560_1 *)pLocal13);
+    }
+    else
+    {
+        void* pLocal14 = sub_00000001403574D0(pArg3);
+        sub_000000014035A8C0(pLocal14, 0);
+    }
+    --pArg1->n00;
+    sub_0000000140354210(pArg2, pArg3);
+    return pArg2;
+}
+
 // 0x000000014047A010
 bool sub_000000014047A010(void* pArg1, void* pArg2)
 {
@@ -3200,4 +3256,4 @@ void sub_000000014047C180(Object_14047C180* pArg1)
     sub_000000014047C070(pArg1);
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140473FA0, 0x0000000140477A50, 0x0000000140479990, 0x0000000140479CF0
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140473FA0, 0x0000000140477A50, 0x0000000140479990
