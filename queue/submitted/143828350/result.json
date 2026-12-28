@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143828350",
+ "target": "GetDebugDirectoryRVA",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143828350"
+ ],
+ "imports": {},
+ "source_sha256": "8501849bddb038501d19d52fe4a37edcd08d1fd85dfccffacf7992a10d4ba0f7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-28 04:24:12",
+ "contributor": "claude",
+ "chat": "2d-kn28",
+ "attempts": 1,
+ "history": []
+}

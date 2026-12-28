@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143828500",
+ "target": "CopySignature",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143828500"
+ ],
+ "imports": {},
+ "source_sha256": "d7d97f4bc0816004b7fb5f440a5feaf30ad562859beb8c82c54ff3f751516b06",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-28 04:24:16",
+ "contributor": "claude",
+ "chat": "2d-kn28",
+ "attempts": 1,
+ "history": []
+}

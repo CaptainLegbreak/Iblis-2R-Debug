@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143781C80",
+ "target": "bcMultiToString",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143781C80"
+ ],
+ "imports": {},
+ "source_sha256": "9d32fe98aa1c55a7468d662f8afb9a604d53174bd19a3f7a777d92562c003b21",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-28 04:22:19",
+ "contributor": "claude",
+ "chat": "2d-kn28",
+ "attempts": 2,
+ "history": []
+}

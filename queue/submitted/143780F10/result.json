@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143780F10",
+ "target": "_bcSetHandleError",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143780F10"
+ ],
+ "imports": {},
+ "source_sha256": "ed785a70290073caab3f29fd22a98a95bfe4ea19886fc2adbb8d7f5cd24d5b05",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-28 04:22:11",
+ "contributor": "claude",
+ "chat": "2d-kn28",
+ "attempts": 3,
+ "history": []
+}

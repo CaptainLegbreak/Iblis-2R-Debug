@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143822130",
+ "target": "CollectModulesCallback",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143822130"
+ ],
+ "imports": {},
+ "source_sha256": "74f20f773b9eb52a44ab0cf2f19d191828d5fa4af3e257a84711cdbf3a495d2a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-28 04:23:33",
+ "contributor": "claude",
+ "chat": "2d-kn28",
+ "attempts": 1,
+ "history": []
+}

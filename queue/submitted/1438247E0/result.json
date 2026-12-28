@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001438247E0",
+ "target": "NDebugHelp::WriteMiniDump",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001438247E0"
+ ],
+ "imports": {},
+ "source_sha256": "6cdc55005a5625d83c0cf4f0399f3a2f6f1a7ce5aaffc49378ed035934323f1b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-28 04:23:46",
+ "contributor": "claude",
+ "chat": "2d-kn28",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014377FE40",
+ "target": "bcIsUtf8Trailing",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014377FE40"
+ ],
+ "imports": {},
+ "source_sha256": "0aaa231f60ecc55eb18e65a54d8e3358b1cf0e5a84f5709c2dc42bd405196666",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-28 04:21:55",
+ "contributor": "claude",
+ "chat": "2d-kn28",
+ "attempts": 1,
+ "history": []
+}

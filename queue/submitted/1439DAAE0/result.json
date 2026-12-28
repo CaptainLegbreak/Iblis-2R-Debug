@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001439DAAE0",
+ "target": "tracy::GetProfiler",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001439DAAE0"
+ ],
+ "imports": {},
+ "source_sha256": "323247d4a4e2d29f7a7c702acd3008007539bf9724f86bfe5480177fb70980f8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-28 04:24:58",
+ "contributor": "claude",
+ "chat": "2d-kn28",
+ "attempts": 1,
+ "history": []
+}

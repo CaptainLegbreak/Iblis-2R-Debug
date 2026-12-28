@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001437D0C60",
+ "target": "_bcDisplayError",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001437D0C60"
+ ],
+ "imports": {},
+ "source_sha256": "31826d27627f62bef7bf209537dd1db3bb7ff7a3dc8f9da3d4b0504f274f69b2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-28 04:22:56",
+ "contributor": "claude",
+ "chat": "2d-kn28",
+ "attempts": 4,
+ "history": []
+}

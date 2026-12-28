@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001439DF3A0",
+ "target": "___tracy_emit_zone_text",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001439DF3A0"
+ ],
+ "imports": {},
+ "source_sha256": "6aac18eec1533ce2a3e89f3c4de4ef4611e46276ae6f40f8270676a7d417b40c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-28 04:26:01",
+ "contributor": "claude",
+ "chat": "2d-kn28",
+ "attempts": 1,
+ "history": []
+}

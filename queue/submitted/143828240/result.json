@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143828240",
+ "target": "crashy::EnumerateModules",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143828240"
+ ],
+ "imports": {},
+ "source_sha256": "99bf215982e017e99260e018bca382a783492c457a3ce31c698ef9f74d263572",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-28 04:23:54",
+ "contributor": "claude",
+ "chat": "2d-kn28",
+ "attempts": 1,
+ "history": []
+}

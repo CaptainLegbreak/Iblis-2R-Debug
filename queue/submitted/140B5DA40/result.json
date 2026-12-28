@@ -1,0 +1,21 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B5DA40",
+ "target": "DRLGMAZE_PlaceAct2TombStuff",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B5DA40",
+  "0x0000000140B61340",
+  "0x0000000140B61BC0"
+ ],
+ "imports": {},
+ "source_sha256": "6e03e2f86508775bf165cdc37d500815dc173112d2d5fc260cfa30f9c6e84fd5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-28 04:28:17",
+ "contributor": "claude",
+ "chat": "2d-kn28",
+ "attempts": 3,
+ "history": []
+}

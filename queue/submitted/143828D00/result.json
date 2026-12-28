@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143828D00",
+ "target": "EnumModuleDebugInfo_TH32",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143828D00"
+ ],
+ "imports": {},
+ "source_sha256": "9c9bc51ecad701a11401730cc9c449b1f87586843370aaa286ca29327d70b9c7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-28 04:24:46",
+ "contributor": "claude",
+ "chat": "2d-kn28",
+ "attempts": 1,
+ "history": []
+}

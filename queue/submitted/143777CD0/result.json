@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143777CD0",
+ "target": "bcDebugArgs::AppendPrefix",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000143777CD0"
+ ],
+ "imports": {},
+ "source_sha256": "a81260d88c626f7e8e72c366b1c45d25c169fc1389ad02d43b5ae97775d3da6a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-28 04:21:44",
+ "contributor": "claude",
+ "chat": "2d-kn28",
+ "attempts": 4,
+ "history": []
+}

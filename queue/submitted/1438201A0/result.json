@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001438201A0",
+ "target": "crashy::SubmitReport",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001438201A0"
+ ],
+ "imports": {},
+ "source_sha256": "9ed580bd95f832d9fe6bd1793dde88861f8748bb445ee47a0d1d44635dd67be7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-28 04:23:09",
+ "contributor": "claude",
+ "chat": "2d-kn28",
+ "attempts": 1,
+ "history": []
+}

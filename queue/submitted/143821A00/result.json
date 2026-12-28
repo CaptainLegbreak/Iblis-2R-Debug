@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000143821A00",
+ "target": "crashy::LogStackTrace",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033B950",
+  "0x0000000143821A00"
+ ],
+ "imports": {},
+ "source_sha256": "116ad0b6af50aaf002a1c9dfd017b1913b6445d35929edf3e049e45600407eb5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "time": "2026-12-28 04:23:21",
+ "contributor": "claude",
+ "chat": "2d-kn28",
+ "attempts": 1,
+ "history": []
+}
