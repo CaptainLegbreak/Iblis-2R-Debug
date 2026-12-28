@@ -8,17 +8,14 @@
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Client/SkillsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct D2DynamicPathStrc;
 struct D2UnitStrc;
 struct Group_14071B320_8;
-struct Object_14061AB90;
-struct Object_14071AEA0;
 struct Object_14071B7F0;
 struct Object_14071D370;
-struct Object_14071D370_1;
-struct Object_14071F750;
 struct Object_14071F930;
 struct Object_1407210D0;
 struct Object_1409E8AC0;
@@ -30,27 +27,6 @@ struct Group_14071B320_8
     unsigned int nLocal8;
     int nLocal9;
 };
-struct Object_14071AEA0
-{
-    int n00;                            // 0x00
-    int _unk0x04;
-    void* p08;                          // 0x08
-    void* _unk0x10[2];
-    int n20;                            // 0x20
-    int n24;                            // 0x24
-    int n28;                            // 0x28
-    int n2C;                            // 0x2C
-    int n30;                            // 0x30
-    int _unk0x34;
-    int n38;                            // 0x38
-    int n3C;                            // 0x3C
-    int n40;                            // 0x40
-    int _unk0x44;
-    void* _unk0x48[4];
-    int n68;                            // 0x68
-    int _unk0x6C;
-    void* _unk0x70[6];
-};
 struct Object_14071B7F0
 {
     unsigned char an00[1];                  // 0x00
@@ -61,42 +37,6 @@ struct Object_14071D370
     char _unk0x00[0x140];
     unsigned short a140[40];
     int a190[1];
-};
-struct Object_14071D370_1
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x4];
-    void* p08;                          // 0x08
-    char _unk0x10[0x10];
-    int n20;                            // 0x20
-    int n24;                            // 0x24
-    int n28;                            // 0x28
-    unsigned char n2C;                  // 0x2C
-    char _unk0x2D[0x3];
-    unsigned char n30;                  // 0x30
-    char _unk0x31[0xF];
-    int n40;                            // 0x40
-    char _unk0x44[0x2C];
-    int n70;                            // 0x70
-    int n74;                            // 0x74
-    char _unk0x78[0x28];
-};
-struct Object_14071F750
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x4];
-    void* p08;                          // 0x08
-    char _unk0x10[0x10];
-    int n20;                            // 0x20
-    int n24;                            // 0x24
-    int n28;                            // 0x28
-    int n2C;                            // 0x2C
-    int n30;                            // 0x30
-    char _unk0x34[0x4];
-    int n38;                            // 0x38
-    int n3C;                            // 0x3C
-    int n40;                            // 0x40
-    char _unk0x44[0x5C];
 };
 struct Object_14071F930
 {
@@ -125,7 +65,6 @@ extern int g_0000000145C802C0[];   // 0x0000000145C802C0
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 
 
-
 static int sub_000000014071F570(UNIT* pArg1, UNIT* pArg2, int nArg3, int nArg4);
 static void* sub_000000014071F750(void* pArg1, int nArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7, unsigned char nArg8, int nArg9);
 
@@ -134,7 +73,7 @@ extern "C" void* memset(void*, int, unsigned long long);
 // 0x000000014071AEA0
 void* sub_000000014071AEA0(void* pArg1)
 {
-    Object_14071AEA0 tLocal2;
+    Object_14061AB90 tLocal2;
     sub_000000014057F5D0((Object_14057F5D0*)((D2MissileStrc*)(&tLocal2)));
     void* pLocal3 = UnitGetPath((UNIT*)pArg1);
     void* pLocal1 = 0;
@@ -807,7 +746,7 @@ int SKILLSMON_FireVolley(void* pArg1, int nArg2, int nArg3)
     }
     UNITS_SetUnitFlag40((UNIT*)pArg1, 1);
     int nLocal4 = sub_0000000140AE7590(nLocal1, (UNIT*)((UNIT*)pArg1), pLocal2->a190[0], nArg2, nArg3);
-    Object_14071D370_1 tLocal5;
+    Object_14061AB90 tLocal5;
     sub_000000014057F5D0((Object_14057F5D0*)((D2MissileStrc*)(&tLocal5)));
     memset(&tLocal5, 0, 152);
     tLocal5.n00 = 33;
@@ -1134,12 +1073,12 @@ int SKILLSMON_SpreadTwoMissiles(UNIT* pArg1, int nArg2, int nArg3)
     tLocal2.n3C = nArg2;
     tLocal2.n40 = nArg3;
     tLocal2.n20 = nMissile;
-    sub_00000001407074A0(pArg1, (Object_1407074A0*)(&tLocal2), 2, 1, nullptr, nullptr);
+    sub_00000001407074A0(pArg1, (Object_14061AB90*)(&tLocal2), 2, 1, nullptr, nullptr);
     nMissile = pLocal1->an140[1];
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ver))
         return 1;
     tLocal2.n20 = nMissile;
-    sub_00000001407074A0(pArg1, (Object_1407074A0*)(&tLocal2), 4, 5, nullptr, nullptr);
+    sub_00000001407074A0(pArg1, (Object_14061AB90*)(&tLocal2), 4, 5, nullptr, nullptr);
     return 1;
 }
 
@@ -1379,7 +1318,7 @@ static int sub_000000014071F570(UNIT* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 // 0x000000014071F750
 static void* sub_000000014071F750(void* pArg1, int nArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7, unsigned char nArg8, int nArg9)
 {
-    Object_14071F750 tLocal2;
+    Object_14061AB90 tLocal2;
     sub_000000014057F5D0((Object_14057F5D0*)((D2MissileStrc*)(&tLocal2)));
     memset(&tLocal2, 0, 152);
     tLocal2.n00 = 37;

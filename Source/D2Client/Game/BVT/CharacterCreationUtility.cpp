@@ -9,20 +9,17 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 #include "D2UI/UISystem.h"
 #include "bc/assert.h"
 #include "D2Client/BVTPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Frame_1408CFA80_1;
 struct Group_1408CFA80_4;
 struct Interface_1408CF780;
 struct Object_140355A80;
-struct Object_140355A80_3;
-struct Object_140355A80_4;
 struct Object_140356B90;
 struct Object_14038FF10;
 struct Object_1408AF210;
 struct Object_1408CED60;
-struct Object_1408CF150;
-struct Object_1408CF150_1;
 struct Object_1408CF150_2;
 struct Object_1408CF2C0;
 struct Object_1408CF2C0_1;
@@ -40,10 +37,8 @@ struct Object_1408D0240;
 struct Object_1408D0F30;
 struct Object_1408D1680;
 struct Object_1408D4D00;
-struct Object_1408D4D00_1;
 struct Object_1408D5490;
 struct Object_1408D6570;
-struct Object_1408D6670;
 struct Object_1408D7B50;
 struct Object_1408D7E60;
 struct Object_1408D7F40;
@@ -51,19 +46,12 @@ struct Object_1408D82A0;
 struct Object_1408D84F0;
 struct Object_1408D8580;
 struct Object_1408D8580_1;
-struct Object_1408D8580_2;
-struct Object_1408D8580_3;
-struct Object_1408D8580_4;
 struct Object_1408D8580_5;
-struct Object_1408D8580_6;
-struct Object_1408D8580_7;
 struct Object_1408D8580_8;
 struct Object_1408D8580_9;
 struct Object_1408D95F0;
 struct Object_1408D9F70;
 struct Object_140F51B50_Arg1;
-struct Object_1415EC9C0;
-struct Object_1419D0A00;
 struct sub_0000000140383FB0_Arg;
 
 enum
@@ -157,13 +145,26 @@ struct Object_1408CED60
     virtual void Slot23();
     virtual void Slot24();
 };
-struct Object_1408CF150
+struct Object_1408D6570
 {
-    void* _unk0x00[2];
+    int n00;                                // 0x00
+    unsigned char n04;                      // 0x04
 };
-struct Object_1408CF150_1
+struct Object_1408CF2C0_1
 {
-    void* _unk0x00[2];
+    char _unk0x00[0x8];
+    int n08;                                // 0x08
+};
+struct Object_1408D4D00
+{
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    unsigned char n10;                      // 0x10
+    char _unk0x11[0x7];
+};
+struct Object_1408D0170
+{
+    long long _unk0x00[32];
 };
 struct Object_1408CF150_2
 {
@@ -196,11 +197,6 @@ struct Object_1408CF150_2
 struct Object_1408CF2C0
 {
     char _unk0x00[0x18];
-};
-struct Object_1408CF2C0_1
-{
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
 };
 struct Object_1408CF380
 {
@@ -242,10 +238,6 @@ struct Object_1408CFA80
 {
     long long _unk0x00[973];
 };
-struct Object_1408D0170
-{
-    long long _unk0x00[32];
-};
 struct Object_1408D0170_1
 {
     void* _unk0x00[6];
@@ -270,30 +262,10 @@ struct Object_1408D1680
 {
     unsigned char n00;                      // 0x00
 };
-struct Object_1408D4D00
-{
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-    unsigned char n10;                  // 0x10
-    char _unk0x11[0x7];
-};
-struct Object_1408D4D00_1
-{
-    long long _unk0x00[3];
-};
 struct Object_1408D5490
 {
     char _unk0x00[0x8];
     unsigned char n08;                  // 0x08
-};
-struct Object_1408D6570
-{
-    int n00;                                // 0x00
-    unsigned char n04;                      // 0x04
-};
-struct Object_1408D6670
-{
-    char _unk0x00[0x100];
 };
 struct Object_1408D7B50
 {
@@ -373,19 +345,6 @@ struct Object_1408D8580_1
 {
     long long _unk0x00[4];
 };
-struct Object_1408D8580_2
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-};
-struct Object_1408D8580_3
-{
-    long long _unk0x00[17];
-};
-struct Object_1408D8580_4
-{
-    long long _unk0x00[18];
-};
 struct Object_1408D8580_5
 {
     void* _unk0x00[3];
@@ -409,14 +368,6 @@ struct Object_1408D8580_5
     unsigned short _unk0x1C2;
     int _unk0x1C4;
     void* _unk0x1C8[17];
-};
-struct Object_1408D8580_6
-{
-    long long _unk0x00[18];
-};
-struct Object_1408D8580_7
-{
-    long long _unk0x00[36];
 };
 struct Object_1408D8580_8
 {
@@ -463,7 +414,7 @@ void sub_00000001408D3990(void* pArg1, void* pArg2);
 void* sub_00000001408D4D00(void* pArg1);
 void sub_00000001408D5490(Object_1408D5490* pArg1, void* pArg2);
 void* sub_00000001408D6570(Object_1408D6570* pArg1, int* pArg2, unsigned char* pArg3);
-static void* sub_00000001408D6670(Object_1408D6670* pArg1, Object_1408D6670* pArg2);
+static void* sub_00000001408D6670(Object_1408D0170* pArg1, Object_1408D0170* pArg2);
 void sub_00000001408D7740(void* pArg1);
 int sub_00000001408D7820(unsigned char* pArg1);
 int sub_00000001408D79F0(unsigned char* pArg1);
@@ -558,7 +509,7 @@ void sub_00000001408CF150(void* pArg1)
 #line 164 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
         BC_ASSERT_TEXT(pLocal1 && sub_000000014038FF10(pLocal1), "characterCreateNamePanel && characterCreateNamePanel->GetVisible()", "Character naming panel is not visible.");
         void* pLocal2 = sub_000000014082CE60(pLocal1, (void*)"InputText");
-        Object_1408CF150 tLocal3;
+        D2StringViewStrc tLocal3;
         sub_0000000140384160((Object_140384160*)(&tLocal3), pArg1);
         sub_0000000141603830(pLocal2, &tLocal3);
         sub_000000014059D430(9);
@@ -568,7 +519,7 @@ void sub_00000001408CF150(void* pArg1)
 #line 173 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
     BC_ASSERT_TEXT(pLocal4 && sub_000000014038FF10(pLocal4), "characterCreatePanel && characterCreatePanel->GetVisible()", "Character create panel is not visible.");
     void* pLocal5 = sub_000000014082CE60(pLocal4, (void*)"InputText");
-    Object_1408CF150_1 tLocal6;
+    D2StringViewStrc tLocal6;
     sub_0000000140384160((Object_140384160*)(&tLocal6), pArg1);
     sub_0000000141603830(pLocal5, &tLocal6);
     Object_1408CF150_2* pLocal7 = (Object_1408CF150_2*)sub_00000001406A2C30(pLocal4, (void*)"ToGame");
@@ -717,7 +668,7 @@ void sub_00000001408CFA80(void* pArg1, int nArg2, unsigned char nArg3, unsigned 
     Frame_1408CFA80_1 tFrame1;
     *(GlobalInitParams*)(&tFrame1.tLocal1.n20) = GetGlobalInitParams();
     tFrame1.pLocal2 = SaveSystem::Get();
-    sub_00000001419D0A00((Object_1419D0A00*)tFrame1.pLocal2, &tFrame1.tLocal1, 0, pArg1);
+    sub_00000001419D0A00((Object_1419CFA70*)tFrame1.pLocal2, &tFrame1.tLocal1, 0, pArg1);
     __stosb((unsigned char*)(&tFrame1.tLocal3), 0, 1);
     sub_00000001408D2C50(&tFrame1.tLocal1, tFrame1.tLocal3.n00);
     tFrame1.tLocal1.n67C = 0;
@@ -768,11 +719,6 @@ struct String_140383FB0
     long long n08;                      // 0x08
     long long n10;                      // 0x10
     char a18[0x108];                    // 0x18
-};
-struct Pair_1408D6570
-{
-    int n00;                            // 0x00
-    bool b04;                           // 0x04
 };
 struct Empty_1408D1EE0 {};
 struct Object_1408D1EE0
@@ -853,7 +799,7 @@ struct Object_1408D1570
 };
 struct Object_1408D1BB0
 {
-    Object_1408D1BB0(Pair_1408D6570);   // 0x00000001408D1BB0
+    Object_1408D1BB0(Object_1408D6570);   // 0x00000001408D1BB0
     Object_1408D1BB0(const Object_1408D1BB0&);
     void* _unk0x00[5];
 };
@@ -901,7 +847,7 @@ struct D2ClientGlobalsStrc
     char _unk0x00[0x1FF];
     char a1FF[1];                       // 0x1FF
 };
-Pair_1408D6570* sub_00000001408D6570(void*, int*, bool*);   // 0x00000001408D6570
+Object_1408D6570* sub_00000001408D6570(void*, int*, bool*);   // 0x00000001408D6570
 
 // 0x00000001408CFCA0
 D2TableList_1408CFCA0 sub_00000001408CFCA0(const char* szName, int nCount)
@@ -914,7 +860,7 @@ D2TableList_1408CFCA0 sub_00000001408CFCA0(const char* szName, int nCount)
     unsigned char nR3;
     int nR4;
     const char* pR5;
-    Pair_1408D6570 tR6;
+    Object_1408D6570 tR6;
     unsigned char nAllocator;
     return D2TableList_1408CFCA0(std::initializer_list<Element_1408D0170>{
         Element_1408D0170(Object_1408D1EE0(Empty_1408D1EE0{}), (void*)3000),
@@ -941,7 +887,7 @@ void* sub_00000001408D0170(void* pArg1, int nArg2)
     void* pLocal3 = &tLocal4;
     Object_1408D0170_2 tLocal6;
     Object_1408D0170_3 tLocal5;
-    tLocal6 = *(Object_1408D0170_2*)sub_00000001408D6670((Object_1408D6670*)(&tLocal5), (Object_1408D6670*)(&tLocal2));
+    tLocal6 = *(Object_1408D0170_2*)sub_00000001408D6670((Object_1408D0170*)(&tLocal5), (Object_1408D0170*)(&tLocal2));
     sub_00000001403D49E0(pArg1, sub_00000001408D1CD0(pLocal3, &tLocal6), (void*)3000);
     return pArg1;
 }
@@ -987,7 +933,7 @@ void* sub_00000001408D4D00(void* pArg1)
     tLocal1.p00 = (void*)264;
     tLocal1.p08 = (void*)8;
     tLocal1.n10 = 1;
-    *(Object_1408D4D00_1*)pArg1 = *(Object_1408D4D00_1*)(&tLocal1);
+    *(Object_1408D4D00*)pArg1 = *(Object_1408D4D00*)(&tLocal1);
     return pArg1;
 }
 
@@ -1008,7 +954,7 @@ void* sub_00000001408D6570(Object_1408D6570* pArg1, int* pArg2, unsigned char* p
 }
 
 // 0x00000001408D6670
-static void* sub_00000001408D6670(Object_1408D6670* pArg1, Object_1408D6670* pArg2)
+static void* sub_00000001408D6670(Object_1408D0170* pArg1, Object_1408D0170* pArg2)
 {
     *pArg1 = *pArg2;
     return pArg1;
@@ -1109,15 +1055,15 @@ void sub_00000001408D8580(Object_1408D8580* pArg1)
         if (sub_0000000140790B80(&tLocal1))
         {
             void* pLocal2 = sub_00000001407A4320(g_0000000149E90418, (void*)"CharacterList");
-            sub_00000001416007D0((Object_1408AF210*)pLocal2, ((Object_1408D8580_2*)sub_00000001408D7570(&tLocal1))->n08, 0, 1);
-            Object_1408D8580_4 tLocal3;
-            *(Object_1408D8580_3*)(&tLocal4.nA0) = *(Object_1408D8580_3*)sub_000000014035B680_Arg(&tLocal3, (void*)"CharacterSelect", (void*)15);
-            Object_1408D8580_6 tLocal5;
-            *(Object_1408D8580_3*)(&tLocal4.n18) = *(Object_1408D8580_3*)sub_000000014035B680_Arg(&tLocal5, (void*)"DeleteCharacter", (void*)15);
-            *(Object_1408D8580_3*)(&tLocal4.n130) = *(Object_1408D8580_3*)(&tLocal4.n18);
-            *(Object_1408D8580_3*)(&tLocal4.n1C0) = *(Object_1408D8580_3*)(&tLocal4.nA0);
-            Object_1408D8580_7 tLocal6;
-            ((void*(*)(Object_140355A80*, Object_140355A80_3*, Object_140355A80_4*))sub_0000000140355A80)((Object_140355A80*)(&tLocal6), (Object_140355A80_3*)(&tLocal4.n1C0), (Object_140355A80_4*)(&tLocal4.n130));
+            sub_00000001416007D0((Object_1408AF210*)pLocal2, ((Object_1408CF2C0_1*)sub_00000001408D7570(&tLocal1))->n08, 0, 1);
+            Object_140365B90 tLocal3;
+            *(Object_143ECE520*)(&tLocal4.nA0) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal3, (void*)"CharacterSelect", (void*)15);
+            Object_140365B90 tLocal5;
+            *(Object_143ECE520*)(&tLocal4.n18) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal5, (void*)"DeleteCharacter", (void*)15);
+            *(Object_143ECE520*)(&tLocal4.n130) = *(Object_143ECE520*)(&tLocal4.n18);
+            *(Object_143ECE520*)(&tLocal4.n1C0) = *(Object_143ECE520*)(&tLocal4.nA0);
+            D2WidgetMessageStrc tLocal6;
+            ((void*(*)(Object_140355A80*, Object_143ECE520*, Object_143ECE520*))sub_0000000140355A80)((Object_140355A80*)(&tLocal6), (Object_143ECE520*)(&tLocal4.n1C0), (Object_143ECE520*)(&tLocal4.n130));
             UISystem::Broadcast(&tLocal6);
             sub_0000000140356B90((Object_140356B90*)(&tLocal6));
         }

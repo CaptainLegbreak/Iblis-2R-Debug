@@ -20,9 +20,6 @@ struct sub_0000000140383FB0_Arg
 extern char g_0000000149DCE8A0[];   // 0x0000000149DCE8A0
 
 
-
-
-
 // 0x000000014058D930
 bool sub_000000014058D930(void* pArg1)
 {

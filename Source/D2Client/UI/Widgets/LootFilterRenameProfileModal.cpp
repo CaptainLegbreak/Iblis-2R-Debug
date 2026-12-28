@@ -5,23 +5,16 @@
 #include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
 struct Object_140384160_in3A3E0;
 struct Object_140FC36C0;
-struct Object_1415D8460_1;
 struct Object_143F15EF0;
 struct Object_143F38800;
-struct Object_143F3A3E0_1;
-struct Object_143F3A3E0_2;
 struct Object_143F3A3E0_3;
-struct Object_143F3A3E0_4;
-struct Object_143F3A3E0_5;
-struct Object_143F3A5D0;
-struct Object_143F3A5D0_1;
 struct Object_143F3AC50;
-struct Object_143FABAF0;
 struct Tagged14005F1C0;
 struct sub_00000001403C03E0_Pair;
 
@@ -36,34 +29,9 @@ struct Object_143F15EF0
 {
     void sub_0000000143F15EF0();   // 0x0000000143F15EF0
 };
-struct Object_143F3A3E0_1
-{
-    long long _unk0x00[5];
-};
-struct Object_143F3A3E0_2
-{
-    void* _unk0x00[5];
-};
 struct Object_143F3A3E0_3
 {
     void* _unk0x00[2];
-};
-struct Object_143F3A3E0_4
-{
-    void* _unk0x00[5];
-};
-struct Object_143F3A3E0_5
-{
-    void* _unk0x00[2];
-};
-struct Object_143F3A5D0
-{
-    long long _unk0x00[18];
-};
-struct Object_143F3A5D0_1
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                  // 0x88
 };
 struct Object_143F3AC50
 {
@@ -84,19 +52,16 @@ struct sub_00000001403C03E0_Pair
 extern char g_00000001489C2A08[];   // 0x00000001489C2A08
 
 
-
-
-
 // 0x0000000143F3A3E0
 void sub_0000000143F3A3E0(LootFilterRenameProfileModal* pThis)
 {
     sub_00000001415F20C0(pThis);
-    Object_143F3A3E0_1 tLocal1;
+    D2StringStrc tLocal1;
     String_000000014005D040(&pThis->n2C8, sub_0000000143F38B10(pThis, &tLocal1));
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal1));
     if (pThis->p2B0)
     {
-        Object_143F3A3E0_2 tLocal2;
+        D2StringStrc tLocal2;
         sub_0000000140339830(&tLocal2);
         void* pLocal3 = c_str(&pThis->n2C8);
         void* pLocal4 = ((void*(*)(Object_140384160_in3A3E0))StrGetStringByKey)(Object_140384160_in3A3E0((void*)"RenameProfileLabel"));
@@ -104,19 +69,19 @@ void sub_0000000143F3A3E0(LootFilterRenameProfileModal* pThis)
         void* pLocal5 = pThis->p2B0;
         Object_143F3A3E0_3 tLocal6;
         ((sub_00000001403C03E0_Pair*)(&tLocal2))->Make(&tLocal6);
-        sub_00000001415D8460((Object_1415D8460_1*)pLocal5, &tLocal6);
+        sub_00000001415D8460((Object_140533780*)pLocal5, &tLocal6);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal2));
     }
     if (pThis->p2B8)
     {
         void* pLocal7 = pThis->p2B8;
-        Object_143F3A3E0_4 tLocal8;
+        Object_143F2D300_1 tLocal8;
         sub_0000000143F2F740(&tLocal8, (void*)sub_0000000140C555F0);
         sub_0000000140FC36C0((Object_140FC36C0*)pLocal7, &tLocal8);
         DestroyHeld((Tagged14005F1C0*)(&tLocal8));
         void* pLocal9 = pThis->p2B8;
         void* pLocal10 = &pThis->n2C8;
-        Object_143F3A3E0_5 tLocal11;
+        D2StringViewStrc tLocal11;
         ((sub_00000001403C03E0_Pair*)pLocal10)->Make(&tLocal11);
         sub_0000000141603830(pLocal9, &tLocal11);
     }
@@ -124,10 +89,10 @@ void sub_0000000143F3A3E0(LootFilterRenameProfileModal* pThis)
 }
 
 // 0x0000000143F3A5D0
-void sub_0000000143F3A5D0(LootFilterRenameProfileModal* pThis, Object_143F3A5D0_1* pArg2)
+void sub_0000000143F3A5D0(LootFilterRenameProfileModal* pThis, Object_143F3B270* pArg2)
 {
     void* pLocal1 = pArg2;
-    Object_143F3A5D0 tLocal2;
+    Object_140365B90 tLocal2;
     if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal2, (void*)"LootFilterModalMessage", (void*)22)))
     {
         switch ((long long)sub_0000000140699710(&pArg2->n88))
@@ -151,7 +116,7 @@ void sub_0000000143F3A7B0(LootFilterRenameProfileModal* pThis)
         BC_VERIFY_TEXT(pThis->p2B8, "m_profileNameTextBox") || sub_00000001403975D0(sub_00000001408F4AF0(pThis->p2B8)))
         return;
     void* pLocal1 = sub_00000001408F4AF0(pThis->p2B8);
-    Object_143FABAF0* pLocal2 = (Object_143FABAF0*)pThis->p2A8;
+    Object_143FAB1A0* pLocal2 = (Object_143FAB1A0*)pThis->p2A8;
     bool bLocal3 = sub_0000000143FABAF0(pLocal2, &pThis->n2C8, pLocal1);
     if (bLocal3 && 
 #line 79 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRenameProfileModal.cpp"

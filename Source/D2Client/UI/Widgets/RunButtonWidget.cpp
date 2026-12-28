@@ -26,9 +26,6 @@ extern unsigned char g_00000001489C8FD0;   // 0x00000001489C8FD0
 extern char g_00000001489C9138[];   // 0x00000001489C9138
 
 
-
-
-
 // 0x0000000143F587E0
 void sub_0000000143F587E0(RunButtonWidget* pThis, unsigned char nArg2)
 {

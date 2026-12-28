@@ -4,11 +4,10 @@
 // iblis: std:c++17
 #include <new>
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
-struct Object_1407715D0;
-struct Object_143EDE720_1;
 struct Object_143EE2A40;
 struct Object_143EE2A40_1;
 struct Object_143EFAB50;
@@ -16,12 +15,7 @@ struct Object_143EFB9E0;
 struct Object_143EFB9E0_1;
 struct Object_143EFBFD0;
 struct Object_143EFC460;
-struct Object_143EFC460_1;
-struct Object_143EFC460_2;
-struct Object_143EFCBB0;
-struct Object_143EFD590;
 struct Object_143EFD590_1;
-struct Object_143EFD590_2;
 
 
 struct Buffer
@@ -57,35 +51,7 @@ struct Object_143EFC460
     void* p00;                              // 0x00
     unsigned char n08;                      // 0x08
 };
-struct Object_143EFC460_1
-{
-    void* _unk0x00[2];
-};
-struct Object_143EFC460_2
-{
-    char _unk0x00[0x90];
-    void* p90;                              // 0x90
-    unsigned char n98;                      // 0x98
-    char _unk0x99[0x27];
-    unsigned char nC0;                      // 0xC0
-};
-struct Object_143EFCBB0
-{
-    char _unk0x00[0x90];
-    void* p90;                              // 0x90
-    unsigned char n98;                      // 0x98
-};
-struct Object_143EFD590
-{
-    long long n00;                          // 0x00
-    void** p08;                             // 0x08
-    long long n10;                          // 0x10
-};
 struct Object_143EFD590_1
-{
-    void* _unk0x00[3];
-};
-struct Object_143EFD590_2
 {
     void* _unk0x00[3];
 };
@@ -93,8 +59,7 @@ struct Object_143EFD590_2
 extern char g_00000001489B8A98[];   // 0x00000001489B8A98
 
 
-
-void sub_0000000143EFC460(Object_143EFC460* pArg1, Object_143EDE720_1* pArg2);
+void sub_0000000143EFC460(Object_143EFC460* pArg1, Object_143EE5090* pArg2);
 
 
 // 0x0000000143EFAB50
@@ -113,7 +78,7 @@ void sub_0000000143EFB9E0(void* pArg1, Object_143EFB9E0* pArg2, void* pArg3)
     for (; pArg2 != pArg3; pArg2 = pArg2 + 1)
     {
         Object_143EFB9E0_1 tLocal1;
-        sub_0000000143EFD590((Object_143EFD590*)pArg1, &tLocal1, pArg2);
+        sub_0000000143EFD590((Object_14046D8F0*)pArg1, &tLocal1, pArg2);
     }
 }
 
@@ -129,7 +94,7 @@ void* sub_0000000143EFBFD0(Object_143EE2A40* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x0000000143EFC460
-void sub_0000000143EFC460(Object_143EFC460* pArg1, Object_143EDE720_1* pArg2)
+void sub_0000000143EFC460(Object_143EFC460* pArg1, Object_143EE5090* pArg2)
 {
     int nLocal1 = pArg1->p00 ? sub_0000000142A47E70(pArg1->p00) : 100;
     void* pLocal2 = &pArg1->n08;
@@ -137,8 +102,8 @@ void sub_0000000143EFC460(Object_143EFC460* pArg1, Object_143EDE720_1* pArg2)
     for (void** pLocal4 = (void**)sub_000000014058B0D0(pLocal2); pLocal3 != pLocal4; ++pLocal3)
     {
         void* pLocal5 = *pLocal3;
-        Object_143EFC460_1 tLocal6;
-        Object_143EFC460_1* pLocal7 = &tLocal6;
+        D2StringViewStrc tLocal6;
+        D2StringViewStrc* pLocal7 = &tLocal6;
         Object_143EFC460_2* pLocal8 = (Object_143EFC460_2*)sub_0000000143EDE720(pArg2, sub_0000000140384160((Object_140384160*)pLocal7, pLocal5));
         if (pLocal8)
         {
@@ -163,7 +128,7 @@ void sub_0000000143EFC460(Object_143EFC460* pArg1, Object_143EDE720_1* pArg2)
 }
 
 // 0x0000000143EFCBB0
-bool sub_0000000143EFCBB0(Object_143EFCBB0* pArg1, void* pArg2)
+bool sub_0000000143EFCBB0(Object_143EDD880* pArg1, void* pArg2)
 {
     bool bLocal1 = false;
     Object_1407715D0* pLocal2 = (Object_1407715D0*)sub_0000000140762AD0(pArg2, c_str(&pArg1->n98));
@@ -181,7 +146,7 @@ bool sub_0000000143EFCBB0(Object_143EFCBB0* pArg1, void* pArg2)
 }
 
 // 0x0000000143EFD590
-void* sub_0000000143EFD590(Object_143EFD590* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143EFD590(Object_14046D8F0* pArg1, void* pArg2, void* pArg3)
 {
     unsigned char nLocal1;
     sub_0000000140361260(pArg1, &nLocal1);
@@ -208,7 +173,7 @@ void* sub_0000000143EFD590(Object_143EFD590* pArg1, void* pArg2, void* pArg3)
     if (sub_0000000143EFCEE0(pArg1))
         pLocal5 = sub_0000000143EFD130(pArg1, pLocal4);
     unsigned char nLocal12 = 1;
-    Object_143EFD590_2 tLocal13;
+    Object_143EFD590_1 tLocal13;
     sub_0000000143EFB2B0(pArg2, sub_0000000143EFBDA0(&tLocal13, pLocal10, pLocal5, &pArg1->p08[pArg1->n00]), &nLocal12);
     return pArg2;
 }

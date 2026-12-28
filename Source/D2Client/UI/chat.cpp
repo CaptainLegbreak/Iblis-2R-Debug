@@ -9,9 +9,9 @@
 #include "stdarg.h"
 #include "blz/string_view.h"
 #include "D2Client/UIPrivate.h"
+#include "D2Client/Types.h"
 
 
-struct At_11;
 struct Buffer;
 struct D2InventoryStrc;
 struct Interface_1405E09A0;
@@ -23,10 +23,7 @@ struct Made_1403837F0;
 struct Object_140385960;
 struct Object_14038FF10;
 struct Object_140468C10;
-struct Object_140481D00_2;
-struct Object_1404AAC00;
 struct Object_1404AAC70;
-struct Object_1404AAC70_1;
 struct Object_14055F7C0;
 struct Object_1405E0010;
 struct Object_1405E0170;
@@ -36,58 +33,18 @@ struct Object_1405E0170_3;
 struct Object_1405E0170_4;
 struct Object_1405E0170_5;
 struct Object_1405E08E0;
-struct Object_1405E09A0;
-struct Object_1405E09A0_10;
-struct Object_1405E09A0_11;
-struct Object_1405E09A0_12;
-struct Object_1405E09A0_13;
-struct Object_1405E09A0_14;
-struct Object_1405E09A0_15;
-struct Object_1405E09A0_16;
-struct Object_1405E09A0_17;
-struct Object_1405E09A0_18;
-struct Object_1405E09A0_19;
-struct Object_1405E09A0_1;
-struct Object_1405E09A0_20;
-struct Object_1405E09A0_21;
-struct Object_1405E09A0_22;
-struct Object_1405E09A0_23;
-struct Object_1405E09A0_24;
-struct Object_1405E09A0_25;
-struct Object_1405E09A0_26;
-struct Object_1405E09A0_27;
-struct Object_1405E09A0_28;
-struct Object_1405E09A0_29;
 struct Object_1405E09A0_2;
-struct Object_1405E09A0_30;
-struct Object_1405E09A0_31;
-struct Object_1405E09A0_32;
-struct Object_1405E09A0_33;
-struct Object_1405E09A0_34;
-struct Object_1405E09A0_35;
-struct Object_1405E09A0_36;
-struct Object_1405E09A0_37;
-struct Object_1405E09A0_38;
-struct Object_1405E09A0_39;
 struct Object_1405E09A0_3;
-struct Object_1405E09A0_40;
 struct Object_1405E09A0_4;
 struct Object_1405E09A0_5;
-struct Object_1405E09A0_6;
-struct Object_1405E09A0_7;
-struct Object_1405E09A0_8;
-struct Object_1405E09A0_9;
-struct Object_1405E3460;
 struct Object_1405E4370;
 struct Object_1405E4370_1;
 struct Object_1405E4370_2;
 struct Object_1408F7190_1;
 struct Object_1409F3B40;
-struct Object_142A47E70;
 struct Registry_1409A3300;
 
 
-struct At_11 { char _[11]; char b; };
 struct Interface_1405E09A0
 {
     virtual int vf0(void*);
@@ -157,152 +114,15 @@ struct Object_1405E08E0
 {
     long long _unk0x00[3];
 };
-struct Object_1405E09A0
-{
-    unsigned char n00;                  // 0x00
-    unsigned char n01;                  // 0x01
-    unsigned char n02;                  // 0x02
-    char _unk0x03[0x8];
-    unsigned char a0B[256];
-    unsigned char n10B;                 // 0x10B
-    char _unk0x10C[0x44];
-};
-struct Object_1405E09A0_1
-{
-    long long _unk0x00[5];
-};
-struct Object_1405E09A0_10
-{
-    void* _unk0x00[2];
-};
-struct Object_1405E09A0_11
-{
-    void* _unk0x00[2];
-};
-struct Object_1405E09A0_12
-{
-    void* _unk0x00[6];
-};
-struct Object_1405E09A0_13
-{
-    long long _unk0x00[5];
-};
-struct Object_1405E09A0_14
-{
-    void* _unk0x00[2];
-};
-struct Object_1405E09A0_15
-{
-    void* _unk0x00[2];
-};
-struct Object_1405E09A0_16
-{
-    void* _unk0x00[2];
-};
-struct Object_1405E09A0_17
-{
-    void* _unk0x00[2];
-};
-struct Object_1405E09A0_18
-{
-    void* _unk0x00[6];
-};
-struct Object_1405E09A0_19
-{
-    long long _unk0x00[5];
-};
 struct Object_1405E09A0_2
 {
     unsigned short n00;                 // 0x00
     unsigned short n02;                 // 0x02
 };
-struct Object_1405E09A0_20
-{
-    void* _unk0x00[2];
-};
-struct Object_1405E09A0_21
-{
-    void* _unk0x00[2];
-};
-struct Object_1405E09A0_22
-{
-    void* _unk0x00[2];
-};
-struct Object_1405E09A0_23
-{
-    void* _unk0x00[2];
-};
-struct Object_1405E09A0_24
-{
-    void* _unk0x00[6];
-};
-struct Object_1405E09A0_25
-{
-    long long _unk0x00[5];
-};
-struct Object_1405E09A0_26
-{
-    void* _unk0x00[2];
-};
-struct Object_1405E09A0_27
-{
-    void* _unk0x00[2];
-};
-struct Object_1405E09A0_28
-{
-    void* _unk0x00[2];
-};
-struct Object_1405E09A0_29
-{
-    void* _unk0x00[2];
-};
 struct Object_1405E09A0_3
 {
     char _unk0x00[0x65C];
     unsigned char n65C;                 // 0x65C
-};
-struct Object_1405E09A0_30
-{
-    void* _unk0x00[6];
-};
-struct Object_1405E09A0_31
-{
-    long long _unk0x00[5];
-};
-struct Object_1405E09A0_32
-{
-    void* _unk0x00[2];
-};
-struct Object_1405E09A0_33
-{
-    void* _unk0x00[2];
-};
-struct Object_1405E09A0_34
-{
-    void* _unk0x00[2];
-};
-struct Object_1405E09A0_35
-{
-    void* _unk0x00[2];
-};
-struct Object_1405E09A0_36
-{
-    void* _unk0x00[6];
-};
-struct Object_1405E09A0_37
-{
-    long long _unk0x00[5];
-};
-struct Object_1405E09A0_38
-{
-    long long _unk0x00[5];
-};
-struct Object_1405E09A0_39
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x4];
-    unsigned char n08;                  // 0x08
-    char _unk0x09[0x27];
 };
 struct Object_1405E09A0_4
 {
@@ -311,33 +131,9 @@ struct Object_1405E09A0_4
     char _unk0x65F[0x370];
     unsigned char n9CF;                 // 0x9CF
 };
-struct Object_1405E09A0_40
-{
-    long long _unk0x00[5];
-};
 struct Object_1405E09A0_5
 {
     char n00;                           // 0x00
-};
-struct Object_1405E09A0_6
-{
-    void* _unk0x00[2];
-};
-struct Object_1405E09A0_7
-{
-    long long _unk0x00[5];
-};
-struct Object_1405E09A0_8
-{
-    void* _unk0x00[2];
-};
-struct Object_1405E09A0_9
-{
-    void* _unk0x00[2];
-};
-struct Object_1405E3460
-{
-    void* _unk0x00[3];
 };
 struct Object_1405E4370
 {
@@ -472,12 +268,6 @@ struct D2ClientGlobalsStrc;
 struct Object_1405E0460;
 struct Object_1405E0460_1;
 struct Object_1405E0460_2;
-struct Object_1405E0460_3;
-struct Object_1405E0460_4;
-struct Object_1405E0460_5;
-struct Object_1405E0460_6;
-struct Object_1405E0460_7;
-struct Object_1405E0460_8;
 struct Object_1405E0460
 {
     char _unk0x00[0x9CF];
@@ -495,30 +285,6 @@ struct Object_1405E0460_1
 struct Object_1405E0460_2
 {
     long long _unk0x00[64];
-};
-struct Object_1405E0460_3
-{
-    void* _unk0x00[2];
-};
-struct Object_1405E0460_4
-{
-    void* _unk0x00[2];
-};
-struct Object_1405E0460_5
-{
-    void* _unk0x00[2];
-};
-struct Object_1405E0460_6
-{
-    void* _unk0x00[2];
-};
-struct Object_1405E0460_7
-{
-    void* _unk0x00[6];
-};
-struct Object_1405E0460_8
-{
-    long long _unk0x00[5];
 };
 extern char g_0000000149969DC0[];   // 0x0000000149969DC0
 
@@ -581,23 +347,23 @@ void sub_00000001405E0460()
                 nLocal16 = 2;
             }
             void* pLocal17 = sub_00000001415BA5F0();
-            Object_1405E0460_3 tLocal19;
+            Object_1404AAC00 tLocal19;
             void* pLocal18 = &tLocal19;
             void* pLocal20 = sub_00000001404AAC00((Object_1404AAC00*)pLocal18);
-            Object_1405E0460_4 tLocal22;
+            Object_1404AAC00 tLocal22;
             void* pLocal21 = &tLocal22;
             void* pLocal23 = sub_00000001404AAC00((Object_1404AAC00*)pLocal21);
-            Object_1405E0460_5 tLocal25;
+            Object_1404AAC00 tLocal25;
             void* pLocal24 = &tLocal25;
             void* pLocal26 = sub_00000001404AAC00((Object_1404AAC00*)pLocal24);
-            Object_1405E0460_6 tLocal28;
+            Object_1404AAC00 tLocal28;
             void* pLocal27 = &tLocal28;
             void* pLocal29 = sub_00000001404AAC00((Object_1404AAC00*)pLocal27);
-            Object_1405E0460_7 tLocal31;
+            Object_1404A7260_2 tLocal31;
             void* pLocal30 = &tLocal31;
             void* pLocal32 = sub_00000001404AAC70((Object_1404AAC70*)pLocal30, (Object_1404AAC70_1*)g_0000000149E81030);
             unsigned char nLocal34;
-            Object_1405E0460_8 tLocal33;
+            D2StringStrc tLocal33;
             String_143E5C680(&tLocal33, &tLocal15, (unsigned long long)Allocator_143E5C680(&nLocal34));
             sub_00000001415BA7C0((Object_14055F7C0*)pLocal17, &tLocal33, nLocal16, 0, (int*)pLocal32, pLocal29, pLocal26, pLocal23, pLocal20, 0);
             FreeBuffer(*(Buffer*)(&tLocal33));
@@ -632,7 +398,7 @@ bool sub_00000001405E0950(void* pArg1)
 // 0x00000001405E09A0
 void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
-    Object_1405E09A0 tLocal1;
+    At_11 tLocal1;
     memset(&((At_11*)&tLocal1)->b, 0, 256);
     tLocal1.n02 = 0;
     char aLocal2[272];
@@ -678,7 +444,7 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
         unsigned char nLocal7;
         void* pLocal6 = Allocator_143E5C680(&nLocal7);
         void* pLocal8 = StrGetStringByKey(blz::string_view((const char*)pLocal5));
-        Object_1405E09A0_1 tLocal9;
+        D2StringStrc tLocal9;
         String_143E5C680(&tLocal9, pLocal8, (unsigned long long)pLocal6);
         sub_00000001408F9CA0(&tLocal9);
         FreeBuffer(*(Buffer*)(&tLocal9));
@@ -1203,7 +969,7 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
         for (; bcIsWhitespace(((Object_1405E09A0_5*)nLocal36)->n00); ++nLocal36)
         {
         }
-        Object_1405E09A0_6 tLocal37;
+        D2StringViewStrc tLocal37;
         sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal37)), (void*)nLocal36);
         sub_00000001403C4CE0(&tLocal37);
         return;
@@ -1231,7 +997,7 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
             tLocal1.n00 = (unsigned char)((int(*)(const Made_1403837F0&))sub_0000000140381860)(Made_1403837F0(21));
         }
     }
-    Object_1405E09A0_7 tLocal41;
+    D2StringStrc tLocal41;
     unsigned char nLocal42;
     String_143E5C680(&tLocal41, aLocal2, (unsigned long long)Allocator_143E5C680(&nLocal42));
     void* pLocal43 = sub_00000001408F6DE0();
@@ -1244,7 +1010,7 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
     sub_00000001405E44D0((Registry_1409A3300*)aLocal2, c_str(&tLocal41));
     if (!sub_00000001405E0080((char*)aLocal2, (char*)"/ignorepersist"))
     {
-        bool nLocal44 = sub_0000000142A47E70((Object_142A47E70*)sub_0000000140452F20()) ? true : false;
+        bool nLocal44 = sub_0000000142A47E70((Object_14044F180*)sub_0000000140452F20()) ? true : false;
         nLocal44 = !nLocal44;
         void* pLocal45 = sub_0000000140452F20();
         sub_0000000142A485A0(pLocal45, nLocal44);
@@ -1260,22 +1026,22 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
             sub_00000001403B54D0(aLocal46, StrGetStringById(0x2BA2));
         }
         void* pLocal47 = sub_00000001415BA5F0();
-        Object_1405E09A0_8 tLocal49;
+        Object_1404AAC00 tLocal49;
         void* pLocal48 = &tLocal49;
         void* pLocal50 = sub_00000001404AAC00((Object_1404AAC00*)pLocal48);
-        Object_1405E09A0_9 tLocal52;
+        Object_1404AAC00 tLocal52;
         void* pLocal51 = &tLocal52;
         void* pLocal53 = sub_00000001404AAC00((Object_1404AAC00*)pLocal51);
-        Object_1405E09A0_10 tLocal55;
+        Object_1404AAC00 tLocal55;
         void* pLocal54 = &tLocal55;
         void* pLocal56 = sub_00000001404AAC00((Object_1404AAC00*)pLocal54);
-        Object_1405E09A0_11 tLocal58;
+        Object_1404AAC00 tLocal58;
         void* pLocal57 = &tLocal58;
         void* pLocal59 = sub_00000001404AAC00((Object_1404AAC00*)pLocal57);
-        Object_1405E09A0_12 tLocal61;
+        Object_1404A7260_2 tLocal61;
         void* pLocal60 = &tLocal61;
         void* pLocal62 = sub_00000001404AAC70((Object_1404AAC70*)pLocal60, (Object_1404AAC70_1*)g_0000000149E81030);
-        Object_1405E09A0_13 tLocal63;
+        D2StringStrc tLocal63;
         unsigned char nLocal64;
         String_143E5C680(&tLocal63, aLocal46, (unsigned long long)Allocator_143E5C680(&nLocal64));
         sub_00000001415BA7C0((Object_14055F7C0*)pLocal47, &tLocal63, 3, 0, (int*)pLocal62, pLocal59, pLocal56, pLocal53, pLocal50, 0);
@@ -1309,22 +1075,22 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
             }
         }
         void* pLocal71 = sub_00000001415BA5F0();
-        Object_1405E09A0_14 tLocal73;
+        Object_1404AAC00 tLocal73;
         void* pLocal72 = &tLocal73;
         void* pLocal74 = sub_00000001404AAC00((Object_1404AAC00*)pLocal72);
-        Object_1405E09A0_15 tLocal76;
+        Object_1404AAC00 tLocal76;
         void* pLocal75 = &tLocal76;
         void* pLocal77 = sub_00000001404AAC00((Object_1404AAC00*)pLocal75);
-        Object_1405E09A0_16 tLocal79;
+        Object_1404AAC00 tLocal79;
         void* pLocal78 = &tLocal79;
         void* pLocal80 = sub_00000001404AAC00((Object_1404AAC00*)pLocal78);
-        Object_1405E09A0_17 tLocal82;
+        Object_1404AAC00 tLocal82;
         void* pLocal81 = &tLocal82;
         void* pLocal83 = sub_00000001404AAC00((Object_1404AAC00*)pLocal81);
-        Object_1405E09A0_18 tLocal85;
+        Object_1404A7260_2 tLocal85;
         void* pLocal84 = &tLocal85;
         void* pLocal86 = sub_00000001404AAC70((Object_1404AAC70*)pLocal84, (Object_1404AAC70_1*)g_0000000149E81030);
-        Object_1405E09A0_19 tLocal87;
+        D2StringStrc tLocal87;
         unsigned char nLocal88;
         String_143E5C680(&tLocal87, aLocal67, (unsigned long long)Allocator_143E5C680(&nLocal88));
         sub_00000001415BA7C0((Object_14055F7C0*)pLocal71, &tLocal87, 3, 0, (int*)pLocal86, pLocal83, pLocal80, pLocal77, pLocal74, 0);
@@ -1355,23 +1121,23 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
             sub_00000001405E44A0(aLocal91, aLocal94);
         }
         void* pLocal95 = sub_00000001415BA5F0();
-        Object_1405E09A0_20 tLocal97;
+        Object_1404AAC00 tLocal97;
         void* pLocal96 = &tLocal97;
         void* pLocal98 = sub_00000001404AAC00((Object_1404AAC00*)pLocal96);
-        Object_1405E09A0_21 tLocal100;
+        Object_1404AAC00 tLocal100;
         void* pLocal99 = &tLocal100;
         void* pLocal101 = sub_00000001404AAC00((Object_1404AAC00*)pLocal99);
-        Object_1405E09A0_22 tLocal103;
+        Object_1404AAC00 tLocal103;
         void* pLocal102 = &tLocal103;
         void* pLocal104 = sub_00000001404AAC00((Object_1404AAC00*)pLocal102);
-        Object_1405E09A0_23 tLocal106;
+        Object_1404AAC00 tLocal106;
         void* pLocal105 = &tLocal106;
         void* pLocal107 = sub_00000001404AAC00((Object_1404AAC00*)pLocal105);
-        Object_1405E09A0_24 tLocal109;
+        Object_1404A7260_2 tLocal109;
         void* pLocal108 = &tLocal109;
         void* pLocal110 = sub_00000001404AAC70((Object_1404AAC70*)pLocal108, (Object_1404AAC70_1*)g_0000000149E81030);
         unsigned char nLocal112;
-        Object_1405E09A0_25 tLocal111;
+        D2StringStrc tLocal111;
         String_143E5C680(&tLocal111, aLocal91, (unsigned long long)Allocator_143E5C680(&nLocal112));
         sub_00000001415BA7C0((Object_14055F7C0*)pLocal95, &tLocal111, 3, 0, (int*)pLocal110, pLocal107, pLocal104, pLocal101, pLocal98, 0);
         FreeBuffer(*(Buffer*)(&tLocal111));
@@ -1396,22 +1162,22 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
             sub_00000001405E44A0(aLocal115, StrGetStringById(0x2BA8));
         }
         void* pLocal117 = sub_00000001415BA5F0();
-        Object_1405E09A0_26 tLocal119;
+        Object_1404AAC00 tLocal119;
         void* pLocal118 = &tLocal119;
         void* pLocal120 = sub_00000001404AAC00((Object_1404AAC00*)pLocal118);
-        Object_1405E09A0_27 tLocal122;
+        Object_1404AAC00 tLocal122;
         void* pLocal121 = &tLocal122;
         void* pLocal123 = sub_00000001404AAC00((Object_1404AAC00*)pLocal121);
-        Object_1405E09A0_28 tLocal125;
+        Object_1404AAC00 tLocal125;
         void* pLocal124 = &tLocal125;
         void* pLocal126 = sub_00000001404AAC00((Object_1404AAC00*)pLocal124);
-        Object_1405E09A0_29 tLocal128;
+        Object_1404AAC00 tLocal128;
         void* pLocal127 = &tLocal128;
         void* pLocal129 = sub_00000001404AAC00((Object_1404AAC00*)pLocal127);
-        Object_1405E09A0_30 tLocal131;
+        Object_1404A7260_2 tLocal131;
         void* pLocal130 = &tLocal131;
         void* pLocal132 = sub_00000001404AAC70((Object_1404AAC70*)pLocal130, (Object_1404AAC70_1*)g_0000000149E81030);
-        Object_1405E09A0_31 tLocal133;
+        D2StringStrc tLocal133;
         unsigned char nLocal134;
         String_143E5C680(&tLocal133, aLocal115, (unsigned long long)Allocator_143E5C680(&nLocal134));
         sub_00000001415BA7C0((Object_14055F7C0*)pLocal117, &tLocal133, 3, 0, (int*)pLocal132, pLocal129, pLocal126, pLocal123, pLocal120, 0);
@@ -1436,22 +1202,22 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
             sub_00000001403B54D0(aLocal136, StrGetStringById(0x2BAA));
         }
         void* pLocal138 = sub_00000001415BA5F0();
-        Object_1405E09A0_32 tLocal140;
+        Object_1404AAC00 tLocal140;
         void* pLocal139 = &tLocal140;
         void* pLocal141 = sub_00000001404AAC00((Object_1404AAC00*)pLocal139);
-        Object_1405E09A0_33 tLocal143;
+        Object_1404AAC00 tLocal143;
         void* pLocal142 = &tLocal143;
         void* pLocal144 = sub_00000001404AAC00((Object_1404AAC00*)pLocal142);
-        Object_1405E09A0_34 tLocal146;
+        Object_1404AAC00 tLocal146;
         void* pLocal145 = &tLocal146;
         void* pLocal147 = sub_00000001404AAC00((Object_1404AAC00*)pLocal145);
-        Object_1405E09A0_35 tLocal149;
+        Object_1404AAC00 tLocal149;
         void* pLocal148 = &tLocal149;
         void* pLocal150 = sub_00000001404AAC00((Object_1404AAC00*)pLocal148);
-        Object_1405E09A0_36 tLocal152;
+        Object_1404A7260_2 tLocal152;
         void* pLocal151 = &tLocal152;
         void* pLocal153 = sub_00000001404AAC70((Object_1404AAC70*)pLocal151, (Object_1404AAC70_1*)g_0000000149E81030);
-        Object_1405E09A0_37 tLocal154;
+        D2StringStrc tLocal154;
         unsigned char nLocal155;
         String_143E5C680(&tLocal154, aLocal136, (unsigned long long)Allocator_143E5C680(&nLocal155));
         sub_00000001415BA7C0((Object_14055F7C0*)pLocal138, &tLocal154, 3, 0, (int*)pLocal153, pLocal150, pLocal147, pLocal144, pLocal141, 0);
@@ -1470,10 +1236,10 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
     if (nLocal156 > 0)
     {
         memcpy(&((At_11*)&tLocal1)->b, aLocal2, 255);
-        tLocal1.a0B[255] = 0;
+        ((unsigned char*)&tLocal1.b)[255] = 0;
         if (tLocal1.n01 == 1)
         {
-            Object_1405E09A0_38 tLocal157;
+            D2StringStrc tLocal157;
             unsigned char nLocal158;
             String_143E5C680(&tLocal157, aLocal2, (unsigned long long)Allocator_143E5C680(&nLocal158));
             sub_0000000143C63680(sub_000000014055F7C0((Object_14055F7C0*)sub_00000001415BA5F0()), &tLocal157);
@@ -1483,12 +1249,12 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
         {
             if (tLocal1.n01 == 2)
             {
-                Object_1405E09A0_39 tLocal159;
+                Object_1404AAC70_1 tLocal159;
                 sub_0000000140385960((Object_140385960*)(&tLocal159));
                 tLocal159.n00 = 6;
                 sub_0000000140387B90((LootFilterString*)(&tLocal159.n08), &tLocal1.n10B);
                 unsigned char nLocal161;
-                Object_1405E09A0_40 tLocal160;
+                D2StringStrc tLocal160;
                 String_143E5C680(&tLocal160, aLocal2, (unsigned long long)Allocator_143E5C680(&nLocal161));
                 sub_0000000143C63680(&tLocal159, &tLocal160);
                 FreeBuffer(*(Buffer*)(&tLocal160));
@@ -1496,7 +1262,7 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
             }
             else
             {
-                sub_0000000140481D00((Object_140481D00_2*)(&tLocal1));
+                sub_0000000140481D00((At_11*)(&tLocal1));
             }
         }
     }
@@ -1507,7 +1273,7 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 // 0x00000001405E3460
 int ProcessBNETMsgs()
 {
-    Object_1405E3460 tLocal1;
+    Object_140370600 tLocal1;
     sub_000000014033A3B0(&tLocal1, g_0000000145C3DC68, 1);
     sub_00000001415BB810((Object_14055F7C0*)sub_00000001415BA5F0());
     int nLocal2 = 1;

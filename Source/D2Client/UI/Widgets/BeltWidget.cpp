@@ -11,6 +11,7 @@
 #include "D2R/Records.h"
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
@@ -27,60 +28,34 @@ struct Interface_140723950;
 struct Interface_1407242A0;
 struct Interface_140724430;
 struct LootFilterString;
-struct Object_140357670_1;
 struct Object_1403576C0_1;
 struct Object_1403576C0_2;
 struct Object_14038C1A0;
-struct Object_14040D670;
 struct Object_14040DD50;
-struct Object_14041CE20_1;
-struct Object_14041DD50;
-struct Object_14041DD50_1;
 struct Object_14041E570;
 struct Object_14041E570_1;
 struct Object_14041E630;
 struct Object_14041E630_1;
-struct Object_140482830_1;
-struct Object_140482830_3;
-struct Object_140482920_1;
-struct Object_140482920_3;
 struct Object_140552AD0;
 struct Object_140656C00;
 struct Object_14069E330;
-struct Object_1407229B0_1;
-struct Object_1407229B0_2;
 struct Object_1407229B0_3;
 struct Object_1407229B0_4;
-struct Object_1407229B0_5;
 struct Object_140722F80;
-struct Object_140722F80_1;
 struct Object_140722F80_3;
-struct Object_140722F80_4;
 struct Object_140722F80_5;
-struct Object_140723420;
-struct Object_140723420_1;
 struct Object_140723420_2;
-struct Object_140723420_3;
 struct Object_140723590;
 struct Object_140723590_1;
 struct Object_140723590_2;
-struct Object_140723590_3;
 struct Object_1407236C0;
 struct Object_140723700;
 struct Object_140723740_3;
 struct Object_140723740_4;
 struct Object_1407241E0;
 struct Object_140724220;
-struct Object_1407242A0;
-struct Object_140724430;
-struct Object_140724430_1;
-struct Object_140724430_2;
-struct Object_140724430_3;
-struct Object_140724430_4;
 struct Object_140724760;
 struct Object_140724760_1;
-struct Object_140724A10_1;
-struct Object_140724A10_2;
 struct Object_140724A10_3;
 struct Object_140724A10_4;
 struct Object_140724A10_5;
@@ -92,35 +67,19 @@ struct Object_1407252B0_1;
 struct Object_140725340;
 struct Object_140725340_1;
 struct Object_140725340_2;
-struct Object_1407253B0_1;
-struct Object_1407253B0_2;
-struct Object_1407253B0_4;
-struct Object_1407253B0_5;
 struct Object_1407256A0_1;
 struct Object_1407256A0_2;
-struct Object_140725870_5;
 struct Object_1407262E0;
 struct Object_1407262E0_1;
 struct Object_1407262E0_2;
-struct Object_140727960;
 struct Object_140727BC0;
 struct Object_140727C70;
-struct Object_140727C70_1;
 struct Object_140728110;
 struct Object_140728290_1;
-struct Object_140728670;
 struct Object_14088CEF0;
-struct Object_14088DB70;
-struct Object_14088DBF0;
 struct Object_140A74310;
-struct Object_1415B6B30;
 struct Object_1415B6B30_1;
-struct Object_1415B6E30;
 struct Object_1415B7510;
-struct Object_1415CD220_2;
-struct Object_1415D8460_1;
-struct Object_142A47E70;
-struct Point_140723740;
 struct Rect_140723740;
 struct StringView_1406013D0;
 struct TypeField;
@@ -269,13 +228,9 @@ struct Object_14038C1A0
 {
     char _unk0x00[0x28];
 };
-struct Object_1407229B0_1
+struct Object_140722F80_3
 {
-    void* _unk0x00[2];
-};
-struct Object_1407229B0_2
-{
-    void* _unk0x00[5];
+    char _unk0x00[0xA4];
 };
 struct Object_1407229B0_3
 {
@@ -285,40 +240,14 @@ struct Object_1407229B0_4
 {
     void* _unk0x00[2];
 };
-struct Object_1407229B0_5
-{
-    long long _unk0x00[5];
-};
 struct Object_140722F80
 {
     void* _unk0x00[3];
-};
-struct Object_140722F80_1
-{
-    int _unk0x00;
-    int n04;                            // 0x04
-};
-struct Object_140722F80_3
-{
-    int _unk0x00[41];
-};
-struct Object_140722F80_4
-{
-    int _unk0x00[41];
 };
 struct Object_140722F80_5
 {
     char _unk0x00[0x4];
     int n04;                            // 0x04
-};
-struct Object_140723420
-{
-    char _unk0x00[0x90];
-};
-struct Object_140723420_1
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                      // 0x88
 };
 struct Object_140723420_2
 {
@@ -326,10 +255,6 @@ struct Object_140723420_2
     int n10;                                // 0x10
     char _unk0x14[0x5];
     unsigned char n19;                      // 0x19
-};
-struct Object_140723420_3
-{
-    char _unk0x00[0x90];
 };
 struct Object_140723590
 {
@@ -346,10 +271,6 @@ struct Object_140723590_2
     int n04;                            // 0x04
     int _unk0x08;
     int n0C;                            // 0x0C
-};
-struct Object_140723590_3
-{
-    long long _unk0x00[2];
 };
 struct Object_1407236C0
 {
@@ -375,45 +296,6 @@ struct Object_1407241E0
     int n04;                            // 0x04
 };
 struct Object_140724220
-{
-    int n00;                            // 0x00
-};
-struct Object_1407242A0
-{
-    char _unk0x00[0xC];
-    unsigned char n0C;                  // 0x0C
-    char _unk0x0D[0xB];
-    unsigned char n18;                  // 0x18
-    char _unk0x19[0xB];
-    int n24;                            // 0x24
-    int n28;                            // 0x28
-    char _unk0x2C[0x4];
-};
-struct Object_140724430
-{
-    long long _unk0x00[1];
-};
-struct Object_140724430_1
-{
-    long long _unk0x00[1];
-};
-struct Object_140724430_2
-{
-    unsigned int n00;                   // 0x00
-    unsigned int n04;                   // 0x04
-};
-struct Object_140724430_3
-{
-    char _unk0x00[0xC];
-    unsigned char n0C;                  // 0x0C
-    char _unk0x0D[0xB];
-    unsigned char n18;                  // 0x18
-    char _unk0x19[0xB];
-    int n24;                            // 0x24
-    int n28;                            // 0x28
-    char _unk0x2C[0x4];
-};
-struct Object_140724430_4
 {
     int n00;                            // 0x00
 };
@@ -449,19 +331,6 @@ struct Object_140724760
 struct Object_140724760_1
 {
     int n00;                                // 0x00
-};
-struct Object_140724A10_1
-{
-    void* _unk0x00[1];
-    int _unk0x08;
-    unsigned char n0C;                  // 0x0C
-    unsigned char _unk0x0D;
-    unsigned short _unk0x0E;
-    void* _unk0x10[1];
-};
-struct Object_140724A10_2
-{
-    long long _unk0x00[3];
 };
 struct Object_140724A10_3
 {
@@ -565,24 +434,6 @@ struct Object_140725340_2
     virtual void Slot30();
     virtual void Slot31(void*, void*, void*);
 };
-struct Object_1407253B0_1
-{
-    void* _unk0x00[2];
-};
-struct Object_1407253B0_2
-{
-    char _unk0x00[0xD1];
-    unsigned char nD1;                  // 0xD1
-    char _unk0xD2[0x186];
-};
-struct Object_1407253B0_4
-{
-    void* _unk0x00[5];
-};
-struct Object_1407253B0_5
-{
-    void* _unk0x00[2];
-};
 struct Object_1407256A0_1
 {
     void* _unk0x00[2];
@@ -590,10 +441,6 @@ struct Object_1407256A0_1
 struct Object_1407256A0_2
 {
     void* p00;                          // 0x00
-};
-struct Object_140725870_5
-{
-    char _unk0x00[0x8];
 };
 struct Object_1407262E0
 {
@@ -607,12 +454,6 @@ struct Object_1407262E0_2
 {
     void* _unk0x00[8];
 };
-struct Object_140727960
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x3];
-    unsigned char n04;                      // 0x04
-};
 struct Object_140727BC0
 {
     void* p00;                              // 0x00
@@ -624,11 +465,6 @@ struct Object_140727BC0
     unsigned char n5A8;                     // 0x5A8
 };
 struct Object_140727C70
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-};
-struct Object_140727C70_1
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
@@ -659,11 +495,6 @@ struct Object_14088CEF0
     char _unk0x6A1[0x3];
     int n6A4;                               // 0x6A4
     float f6A8;                             // 0x6A8
-};
-struct Point_140723740
-{
-    int nX;                             // 0x00
-    int nY;                             // 0x04
 };
 struct Rect_140723740
 {
@@ -727,23 +558,21 @@ extern char g_0000000145C81108[];   // 0x0000000145C81108
 
 namespace By_23740
 {
-Point_140723740 sub_0000000140357670(Object_140357670_1*, const Rect_140723740&);   // 0x0000000140357670
+D2PointStrc sub_0000000140357670(D2PointStrc*, const Rect_140723740&);   // 0x0000000140357670
 // iblis: differs it returns the record by value
 }
 namespace By_23740
 {
-Point_140723740 sub_0000000140727C70(const Point_140723740&, float);   // 0x0000000140727C70
+D2PointStrc sub_0000000140727C70(const D2PointStrc&, float);   // 0x0000000140727C70
 // iblis: differs it returns the record by value
 }
-
-
 
 
 // 0x00000001407229B0
 void sub_00000001407229B0(BeltWidget* pThis)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
-    sub_000000014088DB70((Object_14088DB70*)pThis, (UNIT*)pLocal1);
+    sub_000000014088DB70((Object_140533780*)pThis, (UNIT*)pLocal1);
     pThis->p5D0 = pLocal1;
     if (!pLocal1)
     {
@@ -792,9 +621,9 @@ void sub_00000001407229B0(BeltWidget* pThis)
                 {
                     ((Interface_1407229B0*)pThis->n660[nLocal5])->vf10(1);
                     void* pLocal9 = (void*)pThis->n660[nLocal5];
-                    Object_1407229B0_1 tLocal10;
+                    D2StringViewStrc tLocal10;
                     sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal10)), pLocal8);
-                    sub_00000001415D8460((Object_1415D8460_1*)pLocal9, &tLocal10);
+                    sub_00000001415D8460((Object_140533780*)pLocal9, &tLocal10);
                 }
             }
         }
@@ -812,18 +641,18 @@ void sub_00000001407229B0(BeltWidget* pThis)
             void* pLocal13 = (void*)pThis->n680[nLocal5];
             int nLocal14 = sub_0000000140728400(pThis);
             void* pLocal15 = StrGetStringByKey(blz::string_view("BeltQuantityFormatString"));
-            Object_1407229B0_2 tLocal17;
+            D2StringStrc tLocal17;
             void* pLocal16 = sub_000000014376CC50(&tLocal17, pLocal15, nLocal11, nLocal14);
             Object_1407229B0_3 tLocal18;
             ((sub_00000001403C03E0_Pair*)pLocal16)->Make(&tLocal18);
-            sub_00000001415D8460((Object_1415D8460_1*)pLocal13, &tLocal18);
+            sub_00000001415D8460((Object_140533780*)pLocal13, &tLocal18);
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal17));
         }
     }
     if (sub_0000000140724FF0(pThis))
     {
         void* pLocal19 = sub_000000014158F8B0();
-        sub_00000001415CD220((Object_1415CD220_2*)pLocal19, 1);
+        sub_00000001415CD220((Object_140533650*)pLocal19, 1);
     }
     sub_00000001403965F0(&pThis->n558);
     int nLocal20 = sub_0000000140725050(pThis);
@@ -837,7 +666,7 @@ void sub_00000001407229B0(BeltWidget* pThis)
             void* pLocal24 = sub_00000001407279C0(pLocal22, g_0000000145C80557);
             int nLocal25 = pThis->n5C0;
             void* pLocal26 = pThis->p5D0;
-            Object_1407229B0_5 tLocal27;
+            D2StringStrc tLocal27;
             String_000000014005D040(&pThis->n558, sub_00000001408AF790(&tLocal27, pLocal1, pLocal26, pLocal21, nLocal25, 1, 0, 0, pLocal24));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal27));
         }
@@ -849,7 +678,7 @@ void sub_00000001407229B0(BeltWidget* pThis)
 void sub_0000000140722F80(BeltWidget* pThis)
 {
     Frame_140722F80_1 tFrame1;
-    tFrame1.pLocal1 = sub_000000014088DBF0((Object_14088DBF0*)pThis);
+    tFrame1.pLocal1 = sub_000000014088DBF0((Object_140533780*)pThis);
     if (!tFrame1.pLocal1)
     {
         return;
@@ -859,23 +688,23 @@ void sub_0000000140722F80(BeltWidget* pThis)
         float fLocal2 = sub_000000014069E380((Object_14069E330*)pThis);
         Object_140722F80 tLocal4;
         tFrame1.pLocal3 = sub_00000001407252B0(pThis, &tLocal4);
-        Object_140722F80_1 tLocal5;
+        D2PointStrc tLocal5;
         sub_000000014041E570((Object_14041E570_1*)tFrame1.pLocal3, (Object_14041E570*)(&tLocal5));
-        if (sub_00000001415B6E30((Object_1415B6E30*)(&pThis->n650)))
+        if (sub_00000001415B6E30((Object_1415B69A0*)(&pThis->n650)))
         {
             Object_140722F80_3 tLocal7 = {};
             tFrame1.pLocal6 = &pThis->n650;
-            sub_00000001415B6B30((Object_1415B6B30*)tFrame1.pLocal6, (Object_1415B6B30_1*)(&tLocal5), (Object_1415B7510*)sub_000000014040DD50((Object_14040DD50*)(&tLocal7)), fLocal2);
-            tLocal5.n04 += sub_0000000140728110(pThis);
+            sub_00000001415B6B30((Object_1415B69A0*)tFrame1.pLocal6, (Object_1415B6B30_1*)(&tLocal5), (Object_1415B7510*)sub_000000014040DD50((Object_14040DD50*)(&tLocal7)), fLocal2);
+            tLocal5.nY += sub_0000000140728110(pThis);
         }
         int nLocal8 = 0;
         for (; nLocal8 < sub_00000001407283E0(pThis); ++nLocal8)
         {
-            Object_140722F80_4 tLocal10 = {};
+            Object_140722F80_3 tLocal10 = {};
             tFrame1.pLocal9 = &pThis->n640;
-            sub_00000001415B6B30((Object_1415B6B30*)tFrame1.pLocal9, (Object_1415B6B30_1*)(&tLocal5), (Object_1415B7510*)sub_000000014040DD50((Object_14040DD50*)(&tLocal10)), fLocal2);
+            sub_00000001415B6B30((Object_1415B69A0*)tFrame1.pLocal9, (Object_1415B6B30_1*)(&tLocal5), (Object_1415B7510*)sub_000000014040DD50((Object_14040DD50*)(&tLocal10)), fLocal2);
             int nLocal11;
-            tLocal5.n04 += ((Object_140722F80_5*)sub_0000000140728290(pThis, (Object_140728290_1*)(&nLocal11)))->n04;
+            tLocal5.nY += ((Object_140722F80_5*)sub_0000000140728290(pThis, (Object_140728290_1*)(&nLocal11)))->n04;
         }
     }
     tFrame1.pLocal12 = UnitGetInventoryEx((UNIT*)tFrame1.pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 209);
@@ -942,15 +771,15 @@ void sub_0000000140722F80(BeltWidget* pThis)
 }
 
 // 0x0000000140723420
-void sub_0000000140723420(BeltWidget* pThis, Object_140723420_1* pArg2)
+void sub_0000000140723420(BeltWidget* pThis, Object_14069B370* pArg2)
 {
     unsigned char nLocal1 = 0;
-    Object_140723420 tLocal2;
-    Object_140723420_1* pLocal3;
+    Object_140365B90 tLocal2;
+    Object_14069B370* pLocal3;
     if (sub_0000000140336790() && (pLocal3 = pArg2, sub_00000001403670A0(pLocal3, sub_000000014035B680_Arg(&tLocal2, (void*)"InputMessage", (void*)12))) && !sub_000000014158EA50())
     {
         Object_140723420_2* pLocal4 = (Object_140723420_2*)sub_0000000140699530(pArg2);
-        Object_140723420_3 tLocal5;
+        Object_140365B90 tLocal5;
         void* pLocal6;
         if (sub_00000001415E72F0((D2UIWidgetStrc*)pThis) && (pLocal6 = &pArg2->n88, sub_00000001403670A0(pLocal6, sub_000000014035B680_Arg(&tLocal5, (void*)"ControllerActionBegin", (void*)21))) && pLocal4->n10 == 4 && pLocal4->n19 && sub_0000000140726220(pThis))
         {
@@ -974,7 +803,7 @@ void* sub_0000000140723590(BeltWidget* pThis, void* pArg2, void* pArg3)
     void* pLocal4;
     void* pLocal3 = ((Object_140723590_1*)sub_0000000140728290(pThis, (Object_140728290_1*)(&pLocal4)))->p00;
     Object_140723590_2 tLocal5;
-    sub_000000014040D670((Object_14040D670*)(&tLocal5), pLocal1, pLocal3);
+    sub_000000014040D670((D2RectStrc*)(&tLocal5), pLocal1, pLocal3);
     int nLocal6 = sub_0000000140728110(pThis);
     tLocal5.n04 -= nLocal6 + sub_0000000140728520(pThis);
     tLocal5.n0C += sub_0000000140728110(pThis);
@@ -983,8 +812,8 @@ void* sub_0000000140723590(BeltWidget* pThis, void* pArg2, void* pArg3)
     void* pLocal10;
     void* pLocal9 = sub_000000014041E570((Object_14041E570_1*)(&tLocal5), (Object_14041E570*)(&pLocal10));
     void* pLocal11 = sub_00000001403576C0(pLocal9, pLocal7);
-    sub_0000000140728670((Object_140728670*)(&tLocal5), pLocal11);
-    *(Object_140723590_3*)pArg2 = *(Object_140723590_3*)(&tLocal5);
+    sub_0000000140728670((D2RectStrc*)(&tLocal5), pLocal11);
+    *(D2RectStrc*)pArg2 = *(D2RectStrc*)(&tLocal5);
     return pArg2;
 }
 
@@ -1007,10 +836,10 @@ bool sub_0000000140723700(BeltWidget* pThis, void* pArg2)
 // 0x0000000140723740
 void* sub_0000000140723740(BeltWidget* pThis, Object_140723740_3* pArg2, void* pArg3)
 {
-    Point_140723740 tLocal1 = By_23740::sub_0000000140357670((Object_140357670_1*)(&pArg3), ((Widget_140723740*)pThis)->GetRect());
+    D2PointStrc tLocal1 = By_23740::sub_0000000140357670((D2PointStrc*)(&pArg3), ((Widget_140723740*)pThis)->GetRect());
     tLocal1.nY += ((int(*)(Object_140728110*))sub_0000000140728110)((Object_140728110*)pThis) + sub_0000000140728520(pThis);
     tLocal1 = By_23740::sub_0000000140727C70(tLocal1, sub_000000014069E380((Object_14069E330*)pThis));
-    sub_000000014041DD50((Object_14041DD50*)(&tLocal1), (Object_14041DD50_1*)(&pThis->m_cellOffsetInRow.x));
+    sub_000000014041DD50((D2PointStrc*)(&tLocal1), (D2PointStrc*)(&pThis->m_cellOffsetInRow.x));
     if (tLocal1.nX < 0 || tLocal1.nY < 0)
     {
         pArg2->n00 = -1;
@@ -1049,7 +878,7 @@ void* sub_0000000140723740(BeltWidget* pThis, Object_140723740_3* pArg2, void* p
 // 0x0000000140723950
 void sub_0000000140723950(BeltWidget* pThis, void* pArg2)
 {
-    void* pLocal1 = sub_000000014088DBF0((Object_14088DBF0*)pThis);
+    void* pLocal1 = sub_000000014088DBF0((Object_140533780*)pThis);
     if (sub_0000000140368D00() || !pLocal1 || UnitIsDead((UNIT*)pLocal1) || sub_0000000140536D40() == 5 || *(int*)&pArg2 < 0)
     {
         return;
@@ -1143,7 +972,7 @@ void sub_0000000140723950(BeltWidget* pThis, void* pArg2)
 // 0x0000000140723D40
 void sub_0000000140723D40(BeltWidget* pThis, void* pArg2)
 {
-    UNIT* pLocal1 = (UNIT*)sub_000000014088DBF0((Object_14088DBF0*)pThis);
+    UNIT* pLocal1 = (UNIT*)sub_000000014088DBF0((Object_140533780*)pThis);
     if (sub_0000000140368D00() || !pLocal1 || UnitIsDead(pLocal1) || sub_0000000140536D40() == 5)
         return;
     int nLocal2 = (int)pArg2;
@@ -1182,7 +1011,7 @@ void* sub_0000000140724220(BeltWidget* pThis, Object_140724220* pArg2)
 {
     void* pLocal1 = 0;
     int nLocal2 = pArg2->n00;
-    void* pLocal3 = sub_000000014088DBF0((Object_14088DBF0*)pThis);
+    void* pLocal3 = sub_000000014088DBF0((Object_140533780*)pThis);
     if (pLocal3 && nLocal2 >= 0)
     {
         pLocal1 = sub_0000000140A6E210(UnitGetInventoryEx((UNIT*)pLocal3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 476), nLocal2);
@@ -1203,11 +1032,11 @@ void sub_00000001407242A0(BeltWidget* pThis, void* pArg2)
             return;
         }
         Object_1407242A0 tLocal2;
-        sub_000000014064A870((Object_140656C00*)(&tLocal2), UnitGetInventoryEx((UNIT*)sub_000000014088DBF0((Object_14088DBF0*)pThis), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 496), (UNIT*)pLocal1);
+        sub_000000014064A870((Object_140656C00*)(&tLocal2), UnitGetInventoryEx((UNIT*)sub_000000014088DBF0((Object_140533780*)pThis), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 496), (UNIT*)pLocal1);
         void* pLocal3 = sub_0000000140560FA0(&tLocal2.n18);
         void* pLocal4 = sub_0000000140560FA0(&tLocal2.n0C);
         void* pLocal5 = sub_0000000140560FA0(&tLocal2);
-        sub_0000000140482830(36, tLocal2.n28, tLocal2.n24, pLocal5, (Object_140482830_1*)pLocal4, (Object_140482830_3*)pLocal3);
+        sub_0000000140482830(36, tLocal2.n28, tLocal2.n24, pLocal5, (Object_140482830_1*)pLocal4, (Object_140482830_1*)pLocal3);
         sub_0000000140650900((D2UnitStrc*)pLocal1);
     }
 }
@@ -1220,7 +1049,7 @@ void* sub_0000000140724430(BeltWidget* pThis, void* pArg2, unsigned char nArg3)
     if (pLocal2 && !sub_00000001406509C0(pLocal2))
     {
         void* pLocal3 = 0;
-        Object_140724430 tLocal4;
+        Object_140550C10 tLocal4;
         sub_000000014055CF10(&tLocal4);
         if (nArg3 == 4)
         {
@@ -1234,7 +1063,7 @@ void* sub_0000000140724430(BeltWidget* pThis, void* pArg2, unsigned char nArg3)
             {
                 if (sub_00000001405526A0((UNIT*)pLocal3))
                 {
-                    Object_140724430_1 tLocal6;
+                    Object_140550C10 tLocal6;
                     sub_000000014055DA00(&tLocal4, sub_0000000140550C10(&tLocal6));
                     sub_000000014055D6A0(&tLocal6);
                 }
@@ -1253,15 +1082,15 @@ void* sub_0000000140724430(BeltWidget* pThis, void* pArg2, unsigned char nArg3)
             }
             else
             {
-                Object_140724430_2 tLocal8 = {};
+                Object_14054D320_7 tLocal8 = {};
                 if (sub_0000000140552AD0((UNIT*)pLocal3, pLocal2, nArg3, (Object_140552AD0*)(&tLocal8)))
                 {
-                    Object_140724430_3 tLocal9;
-                    sub_000000014064A870((Object_140656C00*)(&tLocal9), UnitGetInventoryEx((UNIT*)sub_000000014088DBF0((Object_14088DBF0*)pThis), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 541), (UNIT*)pLocal2);
+                    Object_1407242A0 tLocal9;
+                    sub_000000014064A870((Object_140656C00*)(&tLocal9), UnitGetInventoryEx((UNIT*)sub_000000014088DBF0((Object_140533780*)pThis), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 541), (UNIT*)pLocal2);
                     void* pLocal10 = sub_0000000140560FA0(&tLocal9.n18);
                     void* pLocal11 = sub_0000000140560FA0(&tLocal9.n0C);
                     void* pLocal12 = sub_0000000140560FA0(&tLocal9);
-                    sub_0000000140482920(94, tLocal9.n28, tLocal9.n24, sub_0000000140561840(&tLocal4) ? ((Object_140724430_4*)sub_0000000140562960(&tLocal4))->n00 : -1, sub_000000014049F170(tLocal8.n00, tLocal8.n04), nArg3, pLocal12, (Object_140482920_1*)pLocal11, (Object_140482920_3*)pLocal10);
+                    sub_0000000140482920(94, tLocal9.n28, tLocal9.n24, sub_0000000140561840(&tLocal4) ? ((Object_14054CB00_4*)sub_0000000140562960(&tLocal4))->n00 : -1, sub_000000014049F170(tLocal8.n00, tLocal8.n04), nArg3, pLocal12, (Object_140482830_1*)pLocal11, (Object_140482830_1*)pLocal10);
                     sub_0000000140650900((D2UnitStrc*)pLocal2);
                     SOUNDINST_PlaySound(sub_000000014064FEF0(pLocal2), 0, 0, 0, 0);
                     sub_0000000140553760();
@@ -1340,7 +1169,7 @@ void sub_00000001407249D0(BeltWidget* pThis)
 // 0x0000000140724A10
 void sub_0000000140724A10(void* pArg1, int nArg2, unsigned char nArg3)
 {
-    void* pLocal1 = sub_000000014088DBF0((Object_14088DBF0*)pArg1);
+    void* pLocal1 = sub_000000014088DBF0((Object_140533780*)pArg1);
     if (sub_0000000140368D00() || CUNIT_IsPlayerDeadOrMissing(UnitGetControlIndex()) || !pLocal1)
     {
         return;
@@ -1390,7 +1219,7 @@ void sub_0000000140724A10(void* pArg1, int nArg2, unsigned char nArg3)
                 sub_0000000140650900((D2UnitStrc*)pLocal3);
                 return;
             }
-            Object_140724A10_1 tLocal9;
+            Object_14064FF50_2 tLocal9;
             sub_000000014064A870((Object_140656C00*)(&tLocal9), UnitGetInventoryEx((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 671), (UNIT*)pLocal3);
             int nLocal10 = nArg3 ? ROSTERPETS_FindPetIdByOwner((UNIT*)pLocal1, 7, 0) : UnitGetIdEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 674);
             void* pLocal11 = &nLocal10;
@@ -1398,7 +1227,7 @@ void sub_0000000140724A10(void* pArg1, int nArg2, unsigned char nArg3)
             void* pLocal13 = &nLocal12;
             Object_140724A10_3 tLocal20 = {};
             int nLocal14 = sub_00000001409F7610(pLocal3);
-            Object_140724A10_2 tLocal16;
+            Object_14064FF50_2 tLocal16;
             void* pLocal15 = sub_0000000140560FA0(&tLocal16);
             void* pLocal17 = sub_0000000140560FA0(&tLocal9.n0C);
             void* pLocal18 = sub_0000000140560FA0(&tLocal9);
@@ -1479,7 +1308,7 @@ void* sub_00000001407250E0(BeltWidget* pThis, void* pArg2, void* pArg3, void* pA
     void* pLocal1 = sub_000000014088E4E0(pThis, &tLocal2, pArg3, pArg4);
     void* pLocal3;
     sub_000000014041E630((Object_14041E630_1*)pLocal1, (Object_14041E630*)(&pLocal3));
-    void* pLocal4 = sub_000000014041CE20((Object_14041CE20_1*)(&pThis->m_itemOffsetInCell.x), sub_000000014069E380((Object_14069E330*)pThis));
+    void* pLocal4 = sub_000000014041CE20((D2PointStrc*)(&pThis->m_itemOffsetInCell.x), sub_000000014069E380((Object_14069E330*)pThis));
     void* pLocal6;
     void* pLocal5 = sub_00000001407281A0(pThis, &pLocal6, pArg4);
     void* pLocal8;
@@ -1488,7 +1317,7 @@ void* sub_00000001407250E0(BeltWidget* pThis, void* pArg2, void* pArg3, void* pA
     Object_1407250E0_2 tLocal10;
     tLocal10.p00 = sub_00000001403576C0(&pLocal9, &pLocal4);
     *(int*)((char*)&tLocal10 + 4) -= sub_0000000140728520(pThis);
-    sub_000000014040D670((Object_14040D670*)pArg2, tLocal10.p00, pLocal3);
+    sub_000000014040D670((D2RectStrc*)pArg2, tLocal10.p00, pLocal3);
     return pArg2;
 }
 
@@ -1536,38 +1365,38 @@ void* sub_0000000140725340(BeltWidget* pThis, void* pArg2, int nArg3)
 // 0x00000001407253B0
 void sub_00000001407253B0(BeltWidget* pThis, int nArg2)
 {
-    void* pLocal1 = sub_0000000140A6E210(UnitGetInventoryEx((UNIT*)sub_000000014088DBF0((Object_14088DBF0*)pThis), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 763), nArg2);
+    void* pLocal1 = sub_0000000140A6E210(UnitGetInventoryEx((UNIT*)sub_000000014088DBF0((Object_140533780*)pThis), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 763), nArg2);
     if (sub_0000000140363840(&pThis->n558) > (void*)0 && pLocal1 && !sub_00000001406509C0(pLocal1) && !GetItemInCursor())
     {
-        Object_1407253B0_1 tLocal2;
+        D2RectStrc tLocal2;
         sub_0000000140725340(pThis, &tLocal2, nArg2);
-        Object_1407253B0_2 tLocal3;
-        tLocal3 = *(Object_1407253B0_2*)g_000000014ABD0140;
+        Object_14040DFB0 tLocal3;
+        tLocal3 = *(Object_14040DFB0*)g_000000014ABD0140;
         unsigned char nLocal4 = 0;
-        if (UISystem::GetRenderingToHD() && sub_0000000142A47E70((Object_142A47E70*)sub_0000000140452380()) && !sub_0000000140336790())
+        if (UISystem::GetRenderingToHD() && sub_0000000142A47E70((Object_14044F180*)sub_0000000140452380()) && !sub_0000000140336790())
         {
-            Object_1407253B0_4 tLocal5;
+            D2StringStrc tLocal5;
             sub_0000000140725870(pThis, &tLocal5, (UNIT*)pLocal1);
             if (sub_0000000140363840(&tLocal5) > (void*)0)
             {
                 tLocal3.nD1 = 1;
             }
             void* pLocal6 = c_str(&tLocal5);
-            Object_1407253B0_5 tLocal7;
-            tLocal7 = *(Object_1407253B0_5*)(&tLocal2);
-            Object_1407253B0_5 tLocal8;
+            D2RectStrc tLocal7;
+            tLocal7 = *(D2RectStrc*)(&tLocal2);
+            D2RectStrc tLocal8;
             tLocal8 = tLocal7;
             void* pLocal9 = c_str(&pThis->n558);
-            ((void(*)(void*, Object_1407253B0_5, void*, void*))sub_000000014158FB40)(pLocal9, tLocal8, &tLocal3, pLocal6);
+            ((void(*)(void*, D2RectStrc, void*, void*))sub_000000014158FB40)(pLocal9, tLocal8, &tLocal3, pLocal6);
             nLocal4 = 1;
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal5));
         }
         if (!nLocal4)
         {
-            Object_1407253B0_5 tLocal10;
-            tLocal10 = *(Object_1407253B0_5*)(&tLocal2);
+            D2RectStrc tLocal10;
+            tLocal10 = *(D2RectStrc*)(&tLocal2);
             void* pLocal11 = c_str(&pThis->n558);
-            ((void(*)(void*, Object_1407253B0_5, void*, void*))sub_000000014158FB40)(pLocal11, tLocal10, &tLocal3, g_0000000145C8056A);
+            ((void(*)(void*, D2RectStrc, void*, void*))sub_000000014158FB40)(pLocal11, tLocal10, &tLocal3, g_0000000145C8056A);
         }
     }
 }
@@ -1598,7 +1427,7 @@ void sub_00000001407256A0(BeltWidget* pThis, int nArg2, int nArg3)
             }
         }
         int nLocal1 = nArg2 % 4;
-        void* pLocal2 = UnitGetInventoryEx((UNIT*)sub_000000014088DBF0((Object_14088DBF0*)pThis), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 927);
+        void* pLocal2 = UnitGetInventoryEx((UNIT*)sub_000000014088DBF0((Object_140533780*)pThis), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 927);
         if (nArg2 < 4 && !sub_0000000140A6E210(pLocal2, nLocal1))
         {
             void* pLocal3 = sub_0000000140725D60(pThis, nLocal1, (unsigned char)sub_000000014051ED70(), 0);
@@ -1606,7 +1435,7 @@ void sub_00000001407256A0(BeltWidget* pThis, int nArg2, int nArg3)
             {
                 void* pLocal5;
                 void* pLocal4 = &pLocal5;
-                void* pLocal6 = sub_0000000140727960((Object_140727960*)pLocal4, (float*)(&pThis->m_controllerDefaultItemTransparency));
+                void* pLocal6 = sub_0000000140727960((Object_14040E680*)pLocal4, (float*)(&pThis->m_controllerDefaultItemTransparency));
                 float fLocal7 = sub_000000014069E380((Object_14069E330*)pThis);
                 Object_1407256A0_1 tLocal9;
                 void* pLocal8 = sub_0000000140725340(pThis, &tLocal9, nArg2);
@@ -1646,7 +1475,7 @@ void* sub_0000000140725870(BeltWidget* pThis, void* pArg2, UNIT* pArg3)
         }
         else if (sub_0000000140550CC0(pArg3))
         {
-            Object_140725870_5 tLocal20;
+            Object_140550C10 tLocal20;
             sub_0000000140550C10(&tLocal20);
             if (!sub_0000000140561840(&tLocal20) || !sub_0000000140552540(*(int*)sub_0000000140562960(&tLocal20)))
             {
@@ -1701,7 +1530,7 @@ void* sub_0000000140725D60(void* pArg1, int nArg2, unsigned char nArg3, void* pA
     void* pLocal1 = 0;
     void* pLocal2;
 #line 945 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp"
-    if (BC_VERIFY_TEXT(nArg2 >= 0 && nArg2 < 4, "column >= 0 && column < INV_BELT_COLUMNS", "Belt column out of range") && (pLocal2 = sub_000000014088DBF0((Object_14088DBF0*)pArg1), pLocal2))
+    if (BC_VERIFY_TEXT(nArg2 >= 0 && nArg2 < 4, "column >= 0 && column < INV_BELT_COLUMNS", "Belt column out of range") && (pLocal2 = sub_000000014088DBF0((Object_140533780*)pArg1), pLocal2))
     {
         void* pLocal3 = UnitGetInventoryEx((UNIT*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 950);
         void* pLocal4 = 0;
@@ -1814,7 +1643,7 @@ bool sub_0000000140726220(BeltWidget* pThis)
 // 0x00000001407262E0
 void sub_00000001407262E0(BeltWidget* pThis)
 {
-    UNIT* pLocal1 = (UNIT*)sub_000000014088DBF0((Object_14088DBF0*)pThis);
+    UNIT* pLocal1 = (UNIT*)sub_000000014088DBF0((Object_140533780*)pThis);
     if (INVENTORYGetHandItem((D2InventoryStrc*)(UnitGetInventoryEx(pLocal1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp"), 0x426))))
         return;
     int nLocal2 = 0;
@@ -1842,7 +1671,7 @@ void sub_00000001407263D0(int nArg1)
 }
 
 // 0x0000000140727960
-void* sub_0000000140727960(Object_140727960* pArg1, float* pArg2)
+void* sub_0000000140727960(Object_14040E680* pArg1, float* pArg2)
 {
     pArg1->n04 = 1;
     float* pLocal1 = (float*)operator new(4, &pArg1->n00);
@@ -1881,11 +1710,11 @@ float sub_0000000140727BC0(Object_140727BC0* pArg1)
 }
 
 // 0x0000000140727C70
-void* sub_0000000140727C70(Object_140727C70_1* pArg1, float fArg2)
+void* sub_0000000140727C70(D2PointStrc* pArg1, float fArg2)
 {
     Object_140727C70 tLocal1;
-    tLocal1.n00 = (int)((float)pArg1->n00 / fArg2);
-    tLocal1.n04 = (int)((float)pArg1->n04 / fArg2);
+    tLocal1.n00 = (int)((float)pArg1->nX / fArg2);
+    tLocal1.n04 = (int)((float)pArg1->nY / fArg2);
     return (void*)*(long long*)&tLocal1;
 }
 

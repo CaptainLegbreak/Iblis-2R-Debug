@@ -7,6 +7,7 @@
 #include "D2UI/Widgets.h"
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
@@ -17,24 +18,13 @@ struct Object_14041E4B0;
 struct Object_14041E610;
 struct Object_140699A10;
 struct Object_14069E520;
-struct Object_1406A3DF0;
 struct Object_1415EF2B0;
 struct Object_143F60810;
-struct Object_143F609D0;
-struct Object_143F609D0_1;
-struct Object_143F609D0_2;
-struct Object_143F609D0_3;
-struct Object_143F609D0_4;
-struct Object_143F609D0_5;
-struct Object_143F609D0_6;
 struct Object_143F609D0_7;
-struct Object_143F609D0_8;
 struct Object_143F611B0;
 struct Object_143F611B0_1;
-struct Object_143F611B0_2;
 struct Object_143F611B0_3;
 struct Object_143F611B0_4;
-struct Object_143F62FD0;
 struct Object_143F63480;
 struct TipWidget_140603F60;
 struct TypeField;
@@ -54,35 +44,12 @@ struct Object_14041E4B0
 {
     void* _unk0x00[2];
 };
-struct Object_143F609D0
+struct Object_143F611B0_1
 {
-    void* _unk0x00[2];
-};
-struct Object_143F609D0_1
-{
-    void* _unk0x00[2];
-};
-struct Object_143F609D0_2
-{
-    void* _unk0x00[2];
-};
-struct Object_143F609D0_3
-{
-    void* _unk0x00[2];
-};
-struct Object_143F609D0_4
-{
-    char _unk0x00[0x8];
-    Object_143F609D0_3 t08;                 // 0x08
-};
-struct Object_143F609D0_5
-{
-    void* _unk0x00[2];
-};
-struct Object_143F609D0_6
-{
-    char _unk0x00[0x8];
-    Object_143F609D0_5 t08;                 // 0x08
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    unsigned char n08;                      // 0x08
+    char _unk0x09[0x7];
 };
 struct Object_143F609D0_7
 {
@@ -91,11 +58,6 @@ struct Object_143F609D0_7
     int n08;                                // 0x08
     int n0C;                                // 0x0C
 };
-struct Object_143F609D0_8
-{
-    char _unk0x00[0x8];
-    Object_143F609D0_7 t08;                 // 0x08
-};
 struct Object_143F611B0
 {
     char _unk0x00[0x5A0];
@@ -103,20 +65,6 @@ struct Object_143F611B0
     char _unk0x5A4[0x4];
     void* p5A8;                             // 0x5A8
     Object_1415EF2B0* p5B0;                 // 0x5B0
-};
-struct Object_143F611B0_1
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    unsigned char n08;                      // 0x08
-    char _unk0x09[0x7];
-};
-struct Object_143F611B0_2
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    unsigned char n08;                      // 0x08
-    char _unk0x09[0x7];
 };
 struct Object_143F611B0_3
 {
@@ -128,35 +76,6 @@ struct Object_143F611B0_4
     int n04;                                // 0x04
     unsigned char n08;                      // 0x08
     char _unk0x09[0x7];
-};
-struct Object_143F62FD0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x550];
-    int n558;                               // 0x558
-    int n55C;                               // 0x55C
-    int n560;                               // 0x560
-    int n564;                               // 0x564
-    int n568;                               // 0x568
-    int n56C;                               // 0x56C
-    int n570;                               // 0x570
-    int n574;                               // 0x574
-    int n578;                               // 0x578
-    int n57C;                               // 0x57C
-    int n580;                               // 0x580
-    int n584;                               // 0x584
-    int n588;                               // 0x588
-    int n58C;                               // 0x58C
-    int n590;                               // 0x590
-    int n594;                               // 0x594
-    float f598;                             // 0x598
-    float f59C;                             // 0x59C
-    int n5A0;                               // 0x5A0
-    char _unk0x5A4[0x4];
-    void* p5A8;                             // 0x5A8
-    void* p5B0;                             // 0x5B0
-    void* p5B8;                             // 0x5B8
-    void* p5C0;                             // 0x5C0
 };
 struct Object_143F63480
 {
@@ -235,23 +154,23 @@ void sub_0000000143F60900(KeyBindingItemWidget* pThis)
 void sub_0000000143F609D0(KeyBindingItemWidget* pThis)
 {
     void* pLocal1 = pThis->m_bindingName;
-    Object_143F609D0 tLocal2;
+    D2StringViewStrc tLocal2;
     sub_0000000140384160((Object_140384160*)(&tLocal2), sub_0000000143F61860(pThis->n5A0));
     sub_00000001415D8460(pLocal1, &tLocal2);
     Object_14069E520* pLocal3 = (Object_14069E520*)pThis->m_primaryKeyName;
-    Object_143F609D0_1 tLocal4;
+    D2StringViewStrc tLocal4;
     sub_0000000140384160((Object_140384160*)(&tLocal4), sub_00000001404D5900(pThis->n5A0, 1, 0));
     sub_00000001415D8460(pLocal3, &tLocal4);
     Object_14069E520* pLocal5 = (Object_14069E520*)pThis->m_secondaryKeyName;
-    Object_143F609D0_2 tLocal6;
+    D2StringViewStrc tLocal6;
     sub_0000000140384160((Object_140384160*)(&tLocal6), sub_00000001404D5900(pThis->n5A0, 0, 0));
     sub_00000001415D8460(pLocal5, &tLocal6);
-    Object_143F609D0_3 tLocal7;
-    tLocal7 = *(Object_143F609D0_3*)sub_0000000143F616D0(pThis, 1);
-    ((Object_143F609D0_4*)sub_000000014069E520((Object_14069E520*)pThis->m_primaryKeyName))->t08 = tLocal7;
-    Object_143F609D0_5 tLocal8;
-    tLocal8 = *(Object_143F609D0_5*)sub_0000000143F616D0(pThis, 0);
-    ((Object_143F609D0_6*)sub_000000014069E520((Object_14069E520*)pThis->m_secondaryKeyName))->t08 = tLocal8;
+    D2RectStrc tLocal7;
+    tLocal7 = *(D2RectStrc*)sub_0000000143F616D0(pThis, 1);
+    (*(D2RectStrc*)&((Object_14040DB70*)sub_000000014069E520((Object_14069E520*)pThis->m_primaryKeyName))->n08) = tLocal7;
+    D2RectStrc tLocal8;
+    tLocal8 = *(D2RectStrc*)sub_0000000143F616D0(pThis, 0);
+    (*(D2RectStrc*)&((Object_14040DB70*)sub_000000014069E520((Object_14069E520*)pThis->m_secondaryKeyName))->n08) = tLocal8;
     if ((void*)sub_0000000143F5EE90((Object_143F5EE90*)((Object_143F60810*)pThis->p5A8)) == (void*)pThis)
     {
         Object_14041E4B0 tLocal9;
@@ -277,7 +196,7 @@ void sub_0000000143F609D0(KeyBindingItemWidget* pThis)
             tLocal20.n04 = 0;
             tLocal20.n08 = 0;
             tLocal20.n0C = 0;
-            ((Object_143F609D0_8*)sub_000000014069E520(pLocal19))->t08 = tLocal20;
+            (*(Object_143F609D0_7*)&((Object_14040DB70*)sub_000000014069E520(pLocal19))->n08) = tLocal20;
         }
     }
     sub_00000001415E69A0(pThis);
@@ -306,8 +225,8 @@ void sub_0000000143F611B0(Object_143F611B0* pArg1, void* pArg2, int nArg3, int n
 {
     pArg1->p5A8 = pArg2;
     pArg1->n5A0 = nArg4;
-    Object_1406A3DF0* primaryButton = (Object_1406A3DF0*)sub_00000001406A2C30(pArg1, (void*)"PrimaryKeyButton");
-    Object_1406A3DF0* secondaryButton = (Object_1406A3DF0*)sub_00000001406A2C30(pArg1, (void*)"SecondaryKeyButton");
+    Object_140533780* primaryButton = (Object_140533780*)sub_00000001406A2C30(pArg1, (void*)"PrimaryKeyButton");
+    Object_140533780* secondaryButton = (Object_140533780*)sub_00000001406A2C30(pArg1, (void*)"SecondaryKeyButton");
 #line 136 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\KeyBindingItemWidget.cpp"
     BC_ASSERT(primaryButton && secondaryButton, "KeyBindingItemWidget must have PrimaryKeyButton, SecondaryKeyButton");
     sub_0000000140355A80_Arg tLocal1{By_611B0::sub_000000014035B680_Arg((void*)"KeyBindingPanelMessage", (void*)22), By_611B0::sub_000000014035B680_Arg((void*)"StartBinding", (void*)12)};
@@ -319,7 +238,7 @@ void sub_0000000143F611B0(Object_143F611B0* pArg1, void* pArg2, int nArg3, int n
     sub_00000001406A3DF0(primaryButton, sub_00000001406A3090(&tLocal1));
     ((void(*)(Object_140356B90*))sub_0000000140356B90)(&tLocal1);
     sub_0000000140355A80_Arg tLocal3{By_611B0::sub_000000014035B680_Arg((void*)"KeyBindingPanelMessage", (void*)22), By_611B0::sub_000000014035B680_Arg((void*)"StartBinding", (void*)12)};
-    Object_143F611B0_2 tLocal4;
+    Object_143F611B0_1 tLocal4;
     tLocal4.n00 = nArg4;
     tLocal4.n04 = nArg3;
     tLocal4.n08 = 0;
@@ -350,7 +269,7 @@ void sub_0000000143F611B0(Object_143F611B0* pArg1, void* pArg2, int nArg3, int n
         tLocal14.n04 = nArg3;
         tLocal14.n08 = 1;
         Object_140356B90 tLocal15;
-        sub_00000001406A3DF0((Object_1406A3DF0*)pLocal10, sub_0000000143F62E20(&tLocal15, D2UINameStrc("KeyBindingPanelMessage", 22), D2UINameStrc("StartBinding", 12), &tLocal14));
+        sub_00000001406A3DF0((Object_140533780*)pLocal10, sub_0000000143F62E20(&tLocal15, D2UINameStrc("KeyBindingPanelMessage", 22), D2UINameStrc("StartBinding", 12), &tLocal14));
         ((void(*)(Object_140356B90*))sub_0000000140356B90)(&tLocal15);
     }
 }
@@ -523,7 +442,7 @@ static void* sub_0000000143F61860(unsigned int nArg1)
 }
 
 // 0x0000000143F62FD0
-void* sub_0000000143F62FD0(Object_143F62FD0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F62FD0(Object_143F50570* pArg1, void* pArg2, void* pArg3)
 {
     Object_1415E8B70((FocusableWidget*)pArg1, pArg2, pArg3);
     pArg1->p00 = g_00000001489CACF8;
@@ -532,8 +451,8 @@ void* sub_0000000143F62FD0(Object_143F62FD0* pArg1, void* pArg2, void* pArg3)
     pArg1->n560 = 255;
     pArg1->n564 = 255;
     pArg1->n568 = 255;
-    pArg1->n56C = 255;
-    pArg1->n570 = 255;
+    (*(int*)&pArg1->n56C) = 255;
+    (*(int*)&pArg1->n570) = 255;
     pArg1->n574 = 255;
     pArg1->n578 = 255;
     pArg1->n57C = 255;
@@ -543,13 +462,13 @@ void* sub_0000000143F62FD0(Object_143F62FD0* pArg1, void* pArg2, void* pArg3)
     pArg1->n58C = 255;
     pArg1->n590 = 255;
     pArg1->n594 = 255;
-    pArg1->f598 = 0.48f;
+    (*(float*)&pArg1->n598) = 0.48f;
     pArg1->f59C = 0.16f;
     pArg1->n5A0 = 69;
     pArg1->p5A8 = nullptr;
     pArg1->p5B0 = nullptr;
     pArg1->p5B8 = nullptr;
-    pArg1->p5C0 = nullptr;
+    (*(void **)&pArg1->n5C0) = nullptr;
     return pArg1;
 }
 

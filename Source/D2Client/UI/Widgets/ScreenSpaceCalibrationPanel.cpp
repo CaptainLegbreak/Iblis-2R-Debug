@@ -5,16 +5,13 @@
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Object_140356B90;
 struct Object_143F40390_1;
-struct Object_143F41FF0;
 struct Object_143F41FF0_1;
-struct Object_143F42110_1;
 struct Object_143F42110_2;
-struct Object_143F421A0_1;
-struct Object_143F421A0_2;
 struct Object_143F42510;
 
 
@@ -22,31 +19,14 @@ struct Object_140356B90
 {
     char _unk0x00[0x120];
 };
-struct Object_143F41FF0
+struct Object_143F42110_2
 {
-    char _unk0x00[0x88];
-    unsigned char n88;                  // 0x88
+    unsigned char n00;                      // 0x00
 };
 struct Object_143F41FF0_1
 {
     char _unk0x00[0x10];
     int n10;                            // 0x10
-};
-struct Object_143F42110_1
-{
-    float f00;                          // 0x00
-};
-struct Object_143F42110_2
-{
-    unsigned char n00;                  // 0x00
-};
-struct Object_143F421A0_1
-{
-    float f00;                          // 0x00
-};
-struct Object_143F421A0_2
-{
-    unsigned char n00;                  // 0x00
 };
 struct Object_143F42510
 {
@@ -60,9 +40,6 @@ struct Object_143F42510
 };
 
 extern char g_00000001489C4FA0[];   // 0x00000001489C4FA0
-
-
-
 
 
 // 0x0000000143F41C80
@@ -93,7 +70,7 @@ void sub_0000000143F41DD0(ScreenSpaceCalibrationPanel* pThis)
 }
 
 // 0x0000000143F41FF0
-void sub_0000000143F41FF0(ScreenSpaceCalibrationPanel* pThis, Object_143F41FF0* pArg2)
+void sub_0000000143F41FF0(ScreenSpaceCalibrationPanel* pThis, Object_14069B370* pArg2)
 {
     Object_143F41FF0_1* pLocal1 = (Object_143F41FF0_1*)sub_0000000140699530(pArg2);
     unsigned char nLocal2 = 0;
@@ -150,14 +127,14 @@ void sub_0000000143F41FF0(ScreenSpaceCalibrationPanel* pThis, Object_143F41FF0* 
 void sub_0000000143F42110(ScreenSpaceCalibrationPanel* pThis)
 {
     pThis->f1E0 -= pThis->m_percentStepAmount;
-    pThis->f1E0 = ((Object_143F42110_1*)sub_0000000140539080(&((Object_143F42110_2*)(&pThis->f1E0))->n00, &pThis->m_minScreenPercent, &pThis->m_maxScreenPercent))->f00;
+    pThis->f1E0 = ((Object_14073BA90*)sub_0000000140539080(&((Object_143F42110_2*)(&pThis->f1E0))->n00, &pThis->m_minScreenPercent, &pThis->m_maxScreenPercent))->f00;
 }
 
 // 0x0000000143F421A0
 void sub_0000000143F421A0(ScreenSpaceCalibrationPanel* pThis)
 {
     pThis->f1E0 += pThis->m_percentStepAmount;
-    pThis->f1E0 = ((Object_143F421A0_1*)sub_0000000140539080(&((Object_143F421A0_2*)(&pThis->f1E0))->n00, &pThis->m_minScreenPercent, &pThis->m_maxScreenPercent))->f00;
+    pThis->f1E0 = ((Object_14073BA90*)sub_0000000140539080(&((Object_143F42110_2*)(&pThis->f1E0))->n00, &pThis->m_minScreenPercent, &pThis->m_maxScreenPercent))->f00;
 }
 
 // 0x0000000143F42510

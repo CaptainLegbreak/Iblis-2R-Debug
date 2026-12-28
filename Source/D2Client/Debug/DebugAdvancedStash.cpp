@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include "D2Common/CmnAccess.h"
 #include "D2Client/DebugPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct D2InventoryStrc;
@@ -11,9 +12,6 @@ struct ImVec2;
 struct ItemData_inC65B0;
 struct Object_1403D4670;
 struct Object_143EC65B0;
-struct Object_143EC65B0_1;
-struct Object_143EC65B0_2;
-struct Object_143EC65B0_3;
 
 
 struct ItemData_inC65B0
@@ -30,22 +28,6 @@ struct Object_143EC65B0
     char _unk0x14[0x4];
     void* p18;                              // 0x18
 };
-struct Object_143EC65B0_1
-{
-    void* _unk0x00[2];
-};
-struct Object_143EC65B0_2
-{
-    void* _unk0x00[2];
-};
-struct Object_143EC65B0_3
-{
-    void* _unk0x00[3];
-};
-
-
-
-
 
 
 // 0x0000000143EC65B0
@@ -58,7 +40,7 @@ void sub_0000000143EC65B0(Object_143EC65B0* pArg1)
     {
         if (sub_0000000142991060((void*)"Advanced Stash", &pArg1->n00, 0))
         {
-            Object_143EC65B0_1 tLocal2;
+            Object_1403D46C0 tLocal2;
             sub_000000014294E3C0(sub_00000001403D46C0((Object_1403D46C0*)(&tLocal2), 1.0f, 0.0f, 0.0f, 1.0f), (void*)"No active player unit found.");
         }
         sub_0000000142994530();
@@ -69,7 +51,7 @@ void sub_0000000143EC65B0(Object_143EC65B0* pArg1)
     {
         if (sub_0000000142991060((void*)"Advanced Stash", &pArg1->n00, 0))
         {
-            Object_143EC65B0_2 tLocal4;
+            Object_1403D46C0 tLocal4;
             sub_000000014294E3C0(sub_00000001403D46C0((Object_1403D46C0*)(&tLocal4), 1.0f, 0.0f, 0.0f, 1.0f), (void*)"No advanced stash proxy unit found.");
         }
         sub_0000000142994530();
@@ -118,7 +100,7 @@ void sub_0000000143EC65B0(Object_143EC65B0* pArg1)
         if (!bcIsStrNullOrEmpty((char*)pArg1->p08))
         {
             void* pLocal13 = pArg1->p08;
-            Object_143EC65B0_3 tLocal14;
+            Object_1405D3210 tLocal14;
             void* pLocal15 = sub_00000001403D46C0((Object_1403D46C0*)(&tLocal14), 1.0f, 0.0f, 0.0f, 1.0f);
             sub_000000014294E3C0(pLocal15, (void*)"%s", pLocal13);
         }
@@ -128,7 +110,7 @@ void sub_0000000143EC65B0(Object_143EC65B0* pArg1)
         for (UNIT* pLocal18 = INVENTORY_GetFirstItem((D2InventoryStrc const*)pLocal16); pLocal18; pLocal18 = (UNIT*)ItemGetNextItem(pLocal18))
         {
             void* pLocal19;
-            fLocal17 = *(float*)sub_00000001403BE340((Object_1403BE340_1*)(&fLocal17), (Object_1403BE340*)(sub_000000014299A6C0(&pLocal19, CUNIT_GetUnitName(pLocal18), nullptr, 0, -1.0f)));
+            fLocal17 = *(float*)sub_00000001403BE340((Object_1403BE340*)(&fLocal17), (Object_1403BE340*)(sub_000000014299A6C0(&pLocal19, CUNIT_GetUnitName(pLocal18), nullptr, 0, -1.0f)));
         }
         for (UNIT* pLocal20 = INVENTORY_GetFirstItem((D2InventoryStrc const*)pLocal16); pLocal20; pLocal20 = (UNIT*)ItemGetNextItem(pLocal20))
         {

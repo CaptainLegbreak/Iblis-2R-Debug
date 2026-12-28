@@ -8,19 +8,18 @@
 #include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Client/GamePrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Class_1405C2330;
 struct D2ItemsTable;
 struct Object_1405A6450;
-struct Object_1405B5AC0;
 struct Object_1405B5B10;
 struct Object_1405B8930;
 struct Object_1405BBA30;
 struct Object_1405BBAB0;
 struct Object_1405C2370;
 struct Object_1405C2370_1;
-struct Object_1405C2470;
 struct Object_1405C2470_1;
 struct Object_1405C3E40;
 
@@ -38,11 +37,6 @@ struct Object_1405A6450
 {
     char _unk0x00[0x28];
     unsigned char n28;                      // 0x28
-};
-struct Object_1405B5AC0
-{
-    char _unk0x00[0x118];
-    unsigned char n118;                     // 0x118
 };
 struct Object_1405B5B10
 {
@@ -79,11 +73,6 @@ struct Object_1405C2370_1
     unsigned char n28;                  // 0x28
     unsigned char n29;                  // 0x29
 };
-struct Object_1405C2470
-{
-    char _unk0x00[0x10];
-    long long n10;                          // 0x10
-};
 struct Object_1405C2470_1
 {
     char _unk0x00[0x30];
@@ -96,7 +85,6 @@ struct Object_1405C3E40
 
 extern char g_0000000145C39A95[];   // 0x0000000145C39A95
 extern char g_00000001499683D8[];   // 0x00000001499683D8
-
 
 
 static void* sub_00000001405B8930(Object_1405B8930* pArg1, void* pArg2, int nArg3);
@@ -132,7 +120,7 @@ void* sub_00000001405A6450(Object_1405A6450* pArg1, unsigned char nArg2, void* p
 }
 
 // 0x00000001405B5AC0
-void* sub_00000001405B5AC0(Object_1405B5AC0* pThis, void* pArg2)
+void* sub_00000001405B5AC0(D2WidgetMessageStrc* pThis, void* pArg2)
 {
     pThis->n118 = 0;
     sub_0000000141599C20(pThis, pArg2, 56);
@@ -188,7 +176,7 @@ void* sub_00000001405C2370(Object_1405C2370* pArg1, Object_1405C2370_1* pArg2)
 }
 
 // 0x00000001405C2470
-void* sub_00000001405C2470(Object_1405C2470* pArg1, void* pArg2)
+void* sub_00000001405C2470(Object_14046D8F0* pArg1, void* pArg2)
 {
     unsigned char nLocal1;
     sub_0000000140361260(pArg1, &nLocal1);

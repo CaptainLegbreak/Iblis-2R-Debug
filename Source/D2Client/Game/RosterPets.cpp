@@ -6,6 +6,7 @@
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "D2Client/GamePrivate.h"
+#include "D2Client/Types.h"
 
 
 struct D2ClientEntryStrc;
@@ -13,28 +14,10 @@ struct D2PetTypeTxt;
 struct D2RosterPetStrc;
 struct IAllocator_415AEB00;
 struct Interface_140511A50;
-struct Object_140510FF0;
-struct Object_140510FF0_1;
 struct Object_140511120;
-struct Object_140511260;
-struct Object_140511370;
-struct Object_1405117D0;
-struct Object_1405117D0_1;
-struct Object_140511940;
-struct Object_140511940_1;
-struct Object_140511A50;
 struct Object_140511AD0;
-struct Object_140511BF0;
-struct Object_140511BF0_1;
-struct Object_140511DA0;
-struct Object_140511F60;
 struct Object_140511FB0;
 struct Object_140511FB0_1;
-struct Object_140511FB0_RosterPetsCountOfType;
-struct Object_140511FB0_ROSTERPETS_FindPetIdByOwner;
-struct Object_140511FB0_WARDENCLIENT_UpdateOwnerPetFlags;
-struct Object_140511FB0_in11710;
-struct Object_140511FB0_in117D0;
 
 
 typedef void (*Fn_140511710)(void*, void*, void*);
@@ -80,94 +63,24 @@ struct Interface_140511A50
     virtual void vf3();
     virtual void vf4(void*);
 };
-struct Object_140510FF0
-{
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-};
-struct Object_140510FF0_1
-{
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-};
 struct Object_140511120
 {
-    short n00;                          // 0x00
-    char _unk0x02[0xA];
-    int n0C;                            // 0x0C
-    char _unk0x10[0x20];
-    void* p30;                          // 0x30
-};
-struct Object_140511260
-{
-    char _unk0x00[0xC];
-    int n0C;                            // 0x0C
-    char _unk0x10[0x20];
-    void* p30;                          // 0x30
-};
-struct Object_140511370
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-    char _unk0x0C[0x10];
-    int n1C;                            // 0x1C
-    char _unk0x20[0x10];
-    void* p30;                          // 0x30
-};
-struct Object_1405117D0
-{
-    char _unk0x00[0x8];
+    short n00;                              // 0x00
+    int n04;                                // 0x04
     int n08;                                // 0x08
-};
-struct Object_1405117D0_1
-{
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-};
-struct Object_140511940
-{
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-};
-struct Object_140511940_1
-{
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-};
-struct Object_140511A50
-{
-    char _unk0x00[0x30];
-    void* p30;                          // 0x30
+    int n0C;                                // 0x0C
+    char _unk0x10[0xC];
+    int n1C;                                // 0x1C
+    int n20;                                // 0x20
+    char _unk0x24[0xC];
+    void* p30;                              // 0x30
 };
 struct Object_140511AD0
 {
     char _unk0x00[0x8];
-    Fn_140511AD0 p08;                       // 0x08
-};
-struct Object_140511BF0
-{
-    int n00;                                // 0x00
-    short n04;                              // 0x04
-    unsigned short n06;                     // 0x06
-};
-struct Object_140511BF0_1
-{
-    short n00;                              // 0x00
-    char _unk0x02[0x2];
-    int n04;                                // 0x04
-    char _unk0x08[0x8];
-};
-struct Object_140511DA0
-{
-    char _unk0x00[0x20];
-    Fn_140511DA0 p20;                       // 0x20
-};
-struct Object_140511F60
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-    char _unk0x0C[0x24];
-    void* p30;                          // 0x30
+    void* p08;                              // 0x08
+    char _unk0x10[0x10];
+    void* p20;                              // 0x20
 };
 struct Object_140511FB0
 {
@@ -181,52 +94,6 @@ struct Object_140511FB0_1
 {
     char _unk0x00[0x20];
     Fn_140511FB0 p20;                       // 0x20
-};
-struct Object_140511FB0_RosterPetsCountOfType
-{
-    char _unk0x00[0x4];
-    int n04;                                // 0x04
-    char _unk0x08[0x4];
-    int n0C;                                // 0x0C
-    char _unk0x10[0x20];
-    Object_140511FB0_RosterPetsCountOfType* p30;                  // 0x30
-};
-struct Object_140511FB0_ROSTERPETS_FindPetIdByOwner
-{
-    char _unk0x00[0x4];
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    char _unk0x10[0x10];
-    int n20;                                // 0x20
-    char _unk0x24[0xC];
-    Object_140511FB0_ROSTERPETS_FindPetIdByOwner* p30;                  // 0x30
-};
-struct Object_140511FB0_WARDENCLIENT_UpdateOwnerPetFlags
-{
-    short n00;                              // 0x00
-    char _unk0x02[0x6];
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    char _unk0x10[0x20];
-    Object_140511FB0_WARDENCLIENT_UpdateOwnerPetFlags* p30;                  // 0x30
-};
-struct Object_140511FB0_in11710
-{
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    char _unk0x10[0x20];
-    Object_140511FB0_in11710* p30;                  // 0x30
-};
-struct Object_140511FB0_in117D0
-{
-    char _unk0x00[0x4];
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    char _unk0x10[0x20];
-    Object_140511FB0_in117D0* p30;                  // 0x30
 };
 
 extern Object_140511FB0* g_0000000149D809E8;   // 0x0000000149D809E8
@@ -251,8 +118,8 @@ int ROSTERPETS_GetPetOwnerRelation(int nArg1)
         int nLocal2 = UnitGetIdEx(UnitGetControl(UnitGetControlIndex()), (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\RosterPets.cpp"), 240);
         if (pLocal1->dwOwnerId == nLocal2)
             return 1;
-        unsigned short nLocal3 = ROSTER_GetEntryIndex((Object_14050B300*)(ROSTER_FindRosterUnitById(nLocal2)));
-        if (nLocal3 != 0xFFFF && nLocal3 == ROSTER_GetEntryIndex((Object_14050B300*)(ROSTER_FindRosterUnitById(pLocal1->dwOwnerId))))
+        unsigned short nLocal3 = ROSTER_GetEntryIndex((D2RosterUnitStrc*)(ROSTER_FindRosterUnitById(nLocal2)));
+        if (nLocal3 != 0xFFFF && nLocal3 == ROSTER_GetEntryIndex((D2RosterUnitStrc*)(ROSTER_FindRosterUnitById(pLocal1->dwOwnerId))))
             return 2;
     }
     return 0;
@@ -274,8 +141,8 @@ int ROSTERPETS_GetPetRelation(int nArg1)
         int nLocal5 = UnitGetIdEx(UnitGetControl(UnitGetControlIndex()), (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\RosterPets.cpp"), 278);
         if (pLocal1->dwOwnerId == nLocal5)
             return 1;
-        unsigned short nLocal6 = ROSTER_GetEntryIndex((Object_14050B300*)(ROSTER_FindRosterUnitById(nLocal5)));
-        if (nLocal6 != 0xFFFF && nLocal6 == ROSTER_GetEntryIndex((Object_14050B300*)(ROSTER_FindRosterUnitById(pLocal1->dwOwnerId))))
+        unsigned short nLocal6 = ROSTER_GetEntryIndex((D2RosterUnitStrc*)(ROSTER_FindRosterUnitById(nLocal5)));
+        if (nLocal6 != 0xFFFF && nLocal6 == ROSTER_GetEntryIndex((D2RosterUnitStrc*)(ROSTER_FindRosterUnitById(pLocal1->dwOwnerId))))
             return 2;
     }
     return 0;
@@ -313,7 +180,7 @@ int ROSTERPETS_IsPetFriendly(UNIT* pArg1, UNIT* pArg2)
 // 0x0000000140510FF0
 int RosterPetsCountOfType(UNIT* pArg1, int nArg2, unsigned char nArg3)
 {
-    Object_140511FB0_RosterPetsCountOfType* pLocal1 = (Object_140511FB0_RosterPetsCountOfType*)(g_0000000149D809E8);
+    Object_140511120* pLocal1 = (Object_140511120*)(g_0000000149D809E8);
     int nLocal2 = UnitGetIdEx(pArg1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\RosterPets.cpp"), 342);
     int nLocal3 = 0;
     int nLocal4 = 0;
@@ -330,12 +197,12 @@ int RosterPetsCountOfType(UNIT* pArg1, int nArg2, unsigned char nArg3)
             {
                 int nLocal6 = pLocal1->n04;
                 unsigned char nLocal7 = UnitGetGameVersion((UNIT const*)pArg1);
-                Object_140510FF0_1* pLocal8 = (Object_140510FF0_1*)((unsigned long long)sub_0000000140512730(nLocal7, nLocal6));
+                Object_140510FF0* pLocal8 = (Object_140510FF0*)((unsigned long long)sub_0000000140512730(nLocal7, nLocal6));
                 if (pLocal8 && pLocal8->n08 == nLocal4)
                     ++nLocal3;
             }
         }
-        pLocal1 = pLocal1->p30;
+        pLocal1 = ((Object_140511120 *)pLocal1->p30);
     }
     return nLocal3;
 }
@@ -362,13 +229,13 @@ int ROSTERPETS_FindPetIdByOwner(UNIT* pArg1, int nArg2, int nArg3)
 {
     if (!pArg1)
         return -1;
-    Object_140511FB0_ROSTERPETS_FindPetIdByOwner* pLocal1 = (*(Object_140511FB0_ROSTERPETS_FindPetIdByOwner**)&g_0000000149D809E8);
+    Object_140511120* pLocal1 = (*(Object_140511120**)&g_0000000149D809E8);
     int nLocal2 = UnitGetIdEx(pArg1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\RosterPets.cpp"), 404);
     while (pLocal1)
     {
         if (pLocal1->n04 == nArg2 && pLocal1->n0C == nLocal2 && (nArg3 != 0 || pLocal1->n20 == 0))
             return pLocal1->n08;
-        pLocal1 = pLocal1->p30;
+        pLocal1 = ((Object_140511120 *)pLocal1->p30);
     }
     return -1;
 }
@@ -376,7 +243,7 @@ int ROSTERPETS_FindPetIdByOwner(UNIT* pArg1, int nArg2, int nArg3)
 // 0x0000000140511260
 int RosterPetsHasPets(void* pArg1)
 {
-    Object_140511260* pLocal1 = (Object_140511260*)(*(Object_140511FB0**)&g_0000000149D809E8);
+    Object_140511120* pLocal1 = (Object_140511120*)(*(Object_140511FB0**)&g_0000000149D809E8);
     int nLocal2 = UnitGetIdEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\RosterPets.cpp", 425);
     while (pLocal1)
     {
@@ -384,7 +251,7 @@ int RosterPetsHasPets(void* pArg1)
         {
             return 1;
         }
-        pLocal1 = (Object_140511260*)pLocal1->p30;
+        pLocal1 = (Object_140511120*)pLocal1->p30;
     }
     return 0;
 }
@@ -411,14 +278,14 @@ void VIEW_UpdatePetLife(int nArg1, int nArg2, unsigned short nArg3)
 // 0x0000000140511370
 int sub_0000000140511370(int nArg1)
 {
-    Object_140511370* pLocal1 = (Object_140511370*)(*(Object_140511FB0**)&g_0000000149D809E8);
+    Object_140511120* pLocal1 = (Object_140511120*)(*(Object_140511FB0**)&g_0000000149D809E8);
     while (pLocal1)
     {
         if (pLocal1->n08 == nArg1)
         {
             return pLocal1->n1C;
         }
-        pLocal1 = (Object_140511370*)pLocal1->p30;
+        pLocal1 = (Object_140511120*)pLocal1->p30;
     }
     return 0;
 }
@@ -505,7 +372,7 @@ int ROSTERPETS_IsOwnedByPlayer(UNIT* pArg1)
 // 0x0000000140511620
 void WARDENCLIENT_UpdateOwnerPetFlags(int nArg1)
 {
-    Object_140511FB0_WARDENCLIENT_UpdateOwnerPetFlags* pLocal1 = (*(Object_140511FB0_WARDENCLIENT_UpdateOwnerPetFlags**)&g_0000000149D809E8);
+    Object_140511120* pLocal1 = (*(Object_140511120**)&g_0000000149D809E8);
     while (pLocal1)
     {
         if (pLocal1->n0C == nArg1)
@@ -530,18 +397,18 @@ void WARDENCLIENT_UpdateOwnerPetFlags(int nArg1)
                 }
             }
         }
-        pLocal1 = pLocal1->p30;
+        pLocal1 = ((Object_140511120 *)pLocal1->p30);
     }
 }
 
 // 0x0000000140511710
 void sub_0000000140511710(UNIT* pArg1, Fn_140511710 pArg2, void* pArg3)
 {
-    Object_140511FB0_in11710* pLocal1 = (*(Object_140511FB0_in11710**)&g_0000000149D809E8);
+    Object_140511120* pLocal1 = (*(Object_140511120**)&g_0000000149D809E8);
     int nLocal2 = UnitGetIdEx(pArg1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\RosterPets.cpp"), 670);
     while (pLocal1)
     {
-        Object_140511FB0_in11710* pLocal3 = pLocal1->p30;
+        Object_140511120* pLocal3 = ((Object_140511120 *)pLocal1->p30);
         if (pLocal1->n0C == nLocal2)
         {
             void* pLocal4 = UnitGetFromId(pLocal1->n08, 1);
@@ -557,14 +424,14 @@ void sub_00000001405117D0(UNIT* pArg1, Fn_1405117D0 pArg2, void* pArg3, int nArg
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     int nLocal2 = 0;
-    Object_1405117D0* pLocal3 = (Object_1405117D0*)((unsigned long long)sub_0000000140512730(nLocal1, nArg4));
+    Object_140510FF0* pLocal3 = (Object_140510FF0*)((unsigned long long)sub_0000000140512730(nLocal1, nArg4));
     if (pLocal3)
         nLocal2 = pLocal3->n08;
-    Object_140511FB0_in117D0* pLocal4 = (*(Object_140511FB0_in117D0**)&g_0000000149D809E8);
+    Object_140511120* pLocal4 = (*(Object_140511120**)&g_0000000149D809E8);
     int nLocal5 = UnitGetIdEx(pArg1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\RosterPets.cpp"), 703);
     while (pLocal4)
     {
-        Object_140511FB0_in117D0* pLocal6 = pLocal4->p30;
+        Object_140511120* pLocal6 = ((Object_140511120 *)pLocal4->p30);
         if (pLocal4->n0C == nLocal5)
         {
             unsigned char nLocal7 = 0;
@@ -572,7 +439,7 @@ void sub_00000001405117D0(UNIT* pArg1, Fn_1405117D0 pArg2, void* pArg3, int nArg
                 nLocal7 = 1;
             else if (nArg5 && nLocal2 != 0)
             {
-                Object_1405117D0_1* pLocal8 = (Object_1405117D0_1*)((unsigned long long)sub_0000000140512730(nLocal1, pLocal4->n04));
+                Object_140510FF0* pLocal8 = (Object_140510FF0*)((unsigned long long)sub_0000000140512730(nLocal1, pLocal4->n04));
                 if (pLocal8 && pLocal8->n08 == nLocal2)
                     nLocal7 = 1;
             }
@@ -599,12 +466,12 @@ unsigned char sub_0000000140511940(UNIT* pArg1, int nArg2, int nArg3, unsigned c
     {
         if (nArg4)
         {
-            Object_140511940* pLocal2 = (Object_140511940*)((void*)sub_0000000140512730(UnitGetGameVersion((UNIT const*)pArg1), nArg3));
+            Object_140510FF0* pLocal2 = (Object_140510FF0*)((void*)sub_0000000140512730(UnitGetGameVersion((UNIT const*)pArg1), nArg3));
             if (pLocal2 && pLocal2->n08 != 0)
             {
                 int nLocal3 = pLocal1->nType;
                 unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
-                Object_140511940_1* pLocal5 = (Object_140511940_1*)((void*)sub_0000000140512730(nLocal4, nLocal3));
+                Object_140510FF0* pLocal5 = (Object_140510FF0*)((void*)sub_0000000140512730(nLocal4, nLocal3));
                 if (pLocal5 && pLocal5->n08 == pLocal2->n08)
                     return 1;
             }
@@ -617,13 +484,13 @@ unsigned char sub_0000000140511940(UNIT* pArg1, int nArg2, int nArg3, unsigned c
 // 0x0000000140511A50
 void sub_0000000140511A50()
 {
-    Object_140511A50* pLocal1 = (Object_140511A50*)(*(Object_140511FB0**)&g_0000000149D809E8);
+    Object_140511120* pLocal1 = (Object_140511120*)(*(Object_140511FB0**)&g_0000000149D809E8);
     while (pLocal1)
     {
         void* pLocal2 = pLocal1->p30;
         void* pLocal3 = sub_00000001436E8960();
         ((Interface_140511A50*)pLocal3)->vf4(pLocal1);
-        pLocal1 = (Object_140511A50*)pLocal2;
+        pLocal1 = (Object_140511120*)pLocal2;
     }
     (*(Object_140511FB0**)&g_0000000149D809E8) = 0;
 }
@@ -643,7 +510,7 @@ void sub_0000000140511AD0(int nArg1, int nArg2, int nArg3, unsigned short nArg4)
         return;
     }
     IAllocator_415AEB00* pLocal2 = ((IAllocator_415AEB00*)sub_00000001436E8960());
-    pLocal1 = (D2RosterPetStrc*)(*(Object_140511AD0**)&pLocal2->pVtbl)->p08(pLocal2, 56, 16);
+    pLocal1 = (D2RosterPetStrc*)((Fn_140511AD0)(*(Object_140511AD0**)&pLocal2->pVtbl)->p08)(pLocal2, 56, 16);
     memset(pLocal1, 0, 56);
     pLocal1->n08 = nArg1;
     pLocal1->dwOwnerId = nArg2;
@@ -672,9 +539,9 @@ void sub_0000000140511BF0(int nArg1, int nArg2, int nArg3, unsigned short nArg4,
     ptPet->n28 = pArg5->n04;
     if (nArg3 == 7)
     {
-        Object_140511BF0_1 tLocal1;
+        Object_14060FBD0 tLocal1;
         tLocal1.n04 = pArg5->n00;
-        tLocal1.n00 = pArg5->n04;
+        (*(short*)&tLocal1.n00) = pArg5->n04;
         UNIT* pLocal2 = (UNIT*)UnitGetFromId(nArg1, 1);
         if (pLocal2)
         {
@@ -691,8 +558,8 @@ void sub_0000000140511BF0(int nArg1, int nArg2, int nArg3, unsigned short nArg4,
 // 0x0000000140511DA0
 void sub_0000000140511DA0(int nArg1)
 {
-    Object_140511FB0_ROSTERPETS_FindPetIdByOwner* pLocal1 = (*(Object_140511FB0_ROSTERPETS_FindPetIdByOwner**)&g_0000000149D809E8);
-    Object_140511FB0_ROSTERPETS_FindPetIdByOwner* pLocal2 = nullptr;
+    Object_140511120* pLocal1 = (*(Object_140511120**)&g_0000000149D809E8);
+    Object_140511120* pLocal2 = nullptr;
     while (pLocal1)
     {
         if (pLocal1->n08 == nArg1)
@@ -703,15 +570,15 @@ void sub_0000000140511DA0(int nArg1)
                 break;
             }
             if (pLocal2)
-                pLocal2->p30 = pLocal1->p30;
+                (*(Object_140511120 **)&pLocal2->p30) = ((Object_140511120 *)pLocal1->p30);
             else
-                (*(Object_140511FB0_ROSTERPETS_FindPetIdByOwner**)&g_0000000149D809E8) = pLocal1->p30;
+                (*(Object_140511120**)&g_0000000149D809E8) = ((Object_140511120 *)pLocal1->p30);
             IAllocator_415AEB00* pLocal3 = ((IAllocator_415AEB00*)sub_00000001436E8960());
-            (*(Object_140511DA0**)&pLocal3->pVtbl)->p20(pLocal3, pLocal1);
+            ((Fn_140511DA0)(*(Object_140511AD0**)&pLocal3->pVtbl)->p20)(pLocal3, pLocal1);
             break;
         }
         pLocal2 = pLocal1;
-        pLocal1 = pLocal1->p30;
+        pLocal1 = ((Object_140511120 *)pLocal1->p30);
     }
 }
 
@@ -747,14 +614,14 @@ void sub_0000000140511EA0()
 // 0x0000000140511F60
 static D2RosterPetStrc* sub_0000000140511F60(int nArg1)
 {
-    Object_140511F60* pLocal1 = (Object_140511F60*)(*(Object_140511FB0**)&g_0000000149D809E8);
+    Object_140511120* pLocal1 = (Object_140511120*)(*(Object_140511FB0**)&g_0000000149D809E8);
     while (pLocal1)
     {
         if (pLocal1->n08 == nArg1)
         {
             return (D2RosterPetStrc*)pLocal1;
         }
-        pLocal1 = (Object_140511F60*)pLocal1->p30;
+        pLocal1 = (Object_140511120*)pLocal1->p30;
     }
     return 0;
 }

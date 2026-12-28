@@ -6,17 +6,12 @@
 #include "D2UI/Widgets.h"
 #include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
 struct Object_140384160_in3EFF0;
-struct Object_1415D8460_1;
-struct Object_143F3EFF0_1;
-struct Object_143F3EFF0_2;
 struct Object_143F3EFF0_3;
-struct Object_143F3F1E0;
-struct Object_143F3F1E0_1;
-struct Object_143F3F1E0_2;
 struct Object_143F3F5A0;
 struct sub_00000001403C03E0_Pair;
 
@@ -27,30 +22,9 @@ struct Object_140384160_in3EFF0
     Object_140384160_in3EFF0(const Object_140384160_in3EFF0&);
     short _unk0x00[5];
 };
-struct Object_143F3EFF0_1
-{
-    long long _unk0x00[5];
-};
-struct Object_143F3EFF0_2
-{
-    void* _unk0x00[5];
-};
 struct Object_143F3EFF0_3
 {
     void* _unk0x00[2];
-};
-struct Object_143F3F1E0
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                      // 0x88
-};
-struct Object_143F3F1E0_1
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F3F1E0_2
-{
-    char _unk0x00[0x90];
 };
 struct Object_143F3F5A0
 {
@@ -69,9 +43,6 @@ struct sub_00000001403C03E0_Pair
 extern char g_00000001489C40D0[];   // 0x00000001489C40D0
 
 
-
-
-
 // 0x0000000143F3EFF0
 void sub_0000000143F3EFF0(LootFilterDeleteRuleModal* pThis)
 {
@@ -79,7 +50,7 @@ void sub_0000000143F3EFF0(LootFilterDeleteRuleModal* pThis)
     void* pLocal1 = UISystem::GetPropertyStore();
     pThis->p2B8 = sub_0000000143F3D890(sub_00000001404C59E0(pLocal1, (void*)0x51F42ADB06DE3BB9ULL));
     void* pLocal2 = pThis->p2A8;
-    Object_143F3EFF0_1 tLocal3;
+    D2StringStrc tLocal3;
     sub_0000000143FAB260(pLocal2, &tLocal3, pThis->p2B8);
     void* pLocal4 = &tLocal3;
 #line 32 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterDeleteRuleModal.cpp"
@@ -87,7 +58,7 @@ void sub_0000000143F3EFF0(LootFilterDeleteRuleModal* pThis)
 #line 35 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterDeleteRuleModal.cpp"
     if (BC_VERIFY_TEXT(pThis->p2B0, "m_labelTextBox"))
     {
-        Object_143F3EFF0_2 tLocal5;
+        D2StringStrc tLocal5;
         sub_0000000140339830(&tLocal5);
         void* pLocal6 = c_str(pLocal4);
         void* pLocal7 = ((void*(*)(Object_140384160_in3EFF0))StrGetStringByKey)(Object_140384160_in3EFF0((void*)"LootFilterDeleteRuleWarning"));
@@ -95,18 +66,18 @@ void sub_0000000143F3EFF0(LootFilterDeleteRuleModal* pThis)
         void* pLocal8 = pThis->p2B0;
         Object_143F3EFF0_3 tLocal9;
         ((sub_00000001403C03E0_Pair*)(&tLocal5))->Make(&tLocal9);
-        sub_00000001415D8460((Object_1415D8460_1*)pLocal8, &tLocal9);
+        sub_00000001415D8460((Object_140533780*)pLocal8, &tLocal9);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal5));
     }
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal3));
 }
 
 // 0x0000000143F3F1E0
-void sub_0000000143F3F1E0(LootFilterDeleteRuleModal* pThis, Object_143F3F1E0* pArg2)
+void sub_0000000143F3F1E0(LootFilterDeleteRuleModal* pThis, Object_143F3B270* pArg2)
 {
-    Object_143F3F1E0* pLocal1 = pArg2;
-    Object_143F3F1E0_1 tLocal2;
-    Object_143F3F1E0_2 tLocal3;
+    Object_143F3B270* pLocal1 = pArg2;
+    Object_140365B90 tLocal2;
+    Object_140365B90 tLocal3;
     void* pLocal4;
     if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal3, (void*)"LootFilterModalMessage", (void*)22)) && (pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal2, (void*)"DeleteRule", (void*)10))))
     {

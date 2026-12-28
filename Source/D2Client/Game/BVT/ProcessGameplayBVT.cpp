@@ -16,7 +16,6 @@ struct Object_1408244B0;
 struct Object_1408245C0;
 struct Object_140824AC0;
 struct Object_140826AB0;
-struct Object_140826AB0_1;
 struct Object_140826B70;
 struct Object_140826B70_1;
 struct Object_1408276F0;
@@ -75,15 +74,10 @@ struct Object_140826AB0
     char _unk0x01[7];
     int n08;                            // 0x08
 };
-struct Object_140826AB0_1
-{
-    char _unk0x00[8];
-    int n08;                            // 0x08
-};
 struct Object_140826B70
 {
     char _unk0x00[0x8];
-    int n08;                            // 0x08
+    int n08;                                // 0x08
 };
 struct Object_140826B70_1
 {
@@ -157,7 +151,7 @@ Step_1408DC090 sub_00000001408D0240(int);   // 0x00000001408D0240
 }
 
 
-void* sub_0000000140826AB0(Object_140826AB0_1* pArg1, Object_140826AB0* pArg2);
+void* sub_0000000140826AB0(Object_140826B70* pArg1, Object_140826AB0* pArg2);
 void* sub_0000000140826B70(Object_140826B70* pArg1, void* pArg2, Object_140826B70_1* pArg3);
 void sub_0000000140827520(void* pArg1);
 void sub_00000001408276F0(Object_1408276F0* pArg1);
@@ -246,7 +240,7 @@ void* sub_0000000140826720(void* pArg1, void* pArg2)
 }
 
 // 0x0000000140826AB0
-void* sub_0000000140826AB0(Object_140826AB0_1* pArg1, Object_140826AB0* pArg2)
+void* sub_0000000140826AB0(Object_140826B70* pArg1, Object_140826AB0* pArg2)
 {
     void* pLocal1 = pArg1;
     sub_0000000140344E70(pLocal1, &pArg2->n00);

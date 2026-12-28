@@ -7,6 +7,7 @@
 #include "bc/assert.h"
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
@@ -17,7 +18,6 @@ struct LootFilterString;
 struct Object_140355A80;
 struct Object_140356B90;
 struct Object_14038FF10;
-struct Object_1406A3D40;
 struct Object_1406A3DD0;
 struct Object_140F86460;
 struct Object_1415DAAE0;
@@ -26,12 +26,9 @@ struct Object_143EE6950;
 struct Object_143EE6950_1;
 struct Object_143EE6950_2;
 struct Object_143EE6950_3;
-struct Object_143EE6F00;
 struct Object_143EE6FD0;
 struct Object_143EE72B0;
-struct Object_143EE75A0;
 struct Object_143EE75A0_1;
-struct Object_143EE75A0_2;
 struct Object_143EE8280;
 struct Object_143EE8280_1;
 struct Object_143EE83D0;
@@ -114,11 +111,6 @@ struct Object_143EE6950_3
     virtual void Slot9(bool);
     virtual void Slot10(bool);
 };
-struct Object_143EE6F00
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                  // 0x88
-};
 struct Object_143EE6FD0
 {
     char _unk0x00[0x10];
@@ -138,19 +130,11 @@ struct Object_143EE72B0
     virtual void Slot9(bool);
     virtual void Slot10(bool);
 };
-struct Object_143EE75A0
-{
-    long long _unk0x00[5];
-};
 struct Object_143EE75A0_1
 {
     Object_143EE75A0_1() = default;
     Object_143EE75A0_1(int, int, int);
     long long _unk0x00[17];
-};
-struct Object_143EE75A0_2
-{
-    long long _unk0x00[36];
 };
 struct Object_143EE8280
 {
@@ -188,7 +172,6 @@ Object_143EE75A0_1 sub_000000014035B680_Arg(void*, void*);   // 0x000000014035B6
 }
 
 void VectorDestructorIterator(long long, long long, long long, void(*)(void*));   // 0x000000014033B9D0
-
 
 
 // 0x0000000143EE6950
@@ -291,7 +274,7 @@ void sub_0000000143EE6E10(SettingsPanel* pThis)
 }
 
 // 0x0000000143EE6F00
-void sub_0000000143EE6F00(SettingsPanel* pThis, Object_143EE6F00* pArg2)
+void sub_0000000143EE6F00(SettingsPanel* pThis, Object_14069B370* pArg2)
 {
     switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
     {
@@ -365,7 +348,7 @@ void sub_0000000143EE72B0(Object_14038FF10* pArg1, bool bArg2)
         pArg1->p178->Slot10(bArg2);
         pArg1->p178->Slot9(bArg2);
     }
-    sub_0000000143EDD400((Object_143EDD400*)pArg1, bArg2);
+    sub_0000000143EDD400((Object_140533780*)pArg1, bArg2);
     if (bLocal1 && sub_000000014038FF10(pArg1))
         sub_00000001415B5F80((D2UIWidgetStrc*)pArg1);
 }
@@ -388,7 +371,7 @@ void sub_0000000143EE7430(SettingsPanel* pThis)
 // 0x0000000143EE75A0
 void sub_0000000143EE75A0(SettingsPanel* pThis, void* panelName)
 {
-    Object_143EE75A0 tLocal1;
+    D2StringStrc tLocal1;
     D2Value1414FAA90Strc(&tLocal1, g_000000014B843258);
     if (!UISystem::GetRenderingToHD() || sub_00000001406085D0(&tLocal1, panelName))
     {
@@ -402,7 +385,7 @@ void sub_0000000143EE75A0(SettingsPanel* pThis, void* panelName)
 #line 387 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SettingsPanel.cpp"
     BC_ASSERT_NAMED(sub_0000000143EE8280((Object_143EE8280*)sub_0000000143EE8660(g_000000014B843280), sub_0000000143EE8670(g_000000014B843280), (Object_143EE8280_1*)(&panelName)) != sub_0000000143EE8670(g_000000014B843280), "blz::find(s_optionsPanelNames.begin(), s_optionsPanelNames.end(), panelName) != s_optionsPanelNames.end()", "\"Name of toggled panel is not a child of SettingsPanel\"\0panelName\0", "Name of toggled panel is not a child of SettingsPanel", *(char const* const*)&panelName);
     sub_0000000140387B90((LootFilterString*)g_000000014B843258, panelName);
-    Object_143EE75A0_2 tLocal3;
+    D2WidgetMessageStrc tLocal3;
     void* pLocal2 = ((void*(*)(Object_140355A80*, Object_143EE75A0_1, Object_143EE75A0_1))sub_0000000140355A80)((Object_140355A80*)(&tLocal3), By_E75A0::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), By_E75A0::sub_000000014035B680_Arg((void*)"OpenPanel", (void*)9));
     void* pLocal4 = panelName;
     UISystem::Broadcast(sub_0000000140390D80(pLocal2, pLocal4));
@@ -437,7 +420,7 @@ void sub_0000000143EE77F0(SettingsPanel* pThis, void* pArg2)
 }
 
 // 0x0000000143EE79C0
-void sub_0000000143EE79C0(void* pArg1, Object_1406A3D40* pArg2, unsigned char nArg3)
+void sub_0000000143EE79C0(void* pArg1, Object_140533780* pArg2, unsigned char nArg3)
 {
     if (pArg2)
     {

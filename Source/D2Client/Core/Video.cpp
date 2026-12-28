@@ -7,13 +7,13 @@
 #include "D2UI/Widgets.h"
 #include "bc/assert.h"
 #include "D2Client/CorePrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Object_140356B90;
 struct Object_1404873C0;
 struct Object_1404873C0_1;
 struct Object_1404873C0_2;
-struct Object_1404884E0;
 struct Object_140488790;
 struct Object_140488860;
 struct sub_0000000149D56C18_Static;
@@ -35,11 +35,6 @@ struct Object_1404873C0_1
 struct Object_1404873C0_2
 {
     void* _unk0x00[2];
-};
-struct Object_1404884E0
-{
-    char _unk0x00[0x118];
-    unsigned char n118;                 // 0x118
 };
 struct Object_140488790
 {
@@ -232,7 +227,7 @@ bool sub_0000000140488450(void* pArg1, void* pArg2, void* pArg3, unsigned char n
 }
 
 // 0x00000001404884E0
-void* sub_00000001404884E0(Object_1404884E0* pArg1, void* pArg2)
+void* sub_00000001404884E0(D2WidgetMessageStrc* pArg1, void* pArg2)
 {
     pArg1->n118 = 0;
     sub_0000000141599C20(pArg1, pArg2, (void*)520);

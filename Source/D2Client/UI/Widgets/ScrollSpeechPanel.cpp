@@ -6,41 +6,21 @@
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
 struct D2UIWidgetStrc;
 struct Object_14033A3B0;
 struct Object_140356B90;
-struct Object_140357790_1;
 struct Object_14038FF10;
-struct Object_14040D670;
-struct Object_14040DFB0;
-struct Object_140513110;
-struct Object_14069E5D0;
-struct Object_14074C0B0;
 struct Object_1408C77A0_3;
-struct Object_1408DB240;
-struct Object_1415B0380_1;
 struct Object_141618520;
 struct Object_143EF3760;
-struct Object_143F8B5C0;
-struct Object_143F8B5C0_1;
-struct Object_143F8B5C0_2;
-struct Object_143F8B5C0_3;
-struct Object_143F8B5C0_4;
-struct Object_143F8B5C0_5;
 struct Object_143F8B790;
 struct Object_143F8B790_2;
-struct Object_143F8B790_3;
-struct Object_143F8BB60_1;
-struct Object_143F8BD00;
-struct Object_143F8BD00_1;
-struct Object_143F8BD00_2;
-struct Object_143F8BD00_3;
 struct Object_143F8BD00_4;
 struct Object_143F8BD00_5;
-struct Object_143F8BD00_6;
 struct Object_143F8BD00_7;
 struct Object_143F8C6D0;
 struct Object_143F8CA10;
@@ -102,30 +82,15 @@ struct Object_140356B90
 {
     char _unk0x00[0x120];
 };
-struct Object_143F8B5C0
+struct Object_143F8B790_2
 {
-    char _unk0x00[0x88];
-    unsigned char n88;                      // 0x88
-};
-struct Object_143F8B5C0_1
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F8B5C0_2
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F8B5C0_3
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F8B5C0_4
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F8B5C0_5
-{
-    char _unk0x00[0x90];
+    char _unk0x00[0x8];
+    void* p08;                              // 0x08
+    unsigned char n10;                      // 0x10
+    unsigned char n11;                      // 0x11
+    char _unk0x12[0x102];
+    int n114;                               // 0x114
+    int n118;                               // 0x118
 };
 struct Object_143F8B790
 {
@@ -156,41 +121,6 @@ struct Object_143F8B790
     int nF8;                            // 0xF8
     char _unk0xFC[0x224];
 };
-struct Object_143F8B790_2
-{
-    char _unk0x00[0x10];
-    unsigned char n10;                  // 0x10
-    unsigned char n11;                  // 0x11
-    char _unk0x12[0x102];
-    int n114;                           // 0x114
-    int n118;                           // 0x118
-};
-struct Object_143F8B790_3
-{
-    long long _unk0x00[2];
-};
-struct Object_143F8BB60_1
-{
-    char _unk0x00[0x8];
-    Fn_143F8BB60 p08;                       // 0x08
-};
-struct Object_143F8BD00
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                      // 0x88
-};
-struct Object_143F8BD00_1
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F8BD00_2
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F8BD00_3
-{
-    char _unk0x00[0x90];
-};
 struct Object_143F8BD00_4
 {
     unsigned short n00;                     // 0x00
@@ -201,10 +131,6 @@ struct Object_143F8BD00_5
 {
     char _unk0x00[0x10];
     int n10;                                // 0x10
-};
-struct Object_143F8BD00_6
-{
-    char _unk0x00[0x90];
 };
 struct Object_143F8BD00_7
 {
@@ -241,8 +167,6 @@ extern char g_00000001489D35D0[];   // 0x00000001489D35D0
 extern char g_00000001489D3318[];   // 0x00000001489D3318
 
 
-
-
 extern "C" unsigned long long strlen(const char*);
 
 // 0x0000000143F8B320
@@ -272,7 +196,7 @@ void sub_0000000143F8B400(ScrollSpeechPanel* pThis)
         int nLocal4 = nLocal3 + sub_00000001408DC000(pThis) + pThis->m_scrollStartOffset;
         sub_0000000143F8CA10(pLocal2, nLocal4);
         Object_143F8CA10* pLocal5 = (*(Object_143F8CA10**)&pThis->p168);
-        sub_00000001408DAD00((Object_1408DAD00*)pLocal5, (int)(*(unsigned short*)pThis->p170));
+        sub_00000001408DAD00((Object_140533780*)pLocal5, (int)(*(unsigned short*)pThis->p170));
         pThis->n17C = 0;
         Object_143F8CA10* pLocal6 = (*(Object_143F8CA10**)&pThis->p168);
         void* pLocal7 = StrGetStringById(*(unsigned short*)pThis->p170);
@@ -293,32 +217,32 @@ void sub_0000000143F8B560(ScrollSpeechPanel* pThis)
         sub_00000001415B5FB0((D2UIWidgetStrc*)pThis);
     }
     sub_0000000140513140(sub_0000000140512880());
-    sub_00000001408DB240((Object_1408DB240*)pThis->p168);
+    sub_00000001408DB240((Object_140533780*)pThis->p168);
     OnClosed(pThis);
 }
 
 // 0x0000000143F8B5C0
-void sub_0000000143F8B5C0(ScrollSpeechPanel* pThis, Object_143F8B5C0* pArg2)
+void sub_0000000143F8B5C0(ScrollSpeechPanel* pThis, Object_14069B370* pArg2)
 {
-    Object_143F8B5C0* pLocal1 = pArg2;
-    Object_143F8B5C0_1 tLocal2;
-    Object_143F8B5C0_2 tLocal3;
+    Object_14069B370* pLocal1 = pArg2;
+    Object_140365B90 tLocal2;
+    Object_140365B90 tLocal3;
     void* pLocal4;
     if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal3, (void*)"DialogMessage", (void*)13)) && (pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal2, (void*)"ScrollingTextEnd", (void*)16))))
     {
         sub_0000000143F8BB60(pThis);
         return;
     }
-    Object_143F8B5C0* pLocal5 = pArg2;
-    Object_143F8B5C0_3 tLocal6;
+    Object_14069B370* pLocal5 = pArg2;
+    Object_140365B90 tLocal6;
     if (sub_00000001403670A0(pLocal5, sub_000000014035B680_Arg(&tLocal6, (void*)"InputMessage", (void*)12)))
     {
-        sub_0000000143F8BD00(pThis, (Object_143F8BD00*)pArg2);
+        sub_0000000143F8BD00(pThis, (Object_14069B370*)pArg2);
         return;
     }
-    Object_143F8B5C0* pLocal7 = pArg2;
-    Object_143F8B5C0_4 tLocal8;
-    Object_143F8B5C0_5 tLocal9;
+    Object_14069B370* pLocal7 = pArg2;
+    Object_140365B90 tLocal8;
+    Object_140365B90 tLocal9;
     void* pLocal10;
     if (sub_00000001403670A0(pLocal7, sub_000000014035B680_Arg(&tLocal9, (void*)"ScrollController", (void*)16)) && (pLocal10 = &pArg2->n88, sub_00000001403670A0(pLocal10, sub_000000014035B680_Arg(&tLocal8, (void*)"ManualScrollInput", (void*)17))) && !sub_0000000143F8BB10(pThis))
         return;
@@ -332,7 +256,7 @@ void ScrollSpeechPanel_Draw(ScrollSpeechPanel* pThis)
     ZoneScoped((Object_14033A3B0*)(&tLocal1.n50), g_00000001489D35D0, 1);
     tLocal1.n10 = strlen((const char*)c_str(&pThis->n8));
     tLocal1.p18 = c_str(&pThis->n8);
-    sub_000000014069E5D0((Object_14069E5D0*)(&tLocal1.n50), tLocal1.p18, tLocal1.n10);
+    sub_000000014069E5D0((Object_140349500*)(&tLocal1.n50), tLocal1.p18, tLocal1.n10);
     if (!sub_0000000143F8BB10(pThis))
     {
         sub_000000014033AAB0(&tLocal1.n50);
@@ -348,16 +272,16 @@ void ScrollSpeechPanel_Draw(ScrollSpeechPanel* pThis)
         tLocal1.nF8 = 1;
         tLocal1.p40 = &tLocal1.n80;
         tLocal1.p30 = sub_0000000140348800();
-        tLocal1.p38 = sub_0000000140357790((Object_140357790_1*)(&tLocal1.p30), 2);
+        tLocal1.p38 = sub_0000000140357790((D2PointStrc*)(&tLocal1.p30), 2);
         tLocal1.n04 = 0;
         tLocal1.n08 = 0;
-        *(Object_143F8B790_3*)(&tLocal1.n60) = *(Object_143F8B790_3*)sub_000000014040D670((Object_14040D670*)tLocal1.p40, tLocal1.p38, (void*)(*(long long*)((char*)&tLocal1 + 4)));
+        *(D2RectStrc*)(&tLocal1.n60) = *(D2RectStrc*)sub_000000014040D670((D2RectStrc*)tLocal1.p40, tLocal1.p38, (void*)(*(long long*)((char*)&tLocal1 + 4)));
         tLocal1.p48 = c_str(&tLocal1.n90);
-        *(Object_143F8B790_3*)(&tLocal1.n70) = *(Object_143F8B790_3*)(&tLocal1.n60);
+        *(D2RectStrc*)(&tLocal1.n70) = *(D2RectStrc*)(&tLocal1.n60);
         sub_000000014158FB40(tLocal1.p48, &tLocal1.n70, &tLocal1.nC0, g_00000001489D2E42);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal1.n90));
     }
-    Draw_1415B0380((Object_1415B0380_1*)pThis);
+    Draw_1415B0380((Object_140533780*)pThis);
     sub_000000014033AAB0(&tLocal1.n50);
 }
 
@@ -374,8 +298,8 @@ void sub_0000000143F8BB60(ScrollSpeechPanel* pThis)
     void* pLocal2 = sub_0000000140355A80(&tLocal1, D2UINameStrc("PanelManager", 12), D2UINameStrc("ClosePanel", 10));
     UISystem::Broadcast(sub_0000000140390D80(pLocal2, (void*)"ScrollSpeechPanel"));
     sub_0000000140356B90(&tLocal1);
-    if ((Object_143F8BB60_1*)pThis->p170 && ((Object_143F8BB60_1*)pThis->p170)->p08)
-        ((Object_143F8BB60_1*)pThis->p170)->p08(0, 1, pThis->n17C);
+    if ((Object_143F8B790_2*)pThis->p170 && ((Fn_143F8BB60)((Object_143F8B790_2*)pThis->p170)->p08))
+        ((Fn_143F8BB60)((Object_143F8B790_2*)pThis->p170)->p08)(0, 1, pThis->n17C);
     else
         sub_00000001405FAB40();
     if (pThis->n17D)
@@ -383,13 +307,13 @@ void sub_0000000143F8BB60(ScrollSpeechPanel* pThis)
 }
 
 // 0x0000000143F8BD00
-void sub_0000000143F8BD00(ScrollSpeechPanel* pThis, Object_143F8BD00* pArg2)
+void sub_0000000143F8BD00(ScrollSpeechPanel* pThis, Object_14069B370* pArg2)
 {
     ((Widget_in8BD00*)pThis)->OnMessage(pArg2);
     unsigned char nLocal1 = 0;
     void* pLocal2 = &pArg2->n88;
-    Object_143F8BD00_1 tLocal3;
-    Object_143F8BD00_2 tLocal4;
+    Object_140365B90 tLocal3;
+    Object_140365B90 tLocal4;
     void* pLocal5;
     if (sub_00000001403670A0(pLocal2, sub_000000014035B680_Arg(&tLocal4, (void*)"LeftMouseButtonDown", (void*)19)) || (pLocal5 = &pArg2->n88, sub_00000001403670A0(pLocal5, sub_000000014035B680_Arg(&tLocal3, (void*)"RightMouseButtonDown", (void*)20))))
     {
@@ -399,7 +323,7 @@ void sub_0000000143F8BD00(ScrollSpeechPanel* pThis, Object_143F8BD00* pArg2)
     else
     {
         void* pLocal6 = &pArg2->n88;
-        Object_143F8BD00_3 tLocal7;
+        Object_140365B90 tLocal7;
         if (sub_00000001403670A0(pLocal6, sub_000000014035B680_Arg(&tLocal7, (void*)"KeyDown", (void*)7)) && ((Widget_in8BD00*)pThis)->p170 && ((Widget_in8BD00*)pThis)->p170->n10)
         {
             Object_143F8BD00_5* pLocal8 = (Object_143F8BD00_5*)sub_0000000140699530(pArg2);
@@ -412,34 +336,34 @@ void sub_0000000143F8BD00(ScrollSpeechPanel* pThis, Object_143F8BD00* pArg2)
                 case 38:
                     ++((Widget_in8BD00*)pThis)->n180;
                     pLocal10 = ((Widget_in8BD00*)pThis)->p168;
-                    sub_00000001408DB1C0((Object_1408DB1C0*)pLocal10, ((Widget_in8BD00*)pThis)->p170->n00, ((Widget_in8BD00*)pThis)->n180);
+                    sub_00000001408DB1C0((Object_140533780*)pLocal10, ((Widget_in8BD00*)pThis)->p170->n00, ((Widget_in8BD00*)pThis)->n180);
                     nLocal1 = 1;
                     break;
                 case 40:
                     --((Widget_in8BD00*)pThis)->n180;
                     pLocal9 = ((Widget_in8BD00*)pThis)->p168;
-                    sub_00000001408DB1C0((Object_1408DB1C0*)pLocal9, ((Widget_in8BD00*)pThis)->p170->n00, ((Widget_in8BD00*)pThis)->n180);
+                    sub_00000001408DB1C0((Object_140533780*)pLocal9, ((Widget_in8BD00*)pThis)->p170->n00, ((Widget_in8BD00*)pThis)->n180);
                     nLocal1 = 1;
                     break;
                 case 37:
-                    sub_00000001408DB240((Object_1408DB240*)(((Widget_in8BD00*)pThis)->p168));
+                    sub_00000001408DB240((Object_140533780*)(((Widget_in8BD00*)pThis)->p168));
                     sub_00000001405F7FF0(1);
                     nLocal1 = 1;
                     break;
                 case 39:
-                    sub_00000001408DB240((Object_1408DB240*)(((Widget_in8BD00*)pThis)->p168));
+                    sub_00000001408DB240((Object_140533780*)(((Widget_in8BD00*)pThis)->p168));
                     sub_00000001405F7FF0(0);
                     nLocal1 = 1;
                     break;
                 case 90:
                     ((Widget_in8BD00*)pThis)->n17D = 1;
-                    sub_00000001408DB240((Object_1408DB240*)(((Widget_in8BD00*)pThis)->p168));
+                    sub_00000001408DB240((Object_140533780*)(((Widget_in8BD00*)pThis)->p168));
                     sub_00000001405F8100();
                     nLocal1 = 1;
                     break;
                 default:
                     ((Widget_in8BD00*)pThis)->n17D = 1;
-                    sub_00000001408DB240((Object_1408DB240*)(((Widget_in8BD00*)pThis)->p168));
+                    sub_00000001408DB240((Object_140533780*)(((Widget_in8BD00*)pThis)->p168));
                     nLocal1 = 1;
                 }
             }
@@ -447,7 +371,7 @@ void sub_0000000143F8BD00(ScrollSpeechPanel* pThis, Object_143F8BD00* pArg2)
         else
         {
             void* pLocal11 = &pArg2->n88;
-            Object_143F8BD00_6 tLocal12;
+            Object_140365B90 tLocal12;
             if (sub_00000001403670A0(pLocal11, sub_000000014035B680_Arg(&tLocal12, (void*)"ControllerActionBegin", (void*)21)) && ((Widget_in8BD00*)pThis)->p170 && ((Widget_in8BD00*)pThis)->p170->n10)
             {
                 Object_143F8BD00_7* pLocal13 = (Object_143F8BD00_7*)sub_0000000140699530(pArg2);
@@ -455,16 +379,16 @@ void sub_0000000143F8BD00(ScrollSpeechPanel* pThis, Object_143F8BD00* pArg2)
                 {
                 case 23:
                     ((Widget_in8BD00*)pThis)->n17D = 1;
-                    sub_00000001408DB240((Object_1408DB240*)(((Widget_in8BD00*)pThis)->p168));
+                    sub_00000001408DB240((Object_140533780*)(((Widget_in8BD00*)pThis)->p168));
                     nLocal1 = 1;
                     break;
                 case 17:
-                    sub_00000001408DB240((Object_1408DB240*)(((Widget_in8BD00*)pThis)->p168));
+                    sub_00000001408DB240((Object_140533780*)(((Widget_in8BD00*)pThis)->p168));
                     sub_00000001405F7FF0(1);
                     nLocal1 = 1;
                     break;
                 case 18:
-                    sub_00000001408DB240((Object_1408DB240*)(((Widget_in8BD00*)pThis)->p168));
+                    sub_00000001408DB240((Object_140533780*)(((Widget_in8BD00*)pThis)->p168));
                     sub_00000001405F7FF0(0);
                     nLocal1 = 1;
                 }

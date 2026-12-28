@@ -9,6 +9,7 @@
 #include "intrin.h"
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
@@ -17,64 +18,34 @@ struct Buffer;
 struct EnumType_0000000140122310;
 struct Interface_143F0E9B0;
 struct Interface_143F0E9B0_1;
-struct Object_14033E540;
 struct Object_140355A80;
 struct Object_140356B90;
 struct Object_14041E570;
 struct Object_14041E570_1;
 struct Object_14041E630;
 struct Object_14041E630_1;
-struct Object_140513110;
-struct Object_1407447A0;
-struct Object_1408C2D20;
-struct Object_14158E890_2;
 struct Object_1415B0AE0;
 struct Object_1415B5BF0;
-struct Object_1415D8460_1;
-struct Object_142A47E70;
-struct Object_143F0E9B0;
-struct Object_143F0E9B0_10;
-struct Object_143F0E9B0_11;
-struct Object_143F0E9B0_12;
-struct Object_143F0E9B0_13;
-struct Object_143F0E9B0_14;
-struct Object_143F0E9B0_15;
-struct Object_143F0E9B0_16;
-struct Object_143F0E9B0_17;
-struct Object_143F0E9B0_18;
-struct Object_143F0E9B0_19;
-struct Object_143F0E9B0_1;
-struct Object_143F0E9B0_20;
 struct Object_143F0E9B0_21;
-struct Object_143F0E9B0_22;
-struct Object_143F0E9B0_23;
 struct Object_143F0E9B0_24;
 struct Object_143F0E9B0_25;
 struct Object_143F0E9B0_26;
 struct Object_143F0E9B0_27;
-struct Object_143F0E9B0_28;
 struct Object_143F0E9B0_29;
 struct Object_143F0E9B0_2;
-struct Object_143F0E9B0_30;
-struct Object_143F0E9B0_31;
 struct Object_143F0E9B0_32;
 struct Object_143F0E9B0_33;
 struct Object_143F0E9B0_4;
-struct Object_143F0E9B0_5;
-struct Object_143F0E9B0_6;
 struct Object_143F0E9B0_7;
-struct Object_143F0E9B0_8;
 struct Object_143F0E9B0_9;
 struct Object_143F0FA80;
 struct Object_143F0FA80_1;
 struct Object_143F0FA80_2;
 struct Object_143F0FA80_3;
-struct Object_143F106A0;
 struct Object_143F106A0_1;
 struct Object_143F106A0_2;
 struct Object_143F106A0_3;
 struct Object_143F11190;
-struct Object_143F112A0;
 struct Object_143F115A0;
 struct TypeField;
 struct sub_00000001403C03E0_Pair;
@@ -183,61 +154,13 @@ struct Object_1415B5BF0
     char _unk0x1CF29[0x27];
     unsigned char n1CF50;                   // 0x1CF50
 };
-struct Object_143F0E9B0
-{
-    void* _unk0x00[17];
-};
-struct Object_143F0E9B0_1
-{
-    long long _unk0x00[36];
-};
-struct Object_143F0E9B0_10
-{
-    long long _unk0x00[6];
-};
-struct Object_143F0E9B0_11
+struct Object_143F0E9B0_9
 {
     void* _unk0x00[2];
 };
-struct Object_143F0E9B0_12
-{
-    long long _unk0x00[6];
-};
-struct Object_143F0E9B0_13
-{
-    void* _unk0x00[2];
-};
-struct Object_143F0E9B0_14
-{
-    long long _unk0x00[6];
-};
-struct Object_143F0E9B0_15
-{
-    void* _unk0x00[2];
-};
-struct Object_143F0E9B0_16
-{
-    long long _unk0x00[6];
-};
-struct Object_143F0E9B0_17
-{
-    void* _unk0x00[2];
-};
-struct Object_143F0E9B0_18
-{
-    long long _unk0x00[6];
-};
-struct Object_143F0E9B0_19
-{
-    void* _unk0x00[2];
-};
-struct Object_143F0E9B0_2 : Object_143F0E9B0
+struct Object_143F0E9B0_2 : Object_1404061A0
 {
     char _more[8];
-};
-struct Object_143F0E9B0_20
-{
-    long long _unk0x00[5];
 };
 struct Object_143F0E9B0_21
 {
@@ -251,15 +174,6 @@ struct Object_143F0E9B0_21
     char _unk0x7D[0x3];
     unsigned char n80;                  // 0x80
     char _unk0x81[0x27];
-};
-struct Object_143F0E9B0_22
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-};
-struct Object_143F0E9B0_23
-{
-    int _unk0x00[9];
 };
 struct Object_143F0E9B0_24
 {
@@ -278,21 +192,9 @@ struct Object_143F0E9B0_27
 {
     int n00;                            // 0x00
 };
-struct Object_143F0E9B0_28
-{
-    long long _unk0x00[5];
-};
 struct Object_143F0E9B0_29
 {
     void* _unk0x00[2];
-};
-struct Object_143F0E9B0_30
-{
-    long long _unk0x00[6];
-};
-struct Object_143F0E9B0_31
-{
-    long long _unk0x00[5];
 };
 struct Object_143F0E9B0_32
 {
@@ -309,23 +211,7 @@ struct alignas(4) Object_143F0E9B0_4
     int n04;                            // 0x04
 };
 #pragma pack(pop)
-struct Object_143F0E9B0_5
-{
-    long long _unk0x00[5];
-};
-struct Object_143F0E9B0_6
-{
-    int _unk0x00[9];
-};
 struct Object_143F0E9B0_7
-{
-    void* _unk0x00[2];
-};
-struct Object_143F0E9B0_8
-{
-    long long _unk0x00[6];
-};
-struct Object_143F0E9B0_9
 {
     void* _unk0x00[2];
 };
@@ -351,12 +237,6 @@ struct Object_143F106A0_1
 {
     char _unk0x00[0x4];
 };
-struct Object_143F106A0
-{
-    Object_143F106A0_1 t00;                 // 0x00
-    char _unk0x04[0x4];
-    unsigned char n08;                      // 0x08
-};
 struct Object_143F106A0_2
 {
     char _unk0x00[0x8];
@@ -378,10 +258,6 @@ struct Object_143F11190
     unsigned char n7C;                  // 0x7C
     char _unk0x7D[0x3];
     unsigned char n80;                  // 0x80
-};
-struct Object_143F112A0
-{
-    unsigned char n00;                      // 0x00
 };
 struct Object_143F115A0
 {
@@ -521,9 +397,9 @@ void* sub_0000000143F0DCC0()
 // 0x0000000143F0E9B0
 void sub_0000000143F0E9B0(HelpPanel* pThis)
 {
-    Object_143F0E9B0_1 tLocal2;
-    void* pLocal1 = ((void*(*)(Object_140355A80*, Object_143F0E9B0, Object_143F0E9B0))sub_0000000140355A80)((Object_140355A80*)(&tLocal2), (const Object_143F0E9B0&)By_0E9B0::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), (const Object_143F0E9B0&)By_0E9B0::sub_000000014035B680_Arg((void*)"OpenPanel", (void*)9));
-    UISystem::Broadcast((Object_14158E890_2*)sub_0000000140390D80(pLocal1, (void*)"HelpPanelBackground"));
+    D2WidgetMessageStrc tLocal2;
+    void* pLocal1 = ((void*(*)(Object_140355A80*, Object_1404061A0, Object_1404061A0))sub_0000000140355A80)((Object_140355A80*)(&tLocal2), (const Object_1404061A0&)By_0E9B0::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), (const Object_1404061A0&)By_0E9B0::sub_000000014035B680_Arg((void*)"OpenPanel", (void*)9));
+    UISystem::Broadcast((D2WidgetMessageStrc*)sub_0000000140390D80(pLocal1, (void*)"HelpPanelBackground"));
     ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal2));
     pThis->n1CCF0 = !sub_00000001404032B0(20) ? 1 : 0;
     ((void(*)(int, unsigned char))sub_00000001404035B0)(20, 0);
@@ -539,9 +415,9 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
     if (sub_0000000140336790())
     {
         tLocal5.n04 = sub_0000000140513280();
-        Object_143F0E9B0_5 tLocal6;
+        D2StringStrc tLocal6;
         sub_0000000140339830(&tLocal6);
-        Object_143F0E9B0_6 tLocal7;
+        Object_1408F3A80 tLocal7;
         sub_0000000140339830(&tLocal7);
         switch (tLocal5.n04)
         {
@@ -612,7 +488,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
         void* pLocal8 = FindTile_140496060(pThis, "ControllerImage");
         if (pLocal8)
         {
-            sub_00000001408C2D20((Object_1408C2D20*)pLocal8, &tLocal6);
+            sub_00000001408C2D20((Object_140533780*)pLocal8, &tLocal6);
             ((Interface_143F0E9B0*)pLocal8)->vf1();
         }
         void* pLocal9 = sub_000000014069D660(pThis, (void*)"PlatformLabel");
@@ -620,7 +496,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
         {
             Object_143F0E9B0_7 tLocal10;
             ((sub_00000001403C03E0_Pair*)(&tLocal7))->Make(&tLocal10);
-            ((void(*)(Object_1415D8460_1*, void*))sub_00000001415D8460)((Object_1415D8460_1*)pLocal9, &tLocal10);
+            ((void(*)(Object_140533780*, void*))sub_00000001415D8460)((Object_140533780*)pLocal9, &tLocal10);
         }
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal7));
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal6));
@@ -639,28 +515,28 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
         }
     }
     int nLocal11 = 0x1000;
-    Object_143F0E9B0_8 tLocal12;
+    Object_143F106A0 tLocal12;
     Object_143F0E9B0_9 tLocal13;
     sub_0000000143F106A0((Object_143F106A0*)(&tLocal12), (Object_143F106A0_2*)sub_0000000143F10B50(&tLocal13, (void*)"HelpSkill1", &nLocal11));
     int nLocal14 = 0x4000;
-    Object_143F0E9B0_10 tLocal15;
-    Object_143F0E9B0_11 tLocal16;
+    Object_143F106A0 tLocal15;
+    Object_143F0E9B0_9 tLocal16;
     sub_0000000143F106A0((Object_143F106A0*)(&tLocal15), (Object_143F106A0_2*)sub_0000000143F10B50(&tLocal16, (void*)"HelpSkill2", &nLocal14));
     int nLocal17 = 0x2000;
-    Object_143F0E9B0_13 tLocal19;
-    Object_143F0E9B0_12 tLocal18;
+    Object_143F0E9B0_9 tLocal19;
+    Object_143F106A0 tLocal18;
     sub_0000000143F106A0((Object_143F106A0*)(&tLocal18), (Object_143F106A0_2*)sub_0000000143F10B50(&tLocal19, (void*)"HelpSkill3", &nLocal17));
     int nLocal20 = 0x8000;
-    Object_143F0E9B0_15 tLocal22;
-    Object_143F0E9B0_14 tLocal21;
+    Object_143F0E9B0_9 tLocal22;
+    Object_143F106A0 tLocal21;
     sub_0000000143F106A0((Object_143F106A0*)(&tLocal21), (Object_143F106A0_2*)sub_0000000143F10B50(&tLocal22, (void*)"HelpSkill4", &nLocal20));
     int nLocal23 = 512;
-    Object_143F0E9B0_17 tLocal25;
-    Object_143F0E9B0_16 tLocal24;
+    Object_143F0E9B0_9 tLocal25;
+    Object_143F106A0 tLocal24;
     sub_0000000143F106A0((Object_143F106A0*)(&tLocal24), (Object_143F106A0_2*)sub_0000000143F10B50(&tLocal25, (void*)"HelpSkill5", &nLocal23));
     tLocal5.n00 = 0x800;
-    Object_143F0E9B0_19 tLocal27;
-    Object_143F0E9B0_18 tLocal26;
+    Object_143F0E9B0_9 tLocal27;
+    Object_143F106A0 tLocal26;
     sub_0000000143F106A0((Object_143F106A0*)(&tLocal26), (Object_143F106A0_2*)sub_0000000143F10B50(&tLocal27, (void*)"HelpSkill6", &tLocal5));
 #line 184 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HelpPanel.cpp"
     if (BC_VERIFY_TEXT(nLocal4 >= 0 && nLocal4 <= 70, "0 <= formatCount && formatCount <= MaxChildrenWithFormatting", "Maximum amount of configurable children for HelpPanel exceeded, either remove children or increase MaxChildrenWithFormatting"))
@@ -668,7 +544,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
         int nLocal28 = 0;
         for (; nLocal28 < nLocal4; ++nLocal28)
         {
-            Object_143F0E9B0_20 tLocal29;
+            D2StringStrc tLocal29;
             D2Value1414FAA90Strc(&tLocal29, &((Object_143F0E9B0_21*)pLocal3)[nLocal28].n00);
             void* pLocal30 = FindDescendant(pThis, (char const*)c_str(&tLocal29));
 #line 190 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HelpPanel.cpp"
@@ -679,9 +555,9 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
                 void* pLocal32;
                 ((Object_1415B0AE0*)pLocal30)->sub_00000001415B0AE0((void**)sub_000000014041E570((Object_14041E570_1*)pLocal31, (Object_14041E570*)(&pLocal32)));
                 void* pLocal33 = &((Object_143F0E9B0_21*)pLocal3)[nLocal28].n28;
-                Object_143F0E9B0_22 tLocal34;
+                D2PointStrc tLocal34;
                 sub_000000014041E630((Object_14041E630_1*)pLocal33, (Object_14041E630*)(&tLocal34));
-                if (tLocal34.n00 && tLocal34.n04)
+                if (tLocal34.nX && tLocal34.nY)
                 {
                     sub_00000001415B0B50(pLocal30, &tLocal34);
                 }
@@ -691,7 +567,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
 #line 206 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HelpPanel.cpp"
                     if (BC_VERIFY_TEXT(pLocal35, "textBox", "Expected HelpPanel child with command option set to be a TextBoxWidget"))
                     {
-                        Object_143F0E9B0_23 tLocal36;
+                        Object_1408F3A80 tLocal36;
                         D2Value1414FAA90Strc(&tLocal36, &((Object_143F0E9B0_21*)pLocal3)[nLocal28].n80);
                         int nLocal37 = 0;
                         for (; nLocal37 < ((Object_143F0E9B0_21*)pLocal3)[nLocal28].n38; ++nLocal37)
@@ -701,7 +577,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
                             {
                                 pLocal38 = StrGetStringByKey(blz::string_view("strNone"));
                             }
-                            void* pLocal39 = sub_000000014033E540((Object_14033E540*)(&tLocal36), (void*)"%s", 0);
+                            void* pLocal39 = sub_000000014033E540((D2StringStrc*)(&tLocal36), (void*)"%s", 0);
                             if (pLocal39 != (void*)-1)
                             {
                                 sub_0000000143F11640(&tLocal36, pLocal39, (void*)2, pLocal38);
@@ -709,7 +585,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
                         }
                         Object_143F0E9B0_25 tLocal40;
                         ((sub_00000001403C03E0_Pair*)(&tLocal36))->Make(&tLocal40);
-                        ((void(*)(Object_1415D8460_1*, void*))sub_00000001415D8460)((Object_1415D8460_1*)pLocal35, &tLocal40);
+                        ((void(*)(Object_140533780*, void*))sub_00000001415D8460)((Object_140533780*)pLocal35, &tLocal40);
                         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal36));
                     }
                 }
@@ -728,17 +604,17 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
 #line 232 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HelpPanel.cpp"
                             if (BC_VERIFY_TEXT(pLocal46, "textBox", "Expected HelpPanel child with command option set to be a TextBoxWidget"))
                             {
-                                void* pLocal47 = sub_00000001407447A0((Object_1407447A0*)pLocal46);
+                                void* pLocal47 = sub_00000001407447A0((Object_140533780*)pLocal46);
                                 void* pLocal48 = StrGetStringByKey(blz::string_view("ControllerHelpInteract"));
-                                if (sub_000000014033E540((Object_14033E540*)pLocal47, pLocal48, 0) == (void*)-1)
+                                if (sub_000000014033E540((D2StringStrc*)pLocal47, pLocal48, 0) == (void*)-1)
                                 {
-                                    Object_143F0E9B0_28 tLocal49;
-                                    D2Value1414FAA90Strc(&tLocal49, sub_00000001407447A0((Object_1407447A0*)pLocal46));
+                                    D2StringStrc tLocal49;
+                                    D2Value1414FAA90Strc(&tLocal49, sub_00000001407447A0((Object_140533780*)pLocal46));
                                     sub_00000001403FEA90(&tLocal49, (void*)"/");
                                     sub_00000001403FEA90(&tLocal49, StrGetStringByKey(blz::string_view("ControllerHelpInteract")));
                                     Object_143F0E9B0_29 tLocal50;
                                     ((sub_00000001403C03E0_Pair*)(&tLocal49))->Make(&tLocal50);
-                                    ((void(*)(Object_1415D8460_1*, void*))sub_00000001415D8460)((Object_1415D8460_1*)pLocal46, &tLocal50);
+                                    ((void(*)(Object_140533780*, void*))sub_00000001415D8460)((Object_140533780*)pLocal46, &tLocal50);
                                     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal49));
                                 }
                             }
@@ -749,28 +625,28 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal29));
         }
     }
-    if (((int(*)(Object_142A47E70*))sub_0000000142A47E70)((Object_142A47E70*)sub_00000001404521E0()))
+    if (((int(*)(Object_14044F180*))sub_0000000142A47E70)((Object_14044F180*)sub_00000001404521E0()))
     {
         void* pLocal51 = sub_000000014069D660(pThis, (void*)"HelpRun");
         void* pLocal52 = sub_000000014069D660(pThis, (void*)"HelpEmote");
         if (pLocal51 && pLocal52)
         {
-            Object_143F0E9B0_30 tLocal53;
-            D2Value1414FAA90Strc(&tLocal53, sub_00000001407447A0((Object_1407447A0*)pLocal51));
-            Object_143F0E9B0_31 tLocal54;
-            D2Value1414FAA90Strc(&tLocal54, sub_00000001407447A0((Object_1407447A0*)pLocal52));
+            Object_140348EF0 tLocal53;
+            D2Value1414FAA90Strc(&tLocal53, sub_00000001407447A0((Object_140533780*)pLocal51));
+            D2StringStrc tLocal54;
+            D2Value1414FAA90Strc(&tLocal54, sub_00000001407447A0((Object_140533780*)pLocal52));
             Object_143F0E9B0_32 tLocal55;
             ((sub_00000001403C03E0_Pair*)(&tLocal54))->Make(&tLocal55);
-            ((void(*)(Object_1415D8460_1*, void*))sub_00000001415D8460)((Object_1415D8460_1*)pLocal51, &tLocal55);
+            ((void(*)(Object_140533780*, void*))sub_00000001415D8460)((Object_140533780*)pLocal51, &tLocal55);
             Object_143F0E9B0_33 tLocal56;
             ((sub_00000001403C03E0_Pair*)(&tLocal53))->Make(&tLocal56);
-            ((void(*)(Object_1415D8460_1*, void*))sub_00000001415D8460)((Object_1415D8460_1*)pLocal52, &tLocal56);
+            ((void(*)(Object_140533780*, void*))sub_00000001415D8460)((Object_140533780*)pLocal52, &tLocal56);
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal54));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal53));
         }
     }
     OnOpened(pThis);
-    sub_0000000143F112A0((Object_143F112A0*)(&tLocal12));
+    sub_0000000143F112A0((Object_143F106A0*)(&tLocal12));
 }
 
 // 0x0000000143F0F810
@@ -828,7 +704,7 @@ void sub_0000000143F0FA80(HelpPanel* pThis, Object_143F0FA80* pArg2)
 // 0x0000000143F106A0
 void* sub_0000000143F106A0(Object_143F106A0* pArg1, Object_143F106A0_2* pArg2)
 {
-    pArg1->t00 = ((Object_143F106A0_3*)sub_0000000143F10B10(pArg2))->t00;
+    (*(Object_143F106A0_1*)&pArg1->n00) = ((Object_143F106A0_3*)sub_0000000143F10B10(pArg2))->t00;
     void* pLocal1 = &pArg1->n08;
     int nLocal2;
     void* pLocal3 = sub_0000000140335370(&nLocal2);
@@ -907,7 +783,7 @@ void* sub_0000000143F11190(Object_143F11190* pArg1)
 }
 
 // 0x0000000143F112A0
-void sub_0000000143F112A0(Object_143F112A0* pArg1)
+void sub_0000000143F112A0(Object_143F106A0* pArg1)
 {
     ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)(&pArg1->n00, 48, 6, (void(*)(void*))sub_0000000143F112E0);
 }

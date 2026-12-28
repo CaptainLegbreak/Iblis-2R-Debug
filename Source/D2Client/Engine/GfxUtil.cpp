@@ -8,66 +8,34 @@
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "D2Client/EnginePrivate.h"
+#include "D2Client/Types.h"
 
 
 struct D2InventoryStrc;
 struct IAllocator_415AEB00;
-struct Object_1405F3080;
 struct Object_1405F3310;
 struct Object_1405F3310_1;
 struct Object_1405F3400;
 struct Object_1405F3460;
 struct Object_1405F3460_1;
-struct Object_1405F34F0;
 struct Object_1405F38F0;
-struct Object_1405F38F0_1;
-struct Object_1405F3B40;
-struct Object_1405F3BB0;
-struct Object_1405F3C90;
-struct Object_1405F3C90_1;
-struct Object_1405F3D90;
-struct Object_1405F3D90_1;
-struct Object_1405F3E90;
-struct Object_1405F3E90_1;
-struct Object_1405F3F90;
 struct Object_1405F3F90_1;
-struct Object_1405F3F90_2;
-struct Object_1405F4080;
-struct Object_1405F4080_1;
-struct Object_1405F4200;
-struct Object_1405F4270;
-struct Object_1405F45D0;
-struct Object_1405F45D0_1;
 struct Object_1405F45D0_2;
 struct Object_1405F4C30;
-struct Object_1405F4E80;
 struct Object_1405F4E80_1;
 struct Object_1405F4E80_2;
-struct Object_1405F4FF0;
-struct Object_1405F50C0;
 struct Object_1405F50C0_1;
-struct Object_1405F5360;
 struct Object_1405F5360_1;
 struct Object_1405F5360_2;
 struct Object_1405F5360_3;
 struct Object_1405F5360_4;
-struct Object_1405F57C0;
 struct Object_1405F57C0_1;
 struct Object_1405F5810;
 struct Object_1405F5860;
-struct Object_1405F5A40;
-struct Object_1405F5A40_1;
 struct Object_1405F5A40_2;
 struct Object_1405F5A40_3;
-struct Object_1405F5A40_4;
-struct Object_1405F5A40_5;
-struct Object_1405F63E0;
-struct Object_1405F63E0_1;
 struct Object_1405F63E0_2;
 struct Object_1405F63E0_3;
-struct Object_1405F63E0_4;
-struct Object_1405F63E0_5;
-struct Object_1405F63E0_6;
 struct Object_1405F63E0_7;
 struct Object_1405F7DC0;
 struct Object_14095E090_1;
@@ -86,10 +54,12 @@ struct IAllocator_415AEB00
 {
     Object_1405F3460_1* pVtbl;              // 0x00
 };
-struct Object_1405F3080
+struct Object_1405F5A40_3
 {
-    char _unk0x00[0x20];
-    int n20;                                // 0x20
+    char _unk0x00[0x9];
+    unsigned char n09;                      // 0x09
+    char _unk0x0A[0x12];
+    unsigned char n1C;                      // 0x1C
 };
 struct Object_1405F3310
 {
@@ -122,123 +92,14 @@ struct Object_1405F3460_1
     char _unk0x00[0x20];
     Fn_1405F3460 p20;                       // 0x20
 };
-struct Object_1405F34F0
-{
-    void* _unk0x00[10];
-    void* p50;                          // 0x50
-    void* _unk0x58[1];
-};
 struct Object_1405F38F0
 {
     char _unk0x00[0xE8];
     unsigned char aE8[1];
 };
-struct Object_1405F38F0_1
-{
-    char _unk0x00[0x111];
-    unsigned char n111;                 // 0x111
-};
-struct Object_1405F3B40
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x5];
-    unsigned char n09;                  // 0x09
-    char _unk0x0A[0x36];
-    void* p40;                          // 0x40
-    char _unk0x48[0x10];
-    int n58;                            // 0x58
-};
-struct Object_1405F3BB0
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x5];
-    unsigned char n09;                  // 0x09
-    char _unk0x0A[0x4E];
-    int n58;                            // 0x58
-};
-struct Object_1405F3C90
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x2];
-    unsigned char n03;                  // 0x03
-    char _unk0x04[0x5];
-    unsigned char n09;                  // 0x09
-    char _unk0x0A[0x12];
-};
-struct Object_1405F3C90_1
-{
-    unsigned char n00;                  // 0x00
-};
-struct Object_1405F3D90
-{
-    unsigned char n00;                  // 0x00
-    unsigned char n01;                  // 0x01
-    char _unk0x02[0x7];
-    unsigned char n09;                  // 0x09
-    char _unk0x0A[0x12];
-};
-struct Object_1405F3D90_1
-{
-    unsigned char n00;                  // 0x00
-};
-struct Object_1405F3E90
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x1];
-    unsigned char n02;                  // 0x02
-    char _unk0x03[0x6];
-    unsigned char n09;                  // 0x09
-    char _unk0x0A[0x12];
-};
-struct Object_1405F3E90_1
-{
-    unsigned char n00;                  // 0x00
-};
-struct Object_1405F3F90
-{
-    char _unk0x00[0x1C];
-};
 struct Object_1405F3F90_1
 {
     char _unk0x00[0x9];
-};
-struct Object_1405F3F90_2
-{
-    unsigned char n00;                  // 0x00
-    unsigned char n01;                  // 0x01
-};
-struct Object_1405F4080
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x3];
-    unsigned char n04;                  // 0x04
-    char _unk0x05[0x4];
-    unsigned char n09;                  // 0x09
-    char _unk0x0A[0x12];
-};
-struct Object_1405F4080_1
-{
-    unsigned char n00;                  // 0x00
-};
-struct Object_1405F4200
-{
-    bool b00;                               // 0x00
-    char _unk0x01[0x1];
-};
-struct Object_1405F4270
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x1];
-};
-struct Object_1405F45D0
-{
-    unsigned char n00;                  // 0x00
-};
-struct Object_1405F45D0_1
-{
-    void* _unk0x00[10];
-    void* p50;                          // 0x50
-    void* _unk0x58[1];
 };
 struct Object_1405F45D0_2
 {
@@ -247,16 +108,6 @@ struct Object_1405F45D0_2
 struct Object_1405F4C30
 {
     void* _unk0x00[2];
-};
-struct Object_1405F4E80
-{
-    void* _unk0x00[3];
-    int n18;                            // 0x18
-    int _unk0x1C;
-    void* _unk0x20[3];
-    int n38;                            // 0x38
-    int _unk0x3C;
-    void* _unk0x40[4];
 };
 struct Object_1405F4E80_1
 {
@@ -268,29 +119,10 @@ struct Object_1405F4E80_2
     char _unk0x00[0x4];
     int n04;                            // 0x04
 };
-struct Object_1405F4FF0
-{
-    char _unk0x00[0x30];
-    void* p30;                              // 0x30
-};
-struct Object_1405F50C0
-{
-    char _unk0x00[0x20];
-    int n20;                                // 0x20
-};
 struct Object_1405F50C0_1
 {
     char _unk0x00[0x44];
     int n44;                                // 0x44
-};
-struct Object_1405F5360
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
-    char _unk0x09[0xB];
-    int n14;                                // 0x14
-    char _unk0x18[0x18];
-    char* p30;                              // 0x30
 };
 struct Object_1405F5360_1
 {
@@ -312,13 +144,6 @@ struct Object_1405F5360_4
     char _unk0x00[0x46];
     char ac46[1];                           // 0x46
 };
-struct Object_1405F57C0
-{
-    char _unk0x00[0x18];
-    int n18;                            // 0x18
-    char _unk0x1C[0x14];
-    void* p30;                          // 0x30
-};
 struct Object_1405F57C0_1
 {
     char _unk0x00[0x32];
@@ -334,72 +159,14 @@ struct Object_1405F5860
     char _unk0x00[0xF4];
     unsigned char anF4[1];                  // 0xF4
 };
-struct Object_1405F5A40
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
-    unsigned char n09;                  // 0x09
-    char _unk0x0A[0x2];
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-    char _unk0x18[0x4];
-    int n1C;                            // 0x1C
-    int n20;                            // 0x20
-    unsigned int n24;                   // 0x24
-    int n28;                            // 0x28
-    int n2C;                            // 0x2C
-};
-struct Object_1405F5A40_1
-{
-    int n00;                            // 0x00
-};
 struct Object_1405F5A40_2
 {
     void* _unk0x00[1];
-    Object_1405F5A40_4* p08;            // 0x08
-};
-struct Object_1405F5A40_3
-{
-    char _unk0x00[0x1C];
-    unsigned char n1C;                  // 0x1C
-};
-struct Object_1405F5A40_4
-{
-    unsigned char n00;                  // 0x00
-};
-struct Object_1405F5A40_5
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x4];
-    unsigned char n05;                  // 0x05
-    char _unk0x06[0x3];
-    unsigned char n09;                  // 0x09
-};
-struct Object_1405F63E0
-{
-    char _unk0x00[0x9];
-    unsigned char n09;                  // 0x09
-    char _unk0x0A[0x2];
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-    char _unk0x18[0x4];
-    int n1C;                            // 0x1C
-    int n20;                            // 0x20
-    int n24;                            // 0x24
-    int n28;                            // 0x28
-    int n2C;                            // 0x2C
+    Object_140540800* p08;            // 0x08
 };
 struct Object_1405F63E0_7
 {
     char _unk0x00[16];
-};
-struct Object_1405F63E0_1
-{
-    short n00;                          // 0x00
-    char _unk0x02[0x2];
-    Object_1405F63E0_7 a04[1];
 };
 struct Object_1405F63E0_2
 {
@@ -410,23 +177,6 @@ struct Object_1405F63E0_3
 {
     char _unk0x00[0x18];
     void* p18;                          // 0x18
-};
-struct Object_1405F63E0_4
-{
-    char _unk0x00[0x9];
-    unsigned char n09;                  // 0x09
-    char _unk0x0A[0x12];
-    unsigned char n1C;                  // 0x1C
-};
-struct Object_1405F63E0_5
-{
-    unsigned char n00;                  // 0x00
-};
-struct Object_1405F63E0_6
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x4];
-    unsigned char n05;                  // 0x05
 };
 struct Object_1405F7DC0
 {
@@ -454,14 +204,13 @@ extern int g_00000001499557E4;   // 0x00000001499557E4
 extern char g_000000014996A810[];   // 0x000000014996A810
 
 
-
-static void sub_00000001405F4FF0(UNIT* pArg1, Object_1405F4FF0* pArg2);
-static void sub_00000001405F5360(UNIT* pArg1, Object_1405F5360* pArg2);
-static void sub_00000001405F57C0(unsigned char nArg1, Object_1405F57C0* pArg2);
+static void sub_00000001405F4FF0(UNIT* pArg1, Object_140494310* pArg2);
+static void sub_00000001405F5360(UNIT* pArg1, Object_140494310* pArg2);
+static void sub_00000001405F57C0(unsigned char nArg1, Object_140494310* pArg2);
 static int sub_00000001405F5810(unsigned char nArg1, int nArg2);
 static int sub_00000001405F5860(UNIT* pArg1, int nArg2, int nArg3, int nArg4);
-static int GFXUTIL_ResolveUnitCelContext(void* pArg1, Object_1405F5A40* pArg2, Object_1405F5A40_1* pArg3, int nArg4);
-static int GFXUTIL_FillMonsterCelContext(unsigned char nArg1, Object_1405F63E0* pArg2, int nArg3, int nArg4, Object_1405F63E0_3* pArg5, Object_1405F63E0_1* pArg6, Object_1405F63E0_2* pArg7, int nArg8);
+static int GFXUTIL_ResolveUnitCelContext(void* pArg1, Object_140494310* pArg2, Object_14053DEB0_3* pArg3, int nArg4);
+static int GFXUTIL_FillMonsterCelContext(unsigned char nArg1, Object_140494310* pArg2, int nArg3, int nArg4, Object_1405F63E0_3* pArg5, Object_140543590_1* pArg6, Object_1405F63E0_2* pArg7, int nArg8);
 static void sub_00000001405F6780(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg5);
 static void sub_00000001405F6890(void* pArg1, unsigned int nArg2, int nArg3, int* pArg4);
 void sub_00000001405F7DC0(Object_1405F7DC0*** pArg1, ...);
@@ -568,11 +317,11 @@ int sub_00000001405F34F0(void* pArg1, int nArg2, int nArg3)
     int nLocal4;
     int nLocal3;
     UNITS_GetShiftedFrameMetrics((UNIT*)pArg1, &nLocal3, &nLocal4);
-    Object_1405F34F0 tLocal7 = {};
+    Object_140494310 tLocal7 = {};
     int nLocal5 = nLocal3;
     int nLocal6 = sub_00000001409FBE30((UNIT*)pArg1);
     void* pLocal8;
-    if (!((int(*)(Object_1405F3B40*, void*, void*, int, int, void*, int, int))sub_00000001405F3B40)((Object_1405F3B40*)(&tLocal7), pArg1, 0, nLocal6, nLocal5, &pLocal8, 1, -1))
+    if (!((int(*)(Object_140494310*, void*, void*, int, int, void*, int, int))sub_00000001405F3B40)((Object_140494310*)(&tLocal7), pArg1, 0, nLocal6, nLocal5, &pLocal8, 1, -1))
     {
         return 0;
     }
@@ -682,7 +431,7 @@ int GFXUTIL_UnitSupportsMode(void* pArg1, unsigned char nArg2)
     }
     case 2:
     {
-        Object_1405F38F0_1* pLocal6 = (Object_1405F38F0_1*)sub_0000000140A82780(nLocal4, nLocal2);
+        Object_14039D3B0* pLocal6 = (Object_14039D3B0*)sub_0000000140A82780(nLocal4, nLocal2);
         pLocal6 || (_wassert(L"ptStats", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 593), 0);
         if (!pLocal6)
         {
@@ -708,22 +457,22 @@ int GFXUTIL_UnitSupportsMode(void* pArg1, unsigned char nArg2)
 }
 
 // 0x00000001405F3B40
-void sub_00000001405F3B40(Object_1405F3B40* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, void* pArg6, unsigned char nArg7, int nArg8)
+void sub_00000001405F3B40(Object_140494310* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, void* pArg6, unsigned char nArg7, int nArg8)
 {
     pArg1->p40 = pArg3;
     pArg1->n58 = nArg4;
     pArg1->n00 = nArg5;
     pArg1->n09 = nArg7;
-    GFXUTIL_ResolveUnitCelContext(pArg2, (Object_1405F5A40*)pArg1, (Object_1405F5A40_1*)pArg6, nArg8);
+    GFXUTIL_ResolveUnitCelContext(pArg2, (Object_140494310*)pArg1, (Object_14053DEB0_3*)pArg6, nArg8);
 }
 
 // 0x00000001405F3BB0
-void sub_00000001405F3BB0(unsigned char nArg1, Object_1405F3BB0* pArg2, int nArg3, int nArg4, unsigned char nArg5, int nArg6, int nArg7, void* pArg8, void* pArg9, void* pArg10, int nArg11)
+void sub_00000001405F3BB0(unsigned char nArg1, Object_140494310* pArg2, int nArg3, int nArg4, unsigned char nArg5, int nArg6, int nArg7, void* pArg8, void* pArg9, void* pArg10, int nArg11)
 {
     pArg2->n58 = nArg3;
     pArg2->n00 = nArg4;
     pArg2->n09 = nArg5;
-    GFXUTIL_FillMonsterCelContext(nArg1, (Object_1405F63E0*)pArg2, nArg6, nArg7, (Object_1405F63E0_3*)pArg8, (Object_1405F63E0_1*)pArg9, (Object_1405F63E0_2*)pArg10, nArg11);
+    GFXUTIL_FillMonsterCelContext(nArg1, (Object_140494310*)pArg2, nArg6, nArg7, (Object_1405F63E0_3*)pArg8, (Object_140543590_1*)pArg9, (Object_1405F63E0_2*)pArg10, nArg11);
 }
 
 // 0x00000001405F3C50
@@ -747,7 +496,7 @@ int GFXUTIL_GetCofLayerOverrideTransLvl(Object_1405F3C90* pArg1, unsigned char n
         return 0;
     }
     int nLocal1 = 0;
-    Object_1405F3C90_1* pLocal2 = (Object_1405F3C90_1*)sub_00000001405F3C50(pArg1);
+    Object_140540800* pLocal2 = (Object_140540800*)sub_00000001405F3C50(pArg1);
     pArg1 = pArg1 + 1;
     int nLocal3 = 0;
     for (; nLocal3 < pLocal2->n00; ++nLocal3)
@@ -763,7 +512,7 @@ int GFXUTIL_GetCofLayerOverrideTransLvl(Object_1405F3C90* pArg1, unsigned char n
 }
 
 // 0x00000001405F3D90
-int sub_00000001405F3D90(Object_1405F3D90* pArg1, unsigned char nArg2)
+int sub_00000001405F3D90(Object_1405F3C90* pArg1, unsigned char nArg2)
 {
     pArg1 || (_wassert(L"lpbCofData", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x4A9), 0);
     if (!pArg1)
@@ -776,7 +525,7 @@ int sub_00000001405F3D90(Object_1405F3D90* pArg1, unsigned char nArg2)
         return 0;
     }
     int nLocal1 = 0;
-    Object_1405F3D90_1* pLocal2 = (Object_1405F3D90_1*)sub_00000001405F3C50(pArg1);
+    Object_140540800* pLocal2 = (Object_140540800*)sub_00000001405F3C50(pArg1);
     pArg1 = pArg1 + 1;
     int nLocal3 = 0;
     for (; nLocal3 < pLocal2->n00; ++nLocal3)
@@ -786,13 +535,13 @@ int sub_00000001405F3D90(Object_1405F3D90* pArg1, unsigned char nArg2)
             nLocal1 = pArg1->n01;
             break;
         }
-        pArg1 = (Object_1405F3D90*)(&pArg1->n09);
+        pArg1 = (Object_1405F3C90*)(&pArg1->n09);
     }
     return nLocal1;
 }
 
 // 0x00000001405F3E90
-int GFXUTIL_GetCofLayerValue(Object_1405F3E90* pArg1, unsigned char nArg2)
+int GFXUTIL_GetCofLayerValue(Object_1405F3C90* pArg1, unsigned char nArg2)
 {
     pArg1 || (_wassert(L"lpbCofData", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x4C9), 0);
     if (!pArg1)
@@ -805,7 +554,7 @@ int GFXUTIL_GetCofLayerValue(Object_1405F3E90* pArg1, unsigned char nArg2)
         return 0;
     }
     int nLocal1 = 0;
-    Object_1405F3E90_1* pLocal2 = (Object_1405F3E90_1*)sub_00000001405F3C50(pArg1);
+    Object_140540800* pLocal2 = (Object_140540800*)sub_00000001405F3C50(pArg1);
     pArg1 = pArg1 + 1;
     int nLocal3 = 0;
     for (; nLocal3 < pLocal2->n00; ++nLocal3)
@@ -815,30 +564,30 @@ int GFXUTIL_GetCofLayerValue(Object_1405F3E90* pArg1, unsigned char nArg2)
             nLocal1 = pArg1->n02;
             break;
         }
-        pArg1 = (Object_1405F3E90*)(&pArg1->n09);
+        pArg1 = (Object_1405F3C90*)(&pArg1->n09);
     }
     return nLocal1;
 }
 
 // 0x00000001405F3F90
-void* GFXUTIL_GetLayerOrder(Object_1405F3F90* pArg1, int nArg2, int nArg3)
+void* GFXUTIL_GetLayerOrder(Object_1405F3C90* pArg1, int nArg2, int nArg3)
 {
     pArg1 || (_wassert(L"lpbCofData", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x4EA), 0);
     if (!pArg1)
     {
         return 0;
     }
-    Object_1405F3F90_2* pLocal2 = (Object_1405F3F90_2*)sub_00000001405F3C50(pArg1);
+    Object_140540800* pLocal2 = (Object_140540800*)sub_00000001405F3C50(pArg1);
     pArg1 = pArg1 + 1;
-    pArg1 = (Object_1405F3F90*)(&((Object_1405F3F90_1*)pArg1)[pLocal2->n00]);
-    pArg1 = (Object_1405F3F90*)(&((char*)pArg1)[pLocal2->n01]);
+    pArg1 = (Object_1405F3C90*)(&((Object_1405F3F90_1*)pArg1)[pLocal2->n00]);
+    pArg1 = (Object_1405F3C90*)(&((char*)pArg1)[pLocal2->n01]);
     int nLocal3 = nArg2 * pLocal2->n01 * pLocal2->n00 + nArg3 * pLocal2->n00;
     void* pLocal1 = &((char*)pArg1)[nLocal3];
     return pLocal1;
 }
 
 // 0x00000001405F4080
-int GFXUTIL_GetCofLayerNewTransLvl(Object_1405F4080* pArg1, unsigned char nArg2)
+int GFXUTIL_GetCofLayerNewTransLvl(Object_1405F3C90* pArg1, unsigned char nArg2)
 {
     pArg1 || (_wassert(L"lpbCofData", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x4FF), 0);
     if (!pArg1)
@@ -850,7 +599,7 @@ int GFXUTIL_GetCofLayerNewTransLvl(Object_1405F4080* pArg1, unsigned char nArg2)
     {
         return 5;
     }
-    Object_1405F4080_1* pLocal1 = (Object_1405F4080_1*)sub_00000001405F3C50(pArg1);
+    Object_140540800* pLocal1 = (Object_140540800*)sub_00000001405F3C50(pArg1);
     if (!pLocal1)
     {
         return 5;
@@ -863,7 +612,7 @@ int GFXUTIL_GetCofLayerNewTransLvl(Object_1405F4080* pArg1, unsigned char nArg2)
         {
             return pArg1->n04;
         }
-        pArg1 = (Object_1405F4080*)(&pArg1->n09);
+        pArg1 = (Object_1405F3C90*)(&pArg1->n09);
     }
     false || (_wassert(L"0", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x519), 0);
     return 5;
@@ -886,17 +635,17 @@ int GFXUTIL_IsPlayerMonsterOrObject(UNIT* pUnit)
 // 0x00000001405F4200
 bool GFXUTIL_GetGfxEntryByte(void* pArg1, int nArg2)
 {
-    Object_1405F4200* pLocal1 = (Object_1405F4200*)sub_000000014039D1F0(pArg1);
+    Object_14053BAC0* pLocal1 = (Object_14053BAC0*)sub_000000014039D1F0(pArg1);
     (void)(pLocal1 || (_wassert((wchar_t const*)L"ptGfxInfo", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x535), 0));
     if (!pLocal1)
         return false;
-    return pLocal1[(unsigned long long)(unsigned int)nArg2].b00;
+    return (*(bool*)&pLocal1[(unsigned long long)(unsigned int)nArg2].n00);
 }
 
 // 0x00000001405F4270
 void GFXUTIL_SetGfxEntryByte(void* pArg1, int nArg2, unsigned char nArg3)
 {
-    Object_1405F4270* pLocal1 = (Object_1405F4270*)sub_000000014039D1F0(pArg1);
+    Object_14053BAC0* pLocal1 = (Object_14053BAC0*)sub_000000014039D1F0(pArg1);
     (void)(pLocal1 || (_wassert((wchar_t const*)L"ptGfxInfo", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x546), 0));
     if (!pLocal1)
         return;
@@ -970,7 +719,7 @@ void GFXUTIL_GetLayerInfo(UNIT* pArg1, int nArg2, int nArg3, int nArg4, unsigned
 }
 
 // 0x00000001405F45D0
-int sub_00000001405F45D0(void* pArg1, Object_1405F45D0* pArg2, void* pArg3, Object_1405F45D0_2* pArg4, int nArg5, int nArg6)
+int sub_00000001405F45D0(void* pArg1, Object_140540800* pArg2, void* pArg3, Object_1405F45D0_2* pArg4, int nArg5, int nArg6)
 {
     int nLocal1 = 0;
     int nLocal2 = 0;
@@ -978,9 +727,9 @@ int sub_00000001405F45D0(void* pArg1, Object_1405F45D0* pArg2, void* pArg3, Obje
     {
         unsigned char nLocal3 = ((unsigned char*)pArg3)[nLocal2];
         nLocal3 < 16 || (_wassert(L"eComponent < NUM_COMPONENTS", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x5BC), 0);
-        Object_1405F45D0_1 tLocal4 = {};
+        Object_140494310 tLocal4 = {};
         int nLocal5;
-        if (!((int(*)(Object_1405F3B40*, void*, void*, int, int, void*, int, int))sub_00000001405F3B40)((Object_1405F3B40*)(&tLocal4), pArg1, 0, nArg5, nArg6, &nLocal5, nLocal3, -1))
+        if (!((int(*)(Object_140494310*, void*, void*, int, int, void*, int, int))sub_00000001405F3B40)((Object_140494310*)(&tLocal4), pArg1, 0, nArg5, nArg6, &nLocal5, nLocal3, -1))
         {
             continue;
         }
@@ -1170,17 +919,17 @@ int GFXUTIL_UpdateUnitGfx(UNIT* pArg1, unsigned char nArg2)
     (void)(pLocal10 || (_wassert((wchar_t const*)L"lpbCofData", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x6BD), 0));
     if (!pLocal10)
         return 0;
-    return GFXUTIL_GetCofLayerValue((Object_1405F3E90*)pLocal10, nArg2);
+    return GFXUTIL_GetCofLayerValue((Object_1405F3C90*)pLocal10, nArg2);
 }
 
 // 0x00000001405F4E80
 int sub_00000001405F4E80(void* pArg1, Object_1405F4E80_1* pArg2)
 {
-    Object_1405F4E80 tLocal1 = {};
+    Object_140494310 tLocal1 = {};
     tLocal1.n18 = pArg2->n04;
     int nLocal2;
 #line 1752 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp"
-    BC_ASSERT_HAND((((int(*)(Object_1405F3B40*, void*, void*, int, int, void*, int, int))sub_00000001405F3B40)((Object_1405F3B40*)(&tLocal1), 0, 0, sub_00000001409FBE30((UNIT*)pArg1), 0, &nLocal2, 1, -1) || false), (&c0 = *(Reported* const*)(&pArg2)), "false", "\"GFXUTILGetOverlayAnimLength: Could not init cel context for overlay.\"", sub_00000001405F7A20, "GFXUTILGetOverlayAnimLength: Could not init cel context for overlay.", &c0->n04);
+    BC_ASSERT_HAND((((int(*)(Object_140494310*, void*, void*, int, int, void*, int, int))sub_00000001405F3B40)((Object_140494310*)(&tLocal1), 0, 0, sub_00000001409FBE30((UNIT*)pArg1), 0, &nLocal2, 1, -1) || false), (&c0 = *(Reported* const*)(&pArg2)), "false", "\"GFXUTILGetOverlayAnimLength: Could not init cel context for overlay.\"", sub_00000001405F7A20, "GFXUTILGetOverlayAnimLength: Could not init cel context for overlay.", &c0->n04);
     Object_1405F4E80_2* pLocal3 = (Object_1405F4E80_2*)sub_0000000143E93F90(&tLocal1);
     if (pLocal3)
     {
@@ -1203,7 +952,7 @@ void sub_00000001405F4FB0(int nArg1, int* pArg2, int* pArg3)
 }
 
 // 0x00000001405F4FF0
-static void sub_00000001405F4FF0(UNIT* pArg1, Object_1405F4FF0* pArg2)
+static void sub_00000001405F4FF0(UNIT* pArg1, Object_140494310* pArg2)
 {
     (void)(pArg1 || (_wassert((wchar_t const*)L"hUnit", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 104), 0));
     (void)(sub_000000014054A400(pArg1) == 3 || (_wassert((wchar_t const*)L"GFXUTILUnitGetType(hUnit) == UNIT_MISSILE", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 105), 0));
@@ -1214,19 +963,19 @@ static void sub_00000001405F4FF0(UNIT* pArg1, Object_1405F4FF0* pArg2)
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3)
         return;
-    pArg2->p30 = &pLocal3->n160;
+    (*(void **)&pArg2->p30) = &pLocal3->n160;
 }
 
 // 0x00000001405F50C0
 int sub_00000001405F50C0(UNIT* pArg1, int nArg2, int nArg3)
 {
-    Object_1405F50C0* pLocal1 = nullptr;
+    Object_1405F3080* pLocal1 = nullptr;
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     Object_1405F50C0_1* pLocal3;
     switch (nArg2)
     {
     case 0:
-        pLocal1 = (Object_1405F50C0*)sub_0000000140B09CA0(nLocal2, nArg3, 0);
+        pLocal1 = (Object_1405F3080*)sub_0000000140B09CA0(nLocal2, nArg3, 0);
         break;
     case 1:
         pLocal3 = (Object_1405F50C0_1*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nArg3));
@@ -1235,7 +984,7 @@ int sub_00000001405F50C0(UNIT* pArg1, int nArg2, int nArg3)
         return pLocal3->n44;
         break;
     case 2:
-        pLocal1 = (Object_1405F50C0*)sub_0000000140B09DE0(nLocal2, nArg3, 0);
+        pLocal1 = (Object_1405F3080*)sub_0000000140B09DE0(nLocal2, nArg3, 0);
         break;
     default:
         return 0;
@@ -1291,7 +1040,7 @@ void sub_00000001405F5250(void* pArg1, void* pArg2, int nArg3, unsigned char* pA
 }
 
 // 0x00000001405F5360
-static void sub_00000001405F5360(UNIT* pArg1, Object_1405F5360* pArg2)
+static void sub_00000001405F5360(UNIT* pArg1, Object_140494310* pArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2ItemsTxt* pLocal2 = DataTables_GetItemsTxt(nLocal1, sub_000000014054A220(pArg1));
@@ -1373,14 +1122,14 @@ static void sub_00000001405F5360(UNIT* pArg1, Object_1405F5360* pArg2)
 }
 
 // 0x00000001405F57C0
-static void sub_00000001405F57C0(unsigned char nArg1, Object_1405F57C0* pArg2)
+static void sub_00000001405F57C0(unsigned char nArg1, Object_140494310* pArg2)
 {
     Object_1405F57C0_1* pLocal1 = (Object_1405F57C0_1*)((void*)sub_00000001403A86A0(nArg1, pArg2->n18));
     if (!pLocal1)
     {
         return;
     }
-    pArg2->p30 = &pLocal1->n32;
+    (*(void **)&pArg2->p30) = &pLocal1->n32;
 }
 
 // 0x00000001405F5810
@@ -1443,7 +1192,7 @@ static int sub_00000001405F5860(UNIT* pArg1, int nArg2, int nArg3, int nArg4)
 }
 
 // 0x00000001405F5A40
-static int GFXUTIL_ResolveUnitCelContext(void* pArg1, Object_1405F5A40* pArg2, Object_1405F5A40_1* pArg3, int nArg4)
+static int GFXUTIL_ResolveUnitCelContext(void* pArg1, Object_140494310* pArg2, Object_14053DEB0_3* pArg3, int nArg4)
 {
     int nLocal1 = 6;
     if (pArg1)
@@ -1473,14 +1222,14 @@ static int GFXUTIL_ResolveUnitCelContext(void* pArg1, Object_1405F5A40* pArg2, O
         break;
     case 4:
         sub_00000001405F51B0(pArg1, &pArg2->n14);
-        sub_00000001405F5360((UNIT*)pArg1, (Object_1405F5360*)pArg2);
+        sub_00000001405F5360((UNIT*)pArg1, (Object_140494310*)pArg2);
         return 1;
     case 3:
-        sub_00000001405F4FF0((UNIT*)pArg1, (Object_1405F4FF0*)pArg2);
+        sub_00000001405F4FF0((UNIT*)pArg1, (Object_140494310*)pArg2);
         return 1;
     case 6:
         pArg2->n08 = (unsigned char)(pArg2->n08 | 2);
-        sub_00000001405F57C0(nLocal4, (Object_1405F57C0*)pArg2);
+        sub_00000001405F57C0(nLocal4, (Object_140494310*)pArg2);
         return 1;
     default:
         return 0;
@@ -1518,11 +1267,11 @@ static int GFXUTIL_ResolveUnitCelContext(void* pArg1, Object_1405F5A40* pArg2, O
     }
     pArg2->n24 = 0x2074696C;
     pArg2->n1C = sub_00000001405F50C0((UNIT*)pArg1, pArg2->n0C, pArg2->n10);
-    tLocal7.p08 = (Object_1405F5A40_4*)sub_00000001405F3C50(pLocal9);
+    tLocal7.p08 = (Object_140540800*)sub_00000001405F3C50(pLocal9);
     Object_1405F5A40_3* pLocal11 = (Object_1405F5A40_3*)pLocal9;
     pLocal11 = (Object_1405F5A40_3*)(&pLocal11->n1C);
     int nLocal12 = 0;
-    Object_1405F5A40_5* pLocal13 = (Object_1405F5A40_5*)pLocal11;
+    Object_1405F3C90* pLocal13 = (Object_1405F3C90*)pLocal11;
     int nLocal14 = 0;
     for (; nLocal14 < tLocal7.p08->n00; ++nLocal14)
     {
@@ -1536,7 +1285,7 @@ static int GFXUTIL_ResolveUnitCelContext(void* pArg1, Object_1405F5A40* pArg2, O
             nLocal12 = 1;
             break;
         }
-        pLocal13 = (Object_1405F5A40_5*)(&pLocal13->n09);
+        pLocal13 = (Object_1405F3C90*)(&pLocal13->n09);
     }
     if (!nLocal12)
     {
@@ -1646,7 +1395,7 @@ static int GFXUTIL_ResolveUnitCelContext(void* pArg1, Object_1405F5A40* pArg2, O
 }
 
 // 0x00000001405F63E0
-static int GFXUTIL_FillMonsterCelContext(unsigned char nArg1, Object_1405F63E0* pArg2, int nArg3, int nArg4, Object_1405F63E0_3* pArg5, Object_1405F63E0_1* pArg6, Object_1405F63E0_2* pArg7, int nArg8)
+static int GFXUTIL_FillMonsterCelContext(unsigned char nArg1, Object_140494310* pArg2, int nArg3, int nArg4, Object_1405F63E0_3* pArg5, Object_140543590_1* pArg6, Object_1405F63E0_2* pArg7, int nArg8)
 {
     nArg4 || (_wassert(L"dwWClass", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x40F), 0);
     pArg5 || (_wassert(L"ptCofData", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x410), 0);
@@ -1655,37 +1404,37 @@ static int GFXUTIL_FillMonsterCelContext(unsigned char nArg1, Object_1405F63E0* 
     pArg2->n0C = 1;
     pArg2->n20 = ((int*)g_0000000149E81230)[(unsigned int)pArg2->n09];
     pArg2->n2C = nArg4;
-    pArg2->n24 = 0x2074696C;
+    (*(int*)&pArg2->n24) = 0x2074696C;
     pArg2->n1C = pArg7->n44;
     void* pLocal1 = pArg5->p18;
     pLocal1 || (_wassert(L"lpbCofData", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x41D), 0);
-    Object_1405F63E0_4* pLocal2 = (Object_1405F63E0_4*)pLocal1;
-    Object_1405F63E0_5* pLocal3 = (Object_1405F63E0_5*)sub_00000001405F3C50(pLocal1);
-    pLocal2 = (Object_1405F63E0_4*)pLocal1;
-    pLocal2 = (Object_1405F63E0_4*)(&pLocal2->n1C);
+    Object_1405F5A40_3* pLocal2 = (Object_1405F5A40_3*)pLocal1;
+    Object_140540800* pLocal3 = (Object_140540800*)sub_00000001405F3C50(pLocal1);
+    pLocal2 = (Object_1405F5A40_3*)pLocal1;
+    pLocal2 = (Object_1405F5A40_3*)(&pLocal2->n1C);
     int nLocal4 = 0;
     unsigned int nLocal5 = 0;
     for (; nLocal5 < (unsigned int)pLocal3->n00; ++nLocal5)
     {
-        Object_1405F63E0_6* pLocal6 = (Object_1405F63E0_6*)pLocal2;
+        Object_1405F3C90* pLocal6 = (Object_1405F3C90*)pLocal2;
         pLocal6->n00 < 16 || (_wassert(L"ptCofActionData->bComponent < NUM_COMPONENTS", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x428), 0);
         if (pLocal6->n00 == pArg2->n09)
         {
             pArg2->n28 = ((int*)g_0000000149E812C0)[pArg2->n14];
             int nLocal7 = pArg2->n10;
             unsigned char nLocal8 = pArg2->n09;
-            unsigned char nLocal9 = ((unsigned char*)(&pArg6->a04[nArg8]))[(unsigned int)nLocal8];
+            unsigned char nLocal9 = ((unsigned char*)(&((Object_1405F63E0_7*)pArg6->a04)[nArg8]))[(unsigned int)nLocal8];
             switch (pArg2->n14)
             {
             case 0:
             case 12:
                 if (sub_00000001403A8D60(nArg1, nLocal7, 16))
                 {
-                    pArg2->n24 = sub_0000000140B19960(nArg1, nLocal7, nLocal8, nLocal9);
+                    (*(int*)&pArg2->n24) = sub_0000000140B19960(nArg1, nLocal7, nLocal8, nLocal9);
                 }
                 break;
             default:
-                pArg2->n24 = sub_0000000140B19960(nArg1, nLocal7, nLocal8, nLocal9);
+                (*(int*)&pArg2->n24) = sub_0000000140B19960(nArg1, nLocal7, nLocal8, nLocal9);
             }
             int nLocal10 = 0;
             GFXUTIL_CopyCompCode(&pLocal6->n05, &nLocal10);
@@ -1693,7 +1442,7 @@ static int GFXUTIL_FillMonsterCelContext(unsigned char nArg1, Object_1405F63E0* 
             nLocal4 = 1;
             break;
         }
-        pLocal2 = (Object_1405F63E0_4*)(&pLocal2->n09);
+        pLocal2 = (Object_1405F5A40_3*)(&pLocal2->n09);
     }
     if (!nLocal4)
     {
@@ -1702,9 +1451,9 @@ static int GFXUTIL_FillMonsterCelContext(unsigned char nArg1, Object_1405F63E0* 
     pArg2->n20 || (_wassert(L"ptCelContext->tUnitInfo.dwComponentToken", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x452), 0);
     pArg2->n1C || (_wassert(L"ptCelContext->tUnitInfo.dwUnitToken", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x453), 0);
     pArg2->n2C || (_wassert(L"ptCelContext->tUnitInfo.dwWClassToken", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x454), 0);
-    if (!pArg2->n24)
+    if (!(*(int*)&pArg2->n24))
     {
-        pArg2->n24 = 0x20787878;
+        (*(int*)&pArg2->n24) = 0x20787878;
     }
     if (!pArg2->n28)
     {

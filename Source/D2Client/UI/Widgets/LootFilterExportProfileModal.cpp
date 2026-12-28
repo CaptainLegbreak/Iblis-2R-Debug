@@ -4,54 +4,23 @@
 // iblis: std:c++17
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
-struct Object_1415D8460_1;
-struct Object_143F3C7A0_1;
-struct Object_143F3C7A0_2;
 struct Object_143F3C7A0_3;
-struct Object_143F3C7A0_4;
 struct Object_143F3C7A0_5;
-struct Object_143F3C920;
-struct Object_143F3C920_1;
-struct Object_143F3C920_2;
 struct Object_143F3CC50;
 struct sub_00000001403C03E0_Pair;
 
 
-struct Object_143F3C7A0_1
-{
-    long long _unk0x00[5];
-};
-struct Object_143F3C7A0_2
-{
-    long long _unk0x00[5];
-};
 struct Object_143F3C7A0_3
 {
     void* _unk0x00[2];
 };
-struct Object_143F3C7A0_4
-{
-    long long _unk0x00[5];
-};
 struct Object_143F3C7A0_5
 {
     void* _unk0x00[2];
-};
-struct Object_143F3C920
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                      // 0x88
-};
-struct Object_143F3C920_1
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F3C920_2
-{
-    char _unk0x00[0x90];
 };
 struct Object_143F3CC50
 {
@@ -71,17 +40,14 @@ struct sub_00000001403C03E0_Pair
 extern char g_00000001489C36A8[];   // 0x00000001489C36A8
 
 
-
-
-
 // 0x0000000143F3C7A0
 void sub_0000000143F3C7A0(LootFilterExportProfileModal* pThis)
 {
     sub_00000001415F20C0(pThis);
-    Object_143F3C7A0_1 tLocal1;
+    D2StringStrc tLocal1;
     String_000000014005D040(&pThis->n2B0, sub_00000001406F2AF0(&tLocal1));
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal1));
-    Object_143F3C7A0_2 tLocal2;
+    D2StringStrc tLocal2;
     D2Value1414FAA90Strc(&tLocal2, &pThis->n2B0);
     Object_143F3C7A0_3 tLocal4;
     void* pLocal3 = &tLocal4;
@@ -90,7 +56,7 @@ void sub_0000000143F3C7A0(LootFilterExportProfileModal* pThis)
     if (pLocal6 < sub_000000014033EFC0(&tLocal2))
     {
         void* pLocal7 = &pThis->n2B0;
-        Object_143F3C7A0_4 tLocal8;
+        D2StringStrc tLocal8;
         String_000000014005D040(&tLocal2, ((void*(*)(void*, void*, void*, void*))substr)(pLocal7, &tLocal8, 0, pLocal6));
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal8));
         sub_000000014033D8E0(&tLocal2, (void*)"\n. . . ");
@@ -98,16 +64,16 @@ void sub_0000000143F3C7A0(LootFilterExportProfileModal* pThis)
     void* pLocal9 = pThis->p2D8;
     Object_143F3C7A0_5 tLocal10;
     ((sub_00000001403C03E0_Pair*)(&tLocal2))->Make(&tLocal10);
-    sub_00000001415D8460((Object_1415D8460_1*)pLocal9, &tLocal10);
+    sub_00000001415D8460((Object_140533780*)pLocal9, &tLocal10);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal2));
 }
 
 // 0x0000000143F3C920
-void sub_0000000143F3C920(LootFilterExportProfileModal* pThis, Object_143F3C920* pArg2)
+void sub_0000000143F3C920(LootFilterExportProfileModal* pThis, Object_143F3B270* pArg2)
 {
-    Object_143F3C920* pLocal1 = pArg2;
-    Object_143F3C920_1 tLocal2;
-    Object_143F3C920_2 tLocal3;
+    Object_143F3B270* pLocal1 = pArg2;
+    Object_140365B90 tLocal2;
+    Object_140365B90 tLocal3;
     void* pLocal4;
     if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal3, (void*)"LootFilterModalMessage", (void*)22)) && (pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal2, (void*)"CopyToClipboard", (void*)15))))
     {

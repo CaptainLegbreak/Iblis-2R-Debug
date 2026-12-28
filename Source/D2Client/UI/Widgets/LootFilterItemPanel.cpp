@@ -4,24 +4,17 @@
 // iblis: std:c++17
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 
 struct D2UIWidgetStrc;
 struct Interface_143F26AA0;
 struct Object_143F26680;
 struct Object_143F26740_1;
-struct Object_143F267B0;
-struct Object_143F267B0_1;
-struct Object_143F26AF0;
 struct Object_143F26AF0_1;
 struct Object_143F26AF0_2;
-struct Object_143F26C20;
-struct Object_143F26C20_1;
 struct Object_143F26C20_2;
 struct Object_143F270B0;
-struct Object_143FB35E0;
-struct Object_143FB4320_1;
-struct Unk_1414ABC60;
 
 
 struct Interface_143F26AA0
@@ -107,19 +100,6 @@ struct Object_143F26740_1
     virtual void Slot22();
     virtual void Slot23();
 };
-struct Object_143F267B0
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F267B0_1
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F26AF0
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                  // 0x88
-};
 struct Object_143F26AF0_1
 {
     unsigned short n00;                 // 0x00
@@ -128,15 +108,6 @@ struct Object_143F26AF0_2
 {
     unsigned short n00;                 // 0x00
     unsigned char n02;                  // 0x02
-};
-struct Object_143F26C20
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                      // 0x88
-};
-struct Object_143F26C20_1
-{
-    char _unk0x00[0x90];
 };
 struct Object_143F26C20_2
 {
@@ -154,16 +125,8 @@ struct Object_143F270B0
     void* p178;                             // 0x178
     unsigned char n180;                     // 0x180
 };
-struct Unk_1414ABC60
-{
-    char _unk0x000[0x178];
-    void* pChild;                                    // +0x178
-};
 
 extern char g_00000001489C04F0[];   // 0x00000001489C04F0
-
-
-
 
 
 // 0x0000000143F26680
@@ -188,7 +151,7 @@ void sub_0000000143F26740(LootFilterItemPanel* pThis)
 {
     OnClosed(pThis);
     if (pThis->p170)
-        sub_0000000143FB4820((Object_143FB4820*)(pThis->p170));
+        sub_0000000143FB4820((Object_143FB35E0*)(pThis->p170));
     if ((Object_143F26740_1*)pThis->p178)
         ((Object_143F26740_1*)pThis->p178)->Slot23();
 }
@@ -198,22 +161,22 @@ void sub_0000000143F267B0(LootFilterItemPanel* pThis, void* pArg2)
 {
     bool bLocal1 = false;
     void* pLocal2 = pArg2;
-    Object_143F267B0 tLocal3;
+    Object_140365B90 tLocal3;
     if (sub_00000001403670A0(pLocal2, sub_000000014035B680_Arg(&tLocal3, (void*)"LootFilterItemPanelMessage", (void*)26)))
-        bLocal1 = sub_0000000143F26AF0(pThis, (Object_143F26AF0*)pArg2);
+        bLocal1 = sub_0000000143F26AF0(pThis, (Object_14069B370*)pArg2);
     else
     {
         void* pLocal4 = pArg2;
-        Object_143F267B0_1 tLocal5;
+        Object_140365B90 tLocal5;
         if (sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal5, (void*)"InputMessage", (void*)12)))
-            bLocal1 = sub_0000000143F26C20(pThis, (Object_143F26C20*)pArg2);
+            bLocal1 = sub_0000000143F26C20(pThis, (Object_14069B370*)pArg2);
     }
     if (!bLocal1)
         pThis->OnMessage(pArg2);
 }
 
 // 0x0000000143F269B0
-void sub_0000000143F269B0(Unk_1414ABC60* pThis)
+void sub_0000000143F269B0(Object_140533780* pThis)
 {
     sub_00000001415B5F80(reinterpret_cast<D2UIWidgetStrc*>(pThis));   // the widget base
     if (pThis->pChild)
@@ -228,7 +191,7 @@ bool sub_0000000143F269F0(LootFilterItemPanel* pThis, unsigned short nArg2)
     if (pThis->p170)
     {
         void* pLocal1 = pThis->p170;
-        return sub_0000000143FB4320((Object_143FB4320_1*)pLocal1, nArg2);
+        return sub_0000000143FB4320((Object_143FB35E0*)pLocal1, nArg2);
     }
 }
 
@@ -238,7 +201,7 @@ void sub_0000000143F26A40(LootFilterItemPanel* pThis, unsigned short nArg2, unsi
     if (pThis->p170)
     {
         void* pLocal1 = pThis->p170;
-        sub_0000000143FB4580((Object_143FB4580_1*)pLocal1, nArg2, nArg3);
+        sub_0000000143FB4580((Object_143FB35E0*)pLocal1, nArg2, nArg3);
     }
 }
 
@@ -252,7 +215,7 @@ void sub_0000000143F26AA0(LootFilterItemPanel* pThis)
 }
 
 // 0x0000000143F26AF0
-bool sub_0000000143F26AF0(LootFilterItemPanel* pThis, Object_143F26AF0* pArg2)
+bool sub_0000000143F26AF0(LootFilterItemPanel* pThis, Object_14069B370* pArg2)
 {
     unsigned char nLocal1 = 1;
     switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
@@ -288,11 +251,11 @@ bool sub_0000000143F26AF0(LootFilterItemPanel* pThis, Object_143F26AF0* pArg2)
 }
 
 // 0x0000000143F26C20
-bool sub_0000000143F26C20(LootFilterItemPanel* pThis, Object_143F26C20* pArg2)
+bool sub_0000000143F26C20(LootFilterItemPanel* pThis, Object_14069B370* pArg2)
 {
     bool bLocal1 = false;
     void* pLocal2 = &pArg2->n88;
-    Object_143F26C20_1 tLocal3;
+    Object_140365B90 tLocal3;
     Object_143F26C20_2* pLocal4;
     if (sub_00000001403670A0(pLocal2, sub_000000014035B680_Arg(&tLocal3, (void*)"ControllerActionBegin", (void*)21)) && sub_00000001415B5DE0(pThis) && (pLocal4 = (Object_143F26C20_2*)sub_0000000140699530(pArg2))->n10 == 22 && pThis->p178)
     {

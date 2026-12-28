@@ -6,6 +6,7 @@
 #include "D2UI/Widgets.h"
 #include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
@@ -14,9 +15,7 @@ struct D2UIManagerStrc;
 struct D2UIWidgetStrc;
 struct Object_140356B90;
 struct Object_14038FF10;
-struct Object_14040DB70;
 struct Object_14069E330;
-struct Object_14074C0B0;
 struct Object_1407BC9C0;
 struct Object_1408AD0A0;
 struct Object_1408AD570;
@@ -26,25 +25,17 @@ struct Object_1408AD6C0_2;
 struct Object_1408AD6C0_4;
 struct Object_1408AD6C0_5;
 struct Object_1408ADD70;
-struct Object_1408ADD70_1;
 struct Object_1408ADE60;
 struct Object_1408ADE60_2;
 struct Object_1408AE020;
 struct Object_1408AE020_1;
-struct Object_1408AEA30;
-struct Object_1408AEA30_1;
-struct Object_1408AEA30_2;
 struct Object_1408AF210;
 struct Object_1408C77A0_3;
 struct Object_1415B00B0;
-struct Object_1415B0990;
-struct Object_1415B0990_2;
-struct Object_1415B0A30;
 struct Object_1415B5BF0;
 struct Object_143EF3760;
 struct PropertyStore;
 struct TypeField;
-struct sub_000000014040D6D0_Value;
 struct sub_00000001408AD040_Property;
 
 
@@ -162,10 +153,6 @@ struct Object_1408ADD70
     int n08;                            // 0x08
     int n0C;                            // 0x0C
 };
-struct Object_1408ADD70_1
-{
-    int n00;                            // 0x00
-};
 struct Object_1408ADE60
 {
     virtual void Slot0();
@@ -218,19 +205,6 @@ struct Object_1408AE020_1
     virtual void Slot7();
     virtual bool Slot8(void*);
 };
-struct Object_1408AEA30
-{
-    void* _unk0x00[3];
-};
-struct Object_1408AEA30_1
-{
-    void* _unk0x00[3];
-};
-struct Object_1408AEA30_2
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
-};
 struct Object_1415B5BF0
 {
     void* p00;                              // 0x00
@@ -276,9 +250,6 @@ struct sub_00000001408AEF20
 };
 
 extern char g_0000000145CA6960[];   // 0x0000000145CA6960
-
-
-
 
 
 // 0x00000001408ACBB0
@@ -376,7 +347,7 @@ void sub_00000001408AD0A0(NpcDialogPanel* pThis, Object_1408AD0A0* pArg2)
 void sub_00000001408AD570(NpcDialogPanel* pThis)
 {
     Object_1408AD570 tLocal1;
-    GetRect((Object_1415B0990*)pThis, (Object_1415B0990_2*)(&tLocal1.n08));
+    GetRect((Object_140533780*)pThis, (D2RectStrc*)(&tLocal1.n08));
     tLocal1.n08 = pThis->n220;
     tLocal1.n0C = pThis->n224 - pThis->m_verticalOffset;
     if (UISystem::GetRenderingToHD())
@@ -398,7 +369,7 @@ void sub_00000001408AD570(NpcDialogPanel* pThis)
     {
         tLocal1.n0C -= tLocal1.n14 / 2;
     }
-    sub_00000001415B0A30((Object_1415B0A30*)pThis, &tLocal1.n08);
+    sub_00000001415B0A30((Object_140533780*)pThis, &tLocal1.n08);
     sub_00000001408ADD70(pThis);
 }
 
@@ -436,14 +407,14 @@ void sub_00000001408ADD70(NpcDialogPanel* pThis)
     float fLocal3 = (float)sub_00000001403487C0();
     int nLocal4 = (int)(fLocal3 / GetScale_14019F160());
     Object_1408ADD70 tLocal5;
-    GetRect((Object_1415B0990*)pThis, (Object_1415B0990_2*)(&tLocal5));
+    GetRect((Object_140533780*)pThis, (D2RectStrc*)(&tLocal5));
     int nLocal6 = nLocal2 - tLocal5.n08;
     int nLocal7 = 0;
-    tLocal5.n00 = ((Object_1408ADD70_1*)sub_0000000140352A80(&tLocal5, &nLocal7, &nLocal6))->n00;
+    tLocal5.n00 = ((Object_140578E70*)sub_0000000140352A80(&tLocal5, &nLocal7, &nLocal6))->n00;
     int nLocal8 = nLocal4 - tLocal5.n0C;
     int nLocal9 = 0;
-    tLocal5.n04 = ((Object_1408ADD70_1*)sub_0000000140352A80(&tLocal5.n04, &nLocal9, &nLocal8))->n00;
-    sub_00000001415B0A30((Object_1415B0A30*)pThis, &tLocal5);
+    tLocal5.n04 = ((Object_140578E70*)sub_0000000140352A80(&tLocal5.n04, &nLocal9, &nLocal8))->n00;
+    sub_00000001415B0A30((Object_140533780*)pThis, &tLocal5);
 }
 
 // 0x00000001408ADE60
@@ -505,11 +476,11 @@ sub_00000001408AD040_Property* sub_00000001408AEA30(PropertyStore* pArg1, void* 
 {
     PropertyStore* pLocal1 = pArg1;
     void* pLocal2 = pArg2;
-    Object_1408AEA30 tLocal3;
+    Object_14040C970 tLocal3;
     sub_0000000140410880(pLocal1, &tLocal3, &pLocal2);
     PropertyStore* pLocal4 = pArg1;
-    Object_1408AEA30_1 tLocal5;
-    return (sub_00000001408AD040_Property*)(sub_000000014040E4E0(&tLocal3, sub_00000001404106D0(pLocal4, &tLocal5)) ? *(void**)sub_00000001408AEB80(sub_000000014040E6D0(&((Object_1408AEA30_2*)sub_000000014040E6A0(&tLocal3))->n08)) : nullptr);
+    Object_14040C970_1 tLocal5;
+    return (sub_00000001408AD040_Property*)(sub_000000014040E4E0(&tLocal3, sub_00000001404106D0(pLocal4, &tLocal5)) ? *(void**)sub_00000001408AEB80(sub_000000014040E6D0(&((Object_14040C970_2*)sub_000000014040E6A0(&tLocal3))->n08)) : nullptr);
 }
 
 // 0x00000001408AEDC0
@@ -517,7 +488,7 @@ void* sub_00000001408AEDC0(NpcDialogPanel* pThis, void* pArg2, void* pArg3)
 {
     sub_00000001415B5BF0(pThis, pArg2, pArg3);
     (void*&)pThis->pVTable = g_0000000145CA6960;
-    sub_000000014040D6D0((sub_000000014040D6D0_Value*)(&pThis->m_padding.left));
+    sub_000000014040D6D0((D2RectStrc*)(&pThis->m_padding.left));
     pThis->p178 = nullptr;
     sub_000000014040DB70((Object_14040DB70*)(&pThis->m_listStyle.fontFace));
     pThis->n220 = 0;

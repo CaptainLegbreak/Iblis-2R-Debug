@@ -9,6 +9,7 @@
 #include "intrin.h"
 #include "bc/assert.h"
 #include "D2Client/UnitPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Array_1404B7760;
@@ -23,63 +24,28 @@ struct Object_1404AFE40;
 struct Object_1404AFF40;
 struct Object_1404AFF40_1;
 struct Object_1404AFFC0;
-struct Object_1404B0050;
-struct Object_1404B0050_1;
 struct Object_1404B01C0;
-struct Object_1404B0220;
 struct Object_1404B02C0;
-struct Object_1404B02C0_1;
 struct Object_1404B02C0_2;
-struct Object_1404B02C0_3;
-struct Object_1404B02C0_4;
-struct Object_1404B02C0_5;
 struct Object_1404B02C0_6;
-struct Object_1404B02C0_7;
-struct Object_1404B0730;
 struct Object_1404B0730_1;
 struct Object_1404B0730_2;
-struct Object_1404B0A10;
-struct Object_1404B0E40;
-struct Object_1404B0E40_1;
-struct Object_1404B1290;
 struct Object_1404B15D0;
-struct Object_1404B17B0;
 struct Object_1404B17B0_1;
 struct Object_1404B17B0_2;
-struct Object_1404B17B0_3;
-struct Object_1404B17B0_4;
 struct Object_1404B2860;
-struct Object_1404B29D0;
-struct Object_1404B2AC0;
-struct Object_1404B2C00;
-struct Object_1404B3060;
 struct Object_1404B3060_1;
-struct Object_1404B3660;
 struct Object_1404B36B0;
 struct Object_1404B3700;
 struct Object_1404B3760;
 struct Object_1404B37B0;
 struct Object_1404B3810;
 struct Object_1404B3860;
-struct Object_1404B38C0;
 struct Object_1404B3910;
-struct Object_1404B3970;
 struct Object_1404B39C0;
 struct Object_1404B3A20;
-struct Object_1404B3A20_1;
-struct Object_1404B3A20_2;
 struct Object_1404B3B20;
-struct Object_1404B3B20_1;
-struct Object_1404B3BE0;
-struct Object_1404B3C20;
-struct Object_1404B3C60;
-struct Object_1404B3D30;
-struct Object_1404B3D30_1;
 struct Object_1404B3FC0;
-struct Object_1404B40D0;
-struct Object_1404B40D0_1;
-struct Object_1404B4450;
-struct Object_1404B4560;
 struct Object_1404B5BD0;
 struct Object_1404B5C00;
 struct Object_1404B5F50;
@@ -90,15 +56,12 @@ struct Object_1404B6260;
 struct Object_1404B6530;
 struct Object_1404B6530_1;
 struct Object_1404B6FC0;
-struct Object_1404B6FC0_inB7080;
-struct Object_1404B6FC0_inB7490;
-struct Object_1404B73B0;
+struct Object_1404B6FC0_100;
 struct Object_1404B7470;
 struct Object_1404B7920;
 struct Object_1404B7920_1;
 struct Object_14090B890;
 struct Object_14090B9F0;
-struct Object_142A47E70;
 struct Room;
 struct String_140BBDA90;
 struct sub_00000001403C03E0_Pair;
@@ -139,70 +102,47 @@ struct Object_1404AFF40_1
     void* p00;                          // 0x00
     void* p08;                          // 0x08
 };
+struct Object_1404B6FC0_100
+{
+    char _unk0x00[0x8];
+    unsigned char n08;                      // 0x08
+    char _unk0x09[0x15F];
+    void* p168;                             // 0x168
+    unsigned char n170;                     // 0x170
+    char _unk0x171[0x7];
+    unsigned char n178;                     // 0x178
+};
 struct Object_1404AFFC0
 {
     void* p00;                              // 0x00
     Object_1404AFFC0* p08;                  // 0x08
 };
-struct Object_1404B0050
+struct Object_1404B02C0
 {
-    char _unk0x00[0x44];
-    int n44;                                // 0x44
-    int n48;                                // 0x48
-    int n4C;                                // 0x4C
-    int n50;                                // 0x50
-};
-struct Object_1404B0050_1
-{
-    void* p00;                              // 0x00
-    Object_1404B0050_1* p08;                // 0x08
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
+    int n14;                                // 0x14
+    int n18;                                // 0x18
+    int n1C;                                // 0x1C
+    int n20;                                // 0x20
+    int n24;                                // 0x24
+    int n28;                                // 0x28
 };
 struct Object_1404B01C0
 {
-    int n00;                            // 0x00
-    char _unk0x04[0x4];
-};
-struct Object_1404B0220
-{
-    char _unk0x00[0x4];
+    int n00;                                // 0x00
     int n04;                                // 0x04
-};
-struct Object_1404B02C0
-{
-    char _unk0x00[0x28];
-    int n28;                                // 0x28
-};
-struct Object_1404B02C0_1
-{
-    char _unk0x00[0x54];
-    int n54;                                // 0x54
 };
 struct Object_1404B02C0_2
 {
     char _unk0x00[0x18];
 };
-struct Object_1404B02C0_3
-{
-    char _unk0x00[0x4250];
-    unsigned char n4250;                    // 0x4250
-};
-struct Object_1404B02C0_4
-{
-    char _unk0x00[0x4250];
-    unsigned char n4250;                    // 0x4250
-};
-struct Object_1404B02C0_5
-{
-    char _unk0x00[0x4250];
-    unsigned char n4250;                    // 0x4250
-};
 struct Object_1404B02C0_6
 {
     char _unk0x00[0x30];
-};
-struct Object_1404B02C0_7
-{
-    char _unk0x00[0x50];
 };
 struct Object_1404B0730_1
 {
@@ -216,66 +156,12 @@ struct Object_1404B0730_2
     int n00;                            // 0x00
     char _unk0x04[0x4];
 };
-struct Object_1404B0730
-{
-    char _unk0x00[0x78];
-    Object_1404B0730_1 a78[1];
-    Object_1404B0730_2 a80[1];
-};
-struct Object_1404B0A10
-{
-    char _unk0x00[0x6C];
-    unsigned int n6C;                       // 0x6C
-};
-struct Object_1404B0E40
-{
-    char _unk0x00[0x5C];
-    int n5C;                            // 0x5C
-    int n60;                            // 0x60
-    unsigned int n64;                   // 0x64
-};
-struct Object_1404B0E40_1
-{
-    char _unk0x00[0x58];
-    int n58;                            // 0x58
-    unsigned int n5C;                   // 0x5C
-    int n60;                            // 0x60
-    unsigned int n64;                   // 0x64
-};
-struct Object_1404B1290
-{
-    char _unk0x00[0x4];
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    unsigned int n0C;                       // 0x0C
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    int n20;                                // 0x20
-    unsigned int n24;                       // 0x24
-    int n28;                                // 0x28
-    int n2C;                                // 0x2C
-    int n30;                                // 0x30
-};
 struct Object_1404B15D0
 {
     int an00[1];                            // 0x00
     char _unk0x04[0x24];
     int n28;                                // 0x28
     short n2C;                              // 0x2C
-};
-struct Object_1404B17B0
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-    int n18;                            // 0x18
-    int n1C;                            // 0x1C
-    int n20;                            // 0x20
-    int n24;                            // 0x24
 };
 struct Object_1404B17B0_1
 {
@@ -286,60 +172,15 @@ struct Object_1404B17B0_2
     Object_1404B17B0_2() = default; Object_1404B17B0_2(int);
     int _unk0x00, _unk0x04, _unk0x08;
 };
-struct Object_1404B17B0_3
-{
-    void* _unk0x00[6];
-};
-struct Object_1404B17B0_4
-{
-    void* _unk0x00[5];
-};
 struct Object_1404B2860
 {
     char _unk0x00[0x14];
     int n14;                                // 0x14
 };
-struct Object_1404B29D0
-{
-    char _unk0x00[0x70];
-    int n70;                                // 0x70
-};
-struct Object_1404B2AC0
-{
-    char _unk0x00[0x10];
-    int n10;                                // 0x10
-    char _unk0x14[0x4];
-    int n18;                                // 0x18
-    char _unk0x1C[0xC];
-    int n28;                                // 0x28
-    char _unk0x2C[0x4];
-    int n30;                                // 0x30
-};
-struct Object_1404B2C00
-{
-    char _unk0x00[0x4];
-    int n04;                                // 0x04
-    char _unk0x08[0x4];
-    unsigned int n0C;                       // 0x0C
-    char _unk0x10[0xC];
-    int n1C;                                // 0x1C
-    char _unk0x20[0x4];
-    unsigned int n24;                       // 0x24
-};
-struct Object_1404B3060
-{
-    char _unk0x00[0x1C];
-    int n1C;                            // 0x1C
-};
 struct Object_1404B3060_1
 {
     char _unk0x00[0x4A];
     short n4A;                          // 0x4A
-};
-struct Object_1404B3660
-{
-    char _unk0x00[0xC0];
-    unsigned char nC0;                      // 0xC0
 };
 struct Object_1404B36B0
 {
@@ -371,20 +212,10 @@ struct Object_1404B3860
     char _unk0x00[0xC8];
     int nC8;                                // 0xC8
 };
-struct Object_1404B38C0
-{
-    char _unk0x00[0xCC];
-    int nCC;                                // 0xCC
-};
 struct Object_1404B3910
 {
     char _unk0x00[0xCC];
     int nCC;                            // 0xCC
-};
-struct Object_1404B3970
-{
-    char _unk0x00[0xD0];
-    int nD0;                                // 0xD0
 };
 struct Object_1404B39C0
 {
@@ -397,65 +228,10 @@ struct Object_1404B3A20
     int n04;                            // 0x04
     char _unk0x08[0x18];
 };
-struct Object_1404B3A20_1
-{
-    long long _unk0x00[9];
-};
-struct Object_1404B3A20_2
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-};
 struct Object_1404B3B20
 {
     char _unk0x00[0x6];
     unsigned short n06;                     // 0x06
-};
-struct Object_1404B3B20_1
-{
-    char _unk0x00[0x20];
-    Object_1404B3B20* p20;                  // 0x20
-};
-struct Object_1404B3BE0
-{
-    char _unk0x00[0x68];
-    int n68;                                // 0x68
-};
-struct Object_1404B3C20
-{
-    char _unk0x00[0x74];
-    int n74;                                // 0x74
-};
-struct Object_1404B3C60
-{
-    void* p00;                              // 0x00
-    Object_1404B3C60* p08;                  // 0x08
-};
-struct Object_1404B3D30
-{
-    char _unk0x00[0x4];
-    int n04;                                // 0x04
-    char _unk0x08[0x14];
-    int n1C;                                // 0x1C
-    char _unk0x20[0x14];
-    int n34;                                // 0x34
-    char _unk0x38[0xC];
-    int n44;                                // 0x44
-    int n48;                                // 0x48
-    int n4C;                                // 0x4C
-    int n50;                                // 0x50
-    char _unk0x54[0x14];
-    int n68;                                // 0x68
-    char _unk0x6C[0x4];
-    int n70;                                // 0x70
-    int n74;                                // 0x74
-    int n78;                                // 0x78
-};
-struct Object_1404B3D30_1
-{
-    void* p00;                              // 0x00
-    Object_1404B3D30_1* p08;                // 0x08
 };
 struct Object_1404B3FC0
 {
@@ -464,32 +240,6 @@ struct Object_1404B3FC0
     int n24;                            // 0x24
     int n28;                            // 0x28
     int n2C;                            // 0x2C
-};
-struct Object_1404B40D0
-{
-    char _unk0x00[0x34];
-    int n34;                                // 0x34
-    int n38;                                // 0x38
-    int n3C;                                // 0x3C
-    int n40;                                // 0x40
-};
-struct Object_1404B40D0_1
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-};
-struct Object_1404B4450
-{
-    char _unk0x00[0x44];
-    int n44;                                // 0x44
-    int n48;                                // 0x48
-    int n4C;                                // 0x4C
-    int n50;                                // 0x50
-};
-struct Object_1404B4560
-{
-    char _unk0x00[0x78];
-    int n78;                                // 0x78
 };
 struct Object_1404B5BD0
 {
@@ -554,30 +304,6 @@ struct Object_1404B6FC0
     char _unk0x00[0x8];
     unsigned char n08;                      // 0x08
 };
-struct Object_1404B6FC0_inB7080
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
-    char _unk0x09[0x15F];
-    void* p168;                             // 0x168
-    unsigned char n170;                     // 0x170
-    char _unk0x171[0x7];
-    unsigned char n178;                     // 0x178
-};
-struct Object_1404B6FC0_inB7490
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
-    char _unk0x09[0x15F];
-    void* p168;                             // 0x168
-    char _unk0x170[0x8];
-    unsigned char n178;                     // 0x178
-};
-struct Object_1404B73B0
-{
-    char _unk0x00[0x48];
-    int n48;                                // 0x48
-};
 struct Object_1404B7470
 {
     char _unk0x00[0x48];
@@ -599,7 +325,8 @@ struct sub_00000001403C03E0_Pair
     void* _unk0x00[1];
 };
 
-extern Object_1404B0220 g_0000000149959530[];   // 0x0000000149959530
+extern Object_1404B01C0 g_0000000149959530[];   // 0x0000000149959530
+// iblis: differs the same type under the one name it has in these files
 extern int g_0000000149D5E220;   // 0x0000000149D5E220
 extern int g_0000000149D5E228;   // 0x0000000149D5E228
 extern int g_0000000149D5E224;   // 0x0000000149D5E224
@@ -638,19 +365,19 @@ static int UNITSND_GetUnitSndType(UNIT* pArg1);
 static int UNITSND_GetUnitSndMode(UNIT* pArg1);
 static void* sub_00000001404B3010(unsigned int nArg1);
 static void* UNITSND_GetMonSoundsRecord(void* pArg1);
-static D2ClientStrc* UNITSND_GetUnitHintList(Object_1404B3660* pArg1);
+static D2ClientStrc* UNITSND_GetUnitHintList(Object_14039A590* pArg1);
 static int sub_00000001404B36B0(void* pArg1);
 static void sub_00000001404B3700(void* pArg1, int nArg2);
 static int sub_00000001404B3760(Object_1404B3760* pArg1);
 static void sub_00000001404B37B0(void* pArg1, int nArg2);
 static int sub_00000001404B3810(void* pArg1);
 static void sub_00000001404B3860(void* pArg1, int nArg2);
-static int UNITSND_ReadAsyncSoundTick(Object_1404B38C0* pArg1);
+static int UNITSND_ReadAsyncSoundTick(Object_14039A590* pArg1);
 static void UNITSND_WriteAsyncSoundTick(void* pArg1, int nArg2);
-static int sub_00000001404B3970(Object_1404B3970* pArg1);
+static int sub_00000001404B3970(Object_14039A590* pArg1);
 static void sub_00000001404B39C0(void* pArg1, int nArg2);
 static void* UNITSND_FindFloorTileAt(void* pArg1, int nArg2, int nArg3);
-static int UNITSND_GetTileMaterial(void* pArg1, Object_1404B3B20_1* pArg2);
+static int UNITSND_GetTileMaterial(void* pArg1, Object_140413BF0* pArg2);
 static int UNITSND_GetNeutralSound(void* pArg1);
 static int UNITSND_GetTauntSound(void* pArg1);
 static void UNITSND_ReleaseNeutralSfx(UNIT* pArg1, int nArg2);
@@ -669,7 +396,7 @@ static unsigned char sub_00000001404B5DA0(int* pArg1, int* pArg2, void* pArg3);
 // 0x00000001404AFDE0
 void sub_00000001404AFDE0(UNIT* pPlayer, void* pArg)
 {
-    D2SOUNDUTIL_ListAddHead(UNITSND_GetUnitHintList((Object_1404B3660*)pPlayer), pArg);
+    D2SOUNDUTIL_ListAddHead(UNITSND_GetUnitHintList((Object_14039A590*)pPlayer), pArg);
 }
 
 // 0x00000001404AFE40
@@ -678,7 +405,7 @@ Item_14011C0A0* sub_00000001404AFE40(UNIT* pArg1, int nArg2)
     if (!sub_00000001406C3410())
         return nullptr;
     int nLocal1 = sub_0000000140421580(nArg2);
-    D2ClientStrc* pLocal2 = UNITSND_GetUnitHintList((Object_1404B3660*)(pArg1));
+    D2ClientStrc* pLocal2 = UNITSND_GetUnitHintList((Object_14039A590*)(pArg1));
     for (Object_1404AFE40* pLocal3 = (*(Object_1404AFE40**)&pLocal2->nId); pLocal3; pLocal3 = pLocal3->p08)
     {
         void* pLocal4 = pLocal3->p00;
@@ -691,7 +418,7 @@ Item_14011C0A0* sub_00000001404AFE40(UNIT* pArg1, int nArg2)
 // 0x00000001404AFEE0
 void* sub_00000001404AFEE0(UNIT* pArg1)
 {
-    D2ClientStrc* pLocal1 = UNITSND_GetUnitHintList((Object_1404B3660*)pArg1);
+    D2ClientStrc* pLocal1 = UNITSND_GetUnitHintList((Object_14039A590*)pArg1);
     void** pLocal2 = (*(void***)&pLocal1->nId);
     return pLocal2 ? *pLocal2 : nullptr;
 }
@@ -700,7 +427,7 @@ void* sub_00000001404AFEE0(UNIT* pArg1)
 void sub_00000001404AFF40(void* pArg1, int nArg2)
 {
     void* pLocal1 = 0;
-    Object_1404AFF40_1* pLocal2 = (Object_1404AFF40_1*)((Object_1404AFF40*)UNITSND_GetUnitHintList((Object_1404B3660*)((UNIT*)pArg1)))->p00;
+    Object_1404AFF40_1* pLocal2 = (Object_1404AFF40_1*)((Object_1404AFF40*)UNITSND_GetUnitHintList((Object_14039A590*)((UNIT*)pArg1)))->p00;
     for (; pLocal2; pLocal2 = (Object_1404AFF40_1*)pLocal1)
     {
         pLocal1 = pLocal2->p08;
@@ -713,7 +440,7 @@ void sub_00000001404AFF40(void* pArg1, int nArg2)
 void sub_00000001404AFFC0(UNIT* pArg1)
 {
     Object_1404AFFC0* pLocal1 = nullptr;
-    for (Object_1404AFFC0* pLocal2 = (*(Object_1404AFFC0**)&UNITSND_GetUnitHintList((Object_1404B3660*)pArg1)->nId); pLocal2; pLocal2 = pLocal1)
+    for (Object_1404AFFC0* pLocal2 = (*(Object_1404AFFC0**)&UNITSND_GetUnitHintList((Object_14039A590*)pArg1)->nId); pLocal2; pLocal2 = pLocal1)
     {
         pLocal1 = pLocal2->p08;
         void* pLocal3 = pLocal2->p00;
@@ -731,8 +458,8 @@ void sub_00000001404B0050(UNIT* pArg1)
         Object_1404B0050* pLocal1 = (Object_1404B0050*)UNITSND_GetMonSoundsRecord(pArg1);
         if (!pLocal1)
             return;
-        Object_1404B0050_1* pLocal2 = nullptr;
-        for (Object_1404B0050_1* pLocal3 = (*(Object_1404B0050_1**)&UNITSND_GetUnitHintList((Object_1404B3660*)pArg1)->nId); pLocal3; pLocal3 = pLocal2)
+        Object_1404AFFC0* pLocal2 = nullptr;
+        for (Object_1404AFFC0* pLocal3 = (*(Object_1404AFFC0**)&UNITSND_GetUnitHintList((Object_14039A590*)pArg1)->nId); pLocal3; pLocal3 = pLocal2)
         {
             pLocal2 = pLocal3->p08;
             void* pLocal4 = pLocal3->p00;
@@ -786,7 +513,7 @@ int sub_00000001404B02C0(UNIT* pArg1, int nArg2)
     }
     if (nLocal1 == 1)
     {
-        Object_1404B02C0_1* pLocal4 = (Object_1404B02C0_1*)UNITSND_GetMonSoundsRecord(pArg1);
+        Object_1404B0050* pLocal4 = (Object_1404B0050*)UNITSND_GetMonSoundsRecord(pArg1);
         if (!pLocal4)
             return 0;
         nLocal2 = pLocal4->n54;
@@ -808,13 +535,13 @@ int sub_00000001404B02C0(UNIT* pArg1, int nArg2)
                 void* pLocal9 = sub_00000001404B7D20(&((Object_1404B02C0_3*)sub_00000001403888E0(&pLocal7))->n4250);
                 void* pLocal10;
                 void* pLocal11;
-                if (((bool(*)(void*, void*))sub_00000001404B59B0)(&pLocal9, &tLocal8) && !sub_00000001403975D0((pLocal10 = &((Object_1404B02C0_4*)sub_00000001403888E0(&pLocal7))->n4250, (pLocal11 = *(void**)sub_00000001404B67A0(&tLocal8), sub_00000001404B6650(pLocal10, pLocal11)))))
+                if (((bool(*)(void*, void*))sub_00000001404B59B0)(&pLocal9, &tLocal8) && !sub_00000001403975D0((pLocal10 = &((Object_1404B02C0_3*)sub_00000001403888E0(&pLocal7))->n4250, (pLocal11 = *(void**)sub_00000001404B67A0(&tLocal8), sub_00000001404B6650(pLocal10, pLocal11)))))
                 {
-                    void* pLocal12 = &((Object_1404B02C0_5*)sub_00000001403888E0(&pLocal7))->n4250;
+                    void* pLocal12 = &((Object_1404B02C0_3*)sub_00000001403888E0(&pLocal7))->n4250;
                     void* pLocal13 = *(void**)sub_00000001404B67A0(&tLocal8);
                     Object_1404B02C0_6 tLocal14;
                     sub_00000001404B62D0(&tLocal14, sub_00000001404B6650(pLocal12, pLocal13));
-                    Object_1404B02C0_7 tLocal15;
+                    Object_140421910 tLocal15;
                     sub_00000001404262F0(&tLocal15);
                     switch (nLocal2)
                     {
@@ -922,7 +649,7 @@ void sub_00000001404B0730(void* pArg1, int nArg2, int nArg3)
     }
     if (nLocal1 == 1)
     {
-        Object_1404B0730* pLocal4 = (Object_1404B0730*)UNITSND_GetMonSoundsRecord(pArg1);
+        Object_1404B0050* pLocal4 = (Object_1404B0050*)UNITSND_GetMonSoundsRecord(pArg1);
         if (!pLocal4)
         {
             return;
@@ -930,13 +657,13 @@ void sub_00000001404B0730(void* pArg1, int nArg2, int nArg3)
         int nLocal5 = 0;
         for (; nLocal5 < 3; ++nLocal5)
         {
-            if (nLocal3 != pLocal4->a78[nLocal5].n04)
+            if (nLocal3 != ((Object_1404B0730_1*)&pLocal4->n78)[nLocal5].n04)
             {
                 continue;
             }
-            if (pLocal4->a80[nLocal5].n00 < 0)
+            if (((Object_1404B0730_2*)pLocal4->a80)[nLocal5].n00 < 0)
             {
-                nLocal3 = pLocal4->a78[nLocal5].n05;
+                nLocal3 = ((Object_1404B0730_1*)&pLocal4->n78)[nLocal5].n05;
             }
         }
         switch ((unsigned int)nLocal3)
@@ -971,7 +698,7 @@ void UNITSND_UpdateModeSound(UNIT* pArg1)
     int nLocal1 = UNITSND_GetUnitSndMode(pArg1);
     if (UNITSND_GetUnitSndType(pArg1) == 2)
     {
-        if (UNITSND_GetUnitSndClassId(pArg1) == 26 && nLocal1 == 0 && !UNITSND_ReadAsyncSoundTick((Object_1404B38C0*)pArg1) && sub_00000001409A26A0(pArg1, UnitGetControl(UnitGetControlIndex())) < 20)
+        if (UNITSND_GetUnitSndClassId(pArg1) == 26 && nLocal1 == 0 && !UNITSND_ReadAsyncSoundTick((Object_14039A590*)pArg1) && sub_00000001409A26A0(pArg1, UnitGetControl(UnitGetControlIndex())) < 20)
         {
             SOUNDINST_PlaySound(0xE57, pArg1, 0, 0, 0);
             UNITSND_WriteAsyncSoundTick(pArg1, GameGetFrameCount());
@@ -1016,7 +743,7 @@ void UNITSND_UpdateModeSound(UNIT* pArg1)
             nLocal8 = 1;
         if (nLocal8 == 0)
             return;
-        Object_1404B0A10* pLocal9 = (Object_1404B0A10*)UNITSND_GetMonSoundsRecord(pArg1);
+        Object_1404B0050* pLocal9 = (Object_1404B0050*)UNITSND_GetMonSoundsRecord(pArg1);
         if (!pLocal9)
             return;
         int nLocal10 = UNITSND_GetNeutralSound(pArg1);
@@ -1030,7 +757,7 @@ void UNITSND_UpdateModeSound(UNIT* pArg1)
             return;
         if (nLocal11 - sub_00000001404B3810(pArg1) < nLocal12)
             return;
-        if (nLocal11 - UNITSND_ReadAsyncSoundTick((Object_1404B38C0*)pArg1) < nLocal12)
+        if (nLocal11 - UNITSND_ReadAsyncSoundTick((Object_14039A590*)pArg1) < nLocal12)
             return;
         ROOM* pLocal13 = UnitGetRoom(pArg1);
         if (pLocal13 && DungeonTestRoomTown((Room*)pLocal13))
@@ -1050,7 +777,7 @@ void UNITSND_UpdateModeSound(UNIT* pArg1)
 // 0x00000001404B0E40
 void sub_00000001404B0E40(void* pArg1)
 {
-    Object_1404B0E40* pLocal1 = (Object_1404B0E40*)pArg1;
+    Object_14039A590* pLocal1 = (Object_14039A590*)pArg1;
     int nLocal2 = UNITSND_GetUnitSndType((UNIT*)pArg1);
     int nLocal3 = UNITSND_GetUnitSndMode((UNIT*)pArg1);
     unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
@@ -1092,7 +819,7 @@ void sub_00000001404B0E40(void* pArg1)
     unsigned int nLocal13 = 100;
     if (nLocal2 == 1)
     {
-        Object_1404B0E40_1* pLocal14 = (Object_1404B0E40_1*)UNITSND_GetMonSoundsRecord(pArg1);
+        Object_1404B0050* pLocal14 = (Object_1404B0050*)UNITSND_GetMonSoundsRecord(pArg1);
         if (pLocal14)
         {
             nLocal10 = pLocal14->n5C;
@@ -1107,7 +834,7 @@ void sub_00000001404B0E40(void* pArg1)
     }
     int nLocal15 = GameGetFrameCount();
     int nLocal17 = nLocal8 / (unsigned int)(nLocal9 * nLocal10);
-    unsigned int nLocal18 = nLocal15 - sub_00000001404B3970((Object_1404B3970*)pArg1);
+    unsigned int nLocal18 = nLocal15 - sub_00000001404B3970((Object_14039A590*)pArg1);
     if (nLocal10 > 1 && nLocal18 < (unsigned int)(nLocal17 << 1) / 3)
     {
         return;
@@ -1167,7 +894,7 @@ void sub_00000001404B1290(UNIT* pArg1, int nArg2, int nArg3)
     }
     if (nLocal1 == 1)
     {
-        Object_1404B1290* pLocal5 = (Object_1404B1290*)UNITSND_GetMonSoundsRecord(pArg1);
+        Object_1404B0050* pLocal5 = (Object_1404B0050*)UNITSND_GetMonSoundsRecord(pArg1);
         if (!pLocal5)
             return;
         int nLocal6 = nArg2 == 4 ? pLocal5->n04 : pLocal5->n1C;
@@ -1247,7 +974,7 @@ void UNITSND_PlayPlayerSpeech(void* pArg1, unsigned short nArg2)
     {
         return;
     }
-    Object_1404B17B0* pLocal2 = (Object_1404B17B0*)sub_00000001404B3010(nLocal1);
+    Object_1404B02C0* pLocal2 = (Object_1404B02C0*)sub_00000001404B3010(nLocal1);
     if (!pLocal2)
     {
         return;
@@ -1305,12 +1032,12 @@ void UNITSND_PlayPlayerSpeech(void* pArg1, unsigned short nArg2)
             Object_1404B17B0_2 tLocal12;
             void* pLocal11 = &tLocal12;
             void* pLocal13 = StrGetStringByKey(((sub_00000001403C03E0_Pair*)(&tLocal7))->Make(pLocal11));
-            Object_1404B17B0_3 tLocal14;
+            Object_140348EF0 tLocal14;
             String_143E5C680(&tLocal14, pLocal13, (unsigned long long)pLocal9);
             unsigned char nLocal16;
             void* pLocal15 = Allocator_143E5C680(&nLocal16);
             void* pLocal17 = ROSTER_GetUnitName((UNIT*)pArg1);
-            Object_1404B17B0_4 tLocal18;
+            D2StringStrc tLocal18;
             String_143E5C680(&tLocal18, pLocal17, (unsigned long long)pLocal15);
             sub_0000000143C63A00(g_0000000149D5F240, RosterGetField40((UNIT*)pArg1), &tLocal18, &tLocal14, 1);
             FreeBuffer(*(Buffer*)(&tLocal18));
@@ -1656,7 +1383,7 @@ void UNITSND_PlayEventSound(int nArg1, unsigned char nArg2, unsigned short nArg3
     case 19:
     {
         int nLocal10 = sub_0000000140721EE0(pLocal1, 1);
-        SOUNDINST_PlaySound(nLocal10, UnitGetControl(UnitGetControlIndex()), 0, 1, !sub_0000000142A47E70((Object_142A47E70*)sub_0000000140451E40()) ? true : false);
+        SOUNDINST_PlaySound(nLocal10, UnitGetControl(UnitGetControlIndex()), 0, 1, !sub_0000000142A47E70((Object_14044F180*)sub_0000000140451E40()) ? true : false);
         return;
     }
     case 13:
@@ -1709,7 +1436,7 @@ int sub_00000001404B2860(UNIT* pArg1)
     if (!pLocal6)
         return 0;
     int nLocal7 = 0;
-    Object_1404B3B20_1* pLocal8 = (Object_1404B3B20_1*)UNITSND_FindFloorTileAt(pLocal6, nLocal4, nLocal5);
+    Object_140413BF0* pLocal8 = (Object_140413BF0*)UNITSND_FindFloorTileAt(pLocal6, nLocal4, nLocal5);
     if (pLocal8)
         nLocal7 = UNITSND_GetTileMaterial(pLocal6, pLocal8);
     else
@@ -1719,7 +1446,7 @@ int sub_00000001404B2860(UNIT* pArg1)
         RoomGetClientRooms(pLocal6, (ROOM***)(&pLocal9), &nLocal10);
         for (int nLocal11 = 0; nLocal11 < nLocal10; ++nLocal11)
         {
-            pLocal8 = (Object_1404B3B20_1*)UNITSND_FindFloorTileAt(pLocal9[nLocal11], nLocal4, nLocal5);
+            pLocal8 = (Object_140413BF0*)UNITSND_FindFloorTileAt(pLocal9[nLocal11], nLocal4, nLocal5);
             if (pLocal8)
             {
                 nLocal7 = UNITSND_GetTileMaterial(pLocal6, pLocal8);
@@ -1736,11 +1463,11 @@ void UNITSND_PlayInitSound(UNIT* pArg1)
     if (UNITSND_GetUnitSndType(pArg1) != 1)
         return;
     int nLocal1 = GameGetFrameCount();
-    Object_1404B29D0* pLocal2 = (Object_1404B29D0*)UNITSND_GetMonSoundsRecord(pArg1);
+    Object_1404B0050* pLocal2 = (Object_1404B0050*)UNITSND_GetMonSoundsRecord(pArg1);
     if (!pLocal2)
         return;
     int nLocal3 = pLocal2->n70;
-    if (nLocal3 != 0 && !UnitIsDead(pArg1) && !UNITSND_ReadAsyncSoundTick((Object_1404B38C0*)pArg1))
+    if (nLocal3 != 0 && !UnitIsDead(pArg1) && !UNITSND_ReadAsyncSoundTick((Object_14039A590*)pArg1))
     {
         SOUNDINST_PlaySound(nLocal3, pArg1, 0, 0, 0);
         g_0000000149D5E220 = nLocal1;
@@ -1766,7 +1493,7 @@ void* sub_00000001404B2AC0(UNIT* pArg1)
     }
     if (nLocal1 == 1)
     {
-        Object_1404B2AC0* pLocal5 = (Object_1404B2AC0*)UNITSND_GetMonSoundsRecord(pArg1);
+        Object_1404B0050* pLocal5 = (Object_1404B0050*)UNITSND_GetMonSoundsRecord(pArg1);
         if (pLocal5)
         {
             unsigned int nLocal6 = UnitGetMode((UNIT const*)pArg1);
@@ -1787,7 +1514,7 @@ void* sub_00000001404B2C00(UNIT* pArg1)
     void* pLocal2 = nullptr;
     if (nLocal1 == 1)
     {
-        Object_1404B2C00* pLocal3 = (Object_1404B2C00*)UNITSND_GetMonSoundsRecord(pArg1);
+        Object_1404B0050* pLocal3 = (Object_1404B0050*)UNITSND_GetMonSoundsRecord(pArg1);
         if (pLocal3)
         {
             unsigned int nLocal4 = UnitGetMode((UNIT const*)pArg1);
@@ -2048,9 +1775,9 @@ int UNITSND_GetModeSound(void* pArg1, int nArg2)
 }
 
 // 0x00000001404B3660
-static D2ClientStrc* UNITSND_GetUnitHintList(Object_1404B3660* pArg1)
+static D2ClientStrc* UNITSND_GetUnitHintList(Object_14039A590* pArg1)
 {
-    Object_1404B3660* pLocal1 = pArg1;
+    Object_14039A590* pLocal1 = pArg1;
     (void)(pLocal1 || (_wassert((wchar_t const*)L"ptUnit", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitSnd.cpp", 0xD2C), 0));
     return (D2ClientStrc*)(&pLocal1->nC0);
 }
@@ -2104,9 +1831,9 @@ static void sub_00000001404B3860(void* pArg1, int nArg2)
 }
 
 // 0x00000001404B38C0
-static int UNITSND_ReadAsyncSoundTick(Object_1404B38C0* pArg1)
+static int UNITSND_ReadAsyncSoundTick(Object_14039A590* pArg1)
 {
-    Object_1404B38C0* pLocal1 = pArg1;
+    Object_14039A590* pLocal1 = pArg1;
     (void)(pLocal1 || (_wassert((const wchar_t*)L"ptUnit", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitSnd.cpp", 0xDC9), 0));
     return pLocal1->nCC;
 }
@@ -2120,9 +1847,9 @@ static void UNITSND_WriteAsyncSoundTick(void* pArg1, int nArg2)
 }
 
 // 0x00000001404B3970
-static int sub_00000001404B3970(Object_1404B3970* pArg1)
+static int sub_00000001404B3970(Object_14039A590* pArg1)
 {
-    Object_1404B3970* pLocal1 = pArg1;
+    Object_14039A590* pLocal1 = pArg1;
     (void)(pLocal1 || (_wassert((const wchar_t*)L"ptUnit", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitSnd.cpp", 0xDDF), 0));
     return pLocal1->nD0;
 }
@@ -2147,7 +1874,7 @@ static void* UNITSND_FindFloorTileAt(void* pArg1, int nArg2, int nArg3)
     unsigned int nLocal6 = 0;
     for (; nLocal6 < (unsigned int)nLocal5; ++nLocal6)
     {
-        Object_1404B3A20_2* pLocal7 = (Object_1404B3A20_2*)(&((Object_1404B3A20_1*)pLocal4)[nLocal6]);
+        Object_140413BF0* pLocal7 = (Object_140413BF0*)(&((Object_140413BF0*)pLocal4)[nLocal6]);
         if (pLocal7->n08 == nLocal2 && pLocal7->n0C == nLocal3)
         {
             return pLocal7;
@@ -2157,9 +1884,9 @@ static void* UNITSND_FindFloorTileAt(void* pArg1, int nArg2, int nArg3)
 }
 
 // 0x00000001404B3B20
-static int UNITSND_GetTileMaterial(void* pArg1, Object_1404B3B20_1* pArg2)
+static int UNITSND_GetTileMaterial(void* pArg1, Object_140413BF0* pArg2)
 {
-    Object_1404B3B20* pLocal1 = pArg2->p20;
+    Object_1404B3B20* pLocal1 = ((Object_1404B3B20 *)pArg2->p20);
     if (pLocal1)
     {
         if (pLocal1->n06 & 0x20)
@@ -2181,7 +1908,7 @@ static int UNITSND_GetTileMaterial(void* pArg1, Object_1404B3B20_1* pArg2)
 // 0x00000001404B3BE0
 static int UNITSND_GetNeutralSound(void* pArg1)
 {
-    Object_1404B3BE0* pLocal1 = (Object_1404B3BE0*)UNITSND_GetMonSoundsRecord(pArg1);
+    Object_1404B0050* pLocal1 = (Object_1404B0050*)UNITSND_GetMonSoundsRecord(pArg1);
     if (!pLocal1)
         return 0;
     return pLocal1->n68;
@@ -2190,7 +1917,7 @@ static int UNITSND_GetNeutralSound(void* pArg1)
 // 0x00000001404B3C20
 static int UNITSND_GetTauntSound(void* pArg1)
 {
-    Object_1404B3C20* pLocal1 = (Object_1404B3C20*)UNITSND_GetMonSoundsRecord(pArg1);
+    Object_1404B0050* pLocal1 = (Object_1404B0050*)UNITSND_GetMonSoundsRecord(pArg1);
     if (!pLocal1)
         return 0;
     return pLocal1->n74;
@@ -2199,8 +1926,8 @@ static int UNITSND_GetTauntSound(void* pArg1)
 // 0x00000001404B3C60
 static void UNITSND_ReleaseNeutralSfx(UNIT* pArg1, int nArg2)
 {
-    Object_1404B3C60* pLocal1 = nullptr;
-    for (Object_1404B3C60* pLocal2 = (*(Object_1404B3C60**)&UNITSND_GetUnitHintList((Object_1404B3660*)pArg1)->nId); pLocal2; pLocal2 = pLocal1)
+    Object_1404AFFC0* pLocal1 = nullptr;
+    for (Object_1404AFFC0* pLocal2 = (*(Object_1404AFFC0**)&UNITSND_GetUnitHintList((Object_14039A590*)pArg1)->nId); pLocal2; pLocal2 = pLocal1)
     {
         pLocal1 = pLocal2->p08;
         void* pLocal3 = pLocal2->p00;
@@ -2219,11 +1946,11 @@ static void UNITSND_ReleaseMonsterSfx(UNIT* pArg1)
 {
     if (UNITSND_GetUnitSndType(pArg1) != 1)
         return;
-    Object_1404B3D30* pLocal1 = (Object_1404B3D30*)UNITSND_GetMonSoundsRecord(pArg1);
+    Object_1404B0050* pLocal1 = (Object_1404B0050*)UNITSND_GetMonSoundsRecord(pArg1);
     if (!pLocal1)
         return;
-    Object_1404B3D30_1* pLocal2 = nullptr;
-    for (Object_1404B3D30_1* pLocal3 = (*(Object_1404B3D30_1**)&UNITSND_GetUnitHintList((Object_1404B3660*)pArg1)->nId); pLocal3; pLocal3 = pLocal2)
+    Object_1404AFFC0* pLocal2 = nullptr;
+    for (Object_1404AFFC0* pLocal3 = (*(Object_1404AFFC0**)&UNITSND_GetUnitHintList((Object_14039A590*)pArg1)->nId); pLocal3; pLocal3 = pLocal2)
     {
         pLocal2 = pLocal3->p08;
         void* pLocal4 = pLocal3->p00;
@@ -2318,7 +2045,7 @@ static void sub_00000001404B40D0(UNIT* pArg1, int nArg2)
         return;
     if (nLocal1 == 1)
     {
-        Object_1404B40D0* pLocal6 = (Object_1404B40D0*)UNITSND_GetMonSoundsRecord(pArg1);
+        Object_1404B0050* pLocal6 = (Object_1404B0050*)UNITSND_GetMonSoundsRecord(pArg1);
         if (pLocal6)
         {
             int nLocal7 = 0;
@@ -2347,7 +2074,7 @@ static void sub_00000001404B40D0(UNIT* pArg1, int nArg2)
     }
     if (nLocal1 == 0)
     {
-        Object_1404B40D0_1* pLocal9 = (Object_1404B40D0_1*)sub_00000001404B3010(UNITSND_GetUnitSndClassId(pArg1));
+        Object_1404B02C0* pLocal9 = (Object_1404B02C0*)sub_00000001404B3010(UNITSND_GetUnitSndClassId(pArg1));
         if (pLocal9)
         {
             int nLocal10 = 0;
@@ -2390,7 +2117,7 @@ static void UNITSND_PlaySkillSound(void* pArg1, int nArg2)
     int nLocal2 = 0;
     if (nLocal1 == 1)
     {
-        Object_1404B4450* pLocal3 = (Object_1404B4450*)UNITSND_GetMonSoundsRecord(pArg1);
+        Object_1404B0050* pLocal3 = (Object_1404B0050*)UNITSND_GetMonSoundsRecord(pArg1);
         if (!pLocal3)
             return;
         int nLocal4 = GameGetFrameCount();
@@ -2417,7 +2144,7 @@ static void UNITSND_PlayFleeSound(void* pArg1)
 {
     if (UNITSND_GetUnitSndType((UNIT*)pArg1) != 1)
         return;
-    Object_1404B4560* pLocal1 = (Object_1404B4560*)UNITSND_GetMonSoundsRecord(pArg1);
+    Object_1404B0050* pLocal1 = (Object_1404B0050*)UNITSND_GetMonSoundsRecord(pArg1);
     if (!pLocal1)
         return;
     if ((unsigned int)(GameGetFrameCount() - g_0000000149D5E224) < 4)
@@ -2548,19 +2275,19 @@ void sub_00000001404B6FC0(Object_1404B6FC0* pArg1)
 void* sub_00000001404B7080(Object_1404B6FC0* pArg1)
 {
     void* pLocal1;
-    sub_0000000140339D20(&pLocal1, &((Object_1404B6FC0_inB7080*)pArg1)->n170);
+    sub_0000000140339D20(&pLocal1, &((Object_1404B6FC0_100*)pArg1)->n170);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_NAMED(!sub_00000001404B78E0(&((Object_1404B6FC0_inB7080*)pArg1)->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)25);
-    if (sub_00000001404B78E0(&((Object_1404B6FC0_inB7080*)pArg1)->n08))
-        sub_00000001404B6FC0((Object_1404B6FC0*)((Object_1404B6FC0_inB7080*)pArg1));
+    BC_ASSERT_NAMED(!sub_00000001404B78E0(&((Object_1404B6FC0_100*)pArg1)->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)25);
+    if (sub_00000001404B78E0(&((Object_1404B6FC0_100*)pArg1)->n08))
+        sub_00000001404B6FC0((Object_1404B6FC0*)((Object_1404B6FC0_100*)pArg1));
     void* pLocal2;
-    if (((Object_1404B6FC0_inB7080*)pArg1)->n178)
+    if (((Object_1404B6FC0_100*)pArg1)->n178)
     {
-        void* pLocal3 = &((Object_1404B6FC0_inB7080*)pArg1)->n08;
-        pLocal2 = sub_00000001404B65E0(pLocal3, ((Object_1404B6FC0_inB7080*)pArg1)->p168);
+        void* pLocal3 = &((Object_1404B6FC0_100*)pArg1)->n08;
+        pLocal2 = sub_00000001404B65E0(pLocal3, ((Object_1404B6FC0_100*)pArg1)->p168);
     }
     else
-        pLocal2 = sub_00000001404B7490((Object_1404B6FC0*)((Object_1404B6FC0_inB7080*)pArg1));
+        pLocal2 = sub_00000001404B7490((Object_1404B6FC0*)((Object_1404B6FC0_100*)pArg1));
     void* pLocal4 = pLocal2;
     void* pLocal5 = pLocal4;
     sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal1));
@@ -2584,12 +2311,12 @@ void sub_00000001404B7470(Object_1404B7470* pArg1, int nArg2)
 void* sub_00000001404B7490(Object_1404B6FC0* pArg1)
 {
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_NAMED(!sub_00000001404B78E0(&((Object_1404B6FC0_inB7490*)pArg1)->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)25);
-    if (sub_00000001404B78E0(&((Object_1404B6FC0_inB7490*)pArg1)->n08))
-        sub_00000001404B6FC0((Object_1404B6FC0*)((Object_1404B6FC0_inB7490*)pArg1));
-    void* pLocal1 = &((Object_1404B6FC0_inB7490*)pArg1)->n08;
-    Object_1404B7470* pLocal2 = (Object_1404B7470*)sub_00000001404B65E0(pLocal1, ((Object_1404B6FC0_inB7490*)pArg1)->p168);
-    ((Object_1404B6FC0_inB7490*)pArg1)->n178 = 1;
+    BC_ASSERT_NAMED(!sub_00000001404B78E0(&((Object_1404B6FC0_100*)pArg1)->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)25);
+    if (sub_00000001404B78E0(&((Object_1404B6FC0_100*)pArg1)->n08))
+        sub_00000001404B6FC0((Object_1404B6FC0*)((Object_1404B6FC0_100*)pArg1));
+    void* pLocal1 = &((Object_1404B6FC0_100*)pArg1)->n08;
+    Object_1404B7470* pLocal2 = (Object_1404B7470*)sub_00000001404B65E0(pLocal1, ((Object_1404B6FC0_100*)pArg1)->p168);
+    ((Object_1404B6FC0_100*)pArg1)->n178 = 1;
 #line 218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
     BC_ASSERT_TEXT(!sub_00000001404B7220(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", "Trying to acquire a message that is already owned");
     sub_00000001404B7470(pLocal2, 1);

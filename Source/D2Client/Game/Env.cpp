@@ -7,6 +7,7 @@
 #include "D2R/Records.h"
 #include "D2Common/CmnRand.h"
 #include "D2Client/GamePrivate.h"
+#include "D2Client/Types.h"
 
 
 struct D2DataArrayStrc;
@@ -14,26 +15,18 @@ struct D2DrlgActStrc;
 struct Object_1404913D0;
 struct Object_140491950;
 struct Object_140491950_1;
-struct Object_140491BB0;
-struct Object_140491BB0_1;
 struct Object_140491E50;
 struct Object_1404922F0;
 struct Object_1404924E0;
-struct Object_1404924E0_1;
 struct Object_140492540;
 struct Object_1404925F0;
 struct Object_1404928E0;
 struct Object_1404928E0_1;
-struct Object_140492EA0;
-struct Object_1404930A0;
-struct Object_1404939B0;
 struct Object_140493B60;
 struct Object_140493DC0;
 struct Object_140493DC0_1;
 struct Object_1404941C0;
-struct Object_140494310;
 struct Object_140494310_1;
-struct Object_1419FB7F0;
 struct Object_1419FBAA0;
 struct Temp_1404941C0_3;
 struct Temp_1404941C0_8;
@@ -57,14 +50,10 @@ struct Object_1404913D0
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
 };
-struct Object_140491950
+struct Object_1404924E0
 {
-    char _unk0x00[0x4];
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int nWhichRain;                         // 0x0C
-    int n10;                                // 0x10
-    int n14;                                // 0x14
+    char _unk0x00[0x114];
+    int n114;                               // 0x114
 };
 struct Object_140491950_1
 {
@@ -73,21 +62,19 @@ struct Object_140491950_1
     int n08;                                // 0x08
     char _unk0x0C[0x4];
 };
-struct Object_140491BB0
+struct Object_140491950
 {
     char _unk0x00[0x4];
     int n04;                                // 0x04
     int n08;                                // 0x08
     int nWhichRain;                         // 0x0C
-    int n10;                                // 0x10
+    int nSize;                              // 0x10
     int n14;                                // 0x14
-};
-struct Object_140491BB0_1
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    char _unk0x0C[0x4];
+    int n18;                                // 0x18
+    int n1C;                                // 0x1C
+    int n20;                                // 0x20
+    unsigned char n24;                      // 0x24
+    unsigned char n25;                      // 0x25
 };
 struct Object_140491E50
 {
@@ -96,16 +83,6 @@ struct Object_140491E50
 struct Object_1404922F0
 {
     void* _unk0x00[2];
-};
-struct Object_1404924E0
-{
-    char _unk0x00[0x114];
-    int n114;                           // 0x114
-};
-struct Object_1404924E0_1
-{
-    char _unk0x00[0x114];
-    int n114;                           // 0x114
 };
 struct Object_140492540
 {
@@ -145,30 +122,6 @@ struct Object_1404928E0_1
     int an00[1];                            // 0x00
     char _unk0x04[0xC];
 };
-struct Object_140492EA0
-{
-    char _unk0x00[0x114];
-    int n114;                           // 0x114
-};
-struct Object_1404930A0
-{
-    char _unk0x00[0x4];
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    int nSize;                              // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    int n20;                                // 0x20
-    unsigned char n24;                      // 0x24
-    unsigned char n25;                      // 0x25
-};
-struct Object_1404939B0
-{
-    char _unk0x00[0x114];
-    int n114;                           // 0x114
-};
 struct Object_140493B60
 {
     short n00;                              // 0x00
@@ -189,14 +142,6 @@ struct Object_140493DC0_1
 };
 struct Object_1404941C0
 {
-};
-struct Object_140494310
-{
-    int n00;                                // 0x00
-    int _unk0x04;
-    void* _unk0x08[7];
-    void* p40;                              // 0x40
-    void* _unk0x48[3];
 };
 struct Object_140494310_1
 {
@@ -277,7 +222,6 @@ extern int g_0000000149D5B9CC;   // 0x0000000149D5B9CC
 extern char g_0000000145BF4E08[];   // 0x0000000145BF4E08
 extern int g_0000000149D5BA9C;   // 0x0000000149D5BA9C
 extern int g_0000000149D5BAA0;   // 0x0000000149D5BAA0
-
 
 
 static void sub_00000001404925F0(void* pArg1);
@@ -379,12 +323,12 @@ void sub_00000001404917B0()
     if (nLocal2 == 0 && g_0000000149D5BAA4 != 0)
     {
         if (gpWeatherParticles->n114 != 0)
-            sub_00000001419FB7F0((Object_1419FB7F0*)gpWeatherParticles);
+            sub_00000001419FB7F0((Object_1404924E0*)gpWeatherParticles);
         if (gpWeatherSplashes->n114 != 0)
-            sub_00000001419FB7F0((Object_1419FB7F0*)gpWeatherSplashes);
+            sub_00000001419FB7F0((Object_1404924E0*)gpWeatherSplashes);
     }
     if (nLocal1 == 0 && g_0000000149D5BAA8 != 0 && gpWeatherBubbles->n114 != 0)
-        sub_00000001419FB7F0((Object_1419FB7F0*)gpWeatherBubbles);
+        sub_00000001419FB7F0((Object_1404924E0*)gpWeatherBubbles);
     g_0000000149D5BAA4 = nLocal2;
     g_0000000149D5BAA8 = nLocal1;
     int nLocal3 = sub_0000000140369110();
@@ -438,7 +382,7 @@ void sub_0000000140491950(int nArg1, int nArg2, int nArg3, int nArg4)
         tSplash->nWhichRain = sub_0000000140497D80(pLocal1, 2, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Env.cpp", 709);
 #line 710 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Env.cpp"
         BC_ASSERT(tSplash->nWhichRain >= 0 && tSplash->nWhichRain < 4);
-        tSplash->n10 = 0;
+        tSplash->nSize = 0;
         tSplash->n14 = 2;
         Object_140491950_1 tLocal5;
         tLocal5.n00 = tSplash->n04;
@@ -459,7 +403,7 @@ void sub_0000000140491BB0(int nArg1, int nArg2, int nArg3, int nArg4)
     int nLocal2 = sub_00000001419FB8E0(gpWeatherBubbles);
     if (nLocal2 != -1)
     {
-        Object_140491BB0* tBubble = (Object_140491BB0*)sub_00000001419FBB80(gpWeatherBubbles, nLocal2);
+        Object_140491950* tBubble = (Object_140491950*)sub_00000001419FBB80(gpWeatherBubbles, nLocal2);
         if (sub_00000001416CC9D0())
         {
             tBubble->n04 = nArg3 + (sub_0000000140491050(pLocal1, 0, 5) - 2 << 16);
@@ -475,9 +419,9 @@ void sub_0000000140491BB0(int nArg1, int nArg2, int nArg3, int nArg4)
         tBubble->nWhichRain = 2;
 #line 760 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Env.cpp"
         BC_ASSERT(tBubble->nWhichRain >= 0 && tBubble->nWhichRain < 4);
-        tBubble->n10 = 0;
+        tBubble->nSize = 0;
         tBubble->n14 = 2;
-        Object_140491BB0_1 tLocal5;
+        Object_140491950_1 tLocal5;
         tLocal5.n00 = tBubble->n04;
         tLocal5.n04 = tBubble->n08;
         tLocal5.n08 = tBubble->nWhichRain;
@@ -646,7 +590,7 @@ void sub_00000001404924E0()
     {
         sub_0000000140494310((Object_1419FBAA0*)gpWeatherSplashes, g_0000000149D5B9D0);
     }
-    if (((Object_1404924E0_1*)gpWeatherBubbles)->n114)
+    if (((Object_1404924E0*)gpWeatherBubbles)->n114)
     {
         sub_0000000140494310((Object_1419FBAA0*)gpWeatherBubbles, g_0000000149D5BA00);
     }
@@ -803,7 +747,7 @@ static void sub_0000000140492DE0()
 // 0x0000000140492EA0
 static void sub_0000000140492EA0(void* pArg1)
 {
-    while (((Object_140492EA0*)gpWeatherParticles)->n114 < g_0000000149D5B944)
+    while (((Object_1404924E0*)gpWeatherParticles)->n114 < g_0000000149D5B944)
     {
         sub_00000001404930A0(pArg1);
     }
@@ -853,13 +797,13 @@ static void sub_00000001404930A0(void* pArg1)
     int nLocal1 = sub_00000001419FB8E0(gpWeatherParticles);
     if (nLocal1 != -1)
     {
-        Object_1404930A0* tParticle = (Object_1404930A0*)sub_00000001419FBB80(gpWeatherParticles, nLocal1);
+        Object_140491950* tParticle = (Object_140491950*)sub_00000001419FBB80(gpWeatherParticles, nLocal1);
         tParticle->n1C = 0;
         tParticle->n04 = sub_0000000140491050(pArg1, 0, g_00000001499557E0);
-        tParticle->n0C = sub_0000000140491050(pArg1, 40, g_00000001499557E4 - g_00000001499557F0 - 40);
-        tParticle->n08 = sub_0000000140491050(pArg1, -20, tParticle->n0C + 20);
+        tParticle->nWhichRain = sub_0000000140491050(pArg1, 40, g_00000001499557E4 - g_00000001499557F0 - 40);
+        tParticle->n08 = sub_0000000140491050(pArg1, -20, tParticle->nWhichRain + 20);
         tParticle->n18 = sub_0000000140491050(pArg1, 0, 512);
-        float fLocal2 = (float)(tParticle->n0C - 40) / (float)(g_00000001499557E4 - g_00000001499557F0 - 40);
+        float fLocal2 = (float)(tParticle->nWhichRain - 40) / (float)(g_00000001499557E4 - g_00000001499557F0 - 40);
         if (g_0000000149D5B98C != 0)
         {
             tParticle->n25 = 255;
@@ -868,7 +812,7 @@ static void sub_00000001404930A0(void* pArg1)
             else
                 tParticle->n20 = 1;
             tParticle->n14 = (int)(28.0f * fLocal2) + 8;
-            tParticle->nSize = (tParticle->n0C - 40) * 7 / (g_00000001499557E4 - g_00000001499557F0 - 40);
+            tParticle->nSize = (tParticle->nWhichRain - 40) * 7 / (g_00000001499557E4 - g_00000001499557F0 - 40);
             if (g_0000000149D5B99C != 0)
                 ++tParticle->nSize;
 #line 863 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Env.cpp"
@@ -1049,9 +993,9 @@ static void sub_0000000140493980(int nArg1)
 // 0x00000001404939B0
 static void sub_00000001404939B0()
 {
-    sub_00000001419FB7F0((Object_1419FB7F0*)gpWeatherParticles);
+    sub_00000001419FB7F0((Object_1404924E0*)gpWeatherParticles);
 #line 357 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Env.cpp"
-    BC_ASSERT_TEXT(!((Object_1404939B0*)gpWeatherParticles)->n114, "spParticleData->nTotalCount == 0");
+    BC_ASSERT_TEXT(!((Object_1404924E0*)gpWeatherParticles)->n114, "spParticleData->nTotalCount == 0");
 }
 
 // 0x0000000140493A10

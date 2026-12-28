@@ -29,7 +29,6 @@ extern int g_0000000145CA3E08[];   // 0x0000000145CA3E08
 extern int g_0000000145CA3E30[];   // 0x0000000145CA3E30
 
 
-
 static int sub_000000014089CE10(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8);
 static void sub_000000014089D040(UNIT* pArg1, D2SkillsTxt* pArg2, int nArg3, int nArg4);
 

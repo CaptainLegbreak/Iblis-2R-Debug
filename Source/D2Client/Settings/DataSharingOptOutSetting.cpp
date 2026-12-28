@@ -3,10 +3,10 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Client/SettingsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
-struct Object_1403C2B70;
 struct Object_1406F0E40;
 struct Object_1406F0E40_1;
 struct Object_1406F1030;
@@ -121,7 +121,7 @@ void sub_00000001406F1160(bool bArg1)
 // 0x00000001406F15A0
 bool sub_00000001406F15A0(void* pArg1, void* pArg2)
 {
-    return !sub_00000001403C2B70((Object_1403C2B70*)pArg2, pArg1);
+    return !sub_00000001403C2B70((D2StringStrc*)pArg2, pArg1);
 }
 
 // 0x00000001406F1A20

@@ -6,6 +6,7 @@
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "D2Client/SkillsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct D2CharStatsTxt;
@@ -14,25 +15,11 @@ struct Group_14072F360_7;
 struct Group_14072FA10_12;
 struct Group_1407305F0_9;
 struct Object_140391BE0;
-struct Object_14051F280;
-struct Object_14061AB90;
 struct Object_1407210D0;
-struct Object_14072F020;
 struct Object_14072F020_2;
-struct Object_14072F020_3;
-struct Object_14072F360;
-struct Object_14072F740_1;
-struct Object_14072FA10;
 struct Object_140730010_1;
 struct Object_140730010_2;
-struct Object_1407305F0_1;
-struct Object_1407305F0_2;
-struct Object_140730C20;
 struct Object_140730C20_1;
-struct Object_140730C20_2;
-struct Object_140731360;
-struct Object_1407316C0;
-struct Object_140731730;
 struct Object_1407317A0;
 struct Object_1409E8A10;
 struct Object_1409E97E0;
@@ -69,57 +56,10 @@ struct Object_1407210D0
     int n10;                                // 0x10
     unsigned char n14;                      // 0x14
 };
-struct Object_14072F020
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-};
 struct Object_14072F020_2
 {
     char _unk0x00[0x4];
     unsigned char a04[1];
-};
-struct Object_14072F020_3
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x4];
-    void* p08;                          // 0x08
-    char _unk0x10[0x10];
-    int n20;                            // 0x20
-    int n24;                            // 0x24
-    int n28;                            // 0x28
-    char _unk0x2C[0x10];
-    int n3C;                            // 0x3C
-    int n40;                            // 0x40
-    char _unk0x44[0x5C];
-};
-struct Object_14072F360
-{
-    char _unk0x00[0x18];
-    int n18;                            // 0x18
-    int n1C;                            // 0x1C
-    char _unk0x20[0x4];
-    int n24;                            // 0x24
-    int n28;                            // 0x28
-    int n2C;                            // 0x2C
-    int n30;                            // 0x30
-    unsigned char n34;                  // 0x34
-};
-struct Object_14072F740_1
-{
-    void* p00;                          // 0x00
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    void* _unk0x10[1];
-};
-struct Object_14072FA10
-{
-    char _unk0x00[0x24];
-    int n24;                            // 0x24
-    int n28;                            // 0x28
-    int n2C;                            // 0x2C
-    int n30;                            // 0x30
-    unsigned char n34;                  // 0x34
 };
 struct Object_140730010_1
 {
@@ -131,51 +71,10 @@ struct Object_140730010_2
     unsigned short n00;                     // 0x00
     unsigned short n02;                     // 0x02
 };
-struct Object_1407305F0_1
-{
-    int n00;                            // 0x00
-};
-struct Object_1407305F0_2
-{
-    int n00;                            // 0x00
-};
-struct Object_140730C20
-{
-    char _unk0x00[0x24];
-    unsigned short n24;                 // 0x24
-    char _unk0x26[0x2];
-    unsigned short n28;                 // 0x28
-};
 struct Object_140730C20_1
 {
     unsigned short n00;                 // 0x00
     unsigned short n02;                 // 0x02
-};
-struct Object_140730C20_2
-{
-    float f00;                          // 0x00
-};
-struct Object_140731360
-{
-    char _unk0x00[0x24];
-    int n24;                            // 0x24
-    int n28;                            // 0x28
-    char _unk0x2C[0x8];
-    unsigned char n34;                  // 0x34
-};
-struct Object_1407316C0
-{
-    void* p00;                          // 0x00
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    void* _unk0x10[1];
-};
-struct Object_140731730
-{
-    void* p00;                          // 0x00
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    void* _unk0x10[1];
 };
 struct Object_1407317A0
 {
@@ -192,9 +91,7 @@ struct UNIT_in2F360
 };
 
 
-
-
-static int SKILLS_AdjustTargetPosition(void* pArg1, int nArg2, int nArg3, Object_1407305F0_1* pArg4, Object_1407305F0_2* pArg5);
+static int SKILLS_AdjustTargetPosition(void* pArg1, int nArg2, int nArg3, Object_140704840* pArg4, Object_140704840* pArg5);
 static int SKILLSBAR_CanTargetRoom(UNIT* pArg1, int nArg2, int nArg3, int nArg4);
 static void SKILLSBAR_LeapBounceFromTarget(UNIT* pArg1, D2SkillStrc* pArg2, int nArg3, int nArg4);
 static void SKILLSBAR_EndLeapPath(UNIT* pArg1, int nArg2, int nArg3);
@@ -416,14 +313,14 @@ int sub_000000014072F020(void* pArg1, int nArg2, int nArg3)
     }
     UNITS_SetUnitFlag40((UNIT*)pArg1, 1);
     Object_14072F020 tLocal4;
-    tLocal4.n00 = UnitGetGameX((UNIT*)pLocal3);
+    (*(int*)&tLocal4.n00) = UnitGetGameX((UNIT*)pLocal3);
     tLocal4.n04 = UnitGetGameY((UNIT*)pLocal3);
     void* pLocal5 = UnitGetRoom((UNIT*)pLocal3);
     if (!pLocal5)
     {
         return 0;
     }
-    pLocal5 = COLLISION_GetRoomBySubTileCoordinates((ROOM*)pLocal5, tLocal4.n00, tLocal4.n04);
+    pLocal5 = COLLISION_GetRoomBySubTileCoordinates((ROOM*)pLocal5, (*(int*)&tLocal4.n00), tLocal4.n04);
     if (!pLocal5)
     {
         return 0;
@@ -460,7 +357,7 @@ int sub_000000014072F020(void* pArg1, int nArg2, int nArg3)
     {
         return 0;
     }
-    Object_14072F020_3 tLocal8;
+    Object_14061AB90 tLocal8;
     sub_000000014057F5D0((Object_14057F5D0*)((D2MissileStrc*)(&tLocal8)));
     memset(&tLocal8, 0, 152);
     tLocal8.n00 = 0x2001;
@@ -468,7 +365,7 @@ int sub_000000014072F020(void* pArg1, int nArg2, int nArg3)
     tLocal8.n3C = nArg2;
     tLocal8.n40 = nArg3;
     tLocal8.n20 = nLocal6;
-    tLocal8.n24 = tLocal4.n00;
+    tLocal8.n24 = (*(int*)&tLocal4.n00);
     tLocal8.n28 = tLocal4.n04;
     sub_000000014061AB90((Object_14061AB90*)(&tLocal8), 0);
     tLocal8.n20 = 115;
@@ -538,7 +435,7 @@ int sub_000000014072F360(UNIT* pArg1, int nArg2, int nArg3)
         {
             return 0;
         }
-        if (!SKILLS_AdjustTargetPosition(((UNIT_in2F360*)pArg1), nArg2, nArg3, (Object_1407305F0_1*)(&nLocal5), (Object_1407305F0_2*)(&nLocal6)))
+        if (!SKILLS_AdjustTargetPosition(((UNIT_in2F360*)pArg1), nArg2, nArg3, (Object_140704840*)(&nLocal5), (Object_140704840*)(&nLocal6)))
         {
             return 0;
         }
@@ -616,7 +513,7 @@ int sub_000000014072F740(void* pArg1, int nArg2, int nArg3)
     {
         sub_0000000140730BD0((UNIT*)pArg1, pLocal1);
         sub_0000000140730C20(pArg1, pLocal1);
-        Object_14072F740_1 tLocal7;
+        Object_1407316C0 tLocal7;
         sub_00000001407210D0((Object_1407210D0*)(&tLocal7));
         tLocal7.p00 = pArg1;
         tLocal7.n08 = pLocal1->pSkillsTxt->n00;
@@ -683,7 +580,7 @@ int sub_000000014072FA10(void* pArg1, int nArg2, int nArg3)
     }
     int nLocal15 = PATH_GetUnitCollisionPattern((UNIT*)pArg1);
     sub_0000000140A364D0(pLocal7, nLocal4, nLocal5, nLocal15, 128);
-    Object_14072FA10* pLocal16 = (Object_14072FA10*)pLocal1;
+    Object_14072F360* pLocal16 = (Object_14072F360*)pLocal1;
     pLocal16->n34 = 0;
     pLocal16->n24 = nLocal4;
     pLocal16->n28 = nLocal5;
@@ -854,7 +751,7 @@ int sub_0000000140730520(UNIT* pArg1, int nArg2, int nArg3)
 }
 
 // 0x00000001407305F0
-static int SKILLS_AdjustTargetPosition(void* pArg1, int nArg2, int nArg3, Object_1407305F0_1* pArg4, Object_1407305F0_2* pArg5)
+static int SKILLS_AdjustTargetPosition(void* pArg1, int nArg2, int nArg3, Object_140704840* pArg4, Object_140704840* pArg5)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
@@ -968,7 +865,7 @@ void sub_0000000140730C20(void* pArg1, void* hSkill)
     {
         return;
     }
-    Object_140730C20* pLocal1 = (Object_140730C20*)hSkill;
+    Object_14072F360* pLocal1 = (Object_14072F360*)hSkill;
     if (!pLocal1)
     {
         return;
@@ -990,8 +887,8 @@ void sub_0000000140730C20(void* pArg1, void* hSkill)
     unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
     void* pLocal5;
     sub_0000000140391BE0((UNIT*)pArg1, (D2ScreenPosStrc*)((Object_140391BE0*)(&pLocal5)));
-    unsigned short nLocal6 = pLocal1->n24;
-    unsigned short nLocal7 = pLocal1->n28;
+    unsigned short nLocal6 = (*(unsigned short*)&pLocal1->n24);
+    unsigned short nLocal7 = (*(unsigned short*)&pLocal1->n28);
     Object_140730C20_1 tLocal8;
     tLocal8.n00 = nLocal6;
     tLocal8.n02 = nLocal7;
@@ -1008,7 +905,7 @@ void sub_0000000140730C20(void* pArg1, void* hSkill)
     float fLocal17 = 800.0f;
     float fLocal18 = 10000.0f;
     float fLocal19 = 2.0f * fLocal16 / (fLocal13 * fLocal13 * 0.25f);
-    fLocal19 = ((Object_140730C20_2*)sub_00000001404ED230(&fLocal19, &fLocal17, &fLocal18))->f00;
+    fLocal19 = ((D2PointFStrc*)sub_00000001404ED230(&fLocal19, &fLocal17, &fLocal18))->fX;
     int nLocal20 = (int)fLocal19;
     int nLocal21 = 0;
     int nLocal22 = 0;
@@ -1086,7 +983,7 @@ static void SKILLSBAR_EndLeapPath(UNIT* pArg1, int nArg2, int nArg3)
 // 0x0000000140731360
 static int SKILLSBAR_UpdateLeap(void* pArg1, void* pArg2, int nArg3)
 {
-    Object_140731360* pLocal1 = (Object_140731360*)pArg2;
+    Object_14072F360* pLocal1 = (Object_14072F360*)pArg2;
     if (!pLocal1)
     {
         return 0;
@@ -1113,7 +1010,7 @@ static int SKILLSBAR_UpdateLeap(void* pArg1, void* pArg2, int nArg3)
             if (nLocal8 != -1)
             {
                 void* pLocal9 = sub_000000014051D4C0();
-                sub_000000014051F280((Object_14051F280*)pLocal9, nLocal8, 5, sub_00000001409D54B0(pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 785));
+                sub_000000014051F280((Object_14051F160*)pLocal9, nLocal8, 5, sub_00000001409D54B0(pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 785));
             }
         }
         if (nArg3)
@@ -1185,7 +1082,7 @@ static void sub_00000001407316C0(void* pArg1, D2SkillStrc* pArg2)
 // 0x0000000140731730
 static void sub_0000000140731730(void* pArg1, D2SkillStrc* pArg2)
 {
-    Object_140731730 tLocal1;
+    Object_1407316C0 tLocal1;
     sub_00000001407210D0((Object_1407210D0*)(&tLocal1));
     tLocal1.p00 = pArg1;
     tLocal1.n08 = pArg2->pSkillsTxt->n00;

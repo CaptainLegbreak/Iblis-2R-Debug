@@ -6,19 +6,16 @@
 #include "D2Client/WidgetsPrivate.h"
 #include "blz/string_view.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
 struct D2ButtonWidgetStrc;
-struct Object_14072C2D0;
 struct Object_140FC36C0;
 struct Object_1415DAAE0;
 struct Object_14169F850;
-struct Object_14169F8A0;
 struct Object_143F15EF0;
 struct Object_143F38800;
-struct Object_143F39400_1;
-struct Object_143F394A0;
 struct Object_143F39890_1;
 struct Object_143F39DD0;
 
@@ -36,14 +33,6 @@ struct Object_143F38800
     char _unk0x00[0x88];
     unsigned char n88;                      // 0x88
 };
-struct Object_143F39400_1
-{
-    char _unk0x00[0x28];
-};
-struct Object_143F394A0
-{
-    char _unk0x00[0x90];
-};
 struct Object_143F39890_1
 {
     char _unk0x00[0x30];
@@ -60,9 +49,6 @@ struct Object_143F39DD0
 extern char g_00000001489C24D8[];   // 0x00000001489C24D8
 
 
-
-
-
 // 0x0000000143F39400
 void sub_0000000143F39400(LootFilterNewProfileModal* pThis)
 {
@@ -70,7 +56,7 @@ void sub_0000000143F39400(LootFilterNewProfileModal* pThis)
     if ((Object_140FC36C0*)pThis->p2B8)
     {
         Object_140FC36C0* pLocal1 = (Object_140FC36C0*)pThis->p2B8;
-        Object_143F39400_1 tLocal2;
+        Object_143F2D300_1 tLocal2;
         sub_0000000143F2F740(&tLocal2, (void*)sub_0000000140C555F0);
         sub_0000000140FC36C0(pLocal1, &tLocal2);
         DestroyHeld(&tLocal2);
@@ -83,7 +69,7 @@ void sub_0000000143F39400(LootFilterNewProfileModal* pThis)
 void sub_0000000143F394A0(LootFilterNewProfileModal* pThis, Object_143F38800* pArg2)
 {
     Object_143F38800* pLocal1 = pArg2;
-    Object_143F394A0 tLocal2;
+    Object_140365B90 tLocal2;
     if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal2, (void*)"LootFilterModalMessage", (void*)22)))
     {
         switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))

@@ -9,6 +9,7 @@
 #include "D2Common/CmnAccess.h"
 #include "blz/string_view.h"
 #include "D2Client/UIPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
@@ -40,7 +41,6 @@ struct Object_1408AF790_6;
 struct Object_1408AF790_7;
 struct Object_1408AF790_8;
 struct Object_1408AF790_9;
-struct Object_1408B0910;
 struct Object_1408B0910_11;
 struct Object_1408B0910_12;
 struct Object_1408B0910_13;
@@ -64,7 +64,6 @@ struct Object_1408B0910_9;
 struct Object_1408B1550;
 struct Object_1408B1550_1;
 struct Object_1408B1550_2;
-struct Object_1408B1A40;
 struct Object_1408B1A40_10;
 struct Object_1408B1A40_11;
 struct Object_1408B1A40_1;
@@ -87,7 +86,6 @@ struct Object_1408B2870;
 struct Object_1408B2870_1;
 struct Object_1408B2870_2;
 struct Object_1408B2870_3;
-struct Object_1408B3210;
 struct Object_1408B3210_2;
 struct Object_1408B3210_4;
 struct Object_1408B3450;
@@ -111,11 +109,8 @@ struct Object_1408B4A10_1;
 struct Object_1408B4B10_4;
 struct Object_1408B4B10_5;
 struct Object_1408B4B10_6;
-struct Object_1408B4B10_7;
-struct Object_1408B5030;
 struct Object_1408B5030_1;
 struct Object_1408B5030_2;
-struct Object_1408B5030_3;
 struct Object_1408B5030_5;
 struct Object_1408B5030_6;
 struct Object_1408B7E90_Arg3;
@@ -256,9 +251,12 @@ struct Object_1408AF790_9
 {
     void* _unk0x00[128];
 };
-struct Object_1408B0910
+struct Object_1408B4B10_6
 {
-    long long _unk0x00[6];
+    void* p00;                              // 0x00
+    unsigned char n08;                      // 0x08
+    char _unk0x09[0x37];
+    unsigned char n40;                      // 0x40
 };
 struct Object_1408B0910_1
 {
@@ -353,13 +351,6 @@ struct Object_1408B1550_2
 {
     void* _unk0x00[2];
 };
-struct Object_1408B1A40
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x4];
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-};
 struct Object_1408B1A40_1
 {
     char _unk0x00[0x20];
@@ -450,11 +441,6 @@ struct Object_1408B2870_2
 struct Object_1408B2870_3
 {
     void* _unk0x00[128];
-};
-struct Object_1408B3210
-{
-    char _unk0x00[0x45];
-    unsigned char n45;                      // 0x45
 };
 struct Object_1408B3210_2
 {
@@ -566,20 +552,6 @@ struct Object_1408B4B10_5
     char _unk0x00[0x8];
     unsigned char n08;                  // 0x08
 };
-struct Object_1408B4B10_6
-{
-    char _unk0x00[0x40];
-    unsigned char n40;                  // 0x40
-};
-struct Object_1408B4B10_7
-{
-    void* p00;                          // 0x00
-    unsigned char n08;                  // 0x08
-};
-struct Object_1408B5030
-{
-    long long _unk0x00[5];
-};
 struct Object_1408B5030_1
 {
     long long _unk0x00[68];
@@ -588,15 +560,6 @@ struct Object_1408B5030_2
 {
     char _unk0x00[0x30];
     short n30;                          // 0x30
-};
-struct Object_1408B5030_3
-{
-    char _unk0x00[0x2];
-    unsigned short n02;                 // 0x02
-    char _unk0x04[0x8];
-    int n0C;                            // 0x0C
-    char _unk0x10[0x120];
-    long long a130[1];
 };
 struct Object_1408B5030_5
 {
@@ -1040,7 +1003,7 @@ void* sub_00000001408B0910(void* pArg1, void* selectedItem, int nArg3, unsigned 
 {
 #line 1922 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp"
     BC_ASSERT(selectedItem, "Tooltip cannot be generated without a target item.");
-    Object_1408B0910 tLocal1;
+    Object_140348EF0 tLocal1;
     InlineString16(&tLocal1);
     int nLocal2 = UnitGetClassEx((UNIT*)selectedItem, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 0x786);
     unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)selectedItem);
@@ -1323,7 +1286,7 @@ static void sub_00000001408B1A40(UNIT* pArg1, void* pArg2, Object_1408B1A40* pAr
         {
             if (!ITEMMODSIsMagicProperty(&pArg3[nLocal5]))
                 break;
-            Object_1408B1A40_1* pLocal6 = (Object_1408B1A40_1*)sub_00000001408B8430(nLocal4, pArg3[nLocal5].n00);
+            Object_1408B1A40_1* pLocal6 = (Object_1408B1A40_1*)sub_00000001408B8430(nLocal4, (*(int*)&pArg3[nLocal5].n00));
             if (!pLocal6)
                 break;
             Object_1408B1A40_2 tLocal7;
@@ -1685,7 +1648,7 @@ static void sub_00000001408B3210(UNIT* pArg1, void* pArg2, D2ItemsTxt* pArg3)
     if (pLocal2)
     {
         unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pLocal2);
-        Object_1408B3210* pLocal4 = (Object_1408B3210*)((void*)sub_000000014038E4C0(nLocal3, UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 633)));
+        Object_1404A0D10* pLocal4 = (Object_1404A0D10*)((void*)sub_000000014038E4C0(nLocal3, UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 633)));
         nLocal1 += pLocal4->n45;
         Object_1409D5AE0* pLocal5 = (Object_1409D5AE0*)SKILLS_GetHighestLevelSkillFromUnitAndId(pLocal2, 117, 0);
         if (pLocal5 && StatsGetState(pLocal2, 101))
@@ -2123,9 +2086,9 @@ static void sub_00000001408B4B10(void* pArg1, void* pArg2, void* pArg3)
         __stosb((unsigned char*)(&tLocal13.n250), 0, 532);
         int nLocal14 = 0;
         Object_1408B4B10_6* pLocal15 = (Object_1408B4B10_6*)(&pLocal1->n08);
-        Object_1408B4B10_7* pLocal16 = (Object_1408B4B10_7*)pLocal15;
+        Object_1408B4B10_6* pLocal16 = (Object_1408B4B10_6*)pLocal15;
         void* pLocal17 = &pLocal15->n40;
-        for (; pLocal16 != pLocal17; pLocal16 = (Object_1408B4B10_7*)(&pLocal16->n08))
+        for (; pLocal16 != pLocal17; pLocal16 = (Object_1408B4B10_6*)(&pLocal16->n08))
         {
             void* pLocal18 = pLocal16->p00;
             if (pLocal18 == (void*)0xFFFFFFFFLL)
@@ -2201,7 +2164,7 @@ static void* sub_00000001408B4EF0(D2InventoryStrc* pArg1, int nArg2)
 // 0x00000001408B5030
 void* sub_00000001408B5030(void* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5)
 {
-    Object_1408B5030 tLocal1;
+    D2StringStrc tLocal1;
     InlineString16(&tLocal1);
     int nLocal2 = 0;
     int nLocal3 = 0;
@@ -2272,7 +2235,7 @@ void* sub_00000001408B5030(void* pArg1, void* pArg2, void* pArg3, void* pArg4, v
             return pArg1;
         }
         unsigned char nLocal31 = (unsigned char)sub_0000000140A406E0(pArg3);
-        sub_000000014040D2A0(aLocal7, StrGetStringById(pLocal30->n02));
+        sub_000000014040D2A0(aLocal7, StrGetStringById((*(unsigned short*)&pLocal30->n02)));
         sub_000000014040D210(aLocal7, pLocal24);
         int nLocal32;
         int nLocal33;

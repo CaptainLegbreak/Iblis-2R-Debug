@@ -7,28 +7,20 @@
 #include "Fog/NarrowCast.h"
 #include "D2R/Records.h"
 #include "D2Client/UnitPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
-struct Object_1403837F0;
 struct Object_140391BE0;
-struct Object_1403A8960;
 struct Object_14049B0E0;
-struct Object_14049B390;
-struct Object_14049B5D0;
 struct Object_14049B7B0;
-struct Object_14049C1C0;
-struct Object_14049C2F0;
 struct Object_14049C2F0_1;
-struct Object_14049C2F0_2;
 struct Object_14049CDE0;
 struct Object_14049CF60;
 struct Object_14049D850;
 struct Object_14049D850_1;
-struct Object_140520030;
-struct Object_140703D90;
 struct Object_14090BC00;
 struct Object_1409D5AE0;
 struct Object_1409E8A10;
@@ -37,7 +29,6 @@ struct Object_1409E96E0;
 struct Object_140A6CA10;
 struct Object_140A70680;
 struct Object_140A74310;
-struct Object_142A47E70;
 struct UNIT_UNITMODE_UpdateUnitPath;
 struct sub_0000000140388900_UniquePtr;
 
@@ -55,16 +46,6 @@ struct Object_14049B0E0
     int n28;                                // 0x28
     char _unk0x2C[0xC];
 };
-struct Object_14049B390
-{
-    char _unk0x00[0x18];
-    float f18;                          // 0x18
-};
-struct Object_14049B5D0
-{
-    char _unk0x00[0x18];
-    float f18;                          // 0x18
-};
 struct Object_14049B7B0
 {
     long long n00;                      // 0x00
@@ -74,31 +55,8 @@ struct Object_14049B7B0
     int n20;                            // 0x20
     char _unk0x24[0x14];
 };
-struct Object_14049C1C0
-{
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-};
-struct Object_14049C2F0
-{
-    char _unk0x00[0x15E];
-    unsigned char n15E;                 // 0x15E
-};
 struct Object_14049C2F0_1
 {
-};
-struct Object_14049C2F0_2
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x4];
-    int n08;                            // 0x08
-    char _unk0x0C[0x4];
-    int n10;                            // 0x10
-    char _unk0x14[0x4];
-    int n18;                            // 0x18
-    char _unk0x1C[0x4];
-    int n20;                            // 0x20
-    char _unk0x24[0x14];
 };
 struct Object_14049CDE0
 {
@@ -137,7 +95,6 @@ extern char g_0000000149D2C138[];   // 0x0000000149D2C138
 // iblis: differs this file reads it as another type
 extern Object_14049CDE0 g_0000000145BF65A0[];   // 0x0000000145BF65A0
 extern D2DrlgActStrc* gpGlobal_007A0634;   // 0x0000000149D2BA98
-
 
 
 static int UNITMODE_IsTargetInRange(UNIT* pArg1, UNIT* pArg2, int nArg3);
@@ -286,7 +243,7 @@ bool sub_000000014049B330(UNIT* pArg1)
 void sub_000000014049B390(void* pArg1)
 {
 #line 450 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp"
-    BC_ASSERT_TEXT(((Object_14049B390*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->f18 == 1.0f, "sgpGame->rTimeScale == 1.0f");
+    BC_ASSERT_TEXT(((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->f18 == 1.0f, "sgpGame->rTimeScale == 1.0f");
     UNIT* pLocal1 = (UNIT*)pArg1;
     void* pLocal2 = UnitGetControl(UnitGetControlIndex());
     if (pLocal2 != pArg1 && sub_00000001409F4400(pLocal1))
@@ -346,7 +303,7 @@ void sub_000000014049B390(void* pArg1)
 void sub_000000014049B5D0(UNIT* pArg1)
 {
 #line 530 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp"
-    BC_ASSERT_TEXT(1.0f > ((Object_14049B5D0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->f18, "sgpGame->rTimeScale < 1.0f");
+    BC_ASSERT_TEXT(1.0f > ((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->f18, "sgpGame->rTimeScale < 1.0f");
 #line 531 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp"
     BC_ASSERT_TEXT(pArg1->n18C, "hUnit->tSimulationStateCopy.bInitialized");
     sub_00000001405F1D90(pArg1, sub_0000000140369130());
@@ -446,7 +403,7 @@ void UNITMODE_DoUnitAction(int nArg1, void* pArg2, int nArg3, int nArg4)
                 }
                 else
                 {
-                    if (sub_0000000142A47E70((Object_142A47E70*)sub_00000001404528A0()) && ITEMSGetType(pLocal5) == 4 && (sub_000000014049F4B0((UNIT*)pArg2) != nArg4 || sub_000000014049F3C0((UNIT*)pArg2) != 4))
+                    if (sub_0000000142A47E70((Object_14044F180*)sub_00000001404528A0()) && ITEMSGetType(pLocal5) == 4 && (sub_000000014049F4B0((UNIT*)pArg2) != nArg4 || sub_000000014049F3C0((UNIT*)pArg2) != 4))
                     {
                         nLocal2 = 1;
                     }
@@ -659,14 +616,14 @@ int sub_000000014049C1C0(int nArg1, UNIT* hUnit, Object_14049C1C0* pArg3, int nA
     case 0:
         return sub_00000001404A1AD0(nArg1, hUnit, (Object_1404A3D30*)pArg3, nArg4);
     case 1:
-        sub_0000000140611CB0(nArg1, pLocal1, (Object_140611CB0_1*)pArg3, nArg5);
+        sub_0000000140611CB0(nArg1, pLocal1, (Object_1404A2B40*)pArg3, nArg5);
         return 1;
     case 2:
         ((int(*)(int, void*, void*))sub_0000000140657530)(nArg1, pLocal1, pArg3);
         return 1;
     case 4:
-        nLocal3 = sub_0000000140382210((unsigned long long)pArg3->p08);
-        nLocal2 = sub_0000000140382210((unsigned long long)pArg3->p00);
+        nLocal3 = sub_0000000140382210((unsigned long long)(*(void **)&pArg3->n08));
+        nLocal2 = sub_0000000140382210((unsigned long long)(*(void **)&pArg3->n00));
         sub_000000014064A810(nArg1, pLocal1, nLocal2, nLocal3);
         return 1;
     }
@@ -689,7 +646,7 @@ void UNITMODE_InteractWithUnit(unsigned short nArg1, int nArg2)
     {
     case 2:
     {
-        if (((Object_14049C2F0*)sub_0000000140A82780(nLocal4, UnitGetClassEx((UNIT*)pLocal2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp", 589)))->n15E == 46 && !sub_00000001419FC520(4))
+        if (((Object_14039D3B0*)sub_0000000140A82780(nLocal4, UnitGetClassEx((UNIT*)pLocal2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp", 589)))->n15E == 46 && !sub_00000001419FC520(4))
         {
             UNITSND_PlayPlayerSpeech(pLocal1, 20);
             return;
@@ -702,7 +659,7 @@ void UNITMODE_InteractWithUnit(unsigned short nArg1, int nArg2)
             int nLocal7 = UnitGetGameY((UNIT*)pLocal2);
             int nLocal8 = UnitGetGameX((UNIT*)pLocal2);
             UNITS_UpdateDirectionAndSpeed((UNIT*)pLocal1, nLocal8, nLocal7);
-                Object_14049C2F0_2 tLocal9;
+                Object_1404A2B40 tLocal9;
             memset(&tLocal9, 0, 56);
             tLocal9.n00 = sub_00000001409D54B0(SKILLS_GetHighestLevelSkillFromUnitAndId(pLocal1, 1, 0), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp", 606);
             int nLocal10 = UnitGetClassEx((UNIT*)pLocal2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp", 608);
@@ -752,7 +709,7 @@ void UNITMODE_InteractWithUnit(unsigned short nArg1, int nArg2)
             tLocal9.n10 = nArg1;
             tLocal9.n18 = nArg2;
             tLocal9.n20 = SkillsGetLevel((UNIT*)pLocal1, (Object_1409D5AE0*)sub_00000001409D4A50(pLocal1, tLocal9.n00, tLocal9.n08), 1, 0);
-            sub_0000000140703D90((UNIT*)pLocal1, (Object_140703D90*)(&tLocal9));
+            sub_0000000140703D90((UNIT*)pLocal1, (Object_1404A2B40*)(&tLocal9));
         }
         if (sub_00000001409F8BB0((UNIT*)pLocal2) && UnitGetMode((UNIT const*)pLocal2) == 5)
         {
@@ -804,14 +761,14 @@ void UNITMODE_InteractWithUnit(unsigned short nArg1, int nArg2)
     case 4:
     {
         void* pLocal28 = sub_000000014051D4C0();
-        bool nLocal29 = sub_0000000142A47E70((Object_142A47E70*)sub_00000001404528A0()) && sub_00000001405EFB30(sub_00000001403A8960((Object_1403A8960*)pLocal28)) == pLocal2;
+        bool nLocal29 = sub_0000000142A47E70((Object_14044F180*)sub_00000001404528A0()) && sub_00000001405EFB30(sub_00000001403A8960((Object_1403A8960*)pLocal28)) == pLocal2;
 #line 692 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp"
         BC_ASSERT_TEXT((!nLocal29 || ITEMSGetType(pLocal2) == 4), "!isAutoGold || ITEMSGetType(hTarget) == ITEMTYPE_GOLD");
         if (!nLocal29)
         {
             sub_000000014049EEB0(&tLocal6, (UNIT*)pLocal1);
         }
-        if (sub_0000000140336790() && sub_0000000140520030((Object_140520030*)pLocal28, UnitGetControlIndex()) == 370)
+        if (sub_0000000140336790() && sub_0000000140520030((Object_1403A8960*)pLocal28, UnitGetControlIndex()) == 370)
         {
             void* pLocal30 = sub_0000000140A71480(pLocal1);
             if (pLocal30)

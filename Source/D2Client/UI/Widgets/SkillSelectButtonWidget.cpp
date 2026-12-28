@@ -10,6 +10,7 @@
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
@@ -28,65 +29,39 @@ struct LootFilterString;
 struct Object_140356B90;
 struct Object_140385240;
 struct Object_14038FF10;
-struct Object_14073F240_1;
 struct Object_14073F310;
-struct Object_14073F310_2;
 struct Object_14073F310_3;
-struct Object_14073F310_5;
 struct Object_14073F8F0;
 struct Object_14073F8F0_1;
-struct Object_14073F8F0_2;
 struct Object_14073FC00;
-struct Object_14073FC00_1;
-struct Object_14073FC00_2;
-struct Object_14073FC00_3;
-struct Object_14073FC00_4;
 struct Object_1407406B0;
-struct Object_1407406B0_in3FC00;
-struct Object_140740770;
-struct Object_140740770_1;
-struct Object_140740770_2;
-struct Object_140740770_3;
 struct Object_140740770_6;
-struct Object_140740770_7;
 struct Object_140740770_8;
-struct Object_140740770_9;
 struct Object_140740F40;
-struct Object_140740FA0;
 struct Object_140740FA0_1;
 struct Object_140741020;
-struct Object_140741450;
 struct Object_140741450_1;
 struct Object_1407416D0;
 struct Object_1407416D0_2;
 struct Object_1407416D0_3;
 struct Object_1407416D0_4;
-struct Object_1407416D0_5;
 struct Object_140741A80;
 struct Object_140741AD0;
-struct Object_140741AD0_in41020;
-struct Object_140741C40;
-struct Object_140741C40_1;
 struct Object_140743F90;
 struct Object_140744420;
 struct Object_140744420_1;
 struct Object_140744420_2;
 struct Object_140744710;
-struct Object_1407447A0;
 struct Object_140744820;
-struct Object_140744860;
 struct Object_140744860_1;
 struct Object_140744860_Arg2;
-struct Object_14074C0B0;
 struct Object_1408C77A0_3;
 struct Object_1409D5AE0;
 struct Object_140A6CA10;
 struct Object_1415B7850;
-struct Object_1415D8460_1;
 struct Object_1415DAAE0;
 struct Object_1415E6640;
 struct Object_1415E6640_in43FF0;
-struct Object_142A47E70;
 struct Object_143EF3760;
 struct PropertyStore;
 struct Room;
@@ -200,27 +175,14 @@ struct Interface_140740770
     virtual void vf9();
     virtual void vf10(unsigned char);
 };
-struct Object_14073F240_1
-{
-    long long _unk0x00[5];
-};
 struct Object_14073F310
 {
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
 };
-struct Object_14073F310_2
-{
-    long long _unk0x00[1];
-};
 struct Object_14073F310_3
 {
     int n00;                            // 0x00
-};
-struct Object_14073F310_5
-{
-    char _unk0x00[0x6];
-    unsigned char n06;                  // 0x06
 };
 struct Object_14073F8F0
 {
@@ -234,32 +196,10 @@ struct Object_14073F8F0_1
     unsigned char n138;                     // 0x138
     char _unk0x139[0x127];
 };
-struct Object_14073F8F0_2
-{
-    int _unk0x00;
-    int n04;                                // 0x04
-    void* _unk0x08[1];
-};
 struct Object_14073FC00
 {
     char _unk0x00[0x88];
     unsigned char n88;                      // 0x88
-};
-struct Object_14073FC00_1
-{
-    char _unk0x00[0x90];
-};
-struct Object_14073FC00_2
-{
-    char _unk0x00[0x90];
-};
-struct Object_14073FC00_3
-{
-    char _unk0x00[0x90];
-};
-struct Object_14073FC00_4
-{
-    char _unk0x00[0x90];
 };
 struct Object_1407406B0
 {
@@ -267,62 +207,7 @@ struct Object_1407406B0
     int nC08;                               // 0xC08
     int nC0C;                               // 0xC0C
 };
-struct Object_1407406B0_in3FC00
-{
-    char _unk0x00[0xB88];
-    int nB88;                               // 0xB88
-    char _unk0xB8C[0x208];
-    int nD94;                               // 0xD94
-    bool bD98;                              // 0xD98
-};
-struct Object_140740770
-{
-    char _unk0x00[0x680];
-    unsigned char n680;                 // 0x680
-    char _unk0x681[0x167];
-    unsigned char n7E8;                 // 0x7E8
-    char _unk0x7E9[0x3];
-    unsigned char n7EC;                 // 0x7EC
-    char _unk0x7ED[0x39B];
-    int nB88;                           // 0xB88
-    unsigned char nB8C;                 // 0xB8C
-    char _unk0xB8D[0xF];
-    unsigned char nB9C;                 // 0xB9C
-    char _unk0xB9D[0xF];
-    unsigned char nBAC;                 // 0xBAC
-    char _unk0xBAD[0xF];
-    unsigned char nBBC;                 // 0xBBC
-    char _unk0xBBD[0xF];
-    unsigned char nBCC;                 // 0xBCC
-    char _unk0xBCD[0xF];
-    unsigned char nBDC;                 // 0xBDC
-    char _unk0xBDD[0x1B];
-    void* pBF8;                         // 0xBF8
-    char _unk0xC00[0x8];
-    int nC08;                           // 0xC08
-    int nC0C;                           // 0xC0C
-    int nC10;                           // 0xC10
-    int nC14;                           // 0xC14
-    char _unk0xC18[0x17C];
-    int nD94;                           // 0xD94
-};
-struct Object_140740770_1
-{
-    long long _unk0x00[2];
-};
-struct Object_140740770_2
-{
-    int n00;                            // 0x00
-};
-struct Object_140740770_3
-{
-    int n00;                            // 0x00
-};
 struct Object_140740770_6
-{
-    long long _unk0x00[5];
-};
-struct Object_140740770_7
 {
     long long _unk0x00[5];
 };
@@ -330,21 +215,11 @@ struct Object_140740770_8
 {
     void* _unk0x00[2];
 };
-struct Object_140740770_9
-{
-    char _unk0x00[0x6];
-    unsigned char n06;                  // 0x06
-};
 struct Object_140740F40
 {
     char _unk0x00[0xC08];
     int nC08;                               // 0xC08
     int nC0C;                               // 0xC0C
-};
-struct Object_140740FA0
-{
-    char _unk0x00[0xBF0];
-    Object_140740FA0_1* pBF0;               // 0xBF0
 };
 struct Object_140740FA0_1
 {
@@ -363,12 +238,6 @@ struct Object_140740FA0_1
 struct Object_140741020
 {
     char _unk0x00[0x10];
-};
-struct Object_140741450
-{
-    char _unk0x00[0xC08];
-    int nC08;                               // 0xC08
-    int nC0C;                               // 0xC0C
 };
 struct Object_140741450_1
 {
@@ -395,10 +264,6 @@ struct Object_1407416D0
 struct Object_1407416D0_4
 {
 };
-struct Object_1407416D0_5
-{
-    int n00;                            // 0x00
-};
 struct Object_140741A80
 {
     char _unk0x00[0x28];
@@ -413,29 +278,6 @@ struct Object_140741AD0
     int nC18;                               // 0xC18
     char _unk0xC1C[0x17C];
     unsigned char nD98;                     // 0xD98
-};
-#pragma pack(push, 1)
-struct Object_140741AD0_in41020
-{
-    char _unk0x00[0x680];
-    unsigned char n680;                     // 0x680
-    char _unk0x681[0x50B];
-    Object_140741020 tB8C;                  // 0xB8C
-    char _unk0xB9C[0x40];
-    Object_140741020 tBDC;                  // 0xBDC
-    char _unk0xBEC[0x1C];
-    int nC08;                               // 0xC08
-    int nC0C;                               // 0xC0C
-    int nC10;                               // 0xC10
-    int nC14;                               // 0xC14
-};
-#pragma pack(pop)
-struct Object_140741C40
-{
-    char _unk0x00[0xBF0];
-    Object_140741C40_1* pBF0;               // 0xBF0
-    char _unk0xBF8[0x18];
-    int nC10;                               // 0xC10
 };
 struct Object_140741C40_1
 {
@@ -482,16 +324,6 @@ struct Object_140744710
 
     Object_140744710(void* pFirst, void* pSecond);   // 0x000000014073EEF0
 };
-struct Object_1407447A0
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                      // 0x88
-    char _unk0x89[0x16D];
-    unsigned char n1F6;                     // 0x1F6
-    unsigned char n1F7;                     // 0x1F7
-    char _unk0x1F8[0x8];
-    unsigned char n200;                     // 0x200
-};
 struct Object_140744820
 {
     char _unk0x00[0x7C0];
@@ -501,13 +333,6 @@ struct Object_140744860_1
 {
     char _unk0x00[0x10];
 };
-#pragma pack(push, 1)
-struct Object_140744860
-{
-    char _unk0x00[0x9C];
-    Object_140744860_1 t9C;                 // 0x9C
-};
-#pragma pack(pop)
 struct Object_140744860_Arg2
 {
     char _unk0x00[0x10];
@@ -655,7 +480,7 @@ void sub_000000014073F310(SkillSelectButtonWidget* pThis)
             sub_00000001415DAB10((D2ButtonWidgetStrc*)pThis);
         }
         void* pLocal3 = 0;
-        Object_14073F310_2 tLocal4;
+        Object_140528FD0 tLocal4;
         sub_000000014052F320(&tLocal4);
         void* pLocal5 = UnitGetControl(UnitGetControlIndex());
         if (pLocal5)
@@ -704,7 +529,7 @@ void sub_000000014073F310(SkillSelectButtonWidget* pThis)
             if (pLocal3 && SkillsGetLevel((UNIT*)pLocal5, (Object_1409D5AE0*)pLocal3, 1, 0) <= 0)
             {
                 sub_00000001409D4AC0_Forward((UNIT*)pLocal5, sub_00000001409D54B0(pLocal3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectButtonWidget.cpp", 233), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectButtonWidget.cpp", 233);
-                if (sub_0000000140741450((Object_140741450*)pThis, 0, 0))
+                if (sub_0000000140741450((Object_140533780*)pThis, 0, 0))
                 {
                     SKILLS_SetLeftActiveSkill((UNIT*)pLocal5, 0, -1);
                     pLocal3 = UNITS_GetLeftSkill((UNIT*)pLocal5);
@@ -716,7 +541,7 @@ void sub_000000014073F310(SkillSelectButtonWidget* pThis)
                 }
             }
         }
-        sub_0000000140740770((Object_140740770*)pThis, pLocal3, (unsigned char)sub_0000000140741450((Object_140741450*)pThis, pLocal3, pThis->m_side));
+        sub_0000000140740770((Object_140533780*)pThis, pLocal3, (unsigned char)sub_0000000140741450((Object_140533780*)pThis, pLocal3, pThis->m_side));
         if (sub_00000001407440D0(&tLocal4))
         {
             pThis->nC08 = ((Object_14073F310_3*)sub_00000001407440F0(&tLocal4))->n00;
@@ -724,7 +549,7 @@ void sub_000000014073F310(SkillSelectButtonWidget* pThis)
             D2SkillsTxt* pLocal10 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal2, pThis->nC08);
             if (pLocal10)
             {
-                Object_14073F310_5* pLocal11 = (Object_14073F310_5*)sub_000000014038E6C0(nLocal2, pLocal10->n00);
+                Object_1407054E0* pLocal11 = (Object_1407054E0*)sub_000000014038E6C0(nLocal2, pLocal10->n00);
                 if (pLocal11)
                 {
                     sub_0000000140741AD0((Object_140741AD0*)pThis, (unsigned char)pLocal11->n06, pLocal11->n06 + 1);
@@ -784,14 +609,14 @@ void sub_000000014073F8F0(SkillSelectButtonWidget* pThis)
             sub_000000014040DFB0(&tLocal12);
             tLocal12.nA0 = pThis->nC14;
             tLocal12.n138 = pThis->m_tooltipIsTopAligned;
-            Object_14073F8F0_2 tLocal13;
+            D2RectStrc tLocal13;
             sub_000000014069E3F0(pThis, &tLocal13);
             float fLocal14 = (float)pThis->m_tooltipPadding;
-            tLocal13.n04 += (int)(fLocal14 * sub_000000014069E380((Object_14069E330*)pThis));
-            Object_14073F8F0_2 tLocal15;
+            tLocal13.nB += (int)(fLocal14 * sub_000000014069E380((Object_14069E330*)pThis));
+            D2RectStrc tLocal15;
             tLocal15 = tLocal13;
             void* pLocal16 = c_str(&tLocal11);
-            Object_14073F8F0_2 tLocal17;
+            D2RectStrc tLocal17;
             tLocal17 = tLocal15;
             sub_000000014158FB40(pLocal16, &tLocal17, &tLocal12, g_0000000145C83C15);
             ((void(*)(Buffer&))FreeBuffer)(tLocal11);
@@ -806,34 +631,34 @@ void sub_000000014073FC00(SkillSelectButtonWidget* pThis, Object_14073FC00* pArg
 {
     unsigned char nLocal1 = 0;
     Object_14073FC00* pLocal2 = pArg2;
-    Object_14073FC00_1 tLocal3;
+    Object_140365B90 tLocal3;
     if (sub_00000001403670A0(pLocal2, sub_000000014035B680_Arg(&tLocal3, (void*)"InputMessage", (void*)12)))
     {
-        Object_14073FC00_2 tLocal4;
+        Object_140365B90 tLocal4;
         void* pLocal5;
-        if ((pLocal5 = &pArg2->n88, sub_00000001403670A0(pLocal5, sub_000000014035B680_Arg(&tLocal4, (void*)"BindingDown", (void*)11))) && ((Object_1407406B0_in3FC00*)pThis)->nB88 == 0)
+        if ((pLocal5 = &pArg2->n88, sub_00000001403670A0(pLocal5, sub_000000014035B680_Arg(&tLocal4, (void*)"BindingDown", (void*)11))) && ((Object_140533780*)pThis)->nB88 == 0)
         {
-            if (sub_00000001415E72B0(((Object_1407406B0_in3FC00*)pThis)))
+            if (sub_00000001415E72B0(((Object_140533780*)pThis)))
             {
                 int nLocal6;
-                if (sub_00000001407406B0((Object_1407406B0*)((Object_1407406B0_in3FC00*)pThis), (nLocal6 = *(int*)sub_0000000140699560(pArg2), sub_00000001404D2280(nLocal6))))
+                if (sub_00000001407406B0((Object_1407406B0*)((Object_140533780*)pThis), (nLocal6 = *(int*)sub_0000000140699560(pArg2), sub_00000001404D2280(nLocal6))))
                     sub_000000014158F900();
                 return;
             }
         }
-        else if (((Object_1407406B0_in3FC00*)pThis)->nB88 == 3)
+        else if (((Object_140533780*)pThis)->nB88 == 3)
         {
-            Object_14073FC00_3 tLocal7;
-            Object_14073FC00_4 tLocal8;
+            Object_140365B90 tLocal7;
+            Object_140365B90 tLocal8;
             void* pLocal9;
             void* pLocal10;
             int nLocal11;
-            if (((pLocal10 = &pArg2->n88, sub_00000001403670A0(pLocal10, sub_000000014035B680_Arg(&tLocal8, (void*)"BindingDown", (void*)11))) || (pLocal9 = &pArg2->n88, sub_00000001403670A0(pLocal9, sub_000000014035B680_Arg(&tLocal7, (void*)"BindingUp", (void*)9)))) && ((Object_1407406B0_in3FC00*)pThis)->nD94 == (nLocal11 = *(int*)sub_0000000140699560(pArg2), sub_00000001404D2280(nLocal11)))
+            if (((pLocal10 = &pArg2->n88, sub_00000001403670A0(pLocal10, sub_000000014035B680_Arg(&tLocal8, (void*)"BindingDown", (void*)11))) || (pLocal9 = &pArg2->n88, sub_00000001403670A0(pLocal9, sub_000000014035B680_Arg(&tLocal7, (void*)"BindingUp", (void*)9)))) && ((Object_140533780*)pThis)->nD94 == (nLocal11 = *(int*)sub_0000000140699560(pArg2), sub_00000001404D2280(nLocal11)))
             {
-                ((Object_1407406B0_in3FC00*)pThis)->bD98 = !((Object_1407406B0_in3FC00*)pThis)->bD98;
+                ((Object_140533780*)pThis)->bD98 = !((Object_140533780*)pThis)->bD98;
                 nLocal1 = 1;
             }
-            if (sub_00000001415E72B0(((Object_1407406B0_in3FC00*)pThis)))
+            if (sub_00000001415E72B0(((Object_140533780*)pThis)))
                 nLocal1 = 1;
         }
     }
@@ -913,7 +738,7 @@ bool sub_00000001407406B0(Object_1407406B0* pArg1, int nArg2)
     bool bLocal1 = false;
     if (nArg2 >= 0 && sub_0000000140741610(pArg1->nC08))
     {
-        bool bLocal2 = sub_0000000140741450((Object_140741450*)pArg1, nullptr, 0);
+        bool bLocal2 = sub_0000000140741450((Object_140533780*)pArg1, nullptr, 0);
         void* pLocal3 = sub_000000014051D4C0();
         int nLocal4 = pArg1->nC08;
         if (sub_000000014051EE80(pLocal3, nLocal4))
@@ -925,7 +750,7 @@ bool sub_00000001407406B0(Object_1407406B0* pArg1, int nArg2)
 }
 
 // 0x0000000140740770
-bool sub_0000000140740770(Object_140740770* pArg1, void* pArg2, unsigned char nArg3)
+bool sub_0000000140740770(Object_140533780* pArg1, void* pArg2, unsigned char nArg3)
 {
     pArg1->nC08 = -1;
     pArg1->nC0C = -1;
@@ -934,11 +759,11 @@ bool sub_0000000140740770(Object_140740770* pArg1, void* pArg2, unsigned char nA
     if (!pLocal1 || !pArg2)
     {
         void* pLocal2 = &pArg1->n680;
-        ((void(*)(Object_140744860*, Object_140740770_1))sub_0000000140744860)((Object_140744860*)pLocal2, *(Object_140740770_1*)(&pArg1->nBDC));
-        int nX = (((Object_140740770_2*)sub_0000000140618580((Object_140618580*)(&pArg1->n7E8), (Object_140618580_1*)(&pArg1->n7EC)))->n00);
-        int nY = (((Object_140740770_3*)bcMax((int*)(&pArg1->n7E8), (int*)(&pArg1->n7EC)))->n00);
+        ((void(*)(Object_140533780*, Object_140740770_1))sub_0000000140744860)((Object_140533780*)pLocal2, *(Object_140740770_1*)(&pArg1->nBDC));
+        int nX = (((Object_140616340_4*)sub_0000000140618580((Object_140618580*)(&pArg1->n7E8), (Object_140618580_1*)(&pArg1->n7EC)))->n00);
+        int nY = (((Object_1404A0B50_5*)bcMax((int*)(&pArg1->n7E8), (int*)(&pArg1->n7EC)))->n00);
         sub_0000000140741AD0((Object_140741AD0*)pArg1, nX, nY);
-        sub_0000000140741C40((Object_140741C40*)pArg1);
+        sub_0000000140741C40((Object_140533780*)pArg1);
         return false;
     }
     D2SkillsTxt* pLocal5 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pArg2);
@@ -949,7 +774,7 @@ bool sub_0000000140740770(Object_140740770* pArg1, void* pArg2, unsigned char nA
         return false;
     }
     unsigned char nLocal6 = UnitGetGameVersion((UNIT const*)pLocal1);
-    Object_140740770_9* pLocal7 = (Object_140740770_9*)sub_000000014038E6C0(nLocal6, pLocal5->n00);
+    Object_1407054E0* pLocal7 = (Object_1407054E0*)sub_000000014038E6C0(nLocal6, pLocal5->n00);
     if (!pLocal7)
     {
 #line 556 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectButtonWidget.cpp"
@@ -1004,7 +829,7 @@ bool sub_0000000140740770(Object_140740770* pArg1, void* pArg2, unsigned char nA
         pArg1->nC10 = sub_00000001409D7780(pArg2);
     }
     int nLocal12 = pLocal5->n00;
-    sub_0000000140741C40((Object_140741C40*)pArg1);
+    sub_0000000140741C40((Object_140533780*)pArg1);
     if (pArg1->pBF8)
     {
         int nLocal13 = sub_00000001404D2370(nArg3, nLocal12, nLocal11);
@@ -1019,7 +844,7 @@ bool sub_0000000140740770(Object_140740770* pArg1, void* pArg2, unsigned char nA
             {
                 if (UISystem::GetRenderingToHD())
                 {
-                    Object_140740770_7 tLocal16;
+                    D2StringStrc tLocal16;
                     String_000000014005D040(&tLocal15, sub_000000014051EA30(&tLocal16, nLocal13, 1));
                     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal16));
                 }
@@ -1044,7 +869,7 @@ bool sub_0000000140740770(Object_140740770* pArg1, void* pArg2, unsigned char nA
                 void* pLocal18 = pArg1->pBF8;
                 Object_140740770_8 tLocal19;
                 ((sub_00000001403C03E0_Pair*)(&tLocal15))->Make(&tLocal19);
-                sub_00000001415D8460((Object_1415D8460_1*)pLocal18, &tLocal19);
+                sub_00000001415D8460((Object_140533780*)pLocal18, &tLocal19);
             }
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal15));
         }
@@ -1058,7 +883,7 @@ bool sub_0000000140740770(Object_140740770* pArg1, void* pArg2, unsigned char nA
     sub_0000000140741A80((sub_00000001415FBD30_Object*)pArg1, SKILLS_GetClassIdFromSkillId(nLocal6, pArg1->nC08));
     sub_0000000140741AD0((Object_140741AD0*)pArg1, (unsigned char)pLocal7->n06, pLocal7->n06 + 1);
     void* pLocal20 = &pArg1->n680;
-    ((void(*)(Object_140744860*, Object_140740770_1))sub_0000000140744860)((Object_140744860*)pLocal20, tLocal9);
+    ((void(*)(Object_140533780*, Object_140740770_1))sub_0000000140744860)((Object_140533780*)pLocal20, tLocal9);
     return true;
 }
 
@@ -1083,15 +908,15 @@ void sub_0000000140740FA0(SkillSelectButtonWidget* pThis)
 // 0x0000000140741020
 void sub_0000000140741020(Object_140741AD0* pArg1, int nArg2)
 {
-    ((Object_140741AD0_in41020*)pArg1)->nC08 = nArg2;
-    ((Object_140741AD0_in41020*)pArg1)->nC0C = -1;
-    ((void*(*)(void*, int))sub_0000000140741A80)(((Object_140741AD0_in41020*)pArg1), 8);
-    ((Object_140741AD0_in41020*)pArg1)->nC10 = 0;
+    ((Object_140533780*)pArg1)->nC08 = nArg2;
+    ((Object_140533780*)pArg1)->nC0C = -1;
+    ((void*(*)(void*, int))sub_0000000140741A80)(((Object_140533780*)pArg1), 8);
+    ((Object_140533780*)pArg1)->nC10 = 0;
     UNIT* pLocal1;
     switch (nArg2)
     {
     case 359:
-        sub_0000000140741AD0((Object_140741AD0*)((Object_140741AD0_in41020*)pArg1), 18, 19);
+        sub_0000000140741AD0((Object_140741AD0*)((Object_140533780*)pArg1), 18, 19);
         pLocal1 = UnitGetControl(UnitGetControlIndex());
         if (pLocal1)
         {
@@ -1099,68 +924,68 @@ void sub_0000000140741020(Object_140741AD0* pArg1, int nArg2)
             if (pLocal2)
             {
                 int nLocal3 = sub_00000001409D7780(pLocal2);
-                int nLocal4 = ((Object_140741AD0_in41020*)pArg1)->nC10;
-                ((Object_140741AD0_in41020*)pArg1)->nC10 = nLocal4 + nLocal3;
+                int nLocal4 = ((Object_140533780*)pArg1)->nC10;
+                ((Object_140533780*)pArg1)->nC10 = nLocal4 + nLocal3;
             }
             void* pLocal5 = sub_00000001409D4A50(pLocal1, 220, -1);
             if (pLocal5)
             {
                 int nLocal6 = sub_00000001409D7780(pLocal5);
-                int nLocal7 = ((Object_140741AD0_in41020*)pArg1)->nC10;
-                ((Object_140741AD0_in41020*)pArg1)->nC10 = nLocal7 + nLocal6;
+                int nLocal7 = ((Object_140533780*)pArg1)->nC10;
+                ((Object_140533780*)pArg1)->nC10 = nLocal7 + nLocal6;
             }
         }
         break;
     case 357:
-        sub_0000000140741AD0((Object_140741AD0*)((Object_140741AD0_in41020*)pArg1), 20, 21);
+        sub_0000000140741AD0((Object_140741AD0*)((Object_140533780*)pArg1), 20, 21);
         break;
     case 358:
-        sub_0000000140741AD0((Object_140741AD0*)((Object_140741AD0_in41020*)pArg1), 22, 23);
+        sub_0000000140741AD0((Object_140741AD0*)((Object_140533780*)pArg1), 22, 23);
         break;
     case 360:
-        sub_0000000140741AD0((Object_140741AD0*)((Object_140741AD0_in41020*)pArg1), 24, 25);
+        sub_0000000140741AD0((Object_140741AD0*)((Object_140533780*)pArg1), 24, 25);
         break;
     case 361:
-        sub_0000000140741AD0((Object_140741AD0*)((Object_140741AD0_in41020*)pArg1), 30, 31);
+        sub_0000000140741AD0((Object_140741AD0*)((Object_140533780*)pArg1), 30, 31);
         break;
     case 362:
-        sub_0000000140741AD0((Object_140741AD0*)((Object_140741AD0_in41020*)pArg1), 32, 33);
+        sub_0000000140741AD0((Object_140741AD0*)((Object_140533780*)pArg1), 32, 33);
         break;
     case 363:
-        sub_0000000140741AD0((Object_140741AD0*)((Object_140741AD0_in41020*)pArg1), 34, 35);
+        sub_0000000140741AD0((Object_140741AD0*)((Object_140533780*)pArg1), 34, 35);
         break;
     case 364:
-        sub_0000000140741AD0((Object_140741AD0*)((Object_140741AD0_in41020*)pArg1), 36, 37);
+        sub_0000000140741AD0((Object_140741AD0*)((Object_140533780*)pArg1), 36, 37);
         break;
     case 370:
-        sub_0000000140741AD0((Object_140741AD0*)((Object_140741AD0_in41020*)pArg1), 38, 39);
+        sub_0000000140741AD0((Object_140741AD0*)((Object_140533780*)pArg1), 38, 39);
     }
-    sub_0000000140741C40((Object_140741C40*)((Object_140741AD0_in41020*)pArg1));
+    sub_0000000140741C40((Object_140533780*)((Object_140533780*)pArg1));
     bool bLocal8 = false;
     if (nArg2 == 359)
     {
         UNIT* pLocal9 = UnitGetControl(UnitGetControlIndex());
         ROOM* pLocal10 = UnitGetRoom(pLocal9);
-        bLocal8 = ((Object_140741AD0_in41020*)pArg1)->nC10 == 0 || pLocal10 && DungeonTestRoomTown((Room*)pLocal10);
+        bLocal8 = ((Object_140533780*)pArg1)->nC10 == 0 || pLocal10 && DungeonTestRoomTown((Room*)pLocal10);
     }
     TargetingController* pLocal11 = (TargetingController*)sub_00000001403A8AB0(sub_000000014051D4C0());
     Object_140741020 tLocal12;
     if (!pLocal11->SkillCanTarget(nArg2) || bLocal8)
     {
-        tLocal12 = ((Object_140741AD0_in41020*)pArg1)->tBDC;
-        ((Object_140741AD0_in41020*)pArg1)->nC14 = 1;
+        tLocal12 = (*(Object_140741020*)&((Object_140533780*)pArg1)->nBDC);
+        ((Object_140533780*)pArg1)->nC14 = 1;
     }
     else
     {
-        tLocal12 = ((Object_140741AD0_in41020*)pArg1)->tB8C;
-        ((Object_140741AD0_in41020*)pArg1)->nC14 = 0;
+        tLocal12 = (*(Object_140741020*)&((Object_140533780*)pArg1)->nB8C);
+        ((Object_140533780*)pArg1)->nC14 = 0;
     }
-    Object_140744860* pLocal13 = (Object_140744860*)(&((Object_140741AD0_in41020*)pArg1)->n680);
-    ((void(*)(Object_140744860*, Object_140744860_Arg2))sub_0000000140744860)(pLocal13, *(Object_140744860_Arg2*)(&tLocal12));
+    Object_140533780* pLocal13 = (Object_140533780*)(&((Object_140533780*)pArg1)->n680);
+    ((void(*)(Object_140533780*, Object_140744860_Arg2))sub_0000000140744860)(pLocal13, *(Object_140744860_Arg2*)(&tLocal12));
 }
 
 // 0x0000000140741450
-bool sub_0000000140741450(Object_140741450* pArg1, void* pArg2, int nArg3)
+bool sub_0000000140741450(Object_140533780* pArg1, void* pArg2, int nArg3)
 {
     if (sub_0000000140336790() && (pArg1->nC08 == 358 || pArg1->nC08 == 357 || pArg1->nC08 == 370))
         return true;
@@ -1209,7 +1034,7 @@ void sub_00000001407416D0(SkillSelectButtonWidget* pThis, void* pArg2, D2SkillSt
     int nLocal2 = 0;
     unsigned char nLocal3 = (*(Object_1407416D0**)&pArg3->pSkillsTxt)->a24[2] & ((int*)gdwBitMasks)[0] ? true : false;
     bool nLocal4 = (short)((unsigned short*)(&(*(Object_1407416D0**)&pArg3->pSkillsTxt)->a44[0]))[0] > 0 || (short)((unsigned short*)(&(*(Object_1407416D0**)&pArg3->pSkillsTxt)->a38[0]))[0] > 0;
-    if (((UISystem::GetRenderingToHD() && sub_0000000142A47E70((Object_142A47E70*)sub_00000001404522B0())) || nLocal1 == 2 || nLocal1 == 4) && !nLocal3 && nLocal4 && sub_00000001409D8560(pArg2, pArg3))
+    if (((UISystem::GetRenderingToHD() && sub_0000000142A47E70((Object_14044F180*)sub_00000001404522B0())) || nLocal1 == 2 || nLocal1 == 4) && !nLocal3 && nLocal4 && sub_00000001409D8560(pArg2, pArg3))
     {
         void* pLocal5 = UnitGetInventoryEx((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectButtonWidget.cpp", 85);
         if (pLocal5)
@@ -1253,7 +1078,7 @@ void sub_00000001407416D0(SkillSelectButtonWidget* pThis, void* pArg2, D2SkillSt
                     {
                         int nLocal9 = sub_0000000140744200(&tLocal8, pLocal7);
                         int nLocal10 = sub_0000000140744200(&tLocal8, pLocal6);
-                        nLocal2 = ((Object_1407416D0_5*)sub_0000000140618580((Object_140618580*)(&nLocal10), (Object_140618580_1*)(&nLocal9)))->n00;
+                        nLocal2 = ((Object_140616340_4*)sub_0000000140618580((Object_140618580*)(&nLocal10), (Object_140618580_1*)(&nLocal9)))->n00;
                     }
                     break;
                 }
@@ -1308,14 +1133,14 @@ void sub_0000000140741AD0(Object_140741AD0* pArg1, int nArg2, int nArg3)
 }
 
 // 0x0000000140741C40
-void* sub_0000000140741C40(Object_140741C40* pArg1)
+void* sub_0000000140741C40(Object_140533780* pArg1)
 {
     if (pArg1->pBF0)
     {
         pArg1->pBF0->Slot10(pArg1->nC10 > 0 ? true : false);
         if (pArg1->nC10 > 0)
         {
-            void* pLocal1 = sub_00000001407447A0((Object_1407447A0*)(pArg1->pBF0));
+            void* pLocal1 = sub_00000001407447A0((Object_140533780*)(pArg1->pBF0));
             int nLocal2 = pArg1->nC10;
             return sub_00000001404109E0(pLocal1, (void*)"%d", nLocal2);
         }
@@ -1407,9 +1232,9 @@ bool sub_0000000140744780(FocusableWidget* pThis)
 }
 
 // 0x00000001407447A0
-void* sub_00000001407447A0(Object_1407447A0* pArg1)
+void* sub_00000001407447A0(Object_140533780* pArg1)
 {
-    return pArg1->n1F6 && pArg1->n1F7 ? &pArg1->n200 : &pArg1->n88;
+    return pArg1->n1F6 && pArg1->n1F7 ? (unsigned char*)&pArg1->p200 : &pArg1->n88;
 }
 
 // 0x0000000140744820
@@ -1419,9 +1244,9 @@ void* sub_0000000140744820(Object_140744820* pArg1, void* pArg2)
 }
 
 // 0x0000000140744860
-void sub_0000000140744860(Object_140744860* pArg1, Object_140744860_1* pArg2)
+void sub_0000000140744860(Object_140533780* pArg1, Object_140744860_1* pArg2)
 {
-    pArg1->t9C = *pArg2;
+    (*(Object_140744860_1*)&pArg1->a9C) = *pArg2;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001407444E0, 0x0000000140744550, 0x00000001407445C0, 0x0000000140744630

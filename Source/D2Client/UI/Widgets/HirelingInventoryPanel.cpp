@@ -10,6 +10,7 @@
 #include "D2R/Records.h"
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
@@ -37,13 +38,7 @@ struct Object_14040D610;
 struct Object_14069E520;
 struct Object_1409D5AE0;
 struct Object_1415B16D0;
-struct Object_1415D8460_1;
-struct Object_143F52FE0;
-struct Object_143F53000;
-struct Object_143F83F70;
-struct Object_143F83F70_1;
 struct Object_143F83F70_2;
-struct Object_143F83F70_3;
 struct Object_143F83F70_4;
 struct Object_143F841D0;
 struct Object_143F841D0_1;
@@ -67,20 +62,13 @@ struct Object_143F84AC0_9;
 struct Object_143F86570;
 struct Object_143F86570_1;
 struct Object_143F86750_1;
-struct Object_143F86750_2;
-struct Object_143F86990_10;
 struct Object_143F86990_11;
-struct Object_143F86990_12;
-struct Object_143F86990_1;
-struct Object_143F86990_2;
 struct Object_143F86990_3;
 struct Object_143F86990_4;
 struct Object_143F86990_5;
 struct Object_143F86990_6;
-struct Object_143F86990_7;
 struct Object_143F86990_8;
 struct Object_143F86990_9;
-struct Object_143F87090;
 struct Object_143F87130;
 struct Object_143F88340;
 struct StringView_1406013D0;
@@ -315,13 +303,19 @@ struct Object_140356B90
 {
     char _unk0x00[0x120];
 };
-struct Object_143F83F70
+struct Object_143F86990_9
 {
-    char _unk0x00[0x90];
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    int n10;                                // 0x10
+    int n14;                                // 0x14
 };
-struct Object_143F83F70_1
+struct Object_143F86750_1
 {
-    char _unk0x00[0x90];
+    int n00;                                // 0x00
+    unsigned char n04;                      // 0x04
+    char _unk0x05[0x3];
+    unsigned char n08;                      // 0x08
 };
 struct Object_143F83F70_2
 {
@@ -330,12 +324,6 @@ struct Object_143F83F70_2
     int n08;                                // 0x08
     char _unk0x0C[0x4];
     int n10;                                // 0x10
-};
-struct Object_143F83F70_3
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x87];
-    unsigned char n88;                      // 0x88
 };
 struct Object_143F83F70_4
 {
@@ -454,39 +442,9 @@ struct Object_143F86570_1
     virtual void Slot9(bool);
     virtual void Slot10(bool);
 };
-struct Object_143F86750_1
-{
-    int _unk0x00[3];
-};
-struct Object_143F86750_2
-{
-    int n00;                            // 0x00
-    unsigned char n04;                  // 0x04
-    char _unk0x05[0x3];
-    unsigned char n08;                  // 0x08
-};
-struct Object_143F86990_1
-{
-    void* _unk0x00[2];
-};
-struct Object_143F86990_10
-{
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-};
 struct Object_143F86990_11
 {
     void* _unk0x00[2];
-};
-struct Object_143F86990_12
-{
-    void* _unk0x00[5];
-};
-struct Object_143F86990_2
-{
-    long long _unk0x00[2];
 };
 struct Object_143F86990_3
 {
@@ -504,23 +462,10 @@ struct Object_143F86990_6
 {
     void* _unk0x00[2];
 };
-struct Object_143F86990_7
-{
-    void* _unk0x00[5];
-};
 struct Object_143F86990_8
 {
     char _unk0x00[0x60];
     unsigned char n60;                  // 0x60
-};
-struct Object_143F86990_9
-{
-    char _unk0x00[0x18];
-};
-struct Object_143F87090
-{
-    char _unk0x00[0x7];
-    unsigned char n07;                      // 0x07
 };
 struct Object_143F87130
 {
@@ -590,13 +535,12 @@ Object_143F84AC0_11 sub_00000001416D5F80(int, int);   // 0x00000001416D5F80
 void VectorConstructorIterator(long long, long long, long long, void(*)(void*));   // 0x000000014033B950
 
 
-
 // 0x0000000143F83F70
-void sub_0000000143F83F70(HirelingInventoryPanel* pThis, Object_143F83F70_3* pArg2)
+void sub_0000000143F83F70(HirelingInventoryPanel* pThis, Object_14069B370* pArg2)
 {
     unsigned char nLocal1 = 0;
-    Object_143F83F70 tLocal2;
-    Object_143F83F70_1 tLocal3;
+    Object_140365B90 tLocal2;
+    Object_140365B90 tLocal3;
     void* pLocal4;
     void* pLocal5;
     Object_143F83F70_2* pLocal6;
@@ -775,7 +719,7 @@ void sub_0000000143F84AC0(HirelingInventoryPanel* pThis, void* pArg2, Object_143
     {
         Object_143F84AC0_1 tLocal6;
         ((sub_00000001403C03E0_Pair*)(&tLocal4))->Make(&tLocal6);
-        ((void(*)(Object_1415D8460_1*, void*))sub_00000001415D8460)((Object_1415D8460_1*)pLocal5, &tLocal6);
+        ((void(*)(Object_140533780*, void*))sub_00000001415D8460)((Object_140533780*)pLocal5, &tLocal6);
     }
     int nLocal7 = 0;
     int nLocal8 = 0;
@@ -1072,7 +1016,7 @@ void sub_0000000143F84AC0(HirelingInventoryPanel* pThis, void* pArg2, Object_143
                 sub_0000000140366AB0(aLocal72, aLocal19);
                     Object_143F84AC0_6 tLocal73;
                 ((void*(*)(blz::string_view*, void*))sub_0000000140384160)((blz::string_view*)(&tLocal73), g_00000001489D0E71);
-                ((void(*)(Object_1415D8460_1*, void*))sub_00000001415D8460)((Object_1415D8460_1*)pLocal71, &tLocal73);
+                ((void(*)(Object_140533780*, void*))sub_00000001415D8460)((Object_140533780*)pLocal71, &tLocal73);
             }
             else
             {
@@ -1082,10 +1026,10 @@ void sub_0000000143F84AC0(HirelingInventoryPanel* pThis, void* pArg2, Object_143
                 sub_0000000140366AB0(aLocal16, aLocal19);
                     Object_143F84AC0_7 tLocal75;
                 ((void*(*)(blz::string_view*, void*))sub_0000000140384160)((blz::string_view*)(&tLocal75), g_00000001489D0E72);
-                ((void(*)(Object_1415D8460_1*, void*))sub_00000001415D8460)((Object_1415D8460_1*)pLocal67, &tLocal75);
+                ((void(*)(Object_140533780*, void*))sub_00000001415D8460)((Object_140533780*)pLocal67, &tLocal75);
                     Object_143F84AC0_8 tLocal76;
                 ((void*(*)(blz::string_view*, void*))sub_0000000140384160)((blz::string_view*)(&tLocal76), g_00000001489D0E73);
-                ((void(*)(Object_1415D8460_1*, void*))sub_00000001415D8460)((Object_1415D8460_1*)pLocal69, &tLocal76);
+                ((void(*)(Object_140533780*, void*))sub_00000001415D8460)((Object_140533780*)pLocal69, &tLocal76);
             }
             break;
         }
@@ -1205,14 +1149,14 @@ void sub_0000000143F84AC0(HirelingInventoryPanel* pThis, void* pArg2, Object_143
         {
             Object_143F84AC0_10 tLocal79;
             ((void*(*)(blz::string_view*, void*))sub_0000000140384160)((blz::string_view*)(&tLocal79), aLocal16);
-            ((void(*)(Object_1415D8460_1*, void*))sub_00000001415D8460)((Object_1415D8460_1*)pLocal11, &tLocal79);
+            ((void(*)(Object_140533780*, void*))sub_00000001415D8460)((Object_140533780*)pLocal11, &tLocal79);
             *(Object_143F84AC0_11*)(&((Object_143F84AC0_12*)sub_000000014069E520((Object_14069E520*)pLocal11))->n08) = By_84AC0::sub_00000001416D5F80(aLocal15[0], 5);
         }
         if (pLocal12)
         {
             Object_143F84AC0_13 tLocal80;
             ((void*(*)(blz::string_view*, void*))sub_0000000140384160)((blz::string_view*)(&tLocal80), aLocal72);
-            ((void(*)(Object_1415D8460_1*, void*))sub_00000001415D8460)((Object_1415D8460_1*)pLocal12, &tLocal80);
+            ((void(*)(Object_140533780*, void*))sub_00000001415D8460)((Object_140533780*)pLocal12, &tLocal80);
             *(Object_143F84AC0_11*)(&((Object_143F84AC0_12*)sub_000000014069E520((Object_14069E520*)pLocal12))->n08) = By_84AC0::sub_00000001416D5F80(aLocal15[1], 5);
         }
     }
@@ -1227,7 +1171,7 @@ void sub_0000000143F84AC0(HirelingInventoryPanel* pThis, void* pArg2, Object_143
             nLocal82 = sub_0000000140B007E0(nLocal84, nLocal83);
         }
         sub_0000000143F52FE0((Object_143F52FE0*)pLocal81, nLocal7);
-        sub_0000000143F53000((Object_143F53000*)pLocal81, nLocal8);
+        sub_0000000143F53000((Object_143F52FE0*)pLocal81, nLocal8);
         sub_00000001403667D0(pLocal81, nLocal7 - nLocal82, nLocal8 - nLocal82);
     }
     void* pLocal85 = sub_00000001406994F0(pThis, (void*)"HireTypeText");
@@ -1250,7 +1194,7 @@ void sub_0000000143F84AC0(HirelingInventoryPanel* pThis, void* pArg2, Object_143
         }
         Object_143F84AC0_16 tLocal93;
         ((sub_00000001403C03E0_Pair*)(&tLocal89))->Make(&tLocal93);
-        ((void(*)(Object_1415D8460_1*, void*))sub_00000001415D8460)((Object_1415D8460_1*)pLocal85, &tLocal93);
+        ((void(*)(Object_140533780*, void*))sub_00000001415D8460)((Object_140533780*)pLocal85, &tLocal93);
     }
 }
 
@@ -1276,7 +1220,7 @@ void sub_0000000143F86570(HirelingInventoryPanel* pThis, void* pArg2, int nArg3)
                     Object_143F86570_1* pLocal8 = (Object_143F86570_1*)sub_0000000143F88240(pThis, &tLocal7);
                     if (pLocal8)
                     {
-                        sub_0000000143F83560((Object_143F83560*)pLocal8, pLocal1, nLocal5, nLocal6, nArg3);
+                        sub_0000000143F83560((Object_140533780*)pLocal8, pLocal1, nLocal5, nLocal6, nArg3);
                         pLocal8->Slot9(true);
                         pLocal8->Slot10(true);
                         ++nLocal2;
@@ -1300,7 +1244,7 @@ void sub_0000000143F86750(HirelingInventoryPanel* pThis)
         int nLocal5 = 0;
         for (; nLocal5 < (int)pThis->m_slotBackgroundOverridesCount; ++nLocal5)
         {
-            Object_143F86750_2* pLocal6 = (Object_143F86750_2*)(&((Object_143F86750_1(&)[20])pThis->m_slotBackgroundOverrides)[nLocal5]);
+            Object_143F86750_1* pLocal6 = (Object_143F86750_1*)(&((Object_143F86750_1(&)[20])pThis->m_slotBackgroundOverrides)[nLocal5]);
             if (pLocal6->n00 == nLocal4)
             {
                 nLocal1 = pLocal6->n04;
@@ -1333,7 +1277,7 @@ void sub_0000000143F86990(HirelingInventoryPanel* pThis, void* pArg2)
     if (pLocal1 && UISystem::GetRenderingToHD())
     {
         int nLocal2 = -1;
-        Object_143F86990_1 tLocal3;
+        D2RectStrc tLocal3;
         sub_000000014040D610((Object_14040D610*)(&tLocal3), 0, 0, 0, 0);
         void* pLocal4 = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"StrengthTitle");
         void* pLocal5;
@@ -1341,7 +1285,7 @@ void sub_0000000143F86990(HirelingInventoryPanel* pThis, void* pArg2)
         {
             void* pLocal6 = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"StrengthTitle");
             Object_143F86990_3 tLocal7;
-            *(Object_143F86990_2*)(&tLocal3) = *(Object_143F86990_2*)sub_000000014069E3F0(pLocal6, &tLocal7);
+            *(D2RectStrc*)(&tLocal3) = *(D2RectStrc*)sub_000000014069E3F0(pLocal6, &tLocal7);
             nLocal2 = 0;
         }
         else
@@ -1352,7 +1296,7 @@ void sub_0000000143F86990(HirelingInventoryPanel* pThis, void* pArg2)
             {
                 void* pLocal10 = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"DexTitle");
                 Object_143F86990_4 tLocal11;
-                *(Object_143F86990_2*)(&tLocal3) = *(Object_143F86990_2*)sub_000000014069E3F0(pLocal10, &tLocal11);
+                *(D2RectStrc*)(&tLocal3) = *(D2RectStrc*)sub_000000014069E3F0(pLocal10, &tLocal11);
                 nLocal2 = 2;
             }
             else
@@ -1363,7 +1307,7 @@ void sub_0000000143F86990(HirelingInventoryPanel* pThis, void* pArg2)
                 {
                     void* pLocal14 = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"HPTitle");
                     Object_143F86990_5 tLocal15;
-                    *(Object_143F86990_2*)(&tLocal3) = *(Object_143F86990_2*)sub_000000014069E3F0(pLocal14, &tLocal15);
+                    *(D2RectStrc*)(&tLocal3) = *(D2RectStrc*)sub_000000014069E3F0(pLocal14, &tLocal15);
                     nLocal2 = 7;
                 }
             }
@@ -1374,13 +1318,13 @@ void sub_0000000143F86990(HirelingInventoryPanel* pThis, void* pArg2)
         {
             void* pLocal18 = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"ArmorClassTitle");
             Object_143F86990_6 tLocal19;
-            *(Object_143F86990_2*)(&tLocal3) = *(Object_143F86990_2*)sub_000000014069E3F0(pLocal18, &tLocal19);
+            *(D2RectStrc*)(&tLocal3) = *(D2RectStrc*)sub_000000014069E3F0(pLocal18, &tLocal19);
             nLocal2 = 31;
         }
         if (nLocal2 != -1)
         {
-            *(Object_143F86990_2*)(&pThis->n2B0) = *(Object_143F86990_2*)(&tLocal3);
-            Object_143F86990_7 tLocal20;
+            *(D2RectStrc*)(&pThis->n2B0) = *(D2RectStrc*)(&tLocal3);
+            D2StringStrc tLocal20;
             String_000000014005D040(&pThis->n288, sub_00000001404050E0(&tLocal20, (UNIT*)pLocal1, nLocal2));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal20));
         }
@@ -1396,14 +1340,14 @@ void sub_0000000143F86990(HirelingInventoryPanel* pThis, void* pArg2)
         void* pLocal24 = &pLocal21->n60;
         for (; pLocal23 != pLocal24; pLocal23 = pLocal23 + 1)
         {
-            Object_143F86990_10* pLocal25 = (Object_143F86990_10*)pLocal23;
+            Object_143F86990_9* pLocal25 = (Object_143F86990_9*)pLocal23;
             void* pLocal26 = sub_00000001415B16D0((Object_1415B16D0*)pThis, pLocal25->p00);
             void* pLocal27;
             if (pLocal26 && (((Interface_143F86990_8*)pLocal26)->vf8(pArg2) || (pLocal27 = sub_00000001415B16D0((Object_1415B16D0*)pThis, pLocal25->p08), ((Interface_143F86990_9*)pLocal27)->vf8(pArg2))))
             {
                 Object_143F86990_11 tLocal28;
-                *(Object_143F86990_2*)(&pThis->n2B0) = *(Object_143F86990_2*)sub_000000014069E3F0(pLocal26, &tLocal28);
-                Object_143F86990_12 tLocal29;
+                *(D2RectStrc*)(&pThis->n2B0) = *(D2RectStrc*)sub_000000014069E3F0(pLocal26, &tLocal28);
+                D2StringStrc tLocal29;
                 String_000000014005D040(&pThis->n288, sub_0000000140405290(&tLocal29, (UNIT*)pLocal1, pLocal25->n10, pLocal25->n14));
                 ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal29));
             }
@@ -1414,7 +1358,7 @@ void sub_0000000143F86990(HirelingInventoryPanel* pThis, void* pArg2)
 // 0x0000000143F87090
 bool sub_0000000143F87090(HirelingInventoryPanel* pThis, unsigned char nArg2, int skill)
 {
-    Object_143F87090* pLocal1 = (Object_143F87090*)sub_000000014038E6C0(nArg2, skill);
+    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg2, skill);
 #line 890 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HirelingInventoryPanel.cpp"
     BC_ASSERT_TEXT(pLocal1, "skillDesc", "Skill has no associated description!", skill);
     bool bLocal2 = false;

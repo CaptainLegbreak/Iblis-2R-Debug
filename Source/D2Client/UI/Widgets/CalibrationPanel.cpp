@@ -6,6 +6,7 @@
 #include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
@@ -14,7 +15,6 @@ struct Interface_143F402E0;
 struct Object_143F402E0;
 struct Object_143F40390;
 struct Object_143F40390_1;
-struct Object_143F40390_2;
 struct Object_143F40390_3;
 struct Object_143F40850;
 struct Reported;
@@ -59,10 +59,6 @@ struct Object_143F40390_1
 {
     char _unk0x00[0x88];
     unsigned char n88;                      // 0x88
-};
-struct Object_143F40390_2
-{
-    char _unk0x00[0x90];
 };
 struct Object_143F40390_3
 {
@@ -136,9 +132,6 @@ struct sub_0000000143F40910
 extern char g_00000001489C4550[];   // 0x00000001489C4550
 
 
-
-
-
 // 0x0000000143F40010
 void* sub_0000000143F40010()
 {
@@ -176,7 +169,7 @@ void sub_0000000143F40390(CalibrationPanel* pThis, Object_143F40390_1* pArg2)
 {
     Object_143F40390* pLocal1 = (Object_143F40390*)sub_0000000140699530(pArg2);
     unsigned char nLocal2 = 0;
-    Object_143F40390_2 tLocal3;
+    Object_140365B90 tLocal3;
     void* pLocal4;
     if (!sub_000000014158EA50() && (pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal3, (void*)"ControllerActionBegin", (void*)21))))
     {

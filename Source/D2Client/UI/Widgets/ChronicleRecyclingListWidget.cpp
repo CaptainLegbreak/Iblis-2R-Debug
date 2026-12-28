@@ -20,9 +20,6 @@ struct Object_143F8FFB0
 extern char g_00000001489D4030[];   // 0x00000001489D4030
 
 
-
-
-
 // 0x0000000143F8FFB0
 void* Object_143F901E0(ChronicleRecyclingListWidget* pThis, void* pArg2, void* pArg3)
 {

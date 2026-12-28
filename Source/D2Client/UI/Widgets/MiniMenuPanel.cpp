@@ -7,11 +7,11 @@
 #include "D2UI/Widgets.h"
 #include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
 struct Interface_143F56EE0;
-struct Object_1415B0BC0;
 struct Object_1415B5BF0;
 struct Object_143F571A0;
 struct Object_143F571A0_1;
@@ -85,7 +85,6 @@ struct Object_143F57CF0
 extern char g_00000001489C8978[];   // 0x00000001489C8978
 
 
-
 static void sub_0000000143F571A0(Object_143F571A0_1* pArg1, Object_143F571A0_2* pArg2);
 Object_143F57CF0* sub_0000000143F57CF0(void* pOwner, void* pFirst, void* pSecond);
 
@@ -119,7 +118,7 @@ void sub_0000000143F56EE0(MiniMenuPanel* pThis)
         }
         void* pLocal4 = pThis->p1E8;
         int nLocal5 = nLocal3 - sub_0000000140847840(pThis->p1E8) / 2;
-        sub_00000001415B0BC0((Object_1415B0BC0*)pLocal4, nLocal5);
+        sub_00000001415B0BC0((Object_140533780*)pLocal4, nLocal5);
     }
     Update_1415B02A0(pThis);
 }

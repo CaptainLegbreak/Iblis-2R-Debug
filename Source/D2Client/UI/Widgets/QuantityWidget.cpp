@@ -7,6 +7,7 @@
 #include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
@@ -16,20 +17,12 @@ struct Object_14038FF10;
 struct Object_14040DD50;
 struct Object_14069E330;
 struct Object_1415B00B0;
-struct Object_1415B0380_1;
-struct Object_1415B6B30;
 struct Object_1415B6B30_1;
 struct Object_1415B7510;
 struct Object_143F72870_1;
 struct Object_143F72870_2;
 struct Object_143F72870_5;
 struct Object_143F72870_6;
-struct Object_143F72870_7;
-struct Object_143F72D70_1;
-struct Object_143F72D70_2;
-struct Object_143F72F20;
-struct Object_143F72F20_1;
-struct Object_143F72F20_2;
 struct Object_143F73460;
 struct Object_143F74000;
 struct TypeField;
@@ -61,7 +54,9 @@ struct Object_1415B00B0
 };
 struct Object_143F72870_5
 {
-    char _unk0x00[12];
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    char _unk0x08[0x4];
 };
 struct Object_143F72870_1
 {
@@ -82,35 +77,6 @@ struct Object_143F72870_6
     int n0C;                            // 0x0C
     int n10;                            // 0x10
     int n14;                            // 0x14
-};
-struct Object_143F72870_7
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-};
-struct Object_143F72D70_1
-{
-    int n00;                            // 0x00
-    int _unk0x04;
-};
-struct Object_143F72D70_2
-{
-    char _unk0x00[0x18];
-    int n18;                            // 0x18
-    char _unk0x1C[0x94];
-};
-struct Object_143F72F20
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                      // 0x88
-};
-struct Object_143F72F20_1
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F72F20_2
-{
-    char _unk0x00[0x90];
 };
 struct Object_143F73460
 {
@@ -143,7 +109,6 @@ struct sub_0000000143F73C40
 };
 
 extern char g_00000001489CDB70[];   // 0x00000001489CDB70
-
 
 
 Object_143F74000* sub_0000000143F74000(void* pOwner, void* pFirst, void* pSecond);
@@ -210,9 +175,9 @@ void sub_0000000143F72870(QuantityWidget* pThis)
                     }
                 }
             }
-            Object_143F72870_7* pLocal20;
+            Object_143F72870_5* pLocal20;
             Object_143F72870_6 tLocal22;
-            if (nLocal16 <= *(int*)((char*)(pLocal20 = (Object_143F72870_7*)(&((Object_143F72870_5(&)[6])pThis->m_amountsArrowsBolts)[nLocal14])) + 8))
+            if (nLocal16 <= *(int*)((char*)(pLocal20 = (Object_143F72870_5*)(&((Object_143F72870_5(&)[6])pThis->m_amountsArrowsBolts)[nLocal14])) + 8))
             {
                 void* pLocal21 = &pThis->nD8;
                 tLocal22.n00 = nLocal14;
@@ -256,26 +221,26 @@ void sub_0000000143F72D70(QuantityWidget* pThis)
         unsigned long long nLocal4 = 0;
         for (; (void*)nLocal4 < sub_0000000143F74770(&pThis->nD8); ++nLocal4)
         {
-            Object_143F72D70_1 tLocal5;
+            D2PointStrc tLocal5;
             sub_00000001415B0EA0((Object_14069E330*)pThis, (void**)(&tLocal5));
-            tLocal5.n00 -= (int)((float)nLocal4 * fLocal3);
-            Object_143F72D70_2 tLocal6;
+            tLocal5.nX -= (int)((float)nLocal4 * fLocal3);
+            Object_140405F00 tLocal6;
             sub_000000014040DD50((Object_14040DD50*)(&tLocal6));
             void* pLocal7 = &pThis->nD8;
             tLocal6.n18 = sub_0000000143F73460((Object_143F73460*)sub_0000000143F73D50(pLocal7, (void*)nLocal4));
             void* pLocal8 = &pThis->nC8;
-            sub_00000001415B6B30((Object_1415B6B30*)pLocal8, (Object_1415B6B30_1*)(&tLocal5), (Object_1415B7510*)(&tLocal6), fLocal1);
+            sub_00000001415B6B30((Object_1415B69A0*)pLocal8, (Object_1415B6B30_1*)(&tLocal5), (Object_1415B7510*)(&tLocal6), fLocal1);
         }
     }
-    Draw_1415B0380((Object_1415B0380_1*)pThis);
+    Draw_1415B0380((Object_140533780*)pThis);
 }
 
 // 0x0000000143F72F20
-void sub_0000000143F72F20(QuantityWidget* pThis, Object_143F72F20* pArg2)
+void sub_0000000143F72F20(QuantityWidget* pThis, Object_14069B370* pArg2)
 {
-    Object_143F72F20* pLocal1 = pArg2;
-    Object_143F72F20_1 tLocal2;
-    Object_143F72F20_2 tLocal3;
+    Object_14069B370* pLocal1 = pArg2;
+    Object_140365B90 tLocal2;
+    Object_140365B90 tLocal3;
     void* pLocal4;
     if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal3, (void*)"SystemMessage", (void*)13)) && (pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal2, (void*)"RenderingToHDChanged", (void*)20))))
     {

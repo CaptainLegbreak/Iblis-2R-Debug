@@ -7,24 +7,18 @@
 #include "D2Client/WidgetsPrivate.h"
 #include "blz/string_view.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 
 struct Buffer;
 struct Object_140512E70_1;
-struct Object_140512F00_1;
-struct Object_140513110;
 struct Object_140895440;
-struct Object_1408954B0;
 struct Object_1408954B0_1;
 struct Object_140895620;
 struct Object_140895690;
 struct Object_1408957E0_1;
 struct Object_1408957E0_in95B70;
-struct Object_1408958B0;
-struct Object_1408958B0_1;
-struct Object_1408958B0_2;
-struct Object_1408958B0_3;
 struct Object_1408958B0_5;
 struct Object_140896410;
 struct Object_1415B0AE0;
@@ -34,18 +28,12 @@ struct Object_141618520;
 struct Object_143F6CE10;
 struct Object_143F90E30;
 struct TypeField;
-struct Widget_in95690;
 
 
 struct Object_140895440
 {
     char _unk0x00[0x168];
     void* p168;                             // 0x168
-};
-struct Object_1408954B0
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                      // 0x88
 };
 struct Object_1408954B0_1
 {
@@ -92,23 +80,6 @@ struct Object_1408957E0_in95B70
     char _unk0x00[0x170];
     void* p170;                             // 0x170
 };
-struct Object_1408958B0
-{
-    void* p00;                          // 0x00
-};
-struct Object_1408958B0_1
-{
-    void* p00;                          // 0x00
-};
-struct Object_1408958B0_2
-{
-    float f00;                          // 0x00
-    float f04;                          // 0x04
-};
-struct Object_1408958B0_3
-{
-    long long _unk0x00[5];
-};
 struct Object_1408958B0_5
 {
     long long _unk0x00[1];
@@ -140,19 +111,6 @@ struct TypeField
     int nIndex;                             // 0x24
     long long nExtra;                       // 0x28
 };
-struct Widget_in95690
-{
-    char _unk0x00[0x168];
-    Object_140895690* p168;                 // 0x168
-    char _unk0x170[0x8];
-    Object_143F90E30* p178;                 // 0x178
-    char _unk0x180[0x58];
-    int n1D8;                               // 0x1D8
-    char _unk0x1DC[0xC4];
-    Object_143F6CE10 t2A0;                  // 0x2A0
-    Widget_in95690* p2A8;                           // 0x2A8
-    Object_141618520* p2B0;                 // 0x2B0
-};
 struct sub_00000001408964B0
 {
     sub_00000001408964B0(void*);   // 0x00000001408964B0
@@ -161,8 +119,6 @@ struct sub_00000001408964B0
 };
 
 extern char g_0000000145CA2C50[];   // 0x0000000145CA2C50
-
-
 
 
 extern "C" float acosf(float);
@@ -187,7 +143,7 @@ bool sub_0000000140895440(Object_140895440* pArg1)
 }
 
 // 0x00000001408954B0
-void sub_00000001408954B0(EmoteWheelPanel* pThis, Object_1408954B0* pArg2)
+void sub_00000001408954B0(EmoteWheelPanel* pThis, Object_14069B370* pArg2)
 {
     unsigned char nLocal1 = 0;
     switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
@@ -254,19 +210,19 @@ void sub_0000000140895620(EmoteWheelPanel* pThis, Object_140895620* pArg2)
 // 0x0000000140895690
 void sub_0000000140895690(EmoteWheelPanel* pThis)
 {
-    if (((Widget_in95690*)pThis)->p168 && !sub_0000000140895440((Object_140895440*)((Widget_in95690*)pThis)))
+    if ((*(Object_140895690 **)&((Object_140533780*)pThis)->a168) && !sub_0000000140895440((Object_140895440*)((Object_140533780*)pThis)))
     {
-        ((Widget_in95690*)pThis)->p168->Slot9(true);
-        ((Widget_in95690*)pThis)->p168->Slot10(true);
+        (*(Object_140895690 **)&((Object_140533780*)pThis)->a168)->Slot9(true);
+        (*(Object_140895690 **)&((Object_140533780*)pThis)->a168)->Slot10(true);
         sub_00000001404D6190(0, 1);
         sub_0000000140513110((Object_140513110*)sub_0000000140512880());
         sub_0000000140895FD0(pThis);
         sub_00000001408958B0(pThis);
-        Widget_in95690* pLocal1 = ((Widget_in95690*)FindTile_140496060((Widget*)((Widget_in95690*)pThis), (char const*)"Arrow"));
-        if (pLocal1 && ((Widget_in95690*)pThis)->n1D8 >= 0 && ((Widget_in95690*)pThis)->n1D8 < 12)
+        Object_140533780* pLocal1 = ((Object_140533780*)FindTile_140496060((Widget*)((Object_140533780*)pThis), (char const*)"Arrow"));
+        if (pLocal1 && ((Object_140533780*)pThis)->n1D8 >= 0 && ((Object_140533780*)pThis)->n1D8 < 12)
         {
-            sub_00000001415B7850((Object_1415B7850*)pLocal1, ((Widget_in95690*)pThis)->n1D8);
-            sub_00000001415B0AE0(pLocal1, &((void**)&((Widget_in95690*)pThis)->p178)[((Widget_in95690*)pThis)->n1D8]);
+            sub_00000001415B7850((Object_1415B7850*)pLocal1, ((Object_140533780*)pThis)->n1D8);
+            sub_00000001415B0AE0(pLocal1, &((void**)&((Object_140533780*)pThis)->pChild)[((Object_140533780*)pThis)->n1D8]);
         }
     }
 }
@@ -298,7 +254,7 @@ void sub_00000001408958B0(EmoteWheelPanel* pThis)
             void* pLocal4 = sub_0000000140512880();
             unsigned int nLocal5 = UnitGetControlIndex();
             void* pLocal7;
-            pLocal6 = ((Object_1408958B0*)sub_0000000140512F00(pLocal4, (Object_140512F00_1*)(&pLocal7), nLocal5))->p00;
+            pLocal6 = ((Object_1408958B0*)sub_0000000140512F00(pLocal4, (Object_1408958B0*)(&pLocal7), nLocal5))->p00;
             nLocal1 = 1;
         }
         else
@@ -310,7 +266,7 @@ void sub_00000001408958B0(EmoteWheelPanel* pThis)
                 void* pLocal10 = sub_0000000140512880();
                 unsigned int nLocal11 = UnitGetControlIndex();
                 void* pLocal12;
-                pLocal6 = ((Object_1408958B0_1*)sub_0000000140512E70(pLocal10, (Object_140512E70_1*)(&pLocal12), nLocal11))->p00;
+                pLocal6 = ((Object_140524F40_3*)sub_0000000140512E70(pLocal10, (Object_140512E70_1*)(&pLocal12), nLocal11))->p00;
                 nLocal1 = 1;
             }
         }
@@ -318,9 +274,9 @@ void sub_00000001408958B0(EmoteWheelPanel* pThis)
         {
             double fLocal13;
             *(void**)&fLocal13 = sub_0000000140534B10((Object_140534B10*)(&pLocal6));
-            Object_1408958B0_2 tLocal14;
-            tLocal14.f00 = 0.0f;
-            tLocal14.f04 = 1.0f;
+            D2PointFStrc tLocal14;
+            tLocal14.fX = 0.0f;
+            tLocal14.fY = 1.0f;
             float fLocal15 = sub_0000000140896700(acosf(sub_0000000140508DE0((Object_140508DE0*)(&fLocal13), (Object_140508DE0_1*)(&tLocal14))));
             if (*(float*)((char*)&fLocal13 + 0) > 0.0f)
             {
@@ -328,7 +284,7 @@ void sub_00000001408958B0(EmoteWheelPanel* pThis)
             }
             int nLocal16 = 12;
             int nLocal17 = 12 - (int)(fLocal15 / 30.0f);
-            Object_1408958B0_3 tLocal19;
+            D2StringStrc tLocal19;
             void* pLocal18 = sub_00000001406A2C30(pThis, c_str(sub_000000014376CC50(&tLocal19, (void*)"Emote%d", nLocal17)));
             void* pLocal20 = pLocal18;
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal19));

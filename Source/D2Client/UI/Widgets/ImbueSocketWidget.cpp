@@ -6,6 +6,7 @@
 #include "D2Client/WidgetsPrivate.h"
 #include "blz/string_view.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
@@ -15,7 +16,6 @@ struct Interface_140892BD0;
 struct Interface_140892D80;
 struct InventoryItemManager;
 struct Object_140892B50;
-struct Object_140892BD0;
 struct Object_140892BD0_1;
 struct Object_140892BD0_2;
 struct Object_140892F70;
@@ -124,10 +124,6 @@ struct Object_140892B50
     virtual void Slot24();
     virtual void* Slot25(void*);
 };
-struct Object_140892BD0
-{
-    void* _unk0x00[2];
-};
 struct Object_140892BD0_1
 {
     void* _unk0x00[5];
@@ -185,7 +181,6 @@ struct sub_0000000140384160_Arg
 };
 
 extern unsigned char g_0000000145CA1D57;   // 0x0000000145CA1D57
-
 
 
 bool sub_00000001408939F0(void* pArg1);

@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Client/GamePrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Interface_1403EFDB0;
@@ -13,7 +14,6 @@ struct Interface_1403F0110_1;
 struct Msg;
 struct Object_14033A3B0;
 struct Object_140355A00;
-struct Object_140355A00_1;
 struct Object_1403889E0;
 struct Object_1403EFA50;
 struct Object_1403EFA50_1;
@@ -22,8 +22,6 @@ struct Object_1403EFA50_3;
 struct Object_1403EFA50_4;
 struct Object_1403EFA50_5;
 struct Object_1403EFCB0;
-struct Object_1403EFDB0;
-struct Object_1403EFFE0;
 struct Object_1403F2370;
 struct Object_1404EFCB0;
 struct sub_0000000140385C90;
@@ -110,14 +108,6 @@ struct Object_1403EFCB0
 {
     char _unk0x00;
 };
-struct Object_1403EFDB0
-{
-    void* _unk0x00[2];
-};
-struct Object_1403EFFE0
-{
-    void* _unk0x00[3];
-};
 struct Object_1403F2370
 {
     virtual void Slot0();
@@ -140,7 +130,6 @@ extern char g_0000000145BDD5B0[];   // 0x0000000145BDD5B0
 extern int g_0000000149D35D54;   // 0x0000000149D35D54
 extern int g_0000000149D35D5C;   // 0x0000000149D35D5C
 extern char g_0000000145BDD5D8[];   // 0x0000000145BDD5D8
-
 
 
 static void* AttachIdle(void* pArg1, void* pArg2);
@@ -225,7 +214,7 @@ int sub_00000001403EFD50()
 // 0x00000001403EFDB0
 static void* AttachIdle(void* pArg1, void* pArg2)
 {
-    Object_1403EFDB0 tLocal1;
+    Object_140349500 tLocal1;
     ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145BDD5B0, 1);
     if ((unsigned int)(sub_0000000143701630() - g_0000000149D35D54) > 0x2710)
     {
@@ -261,7 +250,7 @@ static void* AttachIdle(void* pArg1, void* pArg2)
         sub_0000000140356B70(pArg2);
         return pArg1;
     }
-    sub_0000000140355A00((Object_140355A00*)pArg1, (Object_140355A00_1*)pArg2);
+    sub_0000000140355A00((Object_140355A00*)pArg1, (Object_1403D44C0*)pArg2);
     sub_000000014033AAB0(&tLocal1);
     sub_0000000140356B70(pArg2);
     return pArg1;
@@ -270,7 +259,7 @@ static void* AttachIdle(void* pArg1, void* pArg2)
 // 0x00000001403EFFE0
 static void* NetInitIdle(void* pArg1, void* pArg2)
 {
-    Object_1403EFFE0 tLocal1;
+    Object_140370600 tLocal1;
     ((float(*)(void*, void*, unsigned char))ZoneScoped)(&tLocal1, g_0000000145BDD5D8, 1);
     int nLocal2 = sub_0000000140FFC750();
     if (nLocal2 == 0)
@@ -328,7 +317,7 @@ static void* sub_00000001403F0110(void* pArg1, void* pArg2)
     }
     if (g_0000000149D2BB10)
     {
-        sub_0000000140355A00((Object_140355A00*)pArg1, (Object_140355A00_1*)pArg2);
+        sub_0000000140355A00((Object_140355A00*)pArg1, (Object_1403D44C0*)pArg2);
         sub_0000000140356B70(pArg2);
         return pArg1;
     }

@@ -6,21 +6,15 @@
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Interface_143F35C50;
 struct Object_140356B90;
-struct Object_140533650;
 struct Object_140F86460;
-struct Object_143F35060;
-struct Object_143F35060_1;
-struct Object_143F35060_2;
-struct Object_143F35060_3;
 struct Object_143F35060_4;
-struct Object_143F35060_6;
 struct Object_143F35430;
 struct Object_143F35A20;
-struct Object_143F35C50;
 struct Object_143F35C50_1;
 struct Object_143F36D70;
 struct Reported;
@@ -50,31 +44,10 @@ struct Object_140F86460
     void* sub_0000000140F86460();   // 0x0000000140F86460
     void* _unk0x00[1];
 };
-struct Object_143F35060
-{
-    void* _unk0x00[18];
-};
-struct Object_143F35060_1
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                  // 0x88
-};
-struct Object_143F35060_2
-{
-    void* _unk0x00[18];
-};
-struct Object_143F35060_3
-{
-    void* _unk0x00[18];
-};
 struct Object_143F35060_4
 {
     char _unk0x00[0x10];
     int n10;                            // 0x10
-};
-struct Object_143F35060_6
-{
-    long long _unk0x00[18];
 };
 struct Object_143F35430
 {
@@ -85,12 +58,6 @@ struct Object_143F35A20
 {
     char _unk0x00[0x16C];
     int n16C;                               // 0x16C
-};
-struct Object_143F35C50
-{
-    void* p00;                          // 0x00
-    char _unk0x08[0x8];
-    int n10;                            // 0x10
 };
 struct Object_143F35C50_1
 {
@@ -124,15 +91,12 @@ extern char g_00000001489C1E80[];   // 0x00000001489C1E80
 extern char g_00000001489C1E90[];   // 0x00000001489C1E90
 
 
-
-
-
 // 0x0000000143F35060
-void sub_0000000143F35060(LootFilterOptionsPanel* pThis, Object_143F35060_1* pArg2)
+void sub_0000000143F35060(LootFilterOptionsPanel* pThis, Object_14069B370* pArg2)
 {
     unsigned char nLocal1 = 0;
     void* pLocal2 = pArg2;
-    Object_143F35060 tLocal3;
+    Object_140365B90 tLocal3;
     if (sub_00000001403670A0(pLocal2, sub_000000014035B680_Arg(&tLocal3, (void*)"LootFilterOptionsPanelMessage", (void*)29)))
     {
         switch ((long long)sub_0000000140699710(&pArg2->n88))
@@ -157,12 +121,12 @@ void sub_0000000143F35060(LootFilterOptionsPanel* pThis, Object_143F35060_1* pAr
     else
     {
         void* pLocal4 = pArg2;
-        Object_143F35060_2 tLocal5;
+        Object_140365B90 tLocal5;
         if (sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal5, (void*)"InputMessage", (void*)12)) && !sub_000000014158EA50())
         {
             Object_143F35060_4* pLocal6 = (Object_143F35060_4*)sub_0000000140699530(pArg2);
             void* pLocal7 = &pArg2->n88;
-            Object_143F35060_3 tLocal8;
+            Object_140365B90 tLocal8;
             if (sub_00000001403670A0(pLocal7, sub_000000014035B680_Arg(&tLocal8, (void*)"ControllerActionBegin", (void*)21)))
             {
                 if (!sub_000000014158EA50() && pLocal6->n10 == 23)
@@ -182,7 +146,7 @@ void sub_0000000143F35060(LootFilterOptionsPanel* pThis, Object_143F35060_1* pAr
             else
             {
                 void* pLocal9 = &pArg2->n88;
-                Object_143F35060_6 tLocal10;
+                Object_140365B90 tLocal10;
                 if (sub_00000001403670A0(pLocal9, sub_000000014035B680_Arg(&tLocal10, (void*)"KeyDown", (void*)7)))
                 {
                     unsigned char nLocal11 = sub_0000000143F365B0(sub_0000000140533650((Object_140533650*)sub_000000014158F8B0())) ? true : false;
@@ -260,14 +224,14 @@ bool sub_0000000143F35B80(LootFilterOptionsPanel* pThis, unsigned short nArg2)
 }
 
 // 0x0000000143F35C50
-void* sub_0000000143F35C50(Object_143F35C50* pArg1, Object_143F35C50_1* pArg2)
+void* sub_0000000143F35C50(Object_143EDED40* pArg1, Object_143F35C50_1* pArg2)
 {
     sub_0000000141633680(pArg1, ((Interface_143F35C50*)pArg2)->vf11());
     pArg1->p00 = g_00000001489C1E80;
-    pArg1->n10 = 2;
+    (*(int*)&pArg1->n10) = 2;
     if (pArg2)
     {
-        pArg1->n10 = pArg2->n16C;
+        (*(int*)&pArg1->n10) = pArg2->n16C;
     }
     return pArg1;
 }

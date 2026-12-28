@@ -7,35 +7,17 @@
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
 #include "D2Client/UnitPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct D2DynamicPathStrc;
 struct D2GfxLightStrc;
 struct D2UnitStrc;
 struct Item_14011C0A0;
-struct Object_14070C850;
-struct Object_14070CB10;
 struct Object_14070CE40;
-struct Object_14070D040;
-struct Object_14070D2E0;
-struct Object_14070D740;
-struct Object_14070D9C0;
-struct Object_14070E110;
-struct Object_14070E340;
-struct Object_14070E730;
-struct Object_14070E8B0;
-struct Object_14070EE80;
 struct Object_14070F310;
-struct Object_14070F640;
-struct Object_14070FA40;
-struct Object_14070FB70;
-struct Object_14070FCB0;
-struct Object_14070FE40;
-struct Object_14070FE40_1;
-struct Object_140710010;
 struct Object_1407105C0;
 struct Object_1409D5AE0;
-struct Object_1409DCB60;
 struct TargetingController;
 
 enum
@@ -45,94 +27,10 @@ enum
 
 typedef void (*Fn_14070D040)(void*, int);
 typedef void (*Fn_14070D2E0)(void*, int);
-struct Object_14070C850
-{
-    char _unk0x00[0x10];
-    unsigned char an10[1];                  // 0x10
-    char _unk0x11[0x10];
-    unsigned char n21;                      // 0x21
-    char _unk0x22[0x4];
-    short n26;                              // 0x26
-};
-struct Object_14070CB10
-{
-    char _unk0x00[0x2];
-    short an02[1];                          // 0x02
-    char _unk0x04[0x8];
-    short n0C;                              // 0x0C
-    char _unk0x0E[0x2];
-    unsigned char an10[1];                  // 0x10
-    char _unk0x11[0x10];
-    unsigned char n21;                      // 0x21
-    char _unk0x22[0x6];
-    short n28;                              // 0x28
-};
 struct Object_14070CE40
 {
     char _unk0x00[0x4];
     unsigned char an04[1];                  // 0x04
-};
-struct Object_14070D040
-{
-    char _unk0x00[0x10];
-    unsigned char an10[1];                  // 0x10
-    char _unk0x11[0x9];
-    short n1A;                              // 0x1A
-    char _unk0x1C[0x14];
-    short n30;                              // 0x30
-    short n32;                              // 0x32
-};
-struct Object_14070D2E0
-{
-    char _unk0x00[0x1C];
-    short n1C;                              // 0x1C
-    char _unk0x1E[0x12];
-    short n30;                              // 0x30
-};
-struct Object_14070D740
-{
-    char _unk0x00[0xE];
-    short nProgOverlay;                     // 0x0E
-    unsigned char an10[1];                  // 0x10
-    char _unk0x11[0x7];
-    short nStat;                            // 0x18
-};
-struct Object_14070D9C0
-{
-    char _unk0x00[0xE];
-    short nProgOverlay;                     // 0x0E
-    unsigned char an10[1];                  // 0x10
-    char _unk0x11[0x7];
-    short nStat;                            // 0x18
-};
-struct Object_14070E110
-{
-    char _unk0x00[0x2];
-    short an02[1];                          // 0x02
-    char _unk0x04[0x6];
-    short n0A;                              // 0x0A
-};
-struct Object_14070E340
-{
-    char _unk0x00[0x2];
-    short an02[1];                          // 0x02
-    char _unk0x04[0x6];
-    short n0A;                              // 0x0A
-};
-struct Object_14070E730
-{
-    char _unk0x00[0x2];
-    short an02[1];                          // 0x02
-};
-struct Object_14070E8B0
-{
-    char _unk0x00[0x2];
-    short an02[1];                          // 0x02
-};
-struct Object_14070EE80
-{
-    char _unk0x00[0x38];
-    short n38;                              // 0x38
 };
 struct Object_14070F310
 {
@@ -140,48 +38,6 @@ struct Object_14070F310
     char _unk0x04[0x4];
     int n08;                                // 0x08
     char _unk0x0C[0x2C];
-};
-struct Object_14070F640
-{
-    char _unk0x00[0x2];
-    short an02[1];                          // 0x02
-};
-struct Object_14070FA40
-{
-    char _unk0x00[0x2];
-    short an02[1];                          // 0x02
-};
-struct Object_14070FB70
-{
-    char _unk0x00[0x38];
-    short n38;                              // 0x38
-    short n3A;                              // 0x3A
-};
-struct Object_14070FCB0
-{
-    char _unk0x00[0x38];
-    short n38;                              // 0x38
-    short n3A;                              // 0x3A
-};
-struct Object_14070FE40
-{
-    char _unk0x00[0x20];
-    unsigned char n20;                      // 0x20
-};
-struct Object_14070FE40_1
-{
-    char _unk0x00[0x21];
-    unsigned char n21;                      // 0x21
-    unsigned char an22[1];                  // 0x22
-};
-struct Object_140710010
-{
-    char _unk0x00[0x2];
-    short an02[1];                          // 0x02
-    char _unk0x04[0x6];
-    short n0A;                              // 0x0A
-    char _unk0x0C[0x4];
-    unsigned char an10[1];                  // 0x10
 };
 struct Object_1407105C0
 {
@@ -203,7 +59,6 @@ extern Fn_14070D040 g_0000000149978310[];   // 0x0000000149978310
 extern Fn_14070D2E0 g_0000000149978410[];   // 0x0000000149978410
 // iblis: differs this file reads it as another type
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-
 
 
 static int sub_000000014070D630(UNIT* pArg1);
@@ -240,10 +95,10 @@ void PLRSKILLS_BeginState(UNIT* hUnit, int nArg2)
     if (!hUnit)
         return;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hUnit);
-    Object_14070C850* pLocal2 = (Object_14070C850*)((void*)sub_000000014070C680(nLocal1, nArg2));
+    Object_1407042E0* pLocal2 = (Object_1407042E0*)((void*)sub_000000014070C680(nLocal1, nArg2));
     if (!pLocal2)
         return;
-    if (pLocal2->an10[5] & gdwBitMasks[0])
+    if (pLocal2->a10[5] & gdwBitMasks[0])
     {
         if (UnitGetType(hUnit) == 1 && UnitGetMode((UNIT const*)hUnit) == 12)
         {
@@ -260,7 +115,7 @@ void PLRSKILLS_BeginState(UNIT* hUnit, int nArg2)
     if (StatsGetState(hUnit, nArg2))
     {
         D2StatListStrc* pLocal4 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, nArg2);
-        if (!(pLocal2->an10[4] & gdwBitMasks[5]))
+        if (!(pLocal2->a10[4] & gdwBitMasks[5]))
             sub_0000000140915380(nLocal1, pLocal4);
         else
             nLocal3 = 0;
@@ -284,7 +139,7 @@ void PLRSKILLS_BeginState(UNIT* hUnit, int nArg2)
         sub_00000001409F4840(hUnit, 1);
         sub_00000001409F4720(hUnit, 0);
     }
-    if (pLocal2->an10[0] & gdwBitMasks[4])
+    if (pLocal2->a10[0] & gdwBitMasks[4])
         PLRSKILLS_ResetTransform(hUnit);
 }
 
@@ -296,7 +151,7 @@ void sub_000000014070CB10(UNIT* hUnit, int nArg2)
     if (!hUnit)
         return;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hUnit);
-    Object_14070CB10* pLocal2 = (Object_14070CB10*)((void*)sub_000000014070C680(nLocal1, nArg2));
+    Object_1407042E0* pLocal2 = (Object_1407042E0*)((void*)sub_000000014070C680(nLocal1, nArg2));
     if (!pLocal2)
         return;
     if (StatsGetState(hUnit, nArg2))
@@ -324,17 +179,17 @@ void sub_000000014070CB10(UNIT* hUnit, int nArg2)
         }
         sub_000000014053BCA0(hUnit, nLocal4, 4, 0, -1, -1, 0);
     }
-    if (pLocal2->an02[0] >= 0)
-        PLRSKILLS_OverlayVariants(hUnit, pLocal2->an02[0]);
-    if (pLocal2->an02[1] >= 0)
-        PLRSKILLS_OverlayVariants(hUnit, pLocal2->an02[1]);
+    if (pLocal2->a02[0] >= 0)
+        PLRSKILLS_OverlayVariants(hUnit, pLocal2->a02[0]);
+    if (pLocal2->a02[1] >= 0)
+        PLRSKILLS_OverlayVariants(hUnit, pLocal2->a02[1]);
     if (nArg2 == 1)
     {
         void* pLocal7 = sub_0000000140711A40(sub_0000000140A2E750());
         UNIT* pLocal8 = hUnit;
         sub_00000001403A8B00(pLocal7, &pLocal8);
     }
-    if (pLocal2->an10[0] & gdwBitMasks[4])
+    if (pLocal2->a10[0] & gdwBitMasks[4])
     {
         PLRSKILLS_ResetTransform(hUnit);
         return;
@@ -390,10 +245,10 @@ void PLRSKILLS_StartClientState(UNIT* hUnit, int nArg2)
     if (!hUnit)
         return;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hUnit);
-    Object_14070D040* pLocal2 = (Object_14070D040*)((void*)sub_000000014070C680(nLocal1, nArg2));
+    Object_1407042E0* pLocal2 = (Object_1407042E0*)((void*)sub_000000014070C680(nLocal1, nArg2));
     if (!pLocal2)
         return;
-    if (pLocal2->an10[5] & gdwBitMasks[0])
+    if (pLocal2->a10[5] & gdwBitMasks[0])
     {
         if (UnitGetType(hUnit) == 1 && UnitGetMode((UNIT const*)hUnit) == 12)
             return;
@@ -429,7 +284,7 @@ void sub_000000014070D2E0(UNIT* hUnit, int nArg2)
     if (!hUnit)
         return;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hUnit);
-    Object_14070D2E0* pLocal2 = (Object_14070D2E0*)((void*)sub_000000014070C680(nLocal1, nArg2));
+    Object_1407042E0* pLocal2 = (Object_1407042E0*)((void*)sub_000000014070C680(nLocal1, nArg2));
     if (!pLocal2)
         return;
     if (pLocal2->n1C >= 0 && pLocal2->n1C < 30 && g_0000000149978410[pLocal2->n1C])
@@ -519,12 +374,12 @@ static void PLRSKILLS_OverlayVariants(UNIT* pArg1, int nArg2)
 void PLRSKILLS_StatePrgOverlayLevel(UNIT* pArg1, int nArg2)
 {
     unsigned char ver = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14070D740* ptState = (Object_14070D740*)((void*)sub_000000014070C680(ver, nArg2));
+    Object_1407042E0* ptState = (Object_1407042E0*)((void*)sub_000000014070C680(ver, nArg2));
     if (!ptState)
         return;
 #line 143 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp"
-    BC_ASSERT_TEXT(ptState->an10[0] & gdwBitMasks[5], "(((BYTE*)(ptState->pdwFlags))[(STATEFLAG_PROGRESSIVE) >> 3] & gdwBitMasks[(STATEFLAG_PROGRESSIVE)&7])");
-    if (!(ptState->an10[0] & gdwBitMasks[5]))
+    BC_ASSERT_TEXT(ptState->a10[0] & gdwBitMasks[5], "(((BYTE*)(ptState->pdwFlags))[(STATEFLAG_PROGRESSIVE) >> 3] & gdwBitMasks[(STATEFLAG_PROGRESSIVE)&7])");
+    if (!(ptState->a10[0] & gdwBitMasks[5]))
         return;
 #line 148 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp"
     BC_ASSERT(ptState->nProgOverlay > 0 && ptState->nProgOverlay < DataTablesGetNumOverlays(ver));
@@ -547,12 +402,12 @@ void PLRSKILLS_StatePrgOverlayLevel(UNIT* pArg1, int nArg2)
 void sub_000000014070D9C0(UNIT* pArg1, int nArg2)
 {
     unsigned char ver = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14070D9C0* ptState = (Object_14070D9C0*)((void*)sub_000000014070C680(ver, nArg2));
+    Object_1407042E0* ptState = (Object_1407042E0*)((void*)sub_000000014070C680(ver, nArg2));
     if (!ptState)
         return;
 #line 184 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp"
-    BC_ASSERT_TEXT(ptState->an10[0] & gdwBitMasks[5], "(((BYTE*)(ptState->pdwFlags))[(STATEFLAG_PROGRESSIVE) >> 3] & gdwBitMasks[(STATEFLAG_PROGRESSIVE)&7])");
-    if (!(ptState->an10[0] & gdwBitMasks[5]))
+    BC_ASSERT_TEXT(ptState->a10[0] & gdwBitMasks[5], "(((BYTE*)(ptState->pdwFlags))[(STATEFLAG_PROGRESSIVE) >> 3] & gdwBitMasks[(STATEFLAG_PROGRESSIVE)&7])");
+    if (!(ptState->a10[0] & gdwBitMasks[5]))
         return;
 #line 189 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp"
     BC_ASSERT(ptState->nProgOverlay > 0 && ptState->nProgOverlay < DataTablesGetNumOverlays(ver));
@@ -692,14 +547,14 @@ static int PLRSKILLS_GetThirdsTier(int nArg1, int nArg2)
 void PLRSKILLS_StateOverlays(UNIT* pArg1, int nArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14070E110* pLocal2 = (Object_14070E110*)((void*)sub_000000014070C680(nLocal1, nArg2));
+    Object_1407042E0* pLocal2 = (Object_1407042E0*)((void*)sub_000000014070C680(nLocal1, nArg2));
     if (!pLocal2)
         return;
     int nLocal3 = pLocal2->n0A >= 0 ? pLocal2->n0A : -1;
-    int nLocal4 = pLocal2->an02[0] >= 0 ? pLocal2->an02[0] : -1;
-    int nLocal5 = pLocal2->an02[1] >= 0 ? pLocal2->an02[1] : -1;
-    int nLocal6 = pLocal2->an02[2] >= 0 ? pLocal2->an02[2] : -1;
-    int nLocal7 = pLocal2->an02[3] >= 0 ? pLocal2->an02[3] : -1;
+    int nLocal4 = pLocal2->a02[0] >= 0 ? pLocal2->a02[0] : -1;
+    int nLocal5 = pLocal2->a02[1] >= 0 ? pLocal2->a02[1] : -1;
+    int nLocal6 = pLocal2->a02[2] >= 0 ? pLocal2->a02[2] : -1;
+    int nLocal7 = pLocal2->a02[3] >= 0 ? pLocal2->a02[3] : -1;
     if (nLocal3 != -1)
     {
         PLRSKILLS_OverlayVariants(pArg1, nLocal3);
@@ -728,7 +583,7 @@ void PLRSKILLS_StateOverlays(UNIT* pArg1, int nArg2)
 void PLRSKILLS_StateTieredOverlays(UNIT* pArg1, int nArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14070E340* pLocal2 = (Object_14070E340*)((void*)sub_000000014070C680(nLocal1, nArg2));
+    Object_1407042E0* pLocal2 = (Object_1407042E0*)((void*)sub_000000014070C680(nLocal1, nArg2));
     if (!pLocal2)
         return;
     D2StatListStrc* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, nArg2);
@@ -737,10 +592,10 @@ void PLRSKILLS_StateTieredOverlays(UNIT* pArg1, int nArg2)
     int nLocal4 = STATLIST_GetStatValue(nLocal1, pLocal3, 132, 0);
     int nLocal5 = STATLIST_GetStatValue(nLocal1, pLocal3, 133, 0);
     int nLocal6 = pLocal2->n0A >= 0 ? pLocal2->n0A : -1;
-    int nLocal7 = pLocal2->an02[0] >= 0 ? pLocal2->an02[0] : -1;
-    int nLocal8 = pLocal2->an02[1] >= 0 ? pLocal2->an02[1] : -1;
-    int nLocal9 = pLocal2->an02[2] >= 0 ? pLocal2->an02[2] : -1;
-    int nLocal10 = pLocal2->an02[3] >= 0 ? pLocal2->an02[3] : -1;
+    int nLocal7 = pLocal2->a02[0] >= 0 ? pLocal2->a02[0] : -1;
+    int nLocal8 = pLocal2->a02[1] >= 0 ? pLocal2->a02[1] : -1;
+    int nLocal9 = pLocal2->a02[2] >= 0 ? pLocal2->a02[2] : -1;
+    int nLocal10 = pLocal2->a02[3] >= 0 ? pLocal2->a02[3] : -1;
     int nLocal11 = STATLIST_GetStatValue(nLocal1, pLocal3, 355, 0);
     int nLocal12 = PLRSKILLS_GetThirdsTier(nLocal4, nLocal5);
     StatListSetStat(nLocal1, pLocal3, 355, nLocal12, 0);
@@ -766,12 +621,12 @@ void PLRSKILLS_StateTieredOverlays(UNIT* pArg1, int nArg2)
 void PLRSKILLS_StateOverlayPairs(UNIT* pArg1, int nArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14070E730* pLocal2 = (Object_14070E730*)((void*)sub_000000014070C680(nLocal1, nArg2));
+    Object_1407042E0* pLocal2 = (Object_1407042E0*)((void*)sub_000000014070C680(nLocal1, nArg2));
     if (!pLocal2)
         return;
-    int nLocal3 = pLocal2->an02[0] >= 0 ? pLocal2->an02[0] : -1;
-    int nLocal4 = pLocal2->an02[1] >= 0 ? pLocal2->an02[1] : -1;
-    int nLocal5 = pLocal2->an02[2] >= 0 ? pLocal2->an02[2] : -1;
+    int nLocal3 = pLocal2->a02[0] >= 0 ? pLocal2->a02[0] : -1;
+    int nLocal4 = pLocal2->a02[1] >= 0 ? pLocal2->a02[1] : -1;
+    int nLocal5 = pLocal2->a02[2] >= 0 ? pLocal2->a02[2] : -1;
     if (nLocal3 != -1)
     {
         PLRSKILLS_OverlayVariants(pArg1, nLocal3);
@@ -793,7 +648,7 @@ void PLRSKILLS_StateOverlayPairs(UNIT* pArg1, int nArg2)
 void PLRSKILLS_StateTieredOverlayPairs(UNIT* pArg1, int nArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14070E8B0* pLocal2 = (Object_14070E8B0*)((void*)sub_000000014070C680(nLocal1, nArg2));
+    Object_1407042E0* pLocal2 = (Object_1407042E0*)((void*)sub_000000014070C680(nLocal1, nArg2));
     if (!pLocal2)
         return;
     D2StatListStrc* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, nArg2);
@@ -801,9 +656,9 @@ void PLRSKILLS_StateTieredOverlayPairs(UNIT* pArg1, int nArg2)
         return;
     int nLocal4 = STATLIST_GetStatValue(nLocal1, pLocal3, 132, 0);
     int nLocal5 = STATLIST_GetStatValue(nLocal1, pLocal3, 133, 0);
-    int nLocal6 = pLocal2->an02[0] >= 0 ? pLocal2->an02[0] : -1;
-    int nLocal7 = pLocal2->an02[1] >= 0 ? pLocal2->an02[1] : -1;
-    int nLocal8 = pLocal2->an02[2] >= 0 ? pLocal2->an02[2] : -1;
+    int nLocal6 = pLocal2->a02[0] >= 0 ? pLocal2->a02[0] : -1;
+    int nLocal7 = pLocal2->a02[1] >= 0 ? pLocal2->a02[1] : -1;
+    int nLocal8 = pLocal2->a02[2] >= 0 ? pLocal2->a02[2] : -1;
     int nLocal9 = STATLIST_GetStatValue(nLocal1, pLocal3, 355, 0);
     int nLocal10 = sub_000000014070E6C0(nLocal4, nLocal5);
     StatListSetStat(nLocal1, pLocal3, 355, nLocal10, 0);
@@ -882,7 +737,7 @@ void PLRSKILLS_StateStopSkillSound(D2UnitStrc* pArg1, int nArg2)
 void sub_000000014070EE80(UNIT* pArg1, int nArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14070EE80* pLocal2 = (Object_14070EE80*)((void*)sub_000000014070C680(nLocal1, nArg2));
+    Object_1407042E0* pLocal2 = (Object_1407042E0*)((void*)sub_000000014070C680(nLocal1, nArg2));
     if (!pLocal2)
         return;
     if (pLocal2->n38 < 0 || pLocal2->n38 >= DataTablesGetNumSkills(nLocal1))
@@ -1011,7 +866,7 @@ void sub_000000014070F310(UNIT* hUnit, int nArg2)
         int nLocal7 = nLocal1 * nLocal6;
         if (nLocal7 < hUnit->dwFrameCountPrecise)
             hUnit->nSeqCurrentFramePrecise = hUnit->dwFrameCountPrecise - nLocal7 - 1;
-        if (pLocal2 && sub_00000001409DCB60((Object_1409DCB60*)hUnit, 0) <= hUnit->nSeqCurrentFramePrecise >> 8)
+        if (pLocal2 && sub_00000001409DCB60((Object_14039A590*)hUnit, 0) <= hUnit->nSeqCurrentFramePrecise >> 8)
         {
             int nLocal8 = SkillsGetLevel(hUnit, (Object_1409D5AE0*)pLocal2, 1, 0);
             int nLocal9 = sub_00000001409D54B0(pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp", 909);
@@ -1032,7 +887,7 @@ void PLRSKILLS_StateSetMode(void* pArg1, int nArg2)
 void PLRSKILLS_StateOverlaySpread(UNIT* pArg1, int nArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14070F640* pLocal2 = (Object_14070F640*)((void*)sub_000000014070C680(nLocal1, nArg2));
+    Object_1407042E0* pLocal2 = (Object_1407042E0*)((void*)sub_000000014070C680(nLocal1, nArg2));
     if (!pLocal2)
         return;
     D2StatListStrc* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, nArg2);
@@ -1047,8 +902,8 @@ void PLRSKILLS_StateOverlaySpread(UNIT* pArg1, int nArg2)
     int nLocal8 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(((int*)&pLocal7->dwCalc)[1]), nLocal5, nLocal6);
     if (nLocal8 <= 0)
         return;
-    int nLocal9 = pLocal2->an02[0];
-    int nLocal10 = pLocal2->an02[1];
+    int nLocal9 = pLocal2->a02[0];
+    int nLocal10 = pLocal2->a02[1];
     nLocal8 = nLocal8 < nLocal10 - nLocal9 + 1 ? nLocal8 : nLocal10 - nLocal9 + 1;
     nLocal4 = nLocal4 < nLocal10 - nLocal9 + 1 ? nLocal4 : nLocal10 - nLocal9 + 1;
     if (nLocal9 >= 0 && nLocal10 >= nLocal9)
@@ -1063,8 +918,8 @@ void PLRSKILLS_StateOverlaySpread(UNIT* pArg1, int nArg2)
                 sub_000000014053BCA0(pArg1, nLocal9 + nLocal13, 3, 0, 0, 0, 0);
         }
     }
-    int nLocal14 = pLocal2->an02[2];
-    int nLocal15 = pLocal2->an02[3];
+    int nLocal14 = pLocal2->a02[2];
+    int nLocal15 = pLocal2->a02[3];
     if (nLocal14 >= 0 && nLocal15 >= nLocal14)
     {
         int nLocal16 = nLocal15 - nLocal14 + 1;
@@ -1083,11 +938,11 @@ void PLRSKILLS_StateOverlaySpread(UNIT* pArg1, int nArg2)
 void PLRSKILLS_StateOverlayRanges(UNIT* pArg1, int nArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14070FA40* pLocal2 = (Object_14070FA40*)((void*)sub_000000014070C680(nLocal1, nArg2));
+    Object_1407042E0* pLocal2 = (Object_1407042E0*)((void*)sub_000000014070C680(nLocal1, nArg2));
     if (!pLocal2)
         return;
-    int nLocal3 = pLocal2->an02[0];
-    int nLocal4 = pLocal2->an02[1];
+    int nLocal3 = pLocal2->a02[0];
+    int nLocal4 = pLocal2->a02[1];
     if (nLocal3 >= 0 && nLocal4 >= nLocal3)
     {
         for (int nLocal5 = nLocal3; nLocal5 <= nLocal4; ++nLocal5)
@@ -1095,8 +950,8 @@ void PLRSKILLS_StateOverlayRanges(UNIT* pArg1, int nArg2)
             AUTOMAP_RemoveUnitOverlay(pArg1, 0, nLocal5);
         }
     }
-    int nLocal6 = pLocal2->an02[2];
-    int nLocal7 = pLocal2->an02[3];
+    int nLocal6 = pLocal2->a02[2];
+    int nLocal7 = pLocal2->a02[3];
     if (nLocal6 >= 0 && nLocal7 >= nLocal6)
     {
         for (int nLocal8 = nLocal6; nLocal8 <= nLocal7; ++nLocal8)
@@ -1110,7 +965,7 @@ void PLRSKILLS_StateOverlayRanges(UNIT* pArg1, int nArg2)
 void PLRSKILLS_StateMissile(UNIT* pArg1, int nArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14070FB70* pLocal2 = (Object_14070FB70*)((void*)sub_000000014070C680(nLocal1, nArg2));
+    Object_1407042E0* pLocal2 = (Object_1407042E0*)((void*)sub_000000014070C680(nLocal1, nArg2));
     if (!pLocal2)
         return;
     if (pLocal2->n3A < 0 || pLocal2->n3A >= DataTablesGetNumMissileStats(nLocal1))
@@ -1131,7 +986,7 @@ void PLRSKILLS_StateCreateMissile(UNIT* pArg1, int nArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     sub_000000014060FFE0(pArg1, 5, 0);
-    Object_14070FCB0* pLocal2 = (Object_14070FCB0*)((void*)sub_000000014070C680(nLocal1, nArg2));
+    Object_1407042E0* pLocal2 = (Object_1407042E0*)((void*)sub_000000014070C680(nLocal1, nArg2));
     if (!pLocal2)
         return;
     if (pLocal2->n3A < 0 || pLocal2->n3A >= DataTablesGetNumMissileStats(nLocal1))
@@ -1162,7 +1017,7 @@ static void PLRSKILLS_UpdateStateColor(UNIT* pArg1)
     int nLocal3 = -1;
     for (int nLocal4 = 0; nLocal4 < DataTablesGetNumStates(nLocal1); ++nLocal4)
     {
-        Object_14070FE40* pLocal5 = (Object_14070FE40*)((void*)sub_000000014070C680(nLocal1, nLocal4));
+        Object_1407042E0* pLocal5 = (Object_1407042E0*)((void*)sub_000000014070C680(nLocal1, nLocal4));
         if (!pLocal5 || !StatsGetState(pArg1, nLocal4))
             continue;
         if (pLocal5->n20 > nLocal2)
@@ -1173,15 +1028,15 @@ static void PLRSKILLS_UpdateStateColor(UNIT* pArg1)
     }
     if (nLocal3 > 0)
     {
-        Object_14070FE40_1* pLocal6 = (Object_14070FE40_1*)((void*)sub_000000014070C680(nLocal1, nLocal3));
+        Object_1407042E0* pLocal6 = (Object_1407042E0*)((void*)sub_000000014070C680(nLocal1, nLocal3));
         if (!pLocal6)
             return;
         sub_00000001409F5B10(pArg1, pLocal6->n21);
         if (pArg1 == UnitGetControl(UnitGetControlIndex()) && UNITS_GetLight((UNIT const*)pArg1))
         {
-            unsigned char nLocal7 = pLocal6->an22[2];
-            unsigned char nLocal8 = pLocal6->an22[1];
-            unsigned char nLocal9 = pLocal6->an22[0];
+            unsigned char nLocal7 = pLocal6->a22[2];
+            unsigned char nLocal8 = pLocal6->a22[1];
+            unsigned char nLocal9 = pLocal6->a22[0];
             D2GfxLightStrc* pLocal10 = UNITS_GetLight((UNIT const*)pArg1);
             sub_0000000140469030(pLocal10, nLocal9, nLocal8, nLocal7);
         }
@@ -1196,14 +1051,14 @@ static void PLRSKILLS_UpdateStateColor(UNIT* pArg1)
 void PLRSKILLS_StartStateOverlays(UNIT* pArg1, int nArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_140710010* pLocal2 = (Object_140710010*)((void*)sub_000000014070C680(nLocal1, nArg2));
+    Object_1407042E0* pLocal2 = (Object_1407042E0*)((void*)sub_000000014070C680(nLocal1, nArg2));
     if (!pLocal2)
         return;
-    if (pLocal2->an10[4] & gdwBitMasks[4])
+    if (pLocal2->a10[4] & gdwBitMasks[4])
         return;
     int nLocal3 = pLocal2->n0A >= 0 ? pLocal2->n0A : -1;
-    int nLocal4 = pLocal2->an02[0] >= 0 ? pLocal2->an02[0] : -1;
-    int nLocal5 = pLocal2->an02[1] >= 0 ? pLocal2->an02[1] : -1;
+    int nLocal4 = pLocal2->a02[0] >= 0 ? pLocal2->a02[0] : -1;
+    int nLocal5 = pLocal2->a02[1] >= 0 ? pLocal2->a02[1] : -1;
     int nLocal6 = sub_00000001409D2360(nLocal1, nArg2);
     if (nLocal3 != -1)
     {

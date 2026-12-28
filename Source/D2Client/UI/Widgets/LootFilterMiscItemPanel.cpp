@@ -5,6 +5,7 @@
 #include "D2Client/WidgetsPrivate.h"
 #include "blz/string_view.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
@@ -12,25 +13,13 @@ struct D2ButtonWidgetStrc;
 struct D2UIWidgetStrc;
 struct Interface_143F2C1F0;
 struct Interface_143F2C1F0_1;
-struct Object_140646410;
-struct Object_1406FA500;
-struct Object_1407715D0;
-struct Object_1415B0C80;
-struct Object_1415D8460_1;
 struct Object_1415DAAE0;
 struct Object_143F2BEB0;
-struct Object_143F2BEB0_1;
-struct Object_143F2BEB0_2;
 struct Object_143F2BEB0_3;
-struct Object_143F2BEB0_4;
-struct Object_143F2C1F0_1;
-struct Object_143F2C530_3;
 struct Object_143F2C530_in2BEB0;
-struct Object_143F2C650_1;
 struct Object_143F2C650_2;
 struct Object_143F2CA70;
 struct sub_00000001403C03E0_Pair;
-struct sub_00000001406463F0_Object;
 struct sub_00000001415FBD30_Object;
 
 
@@ -82,30 +71,10 @@ struct Object_143F2BEB0
     char _unk0x00[0x88];
     unsigned char n88;                      // 0x88
 };
-struct Object_143F2BEB0_1
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F2BEB0_2
-{
-    char _unk0x00[0x90];
-};
 struct Object_143F2BEB0_3
 {
     char _unk0x00[0x10];
     int n10;                                // 0x10
-};
-struct Object_143F2BEB0_4
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F2C1F0_1
-{
-    void* _unk0x00[3];
-};
-struct Object_143F2C530_3
-{
-    void* _unk0x00[2];
 };
 struct Object_143F2C530_in2BEB0
 {
@@ -113,10 +82,6 @@ struct Object_143F2C530_in2BEB0
     D2UIWidgetStrc* p190;                   // 0x190
     char _unk0x198[0x10];
     void* p1A8;                             // 0x1A8
-};
-struct Object_143F2C650_1
-{
-    long long _unk0x00[5];
 };
 struct Object_143F2C650_2
 {
@@ -143,23 +108,20 @@ extern char g_00000001489C0E44[];   // 0x00000001489C0E44
 extern char g_00000001489C0F88[];   // 0x00000001489C0F88
 
 
-
-
-
 // 0x0000000143F2BDB0
 void sub_0000000143F2BDB0(LootFilterMiscItemPanel* pThis)
 {
     sub_0000000143F26680(pThis);
     if (!pThis->p170 || !pThis->p190 || !(sub_00000001415FBD30_Object*)pThis->p188 || !pThis->p198)
         return;
-    sub_00000001406463F0_Object* pLocal1 = (sub_00000001406463F0_Object*)sub_0000000143F252F0(pThis->p170);
+    Object_140471D70* pLocal1 = (Object_140471D70*)sub_0000000143F252F0(pThis->p170);
     if (pLocal1)
     {
         bool bLocal2 = sub_00000001406463F0(pLocal1);
         sub_00000001415FBD30_Object* pLocal3 = (sub_00000001415FBD30_Object*)pThis->p188;
         sub_00000001415FBDC0((Object_1415FD020*)pLocal3, bLocal2);
         void* pLocal4 = pThis->p190;
-        int nLocal5 = sub_00000001406FA500((Object_1406FA500*)pLocal1);
+        int nLocal5 = sub_00000001406FA500((Object_140471D70*)pLocal1);
         sub_0000000141697CE0(pLocal4, nLocal5, 1, 1);
         sub_0000000143F2C1F0(pThis, bLocal2);
     }
@@ -171,7 +133,7 @@ void sub_0000000143F2BEB0(LootFilterMiscItemPanel* pThis, Object_143F2BEB0* pArg
 {
     unsigned char nLocal1 = 0;
     Object_143F2BEB0* pLocal2 = pArg2;
-    Object_143F2BEB0_1 tLocal3;
+    Object_140365B90 tLocal3;
     if (sub_00000001403670A0(pLocal2, sub_000000014035B680_Arg(&tLocal3, (void*)"LootFilterItemPanelMessage", (void*)26)))
     {
         nLocal1 = 1;
@@ -196,12 +158,12 @@ void sub_0000000143F2BEB0(LootFilterMiscItemPanel* pThis, Object_143F2BEB0* pArg
     else
     {
         Object_143F2BEB0* pLocal4 = pArg2;
-        Object_143F2BEB0_2 tLocal5;
+        Object_140365B90 tLocal5;
         if (sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal5, (void*)"InputMessage", (void*)12)) && !sub_000000014158EA50())
         {
             Object_143F2BEB0_3* pLocal6 = (Object_143F2BEB0_3*)sub_0000000140699530(pArg2);
             void* pLocal7 = &pArg2->n88;
-            Object_143F2BEB0_4 tLocal8;
+            Object_140365B90 tLocal8;
             if (sub_00000001403670A0(pLocal7, sub_000000014035B680_Arg(&tLocal8, (void*)"ControllerActionBegin", (void*)21)) && (pLocal6->n10 == 23 || pLocal6->n10 == 0) && sub_00000001415E72F0(((Object_143F2C530_in2BEB0*)pThis)->p190))
             {
                 sub_00000001415E7330(((Object_143F2C530_in2BEB0*)pThis)->p1A8);
@@ -230,9 +192,9 @@ void sub_0000000143F2C1F0(LootFilterMiscItemPanel* pThis, unsigned char nArg2)
     }
     ((Interface_143F2C1F0*)pThis->p190)->vf24();
     void* pLocal1 = pThis->p198;
-    Object_143F2C1F0_1 tLocal2;
+    Object_14037A410 tLocal2;
     sub_0000000140384160((Object_140384160*)(&tLocal2), g_00000001489C0E44);
-    sub_00000001415D8460((Object_1415D8460_1*)pLocal1, &tLocal2);
+    sub_00000001415D8460((Object_140533780*)pLocal1, &tLocal2);
     if (pThis->p1A8 && sub_0000000140336790())
     {
         sub_00000001415DAAE0((Object_1415DAAE0*)pThis->p1A8);
@@ -243,7 +205,7 @@ void sub_0000000143F2C1F0(LootFilterMiscItemPanel* pThis, unsigned char nArg2)
 // 0x0000000143F2C530
 void sub_0000000143F2C530(LootFilterMiscItemPanel* pThis)
 {
-    Object_140646410* pLocal1 = (Object_140646410*)sub_0000000143F252F0(pThis->p170);
+    Object_140471D70* pLocal1 = (Object_140471D70*)sub_0000000143F252F0(pThis->p170);
     if (pLocal1)
     {
         void* pLocal2 = pThis->p1A0;
@@ -256,7 +218,7 @@ void sub_0000000143F2C530(LootFilterMiscItemPanel* pThis)
         {
             pLocal3 = StrGetStringByKey(blz::string_view("LootFilterHideGoldDesc"));
         }
-        Object_143F2C530_3 tLocal8;
+        D2StringViewStrc tLocal8;
         sub_0000000140384160((Object_140384160*)(&tLocal8), pLocal3);
         sub_00000001415D8460(pLocal2, &tLocal8);
     }
@@ -275,18 +237,18 @@ void sub_0000000143F2C650(LootFilterMiscItemPanel* pThis)
     if (pThis->p198)
     {
         void* pLocal1 = pThis->p198;
-        Object_143F2C650_1 tLocal3;
+        D2StringStrc tLocal3;
         void* pLocal2 = sub_000000014376F6D0(&tLocal3, sub_00000001407715D0((Object_1407715D0*)pThis->p190));
         Object_143F2C650_2 tLocal4;
         ((sub_00000001403C03E0_Pair*)pLocal2)->Make(&tLocal4);
-        sub_00000001415D8460((Object_1415D8460_1*)pLocal1, &tLocal4);
+        sub_00000001415D8460((Object_140533780*)pLocal1, &tLocal4);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal3));
         if (pThis->p1A8 && sub_0000000140336790())
         {
             sub_00000001415D8BF0(pThis->p198);
             void* pLocal5 = pThis->p1A8;
             int nLocal6 = sub_0000000140847840(pThis->p198) + pThis->n1B0;
-            sub_00000001415B0C80((Object_1415B0C80*)pLocal5, nLocal6);
+            sub_00000001415B0C80((Object_140533780*)pLocal5, nLocal6);
         }
     }
 }

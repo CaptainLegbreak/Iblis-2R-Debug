@@ -8,6 +8,7 @@
 #include "D2Common/CmnRand.h"
 #include "blz/string_view.h"
 #include "D2Client/UnitPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Array_14040E250;
@@ -25,16 +26,12 @@ struct Key_1406958D0;
 struct Key_140695930;
 struct MonsterData;
 struct Object_14038C1A0;
-struct Object_14039B4A0_1;
 struct Object_1406921E0;
 struct Object_1406921E0_1;
-struct Object_1406921E0_2;
 struct Object_1406921E0_3;
 struct Object_1406924B0_1;
 struct Object_1406924B0_2;
 struct Object_1406925F0;
-struct Object_1406927F0;
-struct Object_1406927F0_1;
 struct Object_1406927F0_2;
 struct Object_1406928F0;
 struct Object_140692970_3;
@@ -45,7 +42,6 @@ struct Object_140693000;
 struct Object_140693180;
 struct Object_140693D50;
 struct Object_140693EA0;
-struct Object_1406946D0;
 struct Object_1406946D0_1;
 struct Object_1406946D0_2;
 struct Object_140694930;
@@ -115,10 +111,6 @@ struct Object_1406921E0_1
 {
     long long _unk0x00[36];
 };
-struct Object_1406921E0_2
-{
-    void* _unk0x00[36];
-};
 struct Object_1406921E0_3
 {
     void* _unk0x00[5];
@@ -134,14 +126,6 @@ struct Object_1406924B0_2
 struct Object_1406925F0
 {
     char _unk0x00[0x120];
-};
-struct Object_1406927F0
-{
-    char _unk0x00[0x30];
-};
-struct Object_1406927F0_1
-{
-    long long _unk0x00[5];
 };
 struct Object_1406927F0_2
 {
@@ -217,10 +201,6 @@ struct Object_140693EA0
     int nB4;                            // 0xB4
     int nB8;                            // 0xB8
     int nBC;                            // 0xBC
-};
-struct Object_1406946D0
-{
-    int _unk0x00[3];
 };
 struct Object_1406946D0_1
 {
@@ -304,7 +284,6 @@ extern char g_0000000145C6CF23[];   // 0x0000000145C6CF23
 extern unsigned short g_0000000145C6D350[];   // 0x0000000145C6D350
 
 
-
 void MONUNIQUE_SetMonsterHoverName(void* pArg1, int nArg2, int nArg3);
 void MONUNIQUE_InitUModLight(UNIT* pArg1, int nArg2, int nArg3);
 void MONUNIQUE_ClearDurielFlag(void* pArg1, int nArg2, int nArg3);
@@ -383,7 +362,7 @@ void* sub_00000001406921E0(void* pArg1, unsigned char nArg2, void* pArg3, unsign
         int nLocal9 = ((unsigned char*)pArg3)[nLocal8];
         if (nLocal9 > 0 && nLocal9 < DataTablesGetNumMonUniqueMods(nArg2))
         {
-            Object_1406921E0_2 tLocal10;
+            Object_1403C31D0 tLocal10;
             sub_0000000140694AB0(&tLocal10, nLocal9, nArg5);
             if (sub_0000000140363840(&tLocal10) > (void*)0)
             {
@@ -485,9 +464,9 @@ unsigned short sub_00000001406927F0(int nArg1)
 {
     Frame_1406927F0_1 tFrame1;
     void* pLocal1 = (void*)15;
-    Object_1406927F0 tLocal2;
+    Object_140348EF0 tLocal2;
     sub_0000000140695D60(&tLocal2, (void*)"HeraldName", Allocator_143E5C680(&tFrame1.nLocal3));
-    Object_1406927F0_1 tLocal4;
+    D2StringStrc tLocal4;
     sub_00000001403C2910(&tLocal2, sub_000000014376F6D0(&tLocal4, nArg1));
     FreeBuffer(*(Buffer*)(&tLocal4));
     tFrame1.nLocal5 = ((unsigned short(*)(blz::string_view))sub_0000000140F449C0)(blz::string_view("HeraldName1"));
@@ -1005,7 +984,7 @@ void* NPCMENU_StateMonOverlay(void* pArg1, int nArg2, int nArg3)
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     Object_1406946D0_2* pLocal2 = (Object_1406946D0_2*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal1, (short)UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\MonUnique.cpp", 808)));
     Object_1406946D0_1 tLocal3;
-    *(Object_1406946D0*)(&tLocal3) = *(Object_1406946D0*)sub_000000014039B4A0((Object_14039B4A0_1*)(&tLocal3.n10), pArg1);
+    *(Object_1406946D0*)(&tLocal3) = *(Object_1406946D0*)sub_000000014039B4A0((Object_1406946D0*)(&tLocal3.n10), pArg1);
     unsigned char nLocal4 = tLocal3.n00;
     int nLocal5 = (short)pLocal2->a90[(unsigned int)nLocal4];
     if (!UnitGetMode((UNIT const*)pArg1) && sub_00000001409FB8D0(pArg1, 4))

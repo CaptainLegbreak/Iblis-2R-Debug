@@ -1,4 +1,5 @@
 #pragma once
+#include "D2Client/Types.h"
 // What the files of D2Client/Quest share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
@@ -20,28 +21,13 @@ struct D2UINameStrc;
 struct Object_140356B90;
 struct Object_140390C50;
 struct Object_140390CE0;
-struct Object_140399F60;
 struct Object_140399FA0;
-struct Object_14040CB30;
-struct Object_1404AAC00;
 struct Object_1404AAC70;
-struct Object_1404AAC70_1;
 struct Object_14055F7C0;
 struct Object_1405782A0;
 struct Object_1405782E0;
-struct Object_1405784B0;
-struct Object_140579000;
 struct Object_140579000_14;
-struct Object_14057B1D0;
-struct Object_14057B210;
-struct Object_14057B250;
-struct Object_14057B290;
-struct Object_14057BCB0_2;
-struct Object_14057BCB0_3;
-struct Object_14057BCB0_4;
 struct Object_14057EBF0_2;
-struct Object_14057FD60;
-struct Object_14057FD80;
 struct Object_140736320;
 struct Registry_1409A3300;
 
@@ -53,7 +39,7 @@ void sub_0000000140578350();   // 0x0000000140578350
 void sub_0000000140578380_Reset();   // 0x0000000140578380
 void sub_0000000140578400();   // 0x0000000140578400
 void sub_0000000140578470();   // 0x0000000140578470
-void sub_00000001405784B0(int nArg1, Object_1405784B0* pArg2);   // 0x00000001405784B0
+void sub_00000001405784B0(int nArg1, Object_14036CC60* pArg2);   // 0x00000001405784B0
 void sub_0000000140578E70(int nArg1, unsigned char nArg2);   // 0x0000000140578E70
 bool sub_0000000140578EC0(int nArg1);   // 0x0000000140578EC0
 float sub_0000000140579000(Object_140579000* pArg1);   // 0x0000000140579000
@@ -71,7 +57,7 @@ void sub_0000000140736320(Object_140736320* pArg1);   // 0x0000000140736320
 // QuestsFX.cpp
 void* sub_000000014057BBA0(void* pArg1);   // 0x000000014057BBA0
 void sub_000000014057BC00(void* pArg1);   // 0x000000014057BC00
-int sub_000000014057BCB0(void* pArg1, Object_14057BCB0_2* pArg2, Object_14057BCB0_3* pArg3, Object_14057BCB0_4* pArg4, unsigned char nArg5);   // 0x000000014057BCB0
+int sub_000000014057BCB0(void* pArg1, Object_14057DC90* pArg2, Object_14057BCB0_3* pArg3, Object_14057BCB0_4* pArg4, unsigned char nArg5);   // 0x000000014057BCB0
 void sub_000000014057BE70(void* pArg1);   // 0x000000014057BE70
 void QuestUpdateFX(float fArg1);   // 0x000000014057BEE0
 void sub_000000014057C070();   // 0x000000014057C070
@@ -122,7 +108,7 @@ UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void* UnitGetCenterRoom();   // 0x000000014039E720
 void sub_00000001404035B0(int, unsigned char);   // 0x00000001404035B0
 bool sub_0000000140404390();   // 0x0000000140404390
-void* sub_000000014040CB30(Object_14040CB30*, void*);   // 0x000000014040CB30
+void* sub_000000014040CB30(D2WidgetMessageStrc*, void*);   // 0x000000014040CB30
 bool sub_000000014040E4E0(void*, void*);   // 0x000000014040E4E0
 void* sub_000000014040E6A0(void*);   // 0x000000014040E6A0
 void* sub_000000014040E6D0(void*);   // 0x000000014040E6D0
@@ -148,10 +134,10 @@ void* sub_0000000140579F30();   // 0x0000000140579F30
 void sub_000000014057A7A0(void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*);   // 0x000000014057A7A0
 void sub_000000014057A880(void*, void*);   // 0x000000014057A880
 int sub_000000014057B090(unsigned short*, int);   // 0x000000014057B090
-void sub_000000014057B1D0(Object_14057B1D0*, int);   // 0x000000014057B1D0
-void sub_000000014057B210(Object_14057B210*, int);   // 0x000000014057B210
-void sub_000000014057B250(Object_14057B250*, int);   // 0x000000014057B250
-void sub_000000014057B290(Object_14057B290*, int);   // 0x000000014057B290
+void sub_000000014057B1D0(Object_140399F60*, int);   // 0x000000014057B1D0
+void sub_000000014057B210(Object_140399F60*, int);   // 0x000000014057B210
+void sub_000000014057B250(Object_140399F60*, int);   // 0x000000014057B250
+void sub_000000014057B290(Object_140399F60*, int);   // 0x000000014057B290
 void* sub_000000014057ED20(void*);   // 0x000000014057ED20
 void sub_000000014057ED50(void*, void*, void*);   // 0x000000014057ED50
 void* sub_000000014057EF20(void*, void*, void*);   // 0x000000014057EF20
@@ -159,8 +145,8 @@ void* sub_000000014057F0F0(void*, void*, void*);   // 0x000000014057F0F0
 void* sub_000000014057F560(void*);   // 0x000000014057F560
 void sub_000000014057FC10(void*, void*);   // 0x000000014057FC10
 void* sub_000000014057FD40(void*);   // 0x000000014057FD40
-void* sub_000000014057FD60(Object_14057FD60*);   // 0x000000014057FD60
-void* sub_000000014057FD80(Object_14057FD80*);   // 0x000000014057FD80
+void* sub_000000014057FD60(Object_140390B90*);   // 0x000000014057FD60
+void* sub_000000014057FD80(Object_140390B90*);   // 0x000000014057FD80
 void* bcFromSeconds(void*);   // 0x000000014057FE30
 float sub_000000014057FE60(float, float, float);   // 0x000000014057FE60
 void sub_00000001405F0EB0(void*);   // 0x00000001405F0EB0

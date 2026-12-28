@@ -7,6 +7,7 @@
 #include "D2Client/WidgetsPrivate.h"
 #include "blz/string_view.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 
 struct Both_143EDAC30;
@@ -17,49 +18,31 @@ struct Interface_143EDA220_3;
 struct LootFilterString;
 struct Object_14038C1A0;
 struct Object_14038FF10;
-struct Object_140397840_1;
-struct Object_14041CE20_1;
 struct Object_14041E630;
 struct Object_14041E630_1;
 struct Object_14069E330;
 struct Object_140958DA0;
 struct Object_14103BDD0;
-struct Object_1415B0990;
-struct Object_1415B0990_2;
 struct Object_1415B0AE0;
 struct Object_1415B5BF0;
-struct Object_1415D8460_1;
 struct Object_142A2A260;
-struct Object_142A47E70;
-struct Object_1437C2130_1;
 struct Object_143EDA220_10;
 struct Object_143EDA220_1;
 struct Object_143EDA220_2;
 struct Object_143EDA220_3;
-struct Object_143EDA220_4;
 struct Object_143EDA220_5;
 struct Object_143EDA220_7;
-struct Object_143EDA220_8;
-struct Object_143EDA220_9;
 struct Object_143EDAC30_10;
 struct Object_143EDAC30_11;
-struct Object_143EDAC30_12;
 struct Object_143EDAC30_1;
 struct Object_143EDAC30_2;
 struct Object_143EDAC30_3;
-struct Object_143EDAC30_4;
 struct Object_143EDAC30_5;
-struct Object_143EDAC30_6;
-struct Object_143EDAC30_7;
 struct Object_143EDAC30_8;
 struct Object_143EDAC30_9;
-struct Object_143EDB550;
-struct Object_143EDB550_1;
 struct Object_143EDB550_3;
 struct Object_143EDB670;
-struct Object_143EDB670_2;
 struct Object_143EDB670_3;
-struct Object_143EDBE50;
 struct Object_143EDC1E0;
 struct Object_143EDC1E0_1;
 struct sub_0000000140388900_UniquePtr;
@@ -188,15 +171,6 @@ struct Object_143EDA220_3
 {
     void* _unk0x00[2];
 };
-struct Object_143EDA220_4
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x1];
-    unsigned char n02;                  // 0x02
-    char _unk0x03[0x1];
-    int n04;                            // 0x04
-    char _unk0x08[0x18];
-};
 struct Object_143EDA220_5
 {
     float f00;                          // 0x00
@@ -204,14 +178,6 @@ struct Object_143EDA220_5
     void* _unk0x08[1];
 };
 struct Object_143EDA220_7
-{
-    void* _unk0x00[2];
-};
-struct Object_143EDA220_8
-{
-    char _unk0x00[0x8];
-};
-struct Object_143EDA220_9
 {
     void* _unk0x00[2];
 };
@@ -228,26 +194,9 @@ struct Object_143EDAC30_11
 {
     void* _unk0x00[3];
 };
-struct Object_143EDAC30_12
-{
-    int n00;                            // 0x00
-};
-struct Object_143EDAC30_4
-{
-    int n00;                            // 0x00
-};
 struct Object_143EDAC30_5
 {
     int n00;                            // 0x00
-};
-struct Object_143EDAC30_6
-{
-    char _unk0x00[0x80];
-    unsigned char n80;                  // 0x80
-};
-struct Object_143EDAC30_7
-{
-    long long _unk0x00[32];
 };
 struct Object_143EDAC30_8
 {
@@ -257,14 +206,6 @@ struct Object_143EDAC30_9
 {
     char n00;                           // 0x00
 };
-struct Object_143EDB550
-{
-    char _unk0x00[0x28];
-};
-struct Object_143EDB550_1
-{
-    void* _unk0x00[5];
-};
 struct Object_143EDB550_3
 {
     char _unk0x00[0x100];
@@ -273,17 +214,9 @@ struct Object_143EDB670
 {
     char _unk0x00[0x220];
 };
-struct Object_143EDB670_2
-{
-    char _unk0x00[0x180];
-};
 struct Object_143EDB670_3
 {
     char _unk0x00[0x220];
-};
-struct Object_143EDBE50
-{
-    char _unk0x00[0x14];
 };
 struct Object_143EDC1E0
 {
@@ -317,8 +250,7 @@ extern char gszEmptyAssertText[];   // 0x0000000145B8E87C
 extern char g_00000001489B2C20[];   // 0x00000001489B2C20
 
 
-
-static void* sub_0000000143EDBE50(Object_143EDBE50* pArg1, Object_143EDBE50* pArg2, int* pArg3, unsigned char nArg4);
+static void* sub_0000000143EDBE50(Object_140382190* pArg1, Object_140382190* pArg2, int* pArg3, unsigned char nArg4);
 static void sub_0000000143EDC1E0(unsigned char* pArg1, int nArg2, void* pArg3);
 
 
@@ -346,9 +278,9 @@ void sub_0000000143EDA220(HUDWarningsPanel* pThis)
 {
     if (sub_00000001404032B0(10))
     {
-        if (pThis->m_showAutomapGameName != (sub_0000000142A47E70((Object_142A47E70*)sub_0000000140451700()) && !g_000000014B843070))
+        if (pThis->m_showAutomapGameName != (sub_0000000142A47E70((Object_14044F180*)sub_0000000140451700()) && !g_000000014B843070))
         {
-            (unsigned char&)pThis->m_showAutomapGameName = sub_0000000142A47E70((Object_142A47E70*)sub_0000000140451700()) && !g_000000014B843070 ? 1 : 0;
+            (unsigned char&)pThis->m_showAutomapGameName = sub_0000000142A47E70((Object_14044F180*)sub_0000000140451700()) && !g_000000014B843070 ? 1 : 0;
             sub_0000000143EDB670(pThis);
         }
         sub_0000000143EDAC30(pThis);
@@ -356,7 +288,7 @@ void sub_0000000143EDA220(HUDWarningsPanel* pThis)
         void* pLocal2 = &pThis->n198;
         Object_143EDA220_1 tLocal3;
         ((sub_00000001403C03E0_Pair*)pLocal2)->Make(&tLocal3);
-        sub_00000001415D8460((Object_1415D8460_1*)pLocal1, &tLocal3);
+        sub_00000001415D8460((Object_140533780*)pLocal1, &tLocal3);
         ((Interface_143EDA220*)pThis->m_infoTextWidget)->vf10(1);
         if (pThis->p180)
         {
@@ -364,13 +296,13 @@ void sub_0000000143EDA220(HUDWarningsPanel* pThis)
             void* pLocal5 = &pThis->n1E8;
             Object_143EDA220_2 tLocal6;
             ((sub_00000001403C03E0_Pair*)pLocal5)->Make(&tLocal6);
-            sub_00000001415D8460((Object_1415D8460_1*)pLocal4, &tLocal6);
+            sub_00000001415D8460((Object_140533780*)pLocal4, &tLocal6);
             ((Interface_143EDA220_1*)pThis->p180)->vf10(!sub_00000001403975D0(&pThis->n1E8) ? true : false);
         }
     }
     else
     {
-        if (sub_0000000142A47E70((Object_142A47E70*)sub_0000000140452520()))
+        if (sub_0000000142A47E70((Object_14044F180*)sub_0000000140452520()))
         {
             sub_00000001403965F0(&pThis->n198);
             sub_00000001403965F0(&pThis->n1E8);
@@ -379,7 +311,7 @@ void sub_0000000143EDA220(HUDWarningsPanel* pThis)
             void* pLocal8 = &pThis->n198;
             Object_143EDA220_3 tLocal9;
             ((sub_00000001403C03E0_Pair*)pLocal8)->Make(&tLocal9);
-            sub_00000001415D8460((Object_1415D8460_1*)pLocal7, &tLocal9);
+            sub_00000001415D8460((Object_140533780*)pLocal7, &tLocal9);
             ((Interface_143EDA220*)pThis->m_infoTextWidget)->vf10(1);
             if (pThis->p180)
             {
@@ -396,9 +328,9 @@ void sub_0000000143EDA220(HUDWarningsPanel* pThis)
         }
         if (sub_0000000140481490())
         {
-            if (sub_0000000142A47E70((Object_142A47E70*)sub_00000001404525F0()))
+            if (sub_0000000142A47E70((Object_14044F180*)sub_00000001404525F0()))
             {
-                Object_143EDA220_4 tLocal10;
+                Object_1437C2130_1 tLocal10;
                 bcGetPowerStatus((Object_1437C2130_1*)(&tLocal10));
                 if (tLocal10.n00 && !tLocal10.n02)
                 {
@@ -420,7 +352,7 @@ void sub_0000000143EDA220(HUDWarningsPanel* pThis)
                 void* pLocal15 = &pThis->n1C0;
                 Object_143EDA220_7 tLocal16;
                 ((sub_00000001403C03E0_Pair*)pLocal15)->Make(&tLocal16);
-                sub_00000001415D8460((Object_1415D8460_1*)pLocal14, &tLocal16);
+                sub_00000001415D8460((Object_140533780*)pLocal14, &tLocal16);
                 ((Interface_143EDA220_2*)pThis->p178)->vf10(1);
             }
             else
@@ -433,7 +365,7 @@ void sub_0000000143EDA220(HUDWarningsPanel* pThis)
     Update_1415B02A0(pThis);
     int nLocal17 = 0;
     void* pLocal18 = &pThis->n58;
-    Object_143EDA220_8* pLocal19 = (Object_143EDA220_8*)sub_000000014072C3C0(pLocal18);
+    Object_14072A050_1* pLocal19 = (Object_14072A050_1*)sub_000000014072C3C0(pLocal18);
     void* pLocal20 = sub_000000014072C3E0(pLocal18);
     for (; pLocal19 != pLocal20; pLocal19 = pLocal19 + 1)
     {
@@ -461,10 +393,10 @@ void sub_0000000143EDA220(HUDWarningsPanel* pThis)
         {
             float fLocal23 = sub_000000014069E330((Object_14069E330*)sub_000000014069DE00(pLocal21));
             void* pLocal24 = sub_000000014069DE00(pLocal21);
-            Object_143EDA220_9 tLocal25;
-            GetRect((Object_1415B0990*)pLocal24, (Object_1415B0990_2*)(&tLocal25));
+            D2RectStrc tLocal25;
+            GetRect((Object_140533780*)pLocal24, (D2RectStrc*)(&tLocal25));
             void* pLocal27;
-            void* pLocal26 = sub_000000014041CE20((Object_14041CE20_1*)sub_000000014041E630((Object_14041E630_1*)(&tLocal25), (Object_14041E630*)(&pLocal27)), fLocal23);
+            void* pLocal26 = sub_000000014041CE20((D2PointStrc*)sub_000000014041E630((Object_14041E630_1*)(&tLocal25), (Object_14041E630*)(&pLocal27)), fLocal23);
             void* pLocal28 = sub_000000014069DE00(pLocal21);
             Object_143EDA220_10 tLocal29;
             tLocal29.n00 = -*(int*)((char*)&pLocal26 + 0);
@@ -481,7 +413,7 @@ void sub_0000000143EDAC30(HUDWarningsPanel* pThis)
 {
     sub_00000001403965F0(&pThis->n198);
     sub_00000001403965F0(&pThis->n1E8);
-    if (sub_0000000142A47E70((Object_142A47E70*)sub_0000000140452520()))
+    if (sub_0000000142A47E70((Object_14044F180*)sub_0000000140452520()))
     {
         sub_0000000143EDB550(pThis);
     }
@@ -489,7 +421,7 @@ void sub_0000000143EDAC30(HUDWarningsPanel* pThis)
     {
         sub_0000000143EDB670(pThis);
     }
-    if (pThis->m_showAutomapGameName && !sub_00000001403975D0(&pThis->n210) && sub_0000000142A47E70((Object_142A47E70*)sub_0000000140451700()))
+    if (pThis->m_showAutomapGameName && !sub_00000001403975D0(&pThis->n210) && sub_0000000142A47E70((Object_14044F180*)sub_0000000140451700()))
     {
         void* pLocal1 = &pThis->n198;
         sub_000000014033D8E0(pLocal1, StrGetStringById(0x1055));
@@ -527,24 +459,24 @@ void sub_0000000143EDAC30(HUDWarningsPanel* pThis)
             }
             else
             {
-                if (!sub_000000014036B570(nLocal4) && sub_000000014039A130(&((Object_143EDAC30_6*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n80) > (void*)0 && sub_0000000142A47E70((Object_142A47E70*)sub_00000001404517D0()))
+                if (!sub_000000014036B570(nLocal4) && sub_000000014039A130(&((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n80) > (void*)0 && sub_0000000142A47E70((Object_14044F180*)sub_00000001404517D0()))
                 {
                     void* pLocal15 = (void*)3;
                     char aLocal27[1536] = "";
-                    Object_143EDAC30_7 tLocal16;
+                    Object_1404F4820 tLocal16;
                     sub_0000000140504A10(&tLocal16);
-                    ((Object_140958DA0*)(&tLocal16))->sub_000000014095BB20((unsigned long long)sub_000000014039A130(&((Object_143EDAC30_6*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n80));
+                    ((Object_140958DA0*)(&tLocal16))->sub_000000014095BB20((unsigned long long)sub_000000014039A130(&((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n80));
                     Object_143EDAC30_8 tLocal18 = {};
                     unsigned char nLocal17 = tLocal18.n00;
                     unsigned char nLocal19 = nLocal17;
                     unsigned char nLocal20 = nLocal19;
                     void* pLocal21 = sub_00000001403963A0(&tLocal16);
-                    void* pLocal22 = sub_0000000140397840((Object_140397840_1*)(&((Object_143EDAC30_6*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n80));
-                    void* pLocal23 = sub_00000001403963E0(&((Object_143EDAC30_6*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n80);
-                    sub_0000000143EDBE50((Object_143EDBE50*)pLocal23, (Object_143EDBE50*)pLocal22, (int*)pLocal21, nLocal20);
+                    void* pLocal22 = sub_0000000140397840((Object_140397840_1*)(&((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n80));
+                    void* pLocal23 = sub_00000001403963E0(&((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n80);
+                    sub_0000000143EDBE50((Object_140382190*)pLocal23, (Object_140382190*)pLocal22, (int*)pLocal21, nLocal20);
                     int nLocal24 = 15;
                     void* pLocal25 = sub_00000001403963A0(&tLocal16);
-                    void* pLocal26 = sub_000000014039A130(&((Object_143EDAC30_6*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n80);
+                    void* pLocal26 = sub_000000014039A130(&((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n80);
                     sub_0000000143C5DA80(pLocal26, pLocal25, (void*)"%s\n", (void*)1536, aLocal27, 15);
                     sub_0000000143EDC1E0(&nLocal7, pLocal10->n00, &pThis->n1E8);
                     void* pLocal28 = &pThis->n1E8;
@@ -589,7 +521,7 @@ void sub_0000000143EDAC30(HUDWarningsPanel* pThis)
         sub_00000001403D8E40(&pThis->n198, 10);
     }
     void* pLocal39 = &pThis->n198;
-    sub_000000014033DA40(pLocal39, (void*)"%u\n", ((Object_143EDAC30_12*)g_0000000149D2BAA0)->n00);
+    sub_000000014033DA40(pLocal39, (void*)"%u\n", ((Object_14036C280*)g_0000000149D2BAA0)->n00);
     if (pThis->m_showAutomapGameTypeExpansion && !sub_000000014036B040())
     {
         void* pLocal40 = &pThis->n198;
@@ -615,7 +547,7 @@ void sub_0000000143EDB550(HUDWarningsPanel* pThis)
         int nLocal2 = sub_0000000143794FC0();
         void* pLocal3 = pLocal1;
         Object_143EDB550 tLocal4;
-        Object_143EDB550_1 tLocal5;
+        Object_1403B9B00_3 tLocal5;
         tLocal4 = *(Object_143EDB550*)((void*(*)(void*, void*, int))bcToDateTime)(&tLocal5, pLocal3, nLocal2);
         Object_143EDB550_3 tLocal8;
         sub_0000000143EDBE10(&tLocal8, StrGetStringByKey(blz::string_view("HUDWarningsShowClockFormat")), &tLocal4);
@@ -637,7 +569,7 @@ void sub_0000000143EDB670(HUDWarningsPanel* pThis)
     }
     else if (sub_0000000140336690())
     {
-        Object_143EDB670_2 tLocal3;
+        Object_140F824A0 tLocal3;
         sub_0000000143C53690(&tLocal3);
         if (sub_0000000143D0D780(sub_0000000143C699B0(&tLocal3)))
         {
@@ -654,7 +586,7 @@ void sub_0000000143EDB670(HUDWarningsPanel* pThis)
 }
 
 // 0x0000000143EDBE50
-static void* sub_0000000143EDBE50(Object_143EDBE50* pArg1, Object_143EDBE50* pArg2, int* pArg3, unsigned char nArg4)
+static void* sub_0000000143EDBE50(Object_140382190* pArg1, Object_140382190* pArg2, int* pArg3, unsigned char nArg4)
 {
     for (; pArg1 != pArg2; ++pArg3, ++pArg1)
     {

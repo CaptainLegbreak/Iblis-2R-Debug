@@ -6,13 +6,12 @@
 #include "D2UI/UISystem.h"
 #include "bc/assert.h"
 #include "D2Client/UIPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct IAllocator_415AEB00;
-struct Object_140357790_1;
 struct Object_14041E630;
 struct Object_14041E630_1;
-struct Object_140533650;
 struct Object_14069F0A0;
 struct Object_14069F0A0_1;
 struct Object_14069F230;
@@ -21,8 +20,6 @@ struct Object_14069F320;
 struct Object_14069F3A0;
 struct Object_14069F460;
 struct Object_14069F460_2;
-struct Object_14069F900;
-struct Object_14069F900_1;
 struct PropertyStore;
 struct Registry_1409A3300;
 
@@ -86,9 +83,6 @@ extern int g_000000014997456C;   // 0x000000014997456C
 extern void* sgpActiveDialog;   // 0x0000000149E89B88
 
 
-
-
-
 // 0x000000014069F0A0
 void* sub_000000014069F0A0(int nArg1, int nArg2, void* pfnCancel, void* pArg4, int nArg5, int nArg6)
 {
@@ -129,7 +123,7 @@ void* sub_000000014069F230(void* pArg1, void* pArg2, int nArg3)
             Object_14069F230 tLocal4;
             void* pLocal3 = sub_000000014088E200(pLocal2, &tLocal4, sub_000000014088DC80(pLocal2, 0));
             void* pLocal5;
-            pLocal1 = ((Object_14069F230_1*)sub_000000014069F900((Object_14069F900_1*)pLocal3, (Object_14069F900*)(&pLocal5)))->p00;
+            pLocal1 = ((Object_14069F230_1*)sub_000000014069F900((D2RectStrc*)pLocal3, (Object_14069F900*)(&pLocal5)))->p00;
         }
         else
         {
@@ -145,7 +139,7 @@ void* sub_000000014069F320(void* pArg1, void* pArg2, int nArg3)
     Object_14069F320 tLocal2;
     void* pLocal1 = sub_000000014158F4E0(&tLocal2);
     void* pLocal4;
-    void* pLocal3 = sub_0000000140357790((Object_140357790_1*)sub_000000014041E630((Object_14041E630_1*)pLocal1, (Object_14041E630*)(&pLocal4)), 2);
+    void* pLocal3 = sub_0000000140357790((D2PointStrc*)sub_000000014041E630((Object_14041E630_1*)pLocal1, (Object_14041E630*)(&pLocal4)), 2);
     return sub_000000014069F0A0(*(int*)((char*)&pLocal3 + 0), *(int*)((char*)&pLocal3 + 4), pArg1, pArg2, 1, nArg3);
 }
 

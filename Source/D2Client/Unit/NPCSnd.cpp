@@ -58,7 +58,6 @@ extern char g_0000000149979C48[];   // 0x0000000149979C48
 extern char g_0000000149979C60[];   // 0x0000000149979C60
 
 
-
 static void* sub_00000001407220E0(void* pArg1);
 
 

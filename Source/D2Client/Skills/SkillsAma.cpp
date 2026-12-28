@@ -7,12 +7,12 @@
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "D2Client/SkillsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct D2DynamicPathStrc;
 struct Object_1407210D0;
 struct Object_140899080;
-struct Object_140899080_1;
 
 
 struct Object_1407210D0
@@ -31,20 +31,6 @@ struct Object_140899080
     int n2C;                            // 0x2C
     int n30;                            // 0x30
 };
-struct Object_140899080_1
-{
-    void* p00;                          // 0x00
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int _unk0x10;
-    unsigned char n14;                  // 0x14
-    unsigned char _unk0x15;
-    unsigned short _unk0x16;
-};
-
-
-
-
 
 
 // 0x0000000140897C10
@@ -430,7 +416,7 @@ int SKILLSAMA_CltDoRepeatAttack(void* pArg1, int nArg2, int nArg3)
     pLocal4->n2C = UnitGetType((UNIT*)pLocal6);
     pLocal4->n30 = UnitGetIdEx((UNIT*)pLocal6, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAma.cpp", 605);
     sub_0000000140707A00(pArg1, sub_0000000140899E90(nLocal1, sub_00000001409D54B0(pLocal3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAma.cpp", 607)));
-    Object_140899080_1 tLocal12;
+    Object_1407316C0 tLocal12;
     sub_00000001407210D0((Object_1407210D0*)(&tLocal12));
     tLocal12.p00 = pArg1;
     tLocal12.n08 = nArg2;

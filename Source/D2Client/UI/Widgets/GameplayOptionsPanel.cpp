@@ -6,30 +6,21 @@
 #include "D2UI/UISystem.h"
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct D2ButtonWidgetStrc;
 struct Interface_143F0B490;
 struct Interface_143F0B490_1;
 struct Object_140384120_1;
-struct Object_14074C0B0;
 struct Object_1415DAAE0;
-struct Object_1415FD020;
-struct Object_14161B5B0;
-struct Object_14161B680;
 struct Object_14161BE80_1;
-struct Object_143EDE720_1;
 struct Object_143EE4E10;
 struct Object_143F0B340;
-struct Object_143F0B340_1;
-struct Object_143F0B340_2;
 struct Object_143F0B340_3;
 struct Object_143F0B490;
 struct Object_143F0B700;
 struct Object_143F0B700_1;
-struct Object_143F0B700_3;
-struct Object_143F0B840;
-struct Object_143F0B840_1;
 
 
 struct Interface_143F0B490
@@ -43,14 +34,6 @@ struct Interface_143F0B490_1
     virtual void vf1(void*);
 };
 struct Object_143F0B340
-{
-    void* _unk0x00[2];
-};
-struct Object_143F0B340_1
-{
-    void* _unk0x00[2];
-};
-struct Object_143F0B340_2
 {
     void* _unk0x00[2];
 };
@@ -96,30 +79,16 @@ struct Object_143F0B700_1
 {
     void* _unk0x00[2];
 };
-struct Object_143F0B700_3
-{
-    void* _unk0x00[2];
-};
-struct Object_143F0B840
-{
-    void* _unk0x00[2];
-};
-struct Object_143F0B840_1
-{
-    void* _unk0x00[2];
-};
 
 
-
-
-void sub_0000000143F0B340(Object_143EDE720_1* pArg1);
+void sub_0000000143F0B340(Object_143EE5090* pArg1);
 void sub_0000000143F0B490(void* pArg1);
 void sub_0000000143F0B700(void* pArg1);
 void sub_0000000143F0B840(void* pArg1);
 
 
 // 0x0000000143F0B340
-void sub_0000000143F0B340(Object_143EDE720_1* pArg1)
+void sub_0000000143F0B340(Object_143EE5090* pArg1)
 {
     void* size = sub_0000000140FAE950(pArg1, (void*)"AutomapSize");
     Object_14161BE80_1* fade = (Object_14161BE80_1*)sub_0000000140FAE950(pArg1, (void*)"AutomapFade");
@@ -130,11 +99,11 @@ void sub_0000000143F0B340(Object_143EDE720_1* pArg1)
         Object_143F0B340* pLocal2 = &tLocal1;
         if (sub_0000000143F0C290(sub_0000000143EE4E10((Object_143EE4E10*)size, pLocal2), (void*)"FullScreen"))
         {
-            Object_143F0B340_1 tLocal3;
-            Object_143F0B340_1* pLocal4 = &tLocal3;
+            D2StringViewStrc tLocal3;
+            D2StringViewStrc* pLocal4 = &tLocal3;
             sub_000000014161B440(fade, (Object_140384120_1*)sub_0000000140384160((Object_140384160*)pLocal4, (void*)"Center"));
-            Object_143F0B340_2 tLocal5;
-            Object_143F0B340_2* pLocal6 = &tLocal5;
+            D2StringViewStrc tLocal5;
+            D2StringViewStrc* pLocal6 = &tLocal5;
             Object_143F0B340_3* pLocal7 = (Object_143F0B340_3*)sub_0000000143EDE720(pArg1, sub_0000000140384160((Object_140384160*)pLocal6, (void*)"AutomapFade"));
             pLocal7->Slot1(pArg1);
             return;
@@ -157,7 +126,7 @@ void sub_0000000143F0B490(void* pArg1)
             {
                 sub_00000001415FBDC0((Object_1415FD020*)pLocal2, 0);
                 sub_00000001415DAAE0((Object_1415DAAE0*)pLocal2);
-                void* pLocal3 = ((void*(*)(Object_143EDE720_1*, blz::string_view))sub_0000000143EDE720)((Object_143EDE720_1*)pArg1, blz::string_view("ShowNames"));
+                void* pLocal3 = ((void*(*)(Object_143EE5090*, blz::string_view))sub_0000000143EDE720)((Object_143EE5090*)pArg1, blz::string_view("ShowNames"));
                 ((Interface_143F0B490*)pLocal3)->vf1(pArg1);
             }
             else
@@ -177,11 +146,11 @@ void sub_0000000143F0B490(void* pArg1)
         if (sub_0000000140F4CCF0(sub_0000000143EE4E10((Object_143EE4E10*)pLocal4, pLocal6), (void*)"No"))
         {
             ((void(*)(Object_14161B5B0*, blz::string_view))sub_000000014161B5B0)((Object_14161B5B0*)pLocal5, blz::string_view("No"));
-            void* pLocal8 = ((void*(*)(Object_143EDE720_1*, blz::string_view))sub_0000000143EDE720)((Object_143EDE720_1*)pArg1, blz::string_view("ShowNames"));
+            void* pLocal8 = ((void*(*)(Object_143EE5090*, blz::string_view))sub_0000000143EDE720)((Object_143EE5090*)pArg1, blz::string_view("ShowNames"));
             ((Interface_143F0B490_1*)pLocal8)->vf1(pArg1);
             return;
         }
-        sub_000000014161B680((Object_14161B680*)pLocal5);
+        sub_000000014161B680((Object_14161B5B0*)pLocal5);
     }
 }
 
@@ -200,7 +169,7 @@ void sub_0000000143F0B700(void* pArg1)
             if (sub_0000000140F4CCF0(sub_0000000143EE4E10((Object_143EE4E10*)fade, pLocal3), (void*)"Everything"))
             {
                 void* pLocal4 = sub_000000014069D660(fade, (void*)"CarouselText");
-                Object_143F0B700_3 tLocal7;
+                D2StringViewStrc tLocal7;
                 sub_0000000140384160((Object_140384160*)(&tLocal7), StrGetStringByKey(blz::string_view("Custom")));
                 sub_00000001415D8460(pLocal4, &tLocal7);
                 pLocal1->Slot25();
@@ -220,13 +189,13 @@ void sub_0000000143F0B840(void* pArg1)
     {
         if (sub_00000001404D53E0())
         {
-            Object_143F0B840 tLocal1;
-            Object_143F0B840* pLocal2 = &tLocal1;
+            D2StringViewStrc tLocal1;
+            D2StringViewStrc* pLocal2 = &tLocal1;
             sub_000000014161B520(carousel, sub_0000000140384160((Object_140384160*)pLocal2, (void*)"KeyBindingTypeCustom"));
             return;
         }
-        Object_143F0B840_1 tLocal3;
-        Object_143F0B840_1* pLocal4 = &tLocal3;
+        D2StringViewStrc tLocal3;
+        D2StringViewStrc* pLocal4 = &tLocal3;
         sub_000000014161B440(carousel, (Object_140384120_1*)sub_0000000140384160((Object_140384160*)pLocal4, (void*)"KeyBindingTypeCustom"));
     }
 }

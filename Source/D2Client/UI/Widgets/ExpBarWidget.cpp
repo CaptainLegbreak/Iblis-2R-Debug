@@ -6,16 +6,14 @@
 #include "D2UI/Widgets.h"
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Interface_143F52BE0;
 struct Object_1415B8DB0_1;
 struct Object_143F52DA0_1;
 struct Object_143F52DA0_2;
-struct Object_143F52DA0_3;
 struct Object_143F52DA0_4;
-struct Object_143F52FE0;
-struct Object_143F53000;
 struct Object_143F53330;
 struct Static_140339830;
 
@@ -42,23 +40,9 @@ struct Object_143F52DA0_2
 {
     void* _unk0x00[16];
 };
-struct Object_143F52DA0_3
-{
-    void* _unk0x00[2];
-};
 struct Object_143F52DA0_4
 {
     void* _unk0x00[2];
-};
-struct Object_143F52FE0
-{
-    char _unk0x00[0x158];
-    int n158;                               // 0x158
-};
-struct Object_143F53000
-{
-    char _unk0x00[0x15C];
-    int n15C;                               // 0x15C
 };
 struct Object_143F53330
 {
@@ -80,9 +64,6 @@ extern char g_00000001489C7ABB[];   // 0x00000001489C7ABB
 extern char g_000000014ABD0140[];   // 0x000000014ABD0140
 // iblis: differs this file reads it as another type
 extern char g_00000001489C7BB8[];   // 0x00000001489C7BB8
-
-
-
 
 
 // 0x0000000143F52BE0
@@ -143,11 +124,11 @@ void* sub_0000000143F52DA0(ExpBarWidget* pThis)
             void* pLocal6 = StrGetStringByKey(blz::string_view("panelexp"));
             sub_00000001404109E0(&s_t14B8450B0, pLocal6, nLocal5, nLocal4);
         }
-        Object_143F52DA0_3 tLocal8;
+        D2RectStrc tLocal8;
         Object_143F52DA0_4 tLocal7;
-        tLocal8 = *(Object_143F52DA0_3*)sub_000000014069E3F0(pThis, &tLocal7);
+        tLocal8 = *(D2RectStrc*)sub_000000014069E3F0(pThis, &tLocal7);
         void* pLocal9 = c_str(&s_t14B8450B0);
-        Object_143F52DA0_3 tLocal10;
+        D2RectStrc tLocal10;
         tLocal10 = tLocal8;
         sub_000000014158FB40(pLocal9, &tLocal10, g_000000014ABD0140, g_00000001489C7ABB);
     }
@@ -161,7 +142,7 @@ void sub_0000000143F52FE0(Object_143F52FE0* pArg1, int nArg2)
 }
 
 // 0x0000000143F53000
-void sub_0000000143F53000(Object_143F53000* pArg1, int nArg2)
+void sub_0000000143F53000(Object_143F52FE0* pArg1, int nArg2)
 {
     pArg1->n15C = nArg2;
 }

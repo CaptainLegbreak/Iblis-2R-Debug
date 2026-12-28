@@ -11,6 +11,7 @@
 #include "intrin.h"
 #include "blz/string_view.h"
 #include "D2Client/UIPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
@@ -33,13 +34,8 @@ struct Object_140849740_1;
 struct Object_140849AB0;
 struct Object_140849AB0_2;
 struct Object_140849AB0_3;
-struct Object_140849F70;
 struct Object_14084A110;
-struct Object_14084A110_1;
-struct Object_14084A110_2;
 struct Object_14084A110_3;
-struct Object_14084A580;
-struct Object_14084A5E0;
 struct Object_14084A5E0_10;
 struct Object_14084A5E0_11;
 struct Object_14084A5E0_12;
@@ -48,17 +44,10 @@ struct Object_14084A5E0_14;
 struct Object_14084A5E0_15;
 struct Object_14084A5E0_16;
 struct Object_14084A5E0_17;
-struct Object_14084A5E0_18;
 struct Object_14084A5E0_1;
 struct Object_14084A5E0_3;
 struct Object_14084A5E0_5;
-struct Object_14084A5E0_6;
-struct Object_14084A5E0_8;
 struct Object_14084A5E0_9;
-struct Object_14084D660;
-struct Object_14084D6C0;
-struct Object_14084D720;
-struct Object_14084DD60;
 struct Object_14084E960;
 struct Object_14084EB10;
 struct Object_14084ECB0;
@@ -84,7 +73,6 @@ struct Object_1408500B0;
 struct Object_140850AA0;
 struct Object_140850AA0_1;
 struct Object_140850AA0_2;
-struct Object_140850AA0_3;
 struct Object_140851630;
 struct Object_140852560;
 struct Object_140852560_1;
@@ -93,28 +81,20 @@ struct Object_140852890;
 struct Object_140852890_1;
 struct Object_140852890_2;
 struct Object_140852890_3;
-struct Object_140852C30_1;
 struct Object_140852C30_2;
-struct Object_140853010_1;
-struct Object_140853260_1;
-struct Object_1408534B0;
 struct Object_1408534B0_1;
 struct Object_140853860;
 struct Object_140853860_1;
 struct Object_140853F30;
 struct Object_140854370;
 struct Object_140854370_2;
-struct Object_140854510;
 struct Object_140854510_1;
-struct Object_140854640;
-struct Object_140854640_2;
 struct Object_140854640_3;
 struct Object_140854640_4;
 struct Object_140854640_5;
 struct Object_140854640_6;
 struct Object_1408548D0;
 struct Object_140854C00;
-struct Object_140854CE0;
 struct Object_140854CE0_1;
 struct Object_140854F20;
 struct Object_140854F20_1;
@@ -123,46 +103,36 @@ struct Object_140855270_1;
 struct Object_140855270_2;
 struct Object_140855270_3;
 struct Object_1408554A0;
-struct Object_1408554A0_1;
-struct Object_1408554A0_2;
 struct Object_1408554A0_3;
 struct Object_1408554A0_4;
 struct Object_1408554A0_5;
 struct Object_1408554A0_6;
 struct Object_1408554A0_7;
 struct Object_1408558F0;
-struct Object_1408558F0_1;
 struct Object_1408558F0_2;
 struct Object_140855B50;
 struct Object_140855B50_1;
 struct Object_140855D80;
 struct Object_140856110;
-struct Object_140856110_1;
 struct Object_140856110_2;
 struct Object_140856790;
 struct Object_140856790_1;
 struct Object_140856A00;
 struct Object_140856BA0;
-struct Object_140856BA0_1;
 struct Object_140856BA0_2;
 struct Object_140856E70;
-struct Object_140856E70_1;
 struct Object_140856E70_2;
-struct Object_140857340;
 struct Object_140857340_1;
 struct Object_140857340_2;
 struct Object_140857340_3;
 struct Object_140857340_4;
-struct Object_1408576D0;
 struct Object_1408576D0_1;
 struct Object_1408576D0_2;
 struct Object_1408576D0_3;
 struct Object_1408576D0_4;
 struct Object_140857A50;
-struct Object_140857A50_1;
 struct Object_140857A50_2;
 struct Object_140857D80;
-struct Object_140857D80_1;
 struct Object_140857D80_2;
 struct Object_140857F40;
 struct Object_1408581F0;
@@ -175,15 +145,10 @@ struct Object_140859220;
 struct Object_140859220_1;
 struct Object_140859220_2;
 struct Object_140859410;
-struct Object_1408594D0;
 struct Object_1408594D0_1;
-struct Object_1408594D0_2;
 struct Object_1408597A0;
-struct Object_1408597A0_2;
 struct Object_1408597A0_3;
-struct Object_140859B80;
 struct Object_140859B80_1;
-struct Object_140859B80_2;
 struct Object_140859B80_3;
 struct Object_140859FB0_1;
 struct Object_14085A120;
@@ -193,13 +158,8 @@ struct Object_14085A120_3;
 struct Object_14085A120_5;
 struct Object_14085A120_7;
 struct Object_14085A120_9;
-struct Object_14085A630_1;
 struct Object_14085A630_2;
-struct Object_14085F2F0;
-struct Object_14085F5B0;
 struct Object_14085F5B0_1;
-struct Object_14085F5B0_2;
-struct Object_14085FAF0;
 struct Object_1408E0D90;
 struct Object_1409D5AE0;
 struct Object_1409F3E10;
@@ -284,59 +244,25 @@ struct Object_140849AB0_3
 {
     long long _unk0x00[256];
 };
-struct Object_140849F70
+struct Object_140859220_2
 {
-    char _unk0x00[0x12];
-    unsigned short n12;                     // 0x12
+    long long _unk0x00[26];
+};
+struct Object_140854370
+{
+    int n00;                                // 0x00
+};
+struct Object_14085F5B0_1
+{
+    void* _unk0x00[3];
 };
 struct Object_14084A110
 {
     char _unk0x00[0x38];
 };
-struct Object_14084A110_1
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x27];
-    unsigned char n28;                  // 0x28
-    char _unk0x29[0x27];
-    unsigned char n50;                  // 0x50
-    char _unk0x51[0x27];
-    unsigned char n78;                  // 0x78
-    char _unk0x79[0x3];
-    unsigned char n7C;                  // 0x7C
-    char _unk0x7D[0x3];
-    unsigned char n80;                  // 0x80
-    char _unk0x81[0x27];
-    int nA8;                            // 0xA8
-    int nAC;                            // 0xAC
-    unsigned char nB0;                  // 0xB0
-    char _unk0xB1[0x3];
-    unsigned char nB4;                  // 0xB4
-};
-struct Object_14084A110_2
-{
-    char _unk0x00[0x10];
-    unsigned short n10;                 // 0x10
-    unsigned short n12;                 // 0x12
-};
 struct Object_14084A110_3
 {
     long long _unk0x00[26];
-};
-struct Object_14084A580
-{
-    char _unk0x00[0x8];
-    unsigned short an08[1];                 // 0x08
-};
-struct Object_14084A5E0
-{
-    char _unk0x00[0x38];
-    unsigned short a38[3];
-    unsigned char a3E[18];
-    unsigned short a50[18];
-    unsigned short a74[18];
-    int a98[18];
-    int aE0[1];
 };
 struct Object_14084A5E0_1
 {
@@ -376,10 +302,6 @@ struct Object_14084A5E0_17
 {
     long long _unk0x00[26];
 };
-struct Object_14084A5E0_18
-{
-    long long _unk0x00[26];
-};
 struct Object_14084A5E0_3
 {
     long long _unk0x00[128];
@@ -388,44 +310,9 @@ struct Object_14084A5E0_5
 {
     long long _unk0x00[128];
 };
-struct Object_14084A5E0_6
-{
-    char _unk0x00[0x5C];
-    int a5C[1];
-};
-struct Object_14084A5E0_8
-{
-    char _unk0x00[0x3A];
-    unsigned short a3A[65];
-    unsigned int nBC;                   // 0xBC
-};
 struct Object_14084A5E0_9
 {
     long long _unk0x00[4];
-};
-struct Object_14084D660
-{
-    char _unk0x00[0x8];
-    unsigned short an08[1];                 // 0x08
-};
-struct Object_14084D6C0
-{
-    char _unk0x00[0x8];
-    unsigned short a08[1];
-};
-struct Object_14084D720
-{
-    char _unk0x00[0x8];
-    unsigned short a08[1];
-};
-struct Object_14084DD60
-{
-    char _unk0x00[0x1C];
-    unsigned char an1C[1];                  // 0x1C
-    char _unk0x1D[0x3];
-    int an20[1];                            // 0x20
-    char _unk0x24[0x8];
-    int an2C[1];                            // 0x2C
 };
 struct Object_14084E960
 {
@@ -527,10 +414,6 @@ struct Object_140850AA0_2
 {
     int n00;                            // 0x00
 };
-struct Object_140850AA0_3
-{
-    int n00;                            // 0x00
-};
 struct Object_140851630
 {
     short n00;                              // 0x00
@@ -569,29 +452,9 @@ struct Object_140852890_3
 {
     char _unk0x00[0x20];
 };
-struct Object_140852C30_1
-{
-    char _unk0x00[0x14];
-    int an14[1];                            // 0x14
-};
 struct Object_140852C30_2
 {
     char _unk0x00[0x20];
-};
-struct Object_140853010_1
-{
-    char _unk0x00[0x14];
-    int a14[1];
-};
-struct Object_140853260_1
-{
-    char _unk0x00[0x14];
-    int a14[1];
-};
-struct Object_1408534B0
-{
-    char _unk0x00[0x14];
-    int an14[1];                            // 0x14
 };
 struct Object_1408534B0_1
 {
@@ -612,29 +475,13 @@ struct Object_140853F30
 {
     char _unk0x00[0x20];
 };
-struct Object_140854370
-{
-    int n00;                            // 0x00
-};
 struct Object_140854370_2
 {
     long long _unk0x00[4];
 };
-struct Object_140854510
-{
-    int n00;                            // 0x00
-};
 struct Object_140854510_1
 {
     long long _unk0x00[4];
-};
-struct Object_140854640
-{
-    int n00;                            // 0x00
-};
-struct Object_140854640_2
-{
-    int n00;                            // 0x00
 };
 struct Object_140854640_3
 {
@@ -663,11 +510,6 @@ struct Object_1408548D0
 struct Object_140854C00
 {
     char _unk0x00[0x20];
-};
-struct Object_140854CE0
-{
-    char _unk0x00[0x14];
-    int an14[1];                            // 0x14
 };
 struct Object_140854CE0_1
 {
@@ -705,15 +547,6 @@ struct Object_1408554A0
 {
     short n00;                          // 0x00
 };
-struct Object_1408554A0_1
-{
-    int n00;                            // 0x00
-};
-struct Object_1408554A0_2
-{
-    char _unk0x00[0x14];
-    int a14[1];
-};
 struct Object_1408554A0_3
 {
     int n00;                            // 0x00
@@ -739,11 +572,6 @@ struct Object_1408558F0
     short n00;                              // 0x00
     char _unk0x02[0x282];
     unsigned char n284;                     // 0x284
-};
-struct Object_1408558F0_1
-{
-    char _unk0x00[0x14];
-    int an14[1];                            // 0x14
 };
 struct Object_1408558F0_2
 {
@@ -779,10 +607,6 @@ struct Object_140856110
     char _unk0x24E[0x36];
     unsigned char n284;                 // 0x284
 };
-struct Object_140856110_1
-{
-    int n00;                            // 0x00
-};
 struct Object_140856110_2
 {
     long long _unk0x00[4];
@@ -803,10 +627,6 @@ struct Object_140856BA0
 {
     short n00;                          // 0x00
 };
-struct Object_140856BA0_1
-{
-    int n00;                            // 0x00
-};
 struct Object_140856BA0_2
 {
     long long _unk0x00[4];
@@ -818,18 +638,9 @@ struct Object_140856E70
     int a190[61];
     unsigned char n284;                 // 0x284
 };
-struct Object_140856E70_1
-{
-    int n00;                            // 0x00
-};
 struct Object_140856E70_2
 {
     long long _unk0x00[4];
-};
-struct Object_140857340
-{
-    char _unk0x00[0x14];
-    int an14[1];                            // 0x14
 };
 struct Object_140857340_1
 {
@@ -846,13 +657,6 @@ struct Object_140857340_3
 struct Object_140857340_4
 {
     char _unk0x00[0x20];
-};
-struct Object_1408576D0
-{
-    char _unk0x00[0x14];
-    int an14[1];                            // 0x14
-    char _unk0x18[0x20];
-    short an38[1];                          // 0x38
 };
 struct Object_1408576D0_1
 {
@@ -876,11 +680,6 @@ struct Object_140857A50
     char _unk0x02[0x24B];
     unsigned char n24D;                     // 0x24D
 };
-struct Object_140857A50_1
-{
-    char _unk0x00[0x14];
-    int an14[1];                            // 0x14
-};
 struct Object_140857A50_2
 {
     char _unk0x00[0x20];
@@ -889,12 +688,6 @@ struct Object_140857D80
 {
     char _unk0x00[0xFC];
     short anFC[1];                          // 0xFC
-};
-struct Object_140857D80_1
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    char _unk0x08[0x30];
 };
 struct Object_140857D80_2
 {
@@ -936,75 +729,28 @@ struct Object_140859220_1
 {
     char sz00[256];
 };
-struct Object_140859220_2
-{
-    char _unk0x00[0xD0];
-};
 struct Object_140859410
 {
     char _unk0x00[0x100];
-};
-struct Object_1408594D0
-{
-    char _unk0x00[0x74];
-    unsigned short a74[10];
-    int a88[12];
-    char _unk0xB8[0x2];
-    unsigned short aBA[15];
-    int aD8[14];
-    short n110;                         // 0x110
 };
 struct Object_1408594D0_1
 {
     char _unk0x00[0xFC];
     unsigned short aFC[1];
 };
-struct Object_1408594D0_2
-{
-    char _unk0x00[0x14];
-    int n14;                            // 0x14
-    int n18;                            // 0x18
-    char _unk0x1C[0x1C];
-};
 struct Object_1408597A0
 {
     char _unk0x00[0xFC];
     short anFC[1];                          // 0xFC
 };
-struct Object_1408597A0_2
-{
-    char _unk0x00[0x14];
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    char _unk0x1C[0x1C];
-};
 struct Object_1408597A0_3
 {
     char _unk0x00[0x100];
-};
-struct Object_140859B80
-{
-    char _unk0x00[0x74];
-    unsigned short a74[10];
-    int a88[12];
-    char _unk0xB8[0x2];
-    unsigned short aBA[15];
-    int aD8[14];
-    short n110;                         // 0x110
 };
 struct Object_140859B80_1
 {
     char _unk0x00[0xFC];
     unsigned short aFC[1];
-};
-struct Object_140859B80_2
-{
-    void* _unk0x00[2];
-    int _unk0x10;
-    int n14;                            // 0x14
-    int n18;                            // 0x18
-    int _unk0x1C;
-    void* _unk0x20[3];
 };
 struct Object_140859B80_3
 {
@@ -1054,54 +800,9 @@ struct Object_14085A120_9
 {
     char _unk0x00[0x20];
 };
-struct Object_14085A630_1
-{
-    void* _unk0x00[2];
-    unsigned short n10;                 // 0x10
-    unsigned short _unk0x12;
-    int n14;                            // 0x14
-    int n18;                            // 0x18
-    unsigned char n1C;                  // 0x1C
-    unsigned char _unk0x1D;
-    unsigned short _unk0x1E;
-    unsigned char n20;                  // 0x20
-    unsigned char _unk0x21;
-    unsigned short _unk0x22;
-    int _unk0x24;
-    void* _unk0x28[3];
-    unsigned char n40;                  // 0x40
-    unsigned char _unk0x41;
-    unsigned short _unk0x42;
-    int _unk0x44;
-    void* _unk0x48[1];
-};
 struct Object_14085A630_2
 {
     long long _unk0x00[2];
-};
-struct Object_14085F2F0
-{
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-};
-struct Object_14085F5B0
-{
-    long long n00;                          // 0x00
-    void** p08;                             // 0x08
-    long long n10;                          // 0x10
-};
-struct Object_14085F5B0_1
-{
-    void* _unk0x00[3];
-};
-struct Object_14085F5B0_2
-{
-    void* _unk0x00[3];
-};
-struct Object_14085FAF0
-{
-    char _unk0x00[0x20];
-    unsigned char n20;                      // 0x20
 };
 struct sub_0000000140384160_Arg
 {
@@ -1177,7 +878,7 @@ static void SKILLDESC_AppendManaValue(void* pArg1, int nArg2);
 static void SKILLDESC_AppendManaCost(void* pArg1, unsigned short nArg2, D2SkillsTxt* pArg3, int nArg4, int nArg5, int nArg6);
 static void sub_00000001408503A0(unsigned char nArg1, void* pArg2, void* pArg3, int nArg4, D2SkillsTxt* pArg5, int nArg6);
 static void SKILLDESC_GetWeaponDamage(UNIT* pArg1, int* pArg2, int* pArg3, int* pArg4, int nArg5, int nArg6, void* pArg7, int nArg8, UNIT* pArg9, unsigned char nArg10);
-static void SKILLDESC_GetElementalDamage(void* pArg1, Object_140850AA0_1* pArg2, Object_140850AA0_2* pArg3, Object_140850AA0_3* pArg4, void*, void* pArg6);
+static void SKILLDESC_GetElementalDamage(void* pArg1, Object_140850AA0_1* pArg2, Object_140850AA0_2* pArg3, Object_140854370* pArg4, void*, void* pArg6);
 static void SKILLDESC_AddElementalStatDamage(UNIT* pArg1, int* pArg2, int* pArg3, unsigned char nArg4);
 static void SKILLDESC_GetAttackRatingValues(UNIT* pArg1, int* pArg2, int* pArg3, int nArg4, void* pArg5, void* pArg6);
 static void SKILLDESC_AttackRatingCallback(unsigned char nArg1, void* pArg2, void* pArg3, void* pArg4, void*, void*, int nArg7, void* pArg8, void*, void* pArg10);
@@ -1203,23 +904,23 @@ void SKILLDESC_DrawKickBaseDamage(unsigned char nArg1, void* pArg2, void* pArg3,
 static void SKILLDESC_ThrowDamageCallback(unsigned char nArg1, UNIT* pArg2, int* pArg3, int* pArg4, int* pArg5, int nArg6, void* pArg7, void* pArg8, void* pArg9, UNIT* pArg10);
 void SKILLDESC_DrawWeaponStatDamage(unsigned char nArg1, UNIT* pArg2, void* pArg3, D2SkillsTxt* pArg4, int nArg5, LootFilterString* pArg6, void* pArg7, int* pArg8);
 void SKILLDESC_DrawSkillDamage(unsigned char nArg1, void* pArg2, void* pArg3, D2SkillsTxt* pArg4, int nArg5, void* pArg6, void*, Object_140854370* pArg8);
-void SKILLDESC_DrawOtherHandDamage(unsigned char nArg1, void* pArg2, void* pArg3, void* pArg4, void*, void* pArg6, void*, Object_140854510* pArg8);
-void SKILLDESC_DrawThrowAndElemDamage(unsigned char nArg1, void* pArg2, void* pArg3, D2SkillsTxt* pArg4, int nArg5, void* pArg6, void* pArg7, Object_140854640* pArg8, Object_140854640_2* pArg9);
+void SKILLDESC_DrawOtherHandDamage(unsigned char nArg1, void* pArg2, void* pArg3, void* pArg4, void*, void* pArg6, void*, Object_140854370* pArg8);
+void SKILLDESC_DrawThrowAndElemDamage(unsigned char nArg1, void* pArg2, void* pArg3, D2SkillsTxt* pArg4, int nArg5, void* pArg6, void* pArg7, Object_140854370* pArg8, Object_140854370* pArg9);
 static void SKILLDESC_DrawWeaponPhysElemDamage(unsigned char nArg1, Object_1408548D0* pArg2, int** pArg3, void* pArg4, int* pArg5, int* pArg6, void* pArg7, int nArg8);
 void sub_0000000140854C00(unsigned char nArg1, void* pArg2, void* pArg3, void* pArg4, int nArg5, LootFilterString* pArg6, void* pArg7, void* pArg8);
 void sub_0000000140854CE0(unsigned char nArg1, void* pArg2, void* pArg3, short* pArg4, int nArg5, LootFilterString* pArg6, void* pArg7, void* pArg8);
 void SKILLDESC_DrawPhysWeaponElemDamage(unsigned char nArg1, void* pArg2, void* pArg3, Object_140854F20* pArg4, int nArg5, LootFilterString* pArg6, void* pArg7, int* pArg8);
 void sub_0000000140855270(unsigned char nArg1, void* pArg2, void* pArg3, void* pArg4, int nArg5, LootFilterString* pArg6, LootFilterString* pArg7, int* pArg8, int* pArg9);
-void sub_00000001408554A0(unsigned char nArg1, void* pArg2, void* pArg3, Object_1408554A0* pArg4, int nArg5, void* pArg6, void* pArg7, Object_1408554A0_1* pArg8, Object_1408554A0_3* pArg9);
+void sub_00000001408554A0(unsigned char nArg1, void* pArg2, void* pArg3, Object_1408554A0* pArg4, int nArg5, void* pArg6, void* pArg7, Object_140854370* pArg8, Object_1408554A0_3* pArg9);
 void SKILLDESC_DrawSkillWeaponDamage(unsigned char nArg1, UNIT* pArg2, void* pArg3, D2SkillsTxt* pArg4, int nArg5, void* pArg6, void* pArg7, void* pArg8, void* pArg9);
 void SKILLDESC_DrawElemDamage(unsigned char nArg1, void* pArg2, void* pArg3, Object_1408558F0* pArg4, int nArg5, LootFilterString* pArg6, void* pArg7, int* pArg8);
 void SKILLDESC_DrawElementalDamageLine(unsigned char nArg1, void* pArg2, void* pArg3, Object_140855B50* pArg4, int nArg5, LootFilterString* pArg6, void* pArg7, int* pArg8);
 void SKILLDESC_DrawThrowDamage(unsigned char nArg1, UNIT* pArg2, void* pArg3, short* pArg4, int nArg5, LootFilterString* pArg6, void* pArg7, int* pArg8);
-void SKILLDESC_DrawMasteryWeaponDamage(unsigned char nArg1, void* pArg2, void* pArg3, Object_140856110* pArg4, int nArg5, void* pArg6, void*, Object_140856110_1* pArg8);
+void SKILLDESC_DrawMasteryWeaponDamage(unsigned char nArg1, void* pArg2, void* pArg3, Object_140856110* pArg4, int nArg5, void* pArg6, void*, Object_140854370* pArg8);
 void SKILLDESC_DrawBoostedElemDamage(unsigned char nArg1, UNIT* pArg2, void* pArg3, short* pArg4, int nArg5, LootFilterString* pArg6, void* pArg7, int* pArg8);
 void SKILLDESC_DrawWeaponDamageWithParam(unsigned char nArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, LootFilterString* pArg6, void* pArg7, int* pArg8);
-void SKILLDESC_DrawKickDamage(unsigned char nArg1, void* pArg2, void* pArg3, Object_140856BA0* pArg4, int nArg5, void* pArg6, void*, Object_140856BA0_1* pArg8);
-void SKILLDESC_DrawKickDamagePercent(unsigned char nArg1, void* pArg2, void* pArg3, Object_140856E70* pArg4, int nArg5, void* pArg6, void*, Object_140856E70_1* pArg8);
+void SKILLDESC_DrawKickDamage(unsigned char nArg1, void* pArg2, void* pArg3, Object_140856BA0* pArg4, int nArg5, void* pArg6, void*, Object_140854370* pArg8);
+void SKILLDESC_DrawKickDamagePercent(unsigned char nArg1, void* pArg2, void* pArg3, Object_140856E70* pArg4, int nArg5, void* pArg6, void*, Object_140854370* pArg8);
 void sub_0000000140857340(unsigned char nArg1, void* pArg2, void* pArg3, D2SkillsTxt* pArg4, int nArg5, LootFilterString* pArg6, LootFilterString* pArg7, int* pArg8, int* pArg9);
 void sub_0000000140857610(unsigned char nArg1, void* pArg2, void* pArg3, D2SkillsTxt* pArg4, int nArg5, void* pArg6, void* pArg7, void* pArg8, void* pArg9);
 void sub_00000001408576D0(unsigned char nArg1, void* pArg2, void* pArg3, D2SkillsTxt* pArg4, int nArg5, LootFilterString* pArg6, LootFilterString* pArg7, int* pArg8, int* pArg9);
@@ -1242,11 +943,11 @@ static void* sub_0000000140858F10(void* pArg1, unsigned short nArg2, unsigned sh
 static void sub_0000000140859030(void* pArg1, unsigned short nArg2, unsigned short nArg3, int nArg4, unsigned char nArg5, unsigned char nArg6);
 static void sub_0000000140859220(void* pArg1, unsigned short nArg2, unsigned short nArg3, int nArg4, int nArg5);
 static void sub_0000000140859410(void* pArg1, unsigned short nArg2, int nArg3);
-static void SKILLDESC_AddSummonDamage(void* pArg1, void* pArg2, int nArg3, Object_1408594D0* pArg4, int nArg5);
+static void SKILLDESC_AddSummonDamage(void* pArg1, void* pArg2, int nArg3, Object_1407034E0* pArg4, int nArg5);
 static void sub_00000001408597A0(UNIT* pArg1, void* pArg2, int nArg3, D2SkillsTxt* pArg4, unsigned short nArg5, int nArg6, int nArg7, int nArg8);
 static void* SKILLDESC_AddNextLevelParam(unsigned char nArg1, void* pArg2, int nArg3, int nArg4);
 static void SKILLDESC_AddAttackInfo(unsigned char nArg1, void* pArg2, void* pArg3, int nArg4, D2SkillsTxt* pArg5, int nArg6);
-static void sub_0000000140859B80(void* pArg1, void* pArg2, int nArg3, Object_140859B80* pArg4, unsigned short nArg5, int nArg6);
+static void sub_0000000140859B80(void* pArg1, void* pArg2, int nArg3, Object_1407034E0* pArg4, unsigned short nArg5, int nArg6);
 static void* sub_0000000140859FB0(void* pArg1, void* pArg2, int nArg3, unsigned short nArg4);
 static void sub_000000014085A120(UNIT* pArg1, UNIT* pArg2, Object_14085A120* pArg3);
 static void sub_000000014085A630(void* pArg1, void* pArg2, D2SkillsTxt* pArg3, unsigned short nArg4, unsigned short nArg5, unsigned char nArg6);
@@ -1634,7 +1335,7 @@ int sub_0000000140849F70(UNIT* pArg1, unsigned char nArg2)
     if (!pLocal2)
         return 0;
     unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_140849F70* pLocal4 = (Object_140849F70*)sub_000000014038E6C0(nLocal3, *pLocal2);
+    Object_1407054E0* pLocal4 = (Object_1407054E0*)sub_000000014038E6C0(nLocal3, *pLocal2);
     if (!pLocal4)
         return 0;
     int nLocal5 = 0;
@@ -1650,7 +1351,7 @@ int sub_0000000140849F70(UNIT* pArg1, unsigned char nArg2)
 }
 
 // 0x000000014084A110
-void sub_000000014084A110(void* unit, void* pArg2, Object_14084A110_1* pArg3)
+void sub_000000014084A110(void* unit, void* pArg2, Object_1403D4810* pArg3)
 {
     void* pLocal1 = SKILLS_GetSkillsTxtRecordFromSkill(pArg2);
     if (!pLocal1)
@@ -1662,7 +1363,7 @@ void sub_000000014084A110(void* unit, void* pArg2, Object_14084A110_1* pArg3)
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)unit);
     int nLocal3 = SkillsGetLevel((UNIT*)unit, (Object_1409D5AE0*)pArg2, 1, 0);
     int nLocal4 = sub_00000001409D54B0(pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x128C);
-    Object_14084A110_2* pLocal5 = (Object_14084A110_2*)sub_000000014038E6C0(nLocal2, nLocal4);
+    Object_1407054E0* pLocal5 = (Object_1407054E0*)sub_000000014038E6C0(nLocal2, nLocal4);
     if (!pLocal5)
     {
         return;
@@ -1730,8 +1431,8 @@ void sub_000000014084A110(void* unit, void* pArg2, Object_14084A110_1* pArg3)
 // 0x000000014084A580
 unsigned short sub_000000014084A580(unsigned char nArg1, int nArg2)
 {
-    Object_14084A580* pLocal1 = (Object_14084A580*)sub_000000014038E6C0(nArg1, nArg2);
-    return (unsigned short)(pLocal1 ? pLocal1->an08[3] : 0x1506);
+    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, nArg2);
+    return (unsigned short)(pLocal1 ? pLocal1->a08[3] : 0x1506);
 }
 
 // 0x000000014084A5E0
@@ -1741,7 +1442,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     {
         return false;
     }
-    Object_14084A5E0* pLocal1 = (Object_14084A5E0*)sub_000000014038E6C0(nArg1, nArg5);
+    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, nArg5);
     if (!pLocal1)
     {
         return false;
@@ -1927,7 +1628,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     case 23:
     {
         int nLocal10 = (short)pLocal1->a38[0];
-        Object_14084A5E0_8* missileStats = (Object_14084A5E0_8*)((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, nLocal10));
+        Object_14061DA60* missileStats = (Object_14061DA60*)((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, nLocal10));
 #line 3733 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         BC_ASSERT(missileStats);
         if (!missileStats)
@@ -1991,20 +1692,20 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         break;
     case 28:
     {
-        Object_14084A5E0_8* missileStats = (Object_14084A5E0_8*)((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, (short)pLocal1->a38[0]));
+        Object_14061DA60* missileStats = (Object_14061DA60*)((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, (short)pLocal1->a38[0]));
 #line 3795 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         BC_ASSERT(missileStats);
         if (!missileStats)
         {
             return false;
         }
-        sub_000000014084FC30(pArg3, 0x10AE, ((Object_14084A5E0_6*)missileStats)->a5C[0]);
+        sub_000000014084FC30(pArg3, 0x10AE, ((Object_14061DA60*)missileStats)->a5C[0]);
         break;
     }
     case 29:
     {
         int nLocal17 = (short)pLocal1->a38[0];
-        Object_14084A5E0_8* missileStats = (Object_14084A5E0_8*)((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, nLocal17));
+        Object_14061DA60* missileStats = (Object_14061DA60*)((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, nLocal17));
 #line 3807 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         BC_ASSERT(missileStats);
         if (!missileStats)
@@ -2021,7 +1722,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     }
     case 30:
     {
-        Object_14084A5E0_8* missileStats = (Object_14084A5E0_8*)((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, (short)pLocal1->a38[0]));
+        Object_14061DA60* missileStats = (Object_14061DA60*)((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, (short)pLocal1->a38[0]));
 #line 3823 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         BC_ASSERT(missileStats);
         if (!missileStats)
@@ -2077,7 +1778,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         {
             return false;
         }
-        sub_0000000140859B80(pArg2, pArg3, nArg5, (Object_140859B80*)pArg4, nLocal4, nArg6);
+        sub_0000000140859B80(pArg2, pArg3, nArg5, (Object_1407034E0*)pArg4, nLocal4, nArg6);
         break;
     }
     case 35:
@@ -2113,7 +1814,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         sub_000000014084F760(pArg3, nLocal4, nLocal5, nLocal2, nLocal3, 0);
         break;
     case 39:
-        ((void(*)(void*, void*, int, Object_1408594D0*, int, int))SKILLDESC_AddSummonDamage)(pArg2, pArg3, nArg5, (Object_1408594D0*)pArg4, nArg6, nArg7);
+        ((void(*)(void*, void*, int, Object_1407034E0*, int, int))SKILLDESC_AddSummonDamage)(pArg2, pArg3, nArg5, (Object_1407034E0*)pArg4, nArg6, nArg7);
         break;
     case 40:
     {
@@ -2418,7 +2119,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         }
         void* pLocal61 = StrGetStringById(nLocal5);
         void* pLocal62 = StrGetStringById(nLocal4);
-            Object_14084A5E0_18 tLocal63;
+            Object_140859220_2 tLocal63;
         sub_000000014085F480(&tLocal63, pLocal62, pLocal61, nLocal2, nLocal3);
         sub_000000014040D240(pArg3, &tLocal63);
         sub_000000014040D240(pArg3, StrGetStringByKey(blz::string_view("newline")));
@@ -2455,14 +2156,14 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
 // 0x000000014084D660
 static int sub_000000014084D660(unsigned char nArg1, int nArg2)
 {
-    Object_14084D660* pLocal1 = (Object_14084D660*)sub_000000014038E6C0(nArg1, nArg2);
-    return (unsigned short)(pLocal1 ? pLocal1->an08[0] : 0x1506);
+    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, nArg2);
+    return (unsigned short)(pLocal1 ? pLocal1->a08[0] : 0x1506);
 }
 
 // 0x000000014084D6C0
 static int sub_000000014084D6C0(unsigned char nArg1, int nArg2)
 {
-    Object_14084D6C0* pLocal2 = (Object_14084D6C0*)sub_000000014038E6C0(nArg1, nArg2);
+    Object_1407054E0* pLocal2 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, nArg2);
     int nLocal1;
     if (pLocal2)
     {
@@ -2478,7 +2179,7 @@ static int sub_000000014084D6C0(unsigned char nArg1, int nArg2)
 // 0x000000014084D720
 static int sub_000000014084D720(unsigned char nArg1, int nArg2)
 {
-    Object_14084D720* pLocal2 = (Object_14084D720*)sub_000000014038E6C0(nArg1, nArg2);
+    Object_1407054E0* pLocal2 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, nArg2);
     int nLocal1;
     if (pLocal2)
     {
@@ -2650,7 +2351,7 @@ static void SKILLDESC_AddProgressiveDamage(UNIT* pArg1, int* pArg2, int* pArg3, 
         int nLocal11 = STATLIST_GetStatValue(nLocal1, pLocal7, ((short*)&pLocal9->wAuraStat)[0], 0);
         if (nLocal11 <= 0)
             continue;
-        Object_14084DD60* pLocal12 = (Object_14084DD60*)sub_000000014038E6C0(nLocal1, nLocal8);
+        Object_1407054E0* pLocal12 = (Object_1407054E0*)sub_000000014038E6C0(nLocal1, nLocal8);
         if (!pLocal12)
         {
             int nLocal13 = SKILLS_GetMinElemDamage(nLocal1, pArg1, nLocal8, nLocal10, 1) >> 8;
@@ -2662,14 +2363,14 @@ static void SKILLDESC_AddProgressiveDamage(UNIT* pArg1, int* pArg2, int* pArg3, 
             continue;
         }
         nLocal11 = ((nLocal11 > 1 ? nLocal11 : 1) < 3 ? nLocal11 > 1 ? nLocal11 : 1 : 3) - 1;
-        int nLocal17 = sub_0000000140AE76A0(nLocal1, pArg1, (unsigned int)(pLocal12->an20[nLocal11]), nLocal8, nLocal10);
+        int nLocal17 = sub_0000000140AE76A0(nLocal1, pArg1, (unsigned int)(pLocal12->a20[nLocal11]), nLocal8, nLocal10);
         int nLocal18 = *pArg2;
         *pArg2 = nLocal18 + nLocal17;
-        int nLocal19 = sub_0000000140AE76A0(nLocal1, pArg1, (unsigned int)(pLocal12->an2C[nLocal11]), nLocal8, nLocal10);
+        int nLocal19 = sub_0000000140AE76A0(nLocal1, pArg1, (unsigned int)(pLocal12->a2C[nLocal11]), nLocal8, nLocal10);
         int nLocal20 = *pArg3;
         *pArg3 = nLocal20 + nLocal19;
-        if (pLocal12->an1C[nLocal11] > 0 && pLocal12->an1C[nLocal11] < 13)
-            *pArg4 = SKILLDESC_GetETypeColor(pLocal12->an1C[nLocal11]);
+        if (pLocal12->a1C[nLocal11] > 0 && pLocal12->a1C[nLocal11] < 13)
+            *pArg4 = SKILLDESC_GetETypeColor(pLocal12->a1C[nLocal11]);
     }
 }
 
@@ -3336,7 +3037,7 @@ static void SKILLDESC_GetWeaponDamage(UNIT* pArg1, int* pArg2, int* pArg3, int* 
 }
 
 // 0x0000000140850AA0
-static void SKILLDESC_GetElementalDamage(void* pArg1, Object_140850AA0_1* pArg2, Object_140850AA0_2* pArg3, Object_140850AA0_3* pArg4, void*, void* pArg6)
+static void SKILLDESC_GetElementalDamage(void* pArg1, Object_140850AA0_1* pArg2, Object_140850AA0_2* pArg3, Object_140854370* pArg4, void*, void* pArg6)
 {
     int nLocal1 = 4;
     int nLocal2 = 0;
@@ -3761,7 +3462,7 @@ void sub_0000000140852280(unsigned char nArg1, void* pArg2, void* pArg3, void* p
 static void SKILLDESC_WeaponDamageCallback(unsigned char nArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, int nArg6, int nArg7, void* pArg8, int nArg9, void* pArg10)
 {
     SKILLDESC_GetWeaponDamage((UNIT*)pArg2, (int*)pArg3, (int*)pArg4, (int*)pArg5, nArg6, nArg7, pArg8, nArg9, (UNIT*)pArg10, 0);
-    SKILLDESC_GetElementalDamage(pArg2, (Object_140850AA0_1*)pArg3, (Object_140850AA0_2*)pArg4, (Object_140850AA0_3*)pArg5, pArg10, pArg8);
+    SKILLDESC_GetElementalDamage(pArg2, (Object_140850AA0_1*)pArg3, (Object_140850AA0_2*)pArg4, (Object_140854370*)pArg5, pArg10, pArg8);
 }
 
 // 0x0000000140852420
@@ -3896,17 +3597,17 @@ static void sub_0000000140852C30(unsigned char nArg1, void* pArg2, void* pArg3, 
 {
     if (!pArg3 || !pArg4)
         return;
-    Object_140852C30_1* pLocal1 = (Object_140852C30_1*)sub_000000014038E6C0(nArg1, pArg4->n00);
+    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, pArg4->n00);
     if (!pLocal1)
         return;
     int nLocal2 = 0;
     int nLocal3 = 0;
     *pArg8 = 0;
     int nLocal4 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x6CC);
-    int nLocal5 = pLocal1->an14[0];
+    int nLocal5 = pLocal1->a14[0];
     int nLocal6 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal5, nLocal4, nArg5);
     int nLocal7 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x6CD);
-    int nLocal8 = pLocal1->an14[1];
+    int nLocal8 = pLocal1->a14[1];
     int nLocal9 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal8, nLocal7, nArg5);
     SKILLDESC_WeaponDamageCallback(nArg1, pArg2, &nLocal2, &nLocal3, pArg8, nLocal6, nLocal9, pArg3, 128, nullptr);
     if (pArg4->nSrcDamage != 128)
@@ -3938,7 +3639,7 @@ void sub_0000000140853010(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     {
         return;
     }
-    Object_140853010_1* pLocal1 = (Object_140853010_1*)sub_000000014038E6C0(nArg1, pArg4->n00);
+    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, pArg4->n00);
     if (!pLocal1)
     {
         return;
@@ -3964,7 +3665,7 @@ void sub_0000000140853260(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     {
         return;
     }
-    Object_140853260_1* pLocal1 = (Object_140853260_1*)sub_000000014038E6C0(nArg1, pArg4->n00);
+    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, pArg4->n00);
     if (!pLocal1)
     {
         return;
@@ -3988,16 +3689,16 @@ void sub_00000001408534B0(unsigned char nArg1, void* pArg2, void* pArg3, short* 
 {
     if (!pArg3 || !pArg4)
         return;
-    Object_1408534B0* pLocal1 = (Object_1408534B0*)sub_000000014038E6C0(nArg1, *pArg4);
+    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, *pArg4);
     if (!pLocal1)
         return;
     if (sub_00000001409FF520(pArg2))
     {
         int nLocal2 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x723);
-        int nLocal3 = pLocal1->an14[0];
+        int nLocal3 = pLocal1->a14[0];
         int nLocal4 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal3, nLocal2, nArg5);
         int nLocal5 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x724);
-        int nLocal6 = pLocal1->an14[1];
+        int nLocal6 = pLocal1->a14[1];
         int nLocal7 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal6, nLocal5, nArg5);
         sub_0000000140852560(nArg1, pArg2, pArg3, (D2SkillsTxt*)pArg4, nArg5, (void*)SKILLDESC_WeaponDamageCallback, nLocal4, nLocal7, pArg6, (LootFilterString*)pArg7, pArg8, (int*)pArg9, 1);
         return;
@@ -4006,10 +3707,10 @@ void sub_00000001408534B0(unsigned char nArg1, void* pArg2, void* pArg3, short* 
     int nLocal9 = 0;
     *pArg8 = 0;
     int nLocal10 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x72D);
-    int nLocal11 = pLocal1->an14[0];
+    int nLocal11 = pLocal1->a14[0];
     int nLocal12 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal11, nLocal10, nArg5);
     int nLocal13 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x72E);
-    int nLocal14 = pLocal1->an14[1];
+    int nLocal14 = pLocal1->a14[1];
     int nLocal15 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal14, nLocal13, nArg5);
     SKILLDESC_WeaponDamageCallback(nArg1, pArg2, &nLocal8, &nLocal9, pArg8, nLocal12, nLocal15, pArg3, 0, nullptr);
     Object_1408534B0_1 tLocal16;
@@ -4107,7 +3808,7 @@ static void SKILLDESC_ThrowDamageCallback(unsigned char nArg1, UNIT* pArg2, int*
         *pArg4 = *pArg3;
     int nLocal16 = 0;
     int nLocal17 = 0;
-    SKILLDESC_GetElementalDamage(pArg2, (Object_140850AA0_1*)(&nLocal16), (Object_140850AA0_2*)(&nLocal17), (Object_140850AA0_3*)pArg5, pArg10, pArg8);
+    SKILLDESC_GetElementalDamage(pArg2, (Object_140850AA0_1*)(&nLocal16), (Object_140850AA0_2*)(&nLocal17), (Object_140854370*)pArg5, pArg10, pArg8);
     if (nLocal17 < nLocal16)
         nLocal17 = nLocal16;
     *pArg3 += nLocal16;
@@ -4191,7 +3892,7 @@ void SKILLDESC_DrawSkillDamage(unsigned char nArg1, void* pArg2, void* pArg3, D2
 }
 
 // 0x0000000140854510
-void SKILLDESC_DrawOtherHandDamage(unsigned char nArg1, void* pArg2, void* pArg3, void* pArg4, void*, void* pArg6, void*, Object_140854510* pArg8)
+void SKILLDESC_DrawOtherHandDamage(unsigned char nArg1, void* pArg2, void* pArg3, void* pArg4, void*, void* pArg6, void*, Object_140854370* pArg8)
 {
     if (!pArg3 || !pArg4)
     {
@@ -4212,7 +3913,7 @@ void SKILLDESC_DrawOtherHandDamage(unsigned char nArg1, void* pArg2, void* pArg3
 }
 
 // 0x0000000140854640
-void SKILLDESC_DrawThrowAndElemDamage(unsigned char nArg1, void* pArg2, void* pArg3, D2SkillsTxt* pArg4, int nArg5, void* pArg6, void* pArg7, Object_140854640* pArg8, Object_140854640_2* pArg9)
+void SKILLDESC_DrawThrowAndElemDamage(unsigned char nArg1, void* pArg2, void* pArg3, D2SkillsTxt* pArg4, int nArg5, void* pArg6, void* pArg7, Object_140854370* pArg8, Object_140854370* pArg9)
 {
     if (!pArg3 || !pArg4)
     {
@@ -4302,14 +4003,14 @@ void sub_0000000140854CE0(unsigned char nArg1, void* pArg2, void* pArg3, short* 
     int nLocal1 = 0;
     int nLocal2 = 0;
     SKILLDESC_DrawWeaponPhysElemDamage(nArg1, (Object_1408548D0*)pArg4, (int**)(&pArg8), pArg2, (int*)(&nLocal1), (int*)(&nLocal2), pArg3, nArg5);
-    Object_140854CE0* pLocal3 = (Object_140854CE0*)sub_000000014038E6C0(nArg1, *pArg4);
+    Object_1407054E0* pLocal3 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, *pArg4);
     if (pLocal3)
     {
         int nLocal4 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x89A);
-        int nLocal5 = pLocal3->an14[0];
+        int nLocal5 = pLocal3->a14[0];
         float fLocal6 = (float)sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal5, nLocal4, nArg5);
         int nLocal7 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x89B);
-        int nLocal8 = pLocal3->an14[1];
+        int nLocal8 = pLocal3->a14[1];
         float fLocal9 = (float)sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal8, nLocal7, nArg5);
         nLocal1 = (int)((float)nLocal1 * ((1e+02f + fLocal6) / 1e+02f));
         nLocal2 = (int)((float)nLocal2 * ((1e+02f + fLocal9) / 1e+02f));
@@ -4394,13 +4095,13 @@ void sub_0000000140855270(unsigned char nArg1, void* pArg2, void* pArg3, void* p
 }
 
 // 0x00000001408554A0
-void sub_00000001408554A0(unsigned char nArg1, void* pArg2, void* pArg3, Object_1408554A0* pArg4, int nArg5, void* pArg6, void* pArg7, Object_1408554A0_1* pArg8, Object_1408554A0_3* pArg9)
+void sub_00000001408554A0(unsigned char nArg1, void* pArg2, void* pArg3, Object_1408554A0* pArg4, int nArg5, void* pArg6, void* pArg7, Object_140854370* pArg8, Object_1408554A0_3* pArg9)
 {
     if (!pArg3 || !pArg4)
     {
         return;
     }
-    Object_1408554A0_2* pLocal1 = (Object_1408554A0_2*)sub_000000014038E6C0(nArg1, pArg4->n00);
+    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, pArg4->n00);
     if (!pLocal1)
     {
         return;
@@ -4455,19 +4156,19 @@ void SKILLDESC_DrawElemDamage(unsigned char nArg1, void* pArg2, void* pArg3, Obj
     int nLocal1 = 12;
     if (!pArg3 || !pArg4)
         return;
-    Object_1408558F0_1* pLocal2 = (Object_1408558F0_1*)sub_000000014038E6C0(nArg1, pArg4->n00);
+    Object_1407054E0* pLocal2 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, pArg4->n00);
     if (pLocal2)
     {
         int nLocal3 = SKILLS_GetMinElemDamage(nArg1, pArg2, pArg4->n00, nArg5, 1);
         int nLocal4 = SKILLS_GetMaxElemDamage(nArg1, pArg2, pArg4->n00, nArg5, 1);
         *pArg8 = SKILLDESC_GetETypeColor(pArg4->n284);
         int nLocal5 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x93B);
-        int nLocal6 = pLocal2->an14[0];
+        int nLocal6 = pLocal2->a14[0];
         int nLocal7 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal6, nLocal5, nArg5);
         if (nLocal7 == 0)
             nLocal7 = 1;
         int nLocal8 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x940);
-        int nLocal9 = pLocal2->an14[1];
+        int nLocal9 = pLocal2->a14[1];
         int nLocal10 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal9, nLocal8, nArg5);
         if (nLocal10 == 0)
             nLocal10 = 1;
@@ -4540,7 +4241,7 @@ void SKILLDESC_DrawThrowDamage(unsigned char nArg1, UNIT* pArg2, void* pArg3, sh
 }
 
 // 0x0000000140856110
-void SKILLDESC_DrawMasteryWeaponDamage(unsigned char nArg1, void* pArg2, void* pArg3, Object_140856110* pArg4, int nArg5, void* pArg6, void*, Object_140856110_1* pArg8)
+void SKILLDESC_DrawMasteryWeaponDamage(unsigned char nArg1, void* pArg2, void* pArg3, Object_140856110* pArg4, int nArg5, void* pArg6, void*, Object_140854370* pArg8)
 {
     if (!pArg3 || !pArg4)
     {
@@ -4682,14 +4383,14 @@ void SKILLDESC_DrawWeaponDamageWithParam(unsigned char nArg1, void* pArg2, void*
     int nLocal3 = sub_0000000140860CA0(nArg1, sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0xA32));
     nLocal1 += nLocal1 * nLocal3 / 100;
     nLocal2 += nLocal2 * nLocal3 / 100;
-    SKILLDESC_GetElementalDamage(pArg2, (Object_140850AA0_1*)(&nLocal1), (Object_140850AA0_2*)(&nLocal2), (Object_140850AA0_3*)pArg8, nullptr, pArg3);
+    SKILLDESC_GetElementalDamage(pArg2, (Object_140850AA0_1*)(&nLocal1), (Object_140850AA0_2*)(&nLocal2), (Object_140854370*)pArg8, nullptr, pArg3);
     Object_140856A00 tLocal4;
     sub_0000000140852510(nLocal1, nLocal2, &tLocal4);
     sub_0000000140387B90(pArg6, &tLocal4);
 }
 
 // 0x0000000140856BA0
-void SKILLDESC_DrawKickDamage(unsigned char nArg1, void* pArg2, void* pArg3, Object_140856BA0* pArg4, int nArg5, void* pArg6, void*, Object_140856BA0_1* pArg8)
+void SKILLDESC_DrawKickDamage(unsigned char nArg1, void* pArg2, void* pArg3, Object_140856BA0* pArg4, int nArg5, void* pArg6, void*, Object_140854370* pArg8)
 {
     if (!pArg3 || !pArg4)
     {
@@ -4730,7 +4431,7 @@ void SKILLDESC_DrawKickDamage(unsigned char nArg1, void* pArg2, void* pArg3, Obj
 }
 
 // 0x0000000140856E70
-void SKILLDESC_DrawKickDamagePercent(unsigned char nArg1, void* pArg2, void* pArg3, Object_140856E70* pArg4, int nArg5, void* pArg6, void*, Object_140856E70_1* pArg8)
+void SKILLDESC_DrawKickDamagePercent(unsigned char nArg1, void* pArg2, void* pArg3, Object_140856E70* pArg4, int nArg5, void* pArg6, void*, Object_140854370* pArg8)
 {
     if (!pArg3 || !pArg4)
     {
@@ -4785,7 +4486,7 @@ void SKILLDESC_DrawKickDamagePercent(unsigned char nArg1, void* pArg2, void* pAr
         {
             sub_0000000140912FC0((UNIT*)pArg2, (UNIT*)pLocal19, 0);
         }
-        SKILLDESC_GetElementalDamage(pArg2, (Object_140850AA0_1*)(&nLocal5), (Object_140850AA0_2*)(&nLocal6), (Object_140850AA0_3*)pArg8, 0, pArg3);
+        SKILLDESC_GetElementalDamage(pArg2, (Object_140850AA0_1*)(&nLocal5), (Object_140850AA0_2*)(&nLocal6), (Object_140854370*)pArg8, 0, pArg3);
         if (pLocal18)
         {
             sub_0000000140912FC0((UNIT*)pArg2, (UNIT*)pLocal18, 1);
@@ -4802,14 +4503,14 @@ void sub_0000000140857340(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     if (!pArg3 || !pArg4)
         return;
     int nLocal1 = pArg4->n00;
-    Object_140857340* pLocal2 = (Object_140857340*)sub_000000014038E6C0(nArg1, nLocal1);
+    Object_1407054E0* pLocal2 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, nLocal1);
     if (pLocal2)
     {
         int nLocal3 = 0;
         int nLocal4 = 0;
         *pArg8 = 0;
-        int nLocal5 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)(pLocal2->an14[0]), nLocal1, nArg5);
-        int nLocal6 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)(pLocal2->an14[1]), nLocal1, nArg5);
+        int nLocal5 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)(pLocal2->a14[0]), nLocal1, nArg5);
+        int nLocal6 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)(pLocal2->a14[1]), nLocal1, nArg5);
         SKILLDESC_WeaponDamageCallback(nArg1, pArg2, &nLocal3, &nLocal4, pArg8, nLocal5, nLocal6, pArg3, 128, nullptr);
         int nLocal7 = 0;
         int nLocal8 = 0;
@@ -4859,7 +4560,7 @@ void sub_00000001408576D0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     if (!pArg3 || !pArg4)
         return;
     int nLocal1 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0xAF4);
-    Object_1408576D0* pLocal2 = (Object_1408576D0*)sub_000000014038E6C0(nArg1, nLocal1);
+    Object_1407054E0* pLocal2 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, nLocal1);
     if (!pLocal2)
         return;
     int nLocal3 = 0;
@@ -4869,19 +4570,19 @@ void sub_00000001408576D0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     int nLocal5 = 0;
     int nLocal6 = 0;
     *pArg9 = 0;
-    if (pLocal2->an38[0] >= 0)
+    if (((short*)pLocal2->a38)[0] >= 0)
     {
         int nLocal7 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0xB06);
-        int nLocal8 = pLocal2->an14[0];
+        int nLocal8 = pLocal2->a14[0];
         int nLocal9 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal8, nLocal7, nArg5);
         if (nLocal9 == 0)
             nLocal9 = 1;
         int nLocal10 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0xB0B);
-        int nLocal11 = pLocal2->an14[1];
+        int nLocal11 = pLocal2->a14[1];
         int nLocal12 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal11, nLocal10, nArg5);
         if (nLocal12 == 0)
             nLocal12 = 1;
-        sub_000000014084E3B0(nArg1, pArg2, pLocal2->an38[0], nArg5, nLocal9, nLocal12, (int*)(&nLocal5), (int*)(&nLocal6), pArg9);
+        sub_000000014084E3B0(nArg1, pArg2, ((short*)pLocal2->a38)[0], nArg5, nLocal9, nLocal12, (int*)(&nLocal5), (int*)(&nLocal6), pArg9);
     }
     if (nLocal3 == 0 && nLocal4 == 0)
     {
@@ -4911,7 +4612,7 @@ void sub_0000000140857A50(unsigned char nArg1, void* pArg2, void* pArg3, Object_
 {
     if (!pArg3 || !pArg4)
         return;
-    Object_140857A50_1* pLocal1 = (Object_140857A50_1*)sub_000000014038E6C0(nArg1, pArg4->n00);
+    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, pArg4->n00);
     if (!pLocal1)
         return;
     int nLocal2 = SKILLS_GetMinPhysDamage(nArg1, pArg2, sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0xB3C), nArg5, 0) >> 8;
@@ -4925,7 +4626,7 @@ void sub_0000000140857A50(unsigned char nArg1, void* pArg2, void* pArg3, Object_
     *pArg8 = 0;
     SKILLDESC_WeaponDamageCallback(nArg1, pArg2, &nLocal2, &nLocal3, pArg8, 0, 0, pArg3, pArg4->n24D, nullptr);
     int nLocal8 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0xB45);
-    int nLocal9 = pLocal1->an14[0];
+    int nLocal9 = pLocal1->a14[0];
     int nLocal10 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal9, nLocal8, nArg5);
     nLocal2 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal2, nLocal10, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0xB46);
     nLocal3 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal3, nLocal10, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0xB47);
@@ -4941,7 +4642,7 @@ static void SKILLDESC_AddSummonLife(unsigned char nArg1, void* pArg2, unsigned s
     if (!pLocal1)
         return;
     int nLocal2 = sub_000000014036AEC0();
-    Object_140857D80_1 tLocal3 = {};
+    Object_1404078F0_5 tLocal3 = {};
     int nLocal4 = pLocal1->anFC[nLocal2];
     int nLocal5 = sub_000000014036B170();
     if (!DATATBLS_CalculateMonsterStatsByLevel(nArg1, nArg4, nLocal5, nLocal2, nLocal4, 1, &tLocal3, 0))
@@ -5246,7 +4947,7 @@ static void sub_0000000140859410(void* pArg1, unsigned short nArg2, int nArg3)
 }
 
 // 0x00000001408594D0
-static void SKILLDESC_AddSummonDamage(void* pArg1, void* pArg2, int nArg3, Object_1408594D0* pArg4, int nArg5)
+static void SKILLDESC_AddSummonDamage(void* pArg1, void* pArg2, int nArg3, Object_1407034E0* pArg4, int nArg5)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     Object_1408594D0_1* pLocal2 = (Object_1408594D0_1*)DATATBLS_GetMonStatsTxtRecord(nLocal1, pArg4->n110);
@@ -5254,7 +4955,7 @@ static void SKILLDESC_AddSummonDamage(void* pArg1, void* pArg2, int nArg3, Objec
     {
         return;
     }
-    Object_1408594D0_2 tLocal7 = {};
+    Object_1404078F0_5 tLocal7 = {};
     int nLocal3 = (short)pLocal2->aFC[sub_000000014036AEC0()];
     int nLocal4 = sub_000000014036AEC0();
     int nLocal5 = sub_000000014036B170();
@@ -5296,7 +4997,7 @@ static void sub_00000001408597A0(UNIT* pArg1, void* pArg2, int nArg3, D2SkillsTx
     if (!pLocal2)
         return;
     int nLocal3 = sub_000000014036AEC0();
-    Object_1408597A0_2 tLocal4 = {};
+    Object_1404078F0_5 tLocal4 = {};
     int nLocal5 = pLocal2->anFC[nLocal3];
     int nLocal6 = sub_000000014036B170();
     if (!DATATBLS_CalculateMonsterStatsByLevel(nLocal1, nArg6, nLocal6, nLocal3, nLocal5, 8, &tLocal4, 0))
@@ -5341,7 +5042,7 @@ static void SKILLDESC_AddAttackInfo(unsigned char nArg1, void* pArg2, void* pArg
 }
 
 // 0x0000000140859B80
-static void sub_0000000140859B80(void* pArg1, void* pArg2, int nArg3, Object_140859B80* pArg4, unsigned short nArg5, int nArg6)
+static void sub_0000000140859B80(void* pArg1, void* pArg2, int nArg3, Object_1407034E0* pArg4, unsigned short nArg5, int nArg6)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     Object_140859B80_1* pLocal2 = (Object_140859B80_1*)DATATBLS_GetMonStatsTxtRecord(nLocal1, pArg4->n110);
@@ -5349,7 +5050,7 @@ static void sub_0000000140859B80(void* pArg1, void* pArg2, int nArg3, Object_140
     {
         return;
     }
-    Object_140859B80_2 tLocal7 = {};
+    Object_1404078F0_5 tLocal7 = {};
     int nLocal3 = (short)pLocal2->aFC[(unsigned int)sub_000000014036AEC0()];
     int nLocal4 = sub_000000014036AEC0();
     int nLocal5 = sub_000000014036B170();
@@ -5482,7 +5183,7 @@ static void sub_000000014085A120(UNIT* pArg1, UNIT* pArg2, Object_14085A120* pAr
             void* pLocal37 = (void*)(unsigned long long)(unsigned int)sub_0000000140860BB0(pLocal2);
             void* pLocal38 = sub_0000000140860B90(pLocal2);
             bcStrCat(pLocal38, pLocal37, pLocal36);
-            Object_14085F5B0* pLocal39 = (Object_14085F5B0*)(&pLocal1->n20);
+            Object_1406B5FD0* pLocal39 = (Object_1406B5FD0*)(&pLocal1->n20);
             int nLocal40 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0xDBB);
             Object_14085A120_9 tLocal41;
             sub_000000014085F5B0(pLocal39, &tLocal41, &nLocal40);
@@ -5503,7 +5204,7 @@ static void sub_000000014085A630(void* pArg1, void* pArg2, D2SkillsTxt* pArg3, u
 {
     int nLocal1 = pArg3->bPetType;
     unsigned char nLocal2 = 1;
-    Object_14085A630_1 tLocal3;
+    Object_14085F2F0 tLocal3;
     __stosb((unsigned char*)(&tLocal3), 0, 16);
     sub_000000014085F930(&tLocal3);
     __stosb((unsigned char*)(&tLocal3.n10), 0, 4);
@@ -5523,7 +5224,7 @@ static void sub_000000014085A630(void* pArg1, void* pArg2, D2SkillsTxt* pArg3, u
         sub_000000014040D240(pArg1, StrGetStringById(nArg5));
         sub_000000014040D240(pArg1, StrGetStringByKey(blz::string_view("newline")));
     }
-    sub_000000014085FAF0((Object_14085FAF0*)(&tLocal3));
+    sub_000000014085FAF0((Object_14085F2F0*)(&tLocal3));
 }
 
 // 0x000000014085A7D0
@@ -5615,7 +5316,7 @@ int sub_000000014085F530(char (&szTo)[0xC8], const char* szFormat, ...)
 }
 
 // 0x000000014085F5B0
-void* sub_000000014085F5B0(Object_14085F5B0* pArg1, void* pArg2, int* pArg3)
+void* sub_000000014085F5B0(Object_1406B5FD0* pArg1, void* pArg2, int* pArg3)
 {
     unsigned char nLocal1;
     sub_000000014059C1B0(pArg1, &nLocal1);
@@ -5647,13 +5348,13 @@ void* sub_000000014085F5B0(Object_14085F5B0* pArg1, void* pArg2, int* pArg3)
         pLocal5 = sub_0000000140860F70(pArg1, sub_0000000140564F50(&nLocal1, sub_0000000140861370(&nLocal14)));
     }
     unsigned char nLocal15 = 1;
-    Object_14085F5B0_2 tLocal16;
+    Object_14085F5B0_1 tLocal16;
     sub_000000014085F3C0(pArg2, sub_000000014085FA00(&tLocal16, pLocal11, pLocal5, &pArg1->p08[pArg1->n00]), &nLocal15);
     return pArg2;
 }
 
 // 0x000000014085FAF0
-void sub_000000014085FAF0(Object_14085FAF0* pArg1)
+void sub_000000014085FAF0(Object_14085F2F0* pArg1)
 {
     sub_000000014085FAD0(&pArg1->n20);
 }

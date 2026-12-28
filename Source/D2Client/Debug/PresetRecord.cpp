@@ -10,7 +10,6 @@ struct Object_1404E9020;
 struct Object_1404E9020_1;
 struct Object_1404E9020_2;
 struct Object_1404E9020_3;
-struct Object_1404E9020_4;
 struct Object_1404E92D0;
 struct Object_1404E94A0;
 struct Object_1404E94A0_1;
@@ -34,12 +33,6 @@ struct Object_1404E9020_1
     char _unk0x00[0x220];
 };
 struct Object_1404E9020_2
-{
-    char _unk0x00[0x4];
-    unsigned char n04;                      // 0x04
-    char _unk0x05[0x37];
-};
-struct Object_1404E9020_4
 {
     char _unk0x00[0x4];
     unsigned char n04;                      // 0x04
@@ -108,7 +101,7 @@ void sub_00000001404E9020(Object_1404E9020* pArg1)
     nLocal4 = 0;
     for (; nLocal4 < DataTablesGetDrlgPresets(pArg1->n00); ++nLocal4)
     {
-        Object_1404E9020_4* pLocal7 = (Object_1404E9020_4*)DATATBLS_GetLvlPrestTxtRecord(pArg1->n00, nLocal4);
+        Object_1404E9020_2* pLocal7 = (Object_1404E9020_2*)DATATBLS_GetLvlPrestTxtRecord(pArg1->n00, nLocal4);
         for (int nLocal8 = 0; nLocal8 < 6; ++nLocal8)
         {
             if (!(&pArg1->at08[nLocal4])->an00[nLocal8] && strcmp((const char*)(&(&pLocal7[nLocal8] + 1)->n04), "0"))

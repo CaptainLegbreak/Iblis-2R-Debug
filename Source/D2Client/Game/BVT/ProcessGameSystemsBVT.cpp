@@ -8,6 +8,7 @@
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
 #include "D2Client/BVTPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct D2InventoryStrc;
@@ -19,19 +20,9 @@ struct Element_1403D49E0_in92040;
 struct Element_1403D49E0_in926B0;
 struct Empty;
 struct Object_140355A80;
-struct Object_140355A80_3;
-struct Object_140355A80_4;
 struct Object_140356B90;
-struct Object_1403837F0;
 struct Object_140383FB0;
 struct Object_14038FF10;
-struct Object_1405B5AC0;
-struct Object_140790E30;
-struct Object_1407910F0;
-struct Object_140791520;
-struct Object_140791870;
-struct Object_140792040;
-struct Object_1407926B0;
 struct Object_140796330;
 struct Object_140796530;
 struct Object_140796630;
@@ -89,7 +80,6 @@ struct Object_1407B2B20_2;
 struct Object_1407B2B20_3;
 struct Object_1407B2B20_4;
 struct Object_1407B3970;
-struct Object_1407B3970_1;
 struct Object_1407B3970_3;
 struct Object_1407B3970_4;
 struct Object_1407B3970_5;
@@ -98,7 +88,6 @@ struct Object_1407B3EA0_1;
 struct Object_1407B3EA0_2;
 struct Object_1407B3EA0_3;
 struct Object_1407B4710;
-struct Object_1407B4710_1;
 struct Object_1407B4710_3;
 struct Object_1407B4710_4;
 struct Object_1407B4710_5;
@@ -108,7 +97,6 @@ struct Object_1407B6D00;
 struct Object_1407B6D00_1;
 struct Object_1407B7820;
 struct Object_1407BC9C0;
-struct Object_1408DB240;
 struct Object_1415E7330;
 struct sub_0000000140383FB0_Arg;
 struct sub_0000000149E8DDA0_Static;
@@ -271,30 +259,6 @@ struct Object_140383FB0
     Object_140383FB0(void*, void*);   // 0x0000000140383FB0
     Object_140383FB0(const Object_140383FB0&);
     void* _unk0x00[36];
-};
-struct Object_140790E30
-{
-    void* _unk0x00[3];
-};
-struct Object_1407910F0
-{
-    void* _unk0x00[3];
-};
-struct Object_140791520
-{
-    void* _unk0x00[3];
-};
-struct Object_140791870
-{
-    void* _unk0x00[3];
-};
-struct Object_140792040
-{
-    void* _unk0x00[3];
-};
-struct Object_1407926B0
-{
-    void* _unk0x00[3];
 };
 struct Object_140796330
 {
@@ -623,10 +587,6 @@ struct alignas(8) Object_1407B3970
 {
     void* _unk0x00[17];
 };
-struct alignas(8) Object_1407B3970_1
-{
-    long long _unk0x00[18];
-};
 struct alignas(8) Object_1407B3970_3
 {
     long long _unk0x00[18];
@@ -673,10 +633,6 @@ struct Object_1407B3EA0_3
 struct alignas(8) Object_1407B4710
 {
     void* _unk0x00[17];
-};
-struct alignas(8) Object_1407B4710_1
-{
-    long long _unk0x00[18];
 };
 struct alignas(8) Object_1407B4710_3
 {
@@ -808,7 +764,7 @@ void sub_00000001407B7820(void* pArg1);
 // 0x0000000140790E30
 void sub_0000000140790E30()
 {
-    Object_140790E30 tLocal1;
+    Object_140756E30 tLocal1;
     unsigned char nLocal2;
     sub_0000000140768EF0(&tLocal1, std::initializer_list<Element_1403D49E0>{ Element_1403D49E0(Object_140797730(Empty{}), (void*)3000), Element_1403D49E0(Object_140796530(Empty{}), (void*)3000), Element_1403D49E0(Object_140798B30(Empty{}), (void*)3000), Element_1403D49E0(Object_140796F30(Empty{}), (void*)3000), Element_1403D49E0(Object_14079A630(Empty{}), (void*)3000), Element_1403D49E0(Object_140799030(Empty{}), (void*)3000), Element_1403D49E0(Object_140796B30(Empty{}), (void*)3000) }, sub_00000001407680E0(&nLocal2));
     sub_00000001408CD280(&tLocal1);
@@ -818,7 +774,7 @@ void sub_0000000140790E30()
 // 0x00000001407910F0
 void sub_00000001407910F0()
 {
-    Object_1407910F0 tLocal1;
+    Object_140756E30 tLocal1;
     int nLocal2;
     ((void(*)(void*, std::initializer_list<Element_1403D49E0_in910F0>, void*))sub_0000000140768EF0)(&tLocal1, std::initializer_list<Element_1403D49E0_in910F0>{ Element_1403D49E0_in910F0(Object_140799B30(Empty{}), (void*)3000), Element_1403D49E0_in910F0(Object_140799F30(Empty{}), (void*)3000), Element_1403D49E0_in910F0(Object_140799130(Empty{}), (void*)3000), Element_1403D49E0_in910F0(Object_140799630(Empty{}), (void*)3000), Element_1403D49E0_in910F0(Object_140799830(Empty{}), (void*)3000), Element_1403D49E0_in910F0(Object_140799530(Empty{}), (void*)3000), Element_1403D49E0_in910F0(Object_140799A30(Empty{}), (void*)3000), Element_1403D49E0_in910F0(Object_140796630(Empty{}), (void*)3000), Element_1403D49E0_in910F0(Object_140797530(Empty{}), (void*)3000), Element_1403D49E0_in910F0(Object_140797D30(Empty{}), (void*)3000), Element_1403D49E0_in910F0(Object_140799730(Empty{}), (void*)3000), Element_1403D49E0_in910F0(Object_140796E30(Empty{}), (void*)3000) }, sub_00000001407680E0(&nLocal2));
     sub_00000001408CD280(&tLocal1);
@@ -828,7 +784,7 @@ void sub_00000001407910F0()
 // 0x0000000140791520
 void sub_0000000140791520()
 {
-    Object_140791520 tLocal1;
+    Object_140756E30 tLocal1;
     unsigned char nLocal2;
     ((void(*)(void*, std::initializer_list<Element_1403D49E0_in91520>, void*))sub_0000000140768EF0)(&tLocal1, std::initializer_list<Element_1403D49E0_in91520>{ Element_1403D49E0_in91520(Object_140796A30(Empty{}), (void*)3000), Element_1403D49E0_in91520(Object_140798430(Empty{}), (void*)3000), Element_1403D49E0_in91520(Object_140797C30(Empty{}), (void*)3000), Element_1403D49E0_in91520(Object_140799930(Empty{}), (void*)3000), Element_1403D49E0_in91520(Object_14079A030(Empty{}), (void*)3000), Element_1403D49E0_in91520(Object_140798830(Empty{}), (void*)3000), Element_1403D49E0_in91520(Object_140798C30(Empty{}), (void*)3000), Element_1403D49E0_in91520(Object_140797630(Empty{}), (void*)3000), Element_1403D49E0_in91520(Object_140796330(Empty{}), (void*)3000) }, sub_00000001407680E0(&nLocal2));
     sub_00000001408CD280(&tLocal1);
@@ -838,7 +794,7 @@ void sub_0000000140791520()
 // 0x0000000140791870
 void sub_0000000140791870()
 {
-    Object_140791870 tLocal1;
+    Object_140756E30 tLocal1;
     unsigned char nLocal2;
     ((void(*)(void*, std::initializer_list<Element_1403D49E0_in91870>, void*))sub_0000000140768EF0)(&tLocal1, std::initializer_list<Element_1403D49E0_in91870>{ Element_1403D49E0_in91870(Object_14079AB30(Empty{}), (void*)3000), Element_1403D49E0_in91870(Object_140797830(Empty{}), (void*)3000), Element_1403D49E0_in91870(Object_140798E30(Empty{}), (void*)3000), Element_1403D49E0_in91870(Object_140798130(Empty{}), (void*)3000), Element_1403D49E0_in91870(Object_140797A30(Empty{}), (void*)3000), Element_1403D49E0_in91870(Object_14079A130(Empty{}), (void*)3000), Element_1403D49E0_in91870(Object_140798F30(Empty{}), (void*)3000), Element_1403D49E0_in91870(Object_140797E30(Empty{}), (void*)3000), Element_1403D49E0_in91870(Object_140797F30(Empty{}), (void*)3000), Element_1403D49E0_in91870(Object_14079A530(Empty{}), (void*)3000) }, sub_00000001407680E0(&nLocal2));
     sub_00000001408CD280(&tLocal1);
@@ -848,7 +804,7 @@ void sub_0000000140791870()
 // 0x0000000140792040
 void sub_0000000140792040()
 {
-    Object_140792040 tLocal1;
+    Object_140756E30 tLocal1;
     unsigned char nLocal2;
     ((void(*)(void*, std::initializer_list<Element_1403D49E0_in92040>, void*))sub_0000000140768EF0)(&tLocal1, std::initializer_list<Element_1403D49E0_in92040>{ Element_1403D49E0_in92040(Object_140798930(Empty{}), (void*)3000), Element_1403D49E0_in92040(Object_140799C30(Empty{}), (void*)3000), Element_1403D49E0_in92040(Object_140797130(Empty{}), (void*)3000), Element_1403D49E0_in92040(Object_140797230(Empty{}), (void*)3000), Element_1403D49E0_in92040(Object_14079A230(Empty{}), (void*)3000) }, sub_00000001407680E0(&nLocal2));
     sub_00000001408CD280(&tLocal1);
@@ -858,7 +814,7 @@ void sub_0000000140792040()
 // 0x00000001407926B0
 void sub_00000001407926B0()
 {
-    Object_1407926B0 tLocal1;
+    Object_140756E30 tLocal1;
     int nLocal2;
     ((void(*)(void*, std::initializer_list<Element_1403D49E0_in926B0>, void*))sub_0000000140768EF0)(&tLocal1, std::initializer_list<Element_1403D49E0_in926B0>{ Element_1403D49E0_in926B0(Object_140799330(Empty{}), (void*)3000), Element_1403D49E0_in926B0(Object_14079A430(Empty{}), (void*)3000), Element_1403D49E0_in926B0(Object_140796D30(Empty{}), (void*)3000), Element_1403D49E0_in926B0(Object_140798030(Empty{}), (void*)3000) }, sub_00000001407680E0(&nLocal2));
     sub_00000001408CD280(&tLocal1);
@@ -1071,7 +1027,7 @@ void sub_00000001407B1EF0(void* pArg1)
 #line 272 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
     BC_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
     Object_140355A80 tLocal1;
-    Object_1405B5AC0* pLocal2 = (Object_1405B5AC0*)sub_0000000140355A80(&tLocal1, D2UINameStrc("InputMessage", 12), D2UINameStrc("RightMouseButtonDown", 20));
+    D2WidgetMessageStrc* pLocal2 = (D2WidgetMessageStrc*)sub_0000000140355A80(&tLocal1, D2UINameStrc("InputMessage", 12), D2UINameStrc("RightMouseButtonDown", 20));
     UISystem::Broadcast(sub_00000001405B5AC0(pLocal2, g_0000000149E8DF00));
     sub_0000000140356B90((Object_140356B90*)(&tLocal1));
 }
@@ -1102,7 +1058,7 @@ void sub_00000001407B2490(void* pArg1)
     g_0000000149E8DEC8 = UISystem::GetPanel("ScrollSpeechPanel");
 #line 559 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
     BC_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
-    sub_00000001408DB240((Object_1408DB240*)sub_00000001407A4360(g_0000000149E8DEC8, (void*)"ScrollSpeechWidget"));
+    sub_00000001408DB240((Object_140533780*)sub_00000001407A4360(g_0000000149E8DEC8, (void*)"ScrollSpeechWidget"));
     sub_00000001404BA3C0(g_0000000149E8DDFC);
 }
 
@@ -1112,7 +1068,7 @@ void sub_00000001407B2540(void* pArg1)
     g_0000000149E8DEC8 = UISystem::GetPanel("ScrollSpeechPanel");
 #line 332 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
     BC_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
-    sub_00000001408DB240((Object_1408DB240*)sub_00000001407A4360(g_0000000149E8DEC8, (void*)"ScrollSpeechWidget"));
+    sub_00000001408DB240((Object_140533780*)sub_00000001407A4360(g_0000000149E8DEC8, (void*)"ScrollSpeechWidget"));
 }
 
 // 0x00000001407B2960
@@ -1253,7 +1209,7 @@ void sub_00000001407B3970(void* pArg1)
     void* pLocal1 = sub_00000001407A4320(g_0000000149E8DEC8, (void*)"List");
     sub_00000001415E7330((Object_1415E7330**)sub_00000001407BC9C0((Object_1407BC9C0*)pLocal1, 0));
     sub_0000000141600C40(pLocal1, 1);
-    Object_1407B3970_1 tLocal2;
+    Object_140365B90 tLocal2;
     Object_1407B3970 tLocal3;
     tLocal3 = *(Object_1407B3970*)sub_000000014035B680_Arg(&tLocal2, (void*)"ListItemClicked", (void*)15);
     Object_1407B3970_4 tLocal5;
@@ -1262,7 +1218,7 @@ void sub_00000001407B3970(void* pArg1)
     *(Object_1407B3970*)(&tLocal5.n90) = tLocal3;
     *(Object_1407B3970*)(&tLocal5.n120) = *(Object_1407B3970*)(&tLocal5);
     Object_1407B3970_5 tLocal6;
-    UISystem::Broadcast(((void*(*)(Object_140355A80*, Object_140355A80_3*, Object_140355A80_4*))sub_0000000140355A80)((Object_140355A80*)(&tLocal6), (Object_140355A80_3*)(&tLocal5.n120), (Object_140355A80_4*)(&tLocal5.n90)));
+    UISystem::Broadcast(((void*(*)(Object_140355A80*, Object_143ECE520*, Object_143ECE520*))sub_0000000140355A80)((Object_140355A80*)(&tLocal6), (Object_143ECE520*)(&tLocal5.n120), (Object_143ECE520*)(&tLocal5.n90)));
     sub_0000000140356B90((Object_140356B90*)(&tLocal6));
     unsigned char nLocal7;
     ((bool(*)(Object_140383FB0))sub_000000014036A8A0)(Object_140383FB0((void*)"gold 9000", sub_0000000140335370(&nLocal7)));
@@ -1371,7 +1327,7 @@ bool sub_00000001407B4710(void* pArg1)
     void* pLocal1 = sub_00000001407A4320(g_0000000149E8DEC8, (void*)"List");
     sub_00000001415E7330(sub_00000001407BC9C0((Object_1407BC9C0*)pLocal1, 0));
     sub_0000000141600C40(pLocal1, 1);
-    Object_1407B4710_1 tLocal2;
+    Object_140365B90 tLocal2;
     Object_1407B4710 tLocal3;
     tLocal3 = *(Object_1407B4710*)sub_000000014035B680_Arg(&tLocal2, (void*)"ListItemClicked", (void*)15);
     Object_1407B4710_4 tLocal5;
@@ -1380,7 +1336,7 @@ bool sub_00000001407B4710(void* pArg1)
     *(Object_1407B4710*)(&tLocal5.n90) = tLocal3;
     *(Object_1407B4710*)(&tLocal5.n120) = *(Object_1407B4710*)(&tLocal5);
     Object_1407B4710_5 tLocal6;
-    UISystem::Broadcast(((void*(*)(Object_140355A80*, Object_140355A80_3*, Object_140355A80_4*))sub_0000000140355A80)((Object_140355A80*)(&tLocal6), (Object_140355A80_3*)(&tLocal5.n120), (Object_140355A80_4*)(&tLocal5.n90)));
+    UISystem::Broadcast(((void*(*)(Object_140355A80*, Object_143ECE520*, Object_143ECE520*))sub_0000000140355A80)((Object_140355A80*)(&tLocal6), (Object_143ECE520*)(&tLocal5.n120), (Object_143ECE520*)(&tLocal5.n90)));
     sub_0000000140356B90((Object_140356B90*)(&tLocal6));
     Object_1407B4710_6 tLocal8;
     void* pLocal7 = &tLocal8;

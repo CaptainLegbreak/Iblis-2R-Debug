@@ -8,27 +8,15 @@
 #include "bc/assert.h"
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Gold_143F8ABA0;
 struct Object_140FC3390;
 struct Object_140FC35D0;
-struct Object_1415D8460_1;
 struct Object_1415E7330;
-struct Object_141603AD0;
-struct Object_14161E570;
-struct Object_143F88980_2;
-struct Object_143F88980_3;
 struct Object_143F89020;
-struct Object_143F89020_1;
-struct Object_143F89020_2;
-struct Object_143F89020_4;
-struct Object_143F89020_5;
-struct Object_143F892D0_2;
-struct Object_143F897E0;
 struct Object_143F897E0_1;
-struct Object_143F897E0_2;
-struct Object_143F89B30;
 struct Object_143F89B30_1;
 struct Object_143F8AC20;
 struct Object_143F8AE50;
@@ -49,54 +37,14 @@ struct Gold_143F8ABA0
     ~Gold_143F8ABA0();   // 0x000000014074B9E0
     void* _unk0x00[3];
 };
-struct Object_143F88980_2
-{
-    void* _unk0x00[2];
-};
-struct Object_143F88980_3
-{
-    void* _unk0x00[2];
-};
 struct Object_143F89020
 {
     char _unk0x00[0x88];
     unsigned char n88;                      // 0x88
 };
-struct Object_143F89020_1
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F89020_2
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F89020_4
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F89020_5
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F892D0_2
-{
-    int n00;                            // 0x00
-};
-struct Object_143F897E0
-{
-    void* _unk0x00[3];
-};
 struct Object_143F897E0_1
 {
     void* p00;                          // 0x00
-};
-struct Object_143F897E0_2
-{
-    int n00;                            // 0x00
-};
-struct Object_143F89B30
-{
-    void* _unk0x00[3];
 };
 struct Object_143F89B30_1
 {
@@ -178,7 +126,6 @@ extern char g_00000001489D25A8[];   // 0x00000001489D25A8
 extern char g_0000000149C945B0[];   // 0x0000000149C945B0
 
 
-
 void sub_0000000143F8AE50(Object_143F8AE50* pArg1, ...);
 Object_143F8B1B0* sub_0000000143F8B1B0(void* pOwner, void* pFirst, void* pSecond);
 
@@ -253,18 +200,18 @@ void sub_0000000143F88980(DropGoldModal* pThis)
     void* pLocal15 = sub_00000001406994F0(pThis, (void*)"TextBox");
     if (pLocal15)
     {
-        Object_143F88980_2 tLocal16;
+        D2StringViewStrc tLocal16;
         sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal16)), pLocal3);
-        sub_00000001415D8460((Object_1415D8460_1*)pLocal15, &tLocal16);
+        sub_00000001415D8460((Object_140533780*)pLocal15, &tLocal16);
     }
     else
     {
         void* pLocal17 = sub_00000001406994F0(pThis, (void*)"Title");
         if (pLocal17)
         {
-            Object_143F88980_3 tLocal18;
+            D2StringViewStrc tLocal18;
             sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal18)), pLocal4);
-            sub_00000001415D8460((Object_1415D8460_1*)pLocal17, &tLocal18);
+            sub_00000001415D8460((Object_140533780*)pLocal17, &tLocal18);
         }
     }
     void* pLocal19 = pThis->p510;
@@ -274,7 +221,7 @@ void sub_0000000143F88980(DropGoldModal* pThis)
     if (nLocal21)
     {
         void* pLocal22 = pThis->p510;
-        sub_000000014161E570((Object_14161E570*)pLocal22, nLocal21);
+        sub_000000014161E570((Object_141603AD0*)pLocal22, nLocal21);
     }
     sub_00000001415F20C0(pThis);
     sub_00000001415E7330((Object_1415E7330**)pThis->p510);
@@ -293,16 +240,16 @@ void sub_0000000143F88FD0(DropGoldModal* pThis)
 void sub_0000000143F89020(DropGoldModal* pThis, Object_143F89020* pArg2)
 {
     Object_143F89020* pLocal1 = pArg2;
-    Object_143F89020_1 tLocal2;
-    Object_143F89020_2 tLocal3;
+    Object_140365B90 tLocal2;
+    Object_140365B90 tLocal3;
     void* pLocal4;
     if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal3, (void*)"GoldPanelMessage", (void*)16)) && (pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal2, (void*)"DropGold", (void*)8))))
         sub_0000000143F892D0(pThis);
     else
     {
         Object_143F89020* pLocal5 = pArg2;
-        Object_143F89020_4 tLocal6;
-        Object_143F89020_5 tLocal7;
+        Object_140365B90 tLocal6;
+        Object_140365B90 tLocal7;
         void* pLocal8;
         if (sub_00000001403670A0(pLocal5, sub_000000014035B680_Arg(&tLocal7, (void*)"SystemMessage", (void*)13)) && (pLocal8 = &pArg2->n88, sub_00000001403670A0(pLocal8, sub_000000014035B680_Arg(&tLocal6, (void*)"RenderingToHDChanged", (void*)20))))
         {
@@ -386,7 +333,7 @@ void sub_0000000143F892D0(DropGoldModal* pThis)
                 nLocal14 = UNITS_GetInventoryGoldLimit((UNIT*)pLocal8) - nLocal11;
             }
         }
-        nLocal3 = ((Object_143F892D0_2*)sub_00000001403BE3A0(&nLocal3, &nLocal14))->n00;
+        nLocal3 = ((Object_1403B8CA0_6*)sub_00000001403BE3A0(&nLocal3, &nLocal14))->n00;
         if (!nLocal3)
         {
             break;
@@ -438,7 +385,7 @@ int sub_0000000143F897E0(DropGoldModal* pThis, int nArg2)
         return 1;
     }
     void* pLocal3 = UnitGetControl(UnitGetControlIndex());
-    Object_143F897E0 tLocal5;
+    Object_140748F30 tLocal5;
     void* pLocal4 = (sub_0000000143F8ABA0(&tLocal5, (void*)&(sub_0000000140746520() ? *(const Value_140A6B060_in897E0*)(void*)&(const Value_140A6B060_in897E0&)Value_140A6B060_in897E0(UnitGetInventoryEx((UNIT*)pLocal3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp", 264)) : *(const Value_140A6B060_in897E0*)(void*)&(const Value_140A6AF80&)Value_140A6AF80(UnitGetInventoryEx((UNIT*)pLocal3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp", 265), pLocal3))), &tLocal5);
     Object_143F897E0_1* pLocal6 = (Object_143F897E0_1*)sub_0000000140560D50(pLocal4);
     for (; pLocal6 != sub_0000000140561410(pLocal4); pLocal6 = pLocal6 + 1)
@@ -454,7 +401,7 @@ int sub_0000000143F897E0(DropGoldModal* pThis, int nArg2)
             BC_ASSERT_TEXT(!nLocal9, "maxDropAmount == 0", "Max drop amount was negative.");
             continue;
         }
-        int nLocal10 = ((Object_143F897E0_2*)sub_00000001403BE3A0(&nArg2, &nLocal9))->n00;
+        int nLocal10 = ((Object_1403B8CA0_6*)sub_00000001403BE3A0(&nArg2, &nLocal9))->n00;
         int nLocal11 = -nLocal10;
         sub_0000000140481FD0(39, UnitGetIdEx((UNIT*)stashUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp", 282), nLocal8, nLocal2, nLocal11);
         nLocal2 -= nLocal10;
@@ -482,7 +429,7 @@ void sub_0000000143F89B30(DropGoldModal* pThis, int nArg2)
     }
     int nLocal1 = StatsGetCurrentStat(UnitGetControl(UnitGetControlIndex()), 14, 0);
     void* pLocal2 = UnitGetControl(UnitGetControlIndex());
-    Object_143F89B30 tLocal4;
+    Object_140748F30 tLocal4;
     void* pLocal3 = (sub_0000000143F8ABA0(&tLocal4, (void*)&(sub_0000000140746520() ? *(const Value_140A6B060*)(void*)&(const Value_140A6B060&)Value_140A6B060(UnitGetInventoryEx((UNIT*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp", 313)) : *(const Value_140A6B060*)(void*)&(const Value_140A6AF80&)Value_140A6AF80(UnitGetInventoryEx((UNIT*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp", 314), pLocal2))), &tLocal4);
     void* pLocal5;
     void* pEnd;

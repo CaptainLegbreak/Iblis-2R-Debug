@@ -6,55 +6,26 @@
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
 struct Group_1408F3A80_11;
-struct Object_14033E540;
 struct Object_140356B90;
 struct Object_14038FF10;
 struct Object_14055F7C0;
 struct Object_14069E330;
 struct Object_14069E570;
-struct Object_14069E570_1;
-struct Object_1408F26B0;
-struct Object_1408F26B0_1;
-struct Object_1408F26B0_2;
-struct Object_1408F26B0_3;
-struct Object_1408F26B0_4;
 struct Object_1408F26B0_5;
-struct Object_1408F26B0_6;
-struct Object_1408F26B0_7;
-struct Object_1408F26B0_8;
-struct Object_1408F26B0_9;
-struct Object_1408F2D70;
 struct Object_1408F2EB0;
-struct Object_1408F38A0_1;
 struct Object_1408F38A0_2;
-struct Object_1408F38A0_3;
-struct Object_1408F3A80;
-struct Object_1408F3A80_1;
-struct Object_1408F3A80_2;
-struct Object_1408F3A80_3;
 struct Object_1408F3A80_4;
 struct Object_1408F3A80_5;
-struct Object_1408F3A80_7;
-struct Object_1408F3A80_8;
 struct Object_1408F4480;
-struct Object_1408F4520;
-struct Object_1408F4520_1;
-struct Object_1408F4630;
 struct Object_1408F4840;
 struct Object_1408F4840_1;
-struct Object_1408F4AB0;
 struct Object_1408F4AD0;
-struct Object_1415B0BC0;
-struct Object_1415B0C80;
-struct Object_1415D8460_1;
-struct Object_1415D84B0_1;
 struct Object_141603AA0;
-struct Object_141603AA0_1;
-struct Object_141603D20;
 struct Owner_00000001413418C0;
 struct sub_00000001403C03E0_Pair;
 struct sub_00000001415F2B80_Object;
@@ -83,95 +54,16 @@ struct Object_140356B90
 {
     char _unk0x00[0x120];
 };
-struct Object_1408F26B0
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                      // 0x88
-};
-struct Object_1408F26B0_1
-{
-    char _unk0x00[0x90];
-};
-struct Object_1408F26B0_2
-{
-    char _unk0x00[0x90];
-};
-struct Object_1408F26B0_3
-{
-    char _unk0x00[0x90];
-};
-struct Object_1408F26B0_4
-{
-    char _unk0x00[0x90];
-};
 struct Object_1408F26B0_5
 {
     char _unk0x00[0x10];
     int n10;                                // 0x10
 };
-struct Object_1408F26B0_6
-{
-    char _unk0x00[0x90];
-};
-struct Object_1408F26B0_7
-{
-    char _unk0x00[0x90];
-};
-struct Object_1408F26B0_8
-{
-    char _unk0x00[0x90];
-};
-struct Object_1408F26B0_9
-{
-    char _unk0x00[0x90];
-};
-struct Object_1408F2D70
-{
-    char _unk0x00[0x170];
-    void* p170;                         // 0x170
-};
 struct Object_1408F2EB0
 {
     char sz00[257];
 };
-struct Object_1408F38A0_1
-{
-    long long _unk0x00[5];
-};
 struct Object_1408F38A0_2
-{
-    void* _unk0x00[2];
-};
-struct Object_1408F38A0_3
-{
-    void* _unk0x00[1];
-    int n08;                            // 0x08
-    int _unk0x0C;
-};
-struct Object_1408F3A80
-{
-    int _unk0x00[9];
-};
-struct Object_1408F3A80_1
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                  // 0x02
-};
-struct Object_1408F3A80_2
-{
-    char _unk0x00[0x1];
-    unsigned char n01;                  // 0x01
-};
-struct Object_1408F3A80_3
-{
-    char _unk0x00[0x1];
-    unsigned char n01;                  // 0x01
-};
-struct Object_1408F3A80_7
-{
-    void* _unk0x00[2];
-};
-struct Object_1408F3A80_8
 {
     void* _unk0x00[2];
 };
@@ -185,27 +77,6 @@ struct Object_1408F4480
     void* p178;                             // 0x178
     int n180;                               // 0x180
 };
-struct Object_1408F4520
-{
-    int n00;                                // 0x00
-    unsigned char n04;                      // 0x04
-    char _unk0x05[0xB];
-    unsigned char n10;                      // 0x10
-};
-struct Object_1408F4520_1
-{
-    int n00;                                // 0x00
-    unsigned char n04;                      // 0x04
-    char _unk0x05[0xB];
-    unsigned char n10;                      // 0x10
-};
-struct Object_1408F4630
-{
-    char _unk0x00[0x4];
-    unsigned char n04;                      // 0x04
-    char _unk0x05[0xB];
-    unsigned char n10;                      // 0x10
-};
 struct Object_1408F4840
 {
     void* p00;                          // 0x00
@@ -215,12 +86,6 @@ struct Object_1408F4840_1
 {
     char _unk0x00[0x18];
     unsigned char n18;                  // 0x18
-};
-struct Object_141603AA0_1
-{
-    char _unk0x00[0x4];
-    int n04;                                // 0x04
-    char _unk0x08[0x98];
 };
 struct Owner_00000001413418C0
 {
@@ -244,9 +109,6 @@ struct sub_00000001415F2B80_Object
 extern void* g_0000000145C83470;   // 0x0000000145C83470
 extern char g_0000000145CB6860[];   // 0x0000000145CB6860
 extern char g_000000014998FDC0[];   // 0x000000014998FDC0
-
-
-
 
 
 // 0x00000001408F24B0
@@ -281,26 +143,26 @@ void sub_00000001408F25B0(ChatPanel* pThis)
 }
 
 // 0x00000001408F26B0
-void sub_00000001408F26B0(ChatPanel* pThis, Object_1408F26B0* pArg2)
+void sub_00000001408F26B0(ChatPanel* pThis, Object_14069B370* pArg2)
 {
     unsigned char nLocal1 = 1;
-    Object_1408F26B0* pLocal2 = pArg2;
-    Object_1408F26B0_1 tLocal3;
+    Object_14069B370* pLocal2 = pArg2;
+    Object_140365B90 tLocal3;
     if (sub_00000001403670A0(pLocal2, sub_000000014035B680_Arg(&tLocal3, (void*)"InputMessage", (void*)12)))
     {
-        Object_1408F26B0_2 tLocal4;
-        Object_1408F26B0_3 tLocal5;
+        Object_140365B90 tLocal4;
+        Object_140365B90 tLocal5;
         void* pLocal6;
         void* pLocal7;
         if ((pLocal7 = &pArg2->n88, sub_00000001403670A0(pLocal7, sub_000000014035B680_Arg(&tLocal5, (void*)"CharacterTyped", (void*)14))) || (pLocal6 = &pArg2->n88, sub_00000001403670A0(pLocal6, sub_000000014035B680_Arg(&tLocal4, (void*)"KeyDown", (void*)7))))
         {
-            sub_00000001408F30D0(pThis, (Object_1408F30D0_3*)pArg2);
+            sub_00000001408F30D0(pThis, (Object_14069B370*)pArg2);
             nLocal1 = 0;
         }
         else
         {
             void* pLocal8 = &pArg2->n88;
-            Object_1408F26B0_4 tLocal9;
+            Object_140365B90 tLocal9;
             if (sub_00000001403670A0(pLocal8, sub_000000014035B680_Arg(&tLocal9, (void*)"ControllerActionBegin", (void*)21)) && !sub_000000014158EA50())
             {
                 Object_1408F26B0_5* pLocal10 = (Object_1408F26B0_5*)sub_0000000140699530(pArg2);
@@ -321,17 +183,17 @@ void sub_00000001408F26B0(ChatPanel* pThis, Object_1408F26B0* pArg2)
     }
     else
     {
-        Object_1408F26B0* pLocal11 = pArg2;
-        Object_1408F26B0_6 tLocal12;
-        Object_1408F26B0_7 tLocal13;
+        Object_14069B370* pLocal11 = pArg2;
+        Object_140365B90 tLocal12;
+        Object_140365B90 tLocal13;
         void* pLocal14;
         if (sub_00000001403670A0(pLocal11, sub_000000014035B680_Arg(&tLocal13, (void*)"SystemMessage", (void*)13)) && (pLocal14 = &pArg2->n88, sub_00000001403670A0(pLocal14, sub_000000014035B680_Arg(&tLocal12, (void*)"RenderingToHDChanged", (void*)20))))
             sub_00000001404035E0(5, 0);
         else
         {
-            Object_1408F26B0* pLocal15 = pArg2;
-            Object_1408F26B0_8 tLocal16;
-            Object_1408F26B0_9 tLocal17;
+            Object_14069B370* pLocal15 = pArg2;
+            Object_140365B90 tLocal16;
+            Object_140365B90 tLocal17;
             void* pLocal18;
             if (sub_00000001403670A0(pLocal15, sub_000000014035B680_Arg(&tLocal17, (void*)"ChatChannelsMessage", (void*)19)) && (pLocal18 = &pArg2->n88, sub_00000001403670A0(pLocal18, sub_000000014035B680_Arg(&tLocal16, (void*)"ChannelChanged", (void*)14))))
                 sub_00000001408F38A0(pThis);
@@ -348,8 +210,8 @@ void sub_00000001408F29B0(ChatPanel* pThis)
     pThis->n168 = (int)((char*)sub_00000001408F4C60(pLocal1) - 1);
     if (UISystem::GetRenderingToHD())
     {
-        Object_141603AA0_1 tLocal2;
-        tLocal2 = *(Object_141603AA0_1*)sub_00000001408F4AD0((*(Object_1408F4AD0**)&pThis->m_inputTextbox));
+        Object_14040DB70 tLocal2;
+        tLocal2 = *(Object_14040DB70*)sub_00000001408F4AD0((*(Object_1408F4AD0**)&pThis->m_inputTextbox));
         void* pLocal3 = sub_000000014158F810();
         int nLocal4 = sub_0000000142A47E70(sub_0000000140451970());
         tLocal2.n04 = sub_00000001408F4A50(pLocal3, nLocal4);
@@ -358,7 +220,7 @@ void sub_00000001408F29B0(ChatPanel* pThis)
         if ((*(Object_14069E570**)&pThis->p178))
         {
             Object_14069E570* pLocal6 = (*(Object_14069E570**)&pThis->p178);
-            sub_000000014069E570(pLocal6, (Object_14069E570_1*)(&tLocal2));
+            sub_000000014069E570(pLocal6, (Object_14040DB70*)(&tLocal2));
         }
         Object_140356B90 tLocal7;
         void* pLocal8 = sub_0000000140355A80(&tLocal7, D2UINameStrc("PanelManager", 12), D2UINameStrc("OpenPanel", 9));
@@ -389,7 +251,7 @@ void sub_00000001408F2BF0(ChatPanel* pThis)
 }
 
 // 0x00000001408F2D70
-void sub_00000001408F2D70(Object_1408F2D70* pArg1, void* pArg2, void* pArg3)
+void sub_00000001408F2D70(Object_140533780* pArg1, void* pArg2, void* pArg3)
 {
     void* pLocal1 = pArg1->p170;
     sub_0000000141603BB0(pLocal1, pArg2, pArg3);
@@ -431,19 +293,13 @@ void sub_00000001408F2EB0(ChatPanel* pThis, void* pArg2, void* pArg3)
 
 struct Object_140355A80;
 struct Object_14039A230;
-struct Object_14040CB30;
-struct Object_14158E890_2;
 struct Object_1408F30D0;
-struct Object_1408F30D0_2;
-struct Object_1408F30D0_4;
-struct Object_1408F30D0_5;
-struct Object_1408F30D0_6;
-struct Object_1408F30D0_6;
-struct Object_1408F30D0_8;
-struct Object_1408F30D0_9;
-struct Object_1408F30D0_10;
 struct Object_1408F30D0_11;
 struct Object_1408F30D0_12;
+struct Object_1408F30D0_2;
+struct Object_1408F30D0_5;
+struct Object_1408F30D0_6;
+struct Object_1408F30D0_8;
 struct Object_1408F30D0
 {
     char _unk0x00[0x10];
@@ -460,16 +316,7 @@ struct Object_1408F30D0_2
 {
     int n00;                            // 0x00
 };
-struct Object_1408F30D0_3
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                  // 0x88
-};
-struct Object_1408F30D0_4
-{
-    void* _unk0x00[17];
-};
-struct Object_1408F30D0_5 : Object_1408F30D0_4
+struct Object_1408F30D0_5 : Object_1404061A0
 {
     char _more[8];
 };
@@ -489,15 +336,6 @@ struct Object_1408F30D0_8
     char _unk0x61[0x27];
     unsigned char n88;                  // 0x88
     char _unk0x89[0x27];
-};
-struct Object_1408F30D0_9
-{
-    long long _unk0x00[36];
-};
-struct Object_1408F30D0_10
-{
-    char _unk0x00[0x4];
-    unsigned char n04;                  // 0x04
 };
 struct Object_1408F30D0_11
 {
@@ -522,19 +360,20 @@ struct Inner_141321170
     void* _unk0x00[1];
 };
 void FreeBuffer(Buffer&);   // 0x0000000140335510
-void* sub_0000000140355A80(Object_140355A80*, Object_1408F30D0_4, Object_1408F30D0_4);   // 0x0000000140355A80
+void* sub_0000000140355A80(Object_140355A80*, Object_1404061A0, Object_1404061A0);   // 0x0000000140355A80
 // iblis: differs its types are the ones of the function below
 void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
 Object_1408F30D0_5 sub_000000014035B680_Arg(void*, void*);   // 0x000000014035B680
 // iblis: differs its types are the ones of the function below
 void* substr(Object_14039A230*, void*, unsigned long long, void*);   // 0x000000014039A230
-void* sub_000000014040CB30(Object_14040CB30*, void*);   // 0x000000014040CB30
+void* sub_000000014040CB30(D2WidgetMessageStrc*, void*);   // 0x000000014040CB30
+// iblis: differs the same type under the one name it has in these files
 void* sub_000000014055F7C0(Object_14055F7C0*);   // 0x000000014055F7C0
 void* SOUNDINST_PlaySound(int, UNIT*, int, int, unsigned char);   // 0x0000000140601530
 void sub_00000001408F2EB0(void*, void*, void*);   // 0x00000001408F2EB0
 void sub_00000001408F3A80(Object_1408F3A80_6*, void*);   // 0x00000001408F3A80
 void* sub_00000001408F4520(Object_1408F4520*, Object_1408F4520_1*);   // 0x00000001408F4520
-void sub_00000001408F4630(Object_1408F4630*);   // 0x00000001408F4630
+void sub_00000001408F4630(Object_1408F4520*);   // 0x00000001408F4630
 namespace UISystem { 
 }
 
@@ -546,7 +385,7 @@ bool operator==(const Class_1403BD260&, const char*);   // 0x00000001403BD260
 void * substr(void *,void *,void *,void *);   // 0x000000014039A230
 // iblis: differs its types are the ones of the function below
 // 0x00000001408F30D0
-void sub_00000001408F30D0(Object_1408F30D0_1* pArg1, Object_1408F30D0_3* pArg2)
+void sub_00000001408F30D0(Object_1408F30D0_1* pArg1, Object_14069B370* pArg2)
 {
     unsigned char nLocal1 = 0;
     unsigned char nLocal2 = 0;
@@ -580,7 +419,7 @@ void sub_00000001408F30D0(Object_1408F30D0_1* pArg1, Object_1408F30D0_3* pArg2)
 #line 232 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChatPanel.cpp"
                 BC_ASSERT_TEXT(pArg1->n168 >= 0 && (void*)(long long)pArg1->n168 < sub_00000001408F4C60(pLocal5), "m_currentStoredMessageIndex >= 0 && m_currentStoredMessageIndex < recentlySentMessages.size()", "Recently sent message index out of range");
                 sub_00000001408F3A80((Object_1408F3A80_6*)pArg1, ((Object_1408F46A0*)pLocal5)->sub_00000001408F46A0((long long)pArg1->n168));
-                sub_00000001408F4B10((Object_1408F4B10_1*)pArg1->p170);
+                sub_00000001408F4B10((Object_141603B20*)pArg1->p170);
                 sub_0000000141603B20((Object_141603B20*)pArg1->p170);
                 --pArg1->n168;
                 if (pArg1->n168 < 0)
@@ -603,7 +442,7 @@ void sub_00000001408F30D0(Object_1408F30D0_1* pArg1, Object_1408F30D0_3* pArg2)
 #line 258 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChatPanel.cpp"
                 BC_ASSERT_TEXT(pArg1->n168 >= 0 && (void*)(long long)pArg1->n168 < sub_00000001408F4C60(pLocal5), "m_currentStoredMessageIndex >= 0 && m_currentStoredMessageIndex < recentlySentMessages.size()", "Recently sent message index out of range");
                 sub_00000001408F3A80((Object_1408F3A80_6*)pArg1, ((Object_1408F46A0*)pLocal5)->sub_00000001408F46A0((long long)pArg1->n168));
-                sub_00000001408F4B10((Object_1408F4B10_1*)pArg1->p170);
+                sub_00000001408F4B10((Object_141603B20*)pArg1->p170);
                 sub_0000000141603B20((Object_141603B20*)pArg1->p170);
             }
             nLocal1 = 1;
@@ -621,17 +460,17 @@ void sub_00000001408F30D0(Object_1408F30D0_1* pArg1, Object_1408F30D0_3* pArg2)
             {
                 substr((Object_14039A230*)(&tLocal8), &tLocal8.n60, 5, sub_0000000140363840(&tLocal8));
                 int nLocal10 = sub_0000000143A6B4B0((char const*)c_str(&tLocal8.n60));
-                    Object_1408F30D0_9 tLocal12;
-                void* pLocal11 = sub_0000000140355A80((Object_140355A80*)(&tLocal12), static_cast<const Object_1408F30D0_4&>(sub_000000014035B680_Arg((void*)"ChatListWidgetMessage", (void*)21)), static_cast<const Object_1408F30D0_4&>(sub_000000014035B680_Arg((void*)"SpamList", (void*)8)));
-                UISystem::Broadcast((Object_14158E890_2*)sub_000000014040CB30((Object_14040CB30*)pLocal11, &nLocal10));
+                    D2WidgetMessageStrc tLocal12;
+                void* pLocal11 = sub_0000000140355A80((Object_140355A80*)(&tLocal12), static_cast<const Object_1404061A0&>(sub_000000014035B680_Arg((void*)"ChatListWidgetMessage", (void*)21)), static_cast<const Object_1404061A0&>(sub_000000014035B680_Arg((void*)"SpamList", (void*)8)));
+                UISystem::Broadcast((D2WidgetMessageStrc*)sub_000000014040CB30((D2WidgetMessageStrc*)pLocal11, &nLocal10));
                 sub_0000000140356B90((Object_140356B90*)(&tLocal12));
                 FreeBuffer(*(Buffer*)(&tLocal8.n60));
             }
-            if (sub_00000001408F4C40(&((Object_1408F30D0_10*)sub_0000000141603D60((Object_141603D60*)pArg1->p170))->n04) && sub_0000000143C63550((int*)sub_000000014055F7C0((Object_14055F7C0*)sub_00000001415BA5F0())))
+            if (sub_00000001408F4C40(&((Object_1408F4520_1*)sub_0000000141603D60((Object_141603B20*)pArg1->p170))->n04) && sub_0000000143C63550((int*)sub_000000014055F7C0((Object_14055F7C0*)sub_00000001415BA5F0())))
             {
                     Object_1408F30D0_11 tLocal13;
                 sub_00000001403BE870(&tLocal13, &tLocal8);
-                sub_00000001408F4520((Object_1408F4520*)(&tLocal8.n28), (Object_1408F4520_1*)sub_0000000141603D60((Object_141603D60*)pArg1->p170));
+                sub_00000001408F4520((Object_1408F4520*)(&tLocal8.n28), (Object_1408F4520_1*)sub_0000000141603D60((Object_141603B20*)pArg1->p170));
                 void* pLocal14 = c_str(&tLocal8.n38);
                 int nLocal15 = ((Object_1408F30D0_12*)sub_00000001408F4C80(&tLocal8.n2C))->n00;
                 void* pLocal16 = g_0000000145C83470;
@@ -640,7 +479,7 @@ void sub_00000001408F30D0(Object_1408F30D0_1* pArg1, Object_1408F30D0_3* pArg2)
                 {
                     Erase(&tLocal8, &tLocal13);
                 }
-                sub_00000001408F4630((Object_1408F4630*)(&tLocal8.n28));
+                sub_00000001408F4630((Object_1408F4520*)(&tLocal8.n28));
                 ((Inner_141321170*)(&tLocal13))->Inner_141321170::~Inner_141321170();
             }
             sub_00000001404035E0(5, 0);
@@ -659,7 +498,7 @@ void sub_00000001408F30D0(Object_1408F30D0_1* pArg1, Object_1408F30D0_3* pArg2)
                 if (pLocal17 && !sub_0000000141618E50(pLocal17))
                 {
                     void* pLocal18 = sub_00000001415BA5F0();
-                    sub_00000001415BC0A0((Object_1415BC0A0*)pLocal18, OsInputIsKeyDown(16) ? true : false);
+                    sub_00000001415BC0A0((Object_1408F4AB0*)pLocal18, OsInputIsKeyDown(16) ? true : false);
                     nLocal1 = 1;
                 }
             }
@@ -681,43 +520,43 @@ void sub_00000001408F38A0(ChatPanel* pThis)
     {
         void* pLocal1 = pThis->p178;
         void* pLocal2 = sub_00000001415BA5F0();
-        Object_1408F38A0_1 tLocal4;
+        D2StringStrc tLocal4;
         void* pLocal3 = sub_0000000140583050(sub_00000001415BBFC0((Object_14055F7C0*)pLocal2, &tLocal4), (void*)" ");
         Object_1408F38A0_2 tLocal5;
         ((sub_00000001403C03E0_Pair*)pLocal3)->Make(&tLocal5);
-        sub_00000001415D8460((Object_1415D8460_1*)pLocal1, &tLocal5);
+        sub_00000001415D8460((Object_140533780*)pLocal1, &tLocal5);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal4));
         void* pLocal6 = pThis->p178;
         Object_1408F38A0_3 tLocal7;
-        sub_00000001415D84B0((Object_1415D84B0_1*)pLocal6, &tLocal7);
+        sub_00000001415D84B0((Object_140533780*)pLocal6, &tLocal7);
         void* pLocal8 = pThis->p178;
         int nLocal9 = (int)((float)tLocal7.n08 / sub_000000014069E380((Object_14069E330*)pThis));
-        sub_00000001415B0C80((Object_1415B0C80*)pLocal8, nLocal9);
+        sub_00000001415B0C80((Object_140533780*)pLocal8, nLocal9);
         void* pLocal10 = pThis->m_inputTextbox;
         int nLocal11 = sub_00000001406BBDB0(pThis->p178) + sub_0000000140847840(pThis->p178);
-        sub_00000001415B0BC0((Object_1415B0BC0*)pLocal10, nLocal11);
+        sub_00000001415B0BC0((Object_140533780*)pLocal10, nLocal11);
         void* pLocal12 = pThis->m_inputTextbox;
         int nLocal13 = pThis->n180 - sub_0000000140847840(pThis->p178);
-        sub_00000001415B0C80((Object_1415B0C80*)pLocal12, nLocal13);
+        sub_00000001415B0C80((Object_140533780*)pLocal12, nLocal13);
     }
 }
 
 // 0x00000001408F3A80
 void sub_00000001408F3A80(ChatPanel* pThis, void* pArg2)
 {
-    Object_1408F3A80_1* pLocal1 = (Object_1408F3A80_1*)sub_000000014033E540((Object_14033E540*)pArg2, g_0000000145C83470, 0);
+    Object_140732E40_4* pLocal1 = (Object_140732E40_4*)sub_000000014033E540((D2StringStrc*)pArg2, g_0000000145C83470, 0);
     if (pLocal1 != (void*)-1)
     {
         Object_1408F3A80 tLocal2;
         ((void*(*)(void*, void*, void*, void*))substr)(pArg2, &tLocal2, &pLocal1->n02, (void*)0xFFFFFFFFFFFFFFFFULL);
-        Object_1408F3A80_2* pLocal3 = (Object_1408F3A80_2*)sub_000000014033E540((Object_14033E540*)(&tLocal2), (void*)".", 0);
+        Object_140732E40_4* pLocal3 = (Object_140732E40_4*)sub_000000014033E540((D2StringStrc*)(&tLocal2), (void*)".", 0);
         char aLocal5[40];
         int nLocal4 = sub_000000014376F4A0(((void*(*)(void*, void*, void*, void*))substr)(&tLocal2, aLocal5, 0, pLocal3), 0, 10);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)aLocal5);
         char aLocal6[40];
         String_000000014005D040(&tLocal2, ((void*(*)(void*, void*, void*, void*))substr)(&tLocal2, aLocal6, &pLocal3->n01, (void*)0xFFFFFFFFFFFFFFFFULL));
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)aLocal6);
-        Object_1408F3A80_3* pLocal7 = (Object_1408F3A80_3*)sub_000000014033E540((Object_14033E540*)(&tLocal2), (void*)".", 0);
+        Object_140732E40_4* pLocal7 = (Object_140732E40_4*)sub_000000014033E540((D2StringStrc*)(&tLocal2), (void*)".", 0);
         char aLocal9[40];
         int nLocal8 = sub_000000014376F4A0(((void*(*)(void*, void*, void*, void*))substr)(&tLocal2, aLocal9, 0, pLocal7), 0, 10);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)aLocal9);
@@ -729,21 +568,21 @@ void sub_00000001408F3A80(ChatPanel* pThis, void* pArg2)
         sub_0000000140867C90(&tGroup11.tLocal11.n04, &nLocal8);
         D2Value1414FAA90Strc(&tGroup11.tLocal12, aLocal10);
         void* pLocal13 = pThis->m_inputTextbox;
-        sub_0000000141603D20((Object_141603D20*)pLocal13, &tGroup11.tLocal11);
+        sub_0000000141603D20((Object_140533780*)pLocal13, &tGroup11.tLocal11);
         void* pLocal14 = pThis->m_inputTextbox;
         char aLocal16[40];
         void* pLocal15 = ((void*(*)(void*, void*, void*, void*))substr)(pArg2, aLocal16, 0, pLocal1);
-        Object_1408F3A80_7 tLocal17;
+        D2StringViewStrc tLocal17;
         ((sub_00000001403C03E0_Pair*)pLocal15)->Make(&tLocal17);
         sub_0000000141603830(pLocal14, &tLocal17);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)aLocal16);
-        sub_00000001408F4630((Object_1408F4630*)(&tGroup11.tLocal11));
+        sub_00000001408F4630((Object_1408F4520*)(&tGroup11.tLocal11));
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)aLocal10);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal2));
         return;
     }
     void* pLocal18 = pThis->m_inputTextbox;
-    Object_1408F3A80_8 tLocal19;
+    D2StringViewStrc tLocal19;
     ((sub_00000001403C03E0_Pair*)pArg2)->Make(&tLocal19);
     sub_0000000141603830(pLocal18, &tLocal19);
 }
@@ -778,7 +617,7 @@ void* sub_00000001408F4520(Object_1408F4520* pArg1, Object_1408F4520_1* pArg2)
 }
 
 // 0x00000001408F4630
-void sub_00000001408F4630(Object_1408F4630* pArg1)
+void sub_00000001408F4630(Object_1408F4520* pArg1)
 {
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->n10));
     sub_0000000140678E30(&pArg1->n04);

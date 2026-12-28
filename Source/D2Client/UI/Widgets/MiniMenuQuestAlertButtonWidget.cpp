@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 
 struct Maker_143F540B0;
@@ -38,9 +39,6 @@ struct Temp_140335510
 };
 
 extern char g_00000001489C8448[];   // 0x00000001489C8448
-
-
-
 
 
 // 0x0000000143F56650

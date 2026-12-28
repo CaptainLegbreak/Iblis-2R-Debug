@@ -6,6 +6,7 @@
 #include "D2UI/UISystem.h"
 #include "bc/assert.h"
 #include "D2Client/BVTPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Element_1403D49E0;
@@ -17,12 +18,6 @@ struct Empty;
 struct Object_140355A80;
 struct Object_140356B90;
 struct Object_14038FF10;
-struct Object_14074C0B0;
-struct Object_140756E30;
-struct Object_140757760;
-struct Object_140757A10;
-struct Object_140757C90;
-struct Object_140757DF0;
 struct Object_14075A3E0;
 struct Object_14075A7E0;
 struct Object_14075A8E0;
@@ -58,8 +53,6 @@ struct Object_14076C390;
 struct Object_14076C7A0;
 struct Object_14076CB20;
 struct Object_14076D6B0;
-struct Object_1407715D0;
-struct Object_142A47E70;
 struct sub_0000000149E8DDA0_Static;
 struct sub_0000000149E8DDA0_Static_in57760;
 
@@ -157,26 +150,6 @@ struct Object_140355A80
 struct Object_140356B90
 {
     char _unk0x00[0x120];
-};
-struct Object_140756E30
-{
-    void* _unk0x00[3];
-};
-struct Object_140757760
-{
-    void* _unk0x00[3];
-};
-struct Object_140757A10
-{
-    void* _unk0x00[3];
-};
-struct Object_140757C90
-{
-    void* _unk0x00[3];
-};
-struct Object_140757DF0
-{
-    void* _unk0x00[3];
 };
 struct Object_14075A3E0
 {
@@ -540,11 +513,6 @@ struct Object_14076D6B0
     virtual void Slot23();
     virtual void Slot24();
 };
-struct Object_1407715D0
-{
-    char _unk0x00[0x6C4];
-    int n6C4;                               // 0x6C4
-};
 struct sub_0000000149E8DDA0_Static
 {
     ~sub_0000000149E8DDA0_Static();   // 0x000000014076A100
@@ -608,7 +576,7 @@ void sub_0000000140756E30()
 // 0x0000000140757760
 void sub_0000000140757760()
 {
-    Object_140757760 tLocal1;
+    Object_140756E30 tLocal1;
     ((sub_0000000149E8DDA0_Static_in57760*)(&tLocal1))->sub_0000000149E8DDA0_Static_in57760::sub_0000000149E8DDA0_Static_in57760();
     if (!sub_0000000140336690())
     {
@@ -621,7 +589,7 @@ void sub_0000000140757760()
 // 0x0000000140757A10
 void sub_0000000140757A10()
 {
-    Object_140757A10 tLocal1;
+    Object_140756E30 tLocal1;
     unsigned char nLocal2;
     ((void(*)(void*, std::initializer_list<Element_1403D49E0_in57A10>, void*))sub_0000000140768EF0)(&tLocal1, std::initializer_list<Element_1403D49E0_in57A10>{ Element_1403D49E0_in57A10(Object_14075C2E0(Empty{}), (void*)3000), Element_1403D49E0_in57A10(Object_14075C3E0(Empty{}), (void*)3000), Element_1403D49E0_in57A10(Object_14075CBE0(Empty{}), (void*)3000), Element_1403D49E0_in57A10(Object_14075CEE0(Empty{}), (void*)3000), Element_1403D49E0_in57A10(Object_14075C8E0(Empty{}), (void*)3000), Element_1403D49E0_in57A10(Object_14075B8E0(Empty{}), (void*)3000) }, sub_00000001407680E0(&nLocal2));
     sub_00000001408CD280(&tLocal1);
@@ -631,7 +599,7 @@ void sub_0000000140757A10()
 // 0x0000000140757C90
 void sub_0000000140757C90()
 {
-    Object_140757C90 tLocal1;
+    Object_140756E30 tLocal1;
     unsigned char nLocal2;
     ((void(*)(void*, std::initializer_list<Element_1403D49E0_in57C90>, void*))sub_0000000140768EF0)(&tLocal1, std::initializer_list<Element_1403D49E0_in57C90>{ Element_1403D49E0_in57C90(Object_14075B4E0(Empty{}), (void*)3000), Element_1403D49E0_in57C90(Object_14075B9E0(Empty{}), (void*)3000) }, sub_00000001407680E0(&nLocal2));
     sub_00000001408CD2A0(&tLocal1, 1);
@@ -641,7 +609,7 @@ void sub_0000000140757C90()
 // 0x0000000140757DF0
 void sub_0000000140757DF0()
 {
-    Object_140757DF0 tLocal1;
+    Object_140756E30 tLocal1;
     unsigned char nLocal2;
     ((void(*)(void*, std::initializer_list<Element_1403D49E0_in57DF0>, void*))sub_0000000140768EF0)(&tLocal1, std::initializer_list<Element_1403D49E0_in57DF0>{ Element_1403D49E0_in57DF0(Object_14075C9E0(Empty{}), (void*)3000), Element_1403D49E0_in57DF0(Object_14075A9E0(Empty{}), (void*)3000), Element_1403D49E0_in57DF0(Object_14075BEE0(Empty{}), (void*)3000) }, sub_00000001407680E0(&nLocal2));
     sub_00000001408CD2A0(&tLocal1, 1);
@@ -711,7 +679,7 @@ void sub_000000014076A990(void* pArg1)
 #line 62 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
     BC_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
 #line 64 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    BC_ASSERT_TEXT(!sub_0000000142A47E70((Object_142A47E70*)MasterVolume()), "Settings::MasterVolume().Get() == 0");
+    BC_ASSERT_TEXT(!sub_0000000142A47E70((Object_14044F180*)MasterVolume()), "Settings::MasterVolume().Get() == 0");
     Object_140355A80 tLocal1;
     void* pLocal2 = sub_0000000140355A80(&tLocal1, D2UINameStrc("SliderWidgetMessage", 19), D2UINameStrc("Right", 5));
     UISystem::Broadcast(sub_0000000140390D80(pLocal2, (void*)"Sound"));
@@ -911,7 +879,7 @@ void sub_000000014076CC50(void* pArg1)
 void sub_000000014076D330(void* pArg1)
 {
 #line 200 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    BC_ASSERT_TEXT(sub_0000000142A47E70((Object_142A47E70*)AutomapFadeAllOpacity()) == 100, "Settings::AutomapFadeAllOpacity().Get() == 100");
+    BC_ASSERT_TEXT(sub_0000000142A47E70((Object_14044F180*)AutomapFadeAllOpacity()) == 100, "Settings::AutomapFadeAllOpacity().Get() == 100");
 #line 201 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
     BC_ASSERT_TEXT(sub_00000001407715D0((Object_1407715D0*)sub_0000000140762AD0(g_0000000149E8DCF8, (void*)"AutomapFadeAllOpacity")) == 100, "currPanel->FindDescendant<SettingsSliderWidget>(\"AutomapFadeAllOpacity\")->GetValue() == 100");
 }

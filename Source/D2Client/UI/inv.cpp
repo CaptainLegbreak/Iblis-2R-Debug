@@ -16,15 +16,11 @@ struct D2DynamicPathStrc;
 struct D2InventoryStrc;
 struct D2UnitStrc;
 struct Object_1404CE460_12;
-struct Object_1404CE460_14;
 struct Object_1404CE460_15;
-struct Object_1404CE460_17;
 struct Object_1404CE460_20;
 struct Object_1404CE460_25;
 struct Object_1404CE460_26;
 struct Object_1404CE460_30;
-struct Object_1404CE460_34;
-struct Object_1404CE460_36;
 struct Object_1404CE460_3;
 struct Object_1404D02D0;
 struct Object_1404D0550;
@@ -45,28 +41,16 @@ struct Object_1404CE460_25
 struct Ck_tLocal54 { void* v[(sizeof(Object_1404CE460_25)+7)/8]; };
 struct Object_1404CE460_12
 {
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
     char _unk0x01[0x1F];
-    unsigned short n20;                 // 0x20
-};
-struct Object_1404CE460_14
-{
-    char _unk0x00[0x20];
-    unsigned short n20;                 // 0x20
+    unsigned short n20;                     // 0x20
 };
 struct Object_1404CE460_15
 {
     char _unk0x00[0xC];
-    unsigned short n0C;                 // 0x0C
+    unsigned short n0C;                     // 0x0C
     char _unk0x0E[0x18];
-    unsigned char n26;                  // 0x26
-};
-struct Object_1404CE460_17
-{
-    char _unk0x00[0xC];
-    unsigned short n0C;                 // 0x0C
-    char _unk0x0E[0x18];
-    unsigned char n26;                  // 0x26
+    unsigned char n26;                      // 0x26
 };
 struct Object_1404CE460_20
 {
@@ -87,18 +71,6 @@ struct Object_1404CE460_30
 {
     char _unk0x00[0x24];
     unsigned short n24;                 // 0x24
-};
-struct Object_1404CE460_34
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x1F];
-    unsigned short n20;                 // 0x20
-};
-struct Object_1404CE460_36
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x1F];
-    unsigned short n20;                 // 0x20
 };
 struct Object_1404D02D0
 {
@@ -316,7 +288,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                     for (; nLocal40 < 3; ++nLocal40)
                     {
                         Object_1404CE460_12* pLocal41 = (Object_1404CE460_12*)((void*(*)(unsigned char, int))sub_000000014095E190)(nLocal7, ItemGetMagicPrefix((UNIT*)pArg1, nLocal40));
-                        Object_1404CE460_14* pLocal42 = (Object_1404CE460_14*)((void*(*)(unsigned char, int))sub_000000014095E190)(nLocal7, ItemGetMagicSuffix((UNIT*)pArg1, nLocal40));
+                        Object_1404CE460_12* pLocal42 = (Object_1404CE460_12*)((void*(*)(unsigned char, int))sub_000000014095E190)(nLocal7, ItemGetMagicSuffix((UNIT*)pArg1, nLocal40));
                         if (pLocal41)
                         {
                             if (pLocal41->n20)
@@ -349,7 +321,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                     }
                 }
                 Object_1404CE460_15* pLocal44 = (Object_1404CE460_15*)((void*(*)(unsigned char, int))sub_000000014095E7E0)(nLocal7, ItemGetRarePrefix((UNIT*)pArg1));
-                Object_1404CE460_17* pLocal45 = (Object_1404CE460_17*)((void*(*)(unsigned char, int))sub_000000014095E7E0)(nLocal7, ItemGetRareSuffix((UNIT*)pArg1));
+                Object_1404CE460_15* pLocal45 = (Object_1404CE460_15*)((void*(*)(unsigned char, int))sub_000000014095E7E0)(nLocal7, ItemGetRareSuffix((UNIT*)pArg1));
                 if (pLocal44)
                 {
                     if (pLocal44->n0C)
@@ -507,8 +479,8 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
             }
             case 4:
             {
-                Object_1404CE460_34* pLocal64 = (Object_1404CE460_34*)((void*(*)(unsigned char, int))sub_000000014095E190)(nLocal7, ItemGetMagicPrefix((UNIT*)pArg1, 0));
-                Object_1404CE460_36* pLocal65 = (Object_1404CE460_36*)((void*(*)(unsigned char, int))sub_000000014095E190)(nLocal7, ItemGetMagicSuffix((UNIT*)pArg1, 0));
+                Object_1404CE460_12* pLocal64 = (Object_1404CE460_12*)((void*(*)(unsigned char, int))sub_000000014095E190)(nLocal7, ItemGetMagicPrefix((UNIT*)pArg1, 0));
+                Object_1404CE460_12* pLocal65 = (Object_1404CE460_12*)((void*(*)(unsigned char, int))sub_000000014095E190)(nLocal7, ItemGetMagicSuffix((UNIT*)pArg1, 0));
                 if (pLocal64)
                 {
                     if (pLocal64->n20)

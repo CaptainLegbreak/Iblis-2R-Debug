@@ -7,15 +7,13 @@
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
 #include "D2Client/BVTPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct D2InventoryStrc;
 struct Interface_1407DFFF0;
 struct Object_140355A80;
-struct Object_140355A80_3;
-struct Object_140355A80_4;
 struct Object_140356B90;
-struct Object_1403837F0;
 struct Object_14038FF10;
 struct Object_1407DB570;
 struct Object_1407DB570_1;
@@ -427,7 +425,6 @@ extern int g_0000000149E8E224;   // 0x0000000149E8E224
 extern int xp;   // 0x0000000149E8E224
 
 
-
 void sub_00000001407DB570(void* pArg1);
 void sub_00000001407DB870(void* pArg1);
 bool sub_00000001407DBAE0(void* pArg1);
@@ -741,7 +738,7 @@ void sub_00000001407DE270(void* pArg1)
     *(Object_1407DE270*)(&tLocal5) = tLocal4;
     *(Object_1407DE270*)(&tLocal5.n90) = tLocal2;
     Object_1407DE270_6 tLocal7;
-    void* pLocal6 = ((void*(*)(Object_140355A80*, Object_140355A80_3*, Object_140355A80_4*))sub_0000000140355A80)((Object_140355A80*)(&tLocal7), (Object_140355A80_3*)(&tLocal5.n90), (Object_140355A80_4*)(&tLocal5));
+    void* pLocal6 = ((void*(*)(Object_140355A80*, Object_143ECE520*, Object_143ECE520*))sub_0000000140355A80)((Object_140355A80*)(&tLocal7), (Object_143ECE520*)(&tLocal5.n90), (Object_143ECE520*)(&tLocal5));
     UISystem::Broadcast(sub_0000000140390D80(pLocal6, (void*)"2"));
     sub_0000000140356B90((Object_140356B90*)(&tLocal7));
 }

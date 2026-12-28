@@ -10,6 +10,7 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 #include "D2Client/WidgetsPrivate.h"
 #include "blz/string_view.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 
 struct Bits64_0_63;
@@ -24,38 +25,18 @@ struct Interface_143EF14C0;
 struct Interface_143EF1D50;
 struct Object_140336000;
 struct Object_14038FF10;
-struct Object_1403C3A70;
-struct Object_14074C0B0;
-struct Object_1408C2CC0;
-struct Object_1408C2D20;
 struct Object_1408C77A0_3;
 struct Object_1415B8DB0_1;
-struct Object_1415D8460_1;
 struct Object_1415DAAE0;
-struct Object_1415FD020;
-struct Object_143EF1160_1;
 struct Object_143EF14C0;
-struct Object_143EF14C0_1;
-struct Object_143EF14C0_3;
-struct Object_143EF1870;
-struct Object_143EF1A90;
 struct Object_143EF1AD0;
-struct Object_143EF1AD0_1;
-struct Object_143EF1AD0_2;
 struct Object_143EF1AD0_3;
-struct Object_143EF1AD0_4;
-struct Object_143EF1D50_10;
-struct Object_143EF1D50_1;
 struct Object_143EF1D50_2;
 struct Object_143EF1D50_3;
 struct Object_143EF1D50_4;
-struct Object_143EF1D50_5;
 struct Object_143EF1D50_6;
-struct Object_143EF1D50_9;
 struct Object_143EF1FF0;
 struct Object_143EF1FF0_1;
-struct Object_143EF2770;
-struct Object_143EF2770_1;
 struct Object_143EF2CD0;
 struct Object_143EF32D0;
 struct Object_143EF32D0_1;
@@ -134,22 +115,10 @@ struct Object_143EF1D50_3
 {
     unsigned char n00;                  // 0x00
 };
-struct Object_143EF1D50_5
-{
-    void* _unk0x00[2];
-};
 struct Object_143EF1D50_6
 {
     Object_143EF1D50_6() = default; Object_143EF1D50_6(int);
     int _unk0x00[3];
-};
-struct Object_143EF1D50_9
-{
-    void* _unk0x00[5];
-};
-struct Object_143EF1D50_1
-{
-    void* _unk0x00[5];
 };
 struct Frame_143EF1D50_1
 {
@@ -166,12 +135,12 @@ struct Frame_143EF1D50_1
     void* pLocal6;
     void* pLocal15;
     void* pLocal18;
-    Object_143EF1D50_5 tLocal12;
+    Object_1403CE6C0_3 tLocal12;
     char _unk13[8];
-    Object_143EF1D50_5 tLocal13;
+    Object_1403CE6C0_3 tLocal13;
     Object_143EF1D50_6 tLocal11;
-    Object_143EF1D50_9 tLocal14;
-    Object_143EF1D50_1 tLocal4;
+    D2StringStrc tLocal14;
+    D2StringStrc tLocal4;
 };
 struct Interface_143EF14C0
 {
@@ -185,10 +154,6 @@ struct Interface_143EF1D50
     virtual void vf0();
     virtual void vf1();
 };
-struct Object_143EF1160_1
-{
-    long long _unk0x00[5];
-};
 struct Object_143EF14C0
 {
     char _unk0x00[0x558];
@@ -200,53 +165,15 @@ struct Object_143EF14C0
     char _unk0x578[0x10];
     void* p588;                         // 0x588
 };
-struct Object_143EF14C0_1
-{
-    long long _unk0x00[5];
-};
-struct Object_143EF14C0_3
-{
-    void* _unk0x00[2];
-};
-struct Object_143EF1870
-{
-    char _unk0x00[0x558];
-    unsigned char n558;                     // 0x558
-    char _unk0x559[0x2F];
-    Object_14074C0B0* p588;                 // 0x588
-};
-struct Object_143EF1A90
-{
-    char _unk0x00[0x558];
-    unsigned char n558;                     // 0x558
-    char _unk0x559[0x7];
-    void* p560;                             // 0x560
-};
 struct Object_143EF1AD0
 {
     char _unk0x00[0x88];
     unsigned char n88;                      // 0x88
 };
-struct Object_143EF1AD0_1
-{
-    char _unk0x00[0x90];
-};
-struct Object_143EF1AD0_2
-{
-    char _unk0x00[0x90];
-};
 struct Object_143EF1AD0_3
 {
     char _unk0x00[0x10];
     int n10;                                // 0x10
-};
-struct Object_143EF1AD0_4
-{
-    char _unk0x00[0x90];
-};
-struct Object_143EF1D50_10
-{
-    long long _unk0x00[5];
 };
 struct Object_143EF1D50_2
 {
@@ -264,18 +191,6 @@ struct Object_143EF1FF0
 struct Object_143EF1FF0_1
 {
     char _unk0x00[0x400];
-};
-struct Object_143EF2770
-{
-    void* p00;                          // 0x00
-    char _unk0x08[0x8];
-    void* p10;                          // 0x10
-    unsigned char n18;                  // 0x18
-};
-struct Object_143EF2770_1
-{
-    char _unk0x00[0x1];
-    unsigned char n01;                  // 0x01
 };
 struct Object_143EF2CD0
 {
@@ -339,7 +254,6 @@ extern char g_00000001489B6C97[];   // 0x00000001489B6C97
 void sub_0000000143EF2C40(void*, std::initializer_list<Element_143EF2680>, const Extra2_143EF2C40&, const Extra3_143EF2C40&);   // 0x0000000143EF2C40
 
 
-
 // 0x0000000143EF1160
 void sub_0000000143EF1160(ChronicleRewardsPanelEntry* pThis)
 {
@@ -362,7 +276,7 @@ void sub_0000000143EF1160(ChronicleRewardsPanelEntry* pThis)
     unsigned char nLocal2;
     void* pLocal1 = sub_0000000140335370(&nLocal2);
     void* pLocal3 = StrGetStringByKey(blz::string_view("ChronicleRewardsReturnToChronicle"));
-    Object_143EF1160_1 tLocal4;
+    D2StringStrc tLocal4;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal4, pLocal3, (unsigned long long)pLocal1);
     sub_0000000143EF37A0(pThis, &tLocal4);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal4));
@@ -387,13 +301,13 @@ void sub_0000000143EF14C0(Object_143EF14C0* pArg1)
     }
     if (pArg1->p570)
     {
-        Object_143EF14C0_1 tLocal4;
+        D2StringStrc tLocal4;
         sub_0000000140339830(&tLocal4);
         sub_00000001404109E0(&tLocal4, StrGetStringByKey(blz::string_view("ChronicleEntryCompletePercent")), (int)(fLocal2 * 100.0f));
         void* pLocal7 = pArg1->p570;
-        Object_143EF14C0_3 tLocal8;
+        D2StringViewStrc tLocal8;
         sub_0000000140384160((Object_140384160*)(&tLocal8), c_str(&tLocal4));
-        sub_00000001415D8460((Object_1415D8460_1*)pLocal7, &tLocal8);
+        sub_00000001415D8460((Object_140533780*)pLocal7, &tLocal8);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal4));
     }
     if (pArg1->p588)
@@ -473,7 +387,7 @@ void sub_0000000143EF1870(Object_143EF1870* pArg1)
 }
 
 // 0x0000000143EF1A90
-void sub_0000000143EF1A90(Object_143EF1A90* pArg1, void* pArg2, unsigned char nArg3)
+void sub_0000000143EF1A90(Object_143EF1870* pArg1, void* pArg2, unsigned char nArg3)
 {
     pArg1->p560 = pArg2;
     pArg1->n558 = nArg3;
@@ -484,13 +398,13 @@ void sub_0000000143EF1AD0(ChronicleRewardsPanelEntry* pThis, Object_143EF1AD0* p
 {
     unsigned char nLocal1 = 0;
     Object_143EF1AD0* pLocal2 = pArg2;
-    Object_143EF1AD0_1 tLocal3;
-    Object_143EF1AD0_2 tLocal4;
+    Object_140365B90 tLocal3;
+    Object_140365B90 tLocal4;
     Object_143EF1AD0_3* pLocal5;
     void* pLocal6;
     if (sub_00000001403670A0(pLocal2, sub_000000014035B680_Arg(&tLocal4, (void*)"InputMessage", (void*)12)) && (pLocal6 = &pArg2->n88, sub_00000001403670A0(pLocal6, sub_000000014035B680_Arg(&tLocal3, (void*)"ControllerActionBegin", (void*)21))) && !sub_000000014158EA50() && (pLocal5 = (Object_143EF1AD0_3*)sub_0000000140699530(pArg2))->n10 == 0 && (Object_143EF3760*)pThis->m_skillSelectedCheckbox && sub_0000000143EF3760((Object_143EF3760*)pThis->m_skillSelectedCheckbox) && sub_00000001415E72F0((D2UIWidgetStrc*)pThis))
         sub_00000001416A17F0((Object_143EF3760*)pThis->m_skillSelectedCheckbox);
-    Object_143EF1AD0_4 tLocal7;
+    Object_140365B90 tLocal7;
     Object_143EF1AD0* pLocal8;
     if (nLocal1 && (pLocal8 = pArg2, sub_00000001403670A0(pLocal8, sub_000000014035B680_Arg(&tLocal7, (void*)"InputMessage", (void*)12))))
     {
@@ -525,26 +439,26 @@ void sub_0000000143EF1D50(ChronicleRewardsPanelEntry* pThis)
         {
             tFrame1.pLocal2 = &pThis->n608;
             tFrame1.pLocal3 = pThis->m_rewardAnimation;
-            sub_00000001404109E0(tFrame1.pLocal2, (void*)"%s", c_str(sub_00000001408C2CC0((Object_1408C2CC0*)tFrame1.pLocal3, &tFrame1.tLocal4)));
+            sub_00000001404109E0(tFrame1.pLocal2, (void*)"%s", c_str(sub_00000001408C2CC0((Object_140533780*)tFrame1.pLocal3, &tFrame1.tLocal4)));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tFrame1.tLocal4));
             tFrame1.nLocal5 = tFrame1.pLocal1->n04;
             tFrame1.pLocal6 = &pThis->n608;
             tFrame1.pLocal7 = sub_0000000140335370(&tFrame1.nLocal8);
             tFrame1.pLocal9 = &pThis->n930;
             tFrame1.tLocal10.n00 = ((Object_143EF1D50_4*)sub_0000000143EF32D0(tFrame1.pLocal9, &tFrame1.nLocal5))->n00;
-            tFrame1.tLocal12 = *(Object_143EF1D50_5*)sub_0000000140385140(&tFrame1.tLocal11, &tFrame1.tLocal10, (char*)(&tFrame1.tLocal10) + 1);
+            tFrame1.tLocal12 = *(Object_1403CE6C0_3*)sub_0000000140385140(&tFrame1.tLocal11, &tFrame1.tLocal10, (char*)(&tFrame1.tLocal10) + 1);
             tFrame1.tLocal13 = tFrame1.tLocal12;
             sub_0000000143EF2B60(&tFrame1.tLocal14, &tFrame1.tLocal13, tFrame1.pLocal7);
-            sub_00000001403C3A70(tFrame1.pLocal6, (char*)sub_000000014033EFC0(&pThis->n608) - 1, (void*)1, (Object_1403C3A70*)(&tFrame1.tLocal14));
+            sub_00000001403C3A70(tFrame1.pLocal6, (char*)sub_000000014033EFC0(&pThis->n608) - 1, (void*)1, (D2StringStrc*)(&tFrame1.tLocal14));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tFrame1.tLocal14));
             tFrame1.pLocal15 = pThis->m_rewardAnimation;
-            Object_143EF1D50_10 tLocal17;
-            tFrame1.nLocal16 = (unsigned char)sub_00000001406085D0(&pThis->n608, c_str(sub_00000001408C2CC0((Object_1408C2CC0*)tFrame1.pLocal15, &tLocal17)));
+            D2StringStrc tLocal17;
+            tFrame1.nLocal16 = (unsigned char)sub_00000001406085D0(&pThis->n608, c_str(sub_00000001408C2CC0((Object_140533780*)tFrame1.pLocal15, &tLocal17)));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal17));
             if (tFrame1.nLocal16)
             {
                 tFrame1.pLocal18 = pThis->m_rewardAnimation;
-                sub_00000001408C2D20((Object_1408C2D20*)tFrame1.pLocal18, &pThis->n608);
+                sub_00000001408C2D20((Object_140533780*)tFrame1.pLocal18, &pThis->n608);
                 ((Interface_143EF1D50*)pThis->m_rewardAnimation)->vf1();
             }
         }
@@ -577,9 +491,9 @@ void sub_0000000143EF2720(void* pArg1, void* pArg2, void* pArg3, unsigned char n
 }
 
 // 0x0000000143EF2770
-void sub_0000000143EF2770(Object_143EF2770* pArg1, void* pArg2, void* pArg3, unsigned long long nArg4)
+void sub_0000000143EF2770(Object_140398240* pArg1, void* pArg2, void* pArg3, unsigned long long nArg4)
 {
-    Object_143EF2770_1* pLocal1 = (Object_143EF2770_1*)sub_0000000140344220(pArg2, pArg3);
+    Object_140381530_1* pLocal1 = (Object_140381530_1*)sub_0000000140344220(pArg2, pArg3);
 #line 1593 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\string.h"
     BC_ASSERT_SAY(pLocal1 <= sub_0000000140336360(pArg1), (&c0 = *(char*)(&pLocal1), &c1 = *(char*)pArg1), "n <= max_size()", "n", void* pLocal1 = sub_0000000140336360((&c1)); return sub_0000000140334FE0((bcErrorRecord*)&record, (const unsigned long long&)(*(void*const*)(&c0)), (const unsigned long long&)(*(void*const*)(&pLocal1))););
     if ((void*)pLocal1 >= (void*)nArg4)

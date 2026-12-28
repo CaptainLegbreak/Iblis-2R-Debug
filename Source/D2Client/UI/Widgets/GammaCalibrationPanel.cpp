@@ -5,11 +5,11 @@
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Object_140356B90;
 struct Object_143F41400;
-struct Setting_0000000140093760;
 
 
 struct Object_140356B90
@@ -26,9 +26,6 @@ struct Object_143F41400
 extern char g_00000001489C4990[];   // 0x00000001489C4990
 
 
-
-
-
 // 0x0000000143F40DC0
 void sub_0000000143F40DC0(GammaCalibrationPanel* pThis)
 {
@@ -41,7 +38,7 @@ void sub_0000000143F40DC0(GammaCalibrationPanel* pThis)
 // 0x0000000143F40EE0
 void sub_0000000143F40EE0(GammaCalibrationPanel* pThis)
 {
-    Setting_0000000140093760* pLocal1 = sub_000000014042C290();
+    Object_14044F180* pLocal1 = sub_000000014042C290();
     int nLocal2 = pThis->n1E0;
     sub_0000000142A485A0(pLocal1, nLocal2);
     void* pLocal3 = sub_0000000143EE1400(pThis, (void*)"GammaHD");

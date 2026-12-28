@@ -9,6 +9,7 @@
 #include "intrin.h"
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
@@ -29,21 +30,14 @@ struct MsgT_140355A80;
 struct Msg_140355A80;
 struct Object_140356B90;
 struct Object_14038FF10;
-struct Object_1406A3D40;
 struct Object_1408AF210;
 struct Object_1408AF240;
 struct Object_140FA0D20;
-struct Object_1415B0C20;
-struct Object_1415D8460_1;
 struct Object_1415DAAE0;
-struct Object_141602440;
-struct Object_14161A390;
 struct Object_143F5CF80_11;
 struct Object_143F5CF80_12;
 struct Object_143F5CF80_1;
-struct Object_143F5CF80_2;
 struct Object_143F5CF80_5;
-struct Object_143F5CF80_8;
 struct Object_143F5D530_15;
 struct Object_143F5D530_1;
 struct Object_143F5D530_37;
@@ -56,19 +50,10 @@ struct Object_143F5D530_66;
 struct Object_143F5D530_68;
 struct Object_143F5D530_6;
 struct Object_143F5EE30;
-struct Object_143F5EE90;
-struct Object_143F5F020;
-struct Object_143F5F020_1;
 struct Object_143F5F180;
 struct Object_143F5F2B0;
-struct Object_143F5FC80;
-struct Object_143F5FC80_1;
 struct Object_143F5FC80_2;
-struct Object_143F5FC80_3;
-struct Object_143F5FC80_4;
-struct Object_143F60040;
 struct Object_143F601E0;
-struct Object_143F60350;
 struct Object_143F60440;
 struct Object_143F60440_1;
 struct Object_143F60440_2;
@@ -189,6 +174,10 @@ struct Object_143F5CF80_1
 {
     void* _unk0x00[3];
 };
+struct Object_143F5CF80_5
+{
+    void* _unk0x00[3];
+};
 struct Object_143F5CF80_11
 {
     void* _unk0x00[4];
@@ -199,18 +188,6 @@ struct Object_143F5CF80_12
     unsigned char n04;                  // 0x04
     unsigned char _unk0x05;
     unsigned short _unk0x06;
-};
-struct Object_143F5CF80_2
-{
-    void* _unk0x00[3];
-};
-struct Object_143F5CF80_5
-{
-    void* _unk0x00[3];
-};
-struct Object_143F5CF80_8
-{
-    void* _unk0x00[3];
 };
 struct Object_143F5D530_1
 {
@@ -256,23 +233,6 @@ struct Object_143F5EE30
     void* p188;                             // 0x188
     unsigned char n190;                     // 0x190
 };
-struct Object_143F5EE90
-{
-    char _unk0x00[0x188];
-    void* p188;                         // 0x188
-};
-struct Object_143F5F020
-{
-    char _unk0x00[0x180];
-    float f180;                         // 0x180
-    char _unk0x184[0x14];
-    void* p198;                         // 0x198
-    void* p1A0;                         // 0x1A0
-};
-struct Object_143F5F020_1
-{
-    void* _unk0x00[2];
-};
 struct Object_143F5F180
 {
     char _unk0x00[0x1AA];
@@ -283,36 +243,9 @@ struct Object_143F5F2B0
     char _unk0x00[0x1AA];
     unsigned char n1AA;                     // 0x1AA
 };
-struct Object_143F5FC80
-{
-    void* _unk0x00[3];
-};
-struct Object_143F5FC80_1
-{
-    void* _unk0x00[3];
-};
 struct Object_143F5FC80_2
 {
     int _unk0x00[3];
-};
-struct Object_143F5FC80_3
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
-};
-struct Object_143F5FC80_4
-{
-    void* _unk0x00[1];
-    int _unk0x08;
-    unsigned char n0C;                  // 0x0C
-    unsigned char _unk0x0D;
-    unsigned short _unk0x0E;
-    void* _unk0x10[1];
-};
-struct Object_143F60040
-{
-    char _unk0x00[0x118];
-    unsigned char n118;                     // 0x118
 };
 struct Object_143F601E0
 {
@@ -335,13 +268,6 @@ struct Object_143F601E0
     void* p1A0;                         // 0x1A0
     unsigned short n1A8;                // 0x1A8
     unsigned char n1AA;                 // 0x1AA
-};
-struct Object_143F60350
-{
-    int n00;                                // 0x00
-    unsigned char n04;                      // 0x04
-    char _unk0x05[0x3];
-    float f08;                              // 0x08
 };
 struct Object_143F60440
 {
@@ -458,40 +384,40 @@ void sub_0000000143F5CF80(KeyBindingPanel* pThis)
     sub_0000000143F60180(&tLocal3, &nLocal2, pThis, &nLocal1);
     if (!sub_000000014036B040())
     {
-        Object_143F5CF80_2 tLocal4;
-        tLocal4 = *(Object_143F5CF80_2*)(&tLocal3);
-        Object_143F5CF80_2 tLocal5;
+        Object_143F5CF80_1 tLocal4;
+        tLocal4 = *(Object_143F5CF80_1*)(&tLocal3);
+        Object_143F5CF80_1 tLocal5;
         tLocal5 = tLocal4;
         void* pLocal6 = sub_0000000143F608E0((void*)"");
         void* pLocal7 = sub_0000000143F60890((void*)"");
         Object_143F5CF80_5 tLocal8;
-        ((void(*)(void*, void*, void*, Object_143F5CF80_2))sub_0000000143F60100)(&tLocal8, pLocal7, pLocal6, tLocal5);
+        ((void(*)(void*, void*, void*, Object_143F5CF80_1))sub_0000000143F60100)(&tLocal8, pLocal7, pLocal6, tLocal5);
     }
     else
     {
-        Object_143F5CF80_2 tLocal9;
-        tLocal9 = *(Object_143F5CF80_2*)(&tLocal3);
-        Object_143F5CF80_2 tLocal10;
+        Object_143F5CF80_1 tLocal9;
+        tLocal9 = *(Object_143F5CF80_1*)(&tLocal3);
+        Object_143F5CF80_1 tLocal10;
         tLocal10 = tLocal9;
         void* pLocal11 = sub_0000000143F608C0((Object_143F608C0*)"");
         void* pLocal12 = sub_0000000143F60880((void*)"");
-        Object_143F5CF80_8 tLocal13;
-        ((void(*)(void*, void*, void*, Object_143F5CF80_2))sub_0000000143F60100)(&tLocal13, pLocal12, pLocal11, tLocal10);
+        Object_143F5CF80_5 tLocal13;
+        ((void(*)(void*, void*, void*, Object_143F5CF80_1))sub_0000000143F60100)(&tLocal13, pLocal12, pLocal11, tLocal10);
     }
-    Object_143F5CF80_2 tLocal14;
-    tLocal14 = *(Object_143F5CF80_2*)(&tLocal3);
-    Object_143F5CF80_2 tLocal15;
+    Object_143F5CF80_1 tLocal14;
+    tLocal14 = *(Object_143F5CF80_1*)(&tLocal3);
+    Object_143F5CF80_1 tLocal15;
     tLocal15 = tLocal14;
     void* pLocal16 = sub_0000000143F608A0((void*)"9");
     void* pLocal17 = sub_0000000143F60870((void*)"9");
     Object_143F5CF80_11 tLocal18;
-    ((void(*)(void*, void*, void*, Object_143F5CF80_2))sub_0000000143F60100)(&tLocal18, pLocal17, pLocal16, tLocal15);
+    ((void(*)(void*, void*, void*, Object_143F5CF80_1))sub_0000000143F60100)(&tLocal18, pLocal17, pLocal16, tLocal15);
     void* pLocal19 = UISystem::GetPropertyStore();
     Object_143F5CF80_12 tLocal20;
     sub_0000000143F5FC80(pLocal19, &tLocal20, (void*)0x92AD9BE696113006ULL);
     void* pLocal21 = pThis->m_bindingsList;
     float fLocal22;
-    sub_000000014161A390((Object_14161A390*)pLocal21, fLocal22);
+    sub_000000014161A390((Object_141602440*)pLocal21, fLocal22);
     void* pLocal23 = pThis->m_bindingsList;
     sub_00000001416007D0((Object_1408AF210*)pLocal23, tLocal20.n00, 1, 1);
     pThis->n190 = tLocal20.n04;
@@ -529,7 +455,7 @@ void sub_0000000143F5D3E0(KeyBindingPanel* pThis)
     void* pLocal1;
     if ((Object_14038FF10*)pThis->p1A0 && sub_000000014038FF10((Object_14038FF10*)pThis->p1A0) && (pLocal1 = (void*)TIME_GetNanoseconds(), sub_000000014037A8E0(pLocal1, pThis->p198)))
         ((Object_14038FF10*)pThis->p1A0)->Slot10(0);
-    Object_1406A3D40* pLocal2 = (Object_1406A3D40*)sub_00000001406A2C30(pThis, (void*)"DeleteCustomButton");
+    Object_140533780* pLocal2 = (Object_140533780*)sub_00000001406A2C30(pThis, (void*)"DeleteCustomButton");
     if (pLocal2)
     {
         if (sub_00000001404D53E0() && sub_00000001406A3D40(pLocal2))
@@ -707,7 +633,7 @@ void sub_0000000143F5D530(KeyBindingPanel* pThis, Object_143F5D530_1* pArg2)
                             sub_0000000143F5EF20((Object_143F60830*)pThis, 258);
                             break;
                         default:
-                            sub_0000000143F5F020((Object_143F5F020*)pThis, (void*)"CantAssignMB");
+                            sub_0000000143F5F020((Object_143F5EE90*)pThis, (void*)"CantAssignMB");
                         }
                         sub_000000014158F900();
                         nLocal1 = 1;
@@ -880,20 +806,20 @@ void sub_0000000143F5EF20(Object_143F60830* pArg1, unsigned short nArg2)
         if (!pLocal1)
             pArg1->n1AA = 1;
     }
-    sub_0000000143F5F020((Object_143F5F020*)pArg1, pLocal1);
+    sub_0000000143F5F020((Object_143F5EE90*)pArg1, pLocal1);
 }
 
 // 0x0000000143F5F020
-void sub_0000000143F5F020(Object_143F5F020* pArg1, void* pArg2)
+void sub_0000000143F5F020(Object_143F5EE90* pArg1, void* pArg2)
 {
     if (pArg1->p1A0)
     {
         if (pArg2)
         {
             void* pLocal1 = pArg1->p1A0;
-            Object_143F5F020_1 tLocal2;
+            D2StringViewStrc tLocal2;
             sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal2)), StrGetStringByKey(blz::string_view((const char*)pArg2)));
-            sub_00000001415D8460((Object_1415D8460_1*)pLocal1, &tLocal2);
+            sub_00000001415D8460((Object_140533780*)pLocal1, &tLocal2);
             ((Interface_143F5F020*)pArg1->p1A0)->vf10(1);
             void* pLocal3 = sub_0000000143F5F2F0(pArg1->f180);
             void* pLocal4 = (void*)TIME_GetNanoseconds();
@@ -930,15 +856,15 @@ void* sub_0000000143F5FC80(void* pArg1, void* pArg2, void* pArg3)
 {
     void* pLocal1 = pArg1;
     void* pLocal2 = pArg3;
-    Object_143F5FC80 tLocal3;
+    Object_14040C970 tLocal3;
     sub_0000000140410880(pLocal1, &tLocal3, &pLocal2);
     void* pLocal4 = pArg1;
-    Object_143F5FC80_1 tLocal5;
-    Object_143F5FC80_4 tLocal6;
+    Object_14040C970_1 tLocal5;
+    Object_143F60350 tLocal6;
     void* pLocal7;
     if (sub_000000014040E4E0(&tLocal3, sub_00000001404106D0(pLocal4, &tLocal5)))
     {
-        *(Object_143F5FC80_2*)(&tLocal6) = *(Object_143F5FC80_2*)sub_0000000143F5FE10(sub_000000014040E6D0(&((Object_143F5FC80_3*)sub_000000014040E6A0(&tLocal3))->n08));
+        *(Object_143F5FC80_2*)(&tLocal6) = *(Object_143F5FC80_2*)sub_0000000143F5FE10(sub_000000014040E6D0(&((Object_14040C970_2*)sub_000000014040E6A0(&tLocal3))->n08));
         pLocal7 = &tLocal6;
     }
     else
@@ -952,7 +878,7 @@ void* sub_0000000143F5FC80(void* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x0000000143F60040
-void* sub_0000000143F60040(Object_143F60040* pThis, void* pArg2)
+void* sub_0000000143F60040(D2WidgetMessageStrc* pThis, void* pArg2)
 {
     pThis->n118 = 0;
     ((void*(*)(void*, void*, int))sub_0000000141599C20)(pThis, pArg2, 12);
@@ -1148,7 +1074,7 @@ void sub_0000000143F60440(Object_143F60440_2* pArg1, Object_143F60440* pArg2)
     else
     {
         void* pLocal1 = sub_0000000141600200(pArg1->p08->p188);
-        sub_00000001415B0C20((Object_1415B0C20*)pLocal1, sub_00000001408DC000(pLocal1) * (pArg1->p10->n00 + pArg1->p00->n00));
+        sub_00000001415B0C20((Object_140533780*)pLocal1, sub_00000001408DC000(pLocal1) * (pArg1->p10->n00 + pArg1->p00->n00));
         void* bindingItem = sub_0000000143F5FDD0(pLocal1, (void*)"Binding");
 #line 235 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\KeyBindingPanel.cpp"
         BC_ASSERT(bindingItem, "The BindingsList template must have a Binding child");

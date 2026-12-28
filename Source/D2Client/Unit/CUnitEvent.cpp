@@ -5,36 +5,27 @@
 #include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/UnitPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Bits64_0_63;
 struct Object_14063C0B0_1;
-struct Object_14063C170;
-struct Object_14063C170_1;
 struct Object_14063C2A0_1;
 struct Object_14063C2A0_2;
 struct Object_14063C3E0_1;
 struct Object_14063C510;
 struct Object_14063C510_1;
 struct Object_14063C510_2;
-struct Object_14063C590;
 struct Object_14063C590_1;
 struct Object_14063C590_2;
 struct Object_14063C590_3;
 struct Object_14063C590_4;
-struct Object_14063C660;
-struct Object_14063C660_1;
-struct Object_14063C660_2;
 struct Object_14063C660_3;
-struct Object_14063C660_4;
-struct Object_14063C660_5;
 struct Object_14063C660_6;
 struct Object_14063E500;
 struct Object_14063E500_1;
 struct Object_14063E500_2;
 struct Object_14063E500_3;
-struct Object_14063F4C0_Arg3;
-struct Object_14063F6D0;
 struct Object_14063F6D0_1;
 
 
@@ -46,10 +37,14 @@ struct Object_14063C0B0_1
     char _unk0x00[0x28];
     Object_14063C0B0_1* p28;                // 0x28
 };
-struct Object_14063C170
+struct Object_14063C590_1
 {
-    char _unk0x00[0xE0];
-    Object_14063C170_1* pE0;                // 0xE0
+    void* _unk0x00[3];
+};
+struct Object_14063C660_3
+{
+    char _unk0x00[0x8];
+    unsigned char n08;                      // 0x08
 };
 struct Object_14063C170_1
 {
@@ -101,14 +96,6 @@ struct Object_14063C510_2
     char _unk0x00[0x8];
     Fn_14063C510 p08;                       // 0x08
 };
-struct Object_14063C590
-{
-    void* _unk0x00[3];
-};
-struct Object_14063C590_1
-{
-    void* _unk0x00[3];
-};
 struct Object_14063C590_2
 {
     void* _unk0x00[5];
@@ -123,34 +110,6 @@ struct Object_14063C590_4
     unsigned char n04;                      // 0x04
     char _unk0x05;
     short _unk0x06;
-};
-struct Object_14063C660
-{
-    void* _unk0x00[3];
-};
-struct Object_14063C660_1
-{
-    void* _unk0x00[3];
-};
-struct Object_14063C660_2
-{
-    int n00;                                // 0x00
-    unsigned char n04;                      // 0x04
-};
-struct Object_14063C660_3
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
-};
-struct Object_14063C660_4
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
-};
-struct Object_14063C660_5
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
 };
 struct Object_14063C660_6
 {
@@ -176,15 +135,6 @@ struct Object_14063E500_3
 {
     void* _unk0x00[2];
 };
-struct Object_14063F4C0_Arg3
-{
-    char _unk0x00[0x18];
-};
-struct Object_14063F6D0
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
-};
 struct Object_14063F6D0_1
 {
     void** p00;                             // 0x00
@@ -193,9 +143,6 @@ struct Object_14063F6D0_1
 
 extern char g_0000000149E88830[];   // 0x0000000149E88830
 extern char g_0000000149E88810[];   // 0x0000000149E88810
-
-
-
 
 
 // 0x000000014063C0B0
@@ -218,13 +165,13 @@ void sub_000000014063C0B0(UNIT* hUnit)
 }
 
 // 0x000000014063C170
-void* sub_000000014063C170(Object_14063C170* hUnit, int nArg2, int nArg3, int nArg4, int nArg5, void* pArg6, int nArg7, int nArg8)
+void* sub_000000014063C170(Object_14039A590* hUnit, int nArg2, int nArg3, int nArg4, int nArg5, void* pArg6, int nArg7, int nArg8)
 {
 #line 67 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnitEvent.cpp"
     BC_ASSERT(hUnit);
     if (!hUnit)
         return nullptr;
-    Object_14063C170* pLocal1 = hUnit;
+    Object_14039A590* pLocal1 = hUnit;
     Object_14063C170_1* pLocal2 = (Object_14063C170_1*)sub_000000014063CDB0(sub_0000000141A00380());
     pLocal2->n00 = nArg2;
     pLocal2->n0C = nArg3;
@@ -328,22 +275,22 @@ void* sub_000000014063C590(int nArg1, int nArg2, unsigned char nArg3)
 // 0x000000014063C660
 bool sub_000000014063C660(int nArg1, int* pArg2, unsigned char* pArg3)
 {
-    Object_14063C660 tLocal1;
+    Object_14063C590 tLocal1;
     sub_000000014063F8F0(g_0000000149E88810, &tLocal1, &nArg1);
-    Object_14063C660_1 tLocal2;
+    Object_14063C590_1 tLocal2;
     if (sub_000000014063DD90(&tLocal1, sub_000000014063F450(g_0000000149E88810, &tLocal2)))
         return false;
-    Object_14063C660_2* pLocal3 = (Object_14063C660_2*)sub_000000014063F230(&((Object_14063C660_3*)sub_000000014063E0A0(&tLocal1))->n08);
+    Object_14063F6D0* pLocal3 = (Object_14063F6D0*)sub_000000014063F230(&((Object_14063C660_3*)sub_000000014063E0A0(&tLocal1))->n08);
     *pArg2 = pLocal3->n00;
     *pArg3 = pLocal3->n04;
-    void* pLocal4 = &((Object_14063C660_4*)sub_000000014063E0A0(&tLocal1))->n08;
+    void* pLocal4 = &((Object_14063C660_3*)sub_000000014063E0A0(&tLocal1))->n08;
     sub_000000014063F6D0((Object_14063F6D0_1*)pLocal4, (Object_14063F6D0*)pLocal3);
-    if (!sub_00000001406405D0(&((Object_14063C660_5*)sub_000000014063E0A0(&tLocal1))->n08))
+    if (!sub_00000001406405D0(&((Object_14063C660_3*)sub_000000014063E0A0(&tLocal1))->n08))
     {
-        Object_14063C660 tLocal5;
+        Object_14063C590 tLocal5;
         tLocal5 = tLocal1;
         Object_14063C660_6 tLocal6;
-        sub_000000014063F4C0(g_0000000149E88810, &tLocal6, *(Object_14063F4C0_Arg3*)(&tLocal5));
+        sub_000000014063F4C0(g_0000000149E88810, &tLocal6, *(Object_14063C590*)(&tLocal5));
     }
     return true;
 }

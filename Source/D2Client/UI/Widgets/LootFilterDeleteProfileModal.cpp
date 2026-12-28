@@ -5,17 +5,12 @@
 #include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
 struct Object_140384160_in3B100;
-struct Object_1415D8460_1;
-struct Object_143F3B100_1;
-struct Object_143F3B100_2;
 struct Object_143F3B100_3;
-struct Object_143F3B270;
-struct Object_143F3B270_1;
-struct Object_143F3B270_2;
 struct Object_143F3B600;
 struct sub_00000001403C03E0_Pair;
 
@@ -26,30 +21,9 @@ struct Object_140384160_in3B100
     Object_140384160_in3B100(const Object_140384160_in3B100&);
     short _unk0x00[5];
 };
-struct Object_143F3B100_1
-{
-    long long _unk0x00[5];
-};
-struct Object_143F3B100_2
-{
-    void* _unk0x00[5];
-};
 struct Object_143F3B100_3
 {
     void* _unk0x00[2];
-};
-struct Object_143F3B270
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                      // 0x88
-};
-struct Object_143F3B270_1
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F3B270_2
-{
-    char _unk0x00[0x90];
 };
 struct Object_143F3B600
 {
@@ -68,20 +42,17 @@ struct sub_00000001403C03E0_Pair
 extern char g_00000001489C2D18[];   // 0x00000001489C2D18
 
 
-
-
-
 // 0x0000000143F3B100
 void sub_0000000143F3B100(LootFilterDeleteProfileModal* pThis)
 {
     sub_00000001415F20C0(pThis);
-    Object_143F3B100_1 tLocal1;
+    D2StringStrc tLocal1;
     String_000000014005D040(&pThis->n2B8, sub_0000000143F38B10(pThis, &tLocal1));
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal1));
 #line 30 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterDeleteProfileModal.cpp"
     if (BC_VERIFY_TEXT(pThis->p2B0, "m_labelTextBox"))
     {
-        Object_143F3B100_2 tLocal2;
+        D2StringStrc tLocal2;
         sub_0000000140339830(&tLocal2);
         void* pLocal3 = c_str(&pThis->n2B8);
         void* pLocal4 = ((void*(*)(Object_140384160_in3B100))StrGetStringByKey)(Object_140384160_in3B100((void*)"DeleteProfileWarning"));
@@ -89,7 +60,7 @@ void sub_0000000143F3B100(LootFilterDeleteProfileModal* pThis)
         void* pLocal5 = pThis->p2B0;
         Object_143F3B100_3 tLocal6;
         ((sub_00000001403C03E0_Pair*)(&tLocal2))->Make(&tLocal6);
-        sub_00000001415D8460((Object_1415D8460_1*)pLocal5, &tLocal6);
+        sub_00000001415D8460((Object_140533780*)pLocal5, &tLocal6);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal2));
     }
 }
@@ -98,8 +69,8 @@ void sub_0000000143F3B100(LootFilterDeleteProfileModal* pThis)
 void sub_0000000143F3B270(LootFilterDeleteProfileModal* pThis, Object_143F3B270* pArg2)
 {
     Object_143F3B270* pLocal1 = pArg2;
-    Object_143F3B270_1 tLocal2;
-    Object_143F3B270_2 tLocal3;
+    Object_140365B90 tLocal2;
+    Object_140365B90 tLocal3;
     void* pLocal4;
     if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal3, (void*)"LootFilterModalMessage", (void*)22)) && (pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal2, (void*)"DeleteProfile", (void*)13))))
     {

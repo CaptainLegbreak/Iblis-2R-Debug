@@ -7,6 +7,7 @@
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 
@@ -14,7 +15,6 @@ struct Object_140355A80;
 struct Object_140356B90;
 struct Object_143F12BC0;
 struct Object_143F12BC0_1;
-struct Object_143F12BC0_2;
 struct Object_143F13230;
 struct Reported;
 struct TypeField;
@@ -34,10 +34,6 @@ struct Object_143F12BC0_1
     Object_143F12BC0_1() = default;
     Object_143F12BC0_1(int, int, int);
     long long _unk0x00[17];
-};
-struct Object_143F12BC0_2
-{
-    long long _unk0x00[36];
 };
 struct Object_143F13230
 {
@@ -88,8 +84,6 @@ Object_143F12BC0_1 sub_000000014035B680_Arg(void*, void*);   // 0x000000014035B6
 }
 
 
-
-
 // 0x0000000143F129F0
 void* sub_0000000143F129F0()
 {
@@ -116,7 +110,7 @@ void sub_0000000143F12BC0(PausePanel* pThis, Object_143F12BC0* pArg2)
     {
         if (sub_0000000140336790())
         {
-                Object_143F12BC0_2 tLocal2;
+                D2WidgetMessageStrc tLocal2;
             void* pLocal1 = ((void*(*)(Object_140355A80*, Object_143F12BC0_1, Object_143F12BC0_1))sub_0000000140355A80)((Object_140355A80*)(&tLocal2), By_12BC0::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), By_12BC0::sub_000000014035B680_Arg((void*)"ClosePanel", (void*)10));
             UISystem::Broadcast(sub_0000000140390D80(pLocal1, (void*)"UISwitcher"));
             ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal2));

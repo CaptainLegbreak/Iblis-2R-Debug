@@ -7,26 +7,18 @@
 #include "D2UI/Widgets.h"
 #include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Interface_140751500;
-struct Object_140381DA0;
-struct Object_140381DA0_1;
 struct Object_14069E5A0;
-struct Object_140751500_1;
-struct Object_140751500_2;
-struct Object_140751A20;
 struct Object_140751A20_1;
 struct Object_140751AF0_1;
 struct Object_140751AF0_2;
 struct Object_140751CD0;
 struct Object_140751CD0_1;
-struct Object_140752980;
-struct Object_140752980_1;
 struct Object_140752980_2;
-struct Object_140752980_3;
 struct Object_140752980_4;
-struct Object_140752D40;
 struct Object_1415B5BF0;
 struct Object_1415B7850;
 
@@ -40,19 +32,6 @@ struct Interface_140751500
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-};
-struct Object_140751500_1
-{
-    void* p00;                          // 0x00
-};
-struct Object_140751500_2
-{
-    float f00;                          // 0x00
-};
-struct Object_140751A20
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                  // 0x88
 };
 struct Object_140751A20_1
 {
@@ -96,31 +75,13 @@ struct Object_140751CD0_1
 {
     int n00;                            // 0x00
 };
-struct Object_140752980
-{
-    void* _unk0x00[3];
-};
-struct Object_140752980_1
-{
-    void* _unk0x00[3];
-};
 struct Object_140752980_2
 {
     char _unk0x00[0x1C];
 };
-struct Object_140752980_3
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
-};
 struct Object_140752980_4
 {
     char _unk0x00[0x1C];
-};
-struct Object_140752D40
-{
-    char _unk0x00[0x118];
-    unsigned char n118;                     // 0x118
 };
 struct Object_1415B5BF0
 {
@@ -143,7 +104,6 @@ extern char g_0000000149E8DBF8[];   // 0x0000000149E8DBF8
 extern char g_0000000145C8A5B0[];   // 0x0000000145C8A5B0
 
 
-
 static void* sub_0000000140751F60(float fArg1);
 
 extern "C" float floorf(float);
@@ -164,7 +124,7 @@ void sub_0000000140751500(ScrollOfInifussPanel* pThis)
         void* pLocal3 = (void*)TIME_GetNanoseconds();
         void* pLocal4 = sub_00000001403622E0((void*)100);
         void* pLocal5 = sub_000000014037A6E0(pLocal3, pThis->p190);
-        void* pLocal6 = ((Object_140751500_1*)sub_0000000140381DA0((Object_140381DA0_1*)(&pLocal5), (Object_140381DA0*)(&pLocal4)))->p00;
+        void* pLocal6 = ((Object_140381DA0*)sub_0000000140381DA0((Object_140381DA0*)(&pLocal5), (Object_140381DA0*)(&pLocal4)))->p00;
         pThis->p190 = pLocal3;
         if (pThis->n184 < 5)
         {
@@ -197,7 +157,7 @@ void sub_0000000140751500(ScrollOfInifussPanel* pThis)
                     unsigned long long nLocal15 = (long long)stone;
                     float fLocal16 = pThis->f170[nLocal15] + (float)sub_000000014068DAF0((long long)pLocal6, (long long)pLocal14);
                     float fLocal17 = 1.0f;
-                    float fLocal18 = ((Object_140751500_2*)sub_000000014060B0C0(&fLocal17, &fLocal16))->f00;
+                    float fLocal18 = ((Object_1403BE340*)sub_000000014060B0C0(&fLocal17, &fLocal16))->f00;
                     pThis->f170[stone] = fLocal18;
                     void* pLocal19 = (void*)((long long(&)[1])pThis->p1C0)[stone];
                     sub_000000014069E5A0((Object_14069E5A0*)pLocal19, fLocal18);
@@ -221,7 +181,7 @@ void sub_0000000140751500(ScrollOfInifussPanel* pThis)
 }
 
 // 0x0000000140751A20
-void sub_0000000140751A20(ScrollOfInifussPanel* pThis, Object_140751A20* pArg2)
+void sub_0000000140751A20(ScrollOfInifussPanel* pThis, Object_14069B370* pArg2)
 {
     unsigned char nLocal1 = 0;
     switch ((long long)sub_0000000140699710(&pArg2->n88))
@@ -321,15 +281,15 @@ void* sub_0000000140752980(void* pArg1, Object_140752980_2* pArg2, void* pArg3)
 {
     void* pLocal1 = pArg1;
     void* pLocal2 = pArg3;
-    Object_140752980 tLocal3;
+    Object_14040C970 tLocal3;
     sub_0000000140410880(pLocal1, &tLocal3, &pLocal2);
     void* pLocal4 = pArg1;
-    Object_140752980_1 tLocal5;
+    Object_14040C970_1 tLocal5;
     Object_140752980_2* pLocal6;
     if (sub_000000014040E4E0(&tLocal3, sub_00000001404106D0(pLocal4, &tLocal5)))
     {
         Object_140752980_2 tLocal7;
-        tLocal7 = *(Object_140752980_2*)sub_0000000140752B40(sub_000000014040E6D0(&((Object_140752980_3*)sub_000000014040E6A0(&tLocal3))->n08));
+        tLocal7 = *(Object_140752980_2*)sub_0000000140752B40(sub_000000014040E6D0(&((Object_14040C970_2*)sub_000000014040E6A0(&tLocal3))->n08));
         pLocal6 = &tLocal7;
     }
     else
@@ -343,7 +303,7 @@ void* sub_0000000140752980(void* pArg1, Object_140752980_2* pArg2, void* pArg3)
 }
 
 // 0x0000000140752D40
-void* sub_0000000140752D40(Object_140752D40* pThis, void* pArg2)
+void* sub_0000000140752D40(D2WidgetMessageStrc* pThis, void* pArg2)
 {
     pThis->n118 = 0;
     ((void*(*)(void*, void*, int))sub_0000000141599C20)(pThis, pArg2, 28);

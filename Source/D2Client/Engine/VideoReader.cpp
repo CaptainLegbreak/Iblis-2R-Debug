@@ -3,9 +3,9 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Client/EnginePrivate.h"
+#include "D2Client/Types.h"
 
 
-struct D2VideoReaderStrc;
 struct Holder;
 struct Interface_143EC6F10;
 struct Interface_143EC6F10_1;
@@ -14,19 +14,9 @@ struct Interface_143EC7320_1;
 struct Interface_143EC7320_2;
 struct Object_14033A3B0;
 struct Object_1419A8F70_1;
-struct Object_1419A9070_2;
-struct Object_1419A91F0;
-struct Object_143EC6F10;
-struct Object_143EC6F10_1;
-struct Object_143EC6F10_2;
 struct Object_143EC6F10_3;
-struct Object_143EC6F10_4;
-struct Object_143EC6F10_5;
-struct Object_143EC6F10_6;
-struct Object_143EC7200;
 struct Object_143EC7240;
 struct Object_143EC7240_1;
-struct Object_143EC7320;
 struct Object_143EC7320_1;
 struct Object_143EC7320_3;
 struct Object_143EC7320_4;
@@ -45,15 +35,6 @@ struct Object_143EC7240
     void* p00;                              // 0x00
     int n08;                                // 0x08
     int n0C;                                // 0x0C
-};
-struct D2VideoReaderStrc
-{
-    char _unk0x00[0x8];
-    sub_00000001419A91C0_Object* p08;       // 0x08
-    int n10;                                // 0x10
-    char _unk0x14[0x4];
-    Object_143EC7240_1 t18;                 // 0x18
-    Object_143EC7240 t28;                   // 0x28
 };
 struct Holder
 {
@@ -100,61 +81,12 @@ struct Interface_143EC7320_2
     virtual void vf3();
     virtual void vf4(Temp);
 };
-struct Object_143EC6F10
-{
-    void* _unk0x00[2];
-};
-struct Object_143EC6F10_1
-{
-    char _unk0x00[0x8];
-    Object_143EC6F10_4* p08;            // 0x08
-    int n10;                            // 0x10
-    char _unk0x14[0x4];
-    unsigned char n18;                  // 0x18
-    char _unk0x19[0xF];
-    void* p28;                          // 0x28
-    int n30;                            // 0x30
-    unsigned int n34;                   // 0x34
-    void* p38;                          // 0x38
-};
-struct Object_143EC6F10_2
-{
-    long long _unk0x00[2];
-};
 struct Object_143EC6F10_3
 {
     char _unk0x00[0x28];
     void* p28;                          // 0x28
 };
-struct Object_143EC6F10_4
-{
-    Object_143EC6F10_3* p00;            // 0x00
-};
-struct Object_143EC6F10_5
-{
-    unsigned int n00;                   // 0x00
-};
-struct Object_143EC6F10_6
-{
-    long long _unk0x00[2];
-};
-struct Object_143EC7200
-{
-    void* p00;                          // 0x00
-};
    // eight bytes passed as an object
-struct Object_143EC7320
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
-    int n10;                            // 0x10
-    char _unk0x14[0x4];
-    void* p18;                          // 0x18
-    char _unk0x20[0x8];
-    void* p28;                          // 0x28
-    char _unk0x30[0x8];
-    void* p38;                          // 0x38
-};
 struct Object_143EC7320_1
 {
     long long _unk0x00[2];
@@ -181,13 +113,10 @@ extern char g_00000001489B0648[];   // 0x00000001489B0648
 extern char g_0000000145DD40A0[];   // 0x0000000145DD40A0
 
 
-
-
-
 // 0x0000000143EC6F10
-void VideoReader_FlipBuffers(Object_143EC6F10_1* pArg1, unsigned char nArg2)
+void VideoReader_FlipBuffers(D2VideoReaderStrc* pArg1, unsigned char nArg2)
 {
-    Object_143EC6F10 tLocal1;
+    Object_140349500 tLocal1;
     ZoneScoped((Object_14033A3B0*)(&tLocal1), g_00000001489B0928, 1);
     if (pArg1->p38)
     {
@@ -207,52 +136,52 @@ void VideoReader_FlipBuffers(Object_143EC6F10_1* pArg1, unsigned char nArg2)
         nLocal4 = pArg1->n10;
     }
     pArg1->n30 = (int)((Interface_143EC6F10*)pArg1->p08)->vf5();
-    pArg1->n34 = ((Object_143EC6F10_5*)Min(g_00000001489B0648, &nLocal4))->n00;
+    pArg1->n34 = (*(unsigned int*)&((Object_1403426F0_3*)Min(g_00000001489B0648, &nLocal4))->n00);
     if (nArg2)
     {
-        Object_143EC6F10_6 tLocal5 = {};
+        Object_143EC6F10_2 tLocal5 = {};
         *(Object_143EC6F10_2*)(&pArg1->p38) = *(Object_143EC6F10_2*)(&tLocal5);
         FReadFile((Object_1419A8F70_1*)pArg1->p08, pArg1->p28, (void*)(unsigned long long)pArg1->n34, 0);
     }
     else
     {
-        *(Object_143EC6F10_2*)(&pArg1->p38) = sub_00000001419A9070((Object_1419A9070_2*)pArg1->p08, pArg1->p28, (void*)(unsigned long long)pArg1->n34, 2, 0);
+        *(Object_143EC6F10_2*)(&pArg1->p38) = sub_00000001419A9070((Object_1419A91F0*)pArg1->p08, pArg1->p28, (void*)(unsigned long long)pArg1->n34, 2, 0);
     }
     sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x0000000143EC7200
-void sub_0000000143EC7200(Object_143EC7200* pArg1)
+void sub_0000000143EC7200(Object_14103D930* pArg1)
 {
     pArg1->p00 = g_0000000145DD40A0;
-    sub_0000000143EC7320((Object_143EC7320*)pArg1);
+    sub_0000000143EC7320((Object_14103D930*)pArg1);
     sub_000000014103DC30(pArg1);
 }
 
 // 0x0000000143EC7240
 unsigned char sub_0000000143EC7240(D2VideoReaderStrc* pArg1, void* pArg2)
 {
-    pArg1->p08 = (sub_00000001419A91C0_Object*)FOpenFile(pArg2, 1);
-    if (!pArg1->p08)
+    (*(sub_00000001419A91C0_Object **)&pArg1->p08) = (sub_00000001419A91C0_Object*)FOpenFile(pArg2, 1);
+    if (!((sub_00000001419A91C0_Object *)pArg1->p08))
         return 0;
-    pArg1->n10 = sub_00000001419A91C0(pArg1->p08);
+    pArg1->n10 = sub_00000001419A91C0(((sub_00000001419A91C0_Object *)pArg1->p08));
     Object_143EC7240 tLocal1;
     tLocal1.p00 = nullptr;
     tLocal1.n08 = 0;
     tLocal1.n0C = 0;
-    pArg1->t28 = tLocal1;
+    (*(Object_143EC7240*)&pArg1->p28) = tLocal1;
     Object_143EC7240_1 tLocal2;
     tLocal2.p00 = nullptr;
     tLocal2.n08 = 0;
     tLocal2.n0C = 0;
-    pArg1->t18 = tLocal2;
-    VideoReader_FlipBuffers((Object_143EC6F10_1*)pArg1, 1);
-    VideoReader_FlipBuffers((Object_143EC6F10_1*)pArg1, 0);
+    (*(Object_143EC7240_1*)&pArg1->n18) = tLocal2;
+    VideoReader_FlipBuffers((D2VideoReaderStrc*)pArg1, 1);
+    VideoReader_FlipBuffers((D2VideoReaderStrc*)pArg1, 0);
     return 1;
 }
 
 // 0x0000000143EC7320
-void sub_0000000143EC7320(Object_143EC7320* pArg1)
+void sub_0000000143EC7320(Object_14103D930* pArg1)
 {
     if (pArg1->p38)
     {

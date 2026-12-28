@@ -6,24 +6,17 @@
 #include "D2UI/Widgets.h"
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
 struct Interface_143F93C30;
 struct LootFilterString;
 struct Object_140355A80;
-struct Object_140355A80_3;
-struct Object_140355A80_4;
 struct Object_140356B90;
 struct Object_14057EBF0_2;
-struct Object_1415D8460_1;
 struct Object_143F93B40;
-struct Object_143F93C30_1;
 struct Object_143F93C30_2;
-struct Object_143F93C30_3;
-struct Object_143F93C30_4;
-struct Object_143F93C30_5;
-struct Object_143F93C30_6;
 struct Object_143F942A0;
 struct sub_00000001403C03E0_Pair;
 struct sub_00000001415F2B80_Object;
@@ -57,10 +50,6 @@ struct Object_143F93B40
     virtual void Slot9(int);
     virtual void Slot10(int);
 };
-struct Object_143F93C30_1
-{
-    long long _unk0x00[6];
-};
 struct Object_143F93C30_2
 {
     void* _unk0x00[2];
@@ -84,22 +73,6 @@ struct Object_143F93C30_2
     unsigned short _unk0x1B2;
     int _unk0x1B4;
     void* _unk0x1B8[17];
-};
-struct Object_143F93C30_3
-{
-    long long _unk0x00[17];
-};
-struct Object_143F93C30_4
-{
-    long long _unk0x00[18];
-};
-struct Object_143F93C30_5
-{
-    long long _unk0x00[18];
-};
-struct Object_143F93C30_6
-{
-    long long _unk0x00[36];
 };
 struct Object_143F942A0
 {
@@ -126,9 +99,6 @@ struct sub_00000001415F2B80_Object
 
 extern void* g_00000001489D5C10;   // 0x00000001489D5C10
 extern char g_00000001489D5CE0[];   // 0x00000001489D5CE0
-
-
-
 
 
 // 0x0000000143F93B40
@@ -183,14 +153,14 @@ void sub_0000000143F93C30(EndGameTimerPanel* pThis)
             if (pThis->p168 && sub_000000014040F370(pThis->p168))
             {
                 void* pLocal12 = sub_000000014037A6E0(pLocal4, pLocal1);
-                Object_143F93C30_1 tLocal13;
+                Object_140348EF0 tLocal13;
                 sub_0000000140339830(&tLocal13);
                 void* pLocal14 = pThis->p168;
                 void* pLocal15 = bcToSeconds(pLocal12);
                 void* pLocal16 = c_str(&pThis->n178);
                 void* pLocal17 = sub_00000001404109E0(&tLocal13, pLocal16, pLocal15);
                 ((sub_00000001403C03E0_Pair*)pLocal17)->Make(&tLocal18);
-                sub_00000001415D8460((Object_1415D8460_1*)pLocal14, &tLocal18);
+                sub_00000001415D8460((Object_140533780*)pLocal14, &tLocal18);
                 ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal13));
             }
         }
@@ -198,14 +168,14 @@ void sub_0000000143F93C30(EndGameTimerPanel* pThis)
         {
             sub_00000001404871B0(5);
             sub_0000000140348680(0);
-            Object_143F93C30_4 tLocal19;
-            *(Object_143F93C30_3*)(&tLocal18.n10) = *(Object_143F93C30_3*)sub_000000014035B680_Arg(&tLocal19, (void*)"ClosePanel", (void*)10);
-            Object_143F93C30_5 tLocal20;
-            *(Object_143F93C30_3*)(&tLocal18.n98) = *(Object_143F93C30_3*)sub_000000014035B680_Arg(&tLocal20, (void*)"PanelManager", (void*)12);
-            *(Object_143F93C30_3*)(&tLocal18.n120) = *(Object_143F93C30_3*)(&tLocal18.n10);
-            *(Object_143F93C30_3*)(&tLocal18.n1B0) = *(Object_143F93C30_3*)(&tLocal18.n98);
-            Object_143F93C30_6 tLocal22;
-            void* pLocal21 = ((void*(*)(Object_140355A80*, Object_140355A80_3*, Object_140355A80_4*))sub_0000000140355A80)((Object_140355A80*)(&tLocal22), (Object_140355A80_3*)(&tLocal18.n1B0), (Object_140355A80_4*)(&tLocal18.n120));
+            Object_140365B90 tLocal19;
+            *(Object_143ECE520*)(&tLocal18.n10) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal19, (void*)"ClosePanel", (void*)10);
+            Object_140365B90 tLocal20;
+            *(Object_143ECE520*)(&tLocal18.n98) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal20, (void*)"PanelManager", (void*)12);
+            *(Object_143ECE520*)(&tLocal18.n120) = *(Object_143ECE520*)(&tLocal18.n10);
+            *(Object_143ECE520*)(&tLocal18.n1B0) = *(Object_143ECE520*)(&tLocal18.n98);
+            D2WidgetMessageStrc tLocal22;
+            void* pLocal21 = ((void*(*)(Object_140355A80*, Object_143ECE520*, Object_143ECE520*))sub_0000000140355A80)((Object_140355A80*)(&tLocal22), (Object_143ECE520*)(&tLocal18.n1B0), (Object_143ECE520*)(&tLocal18.n120));
             UISystem::Broadcast(sub_0000000140390D80(pLocal21, (void*)"EndGameTimerPanel"));
             sub_0000000140356B90((Object_140356B90*)(&tLocal22));
         }

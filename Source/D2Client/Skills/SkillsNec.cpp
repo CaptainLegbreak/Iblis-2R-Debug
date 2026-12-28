@@ -8,16 +8,13 @@
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Client/SkillsPrivate.h"
+#include "D2Client/Types.h"
 
 
-struct Object_14061AB90;
-struct Object_1407074A0;
 struct Object_1407074A0_1;
 struct Object_14089A7F0;
-struct Object_14089A7F0_1;
 struct Object_14089A7F0_2;
 struct Object_14089A7F0_3;
-struct Object_14089A7F0_4;
 struct Object_14089A7F0_5;
 struct Object_14089A7F0_6;
 struct Object_14089A7F0_7;
@@ -33,23 +30,6 @@ struct Object_14089A7F0
     unsigned short a140[16];
     short n160;                         // 0x160
 };
-struct Object_14089A7F0_1
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x4];
-    void* p08;                          // 0x08
-    void* p10;                          // 0x10
-    char _unk0x18[0x8];
-    int n20;                            // 0x20
-    int n24;                            // 0x24
-    int n28;                            // 0x28
-    int n2C;                            // 0x2C
-    int n30;                            // 0x30
-    char _unk0x34[0x8];
-    int n3C;                            // 0x3C
-    int n40;                            // 0x40
-    char _unk0x44[0x5C];
-};
 struct Object_14089A7F0_2
 {
     char _unk0x00[0x4];
@@ -58,12 +38,6 @@ struct Object_14089A7F0_2
 struct Object_14089A7F0_3
 {
     long long _unk0x00[8];
-};
-struct Object_14089A7F0_4
-{
-    char _unk0x00[0x3A];
-    unsigned short a3A[33];
-    int a7C[1];
 };
 struct Object_14089A7F0_5
 {
@@ -83,8 +57,6 @@ struct Object_14089B130
     char _unk0x00[0xC];
     unsigned char n0C;                      // 0x0C
 };
-
-
 
 
 static int sub_000000014089B320(UNIT* pArg1, int nArg2, int nArg3, int nArg4);
@@ -273,7 +245,7 @@ int sub_000000014089A7F0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5
         return 0;
     }
     UNITS_SetUnitFlag40((UNIT*)pArg1, 1);
-    Object_14089A7F0_1 tLocal5;
+    Object_14061AB90 tLocal5;
     sub_000000014057F5D0((Object_14057F5D0*)((D2MissileStrc*)(&tLocal5)));
     memset(&tLocal5, 0, 152);
     tLocal5.n00 = 0x2021;
@@ -287,12 +259,12 @@ int sub_000000014089A7F0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5
     tLocal5.n40 = nArg3;
     tLocal5.n20 = nLocal3;
     Object_14089A7F0_3 tLocal8 = {};
-    Object_14089A7F0_4* pLocal6 = (Object_14089A7F0_4*)((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal1, nLocal3));
+    Object_14061DA60* pLocal6 = (Object_14061DA60*)((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal1, nLocal3));
     if (pLocal4->a04[1] & ((int*)gdwBitMasks)[2])
     {
         void* pLocal7 = sub_000000014089BF10(&tLocal8);
         void* pLocal9 = sub_000000014089BF00(&tLocal8);
-        sub_00000001407074A0(pArg1, (Object_1407074A0*)(&tLocal5), 0, 1, (Object_1407074A0_1*)pLocal9, pLocal7);
+        sub_00000001407074A0(pArg1, (Object_14061AB90*)(&tLocal5), 0, 1, (Object_1407074A0_1*)pLocal9, pLocal7);
     }
     else
     {
@@ -300,22 +272,22 @@ int sub_000000014089A7F0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5
         {
             void* pLocal10 = sub_000000014089BF10(&tLocal8);
             void* pLocal11 = sub_000000014089BF00(&tLocal8);
-            sub_00000001407074A0(pArg1, (Object_1407074A0*)(&tLocal5), 3, 3, (Object_1407074A0_1*)pLocal11, pLocal10);
+            sub_00000001407074A0(pArg1, (Object_14061AB90*)(&tLocal5), 3, 3, (Object_1407074A0_1*)pLocal11, pLocal10);
             if ((short)pLocal6->a3A[0] > 0 && (short)pLocal6->a3A[0] < DataTablesGetNumMissileStats(nLocal1))
             {
                 tLocal5.n20 = (short)pLocal6->a3A[0];
-                sub_00000001407074A0(pArg1, (Object_1407074A0*)(&tLocal5), 2, 4, 0, 0);
+                sub_00000001407074A0(pArg1, (Object_14061AB90*)(&tLocal5), 2, 4, 0, 0);
             }
         }
         else
         {
             void* pLocal12 = sub_000000014089BF10(&tLocal8);
             void* pLocal13 = sub_000000014089BF00(&tLocal8);
-            sub_00000001407074A0(pArg1, (Object_1407074A0*)(&tLocal5), 2, 2, (Object_1407074A0_1*)pLocal13, pLocal12);
+            sub_00000001407074A0(pArg1, (Object_14061AB90*)(&tLocal5), 2, 2, (Object_1407074A0_1*)pLocal13, pLocal12);
             if ((short)pLocal6->a3A[1] > 0 && (short)pLocal6->a3A[1] < DataTablesGetNumMissileStats(nLocal1))
             {
                 tLocal5.n20 = (short)pLocal6->a3A[1];
-                sub_00000001407074A0(pArg1, (Object_1407074A0*)(&tLocal5), 1, 3, 0, 0);
+                sub_00000001407074A0(pArg1, (Object_14061AB90*)(&tLocal5), 1, 3, 0, 0);
             }
         }
     }

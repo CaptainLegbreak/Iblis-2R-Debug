@@ -8,6 +8,7 @@
 #include "D2UI/UISystem.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/BVTPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Class_1408155F0_Table_1407F3250;
@@ -19,8 +20,6 @@ struct Empty;
 struct Empty_1407E7930;
 struct Interface_1407EFDA0;
 struct Name_1407E57E0;
-struct Object_1407E5060;
-struct Object_1407E5A10;
 struct Object_1407E7030;
 struct Object_1407E7430;
 struct Object_1407E7830;
@@ -31,7 +30,6 @@ struct Object_1407E8050;
 struct Object_1407E8360;
 struct Object_1407E8470;
 struct Object_1407EBD40;
-struct Object_1407EBD40_1;
 struct Object_1407EC7C0;
 struct Object_1407F0190;
 struct Object_1407F0270;
@@ -39,7 +37,6 @@ struct Object_1407F06E0;
 struct Object_1407F1B30;
 struct Object_142A48110;
 struct Temp_140386350;
-struct Test_1407E57E0;
 struct Value_1407E7F40;
 struct sub_0000000140383FB0_Arg;
 struct sub_0000000149E8DDA0_Static;
@@ -122,13 +119,12 @@ struct Name_1407E57E0
 {
     long long _unk0x00[68];
 };
-struct Object_1407E5060
+struct Object_1407EBD40
 {
-    void* _unk0x00[3];
-};
-struct Object_1407E5A10
-{
-    void* _unk0x00[3];
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    unsigned char n10;                      // 0x10
+    char _unk0x11[0x7];
 };
 struct Object_1407E7030
 {
@@ -184,17 +180,6 @@ struct Object_1407E8470
     Object_1407E8470(const Object_1407E8470&);
     void* _unk0x00[5];
 };
-struct Object_1407EBD40
-{
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-    unsigned char n10;                  // 0x10
-    char _unk0x11[0x7];
-};
-struct Object_1407EBD40_1
-{
-    long long _unk0x00[3];
-};
 struct Object_1407EC7C0
 {
     char _unk0x00[0x8];
@@ -226,10 +211,6 @@ struct Temp_140386350
     ~Temp_140386350();   // 0x0000000140386350
     void* _unk0x00[1];
 };
-struct Test_1407E57E0
-{
-    void* _unk0x00[3];
-};
 struct Value_1407E7F40
 {
     Value_1407E7F40(void*);   // 0x00000001407EDD40
@@ -247,7 +228,6 @@ struct sub_0000000149E8DDA0_Static
     ~sub_0000000149E8DDA0_Static();   // 0x000000014076A100
     void* _unk0x00[1];
 };
-
 
 
 void sub_0000000140768EF0(void*, std::initializer_list<Element_1403D49E0>, void*);   // 0x0000000140768EF0
@@ -275,7 +255,7 @@ void sub_00000001407F1B30(Object_1407F1B30* pArg1, void* pArg2);
 // 0x00000001407E5060
 void sub_00000001407E5060()
 {
-    Object_1407E5060 tLocal1;
+    Object_140756E30 tLocal1;
     unsigned char nLocal2;
     sub_0000000140768EF0(&tLocal1, std::initializer_list<Element_1403D49E0>{ Element_1403D49E0(Object_1407E7830(Empty{}), (void*)3000), Element_1403D49E0(Object_1407E7030(Empty{}), (void*)3000), Element_1403D49E0(Object_1407E7430(Empty{}), (void*)3000) }, sub_00000001407680E0(&nLocal2));
     sub_00000001408CD280(&tLocal1);
@@ -291,7 +271,7 @@ void sub_00000001407E57E0()
     sub_00000001404109E0(&tName, (void*)"monster player %i", 5);
     int nResult2;
     int nResult3;
-    Test_1407E57E0 tTest;
+    Object_140756E30 tTest;
     unsigned char nAllocator;
     ((Class_1408155F0_Table_1407F3250*)(&tTest))->Table_1407F3250(std::initializer_list<Element_1408D0170>{
         Element_1408D0170(Object_1407E7930(Empty_1407E7930{}), (void*)3000),
@@ -306,7 +286,7 @@ void sub_00000001407E57E0()
 // 0x00000001407E5A10
 void sub_00000001407E5A10()
 {
-    Object_1407E5A10 tLocal1;
+    Object_140756E30 tLocal1;
     unsigned char nLocal2;
     ((void(*)(void*, std::initializer_list<Element_1403D49E0_inE5A10>, void*))sub_0000000140768EF0)(&tLocal1, std::initializer_list<Element_1403D49E0_inE5A10>{ Element_1403D49E0_inE5A10(Object_1407E7D30(Empty{}), (void*)3000), Element_1403D49E0_inE5A10(Object_1407E8050(Empty{}), (void*)3000) }, sub_00000001407680E0(&nLocal2));
     sub_00000001408CD280(&tLocal1);
@@ -328,7 +308,7 @@ void* sub_00000001407EBD40(void* pArg1)
     tLocal1.p00 = (void*)0x220;
     tLocal1.p08 = (void*)8;
     tLocal1.n10 = 1;
-    *(Object_1407EBD40_1*)pArg1 = *(Object_1407EBD40_1*)(&tLocal1);
+    *(Object_1407EBD40*)pArg1 = *(Object_1407EBD40*)(&tLocal1);
     return pArg1;
 }
 

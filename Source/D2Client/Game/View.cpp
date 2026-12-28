@@ -4,33 +4,22 @@
 // iblis: std:c++17
 #include "D2Common/CmnRand.h"
 #include "D2Client/GamePrivate.h"
+#include "D2Client/Types.h"
 
 
 struct IAllocator_415AEB00;
 struct Interface_14048DB20;
 struct Object_14048D930;
 struct Object_14048DB20;
-struct Object_14048DB20_1;
-struct Object_14048DB20_2;
 struct Object_14048DCC0;
 struct Object_14048DD40;
 struct Object_14048DD40_1;
-struct Object_14048DD40_2;
-struct Object_14048DE90;
-struct Object_14048DFB0;
-struct Object_14048E050;
 struct Object_14048E100;
-struct Object_14048E240;
-struct Object_14048E2F0;
-struct Object_14048E870;
 struct Object_14048E9B0;
 struct Object_14048E9B0_1;
-struct Object_14048EB50;
 struct Object_14048EB50_1;
 struct Object_14048F120;
-struct Object_14048F120_1;
 struct Object_140511FB0_1;
-struct Object_140711A60;
 struct Object_140716760;
 struct Object_140A3EBC0;
 struct Object_143EAE380;
@@ -46,29 +35,20 @@ struct Interface_14048DB20
     virtual void vf0();
     virtual void* vf1(int, int);
 };
+struct Object_14048E9B0
+{
+    void* _unk0x00[2];
+};
 struct Object_14048D930
 {
     void* _unk0x00[2];
 };
 struct Object_14048DB20
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-};
-struct Object_14048DB20_1
-{
-    long long _unk0x00[2];
-};
-struct Object_14048DB20_2
-{
-    int n00;                            // 0x00
-    unsigned char n04;                  // 0x04
-    char _unk0x05[0x2B];
-    void* p30;                          // 0x30
-    void* p38;                          // 0x38
-    void* p40;                          // 0x40
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
 };
 struct Object_14048DCC0
 {
@@ -92,69 +72,16 @@ struct Object_14048DD40_1
 {
     long long _unk0x00[2];
 };
-struct Object_14048DD40_2
-{
-    char _unk0x00[0x4];
-    unsigned char n04;                  // 0x04
-    char _unk0x05[0xF];
-    int n14;                            // 0x14
-    int n18;                            // 0x18
-    int n1C;                            // 0x1C
-};
-struct Object_14048DE90
-{
-    char _unk0x00[0x4];
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    int n10;                                // 0x10
-};
-struct Object_14048DFB0
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x20];
-    int n24;                            // 0x24
-    int n28;                            // 0x28
-};
-struct Object_14048E050
-{
-    char _unk0x00[0x24];
-    int n24;                                // 0x24
-    int n28;                                // 0x28
-};
 struct Object_14048E100
 {
     char _unk0x00[0x24];
     int n24;                                // 0x24
     int n28;                                // 0x28
 };
-struct Object_14048E240
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x8];
-    int n0C;                                // 0x0C
-    int n10;                                // 0x10
-};
-struct Object_14048E2F0
-{
-    void* _unk0x00[3];
-};
-struct Object_14048E870
-{
-    void* _unk0x00[2];
-};
-struct Object_14048E9B0
-{
-    void* _unk0x00[2];
-};
 struct Object_14048E9B0_1
 {
     unsigned char an00[1];                  // 0x00
     char _unk0x01[0xFF];
-};
-struct Object_14048EB50
-{
-    void* _unk0x00[2];
 };
 struct Object_14048EB50_1
 {
@@ -163,14 +90,6 @@ struct Object_14048EB50_1
 struct Object_14048F120
 {
     long long _unk0x00[34];
-};
-struct Object_14048F120_1
-{
-    int n00;                            // 0x00
-    int _unk0x04;
-    void* _unk0x08[7];
-    void* p40;                          // 0x40
-    void* _unk0x48[3];
 };
 struct Object_140716760
 {
@@ -227,7 +146,6 @@ extern char g_0000000149D5AC10[];   // 0x0000000149D5AC10
 extern char g_0000000149D5AC38[];   // 0x0000000149D5AC38
 extern int g_0000000149D5B90C;   // 0x0000000149D5B90C
 extern unsigned char g_0000000149D5B910;   // 0x0000000149D5B910
-
 
 
 static void* sub_000000014048E870(void* pArg1, int nArg2, int nArg3);
@@ -294,19 +212,19 @@ void* sub_000000014048DB20()
     sub_0000000140490EA0(g_0000000149D59E90) || (_wassert(L"sgpGouraudTblY", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\View.cpp", 249), 0);
     sub_0000000140490EA0(g_0000000149D59E98) || (_wassert(L"sgpGouraudTblXVal", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\View.cpp", 250), 0);
     void* pLocal2 = sub_00000001436E8960();
-    Object_14048DB20_2* pLocal1 = (Object_14048DB20_2*)((Interface_14048DB20*)pLocal2)->vf1(0x17778, 16);
+    Object_14048DE90* pLocal1 = (Object_14048DE90*)((Interface_14048DB20*)pLocal2)->vf1(0x17778, 16);
     Object_14048DB20 tLocal3;
     tLocal3.n00 = 0;
     tLocal3.n04 = 0;
     tLocal3.n08 = 0;
     tLocal3.n0C = 0;
-    *(Object_14048DB20_1*)(&pLocal1->n04) = *(Object_14048DB20_1*)(&tLocal3);
+    *(Object_14048DB20*)(&pLocal1->n04) = *(Object_14048DB20*)(&tLocal3);
     pLocal1->n00 = 0;
     pLocal1->p30 = sub_0000000140491170(g_0000000149D59E88);
     pLocal1->p38 = sub_0000000140491150(g_0000000149D59E90);
     pLocal1->p40 = sub_0000000140491150(g_0000000149D59E98);
     sub_00000001407143E0();
-    sub_0000000140711A60((Object_140711A60*)pLocal1);
+    sub_0000000140711A60((Object_14048DE90*)pLocal1);
     sub_000000014048E1E0((int*)pLocal1);
     g_0000000149D59E24 = 0;
     return pLocal1;
@@ -329,7 +247,7 @@ void VIEW_SetViewRects(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5)
     {
         return;
     }
-    Object_14048DD40_2* pLocal1 = (Object_14048DD40_2*)pArg1;
+    Object_14048DE90* pLocal1 = (Object_14048DE90*)pArg1;
     Object_14048DD40 tLocal2;
     tLocal2.n08 = nArg2;
     tLocal2.n0C = nArg3;
@@ -370,7 +288,7 @@ void sub_000000014048DE90(Object_14048DE90* pArg1, int* pArg2, int* pArg3, int* 
 void sub_000000014048DFB0(void* pArg1, int nArg2, int nArg3)
 {
     pArg1 || (_wassert(L"hView", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\View.cpp", 372), 0);
-    Object_14048DFB0* pLocal1 = (Object_14048DFB0*)pArg1;
+    Object_14048DE90* pLocal1 = (Object_14048DE90*)pArg1;
     if (pLocal1->n24 == nArg2 && pLocal1->n28 == nArg3)
     {
         return;
@@ -381,10 +299,10 @@ void sub_000000014048DFB0(void* pArg1, int nArg2, int nArg3)
 }
 
 // 0x000000014048E050
-void sub_000000014048E050(Object_14048E050* pArg1, int* pArg2, int* pArg3)
+void sub_000000014048E050(Object_14048DE90* pArg1, int* pArg2, int* pArg3)
 {
     (void)(pArg1 || (_wassert((wchar_t const*)L"hView", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\View.cpp", 393), 0));
-    Object_14048E050* pLocal1 = pArg1;
+    Object_14048DE90* pLocal1 = pArg1;
     (void)(pArg2 || (_wassert((wchar_t const*)L"plLeft", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\View.cpp", 396), 0));
     (void)(pArg3 || (_wassert((wchar_t const*)L"plTop", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\View.cpp", 397), 0));
     *pArg2 = pLocal1->n24;
@@ -412,13 +330,13 @@ void sub_000000014048E1E0(int* pArg1)
 }
 
 // 0x000000014048E240
-void sub_000000014048E240(Object_14048E240* pArg1, int nArg2)
+void sub_000000014048E240(Object_14048DE90* pArg1, int nArg2)
 {
     (void)(pArg1 || (_wassert((wchar_t const*)L"hView", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\View.cpp", 425), 0));
-    Object_14048E240* pLocal1 = pArg1;
+    Object_14048DE90* pLocal1 = pArg1;
     if (pLocal1->n0C == 0 && pLocal1->n10 == 0)
         return;
-    sub_0000000140711B50((Object_140711B50*)pLocal1, nArg2);
+    sub_0000000140711B50((Object_14048DE90*)pLocal1, nArg2);
     if (g_0000000149D59E00)
     {
         g_0000000149D59E00 = 0;
@@ -431,7 +349,7 @@ void sub_000000014048E240(Object_14048E240* pArg1, int nArg2)
 // 0x000000014048E2F0
 void ViewDraw2(Object_140716760* pArg1)
 {
-    Object_14048E2F0 tLocal1;
+    Object_140370600 tLocal1;
     ((float(*)(void*, void*, unsigned char))ZoneScoped)(&tLocal1, g_0000000145BF4858, 1);
     Object_140716760* pLocal2 = pArg1;
     if (pLocal2->n0C == 0 && pLocal2->n10 == 0)
@@ -562,7 +480,7 @@ void sub_000000014048E820()
 // 0x000000014048E870
 static void* sub_000000014048E870(void* pArg1, int nArg2, int nArg3)
 {
-    Object_14048E870 tLocal1;
+    Object_14048D930 tLocal1;
     sub_00000001404909C0(&tLocal1, (void*)(unsigned long long)(unsigned int)(nArg2 * nArg2 * nArg3 + 3));
     unsigned char* pLocal2 = (unsigned char*)sub_0000000140491150(&tLocal1);
     for (unsigned int nLocal3 = 0; nLocal3 < nArg2; ++nLocal3)
@@ -616,7 +534,7 @@ static void* sub_000000014048E9B0(void* pArg1, int nArg2, int nArg3)
 // 0x000000014048EB50
 static void* sub_000000014048EB50(void* pArg1, unsigned int nArg2, unsigned int nArg3)
 {
-    Object_14048EB50 tLocal1;
+    Object_14048E9B0 tLocal1;
     ((void*(*)(void*, void*))sub_0000000140490A50)(&tLocal1, (void*)(unsigned long long)(nArg2 * nArg2 * nArg3));
     Object_14048EB50_1* pLocal2 = (Object_14048EB50_1*)sub_0000000140491170(&tLocal1);
     unsigned int nLocal3 = 0;
@@ -767,7 +685,7 @@ static void VIEW_DrawSummitBackdrop(void* pArg1)
         sub_0000000140490970(&tLocal5, (void*)"data\\global\\ui\\cloud01");
         g_0000000149D59EC8 = sub_0000000143EABFD0(&tLocal5);
     }
-    Object_14048F120_1 tLocal6 = {};
+    Object_140494310 tLocal6 = {};
     if (g_0000000149D59EC0)
     {
         tLocal6.p40 = g_0000000149D59EC0;

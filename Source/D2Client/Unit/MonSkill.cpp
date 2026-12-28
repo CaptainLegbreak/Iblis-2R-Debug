@@ -5,21 +5,7 @@
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/UnitPrivate.h"
-
-
-struct Object_1408C6710_1;
-
-
-struct Object_1408C6710_1
-{
-    char _unk0x00[0x44];
-    int n44;                                // 0x44
-    int n48;                                // 0x48
-    int n4C;                                // 0x4C
-    int n50;                                // 0x50
-};
-
-
+#include "D2Client/Types.h"
 
 
 
@@ -31,7 +17,7 @@ int sub_00000001408C6710(UNIT* pArg1, int nArg2)
     D2MonStatsTxt* pLocal2 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\MonSkill.cpp", 52)));
     if (!pLocal2)
         return 0;
-    Object_1408C6710_1* pLocal3 = (Object_1408C6710_1*)DATATBLS_GetMonSoundsTxtRecordFromSoundId(nLocal1, pLocal2->n48);
+    Object_1404B0050* pLocal3 = (Object_1404B0050*)DATATBLS_GetMonSoundsTxtRecordFromSoundId(nLocal1, pLocal2->n48);
     if (!pLocal3)
         return 0;
     int nLocal4 = 0;

@@ -5,10 +5,10 @@
 #include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/BVTPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Object_140756490;
-struct Object_140756560;
 struct Object_140756940;
 struct sub_0000000140383FB0_Arg;
 
@@ -17,11 +17,6 @@ struct Object_140756490
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
-};
-struct Object_140756560
-{
-    float f00;                              // 0x00
-    float f04;                              // 0x04
 };
 struct Object_140756940
 {
@@ -34,10 +29,6 @@ struct sub_0000000140383FB0_Arg
     sub_0000000140383FB0_Arg(const sub_0000000140383FB0_Arg&);
     char _unk0x00[0x118];
 };
-
-
-
-
 
 
 // 0x0000000140756110
@@ -165,7 +156,7 @@ void sub_0000000140756490(int nArg1, int nArg2, int nArg3)
 bool sub_0000000140756560(int nArg1)
 {
     UNIT* pLocal1 = UnitGetControl(UnitGetControlIndex());
-    Object_140756560 tLocal2;
+    Object_1403F4490 tLocal2;
     sub_0000000140391BE0(pLocal1, (D2ScreenPosStrc*)(&tLocal2));
     return ((bool(*)(int, int, int))sub_0000000140756490)(nArg1, (int)tLocal2.f00 + 1, (int)tLocal2.f04);
 }

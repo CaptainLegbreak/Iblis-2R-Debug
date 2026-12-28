@@ -6,6 +6,7 @@
 #include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
@@ -13,7 +14,6 @@
 struct Object_140894A70;
 struct Object_140894C60;
 struct Object_140894CE0;
-struct Object_140894CE0_1;
 struct Object_1415B00B0;
 struct TypeField;
 
@@ -62,10 +62,6 @@ struct Object_140894CE0
     unsigned char n150;                 // 0x150
     char _unk0x151[0x3];
     float f154;                         // 0x154
-};
-struct Object_140894CE0_1
-{
-    long long _unk0x00[2];
 };
 struct Object_1415B00B0
 {
@@ -119,9 +115,6 @@ extern char g_0000000145C84178[];   // 0x0000000145C84178
 extern char g_0000000145CA2488[];   // 0x0000000145CA2488
 extern char g_00000001499F5678[];   // 0x00000001499F5678
 // iblis: differs this file reads it as another type
-
-
-
 
 
 // 0x0000000140894160
@@ -214,7 +207,7 @@ void* Object_1415B9390(ProgressBarWidget* pThis, void* pArg2, void* pArg3)
 {
     sub_0000000140894C60(pThis, pArg2, pArg3);
     (void*&)pThis->pVTable = g_0000000145CA2488;
-    *(Object_140894CE0_1*)(&pThis->m_color.r) = *(Object_140894CE0_1*)g_00000001499F5678;
+    *(D2RectStrc*)(&pThis->m_color.r) = *(D2RectStrc*)g_00000001499F5678;
     pThis->m_isHorizontal = 1;
     pThis->f154 = 0.0f;
     return (Object_140894CE0*)pThis;

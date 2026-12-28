@@ -7,6 +7,7 @@
 #include "D2Client/WidgetsPrivate.h"
 #include "blz/string_view.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
@@ -19,22 +20,12 @@ struct Interface_143F1F7C0;
 struct Object_140356B90;
 struct Object_14038FF10;
 struct Object_14069E5A0;
-struct Object_1406A3DF0;
-struct Object_14074C0B0;
 struct Object_1408C77A0_3;
-struct Object_1415A2C20;
 struct Object_1415EF2B0;
-struct Object_141614940;
 struct Object_143EF3760;
-struct Object_143F1F3A0;
-struct Object_143F1F3A0_1;
 struct Object_143F1F3A0_2;
 struct Object_143F1F3A0_3;
-struct Object_143F1F7C0;
-struct Object_143F1F7C0_1;
 struct Object_143F1F7C0_2;
-struct Object_143F1F7C0_3;
-struct Object_143F1FC00;
 struct Object_143F1FC50;
 struct Object_143F1FC50_in1F7C0;
 struct Object_143F1FD10;
@@ -114,14 +105,6 @@ struct Interface_143F1F7C0
     virtual void vf4();
     virtual bool vf5();
 };
-struct Object_143F1F3A0
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F1F3A0_1
-{
-    char _unk0x00[0x90];
-};
 struct Object_143F1F3A0_2
 {
     char _unk0x00[0x88];
@@ -132,34 +115,11 @@ struct Object_143F1F3A0_3
     char _unk0x00[0x10];
     int n10;                                // 0x10
 };
-struct Object_143F1F7C0
-{
-    char _unk0x00[0x850];
-    void* p850;                         // 0x850
-    void* p858;                         // 0x858
-    void* p860;                         // 0x860
-    void* p868;                         // 0x868
-    float f870;                         // 0x870
-    float f874;                         // 0x874
-};
-struct Object_143F1F7C0_1
-{
-    long long _unk0x00[5];
-};
 struct Object_143F1F7C0_2
 {
     Object_143F1F7C0_2() = default;
     Object_143F1F7C0_2(int, int, int);
     long long _unk0x00[17];
-};
-struct Object_143F1F7C0_3
-{
-    long long _unk0x00[36];
-};
-struct Object_143F1FC00
-{
-    char _unk0x00[0x850];
-    void* p850;                         // 0x850
 };
 struct Object_143F1FC50
 {
@@ -222,8 +182,6 @@ Object_143F1F7C0_2 sub_000000014035B680_Arg(void*, void*);   // 0x000000014035B6
 }
 
 
-
-
 // 0x0000000143F1F240
 void sub_0000000143F1F240(LootFilterRuleDetailsListItem* pThis)
 {
@@ -246,8 +204,8 @@ void sub_0000000143F1F240(LootFilterRuleDetailsListItem* pThis)
 void sub_0000000143F1F3A0(LootFilterRuleDetailsListItem* pThis, Object_143F1F3A0_2* pArg2)
 {
     unsigned char nLocal1 = 0;
-    Object_143F1F3A0 tLocal2;
-    Object_143F1F3A0_1 tLocal3;
+    Object_140365B90 tLocal2;
+    Object_140365B90 tLocal3;
     void* pLocal4;
     Object_143F1F3A0_2* pLocal5;
     if (sub_00000001415E72F0((D2UIWidgetStrc*)pThis) && (pLocal5 = pArg2, sub_00000001403670A0(pLocal5, sub_000000014035B680_Arg(&tLocal3, (void*)"InputMessage", (void*)12))) && (pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal2, (void*)"ControllerActionBegin", (void*)21))) && !sub_000000014158EA50())
@@ -314,7 +272,7 @@ void* sub_0000000143F1F700(Object_143F1FC50* pArg1, void* pArg2, unsigned char n
 }
 
 // 0x0000000143F1F7C0
-void sub_0000000143F1F7C0(Object_143F1F7C0* pArg1, void* pArg2)
+void sub_0000000143F1F7C0(Object_140533780* pArg1, void* pArg2)
 {
 #line 108 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListItem.cpp"
     if (!BC_VERIFY_TEXT(pArg2 && sub_0000000143F20A60(pArg2), "entryData && entryData->GetCategoryDetails()"))
@@ -329,29 +287,29 @@ void sub_0000000143F1F7C0(Object_143F1F7C0* pArg1, void* pArg2)
 #line 116 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListItem.cpp"
     BC_ASSERT_TEXT(pArg1->p868, "m_backgroundImage");
     ((Class_sub_00000001415D8460*)(((void*)(pArg1->p858))))->sub_00000001415D8460(((void*)(sub_0000000143F20AC0(pArg2))));
-    Object_143F1F7C0_1 tLocal3;
+    D2StringStrc tLocal3;
     unsigned char nLocal4;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal3, sub_00000001415EF2B0((Object_1415EF2B0*)pArg1->p858) && !sub_0000000140C613B0(sub_0000000143F20AC0(pArg2)) ? (void*)sub_0000000140396840(sub_0000000143F20AC0(pArg2)) : (void*)g_00000001489BF314, (unsigned long long)sub_0000000140335370(&nLocal4));
-    sub_0000000141614940((Object_141614940*)pArg1, &tLocal3);
+    sub_0000000141614940((Object_140533780*)pArg1, &tLocal3);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal3));
-    ((Class_sub_0000000143F20AE0*)(((void*)(pArg1->p850))))->sub_0000000143F20AE0(((unsigned short)((unsigned short)sub_00000001415A2C20((Object_1415A2C20*)pArg1))));
+    ((Class_sub_0000000143F20AE0*)(((void*)(pArg1->p850))))->sub_0000000143F20AE0(((unsigned short)((unsigned short)sub_00000001415A2C20((Object_140533780*)pArg1))));
     void* pLocal7 = pArg1->p868;
-    sub_000000014069E5A0((Object_14069E5A0*)pLocal7, (E8)sub_0000000143F20A80(pArg2) == E8() ? pArg1->f874 : pArg1->f870);
+    sub_000000014069E5A0((Object_14069E5A0*)pLocal7, (E8)sub_0000000143F20A80(pArg2) == E8() ? pArg1->f874 : (*(float*)&pArg1->n870));
     if (pArg1->p860)
     {
         void* pLocal8 = pArg1->p860;
-        unsigned short nLocal9 = (unsigned short)sub_00000001415A2C20((Object_1415A2C20*)pArg1);
-        Object_143F1F7C0_3 tLocal11;
+        unsigned short nLocal9 = (unsigned short)sub_00000001415A2C20((Object_140533780*)pArg1);
+        D2WidgetMessageStrc tLocal11;
         void* pLocal10 = ((void*(*)(void*, Object_143F1F7C0_2, Object_143F1F7C0_2, void*))sub_0000000143EF8CB0)(&tLocal11, By_1F7C0::sub_000000014035B680_Arg((void*)"LootFilterItemPanelMessage", (void*)26), By_1F7C0::sub_000000014035B680_Arg((void*)"ExpandCategory", (void*)14), &nLocal9);
-        sub_00000001406A3DF0((Object_1406A3DF0*)pLocal8, pLocal10);
+        sub_00000001406A3DF0((Object_140533780*)pLocal8, pLocal10);
         ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal11));
         ((Class_sub_00000001415FBDC0*)(((void*)(pArg1->p860))))->sub_00000001415FBDC0(((unsigned char)((unsigned char)((Interface_143F1F7C0*)pArg2)->vf5())));
     }
-    sub_0000000143F1FC00((Object_143F1FC00*)pArg1, (unsigned char)sub_0000000143F20A80(pArg2));
+    sub_0000000143F1FC00((Object_140533780*)pArg1, (unsigned char)sub_0000000143F20A80(pArg2));
 }
 
 // 0x0000000143F1FC00
-void sub_0000000143F1FC00(Object_143F1FC00* pArg1, unsigned char nArg2)
+void sub_0000000143F1FC00(Object_140533780* pArg1, unsigned char nArg2)
 {
     if (pArg1->p850)
     {

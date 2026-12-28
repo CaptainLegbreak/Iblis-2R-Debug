@@ -340,3 +340,13 @@
 - 0x1406E53E0 is an assignment, not a copy constructor: 0x1406ED230 is `map[key] = value`, right side first, and its first member's function copies and swaps. Its source is corrected.
 - `LootFilterCodeSet` is 24 bytes; LootFilter.cpp had it empty, so its LootFilterRule had tMiscItemCodes at 0xC9 instead of 0xE0. The checks of equal functions had not touched that member. CircularQueue's max_size (0x1404F0F60) returns a 64-bit
   number, and 0x1409E3E40's last parameter is a byte.
+
+**2026-12-28: one type instead of six: D2Client's placeholder structs merged** (owner's yes in chat, 14:13 Pacific)
+
+- Every function had its own struct for the same object. Two became one where the program itself passes, returns or stores a value of the first as the second, and their sizes, members and known names agree. 6,462 types are 1,248 now;
+  781 of those are used by several files and stand in `Source/Include/D2Client/Types.h`. Address-named structs in D2Client: 13,327 before, 8,359 after. 40,000 lines fewer. All 8,183 functions are equal, and the optimized build finds as many as before (1,534).
+- Named where the use leaves no doubt: `D2StringStrc` (293 types had been this one), `D2StringViewStrc`, `D2RectStrc`, `D2PointStrc`, `D2PointFStrc`, `D2WidgetMessageStrc`, `D2RosterUnitStrc`. The names are ours, not Blizzard's. The rest keep an address.
+- `X() = default; explicit X(int);` in five types: their locals have no stack guard, so the real type has a constructor (or something else that makes it no plain struct). Which one isn't known; nothing calls the declared one.
+- About 330 types that belong to a family by what the program does with them stay apart: as a local in one function they need another layout or guard than the family has. That says the family's layout isn't complete yet.
+- Left out on purpose: the widget classes (Widgets.h), where a base class's function would get a derived class's name, and parameters that take anything (`Destroy(void*)`-like helpers), which would tie everything together.
+- 22 declarations carry `iblis: differs the same type under the one name it has in these files`: the single sources in queue/ keep their own names.

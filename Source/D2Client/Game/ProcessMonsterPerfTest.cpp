@@ -6,6 +6,7 @@
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/GamePrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Class_140597370;
@@ -15,12 +16,6 @@ struct Object_1403880B0;
 struct Object_140594230;
 struct Object_140594230_10;
 struct Object_140594230_12;
-struct Object_140594230_1;
-struct Object_140594230_2;
-struct Object_140594230_3;
-struct Object_140594230_4;
-struct Object_140594230_5;
-struct Object_140594230_6;
 struct Object_140594230_7;
 struct Object_140594230_8;
 struct Object_140595290;
@@ -70,10 +65,6 @@ struct Object_140594230
     int n1A30;                          // 0x1A30
 };
 #pragma pack(pop)
-struct Object_140594230_1
-{
-    long long n00;                      // 0x00
-};
 struct Object_140594230_10
 {
     long long _unk0x00[32];
@@ -81,26 +72,6 @@ struct Object_140594230_10
 struct Object_140594230_12
 {
     long long _unk0x00[32];
-};
-struct Object_140594230_2
-{
-    unsigned char n00;                  // 0x00
-};
-struct Object_140594230_3
-{
-    void* p00;                          // 0x00
-};
-struct Object_140594230_4
-{
-    int n00;                            // 0x00
-};
-struct Object_140594230_5
-{
-    int n00;                            // 0x00
-};
-struct Object_140594230_6
-{
-    void* p00;                          // 0x00
 };
 struct Object_140594230_7
 {
@@ -173,7 +144,6 @@ int sub_0000000140381040(char (&szTo)[256], const char* szFormat, ...);   // 0x0
 // iblis: differs the caller's types
 
 
-
 // 0x0000000140594230
 void sub_0000000140594230()
 {
@@ -192,7 +162,7 @@ void sub_0000000140594230()
     if (sub_0000000140404390())
     {
         void* pLocal2;
-        *(long long*)&s_t149DCEA08 = ((Object_140594230_1*)sub_00000001403981F0(&pLocal2))->n00;
+        *(long long*)&s_t149DCEA08 = ((Object_14036DB00*)sub_00000001403981F0(&pLocal2))->n00;
         return;
     }
     void* pLocal3;
@@ -207,7 +177,7 @@ void sub_0000000140594230()
             if (nLocal5)
             {
                 void* pLocal7;
-                *(long long*)&s_t149DCEA08 = ((Object_140594230_1*)sub_00000001403981F0(&pLocal7))->n00;
+                *(long long*)&s_t149DCEA08 = ((Object_14036DB00*)sub_00000001403981F0(&pLocal7))->n00;
                 g_0000000149DCE9F4 = 0;
             }
             return;
@@ -226,7 +196,7 @@ void sub_0000000140594230()
             {
                 g_0000000149DCE9F4 = 1;
                 void* pLocal9;
-                *(long long*)&s_t149DCEA08 = ((Object_140594230_1*)sub_00000001403981F0(&pLocal9))->n00;
+                *(long long*)&s_t149DCEA08 = ((Object_14036DB00*)sub_00000001403981F0(&pLocal9))->n00;
             }
             return;
         }
@@ -246,13 +216,13 @@ void sub_0000000140594230()
                 UNITMODE_DoUnitAction(nLocal17, pLocal10, nLocal16, nLocal15);
                 g_000000014996811A = 1;
                 void* pLocal18;
-                *(long long*)&s_t149DCEA08 = ((Object_140594230_1*)sub_00000001403981F0(&pLocal18))->n00;
+                *(long long*)&s_t149DCEA08 = ((Object_14036DB00*)sub_00000001403981F0(&pLocal18))->n00;
                 g_0000000149DCE9F4 = 1;
                 return;
             }
             if (!g_0000000149968119)
             {
-                sub_00000001405953D0((char)((Object_140594230_2*)((Object_1403880B0*)(&s_t149DCEA38))->sub_00000001403880B0((long long)g_0000000149DCEA34))->n00);
+                sub_00000001405953D0((char)((Object_14036E5A0_9*)((Object_1403880B0*)(&s_t149DCEA38))->sub_00000001403880B0((long long)g_0000000149DCEA34))->n00);
                 ++g_0000000149DCEA34;
                 if ((void*)(long long)g_0000000149DCEA34 >= sub_0000000140348280(&s_t149DCEA38))
                 {
@@ -260,7 +230,7 @@ void sub_0000000140594230()
                 }
                 g_000000014996811A = 0;
                 void* pLocal19;
-                *(long long*)&s_t149DCEA08 = ((Object_140594230_1*)sub_00000001403981F0(&pLocal19))->n00;
+                *(long long*)&s_t149DCEA08 = ((Object_14036DB00*)sub_00000001403981F0(&pLocal19))->n00;
                 g_0000000149DCE9F4 = 1;
                 return;
             }
@@ -275,7 +245,7 @@ void sub_0000000140594230()
                     STATLIST_SetUnitStat((UNIT*)pLocal20, 8, sub_0000000140916110((UNIT*)pLocal20), 0);
                     sub_00000001407567D0(64, 0);
                     void* pLocal22;
-                    *(long long*)&s_t149DCEA08 = ((Object_140594230_1*)sub_00000001403981F0(&pLocal22))->n00;
+                    *(long long*)&s_t149DCEA08 = ((Object_14036DB00*)sub_00000001403981F0(&pLocal22))->n00;
                     g_0000000149DCE9F5 = 1;
                     g_0000000149DCE9F4 = 1;
                     return;
@@ -294,7 +264,7 @@ void sub_0000000140594230()
                                 g_0000000149DCEA78 = UnitGetControl(UnitGetControlIndex());
                                 sub_000000014039C920((UNIT*)pLocal23, 0);
                                 void* pLocal25;
-                                *(long long*)&s_t149DCEA08 = ((Object_140594230_1*)sub_00000001403981F0(&pLocal25))->n00;
+                                *(long long*)&s_t149DCEA08 = ((Object_14036DB00*)sub_00000001403981F0(&pLocal25))->n00;
                                 g_0000000149DCE9F4 = 1;
                                 g_0000000149DCE9F8 = 1;
                                 break;
@@ -307,7 +277,7 @@ void sub_0000000140594230()
                                 int nLocal27 = nLocal24;
                                 SKILLS_SetRightActiveSkill((UNIT*)pLocal23, ((Object_140594230_4*)sub_0000000140597F90(g_0000000149DCE990, &nLocal27))->n00, -1);
                                     void* pLocal28;
-                                *(long long*)&s_t149DCEA08 = ((Object_140594230_1*)sub_00000001403981F0(&pLocal28))->n00;
+                                *(long long*)&s_t149DCEA08 = ((Object_14036DB00*)sub_00000001403981F0(&pLocal28))->n00;
                                 g_0000000149DCE9F4 = 1;
                                 g_0000000149DCE9F8 = 2;
                                 break;
@@ -316,7 +286,7 @@ void sub_0000000140594230()
                                 sub_000000014039C920((UNIT*)g_0000000149DCEA78, 0);
                                 ++g_0000000149DCEA30;
                                 void* pLocal29;
-                                *(long long*)&s_t149DCEA08 = ((Object_140594230_1*)sub_00000001403981F0(&pLocal29))->n00;
+                                *(long long*)&s_t149DCEA08 = ((Object_14036DB00*)sub_00000001403981F0(&pLocal29))->n00;
                                 g_0000000149DCE9F4 = 1;
                                 g_0000000149DCE9F8 = 0;
                             }
@@ -340,7 +310,7 @@ void sub_0000000140594230()
                             g_0000000149DCE9F3 = sub_0000000140595290(nLocal33, nLocal32);
                             g_0000000149DCEA2C = g_000000014996811C;
                             void* pLocal34;
-                            *(long long*)&s_t149DCEA08 = ((Object_140594230_1*)sub_00000001403981F0(&pLocal34))->n00;
+                            *(long long*)&s_t149DCEA08 = ((Object_14036DB00*)sub_00000001403981F0(&pLocal34))->n00;
                             g_0000000149DCE9F4 = 1;
                             return;
                         }
@@ -359,16 +329,16 @@ void sub_0000000140594230()
                                     if (g_0000000149DCEA34 > 0)
                                     {
                                         void* pLocal39 = &s_t149DCEA58;
-                                        Object_140594230_6* pLocal40 = (Object_140594230_6*)sub_000000014048D3C0(pLocal39);
+                                        Object_14048C4A0* pLocal40 = (Object_14048C4A0*)sub_000000014048D3C0(pLocal39);
                                         void* pLocal41 = sub_000000014048D490(pLocal39);
                                         for (; pLocal40 != pLocal41; pLocal40 = pLocal40 + 1)
                                         {
-                                            void* pLocal42 = pLocal40->p00;
+                                            void* pLocal42 = (*(void **)&pLocal40->n00);
                                             sub_0000000140595670(pLocal42);
                                         }
                                     }
                                     void* pLocal43;
-                                    *(long long*)&s_t149DCEA18 = ((Object_140594230_1*)sub_00000001403981F0(&pLocal43))->n00;
+                                    *(long long*)&s_t149DCEA18 = ((Object_14036DB00*)sub_00000001403981F0(&pLocal43))->n00;
                                 }
                             }
                             sub_0000000142AB9D30();
@@ -388,7 +358,7 @@ void sub_0000000140594230()
                 g_0000000149DCE9F3 = 0;
                 g_000000014996811B = 0;
                 void* pLocal46;
-                *(long long*)&s_t149DCEA08 = ((Object_140594230_1*)sub_00000001403981F0(&pLocal46))->n00;
+                *(long long*)&s_t149DCEA08 = ((Object_14036DB00*)sub_00000001403981F0(&pLocal46))->n00;
                 return;
             }
             if ((void*)(long long)g_0000000149DCE9CC < sub_000000014050A820(&s_t149DCE9D0))

@@ -10,11 +10,11 @@
 #include "bc/assert.h"
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 
 struct Buffer;
-struct Buffer_in07670;
 struct ColorParts_143EFF950;
 struct D2ButtonWidgetStrc;
 struct DisplayMemory;
@@ -28,56 +28,27 @@ struct Interface_143F005C0_1;
 struct Interface_143F005C0_2;
 struct Interface_143F01650;
 struct Interface_143F08BB0;
-struct Object_14033E540;
 struct Object_140355A80;
-struct Object_140355B70;
 struct Object_140356B90;
 struct Object_140384120_1;
 struct Object_14039A230;
-struct Object_1403C2B70;
 struct Object_14041E4B0;
 struct Object_14069E5A0;
-struct Object_140744860;
-struct Object_1407715D0;
-struct Object_140FFCDC0_1;
-struct Object_140FFCDC0_4;
 struct Object_1410249B0;
-struct Object_14158E890_2;
 struct Object_1415B0AE0;
 struct Object_1415DAAE0;
-struct Object_1415FD020;
-struct Object_14161B5B0;
-struct Object_14161B680;
 struct Object_14161BE80_1;
-struct Object_14162E310;
 struct Object_14169F850;
-struct Object_14169F8A0;
-struct Object_1416B4890;
 struct Object_1416B4AB0;
-struct Object_1416B4BF0;
-struct Object_1416B4C50;
-struct Object_142A47E70;
 struct Object_142A48110;
-struct Object_142A48330;
-struct Object_142E71420;
-struct Object_142E71480;
-struct Object_142E71480_1;
 struct Object_142F373D0_1;
-struct Object_1433C9090;
 struct Object_143EDCC90;
-struct Object_143EDE1C0_1;
 struct Object_143EDE5E0;
-struct Object_143EDE5E0_1;
-struct Object_143EDE720_1;
 struct Object_143EE2A40;
-struct Object_143EE2A40_Arg2;
 struct Object_143EE4E10;
-struct Object_143EE5090;
-struct Object_143EFDD80;
 struct Object_143EFDD80_100;
 struct Object_143EFDD80_101;
 struct Object_143EFDD80_102;
-struct Object_143EFDD80_103;
 struct Object_143EFDD80_104;
 struct Object_143EFDD80_105;
 struct Object_143EFDD80_106;
@@ -86,167 +57,92 @@ struct Object_143EFDD80_108;
 struct Object_143EFDD80_109;
 struct Object_143EFDD80_10;
 struct Object_143EFDD80_110;
-struct Object_143EFDD80_111;
 struct Object_143EFDD80_112;
 struct Object_143EFDD80_113;
 struct Object_143EFDD80_114;
 struct Object_143EFDD80_115;
 struct Object_143EFDD80_116;
 struct Object_143EFDD80_117;
-struct Object_143EFDD80_118;
 struct Object_143EFDD80_11;
 struct Object_143EFDD80_13;
 struct Object_143EFDD80_14;
 struct Object_143EFDD80_16;
 struct Object_143EFDD80_17;
 struct Object_143EFDD80_18;
-struct Object_143EFDD80_19;
 struct Object_143EFDD80_1;
 struct Object_143EFDD80_21;
-struct Object_143EFDD80_22;
 struct Object_143EFDD80_23;
 struct Object_143EFDD80_24;
-struct Object_143EFDD80_25;
-struct Object_143EFDD80_26;
-struct Object_143EFDD80_28;
-struct Object_143EFDD80_29;
-struct Object_143EFDD80_2;
 struct Object_143EFDD80_31;
 struct Object_143EFDD80_32;
-struct Object_143EFDD80_33;
-struct Object_143EFDD80_34;
-struct Object_143EFDD80_36;
-struct Object_143EFDD80_37;
 struct Object_143EFDD80_38;
-struct Object_143EFDD80_39;
 struct Object_143EFDD80_41;
 struct Object_143EFDD80_42;
 struct Object_143EFDD80_43;
-struct Object_143EFDD80_44;
 struct Object_143EFDD80_46;
 struct Object_143EFDD80_47;
 struct Object_143EFDD80_49;
-struct Object_143EFDD80_4;
 struct Object_143EFDD80_50;
-struct Object_143EFDD80_52;
 struct Object_143EFDD80_53;
 struct Object_143EFDD80_55;
 struct Object_143EFDD80_56;
 struct Object_143EFDD80_58;
 struct Object_143EFDD80_59;
-struct Object_143EFDD80_5;
-struct Object_143EFDD80_60;
 struct Object_143EFDD80_62;
 struct Object_143EFDD80_63;
 struct Object_143EFDD80_65;
-struct Object_143EFDD80_66;
 struct Object_143EFDD80_68;
-struct Object_143EFDD80_69;
 struct Object_143EFDD80_71;
 struct Object_143EFDD80_72;
-struct Object_143EFDD80_74;
 struct Object_143EFDD80_75;
 struct Object_143EFDD80_77;
 struct Object_143EFDD80_78;
 struct Object_143EFDD80_7;
-struct Object_143EFDD80_80;
 struct Object_143EFDD80_81;
 struct Object_143EFDD80_83;
-struct Object_143EFDD80_84;
 struct Object_143EFDD80_86;
 struct Object_143EFDD80_87;
-struct Object_143EFDD80_89;
 struct Object_143EFDD80_8;
-struct Object_143EFDD80_90;
-struct Object_143EFDD80_92;
-struct Object_143EFDD80_93;
 struct Object_143EFDD80_95;
 struct Object_143EFDD80_96;
 struct Object_143EFDD80_97;
-struct Object_143EFDD80_98;
 struct Object_143EFDD80_99;
 struct Object_143EFF950;
 struct Object_143EFF950_10;
-struct Object_143EFF950_11;
-struct Object_143EFF950_12;
 struct Object_143EFF950_13;
 struct Object_143EFF950_14;
 struct Object_143EFF950_15;
-struct Object_143EFF950_18;
 struct Object_143EFF950_19;
 struct Object_143EFF950_20;
 struct Object_143EFF950_21;
-struct Object_143EFF950_2;
 struct Object_143EFF950_3;
-struct Object_143EFF950_4;
 struct Object_143EFF950_5;
-struct Object_143EFF950_7;
-struct Object_143EFF950_8;
-struct Object_143EFF950_9;
-struct Object_143F005C0;
 struct Object_143F005C0_10;
-struct Object_143F005C0_11;
-struct Object_143F005C0_12;
 struct Object_143F005C0_13;
 struct Object_143F005C0_1;
-struct Object_143F005C0_2;
-struct Object_143F005C0_3;
-struct Object_143F005C0_4;
-struct Object_143F005C0_5;
-struct Object_143F005C0_6;
-struct Object_143F005C0_8;
-struct Object_143F005C0_9;
-struct Object_143F00E40;
-struct Object_143F00E40_1;
-struct Object_143F00E40_2;
-struct Object_143F00E40_3;
 struct Object_143F00E40_4;
 struct Object_143F00E40_5;
-struct Object_143F00E40_6;
-struct Object_143F00E40_7;
 struct Object_143F01650;
 struct Object_143F01650_10;
 struct Object_143F01650_11;
-struct Object_143F01650_12;
 struct Object_143F01650_1;
 struct Object_143F01650_2;
-struct Object_143F01650_3;
 struct Object_143F01650_4;
 struct Object_143F01650_6;
 struct Object_143F01650_7;
 struct Object_143F01650_8;
 struct Object_143F01650_9;
 struct Object_143F01A40_1;
-struct Object_143F01BE0;
-struct Object_143F01BE0_1;
-struct Object_143F01BE0_2;
-struct Object_143F01BE0_3;
-struct Object_143F01BE0_4;
-struct Object_143F01BE0_5;
-struct Object_143F01BE0_6;
-struct Object_143F01BE0_7;
 struct Object_143F03150;
-struct Object_143F073B0;
-struct Object_143F073B0_1;
 struct Object_143F074F0;
-struct Object_143F07670;
 struct Object_143F07670_1;
-struct Object_143F080B0;
 struct Object_143F082E0;
 struct Object_143F08470;
 struct Object_143F085A0;
 struct Object_143F085A0_1;
-struct Object_143F08820;
-struct Object_143F08820_1;
-struct Object_143F088D0;
-struct Object_143F088D0_1;
-struct Object_143F08900;
-struct Object_143F08930;
-struct Object_143F08960;
 struct Object_143F08A40;
 struct Object_143F08BB0;
 struct Object_143F08BB0_1;
-struct Object_143F08BB0_2;
 struct Renderer;
 struct Setting_14042D110;
 struct Setting_14042D320;
@@ -262,9 +158,21 @@ struct Buffer
 {
     char _unk0x00[0x30];
 };
-struct Buffer_in07670
+struct Object_143EFDD80_108
 {
-    char _unk0x00[0x28];
+    void* _unk0x00[4];
+};
+struct Object_143EFDD80_96
+{
+    long long _unk0x00[18];
+};
+struct Object_143F07670_1
+{
+    void* _unk0x00[17];
+};
+struct Object_143EFDD80_110
+{
+    void* _unk0x00[4];
 };
 struct ColorParts_143EFF950
 {
@@ -446,14 +354,6 @@ struct Object_143EE2A40
 {
     void* p00;                              // 0x00
 };
-struct Object_143EE2A40_Arg2
-{
-    char _unk0x00[0x88];
-};
-struct Object_143EFDD80
-{
-    long long _unk0x00[5];
-};
 struct alignas(8) Object_143EFDD80_1
 {
     void* _unk0x00[17];
@@ -474,11 +374,6 @@ struct Object_143EFDD80_102
 {
     void* _unk0x00[5];
 };
-struct Object_143EFDD80_103
-{
-    char _unk0x00[0x1D0];
-    unsigned char n1D0;                 // 0x1D0
-};
 struct Object_143EFDD80_104
 {
     void* _unk0x00[4];
@@ -495,10 +390,6 @@ struct Object_143EFDD80_107
 {
     void* _unk0x00[4];
 };
-struct Object_143EFDD80_108
-{
-    void* _unk0x00[4];
-};
 struct Object_143EFDD80_109
 {
     void* _unk0x00[4];
@@ -506,14 +397,6 @@ struct Object_143EFDD80_109
 struct Object_143EFDD80_11
 {
     long long _unk0x00[18];
-};
-struct Object_143EFDD80_110
-{
-    void* _unk0x00[4];
-};
-struct Object_143EFDD80_111
-{
-    void* _unk0x00[4];
 };
 struct Object_143EFDD80_112
 {
@@ -539,10 +422,6 @@ struct Object_143EFDD80_117
 {
     void* _unk0x00[4];
 };
-struct Object_143EFDD80_118
-{
-    void* _unk0x00[4];
-};
 struct Object_143EFDD80_13
 {
     long long _unk0x00[5];
@@ -563,21 +442,9 @@ struct Object_143EFDD80_18
 {
     long long _unk0x00[5];
 };
-struct Object_143EFDD80_19
-{
-    long long _unk0x00[18];
-};
-struct Object_143EFDD80_2
-{
-    long long _unk0x00[18];
-};
 struct Object_143EFDD80_21
 {
     unsigned char n00;                  // 0x00
-};
-struct Object_143EFDD80_22
-{
-    void* _unk0x00[2];
 };
 struct Object_143EFDD80_23
 {
@@ -587,22 +454,6 @@ struct Object_143EFDD80_24
 {
     unsigned char n00;                  // 0x00
 };
-struct Object_143EFDD80_25
-{
-    long long _unk0x00[5];
-};
-struct Object_143EFDD80_26
-{
-    long long _unk0x00[18];
-};
-struct Object_143EFDD80_28
-{
-    long long _unk0x00[5];
-};
-struct Object_143EFDD80_29
-{
-    long long _unk0x00[18];
-};
 struct Object_143EFDD80_31
 {
     void* _unk0x00[2];
@@ -611,33 +462,7 @@ struct Object_143EFDD80_32
 {
     void* _unk0x00[5];
 };
-struct Object_143EFDD80_33
-{
-    long long _unk0x00[5];
-};
-struct Object_143EFDD80_34
-{
-    long long _unk0x00[18];
-};
-struct Object_143EFDD80_36
-{
-    char _unk0x00[0x10];
-    unsigned short n10;                 // 0x10
-    char _unk0x12[0x3E];
-};
-struct Object_143EFDD80_37
-{
-    long long _unk0x00[6];
-};
 struct Object_143EFDD80_38
-{
-    long long _unk0x00[5];
-};
-struct Object_143EFDD80_39
-{
-    long long _unk0x00[18];
-};
-struct Object_143EFDD80_4
 {
     long long _unk0x00[5];
 };
@@ -653,10 +478,6 @@ struct Object_143EFDD80_43
 {
     long long _unk0x00[5];
 };
-struct Object_143EFDD80_44
-{
-    long long _unk0x00[18];
-};
 struct Object_143EFDD80_46
 {
     long long _unk0x00[5];
@@ -669,17 +490,9 @@ struct Object_143EFDD80_49
 {
     long long _unk0x00[5];
 };
-struct Object_143EFDD80_5
-{
-    long long _unk0x00[18];
-};
 struct Object_143EFDD80_50
 {
     long long _unk0x00[18];
-};
-struct Object_143EFDD80_52
-{
-    long long _unk0x00[5];
 };
 struct Object_143EFDD80_53
 {
@@ -701,10 +514,6 @@ struct Object_143EFDD80_59
 {
     long long _unk0x00[5];
 };
-struct Object_143EFDD80_60
-{
-    long long _unk0x00[18];
-};
 struct Object_143EFDD80_62
 {
     long long _unk0x00[5];
@@ -717,17 +526,9 @@ struct Object_143EFDD80_65
 {
     long long _unk0x00[5];
 };
-struct Object_143EFDD80_66
-{
-    long long _unk0x00[18];
-};
 struct Object_143EFDD80_68
 {
     long long _unk0x00[5];
-};
-struct Object_143EFDD80_69
-{
-    long long _unk0x00[18];
 };
 struct Object_143EFDD80_7
 {
@@ -740,10 +541,6 @@ struct Object_143EFDD80_71
 struct Object_143EFDD80_72
 {
     long long _unk0x00[18];
-};
-struct Object_143EFDD80_74
-{
-    long long _unk0x00[5];
 };
 struct Object_143EFDD80_75
 {
@@ -761,10 +558,6 @@ struct Object_143EFDD80_8
 {
     long long _unk0x00[18];
 };
-struct Object_143EFDD80_80
-{
-    long long _unk0x00[5];
-};
 struct Object_143EFDD80_81
 {
     long long _unk0x00[18];
@@ -772,10 +565,6 @@ struct Object_143EFDD80_81
 struct Object_143EFDD80_83
 {
     long long _unk0x00[5];
-};
-struct Object_143EFDD80_84
-{
-    long long _unk0x00[18];
 };
 struct Object_143EFDD80_86
 {
@@ -785,37 +574,13 @@ struct Object_143EFDD80_87
 {
     long long _unk0x00[18];
 };
-struct Object_143EFDD80_89
-{
-    long long _unk0x00[5];
-};
-struct Object_143EFDD80_90
-{
-    long long _unk0x00[18];
-};
-struct Object_143EFDD80_92
-{
-    long long _unk0x00[5];
-};
-struct Object_143EFDD80_93
-{
-    long long _unk0x00[18];
-};
 struct Object_143EFDD80_95
 {
     long long _unk0x00[5];
 };
-struct Object_143EFDD80_96
-{
-    long long _unk0x00[18];
-};
 struct Object_143EFDD80_97
 {
     long long _unk0x00[5];
-};
-struct Object_143EFDD80_98
-{
-    long long _unk0x00[18];
 };
 struct Object_143EFDD80_99
 {
@@ -834,17 +599,6 @@ struct Object_143EFF950_10
     int n00;                            // 0x00
     int n04;                            // 0x04
 };
-struct Object_143EFF950_11
-{
-    char _unk0x00[0x10];
-    void* p10;                          // 0x10
-};
-struct Object_143EFF950_12
-{
-    char _unk0x00[0x90];
-    void* p90;                          // 0x90
-    unsigned char n98;                  // 0x98
-};
 struct Object_143EFF950_13
 {
     void* a00[2];
@@ -861,19 +615,9 @@ struct Object_143EFF950_15
     int n08;                            // 0x08
     int n0C;                            // 0x0C
 };
-struct Object_143EFF950_18
-{
-    int _unk0x00;
-    int n04;                            // 0x04
-    void* _unk0x08[1];
-};
 struct Object_143EFF950_19
 {
     float a00[4];                       // 0x00
-};
-struct Object_143EFF950_2
-{
-    void* _unk0x00[4];
 };
 struct alignas(4) Object_143EFF950_20
 {
@@ -891,32 +635,11 @@ struct Object_143EFF950_3
 {
     void* p00;                          // 0x00
 };
-struct Object_143EFF950_4
-{
-    long long _unk0x00[5];
-};
 struct Object_143EFF950_5
 {
     void* a00[2];
 };
-struct Object_143EFF950_7
-{
-    long long _unk0x00[5];
-};
-struct Object_143EFF950_8
-{
-    long long _unk0x00[5];
-};
-struct Object_143EFF950_9
-{
-    char _unk0x00[0x1];
-    unsigned char n01;                  // 0x01
-};
-struct Object_143F005C0
-{
-    void* _unk0x00[17];
-};
-struct Object_143F005C0_1 : Object_143F005C0
+struct Object_143F005C0_1 : Object_1404061A0
 {
     char _more[8];
 };
@@ -924,80 +647,9 @@ struct Object_143F005C0_10
 {
     long long _unk0x00[7];
 };
-struct Object_143F005C0_11
-{
-    long long _unk0x00[5];
-};
-struct Object_143F005C0_12
-{
-    long long _unk0x00[18];
-};
 struct Object_143F005C0_13
 {
     void* p00;                          // 0x00
-};
-struct Object_143F005C0_2
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                  // 0x88
-};
-struct Object_143F005C0_3
-{
-    long long _unk0x00[36];
-};
-struct Object_143F005C0_4
-{
-    long long _unk0x00[36];
-};
-struct Object_143F005C0_5
-{
-    long long _unk0x00[36];
-};
-struct Object_143F005C0_6
-{
-    long long _unk0x00[36];
-};
-struct Object_143F005C0_8
-{
-    void* _unk0x00[3];
-};
-struct Object_143F005C0_9
-{
-    void* _unk0x00[3];
-};
-struct Object_143F00E40
-{
-    char _unk0x00[0x198];
-    unsigned char n198;                 // 0x198
-    char _unk0x199[0x37];
-    unsigned char n1D0;                 // 0x1D0
-    char _unk0x1D1[0x1F];
-    unsigned char n1F0;                 // 0x1F0
-    char _unk0x1F1[0x17];
-    unsigned char n208;                 // 0x208
-    char _unk0x209[0x17];
-    unsigned char n220;                 // 0x220
-    char _unk0x221[0x17];
-    unsigned char n238;                 // 0x238
-    char _unk0x239[0x17];
-    unsigned char n250;                 // 0x250
-    char _unk0x251[0x17];
-    unsigned char n268;                 // 0x268
-    char _unk0x269[0x17];
-    unsigned char n280;                 // 0x280
-};
-struct Object_143F00E40_1
-{
-    void* _unk0x00[3];
-};
-struct Object_143F00E40_2
-{
-    void* _unk0x00[3];
-};
-struct Object_143F00E40_3
-{
-    char _unk0x00[0x28];
-    void* p28;                          // 0x28
 };
 struct Object_143F00E40_4
 {
@@ -1009,18 +661,6 @@ struct Object_143F00E40_5
     unsigned char n28;                  // 0x28
     char _unk0x29[0x4F];
     int n78;                            // 0x78
-};
-struct Object_143F00E40_6
-{
-    char _unk0x00[0x90];
-    void* p90;                          // 0x90
-    unsigned char n98;                  // 0x98
-};
-struct Object_143F00E40_7
-{
-    char _unk0x00[0x90];
-    void* p90;                          // 0x90
-    unsigned char n98;                  // 0x98
 };
 struct Object_143F01650
 {
@@ -1035,19 +675,10 @@ struct Object_143F01650_11
     void* p00;                          // 0x00
     unsigned char n08;                  // 0x08
 };
-struct Object_143F01650_12
-{
-    long long _unk0x00[5];
-};
 struct Object_143F01650_2
 {
     void* p00;                          // 0x00
     unsigned char n08;                  // 0x08
-};
-struct Object_143F01650_3
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
 };
 struct Object_143F01650_4
 {
@@ -1080,63 +711,10 @@ struct Object_143F01A40_1
     char _unk0x38[0x10];
     int n48;                                // 0x48
 };
-struct Object_143F01BE0
-{
-    char _unk0x00[0x1F0];
-    unsigned char n1F0;                     // 0x1F0
-    char _unk0x1F1[0x17];
-    unsigned char n208;                     // 0x208
-    char _unk0x209[0x17];
-    unsigned char n220;                     // 0x220
-    char _unk0x221[0x17];
-    unsigned char n238;                     // 0x238
-    char _unk0x239[0x17];
-    unsigned char n250;                     // 0x250
-    char _unk0x251[0x17];
-    unsigned char n268;                     // 0x268
-    char _unk0x269[0x17];
-    unsigned char n280;                     // 0x280
-};
-struct Object_143F01BE0_1
-{
-    void* _unk0x00[2];
-};
-struct Object_143F01BE0_2
-{
-    void* _unk0x00[2];
-};
-struct Object_143F01BE0_3
-{
-    void* _unk0x00[2];
-};
-struct Object_143F01BE0_4
-{
-    void* _unk0x00[2];
-};
-struct Object_143F01BE0_5
-{
-    void* _unk0x00[2];
-};
-struct Object_143F01BE0_6
-{
-    void* _unk0x00[2];
-};
-struct Object_143F01BE0_7
-{
-    void* _unk0x00[2];
-};
 struct Object_143F03150
 {
     char _unk0x00[0x28];
     void* p28;                              // 0x28
-};
-struct Object_143F073B0
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F073B0_1
-{
-    void* _unk0x00[17];
 };
 struct Object_143F074F0
 {
@@ -1165,19 +743,6 @@ struct Object_143F074F0
     char _unk0x269[0x17];
     unsigned char n280;                     // 0x280
 };
-struct Object_143F07670
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F07670_1
-{
-    void* _unk0x00[17];
-};
-struct Object_143F080B0
-{
-    char _unk0x00[0xE8];
-    unsigned char nE8;                      // 0xE8
-};
 struct Object_143F082E0
 {
     char aData[0x298];
@@ -1202,41 +767,6 @@ struct Object_143F085A0_1
     virtual void Slot0();
     virtual void Slot1();
 };
-struct Object_143F08820
-{
-    void* _unk0x00[3];
-};
-struct Object_143F08820_1
-{
-    char _unk0x00[0xC0];
-    unsigned char nC0;                  // 0xC0
-};
-struct Object_143F088D0_1
-{
-    char _unk0x00[0x10];
-};
-#pragma pack(push, 1)
-struct Object_143F088D0
-{
-    char _unk0x00[0xAC];
-    Object_143F088D0_1 tAC;                 // 0xAC
-};
-#pragma pack(pop)
-struct Object_143F08900
-{
-    char _unk0x00[0x8EB8];
-    void* p8EB8;                            // 0x8EB8
-};
-struct Object_143F08930
-{
-    char _unk0x00[0x8EC0];
-    float f8EC0;                            // 0x8EC0
-};
-struct Object_143F08960
-{
-    char _unk0x00[0x8EB4];
-    int n8EB4;                              // 0x8EB4
-};
 struct Object_143F08A40
 {
     char _unk0x00[0x98];
@@ -1260,10 +790,6 @@ struct Object_143F08BB0_1
     Object_143F08BB0_1() = default;
     Object_143F08BB0_1(int, int, int);
     long long _unk0x00[17];
-};
-struct Object_143F08BB0_2
-{
-    long long _unk0x00[36];
 };
 class Renderer
 {
@@ -1341,23 +867,23 @@ Object_143F082E0* sub_0000000143F082E0(void* pOwner, void* pFirst, void* pSecond
 // 0x0000000143EFDD80
 void sub_0000000143EFDD80(VideoOptionsPanel* pThis)
 {
-    Object_143EFDD80 tLocal1;
+    D2StringStrc tLocal1;
     unsigned char nLocal2;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal1, (void const*)"Contrast", (unsigned long long)sub_0000000140335370(&nLocal2));
     void* pLocal3 = sub_000000014042C610();
     Object_143EFDD80_1 tLocal5;
-    Object_143EFDD80_2 tLocal4;
+    Object_140365B90 tLocal4;
     tLocal5 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal4, (void*)"SetContrast", (void*)11);
-    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal5, pLocal3, &tLocal1);
+    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal5, pLocal3, &tLocal1);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal1));
     unsigned char nLocal7;
-    Object_143EFDD80_4 tLocal6;
+    D2StringStrc tLocal6;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal6, (void const*)"Resolution", (unsigned long long)sub_0000000140335370(&nLocal7));
     void* pLocal8 = sub_000000014042C950();
-    Object_143EFDD80_5 tLocal9;
+    Object_140365B90 tLocal9;
     Object_143EFDD80_1 tLocal10;
     tLocal10 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal9, (void*)"SetResolution", (void*)13);
-    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal10, pLocal8, &tLocal6);
+    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal10, pLocal8, &tLocal6);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal6));
     Object_143EFDD80_7 tLocal11;
     unsigned char nLocal12;
@@ -1366,7 +892,7 @@ void sub_0000000143EFDD80(VideoOptionsPanel* pThis)
     Object_143EFDD80_1 tLocal15;
     Object_143EFDD80_8 tLocal14;
     tLocal15 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal14, (void*)"SetLightingQuality", (void*)18);
-    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal15, pLocal13, &tLocal11);
+    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal15, pLocal13, &tLocal11);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal11));
     unsigned char nLocal17;
     Object_143EFDD80_10 tLocal16;
@@ -1375,7 +901,7 @@ void sub_0000000143EFDD80(VideoOptionsPanel* pThis)
     Object_143EFDD80_1 tLocal20;
     Object_143EFDD80_11 tLocal19;
     tLocal20 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal19, (void*)"SetBlendedShadows", (void*)17);
-    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal20, pLocal18, &tLocal16);
+    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal20, pLocal18, &tLocal16);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal16));
     Object_143EFDD80_13 tLocal21;
     unsigned char nLocal22;
@@ -1384,75 +910,75 @@ void sub_0000000143EFDD80(VideoOptionsPanel* pThis)
     Object_143EFDD80_14 tLocal24;
     Object_143EFDD80_1 tLocal25;
     tLocal25 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal24, (void*)"SetPerspective", (void*)14);
-    void* pLocal26 = ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal25, pLocal23, &tLocal21);
+    void* pLocal26 = ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal25, pLocal23, &tLocal21);
     Object_143EFDD80_16 tLocal28;
     void* pLocal27 = &tLocal28;
     void* pLocal29 = sub_0000000140384160((Object_140384160*)pLocal27, g_00000001489B8B52);
     Object_143EFDD80_17 tLocal31;
     void* pLocal30 = &tLocal31;
     void* pLocal32 = Object_140431790(pLocal30, (void*)sub_00000001416CC960);
-    sub_0000000143EDE1C0((Object_143EDE1C0_1*)pLocal26, pLocal32, pLocal29);
+    sub_0000000143EDE1C0((Object_143F080B0*)pLocal26, pLocal32, pLocal29);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal21));
     unsigned char nLocal34;
     Object_143EFDD80_18 tLocal33;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal33, (void const*)"LegacyGraphicsMode", (unsigned long long)sub_0000000140335370(&nLocal34));
     void* pLocal35 = sub_000000014042CA60();
-    Object_143EFDD80_19 tLocal36;
+    Object_140365B90 tLocal36;
     Object_143EFDD80_1 tLocal37;
     tLocal37 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal36, (void*)"SetLegacyGraphicsMode", (void*)21);
-    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal37, pLocal35, &tLocal33);
+    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal37, pLocal35, &tLocal33);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal33));
     Object_143EFDD80_21 tLocal65 = {};
     if (!sub_0000000140336690())
     {
         void* pLocal38 = sub_00000001437D54F0(280);
-        sub_0000000143EDE5E0((Object_143EDE5E0_1*)pThis, pLocal38 ? (Object_143EDE5E0*)sub_0000000143F07670((Object_143EE2A40*)pLocal38) : 0);
-        Object_143EFDD80_22 tLocal40;
+        sub_0000000143EDE5E0((Object_143F01BE0*)pThis, pLocal38 ? (Object_143EDE5E0*)sub_0000000143F07670((Object_143EE2A40*)pLocal38) : 0);
+        D2StringViewStrc tLocal40;
         void* pLocal39 = &tLocal40;
         Object_143EFDD80_23 tLocal42;
         void* pLocal41 = &tLocal42;
         Object_143EFDD80_24 tLocal47 = {};
         void* pLocal43 = sub_00000001437D54F0(280);
-        void* pLocal44 = sub_0000000143EDE5E0((Object_143EDE5E0_1*)pThis, pLocal43 ? (Object_143EDE5E0*)sub_0000000143F073B0((void**)pLocal43) : 0);
+        void* pLocal44 = sub_0000000143EDE5E0((Object_143F01BE0*)pThis, pLocal43 ? (Object_143EDE5E0*)sub_0000000143F073B0((void**)pLocal43) : 0);
         void* pLocal45 = sub_0000000140384160((Object_140384160*)pLocal39, g_00000001489B8B53);
         void* pLocal46 = sub_0000000143F03E50(pLocal41, tLocal47.n00);
-        sub_0000000143EDE1C0((Object_143EDE1C0_1*)pLocal44, pLocal46, pLocal45);
+        sub_0000000143EDE1C0((Object_143F080B0*)pLocal44, pLocal46, pLocal45);
         unsigned char nLocal49;
-        Object_143EFDD80_25 tLocal48;
+        D2StringStrc tLocal48;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal48, (void const*)"VSync", (unsigned long long)sub_0000000140335370(&nLocal49));
         void* pLocal50 = &sub_000000014042CD70();
-        Object_143EFDD80_26 tLocal51;
+        Object_140365B90 tLocal51;
         Object_143EFDD80_1 tLocal52;
         tLocal52 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal51, (void*)"SetVSync", (void*)8);
-        ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal52, pLocal50, &tLocal48);
+        ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal52, pLocal50, &tLocal48);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal48));
         unsigned char nLocal54;
-        Object_143EFDD80_28 tLocal53;
+        D2StringStrc tLocal53;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal53, (void const*)"ResolutionScale", (unsigned long long)sub_0000000140335370(&nLocal54));
         void* pLocal55 = &sub_000000014042C7A0();
-        Object_143EFDD80_29 tLocal56;
+        Object_140365B90 tLocal56;
         Object_143EFDD80_1 tLocal57;
         tLocal57 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal56, (void*)"SetResolutionScale", (void*)18);
-        void* pLocal58 = ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal57, pLocal55, &tLocal53);
+        void* pLocal58 = ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal57, pLocal55, &tLocal53);
         Object_143EFDD80_31 tLocal60;
         void* pLocal59 = &tLocal60;
         void* pLocal61 = sub_0000000140384160((Object_140384160*)pLocal59, g_00000001489B8B5A);
         Object_143EFDD80_32 tLocal63;
         void* pLocal62 = &tLocal63;
         void* pLocal64 = sub_0000000143F03F50(pLocal62, tLocal65.n00);
-        sub_0000000143EDE1C0((Object_143EDE1C0_1*)pLocal58, pLocal64, pLocal61);
+        sub_0000000143EDE1C0((Object_143F080B0*)pLocal58, pLocal64, pLocal61);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal53));
-        Object_143EFDD80_33 tLocal66;
+        D2StringStrc tLocal66;
         unsigned char nLocal67;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal66, (void const*)"Sharpening", (unsigned long long)sub_0000000140335370(&nLocal67));
         void* pLocal68 = &sub_000000014042C880();
-        Object_143EFDD80_34 tLocal69;
+        Object_140365B90 tLocal69;
         Object_143EFDD80_1 tLocal70;
         tLocal70 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal69, (void*)"SetSharpening", (void*)13);
-        ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal70, pLocal68, &tLocal66);
+        ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal70, pLocal68, &tLocal66);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal66));
-        Object_143EFDD80_36 tLocal71;
-        Object_143EFDD80_37 tLocal72;
+        Object_140FFCDC0_1 tLocal71;
+        Object_140FFCDC0_4 tLocal72;
         if (sub_0000000140FFCDC0((Object_140FFCDC0_1*)(&tLocal71), (Object_140FFCDC0_4*)(&tLocal72)) && *(E16*)&tLocal71.n10 == (E16)4318 && sub_0000000142B82120(sub_0000000142B78350()))
         {
             unsigned char nLocal74;
@@ -1460,26 +986,26 @@ void sub_0000000143EFDD80(VideoOptionsPanel* pThis)
             ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal73, (void const*)"DLSS", (unsigned long long)sub_0000000140335370(&nLocal74));
             void* pLocal75 = sub_000000014042E1A0();
             Object_143EFDD80_1 tLocal77;
-            Object_143EFDD80_39 tLocal76;
+            Object_140365B90 tLocal76;
             tLocal77 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal76, (void*)"SetDLSSMode", (void*)11);
-            ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal77, pLocal75, &tLocal73);
+            ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal77, pLocal75, &tLocal73);
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal73));
         }
         Object_143EFDD80_41 tLocal78;
         unsigned char nLocal79;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal78, (void const*)"VRAMUsage", (unsigned long long)sub_0000000140335370(&nLocal79));
         Object_143EFDD80_42 tLocal80;
-        ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal80, (void*)"VRAMUsage", (void*)9), 0, &tLocal78);
+        ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal80, (void*)"VRAMUsage", (void*)9), 0, &tLocal78);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal78));
     }
     Object_143EFDD80_43 tLocal81;
     unsigned char nLocal82;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal81, (void const*)"Gamma", (unsigned long long)sub_0000000140335370(&nLocal82));
     void* pLocal83 = sub_000000014042C1E0();
-    Object_143EFDD80_44 tLocal84;
+    Object_140365B90 tLocal84;
     Object_143EFDD80_1 tLocal85;
     tLocal85 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal84, (void*)"SetGamma", (void*)8);
-    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal85, pLocal83, &tLocal81);
+    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal85, pLocal83, &tLocal81);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal81));
     unsigned char nLocal87;
     Object_143EFDD80_46 tLocal86;
@@ -1488,7 +1014,7 @@ void sub_0000000143EFDD80(VideoOptionsPanel* pThis)
     Object_143EFDD80_1 tLocal90;
     Object_143EFDD80_47 tLocal89;
     tLocal90 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal89, (void*)"SetVSync", (void*)8);
-    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal90, pLocal88, &tLocal86);
+    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal90, pLocal88, &tLocal86);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal86));
     Object_143EFDD80_49 tLocal91;
     unsigned char nLocal92;
@@ -1497,16 +1023,16 @@ void sub_0000000143EFDD80(VideoOptionsPanel* pThis)
     Object_143EFDD80_1 tLocal95;
     Object_143EFDD80_50 tLocal94;
     tLocal95 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal94, (void*)"SetFramerateCap", (void*)15);
-    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal95, pLocal93, &tLocal91);
+    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal95, pLocal93, &tLocal91);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal91));
     unsigned char nLocal97;
-    Object_143EFDD80_52 tLocal96;
+    D2StringStrc tLocal96;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal96, (void const*)"FramerateTarget", (unsigned long long)sub_0000000140335370(&nLocal97));
     void* pLocal98 = sub_000000014042DE90();
     Object_143EFDD80_1 tLocal100;
     Object_143EFDD80_53 tLocal99;
     tLocal100 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal99, (void*)"SetFramerateTarget", (void*)18);
-    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal100, pLocal98, &tLocal96);
+    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal100, pLocal98, &tLocal96);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal96));
     Object_143EFDD80_55 tLocal101;
     unsigned char nLocal102;
@@ -1515,7 +1041,7 @@ void sub_0000000143EFDD80(VideoOptionsPanel* pThis)
     Object_143EFDD80_56 tLocal104;
     Object_143EFDD80_1 tLocal105;
     tLocal105 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal104, (void*)"SetGraphicPresets", (void*)17);
-    void* pLocal106 = ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal105, pLocal103, &tLocal101);
+    void* pLocal106 = ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal105, pLocal103, &tLocal101);
     Object_143EFDD80_58 tLocal108;
     void* pLocal107 = &tLocal108;
     void* pLocal109 = sub_0000000143F03FB0(pLocal107, (void*)sub_0000000143F01E80);
@@ -1526,9 +1052,9 @@ void sub_0000000143EFDD80(VideoOptionsPanel* pThis)
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal110, (void const*)"TextureQuality", (unsigned long long)sub_0000000140335370(&nLocal111));
     void* pLocal112 = sub_000000014042D1D0();
     Object_143EFDD80_1 tLocal114;
-    Object_143EFDD80_60 tLocal113;
+    Object_140365B90 tLocal113;
     tLocal114 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal113, (void*)"SetTextureQuality", (void*)17);
-    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal114, pLocal112, &tLocal110);
+    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal114, pLocal112, &tLocal110);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal110));
     Object_143EFDD80_62 tLocal115;
     unsigned char nLocal116;
@@ -1537,25 +1063,25 @@ void sub_0000000143EFDD80(VideoOptionsPanel* pThis)
     Object_143EFDD80_1 tLocal119;
     Object_143EFDD80_63 tLocal118;
     tLocal119 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal118, (void*)"SetTextureAnisotropy", (void*)20);
-    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal119, pLocal117, &tLocal115);
+    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal119, pLocal117, &tLocal115);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal115));
     unsigned char nLocal121;
     Object_143EFDD80_65 tLocal120;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal120, (void const*)"AmbientOcclusionQuality", (unsigned long long)sub_0000000140335370(&nLocal121));
     void* pLocal122 = &((Setting_14042D3F0&(*)())sub_000000014042D3F0)();
-    Object_143EFDD80_66 tLocal123;
+    Object_140365B90 tLocal123;
     Object_143EFDD80_1 tLocal124;
     tLocal124 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal123, (void*)"SetAmbientOcclusionQuality", (void*)26);
-    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal124, pLocal122, &tLocal120);
+    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal124, pLocal122, &tLocal120);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal120));
     Object_143EFDD80_68 tLocal125;
     unsigned char nLocal126;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal125, (void const*)"CharacterDetail", (unsigned long long)sub_0000000140335370(&nLocal126));
     void* pLocal127 = sub_000000014042D4C0();
-    Object_143EFDD80_69 tLocal128;
+    Object_140365B90 tLocal128;
     Object_143EFDD80_1 tLocal129;
     tLocal129 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal128, (void*)"SetCharacterDetail", (void*)18);
-    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal129, pLocal127, &tLocal125);
+    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal129, pLocal127, &tLocal125);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal125));
     unsigned char nLocal131;
     Object_143EFDD80_71 tLocal130;
@@ -1564,16 +1090,16 @@ void sub_0000000143EFDD80(VideoOptionsPanel* pThis)
     Object_143EFDD80_72 tLocal133;
     Object_143EFDD80_1 tLocal134;
     tLocal134 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal133, (void*)"SetEnvironmentDetail", (void*)20);
-    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal134, pLocal132, &tLocal130);
+    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal134, pLocal132, &tLocal130);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal130));
     unsigned char nLocal136;
-    Object_143EFDD80_74 tLocal135;
+    D2StringStrc tLocal135;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal135, (void const*)"AtmosphericsQuality", (unsigned long long)sub_0000000140335370(&nLocal136));
     void* pLocal137 = sub_000000014042D760();
     Object_143EFDD80_1 tLocal139;
     Object_143EFDD80_75 tLocal138;
     tLocal139 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal138, (void*)"SetAtmosphericsQuality", (void*)22);
-    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal139, pLocal137, &tLocal135);
+    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal139, pLocal137, &tLocal135);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal135));
     Object_143EFDD80_77 tLocal140;
     unsigned char nLocal141;
@@ -1582,25 +1108,25 @@ void sub_0000000143EFDD80(VideoOptionsPanel* pThis)
     Object_143EFDD80_78 tLocal143;
     Object_143EFDD80_1 tLocal144;
     tLocal144 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal143, (void*)"SetTransparencyQuality", (void*)22);
-    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal144, pLocal142, &tLocal140);
+    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal144, pLocal142, &tLocal140);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal140));
     unsigned char nLocal146;
-    Object_143EFDD80_80 tLocal145;
+    D2StringStrc tLocal145;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal145, (void const*)"ShadowQuality", (unsigned long long)sub_0000000140335370(&nLocal146));
     void* pLocal147 = sub_000000014042DA00();
     Object_143EFDD80_81 tLocal148;
     Object_143EFDD80_1 tLocal149;
     tLocal149 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal148, (void*)"SetShadowQuality", (void*)16);
-    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal149, pLocal147, &tLocal145);
+    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal149, pLocal147, &tLocal145);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal145));
     unsigned char nLocal151;
     Object_143EFDD80_83 tLocal150;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal150, (void const*)"AntiAliasing", (unsigned long long)sub_0000000140335370(&nLocal151));
     void* pLocal152 = sub_000000014042DB50();
-    Object_143EFDD80_84 tLocal153;
+    Object_140365B90 tLocal153;
     Object_143EFDD80_1 tLocal154;
     tLocal154 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal153, (void*)"SetAntiAliasing", (void*)15);
-    void* pLocal155 = ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal154, pLocal152, &tLocal150);
+    void* pLocal155 = ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal154, pLocal152, &tLocal150);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal150));
     Object_143EFDD80_86 tLocal156;
     unsigned char nLocal157;
@@ -1609,40 +1135,40 @@ void sub_0000000143EFDD80(VideoOptionsPanel* pThis)
     Object_143EFDD80_1 tLocal160;
     Object_143EFDD80_87 tLocal159;
     tLocal160 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal159, (void*)"SetDynamicResolutionScaling", (void*)27);
-    void* pLocal161 = ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal160, pLocal158, &tLocal156);
+    void* pLocal161 = ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal160, pLocal158, &tLocal156);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal156));
     if (!sub_0000000140336690())
     {
         unsigned char nLocal163;
-        Object_143EFDD80_89 tLocal162;
+        D2StringStrc tLocal162;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal162, (void const*)"VfxQuality", (unsigned long long)sub_0000000140335370(&nLocal163));
         void* pLocal164 = sub_000000014042DCF0();
-        Object_143EFDD80_90 tLocal165;
+        Object_140365B90 tLocal165;
         Object_143EFDD80_1 tLocal166;
         tLocal166 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal165, (void*)"SetVfxQuality", (void*)13);
-        ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal166, pLocal164, &tLocal162);
+        ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal166, pLocal164, &tLocal162);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal162));
-        Object_143EFDD80_92 tLocal167;
+        D2StringStrc tLocal167;
         unsigned char nLocal168;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal167, (void const*)"VfxLightingQuality", (unsigned long long)sub_0000000140335370(&nLocal168));
         void* pLocal169 = &sub_000000014042DDC0();
         Object_143EFDD80_1 tLocal171;
-        Object_143EFDD80_93 tLocal170;
+        Object_140365B90 tLocal170;
         tLocal171 = *(Object_143EFDD80_1*)sub_000000014035B680_Arg(&tLocal170, (void*)"SetVfxLightingQuality", (void*)21);
-        ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, tLocal171, pLocal169, &tLocal167);
+        ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, tLocal171, pLocal169, &tLocal167);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal167));
     }
     Object_143EFDD80_95 tLocal172;
     unsigned char nLocal173;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal172, (void const*)"GammaCalibration", (unsigned long long)sub_0000000140335370(&nLocal173));
     Object_143EFDD80_96 tLocal174;
-    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, *(Object_143EFDD80_1*)sub_00000001415AC980(&tLocal174), 0, &tLocal172);
+    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, *(Object_143EFDD80_1*)sub_00000001415AC980(&tLocal174), 0, &tLocal172);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal172));
     unsigned char nLocal176;
     Object_143EFDD80_97 tLocal175;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal175, (void const*)"ScreenSpaceCalibration", (unsigned long long)sub_0000000140335370(&nLocal176));
-    Object_143EFDD80_98 tLocal177;
-    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143EFDD80_103*)pThis, *(Object_143EFDD80_1*)sub_00000001415AC980(&tLocal177), 0, &tLocal175);
+    Object_143EFDD80_96 tLocal177;
+    ((void*(*)(void*, Object_143EFDD80_1, void*, void*))sub_0000000143EDE670)((Object_143F01BE0*)pThis, *(Object_143EFDD80_1*)sub_00000001415AC980(&tLocal177), 0, &tLocal175);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal175));
     Object_143EFDD80_99 tLocal179;
     void* pLocal178 = &tLocal179;
@@ -1650,14 +1176,14 @@ void sub_0000000143EFDD80(VideoOptionsPanel* pThis)
     Object_143EFDD80_100 tLocal182;
     void* pLocal181 = &tLocal182;
     void* pLocal183 = sub_0000000143F03F50(pLocal181, tLocal65.n00);
-    sub_0000000143EDE1C0((Object_143EDE1C0_1*)pLocal155, pLocal183, pLocal180);
+    sub_0000000143EDE1C0((Object_143F080B0*)pLocal155, pLocal183, pLocal180);
     Object_143EFDD80_101 tLocal185;
     void* pLocal184 = &tLocal185;
     void* pLocal186 = sub_0000000140384160((Object_140384160*)pLocal184, g_00000001489B8B5C);
     Object_143EFDD80_102 tLocal188;
     void* pLocal187 = &tLocal188;
     void* pLocal189 = sub_0000000143F03F50(pLocal187, tLocal65.n00);
-    sub_0000000143EDE1C0((Object_143EDE1C0_1*)pLocal161, pLocal189, pLocal186);
+    sub_0000000143EDE1C0((Object_143F080B0*)pLocal161, pLocal189, pLocal186);
     Object_143EFDD80_104 tLocal190;
     sub_0000000143F07AD0(&pThis->n1D0, sub_0000000140587340(&tLocal190));
     sub_0000000140587AE0(&tLocal190);
@@ -1687,7 +1213,7 @@ void sub_0000000143EFDD80(VideoOptionsPanel* pThis)
     sub_0000000143F05590(pLocal206, &tLocal208, (void*)"AtmosphericsQuality", &pLocal207);
     void* pLocal209 = &pThis->n1D0;
     void* pLocal210 = sub_000000014042D8B0();
-    Object_143EFDD80_111 tLocal211;
+    Object_143EFDD80_110 tLocal211;
     sub_0000000143F05590(pLocal209, &tLocal211, (void*)"TransparencyQuality", &pLocal210);
     void* pLocal212 = &pThis->n1D0;
     void* pLocal213 = sub_000000014042DA00();
@@ -1720,7 +1246,7 @@ void sub_0000000143EFDD80(VideoOptionsPanel* pThis)
         sub_0000000143F06250(pLocal227, &tLocal229, (void*)"FramerateCap", &pLocal228);
         void* pLocal230 = &pThis->n1D0;
         void* pLocal231 = sub_000000014042DE90();
-        Object_143EFDD80_118 tLocal232;
+        Object_143EFDD80_108 tLocal232;
         sub_0000000143F04C00(pLocal230, &tLocal232, (void*)"FramerateTarget", &pLocal231);
     }
     sub_0000000143F01650(pThis);
@@ -1744,9 +1270,9 @@ void sub_0000000143EFF950(VideoOptionsPanel* pThis)
         {
             if (!pThis->b198)
             {
-                sub_00000001416B4890((Object_1416B4890*)pLocal1, nLocal3);
+                sub_00000001416B4890((Object_14169F8A0*)pLocal1, nLocal3);
             }
-            void* pLocal4 = ((void*(*)(Object_143EDE720_1*, blz::string_view))sub_0000000143EDE720)((Object_143EDE720_1*)pThis, blz::string_view("ScreenResolution"));
+            void* pLocal4 = ((void*(*)(Object_143EE5090*, blz::string_view))sub_0000000143EDE720)((Object_143EE5090*)pThis, blz::string_view("ScreenResolution"));
             if (pLocal4)
             {
                 ((Interface_143EFF950*)pLocal4)->vf2(pThis);
@@ -1754,50 +1280,50 @@ void sub_0000000143EFF950(VideoOptionsPanel* pThis)
         }
     }
     void* pLocal5 = sub_000000014169D6C0(pThis, (void*)"ScreenResolution");
-    Object_143EFF950_7 tText;
+    D2StringStrc tText;
     DisplayMemory tMemory;
     Object_143EFF950_19 tFrom;
     Object_143EFF950_19 tTo;
     Object_143EFF950_19 tColor;
     if (pLocal5)
     {
-        void* pLocal6 = sub_0000000142E71420((Object_142E71420*)sub_0000000142B782F0());
+        void* pLocal6 = sub_0000000142E71420((Object_1404EA4F0*)sub_0000000142B782F0());
         if (pLocal6)
         {
             void* pLocal7 = sub_0000000142B782F0();
-            Object_143EFF950_2 tLocal8;
-            sub_0000000142E71480((Object_142E71480_1*)pLocal7, (Object_142E71480*)(&tLocal8), pLocal6);
-            if (sub_00000001433C9090((Object_1433C9090*)(&tLocal8), (void*)0xCBF29CE484222325ULL) != pThis->p1A0)
+            Object_142E71480 tLocal8;
+            sub_0000000142E71480((Object_1404EA4F0*)pLocal7, (Object_142E71480*)(&tLocal8), pLocal6);
+            if (sub_00000001433C9090((Object_142E71480*)(&tLocal8), (void*)0xCBF29CE484222325ULL) != pThis->p1A0)
             {
                 sub_0000000143F01650(pThis);
-                pThis->p1A0 = sub_00000001433C9090((Object_1433C9090*)(&tLocal8), (void*)0xCBF29CE484222325ULL);
+                pThis->p1A0 = sub_00000001433C9090((Object_142E71480*)(&tLocal8), (void*)0xCBF29CE484222325ULL);
             }
             if (!pThis->b198)
             {
                 Object_143EFF950_3 tLocal9;
                 tLocal9.p00 = sub_0000000140FFD0A0();
-                Object_143EFF950_4 tLocal10;
+                D2StringStrc tLocal10;
                 sub_000000014376CC50(&tLocal10, (void*)"%dx%d", *(int*)((char*)&tLocal9 + 0), *(int*)((char*)&tLocal9 + 4));
                 Object_143EFF950_5 tLocal12;
                 void* pLocal11 = &tLocal12;
-                int nLocal13 = sub_00000001416B4C50((Object_1416B4C50*)pLocal5, ((sub_00000001403C03E0_Pair*)(&tLocal10))->Make(pLocal11));
+                int nLocal13 = sub_00000001416B4C50((Object_14169F8A0*)pLocal5, ((sub_00000001403C03E0_Pair*)(&tLocal10))->Make(pLocal11));
                 if (nLocal13 != -1)
                 {
-                    sub_00000001416B4890((Object_1416B4890*)pLocal5, nLocal13);
+                    sub_00000001416B4890((Object_14169F8A0*)pLocal5, nLocal13);
                 }
                 else
                 {
-                    sub_00000001416B4BF0((Object_1416B4BF0*)pLocal5, &tLocal10);
+                    sub_00000001416B4BF0((Object_14169F8A0*)pLocal5, &tLocal10);
                 }
                 ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal10));
             }
         }
         sub_000000014169F850((Object_14169F850*)pLocal5, &tText);
-        if (sub_00000001403C2B70((Object_1403C2B70*)(&tText), (void*)"?"))
+        if (sub_00000001403C2B70((D2StringStrc*)(&tText), (void*)"?"))
         {
-            Object_143EFF950_7 tLocal15;
-            substr((Object_14039A230*)(&tText), &tLocal15, 0, sub_000000014033E540((Object_14033E540*)(&tText), (void*)"x", 0));
-            Object_143EFF950_8 tLocal16;
+            D2StringStrc tLocal15;
+            substr((Object_14039A230*)(&tText), &tLocal15, 0, sub_000000014033E540((D2StringStrc*)(&tText), (void*)"x", 0));
+            D2StringStrc tLocal16;
             substr((Object_14039A230*)(&tText), &tLocal16, (unsigned long long)(&((Object_143EFF950_9*)sub_0000000140363840(&tLocal15))->n01), (void*)0xFFFFFFFFFFFFFFFFULL);
             nWidth = sub_000000014376F3C0(&tLocal15, 0, 10);
             int nLocal17 = sub_000000014376F3C0(&tLocal16, 0, 10);
@@ -1806,7 +1332,7 @@ void sub_0000000143EFF950(VideoOptionsPanel* pThis)
             tLocal19.n00 = nWidth;
             tLocal19.n04 = nLocal17;
             void* pLocal20 = (void*)(*(long long*)((char*)&tLocal19 + 0));
-            sub_0000000143F08900((Object_143F08900*)pLocal18, pLocal20);
+            sub_0000000143F08900((Object_1403673C0*)pLocal18, pLocal20);
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal16));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal15));
         }
@@ -1827,7 +1353,7 @@ void sub_0000000143EFF950(VideoOptionsPanel* pThis)
             ((Interface_143EFF950_1*)pLocal22)->vf25();
         }
         void* pLocal24 = sub_0000000142B78350();
-        sub_0000000143F08930((Object_143F08930*)pLocal24, fLocal23);
+        sub_0000000143F08930((Object_1403673C0*)pLocal24, fLocal23);
     }
     void* pLocal25 = sub_000000014072BA60(pThis, (void*)"VRAMUsage");
     if (pLocal25)
@@ -1835,9 +1361,9 @@ void sub_0000000143EFF950(VideoOptionsPanel* pThis)
         void* pLocal26 = FindTile_140496060(pThis, "VRAMUsageImage");
         if (pLocal26)
         {
-            Object_143EFF950_11* pLocal27 = (Object_143EFF950_11*)sub_0000000142B782F0();
+            Object_1404EA4F0* pLocal27 = (Object_1404EA4F0*)sub_0000000142B782F0();
             ((Interface_143EFF950_2*)pLocal27->p10)->vf47(&tMemory.n00);
-            Object_143EFF950_12* pLocal28 = (Object_143EFF950_12*)((void*(*)(Object_143EDE720_1*, blz::string_view))sub_0000000143EDE720)((Object_143EDE720_1*)pThis, blz::string_view("TextureQuality"));
+            Object_143EFC460_2* pLocal28 = (Object_143EFC460_2*)((void*(*)(Object_143EE5090*, blz::string_view))sub_0000000143EDE720)((Object_143EE5090*)pThis, blz::string_view("TextureQuality"));
             if (pLocal28)
             {
                 void* pLocal29 = FindDescendant(pThis, (char const*)c_str(&pLocal28->n98));
@@ -1850,7 +1376,7 @@ void sub_0000000143EFF950(VideoOptionsPanel* pThis)
                         void* pLocal31 = &tLocal32;
                         int nLocal33 = (int)(long long)sub_000000014161BE80((Object_14161BE80_1*)pLocal30, sub_0000000143EE4E10((Object_143EE4E10*)pLocal30, pLocal31));
                         void* pLocal34 = sub_0000000142B78350();
-                        sub_0000000143F08960((Object_143F08960*)pLocal34, nLocal33);
+                        sub_0000000143F08960((Object_1403673C0*)pLocal34, nLocal33);
                     }
                 }
             }
@@ -1875,12 +1401,12 @@ void sub_0000000143EFF950(VideoOptionsPanel* pThis)
                     tLocal2.n04 = tLocal39.n04;
                     tLocal2.n08 = nLocal47;
                     tLocal2.n0C = tLocal39.n0C;
-                    Object_143EFF950_18 tLocal48;
+                    D2RectStrc tLocal48;
                     sub_000000014069E3F0(pThis, &tLocal48);
-                    if (tLocal39.n04 <= tLocal48.n04)
+                    if (tLocal39.n04 <= tLocal48.nB)
                     {
-                        tLocal2.n04 = tLocal48.n04;
-                        int nLocal49 = tLocal48.n04 - tLocal39.n04;
+                        tLocal2.n04 = tLocal48.nB;
+                        int nLocal49 = tLocal48.nB - tLocal39.n04;
                         tLocal2.n0C = tLocal39.n0C - nLocal49;
                     }
                     else
@@ -1915,13 +1441,13 @@ void sub_0000000143EFF950(VideoOptionsPanel* pThis)
                         tColor = *(Object_143EFF950_19*)(&tTo);
                     }
                 }
-                ((void(*)(Object_140744860*, Object_143EFF950_19))sub_0000000140744860)((Object_140744860*)pLocal38, tColor);
-                sub_0000000143F088D0((Object_143F088D0*)pLocal38, (Object_143F088D0_1*)(&tLocal2));
+                ((void(*)(Object_140533780*, Object_143EFF950_19))sub_0000000140744860)((Object_140533780*)pLocal38, tColor);
+                sub_0000000143F088D0((Object_140533780*)pLocal38, (Object_143F088D0_1*)(&tLocal2));
                 Object_143EFF950_21 tLocal58;
                 tLocal58.n00 = pThis->m_vramUsageBarOffset.x;
                 tLocal58.n04 = pThis->m_vramUsageBarOffset.y;
                 ((Object_1415B0AE0*)pLocal38)->sub_00000001415B0AE0((void**)(&tLocal58));
-                sub_000000014162E310((Object_14162E310*)pLocal38, 0.99000001f);
+                sub_000000014162E310((Object_140533780*)pLocal38, 0.99000001f);
                 sub_000000014069E5A0((Object_14069E5A0*)pLocal38, 1.0f);
                 ((Interface_143EFF950_3*)pLocal38)->vf3();
             }
@@ -1936,7 +1462,7 @@ void sub_0000000143EFF950(VideoOptionsPanel* pThis)
         }
         else
         {
-            sub_000000014161B680((Object_14161B680*)pLocal59);
+            sub_000000014161B680((Object_14161B5B0*)pLocal59);
         }
     }
     void* pLocal60 = sub_00000001406A2C30(pThis, (void*)"DynamicResolutionScaling");
@@ -1955,7 +1481,7 @@ void sub_0000000143EFF950(VideoOptionsPanel* pThis)
 }
 
 // 0x0000000143F005C0
-void sub_0000000143F005C0(VideoOptionsPanel* pThis, Object_143F005C0_2* pArg2)
+void sub_0000000143F005C0(VideoOptionsPanel* pThis, Object_14069B370* pArg2)
 {
     unsigned char nLocal1 = 0;
     void* pLocal2 = pArg2;
@@ -1968,9 +1494,9 @@ void sub_0000000143F005C0(VideoOptionsPanel* pThis, Object_143F005C0_2* pArg2)
             void* pLocal5 = sub_000000014042CFB0();
             ((Interface_143F005C0*)pLocal5)->vf2();
             nLocal3 = 1;
-            Object_143F005C0_3 tLocal7;
-            void* pLocal6 = ((void*(*)(Object_140355A80*, Object_143F005C0, Object_143F005C0))sub_0000000140355A80)((Object_140355A80*)(&tLocal7), (const Object_143F005C0&)By_005C0::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), (const Object_143F005C0&)By_005C0::sub_000000014035B680_Arg((void*)"UnloadPanel", (void*)11));
-            UISystem::Broadcast((Object_14158E890_2*)sub_0000000140390D80(pLocal6, (void*)"ConfirmResolutionChangeModal"));
+            D2WidgetMessageStrc tLocal7;
+            void* pLocal6 = ((void*(*)(Object_140355A80*, Object_1404061A0, Object_1404061A0))sub_0000000140355A80)((Object_140355A80*)(&tLocal7), (const Object_1404061A0&)By_005C0::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), (const Object_1404061A0&)By_005C0::sub_000000014035B680_Arg((void*)"UnloadPanel", (void*)11));
+            UISystem::Broadcast((D2WidgetMessageStrc*)sub_0000000140390D80(pLocal6, (void*)"ConfirmResolutionChangeModal"));
             ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal7));
         }
         else
@@ -1980,9 +1506,9 @@ void sub_0000000143F005C0(VideoOptionsPanel* pThis, Object_143F005C0_2* pArg2)
             {
                 sub_000000014044E6C0(sub_000000014042CFB0());
                 nLocal3 = 1;
-                Object_143F005C0_4 tLocal10;
-                void* pLocal9 = ((void*(*)(Object_140355A80*, Object_143F005C0, Object_143F005C0))sub_0000000140355A80)((Object_140355A80*)(&tLocal10), (const Object_143F005C0&)By_005C0::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), (const Object_143F005C0&)By_005C0::sub_000000014035B680_Arg((void*)"UnloadPanel", (void*)11));
-                UISystem::Broadcast((Object_14158E890_2*)sub_0000000140390D80(pLocal9, (void*)"ConfirmResolutionChangeModal"));
+                D2WidgetMessageStrc tLocal10;
+                void* pLocal9 = ((void*(*)(Object_140355A80*, Object_1404061A0, Object_1404061A0))sub_0000000140355A80)((Object_140355A80*)(&tLocal10), (const Object_1404061A0&)By_005C0::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), (const Object_1404061A0&)By_005C0::sub_000000014035B680_Arg((void*)"UnloadPanel", (void*)11));
+                UISystem::Broadcast((D2WidgetMessageStrc*)sub_0000000140390D80(pLocal9, (void*)"ConfirmResolutionChangeModal"));
                 ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal10));
             }
             else
@@ -1992,34 +1518,34 @@ void sub_0000000143F005C0(VideoOptionsPanel* pThis, Object_143F005C0_2* pArg2)
                 {
                     if (sub_00000001410009A0())
                     {
-                        Object_143F005C0_5 tLocal13;
-                        void* pLocal12 = ((void*(*)(Object_140355A80*, Object_143F005C0, Object_143F005C0))sub_0000000140355A80)((Object_140355A80*)(&tLocal13), (const Object_143F005C0&)By_005C0::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), (const Object_143F005C0&)By_005C0::sub_000000014035B680_Arg((void*)"OpenPanel", (void*)9));
-                        UISystem::Broadcast((Object_14158E890_2*)sub_0000000140390D80(pLocal12, (void*)"HDRCalibrationPanel"));
+                        D2WidgetMessageStrc tLocal13;
+                        void* pLocal12 = ((void*(*)(Object_140355A80*, Object_1404061A0, Object_1404061A0))sub_0000000140355A80)((Object_140355A80*)(&tLocal13), (const Object_1404061A0&)By_005C0::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), (const Object_1404061A0&)By_005C0::sub_000000014035B680_Arg((void*)"OpenPanel", (void*)9));
+                        UISystem::Broadcast((D2WidgetMessageStrc*)sub_0000000140390D80(pLocal12, (void*)"HDRCalibrationPanel"));
                         ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal13));
                     }
                     else
                     {
-                        Object_143F005C0_6 tLocal15;
-                        void* pLocal14 = ((void*(*)(Object_140355A80*, Object_143F005C0, Object_143F005C0))sub_0000000140355A80)((Object_140355A80*)(&tLocal15), (const Object_143F005C0&)By_005C0::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), (const Object_143F005C0&)By_005C0::sub_000000014035B680_Arg((void*)"OpenPanel", (void*)9));
-                        UISystem::Broadcast((Object_14158E890_2*)sub_0000000140390D80(pLocal14, (void*)"GammaCalibrationPanel"));
+                        D2WidgetMessageStrc tLocal15;
+                        void* pLocal14 = ((void*(*)(Object_140355A80*, Object_1404061A0, Object_1404061A0))sub_0000000140355A80)((Object_140355A80*)(&tLocal15), (const Object_1404061A0&)By_005C0::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), (const Object_1404061A0&)By_005C0::sub_000000014035B680_Arg((void*)"OpenPanel", (void*)9));
+                        UISystem::Broadcast((D2WidgetMessageStrc*)sub_0000000140390D80(pLocal14, (void*)"GammaCalibrationPanel"));
                         ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal15));
                     }
                 }
                 else
                 {
                     void* pLocal16 = &pThis->n1D0;
-                    Object_143F005C0_8 tLocal17;
+                    Object_140587CD0 tLocal17;
                     sub_000000014058ADD0(pLocal16, &tLocal17);
-                    Object_143F005C0_9 tLocal18;
+                    Object_140580A90_2 tLocal18;
                     sub_000000014058B040(pLocal16, &tLocal18);
                     for (; sub_0000000140587B20(&tLocal17, &tLocal18); sub_0000000140587BD0(&tLocal17))
                     {
                         Object_143F005C0_10 tLocal19;
                         sub_0000000143F07350(&tLocal19, sub_0000000140587BB0(&tLocal17));
-                        Object_143F005C0_11 tLocal20;
+                        D2StringStrc tLocal20;
                         sub_0000000140339830(&tLocal20);
                         sub_000000014033DA40(&tLocal20, (void*)"Set%s", c_str(&tLocal19));
-                        Object_143F005C0_12 tLocal22;
+                        Object_140355B70 tLocal22;
                         void* pLocal21 = ((void*(*)(Object_140355B70*, void*))sub_0000000140355B70)((Object_140355B70*)(&tLocal22), c_str(&tLocal20));
                         if (sub_00000001403670A0(pLocal21, &pArg2->n88))
                         {
@@ -2055,7 +1581,7 @@ void sub_0000000143F005C0(VideoOptionsPanel* pThis, Object_143F005C0_2* pArg2)
         }
         if (nLocal3)
         {
-            void* pLocal32 = ((void*(*)(Object_143EDE720_1*, blz::string_view))sub_0000000143EDE720)((Object_143EDE720_1*)pThis, blz::string_view("ScreenResolution"));
+            void* pLocal32 = ((void*(*)(Object_143EE5090*, blz::string_view))sub_0000000143EDE720)((Object_143EE5090*)pThis, blz::string_view("ScreenResolution"));
             if (pLocal32)
             {
                 ((Interface_143F005C0_2*)pLocal32)->vf2(pThis);
@@ -2069,9 +1595,9 @@ void sub_0000000143F005C0(VideoOptionsPanel* pThis, Object_143F005C0_2* pArg2)
 }
 
 // 0x0000000143F00E40
-void sub_0000000143F00E40(Object_143F00E40* pArg1)
+void sub_0000000143F00E40(Object_143EE5090* pArg1)
 {
-    int nLocal1 = sub_0000000142A47E70((Object_142A47E70*)&((Setting_14042D110&(*)())sub_000000014042D110)());
+    int nLocal1 = sub_0000000142A47E70((Object_14044F180*)&((Setting_14042D110&(*)())sub_000000014042D110)());
     void* pLocal2 = 0;
     switch (nLocal1)
     {
@@ -2117,13 +1643,13 @@ void sub_0000000143F00E40(Object_143F00E40* pArg1)
         for (; (void*)(long long)nLocal3 < sub_0000000143F09270(pLocal2); ++nLocal3)
         {
             void* pLocal4 = &pArg1->n1D0;
-            Object_143F00E40_1 tLocal5;
+            Object_140587CD0 tLocal5;
             sub_000000014058B100(pLocal4, &tLocal5, sub_0000000143F091D0(pLocal2, (void*)(long long)nLocal3));
             void* pLocal6 = &pArg1->n1D0;
-            Object_143F00E40_2 tLocal7;
+            Object_140580A90_2 tLocal7;
             if (sub_0000000140587B20(&tLocal5, sub_000000014058B040(pLocal6, &tLocal7)))
             {
-                void* pLocal8 = ((Object_143F00E40_3*)sub_0000000140587B80(&tLocal5))->p28;
+                void* pLocal8 = ((Object_140580A90_3*)sub_0000000140587B80(&tLocal5))->p28;
                 if (pLocal8)
                 {
                     void* pLocal9 = sub_0000000140FAE950(pArg1, c_str(sub_0000000143F091D0(pLocal2, (void*)(long long)nLocal3)));
@@ -2158,7 +1684,7 @@ void sub_0000000143F00E40(Object_143F00E40* pArg1)
                 }
             }
         }
-        Object_143F00E40_6* pLocal16 = (Object_143F00E40_6*)((void*(*)(Object_143EDE720_1*, blz::string_view))sub_0000000143EDE720)((Object_143EDE720_1*)pArg1, blz::string_view("TextureQuality"));
+        Object_143EFC460_2* pLocal16 = (Object_143EFC460_2*)((void*(*)(Object_143EE5090*, blz::string_view))sub_0000000143EDE720)((Object_143EE5090*)pArg1, blz::string_view("TextureQuality"));
         if (pLocal16)
         {
             void* pLocal17 = FindDescendant((Widget*)pArg1, (char const*)c_str(&pLocal16->n98));
@@ -2167,11 +1693,11 @@ void sub_0000000143F00E40(Object_143F00E40* pArg1)
                 void* pLocal18 = sub_0000000140FAE4D0(pLocal17);
                 if (pLocal18)
                 {
-                    sub_000000014161B270(pLocal18, sub_0000000142A47E70((Object_142A47E70*)pLocal16->p90));
+                    sub_000000014161B270(pLocal18, sub_0000000142A47E70((Object_14044F180*)pLocal16->p90));
                 }
             }
         }
-        Object_143F00E40_7* pLocal19 = (Object_143F00E40_7*)((void*(*)(Object_143EDE720_1*, blz::string_view))sub_0000000143EDE720)((Object_143EDE720_1*)pArg1, blz::string_view("GraphicPresets"));
+        Object_143EFC460_2* pLocal19 = (Object_143EFC460_2*)((void*(*)(Object_143EE5090*, blz::string_view))sub_0000000143EDE720)((Object_143EE5090*)pArg1, blz::string_view("GraphicPresets"));
         if (pLocal19)
         {
             void* pLocal20 = FindDescendant((Widget*)pArg1, (char const*)c_str(&pLocal19->n98));
@@ -2180,7 +1706,7 @@ void sub_0000000143F00E40(Object_143F00E40* pArg1)
                 void* pLocal21 = sub_0000000140FAE4D0(pLocal20);
                 if (pLocal21)
                 {
-                    sub_000000014161B270(pLocal21, sub_0000000142A47E70((Object_142A47E70*)pLocal19->p90));
+                    sub_000000014161B270(pLocal21, sub_0000000142A47E70((Object_14044F180*)pLocal19->p90));
                 }
             }
         }
@@ -2220,7 +1746,7 @@ void sub_0000000143F01650(void* pArg1)
         for (; pLocal6 != tFrame1.pLocal7; pLocal6 = (Object_143F01650_2*)(&pLocal6->n08))
         {
             void* pLocal8 = pLocal6->p00;
-            tFrame1.pLocal9 = ((Object_143F01650_3*)sub_0000000142B782F0())->p08;
+            tFrame1.pLocal9 = ((Object_1404EA4F0*)sub_0000000142B782F0())->p08;
             Object_143F01650_4 tLocal10;
             tLocal10 = *(Object_143F01650_4*)((Interface_143F01650*)tFrame1.pLocal9)->vf11(pLocal8);
             Object_143F01650_6 tLocal11;
@@ -2262,7 +1788,7 @@ void sub_0000000143F01650(void* pArg1)
         for (; pLocal21 != pLocal22; pLocal21 = (Object_143F01650_11*)(&pLocal21->n08))
         {
             tFrame1.tLocal14.p10 = pLocal21->p00;
-            Object_143F01650_12 tLocal23;
+            D2StringStrc tLocal23;
             sub_0000000143F06BE0(&tLocal20, sub_000000014376CC50(&tLocal23, (void*)"%dx%d", *(int*)((char*)&tFrame1.tLocal14 + 16), *(int*)((char*)&tFrame1.tLocal14 + 20)));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal23));
         }
@@ -2278,7 +1804,7 @@ void sub_0000000143F01A00(VideoOptionsPanel* pThis, void* pArg2)
 {
     sub_0000000143EDEC10(pThis, pArg2);
     sub_000000014042C060();
-    sub_0000000143F00E40((Object_143F00E40*)pThis);
+    sub_0000000143F00E40((Object_143EE5090*)pThis);
 }
 
 // 0x0000000143F01A40
@@ -2335,17 +1861,17 @@ void sub_0000000143F01BE0(Object_143F01BE0* pArg1)
         Object_14161BE80_1* pLocal2 = (Object_14161BE80_1*)sub_0000000140FAE950(pArg1, (void*)"GraphicPresets");
         if (pLocal2)
         {
-            Object_143F01BE0_1 tLocal3;
-            Object_143F01BE0_1* pLocal4 = &tLocal3;
+            D2StringViewStrc tLocal3;
+            D2StringViewStrc* pLocal4 = &tLocal3;
             sub_000000014161B440(pLocal2, (Object_140384120_1*)sub_0000000140384160((Object_140384160*)pLocal4, (void*)"Low"));
-            Object_143F01BE0_2 tLocal5;
-            Object_143F01BE0_2* pLocal6 = &tLocal5;
+            D2StringViewStrc tLocal5;
+            D2StringViewStrc* pLocal6 = &tLocal5;
             sub_000000014161B440(pLocal2, (Object_140384120_1*)sub_0000000140384160((Object_140384160*)pLocal6, (void*)"Medium"));
-            Object_143F01BE0_3 tLocal7;
-            Object_143F01BE0_3* pLocal8 = &tLocal7;
+            D2StringViewStrc tLocal7;
+            D2StringViewStrc* pLocal8 = &tLocal7;
             sub_000000014161B440(pLocal2, (Object_140384120_1*)sub_0000000140384160((Object_140384160*)pLocal8, (void*)"High"));
-            Object_143F01BE0_4 tLocal9;
-            Object_143F01BE0_4* pLocal10 = &tLocal9;
+            D2StringViewStrc tLocal9;
+            D2StringViewStrc* pLocal10 = &tLocal9;
             sub_000000014161B440(pLocal2, (Object_140384120_1*)sub_0000000140384160((Object_140384160*)pLocal10, (void*)"VeryHigh"));
             if (nLocal1 < 4)
                 sub_000000014161B270(pLocal2, 7);
@@ -2355,14 +1881,14 @@ void sub_0000000143F01BE0(Object_143F01BE0* pArg1)
     Object_14161BE80_1* pLocal11 = (Object_14161BE80_1*)sub_0000000140FAE950(pArg1, (void*)"GraphicPresets");
     if (pLocal11)
     {
-        Object_143F01BE0_5 tLocal12;
-        Object_143F01BE0_5* pLocal13 = &tLocal12;
+        D2StringViewStrc tLocal12;
+        D2StringViewStrc* pLocal13 = &tLocal12;
         sub_000000014161B440(pLocal11, (Object_140384120_1*)sub_0000000140384160((Object_140384160*)pLocal13, (void*)"BatterySaver"));
-        Object_143F01BE0_6 tLocal14;
-        Object_143F01BE0_6* pLocal15 = &tLocal14;
+        D2StringViewStrc tLocal14;
+        D2StringViewStrc* pLocal15 = &tLocal14;
         sub_000000014161B440(pLocal11, (Object_140384120_1*)sub_0000000140384160((Object_140384160*)pLocal15, (void*)"Performance"));
-        Object_143F01BE0_7 tLocal16;
-        Object_143F01BE0_7* pLocal17 = &tLocal16;
+        D2StringViewStrc tLocal16;
+        D2StringViewStrc* pLocal17 = &tLocal16;
         sub_000000014161B440(pLocal11, (Object_140384120_1*)sub_0000000140384160((Object_140384160*)pLocal17, (void*)"Quality"));
         if (nLocal1 > 3)
             sub_000000014161B270(pLocal11, 7);
@@ -2374,7 +1900,7 @@ static void sub_0000000143F01E80(void* pArg1)
 {
     void* pLocal1 = sub_0000000143F04720((void*)"VideoOptionsPanel");
     if (pLocal1)
-        sub_0000000143F00E40((Object_143F00E40*)pLocal1);
+        sub_0000000143F00E40((Object_143EE5090*)pLocal1);
 }
 
 // 0x0000000143F03150
@@ -2396,10 +1922,10 @@ void* sub_0000000143F073B0(void** pArg1)
     int nLocal2;
     ((void*(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal1, (void const*)"ScreenResolution", (unsigned long long)sub_0000000140335370(&nLocal2));
     void* pLocal3 = sub_000000014042C6E0();
-    Object_143F073B0 tLocal4;
-    Object_143F073B0_1 tLocal5;
-    tLocal5 = *(Object_143F073B0_1*)sub_000000014035B680_Arg(&tLocal4, (void*)"SetScreenResolution", (void*)19);
-    Object_143F073B0_1 tLocal6;
+    Object_140365B90 tLocal4;
+    Object_143EDE7E0_3 tLocal5;
+    tLocal5 = *(Object_143EDE7E0_3*)sub_000000014035B680_Arg(&tLocal4, (void*)"SetScreenResolution", (void*)19);
+    Object_143EDE7E0_3 tLocal6;
     tLocal6 = tLocal5;
     sub_0000000143EE2A40((Object_143EE2A40*)pArg1, (Object_143EE2A40_1*)(&tLocal6), pLocal3, &tLocal1);
     ((void(*)(Buffer&))FreeBuffer)(tLocal1);
@@ -2430,15 +1956,15 @@ void* sub_0000000143F074F0(Object_143F074F0* pArg1, void* pArg2, void* pArg3)
 // 0x0000000143F07670
 void* sub_0000000143F07670(Object_143EE2A40* pArg1)
 {
-    Buffer_in07670 tLocal1;
+    D2StringStrc tLocal1;
     unsigned char nLocal2;
     ((void*(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal1, (void const*)"WindowMode", (unsigned long long)sub_0000000140335370(&nLocal2));
     void* pLocal3 = sub_000000014042CFB0();
-    Object_143F07670 tLocal4;
+    Object_140365B90 tLocal4;
     Object_143F07670_1 tLocal5;
     tLocal5 = *(Object_143F07670_1*)sub_000000014035B680_Arg(&tLocal4, (void*)"SetWindowMode", (void*)13);
-    ((void*(*)(Object_143EE2A40*, Object_143EE2A40_Arg2, void*, void*))sub_0000000143EE2A40)(pArg1, *(Object_143EE2A40_Arg2*)(&tLocal5), pLocal3, &tLocal1);
-    ((void(*)(Buffer_in07670&))FreeBuffer)(tLocal1);
+    ((void*(*)(Object_143EE2A40*, Object_143F07670_1, void*, void*))sub_0000000143EE2A40)(pArg1, *(Object_143F07670_1*)(&tLocal5), pLocal3, &tLocal1);
+    ((void(*)(D2StringStrc&))FreeBuffer)(tLocal1);
     pArg1->p00 = g_00000001489BAAB0;
     return pArg1;
 }
@@ -2491,7 +2017,7 @@ void sub_0000000143F085A0(Object_143F085A0* pArg1, Object_143EE5090* pArg2)
     {
         pArg1->p90->Slot1();
         void* pLocal2 = sub_0000000142A481A0(pArg1->p90);
-        Buffer_in07670 tLocal3;
+        D2StringStrc tLocal3;
         sub_000000014169F850(pLocal1, &tLocal3);
         if (strcmp((const char*)pLocal2, (const char*)c_str(&tLocal3)))
         {
@@ -2500,22 +2026,22 @@ void sub_0000000143F085A0(Object_143F085A0* pArg1, Object_143EE5090* pArg2)
                 sub_00000001416B4890(pLocal1, nLocal4);
             else
             {
-                Buffer_in07670 tLocal5;
+                D2StringStrc tLocal5;
                 unsigned char nLocal6;
                 ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal5, (void const*)pLocal2, (unsigned long long)sub_0000000140335370(&nLocal6));
                 sub_00000001416B4BF0(pLocal1, &tLocal5);
-                ((void(*)(Buffer_in07670&))FreeBuffer)(tLocal5);
+                ((void(*)(D2StringStrc&))FreeBuffer)(tLocal5);
             }
             Object_143F085A0_1* pLocal7 = pArg1->p90;
-            Buffer_in07670 tLocal8;
+            D2StringStrc tLocal8;
             unsigned char nLocal9;
             ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal8, (void const*)pLocal2, (unsigned long long)sub_0000000140335370(&nLocal9));
             sub_0000000142A48200(pLocal7, &tLocal8);
-            ((void(*)(Buffer_in07670&))FreeBuffer)(tLocal8);
+            ((void(*)(D2StringStrc&))FreeBuffer)(tLocal8);
             if (sub_0000000143EE5090(pArg2))
                 sub_0000000142A48330(pArg1->p90);
         }
-        ((void(*)(Buffer_in07670&))FreeBuffer)(tLocal3);
+        ((void(*)(D2StringStrc&))FreeBuffer)(tLocal3);
     }
 }
 
@@ -2523,11 +2049,11 @@ void sub_0000000143F085A0(Object_143F085A0* pArg1, Object_143EE5090* pArg2)
 void sub_0000000143F08820(void* pArg1, void* pArg2)
 {
     sub_0000000143EDE0D0((Object_143EDE0D0*)pArg1, pArg2);
-    if (sub_0000000142A47E70((Object_142A47E70*)sub_000000014042CFB0()))
+    if (sub_0000000142A47E70((Object_14044F180*)sub_000000014042CFB0()))
     {
-        Object_143F08820 tLocal2;
+        Object_14037A410 tLocal2;
         void* pLocal1 = &tLocal2;
-        Object_143F08820_1* pLocal3 = (Object_143F08820_1*)sub_0000000143EDE720((Object_143EDE720_1*)pArg2, sub_0000000140384160((Object_140384160*)pLocal1, (void*)"ScreenResolution"));
+        Object_143EFC460_2* pLocal3 = (Object_143EFC460_2*)sub_0000000143EDE720((Object_143EE5090*)pArg2, sub_0000000140384160((Object_140384160*)pLocal1, (void*)"ScreenResolution"));
         if (pLocal3)
         {
             void* pLocal4 = &pLocal3->nC0;
@@ -2537,25 +2063,25 @@ void sub_0000000143F08820(void* pArg1, void* pArg2)
 }
 
 // 0x0000000143F088D0
-void sub_0000000143F088D0(Object_143F088D0* pArg1, Object_143F088D0_1* pArg2)
+void sub_0000000143F088D0(Object_140533780* pArg1, Object_143F088D0_1* pArg2)
 {
     pArg1->tAC = *pArg2;
 }
 
 // 0x0000000143F08900
-void sub_0000000143F08900(Object_143F08900* pArg1, void* pArg2)
+void sub_0000000143F08900(Object_1403673C0* pArg1, void* pArg2)
 {
     pArg1->p8EB8 = pArg2;
 }
 
 // 0x0000000143F08930
-void sub_0000000143F08930(Object_143F08930* pArg1, float fArg2)
+void sub_0000000143F08930(Object_1403673C0* pArg1, float fArg2)
 {
     pArg1->f8EC0 = fArg2 / 1e+02f;
 }
 
 // 0x0000000143F08960
-void sub_0000000143F08960(Object_143F08960* pArg1, int nArg2)
+void sub_0000000143F08960(Object_1403673C0* pArg1, int nArg2)
 {
     pArg1->n8EB4 = nArg2;
 }
@@ -2570,13 +2096,13 @@ unsigned char sub_0000000143F08A40(Object_143F08A40* pArg1, Object_143EE5090* pA
         if (!sub_0000000142A47E70(sub_000000014042CFB0()))
         {
             void* pLocal3 = sub_000000014042C6E0();
-            Buffer_in07670 tLocal4;
+            D2StringStrc tLocal4;
             sub_000000014169F850(pLocal2, &tLocal4);
             sub_0000000142A48200(pLocal3, &tLocal4);
             nLocal1 = 1;
             if (sub_0000000143EE5090(pArg2))
                 sub_0000000142A48330(pLocal3);
-            ((void(*)(Buffer_in07670&))FreeBuffer)(tLocal4);
+            ((void(*)(D2StringStrc&))FreeBuffer)(tLocal4);
         }
         void* pLocal5 = &pArg1->nC0;
         sub_0000000143EE41B0(pLocal5, pArg2);
@@ -2601,8 +2127,8 @@ unsigned char sub_0000000143F08BB0(Object_143F08BB0* pArg1, void* pArg2)
             ((Object_142A48110*)pLocal3)->sub_0000000142A48110(sub_000000014169F8A0((Object_14169F8A0*)pLocal2));
             if (sub_0000000143EE5090((Object_143EE5090*)pArg2))
             {
-                ((void(*)(Object_142A48330*))sub_0000000142A48330)((Object_142A48330*)pLocal3);
-                Object_143F08BB0_2 tLocal5;
+                ((void(*)(Object_14044F180*))sub_0000000142A48330)((Object_14044F180*)pLocal3);
+                D2WidgetMessageStrc tLocal5;
                 void* pLocal4 = ((void*(*)(Object_140355A80*, Object_143F08BB0_1, Object_143F08BB0_1))sub_0000000140355A80)((Object_140355A80*)(&tLocal5), By_08BB0::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), By_08BB0::sub_000000014035B680_Arg((void*)"OpenPanel", (void*)9));
                 UISystem::Broadcast(sub_0000000140390D80(pLocal4, (void*)"ConfirmResolutionChangeModal"));
                 ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal5));
@@ -2612,7 +2138,7 @@ unsigned char sub_0000000143F08BB0(Object_143F08BB0* pArg1, void* pArg2)
         {
             ((Object_142A48110*)pLocal3)->sub_0000000142A48110(sub_000000014169F8A0((Object_14169F8A0*)pLocal2));
         }
-        void* pLocal6 = ((void*(*)(Object_143EDE720_1*, blz::string_view))sub_0000000143EDE720)((Object_143EDE720_1*)pArg2, blz::string_view("ScreenResolution"));
+        void* pLocal6 = ((void*(*)(Object_143EE5090*, blz::string_view))sub_0000000143EDE720)((Object_143EE5090*)pArg2, blz::string_view("ScreenResolution"));
         if (pLocal6)
         {
             ((Interface_143F08BB0*)pLocal6)->vf2(pArg2);

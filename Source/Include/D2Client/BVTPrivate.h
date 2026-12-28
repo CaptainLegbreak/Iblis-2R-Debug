@@ -1,4 +1,5 @@
 #pragma once
+#include "D2Client/Types.h"
 // What the files of D2Client/Game/BVT share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
@@ -51,30 +52,21 @@ struct NumberB_14080B8E0;
 struct NumberB_14080BAA0;
 struct Object_140356B90;
 struct Object_14038FF10;
-struct Object_14074C0B0;
 struct Object_1407657B0;
-struct Object_1407715D0;
 struct Object_140786290;
-struct Object_1407862C0;
 struct Object_140787BD0;
 struct Object_1407BC9C0;
 struct Object_1408D9F70;
-struct Object_1408DB240;
 struct Object_1409D7940_3;
 struct Object_1409D7940_4;
 struct Object_1409D7940_5;
-struct Object_140F51940;
 struct Object_140F51B50_Arg1;
 struct Object_1419CFBB0;
-struct Object_1437A95D0;
-struct Object_1437A95D0_3;
 struct Result_140776D30;
 struct Result_1407774A0;
 struct Result_140777FF0;
 struct Result_140778D80;
 struct Result_140778F90;
-struct Setting_0000000140093760;
-struct Table_1408157F0;
 struct Tag_1407F3250;
 struct Tag_1407F3410;
 struct Tag_1407F8040;
@@ -99,7 +91,6 @@ struct Text_140806B60;
 struct Text_140806D20;
 struct Text_14080B8E0;
 struct Text_14080BAA0;
-struct sub_00000001419998F0_SaveContainer;
 
 // CharacterCreationUtility.cpp
 void* sub_00000001408CEC60();   // 0x00000001408CEC60
@@ -219,7 +210,7 @@ int sub_00000001407715D0(Object_1407715D0* pArg1);   // 0x00000001407715D0
 // ProcessWarlockBVT.cpp
 void sub_00000001408152C0();   // 0x00000001408152C0
 void sub_00000001408155F0(int nArg1);   // 0x00000001408155F0
-void sub_00000001408157F0(const char* szName, Table_1408157F0* pSteps);   // 0x00000001408157F0
+void sub_00000001408157F0(const char* szName, Object_140756E30* pSteps);   // 0x00000001408157F0
 
 // outside the folder
 void* sub_0000000140335370(void*);   // 0x0000000140335370
@@ -267,7 +258,7 @@ bool sub_000000014040C4B0(bcErrorRecord*, const char*);   // 0x000000014040C4B0
 void* sub_00000001404109E0(void*, void*, ...);   // 0x00000001404109E0
 void sub_000000014041C7D0(void*);   // 0x000000014041C7D0
 void* sub_000000014042CC00();   // 0x000000014042CC00
-Setting_0000000140093760* AutomapFadeAllOpacity();   // 0x00000001404513C0
+Object_14044F180* AutomapFadeAllOpacity();   // 0x00000001404513C0
 D2SettingStrc* sub_00000001404528A0();   // 0x00000001404528A0
 void sub_0000000140481EC0(unsigned char, int);   // 0x0000000140481EC0
 void MSG_SendTwoDwords(unsigned char, int, int);   // 0x0000000140481F00
@@ -452,7 +443,7 @@ void* sub_00000001408D7570(void*);   // 0x00000001408D7570
 void* sub_00000001408D75E0(void*);   // 0x00000001408D75E0
 void* sub_00000001408D9BC0(void*);   // 0x00000001408D9BC0
 void* sub_00000001408D9F50(void*);   // 0x00000001408D9F50
-void sub_00000001408DB240(Object_1408DB240*);   // 0x00000001408DB240
+void sub_00000001408DB240(Object_140533780*);   // 0x00000001408DB240
 void* sub_00000001408DC090(void*, void*, void*);   // 0x00000001408DC090
 void sub_00000001408DC2F0(void*);   // 0x00000001408DC2F0
 int StatsGetCurrentStat(UNIT*, int, unsigned short = 0);   // 0x0000000140912380
@@ -487,7 +478,7 @@ bool sub_0000000140AE7FC0(unsigned char, void*, void*, int, void*, int);   // 0x
 int sub_0000000140AE80B0(unsigned char, void*, void*, int, int, unsigned int, void*, int);   // 0x0000000140AE80B0
 void sub_0000000140BCA1E0(int);   // 0x0000000140BCA1E0
 bool sub_0000000140F518D0(void*);   // 0x0000000140F518D0
-unsigned char sub_0000000140F51940(Object_140F51940*);   // 0x0000000140F51940
+unsigned char sub_0000000140F51940(Object_1407862C0*);   // 0x0000000140F51940
 bool sub_0000000140F51980(void*, void*);   // 0x0000000140F51980
 void* sub_0000000140F51B50(Object_140F51B50_Arg1);   // 0x0000000140F51B50
 void* sub_0000000140F54600(void*, void*);   // 0x0000000140F54600
@@ -505,7 +496,7 @@ void sub_00000001415EB2B0(void*, int, unsigned char);   // 0x00000001415EB2B0
 void sub_00000001416007D0(void*, int, unsigned char, unsigned char);   // 0x00000001416007D0
 void sub_0000000141600C40(void*, unsigned char);   // 0x0000000141600C40
 void sub_0000000141603830(void*, void*);   // 0x0000000141603830
-void sub_00000001419998F0(sub_00000001419998F0_SaveContainer*, int);   // 0x00000001419998F0
+void sub_00000001419998F0(Object_141999910*, int);   // 0x00000001419998F0
 void sub_00000001419A8B80(void*, long long, unsigned char, void*);   // 0x00000001419A8B80
 void sub_00000001419CFBB0(Object_1419CFBB0*, unsigned char);   // 0x00000001419CFBB0
 void* sub_00000001419D0A00(void*, void*, unsigned int, void*);   // 0x00000001419D0A00
@@ -519,7 +510,7 @@ void bcCloseFile(void**);   // 0x0000000143791430
 int bcWriteFile(void**, void*, int, int*);   // 0x0000000143791970
 bool sub_00000001437975D0(void*);   // 0x00000001437975D0
 int sub_0000000143797690(void*, unsigned char);   // 0x0000000143797690
-int sub_00000001437A95D0(Object_1437A95D0_3*, unsigned long long, Object_1437A95D0*);   // 0x00000001437A95D0
+int sub_00000001437A95D0(Object_140829230_3*, unsigned long long, Object_1437A95D0*);   // 0x00000001437A95D0
 bool sub_00000001437A9AF0(void*);   // 0x00000001437A9AF0
 void LogWrite(const char*, int, const char*, int, const char*, ...);   // 0x00000001437D6450
 int sub_0000000143AAECE0(int);   // 0x0000000143AAECE0

@@ -8,6 +8,7 @@
 #include "D2R/Records.h"
 #include "D2UI/UISystem.h"
 #include "D2Client/UnitPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct D2DrlgActStrc;
@@ -15,108 +16,38 @@ struct D2DynamicPathStrc;
 struct D2InventoryStrc;
 struct D2UnitStrc;
 struct Object_140356B90;
-struct Object_14064AAF0;
 struct Object_14064AAF0_1;
 struct Object_14064AAF0_2;
-struct Object_14064AC50;
 struct Object_14064AC50_1;
-struct Object_14064AC50_2;
-struct Object_14064AFF0;
 struct Object_14064AFF0_1;
-struct Object_14064AFF0_2;
 struct Object_14064AFF0_3;
-struct Object_14064B5D0;
 struct Object_14064B5D0_1;
-struct Object_14064B5D0_2;
-struct Object_14064B780;
 struct Object_14064B780_1;
-struct Object_14064B780_2;
-struct Object_14064B9D0;
 struct Object_14064B9D0_1;
-struct Object_14064B9D0_2;
-struct Object_14064BCB0;
 struct Object_14064BCB0_1;
-struct Object_14064BCB0_2;
-struct Object_14064C160;
 struct Object_14064C160_1;
-struct Object_14064C160_2;
-struct Object_14064C790;
 struct Object_14064C790_1;
-struct Object_14064C790_2;
-struct Object_14064CCA0;
-struct Object_14064CCA0_1;
-struct Object_14064CDA0;
-struct Object_14064CDA0_1;
-struct Object_14064CE60;
-struct Object_14064CFE0;
 struct Object_14064CFE0_1;
-struct Object_14064CFE0_2;
 struct Object_14064CFE0_3;
-struct Object_14064D550;
 struct Object_14064D550_1;
-struct Object_14064D550_2;
-struct Object_14064D7E0;
-struct Object_14064D7E0_1;
-struct Object_14064DA20;
-struct Object_14064DA20_1;
-struct Object_14064DB60;
 struct Object_14064DB60_1;
-struct Object_14064DB60_2;
-struct Object_14064E050;
 struct Object_14064E050_1;
-struct Object_14064E050_2;
-struct Object_14064E210;
 struct Object_14064E210_1;
-struct Object_14064E210_2;
-struct Object_14064E490;
 struct Object_14064E490_1;
-struct Object_14064E490_2;
-struct Object_14064E8E0;
 struct Object_14064E8E0_1;
-struct Object_14064E8E0_2;
-struct Object_14064F6A0;
 struct Object_14064F6A0_1;
-struct Object_14064F6A0_2;
-struct Object_14064F890;
-struct Object_14064F890_1;
-struct Object_14064FA50;
-struct Object_14064FA50_1;
-struct Object_14064FC00;
 struct Object_14064FC00_1;
-struct Object_14064FC00_2;
 struct Object_14064FDE0;
-struct Object_14064FF50;
 struct Object_14064FF50_1;
-struct Object_14064FF50_2;
-struct Object_14064FF50_3;
 struct Object_14064FF50_4;
-struct Object_140650650;
-struct Object_1406506D0;
-struct Object_140650720;
 struct Object_1406507E0;
-struct Object_140650A30;
 struct Object_140650DB0;
-struct Object_140651570;
-struct Object_140651570_1;
-struct Object_1406516E0;
-struct Object_1406516E0_1;
 struct Object_1406519D0;
-struct Object_140651B00;
 struct Object_140651D90;
 struct Object_140652590;
 struct Object_140652590_1;
 struct Object_140652770;
 struct Object_140652770_1;
-struct Object_140652E60;
-struct Object_140652E60_1;
-struct Object_140653140;
-struct Object_140653140_1;
-struct Object_1406534E0;
-struct Object_1406534E0_1;
-struct Object_140653820;
-struct Object_140653820_1;
-struct Object_1406539E0;
-struct Object_1406539E0_1;
 struct Object_140656970;
 struct Object_140656C00;
 struct Object_140915950;
@@ -142,547 +73,129 @@ struct Object_140356B90
 {
     char _unk0x00[0x120];
 };
-struct Object_14064AAF0
+struct Object_14064AAF0_2
 {
-    char _unk0x00[0x2];
-    unsigned char n02;                  // 0x02
-    char _unk0x03[0x5];
-    unsigned char n08;                  // 0x08
+    int n00;                                // 0x00
+    unsigned short n04;                     // 0x04
+    unsigned short n06;                     // 0x06
+    unsigned char n08;                      // 0x08
+    int n0C;                                // 0x0C
+    unsigned char n10;                      // 0x10
+    unsigned char n11;                      // 0x11
+    char _unk0x12[0x6];
+};
+struct Object_1406519D0
+{
+    Object_1406519D0() = default;
+    explicit Object_1406519D0(int);
+    int n00;                                // 0x00
+    int _unk0x04;
+    int n08;                                // 0x08
+    int _unk0x0C;
+    int n10;                                // 0x10
+    int _unk0x14;
+    int n18;                                // 0x18
+    int n1C;                                // 0x1C
+    int n20;                                // 0x20
+    int n24;                                // 0x24
 };
 struct Object_14064AAF0_1
 {
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
 };
-struct Object_14064AAF0_2
-{
-    char _unk0x00[0x4];
-    unsigned short n04;                 // 0x04
-    unsigned short n06;                 // 0x06
-    char _unk0x08[0x10];
-};
-#pragma pack(push, 1)
-struct Object_14064AC50
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                  // 0x02
-    char _unk0x03[0x1];
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
-    int n09;                            // 0x09
-    unsigned char n0D;                  // 0x0D
-};
-#pragma pack(pop)
 struct Object_14064AC50_1
 {
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
 };
-struct Object_14064AC50_2
-{
-    char _unk0x00[0x4];
-    unsigned short n04;                 // 0x04
-    unsigned short n06;                 // 0x06
-    unsigned char n08;                  // 0x08
-    char _unk0x09[0x3];
-    int n0C;                            // 0x0C
-    unsigned char n10;                  // 0x10
-    char _unk0x11[0x7];
-};
-#pragma pack(push, 1)
-struct Object_14064AFF0
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                  // 0x02
-    char _unk0x03[0x1];
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
-    int n09;                            // 0x09
-    unsigned char n0D;                  // 0x0D
-};
-#pragma pack(pop)
 struct Object_14064AFF0_1
 {
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
 };
-struct Object_14064AFF0_2
-{
-    char _unk0x00[0x4];
-    unsigned short n04;                 // 0x04
-    char _unk0x06[0x2];
-    unsigned char n08;                  // 0x08
-    char _unk0x09[0x3];
-    int n0C;                            // 0x0C
-    unsigned char n10;                  // 0x10
-    char _unk0x11[0x7];
-};
 struct Object_14064AFF0_3
 {
     long long _unk0x00[64];
-};
-struct Object_14064B5D0
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                  // 0x02
-    char _unk0x03[0x1];
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
 };
 struct Object_14064B5D0_1
 {
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
 };
-struct Object_14064B5D0_2
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
-    char _unk0x09[0xF];
-};
-struct Object_14064B780
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                  // 0x02
-    char _unk0x03[0x1];
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
-};
 struct Object_14064B780_1
 {
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
-};
-struct Object_14064B780_2
-{
-    char _unk0x00[0x4];
-    unsigned short n04;                 // 0x04
-    unsigned short n06;                 // 0x06
-    char _unk0x08[0x4];
-    int n0C;                            // 0x0C
-    unsigned char n10;                  // 0x10
-    char _unk0x11[0x7];
-};
-struct Object_14064B9D0
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                  // 0x02
-    char _unk0x03[0x1];
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
 };
 struct Object_14064B9D0_1
 {
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
 };
-struct Object_14064B9D0_2
-{
-    char _unk0x00[0x4];
-    unsigned short n04;                 // 0x04
-    unsigned short n06;                 // 0x06
-    char _unk0x08[0x10];
-};
-#pragma pack(push, 1)
-struct Object_14064BCB0
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                  // 0x02
-    unsigned char n03;                  // 0x03
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
-    int n09;                            // 0x09
-    unsigned char n0D;                  // 0x0D
-};
-#pragma pack(pop)
 struct Object_14064BCB0_1
 {
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
 };
-struct Object_14064BCB0_2
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
-    char _unk0x09[0x3];
-    int n0C;                            // 0x0C
-    unsigned char n10;                  // 0x10
-    unsigned char n11;                  // 0x11
-    char _unk0x12[0x6];
-};
-#pragma pack(push, 1)
-struct Object_14064C160
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                  // 0x02
-    unsigned char n03;                  // 0x03
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
-    int n09;                            // 0x09
-    unsigned char n0D;                  // 0x0D
-};
-#pragma pack(pop)
 struct Object_14064C160_1
 {
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
 };
-struct Object_14064C160_2
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
-    char _unk0x09[0x3];
-    int n0C;                            // 0x0C
-    unsigned char n10;                  // 0x10
-    unsigned char n11;                  // 0x11
-    char _unk0x12[0x6];
-};
-#pragma pack(push, 1)
-struct Object_14064C790
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                  // 0x02
-    unsigned char n03;                  // 0x03
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
-    int n09;                            // 0x09
-    unsigned char n0D;                  // 0x0D
-};
-#pragma pack(pop)
 struct Object_14064C790_1
 {
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
-};
-struct Object_14064C790_2
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
-    char _unk0x09[0x3];
-    int n0C;                            // 0x0C
-    unsigned char n10;                  // 0x10
-    unsigned char n11;                  // 0x11
-    char _unk0x12[0x6];
-};
-struct Object_14064CCA0
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                      // 0x02
-    char _unk0x03[0xA];
-    unsigned char n0D;                      // 0x0D
-};
-struct Object_14064CCA0_1
-{
-    char _unk0x00[0xC];
-    int n0C;                                // 0x0C
-    char _unk0x10[0x8];
-};
-struct Object_14064CDA0
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                      // 0x02
-    char _unk0x03[0xA];
-    unsigned char n0D;                      // 0x0D
-};
-struct Object_14064CDA0_1
-{
-    char _unk0x00[0x18];
-};
-struct Object_14064CE60
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                      // 0x02
-    char _unk0x03[0x1];
-    int n04;                                // 0x04
-    unsigned char n08;                      // 0x08
-};
-struct Object_14064CFE0
-{
-    char _unk0x00[0x1];
-    unsigned char n01;                  // 0x01
-    unsigned char n02;                  // 0x02
-    char _unk0x03[0x1];
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
 };
 struct Object_14064CFE0_1
 {
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
 };
-struct Object_14064CFE0_2
-{
-    char _unk0x00[0x4];
-    unsigned short n04;                 // 0x04
-    unsigned short n06;                 // 0x06
-    char _unk0x08[0x4];
-    int n0C;                            // 0x0C
-    unsigned char n10;                  // 0x10
-    char _unk0x11[0x7];
-};
 struct Object_14064CFE0_3
 {
     long long _unk0x00[64];
-};
-struct Object_14064D550
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                  // 0x02
-    char _unk0x03[0x1];
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
 };
 struct Object_14064D550_1
 {
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
 };
-struct Object_14064D550_2
-{
-    char _unk0x00[0x4];
-    unsigned short n04;                 // 0x04
-    unsigned short n06;                 // 0x06
-    unsigned char n08;                  // 0x08
-    char _unk0x09[0x3];
-    int n0C;                            // 0x0C
-    unsigned char n10;                  // 0x10
-    char _unk0x11[0x7];
-};
-struct Object_14064D7E0
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                      // 0x02
-    char _unk0x03[0x1];
-    int n04;                                // 0x04
-    unsigned char n08;                      // 0x08
-};
-struct Object_14064D7E0_1
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
-    char _unk0x09[0x3];
-    int n0C;                                // 0x0C
-    unsigned char n10;                      // 0x10
-    char _unk0x11[0x7];
-};
-struct Object_14064DA20
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                      // 0x02
-    char _unk0x03[0x1];
-    int n04;                                // 0x04
-    unsigned char n08;                      // 0x08
-};
-struct Object_14064DA20_1
-{
-    char _unk0x00[0x18];
-};
-#pragma pack(push, 1)
-struct Object_14064DB60
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                  // 0x02
-    unsigned char n03;                  // 0x03
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
-    int n09;                            // 0x09
-    unsigned char n0D;                  // 0x0D
-};
-#pragma pack(pop)
 struct Object_14064DB60_1
 {
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
-};
-struct Object_14064DB60_2
-{
-    char _unk0x00[0x4];
-    unsigned short n04;                 // 0x04
-    unsigned short n06;                 // 0x06
-    unsigned char n08;                  // 0x08
-    char _unk0x09[0x3];
-    int n0C;                            // 0x0C
-    unsigned char n10;                  // 0x10
-    unsigned char n11;                  // 0x11
-    char _unk0x12[0x6];
-};
-struct Object_14064E050
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                  // 0x02
-    char _unk0x03[0x1];
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
 };
 struct Object_14064E050_1
 {
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
 };
-struct Object_14064E050_2
-{
-    long long _unk0x00[3];
-};
-#pragma pack(push, 1)
-struct Object_14064E210
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                  // 0x02
-    char _unk0x03[0x1];
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
-    int n09;                            // 0x09
-    unsigned char n0D;                  // 0x0D
-};
-#pragma pack(pop)
 struct Object_14064E210_1
 {
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
 };
-struct Object_14064E210_2
-{
-    char _unk0x00[0x4];
-    unsigned short n04;                 // 0x04
-    unsigned short n06;                 // 0x06
-    unsigned char n08;                  // 0x08
-    char _unk0x09[0x3];
-    int n0C;                            // 0x0C
-    unsigned char n10;                  // 0x10
-    char _unk0x11[0x7];
-};
-#pragma pack(push, 1)
-struct Object_14064E490
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                  // 0x02
-    char _unk0x03[0x1];
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
-    int n09;                            // 0x09
-    unsigned char n0D;                  // 0x0D
-};
-#pragma pack(pop)
 struct Object_14064E490_1
 {
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
 };
-struct Object_14064E490_2
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
-    char _unk0x09[0x3];
-    int n0C;                            // 0x0C
-    unsigned char n10;                  // 0x10
-    unsigned char n11;                  // 0x11
-    char _unk0x12[0x6];
-};
-#pragma pack(push, 1)
-struct Object_14064E8E0
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                  // 0x02
-    unsigned char n03;                  // 0x03
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
-    int n09;                            // 0x09
-    unsigned char n0D;                  // 0x0D
-};
-#pragma pack(pop)
 struct Object_14064E8E0_1
 {
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
 };
-struct Object_14064E8E0_2
-{
-    char _unk0x00[0x4];
-    unsigned short n04;                 // 0x04
-    unsigned short n06;                 // 0x06
-    unsigned char n08;                  // 0x08
-    char _unk0x09[0x3];
-    int n0C;                            // 0x0C
-    unsigned char n10;                  // 0x10
-    unsigned char n11;                  // 0x11
-    char _unk0x12[0x6];
-};
-#pragma pack(push, 1)
-struct Object_14064F6A0
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                  // 0x02
-    char _unk0x03[0x1];
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
-    int n09;                            // 0x09
-    unsigned char n0D;                  // 0x0D
-};
-#pragma pack(pop)
 struct Object_14064F6A0_1
 {
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
 };
-struct Object_14064F6A0_2
-{
-    long long _unk0x00[3];
-};
-#pragma pack(push, 1)
-struct Object_14064F890
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                      // 0x02
-    char _unk0x03[0x1];
-    int n04;                                // 0x04
-    unsigned char n08;                      // 0x08
-    int n09;                                // 0x09
-    unsigned char n0D;                      // 0x0D
-};
-#pragma pack(pop)
-struct Object_14064F890_1
-{
-    char _unk0x00[0x18];
-};
-#pragma pack(push, 1)
-struct Object_14064FA50
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                      // 0x02
-    char _unk0x03[0x1];
-    int n04;                                // 0x04
-    unsigned char n08;                      // 0x08
-    int n09;                                // 0x09
-    unsigned char n0D;                      // 0x0D
-};
-#pragma pack(pop)
-struct Object_14064FA50_1
-{
-    char _unk0x00[0x18];
-};
-#pragma pack(push, 1)
-struct Object_14064FC00
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                  // 0x02
-    char _unk0x03[0x1];
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
-    int n09;                            // 0x09
-    unsigned char n0D;                  // 0x0D
-};
-#pragma pack(pop)
 struct Object_14064FC00_1
 {
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
-};
-struct Object_14064FC00_2
-{
-    char _unk0x00[0x4];
-    unsigned short n04;                 // 0x04
-    unsigned short n06;                 // 0x06
-    char _unk0x08[0x10];
 };
 #pragma pack(push, 1)
 struct Object_14064FDE0
@@ -692,61 +205,14 @@ struct Object_14064FDE0
     int n02;                                // 0x02
 };
 #pragma pack(pop)
-#pragma pack(push, 1)
-struct Object_14064FF50
-{
-    char _unk0x00[0x1];
-    unsigned short n01;                 // 0x01
-};
-#pragma pack(pop)
 struct Object_14064FF50_1
 {
     int n00;                            // 0x00
-};
-struct Object_14064FF50_2
-{
-    void* _unk0x00[1];
-    int _unk0x08;
-    unsigned char n0C;                  // 0x0C
-    unsigned char _unk0x0D;
-    unsigned short _unk0x0E;
-    void* _unk0x10[1];
-};
-struct Object_14064FF50_3
-{
-    long long _unk0x00[3];
 };
 struct Object_14064FF50_4
 {
     int n00;                            // 0x00
 };
-#pragma pack(push, 1)
-struct Object_140650650
-{
-    char _unk0x00[0x1];
-    int n01;                                // 0x01
-    int n05;                                // 0x05
-    int n09;                                // 0x09
-};
-#pragma pack(pop)
-#pragma pack(push, 1)
-struct Object_1406506D0
-{
-    char _unk0x00[0x1];
-    unsigned char n01;                  // 0x01
-    char _unk0x02[0x1];
-    int n03;                            // 0x03
-};
-#pragma pack(pop)
-#pragma pack(push, 1)
-struct Object_140650720
-{
-    char _unk0x00[0x1];
-    unsigned char n01;                  // 0x01
-    unsigned char n02;                  // 0x02
-    int n03;                            // 0x03
-};
-#pragma pack(pop)
 #pragma pack(push, 1)
 struct Object_1406507E0
 {
@@ -755,73 +221,10 @@ struct Object_1406507E0
     int n02;                                // 0x02
 };
 #pragma pack(pop)
-#pragma pack(push, 1)
-struct Object_140650A30
-{
-    char _unk0x00[0x1];
-    unsigned char n01;                      // 0x01
-    int n02;                                // 0x02
-    int n06;                                // 0x06
-    int n0A;                                // 0x0A
-    int n0E;                                // 0x0E
-};
-#pragma pack(pop)
 struct Object_140650DB0
 {
     char _unk0x00[0x24];
     unsigned char an24[1];                  // 0x24
-};
-struct Object_140651570
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                      // 0x02
-    char _unk0x03[0x1];
-    int n04;                                // 0x04
-    unsigned char n08;                      // 0x08
-};
-struct Object_140651570_1
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x4];
-    unsigned char n08;                      // 0x08
-    char _unk0x09[0xF];
-};
-struct Object_1406516E0
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                      // 0x02
-    char _unk0x03[0x1];
-    int n04;                                // 0x04
-    char _unk0x08[0x5];
-    unsigned char n0D;                      // 0x0D
-};
-struct Object_1406516E0_1
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x4];
-    unsigned char n08;                      // 0x08
-    char _unk0x09[0xF];
-};
-struct Object_1406519D0
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x4];
-    int n08;                                // 0x08
-    char _unk0x0C[0x4];
-    int n10;                                // 0x10
-    char _unk0x14[0x4];
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-};
-struct Object_140651B00
-{
-    void* _unk0x00[3];
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    int n20;                                // 0x20
-    int n24;                                // 0x24
 };
 struct Object_140651D90
 {
@@ -853,85 +256,6 @@ struct Object_140652770_1
     char _unk0x00[0x86];
     short n86;                              // 0x86
     short n88;                              // 0x88
-};
-#pragma pack(push, 1)
-struct Object_140652E60
-{
-    char _unk0x00[0x4];
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
-    int n09;                            // 0x09
-};
-#pragma pack(pop)
-struct Object_140652E60_1
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
-    char _unk0x09[0x3];
-    int n0C;                            // 0x0C
-    unsigned char n10;                  // 0x10
-    unsigned char n11;                  // 0x11
-};
-#pragma pack(push, 1)
-struct Object_140653140
-{
-    char _unk0x00[0x3];
-    unsigned char n03;                  // 0x03
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
-    int n09;                            // 0x09
-};
-#pragma pack(pop)
-struct Object_140653140_1
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
-    char _unk0x09[0x3];
-    int n0C;                            // 0x0C
-    unsigned char n10;                  // 0x10
-    unsigned char n11;                  // 0x11
-};
-#pragma pack(push, 1)
-struct Object_1406534E0
-{
-    char _unk0x00[0x4];
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
-    int n09;                            // 0x09
-};
-#pragma pack(pop)
-struct Object_1406534E0_1
-{
-    char _unk0x00[0xC];
-    int n0C;                            // 0x0C
-    char _unk0x10[0x1];
-    unsigned char n11;                  // 0x11
-};
-struct Object_140653820
-{
-    char _unk0x00[0x4];
-    int n04;                                // 0x04
-};
-struct Object_140653820_1
-{
-    char _unk0x00[0x4];
-    unsigned short n04;                     // 0x04
-    unsigned short n06;                     // 0x06
-    unsigned char n08;                      // 0x08
-    char _unk0x09[0x7];
-    unsigned char n10;                      // 0x10
-};
-struct Object_1406539E0
-{
-    char _unk0x00[0x4];
-    int n04;                                // 0x04
-};
-struct Object_1406539E0_1
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
-    char _unk0x09[0x7];
-    unsigned char n10;                      // 0x10
 };
 struct Object_140656970
 {
@@ -968,16 +292,15 @@ extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern char g_0000000149971780[];   // 0x0000000149971780
 
 
-
 static void sub_0000000140650D80();
 static void sub_0000000140650DB0(UNIT* pArg1);
 static void ITEM_ApplyItemStats(UNIT* pArg1, UNIT* pArg2, int nArg3, int nArg4);
 static void ITEM_PlaceItem(void* pArg1, unsigned short nArg2, unsigned short nArg3, int nArg4, int nArg5, unsigned char nArg6);
 static void sub_0000000140651450(void* pArg1, void* pArg2);
-static void* ITEM_CreateWorldItem(unsigned char nArg1, Object_140651570* pArg2, Object_140651570_1* pArg3, unsigned short nArg4, unsigned short nArg5);
-static void* sUnitItemAddNewUnitEx(unsigned char nArg1, Object_1406516E0* pArg2, Object_1406516E0_1* pArg3, unsigned short nArg4, unsigned short nArg5, void* pArg6, int nArg7);
+static void* ITEM_CreateWorldItem(unsigned char nArg1, Object_14064AAF0* pArg2, Object_14064AAF0_2* pArg3, unsigned short nArg4, unsigned short nArg5);
+static void* sUnitItemAddNewUnitEx(unsigned char nArg1, Object_14064AC50* pArg2, Object_14064AAF0_2* pArg3, unsigned short nArg4, unsigned short nArg5, void* pArg6, int nArg7);
 static void sub_00000001406519D0(UNIT* pArg1, Object_1406519D0* pArg2);
-static void sub_0000000140651B00(UNIT* pArg1, Object_140651B00* pArg2);
+static void sub_0000000140651B00(UNIT* pArg1, Object_1406519D0* pArg2);
 static void sub_0000000140651C10(void* pArg1, void* pArg2, int nArg3, unsigned char nArg4);
 static void sub_0000000140651CB0(UNIT* pArg1, UNIT* pArg2, int nArg3, unsigned char nArg4);
 static void sub_0000000140651D90(UNIT* pArg1);
@@ -987,11 +310,11 @@ int sub_0000000140652770(UNIT* pArg1);
 static void sub_00000001406528A0(void* pArg1);
 static void ITEM_PlaceItemAt(unsigned short nArg1, unsigned short nArg2, unsigned char nArg3, UNIT* pArg4, UNIT* pArg5);
 static void ITEM_StoreHandWeaponClass(void* pArg1, unsigned char nArg2);
-static void ITEM_HandleItemToBody(Object_140652E60* pArg1, Object_140652E60_1* pArg2);
-static void ITEM_HandleItemFromBody(Object_140653140* pArg1, Object_140653140_1* pArg2);
-static void sub_00000001406534E0(Object_1406534E0* pArg1, Object_1406534E0_1* pArg2);
-static void sub_0000000140653820(Object_140653820* pArg1, Object_140653820_1* pArg2);
-static void sub_00000001406539E0(Object_1406539E0* pArg1, Object_1406539E0_1* pArg2);
+static void ITEM_HandleItemToBody(Object_14064AC50* pArg1, Object_14064AAF0_2* pArg2);
+static void ITEM_HandleItemFromBody(Object_14064AC50* pArg1, Object_14064AAF0_2* pArg2);
+static void sub_00000001406534E0(Object_14064AC50* pArg1, Object_14064AAF0_2* pArg2);
+static void sub_0000000140653820(Object_14064AAF0* pArg1, Object_14064AAF0_2* pArg2);
+static void sub_00000001406539E0(Object_14064AAF0* pArg1, Object_14064AAF0_2* pArg2);
 static void sub_0000000140653DF0(unsigned char nArg1, void* pArg2, int nArg3, void* pArg4);
 
 extern "C" void exit(int);
@@ -1219,7 +542,7 @@ void sub_000000014064AAF0(Object_14064AAF0* pArg1)
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n08, pLocal1, 0, &tLocal3);
-    void* pLocal4 = ((void*(*)(unsigned char, Object_140651570*, Object_140651570_1*, unsigned short, unsigned short, int))ITEM_CreateWorldItem)(nLocal2, (Object_140651570*)pArg1, (Object_140651570_1*)(&tLocal3), tLocal3.n04, tLocal3.n06, 0);
+    void* pLocal4 = ((void*(*)(unsigned char, Object_14064AAF0*, Object_14064AAF0_2*, unsigned short, unsigned short, int))ITEM_CreateWorldItem)(nLocal2, (Object_14064AAF0*)pArg1, (Object_14064AAF0_2*)(&tLocal3), tLocal3.n04, tLocal3.n06, 0);
     pLocal4 || (_wassert(L"hItem", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 966), 0);
     ITEM_ClearUninterruptableState((UNIT*)pLocal4);
     if (UnitGetMode((UNIT const*)pLocal4) == 3 && ITEMSDataTestFlagsDebug((UNIT*)pLocal4, 0x2000, 969, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"))
@@ -1234,7 +557,7 @@ void sub_000000014064AC50(Object_14064AC50* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    Object_14064AC50_2 tLocal3;
+    Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
 #line 1169 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
     if (!BC_VERIFY_TEXT(!pArg1->n08, "ptCmd->bUnitTOU == UNIT_PLAYER"))
@@ -1257,7 +580,7 @@ void sub_000000014064AC50(Object_14064AC50* pArg1)
                 sub_000000014064A1A0(pLocal5, (UNIT*)pLocal4, 0, 0);
             }
             CUNIT_RemoveClientSideUnit(pArg1->n04, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x4A9);
-            pLocal5 = ((void*(*)(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_1406516E0*)pArg1, (Object_1406516E0_1*)(&tLocal3), 0, 0, 0, 0);
+            pLocal5 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal3), 0, 0, 0, 0);
             pLocal5 || (_wassert(L"hItem", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x4AC), 0);
             if (!pLocal5)
             {
@@ -1273,7 +596,7 @@ void sub_000000014064AC50(Object_14064AC50* pArg1)
     }
     else
     {
-        pLocal5 = ((void*(*)(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_1406516E0*)pArg1, (Object_1406516E0_1*)(&tLocal3), 0, 0, 1, 0);
+        pLocal5 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal3), 0, 0, 1, 0);
     }
     if (tLocal3.n10 == 255)
     {
@@ -1292,11 +615,11 @@ void sub_000000014064AC50(Object_14064AC50* pArg1)
 }
 
 // 0x000000014064AFF0
-void sub_000000014064AFF0(Object_14064AFF0* pArg1)
+void sub_000000014064AFF0(Object_14064AC50* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    Object_14064AFF0_2 tLocal3;
+    Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
 #line 1247 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
     if (!BC_VERIFY_TEXT(!pArg1->n08, "ptCmd->bUnitTOU == UNIT_PLAYER"))
@@ -1362,14 +685,14 @@ void sub_000000014064AFF0(Object_14064AFF0* pArg1)
             }
             if (nLocal7 != -1)
             {
-                pLocal5 = ((void*(*)(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_1406516E0*)pArg1, (Object_1406516E0_1*)(&tLocal3), 0, 0, 0, 1);
+                pLocal5 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal3), 0, 0, 0, 1);
                 int nLocal11 = UnitGetIdEx((UNIT*)pLocal5, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x530);
                 int nLocal12 = pArg1->n04;
                 sub_00000001406A5130(nLocal12, nLocal11);
             }
             else
             {
-                pLocal5 = ((void*(*)(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_1406516E0*)pArg1, (Object_1406516E0_1*)(&tLocal3), 0, 0, 0, 0);
+                pLocal5 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal3), 0, 0, 0, 0);
             }
             pLocal5 || (_wassert(L"hItem", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x536), 0);
         }
@@ -1419,18 +742,18 @@ void sub_000000014064AFF0(Object_14064AFF0* pArg1)
 }
 
 // 0x000000014064B5D0
-void ITEM_HandleGroundToCursor(Object_14064B5D0* pArg1)
+void ITEM_HandleGroundToCursor(Object_14064AAF0* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 8);
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    Object_14064B5D0_2 tLocal3;
+    Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n08, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetControl(UnitGetControlIndex());
     void* pLocal5 = UnitGetInventoryEx((UNIT*)pLocal4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 989);
     if (tLocal3.n08 == 4)
     {
         !UnitGetFromId(pArg1->n04, 4) || (_wassert(L"!UnitGetFromId(ptCmd->dwId, UNIT_ITEM)", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 992), 0);
-        void* pLocal6 = ((void*(*)(unsigned char, Object_140651570*, Object_140651570_1*, unsigned short, unsigned short, int))ITEM_CreateWorldItem)(nLocal2, (Object_140651570*)pArg1, (Object_140651570_1*)(&tLocal3), 0, 0, 0);
+        void* pLocal6 = ((void*(*)(unsigned char, Object_14064AAF0*, Object_14064AAF0_2*, unsigned short, unsigned short, int))ITEM_CreateWorldItem)(nLocal2, (Object_14064AAF0*)pArg1, (Object_14064AAF0_2*)(&tLocal3), 0, 0, 0);
         pLocal6 || (_wassert(L"hItem", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 994), 0);
         Inventory_SetContainer((D2InventoryStrc*)pLocal5, (UNIT*)pLocal6);
         CURSOR_SetCursorItemState((UNIT*)INVENTORYGetHandItem((D2InventoryStrc*)pLocal5));
@@ -1439,11 +762,11 @@ void ITEM_HandleGroundToCursor(Object_14064B5D0* pArg1)
 }
 
 // 0x000000014064B780
-void ITEM_HandleDropToGround(Object_14064B780* pArg1)
+void ITEM_HandleDropToGround(Object_14064AAF0* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 8);
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    Object_14064B780_2 tLocal3;
+    Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n08, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetControl(UnitGetControlIndex());
     void* pLocal5 = UnitGetFromId(pArg1->n04, 4);
@@ -1459,12 +782,12 @@ void ITEM_HandleDropToGround(Object_14064B780* pArg1)
         if (ITEMS_CheckIfFlagIsSet(tLocal3.n0C, 1))
         {
             CUNIT_RemoveClientSideUnit(pArg1->n04, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x404);
-            pLocal5 = ((void*(*)(unsigned char, Object_140651570*, Object_140651570_1*, unsigned short, unsigned short, int))ITEM_CreateWorldItem)(nLocal2, (Object_140651570*)pArg1, (Object_140651570_1*)(&tLocal3), tLocal3.n04, tLocal3.n06, 0);
+            pLocal5 = ((void*(*)(unsigned char, Object_14064AAF0*, Object_14064AAF0_2*, unsigned short, unsigned short, int))ITEM_CreateWorldItem)(nLocal2, (Object_14064AAF0*)pArg1, (Object_14064AAF0_2*)(&tLocal3), tLocal3.n04, tLocal3.n06, 0);
         }
     }
     else
     {
-        pLocal5 = ((void*(*)(unsigned char, Object_140651570*, Object_140651570_1*, unsigned short, unsigned short, int))ITEM_CreateWorldItem)(nLocal2, (Object_140651570*)pArg1, (Object_140651570_1*)(&tLocal3), tLocal3.n04, tLocal3.n06, 0);
+        pLocal5 = ((void*(*)(unsigned char, Object_14064AAF0*, Object_14064AAF0_2*, unsigned short, unsigned short, int))ITEM_CreateWorldItem)(nLocal2, (Object_14064AAF0*)pArg1, (Object_14064AAF0_2*)(&tLocal3), tLocal3.n04, tLocal3.n06, 0);
     }
     pLocal5 || (_wassert(L"hItem", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x40D), 0);
     ITEM_ClearUninterruptableState((UNIT*)pLocal5);
@@ -1472,11 +795,11 @@ void ITEM_HandleDropToGround(Object_14064B780* pArg1)
 }
 
 // 0x000000014064B9D0
-void ITEM_HandleItemOnGround(Object_14064B9D0* pArg1)
+void ITEM_HandleItemOnGround(Object_14064AAF0* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 8);
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    Object_14064B9D0_2 tLocal3;
+    Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n08, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetFromId(pArg1->n04, 4);
     if (pLocal4)
@@ -1513,17 +836,17 @@ void ITEM_HandleItemOnGround(Object_14064B9D0* pArg1)
         }
         CUNIT_RemoveClientSideUnit(pArg1->n04, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x43F);
     }
-    pLocal4 = ((void*(*)(unsigned char, Object_140651570*, Object_140651570_1*, unsigned short, unsigned short, int))ITEM_CreateWorldItem)(nLocal2, (Object_140651570*)pArg1, (Object_140651570_1*)(&tLocal3), tLocal3.n04, tLocal3.n06, 0);
+    pLocal4 = ((void*(*)(unsigned char, Object_14064AAF0*, Object_14064AAF0_2*, unsigned short, unsigned short, int))ITEM_CreateWorldItem)(nLocal2, (Object_14064AAF0*)pArg1, (Object_14064AAF0_2*)(&tLocal3), tLocal3.n04, tLocal3.n06, 0);
     pLocal4 || (_wassert(L"hItem", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x444), 0);
     ITEM_ClearUninterruptableState((UNIT*)pLocal4);
 }
 
 // 0x000000014064BCB0
-void ITEM_HandleEquipItem(Object_14064BCB0* pArg1)
+void ITEM_HandleEquipItem(Object_14064AC50* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    Object_14064BCB0_2 tLocal3;
+    Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetControl(UnitGetControlIndex());
     if (!pLocal4)
@@ -1542,7 +865,7 @@ void ITEM_HandleEquipItem(Object_14064BCB0* pArg1)
         if (ITEMS_CheckIfFlagIsSet(tLocal3.n0C, 1))
         {
             sub_0000000140651450(pLocal5, pLocal6);
-            pLocal6 = ((void*(*)(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_1406516E0*)pArg1, (Object_1406516E0_1*)(&tLocal3), 0, 0, 0, 0);
+            pLocal6 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal3), 0, 0, 0, 0);
             pLocal6 || (_wassert(L"hHandItem", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x5DA), 0);
         }
         else
@@ -1552,7 +875,7 @@ void ITEM_HandleEquipItem(Object_14064BCB0* pArg1)
     }
     else
     {
-        pLocal6 = ((void*(*)(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_1406516E0*)pArg1, (Object_1406516E0_1*)(&tLocal3), 0, 0, pLocal5 == pLocal4, 0);
+        pLocal6 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal3), 0, 0, pLocal5 == pLocal4, 0);
     }
     if (pLocal6)
     {
@@ -1620,11 +943,11 @@ void ITEM_HandleEquipItem(Object_14064BCB0* pArg1)
 }
 
 // 0x000000014064C160
-void ITEM_HandleIndirectSwapBodyItem(Object_14064C160* pArg1)
+void ITEM_HandleIndirectSwapBodyItem(Object_14064AC50* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    Object_14064C160_2 tLocal3;
+    Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetControl(UnitGetControlIndex());
     void* pLocal5 = UnitGetFromId(pArg1->n09, pArg1->n08);
@@ -1702,7 +1025,7 @@ void ITEM_HandleIndirectSwapBodyItem(Object_14064C160* pArg1)
         if (ITEMS_CheckIfFlagIsSet(tLocal3.n0C, 1))
         {
             CUNIT_RemoveClientSideUnit(pArg1->n04, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x67F);
-            pLocal10 = ((void*(*)(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_1406516E0*)pArg1, (Object_1406516E0_1*)(&tLocal3), 0, 0, 0, 0);
+            pLocal10 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal3), 0, 0, 0, 0);
             pLocal10 || (_wassert(L"hHandItem", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x681), 0);
         }
         else
@@ -1712,7 +1035,7 @@ void ITEM_HandleIndirectSwapBodyItem(Object_14064C160* pArg1)
     }
     else
     {
-        pLocal10 = ((void*(*)(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_1406516E0*)pArg1, (Object_1406516E0_1*)(&tLocal3), 0, 0, 0, 0);
+        pLocal10 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal3), 0, 0, 0, 0);
     }
     ItemSetBodyLoc((UNIT*)pLocal10, tLocal3.n11);
     int nLocal11 = 3;
@@ -1752,11 +1075,11 @@ void ITEM_HandleIndirectSwapBodyItem(Object_14064C160* pArg1)
 }
 
 // 0x000000014064C790
-void ITEM_HandleUnequipItem(Object_14064C790* pArg1)
+void ITEM_HandleUnequipItem(Object_14064AC50* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    Object_14064C790_2 tLocal3;
+    Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetControl(UnitGetControlIndex());
     void* pLocal5 = UnitGetFromId(pArg1->n09, pArg1->n08);
@@ -1805,7 +1128,7 @@ void ITEM_HandleUnequipItem(Object_14064C790* pArg1)
             if (ITEMS_CheckIfFlagIsSet(tLocal3.n0C, 1))
             {
                 CUNIT_RemoveClientSideUnit(pArg1->n04, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x6E2);
-                pLocal7 = ((void*(*)(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_1406516E0*)pArg1, (Object_1406516E0_1*)(&tLocal3), 0, 0, 0, 0);
+                pLocal7 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal3), 0, 0, 0, 0);
                 pLocal7 || (_wassert(L"hItem", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x6E4), 0);
             }
             else
@@ -1846,33 +1169,33 @@ void ITEM_HandleUnequipItem(Object_14064C790* pArg1)
 }
 
 // 0x000000014064CCA0
-void ITEM_HandleSwapBodyItem(Object_14064CCA0* pArg1)
+void ITEM_HandleSwapBodyItem(Object_14064AC50* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    Object_14064CCA0_1 tLocal3;
+    Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     if (ITEMS_CheckIfFlagIsSet(tLocal3.n0C, 64))
     {
-        ITEM_HandleItemToBody((Object_140652E60*)pArg1, (Object_140652E60_1*)(&tLocal3));
+        ITEM_HandleItemToBody((Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal3));
         return;
     }
     if (ITEMS_CheckIfFlagIsSet(tLocal3.n0C, 128))
-        ITEM_HandleItemFromBody((Object_140653140*)pArg1, (Object_140653140_1*)(&tLocal3));
+        ITEM_HandleItemFromBody((Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal3));
 }
 
 // 0x000000014064CDA0
-void ITEM_HandleWeaponSwitch(Object_14064CDA0* pArg1)
+void ITEM_HandleWeaponSwitch(Object_14064AC50* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    Object_14064CDA0_1 tLocal3;
+    Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
-    sub_00000001406534E0((Object_1406534E0*)pArg1, (Object_1406534E0_1*)(&tLocal3));
+    sub_00000001406534E0((Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal3));
 }
 
 // 0x000000014064CE60
-void ITEM_UpdateItemFromPacket(Object_14064CE60* pArg1)
+void ITEM_UpdateItemFromPacket(Object_14064AAF0* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 8);
     void* pLocal2 = UnitGetFromId(pArg1->n04, 4);
@@ -1898,11 +1221,11 @@ void ITEM_UpdateItemFromPacket(Object_14064CE60* pArg1)
 }
 
 // 0x000000014064CFE0
-void ITEM_HandleShopItem(Object_14064CFE0* pArg1)
+void ITEM_HandleShopItem(Object_14064AAF0* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 8);
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    Object_14064CFE0_2 tLocal3;
+    Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n08, pLocal1, 0, &tLocal3);
     if (tLocal3.n10 == 255)
     {
@@ -1972,7 +1295,7 @@ void ITEM_HandleShopItem(Object_14064CFE0* pArg1)
     }
     if (!pLocal7)
     {
-        pLocal7 = ((void*(*)(unsigned char, Object_140651570*, Object_140651570_1*, unsigned short, unsigned short, int))ITEM_CreateWorldItem)(nLocal2, (Object_140651570*)pArg1, (Object_140651570_1*)(&tLocal3), 0, 0, 0);
+        pLocal7 = ((void*(*)(unsigned char, Object_14064AAF0*, Object_14064AAF0_2*, unsigned short, unsigned short, int))ITEM_CreateWorldItem)(nLocal2, (Object_14064AAF0*)pArg1, (Object_14064AAF0_2*)(&tLocal3), 0, 0, 0);
         ItemSetInvPage((UNIT*)pLocal7, tLocal3.n10);
     }
     else
@@ -1981,7 +1304,7 @@ void ITEM_HandleShopItem(Object_14064CFE0* pArg1)
         if (ITEMS_CheckIfFlagIsSet(tLocal3.n0C, 1))
         {
             CUNIT_RemoveClientSideUnit(pArg1->n04, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x894);
-            pLocal7 = ((void*(*)(unsigned char, Object_140651570*, Object_140651570_1*, unsigned short, unsigned short, int))ITEM_CreateWorldItem)(nLocal2, (Object_140651570*)pArg1, (Object_140651570_1*)(&tLocal3), 0, 0, 0);
+            pLocal7 = ((void*(*)(unsigned char, Object_14064AAF0*, Object_14064AAF0_2*, unsigned short, unsigned short, int))ITEM_CreateWorldItem)(nLocal2, (Object_14064AAF0*)pArg1, (Object_14064AAF0_2*)(&tLocal3), 0, 0, 0);
             if (!pLocal7)
             {
                 DebugTrace("nullptr Error %d at line %d of file %s\n", nLocal11, 0x899, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp");
@@ -2013,11 +1336,11 @@ void ITEM_HandleShopItem(Object_14064CFE0* pArg1)
 }
 
 // 0x000000014064D550
-void ITEM_HandlePutInBelt(Object_14064D550* pArg1)
+void ITEM_HandlePutInBelt(Object_14064AAF0* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 8);
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    Object_14064D550_2 tLocal3;
+    Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n08, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetControl(UnitGetControlIndex());
     pLocal4 || (_wassert(L"hUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x8CB), 0);
@@ -2028,7 +1351,7 @@ void ITEM_HandlePutInBelt(Object_14064D550* pArg1)
     }
     else
     {
-        pLocal5 = ((void*(*)(unsigned char, Object_140651570*, Object_140651570_1*, unsigned short, unsigned short, int))ITEM_CreateWorldItem)(nLocal2, (Object_140651570*)pArg1, (Object_140651570_1*)(&tLocal3), 0, 0, 1);
+        pLocal5 = ((void*(*)(unsigned char, Object_14064AAF0*, Object_14064AAF0_2*, unsigned short, unsigned short, int))ITEM_CreateWorldItem)(nLocal2, (Object_14064AAF0*)pArg1, (Object_14064AAF0_2*)(&tLocal3), 0, 0, 1);
     }
     UNITS_SetXForStaticUnit((UNIT*)pLocal5, tLocal3.n04);
     UNITS_SetYForStaticUnit((UNIT*)pLocal5, tLocal3.n06);
@@ -2053,11 +1376,11 @@ void ITEM_HandlePutInBelt(Object_14064D550* pArg1)
 }
 
 // 0x000000014064D7E0
-void ITEM_HandleRemoveFromBelt(Object_14064D7E0* pArg1)
+void ITEM_HandleRemoveFromBelt(Object_14064AAF0* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 8);
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    Object_14064D7E0_1 tLocal3;
+    Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n08, pLocal1, 0, &tLocal3);
     UNIT* pLocal4 = UnitGetControl(UnitGetControlIndex());
     (void)(pLocal4 || (_wassert((wchar_t const*)L"hUnit", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x902), 0));
@@ -2082,11 +1405,11 @@ void ITEM_HandleRemoveFromBelt(Object_14064D7E0* pArg1)
 }
 
 // 0x000000014064DA20
-void ITEM_HandleBeltSwap(Object_14064DA20* pArg1)
+void ITEM_HandleBeltSwap(Object_14064AAF0* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 8);
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    Object_14064DA20_1 tLocal3;
+    Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n08, pLocal1, 0, &tLocal3);
     UNIT* pLocal4 = (UNIT*)UnitGetFromId(pArg1->n04, 4);
     (void)(pLocal4 || (_wassert((wchar_t const*)L"hItem", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x971), 0));
@@ -2094,19 +1417,19 @@ void ITEM_HandleBeltSwap(Object_14064DA20* pArg1)
         return;
     if (UnitGetMode((UNIT const*)pLocal4) == 2)
     {
-        sub_00000001406539E0((Object_1406539E0*)pArg1, (Object_1406539E0_1*)(&tLocal3));
+        sub_00000001406539E0((Object_14064AAF0*)pArg1, (Object_14064AAF0_2*)(&tLocal3));
         return;
     }
     if (UnitGetMode((UNIT const*)pLocal4) == 4)
-        sub_0000000140653820((Object_140653820*)pArg1, (Object_140653820_1*)(&tLocal3));
+        sub_0000000140653820((Object_14064AAF0*)pArg1, (Object_14064AAF0_2*)(&tLocal3));
 }
 
 // 0x000000014064DB60
-void ITEM_HandleAutoUnequip(Object_14064DB60* pArg1)
+void ITEM_HandleAutoUnequip(Object_14064AC50* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    Object_14064DB60_2 tLocal3;
+    Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetFromId(pArg1->n09, pArg1->n08);
     pLocal4 || (_wassert(L"hUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xA9D), 0);
@@ -2139,7 +1462,7 @@ void ITEM_HandleAutoUnequip(Object_14064DB60* pArg1)
         CUNIT_RemoveClientSideUnit(pArg1->n04, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xABD);
         if (pLocal4 == UnitGetControl(UnitGetControlIndex()))
         {
-            pLocal7 = ((void*(*)(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_1406516E0*)pArg1, (Object_1406516E0_1*)(&tLocal3), 0, 0, 0, 0);
+            pLocal7 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal3), 0, 0, 0, 0);
             pLocal7 || (_wassert(L"hItem", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xAC1), 0);
         }
     }
@@ -2186,11 +1509,11 @@ void ITEM_HandleAutoUnequip(Object_14064DB60* pArg1)
 }
 
 // 0x000000014064E050
-void ITEM_HandleItemToCursor(Object_14064E050* pArg1)
+void ITEM_HandleItemToCursor(Object_14064AAF0* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 8);
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    Object_14064E050_2 tLocal3;
+    Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n08, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetControl(UnitGetControlIndex());
     pLocal4 || (_wassert(L"hUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xB0F), 0);
@@ -2199,7 +1522,7 @@ void ITEM_HandleItemToCursor(Object_14064E050* pArg1)
     {
         CUNIT_RemoveClientSideUnit(pArg1->n04, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xB12);
     }
-    pLocal5 = ((void*(*)(unsigned char, Object_140651570*, Object_140651570_1*, unsigned short, unsigned short, int))ITEM_CreateWorldItem)(nLocal2, (Object_140651570*)pArg1, (Object_140651570_1*)(&tLocal3), 0, 0, 0);
+    pLocal5 = ((void*(*)(unsigned char, Object_14064AAF0*, Object_14064AAF0_2*, unsigned short, unsigned short, int))ITEM_CreateWorldItem)(nLocal2, (Object_14064AAF0*)pArg1, (Object_14064AAF0_2*)(&tLocal3), 0, 0, 0);
     void* pLocal6 = UnitGetInventoryEx((UNIT*)pLocal4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xB15);
     pLocal6 || (_wassert(L"hInventory", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xB16), 0);
     Inventory_SetContainer((D2InventoryStrc*)pLocal6, (UNIT*)pLocal5);
@@ -2207,11 +1530,11 @@ void ITEM_HandleItemToCursor(Object_14064E050* pArg1)
 }
 
 // 0x000000014064E210
-void ITEM_HandleItemToSocket(Object_14064E210* pArg1)
+void ITEM_HandleItemToSocket(Object_14064AC50* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    Object_14064E210_2 tLocal3;
+    Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetFromId(pArg1->n09, pArg1->n08);
     if (!pLocal4)
@@ -2225,7 +1548,7 @@ void ITEM_HandleItemToSocket(Object_14064E210* pArg1)
     }
     else
     {
-        pLocal5 = ((void*(*)(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_1406516E0*)pArg1, (Object_1406516E0_1*)(&tLocal3), 0, 0, 0, 0);
+        pLocal5 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal3), 0, 0, 0, 0);
     }
     void* pLocal6 = UnitGetInventoryEx((UNIT*)pLocal4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xB34);
     pLocal6 || (_wassert(L"hInventory", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xB35), 0);
@@ -2244,11 +1567,11 @@ void ITEM_HandleItemToSocket(Object_14064E210* pArg1)
 }
 
 // 0x000000014064E490
-void ITEM_HandleGridItemToBody(Object_14064E490* pArg1)
+void ITEM_HandleGridItemToBody(Object_14064AC50* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    Object_14064E490_2 tLocal3;
+    Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetControl(UnitGetControlIndex());
     void* pLocal5 = UnitGetFromId(pArg1->n09, pArg1->n08);
@@ -2278,14 +1601,14 @@ void ITEM_HandleGridItemToBody(Object_14064E490* pArg1)
     if (ITEMS_CheckIfFlagIsSet(tLocal3.n0C, 1))
     {
         CUNIT_RemoveClientSideUnit(pArg1->n04, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xB69);
-        pLocal7 = ((void*(*)(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_1406516E0*)pArg1, (Object_1406516E0_1*)(&tLocal3), 0, 0, 0, 0);
+        pLocal7 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal3), 0, 0, 0, 0);
         pLocal7 || (_wassert(L"hGridItem", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xB6B), 0);
     }
     else
     {
         if (!pLocal7)
         {
-            pLocal7 = ((void*(*)(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_1406516E0*)pArg1, (Object_1406516E0_1*)(&tLocal3), 0, 0, 0, 0);
+            pLocal7 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal3), 0, 0, 0, 0);
             pLocal7 || (_wassert(L"hGridItem", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xB70), 0);
         }
         else
@@ -2321,9 +1644,9 @@ void ITEM_HandleGridItemToBody(Object_14064E490* pArg1)
 }
 
 // 0x000000014064E8E0
-void* ITEM_HandleBodyGridSwap(Object_14064E8E0* pArg1)
+void* ITEM_HandleBodyGridSwap(Object_14064AC50* pArg1)
 {
-    Object_14064E8E0_2 tLocal4 = {};
+    Object_14064AAF0_2 tLocal4 = {};
     void* pLocal2 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
     unsigned char nLocal3 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     sub_0000000140A4B390(nLocal3, &pArg1->n0D, pLocal2, 0, &tLocal4);
@@ -2385,7 +1708,7 @@ void* ITEM_HandleBodyGridSwap(Object_14064E8E0* pArg1)
         {
             return 0;
         }
-        pLocal1 = ((void*(*)(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal3, (Object_1406516E0*)pArg1, (Object_1406516E0_1*)(&tLocal4), 0, 0, 0, nLocal8);
+        pLocal1 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal3, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal4), 0, 0, 0, nLocal8);
 #line 3063 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
         if (BC_VERIFY_TEXT(pLocal1, "hNewItem = sUnitItemAddNewUnitEx(ver, ptCmd, &tInfo, 0, 0, FALSE, createAsClientUnitForTrade)"))
         {
@@ -2439,7 +1762,7 @@ void* ITEM_HandleBodyGridSwap(Object_14064E8E0* pArg1)
                     }
                 }
             }
-            pLocal1 = ((void*(*)(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal3, (Object_1406516E0*)pArg1, (Object_1406516E0_1*)(&tLocal4), 0, 0, 0, 0);
+            pLocal1 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal3, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal4), 0, 0, 0, 0);
             ItemSetBodyLoc((UNIT*)pLocal1, tLocal4.n11);
             int nLocal20 = 3;
             if (tLocal4.n11 == 11 || tLocal4.n11 == 12)
@@ -2495,7 +1818,7 @@ void* ITEM_HandleBodyGridSwap(Object_14064E8E0* pArg1)
                     CUNIT_RemoveClientSideUnit(nLocal24, nLocal23, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xC4E);
                     pLocal21 = 0;
                 }
-                pLocal1 = ((void*(*)(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal3, (Object_1406516E0*)pArg1, (Object_1406516E0_1*)(&tLocal4), 0, 0, 0, 0);
+                pLocal1 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal3, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal4), 0, 0, 0, 0);
                 tLocal4.n08 == 2 || (_wassert(L"tInfo.bMode == ITEM_MODE_INVBELT", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xC54), 0);
                 UNITS_SetXForStaticUnit((UNIT*)pLocal1, tLocal4.n04);
                 UNITS_SetYForStaticUnit((UNIT*)pLocal1, tLocal4.n06);
@@ -2538,7 +1861,7 @@ void* ITEM_HandleBodyGridSwap(Object_14064E8E0* pArg1)
                         CUNIT_RemoveClientSideUnit(nLocal27, nLocal26, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xC79);
                         pLocal25 = 0;
                     }
-                    pLocal1 = ((void*(*)(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal3, (Object_1406516E0*)pArg1, (Object_1406516E0_1*)(&tLocal4), 0, 0, 0, 0);
+                    pLocal1 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal3, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal4), 0, 0, 0, 0);
                     UNITS_SetXForStaticUnit((UNIT*)pLocal1, tLocal4.n04);
                     UNITS_SetYForStaticUnit((UNIT*)pLocal1, tLocal4.n06);
                     Inventory_SetContainer((D2InventoryStrc*)pLocal7, (UNIT*)pLocal1);
@@ -2555,11 +1878,11 @@ void* ITEM_HandleBodyGridSwap(Object_14064E8E0* pArg1)
 }
 
 // 0x000000014064F6A0
-void sub_000000014064F6A0(Object_14064F6A0* pArg1)
+void sub_000000014064F6A0(Object_14064AC50* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    Object_14064F6A0_2 tLocal3;
+    Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetFromId(pArg1->n09, pArg1->n08);
     pLocal4 || (_wassert(L"hUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xD17), 0);
@@ -2568,7 +1891,7 @@ void sub_000000014064F6A0(Object_14064F6A0* pArg1)
         return;
     }
     CUNIT_RemoveClientSideUnit(pArg1->n04, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xD1C);
-    void* pLocal5 = ((void*(*)(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_1406516E0*)pArg1, (Object_1406516E0_1*)(&tLocal3), 0, 0, 0, 0);
+    void* pLocal5 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal3), 0, 0, 0, 0);
     pLocal5 || (_wassert(L"hNewItem", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xD1E), 0);
     STATLIST_SetUnitStat((UNIT*)pLocal5, 70, 1, 0);
     void* pLocal6 = UnitGetInventoryEx((UNIT*)pLocal4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xD22);
@@ -2577,11 +1900,11 @@ void sub_000000014064F6A0(Object_14064F6A0* pArg1)
 }
 
 // 0x000000014064F890
-void sub_000000014064F890(Object_14064F890* pArg1)
+void sub_000000014064F890(Object_14064AC50* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    Object_14064F890_1 tLocal3;
+    Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     UNIT* pLocal4 = (UNIT*)UnitGetFromId(pArg1->n09, pArg1->n08);
     (void)(pLocal4 || (_wassert((wchar_t const*)L"proxy", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xD3A), 0));
@@ -2600,11 +1923,11 @@ void sub_000000014064F890(Object_14064F890* pArg1)
 }
 
 // 0x000000014064FA50
-void sub_000000014064FA50(Object_14064FA50* pArg1)
+void sub_000000014064FA50(Object_14064AC50* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    Object_14064FA50_1 tLocal3;
+    Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     void* proxy = UnitGetFromId(pArg1->n09, pArg1->n08);
 #line 3422 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
@@ -2621,11 +1944,11 @@ void sub_000000014064FA50(Object_14064FA50* pArg1)
 }
 
 // 0x000000014064FC00
-void sub_000000014064FC00(Object_14064FC00* pArg1)
+void sub_000000014064FC00(Object_14064AC50* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    Object_14064FC00_2 tLocal3;
+    Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetFromId(pArg1->n09, pArg1->n08);
 #line 3455 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
@@ -2636,7 +1959,7 @@ void sub_000000014064FC00(Object_14064FC00* pArg1)
     void* pLocal5 = UnitGetFromId(pArg1->n04, 4);
     if (!pLocal5)
     {
-        pLocal5 = ((void*(*)(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_1406516E0*)pArg1, (Object_1406516E0_1*)(&tLocal3), 0, 0, 0, 0);
+        pLocal5 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal3), 0, 0, 0, 0);
     }
     int nLocal6 = UnitGetClassEx((UNIT*)pLocal5, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xD8A);
     if (!sub_0000000140C6BCC0(pLocal4, nLocal6))
@@ -2677,7 +2000,7 @@ void sub_000000014064FF30()
 }
 
 // 0x000000014064FF50
-void sub_000000014064FF50(Object_14064FF50* pArg1)
+void sub_000000014064FF50(Object_1404F8570* pArg1)
 {
     switch ((long long)sub_0000000140536350())
     {
@@ -2750,7 +2073,7 @@ void sub_000000014064FF50(Object_14064FF50* pArg1)
         sub_000000014064A870((Object_140656C00*)(&tLocal20), UnitGetInventoryEx((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xA79), (UNIT*)pLocal2);
         Object_14064FF50_4 tLocal27 = {};
         int nLocal21 = sub_00000001409F7610(pLocal2);
-            Object_14064FF50_3 tLocal23;
+            Object_14064FF50_2 tLocal23;
         void* pLocal22 = sub_0000000140560FA0(&tLocal23);
         void* pLocal24 = sub_0000000140560FA0(&tLocal20.n0C);
         void* pLocal25 = sub_0000000140560FA0(&tLocal20);
@@ -2800,7 +2123,7 @@ bool sub_0000000140650470(UNIT* pArg1)
 }
 
 // 0x0000000140650650
-void sub_0000000140650650(Object_140650650* pArg1)
+void sub_0000000140650650(Object_1404F85B0* pArg1)
 {
     UNIT* pLocal1 = (UNIT*)UnitGetFromId(pArg1->n01, 4);
     (void)(pLocal1 || (_wassert((const wchar_t*)L"hItem", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xA89), 0));
@@ -2810,7 +2133,7 @@ void sub_0000000140650650(Object_140650650* pArg1)
 }
 
 // 0x00000001406506D0
-void sub_00000001406506D0(Object_1406506D0* pArg1, int nArg2)
+void sub_00000001406506D0(Object_1404F5610* pArg1, int nArg2)
 {
     void* pLocal1 = UnitGetFromId(pArg1->n03, pArg1->n01);
     if (pLocal1)
@@ -2820,7 +2143,7 @@ void sub_00000001406506D0(Object_1406506D0* pArg1, int nArg2)
 }
 
 // 0x0000000140650720
-void sub_0000000140650720(Object_140650720* pArg1)
+void sub_0000000140650720(Object_1404F86A0* pArg1)
 {
     void* pLocal1 = UnitGetFromId(pArg1->n03, pArg1->n01);
     if (pLocal1)
@@ -2895,7 +2218,7 @@ int sub_00000001406509C0(void* pArg1)
 }
 
 // 0x0000000140650A30
-void sub_0000000140650A30(Object_140650A30* pArg1)
+void sub_0000000140650A30(Object_1404FA610* pArg1)
 {
     UNIT* pLocal1 = (UNIT*)UnitGetFromId(pArg1->n06, 4);
     if (pLocal1)
@@ -3102,12 +2425,12 @@ static void sub_0000000140651450(void* pArg1, void* pArg2)
 }
 
 // 0x0000000140651570
-static void* ITEM_CreateWorldItem(unsigned char nArg1, Object_140651570* pArg2, Object_140651570_1* pArg3, unsigned short nArg4, unsigned short nArg5)
+static void* ITEM_CreateWorldItem(unsigned char nArg1, Object_14064AAF0* pArg2, Object_14064AAF0_2* pArg3, unsigned short nArg4, unsigned short nArg5)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg2->n02 - 8);
     if (!pArg3)
     {
-        Object_140651570_1 tLocal2;
+        Object_14064AAF0_2 tLocal2;
         sub_0000000140A4B390(nArg1, &pArg2->n08, pLocal1, 0, &tLocal2);
         pArg3 = &tLocal2;
     }
@@ -3123,12 +2446,12 @@ static void* ITEM_CreateWorldItem(unsigned char nArg1, Object_140651570* pArg2, 
 }
 
 // 0x00000001406516E0
-static void* sUnitItemAddNewUnitEx(unsigned char nArg1, Object_1406516E0* pArg2, Object_1406516E0_1* pArg3, unsigned short nArg4, unsigned short nArg5, void* pArg6, int nArg7)
+static void* sUnitItemAddNewUnitEx(unsigned char nArg1, Object_14064AC50* pArg2, Object_14064AAF0_2* pArg3, unsigned short nArg4, unsigned short nArg5, void* pArg6, int nArg7)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg2->n02 - 13);
     if (!pArg3)
     {
-        Object_1406516E0_1 tLocal2;
+        Object_14064AAF0_2 tLocal2;
         sub_0000000140A4B390(nArg1, &pArg2->n0D, pLocal1, 0, &tLocal2);
         pArg3 = &tLocal2;
     }
@@ -3200,7 +2523,7 @@ static void sub_00000001406519D0(UNIT* pArg1, Object_1406519D0* pArg2)
 }
 
 // 0x0000000140651B00
-static void sub_0000000140651B00(UNIT* pArg1, Object_140651B00* pArg2)
+static void sub_0000000140651B00(UNIT* pArg1, Object_1406519D0* pArg2)
 {
     if (pArg2->n1C != 0)
     {
@@ -3266,7 +2589,7 @@ static void sub_0000000140651D90(UNIT* pArg1)
         UNIT* pLocal4 = (UNIT*)sub_0000000140A6C8B0(pLocal1, nLocal2);
         tLocal3.ab00[nLocal2] = pLocal4 && !ITEMSDataTestFlagsDebug(pLocal4, 0x4000, 500, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp");
     }
-    Object_140651B00 tLocal5;
+    Object_1406519D0 tLocal5;
     sub_00000001406519D0(pArg1, (Object_1406519D0*)(&tLocal5));
     UNIT* pLocal6 = (UNIT*)INVENTORY_GetLeftHandWeapon((Object_140A6CA10*)UnitGetInventoryEx(pArg1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"), 505));
     UNIT* pLocal7 = INVENTORY_GetFirstItem((D2InventoryStrc const*)pLocal1);
@@ -3532,7 +2855,7 @@ int sub_0000000140652DC0(void* pArg1, void* pArg2, int nArg3)
 }
 
 // 0x0000000140652E60
-static void ITEM_HandleItemToBody(Object_140652E60* pArg1, Object_140652E60_1* pArg2)
+static void ITEM_HandleItemToBody(Object_14064AC50* pArg1, Object_14064AAF0_2* pArg2)
 {
     void* pLocal1 = UnitGetFromId(pArg1->n09, pArg1->n08);
     pLocal1 || (_wassert(L"hUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x70E), 0);
@@ -3546,7 +2869,7 @@ static void ITEM_HandleItemToBody(Object_140652E60* pArg1, Object_140652E60_1* p
     if (ITEMS_CheckIfFlagIsSet(pArg2->n0C, 1))
     {
         CUNIT_RemoveClientSideUnit(pArg1->n04, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x719);
-        pLocal2 = ((void*(*)(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal3, (Object_1406516E0*)pArg1, (Object_1406516E0_1*)pArg2, 0, 0, 0, 0);
+        pLocal2 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal3, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)pArg2, 0, 0, 0, 0);
         pLocal2 || (_wassert(L"hHandItem", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x71B), 0);
     }
     else
@@ -3588,7 +2911,7 @@ static void ITEM_HandleItemToBody(Object_140652E60* pArg1, Object_140652E60_1* p
 }
 
 // 0x0000000140653140
-static void ITEM_HandleItemFromBody(Object_140653140* pArg1, Object_140653140_1* pArg2)
+static void ITEM_HandleItemFromBody(Object_14064AC50* pArg1, Object_14064AAF0_2* pArg2)
 {
     void* pLocal1 = UnitGetFromId(pArg1->n09, pArg1->n08);
     pLocal1 || (_wassert(L"hUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x74A), 0);
@@ -3621,7 +2944,7 @@ static void ITEM_HandleItemFromBody(Object_140653140* pArg1, Object_140653140_1*
             CUNIT_RemoveClientSideUnit(pArg1->n04, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x76B);
             if (pLocal1 == UnitGetControl(UnitGetControlIndex()))
             {
-                pLocal4 = ((void*(*)(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal3, (Object_1406516E0*)pArg1, (Object_1406516E0_1*)pArg2, 0, 0, 0, 0);
+                pLocal4 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal3, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)pArg2, 0, 0, 0, 0);
                 pLocal4 || (_wassert(L"hItem", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x76F), 0);
             }
         }
@@ -3643,7 +2966,7 @@ static void ITEM_HandleItemFromBody(Object_140653140* pArg1, Object_140653140_1*
 }
 
 // 0x00000001406534E0
-static void sub_00000001406534E0(Object_1406534E0* pArg1, Object_1406534E0_1* pArg2)
+static void sub_00000001406534E0(Object_14064AC50* pArg1, Object_14064AAF0_2* pArg2)
 {
     void* pLocal1 = UnitGetFromId(pArg1->n09, pArg1->n08);
     pLocal1 || (_wassert(L"hUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x7B6), 0);
@@ -3666,7 +2989,7 @@ static void sub_00000001406534E0(Object_1406534E0* pArg1, Object_1406534E0_1* pA
         sub_0000000140651450(pLocal1, pLocal4);
     }
     unsigned char nLocal5 = UnitGetGameVersion((UNIT const*)pLocal1);
-    pLocal3 = ((void*(*)(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal5, (Object_1406516E0*)pArg1, (Object_1406516E0_1*)pArg2, 0, 0, 0, 0);
+    pLocal3 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal5, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)pArg2, 0, 0, 0, 0);
     pLocal3 || (_wassert(L"hItem", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x7CF), 0);
     ItemSetBodyLoc((UNIT*)pLocal3, pArg2->n11);
     int nLocal6 = 3;
@@ -3706,7 +3029,7 @@ static void sub_00000001406534E0(Object_1406534E0* pArg1, Object_1406534E0_1* pA
 }
 
 // 0x0000000140653820
-static void sub_0000000140653820(Object_140653820* pArg1, Object_140653820_1* pArg2)
+static void sub_0000000140653820(Object_14064AAF0* pArg1, Object_14064AAF0_2* pArg2)
 {
     UNIT* pLocal1 = UnitGetControl(UnitGetControlIndex());
     (void)(pLocal1 || (_wassert((wchar_t const*)L"hUnit", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x927), 0));
@@ -3726,7 +3049,7 @@ static void sub_0000000140653820(Object_140653820* pArg1, Object_140653820_1* pA
 }
 
 // 0x00000001406539E0
-static void sub_00000001406539E0(Object_1406539E0* pArg1, Object_1406539E0_1* pArg2)
+static void sub_00000001406539E0(Object_14064AAF0* pArg1, Object_14064AAF0_2* pArg2)
 {
     UNIT* pLocal1 = UnitGetControl(UnitGetControlIndex());
     (void)(pLocal1 || (_wassert((wchar_t const*)L"hUnit", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x949), 0));

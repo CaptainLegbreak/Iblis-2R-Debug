@@ -6,6 +6,7 @@
 #include "D2UI/Widgets.h"
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
@@ -18,15 +19,11 @@ struct Interface_143F95DF0_3;
 struct Object_140356B90;
 struct Object_14069E330;
 struct Object_1408C2D00;
-struct Object_1415B0BC0;
-struct Object_1415B0C20;
 struct Object_1415B7850;
-struct Object_142A47E70;
 struct Object_143F94BB0_1;
 struct Object_143F94BB0_2;
 struct Object_143F94BB0_3;
 struct Object_143F94BB0_4;
-struct Object_143F94BB0_5;
 struct Object_143F94BB0_8;
 struct Object_143F95870;
 struct Object_143F95B10;
@@ -161,10 +158,6 @@ struct Object_143F94BB0_4
     // iblis: differs a constructor
     long long _unk0x00[36];
 };
-struct Object_143F94BB0_5
-{
-    long long _unk0x00[5];
-};
 struct Object_143F94BB0_8
 {
     Object_143F94BB0_8(Object_143F94BB0_1, Object_143F94BB0_1); // 0x0000000140355A80
@@ -238,8 +231,6 @@ bcDateTime bcToDateTime(unsigned long long, int);   // 0x0000000143798610
 }
 
 
-
-
 // 0x0000000143F94BB0
 void sub_0000000143F94BB0(HUDPanelHD* pThis)
 {
@@ -288,7 +279,7 @@ void sub_0000000143F94BB0(HUDPanelHD* pThis)
     {
         int nLocal9 = 0;
         int nLocal10 = pThis->m_skillsOnRow;
-        bool nLocal11 = UICanShow(3) && !sub_0000000140336790() && ((int(*)(Object_142A47E70*))sub_0000000142A47E70)((Object_142A47E70*)sub_0000000140452E50());
+        bool nLocal11 = UICanShow(3) && !sub_0000000140336790() && ((int(*)(Object_14044F180*))sub_0000000142A47E70)((Object_14044F180*)sub_0000000140452E50());
         void* pLocal12 = UnitGetControl(UnitGetControlIndex());
         int nLocal13 = 0;
         for (; nLocal13 < 16; ++nLocal13)
@@ -313,10 +304,10 @@ void sub_0000000143F94BB0(HUDPanelHD* pThis)
                     ((bool(*)(void*, void*, unsigned char))sub_0000000140740770)(pLocal19, pLocal17, nLocal20);
                     void* pLocal21 = (void*)pThis->n190[nLocal13];
                     int nLocal22 = (int)((float)sub_000000014069E540(pLocal8) - (float)sub_00000001408DC000(pLocal8) * sub_000000014069E330((Object_14069E330*)pLocal8) * (float)(nLocal9 / nLocal10));
-                    sub_00000001415B0C20((Object_1415B0C20*)pLocal21, nLocal22);
+                    sub_00000001415B0C20((Object_140533780*)pLocal21, nLocal22);
                     void* pLocal23 = (void*)pThis->n190[nLocal13];
                     int nLocal24 = (int)((float)sub_00000001406BBDB0(pLocal8) + (float)sub_0000000140847840(pLocal8) * sub_000000014069E330((Object_14069E330*)pLocal8) * (float)(nLocal9 % nLocal10));
-                    ((void(*)(Object_1415B0BC0*, int))sub_00000001415B0BC0)((Object_1415B0BC0*)pLocal23, nLocal24);
+                    ((void(*)(Object_140533780*, int))sub_00000001415B0BC0)((Object_140533780*)pLocal23, nLocal24);
                     ++nLocal9;
                 }
                 else
@@ -332,7 +323,7 @@ void sub_0000000143F94BB0(HUDPanelHD* pThis)
         if (sub_0000000140336690() && sub_0000000143C5C770())
         {
             Object_143F94BB0_4 tLocal25{By_94BB0::sub_000000014035B680_Arg((void*)"NotificationMessage", (void*)19), By_94BB0::sub_000000014035B680_Arg((void*)"LadderNotification", (void*)18)};
-            Object_143F94BB0_5 tLocal26;
+            D2StringStrc tLocal26;
             sub_00000001407541F0(c_str(sub_0000000143C5CEE0(&tLocal26)), &tLocal25);
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal26));
             ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal25));

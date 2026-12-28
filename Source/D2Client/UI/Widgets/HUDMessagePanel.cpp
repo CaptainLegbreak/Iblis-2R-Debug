@@ -6,30 +6,21 @@
 #include "D2UI/Widgets.h"
 #include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Interface_143F90AC0;
 struct Object_14040D610;
 struct Object_140895690;
-struct Object_1415B0990;
-struct Object_1415B0990_2;
-struct Object_1415B0A30;
 struct Object_1415B16D0;
 struct Object_1415B5BF0;
 struct Object_141618520;
 struct Object_143F6CE10;
 struct Object_143F90810;
 struct Object_143F90810_1;
-struct Object_143F908A0;
-struct Object_143F908A0_1;
-struct Object_143F908A0_2;
-struct Object_143F90AC0_1;
-struct Object_143F90AC0_2;
 struct Object_143F90AC0_3;
-struct Object_143F90AC0_4;
 struct Object_143F90AC0_5;
 struct Object_143F90AC0_6;
-struct Object_143F90AC0_8;
 struct Object_143F90E30;
 struct Object_143F90E30_1;
 struct Widget_in90E30;
@@ -136,28 +127,6 @@ struct Object_143F90810_1
     virtual void Slot23();
     virtual void Slot24();
 };
-struct Object_143F908A0
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                      // 0x88
-};
-struct Object_143F908A0_1
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F908A0_2
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F90AC0_1
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-};
-struct Object_143F90AC0_2
-{
-    void* _unk0x00[2];
-};
 struct Object_143F90AC0_3
 {
     Object_143F90AC0_3() = default; Object_143F90AC0_3(int);
@@ -165,10 +134,6 @@ struct Object_143F90AC0_3
     int n04;                            // 0x04
     int n08;                            // 0x08
     int _unk0x0C;
-};
-struct Object_143F90AC0_4
-{
-    void* _unk0x00[2];
 };
 struct Object_143F90AC0_5
 {
@@ -179,12 +144,6 @@ struct Object_143F90AC0_6
     int n00;                            // 0x00
     int _unk0x04;
     void* _unk0x08[1];
-};
-struct Object_143F90AC0_8
-{
-    void* _unk0x00[1];
-    int n08;                            // 0x08
-    int _unk0x0C;
 };
 struct Object_143F90E30
 {
@@ -221,9 +180,6 @@ struct Widget_in90E30
 extern char g_00000001489D4908[];   // 0x00000001489D4908
 
 
-
-
-
 // 0x0000000143F90740
 void sub_0000000143F90740(HUDMessagePanel* pThis)
 {
@@ -251,11 +207,11 @@ void sub_0000000143F90810(HUDMessagePanel* pThis)
 }
 
 // 0x0000000143F908A0
-void sub_0000000143F908A0(HUDMessagePanel* pThis, Object_143F908A0* pArg2)
+void sub_0000000143F908A0(HUDMessagePanel* pThis, Object_14069B370* pArg2)
 {
-    Object_143F908A0* pLocal1 = pArg2;
-    Object_143F908A0_1 tLocal2;
-    Object_143F908A0_2 tLocal3;
+    Object_14069B370* pLocal1 = pArg2;
+    Object_140365B90 tLocal2;
+    Object_140365B90 tLocal3;
     void* pLocal4;
     if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal3, (void*)"SystemMessage", (void*)13)) && (pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal2, (void*)"ResolutionChanged", (void*)17))) && !UISystem::GetRenderingToHD())
         sub_0000000143F90AC0(pThis);
@@ -277,8 +233,8 @@ void sub_0000000143F90990(HUDMessagePanel* pThis)
 void sub_0000000143F90AC0(HUDMessagePanel* pThis)
 {
     void* pLocal1 = pThis->m_globalMessagesContainer;
-    Object_143F90AC0_2 tLocal3;
-    bool nLocal2 = ((Object_143F90AC0_1*)GetRect((Object_1415B0990*)pLocal1, (Object_1415B0990_2*)(&tLocal3)))->n08 == pThis->n180;
+    D2RectStrc tLocal3;
+    bool nLocal2 = ((Object_14069E540_1*)GetRect((Object_140533780*)pLocal1, (D2RectStrc*)(&tLocal3)))->n08 == pThis->n180;
     int nLocal4 = pThis->n184;
     int nLocal5 = pThis->n188;
     int nLocal6 = pThis->n180;
@@ -289,8 +245,8 @@ void sub_0000000143F90AC0(HUDMessagePanel* pThis)
     if (pThis->p170)
     {
         void* pLocal9 = pThis->p170;
-        Object_143F90AC0_4 tLocal11;
-        pLocal10 = GetRect((Object_1415B0990*)pLocal9, (Object_1415B0990_2*)(&tLocal11));
+        D2RectStrc tLocal11;
+        pLocal10 = GetRect((Object_140533780*)pLocal9, (D2RectStrc*)(&tLocal11));
     }
     else
     {
@@ -318,7 +274,7 @@ void sub_0000000143F90AC0(HUDMessagePanel* pThis)
         tLocal8.n04 = pThis->n18C;
     }
     void* pLocal16 = pThis->m_globalMessagesContainer;
-    sub_00000001415B0A30((Object_1415B0A30*)pLocal16, &tLocal8);
+    sub_00000001415B0A30((Object_140533780*)pLocal16, &tLocal8);
     bool nLocal17 = tLocal8.n08 == pThis->n180;
     if (nLocal2 != nLocal17)
     {
@@ -326,10 +282,10 @@ void sub_0000000143F90AC0(HUDMessagePanel* pThis)
         void* pLocal19 = sub_00000001415B16D0((Object_1415B16D0*)pLocal18, (void*)"ChatEntryTemplate");
         if (pLocal19)
         {
-            Object_143F90AC0_8 tLocal20;
-            GetRect((Object_1415B0990*)pLocal19, (Object_1415B0990_2*)(&tLocal20));
-            tLocal20.n08 = tLocal8.n08 - pThis->m_horizontalPadding;
-            sub_00000001415B0A30((Object_1415B0A30*)pLocal19, &tLocal20);
+            D2RectStrc tLocal20;
+            GetRect((Object_140533780*)pLocal19, (D2RectStrc*)(&tLocal20));
+            tLocal20.nC = tLocal8.n08 - pThis->m_horizontalPadding;
+            sub_00000001415B0A30((Object_140533780*)pLocal19, &tLocal20);
             ((Interface_143F90AC0*)pThis->m_globalMessagesContainer)->vf24();
         }
     }
@@ -341,7 +297,7 @@ void sub_0000000143F90AC0(HUDMessagePanel* pThis)
     if (pThis->p170)
     {
         void* pLocal21 = pThis->p170;
-        sub_00000001415B0A30((Object_1415B0A30*)pLocal21, &tLocal14);
+        sub_00000001415B0A30((Object_140533780*)pLocal21, &tLocal14);
     }
 }
 

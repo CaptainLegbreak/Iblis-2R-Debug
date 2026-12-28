@@ -5,10 +5,10 @@
 #include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 
 struct Object_143EF0D60;
-struct Object_143EF1A90;
 struct Panel_140C8F130;
 struct Part_140C486C0;
 
@@ -31,9 +31,6 @@ struct Panel_140C8F130
 };
 
 extern char g_00000001489B6880[];   // 0x00000001489B6880
-
-
-
 
 
 // 0x0000000143EF07C0
@@ -65,11 +62,11 @@ void sub_0000000143EF07C0(ChronicleRewardsPanel* pThis)
         return;
     }
     void* pLocal2 = pThis->p1A0;
-    sub_0000000143EF1A90((Object_143EF1A90*)pLocal2, pThis->p1B8, 1);
+    sub_0000000143EF1A90((Object_143EF1870*)pLocal2, pThis->p1B8, 1);
     void* pLocal3 = pThis->p1A8;
-    sub_0000000143EF1A90((Object_143EF1A90*)pLocal3, pThis->p1B8, 0);
+    sub_0000000143EF1A90((Object_143EF1870*)pLocal3, pThis->p1B8, 0);
     void* pLocal4 = pThis->p1B0;
-    sub_0000000143EF1A90((Object_143EF1A90*)pLocal4, pThis->p1B8, 2);
+    sub_0000000143EF1A90((Object_143EF1870*)pLocal4, pThis->p1B8, 2);
 }
 
 // 0x0000000143EF0A60

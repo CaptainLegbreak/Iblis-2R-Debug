@@ -5,6 +5,7 @@
 #include <initializer_list>
 #include "bc/assert.h"
 #include "D2Client/BVTPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Class_1408155F0_Table_1407F3250;
@@ -28,12 +29,10 @@ struct Empty_140818020;
 struct Empty_140818120;
 struct Empty_140818220;
 struct Empty_140818430;
-struct Object_1408152C0;
 struct Object_1408152C0_2;
 struct Object_1408155F0;
 struct Object_1408155F0_1;
 struct Object_1408155F0_2;
-struct Object_1408155F0_3;
 struct Object_140817000;
 struct Object_140817100;
 struct Object_140817200;
@@ -157,10 +156,6 @@ struct Empty_140818020 {};
 struct Empty_140818120 {};
 struct Empty_140818220 {};
 struct Empty_140818430 {};
-struct Object_1408152C0
-{
-    void* _unk0x00[3];
-};
 struct Object_1408152C0_2
 {
     void* p00;                          // 0x00
@@ -176,10 +171,6 @@ struct Object_1408155F0_1
 struct Object_1408155F0_2
 {
     int n00;                            // 0x00
-};
-struct Object_1408155F0_3
-{
-    void* _unk0x00[3];
 };
 struct Object_140817000
 {
@@ -393,9 +384,9 @@ void sub_0000000140820B40(Object_140820B40* pArg1);
 void sub_00000001408152C0()
 {
     void* pLocal1 = (void*)"bvt_demonsave";
-    Object_1408152C0 tLocal2;
+    Object_140756E30 tLocal2;
     ((sub_0000000149E8DDA0_Static*)(&tLocal2))->sub_0000000149E8DDA0_Static::sub_0000000149E8DDA0_Static();
-    sub_00000001408157F0((const char*)pLocal1, (Table_1408157F0*)(&tLocal2));
+    sub_00000001408157F0((const char*)pLocal1, (Object_140756E30*)(&tLocal2));
     void* pLocal4;
     sub_00000001408238F0(&tLocal2, sub_0000000140790B60(&tLocal2), std::initializer_list<Element_1403D49E0>{ Element_1403D49E0(Object_140817400(Empty_140817400{}), (void*)3000), Element_1403D49E0(Object_140817000(Empty_140817000{}), (void*)3000), Element_1403D49E0(Object_140817900(Empty_140817900{}), (void*)3000), Element_1403D49E0(Object_140817800(Empty_140817800{}), (void*)3000), Element_1403D49E0(Object_140817F20((Type_140817F20*)((Object_1408152C0_2*)sub_000000014081E520(&pLocal4, &pLocal1))->p00), (void*)3000), Element_1403D49E0(Object_140818120(Empty_140818120{}), (void*)3000), Element_1403D49E0(Object_140817C00(Empty_140817C00{}), (void*)3000), Element_1403D49E0(Object_140818220(Empty_140818220{}), (void*)3000) });
     sub_00000001408CD280(&tLocal2);
@@ -405,7 +396,7 @@ void sub_00000001408152C0()
 // 0x00000001408155F0
 void sub_00000001408155F0(int nArg1)
 {
-    Object_1408155F0_3 tLocal4;
+    Object_140756E30 tLocal4;
     int nLocal2;
     unsigned char nLocal5;
     int nLocal1;
@@ -416,7 +407,7 @@ void sub_00000001408155F0(int nArg1)
 }
 
 // 0x00000001408157F0
-void sub_00000001408157F0(const char* szName, Table_1408157F0* pSteps)
+void sub_00000001408157F0(const char* szName, Object_140756E30* pSteps)
 {
     ((Table_1408157F0_in157F0*)pSteps)->sub_000000014081F810(By_157F0::sub_00000001408CFCA0(szName, 7));
     const char* pResult;

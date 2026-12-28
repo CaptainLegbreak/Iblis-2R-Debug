@@ -6,27 +6,18 @@
 #include "D2UI/Widgets.h"
 #include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
 struct D2ButtonWidgetStrc;
 struct Object_140384160_in3DEC0;
-struct Object_1404774B0;
-struct Object_140646270;
-struct Object_1415D8460_1;
 struct Object_1415DAAE0;
 struct Object_14169F850;
 struct Object_143F38800;
-struct Object_143F3DEC0_1;
-struct Object_143F3DEC0_2;
 struct Object_143F3DEC0_3;
-struct Object_143F3E0A0;
-struct Object_143F3E0A0_1;
-struct Object_143F3E2A0_1;
-struct Object_143F3E2A0_2;
 struct Object_143F3E630_1;
 struct Object_143F3E630_in3DEC0;
-struct Object_143FAB1F0;
 struct sub_00000001403C03E0_Pair;
 
 
@@ -40,38 +31,13 @@ struct Object_140384160_in3DEC0
     Object_140384160_in3DEC0(const Object_140384160_in3DEC0&);
     short _unk0x00[5];
 };
-struct Object_143F3DEC0_1
-{
-    long long _unk0x00[5];
-};
-struct Object_143F3DEC0_2
-{
-    void* _unk0x00[5];
-};
 struct Object_143F3DEC0_3
 {
     void* _unk0x00[2];
 };
-struct Object_143F3E0A0
-{
-    long long _unk0x00[18];
-};
-struct Object_143F3E0A0_1
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                  // 0x88
-};
-struct Object_143F3E2A0_1
-{
-    void* _unk0x00[5];
-};
-struct Object_143F3E2A0_2
-{
-    long long _unk0x00[34];
-};
 struct Object_143F3E630_1
 {
-    Object_140646270* p00;                  // 0x00
+    Object_14046E160* p00;                  // 0x00
     Object_143F3E630_1* p08;                // 0x08
 };
 struct Object_143F3E630_in3DEC0
@@ -87,10 +53,6 @@ struct sub_00000001403C03E0_Pair
 };
 
 
-
-
-
-
 // 0x0000000143F3DEC0
 void sub_0000000143F3DEC0(LootFilterCopyRuleModal* pThis)
 {
@@ -98,14 +60,14 @@ void sub_0000000143F3DEC0(LootFilterCopyRuleModal* pThis)
     void* pLocal1 = UISystem::GetPropertyStore();
     pThis->p2C8 = sub_0000000143F3D890(sub_00000001404C59E0(pLocal1, (void*)0x51F42ADB06DE3BB9ULL));
     void* pLocal2 = pThis->p2A8;
-    Object_143F3DEC0_1 tLocal3;
+    D2StringStrc tLocal3;
     sub_0000000143FAB260(pLocal2, &tLocal3, pThis->p2C8);
 #line 38 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterCopyRuleModal.cpp"
     BC_ASSERT_TEXT(!sub_00000001403975D0(&tLocal3), "!ruleName.empty()", "Unable to find loot filter rule to copy!");
 #line 41 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterCopyRuleModal.cpp"
     if (BC_VERIFY_TEXT(pThis->p2B0, "m_labelTextBox"))
     {
-        Object_143F3DEC0_2 tLocal4;
+        D2StringStrc tLocal4;
         sub_0000000140339830(&tLocal4);
         void* pLocal5 = c_str(&tLocal3);
         void* pLocal6 = ((void*(*)(Object_140384160_in3DEC0))StrGetStringByKey)(Object_140384160_in3DEC0((void*)"LootFilterCopyRuleLabel"));
@@ -113,7 +75,7 @@ void sub_0000000143F3DEC0(LootFilterCopyRuleModal* pThis)
         void* pLocal7 = pThis->p2B0;
         Object_143F3DEC0_3 tLocal8;
         ((sub_00000001403C03E0_Pair*)(&tLocal4))->Make(&tLocal8);
-        sub_00000001415D8460((Object_1415D8460_1*)pLocal7, &tLocal8);
+        sub_00000001415D8460((Object_140533780*)pLocal7, &tLocal8);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal4));
     }
     ((Object_143F3E630_in3DEC0*)pThis)->sub_0000000143F3E4B0();
@@ -121,11 +83,11 @@ void sub_0000000143F3DEC0(LootFilterCopyRuleModal* pThis)
 }
 
 // 0x0000000143F3E0A0
-void sub_0000000143F3E0A0(LootFilterCopyRuleModal* pThis, Object_143F3E0A0_1* pArg2)
+void sub_0000000143F3E0A0(LootFilterCopyRuleModal* pThis, Object_143F3B270* pArg2)
 {
     unsigned char nLocal1 = 0;
     void* pLocal2 = pArg2;
-    Object_143F3E0A0 tLocal3;
+    Object_140365B90 tLocal3;
     if (sub_00000001403670A0(pLocal2, sub_000000014035B680_Arg(&tLocal3, (void*)"LootFilterModalMessage", (void*)22)))
     {
         switch ((long long)sub_0000000140699710(&pArg2->n88))
@@ -158,7 +120,7 @@ void sub_0000000143F3E2A0(LootFilterCopyRuleModal* pThis)
     if (BC_VERIFY_TEXT(pThis->p2B8, "m_profileDropdownWidget") && BC_VERIFY_TEXT(pThis->p2A8, "m_viewModel"))
     {
         void* pLocal2 = pThis->p2B8;
-        Object_143F3E2A0_1 tLocal3;
+        D2StringStrc tLocal3;
         sub_000000014169F850((Object_14169F850*)pLocal2, &tLocal3);
         void* pLocal4 = &tLocal3;
         void* pLocal5 = pThis->p2A8;
@@ -170,10 +132,10 @@ void sub_0000000143F3E2A0(LootFilterCopyRuleModal* pThis)
         return;
     }
     void* pLocal6 = pThis->p2A8;
-    void* ruleToCopy = sub_0000000143FAB1F0((Object_143FAB1F0*)pLocal6, pThis->p2C8);
+    void* ruleToCopy = sub_0000000143FAB1F0((Object_143FAB1A0*)pLocal6, pThis->p2C8);
 #line 91 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterCopyRuleModal.cpp"
     BC_ASSERT(ruleToCopy);
-    Object_143F3E2A0_2 tLocal8;
+    Object_143FAF950 tLocal8;
     sub_0000000140476E50(&tLocal8, ruleToCopy);
     sub_0000000140641800(pLocal1, &tLocal8);
 #line 95 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterCopyRuleModal.cpp"
@@ -181,7 +143,7 @@ void sub_0000000143F3E2A0(LootFilterCopyRuleModal* pThis)
     {
         sub_0000000143F16120((Object_143F16120*)(pThis->m_parent));
     }
-    sub_00000001404774B0((Object_1404774B0*)(&tLocal8));
+    sub_00000001404774B0((Object_140471D70*)(&tLocal8));
 }
 
 // 0x0000000143F3E630
@@ -194,7 +156,7 @@ void sub_0000000143F3E630(LootFilterCopyRuleModal* pThis)
         Buffer tLocal3;
         void* pLocal4 = sub_000000014169F850(pLocal2, &tLocal3);
         Object_143F3E630_1 tLocal5;
-        tLocal5.p00 = (Object_140646270*)sub_0000000143FAB160(pLocal1, pLocal4);
+        tLocal5.p00 = (Object_14046E160*)sub_0000000143FAB160(pLocal1, pLocal4);
         Object_143F3E630_1* pLocal6 = &tLocal5;
         tLocal5.p08 = pLocal6;
         ((void(*)(Buffer&))FreeBuffer)(tLocal3);

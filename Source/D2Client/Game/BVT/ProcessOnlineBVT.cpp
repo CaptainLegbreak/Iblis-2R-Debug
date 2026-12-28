@@ -10,6 +10,7 @@
 #include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Client/BVTPrivate.h"
+#include "D2Client/Types.h"
 
 #define UnitGetClass(u) UnitGetClassEx((u), __FILE__, __LINE__)
 
@@ -23,21 +24,13 @@ struct Interface_14082F850;
 struct Interface_14082FCB0;
 struct LootFilterString;
 struct Object_14038FF10;
-struct Object_140828B90;
-struct Object_140828B90_1;
 struct Object_140828B90_2;
-struct Object_140828EA0;
-struct Object_140828EA0_1;
-struct Object_140828EA0_2;
 struct Object_140828EA0_3;
 struct Object_140828EA0_4;
 struct Object_140829230;
 struct Object_140829230_1;
-struct Object_140829230_2;
-struct Object_140829230_3;
 struct Object_140829380;
 struct Object_140829380_1;
-struct Object_140829380_2;
 struct Object_14082A200;
 struct Object_14082A400;
 struct Object_14082A500;
@@ -50,14 +43,7 @@ struct Object_14082AC00;
 struct Object_14082AE00;
 struct Object_14082AF00;
 struct Object_14082F320;
-struct Object_14082F320_1;
-struct Object_14082F320_2;
 struct Object_14082F510;
-struct Object_14082F850;
-struct Object_14082F850_1;
-struct Object_1415EC9C0;
-struct Object_1437A95D0;
-struct Object_1437A95D0_3;
 struct OnlineServices;
 struct sub_00000001403C03E0_Pair;
 struct sub_0000000149E8DDA0_Static;
@@ -222,30 +208,10 @@ struct Object_14038FF10
     virtual void Slot23();
     virtual void Slot24();
 };
-struct Object_140828B90
-{
-    void* _unk0x00[3];
-};
-struct Object_140828B90_1
-{
-    void* _unk0x00[3];
-};
 struct Object_140828B90_2
 {
     char _unk0x00[0x11F8];
     int n11F8;                          // 0x11F8
-};
-struct Object_140828EA0
-{
-    void* _unk0x00[3];
-};
-struct Object_140828EA0_1
-{
-    void* _unk0x00[3];
-};
-struct Object_140828EA0_2
-{
-    void* _unk0x00[3];
 };
 struct Object_140828EA0_3
 {
@@ -265,14 +231,6 @@ struct Object_140829230_1
 {
     void* _unk0x00[5];
 };
-struct Object_140829230_2
-{
-    void* _unk0x00[2];
-};
-struct Object_140829230_3
-{
-    long long _unk0x00[5];
-};
 struct Object_140829380
 {
     char _unk0x00[0x140D];
@@ -281,10 +239,6 @@ struct Object_140829380
 struct Object_140829380_1
 {
     long long _unk0x00[98];
-};
-struct Object_140829380_2
-{
-    void* _unk0x00[5];
 };
 struct Object_14082A200
 {
@@ -357,14 +311,6 @@ struct Object_14082F320
     char _unk0x00[0x11FD];
     unsigned char n11FD;                // 0x11FD
 };
-struct Object_14082F320_1
-{
-    long long _unk0x00[5];
-};
-struct Object_14082F320_2
-{
-    void* _unk0x00[2];
-};
 struct Object_14082F510
 {
     virtual void Slot0();
@@ -392,14 +338,6 @@ struct Object_14082F510
     virtual void Slot22();
     virtual void Slot23();
     virtual void Slot24();
-};
-struct Object_14082F850
-{
-    long long _unk0x00[5];
-};
-struct Object_14082F850_1
-{
-    void* _unk0x00[2];
 };
 struct OnlineServices { static bool IsFullySignedIn(); };   // 0x00000001403F6670
 struct sub_00000001403C03E0_Pair
@@ -447,9 +385,9 @@ extern "C" char* strtok(char*, const char*);
 // 0x0000000140828B90
 void sub_0000000140828B90()
 {
-    Object_140828B90 tLocal1;
+    Object_140756E30 tLocal1;
     ((void*(*)(void*, void*, int))sub_00000001408CFCA0)(&tLocal1, g_00000001499868E0, 0);
-    Object_140828B90_1 tLocal2;
+    Object_140756E30 tLocal2;
     ((void(*)(void*, std::initializer_list<Element_1403D49E0>, const Extra2_140768EF0&))sub_0000000140768EF0)(&tLocal2, std::initializer_list<Element_1403D49E0>{ Element_1403D49E0(Object_14082A500(Empty{}), (void*)3000), Element_1403D49E0(Object_14082AA00(Empty{}), (void*)3000), Element_1403D49E0(Object_14082A700(Empty{}), (void*)3000), Element_1403D49E0(Object_14082A900(Empty{}), (void*)3000) }, Extra2_140768EF0());
     void* pLocal3 = sub_0000000140790B60(&tLocal2);
     void* pLocal4 = sub_0000000140772C20(&tLocal2);
@@ -469,14 +407,14 @@ void sub_0000000140828B90()
 // 0x0000000140828EA0
 void sub_0000000140828EA0()
 {
-    Object_140828EA0 tLocal1;
+    Object_140756E30 tLocal1;
     ((sub_0000000149E8DDA0_Static_in28EA0*)(&tLocal1))->sub_0000000149E8DDA0_Static_in28EA0::sub_0000000149E8DDA0_Static_in28EA0();
     if (!sub_0000000140336690())
     {
-        Object_140828EA0_1 tLocal2;
+        Object_140756E30 tLocal2;
         sub_000000014081F810(&tLocal1, ((void*(*)(void*, void*, int))sub_00000001408CFCA0)(&tLocal2, g_00000001499868E0, 0));
         ((sub_0000000149E8DDA0_Static_in28EA0*)(&tLocal2))->sub_0000000149E8DDA0_Static_in28EA0::~sub_0000000149E8DDA0_Static_in28EA0();
-        Object_140828EA0_2 tLocal3;
+        Object_140756E30 tLocal3;
         unsigned char nLocal4;
         ((void(*)(void*, std::initializer_list<Element_1403D49E0_in28EA0>, void*))sub_0000000140768EF0)(&tLocal3, std::initializer_list<Element_1403D49E0_in28EA0>{ Element_1403D49E0_in28EA0(Object_14082AB00(Empty{}), (void*)3000), Element_1403D49E0_in28EA0(Object_14082AC00(Empty{}), (void*)3000), Element_1403D49E0_in28EA0(Object_14082A800(Empty{}), (void*)3000), Element_1403D49E0_in28EA0(Object_14082A400(Empty{}), (void*)3000), Element_1403D49E0_in28EA0(Object_14082A200(Empty{}), (void*)3000) }, sub_00000001407680E0(&nLocal4));
         void* pLocal5 = sub_0000000140790B60(&tLocal3);
@@ -507,10 +445,10 @@ void* sub_0000000140829230(void* pArg1)
     sub_00000001403353E0(&tLocal4, pLocal3, (unsigned long long)pLocal1);
     if (bcIsStrNullOrEmpty((char*)sub_000000014033DC20(&tLocal4)))
     {
-        Object_140829230_2 tLocal5;
+        Object_1437A95D0 tLocal5;
         sub_00000001437A9AF0(&tLocal5);
         Object_140829230_3 tLocal6;
-        sub_00000001437A95D0((Object_1437A95D0_3*)(&tLocal6), 37, (Object_1437A95D0*)(&tLocal5));
+        sub_00000001437A95D0((Object_140829230_3*)(&tLocal6), 37, (Object_1437A95D0*)(&tLocal5));
         sub_0000000140387B90((LootFilterString*)(&tLocal4), strtok((char*)(&tLocal6), "-"));
     }
     sub_0000000140335390(pArg1, &tLocal4);
@@ -544,7 +482,7 @@ void sub_0000000140829380(void* pArg1)
     int nLocal5 = sub_0000000143791140(&pLocal4, &tLocal3, 4, 0);
     if (sub_000000014033AD30(&nLocal5))
     {
-        Object_140829380_2 tLocal6;
+        D2StringStrc tLocal6;
         unsigned char nLocal7;
         sub_00000001403353E0(&tLocal6, (void const*)"ready", (unsigned long long)sub_0000000140335370(&nLocal7));
         int nLocal8 = (int)(long long)sub_000000014033EFC0(&tLocal6);
@@ -576,12 +514,12 @@ void sub_000000014082F320(void* pArg1)
     unsigned char nLocal3;
     void* pLocal2 = sub_0000000140335370(&nLocal3);
     void* pLocal4 = &GetGlobalInitParams().bvtgamename;
-    Object_14082F320_1 tLocal5;
+    D2StringStrc tLocal5;
     sub_00000001403353E0(&tLocal5, pLocal4, (unsigned long long)pLocal2);
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
     BC_ASSERT_TEXT(!bcIsStrNullOrEmpty((char*)sub_000000014033DC20(&tLocal5)), "!bcIsStrNullOrEmpty(gameName.c_str())");
     void* pLocal6 = sub_000000014082CE60(pLocal1, (void*)"NameInput");
-    Object_14082F320_2 tLocal7;
+    D2StringViewStrc tLocal7;
     ((sub_00000001403C03E0_Pair*)(&tLocal5))->Make(&tLocal7);
     sub_0000000141603830(pLocal6, &tLocal7);
     void* pLocal8 = sub_00000001406A2C30(pLocal1, (void*)"JoinButton");
@@ -629,9 +567,9 @@ void sub_000000014082F850(void* pArg1)
 #line 135 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
         BC_ASSERT_TEXT(pLocal1 && sub_000000014038FF10((Object_14038FF10*)pLocal1), "createGamePanel && createGamePanel->GetVisible()", "CreateGamePanel does not exist");
         void* pLocal2 = sub_000000014082CE60(pLocal1, (void*)"GameNameInput");
-        Object_14082F850 tLocal4;
+        D2StringStrc tLocal4;
         void* pLocal3 = sub_0000000140829230(&tLocal4);
-        Object_14082F850_1 tLocal5;
+        D2StringViewStrc tLocal5;
         ((sub_00000001403C03E0_Pair*)pLocal3)->Make(&tLocal5);
         sub_0000000141603830(pLocal2, &tLocal5);
         FreeBuffer(*(Buffer*)(&tLocal4));

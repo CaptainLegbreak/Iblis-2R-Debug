@@ -7,6 +7,7 @@
 #include "bc/assert.h"
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
@@ -16,25 +17,16 @@ struct Handler_1406013D0;
 struct Interface_1408C7140;
 struct Object_140356B90;
 struct Object_14055B8A0;
-struct Object_1406999A0;
-struct Object_14074C0D0;
-struct Object_14088DC80_2;
 struct Object_1408C7230;
 struct Object_1408C7230_1;
 struct Object_1408C7230_2;
 struct Object_1408C76E0;
 struct Object_1408C7A70;
 struct Object_1408C7FE0;
-struct Object_1408C7FE0_1;
 struct Object_1408C7FE0_2;
 struct Object_1408C7FE0_3;
-struct Object_1408C8EB0;
-struct Object_1408C8EB0_1;
 struct Object_1408C94D0;
-struct Object_1408C9840;
-struct Object_1408C9840_1;
 struct Object_1408C9840_2;
-struct Object_1408C9900;
 struct Object_1408C9CD0;
 struct Object_1415B7850;
 struct PropertyStore;
@@ -85,10 +77,6 @@ struct Object_1408C7FE0
     int n00;                            // 0x00
     int n04;                            // 0x04
 };
-struct Object_1408C7FE0_1
-{
-    int n00;                            // 0x00
-};
 struct Object_1408C7FE0_2
 {
     int n00;                            // 0x00
@@ -97,14 +85,6 @@ struct Object_1408C7FE0_3
 {
     int _unk0x00[1];
 };
-struct Object_1408C8EB0
-{
-    char _unk0x00[0x8];
-};
-struct Object_1408C8EB0_1
-{
-    char _unk0x00[0x8];
-};
 struct Object_1408C94D0
 {
     char _unk0x00[0x8];
@@ -112,22 +92,6 @@ struct Object_1408C94D0
 struct Object_1408C9840_2
 {
     char _unk0x00[0x4];
-};
-struct Object_1408C9840
-{
-    int n00;                                // 0x00
-    Object_1408C9840_2 t04;                 // 0x04
-};
-struct Object_1408C9840_1
-{
-    int n00;                                // 0x00
-    Object_1408C9840_2 t04;                 // 0x04
-};
-struct Object_1408C9900
-{
-    unsigned char n00;                  // 0x00
-    unsigned char n01;                  // 0x01
-    unsigned short _unk0x02;
 };
 struct Object_1408C9CD0
 {
@@ -182,8 +146,6 @@ struct sub_0000000140384160_Arg
 };
 
 
-
-
 static void* sub_00000001408C81A0(void* pArg1, void* pArg2, UNIT** pArg3);
 static void* sub_00000001408C94D0(void** pArg1, Object_1408C94D0* pArg2, Object_1408C94D0* pArg3, void* pArg4, void* pArg5);
 static bool sub_00000001408C9900(void* pArg1, void* pArg2);
@@ -202,13 +164,13 @@ void sub_00000001408C6BD0(HoradricCubePanel* pThis)
         void* pLocal2 = sub_0000000140355A80(&tLocal1, D2UINameStrc("PanelManager", 12), D2UINameStrc("OpenPanel", 9));
         UISystem::Broadcast(sub_0000000140390D80(pLocal2, (void*)"ControllerOverlay"));
         sub_0000000140356B90(&tLocal1);
-        Object_1406999A0* pLocal3 = (Object_1406999A0*)sub_0000000140699590((void*)"ControllerOverlay");
+        Object_140533780* pLocal3 = (Object_140533780*)sub_0000000140699590((void*)"ControllerOverlay");
         if (pLocal3)
         {
             sub_00000001406999A0(pLocal3);
-            sub_00000001406B4850((Object_1406B4850*)pLocal3);
-            sub_00000001406B4580((Object_1406B4580*)pLocal3, 25);
-            sub_00000001406B4580((Object_1406B4580*)pLocal3, 1);
+            sub_00000001406B4850((Object_140533780*)pLocal3);
+            sub_00000001406B4580((Object_140533780*)pLocal3, 25);
+            sub_00000001406B4580((Object_140533780*)pLocal3, 1);
         }
         sub_00000001415B5F80((D2UIWidgetStrc*)pThis);
         sub_00000001408C7560(pThis);
@@ -248,7 +210,7 @@ void sub_00000001408C6DB0(HoradricCubePanel* pThis)
         UISystem::Broadcast(sub_0000000140355A80(&tLocal6, D2UINameStrc("PlayerInventoryPanelMessage", 27), D2UINameStrc("Close", 5)));
         sub_0000000140356B90(&tLocal6);
     }
-    sub_000000014074C0D0((Object_14074C0D0*)sub_00000001408C7B20());
+    sub_000000014074C0D0((Object_1404B73B0*)sub_00000001408C7B20());
     OnClosed(pThis);
 }
 
@@ -356,9 +318,9 @@ void sub_00000001408C7670(HoradricCubePanel* pThis, void* pArg2)
     void* pLocal1 = sub_000000014072BAE0(pThis, (void*)"grid");
     if (pLocal1)
     {
-        sub_000000014088DB70((Object_14088DB70*)pLocal1, (UNIT*)pArg2);
+        sub_000000014088DB70((Object_140533780*)pLocal1, (UNIT*)pArg2);
         sub_000000014072C310(pLocal1, pArg2);
-        sub_000000014072C270((Object_14072C270*)pLocal1, 3);
+        sub_000000014072C270((Object_140533780*)pLocal1, 3);
     }
 }
 
@@ -385,7 +347,6 @@ typedef bool (*Fn_1408C77A0)(void*, void*);
 struct Object_1408C77A0;
 struct Object_1408C77A0_2;
 struct Object_1408C77A0_3;
-struct Unk_14010F420_UI;
 struct Widget_inC77A0;
 struct Object_1408C77A0_3
 {
@@ -396,11 +357,6 @@ struct Object_1408C77A0_2
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
-};
-struct Object_1408C77A0_1
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                      // 0x88
 };
 struct Object_1408C77A0
 {
@@ -434,11 +390,11 @@ struct Interface_1408C77A0
 };
 
 // 0x00000001408C77A0
-void sub_00000001408C77A0(D2UIWidgetStrc* pArg1, Object_1408C77A0_1* pArg2)
+void sub_00000001408C77A0(D2UIWidgetStrc* pArg1, Object_14069B370* pArg2)
 {
     Object_1408C77A0* pLocal1 = (Object_1408C77A0*)sub_0000000140699530(pArg2);
     unsigned char nLocal2 = 0;
-    Unk_14010F420_UI* pLocal3;
+    Object_1404AA420* pLocal3;
     Object_1408C77A0_2 tLocal5;
     int nLocal6;
     switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
@@ -480,9 +436,9 @@ void sub_00000001408C77A0(D2UIWidgetStrc* pArg1, Object_1408C77A0_1* pArg2)
         break;
     case 0x4969A1819CF7201AULL:
         nLocal6 = *(int*)sub_0000000140699560(pArg2);
-        if ((nLocal6 == 59 || sub_00000001404D5100(nLocal6)) && (pLocal3 = (Unk_14010F420_UI *)UISystem::GetPropertyStore(), sub_000000014040C970(pLocal3, (void*)0x5C084B9ABBD8DF60)))
+        if ((nLocal6 == 59 || sub_00000001404D5100(nLocal6)) && (pLocal3 = (Object_1404AA420 *)UISystem::GetPropertyStore(), sub_000000014040C970(pLocal3, (void*)0x5C084B9ABBD8DF60)))
         {
-            Unk_14010F420_UI* pLocal8 = (Unk_14010F420_UI *)UISystem::GetPropertyStore();
+            Object_1404AA420* pLocal8 = (Object_1404AA420 *)UISystem::GetPropertyStore();
             unsigned char nLocal9 = 0;
             sub_00000001404A9F60(pLocal8, (void*)0x5C084B9ABBD8DF60, &nLocal9);
             sub_00000001404035E0(25, 0);
@@ -522,7 +478,7 @@ bool sub_00000001408C7A70(HoradricCubePanel* pThis)
 // 0x00000001408C7FE0
 void* sub_00000001408C7FE0(Object_1408C7FE0* pArg1, void* pArg2, void* pArg3)
 {
-    pArg1->n00 = ((Object_1408C7FE0_1*)sub_0000000140485570(pArg2))->n00;
+    pArg1->n00 = ((Object_1406AD1D0_4*)sub_0000000140485570(pArg2))->n00;
     *(Object_1408C7FE0_3*)&pArg1->n04 = *(Object_1408C7FE0_3*)&((Object_1408C7FE0_2*)sub_0000000140485580(pArg3))->n00;
     return pArg1;
 }
@@ -541,7 +497,7 @@ void* sub_00000001408C8EB0(Object_1408C8EB0_1* pArg1, Object_1408C8EB0_1* pArg2,
 {
     for (; pArg1 != pArg2; ++pArg3, ++pArg1)
     {
-        sub_00000001408C9840((Object_1408C9840*)pArg3, (Object_1408C9840_1*)pArg1);
+        sub_00000001408C9840((Object_1408C8EB0*)pArg3, (Object_1408C8EB0_1*)pArg1);
     }
     return pArg3;
 }
@@ -560,10 +516,10 @@ static void* sub_00000001408C94D0(void** pArg1, Object_1408C94D0* pArg2, Object_
 }
 
 // 0x00000001408C9840
-void* sub_00000001408C9840(Object_1408C9840* pArg1, Object_1408C9840_1* pArg2)
+void* sub_00000001408C9840(Object_1408C8EB0* pArg1, Object_1408C8EB0_1* pArg2)
 {
     pArg1->n00 = pArg2->n00;
-    pArg1->t04 = pArg2->t04;
+    (*(Object_1408C9840_2*)&pArg1->n04) = (*(Object_1408C9840_2*)&pArg2->n04);
     return pArg1;
 }
 
@@ -576,7 +532,7 @@ static bool sub_00000001408C9900(void* pArg1, void* pArg2)
         void* pLocal2 = sub_000000014072BAE0(pArg2, (void*)"grid");
         if (pLocal2)
         {
-            void* pLocal3 = sub_000000014088DC80((Object_14088DC80_2*)pLocal2, 0);
+            void* pLocal3 = sub_000000014088DC80((Object_140533780*)pLocal2, 0);
             if (pLocal3)
             {
                 Object_1408C9900 tLocal4;

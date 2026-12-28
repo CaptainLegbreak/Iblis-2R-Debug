@@ -1,4 +1,5 @@
 #pragma once
+#include "D2Client/Types.h"
 // What the files of D2Client/Draw share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
@@ -16,18 +17,10 @@ enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_
 enum class E8 : unsigned char {};
 
 struct Buffer;
-struct Object_140381DA0;
-struct Object_140381DA0_1;
-struct Object_1403BE340;
-struct Object_1403BE340_1;
 struct Object_14040D610;
-struct Object_14040DB70;
 struct Object_14041E630_1;
-struct Object_1404687D0_3;
 struct Object_140468C10;
-struct Object_140468D10;
 struct Object_140468DB0;
-struct Object_140468ED0;
 struct Object_140468FB0;
 struct Object_140469030;
 struct Object_140469250_1;
@@ -38,33 +31,18 @@ struct Object_140469620_1;
 struct Object_140469620_3;
 struct Object_140469620_4;
 struct Object_140469620_5;
-struct Object_14046CBB0;
-struct Object_14046CC40;
 struct Object_14046CCD0;
 struct Object_14046CD30;
 struct Object_14046CE50;
-struct Object_14046CED0;
-struct Object_14046CED0_1;
-struct Object_14046D000;
-struct Object_14046D0C0;
-struct Object_1404EF020;
 struct Object_1404EF020_1;
-struct Object_1404EF020_2;
 struct Object_1404EF2A0;
 struct Object_14068CD10;
 struct Object_14068CE50;
-struct Object_140714910;
 struct Object_140715020;
 struct Object_140715020_2;
-struct Object_140715350;
-struct Object_1407154F0;
-struct Object_1407154F0_1;
 struct Object_140716760;
-struct Object_140716820_1;
 struct Object_14090B890;
 struct Object_14090B9C0;
-struct Object_14149FC30;
-struct Object_1414A1450;
 struct Object_1414A1450_1;
 struct Object_143EA7800;
 struct Object_143EA7800_1;
@@ -104,7 +82,7 @@ void sub_00000001404EBE50(int nArg1, int nArg2);   // 0x00000001404EBE50
 void sub_00000001404EBFE0(const char* szFormat, float fValue, const Range_1404EBFE0* pRange, int nX, int nY);   // 0x00000001404EBFE0
 void sub_00000001404ED2D0(Registry_1409A3300* pArg1, void* pArg2);   // 0x00000001404ED2D0
 void sub_00000001404ED300(Registry_1409A3300* pArg1, void* pArg2);   // 0x00000001404ED300
-void* sub_00000001404EF020(Object_1404EF020* pArg1, Object_1404EF020_2* pArg2, Object_1404EF020_1* pArg3, float fArg4);   // 0x00000001404EF020
+void* sub_00000001404EF020(Object_1404EF020* pArg1, Object_1404EF020* pArg2, Object_1404EF020_1* pArg3, float fArg4);   // 0x00000001404EF020
 
 // dFloor.cpp
 void dFloorDraw(void* pArg1);   // 0x00000001407143F0
@@ -113,7 +91,7 @@ void sub_0000000140714910(Object_140715020_2* pArg1, Object_140714910* pArg2);  
 void sub_0000000140715020(Object_140715020_2* pArg1, Object_140715020* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7);   // 0x0000000140715020
 void sub_0000000140715350(Object_140715350* pArg1, int nArg2, int nArg3);   // 0x0000000140715350
 void sub_0000000140715440(Object_140715350* pArg1, int nArg2, int nArg3, int nArg4, int nArg5);   // 0x0000000140715440
-void sub_00000001407154F0(Object_1407154F0_1* pArg1, Object_1407154F0* pArg2, int nArg3, int nArg4);   // 0x00000001407154F0
+void sub_00000001407154F0(Object_140715350* pArg1, Object_140413BF0* pArg2, int nArg3, int nArg4);   // 0x00000001407154F0
 
 // dLightMap.cpp
 void sub_0000000140468670();   // 0x0000000140468670
@@ -124,7 +102,7 @@ void* DLIGHTMAP_MakeLightEntry(UNIT* pArg1, int nArg2, int nArg3, unsigned char 
 void DLIGHTMAP_ReleaseLight(Object_140468C10* pArg1);   // 0x0000000140468C10
 void DLIGHTMAP_SetLightSize(Object_140468D10* pArg1, int nArg2);   // 0x0000000140468D10
 void DLIGHTMAP_ResetLightSize(Object_140468DB0* pArg1, int nArg2);   // 0x0000000140468DB0
-int DLIGHTMAP_GetLightSize(Object_140468ED0* pArg1);   // 0x0000000140468ED0
+int DLIGHTMAP_GetLightSize(Object_140468D10* pArg1);   // 0x0000000140468ED0
 int sub_0000000140468F20();   // 0x0000000140468F20
 int sub_0000000140468F30(void* pArg1);   // 0x0000000140468F30
 void sub_0000000140468FB0(Object_140468FB0* pArg1, unsigned char* pArg2, unsigned char* pArg3, unsigned char* pArg4);   // 0x0000000140468FB0
@@ -138,20 +116,20 @@ int sub_000000014046BB70();   // 0x000000014046BB70
 void* sub_000000014046CB00(void* pArg1, unsigned long long nArg2);   // 0x000000014046CB00
 void* sub_000000014046CB50(void* pArg1);   // 0x000000014046CB50
 void* sub_000000014046CBB0(Object_14046CBB0* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x000000014046CBB0
-void* sub_000000014046CC40(Object_14046CC40* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x000000014046CC40
+void* sub_000000014046CC40(Object_14046CBB0* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x000000014046CC40
 void* sub_000000014046CCD0(Object_14046CCD0* pArg1);   // 0x000000014046CCD0
 void* sub_000000014046CD30(Object_14046CD30* pArg1);   // 0x000000014046CD30
 int sub_000000014046CE50(Object_14046CE50* pArg1);   // 0x000000014046CE50
-void* sub_000000014046CED0(Object_14046CED0* pArg1, Object_14046CED0_1* pArg2, float fArg3);   // 0x000000014046CED0
+void* sub_000000014046CED0(Object_14046CED0* pArg1, Object_14046CED0* pArg2, float fArg3);   // 0x000000014046CED0
 void* sub_000000014046D000(Object_14046D000* pArg1);   // 0x000000014046D000
-void sub_000000014046D0C0(Object_14046D0C0* pArg1, void* pArg2);   // 0x000000014046D0C0
+void sub_000000014046D0C0(Object_14046D000* pArg1, void* pArg2);   // 0x000000014046D0C0
 
 // dTransition.cpp
 void dSceneTransitionDraw();   // 0x000000014065C7B0
 
 // dWall.cpp
 void sub_0000000140716760(Object_140716760* pArg1);   // 0x0000000140716760
-void dWallPass(Object_140716820_1* pArg1);   // 0x0000000140716820
+void dWallPass(Object_14048DE90* pArg1);   // 0x0000000140716820
 void dShadowPass(void* pArg1);   // 0x00000001407169D0
 void dInitWallDraw(unsigned char nArg1);   // 0x0000000140716BD0
 
@@ -172,14 +150,14 @@ int sub_0000000140369110();   // 0x0000000140369110
 int sub_00000001403694D0();   // 0x00000001403694D0
 int sub_00000001403694F0();   // 0x00000001403694F0
 void* sub_0000000140369510();   // 0x0000000140369510
-void* sub_0000000140381DA0(Object_140381DA0_1*, Object_140381DA0*);   // 0x0000000140381DA0
+void* sub_0000000140381DA0(Object_140381DA0*, Object_140381DA0*);   // 0x0000000140381DA0
 bool sub_0000000140388CB0(long long, long long);   // 0x0000000140388CB0
 void* UnitGetFromId(int, int);   // 0x000000014039C750
 void* sub_000000014039C7B0(int, int);   // 0x000000014039C7B0
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void* UnitGetCenterRoom();   // 0x000000014039E720
 void sub_00000001403B8B90(void*, ...);   // 0x00000001403B8B90
-void* sub_00000001403BE340(Object_1403BE340_1*, Object_1403BE340*);   // 0x00000001403BE340
+void* sub_00000001403BE340(Object_1403BE340*, Object_1403BE340*);   // 0x00000001403BE340
 void* sub_00000001403C2910(void*, void*);   // 0x00000001403C2910
 void* sub_00000001403EE5A0();   // 0x00000001403EE5A0
 void* sub_00000001403EF270(void*);   // 0x00000001403EF270
@@ -198,7 +176,7 @@ void sub_000000014046D120(void*, void*);   // 0x000000014046D120
 void sub_000000014046D180(void*);   // 0x000000014046D180
 __m128 sub_000000014046D1B0(__m128, __m128);   // 0x000000014046D1B0
 float bcGetY(__m128);   // 0x000000014046D1F0
-Object_1404687D0_3 sub_000000014046D230(void*);   // 0x000000014046D230
+Object_14046CED0 sub_000000014046D230(void*);   // 0x000000014046D230
 __m128 sub_000000014046D2F0(const Vector3_14046D2F0*);   // 0x000000014046D2F0
 void* sub_0000000140490C70(void*, void*);   // 0x0000000140490C70
 void sub_0000000140490D60(void*);   // 0x0000000140490D60
@@ -297,7 +275,7 @@ int sub_000000014142B760(void*, int, int, void*, int, unsigned char);   // 0x000
 int sub_000000014142B870(void*, int, int, int, int);   // 0x000000014142B870
 void* sub_000000014149D1E0();   // 0x000000014149D1E0
 bool sub_000000014149FC30(Object_14149FC30*, void*, void*, unsigned char);   // 0x000000014149FC30
-void* sub_00000001414A1450(Object_1414A1450*, Object_1414A1450_1*, int);   // 0x00000001414A1450
+void* sub_00000001414A1450(Object_14149FC30*, Object_1414A1450_1*, int);   // 0x00000001414A1450
 float GetScale_14019F160();   // 0x000000014158F060
 int sub_00000001416CC840();   // 0x00000001416CC840
 int sub_00000001416CC9D0();   // 0x00000001416CC9D0

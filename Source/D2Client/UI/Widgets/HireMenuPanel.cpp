@@ -7,6 +7,7 @@
 #include "D2UI/Widgets.h"
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
@@ -19,51 +20,26 @@ struct Interface_143F8DE40_1;
 struct LootFilterString;
 struct Object_14038C1A0;
 struct Object_14038FF10;
-struct Object_140533650;
 struct Object_1407BC9C0;
 struct Object_1408AF210;
 struct Object_1408AF240;
-struct Object_1415D8460_1;
 struct Object_1415E7330;
-struct Object_143F83560;
-struct Object_143F837A0_1;
-struct Object_143F83860;
-struct Object_143F83860_1;
-struct Object_143F8D9F0;
 struct Object_143F8D9F0_1;
 struct Object_143F8D9F0_2;
-struct Object_143F8D9F0_3;
 struct Object_143F8D9F0_4;
 struct Object_143F8D9F0_6;
-struct Object_143F8D9F0_7;
-struct Object_143F8D9F0_8;
-struct Object_143F8DE40;
-struct Object_143F8DE40_10;
 struct Object_143F8DE40_11;
 struct Object_143F8DE40_12;
 struct Object_143F8DE40_13;
-struct Object_143F8DE40_14;
 struct Object_143F8DE40_1;
 struct Object_143F8DE40_2;
 struct Object_143F8DE40_3;
-struct Object_143F8DE40_4;
 struct Object_143F8DE40_6;
-struct Object_143F8DE40_7;
-struct Object_143F8DE40_8;
 struct Object_143F8DE40_9;
-struct Object_143F8E460;
 struct Object_143F8E460_10;
 struct Object_143F8E460_1;
-struct Object_143F8E460_2;
-struct Object_143F8E460_3;
-struct Object_143F8E460_4;
-struct Object_143F8E460_6;
-struct Object_143F8E460_7;
-struct Object_143F8E460_8;
-struct Object_143F8E460_9;
 struct Object_143F8EB20;
 struct Object_143F8EB20_1;
-struct Object_143F8EB20_2;
 struct Object_143F8EB20_3;
 struct Object_143F8F7A0;
 struct StringView_1406013D0;
@@ -131,9 +107,13 @@ struct Interface_143F8DE40_1
     virtual void vf9(unsigned char);
     virtual void vf10(unsigned char);
 };
-struct Object_143F8D9F0
+struct Object_143F8D9F0_6
 {
-    void* _unk0x00[5];
+    unsigned short n00;                     // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    char _unk0x0C[0x4];
+    unsigned char n10;                      // 0x10
 };
 struct Object_143F8D9F0_1
 {
@@ -143,43 +123,14 @@ struct Object_143F8D9F0_2
 {
     int _unk0x00[75];
 };
-struct Object_143F8D9F0_3
-{
-    void* _unk0x00[2];
-};
 struct Object_143F8D9F0_4
 {
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
 };
-struct Object_143F8D9F0_6
-{
-    unsigned short n00;                 // 0x00
-    char _unk0x02[0x2];
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    char _unk0x0C[0x4];
-    unsigned char n10;                  // 0x10
-};
-struct Object_143F8D9F0_7
-{
-    void* _unk0x00[6];
-};
-struct Object_143F8D9F0_8
-{
-    void* _unk0x00[2];
-};
-struct Object_143F8DE40
-{
-    long long _unk0x00[5];
-};
 struct Object_143F8DE40_1
 {
     void* _unk0x00[2];
-};
-struct Object_143F8DE40_10
-{
-    long long _unk0x00[5];
 };
 struct Object_143F8DE40_11
 {
@@ -200,10 +151,6 @@ struct Object_143F8DE40_13
     unsigned char aDE[6];
     unsigned char aE4[1];
 };
-struct Object_143F8DE40_14
-{
-    long long _unk0x00[5];
-};
 struct Object_143F8DE40_2
 {
     long long _unk0x00[5];
@@ -212,38 +159,13 @@ struct Object_143F8DE40_3
 {
     long long _unk0x00[5];
 };
-struct Object_143F8DE40_4
-{
-    unsigned short n00;                 // 0x00
-};
 struct Object_143F8DE40_6
 {
     void* _unk0x00[2];
 };
-struct Object_143F8DE40_7
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    char _unk0x08[0xC];
-    int n14;                            // 0x14
-};
-struct Object_143F8DE40_8
-{
-    long long _unk0x00[5];
-};
 struct Object_143F8DE40_9
 {
     void* _unk0x00[2];
-};
-struct Object_143F8E460
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    char _unk0x0C[0x8];
-    int n14;                            // 0x14
-    char _unk0x18[0x4];
-    int n1C;                            // 0x1C
 };
 struct Object_143F8E460_1
 {
@@ -253,34 +175,6 @@ struct Object_143F8E460_10
 {
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
-};
-struct Object_143F8E460_2
-{
-    long long _unk0x00[5];
-};
-struct Object_143F8E460_3
-{
-    long long _unk0x00[5];
-};
-struct Object_143F8E460_4
-{
-    unsigned short n00;                 // 0x00
-};
-struct Object_143F8E460_6
-{
-    long long _unk0x00[5];
-};
-struct Object_143F8E460_7
-{
-    long long _unk0x00[5];
-};
-struct Object_143F8E460_8
-{
-    long long _unk0x00[5];
-};
-struct Object_143F8E460_9
-{
-    long long _unk0x00[5];
 };
 struct Object_143F8EB20
 {
@@ -294,10 +188,6 @@ struct Object_143F8EB20_1
     unsigned short _unk0x32;
     int _unk0x34;
     void* _unk0x38[75];
-};
-struct Object_143F8EB20_2
-{
-    void* _unk0x00[2];
 };
 struct Object_143F8EB20_3
 {
@@ -334,7 +224,6 @@ extern char g_00000001489D3DB0[];   // 0x00000001489D3DB0
 
 int sub_000000014057A700(char (&)[300], const char*, ...);   // 0x000000014057A700
 // iblis: differs the caller's types
-
 
 
 // 0x0000000143F8D7B0
@@ -386,20 +275,20 @@ void sub_0000000143F8D9F0(HireMenuPanel* pThis)
     int nLocal4 = nLocal3 + StatsGetCurrentStat(UnitGetControl(UnitGetControlIndex()), 14, 0);
     if (UISystem::GetRenderingToHD())
     {
-        Object_143F8D9F0 tLocal6;
+        D2StringStrc tLocal6;
         void* pLocal5 = sub_000000014376F6D0(&tLocal6, nLocal4);
         Object_143F8D9F0_1 tLocal7;
         ((sub_00000001403C03E0_Pair*)pLocal5)->Make(&tLocal7);
-        sub_00000001415D8460((Object_1415D8460_1*)pLocal2, &tLocal7);
+        sub_00000001415D8460((Object_140533780*)pLocal2, &tLocal7);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal6));
     }
     else
     {
         Object_143F8D9F0_2 tLocal8;
         sub_000000014057A700(*(char(*)[0x12C])&tLocal8, (char const*)StrGetStringById(0xD24), nLocal4);
-        Object_143F8D9F0_3 tLocal9;
+        D2StringViewStrc tLocal9;
         sub_0000000140384160((Object_140384160*)(&tLocal9), &tLocal8);
-        sub_00000001415D8460((Object_1415D8460_1*)pLocal2, &tLocal9);
+        sub_00000001415D8460((Object_140533780*)pLocal2, &tLocal9);
     }
     unsigned char nLocal10 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     pThis->n170 = 0;
@@ -411,12 +300,12 @@ void sub_0000000143F8D9F0(HireMenuPanel* pThis)
             int nLocal12 = sub_0000000140B00630(nLocal10, !sub_000000014036B040(), ((Object_143F8D9F0_6*)pThis->p168)->n00);
             int nLocal13 = sub_000000014036AEC0();
             int nLocal14 = ((Object_143F8D9F0_6*)pThis->p168)->n04;
-            Object_143F8D9F0_7 tLocal15;
+            Object_143F8E460 tLocal15;
             if (!sub_0000000140B000E0(!sub_000000014036B040(), UnitGetControl(UnitGetControlIndex()), nLocal14, nLocal12, nLocal13, (D2HirelingDataStrc*)(&tLocal15)))
             {
                 break;
             }
-            sub_0000000143F8DE40(pThis, nLocal11, (Object_143F8DE40_7*)(&tLocal15));
+            sub_0000000143F8DE40(pThis, nLocal11, (Object_143F8E460*)(&tLocal15));
             ++pThis->n170;
         }
         pThis->p168 = (Object_143F8D9F0_6*)(&((Object_143F8D9F0_6*)pThis->p168)->n10);
@@ -426,9 +315,9 @@ void sub_0000000143F8D9F0(HireMenuPanel* pThis)
         void* pLocal16 = sub_00000001406994F0(pThis, (void*)"NoHiresAlert");
         ((Interface_143F8D9F0*)pLocal16)->vf10(1);
         void* pLocal17 = sub_00000001406994F0(pThis, (void*)"NoHiresAlert");
-        Object_143F8D9F0_8 tLocal18;
+        D2StringViewStrc tLocal18;
         sub_0000000140384160((Object_140384160*)(&tLocal18), StrGetStringById(0xD25));
-        sub_00000001415D8460((Object_1415D8460_1*)pLocal17, &tLocal18);
+        sub_00000001415D8460((Object_140533780*)pLocal17, &tLocal18);
     }
     else
     {
@@ -447,7 +336,7 @@ void sub_0000000143F8D9F0(HireMenuPanel* pThis)
 }
 
 // 0x0000000143F8DE40
-void sub_0000000143F8DE40(HireMenuPanel* pThis, int nArg2, Object_143F8DE40_7* pArg3)
+void sub_0000000143F8DE40(HireMenuPanel* pThis, int nArg2, Object_143F8E460* pArg3)
 {
     void* pLocal1 = sub_00000001407A4320(pThis, (void*)"ListContainer");
     void* pLocal2 = sub_0000000141600200(pLocal1);
@@ -455,11 +344,11 @@ void sub_0000000143F8DE40(HireMenuPanel* pThis, int nArg2, Object_143F8DE40_7* p
     if (pLocal3)
     {
         void* pLocal4 = sub_00000001408AF260(pLocal3);
-        Object_143F8DE40 tLocal6;
+        D2StringStrc tLocal6;
         void* pLocal5 = sub_0000000143F8E460(pThis, &tLocal6, (Object_143F8E460*)pArg3);
         Object_143F8DE40_1 tLocal7;
         ((sub_00000001403C03E0_Pair*)pLocal5)->Make(&tLocal7);
-        sub_00000001415D8460((Object_1415D8460_1*)pLocal4, &tLocal7);
+        sub_00000001415D8460((Object_140533780*)pLocal4, &tLocal7);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal6));
         return;
     }
@@ -467,26 +356,26 @@ void sub_0000000143F8DE40(HireMenuPanel* pThis, int nArg2, Object_143F8DE40_7* p
     sub_0000000140339830(&tLocal8);
     Object_143F8DE40_3 tLocal9;
     sub_0000000140339830(&tLocal9);
-    sub_0000000140387B90((LootFilterString*)(&tLocal8), StrGetStringById(((Object_143F8DE40_4*)pThis->p168)->n00));
+    sub_0000000140387B90((LootFilterString*)(&tLocal8), StrGetStringById(((Object_143F8D9F0_6*)pThis->p168)->n00));
     void* pLocal10 = sub_000000014069D660(pLocal2, (void*)"HireName");
     Object_143F8DE40_6 tLocal11;
     ((sub_00000001403C03E0_Pair*)(&tLocal8))->Make(&tLocal11);
-    sub_00000001415D8460((Object_1415D8460_1*)pLocal10, &tLocal11);
+    sub_00000001415D8460((Object_140533780*)pLocal10, &tLocal11);
     sub_0000000140387B90((LootFilterString*)(&tLocal9), StrGetStringByKey(blz::string_view("strchrlvl")));
     sub_00000001403FEA90(&tLocal9, StrGetStringByKey(blz::string_view("space")));
-    Object_143F8DE40_8 tLocal12;
+    D2StringStrc tLocal12;
     sub_000000014038C1A0(&tLocal9, (Object_14038C1A0*)sub_000000014376F6D0(&tLocal12, pArg3->n04));
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal12));
     void* pLocal13 = sub_000000014069D660(pLocal2, (void*)"HireLevel");
     Object_143F8DE40_9 tLocal14;
     ((sub_00000001403C03E0_Pair*)(&tLocal9))->Make(&tLocal14);
-    sub_00000001415D8460((Object_1415D8460_1*)pLocal13, &tLocal14);
+    sub_00000001415D8460((Object_140533780*)pLocal13, &tLocal14);
     void* pLocal15 = sub_000000014069D660(pLocal2, (void*)"HireCost");
-    Object_143F8DE40_10 tLocal17;
+    D2StringStrc tLocal17;
     void* pLocal16 = sub_000000014376F6D0(&tLocal17, pArg3->n14);
     Object_143F8DE40_11 tLocal18;
     ((sub_00000001403C03E0_Pair*)pLocal16)->Make(&tLocal18);
-    sub_00000001415D8460((Object_1415D8460_1*)pLocal15, &tLocal18);
+    sub_00000001415D8460((Object_140533780*)pLocal15, &tLocal18);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal17));
     int nLocal19 = 0;
     for (; nLocal19 < 256; ++nLocal19)
@@ -516,7 +405,7 @@ void sub_0000000143F8DE40(HireMenuPanel* pThis, int nArg2, Object_143F8DE40_7* p
                 {
                     int nLocal28 = pLocal24->a90[nLocal26];
                     int nLocal29 = (char)pLocal24->aDE[nLocal26] + ((char)pLocal24->aE4[nLocal26] * (pArg3->n04 - pLocal24->n1C) >> 5);
-                    Object_143F8DE40_14 tLocal30;
+                    D2StringStrc tLocal30;
                     sub_0000000140339830(&tLocal30);
                     char aLocal31[16];
                     ((int(*)(char (&)[16], const char*, ...))sub_0000000140380FD0)(*(char(*)[0x10])aLocal31, "Skill%d", nLocal25);
@@ -525,7 +414,7 @@ void sub_0000000143F8DE40(HireMenuPanel* pThis, int nArg2, Object_143F8DE40_7* p
                     {
                         int nLocal33 = pArg3->n04;
                         void* pLocal34 = UnitGetControl(UnitGetControlIndex());
-                        sub_0000000143F83560((Object_143F83560*)pLocal32, (UNIT*)pLocal34, nLocal28, nLocal29, nLocal33);
+                        sub_0000000143F83560((Object_140533780*)pLocal32, (UNIT*)pLocal34, nLocal28, nLocal29, nLocal33);
                         ((Interface_143F8DE40_1*)pLocal32)->vf9(1);
                         ((Interface_143F8DE40_1*)pLocal32)->vf10(1);
                         ++nLocal25;
@@ -551,40 +440,40 @@ void* sub_0000000143F8E460(HireMenuPanel* pThis, void* pArg2, Object_143F8E460* 
     unsigned char nLocal7;
     void* pLocal6 = sub_0000000140335370(&nLocal7);
     void* pLocal8 = StrGetStringByKey(blz::string_view("colon"));
-    Object_143F8E460_2 tLocal9;
+    D2StringStrc tLocal9;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal9, pLocal8, (unsigned long long)pLocal6);
     sub_00000001403FEA90(&tLocal9, StrGetStringByKey(blz::string_view("space")));
     unsigned char nLocal11;
     void* pLocal10 = sub_0000000140335370(&nLocal11);
     void* pLocal12 = StrGetStringByKey(blz::string_view("space"));
-    Object_143F8E460_3 tLocal13;
+    D2StringStrc tLocal13;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal13, pLocal12, (unsigned long long)pLocal10);
     sub_00000001403FEA90(&tLocal13, StrGetStringByKey(blz::string_view("space")));
-    sub_0000000140387B90((LootFilterString*)(&tLocal5), StrGetStringById(((Object_143F8E460_4*)pThis->p168)->n00));
+    sub_0000000140387B90((LootFilterString*)(&tLocal5), StrGetStringById(((Object_143F8D9F0_6*)pThis->p168)->n00));
     sub_00000001403FEA90(&tLocal5, StrGetStringByKey(blz::string_view("space")));
     sub_00000001403FEA90(&tLocal5, StrGetStringByKey(blz::string_view("dash")));
     sub_00000001403FEA90(&tLocal5, StrGetStringByKey(blz::string_view("space")));
     sub_00000001403FEA90(&tLocal5, StrGetStringByKey(blz::string_view("Level")));
     sub_000000014038C1A0(&tLocal5, (Object_14038C1A0*)(&tLocal9));
-    Object_143F8E460_6 tLocal14;
+    D2StringStrc tLocal14;
     sub_000000014038C1A0(&tLocal5, (Object_14038C1A0*)sub_000000014376F6D0(&tLocal14, nLocal1));
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal14));
     sub_000000014038C1A0(&tLocal5, (Object_14038C1A0*)(&tLocal13));
     sub_00000001403FEA90(&tLocal5, StrGetStringByKey(blz::string_view("HP")));
     sub_000000014038C1A0(&tLocal5, (Object_14038C1A0*)(&tLocal9));
-    Object_143F8E460_7 tLocal15;
+    D2StringStrc tLocal15;
     sub_000000014038C1A0(&tLocal5, (Object_14038C1A0*)sub_000000014376F6D0(&tLocal15, nLocal2));
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal15));
     sub_000000014038C1A0(&tLocal5, (Object_14038C1A0*)(&tLocal13));
     sub_00000001403FEA90(&tLocal5, StrGetStringByKey(blz::string_view("AC")));
     sub_000000014038C1A0(&tLocal5, (Object_14038C1A0*)(&tLocal9));
-    Object_143F8E460_8 tLocal16;
+    D2StringStrc tLocal16;
     sub_000000014038C1A0(&tLocal5, (Object_14038C1A0*)sub_000000014376F6D0(&tLocal16, nLocal3));
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal16));
     sub_000000014038C1A0(&tLocal5, (Object_14038C1A0*)(&tLocal13));
     sub_00000001403FEA90(&tLocal5, StrGetStringByKey(blz::string_view("Cost")));
     sub_000000014038C1A0(&tLocal5, (Object_14038C1A0*)(&tLocal9));
-    Object_143F8E460_9 tLocal17;
+    D2StringStrc tLocal17;
     sub_000000014038C1A0(&tLocal5, (Object_14038C1A0*)sub_000000014376F6D0(&tLocal17, nLocal4));
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal17));
     char aLocal19[150] = "";
@@ -628,15 +517,15 @@ void sub_0000000143F8EB20(HireMenuPanel* pThis)
                     if (pLocal7 && sub_000000014038FF10((Object_14038FF10*)pLocal7))
                     {
                         Object_143F8EB20_1 tLocal8;
-                        sub_0000000143F837A0((Object_143F837A0_1*)pLocal7, &tLocal8, UnitGetControl(UnitGetControlIndex()));
-                        sub_0000000143F83860((Object_143F83860_1*)pLocal7, (Object_143F83860*)(&tLocal8.n30));
+                        sub_0000000143F837A0((Object_140533780*)pLocal7, &tLocal8, UnitGetControl(UnitGetControlIndex()));
+                        sub_0000000143F83860((Object_140533780*)pLocal7, (Object_14040DFB0*)(&tLocal8.n30));
                         if (!nLocal4)
                         {
                             Object_143F8EB20_3 tLocal9;
-                            Object_143F8EB20_2 tLocal10;
-                            tLocal10 = *(Object_143F8EB20_2*)sub_000000014069E3F0(pLocal7, &tLocal9);
+                            D2RectStrc tLocal10;
+                            tLocal10 = *(D2RectStrc*)sub_000000014069E3F0(pLocal7, &tLocal9);
                             void* pLocal11 = c_str(&tLocal8);
-                            Object_143F8EB20_2 tLocal12;
+                            D2RectStrc tLocal12;
                             tLocal12 = tLocal10;
                             sub_000000014158FB40(pLocal11, &tLocal12, &tLocal8.n30, g_00000001489D373F);
                             nLocal4 = 1;

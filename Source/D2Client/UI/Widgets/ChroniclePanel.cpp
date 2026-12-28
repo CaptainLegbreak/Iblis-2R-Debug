@@ -7,6 +7,7 @@
 #include "bc/assert.h"
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Alloc_140335370;
@@ -17,54 +18,33 @@ struct Iterator_143ED0220;
 struct Name_14162A850;
 struct Names_143ED0F00;
 struct Object_140355A80;
-struct Object_140355A80_3;
-struct Object_140355A80_4;
 struct Object_140356B90;
 struct Object_14038FF10;
-struct Object_140533650;
 struct Object_14069E350;
 struct Object_1406A3D90;
 struct Object_1406A3DD0;
 struct Object_140F86460;
-struct Object_14158E890_2;
 struct Object_1415A2DD0;
 struct Object_1415B0AE0;
 struct Object_1415E7330;
-struct Object_1416872D0;
 struct Object_1416876B0;
 struct Object_143ECCD60;
 struct Object_143ECD570;
 struct Object_143ECD570_1;
 struct Object_143ECD570_2;
 struct Object_143ECD570_3;
-struct Object_143ECD570_inCCD60;
 struct Object_143ECD620;
-struct Object_143ECD620_inCDE10;
-struct Object_143ECD770;
-struct Object_143ECD800;
 struct Object_143ECD800_1;
-struct Object_143ECD800_2;
 struct Object_143ECD800_3;
-struct Object_143ECD800_4;
 struct Object_143ECD800_6;
-struct Object_143ECD800_7;
 struct Object_143ECDD80;
-struct Object_143ECDD80_1;
 struct Object_143ECDE10;
-struct Object_143ECDF90;
-struct Object_143ECE0D0;
 struct Object_143ECE0D0_1;
 struct Object_143ECE0D0_2;
-struct Object_143ECE0D0_5;
-struct Object_143ECE0D0_6;
 struct Object_143ECE0D0_7;
 struct Object_143ECE0D0_8;
 struct Object_143ECE0D0_9;
-struct Object_143ECE520;
-struct Object_143ECE520_1;
 struct Object_143ECE520_2;
-struct Object_143ECE520_3;
-struct Object_143ECE520_4;
 struct Object_143ECE520_6;
 struct Object_143ECE520_7;
 struct Object_143ECE520_8;
@@ -154,12 +134,6 @@ struct Object_143ECD570_3
     char _unk0x00[0x50];
     int n50;                                // 0x50
 };
-struct Object_143ECD570_inCCD60
-{
-    char _unk0x00[0x1A0];
-    int n1A0;                               // 0x1A0
-    unsigned char n1A4;                     // 0x1A4
-};
 struct Object_143ECD620
 {
     char _unk0x00[0x360];
@@ -169,29 +143,10 @@ struct Object_143ECD620
     char _unk0x3B1[0x4F];
     unsigned char n400;                     // 0x400
 };
-struct Object_143ECD620_inCDE10
-{
-    char _unk0x00[0x1A0];
-    int n1A0;                               // 0x1A0
-};
-struct Object_143ECD770
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                  // 0x88
-};
-struct Object_143ECD800
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                  // 0x88
-};
 struct Object_143ECD800_1
 {
     char _unk0x00[0x10];
     int n10;                            // 0x10
-};
-struct Object_143ECD800_2
-{
-    long long _unk0x00[5];
 };
 struct Object_143ECD800_3
 {
@@ -199,44 +154,17 @@ struct Object_143ECD800_3
     Object_143ECD800_3(int, int, int);
     long long _unk0x00[17];
 };
-struct Object_143ECD800_4
-{
-    long long _unk0x00[36];
-};
 struct Object_143ECD800_6
 {
     long long _unk0x00[10];
-};
-struct Object_143ECD800_7
-{
-    long long _unk0x00[36];
 };
 struct Object_143ECDD80
 {
     char _unk0x00[0x50];
 };
-struct Object_143ECDD80_1
-{
-    char _unk0x00[0x1A0];
-    int n1A0;                               // 0x1A0
-};
 struct Object_143ECDE10
 {
     char _unk0x00[0x50];
-};
-struct Object_143ECDF90
-{
-    char _unk0x00[0x1A4];
-    bool b1A4;                              // 0x1A4
-};
-struct Object_143ECE0D0
-{
-    char _unk0x00[0x1A0];
-    int n1A0;                           // 0x1A0
-    char _unk0x1A4[0x4];
-    int n1A8;                           // 0x1A8
-    char _unk0x1AC[0x194];
-    char a340[8];                       // 0x340
 };
 struct Object_143ECE0D0_1
 {
@@ -247,15 +175,7 @@ struct Object_143ECE0D0_2
     int n00;                            // 0x00
     int _unk0x04;
 };
-struct Object_143ECE0D0_5
-{
-    void* _unk0x00[17];
-};
-struct Object_143ECE0D0_6
-{
-    long long _unk0x00[36];
-};
-struct Object_143ECE0D0_7 : Object_143ECE0D0_5
+struct Object_143ECE0D0_7 : Object_1404061A0
 {
     char _more[8];
 };
@@ -267,14 +187,6 @@ struct Object_143ECE0D0_9
 {
     int n00;                            // 0x00
     int _unk0x04;
-};
-struct Object_143ECE520
-{
-    long long _unk0x00[17];
-};
-struct alignas(8) Object_143ECE520_1
-{
-    void* _unk0x00[18];
 };
 struct alignas(8) Object_143ECE520_2
 {
@@ -305,14 +217,6 @@ struct alignas(8) Object_143ECE520_2
     unsigned short _unk0x1DA;
     int _unk0x1DC;
     void* _unk0x1E0[17];
-};
-struct alignas(8) Object_143ECE520_3
-{
-    void* _unk0x00[18];
-};
-struct alignas(8) Object_143ECE520_4
-{
-    long long _unk0x00[36];
 };
 struct Object_143ECE520_6
 {
@@ -434,16 +338,16 @@ void sub_0000000143ECCD60(ChroniclePanel* pThis)
     if (sub_0000000140336790())
     {
         sub_0000000140536DD0(0);
-        ((Object_143ECD570_inCCD60*)pThis)->n1A4 = 0;
+        ((Object_143ECDF90*)pThis)->n1A4 = 0;
     }
-    else if (((Object_143ECD570_inCCD60*)pThis)->n1A4)
+    else if (((Object_143ECDF90*)pThis)->n1A4)
     {
         Object_140356B90 tLocal1;
         void* pLocal2 = sub_0000000140355A80(&tLocal1, D2UINameStrc("PanelManager", 12), D2UINameStrc("OpenPanel", 9));
         UISystem::Broadcast(sub_0000000140390D80(pLocal2, (void*)"ChronicleRewardsPanel"));
         sub_0000000140356B90(&tLocal1);
     }
-    Object_143ECCD60* pLocal3 = (Object_143ECCD60*)sub_00000001415B16D0(((Object_143ECD570_inCCD60*)pThis), (void*)"Background");
+    Object_143ECCD60* pLocal3 = (Object_143ECCD60*)sub_00000001415B16D0(((Object_143ECDF90*)pThis), (void*)"Background");
     if (pLocal3)
     {
         Object_14038FF10* pLocal4 = (Object_14038FF10*)UISystem::GetPanel("UISwitcher");
@@ -451,16 +355,16 @@ void sub_0000000143ECCD60(ChroniclePanel* pThis)
         pLocal3->Slot9(!bLocal5 ? true : false);
         pLocal3->Slot10(!bLocal5 ? true : false);
     }
-    sub_0000000143ECDD10(((Object_143ECD570_inCCD60*)pThis), 0);
-    sub_0000000143ECC9C0((Object_143ECD570*)((Object_143ECD570_inCCD60*)pThis));
+    sub_0000000143ECDD10(((Object_143ECDF90*)pThis), 0);
+    sub_0000000143ECC9C0((Object_143ECD570*)((Object_143ECDF90*)pThis));
     sub_0000000143EDC980(pThis);
-    if (((Object_143ECD570_inCCD60*)pThis)->n1A0 == 3)
+    if (((Object_143ECDF90*)pThis)->n1A0 == 3)
     {
-        Object_1406A3DD0* pLocal6 = (Object_1406A3DD0*)sub_00000001406A2CF0(((Object_143ECD570_inCCD60*)pThis), (void*)"ChronicleTabs");
+        Object_1406A3DD0* pLocal6 = (Object_1406A3DD0*)sub_00000001406A2CF0(((Object_143ECDF90*)pThis), (void*)"ChronicleTabs");
         if (pLocal6 && sub_00000001406A3DD0(pLocal6) > 0)
         {
             void* pLocal7 = sub_00000001415EBC50(pLocal6, 0);
-            sub_0000000143ECE0D0((Object_143ECE0D0*)((Object_143ECD570_inCCD60*)pThis), sub_0000000140F86460(pLocal7));
+            sub_0000000143ECE0D0((Object_143ECDF90*)((Object_143ECDF90*)pThis), sub_0000000140F86460(pLocal7));
         }
     }
 }
@@ -546,12 +450,12 @@ bool sub_0000000143ECD710(void* pArg1)
 }
 
 // 0x0000000143ECD770
-void sub_0000000143ECD770(ChroniclePanel* pThis, Object_143ECD770* pArg2)
+void sub_0000000143ECD770(ChroniclePanel* pThis, Object_14069B370* pArg2)
 {
     switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
     {
     case -7191983171731521299:
-        sub_0000000143ECE0D0((Object_143ECE0D0*)pThis, ((Object_140F86460*)pArg2)->sub_0000000140F86460());
+        sub_0000000143ECE0D0((Object_143ECDF90*)pThis, ((Object_140F86460*)pArg2)->sub_0000000140F86460());
         return;
     case 4351850441633869483:
         sub_0000000143ECE520(pThis);
@@ -562,7 +466,7 @@ void sub_0000000143ECD770(ChroniclePanel* pThis, Object_143ECD770* pArg2)
 }
 
 // 0x0000000143ECD800
-void sub_0000000143ECD800(ChroniclePanel* pThis, Object_143ECD800* pArg2)
+void sub_0000000143ECD800(ChroniclePanel* pThis, Object_14069B370* pArg2)
 {
     unsigned char nLocal1 = 0;
     Object_143ECD800_1* pLocal2 = (Object_143ECD800_1*)sub_0000000140699530(pArg2);
@@ -591,7 +495,7 @@ void sub_0000000143ECD800(ChroniclePanel* pThis, Object_143ECD800* pArg2)
                             unsigned char nLocal8;
                         void* pLocal7 = sub_0000000140335370(&nLocal8);
                         void* pLocal9 = StrGetStringByKey(blz::string_view("ControllerPromptCloseMenu"));
-                            Object_143ECD800_2 tLocal10;
+                            D2StringStrc tLocal10;
                         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal10, pLocal9, (unsigned long long)pLocal7);
                         sub_00000001415DE3C0((Handler_1406013D0*)pLocal6, 23, (StringView_1406013D0 const*)(&tLocal10));
                         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal10));
@@ -604,7 +508,7 @@ void sub_0000000143ECD800(ChroniclePanel* pThis, Object_143ECD800* pArg2)
                 if (sub_0000000143ECD710(pThis))
                 {
                     unsigned char nLocal11 = 0;
-                        Object_143ECD800_4 tLocal12;
+                        D2WidgetMessageStrc tLocal12;
                     UISystem::Broadcast(((void*(*)(void*, Object_143ECD800_3, Object_143ECD800_3, void*))sub_0000000143ECF230)(&tLocal12, By_CD800::sub_000000014035B680_Arg((void*)"ChroniclePanelMessage", (void*)21), By_CD800::sub_000000014035B680_Arg((void*)"ToggleRewards", (void*)13), &nLocal11));
                     ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal12));
                         Object_143ECD800_6 tLocal14;
@@ -619,7 +523,7 @@ void sub_0000000143ECD800(ChroniclePanel* pThis, Object_143ECD800* pArg2)
             }
             if (!nLocal1)
             {
-                    Object_143ECD800_7 tLocal16;
+                    D2WidgetMessageStrc tLocal16;
                 void* pLocal15 = ((void*(*)(Object_140355A80*, Object_143ECD800_3, Object_143ECD800_3))sub_0000000140355A80)((Object_140355A80*)(&tLocal16), By_CD800::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), By_CD800::sub_000000014035B680_Arg((void*)"ClosePanel", (void*)10));
                 UISystem::Broadcast(sub_0000000140390D80(pLocal15, (void*)"ChroniclePanel"));
                 ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal16));
@@ -636,7 +540,7 @@ void sub_0000000143ECD800(ChroniclePanel* pThis, Object_143ECD800* pArg2)
                 void* pLocal18 = sub_0000000143ECF480(pLocal17);
                 if (pLocal18 && sub_000000014069E350((Object_14069E350*)pLocal18) > (void*)0)
                 {
-                    ((int(*)(Object_1416872D0*, int, unsigned char, int))sub_00000001416872D0)((Object_1416872D0*)pLocal18, 0, 0, 2);
+                    ((int(*)(Object_140533780*, int, unsigned char, int))sub_00000001416872D0)((Object_140533780*)pLocal18, 0, 0, 2);
                     nLocal1 = 1;
                 }
             }
@@ -669,7 +573,7 @@ void sub_0000000143ECDD10(void* pArg1, unsigned char nArg2)
 }
 
 // 0x0000000143ECDD80
-void* sub_0000000143ECDD80(Object_143ECDD80_1* pArg1)
+void* sub_0000000143ECDD80(Object_143ECDF90* pArg1)
 {
     Object_143ECDD80 tLocal1;
     void* pLocal2 = sub_0000000143ECF590(c_str(sub_0000000143ECD620((Object_143ECD620*)pArg1, &tLocal1, pArg1->n1A0)));
@@ -680,23 +584,23 @@ void* sub_0000000143ECDD80(Object_143ECDD80_1* pArg1)
 // 0x0000000143ECDE10
 void sub_0000000143ECDE10(Object_143ECD620* pArg1)
 {
-    if (((Object_143ECD620_inCDE10*)pArg1)->n1A0 != 3)
+    if (((Object_143ECDF90*)pArg1)->n1A0 != 3)
     {
         Object_140356B90 tLocal1;
         void* pLocal2 = sub_0000000140355A80(&tLocal1, D2UINameStrc("PanelManager", 12), D2UINameStrc("ClosePanel", 10));
         Object_143ECDE10 tLocal3;
-        void* pLocal4 = c_str(sub_0000000143ECD620((Object_143ECD620*)((Object_143ECD620_inCDE10*)pArg1), &tLocal3, ((Object_143ECD620_inCDE10*)pArg1)->n1A0));
+        void* pLocal4 = c_str(sub_0000000143ECD620((Object_143ECD620*)((Object_143ECDF90*)pArg1), &tLocal3, ((Object_143ECDF90*)pArg1)->n1A0));
         UISystem::Broadcast(sub_0000000140390D80(pLocal2, pLocal4));
         sub_00000001415A0560(&tLocal3);
         sub_0000000140356B90(&tLocal1);
     }
-    ((Object_143ECD620_inCDE10*)pArg1)->n1A0 = 3;
+    ((Object_143ECDF90*)pArg1)->n1A0 = 3;
 }
 
 // 0x0000000143ECDF90
 void sub_0000000143ECDF90(Object_143ECDF90* pArg1)
 {
-    pArg1->b1A4 = sub_0000000143ECD710(pArg1);
+    (*(bool*)&pArg1->n1A4) = sub_0000000143ECD710(pArg1);
     Object_140356B90 tLocal1;
     void* pLocal2 = sub_0000000140355A80(&tLocal1, D2UINameStrc("PanelManager", 12), D2UINameStrc("ClosePanel", 10));
     UISystem::Broadcast(sub_0000000140390D80(pLocal2, (void*)"ChronicleRewardsPanel"));
@@ -704,7 +608,7 @@ void sub_0000000143ECDF90(Object_143ECDF90* pArg1)
 }
 
 // 0x0000000143ECE0D0
-void sub_0000000143ECE0D0(Object_143ECE0D0* pArg1, void* panelName)
+void sub_0000000143ECE0D0(Object_143ECDF90* pArg1, void* panelName)
 {
     int nLocal1 = ((int(*)(Object_143ECD570*, Name_14162A850))sub_0000000143ECD570)((Object_143ECD570*)pArg1, panelName);
     if (pArg1->n1A0 != nLocal1)
@@ -732,10 +636,10 @@ void sub_0000000143ECE0D0(Object_143ECE0D0* pArg1, void* panelName)
 #line 351 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChroniclePanel.cpp"
     BC_ASSERT_NAMED(((Names_143ED0F00*)pArg1->a340)->sub_0000000143ED0F00(panelName) != ((Names_143ED0F00*)pArg1->a340)->sub_0000000143ED0E20(), "m_tabNameToEnum.find(panelName) != m_tabNameToEnum.end()", "\"Name of toggled panel is not a child of ChroniclePanel\"\0panelName\0", "Name of toggled panel is not a child of ChroniclePanel", *(char const* const*)&panelName);
     pArg1->n1A0 = nLocal1;
-    Object_143ECE0D0_6 tLocal16;
-    void* pLocal15 = ((void*(*)(Object_140355A80*, Object_143ECE0D0_5, Object_143ECE0D0_5))sub_0000000140355A80)((Object_140355A80*)(&tLocal16), (const Object_143ECE0D0_5&)By_CE0D0::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), (const Object_143ECE0D0_5&)By_CE0D0::sub_000000014035B680_Arg((void*)"OpenPanel", (void*)9));
+    D2WidgetMessageStrc tLocal16;
+    void* pLocal15 = ((void*(*)(Object_140355A80*, Object_1404061A0, Object_1404061A0))sub_0000000140355A80)((Object_140355A80*)(&tLocal16), (const Object_1404061A0&)By_CE0D0::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), (const Object_1404061A0&)By_CE0D0::sub_000000014035B680_Arg((void*)"OpenPanel", (void*)9));
     void* pLocal17 = panelName;
-    UISystem::Broadcast((Object_14158E890_2*)sub_0000000140390D80(pLocal15, pLocal17));
+    UISystem::Broadcast((D2WidgetMessageStrc*)sub_0000000140390D80(pLocal15, pLocal17));
     ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal16));
     if (sub_0000000143ECD710(pArg1) && !sub_0000000140336790())
     {
@@ -756,15 +660,15 @@ void sub_0000000143ECE0D0(Object_143ECE0D0* pArg1, void* panelName)
 // 0x0000000143ECE520
 void sub_0000000143ECE520(ChroniclePanel* pThis)
 {
-    Object_143ECE520_1 tLocal1;
+    Object_140365B90 tLocal1;
     Object_143ECE520_2 tLocal2;
     *(Object_143ECE520*)(&tLocal2.n30) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal1, (void*)"TogglePanel", (void*)11);
-    Object_143ECE520_3 tLocal3;
+    Object_140365B90 tLocal3;
     *(Object_143ECE520*)(&tLocal2.nB8) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal3, (void*)"PanelManager", (void*)12);
     *(Object_143ECE520*)(&tLocal2.n148) = *(Object_143ECE520*)(&tLocal2.n30);
     *(Object_143ECE520*)(&tLocal2.n1D8) = *(Object_143ECE520*)(&tLocal2.nB8);
-    Object_143ECE520_4 tLocal4;
-    tLocal2.p18 = ((void*(*)(Object_140355A80*, Object_140355A80_3*, Object_140355A80_4*))sub_0000000140355A80)((Object_140355A80*)(&tLocal4), (Object_140355A80_3*)(&tLocal2.n1D8), (Object_140355A80_4*)(&tLocal2.n148));
+    D2WidgetMessageStrc tLocal4;
+    tLocal2.p18 = ((void*(*)(Object_140355A80*, Object_143ECE520*, Object_143ECE520*))sub_0000000140355A80)((Object_140355A80*)(&tLocal4), (Object_143ECE520*)(&tLocal2.n1D8), (Object_143ECE520*)(&tLocal2.n148));
     UISystem::Broadcast(sub_0000000140390D80(tLocal2.p18, (void*)"ChronicleRewardsPanel"));
     sub_0000000140356B90((Object_140356B90*)(&tLocal4));
     if (!sub_0000000140336790())

@@ -5,26 +5,18 @@
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
 struct Interface_143F11A40;
 struct Object_140355A80;
-struct Object_140355A80_3;
-struct Object_140355A80_4;
 struct Object_140356B90;
 struct Object_14038FF10;
-struct Object_1407447A0;
 struct Object_1415B16D0;
-struct Object_1415D8460_1;
 struct Object_143F119F0;
 struct Object_143F119F0_1;
-struct Object_143F11A40;
-struct Object_143F11A40_1;
 struct Object_143F11A40_2;
-struct Object_143F11A40_3;
-struct Object_143F11A40_4;
-struct Object_143F11A40_5;
 struct Object_143F120B0;
 struct sub_00000001403C03E0_Pair;
 struct sub_00000001415F2B80_Object;
@@ -52,14 +44,6 @@ struct Object_143F119F0_1
 {
     char _unk0x00[0x8];
 };
-struct Object_143F11A40
-{
-    long long _unk0x00[17];
-};
-struct Object_143F11A40_1
-{
-    long long _unk0x00[18];
-};
 struct Object_143F11A40_2
 {
     void* _unk0x00[2];
@@ -83,18 +67,6 @@ struct Object_143F11A40_2
     unsigned short _unk0x1B2;
     int _unk0x1B4;
     void* _unk0x1B8[17];
-};
-struct Object_143F11A40_3
-{
-    long long _unk0x00[18];
-};
-struct Object_143F11A40_4
-{
-    long long _unk0x00[36];
-};
-struct Object_143F11A40_5
-{
-    long long _unk0x00[6];
 };
 struct Object_143F120B0
 {
@@ -122,9 +94,6 @@ struct sub_00000001415F2B80_Object
 extern char g_00000001489BD380[];   // 0x00000001489BD380
 
 
-
-
-
 // 0x0000000143F119F0
 void sub_0000000143F119F0(HelpButtonPanel* pThis)
 {
@@ -142,14 +111,14 @@ void sub_0000000143F11A40(HelpButtonPanel* pThis)
     Object_143F11A40_2 tLocal3;
     if (nLocal1 || sub_0000000140336790())
     {
-        Object_143F11A40_1 tLocal2;
-        *(Object_143F11A40*)(&tLocal3.n10) = *(Object_143F11A40*)sub_000000014035B680_Arg(&tLocal2, (void*)"ClosePanel", (void*)10);
-        Object_143F11A40_3 tLocal4;
-        *(Object_143F11A40*)(&tLocal3.n98) = *(Object_143F11A40*)sub_000000014035B680_Arg(&tLocal4, (void*)"PanelManager", (void*)12);
-        *(Object_143F11A40*)(&tLocal3.n120) = *(Object_143F11A40*)(&tLocal3.n10);
-        *(Object_143F11A40*)(&tLocal3.n1B0) = *(Object_143F11A40*)(&tLocal3.n98);
-        Object_143F11A40_4 tLocal6;
-        void* pLocal5 = ((void*(*)(Object_140355A80*, Object_140355A80_3*, Object_140355A80_4*))sub_0000000140355A80)((Object_140355A80*)(&tLocal6), (Object_140355A80_3*)(&tLocal3.n1B0), (Object_140355A80_4*)(&tLocal3.n120));
+        Object_140365B90 tLocal2;
+        *(Object_143ECE520*)(&tLocal3.n10) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal2, (void*)"ClosePanel", (void*)10);
+        Object_140365B90 tLocal4;
+        *(Object_143ECE520*)(&tLocal3.n98) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal4, (void*)"PanelManager", (void*)12);
+        *(Object_143ECE520*)(&tLocal3.n120) = *(Object_143ECE520*)(&tLocal3.n10);
+        *(Object_143ECE520*)(&tLocal3.n1B0) = *(Object_143ECE520*)(&tLocal3.n98);
+        D2WidgetMessageStrc tLocal6;
+        void* pLocal5 = ((void*(*)(Object_140355A80*, Object_143ECE520*, Object_143ECE520*))sub_0000000140355A80)((Object_140355A80*)(&tLocal6), (Object_143ECE520*)(&tLocal3.n1B0), (Object_143ECE520*)(&tLocal3.n120));
         void* pLocal7 = sub_00000001404032D0(28);
         UISystem::Broadcast(sub_0000000140390D80(pLocal5, pLocal7));
         sub_0000000140356B90((Object_140356B90*)(&tLocal6));
@@ -165,11 +134,11 @@ void sub_0000000143F11A40(HelpButtonPanel* pThis)
                 void* pLocal10 = sub_00000001404D5BA0(6, 1);
                 if (pLocal10)
                 {
-                    Object_143F11A40_5 tLocal11;
+                    Object_140348EF0 tLocal11;
                     sub_0000000140339830(&tLocal11);
-                    sub_00000001404109E0(&tLocal11, c_str(sub_00000001407447A0((Object_1407447A0*)pLocal9)), pLocal10);
+                    sub_00000001404109E0(&tLocal11, c_str(sub_00000001407447A0((Object_140533780*)pLocal9)), pLocal10);
                     ((sub_00000001403C03E0_Pair*)(&tLocal11))->Make(&tLocal3);
-                    sub_00000001415D8460((Object_1415D8460_1*)pLocal9, &tLocal3);
+                    sub_00000001415D8460((Object_140533780*)pLocal9, &tLocal3);
                     ((Interface_143F11A40*)pLocal9)->vf10(1);
                     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal11));
                 }

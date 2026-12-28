@@ -5,6 +5,7 @@
 #include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
@@ -13,7 +14,6 @@ struct Object_140365630;
 struct Object_140365630_1;
 struct Object_1403658D0;
 struct Object_1403658D0_1;
-struct Object_140365B90;
 struct Object_140365D40;
 struct Object_140365E40;
 struct Object_140365E40_1;
@@ -21,8 +21,6 @@ struct Object_1403669A0;
 struct Object_140366DC0;
 struct Object_140367000;
 struct Object_140367050;
-struct Object_1403673C0;
-struct Object_140367560;
 struct Object_1415B7850;
 struct Owner_00000001413418C0;
 struct Renderer;
@@ -91,10 +89,6 @@ struct Object_1403658D0_1
     virtual void Slot9(bool);
     virtual void Slot10(bool);
 };
-struct Object_140365B90
-{
-    long long _unk0x00[18];
-};
 struct Object_140365D40
 {
     char _unk0x00[0x168];
@@ -135,10 +129,6 @@ struct Object_140367050
     virtual void Slot2();
     virtual void Slot3();
     virtual void Slot4(void*);
-};
-struct Object_140367560
-{
-    unsigned char n00;                      // 0x00
 };
 struct Owner_00000001413418C0
 {
@@ -201,9 +191,6 @@ extern unsigned char g_0000000149D2B8E0;   // 0x0000000149D2B8E0
 extern void* g_0000000149947260;   // 0x0000000149947260
 extern long long g_0000000149947268;   // 0x0000000149947268
 extern char g_0000000145B9BE90[];   // 0x0000000145B9BE90
-
-
-
 
 
 // 0x0000000140365630
@@ -274,7 +261,7 @@ void sub_0000000140365A90(LoadScreenPanel* pThis)
 {
     void* pLocal1 = (void*)TIME_GetNanoseconds();
     sub_0000000140365DD0(pLocal1);
-    Object_140367560* pLocal2 = (Object_140367560*)Renderer::GetInstance();
+    Object_1403673C0* pLocal2 = (Object_1403673C0*)Renderer::GetInstance();
     sub_0000000140367560(pLocal2, 2);
     sub_0000000140365E40(pThis);
     sub_0000000143E35C50();
@@ -296,7 +283,7 @@ void sub_0000000140365B20(LoadScreenPanel* pThis)
     if (!PrismCutsceneIsPlaying())
     {
         void* pLocal2 = sub_0000000142B78350();
-        sub_0000000140367560((Object_140367560*)pLocal2, 0xFFFF);
+        sub_0000000140367560((Object_1403673C0*)pLocal2, 0xFFFF);
         sub_00000001403673C0((Object_1403673C0*)sub_0000000142B78350());
     }
     sub_0000000142A4D940(0);

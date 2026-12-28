@@ -7,6 +7,7 @@
 #include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
@@ -20,13 +21,9 @@ struct Extra3_143F71600;
 struct Object_14040DD50;
 struct Object_14069E330;
 struct Object_1415B00B0;
-struct Object_1415B6B30;
 struct Object_1415B6B30_1;
 struct Object_1415B7510;
 struct Object_143F70160;
-struct Object_143F70160_1;
-struct Object_143F70160_2;
-struct Object_143F70760_1;
 struct Object_143F70760_2;
 struct Owner_00000001413418C0;
 struct Text4;
@@ -81,22 +78,6 @@ struct Object_143F70160
     char _unk0x00[0x88];
     unsigned char n88;                      // 0x88
 };
-struct Object_143F70160_1
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F70160_2
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F70760_1
-{
-    char _unk0x00[0x10];
-    float f10;                          // 0x10
-    char _unk0x14[0x4];
-    int n18;                            // 0x18
-    char _unk0x1C[0x94];
-};
 struct Object_143F70760_2
 {
     void* _unk0x00[2];
@@ -138,7 +119,6 @@ struct sub_0000000143F71830
 
 extern int g_00000001489CD610[];   // 0x00000001489CD610
 extern char g_00000001489CD638[];   // 0x00000001489CD638
-
 
 
 static int sub_0000000143F70C30(void* pArg1);
@@ -205,8 +185,8 @@ void sub_0000000143F70100(DurabilityWidget* pThis)
 void sub_0000000143F70160(DurabilityWidget* pThis, Object_143F70160* pArg2)
 {
     Object_143F70160* pLocal1 = pArg2;
-    Object_143F70160_1 tLocal2;
-    Object_143F70160_2 tLocal3;
+    Object_140365B90 tLocal2;
+    Object_140365B90 tLocal3;
     void* pLocal4;
     if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal3, (void*)"SystemMessage", (void*)13)) && (pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal2, (void*)"RenderingToHDChanged", (void*)20))))
     {
@@ -359,7 +339,7 @@ void sub_0000000143F70760(DurabilityWidget* pThis, int nArg2)
     default:
         __assume(false);
     }
-    Object_143F70760_1 tLocal4;
+    Object_140405F00 tLocal4;
     sub_000000014040DD50((Object_14040DD50*)(&tLocal4));
     tLocal4.n18 = nLocal3 + nLocal2 * 11;
     tLocal4.f10 = fLocal1;
@@ -367,7 +347,7 @@ void sub_0000000143F70760(DurabilityWidget* pThis, int nArg2)
     float fLocal6 = sub_000000014069E380((Object_14069E330*)pThis);
     Object_143F70760_2 tLocal8;
     void* pLocal7 = sub_00000001415B0EA0((Object_14069E330*)pThis, (void**)(&tLocal8));
-    sub_00000001415B6B30((Object_1415B6B30*)pLocal5, (Object_1415B6B30_1*)pLocal7, (Object_1415B7510*)(&tLocal4), fLocal6);
+    sub_00000001415B6B30((Object_1415B69A0*)pLocal5, (Object_1415B6B30_1*)pLocal7, (Object_1415B7510*)(&tLocal4), fLocal6);
 }
 
 // 0x0000000143F70A40

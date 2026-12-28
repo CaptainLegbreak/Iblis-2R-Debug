@@ -1,4 +1,5 @@
 #pragma once
+#include "D2Client/Types.h"
 // What the files of D2Client/Settings share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
@@ -19,11 +20,9 @@ struct Buffer;
 struct D2UINameStrc;
 struct IAllocator_415AEB00;
 struct Object_140356B90;
-struct Object_1403C2B70;
 struct Object_14041E750;
 struct Object_140581BE0;
 struct Object_1406F1030;
-struct Setting_0000000140093760;
 struct Setting_140580490;
 struct Setting_140580700;
 
@@ -41,7 +40,7 @@ void* sub_000000014057FF70();   // 0x000000014057FF70
 void* sub_0000000140580220();   // 0x0000000140580220
 void* sub_0000000140580310();   // 0x0000000140580310
 Setting_140580490& sub_0000000140580490();   // 0x0000000140580490
-Setting_0000000140093760* sub_0000000140580600();   // 0x0000000140580600
+Object_14044F180* sub_0000000140580600();   // 0x0000000140580600
 Setting_140580700& sub_0000000140580700();   // 0x0000000140580700
 void* sub_0000000140580A90(void* pArg1, void* pArg2);   // 0x0000000140580A90
 void* sub_0000000140581BE0(Object_140581BE0* pArg1, void* pArg2, void* pArg3);   // 0x0000000140581BE0
@@ -63,7 +62,7 @@ void* sub_000000014039A230(void*, void*, unsigned long long, void*);   // 0x0000
 bool sub_00000001403BD260(void*, void*);   // 0x00000001403BD260
 void* sub_00000001403BE2C0(void*);   // 0x00000001403BE2C0
 void* sub_00000001403C2910(void*, void*);   // 0x00000001403C2910
-int sub_00000001403C2B70(Object_1403C2B70*, void*);   // 0x00000001403C2B70
+int sub_00000001403C2B70(D2StringStrc*, void*);   // 0x00000001403C2B70
 void* sub_00000001403D3C30(void*, void*, void*);   // 0x00000001403D3C30
 float sub_00000001403D4E00(void*);   // 0x00000001403D4E00
 int sub_000000014041E750(Object_14041E750*);   // 0x000000014041E750

@@ -11,6 +11,7 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 #include "D2UI/Widgets.h"
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
@@ -19,26 +20,16 @@ struct Buffer;
 struct D2InventoryStrc;
 struct Handler_1406013D0;
 struct Object_14038FF10;
-struct Object_140533650;
-struct Object_1406A3D40;
 struct Object_1406A3DD0;
-struct Object_1406A3E30;
 struct Object_1406B40B0;
-struct Object_1406B40B0_1;
-struct Object_1406B4530;
-struct Object_1406B4580;
 struct Object_1406B4580_1;
-struct Object_1406B46A0;
 struct Object_1406B46A0_1;
 struct Object_1406B46A0_2;
-struct Object_1406B4850;
 struct Object_1406B48F0;
-struct Object_1406B49D0;
 struct Object_1406B4A40;
 struct Object_1406B4A40_1;
 struct Object_1406B4A40_2;
 struct Object_1406B4A40_3;
-struct Object_1406B4A40_inB4BC0;
 struct Object_1406B4BC0;
 struct Object_1406B4BC0_1;
 struct Object_1406B4BC0_2;
@@ -47,23 +38,17 @@ struct Object_1406B4BC0_4;
 struct Object_1406B4BC0_5;
 struct Object_1406B5950;
 struct Object_1406B5950_1;
-struct Object_1406B5FD0;
 struct Object_1406B5FD0_1;
 struct Object_1406B5FD0_2;
 struct Object_1406B5FD0_3;
-struct Object_1406B5FD0_4;
-struct Object_1406B62F0;
 struct Object_1406B62F0_1;
 struct Object_1406B62F0_2;
 struct Object_1406B62F0_3;
-struct Object_1406B62F0_4;
 struct Object_1406B7CA0;
 struct Object_1406B7CA0_1;
 struct Object_1415B5BF0;
 struct Object_1415B7850;
-struct Object_1415DE930_1;
 struct Object_1415EBAC0;
-struct Object_1415EC9C0;
 struct StringView_1406013D0;
 struct TypeField;
 struct sub_0000000140384160_Arg;
@@ -80,32 +65,17 @@ struct Object_1406B40B0
     unsigned char n00;                      // 0x00
     unsigned char n01;                      // 0x01
 };
-struct Object_1406B40B0_1
+struct Object_1406B5FD0_3
 {
     void* _unk0x00[3];
 };
-struct Object_1406B4530
+struct Object_1406B62F0_3
 {
-    char _unk0x00[0x440];
-    void* p440;                         // 0x440
+    void* _unk0x00[3];
 };
 struct Object_1406B4580_1
 {
     char _unk0x00[0x28];
-};
-struct Object_1406B4580
-{
-    char _unk0x00[0x168];
-    int an168[1];                           // 0x168
-    char _unk0x16C[0x44];
-    Object_1406B4580_1 at1B0[1];            // 0x1B0
-};
-struct Object_1406B46A0
-{
-    char _unk0x00[0x458];
-    unsigned char n458;                     // 0x458
-    char _unk0x459[0x1F];
-    unsigned char n478;                     // 0x478
 };
 struct Object_1406B46A0_1
 {
@@ -115,22 +85,9 @@ struct Object_1406B46A0_2
 {
     void* _unk0x00[5];
 };
-struct Object_1406B4850
-{
-    char _unk0x00[0x458];
-    unsigned char n458;                     // 0x458
-    char _unk0x459[0x1F];
-    unsigned char n478;                     // 0x478
-};
 struct Object_1406B48F0
 {
     void* _unk0x00[4];
-};
-struct Object_1406B49D0
-{
-    char _unk0x00[0x448];
-    void* p448;                         // 0x448
-    void* p450;                         // 0x450
 };
 struct Object_1406B4A40
 {
@@ -180,14 +137,6 @@ struct Object_1406B4A40_3
     virtual void Slot9(bool);
     virtual void Slot10(bool);
 };
-struct Object_1406B4A40_inB4BC0
-{
-    char _unk0x00[0x450];
-    Object_1415EC9C0* p450;                 // 0x450
-    unsigned char n458;                     // 0x458
-    char _unk0x459[0x1F];
-    unsigned char n478;                     // 0x478
-};
 struct Object_1406B4BC0
 {
     void* _unk0x00[3];
@@ -223,12 +172,6 @@ struct Object_1406B5950_1
 {
     int n00;                            // 0x00
 };
-struct Object_1406B5FD0
-{
-    long long n00;                          // 0x00
-    void** p08;                             // 0x08
-    long long n10;                          // 0x10
-};
 struct Object_1406B5FD0_1
 {
     Object_1406B5FD0_1* p00;                // 0x00
@@ -238,20 +181,6 @@ struct Object_1406B5FD0_2
 {
     Object_1406B5FD0_1* p00;                // 0x00
 };
-struct Object_1406B5FD0_3
-{
-    void* _unk0x00[3];
-};
-struct Object_1406B5FD0_4
-{
-    void* _unk0x00[3];
-};
-struct Object_1406B62F0
-{
-    long long n00;                          // 0x00
-    void** p08;                             // 0x08
-    long long n10;                          // 0x10
-};
 struct Object_1406B62F0_1
 {
     Object_1406B62F0_1* p00;                // 0x00
@@ -260,14 +189,6 @@ struct Object_1406B62F0_1
 struct Object_1406B62F0_2
 {
     Object_1406B62F0_1* p00;                // 0x00
-};
-struct Object_1406B62F0_3
-{
-    void* _unk0x00[3];
-};
-struct Object_1406B62F0_4
-{
-    void* _unk0x00[3];
 };
 struct Object_1406B7CA0
 {
@@ -349,14 +270,13 @@ extern char g_0000000145C72D28[];   // 0x0000000145C72D28
 void VectorConstructorIterator(long long, long long, long long, void(*)(void*));   // 0x000000014033B950
 
 
-
 // 0x00000001406B40B0
 void sub_00000001406B40B0(ControllerOverlayPanel* pThis)
 {
     sub_0000000140513140(sub_0000000140512880());
     sub_0000000140536DD0(0);
-    sub_00000001406B4850((Object_1406B4850*)pThis);
-    sub_00000001406A3E30((Object_1406A3E30*)pThis);
+    sub_00000001406B4850((Object_140533780*)pThis);
+    sub_00000001406A3E30((Object_140533780*)pThis);
     if (!sub_000000014036ADE0())
     {
         Object_1406B40B0 tLocal1;
@@ -398,7 +318,7 @@ void* sub_00000001406B4210()
 void* sub_00000001406B4530()
 {
     void* pLocal1 = 0;
-    Object_1406B4530* pLocal2 = (Object_1406B4530*)sub_0000000140699590((void*)"ControllerOverlay");
+    Object_140533780* pLocal2 = (Object_140533780*)sub_0000000140699590((void*)"ControllerOverlay");
     if (pLocal2)
     {
         pLocal1 = pLocal2->p440;
@@ -407,11 +327,11 @@ void* sub_00000001406B4530()
 }
 
 // 0x00000001406B4580
-void sub_00000001406B4580(Object_1406B4580* pArg1, int nArg2)
+void sub_00000001406B4580(Object_140533780* pArg1, int nArg2)
 {
     for (int nLocal1 = 0; nLocal1 < 16; ++nLocal1)
     {
-        if (pArg1->an168[nLocal1] == nArg2)
+        if (pArg1->a168[nLocal1] == nArg2)
         {
             void* pLocal2;
             void* pLocal3 = &pLocal2;
@@ -421,7 +341,7 @@ void sub_00000001406B4580(Object_1406B4580* pArg1, int nArg2)
             void* pLocal7 = sub_00000001404032D0(nArg2);
             Buffer tLocal8;
             ((void*(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal8, (void const*)pLocal7, (unsigned long long)pLocal6);
-            sub_00000001406B46A0((Object_1406B46A0*)pArg1, &tLocal8, &pArg1->at1B0[nLocal1], pLocal4);
+            sub_00000001406B46A0((Object_140533780*)pArg1, &tLocal8, &((Object_1406B4580_1*)pArg1->a1B0)[nLocal1], pLocal4);
             ((void(*)(Buffer&))FreeBuffer)(tLocal8);
             break;
         }
@@ -429,9 +349,9 @@ void sub_00000001406B4580(Object_1406B4580* pArg1, int nArg2)
 }
 
 // 0x00000001406B46A0
-void sub_00000001406B46A0(Object_1406B46A0* pArg1, void* pArg2, void* pArg3, void* pArg4)
+void sub_00000001406B46A0(Object_140533780* pArg1, void* pArg2, void* pArg3, void* pArg4)
 {
-    Object_1406A3DD0* pLocal1 = (Object_1406A3DD0*)sub_00000001406B49D0((Object_1406B49D0*)pArg1);
+    Object_1406A3DD0* pLocal1 = (Object_1406A3DD0*)sub_00000001406B49D0((Object_140533780*)pArg1);
     if (pLocal1 && (unsigned long long)sub_00000001406BAB00(&pArg1->n458) <= (unsigned long long)(long long)sub_00000001406A3DD0(pLocal1))
     {
         int nLocal2 = (int)sub_00000001406BAB00(&pArg1->n458);
@@ -439,7 +359,7 @@ void sub_00000001406B46A0(Object_1406B46A0* pArg1, void* pArg2, void* pArg3, voi
         sub_00000001415EB980(pLocal1, nLocal2, pArg3);
         void* pLocal3 = &pArg1->n458;
         Object_1406B46A0_1 tLocal4;
-        sub_00000001406B62F0((Object_1406B62F0*)pLocal3, &tLocal4, pArg2, &nLocal2);
+        sub_00000001406B62F0((Object_14046D8F0*)pLocal3, &tLocal4, pArg2, &nLocal2);
         if (sub_00000001406B75C0(pArg4))
         {
             void* pLocal5 = &pArg1->n478;
@@ -454,15 +374,15 @@ void sub_00000001406B46A0(Object_1406B46A0* pArg1, void* pArg2, void* pArg3, voi
 // 0x00000001406B4800
 void sub_00000001406B4800(void* pArg1, int nArg2, unsigned char nArg3)
 {
-    void* pLocal1 = sub_00000001406B49D0((Object_1406B49D0*)pArg1);
+    void* pLocal1 = sub_00000001406B49D0((Object_140533780*)pArg1);
     if (pLocal1)
         sub_00000001415EB530(pLocal1, nArg2, nArg3);
 }
 
 // 0x00000001406B4850
-void sub_00000001406B4850(Object_1406B4850* pArg1)
+void sub_00000001406B4850(Object_140533780* pArg1)
 {
-    Object_1406A3DD0* pLocal1 = (Object_1406A3DD0*)sub_00000001406B49D0((Object_1406B49D0*)pArg1);
+    Object_1406A3DD0* pLocal1 = (Object_1406A3DD0*)sub_00000001406B49D0((Object_140533780*)pArg1);
     if (pLocal1)
     {
         for (int nLocal2 = 0; nLocal2 < sub_00000001406A3DD0(pLocal1); ++nLocal2)
@@ -499,10 +419,10 @@ void sub_00000001406B4980(void* pArg1, int nArg2)
 }
 
 // 0x00000001406B49D0
-void* sub_00000001406B49D0(Object_1406B49D0* pArg1)
+void* sub_00000001406B49D0(Object_140533780* pArg1)
 {
     void* pLocal1 = UISystem::GetPanel("UISwitcher");
-    return pLocal1 && sub_000000014038FF10((Object_14038FF10*)pLocal1) ? pArg1->p450 : pArg1->p448;
+    return pLocal1 && sub_000000014038FF10((Object_14038FF10*)pLocal1) ? (*(void **)&pArg1->p450) : pArg1->p448;
 }
 
 // 0x00000001406B4A40
@@ -518,7 +438,7 @@ void sub_00000001406B4A40(Object_1406B4A40* pArg1)
         pArg1->p450->Slot9(0);
         pArg1->p450->Slot10(0);
     }
-    Object_1406B4A40_3* pLocal1 = (Object_1406B4A40_3*)sub_00000001406B49D0((Object_1406B49D0*)pArg1);
+    Object_1406B4A40_3* pLocal1 = (Object_1406B4A40_3*)sub_00000001406B49D0((Object_140533780*)pArg1);
     if (pLocal1)
     {
         pLocal1->Slot9(true);
@@ -529,32 +449,32 @@ void sub_00000001406B4A40(Object_1406B4A40* pArg1)
 // 0x00000001406B4BC0
 void sub_00000001406B4BC0(Object_1406B4A40* pArg1)
 {
-    sub_00000001406B4A40((Object_1406B4A40*)((Object_1406B4A40_inB4BC0*)pArg1));
+    sub_00000001406B4A40((Object_1406B4A40*)((Object_140533780*)pArg1));
     Object_14038FF10* pLocal1 = (Object_14038FF10*)sub_00000001405B0EA0((void*)"UISwitcher");
-    if (pLocal1 && sub_000000014038FF10(pLocal1) && ((Object_1406B4A40_inB4BC0*)pArg1)->p450)
+    if (pLocal1 && sub_000000014038FF10(pLocal1) && ((Object_140533780*)pArg1)->p450)
     {
-        void* pLocal2 = &((Object_1406B4A40_inB4BC0*)pArg1)->n458;
+        void* pLocal2 = &((Object_140533780*)pArg1)->n458;
         unsigned char nLocal3;
         void* pLocal4 = sub_0000000140335370(&nLocal3);
-        void* pLocal5 = sub_0000000140699950(sub_00000001408457E0((Object_1408457E0*)pLocal1));
+        void* pLocal5 = sub_0000000140699950(sub_00000001408457E0((Object_140533780*)pLocal1));
         Buffer tLocal6;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal6, (void const*)pLocal5, (unsigned long long)pLocal4);
         Object_1406B4BC0 tLocal7;
         sub_00000001406B9780(pLocal2, &tLocal7, &tLocal6);
         ((void(*)(Buffer&))FreeBuffer)(tLocal6);
-        void* pLocal8 = &((Object_1406B4A40_inB4BC0*)pArg1)->n458;
+        void* pLocal8 = &((Object_140533780*)pArg1)->n458;
         Object_1406B4BC0_1 tLocal9;
         if (sub_00000001406B7520(&tLocal7, sub_00000001406B8ED0(pLocal8, &tLocal9)))
         {
             int nLocal10 = ((Object_1406B4BC0_2*)sub_00000001406B7610(&tLocal7))->n28;
-            Object_1415EC9C0* pLocal11 = ((Object_1406B4A40_inB4BC0*)pArg1)->p450;
+            Object_1415EC9C0* pLocal11 = ((Object_140533780*)pArg1)->p450;
             sub_00000001415EB2B0(pLocal11, nLocal10, 1);
-            Object_1415EC9C0* pLocal12 = ((Object_1406B4A40_inB4BC0*)pArg1)->p450;
+            Object_1415EC9C0* pLocal12 = ((Object_140533780*)pArg1)->p450;
             sub_00000001415EBAC0((Object_1415EBAC0*)pLocal12, nLocal10, 0);
-            void* pLocal13 = &((Object_1406B4A40_inB4BC0*)pArg1)->n478;
+            void* pLocal13 = &((Object_140533780*)pArg1)->n478;
             Object_1406B4BC0_3 tLocal14;
             sub_00000001406B9620(pLocal13, &tLocal14, &nLocal10);
-            void* pLocal15 = &((Object_1406B4A40_inB4BC0*)pArg1)->n478;
+            void* pLocal15 = &((Object_140533780*)pArg1)->n478;
             Object_1406B4BC0_4 tLocal16;
             if (sub_00000001406B74D0(&tLocal14, sub_00000001406B8E60(pLocal15, &tLocal16)))
                 sub_00000001406B93C0(g_0000000149E89DB8, &((Object_1406B4BC0_5*)sub_00000001406B75E0(&tLocal14))->n04);
@@ -571,7 +491,7 @@ void sub_00000001406B4DF0(ControllerOverlayPanel* pThis)
     if (pLocal1)
     {
         void* pLocal2 = sub_0000000140533650((Object_140533650*)sub_000000014158F8B0());
-        if (pLocal2 && !sub_00000001403975D0(sub_00000001406B7C80(pLocal2)) && (!sub_00000001406991F0(pLocal2) || !sub_00000001406A3D40((Object_1406A3D40*)sub_00000001406991F0(pLocal2))))
+        if (pLocal2 && !sub_00000001403975D0(sub_00000001406B7C80(pLocal2)) && (!sub_00000001406991F0(pLocal2) || !sub_00000001406A3D40((Object_140533780*)sub_00000001406991F0(pLocal2))))
         {
             StringView_1406013D0* pLocal3 = (StringView_1406013D0*)sub_00000001406B7C80(pLocal2);
             int nLocal4 = *(int*)sub_00000001406B7C60(pLocal2);
@@ -649,13 +569,13 @@ void* sub_00000001406B5FD0(Object_1406B5FD0* pArg1, void* pArg2, void* pArg3, vo
     if (sub_00000001406B7D80(pArg1))
         pLocal8 = sub_00000001406B8490(pArg1, sub_0000000140564F50(&nLocal1, sub_00000001406B6680(&pLocal4->n08)));
     unsigned char nLocal13 = 1;
-    Object_1406B5FD0_4 tLocal14;
+    Object_1406B5FD0_3 tLocal14;
     sub_00000001406B5B40(pArg2, sub_00000001406B6F10(&tLocal14, pLocal4, pLocal8, &pArg1->p08[pArg1->n00]), &nLocal13);
     return pArg2;
 }
 
 // 0x00000001406B62F0
-void* sub_00000001406B62F0(Object_1406B62F0* pArg1, void* pArg2, void* pArg3, void* pArg4)
+void* sub_00000001406B62F0(Object_14046D8F0* pArg1, void* pArg2, void* pArg3, void* pArg4)
 {
     unsigned char nLocal1;
     sub_0000000140361260(pArg1, &nLocal1);
@@ -686,7 +606,7 @@ void* sub_00000001406B62F0(Object_1406B62F0* pArg1, void* pArg2, void* pArg3, vo
     if (sub_00000001406B7DE0(pArg1))
         pLocal8 = sub_00000001406B8520(pArg1, sub_000000014035A7E0(&nLocal1, sub_00000001406B6690(&pLocal4->n08)));
     unsigned char nLocal13 = 1;
-    Object_1406B62F0_4 tLocal14;
+    Object_1406B62F0_3 tLocal14;
     sub_00000001406B5BB0(pArg2, sub_00000001406B6F60(&tLocal14, pLocal4, pLocal8, &pArg1->p08[pArg1->n00]), &nLocal13);
     return pArg2;
 }

@@ -5,6 +5,7 @@
 #include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
@@ -12,19 +13,13 @@
 struct Buffer;
 struct Object_1403576C0_1;
 struct Object_1403576C0_2;
-struct Object_141094DD0_1;
-struct Object_1415B0990;
-struct Object_1415B0990_2;
-struct Object_1415B0A30;
 struct Object_1415B0AE0;
 struct Object_1415B16D0;
 struct Object_1415B5BF0;
-struct Object_1415B6E90;
 struct Object_143F4CC30_1;
 struct Object_143F4CC30_2;
 struct Object_143F4CC30_3;
 struct Object_143F4CC30_4;
-struct Object_143F4DC10;
 struct TypeField;
 
 
@@ -110,9 +105,6 @@ struct sub_0000000143F4D8D0
 extern char g_00000001489C6E60[];   // 0x00000001489C6E60
 
 
-
-
-
 // 0x0000000143F4C6C0
 void* sub_0000000143F4C6C0()
 {
@@ -140,23 +132,23 @@ void sub_0000000143F4CC30(SDHeadsUpPanel* pThis)
     unsigned char nLocal1 = pThis->n240;
     pThis->n240 = sub_00000001416CC840() == 1 ? 1 : 0;
     Object_143F4CC30_1 tLocal2;
-    GetRect((Object_1415B0990*)pThis, (Object_1415B0990_2*)(&tLocal2));
+    GetRect((Object_140533780*)pThis, (D2RectStrc*)(&tLocal2));
     if (pThis->n240)
     {
         tLocal2.n08 = 800;
         void* pLocal3 = &pThis->n248;
-        sub_00000001415B6E90((Object_1415B6E90*)pLocal3, (char*)c_str(&pThis->m_background800.pData), 0);
+        sub_00000001415B6E90((Object_1415B69A0*)pLocal3, (char*)c_str(&pThis->m_background800.pData), 0);
     }
     else
     {
         tLocal2.n08 = 640;
         void* pLocal4 = &pThis->n248;
-        sub_00000001415B6E90((Object_1415B6E90*)pLocal4, (char*)c_str(&pThis->m_background640.pData), 0);
+        sub_00000001415B6E90((Object_1415B69A0*)pLocal4, (char*)c_str(&pThis->m_background640.pData), 0);
     }
     if (pThis->p258)
     {
         void* pLocal5 = pThis->p258;
-        sub_0000000143F4DC10((Object_143F4DC10*)pLocal5, !pThis->n240 ? true : false);
+        sub_0000000143F4DC10((Object_140533780*)pLocal5, !pThis->n240 ? true : false);
         void* pLocal6 = pThis->p258;
         void* pLocal7 = pThis->n240 ? (void*)(&pThis->n270) : (void*)(&pThis->m_statUpFloatingPos.x);
         ((Object_1415B0AE0*)pLocal6)->sub_00000001415B0AE0((void**)pLocal7);
@@ -164,7 +156,7 @@ void sub_0000000143F4CC30(SDHeadsUpPanel* pThis)
     if (pThis->p260)
     {
         void* pLocal8 = pThis->p260;
-        sub_0000000143F4DC10((Object_143F4DC10*)pLocal8, !pThis->n240 ? true : false);
+        sub_0000000143F4DC10((Object_140533780*)pLocal8, !pThis->n240 ? true : false);
         void* pLocal9 = pThis->p260;
         void* pLocal10 = pThis->n240 ? (void*)(&pThis->n278) : (void*)(&pThis->m_skillUpFloatingPos.x);
         ((Object_1415B0AE0*)pLocal9)->sub_00000001415B0AE0((void**)pLocal10);
@@ -182,7 +174,7 @@ void sub_0000000143F4CC30(SDHeadsUpPanel* pThis)
         }
         else
         {
-            void* pLocal15 = sub_0000000141094DD0((Object_141094DD0_1*)(&pThis->m_questAlert800Offset));
+            void* pLocal15 = sub_0000000141094DD0((D2PointStrc*)(&pThis->m_questAlert800Offset));
             pLocal14 = &pLocal15;
         }
         void* pLocal16 = pLocal14;
@@ -212,7 +204,7 @@ void sub_0000000143F4CC30(SDHeadsUpPanel* pThis)
     tLocal24.n00 = tLocal2.n08 - sub_0000000140847840(right);
     tLocal24.n04 = tLocal2.n0C - sub_00000001408DC000(right);
     ((Object_1415B0AE0*)right)->sub_00000001415B0AE0((void**)(&tLocal24));
-    sub_00000001415B0A30((Object_1415B0A30*)pThis, &tLocal2);
+    sub_00000001415B0A30((Object_140533780*)pThis, &tLocal2);
 }
 
 // 0x0000000143F4D6A0

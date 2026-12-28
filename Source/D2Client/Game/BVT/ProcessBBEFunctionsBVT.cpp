@@ -5,12 +5,11 @@
 #include <initializer_list>
 #include "bc/assert.h"
 #include "D2Client/BVTPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Element_1403D49E0;
 struct Empty;
-struct Object_140831E80;
-struct Object_1408329B0;
 struct Object_1408346A0;
 struct Object_14083F720;
 struct Object_1409D5AE0;
@@ -29,14 +28,6 @@ struct Element_1403D49E0
 struct Empty
 {
     char _unk0x00[0x1];
-};
-struct Object_140831E80
-{
-    void* _unk0x00[3];
-};
-struct Object_1408329B0
-{
-    void* _unk0x00[3];
 };
 struct Object_1408346A0
 {
@@ -97,7 +88,7 @@ void sub_0000000140842390(void* pArg1);
 // 0x0000000140831E80
 void sub_0000000140831E80()
 {
-    Object_140831E80 tLocal1;
+    Object_140756E30 tLocal1;
     unsigned char nLocal2;
     sub_0000000140768EF0(&tLocal1, std::initializer_list<Element_1403D49E0>{ Element_1403D49E0(Object_1408346A0(Empty{}), (void*)3000) }, sub_00000001407680E0(&nLocal2));
     sub_00000001408CD280(&tLocal1);
@@ -108,7 +99,7 @@ void sub_0000000140831E80()
 static bool sBBETest(unsigned char nArg1, int nArg2, void* string, int expected, long long expectedMax, unsigned char nArg6, void* pArg7, void* pArg8, int nArg9, int nArg10)
 {
     int nLocal1 = 0;
-    Object_1408329B0 tLocal2;
+    Object_140395660 tLocal2;
     sub_0000000140385710(&tLocal2);
     unsigned char nLocal4;
     unsigned char nLocal3 = (unsigned char)sub_0000000140AE7FC0(nArg1, string, &nLocal4, 0, &tLocal2, nArg2);

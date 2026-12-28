@@ -11,6 +11,7 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 #include "D2UI/UISystem.h"
 #include "bc/assert.h"
 #include "D2Client/BVTPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
@@ -66,11 +67,9 @@ struct Object_140778C70;
 struct Object_140778D80;
 struct Object_140778F90;
 struct Object_140786290;
-struct Object_1407862C0;
 struct Object_140787BD0;
 struct Object_140787CD0;
 struct Object_140787DB0;
-struct Object_140787DB0_1;
 struct Object_140787E90;
 struct Object_140787E90_1;
 struct Object_140787E90_2;
@@ -93,13 +92,10 @@ struct Object_14078A7F0;
 struct Object_14078A7F0_1;
 struct Object_14078ABE0;
 struct Object_14078ABE0_1;
-struct Object_14078B010;
 struct Object_14078B010_1;
 struct Object_14078B590;
 struct Object_14078D210;
-struct Object_140F51940;
 struct Object_1419CFBB0;
-struct Options_140788B40;
 struct Result_140776D30;
 struct Result_1407774A0;
 struct Result_140777FF0;
@@ -108,9 +104,6 @@ struct Result_140778F90;
 struct String_140335510;
 struct Table_1407F3250;
 struct Table_1407F3250_in8A060;
-struct Test_1407731A0;
-struct Test_140773410;
-struct Test_1407736D0;
 struct Value_140783CE0;
 struct Value_1407844E0;
 struct Value_140784BA0;
@@ -429,49 +422,10 @@ struct Object_140786290
     short n00;                              // 0x00
     unsigned char n02;                      // 0x02
 };
-struct Object_1407862C0
+struct Object_14078ABE0
 {
-    int n00;                            // 0x00
-    char _unk0x04[0x4];
-    void* p08;                          // 0x08
-    unsigned char n10;                  // 0x10
-    unsigned char n11;                  // 0x11
-    char _unk0x12[0xFE];
-    unsigned char n110;                 // 0x110
-    char _unk0x111[0xF];
-    unsigned char n120;                 // 0x120
-    unsigned char n121;                 // 0x121
-    unsigned char n122;                 // 0x122
-    char _unk0x123[0x3];
-    unsigned short n126;                // 0x126
-    unsigned char n128;                 // 0x128
-    char _unk0x129[0x17];
-    unsigned char n140;                 // 0x140
-    char _unk0x141[0xB7F];
-    unsigned char nCC0;                 // 0xCC0
-    char _unk0xCC1[0x3F];
-    unsigned char nD00;                 // 0xD00
-    char _unk0xD01[0xF];
-    unsigned char nD10;                 // 0xD10
-    char _unk0xD11[0xF];
-    unsigned char nD20;                 // 0xD20
-    char _unk0xD21[0x3F];
-    unsigned char nD60;                 // 0xD60
-    char _unk0xD61[0x3F];
-    int nDA0;                           // 0xDA0
-    unsigned char nDA4;                 // 0xDA4
-    char _unk0xDA5[0xF];
-    unsigned char nDB4;                 // 0xDB4
-    char _unk0xDB5[0x1F];
-    unsigned char nDD4;                 // 0xDD4
-    char _unk0xDD5[0xF];
-    unsigned char nDE4;                 // 0xDE4
-    char _unk0xDE5[0x3];
-    unsigned char nDE8;                 // 0xDE8
-    char _unk0xDE9[0x7];
-    unsigned char nDF0;                 // 0xDF0
-    char _unk0xDF1[0x2];
-    unsigned char nDF3;                 // 0xDF3
+    char _unk0x00[0x124];
+    unsigned char n124;                     // 0x124
 };
 struct Object_140787BD0
 {
@@ -488,11 +442,6 @@ struct Object_140787DB0
     unsigned char n00;                  // 0x00
     char _unk0x01[0x27];
     unsigned char n28;                  // 0x28
-};
-struct Object_140787DB0_1
-{
-    char _unk0x00[0x124];
-    E8 n124;                            // 0x124
 };
 struct Object_140787E90
 {
@@ -583,19 +532,9 @@ struct Object_14078A7F0_1
 {
     unsigned char n00;                  // 0x00
 };
-struct Object_14078ABE0
-{
-    char _unk0x00[0x124];
-    unsigned char n124;                     // 0x124
-};
 struct Object_14078ABE0_1
 {
     unsigned char n00;                      // 0x00
-};
-struct Object_14078B010
-{
-    char _unk0x00[0x124];
-    unsigned char n124;                     // 0x124
 };
 struct Object_14078B010_1
 {
@@ -616,10 +555,6 @@ struct Object_14078D210
 {
     char _unk0x00[0x8];
     unsigned char n08;                  // 0x08
-};
-struct Object_140F51940
-{
-    void* _unk0x00[448];
 };
 struct Result_140776D30
 {
@@ -670,18 +605,6 @@ struct Table_1407F3250_in8A060
     void* sub_0000000140772C20();   // 0x0000000140772C20
     void* sub_00000001407838D0(void*, void*, void*);   // 0x00000001407838D0
     void sub_0000000140790BC0(Element_1408D0170_in8A060&&);   // 0x0000000140790BC0
-};
-struct Test_1407731A0
-{
-    void* _unk0x00[3];
-};
-struct Test_140773410
-{
-    void* _unk0x00[3];
-};
-struct Test_1407736D0
-{
-    void* _unk0x00[3];
 };
 struct Value_140783CE0
 {
@@ -740,7 +663,7 @@ void VectorConstructorIterator(long long, long long, long long, void(*)(void*));
 void VectorDestructorIterator(long long, long long, long long, void(*)(void*));   // 0x000000014033B9D0
 void sub_0000000140768EF0(void*, std::initializer_list<Element_1403D49E0>, void*);   // 0x0000000140768EF0
 // iblis: differs this file has another name for it
-void sub_0000000140788B40(Name_14078A060* pName, String_140335510 tText, Options_140788B40* pOptions);   // 0x0000000140788B40
+void sub_0000000140788B40(Name_14078A060* pName, String_140335510 tText, Object_1407862C0* pOptions);   // 0x0000000140788B40
 
 void sub_0000000140787CD0(Object_140787CD0* pArg1);
 void sub_0000000140787DB0(Object_140787DB0* pArg1);
@@ -774,7 +697,7 @@ void sub_00000001407731A0()
     int nCount = 0;
     void* pResult0;
     int nResult4;
-    Test_1407731A0 tTest;
+    Object_140756E30 tTest;
     unsigned char nAllocator;
     ((Class_1408155F0_Table_1407F3250*)(&tTest))->Table_1407F3250(std::initializer_list<Element_1408D0170>{
         Element_1408D0170(Object_1407774A0(sub_00000001407847F0(&pResult0, &szName)->p00), (void*)3000),
@@ -792,7 +715,7 @@ void sub_0000000140773410()
     const char* szName = "bvt_hardcore";
     int nCount = 0;
     void* pResult0;
-    Test_140773410 tTest;
+    Object_140756E30 tTest;
     unsigned char nAllocator;
     ((Class_1408155F0_Table_1407F3250_in73410*)(&tTest))->Table_1407F3250(std::initializer_list<Element_1408D0170_in73410>{
         Element_1408D0170_in73410(Object_140778D80(sub_0000000140785310(&pResult0, &szName)->p00), (void*)3000),
@@ -813,7 +736,7 @@ void sub_00000001407736D0()
     void* pResult0;
     void* pResult4;
     void* pResult5;
-    Test_1407736D0 tTest;
+    Object_140756E30 tTest;
     unsigned char nAllocator;
     ((Class_1408155F0_Table_1407F3250_in736D0*)(&tTest))->Table_1407F3250(std::initializer_list<Element_1408D0170_in736D0>{
         Element_1408D0170_in736D0(Object_140777FF0(sub_0000000140784BE0(&pResult0, &szName)->p00), (void*)3000),
@@ -903,8 +826,8 @@ void sub_0000000140787CD0(Object_140787CD0* pArg1)
 // 0x0000000140787DB0
 void sub_0000000140787DB0(Object_140787DB0* pArg1)
 {
-    Object_140787DB0_1* pLocal1 = (Object_140787DB0_1*)sub_00000001408CF380(sub_000000014033DC20(&pArg1->n00));
-    if (pLocal1 && pLocal1->n124 == (E8)1)
+    Object_14078ABE0* pLocal1 = (Object_14078ABE0*)sub_00000001408CF380(sub_000000014033DC20(&pArg1->n00));
+    if (pLocal1 && (*(E8*)&pLocal1->n124) == (E8)1)
     {
         LogWrite("Bvt", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp", 289, "Converting from Classic to Expansion: %s", sub_000000014033DC20(&pArg1->n28));
         sub_00000001408CF660();
@@ -917,7 +840,7 @@ unsigned char sub_0000000140787E90(Object_140787E90_1* pArg1, Object_140787E90_2
     Object_140787E90 tLocal1 = {};
     sub_0000000140783820(&tLocal1, *pArg1->p00);
     sub_0000000140340B70(&tLocal1, &pArg2->n30C);
-    Object_140F51940 tLocal2;
+    Object_1407862C0 tLocal2;
     sub_00000001407862C0((Object_1407862C0*)(&tLocal2));
     if (!sub_0000000140F51980(&tLocal1, &tLocal2))
     {
@@ -983,7 +906,7 @@ unsigned char sub_0000000140788430(Object_140788430_1* pArg1, Object_140788430_2
     Object_140788430 tLocal1 = {};
     sub_0000000140783820(&tLocal1, *pArg1->p00);
     sub_0000000140340B70(&tLocal1, &pArg2->n30C);
-    Object_140F51940 tLocal2;
+    Object_1407862C0 tLocal2;
     sub_00000001407862C0((Object_1407862C0*)(&tLocal2));
     if (!sub_0000000140F51980(&tLocal1, &tLocal2))
     {
@@ -1049,11 +972,6 @@ struct Name_14078A060_in88B40
 enum class Mode_140788B40 : unsigned char
 {
     kFull = 1
-};
-struct Options_140788B40
-{
-    char _unk0x00[0x124];
-    Mode_140788B40 n124;                // 0x124
 };
 struct Value_140784040
 {
@@ -1269,7 +1187,7 @@ extern Table_1407F3250_in88B40 g_0000000149E8DDC0;   // 0x0000000149E8DDC0
 // iblis: differs its types are the ones of the function below
 
 // 0x0000000140788B40
-void sub_0000000140788B40(Name_14078A060_in88B40* pName, String_140335510_in88B40 tText, Options_140788B40* pOptions)
+void sub_0000000140788B40(Name_14078A060_in88B40* pName, String_140335510_in88B40 tText, Object_1407862C0* pOptions)
 {
     {
         unsigned char nAllocator;
@@ -1282,7 +1200,7 @@ void sub_0000000140788B40(Name_14078A060_in88B40* pName, String_140335510_in88B4
             Element_1408D0170_in88B40(Object_140776910(Empty_140776910{}), (void*)3000) }, Allocator_1407F3250(&nAllocator));
         g_0000000149E8DDC0.sub_00000001407838D0(g_0000000149E8DDC0.sub_0000000140790B60(), tSteps.sub_0000000140772C20(), tSteps.sub_0000000140790B60());
     }
-    if (pOptions->n124 == Mode_140788B40::kFull)
+    if ((*(Mode_140788B40*)&pOptions->n124) == Mode_140788B40::kFull)
     {
         unsigned char nAllocator;
         Table_1407F3250_in88B40 tSteps(std::initializer_list<Element_1408D0170_in88B40>{
@@ -1397,7 +1315,7 @@ void sub_000000014078ACF0(void* pArg1)
 // 0x000000014078B010
 void sub_000000014078B010(Object_14078B010_1* pArg1)
 {
-    Object_14078B010* pLocal1 = (Object_14078B010*)sub_00000001408CF380(sub_000000014033DC20(&pArg1->n00));
+    Object_14078ABE0* pLocal1 = (Object_14078ABE0*)sub_00000001408CF380(sub_000000014033DC20(&pArg1->n00));
     if (pLocal1)
     {
         if (Byte(pLocal1->n124) == Byte(2))

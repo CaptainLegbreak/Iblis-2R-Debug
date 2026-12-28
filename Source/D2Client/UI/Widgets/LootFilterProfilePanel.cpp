@@ -8,6 +8,7 @@
 #include "D2UI/Widgets.h"
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
@@ -17,24 +18,12 @@ struct Interface_143F16120;
 struct Interface_143F16810;
 struct Object_1403353E0;
 struct Object_140355A80;
-struct Object_140355A80_3;
-struct Object_140355A80_4;
 struct Object_140356B90;
-struct Object_1406A3DF0;
-struct Object_14074C0B0;
-struct Object_1415A2C20;
 struct Object_1415A2DF0;
 struct Object_1415A2DF0_1;
 struct Object_1415B5BF0;
-struct Object_1415B61E0;
-struct Object_1415D8460_1;
 struct Object_1415DAAE0;
 struct Object_141614900;
-struct Object_141687270;
-struct Object_1416872D0;
-struct Object_14168BDA0;
-struct Object_141692740;
-struct Object_143F15C80;
 struct Object_143F15C80_2;
 struct Object_143F15C80_3;
 struct Object_143F15C80_4;
@@ -43,65 +32,28 @@ struct Object_143F15DE0;
 struct Object_143F15DE0_1;
 struct Object_143F15E50;
 struct Object_143F16120;
-struct Object_143F16120_1;
 struct Object_143F16120_2;
-struct Object_143F16810;
-struct Object_143F16810_1;
 struct Object_143F16810_2;
-struct Object_143F16810_3;
-struct Object_143F16810_4;
-struct Object_143F16810_5;
-struct Object_143F16810_6;
-struct Object_143F16810_7;
-struct Object_143F16810_8;
 struct Object_143F16810_9;
 struct Object_143F16B60;
 struct Object_143F16D50;
 struct Object_143F16FB0;
-struct Object_143F16FB0_11;
-struct Object_143F16FB0_12;
-struct Object_143F16FB0_13;
-struct Object_143F16FB0_14;
-struct Object_143F16FB0_16;
-struct Object_143F16FB0_17;
-struct Object_143F16FB0_18;
-struct Object_143F16FB0_19;
 struct Object_143F16FB0_1;
-struct Object_143F16FB0_2;
-struct Object_143F16FB0_4;
-struct Object_143F16FB0_5;
-struct Object_143F16FB0_6;
 struct Object_143F16FB0_7;
-struct Object_143F16FB0_8;
-struct Object_143F16FB0_9;
 struct Object_143F17A60;
 struct Object_143F17A90;
 struct Object_143F17A90_1;
 struct Object_143F17B60;
 struct Object_143F17C60;
-struct Object_143F17C60_10;
-struct Object_143F17C60_11;
-struct Object_143F17C60_12;
-struct Object_143F17C60_13;
 struct Object_143F17C60_1;
 struct Object_143F17C60_2;
-struct Object_143F17C60_3;
-struct Object_143F17C60_4;
-struct Object_143F17C60_5;
 struct Object_143F17C60_6;
-struct Object_143F17C60_7;
-struct Object_143F17C60_8;
-struct Object_143F17C60_9;
 struct Object_143F18350;
-struct Object_143F187C0;
 struct Object_143F187C0_1;
-struct Object_143F198D0;
 struct Object_143F19A70;
 struct Object_143F19A70_1;
 struct Object_143F1C540;
 struct Object_143F1C540_1;
-struct Object_143FAB1A0;
-struct Object_143FACA80;
 struct PropertyStore;
 struct Reported;
 struct sub_00000001403C03E0_Pair;
@@ -202,10 +154,6 @@ struct Object_141614900
     virtual void Slot20();
     virtual void Slot21(int);
 };
-struct Object_143F15C80
-{
-    long long _unk0x00[18];
-};
 struct Object_143F15C80_2
 {
     char _unk0x00[0x88];
@@ -247,21 +195,9 @@ struct Object_143F16120
     char _unk0x198[0x20];
     void* p1B8;                         // 0x1B8
 };
-struct Object_143F16120_1
-{
-    long long _unk0x00[5];
-};
 struct Object_143F16120_2
 {
     void* _unk0x00[2];
-};
-struct Object_143F16810
-{
-    long long _unk0x00[17];
-};
-struct Object_143F16810_1
-{
-    void* _unk0x00[18];
 };
 struct Object_143F16810_2
 {
@@ -307,35 +243,6 @@ struct Object_143F16810_2
     int _unk0x404;
     void* _unk0x408[17];
 };
-struct Object_143F16810_3
-{
-    void* _unk0x00[18];
-};
-struct Object_143F16810_4
-{
-    void* _unk0x00[36];
-};
-struct Object_143F16810_5
-{
-    void* _unk0x00[18];
-};
-struct Object_143F16810_6
-{
-    void* _unk0x00[18];
-};
-struct Object_143F16810_7
-{
-    long long _unk0x00[36];
-};
-struct Object_143F16810_8
-{
-    char _unk0x00[0x178];
-    void* p178;                         // 0x178
-    char _unk0x180[0x10];
-    void* p190;                         // 0x190
-    char _unk0x198[0x18];
-    void* p1B0;                         // 0x1B0
-};
 struct Object_143F16810_9
 {
     unsigned char n00;                  // 0x00
@@ -360,54 +267,6 @@ struct Object_143F16FB0
 struct Object_143F16FB0_1
 {
     void* _unk0x00[2];
-};
-struct Object_143F16FB0_11
-{
-    long long _unk0x00[5];
-};
-struct Object_143F16FB0_12
-{
-    long long _unk0x00[18];
-};
-struct Object_143F16FB0_13
-{
-    long long _unk0x00[18];
-};
-struct Object_143F16FB0_14
-{
-    long long _unk0x00[36];
-};
-struct Object_143F16FB0_16
-{
-    long long _unk0x00[6];
-};
-struct Object_143F16FB0_17
-{
-    long long _unk0x00[18];
-};
-struct Object_143F16FB0_18
-{
-    long long _unk0x00[18];
-};
-struct Object_143F16FB0_19
-{
-    long long _unk0x00[36];
-};
-struct Object_143F16FB0_2
-{
-    void* _unk0x00[6];
-};
-struct Object_143F16FB0_4
-{
-    long long _unk0x00[5];
-};
-struct Object_143F16FB0_5
-{
-    long long _unk0x00[17];
-};
-struct Object_143F16FB0_6
-{
-    long long _unk0x00[18];
 };
 struct Object_143F16FB0_7
 {
@@ -473,14 +332,6 @@ struct Object_143F16FB0_7
     int _unk0x634;
     void* _unk0x638[17];
 };
-struct Object_143F16FB0_8
-{
-    long long _unk0x00[18];
-};
-struct Object_143F16FB0_9
-{
-    long long _unk0x00[36];
-};
 struct Object_143F17A60
 {
     char _unk0x00[0x168];
@@ -513,37 +364,9 @@ struct Object_143F17C60_1
 {
     void* _unk0x00[2];
 };
-struct Object_143F17C60_10
-{
-    long long _unk0x00[5];
-};
-struct Object_143F17C60_11
-{
-    long long _unk0x00[36];
-};
-struct Object_143F17C60_12
-{
-    long long _unk0x00[5];
-};
-struct Object_143F17C60_13
-{
-    long long _unk0x00[36];
-};
 struct Object_143F17C60_2
 {
     void* _unk0x00[2];
-};
-struct Object_143F17C60_3
-{
-    void* p00;                          // 0x00
-};
-struct Object_143F17C60_4
-{
-    void* _unk0x00[6];
-};
-struct Object_143F17C60_5
-{
-    long long _unk0x00[5];
 };
 struct Object_143F17C60_6
 {
@@ -551,28 +374,10 @@ struct Object_143F17C60_6
     Object_143F17C60_6(int, int, int);
     long long _unk0x00[17];
 };
-struct Object_143F17C60_7
-{
-    long long _unk0x00[36];
-};
-struct Object_143F17C60_8
-{
-    long long _unk0x00[5];
-};
-struct Object_143F17C60_9
-{
-    long long _unk0x00[36];
-};
 struct Object_143F18350
 {
     char _unk0x00[0x168];
     unsigned char n168;                     // 0x168
-};
-struct Object_143F187C0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x8];
-    int n10;                                // 0x10
 };
 struct Object_143F187C0_1
 {
@@ -590,12 +395,6 @@ struct Object_143F187C0_1
     virtual void* Slot11();
     char _unk0x08[0x188];
     Object_141614900* p190;                 // 0x190
-};
-struct Object_143F198D0
-{
-    const void* pVtable;                    // 0x00
-    char _unk0x08[0x8];
-    char aObject[0x18];                    // 0x10
 };
 struct Object_143F19A70
 {
@@ -656,7 +455,7 @@ void sub_0000000143F1C7F0(void* pArg1, void* pArg2, int nArg3);
 void sub_0000000143F15C80(LootFilterProfilePanel* pThis, Object_143F15C80_2* pArg2)
 {
     void* pLocal1 = pArg2;
-    Object_143F15C80 tLocal2;
+    Object_140365B90 tLocal2;
     if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal2, (void*)"LootFilterProfilePanelMessage", (void*)29)))
     {
         void* pLocal3 = &pThis->n1C0;
@@ -739,53 +538,53 @@ void sub_0000000143F16120(Object_143F16120* pArg1)
                 ((Interface_143F16120*)pArg1->p190)->vf20(nLocal3);
             }
             void* pLocal4 = pArg1->p190;
-            sub_00000001416872D0((Object_1416872D0*)pLocal4, nLocal1, 0, 2);
-            sub_0000000141687270((Object_141687270*)pArg1->p190);
+            sub_00000001416872D0((Object_140533780*)pLocal4, nLocal1, 0, 2);
+            sub_0000000141687270((Object_140533780*)pArg1->p190);
             return;
         }
         unsigned char nLocal5 = sub_0000000143F1D4A0(&pArg1->n168) ? true : false;
         ((Object_143F16B60*)pArg1)->sub_0000000143F16B60(nLocal5, 0);
         unsigned char nLocal7;
-        Object_143F16120_1 tLocal6;
+        D2StringStrc tLocal6;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal6, nLocal5 ? StrGetStringByKey(blz::string_view("ProfileNoRules")) : StrGetStringByKey(blz::string_view("NoProfileSelected")), (unsigned long long)sub_0000000140335370(&nLocal7));
         void* pLocal8 = pArg1->p188;
         Object_143F16120_2 tLocal9;
         ((sub_00000001403C03E0_Pair*)(&tLocal6))->Make(&tLocal9);
-        sub_00000001415D8460((Object_1415D8460_1*)pLocal8, &tLocal9);
+        sub_00000001415D8460((Object_140533780*)pLocal8, &tLocal9);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal6));
     }
 }
 
 // 0x0000000143F16810
-void sub_0000000143F16810(Object_143F16810_8* pArg1)
+void sub_0000000143F16810(Object_1415B61E0* pArg1)
 {
     void* pLocal1 = sub_00000001406A2C30(pArg1, (void*)"EnableAll");
     Object_143F16810_2 tLocal4;
     if (pLocal1)
     {
         unsigned char nLocal2 = 1;
-        Object_143F16810_1 tLocal3;
-        *(Object_143F16810*)(&tLocal4.n28) = *(Object_143F16810*)sub_000000014035B680_Arg(&tLocal3, (void*)"ToggleAllRules", (void*)14);
-        Object_143F16810_3 tLocal5;
-        *(Object_143F16810*)(&tLocal4.nB0) = *(Object_143F16810*)sub_000000014035B680_Arg(&tLocal5, (void*)"LootFilterProfilePanelMessage", (void*)29);
-        *(Object_143F16810*)(&tLocal4.n140) = *(Object_143F16810*)(&tLocal4.n28);
-        *(Object_143F16810*)(&tLocal4.n1D0) = *(Object_143F16810*)(&tLocal4.nB0);
-        Object_143F16810_4 tLocal6;
-        sub_00000001406A3DF0((Object_1406A3DF0*)pLocal1, sub_0000000143ECF230(&tLocal6, &tLocal4.n1D0, &tLocal4.n140, &nLocal2));
+        Object_140365B90 tLocal3;
+        *(Object_143ECE520*)(&tLocal4.n28) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal3, (void*)"ToggleAllRules", (void*)14);
+        Object_140365B90 tLocal5;
+        *(Object_143ECE520*)(&tLocal4.nB0) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal5, (void*)"LootFilterProfilePanelMessage", (void*)29);
+        *(Object_143ECE520*)(&tLocal4.n140) = *(Object_143ECE520*)(&tLocal4.n28);
+        *(Object_143ECE520*)(&tLocal4.n1D0) = *(Object_143ECE520*)(&tLocal4.nB0);
+        D2WidgetMessageStrc tLocal6;
+        sub_00000001406A3DF0((Object_140533780*)pLocal1, sub_0000000143ECF230(&tLocal6, &tLocal4.n1D0, &tLocal4.n140, &nLocal2));
         sub_0000000140356B90((Object_140356B90*)(&tLocal6));
     }
     void* pLocal7 = sub_00000001406A2C30(pArg1, (void*)"DisableAll");
     if (pLocal7)
     {
         unsigned char nLocal8 = 0;
-        Object_143F16810_5 tLocal9;
-        *(Object_143F16810*)(&tLocal4.n260) = *(Object_143F16810*)sub_000000014035B680_Arg(&tLocal9, (void*)"ToggleAllRules", (void*)14);
-        Object_143F16810_6 tLocal10;
-        *(Object_143F16810*)(&tLocal4.n2E8) = *(Object_143F16810*)sub_000000014035B680_Arg(&tLocal10, (void*)"LootFilterProfilePanelMessage", (void*)29);
-        *(Object_143F16810*)(&tLocal4.n370) = *(Object_143F16810*)(&tLocal4.n260);
-        *(Object_143F16810*)(&tLocal4.n400) = *(Object_143F16810*)(&tLocal4.n2E8);
-        Object_143F16810_7 tLocal11;
-        sub_00000001406A3DF0((Object_1406A3DF0*)pLocal7, sub_0000000143ECF230(&tLocal11, &tLocal4.n400, &tLocal4.n370, &nLocal8));
+        Object_140365B90 tLocal9;
+        *(Object_143ECE520*)(&tLocal4.n260) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal9, (void*)"ToggleAllRules", (void*)14);
+        Object_140365B90 tLocal10;
+        *(Object_143ECE520*)(&tLocal4.n2E8) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal10, (void*)"LootFilterProfilePanelMessage", (void*)29);
+        *(Object_143ECE520*)(&tLocal4.n370) = *(Object_143ECE520*)(&tLocal4.n260);
+        *(Object_143ECE520*)(&tLocal4.n400) = *(Object_143ECE520*)(&tLocal4.n2E8);
+        D2WidgetMessageStrc tLocal11;
+        sub_00000001406A3DF0((Object_140533780*)pLocal7, sub_0000000143ECF230(&tLocal11, &tLocal4.n400, &tLocal4.n370, &nLocal8));
         sub_0000000140356B90((Object_140356B90*)(&tLocal11));
     }
     Object_143F16810_9 tLocal15 = {};
@@ -809,7 +608,7 @@ int sub_0000000143F16D50(Object_143F16D50* pArg1, int nArg2)
 {
     int nLocal1 = sub_0000000141614900(pArg1->p190);
     int nLocal2 = nArg2 == 0 ? nLocal1 - 1 : nLocal1 + 1;
-    Object_143FACA80* pLocal3 = (Object_143FACA80*)(&pArg1->n168);
+    Object_143FAB1A0* pLocal3 = (Object_143FAB1A0*)(&pArg1->n168);
     if (sub_0000000143FABC80(pLocal3, (unsigned char)nLocal1, (unsigned char)nLocal2))
     {
         pArg1->p190->Slot21(nLocal1);
@@ -833,54 +632,54 @@ void sub_0000000143F16FB0(Object_143F16FB0* pArg1, void* pArg2)
         void* pLocal2 = sub_000000014069E3F0(pLocal1, &tLocal3);
         void* pLocal4;
         sub_00000001415A2DF0((Object_1415A2DF0_1*)pLocal2, (Object_1415A2DF0*)(&pLocal4));
-        Object_143F16FB0_2 tLocal5;
+        Object_141692740 tLocal5;
         sub_0000000141635E90(&tLocal5);
         unsigned char nLocal7;
         void* pLocal6 = sub_0000000140335370(&nLocal7);
         void* pLocal10 = StrGetStringByKey(blz::string_view("RenameProfile"));
-        Object_143F16FB0_4 tLocal11;
+        D2StringStrc tLocal11;
         ((void*(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal11, pLocal10, (unsigned long long)pLocal6);
         Object_143F16FB0_7 tLocal13;
-        Object_143F16FB0_6 tLocal12;
-        *(Object_143F16FB0_5*)(&tLocal13.nC0) = *(Object_143F16FB0_5*)sub_000000014035B680_Arg(&tLocal12, (void*)"OpenRenameProfileDialog", (void*)23);
-        Object_143F16FB0_8 tLocal14;
-        *(Object_143F16FB0_5*)(&tLocal13.n148) = *(Object_143F16FB0_5*)sub_000000014035B680_Arg(&tLocal14, (void*)"LootFilterProfilePanelMessage", (void*)29);
-        *(Object_143F16FB0_5*)(&tLocal13.n30) = *(Object_143F16FB0_5*)(&tLocal13.nC0);
-        *(Object_143F16FB0_5*)(&tLocal13.n1D0) = *(Object_143F16FB0_5*)(&tLocal13.n148);
-        Object_143F16FB0_9 tLocal15;
-        sub_0000000141692740((Object_141692740*)(&tLocal5), &tLocal11, ((void*(*)(Object_140355A80*, Object_140355A80_3*, Object_140355A80_4*))sub_0000000140355A80)((Object_140355A80*)(&tLocal15), (Object_140355A80_3*)(&tLocal13.n1D0), (Object_140355A80_4*)(&tLocal13.n30)));
+        Object_140365B90 tLocal12;
+        *(Object_143ECE520*)(&tLocal13.nC0) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal12, (void*)"OpenRenameProfileDialog", (void*)23);
+        Object_140365B90 tLocal14;
+        *(Object_143ECE520*)(&tLocal13.n148) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal14, (void*)"LootFilterProfilePanelMessage", (void*)29);
+        *(Object_143ECE520*)(&tLocal13.n30) = *(Object_143ECE520*)(&tLocal13.nC0);
+        *(Object_143ECE520*)(&tLocal13.n1D0) = *(Object_143ECE520*)(&tLocal13.n148);
+        D2WidgetMessageStrc tLocal15;
+        sub_0000000141692740((Object_141692740*)(&tLocal5), &tLocal11, ((void*(*)(Object_140355A80*, Object_143ECE520*, Object_143ECE520*))sub_0000000140355A80)((Object_140355A80*)(&tLocal15), (Object_143ECE520*)(&tLocal13.n1D0), (Object_143ECE520*)(&tLocal13.n30)));
         sub_0000000140356B90((Object_140356B90*)(&tLocal15));
         if (!sub_0000000140336690())
         {
             unsigned char nLocal17;
             void* pLocal16 = sub_0000000140335370(&nLocal17);
             void* pLocal20 = StrGetStringByKey(blz::string_view("ShareProfile"));
-            Object_143F16FB0_11 tLocal21;
+            D2StringStrc tLocal21;
             ((void*(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal21, pLocal20, (unsigned long long)pLocal16);
-            Object_143F16FB0_12 tLocal22;
-            *(Object_143F16FB0_5*)(&tLocal13.n260) = *(Object_143F16FB0_5*)sub_000000014035B680_Arg(&tLocal22, (void*)"OpenShareProfileDialog", (void*)22);
-            Object_143F16FB0_13 tLocal23;
-            *(Object_143F16FB0_5*)(&tLocal13.n2E8) = *(Object_143F16FB0_5*)sub_000000014035B680_Arg(&tLocal23, (void*)"LootFilterProfilePanelMessage", (void*)29);
-            *(Object_143F16FB0_5*)(&tLocal13.n370) = *(Object_143F16FB0_5*)(&tLocal13.n260);
-            *(Object_143F16FB0_5*)(&tLocal13.n400) = *(Object_143F16FB0_5*)(&tLocal13.n2E8);
-            Object_143F16FB0_14 tLocal24;
-            sub_0000000141692740((Object_141692740*)(&tLocal5), &tLocal21, ((void*(*)(Object_140355A80*, Object_140355A80_3*, Object_140355A80_4*))sub_0000000140355A80)((Object_140355A80*)(&tLocal24), (Object_140355A80_3*)(&tLocal13.n400), (Object_140355A80_4*)(&tLocal13.n370)));
+            Object_140365B90 tLocal22;
+            *(Object_143ECE520*)(&tLocal13.n260) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal22, (void*)"OpenShareProfileDialog", (void*)22);
+            Object_140365B90 tLocal23;
+            *(Object_143ECE520*)(&tLocal13.n2E8) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal23, (void*)"LootFilterProfilePanelMessage", (void*)29);
+            *(Object_143ECE520*)(&tLocal13.n370) = *(Object_143ECE520*)(&tLocal13.n260);
+            *(Object_143ECE520*)(&tLocal13.n400) = *(Object_143ECE520*)(&tLocal13.n2E8);
+            D2WidgetMessageStrc tLocal24;
+            sub_0000000141692740((Object_141692740*)(&tLocal5), &tLocal21, ((void*(*)(Object_140355A80*, Object_143ECE520*, Object_143ECE520*))sub_0000000140355A80)((Object_140355A80*)(&tLocal24), (Object_143ECE520*)(&tLocal13.n400), (Object_143ECE520*)(&tLocal13.n370)));
             sub_0000000140356B90((Object_140356B90*)(&tLocal24));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal21));
         }
         unsigned char nLocal26;
         void* pLocal25 = sub_0000000140335370(&nLocal26);
         void* pLocal29 = StrGetStringByKey(blz::string_view("DeleteProfile"));
-        Object_143F16FB0_16 tLocal30;
+        Object_140348EF0 tLocal30;
         ((void*(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal30, pLocal29, (unsigned long long)pLocal25);
-        Object_143F16FB0_17 tLocal31;
-        *(Object_143F16FB0_5*)(&tLocal13.n490) = *(Object_143F16FB0_5*)sub_000000014035B680_Arg(&tLocal31, (void*)"OpenDeleteProfileDialog", (void*)23);
-        Object_143F16FB0_18 tLocal32;
-        *(Object_143F16FB0_5*)(&tLocal13.n518) = *(Object_143F16FB0_5*)sub_000000014035B680_Arg(&tLocal32, (void*)"LootFilterProfilePanelMessage", (void*)29);
-        *(Object_143F16FB0_5*)(&tLocal13.n5A0) = *(Object_143F16FB0_5*)(&tLocal13.n490);
-        *(Object_143F16FB0_5*)(&tLocal13.n630) = *(Object_143F16FB0_5*)(&tLocal13.n518);
-        Object_143F16FB0_19 tLocal33;
-        sub_0000000141692740((Object_141692740*)(&tLocal5), &tLocal30, ((void*(*)(Object_140355A80*, Object_140355A80_3*, Object_140355A80_4*))sub_0000000140355A80)((Object_140355A80*)(&tLocal33), (Object_140355A80_3*)(&tLocal13.n630), (Object_140355A80_4*)(&tLocal13.n5A0)));
+        Object_140365B90 tLocal31;
+        *(Object_143ECE520*)(&tLocal13.n490) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal31, (void*)"OpenDeleteProfileDialog", (void*)23);
+        Object_140365B90 tLocal32;
+        *(Object_143ECE520*)(&tLocal13.n518) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal32, (void*)"LootFilterProfilePanelMessage", (void*)29);
+        *(Object_143ECE520*)(&tLocal13.n5A0) = *(Object_143ECE520*)(&tLocal13.n490);
+        *(Object_143ECE520*)(&tLocal13.n630) = *(Object_143ECE520*)(&tLocal13.n518);
+        D2WidgetMessageStrc tLocal33;
+        sub_0000000141692740((Object_141692740*)(&tLocal5), &tLocal30, ((void*(*)(Object_140355A80*, Object_143ECE520*, Object_143ECE520*))sub_0000000140355A80)((Object_140355A80*)(&tLocal33), (Object_143ECE520*)(&tLocal13.n630), (Object_143ECE520*)(&tLocal13.n5A0)));
         sub_0000000140356B90((Object_140356B90*)(&tLocal33));
         void* pLocal34 = pLocal4;
         void* pLocal35 = &tLocal13;
@@ -905,7 +704,7 @@ void sub_0000000143F174C0(void* pArg1, void* pArg2)
 // 0x0000000143F17A60
 void sub_0000000143F17A60(Object_143F17A60* pArg1, void* pArg2)
 {
-    sub_0000000143FABD40((Object_143FABD40*)(&pArg1->n168));
+    sub_0000000143FABD40((Object_143FAB1A0*)(&pArg1->n168));
 }
 
 // 0x0000000143F17A90
@@ -929,7 +728,7 @@ void sub_0000000143F17A90(Object_143F17A90* pArg1, void* pArg2)
 // 0x0000000143F17B60
 void sub_0000000143F17B60(Object_143F17B60* pArg1, void* pArg2)
 {
-    Object_1415A2C20* pLocal1 = (Object_1415A2C20*)sub_000000014168BDA0(pArg1->p190);
+    Object_140533780* pLocal1 = (Object_140533780*)sub_000000014168BDA0(pArg1->p190);
     if (pLocal1)
     {
         Object_14074C0B0* pLocal2 = (Object_14074C0B0*)sub_000000014074ADB0(pLocal1, (void*)"EnableRuleToggle");
@@ -938,7 +737,7 @@ void sub_0000000143F17B60(Object_143F17B60* pArg1, void* pArg2)
             unsigned char nLocal3 = sub_00000001415A2C20(pLocal1);
             bool bLocal4 = sub_000000014074C0B0(pLocal2);
             void* pLocal5 = &pArg1->n168;
-            sub_0000000143FABBD0((Object_143FACA80*)pLocal5, nLocal3, bLocal4);
+            sub_0000000143FABBD0((Object_143FAB1A0*)pLocal5, nLocal3, bLocal4);
         }
     }
 }
@@ -952,7 +751,7 @@ int sub_0000000143F17C30(void* pArg1, void* pArg2)
 // 0x0000000143F17C60
 void sub_0000000143F17C60(Object_143F17C60* pArg1, void* pArg2)
 {
-    void* pLocal1 = ((void*(*)(Object_14168BDA0*))sub_000000014168BDA0)((Object_14168BDA0*)pArg1->p190);
+    void* pLocal1 = ((void*(*)(Object_140533780*))sub_000000014168BDA0)((Object_140533780*)pArg1->p190);
     if (pLocal1)
     {
         void* pLocal2 = FindDescendant((Widget*)pLocal1, "RuleOptions");
@@ -971,19 +770,19 @@ void sub_0000000143F17C60(Object_143F17C60* pArg1, void* pArg2)
             void* pLocal9;
             pLocal5 = sub_00000001415A2DF0((Object_1415A2DF0_1*)pLocal7, (Object_1415A2DF0*)(&pLocal9));
         }
-        Object_143F17C60_3* pLocal10 = (Object_143F17C60_3*)pLocal5;
+        Object_143ED5480_2* pLocal10 = (Object_143ED5480_2*)pLocal5;
         void* pLocal11 = pLocal10->p00;
-        Object_143F17C60_4 tLocal12;
+        Object_141692740 tLocal12;
         sub_0000000141635E90(&tLocal12);
         if (!sub_0000000140336790())
         {
             unsigned char nLocal14;
             void* pLocal13 = sub_0000000140335370(&nLocal14);
             void* pLocal15 = StrGetStringByKey(blz::string_view("EditRule"));
-            Object_143F17C60_5 tLocal16;
+            D2StringStrc tLocal16;
             ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal16, pLocal15, (unsigned long long)pLocal13);
-            int nLocal17 = sub_00000001415A2C20((Object_1415A2C20*)pLocal1);
-            Object_143F17C60_7 tLocal18;
+            int nLocal17 = sub_00000001415A2C20((Object_140533780*)pLocal1);
+            D2WidgetMessageStrc tLocal18;
             ((void(*)(Object_141692740*, void*, void*))sub_0000000141692740)((Object_141692740*)(&tLocal12), &tLocal16, ((void*(*)(void*, Object_143F17C60_6, Object_143F17C60_6, void*))sub_0000000143F148C0)(&tLocal18, By_17C60::sub_000000014035B680_Arg((void*)"LootFilterProfilePanelMessage", (void*)29), By_17C60::sub_000000014035B680_Arg((void*)"OpenEditRulePanel", (void*)17), &nLocal17));
             ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal18));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal16));
@@ -991,28 +790,28 @@ void sub_0000000143F17C60(Object_143F17C60* pArg1, void* pArg2)
         unsigned char nLocal20;
         void* pLocal19 = sub_0000000140335370(&nLocal20);
         void* pLocal21 = StrGetStringByKey(blz::string_view("RenameRule"));
-        Object_143F17C60_8 tLocal22;
+        D2StringStrc tLocal22;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal22, pLocal21, (unsigned long long)pLocal19);
-        int nLocal23 = sub_00000001415A2C20((Object_1415A2C20*)pLocal1);
-        Object_143F17C60_9 tLocal24;
+        int nLocal23 = sub_00000001415A2C20((Object_140533780*)pLocal1);
+        D2WidgetMessageStrc tLocal24;
         ((void(*)(Object_141692740*, void*, void*))sub_0000000141692740)((Object_141692740*)(&tLocal12), &tLocal22, ((void*(*)(void*, Object_143F17C60_6, Object_143F17C60_6, void*))sub_0000000143F148C0)(&tLocal24, By_17C60::sub_000000014035B680_Arg((void*)"LootFilterProfilePanelMessage", (void*)29), By_17C60::sub_000000014035B680_Arg((void*)"OpenRenameRuleDialog", (void*)20), &nLocal23));
         ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal24));
         unsigned char nLocal26;
         void* pLocal25 = sub_0000000140335370(&nLocal26);
         void* pLocal27 = StrGetStringByKey(blz::string_view("CopyRule"));
-        Object_143F17C60_10 tLocal28;
+        D2StringStrc tLocal28;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal28, pLocal27, (unsigned long long)pLocal25);
-        int nLocal29 = sub_00000001415A2C20((Object_1415A2C20*)pLocal1);
-        Object_143F17C60_11 tLocal30;
+        int nLocal29 = sub_00000001415A2C20((Object_140533780*)pLocal1);
+        D2WidgetMessageStrc tLocal30;
         ((void(*)(Object_141692740*, void*, void*))sub_0000000141692740)((Object_141692740*)(&tLocal12), &tLocal28, ((void*(*)(void*, Object_143F17C60_6, Object_143F17C60_6, void*))sub_0000000143F148C0)(&tLocal30, By_17C60::sub_000000014035B680_Arg((void*)"LootFilterProfilePanelMessage", (void*)29), By_17C60::sub_000000014035B680_Arg((void*)"OpenCopyRuleDialog", (void*)18), &nLocal29));
         ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal30));
         unsigned char nLocal32;
         void* pLocal31 = sub_0000000140335370(&nLocal32);
         void* pLocal33 = StrGetStringByKey(blz::string_view("DeleteRule"));
-        Object_143F17C60_12 tLocal34;
+        D2StringStrc tLocal34;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal34, pLocal33, (unsigned long long)pLocal31);
-        int nLocal35 = sub_00000001415A2C20((Object_1415A2C20*)pLocal1);
-        Object_143F17C60_13 tLocal36;
+        int nLocal35 = sub_00000001415A2C20((Object_140533780*)pLocal1);
+        D2WidgetMessageStrc tLocal36;
         ((void(*)(Object_141692740*, void*, void*))sub_0000000141692740)((Object_141692740*)(&tLocal12), &tLocal34, ((void*(*)(void*, Object_143F17C60_6, Object_143F17C60_6, void*))sub_0000000143F148C0)(&tLocal36, By_17C60::sub_000000014035B680_Arg((void*)"LootFilterProfilePanelMessage", (void*)29), By_17C60::sub_000000014035B680_Arg((void*)"OpenDeleteRuleDialog", (void*)20), &nLocal35));
         ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal36));
         unsigned char nLocal37;
@@ -1029,7 +828,7 @@ void sub_0000000143F18350(Object_143F18350* pArg1, void* pArg2)
 {
     unsigned char nLocal1 = *(unsigned char*)sub_0000000143EEB550(pArg2);
     void* pLocal2 = &pArg1->n168;
-    sub_0000000143FABFC0((Object_143FACA80*)pLocal2, nLocal1);
+    sub_0000000143FABFC0((Object_143FAB1A0*)pLocal2, nLocal1);
 }
 
 // 0x0000000143F183A0
@@ -1045,24 +844,24 @@ void sub_0000000143F183A0(void* pArg1, void* pArg2)
 }
 
 // 0x0000000143F187C0
-void* sub_0000000143F187C0(Object_143F187C0* pArg1, Object_143F187C0_1* pArg2)
+void* sub_0000000143F187C0(Object_143EDED40* pArg1, Object_143F187C0_1* pArg2)
 {
     sub_0000000141633680(pArg1, pArg2->Slot11());
     pArg1->p00 = g_00000001489BE7A8;
-    pArg1->n10 = -1;
+    (*(int*)&pArg1->n10) = -1;
     if (pArg2 && pArg2->p190)
-        pArg1->n10 = sub_0000000141614900(pArg2->p190);
+        (*(int*)&pArg1->n10) = sub_0000000141614900(pArg2->p190);
     return pArg1;
 }
 
 // 0x0000000143F198D0
-void* sub_0000000143F198D0(Object_143F198D0* pThis, void* pArg2)
+void* sub_0000000143F198D0(Object_1403430F0* pThis, void* pArg2)
 {
     sub_0000000140345250(pThis);
     pThis->pVtable = g_00000001489BECF8;
     void* pObject = operator new(0x18, pThis->aObject);
     void* pFrom = *sub_0000000143F1AFE0(pArg2);
-    sub_0000000143F187C0((Object_143F187C0*)pObject, (Object_143F187C0_1*)pFrom);
+    sub_0000000143F187C0((Object_143EDED40*)pObject, (Object_143F187C0_1*)pFrom);
     return pThis;
 }
 

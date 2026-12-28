@@ -8,6 +8,7 @@
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
@@ -21,22 +22,13 @@ struct Extra2_1408472F0;
 struct Extra3_1408472F0;
 struct Object_140356B90;
 struct Object_14038FF10;
-struct Object_1406999A0;
 struct Object_14069E330;
-struct Object_1406A3E30;
-struct Object_1408457E0;
 struct Object_140845890;
-struct Object_140845890_1;
 struct Object_140845890_2;
 struct Object_140845890_3;
-struct Object_140845C00;
-struct Object_140845CB0;
 struct Object_140845CB0_1;
-struct Object_140845CB0_2;
 struct Object_140847390;
 struct Object_140847840;
-struct Object_140847840_1;
-struct Object_140847870;
 struct Text10;
 struct Text12;
 struct Text14;
@@ -75,23 +67,12 @@ struct Object_140356B90
 {
     char _unk0x00[0x120];
 };
-struct Object_1408457E0
-{
-    char _unk0x00[0x168];
-    int a168[20];
-    int n1B8;                           // 0x1B8
-};
 struct Object_140845890
 {
     char _unk0x00[0x10];
     int n10;                                // 0x10
     char _unk0x14[0x4];
     unsigned char n18;                      // 0x18
-};
-struct Object_140845890_1
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                      // 0x88
 };
 struct Object_140845890_2
 {
@@ -101,30 +82,9 @@ struct Object_140845890_3
 {
     char _unk0x00[0x90];
 };
-struct Object_140845C00
-{
-    char _unk0x00[0x168];
-    int an168[1];                           // 0x168
-    char _unk0x16C[0x1C];
-    int n188;                               // 0x188
-};
-struct Object_140845CB0
-{
-    char _unk0x00[0x168];
-    int an168[1];                           // 0x168
-    char _unk0x16C[0x1C];
-    int n188;                               // 0x188
-    char _unk0x18C[0x2C];
-    int n1B8;                               // 0x1B8
-};
 struct Object_140845CB0_1
 {
     int n00;                                // 0x00
-    int n04;                                // 0x04
-};
-struct Object_140845CB0_2
-{
-    char _unk0x00[0x4];
     int n04;                                // 0x04
 };
 struct Object_140847390
@@ -150,16 +110,6 @@ struct Object_140847840
 {
     void* _unk0x00[2];
 };
-struct Object_140847840_1
-{
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-};
-struct Object_140847870
-{
-    char _unk0x00[0x1A8];
-    bool b1A8;                              // 0x1A8
-};
 struct TypeField
 {
     const char* szName;                     // 0x00
@@ -180,9 +130,6 @@ struct sub_00000001408474B0
 extern char g_0000000145C997F8[];   // 0x0000000145C997F8
 
 
-
-
-
 // 0x0000000140845530
 void* sub_0000000140845530()
 {
@@ -199,7 +146,7 @@ void* sub_0000000140845530()
 }
 
 // 0x00000001408457E0
-void* sub_00000001408457E0(Object_1408457E0* pArg1)
+void* sub_00000001408457E0(Object_140533780* pArg1)
 {
     return pArg1->n1B8 != -1 ? sub_000000014158F7B0(pArg1->a168[pArg1->n1B8]) : 0;
 }
@@ -207,13 +154,13 @@ void* sub_00000001408457E0(Object_1408457E0* pArg1)
 // 0x0000000140845840
 void sub_0000000140845840(void* pArg1, int nArg2)
 {
-    int nLocal1 = sub_0000000140845C00((Object_140845C00*)pArg1, nArg2);
+    int nLocal1 = sub_0000000140845C00((Object_140533780*)pArg1, nArg2);
     if (nLocal1 != -1)
-        sub_0000000140845CB0((Object_140845CB0*)pArg1, nLocal1, 1);
+        sub_0000000140845CB0((Object_140533780*)pArg1, nLocal1, 1);
 }
 
 // 0x0000000140845890
-void sub_0000000140845890(UISwitcherPanel* pThis, Object_140845890_1* pArg2)
+void sub_0000000140845890(UISwitcherPanel* pThis, Object_14069B370* pArg2)
 {
     Object_140845890* pLocal1 = (Object_140845890*)sub_0000000140699530(pArg2);
     unsigned char nLocal2 = 0;
@@ -221,7 +168,7 @@ void sub_0000000140845890(UISwitcherPanel* pThis, Object_140845890_1* pArg2)
     Object_140845890_2 tLocal4;
     if (sub_00000001403670A0(pLocal3, sub_000000014035B680_Arg(&tLocal4, (void*)"ControllerActionBegin", (void*)21)) && !sub_000000014158EA50())
     {
-        bool bLocal5 = sub_0000000140847870((Object_140847870*)sub_000000014158F8B0());
+        bool bLocal5 = sub_0000000140847870((Object_140533650*)sub_000000014158F8B0());
         switch (pLocal1->n10)
         {
         case 9:
@@ -238,14 +185,14 @@ void sub_0000000140845890(UISwitcherPanel* pThis, Object_140845890_1* pArg2)
         case 19:
             if (!bLocal5 && !pLocal1->n18)
             {
-                sub_0000000140845CB0((Object_140845CB0*)pThis, pThis->n1B8 > 0 ? pThis->n1B8 - 1 : (int)pThis->m_panelsCount - 1, 0);
+                sub_0000000140845CB0((Object_140533780*)pThis, pThis->n1B8 > 0 ? pThis->n1B8 - 1 : (int)pThis->m_panelsCount - 1, 0);
                 nLocal2 = 1;
             }
             break;
         case 20:
             if (!bLocal5 && !pLocal1->n18)
             {
-                sub_0000000140845CB0((Object_140845CB0*)pThis, pThis->n1B8 < (int)pThis->m_panelsCount ? pThis->n1B8 + 1 : 0, 1);
+                sub_0000000140845CB0((Object_140533780*)pThis, pThis->n1B8 < (int)pThis->m_panelsCount ? pThis->n1B8 + 1 : 0, 1);
                 nLocal2 = 1;
             }
         }
@@ -256,7 +203,7 @@ void sub_0000000140845890(UISwitcherPanel* pThis, Object_140845890_1* pArg2)
         Object_140845890_3 tLocal9;
         if (sub_00000001403670A0(pLocal8, sub_000000014035B680_Arg(&tLocal9, (void*)"LeftMouseButtonDown", (void*)19)))
         {
-            D2UIWidgetStrc* pLocal10 = (D2UIWidgetStrc*)sub_00000001408457E0((Object_1408457E0*)pThis);
+            D2UIWidgetStrc* pLocal10 = (D2UIWidgetStrc*)sub_00000001408457E0((Object_140533780*)pThis);
             if (pLocal10 && sub_00000001415B5DA0(pLocal10))
                 sub_00000001415B5F80(pLocal10);
         }
@@ -270,12 +217,12 @@ void sub_0000000140845890(UISwitcherPanel* pThis, Object_140845890_1* pArg2)
 }
 
 // 0x0000000140845C00
-int sub_0000000140845C00(Object_140845C00* pArg1, int nArg2)
+int sub_0000000140845C00(Object_140533780* pArg1, int nArg2)
 {
     int nLocal1 = -1;
     for (int nLocal2 = 0; nLocal2 < pArg1->n188; ++nLocal2)
     {
-        if (pArg1->an168[nLocal2] == nArg2)
+        if (pArg1->a168[nLocal2] == nArg2)
         {
             nLocal1 = nLocal2;
             break;
@@ -287,21 +234,21 @@ int sub_0000000140845C00(Object_140845C00* pArg1, int nArg2)
 // 0x0000000140845C70
 int sub_0000000140845C70(UISwitcherPanel* pThis)
 {
-    int nLocal1 = sub_0000000140845C00((Object_140845C00*)pThis, pThis->n1B0);
+    int nLocal1 = sub_0000000140845C00((Object_140533780*)pThis, pThis->n1B0);
     if (nLocal1 == -1)
         nLocal1 = 0;
     return nLocal1;
 }
 
 // 0x0000000140845CB0
-void sub_0000000140845CB0(Object_140845CB0* pArg1, int nArg2, unsigned char nArg3)
+void sub_0000000140845CB0(Object_140533780* pArg1, int nArg2, unsigned char nArg3)
 {
     if (pArg1->n1B8 != -1)
     {
-        D2UIWidgetStrc* pLocal1 = (D2UIWidgetStrc*)sub_00000001408457E0((Object_1408457E0*)pArg1);
+        D2UIWidgetStrc* pLocal1 = (D2UIWidgetStrc*)sub_00000001408457E0((Object_140533780*)pArg1);
         if (pLocal1)
             sub_00000001415B5FB0(pLocal1);
-        sub_00000001404035E0(pArg1->an168[pArg1->n1B8], 0);
+        sub_00000001404035E0(pArg1->a168[pArg1->n1B8], 0);
         pArg1->n1B8 = -1;
     }
     if (nArg2 != -1)
@@ -311,20 +258,20 @@ void sub_0000000140845CB0(Object_140845CB0* pArg1, int nArg2, unsigned char nArg
             int nLocal3 = (nArg2 + (nArg3 ? nLocal2 : -nLocal2)) % pArg1->n188;
             if (nLocal3 < 0)
                 nLocal3 += pArg1->n188;
-            if (sub_00000001408460B0(pArg1->an168[nLocal3]))
+            if (sub_00000001408460B0(pArg1->a168[nLocal3]))
             {
                 pArg1->n1B8 = nLocal3;
-                sub_00000001404035B0(pArg1->an168[pArg1->n1B8], 0);
-                Object_14069E330* pLocal4 = (Object_14069E330*)sub_00000001408457E0((Object_1408457E0*)pArg1);
+                sub_00000001404035B0(pArg1->a168[pArg1->n1B8], 0);
+                Object_14069E330* pLocal4 = (Object_14069E330*)sub_00000001408457E0((Object_140533780*)pArg1);
                 if (pLocal4)
                 {
-                    if (pArg1->an168[pArg1->n1B8] == 1)
+                    if (pArg1->a168[pArg1->n1B8] == 1)
                     {
                         float fLocal5 = (float)(-sub_0000000140847840(pLocal4) / 2);
                         Object_140845CB0_1 tLocal6;
                         tLocal6.n00 = (int)(fLocal5 * sub_000000014069E330(pLocal4));
                         void* pLocal7;
-                        tLocal6.n04 = ((Object_140845CB0_2*)sub_0000000140728570(pLocal4, &pLocal7))->n04;
+                        tLocal6.n04 = ((D2PointStrc*)sub_0000000140728570(pLocal4, &pLocal7))->nY;
                         sub_00000001415B0AE0(pLocal4, &tLocal6);
                     }
                     if (sub_000000014038FF10((Object_14038FF10*)pLocal4))
@@ -342,13 +289,13 @@ void sub_0000000140845CB0(Object_140845CB0* pArg1, int nArg2, unsigned char nArg
         UISystem::Broadcast(sub_0000000140390D80(pLocal10, (void*)"MessageLogPanel"));
         sub_0000000140356B90(&tLocal9);
     }
-    Object_1406999A0* pLocal11 = (Object_1406999A0*)sub_0000000140699590((void*)"ControllerOverlay");
+    Object_140533780* pLocal11 = (Object_140533780*)sub_0000000140699590((void*)"ControllerOverlay");
     if (pLocal11)
     {
-        if (pArg1->n1B8 != -1 && pArg1->an168[pArg1->n1B8] == 30)
+        if (pArg1->n1B8 != -1 && pArg1->a168[pArg1->n1B8] == 30)
             sub_00000001406999A0(pLocal11);
         else
-            sub_00000001406A3E30((Object_1406A3E30*)pLocal11);
+            sub_00000001406A3E30((Object_140533780*)pLocal11);
     }
     D2UIManagerStrc* pLocal12 = sub_000000014158F8B0();
     sub_00000001415CD220(pLocal12, 1);
@@ -396,11 +343,11 @@ void* sub_0000000140847390(UISwitcherPanel* pThis, void* pArg2, void* pArg3)
 int sub_0000000140847840(void* pArg1)
 {
     Object_140847840 tLocal1;
-    return ((Object_140847840_1*)GetRect(pArg1, &tLocal1))->n08;
+    return ((Object_14069E540_1*)GetRect(pArg1, &tLocal1))->n08;
 }
 
 // 0x0000000140847870
-bool sub_0000000140847870(Object_140847870* pArg1)
+bool sub_0000000140847870(Object_140533650* pArg1)
 {
     return pArg1->b1A8;
 }

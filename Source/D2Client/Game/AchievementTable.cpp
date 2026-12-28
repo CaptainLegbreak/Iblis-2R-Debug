@@ -8,30 +8,21 @@
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/GamePrivate.h"
+#include "D2Client/Types.h"
 
 
 struct D2InventoryStrc;
 struct Element_1403B01F0;
 struct Object_1403ACCE0;
 struct Object_1403ACCE0_1;
-struct Object_1403ACE50;
-struct Object_1403ACE50_1;
 struct Object_1403AD3D0;
-struct Object_1403AED20;
-struct Object_1403AF8E0;
-struct Object_1403B0060;
 struct Object_1403B0060_1;
 struct Object_1403B0120;
 struct Object_1403B0120_1;
 struct Object_1403B0160;
 struct Object_1403B0160_1;
-struct Object_1403B01A0;
-struct Object_1403B1310;
-struct Object_1403B1580;
 struct Object_1403B1960;
 struct Object_1403B1960_1;
-struct Object_1403B1B50;
-struct Object_1403B1B50_1;
 struct Vector_1403B01F0;
 
 enum class Byte : unsigned char {};
@@ -46,39 +37,11 @@ struct Object_1403ACCE0_1
     char _unk0x00[0x68];
     int a68[1];
 };
-struct Object_1403ACE50
-{
-    void* _unk0x00[38];
-    int _unk0x130;
-    int n134;                           // 0x134
-    void* _unk0x138[1];
-};
-struct Object_1403ACE50_1
-{
-    char _unk0x00[0x3];
-    unsigned char n03;                  // 0x03
-};
 struct Object_1403AD3D0
 {
     UNIT* p00;                              // 0x00
     int n08;                                // 0x08
     int n0C;                                // 0x0C
-};
-struct Object_1403AED20
-{
-    long long n00;                          // 0x00
-    long long n08;                          // 0x08
-    long long n10;                          // 0x10
-};
-struct Object_1403AF8E0
-{
-    char _unk0x00[0x30];
-};
-struct Object_1403B0060
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x27];
-    void* p28;                          // 0x28
 };
 struct Object_1403B0060_1
 {
@@ -102,20 +65,6 @@ struct Object_1403B0160_1
 {
     unsigned char n00;                      // 0x00
 };
-struct Object_1403B01A0
-{
-    char _unk0x00[0x28];
-    void* p28;                              // 0x28
-};
-struct Object_1403B1310
-{
-    char _unk0x00[0x568];
-    unsigned char n568;                     // 0x568
-};
-struct Object_1403B1580
-{
-    unsigned char n00;                  // 0x00
-};
 struct Object_1403B1960
 {
     char _unk0x00[0x30];
@@ -126,15 +75,6 @@ struct Object_1403B1960_1
     unsigned long long n08;                 // 0x08
     long long n10;                          // 0x10
 };
-struct Object_1403B1B50
-{
-    char _unk0x00[0x30];
-};
-struct Object_1403B1B50_1
-{
-    Object_1403B1B50* p00;                  // 0x00
-    unsigned long long n08;                 // 0x08
-};
 struct Vector_1403B01F0
 {
     Element_1403B01F0& operator[](unsigned long long);   // 0x00000001403B01F0
@@ -144,9 +84,6 @@ struct Vector_1403B01F0
 extern unsigned char g_0000000149D30198;   // 0x0000000149D30198
 extern unsigned short g_0000000149D3019C;   // 0x0000000149D3019C
 // iblis: differs this file reads it as another type
-
-
-
 
 
 // 0x00000001403AC930
@@ -261,9 +198,9 @@ void sub_00000001403ACE50(int nArg1, unsigned char nArg2)
     int nLocal2 = 0;
     for (; nLocal2 < 27; ++nLocal2)
     {
-        Object_1403ACE50 tLocal4;
+        Object_14036CC60 tLocal4;
         sub_00000001405784B0(aLocal3[nLocal2], &tLocal4);
-        Object_1403ACE50_1* pLocal5 = (Object_1403ACE50_1*)sub_000000014065CA70(aLocal3[nLocal2]);
+        Object_14065CA70* pLocal5 = (Object_14065CA70*)sub_000000014065CA70(aLocal3[nLocal2]);
         if (tLocal4.n134 == 1 || (!tLocal4.n134 && pLocal5->n03 == nArg2))
         {
             ++nLocal1;
@@ -453,10 +390,10 @@ void sub_00000001403ADEF0(void* pArg1, void* pArg2)
 }
 
 // 0x00000001403AED20
-void sub_00000001403AED20(Object_1403AED20* pArg1, short* pArg2)
+void sub_00000001403AED20(Object_14034D040* pArg1, short* pArg2)
 {
     bcDebugArgs::AppendPrefix(pArg1);
-    sub_0000000143777810((void*)(pArg1->n00 + pArg1->n10), (void*)(pArg1->n08 - pArg1->n10), *pArg2);
+    sub_0000000143777810((void*)((*(long long*)&pArg1->p00) + pArg1->n10), (void*)(pArg1->n08 - pArg1->n10), *pArg2);
     bcDebugArgs::UpdateStrLen(pArg1);
 }
 
@@ -472,7 +409,7 @@ void* sub_00000001403AF8E0(Object_1403AF8E0* pArg1, void* pArg2, void* pArg3)
 {
     for (; pArg1 != pArg2; pArg1 = pArg1 + 1)
     {
-        if (sub_00000001403B01A0((Object_1403B01A0*)pArg1, (void**)pArg3))
+        if (sub_00000001403B01A0((Object_1403AF8E0*)pArg1, (void**)pArg3))
         {
             break;
         }
@@ -503,13 +440,13 @@ void* sub_00000001403B0160(Object_1403B0160* pArg1, Object_1403B0160_1* pArg2)
 }
 
 // 0x00000001403B01A0
-bool sub_00000001403B01A0(Object_1403B01A0* pArg1, void** pArg2)
+bool sub_00000001403B01A0(Object_1403AF8E0* pArg1, void** pArg2)
 {
     return *pArg2 == pArg1->p28;
 }
 
 // 0x00000001403B1310
-void* sub_00000001403B1310(Object_1403B1310* pArg1)
+void* sub_00000001403B1310(Object_140390B90* pArg1)
 {
     return &pArg1->n568;
 }
@@ -523,7 +460,7 @@ void* sub_00000001403B1580(Object_1403B1580* pArg1, void* pArg2)
     if (pLocal3 != sub_00000001403B1920(&pArg1->n00))
     {
         void* pLocal4 = pArg1;
-        return sub_00000001403B1B50((Object_1403B1B50_1*)pLocal4, (Object_1403B1B50*)pLocal3);
+        return sub_00000001403B1B50((Object_1403B1580*)pLocal4, (Object_1403B0060*)pLocal3);
     }
 }
 
@@ -548,12 +485,12 @@ void sub_00000001403B1960(Object_1403B1960_1* pArg1, void* pArg2)
 }
 
 // 0x00000001403B1B50
-void* sub_00000001403B1B50(Object_1403B1B50_1* pArg1, Object_1403B1B50* pArg2)
+void* sub_00000001403B1B50(Object_1403B1580* pArg1, Object_1403B0060* pArg2)
 {
 #line 692 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\vector.h"
-    BC_ASSERT_TEXT(pArg2 - pArg1->p00 < pArg1->n08, "uintptr_t(position - m_elements) < m_size");
-    Object_1403B1B50* pLocal1 = pArg2;
-    Object_1403B1B50* pLocal2 = (Object_1403B1B50*)((char*)(&pArg1->p00[pArg1->n08]) - 48);
+    BC_ASSERT_TEXT(pArg2 - (*(Object_1403B0060 **)&pArg1->n00) < pArg1->n08, "uintptr_t(position - m_elements) < m_size");
+    Object_1403B0060* pLocal1 = pArg2;
+    Object_1403B0060* pLocal2 = (Object_1403B0060*)((char*)(&(*(Object_1403B0060 **)&pArg1->n00)[pArg1->n08]) - 48);
     if (pLocal1 != pLocal2)
         sub_00000001403B0060((Object_1403B0060*)pLocal1, (Object_1403B0060_1*)(sub_00000001403AF960(pLocal2)));
     --pArg1->n08;

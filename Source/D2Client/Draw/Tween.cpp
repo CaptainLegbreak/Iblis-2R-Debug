@@ -4,24 +4,14 @@
 // iblis: std:c++17
 #include "bc/assert.h"
 #include "D2Client/DrawPrivate.h"
+#include "D2Client/Types.h"
 
 
-struct Object_140381DA0;
-struct Object_140381DA0_1;
-struct Object_1403BE340;
-struct Object_1403BE340_1;
 struct Object_14068CD10;
 struct Object_14068CD10_1;
 struct Object_14068CE50;
 struct Object_14068D0B0;
-struct Object_14068D0B0_1;
-struct Object_14068D190;
-struct Object_14068D190_1;
-struct Object_14068D190_2;
-struct Object_14068D440;
-struct Object_14068D440_1;
 struct sub_000000014068CC60_Object;
-struct sub_000000014068CC60_Object_in8CC90;
 
 
 struct Object_14068CD10
@@ -50,59 +40,19 @@ struct Object_14068CE50
 };
 struct Object_14068D0B0
 {
-    int n00;                            // 0x00
-    char _unk0x04[0xC];
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-};
-struct Object_14068D0B0_1
-{
-    float f00;                          // 0x00
-};
-struct Object_14068D190
-{
-    void* p00;                          // 0x00
-};
-struct Object_14068D190_1
-{
-    char _unk0x00[0x4];
-    int n04;                            // 0x04
-    float f08;                          // 0x08
-    float f0C;                          // 0x0C
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-    int n20;                            // 0x20
-    float f24;                          // 0x24
-};
-struct Object_14068D190_2
-{
-    float f00;                          // 0x00
-};
-struct Object_14068D440
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x4];
-    float f08;                          // 0x08
-    float f0C;                          // 0x0C
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-    char _unk0x20[0x4];
-    float f24;                          // 0x24
-};
-struct Object_14068D440_1
-{
-    float f00;                          // 0x00
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    float f08;                              // 0x08
+    float f0C;                              // 0x0C
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
+    int n20;                                // 0x20
+    float f24;                              // 0x24
 };
 struct sub_000000014068CC60_Object
 {
     char _unk0x00[0x24];
     float fField24;                                  // +0x24
-};
-struct sub_000000014068CC60_Object_in8CC90
-{
-    char _unk0x00[0x10];
-    void* p10;                              // 0x10
-    void* p18;                              // 0x18
 };
 
 extern void* g_0000000145C6CDA8;   // 0x0000000145C6CDA8
@@ -111,13 +61,12 @@ extern void* g_0000000149E89A08;   // 0x0000000149E89A08
 extern void* g_0000000149E89A10;   // 0x0000000149E89A10
 
 
-
 static float sub_000000014068CEF0(float fArg1);
 static float sub_000000014068CF10(float fArg1);
 static float sub_000000014068D0B0(Object_14068D0B0* pArg1);
-static void sub_000000014068D190(Object_14068D190_1* pArg1);
+static void sub_000000014068D190(Object_14068D0B0* pArg1);
 static float sub_000000014068D3C0(int nArg1, float fArg2, float fArg3, float fArg4);
-static void sub_000000014068D440(Object_14068D440* pArg1, unsigned char nArg2);
+static void sub_000000014068D440(Object_14068D0B0* pArg1, unsigned char nArg2);
 
 extern "C" float cbrtf(float);
 extern "C" float sqrtf(float);
@@ -125,22 +74,22 @@ extern "C" float sqrtf(float);
 // 0x000000014068CC60
 float sub_000000014068CC60(sub_000000014068CC60_Object* pObject)
 {
-    sub_000000014068D190((Object_14068D190_1*)pObject);
+    sub_000000014068D190((Object_14068D0B0*)pObject);
     return pObject->fField24;
 }
 
 // 0x000000014068CC90
 bool sub_000000014068CC90(sub_000000014068CC60_Object* pArg1)
 {
-    sub_000000014068D190((Object_14068D190_1*)((sub_000000014068CC60_Object_in8CC90*)pArg1));
-    return ((bool(*)(void*, void*))sub_0000000140388CB0)(((sub_000000014068CC60_Object_in8CC90*)pArg1)->p10, ((sub_000000014068CC60_Object_in8CC90*)pArg1)->p18);
+    sub_000000014068D190((Object_14068D0B0*)((Object_14068D0B0*)pArg1));
+    return ((bool(*)(void*, void*))sub_0000000140388CB0)(((Object_14068D0B0*)pArg1)->p10, ((Object_14068D0B0*)pArg1)->p18);
 }
 
 // 0x000000014068CCD0
 void sub_000000014068CCD0(sub_000000014068CC60_Object* pArg1, unsigned char nArg2)
 {
-    sub_000000014068D190((Object_14068D190_1*)pArg1);
-    sub_000000014068D440((Object_14068D440*)pArg1, nArg2);
+    sub_000000014068D190((Object_14068D0B0*)pArg1);
+    sub_000000014068D440((Object_14068D0B0*)pArg1, nArg2);
 }
 
 // 0x000000014068CD10
@@ -232,12 +181,12 @@ static float sub_000000014068D0B0(Object_14068D0B0* pArg1)
     float fLocal1 = (float)(long long)sub_000000014068DBC0(pArg1->p10) / (float)(long long)sub_000000014068DBC0(pArg1->p18);
     float fLocal2 = 1.0f;
     float fLocal3 = 0.0f;
-    fLocal1 = ((Object_14068D0B0_1*)sub_0000000140539080(&fLocal1, &fLocal3, &fLocal2))->f00;
+    fLocal1 = ((Object_14073BA90*)sub_0000000140539080(&fLocal1, &fLocal3, &fLocal2))->f00;
     return sub_000000014068CF30(pArg1->n00, fLocal1);
 }
 
 // 0x000000014068D190
-static void sub_000000014068D190(Object_14068D190_1* pArg1)
+static void sub_000000014068D190(Object_14068D0B0* pArg1)
 {
     int nLocal1 = PrismGetFrameCount();
     void* pLocal2 = g_0000000149E89A10;
@@ -247,7 +196,7 @@ static void sub_000000014068D190(Object_14068D190_1* pArg1)
         void* pLocal3 = sub_00000001403EE5A0();
         void* pLocal4 = sub_00000001403622E0((void*)100);
         void* pLocal5 = sub_000000014068D970(pLocal3, g_0000000149E89A08);
-        pLocal2 = ((Object_14068D190*)sub_0000000140381DA0((Object_140381DA0_1*)(&pLocal5), (Object_140381DA0*)(&pLocal4)))->p00;
+        pLocal2 = ((Object_140381DA0*)sub_0000000140381DA0((Object_140381DA0*)(&pLocal5), (Object_140381DA0*)(&pLocal4)))->p00;
         g_0000000149E89A10 = pLocal2;
         g_0000000149E89A08 = pLocal3;
     }
@@ -260,9 +209,9 @@ static void sub_000000014068D190(Object_14068D190_1* pArg1)
     pArg1->p10 = pLocal6;
     float fLocal7 = sub_000000014068D0B0((Object_14068D0B0*)pArg1);
     float fLocal8 = sub_000000014068DB60(pArg1->f08, pArg1->f0C, fLocal7);
-    void* pLocal9 = sub_00000001403BE340((Object_1403BE340_1*)(&pArg1->f08), (Object_1403BE340*)(&pArg1->f0C));
+    void* pLocal9 = sub_00000001403BE340((Object_1403BE340*)(&pArg1->f08), (Object_1403BE340*)(&pArg1->f0C));
     void* pLocal10 = sub_000000014060B0C0(&pArg1->f08, &pArg1->f0C);
-    pArg1->f24 = ((Object_14068D190_2*)sub_0000000140539080(&fLocal8, pLocal10, pLocal9))->f00;
+    pArg1->f24 = ((Object_14073BA90*)sub_0000000140539080(&fLocal8, pLocal10, pLocal9))->f00;
     if (fLocal7 == 1.0f)
     {
         switch (pArg1->n04)
@@ -291,7 +240,7 @@ static float sub_000000014068D3C0(int nArg1, float fArg2, float fArg3, float fAr
 }
 
 // 0x000000014068D440
-static void sub_000000014068D440(Object_14068D440* pArg1, unsigned char nArg2)
+static void sub_000000014068D440(Object_14068D0B0* pArg1, unsigned char nArg2)
 {
     sub_000000014068D9C0(&pArg1->f0C, &pArg1->f08);
     if (!pArg1->n00)
@@ -326,9 +275,9 @@ static void sub_000000014068D440(Object_14068D440* pArg1, unsigned char nArg2)
     float fLocal9 = pArg1->f0C;
     float fLocal10 = pArg1->f08;
     float fLocal11 = sub_000000014068DB60(fLocal10, fLocal9, fLocal8);
-    void* pLocal12 = sub_00000001403BE340((Object_1403BE340_1*)(&pArg1->f08), (Object_1403BE340*)(&pArg1->f0C));
+    void* pLocal12 = sub_00000001403BE340((Object_1403BE340*)(&pArg1->f08), (Object_1403BE340*)(&pArg1->f0C));
     void* pLocal13 = sub_000000014060B0C0(&pArg1->f08, &pArg1->f0C);
-    pArg1->f24 = ((Object_14068D440_1*)sub_0000000140539080(&fLocal11, pLocal13, pLocal12))->f00;
+    pArg1->f24 = ((Object_14073BA90*)sub_0000000140539080(&fLocal11, pLocal13, pLocal12))->f00;
 }
 
 // 0x000000014068DAF0

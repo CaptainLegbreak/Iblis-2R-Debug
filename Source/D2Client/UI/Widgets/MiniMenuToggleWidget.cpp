@@ -63,9 +63,6 @@ extern unsigned char g_00000001489C8D0E;   // 0x00000001489C8D0E
 extern char g_00000001489C8D68[];   // 0x00000001489C8D68
 
 
-
-
-
 // 0x0000000143F57F10
 void sub_0000000143F57F10(MiniMenuToggleWidget* pThis)
 {

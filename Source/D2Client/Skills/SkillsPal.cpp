@@ -8,13 +8,13 @@
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Client/SkillsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct D2CharStatsTxt;
 struct D2DynamicPathStrc;
 struct Object_1407210D0;
 struct Object_14072C830;
-struct Object_14072D380_2;
 struct Room;
 
 
@@ -38,18 +38,9 @@ struct Object_14072C830
     unsigned short a140[22];
     int a16C[1];
 };
-struct Object_14072D380_2
-{
-    void* p00;                          // 0x00
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int _unk0x14;
-};
 
 extern char g_0000000145C82758[];   // 0x0000000145C82758
 extern int g_0000000145C82730[];   // 0x0000000145C82730
-
 
 
 static void* sub_000000014072DC30(void* pArg1, int nArg2);
@@ -462,7 +453,7 @@ int sub_000000014072D380(void* pArg1, int nArg2, int nArg3)
             int nLocal14 = UnitGetGameX((UNIT*)pLocal6);
             void* pLocal15 = UnitGetPath((UNIT*)pArg1);
             PATH_SetDirectionToPoint((void**)pLocal15, nLocal14, nLocal13, 0);
-            Object_14072D380_2 tLocal16;
+            Object_1407316C0 tLocal16;
             sub_00000001407210D0((Object_1407210D0*)(&tLocal16));
             tLocal16.p00 = pArg1;
             tLocal16.n08 = hSkill->pSkillsTxt->n00;

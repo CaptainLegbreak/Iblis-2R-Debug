@@ -5,6 +5,7 @@
 #include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2Client/SettingsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
@@ -14,11 +15,7 @@ struct Object_14041E750;
 struct Object_140431790;
 struct Object_140431790_in80600;
 struct Object_140431790_in80700;
-struct Object_14044F180;
 struct Object_140580A90;
-struct Object_140580A90_1;
-struct Object_140580A90_2;
-struct Object_140580A90_3;
 struct Object_140580A90_4;
 struct Object_140580A90_5;
 struct Object_140580A90_6;
@@ -27,21 +24,15 @@ struct Object_140581FC0;
 struct Object_1405820C0;
 struct Object_1405821C0;
 struct Object_1405826C0;
-struct Object_140587CD0;
-struct Object_140587CD0_1;
 struct Object_140587CD0_2;
 struct Object_140587E60;
-struct Object_140588440;
 struct Object_140588440_1;
 struct Object_140588440_2;
-struct Object_1405886D0;
-struct Object_140588BD0;
 struct Object_140588BD0_1;
 struct Object_142A47C40;
 struct Object_142A47CA0;
 struct Object_142A47CA0_in80A90;
 struct Owner_141302E10;
-struct Setting_0000000140093760;
 struct Setting_140580490;
 struct Setting_140580700;
 struct Static_1404448D0;
@@ -82,18 +73,9 @@ struct Object_140580A90
 {
     void* _unk0x00[3];
 };
-struct Object_140580A90_1
+struct Object_140587E60
 {
-    void* _unk0x00[3];
-};
-struct Object_140580A90_2
-{
-    void* _unk0x00[3];
-};
-struct Object_140580A90_3
-{
-    char _unk0x00[0x28];
-    void* p28;                              // 0x28
+    char _unk0x00[0x38];
 };
 struct Object_140580A90_4
 {
@@ -136,26 +118,10 @@ struct Object_1405826C0
     Object_1405826C0(const Object_1405826C0&);
     void* _unk0x00[5];
 };
-struct Object_140587CD0
-{
-    char _unk0x00[0x18];
-};
-struct Object_140587CD0_1
-{
-    char _unk0x00[0x18];
-};
 struct Object_140587CD0_2
 {
     char _unk0x00[0x28];
     Owner_141302E10* p28;                   // 0x28
-};
-struct Object_140587E60
-{
-    char _unk0x00[0x38];
-};
-struct Object_140588440
-{
-    void* _unk0x00[2];
 };
 struct Object_140588440_1
 {
@@ -166,14 +132,6 @@ struct Object_140588440_2
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
-};
-struct Object_1405886D0
-{
-    char _unk0x00[0x38];
-};
-struct Object_140588BD0
-{
-    void* _unk0x00[3];
 };
 struct Object_140588BD0_1
 {
@@ -267,7 +225,6 @@ extern unsigned char g_0000000149DCD834;   // 0x0000000149DCD834
 extern char g_0000000145C37BB0[];   // 0x0000000145C37BB0
 
 
-
 void sub_0000000140587CD0(void* pArg1, int nArg2);
 void sub_0000000140587E60(void* pArg1, int nArg2);
 int sub_0000000140588000(void* pArg1, int nArg2);
@@ -315,13 +272,13 @@ Setting_140580490& sub_0000000140580490()
 }
 
 // 0x0000000140580600
-Setting_0000000140093760* sub_0000000140580600()
+Object_14044F180* sub_0000000140580600()
 {
     static Static_1404448D0_in80600 s_t149DCE4B0((void*)"TTS Speed", Object_1405820C0(Empty{}));
     ((Object_142A47C40*)(&s_t149DCE4B0))->sub_0000000142A47C40(50);
     ((Object_142A47CA0*)(&s_t149DCE4B0))->sub_0000000142A47CA0(0, 100);
     ((void(*)(Object_14044F180*, Object_140431790_in80600))sub_000000014044F180)((Object_14044F180*)(&s_t149DCE4B0), Object_140431790_in80600((void*)sub_00000001406C3410));
-    return (Setting_0000000140093760*)(&s_t149DCE4B0);
+    return (Object_14044F180*)(&s_t149DCE4B0);
 }
 
 // 0x0000000140580700
@@ -344,7 +301,7 @@ void* sub_0000000140580A90(void* pArg1, void* pArg2)
     Object_140580A90 tLocal1;
     sub_0000000140586B20(&tLocal1, pArg2);
     void* pLocal2 = sub_000000014057FEF0();
-    Object_140580A90_1 tLocal3;
+    Object_140587CD0 tLocal3;
     sub_000000014058B100(pLocal2, &tLocal3, pArg1);
     Object_140580A90_2 tLocal4;
     if (sub_0000000140587B20(&tLocal3, sub_000000014058B040(pLocal2, &tLocal4)))
@@ -417,7 +374,7 @@ void sub_0000000140587CD0(void* pArg1, int nArg2)
     void* pLocal1 = sub_000000014057FEF0();
     Object_140587CD0 tLocal2;
     sub_000000014058ADD0(pLocal1, &tLocal2);
-    Object_140587CD0_1 tLocal3;
+    Object_140580A90_2 tLocal3;
     sub_000000014058B040(pLocal1, &tLocal3);
     for (; sub_0000000140587B20(&tLocal2, &tLocal3); sub_0000000140587BD0(&tLocal2))
     {
@@ -473,7 +430,7 @@ void sub_00000001405882F0(void* pArg1, int nArg2)
 // 0x0000000140588440
 void sub_0000000140588440(void* pArg1, int nArg2)
 {
-    Object_140588440 tLocal1;
+    Object_140349500 tLocal1;
     sub_000000014033A3B0(&tLocal1, g_0000000145C37A10, 1);
     if (!g_0000000149DCD834)
     {
@@ -518,7 +475,7 @@ void sub_00000001405886D0(void* pArg1, int nArg2)
     for (void** pLocal7 = (void**)sub_000000014058B0D0(pLocal5); pLocal6 != pLocal7; ++pLocal6)
     {
         void* pLocal8 = *pLocal6;
-        Object_1405886D0 tLocal9;
+        Object_140587E60 tLocal9;
         unsigned char nLocal10;
         sub_00000001403D3C30(&tLocal9, pLocal8, sub_0000000140335370(&nLocal10));
         sub_00000001415801C0(&tLocal9, fLocal4);
@@ -529,7 +486,7 @@ void sub_00000001405886D0(void* pArg1, int nArg2)
 // 0x0000000140588BD0
 void sub_0000000140588BD0(void* pArg1, int nArg2)
 {
-    Object_140588BD0 tLocal1;
+    Object_140370600 tLocal1;
     sub_000000014033A3B0(&tLocal1, g_0000000145C37BB0, 1);
     int nLocal2 = sub_0000000140F4C2D0();
     bool bLocal3 = sub_0000000142A47E70(sub_00000001405803D0()) != nLocal2;

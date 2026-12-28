@@ -38,9 +38,6 @@ extern unsigned char g_0000000145C73286;   // 0x0000000145C73286
 extern char g_0000000145C73450[];   // 0x0000000145C73450
 
 
-
-
-
 // 0x00000001406BC500
 void* sub_00000001406BC500(YouDiedModal* pThis, void* pArg2)
 {

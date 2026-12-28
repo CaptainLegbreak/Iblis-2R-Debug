@@ -9,21 +9,16 @@
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Client/UnitPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct D2DynamicPathStrc;
 struct D2DynamicPathStrc_inAE680;
 struct D2MonStats2Txt;
-struct Object_1404AD4E0;
 struct Object_1404AD4E0_1;
 struct Object_1404AD780;
 struct Object_1404ADBD0;
 struct Object_1404AE0A0;
-struct Object_1404AE170;
-struct Object_1404AE240;
-struct Object_1404AE440;
-struct Object_1404AE5B0;
-struct Object_1404AEA20;
 struct Object_1404AED40;
 struct Object_1409E96E0;
 struct Object_1409E97B0;
@@ -44,15 +39,6 @@ struct D2MonStats2Txt
 {
     char _unk0x00[0x8];
     char nSizeX;                            // 0x08
-};
-struct Object_1404AD4E0
-{
-    char _unk0x00[0xD4];
-    short anD4[1];                          // 0xD4
-    char _unk0xD6[0x6];
-    short anDC[1];                          // 0xDC
-    char _unk0xDE[0x6];
-    short anE4[1];                          // 0xE4
 };
 struct Object_1404AD4E0_1
 {
@@ -75,73 +61,6 @@ struct Object_1404ADBD0
 struct Object_1404AE0A0
 {
     int n00;                            // 0x00
-};
-struct Object_1404AE170
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x4];
-    int n08;                                // 0x08
-    char _unk0x0C[0x4];
-    void* p10;                              // 0x10
-    int n18;                                // 0x18
-    char _unk0x1C[0x4];
-    int n20;                                // 0x20
-    char _unk0x24[0x4];
-    int n28;                                // 0x28
-    char _unk0x2C[0xC];
-};
-struct Object_1404AE240
-{
-    unsigned int n00;                       // 0x00
-    char _unk0x04[0x4];
-    unsigned int n08;                       // 0x08
-    char _unk0x0C[0x4];
-    void* p10;                              // 0x10
-    int n18;                                // 0x18
-    char _unk0x1C[0x4];
-    int n20;                                // 0x20
-    char _unk0x24[0x4];
-    int n28;                                // 0x28
-    char _unk0x2C[0xC];
-};
-struct Object_1404AE440
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x4];
-    int n08;                                // 0x08
-    char _unk0x0C[0x4];
-    void* p10;                              // 0x10
-    int n18;                                // 0x18
-    char _unk0x1C[0x4];
-    int n20;                                // 0x20
-    char _unk0x24[0x4];
-    int n28;                                // 0x28
-    char _unk0x2C[0xC];
-};
-struct Object_1404AE5B0
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x4];
-    int n08;                                // 0x08
-    char _unk0x0C[0x4];
-    void* p10;                              // 0x10
-    int n18;                                // 0x18
-    char _unk0x1C[0x4];
-    int n20;                                // 0x20
-    char _unk0x24[0x4];
-    int n28;                                // 0x28
-    char _unk0x2C[0xC];
-};
-struct Object_1404AEA20
-{
-    Object_1404AEA20** p00;                 // 0x00
-    char _unk0x08[0x38];
-    unsigned int n40;                       // 0x40
-    char _unk0x44[0x3C];
-    int n80;                                // 0x80
-    int n84;                                // 0x84
-    int n88;                                // 0x88
-    int n8C;                                // 0x8C
 };
 struct Object_1404AED40
 {
@@ -209,21 +128,21 @@ void sub_00000001404AD4E0(ROOM* pArg1)
     if (nLocal1 == 0)
         return;
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    Object_1404AD4E0* pLocal3 = (Object_1404AD4E0*)DATATBLS_GetLevelsTxtRecord(nLocal2, nLocal1);
+    Object_140371BB0* pLocal3 = (Object_140371BB0*)DATATBLS_GetLevelsTxtRecord(nLocal2, nLocal1);
     void* pLocal4 = sub_000000014090DF90(pArg1);
     for (int nLocal5 = 0; nLocal5 < 4; ++nLocal5)
     {
-        if (pLocal3->anD4[nLocal5] < 0)
+        if (pLocal3->aD4[nLocal5] < 0)
             break;
-        if ((unsigned int)sub_0000000140491100(pLocal4, 100) < pLocal3->anDC[nLocal5])
+        if ((unsigned int)sub_0000000140491100(pLocal4, 100) < pLocal3->aDC[nLocal5])
         {
-            Object_1404AD4E0_1* pLocal6 = (Object_1404AD4E0_1*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, pLocal3->anD4[nLocal5]));
+            Object_1404AD4E0_1* pLocal6 = (Object_1404AD4E0_1*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, pLocal3->aD4[nLocal5]));
             int nLocal7 = sub_0000000140491100(pLocal4, pLocal6->n66 - pLocal6->n65) + pLocal6->n65;
-            if (pLocal3->anE4[nLocal5])
-                nLocal7 *= pLocal3->anE4[nLocal5];
+            if (pLocal3->aE4[nLocal5])
+                nLocal7 *= pLocal3->aE4[nLocal5];
             for (; nLocal7 > 0; --nLocal7)
             {
-                sub_00000001404ADBD0(nLocal2, pArg1, pLocal4, pLocal3->anD4[nLocal5]);
+                sub_00000001404ADBD0(nLocal2, pArg1, pLocal4, pLocal3->aD4[nLocal5]);
             }
         }
     }
@@ -500,14 +419,14 @@ static void* sub_00000001404AE0A0(void* pArg1, Object_1404AE0A0* pArg2)
 static void sub_00000001404AE170(UNIT* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
     D2DynamicPathStrc* pLocal1 = UnitGetPath(pArg1);
-    Object_1404AE170 tLocal2;
+    Object_1404A2B40 tLocal2;
     tLocal2.n00 = UnitGetType(pArg2);
     tLocal2.n08 = UnitGetIdEx(pArg2, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\MonClient.cpp"), 330);
-    tLocal2.p10 = nullptr;
+    (*(void **)&tLocal2.n10) = nullptr;
     tLocal2.n18 = PATH_GetType((Object_1409E96E0*)pLocal1);
     tLocal2.n20 = nArg4;
     tLocal2.n28 = PATH_GetMaxDistance((Object_1409E97B0*)pLocal1);
-    sub_0000000140611CB0(nArg3, pArg1, (Object_140611CB0_1*)(&tLocal2), 0);
+    sub_0000000140611CB0(nArg3, pArg1, (Object_1404A2B40*)(&tLocal2), 0);
 }
 
 // 0x00000001404AE240
@@ -534,14 +453,14 @@ static int sub_00000001404AE240(UNIT* pArg1, UNIT* pArg2, unsigned char nArg3, i
         return 0;
     nLocal1 += nLocal6 * nArg3;
     nLocal2 += nLocal5 * nArg3;
-    Object_1404AE240 tLocal10;
-    tLocal10.n00 = nLocal1;
-    tLocal10.n08 = nLocal2;
-    tLocal10.p10 = nullptr;
+    Object_1404A2B40 tLocal10;
+    (*(unsigned int*)&tLocal10.n00) = nLocal1;
+    (*(unsigned int*)&tLocal10.n08) = nLocal2;
+    (*(void **)&tLocal10.n10) = nullptr;
     tLocal10.n18 = PATH_GetType((Object_1409E96E0*)pLocal7);
     tLocal10.n20 = nArg5;
     tLocal10.n28 = PATH_GetMaxDistance((Object_1409E97B0*)pLocal7);
-    sub_0000000140611CB0(nArg4, pArg1, (Object_140611CB0_1*)(&tLocal10), 0);
+    sub_0000000140611CB0(nArg4, pArg1, (Object_1404A2B40*)(&tLocal10), 0);
     return 1;
 }
 
@@ -560,28 +479,28 @@ static void sub_00000001404AE440(UNIT* pArg1, unsigned char nArg2, int nArg3, in
     nLocal1 += nLocal3;
     nLocal2 += nLocal4;
     D2DynamicPathStrc* pLocal6 = UnitGetPath(pArg1);
-    Object_1404AE440 tLocal7 = {};
+    Object_1404A2B40 tLocal7 = {};
     tLocal7.n00 = nLocal1;
     tLocal7.n08 = nLocal2;
-    tLocal7.p10 = nullptr;
+    (*(void **)&tLocal7.n10) = nullptr;
     tLocal7.n18 = PATH_GetType((Object_1409E96E0*)pLocal6);
     tLocal7.n20 = nArg4;
     tLocal7.n28 = PATH_GetMaxDistance((Object_1409E97B0*)pLocal6);
-    sub_0000000140611CB0(nArg3, pArg1, (Object_140611CB0_1*)(&tLocal7), 0);
+    sub_0000000140611CB0(nArg3, pArg1, (Object_1404A2B40*)(&tLocal7), 0);
 }
 
 // 0x00000001404AE5B0
 static void sub_00000001404AE5B0(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg5)
 {
     D2DynamicPathStrc* pLocal1 = UnitGetPath(pArg1);
-    Object_1404AE5B0 tLocal2 = {};
+    Object_1404A2B40 tLocal2 = {};
     tLocal2.n00 = nArg3;
     tLocal2.n08 = nArg4;
-    tLocal2.p10 = nullptr;
+    (*(void **)&tLocal2.n10) = nullptr;
     tLocal2.n18 = PATH_GetType((Object_1409E96E0*)pLocal1);
     tLocal2.n20 = nArg5;
     tLocal2.n28 = PATH_GetMaxDistance((Object_1409E97B0*)pLocal1);
-    sub_0000000140611CB0(nArg2, pArg1, (Object_140611CB0_1*)(&tLocal2), 0);
+    sub_0000000140611CB0(nArg2, pArg1, (Object_1404A2B40*)(&tLocal2), 0);
 }
 
 // 0x00000001404AE680
@@ -590,7 +509,7 @@ static void sub_00000001404AE680(UNIT* pUnit)
     UnitEvent_140112F10 tEvent = {};
     tEvent.nX = UnitGetGameX(pUnit);
     tEvent.nY = UnitGetGameY(pUnit);
-    sub_0000000140611CB0(8, pUnit, (Object_140611CB0_1*)(&tEvent), 0);
+    sub_0000000140611CB0(8, pUnit, (Object_1404A2B40*)(&tEvent), 0);
 }
 
 // 0x00000001404AE700
@@ -599,7 +518,7 @@ static void sub_00000001404AE700(UNIT* pUnit)
     UnitEvent_140112FC0 tEvent = {};
     tEvent.nX = UnitGetGameX(pUnit);
     tEvent.nY = UnitGetGameY(pUnit);
-    sub_0000000140611CB0(7, pUnit, (Object_140611CB0_1*)(&tEvent), 0);
+    sub_0000000140611CB0(7, pUnit, (Object_1404A2B40*)(&tEvent), 0);
 }
 
 // 0x00000001404AE780

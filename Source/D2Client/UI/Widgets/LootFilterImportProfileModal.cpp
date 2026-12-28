@@ -5,6 +5,7 @@
 #include "D2Client/WidgetsPrivate.h"
 #include "blz/string_view.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
@@ -12,16 +13,10 @@ struct D2ButtonWidgetStrc;
 struct D2Record1403C3FE0Strc;
 struct LootFilterString;
 struct Object_140476C20;
-struct Object_14072C2D0;
-struct Object_1415D8460_1;
 struct Object_1415DAAE0;
 struct Object_143F38800;
 struct Object_143F3BA50_1;
-struct Object_143F3BAD0;
-struct Object_143F3BAD0_1;
-struct Object_143F3BDD0_1;
 struct Object_143F3BDD0_2;
-struct Object_143F3BDD0_3;
 struct Object_143F3BDD0_4;
 struct Object_143F3C390;
 struct sub_0000000140384160_Arg;
@@ -44,26 +39,9 @@ struct Object_143F3BA50_1
 {
     void* _unk0x00[2];
 };
-struct Object_143F3BAD0
-{
-    long long _unk0x00[18];
-};
-struct Object_143F3BAD0_1
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                  // 0x88
-};
-struct Object_143F3BDD0_1
-{
-    long long _unk0x00[5];
-};
 struct Object_143F3BDD0_2
 {
     void* _unk0x00[2];
-};
-struct Object_143F3BDD0_3
-{
-    long long _unk0x00[5];
 };
 struct Object_143F3BDD0_4
 {
@@ -96,9 +74,6 @@ extern char g_00000001489C2F73[];   // 0x00000001489C2F73
 extern char g_00000001489C3198[];   // 0x00000001489C3198
 
 
-
-
-
 // 0x0000000143F3BA50
 void sub_0000000143F3BA50(LootFilterImportProfileModal* pThis)
 {
@@ -108,15 +83,15 @@ void sub_0000000143F3BA50(LootFilterImportProfileModal* pThis)
     void* pLocal2 = &pThis->n2B0;
     Object_143F3BA50_1 tLocal3;
     ((sub_00000001403C03E0_Pair*)pLocal2)->Make(&tLocal3);
-    sub_00000001415D8460((Object_1415D8460_1*)pLocal1, &tLocal3);
+    sub_00000001415D8460((Object_140533780*)pLocal1, &tLocal3);
     sub_0000000143F3BF50(pThis);
 }
 
 // 0x0000000143F3BAD0
-void sub_0000000143F3BAD0(LootFilterImportProfileModal* pThis, Object_143F3BAD0_1* pArg2)
+void sub_0000000143F3BAD0(LootFilterImportProfileModal* pThis, Object_143F3B270* pArg2)
 {
     void* pLocal1 = pArg2;
-    Object_143F3BAD0 tLocal2;
+    Object_140365B90 tLocal2;
     if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal2, (void*)"LootFilterModalMessage", (void*)22)))
     {
         switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
@@ -139,7 +114,7 @@ void sub_0000000143F3BDD0(LootFilterImportProfileModal* pThis)
     if (pLocal1)
     {
         sub_0000000140387B90((LootFilterString*)(&pThis->n2B0), pLocal1);
-        Object_143F3BDD0_1 tLocal2;
+        D2StringStrc tLocal2;
         D2Value1414FAA90Strc(&tLocal2, &pThis->n2B0);
         Object_143F3BDD0_2 tLocal4;
         void* pLocal3 = &tLocal4;
@@ -148,7 +123,7 @@ void sub_0000000143F3BDD0(LootFilterImportProfileModal* pThis)
         if (pLocal6 < sub_000000014033EFC0(&tLocal2))
         {
             void* pLocal7 = &pThis->n2B0;
-            Object_143F3BDD0_3 tLocal8;
+            D2StringStrc tLocal8;
             String_000000014005D040(&tLocal2, ((void*(*)(void*, void*, void*, void*))substr)(pLocal7, &tLocal8, 0, pLocal6));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal8));
             sub_000000014033D8E0(&tLocal2, (void*)"\n. . . ");
@@ -156,7 +131,7 @@ void sub_0000000143F3BDD0(LootFilterImportProfileModal* pThis)
         void* pLocal9 = pThis->p2D8;
         Object_143F3BDD0_4 tLocal10;
         ((sub_00000001403C03E0_Pair*)(&tLocal2))->Make(&tLocal10);
-        sub_00000001415D8460((Object_1415D8460_1*)pLocal9, &tLocal10);
+        sub_00000001415D8460((Object_140533780*)pLocal9, &tLocal10);
         sub_0000000143F3BF50(pThis);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal2));
     }

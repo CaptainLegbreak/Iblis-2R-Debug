@@ -5,6 +5,7 @@
 #include <new>
 #include "bc/assert.h"
 #include "D2Client/GamePrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Object_1405F0440;
@@ -12,7 +13,6 @@ struct Object_1405F0440_1;
 struct Object_1405F0480;
 struct Object_1405F05F0;
 struct Object_1405F05F0_1;
-struct Object_1405F0770;
 struct Object_1405F0770_1;
 struct Object_1405F0B70;
 
@@ -43,12 +43,6 @@ struct Object_1405F05F0_1
     char _unk0x00[0x4];
     float f04;                          // 0x04
 };
-struct Object_1405F0770
-{
-    Object_1405F0770_1* p00;                // 0x00
-    Object_1405F0770_1** p08;               // 0x08
-    long long n10;                          // 0x10
-};
 struct Object_1405F0770_1
 {
     char _unk0x00[0x8];
@@ -58,10 +52,6 @@ struct Object_1405F0B70
 {
     unsigned char n00;                  // 0x00
 };
-
-
-
-
 
 
 // 0x00000001405EFA50
@@ -109,17 +99,17 @@ bool sub_00000001405F05F0(Object_1405F05F0* pArg1, Object_1405F05F0_1* pArg2)
 }
 
 // 0x00000001405F0770
-void sub_00000001405F0770(Object_1405F0770* pArg1, Object_1405F0770* pArg2)
+void sub_00000001405F0770(Object_140535190* pArg1, Object_140535190* pArg2)
 {
     unsigned char nLocal1;
     sub_0000000140528C30(&nLocal1, pArg1);
 #line 987 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\list.h"
     BC_ASSERT_TEXT(pArg2 != pArg1, "p != &m_end");
-    pArg2->p00->p08 = pArg2->p08;
-    *pArg2->p08 = pArg2->p00;
-    Object_1405F0770* pLocal2 = pArg2;
+    ((Object_1405F0770_1 *)pArg2->p00)->p08 = ((Object_1405F0770_1 **)pArg2->p08);
+    *((Object_1405F0770_1 **)pArg2->p08) = ((Object_1405F0770_1 *)pArg2->p00);
+    Object_140535190* pLocal2 = pArg2;
     sub_0000000140535320(&nLocal1, pLocal2);
-    --pArg1->n10;
+    --(*(long long*)&pArg1->p10);
 }
 
 // 0x00000001405F0B70

@@ -5,24 +5,16 @@
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Frame_143F1EA40_1;
 struct Object_140356B90;
-struct Object_1406A3DF0;
-struct Object_143F1EA40_1;
-struct Object_143F1EA40_2;
-struct Object_143F1EA40_5;
 struct Object_143F1EA40_8;
-struct Object_143F1EA40_9;
 struct Object_143F1EF00;
 struct Object_143F1EF70;
 
 
-struct alignas(8) Object_143F1EA40_1
-{
-    void* _unk0x00[17];
-};
 struct alignas(8) Object_143F1EA40_8
 {
     void* _unk0x00[18];
@@ -32,33 +24,21 @@ struct alignas(8) Object_143F1EA40_8
     int _unk0x94;
     void* _unk0x98[16];
 };
-struct alignas(8) Object_143F1EA40_2
-{
-    void* _unk0x00[18];
-};
-struct alignas(8) Object_143F1EA40_5
-{
-    void* _unk0x00[18];
-};
-struct alignas(8) Object_143F1EA40_9
-{
-    long long _unk0x00[36];
-};
 struct Frame_143F1EA40_1
 {
     unsigned char nLocal1;
     unsigned short nLocal2;
     int nLocal4;
     void* pLocal3;
-    Object_143F1EA40_1 tLocal6;
-    Object_143F1EA40_1 tLocal9;
-    Object_143F1EA40_1 tLocal7;
-    Object_143F1EA40_1 tLocal10;
+    Object_143ECE520 tLocal6;
+    Object_143ECE520 tLocal9;
+    Object_143ECE520 tLocal7;
+    Object_143ECE520 tLocal10;
     Object_143F1EA40_8 tLocal11;
     char _unk9[8];
-    Object_143F1EA40_2 tLocal5;
-    Object_143F1EA40_5 tLocal8;
-    Object_143F1EA40_9 tLocal12;
+    Object_140365B90 tLocal5;
+    Object_140365B90 tLocal8;
+    D2WidgetMessageStrc tLocal12;
 };
 struct Object_143F1EF00
 {
@@ -73,9 +53,6 @@ struct Object_143F1EF70
 };
 
 extern char g_00000001489BEF08[];   // 0x00000001489BEF08
-
-
-
 
 
 // 0x0000000143F1EA40
@@ -93,13 +70,13 @@ void sub_0000000143F1EA40(LootFilterTriStateCheckbox* pThis)
     tFrame1.nLocal1 = (unsigned char)sub_0000000143F1F210(pThis);
     tFrame1.nLocal2 = (unsigned short)pThis->nCD0;
     tFrame1.pLocal3 = sub_0000000143F1EF70((Object_143F1EF70*)(&tFrame1.nLocal4), tFrame1.nLocal2, tFrame1.nLocal1);
-    tFrame1.tLocal6 = *(Object_143F1EA40_1*)sub_000000014035B680_Arg(&tFrame1.tLocal5, (void*)"ToggleEntry", (void*)11);
+    tFrame1.tLocal6 = *(Object_143ECE520*)sub_000000014035B680_Arg(&tFrame1.tLocal5, (void*)"ToggleEntry", (void*)11);
     tFrame1.tLocal7 = tFrame1.tLocal6;
-    tFrame1.tLocal9 = *(Object_143F1EA40_1*)sub_000000014035B680_Arg(&tFrame1.tLocal8, (void*)"LootFilterItemPanelMessage", (void*)26);
+    tFrame1.tLocal9 = *(Object_143ECE520*)sub_000000014035B680_Arg(&tFrame1.tLocal8, (void*)"LootFilterItemPanelMessage", (void*)26);
     tFrame1.tLocal10 = tFrame1.tLocal9;
-    *(Object_143F1EA40_1*)(&tFrame1.tLocal11) = tFrame1.tLocal7;
-    *(Object_143F1EA40_1*)(&tFrame1.tLocal11.n90) = tFrame1.tLocal10;
-    sub_00000001406A3DF0((Object_1406A3DF0*)pThis, sub_0000000143F1ED40(&tFrame1.tLocal12, &tFrame1.tLocal11.n90, &tFrame1.tLocal11, tFrame1.pLocal3));
+    *(Object_143ECE520*)(&tFrame1.tLocal11) = tFrame1.tLocal7;
+    *(Object_143ECE520*)(&tFrame1.tLocal11.n90) = tFrame1.tLocal10;
+    sub_00000001406A3DF0((Object_140533780*)pThis, sub_0000000143F1ED40(&tFrame1.tLocal12, &tFrame1.tLocal11.n90, &tFrame1.tLocal11, tFrame1.pLocal3));
     sub_0000000140356B90((Object_140356B90*)(&tFrame1.tLocal12));
     if (sub_0000000140699710(&pThis->m_onClickMessage) && sub_0000000140699710(&*(unsigned char*)((char*)pThis + 0x5E0)))
     {

@@ -4,11 +4,11 @@
 // iblis: std:c++17
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
 struct Object_143F20CC0;
-struct Object_143F20D00;
 struct Object_143F20DC0;
 struct S;
 struct sub_00000001415F2B80_Object;
@@ -18,11 +18,6 @@ struct Object_143F20CC0
 {
     char _unk0x00[0x880];
     void* p880;                             // 0x880
-};
-struct Object_143F20D00
-{
-    char _unk0x00[0x888];
-    void* p888;                             // 0x888
 };
 struct Object_143F20DC0
 {
@@ -76,9 +71,6 @@ struct sub_00000001415F2B80_Object
 extern char g_00000001489BFA78[];   // 0x00000001489BFA78
 
 
-
-
-
 // 0x0000000143F20B10
 void sub_0000000143F20B10(RuleDetailsListItemContainer* pThis)
 {
@@ -97,7 +89,7 @@ void sub_0000000143F20CC0(Object_143F20CC0* pArg1)
 }
 
 // 0x0000000143F20D00
-void sub_0000000143F20D00(Object_143F20D00* pArg1)
+void sub_0000000143F20D00(Object_140533780* pArg1)
 {
     if (pArg1->p888)
         sub_00000001415E7330(pArg1->p888);

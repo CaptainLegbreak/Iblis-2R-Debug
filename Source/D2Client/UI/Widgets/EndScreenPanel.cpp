@@ -15,10 +15,6 @@ struct Buffer
 };
 
 
-
-
-
-
 // 0x0000000143F93500
 void sub_0000000143F93500(EndScreenPanel* pThis)
 {

@@ -6,20 +6,18 @@
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct D2UIWidgetStrc;
 struct Object_14038FF10;
 struct Object_14069E520;
-struct Object_14074C0B0;
 struct Object_1408C77A0_3;
 struct Object_143EF3760;
 struct Object_143F91620;
 struct Object_143F91620_1;
 struct Object_143F91730;
 struct Object_143F91D80;
-struct Object_143F91D80_1;
-struct Object_143F91D80_2;
 
 
 struct D2UIWidgetStrc
@@ -131,19 +129,6 @@ struct Object_143F91D80
 {
     char _unk0x00[0x10];
 };
-struct Object_143F91D80_1
-{
-    void* _unk0x00[2];
-};
-struct Object_143F91D80_2
-{
-    char _unk0x00[0x8];
-    Object_143F91D80 t08;                   // 0x08
-};
-
-
-
-
 
 
 // 0x0000000143F915A0
@@ -195,17 +180,11 @@ void sub_0000000143F91730(MessageLogPanel* pThis)
 }
 
 typedef bool (*Fn_143F917C0)(void*, void*);
+struct Name_14035B680;
 struct Object_140356B90;
-struct Object_143F917C0_1;
 struct Object_143F917C0_2;
-struct Object_143F917C0_3;
-struct Object_143F917C0_4;
-struct Object_143F917C0_5;
-struct Object_143F917C0_6;
-struct Object_143F917C0_7;
 struct Pair_0000000143F917C0;
 struct Widget_in917C0;
-struct Name_14035B680;
 struct Name_14035B680_Base
 {
     void* _unk0x00[17];
@@ -220,34 +199,10 @@ struct Pair_0000000143F917C0
     int n00;
     int n04;
 };
-struct Object_143F917C0_7
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F917C0_6
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F917C0_5
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F917C0_4
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F917C0_3
-{
-    char _unk0x00[0x90];
-};
 struct Object_143F917C0_2
 {
     char _unk0x00[0x40];
     Fn_143F917C0 p40;                       // 0x40
-};
-struct Object_143F917C0_1
-{
-    char _unk0x00[0x90];
 };
 struct Object_143F917C0
 {
@@ -298,7 +253,7 @@ void sub_0000000143F917C0(Widget_in917C0* pArg1, Object_143F917C0* pArg2)
     bool bLocal1 = false;
     bool bLocal2 = false;
     Object_143F917C0* pLocal3 = pArg2;
-    Object_143F917C0_1 tLocal4;
+    Object_140365B90 tLocal4;
     if (sub_00000001403670A0(pLocal3, Str_14035B680(&tLocal4, (void*)"InputMessage", (void*)12)) && !sub_000000014158EA50())
     {
         Object_141617480* pLocal5 = (Object_141617480*)sub_0000000140699530(pArg2);
@@ -306,7 +261,7 @@ void sub_0000000143F917C0(Widget_in917C0* pArg1, Object_143F917C0* pArg2)
         Object_14038FF10* pLocal8 = (Object_14038FF10*)UISystem::GetPanel((void*)"UISwitcher");
         bool bLocal9 = pLocal8 && sub_000000014038FF10(pLocal8);
         void* pLocal10 = &pArg2->n88;
-        Object_143F917C0_3 tLocal11;
+        Object_140365B90 tLocal11;
         if (sub_00000001403670A0(pLocal10, Str_14035B680(&tLocal11, (void*)"LeftMouseButtonDown", (void*)19)))
         {
             if (bLocal7)
@@ -327,7 +282,7 @@ void sub_0000000143F917C0(Widget_in917C0* pArg1, Object_143F917C0* pArg2)
         else
         {
             void* pLocal13 = &pArg2->n88;
-            Object_143F917C0_4 tLocal14;
+            Object_140365B90 tLocal14;
             if (sub_00000001403670A0(pLocal13, Str_14035B680(&tLocal14, (void*)"ControllerActionBegin", (void*)21)))
             {
                 if (pLocal5->n10 == 23)
@@ -358,9 +313,9 @@ void sub_0000000143F917C0(Widget_in917C0* pArg1, Object_143F917C0* pArg2)
     else
     {
         Object_143F917C0* pLocal18 = pArg2;
-        Object_143F917C0_5 tLocal19;
-        Object_143F917C0_6 tLocal20;
-        Object_143F917C0_7 tLocal21;
+        Object_140365B90 tLocal19;
+        Object_140365B90 tLocal20;
+        Object_140365B90 tLocal21;
         void* pLocal22;
         void* pLocal23;
         if (sub_00000001403670A0(pLocal18, Str_14035B680(&tLocal21, (void*)"SystemMessage", (void*)13)) && ((pLocal23 = &pArg2->n88, sub_00000001403670A0(pLocal23, Str_14035B680(&tLocal20, (void*)"RenderingToHDChanged", (void*)20))) || (pLocal22 = &pArg2->n88, sub_00000001403670A0(pLocal22, Str_14035B680(&tLocal19, (void*)"InputMethodChanged", (void*)18)))))
@@ -397,9 +352,9 @@ void sub_0000000143F91D80(MessageLogPanel* pThis)
         {
             int nLocal3 = sub_00000001415E72B0(pLocal1) ? 3 : 0;
             Object_143F91D80 tLocal4;
-            Object_143F91D80_1 tLocal5;
+            Object_140416A20_2 tLocal5;
             tLocal4 = *(Object_143F91D80*)((void*(*)(void*, int, int))sub_00000001416D5F80)(&tLocal5, nLocal3, 5);
-            ((Object_143F91D80_2*)sub_000000014069E520(pLocal2))->t08 = tLocal4;
+            (*(Object_143F91D80*)&((Object_14040DB70*)sub_000000014069E520(pLocal2))->n08) = tLocal4;
         }
     }
     Update_1415B02A0(pThis);

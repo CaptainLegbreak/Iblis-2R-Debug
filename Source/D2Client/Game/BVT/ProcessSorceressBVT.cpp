@@ -6,6 +6,7 @@
 #include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/BVTPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Allocator_1407FCDB0;
@@ -18,7 +19,6 @@ struct NumberA_1407FCF70;
 struct NumberB_1407FCDB0;
 struct NumberB_1407FCF70;
 struct Object_140800B10;
-struct Object_140800CA0;
 struct Table_1407FCDB0;
 struct Table_1407FCF70;
 struct Tag_1407FCDB0;
@@ -70,11 +70,6 @@ struct NumberB_1407FCF70
 struct Object_140800B10
 {
     int n00;                            // 0x00
-};
-struct Object_140800CA0
-{
-    float f00;                              // 0x00
-    float f04;                              // 0x04
 };
 struct Table_1407FCDB0
 {
@@ -178,7 +173,7 @@ void sub_0000000140800B10(Object_140800B10* pArg1)
 void sub_0000000140800CA0(void* pArg1)
 {
     void* pLocal1 = UNITFINDS_FindUnitInNeighboredRooms((ROOM*)(UnitGetRoom(UnitGetControl(UnitGetControlIndex()))), 1, 310);
-    Object_140800CA0 tLocal2;
+    Object_1403F4490 tLocal2;
     sub_0000000140391BE0((UNIT*)pLocal1, (D2ScreenPosStrc*)(&tLocal2));
     sub_0000000140756490(1, (int)tLocal2.f00, (int)tLocal2.f04);
 }

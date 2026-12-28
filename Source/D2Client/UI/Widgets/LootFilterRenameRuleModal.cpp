@@ -6,26 +6,17 @@
 #include "D2UI/Widgets.h"
 #include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
 struct D2ButtonWidgetStrc;
 struct Object_140384120_1;
 struct Object_140384160_in3D070;
-struct Object_14072C2D0;
 struct Object_140FC36C0;
-struct Object_1415D8460_1;
 struct Object_1415DAAE0;
 struct Object_143F38800;
-struct Object_143F3D070_1;
-struct Object_143F3D070_2;
 struct Object_143F3D070_3;
-struct Object_143F3D070_4;
-struct Object_143F3D070_5;
-struct Object_143F3D2D0;
-struct Object_143F3D2D0_1;
-struct Object_143F3D5D0_1;
-struct Object_143F3D5D0_2;
 struct Object_143F3D920;
 struct Tagged14005F1C0;
 struct sub_00000001403C03E0_Pair;
@@ -38,42 +29,9 @@ struct Object_140384160_in3D070
     Object_140384160_in3D070(const Object_140384160_in3D070&);
     short _unk0x00[5];
 };
-struct Object_143F3D070_1
-{
-    long long _unk0x00[5];
-};
-struct Object_143F3D070_2
-{
-    void* _unk0x00[5];
-};
 struct Object_143F3D070_3
 {
     void* _unk0x00[2];
-};
-struct Object_143F3D070_4
-{
-    void* _unk0x00[2];
-};
-struct Object_143F3D070_5
-{
-    void* _unk0x00[5];
-};
-struct Object_143F3D2D0
-{
-    long long _unk0x00[18];
-};
-struct Object_143F3D2D0_1
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                  // 0x88
-};
-struct Object_143F3D5D0_1
-{
-    void* _unk0x00[2];
-};
-struct Object_143F3D5D0_2
-{
-    long long _unk0x00[6];
 };
 struct Object_143F3D920
 {
@@ -99,9 +57,6 @@ struct sub_0000000149E89E30_Static
 extern char g_00000001489C3998[];   // 0x00000001489C3998
 
 
-
-
-
 // 0x0000000143F3D070
 void sub_0000000143F3D070(LootFilterRenameRuleModal* pThis)
 {
@@ -109,14 +64,14 @@ void sub_0000000143F3D070(LootFilterRenameRuleModal* pThis)
     void* pLocal1 = UISystem::GetPropertyStore();
     pThis->p2C8 = sub_0000000143F3D890(sub_00000001404C59E0(pLocal1, (void*)0x51F42ADB06DE3BB9ULL));
     void* pLocal2 = pThis->p2A8;
-    Object_143F3D070_1 tLocal3;
+    D2StringStrc tLocal3;
     sub_0000000143FAB260(pLocal2, &tLocal3, pThis->p2C8);
     void* pLocal4 = &tLocal3;
 #line 37 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRenameRuleModal.cpp"
     BC_ASSERT_TEXT(!sub_00000001403975D0(pLocal4), "!ruleName.empty()", "Unable to find loot filter rule to rename!");
     if (pThis->p2B0)
     {
-        Object_143F3D070_2 tLocal5;
+        D2StringStrc tLocal5;
         sub_0000000140339830(&tLocal5);
         void* pLocal6 = c_str(pLocal4);
         void* pLocal7 = ((void*(*)(Object_140384160_in3D070))StrGetStringByKey)(Object_140384160_in3D070((void*)"LootFilterRenameRuleLabel"));
@@ -124,17 +79,17 @@ void sub_0000000143F3D070(LootFilterRenameRuleModal* pThis)
         void* pLocal8 = pThis->p2B0;
         Object_143F3D070_3 tLocal9;
         ((sub_00000001403C03E0_Pair*)(&tLocal5))->Make(&tLocal9);
-        sub_00000001415D8460((Object_1415D8460_1*)pLocal8, &tLocal9);
+        sub_00000001415D8460((Object_140533780*)pLocal8, &tLocal9);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal5));
     }
     if (pThis->p2B8)
     {
         void* pLocal10 = pThis->p2B8;
-        Object_143F3D070_4 tLocal11;
+        D2StringViewStrc tLocal11;
         ((sub_00000001403C03E0_Pair*)pLocal4)->Make(&tLocal11);
         sub_0000000141603830(pLocal10, &tLocal11);
         void* pLocal12 = pThis->p2B8;
-        Object_143F3D070_5 tLocal13;
+        Object_143F2D300_1 tLocal13;
         sub_0000000143F2F740(&tLocal13, (void*)sub_0000000140C55640);
         sub_0000000140FC36C0((Object_140FC36C0*)pLocal12, &tLocal13);
         DestroyHeld((Tagged14005F1C0*)(&tLocal13));
@@ -144,10 +99,10 @@ void sub_0000000143F3D070(LootFilterRenameRuleModal* pThis)
 }
 
 // 0x0000000143F3D2D0
-void sub_0000000143F3D2D0(LootFilterRenameRuleModal* pThis, Object_143F3D2D0_1* pArg2)
+void sub_0000000143F3D2D0(LootFilterRenameRuleModal* pThis, Object_143F3B270* pArg2)
 {
     void* pLocal1 = pArg2;
-    Object_143F3D2D0 tLocal2;
+    Object_140365B90 tLocal2;
     if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal2, (void*)"LootFilterModalMessage", (void*)22)))
     {
         switch ((long long)sub_0000000140699710(&pArg2->n88))
@@ -186,9 +141,9 @@ void sub_0000000143F3D4B0(LootFilterRenameRuleModal* pThis)
 void sub_0000000143F3D5D0(LootFilterRenameRuleModal* pThis)
 {
     void* pLocal1 = sub_00000001408F4AF0(pThis->p2B8);
-    Object_143F3D5D0_1 tLocal2;
+    Object_140640800 tLocal2;
     ((sub_00000001403C03E0_Pair*)pLocal1)->Make(&tLocal2);
-    Object_143F3D5D0_2 tLocal3;
+    Object_1403A72B0 tLocal3;
     sub_0000000140C55310(&tLocal3, (Object_140384120_1*)(&tLocal2));
     if (!sub_00000001406B9A50(&tLocal3))
     {

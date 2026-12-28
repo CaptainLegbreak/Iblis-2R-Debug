@@ -6,14 +6,12 @@
 #include "D2Common/CmnAccess.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 
 struct Interface_143EEFA20;
-struct Object_1416872D0;
 struct Object_143EEFA20;
 struct Object_143EEFA20_1;
-struct Object_143EEFA20_3;
-struct Object_143F9B600;
 
 
 struct Interface_143EEFA20
@@ -54,15 +52,6 @@ struct Object_143EEFA20_1
     char _unk0x00[0x30];
     short n30;                          // 0x30
 };
-struct Object_143EEFA20_3
-{
-    char _unk0x00[0x34];
-    unsigned char n34;                  // 0x34
-};
-
-
-
-
 
 
 // 0x0000000143EEFA20
@@ -72,13 +61,13 @@ void sub_0000000143EEFA20(ChronicleSetsListPanel* pThis, unsigned char nArg2, in
     Object_143EEFA20_1* pLocal2 = (Object_143EEFA20_1*)((void*)sub_000000014040F000(nLocal1, nArg3));
     int nLocal3 = pLocal2->n30;
     void* pLocal4 = &pThis->n200;
-    sub_0000000143F9B600((Object_143F9B600*)pLocal4, *(unsigned char*)((char*)&nLocal3 + 0));
+    sub_0000000143F9B600((Object_143EECFC0*)pLocal4, *(unsigned char*)((char*)&nLocal3 + 0));
     ((Interface_143EEFA20*)pThis->m_itemListWidget)->vf24();
     void* pLocal5 = sub_0000000143F9B9D0(&pThis->n200);
     int nLocal6 = 0;
     for (; (void*)(long long)nLocal6 < sub_0000000143EEF8E0(pLocal5); ++nLocal6)
     {
-        Object_143EEFA20_3* pLocal7 = (Object_143EEFA20_3*)sub_0000000143EED5B0(pLocal5, (void*)(long long)nLocal6);
+        Object_143EE9780_1* pLocal7 = (Object_143EE9780_1*)sub_0000000143EED5B0(pLocal5, (void*)(long long)nLocal6);
         if (pLocal7->n34 == nLocal3)
         {
             break;
@@ -89,6 +78,6 @@ void sub_0000000143EEFA20(ChronicleSetsListPanel* pThis, unsigned char nArg2, in
         return;
     }
     void* pLocal8 = pThis->m_itemListWidget;
-    sub_00000001416872D0((Object_1416872D0*)pLocal8, nLocal6, 0, 0);
+    sub_00000001416872D0((Object_140533780*)pLocal8, nLocal6, 0, 0);
 }
 

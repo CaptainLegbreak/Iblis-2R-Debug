@@ -5,6 +5,7 @@
 #include "D2UI/UISystem.h"
 #include "bc/assert.h"
 #include "D2Client/UIPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Class_1406BDCF0;
@@ -13,18 +14,11 @@ struct Object_14041E630_1;
 struct Object_1406BD0A0;
 struct Object_1406BD0A0_1;
 struct Object_1406BD0A0_2;
-struct Object_1406BD0A0_3;
-struct Object_1406BD0A0_4;
-struct Object_1406BD0A0_5;
 struct Object_1406BD5B0;
 struct Object_1406BD5B0_2;
 struct Object_1406BD6D0;
 struct Object_1406BD6D0_1;
-struct Object_1406BD6D0_2;
 struct Object_1406BD8A0;
-struct Object_1406BDE90;
-struct Object_1406BDEC0;
-struct Object_1416D62F0_1;
 struct Size_1406BD0A0;
 struct Temp_1406BD0A0;
 
@@ -60,20 +54,6 @@ struct Object_1406BD0A0_2
     int n04;                            // 0x04
     int n08;                            // 0x08
 };
-struct Object_1406BD0A0_3
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-};
-struct Object_1406BD0A0_4
-{
-    float f00;                          // 0x00
-    float f04;                          // 0x04
-};
-struct Object_1406BD0A0_5
-{
-    int n00;                            // 0x00
-};
 struct Object_1406BD5B0
 {
     Object_1406BD5B0() = default; Object_1406BD5B0(int);
@@ -96,26 +76,9 @@ struct Object_1406BD6D0_1
 {
     void* _unk0x00[2];
 };
-struct Object_1406BD6D0_2
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-};
 struct Object_1406BD8A0
 {
     unsigned char n00;                  // 0x00
-};
-struct Object_1406BDE90
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-};
-struct Object_1406BDEC0
-{
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
 };
 #pragma pack(push, 1)
 struct Size_1406BD0A0
@@ -143,10 +106,8 @@ Temp_1406BD0A0 sub_000000014041E320(const void*, const Temp_1406BD0A0&);   // 0x
 }
 
 
-
-
 // 0x00000001406BD0A0
-bool sub_00000001406BD0A0(void* pArg1, Object_1406BD0A0_1* pArg2, Object_1406BD0A0_5* pArg3, int nArg4, int nArg5, unsigned char nArg6)
+bool sub_00000001406BD0A0(void* pArg1, Object_1406BD0A0_1* pArg2, D2RectStrc* pArg3, int nArg4, int nArg5, unsigned char nArg6)
 {
     ((unsigned char*)pArg2)[0] = 0;
     Object_1406BD0A0 tLocal1;
@@ -163,7 +124,7 @@ bool sub_00000001406BD0A0(void* pArg1, Object_1406BD0A0_1* pArg2, Object_1406BD0
         tLocal2.n04 = 0x7FFFFFFF;
         tLocal2.n08 = 0x7FFFFFFF;
         Object_1406BD0A0_3 tLocal3;
-        sub_00000001416D62F0(&((char*)pArg2)[0], &pArg2->n80, (Object_1416D62F0_1*)(&tLocal3), GetScale_14019F160(), &tLocal2.n04);
+        sub_00000001416D62F0(&((char*)pArg2)[0], &pArg2->n80, (Object_1406BD0A0_3*)(&tLocal3), GetScale_14019F160(), &tLocal2.n04);
         nLocal4 = tLocal3.n00;
         nLocal5 = tLocal3.n04;
     }
@@ -194,11 +155,11 @@ bool sub_00000001406BD0A0(void* pArg1, Object_1406BD0A0_1* pArg2, Object_1406BD0
         }
         if (nArg6)
         {
-            sub_00000001406BDE90((Object_1406BDE90*)pArg3, nLocal9, nLocal10 - nLocal5);
+            sub_00000001406BDE90((D2RectStrc*)pArg3, nLocal9, nLocal10 - nLocal5);
         }
         else
         {
-            sub_00000001406BDE90((Object_1406BDE90*)pArg3, nLocal9, nLocal10);
+            sub_00000001406BDE90((D2RectStrc*)pArg3, nLocal9, nLocal10);
         }
     }
     else
@@ -209,7 +170,7 @@ bool sub_00000001406BD0A0(void* pArg1, Object_1406BD0A0_1* pArg2, Object_1406BD0
             int nLocal12 = nLocal11 - sub_00000001403F3070() - 16 - nLocal5;
             int nLocal13 = UNITS_GetClientCoordX((UNIT const*)pArg1);
             int nLocal14 = nLocal13 - sub_00000001403F3050();
-            sub_00000001406BDE90((Object_1406BDE90*)pArg3, nLocal14, nLocal12);
+            sub_00000001406BDE90((D2RectStrc*)pArg3, nLocal14, nLocal12);
         }
         else
         {
@@ -217,23 +178,23 @@ bool sub_00000001406BD0A0(void* pArg1, Object_1406BD0A0_1* pArg2, Object_1406BD0
             int nLocal16 = nLocal15 - sub_00000001403F3070();
             int nLocal17 = UNITS_GetClientCoordX((UNIT const*)pArg1);
             tLocal2.n00 = nLocal17 - sub_00000001403F3050();
-            sub_00000001406BDE90((Object_1406BDE90*)pArg3, tLocal2.n00, nLocal16);
+            sub_00000001406BDE90((D2RectStrc*)pArg3, tLocal2.n00, nLocal16);
         }
     }
-    sub_00000001406BDEC0((Object_1406BDEC0*)pArg3, nLocal4, nLocal5);
+    sub_00000001406BDEC0((D2RectStrc*)pArg3, nLocal4, nLocal5);
     void* pLocal19;
-    Object_1406BD0A0_4 tLocal18;
+    D2PointFStrc tLocal18;
     if (UISystem::GetRenderingToHD())
     {
-        tLocal18.f00 = 0.0f;
-        tLocal18.f04 = 0.0f;
+        tLocal18.fX = 0.0f;
+        tLocal18.fY = 0.0f;
         pLocal19 = (void*)sub_000000014040F3F0((char*)sub_000000014107FCD0());
 #line 140 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\showitems_common.cpp"
         if (BC_VERIFY_TEXT(pLocal19, "unitTransLayer", "No unit translation layer found for unit."))
         {
             if (sub_000000014113BD50(pLocal19, pArg1, &tLocal18, nArg6))
             {
-                sub_00000001406BDE90((Object_1406BDE90*)pArg3, (int)tLocal18.f00, (int)tLocal18.f04 - nLocal5);
+                sub_00000001406BDE90((D2RectStrc*)pArg3, (int)tLocal18.fX, (int)tLocal18.fY - nLocal5);
             }
             else
             {
@@ -249,8 +210,8 @@ bool sub_00000001406BD0A0(void* pArg1, Object_1406BD0A0_1* pArg2, Object_1406BD0
     {
         return false;
     }
-    pArg3->n00 -= nLocal4 >> 1;
-    *(Temp_1406BD0A0*)pArg3 = By_BD0A0::sub_000000014041E320((Object_14041E320*)pArg3, ((Class_1406BDCF0*)g_000000014ABD0200)->sub_00000001406BDCF0(GetScale_14019F160()));
+    pArg3->nA -= nLocal4 >> 1;
+    *(Temp_1406BD0A0*)pArg3 = By_BD0A0::sub_000000014041E320((D2RectStrc*)pArg3, ((Class_1406BDCF0*)g_000000014ABD0200)->sub_00000001406BDCF0(GetScale_14019F160()));
     return true;
 }
 
@@ -261,7 +222,7 @@ void sub_00000001406BD5B0(void* pArg1, Object_1406BD5B0_2* pArg2, void* color)
     BC_ASSERT(color);
     Object_1406BD5B0 tLocal1;
     tLocal1 = *(Object_1406BD5B0*)pArg1;
-    sub_00000001406BD6D0((Object_1406BD6D0_2*)(&tLocal1));
+    sub_00000001406BD6D0((D2RectStrc*)(&tLocal1));
     sub_0000000141002DC0(tLocal1.n00, tLocal1.n04, tLocal1.n00 + tLocal1.n08, tLocal1.n04 + tLocal1.n0C, color, 1);
     if (UISystem::GetRenderingToHD())
     {
@@ -273,13 +234,13 @@ void sub_00000001406BD5B0(void* pArg1, Object_1406BD5B0_2* pArg2, void* color)
 }
 
 // 0x00000001406BD6D0
-void sub_00000001406BD6D0(Object_1406BD6D0_2* pArg1)
+void sub_00000001406BD6D0(D2RectStrc* pArg1)
 {
     if (!UISystem::GetRenderingToHD())
     {
         Object_1406BD6D0_1 tLocal2;
         void* pLocal1 = sub_0000000141003CE0(((Object_1406BD6D0*)sub_000000014069F900(pArg1, &tLocal2))->p00);
-        sub_00000001406BDE90((Object_1406BDE90*)pArg1, *(int*)((char*)&pLocal1 + 0) - pArg1->n08 / 2, *(int*)((char*)&pLocal1 + 4) - pArg1->n0C / 2);
+        sub_00000001406BDE90((D2RectStrc*)pArg1, *(int*)((char*)&pLocal1 + 0) - pArg1->nC / 2, *(int*)((char*)&pLocal1 + 4) - pArg1->nD / 2);
     }
 }
 
@@ -321,16 +282,16 @@ void sub_00000001406BD8A0()
 }
 
 // 0x00000001406BDE90
-void sub_00000001406BDE90(Object_1406BDE90* pArg1, int nArg2, int nArg3)
+void sub_00000001406BDE90(D2RectStrc* pArg1, int nArg2, int nArg3)
 {
-    pArg1->n00 = nArg2;
-    pArg1->n04 = nArg3;
+    pArg1->nA = nArg2;
+    pArg1->nB = nArg3;
 }
 
 // 0x00000001406BDEC0
-void sub_00000001406BDEC0(Object_1406BDEC0* pArg1, int nArg2, int nArg3)
+void sub_00000001406BDEC0(D2RectStrc* pArg1, int nArg2, int nArg3)
 {
-    pArg1->n08 = nArg2;
-    pArg1->n0C = nArg3;
+    pArg1->nC = nArg2;
+    pArg1->nD = nArg3;
 }
 

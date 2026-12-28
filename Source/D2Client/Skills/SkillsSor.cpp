@@ -8,13 +8,12 @@
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Client/SkillsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct D2DynamicPathStrc;
 struct D2UnitStrc;
 struct Object_140718140;
-struct Object_140718460_1;
-struct Object_140719120_1;
 struct Object_140719CA0_1;
 struct Object_140915950;
 struct Room;
@@ -25,49 +24,11 @@ struct Object_140718140
     UNIT* p00;                              // 0x00
     char _unk0x08[0x8];
 };
-struct Object_140718460_1
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x4];
-    void* p08;                          // 0x08
-    char _unk0x10[0x10];
-    int n20;                            // 0x20
-    int n24;                            // 0x24
-    int n28;                            // 0x28
-    unsigned char n2C;                  // 0x2C
-    char _unk0x2D[0x3];
-    unsigned char n30;                  // 0x30
-    char _unk0x31[0xB];
-    int n3C;                            // 0x3C
-    int n40;                            // 0x40
-    char _unk0x44[0x2C];
-    int n70;                            // 0x70
-    int n74;                            // 0x74
-    char _unk0x78[0x28];
-};
-struct Object_140719120_1
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x4];
-    void* p08;                          // 0x08
-    char _unk0x10[0x10];
-    int n20;                            // 0x20
-    int n24;                            // 0x24
-    int n28;                            // 0x28
-    int n2C;                            // 0x2C
-    int n30;                            // 0x30
-    char _unk0x34[0x8];
-    int n3C;                            // 0x3C
-    int n40;                            // 0x40
-    char _unk0x44[0x5C];
-};
 struct Object_140719CA0_1
 {
     char _unk0x00[0x24];
     int n24;                            // 0x24
 };
-
-
 
 
 static void sub_000000014071A040(UNIT* pArg1, void* pArg2);
@@ -230,7 +191,7 @@ int sub_0000000140718460(void* pArg1, int nArg2, int nArg3)
     }
     UNITS_SetUnitFlag40((UNIT*)pArg1, 1);
     int nLocal4 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, ((int*)&pLocal2->dwCalc)[0], nArg2, nArg3);
-    Object_140718460_1 tLocal5;
+    Object_14061AB90 tLocal5;
     sub_000000014057F5D0((Object_14057F5D0*)((D2MissileStrc*)(&tLocal5)));
     memset(&tLocal5, 0, 152);
     tLocal5.n00 = 33;
@@ -464,7 +425,7 @@ int sub_0000000140719120(void* pArg1, int nArg2, int nArg3)
         int nLocal9 = UnitGetGameY((UNIT*)pLocal7);
         nLocal6 = nLocal9 - UnitGetGameY((UNIT*)pArg1);
     }
-    Object_140719120_1 tLocal10;
+    Object_14061AB90 tLocal10;
     sub_000000014057F5D0((Object_14057F5D0*)((D2MissileStrc*)(&tLocal10)));
     memset(&tLocal10, 0, 152);
     tLocal10.n00 = 33;

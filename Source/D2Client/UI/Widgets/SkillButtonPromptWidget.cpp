@@ -5,22 +5,17 @@
 #include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 
 struct Buffer;
-struct Object_1415D8460_1;
-struct Object_143F63C50_1;
 struct Object_143F63C50_2;
 struct Object_143F63D90;
 struct TypeField;
 struct sub_00000001403C03E0_Pair;
 
 
-struct Object_143F63C50_1
-{
-    long long _unk0x00[5];
-};
 struct Object_143F63C50_2
 {
     void* _unk0x00[2];
@@ -57,9 +52,6 @@ struct sub_0000000143F63E00
 extern char g_00000001489CB678[];   // 0x00000001489CB678
 
 
-
-
-
 // 0x0000000143F639F0
 void sub_0000000143F639F0(SkillButtonPromptWidget* pThis)
 {
@@ -85,11 +77,11 @@ void* sub_0000000143F63A80()
 // 0x0000000143F63C50
 void sub_0000000143F63C50(SkillButtonPromptWidget* pThis)
 {
-    Object_143F63C50_1 tLocal2;
+    D2StringStrc tLocal2;
     void* pLocal1 = sub_000000014051EA30(&tLocal2, pThis->m_skillButton, 1);
     Object_143F63C50_2 tLocal3;
     ((sub_00000001403C03E0_Pair*)pLocal1)->Make(&tLocal3);
-    sub_00000001415D8460((Object_1415D8460_1*)pThis, &tLocal3);
+    sub_00000001415D8460((Object_140533780*)pThis, &tLocal3);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal2));
 }
 

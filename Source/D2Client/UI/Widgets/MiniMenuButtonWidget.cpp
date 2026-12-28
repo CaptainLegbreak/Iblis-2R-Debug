@@ -7,6 +7,7 @@
 #include "bc/assert.h"
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
@@ -16,10 +17,6 @@ struct LootFilterString;
 struct Object_1415DAAE0;
 struct Object_143F53C10_1;
 struct Object_143F540B0;
-struct Object_143F540B0_1;
-struct Object_143F541F0;
-struct Object_143F541F0_1;
-struct Object_143F552C0;
 struct Object_143F55790;
 struct TypeField;
 struct sub_0000000140384160_Arg;
@@ -31,8 +28,9 @@ struct Buffer
 };
 struct Object_143F53C10_1
 {
-    char _unk0x00[0xC];
-    int n0C;                            // 0x0C
+    void* p00;                              // 0x00
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
 };
 struct Object_143F540B0
 {
@@ -40,39 +38,6 @@ struct Object_143F540B0
     int nB88;                               // 0xB88
     char _unk0xB8C[0x4];
     unsigned char nB90;                     // 0xB90
-};
-struct Object_143F540B0_1
-{
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-    char _unk0x0C[0x4];
-};
-struct Object_143F541F0
-{
-    char _unk0x00[0xB88];
-    int nB88;                           // 0xB88
-    char _unk0xB8C[0x4];
-    unsigned char nB90;                 // 0xB90
-};
-struct Object_143F541F0_1
-{
-    void* p00;                          // 0x00
-    char _unk0x08[0x8];
-};
-struct Object_143F552C0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0xB80];
-    int nB88;                               // 0xB88
-    char _unk0xB8C[0x4];
-    unsigned char nB90;                     // 0xB90
-    char _unk0xB91[0x27];
-    int nBB8;                               // 0xBB8
-    int nBBC;                               // 0xBBC
-    int nBC0;                               // 0xBC0
-    int nBC4;                               // 0xBC4
-    int nBC8;                               // 0xBC8
-    int nBCC;                               // 0xBCC
 };
 struct Object_143F55790
 {
@@ -106,9 +71,9 @@ struct sub_0000000143F553B0
     void* _unk0x00[1];
 };
 
-extern Object_143F540B0_1 g_00000001489C7E00[];   // 0x00000001489C7E00
+extern Object_143F53C10_1 g_00000001489C7E00[];   // 0x00000001489C7E00
+// iblis: differs the same type under the one name it has in these files
 extern char g_00000001489C8050[];   // 0x00000001489C8050
-
 
 
 Object_143F55790* sub_0000000143F55790(void* pOwner, void* pFirst, void* pSecond);
@@ -205,12 +170,12 @@ void* sub_0000000143F540B0(Object_143F540B0* pArg1, void* pArg2)
 }
 
 // 0x0000000143F541F0
-void sub_0000000143F541F0(Object_143F541F0* pArg1, int nArg2)
+void sub_0000000143F541F0(Object_14072C2D0* pArg1, int nArg2)
 {
     if (nArg2 >= 0 && nArg2 < 8)
     {
         pArg1->nB88 = nArg2;
-        sub_0000000140387B90((LootFilterString*)(&pArg1->nB90), StrGetStringByKey(blz::string_view((const char*)(((Object_143F541F0_1*)g_00000001489C7E00)[pArg1->nB88].p00))));
+        sub_0000000140387B90((LootFilterString*)(&pArg1->nB90), StrGetStringByKey(blz::string_view((const char*)(((Object_143F53C10_1*)g_00000001489C7E00)[pArg1->nB88].p00))));
         if (nArg2 == 3 && GameIsSinglePlayer())
         {
             sub_00000001415DAAE0((Object_1415DAAE0*)pArg1);
@@ -226,11 +191,11 @@ void* sub_0000000143F552C0(Object_143F552C0* pArg1, void* pArg2, void* pArg3)
 {
     sub_00000001415D9970((ButtonWidget*)pArg1, pArg2, pArg3);
     pArg1->p00 = g_00000001489C8050;
-    pArg1->nB88 = 8;
+    (*(int*)&pArg1->nB88) = 8;
     sub_0000000140339830(&pArg1->nB90);
     pArg1->nBB8 = 0;
     pArg1->nBBC = 0;
-    pArg1->nBC0 = 0;
+    (*(int*)&pArg1->nBC0) = 0;
     pArg1->nBC4 = 0;
     pArg1->nBC8 = 0;
     pArg1->nBCC = 0;

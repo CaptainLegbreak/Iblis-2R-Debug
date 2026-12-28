@@ -4,25 +4,15 @@
 // iblis: std:c++17
 #include "bc/assert.h"
 #include "D2Client/GamePrivate.h"
+#include "D2Client/Types.h"
 
 
 struct D2DrlgActStrc;
 struct Group_1403F5880_4;
 struct Interface_1403F5BB0;
 struct Object_1403F56D0;
-struct Object_1403F56D0_1;
-struct Object_1403F56D0_2;
 struct Object_1403F5880;
-struct Object_1403F5880_1;
-struct Object_1403F5BB0;
-struct Object_1403F5BB0_1;
-struct Object_1403F5C40;
-struct Object_1403F5C40_1;
-struct Object_1403F5C40_2;
 struct Object_1403F5C40_3;
-struct Object_1403F5DA0;
-struct Object_1403F5DA0_1;
-struct Object_1403F5FD0;
 
 
 struct Object_1403F5880
@@ -44,78 +34,15 @@ struct Interface_1403F5BB0
 };
 struct Object_1403F56D0
 {
-    char _unk0x00[0x3E80];
-    int n3E80;                          // 0x3E80
-    int n3E84;                          // 0x3E84
-    void* p3E88;                        // 0x3E88
-};
-struct Object_1403F56D0_1
-{
-    void* _unk0x00[4];
-};
-struct Object_1403F56D0_2
-{
-    int n00;                            // 0x00
-};
-struct Object_1403F5880_1
-{
-    unsigned char n00;                  // 0x00
+    unsigned char n00;                      // 0x00
     char _unk0x01[0x3E7F];
-    int n3E80;                          // 0x3E80
-    char _unk0x3E84[0x4];
-    void* p3E88;                        // 0x3E88
-};
-struct Object_1403F5BB0
-{
-    char _unk0x00[0x3E80];
-    int n3E80;                          // 0x3E80
-    int n3E84;                          // 0x3E84
-    void* p3E88;                        // 0x3E88
-};
-struct Object_1403F5BB0_1
-{
-    char _unk0x00[0x3E88];
-    void* p3E88;                        // 0x3E88
-};
-struct Object_1403F5C40
-{
-    char _unk0x00[0x3E80];
-    int n3E80;                          // 0x3E80
-};
-struct Object_1403F5C40_1
-{
-    long long _unk0x00[4];
-};
-struct Object_1403F5C40_2
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    void* p08;                          // 0x08
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
+    int n3E80;                              // 0x3E80
+    int n3E84;                              // 0x3E84
+    void* p3E88;                            // 0x3E88
 };
 struct Object_1403F5C40_3
 {
     long long _unk0x00[3];
-};
-struct Object_1403F5DA0
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x3E7F];
-    int n3E80;                          // 0x3E80
-};
-struct Object_1403F5DA0_1
-{
-    char _unk0x00[0x3E80];
-    int n3E80;                          // 0x3E80
-};
-struct Object_1403F5FD0
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-    void* p18;                              // 0x18
 };
 
 extern Object_1403F56D0* g_000000014994F6B0;   // 0x000000014994F6B0
@@ -131,7 +58,6 @@ extern char g_0000000145BDEE7B[];   // 0x0000000145BDEE7B
 extern char g_0000000149D39C30[];   // 0x0000000149D39C30
 extern int g_0000000149D39C34;   // 0x0000000149D39C34
 extern int g_0000000149D39C38;   // 0x0000000149D39C38
-
 
 
 static void sub_00000001403F5BB0();
@@ -162,7 +88,7 @@ void sub_00000001403F56D0()
     {
         return;
     }
-    Object_1403F56D0_2* pLocal2 = (Object_1403F56D0_2*)(&((Object_1403F56D0_1*)g_000000014994F6B0)[g_000000014994F6B0->n3E84]);
+    Object_1403F5FD0* pLocal2 = (Object_1403F5FD0*)(&((Object_1403F5FD0*)g_000000014994F6B0)[g_000000014994F6B0->n3E84]);
     while (pLocal2->n00 <= nLocal1)
     {
         sub_00000001403F5FD0((Object_1403F5FD0*)pLocal2);
@@ -179,7 +105,7 @@ void sub_00000001403F56D0()
         {
             break;
         }
-        pLocal2 = (Object_1403F56D0_2*)(&((Object_1403F56D0_1*)g_000000014994F6B0)[g_000000014994F6B0->n3E84]);
+        pLocal2 = (Object_1403F5FD0*)(&((Object_1403F5FD0*)g_000000014994F6B0)[g_000000014994F6B0->n3E84]);
     }
 }
 
@@ -195,7 +121,7 @@ void sub_00000001403F5880()
         sub_0000000143790650(&pLocal1);
         return;
     }
-    Object_1403F5880_1* pLocal3 = (Object_1403F5880_1*)g_0000000149D35DA0;
+    Object_1403F56D0* pLocal3 = (Object_1403F56D0*)g_0000000149D35DA0;
     Group_1403F5880_4 tGroup4;
 
     tGroup4.tLocal4.n00 = 1;
@@ -203,7 +129,7 @@ void sub_00000001403F5880()
     while (pLocal3->p3E88)
     {
         ++tGroup4.tLocal4.n04;
-        pLocal3 = (Object_1403F5880_1*)pLocal3->p3E88;
+        pLocal3 = (Object_1403F56D0*)pLocal3->p3E88;
     }
     tGroup4.nLocal5 = (tGroup4.tLocal4.n04 - 1) * 500 + pLocal3->n3E80;
     tGroup4.nLocal6 = GameGetFrameCount();
@@ -212,11 +138,11 @@ void sub_00000001403F5880()
     int nLocal10;
     int nLocal9 = bcWriteFile(&pLocal1, &nLocal8, 4, &nLocal10);
     int nLocal11 = bcWriteFile(&pLocal1, &tGroup4.tLocal4, 20, &nLocal10);
-    pLocal3 = (Object_1403F5880_1*)g_0000000149D35DA0;
+    pLocal3 = (Object_1403F56D0*)g_0000000149D35DA0;
     while (pLocal3)
     {
         int nLocal12 = bcWriteFile(&pLocal1, &pLocal3->n00, (int)((long long)pLocal3->n3E80 * 32), &nLocal10);
-        pLocal3 = (Object_1403F5880_1*)pLocal3->p3E88;
+        pLocal3 = (Object_1403F56D0*)pLocal3->p3E88;
     }
     sub_0000000143790650(&pLocal1);
 }
@@ -258,10 +184,10 @@ void sub_00000001403F5AD0()
 static void sub_00000001403F5BB0()
 {
     void* pLocal1 = sub_00000001436E8960();
-    Object_1403F5BB0* pLocal2 = (Object_1403F5BB0*)((Interface_1403F5BB0*)pLocal1)->vf1(0x3E90, 16);
+    Object_1403F56D0* pLocal2 = (Object_1403F56D0*)((Interface_1403F5BB0*)pLocal1)->vf1(0x3E90, 16);
     pLocal2->n3E80 = 0;
     pLocal2->n3E84 = 0;
-    ((Object_1403F5BB0_1*)g_000000014994F6B0)->p3E88 = pLocal2;
+    ((Object_1403F56D0*)g_000000014994F6B0)->p3E88 = pLocal2;
     pLocal2->p3E88 = 0;
     g_000000014994F6B0 = (Object_1403F56D0*)pLocal2;
 }
@@ -269,12 +195,12 @@ static void sub_00000001403F5BB0()
 // 0x00000001403F5C40
 static void sub_00000001403F5C40(int nArg1, void* pArg2, void* pArg3, void* pArg4)
 {
-    if (((Object_1403F5C40*)g_000000014994F6B0)->n3E80 >= 500)
+    if (((Object_1403F56D0*)g_000000014994F6B0)->n3E80 >= 500)
     {
         sub_00000001403F5BB0();
     }
-    Object_1403F5C40_2* pLocal1 = (Object_1403F5C40_2*)(&((Object_1403F5C40_1*)g_000000014994F6B0)[((Object_1403F5C40*)g_000000014994F6B0)->n3E80]);
-    ++((Object_1403F5C40*)g_000000014994F6B0)->n3E80;
+    Object_1403F5FD0* pLocal1 = (Object_1403F5FD0*)(&((Object_1403F5FD0*)g_000000014994F6B0)[((Object_1403F56D0*)g_000000014994F6B0)->n3E80]);
+    ++((Object_1403F56D0*)g_000000014994F6B0)->n3E80;
     if (sub_0000000140368D00())
     {
         return;
@@ -331,7 +257,7 @@ static void sub_00000001403F5DA0()
         sub_0000000143790650(&pLocal1);
         return;
     }
-    Object_1403F5DA0_1* pLocal7 = (Object_1403F5DA0_1*)g_0000000149D35DA0;
+    Object_1403F56D0* pLocal7 = (Object_1403F56D0*)g_0000000149D35DA0;
     int nLocal8 = 0;
     int nLocal9 = 0;
     for (; nLocal9 < g_0000000149D39C34; ++nLocal9)
@@ -342,16 +268,16 @@ static void sub_00000001403F5DA0()
         }
         if (nLocal8 + 500 >= g_0000000149D39C38)
         {
-            ((Object_1403F5DA0*)g_000000014994F6B0)->n3E80 = g_0000000149D39C38 - nLocal8;
+            ((Object_1403F56D0*)g_000000014994F6B0)->n3E80 = g_0000000149D39C38 - nLocal8;
 #line 267 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Record.cpp"
             BC_ASSERT_TEXT(nLocal9 + 1 == g_0000000149D39C34, "i + 1 == sgtReadFileHeader.nHolders");
         }
         else
         {
-            ((Object_1403F5DA0*)g_000000014994F6B0)->n3E80 = 500;
+            ((Object_1403F56D0*)g_000000014994F6B0)->n3E80 = 500;
         }
-        nLocal8 += ((Object_1403F5DA0*)g_000000014994F6B0)->n3E80;
-        int nLocal10 = bcReadFile(&pLocal1, &((Object_1403F5DA0*)g_000000014994F6B0)->n00, (int)((long long)pLocal7->n3E80 * 32), &nLocal5);
+        nLocal8 += ((Object_1403F56D0*)g_000000014994F6B0)->n3E80;
+        int nLocal10 = bcReadFile(&pLocal1, &((Object_1403F56D0*)g_000000014994F6B0)->n00, (int)((long long)pLocal7->n3E80 * 32), &nLocal5);
     }
     g_000000014994F6B0 = (Object_1403F56D0*)g_0000000149D35DA0;
     sub_0000000143790650(&pLocal1);

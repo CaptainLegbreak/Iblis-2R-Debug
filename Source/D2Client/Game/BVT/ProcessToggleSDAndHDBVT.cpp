@@ -6,11 +6,11 @@
 #include "D2UI/UISystem.h"
 #include "bc/assert.h"
 #include "D2Client/BVTPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Element_1403D49E0;
 struct Empty;
-struct Object_1407BF7C0;
 struct Object_1407C0960;
 struct Object_1407C0A60;
 struct Object_1407C0B60;
@@ -29,7 +29,6 @@ struct Object_1407C6260;
 struct Object_1407C6820;
 struct Object_1407C6820_1;
 struct SaveSystem;
-struct sub_00000001419998F0_SaveContainer;
 struct sub_0000000149E8DDA0_Static;
 
 
@@ -70,10 +69,6 @@ struct Element_1403D49E0
 struct Empty
 {
     char _unk0x00[0x1];
-};
-struct Object_1407BF7C0
-{
-    void* _unk0x00[3];
 };
 struct Object_1407C0960
 {
@@ -216,7 +211,7 @@ void sub_000000014076A1A0(void*, std::initializer_list<Element_1403D49E0>);   //
 
 void sub_00000001407C6260(void* pArg1);
 void sub_00000001407C65D0(void* pArg1);
-void sub_00000001407C6610(void* pArg1, sub_00000001419998F0_SaveContainer* pArg2);
+void sub_00000001407C6610(void* pArg1, Object_141999910* pArg2);
 void sub_00000001407C67C0(void* pArg1);
 void sub_00000001407C6820(void* pArg1);
 void sub_00000001407C68E0(void* pArg1);
@@ -227,7 +222,7 @@ void sub_00000001407C6AA0(void* pArg1);
 // 0x00000001407BF7C0
 void sub_00000001407BF7C0()
 {
-    Object_1407BF7C0 tLocal1;
+    Object_140756E30 tLocal1;
     ((sub_0000000149E8DDA0_Static*)(&tLocal1))->sub_0000000149E8DDA0_Static::sub_0000000149E8DDA0_Static();
     if (!sub_0000000140336690())
     {
@@ -255,7 +250,7 @@ void sub_00000001407C65D0(void* pArg1)
 }
 
 // 0x00000001407C6610
-void sub_00000001407C6610(void* pArg1, sub_00000001419998F0_SaveContainer* pArg2)
+void sub_00000001407C6610(void* pArg1, Object_141999910* pArg2)
 {
     sub_00000001419998F0(pArg2, 1);
 }

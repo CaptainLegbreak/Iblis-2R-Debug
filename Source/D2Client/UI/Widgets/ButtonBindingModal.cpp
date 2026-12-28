@@ -6,12 +6,12 @@
 #include "D2UI/Widgets.h"
 #include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Object_140356B90;
 struct Object_140741AD0;
 struct Object_140892770;
-struct Object_143F6A940;
 struct Object_143F6A940_1;
 struct Object_143F6A940_2;
 struct Object_143F6A940_3;
@@ -21,11 +21,6 @@ struct PropertyStore;
 struct Object_140356B90
 {
     char _unk0x00[0x120];
-};
-struct Object_143F6A940
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                      // 0x88
 };
 struct Object_143F6A940_1
 {
@@ -40,10 +35,6 @@ struct Object_143F6A940_3
     char _unk0x00[0x10];
     int n10;                                // 0x10
 };
-
-
-
-
 
 
 // 0x0000000143F6A7D0
@@ -67,7 +58,7 @@ void sub_0000000143F6A7D0(ButtonBindingModal* pThis)
     else
     {
         void* pLocal8 = sub_00000001409D4A50(UnitGetControl(UnitGetControlIndex()), nLocal3, nLocal5);
-        sub_0000000140740770((Object_140740770*)currentSkill, pLocal8, nLocal7);
+        sub_0000000140740770((Object_140533780*)currentSkill, pLocal8, nLocal7);
     }
     if (sub_0000000140336790())
     {
@@ -77,10 +68,10 @@ void sub_0000000143F6A7D0(ButtonBindingModal* pThis)
 }
 
 // 0x0000000143F6A940
-void sub_0000000143F6A940(ButtonBindingModal* pThis, Object_143F6A940* pArg2)
+void sub_0000000143F6A940(ButtonBindingModal* pThis, Object_14069B370* pArg2)
 {
     unsigned char nLocal1 = 0;
-    Object_143F6A940* pLocal2 = pArg2;
+    Object_14069B370* pLocal2 = pArg2;
     Object_143F6A940_1 tLocal3;
     Object_143F6A940_2 tLocal4;
     void* pLocal5;

@@ -5,12 +5,10 @@
 #include <intrin.h>
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 
 struct Object_143F926B0;
-struct Object_143F926B0_1;
-struct Object_143F926B0_2;
-struct Object_143F926B0_3;
 struct Object_143F92AD0;
 
 enum class Byte : unsigned char {};
@@ -19,18 +17,6 @@ struct Object_143F926B0
 {
     char _unk0x00[0x88];
     unsigned char n88;                      // 0x88
-};
-struct Object_143F926B0_1
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F926B0_2
-{
-    char _unk0x00[0x90];
-};
-struct Object_143F926B0_3
-{
-    char _unk0x00[0x90];
 };
 struct Object_143F92AD0
 {
@@ -42,9 +28,6 @@ struct Object_143F92AD0
 };
 
 extern char g_00000001489D5670[];   // 0x00000001489D5670
-
-
-
 
 
 // 0x0000000143F92590
@@ -77,10 +60,10 @@ void sub_0000000143F92590(ShowItemsPanel* pThis)
 void sub_0000000143F926B0(ShowItemsPanel* pThis, Object_143F926B0* pArg2)
 {
     Object_143F926B0* pLocal1 = pArg2;
-    Object_143F926B0_1 tLocal2;
+    Object_140365B90 tLocal2;
     if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal2, (void*)"ShowItemsPanelMessage", (void*)21)))
     {
-        Object_143F926B0_2 tLocal3;
+        Object_140365B90 tLocal3;
         void* pLocal4;
         if ((pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal3, (void*)"ResetTimerFiltered", (void*)18))))
         {
@@ -90,7 +73,7 @@ void sub_0000000143F926B0(ShowItemsPanel* pThis, Object_143F926B0* pArg2)
         else
         {
             void* pLocal6 = &pArg2->n88;
-            Object_143F926B0_3 tLocal7;
+            Object_140365B90 tLocal7;
             if (sub_00000001403670A0(pLocal6, sub_000000014035B680_Arg(&tLocal7, (void*)"ResetTimerUnfiltered", (void*)20)))
             {
                 void* pLocal8 = (void*)TIME_GetNanoseconds();

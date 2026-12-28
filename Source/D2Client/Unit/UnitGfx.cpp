@@ -6,30 +6,15 @@
 #include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/UnitPrivate.h"
+#include "D2Client/Types.h"
 
 
-struct Object_14065B480;
-struct Object_14065B480_1;
 
-
-struct Object_14065B480
-{
-    char _unk0x00[0xF1];
-    unsigned char aF1[1];
-};
-struct Object_14065B480_1
-{
-    char _unk0x00[0xC8];
-    short nC8;                          // 0xC8
-    short nCA;                          // 0xCA
-    short nCC;                          // 0xCC
-};
 
 extern unsigned char g_0000000149971A49;   // 0x0000000149971A49
 extern int g_0000000149D2BAC0;   // 0x0000000149D2BAC0
 extern unsigned char g_0000000149E88920;   // 0x0000000149E88920
 extern unsigned char g_0000000149E88921;   // 0x0000000149E88921
-
 
 
 static int sub_000000014065C060(UNIT* pArg1);
@@ -147,7 +132,7 @@ void sub_000000014065B480(UNIT* pArg1, int nArg2, int nArg3)
         {
             unsigned int nLocal6 = UnitGetClassEx(pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitGfx.cpp", 309);
             unsigned char nLocal7 = UnitGetGameVersion((UNIT const*)pArg1);
-            Object_14065B480* pLocal8 = (Object_14065B480*)sub_0000000140A82780(nLocal7, nLocal6);
+            Object_14039D3B0* pLocal8 = (Object_14039D3B0*)sub_0000000140A82780(nLocal7, nLocal6);
             unsigned int nLocal9 = UNITS_GetAnimOrSeqMode(pArg1);
             if (pLocal8->aF1[nLocal9] == 2)
             {
@@ -196,7 +181,7 @@ void sub_000000014065B480(UNIT* pArg1, int nArg2, int nArg3)
     {
         int nLocal17 = UnitGetClassEx(pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitGfx.cpp", 356);
         unsigned char nLocal18 = UnitGetGameVersion((UNIT const*)pArg1);
-        Object_14065B480_1* pLocal19 = (Object_14065B480_1*)((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal18, nLocal17));
+        Object_14061DA60* pLocal19 = (Object_14061DA60*)((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal18, nLocal17));
         if (!pLocal19)
         {
             break;

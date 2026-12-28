@@ -6,6 +6,7 @@
 #include "bc/assert.h"
 #include "intrin.h"
 #include "D2Client/EnginePrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
@@ -15,35 +16,18 @@ struct Interface_143F98490_1;
 struct Interface_143F98490_2;
 struct Object_14033A3B0;
 struct Object_142EC00B0;
-struct Object_143F98490;
 struct Object_143F98490_1;
-struct Object_143F98490_2;
 struct Object_143F98490_3;
 struct Object_143F98490_4;
-struct Object_143F98490_5;
-struct Object_143F98490_6;
-struct Object_143F98490_7;
 struct Object_143F98AA0_1;
-struct Object_143F98AA0_2;
-struct Object_143F98AA0_3;
 struct Object_143F99340_1;
-struct Object_143F99340_2;
 struct Object_143F996D0;
 struct Object_143F997B0;
-struct Object_143F998C0;
 struct Object_143F998C0_1;
-struct Object_143F998C0_2;
-struct Object_143F998C0_3;
-struct Object_143F99A90;
-struct Object_143F9A360;
-struct Object_143F9A360_1;
 struct Object_143F9A360_2;
-struct Object_143F9A360_3;
 struct Object_143F9A640;
 struct Object_143F9A6B0;
 struct Object_143F9A870;
-struct Object_143F9AAC0;
-struct Object_143F9AAC0_1;
 struct Object_143F9AAC0_2;
 struct Object_143F9AAC0_3;
 struct Object_143F9AAC0_4;
@@ -54,8 +38,6 @@ struct Object_143F9AAC0_8;
 struct Object_143F9B260;
 struct Object_143F9B260_1;
 struct Object_143F9B260_3;
-struct Object_1442AEA00;
-struct Object_1442AEA50;
 struct Temp;
 struct TempA;
 struct sub_0000000142E707A0_Record;
@@ -113,23 +95,27 @@ struct Interface_143F98490_2
     virtual void vf13();
     virtual void vf14(Temp);
 };
-struct Object_143F98490
+struct Object_143F9A640
 {
-    void* _unk0x00[2];
+    int n00;                                // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    int n18;                                // 0x18
+};
+struct Object_143F9A6B0
+{
+    void* p00;                              // 0x00
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    Object_143F9AAC0_2* p10;                // 0x10
+    int n18;                                // 0x18
+    int n1C;                                // 0x1C
+    int n20;                                // 0x20
 };
 struct Object_143F98490_1
 {
     char _unk0x00[0x80];
     Object_143F98490_3* p80;            // 0x80
-};
-struct Object_143F98490_2
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x14];
-    unsigned int n18;                   // 0x18
-    unsigned int n1C;                   // 0x1C
-    char _unk0x20[0x30];
-    int a50[1];
 };
 struct Object_143F98490_3
 {
@@ -154,21 +140,6 @@ struct Object_143F98490_4
     unsigned short _unk0x1A;
     int _unk0x1C;
 };
-struct Object_143F98490_5
-{
-    char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    char _unk0x18[0x330];
-    unsigned char n348;                 // 0x348
-};
-struct Object_143F98490_6
-{
-    void* _unk0x00[5];
-};
-struct Object_143F98490_7
-{
-    void* _unk0x00[4];
-};
 struct Object_143F996D0
 {
     char _unk0x00[0x8];
@@ -191,70 +162,15 @@ struct Object_143F997B0
     char _unk0x79[0x7];
     void* p80;                              // 0x80
 };
-struct Object_143F998C0
-{
-    void* _unk0x00[2];
-};
 struct Object_143F998C0_1
 {
     char _unk0x00[0x24];
     int n24;                                // 0x24
     int n28;                                // 0x28
 };
-struct Object_143F998C0_2
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x14];
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-};
-struct Object_143F998C0_3
-{
-    void* _unk0x00[2];
-};
-struct Object_143F99A90
-{
-    long long _unk0x00[5];
-};
-struct Object_143F9A360
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x19F];
-    unsigned char n1A0;                     // 0x1A0
-    char _unk0x1A1[0x7];
-    unsigned char n1A8;                     // 0x1A8
-};
-struct Object_143F9A360_1
-{
-    char _unk0x00[0x2B];
-    unsigned char n2B;                      // 0x2B
-};
 struct Object_143F9A360_2
 {
     void* _unk0x00[5];
-};
-struct Object_143F9A360_3
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
-};
-struct Object_143F9A640
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x4];
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-    int n18;                                // 0x18
-};
-struct Object_143F9A6B0
-{
-    void* p00;                              // 0x00
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    void* p10;                              // 0x10
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    int n20;                                // 0x20
 };
 struct Object_143F9A870
 {
@@ -263,20 +179,6 @@ struct Object_143F9A870
     void* p08;                              // 0x08
     void* p10;                              // 0x10
     int n18;                                // 0x18
-};
-struct Object_143F9AAC0
-{
-    void* _unk0x00[3];
-};
-struct Object_143F9AAC0_1
-{
-    void* p00;                          // 0x00
-    unsigned int n08;                   // 0x08
-    int n0C;                            // 0x0C
-    Object_143F9AAC0_2* p10;            // 0x10
-    int n18;                            // 0x18
-    int n1C;                            // 0x1C
-    int n20;                            // 0x20
 };
 struct Object_143F9AAC0_2
 {
@@ -340,19 +242,21 @@ extern char g_00000001489D7630[];   // 0x00000001489D7630
 extern char g_00000001489D7428[];   // 0x00000001489D7428
 
 namespace VideoDecoder { 
-void DecodeYCbCrBuffer420A(Object_143F98AA0_1*, Object_143F98AA0_2*, Object_143F98AA0_3*);   // 0x0000000143F98AA0
+void DecodeYCbCrBuffer420A(Object_143F98AA0_1*, Object_143F98490_2*, Object_143F98490_2*);   // 0x0000000143F98AA0
+// iblis: differs the same type under the one name it has in these files
 }
 namespace VideoDecoder { 
-void DecodeYCbCrBuffer444(Object_143F99340_1*, Object_143F99340_2*);   // 0x0000000143F99340
+void DecodeYCbCrBuffer444(Object_143F99340_1*, Object_143F98490_2*);   // 0x0000000143F99340
+// iblis: differs the same type under the one name it has in these files
 }
 
 
 static void sub_0000000143F99A90(void* pArg1);
-static void* sub_0000000143F9A360(Object_143F9A360* pArg1, void* pArg2, void* pArg3, int nArg4, unsigned char nArg5);
+static void* sub_0000000143F9A360(Object_14034EB50* pArg1, void* pArg2, void* pArg3, int nArg4, unsigned char nArg5);
 static void* sub_0000000143F9A640(Object_143F9A640* pArg1, int* pArg2, void* pArg3, void* pArg4, int* pArg5);
 static void* sub_0000000143F9A6B0(Object_143F9A6B0* pArg1, void** pArg2, int* pArg3, int* pArg4, void** pArg5, int* pArg6, int* pArg7, int* pArg8);
 unsigned char sub_0000000143F9A870(Object_143F9A870* pArg1, unsigned char nArg2);
-static void sub_0000000143F9AAC0(Object_143F9AAC0_1* pArg1, unsigned int nArg2, unsigned int nArg3);
+static void sub_0000000143F9AAC0(Object_143F9A6B0* pArg1, unsigned int nArg2, unsigned int nArg3);
 void sub_0000000143F9B260(Object_143F9B260_1* pArg1, void* pArg2);
 
 
@@ -381,7 +285,7 @@ void* sub_0000000143F983F0(void* pArg1, void* pArg2, void* pArg3)
 // 0x0000000143F98490
 void VideoDecoder_DecodeYCbCrBuffer420(Object_143F98490_1* pArg1, Object_143F98490_2* image)
 {
-    Object_143F98490 tLocal1;
+    Object_140349500 tLocal1;
     ZoneScoped((Object_14033A3B0*)(&tLocal1), g_00000001489D73B0, 1);
     if (!pArg1->p80)
     {
@@ -417,15 +321,15 @@ void VideoDecoder_DecodeYCbCrBuffer420(Object_143F98490_1* pArg1, Object_143F984
         sub_000000014101EE10(&tLocal7.n18, (void*)"Cutscene upload");
         if (pArg1->p80->p00)
         {
-            void* pLocal8 = &((Object_143F98490_5*)sub_0000000142B782F0())->n348;
+            void* pLocal8 = &((Object_1404EA4F0_1*)sub_0000000142B782F0())->n348;
             void* pLocal9 = pArg1->p80->p00;
             sub_0000000142EC00B0((Object_142EC00B0*)pLocal8, pLocal9);
         }
-        void* pLocal10 = ((Object_143F98490_5*)sub_0000000142B782F0())->p10;
+        void* pLocal10 = ((Object_1404EA4F0_1*)sub_0000000142B782F0())->p10;
         void* pLocal11;
         ((Interface_143F98490*)pLocal10)->vf2(&pLocal11, &tLocal7, 9, Temp{ pArg1->p80 });
     }
-    void* pLocal12 = ((Object_143F98490_5*)sub_0000000142B782F0())->p10;
+    void* pLocal12 = ((Object_1404EA4F0_1*)sub_0000000142B782F0())->p10;
     pLocal6 = ((Interface_143F98490_1*)pLocal12)->vf13(TempA{ pArg1->p80->p00 }, 0, 0);
     unsigned int nLocal13 = image->n18;
     int nLocal14 = nLocal13 / 2;
@@ -435,7 +339,7 @@ void VideoDecoder_DecodeYCbCrBuffer420(Object_143F98490_1* pArg1, Object_143F984
     int nLocal18 = image->a50[0];
     int nLocal19 = image->a50[1];
     int nLocal20 = image->a50[2];
-    Object_143F98490_6 tLocal21;
+    Object_143F9A6B0 tLocal21;
     sub_0000000143F9A6B0((Object_143F9A6B0*)(&tLocal21), &pLocal6, &nLocal14, &nLocal17, (void**)(&image), &nLocal18, &nLocal19, &nLocal20);
     unsigned int nLocal22 = (int)(long long)sub_00000001431E4B60(sub_0000000141974FF0()) + 1;
     int nLocal23 = nLocal16 / nLocal22;
@@ -447,17 +351,17 @@ void VideoDecoder_DecodeYCbCrBuffer420(Object_143F98490_1* pArg1, Object_143F984
         if ((unsigned int)nLocal25 < nLocal22 - 1)
         {
             void* pLocal26 = sub_0000000141974FF0();
-            Object_143F98490_7 tLocal28;
+            Object_143F9A640 tLocal28;
             void* pLocal27 = sub_0000000143F9A640((Object_143F9A640*)(&tLocal28), &nLocal25, &tLocal21, &nLocal24, &nLocal23);
             void* pLocal29;
-            sub_0000000143F9A360((Object_143F9A360*)pLocal26, &pLocal29, pLocal27, 2, 1);
+            sub_0000000143F9A360((Object_14034EB50*)pLocal26, &pLocal29, pLocal27, 2, 1);
             sub_0000000140356950(&pLocal29);
         }
         else
         {
             unsigned int nLocal30 = nLocal25 * nLocal23;
             unsigned int nLocal31 = nLocal16;
-            sub_0000000143F9AAC0((Object_143F9AAC0_1*)(&tLocal21), nLocal30, nLocal31);
+            sub_0000000143F9AAC0((Object_143F9A6B0*)(&tLocal21), nLocal30, nLocal31);
             sub_000000014154EAF0(&nLocal24);
         }
     }
@@ -465,7 +369,7 @@ void VideoDecoder_DecodeYCbCrBuffer420(Object_143F98490_1* pArg1, Object_143F984
     {
         sub_000000014378FC10();
     }
-    void* pLocal32 = ((Object_143F98490_5*)sub_0000000142B782F0())->p10;
+    void* pLocal32 = ((Object_1404EA4F0_1*)sub_0000000142B782F0())->p10;
     ((Interface_143F98490_2*)pLocal32)->vf14(Temp{ pArg1->p80->p00 });
     sub_000000014033AAB0(&tLocal1);
 }
@@ -514,7 +418,7 @@ unsigned char sub_0000000143F997B0(Object_143F997B0* pArg1, void* pArg2, unsigne
 // 0x0000000143F998C0
 bool DecodeFrame(D2VideoDecoderStrc* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5)
 {
-    Object_143F998C0 tLocal1;
+    Object_140349500 tLocal1;
     ((float(*)(void*, void*, unsigned char))ZoneScoped)(&tLocal1, g_00000001489D7608, 1);
     if (!pArg1->p80)
     {
@@ -523,12 +427,12 @@ bool DecodeFrame(D2VideoDecoderStrc* pArg1, void* pArg2, void* pArg3, void* pArg
         return bLocal2;
     }
     void* pLocal3 = nullptr;
-    Object_143F998C0_2* pLocal4 = nullptr;
-    Object_143F998C0_3 tLocal5;
+    Object_143F98490_2* pLocal4 = nullptr;
+    Object_140349500 tLocal5;
     ((float(*)(void*, void*, unsigned char))ZoneScoped)(&tLocal5, g_00000001489D7630, 1);
     if (pArg4)
         pLocal3 = sub_0000000143F983F0(pArg4, pArg5, &pArg1->n40);
-    pLocal4 = (Object_143F998C0_2*)sub_0000000143F983F0(pArg2, pArg3, &pArg1->n08);
+    pLocal4 = (Object_143F98490_2*)sub_0000000143F983F0(pArg2, pArg3, &pArg1->n08);
     sub_000000014033AAB0(&tLocal5);
     if (!pLocal4)
     {
@@ -536,18 +440,18 @@ bool DecodeFrame(D2VideoDecoderStrc* pArg1, void* pArg2, void* pArg3, void* pArg
         sub_000000014033AAB0(&tLocal1);
         return bLocal6;
     }
-    pArg1->p80->n24 = pLocal4->n18;
-    pArg1->p80->n28 = pLocal4->n1C;
+    pArg1->p80->n24 = (*(int*)&pLocal4->n18);
+    pArg1->p80->n28 = (*(int*)&pLocal4->n1C);
     int nLocal7 = pLocal4->n00;
     if (nLocal7 == 258)
     {
         if (pArg1->n78 && pLocal3)
-            VideoDecoder::DecodeYCbCrBuffer420A((Object_143F98AA0_1*)pArg1, (Object_143F98AA0_2*)pLocal4, (Object_143F98AA0_3*)pLocal3);
+            VideoDecoder::DecodeYCbCrBuffer420A((Object_143F98AA0_1*)pArg1, (Object_143F98490_2*)pLocal4, (Object_143F98490_2*)pLocal3);
         else
             VideoDecoder_DecodeYCbCrBuffer420((Object_143F98490_1*)pArg1, (Object_143F98490_2*)pLocal4);
     }
     else if (nLocal7 == 262)
-        VideoDecoder::DecodeYCbCrBuffer444((Object_143F99340_1*)pArg1, (Object_143F99340_2*)pLocal4);
+        VideoDecoder::DecodeYCbCrBuffer444((Object_143F99340_1*)pArg1, (Object_143F98490_2*)pLocal4);
     bool bLocal8 = true;
     sub_000000014033AAB0(&tLocal1);
     return bLocal8;
@@ -556,11 +460,11 @@ bool DecodeFrame(D2VideoDecoderStrc* pArg1, void* pArg2, void* pArg3, void* pArg
 // 0x0000000143F99A90
 static void sub_0000000143F99A90(void* pArg1)
 {
-    Object_143F99A90 tLocal1;
+    D2StringStrc tLocal1;
     InlineString16(&tLocal1);
     sub_000000014033D8E0(&tLocal1, sub_00000001442AEA00((Object_1442AEA00*)pArg1));
     sub_000000014033D8E0(&tLocal1, (void*)"\n");
-    void* pLocal2 = sub_00000001442AEA50((Object_1442AEA50*)pArg1);
+    void* pLocal2 = sub_00000001442AEA50((Object_1442AEA00*)pArg1);
     if (pLocal2)
     {
         sub_000000014033D8E0(&tLocal1, pLocal2);
@@ -571,7 +475,7 @@ static void sub_0000000143F99A90(void* pArg1)
 }
 
 // 0x0000000143F9A360
-static void* sub_0000000143F9A360(Object_143F9A360* pArg1, void* pArg2, void* pArg3, int nArg4, unsigned char nArg5)
+static void* sub_0000000143F9A360(Object_14034EB50* pArg1, void* pArg2, void* pArg3, int nArg4, unsigned char nArg5)
 {
 #line 264 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\Jobs.h"
     BC_ASSERT_TEXT(!sub_000000014033AD00(&pArg1->n00), "!m_shutdown", "Cannot enqueue a job before initializing the job system or while shutting down!");
@@ -583,10 +487,10 @@ static void* sub_0000000143F9A360(Object_143F9A360* pArg1, void* pArg2, void* pA
     void* pLocal2 = operator new(72, pLocal1);
     void* pLocal3;
     sub_0000000140355620(&pLocal3, sub_0000000140354380(pLocal2, &pArg1->n1A8));
-    ((Object_143F9A360_1*)sub_0000000140357520(&pLocal3))->n2B = nArg5;
+    ((Object_14034EB50_1*)sub_0000000140357520(&pLocal3))->n2B = nArg5;
     Object_143F9A360_2 tLocal4;
     void* pLocal5 = sub_0000000143F9A5F0(&tLocal4, sub_0000000143F9A5E0(pArg3));
-    sub_0000000143F9A260(&((Object_143F9A360_3*)sub_0000000140357520(&pLocal3))->n08, pLocal5);
+    sub_0000000143F9A260(&((Object_14034EB50_1*)sub_0000000140357520(&pLocal3))->n08, pLocal5);
     void* pLocal6 = sub_0000000140357540(&pArg1->n1A0);
     void* pLocal7 = sub_0000000140363580(&pLocal3);
     sub_0000000141975770(pLocal6, pLocal7, nArg4);
@@ -611,7 +515,7 @@ static void* sub_0000000143F9A6B0(Object_143F9A6B0* pArg1, void** pArg2, int* pA
     pArg1->p00 = *pArg2;
     pArg1->n08 = *pArg3;
     pArg1->n0C = *pArg4;
-    pArg1->p10 = *pArg5;
+    (*(void **)&pArg1->p10) = *pArg5;
     pArg1->n18 = *pArg6;
     pArg1->n1C = *pArg7;
     pArg1->n20 = *pArg8;
@@ -624,15 +528,15 @@ unsigned char sub_0000000143F9A870(Object_143F9A870* pArg1, unsigned char nArg2)
     int nLocal1 = pArg1->n00 * pArg1->n18;
     int nLocal2 = nLocal1 + pArg1->n18;
     void* pLocal3 = pArg1->p08;
-    sub_0000000143F9AAC0((Object_143F9AAC0_1*)pLocal3, (unsigned int)nLocal1, (unsigned int)nLocal2);
+    sub_0000000143F9AAC0((Object_143F9A6B0*)pLocal3, (unsigned int)nLocal1, (unsigned int)nLocal2);
     sub_000000014154EAF0(pArg1->p10);
     return 1;
 }
 
 // 0x0000000143F9AAC0
-static void sub_0000000143F9AAC0(Object_143F9AAC0_1* pArg1, unsigned int nArg2, unsigned int nArg3)
+static void sub_0000000143F9AAC0(Object_143F9A6B0* pArg1, unsigned int nArg2, unsigned int nArg3)
 {
-    Object_143F9AAC0 tLocal1;
+    Object_140370600 tLocal1;
     ZoneScoped(&tLocal1, g_00000001489D7428, 1);
     unsigned int nLocal2 = nArg2;
     for (; nLocal2 < nArg3; ++nLocal2)
@@ -644,7 +548,7 @@ static void sub_0000000143F9AAC0(Object_143F9AAC0_1* pArg1, unsigned int nArg2, 
         unsigned long long nLocal7 = pArg1->p10->a30[1] + (unsigned long long)(pArg1->n1C * nLocal2);
         unsigned long long nLocal8 = pArg1->p10->a30[2] + (unsigned long long)(pArg1->n20 * nLocal2);
         unsigned int nLocal9 = 0;
-        for (; nLocal9 < pArg1->n08; ++nLocal9)
+        for (; nLocal9 < (*(unsigned int*)&pArg1->n08); ++nLocal9)
         {
             int nLocal10 = ((Object_143F9AAC0_3*)nLocal7)->n00 - 128;
             ++nLocal7;

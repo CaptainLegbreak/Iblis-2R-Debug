@@ -4,22 +4,13 @@
 // iblis: std:c++17
 #include "bc/assert.h"
 #include "D2Client/QuestPrivate.h"
+#include "D2Client/Types.h"
 
 
-struct Object_14065CA70;
 
-
-struct Object_14065CA70
-{
-    char _unk0x00[0x14];
-    int n14;                            // 0x14
-};
 
 extern Object_14065CA70 g_0000000145C65F50[];   // 0x0000000145C65F50
 // iblis: differs this file reads it as another type
-
-
-
 
 
 // 0x000000014065CA70

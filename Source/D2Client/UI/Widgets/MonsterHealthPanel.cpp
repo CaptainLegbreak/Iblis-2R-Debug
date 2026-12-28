@@ -4,35 +4,18 @@
 // iblis: std:c++17
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
+#include "D2Client/Types.h"
 
 
 struct Interface_1406BB2C0;
 struct Interface_1406BB2C0_1;
 struct Interface_1406BB2C0_2;
-struct Object_1403916E0_1;
 struct Object_14069E330;
 struct Object_14069E520;
 struct Object_1406BB2C0;
-struct Object_1406BB2C0_10;
-struct Object_1406BB2C0_12;
-struct Object_1406BB2C0_13;
-struct Object_1406BB2C0_15;
-struct Object_1406BB2C0_1;
-struct Object_1406BB2C0_2;
-struct Object_1406BB2C0_3;
 struct Object_1406BB2C0_4;
 struct Object_1406BB2C0_5;
-struct Object_1406BB2C0_6;
-struct Object_1406BB2C0_7;
-struct Object_1406BB2C0_9;
-struct Object_140894060;
-struct Object_1415B0990;
-struct Object_1415B0990_2;
-struct Object_1415B0A30;
-struct Object_1415B0BC0;
-struct Object_1415B0C80;
 struct Object_1415B16D0;
-struct Object_1415D8460_1;
 
 
 struct Interface_1406BB2C0
@@ -79,42 +62,13 @@ struct Interface_1406BB2C0_2
 };
 struct Object_14069E330
 {
-    void sub_00000001415B0FE0(Object_1403916E0_1*);   // 0x00000001415B0FE0
+    void sub_00000001415B0FE0(D2PointStrc*);   // 0x00000001415B0FE0
     void* _unk0x00[1];
 };
 struct Object_1406BB2C0
 {
     char _unk0x00[0x88];
     unsigned char n88;                  // 0x88
-};
-struct Object_1406BB2C0_1
-{
-    void* _unk0x00[2];
-};
-struct Object_1406BB2C0_10
-{
-    void* _unk0x00[2];
-};
-struct Object_1406BB2C0_12
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
-};
-struct Object_1406BB2C0_13
-{
-    void* _unk0x00[2];
-};
-struct Object_1406BB2C0_15
-{
-    void* _unk0x00[2];
-};
-struct Object_1406BB2C0_2
-{
-    void* _unk0x00[2];
-};
-struct Object_1406BB2C0_3
-{
-    void* _unk0x00[2];
 };
 struct Object_1406BB2C0_4
 {
@@ -133,27 +87,11 @@ struct Object_1406BB2C0_5
 {
     void* _unk0x00[2];
 };
-struct Object_1406BB2C0_6
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
-};
-struct Object_1406BB2C0_7
-{
-    void* _unk0x00[2];
-};
-struct Object_1406BB2C0_9
-{
-    void* _unk0x00[2];
-};
 
 extern char g_0000000145C72F41[];   // 0x0000000145C72F41
 extern char g_0000000145C72F42[];   // 0x0000000145C72F42
 extern char g_0000000145C72F43[];   // 0x0000000145C72F43
 extern char g_0000000145C72F4A[];   // 0x0000000145C72F4A
-
-
-
 
 
 // 0x00000001406BB240
@@ -185,9 +123,9 @@ void sub_00000001406BB2C0(MonsterHealthPanel* pThis, Object_1406BB2C0* pArg2, vo
     case 8286970633356497018:
         if (pLocal3)
         {
-            Object_1406BB2C0_1 tLocal7;
+            D2StringViewStrc tLocal7;
             sub_0000000140384160((Object_140384160*)(&tLocal7), g_0000000145C72F41);
-            sub_00000001415D8460((Object_1415D8460_1*)pLocal3, &tLocal7);
+            sub_00000001415D8460((Object_140533780*)pLocal3, &tLocal7);
         }
         if (pLocal4)
         {
@@ -195,15 +133,15 @@ void sub_00000001406BB2C0(MonsterHealthPanel* pThis, Object_1406BB2C0* pArg2, vo
         }
         if (pLocal5)
         {
-            Object_1406BB2C0_2 tLocal8;
+            D2StringViewStrc tLocal8;
             sub_0000000140384160((Object_140384160*)(&tLocal8), g_0000000145C72F42);
-            sub_00000001415D8460((Object_1415D8460_1*)pLocal5, &tLocal8);
+            sub_00000001415D8460((Object_140533780*)pLocal5, &tLocal8);
         }
         if (pLocal6)
         {
-            Object_1406BB2C0_3 tLocal9;
+            D2StringViewStrc tLocal9;
             sub_0000000140384160((Object_140384160*)(&tLocal9), g_0000000145C72F43);
-            sub_00000001415D8460((Object_1415D8460_1*)pLocal6, &tLocal9);
+            sub_00000001415D8460((Object_140533780*)pLocal6, &tLocal9);
         }
         if (pLocal1)
         {
@@ -219,63 +157,63 @@ void sub_00000001406BB2C0(MonsterHealthPanel* pThis, Object_1406BB2C0* pArg2, vo
         Object_1406BB2C0_4* pLocal10 = (Object_1406BB2C0_4*)sub_00000001406BBB60(pArg2);
         if (nArg4 && pLocal10->n30 != -1)
         {
-            ((Object_14069E330*)pArg3)->sub_00000001415B0FE0((Object_1403916E0_1*)(&pLocal10->n30));
+            ((Object_14069E330*)pArg3)->sub_00000001415B0FE0((D2PointStrc*)(&pLocal10->n30));
         }
         if (pLocal3)
         {
-            Object_1406BB2C0_6* pLocal11 = (Object_1406BB2C0_6*)sub_000000014069E520((Object_14069E520*)pLocal3);
+            Object_14040DB70* pLocal11 = (Object_14040DB70*)sub_000000014069E520((Object_14069E520*)pLocal3);
             *(Object_1406BB2C0_5*)(&pLocal11->n08) = *(Object_1406BB2C0_5*)(&pLocal10->n08);
-                Object_1406BB2C0_7 tLocal12;
+                D2StringViewStrc tLocal12;
             sub_0000000140384160((Object_140384160*)(&tLocal12), pLocal10->p00);
-            sub_00000001415D8460((Object_1415D8460_1*)pLocal3, &tLocal12);
+            sub_00000001415D8460((Object_140533780*)pLocal3, &tLocal12);
             if (pLocal4)
             {
                 int nLocal13 = (int)((float)sub_00000001416D2380(pLocal10->p00, pLocal11, GetScale_14019F160()) / sub_000000014069E380((Object_14069E330*)pThis));
-                sub_00000001415B0C80((Object_1415B0C80*)pLocal4, nLocal13);
+                sub_00000001415B0C80((Object_140533780*)pLocal4, nLocal13);
                 if (nArg4)
                 {
-                    sub_00000001415B0BC0((Object_1415B0BC0*)pLocal4, pThis->n16C - nLocal13 / 2);
+                    sub_00000001415B0BC0((Object_140533780*)pLocal4, pThis->n16C - nLocal13 / 2);
                 }
                 else
                 {
-                    sub_00000001415B0BC0((Object_1415B0BC0*)pLocal4, pThis->n168 - nLocal13 / 2);
+                    sub_00000001415B0BC0((Object_140533780*)pLocal4, pThis->n168 - nLocal13 / 2);
                 }
             }
         }
         if (pLocal4)
         {
             ((Interface_1406BB2C0*)pLocal4)->vf10(1);
-            sub_0000000140894060((Object_140894060*)pLocal4, pLocal10->n18);
+            sub_0000000140894060((Object_140533780*)pLocal4, pLocal10->n18);
             if (pLocal1)
             {
                 ((Interface_1406BB2C0_1*)pLocal1)->vf10(pLocal10->n38);
-                    Object_1406BB2C0_9 tLocal14;
-                sub_00000001415B0A30((Object_1415B0A30*)pLocal1, GetRect((Object_1415B0990*)pLocal4, (Object_1415B0990_2*)(&tLocal14)));
+                    D2RectStrc tLocal14;
+                sub_00000001415B0A30((Object_140533780*)pLocal1, GetRect((Object_140533780*)pLocal4, (D2RectStrc*)(&tLocal14)));
             }
             if (pLocal2)
             {
                 ((Interface_1406BB2C0_2*)pLocal2)->vf10(!pLocal10->n38 ? true : false);
-                    Object_1406BB2C0_10 tLocal15;
-                sub_00000001415B0A30((Object_1415B0A30*)pLocal2, GetRect((Object_1415B0990*)pLocal4, (Object_1415B0990_2*)(&tLocal15)));
+                    D2RectStrc tLocal15;
+                sub_00000001415B0A30((Object_140533780*)pLocal2, GetRect((Object_140533780*)pLocal4, (D2RectStrc*)(&tLocal15)));
             }
         }
         if (pLocal5)
         {
                 Object_1406BB2C0_5 tLocal16;
             tLocal16 = *(Object_1406BB2C0_5*)(&pLocal10->n08);
-            *(Object_1406BB2C0_5*)(&((Object_1406BB2C0_12*)sub_000000014069E520((Object_14069E520*)pLocal5))->n08) = tLocal16;
-                Object_1406BB2C0_13 tLocal17;
+            *(Object_1406BB2C0_5*)(&((Object_14040DB70*)sub_000000014069E520((Object_14069E520*)pLocal5))->n08) = tLocal16;
+                D2StringViewStrc tLocal17;
             sub_0000000140384160((Object_140384160*)(&tLocal17), (char)((unsigned char*)pLocal10->p20)[0] ? pLocal10->p20 : pLocal10->p28);
-            sub_00000001415D8460((Object_1415D8460_1*)pLocal5, &tLocal17);
+            sub_00000001415D8460((Object_140533780*)pLocal5, &tLocal17);
         }
         if (pLocal6)
         {
                 Object_1406BB2C0_5 tLocal18;
             tLocal18 = *(Object_1406BB2C0_5*)(&pLocal10->n08);
-            *(Object_1406BB2C0_5*)(&((Object_1406BB2C0_12*)sub_000000014069E520((Object_14069E520*)pLocal6))->n08) = tLocal18;
-                Object_1406BB2C0_15 tLocal19;
+            *(Object_1406BB2C0_5*)(&((Object_14040DB70*)sub_000000014069E520((Object_14069E520*)pLocal6))->n08) = tLocal18;
+                D2StringViewStrc tLocal19;
             sub_0000000140384160((Object_140384160*)(&tLocal19), (char)((unsigned char*)pLocal10->p20)[0] ? (void*)pLocal10->p28 : (void*)g_0000000145C72F4A);
-            sub_00000001415D8460((Object_1415D8460_1*)pLocal6, &tLocal19);
+            sub_00000001415D8460((Object_140533780*)pLocal6, &tLocal19);
         }
     }
     }

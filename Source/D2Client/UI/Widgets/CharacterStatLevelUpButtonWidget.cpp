@@ -34,9 +34,6 @@ struct Object_143F82E70
 extern char g_00000001489D09B0[];   // 0x00000001489D09B0
 
 
-
-
-
 // 0x0000000143F82650
 void sub_0000000143F82650(CharacterStatLevelUpButtonWidget* pThis)
 {

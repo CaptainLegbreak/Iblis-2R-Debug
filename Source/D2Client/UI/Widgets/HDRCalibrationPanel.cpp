@@ -5,11 +5,11 @@
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Object_140356B90;
 struct Object_143F44260;
-struct Setting_0000000140093760;
 
 
 struct Object_140356B90
@@ -28,19 +28,16 @@ struct Object_143F44260
 extern char g_00000001489C58D8[];   // 0x00000001489C58D8
 
 
-
-
-
 // 0x0000000143F43BE0
 void sub_0000000143F43BE0(HDRCalibrationPanel* pThis)
 {
-    Setting_0000000140093760* pLocal1 = sub_000000014042C370();
+    Object_14044F180* pLocal1 = sub_000000014042C370();
     int nLocal2 = pThis->n1E0;
     sub_0000000142A485A0(pLocal1, nLocal2);
-    Setting_0000000140093760* pLocal3 = sub_000000014042C450();
+    Object_14044F180* pLocal3 = sub_000000014042C450();
     int nLocal4 = pThis->n1E4;
     sub_0000000142A485A0(pLocal3, nLocal4);
-    Setting_0000000140093760* pLocal5 = sub_000000014042C530();
+    Object_14044F180* pLocal5 = sub_000000014042C530();
     int nLocal6 = pThis->n1E8;
     sub_0000000142A485A0(pLocal5, nLocal6);
     void* pLocal7 = sub_0000000143EE1400(pThis, (void*)"PaperWhiteNits");

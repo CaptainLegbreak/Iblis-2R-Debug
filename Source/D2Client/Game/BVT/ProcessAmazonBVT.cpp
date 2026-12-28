@@ -5,6 +5,7 @@
 #include <initializer_list>
 #include "bc/assert.h"
 #include "D2Client/BVTPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Class_140810500_Table_1407F3250;
@@ -15,10 +16,8 @@ struct Element_1408D0170_in106C0;
 struct Empty;
 struct Object_140810500;
 struct Object_140810500_1;
-struct Object_140810500_2;
 struct Object_1408106C0;
 struct Object_1408106C0_1;
-struct Object_1408106C0_2;
 struct Object_140810FF0;
 struct Object_140811100;
 struct Object_140811300;
@@ -73,10 +72,6 @@ struct Object_140810500_1
 {
     int n00;                            // 0x00
 };
-struct Object_140810500_2
-{
-    void* _unk0x00[3];
-};
 struct Object_1408106C0
 {
     int n00;                            // 0x00
@@ -84,10 +79,6 @@ struct Object_1408106C0
 struct Object_1408106C0_1
 {
     int n00;                            // 0x00
-};
-struct Object_1408106C0_2
-{
-    void* _unk0x00[3];
 };
 struct Object_140810FF0
 {
@@ -162,7 +153,7 @@ void sub_0000000140814020(void* pArg1);
 void sub_0000000140810500()
 {
     int nLocal1 = 15;
-    Object_140810500_2 tLocal4;
+    Object_140756E30 tLocal4;
     int nLocal2;
     unsigned char nLocal5;
     int nLocal3;
@@ -175,7 +166,7 @@ void sub_0000000140810500()
 void sub_00000001408106C0()
 {
     int nLocal1 = 32;
-    Object_1408106C0_2 tLocal4;
+    Object_140756E30 tLocal4;
     int nLocal2;
     unsigned char nLocal5;
     int nLocal3;

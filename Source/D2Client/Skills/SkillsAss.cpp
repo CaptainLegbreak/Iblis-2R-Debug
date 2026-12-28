@@ -8,6 +8,7 @@
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Client/SkillsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct D2DynamicPathStrc;
@@ -17,8 +18,6 @@ struct Object_1407210D0;
 struct Object_14089DE10_1;
 struct Object_14089E9B0;
 struct Object_14089ED90;
-struct Object_14089FBD0;
-struct Object_14089FBD0_1;
 struct Object_140915950;
 struct StaticPath;
 
@@ -72,34 +71,12 @@ struct Object_14089ED90
     short n162;                         // 0x162
     short n164;                         // 0x164
 };
-struct Object_14089FBD0
-{
-    long long _unk0x00[2];
-};
-struct Object_14089FBD0_1
-{
-    int n00;                            // 0x00
-    int _unk0x04;
-    void* p08;                          // 0x08
-    void* _unk0x10[2];
-    int n20;                            // 0x20
-    int n24;                            // 0x24
-    int n28;                            // 0x28
-    int _unk0x2C;
-    void* _unk0x30[1];
-    int _unk0x38;
-    int n3C;                            // 0x3C
-    int n40;                            // 0x40
-    int _unk0x44;
-    void* _unk0x48[11];
-};
 struct StaticPath{char unknown0[0x10];int x,y;};
 
 extern int g_0000000145CA4000[];   // 0x0000000145CA4000
 extern int g_0000000145CA4140[];   // 0x0000000145CA4140
 extern int g_0000000145CA4300[];   // 0x0000000145CA4300
 extern int g_0000000145CA4440[];   // 0x0000000145CA4440
-
 
 
 static void sub_000000014089FDA0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nSkip);
@@ -629,7 +606,7 @@ void SKILLDESC_MissileScatter(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int 
     int nLocal3 = nArg6 * nArg6;
     int nLocal4 = nLocal3;
     int nLocal5 = nArg6 << 1;
-    Object_14089FBD0_1 tLocal6;
+    Object_14061AB90 tLocal6;
     sub_000000014057F5D0((Object_14057F5D0*)((D2MissileStrc*)(&tLocal6)));
     memset(&tLocal6, 0, 152);
     tLocal6.n00 = 1;

@@ -7,6 +7,7 @@
 #include "D2UI/Widgets.h"
 #include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
@@ -19,32 +20,18 @@ struct Object_1403576C0_1;
 struct Object_1403576C0_2;
 struct Object_14038FF10;
 struct Object_14040DD50;
-struct Object_14040DFB0;
-struct Object_14041CE20_1;
-struct Object_14069E0A0;
-struct Object_14069E0A0_1;
 struct Object_14069E330;
-struct Object_141094DD0_1;
 struct Object_1415B0AE0;
-struct Object_1415B6B30;
 struct Object_1415B6B30_1;
-struct Object_1415B6E30;
 struct Object_1415B7510;
 struct Object_1415B7850;
-struct Object_1415D8460_1;
 struct Object_1415DAAE0;
-struct Object_1415DAC90;
 struct Object_1415E6640;
-struct Object_143F59020_1;
 struct Object_143F59020_2;
 struct Object_143F59980_1;
-struct Object_143F59980_2;
-struct Object_143F59980_3;
 struct Object_143F5A340_in5A340;
-struct Object_143F5BC70;
 struct Object_143F5C0F0;
 struct Object_143F5C360;
-struct Object_143F5C3D0;
 struct Object_143F5C3D0_in5A340;
 struct Reported;
 struct TypeField;
@@ -93,19 +80,9 @@ struct Object_1415E6640
     char _unk0xBF1[0x14F];
     unsigned char nD40;                     // 0xD40
 };
-struct Object_143F59020_1
-{
-    long long _unk0x00[5];
-};
-#pragma pack(push, 1)
-#pragma pack(pop)
 struct Object_143F59020_2
 {
     void* _unk0x00[2];
-};
-struct Object_143F59980_3
-{
-    long long _unk0x00[5];
 };
 #pragma pack(push, 1)
 struct Object_143F59980_1
@@ -125,53 +102,10 @@ struct Object_143F59980_1
     char _unk0x234[0x11C];
 };
 #pragma pack(pop)
-struct Object_143F59980_2
-{
-    long long _unk0x00[2];
-};
 struct Object_143F5A340_in5A340
 {
     char _unk0x00[0xD60];
     Object_143F5C3D0_in5A340* pD60;                 // 0xD60
-    void* pD68;                             // 0xD68
-};
-struct Object_143F5BC70
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0xB80];
-    unsigned char nB88;                     // 0xB88
-    char _unk0xB89[0xB];
-    int nB94;                               // 0xB94
-    unsigned char nB98;                     // 0xB98
-    char _unk0xB99[0x3];
-    int nB9C;                               // 0xB9C
-    int nBA0;                               // 0xBA0
-    int nBA4;                               // 0xBA4
-    int nBA8;                               // 0xBA8
-    int nBAC;                               // 0xBAC
-    int nBB0;                               // 0xBB0
-    int nBB4;                               // 0xBB4
-    int nBB8;                               // 0xBB8
-    char _unk0xBBC[0x4];
-    unsigned char nBC0;                     // 0xBC0
-    char _unk0xBC1[0x27];
-    int nBE8;                               // 0xBE8
-    int nBEC;                               // 0xBEC
-    unsigned char nBF0;                     // 0xBF0
-    char _unk0xBF1[0x13F];
-    unsigned char nD30;                     // 0xD30
-    char _unk0xD31[0x7];
-    int nD38;                               // 0xD38
-    int nD3C;                               // 0xD3C
-    unsigned char nD40;                     // 0xD40
-    char _unk0xD41[0xF];
-    void* pD50;                             // 0xD50
-    unsigned char nD58;                     // 0xD58
-    unsigned char nD59;                     // 0xD59
-    unsigned char nD5A;                     // 0xD5A
-    char _unk0xD5B[0x1];
-    int nD5C;                               // 0xD5C
-    void* pD60;                             // 0xD60
     void* pD68;                             // 0xD68
 };
 struct Object_143F5C0F0
@@ -186,11 +120,6 @@ struct Object_143F5C360
     void* operator new(unsigned long long nSize) noexcept;   // 0x0000000140367000
 
     Object_143F5C360(void* pFirst, void* pSecond);   // 0x0000000143F5BC70
-};
-struct Object_143F5C3D0
-{
-    char _unk0x00[0x144];
-    unsigned char n144;                     // 0x144
 };
 struct Object_143F5C3D0_in5A340
 {
@@ -275,7 +204,7 @@ void sub_0000000143F59020(LevelUpButtonWidget* pThis)
         void* pLocal5 = (void*&)pThis->m_leftPanelOffset;
         if (sub_00000001416CC840())
         {
-            sub_000000014069E0A0((Object_14069E0A0*)(&pLocal5), (Object_14069E0A0_1*)(&pThis->m_leftPanel800BonusOffset.x));
+            sub_000000014069E0A0((D2PointStrc*)(&pLocal5), (D2PointStrc*)(&pThis->m_leftPanel800BonusOffset.x));
         }
         void* pLocal7;
         if (nLocal4)
@@ -285,7 +214,7 @@ void sub_0000000143F59020(LevelUpButtonWidget* pThis)
         }
         else
         {
-            void* pLocal8 = sub_0000000141094DD0((Object_141094DD0_1*)(&pLocal5));
+            void* pLocal8 = sub_0000000141094DD0((D2PointStrc*)(&pLocal5));
             pLocal7 = &pLocal8;
         }
         void* pLocal9 = pLocal7;
@@ -302,7 +231,7 @@ void sub_0000000143F59020(LevelUpButtonWidget* pThis)
         void* pLocal15 = (void*&)pThis->m_rightPanelOffset;
         if (sub_00000001416CC840())
         {
-            sub_000000014069E0A0((Object_14069E0A0*)(&pLocal15), (Object_14069E0A0_1*)(&pThis->m_rightPanel800BonusOffset.x));
+            sub_000000014069E0A0((D2PointStrc*)(&pLocal15), (D2PointStrc*)(&pThis->m_rightPanel800BonusOffset.x));
         }
         void* pLocal17;
         if (nLocal14)
@@ -312,7 +241,7 @@ void sub_0000000143F59020(LevelUpButtonWidget* pThis)
         }
         else
         {
-            void* pLocal18 = sub_0000000141094DD0((Object_141094DD0_1*)(&pLocal15));
+            void* pLocal18 = sub_0000000141094DD0((D2PointStrc*)(&pLocal15));
             pLocal17 = &pLocal18;
         }
         void* pLocal19 = pLocal17;
@@ -334,7 +263,7 @@ void sub_0000000143F59020(LevelUpButtonWidget* pThis)
         }
         else
         {
-            void* pLocal27 = sub_0000000141094DD0((Object_141094DD0_1*)(&pThis->m_newStatsButtonOverlapOffset));
+            void* pLocal27 = sub_0000000141094DD0((D2PointStrc*)(&pThis->m_newStatsButtonOverlapOffset));
             pLocal26 = &pLocal27;
         }
         void* pLocal28 = pLocal26;
@@ -350,7 +279,7 @@ void sub_0000000143F59020(LevelUpButtonWidget* pThis)
     {
         if (sub_0000000140336790())
         {
-            sub_00000001415DAC90((Object_1415DAC90*)pThis);
+            sub_00000001415DAC90((Object_140533780*)pThis);
         }
         else
         {
@@ -363,13 +292,13 @@ void sub_0000000143F59020(LevelUpButtonWidget* pThis)
         if (pThis->pD60 && sub_000000014040F370(pThis->pD60))
         {
             void* pLocal33 = pThis->pD60;
-            sub_0000000143F5C3D0((Object_143F5C3D0*)pLocal33, 0);
+            sub_0000000143F5C3D0((Object_140533780*)pLocal33, 0);
         }
         pThis->n679 = 0;
     }
     ((Interface_143F59020*)pThis)->vf9(!pThis->n67A ? true : false);
 #line 253 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LevelUpButtonWidget.cpp"
-    if (BC_VERIFY_HAND((void*)(unsigned long long)pThis->nD5C < sub_0000000143F5B930((Object_143F59020_1(&)[8])pThis->m_labels), (&c0 = *(const Reported*)pThis), "m_activeTypesBitfield < blz::size(m_labels)", "\"ShouldDisplay() reported active types that don't exist\"", sub_0000000143F5B5C0, "ShouldDisplay() reported active types that don't exist", &c0.nD5C))
+    if (BC_VERIFY_HAND((void*)(unsigned long long)pThis->nD5C < sub_0000000143F5B930((D2StringStrc(&)[8])pThis->m_labels), (&c0 = *(const Reported*)pThis), "m_activeTypesBitfield < blz::size(m_labels)", "\"ShouldDisplay() reported active types that don't exist\"", sub_0000000143F5B5C0, "ShouldDisplay() reported active types that don't exist", &c0.nD5C))
     {
         if (pThis->m_isFloating && pThis->pD50)
         {
@@ -381,10 +310,10 @@ void sub_0000000143F59020(LevelUpButtonWidget* pThis)
             else
             {
                 void* pLocal34 = pThis->pD50;
-                void* pLocal35 = &((Object_143F59020_1(&)[8])pThis->m_labels)[pThis->nD5C];
+                void* pLocal35 = &((D2StringStrc(&)[8])pThis->m_labels)[pThis->nD5C];
                 Object_143F59020_2 tLocal36;
                 ((sub_00000001403C03E0_Pair*)pLocal35)->Make(&tLocal36);
-                sub_00000001415D8460((Object_1415D8460_1*)pLocal34, &tLocal36);
+                sub_00000001415D8460((Object_140533780*)pLocal34, &tLocal36);
                 ((Interface_143F59020_1*)pThis->pD50)->vf9(1);
                 ((Interface_143F59020_1*)pThis->pD50)->vf10(1);
             }
@@ -409,7 +338,7 @@ void sub_0000000143F59020(LevelUpButtonWidget* pThis)
             if (!sub_00000001406B4920())
             {
                 void* pLocal37 = pThis->pD60;
-                sub_0000000143F5C3D0((Object_143F5C3D0*)pLocal37, 0);
+                sub_0000000143F5C3D0((Object_140533780*)pLocal37, 0);
             }
         }
         else
@@ -419,7 +348,7 @@ void sub_0000000143F59020(LevelUpButtonWidget* pThis)
             if (fLocal38 >= 60.0f)
             {
                 void* pLocal39 = pThis->pD60;
-                sub_0000000143F5C3D0((Object_143F5C3D0*)pLocal39, 0);
+                sub_0000000143F5C3D0((Object_140533780*)pLocal39, 0);
             }
         }
     }
@@ -437,22 +366,22 @@ void sub_0000000143F59980(LevelUpButtonWidget* pThis)
             sub_00000001415E69A0(pThis);
             return;
         }
-        if (sub_00000001415B6E30((Object_1415B6E30*)(&pThis->nD40)))
+        if (sub_00000001415B6E30((Object_1415B69A0*)(&pThis->nD40)))
         {
             sub_000000014040DD50((Object_14040DD50*)(&tLocal1.n40));
-            void* pLocal2 = sub_000000014041CE20((Object_14041CE20_1*)(&pThis->m_socketOffset.x), sub_000000014069E380((Object_14069E330*)pThis));
+            void* pLocal2 = sub_000000014041CE20((D2PointStrc*)(&pThis->m_socketOffset.x), sub_000000014069E380((Object_14069E330*)pThis));
             void* pLocal3 = sub_00000001403576C0((Object_1403576C0_1*)sub_00000001415B0EA0((Object_14069E330*)pThis, (void**)(&tLocal1)), (Object_1403576C0_2*)(&pLocal2));
             void* pLocal4 = &pThis->nD40;
-            sub_00000001415B6B30((Object_1415B6B30*)pLocal4, (Object_1415B6B30_1*)(&pLocal3), (Object_1415B7510*)(&tLocal1.n40), sub_000000014069E380((Object_14069E330*)pThis));
+            sub_00000001415B6B30((Object_1415B69A0*)pLocal4, (Object_1415B6B30_1*)(&pLocal3), (Object_1415B7510*)(&tLocal1.n40), sub_000000014069E380((Object_14069E330*)pThis));
         }
     }
     if ((!pThis->pD50 || !sub_000000014038FF10((Object_14038FF10*)pThis->pD50)) && sub_00000001415E72B0(pThis))
     {
         sub_000000014040DFB0((Object_14040DFB0*)(&tLocal1.nF0));
         tLocal1.p22C = (void*&)pThis->m_tooltipOffset;
-        *(Object_143F59980_2*)(&tLocal1.n08) = *(Object_143F59980_2*)sub_000000014069E3F0(pThis, &tLocal1.n30);
-        void* pLocal5 = c_str(&((Object_143F59980_3(&)[8])pThis->m_labels)[pThis->nD5C]);
-        *(Object_143F59980_2*)(&tLocal1.n20) = *(Object_143F59980_2*)(&tLocal1.n08);
+        *(D2RectStrc*)(&tLocal1.n08) = *(D2RectStrc*)sub_000000014069E3F0(pThis, &tLocal1.n30);
+        void* pLocal5 = c_str(&((D2StringStrc(&)[8])pThis->m_labels)[pThis->nD5C]);
+        *(D2RectStrc*)(&tLocal1.n20) = *(D2RectStrc*)(&tLocal1.n08);
         sub_000000014158FB40(pLocal5, &tLocal1.n20, &tLocal1.nF0, g_00000001489C9305);
     }
     sub_00000001415DA730(pThis);
@@ -479,9 +408,9 @@ void sub_0000000143F59BC0(LevelUpButtonWidget* pThis)
                 sub_00000001404035E0(16, 0);
                 sub_0000000140403610(14, false);
             }
-            if ((Object_143F5C3D0*)pThis->pD60 && sub_000000014040F370((Object_143F5C3D0*)pThis->pD60))
+            if ((Object_140533780*)pThis->pD60 && sub_000000014040F370((Object_140533780*)pThis->pD60))
             {
-                Object_143F5C3D0* pLocal4 = (Object_143F5C3D0*)pThis->pD60;
+                Object_140533780* pLocal4 = (Object_140533780*)pThis->pD60;
                 sub_0000000143F5C3D0(pLocal4, 0);
             }
         }
@@ -521,7 +450,7 @@ void sub_0000000143F5A340(void* pArg1)
         Object_143F5C3D0_in5A340* pLocal1 = ((Object_143F5A340_in5A340*)pArg1)->pD60;
         sub_00000001415FD260(pLocal1, 1);
         Object_143F5C3D0_in5A340* pLocal2 = ((Object_143F5A340_in5A340*)pArg1)->pD60;
-        sub_0000000143F5C3D0((Object_143F5C3D0*)pLocal2, 1);
+        sub_0000000143F5C3D0((Object_140533780*)pLocal2, 1);
         Object_143F5C3D0_in5A340* pLocal3 = ((Object_143F5A340_in5A340*)pArg1)->pD60;
         sub_00000001415B7850((Object_1415B7850*)pLocal3, 0);
         void* pLocal4 = (void*)TIME_GetNanoseconds();
@@ -635,7 +564,7 @@ int sub_0000000143F5A630(LevelUpButtonWidget* pThis)
 }
 
 // 0x0000000143F5BC70
-void* sub_0000000143F5BC70(Object_143F5BC70* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F5BC70(Object_143F552C0* pArg1, void* pArg2, void* pArg3)
 {
     sub_00000001415D9970((ButtonWidget*)pArg1, pArg2, pArg3);
     pArg1->p00 = g_00000001489C95B8;
@@ -691,7 +620,7 @@ Object_143F5C360* sub_0000000143F5C360(void* pOwner, void* pFirst, void* pSecond
 }
 
 // 0x0000000143F5C3D0
-void sub_0000000143F5C3D0(Object_143F5C3D0* pArg1, unsigned char nArg2)
+void sub_0000000143F5C3D0(Object_140533780* pArg1, unsigned char nArg2)
 {
     pArg1->n144 = nArg2;
 }

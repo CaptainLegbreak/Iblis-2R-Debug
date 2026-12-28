@@ -8,6 +8,7 @@
 #include "bc/assert.h"
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct Buffer;
@@ -18,38 +19,12 @@ struct Interface_1406975D0_1;
 struct Interface_1406975D0_2;
 struct Interface_1406975D0_3;
 struct Object_140355A80;
-struct Object_140355A80_3;
-struct Object_140355A80_4;
 struct Object_140356B90;
-struct Object_1406975D0_10;
-struct Object_1406975D0_12;
-struct Object_1406975D0_14;
-struct Object_1406975D0_16;
-struct Object_1406975D0_18;
 struct Object_1406975D0_19;
-struct Object_1406975D0_1;
-struct Object_1406975D0_20;
-struct Object_1406975D0_21;
-struct Object_1406975D0_22;
-struct Object_1406975D0_23;
-struct Object_1406975D0_24;
-struct Object_1406975D0_25;
-struct Object_1406975D0_26;
-struct Object_1406975D0_3;
-struct Object_1406975D0_5;
-struct Object_1406975D0_6;
-struct Object_1406975D0_8;
 struct Object_140698790;
 struct Object_140699610;
-struct Object_1406999A0;
-struct Object_1406999D0;
 struct Object_140699A10;
-struct Object_1406B4580;
-struct Object_1406B46A0;
-struct Object_1406B4850;
-struct Object_14088DB70;
 struct Object_1415B16D0;
-struct Object_1415D8460_1;
 
 
 struct Interface_1406975D0
@@ -112,30 +87,6 @@ struct Object_140356B90
 {
     char _unk0x00[0x120];
 };
-struct Object_1406975D0_1
-{
-    void* _unk0x00[2];
-};
-struct Object_1406975D0_10
-{
-    long long _unk0x00[5];
-};
-struct Object_1406975D0_12
-{
-    long long _unk0x00[5];
-};
-struct Object_1406975D0_14
-{
-    long long _unk0x00[5];
-};
-struct Object_1406975D0_16
-{
-    void* _unk0x00[2];
-};
-struct Object_1406975D0_18
-{
-    void* _unk0x00[2];
-};
 struct Object_1406975D0_19
 {
     void* _unk0x00[2];
@@ -160,50 +111,6 @@ struct Object_1406975D0_19
     int _unk0x1B4;
     void* _unk0x1B8[17];
 };
-struct Object_1406975D0_20
-{
-    void* _unk0x00[2];
-};
-struct Object_1406975D0_21
-{
-    long long _unk0x00[17];
-};
-struct Object_1406975D0_22
-{
-    long long _unk0x00[18];
-};
-struct Object_1406975D0_23
-{
-    long long _unk0x00[18];
-};
-struct Object_1406975D0_24
-{
-    long long _unk0x00[36];
-};
-struct Object_1406975D0_25
-{
-    long long _unk0x00[5];
-};
-struct Object_1406975D0_26
-{
-    long long _unk0x00[5];
-};
-struct Object_1406975D0_3
-{
-    void* _unk0x00[2];
-};
-struct Object_1406975D0_5
-{
-    void* _unk0x00[2];
-};
-struct Object_1406975D0_6
-{
-    void* _unk0x00[2];
-};
-struct Object_1406975D0_8
-{
-    long long _unk0x00[5];
-};
 #pragma pack(push, 1)
 struct Object_140698790
 {
@@ -227,15 +134,11 @@ extern void* g_0000000149E89AD8;   // 0x0000000149E89AD8
 extern char g_0000000145C6D8F0[];   // 0x0000000145C6D8F0
 
 
-
 static void sub_00000001406989D0();
 static void sub_0000000140698A20();
 
 
-
 typedef bool (*Fn_1406972D0)(void*, void*);
-struct Object_1406972D0_1;
-struct Object_1406972D0_2;
 struct Object_1406972D0_3;
 struct Object_1406972D0_4;
 struct Object_1406972D0_5;
@@ -257,14 +160,6 @@ struct Object_1406972D0_3
     int n08;                                // 0x08
     char _unk0x0C[0x4];
     int n10;                                // 0x10
-};
-struct Object_1406972D0_2
-{
-    char _unk0x00[0x90];
-};
-struct Object_1406972D0_1
-{
-    char _unk0x00[0x90];
 };
 struct Object_1406972D0
 {
@@ -300,7 +195,7 @@ void sub_00000001406972D0(D2UIWidgetStrc* pArg1, Object_1406972D0* pArg2)
 {
     bool bLocal1 = false;
     Object_1406972D0* pLocal2 = pArg2;
-    Object_1406972D0_1 tLocal3;
+    Object_140365B90 tLocal3;
     if (sub_00000001403670A0(pLocal2, Str_14035B680(&tLocal3, (void*)"ImbueItemPanelMessage", (void*)21)))
     {
         switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
@@ -321,7 +216,7 @@ void sub_00000001406972D0(D2UIWidgetStrc* pArg1, Object_1406972D0* pArg2)
     else
     {
         Object_1406972D0* pLocal4 = pArg2;
-        Object_1406972D0_2 tLocal5;
+        Object_140365B90 tLocal5;
         if (sub_00000001403670A0(pLocal4, Str_14035B680(&tLocal5, (void*)"InputMessage", (void*)12)))
         {
             Object_1406972D0_3* pLocal6 = (Object_1406972D0_3*)sub_0000000140699530(pArg2);
@@ -374,32 +269,32 @@ void sub_00000001406975D0(ImbueItemsPanel* pThis)
     {
         if ((short)sub_00000001404B9340() == 511)
         {
-            Object_1406975D0_1 tLocal4;
+            D2StringViewStrc tLocal4;
             sub_0000000140384160((Object_140384160*)(&tLocal4), StrGetStringByKey(blz::string_view("Addsocketsui2")));
-            sub_00000001415D8460((Object_1415D8460_1*)pLocal1, &tLocal4);
+            sub_00000001415D8460((Object_140533780*)pLocal1, &tLocal4);
         }
         else
         {
             if ((short)sub_00000001404B9340() == 512)
             {
-                Object_1406975D0_3 tLocal7;
+                D2StringViewStrc tLocal7;
                 sub_0000000140384160((Object_140384160*)(&tLocal7), StrGetStringByKey(blz::string_view("Rename Instruct")));
-                sub_00000001415D8460((Object_1415D8460_1*)pLocal1, &tLocal7);
+                sub_00000001415D8460((Object_140533780*)pLocal1, &tLocal7);
             }
             else
             {
-                Object_1406975D0_5 tLocal10;
+                D2StringViewStrc tLocal10;
                 sub_0000000140384160((Object_140384160*)(&tLocal10), StrGetStringByKey(blz::string_view("upgraderestrictEx")));
-                sub_00000001415D8460((Object_1415D8460_1*)pLocal1, &tLocal10);
+                sub_00000001415D8460((Object_140533780*)pLocal1, &tLocal10);
             }
         }
     }
     void* pLocal11 = sub_00000001406994F0(pThis, (void*)"Title");
     if (pLocal11)
     {
-        Object_1406975D0_6 tLocal12;
+        D2StringViewStrc tLocal12;
         sub_0000000140384160((Object_140384160*)(&tLocal12), sub_0000000140698700(pThis));
-        sub_00000001415D8460((Object_1415D8460_1*)pLocal11, &tLocal12);
+        sub_00000001415D8460((Object_140533780*)pLocal11, &tLocal12);
     }
     void* pLocal13 = sub_0000000140699470(pThis, (void*)"Confirm");
     Object_1406975D0_19 tLocal46;
@@ -408,7 +303,7 @@ void sub_00000001406975D0(ImbueItemsPanel* pThis)
         unsigned char nLocal15;
         void* pLocal14 = sub_0000000140335370(&nLocal15);
         void* pLocal18 = StrGetStringByKey(blz::string_view("Upgrade"));
-        Object_1406975D0_8 tLocal19;
+        D2StringStrc tLocal19;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal19, pLocal18, (unsigned long long)pLocal14);
         sub_0000000140699A10((Object_140699A10*)pLocal13, &tLocal19);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal19));
@@ -417,7 +312,7 @@ void sub_00000001406975D0(ImbueItemsPanel* pThis)
             unsigned char nLocal21;
             void* pLocal20 = sub_0000000140335370(&nLocal21);
             void* pLocal24 = StrGetStringByKey(blz::string_view("ok"));
-            Object_1406975D0_10 tLocal25;
+            D2StringStrc tLocal25;
             ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal25, pLocal24, (unsigned long long)pLocal20);
             sub_0000000140699A10((Object_140699A10*)pLocal13, &tLocal25);
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal25));
@@ -427,7 +322,7 @@ void sub_00000001406975D0(ImbueItemsPanel* pThis)
             unsigned char nLocal27;
             void* pLocal26 = sub_0000000140335370(&nLocal27);
             void* pLocal30 = StrGetStringByKey(blz::string_view("Addsocketsui"));
-            Object_1406975D0_12 tLocal31;
+            D2StringStrc tLocal31;
             ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal31, pLocal30, (unsigned long long)pLocal26);
             sub_0000000140699A10((Object_140699A10*)pLocal13, &tLocal31);
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal31));
@@ -439,7 +334,7 @@ void sub_00000001406975D0(ImbueItemsPanel* pThis)
                 unsigned char nLocal33;
                 void* pLocal32 = sub_0000000140335370(&nLocal33);
                 void* pLocal36 = StrGetStringByKey(blz::string_view("Personalizeui"));
-                Object_1406975D0_14 tLocal37;
+                D2StringStrc tLocal37;
                 ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal37, pLocal36, (unsigned long long)pLocal32);
                 sub_0000000140699A10((Object_140699A10*)pLocal13, &tLocal37);
                 ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal37));
@@ -451,9 +346,9 @@ void sub_00000001406975D0(ImbueItemsPanel* pThis)
         void* pLocal38 = sub_0000000140699470(pThis, (void*)"ConfirmWithText");
         if (pLocal38)
         {
-            Object_1406975D0_16 tLocal41;
+            D2StringViewStrc tLocal41;
             sub_0000000140384160((Object_140384160*)(&tLocal41), StrGetStringByKey(blz::string_view("Upgrade")));
-            sub_00000001406999D0((Object_1406999D0*)pLocal38, &tLocal41);
+            sub_00000001406999D0((Object_140533780*)pLocal38, &tLocal41);
             if (!g_0000000149E89AC8)
             {
                 ((Interface_1406975D0*)pLocal38)->vf10(0);
@@ -461,18 +356,18 @@ void sub_00000001406975D0(ImbueItemsPanel* pThis)
             }
             if ((short)sub_00000001404B9340() == 511)
             {
-                Object_1406975D0_18 tLocal44;
+                D2StringViewStrc tLocal44;
                 sub_0000000140384160((Object_140384160*)(&tLocal44), StrGetStringByKey(blz::string_view("Addsocketsui")));
-                sub_00000001406999D0((Object_1406999D0*)pLocal38, &tLocal44);
+                sub_00000001406999D0((Object_140533780*)pLocal38, &tLocal44);
             }
             else
             {
                 if ((short)sub_00000001404B9340() == 512)
                 {
                     void* pLocal45 = &tLocal46;
-                    Object_1406975D0_20 tLocal47;
+                    D2StringViewStrc tLocal47;
                     sub_0000000140384160((Object_140384160*)(&tLocal47), StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal45, (void*)"Personalizeui")));
-                    sub_00000001406999D0((Object_1406999D0*)pLocal38, &tLocal47);
+                    sub_00000001406999D0((Object_140533780*)pLocal38, &tLocal47);
                 }
             }
         }
@@ -498,42 +393,42 @@ void sub_00000001406975D0(ImbueItemsPanel* pThis)
     void* pLocal51 = sub_00000001406994B0(pThis, (void*)"ItemDropRegion");
     if (pLocal51)
     {
-        sub_000000014088DB70((Object_14088DB70*)pLocal51, UnitGetControl(UnitGetControlIndex()));
+        sub_000000014088DB70((Object_140533780*)pLocal51, UnitGetControl(UnitGetControlIndex()));
     }
     if (sub_0000000140336790())
     {
-        Object_1406975D0_22 tLocal52;
-        *(Object_1406975D0_21*)(&tLocal46.n10) = *(Object_1406975D0_21*)sub_000000014035B680_Arg(&tLocal52, (void*)"OpenPanel", (void*)9);
-        Object_1406975D0_23 tLocal53;
-        *(Object_1406975D0_21*)(&tLocal46.n98) = *(Object_1406975D0_21*)sub_000000014035B680_Arg(&tLocal53, (void*)"PanelManager", (void*)12);
-        *(Object_1406975D0_21*)(&tLocal46.n120) = *(Object_1406975D0_21*)(&tLocal46.n10);
-        *(Object_1406975D0_21*)(&tLocal46.n1B0) = *(Object_1406975D0_21*)(&tLocal46.n98);
-        Object_1406975D0_24 tLocal55;
-        void* pLocal54 = ((void*(*)(Object_140355A80*, Object_140355A80_3*, Object_140355A80_4*))sub_0000000140355A80)((Object_140355A80*)(&tLocal55), (Object_140355A80_3*)(&tLocal46.n1B0), (Object_140355A80_4*)(&tLocal46.n120));
+        Object_140365B90 tLocal52;
+        *(Object_143ECE520*)(&tLocal46.n10) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal52, (void*)"OpenPanel", (void*)9);
+        Object_140365B90 tLocal53;
+        *(Object_143ECE520*)(&tLocal46.n98) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal53, (void*)"PanelManager", (void*)12);
+        *(Object_143ECE520*)(&tLocal46.n120) = *(Object_143ECE520*)(&tLocal46.n10);
+        *(Object_143ECE520*)(&tLocal46.n1B0) = *(Object_143ECE520*)(&tLocal46.n98);
+        D2WidgetMessageStrc tLocal55;
+        void* pLocal54 = ((void*(*)(Object_140355A80*, Object_143ECE520*, Object_143ECE520*))sub_0000000140355A80)((Object_140355A80*)(&tLocal55), (Object_143ECE520*)(&tLocal46.n1B0), (Object_143ECE520*)(&tLocal46.n120));
         UISystem::Broadcast(sub_0000000140390D80(pLocal54, (void*)"ControllerOverlay"));
         sub_0000000140356B90((Object_140356B90*)(&tLocal55));
         void* pLocal56 = sub_0000000140699590((void*)"ControllerOverlay");
         if (pLocal56)
         {
-            sub_00000001406999A0((Object_1406999A0*)pLocal56);
-            sub_00000001406B4850((Object_1406B4850*)pLocal56);
+            sub_00000001406999A0((Object_140533780*)pLocal56);
+            sub_00000001406B4850((Object_140533780*)pLocal56);
             void* pLocal58;
             void* pLocal57 = &pLocal58;
             void* pLocal59 = sub_00000001406995F0(pLocal57, g_0000000145C6D41F);
             unsigned char nLocal61;
             void* pLocal60 = sub_0000000140335370(&nLocal61);
             void* pLocal62 = sub_0000000140698700(pThis);
-            Object_1406975D0_25 tLocal63;
+            D2StringStrc tLocal63;
             ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal63, pLocal62, (unsigned long long)pLocal60);
             unsigned char nLocal65;
             void* pLocal64 = sub_0000000140335370(&nLocal65);
             void* pLocal66 = sub_0000000140699950(pThis);
-            Object_1406975D0_26 tLocal67;
+            D2StringStrc tLocal67;
             ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal67, pLocal66, (unsigned long long)pLocal64);
-            sub_00000001406B46A0((Object_1406B46A0*)pLocal56, &tLocal67, &tLocal63, pLocal59);
+            sub_00000001406B46A0((Object_140533780*)pLocal56, &tLocal67, &tLocal63, pLocal59);
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal67));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal63));
-            sub_00000001406B4580((Object_1406B4580*)pLocal56, 1);
+            sub_00000001406B4580((Object_140533780*)pLocal56, 1);
         }
         void* pLocal68 = sub_00000001406995C0(1);
         if (pLocal68)
@@ -547,7 +442,7 @@ void sub_00000001406975D0(ImbueItemsPanel* pThis)
 // 0x0000000140697FE0
 void sub_0000000140697FE0(ImbueItemsPanel* pThis)
 {
-    Object_14088DB70* pLocal1 = (Object_14088DB70*)sub_00000001406994B0(pThis, (void*)"ItemDropRegion");
+    Object_140533780* pLocal1 = (Object_140533780*)sub_00000001406994B0(pThis, (void*)"ItemDropRegion");
     if (pLocal1)
         sub_000000014088DB70(pLocal1, nullptr);
     if (g_0000000149E89ACC == 2)

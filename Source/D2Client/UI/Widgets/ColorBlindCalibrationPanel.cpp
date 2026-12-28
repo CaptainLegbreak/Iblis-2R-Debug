@@ -29,9 +29,6 @@ struct Object_143F43480
 extern char g_00000001489C5480[];   // 0x00000001489C5480
 
 
-
-
-
 // 0x0000000143F42BF0
 void sub_0000000143F42BF0(ColorBlindCalibrationPanel* pThis)
 {

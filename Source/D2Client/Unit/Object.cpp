@@ -9,6 +9,7 @@
 #include "D2R/Records.h"
 #include "D2Common/CmnRand.h"
 #include "D2Client/UnitPrivate.h"
+#include "D2Client/Types.h"
 
 
 struct D2DrlgActStrc;
@@ -17,52 +18,32 @@ struct D2GfxLightStrc;
 struct D2ShrinesTxt;
 struct D2UnitStrc;
 struct IAllocator_415AEB00;
-struct Object_140656C40;
 struct Object_140656E00;
 struct Object_140656E00_1;
-struct Object_140656E30;
-struct Object_140656E30_1;
 struct Object_140656E70;
 struct Object_140656E70_1;
-struct Object_140656E70_2;
 struct Object_140657260;
 struct Object_140657260_1;
 struct Object_1406573D0;
 struct Object_140657450;
 struct Object_140657450_1;
 struct Object_1406575D0;
-struct Object_1406577F0;
 struct Object_140657920_1;
 struct Object_140657920_2;
-struct Object_140657AD0;
-struct Object_140657C00_1;
 struct Object_140657D50;
 struct Object_140657D50_1;
 struct Object_140657D50_in58360;
-struct Object_140657E80;
 struct Object_140658360;
-struct Object_1406585A0;
-struct Object_1406588C0;
 struct Object_1406588C0_1;
 struct Object_140658B20;
 struct Object_140658D20;
 struct Object_140658F20;
 struct Object_140659120;
 struct Object_140659120_1;
-struct Object_140659120_2;
 struct Object_140659250;
-struct Object_140659310_1;
 struct Object_140659310_2;
 struct Object_140659310_3;
-struct Object_1406596D0;
-struct Object_140659800;
-struct Object_140659960;
-struct Object_140659A90;
-struct Object_140659BB0;
-struct Object_140659F10_1;
-struct Object_140659F60;
 struct Object_14065A090;
-struct Object_14065A090_2;
 struct Object_1409F84E0;
 struct Unit;
 
@@ -88,15 +69,42 @@ struct IAllocator_415AEB00
     Object_1406573D0* pVtbl;                // 0x00
 };
 #pragma pack(push, 1)
-struct Object_140656C40
+struct Object_1406575D0
 {
-    char _unk0x00[0x1];
-    unsigned char n01;                      // 0x01
-    unsigned char n02;                      // 0x02
-    int n03;                                // 0x03
-    short n07;                              // 0x07
-    short n09;                              // 0x09
-    unsigned char n0B;                      // 0x0B
+    char _unk0x00[0x85];
+    unsigned char a85[1];                   // 0x85
+    char _unk0x86[0x12];
+    int a98[1];                             // 0x98
+    char _unk0x9C[0x2C];
+    unsigned char aC8[1];                   // 0xC8
+    char _unk0xC9[0x7];
+    unsigned char aD0[1];                   // 0xD0
+    char _unk0xD1[0x7];
+    unsigned char aD8[1];                   // 0xD8
+    char _unk0xD9[0x7];
+    unsigned char aE0[1];                   // 0xE0
+    char _unk0xE1[0x8];
+    unsigned char aE9[1];                   // 0xE9
+    char _unk0xEA[0x7];
+    unsigned char aF1[1];                   // 0xF1
+    char _unk0xF2[0x7];
+    unsigned char nF9;                      // 0xF9
+    unsigned char nFA;                      // 0xFA
+    char _unk0xFB[0x29];
+    unsigned char n124;                     // 0x124
+    unsigned char n125;                     // 0x125
+    unsigned char n126;                     // 0x126
+    char _unk0x127[0xD];
+    int a134[1];                            // 0x134
+    char _unk0x138[0x28];
+    unsigned char n160;                     // 0x160
+};
+struct Object_140657920_2
+{
+    void* p00;                              // 0x00
+    char _unk0x08[0x8];
+    int n10;                                // 0x10
+    int n14;                                // 0x14
 };
 #pragma pack(pop)
 struct Object_140656E00
@@ -109,11 +117,6 @@ struct Object_140656E00_1
     char _unk0x00[0x34];
     unsigned char n34;                      // 0x34
 };
-struct Object_140656E30
-{
-    char _unk0x00[0x10];
-    Object_140656E30_1* p10;            // 0x10
-};
 struct Object_140656E30_1
 {
     char _unk0x00[0x34];
@@ -121,7 +124,7 @@ struct Object_140656E30_1
 };
 struct Object_140656E70
 {
-    Object_140656E70_2* p00;                // 0x00
+    Object_14039D3B0* p00;                // 0x00
     char _unk0x08[0x14];
     int n1C;                                // 0x1C
     int n20;                                // 0x20
@@ -130,25 +133,6 @@ struct Object_140656E70_1
 {
     char _unk0x00[0x8];
     Fn_140656E70 p08;                       // 0x08
-};
-struct Object_140656E70_2
-{
-    char _unk0x00[0x85];
-    unsigned char an85[1];                  // 0x85
-    char _unk0x86[0x4A];
-    unsigned char anD0[1];                  // 0xD0
-    char _unk0xD1[0x7];
-    unsigned char anD8[1];                  // 0xD8
-    char _unk0xD9[0x7];
-    unsigned char anE0[1];                  // 0xE0
-    char _unk0xE1[0x7];
-    unsigned char nE8;                      // 0xE8
-    char _unk0xE9[0x8];
-    unsigned char anF1[1];                  // 0xF1
-    char _unk0xF2[0x32];
-    unsigned char n124;                     // 0x124
-    unsigned char n125;                     // 0x125
-    unsigned char n126;                     // 0x126
 };
 struct Object_140657260
 {
@@ -173,43 +157,9 @@ struct Object_140657450_1
 {
     Object_140657450* p00;              // 0x00
 };
-struct Object_1406575D0
-{
-    char _unk0x00[0x85];
-    unsigned char an85[1];                  // 0x85
-    char _unk0x86[0x4A];
-    unsigned char anD0[1];                  // 0xD0
-    char _unk0xD1[0x28];
-    unsigned char nF9;                      // 0xF9
-    char _unk0xFA[0x2A];
-    unsigned char n124;                     // 0x124
-    unsigned char n125;                     // 0x125
-    unsigned char n126;                     // 0x126
-};
-struct Object_1406577F0
-{
-    char _unk0x00[0x15F];
-    unsigned char n15F;                     // 0x15F
-};
 struct Object_140657920_1
 {
     long long _unk0x00[4];
-};
-struct Object_140657920_2
-{
-    void* p00;                          // 0x00
-};
-struct Object_140657AD0
-{
-    char _unk0x00[0x85];
-    unsigned char an85[1];                  // 0x85
-    char _unk0x86[0x63];
-    unsigned char anE9[1];                  // 0xE9
-};
-struct Object_140657C00_1
-{
-    char _unk0x00[0x98];
-    int an98[1];                            // 0x98
 };
 struct Object_140657D50
 {
@@ -238,33 +188,6 @@ struct Object_140657D50_in58360
     char _unk0x60[0x8];
     short n68;                              // 0x68
 };
-struct Object_140657E80
-{
-    char _unk0x00[0x85];
-    unsigned char an85[1];                  // 0x85
-    char _unk0x86[0x12];
-    int an98[1];                            // 0x98
-    char _unk0x9C[0x2C];
-    unsigned char anC8[1];                  // 0xC8
-    char _unk0xC9[0x7];
-    unsigned char anD0[1];                  // 0xD0
-    char _unk0xD1[0xF];
-    unsigned char anE0[1];                  // 0xE0
-    char _unk0xE1[0x8];
-    unsigned char anE9[1];                  // 0xE9
-    char _unk0xEA[0x7];
-    unsigned char anF1[1];                  // 0xF1
-    char _unk0xF2[0x8];
-    unsigned char nFA;                      // 0xFA
-    char _unk0xFB[0x29];
-    unsigned char n124;                     // 0x124
-    unsigned char n125;                     // 0x125
-    unsigned char n126;                     // 0x126
-    char _unk0x127[0xD];
-    int an134[1];                           // 0x134
-    char _unk0x138[0x28];
-    unsigned char n160;                     // 0x160
-};
 struct Object_140658360
 {
     char _unk0x00[0x98];
@@ -275,36 +198,6 @@ struct Object_140658360
     unsigned char anE9[1];                  // 0xE9
     char _unk0xEA[0x10];
     unsigned char nFA;                      // 0xFA
-};
-struct Object_1406585A0
-{
-    char _unk0x00[0x98];
-    int an98[1];                            // 0x98
-    char _unk0x9C[0x3C];
-    unsigned char anD8[1];                  // 0xD8
-    char _unk0xD9[0x10];
-    unsigned char anE9[1];                  // 0xE9
-};
-struct Object_1406588C0
-{
-    char _unk0x00[0x85];
-    unsigned char an85[1];                  // 0x85
-    char _unk0x86[0x4A];
-    unsigned char anD0[1];                  // 0xD0
-    char _unk0xD1[0x7];
-    unsigned char anD8[1];                  // 0xD8
-    char _unk0xD9[0x7];
-    unsigned char anE0[1];                  // 0xE0
-    char _unk0xE1[0x10];
-    unsigned char anF1[1];                  // 0xF1
-    char _unk0xF2[0x8];
-    unsigned char nFA;                      // 0xFA
-    char _unk0xFB[0x29];
-    unsigned char n124;                     // 0x124
-    unsigned char n125;                     // 0x125
-    unsigned char n126;                     // 0x126
-    char _unk0x127[0x39];
-    unsigned char n160;                     // 0x160
 };
 struct Object_1406588C0_1
 {
@@ -385,22 +278,11 @@ struct Object_140659120_1
 {
     long long _unk0x00[4];
 };
-struct Object_140659120_2
-{
-    char _unk0x00[0x10];
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-};
 struct Object_140659250
 {
     char _unk0x00[0x18];
     int n18;                                // 0x18
     char _unk0x1C[0x4];
-};
-struct Object_140659310_1
-{
-    char _unk0x00[0x12E];
-    unsigned char n12E;                 // 0x12E
 };
 struct Object_140659310_2
 {
@@ -412,56 +294,10 @@ struct Object_140659310_3
     void* p08;                          // 0x08
     char _unk0x10[0x10];
 };
-struct Object_1406596D0
-{
-    char _unk0x00[0x98];
-    int an98[1];                            // 0x98
-    char _unk0x9C[0x4D];
-    unsigned char anE9[1];                  // 0xE9
-};
-struct Object_140659800
-{
-    char _unk0x00[0x98];
-    int an98[1];                            // 0x98
-    char _unk0x9C[0x4D];
-    unsigned char anE9[1];                  // 0xE9
-};
-struct Object_140659960
-{
-    char _unk0x00[0x98];
-    int an98[1];                            // 0x98
-    char _unk0x9C[0x4D];
-    unsigned char anE9[1];                  // 0xE9
-};
-struct Object_140659A90
-{
-    char _unk0x00[0xE9];
-    unsigned char anE9[1];                  // 0xE9
-};
-struct Object_140659BB0
-{
-    char _unk0x00[0xE9];
-    unsigned char anE9[1];                  // 0xE9
-};
-struct Object_140659F10_1
-{
-    char _unk0x00[0x1F4];
-    unsigned char n1F4;                 // 0x1F4
-};
-struct Object_140659F60
-{
-    char _unk0x00[0x1F4];
-    unsigned char n1F4;                     // 0x1F4
-};
 struct Object_14065A090
 {
-    Object_14065A090_2* p00;                // 0x00
+    Object_1406575D0* p00;                // 0x00
     void* _unk0x08[1];
-};
-struct Object_14065A090_2
-{
-    char _unk0x00[0xE9];
-    unsigned char anE9[1];                  // 0xE9
 };
 class bc
 {
@@ -474,7 +310,6 @@ extern Fn_1406577F0 g_0000000149971910[];   // 0x0000000149971910
 // iblis: differs this file reads it as another type
 extern int g_0000000149971900;   // 0x0000000149971900
 extern Object_140657920_1 g_0000000145C63ED0[];   // 0x0000000145C63ED0
-
 
 
 static void sub_0000000140657920(void* pArg1);
@@ -512,7 +347,7 @@ extern "C" char* _strrev(char*);
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140656C40
-void sub_0000000140656C40(Object_140656C40* pArg1)
+void sub_0000000140656C40(Object_1404F9060* pArg1)
 {
     (void)(pArg1 || (_wassert((wchar_t const*)L"ptCmd", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 0x589), 0));
     UNIT* pLocal1 = (UNIT*)UnitGetFromId(pArg1->n03, 2);
@@ -561,22 +396,22 @@ void OBJECT_InitObject(UNIT* pArg1, ROOM* pArg2, int nArg3, int nArg4, int nArg5
     sub_00000001403361E0((*(Object_140656E70**)&pArg1->uTypeData), (void*)120);
     (*(Object_140656E70**)&pArg1->uTypeData)->n1C = 0;
     (*(Object_140656E70**)&pArg1->uTypeData)->n20 = 0;
-    Object_140656E70_2* pLocal3 = (Object_140656E70_2*)sub_0000000140A82780(nLocal1, (unsigned int)nArg5);
-    sub_00000001409F4720(pArg1, pLocal3->an85[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)]);
+    Object_14039D3B0* pLocal3 = (Object_14039D3B0*)sub_0000000140A82780(nLocal1, (unsigned int)nArg5);
+    sub_00000001409F4720(pArg1, pLocal3->a85[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)]);
     (*(Object_140656E70**)&pArg1->uTypeData)->p00 = pLocal3;
     pArg1->cachedType = pArg1->dwUnitType;
     pArg1->cachedKind = pArg1->dwClassId;
     pArg1->cachedSizeX = UnitCalculateSizeX(pArg1);
     pArg1->cachedSizeY = UnitCalculateSizeY(pArg1);
     sub_00000001409F84E0((UNIT*)((Object_1409F84E0*)pArg1), pArg2, nArg3, nArg4);
-    if (pLocal3->anE0[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)])
+    if (pLocal3->aE0[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)])
         UNITS_BlockCollisionPath(pArg1, pArg2, nArg3, nArg4);
     UNITS_SetUnitFlag04(pArg1, pLocal3->nE8);
     sub_0000000140A81540(pArg1, pArg2);
     sub_00000001409F47E0(pArg1, 0);
     sub_00000001403A02E0(pArg1);
-    sub_00000001409F4840(pArg1, !pLocal3->anD8[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] ? 1 : 0);
-    if (pLocal3->anF1[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] == 1)
+    sub_00000001409F4840(pArg1, !pLocal3->aD8[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] ? 1 : 0);
+    if (pLocal3->aF1[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] == 1)
         sub_00000001409F44F0(pArg1, 1);
     int nLocal4;
     int nLocal5;
@@ -602,7 +437,7 @@ void OBJECT_InitObject(UNIT* pArg1, ROOM* pArg2, int nArg3, int nArg4, int nArg5
             sub_00000001409F4F80(pArg1, 38);
     }
     if (!sub_00000001406575D0(pArg1, 1))
-        OBJECT_UpdateObjectLight(pArg1, (unsigned short)pLocal3->anD0[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)], pLocal3->n124, pLocal3->n125, pLocal3->n126);
+        OBJECT_UpdateObjectLight(pArg1, (unsigned short)pLocal3->aD0[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)], pLocal3->n124, pLocal3->n125, pLocal3->n126);
 }
 
 // 0x0000000140657260
@@ -711,8 +546,8 @@ int sub_00000001406575D0(UNIT* pArg1, int nArg2)
             if (nArg2 == 0)
                 sub_000000014053CA60(pArg1, 0);
             sub_00000001403A02E0(pArg1);
-            OBJECT_UpdateObjectLight(pArg1, (unsigned short)pLocal1->anD0[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)], pLocal1->n124, pLocal1->n125, pLocal1->n126);
-            sub_00000001409F4720(pArg1, pLocal1->an85[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)]);
+            OBJECT_UpdateObjectLight(pArg1, (unsigned short)pLocal1->aD0[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)], pLocal1->n124, pLocal1->n125, pLocal1->n126);
+            sub_00000001409F4720(pArg1, pLocal1->a85[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)]);
             return 1;
         }
         break;
@@ -725,9 +560,9 @@ int sub_00000001406575D0(UNIT* pArg1, int nArg2)
             if (nArg2 == 0)
                 sub_000000014053CA60(pArg1, 0);
             sub_00000001403A02E0(pArg1);
-            sub_00000001409F4720(pArg1, pLocal1->an85[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)]);
+            sub_00000001409F4720(pArg1, pLocal1->a85[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)]);
         }
-        OBJECT_UpdateObjectLight(pArg1, (unsigned short)pLocal1->anD0[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)], pLocal1->n124, pLocal1->n125, pLocal1->n126);
+        OBJECT_UpdateObjectLight(pArg1, (unsigned short)pLocal1->aD0[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)], pLocal1->n124, pLocal1->n125, pLocal1->n126);
         return 1;
         break;
     default:
@@ -741,7 +576,7 @@ int sub_00000001406575D0(UNIT* pArg1, int nArg2)
 unsigned char sub_00000001406577F0(UNIT* pArg1)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_1406577F0* pLocal2 = (Object_1406577F0*)sub_0000000140A82780(nLocal1, (unsigned int)(pArg1->dwClassId));
+    Object_14039D3B0* pLocal2 = (Object_14039D3B0*)sub_0000000140A82780(nLocal1, (unsigned int)(pArg1->dwClassId));
     if ((unsigned long long)(unsigned int)pLocal2->n15F >= 19)
     {
         (void)((unsigned long long)(unsigned int)pLocal2->n15F < 19 || (_wassert((wchar_t const*)L"ptTypeData->bClientProcessFunction < sizeof(sgpfnProcessFunctions) / sizeof(ptClientObjectProcess)", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 0x57A), 0));
@@ -805,7 +640,7 @@ static void OBJECT_FinishDoorMode(UNIT* pArg1)
     if ((*(unsigned int*)&pArg1->dwAnimMode) == 3)
     {
         (*(unsigned int*)&pArg1->dwAnimMode) = 0;
-        pArg1->nSeqCurrentFramePrecise = (*(*(Object_140657AD0***)&pArg1->uTypeData))->anE9[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)];
+        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)];
         sub_000000014053CA60(pArg1, 0);
         sub_00000001403A02E0(pArg1);
     }
@@ -813,7 +648,7 @@ static void OBJECT_FinishDoorMode(UNIT* pArg1)
     {
         UNITS_FreeCollisionPath(pArg1);
         (*(unsigned int*)&pArg1->dwAnimMode) = 2;
-        pArg1->nSeqCurrentFramePrecise = (*(*(Object_140657AD0***)&pArg1->uTypeData))->anE9[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)];
+        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)];
         sub_000000014053CA60(pArg1, 0);
         sub_00000001403A02E0(pArg1);
     }
@@ -822,14 +657,14 @@ static void OBJECT_FinishDoorMode(UNIT* pArg1)
 #line 274 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp"
         BC_VERIFY(0);
     }
-    Object_140657AD0* pLocal1 = *(*(Object_140657AD0***)&pArg1->uTypeData);
-    sub_00000001409F4720(pArg1, pLocal1->an85[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)]);
+    Object_1406575D0* pLocal1 = *(*(Object_1406575D0***)&pArg1->uTypeData);
+    sub_00000001409F4720(pArg1, pLocal1->a85[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)]);
 }
 
 // 0x0000000140657C00
 static void OBJECT_StepDoorFrame(UNIT* pArg1, float fArg2)
 {
-    int nLocal1 = (*(*(Object_140657C00_1***)&pArg1->uTypeData))->an98[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)];
+    int nLocal1 = (*(*(Object_1406575D0***)&pArg1->uTypeData))->a98[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)];
     if ((*(unsigned int*)&pArg1->dwAnimMode) == 1)
     {
         if (pArg1->nSeqCurrentFramePrecise == nLocal1 - 256)
@@ -890,11 +725,11 @@ static void sub_0000000140657D50(Object_140657D50* pArg1, float fArg2)
 static void OBJECT_UpdateObjectFrame(UNIT* pArg1, float fArg2)
 {
     (void)(pArg1 || (_wassert((wchar_t const*)L"ptUnit", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 363), 0));
-    Object_140657E80* pLocal1 = *(*(Object_140657E80***)&pArg1->uTypeData);
-    int nLocal2 = (*(*(Object_140657E80***)&pArg1->uTypeData))->an98[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)];
+    Object_1406575D0* pLocal1 = *(*(Object_1406575D0***)&pArg1->uTypeData);
+    int nLocal2 = (*(*(Object_1406575D0***)&pArg1->uTypeData))->a98[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)];
     if (nLocal2 <= 256)
         return;
-    int nLocal3 = (*(*(Object_140657E80***)&pArg1->uTypeData))->anC8[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)];
+    int nLocal3 = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aC8[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)];
     if (nLocal3 == 0)
     {
         if (pLocal1->nFA)
@@ -907,7 +742,7 @@ static void OBJECT_UpdateObjectFrame(UNIT* pArg1, float fArg2)
             if (pArg1->dwClassId == 189 && ((*(unsigned int*)&pArg1->dwAnimMode) == 2 || (*(unsigned int*)&pArg1->dwAnimMode) == 3))
             {
                 ++(*(unsigned int*)&pArg1->dwAnimMode);
-                pArg1->nSeqCurrentFramePrecise = pLocal1->anE9[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] << 8;
+                pArg1->nSeqCurrentFramePrecise = pLocal1->aE9[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] << 8;
                 sub_000000014053CA60(pArg1, 0);
                 sub_00000001403A02E0(pArg1);
                 return;
@@ -915,23 +750,23 @@ static void OBJECT_UpdateObjectFrame(UNIT* pArg1, float fArg2)
             if ((*(unsigned int*)&pArg1->dwAnimMode) == 1)
             {
                 (*(unsigned int*)&pArg1->dwAnimMode) = 2;
-                if (pLocal1->anF1[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] == 1)
+                if (pLocal1->aF1[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] == 1)
                     sub_00000001409F44F0(pArg1, 1);
-                if (pLocal1->an134[4] != 0)
+                if (pLocal1->a134[4] != 0)
                 {
-                    if (pLocal1->an134[4] == 255)
+                    if (pLocal1->a134[4] == 255)
                         sub_00000001404ADD50(pArg1, 339, 4);
                     else
                         sub_00000001404ADD50(pArg1, 151, 4);
                 }
-                pArg1->nSeqCurrentFramePrecise = pLocal1->anE9[2] << 8;
+                pArg1->nSeqCurrentFramePrecise = pLocal1->aE9[2] << 8;
                 sub_000000014053CA60(pArg1, 0);
                 sub_00000001403A02E0(pArg1);
                 if (pLocal1->n160 && (pArg1->dwClassId == 354 || pArg1->dwClassId == 355 || pArg1->dwClassId == 397 || pArg1->dwClassId == 405 || pArg1->dwClassId == 407 || pArg1->dwClassId == 406 || pArg1->dwClassId == 356))
                     AUTOMAP_RemoveUnitOverlay(pArg1, 0, 71);
-                sub_00000001409F4720(pArg1, pLocal1->an85[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)]);
-                OBJECT_UpdateObjectLight(pArg1, (unsigned short)pLocal1->anD0[2], pLocal1->n124, pLocal1->n125, pLocal1->n126);
-                if (!pLocal1->anE0[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] && pLocal1->anE0[1])
+                sub_00000001409F4720(pArg1, pLocal1->a85[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)]);
+                OBJECT_UpdateObjectLight(pArg1, (unsigned short)pLocal1->aD0[2], pLocal1->n124, pLocal1->n125, pLocal1->n126);
+                if (!pLocal1->aE0[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] && pLocal1->aE0[1])
                     UNITS_FreeCollisionPath(pArg1);
             }
             return;
@@ -950,7 +785,7 @@ static void OBJECT_UpdateObjectFrame(UNIT* pArg1, float fArg2)
         if (pArg1->nSeqCurrentFramePrecise < 0)
         {
             (*(unsigned int*)&pArg1->dwAnimMode) = 4;
-            pArg1->nSeqCurrentFramePrecise = pLocal1->anE9[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] << 8;
+            pArg1->nSeqCurrentFramePrecise = pLocal1->aE9[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] << 8;
             sub_000000014053CA60(pArg1, 0);
             sub_00000001403A02E0(pArg1);
         }
@@ -964,7 +799,7 @@ static void OBJECT_UpdateObjectFrame(UNIT* pArg1, float fArg2)
             pArg1->nSeqCurrentFramePrecise = nLocal2 - 256;
             return;
         }
-        pArg1->nSeqCurrentFramePrecise = pArg1->nSeqCurrentFramePrecise % nLocal2 + (pLocal1->anE9[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] << 8);
+        pArg1->nSeqCurrentFramePrecise = pArg1->nSeqCurrentFramePrecise % nLocal2 + (pLocal1->aE9[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] << 8);
     }
 }
 
@@ -1021,17 +856,17 @@ static void sub_0000000140658360(Object_140657D50* ptUnit, float fArg2)
 static void OBJECT_SetDoorMode(UNIT* pArg1, int nArg2, int nArg3)
 {
     UNIT* pLocal1 = pArg1;
-    Object_1406585A0* pLocal2 = *(*(Object_1406585A0***)&pArg1->uTypeData);
+    Object_1406575D0* pLocal2 = *(*(Object_1406575D0***)&pArg1->uTypeData);
     if (nArg3 >= 8)
     {
         (void)(nArg3 < 8 || (_wassert((wchar_t const*)L"nParam2 < NUM_OBJECTMODES", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 597), 0));
         return;
     }
-    int nLocal3 = (*(*(Object_1406585A0***)&pArg1->uTypeData))->an98[3];
-    int nLocal4 = (*(*(Object_1406585A0***)&pArg1->uTypeData))->an98[1];
+    int nLocal3 = (*(*(Object_1406575D0***)&pArg1->uTypeData))->a98[3];
+    int nLocal4 = (*(*(Object_1406575D0***)&pArg1->uTypeData))->a98[1];
     if (nArg3 == 0 && (*(unsigned int*)&pArg1->dwAnimMode) == 2 && nLocal3 != 256)
     {
-        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406585A0***)&pArg1->uTypeData))->anE9[nArg3];
+        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[nArg3];
         sub_00000001403A0330(pLocal1, 3);
         sub_000000014053CA60(pLocal1, 0);
         sub_00000001409F4720(pLocal1, 0);
@@ -1045,7 +880,7 @@ static void OBJECT_SetDoorMode(UNIT* pArg1, int nArg2, int nArg3)
         sub_00000001403A0330(pLocal1, 1);
         sub_000000014053CA60(pLocal1, 0);
         sub_00000001409F4720(pLocal1, 0);
-        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406585A0***)&pArg1->uTypeData))->anE9[nArg3];
+        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[nArg3];
     }
     else
     {
@@ -1067,15 +902,15 @@ static void OBJECT_SetDoorMode(UNIT* pArg1, int nArg2, int nArg3)
             sub_00000001403A0330(pLocal1, nArg3);
             sub_000000014053CA60(pLocal1, 0);
         }
-        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406585A0***)&pArg1->uTypeData))->anE9[nArg3];
+        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[nArg3];
     }
-    sub_00000001409F4840(pArg1, !pLocal2->anD8[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] ? 1 : 0);
+    sub_00000001409F4840(pArg1, !pLocal2->aD8[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] ? 1 : 0);
 }
 
 // 0x00000001406588C0
 static void OBJECT_SetObjectMode(UNIT* pArg1, Object_1406588C0_1* pArg2)
 {
-    Object_1406588C0* pLocal1 = *(*(Object_1406588C0***)&pArg1->uTypeData);
+    Object_1406575D0* pLocal1 = *(*(Object_1406575D0***)&pArg1->uTypeData);
     if (pLocal1->nFA)
     {
         int nLocal2 = sub_0000000140382210((unsigned long long)((void*)pArg2->n08));
@@ -1088,16 +923,16 @@ static void OBJECT_SetObjectMode(UNIT* pArg1, Object_1406588C0_1* pArg2)
         sub_000000014053CA60(pArg1, 0);
         if (pLocal1->n160 && (pArg1->dwClassId == 354 || pArg1->dwClassId == 355 || pArg1->dwClassId == 397 || pArg1->dwClassId == 405 || pArg1->dwClassId == 407 || pArg1->dwClassId == 406 || pArg1->dwClassId == 356) && !UnitGetMode((UNIT const*)pArg1))
             sub_000000014053BCA0(pArg1, 71, 3, 0, 0, 0, 0);
-        sub_00000001409F4720(pArg1, pLocal1->an85[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)]);
-        if (!pLocal1->anE0[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)])
+        sub_00000001409F4720(pArg1, pLocal1->a85[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)]);
+        if (!pLocal1->aE0[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)])
             UNITS_FreeCollisionPath(pArg1);
-        if (pLocal1->anF1[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] == 1)
+        if (pLocal1->aF1[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] == 1)
             sub_00000001409F44F0(pArg1, 1);
-        OBJECT_UpdateObjectLight(pArg1, (unsigned short)pLocal1->anD0[pArg2->n08], pLocal1->n124, pLocal1->n125, pLocal1->n126);
+        OBJECT_UpdateObjectLight(pArg1, (unsigned short)pLocal1->aD0[pArg2->n08], pLocal1->n124, pLocal1->n125, pLocal1->n126);
     }
     UNITSND_UpdateModeSound(pArg1);
     sub_00000001403A02E0(pArg1);
-    sub_00000001409F4840(pArg1, !pLocal1->anD8[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] ? 1 : 0);
+    sub_00000001409F4840(pArg1, !pLocal1->aD8[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] ? 1 : 0);
 }
 
 // 0x0000000140658B20
@@ -1244,7 +1079,7 @@ void OBJECT_SpawnPoisonPotions(void* pArg1, void* pArg2, void* pArg3)
 void OBJECT_InitShrineOverlays(void* pArg1, Object_140659120* pArg2)
 {
     pArg2->n00 < g_0000000149971900 || (_wassert(L"ptShrineData->bCode < sgnShrineChartSize", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 894), 0);
-    Object_140659120_2* pLocal1 = (Object_140659120_2*)(((Object_140659120_1*)g_0000000145C63ED0) + (pArg2->n00));
+    Object_140657920_2* pLocal1 = (Object_140657920_2*)(((Object_140659120_1*)g_0000000145C63ED0) + (pArg2->n00));
     if (pLocal1->n10 != -1)
     {
         AUTOMAP_RemoveUnitOverlay((UNIT*)pArg1, 0, pLocal1->n10);
@@ -1289,7 +1124,7 @@ static void sub_0000000140659310(void* pArg1, Object_140659310_2* pArg2)
     {
         unsigned int nLocal4 = UnitGetClassEx((UNIT*)pLocal2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 942);
         unsigned char nLocal5 = UnitGetGameVersion((UNIT const*)pArg1);
-        Object_140659310_1* pLocal6 = (Object_140659310_1*)sub_0000000140A82780(nLocal5, nLocal4);
+        Object_14039D3B0* pLocal6 = (Object_14039D3B0*)sub_0000000140A82780(nLocal5, nLocal4);
         nLocal1 = pLocal6->n12E;
     }
     void* pLocal7 = UnitGetFromId(pArg2->n00, 0);
@@ -1363,13 +1198,13 @@ bool OBJECT_TimedSpecial(UNIT* pArg1)
     if ((long long)pArg1->nTimestamp < (long long)nLocal1)
     {
         pArg1->nTimestamp = nLocal1 + (long long)sub_000000014065B080(UNITS_GetSeed(pArg1), 0x1B58, 0x2EE0);
-        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406596D0***)&pArg1->uTypeData))->anE9[5];
+        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[5];
         sub_00000001403A0330(pArg1, 3);
         sub_000000014053CA60(pArg1, 0);
     }
-    if ((*(unsigned int*)&pArg1->dwAnimMode) == 3 && pArg1->nSeqCurrentFramePrecise >= (*(*(Object_1406596D0***)&pArg1->uTypeData))->an98[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] - 256)
+    if ((*(unsigned int*)&pArg1->dwAnimMode) == 3 && pArg1->nSeqCurrentFramePrecise >= (*(*(Object_1406575D0***)&pArg1->uTypeData))->a98[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] - 256)
     {
-        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406596D0***)&pArg1->uTypeData))->anE9[0];
+        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[0];
         sub_00000001403A0330(pArg1, 0);
         sub_000000014053CA60(pArg1, 0);
     }
@@ -1384,16 +1219,16 @@ bool OBJECT_TimedSpecialRandom(UNIT* pArg1)
     if ((long long)pArg1->nTimestamp < (long long)nLocal1)
     {
         pArg1->nTimestamp = nLocal1 + (long long)sub_000000014065B080(UNITS_GetSeed(pArg1), 0x59D8, 0x80E8);
-        pArg1->nSeqCurrentFramePrecise = (*(*(Object_140659800***)&pArg1->uTypeData))->anE9[5];
+        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[5];
         if (sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg1)), 2))
             sub_00000001403A0330(pArg1, 3);
         else
             sub_00000001403A0330(pArg1, 4);
         sub_000000014053CA60(pArg1, 0);
     }
-    if (((*(unsigned int*)&pArg1->dwAnimMode) == 3 || (*(unsigned int*)&pArg1->dwAnimMode) == 4) && pArg1->nSeqCurrentFramePrecise >= (*(*(Object_140659800***)&pArg1->uTypeData))->an98[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] - 256)
+    if (((*(unsigned int*)&pArg1->dwAnimMode) == 3 || (*(unsigned int*)&pArg1->dwAnimMode) == 4) && pArg1->nSeqCurrentFramePrecise >= (*(*(Object_1406575D0***)&pArg1->uTypeData))->a98[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] - 256)
     {
-        pArg1->nSeqCurrentFramePrecise = (*(*(Object_140659800***)&pArg1->uTypeData))->anE9[0];
+        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[0];
         sub_00000001403A0330(pArg1, 0);
         sub_000000014053CA60(pArg1, 0);
     }
@@ -1408,13 +1243,13 @@ bool OBJECT_TimedSpecialExact(UNIT* pArg1)
     if ((long long)pArg1->nTimestamp < (long long)nLocal1)
     {
         pArg1->nTimestamp = nLocal1 + (long long)sub_000000014065B080(UNITS_GetSeed(pArg1), 0x4E20, 0x7530);
-        pArg1->nSeqCurrentFramePrecise = (*(*(Object_140659960***)&pArg1->uTypeData))->anE9[5];
+        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[5];
         sub_00000001403A0330(pArg1, 3);
         sub_000000014053CA60(pArg1, 0);
     }
-    if ((*(unsigned int*)&pArg1->dwAnimMode) >= 3 && pArg1->nSeqCurrentFramePrecise >= (*(*(Object_140659960***)&pArg1->uTypeData))->an98[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] - 256)
+    if ((*(unsigned int*)&pArg1->dwAnimMode) >= 3 && pArg1->nSeqCurrentFramePrecise >= (*(*(Object_1406575D0***)&pArg1->uTypeData))->a98[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] - 256)
     {
-        pArg1->nSeqCurrentFramePrecise = (*(*(Object_140659960***)&pArg1->uTypeData))->anE9[0];
+        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[0];
         sub_00000001403A0330(pArg1, 0);
         sub_000000014053CA60(pArg1, 0);
     }
@@ -1431,7 +1266,7 @@ bool OBJECT_TimedOperate(UNIT* pArg1)
         if ((long long)pArg1->nTimestamp < (long long)nLocal1)
         {
             pArg1->nTimestamp = nLocal1 + 0x2710;
-            pArg1->nSeqCurrentFramePrecise = (*(*(Object_140659A90***)&pArg1->uTypeData))->anE9[1];
+            pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[1];
             sub_00000001403A0330(pArg1, 1);
             sub_000000014053CA60(pArg1, 0);
         }
@@ -1454,7 +1289,7 @@ bool OBJECT_TimedOperateShort(UNIT* pArg1)
         if ((long long)pArg1->nTimestamp < (long long)nLocal1)
         {
             pArg1->nTimestamp = nLocal1 + 0xBB8;
-            pArg1->nSeqCurrentFramePrecise = (*(*(Object_140659BB0***)&pArg1->uTypeData))->anE9[1];
+            pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[1];
             sub_00000001403A0330(pArg1, 1);
             sub_000000014053CA60(pArg1, 0);
         }
@@ -1525,7 +1360,7 @@ bool OBJECT_TickEnvObject(UNIT* pArg1)
     if ((long long)sub_0000000143701610() > (long long)(*(void**)&pArg1->nTimestamp))
     {
         sub_00000001406575D0(pArg1, 0);
-        (*(void**)&pArg1->nTimestamp) = &((Object_140659F10_1*)sub_0000000143701610())->n1F4;
+        (*(void**)&pArg1->nTimestamp) = &((Object_140659F60*)sub_0000000143701610())->n1F4;
     }
     return true;
 }
@@ -1561,7 +1396,7 @@ bool OBJECT_RandomSound(UNIT* pArg1)
 unsigned char OBJECT_FinishOperate(UNIT* pArg1)
 {
     Object_14065A090 tLocal1;
-    if (pArg1->dwAnimMode == 1 && pArg1->nSeqCurrentFramePrecise == (tLocal1.p00 = *(*(Object_14065A090_2***)&pArg1->uTypeData))->anE9[1] << 8)
+    if (pArg1->dwAnimMode == 1 && pArg1->nSeqCurrentFramePrecise == (tLocal1.p00 = *(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[1] << 8)
     {
         pArg1->dwAnimMode = 2;
         pArg1->nSeqCurrentFramePrecise = 0;
