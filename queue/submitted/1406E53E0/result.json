@@ -1,0 +1,19 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406E53E0",
+ "target": "Object_14068CC20::operator=",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406E53E0"
+ ],
+ "imports": {},
+ "source_sha256": "ee8dd0b3c6c1883c4d4459edd72a9be84f3cbf57ad34d9e9af732dae19f66ae8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-28 13:53:19",
+ "contributor": "claude",
+ "chat": "2d-sig1",
+ "attempts": 1,
+ "history": []
+}
