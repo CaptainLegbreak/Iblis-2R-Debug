@@ -30,7 +30,7 @@ In Debug the original's form is visible, so the rule is simple: write what is th
 
 ## Real source files
 
-`Source/D2Common/<Folder>/*.cpp` (all 76), and D2Game's Ai, Core, Debug, Inventory, Items, Missiles, Monster, Objects and Unit so far, stand for Blizzard's own files: every function of the file in
+`Source/D2Common/<Folder>/*.cpp` (all 76), and D2Game's (all but Skills and Player so far), stand for Blizzard's own files: every function of the file in
 one unit, in the program's order, sharing `Source/Include/<Module>/<Folder>Private.h`. The third line of the heading tells them from the generated stubs; `survey.py` and `source_tree.py` don't write over them.
 
 - `python tools/file_check.py <file>` compares every function in it with Debug. It has to say all are equal before you push.
@@ -46,7 +46,7 @@ those names; `D2Common/Inlines.h` holds the small ones whose header isn't known 
 `python tools/file_check.py --headers` compares every one with Debug. A unit that includes `CmnAccess.h` takes `UNIT` and `D2DataTablesStrc` from it,
 so it can't include `D2R/Structs.h` or define them itself.
 
-D2Game shares `D2R/Game.h` (D2GameStrc, D2ClientStrc, D2MonsterModeEvent) and `D2Game/Damage.h` (D2DamageStrc: one flat struct, its constructor, copy, move and destructor left to the compiler;
+D2Game shares `D2R/Game.h` (D2GameStrc, D2ClientStrc, D2MonsterModeEvent), `D2R/Quest.h` (D2QuestDataStrc, D2QuestArgStrc) and `D2Game/Damage.h` (D2DamageStrc: one flat struct, its constructor, copy, move and destructor left to the compiler;
 never write tHead/tTail parts). `GameVersion` is Invalid 0, Original 1, Expansion 2, Garden 3: Blizzard's own asserts name them.
 
 A lookup in the data tables is written as one: `&pTables->levelDataTbl[nLevel]`, `pTables->skillDataTbl.size()`. `D2R/DataTables.h` has every table, its row type, and the

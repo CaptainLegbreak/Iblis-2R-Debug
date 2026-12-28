@@ -11997,22 +11997,16 @@
 },
 "D2MonsterPacketStrc": {
 "abPath": [
-23,
+22,
 60,
 "unsigned char abPath[60];",
-"0x0000000140C757B0"
+"0x0000000140C75A00"
 ],
 "b1": [
-22,
+21,
 1,
 "bool b1;",
-"0x0000000140C757B0"
-],
-"n0A": [
-10,
-1,
-"unsigned char n0A;",
-"0x0000000140C757B0"
+"0x0000000140C75A00"
 ],
 "n0E": [
 14,
@@ -12024,43 +12018,37 @@
 15,
 1,
 "unsigned char n0F;",
-"0x0000000140C757B0"
+"0x0000000140C75A00"
 ],
 "nCmd": [
 0,
 1,
 "unsigned char nCmd;",
-"0x0000000140C757B0"
+"0x0000000140C75A00"
 ],
 "nDistance": [
-20,
+19,
 1,
 "unsigned char nDistance;",
-"0x0000000140C757B0"
+"0x0000000140C75A00"
 ],
 "nMode": [
 5,
 1,
 "unsigned char nMode;",
-"0x0000000140C757B0"
+"0x0000000140C75A00"
 ],
 "nPathBytes": [
-21,
+20,
 1,
 "unsigned char nPathBytes;",
-"0x0000000140C757B0"
+"0x0000000140C75A00"
 ],
 "nPathType": [
-17,
+16,
 1,
 "unsigned char nPathType;",
-"0x0000000140C757B0"
-],
-"nTargetId": [
-11,
-4,
-"int nTargetId;",
-"0x0000000140C757B0"
+"0x0000000140C75A00"
 ],
 "nTargetX": [
 6,
@@ -12078,25 +12066,25 @@
 1,
 4,
 "int nUnitId;",
-"0x0000000140C757B0"
+"0x0000000140C75A00"
 ],
 "nVelocity": [
-18,
+17,
 2,
 "short nVelocity;",
-"0x0000000140C757B0"
+"0x0000000140C75A00"
 ],
 "nX": [
-6,
+10,
 2,
 "unsigned short nX;",
-"0x0000000140C757B0"
+"0x0000000140C75A00"
 ],
 "nY": [
-8,
+12,
 2,
 "unsigned short nY;",
-"0x0000000140C757B0"
+"0x0000000140C75A00"
 ]
 },
 "D2MonsterRegionListStrc": {
@@ -12301,6 +12289,92 @@
 3,
 "unsigned char anDrain[3];",
 "0x0000000140EECFC0"
+]
+},
+"D2MonsterTargetPacketStrc": {
+"abPath": [
+23,
+60,
+"unsigned char abPath[60];",
+"0x0000000140C757B0"
+],
+"b1": [
+22,
+1,
+"bool b1;",
+"0x0000000140C757B0"
+],
+"n0A": [
+10,
+1,
+"unsigned char n0A;",
+"0x0000000140C757B0"
+],
+"n0F": [
+15,
+1,
+"unsigned char n0F;",
+"0x0000000140C757B0"
+],
+"nCmd": [
+0,
+1,
+"unsigned char nCmd;",
+"0x0000000140C757B0"
+],
+"nDistance": [
+20,
+1,
+"unsigned char nDistance;",
+"0x0000000140C757B0"
+],
+"nMode": [
+5,
+1,
+"unsigned char nMode;",
+"0x0000000140C757B0"
+],
+"nPathBytes": [
+21,
+1,
+"unsigned char nPathBytes;",
+"0x0000000140C757B0"
+],
+"nPathType": [
+17,
+1,
+"unsigned char nPathType;",
+"0x0000000140C757B0"
+],
+"nTargetId": [
+11,
+4,
+"int nTargetId;",
+"0x0000000140C757B0"
+],
+"nUnitId": [
+1,
+4,
+"int nUnitId;",
+"0x0000000140C757B0"
+],
+"nVelocity": [
+18,
+2,
+"short nVelocity;",
+"0x0000000140C757B0"
+],
+"nX": [
+6,
+2,
+"unsigned short nX;",
+"0x0000000140C757B0"
+],
+"nY": [
+8,
+2,
+"unsigned short nY;",
+"0x0000000140C757B0"
 ]
 },
 "D2MoveKindStrc": {

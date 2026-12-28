@@ -237,3 +237,14 @@
 - Writing 1 to a slot of a local struct, calling a function on it and returning the slot is `return 1;` with an object whose destructor runs (0x140DF63C0). Look for more of these.
 - A ternary passed as an argument of a call inside a comparison was an if/else into a local (0x140C29270).
 - 0x140F05E70's source had called a list class UNIT. It is D2PetEntriesStrc in the file.
+
+## D2Game: Game and Quests (27 Dec 2026)
+
+- 49 files, 1,231 functions, all equal to Debug from their file; 386 give ReleaseAssert's code too (353 from single sources).
+- D2R/Quest.h has the quest record and its callback arguments, joined from 430 sources. What a quest keeps for itself starts at tState (0x20) and is another struct in
+  every quest file: D2Act5Quest3StateStrc and so on. Many sources had called all of them D2QuestStateStrc.
+- One name for two structs shows as a layout conflict or as stack slots that move: D2QuestPacketStrc (now D2QuestSignalPacketStrc in 0x140D9E110),
+  D2MonsterPacketStrc (D2MonsterTargetPacketStrc in 0x140C757B0), D2SubstTxt (0x140C92AE0 reads something else).
+- A call through a function pointer whose arguments call functions: write the arguments in place, C++17 then loads the pointer first (0x140B98EB0).
+- 0x140B9A480 only matches with the game's number assigned to a local inside the argument list. It fits, but nothing else shows Blizzard wrote it so.
+- Game.cpp's 0x140B97060 (makes a game) sees the game as D2NewGameStrc, with its parts as objects; the rest of the file uses D2GameStrc. They should become one.

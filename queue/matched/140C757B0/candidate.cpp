@@ -8,7 +8,7 @@ struct D2ClientStrc;
 struct D2GameStrc;
 struct D2PathStrc;
 #pragma pack(push, 1)
-struct D2MonsterPacketStrc
+struct D2MonsterTargetPacketStrc
 {
     unsigned char nCmd;                     // 0x00
     int nUnitId;                            // 0x01
@@ -55,7 +55,7 @@ int StatsGetCurrentStat(UNIT*, int, unsigned short = 0);   // 0x0000000140912380
 // 0x0000000140C757B0
 void D2GAME_PACKETS_SendPacket0x68(D2ClientStrc* ptClient, unsigned char nCmd, int nUnitId, unsigned char nMode, unsigned char n0A, int nTargetId, unsigned char n0F)
 {
-    D2MonsterPacketStrc tPacket = {};
+    D2MonsterTargetPacketStrc tPacket = {};
     tPacket.nCmd = nCmd;
     tPacket.nUnitId = nUnitId;
     tPacket.nMode = nMode;

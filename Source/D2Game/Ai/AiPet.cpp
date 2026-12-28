@@ -15,7 +15,6 @@
         static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
         return sub_00000001403B2FD0(&site, message); }() && (__debugbreak(), 0))))
 
-struct Allocator_140F0B860;
 struct D2AiControlStrc;
 struct D2AiPendingListStrc;
 struct D2AiPendingStrc;
@@ -66,7 +65,6 @@ struct D2TargetQueriesStrc;
 struct D2TargetQueryStrc;
 struct D2TargetRowStrc;
 struct Game;
-struct Game_140F05E70;
 struct IntSettings;
 struct Object_14090BDD0;
 struct Object_140ADBD30;
@@ -911,64 +909,6 @@ struct D2TargetQueryStrc
     UNIT** phBest;                          // 0x00
     D2TargetFiltersStrc tFilters;           // 0x08
 };
-struct Game_140F05E70
-{
-    char _unk0x000[0x106];
-    unsigned char n106;                 // 0x106
-};
-struct D2PetGoalStrc;
-struct Allocator_140F0B860
-{
-    Allocator_140F0B860();              // 0x0000000140F0B860
-    char a00;                           // 0x00
-};
-struct D2PetEntriesStrc
-{
-    D2PetEntriesStrc();                             // 0x0000000140F0BA90
-    D2PetEntriesStrc(const D2PetEntriesStrc&);                  // 0x0000000140F0B990
-    ~D2PetEntriesStrc();                            // 0x0000000140F0C180
-    D2PetEntriesStrc(std::initializer_list<D2PetGoalStrc>, const Allocator_140F0B860& = Allocator_140F0B860()); // 0x0000000140F0B9F0
-    D2PetGoalStrc* begin();             // 0x0000000140F0EC00
-    D2PetGoalStrc* end();               // 0x0000000140F0EF70
-    long long a00[84];                  // 0x000
-};
-struct Range_140F03690
-{
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-};
-struct Choice_140F03690
-{
-    void* p00; void* p08; void* p10; void* p18; void* p20;
-    Range_140F03690 t28;                // 0x28
-};
-struct Result_140F03690 : Choice_140F03690
-{
-    Result_140F03690(D2PetEntriesStrc*);
-};
-struct Params_140F05E70
-{
-    char _unk0x00[0x20];
-    int n20;                            // 0x20
-    char _unk0x24[0x2C];
-    UNIT* p50;                          // 0x50
-    int n58;                            // 0x58
-    int n5C;                            // 0x5C
-};
-void sub_0000000140F01AC0(D2GameStrc*, UNIT*, UNIT*, D2PetEntriesStrc*);   // 0x0000000140F01AC0
-int sub_0000000140F025F0(UNIT*, Params_140F05E70*, D2PetEntriesStrc*);   // 0x0000000140F025F0
-namespace Goals
-{
-Result_140F03690 sub_0000000140F03690(D2GameStrc*, UNIT*, UNIT*, Params_140F05E70*, D2PetEntriesStrc*, int, void*);   // 0x0000000140F03690
-}
-bool sub_0000000140F03BA0(D2GameStrc*, UNIT*, UNIT*, UNIT*, Params_140F05E70*, D2PetEntriesStrc&);   // 0x0000000140F03BA0
-void sub_0000000140F03D20(UNIT*, Params_140F05E70*, D2PetEntriesStrc*);   // 0x0000000140F03D20
-bool sub_0000000140F05B10(D2GameStrc*, UNIT*, Params_140F05E70*, D2PetGoalStrc*, D2PetEntriesStrc*);   // 0x0000000140F05B10
-bool sub_0000000140F05C10(D2GameStrc*, UNIT*, Params_140F05E70*, D2PetGoalStrc*, D2PetEntriesStrc*);   // 0x0000000140F05C10
-template <class T> void sub_0000000140F066E0(D2PetEntriesStrc*, T);   // 0x0000000140F066E0
-template <class T> void sub_0000000140F06760(D2PetEntriesStrc*, T);   // 0x0000000140F06760
-template <class T> D2PetGoalStrc* sub_0000000140F0ACC0(D2PetGoalStrc*, D2PetGoalStrc*, T);   // 0x0000000140F0ACC0
-// iblis: differs the classes the calls show
 struct IntSettings
 {
     ~IntSettings();   // 0x0000000140F0C260
@@ -1741,6 +1681,76 @@ extern const unsigned char g_0000000145D7AEF0[8];   // 0x0000000145D7AEF0
 // iblis: differs this file reads it as another type
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 
+struct UNIT;
+struct Game_140F05E70
+{
+    char _unk0x000[0x106];
+    unsigned char n106;                 // 0x106
+};
+struct D2PetGoalStrc;
+struct Allocator_140F0B860
+{
+    Allocator_140F0B860();              // 0x0000000140F0B860
+    char a00;                           // 0x00
+};
+struct D2PetEntriesStrc
+{
+    D2PetEntriesStrc();                             // 0x0000000140F0BA90
+    D2PetEntriesStrc(const D2PetEntriesStrc&);                  // 0x0000000140F0B990
+    ~D2PetEntriesStrc();                            // 0x0000000140F0C180
+    D2PetEntriesStrc(std::initializer_list<D2PetGoalStrc>, const Allocator_140F0B860& = Allocator_140F0B860()); // 0x0000000140F0B9F0
+    D2PetGoalStrc* begin();             // 0x0000000140F0EC00
+    D2PetGoalStrc* end();               // 0x0000000140F0EF70
+    long long a00[84];                  // 0x000
+};
+struct Range_140F03690
+{
+    void* p00;                          // 0x00
+    void* p08;                          // 0x08
+};
+struct Choice_140F03690
+{
+    void* p00; void* p08; void* p10; void* p18; void* p20;
+    Range_140F03690 t28;                // 0x28
+};
+struct Result_140F03690 : Choice_140F03690
+{
+    Result_140F03690(D2PetEntriesStrc*);
+};
+struct Params_140F05E70
+{
+    char _unk0x00[0x20];
+    int n20;                            // 0x20
+    char _unk0x24[0x2C];
+    UNIT* p50;                          // 0x50
+    int n58;                            // 0x58
+    int n5C;                            // 0x5C
+};
+void sub_0000000140F01AC0(D2GameStrc*, UNIT*, UNIT*, D2PetEntriesStrc*);   // 0x0000000140F01AC0
+// iblis: differs the classes the calls show
+int sub_0000000140F025F0(UNIT*, Params_140F05E70*, D2PetEntriesStrc*);   // 0x0000000140F025F0
+// iblis: differs the classes the calls show
+namespace Goals
+{
+Result_140F03690 sub_0000000140F03690(D2GameStrc*, UNIT*, UNIT*, Params_140F05E70*, D2PetEntriesStrc*, int, void*);   // 0x0000000140F03690
+// iblis: differs it returns the choice by value
+}
+// iblis: differs the classes the calls show
+bool sub_0000000140F03BA0(D2GameStrc*, UNIT*, UNIT*, UNIT*, Params_140F05E70*, D2PetEntriesStrc&);   // 0x0000000140F03BA0
+// iblis: differs the classes the calls show
+void sub_0000000140F03D20(UNIT*, Params_140F05E70*, D2PetEntriesStrc*);   // 0x0000000140F03D20
+// iblis: differs the classes the calls show
+bool sub_0000000140F05B10(D2GameStrc*, UNIT*, Params_140F05E70*, D2PetGoalStrc*, D2PetEntriesStrc*);   // 0x0000000140F05B10
+// iblis: differs the classes the calls show
+bool sub_0000000140F05C10(D2GameStrc*, UNIT*, Params_140F05E70*, D2PetGoalStrc*, D2PetEntriesStrc*);   // 0x0000000140F05C10
+// iblis: differs the classes the calls show
+template <class T> void sub_0000000140F066E0(D2PetEntriesStrc*, T);   // 0x0000000140F066E0
+// iblis: differs the classes the calls show
+template <class T> void sub_0000000140F06760(D2PetEntriesStrc*, T);   // 0x0000000140F06760
+// iblis: differs the types here are placeholders, and the code is the same
+template <class T> D2PetGoalStrc* sub_0000000140F0ACC0(D2PetGoalStrc*, D2PetGoalStrc*, T);   // 0x0000000140F0ACC0
+// iblis: differs the classes the calls show
+struct UNIT;
 struct IAllocator_415AEB00;
 struct AllocatorVtbl
 {

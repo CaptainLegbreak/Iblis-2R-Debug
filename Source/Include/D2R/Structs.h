@@ -58,22 +58,6 @@
 //   UNIT::dwFrameCountPrecise at 0x64 (0x1409FB510), but that is the name of the member at 0x60
 //   UNIT::nSeqCurrentFramePrecise at 0x5C (0x140ADB7C0), but that is the name of the member at 0x4C
 //   D2SkillsTxt::wAuraState at 0xA0 (0x000000014089DCD0) and 0xA2 (0x140C384C0)
-//   D2MonsterPacketStrc::nX at 0x6 (0x0000000140C757B0) and 0xA (0x140C75A00)
-//   D2MonsterPacketStrc::nY at 0x8 (0x0000000140C757B0) and 0xC (0x140C75A00)
-//   D2MonsterPacketStrc::nPathType at 0x11 (0x0000000140C757B0) and 0x10 (0x140C75A00)
-//   D2MonsterPacketStrc::nVelocity at 0x12 (0x0000000140C757B0) and 0x11 (0x140C75A00)
-//   D2MonsterPacketStrc::nDistance at 0x14 (0x0000000140C757B0) and 0x13 (0x140C75A00)
-//   D2MonsterPacketStrc::nPathBytes at 0x15 (0x0000000140C757B0) and 0x14 (0x140C75A00)
-//   D2MonsterPacketStrc::b1 at 0x16 (0x0000000140C757B0) and 0x15 (0x140C75A00)
-//   D2MonsterPacketStrc::abPath at 0x17 (0x0000000140C757B0) and 0x16 (0x140C75A00)
-//   D2MonsterPacketStrc::nX at 0x6 (0x0000000140C757B0) and 0xA (0x140C75F20)
-//   D2MonsterPacketStrc::nY at 0x8 (0x0000000140C757B0) and 0xC (0x140C75F20)
-//   D2MonsterPacketStrc::nPathType at 0x11 (0x0000000140C757B0) and 0x10 (0x140C75F20)
-//   D2MonsterPacketStrc::nVelocity at 0x12 (0x0000000140C757B0) and 0x11 (0x140C75F20)
-//   D2MonsterPacketStrc::nDistance at 0x14 (0x0000000140C757B0) and 0x13 (0x140C75F20)
-//   D2MonsterPacketStrc::nPathBytes at 0x15 (0x0000000140C757B0) and 0x14 (0x140C75F20)
-//   D2MonsterPacketStrc::b1 at 0x16 (0x0000000140C757B0) and 0x15 (0x140C75F20)
-//   D2MonsterPacketStrc::abPath at 0x17 (0x0000000140C757B0) and 0x16 (0x140C75F20)
 //   UNIT::pUpdateUnit at 0xB8 (0x140C9A500), but that is the name of the member at 0x70
 //   UNIT::nSeqCurrentFramePrecise at 0x5C (0x140C9A960), but that is the name of the member at 0x4C
 //   UNIT::dwFrameCountPrecise at 0x64 (0x140C9A960), but that is the name of the member at 0x60
@@ -474,6 +458,7 @@ struct D2MonsterPacketStrc;
 struct D2MonsterRegionListStrc;
 struct D2MonsterRegionStrc;
 struct D2MonsterRowStrc;
+struct D2MonsterTargetPacketStrc;
 struct D2MoveKindStrc;
 struct D2NextFiredStrc;
 struct D2NextTargetStrc;
@@ -7849,30 +7834,21 @@ struct D2MonsterModeEvent
 
 struct D2MonsterPacketStrc
 {
-    unsigned char nCmd;                              // +0x00  0x0000000140C757B0
-    int nUnitId;                                     // +0x01  0x0000000140C757B0
-    unsigned char nMode;                             // +0x05  0x0000000140C757B0
-    union
-    {
-        unsigned short nTargetX;                     // +0x06  0x0000000140C75A00
-        unsigned short nX;                           // +0x06  0x0000000140C757B0
-    };
-    union
-    {
-        unsigned short nTargetY;                     // +0x08  0x0000000140C75A00
-        unsigned short nY;                           // +0x08  0x0000000140C757B0
-    };
-    unsigned char n0A;                               // +0x0A  0x0000000140C757B0
-    int nTargetId;                                   // +0x0B  0x0000000140C757B0
-    // overlapping member at 0xE: unsigned char n0E; (from 0x0000000140C75A00)
-    unsigned char n0F;                               // +0x0F  0x0000000140C757B0
-    char _unk0x10[0x1];
-    unsigned char nPathType;                         // +0x11  0x0000000140C757B0
-    short nVelocity;                                 // +0x12  0x0000000140C757B0
-    unsigned char nDistance;                         // +0x14  0x0000000140C757B0
-    unsigned char nPathBytes;                        // +0x15  0x0000000140C757B0
-    bool b1;                                         // +0x16  0x0000000140C757B0
-    unsigned char abPath[60];                        // +0x17  0x0000000140C757B0
+    unsigned char nCmd;                              // +0x00  0x0000000140C75A00
+    int nUnitId;                                     // +0x01  0x0000000140C75A00
+    unsigned char nMode;                             // +0x05  0x0000000140C75A00
+    unsigned short nTargetX;                         // +0x06  0x0000000140C75A00
+    unsigned short nTargetY;                         // +0x08  0x0000000140C75A00
+    unsigned short nX;                               // +0x0A  0x0000000140C75A00
+    unsigned short nY;                               // +0x0C  0x0000000140C75A00
+    unsigned char n0E;                               // +0x0E  0x0000000140C75A00
+    unsigned char n0F;                               // +0x0F  0x0000000140C75A00
+    unsigned char nPathType;                         // +0x10  0x0000000140C75A00
+    short nVelocity;                                 // +0x11  0x0000000140C75A00
+    unsigned char nDistance;                         // +0x13  0x0000000140C75A00
+    unsigned char nPathBytes;                        // +0x14  0x0000000140C75A00
+    bool b1;                                         // +0x15  0x0000000140C75A00
+    unsigned char abPath[60];                        // +0x16  0x0000000140C75A00
 };
 
 struct D2MonsterRegionListStrc
@@ -7944,6 +7920,25 @@ struct D2MonsterRowStrc
 {
     char _unk0x00[0xF2];
     unsigned char anDrain[3];                        // +0xF2  0x0000000140EECFC0
+};
+
+struct D2MonsterTargetPacketStrc
+{
+    unsigned char nCmd;                              // +0x00  0x0000000140C757B0
+    int nUnitId;                                     // +0x01  0x0000000140C757B0
+    unsigned char nMode;                             // +0x05  0x0000000140C757B0
+    unsigned short nX;                               // +0x06  0x0000000140C757B0
+    unsigned short nY;                               // +0x08  0x0000000140C757B0
+    unsigned char n0A;                               // +0x0A  0x0000000140C757B0
+    int nTargetId;                                   // +0x0B  0x0000000140C757B0
+    unsigned char n0F;                               // +0x0F  0x0000000140C757B0
+    char _unk0x10[0x1];
+    unsigned char nPathType;                         // +0x11  0x0000000140C757B0
+    short nVelocity;                                 // +0x12  0x0000000140C757B0
+    unsigned char nDistance;                         // +0x14  0x0000000140C757B0
+    unsigned char nPathBytes;                        // +0x15  0x0000000140C757B0
+    bool b1;                                         // +0x16  0x0000000140C757B0
+    unsigned char abPath[60];                        // +0x17  0x0000000140C757B0
 };
 
 struct D2MoveKindStrc
