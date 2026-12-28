@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <new>
 #include "D2UI/UISystem.h"
+#include "D2R/StringView.h"
 #include "D2Client/GamePrivate.h"
 
 
@@ -17,12 +18,9 @@ struct Object_140354060;
 struct Object_140355A80;
 struct Object_140355D20;
 struct Object_140356B90;
-struct Object_140384160_inFCDB0;
 struct Object_140385CB0;
 struct Object_1403F6720;
 struct Object_1403F67A0;
-struct Object_1403F6860;
-struct Object_1403F6860_1;
 struct Object_1403F6960;
 struct Object_1403F6960_1;
 struct Object_1403F6A10;
@@ -68,18 +66,11 @@ struct Object_1403FD2F0;
 struct Object_1403FD2F0_1;
 struct Object_1403FD2F0_2;
 struct Object_1403FD780;
-struct Object_1403FD780_10;
 struct Object_1403FD780_1;
 struct Object_1403FD780_2;
 struct Object_1403FD780_3;
-struct Object_1403FD780_4;
-struct Object_1403FD780_5;
 struct Object_1403FD780_6;
-struct Object_1403FD780_7;
 struct Object_1403FD780_8;
-struct Object_1403FD780_9;
-struct Object_1403FDF90;
-struct Object_1403FDF90_1;
 struct Object_1403FDF90_2;
 struct Object_1403FDF90_3;
 struct Object_1403FDF90_4;
@@ -148,12 +139,6 @@ struct Object_140356B90
 {
     char _unk0x00[0x120];
 };
-struct Object_140384160_inFCDB0
-{
-    Object_140384160_inFCDB0(void*);   // 0x0000000140384160
-    Object_140384160_inFCDB0(const Object_140384160_inFCDB0&);
-    void* _unk0x00[2];
-};
 struct Object_1403F6720
 {
     char _unk0x00[0x120];
@@ -161,14 +146,6 @@ struct Object_1403F6720
 struct Object_1403F67A0
 {
     char _unk0x00[0x120];
-};
-struct Object_1403F6860
-{
-    void* _unk0x00[2];
-};
-struct Object_1403F6860_1
-{
-    void* _unk0x00[2];
 };
 struct Object_1403F6A10
 {
@@ -479,10 +456,6 @@ struct Object_1403FD780_1
     char _unk0x0C[0x1C];
     int n28;                            // 0x28
 };
-struct Object_1403FD780_10
-{
-    void* _unk0x00[7];
-};
 struct Object_1403FD780_2
 {
     char _unk0x00[0x30];
@@ -502,14 +475,6 @@ struct Object_1403FD780_3
     char _unk0x39[0x7];
     unsigned char n40;                  // 0x40
 };
-struct Object_1403FD780_4
-{
-    void* _unk0x00[17];
-};
-struct Object_1403FD780_5 : Object_1403FD780_4
-{
-    char _more[8];
-};
 struct Object_1403FD780_6
 {
     int n00;                            // 0x00
@@ -519,25 +484,9 @@ struct Object_1403FD780_6
     unsigned char _unk0x07;
     void* p08;                          // 0x08
 };
-struct Object_1403FD780_7
-{
-    void* _unk0x00[7];
-};
 struct Object_1403FD780_8
 {
     unsigned char n00;                  // 0x00
-};
-struct Object_1403FD780_9
-{
-    void* _unk0x00[7];
-};
-struct Object_1403FDF90
-{
-    void* _unk0x00[2];
-};
-struct Object_1403FDF90_1
-{
-    void* _unk0x00[3];
 };
 struct Object_1403FDF90_2
 {
@@ -794,19 +743,14 @@ void* sub_00000001403F6860(void* pArg1, unsigned char nArg2)
 {
     unsigned char nLocal1;
     void* pLocal2 = sub_0000000140335370(&nLocal1);
-    Object_1403F6860 tLocal3;
-    Object_1403F6860* pLocal4 = &tLocal3;
-    void* pLocal5 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal4, (void*)"MissingEntitlement"));
+    void* pLocal5 = StrGetStringByKey(StringView("MissingEntitlement"));
     Buffer tLocal6;
     sub_00000001403353E0(&tLocal6, (void const*)pLocal5, (unsigned long long)pLocal2);
-    Object_1403F6860_1 tLocal7;
-    Object_1403F6860_1* pLocal8;
     switch (Byte(nArg2))
     {
     case Byte(0):
         sub_00000001403D8E40(&tLocal6, 10);
-        pLocal8 = &tLocal7;
-        sub_00000001403FEA90(&tLocal6, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal8, (void*)"RotWLong")));
+        sub_00000001403FEA90(&tLocal6, StrGetStringByKey(StringView("RotWLong")));
     }
     sub_0000000140335390(pArg1, &tLocal6);
     FreeBuffer(tLocal6);
@@ -1091,8 +1035,8 @@ void sub_00000001403FCDB0(Object_1403FCDB0* pArg1)
     }
     Object_1403FCDB0_2 tLocal3;
     sub_0000000140385CB0((Object_140385CB0*)(&tLocal3));
-    void* pLocal4 = ((void*(*)(Object_140384160_inFCDB0))StrGetStringByKey)(Object_140384160_inFCDB0((void*)"strOk"));
-    void* pLocal5 = ((void*(*)(Object_140384160_inFCDB0))StrGetStringByKey)(Object_140384160_inFCDB0((void*)"strcantconnectserver"));
+    void* pLocal4 = StrGetStringByKey(StringView("strOk"));
+    void* pLocal5 = StrGetStringByKey(StringView("strcantconnectserver"));
     sub_0000000141590370(pLocal5, pLocal4, &tLocal3, 0);
     sub_0000000140356B90((Object_140356B90*)(&tLocal3));
     nLocal1 = 1;
@@ -1140,11 +1084,11 @@ void sub_00000001403FCFC0(Object_1403FCFC0* pArg1)
         {
             sub_000000014158EA90();
             if (!sub_0000000143C5C720())
-                sub_0000000140387B90(&tLocal2, ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"GoOnlineNotification")));
+                sub_0000000140387B90(&tLocal2, StrGetStringByKey(StringView("GoOnlineNotification")));
         }
         Object_140356B90 tLocal6;
         sub_0000000140385CB0((Object_140385CB0*)(&tLocal6));
-        sub_0000000141590370(c_str(&tLocal2), ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"strOk")), &tLocal6, 0);
+        sub_0000000141590370(c_str(&tLocal2), StrGetStringByKey(StringView("strOk")), &tLocal6, 0);
         sub_0000000140356B90(&tLocal6);
         nLocal1 = 1;
     }
@@ -1270,12 +1214,8 @@ void sub_00000001403FDF90(Object_1403FDF90_3* pArg1)
 {
     Object_140356B90 tLocal1;
     sub_0000000140385CB0((Object_140385CB0*)(&tLocal1));
-    Object_1403FDF90 tLocal2;
-    Object_1403FDF90* pLocal3 = &tLocal2;
-    void* pLocal4 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal3, (void*)"strOk"));
-    Object_1403FDF90_1 tLocal5;
-    Object_1403FDF90_1* pLocal6 = &tLocal5;
-    void* pLocal7 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal6, (void*)"strcantconnectserver"));
+    void* pLocal4 = StrGetStringByKey(StringView("strOk"));
+    void* pLocal7 = StrGetStringByKey(StringView("strcantconnectserver"));
     sub_0000000141590370(pLocal7, pLocal4, &tLocal1, 0);
     sub_0000000140356B90(&tLocal1);
     Object_1403FDF90_2 tLocal8;

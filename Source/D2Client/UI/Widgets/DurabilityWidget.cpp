@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "D2Assert.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2UI/Widgets.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
@@ -33,17 +34,13 @@ struct Object_1415B7510;
 struct Object_143F70160;
 struct Object_143F70160_1;
 struct Object_143F70160_2;
-struct Object_143F706D0;
-struct Object_143F70760;
 struct Object_143F70760_1;
 struct Object_143F70760_2;
-struct Object_143F71930;
 struct Owner_00000001413418C0;
 struct Text4;
 struct Text5;
 struct Text7;
 struct TypeField;
-struct Widget;
 struct Widget_in70160;
 
 
@@ -100,28 +97,6 @@ struct Object_143F70160_2
 {
     char _unk0x00[0x90];
 };
-struct Object_143F706D0
-{
-    char _unk0x00[0x51];
-    unsigned char n51;                  // 0x51
-    char _unk0x52[0x36];
-    int n88;                            // 0x88
-    char _unk0x8C[0x2C];
-    int aB8[1];
-};
-struct Object_143F70760
-{
-    char _unk0x00[0x98];
-    float f98;                          // 0x98
-    float f9C;                          // 0x9C
-    float fA0;                          // 0xA0
-    char _unk0xA4[0x4];
-    unsigned char nA8;                  // 0xA8
-    char _unk0xA9[0xF];
-    int aB8[7];
-    int nD4;                            // 0xD4
-    int nD8;                            // 0xD8
-};
 struct Object_143F70760_1
 {
     char _unk0x00[0x10];
@@ -133,12 +108,6 @@ struct Object_143F70760_1
 struct Object_143F70760_2
 {
     void* _unk0x00[2];
-};
-struct Object_143F71930
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0xA0];
-    unsigned char nA8;                      // 0xA8
 };
 struct Owner_00000001413418C0
 {
@@ -162,14 +131,6 @@ struct TypeField
     int nIndex;                             // 0x24
     long long nExtra;                       // 0x28
 };
-struct Widget
-{
-
-
-    void OnMessage(void*);   // 0x00000001415B04B0
-    void Draw_1415B0380();   // 0x00000001415B0380
-    void* GetBoundingRectOfChildren(void*);   // 0x00000001415B0740
-};
 struct Widget_in70160
 {
     void OnMessage(void*);   // 0x00000001415B04B0
@@ -192,11 +153,11 @@ static int sub_0000000143F70C30(void* pArg1);
 
 
 // 0x0000000143F6FEB0
-void sub_0000000143F6FEB0(Owner_00000001413418C0* pArg1)
+void sub_0000000143F6FEB0(DurabilityWidget* pThis)
 {
-    if (sub_000000014040F370(pArg1))
+    if (sub_000000014040F370(pThis))
     {
-        pArg1->n51 = 0;
+        pThis->n51 = 0;
         UNIT* pLocal1 = UnitGetControl(UnitGetControlIndex());
         if (!pLocal1)
             return;
@@ -208,48 +169,48 @@ void sub_0000000143F6FEB0(Owner_00000001413418C0* pArg1)
             if (pLocal5)
             {
                 if (nLocal4 == 5)
-                    pArg1->nD4 = sub_0000000143F70C30(pLocal5);
+                    pThis->nD4 = sub_0000000143F70C30(pLocal5);
                 else if (nLocal4 == 4)
-                    pArg1->nD8 = sub_0000000143F70C30(pLocal5);
+                    pThis->nD8 = sub_0000000143F70C30(pLocal5);
                 if (ITEMS_HasDurability(pLocal5) && !ITEMS_CheckIfStackable(pLocal5))
                 {
                     int nLocal6 = StatsGetCurrentMaxDurability(pLocal5);
                     int nLocal7 = StatsGetCurrentStat(pLocal5, 72, 0);
                     float fLocal8 = nLocal6 != 0 ? 1.0f - (float)nLocal7 / (float)nLocal6 : 0.0f;
-                    if (fLocal8 >= pArg1->f94)
-                        sub_0000000143F706D0((Object_143F706D0*)pArg1, nLocal3, 4);
-                    else if (fLocal8 >= pArg1->f90)
-                        sub_0000000143F706D0((Object_143F706D0*)pArg1, nLocal3, 3);
-                    else if (fLocal8 >= pArg1->f8C)
-                        sub_0000000143F706D0((Object_143F706D0*)pArg1, nLocal3, 2);
+                    if (fLocal8 >= pThis->m_highDamageFraction)
+                        sub_0000000143F706D0(pThis, nLocal3, 4);
+                    else if (fLocal8 >= pThis->m_mediumDamageFraction)
+                        sub_0000000143F706D0(pThis, nLocal3, 3);
+                    else if (fLocal8 >= pThis->m_lowDamageFraction)
+                        sub_0000000143F706D0(pThis, nLocal3, 2);
                     else
-                        sub_0000000143F706D0((Object_143F706D0*)pArg1, nLocal3, 1);
+                        sub_0000000143F706D0(pThis, nLocal3, 1);
                 }
                 else
-                    sub_0000000143F706D0((Object_143F706D0*)pArg1, nLocal3, 1);
+                    sub_0000000143F706D0(pThis, nLocal3, 1);
             }
             else
-                sub_0000000143F706D0((Object_143F706D0*)pArg1, nLocal3, 0);
+                sub_0000000143F706D0(pThis, nLocal3, 0);
         }
-        Update_1415B02A0((Object_1415B02A0_1*)pArg1);
+        Update_1415B02A0(pThis);
     }
 }
 
 // 0x0000000143F70100
-void sub_0000000143F70100(Widget* pArg1)
+void sub_0000000143F70100(DurabilityWidget* pThis)
 {
-    if (sub_000000014038FF10(pArg1))
+    if (sub_000000014038FF10(pThis))
     {
         for (int nLocal1 = 0; nLocal1 < 7; ++nLocal1)
         {
-            sub_0000000143F70760((Object_143F70760*)pArg1, nLocal1);
+            sub_0000000143F70760(pThis, nLocal1);
         }
     }
-    pArg1->Draw_1415B0380();
+    pThis->Draw_1415B0380();
 }
 
 // 0x0000000143F70160
-void sub_0000000143F70160(Widget* pArg1, Object_143F70160* pArg2)
+void sub_0000000143F70160(DurabilityWidget* pThis, Object_143F70160* pArg2)
 {
     Object_143F70160* pLocal1 = pArg2;
     Object_143F70160_1 tLocal2;
@@ -257,11 +218,11 @@ void sub_0000000143F70160(Widget* pArg1, Object_143F70160* pArg2)
     void* pLocal4;
     if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal3, (void*)"SystemMessage", (void*)13)) && (pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal2, (void*)"RenderingToHDChanged", (void*)20))))
     {
-        void* pLocal5 = &((Widget_in70160*)pArg1)->nA8;
+        void* pLocal5 = &((Widget_in70160*)pThis)->nA8;
         void* pLocal6;
-        sub_00000001415B0B50(((Widget_in70160*)pArg1), sub_00000001415B6880(pLocal5, &pLocal6, 0));
+        sub_00000001415B0B50(((Widget_in70160*)pThis), sub_00000001415B6880(pLocal5, &pLocal6, 0));
     }
-    ((Widget_in70160*)pArg1)->OnMessage(pArg2);
+    ((Widget_in70160*)pThis)->OnMessage(pArg2);
 }
 
 // 0x0000000143F70270
@@ -284,23 +245,23 @@ void* sub_0000000143F70270()
 }
 
 // 0x0000000143F706D0
-void sub_0000000143F706D0(Object_143F706D0* pArg1, int nArg2, int nArg3)
+void sub_0000000143F706D0(DurabilityWidget* pThis, int nArg2, int nArg3)
 {
 #line 47 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DurabilityWidget.cpp"
     D2_ASSERT_TEXT(nArg2 >= 0 && nArg2 < 7, "slot >= 0 && slot < s_NumBodyLocations");
-    pArg1->aB8[nArg2] = nArg3;
-    if (nArg3 >= pArg1->n88)
+    ((int(&)[1])pThis->nB8)[nArg2] = nArg3;
+    if (nArg3 >= pThis->m_requiredDamageLevel)
     {
-        pArg1->n51 = 1;
+        pThis->n51 = 1;
     }
 }
 
 // 0x0000000143F70760
-void sub_0000000143F70760(Object_143F70760* pArg1, int nArg2)
+void sub_0000000143F70760(DurabilityWidget* pThis, int nArg2)
 {
     float fLocal1;
     int nLocal2;
-    switch (pArg1->aB8[nArg2])
+    switch (pThis->nB8[nArg2])
     {
     case 0:
     default:
@@ -309,13 +270,13 @@ void sub_0000000143F70760(Object_143F70760* pArg1, int nArg2)
         {
             return;
         }
-        fLocal1 = pArg1->fA0;
+        fLocal1 = pThis->m_unwornAlpha;
         nLocal2 = 0;
         break;
     }
     case 1:
     {
-        fLocal1 = pArg1->f9C;
+        fLocal1 = pThis->m_undamagedAlpha;
         nLocal2 = 0;
         break;
     }
@@ -323,8 +284,8 @@ void sub_0000000143F70760(Object_143F70760* pArg1, int nArg2)
     case 3:
     case 4:
     {
-        fLocal1 = pArg1->f98;
-        nLocal2 = pArg1->aB8[nArg2] - 2;
+        fLocal1 = pThis->m_damagedAlpha;
+        nLocal2 = pThis->nB8[nArg2] - 2;
     }
     }
     if (0.0f >= fLocal1)
@@ -336,7 +297,7 @@ void sub_0000000143F70760(Object_143F70760* pArg1, int nArg2)
     {
     case 5:
     {
-        switch (pArg1->nD4)
+        switch (pThis->nD4)
         {
         case 0:
         default:
@@ -358,7 +319,7 @@ void sub_0000000143F70760(Object_143F70760* pArg1, int nArg2)
     }
     case 4:
     {
-        switch (pArg1->nD8)
+        switch (pThis->nD8)
         {
         case 0:
         default:
@@ -410,10 +371,10 @@ void sub_0000000143F70760(Object_143F70760* pArg1, int nArg2)
     sub_000000014040DD50((Object_14040DD50*)(&tLocal4));
     tLocal4.n18 = nLocal3 + nLocal2 * 11;
     tLocal4.f10 = fLocal1;
-    void* pLocal5 = &pArg1->nA8;
-    float fLocal6 = sub_000000014069E380((Object_14069E330*)pArg1);
+    void* pLocal5 = &pThis->nA8;
+    float fLocal6 = sub_000000014069E380((Object_14069E330*)pThis);
     Object_143F70760_2 tLocal8;
-    void* pLocal7 = sub_00000001415B0EA0((Object_14069E330*)pArg1, (void**)(&tLocal8));
+    void* pLocal7 = sub_00000001415B0EA0((Object_14069E330*)pThis, (void**)(&tLocal8));
     sub_00000001415B6B30((Object_1415B6B30*)pLocal5, (Object_1415B6B30_1*)pLocal7, (Object_1415B7510*)(&tLocal4), fLocal6);
 }
 
@@ -445,31 +406,31 @@ static int sub_0000000143F70C30(void* pArg1)
 }
 
 // 0x0000000143F716A0
-void* sub_0000000143F716A0(Object_1415B00B0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F716A0(DurabilityWidget* pThis, void* pArg2, void* pArg3)
 {
-    Base_14064A530(pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489CD638;
-    pArg1->n88 = 3;
-    pArg1->f8C = 0.5f;
-    pArg1->f90 = 0.8f;
-    pArg1->f94 = 1.0f;
-    pArg1->f98 = 0.5f;
-    pArg1->f9C = 0.5f;
-    pArg1->fA0 = 0.5f;
-    void* pLocal1 = &pArg1->nA8;
+    Base_14064A530(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_00000001489CD638;
+    (int&)pThis->m_requiredDamageLevel = 3;
+    pThis->m_lowDamageFraction = 0.5f;
+    pThis->m_mediumDamageFraction = 0.8f;
+    pThis->m_highDamageFraction = 1.0f;
+    pThis->m_damagedAlpha = 0.5f;
+    pThis->m_undamagedAlpha = 0.5f;
+    pThis->m_unwornAlpha = 0.5f;
+    void* pLocal1 = &pThis->nA8;
     sub_00000001415B66B0(pLocal1, (void*)"PANEL/duroicon");
-    pArg1->nB8 = 0;
-    __stosb((unsigned char*)(&pArg1->nBC), 0, 24);
-    pArg1->nD4 = 0;
-    pArg1->nD8 = 0;
-    return pArg1;
+    (int&)pThis->nB8 = 0;
+    __stosb((unsigned char*)(&*(unsigned char*)((char*)pThis + 0xBC)), 0, 24);
+    pThis->nD4 = 0;
+    pThis->nD8 = 0;
+    return (Object_1415B00B0*)pThis;
 }
 
 // 0x0000000143F71930
-void sub_0000000143F71930(Object_143F71930* pArg1)
+void sub_0000000143F71930(DurabilityWidget* pThis)
 {
-    pArg1->p00 = g_00000001489CD638;
-    sub_00000001415B67F0(&pArg1->nA8);
-    sub_00000001415B0190(pArg1);
+    (void*&)pThis->pVTable = g_00000001489CD638;
+    sub_00000001415B67F0(&pThis->nA8);
+    sub_00000001415B0190(pThis);
 }
 

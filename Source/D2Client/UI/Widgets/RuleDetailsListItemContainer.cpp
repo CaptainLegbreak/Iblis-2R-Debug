@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Client/WidgetsPrivate.h"
+#include "D2UI/Widgets.h"
 
 
 struct Buffer;
@@ -79,12 +80,12 @@ extern char g_00000001489BFA78[];   // 0x00000001489BFA78
 
 
 // 0x0000000143F20B10
-void sub_0000000143F20B10(sub_00000001415F2B80_Object* pArg1)
+void sub_0000000143F20B10(RuleDetailsListItemContainer* pThis)
 {
-    sub_00000001415B01F0((Object_1415B01F0*)pArg1);
-    pArg1->p880 = sub_000000014072BA60(pArg1, c_str(&pArg1->n830));
-    pArg1->p888 = sub_000000014072BA60(pArg1, c_str(&pArg1->n858));
-    if (!pArg1->p880 || !pArg1->p888)
+    sub_00000001415B01F0(pThis);
+    pThis->p880 = sub_000000014072BA60(pThis, c_str(&pThis->m_topWidgetName.pData));
+    pThis->p888 = sub_000000014072BA60(pThis, c_str(&pThis->m_bottomWidgetName.pData));
+    if (!pThis->p880 || !pThis->p888)
         LogWrite((void*)((char const*)"RuleDetailsListItemContainer"), 3, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\RuleDetailsListItemContainer.cpp"), 22, (void*)((char const*)"Missing Top or Bottom Focus Widget"));
 }
 
@@ -103,21 +104,21 @@ void sub_0000000143F20D00(Object_143F20D00* pArg1)
 }
 
 // 0x0000000143F20DC0
-void* sub_0000000143F20DC0(Object_143F20DC0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F20DC0(RuleDetailsListItemContainer* pThis, void* pArg2, void* pArg3)
 {
-    sub_00000001416144C0(pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489BFA78;
-    sub_0000000140339830(&pArg1->n830);
-    sub_0000000140339830(&pArg1->n858);
-    return pArg1;
+    sub_00000001416144C0(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_00000001489BFA78;
+    sub_0000000140339830(&pThis->m_topWidgetName.pData);
+    sub_0000000140339830(&pThis->m_bottomWidgetName.pData);
+    return (Object_143F20DC0*)pThis;
 }
 
 // 0x0000000143F20EA0
-void sub_0000000143F20EA0(S* p)
+void sub_0000000143F20EA0(RuleDetailsListItemContainer* pThis)
 {
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)&p->n858);
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)&p->n830);
-    sub_0000000141614670(p);
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)&pThis->m_bottomWidgetName.pData);
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)&pThis->m_topWidgetName.pData);
+    sub_0000000141614670(pThis);
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F20F60

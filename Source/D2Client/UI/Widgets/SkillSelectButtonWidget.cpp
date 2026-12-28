@@ -7,6 +7,7 @@
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2UI/UISystem.h"
+#include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define D2_CAPTURES(...) __VA_ARGS__
@@ -52,10 +53,8 @@ struct LootFilterString;
 struct Object_140356B90;
 struct Object_140385240;
 struct Object_14038FF10;
-struct Object_14073F240;
 struct Object_14073F240_1;
 struct Object_14073F310;
-struct Object_14073F310_1;
 struct Object_14073F310_2;
 struct Object_14073F310_3;
 struct Object_14073F310_5;
@@ -67,7 +66,6 @@ struct Object_14073FC00_1;
 struct Object_14073FC00_2;
 struct Object_14073FC00_3;
 struct Object_14073FC00_4;
-struct Object_14073FE60;
 struct Object_1407406B0;
 struct Object_1407406B0_in3FC00;
 struct Object_140740770;
@@ -99,7 +97,6 @@ struct Object_140744420;
 struct Object_140744420_1;
 struct Object_140744420_2;
 struct Object_140744710;
-struct Object_140744780;
 struct Object_1407447A0;
 struct Object_140744820;
 struct Object_140744860;
@@ -111,8 +108,6 @@ struct Object_1409D5AE0;
 struct Object_140A6CA10;
 struct Object_1415B7850;
 struct Object_1415D8460_1;
-struct Object_1415D9E10;
-struct Object_1415DA280;
 struct Object_1415DAAE0;
 struct Object_1415E6640;
 struct Object_1415E6640_in43FF0;
@@ -235,32 +230,10 @@ struct Object_14073F240_1
 {
     long long _unk0x00[5];
 };
-struct Object_14073F240
-{
-    char _unk0x00[0xBF0];
-    void* pBF0;                         // 0xBF0
-    void* pBF8;                         // 0xBF8
-    void* pC00;                         // 0xC00
-    char _unk0xC08[0x18];
-    Object_14073F240_1 aC20[9];
-    int nD88;                           // 0xD88
-};
 struct Object_14073F310
 {
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
-};
-struct Object_14073F310_1
-{
-    char _unk0x00[0xB88];
-    int nB88;                           // 0xB88
-    char _unk0xB8C[0x7C];
-    int nC08;                           // 0xC08
-    int nC0C;                           // 0xC0C
-    char _unk0xC10[0x8];
-    int nC18;                           // 0xC18
-    char _unk0xC1C[0x174];
-    unsigned char nD90;                 // 0xD90
 };
 struct Object_14073F310_2
 {
@@ -313,14 +286,6 @@ struct Object_14073FC00_3
 struct Object_14073FC00_4
 {
     char _unk0x00[0x90];
-};
-struct Object_14073FE60
-{
-    char _unk0x00[0xB88];
-    int nB88;                               // 0xB88
-    char _unk0xB8C[0x7C];
-    int nC08;                               // 0xC08
-    int nC0C;                               // 0xC0C
 };
 struct Object_1407406B0
 {
@@ -543,11 +508,6 @@ struct Object_140744710
 
     Object_140744710(void* pFirst, void* pSecond);   // 0x000000014073EEF0
 };
-struct Object_140744780
-{
-    char _unk0x00[0x458];
-    bool b458;                              // 0x458
-};
 struct Object_1407447A0
 {
     char _unk0x00[0x88];
@@ -703,31 +663,31 @@ Object_140744710* sub_0000000140744710(void* pOwner, void* pFirst, void* pSecond
 
 
 // 0x000000014073F240
-void sub_000000014073F240(Object_14073F240* pArg1)
+void sub_000000014073F240(SkillSelectButtonWidget* pThis)
 {
 #line 48 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectButtonWidget.cpp"
-    BC_ASSERT_SAY(pArg1->nD88 == 9, (&c0 = *(Object_140744420_2*)pArg1), "m_skillIconFilenamesCount == NUM_PLAYERCLASS + 1", "\"skillIconFilenames must have the filenames for each class' skill icon plus one for the common icon shared for all classes\"", Object_140744420 tLocal1; tLocal1.n00 = 9; return sub_0000000140743380(&site, (void*)"skillIconFilenames must have the filenames for each class' skill icon plus one for the common icon shared for all classes", &(&c0)->nD88, &tLocal1););
-    sub_0000000140744820((Object_140744820*)pArg1, &pArg1->aC20[8]);
-    pArg1->pC00 = sub_0000000140366710(pArg1, (void*)"SelectionBorder");
-    pArg1->pBF0 = sub_00000001406994F0(pArg1, (void*)"QuantityText");
-    pArg1->pBF8 = sub_00000001406994F0(pArg1, (void*)"HotkeyText");
-    sub_00000001415D9E10((sub_00000001415FBD30_Object*)((Object_1415D9E10*)pArg1));
+    BC_ASSERT_SAY((int)pThis->m_skillIconFilenamesCount == 9, (&c0 = *(Object_140744420_2*)pThis), "m_skillIconFilenamesCount == NUM_PLAYERCLASS + 1", "\"skillIconFilenames must have the filenames for each class' skill icon plus one for the common icon shared for all classes\"", Object_140744420 tLocal1; tLocal1.n00 = 9; return sub_0000000140743380(&site, (void*)"skillIconFilenames must have the filenames for each class' skill icon plus one for the common icon shared for all classes", &(&c0)->nD88, &tLocal1););
+    sub_0000000140744820((Object_140744820*)pThis, &((Object_14073F240_1(&)[9])pThis->m_skillIconFilenames)[8]);
+    pThis->pC00 = sub_0000000140366710(pThis, (void*)"SelectionBorder");
+    pThis->pBF0 = sub_00000001406994F0(pThis, (void*)"QuantityText");
+    pThis->pBF8 = sub_00000001406994F0(pThis, (void*)"HotkeyText");
+    sub_00000001415D9E10(pThis);
 }
 
 // 0x000000014073F310
-void sub_000000014073F310(Object_14073F310_1* pArg1)
+void sub_000000014073F310(SkillSelectButtonWidget* pThis)
 {
     int nLocal1 = sub_0000000140741EE0();
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14073F310*)GetGlobalInitParams())->n9CF;
-    if (pArg1->nB88 && pArg1->nB88 != 3)
+    if (pThis->m_side && pThis->m_side != 3)
     {
         if (!nLocal1 && !UICanShow(3))
         {
-            sub_00000001415DAAE0((Object_1415DAAE0*)pArg1);
+            sub_00000001415DAAE0((Object_1415DAAE0*)pThis);
         }
         else
         {
-            sub_00000001415DAB10((D2ButtonWidgetStrc*)pArg1);
+            sub_00000001415DAB10((D2ButtonWidgetStrc*)pThis);
         }
         void* pLocal3 = 0;
         Object_14073F310_2 tLocal4;
@@ -738,8 +698,8 @@ void sub_000000014073F310(Object_14073F310_1* pArg1)
             if (sub_0000000140336790())
             {
                 sub_000000014051D4C0();
-                bool nLocal6 = (sub_000000014051ED70() && sub_00000001405130C0((char*)sub_0000000140512880())) || pArg1->nD90;
-                int nLocal7 = pArg1->nC18 + (nLocal6 ? 6 : 0);
+                bool nLocal6 = (sub_000000014051ED70() && sub_00000001405130C0((char*)sub_0000000140512880())) || pThis->m_alwaysGetAlt;
+                int nLocal7 = pThis->m_skillButton + (nLocal6 ? 6 : 0);
                 int nLocal8 = sub_00000001404D1570(nLocal7);
                 int nLocal9 = sub_00000001404D1610(nLocal7);
                 if (nLocal8 == 220 || nLocal8 == 219)
@@ -748,9 +708,9 @@ void sub_000000014073F310(Object_14073F310_1* pArg1)
                 }
                 if (nLocal8 == -1)
                 {
-                    sub_0000000140740FA0((Object_140740FA0*)pArg1);
-                    ((Interface_14073F310*)pArg1)->vf10(1);
-                    sub_00000001415DA280((Object_1415DA280*)pArg1);
+                    sub_0000000140740FA0(pThis);
+                    ((Interface_14073F310*)pThis)->vf10(1);
+                    sub_00000001415DA280(pThis);
                     sub_0000000140530B20(&tLocal4);
                     return;
                 }
@@ -758,9 +718,9 @@ void sub_000000014073F310(Object_14073F310_1* pArg1)
                 {
                     if (sub_00000001409DC850(nLocal8))
                     {
-                        sub_0000000140741020((Object_140741AD0*)pArg1, nLocal8);
-                        ((Interface_14073F310*)pArg1)->vf10(1);
-                        sub_00000001415DA280((Object_1415DA280*)pArg1);
+                        sub_0000000140741020((Object_140741AD0*)pThis, nLocal8);
+                        ((Interface_14073F310*)pThis)->vf10(1);
+                        sub_00000001415DA280(pThis);
                         sub_0000000140530B20(&tLocal4);
                         return;
                     }
@@ -773,13 +733,13 @@ void sub_000000014073F310(Object_14073F310_1* pArg1)
             }
             else
             {
-                pLocal3 = pArg1->nB88 == 1 ? UNITS_GetLeftSkill((UNIT*)pLocal5) : UNITS_GetRightSkill((UNIT*)pLocal5);
+                pLocal3 = pThis->m_side == 1 ? UNITS_GetLeftSkill((UNIT*)pLocal5) : UNITS_GetRightSkill((UNIT*)pLocal5);
             }
-            sub_00000001407416D0(pArg1, pLocal5, (D2SkillStrc*)pLocal3);
+            sub_00000001407416D0(pThis, pLocal5, (D2SkillStrc*)pLocal3);
             if (pLocal3 && SkillsGetLevel((UNIT*)pLocal5, (Object_1409D5AE0*)pLocal3, 1, 0) <= 0)
             {
                 sub_00000001409D4AC0_Forward((UNIT*)pLocal5, sub_00000001409D54B0(pLocal3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectButtonWidget.cpp", 233), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectButtonWidget.cpp", 233);
-                if (sub_0000000140741450((Object_140741450*)pArg1, 0, 0))
+                if (sub_0000000140741450((Object_140741450*)pThis, 0, 0))
                 {
                     SKILLS_SetLeftActiveSkill((UNIT*)pLocal5, 0, -1);
                     pLocal3 = UNITS_GetLeftSkill((UNIT*)pLocal5);
@@ -791,18 +751,18 @@ void sub_000000014073F310(Object_14073F310_1* pArg1)
                 }
             }
         }
-        sub_0000000140740770((Object_140740770*)pArg1, pLocal3, (unsigned char)sub_0000000140741450((Object_140741450*)pArg1, pLocal3, pArg1->nB88));
+        sub_0000000140740770((Object_140740770*)pThis, pLocal3, (unsigned char)sub_0000000140741450((Object_140741450*)pThis, pLocal3, pThis->m_side));
         if (sub_00000001407440D0(&tLocal4))
         {
-            pArg1->nC08 = ((Object_14073F310_3*)sub_00000001407440F0(&tLocal4))->n00;
-            sub_0000000140741A80((sub_00000001415FBD30_Object*)pArg1, SKILLS_GetClassIdFromSkillId(nLocal2, pArg1->nC08));
-            D2SkillsTxt* pLocal10 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal2, pArg1->nC08);
+            pThis->nC08 = ((Object_14073F310_3*)sub_00000001407440F0(&tLocal4))->n00;
+            sub_0000000140741A80((sub_00000001415FBD30_Object*)pThis, SKILLS_GetClassIdFromSkillId(nLocal2, pThis->nC08));
+            D2SkillsTxt* pLocal10 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal2, pThis->nC08);
             if (pLocal10)
             {
                 Object_14073F310_5* pLocal11 = (Object_14073F310_5*)sub_000000014038E6C0(nLocal2, pLocal10->n00);
                 if (pLocal11)
                 {
-                    sub_0000000140741AD0((Object_140741AD0*)pArg1, (unsigned char)pLocal11->n06, pLocal11->n06 + 1);
+                    sub_0000000140741AD0((Object_140741AD0*)pThis, (unsigned char)pLocal11->n06, pLocal11->n06 + 1);
                 }
             }
         }
@@ -813,33 +773,33 @@ void sub_000000014073F310(Object_14073F310_1* pArg1)
         void* pLocal12 = UnitGetControl(UnitGetControlIndex());
         if (pLocal12)
         {
-            void* pLocal13 = sub_00000001409D4A50(pLocal12, pArg1->nC08, pArg1->nC0C);
+            void* pLocal13 = sub_00000001409D4A50(pLocal12, pThis->nC08, pThis->nC0C);
             if (pLocal13)
             {
-                sub_00000001407416D0(pArg1, pLocal12, (D2SkillStrc*)pLocal13);
+                sub_00000001407416D0(pThis, pLocal12, (D2SkillStrc*)pLocal13);
             }
         }
     }
-    ((Interface_14073F310*)pArg1)->vf10(pArg1->nC08 == -1 && pArg1->nC18 == -1 ? false : true);
-    sub_00000001415DA280((Object_1415DA280*)pArg1);
+    ((Interface_14073F310*)pThis)->vf10(pThis->nC08 == -1 && pThis->m_skillButton == -1 ? false : true);
+    sub_00000001415DA280(pThis);
 }
 
 // 0x000000014073F8F0
-void sub_000000014073F8F0(D2UIWidgetStrc* pArg1)
+void sub_000000014073F8F0(SkillSelectButtonWidget* pThis)
 {
     UNIT* pLocal1 = UnitGetControl(UnitGetControlIndex());
-    if (pLocal1 && (sub_00000001415E72B0(pArg1) || sub_00000001415E72F0(pArg1)))
+    if (pLocal1 && (sub_00000001415E72B0(pThis) || sub_00000001415E72F0((D2UIWidgetStrc*)pThis)))
     {
         Object_14073F8F0 tLocal2;
         sub_0000000140444460(&tLocal2);
-        if (sub_00000001409DC850(pArg1->nC08))
+        if (sub_00000001409DC850(pThis->nC08))
         {
             int nLocal3 = 1;
             sub_00000001406A28F0(&tLocal2, &nLocal3);
         }
         else
         {
-            Object_1409D5AE0* pLocal4 = (Object_1409D5AE0*)sub_00000001409D4A50(pLocal1, pArg1->nC08, pArg1->nC0C);
+            Object_1409D5AE0* pLocal4 = (Object_1409D5AE0*)sub_00000001409D4A50(pLocal1, pThis->nC08, pThis->nC0C);
             if (pLocal4)
             {
                 int nLocal5 = SkillsGetLevel(pLocal1, pLocal4, 1, 0);
@@ -849,20 +809,20 @@ void sub_000000014073F8F0(D2UIWidgetStrc* pArg1)
         Object_14038FF10* pLocal6 = (Object_14038FF10*)UISystem::GetPanel("ButtonBindingModal");
         if (sub_00000001406A37A0(&tLocal2) && (!pLocal6 || !sub_000000014038FF10(pLocal6)))
         {
-            int nLocal7 = pArg1->nC14;
-            int nLocal8 = pArg1->nC10;
+            int nLocal7 = pThis->nC14;
+            int nLocal8 = pThis->nC10;
             int nLocal9 = *(int*)sub_00000001406A3800(&tLocal2);
-            int nLocal10 = pArg1->nC08;
+            int nLocal10 = pThis->nC08;
             Buffer tLocal11;
             sub_0000000140849740(&tLocal11, pLocal1, nLocal10, nLocal9, nLocal8, nLocal7);
             Object_14073F8F0_1 tLocal12;
             sub_000000014040DFB0(&tLocal12);
-            tLocal12.nA0 = pArg1->nC14;
-            tLocal12.n138 = pArg1->nB38;
+            tLocal12.nA0 = pThis->nC14;
+            tLocal12.n138 = pThis->m_tooltipIsTopAligned;
             Object_14073F8F0_2 tLocal13;
-            sub_000000014069E3F0(pArg1, &tLocal13);
-            float fLocal14 = (float)pArg1->nD8C;
-            tLocal13.n04 += (int)(fLocal14 * sub_000000014069E380((Object_14069E330*)pArg1));
+            sub_000000014069E3F0(pThis, &tLocal13);
+            float fLocal14 = (float)pThis->m_tooltipPadding;
+            tLocal13.n04 += (int)(fLocal14 * sub_000000014069E380((Object_14069E330*)pThis));
             Object_14073F8F0_2 tLocal15;
             tLocal15 = tLocal13;
             void* pLocal16 = c_str(&tLocal11);
@@ -873,11 +833,11 @@ void sub_000000014073F8F0(D2UIWidgetStrc* pArg1)
         }
         sub_0000000140446210(&tLocal2);
     }
-    sub_00000001415DA730(pArg1);
+    sub_00000001415DA730(pThis);
 }
 
 // 0x000000014073FC00
-void sub_000000014073FC00(Object_1407406B0* pArg1, Object_14073FC00* pArg2)
+void sub_000000014073FC00(SkillSelectButtonWidget* pThis, Object_14073FC00* pArg2)
 {
     unsigned char nLocal1 = 0;
     Object_14073FC00* pLocal2 = pArg2;
@@ -886,72 +846,72 @@ void sub_000000014073FC00(Object_1407406B0* pArg1, Object_14073FC00* pArg2)
     {
         Object_14073FC00_2 tLocal4;
         void* pLocal5;
-        if ((pLocal5 = &pArg2->n88, sub_00000001403670A0(pLocal5, sub_000000014035B680_Arg(&tLocal4, (void*)"BindingDown", (void*)11))) && ((Object_1407406B0_in3FC00*)pArg1)->nB88 == 0)
+        if ((pLocal5 = &pArg2->n88, sub_00000001403670A0(pLocal5, sub_000000014035B680_Arg(&tLocal4, (void*)"BindingDown", (void*)11))) && ((Object_1407406B0_in3FC00*)pThis)->nB88 == 0)
         {
-            if (sub_00000001415E72B0(((Object_1407406B0_in3FC00*)pArg1)))
+            if (sub_00000001415E72B0(((Object_1407406B0_in3FC00*)pThis)))
             {
                 int nLocal6;
-                if (sub_00000001407406B0((Object_1407406B0*)((Object_1407406B0_in3FC00*)pArg1), (nLocal6 = *(int*)sub_0000000140699560(pArg2), sub_00000001404D2280(nLocal6))))
+                if (sub_00000001407406B0((Object_1407406B0*)((Object_1407406B0_in3FC00*)pThis), (nLocal6 = *(int*)sub_0000000140699560(pArg2), sub_00000001404D2280(nLocal6))))
                     sub_000000014158F900();
                 return;
             }
         }
-        else if (((Object_1407406B0_in3FC00*)pArg1)->nB88 == 3)
+        else if (((Object_1407406B0_in3FC00*)pThis)->nB88 == 3)
         {
             Object_14073FC00_3 tLocal7;
             Object_14073FC00_4 tLocal8;
             void* pLocal9;
             void* pLocal10;
             int nLocal11;
-            if (((pLocal10 = &pArg2->n88, sub_00000001403670A0(pLocal10, sub_000000014035B680_Arg(&tLocal8, (void*)"BindingDown", (void*)11))) || (pLocal9 = &pArg2->n88, sub_00000001403670A0(pLocal9, sub_000000014035B680_Arg(&tLocal7, (void*)"BindingUp", (void*)9)))) && ((Object_1407406B0_in3FC00*)pArg1)->nD94 == (nLocal11 = *(int*)sub_0000000140699560(pArg2), sub_00000001404D2280(nLocal11)))
+            if (((pLocal10 = &pArg2->n88, sub_00000001403670A0(pLocal10, sub_000000014035B680_Arg(&tLocal8, (void*)"BindingDown", (void*)11))) || (pLocal9 = &pArg2->n88, sub_00000001403670A0(pLocal9, sub_000000014035B680_Arg(&tLocal7, (void*)"BindingUp", (void*)9)))) && ((Object_1407406B0_in3FC00*)pThis)->nD94 == (nLocal11 = *(int*)sub_0000000140699560(pArg2), sub_00000001404D2280(nLocal11)))
             {
-                ((Object_1407406B0_in3FC00*)pArg1)->bD98 = !((Object_1407406B0_in3FC00*)pArg1)->bD98;
+                ((Object_1407406B0_in3FC00*)pThis)->bD98 = !((Object_1407406B0_in3FC00*)pThis)->bD98;
                 nLocal1 = 1;
             }
-            if (sub_00000001415E72B0(((Object_1407406B0_in3FC00*)pArg1)))
+            if (sub_00000001415E72B0(((Object_1407406B0_in3FC00*)pThis)))
                 nLocal1 = 1;
         }
     }
     if (!nLocal1)
-        sub_00000001415DA800(((Object_1407406B0_in3FC00*)pArg1), pArg2);
+        sub_00000001415DA800(pThis, pArg2);
 }
 
 // 0x000000014073FE60
-void sub_000000014073FE60(Object_14073FE60* pArg1)
+void sub_000000014073FE60(SkillSelectButtonWidget* pThis)
 {
-    if (sub_0000000140336790() || pArg1->nB88 == 3)
+    if (sub_0000000140336790() || (int&)pThis->m_side == 3)
         return;
-    if (pArg1->nB88 == 0)
+    if ((int&)pThis->m_side == 0)
     {
-        int nLocal1 = pArg1->nC0C;
-        int nLocal2 = pArg1->nC08;
+        int nLocal1 = pThis->nC0C;
+        int nLocal2 = pThis->nC08;
         UNIT* pLocal3 = UnitGetControl(UnitGetControlIndex());
         D2SkillStrc* pLocal4 = (D2SkillStrc*)sub_00000001409D4A50(pLocal3, nLocal2, nLocal1);
         if (!pLocal4)
             return;
         int nLocal5;
-        if (pArg1->nC0C != -1 && SKILLS_GetSkillInfo(pLocal4, nullptr, nullptr, nullptr, &nLocal5) && nLocal5 <= 0)
+        if (pThis->nC0C != -1 && SKILLS_GetSkillInfo(pLocal4, nullptr, nullptr, nullptr, &nLocal5) && nLocal5 <= 0)
             return;
         int nLocal6 = sub_0000000140741EE0();
 #line 474 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectButtonWidget.cpp"
         if (BC_VERIFIED(nLocal6 != 0, "targetSide != SkillSelectButtonSide::None"))
         {
-            int nLocal7 = pArg1->nC08;
+            int nLocal7 = pThis->nC08;
             if (nLocal6 == 1)
                 nLocal7 |= 0x80000000;
-            MSG_SendTwoDwords(60, nLocal7, pArg1->nC0C);
+            MSG_SendTwoDwords(60, nLocal7, pThis->nC0C);
             sub_00000001404035E0(3, 0);
         }
         return;
     }
     int nLocal8 = sub_0000000140741EE0();
-    if (nLocal8 == pArg1->nB88)
+    if (nLocal8 == (int&)pThis->m_side)
     {
         sub_00000001404035E0(3, 0);
         return;
     }
     PropertyStore* pLocal9 = UISystem::GetPropertyStore();
-    sub_00000001404DCB70(pLocal9, 0x7D8F57E3857C067D, pArg1->nB88);
+    sub_00000001404DCB70(pLocal9, 0x7D8F57E3857C067D, (int&)pThis->m_side);
     if (nLocal8 == 0 && !sub_00000001404035B0(3, 0))
     {
         PropertyStore* pLocal10 = UISystem::GetPropertyStore();
@@ -1147,12 +1107,12 @@ void* sub_0000000140740F40(Object_140740F40* pArg1)
 }
 
 // 0x0000000140740FA0
-void sub_0000000140740FA0(Object_140740FA0* pArg1)
+void sub_0000000140740FA0(SkillSelectButtonWidget* pThis)
 {
-    if (pArg1->pBF0)
-        pArg1->pBF0->Slot10(0);
-    ((void*(*)(void*, int))sub_0000000140741A80)(pArg1, 8);
-    sub_0000000140741AD0((Object_140741AD0*)pArg1, 0, 1);
+    if ((Object_140740FA0_1*)pThis->pBF0)
+        ((Object_140740FA0_1*)pThis->pBF0)->Slot10(0);
+    ((void*(*)(void*, int))sub_0000000140741A80)((Object_140740FA0*)pThis, 8);
+    sub_0000000140741AD0((Object_140741AD0*)pThis, 0, 1);
 }
 
 // 0x0000000140741020
@@ -1274,7 +1234,7 @@ bool sub_0000000140741610(int nArg1)
 }
 
 // 0x00000001407416D0
-void sub_00000001407416D0(void* pArg1, void* pArg2, D2SkillStrc* pArg3)
+void sub_00000001407416D0(SkillSelectButtonWidget* pThis, void* pArg2, D2SkillStrc* pArg3)
 {
     if (!pArg3 || ((*(Object_1407416D0**)&pArg3->pSkillsTxt)->n34 != 2 && (*(Object_1407416D0**)&pArg3->pSkillsTxt)->n34 != 3))
     {
@@ -1355,7 +1315,7 @@ void sub_00000001407416D0(void* pArg1, void* pArg2, D2SkillStrc* pArg3)
 void sub_0000000140741A80(sub_00000001415FBD30_Object* pArg1, int nArg2)
 {
     sub_0000000140744820((Object_140744820*)pArg1, &pArg1->atC20[nArg2]);
-    sub_00000001415D9E10(pArg1);
+    sub_00000001415D9E10((ButtonWidget*)pArg1);
 }
 
 // 0x0000000140741AD0
@@ -1436,11 +1396,11 @@ void sub_0000000140743F90(Object_140743F90* pArg1)
 }
 
 // 0x0000000140743FF0
-void sub_0000000140743FF0(Object_1415E6640* pArg1)
+void sub_0000000140743FF0(SkillSelectButtonWidget* pThis)
 {
-    ((Object_1415E6640_in43FF0*)pArg1)->p00 = g_0000000145C842E8;
-    VectorDestructorIterator((long long)(&((Object_1415E6640_in43FF0*)pArg1)->nC20), 40, 9, (void(*)(void*))(void*)((void(*)(Buffer&))FreeBuffer));
-    sub_0000000140743EA0((Object_1415E6640*)((Object_1415E6640_in43FF0*)pArg1));
+    ((Object_1415E6640_in43FF0*)pThis)->p00 = g_0000000145C842E8;
+    VectorDestructorIterator((long long)(&((Object_1415E6640_in43FF0*)pThis)->nC20), 40, 9, (void(*)(void*))(void*)((void(*)(Buffer&))FreeBuffer));
+    sub_0000000140743EA0((Object_1415E6640*)((Object_1415E6640_in43FF0*)pThis));
 }
 
 // 0x0000000140744050
@@ -1476,9 +1436,9 @@ Object_140744710* sub_0000000140744710(void* pOwner, void* pFirst, void* pSecond
 }
 
 // 0x0000000140744780
-bool sub_0000000140744780(Object_140744780* pArg1)
+bool sub_0000000140744780(FocusableWidget* pThis)
 {
-    return pArg1->b458;
+    return pThis->m_focusOnMouseOver;
 }
 
 // 0x00000001407447A0

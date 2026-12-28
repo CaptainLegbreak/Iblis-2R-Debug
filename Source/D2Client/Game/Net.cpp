@@ -5,7 +5,6 @@
 #include "D2Client/GamePrivate.h"
 
 
-struct D2Record14135F000Strc;
 struct Interface_1403EFDB0;
 struct Interface_1403EFDB0_1;
 struct Interface_1403EFDB0_2;
@@ -24,13 +23,10 @@ struct Object_1403EFA50_4;
 struct Object_1403EFA50_5;
 struct Object_1403EFCB0;
 struct Object_1403EFDB0;
-struct Object_1403EFDB0_1;
 struct Object_1403EFFE0;
-struct Object_1403F0110;
 struct Object_1403F2370;
 struct Object_1404EFCB0;
 struct sub_0000000140385C90;
-struct sub_0000000140FC3E90_Object;
 
 
 struct Interface_1403EFDB0
@@ -118,17 +114,9 @@ struct Object_1403EFDB0
 {
     void* _unk0x00[2];
 };
-struct Object_1403EFDB0_1
-{
-    long long _unk0x00[3];
-};
 struct Object_1403EFFE0
 {
     void* _unk0x00[3];
-};
-struct Object_1403F0110
-{
-    long long _unk0x00[3];
 };
 struct Object_1403F2370
 {

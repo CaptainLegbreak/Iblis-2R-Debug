@@ -50,7 +50,9 @@ so it can't include `D2R/Structs.h` or define them itself.
 D2Game shares `D2R/Game.h` (D2GameStrc, D2ClientStrc, D2MonsterModeEvent), `D2R/Quest.h` (D2QuestDataStrc, D2QuestArgStrc) and `D2Game/Damage.h` (D2DamageStrc: one flat struct, its constructor, copy, move and destructor left to the compiler;
 never write tHead/tTail parts). `D2R/Records.h` has one complete definition of each record many files read: the skill, item, missile, monster, object, level and state rows, D2MissileStrc,
 D2ItemPlaceStrc, D2PlayerDataStrc, D2AiControlStrc and others. Include it; don't write a partial one. D2Client uses it too.
-`D2UI/UISystem.h` has the `UISystem` functions (Broadcast, GetPanel, GetPropertyStore and so on) and D2UINameStrc, the name a widget or message is looked up by. `GameVersion` is Invalid 0, Classic 1, Expansion 2, Garden 3: Blizzard's own asserts name them.
+`D2UI/UISystem.h` has the `UISystem` functions (Broadcast, GetPanel, GetPropertyStore and so on) and D2UINameStrc, the name a widget or message is looked up by.
+`D2UI/Widgets.h` has Blizzard's 226 widget classes with their bases, sizes and registered members (`refs/widgets` has the tables). A function that works on a widget takes that class, `InventoryGridWidget* pThis`.
+`D2R/StringView.h` has the text-and-length view the string functions take; write `StrGetStringByKey(StringView("newline"))`, the conversion spelled out. `GameVersion` is Invalid 0, Classic 1, Expansion 2, Garden 3: Blizzard's own asserts name them.
 
 A lookup in the data tables is written as one: `&pTables->levelDataTbl[nLevel]`, `pTables->skillDataTbl.size()`. `D2R/DataTables.h` has every table, its row type, and the
 addresses Debug has for each table's `operator[]`, `size()` and `data()`. Never declare those as `sub_...` functions: ReleaseAssert folds them in and can't match then.

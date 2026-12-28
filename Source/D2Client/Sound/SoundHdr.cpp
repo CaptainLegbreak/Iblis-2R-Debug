@@ -64,14 +64,10 @@ struct Object_140422750;
 struct Object_140422860;
 struct Object_140422860_10;
 struct Object_140422860_11;
-struct Object_140422860_1;
-struct Object_140422860_2;
 struct Object_140422860_3;
 struct Object_140422860_4;
 struct Object_140422860_5;
 struct Object_140422860_6;
-struct Object_140422860_7;
-struct Object_140422860_8;
 struct Object_140422860_9;
 struct Object_140422AB0;
 struct Object_1404233E0;
@@ -333,20 +329,12 @@ struct Object_140422860
 {
     void* _unk0x00[2];
 };
-struct Object_140422860_1
-{
-    void* _unk0x00[5];
-};
 struct Object_140422860_10
 {
 };
 struct Object_140422860_11
 {
     void* _unk0x00[2];
-};
-struct Object_140422860_2
-{
-    void* _unk0x00[5];
 };
 struct Object_140422860_3
 {
@@ -364,14 +352,6 @@ struct Object_140422860_5
 struct Object_140422860_6
 {
     void* _unk0x00[2];
-};
-struct Object_140422860_7
-{
-    void* _unk0x00[5];
-};
-struct Object_140422860_8
-{
-    void* _unk0x00[5];
 };
 struct Object_140422860_9
 {

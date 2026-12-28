@@ -8,6 +8,7 @@
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "intrin.h"
+#include "D2R/StringView.h"
 #include "D2Client/UnitPrivate.h"
 
 #define BC_ASSERT_WITH(expr, text, message, report, ...) \
@@ -35,14 +36,11 @@
         static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
         return sub_00000001403A5B70(&site, message); }() && (__debugbreak(), 0))))
 
-struct Allocator_1436E8960;
 struct Buffer;
 struct D2AssertSite;
-struct D2ClientEntryStrc;
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
-struct D2SuperUniquesTxt;
 struct D2UnitStrc;
 struct Interface_14039A590;
 struct Interface_14039A590_1;
@@ -117,7 +115,6 @@ struct Object_14039EBC0;
 struct Object_14039EDF0;
 struct Object_14039EFD0;
 struct Object_14039EFD0_1;
-struct Object_14039EFD0_2;
 struct Object_14039F450;
 struct Object_14039F4E0;
 struct Object_14039F530;
@@ -137,7 +134,6 @@ struct Object_1403A25C0;
 struct Object_1403A2840;
 struct Object_1403A2920;
 struct Object_1403A2920_1;
-struct Object_1403A3140;
 struct Object_1403A3140_1;
 struct Object_1403A3380;
 struct Object_1403A62D0;
@@ -667,10 +663,6 @@ struct Object_14039EFD0_1
     char _unk0x00[0x12];
     short n12;                              // 0x12
 };
-struct Object_14039EFD0_2
-{
-    void* _unk0x00[2];
-};
 struct Object_14039F450
 {
     char _unk0x00[0x80];
@@ -788,10 +780,6 @@ struct Object_1403A2920_1
     int n04;                            // 0x04
     int n08;                            // 0x08
     int n0C;                            // 0x0C
-};
-struct Object_1403A3140
-{
-    void* _unk0x00[3];
 };
 struct Object_1403A3140_1
 {
@@ -2605,9 +2593,7 @@ void* CUNIT_GetUnitName(UNIT* pArg1)
             }
             if ((*(*(Object_14039EFD0***)&pLocal1->uTypeData))->n12F && sub_00000001409F4EF0((Unit*)pArg1) & 0x80)
                 return StrGetStringById(0xCBE);
-            Object_14039EFD0_2 tLocal15;
-            Object_14039EFD0_2* pLocal16 = &tLocal15;
-            return StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal16, &(*(*(Object_14039EFD0***)&pLocal1->uTypeData))->n42));
+            return StrGetStringByKey(StringView((const char*)((const char*)(&(*(*(Object_14039EFD0***)&pLocal1->uTypeData))->n42))));
         }
     case 1:
         pLocal4 = sub_00000001403A9060(pArg1);
@@ -3966,9 +3952,7 @@ void* sub_00000001403A3140(void* pArg1, void* pArg2)
     int nLocal3 = sub_000000014090C6D0(nLocal2, (Object_14090C6D0*)pArg1, nLocal1);
     if (nLocal3)
     {
-        Object_1403A3140 tLocal5;
-        void* pLocal4 = &tLocal5;
-        return StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal4, &((Object_1403A3140_1*)DATATBLS_GetLevelsTxtRecord(nLocal2, nLocal3))->n125));
+        return StrGetStringByKey(StringView((const char*)((const char*)(&((Object_1403A3140_1*)DATATBLS_GetLevelsTxtRecord(nLocal2, nLocal3))->n125))));
     }
     return 0;
 }

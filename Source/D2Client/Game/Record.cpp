@@ -12,7 +12,6 @@
 
 struct D2DrlgActStrc;
 struct Group_1403F5880_4;
-struct IAllocator_415AEB00;
 struct Interface_1403F5BB0;
 struct Object_1403F56D0;
 struct Object_1403F56D0_1;

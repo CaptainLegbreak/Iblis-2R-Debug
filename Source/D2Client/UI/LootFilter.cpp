@@ -17,7 +17,6 @@
 
 struct Buffer;
 struct Class_140645A30;
-struct D2BucketTable;
 struct D2Record1403C3FE0Strc;
 struct Element_140473FA0;
 struct Held_140335510;
@@ -30,7 +29,6 @@ struct Object_140384160_in41A30;
 struct Object_1403A72B0;
 struct Object_140476050;
 struct Object_140476B40;
-struct Object_140476B40_1;
 struct Object_140476C60;
 struct Object_140476C60_1;
 struct Object_1406011F0;

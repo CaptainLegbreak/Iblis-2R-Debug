@@ -6,12 +6,12 @@
 #include "D2UI/UISystem.h"
 #include "intrin.h"
 #include "stdarg.h"
+#include "D2R/StringView.h"
 #include "D2Client/UIPrivate.h"
 
 
 struct At_11;
 struct Buffer;
-struct D2GfxLightStrc;
 struct D2InventoryStrc;
 struct Interface_1405E09A0;
 struct Interface_1405E09A0_1;
@@ -19,7 +19,6 @@ struct Interface_1405E09A0_2;
 struct Interface_1405E09A0_3;
 struct LootFilterString;
 struct Made_1403837F0;
-struct Object_140384160_CHAT_HandleChatCommand;
 struct Object_140385960;
 struct Object_14038FF10;
 struct Object_140468C10;
@@ -81,7 +80,6 @@ struct Object_1405E3460;
 struct Object_1405E4370;
 struct Object_1405E4370_1;
 struct Object_1405E4370_2;
-struct Object_1406A5210;
 struct Object_1408F7190_1;
 struct Object_1409F3B40;
 struct Object_142A47E70;
@@ -118,12 +116,6 @@ struct Made_1403837F0
     Made_1403837F0(const int&);   // 0x00000001403837F0
     // iblis: differs a constructor
     int nValue;
-};
-struct Object_140384160_CHAT_HandleChatCommand
-{
-    Object_140384160_CHAT_HandleChatCommand(void*);   // 0x0000000140384160
-    Object_140384160_CHAT_HandleChatCommand(const Object_140384160_CHAT_HandleChatCommand&);
-    void* _unk0x00[2];
 };
 struct Object_1405E0010
 {
@@ -547,7 +539,7 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
         void* pLocal5 = sub_00000001404892D0() ? (void*)"D2CommandsResponsePickupDisabled" : (void*)"D2CommandsResponsePickupEnabled";
         unsigned char nLocal7;
         void* pLocal6 = Allocator_143E5C680(&nLocal7);
-        void* pLocal8 = ((void*(*)(Object_140384160_CHAT_HandleChatCommand))StrGetStringByKey)(Object_140384160_CHAT_HandleChatCommand(pLocal5));
+        void* pLocal8 = StrGetStringByKey(StringView((const char*)pLocal5));
         Object_1405E09A0_1 tLocal9;
         String_143E5C680(&tLocal9, pLocal8, (unsigned long long)pLocal6);
         sub_00000001408F9CA0(&tLocal9);
@@ -1074,7 +1066,7 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
         {
         }
         Object_1405E09A0_6 tLocal37;
-        sub_0000000140384160((Object_140384160*)((Object_140384160_CHAT_HandleChatCommand*)(&tLocal37)), (void*)nLocal36);
+        sub_0000000140384160((Object_140384160*)((StringView*)(&tLocal37)), (void*)nLocal36);
         sub_00000001403C4CE0(&tLocal37);
         return;
     }

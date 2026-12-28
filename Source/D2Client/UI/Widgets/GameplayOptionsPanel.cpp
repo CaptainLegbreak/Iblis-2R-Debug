@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include "D2Assert.h"
 #include "D2UI/UISystem.h"
+#include "D2R/StringView.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define BC_VERIFIED_MESSAGE(expr, text, message) \
@@ -24,7 +25,6 @@ struct D2ButtonWidgetStrc;
 struct Interface_143F0B490;
 struct Interface_143F0B490_1;
 struct Object_140384120_1;
-struct Object_140384160_in0B490;
 struct Object_14074C0B0;
 struct Object_1415DAAE0;
 struct Object_1415FD020;
@@ -40,7 +40,6 @@ struct Object_143F0B340_3;
 struct Object_143F0B490;
 struct Object_143F0B700;
 struct Object_143F0B700_1;
-struct Object_143F0B700_2;
 struct Object_143F0B700_3;
 struct Object_143F0B840;
 struct Object_143F0B840_1;
@@ -57,12 +56,6 @@ struct Interface_143F0B490_1
 {
     virtual void vf0();
     virtual void vf1(void*);
-};
-struct Object_140384160_in0B490
-{
-    Object_140384160_in0B490(void*);   // 0x0000000140384160
-    Object_140384160_in0B490(const Object_140384160_in0B490&);
-    void* _unk0x00[2];
 };
 struct Object_143F0B340
 {
@@ -115,10 +108,6 @@ struct Object_143F0B700
     virtual void Slot25();
 };
 struct Object_143F0B700_1
-{
-    void* _unk0x00[2];
-};
-struct Object_143F0B700_2
 {
     void* _unk0x00[2];
 };
@@ -201,7 +190,7 @@ void sub_0000000143F0B490(void* pArg1)
             {
                 sub_00000001415FBDC0((Object_1415FD020*)pLocal2, 0);
                 sub_00000001415DAAE0((Object_1415DAAE0*)pLocal2);
-                void* pLocal3 = ((void*(*)(Object_143EDE720_1*, Object_140384160_in0B490))sub_0000000143EDE720)((Object_143EDE720_1*)pArg1, Object_140384160_in0B490((void*)"ShowNames"));
+                void* pLocal3 = ((void*(*)(Object_143EDE720_1*, StringView))sub_0000000143EDE720)((Object_143EDE720_1*)pArg1, StringView("ShowNames"));
                 ((Interface_143F0B490*)pLocal3)->vf1(pArg1);
             }
             else
@@ -220,8 +209,8 @@ void sub_0000000143F0B490(void* pArg1)
         void* pLocal6 = &tLocal7;
         if (sub_0000000140F4CCF0(sub_0000000143EE4E10((Object_143EE4E10*)pLocal4, pLocal6), (void*)"No"))
         {
-            ((void(*)(Object_14161B5B0*, Object_140384160_in0B490))sub_000000014161B5B0)((Object_14161B5B0*)pLocal5, Object_140384160_in0B490((void*)"No"));
-            void* pLocal8 = ((void*(*)(Object_143EDE720_1*, Object_140384160_in0B490))sub_0000000143EDE720)((Object_143EDE720_1*)pArg1, Object_140384160_in0B490((void*)"ShowNames"));
+            ((void(*)(Object_14161B5B0*, StringView))sub_000000014161B5B0)((Object_14161B5B0*)pLocal5, StringView("No"));
+            void* pLocal8 = ((void*(*)(Object_143EDE720_1*, StringView))sub_0000000143EDE720)((Object_143EDE720_1*)pArg1, StringView("ShowNames"));
             ((Interface_143F0B490_1*)pLocal8)->vf1(pArg1);
             return;
         }
@@ -249,10 +238,8 @@ void sub_0000000143F0B700(void* pArg1)
             if (sub_0000000140F4CCF0(sub_0000000143EE4E10((Object_143EE4E10*)fade, pLocal3), (void*)"Everything"))
             {
                 void* pLocal4 = sub_000000014069D660(fade, (void*)"CarouselText");
-                Object_143F0B700_2 tLocal5;
-                Object_143F0B700_2* pLocal6 = &tLocal5;
                 Object_143F0B700_3 tLocal7;
-                sub_0000000140384160((Object_140384160*)(&tLocal7), StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal6, (void*)"Custom")));
+                sub_0000000140384160((Object_140384160*)(&tLocal7), StrGetStringByKey(StringView("Custom")));
                 sub_00000001415D8460(pLocal4, &tLocal7);
                 pLocal1->Slot25();
                 return;

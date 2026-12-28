@@ -29,7 +29,6 @@ struct Object_1406BD0A0_2;
 struct Object_1406BD0A0_3;
 struct Object_1406BD0A0_4;
 struct Object_1406BD0A0_5;
-struct Object_1406BD0A0_6;
 struct Object_1406BD5B0;
 struct Object_1406BD5B0_2;
 struct Object_1406BD6D0;
@@ -88,10 +87,6 @@ struct Object_1406BD0A0_4
 struct Object_1406BD0A0_5
 {
     int n00;                            // 0x00
-};
-struct Object_1406BD0A0_6
-{
-    void* _unk0x00[2];
 };
 struct Object_1406BD5B0
 {

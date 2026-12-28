@@ -7,6 +7,7 @@
 #include "intrin.h"
 #include "D2Common/CmnAccess.h"
 #include "D2UI/UISystem.h"
+#include "D2R/StringView.h"
 #include "D2Client/UIPrivate.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
@@ -18,49 +19,17 @@ struct Ck_tLocal54;
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
 struct D2UnitStrc;
-struct Object_140384160_inCE460;
-struct Object_1404CE460;
-struct Object_1404CE460_11;
 struct Object_1404CE460_12;
-struct Object_1404CE460_13;
 struct Object_1404CE460_14;
 struct Object_1404CE460_15;
-struct Object_1404CE460_16;
 struct Object_1404CE460_17;
-struct Object_1404CE460_18;
-struct Object_1404CE460_19;
 struct Object_1404CE460_20;
-struct Object_1404CE460_21;
-struct Object_1404CE460_22;
-struct Object_1404CE460_23;
-struct Object_1404CE460_24;
 struct Object_1404CE460_25;
 struct Object_1404CE460_26;
-struct Object_1404CE460_27;
-struct Object_1404CE460_28;
-struct Object_1404CE460_29;
-struct Object_1404CE460_2;
 struct Object_1404CE460_30;
-struct Object_1404CE460_31;
-struct Object_1404CE460_32;
-struct Object_1404CE460_33;
 struct Object_1404CE460_34;
-struct Object_1404CE460_35;
 struct Object_1404CE460_36;
-struct Object_1404CE460_37;
-struct Object_1404CE460_38;
-struct Object_1404CE460_39;
 struct Object_1404CE460_3;
-struct Object_1404CE460_40;
-struct Object_1404CE460_41;
-struct Object_1404CE460_42;
-struct Object_1404CE460_43;
-struct Object_1404CE460_4;
-struct Object_1404CE460_5;
-struct Object_1404CE460_6;
-struct Object_1404CE460_7;
-struct Object_1404CE460_8;
-struct Object_1404CE460_9;
 struct Object_1404D02D0;
 struct Object_1404D0550;
 struct Object_1404D0550_1;
@@ -78,29 +47,11 @@ struct Object_1404CE460_25
     long long _unk0x00[128];
 };
 struct Ck_tLocal54 { void* v[(sizeof(Object_1404CE460_25)+7)/8]; };
-struct Object_140384160_inCE460
-{
-    Object_140384160_inCE460(void*);   // 0x0000000140384160
-    Object_140384160_inCE460(const Object_140384160_inCE460&);
-    void* _unk0x00[2];
-};
-struct Object_1404CE460
-{
-    long long _unk0x00[64];
-};
-struct Object_1404CE460_11
-{
-    long long _unk0x00[64];
-};
 struct Object_1404CE460_12
 {
     unsigned char n00;                  // 0x00
     char _unk0x01[0x1F];
     unsigned short n20;                 // 0x20
-};
-struct Object_1404CE460_13
-{
-    long long _unk0x00[64];
 };
 struct Object_1404CE460_14
 {
@@ -114,10 +65,6 @@ struct Object_1404CE460_15
     char _unk0x0E[0x18];
     unsigned char n26;                  // 0x26
 };
-struct Object_1404CE460_16
-{
-    long long _unk0x00[64];
-};
 struct Object_1404CE460_17
 {
     char _unk0x00[0xC];
@@ -125,55 +72,15 @@ struct Object_1404CE460_17
     char _unk0x0E[0x18];
     unsigned char n26;                  // 0x26
 };
-struct Object_1404CE460_18
-{
-    long long _unk0x00[64];
-};
-struct Object_1404CE460_19
-{
-    long long _unk0x00[64];
-};
-struct Object_1404CE460_2
-{
-    long long _unk0x00[128];
-};
 struct Object_1404CE460_20
 {
     char _unk0x00[0x3];
     unsigned char n03;                  // 0x03
 };
-struct Object_1404CE460_21
-{
-    long long _unk0x00[64];
-};
-struct Object_1404CE460_22
-{
-    long long _unk0x00[128];
-};
-struct Object_1404CE460_23
-{
-    long long _unk0x00[128];
-};
-struct Object_1404CE460_24
-{
-    long long _unk0x00[64];
-};
 struct Object_1404CE460_26
 {
     char _unk0x00[0x22];
     unsigned short n22;                 // 0x22
-};
-struct Object_1404CE460_27
-{
-    int _unk0x00[51];
-};
-struct Object_1404CE460_28
-{
-    int _unk0x00[51];
-};
-struct Object_1404CE460_29
-{
-    long long _unk0x00[64];
 };
 struct Object_1404CE460_3
 {
@@ -185,87 +92,17 @@ struct Object_1404CE460_30
     char _unk0x00[0x24];
     unsigned short n24;                 // 0x24
 };
-struct Object_1404CE460_31
-{
-    long long _unk0x00[64];
-};
-struct Object_1404CE460_32
-{
-    long long _unk0x00[128];
-};
-struct Object_1404CE460_33
-{
-    long long _unk0x00[128];
-};
 struct Object_1404CE460_34
 {
     unsigned char n00;                  // 0x00
     char _unk0x01[0x1F];
     unsigned short n20;                 // 0x20
 };
-struct Object_1404CE460_35
-{
-    long long _unk0x00[64];
-};
 struct Object_1404CE460_36
 {
     unsigned char n00;                  // 0x00
     char _unk0x01[0x1F];
     unsigned short n20;                 // 0x20
-};
-struct Object_1404CE460_37
-{
-    long long _unk0x00[64];
-};
-struct Object_1404CE460_38
-{
-    long long _unk0x00[64];
-};
-struct Object_1404CE460_39
-{
-    long long _unk0x00[64];
-};
-struct Object_1404CE460_4
-{
-    unsigned short _unk0x00;
-    unsigned char _unk0x02;
-};
-struct Object_1404CE460_40
-{
-    long long _unk0x00[64];
-};
-struct Object_1404CE460_41
-{
-    long long _unk0x00[64];
-};
-struct Object_1404CE460_42
-{
-    long long _unk0x00[2];
-};
-struct Object_1404CE460_43
-{
-    long long _unk0x00[2];
-};
-struct Object_1404CE460_5
-{
-    unsigned short _unk0x00;
-    unsigned char _unk0x02;
-};
-struct Object_1404CE460_6
-{
-    long long _unk0x00[8];
-};
-struct Object_1404CE460_7
-{
-    long long _unk0x00[32];
-};
-struct Object_1404CE460_8
-{
-    long long _unk0x00[64];
-};
-struct Object_1404CE460_9
-{
-    long long _unk0x00[128];
 };
 struct Object_1404D02D0
 {
@@ -319,8 +156,8 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
     char aLocal2[512];
     __stosb((unsigned char*)aLocal2, 0, 512);
     char tLocal12[1024] = {};
-    void* pLocal3 = ((void*(*)(Object_140384160_inCE460))StrGetStringByKey)(Object_140384160_inCE460((void*)"space"));
-    void* pLocal4 = ((void*(*)(Object_140384160_inCE460))StrGetStringByKey)(Object_140384160_inCE460((void*)"newline"));
+    void* pLocal3 = StrGetStringByKey(StringView("space"));
+    void* pLocal4 = StrGetStringByKey(StringView("newline"));
     int nLocal5 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp", 154);
     Object_1404CE460_20* pLocal6 = 0;
     unsigned char nLocal7 = UnitGetGameVersion((UNIT const*)pArg1);
@@ -732,7 +569,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                 if (pLocal64 && !pLocal65)
                 {
                     void* pLocal69 = StrGetStringById(ptItemStats->wNameStr);
-                    void* pLocal70 = ((void*(*)(Object_140384160_inCE460))StrGetStringByKey)(Object_140384160_inCE460((void*)"ItemNameMagicFormatPrefixOnly"));
+                    void* pLocal70 = StrGetStringByKey(StringView("ItemNameMagicFormatPrefixOnly"));
                     sub_0000000140ADADD0(pArg2, pLocal70, aLocal1, pLocal69, 0);
                 }
                 else
@@ -740,7 +577,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                     if (!pLocal64 && pLocal65)
                     {
                         void* pLocal71 = StrGetStringById(ptItemStats->wNameStr);
-                        void* pLocal72 = ((void*(*)(Object_140384160_inCE460))StrGetStringByKey)(Object_140384160_inCE460((void*)"ItemNameMagicFormatSuffixOnly"));
+                        void* pLocal72 = StrGetStringByKey(StringView("ItemNameMagicFormatSuffixOnly"));
                         sub_0000000140ADADD0(pArg2, pLocal72, pLocal71, aLocal2, 0);
                     }
                     else
@@ -780,7 +617,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
         sub_000000014040D060(tLocal79, "(%i)", ItemGetItemLevel((UNIT*)pArg1));
         char tLocal80[10];
         sub_00000001404C7360((Registry_1409A3300*)(tLocal80), tLocal79);
-        sub_000000014040D210(pArg2, ((void*(*)(Object_140384160_inCE460))StrGetStringByKey)(Object_140384160_inCE460((void*)"space")));
+        sub_000000014040D210(pArg2, StrGetStringByKey(StringView("space")));
         sub_000000014040D210(pArg2, tLocal80);
     }
     if (ptItemStats->n13A)

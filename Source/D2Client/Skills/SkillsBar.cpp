@@ -17,7 +17,6 @@ struct D2DynamicPathStrc;
 struct Group_14072F360_7;
 struct Group_14072FA10_12;
 struct Group_1407305F0_9;
-struct Item_14011C0A0;
 struct Object_140391BE0;
 struct Object_14051F280;
 struct Object_14061AB90;

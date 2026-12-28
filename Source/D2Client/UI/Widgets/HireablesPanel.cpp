@@ -7,6 +7,7 @@
 #include "D2Assert.h"
 #include "D2R/Records.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2UI/Widgets.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
@@ -40,8 +41,6 @@ struct Object_14050AF10;
 struct Object_14050B160;
 struct Object_14050B300;
 struct Object_14050BD80;
-struct Object_140699B60;
-struct Object_14069A200;
 struct Object_14069A200_1;
 struct Object_14069A870;
 struct Object_14069B050;
@@ -54,20 +53,16 @@ struct Object_14069B050_6;
 struct Object_14069B050_7;
 struct Object_14069B290;
 struct Object_14069B370;
-struct Object_14069B370_1;
 struct Object_14069B370_2;
-struct Object_14069B6C0;
 struct Object_14069B6C0_1;
 struct Object_14069B6C0_2;
 struct Object_14069B6C0_4;
 struct Object_14069B6C0_5;
 struct Object_14069B6C0_7;
-struct Object_14069BC70;
 struct Object_14069BC70_1;
 struct Object_14069BC70_2;
 struct Object_14069BC70_4;
 struct Object_14069BC70_5;
-struct Object_14069BFF0;
 struct Object_14069BFF0_1;
 struct Object_14069BFF0_2;
 struct Object_14069BFF0_4;
@@ -102,12 +97,10 @@ struct Object_14069E570;
 struct Object_14069E570_1;
 struct Object_14069E5A0;
 struct Object_14069E5D0;
-struct Object_14069E5D0_1;
 struct Object_14069E5D0_2;
 struct Object_14069E5D0_3;
 struct Object_14069E8A0;
 struct Object_140894060;
-struct Object_1415B02A0_1;
 struct Object_1415B0990;
 struct Object_1415B0990_2;
 struct Object_1415B16D0;
@@ -116,10 +109,7 @@ struct Object_1415B66B0;
 struct Object_1415B6E30;
 struct Object_1415B7810;
 struct Object_1415D8460_1;
-struct ProfilerBuffer;
-struct ProfilerContext;
 struct TypeField;
-struct Widget;
 
 
 struct Group_14069C370_6
@@ -309,27 +299,6 @@ struct Interface_14069C370_1
     virtual void vf9();
     virtual void vf10(int);
 };
-struct Object_140699B60
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x1D0];
-    void* p1D8;                             // 0x1D8
-    void* p1E0;                             // 0x1E0
-};
-struct Object_14069A200
-{
-    char _unk0x00[0x58];
-    unsigned char n58;                  // 0x58
-    char _unk0x59[0x10F];
-    int n168;                           // 0x168
-    int n16C;                           // 0x16C
-    char _unk0x170[0x10];
-    unsigned char n180;                 // 0x180
-    char _unk0x181[0x47];
-    void* p1C8;                         // 0x1C8
-    int n1D0;                           // 0x1D0
-    int n1D4;                           // 0x1D4
-};
 struct Object_14069A200_1
 {
     char _unk0x00[0x12];
@@ -389,29 +358,9 @@ struct Object_14069B370
     char _unk0x00[0x88];
     unsigned char n88;                      // 0x88
 };
-struct Object_14069B370_1
-{
-    char _unk0x00[0x1A0];
-    int n1A0;                               // 0x1A0
-    char _unk0x1A4[0x30];
-    int n1D4;                               // 0x1D4
-};
 struct Object_14069B370_2
 {
     void* _unk0x00[2];
-};
-struct Object_14069B6C0
-{
-    char _unk0x00[0x19C];
-    float f19C;                         // 0x19C
-    char _unk0x1A0[0x4];
-    unsigned char n1A4;                 // 0x1A4
-    char _unk0x1A5[0x1F];
-    unsigned char n1C4;                 // 0x1C4
-    char _unk0x1C5[0xB];
-    int n1D0;                           // 0x1D0
-    char _unk0x1D4[0x4];
-    void* p1D8;                         // 0x1D8
 };
 struct Object_14069B6C0_1
 {
@@ -438,20 +387,6 @@ struct Object_14069B6C0_7
 {
     void* _unk0x00[3];
 };
-struct Object_14069BC70
-{
-    char _unk0x00[0x19C];
-    float f19C;                         // 0x19C
-    int n1A0;                           // 0x1A0
-    char _unk0x1A4[0x10];
-    unsigned char n1B4;                 // 0x1B4
-    char _unk0x1B5[0x13];
-    void* p1C8;                         // 0x1C8
-    int n1D0;                           // 0x1D0
-    int n1D4;                           // 0x1D4
-    char _unk0x1D8[0x8];
-    void* p1E0;                         // 0x1E0
-};
 struct Object_14069BC70_1
 {
     long long _unk0x00[2];
@@ -469,17 +404,6 @@ struct Object_14069BC70_4
 struct Object_14069BC70_5
 {
     void* _unk0x00[3];
-};
-struct Object_14069BFF0
-{
-    char _unk0x00[0x19C];
-    float f19C;                         // 0x19C
-    char _unk0x1A0[0x14];
-    unsigned char n1B4;                 // 0x1B4
-    char _unk0x1B5[0x1B];
-    int n1D0;                           // 0x1D0
-    char _unk0x1D4[0xC];
-    void* p1E0;                         // 0x1E0
 };
 struct Object_14069BFF0_1
 {
@@ -656,11 +580,6 @@ struct Object_14069E5D0
     char _unk0x01[0x7];
     void* p08;                          // 0x08
 };
-struct Object_14069E5D0_1
-{
-    char _unk0x00[0x1];
-    unsigned char n01;                  // 0x01
-};
 struct Object_14069E5D0_2
 {
     unsigned char n00;                  // 0x00
@@ -723,14 +642,6 @@ struct TypeField
     int nIndex;                             // 0x24
     long long nExtra;                       // 0x28
 };
-struct Widget
-{
-
-
-    void OnMessage(void*);   // 0x00000001415B04B0
-    void Draw_1415B0380();   // 0x00000001415B0380
-    void* GetBoundingRectOfChildren(void*);   // 0x00000001415B0740
-};
 struct sub_000000014069DCC0
 {
     sub_000000014069DCC0(void*);   // 0x000000014069DCC0
@@ -758,34 +669,34 @@ void operator delete(void*, unsigned long long);   // 0x00000001437D55F0
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x0000000140699B60
-float sub_0000000140699B60(Object_140699B60* pArg1)
+float sub_0000000140699B60(HireablesPanel* pThis)
 {
-    pArg1->p00 = g_0000000145C6E508;
-    void* pLocal1 = pArg1->p1D8;
+    (void*&)pThis->pVTable = g_0000000145C6E508;
+    void* pLocal1 = pThis->p1D8;
     void* pLocal2;
     if (pLocal1)
         pLocal2 = sub_000000014069E100(pLocal1, 3);
     else
         pLocal2 = nullptr;
-    void* pLocal3 = pArg1->p1E0;
+    void* pLocal3 = pThis->p1E0;
     void* pLocal4;
     if (pLocal3)
         pLocal4 = sub_000000014069E100(pLocal3, 3);
     else
         pLocal4 = nullptr;
-    return sub_00000001415B5CC0(pArg1);
+    return sub_00000001415B5CC0(pThis);
 }
 
 // 0x000000014069A200
-void sub_000000014069A200(Object_14069A200* pArg1)
+void sub_000000014069A200(HireablesPanel* pThis)
 {
     int nLocal1 = 0;
-    for (; nLocal1 < pArg1->n16C; ++nLocal1)
+    for (; nLocal1 < pThis->n16C; ++nLocal1)
     {
-        void* pLocal2 = &pArg1->n58;
+        void* pLocal2 = &pThis->n58;
         void* pLocal3 = sub_000000014069DE00(sub_000000014069DD90(pLocal2, (void*)(long long)nLocal1));
         ((Interface_14069A200*)pLocal3)->vf10(0);
-        void* pLocal4 = &pArg1->n58;
+        void* pLocal4 = &pThis->n58;
         void* pLocal5 = sub_000000014069DE00(sub_000000014069DD90(pLocal4, (void*)(long long)nLocal1));
         ((Interface_14069A200_1*)pLocal5)->vf9(0);
     }
@@ -794,13 +705,13 @@ void sub_000000014069A200(Object_14069A200* pArg1)
     int nLocal8 = sub_00000001403F2ED0();
     if (g_0000000149E89AE4 == 2 || nLocal8 == 3 || nLocal8 == 2 || sub_00000001404032B0(9) || sub_00000001404032B0(27))
     {
-        ((Interface_14069A200_2*)pArg1)->vf10(0);
-        pArg1->n1D4 = 0;
+        ((Interface_14069A200_2*)pThis)->vf10(0);
+        pThis->n1D4 = 0;
         return;
     }
     if (RosterPetsHasPets(pLocal6) || (sub_000000014050C160((UNIT*)pLocal6) && g_0000000149E89AE4 != 1))
     {
-        ((Interface_14069A200_2*)pArg1)->vf10(1);
+        ((Interface_14069A200_2*)pThis)->vf10(1);
         if (!sub_00000001404032B0(18))
         {
             sub_00000001404035B0(18, 0);
@@ -808,37 +719,37 @@ void sub_000000014069A200(Object_14069A200* pArg1)
     }
     else
     {
-        ((Interface_14069A200_2*)pArg1)->vf10(0);
+        ((Interface_14069A200_2*)pThis)->vf10(0);
         if (sub_00000001404032B0(18))
         {
             sub_00000001404035E0(18, 0);
         }
     }
-    pArg1->n1D0 = 0;
-    pArg1->p1C8 = 0;
-    unsigned char nLocal9 = (unsigned char)sub_000000014069B6C0((Object_14069B6C0*)pArg1);
-    if (pArg1->n180)
+    pThis->n1D0 = 0;
+    pThis->p1C8 = 0;
+    unsigned char nLocal9 = (unsigned char)sub_000000014069B6C0(pThis);
+    if (pThis->m_summonsUseSecondSet)
     {
-        pArg1->n1D0 = pArg1->n168;
+        pThis->n1D0 = pThis->n168;
     }
-    nLocal9 = (unsigned char)(nLocal9 | sub_000000014069BC70((Object_14069BC70*)pArg1));
+    nLocal9 = (unsigned char)(nLocal9 | sub_000000014069BC70(pThis));
     int nLocal10 = 0;
     for (; nLocal10 < DataTablesGetNumPetTypes(nLocal7); ++nLocal10)
     {
         Object_14069A200_1* pLocal11 = (Object_14069A200_1*)((void*)sub_0000000140512730(nLocal7, nLocal10));
-        if (pLocal11 && pLocal11->n12 && pArg1->n1D0 < pArg1->n16C)
+        if (pLocal11 && pLocal11->n12 && pThis->n1D0 < pThis->n16C)
         {
             if (pLocal11->n12 == 3)
             {
-                nLocal9 = (unsigned char)(nLocal9 | sub_000000014069C370((Object_14069C370_3*)pArg1, nLocal10));
+                nLocal9 = (unsigned char)(nLocal9 | sub_000000014069C370(pThis, nLocal10));
             }
             else
             {
-                nLocal9 = (unsigned char)(nLocal9 | sub_000000014069BFF0((Object_14069BFF0*)pArg1, nLocal10, pLocal11->n12 == 2 ? true : false));
+                nLocal9 = (unsigned char)(nLocal9 | sub_000000014069BFF0(pThis, nLocal10, pLocal11->n12 == 2 ? true : false));
             }
         }
     }
-    Update_1415B02A0((Object_1415B02A0_1*)pArg1);
+    Update_1415B02A0(pThis);
     if (!nLocal9)
     {
         sub_00000001404035E0(18, 0);
@@ -846,13 +757,13 @@ void sub_000000014069A200(Object_14069A200* pArg1)
 }
 
 // 0x000000014069A870
-void sub_000000014069A870(Widget* pArg1, void* pArg2)
+void sub_000000014069A870(HireablesPanel* pThis, void* pArg2)
 {
     void* pLocal1 = pArg2;
     Object_14069A870 tLocal2;
     if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal2, (void*)"InputMessage", (void*)12)))
-        sub_000000014069B370((Object_14069B370_1*)pArg1, (Object_14069B370*)pArg2);
-    pArg1->OnMessage(pArg2);
+        sub_000000014069B370(pThis, (Object_14069B370*)pArg2);
+    pThis->OnMessage(pArg2);
 }
 
 // 0x000000014069A920
@@ -880,12 +791,12 @@ void* sub_000000014069A920()
 }
 
 // 0x000000014069AFD0
-int sub_000000014069AFD0(void* pArg1, int nArg2, int* pArg3, void* pArg4, void* pArg5)
+int sub_000000014069AFD0(HireablesPanel* pThis, int nArg2, int* pArg3, void* pArg4, void* pArg5)
 {
     *pArg3 = ROSTERPETS_FindPetIdByOwner((UNIT*)(UnitGetControl(UnitGetControlIndex())), nArg2, 0);
     if (*pArg3 == -1)
         return -1;
-    return sub_000000014069B050((Object_14069B050_5*)pArg1, nArg2, *pArg3, (Object_14069B050_1*)pArg4, (Object_14069B050_4*)pArg5);
+    return sub_000000014069B050((Object_14069B050_5*)pThis, nArg2, *pArg3, (Object_14069B050_1*)pArg4, (Object_14069B050_4*)pArg5);
 }
 
 // 0x000000014069B050
@@ -928,7 +839,7 @@ int sub_000000014069B050(Object_14069B050_5* pArg1, int nArg2, int nArg3, Object
 }
 
 // 0x000000014069B290
-unsigned short sub_000000014069B290(void* pArg1, int nArg2, int nArg3)
+unsigned short sub_000000014069B290(HireablesPanel* pThis, int nArg2, int nArg3)
 {
     unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
     Object_14069B290* pLocal2 = (Object_14069B290*)((void*)sub_0000000140512730(nLocal1, nArg2));
@@ -941,14 +852,14 @@ unsigned short sub_000000014069B290(void* pArg1, int nArg2, int nArg3)
 }
 
 // 0x000000014069B370
-void sub_000000014069B370(Object_14069B370_1* pArg1, Object_14069B370* pArg2)
+void sub_000000014069B370(HireablesPanel* pThis, Object_14069B370* pArg2)
 {
     if (!sub_000000014036B040())
     {
         switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
         {
         case 0xBDF8DAFF2E44666FULL:
-            if (sub_000000014069B610((Object_14069B610*)pArg1))
+            if (sub_000000014069B610(pThis))
             {
                 UNIT* pLocal1 = INVENTORYGetHandItem((D2InventoryStrc*)(UnitGetInventoryEx(UnitGetControl(UnitGetControlIndex()), (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HireablesPanel.cpp"), 727)));
                 if (pLocal1)
@@ -988,15 +899,15 @@ void sub_000000014069B370(Object_14069B370_1* pArg1, Object_14069B370* pArg2)
             }
             break;
         case 0x2D5172CAC7C938CULL:
-            if (!sub_000000014069B610((Object_14069B610*)pArg1) || sub_0000000143701630() - pArg1->n1D4 < pArg1->n1A0)
+            if (!sub_000000014069B610(pThis) || sub_0000000143701630() - pThis->n1D4 < pThis->m_mercenaryIconTooltipMouseoverDelay)
             {
-                pArg1->n1D4 = 0;
+                pThis->n1D4 = 0;
                 break;
             }
             if (sub_00000001404032B0(29) && !sub_00000001404032B0(30) && ROSTERPETS_FindPetIdByOwner((UNIT*)(UnitGetControl(UnitGetControlIndex())), 7, 0) != -1)
             {
                 sub_00000001404035B0(30, 0);
-                pArg1->n1D4 = 0;
+                pThis->n1D4 = 0;
             }
             sub_000000014158F900();
         }
@@ -1004,21 +915,21 @@ void sub_000000014069B370(Object_14069B370_1* pArg1, Object_14069B370* pArg2)
 }
 
 // 0x000000014069B6C0
-bool sub_000000014069B6C0(Object_14069B6C0* pArg1)
+bool sub_000000014069B6C0(HireablesPanel* pThis)
 {
     unsigned char nLocal1 = 0;
     void* pLocal2 = UnitGetControl(UnitGetControlIndex());
     unsigned short nLocal3 = (unsigned short)CUNIT_GetPlayerPartyId((UNIT*)pLocal2);
     int nLocal4 = UnitGetIdEx((UNIT*)pLocal2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HireablesPanel.cpp", 293);
-    if (pArg1->n1C4)
+    if (pThis->m_testPartyIcons)
     {
         void* aLocal9[8] = { (void*)"WWWWWWWWWWWWWWW", (void*)"0123456789ABCDE", (void*)"FGHIJKLMNOPQRST", (void*)"UVWXYZ", (void*)"abcdefghijklmno", (void*)"pqrstuvwxyz", (void*)"<>-=!@#$^&*()+[" };
         int nLocal5 = 0;
         for (; nLocal5 < 8; ++nLocal5)
         {
-            void* pLocal6 = sub_000000014069D6A0(pArg1, pArg1->n1D0);
-            sub_00000001415B7810((Object_1415B7810*)pLocal6, (Object_14069B6C0_1*)pArg1->p1D8 + nLocal5);
-            sub_000000014069E5A0((Object_14069E5A0*)pLocal6, pArg1->f19C);
+            void* pLocal6 = sub_000000014069D6A0(pThis, pThis->n1D0);
+            sub_00000001415B7810((Object_1415B7810*)pLocal6, (Object_14069B6C0_1*)pThis->p1D8 + nLocal5);
+            sub_000000014069E5A0((Object_14069E5A0*)pLocal6, pThis->m_baseTransparency);
             ((Interface_14069B6C0*)pLocal6)->vf10(1);
             ((Interface_14069B6C0*)pLocal6)->vf9(1);
             void* pLocal7 = sub_00000001406994F0(pLocal6, (void*)"Name");
@@ -1026,7 +937,7 @@ bool sub_000000014069B6C0(Object_14069B6C0* pArg1)
             {
                 Object_14069B6C0_2 tLocal8;
                 tLocal8 = *(Object_14069B6C0_2*)sub_000000014069E520((Object_14069E520*)pLocal7);
-                *(Object_14069B6C0_4*)(&tLocal8.n08) = *(Object_14069B6C0_4*)(&pArg1->n1A4);
+                *(Object_14069B6C0_4*)(&tLocal8.n08) = *(Object_14069B6C0_4*)(&pThis->m_allyPlayerFontColor.r);
                 sub_000000014069E570((Object_14069E570*)pLocal7, (Object_14069E570_1*)(&tLocal8));
                 Object_14069B6C0_5 tLocal10;
                 sub_0000000140384160((Object_140384160*)(&tLocal10), aLocal9[nLocal5]);
@@ -1036,7 +947,7 @@ bool sub_000000014069B6C0(Object_14069B6C0* pArg1)
             ((Interface_14069B6C0_1*)pLocal11)->vf10(0);
             void* pLocal12 = sub_000000014069D6E0(pLocal6, (void*)"Health");
             sub_0000000140894060((Object_140894060*)pLocal12, (nLocal5 + 1) * 100 / 8);
-            ++pArg1->n1D0;
+            ++pThis->n1D0;
             nLocal1 = 1;
         }
     }
@@ -1052,9 +963,9 @@ bool sub_000000014069B6C0(Object_14069B6C0* pArg1)
                     int nLocal14 = ROSTER_GetRecordUnitId((Object_14050BD80*)pLocal13);
                     if (nLocal14 != nLocal4)
                     {
-                        void* pLocal15 = sub_000000014069D6A0(pArg1, pArg1->n1D0);
-                        sub_00000001415B7810((Object_1415B7810*)pLocal15, &((Object_14069B6C0_1*)pArg1->p1D8)[(long long)sub_000000014050B160((Object_14050B160*)pLocal13)]);
-                        sub_000000014069E5A0((Object_14069E5A0*)pLocal15, pArg1->f19C);
+                        void* pLocal15 = sub_000000014069D6A0(pThis, pThis->n1D0);
+                        sub_00000001415B7810((Object_1415B7810*)pLocal15, &((Object_14069B6C0_1*)pThis->p1D8)[(long long)sub_000000014050B160((Object_14050B160*)pLocal13)]);
+                        sub_000000014069E5A0((Object_14069E5A0*)pLocal15, pThis->m_baseTransparency);
                         ((Interface_14069B6C0_2*)pLocal15)->vf10(1);
                         ((Interface_14069B6C0_2*)pLocal15)->vf9(1);
                         void* pLocal17 = sub_00000001406994F0(pLocal15, (void*)"Name");
@@ -1062,7 +973,7 @@ bool sub_000000014069B6C0(Object_14069B6C0* pArg1)
                         {
                             Object_14069B6C0_2 tLocal18;
                             tLocal18 = *(Object_14069B6C0_2*)sub_000000014069E520((Object_14069E520*)pLocal17);
-                            *(Object_14069B6C0_4*)(&tLocal18.n08) = *(Object_14069B6C0_4*)(&pArg1->n1A4);
+                            *(Object_14069B6C0_4*)(&tLocal18.n08) = *(Object_14069B6C0_4*)(&pThis->m_allyPlayerFontColor.r);
                             sub_000000014069E570((Object_14069E570*)pLocal17, (Object_14069E570_1*)(&tLocal18));
                             Object_14069B6C0_7 tLocal19;
                             sub_0000000140384160((Object_140384160*)(&tLocal19), sub_000000014050AF10((Object_14050AF10*)pLocal13));
@@ -1073,7 +984,7 @@ bool sub_000000014069B6C0(Object_14069B6C0* pArg1)
                         void* pLocal21 = sub_000000014069D6E0(pLocal15, (void*)"Health");
                         int nLocal22 = sub_000000014050BDC0(nLocal14);
                         sub_0000000140894060((Object_140894060*)pLocal21, nLocal22);
-                        ++pArg1->n1D0;
+                        ++pThis->n1D0;
                         nLocal1 = 1;
                     }
                 }
@@ -1084,37 +995,37 @@ bool sub_000000014069B6C0(Object_14069B6C0* pArg1)
 }
 
 // 0x000000014069BC70
-bool sub_000000014069BC70(Object_14069BC70* pArg1)
+bool sub_000000014069BC70(HireablesPanel* pThis)
 {
     int nLocal2;
-    int nLocal1 = sub_000000014069AFD0(pArg1, 7, &nLocal2, 0, 0);
+    int nLocal1 = sub_000000014069AFD0(pThis, 7, &nLocal2, 0, 0);
     if (nLocal1 < 0)
     {
-        pArg1->n1D4 = 0;
+        pThis->n1D4 = 0;
         return false;
     }
-    void* pLocal3 = sub_000000014069D6A0(pArg1, pArg1->n1D0);
-    sub_00000001415B7810((Object_1415B7810*)pLocal3, (Object_14069BC70_1*)pArg1->p1E0 + nLocal1);
-    pArg1->p1C8 = pLocal3;
+    void* pLocal3 = sub_000000014069D6A0(pThis, pThis->n1D0);
+    sub_00000001415B7810((Object_1415B7810*)pLocal3, (Object_14069BC70_1*)pThis->p1E0 + nLocal1);
+    pThis->p1C8 = pLocal3;
     unsigned char nLocal4 = 0;
-    if (sub_000000014069B610((Object_14069B610*)pArg1))
+    if (sub_000000014069B610(pThis))
     {
-        if (!pArg1->n1D4)
+        if (!pThis->n1D4)
         {
-            pArg1->n1D4 = sub_0000000143701630();
+            pThis->n1D4 = sub_0000000143701630();
         }
         unsigned char nLocal5 = 1;
         void* pLocal6 = INVENTORYGetHandItem((D2InventoryStrc*)UnitGetInventoryEx((UNIT*)UnitGetControl(UnitGetControlIndex()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HireablesPanel.cpp", 468));
-        if ((pLocal6 && (sub_000000014054FCF0((UNIT*)pLocal6) || sub_000000014054F1D0(pLocal6, 1))) || sub_0000000143701630() - pArg1->n1D4 >= pArg1->n1A0)
+        if ((pLocal6 && (sub_000000014054FCF0((UNIT*)pLocal6) || sub_000000014054F1D0(pLocal6, 1))) || sub_0000000143701630() - pThis->n1D4 >= pThis->m_mercenaryIconTooltipMouseoverDelay)
         {
             nLocal4 = 1;
         }
     }
     else
     {
-        pArg1->n1D4 = 0;
+        pThis->n1D4 = 0;
     }
-    sub_000000014069E5A0((Object_14069E5A0*)pLocal3, nLocal4 ? 1.0f : pArg1->f19C);
+    sub_000000014069E5A0((Object_14069E5A0*)pLocal3, nLocal4 ? 1.0f : pThis->m_baseTransparency);
     void* pLocal7 = UnitGetFromId(nLocal2, 1);
     if (pLocal7)
     {
@@ -1123,7 +1034,7 @@ bool sub_000000014069BC70(Object_14069BC70* pArg1)
         void* pLocal8 = sub_00000001406994F0(pLocal3, (void*)"Name");
         Object_14069BC70_2 tLocal9;
         tLocal9 = *(Object_14069BC70_2*)sub_000000014069E520((Object_14069E520*)pLocal8);
-        *(Object_14069BC70_4*)(&tLocal9.n08) = *(Object_14069BC70_4*)(&pArg1->n1B4);
+        *(Object_14069BC70_4*)(&tLocal9.n08) = *(Object_14069BC70_4*)(&pThis->m_allyNPCFontColor.r);
         sub_000000014069E570((Object_14069E570*)pLocal8, (Object_14069E570_1*)(&tLocal9));
         Object_14069BC70_5 tLocal10;
         sub_0000000140384160((Object_140384160*)(&tLocal10), CUNIT_GetUnitName((UNIT*)pLocal7));
@@ -1133,14 +1044,14 @@ bool sub_000000014069BC70(Object_14069BC70* pArg1)
         void* pLocal12 = sub_000000014069D6E0(pLocal3, (void*)"Health");
         int nLocal13 = sub_0000000140511370(nLocal2);
         sub_0000000140894060((Object_140894060*)pLocal12, nLocal13);
-        ++pArg1->n1D0;
+        ++pThis->n1D0;
         return true;
     }
     return false;
 }
 
 // 0x000000014069BFF0
-bool sub_000000014069BFF0(Object_14069BFF0* pArg1, int nArg2, unsigned char nArg3)
+bool sub_000000014069BFF0(HireablesPanel* pThis, int nArg2, unsigned char nArg3)
 {
     unsigned char nLocal1 = 0;
     int nLocal2 = nArg3 ? RosterPetsCountOfType(UnitGetControl(UnitGetControlIndex()), nArg2, 0) : 1;
@@ -1151,25 +1062,25 @@ bool sub_000000014069BFF0(Object_14069BFF0* pArg1, int nArg2, unsigned char nArg
     unsigned char nLocal3 = 0;
     int nLocal4 = 0;
     int nLocal6;
-    int nLocal5 = sub_000000014069AFD0(pArg1, nArg2, &nLocal6, &nLocal3, &nLocal4);
+    int nLocal5 = sub_000000014069AFD0(pThis, nArg2, &nLocal6, &nLocal3, &nLocal4);
     if (nLocal5 < 0)
     {
         return false;
     }
-    void* pLocal7 = sub_000000014069D6A0(pArg1, pArg1->n1D0);
+    void* pLocal7 = sub_000000014069D6A0(pThis, pThis->n1D0);
     ((Interface_14069BFF0*)pLocal7)->vf10(1);
     ((Interface_14069BFF0*)pLocal7)->vf9(1);
-    sub_00000001415B7810((Object_1415B7810*)pLocal7, (Object_14069BFF0_1*)pArg1->p1E0 + nLocal5);
-    sub_000000014069E5A0((Object_14069E5A0*)pLocal7, pArg1->f19C);
+    sub_00000001415B7810((Object_1415B7810*)pLocal7, (Object_14069BFF0_1*)pThis->p1E0 + nLocal5);
+    sub_000000014069E5A0((Object_14069E5A0*)pLocal7, pThis->m_baseTransparency);
     void* pLocal8 = sub_00000001406994F0(pLocal7, (void*)"Name");
     Object_14069BFF0_2 tLocal9;
     tLocal9 = *(Object_14069BFF0_2*)sub_000000014069E520((Object_14069E520*)pLocal8);
-    *(Object_14069BFF0_4*)(&tLocal9.n08) = *(Object_14069BFF0_4*)(&pArg1->n1B4);
+    *(Object_14069BFF0_4*)(&tLocal9.n08) = *(Object_14069BFF0_4*)(&pThis->m_allyNPCFontColor.r);
     sub_000000014069E570((Object_14069E570*)pLocal8, (Object_14069E570_1*)(&tLocal9));
     Object_14069BFF0_5 tLocal10;
     sub_0000000140384160((Object_140384160*)(&tLocal10), g_0000000145C6DC3B);
     sub_00000001415D8460((Object_1415D8460_1*)pLocal8, &tLocal10);
-    unsigned short nLocal11 = sub_000000014069B290(pArg1, nArg2, nLocal4);
+    unsigned short nLocal11 = sub_000000014069B290(pThis, nArg2, nLocal4);
     if (nLocal11 && nLocal11 != 0x1506)
     {
         Object_14069BFF0_6 tLocal12;
@@ -1192,12 +1103,12 @@ bool sub_000000014069BFF0(Object_14069BFF0* pArg1, int nArg2, unsigned char nArg
     }
     void* pLocal16 = sub_000000014069D6E0(pLocal7, (void*)"Health");
     sub_0000000140894060((Object_140894060*)pLocal16, nLocal2 == 1 && nLocal3 ? sub_0000000140511370(nLocal6) : 0);
-    ++pArg1->n1D0;
+    ++pThis->n1D0;
     return true;
 }
 
 // 0x000000014069C370
-unsigned char sub_000000014069C370(Object_14069C370_3* pArg1, int nArg2)
+unsigned char sub_000000014069C370(HireablesPanel* pThis, int nArg2)
 {
     unsigned char nLocal1 = 0;
     void* pLocal2 = UnitGetControl(UnitGetControlIndex());
@@ -1210,7 +1121,7 @@ unsigned char sub_000000014069C370(Object_14069C370_3* pArg1, int nArg2)
     Object_14069C370_1 tLocal5;
     sub_000000014069D960(&tLocal5);
     Group_14069C370_6 tGroup6;
-    tGroup6.pLocal6 = pArg1;
+    tGroup6.pLocal6 = (Object_14069C370_3*)pThis;
     tGroup6.nLocal7 = nArg2;
     tGroup6.pLocal8 = &tLocal5;
     sub_00000001405117D0((UNIT*)pLocal2, (void(*)(void*,void*,void*))sub_000000014069C780, &tGroup6.pLocal6, nArg2, 0);
@@ -1220,24 +1131,24 @@ unsigned char sub_000000014069C370(Object_14069C370_3* pArg1, int nArg2)
     for (; pLocal10 != pLocal11; pLocal10 = pLocal10 + 1)
     {
         Object_14069C370_5* pLocal12 = (Object_14069C370_5*)pLocal10;
-        if (pArg1->n1D0 >= pArg1->n16C)
+        if (pThis->n1D0 >= pThis->n16C)
         {
             break;
         }
-        void* pLocal13 = sub_000000014069D6A0(pArg1, pArg1->n1D0);
+        void* pLocal13 = sub_000000014069D6A0(pThis, pThis->n1D0);
         ((Interface_14069C370*)pLocal13)->vf10(1);
         ((Interface_14069C370*)pLocal13)->vf9(1);
-        sub_00000001415B7810((Object_1415B7810*)pLocal13, (Object_14069C370_4*)pArg1->p1E0 + pLocal12->n04);
-        sub_000000014069E5A0((Object_14069E5A0*)pLocal13, pArg1->f19C);
+        sub_00000001415B7810((Object_1415B7810*)pLocal13, (Object_14069C370_4*)pThis->p1E0 + pLocal12->n04);
+        sub_000000014069E5A0((Object_14069E5A0*)pLocal13, pThis->m_baseTransparency);
         void* pLocal14 = sub_00000001406994F0(pLocal13, (void*)"Name");
         Object_14069C370_6 tLocal15;
         tLocal15 = *(Object_14069C370_6*)sub_000000014069E520((Object_14069E520*)pLocal14);
-        *(Object_14069C370_8*)(&tLocal15.n08) = *(Object_14069C370_8*)(&pArg1->n1B4);
+        *(Object_14069C370_8*)(&tLocal15.n08) = *(Object_14069C370_8*)(&pThis->m_allyNPCFontColor.r);
         sub_000000014069E570((Object_14069E570*)pLocal14, (Object_14069E570_1*)(&tLocal15));
         Object_14069C370_9 tLocal16;
         sub_0000000140384160((Object_140384160*)(&tLocal16), g_0000000145C6DB2D);
         sub_00000001415D8460((Object_1415D8460_1*)pLocal14, &tLocal16);
-        unsigned short nLocal17 = sub_000000014069B290(pArg1, nArg2, pLocal12->n08);
+        unsigned short nLocal17 = sub_000000014069B290(pThis, nArg2, pLocal12->n08);
         if (nLocal17 && nLocal17 != 0x1506)
         {
             Object_14069C370_10 tLocal18;
@@ -1248,7 +1159,7 @@ unsigned char sub_000000014069C370(Object_14069C370_3* pArg1, int nArg2)
         ((Interface_14069C370_1*)pLocal19)->vf10(0);
         void* pLocal20 = sub_000000014069D6E0(pLocal13, (void*)"Health");
         sub_0000000140894060((Object_140894060*)pLocal20, pLocal12->n0C ? sub_0000000140511370(pLocal12->n00) : 0);
-        ++pArg1->n1D0;
+        ++pThis->n1D0;
         nLocal1 = 1;
     }
     unsigned char nLocal21 = nLocal1;
@@ -1282,46 +1193,46 @@ void sub_000000014069C780(void* pArg1, UNIT* pArg2, Object_14069C780* pArg3)
 }
 
 // 0x000000014069D6A0
-void* sub_000000014069D6A0(void* pArg1, int nArg2)
+void* sub_000000014069D6A0(HireablesPanel* pThis, int nArg2)
 {
-    return sub_000000014069D4E0(sub_00000001415B1770(pArg1, nArg2));
+    return sub_000000014069D4E0(sub_00000001415B1770(pThis, nArg2));
 }
 
 // 0x000000014069D9E0
-void* sub_000000014069D9E0(Object_1415B5BF0* pArg1, void* pArg2, void* pArg3)
+void* sub_000000014069D9E0(HireablesPanel* pThis, void* pArg2, void* pArg3)
 {
-    sub_00000001415B5BF0(pArg1, pArg2, pArg3);
-    pArg1->p00 = g_0000000145C6E508;
-    pArg1->n168 = 7;
-    pArg1->n16C = 16;
-    pArg1->n170 = 0;
-    pArg1->n174 = 0;
-    pArg1->n178 = 0;
-    pArg1->n17C = 0;
-    pArg1->n180 = 0;
-    pArg1->n184 = 0;
-    pArg1->n188 = 0;
-    pArg1->n18C = 0;
-    pArg1->n190 = 0;
-    pArg1->n194 = 0;
-    pArg1->n198 = 0;
-    pArg1->f19C = 0.5f;
-    pArg1->n1A0 = 0;
-    pArg1->n1A4 = 255;
-    pArg1->n1A8 = 255;
-    pArg1->n1AC = 255;
-    pArg1->n1B0 = 255;
-    pArg1->n1B4 = 255;
-    pArg1->n1B8 = 255;
-    pArg1->n1BC = 255;
-    pArg1->n1C0 = 255;
-    pArg1->n1C4 = 0;
-    pArg1->p1C8 = nullptr;
-    pArg1->n1D0 = 0;
-    pArg1->n1D4 = 0;
-    pArg1->p1D8 = nullptr;
-    pArg1->p1E0 = nullptr;
-    return pArg1;
+    sub_00000001415B5BF0(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_0000000145C6E508;
+    pThis->n168 = 7;
+    pThis->n16C = 16;
+    pThis->m_nextIconOffset.x = 0;
+    pThis->m_nextIconOffset.y = 0;
+    pThis->m_secondSetPosition.x = 0;
+    pThis->m_secondSetPosition.y = 0;
+    pThis->m_summonsUseSecondSet = 0;
+    pThis->m_nextIconOffsetSecondSet.x = 0;
+    pThis->m_nextIconOffsetSecondSet.y = 0;
+    pThis->m_nameAlternationY = 0;
+    pThis->m_nameAlternationSecondSetY = 0;
+    pThis->m_tooltipOffset.x = 0;
+    pThis->m_tooltipOffset.y = 0;
+    pThis->m_baseTransparency = 0.5f;
+    pThis->m_mercenaryIconTooltipMouseoverDelay = 0;
+    pThis->m_allyPlayerFontColor.r = 255;
+    pThis->m_allyPlayerFontColor.g = 255;
+    pThis->m_allyPlayerFontColor.b = 255;
+    pThis->m_allyPlayerFontColor.a = 255;
+    pThis->m_allyNPCFontColor.r = 255;
+    pThis->m_allyNPCFontColor.g = 255;
+    pThis->m_allyNPCFontColor.b = 255;
+    pThis->m_allyNPCFontColor.a = 255;
+    pThis->m_testPartyIcons = 0;
+    pThis->p1C8 = nullptr;
+    pThis->n1D0 = 0;
+    pThis->n1D4 = 0;
+    pThis->p1D8 = nullptr;
+    pThis->p1E0 = nullptr;
+    return (Object_1415B5BF0*)pThis;
 }
 
 // 0x000000014069DC60

@@ -12,6 +12,7 @@
 #include "D2Assert.h"
 #include "intrin.h"
 #include "stdarg.h"
+#include "D2R/StringView.h"
 #include "D2Client/UIPrivate.h"
 
 #define BC_VERIFY_TEXT(expr, text) \
@@ -56,8 +57,6 @@ struct Object_140355A80;
 struct Object_140355A80_3;
 struct Object_140355A80_4;
 struct Object_140356B90;
-struct Object_140384160_inBBF00;
-struct Object_140384160_inBC690;
 struct Object_14038FF10;
 struct Object_14048DE90;
 struct Object_14048E050;
@@ -103,8 +102,6 @@ struct Object_1404BB210;
 struct Object_1404BB290;
 struct Object_1404BBD90;
 struct Object_1404BBD90_1;
-struct Object_1404BBD90_2;
-struct Object_1404BBD90_3;
 struct Object_1404BBF00;
 struct Object_1404BC690;
 struct Object_1404BC690_1;
@@ -115,7 +112,6 @@ struct Object_1404BD0F0;
 struct Object_1404BD0F0_1;
 struct Object_1404BD0F0_2;
 struct Object_1404BD0F0_3;
-struct Object_1404BD0F0_4;
 struct Object_1404BD780;
 struct Object_1404BD780_1;
 struct Object_1404BDAF0;
@@ -185,7 +181,6 @@ struct Object_1404C1060_27;
 struct Object_1404C1060_2;
 struct Object_1404C1060_3;
 struct Object_1404C1060_4;
-struct Object_1404C1060_6;
 struct Object_1404C1060_7;
 struct Object_1404C1060_8;
 struct Object_1404C1060_9;
@@ -260,13 +255,11 @@ struct Object_1409F7770;
 struct Object_1409F7770_1;
 struct Object_140A6A010;
 struct Object_140A6A060;
-struct Object_140A71510;
 struct Object_140A74310;
 struct Object_140B00F40;
 struct Object_14158E890_2;
 struct PropertyStore;
 struct Registry_1409A3300;
-struct Setting_0000000140093760;
 struct VCall_18;
 struct Vector_1404C8AC0;
 struct Vector_1404C8B30;
@@ -366,18 +359,6 @@ struct Made_1403837F0
 struct Object_140356B90
 {
     char _unk0x00[0x120];
-};
-struct Object_140384160_inBBF00
-{
-    Object_140384160_inBBF00(void*);   // 0x0000000140384160
-    Object_140384160_inBBF00(const Object_140384160_inBBF00&);
-    void* _unk0x00[2];
-};
-struct Object_140384160_inBC690
-{
-    Object_140384160_inBC690(void*);   // 0x0000000140384160
-    Object_140384160_inBC690(const Object_140384160_inBC690&);
-    short _unk0x00[5];
 };
 struct Object_1404B8890
 {
@@ -632,14 +613,6 @@ struct Object_1404BBD90_1
     char _unk0x00[0xD];
     unsigned char n0D;                      // 0x0D
 };
-struct Object_1404BBD90_2
-{
-    char _unk0x00[0x10];
-};
-struct Object_1404BBD90_3
-{
-    char _unk0x00[0x18];
-};
 struct Object_1404BBF00
 {
     char _unk0x00[0x8];
@@ -688,10 +661,6 @@ struct Object_1404BD0F0_2
 struct Object_1404BD0F0_3
 {
     void* _unk0x00[64];
-};
-struct Object_1404BD0F0_4
-{
-    void* _unk0x00[3];
 };
 struct Object_1404BD780
 {
@@ -1117,17 +1086,6 @@ struct Object_1404C1060_4
     Object_1404C1060_4(Object_1404C1060, Object_1404C1060);   // 0x0000000140355A80
     // iblis: differs a constructor
     long long _unk0x00[36];
-};
-struct Object_1404C1060_6
-{
-    Object_1404C1060_6() = default; Object_1404C1060_6(int);
-    int _unk0x00;
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    unsigned short n0C;                 // 0x0C
-    unsigned short _unk0x0E;
-    unsigned short n10;                 // 0x10
-    unsigned short _unk0x12;
 };
 struct Object_1404C1060_7
 {
@@ -3149,12 +3107,8 @@ static bool sub_00000001404BBD90(unsigned char nArg1)
     {
         Object_140356B90 tLocal3;
         sub_0000000140385CB0(&tLocal3);
-        Object_1404BBD90_2 tLocal4;
-        Object_1404BBD90_2* pLocal5 = &tLocal4;
-        void* pLocal6 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal5, (void*)"strOk"));
-        Object_1404BBD90_3 tLocal7;
-        Object_1404BBD90_3* pLocal8 = &tLocal7;
-        void* pLocal9 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal8, (void*)"DataNotDownloaded"));
+        void* pLocal6 = StrGetStringByKey(StringView("strOk"));
+        void* pLocal9 = StrGetStringByKey(StringView("DataNotDownloaded"));
         sub_0000000141590370(pLocal9, pLocal6, &tLocal3, 0);
         sub_0000000140356B90(&tLocal3);
     }
@@ -3226,10 +3180,10 @@ static void sub_00000001404BBF00()
             void* pLocal15 = UnitGetFromId(nLocal14, 1);
             if (pLocal15 && sub_00000001409F5900(pLocal15) && sub_0000000140A6F3A0(sub_0000000140ADD250((UNIT*)pLocal15)))
             {
-                void* pLocal16 = ((void*(*)(Object_140384160_inBBF00))StrGetStringByKey)(Object_140384160_inBBF00((void*)"VerifyTransaction9p2"));
+                void* pLocal16 = StrGetStringByKey(StringView("VerifyTransaction9p2"));
                 void* pLocal17 = g_0000000149D5F8F8;
                 sub_000000014069F460(pLocal17, pLocal16, 4, 1, 0, 0);
-                void* pLocal18 = ((void*(*)(Object_140384160_inBBF00))StrGetStringByKey)(Object_140384160_inBBF00((void*)"VerifyTransaction9p3"));
+                void* pLocal18 = StrGetStringByKey(StringView("VerifyTransaction9p3"));
                 void* pLocal19 = g_0000000149D5F8F8;
                 sub_000000014069F460(pLocal19, pLocal18, 4, 1, 0, 0);
             }
@@ -3325,7 +3279,7 @@ static void sub_00000001404BC690()
     sub_00000001404C7280(g_0000000149D5F9A8, (void*)"%d", nLocal1);
     Object_1404BC690_1 tLocal2;
     InlineString16(&tLocal2);
-    sub_00000001404109E0(&tLocal2, ((void*(*)(Object_140384160_inBC690))StrGetStringByKey)(Object_140384160_inBC690((void*)"RepairAllConfirmation")), nLocal1);
+    sub_00000001404109E0(&tLocal2, StrGetStringByKey(StringView("RepairAllConfirmation")), nLocal1);
     void* pLocal3 = c_str(&tLocal2);
     void* pLocal4 = g_0000000149D5F8F8;
     sub_000000014069F460(pLocal4, pLocal3, 4, 1, 0, 0);
@@ -3627,9 +3581,7 @@ static void sub_00000001404BD0F0(unsigned char nArg1)
                         ((Object_1404BD0F0_2*)((Class_1404C8A50*)g_0000000149D5F768)->operator[]((void*)(long long)nLocal6))->n04 = 3;
                         if (nLocal13)
                         {
-                            Object_1404BD0F0_4 tLocal17;
-                            void* pLocal16 = &tLocal17;
-                            sub_00000001404C7210(&tLocal11, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal16, (void*)"NPCIdentify2")), nLocal12 * 100);
+                            sub_00000001404C7210(&tLocal11, StrGetStringByKey(StringView("NPCIdentify2")), nLocal12 * 100);
                         }
                         else
                         {

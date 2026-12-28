@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include "D2Assert.h"
 #include "D2UI/UISystem.h"
+#include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
@@ -16,22 +17,18 @@
         return sub_000000014040C4B0(&site, message); }() && (__debugbreak(), 0))))
 
 struct D2AssertSite;
-struct D2RLoadingStrc;
 struct D2UIWidgetStrc;
 struct Object_14038FF10;
 struct Object_14069E520;
 struct Object_14074C0B0;
 struct Object_1408C77A0_3;
-struct Object_1415B01F0;
 struct Object_143EF3760;
-struct Object_143F915A0;
 struct Object_143F91620;
 struct Object_143F91620_1;
 struct Object_143F91730;
 struct Object_143F91D80;
 struct Object_143F91D80_1;
 struct Object_143F91D80_2;
-struct Owner_00000001413418C0;
 
 
 struct D2UIWidgetStrc
@@ -82,11 +79,6 @@ struct D2UIWidgetStrc
     int nC14;                               // 0xC14
     char _unk0xC18[0x174];
     int nD8C;                               // 0xD8C
-};
-struct Object_143F915A0
-{
-    char _unk0x00[0x168];
-    void* p168;                         // 0x168
 };
 struct Object_143F91620
 {
@@ -164,16 +156,16 @@ struct Object_143F91D80_2
 
 
 // 0x0000000143F915A0
-void sub_0000000143F915A0(Object_143F915A0* pArg1)
+void sub_0000000143F915A0(MessageLogPanel* pThis)
 {
-    pArg1->p168 = sub_0000000143F921C0(pArg1, (void*)"ListContainer");
+    pThis->m_messageBox = sub_0000000143F921C0(pThis, (void*)"ListContainer");
 #line 17 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\MessageLogPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pArg1->p168, "m_messageBox", "Missing message list in message log panel");
-    sub_00000001415B01F0((Object_1415B01F0*)pArg1);
+    D2_ASSERT_TEXT_MESSAGE(pThis->m_messageBox, "m_messageBox", "Missing message list in message log panel");
+    sub_00000001415B01F0(pThis);
 }
 
 // 0x0000000143F91620
-void sub_0000000143F91620(D2UIWidgetStrc* pArg1)
+void sub_0000000143F91620(MessageLogPanel* pThis)
 {
     if (sub_0000000140336790())
     {
@@ -181,7 +173,7 @@ void sub_0000000143F91620(D2UIWidgetStrc* pArg1)
         if (pLocal1 && sub_000000014038FF10(pLocal1))
         {
             sub_00000001404035E0(9, 0);
-            sub_00000001415B5F80(pArg1);
+            sub_00000001415B5F80((D2UIWidgetStrc*)pThis);
         }
     }
     Object_143F91620* pLocal2 = (Object_143F91620*)UISystem::GetPanel("HUDMessagePanel");
@@ -190,15 +182,15 @@ void sub_0000000143F91620(D2UIWidgetStrc* pArg1)
         pLocal2->Slot9(0);
         pLocal2->Slot10(0);
     }
-    (*(Object_143F91620_1**)&pArg1->n168)->Slot24();
-    OnOpened((D2RLoadingStrc*)pArg1);
-    void* pLocal3 = sub_0000000140FAE990(pArg1, (void*)"ScrollBar");
+    (*(Object_143F91620_1**)&pThis->m_messageBox)->Slot24();
+    OnOpened(pThis);
+    void* pLocal3 = sub_0000000140FAE990(pThis, (void*)"ScrollBar");
     if (pLocal3)
         sub_00000001416172B0(pLocal3, 1.0f, 1);
 }
 
 // 0x0000000143F91730
-void sub_0000000143F91730(D2UIWidgetStrc* pArg1)
+void sub_0000000143F91730(MessageLogPanel* pThis)
 {
     Object_143F91730* pLocal1 = (Object_143F91730*)UISystem::GetPanel("HUDMessagePanel");
     if (pLocal1)
@@ -207,14 +199,14 @@ void sub_0000000143F91730(D2UIWidgetStrc* pArg1)
         pLocal1->Slot10(true);
     }
     if (sub_0000000140336790())
-        sub_00000001415B5FB0(pArg1);
-    OnClosed(pArg1);
+        sub_00000001415B5FB0((D2UIWidgetStrc*)pThis);
+    OnClosed(pThis);
 }
 
 // 0x0000000143F91D80
-void sub_0000000143F91D80(Owner_00000001413418C0* pArg1)
+void sub_0000000143F91D80(MessageLogPanel* pThis)
 {
-    void* pLocal1 = sub_000000014072BA60(pArg1, (void*)"CancelButton");
+    void* pLocal1 = sub_000000014072BA60(pThis, (void*)"CancelButton");
     if (pLocal1)
     {
         Object_14069E520* pLocal2 = (Object_14069E520*)sub_0000000143F8F700(pLocal1, 0);
@@ -227,7 +219,7 @@ void sub_0000000143F91D80(Owner_00000001413418C0* pArg1)
             ((Object_143F91D80_2*)sub_000000014069E520(pLocal2))->t08 = tLocal4;
         }
     }
-    Update_1415B02A0((Object_1415B02A0_1*)pArg1);
+    Update_1415B02A0(pThis);
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F917C0

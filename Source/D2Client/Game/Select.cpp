@@ -29,7 +29,6 @@
 struct Array_14048CD30;
 struct D2AssertSite;
 struct D2LootFilterRuleStrc;
-struct D2UIManagerStrc;
 struct DynamicPath_1400EA5E0;
 struct Element_14048CD30;
 struct Group_140489D40_4;
@@ -61,7 +60,6 @@ struct Object_14048A6E0_1;
 struct Object_14048ADA0;
 struct Object_14048C3E0;
 struct Object_14048C4A0;
-struct Object_14048C4A0_1;
 struct Object_14048CE10;
 struct Object_14048D020;
 struct Object_14048D4C0;
@@ -240,10 +238,6 @@ struct Object_14048C3E0
 struct Object_14048C4A0
 {
     long long n00;                      // 0x00
-};
-struct Object_14048C4A0_1
-{
-    char _unk0x00[1];
 };
 struct Object_14048CE10
 {

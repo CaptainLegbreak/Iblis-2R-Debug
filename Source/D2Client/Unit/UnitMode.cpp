@@ -16,7 +16,6 @@
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
-struct D2SettingStrc;
 struct Object_1403837F0;
 struct Object_140391BE0;
 struct Object_1403A8960;

@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Client/WidgetsPrivate.h"
+#include "D2UI/Widgets.h"
 
 
 struct Buffer;
@@ -19,7 +20,7 @@ struct Buffer
 
 
 // 0x0000000143F93500
-void sub_0000000143F93500(void* pArg1)
+void sub_0000000143F93500(EndScreenPanel* pThis)
 {
     void* pLocal1 = !sub_000000014036B040() ? (void*)"endgame2" : (void*)"endgame";
     Buffer tLocal2;

@@ -19,7 +19,6 @@
         return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct D2AssertSite;
-struct D2DynamicPathStrc;
 struct D2InventoryStrc;
 struct IAllocator_415AEB00;
 struct Object_1405F3080;

@@ -9,6 +9,7 @@
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
 #include "D2Assert.h"
+#include "D2R/StringView.h"
 #include "D2Client/DebugPrivate.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
@@ -23,7 +24,6 @@ struct D2InventoryStrc;
 struct D2ItemsTxt_in68D40;
 struct D2RecentTargetStrc;
 struct Group_14056A8F0_2;
-struct IAllocator_415AEB00;
 struct Inner_141321170;
 struct Interface_140573C30;
 struct LootFilterString;
@@ -37,7 +37,6 @@ struct Object_140568570;
 struct Object_140568570_1;
 struct Object_140568570_2;
 struct Object_140568CE0;
-struct Object_140568D40;
 struct Object_140568D40_1;
 struct Object_140568D40_2;
 struct Object_140568D40_4;
@@ -230,7 +229,6 @@ struct Object_1405776C0;
 struct Object_140577D90;
 struct Object_140577DF0;
 struct Object_14090E3B0;
-struct Object_140ADBD30;
 struct Object_142951180;
 struct Object_142994F80;
 struct Object_142994F80_1;
@@ -436,10 +434,6 @@ struct Object_140568CE0
 {
     char _unk0x00[0x4];
     int n04;                                // 0x04
-};
-struct Object_140568D40
-{
-    void* _unk0x00[3];
 };
 struct Object_140568D40_1
 {
@@ -1965,10 +1959,8 @@ int sub_0000000140568D00(char* pThis)
 // 0x0000000140568D40
 void sub_0000000140568D40(Object_140568D40_4* pArg1, UNIT* pArg2)
 {
-    Object_140568D40 tLocal1;
     void* pLocal2;
     D2MissilesTxt* pLocal3;
-    Object_140568D40* pLocal4;
     Object_140568D40_1* pLocal5;
     Object_140568D40_2* pLocal6;
     D2MonStatsTxt* pLocal7;
@@ -1992,8 +1984,7 @@ void sub_0000000140568D40(Object_140568D40_4* pArg1, UNIT* pArg2)
     case 2:
         pLocal6 = (Object_140568D40_2*)sub_0000000140A82780(pArg1->n400, (unsigned int)(pArg1->n10));
         sub_0000000140387B90((LootFilterString*)(&pArg1->n20), &pLocal6->n02);
-        pLocal4 = &tLocal1;
-        sub_0000000140387B90((LootFilterString*)(&pArg1->n48), StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal4, &pLocal6->n42)));
+        sub_0000000140387B90((LootFilterString*)(&pArg1->n48), StrGetStringByKey(StringView((const char*)((const char*)(&pLocal6->n42)))));
         sub_0000000140387B90((LootFilterString*)(&pArg1->n70), pArg2 ? CUNIT_GetUnitName(pArg2) : g_0000000145C30201);
         break;
     case 3:

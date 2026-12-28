@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "D2Assert.h"
 #include "D2UI/UISystem.h"
+#include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
@@ -113,12 +114,12 @@ void* sub_0000000143F129F0()
 }
 
 // 0x0000000143F12BC0
-void sub_0000000143F12BC0(void* pArg1, Object_143F12BC0* pArg2)
+void sub_0000000143F12BC0(PausePanel* pThis, Object_143F12BC0* pArg2)
 {
     switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
     {
     case 7069899075747469927:
-        sub_0000000143F12DE0(pArg1);
+        sub_0000000143F12DE0(pThis);
         sub_0000000140368E80();
         return;
     case 3713202300459821006:
@@ -134,7 +135,7 @@ void sub_0000000143F12BC0(void* pArg1, Object_143F12BC0* pArg2)
         return;
     }
     case 6810094627750038563:
-        sub_0000000143F12DE0(pArg1);
+        sub_0000000143F12DE0(pThis);
         return;
     case -8089725822788583003:
         if (sub_000000014036B2B0())
@@ -149,7 +150,7 @@ void sub_0000000143F12BC0(void* pArg1, Object_143F12BC0* pArg2)
 }
 
 // 0x0000000143F12DE0
-void sub_0000000143F12DE0(void* pArg1)
+void sub_0000000143F12DE0(PausePanel* pThis)
 {
     if (sub_0000000140336790())
     {
@@ -163,14 +164,14 @@ void sub_0000000143F12DE0(void* pArg1)
 }
 
 // 0x0000000143F13230
-void* sub_0000000143F13230(Object_143F13230* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F13230(PausePanel* pThis, void* pArg2, void* pArg3)
 {
-    sub_0000000143ECFE30((Object_143ECFE30*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489BD750;
-    __stosb((unsigned char*)(&pArg1->n1A0), 0, 8);
-    pArg1->p1A8 = nullptr;
-    pArg1->p1B0 = nullptr;
-    return pArg1;
+    sub_0000000143ECFE30(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_00000001489BD750;
+    __stosb((unsigned char*)(&pThis->m_onlineLogoWidgetPosition.x), 0, 8);
+    pThis->p1A8 = nullptr;
+    pThis->p1B0 = nullptr;
+    return (Object_143F13230*)pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F13400

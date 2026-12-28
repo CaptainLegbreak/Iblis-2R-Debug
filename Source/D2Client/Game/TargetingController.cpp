@@ -106,7 +106,6 @@ struct Object_1405E81A0_5;
 struct Object_1405E81A0_6;
 struct Object_1405E81A0_7;
 struct Object_1405E81A0_8;
-struct Object_1405E81A0_9;
 struct Object_1405E97A0;
 struct Object_1405E97F0;
 struct Object_1405E97F0_1;
@@ -546,21 +545,6 @@ struct Object_1405E81A0_8
 {
     int n00;                            // 0x00
     int n04;                            // 0x04
-};
-struct Object_1405E81A0_9
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-    int n18;                            // 0x18
-    int n1C;                            // 0x1C
-    int n20;                            // 0x20
-    int n24;                            // 0x24
-    int n28;                            // 0x28
-    int n2C;                            // 0x2C
 };
 struct Object_1405E97A0
 {

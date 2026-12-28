@@ -9,6 +9,7 @@
 #include "D2R/Records.h"
 #include "D2Assert.h"
 #include "intrin.h"
+#include "D2R/StringView.h"
 #include "D2Client/UIPrivate.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
@@ -22,9 +23,7 @@ struct D2DifficultyLevelsTxt;
 struct D2InventoryStrc;
 struct D2UnitStrc;
 struct LootFilterString;
-struct Object_140384160_in485D0;
 struct Object_140384160_in4A110;
-struct Object_140384160_SKILLDESC_AppendScaledRange;
 struct Object_14038C1A0;
 struct Object_1408485D0;
 struct Object_1408485D0_1;
@@ -56,10 +55,8 @@ struct Object_14084A5E0_17;
 struct Object_14084A5E0_18;
 struct Object_14084A5E0_1;
 struct Object_14084A5E0_3;
-struct Object_14084A5E0_4;
 struct Object_14084A5E0_5;
 struct Object_14084A5E0_6;
-struct Object_14084A5E0_7;
 struct Object_14084A5E0_8;
 struct Object_14084A5E0_9;
 struct Object_14084D660;
@@ -69,43 +66,25 @@ struct Object_14084DD60;
 struct Object_14084E960;
 struct Object_14084EB10;
 struct Object_14084ECB0;
-struct Object_14084EE90;
 struct Object_14084EEF0;
-struct Object_14084EEF0_1;
 struct Object_14084EFC0;
-struct Object_14084EFC0_1;
 struct Object_14084F080;
 struct Object_14084F1E0;
-struct Object_14084F1E0_1;
 struct Object_14084F2B0;
-struct Object_14084F2B0_1;
 struct Object_14084F370;
-struct Object_14084F370_1;
 struct Object_14084F450;
 struct Object_14084F450_1;
 struct Object_14084F450_2;
-struct Object_14084F450_3;
 struct Object_14084F680;
-struct Object_14084F680_1;
 struct Object_14084F760;
-struct Object_14084F760_1;
 struct Object_14084F8B0;
-struct Object_14084F8B0_1;
 struct Object_14084F9E0;
-struct Object_14084F9E0_1;
-struct Object_14084F9E0_2;
 struct Object_14084FB30;
-struct Object_14084FB30_1;
 struct Object_14084FC30;
-struct Object_14084FC30_1;
 struct Object_14084FD70;
 struct Object_14084FD70_1;
-struct Object_14084FD70_2;
 struct Object_14084FF70;
-struct Object_14084FF70_1;
 struct Object_1408500B0;
-struct Object_1408500B0_1;
-struct Object_1408500B0_2;
 struct Object_140850AA0;
 struct Object_140850AA0_1;
 struct Object_140850AA0_2;
@@ -193,59 +172,33 @@ struct Object_140857F40;
 struct Object_1408581F0;
 struct Object_140858420;
 struct Object_140858920;
-struct Object_140858920_1;
-struct Object_140858920_2;
-struct Object_140858920_3;
-struct Object_140858920_4;
-struct Object_140858920_5;
 struct Object_140858B10;
-struct Object_140858B10_1;
-struct Object_140858B10_2;
-struct Object_140858B10_3;
-struct Object_140858B10_4;
-struct Object_140858B10_5;
 struct Object_140858D10;
-struct Object_140858F10;
-struct Object_140858F10_1;
-struct Object_140858F10_2;
 struct Object_140859030;
-struct Object_140859030_1;
-struct Object_140859030_2;
-struct Object_140859030_3;
-struct Object_140859030_4;
-struct Object_140859030_5;
 struct Object_140859220;
 struct Object_140859220_1;
 struct Object_140859220_2;
-struct Object_140859220_3;
 struct Object_140859410;
-struct Object_140859410_1;
 struct Object_1408594D0;
 struct Object_1408594D0_1;
 struct Object_1408594D0_2;
 struct Object_1408597A0;
 struct Object_1408597A0_2;
 struct Object_1408597A0_3;
-struct Object_140859960;
 struct Object_140859B80;
 struct Object_140859B80_1;
 struct Object_140859B80_2;
 struct Object_140859B80_3;
 struct Object_140859FB0_1;
 struct Object_14085A120;
-struct Object_14085A120_10;
 struct Object_14085A120_1;
 struct Object_14085A120_2;
 struct Object_14085A120_3;
-struct Object_14085A120_4;
 struct Object_14085A120_5;
-struct Object_14085A120_6;
 struct Object_14085A120_7;
-struct Object_14085A120_8;
 struct Object_14085A120_9;
 struct Object_14085A630_1;
 struct Object_14085A630_2;
-struct Object_14085A630_3;
 struct Object_14085F2F0;
 struct Object_14085F5B0;
 struct Object_14085F5B0_1;
@@ -281,23 +234,11 @@ struct LootFilterString
 {
     char _unk0x00[0x28];
 };
-struct Object_140384160_in485D0
-{
-    Object_140384160_in485D0(void*);   // 0x0000000140384160
-    Object_140384160_in485D0(const Object_140384160_in485D0&);
-    void* _unk0x00[2];
-};
 struct Object_140384160_in4A110
 {
     Object_140384160_in4A110(void*);   // 0x0000000140384160
     Object_140384160_in4A110(const Object_140384160_in4A110&);
     int _unk0x00[3];
-};
-struct Object_140384160_SKILLDESC_AppendScaledRange
-{
-    Object_140384160_SKILLDESC_AppendScaledRange(void*);   // 0x0000000140384160
-    Object_140384160_SKILLDESC_AppendScaledRange(const Object_140384160_SKILLDESC_AppendScaledRange&);
-    short _unk0x00[5];
 };
 struct Object_1408485D0
 {
@@ -447,11 +388,6 @@ struct Object_14084A5E0_3
 {
     long long _unk0x00[128];
 };
-struct Object_14084A5E0_4
-{
-    char _unk0x00[0xBC];
-    unsigned int nBC;                   // 0xBC
-};
 struct Object_14084A5E0_5
 {
     long long _unk0x00[128];
@@ -460,11 +396,6 @@ struct Object_14084A5E0_6
 {
     char _unk0x00[0x5C];
     int a5C[1];
-};
-struct Object_14084A5E0_7
-{
-    char _unk0x00[0xBC];
-    unsigned int nBC;                   // 0xBC
 };
 struct Object_14084A5E0_8
 {
@@ -512,25 +443,13 @@ struct Object_14084ECB0
 {
     long long _unk0x00[4];
 };
-struct Object_14084EE90
-{
-    void* _unk0x00[3];
-};
 struct Object_14084EEF0
 {
     char _unk0x00[0x100];
 };
-struct Object_14084EEF0_1
-{
-    char _unk0x00[0x18];
-};
 struct Object_14084EFC0
 {
     char _unk0x00[0x20];
-};
-struct Object_14084EFC0_1
-{
-    char _unk0x00[0x10];
 };
 struct Object_14084F080
 {
@@ -540,25 +459,13 @@ struct Object_14084F1E0
 {
     char _unk0x00[0x20];
 };
-struct Object_14084F1E0_1
-{
-    char _unk0x00[0x10];
-};
 struct Object_14084F2B0
 {
     char _unk0x00[0x20];
 };
-struct Object_14084F2B0_1
-{
-    char _unk0x00[0x10];
-};
 struct Object_14084F370
 {
     char _unk0x00[0x20];
-};
-struct Object_14084F370_1
-{
-    char _unk0x00[0x10];
 };
 struct Object_14084F450
 {
@@ -572,61 +479,29 @@ struct Object_14084F450_2
 {
     char sz00[256];
 };
-struct Object_14084F450_3
-{
-    char _unk0x00[0x18];
-};
 struct Object_14084F680
 {
     char _unk0x00[0x20];
-};
-struct Object_14084F680_1
-{
-    char _unk0x00[0x10];
 };
 struct Object_14084F760
 {
     char _unk0x00[0x20];
 };
-struct Object_14084F760_1
-{
-    char _unk0x00[0x10];
-};
 struct Object_14084F8B0
 {
     char _unk0x00[0x20];
-};
-struct Object_14084F8B0_1
-{
-    char _unk0x00[0x10];
 };
 struct Object_14084F9E0
 {
     char _unk0x00[0x20];
 };
-struct Object_14084F9E0_1
-{
-    char _unk0x00[0x10];
-};
-struct Object_14084F9E0_2
-{
-    char _unk0x00[0x10];
-};
 struct Object_14084FB30
 {
     char _unk0x00[0x20];
 };
-struct Object_14084FB30_1
-{
-    char _unk0x00[0x10];
-};
 struct Object_14084FC30
 {
     char _unk0x00[0x20];
-};
-struct Object_14084FC30_1
-{
-    char _unk0x00[0x10];
 };
 struct Object_14084FD70
 {
@@ -636,29 +511,13 @@ struct Object_14084FD70_1
 {
     char _unk0x00[0x800];
 };
-struct Object_14084FD70_2
-{
-    void* _unk0x00[2];
-};
 struct Object_14084FF70
 {
     char _unk0x00[0x20];
 };
-struct Object_14084FF70_1
-{
-    char _unk0x00[0x10];
-};
 struct Object_1408500B0
 {
     char _unk0x00[0x20];
-};
-struct Object_1408500B0_1
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408500B0_2
-{
-    char _unk0x00[0x10];
 };
 struct Object_140850AA0
 {
@@ -1061,89 +920,17 @@ struct Object_140858920
 {
     char _unk0x00[0x20];
 };
-struct Object_140858920_1
-{
-    char _unk0x00[0x10];
-};
-struct Object_140858920_2
-{
-    char _unk0x00[0x10];
-};
-struct Object_140858920_3
-{
-    char _unk0x00[0x10];
-};
-struct Object_140858920_4
-{
-    char _unk0x00[0x10];
-};
-struct Object_140858920_5
-{
-    char _unk0x00[0x10];
-};
 struct Object_140858B10
 {
     char _unk0x00[0x20];
-};
-struct Object_140858B10_1
-{
-    char _unk0x00[0x10];
-};
-struct Object_140858B10_2
-{
-    char _unk0x00[0x10];
-};
-struct Object_140858B10_3
-{
-    char _unk0x00[0x10];
-};
-struct Object_140858B10_4
-{
-    char _unk0x00[0x10];
-};
-struct Object_140858B10_5
-{
-    char _unk0x00[0x10];
 };
 struct Object_140858D10
 {
     char _unk0x00[0x20];
 };
-struct Object_140858F10
-{
-    void* _unk0x00[2];
-};
-struct Object_140858F10_1
-{
-    void* _unk0x00[2];
-};
-struct Object_140858F10_2
-{
-    void* _unk0x00[3];
-};
 struct Object_140859030
 {
     char _unk0x00[0x20];
-};
-struct Object_140859030_1
-{
-    char _unk0x00[0x10];
-};
-struct Object_140859030_2
-{
-    char _unk0x00[0x10];
-};
-struct Object_140859030_3
-{
-    char _unk0x00[0x10];
-};
-struct Object_140859030_4
-{
-    char _unk0x00[0x10];
-};
-struct Object_140859030_5
-{
-    char _unk0x00[0x10];
 };
 struct Object_140859220
 {
@@ -1157,17 +944,9 @@ struct Object_140859220_2
 {
     char _unk0x00[0xD0];
 };
-struct Object_140859220_3
-{
-    char _unk0x00[0x10];
-};
 struct Object_140859410
 {
     char _unk0x00[0x100];
-};
-struct Object_140859410_1
-{
-    char _unk0x00[0x18];
 };
 struct Object_1408594D0
 {
@@ -1206,10 +985,6 @@ struct Object_1408597A0_2
 struct Object_1408597A0_3
 {
     char _unk0x00[0x100];
-};
-struct Object_140859960
-{
-    void* _unk0x00[3];
 };
 struct Object_140859B80
 {
@@ -1258,10 +1033,6 @@ struct Object_14085A120_1
 {
     char _unk0x00[0x18];
 };
-struct Object_14085A120_10
-{
-    char _unk0x00[0x10];
-};
 struct Object_14085A120_2
 {
     char _unk0x00[0x18];
@@ -1275,25 +1046,13 @@ struct Object_14085A120_3
     char _unk0x18[0x10];
     int an28[1];                            // 0x28
 };
-struct Object_14085A120_4
-{
-    char _unk0x00[0x10];
-};
 struct Object_14085A120_5
 {
     char _unk0x00[0x100];
 };
-struct Object_14085A120_6
-{
-    char _unk0x00[0x10];
-};
 struct Object_14085A120_7
 {
     char _unk0x00[0xD0];
-};
-struct Object_14085A120_8
-{
-    char _unk0x00[0x10];
 };
 struct Object_14085A120_9
 {
@@ -1323,10 +1082,6 @@ struct Object_14085A630_1
 struct Object_14085A630_2
 {
     long long _unk0x00[2];
-};
-struct Object_14085A630_3
-{
-    void* _unk0x00[2];
 };
 struct Object_14085F2F0
 {
@@ -1539,7 +1294,7 @@ void* sub_00000001408485D0(void* pArg1, void* pArg2, int nArg3, int nArg4, int n
     }
     if (nLocal11)
     {
-        sub_000000014040D240(&tLocal6, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D240(&tLocal6, StrGetStringByKey(StringView("newline")));
     }
     if (!nLocal10)
     {
@@ -1562,8 +1317,8 @@ void* sub_00000001408485D0(void* pArg1, void* pArg2, int nArg3, int nArg4, int n
             {
                 sub_000000014040D240(&tLocal6, StrGetStringById(0x10AD));
             }
-            sub_000000014040D240(&tLocal6, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
-            sub_000000014040D240(&tLocal6, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+            sub_000000014040D240(&tLocal6, StrGetStringByKey(StringView("newline")));
+            sub_000000014040D240(&tLocal6, StrGetStringByKey(StringView("newline")));
         }
     }
     if (nArg4 > 0)
@@ -1582,22 +1337,22 @@ void* sub_00000001408485D0(void* pArg1, void* pArg2, int nArg3, int nArg4, int n
             Object_1408485D0_1 tLocal17;
             if (nLocal5)
             {
-                bcSPrintf(&tLocal17, (void*)2048, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"StrSkill117")), nArg4);
+                bcSPrintf(&tLocal17, (void*)2048, StrGetStringByKey(StringView("StrSkill117")), nArg4);
             }
             else
             {
                 if (nArg4 > nLocal8)
                 {
-                    bcSPrintf(&tLocal17, (void*)2048, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"TooltipSkillLevelBonus")), nArg4, nLocal8);
+                    bcSPrintf(&tLocal17, (void*)2048, StrGetStringByKey(StringView("TooltipSkillLevelBonus")), nArg4, nLocal8);
                 }
                 else
                 {
-                    bcSPrintf(&tLocal17, (void*)2048, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"StrSkill2")), nArg4);
+                    bcSPrintf(&tLocal17, (void*)2048, StrGetStringByKey(StringView("StrSkill2")), nArg4);
                 }
             }
             sub_000000014040D240(&tLocal6, &tLocal17);
-            sub_000000014040D240(&tLocal6, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
-            sub_000000014040D240(&tLocal6, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+            sub_000000014040D240(&tLocal6, StrGetStringByKey(StringView("newline")));
+            sub_000000014040D240(&tLocal6, StrGetStringByKey(StringView("newline")));
         }
     }
     unsigned char nLocal18 = 0;
@@ -1611,7 +1366,7 @@ void* sub_00000001408485D0(void* pArg1, void* pArg2, int nArg3, int nArg4, int n
     }
     if (nLocal18)
     {
-        sub_000000014040D240(&tLocal6, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D240(&tLocal6, StrGetStringByKey(StringView("newline")));
     }
     sub_000000014084FD70(&tLocal6, StrGetStringById((unsigned short)sub_000000014084D720(nLocal2, nArg3)));
     Object_1408485D0_2 tLocal20;
@@ -1620,14 +1375,14 @@ void* sub_00000001408485D0(void* pArg1, void* pArg2, int nArg3, int nArg4, int n
     sub_000000014040D240(&tLocal6, &tLocal20);
     if (nLocal5)
     {
-        sub_000000014040D240(&tLocal6, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
-        sub_000000014040D240(&tLocal6, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D240(&tLocal6, StrGetStringByKey(StringView("newline")));
+        sub_000000014040D240(&tLocal6, StrGetStringByKey(StringView("newline")));
         sub_000000014040D240(&tLocal6, StrGetStringById(0x1113));
     }
     if (!sub_000000014085A7D0((UNIT*)pArg2))
     {
-        sub_000000014040D240(&tLocal6, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
-        sub_000000014040D240(&tLocal6, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D240(&tLocal6, StrGetStringByKey(StringView("newline")));
+        sub_000000014040D240(&tLocal6, StrGetStringByKey(StringView("newline")));
         sub_000000014040D240(&tLocal6, StrGetStringById(0x1114));
     }
     unsigned char nLocal21;
@@ -1669,7 +1424,7 @@ void* sub_0000000140848EA0(void* pArg1, void* pArg2, int nArg3, int nArg4, int n
     }
     if (nLocal10)
     {
-        sub_000000014040D240(&tLocal9, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D240(&tLocal9, StrGetStringByKey(StringView("newline")));
     }
     unsigned char nLocal12 = 0;
     int nLocal13 = 0;
@@ -1691,23 +1446,23 @@ void* sub_0000000140848EA0(void* pArg1, void* pArg2, int nArg3, int nArg4, int n
             Object_140848EA0_1 tLocal14;
             if (nLocal8)
             {
-                bcSPrintf(&tLocal14, (void*)2048, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"StrSkill117")), nArg4);
+                bcSPrintf(&tLocal14, (void*)2048, StrGetStringByKey(StringView("StrSkill117")), nArg4);
             }
             else
             {
                 if (nArg4 > nLocal6)
                 {
-                    bcSPrintf(&tLocal14, (void*)2048, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"TooltipSkillLevelBonus")), nArg4, nLocal6);
+                    bcSPrintf(&tLocal14, (void*)2048, StrGetStringByKey(StringView("TooltipSkillLevelBonus")), nArg4, nLocal6);
                 }
                 else
                 {
-                    bcSPrintf(&tLocal14, (void*)2048, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"StrSkill2")), nArg4);
+                    bcSPrintf(&tLocal14, (void*)2048, StrGetStringByKey(StringView("StrSkill2")), nArg4);
                 }
             }
             sub_000000014040D240(&tLocal9, &tLocal14);
         }
-        sub_000000014040D240(&tLocal9, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
-        sub_000000014040D240(&tLocal9, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D240(&tLocal9, StrGetStringByKey(StringView("newline")));
+        sub_000000014040D240(&tLocal9, StrGetStringByKey(StringView("newline")));
     }
     unsigned char nLocal15 = 0;
     int nLocal16 = 6;
@@ -1720,21 +1475,21 @@ void* sub_0000000140848EA0(void* pArg1, void* pArg2, int nArg3, int nArg4, int n
     }
     if (nLocal15)
     {
-        sub_000000014040D240(&tLocal9, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D240(&tLocal9, StrGetStringByKey(StringView("newline")));
     }
     if (pLocal5 && SkillsGetLevel((UNIT*)pArg2, (Object_1409D5AE0*)pLocal5, 0, 0) >= DataTablesGetSkillMax(nLocal2, nArg3))
     {
         sub_000000014040D240(&tLocal9, StrGetStringById(0x1111));
-        sub_000000014040D240(&tLocal9, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D240(&tLocal9, StrGetStringByKey(StringView("newline")));
     }
     else
     {
         int nLocal17 = pLocal3->nAiRating + nArg4;
-        void* pLocal18 = ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"skilldesc3"));
+        void* pLocal18 = StrGetStringByKey(StringView("skilldesc3"));
         Object_140848EA0_3 tLocal19;
         ((int(*)(char (&)[256], const char*, ...))sub_0000000140381040)(*(char(*)[0x100])&tLocal19, (char const*)pLocal18, nLocal17);
         sub_000000014040D240(&tLocal9, &tLocal19);
-        sub_000000014040D240(&tLocal9, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D240(&tLocal9, StrGetStringByKey(StringView("newline")));
     }
     sub_000000014084FD70(&tLocal9, StrGetStringById((unsigned short)sub_000000014084D720(nLocal2, nArg3)));
     Object_140848EA0_4 tLocal20;
@@ -1743,14 +1498,14 @@ void* sub_0000000140848EA0(void* pArg1, void* pArg2, int nArg3, int nArg4, int n
     sub_000000014040D240(&tLocal9, &tLocal20);
     if (nLocal8)
     {
-        sub_000000014040D240(&tLocal9, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
-        sub_000000014040D240(&tLocal9, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D240(&tLocal9, StrGetStringByKey(StringView("newline")));
+        sub_000000014040D240(&tLocal9, StrGetStringByKey(StringView("newline")));
         sub_000000014040D240(&tLocal9, StrGetStringById(0x1113));
     }
     if (!sub_000000014085A7D0((UNIT*)pArg2))
     {
-        sub_000000014040D240(&tLocal9, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
-        sub_000000014040D240(&tLocal9, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D240(&tLocal9, StrGetStringByKey(StringView("newline")));
+        sub_000000014040D240(&tLocal9, StrGetStringByKey(StringView("newline")));
         sub_000000014040D240(&tLocal9, StrGetStringById(0x1114));
     }
     unsigned char nLocal21;
@@ -1790,17 +1545,17 @@ void* sub_0000000140849740(void* pArg1, void* pArg2, int nArg3, int nArg4, int n
     if (nLocal6)
     {
         Object_140849740_1 tLocal9;
-        bcSPrintf(&tLocal9, (void*)2048, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"StrSkill2")), nArg4);
+        bcSPrintf(&tLocal9, (void*)2048, StrGetStringByKey(StringView("StrSkill2")), nArg4);
         sub_000000014040D240(&tLocal5, &tLocal9);
-        sub_000000014040D240(&tLocal5, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
-        sub_000000014040D240(&tLocal5, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D240(&tLocal5, StrGetStringByKey(StringView("newline")));
+        sub_000000014040D240(&tLocal5, StrGetStringByKey(StringView("newline")));
     }
     if (!nArg3 && !UnitGetType((UNIT*)pArg2) && UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x1219) == 6)
     {
         sub_000000014040D240(&tLocal5, StrGetStringById(0x5722));
     }
     sub_000000014084FD70(&tLocal5, StrGetStringById((unsigned short)sub_000000014084D6C0(nLocal2, nArg3)));
-    sub_000000014040D240(&tLocal5, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+    sub_000000014040D240(&tLocal5, StrGetStringByKey(StringView("newline")));
     sub_000000014040D240(&tLocal5, StrGetStringById((unsigned short)sub_000000014084D660(nLocal2, nArg3)));
     unsigned char nLocal10;
     String_143E5C680(pArg1, &tLocal5, (unsigned long long)Allocator_143E5C680(&nLocal10));
@@ -1842,15 +1597,15 @@ void* sub_0000000140849AB0(void* pArg1, void* pArg2, int nArg3, int nArg4, int n
         Object_140849AB0_2 tLocal10;
         if (nLocal6)
         {
-            bcSPrintf(&tLocal10, (void*)2048, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"StrSkill2")), nArg4);
+            bcSPrintf(&tLocal10, (void*)2048, StrGetStringByKey(StringView("StrSkill2")), nArg4);
         }
         else
         {
-            bcSPrintf(&tLocal10, (void*)2048, (void*)"%s", ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"StrSkill17")));
+            bcSPrintf(&tLocal10, (void*)2048, (void*)"%s", StrGetStringByKey(StringView("StrSkill17")));
         }
         sub_000000014040D240(&tLocal5, &tLocal10);
-        sub_000000014040D240(&tLocal5, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
-        sub_000000014040D240(&tLocal5, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D240(&tLocal5, StrGetStringByKey(StringView("newline")));
+        sub_000000014040D240(&tLocal5, StrGetStringByKey(StringView("newline")));
     }
     if (!nArg3 && !UnitGetType((UNIT*)pArg2) && UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x1255) == 6)
     {
@@ -1859,14 +1614,14 @@ void* sub_0000000140849AB0(void* pArg1, void* pArg2, int nArg3, int nArg4, int n
     if (!nLocal6)
     {
         int nLocal11 = pLocal3->nAiRating;
-        void* pLocal12 = ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"skilldesc3"));
+        void* pLocal12 = StrGetStringByKey(StringView("skilldesc3"));
         Object_140849AB0_3 tLocal13;
         bcSPrintf(&tLocal13, (void*)2048, pLocal12, nLocal11);
         sub_000000014040D240(&tLocal5, &tLocal13);
-        sub_000000014040D240(&tLocal5, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D240(&tLocal5, StrGetStringByKey(StringView("newline")));
     }
     sub_000000014084FD70(&tLocal5, StrGetStringById((unsigned short)sub_000000014084D6C0(nLocal2, nArg3)));
-    sub_000000014040D240(&tLocal5, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+    sub_000000014040D240(&tLocal5, StrGetStringByKey(StringView("newline")));
     sub_000000014040D240(&tLocal5, StrGetStringById((unsigned short)sub_000000014084D660(nLocal2, nArg3)));
     unsigned char nLocal14;
     String_143E5C680(pArg1, &tLocal5, (unsigned long long)Allocator_143E5C680(&nLocal14));
@@ -1949,9 +1704,9 @@ void sub_000000014084A110(void* unit, void* pArg2, Object_14084A110_1* pArg3)
         if (nLocal7)
         {
             void* pLocal10 = pArg3;
-            sub_000000014033D8E0(pLocal10, ((void*(*)(Object_140384160_in4A110))StrGetStringByKey)(Object_140384160_in4A110((void*)"newline")));
+            sub_000000014033D8E0(pLocal10, StrGetStringByKey(StringView("newline")));
             void* pLocal11 = pArg3;
-            sub_000000014033D8E0(pLocal11, ((void*(*)(Object_140384160_in4A110))StrGetStringByKey)(Object_140384160_in4A110((void*)"strchrskm")));
+            sub_000000014033D8E0(pLocal11, StrGetStringByKey(StringView("strchrskm")));
             ((void (*)(unsigned char, void*, void*, void*, int, void*, void*, void*, void*))((void*)((long long*)g_00000001499896F0)[(unsigned int)pLocal5->n10]))(nLocal2, unit, pArg2, pLocal1, nLocal3, &pArg3->n28, &pArg3->n50, &pArg3->n78, &pArg3->n7C);
         }
         if (!nLocal8)
@@ -2118,10 +1873,10 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
 #line 3676 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         D2_ASSERT_TEXT(nLocal4 != 0x1506 && nLocal5 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
         sub_000000014040D240(pArg3, StrGetStringById(nLocal4));
-        sub_000000014040D240(pArg3, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"colon")));
-        sub_000000014040D240(pArg3, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"space")));
+        sub_000000014040D240(pArg3, StrGetStringByKey(StringView("colon")));
+        sub_000000014040D240(pArg3, StrGetStringByKey(StringView("space")));
         sub_000000014040D240(pArg3, StrGetStringById(nLocal5));
-        sub_000000014040D240(pArg3, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D240(pArg3, StrGetStringByKey(StringView("newline")));
         break;
     case 16:
         SKILLDESC_AppendFrameRange(pArg3, 0x10B0, nLocal2, nLocal3);
@@ -2145,7 +1900,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
             sub_0000000140406C30((char*)(&tLocal9), nLocal2);
         }
         sub_000000014040D240(pArg3, &tLocal9);
-        sub_000000014040D2A0(&tLocal9, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D2A0(&tLocal9, StrGetStringByKey(StringView("newline")));
         sub_0000000140406C30((char*)(&tLocal9), nArg9);
         sub_000000014040D240(pArg3, &tLocal9);
         break;
@@ -2212,7 +1967,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
             sub_0000000140406C30((char*)(&tLocal14), nLocal2);
         }
         sub_000000014040D240(pArg3, &tLocal14);
-        sub_000000014040D2A0(&tLocal14, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D2A0(&tLocal14, StrGetStringByKey(StringView("newline")));
         sub_0000000140406C30((char*)(&tLocal14), nArg9);
         sub_000000014040D240(pArg3, &tLocal14);
         break;
@@ -2315,7 +2070,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         {
             sub_000000014040D240(pArg3, StrGetStringById(nLocal4));
             sub_000000014040D240(pArg3, StrGetStringById(nLocal5));
-            sub_000000014040D240(pArg3, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+            sub_000000014040D240(pArg3, StrGetStringByKey(StringView("newline")));
         }
         break;
     case 34:
@@ -2333,12 +2088,12 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
 #line 3879 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         D2_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
         sub_000000014040D240(pArg3, StrGetStringById(nLocal4));
-        sub_000000014040D240(pArg3, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"colon")));
-        sub_000000014040D240(pArg3, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"space")));
+        sub_000000014040D240(pArg3, StrGetStringByKey(StringView("colon")));
+        sub_000000014040D240(pArg3, StrGetStringByKey(StringView("space")));
         Object_14084A5E0_9 tLocal30;
         SKILLDESC_FormatDamageRange(&tLocal30, nLocal2, nLocal3, 0, 0);
         sub_000000014040D240(pArg3, &tLocal30);
-        sub_000000014040D240(pArg3, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D240(pArg3, StrGetStringByKey(StringView("newline")));
         break;
     case 36:
     {
@@ -2381,7 +2136,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
             sub_0000000140406C30((char*)(&tLocal35), nLocal2);
         }
         sub_000000014040D240(pArg3, &tLocal35);
-        sub_000000014040D2A0(&tLocal35, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D2A0(&tLocal35, StrGetStringByKey(StringView("newline")));
         sub_0000000140406C30((char*)(&tLocal35), nArg9);
         sub_000000014040D240(pArg3, &tLocal35);
         break;
@@ -2434,7 +2189,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
             sub_0000000140406C30((char*)(&tLocal41), nLocal2);
         }
         sub_000000014040D240(pArg3, &tLocal41);
-        sub_000000014040D2A0(&tLocal41, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D2A0(&tLocal41, StrGetStringByKey(StringView("newline")));
         sub_0000000140406C30((char*)(&tLocal41), nArg9);
         sub_000000014040D240(pArg3, &tLocal41);
         break;
@@ -2565,10 +2320,10 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
             Object_14084A5E0_12 tLocal46;
         sub_000000014085F530(*(char(*)[0xC8])&tLocal46, (char const*)StrGetStringById(nLocal5), nLocal2);
         sub_000000014040D240(pArg3, StrGetStringById(nLocal4));
-        sub_000000014040D240(pArg3, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"colon")));
-        sub_000000014040D240(pArg3, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"space")));
+        sub_000000014040D240(pArg3, StrGetStringByKey(StringView("colon")));
+        sub_000000014040D240(pArg3, StrGetStringByKey(StringView("space")));
         sub_000000014040D240(pArg3, &tLocal46);
-        sub_000000014040D240(pArg3, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D240(pArg3, StrGetStringByKey(StringView("newline")));
         break;
     }
     case 72:
@@ -2585,9 +2340,9 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         sub_000000014040D240(pArg3, StrGetStringById(0xFA0));
         sub_000000014084E5C0(&tLocal48, nLocal3, 0);
         sub_000000014040D240(pArg3, &tLocal48);
-        sub_000000014040D240(pArg3, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"space")));
+        sub_000000014040D240(pArg3, StrGetStringByKey(StringView("space")));
         sub_000000014040D240(pArg3, StrGetStringById(nLocal4));
-        sub_000000014040D240(pArg3, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D240(pArg3, StrGetStringByKey(StringView("newline")));
         break;
     }
     case 73:
@@ -2604,9 +2359,9 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         sub_000000014040D240(pArg3, StrGetStringById(0xFA0));
         sub_000000014084E5C0(&tLocal50, nLocal3, 0);
         sub_000000014040D240(pArg3, &tLocal50);
-        sub_000000014040D240(pArg3, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"space")));
+        sub_000000014040D240(pArg3, StrGetStringByKey(StringView("space")));
         sub_000000014040D240(pArg3, StrGetStringById(nLocal4));
-        sub_000000014040D240(pArg3, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D240(pArg3, StrGetStringByKey(StringView("newline")));
         break;
     }
     case 74:
@@ -2624,7 +2379,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
             Object_14084A5E0_15 tLocal53;
         sub_000000014085F530(*(char(*)[0xC8])&tLocal53, (char const*)StrGetStringById(nLocal4), nLocal2);
         sub_000000014040D240(pArg3, &tLocal53);
-        sub_000000014040D240(pArg3, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D240(pArg3, StrGetStringByKey(StringView("newline")));
         break;
     }
     case 75:
@@ -2638,7 +2393,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
             Object_14084A5E0_16 tLocal55;
         sub_000000014085F4E0(&tLocal55, StrGetStringById(nLocal4), nLocal2, nLocal3);
         sub_000000014040D240(pArg3, &tLocal55);
-        sub_000000014040D240(pArg3, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D240(pArg3, StrGetStringByKey(StringView("newline")));
         break;
     }
     case 76:
@@ -2654,7 +2409,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
             Object_14084A5E0_17 tLocal59;
         sub_000000014085F430(&tLocal59, pLocal58, pLocal57, nLocal2);
         sub_000000014040D240(pArg3, &tLocal59);
-        sub_000000014040D240(pArg3, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D240(pArg3, StrGetStringByKey(StringView("newline")));
         break;
     }
     case 77:
@@ -2670,7 +2425,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
             Object_14084A5E0_18 tLocal63;
         sub_000000014085F480(&tLocal63, pLocal62, pLocal61, nLocal2, nLocal3);
         sub_000000014040D240(pArg3, &tLocal63);
-        sub_000000014040D240(pArg3, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        sub_000000014040D240(pArg3, StrGetStringByKey(StringView("newline")));
         break;
     }
     case 78:
@@ -3068,7 +2823,7 @@ static void sub_000000014084E960(void* pArg1, unsigned short nArg2, int nArg3, u
             sub_000000014040D240(pArg1, StrGetStringById(0x10AB));
         else
             sub_000000014040D240(pArg1, StrGetStringById(0x10AC));
-        sub_000000014040D240(pArg1, ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"newline")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -3095,7 +2850,7 @@ static void SKILLDESC_AppendFrameRange(void* pArg1, unsigned short nArg2, int nA
         sub_000000014040D240(pArg1, StrGetStringById(nArg2));
         sub_000000014040D240(pArg1, &tLocal5);
         sub_000000014040D240(pArg1, StrGetStringById(0x10AC));
-        sub_000000014040D240(pArg1, ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"newline")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -3126,7 +2881,7 @@ static void* SKILLDESC_AppendScaledRange(void* pArg1, unsigned short nArg2, unsi
         {
             sub_000000014040D240(pArg1, StrGetStringById(nArg3));
         }
-        return sub_000000014040D240(pArg1, ((void*(*)(Object_140384160_SKILLDESC_AppendScaledRange))StrGetStringByKey)(Object_140384160_SKILLDESC_AppendScaledRange((void*)"newline")));
+        return sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -3134,9 +2889,7 @@ static void* SKILLDESC_AppendScaledRange(void* pArg1, unsigned short nArg2, unsi
 static void* sub_000000014084EE90(void* pArg1, unsigned short nArg2)
 {
     sub_000000014040D240(pArg1, StrGetStringById(nArg2));
-    Object_14084EE90 tLocal1;
-    Object_14084EE90* pLocal2 = &tLocal1;
-    return sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal2, (void*)"newline")));
+    return sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
 }
 
 // 0x000000014084EEF0
@@ -3149,9 +2902,7 @@ static void sub_000000014084EEF0(void* pArg1, unsigned short nArg2, int nArg3)
     }
     Object_14084EEF0 tLocal1;
     sub_0000000140381040(&tLocal1, StrGetStringById(nArg2), nArg3);
-    Object_14084EEF0_1 tLocal2;
-    Object_14084EEF0_1* pLocal3 = &tLocal2;
-    sub_000000014040D1B0(&tLocal1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal3, (void*)"newline")));
+    sub_000000014040D1B0(&tLocal1, StrGetStringByKey(StringView("newline")));
     sub_000000014040D240(pArg1, &tLocal1);
 }
 
@@ -3164,9 +2915,7 @@ static void sub_000000014084EFC0(void* pArg1, unsigned short nArg2, int nArg3, u
         sub_000000014084E5C0(&tLocal1, nArg3, nArg4);
         sub_000000014040D240(pArg1, StrGetStringById(nArg2));
         sub_000000014040D240(pArg1, &tLocal1);
-        Object_14084EFC0_1 tLocal2;
-        Object_14084EFC0_1* pLocal3 = &tLocal2;
-        sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal3, (void*)"newline")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -3188,7 +2937,7 @@ static void* SKILLDESC_AppendScaledValue(void* pArg1, unsigned short nArg2, unsi
         {
             sub_000000014040D240(pArg1, StrGetStringById(nArg3));
         }
-        return sub_000000014040D240(pArg1, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+        return sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -3201,9 +2950,7 @@ static void SKILLDESC_AppendLabelDecimal(void* pArg1, unsigned short nArg2, int 
         SKILLDESC_FormatIntOrDecimal(&tLocal1, nArg3, nArg4, nArg5);
         sub_000000014040D240(pArg1, StrGetStringById(nArg2));
         sub_000000014040D240(pArg1, &tLocal1);
-        Object_14084F1E0_1 tLocal2;
-        Object_14084F1E0_1* pLocal3 = &tLocal2;
-        sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal3, (void*)"newline")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -3216,9 +2963,7 @@ static void sub_000000014084F2B0(void* pArg1, unsigned short nArg2, int nArg3, u
         sub_000000014084E5C0(&tLocal1, nArg3, nArg4);
         sub_000000014040D240(pArg1, &tLocal1);
         sub_000000014040D240(pArg1, StrGetStringById(nArg2));
-        Object_14084F2B0_1 tLocal2;
-        Object_14084F2B0_1* pLocal3 = &tLocal2;
-        sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal3, (void*)"newline")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -3232,9 +2977,7 @@ static void sub_000000014084F370(void* pArg1, unsigned short nArg2, unsigned sho
         sub_000000014040D240(pArg1, &tLocal1);
         sub_000000014040D240(pArg1, StrGetStringById(nArg2));
         sub_000000014040D240(pArg1, StrGetStringById(nArg3));
-        Object_14084F370_1 tLocal2;
-        Object_14084F370_1* pLocal3 = &tLocal2;
-        sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal3, (void*)"newline")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -3271,9 +3014,7 @@ static void sub_000000014084F450(void* pArg1, unsigned short nArg2, unsigned sho
         sub_0000000140381040(&tLocal5, &tLocal4, nLocal2, nLocal3);
     }
     sub_000000014040D240(pArg1, &tLocal5);
-    Object_14084F450_3 tLocal7;
-    Object_14084F450_3* pLocal8 = &tLocal7;
-    sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal8, (void*)"newline")));
+    sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
 }
 
 // 0x000000014084F680
@@ -3286,9 +3027,7 @@ static void sub_000000014084F680(void* pArg1, unsigned short nArg2, unsigned sho
         sub_000000014040D240(pArg1, StrGetStringById(nArg2));
         sub_000000014040D240(pArg1, &tLocal1);
         sub_000000014040D240(pArg1, StrGetStringById(nArg3));
-        Object_14084F680_1 tLocal2;
-        Object_14084F680_1* pLocal3 = &tLocal2;
-        sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal3, (void*)"newline")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -3307,9 +3046,7 @@ static void sub_000000014084F760(void* pArg1, unsigned short nArg2, unsigned sho
     sub_000000014040D240(pArg1, &tLocal1);
     if (nArg3 != 0x1506)
         sub_000000014040D240(pArg1, StrGetStringById(nArg3));
-    Object_14084F760_1 tLocal2;
-    Object_14084F760_1* pLocal3 = &tLocal2;
-    sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal3, (void*)"newline")));
+    sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
 }
 
 // 0x000000014084F8B0
@@ -3325,9 +3062,7 @@ static void sub_000000014084F8B0(void* pArg1, unsigned short nArg2, unsigned sho
     sub_000000014040D240(pArg1, StrGetStringById(nArg2));
     sub_000000014040D240(pArg1, StrGetStringById(nArg3));
     sub_000000014040D240(pArg1, &tLocal1);
-    Object_14084F8B0_1 tLocal2;
-    Object_14084F8B0_1* pLocal3 = &tLocal2;
-    sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal3, (void*)"newline")));
+    sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
 }
 
 // 0x000000014084F9E0
@@ -3343,14 +3078,10 @@ static void sub_000000014084F9E0(void* pArg1, unsigned short nArg2, int nArg3, i
     sub_000000014040D240(pArg1, StrGetStringById(nArg2));
     if (nArg6)
     {
-        Object_14084F9E0_1 tLocal2;
-        Object_14084F9E0_1* pLocal3 = &tLocal2;
-        sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal3, (void*)"space")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("space")));
     }
     sub_000000014040D240(pArg1, &tLocal1);
-    Object_14084F9E0_2 tLocal4;
-    Object_14084F9E0_2* pLocal5 = &tLocal4;
-    sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal5, (void*)"newline")));
+    sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
 }
 
 // 0x000000014084FB30
@@ -3364,9 +3095,7 @@ static void sub_000000014084FB30(void* pArg1, unsigned short nArg2, unsigned sho
         sub_000000014040D240(pArg1, &tLocal1);
         sub_000000014040D240(pArg1, StrGetStringById(nArg3));
         sub_000000014040D240(pArg1, StrGetStringById(nArg4));
-        Object_14084FB30_1 tLocal2;
-        Object_14084FB30_1* pLocal3 = &tLocal2;
-        sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal3, (void*)"newline")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -3386,9 +3115,7 @@ static void sub_000000014084FC30(void* pArg1, unsigned short nArg2, int nArg3)
         sub_000000014040D240(pArg1, StrGetStringById(0x10C0));
     else
         sub_000000014040D240(pArg1, StrGetStringById(0x10B6));
-    Object_14084FC30_1 tLocal4;
-    Object_14084FC30_1* pLocal5 = &tLocal4;
-    sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal5, (void*)"newline")));
+    sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
 }
 
 // 0x000000014084FD70
@@ -3426,9 +3153,7 @@ static void sub_000000014084FD70(void* pArg1, void* pArg2)
         sub_000000014040D2D0(&tLocal9, c_str(&tLocal2));
         sub_000000014040D240(pArg1, &tLocal9);
     }
-    Object_14084FD70_2 tLocal10;
-    Object_14084FD70_2* pLocal11 = &tLocal10;
-    sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal11, (void*)"newline")));
+    sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
     FreeBuffer(tLocal2);
     FreeBuffer(*(Buffer*)(&tLocal1));
 }
@@ -3449,9 +3174,7 @@ static void sub_000000014084FF70(void* pArg1, unsigned short nArg2, int nArg3)
         sub_000000014040D240(pArg1, StrGetStringById(0x10C0));
     else
         sub_000000014040D240(pArg1, StrGetStringById(0x10B6));
-    Object_14084FF70_1 tLocal4;
-    Object_14084FF70_1* pLocal5 = &tLocal4;
-    sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal5, (void*)"newline")));
+    sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
 }
 
 // 0x00000001408500B0
@@ -3461,14 +3184,10 @@ static void SKILLDESC_AppendManaValue(void* pArg1, int nArg2)
     sub_000000014084E5C0(&tLocal1, nArg2, 0);
     sub_000000014040D240(pArg1, StrGetStringById(0x5304));
     sub_000000014040D240(pArg1, &tLocal1);
-    Object_1408500B0_1 tLocal2;
-    Object_1408500B0_1* pLocal3 = &tLocal2;
-    sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal3, (void*)"space")));
+    sub_000000014040D240(pArg1, StrGetStringByKey(StringView("space")));
     sub_000000014040D240(pArg1, StrGetStringById(0x5300));
     sub_000000014040D240(pArg1, StrGetStringById(0x5305));
-    Object_1408500B0_2 tLocal4;
-    Object_1408500B0_2* pLocal5 = &tLocal4;
-    sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal5, (void*)"newline")));
+    sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
 }
 
 // 0x00000001408501D0
@@ -5239,7 +4958,7 @@ static void SKILLDESC_AddSummonLife(unsigned char nArg1, void* pArg2, unsigned s
         Object_140857D80_2 tLocal7;
         sub_0000000140381040(&tLocal7, StrGetStringById(nArg3), nLocal6);
         sub_000000014040D240(pArg2, &tLocal7);
-        sub_000000014040D240(pArg2, ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"newline")));
+        sub_000000014040D240(pArg2, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -5257,7 +4976,7 @@ static void SKILLDESC_AddElemRange(void* pArg1, int nArg2, int nArg3, int nArg4,
             sub_000000014084E5C0(&tLocal1, nArg2, 0);
         sub_000000014040D240(pArg1, StrGetStringById(nArg5));
         sub_000000014040D240(pArg1, &tLocal1);
-        sub_000000014040D240(pArg1, ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"newline")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -5299,7 +5018,7 @@ static void SKILLDESC_AddPhysDamage(unsigned char nArg1, void* pArg2, void* pArg
             sub_000000014084E5C0(&tLocal3, nLocal1, 1);
         sub_000000014040D240(pArg3, StrGetStringById(0x10A0));
         sub_000000014040D240(pArg3, &tLocal3);
-        sub_000000014040D240(pArg3, ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"newline")));
+        sub_000000014040D240(pArg3, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -5325,7 +5044,7 @@ static void SKILLDESC_AddElemRatePerSecond(void* pArg1, int nArg2, int nArg3, un
         sub_000000014040D240(pArg1, StrGetStringById(nArg4));
         sub_000000014040D240(pArg1, &tLocal1);
         sub_000000014040D240(pArg1, StrGetStringById(0x10BE));
-        sub_000000014040D240(pArg1, ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"newline")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -5396,27 +5115,17 @@ static void sub_0000000140858920(void* pArg1, unsigned short nArg2, unsigned sho
         if (nArg2 != 0x1506)
         {
             sub_000000014040D240(pArg1, StrGetStringById(nArg2));
-            Object_140858920_1 tLocal2;
-            Object_140858920_1* pLocal3 = &tLocal2;
-            sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal3, (void*)"colon")));
-            Object_140858920_2 tLocal4;
-            Object_140858920_2* pLocal5 = &tLocal4;
-            sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal5, (void*)"space")));
+            sub_000000014040D240(pArg1, StrGetStringByKey(StringView("colon")));
+            sub_000000014040D240(pArg1, StrGetStringByKey(StringView("space")));
         }
         sub_000000014040D240(pArg1, &tLocal1);
         if (nArg6)
         {
-            Object_140858920_3 tLocal6;
-            Object_140858920_3* pLocal7 = &tLocal6;
-            sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal7, (void*)"percent")));
+            sub_000000014040D240(pArg1, StrGetStringByKey(StringView("percent")));
         }
-        Object_140858920_4 tLocal8;
-        Object_140858920_4* pLocal9 = &tLocal8;
-        sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal9, (void*)"space")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("space")));
         sub_000000014040D240(pArg1, StrGetStringById(nArg3));
-        Object_140858920_5 tLocal10;
-        Object_140858920_5* pLocal11 = &tLocal10;
-        sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal11, (void*)"newline")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -5430,26 +5139,16 @@ static void sub_0000000140858B10(void* pArg1, unsigned short nArg2, unsigned sho
         Object_140858B10 tLocal1;
         SKILLDESC_FormatSignedDecimal(&tLocal1, nArg4, nArg5, nArg6);
         sub_000000014040D240(pArg1, StrGetStringById(nArg2));
-        Object_140858B10_1 tLocal2;
-        Object_140858B10_1* pLocal3 = &tLocal2;
-        sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal3, (void*)"colon")));
-        Object_140858B10_2 tLocal4;
-        Object_140858B10_2* pLocal5 = &tLocal4;
-        sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal5, (void*)"space")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("colon")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("space")));
         sub_000000014040D240(pArg1, &tLocal1);
         if (nArg7)
         {
-            Object_140858B10_3 tLocal6;
-            Object_140858B10_3* pLocal7 = &tLocal6;
-            sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal7, (void*)"percent")));
+            sub_000000014040D240(pArg1, StrGetStringByKey(StringView("percent")));
         }
-        Object_140858B10_4 tLocal8;
-        Object_140858B10_4* pLocal9 = &tLocal8;
-        sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal9, (void*)"space")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("space")));
         sub_000000014040D240(pArg1, StrGetStringById(nArg3));
-        Object_140858B10_5 tLocal10;
-        Object_140858B10_5* pLocal11 = &tLocal10;
-        sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal11, (void*)"newline")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -5461,17 +5160,17 @@ static void sub_0000000140858D10(void* pArg1, unsigned short nArg2, unsigned sho
     if (nArg4 != 0 && nArg5 > 0)
     {
         sub_000000014040D240(pArg1, StrGetStringById(nArg2));
-        sub_000000014040D240(pArg1, ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"colon")));
-        sub_000000014040D240(pArg1, ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"space")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("colon")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("space")));
         Object_140858D10 tLocal1;
         sub_000000014084E5C0(&tLocal1, nArg4, nArg6);
         sub_000000014040D240(pArg1, &tLocal1);
         sub_000000014040D240(pArg1, StrGetStringById(0xFA0));
         sub_000000014084E5C0(&tLocal1, nArg5, 0);
         sub_000000014040D240(pArg1, &tLocal1);
-        sub_000000014040D240(pArg1, ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"space")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("space")));
         sub_000000014040D240(pArg1, StrGetStringById(nArg3));
-        sub_000000014040D240(pArg1, ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"newline")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -5481,16 +5180,10 @@ static void* sub_0000000140858F10(void* pArg1, unsigned short nArg2, unsigned sh
     if (nArg2 != 0x1506 && nArg3 != 0x1506)
     {
         sub_000000014040D240(pArg1, StrGetStringById(nArg2));
-        Object_140858F10 tLocal1;
-        Object_140858F10* pLocal2 = &tLocal1;
-        sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal2, (void*)"colon")));
-        Object_140858F10_1 tLocal3;
-        Object_140858F10_1* pLocal4 = &tLocal3;
-        sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal4, (void*)"space")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("colon")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("space")));
         sub_000000014040D240(pArg1, StrGetStringById(nArg3));
-        Object_140858F10_2 tLocal5;
-        Object_140858F10_2* pLocal6 = &tLocal5;
-        return sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal6, (void*)"newline")));
+        return sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -5502,26 +5195,16 @@ static void sub_0000000140859030(void* pArg1, unsigned short nArg2, unsigned sho
         Object_140859030 tLocal1;
         sub_000000014084E5C0(&tLocal1, nArg4, nArg5);
         sub_000000014040D240(pArg1, StrGetStringById(nArg2));
-        Object_140859030_1 tLocal2;
-        Object_140859030_1* pLocal3 = &tLocal2;
-        sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal3, (void*)"colon")));
-        Object_140859030_2 tLocal4;
-        Object_140859030_2* pLocal5 = &tLocal4;
-        sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal5, (void*)"space")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("colon")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("space")));
         sub_000000014040D240(pArg1, StrGetStringById(nArg3));
-        Object_140859030_3 tLocal6;
-        Object_140859030_3* pLocal7 = &tLocal6;
-        sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal7, (void*)"space")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("space")));
         sub_000000014040D240(pArg1, &tLocal1);
         if (nArg6)
         {
-            Object_140859030_4 tLocal8;
-            Object_140859030_4* pLocal9 = &tLocal8;
-            sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal9, (void*)"percent")));
+            sub_000000014040D240(pArg1, StrGetStringByKey(StringView("percent")));
         }
-        Object_140859030_5 tLocal10;
-        Object_140859030_5* pLocal11 = &tLocal10;
-        sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal11, (void*)"newline")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -5551,9 +5234,7 @@ static void sub_0000000140859220(void* pArg1, unsigned short nArg2, unsigned sho
     Object_140859220_2 tLocal7;
     ((int(*)(void*, void*, void*, int, int))sub_000000014085F480)(&tLocal7, &tLocal4, StrGetStringById(nArg3), nLocal2, nLocal3);
     sub_000000014040D240(pArg1, &tLocal7);
-    Object_140859220_3 tLocal8;
-    Object_140859220_3* pLocal9 = &tLocal8;
-    sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal9, (void*)"newline")));
+    sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
 }
 
 // 0x0000000140859410
@@ -5564,9 +5245,7 @@ static void sub_0000000140859410(void* pArg1, unsigned short nArg2, int nArg3)
         Object_140859410 tLocal1;
         sub_0000000140381040(&tLocal1, StrGetStringById(nArg2), nArg3);
         sub_000000014040D240(pArg1, &tLocal1);
-        Object_140859410_1 tLocal2;
-        Object_140859410_1* pLocal3 = &tLocal2;
-        sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal3, (void*)"newline")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -5633,7 +5312,7 @@ static void sub_00000001408597A0(UNIT* pArg1, void* pArg2, int nArg3, D2SkillsTx
     Object_1408597A0_3 tLocal9;
     sub_0000000140381040(&tLocal9, StrGetStringById(nArg5), nLocal7, nLocal8);
     sub_000000014040D240(pArg2, &tLocal9);
-    sub_000000014040D240(pArg2, ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"newline")));
+    sub_000000014040D240(pArg2, StrGetStringByKey(StringView("newline")));
 }
 
 // 0x0000000140859960
@@ -5643,9 +5322,7 @@ static void* SKILLDESC_AddNextLevelParam(unsigned char nArg1, void* pArg2, int n
     {
         sub_000000014084F2B0(pArg2, 0x10D5, sub_0000000140860C00(nArg1, nArg3, nArg4 - 1), 0);
         sub_000000014040D240(pArg2, StrGetStringById(0x110D));
-        Object_140859960 tLocal2;
-        void* pLocal1 = &tLocal2;
-        return sub_000000014040D240(pArg2, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal1, (void*)"newline")));
+        return sub_000000014040D240(pArg2, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -5722,7 +5399,7 @@ static void sub_0000000140859B80(void* pArg1, void* pArg2, int nArg3, Object_140
     Object_140859B80_3 tLocal15;
     ((int(*)(char (&)[256], const char*, ...))sub_0000000140381040)(*(char(*)[0x100])&tLocal15, (char const*)StrGetStringById(nArg5), nLocal8, nLocal9);
     sub_000000014040D240(pArg2, &tLocal15);
-    sub_000000014040D240(pArg2, ((void*(*)(Object_140384160_in4A110))StrGetStringByKey)(Object_140384160_in4A110((void*)"newline")));
+    sub_000000014040D240(pArg2, ((void*(*)(Object_140384160_in4A110))(void*(*)(void*))StrGetStringByKey)(Object_140384160_in4A110((void*)"newline")));
 }
 
 // 0x0000000140859FB0
@@ -5748,8 +5425,8 @@ static void* sub_0000000140859FB0(void* pArg1, void* pArg2, int nArg3, unsigned 
     }
     unsigned long long nLocal5 = strlen((const char*)pArg1);
     bcSPrintf(&((Object_140859FB0_1*)((char*)pArg1 + nLocal5))->n00, (void*)(0x800 - nLocal5), StrGetStringById(nArg4), nLocal1);
-    sub_000000014040D240(pArg1, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
-    return sub_000000014040D240(pArg1, ((void*(*)(Object_140384160_in485D0))StrGetStringByKey)(Object_140384160_in485D0((void*)"newline")));
+    sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
+    return sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
 }
 
 // 0x000000014085A120
@@ -5772,9 +5449,7 @@ static void sub_000000014085A120(UNIT* pArg1, UNIT* pArg2, Object_14085A120* pAr
         {
             if (pLocal1->n18 == 0 && pLocal1->n1C)
             {
-                Object_14085A120_4 tLocal12;
-                Object_14085A120_4* pLocal13 = &tLocal12;
-                void* pLocal14 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal13, (void*)"newline"));
+                void* pLocal14 = StrGetStringByKey(StringView("newline"));
                 void* pLocal15 = (void*)(unsigned long long)(unsigned int)sub_0000000140860BB0(pLocal2);
                 void* pLocal16 = sub_0000000140860B90(pLocal2);
                 bcStrCat(pLocal16, pLocal15, pLocal14);
@@ -5796,9 +5471,7 @@ static void sub_000000014085A120(UNIT* pArg1, UNIT* pArg2, Object_14085A120* pAr
                     void* pLocal24 = (void*)(unsigned long long)(unsigned int)sub_0000000140860BB0(pLocal2);
                     void* pLocal25 = sub_0000000140860B90(pLocal2);
                     bcStrCat(pLocal25, pLocal24, &tLocal23);
-                    Object_14085A120_6 tLocal26;
-                    Object_14085A120_6* pLocal27 = &tLocal26;
-                    void* pLocal28 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal27, (void*)"newline"));
+                    void* pLocal28 = StrGetStringByKey(StringView("newline"));
                     void* pLocal29 = (void*)(unsigned long long)(unsigned int)sub_0000000140860BB0(pLocal2);
                     void* pLocal30 = sub_0000000140860B90(pLocal2);
                     bcStrCat(pLocal30, pLocal29, pLocal28);
@@ -5809,9 +5482,7 @@ static void sub_000000014085A120(UNIT* pArg1, UNIT* pArg2, Object_14085A120* pAr
             void* pLocal32 = (void*)(unsigned long long)(unsigned int)sub_0000000140860BB0(pLocal2);
             void* pLocal33 = sub_0000000140860B90(pLocal2);
             bcStrCat(pLocal33, pLocal32, &tLocal31);
-            Object_14085A120_8 tLocal34;
-            Object_14085A120_8* pLocal35 = &tLocal34;
-            void* pLocal36 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal35, (void*)"newline"));
+            void* pLocal36 = StrGetStringByKey(StringView("newline"));
             void* pLocal37 = (void*)(unsigned long long)(unsigned int)sub_0000000140860BB0(pLocal2);
             void* pLocal38 = sub_0000000140860B90(pLocal2);
             bcStrCat(pLocal38, pLocal37, pLocal36);
@@ -5822,9 +5493,7 @@ static void sub_000000014085A120(UNIT* pArg1, UNIT* pArg2, Object_14085A120* pAr
             ++pLocal1->n18;
             if (pLocal1->n18 < pLocal1->n14)
             {
-                Object_14085A120_10 tLocal42;
-                Object_14085A120_10* pLocal43 = &tLocal42;
-                void* pLocal44 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal43, (void*)"newline"));
+                void* pLocal44 = StrGetStringByKey(StringView("newline"));
                 void* pLocal45 = (void*)(unsigned long long)(unsigned int)sub_0000000140860BB0(pLocal2);
                 void* pLocal46 = sub_0000000140860B90(pLocal2);
                 bcStrCat(pLocal46, pLocal45, pLocal44);
@@ -5856,9 +5525,7 @@ static void sub_000000014085A630(void* pArg1, void* pArg2, D2SkillsTxt* pArg3, u
     if (tLocal3.n18 <= 0 && nArg5 != 0x1506)
     {
         sub_000000014040D240(pArg1, StrGetStringById(nArg5));
-        Object_14085A630_3 tLocal5;
-        void* pLocal4 = &tLocal5;
-        sub_000000014040D240(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal4, (void*)"newline")));
+        sub_000000014040D240(pArg1, StrGetStringByKey(StringView("newline")));
     }
     sub_000000014085FAF0((Object_14085FAF0*)(&tLocal3));
 }

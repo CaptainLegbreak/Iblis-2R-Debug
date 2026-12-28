@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <stdarg.h>
 #include "D2UI/UISystem.h"
+#include "D2UI/Widgets.h"
 #include "D2Assert.h"
 #include "D2Client/CorePrivate.h"
 
@@ -20,11 +21,9 @@ struct Object_140356B90;
 struct Object_1404873C0;
 struct Object_1404873C0_1;
 struct Object_1404873C0_2;
-struct Object_140487CB0;
 struct Object_1404884E0;
 struct Object_140488790;
 struct Object_140488860;
-struct Object_1415B00B0;
 struct sub_0000000149D56C18_Static;
 
 
@@ -44,12 +43,6 @@ struct Object_1404873C0_1
 struct Object_1404873C0_2
 {
     void* _unk0x00[2];
-};
-struct Object_140487CB0
-{
-    char _unk0x00[0x88];
-    int n88;                                // 0x88
-    int n8C;                                // 0x8C
 };
 struct Object_1404884E0
 {
@@ -217,10 +210,10 @@ void* sub_0000000140487BC0()
 }
 
 // 0x0000000140487CB0
-void sub_0000000140487CB0(Object_140487CB0* pArg1)
+void sub_0000000140487CB0(ProgressionVideoHelperWidget* pThis)
 {
-    pArg1->n88 = 0;
-    if (pArg1->n8C == 5 && sub_000000014036B040())
+    pThis->n88 = 0;
+    if (pThis->n8C == 5 && sub_000000014036B040())
     {
         Object_140356B90 tLocal1;
         void* pLocal2 = ((void*(*)(void*, D2UINameStrc, D2UINameStrc))sub_0000000140355A80)(&tLocal1, D2UINameStrc("PanelManager", 12), D2UINameStrc("OpenExclusivePanel", 18));
@@ -228,7 +221,7 @@ void sub_0000000140487CB0(Object_140487CB0* pArg1)
         sub_0000000140356B90(&tLocal1);
         return;
     }
-    if (pArg1->n8C == 7)
+    if (pThis->n8C == 7)
     {
         Object_140356B90 tLocal3;
         void* pLocal4 = ((void*(*)(void*, D2UINameStrc, D2UINameStrc))sub_0000000140355A80)(&tLocal3, D2UINameStrc("PanelManager", 12), D2UINameStrc("OpenExclusivePanel", 18));
@@ -300,13 +293,13 @@ bool sub_00000001404886E0(void* pArg1, void* pArg2, void* pArg3, unsigned char n
 }
 
 // 0x0000000140488790
-void* Object_140488A50(Object_140488790* pArg1, void* pArg2, void* pArg3)
+void* Object_140488A50(ProgressionVideoHelperWidget* pThis, void* pArg2, void* pArg3)
 {
-    Base_14064A530((Object_1415B00B0*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_0000000145BF1FF8;
-    pArg1->n88 = 0;
-    pArg1->n8C = 0;
-    return pArg1;
+    Base_14064A530(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_0000000145BF1FF8;
+    pThis->n88 = 0;
+    pThis->n8C = 0;
+    return (Object_140488790*)pThis;
 }
 
 // 0x0000000140488860

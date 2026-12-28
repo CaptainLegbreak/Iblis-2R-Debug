@@ -89,7 +89,6 @@ struct Object_143ECB6B0;
 struct Object_143F997B0;
 struct VideoDecoder;
 struct VideoReader;
-struct sub_0000000142E707A0_Record;
 
 
 struct Object_143EC8070

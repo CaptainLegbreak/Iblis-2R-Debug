@@ -287,3 +287,13 @@
 - `g = !g` with an unsigned char is `g = !g ? 1 : 0` in C++17. `x->p00->p18(&x->p00)` is a virtual call. A record passed by value through a cast makes a copy.
 - The judge tells overloads apart only by a class in the first parameter. Two that differ in a basic type (int, unsigned short), in `&&`, or the plain and placement `operator new`,
   can't both be marked in one file. That is why some functions stay out. Changing the judge is the owner's call.
+
+## Blizzard's widget classes (28 Dec 2026)
+
+- Every widget class registers itself with TypeDesc: name, base, and each layout setting's name, type and offset. All 226 classes, 40 plain structs and 39 enums are in refs/widgets and D2UI/Widgets.h.
+  Sizes come from the functions that make an object, and the header's classes have exactly those sizes. Members are m_ plus the setting's name: 22 asserts name a registered member that way and none differs.
+- 812 functions of D2Client's files take the class now. It comes from the virtual tables and from who passes `this` on; of 2,432 functions of the program tied to a class so, none reads past its end.
+- Members nobody registers or asserts are still pXX, nXX. An `unsigned char nXX` whose address alone is taken is the start of something bigger. An enum's texts are what layout files say, not always the C++ name.
+- StringView: 697 calls with a text in D2Client's files. The program stores the temporary's address first, which MSVC does only for a conversion that is written out, not for an implicit one.
+- Private versions `X_in12345` in D2Client: 260 left of 307. All 8,155 functions equal; ReleaseAssert still 1,534 from the files.
+- Not done: the virtual functions. Calls still go through `((Interface_X*)pThis)->vf24()`.

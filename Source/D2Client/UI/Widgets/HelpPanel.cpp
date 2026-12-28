@@ -5,7 +5,9 @@
 #include <intrin.h>
 #include "D2Assert.h"
 #include "D2UI/UISystem.h"
+#include "D2UI/Widgets.h"
 #include "intrin.h"
+#include "D2R/StringView.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
@@ -25,14 +27,12 @@
 
 struct Buffer;
 struct D2AssertSite;
-struct D2RLoadingStrc;
 struct EnumType_0000000140122310;
 struct Interface_143F0E9B0;
 struct Interface_143F0E9B0_1;
 struct Object_14033E540;
 struct Object_140355A80;
 struct Object_140356B90;
-struct Object_140384160_in0E9B0;
 struct Object_14041E570;
 struct Object_14041E570_1;
 struct Object_14041E630;
@@ -45,7 +45,6 @@ struct Object_1415B0AE0;
 struct Object_1415B5BF0;
 struct Object_1415D8460_1;
 struct Object_142A47E70;
-struct Object_143F0D9C0;
 struct Object_143F0E9B0;
 struct Object_143F0E9B0_10;
 struct Object_143F0E9B0_11;
@@ -73,14 +72,12 @@ struct Object_143F0E9B0_30;
 struct Object_143F0E9B0_31;
 struct Object_143F0E9B0_32;
 struct Object_143F0E9B0_33;
-struct Object_143F0E9B0_3;
 struct Object_143F0E9B0_4;
 struct Object_143F0E9B0_5;
 struct Object_143F0E9B0_6;
 struct Object_143F0E9B0_7;
 struct Object_143F0E9B0_8;
 struct Object_143F0E9B0_9;
-struct Object_143F0F810;
 struct Object_143F0FA80;
 struct Object_143F0FA80_1;
 struct Object_143F0FA80_2;
@@ -94,7 +91,6 @@ struct Object_143F112A0;
 struct Object_143F115A0;
 struct TypeField;
 struct VerifySite;
-struct Widget;
 struct sub_00000001403C03E0_Pair;
 
 
@@ -126,12 +122,6 @@ struct Interface_143F0E9B0_1
 struct Object_140356B90
 {
     char _unk0x00[0x120];
-};
-struct Object_140384160_in0E9B0
-{
-    Object_140384160_in0E9B0(void*);   // 0x0000000140384160
-    Object_140384160_in0E9B0(const Object_140384160_in0E9B0&);
-    void* _unk0x00[2];
 };
 struct Object_1415B0AE0
 {
@@ -173,64 +163,6 @@ struct Object_1415B5BF0
     unsigned char n19F00;                   // 0x19F00
     char _unk0x19F01[0x2DEF];
     unsigned char n1CCF0;                   // 0x1CCF0
-    unsigned char n1CCF1;                   // 0x1CCF1
-    char _unk0x1CCF2[0x6];
-    unsigned char n1CCF8;                   // 0x1CCF8
-    char _unk0x1CCF9[0x27];
-    unsigned char n1CD20;                   // 0x1CD20
-    char _unk0x1CD21[0x27];
-    unsigned char n1CD48;                   // 0x1CD48
-    char _unk0x1CD49[0x27];
-    unsigned char n1CD70;                   // 0x1CD70
-    char _unk0x1CD71[0x27];
-    unsigned char n1CD98;                   // 0x1CD98
-    char _unk0x1CD99[0x27];
-    unsigned char n1CDC0;                   // 0x1CDC0
-    char _unk0x1CDC1[0x27];
-    unsigned char n1CDE8;                   // 0x1CDE8
-    char _unk0x1CDE9[0x27];
-    unsigned char n1CE10;                   // 0x1CE10
-    char _unk0x1CE11[0x27];
-    unsigned char n1CE38;                   // 0x1CE38
-    char _unk0x1CE39[0x27];
-    unsigned char n1CE60;                   // 0x1CE60
-    char _unk0x1CE61[0x27];
-    unsigned char n1CE88;                   // 0x1CE88
-    char _unk0x1CE89[0x27];
-    unsigned char n1CEB0;                   // 0x1CEB0
-    char _unk0x1CEB1[0x27];
-    unsigned char n1CED8;                   // 0x1CED8
-    char _unk0x1CED9[0x27];
-    unsigned char n1CF00;                   // 0x1CF00
-    char _unk0x1CF01[0x27];
-    unsigned char n1CF28;                   // 0x1CF28
-    char _unk0x1CF29[0x27];
-    unsigned char n1CF50;                   // 0x1CF50
-};
-struct Object_143F0D9C0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x168];
-    unsigned char n170;                     // 0x170
-    char _unk0x171[0x2DEF];
-    unsigned char n2F60;                    // 0x2F60
-    char _unk0x2F61[0x2E0F];
-    unsigned char n5D70;                    // 0x5D70
-    char _unk0x5D71[0x2DEF];
-    unsigned char n8B60;                    // 0x8B60
-    char _unk0x8B61[0x2DEF];
-    unsigned char nB950;                    // 0xB950
-    char _unk0xB951[0x2DEF];
-    unsigned char nE740;                    // 0xE740
-    char _unk0xE741[0x2DEF];
-    unsigned char n11530;                   // 0x11530
-    char _unk0x11531[0x2DEF];
-    unsigned char n14320;                   // 0x14320
-    char _unk0x14321[0x2DEF];
-    unsigned char n17110;                   // 0x17110
-    char _unk0x17111[0x2DEF];
-    unsigned char n19F00;                   // 0x19F00
-    char _unk0x19F01[0x2DF0];
     unsigned char n1CCF1;                   // 0x1CCF1
     char _unk0x1CCF2[0x6];
     unsigned char n1CCF8;                   // 0x1CCF8
@@ -368,74 +300,6 @@ struct Object_143F0E9B0_29
 {
     void* _unk0x00[2];
 };
-struct Object_143F0E9B0_3
-{
-    char _unk0x00[0x168];
-    int n168;                           // 0x168
-    int n16C;                           // 0x16C
-    unsigned char n170;                 // 0x170
-    char _unk0x171[0x2DEF];
-    unsigned char n2F60;                // 0x2F60
-    char _unk0x2F61[0x2DEF];
-    int n5D50;                          // 0x5D50
-    int n5D54;                          // 0x5D54
-    int n5D58;                          // 0x5D58
-    int n5D5C;                          // 0x5D5C
-    int n5D60;                          // 0x5D60
-    int n5D64;                          // 0x5D64
-    int n5D68;                          // 0x5D68
-    int n5D6C;                          // 0x5D6C
-    unsigned char n5D70;                // 0x5D70
-    char _unk0x5D71[0x2DEF];
-    unsigned char n8B60;                // 0x8B60
-    char _unk0x8B61[0x2DEF];
-    unsigned char nB950;                // 0xB950
-    char _unk0xB951[0x2DEF];
-    unsigned char nE740;                // 0xE740
-    char _unk0xE741[0x2DEF];
-    unsigned char n11530;               // 0x11530
-    char _unk0x11531[0x2DEF];
-    unsigned char n14320;               // 0x14320
-    char _unk0x14321[0x2DEF];
-    unsigned char n17110;               // 0x17110
-    char _unk0x17111[0x2DEF];
-    unsigned char n19F00;               // 0x19F00
-    char _unk0x19F01[0x2DEF];
-    unsigned char n1CCF0;               // 0x1CCF0
-    unsigned char n1CCF1;               // 0x1CCF1
-    char _unk0x1CCF2[0x6];
-    unsigned char n1CCF8;               // 0x1CCF8
-    char _unk0x1CCF9[0x27];
-    unsigned char n1CD20;               // 0x1CD20
-    char _unk0x1CD21[0x27];
-    unsigned char n1CD48;               // 0x1CD48
-    char _unk0x1CD49[0x27];
-    unsigned char n1CD70;               // 0x1CD70
-    char _unk0x1CD71[0x27];
-    unsigned char n1CD98;               // 0x1CD98
-    char _unk0x1CD99[0x27];
-    unsigned char n1CDC0;               // 0x1CDC0
-    char _unk0x1CDC1[0x27];
-    unsigned char n1CDE8;               // 0x1CDE8
-    char _unk0x1CDE9[0x27];
-    unsigned char n1CE10;               // 0x1CE10
-    char _unk0x1CE11[0x27];
-    unsigned char n1CE38;               // 0x1CE38
-    char _unk0x1CE39[0x27];
-    unsigned char n1CE60;               // 0x1CE60
-    char _unk0x1CE61[0x27];
-    unsigned char n1CE88;               // 0x1CE88
-    char _unk0x1CE89[0x27];
-    unsigned char n1CEB0;               // 0x1CEB0
-    char _unk0x1CEB1[0x27];
-    unsigned char n1CED8;               // 0x1CED8
-    char _unk0x1CED9[0x27];
-    unsigned char n1CF00;               // 0x1CF00
-    char _unk0x1CF01[0x27];
-    unsigned char n1CF28;               // 0x1CF28
-    char _unk0x1CF29[0x27];
-    unsigned char n1CF50;               // 0x1CF50
-};
 struct Object_143F0E9B0_30
 {
     long long _unk0x00[6];
@@ -478,12 +342,6 @@ struct Object_143F0E9B0_8
 struct Object_143F0E9B0_9
 {
     void* _unk0x00[2];
-};
-struct Object_143F0F810
-{
-    char _unk0x00[0x1CCF0];
-    unsigned char n1CCF0;                   // 0x1CCF0
-    unsigned char n1CCF1;                   // 0x1CCF1
 };
 struct Object_143F0FA80
 {
@@ -566,14 +424,6 @@ struct VerifySite
     const char* szExpression;
     unsigned char nKind;
 };
-struct Widget
-{
-
-
-    void OnMessage(void*);   // 0x00000001415B04B0
-    void Draw_1415B0380();   // 0x00000001415B0380
-    void* GetBoundingRectOfChildren(void*);   // 0x00000001415B0740
-};
 struct sub_00000001403C03E0_Pair
 {
     void* Make(void*);   // 0x00000001403C03E0
@@ -616,41 +466,41 @@ void sub_0000000143F0D680()
 }
 
 // 0x0000000143F0D9C0
-float sub_0000000143F0D9C0(Object_143F0D9C0* pArg1)
+float sub_0000000143F0D9C0(HelpPanel* pThis)
 {
-    pArg1->p00 = g_00000001489BCCB0;
-    if (pArg1->n1CCF1)
+    (void*&)pThis->pVTable = g_00000001489BCCB0;
+    if (pThis->n1CCF1)
     {
         sub_0000000140513140(sub_0000000140512880());
-        pArg1->n1CCF1 = 0;
+        pThis->n1CCF1 = 0;
     }
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->n1CF50));
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->n1CF28));
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->n1CF00));
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->n1CED8));
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->n1CEB0));
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->n1CE88));
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->n1CE60));
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->n1CE38));
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->n1CE10));
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->n1CDE8));
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->n1CDC0));
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->n1CD98));
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->n1CD70));
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->n1CD48));
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->n1CD20));
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->n1CCF8));
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)(&pArg1->n19F00, 168, 70, (void(*)(void*))sub_0000000143F11310);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)(&pArg1->n17110, 168, 70, (void(*)(void*))sub_0000000143F11310);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)(&pArg1->n14320, 168, 70, (void(*)(void*))sub_0000000143F11310);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)(&pArg1->n11530, 168, 70, (void(*)(void*))sub_0000000143F11310);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)(&pArg1->nE740, 168, 70, (void(*)(void*))sub_0000000143F11310);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)(&pArg1->nB950, 168, 70, (void(*)(void*))sub_0000000143F11310);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)(&pArg1->n8B60, 168, 70, (void(*)(void*))sub_0000000143F11310);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)(&pArg1->n5D70, 168, 70, (void(*)(void*))sub_0000000143F11310);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)(&pArg1->n2F60, 168, 70, (void(*)(void*))sub_0000000143F11310);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)(&pArg1->n170, 168, 70, (void(*)(void*))sub_0000000143F11310);
-    return sub_00000001415B5CC0(pArg1);
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->m_controllerSwitchHandheldString.pData));
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->m_controllerSwitchSingleString.pData));
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->m_controllerSwitchDualString.pData));
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->m_controllerSwitchFullString.pData));
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->m_controllerDualsenseString.pData));
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->m_controllerDualshock4String.pData));
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->m_controllerXboxSeriesXString.pData));
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->m_controllerXboxString.pData));
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->m_controllerSwitchHandheldFilename.pData));
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->m_controllerSwitchSingleFilename.pData));
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->m_controllerSwitchDualFilename.pData));
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->m_controllerSwitchFullFilename.pData));
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->m_controllerDualsenseFilename.pData));
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->m_controllerDualshock4Filename.pData));
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->m_controllerXboxSeriesXFilename.pData));
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->m_controllerXboxFilename.pData));
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)((unsigned char*)&pThis->m_childFormatsSwitchHandheld, 168, 70, (void(*)(void*))sub_0000000143F11310);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)((unsigned char*)&pThis->m_childFormatsSwitchSingleJoyCon, 168, 70, (void(*)(void*))sub_0000000143F11310);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)((unsigned char*)&pThis->m_childFormatsSwitchDualJoyCon, 168, 70, (void(*)(void*))sub_0000000143F11310);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)((unsigned char*)&pThis->m_childFormatsSwitchFullkey, 168, 70, (void(*)(void*))sub_0000000143F11310);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)((unsigned char*)&pThis->m_childFormatsDualsense, 168, 70, (void(*)(void*))sub_0000000143F11310);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)((unsigned char*)&pThis->m_childFormatsDualshock4, 168, 70, (void(*)(void*))sub_0000000143F11310);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)((unsigned char*)&pThis->m_childFormatsXboxSeriesX, 168, 70, (void(*)(void*))sub_0000000143F11310);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)((unsigned char*)&pThis->m_childFormatsXbox, 168, 70, (void(*)(void*))sub_0000000143F11310);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)((unsigned char*)&pThis->m_childFormats640, 168, 70, (void(*)(void*))sub_0000000143F11310);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)((unsigned char*)&pThis->m_childFormats, 168, 70, (void(*)(void*))sub_0000000143F11310);
+    return sub_00000001415B5CC0(pThis);
 }
 
 // 0x0000000143F0DCC0
@@ -692,19 +542,19 @@ void* sub_0000000143F0DCC0()
 }
 
 // 0x0000000143F0E9B0
-void sub_0000000143F0E9B0(Object_143F0E9B0_3* pArg1)
+void sub_0000000143F0E9B0(HelpPanel* pThis)
 {
     Object_143F0E9B0_1 tLocal2;
     void* pLocal1 = ((void*(*)(Object_140355A80*, Object_143F0E9B0, Object_143F0E9B0))sub_0000000140355A80)((Object_140355A80*)(&tLocal2), (const Object_143F0E9B0&)By_0E9B0::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), (const Object_143F0E9B0&)By_0E9B0::sub_000000014035B680_Arg((void*)"OpenPanel", (void*)9));
     UISystem::Broadcast((Object_14158E890_2*)sub_0000000140390D80(pLocal1, (void*)"HelpPanelBackground"));
     ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal2));
-    pArg1->n1CCF0 = !sub_00000001404032B0(20) ? 1 : 0;
+    pThis->n1CCF0 = !sub_00000001404032B0(20) ? 1 : 0;
     ((void(*)(int, unsigned char))sub_00000001404035B0)(20, 0);
     sub_00000001404035E0(9, 0);
-    if (!pArg1->n1CCF1)
+    if (!pThis->n1CCF1)
     {
         sub_0000000140513110((Object_140513110*)sub_0000000140512880());
-        pArg1->n1CCF1 = 1;
+        pThis->n1CCF1 = 1;
     }
     void* pLocal3 = 0;
     int nLocal4 = 0;
@@ -720,75 +570,75 @@ void sub_0000000143F0E9B0(Object_143F0E9B0_3* pArg1)
         {
         case 2:
         {
-            pLocal3 = &pArg1->nB950;
-            nLocal4 = pArg1->n5D58;
-            Erase(&tLocal6, &pArg1->n1CD48);
-            Erase(&tLocal7, &pArg1->n1CE88);
+            pLocal3 = (unsigned char*)&pThis->m_childFormatsDualshock4;
+            nLocal4 = (int)pThis->m_childFormatsDualshock4Count;
+            Erase(&tLocal6, &pThis->m_controllerDualshock4Filename.pData);
+            Erase(&tLocal7, &pThis->m_controllerDualshock4String.pData);
             break;
         }
         case 3:
         {
-            pLocal3 = &pArg1->nE740;
-            nLocal4 = pArg1->n5D5C;
-            Erase(&tLocal6, &pArg1->n1CD70);
-            Erase(&tLocal7, &pArg1->n1CEB0);
+            pLocal3 = (unsigned char*)&pThis->m_childFormatsDualsense;
+            nLocal4 = (int)pThis->m_childFormatsDualsenseCount;
+            Erase(&tLocal6, &pThis->m_controllerDualsenseFilename.pData);
+            Erase(&tLocal7, &pThis->m_controllerDualsenseString.pData);
             break;
         }
         case 4:
         {
-            pLocal3 = &pArg1->n11530;
-            nLocal4 = pArg1->n5D60;
-            Erase(&tLocal6, &pArg1->n1CD98);
-            Erase(&tLocal7, &pArg1->n1CED8);
+            pLocal3 = (unsigned char*)&pThis->m_childFormatsSwitchFullkey;
+            nLocal4 = (int)pThis->m_childFormatsSwitchFullkeyCount;
+            Erase(&tLocal6, &pThis->m_controllerSwitchFullFilename.pData);
+            Erase(&tLocal7, &pThis->m_controllerSwitchFullString.pData);
             break;
         }
         case 5:
         {
-            pLocal3 = &pArg1->n14320;
-            nLocal4 = pArg1->n5D64;
-            Erase(&tLocal6, &pArg1->n1CDC0);
-            Erase(&tLocal7, &pArg1->n1CF00);
+            pLocal3 = (unsigned char*)&pThis->m_childFormatsSwitchDualJoyCon;
+            nLocal4 = (int)pThis->m_childFormatsSwitchDualJoyConCount;
+            Erase(&tLocal6, &pThis->m_controllerSwitchDualFilename.pData);
+            Erase(&tLocal7, &pThis->m_controllerSwitchDualString.pData);
             break;
         }
         case 6:
         {
-            pLocal3 = &pArg1->n17110;
-            nLocal4 = pArg1->n5D68;
-            Erase(&tLocal6, &pArg1->n1CDE8);
-            Erase(&tLocal7, &pArg1->n1CF28);
+            pLocal3 = (unsigned char*)&pThis->m_childFormatsSwitchSingleJoyCon;
+            nLocal4 = (int)pThis->m_childFormatsSwitchSingleJoyConCount;
+            Erase(&tLocal6, &pThis->m_controllerSwitchSingleFilename.pData);
+            Erase(&tLocal7, &pThis->m_controllerSwitchSingleString.pData);
             break;
         }
         case 7:
         {
-            pLocal3 = &pArg1->n19F00;
-            nLocal4 = pArg1->n5D6C;
-            Erase(&tLocal6, &pArg1->n1CE10);
-            Erase(&tLocal7, &pArg1->n1CF50);
+            pLocal3 = (unsigned char*)&pThis->m_childFormatsSwitchHandheld;
+            nLocal4 = (int)pThis->m_childFormatsSwitchHandheldCount;
+            Erase(&tLocal6, &pThis->m_controllerSwitchHandheldFilename.pData);
+            Erase(&tLocal7, &pThis->m_controllerSwitchHandheldString.pData);
             break;
         }
         case 1:
         {
-            pLocal3 = &pArg1->n8B60;
-            nLocal4 = pArg1->n5D54;
-            Erase(&tLocal6, &pArg1->n1CD20);
-            Erase(&tLocal7, &pArg1->n1CE60);
+            pLocal3 = (unsigned char*)&pThis->m_childFormatsXboxSeriesX;
+            nLocal4 = (int)pThis->m_childFormatsXboxSeriesXCount;
+            Erase(&tLocal6, &pThis->m_controllerXboxSeriesXFilename.pData);
+            Erase(&tLocal7, &pThis->m_controllerXboxSeriesXString.pData);
             break;
         }
         default:
         {
-            pLocal3 = &pArg1->n5D70;
-            nLocal4 = pArg1->n5D50;
-            Erase(&tLocal6, &pArg1->n1CCF8);
-            Erase(&tLocal7, &pArg1->n1CE38);
+            pLocal3 = (unsigned char*)&pThis->m_childFormatsXbox;
+            nLocal4 = (int)pThis->m_childFormatsXboxCount;
+            Erase(&tLocal6, &pThis->m_controllerXboxFilename.pData);
+            Erase(&tLocal7, &pThis->m_controllerXboxString.pData);
         }
         }
-        void* pLocal8 = FindTile_140496060((Widget*)pArg1, "ControllerImage");
+        void* pLocal8 = FindTile_140496060(pThis, "ControllerImage");
         if (pLocal8)
         {
             sub_00000001408C2D20((Object_1408C2D20*)pLocal8, &tLocal6);
             ((Interface_143F0E9B0*)pLocal8)->vf1();
         }
-        void* pLocal9 = sub_000000014069D660(pArg1, (void*)"PlatformLabel");
+        void* pLocal9 = sub_000000014069D660(pThis, (void*)"PlatformLabel");
         if (pLocal9)
         {
             Object_143F0E9B0_7 tLocal10;
@@ -802,13 +652,13 @@ void sub_0000000143F0E9B0(Object_143F0E9B0_3* pArg1)
     {
         if (!UISystem::GetRenderingToHD() && sub_00000001416CC840() != 1)
         {
-            pLocal3 = &pArg1->n2F60;
-            nLocal4 = pArg1->n16C;
+            pLocal3 = (unsigned char*)&pThis->m_childFormats640;
+            nLocal4 = (int)pThis->m_childFormats640Count;
         }
         else
         {
-            pLocal3 = &pArg1->n170;
-            nLocal4 = pArg1->n168;
+            pLocal3 = (unsigned char*)&pThis->m_childFormats;
+            nLocal4 = (int)pThis->m_childFormatsCount;
         }
     }
     int nLocal11 = 0x1000;
@@ -843,7 +693,7 @@ void sub_0000000143F0E9B0(Object_143F0E9B0_3* pArg1)
         {
             Object_143F0E9B0_20 tLocal29;
             D2Value1414FAA90Strc(&tLocal29, &((Object_143F0E9B0_21*)pLocal3)[nLocal28].n00);
-            void* pLocal30 = FindDescendant((Widget*)pArg1, (char const*)c_str(&tLocal29));
+            void* pLocal30 = FindDescendant(pThis, (char const*)c_str(&tLocal29));
 #line 190 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HelpPanel.cpp"
             if (BC_VERIFY_VALUE_WITH(pLocal30, "child", "\"Expected to find HelpPanel child %s\"", sub_00000001415847B0, "Expected to find HelpPanel child %s", c_str(&tLocal29)))
             {
@@ -872,7 +722,7 @@ void sub_0000000143F0E9B0(Object_143F0E9B0_3* pArg1)
                             void* pLocal38 = sub_00000001404D5BA0(((Object_143F0E9B0_24*)(&((Object_143F0E9B0_21*)pLocal3)[nLocal28].n00))->a3C[nLocal37], 0);
                             if (!pLocal38)
                             {
-                                pLocal38 = ((void*(*)(Object_140384160_in0E9B0))StrGetStringByKey)(Object_140384160_in0E9B0((void*)"strNone"));
+                                pLocal38 = StrGetStringByKey(StringView("strNone"));
                             }
                             void* pLocal39 = sub_000000014033E540((Object_14033E540*)(&tLocal36), (void*)"%s", 0);
                             if (pLocal39 != (void*)-1)
@@ -902,13 +752,13 @@ void sub_0000000143F0E9B0(Object_143F0E9B0_3* pArg1)
                             if (BC_VERIFY_VALUE_WITH(pLocal46, "textBox", "\"Expected HelpPanel child with command option set to be a TextBoxWidget\"", sub_0000000143CCFAD0, "Expected HelpPanel child with command option set to be a TextBoxWidget"))
                             {
                                 void* pLocal47 = sub_00000001407447A0((Object_1407447A0*)pLocal46);
-                                void* pLocal48 = ((void*(*)(Object_140384160_in0E9B0))StrGetStringByKey)(Object_140384160_in0E9B0((void*)"ControllerHelpInteract"));
+                                void* pLocal48 = StrGetStringByKey(StringView("ControllerHelpInteract"));
                                 if (sub_000000014033E540((Object_14033E540*)pLocal47, pLocal48, 0) == (void*)-1)
                                 {
                                     Object_143F0E9B0_28 tLocal49;
                                     D2Value1414FAA90Strc(&tLocal49, sub_00000001407447A0((Object_1407447A0*)pLocal46));
                                     sub_00000001403FEA90(&tLocal49, (void*)"/");
-                                    sub_00000001403FEA90(&tLocal49, ((void*(*)(Object_140384160_in0E9B0))StrGetStringByKey)(Object_140384160_in0E9B0((void*)"ControllerHelpInteract")));
+                                    sub_00000001403FEA90(&tLocal49, StrGetStringByKey(StringView("ControllerHelpInteract")));
                                     Object_143F0E9B0_29 tLocal50;
                                     ((sub_00000001403C03E0_Pair*)(&tLocal49))->Make(&tLocal50);
                                     ((void(*)(Object_1415D8460_1*, void*))sub_00000001415D8460)((Object_1415D8460_1*)pLocal46, &tLocal50);
@@ -924,8 +774,8 @@ void sub_0000000143F0E9B0(Object_143F0E9B0_3* pArg1)
     }
     if (((int(*)(Object_142A47E70*))sub_0000000142A47E70)((Object_142A47E70*)sub_00000001404521E0()))
     {
-        void* pLocal51 = sub_000000014069D660(pArg1, (void*)"HelpRun");
-        void* pLocal52 = sub_000000014069D660(pArg1, (void*)"HelpEmote");
+        void* pLocal51 = sub_000000014069D660(pThis, (void*)"HelpRun");
+        void* pLocal52 = sub_000000014069D660(pThis, (void*)"HelpEmote");
         if (pLocal51 && pLocal52)
         {
             Object_143F0E9B0_30 tLocal53;
@@ -942,26 +792,26 @@ void sub_0000000143F0E9B0(Object_143F0E9B0_3* pArg1)
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal53));
         }
     }
-    OnOpened((D2RLoadingStrc*)pArg1);
+    OnOpened(pThis);
     sub_0000000143F112A0((Object_143F112A0*)(&tLocal12));
 }
 
 // 0x0000000143F0F810
-void sub_0000000143F0F810(Object_143F0F810* pArg1)
+void sub_0000000143F0F810(HelpPanel* pThis)
 {
-    if (pArg1->n1CCF0)
+    if (pThis->n1CCF0)
         sub_00000001404035E0(20, 0);
-    if (pArg1->n1CCF1)
+    if (pThis->n1CCF1)
     {
         sub_0000000140513140(sub_0000000140512880());
-        pArg1->n1CCF1 = 0;
+        pThis->n1CCF1 = 0;
     }
     sub_00000001404035E0(27, 0);
     Object_140356B90 tLocal1;
     void* pLocal2 = sub_0000000140355A80(&tLocal1, D2UINameStrc("PanelManager", 12), D2UINameStrc("ClosePanel", 10));
     UISystem::Broadcast(sub_0000000140390D80(pLocal2, (void*)"HelpPanelBackground"));
     sub_0000000140356B90(&tLocal1);
-    OnClosed(pArg1);
+    OnClosed(pThis);
     Object_140356B90 tLocal3;
     void* pLocal4 = sub_0000000140355A80(&tLocal3, D2UINameStrc("PanelManager", 12), D2UINameStrc("UnloadPanel", 11));
     UISystem::Broadcast(sub_0000000140390D80(pLocal4, (void*)"HelpPanel"));
@@ -969,7 +819,7 @@ void sub_0000000143F0F810(Object_143F0F810* pArg1)
 }
 
 // 0x0000000143F0FA80
-void sub_0000000143F0FA80(Widget* pArg1, Object_143F0FA80* pArg2)
+void sub_0000000143F0FA80(HelpPanel* pThis, Object_143F0FA80* pArg2)
 {
     Object_143F0FA80* pLocal1 = pArg2;
     Object_143F0FA80_1 tLocal2;
@@ -995,7 +845,7 @@ void sub_0000000143F0FA80(Widget* pArg1, Object_143F0FA80* pArg2)
             sub_000000014158F900();
         }
     }
-    pArg1->OnMessage(pArg2);
+    pThis->OnMessage(pArg2);
 }
 
 // 0x0000000143F106A0
@@ -1013,7 +863,7 @@ void* sub_0000000143F106A0(Object_143F106A0* pArg1, Object_143F106A0_2* pArg2)
 // 0x0000000143F10BF0
 void* sub_0000000143F10BF0(Object_1415B5BF0* pArg1, void* pArg2, void* pArg3)
 {
-    sub_00000001415B5BF0(pArg1, pArg2, pArg3);
+    sub_00000001415B5BF0((Panel*)pArg1, pArg2, pArg3);
     pArg1->p00 = g_00000001489BCCB0;
     pArg1->n168 = 0;
     pArg1->n16C = 0;

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "D2Assert.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2UI/Widgets.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
@@ -164,15 +165,15 @@ void* sub_0000000143F40010()
 }
 
 // 0x0000000143F402E0
-void sub_0000000143F402E0(void* pArg1, Object_143F402E0* pArg2)
+void sub_0000000143F402E0(CalibrationPanel* pThis, Object_143F402E0* pArg2)
 {
     switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
     {
     case -1227554190392479057:
-        ((Interface_143F402E0*)pArg1)->vf20();
+        ((Interface_143F402E0*)pThis)->vf20();
         return;
     case 6810094627750038563:
-        ((Interface_143F402E0*)pArg1)->vf19();
+        ((Interface_143F402E0*)pThis)->vf19();
         return;
     default:
 #line 134 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\CalibrationPanel.cpp"
@@ -181,7 +182,7 @@ void sub_0000000143F402E0(void* pArg1, Object_143F402E0* pArg2)
 }
 
 // 0x0000000143F40390
-void sub_0000000143F40390(Object_143F40390_3* pArg1, Object_143F40390_1* pArg2)
+void sub_0000000143F40390(CalibrationPanel* pThis, Object_143F40390_1* pArg2)
 {
     Object_143F40390* pLocal1 = (Object_143F40390*)sub_0000000140699530(pArg2);
     unsigned char nLocal2 = 0;
@@ -191,12 +192,12 @@ void sub_0000000143F40390(Object_143F40390_3* pArg1, Object_143F40390_1* pArg2)
     {
         if (pLocal1->n10 == 0)
         {
-            pArg1->Slot20();
+            ((Object_143F40390_3*)pThis)->Slot20();
             nLocal2 = 1;
         }
-        else if (!pArg1->n1D8 && (pLocal1->n10 == 23 || pLocal1->n10 == 9))
+        else if (!pThis->n1D8 && (pLocal1->n10 == 23 || pLocal1->n10 == 9))
         {
-            pArg1->Slot19();
+            ((Object_143F40390_3*)pThis)->Slot19();
             nLocal2 = 1;
         }
         else if (pLocal1->n10 == 7 || pLocal1->n10 == 8 || pLocal1->n10 == 19 || pLocal1->n10 == 20)
@@ -207,18 +208,18 @@ void sub_0000000143F40390(Object_143F40390_3* pArg1, Object_143F40390_1* pArg2)
         sub_000000014158F900();
         return;
     }
-    sub_0000000143EDCC90((Widget*)pArg1, (Object_143EDCC90*)pArg2);
+    sub_0000000143EDCC90(pThis, (Object_143EDCC90*)pArg2);
 }
 
 // 0x0000000143F40850
-void* sub_0000000143F40850(Object_143F40850* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F40850(CalibrationPanel* pThis, void* pArg2, void* pArg3)
 {
-    sub_0000000143ECFE30((Object_143ECFE30*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489C4550;
-    sub_0000000140339830(&pArg1->n1A0);
-    __stosb((unsigned char*)(&pArg1->n1C8), 0, 8);
-    __stosb((unsigned char*)(&pArg1->n1D0), 0, 8);
-    pArg1->n1D8 = 0;
-    return pArg1;
+    sub_0000000143ECFE30(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_00000001489C4550;
+    sub_0000000140339830(&pThis->m_parentOptionsPanelName.pData);
+    __stosb((unsigned char*)(&pThis->m_saveAndClosePosition.x), 0, 8);
+    __stosb((unsigned char*)(&pThis->m_continuePosition.x), 0, 8);
+    pThis->n1D8 = 0;
+    return (Object_143F40850*)pThis;
 }
 

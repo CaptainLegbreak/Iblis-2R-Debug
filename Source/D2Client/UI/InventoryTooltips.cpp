@@ -7,6 +7,7 @@
 #include "D2Assert.h"
 #include "intrin.h"
 #include "D2Common/CmnAccess.h"
+#include "D2R/StringView.h"
 #include "D2Client/UIPrivate.h"
 
 #define BC_VERIFY_WITH(expr, text, message, report, ...) \
@@ -30,13 +31,10 @@
         static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
         return sub_00000001403EA500(&site, message); }() && (__debugbreak(), 0))))
 
-struct ACT;
 struct Buffer;
 struct D2AssertSite;
 struct D2InventoryStrc;
-struct Object_140384160_inAF790;
 struct Object_140600FA0;
-struct Object_1408AF330;
 struct Object_1408AF330_1;
 struct Object_1408AF330_2;
 struct Object_1408AF330_3;
@@ -99,18 +97,10 @@ struct Object_1408B1A40_6;
 struct Object_1408B1A40_7;
 struct Object_1408B1A40_8;
 struct Object_1408B1A40_9;
-struct Object_1408B2010;
 struct Object_1408B2010_1;
-struct Object_1408B2010_2;
-struct Object_1408B2150;
 struct Object_1408B2150_1;
-struct Object_1408B2150_2;
-struct Object_1408B2210_1;
 struct Object_1408B2210_2;
-struct Object_1408B2210_3;
-struct Object_1408B2310_1;
 struct Object_1408B2310_2;
-struct Object_1408B2310_3;
 struct Object_1408B24A0;
 struct Object_1408B24A0_1;
 struct Object_1408B24A0_2;
@@ -119,53 +109,30 @@ struct Object_1408B2870_1;
 struct Object_1408B2870_2;
 struct Object_1408B2870_3;
 struct Object_1408B3210;
-struct Object_1408B3210_1;
 struct Object_1408B3210_2;
 struct Object_1408B3210_4;
-struct Object_1408B3210_5;
 struct Object_1408B3450;
-struct Object_1408B3450_2;
-struct Object_1408B3450_3;
-struct Object_1408B3450_4;
 struct Object_1408B36A0;
 struct Object_1408B36A0_1;
 struct Object_1408B3B30;
-struct Object_1408B3B30_1;
 struct Object_1408B3B30_2;
-struct Object_1408B3B30_3;
-struct Object_1408B3D90;
 struct Object_1408B3D90_1;
-struct Object_1408B3D90_2;
 struct Object_1408B3EC0;
 struct Object_1408B3EC0_1;
 struct Object_1408B3EC0_2;
 struct Object_1408B3EC0_3;
 struct Object_1408B3EC0_4;
 struct Object_1408B4150;
-struct Object_1408B4150_1;
-struct Object_1408B4150_2;
 struct Object_1408B4150_3;
 struct Object_1408B4150_4;
 struct Object_1408B4150_5;
-struct Object_1408B45C0;
-struct Object_1408B4670;
-struct Object_1408B4670_1;
 struct Object_1408B46F0;
-struct Object_1408B46F0_1;
-struct Object_1408B46F0_2;
-struct Object_1408B46F0_3;
 struct Object_1408B4960;
-struct Object_1408B4A10;
 struct Object_1408B4A10_1;
-struct Object_1408B4B10;
-struct Object_1408B4B10_1;
-struct Object_1408B4B10_2;
-struct Object_1408B4B10_3;
 struct Object_1408B4B10_4;
 struct Object_1408B4B10_5;
 struct Object_1408B4B10_6;
 struct Object_1408B4B10_7;
-struct Object_1408B4B10_8;
 struct Object_1408B5030;
 struct Object_1408B5030_1;
 struct Object_1408B5030_2;
@@ -195,21 +162,11 @@ struct Buffer
 {
     char _unk0x00[0x28];
 };
-struct Object_140384160_inAF790
-{
-    Object_140384160_inAF790(void*);   // 0x0000000140384160
-    Object_140384160_inAF790(const Object_140384160_inAF790&);
-    void* _unk0x00[2];
-};
 struct Object_140600FA0
 {
     Object_140600FA0(void*);   // 0x0000000140600FA0
     Object_140600FA0(const Object_140600FA0&);
     void* _unk0x00[2];
-};
-struct Object_1408AF330
-{
-    char _unk0x00[0x18];
 };
 struct Object_1408AF330_1
 {
@@ -472,53 +429,21 @@ struct Object_1408B1A40_9
 {
     char _unk0x00[0x10];
 };
-struct Object_1408B2010
-{
-    char _unk0x00[0x10];
-};
 struct Object_1408B2010_1
 {
     char _unk0x00[0x400];
-};
-struct Object_1408B2010_2
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408B2150
-{
-    char _unk0x00[0x10];
 };
 struct Object_1408B2150_1
 {
     char _unk0x00[0x400];
 };
-struct Object_1408B2150_2
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408B2210_1
-{
-    char _unk0x00[0x10];
-};
 struct Object_1408B2210_2
 {
     char _unk0x00[0x400];
 };
-struct Object_1408B2210_3
-{
-    char _unk0x00[0x18];
-};
-struct Object_1408B2310_1
-{
-    char _unk0x00[0x10];
-};
 struct Object_1408B2310_2
 {
     char _unk0x00[0x400];
-};
-struct Object_1408B2310_3
-{
-    char _unk0x00[0x18];
 };
 struct Object_1408B24A0
 {
@@ -553,10 +478,6 @@ struct Object_1408B3210
     char _unk0x00[0x45];
     unsigned char n45;                      // 0x45
 };
-struct Object_1408B3210_1
-{
-    char _unk0x00[0x10];
-};
 struct Object_1408B3210_2
 {
     char _unk0x00[0x400];
@@ -565,25 +486,9 @@ struct Object_1408B3210_4
 {
     char _unk0x00[0x400];
 };
-struct Object_1408B3210_5
-{
-    char _unk0x00[0x10];
-};
 struct Object_1408B3450
 {
     char _unk0x00[0x400];
-};
-struct Object_1408B3450_2
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408B3450_3
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408B3450_4
-{
-    char _unk0x00[0x18];
 };
 struct Object_1408B36A0
 {
@@ -597,29 +502,13 @@ struct Object_1408B3B30
 {
     char _unk0x00[0x400];
 };
-struct Object_1408B3B30_1
-{
-    char _unk0x00[0x10];
-};
 struct Object_1408B3B30_2
 {
     char _unk0x00[0x400];
 };
-struct Object_1408B3B30_3
-{
-    char _unk0x00[0x18];
-};
-struct Object_1408B3D90
-{
-    char _unk0x00[0x10];
-};
 struct Object_1408B3D90_1
 {
     char _unk0x00[0x100];
-};
-struct Object_1408B3D90_2
-{
-    char _unk0x00[0x10];
 };
 struct Object_1408B3EC0
 {
@@ -661,14 +550,6 @@ struct Object_1408B4150
     char _unk0xC1[0x79];
     unsigned char n13A;                     // 0x13A
 };
-struct Object_1408B4150_1
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408B4150_2
-{
-    char _unk0x00[0x10];
-};
 struct Object_1408B4150_3
 {
     char _unk0x00[0x200];
@@ -681,62 +562,18 @@ struct Object_1408B4150_5
 {
     char _unk0x00[0x20];
 };
-struct Object_1408B45C0
-{
-    void* _unk0x00[2];
-};
-struct Object_1408B4670
-{
-    void* _unk0x00[2];
-};
-struct Object_1408B4670_1
-{
-    void* _unk0x00[2];
-};
 struct Object_1408B46F0
 {
     char _unk0x00[0x20];
     unsigned char n20;                      // 0x20
 };
-struct Object_1408B46F0_1
-{
-    void* _unk0x00[2];
-};
-struct Object_1408B46F0_2
-{
-    void* _unk0x00[2];
-};
-struct Object_1408B46F0_3
-{
-    void* _unk0x00[2];
-};
 struct Object_1408B4960
 {
     char _unk0x00[0x214];
 };
-struct Object_1408B4A10
-{
-    char _unk0x00[0x10];
-};
 struct Object_1408B4A10_1
 {
     char _unk0x00[0x220];
-};
-struct Object_1408B4B10
-{
-    void* _unk0x00[2];
-};
-struct Object_1408B4B10_1
-{
-    void* _unk0x00[2];
-};
-struct Object_1408B4B10_2
-{
-    void* _unk0x00[2];
-};
-struct Object_1408B4B10_3
-{
-    void* _unk0x00[2];
 };
 struct Object_1408B4B10_4
 {
@@ -760,10 +597,6 @@ struct Object_1408B4B10_7
 {
     void* p00;                          // 0x00
     unsigned char n08;                  // 0x08
-};
-struct Object_1408B4B10_8
-{
-    void* _unk0x00[2];
 };
 struct Object_1408B5030
 {
@@ -895,9 +728,7 @@ void sub_00000001408AF330(void* pArg1, UNIT* pArg2, unsigned char nArg3)
 {
     if (pArg2)
     {
-        Object_1408AF330 tLocal1;
-        Object_1408AF330* pLocal2 = &tLocal1;
-        void* pLocal3 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal2, (void*)"newline"));
+        void* pLocal3 = StrGetStringByKey(StringView("newline"));
         PropertyStore* pLocal4 = UISystem::GetPropertyStore();
         bool bLocal5 = sub_00000001404C5AB0(pLocal4, (void*)-8967185856902753998LL) == 3;
         if (bLocal5 && ITEMSDataTestFlagsDebug(pArg2, 0x400000, 0x4F4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp"))
@@ -938,9 +769,9 @@ void* sub_00000001408AF540(void* pArg1, UNIT* pArg2, void* pArg3, UNIT* pArg4)
         Object_1408AF540 tLocal2 = {};
         Object_1408AF540_1 tLocal3 = {};
         Object_1408AF540_2 tLocal4 = {};
-        void* pLocal5 = ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"newline"));
+        void* pLocal5 = StrGetStringByKey(StringView("newline"));
         int nLocal6 = 0;
-        sub_000000014040D2A0(&tLocal2, ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"ItemStats1b")));
+        sub_000000014040D2A0(&tLocal2, StrGetStringByKey(StringView("ItemStats1b")));
         sub_000000014033D8E0(&tLocal1, sub_0000000140406C30((char*)(&tLocal2), 1));
         sub_000000014033D8E0(&tLocal1, pLocal5);
         int nLocal7 = ITEMS_GetClassOfClassSpecificItem(pArg4);
@@ -1004,7 +835,7 @@ void* sub_00000001408AF790(void* pArg1, void* wearer, void* requirementsUnit, vo
         Object_1408AF790_19 tLocal43 = {};
         Object_1408AF790_10 tLocal32 = {};
         __stosb((unsigned char*)(&tLocal1.n30), 0, 532);
-        void* pLocal12 = ((void*(*)(Object_140384160_inAF790))StrGetStringByKey)(Object_140384160_inAF790((void*)"newline"));
+        void* pLocal12 = StrGetStringByKey(StringView("newline"));
         int nLocal13 = ItemGetQuality((UNIT*)selectedItem);
         if (nLocal13 == 5 && ITEMSDataTestFlagsDebug((UNIT*)selectedItem, 16, 0x680, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp"))
         {
@@ -1023,7 +854,7 @@ void* sub_00000001408AF790(void* pArg1, void* wearer, void* requirementsUnit, vo
             {
                 if (!sub_0000000140336790())
                 {
-                    sub_000000014033D8E0(&tLocal1, ((void*(*)(Object_140384160_inAF790))StrGetStringByKey)(Object_140384160_inAF790((void*)"UseItem")));
+                    sub_000000014033D8E0(&tLocal1, StrGetStringByKey(StringView("UseItem")));
                     sub_000000014033D8E0(&tLocal1, pLocal12);
                 }
                 sub_000000014033D8E0(&tLocal1, StrGetStringById(0x89E));
@@ -1045,7 +876,7 @@ void* sub_00000001408AF790(void* pArg1, void* wearer, void* requirementsUnit, vo
                 int nLocal19 = ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal4, nLocal18) - ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal4, 2);
                 if (nLocal19)
                 {
-                    sub_00000001404C72F0(*(char(*)[0x400])&tLocal20, (char const*)((void*(*)(Object_140384160_inAF790))StrGetStringByKey)(Object_140384160_inAF790((void*)"BeltStorageModifierInfo")), nLocal19);
+                    sub_00000001404C72F0(*(char(*)[0x400])&tLocal20, (char const*)StrGetStringByKey(StringView("BeltStorageModifierInfo")), nLocal19);
                     sub_000000014040D210(&tLocal20, pLocal12);
                 }
             }
@@ -1192,7 +1023,7 @@ void* sub_00000001408AF790(void* pArg1, void* wearer, void* requirementsUnit, vo
         }
         else
         {
-            sub_000000014040D2A0(&tLocal43, ((void*(*)(Object_140384160_inAF790))StrGetStringByKey)(Object_140384160_inAF790((void*)"BrokenSocketInfo")));
+            sub_000000014040D2A0(&tLocal43, StrGetStringByKey(StringView("BrokenSocketInfo")));
             sub_000000014033D8E0(&tLocal1, sub_0000000140406C30((char*)(&tLocal43), 1));
         }
         if (!nLocal14)
@@ -1273,7 +1104,7 @@ void* sub_00000001408B0910(void* pArg1, void* selectedItem, int nArg3, unsigned 
         Object_1408B0910_15 tLocal35 = {};
         Object_1408B0910_9 tLocal28 = {};
         Object_1408B0910_16 tLocal36 = {};
-        void* pLocal11 = ((void*(*)(Object_140384160_inAF790))StrGetStringByKey)(Object_140384160_inAF790((void*)"newline"));
+        void* pLocal11 = StrGetStringByKey(StringView("newline"));
         int nLocal12 = ItemGetQuality((UNIT*)selectedItem);
         unsigned char nLocal13 = (unsigned char)sub_0000000140A406E0(selectedItem);
         if (ITEMSGetType(selectedItem) == 18)
@@ -1284,7 +1115,7 @@ void* sub_00000001408B0910(void* pArg1, void* selectedItem, int nArg3, unsigned 
             {
                 if (!sub_0000000140336790())
                 {
-                    sub_000000014033D8E0(&tLocal1, ((void*(*)(Object_140384160_inAF790))StrGetStringByKey)(Object_140384160_inAF790((void*)"UseItem")));
+                    sub_000000014033D8E0(&tLocal1, StrGetStringByKey(StringView("UseItem")));
                     sub_000000014033D8E0(&tLocal1, pLocal11);
                 }
                 sub_000000014033D8E0(&tLocal1, StrGetStringById(0x89E));
@@ -1306,7 +1137,7 @@ void* sub_00000001408B0910(void* pArg1, void* selectedItem, int nArg3, unsigned 
                 int nLocal17 = ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal3, nLocal16) - ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal3, 2);
                 if (nLocal17)
                 {
-                    sub_00000001404C72F0(*(char(*)[0x400])&tLocal18, (char const*)((void*(*)(Object_140384160_inAF790))StrGetStringByKey)(Object_140384160_inAF790((void*)"BeltStorageModifierInfo")), nLocal17);
+                    sub_00000001404C72F0(*(char(*)[0x400])&tLocal18, (char const*)StrGetStringByKey(StringView("BeltStorageModifierInfo")), nLocal17);
                     sub_000000014040D210(&tLocal18, pLocal11);
                 }
             }
@@ -1389,7 +1220,7 @@ void* sub_00000001408B0910(void* pArg1, void* selectedItem, int nArg3, unsigned 
         }
         else
         {
-            sub_000000014040D2A0(&tLocal35, ((void*(*)(Object_140384160_inAF790))StrGetStringByKey)(Object_140384160_inAF790((void*)"BrokenSocketInfo")));
+            sub_000000014040D2A0(&tLocal35, StrGetStringByKey(StringView("BrokenSocketInfo")));
             sub_000000014033D8E0(&tLocal1, sub_0000000140406C30((char*)(&tLocal35), 1));
         }
         if (!nLocal13)
@@ -1600,29 +1431,21 @@ static void sub_00000001408B2010(UNIT* pArg1, void* pArg2, void* pArg3)
     {
         int nLocal1 = StatsGetCurrentMaxDurability(pArg1);
         int nLocal2 = StatsGetCurrentStat(pArg1, 72, 0);
-        Object_1408B2010 tLocal3;
-        Object_1408B2010* pLocal4 = &tLocal3;
-        void* pLocal5 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal4, (void*)"ItemStats1d"));
+        void* pLocal5 = StrGetStringByKey(StringView("ItemStats1d"));
         Object_1408B2010_1 tLocal6;
         ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal6, pLocal5, nLocal2, nLocal1);
         sub_000000014040D210(pArg2, &tLocal6);
-        Object_1408B2010_2 tLocal7;
-        Object_1408B2010_2* pLocal8 = &tLocal7;
-        sub_000000014040D210(pArg2, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal8, (void*)"newline")));
+        sub_000000014040D210(pArg2, StrGetStringByKey(StringView("newline")));
     }
 }
 
 // 0x00000001408B2150
 static void sub_00000001408B2150(void* pArg1, int nArg2)
 {
-    Object_1408B2150 tLocal1;
-    Object_1408B2150* pLocal2 = &tLocal1;
     Object_1408B2150_1 tLocal3;
-    ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal3, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal2, (void*)"ItemStats1p")), nArg2);
+    ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal3, StrGetStringByKey(StringView("ItemStats1p")), nArg2);
     sub_000000014040D210(pArg1, &tLocal3);
-    Object_1408B2150_2 tLocal4;
-    Object_1408B2150_2* pLocal5 = &tLocal4;
-    sub_000000014040D210(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal5, (void*)"newline")));
+    sub_000000014040D210(pArg1, StrGetStringByKey(StringView("newline")));
 }
 
 // 0x00000001408B2210
@@ -1634,14 +1457,10 @@ static void sub_00000001408B2210(unsigned char* pArg1, D2ItemsTxt* pArg2, int nA
         pArg1[0] = 0;
         return;
     }
-    Object_1408B2210_1 tLocal2;
-    Object_1408B2210_1* pLocal3 = &tLocal2;
     Object_1408B2210_2 tLocal4;
-    ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal4, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal3, (void*)"ItemStats1e")), nLocal1);
+    ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal4, StrGetStringByKey(StringView("ItemStats1e")), nLocal1);
     sub_000000014040D210(pArg1, &tLocal4);
-    Object_1408B2210_3 tLocal5;
-    Object_1408B2210_3* pLocal6 = &tLocal5;
-    sub_000000014040D210(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal6, (void*)"newline")));
+    sub_000000014040D210(pArg1, StrGetStringByKey(StringView("newline")));
 }
 
 // 0x00000001408B2310
@@ -1653,14 +1472,10 @@ static void sub_00000001408B2310(unsigned char* pArg1, D2ItemsTxt* pArg2, int nA
         pArg1[0] = 0;
         return;
     }
-    Object_1408B2310_1 tLocal2;
-    Object_1408B2310_1* pLocal3 = &tLocal2;
     Object_1408B2310_2 tLocal4;
-    ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal4, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal3, (void*)"ItemStats1f")), nLocal1);
+    ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal4, StrGetStringByKey(StringView("ItemStats1f")), nLocal1);
     sub_000000014040D210(pArg1, &tLocal4);
-    Object_1408B2310_3 tLocal5;
-    Object_1408B2310_3* pLocal6 = &tLocal5;
-    sub_000000014040D210(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal6, (void*)"newline")));
+    sub_000000014040D210(pArg1, StrGetStringByKey(StringView("newline")));
 }
 
 // 0x00000001408B2410
@@ -1757,7 +1572,7 @@ static void sub_00000001408B2870(unsigned char nArg1, void* pArg2, void* pArg3, 
     int nLocal1 = 0;
     int nLocal2 = 0;
     void* pLocal3 = 0;
-    void* pLocal4 = ((void*(*)(Object_140384160_inAF790))StrGetStringByKey)(Object_140384160_inAF790((void*)"newline"));
+    void* pLocal4 = StrGetStringByKey(StringView("newline"));
     void* pLocal5 = UnitGetControl(UnitGetControlIndex());
     Object_1408B2870_1 tLocal14;
     if (ITEMSIsA((UNIT*)pArg2, 38))
@@ -1807,7 +1622,7 @@ static void sub_00000001408B2870(unsigned char nArg1, void* pArg2, void* pArg3, 
         Object_1408B2870 tLocal13;
         if (nLocal1 == nLocal2)
         {
-            sub_000000014040D2A0(&tLocal13, ((void*(*)(Object_140384160_inAF790))StrGetStringByKey)(Object_140384160_inAF790((void*)"ItemStats1n")));
+            sub_000000014040D2A0(&tLocal13, StrGetStringByKey(StringView("ItemStats1n")));
             sub_0000000140406C30((char*)(&tLocal13), 0);
             pLocal3 = sub_0000000143776810(&tLocal13, (void*)"%d");
             sub_0000000140406D30((char*)pLocal3, nLocal7);
@@ -1815,7 +1630,7 @@ static void sub_00000001408B2870(unsigned char nArg1, void* pArg2, void* pArg3, 
         }
         else
         {
-            sub_000000014040D2A0(&tLocal13, ((void*(*)(Object_140384160_inAF790))StrGetStringByKey)(Object_140384160_inAF790((void*)"strItemStatThrowDamageRange")));
+            sub_000000014040D2A0(&tLocal13, StrGetStringByKey(StringView("strItemStatThrowDamageRange")));
             sub_0000000140406C30((char*)(&tLocal13), 0);
             pLocal3 = sub_0000000143776810(&tLocal13, (void*)"%d");
             sub_0000000140406D30((char*)pLocal3, nLocal7);
@@ -1832,7 +1647,7 @@ static void sub_00000001408B2870(unsigned char nArg1, void* pArg2, void* pArg3, 
     {
         sub_00000001408B24A0(pLocal5, pArg2, 23, 24, (Object_1408B24A0*)(&nLocal1), (Object_1408B24A0_1*)(&nLocal2), (Object_1408B24A0_2*)(&nLocal15));
         Object_1408B2870_2 tLocal17;
-        sub_000000014040D2A0(&tLocal17, ((void*(*)(Object_140384160_inAF790))StrGetStringByKey)(Object_140384160_inAF790((void*)"ItemStats1m")));
+        sub_000000014040D2A0(&tLocal17, StrGetStringByKey(StringView("ItemStats1m")));
         sub_0000000140406C30((char*)(&tLocal17), 0);
         pLocal3 = sub_0000000143776810(&tLocal17, (void*)"%d");
         if (nLocal15 && pLocal3)
@@ -1843,7 +1658,7 @@ static void sub_00000001408B2870(unsigned char nArg1, void* pArg2, void* pArg3, 
         sub_000000014040D210(pArg3, &tLocal14);
         sub_000000014040D210(pArg3, pLocal4);
         sub_00000001408B24A0(pLocal5, pArg2, 21, 22, (Object_1408B24A0*)(&nLocal1), (Object_1408B24A0_1*)(&nLocal2), (Object_1408B24A0_2*)(&nLocal15));
-        sub_000000014040D2A0(&tLocal18, ((void*(*)(Object_140384160_inAF790))StrGetStringByKey)(Object_140384160_inAF790((void*)"ItemStats1l")));
+        sub_000000014040D2A0(&tLocal18, StrGetStringByKey(StringView("ItemStats1l")));
         sub_0000000140406C30((char*)(&tLocal18), 0);
         pLocal3 = sub_0000000143776810(&tLocal18, (void*)"%d");
         if (nLocal15 && pLocal3)
@@ -1859,12 +1674,12 @@ static void sub_00000001408B2870(unsigned char nArg1, void* pArg2, void* pArg3, 
         if (ITEMS_CheckWeaponIfTwoHanded(pArg2))
         {
             sub_00000001408B24A0(pLocal5, pArg2, 23, 24, (Object_1408B24A0*)(&nLocal1), (Object_1408B24A0_1*)(&nLocal2), (Object_1408B24A0_2*)(&nLocal15));
-            sub_000000014040D2A0(&tLocal18, ((void*(*)(Object_140384160_inAF790))StrGetStringByKey)(Object_140384160_inAF790((void*)"ItemStats1m")));
+            sub_000000014040D2A0(&tLocal18, StrGetStringByKey(StringView("ItemStats1m")));
         }
         else
         {
             sub_00000001408B24A0(pLocal5, pArg2, 21, 22, (Object_1408B24A0*)(&nLocal1), (Object_1408B24A0_1*)(&nLocal2), (Object_1408B24A0_2*)(&nLocal15));
-            sub_000000014040D2A0(&tLocal18, ((void*(*)(Object_140384160_inAF790))StrGetStringByKey)(Object_140384160_inAF790((void*)"ItemStats1l")));
+            sub_000000014040D2A0(&tLocal18, StrGetStringByKey(StringView("ItemStats1l")));
         }
         nLocal2 = nLocal2 > nLocal1 + 1 ? nLocal2 : nLocal1 + 1;
         pLocal3 = sub_0000000143776810(&tLocal18, (void*)"%d");
@@ -1880,7 +1695,7 @@ static void sub_00000001408B2870(unsigned char nArg1, void* pArg2, void* pArg3, 
     {
         nLocal15 = sub_0000000140912A20(pArg2, 18, 0) || sub_0000000140912A20(pArg2, 17, 0) || sub_0000000140912A20(pArg2, 159, 0) || sub_0000000140912A20(pArg2, 160, 0);
         sub_00000001408B24A0(pLocal5, pArg2, 159, 160, (Object_1408B24A0*)(&nLocal1), (Object_1408B24A0_1*)(&nLocal2), (Object_1408B24A0_2*)(&nLocal15));
-        sub_000000014040D2A0(&tLocal18, ((void*(*)(Object_140384160_inAF790))StrGetStringByKey)(Object_140384160_inAF790((void*)"strItemStatThrowDamageRange")));
+        sub_000000014040D2A0(&tLocal18, StrGetStringByKey(StringView("strItemStatThrowDamageRange")));
         sub_0000000140406C30((char*)(&tLocal18), 0);
         pLocal3 = sub_0000000143776810(&tLocal18, (void*)"%d");
         if (nLocal15 && pLocal3)
@@ -1915,19 +1730,15 @@ static void sub_00000001408B3210(UNIT* pArg1, void* pArg2, D2ItemsTxt* pArg3)
     if (nLocal1 != 0)
     {
         void* pLocal7 = nullptr;
-        Object_1408B3210_1 tLocal8;
-        Object_1408B3210_1* pLocal9 = &tLocal8;
         Object_1408B3210_2 tLocal10;
-        sub_000000014040D2A0(&tLocal10, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal9, (void*)"ItemStats1r")));
+        sub_000000014040D2A0(&tLocal10, StrGetStringByKey(StringView("ItemStats1r")));
         pLocal7 = sub_0000000143776810(&tLocal10, (void*)"%d");
         if (nLocal1 > pArg3->n120 && pLocal7)
             sub_0000000140406D30((char*)pLocal7, 3);
         Object_1408B3210_4 tLocal11;
         ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal11, &tLocal10, nLocal1);
         sub_000000014040D210(pArg2, &tLocal11);
-        Object_1408B3210_5 tLocal12;
-        Object_1408B3210_5* pLocal13 = &tLocal12;
-        sub_000000014040D210(pArg2, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal13, (void*)"newline")));
+        sub_000000014040D210(pArg2, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -1947,20 +1758,14 @@ static void sub_00000001408B3450(unsigned char nArg1, UNIT* pArg2, void* pArg3, 
             nLocal2 += SKILLS_GetMinPhysDamage(nArg1, pLocal4, 117, nLocal6, 1) >> 8;
             nLocal3 += SKILLS_GetMaxPhysDamage(nArg1, pLocal4, 117, nLocal6, 1) >> 8;
         }
-        Object_1408B3450_2 tLocal7;
-        Object_1408B3450_2* pLocal8 = &tLocal7;
-        ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal8, (void*)"ItemStats1o")), nLocal2, nLocal3);
+        ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal1, StrGetStringByKey(StringView("ItemStats1o")), nLocal2, nLocal3);
     }
     if (ITEMSIsA(pArg2, 15))
     {
-        Object_1408B3450_3 tLocal9;
-        Object_1408B3450_3* pLocal10 = &tLocal9;
-        ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal10, (void*)"ModStre10k")), nLocal2, nLocal3);
+        ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal1, StrGetStringByKey(StringView("ModStre10k")), nLocal2, nLocal3);
     }
     sub_000000014040D210(pArg3, &tLocal1);
-    Object_1408B3450_4 tLocal11;
-    Object_1408B3450_4* pLocal12 = &tLocal11;
-    sub_000000014040D210(pArg3, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal12, (void*)"newline")));
+    sub_000000014040D210(pArg3, StrGetStringByKey(StringView("newline")));
 }
 
 // 0x00000001408B36A0
@@ -2033,7 +1838,7 @@ static void sub_00000001408B36A0(void* pArg1, void* pArg2, void* pArg3, void* pA
             }
         }
         Object_1408B36A0 tLocal19;
-        sub_000000014040D2A0(&tLocal19, ((void*(*)(Object_140384160_inAF790))StrGetStringByKey)(Object_140384160_inAF790((void*)"ItemStats1h")));
+        sub_000000014040D2A0(&tLocal19, StrGetStringByKey(StringView("ItemStats1h")));
         pLocal1 = sub_0000000143776810(&tLocal19, (void*)"%d");
         if (nLocal5 && pLocal1)
         {
@@ -2041,7 +1846,7 @@ static void sub_00000001408B36A0(void* pArg1, void* pArg2, void* pArg3, void* pA
         }
         sub_00000001404C72F0(*(char(*)[0x400])&tLocal20, (char const*)(&tLocal19), nLocal4);
         sub_000000014040D210(pArg3, &tLocal20);
-        sub_000000014040D210(pArg3, ((void*(*)(Object_140384160_inAF790))StrGetStringByKey)(Object_140384160_inAF790((void*)"newline")));
+        sub_000000014040D210(pArg3, StrGetStringByKey(StringView("newline")));
         if (sub_0000000140A406E0(pArg2) && pLocal2)
         {
             sub_0000000140916380(pArg1, pArg2);
@@ -2086,15 +1891,11 @@ static void sub_00000001408B3B30(void* pArg1, UNIT* pArg2, void* pArg3, void* pA
             sub_00000001408B36A0(pArg1, pArg2, pArg3, pArg4);
             return;
         }
-        Object_1408B3B30_1 tLocal6;
-        Object_1408B3B30_1* pLocal7 = &tLocal6;
         Object_1408B3B30_2 tLocal8;
-        sub_000000014040D2A0(&tLocal8, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal7, (void*)"ItemStats1hRange")));
+        sub_000000014040D2A0(&tLocal8, StrGetStringByKey(StringView("ItemStats1hRange")));
         sub_00000001408B7DB0(&tLocal1, &tLocal8, nLocal5, nLocal4);
         sub_000000014040D210(pArg3, &tLocal1);
-        Object_1408B3B30_3 tLocal9;
-        Object_1408B3B30_3* pLocal10 = &tLocal9;
-        sub_000000014040D210(pArg3, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal10, (void*)"newline")));
+        sub_000000014040D210(pArg3, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -2105,15 +1906,11 @@ static void sub_00000001408B3D90(UNIT* pArg1, void* pArg2, void* pArg3)
     {
         int nLocal1 = ITEMSGetMaxStack(pArg1);
         int nLocal2 = StatsGetCurrentStat(pArg1, 70, 0);
-        Object_1408B3D90 tLocal3;
-        Object_1408B3D90* pLocal4 = &tLocal3;
-        void* pLocal5 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal4, (void*)"ItemStats1i"));
+        void* pLocal5 = StrGetStringByKey(StringView("ItemStats1i"));
         Object_1408B3D90_1 tLocal6;
         sub_0000000140381040(&tLocal6, pLocal5, nLocal2, nLocal1);
         sub_000000014040D210(pArg2, &tLocal6);
-        Object_1408B3D90_2 tLocal7;
-        Object_1408B3D90_2* pLocal8 = &tLocal7;
-        sub_000000014040D210(pArg2, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal8, (void*)"newline")));
+        sub_000000014040D210(pArg2, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -2167,7 +1964,7 @@ static void* sub_00000001408B3EC0(void* pArg1, void* pArg2, void* pArg3)
     {
         sub_000000014040D210(pArg2, &tLocal9);
     }
-    return sub_000000014040D210(pArg2, ((void*(*)(Object_140384160_inAF790))StrGetStringByKey)(Object_140384160_inAF790((void*)"newline")));
+    return sub_000000014040D210(pArg2, StrGetStringByKey(StringView("newline")));
 }
 
 // 0x00000001408B4150
@@ -2176,12 +1973,8 @@ static void sub_00000001408B4150(unsigned char nArg1, void* pArg2, void* pArg3, 
     UNIT* pLocal1 = UnitGetControl(UnitGetControlIndex());
     if (!pArg2 || !pLocal1 || !pArg4 || !pArg4->nB4 || pArg4->nB6 == 0x1506)
         return;
-    Object_1408B4150_1 tLocal2;
-    Object_1408B4150_1* pLocal3 = &tLocal2;
-    void* pLocal4 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal3, (void*)"space"));
-    Object_1408B4150_2 tLocal5;
-    Object_1408B4150_2* pLocal6 = &tLocal5;
-    void* pLocal7 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal6, (void*)"newline"));
+    void* pLocal4 = StrGetStringByKey(StringView("space"));
+    void* pLocal7 = StrGetStringByKey(StringView("newline"));
     Object_1408B4150_3 tLocal8;
     Object_1408B4150_4 tLocal9;
     Registry_1409A3300 tLocal10;
@@ -2247,20 +2040,14 @@ static void* sub_00000001408B45C0(UNIT* item, void* pArg2)
     D2_ASSERT(ITEMSIsA(item, ITEMTYPE_SOCKETFILLER_TYPE));
     sub_00000001408DF8A0(item, (unsigned char*)pArg2, 0x400);
     sub_000000014040D210(pArg2, StrGetStringById(0x2B48));
-    Object_1408B45C0 tLocal1;
-    Object_1408B45C0* pLocal2 = &tLocal1;
-    return sub_000000014040D210(pArg2, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal2, (void*)"newline")));
+    return sub_000000014040D210(pArg2, StrGetStringByKey(StringView("newline")));
 }
 
 // 0x00000001408B4670
 static void* sub_00000001408B4670(void* pArg1)
 {
-    Object_1408B4670 tLocal2;
-    void* pLocal1 = &tLocal2;
-    sub_000000014040D210(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal1, (void*)"Charmdes")));
-    Object_1408B4670_1 tLocal4;
-    void* pLocal3 = &tLocal4;
-    return sub_000000014040D210(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal3, (void*)"newline")));
+    sub_000000014040D210(pArg1, StrGetStringByKey(StringView("Charmdes")));
+    return sub_000000014040D210(pArg1, StrGetStringByKey(StringView("newline")));
 }
 
 // 0x00000001408B46F0
@@ -2290,12 +2077,8 @@ static void sub_00000001408B46F0(UNIT* pArg1, void* pArg2, void* pArg3)
                             nLocal3 = 1;
                             sub_000000014040D210(pArg2, StrGetStringById(0x501A));
                         }
-                        Object_1408B46F0_1 tLocal8;
-                        Object_1408B46F0_1* pLocal9 = &tLocal8;
-                        void* pLocal10 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal9, &pLocal7->n20));
-                        Object_1408B46F0_2 tLocal11;
-                        Object_1408B46F0_2* pLocal12 = &tLocal11;
-                        if (pLocal10 == StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal12, (void*)"strMissingString")))
+                        void* pLocal10 = StrGetStringByKey(StringView((const char*)((const char*)((const char*)((const char*)(&pLocal7->n20))))));
+                        if (pLocal10 == StrGetStringByKey(StringView("strMissingString")))
                         {
                             Registry_1409A3300_inB46F0 tLocal13;
                             sub_00000001408B7E30((Registry_1409A3300*)(&tLocal13), &pLocal7->n20);
@@ -2311,9 +2094,7 @@ static void sub_00000001408B46F0(UNIT* pArg1, void* pArg2, void* pArg3)
         if (nLocal3)
         {
             sub_000000014040D210(pArg2, StrGetStringById(0x501A));
-            Object_1408B46F0_3 tLocal14;
-            Object_1408B46F0_3* pLocal15 = &tLocal14;
-            sub_000000014040D210(pArg2, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal15, (void*)"newline")));
+            sub_000000014040D210(pArg2, StrGetStringByKey(StringView("newline")));
         }
     }
 }
@@ -2334,10 +2115,8 @@ static void* sub_00000001408B4A10(char* pArg1, int nArg2)
 {
     if (!pArg1[0])
         return pArg1;
-    Object_1408B4A10 tLocal1;
-    Object_1408B4A10* pLocal2 = &tLocal1;
     Object_1408B4A10_1 tLocal3;
-    sub_00000001408B7E60(&tLocal3, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal2, (void*)"colorcode")));
+    sub_00000001408B7E60(&tLocal3, StrGetStringByKey(StringView("colorcode")));
     char cLocal4 = (char)(nArg2 + 48);
     int nLocal5;
     ((int(*)(void*, void*, ...))sub_000000014040CFF0)(&nLocal5, (void*)"%c", cLocal4);
@@ -2357,20 +2136,12 @@ static void sub_00000001408B4B10(void* pArg1, void* pArg2, void* pArg3)
     Object_1408B4B10_5* pLocal1 = (Object_1408B4B10_5*)ItemGetChronicleData(pArg2);
     if (pLocal1)
     {
-        Object_1408B4B10 tLocal3;
-        void* pLocal2 = &tLocal3;
-        void* pLocal4 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal2, (void*)"newline"));
-        Object_1408B4B10_1 tLocal6;
-        void* pLocal5 = &tLocal6;
-        void* pLocal7 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal5, (void*)"KeyComma"));
-        Object_1408B4B10_2 tLocal9;
-        void* pLocal8 = &tLocal9;
-        void* pLocal10 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal8, (void*)"space"));
+        void* pLocal4 = StrGetStringByKey(StringView("newline"));
+        void* pLocal7 = StrGetStringByKey(StringView("KeyComma"));
+        void* pLocal10 = StrGetStringByKey(StringView("space"));
         if (!sub_0000000143C5C740())
         {
-            Object_1408B4B10_3 tLocal12;
-            void* pLocal11 = &tLocal12;
-            sub_00000001408B7E00(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal11, (void*)"ChronicleEligibilityNotice")));
+            sub_00000001408B7E00(pArg1, StrGetStringByKey(StringView("ChronicleEligibilityNotice")));
             sub_00000001408B7E00(pArg1, pLocal4);
             return;
         }
@@ -2424,9 +2195,7 @@ static void sub_00000001408B4B10(void* pArg1, void* pArg2, void* pArg3)
         }
         if (nLocal14 > 0)
         {
-            Object_1408B4B10_8 tLocal20;
-            void* pLocal19 = &tLocal20;
-            sub_00000001408B7E00(pArg1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal19, (void*)"ChronicleEligibilityNotice")));
+            sub_00000001408B7E00(pArg1, StrGetStringByKey(StringView("ChronicleEligibilityNotice")));
             sub_00000001408B7E00(pArg1, pLocal4);
         }
     }
@@ -2506,7 +2275,7 @@ void* sub_00000001408B5030(void* pArg1, void* pArg2, void* pArg3, void* pArg4, v
     __stosb((unsigned char*)aLocal22, 0, 1024);
     Object_1408B5030_1 tLocal23;
     __stosb((unsigned char*)(&tLocal23), 0, 532);
-    void* pLocal24 = ((void*(*)(Object_140384160_inAF790))StrGetStringByKey)(Object_140384160_inAF790((void*)"newline"));
+    void* pLocal24 = StrGetStringByKey(StringView("newline"));
     void* pLocal25 = pArg2;
     if ((UnitGetType((UNIT*)pLocal25) == 1 && !MonsterIsHireable((UNIT*)pLocal25)) || StatsGetState((UNIT*)pLocal25, 186))
     {
@@ -2551,7 +2320,7 @@ void* sub_00000001408B5030(void* pArg1, void* pArg2, void* pArg3, void* pArg4, v
                 int nLocal37 = nLocal36 - ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal27, 2);
                 if (nLocal37)
                 {
-                    sub_00000001404C72F0(*(char(*)[0x400])aLocal8, (char const*)((void*(*)(Object_140384160_inAF790))StrGetStringByKey)(Object_140384160_inAF790((void*)"BeltStorageModifierInfo")), nLocal37);
+                    sub_00000001404C72F0(*(char(*)[0x400])aLocal8, (char const*)StrGetStringByKey(StringView("BeltStorageModifierInfo")), nLocal37);
                     sub_000000014040D210(aLocal8, pLocal24);
                 }
             }

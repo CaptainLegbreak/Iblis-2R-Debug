@@ -9,6 +9,7 @@
 #include "D2Common/CmnAccess.h"
 #include "D2UI/UISystem.h"
 #include "intrin.h"
+#include "D2R/StringView.h"
 #include "D2Client/GamePrivate.h"
 
 #define BC_VERIFY_VALUE(expr, text) \
@@ -68,7 +69,6 @@ struct Deque_1405782A0;
 struct Element_1405054B0;
 struct Element_140508B50;
 struct Group_1404FA190_1;
-struct IAllocator_415AEB00;
 struct Inserter_140914D00;
 struct Interface_1404F15B0;
 struct Interface_1404F15B0_1;
@@ -80,7 +80,6 @@ struct Less_140177AA0;
 struct Object_14033A3B0;
 struct Object_14033A630;
 struct Object_140356B90;
-struct Object_140384160_inF4820;
 struct Object_14038FF10;
 struct Object_140397840_1;
 struct Object_14039AD60;
@@ -304,9 +303,7 @@ struct Object_1404FB170_1;
 struct Object_1404FB3D0;
 struct Object_1404FB470;
 struct Object_1404FB500;
-struct Object_1404FB500_2;
 struct Object_1404FB890;
-struct Object_1404FB890_2;
 struct Object_1404FBC10;
 struct Object_1404FBCF0;
 struct Object_1404FBCF0_1;
@@ -353,7 +350,6 @@ struct Object_140502A50;
 struct Object_140502A50_1;
 struct Object_140502A50_2;
 struct Object_140502BD0;
-struct Object_140502D10;
 struct Object_140502D10_1;
 struct Object_140502D10_2;
 struct Object_1405030E0;
@@ -591,12 +587,6 @@ struct Less_140177AA0
 struct Object_140356B90
 {
     char _unk0x00[0x120];
-};
-struct Object_140384160_inF4820
-{
-    Object_140384160_inF4820(void*);   // 0x0000000140384160
-    Object_140384160_inF4820(const Object_140384160_inF4820&);
-    void* _unk0x00[2];
 };
 struct Object_1404EFCB0
 {
@@ -2333,14 +2323,6 @@ struct Object_1404FB500
     unsigned char n09;                      // 0x09
 };
 #pragma pack(pop)
-struct Object_1404FB500_2
-{
-    char _unk0x00[0x4];
-    unsigned char an04[1];                  // 0x04
-    char _unk0x05[0x3];
-    unsigned char n08;                      // 0x08
-    unsigned char n09;                      // 0x09
-};
 #pragma pack(push, 1)
 struct Object_1404FB890
 {
@@ -2351,14 +2333,6 @@ struct Object_1404FB890
     unsigned char n07;                      // 0x07
 };
 #pragma pack(pop)
-struct Object_1404FB890_2
-{
-    char _unk0x00[0x4];
-    unsigned char an04[1];                  // 0x04
-    char _unk0x05[0x3];
-    unsigned char n08;                      // 0x08
-    unsigned char n09;                      // 0x09
-};
 #pragma pack(push, 1)
 struct Object_1404FBC10
 {
@@ -2635,10 +2609,6 @@ struct Object_140502A50_2
 struct Object_140502BD0
 {
     char _unk0x00[0x8];
-};
-struct Object_140502D10
-{
-    char _unk0x00[1];
 };
 struct Object_140502D10_1
 {
@@ -4403,14 +4373,14 @@ static void sub_00000001404F4820()
     }
     if (sub_000000014050A820(&tLocal1) > (void*)0)
     {
-        void* pLocal30 = ((void*(*)(Object_140384160_inF4820))StrGetStringByKey)(Object_140384160_inF4820((void*)"BaseRemoveDesecratedFormat"));
+        void* pLocal30 = StrGetStringByKey(StringView("BaseRemoveDesecratedFormat"));
         void* pLocal31 = sub_00000001403963A0(&tLocal1);
         void* pLocal32 = sub_000000014050A820(&tLocal1);
         sub_0000000143C5DAF0(pLocal32, pLocal31, pLocal30);
     }
     if (sub_000000014039A130(&((Object_1404F4820_3*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n80) > (void*)0)
     {
-        void* pLocal33 = ((void*(*)(Object_140384160_inF4820))StrGetStringByKey)(Object_140384160_inF4820((void*)"BaseDesecratedFormat"));
+        void* pLocal33 = StrGetStringByKey(StringView("BaseDesecratedFormat"));
         void* pLocal34 = sub_00000001403963A0(&tLocal2);
         void* pLocal35 = sub_000000014050A820(&tLocal2);
         sub_0000000143C5DAF0(pLocal35, pLocal34, pLocal33);

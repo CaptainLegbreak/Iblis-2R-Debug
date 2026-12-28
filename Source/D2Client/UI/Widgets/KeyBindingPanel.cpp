@@ -4,8 +4,10 @@
 // iblis: std:c++17
 #include <stddef.h>
 #include "D2UI/UISystem.h"
+#include "D2UI/Widgets.h"
 #include "D2Assert.h"
 #include "intrin.h"
+#include "D2R/StringView.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
@@ -26,7 +28,6 @@ struct Ck_tLocal13;
 struct Ck_tLocal7;
 struct D2AssertSite;
 struct D2ButtonWidgetStrc;
-struct D2RLoadingStrc;
 struct Eq_1403670A0;
 struct HeadB1;
 struct HeadB2;
@@ -35,73 +36,34 @@ struct Interface_143F5F020;
 struct Msg0;
 struct MsgT_140355A80;
 struct Msg_140355A80;
-struct Object_140355A80;
-struct Object_140355A80_3;
-struct Object_140355A80_4;
 struct Object_140356B90;
-struct Object_140384160_in5D530;
-struct Object_140384160_in5F020;
-struct Object_140385CB0;
 struct Object_14038FF10;
 struct Object_1406A3D40;
 struct Object_1408AF210;
 struct Object_1408AF240;
 struct Object_140FA0D20;
-struct Object_1415B01F0;
 struct Object_1415B0C20;
-struct Object_1415B5BF0;
 struct Object_1415D8460_1;
 struct Object_1415DAAE0;
 struct Object_141602440;
 struct Object_14161A390;
-struct Object_143F5CF80;
 struct Object_143F5CF80_11;
 struct Object_143F5CF80_12;
 struct Object_143F5CF80_1;
 struct Object_143F5CF80_2;
 struct Object_143F5CF80_5;
 struct Object_143F5CF80_8;
-struct Object_143F5D530;
-struct Object_143F5D530_13;
-struct Object_143F5D530_14;
 struct Object_143F5D530_15;
-struct Object_143F5D530_16;
-struct Object_143F5D530_18;
 struct Object_143F5D530_1;
-struct Object_143F5D530_22;
-struct Object_143F5D530_23;
-struct Object_143F5D530_25;
-struct Object_143F5D530_29;
-struct Object_143F5D530_2;
-struct Object_143F5D530_30;
-struct Object_143F5D530_32;
-struct Object_143F5D530_36;
 struct Object_143F5D530_37;
-struct Object_143F5D530_38;
 struct Object_143F5D530_3;
-struct Object_143F5D530_40;
 struct Object_143F5D530_44;
 struct Object_143F5D530_45;
-struct Object_143F5D530_47;
-struct Object_143F5D530_4;
-struct Object_143F5D530_51;
 struct Object_143F5D530_52;
-struct Object_143F5D530_53;
-struct Object_143F5D530_55;
 struct Object_143F5D530_59;
-struct Object_143F5D530_5;
-struct Object_143F5D530_60;
-struct Object_143F5D530_62;
 struct Object_143F5D530_66;
-struct Object_143F5D530_67;
 struct Object_143F5D530_68;
-struct Object_143F5D530_69;
 struct Object_143F5D530_6;
-struct Object_143F5D530_70;
-struct Object_143F5D530_72;
-struct Object_143F5D530_76;
-struct Object_143F5D530_7;
-struct Object_143F5D530_9;
 struct Object_143F5EE30;
 struct Object_143F5EE90;
 struct Object_143F5F020;
@@ -132,12 +94,10 @@ struct Own3_143F5D530;
 struct Own4_143F5D530;
 struct Own5_143F5D530;
 struct Owner_00000001413418C0;
-struct PropertyStore;
 struct Str_14035B680;
 struct TailB;
 struct TypeField;
 struct Whole_143F5D530;
-struct Widget;
 
 
 struct alignas(8) Object_143F5D530_6
@@ -220,18 +180,6 @@ struct Object_140356B90
 {
     char _unk0x00[0x120];
 };
-struct Object_140384160_in5D530
-{
-    Object_140384160_in5D530(void*);   // 0x0000000140384160
-    Object_140384160_in5D530(const Object_140384160_in5D530&);
-    void* _unk0x00[2];
-};
-struct Object_140384160_in5F020
-{
-    Object_140384160_in5F020(void*);   // 0x0000000140384160
-    Object_140384160_in5F020(const Object_140384160_in5F020&);
-    void* _unk0x00[3];
-};
 struct Object_14038FF10
 {
     virtual void Slot0();
@@ -245,14 +193,6 @@ struct Object_14038FF10
     virtual void Slot8();
     virtual void Slot9();
     virtual void Slot10(int);
-};
-struct Object_143F5CF80
-{
-    char _unk0x00[0x188];
-    void* p188;                         // 0x188
-    unsigned char n190;                 // 0x190
-    char _unk0x191[0xF];
-    void* p1A0;                         // 0x1A0
 };
 struct Object_143F5CF80_1
 {
@@ -281,22 +221,10 @@ struct Object_143F5CF80_8
 {
     void* _unk0x00[3];
 };
-struct Object_143F5D530
-{
-    long long _unk0x00[18];
-};
 struct Object_143F5D530_1
 {
     char _unk0x00[0x88];
     unsigned char n88;                  // 0x88
-};
-struct Object_143F5D530_13
-{
-    long long _unk0x00[36];
-};
-struct Object_143F5D530_14
-{
-    long long _unk0x00[18];
 };
 struct Object_143F5D530_15
 {
@@ -304,89 +232,11 @@ struct Object_143F5D530_15
     int n04;                            // 0x04
     unsigned char n08;                  // 0x08
 };
-struct Object_143F5D530_16
-{
-    long long _unk0x00[18];
-};
-struct Object_143F5D530_18
-{
-    long long _unk0x00[18];
-};
-struct Object_143F5D530_2
-{
-    long long _unk0x00[18];
-};
-struct Object_143F5D530_22
-{
-    long long _unk0x00[36];
-};
-struct Object_143F5D530_23
-{
-    long long _unk0x00[18];
-};
-struct Object_143F5D530_25
-{
-    long long _unk0x00[18];
-};
-struct Object_143F5D530_29
-{
-    long long _unk0x00[36];
-};
-struct Object_143F5D530_30
-{
-    long long _unk0x00[18];
-};
-struct Object_143F5D530_32
-{
-    long long _unk0x00[18];
-};
-struct Object_143F5D530_36
-{
-    long long _unk0x00[36];
-};
 struct Object_143F5D530_37
 {
     long long _unk0x00[36];
 };
-struct Object_143F5D530_38
-{
-    long long _unk0x00[18];
-};
-struct Object_143F5D530_4
-{
-    char _unk0x00[0x168];
-    int n168;                           // 0x168
-    int n16C;                           // 0x16C
-    char _unk0x170[0x4];
-    int n174;                           // 0x174
-    int n178;                           // 0x178
-    int n17C;                           // 0x17C
-    char _unk0x180[0x8];
-    void* p188;                         // 0x188
-    unsigned char n190;                 // 0x190
-    char _unk0x191[0x3];
-    int n194;                           // 0x194
-    char _unk0x198[0x10];
-    unsigned short n1A8;                // 0x1A8
-    unsigned char n1AA;                 // 0x1AA
-};
-struct Object_143F5D530_40
-{
-    long long _unk0x00[18];
-};
 struct Object_143F5D530_44
-{
-    long long _unk0x00[36];
-};
-struct Object_143F5D530_47
-{
-    long long _unk0x00[18];
-};
-struct Object_143F5D530_5
-{
-    long long _unk0x00[18];
-};
-struct Object_143F5D530_51
 {
     long long _unk0x00[36];
 };
@@ -394,33 +244,13 @@ struct Object_143F5D530_52
 {
     long long _unk0x00[36];
 };
-struct Object_143F5D530_53
-{
-    long long _unk0x00[18];
-};
-struct Object_143F5D530_55
-{
-    long long _unk0x00[18];
-};
 struct Object_143F5D530_59
 {
     long long _unk0x00[36];
 };
-struct Object_143F5D530_60
-{
-    long long _unk0x00[18];
-};
-struct Object_143F5D530_62
-{
-    long long _unk0x00[18];
-};
 struct Object_143F5D530_66
 {
     long long _unk0x00[36];
-};
-struct Object_143F5D530_67
-{
-    long long _unk0x00[18];
 };
 struct Object_143F5D530_68
 {
@@ -428,30 +258,6 @@ struct Object_143F5D530_68
     unsigned int n10;                   // 0x10
     char _unk0x14[0x1];
     unsigned char n15;                  // 0x15
-};
-struct Object_143F5D530_69
-{
-    long long _unk0x00[18];
-};
-struct Object_143F5D530_7
-{
-    long long _unk0x00[18];
-};
-struct Object_143F5D530_70
-{
-    long long _unk0x00[18];
-};
-struct Object_143F5D530_72
-{
-    long long _unk0x00[18];
-};
-struct Object_143F5D530_76
-{
-    long long _unk0x00[35];
-};
-struct Object_143F5D530_9
-{
-    long long _unk0x00[18];
 };
 struct Object_143F5EE30
 {
@@ -645,20 +451,20 @@ void sub_0000000143F60440(Object_143F60440_2* pArg1, Object_143F60440* pArg2);
 
 
 // 0x0000000143F5CF80
-void sub_0000000143F5CF80(Object_143F5CF80* pArg1)
+void sub_0000000143F5CF80(KeyBindingPanel* pThis)
 {
-    pArg1->p188 = sub_00000001408AEB40(pArg1, (void*)"BindingsList");
+    pThis->m_bindingsList = sub_00000001408AEB40(pThis, (void*)"BindingsList");
 #line 208 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\KeyBindingPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pArg1->p188, "m_bindingsList", "KeyBindingPanel must have a child BindingsList");
-    pArg1->p1A0 = sub_00000001406994F0(pArg1, (void*)"ErrorMessage");
-    if (pArg1->p1A0)
+    D2_ASSERT_TEXT_MESSAGE(pThis->m_bindingsList, "m_bindingsList", "KeyBindingPanel must have a child BindingsList");
+    pThis->p1A0 = sub_00000001406994F0(pThis, (void*)"ErrorMessage");
+    if (pThis->p1A0)
     {
-        ((Interface_143F5CF80*)pArg1->p1A0)->vf10(0);
+        ((Interface_143F5CF80*)pThis->p1A0)->vf10(0);
     }
     int nLocal1 = 0;
     int nLocal2 = 0;
     Object_143F5CF80_1 tLocal3;
-    sub_0000000143F60180(&tLocal3, &nLocal2, pArg1, &nLocal1);
+    sub_0000000143F60180(&tLocal3, &nLocal2, pThis, &nLocal1);
     if (!sub_000000014036B040())
     {
         Object_143F5CF80_2 tLocal4;
@@ -692,47 +498,47 @@ void sub_0000000143F5CF80(Object_143F5CF80* pArg1)
     void* pLocal19 = UISystem::GetPropertyStore();
     Object_143F5CF80_12 tLocal20;
     sub_0000000143F5FC80(pLocal19, &tLocal20, (void*)0x92AD9BE696113006ULL);
-    void* pLocal21 = pArg1->p188;
+    void* pLocal21 = pThis->m_bindingsList;
     float fLocal22;
     sub_000000014161A390((Object_14161A390*)pLocal21, fLocal22);
-    void* pLocal23 = pArg1->p188;
+    void* pLocal23 = pThis->m_bindingsList;
     sub_00000001416007D0((Object_1408AF210*)pLocal23, tLocal20.n00, 1, 1);
-    pArg1->n190 = tLocal20.n04;
-    sub_00000001415B01F0((Object_1415B01F0*)pArg1);
+    pThis->n190 = tLocal20.n04;
+    sub_00000001415B01F0(pThis);
 }
 
 // 0x0000000143F5D320
-void sub_0000000143F5D320(D2RLoadingStrc* pArg1)
+void sub_0000000143F5D320(KeyBindingPanel* pThis)
 {
     sub_00000001404D5CF0();
     sub_000000014036AF80();
     SELECT_RefreshHoverUnit(UnitGetControlIndex(), nullptr);
     if (sub_0000000140336790())
-        sub_0000000143F5F180((Object_143F5F180*)pArg1);
-    OnOpened(pArg1);
+        sub_0000000143F5F180((Object_143F5F180*)pThis);
+    OnOpened(pThis);
 }
 
 // 0x0000000143F5D370
-void sub_0000000143F5D370(void* pArg1)
+void sub_0000000143F5D370(KeyBindingPanel* pThis)
 {
     if (UISystem::GetRenderingToHD())
     {
-        sub_0000000143F5F180((Object_143F5F180*)pArg1);
+        sub_0000000143F5F180((Object_143F5F180*)pThis);
     }
     void* pLocal1 = UISystem::GetPropertyStore();
     sub_000000014055F4C0(pLocal1, (void*)0x92AD9BE696113006ULL);
     sub_000000014036AF30();
     SELECT_ClearSelection(UnitGetControlIndex());
-    OnClosed(pArg1);
+    OnClosed(pThis);
 }
 
 // 0x0000000143F5D3E0
-void sub_0000000143F5D3E0(Owner_00000001413418C0* pArg1)
+void sub_0000000143F5D3E0(KeyBindingPanel* pThis)
 {
     void* pLocal1;
-    if (pArg1->p1A0 && sub_000000014038FF10(pArg1->p1A0) && (pLocal1 = (void*)TIME_GetNanoseconds(), sub_000000014037A8E0(pLocal1, pArg1->p198)))
-        pArg1->p1A0->Slot10(0);
-    Object_1406A3D40* pLocal2 = (Object_1406A3D40*)sub_00000001406A2C30(pArg1, (void*)"DeleteCustomButton");
+    if ((Object_14038FF10*)pThis->p1A0 && sub_000000014038FF10((Object_14038FF10*)pThis->p1A0) && (pLocal1 = (void*)TIME_GetNanoseconds(), sub_000000014037A8E0(pLocal1, pThis->p198)))
+        ((Object_14038FF10*)pThis->p1A0)->Slot10(0);
+    Object_1406A3D40* pLocal2 = (Object_1406A3D40*)sub_00000001406A2C30(pThis, (void*)"DeleteCustomButton");
     if (pLocal2)
     {
         if (sub_00000001404D53E0() && sub_00000001406A3D40(pLocal2))
@@ -744,13 +550,13 @@ void sub_0000000143F5D3E0(Owner_00000001413418C0* pArg1)
     {
         void* pLocal3 = sub_0000000143EE1480((void*)"SettingsPanel");
         if (pLocal3)
-            sub_0000000143EE6800(pLocal3, pArg1->n1AA);
+            sub_0000000143EE6800(pLocal3, pThis->n1AA);
     }
-    Update_1415B02A0((Object_1415B02A0_1*)pArg1);
+    Update_1415B02A0(pThis);
 }
 
 // 0x0000000143F5D530
-void sub_0000000143F5D530(Object_143F5D530_4* pArg1, Object_143F5D530_1* pArg2)
+void sub_0000000143F5D530(KeyBindingPanel* pThis, Object_143F5D530_1* pArg2)
 {
     unsigned char nLocal1 = 0;
     if (((Msg0*)pArg2)->n00.Equals(Str_14035B680((void*)"SystemMessage", (void*)13)))
@@ -759,9 +565,9 @@ void sub_0000000143F5D530(Object_143F5D530_4* pArg1, Object_143F5D530_1* pArg2)
         {
             void* pLocal6 = UISystem::GetPropertyStore();
             Object_143F5D530_3 tLocal7;
-            tLocal7.n00 = sub_00000001408AF240((Object_1408AF240*)pArg1->p188);
-            tLocal7.n04 = pArg1->n190;
-            tLocal7.f08 = sub_0000000141602440((Object_141602440*)pArg1->p188);
+            tLocal7.n00 = sub_00000001408AF240((Object_1408AF240*)pThis->m_bindingsList);
+            tLocal7.n04 = pThis->n190;
+            tLocal7.f08 = sub_0000000141602440((Object_141602440*)pThis->m_bindingsList);
             sub_0000000143F5FE70(pLocal6, (void*)0x92AD9BE696113006ULL, tLocal7);
             goto L_3F5E915;
         }
@@ -771,10 +577,10 @@ void sub_0000000143F5D530(Object_143F5D530_4* pArg1, Object_143F5D530_1* pArg2)
         switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
         {
         case 6162385755020895972:
-            sub_0000000143F5F180((Object_143F5F180*)pArg1);
+            sub_0000000143F5F180((Object_143F5F180*)pThis);
             break;
         case 411989394870105550:
-            sub_0000000143F5F2B0((Object_143F5F2B0*)pArg1);
+            sub_0000000143F5F2B0((Object_143F5F2B0*)pThis);
             if (UISystem::GetRenderingToHD())
             {
                 sub_00000001404D5CF0();
@@ -809,30 +615,30 @@ void sub_0000000143F5D530(Object_143F5D530_4* pArg1, Object_143F5D530_1* pArg2)
             case 6669393338166517232:
             {
                 Object_143F5D530_15* pLocal22 = (Object_143F5D530_15*)sub_0000000143F5FE40(pArg2);
-                void* pLocal23 = pArg1->p188;
+                void* pLocal23 = pThis->m_bindingsList;
                 sub_00000001416007D0((Object_1408AF210*)pLocal23, pLocal22->n04, 0, 1);
-                pArg1->n190 = pLocal22->n08;
-                pArg1->n194 = pLocal22->n00;
-                pArg1->n1A8 = 0xFFFF;
+                pThis->n190 = pLocal22->n08;
+                pThis->n194 = pLocal22->n00;
+                pThis->n1A8 = 0xFFFF;
                 break;
             }
             case 1356258835865702249:
             {
-                pArg1->n1AA = 1;
+                pThis->n1AA = 1;
                 sub_00000001404D53B0(0);
                 UISystem::Broadcast(MsgT_140355A80(Str_14035B680((void*)"PanelManager", (void*)12), Str_14035B680((void*)"ClosePanel", (void*)10)).sub_0000000140390D80((void*)"KeyBindingDefaultsModal"));
                 break;
             }
             case -7229056367407597009:
             {
-                pArg1->n1AA = 1;
+                pThis->n1AA = 1;
                 sub_00000001404D53B0(1);
                 UISystem::Broadcast(MsgT_140355A80(Str_14035B680((void*)"PanelManager", (void*)12), Str_14035B680((void*)"ClosePanel", (void*)10)).sub_0000000140390D80((void*)"KeyBindingDefaultsModal"));
                 break;
             }
             case 8707823731315706452:
             {
-                pArg1->n1AA = 1;
+                pThis->n1AA = 1;
                 sub_00000001404D53B0(2);
                 UISystem::Broadcast(MsgT_140355A80(Str_14035B680((void*)"PanelManager", (void*)12), Str_14035B680((void*)"ClosePanel", (void*)10)).sub_0000000140390D80((void*)"KeyBindingDefaultsModal"));
                 break;
@@ -843,7 +649,7 @@ void sub_0000000143F5D530(Object_143F5D530_4* pArg1, Object_143F5D530_1* pArg2)
                 {
                     MsgT_140355A80 cancelMessage;
                     MsgT_140355A80 confirmMessage{ Str_14035B680((void*)"KeyBindingPanelMessage", (void*)22), Str_14035B680((void*)"SaveCustomDefaultsConfirm", (void*)25) };
-                    ((void(*)(void*, void*, void*, const MsgT_140355A80&, const MsgT_140355A80&, unsigned char))sub_00000001415907E0)(((void*(*)(Object_140384160_in5D530))StrGetStringByKey)(Object_140384160_in5D530((void*)"KeyBindingCustomDefaultsSaveConfirm")), ((void*(*)(Object_140384160_in5D530))StrGetStringByKey)(Object_140384160_in5D530((void*)"strYes")), ((void*(*)(Object_140384160_in5D530))StrGetStringByKey)(Object_140384160_in5D530((void*)"strNo")), confirmMessage, cancelMessage, 1);
+                    ((void(*)(void*, void*, void*, const MsgT_140355A80&, const MsgT_140355A80&, unsigned char))sub_00000001415907E0)(StrGetStringByKey(StringView("KeyBindingCustomDefaultsSaveConfirm")), StrGetStringByKey(StringView("strYes")), StrGetStringByKey(StringView("strNo")), confirmMessage, cancelMessage, 1);
                 }
                 else
                 {
@@ -863,7 +669,7 @@ void sub_0000000143F5D530(Object_143F5D530_4* pArg1, Object_143F5D530_1* pArg2)
                 {
                     MsgT_140355A80 cancelMessage;
                     MsgT_140355A80 confirmMessage{ Str_14035B680((void*)"KeyBindingPanelMessage", (void*)22), Str_14035B680((void*)"DeleteCustomDefaultsConfirm", (void*)27) };
-                    ((void(*)(void*, void*, void*, const MsgT_140355A80&, const MsgT_140355A80&, unsigned char))sub_00000001415907E0)(((void*(*)(Object_140384160_in5D530))StrGetStringByKey)(Object_140384160_in5D530((void*)"KeyBindingCustomDefaultsDeleteConfirm")), ((void*(*)(Object_140384160_in5D530))StrGetStringByKey)(Object_140384160_in5D530((void*)"strYes")), ((void*(*)(Object_140384160_in5D530))StrGetStringByKey)(Object_140384160_in5D530((void*)"strNo")), confirmMessage, cancelMessage, 1);
+                    ((void(*)(void*, void*, void*, const MsgT_140355A80&, const MsgT_140355A80&, unsigned char))sub_00000001415907E0)(StrGetStringByKey(StringView("KeyBindingCustomDefaultsDeleteConfirm")), StrGetStringByKey(StringView("strYes")), StrGetStringByKey(StringView("strNo")), confirmMessage, cancelMessage, 1);
                 }
                 break;
             }
@@ -878,19 +684,19 @@ void sub_0000000143F5D530(Object_143F5D530_4* pArg1, Object_143F5D530_1* pArg2)
         {
             if (((Msg0*)pArg2)->n00.Equals(Str_14035B680((void*)"InputMessage", (void*)12)))
             {
-                if (sub_0000000143F60830((Object_143F60830*)pArg1))
+                if (sub_0000000143F60830((Object_143F60830*)pThis))
                 {
                     switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
                     {
                     case -4757812216789178769:
-                        pArg1->n194 = 69;
+                        pThis->n194 = 69;
                         break;
                     case -8672100887008094323:
                     {
                         int nLocal88 = ((Object_143F5D530_68*)sub_0000000140699530(pArg2))->n10;
                         if (nLocal88)
                         {
-                            sub_0000000143F5EF20((Object_143F60830*)pArg1, (unsigned short)(nLocal88 < 0 ? 260 : 259));
+                            sub_0000000143F5EF20((Object_143F60830*)pThis, (unsigned short)(nLocal88 < 0 ? 260 : 259));
                         }
                         sub_000000014158F900();
                         nLocal1 = 1;
@@ -901,16 +707,16 @@ void sub_0000000143F5D530(Object_143F5D530_4* pArg1, Object_143F5D530_1* pArg2)
                         switch (((Object_143F5D530_68*)sub_0000000140699530(pArg2))->n10)
                         {
                         case 2:
-                            sub_0000000143F5EF20((Object_143F60830*)pArg1, 256);
+                            sub_0000000143F5EF20((Object_143F60830*)pThis, 256);
                             break;
                         case 8:
-                            sub_0000000143F5EF20((Object_143F60830*)pArg1, 257);
+                            sub_0000000143F5EF20((Object_143F60830*)pThis, 257);
                             break;
                         case 16:
-                            sub_0000000143F5EF20((Object_143F60830*)pArg1, 258);
+                            sub_0000000143F5EF20((Object_143F60830*)pThis, 258);
                             break;
                         default:
-                            sub_0000000143F5F020((Object_143F5F020*)pArg1, (void*)"CantAssignMB");
+                            sub_0000000143F5F020((Object_143F5F020*)pThis, (void*)"CantAssignMB");
                         }
                         sub_000000014158F900();
                         nLocal1 = 1;
@@ -920,19 +726,19 @@ void sub_0000000143F5D530(Object_143F5D530_4* pArg1, Object_143F5D530_1* pArg2)
                     {
                         if (!((Object_143F5D530_68*)sub_0000000140699530(pArg2))->n15)
                         {
-                            if (pArg1->n1A8 == 0xFFFF)
+                            if (pThis->n1A8 == 0xFFFF)
                             {
-                                pArg1->n1A8 = *(unsigned short*)((char*)sub_0000000140699530(pArg2) + 16);
+                                pThis->n1A8 = *(unsigned short*)((char*)sub_0000000140699530(pArg2) + 16);
                             }
                             else
                             {
-                                if (sub_00000001404D5F00(pArg1->n1A8))
+                                if (sub_00000001404D5F00(pThis->n1A8))
                                 {
-                                    pArg1->n1A8 = sub_00000001404D5EC0(*(unsigned short*)((char*)sub_0000000140699530(pArg2) + 16), pArg1->n1A8);
+                                    pThis->n1A8 = sub_00000001404D5EC0(*(unsigned short*)((char*)sub_0000000140699530(pArg2) + 16), pThis->n1A8);
                                 }
                                 else
                                 {
-                                    pArg1->n1A8 = *(unsigned short*)((char*)sub_0000000140699530(pArg2) + 16);
+                                    pThis->n1A8 = *(unsigned short*)((char*)sub_0000000140699530(pArg2) + 16);
                                 }
                             }
                         }
@@ -943,15 +749,15 @@ void sub_0000000143F5D530(Object_143F5D530_4* pArg1, Object_143F5D530_1* pArg2)
                         unsigned int nLocal91 = ((Object_143F5D530_68*)sub_0000000140699530(pArg2))->n10;
                         if (nLocal91 == 27)
                         {
-                            pArg1->n194 = 69;
-                            SOUNDINST_PlaySound(pArg1->n174, 0, 0, 0, 0);
+                            pThis->n194 = 69;
+                            SOUNDINST_PlaySound(pThis->m_cancelBindingSound, 0, 0, 0, 0);
                         }
                         else
                         {
-                            if (!((Object_143F5D530_68*)sub_0000000140699530(pArg2))->n15 && pArg1->n1A8 != 0xFFFF)
+                            if (!((Object_143F5D530_68*)sub_0000000140699530(pArg2))->n15 && pThis->n1A8 != 0xFFFF)
                             {
-                                sub_0000000143F5EF20((Object_143F60830*)pArg1, pArg1->n1A8);
-                                pArg1->n1A8 = 0xFFFF;
+                                sub_0000000143F5EF20((Object_143F60830*)pThis, pThis->n1A8);
+                                pThis->n1A8 = 0xFFFF;
                             }
                         }
                         sub_000000014158F900();
@@ -969,8 +775,8 @@ void sub_0000000143F5D530(Object_143F5D530_4* pArg1, Object_143F5D530_1* pArg2)
                         case 27:
                         case 32:
                         {
-                            sub_0000000143F5F180((Object_143F5F180*)pArg1);
-                            SOUNDINST_PlaySound(pArg1->n17C, 0, 0, 0, 0);
+                            sub_0000000143F5F180((Object_143F5F180*)pThis);
+                            SOUNDINST_PlaySound(pThis->m_exitMenuKeySound, 0, 0, 0, 0);
                             sub_000000014158F900();
                             if (UISystem::GetRenderingToHD())
                             {
@@ -982,9 +788,9 @@ void sub_0000000143F5D530(Object_143F5D530_4* pArg1, Object_143F5D530_1* pArg2)
                         case 8:
                         case 46:
                         {
-                            if (sub_00000001404D5D70(sub_0000000143F5EEE0(pArg1), pArg1->n190 != 0))
+                            if (sub_00000001404D5D70(sub_0000000143F5EEE0(pThis), pThis->n190 != 0))
                             {
-                                SOUNDINST_PlaySound(pArg1->n178, 0, 0, 0, 0);
+                                SOUNDINST_PlaySound(pThis->m_clearBindingSound, 0, 0, 0, 0);
                                 sub_000000014158F900();
                                 nLocal1 = 1;
                             }
@@ -994,10 +800,10 @@ void sub_0000000143F5D530(Object_143F5D530_4* pArg1, Object_143F5D530_1* pArg2)
                         case 39:
                         {
                             bool nLocal103 = nLocal94 == 37;
-                            if (nLocal103 != pArg1->n190)
+                            if (nLocal103 != pThis->n190)
                             {
-                                pArg1->n190 = (unsigned char)nLocal103;
-                                SOUNDINST_PlaySound(pArg1->n168, 0, 0, 0, 0);
+                                pThis->n190 = (unsigned char)nLocal103;
+                                SOUNDINST_PlaySound(pThis->m_primaryChangedSound, 0, 0, 0, 0);
                                 sub_000000014158F900();
                                 nLocal1 = 1;
                             }
@@ -1005,8 +811,8 @@ void sub_0000000143F5D530(Object_143F5D530_4* pArg1, Object_143F5D530_1* pArg2)
                         }
                         case 13:
                         {
-                            pArg1->n194 = sub_0000000143F5EEE0(pArg1);
-                            SOUNDINST_PlaySound(pArg1->n16C, 0, 0, 0, 0);
+                            pThis->n194 = sub_0000000143F5EEE0(pThis);
+                            SOUNDINST_PlaySound(pThis->m_startBindingKeySound, 0, 0, 0, 0);
                             sub_000000014158F900();
                             nLocal1 = 1;
                         }
@@ -1019,7 +825,7 @@ void sub_0000000143F5D530(Object_143F5D530_4* pArg1, Object_143F5D530_1* pArg2)
 L_3F5E915:;
     if (!nLocal1)
     {
-        OnMessage((Widget*)pArg1, pArg2);
+        OnMessage((Widget*)pThis, pArg2);
     }
 }
 
@@ -1105,7 +911,7 @@ void sub_0000000143F5F020(Object_143F5F020* pArg1, void* pArg2)
         {
             void* pLocal1 = pArg1->p1A0;
             Object_143F5F020_1 tLocal2;
-            sub_0000000140384160((Object_140384160*)((Object_140384160_in5F020*)(&tLocal2)), ((void*(*)(Object_140384160_in5F020))StrGetStringByKey)(Object_140384160_in5F020(pArg2)));
+            sub_0000000140384160((Object_140384160*)((StringView*)(&tLocal2)), StrGetStringByKey(StringView((const char*)pArg2)));
             sub_00000001415D8460((Object_1415D8460_1*)pLocal1, &tLocal2);
             ((Interface_143F5F020*)pArg1->p1A0)->vf10(1);
             void* pLocal3 = sub_0000000143F5F2F0(pArg1->f180);
@@ -1173,25 +979,25 @@ void* sub_0000000143F60040(Object_143F60040* pThis, void* pArg2)
 }
 
 // 0x0000000143F601E0
-void* sub_0000000143F601E0(Object_143F601E0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F601E0(KeyBindingPanel* pThis, void* pArg2, void* pArg3)
 {
-    sub_00000001415B5BF0((Object_1415B5BF0*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489CA210;
-    pArg1->n168 = 0;
-    pArg1->n16C = 0;
-    pArg1->n170 = 0;
-    pArg1->n174 = 0;
-    pArg1->n178 = 0;
-    pArg1->n17C = 0;
-    pArg1->f180 = 0.0f;
-    pArg1->p188 = 0;
-    pArg1->n190 = 1;
-    pArg1->n194 = 69;
-    __stosb((unsigned char*)(&pArg1->n198), 0, 8);
-    pArg1->p1A0 = 0;
-    pArg1->n1A8 = 0xFFFF;
-    pArg1->n1AA = 0;
-    return pArg1;
+    sub_00000001415B5BF0(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_00000001489CA210;
+    (int&)pThis->m_primaryChangedSound = 0;
+    (int&)pThis->m_startBindingKeySound = 0;
+    (int&)pThis->m_changeBindingSound = 0;
+    (int&)pThis->m_cancelBindingSound = 0;
+    (int&)pThis->m_clearBindingSound = 0;
+    (int&)pThis->m_exitMenuKeySound = 0;
+    pThis->m_errorMessageSeconds = 0.0f;
+    pThis->m_bindingsList = 0;
+    pThis->n190 = 1;
+    pThis->n194 = 69;
+    __stosb((unsigned char*)(&pThis->p198), 0, 8);
+    pThis->p1A0 = 0;
+    pThis->n1A8 = 0xFFFF;
+    pThis->n1AA = 0;
+    return (Object_143F601E0*)pThis;
 }
 
 // 0x0000000143F60350

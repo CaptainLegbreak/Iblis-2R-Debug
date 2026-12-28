@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include "D2Assert.h"
 #include "D2UI/UISystem.h"
+#include "D2UI/Widgets.h"
+#include "D2R/StringView.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
@@ -17,7 +19,6 @@
 
 struct Buffer;
 struct D2InventoryStrc;
-struct D2UIManagerStrc;
 struct Handler_1406013D0;
 struct Object_14038FF10;
 struct Object_140533650;
@@ -67,7 +68,6 @@ struct Object_1415EBAC0;
 struct Object_1415EC9C0;
 struct StringView_1406013D0;
 struct TypeField;
-struct Widget;
 struct sub_0000000140384160_Arg;
 struct sub_0000000149E89E20_Static;
 struct sub_0000000149E89E30_Static;
@@ -353,12 +353,12 @@ void VectorConstructorIterator(long long, long long, long long, void(*)(void*));
 
 
 // 0x00000001406B40B0
-void sub_00000001406B40B0(Object_1406A3E30* pArg1)
+void sub_00000001406B40B0(ControllerOverlayPanel* pThis)
 {
     sub_0000000140513140(sub_0000000140512880());
     sub_0000000140536DD0(0);
-    sub_00000001406B4850((Object_1406B4850*)pArg1);
-    sub_00000001406A3E30(pArg1);
+    sub_00000001406B4850((Object_1406B4850*)pThis);
+    sub_00000001406A3E30((Object_1406A3E30*)pThis);
     if (!sub_000000014036ADE0())
     {
         Object_1406B40B0 tLocal1;
@@ -375,7 +375,7 @@ void sub_00000001406B40B0(Object_1406A3E30* pArg1)
     }
     if (sub_0000000140536D40() == 5)
         sub_0000000140403D60();
-    OnClosed(pArg1);
+    OnClosed(pThis);
     if (sub_0000000140481490())
         sub_0000000140481860();
 }
@@ -565,7 +565,7 @@ void sub_00000001406B4BC0(Object_1406B4A40* pArg1)
 }
 
 // 0x00000001406B4DF0
-void sub_00000001406B4DF0(void* pArg1)
+void sub_00000001406B4DF0(ControllerOverlayPanel* pThis)
 {
     static sub_0000000149E89E20_Static s_t149E89E20;
     static sub_0000000149E89E30_Static s_t149E89E30;
@@ -598,14 +598,14 @@ void sub_00000001406B4DF0(void* pArg1)
         {
             StringView_1406013D0 tLocal7;
             unsigned char nLocal8;
-            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal7, (void const*)((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"ControllerPromptSpellCancel")), (unsigned long long)sub_0000000140335370(&nLocal8));
+            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal7, (void const*)StrGetStringByKey(StringView("ControllerPromptSpellCancel")), (unsigned long long)sub_0000000140335370(&nLocal8));
             sub_00000001415DE3C0(pLocal1, 23, (StringView_1406013D0 const*)(&tLocal7));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal7));
             return;
         }
         StringView_1406013D0 tLocal9;
         unsigned char nLocal10;
-        ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal9, (void const*)((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"ControllerPromptCloseMenu")), (unsigned long long)sub_0000000140335370(&nLocal10));
+        ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal9, (void const*)StrGetStringByKey(StringView("ControllerPromptCloseMenu")), (unsigned long long)sub_0000000140335370(&nLocal10));
         sub_00000001415DE3C0(pLocal1, 23, (StringView_1406013D0 const*)(&tLocal9));
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal9));
     }
@@ -694,22 +694,22 @@ void* sub_00000001406B62F0(Object_1406B62F0* pArg1, void* pArg2, void* pArg3, vo
 }
 
 // 0x00000001406B7180
-void* sub_00000001406B7180(Object_1415B5BF0* pArg1, void* pArg2, void* pArg3)
+void* sub_00000001406B7180(ControllerOverlayPanel* pThis, void* pArg2, void* pArg3)
 {
-    sub_00000001415B5BF0(pArg1, pArg2, pArg3);
-    pArg1->p00 = g_0000000145C72D28;
-    __stosb((unsigned char*)(&pArg1->n168), 0, 64);
-    pArg1->n1A8 = 0;
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n1B0, 40, 16, (void(*)(void*))(void*)sub_0000000140339830);
-    pArg1->n430 = 0;
-    pArg1->n434 = 0;
-    pArg1->n438 = 0;
-    pArg1->p440 = nullptr;
-    pArg1->p448 = nullptr;
-    pArg1->p450 = nullptr;
-    sub_00000001406B70E0(&pArg1->n458);
-    sub_00000001406B7090(&pArg1->n478);
-    return pArg1;
+    sub_00000001415B5BF0(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_0000000145C72D28;
+    __stosb((unsigned char*)(&pThis->m_panels), 0, 64);
+    (int&)pThis->m_panelsCount = 0;
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)((unsigned char*)&pThis->m_tabNames, 40, 16, (void(*)(void*))(void*)sub_0000000140339830);
+    (int&)pThis->m_tabNamesCount = 0;
+    pThis->m_singlePanelBackgroundFrame = 0;
+    pThis->m_dualPanelBackgroundFrame = 0;
+    pThis->p440 = nullptr;
+    pThis->p448 = nullptr;
+    pThis->p450 = nullptr;
+    sub_00000001406B70E0(&pThis->n458);
+    sub_00000001406B7090(&pThis->n478);
+    return (Object_1415B5BF0*)pThis;
 }
 
 // 0x00000001406B7CA0

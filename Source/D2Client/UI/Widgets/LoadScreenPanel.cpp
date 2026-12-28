@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include "D2Assert.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2UI/Widgets.h"
 
 #define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
     ((void)((expr) || ([](...) -> bool { \
@@ -11,7 +12,6 @@
         return sub_0000000140366280(&site, message); }() && (__debugbreak(), 0))))
 
 struct Buffer;
-struct D2RLoadingStrc;
 struct IAllocator_415AEB00;
 struct Object_140365630;
 struct Object_140365630_1;
@@ -27,31 +27,14 @@ struct Object_140367000;
 struct Object_140367050;
 struct Object_1403673C0;
 struct Object_140367560;
-struct Object_1415B5BF0;
 struct Object_1415B7850;
-struct Object_143F26680;
-struct Object_143FB35E0;
 struct Owner_00000001413418C0;
 struct Renderer;
 struct S;
-struct Widget;
 struct sub_00000001415F2B80_Object;
 
 
 typedef void (*Fn_140367000)(void*, void*, int);
-struct D2RLoadingStrc
-{
-    char _unk0x00[0x168];
-    int n168;                               // 0x168
-    Object_143FB35E0* p170;                 // 0x170
-    Object_143F26680* p178;                 // 0x178
-    unsigned char n180;                     // 0x180
-    char _unk0x181[0x7];
-    unsigned char n188;                     // 0x188
-    char _unk0x189[0x27];
-    sub_00000001415FBD30_Object* p1B0;      // 0x1B0
-    unsigned char n1B8;                     // 0x1B8
-};
 struct IAllocator_415AEB00
 {
     Object_140367000* pVtbl;                // 0x00
@@ -228,92 +211,92 @@ extern char g_0000000145B9BE90[];   // 0x0000000145B9BE90
 
 
 // 0x0000000140365630
-void sub_0000000140365630(sub_00000001415F2B80_Object* pArg1)
+void sub_0000000140365630(LoadScreenPanel* pThis)
 {
-    Object_1415B7850* pLocal1 = (Object_1415B7850*)sub_0000000140366710(pArg1, (void*)"LoadingScreenImage");
+    Object_1415B7850* pLocal1 = (Object_1415B7850*)sub_0000000140366710(pThis, (void*)"LoadingScreenImage");
     if (pLocal1)
     {
-        pArg1->p168 = pLocal1;
+        pThis->m_loadingScreenImage = pLocal1;
         if (!sub_0000000140F44B20())
         {
-            Object_1415B7850* pLocal2 = pArg1->p168;
-            sub_00000001415B8980(pLocal2, &pArg1->n180);
+            Object_1415B7850* pLocal2 = (Object_1415B7850*)pThis->m_loadingScreenImage;
+            sub_00000001415B8980(pLocal2, &pThis->m_englishFilename.pData);
         }
         else
         {
-            Object_1415B7850* pLocal3 = pArg1->p168;
-            sub_00000001415B8980(pLocal3, &pArg1->n1A8);
+            Object_1415B7850* pLocal3 = (Object_1415B7850*)pThis->m_loadingScreenImage;
+            sub_00000001415B8980(pLocal3, &pThis->m_nonEnglishFilename.pData);
         }
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LoadScreenPanel.cpp"
-        D2_ASSERT_TEXT_MESSAGE(sub_00000001415B6E30(sub_0000000140367480(pArg1->p168)), "m_loadingScreenImage->GetSprite()->IsValid()", "Loading screen image could not be loaded; open char progress bar sizing will be off");
-        Object_1415B7850* pLocal4 = pArg1->p168;
+        D2_ASSERT_TEXT_MESSAGE(sub_00000001415B6E30(sub_0000000140367480((Object_1415B7850*)pThis->m_loadingScreenImage)), "m_loadingScreenImage->GetSprite()->IsValid()", "Loading screen image could not be loaded; open char progress bar sizing will be off");
+        Object_1415B7850* pLocal4 = (Object_1415B7850*)pThis->m_loadingScreenImage;
         sub_00000001415B7850(pLocal4, 0);
     }
-    Object_140365630* pLocal5 = (Object_140365630*)sub_0000000140366750(pArg1, (void*)"LoadingBar");
+    Object_140365630* pLocal5 = (Object_140365630*)sub_0000000140366750(pThis, (void*)"LoadingBar");
     if (pLocal5)
     {
-        pArg1->p170 = pLocal5;
-        pArg1->p170->Slot9(0);
-        pArg1->p170->Slot10(0);
+        pThis->p170 = pLocal5;
+        ((Object_140365630*)pThis->p170)->Slot9(0);
+        ((Object_140365630*)pThis->p170)->Slot10(0);
     }
-    Object_140365630_1* pLocal6 = (Object_140365630_1*)sub_0000000140366790(pArg1, (void*)"LoadingBarBorder");
+    Object_140365630_1* pLocal6 = (Object_140365630_1*)sub_0000000140366790(pThis, (void*)"LoadingBarBorder");
     if (pLocal6)
     {
-        pArg1->p178 = pLocal6;
-        pArg1->p178->Slot9(0);
-        pArg1->p178->Slot10(0);
+        pThis->p178 = pLocal6;
+        ((Object_140365630_1*)pThis->p178)->Slot9(0);
+        ((Object_140365630_1*)pThis->p178)->Slot10(0);
     }
-    sub_00000001415B01F0((Object_1415B01F0*)pArg1);
+    sub_00000001415B01F0(pThis);
 }
 
 // 0x00000001403658D0
-void sub_00000001403658D0(Owner_00000001413418C0* pArg1)
+void sub_00000001403658D0(LoadScreenPanel* pThis)
 {
     int nLocal1 = sub_0000000140369570();
-    if ((nLocal1 == 5 || nLocal1 == 7 || nLocal1 == 6 || nLocal1 == 8) && !g_0000000149D2B8E0 && pArg1->p170)
+    if ((nLocal1 == 5 || nLocal1 == 7 || nLocal1 == 6 || nLocal1 == 8) && !g_0000000149D2B8E0 && (Object_1403658D0*)pThis->p170)
     {
         int nLocal2 = sub_0000000140482E40();
-        Object_1403658D0* pLocal3 = pArg1->p170;
+        Object_1403658D0* pLocal3 = (Object_1403658D0*)pThis->p170;
         sub_00000001403667D0(pLocal3, nLocal2, 255);
-        pArg1->p170->Slot9(true);
-        pArg1->p170->Slot10(true);
-        if (pArg1->p178)
+        ((Object_1403658D0*)pThis->p170)->Slot9(true);
+        ((Object_1403658D0*)pThis->p170)->Slot10(true);
+        if ((Object_1403658D0_1*)pThis->p178)
         {
-            pArg1->p178->Slot9(true);
-            pArg1->p178->Slot10(true);
+            ((Object_1403658D0_1*)pThis->p178)->Slot9(true);
+            ((Object_1403658D0_1*)pThis->p178)->Slot10(true);
         }
     }
     if (PrismCutsceneIsPlaying())
         sub_0000000142A4D940(0);
     else
         sub_0000000142A4D940(1);
-    Update_1415B02A0((Object_1415B02A0_1*)pArg1);
+    Update_1415B02A0(pThis);
 }
 
 // 0x0000000140365A90
-void sub_0000000140365A90(D2RLoadingStrc* pArg1)
+void sub_0000000140365A90(LoadScreenPanel* pThis)
 {
     void* pLocal1 = (void*)TIME_GetNanoseconds();
     sub_0000000140365DD0(pLocal1);
     Object_140367560* pLocal2 = (Object_140367560*)Renderer::GetInstance();
     sub_0000000140367560(pLocal2, 2);
-    sub_0000000140365E40(pArg1);
+    sub_0000000140365E40(pThis);
     sub_0000000143E35C50();
     sub_0000000140482E00(0, 0);
-    if ((*(Object_1415B7850**)&pArg1->n168))
+    if ((*(Object_1415B7850**)&pThis->m_loadingScreenImage))
     {
-        Object_1415B7850* pLocal3 = (*(Object_1415B7850**)&pArg1->n168);
+        Object_1415B7850* pLocal3 = (*(Object_1415B7850**)&pThis->m_loadingScreenImage);
         sub_00000001415B7850(pLocal3, 0);
     }
-    OnOpened(pArg1);
+    OnOpened(pThis);
 }
 
 // 0x0000000140365B20
-void sub_0000000140365B20(void* pArg1)
+void sub_0000000140365B20(LoadScreenPanel* pThis)
 {
     long long nLocal1 = (long long)TIME_GetNanoseconds();
     sub_0000000140365E00(nLocal1);
-    OnClosed(pArg1);
+    OnClosed(pThis);
     if (!PrismCutsceneIsPlaying())
     {
         void* pLocal2 = sub_0000000142B78350();
@@ -324,7 +307,7 @@ void sub_0000000140365B20(void* pArg1)
 }
 
 // 0x0000000140365B90
-void sub_0000000140365B90(void* pArg1, void* pArg2)
+void sub_0000000140365B90(LoadScreenPanel* pThis, void* pArg2)
 {
     void* pLocal1 = pArg2;
     Object_140365B90 tLocal2;
@@ -333,7 +316,7 @@ void sub_0000000140365B90(void* pArg1, void* pArg2)
         sub_000000014158F900();
         return;
     }
-    OnMessage((Widget*)pArg1, pArg2);
+    OnMessage((Widget*)pThis, pArg2);
 }
 
 // 0x0000000140365D40
@@ -370,7 +353,7 @@ void* sub_0000000140365E20()
 }
 
 // 0x0000000140365E40
-void sub_0000000140365E40(void* pArg1)
+void sub_0000000140365E40(LoadScreenPanel* pThis)
 {
     Object_140365E40 tLocal1;
     sub_0000000140367BA0(&tLocal1, (void*)"%s\\Palette\\Loading\\pal.dat", "data\\global");
@@ -396,24 +379,24 @@ void sub_00000001403669A0(Object_1403669A0* pArg1, void* pArg2, unsigned char nA
 }
 
 // 0x0000000140366DC0
-void* Object_1403673E0(Object_140366DC0* pArg1, void* pArg2, void* pArg3)
+void* Object_1403673E0(LoadScreenPanel* pThis, void* pArg2, void* pArg3)
 {
-    sub_00000001415B5BF0((Object_1415B5BF0*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_0000000145B9BE90;
-    pArg1->p168 = 0;
-    pArg1->p170 = 0;
-    pArg1->p178 = 0;
-    sub_0000000140339830(&pArg1->n180);
-    sub_0000000140339830(&pArg1->n1A8);
-    return pArg1;
+    sub_00000001415B5BF0(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_0000000145B9BE90;
+    pThis->m_loadingScreenImage = 0;
+    pThis->p170 = 0;
+    pThis->p178 = 0;
+    sub_0000000140339830(&pThis->m_englishFilename.pData);
+    sub_0000000140339830(&pThis->m_nonEnglishFilename.pData);
+    return (Object_140366DC0*)pThis;
 }
 
 // 0x0000000140366F80
-void sub_0000000140366F80(S* p)
+void sub_0000000140366F80(LoadScreenPanel* pThis)
 {
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)&p->n1A8);
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)&p->n180);
-    sub_00000001415B5CC0(p);
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)&pThis->m_nonEnglishFilename.pData);
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)&pThis->m_englishFilename.pData);
+    sub_00000001415B5CC0(pThis);
 }
 
 // 0x0000000140367000

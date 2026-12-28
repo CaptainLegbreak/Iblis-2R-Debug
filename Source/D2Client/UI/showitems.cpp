@@ -67,7 +67,6 @@ struct Object_143FC29D0;
 struct Object_143FC2A70;
 struct Object_143FC2AB0;
 struct Object_143FC2AB0_1;
-struct Object_143FC2D40_1;
 struct Object_143FC2D80;
 struct Object_143FC3980;
 

@@ -34,11 +34,9 @@
         static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
         __VA_ARGS__ }() && (__debugbreak(), 0)))
 
-struct Allocator_1436E8960;
 struct Buffer;
 struct Class_14049A420;
 struct D2AssertSite;
-struct D2DynamicPathStrc;
 struct D2HashedFileEntryStrc;
 struct D2HashedFileStrc;
 struct D2InventoryStrc;

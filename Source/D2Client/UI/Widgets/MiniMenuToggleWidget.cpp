@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Client/WidgetsPrivate.h"
+#include "D2UI/Widgets.h"
 
 
 struct Buffer;
@@ -66,46 +67,46 @@ extern char g_00000001489C8D68[];   // 0x00000001489C8D68
 
 
 // 0x0000000143F57F10
-void sub_0000000143F57F10(Object_140699A10* pArg1)
+void sub_0000000143F57F10(MiniMenuToggleWidget* pThis)
 {
     if (sub_00000001404032B0(20))
     {
-        sub_0000000140699A10(pArg1, &pArg1->nBB0);
+        sub_0000000140699A10((Object_140699A10*)pThis, &pThis->m_openedTooltip.pData);
         void* pLocal1;
         Object_140385240* pLocal2 = (Object_140385240*)(&pLocal1);
         void* pLocal3 = sub_0000000140385240(pLocal2, g_00000001489C8D0E);
         void* pLocal4;
         Object_140385240* pLocal5 = (Object_140385240*)(&pLocal4);
         void* pLocal6 = sub_0000000140385240(pLocal5, g_00000001489C8D0E);
-        sub_00000001415DAFF0((D2UIWidgetStrc*)pArg1, 2, 3, pLocal6, pLocal3);
+        sub_00000001415DAFF0((D2UIWidgetStrc*)pThis, 2, 3, pLocal6, pLocal3);
         return;
     }
-    sub_0000000140699A10(pArg1, &pArg1->nB88);
+    sub_0000000140699A10((Object_140699A10*)pThis, &pThis->m_closedTooltip.pData);
     void* pLocal7;
     Object_140385240* pLocal8 = (Object_140385240*)(&pLocal7);
     void* pLocal9 = sub_0000000140385240(pLocal8, g_00000001489C8D0E);
     void* pLocal10;
     Object_140385240* pLocal11 = (Object_140385240*)(&pLocal10);
     void* pLocal12 = sub_0000000140385240(pLocal11, g_00000001489C8D0E);
-    sub_00000001415DAFF0((D2UIWidgetStrc*)pArg1, 0, 1, pLocal12, pLocal9);
+    sub_00000001415DAFF0((D2UIWidgetStrc*)pThis, 0, 1, pLocal12, pLocal9);
 }
 
 // 0x0000000143F58100
-void* Object_143F58360(Object_143F58100* pArg1, void* pArg2, void* pArg3)
+void* Object_143F58360(MiniMenuToggleWidget* pThis, void* pArg2, void* pArg3)
 {
-    sub_00000001415D9970(pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489C8D68;
-    sub_0000000140339830(&pArg1->nB88);
-    sub_0000000140339830(&pArg1->nBB0);
-    return pArg1;
+    sub_00000001415D9970(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_00000001489C8D68;
+    sub_0000000140339830(&pThis->m_closedTooltip.pData);
+    sub_0000000140339830(&pThis->m_openedTooltip.pData);
+    return (Object_143F58100*)pThis;
 }
 
 // 0x0000000143F581E0
-void sub_0000000143F581E0(S* p)
+void sub_0000000143F581E0(MiniMenuToggleWidget* pThis)
 {
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)&p->nBB0);
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)&p->nB88);
-    sub_0000000140743EA0((Object_1415E6640*)p);
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)&pThis->m_openedTooltip.pData);
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)&pThis->m_closedTooltip.pData);
+    sub_0000000140743EA0((Object_1415E6640*)pThis);
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F582A0

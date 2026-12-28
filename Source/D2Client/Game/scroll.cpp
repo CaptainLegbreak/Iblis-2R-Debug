@@ -7,7 +7,6 @@
 #include "D2Client/GamePrivate.h"
 
 
-struct D2DynamicPathStrc;
 struct Object_140391BE0;
 struct Object_1403F33F0;
 struct Object_1403F33F0_1;

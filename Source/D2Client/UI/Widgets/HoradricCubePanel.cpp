@@ -3,7 +3,9 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2UI/UISystem.h"
+#include "D2UI/Widgets.h"
 #include "D2Assert.h"
+#include "D2R/StringView.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define D2_CAPTURES(...) __VA_ARGS__
@@ -15,7 +17,6 @@
 struct Buffer;
 struct D2AssertSite;
 struct D2InventoryStrc;
-struct D2RLoadingStrc;
 struct D2UIWidgetStrc;
 struct Handler_1406013D0;
 struct Interface_1408C7140;
@@ -24,7 +25,6 @@ struct Object_14055B8A0;
 struct Object_1406999A0;
 struct Object_14074C0D0;
 struct Object_14088DC80_2;
-struct Object_14088DC80_3;
 struct Object_1408C7230;
 struct Object_1408C7230_1;
 struct Object_1408C7230_2;
@@ -196,11 +196,11 @@ static bool sub_00000001408C9900(void* pArg1, void* pArg2);
 
 
 // 0x00000001408C6BD0
-void sub_00000001408C6BD0(D2UIWidgetStrc* pArg1)
+void sub_00000001408C6BD0(HoradricCubePanel* pThis)
 {
     sub_000000014036ADF0();
-    sub_00000001408C7670(pArg1, UnitGetControl(UnitGetControlIndex()));
-    sub_00000001408C79D0(pArg1, 0);
+    sub_00000001408C7670(pThis, UnitGetControl(UnitGetControlIndex()));
+    sub_00000001408C79D0(pThis, 0);
     sub_00000001404035B0(1, 0);
     if (sub_0000000140336790())
     {
@@ -216,21 +216,21 @@ void sub_00000001408C6BD0(D2UIWidgetStrc* pArg1)
             sub_00000001406B4580((Object_1406B4580*)pLocal3, 25);
             sub_00000001406B4580((Object_1406B4580*)pLocal3, 1);
         }
-        sub_00000001415B5F80(pArg1);
-        sub_00000001408C7560(pArg1);
+        sub_00000001415B5F80((D2UIWidgetStrc*)pThis);
+        sub_00000001408C7560(pThis);
     }
-    OnOpened((D2RLoadingStrc*)pArg1);
+    OnOpened(pThis);
 }
 
 // 0x00000001408C6DB0
-void sub_00000001408C6DB0(D2UIWidgetStrc* pArg1)
+void sub_00000001408C6DB0(HoradricCubePanel* pThis)
 {
-    sub_00000001408C7670(pArg1, nullptr);
-    sub_00000001408C79D0(pArg1, 0);
+    sub_00000001408C7670(pThis, nullptr);
+    sub_00000001408C79D0(pThis, 0);
     if (sub_0000000140336790())
     {
-        sub_00000001408C7630(pArg1);
-        sub_00000001415B5FB0(pArg1);
+        sub_00000001408C7630(pThis);
+        sub_00000001415B5FB0((D2UIWidgetStrc*)pThis);
         PropertyStore* pLocal1 = UISystem::GetPropertyStore();
         if (sub_000000014040C970(pLocal1, (void*)0x56E7D51BC75D3895))
         {
@@ -255,7 +255,7 @@ void sub_00000001408C6DB0(D2UIWidgetStrc* pArg1)
         sub_0000000140356B90(&tLocal6);
     }
     sub_000000014074C0D0((Object_14074C0D0*)sub_00000001408C7B20());
-    OnClosed(pArg1);
+    OnClosed(pThis);
 }
 
 // 0x00000001408C7140
@@ -335,21 +335,21 @@ void sub_00000001408C7230()
 }
 
 // 0x00000001408C7560
-void sub_00000001408C7560(void* pArg1)
+void sub_00000001408C7560(HoradricCubePanel* pThis)
 {
     Handler_1406013D0* pLocal1 = (Handler_1406013D0*)sub_00000001406B4530();
-    if (pLocal1 && !sub_00000001408C7A70(pArg1))
+    if (pLocal1 && !sub_00000001408C7A70(pThis))
     {
         StringView_1406013D0 tLocal2;
         unsigned char nLocal3;
-        ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal2, (void const*)((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"strUiMenu2")), (unsigned long long)sub_0000000140335370(&nLocal3));
+        ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal2, (void const*)StrGetStringByKey(StringView("strUiMenu2")), (unsigned long long)sub_0000000140335370(&nLocal3));
         sub_00000001415DE3C0(pLocal1, 2, (StringView_1406013D0 const*)(&tLocal2));
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal2));
     }
 }
 
 // 0x00000001408C7630
-void sub_00000001408C7630(void* pArg1)
+void sub_00000001408C7630(HoradricCubePanel* pThis)
 {
     void* pLocal1 = sub_00000001406B4530();
     if (pLocal1)
@@ -357,9 +357,9 @@ void sub_00000001408C7630(void* pArg1)
 }
 
 // 0x00000001408C7670
-void sub_00000001408C7670(void* pArg1, void* pArg2)
+void sub_00000001408C7670(HoradricCubePanel* pThis, void* pArg2)
 {
-    void* pLocal1 = sub_000000014072BAE0(pArg1, (void*)"grid");
+    void* pLocal1 = sub_000000014072BAE0(pThis, (void*)"grid");
     if (pLocal1)
     {
         sub_000000014088DB70((Object_14088DB70*)pLocal1, (UNIT*)pArg2);
@@ -369,7 +369,7 @@ void sub_00000001408C7670(void* pArg1, void* pArg2)
 }
 
 // 0x00000001408C76E0
-bool sub_00000001408C76E0(void* pArg1, Object_1408C76E0* pArg2)
+bool sub_00000001408C76E0(HoradricCubePanel* pThis, Object_1408C76E0* pArg2)
 {
     switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
     {
@@ -380,7 +380,7 @@ bool sub_00000001408C76E0(void* pArg1, Object_1408C76E0* pArg2)
         sub_00000001404035E0(25, 0);
         return sub_000000014158F900();
     case -2209146576252131593:
-        return ((bool(*)(void*, unsigned char))sub_00000001408C79D0)(pArg1, 1);
+        return ((bool(*)(void*, unsigned char))sub_00000001408C79D0)(pThis, 1);
     default:
 #line 263 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HoradricCubePanel.cpp"
         BC_ASSERT_HAND(false, (&c0 = *(const Reported*)pArg2), "false", "\"Unknown Horadric Cube panel message %ul\"", sub_00000001408C80D0, "Unknown Horadric Cube panel message %ul", &c0.n88);
@@ -388,9 +388,9 @@ bool sub_00000001408C76E0(void* pArg1, Object_1408C76E0* pArg2)
 }
 
 // 0x00000001408C79D0
-void sub_00000001408C79D0(void* pArg1, unsigned char nArg2)
+void sub_00000001408C79D0(HoradricCubePanel* pThis, unsigned char nArg2)
 {
-    Object_1415B7850* pLocal1 = (Object_1415B7850*)sub_0000000140752B00(pArg1, (void*)"flourish");
+    Object_1415B7850* pLocal1 = (Object_1415B7850*)sub_0000000140752B00(pThis, (void*)"flourish");
     if (pLocal1)
     {
         pLocal1->Slot9(*(bool*)&nArg2);
@@ -402,12 +402,12 @@ void sub_00000001408C79D0(void* pArg1, unsigned char nArg2)
 }
 
 // 0x00000001408C7A70
-bool sub_00000001408C7A70(void* pArg1)
+bool sub_00000001408C7A70(HoradricCubePanel* pThis)
 {
     void* pLocal1 = UISystem::GetPanel("PlayerInventoryExpansionLayout");
     void* pLocal2 = UISystem::GetPanel("PlayerInventoryOriginalLayout");
     Object_1408C7A70 tLocal3 = {};
-    return sub_00000001408C9900(&tLocal3, pLocal2) || sub_00000001408C9900(&tLocal3, pLocal1) || sub_00000001408C9900(&tLocal3, pArg1);
+    return sub_00000001408C9900(&tLocal3, pLocal2) || sub_00000001408C9900(&tLocal3, pLocal1) || sub_00000001408C9900(&tLocal3, pThis);
 }
 
 // 0x00000001408C7FE0

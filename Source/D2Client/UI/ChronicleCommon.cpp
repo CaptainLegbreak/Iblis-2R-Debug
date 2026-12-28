@@ -6,6 +6,7 @@
 #include "intrin.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
+#include "D2R/StringView.h"
 #include "D2Client/UIPrivate.h"
 
 #define BC_VERIFY_VALUE(expr, text) \
@@ -19,9 +20,7 @@
 
 struct Buffer;
 struct D2InventoryStrc;
-struct D2ItemsTable;
 struct Object_14033E540;
-struct Object_140384160_in32E40;
 struct Object_1404AAC00;
 struct Object_1404AAC70;
 struct Object_1404AAC70_1;
@@ -79,12 +78,6 @@ struct VerifySite;
 
 enum class Byte : unsigned char {};
 
-struct Object_140384160_in32E40
-{
-    Object_140384160_in32E40(void*);   // 0x0000000140384160
-    Object_140384160_in32E40(const Object_140384160_in32E40&);
-    void* _unk0x00[2];
-};
 struct Object_140732E40
 {
     long long _unk0x00[6];
@@ -380,7 +373,7 @@ void sub_0000000140732E40(unsigned char nArg1, int nArg2)
     }
     unsigned char nLocal12;
     void* pLocal11 = Allocator_143E5C680(&nLocal12);
-    void* pLocal13 = ((void*(*)(Object_140384160_in32E40))StrGetStringByKey)(Object_140384160_in32E40((void*)"colorcode"));
+    void* pLocal13 = StrGetStringByKey(StringView("colorcode"));
     Object_140732E40_5 tLocal14;
     String_143E5C680(&tLocal14, pLocal13, (unsigned long long)pLocal11);
     unsigned long long nLocal15 = (unsigned long long)(&((Object_140732E40_6*)sub_000000014033EFC0(&tLocal14))->n01);
@@ -415,7 +408,7 @@ void sub_0000000140732E40(unsigned char nArg1, int nArg2)
     void* pLocal29 = (void*)": ";
     unsigned char nLocal31;
     void* pLocal30 = String_143E5C680(&tLocal6, pLocal29, (unsigned long long)Allocator_143E5C680(&nLocal31));
-    void* pLocal32 = ((void*(*)(Object_140384160_in32E40))StrGetStringByKey)(Object_140384160_in32E40((void*)"ChronicleItemFoundPrefix"));
+    void* pLocal32 = StrGetStringByKey(StringView("ChronicleItemFoundPrefix"));
     Object_140732E40_12 tLocal33;
     sub_0000000140335390(&tLocal33, sub_000000014037A820(pLocal32, pLocal30));
     FreeBuffer(*(Buffer*)(&tLocal6));

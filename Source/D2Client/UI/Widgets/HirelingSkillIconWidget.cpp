@@ -5,6 +5,7 @@
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2UI/Widgets.h"
 
 
 struct Buffer;
@@ -12,7 +13,6 @@ struct Object_140743F90;
 struct Object_140744860;
 struct Object_140744860_Arg2;
 struct Object_1415B7850;
-struct Object_1415E6640;
 struct Object_143F83560;
 struct Object_143F83560_1;
 struct Object_143F837A0;
@@ -28,15 +28,6 @@ struct Buffer
 struct Object_140744860_Arg2
 {
     char _unk0x00[0x10];
-};
-struct Object_1415E6640
-{
-    char _unk0x00[0x558];
-    unsigned char n558;                     // 0x558
-    char _unk0x559[0x13F];
-    unsigned char n698;                     // 0x698
-    char _unk0x699[0x29F];
-    unsigned char n938;                     // 0x938
 };
 struct Object_143F83560
 {
@@ -145,12 +136,12 @@ void* sub_0000000143F83860(Object_143F83860_1* pArg1, Object_143F83860* pArg2)
 }
 
 // 0x0000000143F83AC0
-void sub_0000000143F83AC0(Object_1415E6640* pArg1)
+void sub_0000000143F83AC0(HirelingSkillIconWidget* pThis)
 {
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->n938));
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->n698));
-    sub_0000000140743F90((Object_140743F90*)(&pArg1->n558));
-    sub_00000001415E6640(pArg1);
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->m_skillIconFilename.pData));
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->n698));
+    sub_0000000140743F90((Object_140743F90*)(&pThis->n558));
+    sub_00000001415E6640(pThis);
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F83BA0

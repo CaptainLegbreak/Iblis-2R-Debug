@@ -56,9 +56,6 @@
 
 struct ArrayRecord;
 struct Array_14041FD60;
-struct AutoMapCentersSetting_140097F30;
-struct AutoMapCentersSetting_140098060;
-struct AutoMapCentersSetting_140098190;
 struct Bits64_0_63;
 struct Buffer;
 struct D2AssertArgsStrc;
@@ -75,7 +72,6 @@ struct Frame_140414AF0_1;
 struct Frame_140415F50_1;
 struct Frame_1415B6880;
 struct Group_1404136B0_6;
-struct IAllocator_415AEB00;
 struct Object_140355A80;
 struct Object_140356B90;
 struct Object_140357670_1;
@@ -349,7 +345,6 @@ struct Registry_1409A3300;
 struct Result_14041E320;
 struct SaveSystem;
 struct Scale_14041CF60;
-struct Setting_0000000140093760;
 struct Size_1403916E0;
 struct Sprite_149D3B328;
 struct Tile_1403916E0;

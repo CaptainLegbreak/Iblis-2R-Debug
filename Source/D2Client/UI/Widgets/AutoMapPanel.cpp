@@ -5,6 +5,7 @@
 #include "D2Assert.h"
 #include "intrin.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2UI/Widgets.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -23,11 +24,8 @@ struct Object_14040D670;
 struct Object_14069E330;
 struct Object_14069F900;
 struct Object_14069F900_1;
-struct Object_1415B01F0;
 struct Object_1415B0380_1;
-struct Object_1415B5BF0;
 struct Object_142A47E70;
-struct Object_143F74790;
 struct Object_143F74790_1;
 struct Object_143F74790_2;
 struct Object_143F74790_3;
@@ -46,31 +44,17 @@ struct Object_143F74AB0_5;
 struct Object_143F74D00;
 struct Object_143F74D00_1;
 struct Object_143F74D00_2;
-struct Object_143F74D00_3;
 struct Object_143F74D00_4;
 struct Object_143F74D00_5;
-struct Object_143F75A00;
 struct Object_143F75A00_1;
 struct Object_143F76870;
-struct Owner_00000001413418C0;
-struct Setting_0000000140093760;
 struct TypeField;
 struct Type_143F76280;
-struct Widget;
 
 
 struct Object_143F74790_1
 {
     long long _unk0x00[162];
-};
-struct Object_143F74790
-{
-    char _unk0x00[0x168];
-    Object_143F74790_1 a168[4];
-    char _unk0x15A8[0x2C];
-    int n15D4;                          // 0x15D4
-    int n15D8;                          // 0x15D8
-    float f15DC;                        // 0x15DC
 };
 struct Object_143F74790_3
 {
@@ -152,17 +136,6 @@ struct Object_143F74D00_2
 {
     void* _unk0x00[2];
 };
-struct Object_143F74D00_3
-{
-    char _unk0x00[0x15A8];
-    float f15A8;                        // 0x15A8
-    float f15AC;                        // 0x15AC
-    char _unk0x15B0[0x4];
-    float f15B4;                        // 0x15B4
-    float f15B8;                        // 0x15B8
-    float f15BC;                        // 0x15BC
-    float f15C0;                        // 0x15C0
-};
 struct Object_143F74D00_4
 {
     void* _unk0x00[2];
@@ -171,19 +144,6 @@ struct Object_143F74D00_5
 {
     int n00;                            // 0x00
     int _unk0x04;
-};
-struct Object_143F75A00
-{
-    char _unk0x00[0x48];
-    long long n48;                          // 0x48
-    char _unk0x50[0x1560];
-    float f15B0;                            // 0x15B0
-    char _unk0x15B4[0x10];
-    unsigned char n15C4;                    // 0x15C4
-    char _unk0x15C5[0x7];
-    unsigned char n15CC;                    // 0x15CC
-    char _unk0x15CD[0x13];
-    bool b15E0;                             // 0x15E0
 };
 struct Object_143F75A00_1
 {
@@ -230,14 +190,6 @@ struct Type_143F76280
     float f15DC;                        // 0x15DC
     unsigned char n15E0;                // 0x15E0
 };
-struct Widget
-{
-
-
-    void OnMessage(void*);   // 0x00000001415B04B0
-    void Draw_1415B0380();   // 0x00000001415B0380
-    void* GetBoundingRectOfChildren(void*);   // 0x00000001415B0740
-};
 struct sub_0000000143F76520
 {
     sub_0000000143F76520(void*);   // 0x0000000143F76520
@@ -261,14 +213,14 @@ Object_143F76870* sub_0000000143F76870(void* pOwner, void* pFirst, void* pSecond
 
 
 // 0x0000000143F74790
-void sub_0000000143F74790(Object_143F74790* pArg1)
+void sub_0000000143F74790(AutoMapPanel* pThis)
 {
     Object_143F74790_2 tLocal1;
     VectorConstructorIterator((long long)(&tLocal1), 48, 4, (void(*)(void*))sub_0000000143F76440);
     int nLocal2 = 0;
     for (; nLocal2 < 4; ++nLocal2)
     {
-        Object_143F74790_4* pLocal3 = (Object_143F74790_4*)(&pArg1->a168[nLocal2]);
+        Object_143F74790_4* pLocal3 = (Object_143F74790_4*)(&((Object_143F74790_1(&)[4])pThis->m_tilesDefaultFilename)[nLocal2]);
         Object_143F74790_9* pLocal4 = (Object_143F74790_9*)(&tLocal1.a00[nLocal2]);
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AutoMapPanel.cpp"
         D2_ASSERT_TEXT(pLocal3->n280 > 0, "currIn.numPaths > 0");
@@ -300,14 +252,14 @@ void sub_0000000143F74790(Object_143F74790* pArg1)
         }
     }
     sub_0000000140411250(sub_0000000143F76230(&tLocal1));
-    sub_0000000140411300(pArg1->n15D4, pArg1->n15D8);
-    sub_0000000140411330(pArg1->f15DC);
-    sub_00000001415B01F0((Object_1415B01F0*)pArg1);
+    sub_0000000140411300(pThis->m_unitLabelFont, pThis->m_unitLabelOffset);
+    sub_0000000140411330(pThis->m_unitLabelBackgroundOpacity);
+    sub_00000001415B01F0(pThis);
     VectorDestructorIterator((long long)(&tLocal1), 48, 4, (void(*)(void*))sub_0000000143F765D0);
 }
 
 // 0x0000000143F74AB0
-void sub_0000000143F74AB0(Object_143F75A00* pArg1, Object_143F74AB0* pArg2)
+void sub_0000000143F74AB0(AutoMapPanel* pThis, Object_143F74AB0* pArg2)
 {
     Object_143F74AB0* pLocal1 = pArg2;
     Object_143F74AB0_1 tLocal2;
@@ -350,21 +302,21 @@ void sub_0000000143F74AB0(Object_143F75A00* pArg1, Object_143F74AB0* pArg2)
         Object_143F74AB0_5 tLocal8;
         void* pLocal9;
         if (sub_00000001403670A0(pLocal6, sub_000000014035B680_Arg(&tLocal8, (void*)"SystemMessage", (void*)13)) && (pLocal9 = &pArg2->n88, sub_00000001403670A0(pLocal9, sub_000000014035B680_Arg(&tLocal7, (void*)"ResolutionChanged", (void*)17))))
-            sub_0000000143F75A00(pArg1, 1);
+            sub_0000000143F75A00(pThis, 1);
     }
-    ((Widget*)pArg1)->OnMessage(pArg2);
+    pThis->OnMessage(pArg2);
 }
 
 // 0x0000000143F74CC0
-void sub_0000000143F74CC0(Owner_00000001413418C0* pArg1)
+void sub_0000000143F74CC0(AutoMapPanel* pThis)
 {
     if (sub_0000000140412B80() == 1)
-        sub_0000000143F75A00((Object_143F75A00*)pArg1, 0);
-    Update_1415B02A0((Object_1415B02A0_1*)pArg1);
+        sub_0000000143F75A00(pThis, 0);
+    Update_1415B02A0(pThis);
 }
 
 // 0x0000000143F74D00
-void AutoMapPanel_Draw(Object_143F74D00_3* pArg1)
+void AutoMapPanel_Draw(AutoMapPanel* pThis)
 {
     Object_143F74D00 tLocal1;
     ZoneScoped((Object_14033A3B0*)(&tLocal1), g_00000001489CE570, 1);
@@ -375,10 +327,10 @@ void AutoMapPanel_Draw(Object_143F74D00_3* pArg1)
     if (sub_0000000140412B80() == 1)
     {
         Object_143F74D00_2 tLocal6;
-        sub_000000014069E3F0(pArg1, &tLocal6);
+        sub_000000014069E3F0(pThis, &tLocal6);
         void* pLocal7;
         sub_000000014069F900((Object_14069F900_1*)(&tLocal6), (Object_14069F900*)(&pLocal7));
-        float aLocal8[] = { sub_000000014069E380((Object_14069E330*)pArg1) * pArg1->f15AC, pArg1->f15B4, pArg1->f15B8, pArg1->f15BC, pArg1->f15C0, fLocal5 };
+        float aLocal8[] = { sub_000000014069E380((Object_14069E330*)pThis) * pThis->m_miniTileScale, pThis->m_maxOpacity, pThis->m_highOpacity, pThis->m_lowOpacity, pThis->m_minOpacity, fLocal5 };
         sub_0000000140411890(&tLocal6, &pLocal7, aLocal8);
     }
     else
@@ -397,10 +349,10 @@ void AutoMapPanel_Draw(Object_143F74D00_3* pArg1)
         case 2:
             tLocal12.n00 += sub_0000000140348780() / 4;
         }
-        float aLocal13[] = { sub_000000014069E380((Object_14069E330*)pArg1) * pArg1->f15A8, pArg1->f15B4, pArg1->f15B8, pArg1->f15BC, pArg1->f15C0, fLocal5 };
+        float aLocal13[] = { sub_000000014069E380((Object_14069E330*)pThis) * pThis->m_tileScale, pThis->m_maxOpacity, pThis->m_highOpacity, pThis->m_lowOpacity, pThis->m_minOpacity, fLocal5 };
         sub_0000000140411890(&tLocal11, &tLocal12, aLocal13);
     }
-    Draw_1415B0380((Object_1415B0380_1*)pArg1);
+    Draw_1415B0380((Object_1415B0380_1*)pThis);
     sub_000000014033AAB0(&tLocal1);
 }
 
@@ -437,25 +389,25 @@ void* sub_0000000143F74FE0()
 }
 
 // 0x0000000143F75A00
-void sub_0000000143F75A00(Object_143F75A00* pArg1, unsigned char nArg2)
+void sub_0000000143F75A00(AutoMapPanel* pThis, unsigned char nArg2)
 {
     bool bLocal1 = sub_00000001404122C0() || sub_00000001403F2ED0() == 1;
-    if (nArg2 || bLocal1 != pArg1->b15E0)
+    if (nArg2 || bLocal1 != pThis->b15E0)
     {
-        pArg1->b15E0 = bLocal1;
+        pThis->b15E0 = bLocal1;
         Object_143F75A00_1 tLocal2;
         tLocal2.f00 = bLocal1 ? 0.0f : 1.0f;
         tLocal2.f04 = 0.0f;
-        pArg1->n48 = *(long long*)&tLocal2;
+        (long long&)pThis->m_anchor = *(long long*)&tLocal2;
         void* pLocal3 = sub_0000000140348800();
-        void* pLocal4 = sub_000000014041CE20(&pLocal3, pArg1->f15B0);
-        sub_00000001415B4760(pArg1, &pLocal4);
-        void* pLocal5 = bLocal1 ? &pArg1->n15C4 : &pArg1->n15CC;
-        sub_00000001415B0AE0(pArg1, pLocal5);
+        void* pLocal4 = sub_000000014041CE20(&pLocal3, pThis->m_miniScreenSizeFraction);
+        sub_00000001415B4760(pThis, &pLocal4);
+        void* pLocal5 = bLocal1 ? (unsigned char*)&pThis->m_miniOffsetLeft.x : (unsigned char*)&pThis->m_miniOffsetRight.x;
+        sub_00000001415B0AE0(pThis, pLocal5);
         if (!bLocal1)
         {
-            int nLocal6 = sub_00000001406BBDB0(pArg1);
-            sub_00000001415B0BC0(pArg1, nLocal6 - sub_0000000140847840(pArg1));
+            int nLocal6 = sub_00000001406BBDB0(pThis);
+            sub_00000001415B0BC0(pThis, nLocal6 - sub_0000000140847840(pThis));
         }
     }
 }
@@ -463,7 +415,7 @@ void sub_0000000143F75A00(Object_143F75A00* pArg1, unsigned char nArg2)
 // 0x0000000143F76280
 void* sub_0000000143F76280(Type_143F76280* pArg1, void* pArg2, void* pArg3)
 {
-    sub_00000001415B5BF0((Object_1415B5BF0*)pArg1, pArg2, pArg3);
+    sub_00000001415B5BF0((Panel*)pArg1, pArg2, pArg3);
     pArg1->p00 = g_00000001489CE3B8;
     VectorConstructorIterator((long long)(&pArg1->n168), 0x510, 4, (void(*)(void*))StringSets_140C3E810::StringSets_140C3E810);
     pArg1->f15A8 = 1.0f;

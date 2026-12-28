@@ -5,6 +5,8 @@
 #include <new>
 #include "D2Assert.h"
 #include "D2UI/UISystem.h"
+#include "D2UI/Widgets.h"
+#include "D2R/StringView.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define D2_CAPTURES(...) __VA_ARGS__
@@ -28,9 +30,6 @@ struct Object_140355A80;
 struct Object_140355A80_3;
 struct Object_140355A80_4;
 struct Object_140356B90;
-struct Object_140384160_in16120;
-struct Object_140384160_in17C60;
-struct Object_14038FF10;
 struct Object_1406A3DF0;
 struct Object_14074C0B0;
 struct Object_1415A2C20;
@@ -46,7 +45,6 @@ struct Object_1416872D0;
 struct Object_14168BDA0;
 struct Object_141692740;
 struct Object_143F15C80;
-struct Object_143F15C80_1;
 struct Object_143F15C80_2;
 struct Object_143F15C80_3;
 struct Object_143F15C80_4;
@@ -70,19 +68,16 @@ struct Object_143F16810_9;
 struct Object_143F16B60;
 struct Object_143F16D50;
 struct Object_143F16FB0;
-struct Object_143F16FB0_10;
 struct Object_143F16FB0_11;
 struct Object_143F16FB0_12;
 struct Object_143F16FB0_13;
 struct Object_143F16FB0_14;
-struct Object_143F16FB0_15;
 struct Object_143F16FB0_16;
 struct Object_143F16FB0_17;
 struct Object_143F16FB0_18;
 struct Object_143F16FB0_19;
 struct Object_143F16FB0_1;
 struct Object_143F16FB0_2;
-struct Object_143F16FB0_3;
 struct Object_143F16FB0_4;
 struct Object_143F16FB0_5;
 struct Object_143F16FB0_6;
@@ -113,7 +108,6 @@ struct Object_143F187C0_1;
 struct Object_143F198D0;
 struct Object_143F19A70;
 struct Object_143F19A70_1;
-struct Object_143F1C0A0;
 struct Object_143F1C540;
 struct Object_143F1C540_1;
 struct Object_143FAB1A0;
@@ -121,7 +115,6 @@ struct Object_143FACA80;
 struct PropertyStore;
 struct Reported;
 struct VerifySite;
-struct Widget;
 struct sub_00000001403C03E0_Pair;
 
 
@@ -176,23 +169,6 @@ struct Object_140356B90
 {
     char _unk0x00[0x120];
 };
-struct Object_140384160_in16120
-{
-    Object_140384160_in16120(void*);   // 0x0000000140384160
-    Object_140384160_in16120(const Object_140384160_in16120&);
-    int _unk0x00[3];
-};
-struct Object_140384160_in17C60
-{
-    Object_140384160_in17C60(void*);   // 0x0000000140384160
-    Object_140384160_in17C60(const Object_140384160_in17C60&);
-    void* _unk0x00[2];
-};
-struct Object_14038FF10
-{
-    char _unk0x00[0x190];
-    void* p190;                             // 0x190
-};
 struct Object_1415B5BF0
 {
     void* p00;                              // 0x00
@@ -240,11 +216,6 @@ struct Object_141614900
 struct Object_143F15C80
 {
     long long _unk0x00[18];
-};
-struct Object_143F15C80_1
-{
-    char _unk0x00[0x1C0];
-    unsigned char n1C0;                 // 0x1C0
 };
 struct Object_143F15C80_2
 {
@@ -401,10 +372,6 @@ struct Object_143F16FB0_1
 {
     void* _unk0x00[2];
 };
-struct Object_143F16FB0_10
-{
-    void* _unk0x00[2];
-};
 struct Object_143F16FB0_11
 {
     long long _unk0x00[5];
@@ -420,10 +387,6 @@ struct Object_143F16FB0_13
 struct Object_143F16FB0_14
 {
     long long _unk0x00[36];
-};
-struct Object_143F16FB0_15
-{
-    void* _unk0x00[2];
 };
 struct Object_143F16FB0_16
 {
@@ -444,10 +407,6 @@ struct Object_143F16FB0_19
 struct Object_143F16FB0_2
 {
     void* _unk0x00[6];
-};
-struct Object_143F16FB0_3
-{
-    void* _unk0x00[2];
 };
 struct Object_143F16FB0_4
 {
@@ -658,11 +617,6 @@ struct Object_143F19A70_1
 {
     void* _unk0x00[4];
 };
-struct Object_143F1C0A0
-{
-    char _unk0x00[0x1C0];
-    unsigned char n1C0;                     // 0x1C0
-};
 struct Object_143F1C540
 {
     unsigned char n00;                  // 0x00
@@ -719,17 +673,17 @@ void sub_0000000143F1C7F0(void* pArg1, void* pArg2, int nArg3);
 
 
 // 0x0000000143F15C80
-void sub_0000000143F15C80(Object_143F15C80_1* pArg1, Object_143F15C80_2* pArg2)
+void sub_0000000143F15C80(LootFilterProfilePanel* pThis, Object_143F15C80_2* pArg2)
 {
     void* pLocal1 = pArg2;
     Object_143F15C80 tLocal2;
     if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal2, (void*)"LootFilterProfilePanelMessage", (void*)29)))
     {
-        void* pLocal3 = &pArg1->n1C0;
+        void* pLocal3 = &pThis->n1C0;
         void* pLocal4 = sub_0000000140699710(&pArg2->n88);
         Object_143F15C80_3 tLocal5;
         sub_0000000143F1DF90(pLocal3, &tLocal5, &pLocal4);
-        void* pLocal6 = &pArg1->n1C0;
+        void* pLocal6 = &pThis->n1C0;
         Object_143F15C80_4 tLocal7;
         if (sub_0000000143F1C1F0(&tLocal5, sub_0000000143F1DF00(pLocal6, &tLocal7)))
         {
@@ -743,13 +697,13 @@ void sub_0000000143F15C80(Object_143F15C80_1* pArg1, Object_143F15C80_2* pArg2)
         }
         return;
     }
-    OnMessage((Widget*)pArg1, pArg2);
+    OnMessage((Widget*)pThis, pArg2);
 }
 
 // 0x0000000143F15DE0
-void* sub_0000000143F15DE0(void* pArg1, void* pArg2)
+void* sub_0000000143F15DE0(LootFilterProfilePanel* pThis, void* pArg2)
 {
-    void* pLocal1 = pArg1;
+    void* pLocal1 = pThis;
     Object_143F15DE0 tLocal2;
     Object_143F15DE0_1 tLocal3;
     sub_0000000143F19A00(&tLocal2, sub_0000000143F1B190(&tLocal3, &pLocal1), 0);
@@ -760,18 +714,18 @@ void* sub_0000000143F15DE0(void* pArg1, void* pArg2)
 }
 
 // 0x0000000143F15E50
-void sub_0000000143F15E50(Object_14038FF10* pArg1, void* pArg2)
+void sub_0000000143F15E50(LootFilterProfilePanel* pThis, void* pArg2)
 {
-    Object_143F15E50* pLocal1 = (Object_143F15E50*)sub_0000000143F1A140(pArg1, sub_0000000141633C00(pArg2));
+    Object_143F15E50* pLocal1 = (Object_143F15E50*)sub_0000000143F1A140(pThis, sub_0000000141633C00(pArg2));
     if (pLocal1)
     {
         if (pLocal1->n10 > -1)
         {
-            void* pLocal2 = pArg1->p190;
+            void* pLocal2 = pThis->p190;
             ((void*(*)(void*, int, unsigned char, int))sub_00000001416872D0)(pLocal2, pLocal1->n10, 0, 2);
         }
-        else if (sub_000000014038FF10(pArg1))
-            sub_00000001415B5F80((D2UIWidgetStrc*)pArg1);
+        else if (sub_000000014038FF10(pThis))
+            sub_00000001415B5F80((D2UIWidgetStrc*)pThis);
     }
     sub_0000000140366F00(pArg2);
 }
@@ -813,7 +767,7 @@ void sub_0000000143F16120(Object_143F16120* pArg1)
         ((Object_143F16B60*)pArg1)->sub_0000000143F16B60(nLocal5, 0);
         unsigned char nLocal7;
         Object_143F16120_1 tLocal6;
-        ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal6, nLocal5 ? ((void*(*)(Object_140384160_in16120))StrGetStringByKey)(Object_140384160_in16120((void*)"ProfileNoRules")) : ((void*(*)(Object_140384160_in16120))StrGetStringByKey)(Object_140384160_in16120((void*)"NoProfileSelected")), (unsigned long long)sub_0000000140335370(&nLocal7));
+        ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal6, nLocal5 ? StrGetStringByKey(StringView("ProfileNoRules")) : StrGetStringByKey(StringView("NoProfileSelected")), (unsigned long long)sub_0000000140335370(&nLocal7));
         void* pLocal8 = pArg1->p188;
         Object_143F16120_2 tLocal9;
         ((sub_00000001403C03E0_Pair*)(&tLocal6))->Make(&tLocal9);
@@ -903,9 +857,7 @@ void sub_0000000143F16FB0(Object_143F16FB0* pArg1, void* pArg2)
         sub_0000000141635E90(&tLocal5);
         unsigned char nLocal7;
         void* pLocal6 = sub_0000000140335370(&nLocal7);
-        Object_143F16FB0_3 tLocal9;
-        void* pLocal8 = &tLocal9;
-        void* pLocal10 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal8, (void*)"RenameProfile"));
+        void* pLocal10 = StrGetStringByKey(StringView("RenameProfile"));
         Object_143F16FB0_4 tLocal11;
         ((void*(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal11, pLocal10, (unsigned long long)pLocal6);
         Object_143F16FB0_7 tLocal13;
@@ -922,9 +874,7 @@ void sub_0000000143F16FB0(Object_143F16FB0* pArg1, void* pArg2)
         {
             unsigned char nLocal17;
             void* pLocal16 = sub_0000000140335370(&nLocal17);
-            Object_143F16FB0_10 tLocal19;
-            void* pLocal18 = &tLocal19;
-            void* pLocal20 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal18, (void*)"ShareProfile"));
+            void* pLocal20 = StrGetStringByKey(StringView("ShareProfile"));
             Object_143F16FB0_11 tLocal21;
             ((void*(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal21, pLocal20, (unsigned long long)pLocal16);
             Object_143F16FB0_12 tLocal22;
@@ -940,9 +890,7 @@ void sub_0000000143F16FB0(Object_143F16FB0* pArg1, void* pArg2)
         }
         unsigned char nLocal26;
         void* pLocal25 = sub_0000000140335370(&nLocal26);
-        Object_143F16FB0_15 tLocal28;
-        void* pLocal27 = &tLocal28;
-        void* pLocal29 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal27, (void*)"DeleteProfile"));
+        void* pLocal29 = StrGetStringByKey(StringView("DeleteProfile"));
         Object_143F16FB0_16 tLocal30;
         ((void*(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal30, pLocal29, (unsigned long long)pLocal25);
         Object_143F16FB0_17 tLocal31;
@@ -1051,7 +999,7 @@ void sub_0000000143F17C60(Object_143F17C60* pArg1, void* pArg2)
         {
             unsigned char nLocal14;
             void* pLocal13 = sub_0000000140335370(&nLocal14);
-            void* pLocal15 = ((void*(*)(Object_140384160_in17C60))StrGetStringByKey)(Object_140384160_in17C60((void*)"EditRule"));
+            void* pLocal15 = StrGetStringByKey(StringView("EditRule"));
             Object_143F17C60_5 tLocal16;
             ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal16, pLocal15, (unsigned long long)pLocal13);
             int nLocal17 = sub_00000001415A2C20((Object_1415A2C20*)pLocal1);
@@ -1062,7 +1010,7 @@ void sub_0000000143F17C60(Object_143F17C60* pArg1, void* pArg2)
         }
         unsigned char nLocal20;
         void* pLocal19 = sub_0000000140335370(&nLocal20);
-        void* pLocal21 = ((void*(*)(Object_140384160_in17C60))StrGetStringByKey)(Object_140384160_in17C60((void*)"RenameRule"));
+        void* pLocal21 = StrGetStringByKey(StringView("RenameRule"));
         Object_143F17C60_8 tLocal22;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal22, pLocal21, (unsigned long long)pLocal19);
         int nLocal23 = sub_00000001415A2C20((Object_1415A2C20*)pLocal1);
@@ -1071,7 +1019,7 @@ void sub_0000000143F17C60(Object_143F17C60* pArg1, void* pArg2)
         ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal24));
         unsigned char nLocal26;
         void* pLocal25 = sub_0000000140335370(&nLocal26);
-        void* pLocal27 = ((void*(*)(Object_140384160_in17C60))StrGetStringByKey)(Object_140384160_in17C60((void*)"CopyRule"));
+        void* pLocal27 = StrGetStringByKey(StringView("CopyRule"));
         Object_143F17C60_10 tLocal28;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal28, pLocal27, (unsigned long long)pLocal25);
         int nLocal29 = sub_00000001415A2C20((Object_1415A2C20*)pLocal1);
@@ -1080,7 +1028,7 @@ void sub_0000000143F17C60(Object_143F17C60* pArg1, void* pArg2)
         ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal30));
         unsigned char nLocal32;
         void* pLocal31 = sub_0000000140335370(&nLocal32);
-        void* pLocal33 = ((void*(*)(Object_140384160_in17C60))StrGetStringByKey)(Object_140384160_in17C60((void*)"DeleteRule"));
+        void* pLocal33 = StrGetStringByKey(StringView("DeleteRule"));
         Object_143F17C60_12 tLocal34;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal34, pLocal33, (unsigned long long)pLocal31);
         int nLocal35 = sub_00000001415A2C20((Object_1415A2C20*)pLocal1);
@@ -1150,30 +1098,30 @@ void* sub_0000000143F19A70(Object_143F19A70* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x0000000143F1BBC0
-void* sub_0000000143F1BBC0(Object_1415B5BF0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F1BBC0(LootFilterProfilePanel* pThis, void* pArg2, void* pArg3)
 {
-    sub_00000001415B5BF0(pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489BE7B8;
-    sub_0000000143F1BD10(&pArg1->n168);
-    pArg1->p178 = nullptr;
-    pArg1->p180 = nullptr;
-    pArg1->p188 = nullptr;
-    pArg1->p190 = nullptr;
-    pArg1->p198 = nullptr;
-    pArg1->p1A0 = nullptr;
-    pArg1->p1A8 = nullptr;
-    pArg1->p1B0 = nullptr;
-    pArg1->p1B8 = nullptr;
-    sub_0000000143F1BB70(&pArg1->n1C0);
-    pArg1->n8C = 1;
-    return pArg1;
+    sub_00000001415B5BF0(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_00000001489BE7B8;
+    sub_0000000143F1BD10(&pThis->n168);
+    pThis->p178 = nullptr;
+    pThis->p180 = nullptr;
+    pThis->p188 = nullptr;
+    pThis->p190 = nullptr;
+    pThis->p198 = nullptr;
+    pThis->p1A0 = nullptr;
+    pThis->p1A8 = nullptr;
+    pThis->p1B0 = nullptr;
+    pThis->p1B8 = nullptr;
+    sub_0000000143F1BB70(&pThis->n1C0);
+    pThis->n8C = 1;
+    return (Object_1415B5BF0*)pThis;
 }
 
 // 0x0000000143F1C0A0
-float sub_0000000143F1C0A0(Object_143F1C0A0* pArg1)
+float sub_0000000143F1C0A0(LootFilterProfilePanel* pThis)
 {
-    sub_0000000143F1C080(&pArg1->n1C0);
-    return sub_00000001415B5CC0(pArg1);
+    sub_0000000143F1C080(&pThis->n1C0);
+    return sub_00000001415B5CC0(pThis);
 }
 
 // 0x0000000143F1C540

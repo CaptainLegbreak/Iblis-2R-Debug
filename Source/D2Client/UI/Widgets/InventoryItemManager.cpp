@@ -6,9 +6,11 @@
 #include <new>
 #include "D2Common/CmnAccess.h"
 #include "D2UI/UISystem.h"
+#include "D2UI/Widgets.h"
 #include "D2Assert.h"
 #include "intrin.h"
 #include "D2R/Records.h"
+#include "D2R/StringView.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define BC_VERIFY_WITH(expr, text, message, report, ...) \
@@ -87,7 +89,6 @@ struct Object_140550480_1;
 struct Object_140550480_2;
 struct Object_140550480_3;
 struct Object_140550480_4;
-struct Object_140550480_5;
 struct Object_140550480_6;
 struct Object_140550480_7;
 struct Object_140550B90;
@@ -99,7 +100,6 @@ struct Object_140550E50_1;
 struct Object_140550E50_2;
 struct Object_140550E50_3;
 struct Object_140550E50_4;
-struct Object_140550E50_5;
 struct Object_140550E50_6;
 struct Object_140551010;
 struct Object_140551310;
@@ -172,10 +172,7 @@ struct Object_1405546A0_2;
 struct Object_1405546A0_3;
 struct Object_1405546A0_4;
 struct Object_1405546A0_5;
-struct Object_1405546A0_6;
 struct Object_1405546A0_7;
-struct Object_1405546A0_8;
-struct Object_1405546A0_9;
 struct Object_140556F70;
 struct Object_140556F70_1;
 struct Object_140557030;
@@ -203,9 +200,7 @@ struct Object_14055A9B0;
 struct Object_14055ABC0;
 struct Object_14055ABC0_1;
 struct Object_14055ACD0;
-struct Object_14055AD70;
 struct Object_14055AD70_1;
-struct Object_14055AF10;
 struct Object_14055AF10_1;
 struct Object_14055B8A0;
 struct Object_14055B8A0_in54100;
@@ -514,10 +509,6 @@ struct Object_140550480_4
 {
     void* _unk0x00[6];
 };
-struct Object_140550480_5
-{
-    void* _unk0x00[2];
-};
 struct Object_140550480_6
 {
     long long _unk0x00[5];
@@ -561,10 +552,6 @@ struct Object_140550E50_3
 struct Object_140550E50_4
 {
     void* _unk0x00[6];
-};
-struct Object_140550E50_5
-{
-    void* _unk0x00[2];
 };
 struct Object_140550E50_6
 {
@@ -976,21 +963,9 @@ struct Object_1405546A0_5
 {
     unsigned int n00;                   // 0x00
 };
-struct Object_1405546A0_6
-{
-    unsigned short n00;                 // 0x00
-};
 struct Object_1405546A0_7
 {
     unsigned short a00[16][16];         // 0x00
-};
-struct Object_1405546A0_8
-{
-    long long _unk0x00[4];
-};
-struct Object_1405546A0_9
-{
-    unsigned short n00;                 // 0x00
 };
 struct Object_140556F70
 {
@@ -1122,17 +1097,9 @@ struct Object_14055ACD0
 {
     char _unk0x00[0x4];
 };
-struct Object_14055AD70
-{
-    char _unk0x00[1];
-};
 struct Object_14055AD70_1
 {
     int n00;                            // 0x00
-};
-struct Object_14055AF10
-{
-    char _unk0x00[1];
 };
 struct Object_14055AF10_1
 {
@@ -2679,9 +2646,7 @@ void sub_0000000140550480(void* pArg1, int nArg2)
                     void* pLocal32 = sub_00000001404AAC70((Object_1404AAC70*)pLocal30, (Object_1404AAC70_1*)sub_000000014055F7C0((Object_14055F7C0*)pLocal17));
                     unsigned char nLocal34;
                     void* pLocal33 = sub_0000000140335370(&nLocal34);
-                    Object_140550480_5 tLocal36;
-                    void* pLocal35 = &tLocal36;
-                    void* pLocal37 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal35, (void*)"SharedStashCantUseItem"));
+                    void* pLocal37 = StrGetStringByKey(StringView("SharedStashCantUseItem"));
                     Object_140550480_6 tLocal38;
                     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal38, pLocal37, (unsigned long long)pLocal33);
                     sub_00000001415BA7C0((Object_14055F7C0*)pLocal17, &tLocal38, 1, 0, (int*)pLocal32, pLocal29, pLocal26, pLocal23, pLocal20, 0);
@@ -2799,9 +2764,7 @@ void sub_0000000140550E50()
     void* pLocal16 = sub_00000001404AAC70((Object_1404AAC70*)pLocal14, (Object_1404AAC70_1*)sub_000000014055F7C0((Object_14055F7C0*)pLocal1));
     unsigned short nLocal18;
     void* pLocal17 = sub_0000000140335370(&nLocal18);
-    Object_140550E50_5 tLocal20;
-    void* pLocal19 = &tLocal20;
-    void* pLocal21 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal19, (void*)"SharedStashCantInsertItem"));
+    void* pLocal21 = StrGetStringByKey(StringView("SharedStashCantInsertItem"));
     Object_140550E50_6 tLocal22;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal22, pLocal21, (unsigned long long)pLocal17);
     sub_00000001415BA7C0((Object_14055F7C0*)pLocal1, &tLocal22, 1, 0, (int*)pLocal16, pLocal13, pLocal10, pLocal7, pLocal4, 0);
@@ -3042,11 +3005,11 @@ bool sub_0000000140551B80(void* pArg1)
 }
 
 // 0x0000000140551BD0
-void sub_0000000140551BD0(Object_140551BD0_1* pArg1, void* pArg2)
+void sub_0000000140551BD0(InventoryItemWidget* pThis, void* pArg2)
 {
-    if (pArg1)
+    if (pThis)
     {
-        ((void (*)(void*, void*))pArg1->p00->pD0)(pArg1, pArg2);
+        ((void (*)(void*, void*))((Object_140551BD0*)pThis->pVTable)->pD0)((Object_140551BD0_1*)pThis, pArg2);
     }
     Object_140551BD0_2 tLocal3;
     void* pLocal2 = &tLocal3;

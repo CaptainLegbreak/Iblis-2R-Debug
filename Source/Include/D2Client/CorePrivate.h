@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "D2R/Records.h"
 #include "D2UI/UISystem.h"
+#include "D2UI/Widgets.h"
 
 enum class GameVersion : unsigned char { Invalid = 0, Classic = 1, First = Classic, Expansion = 2, Garden = 3, Last = Garden };
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
@@ -270,13 +271,13 @@ void sub_00000001404871B0(unsigned int nArg1);   // 0x00000001404871B0
 unsigned char sub_0000000140487340(unsigned char nArg1);   // 0x0000000140487340
 void sub_00000001404873C0(int nArg1);   // 0x00000001404873C0
 void* sub_0000000140487BC0();   // 0x0000000140487BC0
-void sub_0000000140487CB0(Object_140487CB0* pArg1);   // 0x0000000140487CB0
+void sub_0000000140487CB0(ProgressionVideoHelperWidget* pThis);   // 0x0000000140487CB0
 bool sub_0000000140488450(void* pArg1, void* pArg2, void* pArg3, unsigned char nArg4);   // 0x0000000140488450
 void* sub_00000001404884E0(Object_1404884E0* pArg1, void* pArg2);   // 0x00000001404884E0
 int sub_0000000140488580(void* pArg1);   // 0x0000000140488580
 bool sub_0000000140488600(void* pArg1, void* pArg2, void* pArg3, unsigned char nArg4);   // 0x0000000140488600
 bool sub_00000001404886E0(void* pArg1, void* pArg2, void* pArg3, unsigned char nArg4);   // 0x00000001404886E0
-void* Object_140488A50(Object_140488790* pArg1, void* pArg2, void* pArg3);   // 0x0000000140488790
+void* Object_140488A50(ProgressionVideoHelperWidget* pThis, void* pArg2, void* pArg3);   // 0x0000000140488790
 
 // WinMain.cpp
 void* sub_0000000140348450(void* pArg1, int nArg2, void* pArg3);   // 0x0000000140348450
@@ -996,7 +997,7 @@ void sub_000000014159A3F0();   // 0x000000014159A3F0
 void EnumType_0000000140122310(void*, void*, void*, void*);   // 0x00000001415A6DF0
 void sub_00000001415A7050(void*);   // 0x00000001415A7050
 void* sub_00000001415A73B0(void*);   // 0x00000001415A73B0
-void* Base_14064A530(Object_1415B00B0*, void*, void*);   // 0x00000001415B00B0
+void* Base_14064A530(Widget* pThis, void*, void*);   // 0x00000001415B00B0
 unsigned char sub_00000001416CC1D0(int);   // 0x00000001416CC1D0
 int sub_00000001416CC2E0(int);   // 0x00000001416CC2E0
 unsigned char sub_00000001416CC370();   // 0x00000001416CC370

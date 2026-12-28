@@ -28,7 +28,6 @@ struct Object_1408A1BC0;
 struct Object_1408A1F70;
 struct Object_1408A2110;
 struct Object_1408A2240;
-struct Object_1408A2240_10;
 struct Object_1408A2240_11;
 struct Object_1408A2240_12;
 struct Object_1408A2240_13;
@@ -36,9 +35,6 @@ struct Object_1408A2240_14;
 struct Object_1408A2240_15;
 struct Object_1408A2240_16;
 struct Object_1408A2240_18;
-struct Object_1408A2240_1;
-struct Object_1408A2240_3;
-struct Object_1408A2240_4;
 struct Object_1408A2240_5;
 struct Object_1408A2240_6;
 struct Object_1408A2240_7;
@@ -151,44 +147,6 @@ struct Object_1408A2240
     unsigned int n00;                   // 0x00
     unsigned int n04;                   // 0x04
 };
-struct Object_1408A2240_1
-{
-    Object_1408A2240_1() = default; Object_1408A2240_1(int);
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    unsigned int n10;                   // 0x10
-    unsigned int n14;                   // 0x14
-    unsigned int n18;                   // 0x18
-    unsigned int n1C;                   // 0x1C
-    float f20;                          // 0x20
-    float f24;                          // 0x24
-    float f28;                          // 0x28
-    float f2C;                          // 0x2C
-    float f30;                          // 0x30
-    float f34;                          // 0x34
-    float f38;                          // 0x38
-    float f3C;                          // 0x3C
-    float f40;                          // 0x40
-    float f44;                          // 0x44
-};
-struct Object_1408A2240_10
-{
-    void* _unk0x00[1];
-    unsigned char n08;                  // 0x08
-    unsigned char _unk0x09;
-    unsigned short _unk0x0A;
-    int _unk0x0C;
-    unsigned char n10;                  // 0x10
-    unsigned char _unk0x11;
-    unsigned short _unk0x12;
-    int _unk0x14;
-    unsigned char n18;                  // 0x18
-    unsigned char _unk0x19;
-    unsigned short _unk0x1A;
-    int _unk0x1C;
-};
 struct Object_1408A2240_11
 {
     unsigned long long n00;             // 0x00
@@ -232,15 +190,6 @@ struct Object_1408A2240_16
 struct alignas(16) Object_1408A2240_18
 {
     long long _unk0x00[8];
-};
-struct Object_1408A2240_3
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-};
-struct Object_1408A2240_4
-{
-    int n00;                            // 0x00
 };
 struct Object_1408A2240_5
 {

@@ -19,8 +19,6 @@ struct Class_140A6A550;
 struct Class_1419D0A00;
 struct D2FoundPlaceStrc;
 struct D2InventoryStrc;
-struct Object_140476A80;
-struct Object_140476A80_1;
 struct Object_140476AE0;
 struct Object_1404C78E0;
 struct Object_1404C8340;
@@ -32,14 +30,10 @@ struct Object_1404D13B0_4;
 struct Object_1404D1610;
 struct Object_1404D1630;
 struct Object_1404D1770;
-struct Object_1404D1C10;
 struct Object_1404D1C10_1;
-struct Object_1404D1C10_2;
 struct Object_1404D1D80;
-struct Object_1404D1D80_1;
 struct Object_1404D1D80_2;
 struct Object_1404D1D80_3;
-struct Object_1404D1D80_4;
 struct Object_1404D1D80_5;
 struct Object_1404D1D80_6;
 struct Object_1404D2370;
@@ -99,7 +93,6 @@ struct Object_140A6A010;
 struct Object_141999890;
 struct Object_141999910;
 struct Object_141999A30_2;
-struct Object_1419D0A00;
 struct Object_1419FA800;
 struct Object_1419FA850;
 struct Object_1419FA980;
@@ -193,13 +186,6 @@ struct Object_1404D1D80
 {
     unsigned char n00;                  // 0x00
 };
-struct Object_1404D1D80_1
-{
-    int n00;                            // 0x00
-    unsigned char n04;                  // 0x04
-    bool n05;                           // 0x05
-    unsigned short _unk0x06;
-};
 struct Object_1404D1D80_2
 {
     unsigned char n00;                  // 0x00
@@ -208,10 +194,6 @@ struct Object_1404D1D80_3
 {
     int n00;                            // 0x00
     char _unk0x04[0x18];
-};
-struct Object_1404D1D80_4
-{
-    void* _unk0x00[3];
 };
 struct Object_1404D1D80_5
 {

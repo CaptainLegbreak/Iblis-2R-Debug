@@ -28,9 +28,7 @@ struct Object_14089ED90;
 struct Object_14089FBD0;
 struct Object_14089FBD0_1;
 struct Object_140915950;
-struct Room_14006C8A0;
 struct StaticPath;
-struct Unit_14006C8A0;
 struct VerifySiteMessage;
 
 

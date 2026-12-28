@@ -6,6 +6,8 @@
 #include "D2Assert.h"
 #include "intrin.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2R/StringView.h"
+#include "D2UI/Widgets.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -35,7 +37,6 @@ struct Interface_143EF4AE0_2;
 struct Interface_143EF4AE0_3;
 struct LootFilterString;
 struct Object_140356B90;
-struct Object_140384160_inF4AE0;
 struct Object_14040DCE0;
 struct Object_1406A3DF0;
 struct Object_140727C70_1;
@@ -74,7 +75,6 @@ struct Object_143EF57C0_7;
 struct Object_143EF57C0_8;
 struct Object_143EF57C0_9;
 struct Object_143EF5D40;
-struct Object_143EF5D40_1;
 struct Object_143EF5D40_2;
 struct Object_143EF5D40_3;
 struct Object_143EF5D40_4;
@@ -90,7 +90,6 @@ struct Object_143EF74A0;
 struct Object_143EF74C0;
 struct StringView_1406013D0;
 struct TypeField;
-struct Widget;
 struct sub_0000000140384160_Arg;
 struct sub_000000014040D6D0_Value;
 struct sub_00000001415FBD30_Object;
@@ -151,12 +150,6 @@ struct Interface_143EF4AE0_3
     virtual void vf8();
     virtual void vf9();
     virtual void vf10(unsigned char);
-};
-struct Object_140384160_inF4AE0
-{
-    Object_140384160_inF4AE0(void*);   // 0x0000000140384160
-    Object_140384160_inF4AE0(const Object_140384160_inF4AE0&);
-    void* _unk0x00[2];
 };
 struct Object_1416144C0
 {
@@ -387,10 +380,6 @@ struct Object_143EF5D40
     void* p840;                         // 0x840
     void* p848;                         // 0x848
 };
-struct Object_143EF5D40_1
-{
-    int n00;                            // 0x00
-};
 struct Object_143EF5D40_2
 {
     void* _unk0x00[3];
@@ -574,7 +563,7 @@ void sub_0000000143EF4AE0(Object_143EF4AE0* pArg1, Object_143EF4AE0_1* pArg2)
     {
         void* pLocal7 = pArg1->p850;
         Object_143EF4AE0_4 tLocal8;
-        ((void*(*)(Object_140384160_inF4AE0*, void*))sub_0000000140384160)((Object_140384160_inF4AE0*)(&tLocal8), ((void*(*)(Object_140384160_inF4AE0))StrGetStringByKey)(Object_140384160_inF4AE0((void*)"HiddenChronicleEntry")));
+        ((void*(*)(StringView*, void*))sub_0000000140384160)((StringView*)(&tLocal8), StrGetStringByKey(StringView("HiddenChronicleEntry")));
         ((void(*)(Object_1415D8460_1*, void*))sub_00000001415D8460)((Object_1415D8460_1*)pLocal7, &tLocal8);
     }
     ((void(*)(void*, void*))sub_0000000143EF57C0)(pArg1, pArg2);
@@ -647,7 +636,7 @@ void sub_0000000143EF57C0(Object_143EF57C0* pArg1, Object_143EF57C0_2* pArg2)
 {
     void* pLocal1 = pArg1->p850;
     Object_143EF57C0_1 tLocal2;
-    sub_0000000140384160((Object_140384160*)((Object_140384160_inF4AE0*)(&tLocal2)), sub_00000001404D02D0(StrGetStringById(pArg2->n30)));
+    sub_0000000140384160((Object_140384160*)((StringView*)(&tLocal2)), sub_00000001404D02D0(StrGetStringById(pArg2->n30)));
     sub_00000001415D8460((Object_1415D8460_1*)pLocal1, &tLocal2);
     if (pArg1->p858)
     {
@@ -667,12 +656,12 @@ void sub_0000000143EF57C0(Object_143EF57C0* pArg1, Object_143EF57C0_2* pArg2)
             void* pLocal6;
             sub_00000001408A5820(&pLocal6, &pLocal5);
             void* pLocal7 = sub_000000014102C6F0(&pLocal6);
-            OsGetTimeStr(aLocal3, (void*)200, ((void*(*)(Object_140384160_inF4AE0))StrGetStringByKey)(Object_140384160_inF4AE0((void*)"ChronicleEntryFoundTimestampFormat")), pLocal7);
+            OsGetTimeStr(aLocal3, (void*)200, StrGetStringByKey(StringView("ChronicleEntryFoundTimestampFormat")), pLocal7);
         }
-        sub_00000001404109E0(&tLocal4, ((void*(*)(Object_140384160_inF4AE0))StrGetStringByKey)(Object_140384160_inF4AE0((void*)"ChronicleEntryFoundTimestampText")), aLocal3);
+        sub_00000001404109E0(&tLocal4, StrGetStringByKey(StringView("ChronicleEntryFoundTimestampText")), aLocal3);
         void* pLocal8 = pArg1->p858;
         Object_143EF57C0_4 tLocal9;
-        sub_0000000140384160((Object_140384160*)((Object_140384160_inF4AE0*)(&tLocal9)), c_str(&tLocal4));
+        sub_0000000140384160((Object_140384160*)((StringView*)(&tLocal9)), c_str(&tLocal4));
         sub_00000001415D8460((Object_1415D8460_1*)pLocal8, &tLocal9);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal4));
     }
@@ -693,11 +682,11 @@ void sub_0000000143EF57C0(Object_143EF57C0* pArg1, Object_143EF57C0_2* pArg2)
         Object_143EF57C0_6 tLocal11;
         sub_0000000140339830(&tLocal11);
         void* pLocal12 = c_str(&tLocal10);
-        void* pLocal13 = ((void*(*)(Object_140384160_inF4AE0))StrGetStringByKey)(Object_140384160_inF4AE0((void*)"ChronicleEntryDroppedBy"));
+        void* pLocal13 = StrGetStringByKey(StringView("ChronicleEntryDroppedBy"));
         sub_00000001404109E0(&tLocal11, pLocal13, pLocal12);
         void* pLocal14 = pArg1->p860;
         Object_143EF57C0_7 tLocal15;
-        sub_0000000140384160((Object_140384160*)((Object_140384160_inF4AE0*)(&tLocal15)), c_str(&tLocal11));
+        sub_0000000140384160((Object_140384160*)((StringView*)(&tLocal15)), c_str(&tLocal11));
         sub_00000001415D8460((Object_1415D8460_1*)pLocal14, &tLocal15);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal11));
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal10));
@@ -814,9 +803,9 @@ void sub_0000000143EF6210(Object_143EF73F0* pArg1)
             {
                 void* pLocal2;
                 if (sub_000000014074C0B0(((Object_143EF73F0_inF6210*)pArg1)->p890))
-                    pLocal2 = ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"ChronicleCollapseListEntry"));
+                    pLocal2 = StrGetStringByKey(StringView("ChronicleCollapseListEntry"));
                 else
-                    pLocal2 = ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"ChronicleExpandListEntry"));
+                    pLocal2 = StrGetStringByKey(StringView("ChronicleExpandListEntry"));
                 void* pLocal3 = pLocal2;
                 StringView_1406013D0 tLocal4;
                 unsigned char nLocal5;
@@ -880,7 +869,7 @@ void* sub_0000000143EF6C30(void* pArg1, void* pArg2)
 // 0x0000000143EF6E00
 void* sub_0000000143EF6E00(Object_1416144C0* pArg1, void* pArg2, void* pArg3)
 {
-    sub_00000001416144C0(pArg1, pArg2, pArg3);
+    sub_00000001416144C0((ListItemWidget*)pArg1, pArg2, pArg3);
     pArg1->p00 = g_00000001489B7A48;
     pArg1->n830 = 0;
     pArg1->p838 = nullptr;

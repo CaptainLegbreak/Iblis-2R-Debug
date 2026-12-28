@@ -3,7 +3,9 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2UI/UISystem.h"
+#include "D2UI/Widgets.h"
 #include "D2Assert.h"
+#include "D2R/StringView.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
@@ -28,16 +30,13 @@
 struct Buffer;
 struct D2AssertSite;
 struct LootFilterString;
-struct Object_140384160_in541F0;
 struct Object_1415DAAE0;
-struct Object_143F53C10;
 struct Object_143F53C10_1;
 struct Object_143F540B0;
 struct Object_143F540B0_1;
 struct Object_143F541F0;
 struct Object_143F541F0_1;
 struct Object_143F552C0;
-struct Object_143F554B0;
 struct Object_143F55790;
 struct TypeField;
 struct VerifySite;
@@ -47,17 +46,6 @@ struct sub_0000000140384160_Arg;
 struct Buffer
 {
     char _unk0x00[0x28];
-};
-struct Object_140384160_in541F0
-{
-    Object_140384160_in541F0(void*);   // 0x0000000140384160
-    Object_140384160_in541F0(const Object_140384160_in541F0&);
-    void* _unk0x00[2];
-};
-struct Object_143F53C10
-{
-    char _unk0x00[0xB88];
-    int nB88;                           // 0xB88
 };
 struct Object_143F53C10_1
 {
@@ -103,12 +91,6 @@ struct Object_143F552C0
     int nBC4;                               // 0xBC4
     int nBC8;                               // 0xBC8
     int nBCC;                               // 0xBCC
-};
-struct Object_143F554B0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0xB88];
-    unsigned char nB90;                      // 0xB90
 };
 struct Object_143F55790
 {
@@ -160,19 +142,19 @@ Object_143F55790* sub_0000000143F55790(void* pOwner, void* pFirst, void* pSecond
 
 
 // 0x0000000143F53C10
-void sub_0000000143F53C10(Object_143F53C10* pArg1)
+void sub_0000000143F53C10(MiniMenuButtonWidget* pThis)
 {
-    if (pArg1->nB88 == 3 && !sub_0000000140369570())
+    if (pThis->m_menu == 3 && !sub_0000000140369570())
     {
 #line 160 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\MiniMenuButtonWidget.cpp"
         D2_ASSERT_TEXT_MESSAGE(false, "false", "The party button should not be clickable in single player!");
         return;
     }
-    if (pArg1->nB88 == 5 && sub_00000001404032B0(26))
+    if (pThis->m_menu == 5 && sub_00000001404032B0(26))
     {
         sub_00000001404035E0(26, 0);
     }
-    switch (pArg1->nB88)
+    switch (pThis->m_menu)
     {
     case 6:
         if (!sub_00000001404032B0(8))
@@ -207,7 +189,7 @@ void sub_0000000143F53C10(Object_143F53C10* pArg1)
     {
         if (!sub_00000001404032B0(8))
         {
-            int nLocal2 = ((Object_143F53C10_1*)g_00000001489C7E00)[pArg1->nB88].n0C;
+            int nLocal2 = ((Object_143F53C10_1*)g_00000001489C7E00)[pThis->m_menu].n0C;
             sub_0000000140403610(nLocal2, 0);
         }
     }
@@ -248,7 +230,7 @@ void* sub_0000000143F540B0(Object_143F540B0* pArg1, void* pArg2)
     int nLocal2 = g_00000001489C7E00[pArg1->nB88].n08;
     if (nLocal2 != 69)
     {
-        void* pLocal3 = ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"minipanelspecial"));
+        void* pLocal3 = StrGetStringByKey(StringView("minipanelspecial"));
         if (sub_00000001404D5820(nLocal2, 1))
             sub_000000014033DA40(&tLocal1, pLocal3, sub_00000001404D5900(nLocal2, 1, 0));
         if (sub_00000001404D5820(nLocal2, 0))
@@ -265,7 +247,7 @@ void sub_0000000143F541F0(Object_143F541F0* pArg1, int nArg2)
     if (nArg2 >= 0 && nArg2 < 8)
     {
         pArg1->nB88 = nArg2;
-        sub_0000000140387B90((LootFilterString*)(&pArg1->nB90), ((void*(*)(Object_140384160_in541F0))StrGetStringByKey)(Object_140384160_in541F0(((Object_143F541F0_1*)g_00000001489C7E00)[pArg1->nB88].p00)));
+        sub_0000000140387B90((LootFilterString*)(&pArg1->nB90), StrGetStringByKey(StringView((const char*)(((Object_143F541F0_1*)g_00000001489C7E00)[pArg1->nB88].p00))));
         if (nArg2 == 3 && GameIsSinglePlayer())
         {
             sub_00000001415DAAE0((Object_1415DAAE0*)pArg1);
@@ -279,7 +261,7 @@ void sub_0000000143F541F0(Object_143F541F0* pArg1, int nArg2)
 // 0x0000000143F552C0
 void* sub_0000000143F552C0(Object_143F552C0* pArg1, void* pArg2, void* pArg3)
 {
-    sub_00000001415D9970(pArg1, pArg2, pArg3);
+    sub_00000001415D9970((ButtonWidget*)pArg1, pArg2, pArg3);
     pArg1->p00 = g_00000001489C8050;
     pArg1->nB88 = 8;
     sub_0000000140339830(&pArg1->nB90);
@@ -293,11 +275,11 @@ void* sub_0000000143F552C0(Object_143F552C0* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x0000000143F554B0
-void sub_0000000143F554B0(Object_143F554B0* pArg1)
+void sub_0000000143F554B0(MiniMenuButtonWidget* pThis)
 {
-    pArg1->p00 = g_00000001489C8050;
-    FreeBuffer(&pArg1->nB90);
-    sub_0000000140743EA0((Object_1415E6640*)pArg1);
+    (void*&)pThis->pVTable = g_00000001489C8050;
+    FreeBuffer(&pThis->nB90);
+    sub_0000000140743EA0((Object_1415E6640*)pThis);
 }
 
 // 0x0000000143F55790

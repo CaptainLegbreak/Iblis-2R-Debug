@@ -5,6 +5,7 @@
 #include <new>
 #include "D2R/Records.h"
 #include "D2Assert.h"
+#include "D2R/StringView.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
@@ -55,13 +56,11 @@ struct Object_143FCA9F0_1;
 struct Object_143FCA9F0_2;
 struct Object_143FCACB0;
 struct Object_143FCAD30;
-struct Object_143FCAD30_1;
 struct Object_143FCAD30_2;
 struct Object_143FCB120;
 struct Object_143FCB120_1;
 struct Object_143FCB1C0;
 struct Object_143FCB250;
-struct Object_143FCB250_1;
 struct Object_143FCB330;
 struct Object_143FCB330_1;
 struct Object_143FCB330_2;
@@ -93,7 +92,6 @@ struct Object_143FCC0C0_2;
 struct Object_143FCC0C0_3;
 struct Object_143FCC320;
 struct Object_143FCC4E0;
-struct Object_143FCC4E0_1;
 struct Object_143FCC4E0_2;
 struct Object_143FCC5B0;
 struct Object_143FCC5B0_1;
@@ -424,10 +422,6 @@ struct Object_143FCAD30
     char _unk0x00[0x2];
     unsigned char n02;                      // 0x02
 };
-struct Object_143FCAD30_1
-{
-    void* _unk0x00[3];
-};
 struct Object_143FCAD30_2
 {
     void* _unk0x00[2];
@@ -454,10 +448,6 @@ struct Object_143FCB250
     unsigned char n48;                      // 0x48
     char _unk0x49[0x17];
     long long n60;                          // 0x60
-};
-struct Object_143FCB250_1
-{
-    void* _unk0x00[11];
 };
 struct Object_143FCB330
 {
@@ -711,10 +701,6 @@ struct Object_143FCC4E0
 {
     char _unk0x00[0x2];
     unsigned char n02;                      // 0x02
-};
-struct Object_143FCC4E0_1
-{
-    void* _unk0x00[3];
 };
 struct Object_143FCC4E0_2
 {
@@ -1471,10 +1457,8 @@ void* sub_0000000143FCAD30(Object_143FD1200* pArg1, Object_143FCAD30* pArg2, voi
     ((Object_143FD1200_inCAD30*)pArg1)->p60 = nullptr;
     ((Object_143FD1200_inCAD30*)pArg1)->p10 = pArg2;
     ((Object_143FD1200_inCAD30*)pArg1)->p30 = pArg3;
-    Object_143FCAD30_1 tLocal1;
-    Object_143FCAD30_1* pLocal2 = &tLocal1;
     Object_143FCAD30_2 tLocal3;
-    sub_0000000140384160((Object_140384160*)(&tLocal3), sub_00000001404D02D0(StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal2, &((Object_143FD1200_inCAD30*)pArg1)->p10->n02))));
+    sub_0000000140384160((Object_140384160*)(&tLocal3), sub_00000001404D02D0(StrGetStringByKey(StringView((const char*)((const char*)(&((Object_143FD1200_inCAD30*)pArg1)->p10->n02))))));
     sub_0000000140387BE0(&((Object_143FD1200_inCAD30*)pArg1)->n18, sub_0000000140387BE0(&((Object_143FD1200_inCAD30*)pArg1)->n18, &tLocal3));
     ((Object_143FD1200_inCAD30*)pArg1)->n08 = 1;
     return ((Object_143FD1200_inCAD30*)pArg1);
@@ -1773,10 +1757,8 @@ void* sub_0000000143FCC4E0(Object_143FD1200* pArg1, Object_143FCC4E0* pArg2)
     ((Object_143FD1200_inCC4E0*)pArg1)->p00 = g_00000001489D8510;
     sub_0000000143FD0FB0(&((Object_143FD1200_inCC4E0*)pArg1)->n48);
     ((Object_143FD1200_inCC4E0*)pArg1)->p10 = pArg2;
-    Object_143FCC4E0_1 tLocal1;
-    Object_143FCC4E0_1* pLocal2 = &tLocal1;
     Object_143FCC4E0_2 tLocal3;
-    sub_0000000140384160((Object_140384160*)(&tLocal3), sub_00000001404D02D0(StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal2, &((Object_143FD1200_inCC4E0*)pArg1)->p10->n02))));
+    sub_0000000140384160((Object_140384160*)(&tLocal3), sub_00000001404D02D0(StrGetStringByKey(StringView((const char*)((const char*)(&((Object_143FD1200_inCC4E0*)pArg1)->p10->n02))))));
     sub_0000000140387BE0(&((Object_143FD1200_inCC4E0*)pArg1)->n18, sub_0000000140387BE0(&((Object_143FD1200_inCC4E0*)pArg1)->n18, &tLocal3));
     ((Object_143FD1200_inCC4E0*)pArg1)->n08 = 0;
     return ((Object_143FD1200_inCC4E0*)pArg1);

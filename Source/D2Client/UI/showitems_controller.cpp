@@ -8,7 +8,6 @@
 #include "D2Client/UIPrivate.h"
 
 
-struct D2SettingStrc;
 struct Element_143FC6DB0;
 struct Object_140391BE0;
 struct Object_1403A8960;

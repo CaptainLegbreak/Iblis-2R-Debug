@@ -4,6 +4,8 @@
 // iblis: std:c++17
 #include "D2Assert.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2R/StringView.h"
+#include "D2UI/Widgets.h"
 
 #define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
     ((void)((expr) || ([](...) -> bool { \
@@ -199,18 +201,18 @@ bool sub_00000001408939F0(void* pArg1);
 
 
 // 0x0000000140892B50
-bool sub_0000000140892B50(Object_140892B50* pArg1, void* pArg2)
+bool sub_0000000140892B50(ImbueSocketWidget* pThis, void* pArg2)
 {
 #line 64 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ImbueSocketWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pArg1->Slot25(pArg2), "GetItem(elementIndex)", "Can only pick up an imbue item if it has already been inserted into the socket.");
+    D2_ASSERT_TEXT_MESSAGE(((Object_140892B50*)pThis)->Slot25(pArg2), "GetItem(elementIndex)", "Can only pick up an imbue item if it has already been inserted into the socket.");
     return sub_00000001406984E0(InventoryItemManager::GetItemInCursor());
 }
 
 // 0x0000000140892BD0
-void sub_0000000140892BD0(void* pArg1, void* pArg2, unsigned char nArg3)
+void sub_0000000140892BD0(ImbueSocketWidget* pThis, void* pArg2, unsigned char nArg3)
 {
 #line 70 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ImbueSocketWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(((Interface_140892BD0*)pArg1)->vf25(pArg2), "GetItem(elementIndex)", "Can only pick up an imbue item if it has already been inserted into the socket.");
+    D2_ASSERT_TEXT_MESSAGE(((Interface_140892BD0*)pThis)->vf25(pArg2), "GetItem(elementIndex)", "Can only pick up an imbue item if it has already been inserted into the socket.");
     void* pLocal1 = GetItemInCursor();
     if (pLocal1 && sub_00000001406984E0(pLocal1))
     {
@@ -250,10 +252,10 @@ void sub_0000000140892BD0(void* pArg1, void* pArg2, unsigned char nArg3)
         static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
         return sub_0000000140419BF0(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000140892D80
-bool sub_0000000140892D80(void* pArg1, void* pArg2)
+bool sub_0000000140892D80(ImbueSocketWidget* pThis, void* pArg2)
 {
 #line 106 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ImbueSocketWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(!((Interface_140892D80*)pArg1)->vf25(pArg2), "!GetItem(elementIndex)", "Cannot drop an item into the imbue socket if it already has one.");
+    D2_ASSERT_TEXT_MESSAGE(!((Interface_140892D80*)pThis)->vf25(pArg2), "!GetItem(elementIndex)", "Cannot drop an item into the imbue socket if it already has one.");
     return sub_00000001406984E0(GetItemInCursor());
 }
 #undef D2_ASSERT_TEXT_MESSAGE
@@ -263,9 +265,9 @@ bool sub_0000000140892D80(void* pArg1, void* pArg2)
         return sub_000000014034D340(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x0000000140892E00
-void sub_0000000140892E00(void* pArg1)
+void sub_0000000140892E00(ImbueSocketWidget* pThis)
 {
-    sub_000000014088DF50((Object_14088DF50*)pArg1);
+    sub_000000014088DF50(pThis);
     Handler_1406013D0* pLocal1 = (Handler_1406013D0*)sub_00000001406B4530();
     if (pLocal1)
     {
@@ -273,7 +275,7 @@ void sub_0000000140892E00(void* pArg1)
         {
             StringView_1406013D0 tLocal2;
             unsigned char nLocal3;
-            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal2, (void const*)((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"Upgrade")), (unsigned long long)sub_0000000140335370(&nLocal3));
+            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal2, (void const*)StrGetStringByKey(StringView("Upgrade")), (unsigned long long)sub_0000000140335370(&nLocal3));
             sub_00000001415DE3C0(pLocal1, 2, (StringView_1406013D0 const*)(&tLocal2));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal2));
             return;
@@ -283,9 +285,9 @@ void sub_0000000140892E00(void* pArg1)
 }
 
 // 0x0000000140892EF0
-void sub_0000000140892EF0(void* pArg1)
+void sub_0000000140892EF0(ImbueSocketWidget* pThis)
 {
-    sub_000000014088E1A0(pArg1);
+    sub_000000014088E1A0(pThis);
     void* pLocal1 = sub_00000001406B4530();
     if (pLocal1)
     {
@@ -294,24 +296,24 @@ void sub_0000000140892EF0(void* pArg1)
 }
 
 // 0x0000000140892F30
-bool sub_0000000140892F30(void* pArg1, void* pArg2)
+bool sub_0000000140892F30(ImbueSocketWidget* pThis, void* pArg2)
 {
     if (!sub_000000014054C700())
         return sub_00000001406984E0(GetItemInCursor());
 }
 
 // 0x0000000140892F70
-void sub_0000000140892F70(Object_140892F70* pArg1, void* pArg2)
+void sub_0000000140892F70(ImbueSocketWidget* pThis, void* pArg2)
 {
-    pArg1->Slot32(pArg2);
+    ((Object_140892F70*)pThis)->Slot32(pArg2);
 }
 
 // 0x0000000140892FB0
-void sub_0000000140892FB0(void* pArg1, int nArg2)
+void sub_0000000140892FB0(ImbueSocketWidget* pThis, int nArg2)
 {
     Group_140892FB0_1 tGroup1;
 
-    sub_000000014069E3F0(pArg1, &tGroup1.nLocal1);
+    sub_000000014069E3F0(pThis, &tGroup1.nLocal1);
     sub_000000014053B970(tGroup1.nLocal1, tGroup1.nLocal2, tGroup1.nLocal3, tGroup1.nLocal4, (unsigned char)sub_00000001404CE3B0(nArg2), 0);
 }
 

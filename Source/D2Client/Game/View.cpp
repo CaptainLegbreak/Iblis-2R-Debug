@@ -27,7 +27,6 @@ struct Object_14048E9B0;
 struct Object_14048E9B0_1;
 struct Object_14048EB50;
 struct Object_14048EB50_1;
-struct Object_14048EB50_2;
 struct Object_14048F120;
 struct Object_14048F120_1;
 struct Object_140511FB0_1;
@@ -160,10 +159,6 @@ struct Object_14048EB50
 struct Object_14048EB50_1
 {
     void* p00;                          // 0x00
-};
-struct Object_14048EB50_2
-{
-    long long _unk0x00[32];
 };
 struct Object_14048F120
 {

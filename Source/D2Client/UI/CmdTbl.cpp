@@ -30,8 +30,6 @@ struct AutoMapCentersSetting_140098060;
 struct Bits32_31_1;
 struct D2AssertSite;
 struct D2DetailedAssertSite;
-struct D2DynamicPathStrc;
-struct D2SettingStrc;
 struct D2UnknownStrc;
 struct InventoryItemManager;
 struct Maker_1419D0A00_inD8DF0;

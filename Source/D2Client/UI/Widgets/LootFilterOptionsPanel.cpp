@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include "D2Assert.h"
 #include "D2UI/UISystem.h"
+#include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define D2_CAPTURES(...) __VA_ARGS__
@@ -13,28 +14,22 @@
         return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct D2AssertSite;
-struct D2UIManagerStrc;
 struct Interface_143F35C50;
 struct Object_140356B90;
 struct Object_140533650;
 struct Object_140F86460;
-struct Object_1415B5BF0;
 struct Object_143F35060;
 struct Object_143F35060_1;
 struct Object_143F35060_2;
 struct Object_143F35060_3;
 struct Object_143F35060_4;
-struct Object_143F35060_5;
 struct Object_143F35060_6;
 struct Object_143F35430;
-struct Object_143F35430_1;
-struct Object_143F35890;
 struct Object_143F35A20;
 struct Object_143F35C50;
 struct Object_143F35C50_1;
 struct Object_143F36D70;
 struct Reported;
-struct Widget;
 
 
 struct Interface_143F35C50
@@ -83,11 +78,6 @@ struct Object_143F35060_4
     char _unk0x00[0x10];
     int n10;                            // 0x10
 };
-struct Object_143F35060_5
-{
-    char _unk0x00[0x16C];
-    int n16C;                           // 0x16C
-};
 struct Object_143F35060_6
 {
     long long _unk0x00[18];
@@ -96,16 +86,6 @@ struct Object_143F35430
 {
     char _unk0x00[0x10];
     int n10;                                // 0x10
-};
-struct Object_143F35430_1
-{
-    char _unk0x00[0x16C];
-    int n16C;                               // 0x16C
-};
-struct Object_143F35890
-{
-    char _unk0x00[0x16C];
-    int n16C;                               // 0x16C
 };
 struct Object_143F35A20
 {
@@ -154,7 +134,7 @@ extern char g_00000001489C1E90[];   // 0x00000001489C1E90
 
 
 // 0x0000000143F35060
-void sub_0000000143F35060(Object_143F35060_5* pArg1, Object_143F35060_1* pArg2)
+void sub_0000000143F35060(LootFilterOptionsPanel* pThis, Object_143F35060_1* pArg2)
 {
     unsigned char nLocal1 = 0;
     void* pLocal2 = pArg2;
@@ -165,7 +145,7 @@ void sub_0000000143F35060(Object_143F35060_5* pArg1, Object_143F35060_1* pArg2)
         {
         case 4217856008656396133:
         {
-            sub_0000000143F35890((Object_143F35890*)pArg1, sub_0000000143F35720(pArg1, ((Object_140F86460*)pArg2)->sub_0000000140F86460()));
+            sub_0000000143F35890(pThis, sub_0000000143F35720(pThis, ((Object_140F86460*)pArg2)->sub_0000000140F86460()));
             nLocal1 = 1;
             break;
         }
@@ -193,13 +173,13 @@ void sub_0000000143F35060(Object_143F35060_5* pArg1, Object_143F35060_1* pArg2)
             {
                 if (!sub_000000014158EA50() && pLocal6->n10 == 23)
                 {
-                    if (!pArg1->n16C)
+                    if (!pThis->n16C)
                     {
                         sub_00000001404035E0(31, 0);
                     }
                     else
                     {
-                        sub_0000000143F35890((Object_143F35890*)pArg1, 0);
+                        sub_0000000143F35890(pThis, 0);
                     }
                     sub_000000014158F900();
                     nLocal1 = 1;
@@ -212,7 +192,7 @@ void sub_0000000143F35060(Object_143F35060_5* pArg1, Object_143F35060_1* pArg2)
                 if (sub_00000001403670A0(pLocal9, sub_000000014035B680_Arg(&tLocal10, (void*)"KeyDown", (void*)7)))
                 {
                     unsigned char nLocal11 = sub_0000000143F365B0(sub_0000000140533650((Object_140533650*)sub_000000014158F8B0())) ? true : false;
-                    if (!nLocal11 && (sub_0000000143F35B80(pArg1, CmdTblGetCmd(68, 1)) || sub_0000000143F35B80(pArg1, CmdTblGetCmd(68, 0))))
+                    if (!nLocal11 && (sub_0000000143F35B80(pThis, CmdTblGetCmd(68, 1)) || sub_0000000143F35B80(pThis, CmdTblGetCmd(68, 0))))
                     {
                         sub_00000001404035E0(31, 0);
                         sub_000000014158F900();
@@ -224,30 +204,30 @@ void sub_0000000143F35060(Object_143F35060_5* pArg1, Object_143F35060_1* pArg2)
     }
     if (!nLocal1)
     {
-        OnMessage((Widget*)pArg1, pArg2);
+        OnMessage((Widget*)pThis, pArg2);
     }
 }
 
 // 0x0000000143F35430
-void sub_0000000143F35430(Object_143F35430_1* pArg1, void* pArg2)
+void sub_0000000143F35430(LootFilterOptionsPanel* pThis, void* pArg2)
 {
-    Object_143F35430* pLocal1 = (Object_143F35430*)sub_0000000143F36550(pArg1, sub_0000000141633C00(pArg2));
+    Object_143F35430* pLocal1 = (Object_143F35430*)sub_0000000143F36550(pThis, sub_0000000141633C00(pArg2));
     if (pLocal1)
-        pArg1->n16C = pLocal1->n10;
+        pThis->n16C = pLocal1->n10;
     sub_0000000140366F00(pArg2);
 }
 
 // 0x0000000143F35890
-void sub_0000000143F35890(Object_143F35890* pArg1, int nArg2)
+void sub_0000000143F35890(LootFilterOptionsPanel* pThis, int nArg2)
 {
-    int nLocal1 = pArg1->n16C;
+    int nLocal1 = pThis->n16C;
     if (nLocal1 == nArg2 || nArg2 == 2)
         return;
-    sub_0000000143F35A20((Object_143F35A20*)pArg1);
-    pArg1->n16C = nArg2;
+    sub_0000000143F35A20((Object_143F35A20*)pThis);
+    pThis->n16C = nArg2;
     Object_140356B90 tLocal2;
     void* pLocal3 = sub_0000000140355A80(&tLocal2, D2UINameStrc("PanelManager", 12), D2UINameStrc("OpenPanel", 9));
-    void* pLocal4 = sub_0000000143F35580(pArg1, nArg2);
+    void* pLocal4 = sub_0000000143F35580(pThis, nArg2);
     UISystem::Broadcast(sub_0000000140390D80(pLocal3, pLocal4));
     sub_0000000140356B90(&tLocal2);
 }
@@ -267,7 +247,7 @@ void sub_0000000143F35A20(Object_143F35A20* pArg1)
 }
 
 // 0x0000000143F35B80
-bool sub_0000000143F35B80(void* pArg1, unsigned short nArg2)
+bool sub_0000000143F35B80(LootFilterOptionsPanel* pThis, unsigned short nArg2)
 {
     int nLocal1 = nArg2;
     bool bLocal2 = false;
@@ -299,12 +279,12 @@ void* sub_0000000143F35C50(Object_143F35C50* pArg1, Object_143F35C50_1* pArg2)
 }
 
 // 0x0000000143F36D70
-void* sub_0000000143F36D70(Object_143F36D70* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F36D70(LootFilterOptionsPanel* pThis, void* pArg2, void* pArg3)
 {
-    sub_00000001415B5BF0((Object_1415B5BF0*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489C1E90;
-    pArg1->n168 = 0;
-    pArg1->n16C = 2;
-    return pArg1;
+    sub_00000001415B5BF0(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_00000001489C1E90;
+    pThis->n168 = 0;
+    pThis->n16C = 2;
+    return (Object_143F36D70*)pThis;
 }
 

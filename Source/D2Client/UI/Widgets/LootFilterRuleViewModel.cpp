@@ -104,7 +104,6 @@ struct Object_143FBA600;
 struct Object_143FBAB30;
 struct Object_143FBAB30_1;
 struct Object_143FC9150;
-struct Object_143FCA1F0;
 struct Object_143FCB1C0;
 struct Object_143FCCAD0;
 struct VerifySite;
@@ -624,10 +623,6 @@ struct Object_143FBAB30_1
     void* p08;                              // 0x08
     void* p10;                              // 0x10
     unsigned char n18;                      // 0x18
-};
-struct Object_143FCA1F0
-{
-    void* _unk0x00[11];
 };
 struct VerifySite
 {

@@ -11,7 +11,6 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct IAllocator_415AEB00;
 struct Interface_140711F70;
 struct Interface_140711F70_1;
 struct Object_140711B50;

@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include "D2Assert.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2R/StringView.h"
+#include "D2UI/Widgets.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -33,13 +35,9 @@ struct Object_1406A3DF0;
 struct Object_14074C0B0;
 struct Object_1408C77A0_3;
 struct Object_1415A2C20;
-struct Object_1415B01F0;
-struct Object_1415D8460_1;
 struct Object_1415EF2B0;
-struct Object_1415FD020;
 struct Object_141614940;
 struct Object_143EF3760;
-struct Object_143F1F240;
 struct Object_143F1F3A0;
 struct Object_143F1F3A0_1;
 struct Object_143F1F3A0_2;
@@ -52,12 +50,9 @@ struct Object_143F1FC00;
 struct Object_143F1FC50;
 struct Object_143F1FC50_in1F7C0;
 struct Object_143F1FD10;
-struct Object_143F1FF60;
 struct Object_143F204D0;
-struct Object_143F20AE0;
 struct StringView_1406013D0;
 struct VerifySite;
-struct Widget;
 struct sub_0000000140384160_Arg;
 
 enum class Byte : unsigned char {};
@@ -132,13 +127,6 @@ struct Interface_143F1F7C0
     virtual void vf4();
     virtual bool vf5();
 };
-struct Object_143F1F240
-{
-    char _unk0x00[0x830];
-    void* p830;                         // 0x830
-    void* p838;                         // 0x838
-    void* p840;                         // 0x840
-};
 struct Object_143F1F3A0
 {
     char _unk0x00[0x90];
@@ -212,11 +200,6 @@ struct Object_143F1FD10
     virtual void Slot9(bool);
     virtual void Slot10(bool);
 };
-struct Object_143F1FF60
-{
-    char _unk0x00[0x860];
-    Object_14074C0B0* p860;                 // 0x860
-};
 struct Object_143F204D0
 {
     void* p00;                              // 0x00
@@ -264,73 +247,73 @@ Object_143F1F7C0_2 sub_000000014035B680_Arg(void*, void*);   // 0x000000014035B6
 
 
 // 0x0000000143F1F240
-void sub_0000000143F1F240(Object_143F1F240* pArg1)
+void sub_0000000143F1F240(LootFilterRuleDetailsListItem* pThis)
 {
-    sub_00000001415B01F0((Object_1415B01F0*)pArg1);
-    pArg1->p830 = sub_000000014074ADF0(pArg1, (void*)"ParentCategoryTemplate");
-    pArg1->p838 = sub_000000014074ADF0(pArg1, (void*)"SubCategoryTemplate");
-    pArg1->p840 = sub_000000014074ADF0(pArg1, (void*)"ItemTemplate");
+    sub_00000001415B01F0(pThis);
+    pThis->m_parentCatContainer = sub_000000014074ADF0(pThis, (void*)"ParentCategoryTemplate");
+    pThis->m_subCatContainer = sub_000000014074ADF0(pThis, (void*)"SubCategoryTemplate");
+    pThis->m_itemContainer = sub_000000014074ADF0(pThis, (void*)"ItemTemplate");
 #line 24 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListItem.cpp"
-    D2_ASSERT_TEXT(pArg1->p830, "m_parentCatContainer");
+    D2_ASSERT_TEXT(pThis->m_parentCatContainer, "m_parentCatContainer");
 #line 25 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListItem.cpp"
-    D2_ASSERT_TEXT(pArg1->p838, "m_subCatContainer");
+    D2_ASSERT_TEXT(pThis->m_subCatContainer, "m_subCatContainer");
 #line 26 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListItem.cpp"
-    D2_ASSERT_TEXT(pArg1->p840, "m_itemContainer");
-    sub_0000000143F1FD10(pArg1, (Object_143F1FD10*)pArg1->p830, 0);
-    sub_0000000143F1FD10(pArg1, (Object_143F1FD10*)pArg1->p838, 0);
-    sub_0000000143F1FD10(pArg1, (Object_143F1FD10*)pArg1->p840, 0);
+    D2_ASSERT_TEXT(pThis->m_itemContainer, "m_itemContainer");
+    sub_0000000143F1FD10(pThis, (Object_143F1FD10*)pThis->m_parentCatContainer, 0);
+    sub_0000000143F1FD10(pThis, (Object_143F1FD10*)pThis->m_subCatContainer, 0);
+    sub_0000000143F1FD10(pThis, (Object_143F1FD10*)pThis->m_itemContainer, 0);
 }
 
 // 0x0000000143F1F3A0
-void sub_0000000143F1F3A0(D2UIWidgetStrc* pArg1, Object_143F1F3A0_2* pArg2)
+void sub_0000000143F1F3A0(LootFilterRuleDetailsListItem* pThis, Object_143F1F3A0_2* pArg2)
 {
     unsigned char nLocal1 = 0;
     Object_143F1F3A0 tLocal2;
     Object_143F1F3A0_1 tLocal3;
     void* pLocal4;
     Object_143F1F3A0_2* pLocal5;
-    if (sub_00000001415E72F0(pArg1) && (pLocal5 = pArg2, sub_00000001403670A0(pLocal5, sub_000000014035B680_Arg(&tLocal3, (void*)"InputMessage", (void*)12))) && (pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal2, (void*)"ControllerActionBegin", (void*)21))) && !sub_000000014158EA50())
+    if (sub_00000001415E72F0((D2UIWidgetStrc*)pThis) && (pLocal5 = pArg2, sub_00000001403670A0(pLocal5, sub_000000014035B680_Arg(&tLocal3, (void*)"InputMessage", (void*)12))) && (pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal2, (void*)"ControllerActionBegin", (void*)21))) && !sub_000000014158EA50())
     {
         Object_143F1F3A0_3* pLocal6 = (Object_143F1F3A0_3*)sub_0000000140699530(pArg2);
-        if (pLocal6->n10 == 2 && pArg1->p860)
+        if (pLocal6->n10 == 2 && pThis->p860)
         {
-            sub_00000001416A17F0(pArg1->p860);
-            sub_0000000143F1FF60((Object_143F1FF60*)pArg1);
+            sub_00000001416A17F0(pThis->p860);
+            sub_0000000143F1FF60(pThis);
             nLocal1 = 1;
         }
-        else if (pLocal6->n10 == *(int*)sub_00000001406B7C60(pArg1) && pArg1->p850)
+        else if (pLocal6->n10 == *(int*)sub_00000001406B7C60(pThis) && pThis->p850)
         {
-            sub_00000001416A17F0(pArg1->p850);
+            sub_00000001416A17F0(pThis->p850);
             nLocal1 = 1;
         }
         if (nLocal1)
             sub_000000014158F900();
     }
     if (!nLocal1)
-        sub_00000001416846F0(pArg1, pArg2);
+        sub_00000001416846F0(pThis, pArg2);
 }
 
 // 0x0000000143F1F650
-void sub_0000000143F1F650(void* pThis)
+void sub_0000000143F1F650(LootFilterRuleDetailsListItem* pThis)
 {
     sub_0000000141684C00(pThis);
     if (sub_0000000140336790())
     {
-        sub_0000000143F1FF60((Object_143F1FF60*)pThis);
+        sub_0000000143F1FF60(pThis);
     }
 }
 
 // 0x0000000143F1F690
-void sub_0000000143F1F690(void* pArg1)
+void sub_0000000143F1F690(LootFilterRuleDetailsListItem* pThis)
 {
-    sub_0000000141684CD0(pArg1);
+    sub_0000000141684CD0(pThis);
     if (sub_0000000140336790())
     {
         void* pLocal1 = sub_00000001406B4530();
         if (pLocal1)
         {
             sub_00000001415DE6A0(pLocal1, 2);
-            sub_00000001415DE6A0(pLocal1, *(int*)sub_00000001406B7C60(pArg1));
+            sub_00000001415DE6A0(pLocal1, *(int*)sub_00000001406B7C60(pThis));
         }
     }
 }
@@ -434,18 +417,18 @@ void sub_0000000143F1FD10(void* pArg1, Object_143F1FD10* pArg2, unsigned char nA
 }
 
 // 0x0000000143F1FF60
-void sub_0000000143F1FF60(Object_143F1FF60* pArg1)
+void sub_0000000143F1FF60(LootFilterRuleDetailsListItem* pThis)
 {
-    if (!pArg1->p860)
+    if (!(Object_14074C0B0*)pThis->p860)
         return;
     Handler_1406013D0* pLocal1 = (Handler_1406013D0*)sub_00000001406B4530();
     if (pLocal1)
     {
         void* pLocal2;
-        if (!sub_000000014074C0B0(pArg1->p860))
-            pLocal2 = ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"LootFilterExpandCategory"));
+        if (!sub_000000014074C0B0((Object_14074C0B0*)pThis->p860))
+            pLocal2 = StrGetStringByKey(StringView("LootFilterExpandCategory"));
         else
-            pLocal2 = ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"LootFilterCollapseCategory"));
+            pLocal2 = StrGetStringByKey(StringView("LootFilterCollapseCategory"));
         void* pLocal3 = pLocal2;
         StringView_1406013D0 tLocal4;
         unsigned char nLocal5;
@@ -456,19 +439,19 @@ void sub_0000000143F1FF60(Object_143F1FF60* pArg1)
 }
 
 // 0x0000000143F204D0
-void* sub_0000000143F204D0(Object_143F204D0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F204D0(LootFilterRuleDetailsListItem* pThis, void* pArg2, void* pArg3)
 {
-    sub_00000001416144C0(pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489BF4D0;
-    pArg1->p830 = nullptr;
-    pArg1->p838 = nullptr;
-    pArg1->p840 = nullptr;
-    pArg1->p848 = nullptr;
-    pArg1->p850 = nullptr;
-    pArg1->p858 = nullptr;
-    pArg1->p860 = nullptr;
-    pArg1->p868 = nullptr;
-    return pArg1;
+    sub_00000001416144C0(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_00000001489BF4D0;
+    pThis->m_parentCatContainer = nullptr;
+    pThis->m_subCatContainer = nullptr;
+    pThis->m_itemContainer = nullptr;
+    pThis->p848 = nullptr;
+    pThis->p850 = nullptr;
+    pThis->p858 = nullptr;
+    pThis->p860 = nullptr;
+    pThis->p868 = nullptr;
+    return (Object_143F204D0*)pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F1FD80

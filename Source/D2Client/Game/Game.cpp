@@ -29,7 +29,6 @@
         return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
 
 struct Allocator_140335370;
-struct Allocator_1436E8960;
 struct Array_140387ED0;
 struct Array_140394B90;
 struct Array_140394C60;
@@ -111,7 +110,6 @@ struct Object_1403692A0;
 struct Object_1403692A0_1;
 struct Object_1403692A0_2;
 struct Object_1403692A0_3;
-struct Object_1403692A0_4;
 struct Object_140369530;
 struct Object_140369B00;
 struct Object_140369D20;
@@ -188,16 +186,11 @@ struct Object_14036DC80_3;
 struct Object_14036DC80_4;
 struct Object_14036DC80_5;
 struct Object_14036DC80_6;
-struct Object_14036E5A0;
 struct Object_14036E5A0_10;
-struct Object_14036E5A0_11;
 struct Object_14036E5A0_1;
-struct Object_14036E5A0_2;
-struct Object_14036E5A0_3;
 struct Object_14036E5A0_5;
 struct Object_14036E5A0_6;
 struct Object_14036E5A0_7;
-struct Object_14036E5A0_8;
 struct Object_14036E5A0_9;
 struct Object_14036F120;
 struct Object_14036F300;
@@ -227,7 +220,6 @@ struct Object_1403700D0;
 struct Object_1403700D0_1;
 struct Object_140370300;
 struct Object_140370300_1;
-struct Object_140370300_2;
 struct Object_140370300_3;
 struct Object_140370600;
 struct Object_140370600_1;
@@ -566,7 +558,6 @@ struct Object_140397CE0;
 struct Object_140397CE0_1;
 struct Object_140397DD0;
 struct Object_140398240;
-struct Object_140398240_1;
 struct Object_1403982C0;
 struct Object_140398550;
 struct Object_140398680;
@@ -1246,11 +1237,6 @@ struct Object_1403692A0_3
 {
     int n00;                            // 0x00
 };
-struct Object_1403692A0_4
-{
-    char _unk0x00[0x2C];
-    int n2C;                            // 0x2C
-};
 struct Object_140369530
 {
     char _unk0x00[0x58];
@@ -1696,10 +1682,6 @@ struct Object_14036DC80_6
 {
     long long _unk0x00[32];
 };
-struct Object_14036E5A0
-{
-    void* _unk0x00[2];
-};
 struct alignas(8) Object_14036E5A0_1
 {
     char _unk0x00[0x118];
@@ -1717,18 +1699,6 @@ struct Object_14036E5A0_10
 {
     char _unk0x00[0x4];
     unsigned short n04;                 // 0x04
-};
-struct Object_14036E5A0_11
-{
-    char a00[256];
-};
-struct Object_14036E5A0_2
-{
-    void* _unk0x00[2];
-};
-struct Object_14036E5A0_3
-{
-    void* _unk0x00[2];
 };
 #pragma pack(push, 1)
 struct Object_14036E5A0_5
@@ -1751,10 +1721,6 @@ struct Object_14036E5A0_7
 {
     float f00;                          // 0x00
     float f04;                          // 0x04
-};
-struct Object_14036E5A0_8
-{
-    char a00[256];
 };
 struct Object_14036E5A0_9
 {
@@ -1937,10 +1903,6 @@ struct alignas(8) Object_140370300_1
     unsigned char nA3;                  // 0xA3
     char _unk0xA4[0xFF];
     unsigned char a1A3[69];
-};
-struct Object_140370300_2
-{
-    long long _unk0x00[3];
 };
 struct Object_140370300_3
 {
@@ -3599,11 +3561,6 @@ struct Object_140398240
 {
     void* p00;                          // 0x00
     unsigned long long n08;             // 0x08
-};
-struct Object_140398240_1
-{
-    char _unk0x00[0x1];
-    unsigned char n01;                  // 0x01
 };
 struct Object_1403982C0
 {

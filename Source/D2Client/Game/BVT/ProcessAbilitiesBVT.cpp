@@ -46,7 +46,6 @@ struct Object_1407DE810_1;
 struct Object_1407DF510;
 struct Object_1407DF510_1;
 struct Object_1407DF900;
-struct Object_140A71510;
 struct Pair_00000001407DB570;
 struct Pair_00000001407DC050;
 struct Pair_00000001407DC7F0;

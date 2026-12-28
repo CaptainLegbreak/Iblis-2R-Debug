@@ -17,7 +17,6 @@
 
 struct Candidate;
 struct D2AssertSite;
-struct D2UIManagerStrc;
 struct Float2;
 struct Interface_140736D20;
 struct Object_140388AC0_1;
@@ -39,10 +38,8 @@ struct Object_140736D20_11;
 struct Object_140736D20_12;
 struct Object_140736D20_13;
 struct Object_140736D20_14;
-struct Object_140736D20_15;
 struct Object_140736D20_16;
 struct Object_140736D20_17;
-struct Object_140736D20_19;
 struct Object_140736D20_1;
 struct Object_140736D20_20;
 struct Object_140736D20_21;
@@ -52,11 +49,9 @@ struct Object_140736D20_25;
 struct Object_140736D20_26;
 struct Object_140736D20_27;
 struct Object_140736D20_28;
-struct Object_140736D20_2;
 struct Object_140736D20_30;
 struct Object_140736D20_3;
 struct Object_140736D20_4;
-struct Object_140736D20_5;
 struct Object_140736D20_6;
 struct Object_140736D20_7;
 struct Object_140736D20_8;
@@ -203,11 +198,6 @@ struct Object_140736D20_14
 {
     void* p00;                          // 0x00
 };
-struct Object_140736D20_15
-{
-    Object_140736D20_15() = default; Object_140736D20_15(int);
-    int _unk0x00, _unk0x04, _unk0x08, _unk0x0C;
-};
 struct Object_140736D20_16
 {
     void* _unk0x00[3];
@@ -215,24 +205,6 @@ struct Object_140736D20_16
 struct Object_140736D20_17
 {
     char _unk0x00[0x20];
-};
-struct Object_140736D20_19
-{
-    void* p00;                          // 0x00
-    float f08;                          // 0x08
-    float f0C;                          // 0x0C
-    unsigned char n10;                  // 0x10
-    unsigned char _unk0x11;
-    unsigned short _unk0x12;
-    int _unk0x14;
-    void* _unk0x18[1];
-};
-struct Object_140736D20_2
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
 };
 struct Object_140736D20_20
 {
@@ -289,14 +261,6 @@ struct Object_140736D20_30
 struct Object_140736D20_4
 {
     void* p00;                          // 0x00
-};
-struct Object_140736D20_5
-{
-    Object_140736D20_5() = default; Object_140736D20_5(int);
-    int _unk0x00, _unk0x04;
-    unsigned char n08;                  // 0x08
-    unsigned char _unk0x09;
-    unsigned short _unk0x0A;
 };
 struct Object_140736D20_6
 {

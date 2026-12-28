@@ -12,7 +12,6 @@
 struct D2DrlgActStrc;
 struct Object_140356B90;
 struct Object_14057BCB0;
-struct Object_14057BCB0_1;
 struct Object_14057BCB0_2;
 struct Object_14057BCB0_3;
 struct Object_14057BCB0_4;
@@ -59,11 +58,6 @@ struct Object_140356B90
     char _unk0x00[0x120];
 };
 struct Object_14057BCB0
-{
-    unsigned char n00;                  // 0x00
-    unsigned char n01;                  // 0x01
-};
-struct Object_14057BCB0_1
 {
     unsigned char n00;                  // 0x00
     unsigned char n01;                  // 0x01

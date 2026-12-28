@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "D2Assert.h"
 #include "D2UI/UISystem.h"
+#include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
@@ -13,15 +14,11 @@
         static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
         return sub_0000000140516440(&site, message); }() && (__debugbreak(), 0))))
 
-struct D2RLoadingStrc;
-struct IAllocator_415AEB00;
 struct Object_140355A80;
 struct Object_140355A80_3;
 struct Object_140355A80_4;
 struct Object_140356B90;
 struct Object_1406A3DF0;
-struct Object_140753320;
-struct Object_1407533A0;
 struct Object_1407533A0_1;
 struct Object_1407533A0_2;
 struct Object_1407533A0_3;
@@ -42,10 +39,8 @@ struct Object_140754E20;
 struct Object_140754E20_1;
 struct Object_140755090;
 struct Object_140755090_in54350;
-struct Object_1407550D0;
 struct Object_140755BD0;
 struct Object_140755BD0_1;
-struct Object_1415B02A0_1;
 struct Object_1415B0AE0;
 struct Object_1415B5BF0;
 struct sub_00000001415F2B80_Object;
@@ -54,27 +49,6 @@ struct sub_00000001415F2B80_Object;
 struct Object_140356B90
 {
     char _unk0x00[0x120];
-};
-struct Object_140753320
-{
-    char _unk0x00[0x299];
-    unsigned char n299;                 // 0x299
-    char _unk0x29A[0x16];
-    unsigned char n2B0;                 // 0x2B0
-};
-struct Object_1407533A0
-{
-    char _unk0x00[0x16C];
-    float f16C;                         // 0x16C
-    char _unk0x170[0x120];
-    void* p290;                         // 0x290
-    unsigned char n298;                 // 0x298
-    unsigned char n299;                 // 0x299
-    char _unk0x29A[0x2];
-    int n29C;                           // 0x29C
-    void* p2A0;                         // 0x2A0
-    void* p2A8;                         // 0x2A8
-    unsigned char n2B0;                 // 0x2B0
 };
 struct alignas(8) Object_1407533A0_1
 {
@@ -210,13 +184,6 @@ struct Object_140755090_in54350
 {
     char _unk0x00[0x120];
 };
-struct Object_1407550D0
-{
-    char _unk0x00[0x170];
-    unsigned char n170;                 // 0x170
-    char _unk0x9D1[0x13F];
-    unsigned char n2B0;                 // 0x2B0
-};
 struct Object_140755BD0
 {
     char _unk0x00[0x8];
@@ -268,94 +235,94 @@ extern char g_0000000145C8AC88[];   // 0x0000000145C8AC88
 
 
 // 0x0000000140753250
-void sub_0000000140753250(sub_00000001415F2B80_Object* pArg1)
+void sub_0000000140753250(NotificationPanel* pThis)
 {
-    long long nLocal1 = (long long)(pArg1->f168 * 1e+09f);
-    pArg1->n2A8 = nLocal1;
+    long long nLocal1 = (long long)(pThis->m_notificationSeconds * 1e+09f);
+    pThis->m_notificationDuration = nLocal1;
     void* pLocal2 = sub_000000014038CF00(nullptr);
 #line 19 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\NotificationPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(sub_0000000140755210(pArg1->n2A8, (long long)pLocal2) && pArg1->f16C > 0.0f, "m_notificationDuration > 0_s && m_transitionSeconds > 0.0f", "Durations of notifications must be greater than 0 seconds.");
-    pArg1->n29C = sub_000000014069E540(pArg1);
-    sub_00000001415B01F0((Object_1415B01F0*)pArg1);
+    D2_ASSERT_TEXT_MESSAGE(sub_0000000140755210(pThis->m_notificationDuration, (long long)pLocal2) && pThis->m_transitionSeconds > 0.0f, "m_notificationDuration > 0_s && m_transitionSeconds > 0.0f", "Durations of notifications must be greater than 0 seconds.");
+    pThis->n29C = sub_000000014069E540(pThis);
+    sub_00000001415B01F0(pThis);
 }
 
 // 0x0000000140753320
-void sub_0000000140753320(Object_140753320* pArg1)
+void sub_0000000140753320(NotificationPanel* pThis)
 {
-    pArg1->n299 = 0;
-    int nLocal1 = sub_00000001406BBDB0(pArg1);
+    pThis->n299 = 0;
+    int nLocal1 = sub_00000001406BBDB0(pThis);
     int nLocal2 = 0;
-    sub_00000001415B0AE0(pArg1, &nLocal1);
-    while (!sub_0000000140755D50(&pArg1->n2B0))
+    sub_00000001415B0AE0(pThis, &nLocal1);
+    while (!sub_0000000140755D50(&pThis->n2B0))
     {
-        sub_0000000140755E30(&pArg1->n2B0);
+        sub_0000000140755E30(&pThis->n2B0);
     }
-    OnOpened((D2RLoadingStrc*)pArg1);
+    OnOpened(pThis);
 }
 
 // 0x00000001407533A0
-void sub_00000001407533A0(Object_1407533A0* pArg1)
+void sub_00000001407533A0(NotificationPanel* pThis)
 {
     Object_1407533A0_1 tLocal2;
-    if (pArg1->n298)
+    if (pThis->n298)
     {
-        if ((long long)pArg1->p2A0 > 0)
+        if ((long long)pThis->p2A0 > 0)
         {
             void* pLocal1 = (void*)TIME_GetNanoseconds();
             if (!sub_0000000140404390())
             {
-                tLocal2.p18 = sub_000000014037A6E0(pLocal1, pArg1->p290);
-                sub_00000001407553B0((long long*)(&pArg1->p2A0), (long long)tLocal2.p18);
+                tLocal2.p18 = sub_000000014037A6E0(pLocal1, pThis->p290);
+                sub_00000001407553B0((long long*)(&pThis->p2A0), (long long)tLocal2.p18);
             }
-            if ((long long)pArg1->p2A0 <= 0)
+            if ((long long)pThis->p2A0 <= 0)
             {
-                pArg1->n298 = 0;
+                pThis->n298 = 0;
             }
-            pArg1->p290 = pLocal1;
+            pThis->p290 = pLocal1;
         }
         else
         {
             tLocal2.p20 = (void*)TIME_GetNanoseconds();
-            tLocal2.p28 = sub_000000014037A6E0(tLocal2.p20, pArg1->p290);
-            float fLocal3 = sub_000000014073C1A0((long long)tLocal2.p28) / pArg1->f16C;
-            float fLocal4 = (float)pArg1->n29C;
+            tLocal2.p28 = sub_000000014037A6E0(tLocal2.p20, pThis->p290);
+            float fLocal3 = sub_000000014073C1A0((long long)tLocal2.p28) / pThis->m_transitionSeconds;
+            float fLocal4 = (float)pThis->n29C;
             int nLocal5 = (int)sub_000000014068DB60(0.0f, fLocal4, fLocal3);
-            tLocal2.n00 = sub_00000001406BBDB0(pArg1);
+            tLocal2.n00 = sub_00000001406BBDB0(pThis);
             int nLocal6 = 0;
-            tLocal2.n04 = ((Object_1407533A0_2*)sub_0000000140352A80(&nLocal5, &pArg1->n29C, &nLocal6))->n00;
-            ((Object_1415B0AE0*)pArg1)->sub_00000001415B0AE0((void**)(&tLocal2));
-            bool nLocal7 = sub_000000014069E540(pArg1) == pArg1->n29C;
+            tLocal2.n04 = ((Object_1407533A0_2*)sub_0000000140352A80(&nLocal5, &pThis->n29C, &nLocal6))->n00;
+            ((Object_1415B0AE0*)pThis)->sub_00000001415B0AE0((void**)(&tLocal2));
+            bool nLocal7 = sub_000000014069E540(pThis) == pThis->n29C;
             if (nLocal7)
             {
-                *(Object_1407533A0_3*)&pArg1->p2A0 = *(Object_1407533A0_3*)&pArg1->p2A8;
+                *(Object_1407533A0_3*)&pThis->p2A0 = *(Object_1407533A0_3*)&pThis->m_notificationDuration;
             }
         }
     }
     else
     {
         tLocal2.p30 = (void*)TIME_GetNanoseconds();
-        tLocal2.p38 = sub_000000014037A6E0(tLocal2.p30, pArg1->p290);
-        float fLocal8 = sub_000000014073C1A0((long long)tLocal2.p38) / pArg1->f16C;
-        float fLocal9 = (float)pArg1->n29C;
+        tLocal2.p38 = sub_000000014037A6E0(tLocal2.p30, pThis->p290);
+        float fLocal8 = sub_000000014073C1A0((long long)tLocal2.p38) / pThis->m_transitionSeconds;
+        float fLocal9 = (float)pThis->n29C;
         int nLocal10 = (int)sub_000000014068DB60(fLocal9, 0.0f, fLocal8);
-        tLocal2.n08 = sub_00000001406BBDB0(pArg1);
+        tLocal2.n08 = sub_00000001406BBDB0(pThis);
         int nLocal11 = 0;
-        tLocal2.n0C = ((Object_1407533A0_2*)sub_0000000140352A80(&nLocal10, &pArg1->n29C, &nLocal11))->n00;
-        ((Object_1415B0AE0*)pArg1)->sub_00000001415B0AE0((void**)(&tLocal2.n08));
-        bool nLocal12 = !sub_000000014069E540(pArg1);
+        tLocal2.n0C = ((Object_1407533A0_2*)sub_0000000140352A80(&nLocal10, &pThis->n29C, &nLocal11))->n00;
+        ((Object_1415B0AE0*)pThis)->sub_00000001415B0AE0((void**)(&tLocal2.n08));
+        bool nLocal12 = !sub_000000014069E540(pThis);
         if (nLocal12)
         {
-            if (!sub_0000000140755D50(&pArg1->n2B0))
+            if (!sub_0000000140755D50(&pThis->n2B0))
             {
-                tLocal2.p10 = (Object_1407533A0_4*)sub_0000000140755E00(&pArg1->n2B0);
+                tLocal2.p10 = (Object_1407533A0_4*)sub_0000000140755E00(&pThis->n2B0);
                 tLocal2.p40 = sub_00000001406A3090(&tLocal2.p10->n00);
                 tLocal2.p48 = c_str(&tLocal2.p10->n120);
-                sub_0000000140754450((Object_140754450*)pArg1, tLocal2.p48, tLocal2.p40);
-                sub_0000000140755E30(&pArg1->n2B0);
+                sub_0000000140754450((Object_140754450*)pThis, tLocal2.p48, tLocal2.p40);
+                sub_0000000140755E30(&pThis->n2B0);
             }
             else
             {
-                pArg1->n299 = 0;
+                pThis->n299 = 0;
                 Object_1407533A0_6 tLocal13;
                 *(Object_1407533A0_5*)(&tLocal2.n58) = *(Object_1407533A0_5*)sub_000000014035B680_Arg(&tLocal13, (void*)"ClosePanel", (void*)10);
                 Object_1407533A0_7 tLocal14;
@@ -369,7 +336,7 @@ void sub_00000001407533A0(Object_1407533A0* pArg1)
             }
         }
     }
-    Update_1415B02A0((Object_1415B02A0_1*)pArg1);
+    Update_1415B02A0(pThis);
 }
 
 // 0x00000001407541F0
@@ -456,21 +423,21 @@ void* sub_0000000140754E20(Object_140754E20_1* pArg1, Object_140754E20* pArg2)
 }
 
 // 0x0000000140754EA0
-void* sub_0000000140754EA0(Object_1415B5BF0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000140754EA0(NotificationPanel* pThis, void* pArg2, void* pArg3)
 {
-    sub_00000001415B5BF0(pArg1, pArg2, pArg3);
-    pArg1->p00 = g_0000000145C8AC88;
-    pArg1->f168 = 5.0f;
-    pArg1->f16C = 0.8f;
-    sub_0000000140385CB0(&pArg1->n170);
-    __stosb((unsigned char*)(&pArg1->n290), 0, 8);
-    pArg1->n298 = 0;
-    pArg1->n299 = 0;
-    pArg1->n29C = 0;
-    __stosb((unsigned char*)(&pArg1->n2A0), 0, 8);
-    pArg1->p2A8 = sub_000000014038CF00((void*)5);
-    sub_0000000140754CF0(&pArg1->n2B0);
-    return pArg1;
+    sub_00000001415B5BF0(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_0000000145C8AC88;
+    pThis->m_notificationSeconds = 5.0f;
+    pThis->m_transitionSeconds = 0.8f;
+    sub_0000000140385CB0(&pThis->n170);
+    __stosb((unsigned char*)(&pThis->p290), 0, 8);
+    pThis->n298 = 0;
+    pThis->n299 = 0;
+    pThis->n29C = 0;
+    __stosb((unsigned char*)(&pThis->p2A0), 0, 8);
+    (void*&)pThis->m_notificationDuration = sub_000000014038CF00((void*)5);
+    sub_0000000140754CF0(&pThis->n2B0);
+    return (Object_1415B5BF0*)pThis;
 }
 
 // 0x0000000140755090
@@ -481,11 +448,11 @@ void sub_0000000140755090(Object_140755090* pArg1)
 }
 
 // 0x00000001407550D0
-void sub_00000001407550D0(Object_1407550D0* pArg1)
+void sub_00000001407550D0(NotificationPanel* pThis)
 {
-    sub_0000000140755060(&pArg1->n2B0);
-    sub_0000000140356B90(&pArg1->n170);
-    sub_00000001415B5CC0(pArg1);
+    sub_0000000140755060(&pThis->n2B0);
+    sub_0000000140356B90(&pThis->n170);
+    sub_00000001415B5CC0(pThis);
 }
 
 // 0x0000000140755210

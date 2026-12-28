@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "D2Assert.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2UI/Widgets.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
@@ -147,80 +148,80 @@ void* sub_0000000140894160()
 }
 
 // 0x0000000140894850
-void* sub_0000000140894850(Object_1415B00B0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000140894850(AbstractImageWidget* pThis, void* pArg2, void* pArg3)
 {
-    Base_14064A530(pArg1, pArg2, pArg3);
-    pArg1->p00 = g_0000000145C840F8;
-    pArg1->p88 = nullptr;
-    pArg1->n90 = 0;
-    pArg1->f94 = 1.0f;
-    pArg1->n98 = 0;
-    pArg1->f9C = 1.0f;
-    pArg1->fA0 = 1.0f;
-    pArg1->fA4 = 1.0f;
-    pArg1->fA8 = 0.0f;
-    void* pLocal1 = &pArg1->nAC;
+    Base_14064A530(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_0000000145C840F8;
+    pThis->p88 = nullptr;
+    pThis->m_frame = 0;
+    pThis->m_transparency = 1.0f;
+    (int&)pThis->m_blendMode = 0;
+    pThis->m_tint.r = 1.0f;
+    pThis->m_tint.g = 1.0f;
+    pThis->m_tint.b = 1.0f;
+    pThis->m_tint.a = 0.0f;
+    void* pLocal1 = &pThis->nAC;
     sub_000000014040D610(pLocal1, 0, 0, 0, 0);
-    pArg1->nBC = 0;
-    pArg1->nBD = 0;
-    pArg1->nBE = 0;
-    pArg1->nBF = 0;
-    sub_000000014040DCE0(&pArg1->nC0);
-    pArg1->fD8 = 0.0f;
-    pArg1->fDC = 0.0f;
-    pArg1->fE0 = 0.0f;
-    pArg1->fE4 = 0.0f;
-    pArg1->nE8 = 0;
-    pArg1->nE9 = 0;
-    __stosb((unsigned char*)(&pArg1->nEC), 0, 24);
-    return pArg1;
+    pThis->m_useSDLegacyOrigin = 0;
+    pThis->m_useAdvancedColoring = 0;
+    pThis->m_isLinear = 0;
+    pThis->m_skipScaling = 0;
+    sub_000000014040DCE0(&pThis->m_recolorRange.hue.x);
+    pThis->m_hsvTransform.x = 0.0f;
+    pThis->m_hsvTransform.y = 0.0f;
+    pThis->m_hsvTransform.z = 0.0f;
+    pThis->m_hsvTransform.w = 0.0f;
+    pThis->m_isIndent = 0;
+    pThis->m_isUnlocked = 0;
+    __stosb((unsigned char*)(&pThis->nEC), 0, 24);
+    return (Object_1415B00B0*)pThis;
 }
 
 // 0x0000000140894A70
-void* sub_0000000140894A70(Object_140894A70* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000140894A70(HealthBarWidget* pThis, void* pArg2, void* pArg3)
 {
-    Object_1415B9390((Object_140894CE0*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_0000000145CA2508;
-    pArg1->n158 = 50;
-    pArg1->n15C = 25;
-    pArg1->f160 = 0.0f;
-    pArg1->f164 = 0.5f;
-    pArg1->f168 = 0.0f;
-    __stosb((unsigned char*)(&pArg1->n16C), 0, 4);
-    pArg1->f170 = 0.75f;
-    pArg1->f174 = 0.75f;
-    pArg1->f178 = 0.0f;
-    __stosb((unsigned char*)(&pArg1->n17C), 0, 4);
-    pArg1->f180 = 1.0f;
-    pArg1->f184 = 0.0f;
-    pArg1->f188 = 0.0f;
-    __stosb((unsigned char*)(&pArg1->n18C), 0, 4);
-    pArg1->n190 = 0;
-    pArg1->n194 = 0;
-    pArg1->p198 = nullptr;
-    pArg1->f1A0 = 1.0f;
-    return pArg1;
+    Object_1415B9390(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_0000000145CA2508;
+    pThis->m_warningHealthPercent = 50;
+    pThis->m_criticalHealthPercent = 25;
+    pThis->m_normalColor.r = 0.0f;
+    pThis->m_normalColor.g = 0.5f;
+    pThis->m_normalColor.b = 0.0f;
+    __stosb((unsigned char*)(&pThis->m_normalColor.a), 0, 4);
+    pThis->m_warningColor.r = 0.75f;
+    pThis->m_warningColor.g = 0.75f;
+    pThis->m_warningColor.b = 0.0f;
+    __stosb((unsigned char*)(&pThis->m_warningColor.a), 0, 4);
+    pThis->m_criticalColor.r = 1.0f;
+    pThis->m_criticalColor.g = 0.0f;
+    pThis->m_criticalColor.b = 0.0f;
+    __stosb((unsigned char*)(&pThis->m_criticalColor.a), 0, 4);
+    pThis->m_drawWhenEmpty = 0;
+    pThis->n194 = 0;
+    pThis->p198 = nullptr;
+    pThis->m_backgroundTransparency = 1.0f;
+    return (Object_140894A70*)pThis;
 }
 
 // 0x0000000140894C60
-void* sub_0000000140894C60(Object_140894C60* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000140894C60(ImageWidget* pThis, void* pArg2, void* pArg3)
 {
-    sub_0000000140894850((Object_1415B00B0*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_0000000145C84178;
-    sub_0000000140339830(&pArg1->n108);
-    sub_000000014041C410(&pArg1->n130);
-    return pArg1;
+    sub_0000000140894850(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_0000000145C84178;
+    sub_0000000140339830(&pThis->m_filename.pData);
+    sub_000000014041C410(&pThis->n130);
+    return (Object_140894C60*)pThis;
 }
 
 // 0x0000000140894CE0
-void* Object_1415B9390(Object_140894CE0* pArg1, void* pArg2, void* pArg3)
+void* Object_1415B9390(ProgressBarWidget* pThis, void* pArg2, void* pArg3)
 {
-    sub_0000000140894C60((Object_140894C60*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_0000000145CA2488;
-    *(Object_140894CE0_1*)(&pArg1->n140) = *(Object_140894CE0_1*)g_00000001499F5678;
-    pArg1->n150 = 1;
-    pArg1->f154 = 0.0f;
-    return pArg1;
+    sub_0000000140894C60(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_0000000145CA2488;
+    *(Object_140894CE0_1*)(&pThis->m_color.r) = *(Object_140894CE0_1*)g_00000001499F5678;
+    pThis->m_isHorizontal = 1;
+    pThis->f154 = 0.0f;
+    return (Object_140894CE0*)pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140894EA0, 0x0000000140894F10

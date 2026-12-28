@@ -18,7 +18,6 @@ struct D2AnimSeqTxt;
 struct D2DetailedAssertSite;
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
-struct D2GfxLightStrc;
 struct D2UnitStrc;
 struct Fn_1404AD6A0;
 struct IAllocator_415AEB00;

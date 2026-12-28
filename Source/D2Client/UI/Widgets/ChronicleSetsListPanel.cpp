@@ -4,13 +4,13 @@
 // iblis: std:c++17
 #include "D2Common/CmnAccess.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2UI/Widgets.h"
 
 
 struct Interface_143EEFA20;
 struct Object_1416872D0;
 struct Object_143EEFA20;
 struct Object_143EEFA20_1;
-struct Object_143EEFA20_2;
 struct Object_143EEFA20_3;
 struct Object_143F9B600;
 
@@ -53,13 +53,6 @@ struct Object_143EEFA20_1
     char _unk0x00[0x30];
     short n30;                          // 0x30
 };
-struct Object_143EEFA20_2
-{
-    char _unk0x00[0x1A0];
-    void* p1A0;                         // 0x1A0
-    char _unk0x1A8[0x58];
-    unsigned char n200;                 // 0x200
-};
 struct Object_143EEFA20_3
 {
     char _unk0x00[0x34];
@@ -72,15 +65,15 @@ struct Object_143EEFA20_3
 
 
 // 0x0000000143EEFA20
-void sub_0000000143EEFA20(Object_143EEFA20_2* pArg1, unsigned char nArg2, int nArg3)
+void sub_0000000143EEFA20(ChronicleSetsListPanel* pThis, unsigned char nArg2, int nArg3)
 {
     unsigned char nLocal1 = ((Object_143EEFA20*)GetGlobalInitParams())->n9CF;
     Object_143EEFA20_1* pLocal2 = (Object_143EEFA20_1*)((void*)sub_000000014040F000(nLocal1, nArg3));
     int nLocal3 = pLocal2->n30;
-    void* pLocal4 = &pArg1->n200;
+    void* pLocal4 = &pThis->n200;
     sub_0000000143F9B600((Object_143F9B600*)pLocal4, *(unsigned char*)((char*)&nLocal3 + 0));
-    ((Interface_143EEFA20*)pArg1->p1A0)->vf24();
-    void* pLocal5 = sub_0000000143F9B9D0(&pArg1->n200);
+    ((Interface_143EEFA20*)pThis->m_itemListWidget)->vf24();
+    void* pLocal5 = sub_0000000143F9B9D0(&pThis->n200);
     int nLocal6 = 0;
     for (; (void*)(long long)nLocal6 < sub_0000000143EEF8E0(pLocal5); ++nLocal6)
     {
@@ -94,7 +87,7 @@ void sub_0000000143EEFA20(Object_143EEFA20_2* pArg1, unsigned char nArg2, int nA
     {
         return;
     }
-    void* pLocal8 = pArg1->p1A0;
+    void* pLocal8 = pThis->m_itemListWidget;
     sub_00000001416872D0((Object_1416872D0*)pLocal8, nLocal6, 0, 0);
 }
 

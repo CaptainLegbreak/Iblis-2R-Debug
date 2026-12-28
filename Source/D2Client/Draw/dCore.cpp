@@ -127,7 +127,6 @@ struct String_1404E9A30;
 struct Text_140339830;
 struct sub_00000001404EE390_Iterator;
 struct sub_00000001404EE390_Ring;
-struct sub_0000000142E707A0_Record;
 
 
 struct Channels_1404EBFE0

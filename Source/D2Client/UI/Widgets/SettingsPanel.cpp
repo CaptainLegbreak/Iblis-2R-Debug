@@ -3,7 +3,9 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2UI/UISystem.h"
+#include "D2UI/Widgets.h"
 #include "D2Assert.h"
+#include "D2R/StringView.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
@@ -26,7 +28,6 @@
 struct Buffer;
 struct D2AssertSite;
 struct D2ButtonWidgetStrc;
-struct D2UIManagerStrc;
 struct D2UIWidgetStrc;
 struct Handler_1406013D0;
 struct LootFilterString;
@@ -51,9 +52,7 @@ struct Object_143EE75A0_2;
 struct Object_143EE8280;
 struct Object_143EE8280_1;
 struct Object_143EE83D0;
-struct Panel_140C8F130;
 struct StringView_1406013D0;
-struct Widget;
 struct sub_0000000140384160_Arg;
 
 
@@ -210,12 +209,12 @@ void VectorDestructorIterator(long long, long long, long long, void(*)(void*)); 
 
 
 // 0x0000000143EE6950
-void sub_0000000143EE6950(Object_14038FF10* pArg1)
+void sub_0000000143EE6950(SettingsPanel* pThis)
 {
     if (UISystem::InFrontEnd() && sub_00000001403975D0(g_000000014B843230))
     {
         Object_14038FF10* pLocal1 = (Object_14038FF10*)sub_00000001408AF1E0(sub_000000014158F8B0());
-        if (pLocal1 && pLocal1 != pArg1 && sub_000000014038FF10(pLocal1))
+        if (pLocal1 && pLocal1 != (Object_14038FF10*)pThis && sub_000000014038FF10(pLocal1))
             sub_0000000140387B90((LootFilterString*)g_000000014B843230, sub_0000000140699950(pLocal1));
         else
             sub_0000000140387B90((LootFilterString*)g_000000014B843230, (void*)"MainMenuButtonRibbon");
@@ -228,7 +227,7 @@ void sub_0000000143EE6950(Object_14038FF10* pArg1)
         {
             StringView_1406013D0 tLocal3;
             unsigned char nLocal4;
-            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal3, (void const*)((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"ControllerSettingsDefault")), (unsigned long long)sub_0000000140335370(&nLocal4));
+            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal3, (void const*)StrGetStringByKey(StringView("ControllerSettingsDefault")), (unsigned long long)sub_0000000140335370(&nLocal4));
             sub_00000001415DE3C0(pLocal2, 2, (StringView_1406013D0 const*)(&tLocal3));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal3));
         }
@@ -236,19 +235,19 @@ void sub_0000000143EE6950(Object_14038FF10* pArg1)
     if (sub_0000000140481490())
     {
         bool bLocal5 = sub_0000000140336790();
-        Object_143EE6950* pLocal6 = (Object_143EE6950*)sub_0000000143EE8210(pArg1, (void*)"Row");
+        Object_143EE6950* pLocal6 = (Object_143EE6950*)sub_0000000143EE8210(pThis, (void*)"Row");
         if (pLocal6)
         {
             pLocal6->Slot9(!bLocal5 ? true : false);
             pLocal6->Slot10(!bLocal5 ? true : false);
         }
-        Object_143EE6950_1* pLocal7 = (Object_143EE6950_1*)sub_0000000140F7D0D0(pArg1, (void*)"Legend");
+        Object_143EE6950_1* pLocal7 = (Object_143EE6950_1*)sub_0000000140F7D0D0(pThis, (void*)"Legend");
         if (pLocal7)
         {
             pLocal7->Slot9(bLocal5);
             pLocal7->Slot10(bLocal5);
         }
-        Object_143EE6950_2* pLocal8 = (Object_143EE6950_2*)sub_00000001406A2C30(pArg1, (void*)"CloseButton");
+        Object_143EE6950_2* pLocal8 = (Object_143EE6950_2*)sub_00000001406A2C30(pThis, (void*)"CloseButton");
         if (pLocal8)
         {
             pLocal8->Slot9(!bLocal5 ? true : false);
@@ -257,7 +256,7 @@ void sub_0000000143EE6950(Object_14038FF10* pArg1)
     }
     if (!UISystem::InFrontEnd())
         sub_00000001404D6190(0, 1);
-    Object_143EE6950_3* pLocal9 = (Object_143EE6950_3*)sub_00000001415B16D0(pArg1, (void*)"Background");
+    Object_143EE6950_3* pLocal9 = (Object_143EE6950_3*)sub_00000001415B16D0(pThis, (void*)"Background");
     if (pLocal9)
     {
         Object_14038FF10* pLocal10 = (Object_14038FF10*)UISystem::GetPanel("UISwitcher");
@@ -265,23 +264,23 @@ void sub_0000000143EE6950(Object_14038FF10* pArg1)
         pLocal9->Slot9(!bLocal11 ? true : false);
         pLocal9->Slot10(!bLocal11 ? true : false);
     }
-    sub_0000000143EE73C0(pArg1, 0);
-    sub_0000000143EE6690(pArg1);
-    sub_0000000143EE72B0(pArg1, sub_00000001403975D0(g_000000014B843258));
-    sub_0000000143EDC980((Object_143EDD260*)pArg1);
+    sub_0000000143EE73C0(pThis, 0);
+    sub_0000000143EE6690((Object_14038FF10*)pThis);
+    sub_0000000143EE72B0((Object_14038FF10*)pThis, sub_00000001403975D0(g_000000014B843258));
+    sub_0000000143EDC980(pThis);
     if (sub_00000001403975D0(g_000000014B843258))
     {
-        Object_1406A3DD0* pLocal12 = (Object_1406A3DD0*)sub_00000001406A2CF0(pArg1, (void*)"OptionsTabs");
+        Object_1406A3DD0* pLocal12 = (Object_1406A3DD0*)sub_00000001406A2CF0(pThis, (void*)"OptionsTabs");
         if (pLocal12 && sub_00000001406A3DD0(pLocal12) > 0)
         {
             void* pLocal13 = sub_00000001415EBC50(pLocal12, 0);
-            sub_0000000143EE75A0(pArg1, sub_0000000140F86460(pLocal13));
+            sub_0000000143EE75A0(pThis, sub_0000000140F86460(pLocal13));
         }
     }
 }
 
 // 0x0000000143EE6E10
-void sub_0000000143EE6E10(Panel_140C8F130* pArg1)
+void sub_0000000143EE6E10(SettingsPanel* pThis)
 {
     if (sub_0000000140336790())
     {
@@ -296,8 +295,8 @@ void sub_0000000143EE6E10(Panel_140C8F130* pArg1)
     }
     if (!UISystem::InFrontEnd())
         sub_00000001404D6190(1, 1);
-    sub_0000000143EE7430((Object_14038FF10*)pArg1);
-    sub_0000000143EE73C0(pArg1, 1);
+    sub_0000000143EE7430(pThis);
+    sub_0000000143EE73C0(pThis, 1);
     if (sub_0000000140336790())
     {
         Object_14038FF10* pLocal2 = (Object_14038FF10*)UISystem::GetPanel(c_str(g_000000014B843230));
@@ -305,22 +304,22 @@ void sub_0000000143EE6E10(Panel_140C8F130* pArg1)
             sub_00000001415B5F80((D2UIWidgetStrc*)pLocal2);
     }
     sub_00000001403965F0(g_000000014B843230);
-    sub_0000000143EDCC00((Object_143EDCC00*)pArg1);
+    sub_0000000143EDCC00(pThis);
 }
 
 // 0x0000000143EE6F00
-void sub_0000000143EE6F00(void* pArg1, Object_143EE6F00* pArg2)
+void sub_0000000143EE6F00(SettingsPanel* pThis, Object_143EE6F00* pArg2)
 {
     switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
     {
     case -7191983171731521299:
-        sub_0000000143EE75A0(pArg1, ((Object_140F86460*)pArg2)->sub_0000000140F86460());
+        sub_0000000143EE75A0(pThis, ((Object_140F86460*)pArg2)->sub_0000000140F86460());
         return;
     case 7069899075747469927:
         sub_0000000140368E80();
         return;
     case 1681772792789447728:
-        sub_0000000143EE77F0(pArg1, ((Object_140F86460*)pArg2)->sub_0000000140F86460());
+        sub_0000000143EE77F0(pThis, ((Object_140F86460*)pArg2)->sub_0000000140F86460());
         return;
     default:
 #line 142 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SettingsPanel.cpp"
@@ -329,7 +328,7 @@ void sub_0000000143EE6F00(void* pArg1, Object_143EE6F00* pArg2)
 }
 
 // 0x0000000143EE6FD0
-void sub_0000000143EE6FD0(Widget* pArg1, Object_143EDCC90* pArg2)
+void sub_0000000143EE6FD0(SettingsPanel* pThis, Object_143EDCC90* pArg2)
 {
     unsigned char nLocal1 = 0;
     Object_143EE6FD0* pLocal2 = (Object_143EE6FD0*)sub_0000000140699530(pArg2);
@@ -344,7 +343,7 @@ void sub_0000000143EE6FD0(Widget* pArg1, Object_143EDCC90* pArg2)
         {
             if (pLocal2->n10 == 23)
             {
-                sub_0000000143EE77F0(pArg1, (void*)"Close");
+                sub_0000000143EE77F0(pThis, (void*)"Close");
                 nLocal1 = 1;
                 break;
             }
@@ -370,7 +369,7 @@ void sub_0000000143EE6FD0(Widget* pArg1, Object_143EDCC90* pArg2)
         sub_000000014158F900();
         return;
     }
-    sub_0000000143EDCC90(pArg1, pArg2);
+    sub_0000000143EDCC90(pThis, pArg2);
 }
 
 // 0x0000000143EE72B0
@@ -389,7 +388,7 @@ void sub_0000000143EE72B0(Object_14038FF10* pArg1, bool bArg2)
 }
 
 // 0x0000000143EE7430
-void sub_0000000143EE7430(Object_14038FF10* pArg1)
+void sub_0000000143EE7430(SettingsPanel* pThis)
 {
     if (!sub_00000001403975D0(g_000000014B843258))
     {
@@ -400,17 +399,17 @@ void sub_0000000143EE7430(Object_14038FF10* pArg1)
         sub_0000000140356B90(&tLocal1);
     }
     sub_0000000140387B90((LootFilterString*)g_000000014B843258, g_00000001489B398D);
-    sub_0000000143EE72B0(pArg1, true);
+    sub_0000000143EE72B0((Object_14038FF10*)pThis, true);
 }
 
 // 0x0000000143EE75A0
-void sub_0000000143EE75A0(void* pArg1, void* pArg2)
+void sub_0000000143EE75A0(SettingsPanel* pThis, void* pArg2)
 {
     Object_143EE75A0 tLocal1;
     D2Value1414FAA90Strc(&tLocal1, g_000000014B843258);
     if (!UISystem::GetRenderingToHD() || sub_00000001406085D0(&tLocal1, pArg2))
     {
-        sub_0000000143EE7430((Object_14038FF10*)pArg1);
+        sub_0000000143EE7430(pThis);
     }
     if (sub_00000001403BD260(&tLocal1, pArg2))
     {
@@ -425,12 +424,12 @@ void sub_0000000143EE75A0(void* pArg1, void* pArg2)
     void* pLocal4 = pArg2;
     UISystem::Broadcast(sub_0000000140390D80(pLocal2, pLocal4));
     ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal3));
-    sub_0000000143EE72B0((Object_14038FF10*)pArg1, 0);
+    sub_0000000143EE72B0((Object_14038FF10*)pThis, 0);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal1));
 }
 
 // 0x0000000143EE77F0
-void sub_0000000143EE77F0(void* pArg1, void* pArg2)
+void sub_0000000143EE77F0(SettingsPanel* pThis, void* pArg2)
 {
     void* pLocal1 = sub_0000000143EE8250(c_str(g_000000014B843258));
     if (pLocal1)
@@ -440,7 +439,7 @@ void sub_0000000143EE77F0(void* pArg1, void* pArg2)
     }
     if (!pArg2 || sub_0000000140362490(pArg2, (void*)"Close"))
     {
-        void* pLocal2 = sub_0000000143EDECB0(pArg1);
+        void* pLocal2 = sub_0000000143EDECB0(pThis);
         if (pLocal2)
         {
             Object_140356B90 tLocal3;
@@ -451,7 +450,7 @@ void sub_0000000143EE77F0(void* pArg1, void* pArg2)
         }
         return;
     }
-    sub_0000000143EE75A0(pArg1, pArg2);
+    sub_0000000143EE75A0(pThis, pArg2);
 }
 
 // 0x0000000143EE79C0

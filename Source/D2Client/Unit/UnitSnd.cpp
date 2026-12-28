@@ -109,7 +109,6 @@ struct Object_14090B890;
 struct Object_14090B9F0;
 struct Object_142A47E70;
 struct Room;
-struct Setting_0000000140093760;
 struct String_140BBDA90;
 struct sub_00000001403C03E0_Pair;
 

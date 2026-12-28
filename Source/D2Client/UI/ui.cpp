@@ -10,6 +10,7 @@
 #include "D2Common/CmnAccess.h"
 #include "D2Assert.h"
 #include "intrin.h"
+#include "D2R/StringView.h"
 #include "D2Client/UIPrivate.h"
 
 #define D2_ASSERT_MESSAGE(expr, message) \
@@ -33,12 +34,10 @@ struct Array_14040E250;
 struct Buffer;
 struct Class_1403FEA90;
 struct D2AssertSite;
-struct D2UIManagerStrc;
 struct Entry32_4_4_4_4_8p;
 struct Inner_141321170;
 struct Object_140355A80;
 struct Object_140356B90;
-struct Object_140384160_in06630;
 struct Object_14038C1A0;
 struct Object_14038FF10;
 struct Object_140401D00;
@@ -68,7 +67,6 @@ struct Object_140403220;
 struct Object_1404032D0;
 struct Object_140403640;
 struct Object_140403640_1;
-struct Object_140403860;
 struct Object_140403860_1;
 struct Object_140403F60;
 struct Object_140404190;
@@ -96,12 +94,9 @@ struct Object_140406630_2;
 struct Object_140406630_3;
 struct Object_140406630_4;
 struct Object_140406630_5;
-struct Object_140406AD0;
 struct Object_140406AD0_1;
 struct Object_140406BB0;
-struct Object_140406C30;
 struct Object_140406C30_1;
-struct Object_140406D30;
 struct Object_140406D30_1;
 struct Object_1404070A0;
 struct Object_1404070A0_1;
@@ -122,7 +117,6 @@ struct Object_1404078F0_6;
 struct Object_1404078F0_7;
 struct Object_1404078F0_9;
 struct Object_140408B00;
-struct Object_140408B00_1;
 struct Object_140408CC0;
 struct Object_140408FC0;
 struct Object_140408FC0_1;
@@ -179,7 +173,6 @@ struct Object_1406BAD40_2;
 struct Object_1409F7770;
 struct Object_1409F7770_1;
 struct Object_140A8D820_1;
-struct Object_140ADBD30;
 struct Object_140F887E0;
 struct Object_140F887E0_1;
 struct Object_14158E890_2;
@@ -226,12 +219,6 @@ struct Inner_141321170
 struct Object_140356B90
 {
     char _unk0x00[0x120];
-};
-struct Object_140384160_in06630
-{
-    Object_140384160_in06630(void*);   // 0x0000000140384160
-    Object_140384160_in06630(const Object_140384160_in06630&);
-    void* _unk0x00[2];
 };
 struct Object_14038FF10
 {
@@ -351,10 +338,6 @@ struct Object_140403640
 struct Object_140403640_1
 {
     int n00;                                // 0x00
-};
-struct Object_140403860
-{
-    void* _unk0x00[2];
 };
 struct Object_140403860_1
 {
@@ -498,10 +481,6 @@ struct Object_140406630_5
 {
     long long _unk0x00[32];
 };
-struct Object_140406AD0
-{
-    char _unk0x00[0x10];
-};
 struct Object_140406AD0_1
 {
     char _unk0x00[0x400];
@@ -510,17 +489,9 @@ struct Object_140406BB0
 {
     char n00;                           // 0x00
 };
-struct Object_140406C30
-{
-    char _unk0x00[0x10];
-};
 struct Object_140406C30_1
 {
     char _unk0x00[0x400];
-};
-struct Object_140406D30
-{
-    char _unk0x00[0x10];
 };
 struct Object_140406D30_1
 {
@@ -613,10 +584,6 @@ struct Object_1404078F0_9
 struct Object_140408B00
 {
     char _unk0x00[0x80];
-};
-struct Object_140408B00_1
-{
-    char _unk0x00[0x18];
 };
 struct Object_140408CC0
 {
@@ -1522,9 +1489,7 @@ void* sub_0000000140403860(unsigned char nArg1, int nArg2)
     Object_140403860_1* pLocal1 = (Object_140403860_1*)DATATBLS_GetLevelsTxtRecord(nArg1, nArg2);
     if (pLocal1)
     {
-        Object_140403860 tLocal3;
-        void* pLocal2 = &tLocal3;
-        return StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal2, &pLocal1->nFD));
+        return StrGetStringByKey(StringView((const char*)((const char*)(&pLocal1->nFD))));
     }
     return StrGetStringById(0x150D);
 }
@@ -1714,7 +1679,7 @@ void* sub_00000001404050E0(void* pArg1, UNIT* pArg2, int nArg3)
     {
         Buffer tLocal4;
         InlineString16(&tLocal4);
-        sub_00000001404109E0(&tLocal4, ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"TooltipBaseValue")), nLocal3);
+        sub_00000001404109E0(&tLocal4, StrGetStringByKey(StringView("TooltipBaseValue")), nLocal3);
         sub_0000000140335390(pArg1, &tLocal4);
         FreeBuffer(tLocal4);
         return pArg1;
@@ -1744,7 +1709,7 @@ void* sub_0000000140405290(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     Buffer tLocal7;
     InlineString16(&tLocal7);
     if (nLocal6 > 0)
-        sub_00000001404109E0(&tLocal7, ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"TooltipResistanceMaximum")), nLocal6);
+        sub_00000001404109E0(&tLocal7, StrGetStringByKey(StringView("TooltipResistanceMaximum")), nLocal6);
     if (!sub_000000014036B040())
         nLocal5 = pLocal3->n00;
     else
@@ -1753,9 +1718,9 @@ void* sub_0000000140405290(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     {
         Buffer tLocal8;
         InlineString16(&tLocal8);
-        sub_00000001404109E0(&tLocal8, ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"TooltipResistanceDifficultyPenalty")), nLocal5);
+        sub_00000001404109E0(&tLocal8, StrGetStringByKey(StringView("TooltipResistanceDifficultyPenalty")), nLocal5);
         if (sub_0000000140363840(&tLocal7))
-            sub_000000014033D8E0(&tLocal7, ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"newline")));
+            sub_000000014033D8E0(&tLocal7, StrGetStringByKey(StringView("newline")));
         sub_00000001403C2910(&tLocal7, &tLocal8);
         FreeBuffer(tLocal8);
     }
@@ -1763,9 +1728,9 @@ void* sub_0000000140405290(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     {
         Buffer tLocal9;
         InlineString16(&tLocal9);
-        sub_00000001404109E0(&tLocal9, ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"TooltipResistanceBonus")), nLocal4);
+        sub_00000001404109E0(&tLocal9, StrGetStringByKey(StringView("TooltipResistanceBonus")), nLocal4);
         if (sub_0000000140363840(&tLocal7))
-            sub_000000014033D8E0(&tLocal7, ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"newline")));
+            sub_000000014033D8E0(&tLocal7, StrGetStringByKey(StringView("newline")));
         sub_00000001403C2910(&tLocal7, &tLocal9);
         FreeBuffer(tLocal9);
     }
@@ -2109,9 +2074,9 @@ void sub_0000000140406630(void* pArg1, void* pArg2)
                 int nLocal11 = RoomGetLevelID((ROOM*)pLocal9);
                 Object_140406630_3* pLocal12 = (Object_140406630_3*)DATATBLS_GetLevelsTxtRecord(UnitGetGameVersion((UNIT const*)pArg2), nLocal11);
                 sub_000000014040D2A0(pArg1, pLocal10);
-                sub_000000014040D210(pArg1, ((void*(*)(Object_140384160_in06630))StrGetStringByKey)(Object_140384160_in06630((void*)"space")));
-                sub_000000014040D210(pArg1, ((void*(*)(Object_140384160_in06630))StrGetStringByKey)(Object_140384160_in06630((void*)"newline")));
-                sub_000000014040D210(pArg1, ((void*(*)(Object_140384160_in06630))StrGetStringByKey)(Object_140384160_in06630(&pLocal12->nFD)));
+                sub_000000014040D210(pArg1, StrGetStringByKey(StringView("space")));
+                sub_000000014040D210(pArg1, StrGetStringByKey(StringView("newline")));
+                sub_000000014040D210(pArg1, StrGetStringByKey(StringView((const char*)(&pLocal12->nFD))));
                 return;
             }
         }
@@ -2146,10 +2111,8 @@ void* sub_0000000140406AD0(void* pArg1)
 {
     if (UISystem::GetRenderingToHD())
     {
-        Object_140406AD0 tLocal1;
-        Object_140406AD0* pLocal2 = &tLocal1;
         Object_140406AD0_1 tLocal3;
-        sub_000000014040D2A0(&tLocal3, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal2, (void*)"TargetHealthBarTextSeparator")));
+        sub_000000014040D2A0(&tLocal3, StrGetStringByKey(StringView("TargetHealthBarTextSeparator")));
         sub_0000000140406C30((char*)(&tLocal3), 5);
         unsigned char nLocal4;
         sub_000000014040D760(pArg1, &tLocal3, Allocator_143E5C680(&nLocal4));
@@ -2183,10 +2146,8 @@ void* sub_0000000140406C30(char* pArg1, int nArg2)
 {
     if (!pArg1[0])
         return pArg1;
-    Object_140406C30 tLocal1;
-    Object_140406C30* pLocal2 = &tLocal1;
     Object_140406C30_1 tLocal3;
-    sub_000000014040D2A0(&tLocal3, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal2, (void*)"colorcode")));
+    sub_000000014040D2A0(&tLocal3, StrGetStringByKey(StringView("colorcode")));
     char cLocal4 = (char)(nArg2 + 48);
     int nLocal5;
     ((int(*)(void*, void*, ...))sub_000000014040CFF0)(&nLocal5, (void*)"%c", cLocal4);
@@ -2201,10 +2162,8 @@ void* sub_0000000140406D30(char* pArg1, int nArg2)
 {
     if (!pArg1[0])
         return pArg1;
-    Object_140406D30 tLocal1;
-    Object_140406D30* pLocal2 = &tLocal1;
     Object_140406D30_1 tLocal3;
-    sub_000000014040D2A0(&tLocal3, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal2, (void*)"colorcode")));
+    sub_000000014040D2A0(&tLocal3, StrGetStringByKey(StringView("colorcode")));
     char cLocal4 = (char)(nArg2 + 48);
     int nLocal5;
     ((int(*)(void*, void*, ...))sub_000000014040CFF0)(&nLocal5, (void*)"%c", cLocal4);
@@ -2300,7 +2259,7 @@ void sub_00000001404070A0(UNIT* pArg1, void* str, int nArg3, int* pArg4)
         ((int(*)(void*, void*, ...))sub_000000014040D060)(&tLocal2, (void*)"%i", StatsGetCurrentStat(pArg1, 14, 0));
         Object_1404070A0_1 tLocal3;
         sub_000000014040D2A0(&tLocal3, &tLocal2);
-        sub_000000014040D210(&tLocal3, ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"space")));
+        sub_000000014040D210(&tLocal3, StrGetStringByKey(StringView("space")));
         sub_000000014040D210(&tLocal3, pLocal1);
         sub_0000000140406C30((char*)(&tLocal3), *pArg4);
         (void)(strlen((const char*)(&tLocal3)) < (long long)nArg3 || (_wassert((wchar_t const*)L"bcStrLen(buf) < size_t(size)", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp", 794), 0));
@@ -2450,8 +2409,8 @@ void sub_00000001404078F0(void* pArg1, void* pArg2, unsigned char nArg3)
     Object_1404078F0_1* pLocal4 = (Object_1404078F0_1*)((void*(*)(unsigned char, int))DATATBLS_GetMonStatsTxtRecord)(nLocal2, nLocal3);
     void* pLocal5 = CUNIT_GetUnitName((UNIT*)pArg1);
     g_0000000149D3B030[0] = 0;
-    void* pLocal6 = ((void*(*)(Object_140384160_in06630))StrGetStringByKey)(Object_140384160_in06630((void*)"space"));
-    void* pLocal7 = ((void*(*)(Object_140384160_in06630))StrGetStringByKey)(Object_140384160_in06630((void*)"TargetHealthBarTextSeparator"));
+    void* pLocal6 = StrGetStringByKey(StringView("space"));
+    void* pLocal7 = StrGetStringByKey(StringView("TargetHealthBarTextSeparator"));
     char aLocal8[2048];
     sub_000000014040D2D0(aLocal8, pLocal6);
     sub_000000014040D240(aLocal8, pLocal6);
@@ -2464,7 +2423,7 @@ void sub_00000001404078F0(void* pArg1, void* pArg2, unsigned char nArg3)
         }
         nLocal9 = 1;
         void* pLocal10 = sub_00000001404D02D0(pLocal5);
-        void* pLocal11 = ((void*(*)(Object_140384160_in06630))StrGetStringByKey)(Object_140384160_in06630((void*)"MonsterCorpseNameFormat"));
+        void* pLocal11 = StrGetStringByKey(StringView("MonsterCorpseNameFormat"));
         char aLocal12[2048];
         sub_000000014040D140(*(char(*)[0x800])aLocal12, (char const*)pLocal11, pLocal10);
         sub_000000014040D240(aLocal8, aLocal12);
@@ -2474,11 +2433,11 @@ void sub_00000001404078F0(void* pArg1, void* pArg2, unsigned char nArg3)
         if (sub_0000000140ADC090((UNIT*)pArg1))
         {
             sub_000000014040D240(aLocal8, pLocal6);
-            sub_000000014040D240(aLocal8, ((void*(*)(Object_140384160_in06630))StrGetStringByKey)(Object_140384160_in06630((void*)"DesecratedIcon")));
+            sub_000000014040D240(aLocal8, StrGetStringByKey(StringView("DesecratedIcon")));
             sub_000000014040D240(aLocal8, pLocal6);
             sub_000000014040D240(aLocal8, sub_00000001404D02D0(pLocal5));
             sub_000000014040D240(aLocal8, pLocal6);
-            sub_000000014040D240(aLocal8, ((void*(*)(Object_140384160_in06630))StrGetStringByKey)(Object_140384160_in06630((void*)"DesecratedIcon")));
+            sub_000000014040D240(aLocal8, StrGetStringByKey(StringView("DesecratedIcon")));
             sub_000000014040D240(aLocal8, pLocal6);
         }
         else
@@ -2549,7 +2508,7 @@ void sub_00000001404078F0(void* pArg1, void* pArg2, unsigned char nArg3)
             __stosb((unsigned char*)(&tLocal17.n118), 0, 8);
             if (!bcIsStrNullOrEmpty((char*)pLocal14))
             {
-                ((Class_1403FEA90*)(&tLocal17))->operator+=(sub_00000001404D02D0(((void*(*)(Object_140384160_in06630))StrGetStringByKey)(Object_140384160_in06630(pLocal14))));
+                ((Class_1403FEA90*)(&tLocal17))->operator+=(sub_00000001404D02D0(StrGetStringByKey(StringView((const char*)pLocal14))));
                 ((Class_1403FEA90*)(&tLocal17))->operator+=(pLocal6);
             }
             if (pLocal4->n38 != 0x1506)
@@ -2632,12 +2591,12 @@ void sub_00000001404078F0(void* pArg1, void* pArg2, unsigned char nArg3)
                         }
                         else
                         {
-                            sub_000000014040D1E0(aLocal31, ((void*(*)(Object_140384160_in06630))StrGetStringByKey)(Object_140384160_in06630((void*)"KeyComma")));
+                            sub_000000014040D1E0(aLocal31, StrGetStringByKey(StringView("KeyComma")));
                             sub_000000014040D1E0(aLocal31, pLocal6);
                         }
                     }
                     char aLocal33[1024];
-                    sub_000000014040D2A0(aLocal33, ((void*(*)(Object_140384160_in06630))StrGetStringByKey)(Object_140384160_in06630((void*)aLocal23[nLocal25].p10)));
+                    sub_000000014040D2A0(aLocal33, StrGetStringByKey(StringView((const char*)(aLocal23[nLocal25].p10))));
                     sub_0000000140406C30((char*)aLocal33, aLocal23[nLocal25].n18);
                     sub_000000014040D1E0(aLocal31, aLocal33);
                 }
@@ -2716,9 +2675,7 @@ static void sub_0000000140408B00(UNIT* pArg1, int* pArg2, int* pArg3, void* pArg
         Object_140408B00 tLocal2;
         sub_0000000140366AB0(&tLocal2, pLocal1);
         int nLocal3 = sub_0000000140F44B20();
-        Object_140408B00_1 tLocal4;
-        Object_140408B00_1* pLocal5 = &tLocal4;
-        void* pLocal6 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal5, (void*)"DeadPlayerCorpseName"));
+        void* pLocal6 = StrGetStringByKey(StringView("DeadPlayerCorpseName"));
         sub_0000000140F4D040(pArg4, &tLocal2, pLocal6, nLocal3, 0);
         return;
     }

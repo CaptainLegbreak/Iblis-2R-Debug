@@ -6,6 +6,7 @@
 #include "D2Assert.h"
 #include "Fog/NarrowCast.h"
 #include "D2UI/UISystem.h"
+#include "D2R/StringView.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
@@ -29,7 +30,6 @@ struct Alloc_140335370;
 struct Buffer;
 struct Class_1403BD260;
 struct D2ItemTypesTxt;
-struct D2ItemsTable;
 struct D2LootFilterRuleStrc;
 struct D2Record1403C3FE0Strc;
 struct Element_140473FA0;
@@ -37,7 +37,6 @@ struct Object_140355C80;
 struct Object_140356B90;
 struct Object_140384120;
 struct Object_140384120_1;
-struct Object_140384160_inAB5A0;
 struct Object_140476C20;
 struct Object_140479B50;
 struct Object_140641980_1;
@@ -148,12 +147,6 @@ struct Element_140473FA0
 {
     ~Element_140473FA0();   // 0x0000000140477470
     void* _unk0x00[1];
-};
-struct Object_140384160_inAB5A0
-{
-    Object_140384160_inAB5A0(void*);   // 0x0000000140384160
-    Object_140384160_inAB5A0(const Object_140384160_inAB5A0&);
-    int _unk0x00[3];
 };
 struct Object_143FAB100
 {
@@ -596,7 +589,7 @@ void sub_0000000143FAB5A0(Object_143FAB5A0* pArg1, void* pArg2)
 {
 #line 69 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterViewModel.cpp"
     D2_ASSERT_TEXT(!sub_00000001403975D0(pArg2) && pArg1->p00, "!profileName.empty() && m_lootFilterConfig");
-    if (((Class_1403BD260*)pArg2)->operator==(((void*(*)(Object_140384160_inAB5A0))StrGetStringByKey)(Object_140384160_inAB5A0((void*)"SelectAProfile"))))
+    if (((Class_1403BD260*)pArg2)->operator==(StrGetStringByKey(StringView("SelectAProfile"))))
     {
         sub_00000001406426B0((Object_1406426B0*)pArg1->p00);
         pArg1->p08 = 0;
@@ -746,7 +739,7 @@ void sub_0000000143FABD40(Object_143FABD40* pArg1)
     Buffer tLocal1;
     sub_0000000140339830(&tLocal1);
     if (!sub_0000000140336690())
-        sub_000000014033DA40(&tLocal1, ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"DefaultRuleName")), sub_0000000140480FC0(sub_0000000140479BC0(pArg1->p08)));
+        sub_000000014033DA40(&tLocal1, StrGetStringByKey(StringView("DefaultRuleName")), sub_0000000140480FC0(sub_0000000140479BC0(pArg1->p08)));
     else
         sub_000000014033DA40(&tLocal1, (void*)"Rule %d", sub_0000000140480FC0(sub_0000000140479BC0(pArg1->p08)));
     Object_143FB0300_inABD40 tLocal2;

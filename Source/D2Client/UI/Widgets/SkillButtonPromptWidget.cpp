@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include "D2Assert.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2UI/Widgets.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
     ((void)((expr) || ([](...) -> bool { \
@@ -18,26 +19,13 @@
 struct Buffer;
 struct D2AssertSite;
 struct Object_1415D8460_1;
-struct Object_143F639F0;
-struct Object_143F63C50;
 struct Object_143F63C50_1;
 struct Object_143F63C50_2;
 struct Object_143F63D90;
 struct TypeField;
 struct sub_00000001403C03E0_Pair;
-struct sub_00000001415F2B80_Object;
 
 
-struct Object_143F639F0
-{
-    char _unk0x00[0x230];
-    int n230;                           // 0x230
-};
-struct Object_143F63C50
-{
-    char _unk0x00[0x230];
-    int n230;                           // 0x230
-};
 struct Object_143F63C50_1
 {
     long long _unk0x00[5];
@@ -82,12 +70,12 @@ extern char g_00000001489CB678[];   // 0x00000001489CB678
 
 
 // 0x0000000143F639F0
-void sub_0000000143F639F0(Object_143F639F0* pArg1)
+void sub_0000000143F639F0(SkillButtonPromptWidget* pThis)
 {
 #line 11 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillButtonPromptWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pArg1->n230 != -1, "m_skillButton != SKILL_BUTTON::SKILL_BUTTON_NONE", "Skill button prompt must be given a valid controller button in the json");
-    sub_0000000143F63C50((Object_143F63C50*)pArg1);
-    sub_00000001415B01F0((Object_1415B01F0*)((sub_00000001415F2B80_Object*)pArg1));
+    D2_ASSERT_TEXT_MESSAGE(pThis->m_skillButton != -1, "m_skillButton != SKILL_BUTTON::SKILL_BUTTON_NONE", "Skill button prompt must be given a valid controller button in the json");
+    sub_0000000143F63C50(pThis);
+    sub_00000001415B01F0(pThis);
 }
 
 #undef D2_ASSERT_TEXT_MESSAGE
@@ -114,23 +102,23 @@ void* sub_0000000143F63A80()
         return D2_ReportAssertMessage(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x0000000143F63C50
-void sub_0000000143F63C50(Object_143F63C50* pArg1)
+void sub_0000000143F63C50(SkillButtonPromptWidget* pThis)
 {
     Object_143F63C50_1 tLocal2;
-    void* pLocal1 = sub_000000014051EA30(&tLocal2, pArg1->n230, 1);
+    void* pLocal1 = sub_000000014051EA30(&tLocal2, pThis->m_skillButton, 1);
     Object_143F63C50_2 tLocal3;
     ((sub_00000001403C03E0_Pair*)pLocal1)->Make(&tLocal3);
-    sub_00000001415D8460((Object_1415D8460_1*)pArg1, &tLocal3);
+    sub_00000001415D8460((Object_1415D8460_1*)pThis, &tLocal3);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal2));
 }
 
 // 0x0000000143F63D90
-void* sub_0000000143F63D90(Object_143F63D90* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F63D90(SkillButtonPromptWidget* pThis, void* pArg2, void* pArg3)
 {
-    Control_14064A530((Object_1415B00B0*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489CB678;
-    pArg1->n230 = -1;
-    return pArg1;
+    Control_14064A530(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_00000001489CB678;
+    (int&)pThis->m_skillButton = -1;
+    return (Object_143F63D90*)pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F63F30

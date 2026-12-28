@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include "D2Assert.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2UI/Widgets.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
@@ -81,7 +82,7 @@ void* sub_0000000143F97A60()
 }
 
 // 0x0000000143F97D10
-int sub_0000000143F97D10(void* pArg1)
+int sub_0000000143F97D10(DamageIndicatorWidget* pThis)
 {
     if (UnitGetControl(UnitGetControlIndex()))
     {
@@ -94,7 +95,7 @@ int sub_0000000143F97D10(void* pArg1)
 }
 
 // 0x0000000143F97D60
-int sub_0000000143F97D60(void* pArg1)
+int sub_0000000143F97D60(DamageIndicatorWidget* pThis)
 {
     if (UnitGetControl(UnitGetControlIndex()))
     {
@@ -115,23 +116,23 @@ void* sub_0000000143F98000(Object_143F98000* pArg1)
 }
 
 // 0x0000000143F98030
-void* sub_0000000143F98030(Object_1415B00B0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F98030(DamageIndicatorWidget* pThis, void* pArg2, void* pArg3)
 {
-    sub_00000001415B9AE0(pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489D69C8;
-    sub_0000000143F98000((Object_143F98000*)(&pArg1->nB0));
-    pArg1->fC0 = 0.0f;
-    pArg1->fC4 = 0.0f;
-    pArg1->fC8 = 0.0f;
-    pArg1->fCC = 1.0f;
-    pArg1->fD0 = 0.0f;
-    pArg1->fD4 = 0.0f;
-    pArg1->fD8 = 0.0f;
-    pArg1->fDC = 1.0f;
-    pArg1->fE0 = 1.0f;
-    pArg1->nE4 = 0;
-    pArg1->nE8 = 0;
-    pArg1->nEC = 0;
-    return pArg1;
+    sub_00000001415B9AE0(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_00000001489D69C8;
+    sub_0000000143F98000((Object_143F98000*)(&pThis->nB0));
+    pThis->m_baseColor.r = 0.0f;
+    pThis->m_baseColor.g = 0.0f;
+    pThis->m_baseColor.b = 0.0f;
+    pThis->m_baseColor.a = 1.0f;
+    pThis->m_damageColor.r = 0.0f;
+    pThis->m_damageColor.g = 0.0f;
+    pThis->m_damageColor.b = 0.0f;
+    pThis->m_damageColor.a = 1.0f;
+    pThis->m_animationLengthSeconds = 1.0f;
+    pThis->nE4 = 0;
+    pThis->nE8 = 0;
+    pThis->nEC = 0;
+    return (Object_1415B00B0*)pThis;
 }
 

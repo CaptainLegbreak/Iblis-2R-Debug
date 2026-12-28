@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "D2Assert.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2UI/Widgets.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
@@ -87,29 +88,29 @@ void* sub_0000000143F51F90()
 }
 
 // 0x0000000143F52650
-void* sub_0000000143F52650(Object_143F52650* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F52650(StaminaBarWidget* pThis, void* pArg2, void* pArg3)
 {
-    Object_1415B9390((Object_140894CE0*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489C78D0;
-    pArg1->f158 = 1.0f;
-    pArg1->f15C = 1.0f;
-    pArg1->f160 = 0.95f;
-    pArg1->f164 = 0.75f;
-    pArg1->f168 = 0.3f;
-    __stosb((unsigned char*)(&pArg1->n16C), 0, 4);
-    pArg1->f170 = 1.0f;
-    pArg1->f174 = 0.0f;
-    pArg1->f178 = 0.0f;
-    __stosb((unsigned char*)(&pArg1->n17C), 0, 4);
-    pArg1->f180 = 0.0f;
-    pArg1->f184 = 0.0f;
-    pArg1->f188 = 1.0f;
-    __stosb((unsigned char*)(&pArg1->n18C), 0, 4);
-    sub_0000000143F50750(&pArg1->n190);
-    pArg1->n1D8 = 0;
-    pArg1->n1DC = 0;
-    pArg1->n1E0 = 0;
-    pArg1->p1E8 = nullptr;
-    return pArg1;
+    Object_1415B9390(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_00000001489C78D0;
+    pThis->m_maxSmoothingSeconds = 1.0f;
+    pThis->m_jumpSmoothingSeconds = 1.0f;
+    pThis->m_normalColor.r = 0.95f;
+    pThis->m_normalColor.g = 0.75f;
+    pThis->m_normalColor.b = 0.3f;
+    __stosb((unsigned char*)(&pThis->m_normalColor.a), 0, 4);
+    pThis->m_criticalColor.r = 1.0f;
+    pThis->m_criticalColor.g = 0.0f;
+    pThis->m_criticalColor.b = 0.0f;
+    __stosb((unsigned char*)(&pThis->m_criticalColor.a), 0, 4);
+    pThis->m_boostedColor.r = 0.0f;
+    pThis->m_boostedColor.g = 0.0f;
+    pThis->m_boostedColor.b = 1.0f;
+    __stosb((unsigned char*)(&pThis->m_boostedColor.a), 0, 4);
+    sub_0000000143F50750(&pThis->n190);
+    pThis->n1D8 = 0;
+    pThis->n1DC = 0;
+    pThis->n1E0 = 0;
+    pThis->p1E8 = nullptr;
+    return (Object_143F52650*)pThis;
 }
 

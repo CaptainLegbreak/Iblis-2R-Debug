@@ -10,9 +10,7 @@
 #include "D2Client/SkillsPrivate.h"
 
 
-struct D2DynamicPathStrc;
 struct DrlgRoom;
-struct Item_14011C0A0;
 struct Level;
 struct Room;
 struct Unit;

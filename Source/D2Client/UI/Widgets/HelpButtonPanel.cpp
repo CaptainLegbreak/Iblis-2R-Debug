@@ -3,11 +3,11 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2UI/UISystem.h"
+#include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
 
 
 struct Buffer;
-struct D2RLoadingStrc;
 struct Interface_143F11A40;
 struct Object_140355A80;
 struct Object_140355A80_3;
@@ -25,7 +25,6 @@ struct Object_143F11A40_2;
 struct Object_143F11A40_3;
 struct Object_143F11A40_4;
 struct Object_143F11A40_5;
-struct Object_143F11CF0;
 struct Object_143F120B0;
 struct sub_00000001403C03E0_Pair;
 struct sub_00000001415F2B80_Object;
@@ -97,15 +96,6 @@ struct Object_143F11A40_5
 {
     long long _unk0x00[6];
 };
-struct Object_143F11CF0
-{
-    char _unk0x00[0x168];
-    unsigned char n168;                     // 0x168
-    char _unk0x169[0x7];
-    unsigned char n170;                     // 0x170
-    char _unk0x171[0x7];
-    unsigned char n178;                     // 0x178
-};
 struct Object_143F120B0
 {
     void* p00;                              // 0x00
@@ -136,16 +126,16 @@ extern char g_00000001489BD380[];   // 0x00000001489BD380
 
 
 // 0x0000000143F119F0
-void sub_0000000143F119F0(sub_00000001415F2B80_Object* pArg1)
+void sub_0000000143F119F0(HelpButtonPanel* pThis)
 {
     Object_143F119F0 tLocal1;
-    pArg1->t178 = *(Object_143F119F0_1*)sub_0000000140728570(pArg1, &tLocal1);
-    sub_0000000143F11CF0((Object_143F11CF0*)pArg1);
-    sub_00000001415B01F0((Object_1415B01F0*)pArg1);
+    (Object_143F119F0_1&)pThis->n178 = *(Object_143F119F0_1*)sub_0000000140728570(pThis, &tLocal1);
+    sub_0000000143F11CF0(pThis);
+    sub_00000001415B01F0(pThis);
 }
 
 // 0x0000000143F11A40
-void sub_0000000143F11A40(void* pArg1)
+void sub_0000000143F11A40(HelpButtonPanel* pThis)
 {
     int nLocal1 = 0;
     sub_00000001419C66D0((void*)"Help Menu", &nLocal1);
@@ -166,7 +156,7 @@ void sub_0000000143F11A40(void* pArg1)
     }
     else
     {
-        void* pLocal8 = sub_00000001415B16D0((Object_1415B16D0*)pArg1, (void*)"Help");
+        void* pLocal8 = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"Help");
         if (pLocal8)
         {
             void* pLocal9 = sub_00000001406994F0(pLocal8, (void*)"Label");
@@ -190,12 +180,12 @@ void sub_0000000143F11A40(void* pArg1)
             }
         }
     }
-    sub_0000000143F11CF0((Object_143F11CF0*)pArg1);
-    OnOpened((D2RLoadingStrc*)pArg1);
+    sub_0000000143F11CF0(pThis);
+    OnOpened(pThis);
 }
 
 // 0x0000000143F11CF0
-void sub_0000000143F11CF0(Object_143F11CF0* pArg1)
+void sub_0000000143F11CF0(HelpButtonPanel* pThis)
 {
     if (UISystem::GetRenderingToHD())
     {
@@ -206,35 +196,35 @@ void sub_0000000143F11CF0(Object_143F11CF0* pArg1)
             if (pLocal2)
             {
                 if (sub_000000014038FF10(pLocal2))
-                    sub_00000001415B0AE0(pArg1, &pArg1->n168);
+                    sub_00000001415B0AE0(pThis, &pThis->m_skillUpActiveHelpPanelPosition.x);
                 else
-                    sub_00000001415B0AE0(pArg1, &pArg1->n178);
+                    sub_00000001415B0AE0(pThis, &pThis->n178);
             }
         }
         else
-            sub_00000001415B0AE0(pArg1, &pArg1->n178);
+            sub_00000001415B0AE0(pThis, &pThis->n178);
         return;
     }
     if (!sub_00000001416CC840())
     {
-        sub_00000001415B0AE0(pArg1, &pArg1->n170);
+        sub_00000001415B0AE0(pThis, &pThis->m_resolution640x480HelpPanelPosition.x);
         return;
     }
-    sub_00000001415B0AE0(pArg1, &pArg1->n178);
+    sub_00000001415B0AE0(pThis, &pThis->n178);
 }
 
 // 0x0000000143F120B0
-void* sub_0000000143F120B0(Object_143F120B0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F120B0(HelpButtonPanel* pThis, void* pArg2, void* pArg3)
 {
-    sub_00000001415B5BF0(pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489BD380;
-    pArg1->n168 = 0;
-    pArg1->n16C = 0;
-    pArg1->n170 = 0;
-    pArg1->n174 = 0;
-    pArg1->n178 = 0;
-    pArg1->n17C = 0;
-    return pArg1;
+    sub_00000001415B5BF0(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_00000001489BD380;
+    pThis->m_skillUpActiveHelpPanelPosition.x = 0;
+    pThis->m_skillUpActiveHelpPanelPosition.y = 0;
+    pThis->m_resolution640x480HelpPanelPosition.x = 0;
+    pThis->m_resolution640x480HelpPanelPosition.y = 0;
+    pThis->n178 = 0;
+    pThis->n17C = 0;
+    return (Object_143F120B0*)pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F12270

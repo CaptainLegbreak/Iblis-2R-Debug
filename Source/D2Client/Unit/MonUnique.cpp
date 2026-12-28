@@ -6,6 +6,7 @@
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnRand.h"
+#include "D2R/StringView.h"
 #include "D2Client/UnitPrivate.h"
 
 
@@ -23,14 +24,12 @@ struct Key_140695870;
 struct Key_1406958D0;
 struct Key_140695930;
 struct MonsterData;
-struct Object_140384160_in927F0;
 struct Object_14038C1A0;
 struct Object_14039B4A0_1;
 struct Object_1406921E0;
 struct Object_1406921E0_1;
 struct Object_1406921E0_2;
 struct Object_1406921E0_3;
-struct Object_1406924B0;
 struct Object_1406924B0_1;
 struct Object_1406924B0_2;
 struct Object_1406925F0;
@@ -38,8 +37,6 @@ struct Object_1406927F0;
 struct Object_1406927F0_1;
 struct Object_1406927F0_2;
 struct Object_1406928F0;
-struct Object_140692970;
-struct Object_140692970_1;
 struct Object_140692970_3;
 struct Object_140692970_5;
 struct Object_140692970_6;
@@ -62,7 +59,6 @@ struct Object_140695BD0;
 struct Object_140695BD0_1;
 struct Object_140696260;
 struct Object_140696260_1;
-struct Object_1416D2380;
 struct sub_0000000140384160_Arg;
 struct sub_00000001403C03E0_Pair;
 
@@ -111,12 +107,6 @@ struct MonsterData
     char _unk0x00[0x18];
     short n18;                              // 0x18
 };
-struct Object_140384160_in927F0
-{
-    Object_140384160_in927F0(void*);   // 0x0000000140384160
-    Object_140384160_in927F0(const Object_140384160_in927F0&);
-    int _unk0x00[3];
-};
 struct Object_1406921E0
 {
     void* _unk0x00[6];
@@ -132,10 +122,6 @@ struct Object_1406921E0_2
 struct Object_1406921E0_3
 {
     void* _unk0x00[5];
-};
-struct Object_1406924B0
-{
-    char _unk0x00[0x10];
 };
 struct Object_1406924B0_1
 {
@@ -166,25 +152,6 @@ struct Object_1406928F0
 {
     char _unk0x00[0x18];
     unsigned short n18;                     // 0x18
-};
-struct Object_140692970
-{
-    Object_140692970() = default; Object_140692970(int);
-    unsigned char n00;                  // 0x00
-    unsigned char _unk0x01;
-    unsigned short _unk0x02;
-    short n04;                          // 0x04
-    unsigned short _unk0x06;
-    unsigned short n08;                 // 0x08
-    unsigned short _unk0x0A;
-    unsigned short n0C;                 // 0x0C
-    unsigned short _unk0x0E;
-    int n10;                            // 0x10
-};
-struct Object_140692970_1
-{
-    void* _unk0x00[1];
-    D2SuperUniquesTxt* p08;             // 0x08
 };
 struct Object_140692970_3
 {
@@ -458,10 +425,8 @@ bool sub_00000001406924B0(void* pArg1, void* pArg2)
 {
     if (!bcIsStrNullOrEmpty((char*)pArg2))
     {
-        Object_1406924B0 tLocal1;
-        Object_1406924B0* pLocal2 = &tLocal1;
         Object_1406924B0_1 tLocal3;
-        sub_000000014040D2A0(&tLocal3, sub_00000001404D02D0(StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal2, pArg2))));
+        sub_000000014040D2A0(&tLocal3, sub_00000001404D02D0(StrGetStringByKey(StringView((const char*)((const char*)pArg2)))));
         sub_0000000140406C30((char*)(&tLocal3), 0);
         sub_00000001403BE0C0(pArg1, &tLocal3);
         Object_1406924B0_2 tLocal4;
@@ -489,7 +454,7 @@ bool sub_00000001406925F0(UNIT* pArg1, unsigned char* pArg2, void* pArg3)
     unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
     void* pLocal5 = g_0000000145C6CF25;
     if (!bcIsStrNullOrEmpty((char*)pArg3))
-        pLocal5 = sub_00000001404D02D0(((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg(pArg3)));
+        pLocal5 = sub_00000001404D02D0(StrGetStringByKey(StringView((const char*)pArg3)));
     short nLocal6 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\MonUnique.cpp", 0x47B);
     if (nLocal6 >= 704 && nLocal6 <= 709)
     {
@@ -525,7 +490,7 @@ unsigned short sub_00000001406927F0(int nArg1)
     Object_1406927F0_1 tLocal4;
     sub_00000001403C2910(&tLocal2, sub_000000014376F6D0(&tLocal4, nArg1));
     FreeBuffer(*(Buffer*)(&tLocal4));
-    tFrame1.nLocal5 = ((unsigned short(*)(Object_140384160_in927F0))sub_0000000140F449C0)(Object_140384160_in927F0((void*)"HeraldName1"));
+    tFrame1.nLocal5 = ((unsigned short(*)(StringView))sub_0000000140F449C0)(StringView("HeraldName1"));
     Object_1406927F0_2 tLocal7;
     void* pLocal6 = &tLocal7;
     void* pLocal8 = ((sub_00000001403C03E0_Pair*)(&tLocal2))->Make(pLocal6);

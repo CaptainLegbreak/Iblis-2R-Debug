@@ -32,7 +32,6 @@ struct Lines_1403BA4A0;
 struct Message_1403BB590;
 struct Node_140AA18E0;
 struct Node_140AA18E0_inC1C40;
-struct Object_140079380;
 struct Object_140336000;
 struct Object_14033A3B0;
 struct Object_140397DD0;

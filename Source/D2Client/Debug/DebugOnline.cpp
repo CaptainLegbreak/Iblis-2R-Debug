@@ -8,6 +8,7 @@
 #include "D2Common/CmnAccess.h"
 #include "D2UI/UISystem.h"
 #include "D2Assert.h"
+#include "D2R/StringView.h"
 #include "D2Client/DebugPrivate.h"
 
 #define D2_CAPTURES(...) __VA_ARGS__
@@ -27,7 +28,6 @@ struct Item_1405D73D0;
 struct Object_140336000;
 struct Object_140355A80;
 struct Object_140356B90;
-struct Object_140384160_inCF7D0;
 struct Object_140385CB0;
 struct Object_1403C2A30;
 struct Object_1403D4670;
@@ -197,12 +197,6 @@ struct HashState_140B51830
     unsigned long long aUnk08[2];    // +0x08
     unsigned int nBuffered;          // +0x18
     unsigned char aBlock[64];        // +0x1C
-};
-struct Object_140384160_inCF7D0
-{
-    Object_140384160_inCF7D0(void*);   // 0x0000000140384160
-    Object_140384160_inCF7D0(const Object_140384160_inCF7D0&);
-    void* _unk0x00[2];
 };
 struct Object_1403D4670
 {
@@ -1510,7 +1504,7 @@ void sub_00000001405CF7D0(Object_1405CF7D0* pArg1, unsigned char nArg2)
                 {
                     Object_1405CF7D0_5 tLocal30;
                     sub_0000000140385CB0((Object_140385CB0*)(&tLocal30));
-                    sub_0000000141590370((void*)"Select a valid local character and try again", ((void*(*)(Object_140384160_inCF7D0))StrGetStringByKey)(Object_140384160_inCF7D0((void*)"strOk")), &tLocal30, 0);
+                    sub_0000000141590370((void*)"Select a valid local character and try again", StrGetStringByKey(StringView("strOk")), &tLocal30, 0);
                     sub_0000000140356B90((Object_140356B90*)(&tLocal30));
                 }
             }

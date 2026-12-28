@@ -7,6 +7,7 @@
 #include "D2Assert.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
+#include "D2R/StringView.h"
 #include "D2Client/UIPrivate.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
@@ -33,32 +34,10 @@ struct Object_1403353E0;
 struct Object_1403363A0;
 struct Object_140339790;
 struct Object_140384120_1;
-struct Object_140384160_inE03F0;
 struct Object_140385240;
 struct Object_1404443E0;
 struct Object_140600F40;
 struct Object_140600FA0;
-struct Object_1408DF8A0;
-struct Object_1408DF8A0_10;
-struct Object_1408DF8A0_11;
-struct Object_1408DF8A0_12;
-struct Object_1408DF8A0_13;
-struct Object_1408DF8A0_14;
-struct Object_1408DF8A0_15;
-struct Object_1408DF8A0_16;
-struct Object_1408DF8A0_17;
-struct Object_1408DF8A0_18;
-struct Object_1408DF8A0_19;
-struct Object_1408DF8A0_1;
-struct Object_1408DF8A0_2;
-struct Object_1408DF8A0_3;
-struct Object_1408DF8A0_4;
-struct Object_1408DF8A0_5;
-struct Object_1408DF8A0_6;
-struct Object_1408DF8A0_7;
-struct Object_1408DF8A0_8;
-struct Object_1408DF8A0_9;
-struct Object_1408E03F0;
 struct Object_1408E07A0;
 struct Object_1408E07A0_1;
 struct Object_1408E07A0_2;
@@ -101,11 +80,9 @@ struct Object_1408E3220_3;
 struct Object_1408E3220_4;
 struct Object_1408E3B40;
 struct Object_1408E3B40_2;
-struct Object_1408E3B40_3;
 struct Object_1408E3B40_4;
 struct Object_1408E3B40_5;
 struct Object_1408E3B40_6;
-struct Object_1408E3B40_7;
 struct Object_1408E3B40_8;
 struct Object_1408E4270;
 struct Object_1408E4270_1;
@@ -200,12 +177,6 @@ struct Object_140339790
     Object_140339790(const Object_140339790&);
     void* _unk0x00[5];
 };
-struct Object_140384160_inE03F0
-{
-    Object_140384160_inE03F0(void*);   // 0x0000000140384160
-    Object_140384160_inE03F0(const Object_140384160_inE03F0&);
-    void* _unk0x00[2];
-};
 struct Object_140385240
 {
     void* _unk0x00[2];
@@ -221,90 +192,6 @@ struct Object_140600FA0
     Object_140600FA0(void*);   // 0x0000000140600FA0
     Object_140600FA0(const Object_140600FA0&);
     void* _unk0x00[2];
-};
-struct Object_1408DF8A0
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408DF8A0_1
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408DF8A0_10
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408DF8A0_11
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408DF8A0_12
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408DF8A0_13
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408DF8A0_14
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408DF8A0_15
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408DF8A0_16
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408DF8A0_17
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408DF8A0_18
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408DF8A0_19
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408DF8A0_2
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408DF8A0_3
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408DF8A0_4
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408DF8A0_5
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408DF8A0_6
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408DF8A0_7
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408DF8A0_8
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408DF8A0_9
-{
-    char _unk0x00[0x10];
-};
-struct Object_1408E03F0
-{
-    char a00[1023];
 };
 struct Object_1408E07A0
 {
@@ -536,10 +423,6 @@ struct Object_1408E3B40_4
     int n00;                            // 0x00
     int n04;                            // 0x04
 };
-struct Object_1408E3B40_3
-{
-    Object_1408E3B40_4 a00[512];
-};
 struct Object_1408E3B40_5
 {
     unsigned long long n00;             // 0x00
@@ -550,10 +433,6 @@ struct Object_1408E3B40_6
     int n04;                            // 0x04
     int n08;                            // 0x08
     int n0C;                            // 0x0C
-};
-struct Object_1408E3B40_7
-{
-    char _unk0x00[0x100];
 };
 struct Object_1408E3B40_8
 {
@@ -958,48 +837,28 @@ void sub_00000001408DF8A0(UNIT* pArg1, unsigned char* pArg2, int nArg3)
         void* pLocal7 = sub_000000014095ED90(nLocal6, nLocal5);
 #line 1141 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\mods.cpp"
         D2_ASSERT_TEXT(pLocal7, "ptGemMods");
-        Object_1408DF8A0 tLocal8;
-        Object_1408DF8A0* pLocal9 = &tLocal8;
-        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal9, (void*)"newline")));
+        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("newline")));
         szLocal4[0] = 0;
         sub_000000014040D1B0(szLocal4, StrGetStringById(0x2B42));
-        Object_1408DF8A0_1 tLocal10;
-        Object_1408DF8A0_1* pLocal11 = &tLocal10;
-        sub_000000014040D1B0(szLocal4, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal11, (void*)"space")));
+        sub_000000014040D1B0(szLocal4, StrGetStringByKey(StringView("space")));
         sub_00000001408E2B60(pArg1, pLocal7, 2, (char*)pArg2, nArg3, szLocal4);
-        Object_1408DF8A0_2 tLocal12;
-        Object_1408DF8A0_2* pLocal13 = &tLocal12;
-        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal13, (void*)"newline")));
+        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("newline")));
         szLocal4[0] = 0;
         sub_000000014040D1B0(szLocal4, StrGetStringById(0x2B41));
-        Object_1408DF8A0_3 tLocal14;
-        Object_1408DF8A0_3* pLocal15 = &tLocal14;
-        sub_000000014040D1B0(szLocal4, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal15, (void*)"space")));
+        sub_000000014040D1B0(szLocal4, StrGetStringByKey(StringView("space")));
         sub_00000001408E2B60(pArg1, pLocal7, 1, (char*)pArg2, nArg3, szLocal4);
-        Object_1408DF8A0_4 tLocal16;
-        Object_1408DF8A0_4* pLocal17 = &tLocal16;
-        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal17, (void*)"newline")));
+        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("newline")));
         szLocal4[0] = 0;
         sub_000000014040D1B0(szLocal4, StrGetStringById(0x2B44));
-        Object_1408DF8A0_5 tLocal18;
-        Object_1408DF8A0_5* pLocal19 = &tLocal18;
-        sub_000000014040D1B0(szLocal4, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal19, (void*)"space")));
+        sub_000000014040D1B0(szLocal4, StrGetStringByKey(StringView("space")));
         sub_00000001408E2B60(pArg1, pLocal7, 1, (char*)pArg2, nArg3, szLocal4);
-        Object_1408DF8A0_6 tLocal20;
-        Object_1408DF8A0_6* pLocal21 = &tLocal20;
-        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal21, (void*)"newline")));
+        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("newline")));
         szLocal4[0] = 0;
         sub_000000014040D1B0(szLocal4, StrGetStringById(0x2B43));
-        Object_1408DF8A0_7 tLocal22;
-        Object_1408DF8A0_7* pLocal23 = &tLocal22;
-        sub_000000014040D1B0(szLocal4, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal23, (void*)"space")));
+        sub_000000014040D1B0(szLocal4, StrGetStringByKey(StringView("space")));
         sub_00000001408E2B60(pArg1, pLocal7, 0, (char*)pArg2, nArg3, szLocal4);
-        Object_1408DF8A0_8 tLocal24;
-        Object_1408DF8A0_8* pLocal25 = &tLocal24;
-        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal25, (void*)"newline")));
-        Object_1408DF8A0_9 tLocal26;
-        Object_1408DF8A0_9* pLocal27 = &tLocal26;
-        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal27, (void*)"newline")));
+        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("newline")));
+        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("newline")));
         return;
     }
     if (ITEMSIsA(pArg1, 75))
@@ -1009,48 +868,28 @@ void sub_00000001408DF8A0(UNIT* pArg1, unsigned char* pArg2, int nArg3)
         void* pLocal30 = sub_000000014095ED90(nLocal29, nLocal28);
 #line 1173 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\mods.cpp"
         D2_ASSERT_TEXT(pLocal30, "ptGemMods");
-        Object_1408DF8A0_10 tLocal31;
-        Object_1408DF8A0_10* pLocal32 = &tLocal31;
-        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal32, (void*)"newline")));
+        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("newline")));
         szLocal4[0] = 0;
         sub_000000014040D1B0(szLocal4, StrGetStringById(0x2B42));
-        Object_1408DF8A0_11 tLocal33;
-        Object_1408DF8A0_11* pLocal34 = &tLocal33;
-        sub_000000014040D1B0(szLocal4, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal34, (void*)"space")));
+        sub_000000014040D1B0(szLocal4, StrGetStringByKey(StringView("space")));
         sub_00000001408E29D0(pArg1, pLocal30, 2, (char*)pArg2, nArg3, szLocal4);
-        Object_1408DF8A0_12 tLocal35;
-        Object_1408DF8A0_12* pLocal36 = &tLocal35;
-        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal36, (void*)"newline")));
+        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("newline")));
         szLocal4[0] = 0;
         sub_000000014040D1B0(szLocal4, StrGetStringById(0x2B41));
-        Object_1408DF8A0_13 tLocal37;
-        Object_1408DF8A0_13* pLocal38 = &tLocal37;
-        sub_000000014040D1B0(szLocal4, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal38, (void*)"space")));
+        sub_000000014040D1B0(szLocal4, StrGetStringByKey(StringView("space")));
         sub_00000001408E29D0(pArg1, pLocal30, 1, (char*)pArg2, nArg3, szLocal4);
-        Object_1408DF8A0_14 tLocal39;
-        Object_1408DF8A0_14* pLocal40 = &tLocal39;
-        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal40, (void*)"newline")));
+        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("newline")));
         szLocal4[0] = 0;
         sub_000000014040D1B0(szLocal4, StrGetStringById(0x2B44));
-        Object_1408DF8A0_15 tLocal41;
-        Object_1408DF8A0_15* pLocal42 = &tLocal41;
-        sub_000000014040D1B0(szLocal4, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal42, (void*)"space")));
+        sub_000000014040D1B0(szLocal4, StrGetStringByKey(StringView("space")));
         sub_00000001408E29D0(pArg1, pLocal30, 1, (char*)pArg2, nArg3, szLocal4);
-        Object_1408DF8A0_16 tLocal43;
-        Object_1408DF8A0_16* pLocal44 = &tLocal43;
-        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal44, (void*)"newline")));
+        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("newline")));
         szLocal4[0] = 0;
         sub_000000014040D1B0(szLocal4, StrGetStringById(0x2B43));
-        Object_1408DF8A0_17 tLocal45;
-        Object_1408DF8A0_17* pLocal46 = &tLocal45;
-        sub_000000014040D1B0(szLocal4, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal46, (void*)"space")));
+        sub_000000014040D1B0(szLocal4, StrGetStringByKey(StringView("space")));
         sub_00000001408E29D0(pArg1, pLocal30, 0, (char*)pArg2, nArg3, szLocal4);
-        Object_1408DF8A0_18 tLocal47;
-        Object_1408DF8A0_18* pLocal48 = &tLocal47;
-        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal48, (void*)"newline")));
-        Object_1408DF8A0_19 tLocal49;
-        Object_1408DF8A0_19* pLocal50 = &tLocal49;
-        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal50, (void*)"newline")));
+        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("newline")));
+        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("newline")));
     }
 }
 
@@ -1084,8 +923,8 @@ void sub_00000001408E03F0(void* pArg1, void* pArg2, int nArg3, unsigned char nAr
     }
     else
     {
-        void* pLocal4 = ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"newline"));
-        void* pLocal5 = ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"KeyComma"));
+        void* pLocal4 = StrGetStringByKey(StringView("newline"));
+        void* pLocal5 = StrGetStringByKey(StringView("KeyComma"));
         aLocal1[nLocal3] = 0;
         bcStrCat(pArg2, (void*)(long long)nArg3, aLocal1);
         bcStrCat(pArg2, (void*)(long long)nArg3, pLocal4);
@@ -1264,7 +1103,7 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
             {
                 char aLocal4[256] = "";
                 char aLocal11[256] = "";
-                sub_00000001403BE0C0(aLocal4, ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"strModFireDamage")));
+                sub_00000001403BE0C0(aLocal4, StrGetStringByKey(StringView("strModFireDamage")));
                     Object_1408E0F20_2 tLocal5;
                 sub_00000001408E2650(&tLocal5, (char*)aLocal4, 0);
                     Object_1408E0F20_3 tLocal7;
@@ -1278,13 +1117,13 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
             else
             {
                 int nLocal12 = pLocal2->n04;
-                void* pLocal13 = ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"strModFireDamage"));
+                void* pLocal13 = StrGetStringByKey(StringView("strModFireDamage"));
                 ((int(*)(char (&)[256], const char*, ...))sub_0000000140381040)(*(char(*)[0x100])aLocal1, (char const*)pLocal13, nLocal12);
             }
         }
         else
         {
-            ((void(*)(Object_1408E52C0*, Object_140384160_inE03F0, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, Object_140384160_inE03F0((void*)"strModFireDamageRange"), aLocal1, 0);
+            ((void(*)(Object_1408E52C0*, StringView, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, StringView("strModFireDamageRange"), aLocal1, 0);
         }
         nLocal3 = 1;
         break;
@@ -1302,7 +1141,7 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
             {
                 char aLocal14[256] = "";
                 char aLocal21[256] = "";
-                sub_00000001403BE0C0(aLocal14, ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"strModColdDamage")));
+                sub_00000001403BE0C0(aLocal14, StrGetStringByKey(StringView("strModColdDamage")));
                     Object_1408E0F20_4 tLocal15;
                 sub_00000001408E2650(&tLocal15, (char*)aLocal14, 0);
                     Object_1408E0F20_5 tLocal17;
@@ -1316,13 +1155,13 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
             else
             {
                 int nLocal22 = pLocal2->n04;
-                void* pLocal23 = ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"strModColdDamage"));
+                void* pLocal23 = StrGetStringByKey(StringView("strModColdDamage"));
                 ((int(*)(char (&)[256], const char*, ...))sub_0000000140381040)(*(char(*)[0x100])aLocal1, (char const*)pLocal23, nLocal22);
             }
         }
         else
         {
-            ((void(*)(Object_1408E52C0*, Object_140384160_inE03F0, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, Object_140384160_inE03F0((void*)"strModColdDamageRange"), aLocal1, 0);
+            ((void(*)(Object_1408E52C0*, StringView, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, StringView("strModColdDamageRange"), aLocal1, 0);
         }
         nLocal3 = 1;
         break;
@@ -1340,7 +1179,7 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
             {
                 char aLocal24[256] = "";
                 char aLocal31[256] = "";
-                sub_00000001403BE0C0(aLocal24, ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"strModLightningDamage")));
+                sub_00000001403BE0C0(aLocal24, StrGetStringByKey(StringView("strModLightningDamage")));
                     Object_1408E0F20_6 tLocal25;
                 sub_00000001408E2650(&tLocal25, (char*)aLocal24, 0);
                     Object_1408E0F20_7 tLocal27;
@@ -1354,13 +1193,13 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
             else
             {
                 int nLocal32 = pLocal2->n04;
-                void* pLocal33 = ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"strModLightningDamage"));
+                void* pLocal33 = StrGetStringByKey(StringView("strModLightningDamage"));
                 ((int(*)(char (&)[256], const char*, ...))sub_0000000140381040)(*(char(*)[0x100])aLocal1, (char const*)pLocal33, nLocal32);
             }
         }
         else
         {
-            ((void(*)(Object_1408E52C0*, Object_140384160_inE03F0, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, Object_140384160_inE03F0((void*)"strModLightningDamageRange"), aLocal1, 0);
+            ((void(*)(Object_1408E52C0*, StringView, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, StringView("strModLightningDamageRange"), aLocal1, 0);
         }
         nLocal3 = 1;
         break;
@@ -1378,7 +1217,7 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
             {
                 char aLocal34[256] = "";
                 char aLocal41[256] = "";
-                sub_00000001403BE0C0(aLocal34, ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"strModMagicDamage")));
+                sub_00000001403BE0C0(aLocal34, StrGetStringByKey(StringView("strModMagicDamage")));
                     Object_1408E0F20_8 tLocal35;
                 sub_00000001408E2650(&tLocal35, (char*)aLocal34, 0);
                     Object_1408E0F20_9 tLocal37;
@@ -1392,13 +1231,13 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
             else
             {
                 int nLocal42 = pLocal2->n04;
-                void* pLocal43 = ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"strModMagicDamage"));
+                void* pLocal43 = StrGetStringByKey(StringView("strModMagicDamage"));
                 ((int(*)(char (&)[256], const char*, ...))sub_0000000140381040)(*(char(*)[0x100])aLocal1, (char const*)pLocal43, nLocal42);
             }
         }
         else
         {
-            ((void(*)(Object_1408E52C0*, Object_140384160_inE03F0, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, Object_140384160_inE03F0((void*)"strModMagicDamageRange"), aLocal1, 0);
+            ((void(*)(Object_1408E52C0*, StringView, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, StringView("strModMagicDamageRange"), aLocal1, 0);
         }
         nLocal3 = 1;
         break;
@@ -1421,12 +1260,12 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
         {
             int nLocal44 = pLocal2->n10 / 25;
             int nLocal45 = pLocal2->n04;
-            void* pLocal46 = ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"strModPoisonDamage"));
+            void* pLocal46 = StrGetStringByKey(StringView("strModPoisonDamage"));
             sub_00000001408EC270(aLocal1, pLocal46, nLocal45, nLocal44);
         }
         else
         {
-            ((void(*)(Object_1408E52C0*, Object_140384160_inE03F0, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, Object_140384160_inE03F0((void*)"strModPoisonDamageRange"), aLocal1, 1);
+            ((void(*)(Object_1408E52C0*, StringView, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, StringView("strModPoisonDamageRange"), aLocal1, 1);
         }
         nLocal3 = 1;
         break;
@@ -1457,7 +1296,7 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
             return 0;
         }
         pLocal2->n1C = 1;
-        ((void(*)(Object_1408E52C0*, Object_140384160_inE03F0, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, Object_140384160_inE03F0((void*)"strModMinDamageRange"), aLocal1, 0);
+        ((void(*)(Object_1408E52C0*, StringView, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, StringView("strModMinDamageRange"), aLocal1, 0);
         nLocal3 = 1;
         break;
     }
@@ -1474,7 +1313,7 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
             {
                 char aLocal47[256] = "";
                 char aLocal54[256] = "";
-                sub_00000001403BE0C0(aLocal47, ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"strModEnhancedDamage")));
+                sub_00000001403BE0C0(aLocal47, StrGetStringByKey(StringView("strModEnhancedDamage")));
                     Object_1408E0F20_10 tLocal48;
                 sub_00000001408E2650(&tLocal48, (char*)aLocal47, 0);
                     Object_1408E0F20_11 tLocal50;
@@ -1488,13 +1327,13 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
             else
             {
                 int nLocal55 = pLocal2->n04;
-                void* pLocal56 = ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"strModEnhancedDamage"));
+                void* pLocal56 = StrGetStringByKey(StringView("strModEnhancedDamage"));
                 ((int(*)(char (&)[256], const char*, ...))sub_0000000140381040)(*(char(*)[0x100])aLocal1, (char const*)pLocal56, nLocal55);
             }
         }
         else
         {
-            ((void(*)(Object_1408E52C0*, Object_140384160_inE03F0, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, Object_140384160_inE03F0((void*)"strModEnhancedDamageRange"), aLocal1, 0);
+            ((void(*)(Object_1408E52C0*, StringView, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, StringView("strModEnhancedDamageRange"), aLocal1, 0);
         }
         nLocal3 = 1;
     }
@@ -1503,10 +1342,10 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
     {
         if (nArg5)
         {
-            bcStrCat(pArg3, pArg4, ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"ChroniclePropertyGroupListBullet")));
+            bcStrCat(pArg3, pArg4, StrGetStringByKey(StringView("ChroniclePropertyGroupListBullet")));
         }
         bcStrCat(pArg3, pArg4, aLocal1);
-        bcStrCat(pArg3, pArg4, ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"newline")));
+        bcStrCat(pArg3, pArg4, StrGetStringByKey(StringView("newline")));
     }
     return nLocal3;
 }
@@ -1585,9 +1424,9 @@ static int sub_00000001408E2110(UNIT* pArg1, D2StatListStrc* pArg2, int nArg3, i
 // 0x00000001408E2260
 static void sub_00000001408E2260(UNIT* pArg1, void* pArg2, int nArg3, Object_1408E2260* pArg4)
 {
-    void* pLocal1 = ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"newline"));
-    void* pLocal2 = ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"space"));
-    void* pLocal3 = ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"plus"));
+    void* pLocal1 = StrGetStringByKey(StringView("newline"));
+    void* pLocal2 = StrGetStringByKey(StringView("space"));
+    void* pLocal3 = StrGetStringByKey(StringView("plus"));
     int nLocal4 = ItemGetFileIndex(pArg1);
     for (unsigned int nLocal5 = 0; nLocal5 < g_000000014998F574; ++nLocal5)
     {
@@ -1914,9 +1753,9 @@ void sub_00000001408E3B40(unsigned char nArg1, void* pArg2, int nArg3, void* pAr
 {
     Object_1408E3B40 tLocal1;
     ((void(*)(void*, void*, void*, Object_1408E3220_3*, Object_140600FA0))sub_00000001408E3220)(pArg4, pArg5, &tLocal1, (Object_1408E3220_3*)pArg8, Object_140600FA0(pArg9));
-    void* pLocal2 = ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"newline"));
-    void* pLocal3 = ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"space"));
-    void* pLocal4 = ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"KeyComma"));
+    void* pLocal2 = StrGetStringByKey(StringView("newline"));
+    void* pLocal3 = StrGetStringByKey(StringView("space"));
+    void* pLocal4 = StrGetStringByKey(StringView("KeyComma"));
     D2DataTablesStrc* pLocal5 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     bool nLocal6 = pArg8 && sub_00000001406011D0(pArg9);
     void* pLocal7 = (unsigned char*)&pLocal5->tbl1278;
@@ -2009,7 +1848,7 @@ void sub_00000001408E3B40(unsigned char nArg1, void* pArg2, int nArg3, void* pAr
             }
             if (nArg10)
             {
-                bcStrCat(pArg2, (void*)(long long)nArg3, ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"ChroniclePropertyGroupListBullet")));
+                bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("ChroniclePropertyGroupListBullet")));
             }
             pArg7->n00 = 1;
             bcStrCat(pArg2, (void*)(long long)nArg3, aLocal21);
@@ -2117,15 +1956,15 @@ void sub_00000001408E47A0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nA
             }
         }
     }
-    void* pLocal9 = ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"newline"));
-    void* pLocal10 = ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"space"));
-    void* pLocal11 = ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"KeyComma"));
+    void* pLocal9 = StrGetStringByKey(StringView("newline"));
+    void* pLocal10 = StrGetStringByKey(StringView("space"));
+    void* pLocal11 = StrGetStringByKey(StringView("KeyComma"));
     if (nArg4 && ITEMSIsA((UNIT*)pArg1, 57) && !sub_0000000140912590((UNIT*)pArg1, 122, 0))
     {
         int nLocal12 = 50;
         Object_1408E47A0_1 tLocal13;
-        ((int(*)(char (&)[256], const char*, ...))sub_0000000140381040)(*(char(*)[0x100])&tLocal13, (char const*)((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"ModStr4f")), nLocal12);
-        sub_000000014040D1B0(&tLocal13, ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"newline")));
+        ((int(*)(char (&)[256], const char*, ...))sub_0000000140381040)(*(char(*)[0x100])&tLocal13, (char const*)StrGetStringByKey(StringView("ModStr4f")), nLocal12);
+        sub_000000014040D1B0(&tLocal13, StrGetStringByKey(StringView("newline")));
         bcStrCat(pArg2, (void*)(long long)nArg3, &tLocal13);
     }
     int nLocal14 = 0;
@@ -2188,9 +2027,9 @@ static void sub_00000001408E5040(void* pArg1, int nArg2, int nArg3, Buffer* pArg
 {
     void* pLocal1;
     if (nArg5)
-        pLocal1 = ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"ChronicleModifierRange"));
+        pLocal1 = StrGetStringByKey(StringView("ChronicleModifierRange"));
     else
-        pLocal1 = ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"ChronicleModifierRangeNoParen"));
+        pLocal1 = StrGetStringByKey(StringView("ChronicleModifierRangeNoParen"));
     void* pLocal2 = pLocal1;
     Object_1408E5040 tLocal3 = { "" };
     sub_00000001403BE0C0(pArg1, g_0000000145CB53E7);
@@ -2225,14 +2064,14 @@ static void sub_00000001408E52C0(Object_1408E52C0* pArg1, void* pArg2, void* pAr
     if (pArg1->n20 == 0 && pArg1->n24 == 0)
     {
         if (!nArg4)
-            sub_0000000140381040(pArg3, ((void*(*)(sub_0000000140384120_Arg))StrGetStringByKey)(sub_0000000140384120_Arg((Object_140384120_1*)pArg2)), pArg1->n00, pArg1->n04);
+            sub_0000000140381040(pArg3, ((void*(*)(sub_0000000140384120_Arg))(void*(*)(void*))StrGetStringByKey)(sub_0000000140384120_Arg((Object_140384120_1*)pArg2)), pArg1->n00, pArg1->n04);
         else
-            sub_0000000140381040(pArg3, ((void*(*)(sub_0000000140384120_Arg))StrGetStringByKey)(sub_0000000140384120_Arg((Object_140384120_1*)pArg2)), pArg1->n00, pArg1->n04, pArg1->n10 / 25);
+            sub_0000000140381040(pArg3, ((void*(*)(sub_0000000140384120_Arg))(void*(*)(void*))StrGetStringByKey)(sub_0000000140384120_Arg((Object_140384120_1*)pArg2)), pArg1->n00, pArg1->n04, pArg1->n10 / 25);
         return;
     }
     Object_1408E52C0_1 tLocal1 = { "" };
     Object_1408E52C0_2 tLocal2 = { "" };
-    sub_00000001403BE0C0(&tLocal1, ((void*(*)(sub_0000000140384120_Arg))StrGetStringByKey)(sub_0000000140384120_Arg((Object_140384120_1*)pArg2)));
+    sub_00000001403BE0C0(&tLocal1, ((void*(*)(sub_0000000140384120_Arg))(void*(*)(void*))StrGetStringByKey)(sub_0000000140384120_Arg((Object_140384120_1*)pArg2)));
     if (pArg1->n20 != 0 && pArg1->n24 != 0)
     {
         if (nArg4)
@@ -2333,9 +2172,9 @@ static bool sub_00000001408E59C0(void* pArg1, Object_1408E59C0* pArg2, int nArg3
     SStrPrintf((char*)aLocal6, 10, "%i", nArg3);
     char aLocal7[16];
     sub_00000001404C7360((Registry_1409A3300*)aLocal7, aLocal6);
-    void* pLocal8 = ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"percent"));
-    void* pLocal9 = ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"space"));
-    void* pLocal10 = ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"plus"));
+    void* pLocal8 = StrGetStringByKey(StringView("percent"));
+    void* pLocal9 = StrGetStringByKey(StringView("space"));
+    void* pLocal10 = StrGetStringByKey(StringView("plus"));
     switch (nLocal2)
     {
     case 1:
@@ -2546,7 +2385,7 @@ static bool sub_00000001408E59C0(void* pArg1, Object_1408E59C0* pArg2, int nArg3
     }
     case 31:
     {
-        pLocal1 = ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"ChronicleRandomClassSkillLevel"));
+        pLocal1 = StrGetStringByKey(StringView("ChronicleRandomClassSkillLevel"));
         bcSPrintf(pArg6, (void*)256, pLocal1, nArg3);
         break;
     }
@@ -2845,7 +2684,7 @@ static bool sub_00000001408E59C0(void* pArg1, Object_1408E59C0* pArg2, int nArg3
         {
             break;
         }
-        pLocal1 = ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"ChronicleItemModifierClassSkillRandom"));
+        pLocal1 = StrGetStringByKey(StringView("ChronicleItemModifierClassSkillRandom"));
         int nLocal96 = 8;
         if (sub_00000001409D76F0(nLocal5, nLocal94, (Object_1409D76F0*)(&nLocal96)))
         {
@@ -2972,9 +2811,9 @@ static bool sub_00000001408E7910(void* pArg1, Object_1408E7910* pArg2, int nArg3
     SStrPrintf((char*)aLocal6, 10, "%i", nArg3);
     char aLocal7[16];
     SStrPrintf((char*)aLocal7, 10, "%i", nArg4);
-    void* pLocal8 = ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"percent"));
-    void* pLocal9 = ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"space"));
-    void* pLocal10 = ((void*(*)(Object_140384160_inE03F0))StrGetStringByKey)(Object_140384160_inE03F0((void*)"plus"));
+    void* pLocal8 = StrGetStringByKey(StringView("percent"));
+    void* pLocal9 = StrGetStringByKey(StringView("space"));
+    void* pLocal10 = StrGetStringByKey(StringView("plus"));
     char aLocal11[256] = "";
     unsigned char nLocal12;
     ((void(*)(void*, int, int, Object_1403353E0, unsigned char))sub_00000001408E5040)(aLocal11, nArg3, nArg4, Object_1403353E0(g_0000000145CB545E, (unsigned long long)Allocator_143E5C680(&nLocal12)), 1);
@@ -3576,11 +3415,11 @@ void sub_00000001408EC4E0(unsigned char nArg1, void* pArg2, void* pArg3, void* p
         return;
     Buffer_inE2650 tLocal2;
     sub_000000014376F930(&tLocal2, sub_0000000140B1BDE0(nArg1, pArg2, pArg3, pArg4, nArg5, pArg6));
-    ((int(*)(void*, void*, ...))sub_00000001404C72F0)(pArg7, ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"ChroniclePropertyGroupListHeader")), c_str(&tLocal2));
+    ((int(*)(void*, void*, ...))sub_00000001404C72F0)(pArg7, StrGetStringByKey(StringView("ChroniclePropertyGroupListHeader")), c_str(&tLocal2));
     if (nArg8)
     {
-        sub_000000014040D210(pArg7, ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"newline")));
-        sub_000000014040D210(pArg7, ((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"newline")));
+        sub_000000014040D210(pArg7, StrGetStringByKey(StringView("newline")));
+        sub_000000014040D210(pArg7, StrGetStringByKey(StringView("newline")));
     }
     FreeBuffer((Buffer&)tLocal2);
 }

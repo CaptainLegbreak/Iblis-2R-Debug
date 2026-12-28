@@ -68,7 +68,6 @@ struct Object_140482AE0_2;
 struct Object_140482AE0_3;
 struct Object_140482AE0_4;
 struct Object_140482AE0_5;
-struct Object_140482AE0_6;
 struct Object_140482CB0;
 struct Object_140482D00;
 struct Object_140482D90;
@@ -148,7 +147,6 @@ struct sub_0000000140481B90_Message;
 struct sub_0000000140481BD0_Packet;
 struct sub_0000000140481C20_Packet;
 struct sub_0000000140481EC0_Message;
-struct sub_0000000140FC3E90_Object;
 
 enum class Byte : unsigned char {};
 
@@ -575,10 +573,6 @@ struct Object_140482AE0_5
 struct Object_140482AE0_4
 {
     Object_140482AE0_5 a00[1];
-};
-struct Object_140482AE0_6
-{
-    char _unk0x00[0x6];
 };
 struct Object_140482CB0
 {

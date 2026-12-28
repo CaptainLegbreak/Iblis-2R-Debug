@@ -12,7 +12,6 @@
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct D2UIManagerStrc;
 struct IAllocator_415AEB00;
 struct Object_140357790_1;
 struct Object_14041E630;
@@ -25,7 +24,6 @@ struct Object_14069F230_1;
 struct Object_14069F320;
 struct Object_14069F3A0;
 struct Object_14069F460;
-struct Object_14069F460_1;
 struct Object_14069F460_2;
 struct Object_14069F900;
 struct Object_14069F900_1;
@@ -86,14 +84,6 @@ struct Object_14069F460
     int n1C;                            // 0x1C
     char _unk0x20[0x10];
     Object_14069F460_2 a30[1];
-};
-struct Object_14069F460_1
-{
-    char _unk0x00[0x4];
-    int n04;                            // 0x04
-    void* p08;                          // 0x08
-    int n10;                            // 0x10
-    char _unk0x14[0x7C];
 };
 
 extern int g_000000014997456C;   // 0x000000014997456C

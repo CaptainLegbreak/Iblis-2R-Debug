@@ -22,7 +22,6 @@ struct Object_140594230_5;
 struct Object_140594230_6;
 struct Object_140594230_7;
 struct Object_140594230_8;
-struct Object_140594230_9;
 struct Object_140595290;
 struct Static_140345050;
 struct Static_1403857A0;
@@ -113,10 +112,6 @@ struct Object_140594230_7
 struct Object_140594230_8
 {
     long long _unk0x00[32];
-};
-struct Object_140594230_9
-{
-    long long _unk0x00[98];
 };
 struct Object_140595290
 {

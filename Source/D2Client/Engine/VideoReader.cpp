@@ -5,7 +5,6 @@
 #include "D2Client/EnginePrivate.h"
 
 
-struct Allocator_1436E8960;
 struct D2VideoReaderStrc;
 struct Holder;
 struct Interface_143EC6F10;

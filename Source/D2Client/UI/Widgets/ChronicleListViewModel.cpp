@@ -7,6 +7,7 @@
 #include "D2Assert.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
+#include "D2R/StringView.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
@@ -98,7 +99,6 @@ struct Object_143F9D640;
 struct Object_143F9D640_1;
 struct Object_143F9D8E0;
 struct Object_143F9D8E0_1;
-struct Object_143F9D8E0_2;
 struct Object_143F9D8E0_3;
 struct Object_143F9D8E0_4;
 struct Object_143F9D8E0_5;
@@ -677,10 +677,6 @@ struct Object_143F9D8E0_1
     unsigned char n0A;                  // 0x0A
     bool n0B;                           // 0x0B
     char _unk0x0C[0x4];
-};
-struct Object_143F9D8E0_2
-{
-    void* _unk0x00[2];
 };
 struct Object_143F9D8E0_3
 {
@@ -1985,7 +1981,7 @@ void sub_0000000143F9D640(Object_143F9D640* pArg1)
         tLocal9.n00 = 1;
         tLocal9.n08 = pLocal7->n00;
         LootFilterString tLocal10;
-        sub_0000000140387B90(&tLocal10, sub_00000001404D02D0(((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg(&pLocal7->n02))));
+        sub_0000000140387B90(&tLocal10, sub_00000001404D02D0(StrGetStringByKey(StringView((const char*)(&pLocal7->n02)))));
         tLocal9.b0A = sub_0000000143F9B510((Object_143F9B510*)pArg1, (unsigned short)(pLocal7->n00));
         void* pLocal11 = &pArg1->n80;
         int nLocal12 = -1;
@@ -2011,10 +2007,8 @@ void sub_0000000143F9D8E0(Object_143F9D8E0* pArg1)
         Object_143F9D8E0_1 tLocal3;
         sub_0000000143FA3C30((Object_143FA3C30*)(&tLocal3));
         tLocal3.n00 = 2;
-        Object_143F9D8E0_2 tLocal5;
-        void* pLocal4 = &tLocal5;
         Object_143F9D8E0_3 tLocal6;
-        sub_0000000140387B90((LootFilterString*)(&tLocal6), sub_00000001404D02D0(StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal4, &((Object_143F9D8E0_4*)sub_0000000143FA4B30(g_0000000149E92B58, (void*)(long long)nLocal2))->p00->n02))));
+        sub_0000000140387B90((LootFilterString*)(&tLocal6), sub_00000001404D02D0(StrGetStringByKey(StringView((const char*)((const char*)(&((Object_143F9D8E0_4*)sub_0000000143FA4B30(g_0000000149E92B58, (void*)(long long)nLocal2))->p00->n02))))));
         tLocal3.n08 = (unsigned short)((Object_143F9D8E0_4*)sub_0000000143FA4B30(g_0000000149E92B58, (void*)(long long)nLocal2))->p00->n00;
         tLocal3.n0A = 0;
         void* pLocal7 = &pArg1->n80;

@@ -30,7 +30,6 @@ struct D2LootFilterRuleStrc;
 struct ErrorCode_1412C7280;
 struct Error_1412C7280;
 struct FJSONUtils;
-struct IAllocator_415AEB00;
 struct ImVec2;
 struct ImVec4;
 struct Instance_140602410;
@@ -209,7 +208,6 @@ struct Object_1406099C0;
 struct Object_1406099C0_1;
 struct Object_140609D20;
 struct Object_14060A150;
-struct Object_14060A3C0;
 struct Object_14060A3C0_1;
 struct Object_14060A3C0_2;
 struct Object_14060A610;
@@ -266,13 +264,11 @@ struct Object_1409F7770_1;
 struct Object_140AF46C0;
 struct Object_140AF4720;
 struct Object_140AF4810;
-struct Object_14294F280_5;
 struct Object_1439BA440_2;
 struct Object_1439BA750;
 struct Position_140602410;
 struct Registry_1409A3300;
 struct Screen_140602410;
-struct Setting_0000000140093760;
 struct String_00000001407529B0;
 struct Text_140335510;
 struct Text_140366EE0;
@@ -1394,10 +1390,6 @@ struct Object_140609D20
 struct Object_14060A150
 {
     char _unk0x00[0x10];
-};
-struct Object_14060A3C0
-{
-    char _unk0x00[1];
 };
 struct Object_14060A3C0_1
 {

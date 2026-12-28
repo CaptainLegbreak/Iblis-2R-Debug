@@ -7,6 +7,8 @@
 #include "D2Assert.h"
 #include "D2R/Records.h"
 #include "D2UI/UISystem.h"
+#include "D2UI/Widgets.h"
+#include "D2R/StringView.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
@@ -26,7 +28,6 @@ struct Interface_1408CA670;
 struct Interface_1408CA870;
 struct Interface_1408CB3B0;
 struct LootFilterString;
-struct Object_140384160_inCB6E0;
 struct Object_14038C1A0;
 struct Object_14040DB70;
 struct Object_14041E570;
@@ -35,21 +36,15 @@ struct Object_14069E570;
 struct Object_14069E570_1;
 struct Object_14088CEF0;
 struct Object_14088DB70;
-struct Object_140892770;
-struct Object_1408CA5F0;
 struct Object_1408CA670;
-struct Object_1408CA670_1;
 struct Object_1408CA670_2;
 struct Object_1408CA670_4;
 struct Object_1408CA670_5;
 struct Object_1408CA670_6;
-struct Object_1408CA870;
 struct Object_1408CA870_1;
 struct Object_1408CA870_2;
 struct Object_1408CA870_3;
 struct Object_1408CAA20;
-struct Object_1408CAEA0;
-struct Object_1408CB280;
 struct Object_1408CB310;
 struct Object_1408CB6E0;
 struct Object_1408CB6E0_1;
@@ -57,7 +52,6 @@ struct Object_1408CB6E0_2;
 struct Object_1408CB6E0_3;
 struct Object_1408CB6E0_4;
 struct Object_1408CBB30;
-struct Object_1408CBB30_1;
 struct Object_1408CBB30_2;
 struct Object_1408CBB30_3;
 struct Object_1408CBB30_4;
@@ -66,14 +60,12 @@ struct Object_1408CBB30_7;
 struct Object_1408CBF00;
 struct Object_1408CBF00_inCAA20;
 struct Object_1408CBF00_inCAF40;
-struct Object_1408CBF20;
 struct Object_1408CBF20_1;
 struct Object_1408CD260;
 struct Object_140C6BB50;
 struct Object_1415B00B0;
 struct Object_1415D8460_1;
 struct Object_142A47E70;
-struct TipWidget_140603F60;
 struct TypeField;
 struct VerifySite;
 struct sub_00000001403C03E0_Pair;
@@ -122,12 +114,6 @@ struct Interface_1408CB3B0
     virtual void vf26(void*);
     virtual void vf27(void*, unsigned char);
 };
-struct Object_140384160_inCB6E0
-{
-    Object_140384160_inCB6E0(void*);   // 0x0000000140384160
-    Object_140384160_inCB6E0(const Object_140384160_inCB6E0&);
-    void* _unk0x00[2];
-};
 struct Object_14088CEF0
 {
     void* p00;                              // 0x00
@@ -140,30 +126,10 @@ struct Object_14088CEF0
     char _unk0x614[0x4];
     unsigned char n618;                     // 0x618
 };
-struct Object_1408CA5F0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x5D0];
-    unsigned char n5D8;                     // 0x5D8
-    char _unk0x5D9[0x27];
-    void* p600;                             // 0x600
-    char _unk0x608[0x10];
-    unsigned char n618;                     // 0x618
-};
 struct Object_1408CA670
 {
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
-};
-struct Object_1408CA670_1
-{
-    char _unk0x00[0x5B8];
-    int n5B8;                           // 0x5B8
-    int n5BC;                           // 0x5BC
-    char _unk0x5C0[0x40];
-    UNIT* p600;                         // 0x600
-    char _unk0x608[0x10];
-    unsigned char n618;                 // 0x618
 };
 struct Object_1408CA670_2
 {
@@ -191,14 +157,6 @@ struct Object_1408CA670_6
 {
     int n00;                            // 0x00
 };
-struct Object_1408CA870
-{
-    char _unk0x00[0x600];
-    void* p600;                         // 0x600
-    void* p608;                         // 0x608
-    char _unk0x610[0x8];
-    Object_1408CA870_1* p618;           // 0x618
-};
 struct Object_1408CA870_1
 {
     char _unk0x00[0x50];
@@ -218,16 +176,6 @@ struct Object_1408CAA20
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-};
-struct Object_1408CAEA0
-{
-    char _unk0x00[0x608];
-    void* p608;                             // 0x608
-};
-struct Object_1408CB280
-{
-    char _unk0x00[0x600];
-    void* p600;                             // 0x600
 };
 struct Object_1408CB310
 {
@@ -257,11 +205,6 @@ struct Object_1408CB6E0_4
 struct Object_1408CBB30
 {
     void* _unk0x00[2];
-};
-struct Object_1408CBB30_1
-{
-    char _unk0x00[0x5C0];
-    int n5C0;                           // 0x5C0
 };
 struct Object_1408CBB30_2
 {
@@ -324,13 +267,6 @@ struct Object_1408CBF00_inCAF40
     virtual void Slot24();
     virtual void Slot25();
     virtual void Slot26(void*);
-};
-struct Object_1408CBF20
-{
-    char _unk0x00[0x600];
-    void* p600;                             // 0x600
-    char _unk0x608[0x8];
-    unsigned char n610;                     // 0x610
 };
 struct Object_1408CBF20_1
 {
@@ -478,109 +414,109 @@ extern char g_0000000145CB3710[];   // 0x0000000145CB3710
 
 
 // 0x00000001408CA5F0
-float sub_00000001408CA5F0(Object_1408CA5F0* pArg1)
+float sub_00000001408CA5F0(AdvancedStashSlotWidget* pThis)
 {
-    pArg1->p00 = g_0000000145CB3790;
-    if (pArg1->p600)
-        sub_00000001409F6330(pArg1->p600);
-    sub_0000000140744050((S*)(&pArg1->n618));
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->n5D8));
-    return sub_0000000140727BC0((Object_140727BC0*)pArg1);
+    (void*&)pThis->pVTable = g_0000000145CB3790;
+    if (pThis->p600)
+        sub_00000001409F6330(pThis->p600);
+    sub_0000000140744050((S*)(&pThis->m_textBox.pVTable));
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->m_itemCode.pData));
+    return sub_0000000140727BC0((Object_140727BC0*)pThis);
 }
 
 // 0x00000001408CA670
-void sub_00000001408CA670(Object_1408CA670_1* pArg1)
+void sub_00000001408CA670(AdvancedStashSlotWidget* pThis)
 {
     unsigned char nLocal1 = ((Object_1408CA670*)GetGlobalInitParams())->n9CF;
-    pArg1->p600 = (UNIT*)CreateUnit(nLocal1, 4);
-    sub_0000000140A3EF00((UNIT*)pArg1->p600);
+    pThis->p600 = (UNIT*)CreateUnit(nLocal1, 4);
+    sub_0000000140A3EF00((UNIT*)(UNIT*)pThis->p600);
     Object_1408CA670_2 tLocal2;
-    tLocal2.n00 = sub_00000001408CB310((Object_1408CB310*)pArg1);
-    pArg1->p600->dwClassId = tLocal2.n00;
-    (*(Object_1408CA670_4**)&pArg1->p600->uTypeData)->nA4 = 0;
-    sub_0000000140910DA0(pArg1->p600, 0, 0, 0);
-    ItemSetFlags(pArg1->p600, (int)0x80000000, 1);
-    ((Interface_1408CA670*)(&pArg1->n618))->vf1();
-    void* pLocal3 = &pArg1->n618;
+    tLocal2.n00 = sub_00000001408CB310((Object_1408CB310*)pThis);
+    ((UNIT*)pThis->p600)->dwClassId = tLocal2.n00;
+    (*(Object_1408CA670_4**)&((UNIT*)pThis->p600)->uTypeData)->nA4 = 0;
+    sub_0000000140910DA0((UNIT*)pThis->p600, 0, 0, 0);
+    ItemSetFlags((UNIT*)pThis->p600, (int)0x80000000, 1);
+    ((Interface_1408CA670*)(&pThis->m_textBox.pVTable))->vf1();
+    void* pLocal3 = (unsigned char*)&pThis->m_textBox.pVTable;
     sub_00000001408CD260((Object_1408CD260*)pLocal3, 1);
     Object_1408CA670_5 tLocal4;
     sub_000000014040DB70((Object_14040DB70*)(&tLocal4));
     tLocal4.n04 = 24;
     tLocal4.n28 = 2;
     tLocal4.n2C = 2;
-    void* pLocal5 = &pArg1->n618;
+    void* pLocal5 = (unsigned char*)&pThis->m_textBox.pVTable;
     sub_000000014069E570((Object_14069E570*)pLocal5, (Object_14069E570_1*)(&tLocal4));
-    if (!pArg1->n5B8 && !pArg1->n5BC)
+    if (!pThis->m_cellSize.x && !pThis->m_cellSize.y)
     {
         void* pLocal7;
-        int nLocal6 = ((Object_1408CA670_6*)sub_000000014069E4D0(pArg1, &pLocal7))->n00;
+        int nLocal6 = ((Object_1408CA670_6*)sub_000000014069E4D0(pThis, &pLocal7))->n00;
         tLocal2.n04 = nLocal6;
         tLocal2.n08 = nLocal6;
-        *(long long*)((char*)pArg1 + 1464) = *(long long*)((char*)&tLocal2 + 4);
+        *(long long*)((char*)pThis + 1464) = *(long long*)((char*)&tLocal2 + 4);
     }
-    sub_000000014088CFE0((Object_140892770*)pArg1);
+    sub_000000014088CFE0(pThis);
 }
 
 // 0x00000001408CA870
-void sub_00000001408CA870(Object_1408CA870* pArg1)
+void sub_00000001408CA870(AdvancedStashSlotWidget* pThis)
 {
-    void* pLocal1 = sub_00000001408CBE70(pArg1);
+    void* pLocal1 = sub_00000001408CBE70(pThis);
     if (!pLocal1)
     {
         return;
     }
-    sub_000000014088DB70((Object_14088DB70*)pArg1, (UNIT*)pLocal1);
-    int nLocal2 = sub_00000001408CB310((Object_1408CB310*)pArg1);
+    sub_000000014088DB70((Object_14088DB70*)pThis, (UNIT*)pLocal1);
+    int nLocal2 = sub_00000001408CB310((Object_1408CB310*)pThis);
     void* pLocal3 = AdvancedStashGetItem((UNIT*)pLocal1, nLocal2);
-    pArg1->p608 = pLocal3;
+    pThis->p608 = pLocal3;
     if (!pLocal3)
     {
-        pLocal3 = pArg1->p600;
+        pLocal3 = pThis->p600;
     }
     unsigned char nLocal4 = (unsigned char)sub_0000000140C6BB50((Object_140C6BB50*)pLocal3);
-    void* pLocal5 = &pArg1->p618;
-    ((void (*)(void*, unsigned char))pArg1->p618->p50)(pLocal5, nLocal4 > 0 ? true : false);
-    void* pLocal6 = &pArg1->p618;
+    void* pLocal5 = (Object_1408CA870_1**)&pThis->m_textBox.pVTable;
+    ((void (*)(void*, unsigned char))((Object_1408CA870_1*)pThis->m_textBox.pVTable)->p50)(pLocal5, nLocal4 > 0 ? true : false);
+    void* pLocal6 = (Object_1408CA870_1**)&pThis->m_textBox.pVTable;
     Object_1408CA870_2 tLocal8;
     void* pLocal7 = sub_000000014376F6D0(&tLocal8, nLocal4);
     Object_1408CA870_3 tLocal9;
     ((sub_00000001403C03E0_Pair*)pLocal7)->Make(&tLocal9);
     sub_00000001415D8460((Object_1415D8460_1*)pLocal6, &tLocal9);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal8));
-    ((Interface_1408CA870*)(&pArg1->p618))->vf2();
-    sub_000000014088D060((D2UIWidgetStrc*)pArg1);
+    ((Interface_1408CA870*)(&pThis->m_textBox.pVTable))->vf2();
+    sub_000000014088D060(pThis);
 }
 
 // 0x00000001408CAA20
-void sub_00000001408CAA20(Object_1408CBF00* pArg1)
+void sub_00000001408CAA20(AdvancedStashSlotWidget* pThis)
 {
-    Object_140C6BB50* pLocal1 = (Object_140C6BB50*)sub_00000001408CBF00((Object_1408CBF00*)((Object_1408CBF00_inCAA20*)pArg1));
+    Object_140C6BB50* pLocal1 = (Object_140C6BB50*)sub_00000001408CBF00((Object_1408CBF00*)((Object_1408CBF00_inCAA20*)pThis));
     bool bLocal2 = sub_0000000140C6BB50(pLocal1);
     unsigned char nLocal3 = pLocal1 && bLocal2 ? false : true;
     UNIT* pLocal4 = (UNIT*)GetItemInCursor();
-    unsigned char nLocal5 = !sub_00000001415E72B0(((Object_1408CBF00_inCAA20*)pArg1)) && !sub_00000001415E72F0((D2UIWidgetStrc*)((Object_1408CBF00_inCAA20*)pArg1)) ? false : true;
+    unsigned char nLocal5 = !sub_00000001415E72B0(((Object_1408CBF00_inCAA20*)pThis)) && !sub_00000001415E72F0((D2UIWidgetStrc*)((Object_1408CBF00_inCAA20*)pThis)) ? false : true;
     if (nLocal3)
     {
         if (sub_0000000140336790() && nLocal5 && !pLocal4)
-            sub_00000001408CBE10(((Object_1408CBF00_inCAA20*)pArg1), 0);
+            sub_00000001408CBE10(pThis, 0);
         else if (nLocal5 && pLocal4)
-            sub_00000001408CBE10(((Object_1408CBF00_inCAA20*)pArg1), 1);
-        sub_00000001408CBF20((Object_1408CBF20*)((Object_1408CBF00_inCAA20*)pArg1));
+            sub_00000001408CBE10(pThis, 1);
+        sub_00000001408CBF20(pThis);
     }
     else
     {
         if (nLocal5)
         {
             if (pLocal4 && UnitGetClassEx(pLocal4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStashSlotWidget.cpp", 113) != UnitGetClassEx((UNIT*)pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStashSlotWidget.cpp", 113) || (unsigned int)bLocal2 >= 99)
-                sub_00000001408CBE10(((Object_1408CBF00_inCAA20*)pArg1), 0);
+                sub_00000001408CBE10(pThis, 0);
             else
-                sub_00000001408CBE10(((Object_1408CBF00_inCAA20*)pArg1), 1);
-            sub_00000001408CBB30((Object_1408CBB30_1*)((Object_1408CBF00_inCAA20*)pArg1), pLocal1);
+                sub_00000001408CBE10(pThis, 1);
+            sub_00000001408CBB30(pThis, pLocal1);
         }
-        sub_000000014088EA30(((Object_1408CBF00_inCAA20*)pArg1), pLocal1);
+        sub_000000014088EA30(pThis, pLocal1);
     }
-    sub_00000001415E69A0((TipWidget_140603F60*)((Object_1408CBF00_inCAA20*)pArg1));
-    (&((Object_1408CBF00_inCAA20*)pArg1)->t618)->Slot3();
+    sub_00000001415E69A0(pThis);
+    (&((Object_1408CBF00_inCAA20*)pThis)->t618)->Slot3();
 }
 
 // 0x00000001408CABE0
@@ -599,28 +535,28 @@ void* sub_00000001408CABE0()
 }
 
 // 0x00000001408CAEA0
-void* sub_00000001408CAEA0(Object_1408CAEA0* pArg1, void* pArg2)
+void* sub_00000001408CAEA0(AdvancedStashSlotWidget* pThis, void* pArg2)
 {
     if (0 != 0)
         sub_00000001408CC700(pArg2);
-    return pArg1->p608;
+    return pThis->p608;
 }
 
 // 0x00000001408CAEE0
-void sub_00000001408CAEE0(void* pArg1, void* pArg2)
+void sub_00000001408CAEE0(AdvancedStashSlotWidget* pThis, void* pArg2)
 {
-    void* pLocal1 = sub_00000001408CBF00((Object_1408CBF00*)pArg1);
-    void* pLocal2 = sub_00000001408CBE70(pArg1);
+    void* pLocal1 = sub_00000001408CBF00((Object_1408CBF00*)pThis);
+    void* pLocal2 = sub_00000001408CBE70(pThis);
     if (!sub_0000000140C6BB50(pLocal1))
         return;
     sub_0000000140552930((UNIT*)pLocal1, (UNIT*)pLocal2, 0);
 }
 
 // 0x00000001408CAF40
-void sub_00000001408CAF40(Object_1408CBF00* pArg1, void* pArg2, unsigned char page)
+void sub_00000001408CAF40(AdvancedStashSlotWidget* pThis, void* pArg2, unsigned char page)
 {
-    Object_140C6BB50* pLocal1 = (Object_140C6BB50*)sub_00000001408CBF00((Object_1408CBF00*)((Object_1408CBF00_inCAF40*)pArg1));
-    void* pLocal2 = sub_00000001408CBE70(((Object_1408CBF00_inCAF40*)pArg1));
+    Object_140C6BB50* pLocal1 = (Object_140C6BB50*)sub_00000001408CBF00((Object_1408CBF00*)((Object_1408CBF00_inCAF40*)pThis));
+    void* pLocal2 = sub_00000001408CBE70(((Object_1408CBF00_inCAF40*)pThis));
     if (!sub_0000000140C6BB50(pLocal1))
         return;
     switch (Byte(page))
@@ -629,7 +565,7 @@ void sub_00000001408CAF40(Object_1408CBF00* pArg1, void* pArg2, unsigned char pa
         sub_0000000140552930((UNIT*)pLocal1, (UNIT*)pLocal2, 1);
         break;
     case Byte(255):
-        ((Object_1408CBF00_inCAF40*)pArg1)->Slot26(pArg2);
+        ((Object_1408CBF00_inCAF40*)pThis)->Slot26(pArg2);
         break;
     case Byte(3):
         sub_0000000140552930((UNIT*)pLocal1, (UNIT*)pLocal2, 2);
@@ -668,10 +604,10 @@ void sub_00000001408CB050(Object_1408CBF00* pArg1, void* pArg2, unsigned char pa
 }
 
 // 0x00000001408CB180
-void sub_00000001408CB180(Object_1408CBF00* pArg1)
+void sub_00000001408CB180(AdvancedStashSlotWidget* pThis)
 {
-    Object_140C6BB50* pLocal1 = (Object_140C6BB50*)sub_00000001408CBF00(pArg1);
-    void* pLocal2 = sub_00000001408CBE70(pArg1);
+    Object_140C6BB50* pLocal1 = (Object_140C6BB50*)sub_00000001408CBF00((Object_1408CBF00*)pThis);
+    void* pLocal2 = sub_00000001408CBE70(pThis);
     if (!sub_0000000140C6BB50(pLocal1))
         return;
     sub_0000000140552930((UNIT*)pLocal1, (UNIT*)pLocal2, 3);
@@ -679,10 +615,10 @@ void sub_00000001408CB180(Object_1408CBF00* pArg1)
 }
 
 // 0x00000001408CB280
-bool sub_00000001408CB280(Object_1408CB280* pArg1, void* pArg2)
+bool sub_00000001408CB280(AdvancedStashSlotWidget* pThis, void* pArg2)
 {
     void* pLocal1 = sub_0000000140536350();
-    return !pLocal1 || UnitGetClassEx((UNIT*)pLocal1, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStashSlotWidget.cpp"), 449) == UnitGetClassEx((UNIT*)(pArg1->p600), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStashSlotWidget.cpp"), 449);
+    return !pLocal1 || UnitGetClassEx((UNIT*)pLocal1, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStashSlotWidget.cpp"), 449) == UnitGetClassEx((UNIT*)(pThis->p600), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStashSlotWidget.cpp"), 449);
 }
 
 #undef D2_ASSERT_TEXT_MESSAGE
@@ -708,10 +644,10 @@ int sub_00000001408CB310(Object_1408CB310* pArg1)
         return sub_0000000140727580(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x00000001408CB3B0
-void sub_00000001408CB3B0(void* pArg1, void* pArg2)
+void sub_00000001408CB3B0(AdvancedStashSlotWidget* pThis, void* pArg2)
 {
-    void* pLocal1 = sub_00000001408CBE70(pArg1);
-    void* pLocal2 = sub_00000001408CBF00((Object_1408CBF00*)pArg1);
+    void* pLocal1 = sub_00000001408CBE70(pThis);
+    void* pLocal2 = sub_00000001408CBF00((Object_1408CBF00*)pThis);
     unsigned char nLocal3 = (unsigned char)sub_0000000140C6BB50((Object_140C6BB50*)pLocal2);
     void* pLocal4 = GetItemInCursor();
     if (!pLocal4 && nLocal3)
@@ -721,14 +657,14 @@ void sub_00000001408CB3B0(void* pArg1, void* pArg2)
         {
             if (OsInputIsKeyDown(16) && sub_0000000140746560())
             {
-                ((Interface_1408CB3B0*)pArg1)->vf27(&pArg2, 3);
+                ((Interface_1408CB3B0*)pThis)->vf27(&pArg2, 3);
                 nLocal5 = 1;
             }
             else
             {
                 if (sub_0000000140550B90(pLocal2))
                 {
-                    ((Interface_1408CB3B0*)pArg1)->vf27(&pArg2, 0);
+                    ((Interface_1408CB3B0*)pThis)->vf27(&pArg2, 0);
                     nLocal5 = 1;
                 }
             }
@@ -739,13 +675,13 @@ void sub_00000001408CB3B0(void* pArg1, void* pArg2)
             {
                 if (sub_0000000140746620() && sub_0000000140551C50((UNIT*)pLocal2))
                 {
-                    sub_00000001408CB180((Object_1408CBF00*)pArg1);
+                    sub_00000001408CB180(pThis);
                     nLocal5 = 1;
                 }
             }
             else
             {
-                ((Interface_1408CB3B0*)pArg1)->vf26(&pArg2);
+                ((Interface_1408CB3B0*)pThis)->vf26(&pArg2);
                 nLocal5 = 1;
             }
         }
@@ -766,9 +702,9 @@ void sub_00000001408CB3B0(void* pArg1, void* pArg2)
 }
 
 // 0x00000001408CB5C0
-void* sub_00000001408CB5C0(Object_1408CBF00* pArg1, void* pArg2)
+void* sub_00000001408CB5C0(AdvancedStashSlotWidget* pThis, void* pArg2)
 {
-    Object_140C6BB50* pLocal1 = (Object_140C6BB50*)sub_00000001408CBF00(pArg1);
+    Object_140C6BB50* pLocal1 = (Object_140C6BB50*)sub_00000001408CBF00((Object_1408CBF00*)pThis);
     unsigned char nLocal2 = sub_0000000140892660();
     bool bLocal3 = sub_0000000140C6BB50(pLocal1);
     unsigned char nLocal4 = *(unsigned char*)sub_0000000140892460((unsigned char*)(&bLocal3), (unsigned char*)(&nLocal2));
@@ -780,12 +716,12 @@ void* sub_00000001408CB5C0(Object_1408CBF00* pArg1, void* pArg2)
         {
             if (OsInputIsKeyDown(16) && sub_0000000140746560())
             {
-                sub_00000001408CB050(pArg1, &pArg2, 3, nLocal4);
+                sub_00000001408CB050((Object_1408CBF00*)pThis, &pArg2, 3, nLocal4);
                 nLocal6 = 1;
             }
             else if (sub_0000000140550B90(pLocal1))
             {
-                sub_00000001408CB050(pArg1, &pArg2, 0, nLocal4);
+                sub_00000001408CB050((Object_1408CBF00*)pThis, &pArg2, 0, nLocal4);
                 nLocal6 = 1;
             }
         }
@@ -795,7 +731,7 @@ void* sub_00000001408CB5C0(Object_1408CBF00* pArg1, void* pArg2)
 }
 
 // 0x00000001408CB6E0
-void* sub_00000001408CB6E0(void* pArg1, void* pArg2, void* pArg3)
+void* sub_00000001408CB6E0(AdvancedStashSlotWidget* pThis, void* pArg2, void* pArg3)
 {
     unsigned char nLocal2;
     Object_1408CB6E0 tLocal1;
@@ -806,33 +742,33 @@ void* sub_00000001408CB6E0(void* pArg1, void* pArg2, void* pArg3)
     unsigned char nLocal6;
     Object_1408CB6E0_2 tLocal5;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal5, g_0000000145CB31EE, (unsigned long long)sub_0000000140335370(&nLocal6));
-    void* pLocal7 = ((void*(*)(Object_140384160_inCB6E0))StrGetStringByKey)(Object_140384160_inCB6E0((void*)"newline"));
+    void* pLocal7 = StrGetStringByKey(StringView("newline"));
     unsigned char nLocal8 = (unsigned char)sub_0000000140C6BB50((Object_140C6BB50*)pArg3);
     if (sub_0000000140550B90(pArg3))
     {
-        void* pLocal9 = ((void*(*)(Object_140384160_inCB6E0))StrGetStringByKey)(Object_140384160_inCB6E0((void*)"InventoryItemTooltipKeyComboCtrlLC"));
-        sub_00000001404109E0(&tLocal1, ((void*(*)(Object_140384160_inCB6E0))StrGetStringByKey)(Object_140384160_inCB6E0((void*)"InventoryItemTooltipAppenderMoveInventory")), pLocal9);
+        void* pLocal9 = StrGetStringByKey(StringView("InventoryItemTooltipKeyComboCtrlLC"));
+        sub_00000001404109E0(&tLocal1, StrGetStringByKey(StringView("InventoryItemTooltipAppenderMoveInventory")), pLocal9);
         if (nLocal8 > 1)
         {
             unsigned char nLocal10 = sub_0000000140892660();
             unsigned char nLocal11 = ((Object_1408CB6E0_3*)sub_0000000140892460(&nLocal10, &nLocal8))->n00;
-            sub_000000014033DA40(&tLocal1, ((void*(*)(Object_140384160_inCB6E0))StrGetStringByKey)(Object_140384160_inCB6E0((void*)"InventoryItemTooltipAppenderBulkMovePostfix")), nLocal11);
+            sub_000000014033DA40(&tLocal1, StrGetStringByKey(StringView("InventoryItemTooltipAppenderBulkMovePostfix")), nLocal11);
         }
     }
     if (sub_0000000140551010((UNIT*)pArg3))
     {
-        void* pLocal12 = ((void*(*)(Object_140384160_inCB6E0))StrGetStringByKey)(Object_140384160_inCB6E0((void*)"InventoryItemTooltipKeyComboCtrlShiftLC"));
-        sub_00000001404109E0(&tLocal3, ((void*(*)(Object_140384160_inCB6E0))StrGetStringByKey)(Object_140384160_inCB6E0((void*)"InventoryItemTooltipAppenderMoveCube")), pLocal12);
+        void* pLocal12 = StrGetStringByKey(StringView("InventoryItemTooltipKeyComboCtrlShiftLC"));
+        sub_00000001404109E0(&tLocal3, StrGetStringByKey(StringView("InventoryItemTooltipAppenderMoveCube")), pLocal12);
         if (nLocal8 > 1)
         {
             unsigned char nLocal13 = sub_0000000140892660();
             unsigned char nLocal14 = ((Object_1408CB6E0_3*)sub_0000000140892460(&nLocal13, &nLocal8))->n00;
-            sub_000000014033DA40(&tLocal3, ((void*(*)(Object_140384160_inCB6E0))StrGetStringByKey)(Object_140384160_inCB6E0((void*)"InventoryItemTooltipAppenderBulkMovePostfix")), nLocal14);
+            sub_000000014033DA40(&tLocal3, StrGetStringByKey(StringView("InventoryItemTooltipAppenderBulkMovePostfix")), nLocal14);
         }
     }
     if (sub_0000000140551C50((UNIT*)pArg3))
     {
-        sub_0000000140387B90((LootFilterString*)(&tLocal5), ((void*(*)(Object_140384160_inCB6E0))StrGetStringByKey)(Object_140384160_inCB6E0((void*)"InventoryItemTooltipAppenderEquip")));
+        sub_0000000140387B90((LootFilterString*)(&tLocal5), StrGetStringByKey(StringView("InventoryItemTooltipAppenderEquip")));
     }
     unsigned char nLocal16;
     Object_1408CB6E0_4 tLocal15;
@@ -866,26 +802,26 @@ void* sub_00000001408CB6E0(void* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x00000001408CBB30
-void sub_00000001408CBB30(Object_1408CBB30_1* pArg1, void* pArg2)
+void sub_00000001408CBB30(AdvancedStashSlotWidget* pThis, void* pArg2)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
     Object_1408CBB30 tLocal3;
     void* pLocal2 = &tLocal3;
     void* pLocal4 = sub_00000001407279C0(pLocal2, g_0000000145CB3205);
-    int nLocal5 = pArg1->n5C0;
+    int nLocal5 = pThis->n5C0;
     Object_1408CBB30_2 tLocal6;
     sub_00000001408AF790(&tLocal6, pLocal1, pLocal1, pArg2, nLocal5, 1, 1, 0, pLocal4);
     if (!sub_00000001403975D0(&tLocal6) && pArg2 && !GetItemInCursor())
     {
         Object_1408CBB30_3 tLocal7;
-        sub_000000014069E3F0(pArg1, &tLocal7);
+        sub_000000014069E3F0(pThis, &tLocal7);
         Object_1408CBB30_4 tLocal8;
         tLocal8 = *(Object_1408CBB30_4*)g_000000014ABD0140;
         unsigned char nLocal9 = 0;
         if (UISystem::GetRenderingToHD() && sub_0000000142A47E70((Object_142A47E70*)sub_0000000140452380()) && !sub_0000000140336790())
         {
             Object_1408CBB30_6 tLocal10;
-            sub_00000001408CB6E0(pArg1, &tLocal10, pArg2);
+            sub_00000001408CB6E0(pThis, &tLocal10, pArg2);
             if (sub_0000000140363840(&tLocal10) > (void*)0)
             {
                 tLocal8.nD1 = 1;
@@ -928,125 +864,125 @@ void* sub_00000001408CBF00(Object_1408CBF00* pArg1)
 }
 
 // 0x00000001408CBF20
-void sub_00000001408CBF20(Object_1408CBF20* pArg1)
+void sub_00000001408CBF20(AdvancedStashSlotWidget* pThis)
 {
-    if (pArg1->p600)
+    if (pThis->p600)
     {
         void* pLocal1;
         void* pLocal2 = &pLocal1;
-        void* pLocal3 = sub_0000000140727960((Object_140727960*)pLocal2, (float*)(&pArg1->n610));
-        float fLocal4 = sub_000000014069E380((Object_14069E330*)pArg1);
+        void* pLocal3 = sub_0000000140727960((Object_140727960*)pLocal2, (float*)(&pThis->m_emptyOpacity));
+        float fLocal4 = sub_000000014069E380((Object_14069E330*)pThis);
         Object_1408CBF20_1 tLocal5;
-        Object_14041E570_1* pLocal6 = (Object_14041E570_1*)sub_000000014088E200((Interface_14088E200*)pArg1, &tLocal5, pArg1->p600);
+        Object_14041E570_1* pLocal6 = (Object_14041E570_1*)sub_000000014088E200((Interface_14088E200*)pThis, &tLocal5, pThis->p600);
         void* pLocal7;
         void* pLocal8 = *(void**)sub_000000014041E570(pLocal6, (Object_14041E570*)(&pLocal7));
         void* pLocal9 = pLocal8;
         void* pLocal10 = pLocal9;
-        void* pLocal11 = pArg1->p600;
+        void* pLocal11 = pThis->p600;
         sub_000000014054C890(pLocal11, pLocal10, fLocal4, pLocal3);
     }
 }
 
 // 0x00000001408CC740
-void* sub_00000001408CC740(Object_14088CEF0* pArg1, void* pArg2, void* pArg3)
+void* sub_00000001408CC740(AdvancedStashSlotWidget* pThis, void* pArg2, void* pArg3)
 {
-    sub_000000014088CEF0(pArg1, pArg2, pArg3);
-    pArg1->p00 = g_0000000145CB3790;
-    sub_0000000140339830(&pArg1->n5D8);
-    pArg1->p600 = nullptr;
-    pArg1->p608 = nullptr;
-    pArg1->f610 = 0.2f;
-    void* pLocal1 = &pArg1->n618;
-    Control_14064A530((Object_1415B00B0*)pLocal1, (void*)"countText", pArg1);
-    return pArg1;
+    sub_000000014088CEF0(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_0000000145CB3790;
+    sub_0000000140339830(&pThis->m_itemCode.pData);
+    pThis->p600 = nullptr;
+    pThis->p608 = nullptr;
+    pThis->m_emptyOpacity = 0.2f;
+    void* pLocal1 = (unsigned char*)&pThis->m_textBox.pVTable;
+    Control_14064A530((TextBoxWidget*)pLocal1, (void*)"countText", pThis);
+    return (Object_14088CEF0*)pThis;
 }
 
 // 0x00000001408CC820
-void* Control_14064A530(Object_1415B00B0* pArg1, void* pArg2, void* pArg3)
+void* Control_14064A530(TextBoxWidget* pThis, void* pArg2, void* pArg3)
 {
-    Base_14064A530(pArg1, pArg2, pArg3);
-    pArg1->p00 = g_0000000145CB3710;
-    sub_0000000140339830(&pArg1->n88);
-    pArg1->nB0 = 14;
-    pArg1->nB4 = 0;
-    pArg1->nB8 = 12;
-    pArg1->nBC = 255;
-    pArg1->nC0 = 255;
-    pArg1->nC4 = 255;
-    pArg1->nC8 = 255;
-    pArg1->nCC = 255;
-    pArg1->nD0 = 255;
-    pArg1->nD4 = 255;
-    pArg1->nD8 = 255;
-    pArg1->nDC = 0;
-    pArg1->nE0 = 0;
-    pArg1->fE4 = 1.0f;
-    pArg1->fE8 = 1.0f;
-    pArg1->nEC = 0;
-    pArg1->nF0 = 0;
-    pArg1->nF4 = -1;
-    pArg1->nF8 = 0;
-    pArg1->nF9 = 1;
-    pArg1->nFA = 0;
-    pArg1->nFC = 0;
-    pArg1->n100 = 0;
-    __stosb((unsigned char*)(&pArg1->n10C), 0, 32);
-    pArg1->n104 = 0;
-    pArg1->n108 = 0;
-    pArg1->n12C = 0;
-    pArg1->n130 = 0;
-    pArg1->n134 = 0;
-    pArg1->n138 = 200;
-    pArg1->n13C = 0;
-    pArg1->n140 = 0;
-    pArg1->n144 = 0;
-    pArg1->n148 = 255;
-    pArg1->n14C = 0;
-    pArg1->n150 = 0;
-    pArg1->n154 = 0;
-    pArg1->n158 = 12;
-    pArg1->n15C = 255;
-    pArg1->n160 = 255;
-    pArg1->n164 = 255;
-    pArg1->n168 = 255;
-    pArg1->n16C = 255;
-    pArg1->n170 = 255;
-    pArg1->n174 = 255;
-    pArg1->n178 = 255;
-    pArg1->n17C = 0;
-    pArg1->n180 = 0;
-    pArg1->f184 = 1.0f;
-    pArg1->f188 = 1.0f;
-    pArg1->n18C = 0;
-    pArg1->n190 = 0;
-    pArg1->n194 = -1;
-    pArg1->n198 = 0;
-    pArg1->n199 = 1;
-    pArg1->n19A = 0;
-    pArg1->n19C = 0;
-    pArg1->n1A0 = 0;
-    __stosb((unsigned char*)(&pArg1->n1AC), 0, 32);
-    pArg1->n1A4 = 0;
-    pArg1->n1A8 = 0;
-    pArg1->n1CC = 0;
-    pArg1->n1D0 = 0;
-    pArg1->n1D4 = 0;
-    pArg1->n1D8 = 200;
-    pArg1->n1DC = 0;
-    pArg1->n1E0 = 0;
-    pArg1->n1E4 = 0;
-    pArg1->n1E8 = 255;
-    pArg1->n1EC = 0;
-    pArg1->n1F0 = 0;
-    pArg1->n1F4 = 0;
-    pArg1->n1F5 = 0;
-    pArg1->n1F6 = 0;
-    pArg1->n1F7 = 0;
-    pArg1->n1F8 = 0;
-    sub_0000000140339830(&pArg1->n200);
-    pArg1->n228 = 0;
-    pArg1->n22C = 0;
-    return pArg1;
+    Base_14064A530(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_0000000145CB3710;
+    sub_0000000140339830(&pThis->m_text.pData);
+    (int&)pThis->m_fontType = 14;
+    (int&)pThis->m_style.fontFace = 0;
+    pThis->m_style.pointSize = 12;
+    pThis->m_style.fontColor.r = 255;
+    pThis->m_style.fontColor.g = 255;
+    pThis->m_style.fontColor.b = 255;
+    pThis->m_style.fontColor.a = 255;
+    pThis->m_style.iconTint.r = 255;
+    pThis->m_style.iconTint.g = 255;
+    pThis->m_style.iconTint.b = 255;
+    pThis->m_style.iconTint.a = 255;
+    (int&)pThis->m_style.alignment.h = 0;
+    (int&)pThis->m_style.alignment.v = 0;
+    pThis->m_style.spacing.kerning = 1.0f;
+    pThis->m_style.spacing.leading = 1.0f;
+    (int&)pThis->m_style.options.newlineHandling = 0;
+    pThis->m_style.options.substrStartIndex = 0;
+    pThis->m_style.options.substrLength = -1;
+    pThis->m_style.options.lineWrap = 0;
+    pThis->m_style.options.useGlobalFontForUnprintableGlyphs = 1;
+    pThis->m_style.options.hideOverflow = 0;
+    (int&)pThis->m_style.options.pipeCharacterBehavior = 0;
+    pThis->m_style.options.keepTrailingWhitespace = 0;
+    __stosb((unsigned char*)(&pThis->m_style.highlight.fontColor.r), 0, 32);
+    pThis->m_style.highlight.startIndex = 0;
+    pThis->m_style.highlight.endIndex = 0;
+    pThis->m_style.dropShadow.shadowColor.r = 0;
+    pThis->m_style.dropShadow.shadowColor.g = 0;
+    pThis->m_style.dropShadow.shadowColor.b = 0;
+    pThis->m_style.dropShadow.shadowColor.a = 200;
+    pThis->m_style.dropShadow.iconTint.r = 0;
+    pThis->m_style.dropShadow.iconTint.g = 0;
+    pThis->m_style.dropShadow.iconTint.b = 0;
+    pThis->m_style.dropShadow.iconTint.a = 255;
+    pThis->m_style.dropShadow.offset.x = 0;
+    pThis->m_style.dropShadow.offset.y = 0;
+    (int&)pThis->m_altStyle.fontFace = 0;
+    pThis->m_altStyle.pointSize = 12;
+    pThis->m_altStyle.fontColor.r = 255;
+    pThis->m_altStyle.fontColor.g = 255;
+    pThis->m_altStyle.fontColor.b = 255;
+    pThis->m_altStyle.fontColor.a = 255;
+    pThis->m_altStyle.iconTint.r = 255;
+    pThis->m_altStyle.iconTint.g = 255;
+    pThis->m_altStyle.iconTint.b = 255;
+    pThis->m_altStyle.iconTint.a = 255;
+    (int&)pThis->m_altStyle.alignment.h = 0;
+    (int&)pThis->m_altStyle.alignment.v = 0;
+    pThis->m_altStyle.spacing.kerning = 1.0f;
+    pThis->m_altStyle.spacing.leading = 1.0f;
+    (int&)pThis->m_altStyle.options.newlineHandling = 0;
+    pThis->m_altStyle.options.substrStartIndex = 0;
+    pThis->m_altStyle.options.substrLength = -1;
+    pThis->m_altStyle.options.lineWrap = 0;
+    pThis->m_altStyle.options.useGlobalFontForUnprintableGlyphs = 1;
+    pThis->m_altStyle.options.hideOverflow = 0;
+    (int&)pThis->m_altStyle.options.pipeCharacterBehavior = 0;
+    pThis->m_altStyle.options.keepTrailingWhitespace = 0;
+    __stosb((unsigned char*)(&pThis->m_altStyle.highlight.fontColor.r), 0, 32);
+    pThis->m_altStyle.highlight.startIndex = 0;
+    pThis->m_altStyle.highlight.endIndex = 0;
+    pThis->m_altStyle.dropShadow.shadowColor.r = 0;
+    pThis->m_altStyle.dropShadow.shadowColor.g = 0;
+    pThis->m_altStyle.dropShadow.shadowColor.b = 0;
+    pThis->m_altStyle.dropShadow.shadowColor.a = 200;
+    pThis->m_altStyle.dropShadow.iconTint.r = 0;
+    pThis->m_altStyle.dropShadow.iconTint.g = 0;
+    pThis->m_altStyle.dropShadow.iconTint.b = 0;
+    pThis->m_altStyle.dropShadow.iconTint.a = 255;
+    pThis->m_altStyle.dropShadow.offset.x = 0;
+    pThis->m_altStyle.dropShadow.offset.y = 0;
+    pThis->m_fitToText = 0;
+    pThis->m_useAltStyleIfDoesntFit = 0;
+    pThis->m_truncateWithEllipsis = 0;
+    pThis->n1F7 = 0;
+    pThis->m_keepLastLetter = 0;
+    sub_0000000140339830(&pThis->n200);
+    pThis->n228 = 0;
+    pThis->n22C = 0;
+    return (Object_1415B00B0*)pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001408CD0B0, 0x00000001408CD120

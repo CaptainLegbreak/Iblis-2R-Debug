@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2UI/UISystem.h"
+#include "D2UI/Widgets.h"
 #include "D2Assert.h"
 #include "D2Client/WidgetsPrivate.h"
 
@@ -20,7 +21,6 @@
         return sub_0000000143F6ADB0(&site, message); }() && (__debugbreak(), 0))))
 
 struct D2AssertSite;
-struct D2UIWidgetStrc;
 struct Object_140356B90;
 struct Object_140741AD0;
 struct Object_140892770;
@@ -60,9 +60,9 @@ struct Object_143F6A940_3
 
 
 // 0x0000000143F6A7D0
-void sub_0000000143F6A7D0(void* pArg1)
+void sub_0000000143F6A7D0(ButtonBindingModal* pThis)
 {
-    void* currentSkill = sub_0000000143F4A150(pArg1, (void*)"SkillToRebind");
+    void* currentSkill = sub_0000000143F4A150(pThis, (void*)"SkillToRebind");
 #line 16 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ButtonBindingModal.cpp"
     D2_ASSERT_TEXT_MESSAGE(currentSkill, "currentSkill", "ButtonBindingModal requires a SkillSelectButtonWidget child named SkillToRebind to display the current skill");
     void* pLocal2 = UISystem::GetPropertyStore();
@@ -86,11 +86,11 @@ void sub_0000000143F6A7D0(void* pArg1)
     {
         sub_0000000140892770((Object_140892770*)currentSkill, 0);
     }
-    sub_00000001415F20C0((D2UIWidgetStrc*)pArg1);
+    sub_00000001415F20C0(pThis);
 }
 
 // 0x0000000143F6A940
-void sub_0000000143F6A940(void* pArg1, Object_143F6A940* pArg2)
+void sub_0000000143F6A940(ButtonBindingModal* pThis, Object_143F6A940* pArg2)
 {
     unsigned char nLocal1 = 0;
     Object_143F6A940* pLocal2 = pArg2;
@@ -114,6 +114,6 @@ void sub_0000000143F6A940(void* pArg1, Object_143F6A940* pArg2)
         sub_000000014158F900();
         return;
     }
-    sub_00000001415F1B70(pArg1, pArg2);
+    sub_00000001415F1B70(pThis, pArg2);
 }
 

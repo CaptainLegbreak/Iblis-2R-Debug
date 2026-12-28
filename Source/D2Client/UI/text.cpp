@@ -9,6 +9,7 @@
 #include "D2Common/CmnAccess.h"
 #include "D2UI/UISystem.h"
 #include "D2R/Records.h"
+#include "D2R/StringView.h"
 #include "D2Client/UIPrivate.h"
 
 
@@ -31,7 +32,6 @@ struct Name_1405FBA40;
 struct Object;
 struct Object_140356B90;
 struct Object_1403837F0;
-struct Object_140384160_inF82F0;
 struct Object_140385960;
 struct Object_14040D610;
 struct Object_14040DFB0;
@@ -76,8 +76,6 @@ struct Object_1405F9360_22;
 struct Object_1405F9360_23;
 struct Object_1405F9360_24;
 struct Object_1405F9360_2;
-struct Object_1405F9360_3;
-struct Object_1405F9360_4;
 struct Object_1405F9360_5;
 struct Object_1405F9360_6;
 struct Object_1405F9360_7;
@@ -150,7 +148,6 @@ struct Object_140B19410;
 struct Object_140B19450;
 struct Object_140B19480;
 struct Object_140B194B0;
-struct Object_1416D2380;
 struct Object_143EAB6B0;
 struct Object_143EAB6B0_1;
 struct Object_143EAB6B0_2;
@@ -257,12 +254,6 @@ struct Object
 struct Object_140356B90
 {
     char _unk0x00[0x120];
-};
-struct Object_140384160_inF82F0
-{
-    Object_140384160_inF82F0(void*);   // 0x0000000140384160
-    Object_140384160_inF82F0(const Object_140384160_inF82F0&);
-    void* _unk0x00[2];
 };
 struct Object_14040D610
 {
@@ -435,14 +426,6 @@ struct Object_1405F9360_23
 struct Object_1405F9360_24
 {
     long long _unk0x00[5];
-};
-struct Object_1405F9360_3
-{
-    long long _unk0x00[32];
-};
-struct Object_1405F9360_4
-{
-    unsigned char a00[256];
 };
 struct Object_1405F9360_5
 {
@@ -1102,7 +1085,7 @@ void sub_00000001405F82F0(Object_1405F82F0_5* pArg1)
             }
             else
             {
-                pLocal8 = ((void*(*)(Object_140384160_inF82F0))StrGetStringByKey)(Object_140384160_inF82F0(&pLocal12->n42));
+                pLocal8 = StrGetStringByKey(StringView((const char*)(&pLocal12->n42)));
             }
             break;
         }
@@ -1211,7 +1194,7 @@ void sub_00000001405F82F0(Object_1405F82F0_5* pArg1)
         break;
     }
     case 17:
-        sub_00000001406003C0(*(char(*)[0x132])aLocal7, "%s", ((void*(*)(Object_140384160_inF82F0))StrGetStringByKey)(Object_140384160_inF82F0((void*)"DiabloCloneItemSold")));
+        sub_00000001406003C0(*(char(*)[0x132])aLocal7, "%s", StrGetStringByKey(StringView("DiabloCloneItemSold")));
         break;
     case 18:
     {
@@ -2160,7 +2143,7 @@ void sub_00000001405FBA40(Object_1405FBA40_1* pArg1, int nArg2, int nArg3)
     {
         if (nLocal6 > 0)
         {
-            sub_000000014033E7C0(&tName, 0, ((void*(*)(Object_140384160_inF82F0))StrGetStringByKey)(Object_140384160_inF82F0((void*)"newline")));
+            sub_000000014033E7C0(&tName, 0, StrGetStringByKey(StringView("newline")));
         }
         sub_000000014033E7C0(&tName, 0, pLocal3->p00);
         pLocal3 = (Object_1405FBA40_4*)pLocal3->p08;

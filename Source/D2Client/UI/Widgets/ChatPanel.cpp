@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include "D2Assert.h"
 #include "D2UI/UISystem.h"
+#include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
@@ -13,7 +14,6 @@
 
 struct Buffer;
 struct D2AssertSite;
-struct D2RLoadingStrc;
 struct Group_1408F3A80_11;
 struct Object_14033E540;
 struct Object_140356B90;
@@ -32,10 +32,8 @@ struct Object_1408F26B0_6;
 struct Object_1408F26B0_7;
 struct Object_1408F26B0_8;
 struct Object_1408F26B0_9;
-struct Object_1408F2BF0;
 struct Object_1408F2D70;
 struct Object_1408F2EB0;
-struct Object_1408F38A0;
 struct Object_1408F38A0_1;
 struct Object_1408F38A0_2;
 struct Object_1408F38A0_3;
@@ -45,7 +43,6 @@ struct Object_1408F3A80_2;
 struct Object_1408F3A80_3;
 struct Object_1408F3A80_4;
 struct Object_1408F3A80_5;
-struct Object_1408F3A80_6;
 struct Object_1408F3A80_7;
 struct Object_1408F3A80_8;
 struct Object_1408F4480;
@@ -63,10 +60,7 @@ struct Object_1415D84B0_1;
 struct Object_141603AA0;
 struct Object_141603AA0_1;
 struct Object_141603D20;
-struct Object_143F26680;
-struct Object_143FB35E0;
 struct Owner_00000001413418C0;
-struct Widget;
 struct sub_00000001403C03E0_Pair;
 struct sub_00000001415F2B80_Object;
 
@@ -74,19 +68,6 @@ struct sub_00000001415F2B80_Object;
 struct Buffer
 {
     char _unk0x00[0x28];
-};
-struct D2RLoadingStrc
-{
-    char _unk0x00[0x168];
-    int n168;                               // 0x168
-    Object_143FB35E0* p170;                 // 0x170
-    Object_143F26680* p178;                 // 0x178
-    unsigned char n180;                     // 0x180
-    char _unk0x181[0x7];
-    unsigned char n188;                     // 0x188
-    char _unk0x189[0x27];
-    sub_00000001415FBD30_Object* p1B0;      // 0x1B0
-    unsigned char n1B8;                     // 0x1B8
 };
 struct Object_1408F3A80_4
 {
@@ -149,11 +130,6 @@ struct Object_1408F26B0_9
 {
     char _unk0x00[0x90];
 };
-struct Object_1408F2BF0
-{
-    char _unk0x00[0x170];
-    void* p170;                             // 0x170
-};
 struct Object_1408F2D70
 {
     char _unk0x00[0x170];
@@ -162,13 +138,6 @@ struct Object_1408F2D70
 struct Object_1408F2EB0
 {
     char sz00[257];
-};
-struct Object_1408F38A0
-{
-    char _unk0x00[0x170];
-    void* p170;                         // 0x170
-    void* p178;                         // 0x178
-    int n180;                           // 0x180
 };
 struct Object_1408F38A0_1
 {
@@ -202,11 +171,6 @@ struct Object_1408F3A80_3
 {
     char _unk0x00[0x1];
     unsigned char n01;                  // 0x01
-};
-struct Object_1408F3A80_6
-{
-    char _unk0x00[0x170];
-    void* p170;                         // 0x170
 };
 struct Object_1408F3A80_7
 {
@@ -268,14 +232,6 @@ struct Owner_00000001413418C0
     char _unk0x00[0x170];
     void* p170;                             // 0x170
 };
-struct Widget
-{
-
-
-    void OnMessage(void*);   // 0x00000001415B04B0
-    void Draw_1415B0380();   // 0x00000001415B0380
-    void* GetBoundingRectOfChildren(void*);   // 0x00000001415B0740
-};
 struct sub_00000001403C03E0_Pair
 {
     void* Make(void*);   // 0x00000001403C03E0
@@ -299,24 +255,24 @@ extern char g_000000014998FDC0[];   // 0x000000014998FDC0
 
 
 // 0x00000001408F24B0
-void sub_00000001408F24B0(sub_00000001415F2B80_Object* pArg1)
+void sub_00000001408F24B0(ChatPanel* pThis)
 {
-    pArg1->p170 = sub_000000014082CE60(pArg1, (void*)"InputBox");
+    pThis->m_inputTextbox = sub_000000014082CE60(pThis, (void*)"InputBox");
 #line 30 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChatPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pArg1->p170, "m_inputTextbox", "Missing input widget for chat.");
-    pArg1->p178 = sub_00000001406994F0(pArg1, (void*)"ChannelName");
-    pArg1->n180 = sub_0000000140847840(pArg1->p170);
-    if (pArg1->p178)
+    D2_ASSERT_TEXT_MESSAGE(pThis->m_inputTextbox, "m_inputTextbox", "Missing input widget for chat.");
+    pThis->p178 = sub_00000001406994F0(pThis, (void*)"ChannelName");
+    pThis->n180 = sub_0000000140847840(pThis->m_inputTextbox);
+    if (pThis->p178)
     {
-        int nLocal1 = sub_0000000140847840(pArg1->p178);
-        int nLocal2 = pArg1->n180;
-        pArg1->n180 = nLocal2 + nLocal1;
+        int nLocal1 = sub_0000000140847840(pThis->p178);
+        int nLocal2 = pThis->n180;
+        pThis->n180 = nLocal2 + nLocal1;
     }
-    sub_00000001415B01F0((Object_1415B01F0*)pArg1);
+    sub_00000001415B01F0(pThis);
 }
 
 // 0x00000001408F25B0
-void sub_00000001408F25B0(Owner_00000001413418C0* pArg1)
+void sub_00000001408F25B0(ChatPanel* pThis)
 {
     if (sub_0000000140368D00())
         sub_00000001404035E0(5, 0);
@@ -324,13 +280,13 @@ void sub_00000001408F25B0(Owner_00000001413418C0* pArg1)
     Object_14038FF10* pLocal2 = (Object_14038FF10*)UISystem::GetPanel("BugPanel");
     bool bLocal3 = pLocal1 && sub_000000014038FF10(pLocal1);
     bool bLocal4 = pLocal2 && sub_000000014038FF10(pLocal2);
-    void* pLocal5 = pArg1->p170;
+    void* pLocal5 = pThis->m_inputTextbox;
     sub_0000000141603AD0(pLocal5, !bLocal3 && !bLocal4 ? true : false);
-    Update_1415B02A0((Object_1415B02A0_1*)pArg1);
+    Update_1415B02A0(pThis);
 }
 
 // 0x00000001408F26B0
-void sub_00000001408F26B0(Widget* pArg1, Object_1408F26B0* pArg2)
+void sub_00000001408F26B0(ChatPanel* pThis, Object_1408F26B0* pArg2)
 {
     unsigned char nLocal1 = 1;
     Object_1408F26B0* pLocal2 = pArg2;
@@ -343,7 +299,7 @@ void sub_00000001408F26B0(Widget* pArg1, Object_1408F26B0* pArg2)
         void* pLocal7;
         if ((pLocal7 = &pArg2->n88, sub_00000001403670A0(pLocal7, sub_000000014035B680_Arg(&tLocal5, (void*)"CharacterTyped", (void*)14))) || (pLocal6 = &pArg2->n88, sub_00000001403670A0(pLocal6, sub_000000014035B680_Arg(&tLocal4, (void*)"KeyDown", (void*)7))))
         {
-            sub_00000001408F30D0((Object_1408F30D0_1*)pArg1, (Object_1408F30D0_3*)pArg2);
+            sub_00000001408F30D0(pThis, (Object_1408F30D0_3*)pArg2);
             nLocal1 = 0;
         }
         else
@@ -383,30 +339,30 @@ void sub_00000001408F26B0(Widget* pArg1, Object_1408F26B0* pArg2)
             Object_1408F26B0_9 tLocal17;
             void* pLocal18;
             if (sub_00000001403670A0(pLocal15, sub_000000014035B680_Arg(&tLocal17, (void*)"ChatChannelsMessage", (void*)19)) && (pLocal18 = &pArg2->n88, sub_00000001403670A0(pLocal18, sub_000000014035B680_Arg(&tLocal16, (void*)"ChannelChanged", (void*)14))))
-                sub_00000001408F38A0((Object_1408F38A0*)pArg1);
+                sub_00000001408F38A0(pThis);
         }
     }
     if (nLocal1)
-        pArg1->OnMessage(pArg2);
+        pThis->OnMessage(pArg2);
 }
 
 // 0x00000001408F29B0
-void sub_00000001408F29B0(D2RLoadingStrc* pArg1)
+void sub_00000001408F29B0(ChatPanel* pThis)
 {
     void* pLocal1 = sub_00000001408F4AB0((Object_1408F4AB0*)sub_00000001415BA5F0());
-    pArg1->n168 = (int)((char*)sub_00000001408F4C60(pLocal1) - 1);
+    pThis->n168 = (int)((char*)sub_00000001408F4C60(pLocal1) - 1);
     if (UISystem::GetRenderingToHD())
     {
         Object_141603AA0_1 tLocal2;
-        tLocal2 = *(Object_141603AA0_1*)sub_00000001408F4AD0((*(Object_1408F4AD0**)&pArg1->p170));
+        tLocal2 = *(Object_141603AA0_1*)sub_00000001408F4AD0((*(Object_1408F4AD0**)&pThis->m_inputTextbox));
         void* pLocal3 = sub_000000014158F810();
         int nLocal4 = sub_0000000142A47E70(sub_0000000140451970());
         tLocal2.n04 = sub_00000001408F4A50(pLocal3, nLocal4);
-        Object_1408F4AD0* pLocal5 = (*(Object_1408F4AD0**)&pArg1->p170);
+        Object_1408F4AD0* pLocal5 = (*(Object_1408F4AD0**)&pThis->m_inputTextbox);
         sub_0000000141603AA0((Object_141603AA0*)pLocal5, &tLocal2);
-        if ((*(Object_14069E570**)&pArg1->p178))
+        if ((*(Object_14069E570**)&pThis->p178))
         {
-            Object_14069E570* pLocal6 = (*(Object_14069E570**)&pArg1->p178);
+            Object_14069E570* pLocal6 = (*(Object_14069E570**)&pThis->p178);
             sub_000000014069E570(pLocal6, (Object_14069E570_1*)(&tLocal2));
         }
         Object_140356B90 tLocal7;
@@ -415,12 +371,12 @@ void sub_00000001408F29B0(D2RLoadingStrc* pArg1)
         UISystem::Broadcast(sub_0000000140390D80(pLocal8, pLocal9));
         sub_0000000140356B90(&tLocal7);
     }
-    sub_00000001408F38A0((Object_1408F38A0*)pArg1);
-    OnOpened(pArg1);
+    sub_00000001408F38A0(pThis);
+    OnOpened(pThis);
 }
 
 // 0x00000001408F2BF0
-void sub_00000001408F2BF0(Object_1408F2BF0* pArg1)
+void sub_00000001408F2BF0(ChatPanel* pThis)
 {
     if (UISystem::GetRenderingToHD())
         sub_00000001404035E0(23, 0);
@@ -432,9 +388,9 @@ void sub_00000001408F2BF0(Object_1408F2BF0* pArg1)
         UISystem::Broadcast(sub_0000000140390D80(pLocal3, (void*)"FriendsListPanel"));
         sub_0000000140356B90(&tLocal2);
     }
-    void* pLocal4 = pArg1->p170;
+    void* pLocal4 = pThis->m_inputTextbox;
     sub_00000001416039B0(pLocal4, 1);
-    OnClosed(pArg1);
+    OnClosed(pThis);
 }
 
 // 0x00000001408F2D70
@@ -445,7 +401,7 @@ void sub_00000001408F2D70(Object_1408F2D70* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x00000001408F2EB0
-void sub_00000001408F2EB0(void* pArg1, void* pArg2, void* pArg3)
+void sub_00000001408F2EB0(ChatPanel* pThis, void* pArg2, void* pArg3)
 {
     int nLocal1 = 0;
     while (sub_0000000140363840(pArg2) > nullptr && bcIsWhitespace(*(char*)sub_000000014047EDF0(pArg2)))
@@ -479,11 +435,11 @@ void sub_00000001408F2EB0(void* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x00000001408F38A0
-void sub_00000001408F38A0(Object_1408F38A0* pArg1)
+void sub_00000001408F38A0(ChatPanel* pThis)
 {
-    if (pArg1->p178)
+    if (pThis->p178)
     {
-        void* pLocal1 = pArg1->p178;
+        void* pLocal1 = pThis->p178;
         void* pLocal2 = sub_00000001415BA5F0();
         Object_1408F38A0_1 tLocal4;
         void* pLocal3 = sub_0000000140583050(sub_00000001415BBFC0((Object_14055F7C0*)pLocal2, &tLocal4), (void*)" ");
@@ -491,23 +447,23 @@ void sub_00000001408F38A0(Object_1408F38A0* pArg1)
         ((sub_00000001403C03E0_Pair*)pLocal3)->Make(&tLocal5);
         sub_00000001415D8460((Object_1415D8460_1*)pLocal1, &tLocal5);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal4));
-        void* pLocal6 = pArg1->p178;
+        void* pLocal6 = pThis->p178;
         Object_1408F38A0_3 tLocal7;
         sub_00000001415D84B0((Object_1415D84B0_1*)pLocal6, &tLocal7);
-        void* pLocal8 = pArg1->p178;
-        int nLocal9 = (int)((float)tLocal7.n08 / sub_000000014069E380((Object_14069E330*)pArg1));
+        void* pLocal8 = pThis->p178;
+        int nLocal9 = (int)((float)tLocal7.n08 / sub_000000014069E380((Object_14069E330*)pThis));
         sub_00000001415B0C80((Object_1415B0C80*)pLocal8, nLocal9);
-        void* pLocal10 = pArg1->p170;
-        int nLocal11 = sub_00000001406BBDB0(pArg1->p178) + sub_0000000140847840(pArg1->p178);
+        void* pLocal10 = pThis->m_inputTextbox;
+        int nLocal11 = sub_00000001406BBDB0(pThis->p178) + sub_0000000140847840(pThis->p178);
         sub_00000001415B0BC0((Object_1415B0BC0*)pLocal10, nLocal11);
-        void* pLocal12 = pArg1->p170;
-        int nLocal13 = pArg1->n180 - sub_0000000140847840(pArg1->p178);
+        void* pLocal12 = pThis->m_inputTextbox;
+        int nLocal13 = pThis->n180 - sub_0000000140847840(pThis->p178);
         sub_00000001415B0C80((Object_1415B0C80*)pLocal12, nLocal13);
     }
 }
 
 // 0x00000001408F3A80
-void sub_00000001408F3A80(Object_1408F3A80_6* pArg1, void* pArg2)
+void sub_00000001408F3A80(ChatPanel* pThis, void* pArg2)
 {
     Object_1408F3A80_1* pLocal1 = (Object_1408F3A80_1*)sub_000000014033E540((Object_14033E540*)pArg2, g_0000000145C83470, 0);
     if (pLocal1 != (void*)-1)
@@ -532,9 +488,9 @@ void sub_00000001408F3A80(Object_1408F3A80_6* pArg1, void* pArg2)
         tGroup11.tLocal11.n00 = nLocal4;
         sub_0000000140867C90(&tGroup11.tLocal11.n04, &nLocal8);
         D2Value1414FAA90Strc(&tGroup11.tLocal12, aLocal10);
-        void* pLocal13 = pArg1->p170;
+        void* pLocal13 = pThis->m_inputTextbox;
         sub_0000000141603D20((Object_141603D20*)pLocal13, &tGroup11.tLocal11);
-        void* pLocal14 = pArg1->p170;
+        void* pLocal14 = pThis->m_inputTextbox;
         char aLocal16[40];
         void* pLocal15 = ((void*(*)(void*, void*, void*, void*))substr)(pArg2, aLocal16, 0, pLocal1);
         Object_1408F3A80_7 tLocal17;
@@ -546,7 +502,7 @@ void sub_00000001408F3A80(Object_1408F3A80_6* pArg1, void* pArg2)
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal2));
         return;
     }
-    void* pLocal18 = pArg1->p170;
+    void* pLocal18 = pThis->m_inputTextbox;
     Object_1408F3A80_8 tLocal19;
     ((sub_00000001403C03E0_Pair*)pArg2)->Make(&tLocal19);
     sub_0000000141603830(pLocal18, &tLocal19);
@@ -559,15 +515,15 @@ int sub_00000001408F43F0(void* pArg1)
 }
 
 // 0x00000001408F4480
-void* sub_00000001408F4480(Object_1408F4480* pArg1, void* pArg2, void* pArg3)
+void* sub_00000001408F4480(ChatPanel* pThis, void* pArg2, void* pArg3)
 {
-    sub_00000001415B5BF0(pArg1, pArg2, pArg3);
-    pArg1->p00 = g_0000000145CB6860;
-    pArg1->n168 = 0;
-    pArg1->p170 = nullptr;
-    pArg1->p178 = nullptr;
-    pArg1->n180 = 0;
-    return pArg1;
+    sub_00000001415B5BF0(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_0000000145CB6860;
+    pThis->n168 = 0;
+    pThis->m_inputTextbox = nullptr;
+    pThis->p178 = nullptr;
+    pThis->n180 = 0;
+    return (Object_1408F4480*)pThis;
 }
 
 // 0x00000001408F4520

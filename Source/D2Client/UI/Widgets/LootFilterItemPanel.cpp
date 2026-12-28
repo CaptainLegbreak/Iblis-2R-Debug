@@ -3,47 +3,27 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Client/WidgetsPrivate.h"
+#include "D2UI/Widgets.h"
 
 
-struct D2RLoadingStrc;
 struct D2UIWidgetStrc;
 struct Interface_143F26AA0;
 struct Object_143F26680;
-struct Object_143F26740;
 struct Object_143F26740_1;
 struct Object_143F267B0;
 struct Object_143F267B0_1;
-struct Object_143F269F0;
-struct Object_143F26A40;
-struct Object_143F26AA0;
 struct Object_143F26AF0;
 struct Object_143F26AF0_1;
 struct Object_143F26AF0_2;
-struct Object_143F26AF0_3;
 struct Object_143F26C20;
 struct Object_143F26C20_1;
 struct Object_143F26C20_2;
-struct Object_143F26C20_3;
 struct Object_143F270B0;
 struct Object_143FB35E0;
 struct Object_143FB4320_1;
 struct Unk_1414ABC60;
-struct Widget;
 
 
-struct D2RLoadingStrc
-{
-    char _unk0x00[0x168];
-    int n168;                               // 0x168
-    Object_143FB35E0* p170;                 // 0x170
-    Object_143F26680* p178;                 // 0x178
-    unsigned char n180;                     // 0x180
-    char _unk0x181[0x7];
-    unsigned char n188;                     // 0x188
-    char _unk0x189[0x27];
-    sub_00000001415FBD30_Object* p1B0;      // 0x1B0
-    unsigned char n1B8;                     // 0x1B8
-};
 struct Interface_143F26AA0
 {
     virtual void vf0();
@@ -100,12 +80,6 @@ struct Object_143F26680
     virtual void Slot23();
     virtual void Slot24();
 };
-struct Object_143F26740
-{
-    char _unk0x00[0x170];
-    void* p170;                             // 0x170
-    Object_143F26740_1* p178;               // 0x178
-};
 struct Object_143F26740_1
 {
     virtual void Slot0();
@@ -141,21 +115,6 @@ struct Object_143F267B0_1
 {
     char _unk0x00[0x90];
 };
-struct Object_143F269F0
-{
-    char _unk0x00[0x170];
-    void* p170;                         // 0x170
-};
-struct Object_143F26A40
-{
-    char _unk0x00[0x170];
-    void* p170;                         // 0x170
-};
-struct Object_143F26AA0
-{
-    char _unk0x00[0x178];
-    void* p178;                         // 0x178
-};
 struct Object_143F26AF0
 {
     char _unk0x00[0x88];
@@ -170,11 +129,6 @@ struct Object_143F26AF0_2
     unsigned short n00;                 // 0x00
     unsigned char n02;                  // 0x02
 };
-struct Object_143F26AF0_3
-{
-    char _unk0x00[0x178];
-    void* p178;                         // 0x178
-};
 struct Object_143F26C20
 {
     char _unk0x00[0x88];
@@ -188,11 +142,6 @@ struct Object_143F26C20_2
 {
     char _unk0x00[0x10];
     int n10;                                // 0x10
-};
-struct Object_143F26C20_3
-{
-    char _unk0x00[0x178];
-    void* p178;                             // 0x178
 };
 struct Object_143F270B0
 {
@@ -210,14 +159,6 @@ struct Unk_1414ABC60
     char _unk0x000[0x178];
     void* pChild;                                    // +0x178
 };
-struct Widget
-{
-
-
-    void OnMessage(void*);   // 0x00000001415B04B0
-    void Draw_1415B0380();   // 0x00000001415B0380
-    void* GetBoundingRectOfChildren(void*);   // 0x00000001415B0740
-};
 
 extern char g_00000001489C04F0[];   // 0x00000001489C04F0
 
@@ -226,49 +167,49 @@ extern char g_00000001489C04F0[];   // 0x00000001489C04F0
 
 
 // 0x0000000143F26680
-void sub_0000000143F26680(D2RLoadingStrc* pArg1)
+void sub_0000000143F26680(LootFilterItemPanel* pThis)
 {
-    OnOpened(pArg1);
-    if (pArg1->p170 && pArg1->p178)
+    OnOpened(pThis);
+    if ((Object_143FB35E0*)pThis->p170 && (Object_143F26680*)pThis->p178)
     {
-        Object_143FB35E0* pLocal1 = pArg1->p170;
-        int nLocal2 = sub_0000000143F27400(pArg1->p178);
+        Object_143FB35E0* pLocal1 = (Object_143FB35E0*)pThis->p170;
+        int nLocal2 = sub_0000000143F27400((Object_143F26680*)pThis->p178);
         sub_0000000143FB35E0(pLocal1, nLocal2);
-        if (pArg1->n180)
+        if (pThis->n180)
         {
-            pArg1->p178->Slot24();
-            pArg1->n180 = 0;
+            ((Object_143F26680*)pThis->p178)->Slot24();
+            pThis->n180 = 0;
         }
     }
 }
 
 // 0x0000000143F26740
-void sub_0000000143F26740(Object_143F26740* pArg1)
+void sub_0000000143F26740(LootFilterItemPanel* pThis)
 {
-    OnClosed(pArg1);
-    if (pArg1->p170)
-        sub_0000000143FB4820((Object_143FB4820*)(pArg1->p170));
-    if (pArg1->p178)
-        pArg1->p178->Slot23();
+    OnClosed(pThis);
+    if (pThis->p170)
+        sub_0000000143FB4820((Object_143FB4820*)(pThis->p170));
+    if ((Object_143F26740_1*)pThis->p178)
+        ((Object_143F26740_1*)pThis->p178)->Slot23();
 }
 
 // 0x0000000143F267B0
-void sub_0000000143F267B0(Widget* pArg1, void* pArg2)
+void sub_0000000143F267B0(LootFilterItemPanel* pThis, void* pArg2)
 {
     bool bLocal1 = false;
     void* pLocal2 = pArg2;
     Object_143F267B0 tLocal3;
     if (sub_00000001403670A0(pLocal2, sub_000000014035B680_Arg(&tLocal3, (void*)"LootFilterItemPanelMessage", (void*)26)))
-        bLocal1 = sub_0000000143F26AF0((Object_143F26AF0_3*)pArg1, (Object_143F26AF0*)pArg2);
+        bLocal1 = sub_0000000143F26AF0(pThis, (Object_143F26AF0*)pArg2);
     else
     {
         void* pLocal4 = pArg2;
         Object_143F267B0_1 tLocal5;
         if (sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal5, (void*)"InputMessage", (void*)12)))
-            bLocal1 = sub_0000000143F26C20((Object_143F26C20_3*)pArg1, (Object_143F26C20*)pArg2);
+            bLocal1 = sub_0000000143F26C20(pThis, (Object_143F26C20*)pArg2);
     }
     if (!bLocal1)
-        pArg1->OnMessage(pArg2);
+        pThis->OnMessage(pArg2);
 }
 
 // 0x0000000143F269B0
@@ -282,57 +223,57 @@ void sub_0000000143F269B0(Unk_1414ABC60* pThis)
 }
 
 // 0x0000000143F269F0
-bool sub_0000000143F269F0(Object_143F269F0* pArg1, unsigned short nArg2)
+bool sub_0000000143F269F0(LootFilterItemPanel* pThis, unsigned short nArg2)
 {
-    if (pArg1->p170)
+    if (pThis->p170)
     {
-        void* pLocal1 = pArg1->p170;
+        void* pLocal1 = pThis->p170;
         return sub_0000000143FB4320((Object_143FB4320_1*)pLocal1, nArg2);
     }
 }
 
 // 0x0000000143F26A40
-void sub_0000000143F26A40(Object_143F26A40* pArg1, unsigned short nArg2, unsigned char nArg3)
+void sub_0000000143F26A40(LootFilterItemPanel* pThis, unsigned short nArg2, unsigned char nArg3)
 {
-    if (pArg1->p170)
+    if (pThis->p170)
     {
-        void* pLocal1 = pArg1->p170;
+        void* pLocal1 = pThis->p170;
         sub_0000000143FB4580((Object_143FB4580_1*)pLocal1, nArg2, nArg3);
     }
 }
 
 // 0x0000000143F26AA0
-void sub_0000000143F26AA0(Object_143F26AA0* pArg1)
+void sub_0000000143F26AA0(LootFilterItemPanel* pThis)
 {
-    if (pArg1->p178)
+    if (pThis->p178)
     {
-        ((Interface_143F26AA0*)pArg1->p178)->vf24();
+        ((Interface_143F26AA0*)pThis->p178)->vf24();
     }
 }
 
 // 0x0000000143F26AF0
-bool sub_0000000143F26AF0(Object_143F26AF0_3* pArg1, Object_143F26AF0* pArg2)
+bool sub_0000000143F26AF0(LootFilterItemPanel* pThis, Object_143F26AF0* pArg2)
 {
     unsigned char nLocal1 = 1;
     switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
     {
     case 9099412338608476477:
-        sub_0000000143F269F0((Object_143F269F0*)pArg1, ((Object_143F26AF0_1*)sub_0000000143EEB580(pArg2))->n00);
+        sub_0000000143F269F0(pThis, ((Object_143F26AF0_1*)sub_0000000143EEB580(pArg2))->n00);
         break;
     case -7354946873583695885:
     {
         Object_143F26AF0_2* pLocal2 = (Object_143F26AF0_2*)sub_0000000143F27050(pArg2);
-        sub_0000000143F26A40((Object_143F26A40*)pArg1, pLocal2->n00, pLocal2->n02);
+        sub_0000000143F26A40(pThis, pLocal2->n00, pLocal2->n02);
         break;
     }
     case 7449768368259142236:
-        sub_0000000143F26AA0((Object_143F26AA0*)pArg1);
+        sub_0000000143F26AA0(pThis);
         break;
     case 223904635160278315:
     {
-        if (pArg1->p178)
+        if (pThis->p178)
         {
-            void* pLocal3 = pArg1->p178;
+            void* pLocal3 = pThis->p178;
             int nLocal4 = ((Object_143F26AF0_1*)sub_0000000143EEB580(pArg2))->n00;
             sub_00000001416872D0(pLocal3, nLocal4, 0, 2);
         }
@@ -347,15 +288,15 @@ bool sub_0000000143F26AF0(Object_143F26AF0_3* pArg1, Object_143F26AF0* pArg2)
 }
 
 // 0x0000000143F26C20
-bool sub_0000000143F26C20(Object_143F26C20_3* pArg1, Object_143F26C20* pArg2)
+bool sub_0000000143F26C20(LootFilterItemPanel* pThis, Object_143F26C20* pArg2)
 {
     bool bLocal1 = false;
     void* pLocal2 = &pArg2->n88;
     Object_143F26C20_1 tLocal3;
     Object_143F26C20_2* pLocal4;
-    if (sub_00000001403670A0(pLocal2, sub_000000014035B680_Arg(&tLocal3, (void*)"ControllerActionBegin", (void*)21)) && sub_00000001415B5DE0(pArg1) && (pLocal4 = (Object_143F26C20_2*)sub_0000000140699530(pArg2))->n10 == 22 && pArg1->p178)
+    if (sub_00000001403670A0(pLocal2, sub_000000014035B680_Arg(&tLocal3, (void*)"ControllerActionBegin", (void*)21)) && sub_00000001415B5DE0(pThis) && (pLocal4 = (Object_143F26C20_2*)sub_0000000140699530(pArg2))->n10 == 22 && pThis->p178)
     {
-        void* pLocal5 = pArg1->p178;
+        void* pLocal5 = pThis->p178;
         sub_00000001416872D0(pLocal5, 1, 0, 2);
         sub_000000014158F900();
         bLocal1 = true;
@@ -364,16 +305,16 @@ bool sub_0000000143F26C20(Object_143F26C20_3* pArg1, Object_143F26C20* pArg2)
 }
 
 // 0x0000000143F270B0
-void* sub_0000000143F270B0(Object_143F270B0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F270B0(LootFilterItemPanel* pThis, void* pArg2, void* pArg3)
 {
-    sub_00000001415B5BF0(pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489C04F0;
-    pArg1->p168 = nullptr;
-    pArg1->p170 = nullptr;
-    pArg1->p178 = nullptr;
-    pArg1->n180 = 1;
-    pArg1->n8D = 1;
-    return pArg1;
+    sub_00000001415B5BF0(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_00000001489C04F0;
+    pThis->p168 = nullptr;
+    pThis->p170 = nullptr;
+    pThis->p178 = nullptr;
+    pThis->n180 = 1;
+    pThis->n8D = 1;
+    return (Object_143F270B0*)pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F26560

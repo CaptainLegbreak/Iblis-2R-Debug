@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include "D2Assert.h"
 #include "D2UI/UISystem.h"
+#include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
@@ -17,12 +18,9 @@ struct Object_140356B90;
 struct Object_14069E330;
 struct Object_14069E520;
 struct Object_1407447A0;
-struct Object_1408DA6F0;
-struct Object_1408DA7A0;
 struct Object_1408DA890;
 struct Object_1408DA890_1;
 struct Object_1408DA890_2;
-struct Object_1408DA890_3;
 struct Object_1408DA890_4;
 struct Object_1408DA890_5;
 struct Object_1408DA890_6;
@@ -43,12 +41,10 @@ struct Object_1408DBA40;
 struct Object_1408DBB10;
 struct Object_1408DBD00;
 struct Object_1408DC030;
-struct Object_1415B00B0;
 struct Object_1415B0C20;
 struct Object_1415D8460_1;
 struct Object_1415E7330;
 struct Object_1416171B0;
-struct Owner_00000001413418C0;
 struct Unk_14113A160;
 
 
@@ -88,23 +84,6 @@ struct Interface_1408DB490
     virtual void vf13();
     virtual float vf14(int);
 };
-struct Object_1408DA6F0
-{
-    char _unk0x00[0xD4];
-    float fD4;                              // 0xD4
-    char _unk0xD8[0x120];
-    int n1F8;                               // 0x1F8
-    char _unk0x1FC[0x14];
-    void* p210;                             // 0x210
-};
-struct Object_1408DA7A0
-{
-    char _unk0x00[0x1F8];
-    int n1F8;                           // 0x1F8
-    int n1FC;                           // 0x1FC
-    void* p200;                         // 0x200
-    float f208;                         // 0x208
-};
 struct Object_1408DA890
 {
     char _unk0x00[0x88];
@@ -118,13 +97,6 @@ struct Object_1408DA890_2
 {
     char _unk0x00[0x10];
     int n10;                                // 0x10
-};
-struct Object_1408DA890_3
-{
-    char _unk0x00[0x200];
-    long long n200;                         // 0x200
-    char _unk0x208[0x4];
-    unsigned char n20C;                     // 0x20C
 };
 struct Object_1408DA890_4
 {
@@ -280,36 +252,36 @@ extern char g_0000000145CB4DF0[];   // 0x0000000145CB4DF0
 
 
 // 0x00000001408DA6F0
-void sub_00000001408DA6F0(Object_1408DA6F0* pArg1)
+void sub_00000001408DA6F0(ScrollingSpeechWidget* pThis)
 {
-    sub_0000000141614FA0(pArg1);
+    sub_0000000141614FA0(pThis);
 #line 44 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ScrollingSpeechWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(0.0f > pArg1->fD4, "m_defaultScrollRate < 0", "The scroll rate is expected to be negative.");
-    void* pLocal1 = sub_000000014069D660(pArg1, (void*)"ScrollingText");
-    pArg1->p210 = pLocal1;
+    D2_ASSERT_TEXT_MESSAGE(0.0f > pThis->m_defaultScrollRate, "m_defaultScrollRate < 0", "The scroll rate is expected to be negative.");
+    void* pLocal1 = sub_000000014069D660(pThis, (void*)"ScrollingText");
+    pThis->p210 = pLocal1;
     if (pLocal1)
-        pArg1->n1F8 = sub_000000014069E540(pArg1->p210);
+        pThis->n1F8 = sub_000000014069E540(pThis->p210);
 }
 
 // 0x00000001408DA7A0
-void sub_00000001408DA7A0(Object_1408DA7A0* pArg1)
+void sub_00000001408DA7A0(ScrollingSpeechWidget* pThis)
 {
     if (!g_0000000149E90474)
     {
         long long nNow = TIME_GetNanoseconds();
-        int nLocal1 = (int)(pArg1->f208 * (float)(unsigned long long)(nNow - (long long)pArg1->p200) / 1e+09f);
-        float fLocal2 = (float)nLocal1 / (float)(pArg1->n1FC - pArg1->n1F8);
-        sub_00000001408DB440((Object_1408DB440*)pArg1, fLocal2);
+        int nLocal1 = (int)(pThis->f208 * (float)(unsigned long long)(nNow - (long long)pThis->p200) / 1e+09f);
+        float fLocal2 = (float)nLocal1 / (float)(pThis->n1FC - pThis->n1F8);
+        sub_00000001408DB440((Object_1408DB440*)pThis, fLocal2);
         if (fLocal2 >= 1.0f)
         {
-            sub_00000001408DB240((Object_1408DB240*)pArg1);
+            sub_00000001408DB240((Object_1408DB240*)pThis);
         }
     }
-    sub_00000001416150B0((Owner_00000001413418C0*)pArg1);
+    sub_00000001416150B0(pThis);
 }
 
 // 0x00000001408DA890
-void sub_00000001408DA890(Object_1408DA890_3* pArg1, Object_1408DA890* pArg2)
+void sub_00000001408DA890(ScrollingSpeechWidget* pThis, Object_1408DA890* pArg2)
 {
     Object_1408DA890* pLocal1 = pArg2;
     Object_1408DA890_1 tLocal2;
@@ -328,7 +300,7 @@ void sub_00000001408DA890(Object_1408DA890_3* pArg1, Object_1408DA890* pArg2)
         case 0xBDF8DAFF2E44666FULL:
             if (!sub_000000014158EA50())
             {
-                sub_00000001408DB240((Object_1408DB240*)pArg1);
+                sub_00000001408DB240((Object_1408DB240*)pThis);
                 nLocal3 = 1;
             }
             break;
@@ -339,7 +311,7 @@ void sub_00000001408DA890(Object_1408DA890_3* pArg1, Object_1408DA890* pArg2)
                 bool bLocal7 = pLocal4->n10 == CmdTblGetCmd(58, 1) || pLocal4->n10 == CmdTblGetCmd(58, 0);
                 if (!bLocal6 && !bLocal7 && !sub_000000014158EA50())
                 {
-                    sub_00000001408DB240((Object_1408DB240*)pArg1);
+                    sub_00000001408DB240((Object_1408DB240*)pThis);
                     nLocal3 = 1;
                 }
             }
@@ -349,11 +321,11 @@ void sub_00000001408DA890(Object_1408DA890_3* pArg1, Object_1408DA890* pArg2)
             {
             case 0:
             case 23:
-                sub_00000001408DB240((Object_1408DB240*)pArg1);
+                sub_00000001408DB240((Object_1408DB240*)pThis);
                 nLocal3 = 1;
                 break;
             case 9:
-                sub_00000001408DB240((Object_1408DB240*)pArg1);
+                sub_00000001408DB240((Object_1408DB240*)pThis);
                 break;
             default:
                 if (!sub_00000001404D5070(pLocal4, 58))
@@ -370,7 +342,7 @@ void sub_00000001408DA890(Object_1408DA890_3* pArg1, Object_1408DA890* pArg2)
     void* pLocal11;
     if (sub_00000001403670A0(pLocal8, sub_000000014035B680_Arg(&tLocal10, (void*)"ScrollController", (void*)16)) && (pLocal11 = &pArg2->n88, sub_00000001403670A0(pLocal11, sub_000000014035B680_Arg(&tLocal9, (void*)"ManualScrollInput", (void*)17))))
     {
-        sub_00000001408DB490(pArg1);
+        sub_00000001408DB490(pThis);
         return;
     }
     Object_1408DA890* pLocal12 = pArg2;
@@ -379,10 +351,10 @@ void sub_00000001408DA890(Object_1408DA890_3* pArg1, Object_1408DA890* pArg2)
     Object_1408DA890_8 tLocal15;
     void* pLocal16;
     void* pLocal17;
-    if (sub_00000001403670A0(pLocal12, sub_000000014035B680_Arg(&tLocal15, (void*)"SystemMessage", (void*)13)) && ((pLocal17 = &pArg2->n88, sub_00000001403670A0(pLocal17, sub_000000014035B680_Arg(&tLocal14, (void*)"RenderingToHDChanged", (void*)20))) || (pLocal16 = &pArg2->n88, sub_00000001403670A0(pLocal16, sub_000000014035B680_Arg(&tLocal13, (void*)"InputMethodChanged", (void*)18)))) && pArg1->n20C)
+    if (sub_00000001403670A0(pLocal12, sub_000000014035B680_Arg(&tLocal15, (void*)"SystemMessage", (void*)13)) && ((pLocal17 = &pArg2->n88, sub_00000001403670A0(pLocal17, sub_000000014035B680_Arg(&tLocal14, (void*)"RenderingToHDChanged", (void*)20))) || (pLocal16 = &pArg2->n88, sub_00000001403670A0(pLocal16, sub_000000014035B680_Arg(&tLocal13, (void*)"InputMethodChanged", (void*)18)))) && pThis->n20C)
     {
         unsigned long long nLocal18 = TIME_GetNanoseconds();
-        long long nLocal19 = nLocal18 - pArg1->n200;
+        long long nLocal19 = nLocal18 - (long long&)pThis->p200;
         sub_00000001405FE5F0(g_0000000149E90460, &nLocal19);
     }
 }
@@ -502,65 +474,65 @@ void sub_00000001408DB440(Object_1408DB440* pArg1, float fArg2)
 }
 
 // 0x00000001408DB490
-void sub_00000001408DB490(void* pArg1)
+void sub_00000001408DB490(ScrollingSpeechWidget* pThis)
 {
-    g_0000000149E90470 = ((Interface_1408DB490*)pArg1)->vf14(0);
+    g_0000000149E90470 = ((Interface_1408DB490*)pThis)->vf14(0);
     g_0000000149E90474 = 1;
 }
 
 // 0x00000001408DB9E0
-void* sub_00000001408DB9E0(Object_1408DB9E0* pArg1, void* pArg2, void* pArg3)
+void* sub_00000001408DB9E0(ClipViewWidget* pThis, void* pArg2, void* pArg3)
 {
-    Base_14064A530((Object_1415B00B0*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_0000000145CB4CB0;
-    pArg1->n88 = 1;
-    return pArg1;
+    Base_14064A530(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_0000000145CB4CB0;
+    pThis->m_clipMouseInput = 1;
+    return (Object_1408DB9E0*)pThis;
 }
 
 // 0x00000001408DBA40
-void* sub_00000001408DBA40(Object_1408DBA40* pArg1, void* pArg2, void* pArg3)
+void* sub_00000001408DBA40(ScrollViewWidget* pThis, void* pArg2, void* pArg3)
 {
-    sub_00000001408DB9E0((Object_1408DB9E0*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_0000000145CB4D30;
-    pArg1->p90 = nullptr;
-    sub_0000000140339830(&pArg1->n98);
-    pArg1->pC0 = nullptr;
-    pArg1->nC8 = 0;
-    pArg1->nC9 = 0;
-    pArg1->fCC = 0.2f;
-    return pArg1;
+    sub_00000001408DB9E0(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_0000000145CB4D30;
+    pThis->p90 = nullptr;
+    sub_0000000140339830(&pThis->m_scrollControllerName.pData);
+    pThis->pC0 = nullptr;
+    pThis->m_growsBottomUp = 0;
+    pThis->m_clipChildrenDraw = 0;
+    pThis->m_offViewSelectionOffset = 0.2f;
+    return (Object_1408DBA40*)pThis;
 }
 
 // 0x00000001408DBB10
-void* sub_00000001408DBB10(Object_1408DBB10* pArg1, void* pArg2, void* pArg3)
+void* sub_00000001408DBB10(ScrollingSpeechWidget* pThis, void* pArg2, void* pArg3)
 {
-    sub_00000001408DBA40((Object_1408DBA40*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_0000000145CB4DF0;
-    pArg1->fD0 = -0.5f;
-    pArg1->fD4 = -23.0f;
-    sub_0000000140385CB0(&pArg1->nD8);
-    pArg1->n1F8 = 0;
-    pArg1->n1FC = 0;
-    pArg1->p200 = nullptr;
-    pArg1->f208 = 0.0f;
-    pArg1->n20C = 0;
-    pArg1->p210 = nullptr;
-    return pArg1;
+    sub_00000001408DBA40(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_0000000145CB4DF0;
+    pThis->m_scrollRate = -0.5f;
+    pThis->m_defaultScrollRate = -23.0f;
+    sub_0000000140385CB0(&pThis->m_onSpeechOverMessage);
+    pThis->n1F8 = 0;
+    pThis->n1FC = 0;
+    pThis->p200 = nullptr;
+    pThis->f208 = 0.0f;
+    pThis->n20C = 0;
+    pThis->p210 = nullptr;
+    return (Object_1408DBB10*)pThis;
 }
 
 // 0x00000001408DBCB0
-void sub_00000001408DBCB0(Unk_14113A160* pThis)
+void sub_00000001408DBCB0(ScrollViewWidget* pThis)
 {
-    pThis->pVtable = &(*(const void* const*)g_0000000145CB4D30);
+    (const void*&)pThis->pVTable = &(*(const void* const*)g_0000000145CB4D30);
     FreeBuffer(reinterpret_cast<char*>(pThis) + 0x98);
     sub_00000001408DBC80(pThis);
 }
 
 // 0x00000001408DBD00
-float sub_00000001408DBD00(Object_1408DBD00* pArg1)
+float sub_00000001408DBD00(ScrollingSpeechWidget* pThis)
 {
-    sub_0000000140356B90((Object_140356B90*)(&pArg1->nD8));
-    return ((float(*)(void*))sub_00000001408DBCB0)(pArg1);
+    sub_0000000140356B90((Object_140356B90*)(&pThis->m_onSpeechOverMessage));
+    return ((float(*)(void*))sub_00000001408DBCB0)((Object_1408DBD00*)pThis);
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001408DBE60, 0x00000001408DBED0

@@ -5,7 +5,9 @@
 #include "D2Assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2UI/UISystem.h"
+#include "D2UI/Widgets.h"
 #include "D2R/Records.h"
+#include "D2R/StringView.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
@@ -32,7 +34,6 @@ struct InventoryItemManager;
 struct LootFilterString;
 struct Object_14033E540;
 struct Object_140357790_1;
-struct Object_140384160_in8EAF0;
 struct Object_140385240;
 struct Object_14038FF10;
 struct Object_1403916E0_1;
@@ -42,7 +43,6 @@ struct Object_14041E570_1;
 struct Object_14041E570_in8E5E0;
 struct Object_14041E630;
 struct Object_14041E630_1;
-struct Object_140551BD0_1;
 struct Object_14055F7C0;
 struct Object_140735120;
 struct Object_14088DB70;
@@ -56,7 +56,6 @@ struct Object_14088E200;
 struct Object_14088E5E0;
 struct Object_14088E5E0_1;
 struct Object_14088E5E0_2;
-struct Object_14088E5E0_3;
 struct Object_14088E5E0_4;
 struct Object_14088E5E0_5;
 struct Object_14088E5E0_6;
@@ -80,24 +79,8 @@ struct Object_14088EAF0_8;
 struct Object_14088EAF0_9;
 struct Object_14088F0B0;
 struct Object_14088F0B0_1;
-struct Object_14088F0B0_2;
 struct Object_14088F7E0;
 struct Object_14088FA20;
-struct Object_14088FA20_10;
-struct Object_14088FA20_11;
-struct Object_14088FA20_12;
-struct Object_14088FA20_13;
-struct Object_14088FA20_14;
-struct Object_14088FA20_15;
-struct Object_14088FA20_16;
-struct Object_14088FA20_1;
-struct Object_14088FA20_2;
-struct Object_14088FA20_3;
-struct Object_14088FA20_4;
-struct Object_14088FA20_5;
-struct Object_14088FA20_6;
-struct Object_14088FA20_7;
-struct Object_14088FA20_8;
 struct Object_14088FA20_9;
 struct Object_140890770;
 struct Object_140890770_1;
@@ -317,12 +300,6 @@ struct LootFilterString
 {
     char _unk0x00[0x28];
 };
-struct Object_140384160_in8EAF0
-{
-    Object_140384160_in8EAF0(void*);   // 0x0000000140384160
-    Object_140384160_in8EAF0(const Object_140384160_in8EAF0&);
-    void* _unk0x00[2];
-};
 struct Object_14040DD50
 {
     char _unk0x00[0x10];
@@ -430,11 +407,6 @@ struct Object_14088E5E0_2
 {
     char _unk0x00[0x18];
 };
-struct Object_14088E5E0_3
-{
-    char _unk0x00[0x5A8];
-    unsigned char n5A8;                     // 0x5A8
-};
 struct Object_14088E5E0_4
 {
     char _unk0x00[0x4];
@@ -537,11 +509,6 @@ struct Object_14088F0B0_1
 {
     long long _unk0x00[128];
 };
-struct Object_14088F0B0_2
-{
-    char _unk0x00[0x5C0];
-    int n5C0;                           // 0x5C0
-};
 struct Object_14088F7E0
 {
     virtual void Slot0();
@@ -614,66 +581,6 @@ struct Object_14088FA20
     virtual void Slot34();
     virtual void Slot35();
     virtual bool Slot36();
-};
-struct Object_14088FA20_1
-{
-    void* _unk0x00[2];
-};
-struct Object_14088FA20_10
-{
-    void* _unk0x00[2];
-};
-struct Object_14088FA20_11
-{
-    void* _unk0x00[2];
-};
-struct Object_14088FA20_12
-{
-    void* _unk0x00[2];
-};
-struct Object_14088FA20_13
-{
-    void* _unk0x00[2];
-};
-struct Object_14088FA20_14
-{
-    void* _unk0x00[2];
-};
-struct Object_14088FA20_15
-{
-    void* _unk0x00[2];
-};
-struct Object_14088FA20_16
-{
-    void* _unk0x00[2];
-};
-struct Object_14088FA20_2
-{
-    void* _unk0x00[2];
-};
-struct Object_14088FA20_3
-{
-    void* _unk0x00[2];
-};
-struct Object_14088FA20_4
-{
-    void* _unk0x00[2];
-};
-struct Object_14088FA20_5
-{
-    void* _unk0x00[2];
-};
-struct Object_14088FA20_6
-{
-    void* _unk0x00[2];
-};
-struct Object_14088FA20_7
-{
-    void* _unk0x00[2];
-};
-struct Object_14088FA20_8
-{
-    void* _unk0x00[2];
 };
 struct Object_14088FA20_9
 {
@@ -940,29 +847,29 @@ void* sub_000000014088DC80(Object_14088DC80_2* pArg1, Object_14088DC80_3* pArg2)
 }
 
 // 0x000000014088DEA0
-void sub_000000014088DEA0(sub_00000001408BAB60_Object* pArg1)
+void sub_000000014088DEA0(InventoryItemWidget* pThis)
 {
-    sub_0000000140744810(pArg1);
-    pArg1->Slot30();
+    sub_0000000140744810(pThis);
+    ((sub_00000001408BAB60_Object*)pThis)->Slot30();
 }
 
 // 0x000000014088DEE0
-bool sub_000000014088DEE0(void* pArg1)
+bool sub_000000014088DEE0(InventoryItemWidget* pThis)
 {
-    bool bLocal1 = sub_0000000140744780((Object_140744780*)pArg1);
+    bool bLocal1 = sub_0000000140744780(pThis);
     if (sub_0000000140336790())
         bLocal1 = bLocal1 && !sub_00000001408AD040();
     return bLocal1;
 }
 
 // 0x000000014088DF50
-void sub_000000014088DF50(Object_14088DF50* pArg1)
+void sub_000000014088DF50(InventoryItemWidget* pThis)
 {
     Handler_1406013D0* pLocal1 = (Handler_1406013D0*)sub_00000001406B4530();
     if (pLocal1)
     {
         StringView_1406013D0 tLocal2;
-        pArg1->Slot34(&tLocal2);
+        ((Object_14088DF50*)pThis)->Slot34(&tLocal2);
         if (!sub_00000001403975D0(&tLocal2))
         {
             PropertyStore* pLocal3;
@@ -970,7 +877,7 @@ void sub_000000014088DF50(Object_14088DF50* pArg1)
             {
                 StringView_1406013D0 tLocal4;
                 unsigned char nLocal5;
-                ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal4, (void const*)((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"itemLinkTooltipController")), (unsigned long long)sub_0000000140335370(&nLocal5));
+                ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal4, (void const*)StrGetStringByKey(StringView("itemLinkTooltipController")), (unsigned long long)sub_0000000140335370(&nLocal5));
                 sub_00000001415DE3C0(pLocal1, 0, (StringView_1406013D0 const*)(&tLocal4));
                 ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal4));
             }
@@ -982,14 +889,14 @@ void sub_000000014088DF50(Object_14088DF50* pArg1)
         if (!GetItemInCursor() || sub_0000000140698380())
         {
             StringView_1406013D0 tLocal6;
-            sub_000000014088FA20((Object_14088FA20*)pArg1, &tLocal6);
+            sub_000000014088FA20(pThis, &tLocal6);
             PropertyStore* pLocal7;
             if (!sub_00000001403975D0(&tLocal6) && !(pLocal7 = UISystem::GetPropertyStore(), sub_000000014040C970(pLocal7, (void*)0x182055E62062653)))
                 sub_00000001415DE3C0(pLocal1, 1, (StringView_1406013D0 const*)(&tLocal6));
             else
                 sub_00000001415DE6A0(pLocal1, 1);
             StringView_1406013D0 tLocal8;
-            sub_0000000140890770(pArg1, &tLocal8);
+            sub_0000000140890770(pThis, &tLocal8);
             StringView_1406013D0* pLocal9 = &tLocal8;
             if (!sub_00000001403975D0(pLocal9))
                 sub_00000001415DE3C0(pLocal1, 2, (StringView_1406013D0 const*)pLocal9);
@@ -1003,7 +910,7 @@ void sub_000000014088DF50(Object_14088DF50* pArg1)
 }
 
 // 0x000000014088E1A0
-void sub_000000014088E1A0(void* pArg1)
+void sub_000000014088E1A0(InventoryItemWidget* pThis)
 {
     void* pLocal1 = sub_00000001406B4530();
     if (pLocal1)
@@ -1026,13 +933,13 @@ void* sub_000000014088E200(Interface_14088E200* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x000000014088E4E0
-void* sub_000000014088E4E0(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
+void* sub_000000014088E4E0(InventoryItemWidget* pThis, void* pArg2, void* pArg3, void* pArg4)
 {
     Object_14041E630_1 tLocal1;
-    sub_000000014069E3F0(pArg1, &tLocal1);
+    sub_000000014069E3F0(pThis, &tLocal1);
     void* pLocal2 = sub_00000001403916E0((Object_1403916E0_1*)(&pArg3));
     void* pLocal3;
-    void* pLocal4 = sub_000000014041CDC0(&pLocal2, sub_0000000140892700(pArg1, &pLocal3));
+    void* pLocal4 = sub_000000014041CDC0(&pLocal2, sub_0000000140892700(pThis, &pLocal3));
     void* pLocal5 = sub_000000014040F410(&pLocal4);
     void* pLocal6;
     void* pLocal7 = sub_0000000140357670(sub_000000014041E630(&tLocal1, (Object_14041E630*)(&pLocal6)), &pLocal5);
@@ -1044,7 +951,7 @@ void* sub_000000014088E4E0(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
 }
 
 // 0x000000014088E5E0
-void sub_000000014088E5E0(Object_14088E5E0_3* pArg1, UNIT* pArg2)
+void sub_000000014088E5E0(InventoryItemWidget* pThis, UNIT* pArg2)
 {
     if (ITEMS_CheckIfSocketable(pArg2) && ITEMS_GetMaxSockets(pArg2) > 0 && ITEMSDataTestFlagsDebug(pArg2, 0x800, 529, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemWidget.cpp") && ITEMSDataTestFlagsDebug(pArg2, 16, 529, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemWidget.cpp"))
     {
@@ -1059,27 +966,27 @@ void sub_000000014088E5E0(Object_14088E5E0_3* pArg1, UNIT* pArg2)
         long long nLocal8 = (long long)(nLocal3 - 1) * 48;
         Object_14088E5E0_1* pLocal9 = (Object_14088E5E0_1*)(nLocal7 + nLocal8);
         Object_14088E5E0_2 tLocal10;
-        Object_14041E570_1* pLocal11 = (Object_14041E570_1*)sub_000000014088E200((Interface_14088E200*)pArg1, &tLocal10, pArg2);
+        Object_14041E570_1* pLocal11 = (Object_14041E570_1*)sub_000000014088E200((Interface_14088E200*)pThis, &tLocal10, pArg2);
         Object_14041E570_in8E5E0 tLocal12;
         sub_000000014041E570(pLocal11, (Object_14041E570*)(&tLocal12));
         for (unsigned int nLocal13 = 0; nLocal13 < ((bool(*)(void*))ITEMS_GetSockets)(pArg2); ++nLocal13)
         {
             float fLocal14 = (float)(pLocal9[(unsigned long long)nLocal13].n00 - 1);
             void* pLocal15;
-            int nLocal16 = tLocal12.n00 + (int)(fLocal14 * *(float*)sub_0000000140892700(pArg1, &pLocal15) / 2.0f);
+            int nLocal16 = tLocal12.n00 + (int)(fLocal14 * *(float*)sub_0000000140892700(pThis, &pLocal15) / 2.0f);
             float fLocal17 = (float)(pLocal9[(unsigned long long)nLocal13].n04 + 1);
             void* pLocal18;
-            int nLocal19 = tLocal12.n04 + (int)(fLocal17 * ((Object_14088E5E0_4*)sub_0000000140892700(pArg1, &pLocal18))->f04 / 2.0f);
+            int nLocal19 = tLocal12.n04 + (int)(fLocal17 * ((Object_14088E5E0_4*)sub_0000000140892700(pThis, &pLocal18))->f04 / 2.0f);
             Object_14040DD50 tLocal20;
             sub_000000014040DD50(&tLocal20);
             tLocal20.f10 = 0.25f;
-            Object_1415B6B30* pLocal21 = (Object_1415B6B30*)(&pArg1->n5A8);
-            float fLocal22 = sub_000000014069E380((Object_14069E330*)pArg1);
+            Object_1415B6B30* pLocal21 = (Object_1415B6B30*)(&pThis->n5A8);
+            float fLocal22 = sub_000000014069E380((Object_14069E330*)pThis);
             Object_1415B6B30_1 tLocal23;
             tLocal23.n00 = nLocal16 - 1;
             float fLocal24 = (float)nLocal19;
             void* pLocal25;
-            tLocal23.n04 = (int)(fLocal24 - ((Object_14088E5E0_5*)sub_0000000140892700(pArg1, &pLocal25))->f04);
+            tLocal23.n04 = (int)(fLocal24 - ((Object_14088E5E0_5*)sub_0000000140892700(pThis, &pLocal25))->f04);
             sub_00000001415B6B30(pLocal21, &tLocal23, (Object_1415B7510*)(&tLocal20), fLocal22);
             if (pLocal2)
             {
@@ -1087,12 +994,12 @@ void sub_000000014088E5E0(Object_14088E5E0_3* pArg1, UNIT* pArg2)
                 void* pLocal27;
                 void* pLocal28 = &pLocal27;
                 void* pLocal29 = sub_00000001405393B0(pLocal28, g_0000000145C9FFB2);
-                float fLocal30 = sub_000000014069E380((Object_14069E330*)pArg1);
+                float fLocal30 = sub_000000014069E380((Object_14069E330*)pThis);
                 Object_14088E5E0_6 tLocal31;
                 tLocal31.n00 = nLocal16;
                 float fLocal32 = (float)nLocal19;
                 void* pLocal33;
-                tLocal31.n04 = (int)(fLocal32 - ((Object_14088E5E0_7*)sub_0000000140892700(pArg1, &pLocal33))->f04);
+                tLocal31.n04 = (int)(fLocal32 - ((Object_14088E5E0_7*)sub_0000000140892700(pThis, &pLocal33))->f04);
                 long long nLocal34 = *(long long*)&tLocal31;
                 long long nLocal35 = nLocal34;
                 sub_000000014054C890(pLocal26, (void*)nLocal35, fLocal30, pLocal29);
@@ -1103,16 +1010,16 @@ void sub_000000014088E5E0(Object_14088E5E0_3* pArg1, UNIT* pArg2)
 }
 
 // 0x000000014088EA30
-void sub_000000014088EA30(void* pArg1, void* pArg2)
+void sub_000000014088EA30(InventoryItemWidget* pThis, void* pArg2)
 {
     if (pArg2)
     {
         void* pLocal1;
         void* pLocal2 = &pLocal1;
         void* pLocal3 = sub_00000001405393B0(pLocal2, g_0000000145C9FFB2);
-        float fLocal4 = sub_000000014069E380((Object_14069E330*)pArg1);
+        float fLocal4 = sub_000000014069E380((Object_14069E330*)pThis);
         Object_14088EA30 tLocal5;
-        Object_14041E570_1* pLocal6 = (Object_14041E570_1*)sub_000000014088E200((Interface_14088E200*)pArg1, &tLocal5, pArg2);
+        Object_14041E570_1* pLocal6 = (Object_14041E570_1*)sub_000000014088E200((Interface_14088E200*)pThis, &tLocal5, pArg2);
         void* pLocal7;
         void* pLocal8 = *(void**)sub_000000014041E570(pLocal6, (Object_14041E570*)(&pLocal7));
         void* pLocal9 = pLocal8;
@@ -1121,7 +1028,7 @@ void sub_000000014088EA30(void* pArg1, void* pArg2)
 }
 
 // 0x000000014088EAF0
-unsigned char sub_000000014088EAF0(void* pArg1)
+unsigned char sub_000000014088EAF0(InventoryItemWidget* pThis)
 {
     unsigned char nLocal1 = 0;
     void* pLocal2 = sub_0000000140892410((void*)"ChatPanel");
@@ -1129,7 +1036,7 @@ unsigned char sub_000000014088EAF0(void* pArg1)
     unsigned char nLocal4 = (unsigned char)sub_000000014040C970(pLocal3, (void*)0x182055E62062653ULL);
     if (((pLocal2 && sub_000000014038FF10((Object_14038FF10*)pLocal2)) || nLocal4) && sub_0000000143C63550((int*)sub_000000014055F7C0((Object_14055F7C0*)sub_00000001415BA5F0())) && UISystem::GetRenderingToHD())
     {
-        void* pLocal5 = sub_000000014088DC80((Object_14088DC80_2*)pArg1, 0);
+        void* pLocal5 = sub_000000014088DC80((Object_14088DC80_2*)pThis, 0);
         if (pLocal5)
         {
             unsigned char nLocal6 = UnitGetGameVersion((UNIT const*)pLocal5);
@@ -1150,7 +1057,7 @@ unsigned char sub_000000014088EAF0(void* pArg1)
             }
             unsigned char nLocal14;
             void* pLocal13 = sub_0000000140335370(&nLocal14);
-            void* pLocal15 = ((void*(*)(Object_140384160_in8EAF0))StrGetStringByKey)(Object_140384160_in8EAF0((void*)"colorcode"));
+            void* pLocal15 = StrGetStringByKey(StringView("colorcode"));
             Object_14088EAF0_5 tLocal16;
             ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal16, pLocal15, (unsigned long long)pLocal13);
             unsigned long long nLocal17 = (unsigned long long)(&((Object_14088EAF0_6*)sub_000000014033EFC0(&tLocal16))->n01);
@@ -1219,13 +1126,13 @@ unsigned char sub_000000014088EAF0(void* pArg1)
 }
 
 // 0x000000014088F0B0
-void* sub_000000014088F0B0(Object_14088F0B0_2* pArg1, void* pArg2)
+void* sub_000000014088F0B0(InventoryItemWidget* pThis, void* pArg2)
 {
     Object_14088F0B0 tLocal1;
     sub_0000000140339830(&tLocal1);
-    unsigned char nLocal2 = sub_0000000140892390(pArg1) ? true : false;
-    bool nLocal3 = sub_000000014088DBF0((Object_14088DBF0*)pArg1) == UnitGetControl(UnitGetControlIndex());
-    void* pLocal4 = sub_000000014088DC80((Object_14088DC80_2*)pArg1, 0);
+    unsigned char nLocal2 = sub_0000000140892390(pThis) ? true : false;
+    bool nLocal3 = sub_000000014088DBF0((Object_14088DBF0*)pThis) == UnitGetControl(UnitGetControlIndex());
+    void* pLocal4 = sub_000000014088DC80((Object_14088DC80_2*)pThis, 0);
     void* pLocal5 = GetItemInCursor();
     if (pLocal5 && !sub_0000000140698380())
     {
@@ -1233,13 +1140,13 @@ void* sub_000000014088F0B0(Object_14088F0B0_2* pArg1, void* pArg2)
         {
             if (sub_000000014054F1D0(pLocal5, 0))
             {
-                sub_0000000140387B90((LootFilterString*)(&tLocal1), ((void*(*)(Object_140384160_in8EAF0))StrGetStringByKey)(Object_140384160_in8EAF0((void*)"ControllerPromptItemEquipOnHireling")));
+                sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(StringView("ControllerPromptItemEquipOnHireling")));
             }
             else
             {
                 if (sub_000000014054D270(pLocal5))
                 {
-                    sub_0000000140387B90((LootFilterString*)(&tLocal1), ((void*(*)(Object_140384160_in8EAF0))StrGetStringByKey)(Object_140384160_in8EAF0((void*)"ControllerPromptItemEquipOnSelf")));
+                    sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(StringView("ControllerPromptItemEquipOnSelf")));
                 }
             }
         }
@@ -1249,18 +1156,18 @@ void* sub_000000014088F0B0(Object_14088F0B0_2* pArg1, void* pArg2)
             {
                 if (ITEMS_IsNotQuestItem((UNIT*)pLocal5))
                 {
-                    sub_0000000140387B90((LootFilterString*)(&tLocal1), ((void*(*)(Object_140384160_in8EAF0))StrGetStringByKey)(Object_140384160_in8EAF0((void*)"NPCSellItems")));
+                    sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(StringView("NPCSellItems")));
                 }
             }
             else
             {
                 if (sub_00000001404032B0(13) && sub_0000000140698380())
                 {
-                    sub_0000000140387B90((LootFilterString*)(&tLocal1), ((void*(*)(Object_140384160_in8EAF0))StrGetStringByKey)(Object_140384160_in8EAF0((void*)"ControllerPromptItemPickUpFromInventory")));
+                    sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(StringView("ControllerPromptItemPickUpFromInventory")));
                 }
                 else
                 {
-                    sub_0000000140387B90((LootFilterString*)(&tLocal1), ((void*(*)(Object_140384160_in8EAF0))StrGetStringByKey)(Object_140384160_in8EAF0((void*)"ControllerPromptItemPlaceInInventory")));
+                    sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(StringView("ControllerPromptItemPlaceInInventory")));
                 }
             }
         }
@@ -1269,7 +1176,7 @@ void* sub_000000014088F0B0(Object_14088F0B0_2* pArg1, void* pArg2)
     {
         if (pLocal4 && !sub_00000001406509C0(pLocal4))
         {
-            sub_0000000140387B90((LootFilterString*)(&tLocal1), ((void*(*)(Object_140384160_in8EAF0))StrGetStringByKey)(Object_140384160_in8EAF0((void*)"ControllerPromptItemPickUpFromInventory")));
+            sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(StringView("ControllerPromptItemPickUpFromInventory")));
             void* pLocal6 = 0;
             if (sub_0000000140536D40() == 5)
             {
@@ -1278,7 +1185,7 @@ void* sub_000000014088F0B0(Object_14088F0B0_2* pArg1, void* pArg2)
                 {
                     Object_14088F0B0_1 tLocal8 = {};
                     sub_00000001404CE460(pLocal7, &tLocal8);
-                    sub_00000001404109E0(&tLocal1, ((void*(*)(Object_140384160_in8EAF0))StrGetStringByKey)(Object_140384160_in8EAF0((void*)"ControllerPromptSpellUse")), &tLocal8);
+                    sub_00000001404109E0(&tLocal1, StrGetStringByKey(StringView("ControllerPromptSpellUse")), &tLocal8);
                 }
                 else
                 {
@@ -1289,7 +1196,7 @@ void* sub_000000014088F0B0(Object_14088F0B0_2* pArg1, void* pArg2)
             {
                 if (sub_00000001404032B0(11) && !nLocal3)
                 {
-                    sub_0000000140387B90((LootFilterString*)(&tLocal1), ((void*(*)(Object_140384160_in8EAF0))StrGetStringByKey)(Object_140384160_in8EAF0((void*)"NPCPurchaseItems")));
+                    sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(StringView("NPCPurchaseItems")));
                 }
                 else
                 {
@@ -1307,40 +1214,40 @@ void* sub_000000014088F0B0(Object_14088F0B0_2* pArg1, void* pArg2)
                     {
                         if (!nLocal2 && sub_000000014054F1D0(pLocal4, 0))
                         {
-                            pLocal6 = ((void*(*)(Object_140384160_in8EAF0))StrGetStringByKey)(Object_140384160_in8EAF0((void*)"ControllerPromptItemEquipOnHireling"));
+                            pLocal6 = StrGetStringByKey(StringView("ControllerPromptItemEquipOnHireling"));
                         }
                         else
                         {
                             if (!nLocal2 && sub_000000014054D270(pLocal4))
                             {
-                                pLocal6 = ((void*(*)(Object_140384160_in8EAF0))StrGetStringByKey)(Object_140384160_in8EAF0((void*)"ControllerPromptItemEquipOnSelf"));
+                                pLocal6 = StrGetStringByKey(StringView("ControllerPromptItemEquipOnSelf"));
                             }
                             else
                             {
                                 if ((sub_00000001404032B0(30) || sub_000000014054FF40()) && sub_000000014054FCF0((UNIT*)pLocal4))
                                 {
-                                    pLocal6 = ((void*(*)(Object_140384160_in8EAF0))StrGetStringByKey)(Object_140384160_in8EAF0((void*)"ControllerPromptUseOnHireling"));
+                                    pLocal6 = StrGetStringByKey(StringView("ControllerPromptUseOnHireling"));
                                 }
                                 else
                                 {
-                                    if (sub_0000000140550380((UNIT*)pLocal4, pArg1->n5C0))
+                                    if (sub_0000000140550380((UNIT*)pLocal4, pThis->n5C0))
                                     {
                                         int nLocal9 = UnitGetClassEx((UNIT*)pLocal4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemWidget.cpp", 777);
                                         unsigned char nLocal10 = UnitGetGameVersion((UNIT const*)pLocal4);
                                         D2ItemsTxt* pLocal11 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal10, nLocal9);
                                         if (pLocal11 && pLocal11->n80 == 0x20646B62)
                                         {
-                                            pLocal6 = ((void*(*)(Object_140384160_in8EAF0))StrGetStringByKey)(Object_140384160_in8EAF0((void*)"ControllerPromptItemRead"));
+                                            pLocal6 = StrGetStringByKey(StringView("ControllerPromptItemRead"));
                                         }
                                         else
                                         {
                                             if (pLocal11 && pLocal11->n80 == 0x20786F62)
                                             {
-                                                pLocal6 = ((void*(*)(Object_140384160_in8EAF0))StrGetStringByKey)(Object_140384160_in8EAF0((void*)"ControllerPromptItemOpen"));
+                                                pLocal6 = StrGetStringByKey(StringView("ControllerPromptItemOpen"));
                                             }
                                             else
                                             {
-                                                pLocal6 = ((void*(*)(Object_140384160_in8EAF0))StrGetStringByKey)(Object_140384160_in8EAF0((void*)"ControllerPromptItemUse"));
+                                                pLocal6 = StrGetStringByKey(StringView("ControllerPromptItemUse"));
                                             }
                                         }
                                     }
@@ -1348,7 +1255,7 @@ void* sub_000000014088F0B0(Object_14088F0B0_2* pArg1, void* pArg2)
                                     {
                                         if (sub_0000000140550B90(pLocal4) && nLocal2)
                                         {
-                                            pLocal6 = ((void*(*)(Object_140384160_in8EAF0))StrGetStringByKey)(Object_140384160_in8EAF0((void*)"ControllerPromptItemUnequip"));
+                                            pLocal6 = StrGetStringByKey(StringView("ControllerPromptItemUnequip"));
                                         }
                                     }
                                 }
@@ -1359,7 +1266,7 @@ void* sub_000000014088F0B0(Object_14088F0B0_2* pArg1, void* pArg2)
             }
             if (pLocal6)
             {
-                sub_000000014033DA40(&tLocal1, ((void*(*)(Object_140384160_in8EAF0))StrGetStringByKey)(Object_140384160_in8EAF0((void*)"ControllerPromptHoldFormatString")), pLocal6);
+                sub_000000014033DA40(&tLocal1, StrGetStringByKey(StringView("ControllerPromptHoldFormatString")), pLocal6);
             }
         }
     }
@@ -1374,7 +1281,7 @@ void* sub_000000014088F0B0(Object_14088F0B0_2* pArg1, void* pArg2)
         static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
         return sub_0000000140516440(&site, message); }() && (__debugbreak(), 0))))
 // 0x000000014088F7E0
-void* sub_000000014088F7E0(Object_14088F7E0* pArg1, UNIT* pArg2)
+void* sub_000000014088F7E0(InventoryItemWidget* pThis, UNIT* pArg2)
 {
 #line 807 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemWidget.cpp"
     D2_ASSERT_TEXT_MESSAGE(!GetItemInCursor() || sub_0000000140698380(), "!InventoryItemManager::GetItemInCursor() || ImbueItemsPanel::GetImbueItem()", "Performing an item action shortcut in an unexpected state.");
@@ -1382,8 +1289,8 @@ void* sub_000000014088F7E0(Object_14088F7E0* pArg1, UNIT* pArg2)
     if (pArg2 && !sub_00000001406509C0(pArg2))
     {
         void* pLocal2;
-        pArg1->Slot24(&pLocal2, pArg2);
-        unsigned char nLocal3 = sub_0000000140892390(pArg1) ? true : false;
+        ((Object_14088F7E0*)pThis)->Slot24(&pLocal2, pArg2);
+        unsigned char nLocal3 = sub_0000000140892390(pThis) ? true : false;
         if (sub_0000000140336790())
         {
             unsigned char nLocal4 = 1;
@@ -1396,7 +1303,7 @@ void* sub_000000014088F7E0(Object_14088F7E0* pArg1, UNIT* pArg2)
             }
             else if (!nLocal3 && sub_000000014054D270(pArg2))
             {
-                sub_0000000140890C80(pArg1, pArg2);
+                sub_0000000140890C80(pThis, pArg2);
                 nLocal1 = 1;
             }
             else if ((sub_00000001404032B0(30) || sub_000000014054FF40()) && sub_000000014054FCF0(pArg2))
@@ -1404,14 +1311,14 @@ void* sub_000000014088F7E0(Object_14088F7E0* pArg1, UNIT* pArg2)
                 sub_000000014054FDB0(pArg2);
                 nLocal1 = 1;
             }
-            else if (sub_0000000140550380(pArg2, pArg1->n5C0))
+            else if (sub_0000000140550380(pArg2, pThis->n5C0))
             {
-                sub_0000000140550480(pArg2, pArg1->n5C0);
+                sub_0000000140550480(pArg2, pThis->n5C0);
                 nLocal1 = 1;
             }
             else if (sub_0000000140550B90(pArg2) && nLocal3)
             {
-                pArg1->Slot27(&pLocal2, 0);
+                ((Object_14088F7E0*)pThis)->Slot27(&pLocal2, 0);
                 nLocal1 = 1;
             }
         }
@@ -1426,38 +1333,32 @@ void* sub_000000014088F7E0(Object_14088F7E0* pArg1, UNIT* pArg2)
         return sub_0000000140891EC0(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x000000014088FA20
-void* sub_000000014088FA20(Object_14088FA20* pArg1, void* pArg2)
+void* sub_000000014088FA20(InventoryItemWidget* pThis, void* pArg2)
 {
     LootFilterString tLocal1;
     sub_0000000140339830(&tLocal1);
-    unsigned char nLocal2 = sub_0000000140892390(pArg1) ? true : false;
-    UNIT* pLocal3 = (UNIT*)sub_000000014088DBF0((Object_14088DBF0*)pArg1);
+    unsigned char nLocal2 = sub_0000000140892390(pThis) ? true : false;
+    UNIT* pLocal3 = (UNIT*)sub_000000014088DBF0((Object_14088DBF0*)pThis);
     UNIT* pLocal4 = UnitGetControl(UnitGetControlIndex());
-    bool bLocal5 = pArg1->Slot36();
+    bool bLocal5 = ((Object_14088FA20*)pThis)->Slot36();
     bool bLocal6 = pLocal3 == pLocal4 || sub_00000001405526A0(pLocal3) || bLocal5;
-    UNIT* pLocal7 = (UNIT*)sub_000000014088DC80((Object_14088DC80_2*)pArg1, nullptr);
+    UNIT* pLocal7 = (UNIT*)sub_000000014088DC80((Object_14088DC80_2*)pThis, nullptr);
     if (pLocal7 && !sub_00000001406509C0(pLocal7) && sub_0000000140536D40() != 5)
     {
         if (bLocal6)
         {
-            Object_14088FA20_1 tLocal8;
-            Object_14088FA20_1* pLocal9 = &tLocal8;
-            sub_0000000140387B90(&tLocal1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal9, (void*)"ControllerPromptItemDropOnGround")));
+            sub_0000000140387B90(&tLocal1, StrGetStringByKey(StringView("ControllerPromptItemDropOnGround")));
             void* pLocal10 = nullptr;
             if (sub_00000001404032B0(13))
             {
                 UNIT* pLocal11 = (UNIT*)sub_0000000140698380();
                 if (sub_00000001406983C0(pLocal7) && !pLocal11)
                 {
-                    Object_14088FA20_2 tLocal12;
-                    Object_14088FA20_2* pLocal13 = &tLocal12;
-                    pLocal10 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal13, (void*)"ControllerPromptItemMoveToImbue"));
+                    pLocal10 = StrGetStringByKey(StringView("ControllerPromptItemMoveToImbue"));
                 }
                 else if (sub_0000000140550B90(pLocal7) && pLocal7 == pLocal11)
                 {
-                    Object_14088FA20_3 tLocal14;
-                    Object_14088FA20_3* pLocal15 = &tLocal14;
-                    pLocal10 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal15, (void*)"ControllerPromptItemMoveToInventory"));
+                    pLocal10 = StrGetStringByKey(StringView("ControllerPromptItemMoveToInventory"));
                 }
                 if (pLocal11)
                     sub_00000001403965F0(&tLocal1);
@@ -1466,39 +1367,29 @@ void* sub_000000014088FA20(Object_14088FA20* pArg1, void* pArg2)
             {
                 if (ITEMS_IsNotQuestItem(pLocal7) && UnitGetMode((UNIT const*)pLocal7) != 2)
                 {
-                    Object_14088FA20_4 tLocal16;
-                    Object_14088FA20_4* pLocal17 = &tLocal16;
-                    pLocal10 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal17, (void*)"NPCSellItems"));
+                    pLocal10 = StrGetStringByKey(StringView("NPCSellItems"));
                 }
             }
             else if (sub_00000001404032B0(25))
             {
                 if (sub_0000000140551010(pLocal7))
                 {
-                    Object_14088FA20_5 tLocal18;
-                    Object_14088FA20_5* pLocal19 = &tLocal18;
-                    pLocal10 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal19, (void*)"ControllerPromptItemMoveToHoradricCube"));
+                    pLocal10 = StrGetStringByKey(StringView("ControllerPromptItemMoveToHoradricCube"));
                 }
                 else if (sub_0000000140550B90(pLocal7) && !nLocal2)
                 {
-                    Object_14088FA20_6 tLocal20;
-                    Object_14088FA20_6* pLocal21 = &tLocal20;
-                    pLocal10 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal21, (void*)"ControllerPromptItemMoveToInventory"));
+                    pLocal10 = StrGetStringByKey(StringView("ControllerPromptItemMoveToInventory"));
                 }
             }
             else if (sub_00000001404032B0(24))
             {
                 if (sub_0000000140746560() && !bLocal5 && sub_0000000140551010(pLocal7))
                 {
-                    Object_14088FA20_7 tLocal22;
-                    Object_14088FA20_7* pLocal23 = &tLocal22;
-                    pLocal10 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal23, (void*)"ControllerPromptItemMoveToHoradricCube"));
+                    pLocal10 = StrGetStringByKey(StringView("ControllerPromptItemMoveToHoradricCube"));
                 }
                 else if (sub_0000000140550B90(pLocal7) && !nLocal2)
                 {
-                    Object_14088FA20_8 tLocal24;
-                    Object_14088FA20_8* pLocal25 = &tLocal24;
-                    void* pLocal26 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal25, (void*)"ControllerPromptItemMoveToInventory"));
+                    void* pLocal26 = StrGetStringByKey(StringView("ControllerPromptItemMoveToInventory"));
                     if (!bLocal5)
                         pLocal10 = pLocal26;
                     else
@@ -1512,39 +1403,29 @@ void* sub_000000014088FA20(Object_14088FA20* pArg1, void* pArg2)
                     {
                         if (!sub_0000000140552540(*(int*)sub_0000000140562960(&tLocal27)))
                         {
-                            Object_14088FA20_10 tLocal28;
-                            Object_14088FA20_10* pLocal29 = &tLocal28;
-                            pLocal10 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal29, (void*)"ControllerPromptItemMoveToSharedStash"));
+                            pLocal10 = StrGetStringByKey(StringView("ControllerPromptItemMoveToSharedStash"));
                         }
                     }
                     else
                     {
-                        Object_14088FA20_11 tLocal30;
-                        Object_14088FA20_11* pLocal31 = &tLocal30;
-                        pLocal10 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal31, (void*)"ControllerPromptItemMoveToPrivateStash"));
+                        pLocal10 = StrGetStringByKey(StringView("ControllerPromptItemMoveToPrivateStash"));
                     }
                     sub_000000014055D6A0(&tLocal27);
                 }
             }
             else if (sub_00000001404032B0(22))
                 sub_00000001403965F0(&tLocal1);
-            else if (sub_0000000140892310(pArg1) && sub_0000000140551C50(pLocal7))
+            else if (sub_0000000140892310(pThis) && sub_0000000140551C50(pLocal7))
             {
-                Object_14088FA20_12 tLocal32;
-                Object_14088FA20_12* pLocal33 = &tLocal32;
-                pLocal10 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal33, (void*)"ControllerPromptItemMoveToBelt"));
+                pLocal10 = StrGetStringByKey(StringView("ControllerPromptItemMoveToBelt"));
             }
-            else if (sub_0000000140892290(pArg1) && sub_0000000140550B90(pLocal7))
+            else if (sub_0000000140892290(pThis) && sub_0000000140550B90(pLocal7))
             {
-                Object_14088FA20_13 tLocal34;
-                Object_14088FA20_13* pLocal35 = &tLocal34;
-                pLocal10 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal35, (void*)"ControllerPromptItemMoveToInventory"));
+                pLocal10 = StrGetStringByKey(StringView("ControllerPromptItemMoveToInventory"));
             }
             if (pLocal10)
             {
-                Object_14088FA20_14 tLocal36;
-                Object_14088FA20_14* pLocal37 = &tLocal36;
-                sub_000000014033DA40(&tLocal1, StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal37, (void*)"ControllerPromptHoldFormatString")), pLocal10);
+                sub_000000014033DA40(&tLocal1, StrGetStringByKey(StringView("ControllerPromptHoldFormatString")), pLocal10);
             }
         }
         else if (sub_00000001404032B0(11) && ITEMS_IsNotQuestItem(pLocal7))
@@ -1557,12 +1438,8 @@ void* sub_000000014088FA20(Object_14088FA20* pArg1, void* pArg2)
             bool bLocal43;
             if (pLocal40 && pLocal40->bBuyStack && (nLocal41 = (short)sub_00000001404B9340(), (bLocal43 = sub_000000014036AEC0(), (nLocal42 = UnitGetGameVersion((UNIT const*)pLocal7), sub_0000000140A72B50(nLocal42, bLocal43, nLocal41, pLocal7)))))
             {
-                Object_14088FA20_15 tLocal44;
-                Object_14088FA20_15* pLocal45 = &tLocal44;
-                void* pLocal46 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal45, (void*)"NPCBulkBuy"));
-                Object_14088FA20_16 tLocal47;
-                Object_14088FA20_16* pLocal48 = &tLocal47;
-                void* pLocal49 = StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal48, (void*)"ControllerPromptHoldFormatStringStandalone"));
+                void* pLocal46 = StrGetStringByKey(StringView("NPCBulkBuy"));
+                void* pLocal49 = StrGetStringByKey(StringView("ControllerPromptHoldFormatStringStandalone"));
                 sub_00000001404109E0(&tLocal1, pLocal49, pLocal46);
             }
         }
@@ -1573,30 +1450,30 @@ void* sub_000000014088FA20(Object_14088FA20* pArg1, void* pArg2)
 }
 
 // 0x00000001408901C0
-void* sub_00000001408901C0(void* pArg1, void* pArg2)
+void* sub_00000001408901C0(InventoryItemWidget* pThis, void* pArg2)
 {
-    unsigned char nLocal1 = sub_0000000140892390(pArg1) ? true : false;
-    void* pLocal2 = sub_000000014088DBF0((Object_14088DBF0*)pArg1);
+    unsigned char nLocal1 = sub_0000000140892390(pThis) ? true : false;
+    void* pLocal2 = sub_000000014088DBF0((Object_14088DBF0*)pThis);
     void* pLocal3 = UnitGetControl(UnitGetControlIndex());
-    unsigned char nLocal4 = (unsigned char)((Interface_1408901C0*)pArg1)->vf36();
+    unsigned char nLocal4 = (unsigned char)((Interface_1408901C0*)pThis)->vf36();
     bool nLocal5 = pLocal2 == pLocal3 || sub_00000001405526A0((UNIT*)pLocal2) || nLocal4;
     unsigned char nLocal6 = 0;
     if (pArg2 && !sub_00000001406509C0(pArg2) && nLocal5 && sub_0000000140536D40() != 5)
     {
         void* pLocal7;
-        ((Interface_1408901C0*)pArg1)->vf24(&pLocal7, pArg2);
+        ((Interface_1408901C0*)pThis)->vf24(&pLocal7, pArg2);
         if (sub_00000001404032B0(13))
         {
             if (sub_00000001406983C0((UNIT*)pArg2) && !sub_0000000140698380())
             {
-                sub_0000000140551BD0((Object_140551BD0_1*)pArg1, &pLocal7);
+                sub_0000000140551BD0(pThis, &pLocal7);
                 nLocal6 = 1;
             }
             else
             {
                 if (sub_0000000140550B90(pArg2) && pArg2 == sub_0000000140698380())
                 {
-                    ((Interface_1408901C0*)pArg1)->vf27(&pLocal7, 0);
+                    ((Interface_1408901C0*)pThis)->vf27(&pLocal7, 0);
                     nLocal6 = 1;
                 }
             }
@@ -1624,14 +1501,14 @@ void* sub_00000001408901C0(void* pArg1, void* pArg2)
                 {
                     if (sub_0000000140551010((UNIT*)pArg2))
                     {
-                        ((Interface_1408901C0*)pArg1)->vf27(&pLocal7, 3);
+                        ((Interface_1408901C0*)pThis)->vf27(&pLocal7, 3);
                         nLocal6 = 1;
                     }
                     else
                     {
                         if (sub_0000000140550B90(pArg2) && !nLocal1)
                         {
-                            ((Interface_1408901C0*)pArg1)->vf27(&pLocal7, 0);
+                            ((Interface_1408901C0*)pThis)->vf27(&pLocal7, 0);
                             nLocal6 = 1;
                         }
                     }
@@ -1642,21 +1519,21 @@ void* sub_00000001408901C0(void* pArg1, void* pArg2)
                     {
                         if (sub_0000000140746560() && !nLocal4 && sub_0000000140551010((UNIT*)pArg2))
                         {
-                            ((Interface_1408901C0*)pArg1)->vf27(&pLocal7, 3);
+                            ((Interface_1408901C0*)pThis)->vf27(&pLocal7, 3);
                             nLocal6 = 1;
                         }
                         else
                         {
                             if (sub_0000000140550B90(pArg2) && !nLocal1)
                             {
-                                ((Interface_1408901C0*)pArg1)->vf27(&pLocal7, 0);
+                                ((Interface_1408901C0*)pThis)->vf27(&pLocal7, 0);
                                 nLocal6 = 1;
                             }
                             else
                             {
                                 if (sub_0000000140550CC0(pArg2))
                                 {
-                                    ((Interface_1408901C0*)pArg1)->vf27(&pLocal7, 4);
+                                    ((Interface_1408901C0*)pThis)->vf27(&pLocal7, 4);
                                     nLocal6 = 1;
                                 }
                             }
@@ -1666,14 +1543,14 @@ void* sub_00000001408901C0(void* pArg1, void* pArg2)
                     {
                         if (!sub_00000001404032B0(22))
                         {
-                            if (sub_0000000140892290(pArg1) && sub_0000000140550B90(pArg2))
+                            if (sub_0000000140892290(pThis) && sub_0000000140550B90(pArg2))
                             {
-                                ((Interface_1408901C0*)pArg1)->vf27(&pLocal7, 0);
+                                ((Interface_1408901C0*)pThis)->vf27(&pLocal7, 0);
                                 nLocal6 = 1;
                             }
                             else
                             {
-                                void* pLocal11 = sub_000000014072B960(pArg1);
+                                void* pLocal11 = sub_000000014072B960(pThis);
                                 if (pLocal11 && sub_0000000140551C50((UNIT*)pArg2))
                                 {
                                     unsigned char nLocal12 = 1;
@@ -1698,15 +1575,15 @@ void* sub_00000001408901C0(void* pArg1, void* pArg2)
 }
 
 // 0x0000000140890770
-void* sub_0000000140890770(void* pArg1, void* pArg2)
+void* sub_0000000140890770(InventoryItemWidget* pThis, void* pArg2)
 {
     Object_140890770 tLocal1;
     sub_0000000140339830(&tLocal1);
-    void* pLocal2 = sub_000000014088DBF0((Object_14088DBF0*)pArg1);
+    void* pLocal2 = sub_000000014088DBF0((Object_14088DBF0*)pThis);
     void* pLocal3 = UnitGetControl(UnitGetControlIndex());
-    unsigned char nLocal4 = (unsigned char)((Interface_140890770*)pArg1)->vf36();
+    unsigned char nLocal4 = (unsigned char)((Interface_140890770*)pThis)->vf36();
     bool nLocal5 = pLocal2 == pLocal3 || sub_00000001405526A0((UNIT*)pLocal2) || nLocal4;
-    void* pLocal6 = sub_000000014088DC80((Object_14088DC80_2*)pArg1, 0);
+    void* pLocal6 = sub_000000014088DC80((Object_14088DC80_2*)pThis, 0);
     if (pLocal6 && !sub_00000001406509C0(pLocal6) && sub_0000000140536D40() != 5 && nLocal5)
     {
         Object_140890770_1 tLocal7;
@@ -1715,7 +1592,7 @@ void* sub_0000000140890770(void* pArg1, void* pArg2)
         {
             if (!nLocal4 && sub_00000001405510D0(pLocal6))
             {
-                sub_0000000140387B90((LootFilterString*)(&tLocal1), ((void*(*)(Object_140384160_in8EAF0))StrGetStringByKey)(Object_140384160_in8EAF0((void*)"ControllerPromptItemMoveToAdvancedStash")));
+                sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(StringView("ControllerPromptItemMoveToAdvancedStash")));
             }
             else
             {
@@ -1724,12 +1601,12 @@ void* sub_0000000140890770(void* pArg1, void* pArg2)
                     unsigned char nLocal8 = (unsigned char)sub_0000000140C6BB50((Object_140C6BB50*)pLocal6);
                     if (nLocal8 > 0)
                     {
-                        sub_0000000140387B90((LootFilterString*)(&tLocal1), ((void*(*)(Object_140384160_in8EAF0))StrGetStringByKey)(Object_140384160_in8EAF0((void*)"ControllerPromptItemMoveToHoradricCube")));
+                        sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(StringView("ControllerPromptItemMoveToHoradricCube")));
                         if (nLocal8 > 1)
                         {
                             unsigned char nLocal9 = sub_0000000140892660();
                             unsigned char nLocal10 = ((Object_140890770_2*)sub_0000000140892460(&nLocal9, &nLocal8))->n00;
-                            sub_00000001404109E0(&tLocal7, ((void*(*)(Object_140384160_in8EAF0))StrGetStringByKey)(Object_140384160_in8EAF0((void*)"ControllerPromptItemBulkMove")), nLocal10);
+                            sub_00000001404109E0(&tLocal7, StrGetStringByKey(StringView("ControllerPromptItemBulkMove")), nLocal10);
                         }
                     }
                 }
@@ -1738,7 +1615,7 @@ void* sub_0000000140890770(void* pArg1, void* pArg2)
         if (!sub_00000001403975D0(&tLocal7))
         {
             void* pLocal11 = c_str(&tLocal7);
-            void* pLocal12 = ((void*(*)(Object_140384160_in8EAF0))StrGetStringByKey)(Object_140384160_in8EAF0((void*)"ControllerPromptHoldFormatString"));
+            void* pLocal12 = StrGetStringByKey(StringView("ControllerPromptHoldFormatString"));
             sub_000000014033DA40(&tLocal1, pLocal12, pLocal11);
         }
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal7));
@@ -1749,17 +1626,17 @@ void* sub_0000000140890770(void* pArg1, void* pArg2)
 }
 
 // 0x0000000140890A90
-unsigned char sub_0000000140890A90(void* pArg1, void* pArg2)
+unsigned char sub_0000000140890A90(InventoryItemWidget* pThis, void* pArg2)
 {
-    unsigned char nLocal1 = (unsigned char)((Interface_140890A90*)pArg1)->vf36();
+    unsigned char nLocal1 = (unsigned char)((Interface_140890A90*)pThis)->vf36();
     void* pLocal2;
-    ((Interface_140890A90*)pArg1)->vf24(&pLocal2, pArg2);
+    ((Interface_140890A90*)pThis)->vf24(&pLocal2, pArg2);
     unsigned char nLocal3 = 0;
     if (sub_00000001404032B0(24))
     {
         if (!nLocal1 && sub_00000001405510D0(pArg2))
         {
-            sub_0000000140890D60((Object_140890D60*)pArg1, &pLocal2);
+            sub_0000000140890D60(pThis, &pLocal2);
             nLocal3 = 1;
         }
         else
@@ -1769,7 +1646,7 @@ unsigned char sub_0000000140890A90(void* pArg1, void* pArg2)
                 unsigned char nLocal4 = (unsigned char)sub_0000000140C6BB50((Object_140C6BB50*)pArg2);
                 if (nLocal4 > 0)
                 {
-                    ((Interface_140890A90*)pArg1)->vf27(&pLocal2, 3);
+                    ((Interface_140890A90*)pThis)->vf27(&pLocal2, 3);
                     nLocal3 = 1;
                 }
             }
@@ -1779,11 +1656,11 @@ unsigned char sub_0000000140890A90(void* pArg1, void* pArg2)
 }
 
 // 0x0000000140890BA0
-bool sub_0000000140890BA0(Object_140890BA0* pArg1, Object_140C6BB50* pArg2)
+bool sub_0000000140890BA0(InventoryItemWidget* pThis, Object_140C6BB50* pArg2)
 {
-    void* pLocal1 = sub_0000000140892210(pArg1);
+    void* pLocal1 = sub_0000000140892210(pThis);
     void* pLocal2;
-    pArg1->Slot24(&pLocal2, pArg2);
+    ((Object_140890BA0*)pThis)->Slot24(&pLocal2, pArg2);
     bool bLocal3 = false;
     if (sub_00000001404032B0(24) && pLocal1 && sub_0000000140551010((UNIT*)pArg2))
     {
@@ -1800,7 +1677,7 @@ bool sub_0000000140890BA0(Object_140890BA0* pArg1, Object_140C6BB50* pArg2)
 }
 
 // 0x0000000140890C80
-void sub_0000000140890C80(void* pArg1, void* pArg2)
+void sub_0000000140890C80(InventoryItemWidget* pThis, void* pArg2)
 {
     unsigned char nLocal1 = ItemGetInvPage((UNIT*)pArg2);
     int nLocal2 = -1;
@@ -1823,10 +1700,10 @@ void sub_0000000140890C80(void* pArg1, void* pArg2)
 }
 
 // 0x0000000140890D60
-void* sub_0000000140890D60(Object_140890D60* pArg1, void* pArg2)
+void* sub_0000000140890D60(InventoryItemWidget* pThis, void* pArg2)
 {
     unsigned char nLocal1 = 0;
-    UNIT* pLocal2 = (UNIT*)pArg1->Slot25(pArg2);
+    UNIT* pLocal2 = (UNIT*)((Object_140890D60*)pThis)->Slot25(pArg2);
     if (pLocal2 && !sub_00000001406509C0(pLocal2))
     {
         unsigned char nLocal3 = 4;

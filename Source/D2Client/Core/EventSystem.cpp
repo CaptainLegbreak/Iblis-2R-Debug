@@ -33,7 +33,6 @@ struct D2Record140F0C810Strc;
 struct Element_1403ED7A0;
 struct Element_1403EF2C0;
 struct Handlers_1403E8B60;
-struct IAllocator_415AEB00;
 struct Key_1403E92E0;
 struct Object_14033C620;
 struct Object_140355A00;
@@ -76,8 +75,6 @@ struct Object_1403E8A00_1;
 struct Object_1403E8A00_2;
 struct Object_1403E8B60;
 struct Object_1403E8B60_1;
-struct Object_1403E8B60_2;
-struct Object_1403E8B60_3;
 struct Object_1403E8B60_4;
 struct Object_1403E8CC0;
 struct Object_1403E8CC0_1;
@@ -415,20 +412,6 @@ struct Object_1403E8B60_1
     Object_1403E8B60_1() = default;
     Object_1403E8B60_1(int, int, int);
     void* _unk0x00[3];
-};
-struct Object_1403E8B60_2
-{
-    void* _unk0x00[3];
-    unsigned char n18;                  // 0x18
-    unsigned char _unk0x19;
-    unsigned short _unk0x1A;
-    int _unk0x1C;
-    void* _unk0x20[3];
-};
-struct Object_1403E8B60_3
-{
-    char _unk0x00[0x20];
-    void* p20;                          // 0x20
 };
 struct Object_1403E8B60_4
 {

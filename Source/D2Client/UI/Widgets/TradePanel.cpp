@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <cstring>
 #include "D2UI/UISystem.h"
+#include "D2UI/Widgets.h"
 #include "D2Assert.h"
 #include "D2Client/WidgetsPrivate.h"
 
@@ -24,8 +25,6 @@
 
 struct D2AssertSite;
 struct D2InventoryStrc;
-struct D2RLoadingStrc;
-struct D2UIManagerStrc;
 struct D2UIWidgetStrc;
 struct Object_140356B90;
 struct Object_14038FF10;
@@ -39,14 +38,10 @@ struct Object_1408F51F0;
 struct Object_1408F5980;
 struct Object_1408F5A20;
 struct Object_1408F5A20_1;
-struct Object_1408F5F50;
-struct Object_1408F6010;
 struct Object_1415B5BF0;
 struct PropertyStore;
 struct Reported;
-struct TradePanel;
 struct TypeField;
-struct Widget;
 
 
 struct Object_140356B90
@@ -78,16 +73,6 @@ struct Object_1408F5A20_1
     char _unk0x00[0x88];
     unsigned char n88;                      // 0x88
 };
-struct Object_1408F5F50
-{
-    char _unk0x00[0x189];
-    unsigned char n189;                     // 0x189
-};
-struct Object_1408F6010
-{
-    char _unk0x00[0x189];
-    unsigned char n189;                     // 0x189
-};
 struct Object_1415B5BF0
 {
     void* p00;                              // 0x00
@@ -117,11 +102,6 @@ struct Reported
     char _unk0x841[0x51B];
     char nD5C;                              // 0xD5C
 };
-struct TradePanel
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
-};
 struct TypeField
 {
     const char* szName;                     // 0x00
@@ -131,14 +111,6 @@ struct TypeField
     int nKind;                              // 0x20
     int nIndex;                             // 0x24
     long long nExtra;                       // 0x28
-};
-struct Widget
-{
-
-
-    void OnMessage(void*);   // 0x00000001415B04B0
-    void Draw_1415B0380();   // 0x00000001415B0380
-    void* GetBoundingRectOfChildren(void*);   // 0x00000001415B0740
 };
 struct sub_00000001408F6AC0
 {
@@ -155,21 +127,21 @@ extern char g_0000000145CB7150[];   // 0x0000000145CB7150
 
 
 // 0x00000001408F5140
-void Draw(TradePanel* pArg1)
+void Draw(TradePanel* pThis)
 {
     Object_1408F5140 tLocal1;
     ((float(*)(void*, void*, unsigned char))ZoneScoped)(&tLocal1, g_0000000145CB72C0, 1);
-    void* pLocal2 = (void*)strlen((const char*)c_str(&pArg1->n08));
-    void* pLocal3 = c_str(&pArg1->n08);
+    void* pLocal2 = (void*)strlen((const char*)c_str(&pThis->n8));
+    void* pLocal3 = c_str(&pThis->n8);
     ((void(*)(void*, void*, void*))sub_000000014069E5D0)(&tLocal1, pLocal3, pLocal2);
     PropertyStore* pLocal4 = UISystem::GetPropertyStore();
     if (sub_000000014040C970(pLocal4, (void*)0x58A6C9ACC4942E9C))
-        ((Widget*)pArg1)->Draw_1415B0380();
+        pThis->Draw_1415B0380();
     sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x00000001408F51F0
-void sub_00000001408F51F0(void* pArg1, Object_1408F51F0* pArg2)
+void sub_00000001408F51F0(TradePanel* pThis, Object_1408F51F0* pArg2)
 {
     void* pLocal1 = UISystem::GetPropertyStore();
     if (sub_000000014040C970(pLocal1, (void*)0x58A6C9ACC4942E9CULL))
@@ -177,13 +149,13 @@ void sub_00000001408F51F0(void* pArg1, Object_1408F51F0* pArg2)
         switch ((long long)sub_0000000140699710(&pArg2->n00))
         {
         case 7641972179816470064:
-            sub_00000001408F5980(pArg1, (Object_1408F5980*)pArg2);
+            sub_00000001408F5980(pThis, (Object_1408F5980*)pArg2);
             return;
         case 5395426454304153666:
-            sub_00000001408F5A20((Object_1408F6010*)pArg1, (Object_1408F5A20_1*)pArg2);
+            sub_00000001408F5A20(pThis, (Object_1408F5A20_1*)pArg2);
             return;
         default:
-            OnMessage((Widget*)pArg1, pArg2);
+            OnMessage((Widget*)pThis, pArg2);
         }
     }
 }
@@ -203,39 +175,39 @@ void* sub_00000001408F52A0()
 }
 
 // 0x00000001408F54F0
-void sub_00000001408F54F0(D2RLoadingStrc* pArg1)
+void sub_00000001408F54F0(TradePanel* pThis)
 {
-    sub_00000001408F55F0(pArg1, UnitGetControl(UnitGetControlIndex()));
+    sub_00000001408F55F0(pThis, UnitGetControl(UnitGetControlIndex()));
     sub_00000001404035B0(1, 0);
-    sub_00000001408F56A0((D2UIWidgetStrc*)pArg1, 1);
-    OnOpened(pArg1);
+    sub_00000001408F56A0(pThis, 1);
+    OnOpened(pThis);
 }
 
 // 0x00000001408F5540
-void sub_00000001408F5540(void* pArg1)
+void sub_00000001408F5540(TradePanel* pThis)
 {
 #line 155 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\TradePanel.cpp"
     D2_ASSERT_MESSAGE(!TradeWaitingForServer() || GameShouldExitGame(), "Still waiting for trade response from server, but trade UI is closing. This can cause unpredictable behavior.");
-    sub_00000001408F55F0(pArg1, nullptr);
+    sub_00000001408F55F0(pThis, nullptr);
     sub_00000001404035E0(1, 0);
     PropertyStore* pLocal1 = UISystem::GetPropertyStore();
     unsigned char nLocal2 = 0;
     ((void(*)(PropertyStore*, unsigned long long, const bool&))sub_00000001404A9F60)(pLocal1, 0x58A6C9ACC4942E9C, *(bool const*)(&nLocal2));
-    sub_00000001408F56A0((D2UIWidgetStrc*)pArg1, 0);
-    OnClosed(pArg1);
+    sub_00000001408F56A0(pThis, 0);
+    OnClosed(pThis);
 }
 
 // 0x00000001408F55F0
-void sub_00000001408F55F0(void* pArg1, void* pArg2)
+void sub_00000001408F55F0(TradePanel* pThis, void* pArg2)
 {
-    Object_14072C310* pLocal1 = (Object_14072C310*)sub_000000014072BAE0(pArg1, (void*)"grid_them");
+    Object_14072C310* pLocal1 = (Object_14072C310*)sub_000000014072BAE0(pThis, (void*)"grid_them");
     if (pLocal1)
     {
         sub_000000014088DB70((Object_14088DB70*)pLocal1, (UNIT*)pArg2);
         sub_000000014072C310(pLocal1, pArg2);
         sub_000000014072C270((Object_14072C270*)pLocal1, 1);
     }
-    Object_14072C310* pLocal2 = (Object_14072C310*)sub_000000014072BAE0(pArg1, (void*)"grid_us");
+    Object_14072C310* pLocal2 = (Object_14072C310*)sub_000000014072BAE0(pThis, (void*)"grid_us");
     if (pLocal2)
     {
         sub_000000014088DB70((Object_14088DB70*)pLocal2, (UNIT*)pArg2);
@@ -245,7 +217,7 @@ void sub_00000001408F55F0(void* pArg1, void* pArg2)
 }
 
 // 0x00000001408F56A0
-void sub_00000001408F56A0(D2UIWidgetStrc* pArg1, unsigned char nArg2)
+void sub_00000001408F56A0(TradePanel* pThis, unsigned char nArg2)
 {
     if (sub_0000000140336790())
     {
@@ -267,11 +239,11 @@ void sub_00000001408F56A0(D2UIWidgetStrc* pArg1, unsigned char nArg2)
                     sub_00000001406B4580((Object_1406B4580*)pLocal2, 22);
                     sub_00000001406B4580((Object_1406B4580*)pLocal2, 1);
                 }
-                sub_00000001415B5F80(pArg1);
+                sub_00000001415B5F80((D2UIWidgetStrc*)pThis);
             }
             return;
         }
-        sub_00000001415B5FB0(pArg1);
+        sub_00000001415B5FB0((D2UIWidgetStrc*)pThis);
         Object_140356B90 tLocal5;
         void* pLocal6 = sub_0000000140355A80(&tLocal5, D2UINameStrc("PanelManager", 12), D2UINameStrc("ClosePanel", 10));
         UISystem::Broadcast(sub_0000000140390D80(pLocal6, (void*)"ControllerOverlay"));
@@ -280,12 +252,12 @@ void sub_00000001408F56A0(D2UIWidgetStrc* pArg1, unsigned char nArg2)
 }
 
 // 0x00000001408F5980
-void sub_00000001408F5980(void* pArg1, Object_1408F5980* pArg2)
+void sub_00000001408F5980(TradePanel* pThis, Object_1408F5980* pArg2)
 {
     switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
     {
     case -5163529957953437937:
-        sub_00000001408F5F50((Object_1408F5F50*)pArg1);
+        sub_00000001408F5F50(pThis);
         sub_000000014158F900();
         return;
     case 6810094627750038563:
@@ -299,7 +271,7 @@ void sub_00000001408F5980(void* pArg1, Object_1408F5980* pArg2)
 }
 
 // 0x00000001408F5A20
-void sub_00000001408F5A20(Object_1408F6010* pArg1, Object_1408F5A20_1* pArg2)
+void sub_00000001408F5A20(TradePanel* pThis, Object_1408F5A20_1* pArg2)
 {
     bool bLocal1 = false;
     Object_1408F5A20* pLocal2 = (Object_1408F5A20*)sub_0000000140699530(pArg2);
@@ -312,9 +284,9 @@ void sub_00000001408F5A20(Object_1408F6010* pArg1, Object_1408F5A20_1* pArg2)
         pLocal4 = UISystem::GetPropertyStore();
         if (sub_000000014040C970(pLocal4, (void*)0x58A6C9ACC4942E9C))
         {
-            void* pLocal6 = sub_0000000140699470(pArg1, (void*)"ready_us");
+            void* pLocal6 = sub_0000000140699470(pThis, (void*)"ready_us");
             bool bLocal7 = pLocal6 && sub_00000001415E72B0(pLocal6);
-            void* pLocal8 = sub_0000000140699470(pArg1, (void*)"ready_them");
+            void* pLocal8 = sub_0000000140699470(pThis, (void*)"ready_them");
             bool bLocal9 = pLocal8 && sub_00000001415E72B0(pLocal8);
             bool bLocal10 = sub_000000014069F740(sub_000000014048CFD0(sub_000000014158F8B0())) != nullptr;
             if (bLocal9)
@@ -322,7 +294,7 @@ void sub_00000001408F5A20(Object_1408F6010* pArg1, Object_1408F5A20_1* pArg2)
             else if (INVENTORYGetHandItem((D2InventoryStrc*)UnitGetInventoryEx((UNIT*)UnitGetControl(UnitGetControlIndex()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\TradePanel.cpp", 261)) && !bLocal10)
                 bLocal1 = true;
             else if (!bLocal7)
-                sub_00000001408F6010(pArg1);
+                sub_00000001408F6010(pThis);
         }
         break;
     case 0x2D5172CAC7C938CULL:
@@ -358,10 +330,10 @@ void sub_00000001408F5A20(Object_1408F6010* pArg1, Object_1408F5A20_1* pArg2)
             {
             case 0:
                 if (bLocal12)
-                    sub_00000001408F6010(pArg1);
+                    sub_00000001408F6010(pThis);
                 break;
             case 5:
-                sub_00000001415B5F80((D2UIWidgetStrc*)pArg1);
+                sub_00000001415B5F80((D2UIWidgetStrc*)pThis);
                 bLocal1 = true;
                 break;
             case 23:
@@ -374,14 +346,14 @@ void sub_00000001408F5A20(Object_1408F6010* pArg1, Object_1408F5A20_1* pArg2)
             case 4:
                 if (!pLocal2->n19)
                 {
-                    sub_00000001408F6010(pArg1);
+                    sub_00000001408F6010(pThis);
                     PropertyStore* pLocal13 = UISystem::GetPropertyStore();
                     sub_00000001404CFFE0(sub_000000014040C970(pLocal13, (void*)-948060985116032494LL));
                     bLocal1 = true;
                     break;
                 }
                 if (bLocal12)
-                    sub_00000001408F6010(pArg1);
+                    sub_00000001408F6010(pThis);
             }
         }
     }
@@ -390,35 +362,35 @@ void sub_00000001408F5A20(Object_1408F6010* pArg1, Object_1408F5A20_1* pArg2)
         sub_000000014158F900();
         return;
     }
-    OnMessage((Widget*)pArg1, pArg2);
+    OnMessage((Widget*)pThis, pArg2);
 }
 
 // 0x00000001408F5F50
-void sub_00000001408F5F50(Object_1408F5F50* pArg1)
+void sub_00000001408F5F50(TradePanel* pThis)
 {
-    void* pLocal1 = sub_0000000140699470(pArg1, (void*)"ready_us");
+    void* pLocal1 = sub_0000000140699470(pThis, (void*)"ready_us");
     if (pLocal1)
     {
         PropertyStore* pLocal2;
         if ((pLocal2 = UISystem::GetPropertyStore(), sub_000000014040C970(pLocal2, (void*)0x69D7B777A08F2E84)))
         {
-            sub_00000001408F6010((Object_1408F6010*)pArg1);
+            sub_00000001408F6010(pThis);
             return;
         }
         PropertyStore* pLocal3 = UISystem::GetPropertyStore();
         unsigned char nLocal4 = 1;
         ((void(*)(PropertyStore*, unsigned long long, const bool&))sub_00000001404A9F60)(pLocal3, 0x69D7B777A08F2E84, *(bool const*)(&nLocal4));
         sub_00000001406A4CF0(0);
-        if (!pArg1->n189)
+        if (!pThis->n189)
         {
             sub_00000001415DB1B0(pLocal1);
-            pArg1->n189 = 1;
+            pThis->n189 = 1;
         }
     }
 }
 
 // 0x00000001408F6010
-void sub_00000001408F6010(Object_1408F6010* pArg1)
+void sub_00000001408F6010(TradePanel* pThis)
 {
     PropertyStore* pLocal1 = UISystem::GetPropertyStore();
     if (sub_000000014040C970(pLocal1, (void*)0x69D7B777A08F2E84))
@@ -427,32 +399,32 @@ void sub_00000001408F6010(Object_1408F6010* pArg1)
         unsigned char nLocal3 = 0;
         ((void(*)(PropertyStore*, unsigned long long, const bool&))sub_00000001404A9F60)(pLocal2, 0x69D7B777A08F2E84, *(bool const*)(&nLocal3));
         sub_00000001406A4E00();
-        if (pArg1->n189)
+        if (pThis->n189)
         {
-            void* pLocal4 = sub_0000000140699470(pArg1, (void*)"ready_us");
+            void* pLocal4 = sub_0000000140699470(pThis, (void*)"ready_us");
             if (pLocal4)
                 sub_00000001415DB1B0(pLocal4);
-            pArg1->n189 = 0;
+            pThis->n189 = 0;
         }
     }
 }
 
 // 0x00000001408F6990
-void* sub_00000001408F6990(Object_1415B5BF0* pArg1, void* pArg2, void* pArg3)
+void* sub_00000001408F6990(TradePanel* pThis, void* pArg2, void* pArg3)
 {
-    sub_00000001415B5BF0(pArg1, pArg2, pArg3);
-    pArg1->p00 = g_0000000145CB7150;
-    pArg1->f168 = 0.0f;
-    pArg1->f16C = 1.0f;
-    pArg1->f170 = 0.0f;
-    pArg1->f174 = 1.0f;
-    pArg1->f178 = 1.0f;
-    pArg1->f17C = 0.0f;
-    pArg1->f180 = 0.0f;
-    pArg1->f184 = 1.0f;
-    pArg1->n188 = 0;
-    pArg1->n189 = 0;
-    return pArg1;
+    sub_00000001415B5BF0(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_0000000145CB7150;
+    pThis->m_enabledTint.r = 0.0f;
+    pThis->m_enabledTint.g = 1.0f;
+    pThis->m_enabledTint.b = 0.0f;
+    pThis->m_enabledTint.a = 1.0f;
+    pThis->m_disabledTint.r = 1.0f;
+    pThis->m_disabledTint.g = 0.0f;
+    pThis->m_disabledTint.b = 0.0f;
+    pThis->m_disabledTint.a = 1.0f;
+    pThis->n188 = 0;
+    pThis->n189 = 0;
+    return (Object_1415B5BF0*)pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001408F6C50

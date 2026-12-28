@@ -64,7 +64,6 @@ struct Object_14076CB20;
 struct Object_14076D6B0;
 struct Object_1407715D0;
 struct Object_142A47E70;
-struct Setting_0000000140093760;
 struct sub_0000000149E8DDA0_Static;
 struct sub_0000000149E8DDA0_Static_in57760;
 

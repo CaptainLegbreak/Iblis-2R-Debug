@@ -36,7 +36,6 @@ struct Group_1406CAF70_1;
 struct Held_140079380;
 struct IAllocator_415AEB00;
 struct Object_140079380;
-struct Object_140571D30;
 struct Object_140680A10;
 struct Object_1406C9CB0;
 struct Object_1406C9CB0_1;
@@ -330,7 +329,6 @@ struct Object_1406EAD80_2;
 struct Object_1406EAD80_3;
 struct Object_1406EAD80_4;
 struct Object_1406EAD80_5;
-struct Object_1406EAD80_6;
 struct Object_1406EB230;
 struct Object_1406EB990;
 struct Object_1406EB9D0;
@@ -360,7 +358,6 @@ struct Object_1406ED130_1;
 struct Object_1406ED330;
 struct Object_1406ED430;
 struct Object_1406ED430_1;
-struct Object_1406ED430_2;
 struct Object_1409F7770;
 struct Object_1409F7770_1;
 struct Object_142D09F60_Arg1;
@@ -2024,13 +2021,6 @@ struct Object_1406EAD80_5
 {
     long long _unk0x00[2];
 };
-struct Object_1406EAD80_6
-{
-    unsigned char n00;                  // 0x00
-    unsigned char _unk0x01;
-    unsigned short _unk0x02;
-    int _unk0x04;
-};
 struct Object_1406EB230
 {
     char _unk0x00[0x8];
@@ -2177,12 +2167,6 @@ struct Object_1406ED430_1
 {
     char _unk0x00[0x48];
     unsigned char n48;                  // 0x48
-};
-struct Object_1406ED430_2
-{
-    char _unk0x00[0xD8];
-    unsigned char nD8;                  // 0xD8
-    char _unk0xD9[191];
 };
 struct Object_142D09F60_Arg1
 {

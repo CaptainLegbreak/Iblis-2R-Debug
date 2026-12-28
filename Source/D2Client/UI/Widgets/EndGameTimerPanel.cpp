@@ -3,6 +3,8 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2UI/UISystem.h"
+#include "D2UI/Widgets.h"
+#include "D2R/StringView.h"
 #include "D2Client/WidgetsPrivate.h"
 
 
@@ -14,12 +16,8 @@ struct Object_140355A80_3;
 struct Object_140355A80_4;
 struct Object_140356B90;
 struct Object_14057EBF0_2;
-struct Object_1415B02A0_1;
-struct Object_1415B5BF0;
 struct Object_1415D8460_1;
 struct Object_143F93B40;
-struct Object_143F93B40_1;
-struct Object_143F93C30;
 struct Object_143F93C30_1;
 struct Object_143F93C30_2;
 struct Object_143F93C30_3;
@@ -27,7 +25,6 @@ struct Object_143F93C30_4;
 struct Object_143F93C30_5;
 struct Object_143F93C30_6;
 struct Object_143F942A0;
-struct PropertyStore;
 struct sub_00000001403C03E0_Pair;
 struct sub_00000001415F2B80_Object;
 
@@ -59,18 +56,6 @@ struct Object_143F93B40
     virtual void Slot8();
     virtual void Slot9(int);
     virtual void Slot10(int);
-};
-struct Object_143F93B40_1
-{
-    void* _unk0x00[3];
-};
-struct Object_143F93C30
-{
-    char _unk0x00[0x168];
-    void* p168;                         // 0x168
-    int n170;                           // 0x170
-    char _unk0x174[0x4];
-    unsigned char n178;                 // 0x178
 };
 struct Object_143F93C30_1
 {
@@ -147,22 +132,20 @@ extern char g_00000001489D5CE0[];   // 0x00000001489D5CE0
 
 
 // 0x0000000143F93B40
-void sub_0000000143F93B40(sub_00000001415F2B80_Object* pArg1)
+void sub_0000000143F93B40(EndGameTimerPanel* pThis)
 {
-    pArg1->p168 = (Object_143F93B40*)sub_000000014069D660(pArg1, (void*)"TimerLabel");
-    Object_143F93B40_1 tLocal1;
-    Object_143F93B40_1* pLocal2 = &tLocal1;
-    sub_0000000140387B90((LootFilterString*)(&pArg1->n178), StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal2, (void*)"LordofTerrordied")));
-    if (pArg1->p168)
+    pThis->p168 = (Object_143F93B40*)sub_000000014069D660(pThis, (void*)"TimerLabel");
+    sub_0000000140387B90((LootFilterString*)(&pThis->n178), StrGetStringByKey(StringView("LordofTerrordied")));
+    if ((Object_143F93B40*)pThis->p168)
     {
-        pArg1->p168->Slot9(0);
-        pArg1->p168->Slot10(0);
+        ((Object_143F93B40*)pThis->p168)->Slot9(0);
+        ((Object_143F93B40*)pThis->p168)->Slot10(0);
     }
-    sub_00000001415B01F0((Object_1415B01F0*)pArg1);
+    sub_00000001415B01F0(pThis);
 }
 
 // 0x0000000143F93C30
-void sub_0000000143F93C30(Object_143F93C30* pArg1)
+void sub_0000000143F93C30(EndGameTimerPanel* pThis)
 {
     void* pLocal1 = (void*)TIME_GetNanoseconds();
     void* pLocal2 = UISystem::GetPropertyStore();
@@ -177,34 +160,34 @@ void sub_0000000143F93C30(Object_143F93C30* pArg1)
             void* pLocal5 = UISystem::GetPropertyStore();
             int nLocal6 = sub_0000000140558F30(pLocal5, (void*)0x25D52EF20E4035F9ULL);
             void* pLocal7 = UnitGetFromId(nLocal6, 1);
-            if (pArg1->p168 && pLocal7)
+            if (pThis->p168 && pLocal7)
             {
                 int nLocal8 = UnitGetMode((UNIT const*)pLocal7);
                 if (nLocal8 != 12)
                 {
-                    void* pLocal9 = bcFromSeconds((void*)(long long)pArg1->n170);
+                    void* pLocal9 = bcFromSeconds((void*)(long long)pThis->m_diabloDeathAnimTimerDelay);
                     void* pLocal10 = sub_0000000143F94260(pLocal4, g_00000001489D5C10);
                     void* pLocal11 = sub_000000014037A860(pLocal10, pLocal9);
                     if (sub_0000000143CA7020(pLocal11, pLocal1))
                     {
-                        ((Interface_143F93C30*)pArg1->p168)->vf9(1);
-                        ((Interface_143F93C30*)pArg1->p168)->vf10(1);
+                        ((Interface_143F93C30*)pThis->p168)->vf9(1);
+                        ((Interface_143F93C30*)pThis->p168)->vf10(1);
                     }
                 }
                 else
                 {
-                    ((Interface_143F93C30*)pArg1->p168)->vf9(1);
-                    ((Interface_143F93C30*)pArg1->p168)->vf10(1);
+                    ((Interface_143F93C30*)pThis->p168)->vf9(1);
+                    ((Interface_143F93C30*)pThis->p168)->vf10(1);
                 }
             }
-            if (pArg1->p168 && sub_000000014040F370(pArg1->p168))
+            if (pThis->p168 && sub_000000014040F370(pThis->p168))
             {
                 void* pLocal12 = sub_000000014037A6E0(pLocal4, pLocal1);
                 Object_143F93C30_1 tLocal13;
                 sub_0000000140339830(&tLocal13);
-                void* pLocal14 = pArg1->p168;
+                void* pLocal14 = pThis->p168;
                 void* pLocal15 = bcToSeconds(pLocal12);
-                void* pLocal16 = c_str(&pArg1->n178);
+                void* pLocal16 = c_str(&pThis->n178);
                 void* pLocal17 = sub_00000001404109E0(&tLocal13, pLocal16, pLocal15);
                 ((sub_00000001403C03E0_Pair*)pLocal17)->Make(&tLocal18);
                 sub_00000001415D8460((Object_1415D8460_1*)pLocal14, &tLocal18);
@@ -227,17 +210,17 @@ void sub_0000000143F93C30(Object_143F93C30* pArg1)
             sub_0000000140356B90((Object_140356B90*)(&tLocal22));
         }
     }
-    Update_1415B02A0((Object_1415B02A0_1*)pArg1);
+    Update_1415B02A0(pThis);
 }
 
 // 0x0000000143F942A0
-void* sub_0000000143F942A0(Object_143F942A0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F942A0(EndGameTimerPanel* pThis, void* pArg2, void* pArg3)
 {
-    sub_00000001415B5BF0((Object_1415B5BF0*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489D5CE0;
-    pArg1->p168 = 0;
-    pArg1->n170 = 10;
-    sub_0000000140339830(&pArg1->n178);
-    return pArg1;
+    sub_00000001415B5BF0(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_00000001489D5CE0;
+    pThis->p168 = 0;
+    pThis->m_diabloDeathAnimTimerDelay = 10;
+    sub_0000000140339830(&pThis->n178);
+    return (Object_143F942A0*)pThis;
 }
 

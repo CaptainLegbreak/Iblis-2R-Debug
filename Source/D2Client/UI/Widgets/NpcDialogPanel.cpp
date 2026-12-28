@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2UI/UISystem.h"
+#include "D2UI/Widgets.h"
 #include "D2Assert.h"
 #include "D2Client/WidgetsPrivate.h"
 
@@ -23,17 +24,14 @@ struct Object_14074C0B0;
 struct Object_1407BC9C0;
 struct Object_1408AD0A0;
 struct Object_1408AD570;
-struct Object_1408AD570_1;
 struct Object_1408AD6C0;
 struct Object_1408AD6C0_1;
 struct Object_1408AD6C0_2;
-struct Object_1408AD6C0_3;
 struct Object_1408AD6C0_4;
 struct Object_1408AD6C0_5;
 struct Object_1408ADD70;
 struct Object_1408ADD70_1;
 struct Object_1408ADE60;
-struct Object_1408ADE60_1;
 struct Object_1408ADE60_2;
 struct Object_1408AE020;
 struct Object_1408AE020_1;
@@ -135,15 +133,6 @@ struct Object_1408AD570
     int n10;                            // 0x10
     int n14;                            // 0x14
 };
-struct Object_1408AD570_1
-{
-    char _unk0x00[0x220];
-    int n220;                           // 0x220
-    int n224;                           // 0x224
-    int n228;                           // 0x228
-    char _unk0x22C[0xC];
-    unsigned char n238;                 // 0x238
-};
 struct Object_1408AD6C0_2
 {
     long long _unk0x00[18];
@@ -160,14 +149,6 @@ struct Object_1408AD6C0_1
     void* p00;                          // 0x00
     int n08;                            // 0x08
     int n0C;                            // 0x0C
-};
-struct Object_1408AD6C0_3
-{
-    char _unk0x00[0x180];
-    unsigned char n180;                 // 0x180
-    char _unk0x181[0xAB];
-    int n22C;                           // 0x22C
-    int n230;                           // 0x230
 };
 struct Object_1408AD6C0_4
 {
@@ -202,11 +183,6 @@ struct Object_1408ADE60
     virtual void Slot8();
     virtual void Slot9(bool);
     virtual void Slot10(bool);
-};
-struct Object_1408ADE60_1
-{
-    char _unk0x00[0x239];
-    unsigned char n239;                     // 0x239
 };
 struct Object_1408ADE60_2
 {
@@ -310,15 +286,15 @@ extern char g_0000000145CA6960[];   // 0x0000000145CA6960
 
 
 // 0x00000001408ACBB0
-void sub_00000001408ACBB0(void* pArg1)
+void sub_00000001408ACBB0(NpcDialogPanel* pThis)
 {
     sub_0000000140513140(sub_0000000140512880());
     Object_140356B90 tLocal1;
     void* pLocal2 = sub_0000000140355A80(&tLocal1, D2UINameStrc("PanelManager", 12), D2UINameStrc("ClosePanel", 10));
     UISystem::Broadcast(sub_0000000140390D80(pLocal2, (void*)"HireMenuPanel"));
     sub_0000000140356B90(&tLocal1);
-    sub_00000001408ADF80((D2UIWidgetStrc*)pArg1);
-    OnClosed(pArg1);
+    sub_00000001408ADF80(pThis);
+    OnClosed(pThis);
 }
 
 // 0x00000001408ACD00
@@ -346,30 +322,30 @@ bool sub_00000001408AD040()
 }
 
 // 0x00000001408AD0A0
-void sub_00000001408AD0A0(Object_14038FF10* pArg1, Object_1408AD0A0* pArg2)
+void sub_00000001408AD0A0(NpcDialogPanel* pThis, Object_1408AD0A0* pArg2)
 {
-    pArg1->p248 = nullptr;
-    sub_00000001415B1930(pArg1, (void*)"ActiveElements");
+    pThis->p248 = nullptr;
+    sub_00000001415B1930(pThis, (void*)"ActiveElements");
     Object_1415B00B0* pLocal1 = (Object_1415B00B0*)((void*(*)(unsigned long long))sub_0000000140367000)(136);
-    void* pLocal2 = pLocal1 ? Base_14064A530(pLocal1, (void*)"ActiveElements", pArg1) : nullptr;
-    sub_00000001415B1300(pArg1, pLocal2);
-    pArg1->n239 = 1;
-    sub_00000001408AD810(pArg1, pArg2);
-    sub_00000001408ADE60((Object_1408ADE60_1*)pArg1, 1);
-    void* pLocal3 = sub_00000001415B16D0(pArg1, (void*)"ClickCatcher");
+    void* pLocal2 = pLocal1 ? Base_14064A530((Widget*)pLocal1, (void*)"ActiveElements", pThis) : nullptr;
+    sub_00000001415B1300(pThis, pLocal2);
+    pThis->n239 = 1;
+    sub_00000001408AD810(pThis, pArg2);
+    sub_00000001408ADE60(pThis, 1);
+    void* pLocal3 = sub_00000001415B16D0(pThis, (void*)"ClickCatcher");
     void* pLocal4;
-    void* pLocal5 = sub_000000014069E4D0(pArg1, &pLocal4);
+    void* pLocal5 = sub_000000014069E4D0(pThis, &pLocal4);
     sub_00000001415B0B50(pLocal3, pLocal5);
-    pArg1->p178 = pArg2->p20 ? pArg2->p20 : pArg2->p28;
-    pArg1->n234 = pArg2->n0C;
+    pThis->p178 = pArg2->p20 ? pArg2->p20 : pArg2->p28;
+    pThis->n234 = pArg2->n0C;
     Object_14038FF10* pLocal6 = (Object_14038FF10*)sub_00000001408AF1E0(sub_000000014158F8B0());
-    if (pLocal6 && pLocal6 != pArg1 && sub_000000014038FF10(pLocal6))
-        pArg1->p250 = pLocal6;
-    if (pArg1->n239)
+    if (pLocal6 && pLocal6 != (Object_14038FF10*)pThis && sub_000000014038FF10(pLocal6))
+        pThis->p250 = pLocal6;
+    if (pThis->n239)
     {
-        if (pArg1->p248 && sub_00000001408AF210(pArg1->p248) > 0)
+        if ((Object_1408AF210*)pThis->p248 && sub_00000001408AF210((Object_1408AF210*)pThis->p248) > 0)
         {
-            Object_1408AF210* pLocal7 = pArg1->p248;
+            Object_1408AF210* pLocal7 = (Object_1408AF210*)pThis->p248;
             sub_00000001415E7330(sub_00000001407BC9C0((Object_1407BC9C0*)pLocal7, 0));
         }
     }
@@ -381,9 +357,9 @@ void sub_00000001408AD0A0(Object_14038FF10* pArg1, Object_1408AD0A0* pArg2)
     }
     D2UIManagerStrc* pLocal9 = sub_000000014158F8B0();
     sub_00000001415CD220(pLocal9, 1);
-    if (pArg1->p248)
+    if ((Object_1408AF210*)pThis->p248)
     {
-        Object_1408AF210* pLocal10 = pArg1->p248;
+        Object_1408AF210* pLocal10 = (Object_1408AF210*)pThis->p248;
         sub_0000000141600C40(pLocal10, 0);
     }
     Object_14038FF10* pLocal11 = (Object_14038FF10*)UISystem::GetPanel("ControllerReconnectPanel");
@@ -401,15 +377,15 @@ void sub_00000001408AD0A0(Object_14038FF10* pArg1, Object_1408AD0A0* pArg2)
 }
 
 // 0x00000001408AD570
-void sub_00000001408AD570(Object_1408AD570_1* pArg1)
+void sub_00000001408AD570(NpcDialogPanel* pThis)
 {
     Object_1408AD570 tLocal1;
-    GetRect((Object_1415B0990*)pArg1, (Object_1415B0990_2*)(&tLocal1.n08));
-    tLocal1.n08 = pArg1->n220;
-    tLocal1.n0C = pArg1->n224 - pArg1->n228;
+    GetRect((Object_1415B0990*)pThis, (Object_1415B0990_2*)(&tLocal1.n08));
+    tLocal1.n08 = pThis->n220;
+    tLocal1.n0C = pThis->n224 - pThis->m_verticalOffset;
     if (UISystem::GetRenderingToHD())
     {
-        if (!pArg1->n238)
+        if (!pThis->n238)
         {
             sub_00000001404058A0(&tLocal1.n08, &tLocal1.n0C);
         }
@@ -422,95 +398,95 @@ void sub_00000001408AD570(Object_1408AD570_1* pArg1)
         tLocal1.n0C = (int)(fLocal3 / GetScale_14019F160());
     }
     tLocal1.n08 -= tLocal1.n10 / 2;
-    if (pArg1->n238)
+    if (pThis->n238)
     {
         tLocal1.n0C -= tLocal1.n14 / 2;
     }
-    sub_00000001415B0A30((Object_1415B0A30*)pArg1, &tLocal1.n08);
-    sub_00000001408ADD70(pArg1);
+    sub_00000001415B0A30((Object_1415B0A30*)pThis, &tLocal1.n08);
+    sub_00000001408ADD70(pThis);
 }
 
 // 0x00000001408AD6C0
-void sub_00000001408AD6C0(Object_1408AD6C0_3* pArg1, Object_1408AD6C0_4* pArg2, Object_1408AD6C0_5* pArg3, Object_1408AD6C0* pArg4)
+void sub_00000001408AD6C0(NpcDialogPanel* pThis, Object_1408AD6C0_4* pArg2, Object_1408AD6C0_5* pArg3, Object_1408AD6C0* pArg4)
 {
-    float fLocal1 = sub_000000014069E380((Object_14069E330*)pArg1);
+    float fLocal1 = sub_000000014069E380((Object_14069E330*)pThis);
     int nLocal2 = 0;
     for (; nLocal2 < pArg4->n1C; ++nLocal2)
     {
         Object_1408AD6C0_1 tLocal3;
         tLocal3.n08 = 0x7FFFFFFF;
         tLocal3.n0C = 0x7FFFFFFF;
-        tLocal3.p00 = sub_00000001416D2A00(&pArg4->a30[nLocal2], &pArg1->n180, fLocal1, &tLocal3.n08);
+        tLocal3.p00 = sub_00000001416D2A00(&pArg4->a30[nLocal2], &pThis->m_listStyle.fontFace, fLocal1, &tLocal3.n08);
         float fLocal4 = (float)(*(int*)((char*)&tLocal3 + 0));
         *(int*)((char*)&tLocal3 + 0) = (int)(fLocal4 / GetScale_14019F160());
         float fLocal5 = (float)(*(int*)((char*)&tLocal3 + 4));
         *(int*)((char*)&tLocal3 + 4) = (int)(fLocal5 / GetScale_14019F160());
         if (*(int*)((char*)&tLocal3 + 0) > pArg2->n00)
         {
-            pArg2->n00 = *(int*)((char*)&tLocal3 + 0) + pArg1->n22C;
+            pArg2->n00 = *(int*)((char*)&tLocal3 + 0) + pThis->m_listEntryPadding.x;
         }
         if (*(int*)((char*)&tLocal3 + 4) > pArg3->n00)
         {
-            pArg3->n00 = *(int*)((char*)&tLocal3 + 4) + pArg1->n230;
+            pArg3->n00 = *(int*)((char*)&tLocal3 + 4) + pThis->m_listEntryPadding.y;
         }
     }
 }
 
 // 0x00000001408ADD70
-void sub_00000001408ADD70(void* pArg1)
+void sub_00000001408ADD70(NpcDialogPanel* pThis)
 {
     float fLocal1 = (float)sub_0000000140348780();
     int nLocal2 = (int)(fLocal1 / GetScale_14019F160());
     float fLocal3 = (float)sub_00000001403487C0();
     int nLocal4 = (int)(fLocal3 / GetScale_14019F160());
     Object_1408ADD70 tLocal5;
-    GetRect((Object_1415B0990*)pArg1, (Object_1415B0990_2*)(&tLocal5));
+    GetRect((Object_1415B0990*)pThis, (Object_1415B0990_2*)(&tLocal5));
     int nLocal6 = nLocal2 - tLocal5.n08;
     int nLocal7 = 0;
     tLocal5.n00 = ((Object_1408ADD70_1*)sub_0000000140352A80(&tLocal5, &nLocal7, &nLocal6))->n00;
     int nLocal8 = nLocal4 - tLocal5.n0C;
     int nLocal9 = 0;
     tLocal5.n04 = ((Object_1408ADD70_1*)sub_0000000140352A80(&tLocal5.n04, &nLocal9, &nLocal8))->n00;
-    sub_00000001415B0A30((Object_1415B0A30*)pArg1, &tLocal5);
+    sub_00000001415B0A30((Object_1415B0A30*)pThis, &tLocal5);
 }
 
 // 0x00000001408ADE60
-void sub_00000001408ADE60(Object_1408ADE60_1* pArg1, unsigned char nArg2)
+void sub_00000001408ADE60(NpcDialogPanel* pThis, unsigned char nArg2)
 {
-    Object_1408ADE60* pLocal1 = (Object_1408ADE60*)sub_00000001415B16D0(pArg1, (void*)"ClickCatcher");
+    Object_1408ADE60* pLocal1 = (Object_1408ADE60*)sub_00000001415B16D0(pThis, (void*)"ClickCatcher");
     if (pLocal1)
     {
         pLocal1->Slot9(*(bool*)&nArg2);
         pLocal1->Slot10(*(bool*)&nArg2);
     }
-    Object_1408ADE60_2* pLocal2 = (Object_1408ADE60_2*)sub_00000001415B16D0(pArg1, (void*)"DialogBorder");
+    Object_1408ADE60_2* pLocal2 = (Object_1408ADE60_2*)sub_00000001415B16D0(pThis, (void*)"DialogBorder");
     if (pLocal2)
     {
-        pLocal2->Slot9(nArg2 && pArg1->n239 ? true : false);
-        pLocal2->Slot10(nArg2 && pArg1->n239 ? true : false);
+        pLocal2->Slot9(nArg2 && pThis->n239 ? true : false);
+        pLocal2->Slot10(nArg2 && pThis->n239 ? true : false);
     }
 }
 
 // 0x00000001408ADF80
-void sub_00000001408ADF80(D2UIWidgetStrc* pArg1)
+void sub_00000001408ADF80(NpcDialogPanel* pThis)
 {
-    sub_00000001415B5FB0(pArg1);
-    if (pArg1->p250)
+    sub_00000001415B5FB0((D2UIWidgetStrc*)pThis);
+    if ((Object_14038FF10*)pThis->p250)
     {
-        if (sub_000000014038FF10(pArg1->p250))
+        if (sub_000000014038FF10((Object_14038FF10*)pThis->p250))
         {
             D2UIManagerStrc* pLocal1 = sub_000000014158F8B0();
-            Object_14038FF10* pLocal2 = pArg1->p250;
+            Object_14038FF10* pLocal2 = (Object_14038FF10*)pThis->p250;
             sub_00000001415CD9E0(pLocal1, (D2UIWidgetStrc*)pLocal2);
         }
-        pArg1->p250 = nullptr;
+        pThis->p250 = nullptr;
     }
     D2UIManagerStrc* pLocal3 = sub_000000014158F8B0();
     sub_00000001415CD220(pLocal3, 1);
 }
 
 // 0x00000001408AE020
-bool sub_00000001408AE020(void* pArg1, void** pArg2)
+bool sub_00000001408AE020(NpcDialogPanel* pThis, void** pArg2)
 {
     bool bLocal1 = false;
     if (UISystem::GetRenderingToHD())
@@ -541,25 +517,25 @@ sub_00000001408AD040_Property* sub_00000001408AEA30(PropertyStore* pArg1, void* 
 }
 
 // 0x00000001408AEDC0
-void* sub_00000001408AEDC0(Object_1415B5BF0* pArg1, void* pArg2, void* pArg3)
+void* sub_00000001408AEDC0(NpcDialogPanel* pThis, void* pArg2, void* pArg3)
 {
-    sub_00000001415B5BF0(pArg1, pArg2, pArg3);
-    pArg1->p00 = g_0000000145CA6960;
-    sub_000000014040D6D0((sub_000000014040D6D0_Value*)(&pArg1->n168));
-    pArg1->p178 = nullptr;
-    sub_000000014040DB70((Object_14040DB70*)(&pArg1->n180));
-    pArg1->n220 = 0;
-    pArg1->n224 = 0;
-    pArg1->n228 = 0;
-    pArg1->n22C = 0;
-    pArg1->n230 = 0;
-    pArg1->n234 = 0;
-    pArg1->n238 = 0;
-    pArg1->n239 = 0;
-    pArg1->p240 = nullptr;
-    pArg1->p248 = nullptr;
-    pArg1->p250 = nullptr;
-    return pArg1;
+    sub_00000001415B5BF0(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_0000000145CA6960;
+    sub_000000014040D6D0((sub_000000014040D6D0_Value*)(&pThis->m_padding.left));
+    pThis->p178 = nullptr;
+    sub_000000014040DB70((Object_14040DB70*)(&pThis->m_listStyle.fontFace));
+    pThis->n220 = 0;
+    pThis->n224 = 0;
+    pThis->m_verticalOffset = 0;
+    pThis->m_listEntryPadding.x = 0;
+    pThis->m_listEntryPadding.y = 0;
+    pThis->n234 = 0;
+    pThis->n238 = 0;
+    pThis->n239 = 0;
+    pThis->p240 = nullptr;
+    pThis->p248 = nullptr;
+    pThis->p250 = nullptr;
+    return (Object_1415B5BF0*)pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001408ACA70, 0x00000001408AD810, 0x00000001408AF0B0

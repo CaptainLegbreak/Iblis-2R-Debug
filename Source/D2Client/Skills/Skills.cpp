@@ -73,7 +73,6 @@ struct Object_1409D5AE0;
 struct Object_1409E8AC0;
 struct Object_1409E8EF0;
 struct Object_140A3EC50;
-struct Object_140ADBD30;
 struct Object_140AF7E30_1;
 struct Object_140AF7FD0_1;
 struct Room;

@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Client/WidgetsPrivate.h"
+#include "D2UI/Widgets.h"
 
 
 struct Interface_1406BB2C0;
@@ -11,7 +12,6 @@ struct Interface_1406BB2C0_2;
 struct Object_1403916E0_1;
 struct Object_14069E330;
 struct Object_14069E520;
-struct Object_1406BB240;
 struct Object_1406BB2C0;
 struct Object_1406BB2C0_10;
 struct Object_1406BB2C0_12;
@@ -24,7 +24,6 @@ struct Object_1406BB2C0_4;
 struct Object_1406BB2C0_5;
 struct Object_1406BB2C0_6;
 struct Object_1406BB2C0_7;
-struct Object_1406BB2C0_8;
 struct Object_1406BB2C0_9;
 struct Object_140894060;
 struct Object_1415B0990;
@@ -82,12 +81,6 @@ struct Object_14069E330
 {
     void sub_00000001415B0FE0(Object_1403916E0_1*);   // 0x00000001415B0FE0
     void* _unk0x00[1];
-};
-struct Object_1406BB240
-{
-    char _unk0x00[0x168];
-    int n168;                           // 0x168
-    int n16C;                           // 0x16C
 };
 struct Object_1406BB2C0
 {
@@ -149,12 +142,6 @@ struct Object_1406BB2C0_7
 {
     void* _unk0x00[2];
 };
-struct Object_1406BB2C0_8
-{
-    char _unk0x00[0x168];
-    int n168;                           // 0x168
-    int n16C;                           // 0x16C
-};
 struct Object_1406BB2C0_9
 {
     void* _unk0x00[2];
@@ -170,22 +157,22 @@ extern char g_0000000145C72F4A[];   // 0x0000000145C72F4A
 
 
 // 0x00000001406BB240
-void sub_00000001406BB240(Object_1406BB240* pArg1, void* pArg2, unsigned char nArg3)
+void sub_00000001406BB240(MonsterHealthPanel* pThis, void* pArg2, unsigned char nArg3)
 {
     void* pLocal1 = sub_000000014069D6E0(pArg2, (void*)"Health");
     if (pLocal1)
     {
         if (nArg3)
         {
-            pArg1->n16C = sub_00000001406BBDB0(pLocal1);
+            pThis->n16C = sub_00000001406BBDB0(pLocal1);
             return;
         }
-        pArg1->n168 = sub_00000001406BBDB0(pLocal1);
+        pThis->n168 = sub_00000001406BBDB0(pLocal1);
     }
 }
 
 // 0x00000001406BB2C0
-void sub_00000001406BB2C0(Object_1406BB2C0_8* pArg1, Object_1406BB2C0* pArg2, void* pArg3, unsigned char nArg4)
+void sub_00000001406BB2C0(MonsterHealthPanel* pThis, Object_1406BB2C0* pArg2, void* pArg3, unsigned char nArg4)
 {
     void* pLocal1 = sub_00000001415B16D0((Object_1415B16D0*)pArg3, (void*)"UniqueMonsterBackground");
     void* pLocal2 = sub_00000001415B16D0((Object_1415B16D0*)pArg3, (void*)"NormalMonsterBackground");
@@ -243,15 +230,15 @@ void sub_00000001406BB2C0(Object_1406BB2C0_8* pArg1, Object_1406BB2C0* pArg2, vo
             sub_00000001415D8460((Object_1415D8460_1*)pLocal3, &tLocal12);
             if (pLocal4)
             {
-                int nLocal13 = (int)((float)sub_00000001416D2380(pLocal10->p00, pLocal11, GetScale_14019F160()) / sub_000000014069E380((Object_14069E330*)pArg1));
+                int nLocal13 = (int)((float)sub_00000001416D2380(pLocal10->p00, pLocal11, GetScale_14019F160()) / sub_000000014069E380((Object_14069E330*)pThis));
                 sub_00000001415B0C80((Object_1415B0C80*)pLocal4, nLocal13);
                 if (nArg4)
                 {
-                    sub_00000001415B0BC0((Object_1415B0BC0*)pLocal4, pArg1->n16C - nLocal13 / 2);
+                    sub_00000001415B0BC0((Object_1415B0BC0*)pLocal4, pThis->n16C - nLocal13 / 2);
                 }
                 else
                 {
-                    sub_00000001415B0BC0((Object_1415B0BC0*)pLocal4, pArg1->n168 - nLocal13 / 2);
+                    sub_00000001415B0BC0((Object_1415B0BC0*)pLocal4, pThis->n168 - nLocal13 / 2);
                 }
             }
         }

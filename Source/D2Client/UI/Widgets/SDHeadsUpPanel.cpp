@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include "D2Assert.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2UI/Widgets.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
@@ -27,12 +28,10 @@ struct Object_1415B0AE0;
 struct Object_1415B16D0;
 struct Object_1415B5BF0;
 struct Object_1415B6E90;
-struct Object_143F4CC30;
 struct Object_143F4CC30_1;
 struct Object_143F4CC30_2;
 struct Object_143F4CC30_3;
 struct Object_143F4CC30_4;
-struct Object_143F4D930;
 struct Object_143F4DC10;
 struct TypeField;
 
@@ -76,29 +75,6 @@ struct Object_1415B5BF0
     int n278;                               // 0x278
     int n27C;                               // 0x27C
 };
-struct Object_143F4CC30
-{
-    char _unk0x00[0x168];
-    unsigned char n168;                 // 0x168
-    char _unk0x169[0x57];
-    unsigned char n1C0;                 // 0x1C0
-    char _unk0x1C1[0x67];
-    unsigned char n228;                 // 0x228
-    char _unk0x229[0x7];
-    unsigned char n230;                 // 0x230
-    char _unk0x231[0x7];
-    void* p238;                         // 0x238
-    unsigned char n240;                 // 0x240
-    char _unk0x241[0x7];
-    unsigned char n248;                 // 0x248
-    char _unk0x249[0xF];
-    void* p258;                         // 0x258
-    void* p260;                         // 0x260
-    void* p268;                         // 0x268
-    unsigned char n270;                 // 0x270
-    char _unk0x271[0x7];
-    unsigned char n278;                 // 0x278
-};
 struct Object_143F4CC30_1
 {
     Object_143F4CC30_1() = default; Object_143F4CC30_1(int);
@@ -121,16 +97,6 @@ struct Object_143F4CC30_4
 {
     int n00;                            // 0x00
     int n04;                            // 0x04
-};
-struct Object_143F4D930
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x160];
-    unsigned char n168;                     // 0x168
-    char _unk0x169[0x57];
-    unsigned char n1C0;                     // 0x1C0
-    char _unk0x1C1[0x87];
-    unsigned char n248;                     // 0x248
 };
 struct TypeField
 {
@@ -177,126 +143,126 @@ void* sub_0000000143F4C6C0()
 }
 
 // 0x0000000143F4CC30
-void sub_0000000143F4CC30(Object_143F4CC30* pArg1)
+void sub_0000000143F4CC30(SDHeadsUpPanel* pThis)
 {
-    unsigned char nLocal1 = pArg1->n240;
-    pArg1->n240 = sub_00000001416CC840() == 1 ? 1 : 0;
+    unsigned char nLocal1 = pThis->n240;
+    pThis->n240 = sub_00000001416CC840() == 1 ? 1 : 0;
     Object_143F4CC30_1 tLocal2;
-    GetRect((Object_1415B0990*)pArg1, (Object_1415B0990_2*)(&tLocal2));
-    if (pArg1->n240)
+    GetRect((Object_1415B0990*)pThis, (Object_1415B0990_2*)(&tLocal2));
+    if (pThis->n240)
     {
         tLocal2.n08 = 800;
-        void* pLocal3 = &pArg1->n248;
-        sub_00000001415B6E90((Object_1415B6E90*)pLocal3, (char*)c_str(&pArg1->n1C0), 0);
+        void* pLocal3 = &pThis->n248;
+        sub_00000001415B6E90((Object_1415B6E90*)pLocal3, (char*)c_str(&pThis->m_background800.pData), 0);
     }
     else
     {
         tLocal2.n08 = 640;
-        void* pLocal4 = &pArg1->n248;
-        sub_00000001415B6E90((Object_1415B6E90*)pLocal4, (char*)c_str(&pArg1->n168), 0);
+        void* pLocal4 = &pThis->n248;
+        sub_00000001415B6E90((Object_1415B6E90*)pLocal4, (char*)c_str(&pThis->m_background640.pData), 0);
     }
-    if (pArg1->p258)
+    if (pThis->p258)
     {
-        void* pLocal5 = pArg1->p258;
-        sub_0000000143F4DC10((Object_143F4DC10*)pLocal5, !pArg1->n240 ? true : false);
-        void* pLocal6 = pArg1->p258;
-        void* pLocal7 = pArg1->n240 ? (void*)(&pArg1->n270) : (void*)(&pArg1->n228);
+        void* pLocal5 = pThis->p258;
+        sub_0000000143F4DC10((Object_143F4DC10*)pLocal5, !pThis->n240 ? true : false);
+        void* pLocal6 = pThis->p258;
+        void* pLocal7 = pThis->n240 ? (void*)(&pThis->n270) : (void*)(&pThis->m_statUpFloatingPos.x);
         ((Object_1415B0AE0*)pLocal6)->sub_00000001415B0AE0((void**)pLocal7);
     }
-    if (pArg1->p260)
+    if (pThis->p260)
     {
-        void* pLocal8 = pArg1->p260;
-        sub_0000000143F4DC10((Object_143F4DC10*)pLocal8, !pArg1->n240 ? true : false);
-        void* pLocal9 = pArg1->p260;
-        void* pLocal10 = pArg1->n240 ? (void*)(&pArg1->n278) : (void*)(&pArg1->n230);
+        void* pLocal8 = pThis->p260;
+        sub_0000000143F4DC10((Object_143F4DC10*)pLocal8, !pThis->n240 ? true : false);
+        void* pLocal9 = pThis->p260;
+        void* pLocal10 = pThis->n240 ? (void*)(&pThis->n278) : (void*)(&pThis->m_skillUpFloatingPos.x);
         ((Object_1415B0AE0*)pLocal9)->sub_00000001415B0AE0((void**)pLocal10);
     }
-    if (pArg1->p268 && nLocal1 != pArg1->n240)
+    if (pThis->p268 && nLocal1 != pThis->n240)
     {
-        void* pLocal11 = pArg1->p268;
+        void* pLocal11 = pThis->p268;
         void* pLocal12;
         sub_0000000140728570(pLocal11, &pLocal12);
         void* pLocal14;
-        if (pArg1->n240)
+        if (pThis->n240)
         {
-            void* pLocal13 = pArg1->p238;
+            void* pLocal13 = (void*&)pThis->m_questAlert800Offset;
             pLocal14 = &pLocal13;
         }
         else
         {
-            void* pLocal15 = sub_0000000141094DD0((Object_141094DD0_1*)(&pArg1->p238));
+            void* pLocal15 = sub_0000000141094DD0((Object_141094DD0_1*)(&pThis->m_questAlert800Offset));
             pLocal14 = &pLocal15;
         }
         void* pLocal16 = pLocal14;
         void* pLocal17 = sub_00000001403576C0((Object_1403576C0_1*)(&pLocal12), (Object_1403576C0_2*)pLocal16);
-        void* pLocal18 = pArg1->p268;
+        void* pLocal18 = pThis->p268;
         ((Object_1415B0AE0*)pLocal18)->sub_00000001415B0AE0(&pLocal17);
     }
     tLocal2.n00 = -tLocal2.n08 / 2;
-    void* left = sub_00000001415B16D0((Object_1415B16D0*)pArg1, (void*)"Left");
+    void* left = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"Left");
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SDHeadsUpPanel.cpp"
     D2_ASSERT_TEXT(left, "left");
     Object_143F4CC30_2 tLocal20;
     tLocal20.n00 = 0;
     tLocal20.n04 = tLocal2.n0C - sub_00000001408DC000(left);
     ((Object_1415B0AE0*)left)->sub_00000001415B0AE0((void**)(&tLocal20));
-    void* middle = sub_00000001415B16D0((Object_1415B16D0*)pArg1, (void*)"Middle");
+    void* middle = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"Middle");
 #line 103 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SDHeadsUpPanel.cpp"
     D2_ASSERT_TEXT(middle, "middle");
     Object_143F4CC30_3 tLocal22;
     tLocal22.n00 = (tLocal2.n08 - sub_0000000140847840(middle)) / 2;
     tLocal22.n04 = tLocal2.n0C - sub_00000001408DC000(middle);
     ((Object_1415B0AE0*)middle)->sub_00000001415B0AE0((void**)(&tLocal22));
-    void* right = sub_00000001415B16D0((Object_1415B16D0*)pArg1, (void*)"Right");
+    void* right = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"Right");
 #line 108 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SDHeadsUpPanel.cpp"
     D2_ASSERT_TEXT(right, "right");
     Object_143F4CC30_4 tLocal24;
     tLocal24.n00 = tLocal2.n08 - sub_0000000140847840(right);
     tLocal24.n04 = tLocal2.n0C - sub_00000001408DC000(right);
     ((Object_1415B0AE0*)right)->sub_00000001415B0AE0((void**)(&tLocal24));
-    sub_00000001415B0A30((Object_1415B0A30*)pArg1, &tLocal2);
+    sub_00000001415B0A30((Object_1415B0A30*)pThis, &tLocal2);
 }
 
 // 0x0000000143F4D6A0
-void* sub_0000000143F4D6A0(Object_1415B5BF0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F4D6A0(SDHeadsUpPanel* pThis, void* pArg2, void* pArg3)
 {
-    sub_00000001415B5BF0(pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489C6E60;
-    sub_0000000140339830(&pArg1->n168);
-    pArg1->n1B8 = 0;
-    sub_0000000140339830(&pArg1->n1C0);
-    pArg1->n210 = 0;
-    pArg1->f214 = 0.0f;
-    pArg1->f218 = 0.0f;
-    pArg1->f21C = 0.0f;
-    pArg1->f220 = 1.0f;
-    pArg1->n224 = 0;
-    pArg1->n228 = 0;
-    pArg1->n22C = 0;
-    pArg1->n230 = 0;
-    pArg1->n234 = 0;
-    pArg1->n238 = 0;
-    pArg1->n23C = 0;
-    pArg1->n240 = 0;
-    sub_000000014041C410(&pArg1->n248);
-    pArg1->p258 = nullptr;
-    pArg1->p260 = nullptr;
-    pArg1->p268 = nullptr;
-    pArg1->n270 = 0;
-    pArg1->n274 = 0;
-    pArg1->n278 = 0;
-    pArg1->n27C = 0;
-    return pArg1;
+    sub_00000001415B5BF0(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_00000001489C6E60;
+    sub_0000000140339830(&pThis->m_background640.pData);
+    (int&)pThis->m_background640OffsetsCount = 0;
+    sub_0000000140339830(&pThis->m_background800.pData);
+    (int&)pThis->m_background800OffsetsCount = 0;
+    pThis->m_solidFillColor.r = 0.0f;
+    pThis->m_solidFillColor.g = 0.0f;
+    pThis->m_solidFillColor.b = 0.0f;
+    pThis->m_solidFillColor.a = 1.0f;
+    pThis->m_solidFillHeight = 0;
+    pThis->m_statUpFloatingPos.x = 0;
+    pThis->m_statUpFloatingPos.y = 0;
+    pThis->m_skillUpFloatingPos.x = 0;
+    pThis->m_skillUpFloatingPos.y = 0;
+    pThis->m_questAlert800Offset.x = 0;
+    pThis->m_questAlert800Offset.y = 0;
+    pThis->n240 = 0;
+    sub_000000014041C410(&pThis->n248);
+    pThis->p258 = nullptr;
+    pThis->p260 = nullptr;
+    pThis->p268 = nullptr;
+    pThis->n270 = 0;
+    pThis->n274 = 0;
+    pThis->n278 = 0;
+    pThis->n27C = 0;
+    return (Object_1415B5BF0*)pThis;
 }
 
 // 0x0000000143F4D930
-float sub_0000000143F4D930(Object_143F4D930* pArg1)
+float sub_0000000143F4D930(SDHeadsUpPanel* pThis)
 {
-    pArg1->p00 = g_00000001489C6E60;
-    sub_00000001415B67F0(&pArg1->n248);
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->n1C0));
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->n168));
-    return sub_00000001415B5CC0(pArg1);
+    (void*&)pThis->pVTable = g_00000001489C6E60;
+    sub_00000001415B67F0(&pThis->n248);
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->m_background800.pData));
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->m_background640.pData));
+    return sub_00000001415B5CC0(pThis);
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F4C430

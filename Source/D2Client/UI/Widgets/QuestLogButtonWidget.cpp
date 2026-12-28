@@ -4,6 +4,8 @@
 // iblis: std:c++17
 #include "D2Assert.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2R/StringView.h"
+#include "D2UI/Widgets.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
@@ -161,18 +163,18 @@ void* sub_0000000143F6F080()
 }
 
 // 0x0000000143F6F2C0
-void sub_0000000143F6F2C0(D2UIWidgetStrc* pArg1)
+void sub_0000000143F6F2C0(QuestLogButtonWidget* pThis)
 {
     Handler_1406013D0* pLocal1 = (Handler_1406013D0*)sub_00000001406B4530();
     if (pLocal1)
     {
         Object_14038FF10* pLocal2 = (Object_14038FF10*)sub_0000000143F6FA90(14);
         bool bLocal3 = pLocal2 && sub_000000014038FF10(pLocal2) && sub_0000000143F6BDD0((Object_143F6BDD0*)pLocal2, nullptr);
-        if (sub_00000001415E72F0(pArg1) && !pArg1->n67A && bLocal3)
+        if (sub_00000001415E72F0((D2UIWidgetStrc*)pThis) && !pThis->n67A && bLocal3)
         {
             StringView_1406013D0 tLocal4;
             unsigned char nLocal5;
-            ((void*(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal4, (void const*)((void*(*)(sub_0000000140384160_Arg))StrGetStringByKey)(sub_0000000140384160_Arg((void*)"playQuestDialogue")), (unsigned long long)sub_0000000140335370(&nLocal5));
+            ((void*(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal4, (void const*)StrGetStringByKey(StringView("playQuestDialogue")), (unsigned long long)sub_0000000140335370(&nLocal5));
             sub_00000001415DE3C0(pLocal1, 0, (StringView_1406013D0 const*)(&tLocal4));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal4));
             return;
@@ -203,25 +205,25 @@ void sub_0000000143F6F410(Object_143F6F410* pArg1)
 }
 
 // 0x0000000143F6FAE0
-void* sub_0000000143F6FAE0(Object_143F6FAE0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F6FAE0(QuestLogButtonWidget* pThis, void* pArg2, void* pArg3)
 {
-    sub_00000001415D9970(pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489CD1D8;
-    pArg1->nB88 = 0;
-    pArg1->nB8C = 0;
-    pArg1->nB90 = 100;
-    pArg1->nB94 = 0;
-    pArg1->nB98 = 24;
-    pArg1->nB9C = 0;
-    pArg1->nBA0 = 25;
-    pArg1->nBA4 = 24;
-    pArg1->nBA8 = 26;
-    pArg1->nBAC = 2;
-    pArg1->nBB0 = 0;
-    pArg1->nBB4 = -1;
-    pArg1->nBB8 = 0;
-    pArg1->pBC0 = nullptr;
-    return pArg1;
+    sub_00000001415D9970(pThis, pArg2, pArg3);
+    (void*&)pThis->pVTable = g_00000001489CD1D8;
+    pThis->m_gridPosition.x = 0;
+    pThis->m_gridPosition.y = 0;
+    pThis->m_ticksPerFrame = 100;
+    pThis->nB94 = 0;
+    pThis->nB98 = 24;
+    pThis->nB9C = 0;
+    pThis->nBA0 = 25;
+    pThis->nBA4 = 24;
+    pThis->nBA8 = 26;
+    pThis->nBAC = 2;
+    pThis->nBB0 = 0;
+    pThis->nBB4 = -1;
+    pThis->nBB8 = 0;
+    pThis->pBC0 = nullptr;
+    return (Object_143F6FAE0*)pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F6FD30
