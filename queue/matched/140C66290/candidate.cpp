@@ -22,9 +22,9 @@ struct D2ItemCellStrc
 struct D2ItemPlaceStrc
 {
     int nPlace;                             // 0x00
-    int nCell;                              // 0x04
-    int nBodyLoc;                           // 0x08
-    int n0C;                                // 0x0C
+    int nInventory;                         // 0x04
+    int nXY;                                // 0x08
+    int nBodyLoc;                           // 0x0C
 
     D2ItemPlaceStrc();   // 0x0000000140A6A010
     D2ItemPlaceStrc(UNIT* hItem);   // 0x0000000140A6A180

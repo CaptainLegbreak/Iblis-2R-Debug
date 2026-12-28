@@ -30,8 +30,8 @@ In Debug the original's form is visible, so the rule is simple: write what is th
 
 ## Real source files
 
-`Source/D2Common/<Folder>/*.cpp` (all 76) stand for Blizzard's own files: every function of the file in one unit, in the program's order, sharing
-`Source/Include/D2Common/<Folder>Private.h`. The third line of the heading tells them from the generated stubs; `survey.py` and `source_tree.py` don't write over them.
+`Source/D2Common/<Folder>/*.cpp` (all 76), and D2Game's Core, Debug, Inventory, Missiles and Objects so far, stand for Blizzard's own files: every function of the file in
+one unit, in the program's order, sharing `Source/Include/<Module>/<Folder>Private.h`. The third line of the heading tells them from the generated stubs; `survey.py` and `source_tree.py` don't write over them.
 
 - `python tools/file_check.py <file>` compares every function in it with Debug. It has to say all are equal before you push.
 - `python tools/optcheck.py --file <file>` counts the ones that also give ReleaseAssert's code.
@@ -45,6 +45,9 @@ In Debug the original's form is visible, so the rule is simple: write what is th
 those names; `D2Common/Inlines.h` holds the small ones whose header isn't known (abs, min, max, clamp, 2D vectors, container ends). Include them instead of declaring `UnitGetGameX`, `SKILLS_GetSkillsTxtRecord` and the like, and compile the unit as C++17.
 `python tools/file_check.py --headers` compares every one with Debug. A unit that includes `CmnAccess.h` takes `UNIT` and `D2DataTablesStrc` from it,
 so it can't include `D2R/Structs.h` or define them itself.
+
+D2Game shares `D2R/Game.h` (D2GameStrc, D2ClientStrc) and `D2Game/Damage.h` (D2DamageStrc: one flat struct, its constructor, copy, move and destructor left to the compiler;
+never write tHead/tTail parts). `GameVersion` is Invalid 0, Original 1, Expansion 2, Garden 3: Blizzard's own asserts name them.
 
 A lookup in the data tables is written as one: `&pTables->levelDataTbl[nLevel]`, `pTables->skillDataTbl.size()`. `D2R/DataTables.h` has every table, its row type, and the
 addresses Debug has for each table's `operator[]`, `size()` and `data()`. Never declare those as `sub_...` functions: ReleaseAssert folds them in and can't match then.

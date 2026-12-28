@@ -207,3 +207,13 @@
 - About half of these four big files' Debug functions don't exist in ReleaseAssert: they are such templates, folded away. They can never match there.
 - D2Common: 1,156 -> 1,255 optimized matches; DataTbls 79 -> 117. Still written the old way: 0x14095EF90 and DATATBLS_LoadGemsTxt (their Debug bytes change).
 - A Debug address far in front of D2Common's own code, for a function D2Common uses, means a header: the compiler keeps one copy, in the first file that needs it.
+
+## D2Game as real files, first five folders (27 Dec 2026)
+
+- Core, Debug, Inventory, Missiles and Objects: 10 files, 489 functions, all equal to Debug from their file; 177 give ReleaseAssert's code too (152 from single sources).
+- D2DamageStrc is flat. The program's copy function (0x140C2DC50) and move operator (0x140C2E1C0) take it member by member, and they only come out equal without the
+  DamageHead/DamageTail parts 108 sources had guessed. It is an aggregate: `D2DamageStrc tDamage = {};` clears the plain members and calls the constructors of tStats and tList.
+  The names come from the stats MISSMODE fills them from (48/49 fire, 50/51 lightning, 54/55 cold, 57/58 poison ...) and the element table's "FLen" and its like.
+- A padding array of char in a local struct brings a stack cookie, one of void* doesn't. D2CoordStrc is 8 bytes, without the padding one source gave it.
+- D2ItemPlaceStrc is nPlace, nInventory, cell, nBodyLoc (its constructor 0x140A6A180 shows it); three sources had the last three shifted by one.
+- 0x140E89DE0: an if/else before the call, not `cond ? f() : 0` as the argument.

@@ -124,7 +124,6 @@
 //   UNIT::dwFlags at 0x128 (0x140D83910), but that is the name of the member at 0x124
 //   D2TradeItemStrc::nPage at 0x8 (0x0000000140DB1DB0) and 0x4 (0x140DBB010)
 //   D2TradeItemStrc::nKind at 0x4 (0x0000000140DB1DB0) and 0x8 (0x140DBB010)
-//   D2ItemPlaceStrc::nBodyLoc at 0x8 (0x0000000140C65B40) and 0xC (0x140DF3700)
 //   D2SkillsTxt::dwPassiveCalc at 0xD8 (0x0000000140E36870) and 0x124 (0x140E38DC0)
 //   D2SkillsTxt::awPassiveStat at 0xBA (0x0000000140E2A610) and 0x74 (0x140E50E80)
 //   D2SkillsTxt::dwPassiveCalc at 0xD8 (0x0000000140E36870) and 0x88 (0x140E50E80)
@@ -134,7 +133,6 @@
 //   UNIT::dwFrameCountPrecise at 0x64 (0x140E63800), but that is the name of the member at 0x60
 //   D2SkillsTxt::awAuraStat at 0x74 (0x0000000140DE5EB0) and 0xA4 (0x140E73440)
 //   D2SkillsTxt::dwAuraStatCalc at 0x88 (0x0000000140DE5EB0) and 0xAC (0x140E73440)
-//   D2ItemPlaceStrc::nBodyLoc at 0x8 (0x0000000140C65B40) and 0xC (0x140E88A40)
 //   D2ModeChangeStrc::hTarget at 0x10 (0x0000000140C18790) and 0x8 (0x140E973A0)
 //   D2LinkCollideStrc::nMask at 0x0 (0x0000000140C31390) and 0x4 (0x140E97DF0)
 //   D2SkillsTxt::nAiBonus at 0x230 (0x0000000140EB4B10) and 0x2DA (0x140EECFC0)
@@ -6921,16 +6919,19 @@ struct D2ItemPlaceStrc
     union
     {
         int n04;                                     // +0x04  0x0000000140BB7A50
-        int nCell;                                   // +0x04  0x0000000140C65B40
-        int nInventory;                              // +0x04  0x0000000140DF3700
+        int nInventory;                              // +0x04  0x0000000140C65B40
     };
     union
     {
         int n08;                                     // +0x08  0x0000000140CD6B30
-        int nBodyLoc;                                // +0x08  0x0000000140C65B40
+        int nXY;                                     // +0x08  0x0000000140C65B40
         D2ItemCellStrc tCell;                        // +0x08  0x0000000140BB7A50
     };
-    int n0C;                                         // +0x0C  0x0000000140BB7A50
+    union
+    {
+        int n0C;                                     // +0x0C  0x0000000140BB7A50
+        int nBodyLoc;                                // +0x0C  0x0000000140C65B40
+    };
 };
 
 struct D2ItemRecordsStrc
@@ -8525,8 +8526,8 @@ struct D2PlayerDataStrc
         Object_140EDF9F0 at120[1];                   // +0x120  0x0000000140EDF9F0
         D2CoordStrc atMoves[20];                     // +0x120  0x0000000140C9DF60
     };
-    int dwAntiCheatDestX;                            // +0x1C0  0x0000000140ED5350
-    int dwAntiCheatDestY;                            // +0x1C4  0x0000000140ED5350
+    int dwAntiCheatDestX;                            // +0x1C0  0x0000000140C9DF60
+    int dwAntiCheatDestY;                            // +0x1C4  0x0000000140C9DF60
     char _unk0x1C8[0x2C];
     int n1F4;                                        // +0x1F4  0x0000000140CCE3E0
     char _unk0x1F8[0xC];

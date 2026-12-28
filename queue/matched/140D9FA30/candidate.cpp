@@ -13,9 +13,9 @@ struct D2GameStrc
 struct D2ItemPlaceStrc
 {
     int nPlace;                             // 0x00
-    int nCell;                              // 0x04
-    int nBodyLoc;                           // 0x08
-    int n0C;                                // 0x0C
+    int nInventory;                         // 0x04
+    int nXY;                                // 0x08
+    int nBodyLoc;                           // 0x0C
 
     D2ItemPlaceStrc(UNIT* hItem);   // 0x0000000140A6A180
 };
@@ -68,20 +68,20 @@ void QUESTS_DeleteItem(D2GameStrc* ptGame, UNIT* hPlayer, int dwCode, D2QuestDif
         switch (tPlace.nPlace)
         {
         case 0:
-            ItemSetItemCell(hItem, tPlace.nCell);
-            sub_0000000140DD98E0(ptGame, hPlayer, hItem, 32, 4, tPlace.nPlace, tPlace.nCell, tPlace.n0C, tPlace.nBodyLoc);
+            ItemSetItemCell(hItem, tPlace.nInventory);
+            sub_0000000140DD98E0(ptGame, hPlayer, hItem, 32, 4, tPlace.nPlace, tPlace.nInventory, tPlace.nBodyLoc, tPlace.nXY);
             ItemSetItemCell(hItem, 0);
             break;
         case 2:
-            ItemSetSavedBodyLoc(hItem, (unsigned short)tPlace.nBodyLoc);
-            sub_0000000140DD98E0(ptGame, hPlayer, hItem, 32, 0x800, tPlace.nPlace, tPlace.nCell, tPlace.n0C, tPlace.nBodyLoc);
+            ItemSetSavedBodyLoc(hItem, (unsigned short)tPlace.nXY);
+            sub_0000000140DD98E0(ptGame, hPlayer, hItem, 32, 0x800, tPlace.nPlace, tPlace.nInventory, tPlace.nBodyLoc, tPlace.nXY);
             ItemSetSavedBodyLoc(hItem, 0);
             break;
         case 4:
             sub_0000000140C7D2F0(UnitGetClient(hPlayer), hPlayer);
             break;
         case 1:
-            sub_0000000140DD98E0(ptGame, hPlayer, hItem, 32, 16, tPlace.nPlace, tPlace.nCell, tPlace.n0C, tPlace.nBodyLoc);
+            sub_0000000140DD98E0(ptGame, hPlayer, hItem, 32, 16, tPlace.nPlace, tPlace.nInventory, tPlace.nBodyLoc, tPlace.nXY);
             break;
         }
         ITEMS_RemoveFromAllPlayers(ptGame, hItem);

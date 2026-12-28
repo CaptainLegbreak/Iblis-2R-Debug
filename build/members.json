@@ -9111,22 +9111,16 @@
 "0x0000000140BB7A50"
 ],
 "nBodyLoc": [
-8,
+12,
 4,
 "int nBodyLoc;",
-"0x0000000140C65B40"
-],
-"nCell": [
-4,
-4,
-"int nCell;",
 "0x0000000140C65B40"
 ],
 "nInventory": [
 4,
 4,
 "int nInventory;",
-"0x0000000140DF3700"
+"0x0000000140C65B40"
 ],
 "nPage": [
 0,
@@ -9138,6 +9132,12 @@
 0,
 4,
 "int nPlace;",
+"0x0000000140C65B40"
+],
+"nXY": [
+8,
+4,
+"int nXY;",
 "0x0000000140C65B40"
 ],
 "tCell": [
@@ -13856,13 +13856,13 @@
 448,
 4,
 "int dwAntiCheatDestX;",
-"0x0000000140ED5350"
+"0x0000000140C9DF60"
 ],
 "dwAntiCheatDestY": [
 452,
 4,
 "int dwAntiCheatDestY;",
-"0x0000000140ED5350"
+"0x0000000140C9DF60"
 ],
 "dwLastMoveTick": [
 280,

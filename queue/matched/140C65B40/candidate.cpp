@@ -23,9 +23,9 @@ struct D2ItemCellStrc
 struct D2ItemPlaceStrc
 {
     int nPlace;                             // 0x00
-    int nCell;                              // 0x04
-    int nBodyLoc;                           // 0x08
-    int n0C;                                // 0x0C
+    int nInventory;                         // 0x04
+    int nXY;                                // 0x08
+    int nBodyLoc;                           // 0x0C
 
     D2ItemPlaceStrc();   // 0x0000000140A6A010
     D2ItemPlaceStrc(UNIT* hItem);   // 0x0000000140A6A180
@@ -209,7 +209,7 @@ bool ITEMMODE_PickUpItem(UNIT* hPlayer, int nItemGUID, bool bInventory, unsigned
         nFlags = 64;
         break;
     }
-    sub_0000000140DD98E0(SUNIT_GetGameFromUnit(hPlayer), hPlayer, hItem, 0, nFlags, tPlace.nPlace, tPlace.nCell, tPlace.n0C, tPlace.nBodyLoc);
+    sub_0000000140DD98E0(SUNIT_GetGameFromUnit(hPlayer), hPlayer, hItem, 0, nFlags, tPlace.nPlace, tPlace.nInventory, tPlace.nBodyLoc, tPlace.nXY);
     UNITS_RefreshInventory(hPlayer, 1);
     return true;
 }
