@@ -188,7 +188,7 @@ def typedefs_of(src):
 def prototype(text, typedefs):
     """'int __fastcall FOO(D2UnitStrc* pUnit, int n = 0)' -> ('FOO', 'int(D2UnitStrc*,int)'); None if not a function."""
     text = STRIP.sub(' ', text.split('//')[0]).strip().rstrip(';{').strip()
-    m = re.match(r'^(.*?)\b((?:[\w~]+::)*(?:operator\s*[^\s(]+|[\w~]+))\s*\((.*)\)\s*(const)?\s*$', text, re.S)
+    m = re.match(r'^(.*?)\b((?:[\w~]+::)*(?:operator\s*(?:\(\s*\)|[^\s(]+)|[\w~]+))\s*\((.*)\)\s*(const)?\s*$', text, re.S)
     if not m:
         return None
     ret, name, params = m.group(1), m.group(2), m.group(3)
@@ -290,7 +290,7 @@ def _declarations(src):
         m = MARK_TRAIL.search(line)
         if not m or not line.split('//')[0].strip():
             continue
-        if re.match(r'template\s*<\s*>', line):
+        if re.match(r'(?:extern\s+)?template\b\s*(?:<\s*>|(?!\s*<))', line):
             continue        # an instance of a published template: the library names it, and match.py checks its address
         nxt = lines[i + 1] if i + 1 < len(lines) else ''
         d = DIFFERS.search(line.split(m.group(0))[-1]) or DIFFERS.search(nxt)
@@ -531,6 +531,12 @@ def overload(a, b):
     return bool(pa and pb and pa != pb)
 
 
+def free_overload(a, b):
+    """The same for two functions outside a class (owner's yes, 2026-12-28). Stricter: a handle and its struct, or two names of one
+    integer, are one type here, so what differs has to be more than how it was written."""
+    return overload(a and unified(a), b and unified(b))
+
+
 def check(src_path, target_va=None, reg=None, probed=None):
     """Problems (strings) that keep a candidate from joining the verified tree. probed: headers.probe() output."""
     reg = reg or registry()
@@ -543,13 +549,13 @@ def check(src_path, target_va=None, reg=None, probed=None):
         va, name = x['va'], x['name']
         table = reg['data'] if x['kind'] == 'data' else reg['functions']
         e = table.get(va)
-        if e and e['name'] in KEYWORDS:        # from a registry built before prototype() knew them
+        if e and (e['name'] in KEYWORDS or e['name'] == 'operator'):        # from a registry built before prototype() knew them
             e = None
         csv_name = nc.get(va, {}).get('name', '')
         where = '%s:%d' % (rel, x['line'])
         if x['kind'] == 'def':
             # a definition may (re)name and (re)type its function; it must not take a name another address owns
-            other = {o for o in owners.get(name, set()) - {va} if '::' not in name or not overload(x.get('proto'), (reg['functions'].get(o) or {}).get('proto'))}
+            other = {o for o in owners.get(name, set()) - {va} if not (overload if '::' in name else free_overload)(x.get('proto'), (reg['functions'].get(o) or {}).get('proto'))}
             if other and not placeholder(name):
                 problems.append('%s: %s is already the name of %s; a second definition by that name would not link'
                                 % (where, name, ', '.join(sorted(other))))

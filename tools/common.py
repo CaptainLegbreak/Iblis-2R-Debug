@@ -4,6 +4,7 @@ Your settings live in ~/.iblis-2r.json (written by setup.py):
   {"image": ".../d2r91923-debug.exe", "cl": ".../cl.exe", "runner": "native" | "wine", "name": "yourname"}
 """
 import tempfile, hashlib, json, os, random, re, shutil, string, struct, subprocess, sys, time
+import signature
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(os.path.join(ROOT, 'build', 'config.json')))
@@ -411,6 +412,10 @@ def undecorate_base(name):
     '??1CFoo@@' -> 'CFoo::~CFoo', '??$NarrowCast@H@@...' -> 'NarrowCast'. Anything else starting '??' as is."""
     if not name.startswith('?'):
         return name
+    if name.startswith('??$?') and name[4:5] not in ('0', '1', 'B'):       # an instance of an operator template
+        x = signature.read(name)
+        if x:
+            return '::'.join([n for n, _ in x[0][:-1]] + [signature.leaf(name)])
     if name.startswith('??$'):
         return name[3:].split('@')[0]
     if name.startswith('??'):
@@ -554,6 +559,9 @@ def mangled_spec(raw, qualified=False):
 OVERLOADS = {}
 # and 'ns::Class::Member' -> {(first parameter's type name, how many parameters): address}, for two that begin the same
 OVERLOADS_BY_COUNT = {}
+# and every marked line, for the names that have more than one address: told apart by the whole signature (tools/signature.py)
+SIGNATURES = [signature.Table()]
+_TABLES = {}    # what a table was made of -> the table: a file of a hundred functions asks for the same one each time
 
 
 def parameter_count(decl):
@@ -667,9 +675,11 @@ def markers(src_path, _seen=None):
         del MARKER_WARNINGS[:]
         OVERLOADS.clear()
         OVERLOADS_BY_COUNT.clear()
+        SIGNATURES[0] = []
+    first = _seen is None
     _seen = _seen if _seen is not None else set()
     _seen.add(os.path.abspath(src_path))
-    includes, own_defs, own_refs, overloads, warnings = _own_markers(src_path)
+    includes, own_defs, own_refs, overloads, warnings, lines, aliases = _own_markers(src_path)
     defs, refs = {}, {}
     for name in includes:
         for d in [os.path.dirname(os.path.abspath(src_path))] + INCLUDE_DIRS:
@@ -684,15 +694,34 @@ def markers(src_path, _seen=None):
     for name, parameter, address, count in overloads:
         OVERLOADS.setdefault(name, {})[parameter] = address
         OVERLOADS_BY_COUNT.setdefault(name, {})[(parameter, count)] = address
+    SIGNATURES[0].append((lines, aliases))      # after the headers' own: a unit's typedef may use theirs
+    if first:
+        SIGNATURES[0] = _signature_table(SIGNATURES[0])
     MARKER_WARNINGS.extend(warnings)
     return defs, refs
+
+
+def _signature_table(parts):
+    key = tuple(id(x) for x, _ in parts)
+    hit = _TABLES.get(key)
+    if hit is None:
+        hit = signature.Table()
+        for lines, aliases in parts:
+            for x in lines:
+                hit.add(*x)
+            hit.aliases.extend(aliases)
+        if len(_TABLES) > 8:
+            _TABLES.clear()
+        _TABLES[key] = hit
+        hit.parts = parts           # keeps the lists alive, so their ids stay theirs
+    return hit
 
 
 _OWN = {}       # path -> (its stat, what _own_markers read): a generated header is thousands of lines, read by every unit
 
 
 def _own_markers(src_path):
-    """(included names, definitions, references, overloads, warnings) of one file by itself."""
+    """(included names, definitions, references, overloads, warnings, marked lines, typedefs) of one file by itself."""
     st = os.stat(src_path)
     key = (st.st_mtime_ns, st.st_size)
     hit = _OWN.get(os.path.abspath(src_path))
@@ -700,7 +729,8 @@ def _own_markers(src_path):
         return hit[1]
     lines = open(src_path, errors='replace').read().splitlines()
     includes = [m.group(1) for m in map(INCLUDE.match, lines) if m]
-    defs, refs, overloads, warnings = {}, {}, [], []
+    defs, refs, overloads, warnings, marked = {}, {}, [], [], []
+    aliases = [x for x in lines if signature.TYPEDEF.match(x)]
     scopes = None
     for i, line in enumerate(lines):
         if '0x' not in line:
@@ -712,14 +742,28 @@ def _own_markers(src_path):
         m = MARK_INSTANCE.match(line)
         if m:
             refs['QUAL:spec:' + m.group(2).replace(' *', '*')] = int(m.group(1), 16)
+            name = _ident(re.sub(r'<.*', '', m.group(2)) + '(')
+            if name and '<*>' not in m.group(2):
+                marked.append((name, 'instance:' + m.group(2), '', int(m.group(1), 16)))
             continue
         m = MARK_DEF.match(line)
         if m:
-            for nxt in lines[i + 1:i + 6]:
+            for j, nxt in enumerate(lines[i + 1:i + 6], i + 1):
                 if nxt.strip() and not nxt.strip().startswith('//') and not nxt.strip().startswith('#'):
                     name = _ident(nxt)
                     if name:
-                        defs[name] = int(m.group(1), 16)
+                        va = int(m.group(1), 16)
+                        if defs.get(name, va) != va:
+                            defs['overload:%#x:%s' % (defs[name], name)] = defs[name]      # the name goes to the last one
+                        defs[name] = va
+                        head = nxt.split('//')[0]
+                        for more in lines[j + 1:j + 12]:
+                            if head.count('(') <= head.count(')'):
+                                break
+                            head += ' ' + more.split('//')[0].strip()
+                        if scopes is None:
+                            scopes = _scopes(lines)
+                        marked.append((name, head, scopes[j], va, True))
                     break
             continue
         m = MARK_TRAIL.search(line)
@@ -738,11 +782,12 @@ def _own_markers(src_path):
                 if scopes is None:
                     scopes = _scopes(lines)
                 scope = scopes[i]
+                marked.append((name, decl, scope, int(m.group(1), 16)))
                 if scope and '::' not in name:
                     overloads.append((scope + '::' + name, first_parameter(decl), int(m.group(1), 16), parameter_count(decl)))
                     # also under its full name, so two classes' members of one name keep their own markers
                     refs['QUAL:' + scope + '::' + name] = int(m.group(1), 16)
-    out = (includes, defs, refs, overloads, warnings)
+    out = (includes, defs, refs, overloads, warnings, marked, aliases)
     _OWN[os.path.abspath(src_path)] = (key, out)
     return out
 

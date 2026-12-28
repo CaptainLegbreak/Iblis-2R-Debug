@@ -269,7 +269,7 @@
   mostly placeholders. Another 191 types belong to one function and carry its name. All 9,192 functions equal; ReleaseAssert 1,734 of 5,226 from the files.
 - D2MissileStrc is 0x98 bytes and has a default constructor, 0x14057F5D0. Some 80 sources called it as a function right after the declaration.
 - D2ItemPlaceStrc is {mode, page, cell, body location} with five constructors: 0x140A6A010 (), 0x140A6A180 (UNIT*), 0x140A6A120 (page, cell), 0x140A6A060 (int body location), 0x140A6A0C0
-  (unsigned short belt slot). The judge can't tell the last two from the others (it goes by a class in the first parameter), so they are called as functions that return one. Changing the judge is the owner's call.
+  (unsigned short belt slot). They are called as functions that return one because the judge couldn't tell the last two apart; since 2026-12-28 it can.
 - D2R/Game.h had the unit lists 8 bytes too low. They start at 0x2238 (players), 0x2638, 0x2A38, 0x2E38 (items), 0x3238 (missiles); the tiles are at 0x3638. 0x140C9ED20 proves it. No equal function had used the wrong ones.
 - The pet AI's settings (AiPet.cpp) were two structs and are one, D2PetAiParamsStrc, with its default values. +0x08 is a speed: one source had called it a teleport delay.
 - Left over: 0x140C6CF20 and 0x140E7A240 read the skill row's +0x38 as 6-byte elements; D2QuestItemStrc and D2FiredStrc have constructors that differ only in && .
@@ -285,8 +285,7 @@
 - 668 `iblis: differs` notes say where a file's type or name is not the one the single source uses. Many are functions that return a record by value, which can't be called through a cast.
 - UISystem::Broadcast takes the message. Many sources had the message as `this`, `((UISystem*)msg)->Broadcast()`.
 - `g = !g` with an unsigned char is `g = !g ? 1 : 0` in C++17. `x->p00->p18(&x->p00)` is a virtual call. A record passed by value through a cast makes a copy.
-- The judge tells overloads apart only by a class in the first parameter. Two that differ in a basic type (int, unsigned short), in `&&`, or the plain and placement `operator new`,
-  can't both be marked in one file. That is why some functions stay out. Changing the judge is the owner's call.
+- The judge told overloads apart only by a class in the first parameter; that kept some functions out of their files. Changed on 2026-12-28, see below.
 
 ## Blizzard's widget classes (28 Dec 2026)
 
@@ -315,3 +314,13 @@
 - Not proven by the program: the names of the fields that are no option (gameFlags, saveFlags, nClassId and so on), and `generatedocs`, whose text isn't in this build.
 - Seven byte fields are options of the number kind (vsync, assettestmode, meshheapon, breaklevel, the three prism validations). gameVersion is an enum in Blizzard's code; here still a byte, compared through a cast.
 - The single sources in queue/ keep D2ClientGlobalsStrc.
+
+**2026-12-28: the judge tells overloads, operators and template instances apart (owner's yes in chat, 09:45 Pacific)**
+
+- `tools/signature.py` reads a compiled symbol's whole signature out of its decorated name and the same out of the source's marked line. `match.py` asks it only when one name has several addresses in a unit,
+  for operators of templates, and for `instance:` marks; everything else is decided as before. What either side can't read is no match.
+- Tested: `tools/signature_test.py` (right ones and near misses), the reader against LLVM's demangler (184,838 function names from our objects, 5 spelled differently, all `T[]`), wrong marks on real functions (all refused).
+- All 73,602 verified sources were compiled and judged again. It found three that needed a correction:
+  0x143433B00 had its mark above the wrong overload. The program's 104 bytes are `ReorderingBuffer::append(UChar32, uint8_t, UErrorCode&)`; the mark stood on the 740-byte `append(const UChar*, ...)`, and the old judge took the first of the two.
+  0x1409F64E0 and 0x1409F5D60 no longer compiled: Structs.h lost `UNIT::pSkills` when it was generated again. They use D2R/Unit.h now.
+- consistency.py: functions outside a class may share a name when their parameters differ (`free_overload`; a struct and its handle count as one type). An `operator()` is no longer read as a function called `operator`.

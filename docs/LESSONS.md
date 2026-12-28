@@ -293,7 +293,8 @@ Add to this file when something new explains more than one function. One lesson,
 - **`x ^= f() + ...` in C++17 puts both sides away** (`mov [a], rax; mov rax, [p]; mov rax, [rax]; mov [b], rax; mov rax, [a]; mov rcx, [b]; xor rcx, rax`), in C++14 neither.
 - **`mov rax, [value]; mov rcx, [place]; mov [rcx], rax`** between two locals is `__iso_volatile_store64(place, value)`, what `std::atomic` stores with. A plain assignment loads the place first.
 - **`call __report_rangecheckfailure`** stands only where a `char` array of known size is indexed by its own name: `extern char g_szText[256]; g_szText[i] = 0;`, not through a pointer.
-- **The judge tells overloaded constructors apart by the class name in the first parameter**, so at most one of them may start with a plain type, and that one goes last.
+- **The judge tells functions of one name apart by the whole signature** (since 2026-12-28, tools/signature.py): basic types, `&&`, `const` members, both `operator new`, functions outside a class. Mark each overload where it is declared; no made-up parameter types are needed.
+- **An instance of a function template or of an operator has its own mark**, a line anywhere in the unit or a header: `// 0x0000000140334FE0 instance:bcErrorRecord::operator()<unsigned __int64,unsigned __int64>`. A string literal's argument is `char[N]`, its zero counted.
 - **One `jmp` or two.** A forward `goto` in a C unit (`// iblis: lang:c`) is a single `jmp`; in C++ it is two. A single `jmp` in a C++ function means the way out leaves a scope with a destructor, or an SEH `__try` (`__leave`).
 - `(char*)&t + 4` as an argument is worked out before the arguments go to their registers (`lea rcx, [t + 4]; mov rdx, rcx`-like, by way of a register); `&t.member` is `lea rdx, [t + 4]` in place.
 - A 16-byte struct declared `alignas(16)` is copied with `movups`; without it, by `rep movsb`. A larger one is the other way: leave `alignas` off unless the frame needs it.
@@ -323,7 +324,7 @@ About 1 MB came out equal in one afternoon this way, `vpx_fdct32x32_sse2` (105 K
   program's bytes. One commit off can cost half of them.
 - **The unit** is the function with only what it refers to, cut from the preprocessed file, the compiler's own headers left as includes. `#line` before a function with asserts. An assert over several
   lines has the last line's number; one whose text holds a macro has to be written out as `_wassert`, or its text comes out expanded.
-- **What the judge wants:** a function's head on one line; for `x[4][16]` or a function pointer a second declaration through a typedef, with the marker; one name per address, so the second overload of a name gets one of its own.
+- **What the judge wants:** a function's head on one line; for `x[4][16]` or a function pointer a second declaration through a typedef, with the marker; two functions may share a name when their parameters differ.
 - **Off by one in the line numbers from some point on:** Blizzard's copy has a line less there. `#line` in front of the first such assert.
 - **A slot that is written and never read** is seldom a variable: it is a member of the struct below it, whose address goes to a call (Direct3D descriptions, event records). 0x1432F8BB0's 52 bytes are one `D3D11_SAMPLER_DESC`, not an
   array of numbers and a struct. `contrib/translate` tries this as `deadf` when the code is right and the layout is not.
@@ -354,7 +355,6 @@ About 1 MB came out equal in one afternoon this way, `vpx_fdct32x32_sse2` (105 K
 - C++17, a virtual call with a vector by value or a call among its arguments: the object and the function are put away first, then the arguments are worked out. Don't write a function pointer for it.
   A virtual function called with a format text takes `...` (`DrawText(pos, colour, "%.2f", x)`).
 - **Two variables of one name.** `ptItemStats` in two cases of a `switch` is two variables, each declared in its own case, and each has its own slot (0x140A51AA0, 0x14084A5E0).
-- A class with several constructors: give each a parameter type of its own (`struct Type_X;`, `C(Type_X*)`). With `void*` among them the judge takes the wrong one's address.
 - An array of char in a struct puts it with the cookie's guarded ones, so padding matters: write `int _unk0x04;`, not `char _unk0x04[4];`, in a struct that isn't guarded (0x1436C1A00).
 - **The right operand worked out first** (`a() / b()` where b's value is put away before a's call; `cmp eax, ecx` the wrong way round): the right side makes a temporary the compiler brings forward. Three sources of it, all lost when a value is named
   first: a call's result bound to `const T&` (`(float)A() / (float)max(B(p), C(p))`, 0x143EF5D40); a member call on a worked-out object (`&pTables->n1510` or `p->pWidget`) written inside the expression, not through a local pointer (0x1404BFFC0);
@@ -694,7 +694,6 @@ without one, each case has its own. So when only the table differs, a string or 
 
 - **A text of one letter in a draft is most likely a wide text** (`"k"` for `L"kernel32.dll"`); the judge passes both, so check it by hand.
 - **`or [flags], 1`, later `and [flags], ~1` and a destructor**: temporaries with destructors on one side of a `?:`. Write the whole choice as one expression and keep its result inside it, `q = *(p = c ? a : f(Pair(T(x), 0)))` (0x142DA2610).
-- Two constructors of one class with numbers in front: give the first parameter two pointer types (`(Name_A*)12`), the code is the same and the markers are told apart (0x143036D60).
 - casc's hash is Bob Jenkins's lookup3.c as published, in C (0x14364F680, 0x143650800).
 - **Storm's Archive is C++14, the rest of Storm C++17** (Killshot's hint, tested): every matched function compiled once more under the other standard. Source/Storm/Archive: 206 match only as C++14, none only as C++17,
   443 as both. Source/Storm/Os and Source/Storm/Storm: 31 match only as C++17. Their 24 that match only as C++14 so far are written in a way that hides it; look for the C++17 form there.

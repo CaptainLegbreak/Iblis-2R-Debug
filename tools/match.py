@@ -213,6 +213,11 @@ class Comparer:
         for spec in (full, full and re.sub(r'<.*>', '<*>', full), mangled_spec(raw)):
             if spec and 'QUAL:spec:' + spec in self.refs:
                 return self.refs['QUAL:spec:' + spec]   # an explicit specialization: exactly this one
+        exact = SIGNATURES[0].marker(raw) if self.refs or self.defs else None
+        if exact is not None:
+            return exact                         # its name has several addresses: the one whose whole signature this is
+        if raw.startswith('??$?'):
+            return self.known.get(raw)           # an operator template's instance has only that marker
         over = overload_marker(raw, base)
         if over is not None:
             return over                          # one of several overloads marked in the class: exactly this one
@@ -654,6 +659,8 @@ def run_build(va, src, img, log, build):
             return dict(status='REJECTED', problems=['thunk target %s matched %d compiler thunk symbol(s) in the object'
                                                      % (spec, len(tsym))])
     else:
+        if target.startswith('overload:'):
+            target = target.split(':', 2)[2]
         # an exact name first: two classes' operator= (or two Get methods) share a tail
         tsym = [s for s in funcs if undecorate_base(s['name']) == target] or \
             [s for s in funcs if undecorate_base(s['name']).split('::')[-1] == target.split('::')[-1]]
@@ -663,6 +670,13 @@ def run_build(va, src, img, log, build):
             spec = specialization(m.group(1)) if m else None
             named = [t for t in tsym if spec and mangled_spec(t['name']) == spec]
             tsym = named if len(named) == 1 else tsym
+        if len(tsym) != 1:
+            exact = SIGNATURES[0].defined(int(va, 16), [s['name'] for s in funcs])
+            if len(exact) == 1:
+                tsym = [s for s in funcs if s['name'] == exact[0]]
+            elif len(tsym) > 1 and any(k.startswith('overload:') and k.endswith(':' + target) for k in defs):
+                return dict(status='REJECTED', problems=['%s is defined more than once here, and %d of them could be the one marked %s'
+                                                         % (target, len(exact), va)])
     if not tsym:
         return dict(status='REJECTED', problems=['%s is not defined in the object (inlined away? make it non-static)' % target])
     status, problems = 'EQUAL', []
@@ -674,7 +688,11 @@ def run_build(va, src, img, log, build):
     for k, v in defs.items():
         if va_key(v) == va:
             continue
-        s = [f for f in funcs if undecorate_base(f['name']) == k]
+        name = k.split(':', 2)[2] if k.startswith('overload:') else k
+        s = [f for f in funcs if undecorate_base(f['name']) == name]
+        if len(s) > 1 or name != k:
+            exact = SIGNATURES[0].defined(v, [f['name'] for f in s])
+            s = [f for f in s if f['name'] in exact] or (s if name == k else [])
         if s:
             try:
                 c.reference(s[0], v, 0, 'helper')
