@@ -7,6 +7,7 @@
 #include <new>
 #include <stdarg.h>
 #include <intrin.h>
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2UI/UISystem.h"
 #include "bc/assert.h"
@@ -2033,37 +2034,37 @@ void* sub_0000000140348450(void* pArg1, int nArg2, void* pArg3)
 // 0x0000000140348540
 void* sub_0000000140348540()
 {
-    if (strlen((const char*)(&GetGlobalInitParams()->n45)) >= 1)
-        return &GetGlobalInitParams()->n45;
+    if (strlen((const char*)(&GetGlobalInitParams().gamename)) >= 1)
+        return &GetGlobalInitParams().gamename;
     return nullptr;
 }
 
 // 0x0000000140348580
 void* sub_0000000140348580()
 {
-    if (strlen((const char*)(&GetGlobalInitParams()->n9EA)) >= 1)
-        return &GetGlobalInitParams()->n9EA;
+    if (strlen((const char*)(&GetGlobalInitParams().gamePassword)) >= 1)
+        return &GetGlobalInitParams().gamePassword;
     return nullptr;
 }
 
 // 0x00000001403485C0
 void* sub_00000001403485C0()
 {
-    if (strlen((const char*)(&GetGlobalInitParams()->n21)) >= 1)
-        return &GetGlobalInitParams()->n21;
+    if (strlen((const char*)(&GetGlobalInitParams().s)) >= 1)
+        return &GetGlobalInitParams().s;
     return nullptr;
 }
 
 // 0x0000000140348600
 int sub_0000000140348600()
 {
-    return (GetGlobalInitParams()->wFlags65C & 4) != 0 ? 1 : 0;
+    return (GetGlobalInitParams().saveFlags & 4) != 0 ? 1 : 0;
 }
 
 // 0x0000000140348640
 void sub_0000000140348640()
 {
-    GetGlobalInitParams()->wFlags65C |= 8;
+    GetGlobalInitParams().saveFlags |= 8;
 }
 
 // 0x00000001403486C0
@@ -2342,12 +2343,12 @@ static void sub_0000000140349160()
     unsigned char nLocal1 = 0;
     Object_140349160 tLocal2;
     sub_0000000140354060((Object_140354060*)(&tLocal2), 0, (void*)1024, 0);
-    Object_140349160_1* pLocal3 = (Object_140349160_1*)GetGlobalInitParams();
-    if (((bool(*)(FJSONUtils*, Object_1403558F0_in49160))sub_00000001419C9270)((FJSONUtils*)(&tLocal2), Object_1403558F0_in49160((void*)"modinfo.json")) && sub_0000000140350C00(&tLocal2, (void*)"name", &pLocal3->n676, 0) && sub_0000000140350C00(&tLocal2, (void*)"savepath", &pLocal3->n776, 0))
+    GlobalInitParams* pLocal3 = &GetGlobalInitParams();
+    if (((bool(*)(FJSONUtils*, Object_1403558F0_in49160))sub_00000001419C9270)((FJSONUtils*)(&tLocal2), Object_1403558F0_in49160((void*)"modinfo.json")) && sub_0000000140350C00(&tLocal2, (void*)"name", &pLocal3->modname, 0) && sub_0000000140350C00(&tLocal2, (void*)"savepath", &pLocal3->modsavepath, 0))
     {
         nLocal1 = 1;
         char aLocal4[256];
-        sub_00000001403520D0(aLocal4, (void*)"mods", &pLocal3->n776);
+        sub_00000001403520D0(aLocal4, (void*)"mods", &pLocal3->modsavepath);
         sub_00000001419A9240(aLocal4);
     }
     if (!nLocal1)
@@ -2357,8 +2358,8 @@ static void sub_0000000140349160()
         Object_140349160_2 tLocal5;
         __stosb((unsigned char*)(&tLocal5), 0, 256);
         __stosb((unsigned char*)(&tLocal5.n100), 0, 256);
-        *(Object_140349160_3*)(&pLocal3->n676) = *(Object_140349160_3*)(&tLocal5);
-        pLocal3->a628[0] = 48;
+        *(Object_140349160_3*)(&pLocal3->modname) = *(Object_140349160_3*)(&tLocal5);
+        pLocal3->mod[0] = 48;
     }
     sub_0000000140355D20((Object_140355D20*)(&tLocal2));
 }
@@ -2366,23 +2367,23 @@ static void sub_0000000140349160()
 // 0x0000000140349330
 static void sub_0000000140349330()
 {
-    D2ClientGlobalsStrc* pLocal1 = GetGlobalInitParams();
+    GlobalInitParams* pLocal1 = &GetGlobalInitParams();
     unsigned char nLocal2 = 0;
-    if (sub_00000001403624E0(&pLocal1->nDCD, (void*)"ultra"))
+    if (sub_00000001403624E0(&pLocal1->platformtier, (void*)"ultra"))
         nLocal2 = 4;
-    else if (sub_00000001403624E0(&pLocal1->nDCD, (void*)"high"))
+    else if (sub_00000001403624E0(&pLocal1->platformtier, (void*)"high"))
         nLocal2 = 3;
-    else if (sub_00000001403624E0(&pLocal1->nDCD, (void*)"med"))
+    else if (sub_00000001403624E0(&pLocal1->platformtier, (void*)"med"))
         nLocal2 = 2;
-    else if (sub_00000001403624E0(&pLocal1->nDCD, (void*)"low"))
+    else if (sub_00000001403624E0(&pLocal1->platformtier, (void*)"low"))
         nLocal2 = 1;
     else
         nLocal2 = 0;
-    if (sub_00000001403624E0(&pLocal1->nC6A, (void*)"PS5") || sub_00000001403624E0(&pLocal1->nC6A, (void*)"XBSX"))
+    if (sub_00000001403624E0(&pLocal1->consoleplatform, (void*)"PS5") || sub_00000001403624E0(&pLocal1->consoleplatform, (void*)"XBSX"))
         nLocal2 = 3;
-    else if (sub_00000001403624E0(&pLocal1->nC6A, (void*)"PS4") || sub_00000001403624E0(&pLocal1->nC6A, (void*)"XB1"))
+    else if (sub_00000001403624E0(&pLocal1->consoleplatform, (void*)"PS4") || sub_00000001403624E0(&pLocal1->consoleplatform, (void*)"XB1"))
         nLocal2 = 2;
-    else if (sub_00000001403624E0(&pLocal1->nC6A, (void*)"Switch"))
+    else if (sub_00000001403624E0(&pLocal1->consoleplatform, (void*)"Switch"))
         nLocal2 = 1;
     if (Byte(nLocal2) != Byte(0))
         sub_00000001416CCB60(nLocal2);
@@ -2425,7 +2426,7 @@ bool sUserLogin(Object_140349500_2* pArg1)
         if (sub_00000001419C66D0((void*)"AssetTestMode", &nLocal10))
         {
             int nLocal11 = nLocal10;
-            unsigned char* pLocal12 = &GetGlobalInitParams()->nB42;
+            unsigned char* pLocal12 = &GetGlobalInitParams().assettestmode;
             unsigned char nLocal13 = *pLocal12;
             *pLocal12 = (unsigned char)(nLocal13 | nLocal11);
         }
@@ -2451,11 +2452,11 @@ bool sUserLogin(Object_140349500_2* pArg1)
             void* pLocal18 = sub_000000014042DE90();
             sub_0000000142A47C40(pLocal18, 60);
         }
-        if (GetGlobalInitParams()->n00)
+        if (GetGlobalInitParams().windowed)
         {
             void* pLocal19 = sub_000000014042CFB0();
             sub_0000000142A48630(pLocal19, 0);
-            GetGlobalInitParams()->n00 = 0;
+            GetGlobalInitParams().windowed = 0;
         }
         sub_0000000140349330();
         Object_140349500_5 tLocal20;
@@ -2662,7 +2663,7 @@ int sub_0000000140349F90(int nArg1, void* pArg2, Object_140349F90_1* pArg3)
         sub_000000014033A630((Object_14033A630*)(&tLocal1));
         return nLocal2;
     }
-    sub_0000000141969850(c_str(sub_0000000140906570()), (((Object_140349F90_2*)GetGlobalInitParams())->nF7 || sub_0000000140906520()) && !sub_0000000140362490((void*)"91923", c_str(sub_0000000140906570())) ? true : false);
+    sub_0000000141969850(c_str(sub_0000000140906570()), (GetGlobalInitParams().direct || sub_0000000140906520()) && !sub_0000000140362490((void*)"91923", c_str(sub_0000000140906570())) ? true : false);
     if (pArg3->nB63)
     {
         int nLocal3 = sub_0000000140349E90((Object_140349E90*)pArg3);
@@ -2750,7 +2751,7 @@ int sub_0000000140349F90(int nArg1, void* pArg2, Object_140349F90_1* pArg3)
         sub_000000014155CE10();
     }
     sub_0000000140923D30();
-    sub_00000001404210C0(((Object_140349F90_2*)GetGlobalInitParams())->nFE);
+    sub_00000001404210C0(GetGlobalInitParams().sndbkg);
     Object_140349F90_7 tLocal18 = {};
     unsigned short nLocal17;
     sub_0000000140352400(&nLocal17, &tLocal18);
@@ -4522,7 +4523,7 @@ void sub_0000000140358560(void* pArg1)
 {
     UNIT* pLocal1 = UnitGetControl(UnitGetControlIndex());
     int nLocal2 = STATLIST_GetUnitBaseStat(pLocal1, 12, 0);
-    GetGlobalInitParams()->n658 = (unsigned char)nLocal2;
+    GetGlobalInitParams().level658 = (unsigned char)nLocal2;
     sub_0000000140348680(0);
     sub_00000001436ED4A0(sub_00000001416CC800());
     sub_000000014036ADC0(1);

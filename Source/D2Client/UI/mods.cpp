@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
@@ -1026,7 +1027,7 @@ void sub_00000001408E0C50(void* pArg1, int nArg2, void* pArg3, int nArg4, int nA
 // 0x00000001408E0D90
 bool sub_00000001408E0D90(Object_1408E0D90* pArg1, int nArg2, void* pArg3, int nArg4)
 {
-    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     if (pArg1->n50 >= 2 && pArg1->n50 <= 5)
     {
         Object_1408E0D90_1* pLocal2 = (Object_1408E0D90_1*)((void*)DataTablesGetItemStatCost(nLocal1, pArg1->n52));

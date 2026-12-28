@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "bc/assert.h"
 #include "intrin.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Client/GamePrivate.h"
 
@@ -1561,19 +1562,19 @@ void sub_0000000140483350(int nArg1, int nArg2, int nArg3)
 // 0x00000001404833E0
 void sub_00000001404833E0(void* pArg1, int nArg2)
 {
-    Object_1404833E0_1* pLocal1 = (Object_1404833E0_1*)GetGlobalInitParams();
+    GlobalInitParams* pLocal1 = &GetGlobalInitParams();
     Object_1404833E0 tLocal2;
     tLocal2.n00 = 103;
-    tLocal2.n01 = pLocal1->nB12;
-    tLocal2.n02 = pLocal1->nB16;
-    tLocal2.n03 = pLocal1->n643;
-    tLocal2.n07 = pLocal1->n9CF;
+    tLocal2.n01 = pLocal1->leveldifference;
+    tLocal2.n02 = pLocal1->maxplayers;
+    tLocal2.n03 = pLocal1->gameFlags;
+    tLocal2.n07 = pLocal1->gameVersion;
     tLocal2.n08 = sub_0000000142A16CE0();
     tLocal2.n0C = -1;
     __stosb((unsigned char*)(&tLocal2.n10), 0, 385);
-    sub_00000001404853B0((Registry_1409A3300*)(&tLocal2.n1A), &pLocal1->n45);
-    sub_00000001404853B0((Registry_1409A3300*)(&tLocal2.n57), &pLocal1->n9EA);
-    sub_00000001404853E0((Registry_1409A3300*)(&tLocal2.n94), &pLocal1->nA02);
+    sub_00000001404853B0((Registry_1409A3300*)(&tLocal2.n1A), &pLocal1->gamename);
+    sub_00000001404853B0((Registry_1409A3300*)(&tLocal2.n57), &pLocal1->gamePassword);
+    sub_00000001404853E0((Registry_1409A3300*)(&tLocal2.n94), &pLocal1->gameDescription);
     switch (gnGameType)
     {
     case 5:
@@ -1610,12 +1611,12 @@ void sub_0000000140483560()
     Object_140483560_1 tLocal2;
     tLocal2.n00 = 104;
     tLocal2.n01 = (unsigned char)sub_0000000143C65B50();
-    tLocal2.n02 = ((Object_140483560_2*)GetGlobalInitParams())->n41;
+    tLocal2.n02 = GetGlobalInitParams().joinid;
     tLocal2.p04 = 0;
     tLocal2.n0C = sub_0000000142A16CE0();
     tLocal2.p10 = sub_0000000140367E10();
     __stosb((unsigned char*)(&tLocal2.n18), 0, 61);
-    sub_00000001404853B0((Registry_1409A3300*)(&tLocal2.n18), &((Object_140483560_2*)GetGlobalInitParams())->n9EA);
+    sub_00000001404853B0((Registry_1409A3300*)(&tLocal2.n18), &GetGlobalInitParams().gamePassword);
     SendPacketToServer(&tLocal2, (void*)85);
 }
 
@@ -1707,9 +1708,9 @@ static void sub_0000000140483BF0()
     void* pLocal6;
     sub_0000000140485020(&tFrame1.tLocal5, ((Object_140483BF0_2*)sub_0000000140485990(&pLocal6, &tLocal1))->p00);
     sub_000000014041C7D0(&tFrame1.tLocal5);
-    if (sub_0000000140336860() && ((Object_140483BF0_3*)GetGlobalInitParams())->n9CF != (E8)1)
+    if (sub_0000000140336860() && (E8)GetGlobalInitParams().gameVersion != (E8)1)
     {
-        unsigned char nLocal7 = ((Object_140483BF0_3*)GetGlobalInitParams())->n65C & 4 ? true : false;
+        unsigned char nLocal7 = GetGlobalInitParams().saveFlags & 4 ? true : false;
         void* pLocal8 = sPlayerLoad((unsigned char**)sub_0000000140485960(&tFrame1.tLocal9, &nLocal7));
         void* pLocal10 = sub_00000001419D0F70();
         void* pLocal11 = pLocal8;
@@ -1907,7 +1908,7 @@ void* sub_0000000140485BF0(Object_140485BF0* pArg1)
 // 0x0000000140485DE0
 static void* sPlayerLoad(unsigned char** pArg1)
 {
-    switch (Byte(GetGlobalInitParams()->n9CF))
+    switch (Byte(GetGlobalInitParams().gameVersion))
     {
     case Byte(2):
         if (**pArg1)

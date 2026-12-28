@@ -20,7 +20,6 @@ struct D2AnimSeqTxt;
 struct D2Area;
 struct D2AreaEffectStrc;
 struct D2AreaSearchStrc;
-struct D2ClientGlobalsStrc;
 struct D2CrushingBlowStrc;
 struct D2DifficultyLevelsTxt;
 struct D2DynamicPathStrc;
@@ -641,7 +640,6 @@ void sub_0000000140C04B90(Vector_140C04B90* pThis);   // 0x0000000140C04B90
 void sub_0000000140C04E50(Object_140C04E50* pArg1);   // 0x0000000140C04E50
 
 // outside the folder
-D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 void* sub_00000001403361E0(void*, void*);   // 0x00000001403361E0
 void* sub_0000000140352160(void*);   // 0x0000000140352160
 int sub_0000000140367BA0(void*, void*, ...);   // 0x0000000140367BA0

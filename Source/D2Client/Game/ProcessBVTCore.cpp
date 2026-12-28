@@ -5,6 +5,7 @@
 #include "bc/assert.h"
 #include <intrin.h>
 #include <new>
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Client/GamePrivate.h"
 
@@ -105,7 +106,7 @@ static void* sub_00000001405B8930(Object_1405B8930* pArg1, void* pArg2, int nArg
 int sub_000000014059D690(int nArg1)
 {
     int nLocal1 = -1;
-    D2ItemsTable* pLocal2 = (D2ItemsTable*)DATATBLS_GetItemsTable(GetGlobalInitParams()->n9CF);
+    D2ItemsTable* pLocal2 = (D2ItemsTable*)DATATBLS_GetItemsTable(GetGlobalInitParams().gameVersion);
     if (pLocal2)
     {
         int nLocal3;

@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 189 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/GlobalInitParams.h"
 #include <initializer_list>
 #include <new>
 #include <cstring>
@@ -18,7 +19,6 @@ struct BinField;
 struct Buffer;
 struct Buffer_140077640;
 struct Class_140597370;
-struct D2ClientGlobalsStrc;
 struct D2ItemsTxt;
 struct D2ItemsTxt_in23BE0;
 struct D2MonStatsTxt;
@@ -374,11 +374,6 @@ struct Class_140597370
 {
     void* operator[](void*);   // 0x0000000140597370
     void* _unk0x00[1];
-};
-struct D2ClientGlobalsStrc
-{
-    char _unk0x00[0xF7];
-    unsigned char nF7;                      // 0xF7
 };
 struct D2ItemsTxt
 {
@@ -2624,7 +2619,7 @@ void DataTablesInitAll(unsigned char nArg1)
         DATATBLS_LoadLevelDefsBin(nLocal4);
         DATATBLS_LoadLevelTypesTxt(nLocal4);
         sub_0000000140926B40(nLocal4);
-        if (!((Object_140924160_3*)GetGlobalInitParams())->nB63)
+        if (!GetGlobalInitParams().buildbins)
         {
             sub_00000001409B5A50(nLocal4);
         }
@@ -2646,7 +2641,7 @@ void DataTablesInitAll(unsigned char nArg1)
         sub_000000014033AAB0(&tLocal6);
         sub_0000000140948F80(&nLocal5);
     }
-    if (((Object_140924160_3*)GetGlobalInitParams())->nB65)
+    if (GetGlobalInitParams().generatedocs)
     {
         sub_00000001419D9F50();
     }
@@ -2851,12 +2846,12 @@ void sub_0000000140924FF0(unsigned char nArg1, void* pArg2, void* pArg3)
 {
     Object_140924FF0 tLocal1;
     sub_0000000140340B00(&tLocal1, (void*)"%s.bin", pArg2);
-    if (!((Object_140924FF0_1*)GetGlobalInitParams())->n640)
+    if (!GetGlobalInitParams().txt)
     {
         sub_0000000140925290(nArg1, &tLocal1, pArg3);
         return;
     }
-    if (((Object_140924FF0_1*)GetGlobalInitParams())->nF7)
+    if (GetGlobalInitParams().direct)
     {
         void* pLocal2;
         sub_0000000140928910(&pLocal2, nArg1, &tLocal1);
@@ -4368,7 +4363,7 @@ static void sub_0000000140932B30(unsigned char nArg1, void** pArg2, char* pArg3,
     void* pLocal10 = *pArg2;
     sub_00000001419D6EA0(pLocal10, pArg4, pLocal9, nLocal8, nLocal7, nArg7);
     sub_00000001419D89A0(*pArg2);
-    if (GetGlobalInitParams()->nF7 && *pArg3)
+    if (GetGlobalInitParams().direct && *pArg3)
     {
         Object_140932B30 tLocal11;
         sub_0000000140485370(&tLocal11, pArg3, (void*)".bin");
@@ -4448,7 +4443,7 @@ static void sub_0000000140932FC0(unsigned char nArg1, void* pArg2, void* pArg3)
 // 0x0000000140933080
 void sub_0000000140933080(E8 nArg1, void* pArg2, Object_140933080_2* pArg3, void* pArg4, void* pArg5, void* pArg6, void* pArg7)
 {
-    if (((Object_140933080*)GetGlobalInitParams())->n640)
+    if (GetGlobalInitParams().txt)
     {
         Object_140933080_1 tLocal1;
         sub_0000000140485370(&tLocal1, pArg2, (void*)".txt");
@@ -4470,7 +4465,7 @@ void sub_0000000140933080(E8 nArg1, void* pArg2, Object_140933080_2* pArg3, void
         sub_0000000140485370(&tLocal4, pArg2, (void*)".txt");
         sub_0000000140932FC0((unsigned char)nArg1, &tLocal4, pArg5);
     }
-    if (((Object_140933080*)GetGlobalInitParams())->nB65 && nArg1 == (E8)3)
+    if (GetGlobalInitParams().generatedocs && nArg1 == (E8)3)
     {
         sub_00000001419D9950(pArg2, pArg5);
     }

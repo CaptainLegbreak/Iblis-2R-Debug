@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "D2UI/UISystem.h"
 #include "bc/assert.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
@@ -4431,7 +4432,7 @@ void sub_0000000140368D20()
     sub_000000014038F3C0(1);
     UNIT* pLocal1 = UnitGetControl(UnitGetControlIndex());
     if (pLocal1)
-        sub_0000000143C5C980(UnitIsDead(pLocal1) && sub_000000014038FF30((*(short*)&GetGlobalInitParams()->wFlags65C)) ? true : false);
+        sub_0000000143C5C980(UnitIsDead(pLocal1) && sub_000000014038FF30((*(short*)&GetGlobalInitParams().saveFlags)) ? true : false);
 }
 
 // 0x0000000140368DA0
@@ -4457,10 +4458,10 @@ void sub_0000000140368E80()
     if (pLocal1)
     {
         int nLocal2 = STATLIST_GetUnitBaseStat(pLocal1, 12, 0);
-        GetGlobalInitParams()->n658 = (unsigned char)nLocal2;
+        GetGlobalInitParams().level658 = (unsigned char)nLocal2;
         if (!sub_0000000143C64960())
             sub_0000000143C64C40();
-        sub_0000000143C5C980(UnitIsDead(pLocal1) && sub_000000014038FF30((*(short*)&GetGlobalInitParams()->wFlags65C)) ? true : false);
+        sub_0000000143C5C980(UnitIsDead(pLocal1) && sub_000000014038FF30((*(short*)&GetGlobalInitParams().saveFlags)) ? true : false);
         sub_0000000140348680(0);
         sub_00000001436ED4A0(sub_00000001416CC800());
         sub_000000014036ADC0(1);
@@ -4539,7 +4540,7 @@ void sub_00000001403691A0()
         sub_0000000140483840();
         ((Object_1403691A0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n54 = 1;
         ((Object_1403691A0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n20 = nLocal1;
-        if (((Object_1403691A0_1*)GetGlobalInitParams())->n65C & 4)
+        if (GetGlobalInitParams().saveFlags & 4)
         {
             unsigned int nLocal2 = nLocal1 + 0x1388;
             ((Object_1403691A0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n1C = nLocal2;
@@ -4623,7 +4624,7 @@ void sub_0000000140369600()
     {
         void* pLocal1 = UnitGetCenterRoom();
         D2DrlgActStrc* pLocal2 = gpGlobal_007A0634;
-        unsigned char nLocal3 = GetGlobalInitParams()->n9CF;
+        unsigned char nLocal3 = GetGlobalInitParams().gameVersion;
         sub_0000000140A0A230(nLocal3, pLocal2, (ROOM*)pLocal1, 5, 0, 1);
         return;
     }
@@ -5069,11 +5070,11 @@ void sub_000000014036A9D0()
 void sub_000000014036AB20()
 {
     sub_0000000142AB9590(0);
-    void* pLocal1 = &((Object_14036AB20*)GetGlobalInitParams())->n140D;
+    void* pLocal1 = &GetGlobalInitParams().perftestout;
 #line 5581 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
-    BC_ASSERT_TEXT((((Object_14036AB20*)GetGlobalInitParams())->nEEB || !bcIsStrNullOrEmpty((char*)pLocal1)), "GetGlobalInitParams().perftestNoStats || !bcIsStrNullOrEmpty(perftestOut)");
+    BC_ASSERT_TEXT((GetGlobalInitParams().perftestNoStats || !bcIsStrNullOrEmpty((char*)pLocal1)), "GetGlobalInitParams().perftestNoStats || !bcIsStrNullOrEmpty(perftestOut)");
     sub_0000000142AB95B0(pLocal1);
-    if (!((Object_14036AB20*)GetGlobalInitParams())->n1511)
+    if (!GetGlobalInitParams().perfsumonfinish)
     {
         sub_0000000142AB95E0();
     }
@@ -5276,7 +5277,7 @@ bool sub_000000014036B300()
     {
         return true;
     }
-    if (((Object_14036B300*)GetGlobalInitParams())->n1E67 || sub_000000014038F970((Object_14038F970*)sub_000000014038F940((Object_14038F940*)sub_0000000142B78350())))
+    if (GetGlobalInitParams().allowsdtogglegarden || sub_000000014038F970((Object_14038F970*)sub_000000014038F940((Object_14038F940*)sub_0000000142B78350())))
     {
         return true;
     }
@@ -5656,7 +5657,7 @@ void sub_000000014036C4E0()
     {
         sub_0000000140483680(1);
     }
-    unsigned char nLocal3 = ((Object_14036C4E0_1*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal3 = GetGlobalInitParams().gameVersion;
     sub_0000000140498730(nLocal3);
     D2Win_10157();
     sub_0000000143E927C0();
@@ -5680,7 +5681,7 @@ void sub_000000014036C4E0()
     sub_0000000140468670();
     sub_0000000140491270();
     int nLocal7 = sub_0000000140BE2540();
-    int nLocal8 = ((Object_14036C4E0_1*)GetGlobalInitParams())->nB26;
+    int nLocal8 = GetGlobalInitParams().players;
     if (nLocal8 > 0 && nLocal8 <= 8)
     {
         nLocal7 = nLocal8;
@@ -5812,7 +5813,7 @@ void sub_000000014036CC60()
     sub_0000000143E35E20();
     g_0000000149D2C141 = 0;
     sub_0000000143E312C0();
-    unsigned char nLocal11 = GetGlobalInitParams()->n9CF;
+    unsigned char nLocal11 = GetGlobalInitParams().gameVersion;
     sub_000000014057C110();
     sub_000000014036CAE0();
     sub_0000000140498850(nLocal11);
@@ -6164,8 +6165,8 @@ static void sub_000000014036DC80()
 {
     static Static_1403981F0 s_t149D2C5E0;
     static Static_1403858C0 s_t149D2C5F8;
-    void* pLocal1 = &((Object_14036DC80*)GetGlobalInitParams())->n1309;
-    static int s_t149D2C620 = ((Object_14036DC80*)GetGlobalInitParams())->n1305 * 1000;
+    void* pLocal1 = &GetGlobalInitParams().perftestname;
+    static int s_t149D2C620 = GetGlobalInitParams().perftesttime * 1000;
     static Static_1403981F0 s_t149D2C628;
     if (!g_0000000149D2C639)
     {
@@ -6199,13 +6200,13 @@ static void sub_000000014036DC80()
         {
             if (!g_0000000149D2C638)
             {
-                int nLocal8 = ((Object_14036DC80*)GetGlobalInitParams())->n1617;
+                int nLocal8 = GetGlobalInitParams().perfgeneratemonster;
                 g_0000000149D2C638 = 1;
                 bool nLocal9 = nLocal8 > 0;
                 if (nLocal9)
                 {
                     int nLocal10 = g_0000000149D2C618;
-                    unsigned char nLocal11 = ((Object_14036DC80*)GetGlobalInitParams())->n9CF;
+                    unsigned char nLocal11 = GetGlobalInitParams().gameVersion;
                     void* pLocal12 = DATATBLS_GetLevelsTxtRecord(nLocal11, nLocal10);
                     if (sub_00000001403734B0(nLocal8, (Object_1403734B0*)pLocal12))
                     {
@@ -6241,7 +6242,7 @@ static void sub_000000014036DC80()
                         sub_000000014037A720(&pLocal15, sub_00000001403981F0(&pLocal16), &s_t149D2C628);
                         void* pLocal18;
                         unsigned char nLocal17 = (long long)sub_0000000140347B40(sub_0000000140381240(&pLocal18, &pLocal15)) >= 0x5DC ? true : false;
-                        if (nLocal17 && ((Object_14036DC80*)GetGlobalInitParams())->n1927)
+                        if (nLocal17 && GetGlobalInitParams().perfspamskill)
                         {
                             Object_14036DC80_2 tLocal19;
                             sub_0000000140391BE0((UNIT*)pLocal13, (D2ScreenPosStrc*)((Object_140391BE0*)(&tLocal19)));
@@ -6285,7 +6286,7 @@ static void sub_000000014036DC80()
             ++g_0000000149D2C5F0;
             g_0000000149D2C618 = ((Object_14036DC80_3*)((Object_140388510*)(&s_t149D2C5F8))->sub_0000000140388510(nLocal29))->n00;
             int nLocal30 = g_0000000149D2C618;
-            unsigned char nLocal31 = ((Object_14036DC80*)GetGlobalInitParams())->n9CF;
+            unsigned char nLocal31 = GetGlobalInitParams().gameVersion;
             Object_14036DC80_4* pLocal32 = (Object_14036DC80_4*)DATATBLS_GetLevelsTxtRecord(nLocal31, nLocal30);
             if (pLocal32)
             {
@@ -6299,11 +6300,11 @@ static void sub_000000014036DC80()
                 g_0000000149D2C61E = 1;
                 if (!bcIsStrNullOrEmpty((char*)pLocal1))
                 {
-                    sub_0000000142AB9C00(pLocal1, nLocal33, ((Object_14036DC80*)GetGlobalInitParams())->nEEB != E8() ? true : false);
+                    sub_0000000142AB9C00(pLocal1, nLocal33, (E8)GetGlobalInitParams().perftestNoStats != E8() ? true : false);
                 }
                 else
                 {
-                    sub_0000000142AB9C00(&tLocal34, nLocal33, ((Object_14036DC80*)GetGlobalInitParams())->nEEB != E8() ? true : false);
+                    sub_0000000142AB9C00(&tLocal34, nLocal33, (E8)GetGlobalInitParams().perftestNoStats != E8() ? true : false);
                 }
                 g_0000000149D2C61D = 1;
                 void* pLocal37;
@@ -6336,11 +6337,11 @@ static void sub_000000014036E5A0()
 {
     static Static_1403981F0 s_t149D2C640;
     static Static_140385670 s_t149D2C650({ 'a', 'b', 'd', 'i', 'n', 'p', 's', 'w' }, Allocator_140335370());
-    static int s_t149D2C670 = ((Object_14036E5A0_5*)GetGlobalInitParams())->nC9F;
-    static int s_t149D2C678 = ((Object_14036E5A0_5*)GetGlobalInitParams())->nCAB;
-    static int s_t149D2C680 = ((Object_14036E5A0_5*)GetGlobalInitParams())->nCAF;
-    static int s_t149D2C688 = ((Object_14036E5A0_5*)GetGlobalInitParams())->nCA3;
-    static int s_t149D2C690 = ((Object_14036E5A0_5*)GetGlobalInitParams())->nCA7;
+    static int s_t149D2C670 = GetGlobalInitParams().animcapturelevel;
+    static int s_t149D2C678 = GetGlobalInitParams().animcapturewidth;
+    static int s_t149D2C680 = GetGlobalInitParams().animcaptureheight;
+    static int s_t149D2C688 = GetGlobalInitParams().animcaptureframes;
+    static int s_t149D2C690 = GetGlobalInitParams().animcaptureblend;
     if (!g_0000000149D2C6A4)
     {
         sub_000000014103E300();
@@ -6464,7 +6465,7 @@ static void sub_000000014036E5A0()
             return;
         }
         int nLocal32 = s_t149D2C670;
-        unsigned char nLocal33 = ((Object_14036E5A0_5*)GetGlobalInitParams())->n9CF;
+        unsigned char nLocal33 = GetGlobalInitParams().gameVersion;
         Object_14036E5A0_10* pLocal34 = (Object_14036E5A0_10*)DATATBLS_GetLevelsTxtRecord(nLocal33, nLocal32);
         if (pLocal34)
         {
@@ -7193,20 +7194,20 @@ static unsigned char sProcessClientGame(unsigned int nArg1)
     float fLocal18 = sub_0000000140369130();
     void* pLocal19 = UnitGetCenterRoom();
     void* pLocal20 = gpGlobal_007A0634;
-    unsigned char nLocal21 = ((Object_1403708C0_5*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal21 = GetGlobalInitParams().gameVersion;
     if (EnvironmentProcess(nLocal21, pLocal20, (ROOM*)pLocal19, fLocal18))
     {
         sub_000000014039C260();
     }
     void* pLocal22 = sub_000000014090D430((Object_14090D430*)gpGlobal_007A0634);
-    DrlgTilingUpdate(((Object_1403708C0_5*)GetGlobalInitParams())->n9CF, (DRLG*)pLocal22);
+    DrlgTilingUpdate(GetGlobalInitParams().gameVersion, (DRLG*)pLocal22);
     AutoMapUpdate();
     Object_1403708C0_6* pLocal23 = (Object_1403708C0_6*)(&((Object_1403708C0_1*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n14);
     ++pLocal23->n00;
     if (!(((Object_1403708C0_1*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n14 % 13))
     {
         void* pLocal24 = gpGlobal_007A0634;
-        unsigned char nLocal25 = ((Object_1403708C0_5*)GetGlobalInitParams())->n9CF;
+        unsigned char nLocal25 = GetGlobalInitParams().gameVersion;
         DungeonRemovePastLevels(nLocal25, pLocal24);
     }
     sub_000000014049F800();
@@ -7245,7 +7246,7 @@ void* sub_0000000140370EC0(void* pArg1)
             if (nLocal1)
             {
                 sub_0000000140387B90((LootFilterString*)(&tLocal2), sub_0000000140403860(UnitGetGameVersion((UNIT const*)pLocal7), nLocal1));
-                nLocal4 = (unsigned char)(DrlgGetActNum(((Object_140370EC0_2*)GetGlobalInitParams())->n9CF, nLocal1) + 1);
+                nLocal4 = (unsigned char)(DrlgGetActNum(GetGlobalInitParams().gameVersion, nLocal1) + 1);
             }
         }
     }
@@ -7314,7 +7315,7 @@ void* sub_0000000140371310(void* pArg1)
     if (pLocal9)
     {
         int nLocal10 = UnitGetClassEx(pLocal9, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp", 0x829);
-        unsigned char nLocal11 = ((Object_140371310_8*)GetGlobalInitParams())->n9CF;
+        unsigned char nLocal11 = GetGlobalInitParams().gameVersion;
         Object_140371310_9* pLocal12 = (Object_140371310_9*)sub_000000014038E4C0(nLocal11, nLocal10);
         sub_0000000140387B90((LootFilterString*)(&tLocal3), &pLocal12->n20);
         void* aLocal13[] = { (void*)"EVENTTYPE_NONE", (void*)"EVENTTYPE_ATTACK", (void*)"EVENTTYPE_MISSILE", (void*)"EVENTTYPE_SOUND", (void*)"EVENTTYPE_DOSKILL" };
@@ -7328,13 +7329,13 @@ void* sub_0000000140371310(void* pArg1)
         if (nLocal16)
         {
             int nLocal18 = sub_00000001409D54B0((*(void**)&pLocal9->pSkills->p08), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp", 0x85E);
-            Object_140371310_12* pLocal19 = (Object_140371310_12*)sub_000000014038E6C0(((Object_140371310_8*)GetGlobalInitParams())->n9CF, nLocal18);
+            Object_140371310_12* pLocal19 = (Object_140371310_12*)sub_000000014038E6C0(GetGlobalInitParams().gameVersion, nLocal18);
             sub_0000000140387B90((LootFilterString*)(&tLocal7), StrGetStringById(pLocal19->a08[0]));
         }
         if (nLocal17)
         {
             int nLocal20 = sub_00000001409D54B0((*(void**)&pLocal9->pSkills->p10), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp", 0x865);
-            Object_140371310_13* pLocal21 = (Object_140371310_13*)sub_000000014038E6C0(((Object_140371310_8*)GetGlobalInitParams())->n9CF, nLocal20);
+            Object_140371310_13* pLocal21 = (Object_140371310_13*)sub_000000014038E6C0(GetGlobalInitParams().gameVersion, nLocal20);
             sub_0000000140387B90((LootFilterString*)(&tLocal8), StrGetStringById(pLocal21->a08[0]));
         }
     }
@@ -7356,7 +7357,7 @@ void* sub_0000000140371310(void* pArg1)
 void* sub_00000001403719D0(void* pArg1)
 {
     Frame_1403719D0_1 tFrame1;
-    *(Object_1403719D0*)(&tFrame1.tLocal1.n10) = *(Object_1403719D0*)GetGlobalInitParams();
+    *(GlobalInitParams*)(&tFrame1.tLocal1.n10) = GetGlobalInitParams();
     tFrame1.nLocal2 = sub_0000000140388CA0(tFrame1.tLocal1.n9DF);
     tFrame1.pLocal3 = sub_0000000140339590(&tFrame1.nLocal4);
     sub_0000000140377FF0(&tFrame1.tLocal5, (void*)"GlobalInitParams.GameVersion", sub_000000014376F6D0(&tFrame1.tLocal6, tFrame1.nLocal2));
@@ -7376,7 +7377,7 @@ static int GAME_GetLevelBlankScreen()
     ROOM* pLocal1 = (ROOM*)UnitGetCenterRoom();
     if (!pLocal1)
         return 0;
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     int nLocal3 = RoomGetLevelID(pLocal1);
     Object_140371BB0* pLocal4 = (Object_140371BB0*)DATATBLS_GetLevelsTxtRecord(nLocal2, nLocal3);
     (void)(pLocal4 || (_wassert((wchar_t const*)L"ptLevelData", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp", 0xAB3), 0));
@@ -7400,7 +7401,7 @@ static void* sub_0000000140371C70(void* pArg1, void* pArg2)
         if (pLocal5)
         {
             void* pLocal6 = StrGetStringById(g_0000000149947BC0[g_0000000149D2C158]);
-            if (Byte(GetGlobalInitParams()->n9CF) != Byte(1))
+            if (Byte(GetGlobalInitParams().gameVersion) != Byte(1))
             {
                 if (g_0000000149D2C158 == 21)
                     pLocal6 = StrGetStringById(0x5522);
@@ -7504,7 +7505,7 @@ void* GameIdle(void* pArg1, void* pArg2)
     int nLocal6 = UnitGetCenterRoom() && sub_000000014036B460(1);
     void* pLocal7 = sub_0000000142B78350();
     sub_0000000142B81C80((Object_142B81C80*)pLocal7, !nLocal6 ? true : false);
-    if (nLocal6 && ((Object_140372140_2*)GetGlobalInitParams())->nEEA)
+    if (nLocal6 && GetGlobalInitParams().bvt)
     {
         sub_000000014059CF60();
     }
@@ -7659,15 +7660,15 @@ void* GameIdle(void* pArg1, void* pArg2)
     {
         UIDrawLoadScreen(1);
     }
-    if (((Object_140372140_2*)GetGlobalInitParams())->nEE7)
+    if (GetGlobalInitParams().smoketest)
     {
         sub_000000014036DB00();
     }
-    if (((Object_140372140_2*)GetGlobalInitParams())->nEE9)
+    if (GetGlobalInitParams().perftest)
     {
         Object_140372140_8 tLocal32;
         ZoneScoped((Object_14033A3B0*)(&tLocal32), g_0000000145BCF3F8, 1);
-        switch (((Object_140372140_2*)GetGlobalInitParams())->n1301)
+        switch (GetGlobalInitParams().perftesttype)
         {
         case 0:
             sub_000000014036DC80();
@@ -7690,7 +7691,7 @@ void* GameIdle(void* pArg1, void* pArg2)
             sub_0000000142AB9D30();
         }
     }
-    if (((Object_140372140_2*)GetGlobalInitParams())->nC9E)
+    if (GetGlobalInitParams().animcapture)
     {
         Object_140372140_9 tLocal33;
         ZoneScoped((Object_14033A3B0*)(&tLocal33), g_0000000145BCF420, 1);
@@ -7807,7 +7808,7 @@ static void* sub_0000000140372EB0()
     Frame_140372EB0_1 tFrame1;
     static Static_140385890 s_t149D2C598;
     tFrame1.nLocal1 = 0x1388;
-    tFrame1.pLocal2 = (Object_140372EB0_1*)DataTablesGetInstance(((Object_140372EB0*)GetGlobalInitParams())->n9CF);
+    tFrame1.pLocal2 = (Object_140372EB0_1*)DataTablesGetInstance(GetGlobalInitParams().gameVersion);
     if (!g_0000000149D2C5B8)
     {
         g_0000000149D2C5B8 = 1;
@@ -7823,7 +7824,7 @@ static void* sub_0000000140372EB0()
         sub_0000000140379390(&tFrame1.tLocal4.n38, tFrame1.tLocal6.n00);
         sub_0000000140398680((Object_140398680*)(&s_t149D2C598), &tFrame1.tLocal4.p30);
         sub_00000001403877E0(&tFrame1.tLocal4.p30);
-        if (((Object_140372EB0*)GetGlobalInitParams())->nEE8)
+        if (GetGlobalInitParams().extended)
         {
             tFrame1.tLocal4.p60 = (void*)1500;
             __stosb((unsigned char*)(&tFrame1.tLocal7), 0, 1);
@@ -7949,7 +7950,7 @@ void sub_00000001403735C0(void* pArg1)
     sub_0000000140396740((Object_140396740*)pArg1);
     Object_1403735C0 tLocal1;
     sub_0000000140385710(&tLocal1);
-    void* pLocal2 = &((Object_1403735C0_1*)GetGlobalInitParams())->n1512;
+    void* pLocal2 = &GetGlobalInitParams().perfacts;
     if (!bcIsStrNullOrEmpty((char*)pLocal2))
     {
         Object_1403735C0_2 tLocal3;
@@ -7968,12 +7969,12 @@ void sub_00000001403735C0(void* pArg1)
         }
         sub_00000001403871D0(&tLocal3);
     }
-    unsigned char nLocal9 = ((Object_1403735C0_1*)GetGlobalInitParams())->n1616 != E8() ? true : false;
+    unsigned char nLocal9 = (E8)GetGlobalInitParams().perfnorepeatbiomes != E8() ? true : false;
     Object_1403735C0_4 tLocal10;
     sub_00000001403858F0(&tLocal10);
     Object_1403735C0_5 tLocal11;
     sub_00000001403858F0(&tLocal11);
-    void* pLocal12 = &((Object_1403735C0_1*)GetGlobalInitParams())->n161B;
+    void* pLocal12 = &GetGlobalInitParams().perfbiomes;
     if (!bcIsStrNullOrEmpty((char*)pLocal12))
     {
         Object_1403735C0_6 tLocal13;
@@ -7992,7 +7993,7 @@ void sub_00000001403735C0(void* pArg1)
         }
         sub_00000001403871D0(&tLocal13);
     }
-    void* pLocal19 = &((Object_1403735C0_1*)GetGlobalInitParams())->n171F;
+    void* pLocal19 = &GetGlobalInitParams().perfids;
     if (!bcIsStrNullOrEmpty((char*)pLocal19))
     {
         Object_1403735C0_8 tLocal20;
@@ -8003,7 +8004,7 @@ void sub_00000001403735C0(void* pArg1)
         for (; pLocal22 != pLocal23; pLocal22 = (Object_1403735C0_9*)(&pLocal22->n04))
         {
             int nLocal24 = pLocal22->n00;
-            if (nLocal24 > 0 && nLocal24 < DataTablesGetNumLevels(((Object_1403735C0_1*)GetGlobalInitParams())->n9CF))
+            if (nLocal24 > 0 && nLocal24 < DataTablesGetNumLevels(GetGlobalInitParams().gameVersion))
             {
                 int nLocal25 = nLocal24;
                 sub_00000001403987F0(pArg1, &nLocal25);
@@ -8015,10 +8016,10 @@ void sub_00000001403735C0(void* pArg1)
     {
         int nLocal26 = 1;
         int nLocal27 = nLocal26;
-        while (nLocal26 < DataTablesGetNumLevels(((Object_1403735C0_1*)GetGlobalInitParams())->n9CF))
+        while (nLocal26 < DataTablesGetNumLevels(GetGlobalInitParams().gameVersion))
         {
-            Object_1403735C0_11* pLocal28 = (Object_1403735C0_11*)DATATBLS_GetLevelDefRecord(((Object_1403735C0_1*)GetGlobalInitParams())->n9CF, nLocal27);
-            D2LevelsTxt* pLocal29 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(((Object_1403735C0_1*)GetGlobalInitParams())->n9CF, nLocal27);
+            Object_1403735C0_11* pLocal28 = (Object_1403735C0_11*)DATATBLS_GetLevelDefRecord(GetGlobalInitParams().gameVersion, nLocal27);
+            D2LevelsTxt* pLocal29 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(GetGlobalInitParams().gameVersion, nLocal27);
             bool nLocal30 = 1;
             if (sub_000000014039A0F0(&tLocal1) > (void*)0)
             {

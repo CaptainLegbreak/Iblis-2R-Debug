@@ -222,7 +222,6 @@ void sub_00000001408155F0(int nArg1);   // 0x00000001408155F0
 void sub_00000001408157F0(const char* szName, Table_1408157F0* pSteps);   // 0x00000001408157F0
 
 // outside the folder
-D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 void* sub_0000000140335370(void*);   // 0x0000000140335370
 void* sub_0000000140335390(void*, void*);   // 0x0000000140335390
 void* sub_00000001403353E0(void*, const void*, unsigned long long);   // 0x00000001403353E0

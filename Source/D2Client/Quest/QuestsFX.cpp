@@ -5,6 +5,7 @@
 #include <cstring>
 #include "D2UI/UISystem.h"
 #include "D2Common/CmnAccess.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Client/QuestPrivate.h"
 
@@ -357,7 +358,7 @@ int sub_000000014057BCB0(void* pArg1, Object_14057BCB0_2* pArg2, Object_14057BCB
     }
     if (g_0000000149DCCFF4 || g_0000000149DCCFE9)
     {
-        unsigned char nLocal6 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14057BCB0_5*)GetGlobalInitParams())->n9CF;
+        unsigned char nLocal6 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
         nLocal1 = sub_000000014057DA10(nLocal6, (Object_14057DA10_2*)pArg2, (Object_14057DA10_3*)pArg3, (Object_14057DA10_4*)pArg4, nLocal1, pArg1);
     }
     return nLocal1;
@@ -598,7 +599,7 @@ void* sub_000000014057C780()
 {
     if (gpGlobal_007A0634)
     {
-        unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+        unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
         void* pLocal2 = UnitGetCenterRoom();
         D2DrlgActStrc* pLocal3 = gpGlobal_007A0634;
         sub_0000000140A0A230(nLocal1, pLocal3, pLocal2, 5, 0, 1);

@@ -6,6 +6,7 @@
 #include <new>
 #include "D2UI/UISystem.h"
 #include "bc/assert.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
@@ -2280,7 +2281,7 @@ static bool sub_00000001406A7000(Object_1406A7000_1* pArg1, Object_1406A7000* pA
         if (&((Object_1406A7000_3*)BITMANIP_GetSize(&tLocal1))->n06 >= (unsigned char*)509)
             return false;
         Object_1406A7000_2* pLocal4 = &pLocal2[(unsigned long long)(unsigned int)nLocal3];
-        unsigned char nLocal5 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+        unsigned char nLocal5 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
         ((void(*)(void*, int, void*, void*, int))BitBufferPushInt)(&tLocal1, pLocal4->n00, (void*)32, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 369);
         int nLocal6 = pLocal4->n08;
         int nLocal7 = UnitGetItemCode((UNIT*)UnitGetFromId(pLocal4->n00, 4));
@@ -2296,7 +2297,7 @@ static bool sub_00000001406A7000(Object_1406A7000_1* pArg1, Object_1406A7000* pA
 // 0x00000001406A72F0
 static bool sub_00000001406A72F0(Object_1406A72F0_2* pArg1, Object_1406A72F0_1* pArg2)
 {
-    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_1406A72F0*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     pArg2->n00 = pArg1->n00;
     void* pLocal2 = &pArg1->n0E;
     unsigned char nLocal3 = pArg1->n0C;
@@ -2762,7 +2763,7 @@ static bool sub_00000001406A8E30(Object_1406AD570* pArg1)
             sub_0000000140A72100(pLocal4, sub_0000000140A6A120((Object_140A6A120*)(&tLocal6), 0, nLocal5), &tLocal1);
         }
     }
-    unsigned char nLocal7 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal7 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_140A71E90 tLocal8;
     sub_0000000140B0CE20(nLocal7, sub_00000001409F8DC0(pLocal2, 0, !sub_000000014036B040() ? 1 : 0), 0, &tLocal8);
     for (UNIT* pLocal9 = INVENTORY_GetFirstItem((D2InventoryStrc const*)pLocal3); pLocal9; pLocal9 = (UNIT*)ItemGetNextItem(pLocal9))

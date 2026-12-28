@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Game/Damage.h"
@@ -18,7 +19,6 @@ struct D2AnimSeqTxt;
 struct D2AuraHitStrc;
 struct D2AuraPulseStrc;
 struct D2CharStatsTxt;
-struct D2ClientGlobalsStrc;
 struct D2DynamicPathStrc;
 struct D2HolyFreezeStrc;
 struct D2InventoryStrc;
@@ -1471,7 +1471,7 @@ static int sub_0000000140E3B7E0(unsigned char nArg1, UNIT* pArg2, int nArg3, D2S
 // 0x0000000140E3BB00
 static int SKILLS_CanConvertTarget(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4, int nArg5, void* pArg6, int nArg7)
 {
-    if (!bcIsStrNullOrEmpty((char*)(&GetGlobalInitParams()->nEEC)))
+    if (!bcIsStrNullOrEmpty((char*)(&GetGlobalInitParams().bvttype)))
         return 1;
     D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg4);
     if (!pLocal1)

@@ -5,6 +5,7 @@
 #include <new>
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
@@ -798,7 +799,7 @@ int sub_000000014069AFD0(HireablesPanel* pThis, int nArg2, int* pArg3, void* pAr
 // 0x000000014069B050
 int sub_000000014069B050(Object_14069B050_5* pArg1, int nArg2, int nArg3, Object_14069B050_1* pArg4, Object_14069B050_4* pArg5)
 {
-    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14069B050*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14069B050_2* pLocal2 = (Object_14069B050_2*)((void*)sub_0000000140512730(nLocal1, nArg2));
     if (!pLocal2)
     {
@@ -837,7 +838,7 @@ int sub_000000014069B050(Object_14069B050_5* pArg1, int nArg2, int nArg3, Object
 // 0x000000014069B290
 unsigned short sub_000000014069B290(HireablesPanel* pThis, int nArg2, int nArg3)
 {
-    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14069B290* pLocal2 = (Object_14069B290*)((void*)sub_0000000140512730(nLocal1, nArg2));
     if (!pLocal2)
         return 0;
@@ -1108,7 +1109,7 @@ unsigned char sub_000000014069C370(HireablesPanel* pThis, int nArg2)
 {
     unsigned char nLocal1 = 0;
     void* pLocal2 = UnitGetControl(UnitGetControlIndex());
-    unsigned char nLocal3 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14069C370*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal3 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     void* pLocal4 = ((void*)sub_0000000140512730(nLocal3, nArg2));
     if (!pLocal4)
     {

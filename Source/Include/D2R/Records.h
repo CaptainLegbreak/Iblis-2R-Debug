@@ -7,7 +7,6 @@ struct D2AiCmdStrc;
 struct D2AiControlStrc;
 struct D2AiTickStrc;
 struct D2AuraCallbackStrc;
-struct D2ClientGlobalsStrc;
 struct D2ClientStrc;
 struct D2CoordStrc;
 struct D2CurseStrc;
@@ -732,49 +731,6 @@ struct D2ItemCellStrc
     unsigned short nX;                      // 0x00
     unsigned short nY;                      // 0x02
 };
-
-#pragma pack(push, 1)
-struct D2ClientGlobalsStrc
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x20];
-    unsigned char n21;                      // 0x21
-    char _unk0x22[0x17];
-    int n39;                                // 0x39
-    char _unk0x3D[0x8];
-    unsigned char n45;                      // 0x45
-    char _unk0x46[0xB1];
-    unsigned char nF7;                      // 0xF7
-    char _unk0xF8[0x107];
-    char a1FF[1];                           // 0x1FF
-    char _unk0x200[0x458];
-    unsigned char n658;                     // 0x658
-    char _unk0x659[0x3];
-    unsigned short wFlags65C;               // 0x65C
-    char _unk0x65E[0x371];
-    unsigned char n9CF;                     // 0x9CF
-    char _unk0x9D0[0x1A];
-    unsigned char n9EA;                     // 0x9EA
-    char _unk0x9EB[0x157];
-    unsigned char nB42;                     // 0xB42
-    char _unk0xB43[0x1B];
-    unsigned char nB5E;                     // 0xB5E
-    char _unk0xB5F[0x10B];
-    unsigned char nC6A;                     // 0xC6A
-    char _unk0xC6B[0x162];
-    unsigned char nDCD;                     // 0xDCD
-    char _unk0xDCE[0x11E];
-    unsigned char nEEC;                     // 0xEEC
-    char _unk0xEED[0x30F];
-    unsigned char n11FC;                    // 0x11FC
-    char _unk0x11FD[0x72B];
-    unsigned char n1928;                    // 0x1928
-    char _unk0x1929[0x21F];
-    unsigned char n1B48;                    // 0x1B48
-    char _unk0x1B49[0x20F];
-    unsigned char n1D58;                    // 0x1D58
-};
-#pragma pack(pop)
 
 struct D2PlayerDataStrc
 {

@@ -1442,7 +1442,6 @@ int sub_0000000140410500(int nArg1);   // 0x0000000140410500
 void* sub_0000000140410A40(void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140410A40
 
 // outside the folder
-D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 void sub_0000000140335130(D2Element*, D2Element*, D2ElementAllocator);   // 0x0000000140335130
 void* sub_00000001403352A0(void*);   // 0x00000001403352A0
 void* sub_00000001403352C0(void*);   // 0x00000001403352C0

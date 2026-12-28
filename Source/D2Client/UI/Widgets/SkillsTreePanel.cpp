@@ -6,6 +6,7 @@
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "bc/assert.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "blz/string_view.h"
@@ -1613,7 +1614,7 @@ void sub_0000000143F481F0(SkillsTreePanel* pThis, int nArg2)
 // 0x0000000143F482A0
 int sub_0000000143F482A0(D2SkillStrc* pArg1, unsigned char nArg2, int nArg3)
 {
-    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     if (!pArg1 || SKILLS_GetFlags(pArg1) & 8)
         return 7;
     D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pArg1);

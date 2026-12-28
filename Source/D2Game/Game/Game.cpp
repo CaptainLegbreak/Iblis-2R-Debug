@@ -12,6 +12,7 @@
 #include "stdarg.h"
 #include "D2Common/CmnRand.h"
 #include "intrin.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/GamePrivate.h"
@@ -1503,11 +1504,6 @@ struct D2TimeSpecStrc
     int nNanoseconds;                       // 0x08
 };
 struct D2GameDataTbl;
-struct D2GlobalInitParams
-{
-    char _unk0x00[0xB25];
-    bool bB25;                              // 0xB25
-};
 bool sub_0000000140C54DF0(const D2StringView& tName, void* pOptions);   // 0x0000000140C54DF0
 // iblis: differs its classes are written out here
 bool sub_0000000140C54EB0(const D2StringView& tName, void* pOptions);   // 0x0000000140C54EB0
@@ -1546,8 +1542,6 @@ void sub_0000000140BA07B0(D2PlatformSessionStrc (&atSessions)[6]);   // 0x000000
 void sub_0000000140BA08D0(int (&anValues)[60], const int& nValue);   // 0x0000000140BA08D0
 // iblis: differs the records it takes are written out in this unit
 int sub_0000000140D99310(D2NewGameStrc*);   // 0x0000000140D99310
-// iblis: differs the records it takes are written out in this unit
-D2GlobalInitParams* GetGlobalInitParams();   // 0x00000001403341C0
 // iblis: differs the records it takes are written out in this unit
 namespace bc {
 struct IAllocator
@@ -1803,7 +1797,7 @@ int GAME_CreateNewEmptyGame(const char* pszName, const char* pszPassword, const 
         return 0;
     if ((dwFlags & 0x3000) > 0x2000)
         return 0;
-    if ((dwFlags & 0x800000) && !GetGlobalInitParams()->bB25)
+    if ((dwFlags & 0x800000) && !GetGlobalInitParams().enablerespec)
         return 0;
     if (*pszName && (!sub_0000000140C54DF0(pszName, nullptr) || !((int(*)(const char*))sub_0000000140B9AF80)(pszName)))
         return 0;
@@ -1973,7 +1967,7 @@ int sub_0000000140B97CE0()
         {
             continue;
         }
-        if ((*(E8*)&pLocal4->gameVersion) != (E8)1)
+        if ((*(E8*)&(E8)pLocal4->gameVersion) != (E8)1)
         {
             ++nLocal1;
         }

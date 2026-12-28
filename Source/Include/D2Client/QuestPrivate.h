@@ -90,7 +90,6 @@ bool sub_000000014057EA10(const void* pA, const void* pB);   // 0x000000014057EA
 void* sub_000000014057EBF0(void* pArg1, Object_14057EBF0_2* pArg2, void* pArg3);   // 0x000000014057EBF0
 
 // outside the folder
-D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 void* Allocator_143E5C680(void*);   // 0x0000000140335370
 void String_143E5C680(void*, const void*, unsigned long long);   // 0x00000001403353E0
 void FreeBuffer(Buffer&);   // 0x0000000140335510

@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 1 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/GlobalInitParams.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
@@ -67,7 +68,7 @@ struct Object_143EEFA20_3
 // 0x0000000143EEFA20
 void sub_0000000143EEFA20(ChronicleSetsListPanel* pThis, unsigned char nArg2, int nArg3)
 {
-    unsigned char nLocal1 = ((Object_143EEFA20*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal1 = GetGlobalInitParams().gameVersion;
     Object_143EEFA20_1* pLocal2 = (Object_143EEFA20_1*)((void*)sub_000000014040F000(nLocal1, nArg3));
     int nLocal3 = pLocal2->n30;
     void* pLocal4 = &pThis->n200;

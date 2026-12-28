@@ -758,7 +758,6 @@ void* sub_00000001404B7920(Object_1404B7920_1* pArg1, void* pArg2, void* pArg3);
 void* sub_00000001404B7A10(void* pArg1);   // 0x00000001404B7A10
 
 // outside the folder
-D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 void* Allocator_143E5C680(void*);   // 0x0000000140335370
 void String_143E5C680(void*, const void*, unsigned long long);   // 0x00000001403353E0
 void FreeBuffer(Buffer&);   // 0x0000000140335510

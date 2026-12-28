@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 8 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/GlobalInitParams.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "blz/string_view.h"
@@ -400,7 +401,7 @@ void sub_0000000143F8D9F0(HireMenuPanel* pThis)
         sub_0000000140384160((Object_140384160*)(&tLocal9), &tLocal8);
         sub_00000001415D8460((Object_1415D8460_1*)pLocal2, &tLocal9);
     }
-    unsigned char nLocal10 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_143F8D9F0_4*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal10 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     pThis->n170 = 0;
     int nLocal11 = 0;
     for (; nLocal11 < 10; ++nLocal11)
@@ -499,7 +500,7 @@ void sub_0000000143F8DE40(HireMenuPanel* pThis, int nArg2, Object_143F8DE40_7* p
             ((Interface_143F8DE40*)pLocal21)->vf10(0);
         }
     }
-    unsigned char nLocal22 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_143F8DE40_12*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal22 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     int nLocal23 = pArg3->n04;
     Object_143F8DE40_13* pLocal24 = (Object_143F8DE40_13*)sub_0000000140A8CB10(nLocal22, !sub_000000014036B040(), pArg3->n00, nLocal23);
     if (pLocal24)
@@ -587,7 +588,7 @@ void* sub_0000000143F8E460(HireMenuPanel* pThis, void* pArg2, Object_143F8E460* 
     sub_000000014038C1A0(&tLocal5, (Object_14038C1A0*)sub_000000014376F6D0(&tLocal17, nLocal4));
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal17));
     char aLocal19[150] = "";
-    unsigned char nLocal18 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_143F8E460_10*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal18 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     sub_0000000143F8F770(aLocal19, c_str(&tLocal13));
     if (sub_0000000140B005B0(nLocal18, !sub_000000014036B040(), pArg3->n00, nLocal1))
     {

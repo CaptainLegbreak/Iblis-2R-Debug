@@ -21,7 +21,6 @@ struct D2BeltSlotsStrc;
 struct D2BitBufferStrc;
 struct D2BusyError;
 struct D2ChronicleStrc;
-struct D2ClientGlobalsStrc;
 struct D2DataTables;
 struct D2DeadError;
 struct D2DifficultyLevelsTxt;
@@ -645,7 +644,6 @@ void* sub_0000000140DC3630(Object_140DC3630* pArg1, Object_140DC3630* pArg2, int
 void sub_0000000140DC4C40(Object_140DC4C40* pArg1);   // 0x0000000140DC4C40
 
 // outside the folder
-D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 void* sub_0000000140335370(void*);   // 0x0000000140335370
 void sub_00000001403353E0(void*, const void*, unsigned long long);   // 0x00000001403353E0
 void FreeBuffer(Buffer&);   // 0x0000000140335510

@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 37 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/GlobalInitParams.h"
 #include <cstring>
 #include <new>
 #include <intrin.h>
@@ -1396,7 +1397,7 @@ void sub_0000000143ED3260(PartyPanel* pThis, void* pArg2, void* pArg3)
         ((Interface_143ED3260_1*)pLocal8)->vf9((unsigned char)nLocal6);
         ((Interface_143ED3260_1*)pLocal8)->vf10((unsigned char)nLocal6);
     }
-    unsigned char nLocal9 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_143ED3260_3*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal9 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     if (nLocal5)
     {
         if (pThis->n1E8 == nLocal3)

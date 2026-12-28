@@ -53,6 +53,7 @@ D2ItemPlaceStrc, D2PlayerDataStrc, D2AiControlStrc and others. Include it; don't
 `D2UI/UISystem.h` has the `UISystem` functions (Broadcast, GetPanel, GetPropertyStore and so on) and D2UINameStrc, the name a widget or message is looked up by.
 `D2UI/Widgets.h` has Blizzard's 226 widget classes with their bases, sizes and registered members (`refs/widgets` has the tables). A function that works on a widget takes that class, `InventoryGridWidget* pThis`.
 `blz/string_view.h` has `blz::string_view`, which the string functions take; write `StrGetStringByKey(blz::string_view("newline"))`, the conversion spelled out.
+`D2R/GlobalInitParams.h` has everything the game was started with: `GetGlobalInitParams().gameVersion`.
 `bc/assert.h` is the one assert header of the real files: `BC_ASSERT(expr)`, `BC_VERIFY(expr)` and their forms with a text, a message or values, on Blizzard's `bcErrorRecord`. No file defines an assert macro of its own.
 `D2Assert.h` (`D2_ASSERT`) stays for the single-function sources in queue/. `GameVersion` is Invalid 0, Classic 1, Expansion 2, Garden 3: Blizzard's own asserts name them.
 

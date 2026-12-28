@@ -5,6 +5,7 @@
 #include <cstdarg>
 #include <intrin.h>
 #include "bc/assert.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
@@ -495,7 +496,7 @@ void* sub_0000000143F6B350(QuestLogPanel* pThis)
 // 0x0000000143F6B830
 void sub_0000000143F6B830(QuestLogPanel* pThis)
 {
-    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     if (CUNIT_IsPlayerDeadOrMissing(UnitGetControlIndex()) || sub_00000001404032B0(17))
         sub_00000001404035E0(14, 0);
     else

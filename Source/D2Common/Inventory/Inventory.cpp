@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 145 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/GlobalInitParams.h"
 #include <cstring>
 #include <new>
 #include <intrin.h>
@@ -13,7 +14,6 @@
 #define DEBUG_MAGIC_TAG 0x1020304
 #define sGetInvData(h) ((InvData*)ItemGetInvDataEx(h, __FILE__, __LINE__))
 
-struct D2ClientGlobalsStrc;
 struct D2InventoryStrc;
 struct D2ItemCellStrc;
 struct D2ItemSpotStrc;
@@ -1500,7 +1500,7 @@ int sub_0000000140A6A9A0(D2InventoryStrc* pArg1, int nArg2)
 int sub_0000000140A6AAC0(void* pArg1)
 {
     int nLocal1 = 3;
-    int nLocal2 = ((Object_140A6AAC0*)GetGlobalInitParams())->nC9A;
+    int nLocal2 = GetGlobalInitParams().additionalstash;
     if (nLocal2 > 0)
     {
         nLocal1 += sub_0000000140571070(nLocal2);
@@ -1508,7 +1508,7 @@ int sub_0000000140A6AAC0(void* pArg1)
     int nLocal3 = 0;
     nLocal3 = sub_0000000143C65B80();
     int nLocal4 = 0;
-    if (((Object_140A6AAC0*)GetGlobalInitParams())->n9CF == (E8)3)
+    if ((E8)GetGlobalInitParams().gameVersion == (E8)3)
     {
         nLocal4 = 2;
     }

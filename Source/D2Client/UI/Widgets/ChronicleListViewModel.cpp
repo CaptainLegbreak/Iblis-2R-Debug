@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include "bc/assert.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "blz/string_view.h"
@@ -1513,7 +1514,7 @@ void sub_0000000143F9BBF0(Object_143F9DD40* pArg1)
     sub_0000000143FAAC40(pLocal1, sub_0000000140B395A0(g_0000000149E92B10));
     pArg1->n84 = 0;
     pArg1->n86 = ((unsigned short(*)(void*))sub_00000001403A6640)(sub_0000000140B395A0(g_0000000149E92B10));
-    unsigned char nLocal2 = GetGlobalInitParams()->n9CF;
+    unsigned char nLocal2 = GetGlobalInitParams().gameVersion;
     for (int nLocal3 = 0; (unsigned long long)(long long)nLocal3 < (unsigned long long)sub_0000000140B395A0(g_0000000149E92B10); ++nLocal3)
     {
         int nLocal4 = DATATBLS_GetItemIdFromItemCode(nLocal2, (*(Object_143F9BBF0**)sub_0000000143FA4C10(g_0000000149E92B10, (void*)(long long)nLocal3))->n28);
@@ -1575,7 +1576,7 @@ void sub_0000000143F9BFC0(Object_143F9BFC0* pArg1)
     sub_0000000143FAAC40(pLocal1, sub_0000000140B39580(g_0000000149E92B40));
     pArg1->n84 = 0;
     pArg1->n86 = sub_00000001403A6640((unsigned long long)((long long)sub_0000000140B39580(g_0000000149E92B40)));
-    unsigned char nLocal2 = ((Object_143F9BFC0_1*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal2 = GetGlobalInitParams().gameVersion;
     int nLocal3 = 0;
     for (; (void*)(long long)nLocal3 < sub_0000000140B39580(g_0000000149E92B40); ++nLocal3)
     {
@@ -1693,7 +1694,7 @@ void sub_0000000143F9C3F0(Object_143F9DD40* pArg1)
                     sub_0000000143FA4260(&tLocal16);
                     continue;
                 }
-                unsigned char nLocal17 = GetGlobalInitParams()->n9CF;
+                unsigned char nLocal17 = GetGlobalInitParams().gameVersion;
                 int nLocal18 = DATATBLS_GetItemIdFromItemCode(nLocal17, (*(Object_143F9C3F0_6**)sub_0000000140B33A30(sub_0000000143FA4C80(g_0000000149E92B28, (void*)(long long)nLocal7)))->n28);
                 D2ItemsTxt* pLocal19 = DataTables_GetItemsTxt(nLocal17, nLocal18);
                 if (sub_0000000143F9D410((Object_143F9D410*)((Object_143F9DD40_in9C3F0*)pArg1), (Object_143F9D410_1*)(sub_0000000143FA4DD0(&tLocal16))) || pLocal19 && sub_0000000143F9CEE0((Object_143F9CEE0*)((Object_143F9DD40_in9C3F0*)pArg1), sub_0000000140A41AB0(pLocal19)))
@@ -1761,7 +1762,7 @@ void sub_0000000143F9C3F0(Object_143F9DD40* pArg1)
 // 0x0000000143F9CB50
 void* sub_0000000143F9CB50(Object_143F9CB50_1* pArg1, void* pArg2, Object_143F9CB50_3* pArg3, Object_143F9CB50_5* pArg4)
 {
-    unsigned char nLocal1 = ((Object_143F9CB50*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal1 = GetGlobalInitParams().gameVersion;
     if (sub_0000000143FA9F60(&pArg1->n80))
     {
         unsigned short nLocal2 = ((Object_143F9CB50_2*)((Object_143D4E3B0*)(&pArg1->n80))->sub_0000000143D4E3B0())->n00;
@@ -1798,7 +1799,7 @@ void* sub_0000000143F9CB50(Object_143F9CB50_1* pArg1, void* pArg2, Object_143F9C
 // 0x0000000143F9CD40
 void* sub_0000000143F9CD40(Object_143F9DD40* pArg1, void* pArg2, Object_143F9CD40* pArg3, int nArg4)
 {
-    unsigned char nLocal1 = GetGlobalInitParams()->n9CF;
+    unsigned char nLocal1 = GetGlobalInitParams().gameVersion;
     int nLocal2 = DATATBLS_GetItemIdFromItemCode(nLocal1, pArg3->n28);
     Object_143F9DD40_2_in9CD40 tLocal3;
     sub_0000000143FA3F00((Object_143FA3F00*)(&tLocal3));
@@ -1908,7 +1909,7 @@ void sub_0000000143F9D0F0(void* pArg1, Object_143F9D0F0* pArg2)
 // 0x0000000143F9D410
 bool sub_0000000143F9D410(Object_143F9D410* pArg1, Object_143F9D410_1* pArg2)
 {
-    unsigned char nLocal1 = GetGlobalInitParams()->n9CF;
+    unsigned char nLocal1 = GetGlobalInitParams().gameVersion;
     void* pLocal2;
     void* pLocal3;
     if (!sub_00000001403975D0(&pArg1->nA0) && !(pLocal3 = c_str(&pArg1->nA0), (pLocal2 = StrGetStringById(pArg2->n30), sub_0000000143776840(pLocal2, pLocal3))))
@@ -2019,7 +2020,7 @@ void sub_0000000143F9D8E0(Object_143F9D8E0* pArg1)
 // 0x0000000143F9DAC0
 float sub_0000000143F9DAC0(Object_143F9DAC0_1* pArg1)
 {
-    unsigned char nLocal1 = ((Object_143F9DAC0*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal1 = GetGlobalInitParams().gameVersion;
     sub_0000000143FA9630(&pArg1->n18);
     void* pLocal2 = &pArg1->n18;
     sub_0000000143FAAB80(pLocal2, (void*)(long long)(DataTablesGetNumPlayerClass(nLocal1) + 1));

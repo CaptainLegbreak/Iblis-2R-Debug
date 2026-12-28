@@ -7,6 +7,7 @@
 #include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2Common/CmnAccess.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Client/BVTPrivate.h"
 
@@ -455,7 +456,7 @@ void sub_0000000140828B90()
     void* pLocal5 = sub_0000000140790B60(&tLocal1);
     sub_00000001407838D0(&tLocal1, pLocal5, pLocal4, pLocal3);
     int nLocal6 = 0;
-    for (; nLocal6 < ((Object_140828B90_2*)GetGlobalInitParams())->n11F8; ++nLocal6)
+    for (; nLocal6 < GetGlobalInitParams().bvtwalkcycles; ++nLocal6)
     {
         sub_0000000140831D50(&tLocal1, g_0000000149E8E898);
     }
@@ -483,7 +484,7 @@ void sub_0000000140828EA0()
         void* pLocal7 = sub_0000000140790B60(&tLocal1);
         sub_00000001407838D0(&tLocal1, pLocal7, pLocal6, pLocal5);
         int nLocal8 = 0;
-        for (; nLocal8 < ((Object_140828EA0_3*)GetGlobalInitParams())->n11F8; ++nLocal8)
+        for (; nLocal8 < GetGlobalInitParams().bvtwalkcycles; ++nLocal8)
         {
             sub_0000000140831D50(&tLocal1, g_0000000149E8E898);
         }
@@ -501,7 +502,7 @@ void* sub_0000000140829230(void* pArg1)
 {
     int nLocal2;
     void* pLocal1 = sub_0000000140335370(&nLocal2);
-    void* pLocal3 = &((Object_140829230*)GetGlobalInitParams())->n11FD;
+    void* pLocal3 = &GetGlobalInitParams().bvtgamename;
     Object_140829230_1 tLocal4;
     sub_00000001403353E0(&tLocal4, pLocal3, (unsigned long long)pLocal1);
     if (bcIsStrNullOrEmpty((char*)sub_000000014033DC20(&tLocal4)))
@@ -528,7 +529,7 @@ int sub_0000000140829320(int nArg1)
 // 0x0000000140829380
 void sub_0000000140829380(void* pArg1)
 {
-    void* pLocal1 = &((Object_140829380*)GetGlobalInitParams())->n140D;
+    void* pLocal1 = &GetGlobalInitParams().perftestout;
 #line 53 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
     BC_ASSERT_TEXT(!bcIsStrNullOrEmpty((char*)pLocal1), "!bcIsStrNullOrEmpty(bvtOutputDir)");
     if (!sub_00000001437975D0(pLocal1))
@@ -574,7 +575,7 @@ void sub_000000014082F320(void* pArg1)
     BC_ASSERT_MESSAGE(pLocal1 && sub_000000014038FF10((Object_14038FF10*)pLocal1), "createGamePanel && createGamePanel->GetVisible()", sub_000000014048B790, "JoinGamePanel does not exist");
     unsigned char nLocal3;
     void* pLocal2 = sub_0000000140335370(&nLocal3);
-    void* pLocal4 = &((Object_14082F320*)GetGlobalInitParams())->n11FD;
+    void* pLocal4 = &GetGlobalInitParams().bvtgamename;
     Object_14082F320_1 tLocal5;
     sub_00000001403353E0(&tLocal5, pLocal4, (unsigned long long)pLocal2);
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
@@ -655,7 +656,7 @@ void sub_000000014082FB20(void* pArg1)
     BC_ASSERT(player);
 #line 148 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
     BC_ASSERT_TEXT(!UnitGetClassEx(player, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"), 148), "UnitGetClass(player) == PLAYERCLASS_DEFAULT");
-    if (GetGlobalInitParams()->n11FC)
+    if (GetGlobalInitParams().bvtkeepalive)
         sub_0000000140829380((void*)((char const*)"game_ready"));
 }
 

@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
@@ -207,7 +208,7 @@ void sub_00000001404AD4E0(ROOM* pArg1)
     int nLocal1 = RoomGetLevelID(pArg1);
     if (nLocal1 == 0)
         return;
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_1404AD4E0* pLocal3 = (Object_1404AD4E0*)DATATBLS_GetLevelsTxtRecord(nLocal2, nLocal1);
     void* pLocal4 = sub_000000014090DF90(pArg1);
     for (int nLocal5 = 0; nLocal5 < 4; ++nLocal5)

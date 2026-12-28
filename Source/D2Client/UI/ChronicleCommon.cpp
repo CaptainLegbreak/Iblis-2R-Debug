@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include "bc/assert.h"
 #include "intrin.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "blz/string_view.h"
@@ -438,7 +439,7 @@ void sub_0000000140732E40(unsigned char nArg1, int nArg2)
 void* sub_0000000140733680(Object_140734330* pArg1, unsigned char nArg2, int nArg3, unsigned char nArg4, unsigned char nArg5)
 {
     int nLocal1 = 2;
-    unsigned char nLocal2 = GetGlobalInitParams()->n9CF;
+    unsigned char nLocal2 = GetGlobalInitParams().gameVersion;
     int nLocal3 = -1;
     int nLocal4 = 1;
     Object_140733AA0* pLocal5;
@@ -484,7 +485,7 @@ void* sub_00000001407338C0(Object_140734330* pArg1, int nArg2, int nArg3, int nA
         sub_0000000140734330(pArg1, nullptr);
         return pArg1;
     }
-    unsigned char nLocal1 = GetGlobalInitParams()->n9CF;
+    unsigned char nLocal1 = GetGlobalInitParams().gameVersion;
     UNIT* pLocal2 = (UNIT*)CreateUnit(nLocal1, 4);
     Object_1407338C0 tLocal3 = {};
     Object_1407338C0_1 tLocal4;
@@ -513,7 +514,7 @@ void* sub_00000001407338C0(Object_140734330* pArg1, int nArg2, int nArg3, int nA
 // 0x0000000140733AA0
 void* sub_0000000140733AA0(Object_140734330* pArg1, Object_140733AA0* pArg2)
 {
-    unsigned char nLocal1 = GetGlobalInitParams()->n9CF;
+    unsigned char nLocal1 = GetGlobalInitParams().gameVersion;
     int nLocal2 = -1;
     long long nLocal3 = (long long)sub_0000000140734B70(pArg2->an5C, &pArg2->n74, &nLocal2);
     int nLocal4 = (int)(nLocal3 - (long long)pArg2->an5C >> 2);

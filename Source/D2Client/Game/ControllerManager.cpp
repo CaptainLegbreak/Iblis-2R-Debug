@@ -9,6 +9,7 @@
 #include "bc/assert.h"
 #include "intrin.h"
 #include "D2Common/CmnAccess.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2UI/UISystem.h"
 #include "D2Client/GamePrivate.h"
@@ -5593,7 +5594,7 @@ unsigned char sub_0000000140525F40(void* pArg1)
 // 0x0000000140525FD0
 static unsigned char GuessGameVersion()
 {
-    E8 nLocal1 = (E8)(UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_140525FD0*)GetGlobalInitParams())->n9CF);
+    E8 nLocal1 = (E8)(UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion);
     if (nLocal1 == E8())
     {
         nLocal1 = (E8)3;

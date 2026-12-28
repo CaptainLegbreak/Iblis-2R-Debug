@@ -5,6 +5,7 @@
 #include <cstring>
 #include <new>
 #include "bc/assert.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2UI/UISystem.h"
@@ -3543,7 +3544,7 @@ static void sub_00000001404F1CE0()
         }
         tLocal4.p38 = (Object_1404F1CE0_2*)sub_0000000140486430(g_0000000149D6D1B0);
         alignas(2) unsigned short nLocal5 = tLocal4.p38->n18;
-        ((Object_1404F1CE0_3*)GetGlobalInitParams())->n65C = nLocal5;
+        GetGlobalInitParams().saveFlags = nLocal5;
     }
     else
     {
@@ -3556,7 +3557,7 @@ static void sub_00000001404F1CE0()
             }
             tLocal4.p10 = (Object_1404F1CE0_4*)sub_0000000140486430(g_0000000149D6D1B0);
             alignas(2) unsigned short nLocal6 = tLocal4.p10->n24;
-            ((Object_1404F1CE0_3*)GetGlobalInitParams())->n65C = nLocal6;
+            GetGlobalInitParams().saveFlags = nLocal6;
         }
         else
         {
@@ -3567,7 +3568,7 @@ static void sub_00000001404F1CE0()
             }
             Object_1404F1CE0_5 tLocal7;
             memcpy(&tLocal7, sub_0000000140486430(g_0000000149D6D1B0), 403);
-            ((Object_1404F1CE0_3*)GetGlobalInitParams())->n65C = tLocal7.n14;
+            GetGlobalInitParams().saveFlags = tLocal7.n14;
         }
     }
     unsigned int nLocal8 = UnitGetControlIndex();
@@ -3627,9 +3628,9 @@ static void sub_00000001404F1CE0()
         sub_000000014033A630((Object_14033A630*)(&tLocal1));
         return;
     }
-    if (sub_0000000140336860() && ((Object_1404F1CE0_3*)GetGlobalInitParams())->n9CF != (E8)1)
+    if (sub_0000000140336860() && (E8)GetGlobalInitParams().gameVersion != (E8)1)
     {
-        unsigned char nLocal12 = ((Object_1404F1CE0_3*)GetGlobalInitParams())->n65C & 4 ? true : false;
+        unsigned char nLocal12 = GetGlobalInitParams().saveFlags & 4 ? true : false;
         tLocal4.p08 = sPlayerSave((unsigned char**)sub_0000000140504420(&tLocal4.n70, &nLocal12));
         tLocal4.p30 = sub_00000001419D0F70();
         tLocal4.p28 = tLocal4.p08;
@@ -3773,7 +3774,7 @@ void Handle_SCMD_NEWACT(Object_1404F26D0* pArg1)
     int nLocal2 = pLocal1->n02;
     int nLocal3 = pLocal1->n08;
     unsigned short nLocal4 = pLocal1->n06;
-    unsigned char nLocal5 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal5 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     sub_000000014036C280(nLocal5, pLocal1->n01, nLocal2, nLocal3, nLocal4);
 }
 
@@ -3860,7 +3861,7 @@ void Handle_SCMD_NEWROOM(Object_1404F2A00* pArg1)
     unsigned short nLocal3 = pLocal1->n03;
     (void)(gpGlobal_007A0634 || (_wassert((wchar_t const*)L"ghAct", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x540), 0));
     UNIT* pLocal4 = UnitGetControl(UnitGetControlIndex());
-    unsigned char nLocal5 = GetGlobalInitParams()->n9CF;
+    unsigned char nLocal5 = GetGlobalInitParams().gameVersion;
     ROOM* pLocal6;
     if (pLocal4)
     {
@@ -3882,7 +3883,7 @@ void Handle_SCMD_REMOVEROOM(Object_1404F2B20* pArg1)
     unsigned short nLocal2 = pLocal1->n01;
     unsigned short nLocal3 = pLocal1->n03;
     (void)(gpGlobal_007A0634 || (_wassert((wchar_t const*)L"ghAct", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x55E), 0));
-    unsigned char nLocal4 = GetGlobalInitParams()->n9CF;
+    unsigned char nLocal4 = GetGlobalInitParams().gameVersion;
     UNIT* pLocal5 = UnitGetControl(UnitGetControlIndex());
     ROOM* pLocal6;
     if (pLocal5)
@@ -3902,7 +3903,7 @@ void Handle_SCMD_NEWUNIT(Object_1404F2C10* pArg1)
     int nLocal1 = ptCmd->n02;
     unsigned short nLocal2 = ptCmd->n07;
     unsigned short nLocal3 = ptCmd->n09;
-    unsigned char nLocal4 = GetGlobalInitParams()->n9CF;
+    unsigned char nLocal4 = GetGlobalInitParams().gameVersion;
 #line 1400 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
     BC_ASSERT_MESSAGE(ptCmd->bTypeOfUnit != UNIT_MISSILE, "ptCmd->bTypeOfUnit != UNIT_MISSILE", sub_0000000140500DC0, "Attempting to add a missile on the client through sSCmd_NewUnit. Bad! Missiles should be going through sSCmd_CreateMissile");
     UNIT* pLocal5 = (UNIT*)CUNIT_AllocClientUnit(nLocal4, nLocal1, ptCmd->n06, nLocal2, nLocal3, ptCmd->bTypeOfUnit, 0);
@@ -3919,7 +3920,7 @@ void* Handle_SCMD_NEWOBJECT(Object_1404F2D10* pArg1)
     unsigned short nLocal3 = pLocal1->n06;
     unsigned short nLocal4 = pLocal1->n08;
     unsigned short nLocal5 = pLocal1->n0A;
-    unsigned char nLocal6 = GetGlobalInitParams()->n9CF;
+    unsigned char nLocal6 = GetGlobalInitParams().gameVersion;
     return sub_000000014039AC90(nLocal6, nLocal2, nLocal3, nLocal4, nLocal5, pLocal1->n01, 0, pLocal1->n0C, pLocal1->n0D);
 }
 
@@ -4768,7 +4769,7 @@ void Handle_SCMD_PRELOAD_MONSTER(void* pArg1)
 {
     Object_1404F5F90* pLocal1 = (Object_1404F5F90*)pArg1;
     unsigned short nIndex = pLocal1->n01;
-    unsigned char nVersion = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nVersion = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     if (nIndex < DataTablesGetMonsterCount(nVersion))
         sub_000000014053D6B0(nVersion, nIndex, 0);
 }
@@ -5464,7 +5465,7 @@ void Handle_SCMD_ACTTIMEOFDAY(Object_1404F86F0* pArg1)
         return;
     int nLocal4 = pLocal1->n09;
     void* pLocal5 = UnitGetCenterRoom();
-    sub_0000000140A0A230(UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF, (D2DrlgActStrc*)gpGlobal_007A0634, (ROOM*)pLocal5, nLocal2, nLocal3, nLocal4);
+    sub_0000000140A0A230(UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion, (D2DrlgActStrc*)gpGlobal_007A0634, (ROOM*)pLocal5, nLocal2, nLocal3, nLocal4);
     sub_000000014039C260();
     SCMD_RefreshUnitItems((UNIT*)(UnitGetControl(UnitGetControlIndex())));
 }
@@ -5573,7 +5574,7 @@ void* Handle_SCMD_NEWPLAYERUNIT(Object_1404F8C90* pArg1)
     int nLocal2 = pLocal1->n01;
     unsigned short nLocal3 = pLocal1->n43;
     unsigned short nLocal4 = pLocal1->n45;
-    unsigned char nLocal5 = GetGlobalInitParams()->n9CF;
+    unsigned char nLocal5 = GetGlobalInitParams().gameVersion;
     return sub_000000014039ABF0(nLocal5, nLocal2, pLocal1->n05, nLocal3, nLocal4, &pLocal1->an06[0]);
 }
 
@@ -5666,7 +5667,7 @@ void sSCmd_VisitWaypointResponse(void* pArg1)
         return;
     }
     int nLocal2 = UnitGetControlIndex();
-    unsigned char nLocal3 = GetGlobalInitParams()->n9CF;
+    unsigned char nLocal3 = GetGlobalInitParams().gameVersion;
     sub_00000001403ACCE0(nLocal3, nLocal2, tLocal1.n02);
 }
 
@@ -6004,7 +6005,7 @@ void Handle_SCMD_SYNCHOTKEYS(Object_1404FA4E0* pArg1)
     unsigned short nLocal2 = pLocal1->n02;
     int nLocal3 = nLocal2 & 0x8000;
     int nLocal4 = nLocal2 & 0xFFF;
-    unsigned char nLocal5 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal5 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     if (nLocal4 > DataTablesGetNumSkills(nLocal5))
         nLocal4 = -1;
     int nLocal6 = pLocal1->n04;
@@ -6022,7 +6023,7 @@ void Handle_SCMD_SETITEMBROKEN(void* pArg1)
 // 0x00000001404FA660
 void Handle_SCMD_POPULATESEED(void* pArg1)
 {
-    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     bool bLocal2 = ((bool(*)(unsigned char, int))DrlgGetActNum)(nLocal1, RoomGetLevelID(UnitGetRoom(UnitGetControl(UnitGetControlIndex()))));
     sub_000000014053D9E0(nLocal1, bLocal2);
 }
@@ -6332,7 +6333,7 @@ void Handle_SCMD_DATATABLEUPDATE(Object_1404FB3D0* pArg1)
     switch (Byte(pLocal1->n01))
     {
     case Byte(0):
-        nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+        nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
         sub_000000014095EC90(nLocal2, pLocal1->n04, &pLocal1->n06);
     }
 }
@@ -6417,7 +6418,7 @@ void sSCmd_NewMonsterEx(void* pArg1)
     ((void(*)(Object_1419F3AF0*, void*, long long))BITMANIP_Initialize)((Object_1419F3AF0*)pLocal7, &pLocal2->n0D, (unsigned long long)(unsigned int)pLocal2->n0C - 13);
     unsigned char nLocal9 = (unsigned char)BITMANIP_Read(pLocal7, (void*)4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x13A5);
     void* pLocal10 = 0;
-    unsigned char nLocal11 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_1404FBF30_3*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal11 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     if (BITMANIP_Read(pLocal7, (void*)1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x13A9))
     {
         Object_1404FBF30_4* pLocal12 = (Object_1404FBF30_4*)((void*)sub_00000001403A83B0(nLocal11, nLocal4));
@@ -7464,7 +7465,7 @@ void sub_0000000140505B70(Object_140505B70* pArg1, void* pArg2)
 // 0x0000000140505EF0
 static void* sPlayerSave(unsigned char** pArg1)
 {
-    switch (Byte(GetGlobalInitParams()->n9CF))
+    switch (Byte(GetGlobalInitParams().gameVersion))
     {
     case Byte(2):
         if (**pArg1)

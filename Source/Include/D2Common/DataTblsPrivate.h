@@ -28,7 +28,6 @@ struct Array_140B594A0;
 struct Buffer;
 struct Buffer_140077640;
 struct D2AnimSeqTxt;
-struct D2ClientGlobalsStrc;
 struct D2FieldStrc;
 struct D2InventoryStrc;
 struct D2ItemTypesTxt;
@@ -1569,7 +1568,6 @@ void* sub_0000000140AE32C0(void* pArg1, long long nArg2);   // 0x0000000140AE32C
 int sub_0000000140AE5010(unsigned long long nArg1, int nArg2);   // 0x0000000140AE5010
 
 // outside the folder
-D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 void* sub_0000000140335370(void*);   // 0x0000000140335370
 void sub_00000001403353E0(void*, const void*, unsigned long long);   // 0x00000001403353E0
 void FreeBuffer(Buffer&);   // 0x0000000140335510

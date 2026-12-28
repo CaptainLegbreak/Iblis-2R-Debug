@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "bc/assert.h"
 #include "D2UI/UISystem.h"
@@ -812,7 +813,7 @@ void* sub_000000014050AF10(Object_14050AF10* pArg1)
     Object_14050AF10* ptRoster = pArg1;
 #line 579 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp"
     BC_VERIFY(ptRoster);
-    if (sub_0000000140336690() && GetGlobalInitParams()->n39 != 0)
+    if (sub_0000000140336690() && GetGlobalInitParams().gametype != 0)
         return sub_000000014050C080(pArg1);
     else
         return &ptRoster->nAA;
@@ -1216,7 +1217,7 @@ void* sub_000000014050BF00(int nArg1)
     Object_14050BF00_1* pLocal1 = (Object_14050BF00_1*)FindUnit(nArg1);
     if (pLocal1)
     {
-        if (sub_0000000140336690() && ((Object_14050BF00*)GetGlobalInitParams())->n39)
+        if (sub_0000000140336690() && GetGlobalInitParams().gametype)
         {
             return sub_000000014050C080(pLocal1);
         }
@@ -1237,7 +1238,7 @@ void* ROSTER_GetUnitName(UNIT* hPlayer)
     BC_ASSERT(UnitGetType(hPlayer) == UNIT_PLAYER);
     int nLocal1 = UnitGetIdEx(hPlayer, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp"), 0x74C);
     Unit_00000001400E7DA0_ROSTER_GetUnitName* pLocal2 = ((Unit_00000001400E7DA0_ROSTER_GetUnitName*)FindUnit(nLocal1));
-    if (sub_0000000140336690() && GetGlobalInitParams()->n39 != 0)
+    if (sub_0000000140336690() && GetGlobalInitParams().gametype != 0)
         return sub_000000014050C080(pLocal2);
     else if (!pLocal2)
     {
@@ -1860,7 +1861,7 @@ void* sub_000000014050DFD0(int nArg1)
     {
         if (pLocal1->n80 == nArg1 || pLocal1->n84 == nArg1)
         {
-            if (sub_0000000140336690() && GetGlobalInitParams()->n39 != 0)
+            if (sub_0000000140336690() && GetGlobalInitParams().gametype != 0)
                 return sub_000000014050C080(pLocal1);
             else
                 return &pLocal1->nAA;

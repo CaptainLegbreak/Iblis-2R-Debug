@@ -307,3 +307,11 @@
   operator or tell instances of a template apart. Teaching it that is the owner's call; then the calls could be written as Blizzard's.
 - 0x140384160 makes a `blz::string_view` (Warcraft III's symbols have the class). Two of D2Game's files still have a private D2StringView.
 - 61 function names of Killshot's third export: refs/ida_names/README.md. 127 sources renamed; 11 Drlg sources include D2Assert.h themselves now.
+
+## GlobalInitParams, from Killshot (28 Dec 2026)
+
+- `D2R/GlobalInitParams.h` replaces D2ClientGlobalsStrc (19 known fields) and the private versions of it in the real files. All 147 options the program registers (a table in .data and the code at 0x1402ACFC0) have the
+  name and offset of Killshot's fields, and two functions copy the whole struct, 0x1E68 bytes, its exact size. The asserts give two spellings (`gameVersion`, `perftestNoStats`) and show that GetGlobalInitParams returns a reference.
+- Not proven by the program: the names of the fields that are no option (gameFlags, saveFlags, nClassId and so on), and `generatedocs`, whose text isn't in this build.
+- Seven byte fields are options of the number kind (vsync, assettestmode, meshheapon, breaklevel, the three prism validations). gameVersion is an enum in Blizzard's code; here still a byte, compared through a cast.
+- The single sources in queue/ keep D2ClientGlobalsStrc.

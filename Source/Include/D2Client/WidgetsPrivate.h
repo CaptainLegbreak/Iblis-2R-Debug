@@ -3201,7 +3201,6 @@ void* sub_00000001406BC500(YouDiedModal* pThis, void* pArg2);   // 0x00000001406
 void* sub_00000001406BCAF0(Modal* pThis, void* pArg2, void* pArg3);   // 0x00000001406BCAF0
 
 // outside the folder
-D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 void* sub_00000001403352C0(void*);   // 0x00000001403352C0
 void* sub_0000000140335350(void*, void*);   // 0x0000000140335350
 void* sub_0000000140335370(void*);   // 0x0000000140335370

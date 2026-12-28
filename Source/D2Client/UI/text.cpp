@@ -8,6 +8,7 @@
 #include "intrin.h"
 #include "D2Common/CmnAccess.h"
 #include "D2UI/UISystem.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "blz/string_view.h"
 #include "D2Client/UIPrivate.h"
@@ -963,7 +964,7 @@ void sub_00000001405F82F0(Object_1405F82F0_5* pArg1)
     Object_1405F82F0_3 tLocal4;
     sub_0000000140600F20((Object*)(&tLocal4));
     unsigned char nLocal5 = 0;
-    unsigned char nLocal6 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_1405F82F0_4*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal6 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     switch ((int)pArg1->n01)
     {
     case 14:

@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "bc/assert.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnRand.h"
 #include "D2Client/GamePrivate.h"
@@ -310,11 +311,11 @@ void sub_00000001404913D0(int nArg1)
     ((int*)g_0000000149D5BA30)[1] = 250;
     ((int*)g_0000000149D5BA30)[2] = 0xBB8;
     ((int*)g_0000000149D5BA30)[3] = 125;
-    if (DrlgGetActNum(((Object_1404913D0*)GetGlobalInitParams())->n9CF, nArg1) == 2)
+    if (DrlgGetActNum(GetGlobalInitParams().gameVersion, nArg1) == 2)
     {
         ((int*)g_0000000149D5BA30)[2] *= 3;
     }
-    if (DrlgGetActNum(((Object_1404913D0*)GetGlobalInitParams())->n9CF, nArg1) == 4)
+    if (DrlgGetActNum(GetGlobalInitParams().gameVersion, nArg1) == 4)
     {
         ((int*)g_0000000149D5BA30)[2] *= 3;
     }
@@ -556,7 +557,7 @@ void sub_00000001404921A0()
 {
     void* pLocal1 = UnitGetCenterRoom();
     D2DrlgActStrc* pLocal2 = gpGlobal_007A0634;
-    unsigned char nLocal3 = GetGlobalInitParams()->n9CF;
+    unsigned char nLocal3 = GetGlobalInitParams().gameVersion;
     sub_0000000140A09F80(nLocal3, pLocal2, pLocal1);
     g_0000000149D5BA50 = 60;
 }

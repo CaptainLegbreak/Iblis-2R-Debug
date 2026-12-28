@@ -30,7 +30,6 @@ struct D2ElementVector_140C8BBE0;
 struct D2ElementVector_140C8BE80;
 struct D2EventTablePtr;
 struct D2GameCallback;
-struct D2GlobalInitParams;
 struct D2InventoryStrc;
 struct D2LocalMsg;
 struct D2MessageCallback;
@@ -766,7 +765,6 @@ void* sub_0000000140E80040(Object_140E80040* ptGame);   // 0x0000000140E80040
 void* sub_0000000140E800B0(Object_140E800B0* ptGame, int nListNo);   // 0x0000000140E800B0
 
 // outside the folder
-D2GlobalInitParams* GetGlobalInitParams();   // 0x00000001403341C0
 void* sub_0000000140335390(void*, void*);   // 0x0000000140335390
 void* Array_14107D940(void*);   // 0x0000000140335450
 void FreeBuffer(Buffer&);   // 0x0000000140335510

@@ -9,6 +9,7 @@
 #include "D2R/Game.h"
 #include "bc/assert.h"
 #include "intrin.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/PlayerPrivate.h"
@@ -17,9 +18,7 @@
 
 struct Buffer;
 struct D2ChronicleStrc;
-struct D2ClientGlobalsStrc;
 struct D2ExpStrc;
-struct D2GlobalInitParams;
 struct D2GuardRead;
 struct D2InventoryStrc;
 struct D2MonsterCreateStrc;
@@ -276,11 +275,6 @@ struct D2ExpStrc
 {
     unsigned long long nTime;               // 0x00
     int nExp;                               // 0x08
-};
-struct D2GlobalInitParams
-{
-    char _unk0x00[0xB24];
-    bool bB24;                              // 0xB24
 };
 struct D2UndoRead
 {
@@ -3490,7 +3484,7 @@ int GameInitClientFromSaveData(D2GameStrc* ptGame, D2ClientStrc* ptClient, unsig
         D2TimeSpecStrc tCreated = {};
         tCreated.nSeconds = tHeader.nCreateTime;
         ((void(*)(D2ClientStrc*, D2TimeStrc))ClientSetCharacterCreateTime)(ptClient, ((D2TimeStrc(*)(D2TimeSpecStrc))sub_00000001437AA940)(tCreated));
-        if ((*(D2GameMode*)&ptGame->nGameType) == (D2GameMode)3 && ptGame->dwSeedForced == 0 && bPlayed && !((D2GlobalInitParams*)GetGlobalInitParams())->bB24)
+        if ((*(D2GameMode*)&ptGame->nGameType) == (D2GameMode)3 && ptGame->dwSeedForced == 0 && bPlayed && !GetGlobalInitParams().resetofflinemaps)
             ptGame->dwSeed = tHeader.nMapSeed;
         *phPlayer = sub_0000000140C98E50(0, tHeader.nClass, 0, 0, ptGame, nullptr, 0, 0, 0, nullptr);
         PLRSAVE2_InitPlayerFromClient(ptGame, *phPlayer, ptClient);
@@ -3626,7 +3620,7 @@ int sub_0000000140DCD920(D2GameStrc* pArg1, Object_140DCD920_9* pArg2, Object_14
         tLocal16 = *(Object_140DCD920_11*)(&tLocal5.p1A0);
         void* pLocal17 = sub_00000001437AA940((Object_1437AA940*)(&tLocal16));
         ClientSetCharacterCreateTime((D2ClientStrc*)pArg2, pLocal17);
-        if ((*(E8*)&pArg1->nGameType) == (E8)3 && !pArg1->dwSeedForced && nLocal13 && !((Object_140DCD920_13*)GetGlobalInitParams())->nB24)
+        if ((*(E8*)&pArg1->nGameType) == (E8)3 && !pArg1->dwSeedForced && nLocal13 && !GetGlobalInitParams().resetofflinemaps)
         {
             pArg1->dwSeed = tLocal5.n9B;
         }

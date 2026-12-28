@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 30 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/GlobalInitParams.h"
 #include <initializer_list>
 #include <new>
 #include "intrin.h"
@@ -962,7 +963,7 @@ void sub_0000000140788210(void** pArg1, void* pArg2, unsigned char nArg3)
 // 0x00000001407882F0
 bool sub_00000001407882F0(Object_1407882F0_1* pArg1)
 {
-    void* pLocal1 = &((Object_1407882F0*)GetGlobalInitParams())->nD2;
+    void* pLocal1 = &GetGlobalInitParams().realm;
     void* pLocal2 = sub_000000014033DC20(&pArg1->n00);
     return sub_0000000140F8E2D0(pLocal2, pLocal1);
 }
@@ -1070,7 +1071,7 @@ int sub_0000000140789A40(Object_140789A40* pArg1)
 // 0x0000000140789D50
 bool sub_0000000140789D50(Object_140789D50_1* pArg1)
 {
-    void* pLocal1 = &((Object_140789D50*)GetGlobalInitParams())->nD2;
+    void* pLocal1 = &GetGlobalInitParams().realm;
     void* pLocal2 = pArg1->p00;
     return sub_0000000140F8E2D0(pLocal2, pLocal1);
 }
@@ -1095,7 +1096,7 @@ void sub_000000014078A7F0(Object_14078A7F0_1* pArg1)
 {
     void* pLocal1 = SaveSystem::Get();
     sub_00000001419CFBB0((Object_1419CFBB0*)pLocal1, 0);
-    void* pLocal2 = &((Object_14078A7F0*)GetGlobalInitParams())->nD2;
+    void* pLocal2 = &GetGlobalInitParams().realm;
     void* pLocal3 = sub_000000014033DC20(&pArg1->n00);
     sub_0000000140F8E2D0(pLocal3, pLocal2);
     void* pLocal4 = SaveSystem::Get();

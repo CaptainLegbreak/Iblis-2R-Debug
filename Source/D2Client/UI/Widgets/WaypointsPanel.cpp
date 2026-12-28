@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <stdarg.h>
 #include "bc/assert.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
@@ -880,7 +881,7 @@ void sub_00000001406A0690(WaypointsPanel* pThis)
 // 0x00000001406A07B0
 void sub_00000001406A07B0(WaypointsPanel* pThis, Object_1406A07B0* pArg2)
 {
-    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
     {
     case 0x5F721683806067AAULL:
@@ -922,7 +923,7 @@ void sub_00000001406A07B0(WaypointsPanel* pThis, Object_1406A07B0* pArg2)
 // 0x00000001406A0A40
 void sub_00000001406A0A40(WaypointsPanel* pThis)
 {
-    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_1406A0A40*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     void* pLocal2 = sub_00000001406A2C30(pThis, (void*)"UnselectableButtonTemplate");
     int nLocal3 = 0;
     for (; nLocal3 < sub_00000001406A3DD0((Object_1406A3DD0*)pThis->p170); ++nLocal3)
@@ -1176,7 +1177,7 @@ void* sub_00000001406A18C0(WaypointsPanel* pThis, int nArg2)
 // 0x00000001406A1920
 void sub_00000001406A1920(WaypointsPanel* pThis, int nArg2)
 {
-    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_1406A1920*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     g_0000000149E89BB4 = 0;
     int nLocal2 = RoomGetLevelID((ROOM*)(UnitGetRoom(UnitGetControl(UnitGetControlIndex()))));
     int nLocal3 = 0;
@@ -1306,7 +1307,7 @@ void sub_00000001406A1D80(Object_1406A1D80* pArg1)
 // 0x00000001406A1E30
 void* sub_00000001406A1E30()
 {
-    unsigned char nLocal1 = GetGlobalInitParams()->n9CF;
+    unsigned char nLocal1 = GetGlobalInitParams().gameVersion;
     g_0000000149E89BA8 = sub_0000000140B2B440();
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal1);
     Object_1406A1E30 tLocal3 = {};

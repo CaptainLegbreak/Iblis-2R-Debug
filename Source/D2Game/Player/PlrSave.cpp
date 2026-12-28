@@ -9,6 +9,7 @@
 #include "bc/assert.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "intrin.h"
 #include "Fog/NarrowCast.h"
@@ -19,7 +20,6 @@
 struct AffixArray;
 struct Allocator_1436E8960;
 struct Array_140BE0B40;
-struct D2ClientGlobalsStrc;
 struct D2InventoryStrc;
 struct D2ItemSpotStrc;
 struct D2LegacyItemSave;
@@ -3437,7 +3437,7 @@ int PLRSAVE_ReadLegacyHeader(D2GameStrc* pArg1, D2ClientStrc* pArg2, void* pArg3
     {
         return 0;
     }
-    if ((*(E8*)&pArg1->nGameType) == (E8)3 && !pArg1->dwSeedForced && pArg1->bDifficultyLevel == nLocal3 && !((Object_140BD3C20_8*)GetGlobalInitParams())->nB24)
+    if ((*(E8*)&pArg1->nGameType) == (E8)3 && !pArg1->dwSeedForced && pArg1->bDifficultyLevel == nLocal3 && !GetGlobalInitParams().resetofflinemaps)
     {
         pArg1->dwSeed = tLocal1.n7E;
     }

@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <initializer_list>
 #include "bc/assert.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2UI/UISystem.h"
@@ -642,7 +643,7 @@ void sub_000000014073F240(SkillSelectButtonWidget* pThis)
 void sub_000000014073F310(SkillSelectButtonWidget* pThis)
 {
     int nLocal1 = sub_0000000140741EE0();
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14073F310*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     if (pThis->m_side && pThis->m_side != 3)
     {
         if (!nLocal1 && !UICanShow(3))

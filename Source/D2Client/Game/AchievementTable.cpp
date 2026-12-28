@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <new>
 #include "bc/assert.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/GamePrivate.h"
@@ -194,7 +195,7 @@ void sub_00000001403ACB30(int nArg1, UNIT* pArg2, int nArg3, int nArg4)
         case 12:
             nLocal1 = StatsGetCurrentStat(pArg2, 12, 0);
             sub_00000001403ACAB0(nArg1, 12, (void*)(unsigned long long)nLocal1);
-            nLocal2 = GetGlobalInitParams()->wFlags65C & 4 ? true : false;
+            nLocal2 = GetGlobalInitParams().saveFlags & 4 ? true : false;
             if (nLocal2)
                 sub_00000001403ACAB0(nArg1, 21, (void*)(unsigned long long)nLocal1);
             break;
@@ -422,7 +423,7 @@ void sub_00000001403AD670(int nArg1, UNIT* pArg2)
         break;
     case 544:
         sub_00000001403ACAB0(nArg1, 11, (void*)1);
-        nLocal4 = GetGlobalInitParams()->wFlags65C & 4 ? true : false;
+        nLocal4 = GetGlobalInitParams().saveFlags & 4 ? true : false;
         if (nLocal4)
             sub_00000001403ACAB0(nArg1, 38, (void*)1);
         switch (Byte(sub_000000014036AEC0()))

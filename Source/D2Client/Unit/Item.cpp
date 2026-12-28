@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2UI/UISystem.h"
 #include "D2Client/UnitPrivate.h"
@@ -1215,7 +1216,7 @@ int sub_000000014064AAE0(unsigned char nArg1)
 void sub_000000014064AAF0(Object_14064AAF0* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 8);
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14064AAF0_1*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n08, pLocal1, 0, &tLocal3);
     void* pLocal4 = ((void*(*)(unsigned char, Object_140651570*, Object_140651570_1*, unsigned short, unsigned short, int))ITEM_CreateWorldItem)(nLocal2, (Object_140651570*)pArg1, (Object_140651570_1*)(&tLocal3), tLocal3.n04, tLocal3.n06, 0);
@@ -1232,7 +1233,7 @@ void sub_000000014064AAF0(Object_14064AAF0* pArg1)
 void sub_000000014064AC50(Object_14064AC50* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14064AC50_1*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064AC50_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
 #line 1169 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
@@ -1294,7 +1295,7 @@ void sub_000000014064AC50(Object_14064AC50* pArg1)
 void sub_000000014064AFF0(Object_14064AFF0* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14064AFF0_1*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064AFF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
 #line 1247 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
@@ -1421,7 +1422,7 @@ void sub_000000014064AFF0(Object_14064AFF0* pArg1)
 void ITEM_HandleGroundToCursor(Object_14064B5D0* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 8);
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14064B5D0_1*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064B5D0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n08, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetControl(UnitGetControlIndex());
@@ -1441,7 +1442,7 @@ void ITEM_HandleGroundToCursor(Object_14064B5D0* pArg1)
 void ITEM_HandleDropToGround(Object_14064B780* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 8);
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14064B780_1*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064B780_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n08, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetControl(UnitGetControlIndex());
@@ -1474,7 +1475,7 @@ void ITEM_HandleDropToGround(Object_14064B780* pArg1)
 void ITEM_HandleItemOnGround(Object_14064B9D0* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 8);
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14064B9D0_1*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064B9D0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n08, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetFromId(pArg1->n04, 4);
@@ -1521,7 +1522,7 @@ void ITEM_HandleItemOnGround(Object_14064B9D0* pArg1)
 void ITEM_HandleEquipItem(Object_14064BCB0* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14064BCB0_1*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064BCB0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetControl(UnitGetControlIndex());
@@ -1622,7 +1623,7 @@ void ITEM_HandleEquipItem(Object_14064BCB0* pArg1)
 void ITEM_HandleIndirectSwapBodyItem(Object_14064C160* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14064C160_1*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064C160_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetControl(UnitGetControlIndex());
@@ -1754,7 +1755,7 @@ void ITEM_HandleIndirectSwapBodyItem(Object_14064C160* pArg1)
 void ITEM_HandleUnequipItem(Object_14064C790* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14064C790_1*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064C790_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetControl(UnitGetControlIndex());
@@ -1848,7 +1849,7 @@ void ITEM_HandleUnequipItem(Object_14064C790* pArg1)
 void ITEM_HandleSwapBodyItem(Object_14064CCA0* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064CCA0_1 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     if (ITEMS_CheckIfFlagIsSet(tLocal3.n0C, 64))
@@ -1864,7 +1865,7 @@ void ITEM_HandleSwapBodyItem(Object_14064CCA0* pArg1)
 void ITEM_HandleWeaponSwitch(Object_14064CDA0* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064CDA0_1 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     sub_00000001406534E0((Object_1406534E0*)pArg1, (Object_1406534E0_1*)(&tLocal3));
@@ -1900,7 +1901,7 @@ void ITEM_UpdateItemFromPacket(Object_14064CE60* pArg1)
 void ITEM_HandleShopItem(Object_14064CFE0* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 8);
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14064CFE0_1*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064CFE0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n08, pLocal1, 0, &tLocal3);
     if (tLocal3.n10 == 255)
@@ -2015,7 +2016,7 @@ void ITEM_HandleShopItem(Object_14064CFE0* pArg1)
 void ITEM_HandlePutInBelt(Object_14064D550* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 8);
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14064D550_1*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064D550_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n08, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetControl(UnitGetControlIndex());
@@ -2055,7 +2056,7 @@ void ITEM_HandlePutInBelt(Object_14064D550* pArg1)
 void ITEM_HandleRemoveFromBelt(Object_14064D7E0* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 8);
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064D7E0_1 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n08, pLocal1, 0, &tLocal3);
     UNIT* pLocal4 = UnitGetControl(UnitGetControlIndex());
@@ -2084,7 +2085,7 @@ void ITEM_HandleRemoveFromBelt(Object_14064D7E0* pArg1)
 void ITEM_HandleBeltSwap(Object_14064DA20* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 8);
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064DA20_1 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n08, pLocal1, 0, &tLocal3);
     UNIT* pLocal4 = (UNIT*)UnitGetFromId(pArg1->n04, 4);
@@ -2104,7 +2105,7 @@ void ITEM_HandleBeltSwap(Object_14064DA20* pArg1)
 void ITEM_HandleAutoUnequip(Object_14064DB60* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14064DB60_1*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064DB60_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetFromId(pArg1->n09, pArg1->n08);
@@ -2188,7 +2189,7 @@ void ITEM_HandleAutoUnequip(Object_14064DB60* pArg1)
 void ITEM_HandleItemToCursor(Object_14064E050* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 8);
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14064E050_1*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064E050_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n08, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetControl(UnitGetControlIndex());
@@ -2209,7 +2210,7 @@ void ITEM_HandleItemToCursor(Object_14064E050* pArg1)
 void ITEM_HandleItemToSocket(Object_14064E210* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14064E210_1*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064E210_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetFromId(pArg1->n09, pArg1->n08);
@@ -2246,7 +2247,7 @@ void ITEM_HandleItemToSocket(Object_14064E210* pArg1)
 void ITEM_HandleGridItemToBody(Object_14064E490* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14064E490_1*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064E490_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetControl(UnitGetControlIndex());
@@ -2324,7 +2325,7 @@ void* ITEM_HandleBodyGridSwap(Object_14064E8E0* pArg1)
 {
     Object_14064E8E0_2 tLocal4 = {};
     void* pLocal2 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
-    unsigned char nLocal3 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14064E8E0_1*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal3 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     sub_0000000140A4B390(nLocal3, &pArg1->n0D, pLocal2, 0, &tLocal4);
 #line 3000 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
     if (!BC_VERIFY_TEXT(!pArg1->n08, "ptCmd->bUnitTOU == UNIT_PLAYER"))
@@ -2557,7 +2558,7 @@ void* ITEM_HandleBodyGridSwap(Object_14064E8E0* pArg1)
 void sub_000000014064F6A0(Object_14064F6A0* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14064F6A0_1*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064F6A0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetFromId(pArg1->n09, pArg1->n08);
@@ -2579,7 +2580,7 @@ void sub_000000014064F6A0(Object_14064F6A0* pArg1)
 void sub_000000014064F890(Object_14064F890* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064F890_1 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     UNIT* pLocal4 = (UNIT*)UnitGetFromId(pArg1->n09, pArg1->n08);
@@ -2602,7 +2603,7 @@ void sub_000000014064F890(Object_14064F890* pArg1)
 void sub_000000014064FA50(Object_14064FA50* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064FA50_1 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     void* proxy = UnitGetFromId(pArg1->n09, pArg1->n08);
@@ -2623,7 +2624,7 @@ void sub_000000014064FA50(Object_14064FA50* pArg1)
 void sub_000000014064FC00(Object_14064FC00* pArg1)
 {
     void* pLocal1 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14064FC00_1*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064FC00_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetFromId(pArg1->n09, pArg1->n08);

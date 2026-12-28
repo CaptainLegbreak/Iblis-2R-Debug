@@ -6,6 +6,7 @@
 #include <cstring>
 #include <new>
 #include <stdarg.h>
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2UI/UISystem.h"
 #include "D2Common/CmnAccess.h"
@@ -2117,7 +2118,7 @@ void sub_00000001404B8F70()
 // 0x00000001404B9020
 void sub_00000001404B9020(int nArg1)
 {
-    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_1404B9020* pLocal2 = (Object_1404B9020*)sub_0000000140A8D100(nLocal1, (short)g_0000000149D5F8C4);
     UNIT* pLocal3 = UnitGetControl(UnitGetControlIndex());
     D2InventoryStrc* pLocal4 = UnitGetInventoryEx(pLocal3, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp"), 0xBEF);
@@ -2209,7 +2210,7 @@ bool sub_00000001404B93B0(unsigned char nArg1)
 void sub_00000001404B9500(int nArg1)
 {
     SOUNDINST_PlaySound(2, nullptr, 0, 0, 0);
-    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     g_0000000149D5F9D0 = nArg1;
     g_0000000149D5F9D4 = g_0000000149D5F8BC;
     if (g_0000000149D5F9D0 >= 10)
@@ -2592,7 +2593,7 @@ void sub_00000001404BA3C0(int nArg1)
 // 0x00000001404BA650
 void sub_00000001404BA650(Object_1404BA650* pArg1)
 {
-    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     for (int nLocal2 = 0; nLocal2 < 12; ++nLocal2)
     {
         if (pArg1->an02[nLocal2] < DataTablesGetMonsterCount(nLocal1))
@@ -3747,7 +3748,7 @@ static bool NPCMENU_NpcMessageCallback(int nArg1, int nArg2, int nArg3)
     }
     g_0000000149D5F800 = 0;
     sub_00000001405FA470(nullptr, nArg1);
-    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     sub_00000001404BB350(nLocal2);
     return true;
 }
@@ -4465,7 +4466,7 @@ static void sub_00000001404BFE80()
 // 0x00000001404BFFC0
 void sub_00000001404BFFC0(int nArg1)
 {
-    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_1404BFFC0*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal1);
     int nLocal3 = -1;
     int nLocal4 = 0;
@@ -4507,7 +4508,7 @@ void sub_00000001404BFFC0(int nArg1)
 // 0x00000001404C0320
 void sub_00000001404C0320(int nArg1)
 {
-    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_1404C0320*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_1404C0320_2* pLocal2 = (Object_1404C0320_2*)sub_00000001404C9EF0(nLocal1, nArg1);
     BinField aLocal4[] = 
     {
@@ -4565,7 +4566,7 @@ void sub_00000001404C0320(int nArg1)
 // 0x00000001404C0840
 void sub_00000001404C0840()
 {
-    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_1404C0840*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal1);
     int nLocal3 = 0;
     for (; nLocal3 < (int)(long long)((void*)pLocal2->customNpcStats.size()); ++nLocal3)

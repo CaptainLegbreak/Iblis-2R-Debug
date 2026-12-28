@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
@@ -409,7 +410,7 @@ float sub_00000001408CA5F0(AdvancedStashSlotWidget* pThis)
 // 0x00000001408CA670
 void sub_00000001408CA670(AdvancedStashSlotWidget* pThis)
 {
-    unsigned char nLocal1 = ((Object_1408CA670*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal1 = GetGlobalInitParams().gameVersion;
     pThis->p600 = (UNIT*)CreateUnit(nLocal1, 4);
     sub_0000000140A3EF00((UNIT*)(UNIT*)pThis->p600);
     Object_1408CA670_2 tLocal2;
@@ -611,7 +612,7 @@ int sub_00000001408CB310(Object_1408CB310* pArg1)
     int nLocal1;
     sub_00000001408CA430(c_str(&pArg1->n5D8), &nLocal1);
     int nLocal2 = nLocal1;
-    unsigned char nLocal3 = GetGlobalInitParams()->n9CF;
+    unsigned char nLocal3 = GetGlobalInitParams().gameVersion;
     return DATATBLS_GetItemIdFromItemCode(nLocal3, nLocal2);
 }
 

@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
@@ -469,7 +470,7 @@ void sub_00000001405F7DC0(Object_1405F7DC0*** pArg1, ...);
 // 0x00000001405F3080
 void sub_00000001405F3080()
 {
-    unsigned char nLocal1 = GetGlobalInitParams()->n9CF;
+    unsigned char nLocal1 = GetGlobalInitParams().gameVersion;
     sub_00000001405F7C50(g_0000000149E81230);
     Object_1405F3080* pLocal2 = nullptr;
     unsigned int nLocal3 = 0;

@@ -5,6 +5,7 @@
 #include <new>
 #include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Client/GamePrivate.h"
 
@@ -669,7 +670,7 @@ void sub_0000000140598330()
     if (nLocal80)
     {
         int nLocal82 = 3;
-        if (((Object_140598330_9*)GetGlobalInitParams())->n1B40)
+        if (GetGlobalInitParams().perftestdefault)
         {
             g_0000000149DCEACA = 1;
             nLocal82 = 37;
@@ -689,13 +690,13 @@ void sub_0000000140598330()
         }
         else
         {
-            g_0000000149DCEACA = ((Object_140598330_9*)GetGlobalInitParams())->n1927 != E8() ? true : false;
-            nLocal82 = ((Object_140598330_9*)GetGlobalInitParams())->n1A30;
-            g_00000001499681E8 = ((Object_140598330_9*)GetGlobalInitParams())->n1A34;
-            g_00000001499681E4 = ((Object_140598330_9*)GetGlobalInitParams())->n1B3C * 1000;
-            g_00000001499681FC = ((Object_140598330_9*)GetGlobalInitParams())->n1B44;
-            g_0000000149DCEAC9 = ((Object_140598330_9*)GetGlobalInitParams())->n1C4C ? true : false;
-            g_00000001499681DC = ((Object_140598330_9*)GetGlobalInitParams())->n1C50;
+            g_0000000149DCEACA = (E8)GetGlobalInitParams().perfspamskill != E8() ? true : false;
+            nLocal82 = GetGlobalInitParams().perfgotolevel;
+            g_00000001499681E8 = GetGlobalInitParams().perfskilllevel;
+            g_00000001499681E4 = GetGlobalInitParams().perftranslatedelay * 1000;
+            g_00000001499681FC = GetGlobalInitParams().perfspeedup;
+            g_0000000149DCEAC9 = GetGlobalInitParams().perffreezeuntilready ? true : false;
+            g_00000001499681DC = GetGlobalInitParams().perfplayerclass;
             sub_0000000140599EA0((Object_140599EA0_4*)g_00000001499681F0, (Object_140599EA0_5*)g_0000000149DCEBF8, 0);
             sub_0000000140599FF0(&s_t149DCEB08, &s_t149DCEB48, 0);
             sub_000000014059A100(&s_t149DCEB68, 0);
@@ -780,7 +781,7 @@ void sub_0000000140599EA0(Object_140599EA0_4* pArg1, Object_140599EA0_5* pArg2, 
 {
     unsigned short nLocal2;
     Object_140599EA0 tLocal3;
-    sub_00000001403353E0(&tLocal3, !pArg3 ? (void*)(&((Object_140599EA0_1*)GetGlobalInitParams())->n1A38) : pArg3, (unsigned long long)sub_0000000140335370(&nLocal2));
+    sub_00000001403353E0(&tLocal3, !pArg3 ? (void*)(&GetGlobalInitParams().perftranslateplayer) : pArg3, (unsigned long long)sub_0000000140335370(&nLocal2));
     sub_000000014059CD00(&tLocal3, (void*)"\"", g_0000000145C39366);
     sub_000000014059CD00(&tLocal3, (void*)"'", g_0000000145C39367);
     if (sub_000000014033EFC0(&tLocal3) > (void*)0)
@@ -803,7 +804,7 @@ void sub_0000000140599EA0(Object_140599EA0_4* pArg1, Object_140599EA0_5* pArg2, 
 // 0x0000000140599FF0
 void sub_0000000140599FF0(void* pArg1, void* pArg2, void* pArg3)
 {
-    void* pLocal1 = !pArg3 ? &GetGlobalInitParams()->n1928 : pArg3;
+    void* pLocal1 = !pArg3 ? &GetGlobalInitParams().perfnpcs : pArg3;
     if (!bcIsStrNullOrEmpty((char*)pLocal1))
     {
         Object_140599FF0 tLocal2;
@@ -825,7 +826,7 @@ void sub_0000000140599FF0(void* pArg1, void* pArg2, void* pArg3)
 // 0x000000014059A100
 void sub_000000014059A100(void* pArg1, void* pArg2)
 {
-    void* pLocal1 = !pArg2 ? &((Object_14059A100*)GetGlobalInitParams())->n1C54 : pArg2;
+    void* pLocal1 = !pArg2 ? &GetGlobalInitParams().perfplayerskills : pArg2;
     if (!bcIsStrNullOrEmpty((char*)pLocal1))
     {
         Object_14059A100_1 tLocal2;
@@ -841,7 +842,7 @@ void sub_000000014059A100(void* pArg1, void* pArg2)
 // 0x000000014059A190
 void sub_000000014059A190(void* pArg1, void* pArg2)
 {
-    void* pLocal1 = &GetGlobalInitParams()->n1D58;
+    void* pLocal1 = &GetGlobalInitParams().perfnpcrskills;
     if (!bcIsStrNullOrEmpty((char*)pLocal1))
     {
         int nLocal2 = 0;
@@ -872,7 +873,7 @@ void sub_000000014059A190(void* pArg1, void* pArg2)
 // 0x000000014059A2B0
 void sub_000000014059A2B0(void* pArg1, void* pArg2)
 {
-    void* pLocal1 = !pArg2 ? &GetGlobalInitParams()->n1B48 : pArg2;
+    void* pLocal1 = !pArg2 ? &GetGlobalInitParams().perfmonsters : pArg2;
     if (!bcIsStrNullOrEmpty((char*)pLocal1))
     {
         Object_14059A2B0 tLocal2;

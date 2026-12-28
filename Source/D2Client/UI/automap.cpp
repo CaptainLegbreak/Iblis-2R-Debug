@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "D2UI/UISystem.h"
 #include "bc/assert.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "intrin.h"
 #include "D2Common/CmnAccess.h"
@@ -2353,7 +2354,7 @@ void sub_0000000140412560()
 // 0x0000000140412580
 void* sub_0000000140412580(void* pArg1)
 {
-    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     int nLocal2 = g_0000000149D3D4B8 ? *g_0000000149D3D4B8 : -1;
     int nLocal3 = RoomGetLevelID((ROOM*)pArg1);
     int nLocal4 = ((Object_140412580*)DATATBLS_GetLevelDefRecord(nLocal1, nLocal3))->n08;
@@ -2366,7 +2367,7 @@ void* sub_0000000140412580(void* pArg1)
 // 0x0000000140412660
 void sub_0000000140412660(int nArg1, int nArg2, int nArg3, int nArg4)
 {
-    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_140412660*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     int nLocal2 = g_0000000149D3D4B8 ? ((Object_140412660_1*)g_0000000149D3D4B8)->n00 : -1;
     Object_140412660_2 tLocal3;
     tLocal3.n08 = ((Object_140412660_3*)DATATBLS_GetLevelDefRecord(nLocal1, nArg1))->n08;
@@ -3661,7 +3662,7 @@ static void sub_0000000140417200(void* pArg1, Object_140417200_3* pArg2)
 {
     int nLocal1 = RoomGetLevelID((ROOM*)(UnitGetRoom(UnitGetControl(UnitGetControlIndex()))));
     int nLocal2 = ROSTER_GetLevelId((Object_14050BED0*)pArg1);
-    unsigned char nLocal3 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_140417200*)GetGlobalInitParams())->n9CF;
+    unsigned char nLocal3 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     if (DrlgGetActNum(nLocal3, nLocal1) != DrlgGetActNum(nLocal3, nLocal2) || ((Object_140417200_1*)DATATBLS_GetLevelDefRecord(nLocal3, nLocal1))->n08 != ((Object_140417200_1*)DATATBLS_GetLevelDefRecord(nLocal3, nLocal2))->n08)
     {
         return;

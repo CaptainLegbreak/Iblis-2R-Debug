@@ -494,7 +494,6 @@ void* sub_000000014035E670(Object_14035E5A0* pArg1, void* pArg2);   // 0x0000000
 void* View_14035E6F0(Object_14035E5A0* pArg1, void* pArg2);   // 0x000000014035E6F0
 
 // outside the folder
-D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 void sub_00000001403350B0(void*, void*);   // 0x00000001403350B0
 void* sub_0000000140335370(void*);   // 0x0000000140335370
 void String_143E5C680(void*, const void*, unsigned long long);   // 0x00000001403353E0

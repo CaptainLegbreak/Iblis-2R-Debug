@@ -1878,7 +1878,6 @@ void sub_00000001403F43B0();   // 0x00000001403F43B0
 void sub_00000001403F4490();   // 0x00000001403F4490
 
 // outside the folder
-D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 void* sub_00000001403352B0(void*);   // 0x00000001403352B0
 void* sub_00000001403352C0(void*);   // 0x00000001403352C0
 void* sub_0000000140335350(void*, void*);   // 0x0000000140335350

@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 36 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/GlobalInitParams.h"
 #include <new>
 #include "D2UI/UISystem.h"
 #include "blz/string_view.h"
@@ -1310,7 +1311,7 @@ bool sub_00000001403FFC80()
 {
     unsigned char nLocal1 = (unsigned char)sub_0000000143C5DD70();
     unsigned char nLocal3;
-    bool nLocal2 = sub_0000000143C5DD80({ (void const*)"rotw-dlc", (unsigned long long)sub_0000000140335370(&nLocal3) }, nLocal1) || ((Object_1403FFC80*)GetGlobalInitParams())->nB64;
+    bool nLocal2 = sub_0000000143C5DD80({ (void const*)"rotw-dlc", (unsigned long long)sub_0000000140335370(&nLocal3) }, nLocal1) || GetGlobalInitParams().enablerotw;
     return (bool)nLocal2;
 }
 

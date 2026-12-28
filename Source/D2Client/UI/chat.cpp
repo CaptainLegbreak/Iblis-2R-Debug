@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 13 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/GlobalInitParams.h"
 #include <cstring>
 #include "D2UI/UISystem.h"
 #include "intrin.h"
@@ -672,10 +673,10 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
     }
     if (!sub_0000000143776CB0((char*)aLocal2, (char*)"bnetconvert"))
     {
-        Object_1405E09A0_3* pLocal21 = (Object_1405E09A0_3*)GetGlobalInitParams();
-        sub_000000014057B090((unsigned short*)(&pLocal21->n65C), 5);
-        sub_000000014057B090((unsigned short*)(&pLocal21->n65C), 9);
-        sub_000000014057B090((unsigned short*)(&pLocal21->n65C), 13);
+        GlobalInitParams* pLocal21 = &GetGlobalInitParams();
+        sub_000000014057B090((unsigned short*)(&pLocal21->saveFlags), 5);
+        sub_000000014057B090((unsigned short*)(&pLocal21->saveFlags), 9);
+        sub_000000014057B090((unsigned short*)(&pLocal21->saveFlags), 13);
         sub_00000001404035E0(5, 0);
         return;
     }
@@ -925,7 +926,7 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
     }
     if (!sub_0000000143776CB0((char*)aLocal2, (char*)"trackpresets"))
     {
-        unsigned char nLocal30 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_1405E09A0_4*)GetGlobalInitParams())->n9CF;
+        unsigned char nLocal30 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
         sub_00000001404E9610(nLocal30);
         sub_00000001404035E0(5, 0);
         return;
@@ -1152,7 +1153,7 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
         char aLocal66[24];
         sub_00000001405E0010(aLocal2, (unsigned char*)aLocal66, (void*)17);
         char aLocal67[528];
-        if (SStrCmpI((char*)&aLocal66 + 1, &((Object_1405E09A0_4*)GetGlobalInitParams())->n65E))
+        if (SStrCmpI((char*)&aLocal66 + 1, &GetGlobalInitParams().ignorePlayerName))
         {
             sub_00000001405E4500(aLocal67, (void*)"<BattleNet>: ");
             char aLocal68[36];

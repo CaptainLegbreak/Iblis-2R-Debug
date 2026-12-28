@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <stdarg.h>
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2UI/UISystem.h"
 #include "blz/string_view.h"
@@ -458,9 +459,9 @@ void sub_0000000140578400()
     if (!g_0000000149DCCEF5)
     {
         g_0000000149DCCEF5 = 1;
-        sub_000000014053D6B0(GetGlobalInitParams()->n9CF, 537, 0);
-        sub_000000014053D6B0(GetGlobalInitParams()->n9CF, 538, 0);
-        sub_000000014053D6B0(GetGlobalInitParams()->n9CF, 539, 0);
+        sub_000000014053D6B0(GetGlobalInitParams().gameVersion, 537, 0);
+        sub_000000014053D6B0(GetGlobalInitParams().gameVersion, 538, 0);
+        sub_000000014053D6B0(GetGlobalInitParams().gameVersion, 539, 0);
     }
 }
 
@@ -470,7 +471,7 @@ void sub_0000000140578470()
     if (!g_0000000149DCCEF4)
     {
         g_0000000149DCCEF4 = 1;
-        sub_000000014053D6B0(GetGlobalInitParams()->n9CF, 211, 1);
+        sub_000000014053D6B0(GetGlobalInitParams().gameVersion, 211, 1);
     }
 }
 
@@ -675,7 +676,7 @@ float sub_0000000140579000(Object_140579000* pArg1)
             switch ((int)pArg1->n01)
             {
             case 13:
-                sub_000000014053D6B0(((Object_140579000_1*)GetGlobalInitParams())->n9CF, 211, 1);
+                sub_000000014053D6B0(GetGlobalInitParams().gameVersion, 211, 1);
                 break;
             case 23:
                 sub_0000000140368D20();
@@ -759,7 +760,7 @@ float sub_0000000140579000(Object_140579000* pArg1)
                     else
                     {
                         int nLocal42 = sub_000000014036AEC0();
-                        sub_000000014057B090((unsigned short*)(&((Object_140579000_1*)GetGlobalInitParams())->n65C), nLocal42 * 4 + 4);
+                        sub_000000014057B090((unsigned short*)(&GetGlobalInitParams().saveFlags), nLocal42 * 4 + 4);
                     }
                     break;
                 }
@@ -782,7 +783,7 @@ float sub_0000000140579000(Object_140579000* pArg1)
                 case 36:
                 {
                     int nLocal43 = sub_000000014036AEC0();
-                    sub_000000014057B090((unsigned short*)(&((Object_140579000_1*)GetGlobalInitParams())->n65C), nLocal43 * 4 + 5);
+                    sub_000000014057B090((unsigned short*)(&GetGlobalInitParams().saveFlags), nLocal43 * 4 + 5);
                     void* pLocal44 = sub_0000000140579F00();
                     void* pLocal45 = sub_00000001403980D0(GetMessage(pLocal44));
                     sub_0000000140399FA0((Object_140399FA0*)pLocal45, 1);

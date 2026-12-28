@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <cstring>
 #include <new>
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
@@ -1452,7 +1453,7 @@ void sub_000000014061A920(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg
 // 0x000000014061AB90
 void* sub_000000014061AB90(Object_14061AB90* pArg1, unsigned int nArg2)
 {
-    unsigned char nLocal1 = pArg1->p08 ? UnitGetGameVersion((UNIT const*)pArg1->p08) : (UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14061AB90_1*)GetGlobalInitParams())->n9CF);
+    unsigned char nLocal1 = pArg1->p08 ? UnitGetGameVersion((UNIT const*)pArg1->p08) : (UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion);
     Object_14061AB90_2* pLocal2 = (Object_14061AB90_2*)((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal1, pArg1->n20));
     pLocal2 || (_wassert(L"ptStats", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x2190), 0);
     if (!pLocal2)
@@ -1479,7 +1480,7 @@ void* sub_000000014061AB90(Object_14061AB90* pArg1, unsigned int nArg2)
     if (pArg1->p08)
     {
         unsigned char nLocal5 = (unsigned char)sub_0000000140AF4F60((Object_140AF4F60*)pArg1, UnitGetIdEx(UnitGetControl(UnitGetControlIndex()), "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x21AD));
-        if (((Object_14061AB90_1*)GetGlobalInitParams())->nEE9)
+        if (GetGlobalInitParams().perftest)
         {
             nLocal5 = 0;
         }

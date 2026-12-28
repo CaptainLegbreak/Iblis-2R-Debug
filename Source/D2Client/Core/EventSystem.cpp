@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include "bc/assert.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "intrin.h"
 #include "D2Client/CorePrivate.h"
@@ -951,7 +952,7 @@ void* EventSystemUpdate(void* pArg1, int* pArg2)
     UpdateFileWatch();
     sub_000000014033AAB0(&tLocal9);
     Process();
-    if (GetGlobalInitParams()->nB5E)
+    if (GetGlobalInitParams().memmon)
         sub_0000000143700290();
     Object_1403E7770_4 tLocal10;
     sub_000000014033A3B0(&tLocal10, g_0000000145BDCEE0, 1);

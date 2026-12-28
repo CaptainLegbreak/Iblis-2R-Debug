@@ -5,6 +5,7 @@
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "bc/assert.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "blz/string_view.h"
@@ -494,7 +495,7 @@ void sub_0000000143F7F590(Object_143F7F590* pArg1)
 {
     sub_0000000140999340(&pArg1->n178);
     sub_0000000140999340(&pArg1->n190);
-    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(GetGlobalInitParams()->n9CF);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(GetGlobalInitParams().gameVersion);
     Object_140999B30_1* pLocal2 = (Object_140999B30_1*)((unsigned char*)&pLocal1->statsTbl);
     Object_143F7F590_1* pLocal3 = (Object_143F7F590_1*)sub_0000000140998C60(pLocal2);
     for (Object_143F7F590_1* pLocal4 = (Object_143F7F590_1*)sub_0000000140999B30(pLocal2); pLocal3 != pLocal4; ++pLocal3)
@@ -569,7 +570,7 @@ void sub_0000000143F7F790(Object_143F7F790* pArg1, void* pArg2)
 // 0x0000000143F7F990
 int sub_0000000143F7F990(Object_143F7F990_1* pArg1, Object_143F7F990_2* pArg2)
 {
-    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(((Object_143F7F990*)GetGlobalInitParams())->n9CF);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(GetGlobalInitParams().gameVersion);
     int nLocal2 = StatsGetCurrentStat((UNIT*)pArg1->p168, pArg2->n00, 0);
     void* pLocal3 = (unsigned char*)&pLocal1->statsTbl;
     nLocal2 >>= ((Object_143F7F990_4*)&((Vector_140505520*)pLocal3)->operator[]((long long)pArg2->n00))->n14;
@@ -670,7 +671,7 @@ void sub_0000000143F80000(Object_143F80000* pArg1, void* pArg2)
 // 0x0000000143F80160
 void sub_0000000143F80160(Object_143F80160* pArg1, short* pArg2, Object_141614940* pArg3)
 {
-    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(GetGlobalInitParams()->n9CF);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(GetGlobalInitParams().gameVersion);
     unsigned char nLocal2;
     void* pLocal3 = sub_0000000140335370(&nLocal2);
     void* pLocal4 = sub_00000001419D95A0(pLocal1->p1270, *pArg2, 0);

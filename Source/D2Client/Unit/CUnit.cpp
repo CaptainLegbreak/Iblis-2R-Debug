@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <cstring>
 #include "bc/assert.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
@@ -1288,7 +1289,7 @@ void* sub_000000014039B510(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5
         tLocal3 = *(Object_14039B510_2*)sub_000000014036AED0(&tLocal2);
         return ((void*(*)(void*, void*, void*, unsigned short, unsigned short, int, void*))sub_000000014039AD60)(&tLocal1, nullptr, nullptr, 0, 0, 1, &tLocal3);
     }
-    unsigned char nLocal4 = GetGlobalInitParams()->n9CF;
+    unsigned char nLocal4 = GetGlobalInitParams().gameVersion;
     void* pLocal5 = CreateUnit(nLocal4, nArg4);
     if (!pLocal5)
         return nullptr;

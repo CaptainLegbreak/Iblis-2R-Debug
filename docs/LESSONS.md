@@ -696,3 +696,5 @@ without one, each case has its own. So when only the table differs, a string or 
 - **`or [flags], 1`, later `and [flags], ~1` and a destructor**: temporaries with destructors on one side of a `?:`. Write the whole choice as one expression and keep its result inside it, `q = *(p = c ? a : f(Pair(T(x), 0)))` (0x142DA2610).
 - Two constructors of one class with numbers in front: give the first parameter two pointer types (`(Name_A*)12`), the code is the same and the markers are told apart (0x143036D60).
 - casc's hash is Bob Jenkins's lookup3.c as published, in C (0x14364F680, 0x143650800).
+- **Storm's Archive is C++14, the rest of Storm C++17** (Killshot's hint, tested): every matched function compiled once more under the other standard. Source/Storm/Archive: 206 match only as C++14, none only as C++17,
+  443 as both. Source/Storm/Os and Source/Storm/Storm: 31 match only as C++17. Their 24 that match only as C++14 so far are written in a way that hides it; look for the C++17 form there.

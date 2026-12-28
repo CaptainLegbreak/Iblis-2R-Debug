@@ -156,7 +156,6 @@ void dShadowPass(void* pArg1);   // 0x00000001407169D0
 void dInitWallDraw(unsigned char nArg1);   // 0x0000000140716BD0
 
 // outside the folder
-D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* InlineString16(void*);   // 0x0000000140339830
 void* ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0

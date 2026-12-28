@@ -8,6 +8,7 @@
 #include <new>
 #include "stdarg.h"
 #include "bc/assert.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
@@ -21,7 +22,6 @@
 struct Buffer;
 struct Class_14098BBE0;
 struct Class_140BA3D00;
-struct D2ClientGlobalsStrc;
 struct D2GameNameStrc;
 struct D2InventoryStrc;
 struct D2ItemSpotStrc;
@@ -3104,7 +3104,7 @@ int sub_0000000140BAD620(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
 // 0x0000000140BAD810
 int sub_0000000140BAD810(D2GameStrc* pArg1, void* pArg2, void* pArg3)
 {
-    int nLocal2 = ((Object_140BAD810*)GetGlobalInitParams())->n1301 == 1;
+    int nLocal2 = GetGlobalInitParams().perftesttype == 1;
     unsigned long long nLocal3 = strlen((const char*)pArg3);
     if (nLocal3 >= 78)
     {
@@ -3264,7 +3264,7 @@ int sub_0000000140BAE000(D2GameStrc* pArg1, void* pArg2, void* pArg3)
     Object_140BAE000 tLocal10;
     sub_0000000140BC15B0(&tLocal10);
     void* pLocal11 = 0;
-    int nLocal12 = ((Object_140BAE000_1*)GetGlobalInitParams())->n1301 == 1;
+    int nLocal12 = GetGlobalInitParams().perftesttype == 1;
     unsigned long long nLocal13 = strlen((const char*)pArg3);
     if (nLocal13 >= 78)
     {

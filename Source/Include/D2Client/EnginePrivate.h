@@ -409,7 +409,6 @@ void* sub_0000000143ECAE90(Object_143ECAE90* pArg1, Object_143ECAE90_1* pArg2); 
 void sub_0000000143ECB6B0(Object_143ECB6B0* pArg1, unsigned char nArg2);   // 0x0000000143ECB6B0
 
 // outside the folder
-D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 bool sub_0000000140336690();   // 0x0000000140336690
 bool sub_0000000140336790();   // 0x0000000140336790

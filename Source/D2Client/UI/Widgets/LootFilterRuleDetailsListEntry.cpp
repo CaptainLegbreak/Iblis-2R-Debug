@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "bc/assert.h"
 #include "blz/string_view.h"
@@ -1262,7 +1263,7 @@ void* sub_0000000143FCA1F0(Object_143FCA1F0* pArg1, D2ItemsTxt* pArg2, void* pAr
     {
         pArg1->n4C = sub_0000000140A41AB0(pArg1->p40);
         int nLocal3 = pArg1->p40->n84;
-        unsigned char nLocal4 = GetGlobalInitParams()->n9CF;
+        unsigned char nLocal4 = GetGlobalInitParams().gameVersion;
         int nLocal5;
         D2ItemsTxt* pLocal6 = (D2ItemsTxt*)DataTablesGetItemStatsByCode(nLocal4, (unsigned int)nLocal3, &nLocal5);
         if (pLocal6)
@@ -1778,7 +1779,7 @@ void sub_0000000143FCC5B0(Object_143FCC5B0* pArg1, unsigned char nArg2)
 void sub_0000000143FCC6D0(Object_143FCC6D0_1* pArg1, void* pArg2)
 {
 #line 678 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListEntry.cpp"
-    BC_ASSERT_TEXT((E8)(unsigned char)sub_0000000140A3EEB0((Object_140A3EEB0*)pArg2, ((Object_143FCC6D0*)GetGlobalInitParams())->n9CF) == (E8)(unsigned char)sub_0000000143FD2330((Object_143FD2330*)pArg1), "catDetails.GetParentUICategory(GetGlobalInitParams().gameVersion) == GetCategory()");
+    BC_ASSERT_TEXT((E8)(unsigned char)sub_0000000140A3EEB0((Object_140A3EEB0*)pArg2, GetGlobalInitParams().gameVersion) == (E8)(unsigned char)sub_0000000143FD2330((Object_143FD2330*)pArg1), "catDetails.GetParentUICategory(GetGlobalInitParams().gameVersion) == GetCategory()");
     void* pLocal1 = &pArg1->n48;
     Object_143FCC6D0_2 tLocal3;
     void* pLocal2 = sub_0000000143FCAD30((Object_143FD1200*)(&tLocal3), (Object_143FCAD30*)pArg2, pArg1);

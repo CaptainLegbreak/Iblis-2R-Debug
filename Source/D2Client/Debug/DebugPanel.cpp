@@ -5,6 +5,7 @@
 #include <cstring>
 #include <new>
 #include <intrin.h>
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
@@ -4557,7 +4558,7 @@ void sub_000000014065DDB0(Object_14065DDB0* pArg1)
     pArg1->b00 = !pArg1->b00;
     if (pArg1->b00 && !sub_0000000140868E40(&pArg1->n20))
     {
-        unsigned char nLocal1 = GetGlobalInitParams()->n9CF;
+        unsigned char nLocal1 = GetGlobalInitParams().gameVersion;
         if (sub_0000000140680600(nLocal1))
         {
             void* pLocal2 = &pArg1->n20;
@@ -5674,7 +5675,7 @@ static void sub_0000000140662060()
 // 0x0000000140662490
 static void sub_0000000140662490()
 {
-    int nLocal1 = ((Object_140662490*)GetGlobalInitParams())->n9CF == (E8)3 ? 5 : 3;
+    int nLocal1 = (E8)GetGlobalInitParams().gameVersion == (E8)3 ? 5 : 3;
     void* pLocal2;
     if (sub_000000014294EC40((void*)"Fill all stashes", sub_00000001403D4670((Object_1403D4670*)(&pLocal2), 0.0f, 0.0f)))
     {
@@ -8473,7 +8474,7 @@ void* sub_000000014067BB90(void* pArg1, void* pArg2, void* pArg3)
 // 0x000000014067BBE0
 void sub_000000014067BBE0(void* pArg1)
 {
-    sub_000000014086F760(GetGlobalInitParams()->n9CF);
+    sub_000000014086F760(GetGlobalInitParams().gameVersion);
 }
 
 // 0x000000014067BC40

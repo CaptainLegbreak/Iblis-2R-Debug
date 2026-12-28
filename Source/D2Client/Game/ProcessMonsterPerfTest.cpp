@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 2 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/GamePrivate.h"
@@ -177,10 +178,10 @@ int sub_0000000140381040(char (&szTo)[256], const char* szFormat, ...);   // 0x0
 void sub_0000000140594230()
 {
     static Static_1403857A0 s_t149DCE9D0;
-    static int s_t149DCE9FC = ((Object_140594230*)GetGlobalInitParams())->n1305 * 1000;
+    static int s_t149DCE9FC = GetGlobalInitParams().perftesttime * 1000;
     static Static_1403981F0 s_t149DCEA08;
     static Static_1403981F0 s_t149DCEA18;
-    void* pLocal1 = &((Object_140594230*)GetGlobalInitParams())->n1309;
+    void* pLocal1 = &GetGlobalInitParams().perftestname;
     static Static_140345050 s_t149DCEA38;
     static Static_14048CC30 s_t149DCEA58;
     if (!g_0000000149DCE9F0)
@@ -394,15 +395,15 @@ void sub_0000000140594230()
             {
                 if (!bcIsStrNullOrEmpty((char*)pLocal1))
                 {
-                    sub_0000000142AB9CC0(pLocal1, (void*)"Unknown", ((Object_140594230*)GetGlobalInitParams())->nEEB != E8() ? true : false);
+                    sub_0000000142AB9CC0(pLocal1, (void*)"Unknown", (E8)GetGlobalInitParams().perftestNoStats != E8() ? true : false);
                 }
                 else
                 {
                     int nLocal47 = ((Object_140594230_5*)((Class_140597370*)(&s_t149DCE9D0))->operator[]((void*)(long long)g_0000000149DCE9CC))->n00;
-                    unsigned char nLocal48 = ((Object_140594230*)GetGlobalInitParams())->n9CF;
+                    unsigned char nLocal48 = GetGlobalInitParams().gameVersion;
                     Object_140594230_7* pLocal49 = (Object_140594230_7*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal48, nLocal47));
                     int nLocal50 = pLocal49->n32;
-                    unsigned char nLocal51 = ((Object_140594230*)GetGlobalInitParams())->n9CF;
+                    unsigned char nLocal51 = GetGlobalInitParams().gameVersion;
                     D2MonStatsTxt* pLocal52 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal51, nLocal50));
                     Object_140594230_8 tLocal53;
                     sub_00000001403BE0C0(&tLocal53, StrGetStringById(pLocal49->n36));
@@ -415,7 +416,7 @@ void sub_0000000140594230()
                         sub_00000001403BE0C0(&tLocal55, StrGetStringById(pLocal52->wNameStr));
                         sub_0000000140340B00(aLocal56, (void*)"%s_%i", &tLocal55, pLocal49->n00);
                     }
-                    sub_0000000142AB9CC0(aLocal54, aLocal56, ((Object_140594230*)GetGlobalInitParams())->nEEB != E8() ? true : false);
+                    sub_0000000142AB9CC0(aLocal54, aLocal56, (E8)GetGlobalInitParams().perftestNoStats != E8() ? true : false);
                 }
                 g_0000000149DCE9F1 = 1;
                 g_0000000149DCE9F2 = 1;
@@ -440,9 +441,9 @@ void sub_0000000140594230()
     unsigned char nLocal61 = (long long)sub_0000000140347B40(sub_0000000140381240(&pLocal62, &pLocal3)) >= 0x7D0 ? true : false;
     if (nLocal61)
     {
-        g_000000014996811C = ((Object_140594230*)GetGlobalInitParams())->n1A2C;
-        g_0000000149DCEA28 = ((Object_140594230*)GetGlobalInitParams())->n1927 != E8() ? true : false;
-        int nLocal63 = ((Object_140594230*)GetGlobalInitParams())->n1A30;
+        g_000000014996811C = GetGlobalInitParams().perfmonstercount;
+        g_0000000149DCEA28 = (E8)GetGlobalInitParams().perfspamskill != E8() ? true : false;
+        int nLocal63 = GetGlobalInitParams().perfgotolevel;
         Object_140594230_12 tLocal64;
         sub_0000000140381040(*(char(*)[0x100])&tLocal64, "goto %i", nLocal63);
         sub_0000000140595480(&s_t149DCEA38);

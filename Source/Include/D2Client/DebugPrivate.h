@@ -1594,7 +1594,6 @@ void* sub_0000000140577D90(void* pArg1, void* pArg2, Object_140577D90* pArg3);  
 void* sub_0000000140577DF0(Object_140577DF0* pArg1, unsigned char* pArg2);   // 0x0000000140577DF0
 
 // outside the folder
-D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 bool sub_0000000140334F40(void*, void*);   // 0x0000000140334F40
 void sub_0000000140335130(sub_00000001403C2B10_Element*, sub_00000001403C2B10_Element*, sub_00000001403C2B10_Allocator);   // 0x0000000140335130
 void* sub_00000001403352C0(void*);   // 0x00000001403352C0

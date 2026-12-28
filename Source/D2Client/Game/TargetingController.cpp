@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "bc/assert.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
@@ -1431,7 +1432,7 @@ bool sub_00000001405E76B0(void* pArg1, void* pArg2, void* pArg3, int nArg4, Fn_1
 // 0x00000001405E7730
 unsigned char sub_00000001405E7730(void* pArg1)
 {
-    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     for (int nLocal2 = 0; nLocal2 < 16; ++nLocal2)
     {
         int nLocal3 = sub_00000001404D1570(nLocal2);
@@ -1452,7 +1453,7 @@ unsigned char sub_00000001405E7820(void* pArg1, int nArg2)
     void* pLocal1 = sub_000000014051D4C0();
     if (sub_000000014051EED0(pLocal1, nArg2))
     {
-        unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+        unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
         D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal2, nArg2);
         if (pLocal3 && ((unsigned char*)&pLocal3->anFlags)[3] & gdwBitMasks[1])
             return 1;
@@ -1463,7 +1464,7 @@ unsigned char sub_00000001405E7820(void* pArg1, int nArg2)
 // 0x00000001405E78F0
 unsigned char sub_00000001405E78F0(void* pArg1)
 {
-    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     for (int nLocal2 = 0; nLocal2 < 16; ++nLocal2)
     {
         int nLocal3 = sub_00000001404D1570(nLocal2);
@@ -1481,7 +1482,7 @@ unsigned char sub_00000001405E78F0(void* pArg1)
 // 0x00000001405E79E0
 unsigned char sub_00000001405E79E0(void* pArg1, int nArg2)
 {
-    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     void* pLocal2 = sub_000000014051D4C0();
     if (sub_000000014051EED0(pLocal2, nArg2))
     {

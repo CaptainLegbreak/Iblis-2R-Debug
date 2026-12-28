@@ -11,7 +11,6 @@ enum class GameVersion : unsigned char { Invalid = 0 };
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
 enum class E8 : unsigned char {};
 
-struct D2ClientGlobalsStrc;
 struct D2ItemCellStrc;
 struct D2ItemSpotStrc;
 struct D2ItemsTable;
@@ -154,7 +153,6 @@ void sub_0000000140A7FFC0(Object_140A7FFC0* pArg1, void* pArg2);   // 0x00000001
 void sub_0000000140A803A0(void* pArg1);   // 0x0000000140A803A0
 
 // outside the folder
-D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 bool sub_0000000140336850();   // 0x0000000140336850
 bool sub_0000000140336860();   // 0x0000000140336860
 void* UnitGetFromId(int, int);   // 0x000000014039C750

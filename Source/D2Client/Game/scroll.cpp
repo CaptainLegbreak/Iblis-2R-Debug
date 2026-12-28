@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Common/CmnAccess.h"
+#include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2Client/GamePrivate.h"
 
@@ -510,7 +511,7 @@ void sub_00000001403F43B0()
         return;
     Object_1403F43B0 tLocal2;
     DUNGEON_GetRoomCoordinates(pLocal1, &tLocal2);
-    unsigned char nLocal3 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams()->n9CF;
+    unsigned char nLocal3 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     int nLocal4 = RoomGetLevelID(pLocal1);
     bool bLocal5 = ((bool(*)(unsigned char, int))DrlgGetActNum)(nLocal3, nLocal4);
     void* pLocal6 = sub_0000000140BC4F70(bLocal5, tLocal2.n00, tLocal2.n04);
