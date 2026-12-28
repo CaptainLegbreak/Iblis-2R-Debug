@@ -6101,6 +6101,26 @@
 "0x0000000143EB1E60"
 ]
 },
+"D2DesecratedDataStrc": {
+"desecrated": [
+0,
+1,
+"bool desecrated;",
+"0x0000000140D8B500"
+],
+"n04": [
+4,
+4,
+"int n04;",
+"0x0000000140D8B500"
+],
+"n08": [
+8,
+4,
+"int n08;",
+"0x0000000140D8B500"
+]
+},
 "D2DetailedAssertSite": {
 "p10": [
 16,
@@ -10388,13 +10408,13 @@
 0,
 4,
 "int nMask;",
-"0x0000000140C31390"
+"0x0000000140C46430"
 ],
 "nSize": [
 0,
 4,
 "int nSize;",
-"0x0000000140E97DF0"
+"0x0000000140C31390"
 ]
 },
 "D2LinkFiredStrc": {
@@ -20435,26 +20455,6 @@
 16,
 "unsigned short awTreasure[8];",
 "0x0000000140C179E0"
-]
-},
-"D2TreeNodeStrc": {
-"nType": [
-0,
-1,
-"unsigned char nType;",
-"0x0000000140D8B500"
-],
-"nValue": [
-4,
-4,
-"int nValue;",
-"0x0000000140D8B500"
-],
-"tChildren": [
-8,
-24,
-"D2NodeVectorStrc<D2TreeNodeStrc> tChildren;",
-"0x0000000140D8B500"
 ]
 },
 "D2UIManagerStrc": {

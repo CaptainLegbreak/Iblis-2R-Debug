@@ -68,7 +68,7 @@ struct D2MissilesTxt
 struct D2LinkCollideStrc
 {
     int nSize;                              // 0x00
-    int nMask;                              // 0x04
+    int nCollision;                         // 0x04
     int n08;                                // 0x08
 
     D2LinkCollideStrc();   // 0x0000000140C507A0
@@ -230,7 +230,7 @@ void AICOLOSSAL_Think_Caster(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTi
             if (ptMissilesTxt)
             {
                 D2LinkCollideStrc tCollide;
-                tCollide.nMask = 5;
+                tCollide.nCollision = 5;
                 tCollide.nSize = ptMissilesTxt->nSize;
                 UNIT* hBlocking = nullptr;
                 if (!sub_00000001409EB2E0(UnitGetGameVersion(hUnit), hUnit, UnitGetGameX(hTarget), UnitGetGameY(hTarget), &tCollide, &hBlocking) && (!hBlocking || hBlocking != hTarget))

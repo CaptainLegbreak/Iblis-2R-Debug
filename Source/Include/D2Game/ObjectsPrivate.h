@@ -145,7 +145,7 @@ UNIT* sub_000000014090E170(ROOM*);   // 0x000000014090E170
 const D2ActLevelsStrc& sub_0000000140910040(D2ActLevelsTableStrc*, unsigned long long);   // 0x0000000140910040
 int sub_0000000140910CB0(void*, void*);   // 0x0000000140910CB0
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
-int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
+int StatsGetCurrentStat(UNIT*, int, unsigned short = 0);   // 0x0000000140912380
 int sub_0000000140912590(void*, int, unsigned short);   // 0x0000000140912590
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
 void sub_0000000140912830(UNIT*, int, int, unsigned short);   // 0x0000000140912830
@@ -187,7 +187,7 @@ void sub_00000001409F4720(UNIT*, int);   // 0x00000001409F4720
 void UNITS_SetUnitFlag04(UNIT*, int);   // 0x00000001409F4780
 void sub_00000001409F47E0(UNIT*, int);   // 0x00000001409F47E0
 void sub_00000001409F48D0(UNIT*, int);   // 0x00000001409F48D0
-D2InventoryStrc* UnitGetInventoryEx(UNIT*, void*, int);   // 0x00000001409F4B40
+D2InventoryStrc* UNITS_GetInventory(UNIT*, void*, int);   // 0x00000001409F4B40
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 unsigned char sub_00000001409F4EF0(UNIT*);   // 0x00000001409F4EF0
 void UnitSetObjectInteractType(UNIT*, unsigned char);   // 0x00000001409F4F80

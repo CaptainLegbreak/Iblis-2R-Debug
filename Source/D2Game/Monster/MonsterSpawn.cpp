@@ -71,7 +71,7 @@ struct D2ItemsTxt
 };
 struct D2MonStats2Txt
 {
-    char _unk0x00[0x4];
+    int _unk0x00;
     unsigned char anFlags[4];               // 0x04
     char nSizeX;                            // 0x08
     char _unk0x09[0x1];
@@ -107,7 +107,7 @@ struct D2MonStatsTxt
     unsigned char nTreasureQuestStep;       // 0xF1
     char _unk0xF2[0x3];
     unsigned char anBlock[3];               // 0xF5
-    char _unk0xF8[0x4];
+    int _unk0xF8;
     short awLevel[3];                       // 0xFC
     char _unk0x102[0x4E];
     unsigned char anElementMode[3];         // 0x150

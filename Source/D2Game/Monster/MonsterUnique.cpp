@@ -69,7 +69,6 @@ struct D2MonStatsTxt;
 struct D2MonUModTxt;
 struct D2MonsterInitStrc;
 struct D2MonsterLevelOverrideStrc;
-struct D2MonsterModeEvent;
 struct D2MonsterRegionListStrc;
 struct D2MonsterRegionStrc;
 struct D2RegionMonsterStrc;
@@ -95,6 +94,7 @@ struct Element_140CBBA50;
 struct Game;
 struct GameCreateInfo;
 struct GameCreateInfo_inA9FA0;
+struct Iterator;
 struct Local;
 struct MissileParams;
 struct MonsterData;
@@ -465,7 +465,7 @@ struct D2MonStatsTxt
     unsigned char nTreasureQuestStep;       // 0xF1
     char _unk0xF2[0x3];
     unsigned char anBlock[3];               // 0xF5
-    char _unk0xF8[0x4];
+    int _unk0xF8;
     short awLevel[3];                       // 0xFC
     char _unk0x102[0x4E];
     unsigned char anElementMode[3];         // 0x150
@@ -521,12 +521,6 @@ struct D2MonsterLevelOverrideStrc
 
     D2MonsterLevelOverrideStrc();   // 0x0000000140A04F50
 };
-struct D2MonsterModeEvent
-{
-    void* _unk0x00[2];
-    UNIT* pOwner;                           // 0x10
-    void* _unk0x18[3];
-};
 struct D2RegionMonsterStrc
 {
     short wClassId;                         // 0x00
@@ -558,7 +552,7 @@ struct D2MonsterRegionStrc
     unsigned char n2D8;                     // 0x2D8
     int nMonsterLevel;                      // 0x2DC
     int n2E0;                               // 0x2E0
-    char _unk0x2E4[0x4];
+    int _unk0x2E4;
     bool tDesecratedData;                   // 0x2E8
     int n2EC;                               // 0x2EC
     unsigned char n2F0;                     // 0x2F0
@@ -626,9 +620,9 @@ struct D2SkillsTxt_inB0EA0
 struct D2SpawnClassStrc
 {
     int nKind;                              // 0x00
-    char _unk0x04[0x4];
+    int _unk0x04;
     int nClassId;                           // 0x08
-    char _unk0x0C[0x4];
+    int _unk0x0C;
     int n10;                                // 0x10
     int n14;                                // 0x14
 };
@@ -640,9 +634,9 @@ struct D2SuperUniquesTxt
 {
     char _unk0x00[0x8];
     int nClassId;                           // 0x08
-    char _unk0x0C[0x4];
+    int _unk0x0C;
     int anUMods[3];                         // 0x10
-    char _unk0x1C[0x4];
+    int _unk0x1C;
     int nMinGroup;                          // 0x20
     int nMaxGroup;                          // 0x24
     unsigned char bAutoPosition;            // 0x28
@@ -683,6 +677,7 @@ struct D2UModWeightsStrc_inA8180
     void* ap00[4];                          // 0x00
 
     D2UModWeightsStrc_inA8180();   // 0x0000000140CBB780
+    D2UModWeightsStrc_inA8180(const D2UModWeightsStrc_inA8180& tOther);   // 0x0000000140CBB730
     ~D2UModWeightsStrc_inA8180();   // 0x0000000140CBB980
 };
 struct D2UModWeightsStrc_inA8C80
@@ -1521,6 +1516,7 @@ extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 
 
 void sub_0000000140CBA930(Fn_140CBA930* pArg1, void* pArg2, void* pArg3, void* pArg4);   // 0x0000000140CBA930
+// iblis: differs the caller's types
 
 static int sub_0000000140CAB140(void* pArg1);
 static void sub_0000000140CAB180(void* pArg1, int nArg2);
@@ -3771,7 +3767,7 @@ void MONSTERUNIQUE_CastAmplifyDamage(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, 
         return;
     int nLocal4 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(pLocal3->dwAuraRangeCalc), nLocal1, nLocal2);
     nLocal4 = (nLocal4 > 1 ? nLocal4 : 1) < 40 ? nLocal4 > 1 ? nLocal4 : 1 : 40;
-    sub_0000000140BF2CC0(pArg1, 3, pArg2, nLocal2, nLocal4, (void*)MONSTERUNIQUE_CurseCallback_ApplyAmplifyDamage);
+    sub_0000000140BF2CC0(pArg1, 3, pArg2, nLocal2, nLocal4, (void*)((void(*)(void*, void*, void*, int))MONSTERUNIQUE_CurseCallback_ApplyAmplifyDamage));
 }
 
 // 0x0000000140CB09E0

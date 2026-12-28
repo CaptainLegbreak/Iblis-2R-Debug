@@ -95,7 +95,7 @@ struct D2MonsterRegionStrc
     unsigned char n2D8;                     // 0x2D8
     int nMonsterLevel;                      // 0x2DC
     int n2E0;                               // 0x2E0
-    char _unk0x2E4[0x4];
+    int _unk0x2E4;
     bool tDesecratedData;                   // 0x2E8
     int n2EC;                               // 0x2EC
     unsigned char n2F0;                     // 0x2F0

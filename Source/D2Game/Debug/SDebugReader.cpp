@@ -629,7 +629,7 @@ static void sub_0000000140DAAB80_WriteUnit(D2GameStrc* ptGame, D2DebugWriter& tW
         }
         tWriter.WriteShort("States#Count", nStates, -1);
 #line 238 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\SDebugReader.cpp"
-        void* hInventory = UnitGetInventoryEx(hUnit, __FILE__, __LINE__);
+        void* hInventory = UNITS_GetInventory(hUnit, __FILE__, __LINE__);
         tWriter.WriteBool("Items#HasInventory", hInventory != nullptr, -1);
         if (hInventory)
         {
@@ -677,7 +677,7 @@ static void sub_0000000140DAAB80_WriteUnit(D2GameStrc* ptGame, D2DebugWriter& tW
         tWriter.WriteBool("Pets#NumPets", numPets, -1);
         D2PetDebugData petData(tWriter);
         petData.index = 0;
-        sub_0000000140D77FF0(ptGame, hUnit, (void (*)(D2GameStrc*, UNIT*, UNIT*, void*))&sub_0000000140DAAA40, &petData, true);
+        sub_0000000140D77FF0(ptGame, hUnit, (void (*)(D2GameStrc*, UNIT*, UNIT*, void*))((void(*)(D2GameStrc*, UNIT*, UNIT*, void*))sub_0000000140DAAA40), &petData, true);
 #line 300 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\SDebugReader.cpp"
         D2_ASSERT(petData.index == static_cast<int32>(numPets));
     }

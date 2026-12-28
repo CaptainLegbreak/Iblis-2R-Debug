@@ -36,7 +36,7 @@ void sub_00000001409F4940(void*, int);   // 0x00000001409F4940
 int sub_00000001409F4970(void*);   // 0x00000001409F4970
 int sub_00000001409F49A0(void*);   // 0x00000001409F49A0
 void sub_00000001409F49D0(UNIT*, int);   // 0x00000001409F49D0
-void* UnitGetInventoryEx(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
+void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
 void UNITS_SetXForStaticUnit(void*, int);   // 0x00000001409F6C50
 void UNITS_SetYForStaticUnit(void*, int);   // 0x00000001409F6DB0
 void UNITS_RefreshInventory(void*, int);   // 0x00000001409F8860

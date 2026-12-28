@@ -92,7 +92,7 @@ struct D2ItemCreateStrc
     void* pSeed;                            // 0x08
     D2GameStrc* ptGame;                     // 0x10
     int nItemLevel;                         // 0x18
-    char _unk0x1C[0x4];
+    int _unk0x1C;
     int nItemId;                            // 0x20
     int nMode;                              // 0x24
     int nX;                                 // 0x28
@@ -123,14 +123,14 @@ struct D2ItemsTxt
     char _unk0x84[0x50];
     int nD4;                                // 0xD4
     unsigned int nD8;                       // 0xD8
-    char _unk0xDC[0x4];
+    int _unk0xDC;
     int nE0;                                // 0xE0
     int nE4;                                // 0xE4
     char _unk0xE8[0x10];
     int nF8;                                // 0xF8
     char _unk0xFC[0x2];
     unsigned short nVersion;                // 0xFE
-    char _unk0x100[0x4];
+    int _unk0x100;
     int n104;                               // 0x104
     char _unk0x108[0x5];
     unsigned char n10D;                     // 0x10D
@@ -167,7 +167,7 @@ struct D2SetItemsTxt
 {
     char _unk0x00[0x22];
     unsigned short nVersion;                // 0x22
-    char _unk0x24[0x4];
+    int _unk0x24;
     int dwItemCode;                         // 0x28
     unsigned char anFlags[4];               // 0x2C
     short nSetId;                           // 0x30

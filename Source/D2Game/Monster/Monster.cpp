@@ -30,7 +30,6 @@ struct D2MonStatsTxt;
 struct D2MonsterBonusStrc;
 struct D2MonsterInitStrc;
 struct D2MonsterLevelOverrideStrc;
-struct D2MonsterModeEvent;
 struct D2MonsterRegionListStrc;
 struct D2PropertyStrc;
 struct D2SkillStrc;
@@ -117,7 +116,7 @@ struct D2MonPropTxt
 };
 struct D2MonStats2Txt
 {
-    char _unk0x00[0x4];
+    int _unk0x00;
     unsigned char anFlags[4];               // 0x04
     char nSizeX;                            // 0x08
     char _unk0x09[0x1];
@@ -153,7 +152,7 @@ struct D2MonStatsTxt
     unsigned char nTreasureQuestStep;       // 0xF1
     char _unk0xF2[0x3];
     unsigned char anBlock[3];               // 0xF5
-    char _unk0xF8[0x4];
+    int _unk0xF8;
     short awLevel[3];                       // 0xFC
     char _unk0x102[0x4E];
     unsigned char anElementMode[3];         // 0x150
@@ -476,7 +475,7 @@ void sub_0000000140E03160(D2GameStrc* pArg1, ROOM* pArg2, UNIT* pArg3, int nArg4
             sub_0000000140D865D0(pArg3, 10, nLocal13);
         }
     }
-    sub_0000000140910DA0(pArg3, 0, (void*)ITEMMODE_ServerStatlistCallback, pArg1);
+    sub_0000000140910DA0(pArg3, 0, (void*)((void(*)(void*, void*, void*, int, int, int))ITEMMODE_ServerStatlistCallback), pArg1);
     Object_140CAA350* pLocal15;
     if (nLocal2)
     {
@@ -845,7 +844,7 @@ void MONSTERAI_CreateAndEquipItem(Object_140E045F0* pArg1, UNIT* hMonster, Objec
 #line 882 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp"
     D2_ASSERT(UnitGetType(hMonster) == UNIT_MONSTER);
 #line 883 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp"
-    D2_ASSERT_TEXT(UnitGetInventoryEx(hMonster, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp", 883), "UnitGetInventoryEx(hMonster, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Monster\\\\Monster.cpp\", 883u)");
+    D2_ASSERT_TEXT(UNITS_GetInventory(hMonster, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp", 883), "UnitGetInventoryEx(hMonster, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Monster\\\\Monster.cpp\", 883u)");
     int nLocal1;
     void* pLocal2 = DataTablesGetItemStatsByCode(pArg1->n106, (unsigned int)(pArg3->n00), &nLocal1);
     if (pLocal2 && pArg3->n04)

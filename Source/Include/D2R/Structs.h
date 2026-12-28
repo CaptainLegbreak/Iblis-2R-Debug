@@ -134,7 +134,6 @@
 //   D2SkillsTxt::awAuraStat at 0x74 (0x0000000140DE5EB0) and 0xA4 (0x140E73440)
 //   D2SkillsTxt::dwAuraStatCalc at 0x88 (0x0000000140DE5EB0) and 0xAC (0x140E73440)
 //   D2ModeChangeStrc::hTarget at 0x10 (0x0000000140C18790) and 0x8 (0x140E973A0)
-//   D2LinkCollideStrc::nMask at 0x0 (0x0000000140C31390) and 0x4 (0x140E97DF0)
 //   D2SkillsTxt::nAiBonus at 0x230 (0x0000000140EB4B10) and 0x2DA (0x140EECFC0)
 //   D2MonsterBonusStrc::nPlayers at 0x10 (0x0000000140E048F0) and 0xC (0x140EF3A00)
 //   D2MonsterBonusStrc::nPlayers at 0x10 (0x0000000140E048F0) and 0xC (0x140EF4940)
@@ -718,7 +717,6 @@ struct D2TreasureClassItemsStrc;
 struct D2TreasureClassStackStrc;
 struct D2TreasureClassStrc;
 struct D2TreasureClassesStrc;
-struct D2TreeNodeStrc;
 struct D2UIManagerStrc;
 struct D2UIPointStrc;
 struct D2UIRectStrc;
@@ -5899,7 +5897,10 @@ struct D2DccIterStrc
 
 struct D2DesecratedDataStrc
 {
-    char _unk0x00[0x708];                           // size only, from 0x0000000140D89960
+    bool desecrated;                                 // +0x00  0x0000000140D8B500
+    char _unk0x01[0x3];
+    int n04;                                         // +0x04  0x0000000140D8B500
+    int n08;                                         // +0x08  0x0000000140D8B500
 };
 
 struct D2DetailedAssertSite
@@ -7327,8 +7328,8 @@ struct D2LinkCollideStrc
     union
     {
         int n00;                                     // +0x00  0x00000001409EB3D0
-        int nMask;                                   // +0x00  0x0000000140C31390
-        int nSize;                                   // +0x00  0x0000000140E97DF0
+        int nMask;                                   // +0x00  0x0000000140C46430
+        int nSize;                                   // +0x00  0x0000000140C31390
     };
     int nCollision;                                  // +0x04  0x00000001409EB3D0
     int n08;                                         // +0x08  0x00000001409EB3D0
@@ -10779,14 +10780,6 @@ struct D2TreasureClassStrc
     D2MagicFindStrc tMagicFind;                      // +0x26  0x0000000140C0B140
     char _unk0x32[0x6];
     D2TreasureClassItemsStrc tItems;                 // +0x38  0x0000000140C0B140
-};
-
-struct D2TreeNodeStrc
-{
-    unsigned char nType;                             // +0x00  0x0000000140D8B500
-    char _unk0x01[0x3];
-    int nValue;                                      // +0x04  0x0000000140D8B500
-    char tChildren[0x18];                            // +0x08  0x0000000140D8B500: D2NodeVectorStrc<D2TreeNodeStrc> tChildren;
 };
 
 struct D2UIManagerStrc

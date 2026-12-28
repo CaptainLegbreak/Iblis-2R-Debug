@@ -22,7 +22,7 @@ void sub_0000000140B92200(void** pArg1, int nArg2);   // 0x0000000140B92200
 
 // outside the folder
 bool StartsWith(void*, void*);   // 0x00000001403624E0
-int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
+int StatsGetCurrentStat(UNIT*, int, unsigned short = 0);   // 0x0000000140912380
 void sub_0000000140912830(UNIT*, int, int, unsigned short);   // 0x0000000140912830
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 void sub_0000000140B90C40(void*, void*, int);   // 0x0000000140B90C40

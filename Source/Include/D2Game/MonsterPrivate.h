@@ -326,7 +326,7 @@ void* sub_000000014090E170(void*);   // 0x000000014090E170
 void sub_0000000140910DA0(void*, int, void*, void*);   // 0x0000000140910DA0
 void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
-int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
+int StatsGetCurrentStat(UNIT*, int, unsigned short = 0);   // 0x0000000140912380
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
 void sub_00000001409127B0(void*, int, int, unsigned short);   // 0x00000001409127B0
 void sub_0000000140912830(UNIT*, int, int, unsigned short);   // 0x0000000140912830
@@ -418,7 +418,7 @@ void sub_00000001409F47E0(UNIT*, int);   // 0x00000001409F47E0
 int sub_00000001409F48A0(void*);   // 0x00000001409F48A0
 void sub_00000001409F48D0(void*, int);   // 0x00000001409F48D0
 int sub_00000001409F4910(void*);   // 0x00000001409F4910
-D2InventoryStrc* UnitGetInventoryEx(UNIT*, const char*, int);   // 0x00000001409F4B40
+D2InventoryStrc* UNITS_GetInventory(UNIT*, const char*, int);   // 0x00000001409F4B40
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 int sub_00000001409F5770(void*);   // 0x00000001409F5770
 int sub_00000001409F57A0(void*);   // 0x00000001409F57A0

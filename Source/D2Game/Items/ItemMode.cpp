@@ -341,7 +341,7 @@ struct D2ItemAuraStrc_in6DC50
 {
     int nItemGUID;                          // 0x00
     int nState;                             // 0x04
-    char _unk0x08[0x4];
+    int _unk0x08;
     int nSkill;                             // 0x0C
     char _unk0x10[0x4];
 };
@@ -349,7 +349,7 @@ struct D2ItemAuraStrc_in72700
 {
     int nItemGUID;                          // 0x00
     int nState;                             // 0x04
-    char _unk0x08[0x4];
+    int _unk0x08;
     int nSkill;                             // 0x0C
     char _unk0x10[0x4];
 };
@@ -357,7 +357,7 @@ struct D2ItemAuraStrc_in74350
 {
     int nItemGUID;                          // 0x00
     int nState;                             // 0x04
-    char _unk0x08[0x4];
+    int _unk0x08;
     int nSkill;                             // 0x0C
     char _unk0x10[0x4];
 };
@@ -406,14 +406,14 @@ struct D2ItemsTxt
     char _unk0x84[0x50];
     int nD4;                                // 0xD4
     unsigned int nD8;                       // 0xD8
-    char _unk0xDC[0x4];
+    int _unk0xDC;
     int nE0;                                // 0xE0
     int nE4;                                // 0xE4
     char _unk0xE8[0x10];
     int nF8;                                // 0xF8
     char _unk0xFC[0x2];
     unsigned short nVersion;                // 0xFE
-    char _unk0x100[0x4];
+    int _unk0x100;
     int n104;                               // 0x104
     char _unk0x108[0x5];
     unsigned char n10D;                     // 0x10D
@@ -1917,7 +1917,7 @@ void D2GAME_ITEMS_UpdateTransferredProperties(D2GameStrc* pArg1, UNIT* pArg2, UN
     tLocal1.p18 = 0;
     if (!tLocal1.n10)
     {
-        tLocal1.p18 = UnitGetInventoryEx((UNIT*)((Object_1409F4B40*)hUnit), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 1010);
+        tLocal1.p18 = UNITS_GetInventory((UNIT*)((Object_1409F4B40*)hUnit), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 1010);
     }
     if (tLocal1.n10 == 1)
     {
@@ -2030,7 +2030,7 @@ bool sub_0000000140C63420(void* game, UNIT* monster, UNIT* item, unsigned char l
 #line 1811 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
     D2_ASSERT(monster && UnitGetType(monster) == UNIT_MONSTER && !MonsterIsHireable(monster));
 #line 1812 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
-    D2_ASSERT_TEXT(((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(monster, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x714), "UnitGetInventoryEx(monster, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Items\\\\ItemMode.cpp\", 1812u)");
+    D2_ASSERT_TEXT(((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(monster, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x714), "UnitGetInventoryEx(monster, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Items\\\\ItemMode.cpp\", 1812u)");
 #line 1813 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
     D2_ASSERT(item && UnitGetType(item) == UNIT_ITEM);
 #line 1814 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
@@ -2042,15 +2042,15 @@ bool sub_0000000140C63420(void* game, UNIT* monster, UNIT* item, unsigned char l
     sub_0000000140A42160(item, &nLocal2, &nLocal1);
     if (nLocal2 != loc && nLocal1 != loc)
         return false;
-    if (sub_0000000140A6C8B0(((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(monster, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x71D), loc))
+    if (sub_0000000140A6C8B0(((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(monster, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x71D), loc))
         return false;
     if (loc == 5 || loc == 4)
     {
-        void* pLocal3 = sub_0000000140A6C8B0(((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(monster, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x720), loc == 5 ? 4 : 5);
+        void* pLocal3 = sub_0000000140A6C8B0(((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(monster, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x720), loc == 5 ? 4 : 5);
         if (pLocal3 && !((int(*)(void*, void*, void*, int))sub_0000000140A716B0)(monster, item, pLocal3, loc))
             return false;
     }
-    unsigned char added = sub_0000000140A6C510(((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(monster, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x723), item, loc) ? true : false;
+    unsigned char added = sub_0000000140A6C510(((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(monster, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x723), item, loc) ? true : false;
 #line 1828 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
     D2_ASSERT(added);
     if (0)
@@ -2061,7 +2061,7 @@ bool sub_0000000140C63420(void* game, UNIT* monster, UNIT* item, unsigned char l
     ItemSetInvPage(item, 255);
     ((void(*)(void*, int))UNITS_RefreshInventory)(monster, 1);
     if (ItemGetBodyLoc(item) == 4 || ItemGetBodyLoc(item) == 5)
-        INVENTORY_UpdateWeaponGUIDOnInsert(((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(monster, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x72D), item);
+        INVENTORY_UpdateWeaponGUIDOnInsert(((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(monster, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x72D), item);
     ((void(*)(void*, void*, void*, int))sub_0000000140C6CCB0)(game, item, monster, 0);
     return true;
 }
@@ -2208,17 +2208,17 @@ int ITEMMODE_PlaceCursorItemInBelt(D2GameStrc* ptGame, UNIT* hPlayer, int nHandG
     if (!ITEMS_CheckIfSocketable(hItem))
         return 0;
 #line 1994 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
-    if (!UnitGetInventoryEx(hItem, __FILE__, __LINE__))
+    if (!UNITS_GetInventory(hItem, __FILE__, __LINE__))
         sub_0000000140A6A5A0(hItem);
 #line 1997 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
-    if (((unsigned int(*)(void*))INVENTORY_GetItemCount)(UnitGetInventoryEx(hItem, __FILE__, __LINE__)) >= ((unsigned char(*)(UNIT*))ITEMS_GetSockets)(hItem))
+    if (((unsigned int(*)(void*))INVENTORY_GetItemCount)(UNITS_GetInventory(hItem, __FILE__, __LINE__)) >= ((unsigned char(*)(UNIT*))ITEMS_GetSockets)(hItem))
         return 0;
 #line 2000 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
     D2_ASSERT(!ITEMSGetContainer(hand));
 #line 2001 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
     D2_ASSERT(!UnitGetRoom(hand));
 #line 2003 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
-    if (!Inventory_RemoveItem(UnitGetInventoryEx(hItem, __FILE__, __LINE__), hand, 1))
+    if (!Inventory_RemoveItem(UNITS_GetInventory(hItem, __FILE__, __LINE__), hand, 1))
         return 0;
     sub_00000001409F4720(hand, 0);
     sub_0000000140C6CCB0((D2GameStrc*)((D2GameStrc_in63EA0*)ptGame), hand, hItem, 0);
@@ -2245,7 +2245,7 @@ int ITEMMODE_PlaceCursorItemInBelt(D2GameStrc* ptGame, UNIT* hPlayer, int nHandG
 #line 2036 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
         D2_ASSERT(player);
 #line 2037 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
-        void* proxy = sub_0000000140A6AB90(UnitGetInventoryEx(player, __FILE__, __LINE__), UnitGetIdEx(hPlayer, __FILE__, __LINE__));
+        void* proxy = sub_0000000140A6AB90(UNITS_GetInventory(player, __FILE__, __LINE__), UnitGetIdEx(hPlayer, __FILE__, __LINE__));
 #line 2038 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
         D2_ASSERT(proxy);
         if (!((bool(*)(void*))sub_0000000140A6AC50)(proxy))
@@ -2277,9 +2277,9 @@ int sub_0000000140C64550(void* pArg1, UNIT* pArg2)
         return 0;
     if (!sub_0000000140A406E0(pArg2) || !sub_0000000140A406E0(pArg1))
         return 0;
-    if (!((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x81C))
+    if (!((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x81C))
         ((void*(*)(void*))sub_0000000140A6A5A0)(pArg2);
-    if (!((int(*)(void*, void*, int))Inventory_RemoveItem)(((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x81F), pArg1, 1))
+    if (!((int(*)(void*, void*, int))Inventory_RemoveItem)(((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x81F), pArg1, 1))
         return 0;
     ((void(*)(unsigned char, void*, void*, int))sITEMSAddStatsList)(UnitGetGameVersion((UNIT const*)pArg2), pArg1, pArg2, 0);
     ((void(*)(void*, void*))sub_0000000140915AD0)(pArg1, pArg2);
@@ -2303,7 +2303,7 @@ int D2GAME_DoKeyCheck(void* ptGame, void* hUnit)
     D2_ASSERT_TEXT(ptGame, "ptGame");
 #line 2238 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
     D2_ASSERT_TEXT(hUnit, "hUnit");
-    void* pLocal1 = UnitGetInventoryEx((UNIT*)((Object_1409F4B40*)hUnit), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x8C0);
+    void* pLocal1 = UNITS_GetInventory((UNIT*)((Object_1409F4B40*)hUnit), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x8C0);
     if (INVENTORYGetHandItem((D2InventoryStrc*)pLocal1))
     {
         return 0;
@@ -2394,7 +2394,7 @@ void D2GAME_UpdatePlayerVitals(void* pArg1, UNIT* pArg2)
 {
     if (!pArg2)
         return;
-    D2InventoryStrc* pLocal1 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x912);
+    D2InventoryStrc* pLocal1 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x912);
     if (!pLocal1)
         return;
     Object_140C63070 tLocal2;
@@ -2680,7 +2680,7 @@ bool ITEMMODE_PickUpItem(UNIT* hPlayer, int nItemGUID, bool bInventory, unsigned
     if (!sub_00000001409F46F0(hItem))
         return false;
 #line 1257 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
-    if (INVENTORYGetHandItem((D2InventoryStrc*)(UnitGetInventoryEx(hPlayer, __FILE__, __LINE__))))
+    if (INVENTORYGetHandItem((D2InventoryStrc*)(UNITS_GetInventory(hPlayer, __FILE__, __LINE__))))
         return false;
     if (((unsigned int(*)(UNIT*, UNIT*))sub_00000001409A2640)(hPlayer, hItem) > nMaxDistance)
         return false;
@@ -2723,7 +2723,7 @@ bool ITEMMODE_PickUpItem(UNIT* hPlayer, int nItemGUID, bool bInventory, unsigned
     {
         int nInventory = sub_00000001409F8DC0(hPlayer, 3, (*(GameVersion*)&SUNIT_GetGameFromUnit(hPlayer)->gameVersion) != GameVersion::Original);
 #line 1310 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
-        void* hInventory = UnitGetInventoryEx(hPlayer, __FILE__, __LINE__);
+        void* hInventory = UNITS_GetInventory(hPlayer, __FILE__, __LINE__);
         int nX;
         int nY;
         if (!INVENTORY_GetFreePosition(hInventory, hItem, nInventory, &nX, &nY, 3))
@@ -2776,7 +2776,7 @@ D2FoundPlaceStrc ITEMMODE_FindPlace(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hIt
         return sub_0000000140A6A060(nBodyLoc);
     }
 #line 1225 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
-    else if (ITEMSIsBeltable(hItem) && ITEMS_CheckIfAutoBeltable(UnitGetInventoryEx(hPlayer, __FILE__, __LINE__), hItem) && sub_0000000140A6DDF0(UnitGetInventoryEx(hPlayer, __FILE__, __LINE__), hItem, &nCell, 0))
+    else if (ITEMSIsBeltable(hItem) && ITEMS_CheckIfAutoBeltable(UNITS_GetInventory(hPlayer, __FILE__, __LINE__), hItem) && sub_0000000140A6DDF0(UNITS_GetInventory(hPlayer, __FILE__, __LINE__), hItem, &nCell, 0))
     {
         return sub_0000000140A6A0C0((short)nCell);
     }
@@ -2784,7 +2784,7 @@ D2FoundPlaceStrc ITEMMODE_FindPlace(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hIt
     {
         int nInventory = sub_00000001409F8DC0(hPlayer, 0, (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Original);
 #line 1227 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
-        void* hInventory = UnitGetInventoryEx(hPlayer, __FILE__, __LINE__);
+        void* hInventory = UNITS_GetInventory(hPlayer, __FILE__, __LINE__);
         int nX;
         int nY;
         if (INVENTORY_GetFreePosition(hInventory, hItem, nInventory, &nX, &nY, 0))
@@ -2803,16 +2803,16 @@ bool sub_0000000140C664A0(void* pArg1, void* pArg2, void* pArg3, void* pArg4, vo
 {
     long long nLocal1 = 0;
     void* pLocal2 = StatsGetState((UNIT*)pArg1, 7) ? (void*)ClientGetControlUnit(UnitGetClient((UNIT*)pArg1), 0) : pArg1;
-    void* pLocal3 = INVENTORY_GetFirstCorpse((D2InventoryStrc*)UnitGetInventoryEx((UNIT*)((Object_1409F4B40*)pLocal2), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xD76));
+    void* pLocal3 = INVENTORY_GetFirstCorpse((D2InventoryStrc*)UNITS_GetInventory((UNIT*)((Object_1409F4B40*)pLocal2), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xD76));
     Object_140C664A0_1 tLocal9;
     for (; pLocal3; pLocal3 = sub_0000000140A72870((D2CorpseStrc*)((Object_140A72870*)pLocal3)))
     {
         int nLocal4 = sub_0000000140A728E0((D2CorpseStrc*)pLocal3);
         void* pLocal5 = SUNIT_GetGameFromUnit((UNIT*)pArg1);
         void* pLocal6 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pLocal5), 0, nLocal4);
-        if (pLocal6 && UnitGetInventoryEx((UNIT*)((Object_1409F4B40*)pLocal6), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xD79))
+        if (pLocal6 && UNITS_GetInventory((UNIT*)((Object_1409F4B40*)pLocal6), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xD79))
         {
-            void* pLocal7 = INVENTORY_GetFirstItem((D2InventoryStrc const*)UnitGetInventoryEx((UNIT*)((Object_1409F4B40*)pLocal6), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xD7A));
+            void* pLocal7 = INVENTORY_GetFirstItem((D2InventoryStrc const*)UNITS_GetInventory((UNIT*)((Object_1409F4B40*)pLocal6), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xD7A));
             for (; pLocal7; pLocal7 = ItemGetNextItem((UNIT*)pLocal7))
             {
                 void* pLocal8 = (void*)nLocal1;
@@ -2823,7 +2823,7 @@ bool sub_0000000140C664A0(void* pArg1, void* pArg2, void* pArg3, void* pArg4, vo
     }
     void* pLocal10 = GetData(&tLocal9);
     void* pLocal11 = SUNIT_GetGameFromUnit((UNIT*)pArg1);
-    void* pLocal12 = UnitGetInventoryEx((UNIT*)((Object_1409F4B40*)pArg1), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xD7D);
+    void* pLocal12 = UNITS_GetInventory((UNIT*)((Object_1409F4B40*)pArg1), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xD7D);
     Object_140C664A0_2 tLocal13;
     sub_0000000140C67CE0(&tLocal13, pArg1, pLocal12, (D2GameStrc*)pLocal11, pLocal10, nLocal1);
     if (!sub_0000000140C74DB0((Object_140C74DB0*)(&tLocal13)))
@@ -2917,17 +2917,17 @@ bool ITEMMODE_MoveItems(UNIT* hPlayer, D2ItemSpotStrc* aFrom, D2ItemSpotStrc* aT
     unsigned long long nCorpseItems = 0;
     UNIT* hOwner = StatsGetState(hPlayer, 7) ? ClientGetControlUnit(UnitGetClient(hPlayer), 0) : hPlayer;
 #line 3514 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
-    for (D2CorpseStrc* ptCorpse = INVENTORY_GetFirstCorpse((D2InventoryStrc*)(UnitGetInventoryEx(hOwner, __FILE__, __LINE__))); ptCorpse; ptCorpse = sub_0000000140A72870(ptCorpse))
+    for (D2CorpseStrc* ptCorpse = INVENTORY_GetFirstCorpse((D2InventoryStrc*)(UNITS_GetInventory(hOwner, __FILE__, __LINE__))); ptCorpse; ptCorpse = sub_0000000140A72870(ptCorpse))
     {
         UNIT* hCorpse = SUNIT_GetServerUnit(SUNIT_GetGameFromUnit(hPlayer), 0, sub_0000000140A728E0(ptCorpse));
 #line 3517 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
-        if (hCorpse && UnitGetInventoryEx(hCorpse, __FILE__, __LINE__))
+        if (hCorpse && UNITS_GetInventory(hCorpse, __FILE__, __LINE__))
 #line 3518 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
-            for (UNIT* hItem = INVENTORY_GetFirstItem((const D2InventoryStrc*)(UnitGetInventoryEx(hCorpse, __FILE__, __LINE__))); hItem; hItem = ItemGetNextItem(hItem))
+            for (UNIT* hItem = INVENTORY_GetFirstItem((const D2InventoryStrc*)(UNITS_GetInventory(hCorpse, __FILE__, __LINE__))); hItem; hItem = ItemGetNextItem(hItem))
                 tCorpseItems[nCorpseItems++] = hItem;
     }
 #line 3521 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
-    D2FoundMoverStrc tFound = ((D2FoundMoverStrc(*)(UNIT*, void*, D2GameStrc*, UNIT**, unsigned long long))sub_0000000140C67CE0)(hPlayer, UnitGetInventoryEx(hPlayer, __FILE__, __LINE__), SUNIT_GetGameFromUnit(hPlayer), tCorpseItems.GetData(), nCorpseItems);
+    D2FoundMoverStrc tFound = ((D2FoundMoverStrc(*)(UNIT*, void*, D2GameStrc*, UNIT**, unsigned long long))sub_0000000140C67CE0)(hPlayer, UNITS_GetInventory(hPlayer, __FILE__, __LINE__), SUNIT_GetGameFromUnit(hPlayer), tCorpseItems.GetData(), nCorpseItems);
     if (!tFound.IsFound())
         return false;
     D2ItemMoverStrc& tHeld = tFound.Get();
@@ -2981,16 +2981,16 @@ bool ITEMMODE_EquipCursorItem(void* pArg1, void* pArg2, void* pArg3, void* pArg4
 {
     unsigned long long nLocal1 = 0;
     void* pLocal2 = StatsGetState((UNIT*)pArg1, 7) ? (void*)ClientGetControlUnit(UnitGetClient((UNIT*)pArg1), 0) : pArg1;
-    void* pLocal3 = INVENTORY_GetFirstCorpse((D2InventoryStrc*)UnitGetInventoryEx((UNIT*)((Object_1409F4B40*)pLocal2), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x550));
+    void* pLocal3 = INVENTORY_GetFirstCorpse((D2InventoryStrc*)UNITS_GetInventory((UNIT*)((Object_1409F4B40*)pLocal2), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x550));
     Object_140C67340_1 tLocal9;
     for (; pLocal3; pLocal3 = sub_0000000140A72870((D2CorpseStrc*)((Object_140A72870*)pLocal3)))
     {
         int nLocal4 = sub_0000000140A728E0((D2CorpseStrc*)pLocal3);
         void* pLocal5 = SUNIT_GetGameFromUnit((UNIT*)pArg1);
         void* pLocal6 = SUNIT_GetServerUnit((D2GameStrc*)((Object_140C9ED20*)pLocal5), 0, nLocal4);
-        if (pLocal6 && UnitGetInventoryEx((UNIT*)((Object_1409F4B40*)pLocal6), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x553))
+        if (pLocal6 && UNITS_GetInventory((UNIT*)((Object_1409F4B40*)pLocal6), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x553))
         {
-            void* pLocal7 = INVENTORY_GetFirstItem((D2InventoryStrc const*)UnitGetInventoryEx((UNIT*)((Object_1409F4B40*)pLocal6), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x554));
+            void* pLocal7 = INVENTORY_GetFirstItem((D2InventoryStrc const*)UNITS_GetInventory((UNIT*)((Object_1409F4B40*)pLocal6), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x554));
             for (; pLocal7; pLocal7 = ItemGetNextItem((UNIT*)pLocal7))
             {
                 void* pLocal8 = (void*)nLocal1;
@@ -3001,7 +3001,7 @@ bool ITEMMODE_EquipCursorItem(void* pArg1, void* pArg2, void* pArg3, void* pArg4
     }
     void* pLocal10 = GetData(&tLocal9);
     void* pLocal11 = SUNIT_GetGameFromUnit((UNIT*)pArg1);
-    void* pLocal12 = UnitGetInventoryEx((UNIT*)((Object_1409F4B40*)pArg1), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x557);
+    void* pLocal12 = UNITS_GetInventory((UNIT*)((Object_1409F4B40*)pArg1), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x557);
     Object_140C67340_2 tLocal13;
     ((void(*)(void*, void*, void*, void*, void*, void*))sub_0000000140C67CE0)(&tLocal13, pArg1, pLocal12, pLocal11, pLocal10, (void*)nLocal1);
     if (!sub_0000000140C74DB0((Object_140C74DB0*)(&tLocal13)))
@@ -3932,7 +3932,7 @@ void* AdvancedStashGetItem(UNIT* proxy, int nArg2)
 {
 #line 3582 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
     D2_ASSERT(StatsGetState(proxy, UNIT_STATE_ADVANCEDSTASH));
-    D2InventoryStrc* pLocal1 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(proxy, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xE00);
+    D2InventoryStrc* pLocal1 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(proxy, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xE00);
     for (UNIT* pLocal2 = INVENTORY_GetFirstItem((D2InventoryStrc const*)pLocal1); pLocal2; pLocal2 = (UNIT*)((void*(*)(UNIT*))ItemGetNextItem)(pLocal2))
     {
         if (nArg2 == UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xE03))
@@ -4000,7 +4000,7 @@ bool sub_0000000140C6BD10(UNIT* proxy, UNIT* pArg2)
 #line 3653 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
     if (!BC_VERIFIED(((void*(*)(void*, int))AdvancedStashGetItem)(proxy, itemClass) == NULL, "AdvancedStashGetItem(proxy, itemClass) == NULL"))
         return false;
-    D2InventoryStrc* pLocal2 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(proxy, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xE49);
+    D2InventoryStrc* pLocal2 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(proxy, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xE49);
     ((int(*)(void*, void*, int))Inventory_RemoveItem)(pLocal2, pArg2, 0);
     ItemSetInvPage(pArg2, 4);
     return true;
@@ -4058,7 +4058,7 @@ void* UnitGetAdvancedStashProxy(UNIT* playerUnit)
     D2_ASSERT(playerUnit);
     if (!playerUnit)
         return nullptr;
-    D2InventoryStrc* pLocal1 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(playerUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xE9F);
+    D2InventoryStrc* pLocal1 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(playerUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xE9F);
     for (Object_140A6B1B0* pLocal2 = (Object_140A6B1B0*)sub_0000000140A6AB50(pLocal1); pLocal2; pLocal2 = (Object_140A6B1B0*)sub_0000000140A6AB70(pLocal2))
     {
         if (SharedInventoryIsAdvancedTab(pLocal2) && !sub_0000000140A6AC30(pLocal2))
@@ -4078,7 +4078,7 @@ void* UnitGetAdvancedStashPrevSeasonProxy(UNIT* playerUnit)
     D2_ASSERT(playerUnit);
     if (!playerUnit)
         return nullptr;
-    D2InventoryStrc* pLocal1 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(playerUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xEBC);
+    D2InventoryStrc* pLocal1 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(playerUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xEBC);
     for (Object_140A6B1B0* pLocal2 = (Object_140A6B1B0*)sub_0000000140A6AB50(pLocal1); pLocal2; pLocal2 = (Object_140A6B1B0*)sub_0000000140A6AB70(pLocal2))
     {
         if (SharedInventoryIsAdvancedTab(pLocal2) && sub_0000000140A6AC30(pLocal2))
@@ -4266,7 +4266,7 @@ void sITEMSAddStatsList(unsigned char nArg1, UNIT* pArg2, UNIT* pArg3, int nArg4
     UNIT* pLocal6 = nullptr;
     D2InventoryStrc* pLocal7 = nullptr;
     if (nLocal5 == 0)
-        pLocal7 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 710);
+        pLocal7 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 710);
     if (nLocal5 == 1)
         pLocal7 = sub_0000000140ADD250(pArg3);
     if (pLocal7)
@@ -4299,7 +4299,7 @@ static void sub_0000000140C6CD00(UNIT* pArg1, UNIT** pArg2, UNIT** pArg3)
 {
     *pArg3 = nullptr;
     *pArg2 = nullptr;
-    D2InventoryStrc* pLocal1 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 781);
+    D2InventoryStrc* pLocal1 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 781);
     if (!pLocal1)
         return;
     *pArg2 = (UNIT*)INVENTORY_GetLeftHandWeapon(pLocal1);
@@ -4434,7 +4434,7 @@ static bool sub_0000000140C6D1D0(void* pArg1, UNIT* pArg2, UNIT* pArg3)
 // 0x0000000140C6D490
 static int ITEMMODE_AddScrollToFillableBook(void* pArg1, UNIT* pArg2, void* pArg3)
 {
-    void* pLocal1 = INVENTORY_FindFillableBook(((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x48D), pArg3, nullptr);
+    void* pLocal1 = INVENTORY_FindFillableBook(((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x48D), pArg3, nullptr);
     if (pLocal1)
     {
         ((void(*)(void*, int, int, unsigned short))sub_0000000140912830)(pLocal1, 70, 1, 0);
@@ -4449,7 +4449,7 @@ static int ITEMMODE_AddScrollToFillableBook(void* pArg1, UNIT* pArg2, void* pArg
 // 0x0000000140C6D580
 static int sub_0000000140C6D580(void* pArg1, UNIT* pArg2, UNIT* pArg3)
 {
-    UNIT* pLocal1 = (UNIT*)INVENTORY_FindFillableBook(((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x49C), pArg3, nullptr);
+    UNIT* pLocal1 = (UNIT*)INVENTORY_FindFillableBook(((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x49C), pArg3, nullptr);
     if (pLocal1)
     {
         int nLocal2 = StatsGetCurrentStat(pArg3, 70, 0);
@@ -4485,7 +4485,7 @@ static unsigned char ITEMMODE_PickupStackable(D2GameStrc* pArg1, UNIT* pArg2, UN
 // 0x0000000140C6D800
 static void ITEMMODE_DetachItemAndUpdate(D2GameStrc* pGame, UNIT* pUnit, UNIT* pItem)
 {
-    D2InventoryStrc* pInventory = UnitGetInventoryEx(pUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 1418);
+    D2InventoryStrc* pInventory = UNITS_GetInventory(pUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 1418);
     INVENTORY_UpdateWeaponGUIDOnRemoval(pInventory, pItem);
     if (UNITS_GetAnimOrSeqMode(pItem) == 1)
     {
@@ -4496,7 +4496,7 @@ static void ITEMMODE_DetachItemAndUpdate(D2GameStrc* pGame, UNIT* pUnit, UNIT* p
 // 0x0000000140C6D880
 static void ITEMMODE_UpdateEquippedItemStats(void* pArg1, UNIT* pArg2, UNIT* pArg3)
 {
-    D2InventoryStrc* pLocal1 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x59A);
+    D2InventoryStrc* pLocal1 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x59A);
     if (!pLocal1)
         return;
     unsigned char nLocal2 = ItemGetBodyLoc(pArg3);
@@ -4519,7 +4519,7 @@ int sub_0000000140C6D960(UNIT* pArg1, UNIT* pArg2)
     int nLocal1 = sub_0000000140A42910(pArg2, pArg1, 0, nullptr, nullptr, nullptr, 0);
     if (nLocal1 != 0 && sub_0000000140A45FC0(pArg2))
     {
-        D2InventoryStrc* pLocal2 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x616);
+        D2InventoryStrc* pLocal2 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x616);
         UNIT* pLocal3 = (UNIT*)sub_0000000140A6C8B0(pLocal2, 4);
         if (pLocal3 == pArg2)
             pLocal3 = (UNIT*)sub_0000000140A6C8B0(pLocal2, 5);
@@ -4597,10 +4597,10 @@ void GAME_ProcessItemMode(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
         return;
     Object_140C63070 tLocal1;
     ITEMMODE_SaveEquipmentRefreshState(pArg2, &tLocal1);
-    UNIT* pLocal2 = (UNIT*)((void*(*)(Object_140A6CA10*))INVENTORY_GetLeftHandWeapon)((Object_140A6CA10*)((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x67D));
+    UNIT* pLocal2 = (UNIT*)((void*(*)(Object_140A6CA10*))INVENTORY_GetLeftHandWeapon)((Object_140A6CA10*)((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x67D));
 #line 1664 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
     D2_ASSERT_TEXT(sub_0000000140C74CA0(&((D2GameStrc_in6DD00*)pArg1)->n1A900), "ptGame->savedActiveItemAuras.empty()");
-    D2InventoryStrc* pLocal3 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x682);
+    D2InventoryStrc* pLocal3 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x682);
     if (!pLocal3)
         return;
     UNIT* pLocal4 = INVENTORY_GetFirstItem((D2InventoryStrc const*)pLocal3);
@@ -5038,13 +5038,13 @@ static void* sub_0000000140C733C0(Object_140C733C0* pArg1, void* pArg2)
     if (sub_0000000140A45FC0(*pArg1->p00))
     {
         void* pLocal2 = *pArg1->p00;
-        D2InventoryStrc* pLocal3 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(*pArg1->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x469);
+        D2InventoryStrc* pLocal3 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(*pArg1->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x469);
         pLocal1 = InventoryFindStackable(pLocal3, pLocal2, pArg2);
         if (pLocal1)
             return pLocal1;
     }
     void* pLocal4 = *pArg1->p00;
-    D2InventoryStrc* pLocal5 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(*pArg1->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x46B);
+    D2InventoryStrc* pLocal5 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(*pArg1->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x46B);
     return INVENTORY_FindBackPackItemForStack(pLocal5, pLocal4, pArg2);
 }
 

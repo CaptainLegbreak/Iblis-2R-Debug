@@ -29,7 +29,7 @@ struct D2MissileLinkStrc
 };
 struct D2LinkCollideStrc
 {
-    int nMask;                              // 0x00
+    int nSize;                              // 0x00
     int nCollision;                         // 0x04
     int n08;                                // 0x08
 
@@ -86,7 +86,7 @@ void MISSMODE_ForEachUnitOnMissileLink(D2GameStrc* ptGame, UNIT* hMissile, UNIT*
     D2LinkCollideStrc tCollide;
     tCollide.nCollision = 0;
     tCollide.n08 = 0x180;
-    tCollide.nMask = sub_0000000140AF4AB0(hMissile, SUNIT_GetOwner(ptGame, hMissile));
+    tCollide.nSize = sub_0000000140AF4AB0(hMissile, SUNIT_GetOwner(ptGame, hMissile));
     D2UnitListStrc tUnits;
     D2AddToListStrc tAdd(tUnits);
     sub_00000001409EB3D0(ptGame->gameVersion, hMissile, tOther.nX, tOther.nY, &tCollide, tAdd);

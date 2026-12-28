@@ -37,7 +37,6 @@ struct D2HoverTextStrc;
 struct D2ModeChangeStrc;
 struct D2MonStatsTxt;
 struct D2MonsterInitStrc;
-struct D2MonsterModeEvent;
 struct D2SkillStrc;
 struct D2StatListStrc;
 struct D2SuperUniqueTreasureStrc;
@@ -211,7 +210,7 @@ struct D2MonStatsTxt
     unsigned char nTreasureQuestStep;       // 0xF1
     char _unk0xF2[0x3];
     unsigned char anBlock[3];               // 0xF5
-    char _unk0xF8[0x4];
+    int _unk0xF8;
     short awLevel[3];                       // 0xFC
     char _unk0x102[0x4E];
     unsigned char anElementMode[3];         // 0x150
@@ -250,12 +249,6 @@ struct D2MonsterInitStrc
     int nMaximumElement;                    // 0x30
     int nElementLength;                     // 0x34
 };
-struct D2MonsterModeEvent
-{
-    void* _unk0x00[2];
-    UNIT* pOwner;                           // 0x10
-    void* _unk0x18[3];
-};
 struct D2SuperUniqueTreasureStrc
 {
     unsigned short awTreasure[2];           // 0x00
@@ -264,9 +257,9 @@ struct D2SuperUniquesTxt
 {
     char _unk0x00[0x8];
     int nClassId;                           // 0x08
-    char _unk0x0C[0x4];
+    int _unk0x0C;
     int anUMods[3];                         // 0x10
-    char _unk0x1C[0x4];
+    int _unk0x1C;
     int nMinGroup;                          // 0x20
     int nMaxGroup;                          // 0x24
     unsigned char bAutoPosition;            // 0x28
@@ -1424,7 +1417,7 @@ static void MONSTERMODE_FireMissileVolley(Object_140C191D0* pArg1, void* pArg2, 
 static void sub_0000000140C19500(UNIT* pArg1, int nArg2)
 {
     Object_140C19500* pLocal1 = (Object_140C19500*)MONSTERMODE_GetCallbackTableRecord(pArg1, nArg2);
-    if (pLocal1->p08 == (void*)MONSTERMODE_UpdateAttackOrSkill)
+    if (pLocal1->p08 == (void*)((int(*)(void*, void*, int, int))MONSTERMODE_UpdateAttackOrSkill))
     {
         D2SkillStrc* pLocal2 = UNITS_GetUsedSkill(pArg1);
         Object_140C19500_1* pLocal3 = pLocal2 ? (Object_140C19500_1*)SKILLS_GetSkillsTxtRecordFromSkill(pLocal2) : nullptr;

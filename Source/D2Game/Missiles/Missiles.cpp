@@ -112,13 +112,13 @@ struct D2MissilesTxt
     int dwHitPar[2];                        // 0x70
     char _unk0x78[0x24];
     int n9C[1];                             // 0x9C
-    char _unk0xA0[0x4];
+    int _unk0xA0;
     int dwCalc[1];                          // 0xA4
-    char _unk0xA8[0x4];
+    int _unk0xA8;
     int dwSubCalc[1];                       // 0xAC
-    char _unk0xB0[0x4];
+    int _unk0xB0;
     int dwB4[1];                            // 0xB4
-    char _unk0xB8[0x4];
+    int _unk0xB8;
     int dwRangeCalc;                        // 0xBC
     unsigned char nVelocity;                // 0xC0
     unsigned char nVelocityPerLevel;        // 0xC1
@@ -142,7 +142,7 @@ struct D2MissilesTxt
     unsigned char nNextDelay;               // 0x1B1
     char _unk0x1B2[0xE];
     int n1C0;                               // 0x1C0
-    char _unk0x1C4[0x4];
+    int _unk0x1C4;
     int dwHoming;                           // 0x1C8
 };
 struct D2StatEx

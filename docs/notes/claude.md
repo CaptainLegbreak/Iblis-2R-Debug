@@ -227,3 +227,13 @@
 - 0x140C6C240 is only equal in C++17 when the result is a union of bool and byte. The union is a guess that fits, not something the program shows.
 - 0x140D8B500 moves a D2DesecratedDataStrc. Its old name, a tree node's constructor, came from a function with the same code. names.csv still has it.
 - bcStrCopy has Blizzard's own prototype (char*, unsigned __int64, const char*) in D2Common/Inlines.h.
+
+## D2Game: Unit and Ai (27 Dec 2026)
+
+- 20 files, 913 functions, all equal to Debug from their file; 401 give ReleaseAssert's code too (313 from single sources). D2Game so far: 44 files, 2,000 functions, 809.
+- D2MonsterModeEvent is shared now (D2R/Game.h). MONSTERMODE_GetModeChangeInfo clears and fills it.
+- C++17 keeps f()'s value aside in `x |= f()`; `x = x | f()` doesn't (0x140C27ED0).
+- `goto` to a labelled `default:` was code after the switch, with `return` where the source had `break` (0x140EC3080, 0x140EDE270).
+- Writing 1 to a slot of a local struct, calling a function on it and returning the slot is `return 1;` with an object whose destructor runs (0x140DF63C0). Look for more of these.
+- A ternary passed as an argument of a call inside a comparison was an if/else into a local (0x140C29270).
+- 0x140F05E70's source had called a list class UNIT. It is D2PetEntriesStrc in the file.

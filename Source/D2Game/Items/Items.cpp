@@ -214,7 +214,7 @@ struct D2ItemCreateStrc
     void* pSeed;                            // 0x08
     D2GameStrc* ptGame;                     // 0x10
     int nItemLevel;                         // 0x18
-    char _unk0x1C[0x4];
+    int _unk0x1C;
     int nItemId;                            // 0x20
     int nMode;                              // 0x24
     int nX;                                 // 0x28
@@ -244,7 +244,7 @@ struct D2ItemDropStrc
     D2SeedStrc* pSeed;                      // 0x08
     D2GameStrc* pGame;                      // 0x10
     int nItemLvl;                           // 0x18
-    char _unk0x1C[0x4];
+    int _unk0x1C;
     int nId;                                // 0x20
     int nSpawnType;                         // 0x24
     int nX;                                 // 0x28
@@ -289,14 +289,14 @@ struct D2ItemsTxt
     char _unk0x84[0x50];
     int nD4;                                // 0xD4
     unsigned int nD8;                       // 0xD8
-    char _unk0xDC[0x4];
+    int _unk0xDC;
     int nE0;                                // 0xE0
     int nE4;                                // 0xE4
     char _unk0xE8[0x10];
     int nF8;                                // 0xF8
     char _unk0xFC[0x2];
     unsigned short nVersion;                // 0xFE
-    char _unk0x100[0x4];
+    int _unk0x100;
     int n104;                               // 0x104
     char _unk0x108[0x5];
     unsigned char n10D;                     // 0x10D
@@ -410,7 +410,7 @@ struct D2TreasureClassStrc
     int nProb;                              // 0x14
     int nPicks;                             // 0x18
     int nNoDrop;                            // 0x1C
-    char _unk0x20[0x4];
+    int _unk0x20;
     unsigned char nFlags;                   // 0x24
     D2MagicFindStrc tMagicFind;             // 0x26
     char _unk0x32[0x6];
@@ -1874,7 +1874,7 @@ void sub_0000000140C085E0(Object_140C085E0* pArg1)
 // 0x0000000140C086C0
 int sub_0000000140C086C0(void* pArg1, void* pArg2, void* pArg3, Object_140C086C0* pArg4)
 {
-    void* pLocal1 = pArg3 ? pArg3 : UnitGetInventoryEx((UNIT*)((Object_1409F4B40*)pArg1), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0xC33);
+    void* pLocal1 = pArg3 ? pArg3 : UNITS_GetInventory((UNIT*)((Object_1409F4B40*)pArg1), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0xC33);
     unsigned int nLocal2 = sub_0000000140C10750(pLocal1, pArg2);
     if (pArg4)
     {
@@ -1887,7 +1887,7 @@ int sub_0000000140C086C0(void* pArg1, void* pArg2, void* pArg3, Object_140C086C0
 void* sub_0000000140C08760(D2GameStrc* pArg1, void* pArg2, int nArg3)
 {
     unsigned char nLocal1 = pArg1->bDifficultyLevel;
-    void* pLocal2 = UnitGetInventoryEx((UNIT*)((Object_1409F4B40*)pArg2), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0xC9D);
+    void* pLocal2 = UNITS_GetInventory((UNIT*)((Object_1409F4B40*)pArg2), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0xC9D);
     return sub_0000000140C087C0((D2InventoryStrc*)pLocal2, nArg3, nLocal1);
 }
 
@@ -1927,7 +1927,7 @@ void* sub_0000000140C089B0(UNIT* hUnit, int nArg2)
     D2_ASSERT(hUnit);
     if (!hUnit)
         return nullptr;
-    D2InventoryStrc* pLocal1 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0xC57);
+    D2InventoryStrc* pLocal1 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0xC57);
     if (!pLocal1)
         return nullptr;
     UNIT* pLocal2 = ((UNIT*(*)(void*))INVENTORYGetHandItem)(pLocal1);
@@ -4030,7 +4030,7 @@ static void ITEMS_RemoveItemFromInventory(D2InventoryStrc* pArg1, UNIT* hItem)
 static void ITEMS_PlayerIterateCallback_RemoveItem(void* pArg1, void* pArg2, void* pArg3)
 {
     void* pLocal1 = pArg3;
-    void* pLocal2 = UnitGetInventoryEx((UNIT*)((Object_1409F4B40*)pArg2), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0xBFA);
+    void* pLocal2 = UNITS_GetInventory((UNIT*)((Object_1409F4B40*)pArg2), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0xBFA);
     ITEMS_RemoveItemFromInventory((D2InventoryStrc*)pLocal2, (UNIT*)pLocal1);
 }
 

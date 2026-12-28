@@ -135,7 +135,7 @@ int RoomGetLevelID(void*);   // 0x000000014090C630
 D2DrlgRoomStrc* sub_000000014090E3B0(ROOM*);   // 0x000000014090E3B0
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(UNIT*, int);   // 0x0000000140911C30
 void* sub_0000000140911E50(void*, void*, int);   // 0x0000000140911E50
-int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
+int StatsGetCurrentStat(UNIT*, int, unsigned short = 0);   // 0x0000000140912380
 D2StatListStrc* sub_0000000140912C50(UNIT*, int);   // 0x0000000140912C50
 int sub_0000000140914A00(D2StatListStrc*);   // 0x0000000140914A00
 int sub_0000000140914D20(sub_0000000140914D20_Object*);   // 0x0000000140914D20
@@ -154,7 +154,7 @@ int sub_00000001409E9F30(Object_1409E9F30*);   // 0x00000001409E9F30
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 D2DynamicPathStrc* UnitGetPath(UNIT*);   // 0x00000001409F41F0
-D2InventoryStrc* UnitGetInventoryEx(UNIT*, const char*, int);   // 0x00000001409F4B40
+D2InventoryStrc* UNITS_GetInventory(UNIT*, const char*, int);   // 0x00000001409F4B40
 int sub_0000000140A0D6C0(unsigned char, int);   // 0x0000000140A0D6C0
 int sub_0000000140A0D700(unsigned char, int);   // 0x0000000140A0D700
 void* sub_0000000140A0D9D0(Object_140A0D9D0_1*, unsigned char, int);   // 0x0000000140A0D9D0

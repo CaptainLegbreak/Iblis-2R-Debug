@@ -98,7 +98,7 @@ struct D2MonStatsTxt
     unsigned char nTreasureQuestStep;       // 0xF1
     char _unk0xF2[0x3];
     unsigned char anBlock[3];               // 0xF5
-    char _unk0xF8[0x4];
+    int _unk0xF8;
     short awLevel[3];                       // 0xFC
     char _unk0x102[0x4E];
     unsigned char anElementMode[3];         // 0x150

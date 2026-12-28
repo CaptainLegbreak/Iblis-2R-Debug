@@ -140,7 +140,7 @@ static bool sub_0000000140DDB6A0(Object_140DDB6A0_1* pArg1, void* pArg2);
 // 0x0000000140DD9710
 void sub_0000000140DD9710(void* pArg1, void* pArg2)
 {
-    void* pLocal1 = UnitGetInventoryEx((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Inventory\\InvMode.cpp", 366);
+    void* pLocal1 = UNITS_GetInventory((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Inventory\\InvMode.cpp", 366);
     if (pLocal1)
     {
         UNITS_RefreshInventory(pArg2, 0);
@@ -298,7 +298,7 @@ static int INVMODE_SendItemToClient(UNIT* pArg1, UNIT* pArg2, void* pArg3, D2Cli
     bool nLocal6 = sub_0000000140C9E770(pArg1) && ITEMSIsA(pArg2, 13) && !UnitGetMode((UNIT const*)pArg2) && !ItemGetInvPage(pArg2);
     bool nLocal7 = ((void*)pArg1) == pLocal3;
     int nLocal8;
-    if (StatsGetState(pArg1, 186) && pLocal3 && INVENTORYGetLinkUnitId((Object_140A70680*)UnitGetInventoryEx((Object_1409F4B40*)pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Inventory\\InvMode.cpp", 46)) == UnitGetIdEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Inventory\\InvMode.cpp", 46))
+    if (StatsGetState(pArg1, 186) && pLocal3 && INVENTORYGetLinkUnitId((Object_140A70680*)UNITS_GetInventory((Object_1409F4B40*)pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Inventory\\InvMode.cpp", 46)) == UnitGetIdEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Inventory\\InvMode.cpp", 46))
     {
         nLocal8 = 1;
     }

@@ -57,6 +57,7 @@ struct D2ItemDataStrc;
 struct D2LayerStatStrc;
 struct D2LevelsTxt;
 struct D2LinkCollideStrc;
+struct D2LinkCollideStrc_in46430;
 struct D2LinkFiredStrc;
 struct D2LinkHitStrc;
 struct D2LinkUnitStrc;
@@ -659,7 +660,7 @@ struct D2ItemCreateStrc
     ROOM* hRoom;                            // 0x30
     short nInitFlags;                       // 0x38
     unsigned short wItemFormat;             // 0x3A
-    char _unk0x3C[0x4];
+    int _unk0x3C;
     int nQuality;                           // 0x40
     char _unk0x44[0x84];
 };
@@ -675,11 +676,19 @@ struct D2LevelsTxt
 };
 struct D2LinkCollideStrc
 {
-    int nMask;                              // 0x00
+    int nSize;                              // 0x00
     int nCollision;                         // 0x04
     int n08;                                // 0x08
 
     D2LinkCollideStrc();   // 0x0000000140C507A0
+};
+struct D2LinkCollideStrc_in46430
+{
+    int nMask;                              // 0x00
+    int nCollision;                         // 0x04
+    int n08;                                // 0x08
+
+    D2LinkCollideStrc_in46430();   // 0x0000000140C507A0
 };
 struct D2LinkFiredStrc
 {
@@ -800,7 +809,7 @@ struct D2MissileStrc_in33640
     int n28;                                // 0x28
     int nDX;                                // 0x2C
     int nDY;                                // 0x30
-    char _unk0x34[0x4];
+    int _unk0x34;
     int n38;                                // 0x38
     int n3C;                                // 0x3C
     int n40;                                // 0x40
@@ -809,7 +818,7 @@ struct D2MissileStrc_in33640
     int n5C;                                // 0x5C
     char _unk0x60[0x8];
     int n68;                                // 0x68
-    char _unk0x6C[0x4];
+    int _unk0x6C;
     int n70;                                // 0x70
     char _unk0x74[0x2C];
 };
@@ -824,7 +833,7 @@ struct D2MissileStrc_in33BE0
     int n28;                                // 0x28
     int nDX;                                // 0x2C
     int nDY;                                // 0x30
-    char _unk0x34[0x4];
+    int _unk0x34;
     int n38;                                // 0x38
     int n3C;                                // 0x3C
     int n40;                                // 0x40
@@ -833,7 +842,7 @@ struct D2MissileStrc_in33BE0
     int n5C;                                // 0x5C
     char _unk0x60[0x8];
     int n68;                                // 0x68
-    char _unk0x6C[0x4];
+    int _unk0x6C;
     int n70;                                // 0x70
     char _unk0x74[0x2C];
 };
@@ -848,7 +857,7 @@ struct D2MissileStrc_in38120
     int n28;                                // 0x28
     int nDX;                                // 0x2C
     int nDY;                                // 0x30
-    char _unk0x34[0x4];
+    int _unk0x34;
     int n38;                                // 0x38
     int n3C;                                // 0x3C
     int n40;                                // 0x40
@@ -857,7 +866,7 @@ struct D2MissileStrc_in38120
     int n5C;                                // 0x5C
     char _unk0x60[0x8];
     int n68;                                // 0x68
-    char _unk0x6C[0x4];
+    int _unk0x6C;
     int n70;                                // 0x70
     char _unk0x74[0x2C];
 };
@@ -872,7 +881,7 @@ struct D2MissileStrc_in384C0
     int n28;                                // 0x28
     int nDX;                                // 0x2C
     int nDY;                                // 0x30
-    char _unk0x34[0x4];
+    int _unk0x34;
     int n38;                                // 0x38
     int n3C;                                // 0x3C
     int n40;                                // 0x40
@@ -881,7 +890,7 @@ struct D2MissileStrc_in384C0
     int n5C;                                // 0x5C
     char _unk0x60[0x8];
     int n68;                                // 0x68
-    char _unk0x6C[0x4];
+    int _unk0x6C;
     int n70;                                // 0x70
     char _unk0x74[0x2C];
 };
@@ -896,7 +905,7 @@ struct D2MissileStrc_in3F450
     int n28;                                // 0x28
     int nDX;                                // 0x2C
     int nDY;                                // 0x30
-    char _unk0x34[0x4];
+    int _unk0x34;
     int n38;                                // 0x38
     int n3C;                                // 0x3C
     int n40;                                // 0x40
@@ -905,7 +914,7 @@ struct D2MissileStrc_in3F450
     int n5C;                                // 0x5C
     char _unk0x60[0x8];
     int n68;                                // 0x68
-    char _unk0x6C[0x4];
+    int _unk0x6C;
     int n70;                                // 0x70
     char _unk0x74[0x2C];
 };
@@ -920,7 +929,7 @@ struct D2MissileStrc_in41380
     int n28;                                // 0x28
     int nDX;                                // 0x2C
     int nDY;                                // 0x30
-    char _unk0x34[0x4];
+    int _unk0x34;
     int n38;                                // 0x38
     int n3C;                                // 0x3C
     int n40;                                // 0x40
@@ -929,7 +938,7 @@ struct D2MissileStrc_in41380
     int n5C;                                // 0x5C
     char _unk0x60[0x8];
     int n68;                                // 0x68
-    char _unk0x6C[0x4];
+    int _unk0x6C;
     int n70;                                // 0x70
     char _unk0x74[0x2C];
 };
@@ -949,13 +958,13 @@ struct D2MissilesTxt
     int dwHitPar[2];                        // 0x70
     char _unk0x78[0x24];
     int n9C[1];                             // 0x9C
-    char _unk0xA0[0x4];
+    int _unk0xA0;
     int dwCalc[1];                          // 0xA4
-    char _unk0xA8[0x4];
+    int _unk0xA8;
     int dwSubCalc[1];                       // 0xAC
-    char _unk0xB0[0x4];
+    int _unk0xB0;
     int dwB4[1];                            // 0xB4
-    char _unk0xB8[0x4];
+    int _unk0xB8;
     int dwRangeCalc;                        // 0xBC
     unsigned char nVelocity;                // 0xC0
     unsigned char nVelocityPerLevel;        // 0xC1
@@ -979,7 +988,7 @@ struct D2MissilesTxt
     unsigned char nNextDelay;               // 0x1B1
     char _unk0x1B2[0xE];
     int n1C0;                               // 0x1C0
-    char _unk0x1C4[0x4];
+    int _unk0x1C4;
     int dwHoming;                           // 0x1C8
 };
 struct D2MissilesTxt_in451B0
@@ -4208,7 +4217,7 @@ static void MISSMODE_ForEachUnitOnMissileLink(D2GameStrc* ptGame, UNIT* hMissile
     D2LinkCollideStrc tCollide;
     tCollide.nCollision = 0;
     tCollide.n08 = 0x180;
-    tCollide.nMask = sub_0000000140AF4AB0(hMissile, SUNIT_GetOwner(ptGame, hMissile));
+    tCollide.nSize = sub_0000000140AF4AB0(hMissile, SUNIT_GetOwner(ptGame, hMissile));
     D2UnitListStrc tUnits;
     D2AddToListStrc tAdd(tUnits);
     sub_00000001409EB3D0(ptGame->gameVersion, hMissile, tOther.nX, tOther.nY, &tCollide, tAdd);
@@ -8550,13 +8559,13 @@ int sub_0000000140C43300(D2GameStrc* pArg1, UNIT* pArg2)
     {
         int nLocal2 = UnitGetGameY(pArg2);
         int nLocal3 = UnitGetGameX(pArg2);
-        SKILLS_ApplyAreaEffectAtCoordinates(pArg1, 0x3002, nLocal3, nLocal2, pArg2, 124, 1, (void*)MISSMODE_RadamentDeathAreaEffectCallback);
+        SKILLS_ApplyAreaEffectAtCoordinates(pArg1, 0x3002, nLocal3, nLocal2, pArg2, 124, 1, (void*)((int(*)(Game*, Unit*, Unit*, int))MISSMODE_RadamentDeathAreaEffectCallback));
     }
     else if (nLocal1 == 1)
     {
         int nLocal4 = UnitGetGameY(pArg2);
         int nLocal5 = UnitGetGameX(pArg2);
-        SKILLS_ApplyAreaEffectAtCoordinates(pArg1, 0x3002, nLocal5, nLocal4, pArg2, 124, 1, (void*)MISSMODE_RadamentDeathAreaEffectCallbackFirstFrame);
+        SKILLS_ApplyAreaEffectAtCoordinates(pArg1, 0x3002, nLocal5, nLocal4, pArg2, 124, 1, (void*)((int(*)(Game*, Unit*, Unit*, int))MISSMODE_RadamentDeathAreaEffectCallbackFirstFrame));
     }
     return sub_0000000140C30D70(pArg1, pArg2);
 }
@@ -9337,10 +9346,10 @@ bool MISSMODE_CheckMissileLink(D2GameStrc* ptGame, UNIT* hMissile)
         const int nDelay = 5;
         if (MISSILE_GetRemainingFrames(hMissile) % nDelay == 0)
         {
-            D2LinkCollideStrc tCollide;
+            D2LinkCollideStrc_in46430 tCollide;
             tCollide.nCollision = pLink->wCollision;
             tCollide.nMask = sub_0000000140AF4AB0(hMissile, SUNIT_GetOwner(ptGame, hMissile));
-            bool bClear = sub_00000001409EB2E0(ptGame->gameVersion, hOwnUnit, tOther.nX, tOther.nY, &tCollide, nullptr);
+            bool bClear = sub_00000001409EB2E0(ptGame->gameVersion, hOwnUnit, tOther.nX, tOther.nY, (D2LinkCollideStrc*)(&tCollide), nullptr);
             if (!bClear)
             {
                 sub_0000000140AF4930(hMissile);

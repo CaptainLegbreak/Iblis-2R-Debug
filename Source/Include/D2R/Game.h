@@ -176,3 +176,18 @@ struct D2ClientStrc
     unsigned char n974;                     // 0x974
     int n978;                               // 0x978
 };
+// What a monster is about to do: the mode it changes to, and where or against whom. MONSTERMODE_GetModeChangeInfo (0x140C16DB0) clears and fills it.
+struct D2MonsterModeEvent
+{
+    int nMode;                              // 0x00
+    UNIT* pUnit;                            // 0x08
+    UNIT* pOwner;                           // 0x10
+    int nX;                                 // 0x18
+    int nY;                                 // 0x1C
+    bool b20;                               // 0x20
+    unsigned char nPathType;                // 0x21
+    int n24;                                // 0x24
+    unsigned char n28;                      // 0x28
+    unsigned char n29;                      // 0x29
+    int n2C;                                // 0x2C
+};

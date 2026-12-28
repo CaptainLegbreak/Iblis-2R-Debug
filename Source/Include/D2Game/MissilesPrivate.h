@@ -257,7 +257,7 @@ void DUNGEON_ToggleHasPortalFlag(ROOM*, int);   // 0x000000014090DBA0
 void sub_0000000140910DA0(void*, int, void*, void*);   // 0x0000000140910DA0
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
-int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
+int StatsGetCurrentStat(UNIT*, int, unsigned short = 0);   // 0x0000000140912380
 void* sub_0000000140912480(UNIT*, int, unsigned short);   // 0x0000000140912480
 int sub_0000000140912590(UNIT*, int, unsigned short);   // 0x0000000140912590
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
