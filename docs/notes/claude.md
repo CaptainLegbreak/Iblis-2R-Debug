@@ -297,3 +297,13 @@
 - StringView: 697 calls with a text in D2Client's files. The program stores the temporary's address first, which MSVC does only for a conversion that is written out, not for an implicit one.
 - Private versions `X_in12345` in D2Client: 260 left of 307. All 8,155 functions equal; ReleaseAssert still 1,534 from the files.
 - Not done: the virtual functions. Calls still go through `((Interface_X*)pThis)->vf24()`.
+
+## One assert header, Killshot's reconstruction (28 Dec 2026)
+
+- `bc/assert.h` replaces 26 kinds of hand-written assert macros in the real files: 439 files, 17,347 functions, all equal, ReleaseAssert's counts the same (1,255 / 1,734 / 1,534). About 5,200 asserts.
+- Killshot's `bc_assert.h` gives the record, the detail and `bcDebugArgs`; 15 of its functions and templates were compiled here and have the program's bytes. Its `BC_ASSERT` was a statement and two bytes short: at 21,852
+  places the program has `xor eax, eax` after `int 3`, so the assert is an expression that ends in `false`, as BC_VERIFY is.
+- Blizzard writes BC_ASSERT(expr, "message", value). Our forms still name the reporter by address: every set of argument types is an instance of `bcErrorRecord::operator()`, and the judge has no way to mark an
+  operator or tell instances of a template apart. Teaching it that is the owner's call; then the calls could be written as Blizzard's.
+- 0x140384160 makes a `blz::string_view` (Warcraft III's symbols have the class). Two of D2Game's files still have a private D2StringView.
+- 61 function names of Killshot's third export: refs/ida_names/README.md. 127 sources renamed; 11 Drlg sources include D2Assert.h themselves now.

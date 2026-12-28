@@ -4,7 +4,7 @@
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x00000001437ADD20
-// sub_00000001437ADD20 - 120 bytes
+// bcCreateSemaphore - 120 bytes
 
 // 0x00000001437ADDD0
 // sub_00000001437ADDD0 - 46 bytes

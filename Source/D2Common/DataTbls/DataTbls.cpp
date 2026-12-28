@@ -4554,9 +4554,9 @@ long long sub_00000001409391D0(void* pArg1, void* pArg2)
 // 0x00000001409399D0
 void sub_00000001409399D0(Object_1409399D0* pArg1, unsigned char* pArg2)
 {
-    sub_0000000143777CD0(pArg1);
+    bcDebugArgs::AppendPrefix(pArg1);
     sub_00000001437774D0((void*)(pArg1->n00 + pArg1->n10), (void*)(pArg1->n08 - pArg1->n10), *pArg2);
-    sub_0000000143777E20(pArg1);
+    bcDebugArgs::UpdateStrLen(pArg1);
 }
 
 // 0x000000014093AD90

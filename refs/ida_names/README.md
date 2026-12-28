@@ -9,3 +9,8 @@ same code is the target). Where the two differ the newer one was taken, except 0
   same name here; of 42 others we had named, about 37 mean the same.
 - In the repository's own `names.csv` they have the source `community`. An assert, zone or message that gives another name wins over them.
 - Left out: automatic names (`BC_ASSERT_123`), runtime functions, and Warden.
+
+## A third export, 2026-12-28
+
+61 more names, of functions that still had placeholders: the crash reporter (`crashy`), Tracy's C interface, and `bc`. Each was read against its function first. Left out of 112: constructors, templates and
+compiler-made functions, which the tools can't name; NVIDIA NGX and the C runtime, which are libraries; four names another function already has; `Report::printf` at 0x14196A560, which only calls it; and four that didn't compile in every source.

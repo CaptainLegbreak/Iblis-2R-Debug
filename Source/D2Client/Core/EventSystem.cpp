@@ -1995,12 +1995,12 @@ void sub_00000001403ED5A0(void* pArg1)
 {
     if (!pArg1)
     {
-        void* pLocal1 = &sub_00000001439DAAE0()->n110;
+        void* pLocal1 = &tracy::GetProfiler()->n110;
         ((void*(*)(void*, void*, int))sub_000000014033E4A0)(pLocal1, (void*)1, 0);
     }
-    if (!sub_000000014033C620((Object_14033C620*)sub_00000001439DAAE0()))
+    if (!sub_000000014033C620((Object_14033C620*)tracy::GetProfiler()))
         return;
-    ProfilerBuffer* pLocal2 = sub_00000001439DAAC0();
+    ProfilerBuffer* pLocal2 = tracy::GetToken();
     void* pLocal3 = sub_000000014033E5F0((D2Record140F0C810Strc*)pLocal2);
     Object_1403ED5A0* pLocal4;
     Object_1403ED5A0_1* pLocal5 = (Object_1403ED5A0_1*)sub_000000014033E0D0(pLocal2, &pLocal4);

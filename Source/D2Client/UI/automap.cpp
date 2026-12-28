@@ -3790,9 +3790,9 @@ static void sub_0000000140419F90(Object_140419F90* pArg1, void* pArg2)
 // 0x000000014041A330
 void sub_000000014041A330(Object_14041A330* pArg1, int* pArg2)
 {
-    sub_0000000143777CD0(pArg1);
+    bcDebugArgs::AppendPrefix(pArg1);
     sub_0000000143777850((void*)(pArg1->n00 + pArg1->n10), (void*)(pArg1->n08 - pArg1->n10), *pArg2);
-    sub_0000000143777E20(pArg1);
+    bcDebugArgs::UpdateStrLen(pArg1);
 }
 
 // 0x000000014041A840

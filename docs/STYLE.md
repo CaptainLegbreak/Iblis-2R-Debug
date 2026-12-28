@@ -52,7 +52,9 @@ never write tHead/tTail parts). `D2R/Records.h` has one complete definition of e
 D2ItemPlaceStrc, D2PlayerDataStrc, D2AiControlStrc and others. Include it; don't write a partial one. D2Client uses it too.
 `D2UI/UISystem.h` has the `UISystem` functions (Broadcast, GetPanel, GetPropertyStore and so on) and D2UINameStrc, the name a widget or message is looked up by.
 `D2UI/Widgets.h` has Blizzard's 226 widget classes with their bases, sizes and registered members (`refs/widgets` has the tables). A function that works on a widget takes that class, `InventoryGridWidget* pThis`.
-`D2R/StringView.h` has the text-and-length view the string functions take; write `StrGetStringByKey(StringView("newline"))`, the conversion spelled out. `GameVersion` is Invalid 0, Classic 1, Expansion 2, Garden 3: Blizzard's own asserts name them.
+`blz/string_view.h` has `blz::string_view`, which the string functions take; write `StrGetStringByKey(blz::string_view("newline"))`, the conversion spelled out.
+`bc/assert.h` is the one assert header of the real files: `BC_ASSERT(expr)`, `BC_VERIFY(expr)` and their forms with a text, a message or values, on Blizzard's `bcErrorRecord`. No file defines an assert macro of its own.
+`D2Assert.h` (`D2_ASSERT`) stays for the single-function sources in queue/. `GameVersion` is Invalid 0, Classic 1, Expansion 2, Garden 3: Blizzard's own asserts name them.
 
 A lookup in the data tables is written as one: `&pTables->levelDataTbl[nLevel]`, `pTables->skillDataTbl.size()`. `D2R/DataTables.h` has every table, its row type, and the
 addresses Debug has for each table's `operator[]`, `size()` and `data()`. Never declare those as `sub_...` functions: ReleaseAssert folds them in and can't match then.

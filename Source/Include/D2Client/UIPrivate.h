@@ -3140,8 +3140,8 @@ void* bcStrCat(void*, void*, void*);   // 0x0000000143776B80
 int sub_0000000143776CB0(char*, char*);   // 0x0000000143776CB0
 int sub_0000000143776D40(char*, char*, long long);   // 0x0000000143776D40
 void* sub_0000000143777850(void*, void*, int);   // 0x0000000143777850
-void sub_0000000143777CD0(void*);   // 0x0000000143777CD0
-void sub_0000000143777E20(void*);   // 0x0000000143777E20
+namespace bcDebugArgs { void AppendPrefix(void*); }   // 0x0000000143777CD0
+namespace bcDebugArgs { void UpdateStrLen(void*); }   // 0x0000000143777E20
 void* _bcEnumToDebugString(void*, void*, void*, void*);   // 0x0000000143777F70
 bool _bcCallHandleError(void*, const bcErrorDetail*);   // 0x0000000143780BC0
 int bcVSPrintf(void*, void*, void*, void*);   // 0x0000000143782830

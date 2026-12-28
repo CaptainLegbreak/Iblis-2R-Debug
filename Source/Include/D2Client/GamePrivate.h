@@ -3685,9 +3685,9 @@ void* sub_000000014376F930(void*, int);   // 0x000000014376F930
 void* sub_000000014376FBA0(void*, float);   // 0x000000014376FBA0
 void* bcStrCat(void*, void*, void*);   // 0x0000000143776B80
 void* sub_0000000143777810(void*, void*, unsigned short);   // 0x0000000143777810
-void sub_0000000143777CD0(void*);   // 0x0000000143777CD0
-void sub_0000000143777E20(void*);   // 0x0000000143777E20
-unsigned char sub_0000000143780E20(void*, void*, void*, void*, int, void*);   // 0x0000000143780E20
+namespace bcDebugArgs { void AppendPrefix(void*); }   // 0x0000000143777CD0
+namespace bcDebugArgs { void UpdateStrLen(void*); }   // 0x0000000143777E20
+unsigned char bcDisplayError(void*, void*, void*, void*, int, void*);   // 0x0000000143780E20
 void sub_000000014378FC10();   // 0x000000014378FC10
 void* sub_00000001437905E0(void*);   // 0x00000001437905E0
 void sub_0000000143790650(void*);   // 0x0000000143790650

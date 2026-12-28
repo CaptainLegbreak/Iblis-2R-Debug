@@ -601,4 +601,4 @@
 // sub_00000001436FEC00 - 45 bytes
 
 // 0x00000001436FF570
-// sub_00000001436FF570 - 179 bytes
+// bcUtf8CharacterLength - 179 bytes

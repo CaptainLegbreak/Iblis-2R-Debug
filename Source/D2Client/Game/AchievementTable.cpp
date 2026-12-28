@@ -454,9 +454,9 @@ void sub_00000001403ADEF0(void* pArg1, void* pArg2)
 // 0x00000001403AED20
 void sub_00000001403AED20(Object_1403AED20* pArg1, short* pArg2)
 {
-    sub_0000000143777CD0(pArg1);
+    bcDebugArgs::AppendPrefix(pArg1);
     sub_0000000143777810((void*)(pArg1->n00 + pArg1->n10), (void*)(pArg1->n08 - pArg1->n10), *pArg2);
-    sub_0000000143777E20(pArg1);
+    bcDebugArgs::UpdateStrLen(pArg1);
 }
 
 // 0x00000001403AF610

@@ -28,7 +28,7 @@
 // _NtQueryInformationThreadInitialize - 131 bytes
 
 // 0x0000000143782820
-// sub_0000000143782820 - 10 bytes
+// NtCurrentTeb - 10 bytes
 
 // 0x0000000143782DB0
 // sub_0000000143782DB0 - 328 bytes

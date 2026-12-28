@@ -3234,8 +3234,8 @@ void sub_00000001437002B0(void*, void*);   // 0x00000001437002B0
 void* bcStrNCopy(void*, unsigned long long, void*, void*);   // 0x0000000143776AD0
 int sub_0000000143776CB0(char*, char*);   // 0x0000000143776CB0
 void sub_00000001437774D0(void*, void*, unsigned char);   // 0x00000001437774D0
-void sub_0000000143777CD0(void*);   // 0x0000000143777CD0
-void sub_0000000143777E20(void*);   // 0x0000000143777E20
+namespace bcDebugArgs { void AppendPrefix(void*); }   // 0x0000000143777CD0
+namespace bcDebugArgs { void UpdateStrLen(void*); }   // 0x0000000143777E20
 bool _bcCallHandleError(void*, void*);   // 0x0000000143780BC0
 void* PathJoin(void*, void*, void*, void*);   // 0x000000014378E7B0
 void sub_000000014378EE30(void*);   // 0x000000014378EE30

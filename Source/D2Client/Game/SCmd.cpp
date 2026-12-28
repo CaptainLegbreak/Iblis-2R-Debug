@@ -6191,7 +6191,7 @@ void Handle_SCMD_ITEMEX(Object_1404FAF60* pArg1)
     unsigned long long nLocal1 = (unsigned long long)(unsigned int)pArg1->n02;
     if (nLocal1 < 8 || nLocal1 > 252)
     {
-        sub_0000000143780E20((void*)"Malformed Command", (void*)"cmdSize >= offsetof(SCmdItemEx, bBuf) && cmdSize <= sizeof(*cmd)", (void*)"Invalid length for SCmdItemEx", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x11EC, 0);
+        bcDisplayError((void*)"Malformed Command", (void*)"cmdSize >= offsetof(SCmdItemEx, bBuf) && cmdSize <= sizeof(*cmd)", (void*)"Invalid length for SCmdItemEx", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x11EC, 0);
         return;
     }
     memcpy(&tLocal2, pArg1, nLocal1);
@@ -6254,7 +6254,7 @@ void Handle_SCMD_ITEMUNITEX(Object_1404FB170* pArg1)
     unsigned long long nLocal1 = (unsigned long long)(unsigned int)pArg1->n02;
     if (nLocal1 < 13 || nLocal1 > 257)
     {
-        sub_0000000143780E20((void*)"Malformed Command", (void*)"cmdSize >= offsetof(struct SCmdItemUnitEx, bBuf) && cmdSize <= sizeof(*cmd)", (void*)"Invalid length for SCmdItemUnitEx", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1234, 0);
+        bcDisplayError((void*)"Malformed Command", (void*)"cmdSize >= offsetof(struct SCmdItemUnitEx, bBuf) && cmdSize <= sizeof(*cmd)", (void*)"Invalid length for SCmdItemUnitEx", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1234, 0);
         return;
     }
     memcpy(&tLocal2, pArg1, nLocal1);

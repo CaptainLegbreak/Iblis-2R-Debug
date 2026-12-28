@@ -210029,7 +210029,7 @@
     {
      "va": "0x0000000143782820",
      "length": 10,
-     "name": "sub_0000000143782820"
+     "name": "NtCurrentTeb"
     },
     {
      "va": "0x0000000143782DB0",
@@ -210512,7 +210512,7 @@
     {
      "va": "0x00000001437ADD20",
      "length": 120,
-     "name": "sub_00000001437ADD20"
+     "name": "bcCreateSemaphore"
     },
     {
      "va": "0x00000001437ADDD0",
@@ -210887,7 +210887,7 @@
     {
      "va": "0x00000001437AC900",
      "length": 114,
-     "name": "sub_00000001437AC900"
+     "name": "bcCreateSyncEvent"
     },
     {
      "va": "0x00000001437AC9B0",
@@ -258200,7 +258200,7 @@
     {
      "va": "0x00000001436FF570",
      "length": 179,
-     "name": "sub_00000001436FF570"
+     "name": "bcUtf8CharacterLength"
     }
    ]
   },

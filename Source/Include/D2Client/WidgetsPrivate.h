@@ -5108,8 +5108,8 @@ void* sub_00000001437D54F0(unsigned long long);   // 0x00000001437D54F0
 void* sub_00000001437D56A0(unsigned long long);   // 0x00000001437D56A0
 void sub_00000001437D57B0(void*, void*);   // 0x00000001437D57B0
 void LogWrite(void*, int, void*, int, void*, ...);   // 0x00000001437D6450
-ProfilerBuffer* sub_00000001439DAAC0();   // 0x00000001439DAAC0
-ProfilerContext* sub_00000001439DAAE0();   // 0x00000001439DAAE0
+namespace tracy { ProfilerBuffer* GetToken(); }   // 0x00000001439DAAC0
+namespace tracy { ProfilerContext* GetProfiler(); }   // 0x00000001439DAAE0
 int sub_0000000143A6B4B0(const char*);   // 0x0000000143A6B4B0
 void _wassert(const wchar_t*, const wchar_t*, unsigned int);   // 0x0000000143A72220
 int sub_0000000143AAECE0(int);   // 0x0000000143AAECE0

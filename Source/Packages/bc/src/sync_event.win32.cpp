@@ -4,7 +4,7 @@
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
 // 0x00000001437AC900
-// sub_00000001437AC900 - 114 bytes
+// bcCreateSyncEvent - 114 bytes
 
 // 0x00000001437AC9B0
 // sub_00000001437AC9B0 - 94 bytes

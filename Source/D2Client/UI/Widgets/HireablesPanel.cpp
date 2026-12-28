@@ -1347,14 +1347,14 @@ void sub_000000014069E5D0(Object_14069E5D0* pArg1, void* pArg2, unsigned long lo
     {
         return;
     }
-    if (sub_000000014033BD10((Object_14033BD10*)sub_00000001439DAAE0()) != pArg1->p08)
+    if (sub_000000014033BD10((Object_14033BD10*)tracy::GetProfiler()) != pArg1->p08)
     {
         return;
     }
     void* pLocal1 = sub_0000000140699B40((void*)(nArg3 + 1));
     memcpy(pLocal1, pArg2, nArg3);
     ((Object_14069E5D0_2*)((char*)pLocal1 + nArg3))->n00 = 0;
-    void* pLocal2 = sub_00000001439DAAC0();
+    void* pLocal2 = tracy::GetToken();
     void* pLocal3 = sub_000000014033E5F0((D2Record140F0C810Strc*)pLocal2);
     long long nLocal5;
     Object_14069E5D0_3* pLocal4 = (Object_14069E5D0_3*)sub_000000014033E0D0((Object_14033E0D0*)pLocal2, &nLocal5);

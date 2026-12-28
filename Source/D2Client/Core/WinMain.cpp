@@ -3017,17 +3017,17 @@ void sub_000000014034D200(bcErrorRecord* pArg1, void* pArg2, void* pArg3)
 // 0x000000014034D690
 void sub_000000014034D690(Object_14034D690* pArg1, void* pArg2)
 {
-    sub_0000000143777CD0(pArg1);
-    sub_0000000143777530((void*)(pArg1->n00 + pArg1->n10), (void*)(pArg1->n08 - pArg1->n10), pArg2);
-    sub_0000000143777E20(pArg1);
+    bcDebugArgs::AppendPrefix(pArg1);
+    bcToDebugString((void*)(pArg1->n00 + pArg1->n10), (void*)(pArg1->n08 - pArg1->n10), pArg2);
+    bcDebugArgs::UpdateStrLen(pArg1);
 }
 
 // 0x000000014034D850
 void sub_000000014034D850(Object_14034D850* pArg1, void** pArg2)
 {
-    sub_0000000143777CD0(pArg1);
-    sub_0000000143777530((void*)(pArg1->n00 + pArg1->n10), (void*)(pArg1->n08 - pArg1->n10), *pArg2);
-    sub_0000000143777E20(pArg1);
+    bcDebugArgs::AppendPrefix(pArg1);
+    bcToDebugString((void*)(pArg1->n00 + pArg1->n10), (void*)(pArg1->n08 - pArg1->n10), *pArg2);
+    bcDebugArgs::UpdateStrLen(pArg1);
 }
 
 // 0x000000014034D8D0

@@ -1092,9 +1092,9 @@ void* sub_00000001437095E0();   // 0x00000001437095E0
 unsigned char OsControllerUpdate(void*);   // 0x0000000143709E10
 void* sub_000000014376F6D0(void*, int);   // 0x000000014376F6D0
 void* sub_000000014376F860(void*, void*);   // 0x000000014376F860
-void* sub_0000000143777530(void*, void*, void*);   // 0x0000000143777530
-void sub_0000000143777CD0(void*);   // 0x0000000143777CD0
-void sub_0000000143777E20(void*);   // 0x0000000143777E20
+void* bcToDebugString(void*, void*, void*);   // 0x0000000143777530
+namespace bcDebugArgs { void AppendPrefix(void*); }   // 0x0000000143777CD0
+namespace bcDebugArgs { void UpdateStrLen(void*); }   // 0x0000000143777E20
 bool _bcCallHandleError(bcErrorRecord*, const bcErrorDetail*);   // 0x0000000143780BC0
 void* PathJoin(void*, void*, void*, void*);   // 0x000000014378E7B0
 unsigned long long sub_000000014378F9F0();   // 0x000000014378F9F0
@@ -1106,8 +1106,8 @@ void LogWrite(const char*, int, const char*, int, const char*, ...);   // 0x0000
 void sub_00000001437D7620(unsigned char);   // 0x00000001437D7620
 void* sub_0000000143829200(void*);   // 0x0000000143829200
 void sub_00000001439C0110(void*);   // 0x00000001439C0110
-ProfilerBuffer* sub_00000001439DAAC0();   // 0x00000001439DAAC0
-ProfilerContext* sub_00000001439DAAE0();   // 0x00000001439DAAE0
+namespace tracy { ProfilerBuffer* GetToken(); }   // 0x00000001439DAAC0
+namespace tracy { ProfilerContext* GetProfiler(); }   // 0x00000001439DAAE0
 void _wassert(void*, void*, unsigned int);   // 0x0000000143A72220
 void* sub_0000000143BC8760(void*);   // 0x0000000143BC8760
 void sub_0000000143BC8800(void*, void*);   // 0x0000000143BC8800

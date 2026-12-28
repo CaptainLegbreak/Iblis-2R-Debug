@@ -319,7 +319,7 @@ static void sub_00000001403F5DA0()
     int nLocal3 = bcReadFile(&pLocal1, &nLocal4, 4, &nLocal5);
     if ((unsigned long long)nLocal4 != 20)
     {
-        sub_0000000143780E20((void*)"Bad file size: \"Record.dr1\"", (void*)"nFileHeaderSize != sizeof(sgtReadFileHeader)", g_0000000145BDEE7B, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Record.cpp", 236, 0);
+        bcDisplayError((void*)"Bad file size: \"Record.dr1\"", (void*)"nFileHeaderSize != sizeof(sgtReadFileHeader)", g_0000000145BDEE7B, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Record.cpp", 236, 0);
         sub_0000000143790650(&pLocal1);
         return;
     }
