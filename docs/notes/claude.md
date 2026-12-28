@@ -300,7 +300,7 @@
 
 ## One assert header, Killshot's reconstruction (28 Dec 2026)
 
-- `bc/assert.h` replaces 26 kinds of hand-written assert macros in the real files: 439 files, 17,347 functions, all equal, ReleaseAssert's counts the same (1,255 / 1,734 / 1,534). About 5,200 asserts.
+- `bc/assert.h` replaces 26 kinds of hand-written assert macros in the real files: 439 files, 17,347 functions, all equal, ReleaseAssert's counts the same (1,255 / 1,734 / 1,534). 4,915 asserts.
 - Killshot's `bc_assert.h` gives the record, the detail and `bcDebugArgs`; 15 of its functions and templates were compiled here and have the program's bytes. Its `BC_ASSERT` was a statement and two bytes short: at 21,852
   places the program has `xor eax, eax` after `int 3`, so the assert is an expression that ends in `false`, as BC_VERIFY is.
 - Blizzard writes BC_ASSERT(expr, "message", value). Our forms still name the reporter by address: every set of argument types is an instance of `bcErrorRecord::operator()`, and the judge has no way to mark an
