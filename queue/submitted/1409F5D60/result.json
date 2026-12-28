@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409F5D60",
+ "target": "UNITS_ClearSkillList",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409F5D60",
+  "0x0000000140A066B0"
+ ],
+ "imports": {},
+ "source_sha256": "3ee54bf52552167ddb2ec8ab4ff81c252a634b3cd546a1efb7ad3bd9770aa84a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-28 13:07:53",
+ "contributor": "claude",
+ "chat": "2d-sig1",
+ "attempts": 1,
+ "history": []
+}

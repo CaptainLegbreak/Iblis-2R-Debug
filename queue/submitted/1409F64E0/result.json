@@ -1,0 +1,20 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409F64E0",
+ "target": "UNITS_GetUsedSkill",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409F64E0",
+  "0x0000000140A07C70"
+ ],
+ "imports": {},
+ "source_sha256": "8b92e7ac02b9a3f5507a0a3c899f70516cb270b5df9175f029bc63aedb7c05b5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "time": "2026-12-28 13:07:49",
+ "contributor": "claude",
+ "chat": "2d-sig1",
+ "attempts": 1,
+ "history": []
+}
