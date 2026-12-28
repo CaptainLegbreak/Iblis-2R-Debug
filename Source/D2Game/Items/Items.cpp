@@ -1223,7 +1223,7 @@ int D2GAME_InitItemStats(D2GameStrc* pArg1, Object_140C05510* pArg2, D2ItemCreat
 // 0x0000000140C05F20
 UNIT* GAME_CreateItemEx(D2GameStrc* ptGame, D2ItemCreateStrc* ptCreate, int bKeepSeeds)
 {
-    if ((*(GameVersion*)&ptGame->gameVersion) == GameVersion::Original)
+    if ((*(GameVersion*)&ptGame->gameVersion) == GameVersion::Classic)
     {
         D2ItemsTxt* ptItemsTxt = DataTables_GetItemsTxt((unsigned char)(*(GameVersion*)&ptGame->gameVersion), (*(unsigned int*)&ptCreate->nItemId));
         if (!ptItemsTxt)
@@ -1613,7 +1613,7 @@ void* ITEMS_DropRandomItemNearCoordinates(D2GameStrc* pArg1, ROOM* pArg2, void* 
 UNIT* ITEMS_DropGold(D2GameStrc* ptGame, ROOM* hRoom, const D2CoordStrc* ptCoords)
 {
     int nLevelId = RoomGetLevelID(hRoom);
-    int nItemLevel = sub_0000000140D8A3C0(ptGame, nLevelId, ptGame->bDifficultyLevel, (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Original);
+    int nItemLevel = sub_0000000140D8A3C0(ptGame, nLevelId, ptGame->bDifficultyLevel, (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Classic);
     if (nItemLevel > 1)
         --nItemLevel;
     void* ptSeed = sub_000000014090DF90(hRoom);
@@ -1651,7 +1651,7 @@ UNIT* ITEMS_DropGold(D2GameStrc* ptGame, ROOM* hRoom, const D2CoordStrc* ptCoord
 UNIT* ITEMS_DropItemOfKind(D2GameStrc* ptGame, ROOM* hRoom, const D2CoordStrc* ptCoords, int nKind, int nArg5, UNIT* hSpawner)
 {
     int nLevelId = RoomGetLevelID(hRoom);
-    int nItemLevel = sub_0000000140D8A3C0(ptGame, nLevelId, ptGame->bDifficultyLevel, (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Original);
+    int nItemLevel = sub_0000000140D8A3C0(ptGame, nLevelId, ptGame->bDifficultyLevel, (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Classic);
     if (nItemLevel > 1)
         --nItemLevel;
     void* ptSeed = sub_000000014090DF90(hRoom);
@@ -2508,7 +2508,7 @@ void sub_0000000140C0B090(Game* pArg1, UNIT* pArg2)
 void D2GAME_DropTC(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hKiller, D2TreasureClassStrc* ptTC, int nForcedQuality, int nItemLevel, int bCanSkipNoDrop, UNIT** ptItems, int* pnItems, int nMaxItems)
 {
     D2TreasureClassStackStrc aStack[MAX_TREASURECLASS_STACK];
-    int bExpansion = (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Original;
+    int bExpansion = (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Classic;
     int nRetries = 0;
     D2AllowedItemsStrc tAllowed;
 #line 4250 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
@@ -2715,7 +2715,7 @@ void D2GAME_DropTC(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hKiller, D2TreasureCla
                 nDropFlags |= 4;
             if (aStack[nTCStackTop].tMagicFind.anChances[5] > 0 && ((unsigned int(*)(D2SeedStrc*, int))sub_0000000140A3ED90)(UNITS_GetSeed(hUnit), 1024) < aStack[nTCStackTop].tMagicFind.anChances[5])
                 nDropFlags |= 0x10;
-            if ((*(GameVersion*)&ptGame->gameVersion) == GameVersion::Original && sub_0000000140A42250((unsigned char)(*(GameVersion*)&ptGame->gameVersion), ITEMS_GetItemTypeFromItemId((unsigned char)(*(GameVersion*)&ptGame->gameVersion), nItemId)))
+            if ((*(GameVersion*)&ptGame->gameVersion) == GameVersion::Classic && sub_0000000140A42250((unsigned char)(*(GameVersion*)&ptGame->gameVersion), ITEMS_GetItemTypeFromItemId((unsigned char)(*(GameVersion*)&ptGame->gameVersion), nItemId)))
             {
                 if (nRetries++ < 10)
                 {

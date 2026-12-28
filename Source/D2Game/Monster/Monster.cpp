@@ -957,7 +957,7 @@ static void MONSTER_InitializeStats(D2GameStrc* ptGame, UNIT* hUnit, D2MonsterLe
     D2_ASSERT(ptStats->nRegenRate >> (HITPOINT_SHIFT + 4) == 0);
     int nRegen = sub_0000000140E048A0(nLife, ptStats->nRegenRate);
     STATLIST_SetUnitStat(hUnit, 74, nRegen, 0);
-    sub_0000000140ADD320(hUnit, gameCreateInfo.bVersion != GameVersion::Original, gameCreateInfo.bDifficultyLevel);
+    sub_0000000140ADD320(hUnit, gameCreateInfo.bVersion != GameVersion::Classic, gameCreateInfo.bDifficultyLevel);
 #line 242 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp"
     void* hStatList = sub_0000000140914660(1, 0, 1, UnitGetIdEx(hUnit, __FILE__, __LINE__));
     sub_0000000140911120(hUnit, (D2StatListExStrc*)hStatList, 1);
@@ -1035,11 +1035,11 @@ static D2MonsterLevelOverrideStrc MONSTER_GetInitAttributes(D2GameStrc* ptGame, 
     if (bDesecratedLevel && !(ptStats->anFlags[3] & gdwBitMasks[6]) && ptStats->nAlign == 0)
         bDesecrated = true;
     int nLevel = ptStats->awLevel[nDifficulty];
-    bool bAreaLevel = gameCreateInfo.bVersion != GameVersion::Original && nDifficulty > 0 && !(ptStats->anFlags[0] & gdwBitMasks[2]) && !(ptStats->anFlags[0] & gdwBitMasks[6]);
+    bool bAreaLevel = gameCreateInfo.bVersion != GameVersion::Classic && nDifficulty > 0 && !(ptStats->anFlags[0] & gdwBitMasks[2]) && !(ptStats->anFlags[0] & gdwBitMasks[6]);
     if (bDesecrated && !bAreaLevel)
         nLevel = MonsterRegion_AdjustMonsterLevel((D2GameStrc*)((D2GameStrc_in05440*)((D2GameStrc_in05440*)ptGame)), nLevelId, nLevel);
     else if (bDesecrated || bAreaLevel)
-        nLevel = sub_0000000140D8A3C0((D2GameStrc*)((D2GameStrc_in05440*)ptGame), nLevelId, gameCreateInfo.bDifficultyLevel, gameCreateInfo.bVersion != GameVersion::Original);
+        nLevel = sub_0000000140D8A3C0((D2GameStrc*)((D2GameStrc_in05440*)ptGame), nLevelId, gameCreateInfo.bDifficultyLevel, gameCreateInfo.bVersion != GameVersion::Classic);
     int nDesecratedLevel = bDesecrated ? sub_0000000140D8A590((D2GameStrc*)((D2GameStrc_in05440*)ptGame), nLevelId) : 0;
     D2MonsterLevelOverrideStrc tAttributes;
     tAttributes.tSettings = gameCreateInfo;

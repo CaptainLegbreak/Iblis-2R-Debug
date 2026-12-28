@@ -1960,7 +1960,7 @@ int GAME_CreateNewEmptyGame(const char* pszName, const char* pszPassword, const 
     game.n103 = nLevel;
     game.nMaxPlayers = nMaxPlayers;
     game.gameVersion = eVersion;
-    game.n128 = game.gameVersion == GameVersion::Original ? 2 : 101;
+    game.n128 = game.gameVersion == GameVersion::Classic ? 2 : 101;
     game.nField108 = (dwFlags & 0x200000) ? true : false;
     game.n124 = (dwFlags & 0x400000) ? true : false;
     game.n120 = nArg12;

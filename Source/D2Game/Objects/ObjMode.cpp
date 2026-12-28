@@ -1341,9 +1341,9 @@ UNIT* OBJMODE_DropFromChestTCWithQuality(D2ObjectParamStrc* pObjectParam, int nQ
         return nullptr;
     int nLevelId = RoomGetLevelID(hRoom);
     unsigned char nAct = DrlgGetActNum((unsigned char)(*(GameVersion*)&pObjectParam->ptGame->gameVersion), nLevelId);
-    int nItemLevel = sub_0000000140D8A3C0(ptGame, nLevelId, ptGame->bDifficultyLevel, (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Original);
-    int nMinLevel = sub_00000001409AF480((unsigned char)(*(GameVersion*)&pObjectParam->ptGame->gameVersion), sub_0000000140910040(ptActLevels, nAct).nFirstLevel, ptGame->bDifficultyLevel, (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Original);
-    int nMaxLevel = sub_00000001409AF480((unsigned char)(*(GameVersion*)&pObjectParam->ptGame->gameVersion), sub_0000000140910040(ptActLevels, nAct).nLastLevel, ptGame->bDifficultyLevel, (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Original);
+    int nItemLevel = sub_0000000140D8A3C0(ptGame, nLevelId, ptGame->bDifficultyLevel, (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Classic);
+    int nMinLevel = sub_00000001409AF480((unsigned char)(*(GameVersion*)&pObjectParam->ptGame->gameVersion), sub_0000000140910040(ptActLevels, nAct).nFirstLevel, ptGame->bDifficultyLevel, (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Classic);
+    int nMaxLevel = sub_00000001409AF480((unsigned char)(*(GameVersion*)&pObjectParam->ptGame->gameVersion), sub_0000000140910040(ptActLevels, nAct).nLastLevel, ptGame->bDifficultyLevel, (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Classic);
     int nLevels = sub_000000014041DF40(nMaxLevel - nMinLevel) + 1;
     int nThird = nLevels / 3;
     int nChestClass = 0;

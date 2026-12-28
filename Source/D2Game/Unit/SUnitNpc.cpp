@@ -1092,7 +1092,7 @@ int SUNITNPC_BuyItem(D2GameStrc* ptGame, UNIT* player, UNIT* hNpc, int nItemGUID
         return 1;
     }
     D2InventoryGridInfoStrc tGridInfo = {};
-    sub_0000000140B0CE20((unsigned char)(*(GameVersion*)&ptGame->gameVersion), sub_00000001409F8DC0(hNpc, (unsigned char)nInvPage, (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Original), 0, &tGridInfo);
+    sub_0000000140B0CE20((unsigned char)(*(GameVersion*)&ptGame->gameVersion), sub_00000001409F8DC0(hNpc, (unsigned char)nInvPage, (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Classic), 0, &tGridInfo);
     if (tCell.nX >= tGridInfo.nWidth || tCell.nY >= tGridInfo.nHeight)
         return 1;
     int playerGold = StatsGetCurrentStat(player, 14, 0);
@@ -1228,7 +1228,7 @@ int SUNITNPC_BuyItem(D2GameStrc* ptGame, UNIT* player, UNIT* hNpc, int nItemGUID
             if (sub_0000000140A72B50((unsigned char)(*(GameVersion*)&ptGame->gameVersion), ptGame->bDifficultyLevel, UnitGetClassEx(hNpc, __FILE__, __LINE__), toInsert))
                 ITEMS_RemoveFromAllPlayers(ptGame, toInsert);
             else
-                INVENTORY_PlaceItemAtInventoryPage(hNpcInventory, toInsert, tCell.nX, tCell.nY, sub_00000001409F8DC0(hNpc, (unsigned char)nInvPage, (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Original), 0, (unsigned char)nInvPage);
+                INVENTORY_PlaceItemAtInventoryPage(hNpcInventory, toInsert, tCell.nX, tCell.nY, sub_00000001409F8DC0(hNpc, (unsigned char)nInvPage, (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Classic), 0, (unsigned char)nInvPage);
             return 1;
         }
         int nUpdateFlags = 0x80;
@@ -1369,9 +1369,9 @@ int SUNITNPC_HireMercenary(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hNpc, unsign
     if (tMercenary.nName != nName || tMercenary.bHired || !tMercenary.bAvailable)
         return 1;
     D2HirelingDataStrc tHireling;
-    if (!sub_0000000140B000E0((*(GameVersion*)&ptGame->gameVersion) != GameVersion::Original, hPlayer, tMercenary.nSeed, ptHireDesc->nClass, ptGame->bDifficultyLevel, &tHireling) || tHireling.nCost != nCost || !nCost)
+    if (!sub_0000000140B000E0((*(GameVersion*)&ptGame->gameVersion) != GameVersion::Classic, hPlayer, tMercenary.nSeed, ptHireDesc->nClass, ptGame->bDifficultyLevel, &tHireling) || tHireling.nCost != nCost || !nCost)
         return 1;
-    D2HirelingTxt* ptHirelingTxt = (D2HirelingTxt*)sub_0000000140A8CB10((unsigned char)(*(GameVersion*)&ptGame->gameVersion), (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Original, tHireling.nClassId, tHireling.nLevel);
+    D2HirelingTxt* ptHirelingTxt = (D2HirelingTxt*)sub_0000000140A8CB10((unsigned char)(*(GameVersion*)&ptGame->gameVersion), (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Classic, tHireling.nClassId, tHireling.nLevel);
     if (!ptHirelingTxt)
         return 1;
     int hireClass = ptHirelingTxt->nMonsterClass;
@@ -1818,16 +1818,16 @@ void D2GAME_NPC_AssignMercenary(D2GameStrc* ptGame, UNIT* hPlayer, short nNpcId)
     D2MercenaryStrc* ptMercenaries = ptNpc->tMercenaries.data();
     if (ptNpc->tMercenaries.empty())
         return;
-    if ((*(GameVersion*)&ptGame->gameVersion) != GameVersion::Original && sub_0000000140D78200(ptGame, hPlayer, 7, 1))
+    if ((*(GameVersion*)&ptGame->gameVersion) != GameVersion::Classic && sub_0000000140D78200(ptGame, hPlayer, 7, 1))
     {
         sub_0000000140DFB5C0(ptGame, nNpcId, (Object_140DFB5C0_1*)ptNpc);
         return;
     }
-    else if ((*(GameVersion*)&ptGame->gameVersion) == GameVersion::Original && sub_0000000140D78200(ptGame, hPlayer, 7, 0))
+    else if ((*(GameVersion*)&ptGame->gameVersion) == GameVersion::Classic && sub_0000000140D78200(ptGame, hPlayer, 7, 0))
     {
         return;
     }
-    D2HireStatsStrc* ptHireStats = (D2HireStatsStrc*)sub_0000000140A8CEA0((unsigned char)(*(GameVersion*)&ptGame->gameVersion), (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Original, nNpcId, ptGame->bDifficultyLevel);
+    D2HireStatsStrc* ptHireStats = (D2HireStatsStrc*)sub_0000000140A8CEA0((unsigned char)(*(GameVersion*)&ptGame->gameVersion), (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Classic, nNpcId, ptGame->bDifficultyLevel);
 #line 1935 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
     D2_ASSERT(ptHireStats);
     int nFirst = ptHireStats->nFirst;
@@ -1854,9 +1854,9 @@ void D2GAME_NPC_AssignMercenary(D2GameStrc* ptGame, UNIT* hPlayer, short nNpcId)
         ++nHire;
     }
     D2HirelingDataStrc tHireling;
-    if (!sub_0000000140B000E0((*(GameVersion*)&ptGame->gameVersion) != GameVersion::Original, hPlayer, ptMercenaries[nMercenary].nSeed, ptHireDesc->nClass, ptGame->bDifficultyLevel, &tHireling))
+    if (!sub_0000000140B000E0((*(GameVersion*)&ptGame->gameVersion) != GameVersion::Classic, hPlayer, ptMercenaries[nMercenary].nSeed, ptHireDesc->nClass, ptGame->bDifficultyLevel, &tHireling))
         return;
-    D2HirelingTxt* ptHirelingTxt = (D2HirelingTxt*)sub_0000000140A8CB10((unsigned char)(*(GameVersion*)&ptGame->gameVersion), (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Original, tHireling.nClassId, tHireling.nLevel);
+    D2HirelingTxt* ptHirelingTxt = (D2HirelingTxt*)sub_0000000140A8CB10((unsigned char)(*(GameVersion*)&ptGame->gameVersion), (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Classic, tHireling.nClassId, tHireling.nLevel);
     if (!ptHirelingTxt)
         return;
     int mcHire = ptHirelingTxt->nMonsterClass;

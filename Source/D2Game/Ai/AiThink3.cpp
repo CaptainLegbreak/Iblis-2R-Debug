@@ -4504,7 +4504,7 @@ void AITHINK_HirelingFight(D2GameStrc* ptGame, UNIT* hUnit, short nClass, int nH
         return;
     const D2GameCreateInfoStrc& tInfo = ((D2GameCreateInfoStrc(*)(D2GameStrc*, UNIT*))sub_0000000140C99B60)(ptGame, hUnit);
     int nLevel = StatsGetCurrentStat(hUnit, 12, 0);
-    D2HirelingTxt* ptHireStats = sub_0000000140A8CB10(ptGame->gameVersion, tInfo.nVersion != GameVersion::Original, nHireDifficulty, nLevel);
+    D2HirelingTxt* ptHireStats = sub_0000000140A8CB10(ptGame->gameVersion, tInfo.nVersion != GameVersion::Classic, nHireDifficulty, nLevel);
     if (!ptHireStats)
         return;
     int nTotal = ptHireStats->nDefaultChance;

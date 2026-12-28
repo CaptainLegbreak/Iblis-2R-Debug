@@ -248,3 +248,18 @@
 - A call through a function pointer whose arguments call functions: write the arguments in place, C++17 then loads the pointer first (0x140B98EB0).
 - 0x140B9A480 only matches with the game's number assigned to a local inside the argument list. It fits, but nothing else shows Blizzard wrote it so.
 - Game.cpp's 0x140B97060 (makes a game) sees the game as D2NewGameStrc, with its parts as objects; the rest of the file uses D2GameStrc. They should become one.
+
+## All of D2Game as real files: Skills and Player done (27 Dec 2026)
+
+- D2Game: 117 files, 5,226 functions, all equal to Debug from their file; 1,732 give ReleaseAssert's code too (1,392 from single sources). Skills and Player: 24 files,
+  1,995 functions, 536 (401). With D2Common 193 files, 9,192 functions.
+- Not in the files: 50 functions with a known file (class members, templates and what the compiler makes) keep their single sources, and those with no known file.
+- GameVersion 1 is Classic: Blizzard's asserts say so (0x140ADEED0, 0x140DC7590). "Original" was a name some sources made up; it is gone from Source/.
+- Every client message has a struct of its own, D2CCmd_<message>; the sources had called them all D2CommandStrc.
+- A copy of the damage record made by hand and freed by hand is `D2DamageStrc tDamage(*p)`.
+- 0x140BCFF30 undoes its work unless it gets to the end: a guard object with Release(), as in 0x140DF63C0. The logging lambdas of PlrMsg.cpp still build and free their
+  text by hand and should become an object too.
+- A function that returns a record can't be called through a cast in a conditional: the cast makes another copy (0x140CDBDC0).
+- `X_in12345` still stands for 663 disagreements about a struct in D2Game's files. They are the next thing to settle.
+- tools/file_check.py starts each function from what the last clean run of the same object proved; PlrMsg.cpp (720 functions) went from over 20 minutes to about 3.
+  A wrong constant, two swapped markers and a wrong global address were still reported.

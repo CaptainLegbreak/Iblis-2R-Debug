@@ -29,6 +29,19 @@ def check(job):
             return r
         shutil.copy(obj + '.once', obj)
         return done[os.path.abspath(src)]
+    # A run compares its function and every other one the file defines. What a run without a difference compared holds for the next
+    # function of the same object, so that one starts from there; after a difference it starts from nothing.
+    proven, last, plain = {'done': {}, 'places': {}}, [], match.Comparer
+
+    class FromProven(plain):
+        def __init__(self, image, obj, *rest):
+            plain.__init__(self, image, obj, *rest)
+            if rest and rest[1]:                    # the file's own object, not a helper unit of the checker
+                self.done.update(proven['done'])
+                for spot, seen in proven['places'].items():
+                    self.places[spot].update(seen)
+                last.append(self)
+    match.Comparer = FromProven
     match.compile_unit = once
     with tempfile.TemporaryDirectory(dir=WORK) as d:
         p = os.path.join(d, 'unit.cpp')
@@ -38,8 +51,11 @@ def check(job):
                 res = match.run(va, p, img, log=False)
             except SystemExit as e:
                 res = dict(status='ERROR', problems=[str(e)])
+            if res['status'] in ('EQUAL', 'INCONSISTENT') and last:
+                proven = {'done': dict(last[-1].done), 'places': {k: dict(v) for k, v in last[-1].places.items()}}
+            del last[:]
             out.append((path, va, res['status'], (res.get('problems') or [''])[0]))
-    match.compile_unit = real
+    match.compile_unit, match.Comparer = real, plain
     return out
 
 

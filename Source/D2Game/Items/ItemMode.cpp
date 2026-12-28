@@ -2721,7 +2721,7 @@ bool ITEMMODE_PickUpItem(UNIT* hPlayer, int nItemGUID, bool bInventory, unsigned
     }
     else if (bCube)
     {
-        int nInventory = sub_00000001409F8DC0(hPlayer, 3, (*(GameVersion*)&SUNIT_GetGameFromUnit(hPlayer)->gameVersion) != GameVersion::Original);
+        int nInventory = sub_00000001409F8DC0(hPlayer, 3, (*(GameVersion*)&SUNIT_GetGameFromUnit(hPlayer)->gameVersion) != GameVersion::Classic);
 #line 1310 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
         void* hInventory = UNITS_GetInventory(hPlayer, __FILE__, __LINE__);
         int nX;
@@ -2782,7 +2782,7 @@ D2FoundPlaceStrc ITEMMODE_FindPlace(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hIt
     }
     else
     {
-        int nInventory = sub_00000001409F8DC0(hPlayer, 0, (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Original);
+        int nInventory = sub_00000001409F8DC0(hPlayer, 0, (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Classic);
 #line 1227 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
         void* hInventory = UNITS_GetInventory(hPlayer, __FILE__, __LINE__);
         int nX;

@@ -2145,7 +2145,7 @@ int sub_0000000140C85800_AddPlayerToGame(D2ClientStrc* hClient, D2GameStrc* ptGa
     (*(unsigned int*)&ptClient->dwFlags) |= 1;
     int nClass = ClientGetClassId(hClient);
     int eError;
-    if ((*(GameVersion*)&ptGame->gameVersion) == GameVersion::Original && nClass >= 5)
+    if ((*(GameVersion*)&ptGame->gameVersion) == GameVersion::Classic && nClass >= 5)
     {
         eError = 24;
         LOGMANAGER_LogWritePrefixedLine(&g_0000000145D2A929, "[PLAYER CREATE]  ClientAddPlayerToGame()  Error Creating:%s  Error:%d=%s", ClientGetPlayerName(hClient), eError, ((const char*)GetSysErrorEnumName(eError)));
@@ -2162,7 +2162,7 @@ int sub_0000000140C85800_AddPlayerToGame(D2ClientStrc* hClient, D2GameStrc* ptGa
     switch (hClient->nVersion)
     {
     case 1:
-        if ((*(GameVersion*)&ptGame->gameVersion) != GameVersion::Original)
+        if ((*(GameVersion*)&ptGame->gameVersion) != GameVersion::Classic)
         {
             ClientSetPlayerUnit(hClient, nullptr);
             return 33;
@@ -2251,7 +2251,7 @@ int sub_0000000140C85800_AddPlayerToGame(D2ClientStrc* hClient, D2GameStrc* ptGa
     sub_00000001409133C0(hPlayer, hPlayer, (void (*)(void*, int, int, void*, short))((void(*)(void*, int, int, void*, short))D2GAME_UpdateAttribute));
     UnitSendPlayerDataUpdate(hPlayer, hPlayer, 1);
     sub_0000000140DD9710(ptGame, hPlayer);
-    if ((*(GameVersion*)&ptGame->gameVersion) != GameVersion::Original)
+    if ((*(GameVersion*)&ptGame->gameVersion) != GameVersion::Classic)
         sub_0000000140E09300(ptGame, hPlayer);
     return 0;
 }

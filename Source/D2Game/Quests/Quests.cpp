@@ -2673,7 +2673,7 @@ UNIT* QUESTS_CreateItem(D2GameStrc* ptGame, UNIT* hPlayer, int dwCode, int nItem
 #line 2581 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
     int anItemGUIDs[1] = { UnitGetIdEx(hItem, __FILE__, __LINE__) };
     D2ItemPlaceStrc_in9FF00 atPlaces[1];
-    int nInventory = sub_00000001409F8DC0(hPlayer, 0, (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Original);
+    int nInventory = sub_00000001409F8DC0(hPlayer, 0, (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Classic);
     int nX;
     int nY;
 #line 2583 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"

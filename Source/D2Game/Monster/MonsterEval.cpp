@@ -321,13 +321,13 @@ void MONSTERMODE_UpdateModeAttackStats(UNIT* hMonster, int nMode)
         break;
     }
     }
-    if (gameCreateInfo.bVersion == GameVersion::Original && gameCreateInfo.bDifficultyLevel != 0 && ptStats->nAlign != 1)
+    if (gameCreateInfo.bVersion == GameVersion::Classic && gameCreateInfo.bDifficultyLevel != 0 && ptStats->nAlign != 1)
     {
         nMinimum = nMinimum * 10 / 12;
         nMaximum = nMaximum * 10 / 12;
         nAttackRating = nAttackRating * 10 / 15;
     }
-    if (gameCreateInfo.bVersion != GameVersion::Original && nBonus)
+    if (gameCreateInfo.bVersion != GameVersion::Classic && nBonus)
     {
         nMinimum += nMinimum * nBonus / 128;
         nMaximum += nMaximum * nBonus / 128;
@@ -349,7 +349,7 @@ void MONSTERMODE_UpdateModeAttackStats(UNIT* hMonster, int nMode)
         nMinimum = tElement.nMinimumElement;
         nMaximum = tElement.nMaximumElement;
         int nLength = tElement.nElementLength;
-        if (gameCreateInfo.bVersion != GameVersion::Original && nBonus)
+        if (gameCreateInfo.bVersion != GameVersion::Classic && nBonus)
         {
             nMinimum += nMinimum * nBonus / 128;
             nMaximum += nMaximum * nBonus / 128;

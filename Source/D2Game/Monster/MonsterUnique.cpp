@@ -713,7 +713,7 @@ struct GameCreateInfo
 struct GameCreateInfo_inA9FA0
 {
     unsigned char bDifficultyLevel = 0;     // 0x00
-    GameVersion bVersion = GameVersion::Original;   // 0x01
+    GameVersion bVersion = GameVersion::Classic;   // 0x01
     int bExpansion = 0;                     // 0x04
     GameType eGameType = GameType::Local;   // 0x08
 };
@@ -2139,7 +2139,7 @@ void MONSTERUNIQUE_ApplyTerrorZone(D2GameStrc* ptGame, UNIT* hUnit, ROOM* hRoom,
         if (nUMod > 0 && nUMod < DataTablesGetNumMonUniqueMods(((D2GameStrc_inA9FA0*)ptGame)->gameVersion) && !sub_0000000140CA97F0(hUnit, nUMod))
         {
             const GameCreateInfo_inA9FA0& gameCreateInfo = ((GameCreateInfo_inA9FA0(*)(D2GameStrc_inA9FA0*, UNIT*))sub_0000000140C99B60)(((D2GameStrc_inA9FA0*)ptGame), hUnit);
-            if (MONSTERUNIQUE_CanAssignUMod(hUnit, (Object_140CAB3E0*)((D2MonUModTxt*)((void*)sub_0000000140CBDAE0(((D2GameStrc_inA9FA0*)ptGame)->gameVersion, nUMod))), gameCreateInfo.bVersion != GameVersion::Original))
+            if (MONSTERUNIQUE_CanAssignUMod(hUnit, (Object_140CAB3E0*)((D2MonUModTxt*)((void*)sub_0000000140CBDAE0(((D2GameStrc_inA9FA0*)ptGame)->gameVersion, nUMod))), gameCreateInfo.bVersion != GameVersion::Classic))
             {
                 if (nUMod == 30 && !bUnique && ((UModFunction*)gapfnAuraEnchanted)[1])
                     ((UModFunction*)gapfnAuraEnchanted)[1](hUnit, 1, 0);
@@ -2571,7 +2571,7 @@ static int MONSTERUNIQUE_RollChampionUMod(D2GameStrc* ptGame, UNIT* hUnit, D2UMo
     if (gameCreateInfo.bDifficultyLevel >= 3)
         return 0;
     unsigned char nDifficulty = gameCreateInfo.bDifficultyLevel;
-    int bExpansion = gameCreateInfo.bVersion != GameVersion::Original;
+    int bExpansion = gameCreateInfo.bVersion != GameVersion::Classic;
     D2UModPickStrc tPick[256];
     int nPicks = 0;
     int nTotal = 0;
@@ -2627,7 +2627,7 @@ static int MONSTERUNIQUE_RollNonChampionUMod(D2GameStrc* ptGame, UNIT* hUnit, un
     if (gameCreateInfo.bDifficultyLevel >= 3)
         return 0;
     unsigned char nDifficulty = gameCreateInfo.bDifficultyLevel;
-    int bExpansion = gameCreateInfo.bVersion != GameVersion::Original;
+    int bExpansion = gameCreateInfo.bVersion != GameVersion::Classic;
     D2UModPickStrc tPick[256];
     int nPicks = 0;
     int nTotal = 0;
@@ -4378,7 +4378,7 @@ void MONSTERUNIQUE_SetTrapDamage(D2GameStrc* ptGame, UNIT* hUnit, int nUMod, int
     if (nLevelId)
     {
         const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60((D2GameStrc*)((D2GameStrc_inB3230*)ptGame), hUnit);
-        nLevel = sub_0000000140D8A3C0((D2GameStrc*)((D2GameStrc_inB3230*)((D2GameStrc_inB3230*)ptGame)), nLevelId, gameCreateInfo.bDifficultyLevel, gameCreateInfo.bVersion != GameVersion::Original);
+        nLevel = sub_0000000140D8A3C0((D2GameStrc*)((D2GameStrc_inB3230*)((D2GameStrc_inB3230*)ptGame)), nLevelId, gameCreateInfo.bDifficultyLevel, gameCreateInfo.bVersion != GameVersion::Classic);
         nLevel = nLevel > 1 ? nLevel : 1;
     }
     int nToHit = ((const int&(*)(const int&, const int&))sub_0000000140618580)(nLevel + 50, 90);
