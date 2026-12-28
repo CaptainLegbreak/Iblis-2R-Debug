@@ -251200,9 +251200,9 @@
 },
 "0x0000000140C932D0": {
 "name": "CopyChildren",
-"proto": "void(D2NodeVectorStrc<D2TreeNodeStrc>*,D2NodeVectorStrc const<D2TreeNodeStrc>*)",
+"proto": null,
 "source": "declarations in 5 unit(s)",
-"text": "void CopyChildren(D2NodeVectorStrc<D2TreeNodeStrc>* pDest, const D2NodeVectorStrc<D2TreeNodeStrc>* pSrc);"
+"text": null
 },
 "0x0000000140C93320": {
 "name": "sub_0000000140C93320",
@@ -264321,10 +264321,10 @@
 "text": "void sub_0000000140D8B4D0(void*);"
 },
 "0x0000000140D8B500": {
-"name": "D2TreeNodeStrc::D2TreeNodeStrc",
-"proto": "(D2TreeNodeStrc const&tOther nType tOther nType,nValue tOther)",
+"name": "D2DesecratedDataStrc::operator=",
+"proto": "D2DesecratedDataStrc&(D2DesecratedDataStrc&&)",
 "source": "definition in 0x0000000140D8B500",
-"text": "D2TreeNodeStrc::D2TreeNodeStrc(const D2TreeNodeStrc& tOther) : nType(tOther.nType), nValue(tOther.nValue);"
+"text": "D2DesecratedDataStrc& D2DesecratedDataStrc::operator=(D2DesecratedDataStrc&& tOther);"
 },
 "0x0000000140D8B630": {
 "name": "sub_0000000140D8B630",

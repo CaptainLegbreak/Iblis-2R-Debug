@@ -660,7 +660,6 @@ struct Object_140D97020_2
 struct Object_140D97480
 {
     char _unk0x00[0x10];
-    unsigned char n10;                  // 0x10
 };
 struct Object_140D97480_1
 {
@@ -2542,7 +2541,7 @@ void* sub_0000000140D97020(Object_140D97020* pArg1, Object_140D97020_1* pArg2, v
 // 0x0000000140D97480
 void sub_0000000140D97480(void* pArg1, Object_140D97480* pArg2, void* pArg3)
 {
-    for (; pArg2 != pArg3; pArg2 = (Object_140D97480*)(&pArg2->n10))
+    for (; pArg2 != pArg3; pArg2 = pArg2 + 1)
     {
         Object_140D97480_1 tLocal1;
         sub_0000000140D98B20((Object_140D98B20*)pArg1, &tLocal1, pArg2);

@@ -65,12 +65,10 @@ struct Object_140DD9E50
 struct Object_140DDB030
 {
     void* p00;                          // 0x00
-    unsigned char n08;                  // 0x08
 };
 struct Object_140DDB180
 {
     void* p00;                          // 0x00
-    unsigned char n08;                  // 0x08
 };
 struct Object_140DDB2C0
 {
@@ -466,7 +464,7 @@ static int INVMODE_SendItemToClient(UNIT* pArg1, UNIT* pArg2, void* pArg3, D2Cli
 // 0x0000000140DDB030
 static bool sub_0000000140DDB030(Object_140DDB030* pArg1, ROOM** pArg2, void* pArg3)
 {
-    for (; pArg1 != ((void*)pArg2); pArg1 = (Object_140DDB030*)(&pArg1->n08))
+    for (; pArg1 != ((void*)pArg2); pArg1 = pArg1 + 1)
     {
         if (sub_0000000140DDB500((Object_140DDB500_1*)(&pArg3), pArg1->p00))
         {
@@ -479,7 +477,7 @@ static bool sub_0000000140DDB030(Object_140DDB030* pArg1, ROOM** pArg2, void* pA
 // 0x0000000140DDB180
 static bool sub_0000000140DDB180(Object_140DDB180* pArg1, ROOM** pArg2, void* pArg3)
 {
-    for (; pArg1 != ((void*)pArg2); pArg1 = (Object_140DDB180*)(&pArg1->n08))
+    for (; pArg1 != ((void*)pArg2); pArg1 = pArg1 + 1)
     {
         if (sub_0000000140DDB6A0((Object_140DDB6A0_1*)pArg3, pArg1->p00))
         {

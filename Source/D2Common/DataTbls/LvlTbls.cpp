@@ -2976,7 +2976,7 @@ static void sub_00000001409B6450(void* pArg1, void* pArg2)
     {
         Object_1409B6450_1 tLocal3;
         ((void(*)(void*, void*, void*, void*))sub_00000001409C03F0)(&tLocal3, (void*)"%s\\%s", pArg1, pArg2);
-        bcStrCopy((Registry_1409A3300*)pArg2, 60, &tLocal3);
+        bcStrCopy((char*)pArg2, 60, (const char*)&tLocal3);
     }
 }
 

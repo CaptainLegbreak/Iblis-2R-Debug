@@ -706,7 +706,7 @@ static void sub_0000000140D9A4B0(void* pArg1, void* pArg2)
     Object_140D9A4B0 tLocal1;
     tLocal1.a1A[0] = 0;
     tLocal1.n19 = 0;
-    bcStrCopy((Registry_1409A3300*)(&tLocal1.n57), (int)256, pArg2);
+    bcStrCopy((char*)((Registry_1409A3300*)(&tLocal1.n57)), (unsigned long long)256, (const char*)pArg2);
     tLocal1.n18 = 0;
     tLocal1.n10 = 38;
     tLocal1.n14 = 0;

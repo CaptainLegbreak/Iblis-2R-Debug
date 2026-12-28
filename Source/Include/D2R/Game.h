@@ -2,6 +2,7 @@
 // The running game and a connected client, joined from every verified source that reads one: over 1,200 and 500 of them. Names are the ones most sources
 // use, placeholders where nobody knows; void* where the sources only have a placeholder for what is pointed at. Where a struct of its own begins
 // (tActs, tEvents), only its first byte stands here. Offsets in comments are Debug's.
+enum class GameType : unsigned char { Local = 0 };
 struct UNIT;
 struct ROOM;
 struct D2ClientStrc;
@@ -17,7 +18,7 @@ struct D2GameStrc
     char szGameName[61];                    // 0x0A
     char szGamePass[61];                    // 0x47
     char _unk0x84[0x7D];
-    unsigned char nGameType;                // 0x101
+    GameType nGameType;                     // 0x101
     unsigned char nCreatorLevel;            // 0x102
     unsigned char nLvlDiff;                 // 0x103
     unsigned char bDifficultyLevel;         // 0x104

@@ -3691,8 +3691,6 @@ extern int g_0000000145D22660[];   // 0x0000000145D22660
 extern int g_0000000145D227A0[];   // 0x0000000145D227A0
 extern int g_0000000145D228D8[];   // 0x0000000145D228D8
 extern int g_0000000145D22900[];   // 0x0000000145D22900
-extern Object_140C45F70_1 g_00000001499C85B0[];   // 0x00000001499C85B0
-// iblis: differs this file reads it as another type
 extern Fn_140C46740 g_00000001499C80C0[];   // 0x00000001499C80C0
 // iblis: differs this file reads it as another type
 extern int g_00000001499C8640;   // 0x00000001499C8640
@@ -9213,7 +9211,7 @@ int sub_0000000140C45F70(D2GameStrc* pArg1, UNIT* pArg2)
     UNIT* pLocal4 = SUNIT_GetOwner(pArg1, pArg2);
     Object_140C45F70 tLocal5;
     sub_0000000140C4FE80((Object_140C4FE80*)(&tLocal5), (Object_140C4FE80_1*)(&pArg1), (Object_140C4FE80_2*)(&nLocal3), (Object_140C4FE80_3*)(&pLocal4));
-    int nLocal6 = g_00000001499C85B0[(int)nLocal3].n08;
+    int nLocal6 = ((Object_140C45F70_1*)gtMissileCollision)[(int)nLocal3].n08;
     UNIT* pLocal7 = pLocal4;
     Object_140C45F70_2 tLocal8;
     Object_140C45F70_2* pLocal9 = &tLocal8;

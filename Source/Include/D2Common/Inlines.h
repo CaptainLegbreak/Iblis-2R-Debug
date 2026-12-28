@@ -518,7 +518,7 @@ bool sub_00000001419E1EA0(void*);   // 0x00000001419E1EA0
 int BITMANIP_ReadBits(void*, void*, void*, int);   // 0x00000001419F4510
 void* sub_0000000141A00380();   // 0x0000000141A00380
 void sub_00000001434D0DF0(void*);   // 0x00000001434D0DF0
-void bcStrCopy(Registry_1409A3300*, int, void*);   // 0x0000000143776A30
+unsigned long long bcStrCopy(char*, unsigned long long, const char*);   // 0x0000000143776A30
 bool sub_00000001437A4E10(void*);   // 0x00000001437A4E10
 void* sub_0000000143AB2EA0(void*, void*);   // 0x0000000143AB2EA0
 
@@ -771,7 +771,7 @@ inline void* sub_0000000140426BE0(void* pArg1, void* pArg2)
 // 0x00000001404853B0
 inline void sub_00000001404853B0(Registry_1409A3300* pArg1, void* pArg2)
 {
-    bcStrCopy(pArg1, 61, pArg2);
+    bcStrCopy((char*)pArg1, 61, (const char*)pArg2);
 }
 
 // 0x000000014048D3E0
@@ -819,7 +819,7 @@ inline void* sub_00000001404C82D0(Object_1404C82D0* pArg1, void* pArg2)
 // 0x00000001404D1020
 inline void sub_00000001404D1020(Registry_1409A3300* pArg1, void* pArg2)
 {
-    bcStrCopy(pArg1, 4, pArg2);
+    bcStrCopy((char*)pArg1, 4, (const char*)pArg2);
 }
 
 // 0x00000001404D38A0

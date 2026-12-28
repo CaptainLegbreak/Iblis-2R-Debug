@@ -217,3 +217,13 @@
 - A padding array of char in a local struct brings a stack cookie, one of void* doesn't. D2CoordStrc is 8 bytes, without the padding one source gave it.
 - D2ItemPlaceStrc is nPlace, nInventory, cell, nBodyLoc (its constructor 0x140A6A180 shows it); three sources had the last three shifted by one.
 - 0x140E89DE0: an if/else before the call, not `cond ? f() : 0` as the argument.
+
+## D2Game: Monster and Items (27 Dec 2026)
+
+- 14 files, 598 functions, all equal to Debug from their file; 231 give ReleaseAssert's code too (173 from single sources).
+- `*(unsigned char*)((char*)&n + 0)` as an argument is `(unsigned char)n` in C++17 (0x140E9DEE0).
+- An empty `if` with `else goto` from a C source is a `switch` with a case that only breaks (0x140E79ED0, 0x140C109F0).
+- `p = (T*)(&p->n34)` is `p + 1`: the byte "behind" the struct is the next element, not a member. It had made D2RegionMonsterStrc and D2ItemAuraStrc too long.
+- 0x140C6C240 is only equal in C++17 when the result is a union of bool and byte. The union is a guess that fits, not something the program shows.
+- 0x140D8B500 moves a D2DesecratedDataStrc. Its old name, a tree node's constructor, came from a function with the same code. names.csv still has it.
+- bcStrCopy has Blizzard's own prototype (char*, unsigned __int64, const char*) in D2Common/Inlines.h.
