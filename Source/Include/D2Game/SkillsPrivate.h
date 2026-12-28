@@ -1,6 +1,7 @@
 #pragma once
 // What the files of D2Game/Skills share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/Inlines.h"
@@ -19,7 +20,6 @@ struct D2AnimSeqTxt;
 struct D2Area;
 struct D2AreaEffectStrc;
 struct D2AreaSearchStrc;
-struct D2AssertSite;
 struct D2ClientGlobalsStrc;
 struct D2CrushingBlowStrc;
 struct D2DifficultyLevelsTxt;
@@ -645,7 +645,7 @@ D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
 void* sub_00000001403361E0(void*, void*);   // 0x00000001403361E0
 void* sub_0000000140352160(void*);   // 0x0000000140352160
 int sub_0000000140367BA0(void*, void*, ...);   // 0x0000000140367BA0
-bool sub_000000014048B790(D2AssertSite*, const char*, ...);   // 0x000000014048B790
+bool sub_000000014048B790(bcErrorRecord*, const char*, ...);   // 0x000000014048B790
 void* sub_000000014048CC30(void*);   // 0x000000014048CC30
 void sub_000000014048CD00(void*);   // 0x000000014048CD00
 void sub_000000014048D5D0(void*, void*);   // 0x000000014048D5D0
@@ -1247,7 +1247,7 @@ void sub_0000000140DB06F0(D2GameStrc*, UNIT*);   // 0x0000000140DB06F0
 void sub_0000000140DD9E50(void*, UNIT*);   // 0x0000000140DD9E50
 UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 void* sub_0000000140DE9DA0(void*, void*);   // 0x0000000140DE9DA0
-bool sub_0000000140DE9FB0(D2AssertSite*, const char*, const int&, const unsigned long long&, const int&);   // 0x0000000140DE9FB0
+bool sub_0000000140DE9FB0(bcErrorRecord*, const char*, const int&, const unsigned long long&, const int&);   // 0x0000000140DE9FB0
 void* sub_0000000140DEAA40(void*);   // 0x0000000140DEAA40
 void* sub_0000000140DEAA50(void*);   // 0x0000000140DEAA50
 void* sub_0000000140DEAA60(void*);   // 0x0000000140DEAA60

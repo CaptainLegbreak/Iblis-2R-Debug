@@ -4,7 +4,7 @@
 // iblis: std:c++17
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
 
@@ -135,7 +135,7 @@ extern char g_00000001489D5CE0[];   // 0x00000001489D5CE0
 void sub_0000000143F93B40(EndGameTimerPanel* pThis)
 {
     pThis->p168 = (Object_143F93B40*)sub_000000014069D660(pThis, (void*)"TimerLabel");
-    sub_0000000140387B90((LootFilterString*)(&pThis->n178), StrGetStringByKey(StringView("LordofTerrordied")));
+    sub_0000000140387B90((LootFilterString*)(&pThis->n178), StrGetStringByKey(blz::string_view("LordofTerrordied")));
     if ((Object_143F93B40*)pThis->p168)
     {
         ((Object_143F93B40*)pThis->p168)->Slot9(0);

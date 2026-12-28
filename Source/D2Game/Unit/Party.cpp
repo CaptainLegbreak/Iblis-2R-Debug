@@ -2,22 +2,10 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 21 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Game.h"
 #include "D2Game/UnitPrivate.h"
 
-#define BC_VERIFY_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFY(expr) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 
 struct D2InventoryStrc;
 struct Object_140A70680;
@@ -60,7 +48,6 @@ struct Object_140D87AD0;
 struct Object_140D87B40;
 struct Object_140D87B90;
 struct Object_140D87B90_1;
-struct VerifySite;
 
 
 typedef void (*Fn_140D87110)(void*, void*, void*);
@@ -273,15 +260,6 @@ struct Object_140D87B90_1
 {
     int n00;                            // 0x00
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 
 
@@ -302,12 +280,12 @@ void GAME_InitParty(Object_140D866F0* ptGame)
 {
     short* ptSystem = nullptr;
 #line 25 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
 #line 26 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
-    D2_ASSERT(!ptGame->hParty);
+    BC_ASSERT(!ptGame->hParty);
     ptSystem = (short*)sub_0000000140D88440(sub_0000000141A00380());
 #line 28 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
-    D2_ASSERT(ptSystem);
+    BC_ASSERT(ptSystem);
     *ptSystem = 3;
     ptGame->hParty = ptSystem;
 }
@@ -321,7 +299,7 @@ void PARTY_FreePartyControl(Object_140D867D0_3* ptGame)
     Object_140D867D0_2* pLocal4 = nullptr;
     Object_140D867D0_2* pLocal5 = nullptr;
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     if (!ptGame->p5670)
         return;
     pLocal1 = ptGame->p5670;
@@ -352,10 +330,10 @@ unsigned short PARTY_CreateParty(D2GameStrc* pArg1)
     Object_140D86930* ptSystem = (*(Object_140D86930**)&pArg1->hParty);
     Object_140D86930_1* ptParty = nullptr;
 #line 125 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
-    D2_ASSERT(ptSystem);
+    BC_ASSERT(ptSystem);
     ptParty = (Object_140D86930_1*)sub_0000000140D88320(sub_0000000141A00380());
 #line 127 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
-    D2_ASSERT(ptParty);
+    BC_ASSERT(ptParty);
     ptParty->n00 = sub_0000000140D877A0(pArg1);
     ptParty->p10 = ptSystem->p08;
     ptSystem->p08 = ptParty;
@@ -369,7 +347,7 @@ void PARTY_RemoveParty(D2GameStrc* pArg1, unsigned short nArg2)
     Object_140D86A10_2* pLocal1 = nullptr;
     Object_140D86A10_2* pLocal2 = nullptr;
 #line 177 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
-    D2_ASSERT(ptSystem);
+    BC_ASSERT(ptSystem);
     pLocal1 = ptSystem->p08;
     while (pLocal1)
     {
@@ -397,16 +375,16 @@ int PARTY_AddPlayerToParty(D2GameStrc* pArg1, unsigned short nArg2, UNIT* hPlaye
     if (!ptParty || UnitGetType(hPlayer))
     {
 #line 251 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
-        D2_ASSERT(ptParty);
+        BC_ASSERT(ptParty);
 #line 252 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
-        D2_ASSERT(UnitGetType(hPlayer) == UNIT_PLAYER);
+        BC_ASSERT(UnitGetType(hPlayer) == UNIT_PLAYER);
         return 0;
     }
     if (sub_0000000140D87A40((Object_140D87A40*)ptParty, nLocal2))
         return 1;
     ptNode = (Object_140D86B00_1*)sub_0000000140D883B0(sub_0000000141A00380());
 #line 262 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
-    D2_ASSERT(ptNode);
+    BC_ASSERT(ptNode);
     ptNode->n00 = nLocal2;
     ptNode->p08 = ptParty->p08;
     ptParty->p08 = ptNode;
@@ -434,13 +412,13 @@ void PARTY_LeaveParty(D2GameStrc* pArg1, UNIT* hPlayer)
     int nLocal3 = UnitGetIdEx(hPlayer, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp", 297);
     unsigned short nLocal4 = 0xFFFF;
 #line 300 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
-    D2_ASSERT(UnitGetType(hPlayer) == UNIT_PLAYER);
+    BC_ASSERT(UnitGetType(hPlayer) == UNIT_PLAYER);
     nLocal4 = PARTY_GetPartyIdForUnitOwner(pArg1, hPlayer);
     if (nLocal4 == 0xFFFF)
         return;
     ptParty = (Object_140D86CF0_1*)PARTY_FindParty(pArg1, nLocal4);
 #line 308 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
-    D2_ASSERT(ptParty);
+    BC_ASSERT(ptParty);
     pLocal1 = ptParty->p08;
     while (pLocal1)
     {
@@ -527,7 +505,7 @@ void PARTY_IteratePartyMembers(void* pArg1, unsigned short nArg2, void* pArg3, v
     {
         void* hUnit = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 0, pLocal2->n00);
 #line 431 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
-        D2_ASSERT_TEXT(hUnit, "hUnit");
+        BC_ASSERT(hUnit);
         if (hUnit)
         {
             ((void (*)(void*, void*, void*))pArg3)(pArg1, hUnit, pArg4);
@@ -560,7 +538,7 @@ void PARTY_IteratePartyMembersInSameLevel(D2GameStrc* pArg1, UNIT* pArg2, Fn_140
     {
         UNIT* hUnit = (UNIT*)SUNIT_GetServerUnit(pArg1, 0, pLocal5->n00);
 #line 481 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
-        D2_ASSERT(hUnit);
+        BC_ASSERT(hUnit);
         if (hUnit)
         {
             ROOM* pLocal6 = UnitGetRoom(hUnit);
@@ -655,9 +633,9 @@ unsigned short PARTY_GetPartyIdForUnitOwner(D2GameStrc* ptGame, UNIT* hPlayer)
     if (pLocal2)
         nLocal5 = ((int(*)(Object_140A70680*))INVENTORYGetLinkUnitId)((Object_140A70680*)pLocal2);
 #line 638 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
-    D2_ASSERT(UnitGetType(hPlayer) == UNIT_PLAYER);
+    BC_ASSERT(UnitGetType(hPlayer) == UNIT_PLAYER);
 #line 639 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     pLocal1 = (*(Object_140D87620**)&ptGame->hParty);
     if (!pLocal1)
         return 0xFFFF;
@@ -709,7 +687,7 @@ static int sub_0000000140D877A0(D2GameStrc* pArg1)
 static void sub_0000000140D87870(D2GameStrc* pArg1, Object_140D87870* ptParty)
 {
 #line 146 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
-    D2_ASSERT(ptParty);
+    BC_ASSERT(ptParty);
     Object_140D87870_1* pLocal1 = ptParty->p08;
     while (pLocal1)
     {
@@ -736,7 +714,7 @@ static void* PARTY_FindParty(D2GameStrc* pArg1, unsigned short nArg2)
     Object_140D87990* ptSystem = (*(Object_140D87990**)&pArg1->hParty);
     Object_140D87990_2* pLocal1 = nullptr;
 #line 207 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
-    D2_ASSERT(ptSystem);
+    BC_ASSERT(ptSystem);
     pLocal1 = ptSystem->p08;
     while (pLocal1)
     {
@@ -751,7 +729,7 @@ static void* PARTY_FindParty(D2GameStrc* pArg1, unsigned short nArg2)
 static int sub_0000000140D87A40(Object_140D87A40* ptParty, int nArg2)
 {
 #line 226 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
-    D2_ASSERT_TEXT(ptParty, "ptParty");
+    BC_ASSERT(ptParty);
     Object_140D87A40_1* pLocal1 = (Object_140D87A40_1*)ptParty->p08;
     while (pLocal1)
     {

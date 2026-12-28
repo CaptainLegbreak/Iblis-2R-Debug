@@ -5,8 +5,8 @@
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2R/Records.h"
-#include "D2Assert.h"
-#include "D2R/StringView.h"
+#include "bc/assert.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
 
@@ -242,7 +242,7 @@ void sub_00000001406975D0(ImbueItemsPanel* pThis)
         if ((short)sub_00000001404B9340() == 511)
         {
             Object_1406975D0_1 tLocal4;
-            sub_0000000140384160((Object_140384160*)(&tLocal4), StrGetStringByKey(StringView("Addsocketsui2")));
+            sub_0000000140384160((Object_140384160*)(&tLocal4), StrGetStringByKey(blz::string_view("Addsocketsui2")));
             sub_00000001415D8460((Object_1415D8460_1*)pLocal1, &tLocal4);
         }
         else
@@ -250,13 +250,13 @@ void sub_00000001406975D0(ImbueItemsPanel* pThis)
             if ((short)sub_00000001404B9340() == 512)
             {
                 Object_1406975D0_3 tLocal7;
-                sub_0000000140384160((Object_140384160*)(&tLocal7), StrGetStringByKey(StringView("Rename Instruct")));
+                sub_0000000140384160((Object_140384160*)(&tLocal7), StrGetStringByKey(blz::string_view("Rename Instruct")));
                 sub_00000001415D8460((Object_1415D8460_1*)pLocal1, &tLocal7);
             }
             else
             {
                 Object_1406975D0_5 tLocal10;
-                sub_0000000140384160((Object_140384160*)(&tLocal10), StrGetStringByKey(StringView("upgraderestrictEx")));
+                sub_0000000140384160((Object_140384160*)(&tLocal10), StrGetStringByKey(blz::string_view("upgraderestrictEx")));
                 sub_00000001415D8460((Object_1415D8460_1*)pLocal1, &tLocal10);
             }
         }
@@ -274,7 +274,7 @@ void sub_00000001406975D0(ImbueItemsPanel* pThis)
     {
         unsigned char nLocal15;
         void* pLocal14 = sub_0000000140335370(&nLocal15);
-        void* pLocal18 = StrGetStringByKey(StringView("Upgrade"));
+        void* pLocal18 = StrGetStringByKey(blz::string_view("Upgrade"));
         Object_1406975D0_8 tLocal19;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal19, pLocal18, (unsigned long long)pLocal14);
         sub_0000000140699A10((Object_140699A10*)pLocal13, &tLocal19);
@@ -283,7 +283,7 @@ void sub_00000001406975D0(ImbueItemsPanel* pThis)
         {
             unsigned char nLocal21;
             void* pLocal20 = sub_0000000140335370(&nLocal21);
-            void* pLocal24 = StrGetStringByKey(StringView("ok"));
+            void* pLocal24 = StrGetStringByKey(blz::string_view("ok"));
             Object_1406975D0_10 tLocal25;
             ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal25, pLocal24, (unsigned long long)pLocal20);
             sub_0000000140699A10((Object_140699A10*)pLocal13, &tLocal25);
@@ -293,7 +293,7 @@ void sub_00000001406975D0(ImbueItemsPanel* pThis)
         {
             unsigned char nLocal27;
             void* pLocal26 = sub_0000000140335370(&nLocal27);
-            void* pLocal30 = StrGetStringByKey(StringView("Addsocketsui"));
+            void* pLocal30 = StrGetStringByKey(blz::string_view("Addsocketsui"));
             Object_1406975D0_12 tLocal31;
             ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal31, pLocal30, (unsigned long long)pLocal26);
             sub_0000000140699A10((Object_140699A10*)pLocal13, &tLocal31);
@@ -305,7 +305,7 @@ void sub_00000001406975D0(ImbueItemsPanel* pThis)
             {
                 unsigned char nLocal33;
                 void* pLocal32 = sub_0000000140335370(&nLocal33);
-                void* pLocal36 = StrGetStringByKey(StringView("Personalizeui"));
+                void* pLocal36 = StrGetStringByKey(blz::string_view("Personalizeui"));
                 Object_1406975D0_14 tLocal37;
                 ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal37, pLocal36, (unsigned long long)pLocal32);
                 sub_0000000140699A10((Object_140699A10*)pLocal13, &tLocal37);
@@ -319,7 +319,7 @@ void sub_00000001406975D0(ImbueItemsPanel* pThis)
         if (pLocal38)
         {
             Object_1406975D0_16 tLocal41;
-            sub_0000000140384160((Object_140384160*)(&tLocal41), StrGetStringByKey(StringView("Upgrade")));
+            sub_0000000140384160((Object_140384160*)(&tLocal41), StrGetStringByKey(blz::string_view("Upgrade")));
             sub_00000001406999D0((Object_1406999D0*)pLocal38, &tLocal41);
             if (!g_0000000149E89AC8)
             {
@@ -329,7 +329,7 @@ void sub_00000001406975D0(ImbueItemsPanel* pThis)
             if ((short)sub_00000001404B9340() == 511)
             {
                 Object_1406975D0_18 tLocal44;
-                sub_0000000140384160((Object_140384160*)(&tLocal44), StrGetStringByKey(StringView("Addsocketsui")));
+                sub_0000000140384160((Object_140384160*)(&tLocal44), StrGetStringByKey(blz::string_view("Addsocketsui")));
                 sub_00000001406999D0((Object_1406999D0*)pLocal38, &tLocal44);
             }
             else
@@ -551,7 +551,7 @@ void* sub_0000000140698700(ImbueItemsPanel* pThis)
             }
         }
     }
-    return StrGetStringByKey(StringView((const char*)((const char*)pLocal1)));
+    return StrGetStringByKey(blz::string_view((const char*)((const char*)pLocal1)));
 }
 
 // 0x0000000140698790
@@ -592,7 +592,7 @@ void sub_0000000140698790(Object_140698790* pArg1)
         break;
     default:
 #line 152 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ImbueItemsPanel.cpp"
-        D2_ASSERT(0);
+        BC_ASSERT(0);
     }
 }
 

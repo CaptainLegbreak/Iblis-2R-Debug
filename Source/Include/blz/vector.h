@@ -1,15 +1,9 @@
 #pragma once
 // What the game's inline functions use of Blizzard's own vector (blz 3.11.4, include/blz/vector.h): the elements, how many, and the checked
 // operator[]. Every instance has addresses of its own: give them with `// 0x<VA> instance:vector<T>::size` lines beside the type.
-#include "D2Assert.h"
+#include "bc/assert.h"
 
-bool sub_0000000140334FE0(D2AssertSite*, const unsigned long long&, const unsigned long long&);   // 0x0000000140334FE0
-
-// an assert whose report gets the two values
-#define BLZ_VECTOR_ASSERT_INDEX() \
-    ((void)((n < m_size) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "n", "Assertion Failed", "BC_ASSERT: n < m_size", true }; \
-        return sub_0000000140334FE0(&site, n, m_size); }() && (__debugbreak(), 0))))
+bool sub_0000000140334FE0(bcErrorRecord*, const unsigned long long&, const unsigned long long&);   // 0x0000000140334FE0
 
 namespace blz
 {
@@ -29,9 +23,8 @@ struct vector
     const T& operator[](unsigned long long n) const
     {
 #line 459 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\vector.h"
-        BLZ_VECTOR_ASSERT_INDEX();
+        BC_ASSERT_WITH(n < m_size, "n < m_size", "n", sub_0000000140334FE0, n, m_size);
         return m_data[n];
     }
 };
 }
-#undef BLZ_VECTOR_ASSERT_INDEX

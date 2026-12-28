@@ -5,25 +5,12 @@
 #include <intrin.h>
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140484C00(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE_sub_000000014037A990(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014037A990(&site, message); }() && (__debugbreak(), 0))))
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
 
-struct D2AssertSite;
 struct Interface_140896890;
 struct Interface_140896890_1;
 struct Interface_140896890_2;
@@ -195,11 +182,11 @@ void sub_0000000140896730(BordersPanel* pThis)
     pThis->m_rightClickCatcher = FindDescendant(pThis, "RightClickCatcher");
     pThis->m_leftClickCatcher = FindDescendant(pThis, "LeftClickCatcher");
 #line 23 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BordersPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pThis->m_leftClickCatcher && pThis->m_rightClickCatcher, "m_leftClickCatcher && m_rightClickCatcher", "Panel borders need click catchers");
+    BC_ASSERT_MESSAGE(pThis->m_leftClickCatcher && pThis->m_rightClickCatcher, "m_leftClickCatcher && m_rightClickCatcher", sub_0000000140484C00, "Panel borders need click catchers");
     pThis->m_leftBorderHD = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"LeftAnchor");
     pThis->m_rightBorderHD = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"RightAnchor");
 #line 28 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BordersPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE_sub_000000014037A990((!UISystem::GetRenderingToHD() || (pThis->m_leftBorderHD && pThis->m_rightBorderHD)), "m_leftBorderHD && m_rightBorderHD", "HD panel borders are not valid");
+    BC_ASSERT_MESSAGE((!UISystem::GetRenderingToHD() || (pThis->m_leftBorderHD && pThis->m_rightBorderHD)), "m_leftBorderHD && m_rightBorderHD", sub_000000014037A990, "HD panel borders are not valid");
     sub_00000001415B01F0(pThis);
 }
 
@@ -275,16 +262,11 @@ void BordersPanel_Draw(BordersPanel* pThis)
     sub_000000014033AAB0(&tLocal1);
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssertMessage(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000140896F40
 void* sub_0000000140896F40()
 {
 #line 15 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BordersPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "filename", TYPE_NONE(3), 360, nullptr, 40, -1, -1 },
         { "leftPositions", 4, 400, TYPE_OF("IntPoint"), 8, 5, 440 },
@@ -296,11 +278,6 @@ void* sub_0000000140896F40()
     static sub_0000000140897850 s_tType((void*)s_aFields);
     return &s_tType;
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140484C00(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x00000001408976F0
 void* sub_00000001408976F0(Object_1415B5BF0* pArg1, void* pArg2, void* pArg3)

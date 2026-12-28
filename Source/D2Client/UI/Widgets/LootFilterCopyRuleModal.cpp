@@ -4,24 +4,11 @@
 // iblis: std:c++17
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define BC_VERIFY_VALUE(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001406088E0(&site, message); }() && (__debugbreak(), 0))))
 
 struct Buffer;
-struct D2AssertSite;
 struct D2ButtonWidgetStrc;
 struct Object_140384160_in3DEC0;
 struct Object_1404774B0;
@@ -40,7 +27,6 @@ struct Object_143F3E2A0_2;
 struct Object_143F3E630_1;
 struct Object_143F3E630_in3DEC0;
 struct Object_143FAB1F0;
-struct VerifySite;
 struct sub_00000001403C03E0_Pair;
 
 
@@ -93,15 +79,6 @@ struct Object_143F3E630_in3DEC0
     void sub_0000000143F3E4B0();   // 0x0000000143F3E4B0
     void* _unk0x00[1];
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_00000001403C03E0_Pair
 {
     void* Make(void*);   // 0x00000001403C03E0
@@ -124,9 +101,9 @@ void sub_0000000143F3DEC0(LootFilterCopyRuleModal* pThis)
     Object_143F3DEC0_1 tLocal3;
     sub_0000000143FAB260(pLocal2, &tLocal3, pThis->p2C8);
 #line 38 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterCopyRuleModal.cpp"
-    D2_ASSERT_TEXT_MESSAGE(!sub_00000001403975D0(&tLocal3), "!ruleName.empty()", "Unable to find loot filter rule to copy!");
+    BC_ASSERT_MESSAGE(!sub_00000001403975D0(&tLocal3), "!ruleName.empty()", sub_00000001406088E0, "Unable to find loot filter rule to copy!");
 #line 41 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterCopyRuleModal.cpp"
-    if (BC_VERIFY_VALUE(pThis->p2B0, "m_labelTextBox"))
+    if (BC_VERIFY_TEXT(pThis->p2B0, "m_labelTextBox"))
     {
         Object_143F3DEC0_2 tLocal4;
         sub_0000000140339830(&tLocal4);
@@ -178,7 +155,7 @@ void sub_0000000143F3E2A0(LootFilterCopyRuleModal* pThis)
 {
     void* pLocal1 = 0;
 #line 79 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterCopyRuleModal.cpp"
-    if (BC_VERIFY_VALUE(pThis->p2B8, "m_profileDropdownWidget") && BC_VERIFY_VALUE(pThis->p2A8, "m_viewModel"))
+    if (BC_VERIFY_TEXT(pThis->p2B8, "m_profileDropdownWidget") && BC_VERIFY_TEXT(pThis->p2A8, "m_viewModel"))
     {
         void* pLocal2 = pThis->p2B8;
         Object_143F3E2A0_1 tLocal3;
@@ -195,12 +172,12 @@ void sub_0000000143F3E2A0(LootFilterCopyRuleModal* pThis)
     void* pLocal6 = pThis->p2A8;
     void* ruleToCopy = sub_0000000143FAB1F0((Object_143FAB1F0*)pLocal6, pThis->p2C8);
 #line 91 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterCopyRuleModal.cpp"
-    D2_ASSERT_TEXT(ruleToCopy, "ruleToCopy");
+    BC_ASSERT(ruleToCopy);
     Object_143F3E2A0_2 tLocal8;
     sub_0000000140476E50(&tLocal8, ruleToCopy);
     sub_0000000140641800(pLocal1, &tLocal8);
 #line 95 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterCopyRuleModal.cpp"
-    if (BC_VERIFY_VALUE(pThis->m_parent, "m_parent"))
+    if (BC_VERIFY_TEXT(pThis->m_parent, "m_parent"))
     {
         sub_0000000143F16120((Object_143F16120*)(pThis->m_parent));
     }

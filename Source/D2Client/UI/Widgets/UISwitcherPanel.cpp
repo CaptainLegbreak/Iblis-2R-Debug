@@ -4,17 +4,13 @@
 // iblis: std:c++17
 #include <initializer_list>
 #include <intrin.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssertMessage(&site, message); }() && (__debugbreak(), 0))))
 
 struct Container_1408472F0;
 struct D2UIManagerStrc;
@@ -191,7 +187,7 @@ extern char g_0000000145C997F8[];   // 0x0000000145C997F8
 void* sub_0000000140845530()
 {
 #line 42 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\UISwitcherPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "panels", 5, 360, TYPE_OF("UI"), 4, 8, 392 },
         { "interruptablePanels", 5, 396, TYPE_OF("UI"), 4, 8, 428 },

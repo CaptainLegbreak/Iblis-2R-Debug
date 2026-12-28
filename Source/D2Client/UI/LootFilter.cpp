@@ -3,17 +3,9 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/UIPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 
 struct Buffer;
 struct Class_140645A30;
@@ -175,7 +167,6 @@ struct SetD_14011B700;
 struct String_14007A040;
 struct Temp_1406455D0;
 struct Value_140641A30;
-struct VerifySite;
 struct sub_00000001403C03E0_Pair;
 struct sub_00000001406463F0_Object;
 struct sub_0000000149E89E30_Static;
@@ -934,15 +925,6 @@ struct Value_140641A30
     void* _unk0x00;
     char _unk0x08[40];
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_00000001403C03E0_Pair
 {
     void* Make(void*);   // 0x00000001403C03E0
@@ -998,7 +980,7 @@ bool sub_0000000140640800(Object_140640800_2* pArg1, void* pArg2)
 bool sub_00000001406408C0(Object_1406408C0_2* pArg1, Object_1406408C0* pArg2)
 {
 #line 62 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilter.cpp"
-    D2_ASSERT_TEXT(pArg2->p00 && pArg2->p08, "lfItemData.hItem && lfItemData.itemStats");
+    BC_ASSERT_TEXT(pArg2->p00 && pArg2->p08, "lfItemData.hItem && lfItemData.itemStats");
     unsigned char nLocal1 = !sub_0000000140646220((Object_140646220*)pArg1) && !sub_00000001406463D0((Object_1406463D0*)pArg1) ? false : true;
     unsigned char nLocal2 = (unsigned char)sub_0000000140646130((Object_140646130*)pArg1);
     unsigned char nLocal3 = (unsigned char)sub_0000000140646180((Object_140646180*)pArg1);
@@ -1012,7 +994,7 @@ bool sub_00000001406408C0(Object_1406408C0_2* pArg1, Object_1406408C0* pArg2)
     bool nLocal7 = 0;
     E8 nLocal8 = (E8)(pArg2->p18 ? (unsigned char)sub_0000000140646110(pArg2->p18) : (unsigned char)0);
 #line 82 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilter.cpp"
-    D2_ASSERT_TEXT((int)nLocal8 < DataTablesGetNumItemUICategories(UnitGetGameVersion((UNIT const*)pArg2->p00)), "static_cast<uint8>(uiCat) < DataTablesGetNumItemUICategories(UnitGetGameVersion(lfItemData.hItem))");
+    BC_ASSERT_TEXT((int)nLocal8 < DataTablesGetNumItemUICategories(UnitGetGameVersion((UNIT const*)pArg2->p00)), "static_cast<uint8>(uiCat) < DataTablesGetNumItemUICategories(UnitGetGameVersion(lfItemData.hItem))");
     if (nLocal8 == E8())
     {
         if (sub_00000001406463F0((sub_00000001406463F0_Object*)pArg1) && pArg2->p08->n12E == 4)
@@ -1213,7 +1195,7 @@ bool sub_0000000140641400(Object_140641400* pArg1, int nArg2)
 bool sub_0000000140641480(Object_1406463D0* pArg1, Object_140641480* itemData)
 {
 #line 266 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilter.cpp"
-    D2_ASSERT(itemData);
+    BC_ASSERT(itemData);
     int nLocal1 = itemData->n04;
     bool bLocal2 = false;
     if (sub_00000001406463D0(pArg1) && (nLocal1 == 2 || nLocal1 == 1 || nLocal1 == 3) && (itemData->n20 & 0x400000 || itemData->n20 & 0x800))
@@ -1306,7 +1288,7 @@ bool sub_0000000140641800(void* pArg1, void* pArg2)
 bool sub_0000000140641860(Object_140641860* pArg1, unsigned long long nArg2)
 {
 #line 350 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilter.cpp"
-    if (BC_VERIFY_VALUE((void*)nArg2 < sub_0000000140480FC0(&pArg1->n00), "index < m_rules.size()"))
+    if (BC_VERIFY_TEXT((void*)nArg2 < sub_0000000140480FC0(&pArg1->n00), "index < m_rules.size()"))
     {
         void* pLocal1 = pArg1;
         sub_0000000140648AC0((Object_140648AC0_2*)pLocal1, (Object_140648AC0*)((Object_140641860_1*)sub_0000000140646A70(&pArg1->n00) + (nArg2)));
@@ -1322,7 +1304,7 @@ bool sub_0000000140641860(Object_140641860* pArg1, unsigned long long nArg2)
 bool sub_00000001406418F0(Object_1406418F0* pArg1, void* pArg2, void* pArg3)
 {
 #line 363 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilter.cpp"
-    if (BC_VERIFY_VALUE(pArg2 < sub_0000000140480FC0(&pArg1->n00), "index < m_rules.size()"))
+    if (BC_VERIFY_TEXT(pArg2 < sub_0000000140480FC0(&pArg1->n00), "index < m_rules.size()"))
     {
         void* pLocal1 = pArg1;
         void* pLocal2 = sub_0000000140645AB0(pLocal1, pArg2);

@@ -6,50 +6,13 @@
 #include <intrin.h>
 #include <cmath>
 #include <xmmintrin.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
 #include "D2UI/UISystem.h"
 #include "D2Client/GamePrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014040C5E0(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_ARGS(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_0000000140529E40(&site, message); }() && (__debugbreak(), 0))))
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_000000014052A550((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_VERIFY_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_VERIFY_SAY(expr, captures, text, message, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        __VA_ARGS__ }() && (__debugbreak(), 0)))
 
 struct Array_1405319C0;
 struct Array_140531AA0;
@@ -59,7 +22,6 @@ struct Class_14051D4C0;
 struct Class_1405227E0_14044D900;
 struct Class_1405336B0;
 struct D2Array_140531B60;
-struct D2AssertSite;
 struct D2CoordFStrc;
 struct D2DynamicPathStrc;
 struct Element_1405319C0;
@@ -500,8 +462,6 @@ struct Streamer;
 struct TargetingController;
 struct Temp_140335510;
 struct Vector_140531BC0;
-struct VerifySite;
-struct VerifySiteMessage;
 struct sub_00000001403FF9C0_Value;
 
 enum
@@ -3315,24 +3275,6 @@ struct Vector_140531BC0
     Element_140531BC0& operator[](unsigned long long);   // 0x0000000140531BC0
     void* _unk0x00[1];
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
-struct VerifySiteMessage
-{
-    const char* szFile;                     // 0x00
-    int nLine;                              // 0x08
-    const char* szMessage;                  // 0x10
-    const char* szTitle;                    // 0x18
-    const char* szExpression;               // 0x20
-    unsigned char nKind;                    // 0x28
-};
 struct sub_00000001403FF9C0_Value
 {
     ~sub_00000001403FF9C0_Value();   // 0x00000001403FC450
@@ -3408,7 +3350,7 @@ extern "C" float cosf(float);
 void sub_000000014051D540(Object_14051D540* pArg1)
 {
 #line 55 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-    D2_ASSERT_TEXT_MESSAGE(!pArg1->n1948, "!m_initialized", "Controller manager is being initialized more than once.");
+    BC_ASSERT_MESSAGE(!pArg1->n1948, "!m_initialized", sub_000000014040C5E0, "Controller manager is being initialized more than once.");
     Object_14051D540_1 tLocal1;
     tLocal1.n00 = 0;
     tLocal1.n01 = 0;
@@ -3471,16 +3413,11 @@ void sub_000000014051D540(Object_14051D540* pArg1)
     pArg1->n1948 = 1;
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140529370(&site, message); }() && (__debugbreak(), 0))))
 // 0x000000014051D8E0
 void sub_000000014051D8E0(Object_14051D8E0* pArg1)
 {
 #line 89 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pArg1->n1948, "m_initialized", "Controller manager is not initialized.");
+    BC_ASSERT_MESSAGE(pArg1->n1948, "m_initialized", sub_0000000140529370, "Controller manager is not initialized.");
     if (pArg1->p39C10)
     {
         void* pLocal1 = sub_0000000140507350(sub_0000000140A2E750());
@@ -3547,11 +3484,6 @@ void sub_000000014051D8E0(Object_14051D8E0* pArg1)
     pArg1->n1948 = 0;
     sub_0000000140530AA0(&tLocal4);
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014040C5E0(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x000000014051DE20
 void sub_000000014051DE20(Object_14051DE20* pArg1, unsigned int nArg2, void* pArg3)
@@ -3831,7 +3763,7 @@ void* sub_000000014051EA30(void* pArg1, int nArg2, unsigned char nArg3)
         }
     }
 #line 913 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-    D2_ASSERT_ARGS(0, "false", "\"Unknown SKILL_BUTTON/hotkeyIndex\"", sub_0000000140529230, "Unknown SKILL_BUTTON/hotkeyIndex", nArg2);
+    BC_ASSERT_WITH(0, "false", "\"Unknown SKILL_BUTTON/hotkeyIndex\"", sub_0000000140529230, "Unknown SKILL_BUTTON/hotkeyIndex", nArg2);
     unsigned char nLocal3;
     sub_00000001403353E0(pArg1, (void const*)g_0000000145C215BB, (unsigned long long)sub_0000000140335370(&nLocal3));
     return pArg1;
@@ -3845,7 +3777,7 @@ void* sub_000000014051EC90(void* pArg1, int nArg2)
     if (nLocal2 == -1)
     {
 #line 925 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-        D2_ASSERT_ARGS(0, "false", "\"The given controller key is not a valid SKILL_BUTTON/hotkeyIndex\"", sub_0000000140529780, "The given controller key is not a valid SKILL_BUTTON/hotkeyIndex", nArg2);
+        BC_ASSERT_WITH(0, "false", "\"The given controller key is not a valid SKILL_BUTTON/hotkeyIndex\"", sub_0000000140529780, "The given controller key is not a valid SKILL_BUTTON/hotkeyIndex", nArg2);
         unsigned char nLocal3;
         sub_00000001403353E0(pArg1, (void const*)g_0000000145C215BF, (unsigned long long)sub_0000000140335370(&nLocal3));
         return pArg1;
@@ -4210,7 +4142,7 @@ float sub_000000014051FD20(Object_14051FD20* pArg1, UNIT* pArg2)
 void* sub_000000014051FF10(Object_14051FF10* pArg1, int nArg2)
 {
 #line 1246 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-    if (BC_VERIFY_VALUE_WITH(nArg2 >= 0 && nArg2 < DataTablesGetNumSkills(GuessGameVersion()), "(skillType >= 0 && skillType < DataTablesGetNumSkills(GuessGameVersion()))", "\"Attempting to access skill data outside of the range of valid skilltypes %i\"", sub_0000000140529BA0, "Attempting to access skill data outside of the range of valid skilltypes %i", &nArg2))
+    if (BC_VERIFY_WITH(nArg2 >= 0 && nArg2 < DataTablesGetNumSkills(GuessGameVersion()), "(skillType >= 0 && skillType < DataTablesGetNumSkills(GuessGameVersion()))", "\"Attempting to access skill data outside of the range of valid skilltypes %i\"", sub_0000000140529BA0, "Attempting to access skill data outside of the range of valid skilltypes %i", &nArg2))
     {
         void* pLocal1 = &pArg1->n26E8;
         return &((Vector_140531BC0*)pLocal1)->operator[]((long long)nArg2);
@@ -4591,7 +4523,7 @@ void* sub_00000001405211E0(Object_1405211E0_1* pArg1)
 int sub_0000000140521260(void* pArg1, int index)
 {
 #line 2643 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-    D2_ASSERT_MESSAGE(index == 0 || index == 1, "The button queue only has two indices and a value outside of that range was passed in.");
+    BC_ASSERT_MESSAGE(index == 0 || index == 1, "index == 0 || index == 1", sub_0000000140529E40, "The button queue only has two indices and a value outside of that range was passed in.");
     int nLocal1 = -1;
     void* pLocal2 = pArg1;
     void* pLocal3;
@@ -4726,7 +4658,7 @@ void sub_00000001405227E0(Object_1405227E0_5* pArg1, void* pArg2)
         {
             void* pLocalX = pLocal10;
 #line 323 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-            if (BC_VERIFY_VALUE_WITH(nLocal6 < 8, "(classIndex < NUM_PLAYERCLASS)", "\"The player class index %i is invalid. Ignoring the data during load.\"", sub_0000000140529A40, "The player class index %i is invalid. Ignoring the data during load.", &nLocal6))
+            if (BC_VERIFY_WITH(nLocal6 < 8, "(classIndex < NUM_PLAYERCLASS)", "\"The player class index %i is invalid. Ignoring the data during load.\"", sub_0000000140529A40, "The player class index %i is invalid. Ignoring the data during load.", &nLocal6))
             {
                 void* pLocal13;
                 ((Class_1405227E0_14044D900*)(pLocalX))->sub_000000014044D900(&pLocal13);
@@ -4739,12 +4671,12 @@ void sub_00000001405227E0(Object_1405227E0_5* pArg1, void* pArg2)
                     int nLocal18 = -1;
                     sub_000000014052CBF0(pLocal17, (void*)"button", &nLocal18, 1);
 #line 329 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-                    if (BC_VERIFY_VALUE_WITH(nLocal18 > -1 && nLocal18 < 16, "(buttonIndex > SKILL_BUTTON_NONE && buttonIndex < SKILL_BUTTON_COUNT)", "\"Default button index %i is invalid. Ignoring the data during load.\"", sub_00000001405298E0, "Default button index %i is invalid. Ignoring the data during load.", &nLocal18))
+                    if (BC_VERIFY_WITH(nLocal18 > -1 && nLocal18 < 16, "(buttonIndex > SKILL_BUTTON_NONE && buttonIndex < SKILL_BUTTON_COUNT)", "\"Default button index %i is invalid. Ignoring the data during load.\"", sub_00000001405298E0, "Default button index %i is invalid. Ignoring the data during load.", &nLocal18))
                     {
                         int nLocal19 = -1;
                         sub_000000014052CBF0(pLocal17, (void*)"skill", &nLocal19, 1);
 #line 333 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-                        if (BC_VERIFY_VALUE_WITH(nLocal19 >= 0 && nLocal19 < DataTablesGetNumSkills(nLocal1), "(skillType >= 0 && skillType < DataTablesGetNumSkills(ver))", "\"The button default skill index %i is invalid. Ignoring the data during load.\"", sub_0000000140529D00, "The button default skill index %i is invalid. Ignoring the data during load.", &nLocal19))
+                        if (BC_VERIFY_WITH(nLocal19 >= 0 && nLocal19 < DataTablesGetNumSkills(nLocal1), "(skillType >= 0 && skillType < DataTablesGetNumSkills(ver))", "\"The button default skill index %i is invalid. Ignoring the data during load.\"", sub_0000000140529D00, "The button default skill index %i is invalid. Ignoring the data during load.", &nLocal19))
                         {
                             int nLocal20 = nLocal19;
                             void* pLocal21 = &pArg1->n24E8;
@@ -4808,7 +4740,7 @@ bool sub_0000000140522C80(Object_140522C80* pArg1, int nArg2, int nArg3)
     void* pLocal1 = &pArg1->n1950;
     Object_140522C80_1* pLocal2 = (Object_140522C80_1*)sub_00000001405319C0(pLocal1, (void*)(unsigned long long)(unsigned int)nArg2);
 #line 1356 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-    if (!BC_VERIFIED_MESSAGE(pLocal2->n1C == -1, "controllerUser.controllerActiveSkillButton == SKILL_BUTTON_NONE", "Something went wrong since we are attempting to trigger a different skill before another has finished."))
+    if (!BC_VERIFY_MESSAGE(pLocal2->n1C == -1, "controllerUser.controllerActiveSkillButton == SKILL_BUTTON_NONE", sub_000000014052A550, "Something went wrong since we are attempting to trigger a different skill before another has finished."))
         return true;
     UNIT* pLocal3 = UnitGetControl(nArg2);
     Object_140522C80_2* pLocal4 = nullptr;
@@ -4899,7 +4831,7 @@ unsigned char sub_0000000140523090(Object_140523090* pArg1, int nArg2, int nArg3
     else if (!nArg4 && pLocal2->n14)
         hotkeyIndex += 6;
 #line 2222 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-    D2_ASSERT(hotkeyIndex > SKILL_BUTTON_NONE && hotkeyIndex < SKILL_BUTTON_COUNT);
+    BC_ASSERT(hotkeyIndex > SKILL_BUTTON_NONE && hotkeyIndex < SKILL_BUTTON_COUNT);
     if (nArg4)
         pLocal2->n18 = hotkeyIndex;
     else
@@ -4970,12 +4902,12 @@ bool sub_00000001405235F0(Object_1405235F0* pArg1, unsigned int nArg2, int nArg3
     void* pLocal1 = &pArg1->n1950;
     Object_1405235F0_1* pLocal2 = (Object_1405235F0_1*)&((Array_1405319C0*)pLocal1)->operator[]((unsigned long long)nArg2);
 #line 1469 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-    if (!BC_VERIFY_VALUE_WITH(pLocal2->n1C != -1, "(controllerUser.controllerActiveSkillButton != SKILL_BUTTON_NONE)", "\"An invalid skill button is trying to be used %i\"", sub_00000001405294C0, "An invalid skill button is trying to be used %i", &nArg3))
+    if (!BC_VERIFY_WITH(pLocal2->n1C != -1, "(controllerUser.controllerActiveSkillButton != SKILL_BUTTON_NONE)", "\"An invalid skill button is trying to be used %i\"", sub_00000001405294C0, "An invalid skill button is trying to be used %i", &nArg3))
     {
         return true;
     }
 #line 1474 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-    if (!BC_VERIFY_VALUE_WITH(pLocal2->n1C == nArg3, "(controllerUser.controllerActiveSkillButton == eSkillButton)", "\"An invalid skill button is trying to be used %i\"", sub_00000001405294C0, "An invalid skill button is trying to be used %i", &nArg3))
+    if (!BC_VERIFY_WITH(pLocal2->n1C == nArg3, "(controllerUser.controllerActiveSkillButton == eSkillButton)", "\"An invalid skill button is trying to be used %i\"", sub_00000001405294C0, "An invalid skill button is trying to be used %i", &nArg3))
     {
         return false;
     }
@@ -5086,7 +5018,7 @@ bool sub_00000001405235F0(Object_1405235F0* pArg1, unsigned int nArg2, int nArg3
             {
             default:
 #line 1594 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-                BC_VERIFY_SAY(false, (&c0 = *(Object_140531D80_2*)pLocal2, &c1 = *(Object_140531D80_1_in235F0*)pArg1), "false", "\"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.\"", void* pLocal1 = &(&c1)->n26E8; void* pLocal2 = &((Vector_140531BC0*)pLocal1)->operator[]((long long)(&c0)->n24); void* pLocal3 = &(&c0)->n24; return sub_000000014052A140(&site, (void*)"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.", pLocal3, pLocal2););
+                BC_VERIFY_SAY(false, (&c0 = *(Object_140531D80_2*)pLocal2, &c1 = *(Object_140531D80_1_in235F0*)pArg1), "false", "\"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.\"", void* pLocal1 = &(&c1)->n26E8; void* pLocal2 = &((Vector_140531BC0*)pLocal1)->operator[]((long long)(&c0)->n24); void* pLocal3 = &(&c0)->n24; return sub_000000014052A140(&record, (void*)"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.", pLocal3, pLocal2););
             case 0:
             case 3:
             case 4:
@@ -5114,7 +5046,7 @@ bool sub_00000001405235F0(Object_1405235F0* pArg1, unsigned int nArg2, int nArg3
                 break;
             default:
 #line 1623 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-                BC_VERIFY_SAY(false, (&c0 = *(Object_1405329C0_2*)pLocal2, &c1 = *(Object_1405329C0_1*)pArg1), "false", "\"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.\"", void* pLocal1 = &(&c1)->n26E8; void* pLocal2 = &((Vector_140531BC0*)pLocal1)->operator[]((long long)(&c0)->n24); void* pLocal3 = &(&c0)->n24; return sub_000000014052A140(&site, (void*)"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.", pLocal3, pLocal2););
+                BC_VERIFY_SAY(false, (&c0 = *(Object_1405329C0_2*)pLocal2, &c1 = *(Object_1405329C0_1*)pArg1), "false", "\"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.\"", void* pLocal1 = &(&c1)->n26E8; void* pLocal2 = &((Vector_140531BC0*)pLocal1)->operator[]((long long)(&c0)->n24); void* pLocal3 = &(&c0)->n24; return sub_000000014052A140(&record, (void*)"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.", pLocal3, pLocal2););
             case 0:
             case 3:
             case 4:
@@ -5311,7 +5243,7 @@ void sub_0000000140524260(Object_140524260* pArg1, unsigned int nArg2, unsigned 
         {
             D2DynamicPathStrc* path = (D2DynamicPathStrc*)UnitGetPath((UNIT*)pLocal3);
 #line 1900 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-            D2_ASSERT_TEXT(path, "path");
+            BC_ASSERT(path);
             bool nLocal15 = pArg1->f1F8C > path->f254;
             if (nLocal15 != pLocal2->n78)
             {
@@ -6725,9 +6657,9 @@ void* sub_0000000140531860(void** pArg1, int nArg2)
 void* sub_00000001405318A0(void* pArg1, unsigned int nArg2)
 {
 #line 1589 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT_TEXT(sub_00000001403DC950((Object_1403DC950*)pArg1), "IsArray()");
+    BC_ASSERT_TEXT(sub_00000001403DC950((Object_1403DC950*)pArg1), "IsArray()");
 #line 1590 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT_TEXT(nArg2 < ((Object_1403DC950*)pArg1)->n00, "index < data_.a.size");
+    BC_ASSERT_TEXT(nArg2 < ((Object_1403DC950*)pArg1)->n00, "index < data_.a.size");
     return &((Object_1405318A0*)sub_000000014035DCE0((Object_14035DCE0*)pArg1))[(unsigned long long)nArg2];
 }
 
@@ -6760,7 +6692,7 @@ void sub_0000000140531E20(Object_140531E20* pArg1, ...)
 bool sub_0000000140531FA0(Object_140531FA0* pArg1, ...)
 {
     void* pLocal1 = (void*)6;
-    return sub_0000000140334FE0((D2AssertSite*)g_00000001499657D8, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
+    return sub_0000000140334FE0((bcErrorRecord*)g_00000001499657D8, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
 }
 
 // 0x0000000140532130
@@ -6779,7 +6711,7 @@ void sub_00000001405322C0(void* pArg1, void* pArg2)
 bool sub_00000001405322E0(Object_1405322E0* pArg1, ...)
 {
     void* pLocal1 = (void*)16;
-    return sub_0000000140334FE0((D2AssertSite*)g_0000000149965798, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
+    return sub_0000000140334FE0((bcErrorRecord*)g_0000000149965798, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
 }
 
 // 0x0000000140532530
@@ -6798,7 +6730,7 @@ static bool sub_00000001405325D0(Object_1405325D0* pArg1, ...)
 bool sub_0000000140532970(Object_140532970* pArg1, ...)
 {
     void* pLocal1 = (void*)2;
-    return sub_0000000140334FE0((D2AssertSite*)g_00000001499658D8, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
+    return sub_0000000140334FE0((bcErrorRecord*)g_00000001499658D8, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
 }
 
 // 0x0000000140532D40
@@ -6827,7 +6759,7 @@ void* sub_0000000140532FE0(void* pObject, unsigned int nFlags)
 double sub_00000001405334B0(Object_1405334B0* pArg1)
 {
 #line 1746 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT_TEXT(sub_00000001405338A0((Object_1405338A0*)pArg1), "IsNumber()");
+    BC_ASSERT_TEXT(sub_00000001405338A0((Object_1405338A0*)pArg1), "IsNumber()");
     if (pArg1->n0E & 512)
     {
         return pArg1->f00;
@@ -6845,7 +6777,7 @@ double sub_00000001405334B0(Object_1405334B0* pArg1)
         return (double)(long long)(*(void**)&pArg1->f00);
     }
 #line 1751 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT_TEXT(pArg1->n0E & 256, "(data_.f.flags & kUint64Flag) != 0");
+    BC_ASSERT_TEXT(pArg1->n0E & 256, "(data_.f.flags & kUint64Flag) != 0");
     return (double)(unsigned long long)(*(void**)&pArg1->f00);
 }
 
@@ -6885,7 +6817,7 @@ int sub_0000000140533780(Object_140533780* pArg1)
 int sub_00000001405337A0(Object_1405337A0* pArg1)
 {
 #line 1738 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT_TEXT(pArg1->n0E & 64, "data_.f.flags & kUintFlag");
+    BC_ASSERT_TEXT(pArg1->n0E & 64, "data_.f.flags & kUintFlag");
     return pArg1->n00;
 }
 

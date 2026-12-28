@@ -7,14 +7,10 @@
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2Client/SkillsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Array_1408A6D70;
 struct Element_1408A6D70;
@@ -992,7 +988,7 @@ void sub_00000001408A41E0(Object_1408A41E0_2* pArg1, void* pArg2, void* pArg3, O
         break;
     default:
 #line 127 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Render\\include\\D2Render\\debug_geometry_pass.h"
-        D2_ASSERT_TEXT(false, "false");
+        BC_ASSERT(false);
     }
     tLocal1.p08 = &pArg1->nF8;
     sub_00000001408A7850(tLocal1.p08, &tLocal1.p10);

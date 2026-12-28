@@ -4,13 +4,9 @@
 // iblis: std:c++17
 #include <initializer_list>
 #include "D2UI/UISystem.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/BVTPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Element_1403D49E0;
 struct Empty;
@@ -268,7 +264,7 @@ void sub_00000001407C6610(void* pArg1, sub_00000001419998F0_SaveContainer* pArg2
 void sub_00000001407C67C0(void* pArg1)
 {
 #line 52 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessToggleSDAndHDBVT.cpp"
-    D2_ASSERT(D2HDGetHDRendererOn() == true);
+    BC_ASSERT(D2HDGetHDRendererOn() == true);
 }
 
 // 0x00000001407C6820
@@ -293,15 +289,15 @@ void sub_00000001407C68E0(void* pArg1)
 void sub_00000001407C69C0(void* pArg1)
 {
 #line 77 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessToggleSDAndHDBVT.cpp"
-    D2_ASSERT_TEXT(UnitGetControl(UnitGetControlIndex()), "UnitGetControl()");
+    BC_ASSERT_TEXT(UnitGetControl(UnitGetControlIndex()), "UnitGetControl()");
 #line 79 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessToggleSDAndHDBVT.cpp"
-    D2_ASSERT_TEXT(D2HDGetHDRendererOn() == 1, "D2HDGetHDRendererOn() == true");
+    BC_ASSERT_TEXT(D2HDGetHDRendererOn() == 1, "D2HDGetHDRendererOn() == true");
 }
 
 // 0x00000001407C6AA0
 void sub_00000001407C6AA0(void* pArg1)
 {
 #line 60 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessToggleSDAndHDBVT.cpp"
-    D2_ASSERT_TEXT(!D2HDGetHDRendererOn(), "D2HDGetHDRendererOn() == false");
+    BC_ASSERT_TEXT(!D2HDGetHDRendererOn(), "D2HDGetHDRendererOn() == false");
 }
 

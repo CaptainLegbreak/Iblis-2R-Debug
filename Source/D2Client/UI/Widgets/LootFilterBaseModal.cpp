@@ -2,15 +2,11 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 6 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2Record1403C3FE0Strc;
 struct Object_140356B90;
@@ -97,7 +93,7 @@ void sub_0000000143F385F0(LootFilterBaseModal* pThis)
     sub_00000001415B01F0(pThis);
     pThis->m_parent = sub_0000000143F38FB0((void*)"LootFilterProfilePanel");
 #line 20 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterBaseModal.cpp"
-    D2_ASSERT_TEXT(pThis->m_parent, "m_parent");
+    BC_ASSERT_TEXT(pThis->m_parent, "m_parent");
     pThis->p2A8 = sub_0000000143F392C0(pThis->m_parent);
     if (!sub_0000000140336790())
     {

@@ -3,32 +3,15 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <intrin.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2Client/WidgetsPrivate.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2UI/Widgets.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014141AB40(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE_sub_00000001409395B0(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001409395B0(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE_sub_000000014040C4B0(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014040C4B0(&site, message); }() && (__debugbreak(), 0))))
 
 struct Buffer;
-struct D2AssertSite;
 struct D2UIWidgetStrc;
 struct Handler_1406013D0;
 struct Interface_143EF4AE0;
@@ -518,7 +501,7 @@ void sub_0000000143EF4AE0(Object_143EF4AE0* pArg1, Object_143EF4AE0_1* pArg2)
         void* pLocal2 = pArg1->p838;
         pArg1->p850 = sub_000000014069D660(pLocal2, (void*)"ItemSlotText");
 #line 148 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleItemListItem.cpp"
-        D2_ASSERT_TEXT(pArg1->p890, "m_expandItemToggle");
+        BC_ASSERT_TEXT(pArg1->p890, "m_expandItemToggle");
         if (pArg1->p890)
         {
             ((Interface_143EF4AE0*)pArg1->p890)->vf9(1);
@@ -549,7 +532,7 @@ void sub_0000000143EF4AE0(Object_143EF4AE0* pArg1, Object_143EF4AE0_1* pArg2)
         }
     }
 #line 169 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleItemListItem.cpp"
-    D2_ASSERT_TEXT(pArg1->p838 && nLocal1, "m_activeItemBgImage && allIdentified");
+    BC_ASSERT_TEXT(pArg1->p838 && nLocal1, "m_activeItemBgImage && allIdentified");
     if (!pArg1->p838 || !nLocal1)
     {
         return;
@@ -563,7 +546,7 @@ void sub_0000000143EF4AE0(Object_143EF4AE0* pArg1, Object_143EF4AE0_1* pArg2)
     {
         void* pLocal7 = pArg1->p850;
         Object_143EF4AE0_4 tLocal8;
-        ((void*(*)(StringView*, void*))sub_0000000140384160)((StringView*)(&tLocal8), StrGetStringByKey(StringView("HiddenChronicleEntry")));
+        ((void*(*)(blz::string_view*, void*))sub_0000000140384160)((blz::string_view*)(&tLocal8), StrGetStringByKey(blz::string_view("HiddenChronicleEntry")));
         ((void(*)(Object_1415D8460_1*, void*))sub_00000001415D8460)((Object_1415D8460_1*)pLocal7, &tLocal8);
     }
     ((void(*)(void*, void*))sub_0000000143EF57C0)(pArg1, pArg2);
@@ -578,7 +561,7 @@ void sub_0000000143EF4AE0(Object_143EF4AE0* pArg1, Object_143EF4AE0_1* pArg2)
 void* sub_0000000143EF5140()
 {
 #line 21 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleItemListItem.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("ListItemWidget")[0] == '\0' || sub_00000001415A73B0((void*)"ListItemWidget"), "(\"ListItemWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"ListItemWidget\")", "TypeDesc for base type '" "ListItemWidget" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("ListItemWidget")[0] == '\0' || sub_00000001415A73B0((void*)"ListItemWidget"), "(\"ListItemWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"ListItemWidget\")", "\"TypeDesc for base type '\" \"ListItemWidget\" \"' not found! Check the registration order?\"", sub_000000014141AB40, "TypeDesc for base type '" "ListItemWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "childFocusIndicatorPadding", 4, 2200, TYPE_OF("IntRectMargin"), 16, -1, -1 },
         { "standaloneFocusIndicatorPadding", 4, 2216, TYPE_OF("IntRectMargin"), 16, -1, -1 },
@@ -636,7 +619,7 @@ void sub_0000000143EF57C0(Object_143EF57C0* pArg1, Object_143EF57C0_2* pArg2)
 {
     void* pLocal1 = pArg1->p850;
     Object_143EF57C0_1 tLocal2;
-    sub_0000000140384160((Object_140384160*)((StringView*)(&tLocal2)), sub_00000001404D02D0(StrGetStringById(pArg2->n30)));
+    sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal2)), sub_00000001404D02D0(StrGetStringById(pArg2->n30)));
     sub_00000001415D8460((Object_1415D8460_1*)pLocal1, &tLocal2);
     if (pArg1->p858)
     {
@@ -647,7 +630,7 @@ void sub_0000000143EF57C0(Object_143EF57C0* pArg1, Object_143EF57C0_2* pArg2)
         if (sub_0000000140A5EFD0(&pArg2->n78, g_00000001489B76B4))
         {
 #line 253 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleItemListItem.cpp"
-            D2_ASSERT_TEXT(false, "false");
+            BC_ASSERT(false);
         }
         else
         {
@@ -656,12 +639,12 @@ void sub_0000000143EF57C0(Object_143EF57C0* pArg1, Object_143EF57C0_2* pArg2)
             void* pLocal6;
             sub_00000001408A5820(&pLocal6, &pLocal5);
             void* pLocal7 = sub_000000014102C6F0(&pLocal6);
-            OsGetTimeStr(aLocal3, (void*)200, StrGetStringByKey(StringView("ChronicleEntryFoundTimestampFormat")), pLocal7);
+            OsGetTimeStr(aLocal3, (void*)200, StrGetStringByKey(blz::string_view("ChronicleEntryFoundTimestampFormat")), pLocal7);
         }
-        sub_00000001404109E0(&tLocal4, StrGetStringByKey(StringView("ChronicleEntryFoundTimestampText")), aLocal3);
+        sub_00000001404109E0(&tLocal4, StrGetStringByKey(blz::string_view("ChronicleEntryFoundTimestampText")), aLocal3);
         void* pLocal8 = pArg1->p858;
         Object_143EF57C0_4 tLocal9;
-        sub_0000000140384160((Object_140384160*)((StringView*)(&tLocal9)), c_str(&tLocal4));
+        sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal9)), c_str(&tLocal4));
         sub_00000001415D8460((Object_1415D8460_1*)pLocal8, &tLocal9);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal4));
     }
@@ -673,7 +656,7 @@ void sub_0000000143EF57C0(Object_143EF57C0* pArg1, Object_143EF57C0_2* pArg2)
         {
             sub_0000000140387B90((LootFilterString*)(&tLocal10), g_00000001489B762B);
 #line 271 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleItemListItem.cpp"
-            D2_ASSERT_TEXT(false, "false");
+            BC_ASSERT(false);
         }
         else
         {
@@ -682,11 +665,11 @@ void sub_0000000143EF57C0(Object_143EF57C0* pArg1, Object_143EF57C0_2* pArg2)
         Object_143EF57C0_6 tLocal11;
         sub_0000000140339830(&tLocal11);
         void* pLocal12 = c_str(&tLocal10);
-        void* pLocal13 = StrGetStringByKey(StringView("ChronicleEntryDroppedBy"));
+        void* pLocal13 = StrGetStringByKey(blz::string_view("ChronicleEntryDroppedBy"));
         sub_00000001404109E0(&tLocal11, pLocal13, pLocal12);
         void* pLocal14 = pArg1->p860;
         Object_143EF57C0_7 tLocal15;
-        sub_0000000140384160((Object_140384160*)((StringView*)(&tLocal15)), c_str(&tLocal11));
+        sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal15)), c_str(&tLocal11));
         sub_00000001415D8460((Object_1415D8460_1*)pLocal14, &tLocal15);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal11));
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal10));
@@ -758,11 +741,6 @@ void* sub_0000000143EF5D40(Object_143EF5D40* pArg1, void* pArg2, void* pArg3, un
     return ((void*(*)(Object_143EF74C0*, Object_143EF5D40_4))sub_0000000143EF74C0)((Object_143EF74C0*)pLocal18, *(Object_143EF5D40_4*)pArg5);
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140558430(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000143EF6010
 bool sub_0000000143EF6010(Object_143EF6010* pArg1, void* pArg2, unsigned char nArg3)
 {
@@ -776,20 +754,15 @@ bool sub_0000000143EF6010(Object_143EF6010* pArg1, void* pArg2, unsigned char nA
     void* pLocal1 = pArg1->p840;
     pArg1->p848 = FindTile_140496060((Widget*)pLocal1, "ItemSprite");
 #line 323 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleItemListItem.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pArg1->p850, "m_activeItemNameText", "Chronicle List entry is missing item name text");
+    BC_ASSERT_MESSAGE(pArg1->p850, "m_activeItemNameText", sub_0000000140558430, "Chronicle List entry is missing item name text");
 #line 324 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleItemListItem.cpp"
-    D2_ASSERT_TEXT_MESSAGE_sub_00000001409395B0(pArg1->p840, "m_activeItemIconImageContainer", "Chronicle List entry is missing item icon container");
+    BC_ASSERT_MESSAGE(pArg1->p840, "m_activeItemIconImageContainer", sub_00000001409395B0, "Chronicle List entry is missing item icon container");
 #line 325 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleItemListItem.cpp"
-    D2_ASSERT_TEXT_MESSAGE_sub_000000014040C4B0(pArg1->p848, "m_activeItemIconImage", "Chronicle List entry is missing item icon");
+    BC_ASSERT_MESSAGE(pArg1->p848, "m_activeItemIconImage", sub_000000014040C4B0, "Chronicle List entry is missing item icon");
 #line 329 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleItemListItem.cpp"
-    D2_ASSERT_TEXT_MESSAGE((!nArg3 || pArg1->p858), "m_activeItemTimestampText", "Chronicle List entry is missing timestamp text");
+    BC_ASSERT_MESSAGE((!nArg3 || pArg1->p858), "m_activeItemTimestampText", sub_0000000140558430, "Chronicle List entry is missing timestamp text");
     return pArg1->p850 && pArg1->p840 && pArg1->p848 && (!nArg3 || pArg1->p858);
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014141AB40(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x0000000143EF6210
 void sub_0000000143EF6210(Object_143EF73F0* pArg1)
@@ -803,9 +776,9 @@ void sub_0000000143EF6210(Object_143EF73F0* pArg1)
             {
                 void* pLocal2;
                 if (sub_000000014074C0B0(((Object_143EF73F0_inF6210*)pArg1)->p890))
-                    pLocal2 = StrGetStringByKey(StringView("ChronicleCollapseListEntry"));
+                    pLocal2 = StrGetStringByKey(blz::string_view("ChronicleCollapseListEntry"));
                 else
-                    pLocal2 = StrGetStringByKey(StringView("ChronicleExpandListEntry"));
+                    pLocal2 = StrGetStringByKey(blz::string_view("ChronicleExpandListEntry"));
                 void* pLocal3 = pLocal2;
                 StringView_1406013D0 tLocal4;
                 unsigned char nLocal5;

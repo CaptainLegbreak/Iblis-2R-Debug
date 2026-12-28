@@ -2,14 +2,10 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 5 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/MonsterPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2DynamicPathStrc;
 struct D2UnitStrc;
@@ -72,9 +68,9 @@ void MONSTERMSG_SendMonsterModeUpdate(void* pArg1, void* hMonster, void* hClient
     unsigned char nLocal3 = 0;
     unsigned char nLocal4 = 0;
 #line 301 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMsg.cpp"
-    D2_ASSERT_TEXT(hMonster, "hMonster");
+    BC_ASSERT(hMonster);
 #line 302 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMsg.cpp"
-    D2_ASSERT_TEXT(hClient, "hClient");
+    BC_ASSERT(hClient);
     int nLocal5 = UnitGetMode((UNIT const*)hMonster);
     Object_140E9DEE0_1* pLocal6 = (Object_140E9DEE0_1*)(g_0000000145D74620 + nLocal5);
     void* pLocal7 = SUNIT_GetTargetUnit((D2GameStrc*)pArg1, (UNIT*)hMonster);
@@ -89,7 +85,7 @@ void MONSTERMSG_SendMonsterModeUpdate(void* pArg1, void* hMonster, void* hClient
     }
     void* hPath = UnitGetPath((UNIT*)hMonster);
 #line 319 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMsg.cpp"
-    D2_ASSERT_TEXT(hPath, "hPath");
+    BC_ASSERT(hPath);
     int nLocal9;
     int nLocal10;
     int nLocal11;
@@ -357,7 +353,7 @@ static void sub_0000000140E9ED60(void* pArg1, void* pArg2, void* pArg3)
     int nLocal5 = UnitGetIdEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMsg.cpp", 197);
     void* hPath = UnitGetPath((UNIT*)pArg1);
 #line 201 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMsg.cpp"
-    D2_ASSERT_TEXT(hPath, "hPath");
+    BC_ASSERT(hPath);
     if (!hPath)
     {
         return;

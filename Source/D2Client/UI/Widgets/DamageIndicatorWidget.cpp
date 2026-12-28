@@ -2,16 +2,12 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 5 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140891EC0(&site, message); }() && (__debugbreak(), 0))))
 
 struct Object_1415B00B0;
 struct Object_143F98000;
@@ -70,7 +66,7 @@ extern char g_00000001489D69C8[];   // 0x00000001489D69C8
 void* sub_0000000143F97A60()
 {
 #line 10 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DamageIndicatorWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("RectangleWidget")[0] == '\0' || sub_00000001415A73B0((void*)"RectangleWidget"), "(\"RectangleWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"RectangleWidget\")", "TypeDesc for base type '" "RectangleWidget" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("RectangleWidget")[0] == '\0' || sub_00000001415A73B0((void*)"RectangleWidget"), "(\"RectangleWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"RectangleWidget\")", "\"TypeDesc for base type '\" \"RectangleWidget\" \"' not found! Check the registration order?\"", sub_0000000140891EC0, "TypeDesc for base type '" "RectangleWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "baseColor", 4, 192, TYPE_OF("Color"), 16, -1, -1 },
         { "damageColor", 4, 208, TYPE_OF("Color"), 16, -1, -1 },

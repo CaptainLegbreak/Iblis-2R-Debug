@@ -1,6 +1,7 @@
 #pragma once
 // What the files of D2Common/Dungeon share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/Inlines.h"
@@ -11,7 +12,6 @@ enum class GameVersion : unsigned char { Invalid = 0 };
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
 enum class E8 : unsigned char {};
 
-struct D2AssertSite;
 struct D2CoordStrc;
 struct D2Record14143B310Strc;
 struct Object_14090B1B0;
@@ -200,8 +200,8 @@ void* sub_0000000140910760(void*** pArg1, void** pArg2, void** pArg3);   // 0x00
 // outside the folder
 float sub_000000014033A3B0(void*, void*, unsigned char);   // 0x000000014033A3B0
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
-bool sub_000000014034D0B0(D2AssertSite*, const char*, ...);   // 0x000000014034D0B0
-bool sub_00000001405581D0(D2AssertSite*, const char*, ...);   // 0x00000001405581D0
+bool sub_000000014034D0B0(bcErrorRecord*, const char*, ...);   // 0x000000014034D0B0
+bool sub_00000001405581D0(bcErrorRecord*, const char*, ...);   // 0x00000001405581D0
 void sub_000000014090F6C0(void*, void*);   // 0x000000014090F6C0
 void sub_000000014090F780(void*, void*);   // 0x000000014090F780
 void sub_000000014090F810(void*, void*);   // 0x000000014090F810

@@ -6,51 +6,18 @@
 #include <new>
 #include <cstring>
 #include <intrin.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
 #include "Fog/NarrowCast.h"
 #include "D2Common/DataTblsPrivate.h"
 
-#define BC_ASSERT_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_ASSERT_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_VERIFY_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFIED(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_VERIFY_VALUE(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 
 struct Array_140949B90;
 struct BinField;
 struct Buffer;
 struct Buffer_140077640;
 struct Class_140597370;
-struct D2AssertSite;
 struct D2ClientGlobalsStrc;
 struct D2ItemsTxt;
 struct D2ItemsTxt_in23BE0;
@@ -382,7 +349,6 @@ struct Object_1419DDE00;
 struct Registry_1409A3300;
 struct Vector_1403883C0;
 struct Vector_140949CD0;
-struct VerifySite;
 struct sub_00000001409472C0_Object;
 struct sub_00000001419A91C0_Object;
 
@@ -2371,15 +2337,6 @@ struct Vector_140949CD0
     Element_140949CD0& operator[](unsigned long long);   // 0x0000000140949CD0
     void* _unk0x00[1];
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_00000001409472C0_Object
 {
     sub_00000001409472C0_Object();   // 0x00000001409472C0
@@ -2918,7 +2875,7 @@ void sub_0000000140924FF0(unsigned char nArg1, void* pArg2, void* pArg3)
 #line 674 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
             BC_VERIFY_TEXT(sub_000000014033AD30(&nLocal7), "bcWriteFile(file, codePage.data(), narrow_cast<uint32_t>(codePage.size()), bytes)");
 #line 675 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
-            D2_ASSERT_TEXT((void*)(unsigned long long)(unsigned int)nLocal8 == size(pArg3), "bytes == codePage.size()");
+            BC_ASSERT_TEXT((void*)(unsigned long long)(unsigned int)nLocal8 == size(pArg3), "bytes == codePage.size()");
             bcCloseFile(&pLocal2);
         }
         sub_0000000143790650(&pLocal2);
@@ -2952,7 +2909,7 @@ static void sub_0000000140925290(unsigned char nArg1, void* pArg2, void* pArg3)
     void* pLocal5 = FOpenFile(&tLocal4, 1);
     Object_14049AAE0** pLocal6 = (Object_14049AAE0**)(&pLocal5);
 #line 50 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
-    if (BC_VERIFIED(*pLocal6, "file"))
+    if (BC_VERIFY_TEXT(*pLocal6, "file"))
     {
         sub_000000014049AAE0(*pLocal6);
         sub_0000000140486560(pArg3, sub_00000001419A91C0((sub_00000001419A91C0_Object*)*pLocal6));
@@ -3860,7 +3817,7 @@ static void DATATBLS_LoadSkills_SkillDescTxt(unsigned char nArg1)
     sub_0000000140949A10(&pLocal1->n11B0, sub_000000014093C5B0(&tLocal11, nArg1, (void*)"skills", aLocal12));
     sub_0000000140947EF0(&tLocal11);
 #line 1223 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
-    BC_VERIFY_WITH(((void*)((D2DataTablesStrc*)pLocal1)->skillDataTbl.size()) < (void*)0x7FFF, "dataTable->skillDataTbl.size() < 32767", "\"Skills table exceeded maximum number of entries.\"", sub_0000000140608A10, "Skills table exceeded maximum number of entries.");
+    BC_VERIFY_MESSAGE(((void*)((D2DataTablesStrc*)pLocal1)->skillDataTbl.size()) < (void*)0x7FFF, "dataTable->skillDataTbl.size() < 32767", sub_0000000140608A10, "Skills table exceeded maximum number of entries.");
     Object_140928A60_7 tLocal13 = {};
     sub_000000014093AD90((void*)"skills", &pLocal1->n11B0, pLocal1->p11C8, tLocal13.n00);
     pLocal1->p11A8 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 0x4CA);
@@ -3868,7 +3825,7 @@ static void DATATBLS_LoadSkills_SkillDescTxt(unsigned char nArg1)
     sub_0000000140949A70(&pLocal1->n1190, sub_000000014093C860(&tLocal14, nArg1, (void*)"skilldesc", aLocal15));
     sub_0000000140947F10(&tLocal14);
 #line 1228 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
-    BC_VERIFY_WITH(((void*)((D2DataTablesStrc*)pLocal1)->tbl1190.size()) < (void*)0x7FFF, "dataTable->skillDescTbl.size() < 32767", "\"SkillDesc table exceeded maximum number of entries.\"", sub_00000001409395B0, "SkillDesc table exceeded maximum number of entries.");
+    BC_VERIFY_MESSAGE(((void*)((D2DataTablesStrc*)pLocal1)->tbl1190.size()) < (void*)0x7FFF, "dataTable->skillDescTbl.size() < 32767", sub_00000001409395B0, "SkillDesc table exceeded maximum number of entries.");
     sub_00000001419DA690((Object_1419DDE00*)(&pLocal1->n2700), (void*)"Skills", (Object_1419DA690*)aLocal12);
     sub_0000000140924FF0(nArg1, (void*)"skillscode", &pLocal1->n138);
     sub_0000000140924FF0(nArg1, (void*)"skilldesccode", &pLocal1->n150);
@@ -4182,9 +4139,9 @@ void DATATBLS_LoadStatesTxt(unsigned char nArg1)
     sub_0000000140949AD0(&pLocal1->n290, sub_000000014093CB10(&tLocal2, nArg1, (void*)"states", aLocal3));
     sub_0000000140947F30(&tLocal2);
 #line 1598 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
-    BC_VERIFY_WITH(((void*)((D2DataTablesStrc*)pLocal1)->statesTbl.size()) <= (void*)511, "dataTable->statesTbl.size() <= MAX_STATES", "\"Exceeded maximum allowable number of states\"", sub_00000001405581D0, "Exceeded maximum allowable number of states");
+    BC_VERIFY_MESSAGE(((void*)((D2DataTablesStrc*)pLocal1)->statesTbl.size()) <= (void*)511, "dataTable->statesTbl.size() <= MAX_STATES", sub_00000001405581D0, "Exceeded maximum allowable number of states");
 #line 1599 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
-    BC_VERIFY_WITH(((void*)((D2DataTablesStrc*)pLocal1)->statesTbl.size()) < (void*)512, "dataTable->statesTbl.size() < MAX_STATE_BLOCKS * 32", "\"Exceeded maximum allowable number of states (block size)\"", sub_00000001403EA500, "Exceeded maximum allowable number of states (block size)");
+    BC_VERIFY_MESSAGE(((void*)((D2DataTablesStrc*)pLocal1)->statesTbl.size()) < (void*)512, "dataTable->statesTbl.size() < MAX_STATE_BLOCKS * 32", sub_00000001403EA500, "Exceeded maximum allowable number of states (block size)");
     int nLocal4 = sub_0000000140382210((unsigned long long)((void*)((unsigned long long)(&((Object_140930800_2*)((void*)((D2DataTablesStrc*)pLocal1)->statesTbl.size()))->n1F) / 32)));
     void* pLocal5 = &pLocal1->n2B0;
     sub_000000014095BC50(pLocal5, (void*)(long long)(nLocal4 * 43));
@@ -4442,26 +4399,26 @@ static void sub_0000000140932DC0(void* pArg1, void* pArg2, void* pArg3, void* pA
         sub_000000014093D850(&pArg1);
     }
 #line 1965 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
-    if (!BC_VERIFY_VALUE(size(pArg2) >= (void*)4, "fileData.size() >= sizeof(excelLines)"))
+    if (!BC_VERIFY_TEXT(size(pArg2) >= (void*)4, "fileData.size() >= sizeof(excelLines)"))
     {
         return;
     }
     void* pLocal1 = (char*)size(pArg2) - 4;
     Object_140932DC0* pLocal2 = (Object_140932DC0*)(&pLocal1);
 #line 1970 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
-    if (pLocal2->p00 && BC_VERIFY_VALUE_WITH(!((unsigned long long)pLocal2->p00 % (unsigned long long)pArg3), "!(excelSize % nRecordSize)", "\"Binary Data size does not match expected size - you might need to rebuild bins\"", sub_0000000140939700, "Binary Data size does not match expected size - you might need to rebuild bins", &pArg1))
+    if (pLocal2->p00 && BC_VERIFY_WITH(!((unsigned long long)pLocal2->p00 % (unsigned long long)pArg3), "!(excelSize % nRecordSize)", "\"Binary Data size does not match expected size - you might need to rebuild bins\"", sub_0000000140939700, "Binary Data size does not match expected size - you might need to rebuild bins", &pArg1))
     {
         unsigned int nLocal3;
         memcpy(&nLocal3, sub_0000000140396860(pArg2), 4);
 #line 1973 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
-        if (!BC_VERIFY_VALUE((unsigned long long)pLocal2->p00 / (unsigned long long)pArg3 == (unsigned long long)nLocal3, "excelSize / nRecordSize == excelLines"))
+        if (!BC_VERIFY_TEXT((unsigned long long)pLocal2->p00 / (unsigned long long)pArg3 == (unsigned long long)nLocal3, "excelSize / nRecordSize == excelLines"))
         {
             return;
         }
         void* pLocal4 = sub_000000014094C140(pArg4, (void*)(unsigned long long)nLocal3);
         Object_140932DC0_1* pLocal5 = (Object_140932DC0_1*)(&pLocal4);
 #line 1975 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
-        if (nLocal3 && BC_VERIFY_VALUE(pLocal5->p00, "excelData"))
+        if (nLocal3 && BC_VERIFY_TEXT(pLocal5->p00, "excelData"))
         {
             void* pLocal6 = pLocal2->p00;
             void* pLocal7 = &((Object_140932DC0_2*)sub_0000000140396860(pArg2))->n04;
@@ -6131,7 +6088,7 @@ void* sub_000000014094B0B0(void* pArg1, Object_14094B0B0* pArg2, Object_14094B0B
 bool sub_000000014094B0F0(Object_14094B0F0* pArg1, ...)
 {
     void* pLocal1 = (void*)20;
-    return sub_0000000140334FE0((D2AssertSite*)g_0000000149992928, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
+    return sub_0000000140334FE0((bcErrorRecord*)g_0000000149992928, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
 }
 
 // 0x000000014094B1A0
@@ -6171,7 +6128,7 @@ void* sub_000000014094B7D0(void* pArg1, Object_14094B7D0* pArg2, Object_14094B7D
 bool sub_000000014094B810(Object_14094B810* pArg1, ...)
 {
     void* pLocal1 = (void*)4;
-    return sub_0000000140334FE0((D2AssertSite*)g_0000000149992968, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
+    return sub_0000000140334FE0((bcErrorRecord*)g_0000000149992968, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
 }
 
 // 0x000000014094B920

@@ -3,13 +3,9 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/UnitsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2DynamicPathStrc;
 struct IAllocator;
@@ -65,7 +61,7 @@ void sub_0000000140B19D50(void* pArg1, void* pArg2, int nArg3, int nArg4, void* 
     }
     void* ptStream = sub_0000000140AF8170((UNIT*)pArg2);
 #line 108 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\MisStream.cpp"
-    D2_ASSERT_TEXT(ptStream, "ptStream");
+    BC_ASSERT(ptStream);
     int nLocal5 = 0;
     int nLocal6 = nArg3 / nArg4;
     int nLocal7 = nLocal2 - 1;

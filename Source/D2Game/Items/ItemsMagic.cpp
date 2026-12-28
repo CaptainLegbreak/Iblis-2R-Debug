@@ -5,17 +5,13 @@
 #include <cstring>
 #include <new>
 #include "D2R/Records.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "Fog/NarrowCast.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
 #include "D2Game/ItemsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Array_140E7EF00;
 struct D2DynamicPathStrc;
@@ -418,7 +414,7 @@ void ITEMS_AssignStaffModsForFormat(UNIT* pArg1, D2ItemCreateStrc* pArg2)
     {
         int nSkillCount = SKILLS_GetPlayerSkillCount(nLocal2, nLocal1);
 #line 332 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemsMagic.cpp"
-        D2_ASSERT(nSkillCount > 0);
+        BC_ASSERT(nSkillCount > 0);
         if (nSkillCount <= 0)
             return;
         int nLocal3 = SKILLS_GetClassSkillId(nLocal2, nLocal1, 0);
@@ -1184,7 +1180,7 @@ static unsigned short ITEMS_RollMagicAffixesNew(UNIT* pArg1, int nArg2, int nArg
         int nLocal14 = ItemGetItemLevel(pArg1);
         D2ItemsTxt* ptStats = DataTables_GetItemsTxt(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemsMagic.cpp", 520));
 #line 521 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemsMagic.cpp"
-        D2_ASSERT(ptStats);
+        BC_ASSERT(ptStats);
         if (!ptStats)
             return 0;
         nLocal14 = nLocal14 > nLocal11 ? nLocal14 : nLocal11;
@@ -1407,7 +1403,7 @@ static int ITEMS_RollRareItemNew(void* pArg1, Object_140E7BDC0* pArg2)
         if (!nLocal12)
         {
 #line 820 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemsMagic.cpp"
-            D2_ASSERT_TEXT(nLocal6 < 3, "nPrefixIndex < 3");
+            BC_ASSERT_TEXT(nLocal6 < 3, "nPrefixIndex < 3");
             unsigned short nLocal13 = ((unsigned short(*)(UNIT*, int, int, int, int, int, int))ITEMS_RollMagicAffixesNew)((UNIT*)pArg1, 1, 1, 0, 1, pArg2->aA8[nLocal6], 0);
             if (nLocal13 > 0)
             {
@@ -1427,7 +1423,7 @@ static int ITEMS_RollRareItemNew(void* pArg1, Object_140E7BDC0* pArg2)
         else
         {
 #line 837 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemsMagic.cpp"
-            D2_ASSERT_TEXT(nLocal7 < 3, "nSuffixIndex < 3");
+            BC_ASSERT_TEXT(nLocal7 < 3, "nSuffixIndex < 3");
             unsigned short nLocal14 = ((unsigned short(*)(UNIT*, int, int, int, int, int, int))ITEMS_RollMagicAffixesNew)((UNIT*)pArg1, 1, 1, 0, 0, pArg2->aB4[nLocal7], 0);
             if (nLocal14 > 0)
             {
@@ -1672,7 +1668,7 @@ static int sub_0000000140E7CBE0(D2GameStrc* pArg1, UNIT* pArg2, void** pArg3)
     unsigned char nLocal2 = pArg1->gameVersion;
     D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 1380 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemsMagic.cpp"
-    D2_ASSERT(ptItemStats);
+    BC_ASSERT(ptItemStats);
     if (!ptItemStats)
         return 0;
     D2DataTablesStrc* pLocal3 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion);
@@ -1967,7 +1963,7 @@ void sub_0000000140E7EE80(Object_140E7EE80* pArg1)
 void* sub_0000000140E7EF60(Object_140E7EF60* pArg1)
 {
 #line 243 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\optional.h"
-    D2_ASSERT_TEXT(pArg1->n150, "m_init");
+    BC_ASSERT_TEXT(pArg1->n150, "m_init");
     void* pLocal1 = pArg1;
     return pLocal1;
 }

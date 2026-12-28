@@ -4,15 +4,11 @@
 // iblis: std:c++17
 #include <cstring>
 #include "D2R/Records.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Game.h"
 #include "D2Game/PlayerPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2DifficultyLevelsTxt;
 struct D2DynamicPathStrc;
@@ -222,7 +218,7 @@ bool sub_0000000140BE1470(void* pArg1, void* pArg2)
 void PLAYER_Create(D2GameStrc* pArg1, UNIT* hUnit, int nArg3)
 {
 #line 81 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     sub_00000001409F3DB0(hUnit, nArg3);
     sub_00000001409F47E0(hUnit, 1);
     sub_00000001409F4720(hUnit, 1);
@@ -318,7 +314,7 @@ void sub_0000000140BE1990(UNIT* pArg1, D2ClientStrc* pArg2)
 {
     D2InventoryStrc* hInventory = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 320);
 #line 322 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
-    D2_ASSERT(hInventory);
+    BC_ASSERT(hInventory);
     UNIT* pLocal1 = INVENTORY_GetFirstItem((D2InventoryStrc const*)hInventory);
     while (pLocal1)
     {
@@ -334,7 +330,7 @@ void sub_0000000140BE1990(UNIT* pArg1, D2ClientStrc* pArg2)
             D2InventoryStrc* pLocal9 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 341);
             sub_0000000140A6AC50_Record* proxy = (sub_0000000140A6AC50_Record*)sub_0000000140A6AB90(pLocal9, nLocal8);
 #line 342 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
-            D2_ASSERT(proxy);
+            BC_ASSERT(proxy);
             if (sub_0000000140A6AC50((sub_0000000140A6AC50_Record const*)proxy))
                 sub_0000000140C7CC30(pArg2, pArg1, pLocal2, 0);
         }
@@ -373,10 +369,10 @@ int PLAYER_IsBusy(void* pArg1)
 void PLAYER_SetUniqueIdInPlayerData(void* hPlayer, int nArg2)
 {
 #line 633 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
-    D2_ASSERT_TEXT(hPlayer, "hPlayer");
+    BC_ASSERT(hPlayer);
     D2PlayerDataStrc* ptPlayerInfo = (D2PlayerDataStrc*)UnitGetPlayerInfo((UNIT*)hPlayer);
 #line 636 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
-    D2_ASSERT_TEXT(ptPlayerInfo, "ptPlayerInfo");
+    BC_ASSERT(ptPlayerInfo);
     ptPlayerInfo->nPortalDestLevelId = nArg2;
 }
 
@@ -384,10 +380,10 @@ void PLAYER_SetUniqueIdInPlayerData(void* hPlayer, int nArg2)
 int PLAYER_GetUniqueIdFromPlayerData(void* hPlayer)
 {
 #line 645 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
-    D2_ASSERT_TEXT(hPlayer, "hPlayer");
+    BC_ASSERT(hPlayer);
     D2PlayerDataStrc* ptPlayerInfo = (D2PlayerDataStrc*)UnitGetPlayerInfo((UNIT*)hPlayer);
 #line 648 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
-    D2_ASSERT_TEXT(ptPlayerInfo, "ptPlayerInfo");
+    BC_ASSERT(ptPlayerInfo);
     return ptPlayerInfo->nPortalDestLevelId;
 }
 
@@ -395,10 +391,10 @@ int PLAYER_GetUniqueIdFromPlayerData(void* hPlayer)
 void PLAYER_RemoveTownPortal(D2GameStrc* pArg1, UNIT* hPlayer)
 {
 #line 657 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
-    D2_ASSERT(hPlayer);
+    BC_ASSERT(hPlayer);
     D2PlayerDataStrc* ptPlayerInfo = UnitGetPlayerInfo(hPlayer);
 #line 660 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
-    D2_ASSERT(ptPlayerInfo);
+    BC_ASSERT(ptPlayerInfo);
     UNIT* pLocal1 = (UNIT*)SUNIT_GetServerUnit(pArg1, 2, ptPlayerInfo->nPortalDestLevelId);
     if (!pLocal1)
         return;
@@ -426,12 +422,12 @@ void PLAYER_RemoveTownPortal(D2GameStrc* pArg1, UNIT* hPlayer)
 void PLAYER_PlaceCorpse(D2GameStrc* pGame, ROOM* hRoom, int nPlayerGUID, D2CoordStrc* pCoord)
 {
 #line 600 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
-    D2_ASSERT(hRoom);
+    BC_ASSERT(hRoom);
     COLLISION_FindFreeSpot(hRoom, pCoord, 2, 0x9C19, 4);
 
     UNIT* hDeadBody = SUNIT_GetServerUnit(pGame, 0, nPlayerGUID);
 #line 605 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
-    D2_ASSERT(hDeadBody);
+    BC_ASSERT(hDeadBody);
     if (!hDeadBody)
     {
         return;
@@ -585,7 +581,7 @@ void sub_0000000140BE26F0(D2GameStrc* pGame, UNIT* pUnit)
 void sub_0000000140BE2760(D2ClientStrc* hClient, UNIT* item)
 {
 #line 524 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
-    D2_ASSERT(hClient && item);
+    BC_ASSERT(hClient && item);
     if (!hClient || !item || !ITEMSDataTestFlagsDebug(item, 0x10000000, 525, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp") && !ITEMSDataTestFlagsDebug(item, 0x4000000, 525, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"))
         return;
     Object_140BE37B0_inE2760 tLocal1;
@@ -593,12 +589,12 @@ void sub_0000000140BE2760(D2ClientStrc* hClient, UNIT* item)
     sub_0000000140BE37B0(item, (Object_140BE37B0*)(&tLocal1));
     UNIT* playerUnit = ClientGetControlUnit(hClient, 0);
 #line 535 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
-    D2_ASSERT(playerUnit);
+    BC_ASSERT(playerUnit);
     if (!playerUnit)
         return;
     void* chronData = PlayerGetChronicleData(playerUnit);
 #line 543 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
-    D2_ASSERT(chronData);
+    BC_ASSERT(chronData);
     if (!chronData || sub_0000000140B2F010(chronData, tLocal1.n0C, tLocal1.n0A))
         sub_0000000140A3F2E0(item);
     else
@@ -612,7 +608,7 @@ void sub_0000000140BE2760(D2ClientStrc* hClient, UNIT* item)
 void sub_0000000140BE2980(void* pArg1, void* pArg2)
 {
 #line 568 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
-    D2_ASSERT_TEXT(pArg1 && pArg2, "ptGame && item");
+    BC_ASSERT_TEXT(pArg1 && pArg2, "ptGame && item");
     if (!pArg1 || !pArg2 || !ITEMSDataTestFlagsDebug((UNIT*)pArg2, 0x10000000, 569, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"))
     {
         return;
@@ -704,7 +700,7 @@ void sub_0000000140BE2D50(UNIT* pArg1, int nArg2)
 void sub_0000000140BE2E20(Object_140BE2E20_1* pArg1, void* pArg2, void* pArg3, int nArg4, Object_140BE2E20* ptInitItem)
 {
 #line 265 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
-    D2_ASSERT(ptInitItem);
+    BC_ASSERT(ptInitItem);
     int nLocal1;
     void* pLocal2 = DataTablesGetItemStatsByCode(pArg1->n106, (unsigned int)(ptInitItem->n00), &nLocal1);
     if (pLocal2)
@@ -844,13 +840,13 @@ static void sub_0000000140BE3420(D2GameStrc* pArg1, UNIT* pArg2)
 static void* sub_0000000140BE34F0(D2GameStrc* pArg1, UNIT* hPlayer, Object_140BE34F0_1* pArg3, Object_140BE34F0* pArg4, int nArg5, int nArg6)
 {
 #line 209 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
-    D2_ASSERT(hPlayer);
+    BC_ASSERT(hPlayer);
     if (!hPlayer)
         return nullptr;
     int nLocal1 = ITEMS_GetItemLevelForNewItem(hPlayer, 0);
     UNIT* hItem = (UNIT*)D2GAME_CreateItemUnit(hPlayer, nArg6, pArg1, 4, pArg4->n06, 1, 1, nLocal1, 0, 0, 0);
 #line 218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
-    D2_ASSERT(hItem);
+    BC_ASSERT(hItem);
     if (hItem)
     {
         if (pArg4->n06 == 2)
@@ -908,7 +904,7 @@ static void sub_0000000140BE37B0(UNIT* pArg1, Object_140BE37B0* pArg2)
     else
     {
 #line 453 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
-        D2_ASSERT(false);
+        BC_ASSERT(false);
     }
     pArg2->n0A = ItemGetFileIndex(pArg1);
     pArg2->n06 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 456);
@@ -921,7 +917,7 @@ static void sub_0000000140BE3920(Object_140BE3920* pArg1, UNIT* pArg2, UNIT* pAr
     UNIT* item = pArg3;
     void* itemChronData = ItemGetChronicleData(item);
 #line 473 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
-    D2_ASSERT(item && itemChronData);
+    BC_ASSERT(item && itemChronData);
     if (!item || !itemChronData)
         return;
     if (Byte(pArg1->n101) != Byte(3) && Byte(pArg1->n101) != Byte(2))
@@ -937,7 +933,7 @@ static void sub_0000000140BE3920(Object_140BE3920* pArg1, UNIT* pArg2, UNIT* pAr
     sub_0000000140BE37B0(item, (Object_140BE37B0*)(&tLocal3));
     void* chronData = PlayerGetChronicleData(pArg2);
 #line 499 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
-    D2_ASSERT(chronData);
+    BC_ASSERT(chronData);
     if (chronData && !sub_0000000140B2F010(chronData, tLocal3.n0C, tLocal3.n0A))
         sub_00000001409FD8C0(pArg2, tLocal3.n0C, tLocal3.n0A, tLocal3.n11, tLocal3.n0D);
     tLocal3.n02 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 505);

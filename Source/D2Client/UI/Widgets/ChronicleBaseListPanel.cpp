@@ -3,42 +3,13 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2UI/Widgets.h"
 
-#define BC_VERIFY_VALUE(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014040C4B0(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE_sub_00000001406088E0(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001406088E0(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE_sub_0000000140558430(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140558430(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE_sub_00000001409395B0(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001409395B0(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE_sub_00000001403EA500(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403EA500(&site, message); }() && (__debugbreak(), 0))))
 
 struct Buffer;
-struct D2AssertSite;
 struct D2UIWidgetStrc;
 struct Interface_143EE8710;
 struct Interface_143EE9850;
@@ -128,7 +99,6 @@ struct Object_143F9B3C0;
 struct Object_143F9B770;
 struct Object_143F9BB80;
 struct Object_143FA98D0_1;
-struct VerifySite;
 
 enum class Byte : unsigned char {};
 
@@ -724,15 +694,6 @@ struct Object_143F9B770
     void sub_0000000143F9B770();   // 0x0000000143F9B770
     void* _unk0x00[1];
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 extern char g_00000001489B401D[];   // 0x00000001489B401D
 extern char gszEmptyAssertText[];   // 0x0000000145B8E87C
@@ -754,15 +715,15 @@ void sub_0000000143EE8710(ChronicleBaseListPanel* pThis)
     pThis->m_rewardsButtonTextWidget = sub_000000014069D660(pThis, (void*)"RewardsButtonText");
     pThis->m_filterInputTextWidget = sub_000000014082CE60(pThis, (void*)"SearchInput");
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleBaseListPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pThis->m_itemListWidget, "m_itemListWidget", "Chronicle List panel is missing item list");
+    BC_ASSERT_MESSAGE(pThis->m_itemListWidget, "m_itemListWidget", sub_000000014040C4B0, "Chronicle List panel is missing item list");
 #line 47 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleBaseListPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE_sub_00000001406088E0(pThis->m_categoryListWidget, "m_categoryListWidget", "Chronicle List panel is missing tab list");
+    BC_ASSERT_MESSAGE(pThis->m_categoryListWidget, "m_categoryListWidget", sub_00000001406088E0, "Chronicle List panel is missing tab list");
 #line 48 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleBaseListPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE_sub_0000000140558430(pThis->m_rewardsButtonWidget, "m_rewardsButtonWidget", "Chronicle List panel is missing rewards button");
+    BC_ASSERT_MESSAGE(pThis->m_rewardsButtonWidget, "m_rewardsButtonWidget", sub_0000000140558430, "Chronicle List panel is missing rewards button");
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleBaseListPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE_sub_00000001409395B0(pThis->m_rewardsButtonTextWidget, "m_rewardsButtonTextWidget", "Chronicle List panel is missing rewards button text");
+    BC_ASSERT_MESSAGE(pThis->m_rewardsButtonTextWidget, "m_rewardsButtonTextWidget", sub_00000001409395B0, "Chronicle List panel is missing rewards button text");
 #line 50 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleBaseListPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE_sub_00000001403EA500(pThis->m_filterInputTextWidget, "m_filterInputTextWidget", "Chronicle List panel is missing search input text widget");
+    BC_ASSERT_MESSAGE(pThis->m_filterInputTextWidget, "m_filterInputTextWidget", sub_00000001403EA500, "Chronicle List panel is missing search input text widget");
     void* pLocal1 = &pThis->n1D8;
     void* pLocal2 = sub_000000014074ADB0(pThis, (void*)"NormalQualityCheck");
     int nLocal3 = 0;
@@ -789,7 +750,7 @@ void sub_0000000143EE8710(ChronicleBaseListPanel* pThis)
     void* pLocal17 = &pThis->n200;
     sub_0000000143F9B3C0((Object_143F9B3C0*)pLocal17, pThis->n2D8);
 #line 68 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleBaseListPanel.cpp"
-    if (BC_VERIFY_VALUE(sub_0000000143EEE4E0(&pThis->n200), "m_viewModel.IsInitialized()"))
+    if (BC_VERIFY_TEXT(sub_0000000143EEE4E0(&pThis->n200), "m_viewModel.IsInitialized()"))
     {
         void* pLocal18 = pThis->m_itemListWidget;
         sub_0000000143EEE5D0((Object_143EEE5D0*)pLocal18, 1);
@@ -1031,7 +992,7 @@ void sub_0000000143EE9850(Object_143EE9850* pArg1)
     {
         Object_143EE9850_1 tLocal4;
         sub_0000000140339830(&tLocal4);
-        sub_00000001404109E0(&tLocal4, StrGetStringByKey(StringView("ChronicleEntryCompletePercent")), (int)(fLocal1 * 100.0f));
+        sub_00000001404109E0(&tLocal4, StrGetStringByKey(blz::string_view("ChronicleEntryCompletePercent")), (int)(fLocal1 * 100.0f));
         Object_143EE9850_3 tLocal7;
         sub_0000000140384160((Object_140384160*)(&tLocal7), c_str(&tLocal4));
         sub_00000001415D8460((Object_1415D8460_1*)pLocal3, &tLocal7);
@@ -1090,11 +1051,11 @@ void sub_0000000143EE9CB0(ChronicleBaseListPanel* pThis)
         void* pLocal2;
         if (*(unsigned char*)sub_0000000140FB3720(&pThis->n2D9))
         {
-            pLocal2 = StrGetStringByKey(StringView("CloseRewardsButton"));
+            pLocal2 = StrGetStringByKey(blz::string_view("CloseRewardsButton"));
         }
         else
         {
-            pLocal2 = StrGetStringByKey(StringView("ViewRewardsButton"));
+            pLocal2 = StrGetStringByKey(blz::string_view("ViewRewardsButton"));
         }
         Object_143EE9CB0_3 tLocal7;
         sub_0000000140384160((Object_140384160*)(&tLocal7), pLocal2);

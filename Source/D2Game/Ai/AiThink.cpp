@@ -4,16 +4,12 @@
 // iblis: std:c++17
 #include <new>
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/AiPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2AiControlStrc_AITHINK_ExecuteAi;
 struct D2AiFunctionRecordStrc_AITHINK_ExecuteAi;
@@ -382,7 +378,7 @@ void AITHINK_ExecuteAi(D2GameStrc* ptGame, UNIT* hUnit, int nParam1, int nParam2
 #line 997 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp"
     tAiParms.ptStats2 = ((D2MonStats2Txt*)sub_00000001403A83B0(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__)));
 #line 998 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp"
-    D2_ASSERT(tAiParms.ptStats && tAiParms.ptStats2);
+    BC_ASSERT(tAiParms.ptStats && tAiParms.ptStats2);
     if (!tAiParms.ptStats || !tAiParms.ptStats2)
         return;
     D2AiFunctionRecordStrc_AITHINK_ExecuteAi* ptRecord = ((D2AiFunctionRecordStrc_AITHINK_ExecuteAi*)sub_0000000140CC0970(tAiParms.ptAiControl->nSpecialState));
@@ -488,13 +484,13 @@ void sub_0000000140CC00A0(Object_140CC00A0_1* pArg1, UNIT* pArg2, D2AiControlStr
         tLocal5.p28 = ((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->n106, nLocal2));
         tLocal5.p30 = ((void*)sub_00000001403A83B0(pArg1->n106, nLocal2));
 #line 572 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp"
-        D2_ASSERT_TEXT(tLocal5.p28 && tLocal5.p30, "tAiParms.ptStats && tAiParms.ptStats2");
+        BC_ASSERT_TEXT(tLocal5.p28 && tLocal5.p30, "tAiParms.ptStats && tAiParms.ptStats2");
         if (!tLocal5.p28 || !tLocal5.p30)
         {
             return;
         }
 #line 577 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp"
-        D2_ASSERT_TEXT(pLocal4->p08, "ptAiThink->pfnThinkInit");
+        BC_ASSERT_TEXT(pLocal4->p08, "ptAiThink->pfnThinkInit");
         pLocal3->n10 = 0;
         Object_140CC00A0_9* pLocal8 = (Object_140CC00A0_9*)sub_0000000140CC0970(tLocal5.p00->n14);
         if (pLocal8 && pLocal8->p08)
@@ -665,15 +661,15 @@ static bool sub_0000000140CC0AD0(void* pArg1)
 static void sub_0000000140CC0B40(void* ptGame, UNIT* hUnit, Object_140CC0B40* hAi, int eThink, void* pArg5)
 {
 #line 474 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
 #line 475 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
 #line 476 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp"
-    D2_ASSERT(hAi);
+    BC_ASSERT(hAi);
 #line 477 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp"
-    D2_ASSERT(eThink < NUM_THINK_TYPES);
+    BC_ASSERT(eThink < NUM_THINK_TYPES);
 #line 478 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp"
-    D2_ASSERT(UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(UnitGetType(hUnit) == UNIT_MONSTER);
     if (!ptGame)
         return;
     if (!hUnit)
@@ -969,7 +965,7 @@ void* sub_0000000140CC2F70(Object_140CC2F70* pArg1, int nArg2, void* pArg3)
 bool sub_0000000140CC35E0(Object_140CC35E0* pArg1, void* pArg2, int nArg3)
 {
 #line 197 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\func_poly.h"
-    D2_ASSERT_TEXT(sub_0000000140CC3C80(&pArg1->n00), "m_func.Impl()");
+    BC_ASSERT_TEXT(sub_0000000140CC3C80(&pArg1->n00), "m_func.Impl()");
     Object_140CC35E0_1** pLocal1 = (Object_140CC35E0_1**)sub_0000000140CC3C80(&pArg1->n00);
     return ((*pLocal1)->p08)(pLocal1, sub_0000000140734D30(&pArg2), sub_0000000140CC2C10(&nArg3));
 }

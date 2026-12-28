@@ -5,20 +5,10 @@
 #include <cstring>
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/EnginePrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
-struct D2AssertSite;
 struct D2InventoryStrc;
 struct IAllocator_415AEB00;
 struct Object_1405F3080;
@@ -962,7 +952,7 @@ int sub_00000001405F42E0(UNIT* pArg1, int nArg2, int nArg3, int nArg4, unsigned 
 void GFXUTIL_GetLayerInfo(UNIT* pArg1, int nArg2, int nArg3, int nArg4, unsigned int* pArg5, int* pArg6, int* pArg7, int nArg8, int nArg9)
 {
 #line 1435 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp"
-    D2_ASSERT_TEXT(*pArg5 < 64, "*pnDirection < CELFILE_NUMGAMEDIRECTIONS");
+    BC_ASSERT_TEXT(*pArg5 < 64, "*pnDirection < CELFILE_NUMGAMEDIRECTIONS");
     if (*pArg5 >= 64)
     {
         *pArg7 = 1;

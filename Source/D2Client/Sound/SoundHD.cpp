@@ -4,22 +4,10 @@
 // iblis: std:c++17
 #include <xmmintrin.h>
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2Client/SoundPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403A5B70(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE_sub_00000001403EA500(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403EA500(&site, message); }() && (__debugbreak(), 0))))
 #define WIDEN2(x) L##x
 #define WIDEN(x) WIDEN2(x)
 #define STL_REPORT(message, function) \
@@ -28,7 +16,6 @@
 
 struct Array_1406E9A00;
 struct Buffer;
-struct D2AssertSite;
 struct D2Record141374A40Strc;
 struct Element_1406E9A00;
 struct Frame_1406EAD80_1;
@@ -2693,7 +2680,7 @@ static void sub_00000001406CAF70(void* pArg1, float fArg2, int nArg3, int nArg4)
 static void* sub_00000001406CB070(Object_1406CB070_2* pArg1, void* pArg2, void* pArg3, Object_1406CB070_9* pArg4, unsigned char nArg5, unsigned char nArg6)
 {
 #line 334 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundHD.cpp"
-    D2_ASSERT_TEXT_MESSAGE(D2SoundGetAttenuationMode() == 1, "D2SoundGetAttenuationMode() == AttenuationMode::Resurrected", "Cannot use HD sound in non-resurrected mode!");
+    BC_ASSERT_MESSAGE(D2SoundGetAttenuationMode() == 1, "D2SoundGetAttenuationMode() == AttenuationMode::Resurrected", sub_00000001403A5B70, "Cannot use HD sound in non-resurrected mode!");
     Object_1406CB070 tLocal1;
     sub_00000001406C3D80(&tLocal1, pArg2);
     int nLocal2 = sub_0000000140421A40(pArg2);
@@ -2729,7 +2716,7 @@ static void* sub_00000001406CB070(Object_1406CB070_2* pArg1, void* pArg2, void* 
         return pArg1;
     }
 #line 364 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundHD.cpp"
-    D2_ASSERT_TEXT_MESSAGE_sub_00000001403EA500(!(pLocal3->aAF[1] & ((int*)gdwBitMasks)[0]), "!TESTBIT(header->pdwFlags, SOUNDFLAG_IS2D)", "Placing 2D sounds on 3D Audio Emitters is not supported!");
+    BC_ASSERT_MESSAGE(!(pLocal3->aAF[1] & ((int*)gdwBitMasks)[0]), "!TESTBIT(header->pdwFlags, SOUNDFLAG_IS2D)", sub_00000001403EA500, "Placing 2D sounds on 3D Audio Emitters is not supported!");
     tLocal1.n18 = 6;
     bool nLocal6 = (pLocal3->aAF[0] & ((int*)gdwBitMasks)[5]) != 0;
     bool nLocal7 = nArg6 || pLocal3->aAF[1] & ((int*)gdwBitMasks)[4];
@@ -3889,9 +3876,9 @@ void* sub_00000001406E4580(Object_1406E4580* pArg1, float fArg2, float fArg3)
     pArg1->f00 = fArg2;
     pArg1->f04 = fArg3;
 #line 539 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\random.h"
-    D2_ASSERT_TEXT(fArg3 >= fArg2, "a <= b");
+    BC_ASSERT_TEXT(fArg3 >= fArg2, "a <= b");
 #line 540 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\random.h"
-    D2_ASSERT_TEXT(fArg3 - fArg2 <= sub_00000001406EC8A0(), "b - a <= (numeric_limits<RealType>::max)()");
+    BC_ASSERT_TEXT(fArg3 - fArg2 <= sub_00000001406EC8A0(), "b - a <= (numeric_limits<RealType>::max)()");
     return pArg1;
 }
 
@@ -4046,26 +4033,16 @@ void sub_00000001406E7060(Object_1406E7060_3* pArg1, int nArg2, Object_1406E7060
     FreeBuffer_140366EE0(*(Buffer*)(&tLocal1));
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014046CA40(&site, message); }() && (__debugbreak(), 0))))
 // 0x00000001406E7380
 void sub_00000001406E7380(Object_1406E7380* pArg1, void* pArg2)
 {
 #line 507 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundHD.cpp"
-    D2_ASSERT_TEXT_MESSAGE(!sub_00000001406EC390(pArg1->p00), "!result.has_value()", "More than one unit had a control tag!");
+    BC_ASSERT_MESSAGE(!sub_00000001406EC390(pArg1->p00), "!result.has_value()", sub_000000014046CA40, "More than one unit had a control tag!");
     Object_1406E7380_1* pLocal1 = (Object_1406E7380_1*)sub_00000001406DAD30((Object_1406DAD30*)(pArg1->p00));
     void* pLocal2 = ((void*(*)(void*))sub_00000001406CBC70)(pArg2);
     pLocal1->n00 = *(int*)((char*)&pLocal2 + 0);
     pLocal1->n04 = *(int*)((char*)&pLocal2 + 4);
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403A5B70(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x00000001406E7510
 void sub_00000001406E7510(void* pArg1, void* pArg2, void* pArg3)

@@ -4,24 +4,12 @@
 // iblis: std:c++17
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
-#include "D2R/StringView.h"
+#include "bc/assert.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140727580(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_00000001405581D0(&site, message); }() && (__debugbreak(), 0))))
 
 struct Buffer;
 struct D2UIWidgetStrc;
@@ -383,7 +371,7 @@ void sub_00000001408C3A80(InventorySlotWidget* pThis)
 void* sub_00000001408C4010()
 {
 #line 32 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventorySlotWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("InventoryItemWidget")[0] == '\0' || sub_00000001415A73B0((void*)"InventoryItemWidget"), "(\"InventoryItemWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"InventoryItemWidget\")", "TypeDesc for base type '" "InventoryItemWidget" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("InventoryItemWidget")[0] == '\0' || sub_00000001415A73B0((void*)"InventoryItemWidget"), "(\"InventoryItemWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"InventoryItemWidget\")", "\"TypeDesc for base type '\" \"InventoryItemWidget\" \"' not found! Check the registration order?\"", sub_0000000140727580, "TypeDesc for base type '" "InventoryItemWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "location", 5, 1496, TYPE_OF("EINVBODYLOC"), 4, -1, -1 },
         { "swappedOffset", 4, 1500, TYPE_OF("IntPoint"), 8, -1, -1 },
@@ -467,7 +455,7 @@ void sub_00000001408C4600(InventorySlotWidget* pThis, void* pArg2, unsigned char
 void sub_00000001408C4750(InventorySlotWidget* pThis, Object_1408C4750* pArg2)
 {
 #line 226 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventorySlotWidget.cpp"
-    D2_ASSERT_TEXT(!pArg2->n00 && !pArg2->n04, "elementIndex.x == 0 && elementIndex.y == 0");
+    BC_ASSERT_TEXT(!pArg2->n00 && !pArg2->n04, "elementIndex.x == 0 && elementIndex.y == 0");
     ((Interface_1408C4750*)pThis)->vf32((void*)(*(long long*)((char*)pArg2 + 0)));
 }
 
@@ -505,7 +493,7 @@ void sub_00000001408C48B0(InventorySlotWidget* pThis, int nArg2)
     {
         void* grid = sub_000000014072BAA0(pLocal1, (void*)"grid");
 #line 269 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventorySlotWidget.cpp"
-        D2_ASSERT_MESSAGE(grid, "Expected inventory panel to have grid child");
+        BC_ASSERT_MESSAGE(grid, "grid", sub_00000001405581D0, "Expected inventory panel to have grid child");
         sub_00000001415E7330(grid);
         sub_000000014158F900();
         return;
@@ -756,7 +744,7 @@ void* sub_00000001408C55A0(InventorySlotWidget* pThis, void* pArg2, void* pArg3)
     unsigned char nLocal4;
     Object_1408C55A0_1 tLocal3;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal3, g_0000000145CAE796, (unsigned long long)sub_0000000140335370(&nLocal4));
-    void* pLocal5 = StrGetStringByKey(StringView("newline"));
+    void* pLocal5 = StrGetStringByKey(blz::string_view("newline"));
     bool nLocal6 = sub_000000014088DBF0((Object_14088DBF0*)pThis) == UnitGetControl(UnitGetControlIndex());
     if (sub_00000001404032B0(24))
     {
@@ -766,7 +754,7 @@ void* sub_00000001408C55A0(InventorySlotWidget* pThis, void* pArg2, void* pArg3)
             sub_0000000140550C10(&tLocal7);
             if (!sub_0000000140561840(&tLocal7) || !sub_0000000140552540(((Object_1408C55A0_3*)sub_0000000140562960(&tLocal7))->n00))
             {
-                sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(StringView("InventoryItemTooltipAppenderMove")));
+                sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderMove")));
             }
             sub_000000014055D6A0(&tLocal7);
         }
@@ -777,20 +765,20 @@ void* sub_00000001408C55A0(InventorySlotWidget* pThis, void* pArg2, void* pArg3)
         {
             if (sub_0000000140551010((UNIT*)pArg3))
             {
-                sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(StringView("InventoryItemTooltipAppenderMove")));
+                sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderMove")));
             }
         }
         else
         {
             if (sub_00000001404032B0(30) && !nLocal6 && sub_0000000140550B90(pArg3))
             {
-                sub_0000000140387B90((LootFilterString*)(&tLocal3), StrGetStringByKey(StringView("InventoryItemTooltipAppenderCtrlUnequip")));
+                sub_0000000140387B90((LootFilterString*)(&tLocal3), StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderCtrlUnequip")));
             }
         }
     }
     if (nLocal6 && sub_0000000140550B90(pArg3))
     {
-        sub_0000000140387B90((LootFilterString*)(&tLocal3), StrGetStringByKey(StringView("InventoryItemTooltipAppenderUnequip")));
+        sub_0000000140387B90((LootFilterString*)(&tLocal3), StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderUnequip")));
     }
     unsigned char nLocal9;
     Object_1408C55A0_4 tLocal8;

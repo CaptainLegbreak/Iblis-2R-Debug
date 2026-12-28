@@ -4,16 +4,12 @@
 // iblis: std:c++17
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define BC_VERIFY_VALUE(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 
 struct Buffer;
 struct D2UIWidgetStrc;
@@ -83,7 +79,6 @@ struct Object_143F80370_5;
 struct Object_143F810F0;
 struct Object_143F81CF0_1;
 struct Vector_140505520;
-struct VerifySite;
 struct sub_0000000140384160_Arg;
 struct sub_00000001403C03E0_Pair;
 
@@ -329,15 +324,6 @@ struct Vector_140505520
     Element_140505520& operator[](unsigned long long);   // 0x0000000140505520
     void* _unk0x00[1];
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000140384160_Arg
 {
     sub_0000000140384160_Arg(void*);   // 0x0000000140384160
@@ -388,7 +374,7 @@ void sub_0000000143F7EBD0(AdvancedStatsPanel* pThis)
         void* pLocal9 = sub_00000001407BC9C0((Object_1407BC9C0*)pLocal8, nLocal3);
         void* pLocal10 = sub_00000001406994F0(pLocal9, (void*)"StatText");
 #line 44 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStatsPanel.cpp"
-        if (BC_VERIFY_VALUE(pLocal10, "statsTextbox"))
+        if (BC_VERIFY_TEXT(pLocal10, "statsTextbox"))
         {
             Object_143F7EBD0_4 tLocal12;
             void* pLocal11 = sub_0000000143F7FA20((Object_143F7FA20*)pThis, &tLocal12, (Object_1408E0D90*)pLocal7);
@@ -428,7 +414,7 @@ void sub_0000000143F7EBD0(AdvancedStatsPanel* pThis)
                 void* pLocal26 = sub_00000001407BC9C0((Object_1407BC9C0*)pLocal25, nLocal3);
                 void* pLocal27 = sub_00000001406994F0(pLocal26, (void*)"StatText");
 #line 70 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStatsPanel.cpp"
-                if (BC_VERIFY_VALUE(pLocal27, "statsTextbox"))
+                if (BC_VERIFY_TEXT(pLocal27, "statsTextbox"))
                 {
                     Object_143F7EBD0_9 tLocal29;
                     void* pLocal28 = sub_0000000143F7FA20((Object_143F7FA20*)pThis, &tLocal29, (Object_1408E0D90*)pLocal23);
@@ -548,7 +534,7 @@ void sub_0000000143F7F790(Object_143F7F790* pArg1, void* pArg2)
     void* pLocal1 = sub_0000000141600200(pArg1->p170);
     void* pLocal2 = sub_00000001406994F0(pLocal1, (void*)"StatText");
 #line 225 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStatsPanel.cpp"
-    if (BC_VERIFY_VALUE(pLocal2, "textbox"))
+    if (BC_VERIFY_TEXT(pLocal2, "textbox"))
     {
         Object_143F7F790_1 tLocal4;
         void* pLocal3 = sub_0000000143F7FA20((Object_143F7FA20*)pArg1, &tLocal4, (Object_1408E0D90*)pArg2);
@@ -603,7 +589,7 @@ void* sub_0000000143F7FA20(Object_143F7FA20* pArg1, void* pArg2, Object_1408E0D9
     if (sub_0000000143C65B50() && !sub_0000000143C5C770() && (pArg3->n00 == 79 || pArg3->n00 == 80))
     {
         Object_143F7FA20_3 tLocal7;
-        sub_000000014040D2A0(&tLocal7, StrGetStringByKey(StringView("IGRBonus")));
+        sub_000000014040D2A0(&tLocal7, StrGetStringByKey(blz::string_view("IGRBonus")));
         sub_0000000140406C30((char*)(&tLocal7), 3);
         sub_000000014033DA40(&tLocal2, (void*)" %s", &tLocal7);
     }
@@ -614,7 +600,7 @@ void* sub_0000000143F7FA20(Object_143F7FA20* pArg1, void* pArg2, Object_1408E0D9
         if (sub_0000000143C65C10(0, &nLocal8, &pLocal9))
         {
             Object_143F7FA20_5 tLocal12;
-            sub_000000014040D2A0(&tLocal12, StrGetStringByKey(StringView("AccelBonus")));
+            sub_000000014040D2A0(&tLocal12, StrGetStringByKey(blz::string_view("AccelBonus")));
             sub_0000000140406C30((char*)(&tLocal12), 2);
             Object_143F7FA20_6 tLocal13;
             sub_0000000143F80710(&tLocal13, pLocal9);
@@ -632,7 +618,7 @@ void* sub_0000000143F7FA20(Object_143F7FA20* pArg1, void* pArg2, Object_1408E0D9
         if (sub_0000000143C65C10(2, &nLocal18, &pLocal19))
         {
             Object_143F7FA20_8 tLocal22;
-            sub_000000014040D2A0(&tLocal22, StrGetStringByKey(StringView("AccelBonus")));
+            sub_000000014040D2A0(&tLocal22, StrGetStringByKey(blz::string_view("AccelBonus")));
             sub_0000000140406C30((char*)(&tLocal22), 2);
             Object_143F7FA20_9 tLocal23;
             sub_0000000143F80710(&tLocal23, pLocal19);
@@ -650,7 +636,7 @@ void* sub_0000000143F7FA20(Object_143F7FA20* pArg1, void* pArg2, Object_1408E0D9
         if (sub_0000000143C65C10(1, &nLocal28, &pLocal29))
         {
             Object_143F7FA20_11 tLocal32;
-            sub_000000014040D2A0(&tLocal32, StrGetStringByKey(StringView("AccelBonus")));
+            sub_000000014040D2A0(&tLocal32, StrGetStringByKey(blz::string_view("AccelBonus")));
             sub_0000000140406C30((char*)(&tLocal32), 2);
             Object_143F7FA20_12 tLocal33;
             sub_0000000143F80710(&tLocal33, pLocal29);
@@ -690,7 +676,7 @@ void sub_0000000143F80160(Object_143F80160* pArg1, short* pArg2, Object_14161494
     void* pLocal4 = sub_00000001419D95A0(pLocal1->p1270, *pArg2, 0);
     Buffer tLocal5;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal5, (void const*)pLocal4, (unsigned long long)pLocal3);
-    sub_000000014033D8E0(&tLocal5, StrGetStringByKey(StringView("newline")));
+    sub_000000014033D8E0(&tLocal5, StrGetStringByKey(blz::string_view("newline")));
     int nLocal6 = *pArg2;
     int nLocal7 = sub_0000000143F7F990((Object_143F7F990_1*)pArg1, (Object_143F7F990_2*)pArg2);
     int nLocal8 = STATLIST_GetUnitBaseStat(pArg1->p168, *pArg2, 0);

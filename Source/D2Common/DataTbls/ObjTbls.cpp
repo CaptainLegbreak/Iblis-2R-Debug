@@ -4,14 +4,10 @@
 // iblis: std:c++17
 #include <new>
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2Common/DataTblsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Array_140A8AAE0;
 struct Array_140A8B2F0;
@@ -266,7 +262,7 @@ void* sub_0000000140A82780(unsigned char nArg1, unsigned int nArg2)
 {
     Object_140A82780* pLocal1 = (Object_140A82780*)DataTablesGetInstance(nArg1);
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ObjTbls.cpp"
-    D2_ASSERT_TEXT((void*)(unsigned long long)nArg2 < ((void*)((D2DataTablesStrc*)pLocal1)->objectData.size()), "nIndex < dataTable->objectData.size()");
+    BC_ASSERT_TEXT((void*)(unsigned long long)nArg2 < ((void*)((D2DataTablesStrc*)pLocal1)->objectData.size()), "nIndex < dataTable->objectData.size()");
     return ((void*)&((D2DataTablesStrc*)pLocal1)->objectData[(unsigned long long)nArg2]);
 }
 
@@ -293,7 +289,7 @@ void* sub_0000000140A828D0(unsigned char nArg1, unsigned int nArg2)
 {
     Object_140A828D0* pLocal1 = (Object_140A828D0*)DataTablesGetInstance(nArg1);
 #line 314 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ObjTbls.cpp"
-    D2_ASSERT_TEXT((void*)(unsigned long long)nArg2 < ((void*)((D2DataTablesStrc*)pLocal1)->shrineDataTable.size()), "nIndex < dataTable->shrineDataTable.size()");
+    BC_ASSERT_TEXT((void*)(unsigned long long)nArg2 < ((void*)((D2DataTablesStrc*)pLocal1)->shrineDataTable.size()), "nIndex < dataTable->shrineDataTable.size()");
     return ((void*)&((D2DataTablesStrc*)pLocal1)->shrineDataTable[(unsigned long long)nArg2]);
 }
 

@@ -3,18 +3,10 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2HaltAssert.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/DrlgPrivate.h"
 
-#define BC_VERIFY_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFY(expr) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 
 struct Object_140B62500_1;
 struct Object_140B62BA0_1;
@@ -41,7 +33,6 @@ struct Object_140B85B80;
 struct Object_140B85D10;
 struct Object_140B85E60_1;
 struct Object_140B861D0;
-struct VerifySite;
 
 
 struct Object_140B85170
@@ -191,15 +182,6 @@ struct Object_140B861D0
     char _unk0x04[0xAC];
     int nB0;                                // 0xB0
     int nB4;                                // 0xB4
-};
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
 };
 
 extern char g_0000000145CFFC80[];   // 0x0000000145CFFC80

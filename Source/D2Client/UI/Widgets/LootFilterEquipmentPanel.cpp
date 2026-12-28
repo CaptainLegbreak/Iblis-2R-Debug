@@ -3,18 +3,10 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <initializer_list>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFIED(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 
 struct Element_143F28BA0;
 struct Element_143F28C00;
@@ -43,7 +35,6 @@ struct Object_143F28360_1;
 struct Object_143F28360_2;
 struct Object_143F28360_3;
 struct Object_143F29400;
-struct VerifySite;
 struct sub_00000001406FA4C0_Object;
 struct sub_00000001415FBD30_Object;
 
@@ -165,15 +156,6 @@ struct Object_143F29400
     void* p1B0;                             // 0x1B0
     unsigned char n1B8;                     // 0x1B8
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 extern char g_00000001489C09F8[];   // 0x00000001489C09F8
 
@@ -191,7 +173,7 @@ void sub_0000000143F274A0(LootFilterEquipmentPanel* pThis)
     sub_0000000143F2BAC0(pLocal1, std::initializer_list<Element_143F28BA0>{ Element_143F28BA0{ 2, sub_000000014074ADB0(pThis, (void*)"NormalRarityChbx") }, Element_143F28BA0{ 1, sub_000000014074ADB0(pThis, (void*)"InferiorRarityChbx") }, Element_143F28BA0{ 3, sub_000000014074ADB0(pThis, (void*)"SuperiorRarityChbx") }, Element_143F28BA0{ 4, sub_000000014074ADB0(pThis, (void*)"MagicRarityChbx") }, Element_143F28BA0{ 6, sub_000000014074ADB0(pThis, (void*)"RareRarityChbx") }, Element_143F28BA0{ 7, sub_000000014074ADB0(pThis, (void*)"UniqueRarityChbx") }, Element_143F28BA0{ 5, sub_000000014074ADB0(pThis, (void*)"SetRarityChbx") } });
     pThis->m_ethSocketedChbx = sub_000000014074ADB0(pThis, (void*)"EthSockRarityChbx");
 #line 28 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterEquipmentPanel.cpp"
-    D2_ASSERT_TEXT(pThis->m_ethSocketedChbx, "m_ethSocketedChbx");
+    BC_ASSERT_TEXT(pThis->m_ethSocketedChbx, "m_ethSocketedChbx");
     void* pLocal2 = &pThis->n1B8;
     sub_0000000143F2BB20(pLocal2, std::initializer_list<Element_143F28C00>{ Element_143F28C00{ 0, sub_000000014074ADB0(pThis, (void*)"NormalQualityChbx") }, Element_143F28C00{ 1, sub_000000014074ADB0(pThis, (void*)"ExceptionalQualityChbx") }, Element_143F28C00{ 2, sub_000000014074ADB0(pThis, (void*)"EliteQualityChbx") } });
 }
@@ -296,7 +278,7 @@ int sub_0000000143F27E20(LootFilterEquipmentPanel* pThis, void* pArg2)
 {
     Object_143F27E20* enumDesc = (Object_143F27E20*)sub_0000000143F285B0();
 #line 122 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterEquipmentPanel.cpp"
-    if (BC_VERIFIED(enumDesc, "enumDesc"))
+    if (BC_VERIFY(enumDesc))
         return enumDesc->Slot2(pArg2);
     return 0;
 }
@@ -306,7 +288,7 @@ int sub_0000000143F27EA0(LootFilterEquipmentPanel* pThis, void* pArg2)
 {
     Object_143F27EA0* enumDesc = (Object_143F27EA0*)sub_0000000143F28500();
 #line 133 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterEquipmentPanel.cpp"
-    if (BC_VERIFIED(enumDesc, "enumDesc"))
+    if (BC_VERIFY(enumDesc))
         return enumDesc->Slot2(pArg2);
     return 3;
 }
@@ -320,7 +302,7 @@ void sub_0000000143F27F20(LootFilterEquipmentPanel* pThis, int nArg2)
     void* pLocal3 = &pThis->n188;
     void* pLocal4;
 #line 145 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterEquipmentPanel.cpp"
-    D2_ASSERT_TEXT(sub_0000000143F296C0(&pLocal2, sub_0000000143F2B840(pLocal3, &pLocal4)), "itr != m_rarityCheckboxMap.end()");
+    BC_ASSERT_TEXT(sub_0000000143F296C0(&pLocal2, sub_0000000143F2B840(pLocal3, &pLocal4)), "itr != m_rarityCheckboxMap.end()");
     void* pLocal5 = &pThis->n188;
     Object_143F27F20_1 tLocal6;
     if (sub_0000000143F29620(&pLocal2, sub_0000000143F2B840(pLocal5, &tLocal6)))
@@ -355,7 +337,7 @@ void sub_0000000143F280E0(LootFilterEquipmentPanel* pThis, int nArg2)
     void* pLocal3 = &pThis->n1B8;
     void* pLocal4;
 #line 170 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterEquipmentPanel.cpp"
-    D2_ASSERT_TEXT(sub_0000000143F29710(&pLocal2, sub_0000000143F2B880(pLocal3, &pLocal4)), "itr != m_qualityCheckboxMap.end()");
+    BC_ASSERT_TEXT(sub_0000000143F29710(&pLocal2, sub_0000000143F2B880(pLocal3, &pLocal4)), "itr != m_qualityCheckboxMap.end()");
     void* pLocal5 = &pThis->n1B8;
     Object_143F280E0_1 tLocal6;
     if (sub_0000000143F29670(&pLocal2, sub_0000000143F2B880(pLocal5, &tLocal6)))

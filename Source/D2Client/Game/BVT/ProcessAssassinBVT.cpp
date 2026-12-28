@@ -3,13 +3,9 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <initializer_list>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/BVTPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Allocator_14080B8E0;
 struct Allocator_14080BAA0;
@@ -155,9 +151,9 @@ void sub_000000014080F3F0(Object_14080F3F0* pArg1)
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
     void* trap = UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom((UNIT*)pLocal1), 1, 410);
 #line 64 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAssassinBVT.cpp"
-    D2_ASSERT_TEXT(trap, "trap");
+    BC_ASSERT(trap);
 #line 66 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAssassinBVT.cpp"
-    D2_ASSERT_TEXT(CorrectAmountOfManaUsed(pArg1->n00), "CorrectAmountOfManaUsed(skillToTest)");
+    BC_ASSERT_TEXT(CorrectAmountOfManaUsed(pArg1->n00), "CorrectAmountOfManaUsed(skillToTest)");
 }
 
 // 0x000000014080F600
@@ -165,6 +161,6 @@ void sub_000000014080F600(void* pArg1)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
 #line 40 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAssassinBVT.cpp"
-    D2_ASSERT_TEXT(RosterPetsCountOfType((UNIT*)pLocal1, 16, 0) == 1, "RosterPetsCountOfType(player, EPETTYPE_SHADOWWARRIOR, false) == 1");
+    BC_ASSERT_TEXT(RosterPetsCountOfType((UNIT*)pLocal1, 16, 0) == 1, "RosterPetsCountOfType(player, EPETTYPE_SHADOWWARRIOR, false) == 1");
 }
 

@@ -8,7 +8,7 @@
 #include <new>
 #include <intrin.h>
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "stdarg.h"
 #include "D2Common/CmnRand.h"
 #include "intrin.h"
@@ -16,31 +16,14 @@
 #include "D2Common/CmnAccess.h"
 #include "D2Game/GamePrivate.h"
 
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 #define assert(expr) ((void)((!!(expr)) || (_wassert(L"" #expr, L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp", (unsigned)(2448)), 0)))
-#define BC_VERIFY_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 #define SET_FLAG(flags, bit, on) ((!!(on)) ? ((flags) |= (1u << (bit))) : ((flags) &= ~(1u << (bit))))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Array_140BA5570;
 struct Array_140BA5750;
 struct Buffer;
 struct Class_140BA3D00;
 struct D2ActArray;
-struct D2AssertSite;
 struct D2EventClockPtr;
 struct D2EventClockStrc;
 struct D2GSPacketSrv5A;
@@ -233,7 +216,6 @@ struct Object_140D996D0;
 struct Object_140D9B790_1;
 struct Object_140DAA7A0;
 struct Registry_1409A3300;
-struct VerifySite;
 
 enum class Byte : unsigned char {};
 
@@ -1268,15 +1250,6 @@ struct Object_140BAA210
 {
     unsigned char n00;                      // 0x00
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 extern unsigned int g_0000000149E93038;   // 0x0000000149E93038
 extern void* g_0000000149E93050[];   // 0x0000000149E93050
@@ -1376,7 +1349,6 @@ struct ScopedZone
 }
 extern const tracy::SourceLocationData g_0000000145D04CA0;   // 0x0000000145D04CA0
 struct UNIT;
-struct D2AssertSite;
 struct Object_140B9ADC0;
 struct Object_140B9AE70;
 struct Object_140C84BF0;
@@ -1386,19 +1358,6 @@ struct Object_140D866F0;
 struct Object_140D8A2C0;
 struct Object_140D9B510_4;
 struct Object_140DAA750;
-struct D2VerifySite
-{
-    const char* szFile;                     // 0x00
-    int nLine;                              // 0x08
-    const char* szMessage;                  // 0x10
-    const char* szTitle;                    // 0x18
-    const char* szExpression;               // 0x20
-    unsigned char eKind;                    // 0x28
-};
-#define BC_VERIFY(expr) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
-        return D2_ReportAssert(reinterpret_cast<D2AssertSite*>(&site)); }() && (__debugbreak(), 0))))
 struct D2StringView
 {
     const char* szText;                     // 0x00
@@ -1875,20 +1834,20 @@ int GAME_CreateNewEmptyGame(const char* pszName, const char* pszPassword, const 
 #define bcStrCopy sub_00000001404853B0
 #define bcCountOf sub_0000000140BA0840
 #line 774 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp"
-    BC_VERIFY(bcStrCopy(game.szGameName, pszName) < bcCountOf(game.szGameName));
+    BC_VERIFY_SAY(bcStrCopy(game.szGameName, pszName) < bcCountOf(game.szGameName), (), "bcStrCopy(game.szGameName, pszName) < bcCountOf(game.szGameName)", "", return D2_ReportAssert(reinterpret_cast<bcErrorRecord*>(&record)););
     game.nHostAccountId = nHostAccountId;
 #undef bcStrCopy
 #undef bcCountOf
 #define bcStrCopy sub_00000001404853B0
 #define bcCountOf sub_0000000140BA0840
 #line 777 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp"
-    BC_VERIFY(bcStrCopy(game.szGamePass, pszPassword) < bcCountOf(game.szGamePass));
+    BC_VERIFY_SAY(bcStrCopy(game.szGamePass, pszPassword) < bcCountOf(game.szGamePass), (), "bcStrCopy(game.szGamePass, pszPassword) < bcCountOf(game.szGamePass)", "", return D2_ReportAssert(reinterpret_cast<bcErrorRecord*>(&record)););
 #undef bcStrCopy
 #undef bcCountOf
 #define bcStrCopy sub_00000001404853E0
 #define bcCountOf sub_0000000140BA0850
 #line 778 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp"
-    BC_VERIFY(bcStrCopy(game.szGameDesc, pszDescription) < bcCountOf(game.szGameDesc));
+    BC_VERIFY_SAY(bcStrCopy(game.szGameDesc, pszDescription) < bcCountOf(game.szGameDesc), (), "bcStrCopy(game.szGameDesc, pszDescription) < bcCountOf(game.szGameDesc)", "", return D2_ReportAssert(reinterpret_cast<bcErrorRecord*>(&record)););
     game.n102 = 255;
     game.nPlatform = nPlatform;
     game.n160 = nArg11;
@@ -1935,7 +1894,7 @@ int GAME_CreateNewEmptyGame(const char* pszName, const char* pszPassword, const 
 #define bcStrCopy sub_0000000140366AB0
 #define bcCountOf sub_00000001403D2000
 #line 873 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp"
-    BC_VERIFY(bcStrCopy(game.platformSessions[0].szPlatformSession, pszPlatformSessionId) < bcCountOf(game.platformSessions[0].szPlatformSession));
+    BC_VERIFY_SAY(bcStrCopy(game.platformSessions[0].szPlatformSession, pszPlatformSessionId) < bcCountOf(game.platformSessions[0].szPlatformSession), (), "bcStrCopy(game.platformSessions[0].szPlatformSession, pszPlatformSessionId) < bcCountOf(game.platformSessions[0].szPlatformSession)", "", return D2_ReportAssert(reinterpret_cast<bcErrorRecord*>(&record)););
     GAME_InitActs((Object_140B9ADC0*)&game);
     ((void(*)(Object_140B9AE70*))GAME_InitSeed)((Object_140B9AE70*)&game);
     ((void(*)(Object_140C95080*))GAME_InitEvents)((Object_140C95080*)&game);
@@ -1960,7 +1919,6 @@ int GAME_CreateNewEmptyGame(const char* pszName, const char* pszPassword, const 
     return 1;
 #undef bcStrCopy
 #undef bcCountOf
-#undef BC_VERIFY
 }
 
 // 0x0000000140B97BE0
@@ -2674,7 +2632,7 @@ void SrvPrint(int nArg1, void* pArg2, ...)
     {
         aLocal3[200] = 0;
 #line 389 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp"
-        BC_VERIFY_WITH(false, "false", "\"Excessively long message sent to SrvPrint\"", sub_000000014040C4B0, "Excessively long message sent to SrvPrint");
+        BC_VERIFY_MESSAGE(false, "false", sub_000000014040C4B0, "Excessively long message sent to SrvPrint");
         LOGMANAGER_LogWritePrefixedLine("WARN", "Excessively long message starting with: %s", aLocal3);
     }
 }
@@ -4229,7 +4187,7 @@ bool sub_0000000140BA3D80(Object_140BA3D80* pArg1)
 void* sub_0000000140BA3FD0(Object_140BA3FD0* pArg1)
 {
 #line 236 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\optional.h"
-    D2_ASSERT_TEXT(pArg1->n03, "m_init");
+    BC_ASSERT_TEXT(pArg1->n03, "m_init");
     void* pLocal1 = pArg1;
     return pLocal1;
 }
@@ -4276,7 +4234,7 @@ static void sub_0000000140BA4880(void* pArg1, void* pArg2, UNIT* pArg3, void* pA
 void CleanupList_SetEntryResult(void* pArg1, unsigned char nArg2)
 {
 #line 197 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\func_poly.h"
-    D2_ASSERT_TEXT(sub_000000014035E360(&((Object_140BA4D10*)pArg1)->n00), "m_func.Impl()");
+    BC_ASSERT_TEXT(sub_000000014035E360(&((Object_140BA4D10*)pArg1)->n00), "m_func.Impl()");
     Object_140BA4D10_1** pLocal1 = (Object_140BA4D10_1**)sub_000000014035E360(&((Object_140BA4D10*)pArg1)->n00);
     ((*pLocal1)->p08)(pLocal1, sub_0000000140352CE0(&nArg2));
 }
@@ -4418,7 +4376,7 @@ void sub_0000000140BA5750(Array_140BA5750* pThis, Array_140BA5750* pOther)
 void sub_0000000140BA69F0(Object_140BA69F0* pArg1, Object_140BA69F0_1* pArg2)
 {
 #line 748 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\variant.h"
-    D2_ASSERT_TEXT(pArg1->p10 == (void*)-1, "m_index == variant_npos");
+    BC_ASSERT_TEXT(pArg1->p10 == (void*)-1, "m_index == variant_npos");
     if (pArg2->p10 == (void*)-1)
     {
         sub_0000000140BA6AE0(pArg1);
@@ -4465,7 +4423,7 @@ int sub_0000000140BA7130(Object_140BA7130* pArg1, void* pArg2)
         }
     }
 #line 250 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\unordered_map.h"
-    D2_ASSERT_TEXT(0, "false");
+    BC_ASSERT_TEXT(0, "false");
     __assume(0);
 }
 
@@ -4505,7 +4463,7 @@ D2TelemetryEntryStrc* CleanupList_Front(Object_140BA8790* pArg1)
 void CleanupList_PopFront(Object_140BA93D0* pArg1)
 {
 #line 538 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\list.h"
-    D2_ASSERT_TEXT(pArg1->n10 > 0, "m_size > 0");
+    BC_ASSERT_TEXT(pArg1->n10 > 0, "m_size > 0");
     sub_0000000140BA5CC0(pArg1, pArg1->p08);
 }
 

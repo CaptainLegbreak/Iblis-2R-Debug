@@ -3,14 +3,10 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <initializer_list>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/BVTPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Allocator_1407FCDB0;
 struct Allocator_1407FCF70;
@@ -163,9 +159,9 @@ void sub_0000000140800690(int* pArg1)
     UNIT* pLocal1 = UnitGetControl(UnitGetControlIndex());
     UNIT* pLocal2 = (UNIT*)UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(pLocal1), 1, 310);
 #line 48 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessSorceressBVT.cpp"
-    D2_ASSERT_TEXT(StatsGetState(pLocal2, 1), "StatsGetState(monster, UNIT_STATE_FREEZE)");
+    BC_ASSERT_TEXT(StatsGetState(pLocal2, 1), "StatsGetState(monster, UNIT_STATE_FREEZE)");
 #line 50 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessSorceressBVT.cpp"
-    D2_ASSERT_TEXT(CorrectAmountOfManaUsed(*pArg1), "CorrectAmountOfManaUsed(skillToTest)");
+    BC_ASSERT_TEXT(CorrectAmountOfManaUsed(*pArg1), "CorrectAmountOfManaUsed(skillToTest)");
 }
 
 // 0x0000000140800B10
@@ -173,9 +169,9 @@ void sub_0000000140800B10(Object_140800B10* pArg1)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
 #line 73 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessSorceressBVT.cpp"
-    D2_ASSERT_TEXT(RosterPetsCountOfMonsterClass(pLocal1, 353) == 1, "RosterPetsCountOfMonsterClass(player, MONSTERCLASS_HYDRA3) == 1");
+    BC_ASSERT_TEXT(RosterPetsCountOfMonsterClass(pLocal1, 353) == 1, "RosterPetsCountOfMonsterClass(player, MONSTERCLASS_HYDRA3) == 1");
 #line 75 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessSorceressBVT.cpp"
-    D2_ASSERT_TEXT(CorrectAmountOfManaUsed(pArg1->n00), "CorrectAmountOfManaUsed(skillToTest)");
+    BC_ASSERT_TEXT(CorrectAmountOfManaUsed(pArg1->n00), "CorrectAmountOfManaUsed(skillToTest)");
 }
 
 // 0x0000000140800CA0

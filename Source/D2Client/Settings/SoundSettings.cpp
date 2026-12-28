@@ -2,14 +2,10 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 17 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2Client/SettingsPrivate.h"
 
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001405831B0(&site, message); }() && (__debugbreak(), 0))))
 
 struct Buffer;
 struct Empty;
@@ -344,7 +340,7 @@ Setting_140580700& sub_0000000140580700()
 void* sub_0000000140580A90(void* pArg1, void* pArg2)
 {
 #line 286 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Settings\\SoundSettings.cpp"
-    D2_ASSERT_TEXT_MESSAGE(!sub_000000014058B000(pArg2), "!channels.empty()", "Advanced Sound Setting should control at least 1 audio channel");
+    BC_ASSERT_MESSAGE(!sub_000000014058B000(pArg2), "!channels.empty()", sub_00000001405831B0, "Advanced Sound Setting should control at least 1 audio channel");
     Object_140580A90 tLocal1;
     sub_0000000140586B20(&tLocal1, pArg2);
     void* pLocal2 = sub_000000014057FEF0();

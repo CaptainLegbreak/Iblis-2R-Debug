@@ -5,7 +5,7 @@
 #include <stdarg.h>
 #include "D2R/Records.h"
 #include "D2UI/UISystem.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/QuestPrivate.h"
 
 
@@ -520,7 +520,7 @@ void sub_00000001405784B0(int nArg1, Object_1405784B0* pArg2)
                     pLocal12 = (void*)"qstsComplete";
                     nLocal4 = 13;
                 }
-                void* pLocal13 = StrGetStringByKey(StringView((const char*)pLocal12));
+                void* pLocal13 = StrGetStringByKey(blz::string_view((const char*)pLocal12));
                 void* pLocal14 = pLocal5;
                 int nLocal15 = nArg1;
                 unsigned char nLocal16 = nLocal4;
@@ -599,7 +599,7 @@ void sub_00000001405784B0(int nArg1, Object_1405784B0* pArg2)
             {
                 if (nArg1 == 21 && !((int(*)(void**, int, int))sub_00000001409A5180)((void**)pLocal2, 21, 0) && ((int(*)(void**, int, int))sub_00000001409A5180)((void**)pLocal2, 21, 4))
                 {
-                    void* pLocal18 = StrGetStringByKey(StringView("qstsa3q53"));
+                    void* pLocal18 = StrGetStringByKey(blz::string_view("qstsa3q53"));
                     void* pLocal19 = pArg2;
                     sub_0000000140579D50((Object_140579D50*)pLocal19, pLocal18, 0xE8D);
                 }
@@ -608,7 +608,7 @@ void sub_00000001405784B0(int nArg1, Object_1405784B0* pArg2)
                     if (!nLocal7 && !nLocal8)
                     {
                         void* pLocal20 = !sub_0000000140369570() ? (void*)"qstsThankYouComeAgain" : (void*)"qstsThankYouComeAgainMulti";
-                        void* pLocal21 = StrGetStringByKey(StringView((const char*)pLocal20));
+                        void* pLocal21 = StrGetStringByKey(blz::string_view((const char*)pLocal20));
                         void* pLocal22 = pArg2;
                         sub_0000000140579D50((Object_140579D50*)pLocal22, pLocal21, 0xE8D);
                     }
@@ -618,7 +618,7 @@ void sub_00000001405784B0(int nArg1, Object_1405784B0* pArg2)
             if (((int(*)(void**, int, int))sub_00000001409A5180)((void**)pLocal3, pLocal1->n14, 15) && !nLocal7 && !nLocal8)
             {
                 void* pLocal23 = !sub_0000000140369570() ? (void*)"qstsThankYouComeAgain" : (void*)"qstsThankYouComeAgainMulti";
-                void* pLocal24 = StrGetStringByKey(StringView((const char*)pLocal23));
+                void* pLocal24 = StrGetStringByKey(blz::string_view((const char*)pLocal23));
                 void* pLocal25 = pArg2;
                 sub_0000000140579D50((Object_140579D50*)pLocal25, pLocal24, 0xE8D);
             }
@@ -700,7 +700,7 @@ float sub_0000000140579000(Object_140579000* pArg1)
                 void* pLocal17 = sub_00000001404AAC70((Object_1404AAC70*)pLocal15, (Object_1404AAC70_1*)g_0000000149DCCE88);
                     unsigned char nLocal19;
                 void* pLocal18 = Allocator_143E5C680(&nLocal19);
-                void* pLocal20 = StrGetStringByKey(StringView("stsa1q3alert"));
+                void* pLocal20 = StrGetStringByKey(blz::string_view("stsa1q3alert"));
                     Object_140579000_7 tLocal21;
                 String_143E5C680(&tLocal21, pLocal20, (unsigned long long)pLocal18);
                 sub_00000001415BA7C0((Object_14055F7C0*)pLocal2, &tLocal21, 0, 0, (int*)pLocal17, pLocal14, pLocal11, pLocal8, pLocal5, 0);
@@ -730,7 +730,7 @@ float sub_0000000140579000(Object_140579000* pArg1)
                 void* pLocal37 = sub_00000001404AAC70((Object_1404AAC70*)pLocal35, (Object_1404AAC70_1*)g_0000000149DCCE88);
                     unsigned char nLocal39;
                 void* pLocal38 = Allocator_143E5C680(&nLocal39);
-                void* pLocal40 = StrGetStringByKey(StringView("stsa3q1alert"));
+                void* pLocal40 = StrGetStringByKey(blz::string_view("stsa3q1alert"));
                     Object_140579000_13 tLocal41;
                 String_143E5C680(&tLocal41, pLocal40, (unsigned long long)pLocal38);
                 sub_00000001415BA7C0((Object_14055F7C0*)pLocal22, &tLocal41, 0, 0, (int*)pLocal37, pLocal34, pLocal31, pLocal28, pLocal25, 0);
@@ -855,7 +855,7 @@ float sub_0000000140579000(Object_140579000* pArg1)
             if (sub_0000000140336790())
             {
                 UiMessage tLocal47{ Str_14035B680((void*)"NotificationMessage", (void*)19), Str_14035B680((void*)"QuestUpdate", (void*)11) };
-                sub_00000001407541F0(StrGetStringByKey(StringView("QuestLogNotificationController")), &tLocal47);
+                sub_00000001407541F0(StrGetStringByKey(blz::string_view("QuestLogNotificationController")), &tLocal47);
             }
             int nLocal49;
             Object_140579000_16* pLocal48 = (Object_140579000_16*)((void*(*)(int, int*))sub_000000014065C9D0)(pArg1->n01, &nLocal49);
@@ -1005,13 +1005,13 @@ static void sub_000000014057A8B0(Object_14057A8B0_1* pArg1)
             if (g_0000000149DCCEE8 > 1)
             {
                 int nLocal1 = g_0000000149DCCEE8;
-                void* pLocal2 = StrGetStringByKey(StringView("qstsa1q14"));
+                void* pLocal2 = StrGetStringByKey(blz::string_view("qstsa1q14"));
                 void* pLocal3 = &pArg1->p10->p00->n02;
                 sub_000000014057A700(*(char(*)[0x12C])pLocal3, (char const*)pLocal2, nLocal1);
             }
             else
             {
-                void* pLocal4 = StrGetStringByKey(StringView("qstsa1q140"));
+                void* pLocal4 = StrGetStringByKey(blz::string_view("qstsa1q140"));
                 void* pLocal5 = &pArg1->p10->p00->n02;
                 sub_000000014057A770((Registry_1409A3300*)pLocal5, pLocal4);
             }
@@ -1042,7 +1042,7 @@ static void sub_000000014057A8B0(Object_14057A8B0_1* pArg1)
         {
             if (!g_0000000149DCCEF0)
             {
-                void* pLocal12 = StrGetStringByKey(StringView("qstsThankYouComeAgain"));
+                void* pLocal12 = StrGetStringByKey(blz::string_view("qstsThankYouComeAgain"));
                 void* pLocal13 = &pArg1->p10->p00->n02;
                 sub_000000014057A700(*(char(*)[0x12C])pLocal13, "%s", pLocal12);
             }

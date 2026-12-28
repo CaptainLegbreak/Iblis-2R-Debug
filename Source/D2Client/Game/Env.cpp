@@ -2,15 +2,11 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 35 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnRand.h"
 #include "D2Client/GamePrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2DataArrayStrc;
 struct D2DrlgActStrc;
@@ -393,7 +389,7 @@ void sub_00000001404917B0()
     int nLocal3 = sub_0000000140369110();
     UNIT* hCtrlUnit = UnitGetControl(UnitGetControlIndex());
 #line 1353 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Env.cpp"
-    D2_ASSERT(hCtrlUnit);
+    BC_ASSERT(hCtrlUnit);
     D2SeedStrc* pLocal4 = UNITS_GetSeed(hCtrlUnit);
     if ((unsigned int)nLocal3 > g_0000000149D5B978)
     {
@@ -420,7 +416,7 @@ void sub_0000000140491950(int nArg1, int nArg2, int nArg3, int nArg4)
 {
     UNIT* hCtrlUnit = UnitGetControl(UnitGetControlIndex());
 #line 686 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Env.cpp"
-    D2_ASSERT(hCtrlUnit);
+    BC_ASSERT(hCtrlUnit);
     D2SeedStrc* pLocal1 = UNITS_GetSeed(hCtrlUnit);
     int nLocal2 = sub_00000001419FB8E0(gpWeatherSplashes);
     if (nLocal2 != -1)
@@ -440,7 +436,7 @@ void sub_0000000140491950(int nArg1, int nArg2, int nArg3, int nArg4)
         }
         tSplash->nWhichRain = sub_0000000140497D80(pLocal1, 2, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Env.cpp", 709);
 #line 710 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Env.cpp"
-        D2_ASSERT(tSplash->nWhichRain >= 0 && tSplash->nWhichRain < 4);
+        BC_ASSERT(tSplash->nWhichRain >= 0 && tSplash->nWhichRain < 4);
         tSplash->n10 = 0;
         tSplash->n14 = 2;
         Object_140491950_1 tLocal5;
@@ -457,7 +453,7 @@ void sub_0000000140491BB0(int nArg1, int nArg2, int nArg3, int nArg4)
 {
     UNIT* hCtrlUnit = UnitGetControl(UnitGetControlIndex());
 #line 734 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Env.cpp"
-    D2_ASSERT(hCtrlUnit);
+    BC_ASSERT(hCtrlUnit);
     D2SeedStrc* pLocal1 = UNITS_GetSeed(hCtrlUnit);
     int nLocal2 = sub_00000001419FB8E0(gpWeatherBubbles);
     if (nLocal2 != -1)
@@ -477,7 +473,7 @@ void sub_0000000140491BB0(int nArg1, int nArg2, int nArg3, int nArg4)
         }
         tBubble->nWhichRain = 2;
 #line 760 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Env.cpp"
-        D2_ASSERT(tBubble->nWhichRain >= 0 && tBubble->nWhichRain < 4);
+        BC_ASSERT(tBubble->nWhichRain >= 0 && tBubble->nWhichRain < 4);
         tBubble->n10 = 0;
         tBubble->n14 = 2;
         Object_140491BB0_1 tLocal5;
@@ -600,7 +596,7 @@ void sub_00000001404922F0()
     sub_0000000140493F60(&nLocal4, &tLocal3);
     UNIT* hCtrlUnit = UnitGetControl(UnitGetControlIndex());
 #line 1401 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Env.cpp"
-    D2_ASSERT(hCtrlUnit);
+    BC_ASSERT(hCtrlUnit);
     D2SeedStrc* pLocal5 = UNITS_GetSeed(hCtrlUnit);
     if (g_0000000149D5B974 != 0 && g_0000000149D5B96C != 0)
     {
@@ -875,7 +871,7 @@ static void sub_00000001404930A0(void* pArg1)
             if (g_0000000149D5B99C != 0)
                 ++tParticle->nSize;
 #line 863 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Env.cpp"
-            D2_ASSERT(tParticle->nSize < NUM_SNOW_SHAPES && tParticle->nSize >= 0);
+            BC_ASSERT(tParticle->nSize < NUM_SNOW_SHAPES && tParticle->nSize >= 0);
             sub_0000000140493DC0(tParticle->nSize, (Object_140493DC0*)(&tParticle->n25), (Object_140493DC0_1*)(&tParticle->n24));
             return;
         }
@@ -1014,7 +1010,7 @@ static void sub_0000000140493590()
 static void sub_0000000140493850(int eState)
 {
 #line 304 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Env.cpp"
-    D2_ASSERT(eState >= 0 && eState < NUMBER_OF_RAIN_STATES);
+    BC_ASSERT(eState >= 0 && eState < NUMBER_OF_RAIN_STATES);
     if (g_0000000149D5B9BC != 0 && eState != 0)
         return;
     if (g_0000000149D5B9AC != 0 && eState != 2)
@@ -1022,7 +1018,7 @@ static void sub_0000000140493850(int eState)
     g_0000000149D5B9CC = eState;
     UNIT* hCtrlUnit = UnitGetControl(UnitGetControlIndex());
 #line 319 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Env.cpp"
-    D2_ASSERT(hCtrlUnit);
+    BC_ASSERT(hCtrlUnit);
     D2SeedStrc* pLocal1 = UNITS_GetSeed(hCtrlUnit);
     switch (eState)
     {
@@ -1054,7 +1050,7 @@ static void sub_00000001404939B0()
 {
     sub_00000001419FB7F0((Object_1419FB7F0*)gpWeatherParticles);
 #line 357 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Env.cpp"
-    D2_ASSERT_TEXT(!((Object_1404939B0*)gpWeatherParticles)->n114, "spParticleData->nTotalCount == 0");
+    BC_ASSERT_TEXT(!((Object_1404939B0*)gpWeatherParticles)->n114, "spParticleData->nTotalCount == 0");
 }
 
 // 0x0000000140493A10
@@ -1137,9 +1133,9 @@ static void sub_0000000140493DC0(int nArg1, Object_140493DC0* pArg2, Object_1404
     }
     int nLocal4 = sub_0000000140A0A6C0(gpGlobal_007A0634, 0);
 #line 816 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Env.cpp"
-    D2_ASSERT_TEXT(nLocal4 >= 0 && nLocal4 < 4, "nPeriodOfDay >= 0 && nPeriodOfDay < NUM_ENVIRONMENTS");
+    BC_ASSERT_TEXT(nLocal4 >= 0 && nLocal4 < 4, "nPeriodOfDay >= 0 && nPeriodOfDay < NUM_ENVIRONMENTS");
 #line 817 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Env.cpp"
-    D2_ASSERT_TEXT(nLocal3 >= 0 && nLocal3 < 2, "nAlphaGroup >= 0 && nAlphaGroup < NUM_SNOW_ALPHA_GROUPS");
+    BC_ASSERT_TEXT(nLocal3 >= 0 && nLocal3 < 2, "nAlphaGroup >= 0 && nAlphaGroup < NUM_SNOW_ALPHA_GROUPS");
     if (pArg2)
     {
         pArg2->n00 = ((unsigned char*)((short*)g_0000000145BF4E08 + nLocal4))[nLocal3];

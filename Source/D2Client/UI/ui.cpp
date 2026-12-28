@@ -8,32 +8,15 @@
 #include "D2UI/UISystem.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/UIPrivate.h"
 
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_000000014040C5E0(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014040C4B0(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_ARGS(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
 
 struct Array_14040E250;
 struct Buffer;
 struct Class_1403FEA90;
-struct D2AssertSite;
 struct Entry32_4_4_4_4_8p;
 struct Inner_141321170;
 struct Object_140355A80;
@@ -1489,7 +1472,7 @@ void* sub_0000000140403860(unsigned char nArg1, int nArg2)
     Object_140403860_1* pLocal1 = (Object_140403860_1*)DATATBLS_GetLevelsTxtRecord(nArg1, nArg2);
     if (pLocal1)
     {
-        return StrGetStringByKey(StringView((const char*)((const char*)(&pLocal1->nFD))));
+        return StrGetStringByKey(blz::string_view((const char*)((const char*)(&pLocal1->nFD))));
     }
     return StrGetStringById(0x150D);
 }
@@ -1679,7 +1662,7 @@ void* sub_00000001404050E0(void* pArg1, UNIT* pArg2, int nArg3)
     {
         Buffer tLocal4;
         InlineString16(&tLocal4);
-        sub_00000001404109E0(&tLocal4, StrGetStringByKey(StringView("TooltipBaseValue")), nLocal3);
+        sub_00000001404109E0(&tLocal4, StrGetStringByKey(blz::string_view("TooltipBaseValue")), nLocal3);
         sub_0000000140335390(pArg1, &tLocal4);
         FreeBuffer(tLocal4);
         return pArg1;
@@ -1709,7 +1692,7 @@ void* sub_0000000140405290(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     Buffer tLocal7;
     InlineString16(&tLocal7);
     if (nLocal6 > 0)
-        sub_00000001404109E0(&tLocal7, StrGetStringByKey(StringView("TooltipResistanceMaximum")), nLocal6);
+        sub_00000001404109E0(&tLocal7, StrGetStringByKey(blz::string_view("TooltipResistanceMaximum")), nLocal6);
     if (!sub_000000014036B040())
         nLocal5 = pLocal3->n00;
     else
@@ -1718,9 +1701,9 @@ void* sub_0000000140405290(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     {
         Buffer tLocal8;
         InlineString16(&tLocal8);
-        sub_00000001404109E0(&tLocal8, StrGetStringByKey(StringView("TooltipResistanceDifficultyPenalty")), nLocal5);
+        sub_00000001404109E0(&tLocal8, StrGetStringByKey(blz::string_view("TooltipResistanceDifficultyPenalty")), nLocal5);
         if (sub_0000000140363840(&tLocal7))
-            sub_000000014033D8E0(&tLocal7, StrGetStringByKey(StringView("newline")));
+            sub_000000014033D8E0(&tLocal7, StrGetStringByKey(blz::string_view("newline")));
         sub_00000001403C2910(&tLocal7, &tLocal8);
         FreeBuffer(tLocal8);
     }
@@ -1728,9 +1711,9 @@ void* sub_0000000140405290(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     {
         Buffer tLocal9;
         InlineString16(&tLocal9);
-        sub_00000001404109E0(&tLocal9, StrGetStringByKey(StringView("TooltipResistanceBonus")), nLocal4);
+        sub_00000001404109E0(&tLocal9, StrGetStringByKey(blz::string_view("TooltipResistanceBonus")), nLocal4);
         if (sub_0000000140363840(&tLocal7))
-            sub_000000014033D8E0(&tLocal7, StrGetStringByKey(StringView("newline")));
+            sub_000000014033D8E0(&tLocal7, StrGetStringByKey(blz::string_view("newline")));
         sub_00000001403C2910(&tLocal7, &tLocal9);
         FreeBuffer(tLocal9);
     }
@@ -2074,9 +2057,9 @@ void sub_0000000140406630(void* pArg1, void* pArg2)
                 int nLocal11 = RoomGetLevelID((ROOM*)pLocal9);
                 Object_140406630_3* pLocal12 = (Object_140406630_3*)DATATBLS_GetLevelsTxtRecord(UnitGetGameVersion((UNIT const*)pArg2), nLocal11);
                 sub_000000014040D2A0(pArg1, pLocal10);
-                sub_000000014040D210(pArg1, StrGetStringByKey(StringView("space")));
-                sub_000000014040D210(pArg1, StrGetStringByKey(StringView("newline")));
-                sub_000000014040D210(pArg1, StrGetStringByKey(StringView((const char*)(&pLocal12->nFD))));
+                sub_000000014040D210(pArg1, StrGetStringByKey(blz::string_view("space")));
+                sub_000000014040D210(pArg1, StrGetStringByKey(blz::string_view("newline")));
+                sub_000000014040D210(pArg1, StrGetStringByKey(blz::string_view((const char*)(&pLocal12->nFD))));
                 return;
             }
         }
@@ -2112,7 +2095,7 @@ void* sub_0000000140406AD0(void* pArg1)
     if (UISystem::GetRenderingToHD())
     {
         Object_140406AD0_1 tLocal3;
-        sub_000000014040D2A0(&tLocal3, StrGetStringByKey(StringView("TargetHealthBarTextSeparator")));
+        sub_000000014040D2A0(&tLocal3, StrGetStringByKey(blz::string_view("TargetHealthBarTextSeparator")));
         sub_0000000140406C30((char*)(&tLocal3), 5);
         unsigned char nLocal4;
         sub_000000014040D760(pArg1, &tLocal3, Allocator_143E5C680(&nLocal4));
@@ -2147,7 +2130,7 @@ void* sub_0000000140406C30(char* pArg1, int nArg2)
     if (!pArg1[0])
         return pArg1;
     Object_140406C30_1 tLocal3;
-    sub_000000014040D2A0(&tLocal3, StrGetStringByKey(StringView("colorcode")));
+    sub_000000014040D2A0(&tLocal3, StrGetStringByKey(blz::string_view("colorcode")));
     char cLocal4 = (char)(nArg2 + 48);
     int nLocal5;
     ((int(*)(void*, void*, ...))sub_000000014040CFF0)(&nLocal5, (void*)"%c", cLocal4);
@@ -2163,7 +2146,7 @@ void* sub_0000000140406D30(char* pArg1, int nArg2)
     if (!pArg1[0])
         return pArg1;
     Object_140406D30_1 tLocal3;
-    sub_000000014040D2A0(&tLocal3, StrGetStringByKey(StringView("colorcode")));
+    sub_000000014040D2A0(&tLocal3, StrGetStringByKey(blz::string_view("colorcode")));
     char cLocal4 = (char)(nArg2 + 48);
     int nLocal5;
     ((int(*)(void*, void*, ...))sub_000000014040CFF0)(&nLocal5, (void*)"%c", cLocal4);
@@ -2177,7 +2160,7 @@ void* sub_0000000140406D30(char* pArg1, int nArg2)
 int sub_0000000140406E30(UNIT* hSelected)
 {
 #line 696 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp"
-    D2_ASSERT_MESSAGE(hSelected, "Attempting to get the UI color for an null UNIT pointer");
+    BC_ASSERT_MESSAGE(hSelected, "hSelected", sub_000000014040C5E0, "Attempting to get the UI color for an null UNIT pointer");
     int nLocal1 = 13;
     switch (ItemGetQuality(hSelected))
     {
@@ -2239,16 +2222,11 @@ int sub_0000000140406E30(UNIT* hSelected)
     return nLocal1;
 }
 
-#undef D2_ASSERT_MESSAGE
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_000000014040C380(&site, message); }() && (__debugbreak(), 0))))
 // 0x00000001404070A0
 void sub_00000001404070A0(UNIT* pArg1, void* str, int nArg3, int* pArg4)
 {
 #line 772 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp"
-    D2_ASSERT_MESSAGE(str != nullptr, "Missing tooltip output");
+    BC_ASSERT_MESSAGE(str != nullptr, "str != nullptr", sub_000000014040C380, "Missing tooltip output");
     if (!pArg1)
         return;
     *pArg4 = sub_0000000140406E30(pArg1);
@@ -2259,7 +2237,7 @@ void sub_00000001404070A0(UNIT* pArg1, void* str, int nArg3, int* pArg4)
         ((int(*)(void*, void*, ...))sub_000000014040D060)(&tLocal2, (void*)"%i", StatsGetCurrentStat(pArg1, 14, 0));
         Object_1404070A0_1 tLocal3;
         sub_000000014040D2A0(&tLocal3, &tLocal2);
-        sub_000000014040D210(&tLocal3, StrGetStringByKey(StringView("space")));
+        sub_000000014040D210(&tLocal3, StrGetStringByKey(blz::string_view("space")));
         sub_000000014040D210(&tLocal3, pLocal1);
         sub_0000000140406C30((char*)(&tLocal3), *pArg4);
         (void)(strlen((const char*)(&tLocal3)) < (long long)nArg3 || (_wassert((wchar_t const*)L"bcStrLen(buf) < size_t(size)", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp", 794), 0));
@@ -2275,11 +2253,6 @@ void sub_00000001404070A0(UNIT* pArg1, void* str, int nArg3, int* pArg4)
         ((void*(*)(void*, void*, void*))bcStrCopy)(str, (void*)(long long)nArg3, &tLocal4);
     }
 }
-#undef D2_ASSERT_MESSAGE
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_000000014040C5E0(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x00000001404072E0
 static void sub_00000001404072E0(unsigned char nArg1, unsigned char nArg2)
@@ -2409,8 +2382,8 @@ void sub_00000001404078F0(void* pArg1, void* pArg2, unsigned char nArg3)
     Object_1404078F0_1* pLocal4 = (Object_1404078F0_1*)((void*(*)(unsigned char, int))DATATBLS_GetMonStatsTxtRecord)(nLocal2, nLocal3);
     void* pLocal5 = CUNIT_GetUnitName((UNIT*)pArg1);
     g_0000000149D3B030[0] = 0;
-    void* pLocal6 = StrGetStringByKey(StringView("space"));
-    void* pLocal7 = StrGetStringByKey(StringView("TargetHealthBarTextSeparator"));
+    void* pLocal6 = StrGetStringByKey(blz::string_view("space"));
+    void* pLocal7 = StrGetStringByKey(blz::string_view("TargetHealthBarTextSeparator"));
     char aLocal8[2048];
     sub_000000014040D2D0(aLocal8, pLocal6);
     sub_000000014040D240(aLocal8, pLocal6);
@@ -2423,7 +2396,7 @@ void sub_00000001404078F0(void* pArg1, void* pArg2, unsigned char nArg3)
         }
         nLocal9 = 1;
         void* pLocal10 = sub_00000001404D02D0(pLocal5);
-        void* pLocal11 = StrGetStringByKey(StringView("MonsterCorpseNameFormat"));
+        void* pLocal11 = StrGetStringByKey(blz::string_view("MonsterCorpseNameFormat"));
         char aLocal12[2048];
         sub_000000014040D140(*(char(*)[0x800])aLocal12, (char const*)pLocal11, pLocal10);
         sub_000000014040D240(aLocal8, aLocal12);
@@ -2433,11 +2406,11 @@ void sub_00000001404078F0(void* pArg1, void* pArg2, unsigned char nArg3)
         if (sub_0000000140ADC090((UNIT*)pArg1))
         {
             sub_000000014040D240(aLocal8, pLocal6);
-            sub_000000014040D240(aLocal8, StrGetStringByKey(StringView("DesecratedIcon")));
+            sub_000000014040D240(aLocal8, StrGetStringByKey(blz::string_view("DesecratedIcon")));
             sub_000000014040D240(aLocal8, pLocal6);
             sub_000000014040D240(aLocal8, sub_00000001404D02D0(pLocal5));
             sub_000000014040D240(aLocal8, pLocal6);
-            sub_000000014040D240(aLocal8, StrGetStringByKey(StringView("DesecratedIcon")));
+            sub_000000014040D240(aLocal8, StrGetStringByKey(blz::string_view("DesecratedIcon")));
             sub_000000014040D240(aLocal8, pLocal6);
         }
         else
@@ -2508,7 +2481,7 @@ void sub_00000001404078F0(void* pArg1, void* pArg2, unsigned char nArg3)
             __stosb((unsigned char*)(&tLocal17.n118), 0, 8);
             if (!bcIsStrNullOrEmpty((char*)pLocal14))
             {
-                ((Class_1403FEA90*)(&tLocal17))->operator+=(sub_00000001404D02D0(StrGetStringByKey(StringView((const char*)pLocal14))));
+                ((Class_1403FEA90*)(&tLocal17))->operator+=(sub_00000001404D02D0(StrGetStringByKey(blz::string_view((const char*)pLocal14))));
                 ((Class_1403FEA90*)(&tLocal17))->operator+=(pLocal6);
             }
             if (pLocal4->n38 != 0x1506)
@@ -2591,12 +2564,12 @@ void sub_00000001404078F0(void* pArg1, void* pArg2, unsigned char nArg3)
                         }
                         else
                         {
-                            sub_000000014040D1E0(aLocal31, StrGetStringByKey(StringView("KeyComma")));
+                            sub_000000014040D1E0(aLocal31, StrGetStringByKey(blz::string_view("KeyComma")));
                             sub_000000014040D1E0(aLocal31, pLocal6);
                         }
                     }
                     char aLocal33[1024];
-                    sub_000000014040D2A0(aLocal33, StrGetStringByKey(StringView((const char*)(aLocal23[nLocal25].p10))));
+                    sub_000000014040D2A0(aLocal33, StrGetStringByKey(blz::string_view((const char*)(aLocal23[nLocal25].p10))));
                     sub_0000000140406C30((char*)aLocal33, aLocal23[nLocal25].n18);
                     sub_000000014040D1E0(aLocal31, aLocal33);
                 }
@@ -2675,7 +2648,7 @@ static void sub_0000000140408B00(UNIT* pArg1, int* pArg2, int* pArg3, void* pArg
         Object_140408B00 tLocal2;
         sub_0000000140366AB0(&tLocal2, pLocal1);
         int nLocal3 = sub_0000000140F44B20();
-        void* pLocal6 = StrGetStringByKey(StringView("DeadPlayerCorpseName"));
+        void* pLocal6 = StrGetStringByKey(blz::string_view("DeadPlayerCorpseName"));
         sub_0000000140F4D040(pArg4, &tLocal2, pLocal6, nLocal3, 0);
         return;
     }
@@ -2878,7 +2851,7 @@ static bool sub_00000001404094D0(int nArg1, int nArg2, unsigned char nArg3)
                 if (nArg3)
                 {
 #line 2713 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp"
-                    D2_ASSERT_TEXT_MESSAGE(UISystem::GetPanel("YouDiedModal"), "UISystem::GetPanel(\"YouDiedModal\")", "You died, but the death screen isn't open");
+                    BC_ASSERT_MESSAGE(UISystem::GetPanel("YouDiedModal"), "UISystem::GetPanel(\"YouDiedModal\")", sub_000000014040C4B0, "You died, but the death screen isn't open");
                     Object_1404094D0_1 tLocal3;
                     void* pLocal2 = ((void*(*)(Object_140355A80*, Object_1404094D0, Object_1404094D0))sub_0000000140355A80)((Object_140355A80*)(&tLocal3), By_094D0::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), By_094D0::sub_000000014035B680_Arg((void*)"ClosePanel", (void*)10));
                     UISystem::Broadcast((Object_14158E890_2*)sub_0000000140390D80(pLocal2, (void*)"YouDiedModal"));
@@ -2945,7 +2918,7 @@ static bool sub_00000001404094D0(int nArg1, int nArg2, unsigned char nArg3)
 static bool sub_0000000140409880(int nArg1, int nArg2, unsigned char nArg3)
 {
 #line 2857 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp"
-    D2_ASSERT_TEXT(nArg2 <= 2, "state <= UI_TOGGLE");
+    BC_ASSERT_TEXT(nArg2 <= 2, "state <= UI_TOGGLE");
     unsigned char nLocal1 = sub_00000001404032B0(nArg1);
     if (sub_000000014036B040() && (nArg1 == 29 || nArg1 == 30))
     {
@@ -3356,7 +3329,7 @@ bool sub_000000014040E680(Object_14040E680* pArg1)
 void* sub_000000014040E730(Object_14040E730* pArg1)
 {
 #line 243 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\optional.h"
-    D2_ASSERT_TEXT(pArg1->n04, "m_init");
+    BC_ASSERT_TEXT(pArg1->n04, "m_init");
     void* pLocal1 = pArg1;
     return pLocal1;
 }
@@ -3390,7 +3363,7 @@ void* sub_000000014040F240(Object_14040F240* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &pArg1->n78);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_ARGS(!sub_0000000140410690(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(D2AssertSite*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 5);
+    BC_ASSERT_WITH(!sub_0000000140410690(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 5);
     if (sub_0000000140410690(&pArg1->n08))
         sub_000000014040F200(pArg1);
     void* pLocal2;
@@ -3447,31 +3420,21 @@ void sub_000000014040F760(Object_14040F760* pArg1, unsigned char nArg2)
     pArg1->n1F60 = nArg2;
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014034D0B0(&site, message); }() && (__debugbreak(), 0))))
 // 0x000000014040F7A0
 void* sub_000000014040F7A0(Object_14040F7A0* pArg1)
 {
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_ARGS(!sub_0000000140410690(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(D2AssertSite*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 5);
+    BC_ASSERT_WITH(!sub_0000000140410690(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 5);
     if (sub_0000000140410690(&pArg1->n08))
         sub_000000014040F200(pArg1);
     void* pLocal1 = &pArg1->n08;
     void* pLocal2 = sub_000000014040E530(pLocal1, pArg1->p70);
     pArg1->n80 = 1;
 #line 218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_TEXT_MESSAGE(!sub_000000014040F3D0(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", "Trying to acquire a message that is already owned");
+    BC_ASSERT_MESSAGE(!sub_000000014040F3D0(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", sub_000000014034D0B0, "Trying to acquire a message that is already owned");
     sub_000000014040F780(pLocal2, 1);
     return pLocal2;
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014040C4B0(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x000000014040FFA0
 void sub_000000014040FFA0(Object_14040FFA0* pArg1)

@@ -2,13 +2,9 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 14 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/DrawPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Object_140381DA0;
 struct Object_140381DA0_1;
@@ -232,7 +228,7 @@ float sub_000000014068CFF0(int nArg1, float fArg2)
 static float sub_000000014068D0B0(Object_14068D0B0* pArg1)
 {
 #line 61 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\Tween.cpp"
-    D2_ASSERT_TEXT(sub_000000014068DBC0(pArg1->p18), "bcToNanoseconds(tween->duration) != 0");
+    BC_ASSERT_TEXT(sub_000000014068DBC0(pArg1->p18), "bcToNanoseconds(tween->duration) != 0");
     float fLocal1 = (float)(long long)sub_000000014068DBC0(pArg1->p10) / (float)(long long)sub_000000014068DBC0(pArg1->p18);
     float fLocal2 = 1.0f;
     float fLocal3 = 0.0f;

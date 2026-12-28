@@ -2,15 +2,11 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 7 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "Fog/NarrowCast.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/UnitsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2FieldStrc;
 struct Object_14090BA80;
@@ -86,9 +82,9 @@ static int sub_0000000140AE69C0(void* pArg1, int nArg2, int nArg3, int nArg4);
 int UNITFINDS_AreUnitsInNeighboredRooms(UNIT* hDestUnit, UNIT* hSrcUnit)
 {
 #line 23 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitFinds.cpp"
-    D2_ASSERT(hDestUnit);
+    BC_ASSERT(hDestUnit);
 #line 24 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitFinds.cpp"
-    D2_ASSERT(hSrcUnit);
+    BC_ASSERT(hSrcUnit);
     ROOM* pLocal1 = UnitGetRoom(hSrcUnit);
     if (!pLocal1)
         return 0;
@@ -110,7 +106,7 @@ int UNITFINDS_AreUnitsInNeighboredRooms(UNIT* hDestUnit, UNIT* hSrcUnit)
 void* UNITFINDS_FindUnitInNeighboredRooms(ROOM* hRoom, int nArg2, int nArg3)
 {
 #line 48 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitFinds.cpp"
-    D2_ASSERT(hRoom);
+    BC_ASSERT(hRoom);
     void** pLocal1;
     int nLocal2;
     RoomGetClientRooms(hRoom, (ROOM***)(&pLocal1), &nLocal2);
@@ -132,7 +128,7 @@ void* UnitFindNearestXY(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, 
 {
     void* hRoom = UnitGetRoom((UNIT*)pArg2);
 #line 131 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitFinds.cpp"
-    D2_ASSERT_TEXT(hRoom, "hRoom");
+    BC_ASSERT(hRoom);
     void* pLocal2;
     int nLocal3;
     RoomGetClientRooms((ROOM*)((Object_14090BA80*)hRoom), (ROOM***)(&pLocal2), &nLocal3);
@@ -169,9 +165,9 @@ void* UnitFindNearestXY(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, 
 int UNITFINDS_InitializeUnitFindData(unsigned char nArg1, Object_140AE6180* ufData)
 {
 #line 181 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitFinds.cpp"
-    D2_ASSERT(ufData);
+    BC_ASSERT(ufData);
 #line 187 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitFinds.cpp"
-    D2_ASSERT(ufData);
+    BC_ASSERT(ufData);
     sub_000000014048D3E0((Object_14048D3E0*)(&ufData->n00));
     if (!ufData->p18)
     {
@@ -218,7 +214,7 @@ int UNITFINDS_TestUnit(UNIT* pArg1, Object_140AE6460* pArg2)
 {
     Object_140AE6460* ptData = pArg2;
 #line 250 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitFinds.cpp"
-    D2_ASSERT(ptData);
+    BC_ASSERT(ptData);
     if (!ptData)
         return 0;
     if (ptData->n00 & 0x40 && ptData->n30 >= ptData->n2C)
@@ -277,7 +273,7 @@ int UNITFINDS_TestUnit(UNIT* pArg1, Object_140AE6460* pArg2)
         nLocal8 = UnitGetGameVersion((UNIT const*)pArg1);
         ptMissile = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal8, nLocal5));
 #line 351 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitFinds.cpp"
-        D2_ASSERT(ptMissile);
+        BC_ASSERT(ptMissile);
         if (!ptMissile || ptMissile->an24[0] & gdwBitMasks[1])
             return 0;
         break;

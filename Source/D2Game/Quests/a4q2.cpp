@@ -6,14 +6,10 @@
 #include "D2R/Records.h"
 #include "D2R/Quest.h"
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/QuestsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2Act4Quest2StateStrc;
 struct D2QuestObjectArgStrc;
@@ -374,7 +370,7 @@ int ACT4Q2_OperateSeal(D2QuestObjectArgStrc* pObjectParam)
         QUESTS_CreateTimer((Quest*)pQuest, (void*)((bool(*)(void*, void*))ACT4Q2_SpawnDiablo), 1);
     }
 #line 1118 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q2.cpp"
-    D2_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);
+    BC_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);
     return 1;
 }
 
@@ -922,7 +918,7 @@ static int ACT4Q2_UnitIterate_UpdatePlayerState(D2GameStrc* pArg1, UNIT* pArg2, 
         else
         {
 #line 790 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q2.cpp"
-            D2_ASSERT(hRoomPlayer);
+            BC_ASSERT(hRoomPlayer);
             ROOM** pLocal5;
             unsigned int nLocal6;
             RoomGetClientRooms(hRoomPlayer, &pLocal5, (int*)(&nLocal6));
@@ -1043,7 +1039,7 @@ void sub_0000000140F2F8A0(D2GameStrc** pArg1, unsigned char nArg2)
 {
     D2QuestDataStrc* pLocal1 = QUESTS_GetQuestData(*pArg1, 24);
 #line 224 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q3.cpp"
-    D2_ASSERT_TEXT(pLocal1 && pLocal1->bNotIntro, "pQuestInfo && pQuestInfo->bInThisGame");
+    BC_ASSERT_TEXT(pLocal1 && pLocal1->bNotIntro, "pQuestInfo && pQuestInfo->bInThisGame");
     Object_140F2F8A0* pLocal2 = (Object_140F2F8A0*)(&pLocal1->tState);
     pLocal2->n04 = 1;
     pLocal2->n03 = 1;

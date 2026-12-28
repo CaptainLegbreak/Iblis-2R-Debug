@@ -4,23 +4,13 @@
 // iblis: std:c++17
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
-#include "D2R/StringView.h"
+#include "bc/assert.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssertMessage(&site, message); }() && (__debugbreak(), 0))))
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct Buffer;
-struct D2AssertSite;
 struct D2ButtonWidgetStrc;
 struct D2InventoryStrc;
 struct D2UIManagerStrc;
@@ -503,7 +493,7 @@ void sub_00000001407288A0(PlayerInventoryPanel* pThis)
     if (pLocal61)
     {
         int nLocal62 = UNITS_GetInventoryGoldLimit(UnitGetControl(UnitGetControlIndex()));
-        void* pLocal65 = StrGetStringByKey(StringView("GoldMax"));
+        void* pLocal65 = StrGetStringByKey(blz::string_view("GoldMax"));
         Object_1407288A0_14 tLocal66;
         sub_0000000140381040(&tLocal66, pLocal65, nLocal62);
         Buffer tLocal67;
@@ -595,7 +585,7 @@ void sub_0000000140729760(PlayerInventoryPanel* pThis)
 void* sub_0000000140729960()
 {
 #line 33 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\PlayerInventoryPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "activeWeaponSwapFontColor", 4, 364, TYPE_OF("D2WinFontColor"), 16, -1, -1 },
         { "inactiveWeaponSwapFontColor", 4, 380, TYPE_OF("D2WinFontColor"), 16, -1, -1 },
@@ -658,7 +648,7 @@ void sub_0000000140729D80(PlayerInventoryPanel* pThis)
         {
             StringView_1406013D0 tLocal3;
             unsigned char nLocal4;
-            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal3, (void const*)StrGetStringByKey(StringView("ControllerPromptItemDropOnGround")), (unsigned long long)sub_0000000140335370(&nLocal4));
+            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal3, (void const*)StrGetStringByKey(blz::string_view("ControllerPromptItemDropOnGround")), (unsigned long long)sub_0000000140335370(&nLocal4));
             sub_00000001415DE3C0(pLocal1, 1, (StringView_1406013D0 const*)(&tLocal3));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal3));
         }
@@ -669,7 +659,7 @@ void sub_0000000140729D80(PlayerInventoryPanel* pThis)
         {
             StringView_1406013D0 tLocal6;
             unsigned char nLocal7;
-            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal6, (void const*)StrGetStringByKey(StringView("ControllerPromptOpenCube")), (unsigned long long)sub_0000000140335370(&nLocal7));
+            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal6, (void const*)StrGetStringByKey(blz::string_view("ControllerPromptOpenCube")), (unsigned long long)sub_0000000140335370(&nLocal7));
             sub_00000001415DE3C0(pLocal1, 3, (StringView_1406013D0 const*)(&tLocal6));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal6));
             return;
@@ -752,7 +742,7 @@ void sub_000000014072A100(PlayerInventoryPanel* pThis, Object_14072A100* pArg2)
         return;
     default:
 #line 403 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\PlayerInventoryPanel.cpp"
-        BC_ASSERT_HAND(false, (&c0 = *(const Reported*)pArg2), "false", "\"Unknown Inventory panel message %ul\"", ((bool(*)(D2AssertSite*, const char*, const void*))sub_000000014072B730), "Unknown Inventory panel message %ul", &c0.n88);
+        BC_ASSERT_HAND(false, (&c0 = *(const Reported*)pArg2), "false", "\"Unknown Inventory panel message %ul\"", ((bool(*)(bcErrorRecord*, const char*, const void*))sub_000000014072B730), "Unknown Inventory panel message %ul", &c0.n88);
     }
 }
 

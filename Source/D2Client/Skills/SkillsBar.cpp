@@ -4,13 +4,9 @@
 // iblis: std:c++17
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/SkillsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2CharStatsTxt;
 struct D2DynamicPathStrc;
@@ -459,7 +455,7 @@ int sub_000000014072F020(void* pArg1, int nArg2, int nArg3)
         }
     }
 #line 285 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp"
-    D2_ASSERT_TEXT(nLocal6 >= 0 && nLocal6 < DataTablesGetNumMissileStats(nLocal1), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver)");
+    BC_ASSERT_TEXT(nLocal6 >= 0 && nLocal6 < DataTablesGetNumMissileStats(nLocal1), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver)");
     if (nLocal6 < 0 || nLocal6 >= DataTablesGetNumMissileStats(nLocal1))
     {
         return 0;
@@ -514,7 +510,7 @@ int sub_000000014072F360(UNIT* pArg1, int nArg2, int nArg3)
             pLocal4->n1C = UnitGetGameY((UNIT*)((UNIT_in2F360*)((UNIT_in2F360*)pArg1)));
         }
 #line 498 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp"
-        D2_ASSERT_TEXT(!((UNIT_in2F360*)UnitGetEnemy((UNIT*)((UNIT_in2F360*)pArg1))), "UnitGetEnemy(hUnit) == nullptr");
+        BC_ASSERT_TEXT(!((UNIT_in2F360*)UnitGetEnemy((UNIT*)((UNIT_in2F360*)pArg1))), "UnitGetEnemy(hUnit) == nullptr");
         if (!sub_0000000140704960((UNIT*)((UNIT_in2F360*)((UNIT_in2F360*)pArg1)), &nLocal5, &nLocal6))
         {
             return 0;
@@ -765,7 +761,7 @@ int sub_000000014072FD20(UNIT* pArg1, int nArg2, int nArg3)
 int sub_0000000140730010(UNIT* hUnit, int nArg2, int nArg3)
 {
 #line 1292 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp"
-    D2_ASSERT(UnitGetType(hUnit) == UNIT_PLAYER || UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(UnitGetType(hUnit) == UNIT_PLAYER || UnitGetType(hUnit) == UNIT_MONSTER);
     if (UnitGetType(hUnit) && UnitGetType(hUnit) != 1)
         return 0;
     D2SkillStrc* pLocal1 = (D2SkillStrc*)SKILLS_GetHighestLevelSkillFromUnitAndId(hUnit, nArg2, 0);
@@ -814,7 +810,7 @@ int sub_0000000140730010(UNIT* hUnit, int nArg2, int nArg3)
     Object_140730010_2* pLocal16;
     int nLength = PATH_GetPathPoints((Object_1409E8A10*)pLocal2, (void**)(&pLocal16));
 #line 1376 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp"
-    D2_ASSERT(nLength);
+    BC_ASSERT(nLength);
     if (nLength == 0)
     {
         PATH_SetMoveTestCollisionMask(pLocal2, nLocal10);
@@ -967,7 +963,7 @@ int sub_0000000140730BD0(UNIT* pArg1, void* pArg2)
 void sub_0000000140730C20(void* pArg1, void* hSkill)
 {
 #line 578 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp"
-    D2_ASSERT_TEXT(hSkill, "hSkill");
+    BC_ASSERT(hSkill);
     if (!hSkill)
     {
         return;
@@ -979,7 +975,7 @@ void sub_0000000140730C20(void* pArg1, void* hSkill)
     }
     void* hPath = UnitGetPath((UNIT*)pArg1);
 #line 589 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp"
-    D2_ASSERT_TEXT(hPath, "hPath");
+    BC_ASSERT(hPath);
     if (!hPath)
     {
         return;
@@ -988,7 +984,7 @@ void sub_0000000140730C20(void* pArg1, void* hSkill)
     if (!sub_0000000140732870(fLocal3))
     {
 #line 600 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp"
-        D2_ASSERT_TEXT(sub_0000000140732870(fLocal3), "bcIsZeroSafe(pathVelocity)");
+        BC_ASSERT_TEXT(sub_0000000140732870(fLocal3), "bcIsZeroSafe(pathVelocity)");
         return;
     }
     unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
@@ -1027,7 +1023,7 @@ static void SKILLSBAR_LeapBounceFromTarget(UNIT* pArg1, D2SkillStrc* pArg2, int 
 {
     D2DynamicPathStrc* hPath = UnitGetPath(pArg1);
 #line 658 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp"
-    D2_ASSERT(hPath);
+    BC_ASSERT(hPath);
     if (!hPath)
         return;
     D2SkillStrc* pLocal1 = pArg2;
@@ -1064,7 +1060,7 @@ static void SKILLSBAR_EndLeapPath(UNIT* pArg1, int nArg2, int nArg3)
     D2DynamicPathStrc* hPath = UnitGetPath(pArg1);
     ROOM* hRoom = UnitGetRoom(pArg1);
 #line 711 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp"
-    D2_ASSERT(hPath && hRoom);
+    BC_ASSERT(hPath && hRoom);
     if (!hPath || !hRoom)
         return;
     if (nLocal1 != 0)

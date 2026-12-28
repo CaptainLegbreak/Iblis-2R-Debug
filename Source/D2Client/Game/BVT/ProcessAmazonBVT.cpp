@@ -3,13 +3,9 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <initializer_list>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/BVTPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Class_140810500_Table_1407F3250;
 struct Class_1408106C0_Table_1407F3250_in106C0;
@@ -193,7 +189,7 @@ void sub_0000000140813CA0(void* pArg1)
 {
     void* pLocal1 = UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(UnitGetControl(UnitGetControlIndex())), 1, 310);
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAmazonBVT.cpp"
-    D2_ASSERT_TEXT(StatsGetState((UNIT*)pLocal1, 2), "StatsGetState(monster, UNIT_STATE_POISON)");
+    BC_ASSERT_TEXT(StatsGetState((UNIT*)pLocal1, 2), "StatsGetState(monster, UNIT_STATE_POISON)");
 }
 
 // 0x0000000140813EE0
@@ -216,6 +212,6 @@ void sub_0000000140814020(void* pArg1)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
 #line 74 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAmazonBVT.cpp"
-    D2_ASSERT_TEXT(RosterPetsCountOfType((UNIT*)pLocal1, 2, 0) == 1, "RosterPetsCountOfType(player, EPETTYPE_VALKYRIE, false) == 1");
+    BC_ASSERT_TEXT(RosterPetsCountOfType((UNIT*)pLocal1, 2, 0) == 1, "RosterPetsCountOfType(player, EPETTYPE_VALKYRIE, false) == 1");
 }
 

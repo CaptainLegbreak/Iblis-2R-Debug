@@ -7,15 +7,11 @@
 #include "intrin.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
-#include "D2R/StringView.h"
+#include "bc/assert.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140743210(&site, message); }() && (__debugbreak(), 0))))
 
 struct Buffer;
 struct Buffer_in07670;
@@ -1750,7 +1746,7 @@ void sub_0000000143EFF950(VideoOptionsPanel* pThis)
             {
                 sub_00000001416B4890((Object_1416B4890*)pLocal1, nLocal3);
             }
-            void* pLocal4 = ((void*(*)(Object_143EDE720_1*, StringView))sub_0000000143EDE720)((Object_143EDE720_1*)pThis, StringView("ScreenResolution"));
+            void* pLocal4 = ((void*(*)(Object_143EDE720_1*, blz::string_view))sub_0000000143EDE720)((Object_143EDE720_1*)pThis, blz::string_view("ScreenResolution"));
             if (pLocal4)
             {
                 ((Interface_143EFF950*)pLocal4)->vf2(pThis);
@@ -1841,7 +1837,7 @@ void sub_0000000143EFF950(VideoOptionsPanel* pThis)
         {
             Object_143EFF950_11* pLocal27 = (Object_143EFF950_11*)sub_0000000142B782F0();
             ((Interface_143EFF950_2*)pLocal27->p10)->vf47(&tMemory.n00);
-            Object_143EFF950_12* pLocal28 = (Object_143EFF950_12*)((void*(*)(Object_143EDE720_1*, StringView))sub_0000000143EDE720)((Object_143EDE720_1*)pThis, StringView("TextureQuality"));
+            Object_143EFF950_12* pLocal28 = (Object_143EFF950_12*)((void*(*)(Object_143EDE720_1*, blz::string_view))sub_0000000143EDE720)((Object_143EDE720_1*)pThis, blz::string_view("TextureQuality"));
             if (pLocal28)
             {
                 void* pLocal29 = FindDescendant(pThis, (char const*)c_str(&pLocal28->n98));
@@ -1936,7 +1932,7 @@ void sub_0000000143EFF950(VideoOptionsPanel* pThis)
     {
         if (nLocal21)
         {
-            ((void(*)(Object_14161B5B0*, StringView))sub_000000014161B5B0)((Object_14161B5B0*)pLocal59, StringView("Off"));
+            ((void(*)(Object_14161B5B0*, blz::string_view))sub_000000014161B5B0)((Object_14161B5B0*)pLocal59, blz::string_view("Off"));
         }
         else
         {
@@ -2030,7 +2026,7 @@ void sub_0000000143F005C0(VideoOptionsPanel* pThis, Object_143F005C0_2* pArg2)
                             void* pLocal23 = sub_0000000140FAE950(pThis, (void*)"GraphicPresets");
                             if (pLocal23)
                             {
-                                ((void(*)(void*, StringView))sub_000000014161B770)(pLocal23, StringView("Custom"));
+                                ((void(*)(void*, blz::string_view))sub_000000014161B770)(pLocal23, blz::string_view("Custom"));
                                 void* pLocal24 = &((Setting_14042D110&(*)())sub_000000014042D110)();
                                 ((Object_142A48110*)pLocal24)->sub_0000000142A48110(7);
                             }
@@ -2059,7 +2055,7 @@ void sub_0000000143F005C0(VideoOptionsPanel* pThis, Object_143F005C0_2* pArg2)
         }
         if (nLocal3)
         {
-            void* pLocal32 = ((void*(*)(Object_143EDE720_1*, StringView))sub_0000000143EDE720)((Object_143EDE720_1*)pThis, StringView("ScreenResolution"));
+            void* pLocal32 = ((void*(*)(Object_143EDE720_1*, blz::string_view))sub_0000000143EDE720)((Object_143EDE720_1*)pThis, blz::string_view("ScreenResolution"));
             if (pLocal32)
             {
                 ((Interface_143F005C0_2*)pLocal32)->vf2(pThis);
@@ -2162,7 +2158,7 @@ void sub_0000000143F00E40(Object_143F00E40* pArg1)
                 }
             }
         }
-        Object_143F00E40_6* pLocal16 = (Object_143F00E40_6*)((void*(*)(Object_143EDE720_1*, StringView))sub_0000000143EDE720)((Object_143EDE720_1*)pArg1, StringView("TextureQuality"));
+        Object_143F00E40_6* pLocal16 = (Object_143F00E40_6*)((void*(*)(Object_143EDE720_1*, blz::string_view))sub_0000000143EDE720)((Object_143EDE720_1*)pArg1, blz::string_view("TextureQuality"));
         if (pLocal16)
         {
             void* pLocal17 = FindDescendant((Widget*)pArg1, (char const*)c_str(&pLocal16->n98));
@@ -2175,7 +2171,7 @@ void sub_0000000143F00E40(Object_143F00E40* pArg1)
                 }
             }
         }
-        Object_143F00E40_7* pLocal19 = (Object_143F00E40_7*)((void*(*)(Object_143EDE720_1*, StringView))sub_0000000143EDE720)((Object_143EDE720_1*)pArg1, StringView("GraphicPresets"));
+        Object_143F00E40_7* pLocal19 = (Object_143F00E40_7*)((void*(*)(Object_143EDE720_1*, blz::string_view))sub_0000000143EDE720)((Object_143EDE720_1*)pArg1, blz::string_view("GraphicPresets"));
         if (pLocal19)
         {
             void* pLocal20 = FindDescendant((Widget*)pArg1, (char const*)c_str(&pLocal19->n98));
@@ -2195,7 +2191,7 @@ void sub_0000000143F00E40(Object_143F00E40* pArg1)
 void* sub_0000000143F01390()
 {
 #line 31 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VideoOptionsPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("OptionsPanel")[0] == '\0' || sub_00000001415A73B0((void*)"OptionsPanel"), "(\"OptionsPanel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"OptionsPanel\")", "TypeDesc for base type '" "OptionsPanel" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("OptionsPanel")[0] == '\0' || sub_00000001415A73B0((void*)"OptionsPanel"), "(\"OptionsPanel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"OptionsPanel\")", "\"TypeDesc for base type '\" \"OptionsPanel\" \"' not found! Check the registration order?\"", sub_0000000140743210, "TypeDesc for base type '" "OptionsPanel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "vramUsageBarTintColor", 4, 424, TYPE_OF("Color"), 16, -1, -1 },
         { "vramUsageBarDefaultTintColor", 4, 440, TYPE_OF("Color"), 16, -1, -1 },
@@ -2499,7 +2495,7 @@ void sub_0000000143F085A0(Object_143F085A0* pArg1, Object_143EE5090* pArg2)
         sub_000000014169F850(pLocal1, &tLocal3);
         if (strcmp((const char*)pLocal2, (const char*)c_str(&tLocal3)))
         {
-            int nLocal4 = ((int(*)(void*, StringView))sub_00000001416B4C50)(pLocal1, StringView((const char*)pLocal2));
+            int nLocal4 = ((int(*)(void*, blz::string_view))sub_00000001416B4C50)(pLocal1, blz::string_view((const char*)pLocal2));
             if (nLocal4 >= 0)
                 sub_00000001416B4890(pLocal1, nLocal4);
             else
@@ -2616,7 +2612,7 @@ unsigned char sub_0000000143F08BB0(Object_143F08BB0* pArg1, void* pArg2)
         {
             ((Object_142A48110*)pLocal3)->sub_0000000142A48110(sub_000000014169F8A0((Object_14169F8A0*)pLocal2));
         }
-        void* pLocal6 = ((void*(*)(Object_143EDE720_1*, StringView))sub_0000000143EDE720)((Object_143EDE720_1*)pArg2, StringView("ScreenResolution"));
+        void* pLocal6 = ((void*(*)(Object_143EDE720_1*, blz::string_view))sub_0000000143EDE720)((Object_143EDE720_1*)pArg2, blz::string_view("ScreenResolution"));
         if (pLocal6)
         {
             ((Interface_143F08BB0*)pLocal6)->vf2(pArg2);

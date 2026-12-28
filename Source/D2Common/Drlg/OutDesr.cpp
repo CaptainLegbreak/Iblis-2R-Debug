@@ -5,13 +5,9 @@
 #include <cstdlib>
 #include "D2HaltAssert.h"
 #include "D2Common/CmnRand.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/DrlgPrivate.h"
 
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_0000000140608A10(&site, message); }() && (__debugbreak(), 0))))
 
 struct Object_140B877A0;
 struct Object_140B877A0_1;
@@ -305,7 +301,7 @@ static void DRLGOUTDESR_AddExits(unsigned char nArg1, DRLG_LEVEL* pArg2)
         fDone = DRLGOUTDOORS_SpawnOutdoorLevelPreset(nArg1, pArg2, 389, -1, 0, 15);
     }
 #line 188 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutDesr.cpp"
-    D2_ASSERT_MESSAGE(fDone, "sAddTheExitsAndStuff() - Could not add the exit!");
+    BC_ASSERT_MESSAGE(fDone, "fDone", sub_0000000140608A10, "sAddTheExitsAndStuff() - Could not add the exit!");
 }
 
 // 0x0000000140B87D30

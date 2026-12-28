@@ -3,13 +3,9 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CollisnPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2CoordStrc;
 struct D2FieldStrc;
@@ -584,7 +580,7 @@ unsigned short COLLISION_CheckMask(ROOM* pRoom, int nX, int nY, int nMask)
 int sub_0000000140A355A0(void* pArg1, int nArg2, int nArg3, int nSize, int nArg5)
 {
 #line 1381 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT(nSize < NUM_COLLISION_SIZES);
+    BC_ASSERT(nSize < NUM_COLLISION_SIZES);
     switch (nSize)
     {
     case 0:
@@ -619,7 +615,7 @@ void COLLISION_CheckMaskWithSizeXY(ROOM* pArg1, int nArg2, int nArg3, int nArg4,
 unsigned short sub_0000000140A35740(void* pArg1, int nArg2, int nArg3, int ePattern, int nArg5)
 {
 #line 1160 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT(ePattern < NUM_COLPAT);
+    BC_ASSERT(ePattern < NUM_COLPAT);
     switch (ePattern)
     {
     case 0:
@@ -640,7 +636,7 @@ unsigned short sub_0000000140A35740(void* pArg1, int nArg2, int nArg3, int ePatt
 int sub_0000000140A35850(void* pArg1, int nArg2, int nArg3, int ePattern, int nArg5)
 {
 #line 1192 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT(ePattern < NUM_COLPAT);
+    BC_ASSERT(ePattern < NUM_COLPAT);
     switch (ePattern)
     {
     case 0:
@@ -802,7 +798,7 @@ int sub_0000000140A35960(void* pArg1, unsigned short nArg2, unsigned short nArg3
 void sub_0000000140A35FE0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5)
 {
 #line 1501 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(nArg4 < 4, "nSize < NUM_COLLISION_SIZES");
+    BC_ASSERT_TEXT(nArg4 < 4, "nSize < NUM_COLLISION_SIZES");
     if (!pArg1)
     {
         return;
@@ -841,7 +837,7 @@ void sub_0000000140A360B0(ROOM* pArg1, int nArg2, int nArg3, int nArg4, int nArg
 void COLLISION_ResetMaskWithPattern(ROOM* pArg1, int nArg2, int nArg3, int nArg4, unsigned int nArg5)
 {
 #line 1537 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(nArg4 < 6, "ePattern < NUM_COLPAT");
+    BC_ASSERT_TEXT(nArg4 < 6, "ePattern < NUM_COLPAT");
     if (!pArg1)
     {
         return;
@@ -890,7 +886,7 @@ void COLLISION_ResetMaskWithPattern(ROOM* pArg1, int nArg2, int nArg3, int nArg4
 void sub_0000000140A36360(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5)
 {
 #line 1411 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(nArg4 < 4, "nSize < NUM_COLLISION_SIZES");
+    BC_ASSERT_TEXT(nArg4 < 4, "nSize < NUM_COLLISION_SIZES");
     switch (nArg4)
     {
     case 0:
@@ -923,7 +919,7 @@ void sub_0000000140A36420(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg
 void sub_0000000140A364D0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5)
 {
 #line 1444 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(nArg4 < 6, "ePattern < NUM_COLPAT");
+    BC_ASSERT_TEXT(nArg4 < 6, "ePattern < NUM_COLPAT");
     switch (nArg4)
     {
     case 0:
@@ -1106,7 +1102,7 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
                 }
             }
 #line 2131 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-            D2_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
+            BC_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
             Object_140A36AA0_5* pLocal19 = (Object_140A36AA0_5*)sub_000000014090D900(pArg1);
             int nLocal20 = pLocal19->n08;
             Object_140A36AA0_6* pLocal21 = (Object_140A36AA0_6*)((short*)((short*)pLocal19->p20 + ((nLocal2 - nLocal10) * nLocal20)) + (nLocal1 - nLocal9));
@@ -1115,7 +1111,7 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
             while (pLocal21 != pLocal23)
             {
 #line 2141 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-                D2_ASSERT_TEXT(pLocal21 >= pLocal19->p20 && pLocal21 < (void*)((short*)pLocal19->p20 + (pLocal19->n08 * pLocal19->n0C)), "pwCurr >= ptCol->pwMap && pwCurr < ptCol->pwMap + ptCol->tCoords.nSizeGameX * ptCol->tCoords.nSizeGameY");
+                BC_ASSERT_TEXT(pLocal21 >= pLocal19->p20 && pLocal21 < (void*)((short*)pLocal19->p20 + (pLocal19->n08 * pLocal19->n0C)), "pwCurr >= ptCol->pwMap && pwCurr < ptCol->pwMap + ptCol->tCoords.nSizeGameX * ptCol->tCoords.nSizeGameY");
                 if (pLocal21->n00 & nArg4)
                 {
                     goto L_A37C2B;
@@ -1137,7 +1133,7 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
             nLocal11 = pArg1->tCoords.nBackCornerGameX + pArg1->tCoords.nSizeGameX;
             nLocal12 = pArg1->tCoords.nBackCornerGameY + pArg1->tCoords.nSizeGameY;
 #line 2160 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-            D2_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
+            BC_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
             if (nLocal1 < nLocal9 || nLocal1 >= nLocal11 || nLocal2 < nLocal10 || nLocal2 >= nLocal12)
             {
                 goto L_A37C2B;
@@ -1172,7 +1168,7 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
                     }
                 }
 #line 2193 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-                D2_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
+                BC_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
                 Object_140A36AA0_7* pLocal27 = (Object_140A36AA0_7*)sub_000000014090D900(pArg1);
                 int nLocal28 = pLocal27->n08;
                 Object_140A36AA0_8* pLocal29 = (Object_140A36AA0_8*)((short*)((short*)pLocal27->p20 + ((nLocal2 - nLocal10) * nLocal28)) + (nLocal1 - nLocal9));
@@ -1180,7 +1176,7 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
                 while (pLocal29 != pLocal30)
                 {
 #line 2202 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-                    D2_ASSERT_TEXT(pLocal29 >= pLocal27->p20 && pLocal29 < (void*)((short*)pLocal27->p20 + (pLocal27->n08 * pLocal27->n0C)), "pwCurr >= ptCol->pwMap && pwCurr < ptCol->pwMap + ptCol->tCoords.nSizeGameX * ptCol->tCoords.nSizeGameY");
+                    BC_ASSERT_TEXT(pLocal29 >= pLocal27->p20 && pLocal29 < (void*)((short*)pLocal27->p20 + (pLocal27->n08 * pLocal27->n0C)), "pwCurr >= ptCol->pwMap && pwCurr < ptCol->pwMap + ptCol->tCoords.nSizeGameX * ptCol->tCoords.nSizeGameY");
                     if (pLocal29->n00 & nArg4)
                     {
                         goto L_A37C2B;
@@ -1202,7 +1198,7 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
                 nLocal11 = pArg1->tCoords.nBackCornerGameX + pArg1->tCoords.nSizeGameX;
                 nLocal12 = pArg1->tCoords.nBackCornerGameY + pArg1->tCoords.nSizeGameY;
 #line 2221 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-                D2_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
+                BC_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
                 if (nLocal1 < nLocal9 || nLocal1 >= nLocal11 || nLocal2 < nLocal10 || nLocal2 >= nLocal12)
                 {
                     goto L_A37C2B;
@@ -1239,7 +1235,7 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
                         nLocal35 = nLocal12;
                     }
 #line 2254 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-                    D2_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
+                    BC_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
                     if (nLocal1 < nLocal9 || nLocal1 >= nLocal11 || nLocal2 < nLocal10 || nLocal2 >= nLocal12)
                     {
                         goto L_A37C2B;
@@ -1251,7 +1247,7 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
                     do
                     {
 #line 2266 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-                        D2_ASSERT_TEXT(pLocal38 >= pLocal36->p20 && pLocal38 < (void*)((short*)pLocal36->p20 + (pLocal36->n08 * pLocal36->n0C)), "pwCurr >= ptCol->pwMap && pwCurr < ptCol->pwMap + ptCol->tCoords.nSizeGameX * ptCol->tCoords.nSizeGameY");
+                        BC_ASSERT_TEXT(pLocal38 >= pLocal36->p20 && pLocal38 < (void*)((short*)pLocal36->p20 + (pLocal36->n08 * pLocal36->n0C)), "pwCurr >= ptCol->pwMap && pwCurr < ptCol->pwMap + ptCol->tCoords.nSizeGameX * ptCol->tCoords.nSizeGameY");
                         if (pLocal38->n00 & nArg4)
                         {
                             goto L_A37C2B;
@@ -1284,7 +1280,7 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
                     nLocal11 = pArg1->tCoords.nBackCornerGameX + pArg1->tCoords.nSizeGameX;
                     nLocal12 = pArg1->tCoords.nBackCornerGameY + pArg1->tCoords.nSizeGameY;
 #line 2297 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-                    D2_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
+                    BC_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
                     if (nLocal1 < nLocal9 || nLocal1 >= nLocal11 || nLocal2 < nLocal10 || nLocal2 >= nLocal12)
                     {
                         goto L_A37C2B;
@@ -1318,7 +1314,7 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
                         nLocal44 = nLocal12;
                     }
 #line 2329 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-                    D2_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
+                    BC_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
                     if (nLocal1 < nLocal9 || nLocal1 >= nLocal11 || nLocal2 < nLocal10 || nLocal2 >= nLocal12)
                     {
                         goto L_A37C2B;
@@ -1330,7 +1326,7 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
                     do
                     {
 #line 2341 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-                        D2_ASSERT_TEXT(pLocal47 >= pLocal45->p20 && pLocal47 < (void*)((short*)pLocal45->p20 + (pLocal45->n08 * pLocal45->n0C)), "pwCurr >= ptCol->pwMap && pwCurr < ptCol->pwMap + ptCol->tCoords.nSizeGameX * ptCol->tCoords.nSizeGameY");
+                        BC_ASSERT_TEXT(pLocal47 >= pLocal45->p20 && pLocal47 < (void*)((short*)pLocal45->p20 + (pLocal45->n08 * pLocal45->n0C)), "pwCurr >= ptCol->pwMap && pwCurr < ptCol->pwMap + ptCol->tCoords.nSizeGameX * ptCol->tCoords.nSizeGameY");
                         if (pLocal47->n00 & nArg4)
                         {
                             goto L_A37C2B;
@@ -1363,7 +1359,7 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
                     nLocal11 = pArg1->tCoords.nBackCornerGameX + pArg1->tCoords.nSizeGameX;
                     nLocal12 = pArg1->tCoords.nBackCornerGameY + pArg1->tCoords.nSizeGameY;
 #line 2372 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-                    D2_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
+                    BC_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
                     if (nLocal1 < nLocal9 || nLocal1 >= nLocal11 || nLocal2 < nLocal10 || nLocal2 >= nLocal12)
                     {
                         goto L_A37C2B;
@@ -1383,7 +1379,7 @@ L_A37C2B:;
 void sub_0000000140A37C60(void* hRoomCenter)
 {
 #line 371 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(hRoomCenter, "hRoomCenter");
+    BC_ASSERT(hRoomCenter);
     if (!hRoomCenter)
     {
         return;
@@ -1422,12 +1418,12 @@ void sub_0000000140A37C60(void* hRoomCenter)
 void sub_0000000140A37ED0(void* hRoom)
 {
 #line 425 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT(hRoom);
+    BC_ASSERT(hRoom);
     if (!hRoom)
         return;
     Object_140A37ED0* ptCol = (Object_140A37ED0*)sub_000000014090D900(hRoom);
 #line 432 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT(ptCol);
+    BC_ASSERT(ptCol);
     if (!ptCol)
         return;
     g_0000000149E9203C -= ptCol->n28;
@@ -1538,7 +1534,7 @@ static int sub_0000000140A38620(void* pArg1, int nArg2, int nArg3, int nArg4)
     }
     Object_140A38620* pLocal2 = (Object_140A38620*)sub_000000014090D900(pArg1);
 #line 1037 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(pLocal2 && pLocal2->p20, "ptCol && ptCol->pwMap");
+    BC_ASSERT_TEXT(pLocal2 && pLocal2->p20, "ptCol && ptCol->pwMap");
     if (!pLocal2 || !pLocal2->p20)
     {
         return 1;
@@ -1615,13 +1611,13 @@ static int sub_0000000140A38620(void* pArg1, int nArg2, int nArg3, int nArg4)
     default:
     {
 #line 1099 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-        D2_ASSERT_TEXT(false, "0");
+        BC_ASSERT_TEXT(false, "0");
         nLocal8 = 1;
     }
     }
     int nLocal9 = sTestCross(pArg1, nArg2, nArg3, nArg4) != 0;
 #line 1107 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(nLocal9 == nLocal8, "fTestCross == result");
+    BC_ASSERT_TEXT(nLocal9 == nLocal8, "fTestCross == result");
     return nLocal8;
 }
 
@@ -1632,7 +1628,7 @@ static void sub_0000000140A391A0(ROOM*room,int x,int y,unsigned mask){Set_2ACB80
 static void sub_0000000140A392D0(Object_140A392D0* pArg1, void* pArg2, int nArg3, int nArg4)
 {
 #line 108 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(pArg1 && pArg1->p20, "ptCol && ptCol->pwMap");
+    BC_ASSERT_TEXT(pArg1 && pArg1->p20, "ptCol && ptCol->pwMap");
     if (!pArg1 || !pArg1->p20)
     {
         return;
@@ -1666,7 +1662,7 @@ static void sub_0000000140A392D0(Object_140A392D0* pArg1, void* pArg2, int nArg3
 static void sub_0000000140A394F0(Object_140A394F0* pArg1, void* pArg2, int nArg3, int nArg4)
 {
 #line 148 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(pArg1 && pArg1->p20, "ptCol && ptCol->pwMap");
+    BC_ASSERT_TEXT(pArg1 && pArg1->p20, "ptCol && ptCol->pwMap");
     if (!pArg1 || !pArg1->p20)
     {
         return;
@@ -1700,7 +1696,7 @@ static void sub_0000000140A394F0(Object_140A394F0* pArg1, void* pArg2, int nArg3
 static void sub_0000000140A39710(Object_140A39710* pArg1, void* pArg2, int nArg3, int nArg4)
 {
 #line 188 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(pArg1 && pArg1->p20, "ptCol && ptCol->pwMap");
+    BC_ASSERT_TEXT(pArg1 && pArg1->p20, "ptCol && ptCol->pwMap");
     if (!pArg1 || !pArg1->p20)
     {
         return;
@@ -1734,7 +1730,7 @@ static void sub_0000000140A39710(Object_140A39710* pArg1, void* pArg2, int nArg3
 static void sub_0000000140A39920(Object_140A39920* ptCol, int nArg2, int nArg3, int nArg4)
 {
 #line 228 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT(ptCol && ptCol->pwMap);
+    BC_ASSERT(ptCol && ptCol->pwMap);
     if (!ptCol || !ptCol->pwMap)
         return;
     int nLocal1 = ptCol->n08;
@@ -1788,12 +1784,12 @@ static void sub_0000000140A39AA0(Object_140A39AA0_2* pArg1, Object_140A39AA0_1* 
 void sub_0000000140A39C40(ROOM* hRoom, Object_140A39C40_1* pArg2, void* pArg3)
 {
 #line 310 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT(hRoom);
+    BC_ASSERT(hRoom);
     if (!hRoom)
         return;
     Object_140A39C40* ptCol = (Object_140A39C40*)sub_000000014090D900(hRoom);
 #line 316 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT(ptCol);
+    BC_ASSERT(ptCol);
     if (!ptCol)
         return;
     int nLocal1 = pArg2->n08 + ptCol->n10;
@@ -1804,7 +1800,7 @@ void sub_0000000140A39C40(ROOM* hRoom, Object_140A39C40_1* pArg2, void* pArg3)
         return;
     ptCol = (Object_140A39C40*)sub_000000014090D900(hRoom);
 #line 333 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT(ptCol);
+    BC_ASSERT(ptCol);
     if (!ptCol)
         return;
     int nLocal3 = nLocal1 - ptCol->n00;
@@ -1823,7 +1819,7 @@ static unsigned short COLLISION_GetNearbyMaskedCell(ROOM* pArg1, int nArg2, int 
     {
         Object_140A39E00* pLocal2 = (Object_140A39E00*)sub_000000014090D900(pArg1);
 #line 461 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-        D2_ASSERT_TEXT(pLocal2 && pLocal2->p20, "ptCol && ptCol->pwMap");
+        BC_ASSERT_TEXT(pLocal2 && pLocal2->p20, "ptCol && ptCol->pwMap");
         if (pLocal2 && pLocal2->p20)
         {
             int nLocal3 = nArg3 - pLocal2->n04;
@@ -1845,7 +1841,7 @@ static void Set_2ACB80(ROOM* pArg1, int nArg2, int nArg3, int nArg4)
     }
     Object_140A39F20* pLocal1 = (Object_140A39F20*)sub_000000014090D900(pArg1);
 #line 490 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(pLocal1 && pLocal1->p20, "ptCol && ptCol->pwMap");
+    BC_ASSERT_TEXT(pLocal1 && pLocal1->p20, "ptCol && ptCol->pwMap");
     if (!pLocal1 || !pLocal1->p20)
     {
         return;
@@ -1866,7 +1862,7 @@ static void sub_0000000140A3A040(void* pArg1, int nArg2, int nArg3, int nArg4)
     }
     Object_140A3A040* pLocal1 = (Object_140A3A040*)sub_000000014090D900(pArg1);
 #line 518 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(pLocal1 && pLocal1->p20, "ptCol && ptCol->pwMap");
+    BC_ASSERT_TEXT(pLocal1 && pLocal1->p20, "ptCol && ptCol->pwMap");
     if (!pLocal1 || !pLocal1->p20)
     {
         return;
@@ -1881,19 +1877,19 @@ static void sub_0000000140A3A040(void* pArg1, int nArg2, int nArg3, int nArg4)
 static int sub_0000000140A3A160(Object_140A3A160* pArg1, Object_140A3A160_1* ptRect, int nArg3)
 {
 #line 571 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(pArg1 && pArg1->p20, "ptCol && ptCol->pwMap");
+    BC_ASSERT_TEXT(pArg1 && pArg1->p20, "ptCol && ptCol->pwMap");
 #line 572 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(ptRect, "ptRect");
+    BC_ASSERT(ptRect);
     int nLocal2 = ptRect->n04 - pArg1->n04;
     int nLocal3 = ptRect->n0C - pArg1->n04;
     int nLocal4 = ptRect->n08 - pArg1->n00;
     int nLocal5 = ptRect->n00 - pArg1->n00;
 #line 579 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(nLocal2 >= 0 && nLocal5 >= 0, "top >= 0 && left >= 0");
+    BC_ASSERT_TEXT(nLocal2 >= 0 && nLocal5 >= 0, "top >= 0 && left >= 0");
 #line 580 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(nLocal3 < pArg1->n0C && nLocal4 < pArg1->n08, "bottom < ptCol->tCoords.nSizeGameY && right < ptCol->tCoords.nSizeGameX");
+    BC_ASSERT_TEXT(nLocal3 < pArg1->n0C && nLocal4 < pArg1->n08, "bottom < ptCol->tCoords.nSizeGameY && right < ptCol->tCoords.nSizeGameX");
 #line 581 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(nLocal3 >= nLocal2 && nLocal4 >= nLocal5, "bottom >= top && right >= left");
+    BC_ASSERT_TEXT(nLocal3 >= nLocal2 && nLocal4 >= nLocal5, "bottom >= top && right >= left");
     int nLocal6 = pArg1->n08;
     Object_140A3A160_2* pLocal7 = (Object_140A3A160_2*)((short*)((short*)pArg1->p20 + (nLocal2 * nLocal6)) + nLocal5);
     unsigned short nLocal1 = 0;
@@ -1917,19 +1913,19 @@ static int sub_0000000140A3A160(Object_140A3A160* pArg1, Object_140A3A160_1* ptR
 static void sub_0000000140A3A3D0(Object_140A3A3D0* pArg1, Object_140A3A3D0_1* ptRect, int nArg3)
 {
 #line 607 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(pArg1 && pArg1->p20, "ptCol && ptCol->pwMap");
+    BC_ASSERT_TEXT(pArg1 && pArg1->p20, "ptCol && ptCol->pwMap");
 #line 608 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(ptRect, "ptRect");
+    BC_ASSERT(ptRect);
     int nLocal1 = ptRect->n04 - pArg1->n04;
     int nLocal2 = ptRect->n0C - pArg1->n04;
     int nLocal3 = ptRect->n08 - pArg1->n00;
     int nLocal4 = ptRect->n00 - pArg1->n00;
 #line 615 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(nLocal1 >= 0 && nLocal4 >= 0, "top >= 0 && left >= 0");
+    BC_ASSERT_TEXT(nLocal1 >= 0 && nLocal4 >= 0, "top >= 0 && left >= 0");
 #line 616 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(nLocal2 < pArg1->n0C && nLocal3 < pArg1->n08, "bottom < ptCol->tCoords.nSizeGameY && right < ptCol->tCoords.nSizeGameX");
+    BC_ASSERT_TEXT(nLocal2 < pArg1->n0C && nLocal3 < pArg1->n08, "bottom < ptCol->tCoords.nSizeGameY && right < ptCol->tCoords.nSizeGameX");
 #line 617 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(nLocal2 >= nLocal1 && nLocal3 >= nLocal4, "bottom >= top && right >= left");
+    BC_ASSERT_TEXT(nLocal2 >= nLocal1 && nLocal3 >= nLocal4, "bottom >= top && right >= left");
     int nLocal5 = pArg1->n08;
     Object_140A3A3D0_2* pLocal6 = (Object_140A3A3D0_2*)((short*)((short*)pArg1->p20 + (nLocal1 * nLocal5)) + nLocal4);
     nLocal5 -= nLocal3 - nLocal4 + 1;
@@ -1951,19 +1947,19 @@ static void sub_0000000140A3A3D0(Object_140A3A3D0* pArg1, Object_140A3A3D0_1* pt
 void sub_0000000140A3A630(Object_140A3A630* pArg1, Object_140A3A630_1* ptRect, int nArg3)
 {
 #line 643 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(pArg1 && pArg1->p20, "ptCol && ptCol->pwMap");
+    BC_ASSERT_TEXT(pArg1 && pArg1->p20, "ptCol && ptCol->pwMap");
 #line 644 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(ptRect, "ptRect");
+    BC_ASSERT(ptRect);
     int nLocal1 = ptRect->n04 - pArg1->n04;
     int nLocal2 = ptRect->n0C - pArg1->n04;
     int nLocal3 = ptRect->n08 - pArg1->n00;
     int nLocal4 = ptRect->n00 - pArg1->n00;
 #line 651 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(nLocal1 >= 0 && nLocal4 >= 0, "top >= 0 && left >= 0");
+    BC_ASSERT_TEXT(nLocal1 >= 0 && nLocal4 >= 0, "top >= 0 && left >= 0");
 #line 652 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(nLocal2 < pArg1->n0C && nLocal3 < pArg1->n08, "bottom < ptCol->tCoords.nSizeGameY && right < ptCol->tCoords.nSizeGameX");
+    BC_ASSERT_TEXT(nLocal2 < pArg1->n0C && nLocal3 < pArg1->n08, "bottom < ptCol->tCoords.nSizeGameY && right < ptCol->tCoords.nSizeGameX");
 #line 653 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(nLocal2 >= nLocal1 && nLocal3 >= nLocal4, "bottom >= top && right >= left");
+    BC_ASSERT_TEXT(nLocal2 >= nLocal1 && nLocal3 >= nLocal4, "bottom >= top && right >= left");
     int nLocal5 = pArg1->n08;
     Object_140A3A630_2* pLocal6 = (Object_140A3A630_2*)((short*)((short*)pArg1->p20 + (nLocal1 * nLocal5)) + nLocal4);
     nLocal5 -= nLocal3 - nLocal4 + 1;
@@ -1984,14 +1980,14 @@ void sub_0000000140A3A630(Object_140A3A630* pArg1, Object_140A3A630_1* ptRect, i
 static int sub_0000000140A3A880(ROOM* hRoom, Object_140A3A880* ptRect, Object_140A3A880_2* pArg3)
 {
 #line 679 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT(ptRect->top <= ptRect->bottom);
+    BC_ASSERT(ptRect->top <= ptRect->bottom);
 #line 680 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT(ptRect->left <= ptRect->right);
+    BC_ASSERT(ptRect->left <= ptRect->right);
     if (ptRect->top > ptRect->bottom || ptRect->left > ptRect->right)
         return 0;
     Object_140A3A880_1* ptCol = (Object_140A3A880_1*)sub_000000014090D900(hRoom);
 #line 687 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT(ptCol);
+    BC_ASSERT(ptCol);
     if (!ptCol)
         return 0;
     int nLocal1 = 1;
@@ -2000,7 +1996,7 @@ static int sub_0000000140A3A880(ROOM* hRoom, Object_140A3A880* ptRect, Object_14
     pArg3[0].n00 = ptRect->left;
     pArg3[0].n08 = ptRect->right;
 #line 700 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT(DungeonTestRoomGame(hRoom, ptRect->left, ptRect->top));
+    BC_ASSERT(DungeonTestRoomGame(hRoom, ptRect->left, ptRect->top));
     if (ptRect->right >= ptCol->n00 + ptCol->n08)
     {
         pArg3[0].n08 = ptCol->n00 + ptCol->n08 - 1;
@@ -2032,7 +2028,7 @@ static unsigned short sub_0000000140A3ABE0(void* pArg1, Object_140A3ABE0* pArg2,
     }
     void* ptCol = sub_000000014090D900(pArg1);
 #line 741 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(ptCol, "ptCol");
+    BC_ASSERT(ptCol);
     if (!ptCol)
     {
         return 39;
@@ -2062,7 +2058,7 @@ int sub_0000000140A3AD60(void* pArg1, Object_140A3AD60* pArg2, int nArg3)
     }
     void* ptCol = sub_000000014090D900(pArg1);
 #line 779 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(ptCol, "ptCol");
+    BC_ASSERT(ptCol);
     if (!ptCol)
     {
         return 1;
@@ -2098,7 +2094,7 @@ static void sub_0000000140A3AEE0(void* pArg1, Object_140A3AEE0* pArg2, int nArg3
     }
     void* ptCol = sub_000000014090D900(pArg1);
 #line 822 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(ptCol, "ptCol");
+    BC_ASSERT(ptCol);
     if (!ptCol)
     {
         return;
@@ -2137,7 +2133,7 @@ static int sub_0000000140A3B210(void* pArg1, int nArg2, int nArg3, int nArg4)
     }
     Object_140A3B210* pLocal2 = (Object_140A3B210*)sub_000000014090D900(pArg1);
 #line 922 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(pLocal2 && pLocal2->p20, "ptCol && ptCol->pwMap");
+    BC_ASSERT_TEXT(pLocal2 && pLocal2->p20, "ptCol && ptCol->pwMap");
     if (!pLocal2 || !pLocal2->p20)
     {
         return nLocal1;
@@ -2213,10 +2209,10 @@ static int sub_0000000140A3B210(void* pArg1, int nArg2, int nArg3, int nArg4)
     }
     default:
 #line 984 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-        D2_ASSERT_TEXT(false, "0");
+        BC_ASSERT_TEXT(false, "0");
     }
 #line 991 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT_TEXT(nLocal8 == sTestCross(pArg1, nArg2, nArg3, nArg4), "result == sTestCross(hRoom, x, y, eMask)");
+    BC_ASSERT_TEXT(nLocal8 == sTestCross(pArg1, nArg2, nArg3, nArg4), "result == sTestCross(hRoom, x, y, eMask)");
     return *(unsigned short*)((char*)&nLocal8 + 0);
 }
 
@@ -2224,7 +2220,7 @@ static int sub_0000000140A3B210(void* pArg1, int nArg2, int nArg3, int nArg4)
 static ROOM* sub_0000000140A3BA50(ROOM* pArg1, Object_140A3BA50* ptSpawnPoint, Object_140A3BA50_2* pArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8, int nArg9)
 {
 #line 1862 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    D2_ASSERT(ptSpawnPoint);
+    BC_ASSERT(ptSpawnPoint);
     Object_140A3BA50_1 tLocal1;
     memcpy(&tLocal1, (const void*)ptSpawnPoint, 8);
     D2FieldStrc* hField = nullptr;
@@ -2232,7 +2228,7 @@ static ROOM* sub_0000000140A3BA50(ROOM* pArg1, Object_140A3BA50* ptSpawnPoint, O
     {
         hField = (D2FieldStrc*)sub_0000000140B52720();
 #line 1872 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-        D2_ASSERT(hField);
+        BC_ASSERT(hField);
         sub_0000000140B52830(hField, pArg3->n00, pArg3->n04);
     }
     pArg1 = COLLISION_GetRoomBySubTileCoordinates(pArg1, ptSpawnPoint->n00, ptSpawnPoint->n04);

@@ -9,33 +9,15 @@
 #include "D2R/Records.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140727580(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE_sub_00000001408C1AD0(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001408C1AD0(&site, message); }() && (__debugbreak(), 0))))
 
 struct Buffer;
-struct D2AssertSite;
 struct D2FoundPlaceStrc;
 struct D2InventoryStrc;
 struct D2UIWidgetStrc;
@@ -1549,9 +1531,9 @@ void* sub_00000001408B9690(InventoryGridWidget* pThis, void* pArg2, void* pArg3)
     if (*(int*)&pArg3 != -1 && *(int*)((char*)&pArg3 + 4) != -1)
     {
 #line 279 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp"
-        BC_ASSERT_HAND(*(int*)&pArg3 >= 0 && *(int*)&pArg3 < pThis->m_cellCount.x, (&c0 = *(const Reported*)(&pArg3)), "elementIndex.x >= 0 && elementIndex.x < m_cellCount.x", "\"Cell X index %d out of range.\"", ((bool(*)(D2AssertSite*, const char*, const void*))sub_00000001408C1990), "Cell X index %d out of range.", &c0.n00);
+        BC_ASSERT_HAND(*(int*)&pArg3 >= 0 && *(int*)&pArg3 < pThis->m_cellCount.x, (&c0 = *(const Reported*)(&pArg3)), "elementIndex.x >= 0 && elementIndex.x < m_cellCount.x", "\"Cell X index %d out of range.\"", ((bool(*)(bcErrorRecord*, const char*, const void*))sub_00000001408C1990), "Cell X index %d out of range.", &c0.n00);
 #line 280 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp"
-        BC_ASSERT_HAND(*(int*)((char*)&pArg3 + 4) >= 0 && *(int*)((char*)&pArg3 + 4) < pThis->m_cellCount.y, (&c0 = *(const Reported_1*)(&pArg3)), "elementIndex.y >= 0 && elementIndex.y < m_cellCount.y", "\"Cell Y index %d out of range.\"", ((bool(*)(D2AssertSite*, const char*, const void*))sub_00000001408C1990), "Cell Y index %d out of range.", &c0.n04);
+        BC_ASSERT_HAND(*(int*)((char*)&pArg3 + 4) >= 0 && *(int*)((char*)&pArg3 + 4) < pThis->m_cellCount.y, (&c0 = *(const Reported_1*)(&pArg3)), "elementIndex.y >= 0 && elementIndex.y < m_cellCount.y", "\"Cell Y index %d out of range.\"", ((bool(*)(bcErrorRecord*, const char*, const void*))sub_00000001408C1990), "Cell Y index %d out of range.", &c0.n04);
         Object_1408B9690_3 tLocal2;
         *(Object_1408B9690_2*)(&tLocal1) = *(Object_1408B9690_2*)((Interface_1408B9690*)pThis)->vf31(&tLocal2, Values_1408B9690{ 1, 1 }, pArg3);
         void* pLocal4;
@@ -1614,7 +1596,7 @@ void* sub_00000001408B9990(InventoryGridWidget* pThis, Object_1408B9990_1* pArg2
 void* sub_00000001408B9A40()
 {
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("InventoryItemWidget")[0] == '\0' || sub_00000001415A73B0((void*)"InventoryItemWidget"), "(\"InventoryItemWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"InventoryItemWidget\")", "TypeDesc for base type '" "InventoryItemWidget" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("InventoryItemWidget")[0] == '\0' || sub_00000001415A73B0((void*)"InventoryItemWidget"), "(\"InventoryItemWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"InventoryItemWidget\")", "\"TypeDesc for base type '\" \"InventoryItemWidget\" \"' not found! Check the registration order?\"", sub_0000000140727580, "TypeDesc for base type '" "InventoryItemWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "cellCount", 4, 1576, TYPE_OF("IntPoint"), 8, -1, -1 },
         { "directionBufferMilliseconds", TYPE_NONE(0), 1560, nullptr, 4, -1, -1 },
@@ -2484,7 +2466,7 @@ void sub_00000001408BC890(InventoryGridWidget* pThis, Object_1408BC890_1* pArg2)
                         void* pLocal32 = sub_00000001404AAC70((Object_1404AAC70*)pLocal30, (Object_1404AAC70_1*)sub_000000014055F7C0((Object_14055F7C0*)pLocal17));
                         unsigned char nLocal34;
                         void* pLocal33 = sub_0000000140335370(&nLocal34);
-                        void* pLocal37 = StrGetStringByKey(StringView("SharedStashCantSocketItem"));
+                        void* pLocal37 = StrGetStringByKey(blz::string_view("SharedStashCantSocketItem"));
                         Object_1408BC890_9 tLocal38;
                         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal38, pLocal37, (unsigned long long)pLocal33);
                         sub_00000001415BA7C0((Object_14055F7C0*)pLocal17, &tLocal38, 1, 0, (int*)pLocal32, pLocal29, pLocal26, pLocal23, pLocal20, 0);
@@ -2559,22 +2541,17 @@ void sub_00000001408BC890(InventoryGridWidget* pThis, Object_1408BC890_1* pArg2)
     sub_00000001408BD290(pThis, (Object_1408BD290_2*)pArg2);
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001405831B0(&site, message); }() && (__debugbreak(), 0))))
 // 0x00000001408BD290
 bool sub_00000001408BD290(InventoryGridWidget* pThis, Object_1408BD290_2* pArg2)
 {
     unsigned char nLocal1 = 0;
     void* activeUnit = sub_000000014088DBF0((Object_14088DBF0*)pThis);
 #line 725 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(activeUnit, "activeUnit", "Active unit was nullptr. This is bad as we expect it to exist.");
+    BC_ASSERT_MESSAGE(activeUnit, "activeUnit", sub_00000001405831B0, "Active unit was nullptr. This is bad as we expect it to exist.");
     void* pLocal3 = UnitGetInventoryEx((UNIT*)activeUnit, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 726);
     void* controlUnit = UnitGetControl(UnitGetControlIndex());
 #line 729 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE_sub_00000001408C1AD0(controlUnit, "controlUnit", "Control unit was nullptr. This is bad as we expect it to exist.");
+    BC_ASSERT_MESSAGE(controlUnit, "controlUnit", sub_00000001408C1AD0, "Control unit was nullptr. This is bad as we expect it to exist.");
     void* pLocal5 = INVENTORYGetHandItem((D2InventoryStrc*)UnitGetInventoryEx((UNIT*)controlUnit, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 730));
     int nLocal6 = sub_00000001409F8DC0((UNIT*)activeUnit, pThis->n630, !sub_000000014036B040());
     int nLocal7 = UnitGetClassEx((UNIT*)pLocal5, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 733);
@@ -2615,11 +2592,6 @@ bool sub_00000001408BD290(InventoryGridWidget* pThis, Object_1408BD290_2* pArg2)
     }
     return *(bool*)&nLocal1;
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140727580(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x00000001408BD5C0
 void sub_00000001408BD5C0(InventoryGridWidget* pThis, void* pArg2, UNIT* pArg3, UNIT* pArg4)
@@ -2704,7 +2676,7 @@ void* sub_00000001408BDA30(InventoryGridWidget* pThis, void* pArg2, UNIT* pArg3)
     unsigned char nLocal9 = 0;
     unsigned char nLocal10 = 0;
     sub_0000000140A42160(pArg3, &nLocal9, &nLocal10);
-    void* pLocal13 = StrGetStringByKey(StringView("newline"));
+    void* pLocal13 = StrGetStringByKey(blz::string_view("newline"));
     UNIT* pLocal14 = UnitGetControl(UnitGetControlIndex());
     UNIT* pLocal15 = (UNIT*)sub_000000014088DBF0((Object_14088DBF0*)pThis);
     bool bLocal16 = pLocal15 == pLocal14;
@@ -2719,11 +2691,11 @@ void* sub_00000001408BDA30(InventoryGridWidget* pThis, void* pArg2, UNIT* pArg3)
     {
         if (sub_00000001404032B0(30))
         {
-            sub_0000000140387B90(&tLocal1, StrGetStringByKey(StringView("hireComparisonTooltip")));
+            sub_0000000140387B90(&tLocal1, StrGetStringByKey(blz::string_view("hireComparisonTooltip")));
         }
         else
         {
-            sub_0000000140387B90(&tLocal1, StrGetStringByKey(StringView("holdShift")));
+            sub_0000000140387B90(&tLocal1, StrGetStringByKey(blz::string_view("holdShift")));
         }
     }
     if (sub_00000001404032B0(11))
@@ -2732,11 +2704,11 @@ void* sub_00000001408BDA30(InventoryGridWidget* pThis, void* pArg2, UNIT* pArg3)
         {
             if (bLocal16)
             {
-                sub_0000000140387B90(&tLocal3, StrGetStringByKey(StringView("InventoryItemTooltipAppenderSell")));
+                sub_0000000140387B90(&tLocal3, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderSell")));
             }
             else
             {
-                sub_0000000140387B90(&tLocal3, StrGetStringByKey(StringView("InventoryItemTooltipAppenderBuy")));
+                sub_0000000140387B90(&tLocal3, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderBuy")));
             }
         }
     }
@@ -2744,16 +2716,16 @@ void* sub_00000001408BDA30(InventoryGridWidget* pThis, void* pArg2, UNIT* pArg3)
     {
         if (sub_0000000140551010(pArg3))
         {
-            sub_0000000140387B90(&tLocal3, StrGetStringByKey(StringView("InventoryItemTooltipAppenderMove")));
+            sub_0000000140387B90(&tLocal3, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderMove")));
         }
         else if (sub_0000000140550B90(pArg3))
         {
-            sub_0000000140387B90(&tLocal3, StrGetStringByKey(StringView("InventoryItemTooltipAppenderMove")));
+            sub_0000000140387B90(&tLocal3, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderMove")));
         }
     }
     else if (sub_00000001404032B0(24))
     {
-        void* pLocal34 = StrGetStringByKey(StringView("InventoryItemTooltipKeyComboCtrlLC"));
+        void* pLocal34 = StrGetStringByKey(blz::string_view("InventoryItemTooltipKeyComboCtrlLC"));
         if (sub_0000000140550CC0(pArg3))
         {
             if (!IsFeatureAvailable(GameGetVersion(), 2) || !sub_0000000140553980(UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 925)))
@@ -2762,32 +2734,32 @@ void* sub_00000001408BDA30(InventoryGridWidget* pThis, void* pArg2, UNIT* pArg3)
                 sub_0000000140550C10(&tLocal35);
                 if (!sub_0000000140561840(&tLocal35) || !sub_0000000140552540(*(int*)sub_0000000140562960(&tLocal35)))
                 {
-                    sub_0000000140387B90(&tLocal3, StrGetStringByKey(StringView("InventoryItemTooltipAppenderMove")));
+                    sub_0000000140387B90(&tLocal3, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderMove")));
                 }
                 sub_000000014055D6A0(&tLocal35);
             }
             else if (IsFeatureAvailable(GameGetVersion(), 2) && sub_0000000140553980(UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 934)))
             {
-                sub_00000001404109E0(&tLocal3, StrGetStringByKey(StringView("InventoryItemTooltipAppenderMoveAdvStash")), pLocal34);
+                sub_00000001404109E0(&tLocal3, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderMoveAdvStash")), pLocal34);
             }
         }
         else if (sub_0000000140550B90(pArg3))
         {
-            sub_00000001404109E0(&tLocal3, StrGetStringByKey(StringView("InventoryItemTooltipAppenderMoveInventory")), pLocal34);
+            sub_00000001404109E0(&tLocal3, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderMoveInventory")), pLocal34);
         }
     }
     else if (sub_00000001404032B0(30))
     {
         if (bLocal16 && sub_000000014054F1D0(pArg3, 0))
         {
-            sub_0000000140387B90(&tLocal3, StrGetStringByKey(StringView("InventoryItemTooltipAppenderGive")));
+            sub_0000000140387B90(&tLocal3, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderGive")));
         }
     }
     else if (sub_00000001404032B0(22) || sub_00000001404032B0(13))
         sub_0000000140387B90(&tLocal3, g_0000000145CA8CF3);
     else
     {
-        sub_0000000140387B90(&tLocal3, StrGetStringByKey(StringView("InventoryItemTooltipAppenderDrop")));
+        sub_0000000140387B90(&tLocal3, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderDrop")));
     }
     if (bLocal17)
     {
@@ -2795,29 +2767,29 @@ void* sub_00000001408BDA30(InventoryGridWidget* pThis, void* pArg2, UNIT* pArg3)
             sub_0000000140387B90(&tLocal5, g_0000000145CA8CFA);
         else if (sub_0000000140551C50(pArg3))
         {
-            sub_0000000140387B90(&tLocal5, StrGetStringByKey(StringView("InventoryItemTooltipAppenderEquip")));
+            sub_0000000140387B90(&tLocal5, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderEquip")));
         }
         else if (sub_000000014054D270(pArg3))
         {
-            sub_0000000140387B90(&tLocal5, StrGetStringByKey(StringView("InventoryItemTooltipAppenderEquip")));
+            sub_0000000140387B90(&tLocal5, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderEquip")));
         }
     }
     if (sub_00000001404032B0(24))
     {
-        void* pLocal52 = StrGetStringByKey(StringView("InventoryItemTooltipKeyComboCtrlShiftLC"));
+        void* pLocal52 = StrGetStringByKey(blz::string_view("InventoryItemTooltipKeyComboCtrlShiftLC"));
         if (sub_0000000140550CC0(pArg3) && IsFeatureAvailable(GameGetVersion(), 2) && sub_0000000140553A20(3, UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 983)) && !sub_00000001407465D0() && !sub_0000000140746620() && !sub_0000000140746670())
         {
-            sub_00000001404109E0(&tLocal7, StrGetStringByKey(StringView("InventoryItemTooltipAppenderMoveStash")), pLocal52);
+            sub_00000001404109E0(&tLocal7, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderMoveStash")), pLocal52);
         }
         else if (sub_0000000140553980(UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 990)) && pThis->n630 != 4 && pThis->n630 == 3)
         {
-            void* pLocal57 = StrGetStringByKey(StringView("InventoryItemTooltipKeyComboCtrlLC"));
-            sub_00000001404109E0(&tLocal3, StrGetStringByKey(StringView("InventoryItemTooltipAppenderMoveInventory")), pLocal57);
-            sub_00000001404109E0(&tLocal7, StrGetStringByKey(StringView("InventoryItemTooltipAppenderMoveAdvStash")), pLocal52);
+            void* pLocal57 = StrGetStringByKey(blz::string_view("InventoryItemTooltipKeyComboCtrlLC"));
+            sub_00000001404109E0(&tLocal3, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderMoveInventory")), pLocal57);
+            sub_00000001404109E0(&tLocal7, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderMoveAdvStash")), pLocal52);
         }
         if (sub_0000000140551010(pArg3))
         {
-            sub_00000001404109E0(&tLocal7, StrGetStringByKey(StringView("InventoryItemTooltipAppenderMoveCube")), pLocal52);
+            sub_00000001404109E0(&tLocal7, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderMoveCube")), pLocal52);
         }
     }
     Buffer tLocal64;

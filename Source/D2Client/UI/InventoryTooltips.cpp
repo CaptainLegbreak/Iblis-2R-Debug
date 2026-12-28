@@ -4,35 +4,14 @@
 // iblis: std:c++17
 #include "D2UI/UISystem.h"
 #include "D2R/Records.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2Common/CmnAccess.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/UIPrivate.h"
 
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001408B7C80(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE_sub_00000001403EA500(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403EA500(&site, message); }() && (__debugbreak(), 0))))
 
 struct Buffer;
-struct D2AssertSite;
 struct D2InventoryStrc;
 struct Object_140600FA0;
 struct Object_1408AF330_1;
@@ -149,7 +128,6 @@ struct PropertyStore;
 struct Registry_1409A3300;
 struct Registry_1409A3300_inB46F0;
 struct Static_1404AAC00;
-struct VerifySite;
 struct sub_0000000140384160_Arg;
 
 enum class Byte : unsigned char {};
@@ -666,15 +644,6 @@ struct Static_1404AAC00
     ~Static_1404AAC00();   // 0x00000001404B6510
     void* _unk0x00[1];
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000140384160_Arg
 {
     sub_0000000140384160_Arg(void*);   // 0x0000000140384160
@@ -728,7 +697,7 @@ void sub_00000001408AF330(void* pArg1, UNIT* pArg2, unsigned char nArg3)
 {
     if (pArg2)
     {
-        void* pLocal3 = StrGetStringByKey(StringView("newline"));
+        void* pLocal3 = StrGetStringByKey(blz::string_view("newline"));
         PropertyStore* pLocal4 = UISystem::GetPropertyStore();
         bool bLocal5 = sub_00000001404C5AB0(pLocal4, (void*)-8967185856902753998LL) == 3;
         if (bLocal5 && ITEMSDataTestFlagsDebug(pArg2, 0x400000, 0x4F4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp"))
@@ -769,9 +738,9 @@ void* sub_00000001408AF540(void* pArg1, UNIT* pArg2, void* pArg3, UNIT* pArg4)
         Object_1408AF540 tLocal2 = {};
         Object_1408AF540_1 tLocal3 = {};
         Object_1408AF540_2 tLocal4 = {};
-        void* pLocal5 = StrGetStringByKey(StringView("newline"));
+        void* pLocal5 = StrGetStringByKey(blz::string_view("newline"));
         int nLocal6 = 0;
-        sub_000000014040D2A0(&tLocal2, StrGetStringByKey(StringView("ItemStats1b")));
+        sub_000000014040D2A0(&tLocal2, StrGetStringByKey(blz::string_view("ItemStats1b")));
         sub_000000014033D8E0(&tLocal1, sub_0000000140406C30((char*)(&tLocal2), 1));
         sub_000000014033D8E0(&tLocal1, pLocal5);
         int nLocal7 = ITEMS_GetClassOfClassSpecificItem(pArg4);
@@ -796,11 +765,11 @@ void* sub_00000001408AF540(void* pArg1, UNIT* pArg2, void* pArg3, UNIT* pArg4)
 void* sub_00000001408AF790(void* pArg1, void* wearer, void* requirementsUnit, void* selectedItem, int nArg5, unsigned char nArg6, unsigned char nArg7, void* pArg8, void* pArg9)
 {
 #line 1620 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp"
-    D2_ASSERT_TEXT_MESSAGE(wearer, "wearer", "Tooltip cannot be generated without a target unit.");
+    BC_ASSERT_MESSAGE(wearer, "wearer", sub_00000001408B7C80, "Tooltip cannot be generated without a target unit.");
 #line 1621 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp"
-    D2_ASSERT_TEXT_MESSAGE_sub_00000001403EA500(requirementsUnit, "requirementsUnit", "Tooltip cannot be generated without a requirements unit.");
+    BC_ASSERT_MESSAGE(requirementsUnit, "requirementsUnit", sub_00000001403EA500, "Tooltip cannot be generated without a requirements unit.");
 #line 1622 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp"
-    D2_ASSERT_TEXT_MESSAGE(selectedItem, "selectedItem", "Tooltip cannot be generated without a target item.");
+    BC_ASSERT_MESSAGE(selectedItem, "selectedItem", sub_00000001408B7C80, "Tooltip cannot be generated without a target item.");
     Object_1408AF790 tLocal1;
     InlineString16(&tLocal1);
     void* pLocal2 = UnitGetInventoryEx((UNIT*)wearer, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 0x65A);
@@ -835,7 +804,7 @@ void* sub_00000001408AF790(void* pArg1, void* wearer, void* requirementsUnit, vo
         Object_1408AF790_19 tLocal43 = {};
         Object_1408AF790_10 tLocal32 = {};
         __stosb((unsigned char*)(&tLocal1.n30), 0, 532);
-        void* pLocal12 = StrGetStringByKey(StringView("newline"));
+        void* pLocal12 = StrGetStringByKey(blz::string_view("newline"));
         int nLocal13 = ItemGetQuality((UNIT*)selectedItem);
         if (nLocal13 == 5 && ITEMSDataTestFlagsDebug((UNIT*)selectedItem, 16, 0x680, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp"))
         {
@@ -854,7 +823,7 @@ void* sub_00000001408AF790(void* pArg1, void* wearer, void* requirementsUnit, vo
             {
                 if (!sub_0000000140336790())
                 {
-                    sub_000000014033D8E0(&tLocal1, StrGetStringByKey(StringView("UseItem")));
+                    sub_000000014033D8E0(&tLocal1, StrGetStringByKey(blz::string_view("UseItem")));
                     sub_000000014033D8E0(&tLocal1, pLocal12);
                 }
                 sub_000000014033D8E0(&tLocal1, StrGetStringById(0x89E));
@@ -871,12 +840,12 @@ void* sub_00000001408AF790(void* pArg1, void* wearer, void* requirementsUnit, vo
         {
             int nLocal18 = sub_00000001409F8A90((UNIT*)selectedItem);
 #line 1699 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp"
-            if (BC_VERIFY_VALUE_WITH(nLocal18 >= 0 && nLocal18 < 7, "beltType >= 0 && beltType < NUM_PANELBELTS", "\"Unknown belt type %s\"", sub_0000000140558090, "Unknown belt type %s", &nLocal18))
+            if (BC_VERIFY_WITH(nLocal18 >= 0 && nLocal18 < 7, "beltType >= 0 && beltType < NUM_PANELBELTS", "\"Unknown belt type %s\"", sub_0000000140558090, "Unknown belt type %s", &nLocal18))
             {
                 int nLocal19 = ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal4, nLocal18) - ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal4, 2);
                 if (nLocal19)
                 {
-                    sub_00000001404C72F0(*(char(*)[0x400])&tLocal20, (char const*)StrGetStringByKey(StringView("BeltStorageModifierInfo")), nLocal19);
+                    sub_00000001404C72F0(*(char(*)[0x400])&tLocal20, (char const*)StrGetStringByKey(blz::string_view("BeltStorageModifierInfo")), nLocal19);
                     sub_000000014040D210(&tLocal20, pLocal12);
                 }
             }
@@ -1023,7 +992,7 @@ void* sub_00000001408AF790(void* pArg1, void* wearer, void* requirementsUnit, vo
         }
         else
         {
-            sub_000000014040D2A0(&tLocal43, StrGetStringByKey(StringView("BrokenSocketInfo")));
+            sub_000000014040D2A0(&tLocal43, StrGetStringByKey(blz::string_view("BrokenSocketInfo")));
             sub_000000014033D8E0(&tLocal1, sub_0000000140406C30((char*)(&tLocal43), 1));
         }
         if (!nLocal14)
@@ -1070,7 +1039,7 @@ void* sub_00000001408AF790(void* pArg1, void* wearer, void* requirementsUnit, vo
 void* sub_00000001408B0910(void* pArg1, void* selectedItem, int nArg3, unsigned char nArg4, void* pArg5, void* pArg6)
 {
 #line 1922 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp"
-    D2_ASSERT_TEXT_MESSAGE(selectedItem, "selectedItem", "Tooltip cannot be generated without a target item.");
+    BC_ASSERT_MESSAGE(selectedItem, "selectedItem", sub_00000001408B7C80, "Tooltip cannot be generated without a target item.");
     Object_1408B0910 tLocal1;
     InlineString16(&tLocal1);
     int nLocal2 = UnitGetClassEx((UNIT*)selectedItem, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 0x786);
@@ -1104,7 +1073,7 @@ void* sub_00000001408B0910(void* pArg1, void* selectedItem, int nArg3, unsigned 
         Object_1408B0910_15 tLocal35 = {};
         Object_1408B0910_9 tLocal28 = {};
         Object_1408B0910_16 tLocal36 = {};
-        void* pLocal11 = StrGetStringByKey(StringView("newline"));
+        void* pLocal11 = StrGetStringByKey(blz::string_view("newline"));
         int nLocal12 = ItemGetQuality((UNIT*)selectedItem);
         unsigned char nLocal13 = (unsigned char)sub_0000000140A406E0(selectedItem);
         if (ITEMSGetType(selectedItem) == 18)
@@ -1115,7 +1084,7 @@ void* sub_00000001408B0910(void* pArg1, void* selectedItem, int nArg3, unsigned 
             {
                 if (!sub_0000000140336790())
                 {
-                    sub_000000014033D8E0(&tLocal1, StrGetStringByKey(StringView("UseItem")));
+                    sub_000000014033D8E0(&tLocal1, StrGetStringByKey(blz::string_view("UseItem")));
                     sub_000000014033D8E0(&tLocal1, pLocal11);
                 }
                 sub_000000014033D8E0(&tLocal1, StrGetStringById(0x89E));
@@ -1132,12 +1101,12 @@ void* sub_00000001408B0910(void* pArg1, void* selectedItem, int nArg3, unsigned 
         {
             int nLocal16 = sub_00000001409F8A90((UNIT*)selectedItem);
 #line 1992 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp"
-            if (BC_VERIFY_VALUE_WITH(nLocal16 >= 0 && nLocal16 < 7, "beltType >= 0 && beltType < NUM_PANELBELTS", "\"Unknown belt type %s\"", sub_0000000140558090, "Unknown belt type %s", &nLocal16))
+            if (BC_VERIFY_WITH(nLocal16 >= 0 && nLocal16 < 7, "beltType >= 0 && beltType < NUM_PANELBELTS", "\"Unknown belt type %s\"", sub_0000000140558090, "Unknown belt type %s", &nLocal16))
             {
                 int nLocal17 = ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal3, nLocal16) - ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal3, 2);
                 if (nLocal17)
                 {
-                    sub_00000001404C72F0(*(char(*)[0x400])&tLocal18, (char const*)StrGetStringByKey(StringView("BeltStorageModifierInfo")), nLocal17);
+                    sub_00000001404C72F0(*(char(*)[0x400])&tLocal18, (char const*)StrGetStringByKey(blz::string_view("BeltStorageModifierInfo")), nLocal17);
                     sub_000000014040D210(&tLocal18, pLocal11);
                 }
             }
@@ -1220,7 +1189,7 @@ void* sub_00000001408B0910(void* pArg1, void* selectedItem, int nArg3, unsigned 
         }
         else
         {
-            sub_000000014040D2A0(&tLocal35, StrGetStringByKey(StringView("BrokenSocketInfo")));
+            sub_000000014040D2A0(&tLocal35, StrGetStringByKey(blz::string_view("BrokenSocketInfo")));
             sub_000000014033D8E0(&tLocal1, sub_0000000140406C30((char*)(&tLocal35), 1));
         }
         if (!nLocal13)
@@ -1431,11 +1400,11 @@ static void sub_00000001408B2010(UNIT* pArg1, void* pArg2, void* pArg3)
     {
         int nLocal1 = StatsGetCurrentMaxDurability(pArg1);
         int nLocal2 = StatsGetCurrentStat(pArg1, 72, 0);
-        void* pLocal5 = StrGetStringByKey(StringView("ItemStats1d"));
+        void* pLocal5 = StrGetStringByKey(blz::string_view("ItemStats1d"));
         Object_1408B2010_1 tLocal6;
         ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal6, pLocal5, nLocal2, nLocal1);
         sub_000000014040D210(pArg2, &tLocal6);
-        sub_000000014040D210(pArg2, StrGetStringByKey(StringView("newline")));
+        sub_000000014040D210(pArg2, StrGetStringByKey(blz::string_view("newline")));
     }
 }
 
@@ -1443,9 +1412,9 @@ static void sub_00000001408B2010(UNIT* pArg1, void* pArg2, void* pArg3)
 static void sub_00000001408B2150(void* pArg1, int nArg2)
 {
     Object_1408B2150_1 tLocal3;
-    ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal3, StrGetStringByKey(StringView("ItemStats1p")), nArg2);
+    ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal3, StrGetStringByKey(blz::string_view("ItemStats1p")), nArg2);
     sub_000000014040D210(pArg1, &tLocal3);
-    sub_000000014040D210(pArg1, StrGetStringByKey(StringView("newline")));
+    sub_000000014040D210(pArg1, StrGetStringByKey(blz::string_view("newline")));
 }
 
 // 0x00000001408B2210
@@ -1458,9 +1427,9 @@ static void sub_00000001408B2210(unsigned char* pArg1, D2ItemsTxt* pArg2, int nA
         return;
     }
     Object_1408B2210_2 tLocal4;
-    ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal4, StrGetStringByKey(StringView("ItemStats1e")), nLocal1);
+    ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal4, StrGetStringByKey(blz::string_view("ItemStats1e")), nLocal1);
     sub_000000014040D210(pArg1, &tLocal4);
-    sub_000000014040D210(pArg1, StrGetStringByKey(StringView("newline")));
+    sub_000000014040D210(pArg1, StrGetStringByKey(blz::string_view("newline")));
 }
 
 // 0x00000001408B2310
@@ -1473,9 +1442,9 @@ static void sub_00000001408B2310(unsigned char* pArg1, D2ItemsTxt* pArg2, int nA
         return;
     }
     Object_1408B2310_2 tLocal4;
-    ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal4, StrGetStringByKey(StringView("ItemStats1f")), nLocal1);
+    ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal4, StrGetStringByKey(blz::string_view("ItemStats1f")), nLocal1);
     sub_000000014040D210(pArg1, &tLocal4);
-    sub_000000014040D210(pArg1, StrGetStringByKey(StringView("newline")));
+    sub_000000014040D210(pArg1, StrGetStringByKey(blz::string_view("newline")));
 }
 
 // 0x00000001408B2410
@@ -1572,7 +1541,7 @@ static void sub_00000001408B2870(unsigned char nArg1, void* pArg2, void* pArg3, 
     int nLocal1 = 0;
     int nLocal2 = 0;
     void* pLocal3 = 0;
-    void* pLocal4 = StrGetStringByKey(StringView("newline"));
+    void* pLocal4 = StrGetStringByKey(blz::string_view("newline"));
     void* pLocal5 = UnitGetControl(UnitGetControlIndex());
     Object_1408B2870_1 tLocal14;
     if (ITEMSIsA((UNIT*)pArg2, 38))
@@ -1622,7 +1591,7 @@ static void sub_00000001408B2870(unsigned char nArg1, void* pArg2, void* pArg3, 
         Object_1408B2870 tLocal13;
         if (nLocal1 == nLocal2)
         {
-            sub_000000014040D2A0(&tLocal13, StrGetStringByKey(StringView("ItemStats1n")));
+            sub_000000014040D2A0(&tLocal13, StrGetStringByKey(blz::string_view("ItemStats1n")));
             sub_0000000140406C30((char*)(&tLocal13), 0);
             pLocal3 = sub_0000000143776810(&tLocal13, (void*)"%d");
             sub_0000000140406D30((char*)pLocal3, nLocal7);
@@ -1630,7 +1599,7 @@ static void sub_00000001408B2870(unsigned char nArg1, void* pArg2, void* pArg3, 
         }
         else
         {
-            sub_000000014040D2A0(&tLocal13, StrGetStringByKey(StringView("strItemStatThrowDamageRange")));
+            sub_000000014040D2A0(&tLocal13, StrGetStringByKey(blz::string_view("strItemStatThrowDamageRange")));
             sub_0000000140406C30((char*)(&tLocal13), 0);
             pLocal3 = sub_0000000143776810(&tLocal13, (void*)"%d");
             sub_0000000140406D30((char*)pLocal3, nLocal7);
@@ -1647,7 +1616,7 @@ static void sub_00000001408B2870(unsigned char nArg1, void* pArg2, void* pArg3, 
     {
         sub_00000001408B24A0(pLocal5, pArg2, 23, 24, (Object_1408B24A0*)(&nLocal1), (Object_1408B24A0_1*)(&nLocal2), (Object_1408B24A0_2*)(&nLocal15));
         Object_1408B2870_2 tLocal17;
-        sub_000000014040D2A0(&tLocal17, StrGetStringByKey(StringView("ItemStats1m")));
+        sub_000000014040D2A0(&tLocal17, StrGetStringByKey(blz::string_view("ItemStats1m")));
         sub_0000000140406C30((char*)(&tLocal17), 0);
         pLocal3 = sub_0000000143776810(&tLocal17, (void*)"%d");
         if (nLocal15 && pLocal3)
@@ -1658,7 +1627,7 @@ static void sub_00000001408B2870(unsigned char nArg1, void* pArg2, void* pArg3, 
         sub_000000014040D210(pArg3, &tLocal14);
         sub_000000014040D210(pArg3, pLocal4);
         sub_00000001408B24A0(pLocal5, pArg2, 21, 22, (Object_1408B24A0*)(&nLocal1), (Object_1408B24A0_1*)(&nLocal2), (Object_1408B24A0_2*)(&nLocal15));
-        sub_000000014040D2A0(&tLocal18, StrGetStringByKey(StringView("ItemStats1l")));
+        sub_000000014040D2A0(&tLocal18, StrGetStringByKey(blz::string_view("ItemStats1l")));
         sub_0000000140406C30((char*)(&tLocal18), 0);
         pLocal3 = sub_0000000143776810(&tLocal18, (void*)"%d");
         if (nLocal15 && pLocal3)
@@ -1674,12 +1643,12 @@ static void sub_00000001408B2870(unsigned char nArg1, void* pArg2, void* pArg3, 
         if (ITEMS_CheckWeaponIfTwoHanded(pArg2))
         {
             sub_00000001408B24A0(pLocal5, pArg2, 23, 24, (Object_1408B24A0*)(&nLocal1), (Object_1408B24A0_1*)(&nLocal2), (Object_1408B24A0_2*)(&nLocal15));
-            sub_000000014040D2A0(&tLocal18, StrGetStringByKey(StringView("ItemStats1m")));
+            sub_000000014040D2A0(&tLocal18, StrGetStringByKey(blz::string_view("ItemStats1m")));
         }
         else
         {
             sub_00000001408B24A0(pLocal5, pArg2, 21, 22, (Object_1408B24A0*)(&nLocal1), (Object_1408B24A0_1*)(&nLocal2), (Object_1408B24A0_2*)(&nLocal15));
-            sub_000000014040D2A0(&tLocal18, StrGetStringByKey(StringView("ItemStats1l")));
+            sub_000000014040D2A0(&tLocal18, StrGetStringByKey(blz::string_view("ItemStats1l")));
         }
         nLocal2 = nLocal2 > nLocal1 + 1 ? nLocal2 : nLocal1 + 1;
         pLocal3 = sub_0000000143776810(&tLocal18, (void*)"%d");
@@ -1695,7 +1664,7 @@ static void sub_00000001408B2870(unsigned char nArg1, void* pArg2, void* pArg3, 
     {
         nLocal15 = sub_0000000140912A20(pArg2, 18, 0) || sub_0000000140912A20(pArg2, 17, 0) || sub_0000000140912A20(pArg2, 159, 0) || sub_0000000140912A20(pArg2, 160, 0);
         sub_00000001408B24A0(pLocal5, pArg2, 159, 160, (Object_1408B24A0*)(&nLocal1), (Object_1408B24A0_1*)(&nLocal2), (Object_1408B24A0_2*)(&nLocal15));
-        sub_000000014040D2A0(&tLocal18, StrGetStringByKey(StringView("strItemStatThrowDamageRange")));
+        sub_000000014040D2A0(&tLocal18, StrGetStringByKey(blz::string_view("strItemStatThrowDamageRange")));
         sub_0000000140406C30((char*)(&tLocal18), 0);
         pLocal3 = sub_0000000143776810(&tLocal18, (void*)"%d");
         if (nLocal15 && pLocal3)
@@ -1731,14 +1700,14 @@ static void sub_00000001408B3210(UNIT* pArg1, void* pArg2, D2ItemsTxt* pArg3)
     {
         void* pLocal7 = nullptr;
         Object_1408B3210_2 tLocal10;
-        sub_000000014040D2A0(&tLocal10, StrGetStringByKey(StringView("ItemStats1r")));
+        sub_000000014040D2A0(&tLocal10, StrGetStringByKey(blz::string_view("ItemStats1r")));
         pLocal7 = sub_0000000143776810(&tLocal10, (void*)"%d");
         if (nLocal1 > pArg3->n120 && pLocal7)
             sub_0000000140406D30((char*)pLocal7, 3);
         Object_1408B3210_4 tLocal11;
         ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal11, &tLocal10, nLocal1);
         sub_000000014040D210(pArg2, &tLocal11);
-        sub_000000014040D210(pArg2, StrGetStringByKey(StringView("newline")));
+        sub_000000014040D210(pArg2, StrGetStringByKey(blz::string_view("newline")));
     }
 }
 
@@ -1758,14 +1727,14 @@ static void sub_00000001408B3450(unsigned char nArg1, UNIT* pArg2, void* pArg3, 
             nLocal2 += SKILLS_GetMinPhysDamage(nArg1, pLocal4, 117, nLocal6, 1) >> 8;
             nLocal3 += SKILLS_GetMaxPhysDamage(nArg1, pLocal4, 117, nLocal6, 1) >> 8;
         }
-        ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal1, StrGetStringByKey(StringView("ItemStats1o")), nLocal2, nLocal3);
+        ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal1, StrGetStringByKey(blz::string_view("ItemStats1o")), nLocal2, nLocal3);
     }
     if (ITEMSIsA(pArg2, 15))
     {
-        ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal1, StrGetStringByKey(StringView("ModStre10k")), nLocal2, nLocal3);
+        ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal1, StrGetStringByKey(blz::string_view("ModStre10k")), nLocal2, nLocal3);
     }
     sub_000000014040D210(pArg3, &tLocal1);
-    sub_000000014040D210(pArg3, StrGetStringByKey(StringView("newline")));
+    sub_000000014040D210(pArg3, StrGetStringByKey(blz::string_view("newline")));
 }
 
 // 0x00000001408B36A0
@@ -1838,7 +1807,7 @@ static void sub_00000001408B36A0(void* pArg1, void* pArg2, void* pArg3, void* pA
             }
         }
         Object_1408B36A0 tLocal19;
-        sub_000000014040D2A0(&tLocal19, StrGetStringByKey(StringView("ItemStats1h")));
+        sub_000000014040D2A0(&tLocal19, StrGetStringByKey(blz::string_view("ItemStats1h")));
         pLocal1 = sub_0000000143776810(&tLocal19, (void*)"%d");
         if (nLocal5 && pLocal1)
         {
@@ -1846,7 +1815,7 @@ static void sub_00000001408B36A0(void* pArg1, void* pArg2, void* pArg3, void* pA
         }
         sub_00000001404C72F0(*(char(*)[0x400])&tLocal20, (char const*)(&tLocal19), nLocal4);
         sub_000000014040D210(pArg3, &tLocal20);
-        sub_000000014040D210(pArg3, StrGetStringByKey(StringView("newline")));
+        sub_000000014040D210(pArg3, StrGetStringByKey(blz::string_view("newline")));
         if (sub_0000000140A406E0(pArg2) && pLocal2)
         {
             sub_0000000140916380(pArg1, pArg2);
@@ -1892,10 +1861,10 @@ static void sub_00000001408B3B30(void* pArg1, UNIT* pArg2, void* pArg3, void* pA
             return;
         }
         Object_1408B3B30_2 tLocal8;
-        sub_000000014040D2A0(&tLocal8, StrGetStringByKey(StringView("ItemStats1hRange")));
+        sub_000000014040D2A0(&tLocal8, StrGetStringByKey(blz::string_view("ItemStats1hRange")));
         sub_00000001408B7DB0(&tLocal1, &tLocal8, nLocal5, nLocal4);
         sub_000000014040D210(pArg3, &tLocal1);
-        sub_000000014040D210(pArg3, StrGetStringByKey(StringView("newline")));
+        sub_000000014040D210(pArg3, StrGetStringByKey(blz::string_view("newline")));
     }
 }
 
@@ -1906,11 +1875,11 @@ static void sub_00000001408B3D90(UNIT* pArg1, void* pArg2, void* pArg3)
     {
         int nLocal1 = ITEMSGetMaxStack(pArg1);
         int nLocal2 = StatsGetCurrentStat(pArg1, 70, 0);
-        void* pLocal5 = StrGetStringByKey(StringView("ItemStats1i"));
+        void* pLocal5 = StrGetStringByKey(blz::string_view("ItemStats1i"));
         Object_1408B3D90_1 tLocal6;
         sub_0000000140381040(&tLocal6, pLocal5, nLocal2, nLocal1);
         sub_000000014040D210(pArg2, &tLocal6);
-        sub_000000014040D210(pArg2, StrGetStringByKey(StringView("newline")));
+        sub_000000014040D210(pArg2, StrGetStringByKey(blz::string_view("newline")));
     }
 }
 
@@ -1964,7 +1933,7 @@ static void* sub_00000001408B3EC0(void* pArg1, void* pArg2, void* pArg3)
     {
         sub_000000014040D210(pArg2, &tLocal9);
     }
-    return sub_000000014040D210(pArg2, StrGetStringByKey(StringView("newline")));
+    return sub_000000014040D210(pArg2, StrGetStringByKey(blz::string_view("newline")));
 }
 
 // 0x00000001408B4150
@@ -1973,8 +1942,8 @@ static void sub_00000001408B4150(unsigned char nArg1, void* pArg2, void* pArg3, 
     UNIT* pLocal1 = UnitGetControl(UnitGetControlIndex());
     if (!pArg2 || !pLocal1 || !pArg4 || !pArg4->nB4 || pArg4->nB6 == 0x1506)
         return;
-    void* pLocal4 = StrGetStringByKey(StringView("space"));
-    void* pLocal7 = StrGetStringByKey(StringView("newline"));
+    void* pLocal4 = StrGetStringByKey(blz::string_view("space"));
+    void* pLocal7 = StrGetStringByKey(blz::string_view("newline"));
     Object_1408B4150_3 tLocal8;
     Object_1408B4150_4 tLocal9;
     Registry_1409A3300 tLocal10;
@@ -2037,17 +2006,17 @@ static void sub_00000001408B4150(unsigned char nArg1, void* pArg2, void* pArg3, 
 static void* sub_00000001408B45C0(UNIT* item, void* pArg2)
 {
 #line 1031 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp"
-    D2_ASSERT(ITEMSIsA(item, ITEMTYPE_SOCKETFILLER_TYPE));
+    BC_ASSERT(ITEMSIsA(item, ITEMTYPE_SOCKETFILLER_TYPE));
     sub_00000001408DF8A0(item, (unsigned char*)pArg2, 0x400);
     sub_000000014040D210(pArg2, StrGetStringById(0x2B48));
-    return sub_000000014040D210(pArg2, StrGetStringByKey(StringView("newline")));
+    return sub_000000014040D210(pArg2, StrGetStringByKey(blz::string_view("newline")));
 }
 
 // 0x00000001408B4670
 static void* sub_00000001408B4670(void* pArg1)
 {
-    sub_000000014040D210(pArg1, StrGetStringByKey(StringView("Charmdes")));
-    return sub_000000014040D210(pArg1, StrGetStringByKey(StringView("newline")));
+    sub_000000014040D210(pArg1, StrGetStringByKey(blz::string_view("Charmdes")));
+    return sub_000000014040D210(pArg1, StrGetStringByKey(blz::string_view("newline")));
 }
 
 // 0x00000001408B46F0
@@ -2077,8 +2046,8 @@ static void sub_00000001408B46F0(UNIT* pArg1, void* pArg2, void* pArg3)
                             nLocal3 = 1;
                             sub_000000014040D210(pArg2, StrGetStringById(0x501A));
                         }
-                        void* pLocal10 = StrGetStringByKey(StringView((const char*)((const char*)((const char*)((const char*)(&pLocal7->n20))))));
-                        if (pLocal10 == StrGetStringByKey(StringView("strMissingString")))
+                        void* pLocal10 = StrGetStringByKey(blz::string_view((const char*)((const char*)((const char*)((const char*)(&pLocal7->n20))))));
+                        if (pLocal10 == StrGetStringByKey(blz::string_view("strMissingString")))
                         {
                             Registry_1409A3300_inB46F0 tLocal13;
                             sub_00000001408B7E30((Registry_1409A3300*)(&tLocal13), &pLocal7->n20);
@@ -2094,7 +2063,7 @@ static void sub_00000001408B46F0(UNIT* pArg1, void* pArg2, void* pArg3)
         if (nLocal3)
         {
             sub_000000014040D210(pArg2, StrGetStringById(0x501A));
-            sub_000000014040D210(pArg2, StrGetStringByKey(StringView("newline")));
+            sub_000000014040D210(pArg2, StrGetStringByKey(blz::string_view("newline")));
         }
     }
 }
@@ -2116,7 +2085,7 @@ static void* sub_00000001408B4A10(char* pArg1, int nArg2)
     if (!pArg1[0])
         return pArg1;
     Object_1408B4A10_1 tLocal3;
-    sub_00000001408B7E60(&tLocal3, StrGetStringByKey(StringView("colorcode")));
+    sub_00000001408B7E60(&tLocal3, StrGetStringByKey(blz::string_view("colorcode")));
     char cLocal4 = (char)(nArg2 + 48);
     int nLocal5;
     ((int(*)(void*, void*, ...))sub_000000014040CFF0)(&nLocal5, (void*)"%c", cLocal4);
@@ -2136,12 +2105,12 @@ static void sub_00000001408B4B10(void* pArg1, void* pArg2, void* pArg3)
     Object_1408B4B10_5* pLocal1 = (Object_1408B4B10_5*)ItemGetChronicleData(pArg2);
     if (pLocal1)
     {
-        void* pLocal4 = StrGetStringByKey(StringView("newline"));
-        void* pLocal7 = StrGetStringByKey(StringView("KeyComma"));
-        void* pLocal10 = StrGetStringByKey(StringView("space"));
+        void* pLocal4 = StrGetStringByKey(blz::string_view("newline"));
+        void* pLocal7 = StrGetStringByKey(blz::string_view("KeyComma"));
+        void* pLocal10 = StrGetStringByKey(blz::string_view("space"));
         if (!sub_0000000143C5C740())
         {
-            sub_00000001408B7E00(pArg1, StrGetStringByKey(StringView("ChronicleEligibilityNotice")));
+            sub_00000001408B7E00(pArg1, StrGetStringByKey(blz::string_view("ChronicleEligibilityNotice")));
             sub_00000001408B7E00(pArg1, pLocal4);
             return;
         }
@@ -2195,7 +2164,7 @@ static void sub_00000001408B4B10(void* pArg1, void* pArg2, void* pArg3)
         }
         if (nLocal14 > 0)
         {
-            sub_00000001408B7E00(pArg1, StrGetStringByKey(StringView("ChronicleEligibilityNotice")));
+            sub_00000001408B7E00(pArg1, StrGetStringByKey(blz::string_view("ChronicleEligibilityNotice")));
             sub_00000001408B7E00(pArg1, pLocal4);
         }
     }
@@ -2275,7 +2244,7 @@ void* sub_00000001408B5030(void* pArg1, void* pArg2, void* pArg3, void* pArg4, v
     __stosb((unsigned char*)aLocal22, 0, 1024);
     Object_1408B5030_1 tLocal23;
     __stosb((unsigned char*)(&tLocal23), 0, 532);
-    void* pLocal24 = StrGetStringByKey(StringView("newline"));
+    void* pLocal24 = StrGetStringByKey(blz::string_view("newline"));
     void* pLocal25 = pArg2;
     if ((UnitGetType((UNIT*)pLocal25) == 1 && !MonsterIsHireable((UNIT*)pLocal25)) || StatsGetState((UNIT*)pLocal25, 186))
     {
@@ -2314,13 +2283,13 @@ void* sub_00000001408B5030(void* pArg1, void* pArg2, void* pArg3, void* pArg4, v
         {
             int nLocal35 = sub_00000001409F8A90((UNIT*)pArg3);
 #line 1366 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp"
-            if (BC_VERIFY_VALUE_WITH(nLocal35 >= 0 && nLocal35 < 7, "beltType >= 0 && beltType < NUM_PANELBELTS", "\"Unknown belt type %s\"", sub_0000000140558090, "Unknown belt type %s", &nLocal35))
+            if (BC_VERIFY_WITH(nLocal35 >= 0 && nLocal35 < 7, "beltType >= 0 && beltType < NUM_PANELBELTS", "\"Unknown belt type %s\"", sub_0000000140558090, "Unknown belt type %s", &nLocal35))
             {
                 int nLocal36 = ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal27, nLocal35);
                 int nLocal37 = nLocal36 - ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal27, 2);
                 if (nLocal37)
                 {
-                    sub_00000001404C72F0(*(char(*)[0x400])aLocal8, (char const*)StrGetStringByKey(StringView("BeltStorageModifierInfo")), nLocal37);
+                    sub_00000001404C72F0(*(char(*)[0x400])aLocal8, (char const*)StrGetStringByKey(blz::string_view("BeltStorageModifierInfo")), nLocal37);
                     sub_000000014040D210(aLocal8, pLocal24);
                 }
             }

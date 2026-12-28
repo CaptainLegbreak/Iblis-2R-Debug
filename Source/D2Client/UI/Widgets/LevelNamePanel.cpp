@@ -3,26 +3,13 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <intrin.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001406088E0(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE_sub_0000000140558430(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140558430(&site, message); }() && (__debugbreak(), 0))))
 
-struct D2AssertSite;
 struct Interface_143F76A00;
 struct Interface_143F76A00_1;
 struct Object_140381DA0;
@@ -189,10 +176,10 @@ void sub_0000000143F76920(LevelNamePanel* pThis)
     sub_00000001415B01F0(pThis);
     pThis->m_textWidget = sub_00000001406994F0(pThis, (void*)"NameText");
 #line 32 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LevelNamePanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pThis->m_textWidget, "m_textWidget", "LevelNamePanel requires a NameText child");
+    BC_ASSERT_MESSAGE(pThis->m_textWidget, "m_textWidget", sub_00000001406088E0, "LevelNamePanel requires a NameText child");
     pThis->m_desecratedTextWidget = sub_00000001406994F0(pThis, (void*)"DesecratedText");
 #line 35 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LevelNamePanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE_sub_0000000140558430(pThis->m_desecratedTextWidget, "m_desecratedTextWidget", "LevelNamePanel requires a DesecratedText child");
+    BC_ASSERT_MESSAGE(pThis->m_desecratedTextWidget, "m_desecratedTextWidget", sub_0000000140558430, "LevelNamePanel requires a DesecratedText child");
     void* pLocal1 = (void*)TIME_GetNanoseconds();
     pThis->p1A8 = pLocal1;
 }
@@ -245,7 +232,7 @@ void sub_0000000143F76A00(LevelNamePanel* pThis)
                     void* pLocal10 = &((Object_143F76A00_4*)DATATBLS_GetLevelsTxtRecord(nLocal9, nLocal1))->n14D;
                     void* pLocal11 = pThis->m_textWidget;
                     Object_143F76A00_5 tLocal12;
-                    sub_0000000140384160((Object_140384160*)((StringView*)(&tLocal12)), StrGetStringByKey(StringView((const char*)pLocal10)));
+                    sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal12)), StrGetStringByKey(blz::string_view((const char*)pLocal10)));
                     sub_00000001415D8460((Object_1415D8460_1*)pLocal11, &tLocal12);
                 }
                 ((Interface_143F76A00_1*)pThis->m_textWidget)->vf9(1);
@@ -254,7 +241,7 @@ void sub_0000000143F76A00(LevelNamePanel* pThis)
                 {
                     void* pLocal13 = pThis->m_desecratedTextWidget;
                     Object_143F76A00_6 tLocal14;
-                    sub_0000000140384160((Object_140384160*)((StringView*)(&tLocal14)), StrGetStringByKey(StringView("EnteringDesecratedLevelNotification")));
+                    sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal14)), StrGetStringByKey(blz::string_view("EnteringDesecratedLevelNotification")));
                     sub_00000001415D8460((Object_1415D8460_1*)pLocal13, &tLocal14);
                     ((Interface_143F76A00*)pThis->m_desecratedTextWidget)->vf9(1);
                     ((Interface_143F76A00*)pThis->m_desecratedTextWidget)->vf10(1);

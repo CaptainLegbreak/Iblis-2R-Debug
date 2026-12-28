@@ -7,14 +7,10 @@
 #include <intrin.h>
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2Client/DebugPrivate.h"
 
-#define BC_VERIFY_VALUE(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 #define WIDEN2(x) L##x
 #define WIDEN(x) WIDEN2(x)
 #define STL_REPORT(message, function) \
@@ -651,7 +647,6 @@ struct Static_140678020;
 struct Static_14299D430;
 struct Unk_1411BA7E0;
 struct Values_140672460;
-struct VerifySite;
 struct sub_0000000140379C10_Arg;
 struct sub_0000000140383FB0_Arg;
 struct sub_00000001403FBAB0_Arg;
@@ -4034,15 +4029,6 @@ struct Unk_1411BA7E0
 {
     const void* pVtable;                    // 0x00
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000140379C10_Arg
 {
     sub_0000000140379C10_Arg(void*);   // 0x0000000140379C10
@@ -4972,7 +4958,7 @@ void* sub_000000014065F740(unsigned char nArg1, int nArg2, int nArg3)
         void* pLocal2 = sub_00000001406710B0(pLocal1->p18, pLocal1->p20);
         Object_14065F740_1* pLocal3 = (Object_14065F740_1*)(&pLocal2);
 #line 471 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugPanel.cpp"
-        if (BC_VERIFY_VALUE(nArg2 >= 0 && (long long)nArg2 < pLocal3->n00, "index >= 0 && index < suffixCount"))
+        if (BC_VERIFY_TEXT(nArg2 >= 0 && (long long)nArg2 < pLocal3->n00, "index >= 0 && index < suffixCount"))
         {
             return sub_00000001406723A0(((Object_14065F740_2*)sub_000000014095E160(nArg1))->p18, &((Object_14065F740_3*)((long long)nArg2))->n00);
         }
@@ -4983,7 +4969,7 @@ void* sub_000000014065F740(unsigned char nArg1, int nArg2, int nArg3)
         void* pLocal4 = sub_00000001406710B0(pLocal1->p20, pLocal1->p28);
         Object_14065F740_4* pLocal5 = (Object_14065F740_4*)(&pLocal4);
 #line 475 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugPanel.cpp"
-        if (BC_VERIFY_VALUE(nArg2 >= 0 && (long long)nArg2 < pLocal5->n00, "index >= 0 && index < prefixCount"))
+        if (BC_VERIFY_TEXT(nArg2 >= 0 && (long long)nArg2 < pLocal5->n00, "index >= 0 && index < prefixCount"))
         {
             return sub_00000001406723A0(((Object_14065F740_2*)sub_000000014095E160(nArg1))->p20, &((Object_14065F740_3*)((long long)nArg2))->n00);
         }
@@ -4998,7 +4984,7 @@ void* sub_000000014065F740(unsigned char nArg1, int nArg2, int nArg3)
         void* pLocal10 = sub_00000001406710B0(pLocal9, pLocal8);
         Object_14065F740_5* pLocal11 = (Object_14065F740_5*)(&pLocal10);
 #line 479 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugPanel.cpp"
-        if (BC_VERIFY_VALUE(nArg2 >= 0 && (long long)nArg2 < pLocal11->n00, "index >= 0 && index < autoCount"))
+        if (BC_VERIFY_TEXT(nArg2 >= 0 && (long long)nArg2 < pLocal11->n00, "index >= 0 && index < autoCount"))
         {
             return sub_00000001406723A0(((Object_14065F740_2*)sub_000000014095E160(nArg1))->p28, &((Object_14065F740_3*)((long long)nArg2))->n00);
         }

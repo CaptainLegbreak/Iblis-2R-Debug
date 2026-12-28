@@ -2,24 +2,16 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 23 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2R/Records.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140891EC0(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_0000000140891FF0(&site, message); }() && (__debugbreak(), 0))))
 
 struct Buffer;
 struct D2InventoryStrc;
@@ -755,7 +747,7 @@ extern void* g_0000000145C83470;   // 0x0000000145C83470
 void* sub_000000014088D930()
 {
 #line 38 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("FocusableWidget")[0] == '\0' || sub_00000001415A73B0((void*)"FocusableWidget"), "(\"FocusableWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"FocusableWidget\")", "TypeDesc for base type '" "FocusableWidget" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("FocusableWidget")[0] == '\0' || sub_00000001415A73B0((void*)"FocusableWidget"), "(\"FocusableWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"FocusableWidget\")", "\"TypeDesc for base type '\" \"FocusableWidget\" \"' not found! Check the registration order?\"", sub_0000000140891EC0, "TypeDesc for base type '" "FocusableWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "cellSize", 4, 1464, TYPE_OF("IntPoint"), 8, -1, -1 },
         { "gemSocketFilename", TYPE_NONE(3), 1408, nullptr, 40, -1, -1 },
@@ -786,7 +778,7 @@ void* sub_000000014088DBF0(Object_14088DBF0* pArg1)
     {
         activeUnit = UnitGetFromId(pArg1->n5C4, pArg1->n5C8);
 #line 378 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemWidget.cpp"
-        D2_ASSERT_MESSAGE(activeUnit, "Active unit lookup failed. Seems the values to lookup the unit were not cleared but the unit was removed.");
+        BC_ASSERT_MESSAGE(activeUnit, "activeUnit", sub_0000000140891FF0, "Active unit lookup failed. Seems the values to lookup the unit were not cleared but the unit was removed.");
     }
     return activeUnit;
 }
@@ -877,7 +869,7 @@ void sub_000000014088DF50(InventoryItemWidget* pThis)
             {
                 StringView_1406013D0 tLocal4;
                 unsigned char nLocal5;
-                ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal4, (void const*)StrGetStringByKey(StringView("itemLinkTooltipController")), (unsigned long long)sub_0000000140335370(&nLocal5));
+                ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal4, (void const*)StrGetStringByKey(blz::string_view("itemLinkTooltipController")), (unsigned long long)sub_0000000140335370(&nLocal5));
                 sub_00000001415DE3C0(pLocal1, 0, (StringView_1406013D0 const*)(&tLocal4));
                 ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal4));
             }
@@ -1057,7 +1049,7 @@ unsigned char sub_000000014088EAF0(InventoryItemWidget* pThis)
             }
             unsigned char nLocal14;
             void* pLocal13 = sub_0000000140335370(&nLocal14);
-            void* pLocal15 = StrGetStringByKey(StringView("colorcode"));
+            void* pLocal15 = StrGetStringByKey(blz::string_view("colorcode"));
             Object_14088EAF0_5 tLocal16;
             ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal16, pLocal15, (unsigned long long)pLocal13);
             unsigned long long nLocal17 = (unsigned long long)(&((Object_14088EAF0_6*)sub_000000014033EFC0(&tLocal16))->n01);
@@ -1140,13 +1132,13 @@ void* sub_000000014088F0B0(InventoryItemWidget* pThis, void* pArg2)
         {
             if (sub_000000014054F1D0(pLocal5, 0))
             {
-                sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(StringView("ControllerPromptItemEquipOnHireling")));
+                sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(blz::string_view("ControllerPromptItemEquipOnHireling")));
             }
             else
             {
                 if (sub_000000014054D270(pLocal5))
                 {
-                    sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(StringView("ControllerPromptItemEquipOnSelf")));
+                    sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(blz::string_view("ControllerPromptItemEquipOnSelf")));
                 }
             }
         }
@@ -1156,18 +1148,18 @@ void* sub_000000014088F0B0(InventoryItemWidget* pThis, void* pArg2)
             {
                 if (ITEMS_IsNotQuestItem((UNIT*)pLocal5))
                 {
-                    sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(StringView("NPCSellItems")));
+                    sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(blz::string_view("NPCSellItems")));
                 }
             }
             else
             {
                 if (sub_00000001404032B0(13) && sub_0000000140698380())
                 {
-                    sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(StringView("ControllerPromptItemPickUpFromInventory")));
+                    sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(blz::string_view("ControllerPromptItemPickUpFromInventory")));
                 }
                 else
                 {
-                    sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(StringView("ControllerPromptItemPlaceInInventory")));
+                    sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(blz::string_view("ControllerPromptItemPlaceInInventory")));
                 }
             }
         }
@@ -1176,7 +1168,7 @@ void* sub_000000014088F0B0(InventoryItemWidget* pThis, void* pArg2)
     {
         if (pLocal4 && !sub_00000001406509C0(pLocal4))
         {
-            sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(StringView("ControllerPromptItemPickUpFromInventory")));
+            sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(blz::string_view("ControllerPromptItemPickUpFromInventory")));
             void* pLocal6 = 0;
             if (sub_0000000140536D40() == 5)
             {
@@ -1185,7 +1177,7 @@ void* sub_000000014088F0B0(InventoryItemWidget* pThis, void* pArg2)
                 {
                     Object_14088F0B0_1 tLocal8 = {};
                     sub_00000001404CE460(pLocal7, &tLocal8);
-                    sub_00000001404109E0(&tLocal1, StrGetStringByKey(StringView("ControllerPromptSpellUse")), &tLocal8);
+                    sub_00000001404109E0(&tLocal1, StrGetStringByKey(blz::string_view("ControllerPromptSpellUse")), &tLocal8);
                 }
                 else
                 {
@@ -1196,7 +1188,7 @@ void* sub_000000014088F0B0(InventoryItemWidget* pThis, void* pArg2)
             {
                 if (sub_00000001404032B0(11) && !nLocal3)
                 {
-                    sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(StringView("NPCPurchaseItems")));
+                    sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(blz::string_view("NPCPurchaseItems")));
                 }
                 else
                 {
@@ -1214,19 +1206,19 @@ void* sub_000000014088F0B0(InventoryItemWidget* pThis, void* pArg2)
                     {
                         if (!nLocal2 && sub_000000014054F1D0(pLocal4, 0))
                         {
-                            pLocal6 = StrGetStringByKey(StringView("ControllerPromptItemEquipOnHireling"));
+                            pLocal6 = StrGetStringByKey(blz::string_view("ControllerPromptItemEquipOnHireling"));
                         }
                         else
                         {
                             if (!nLocal2 && sub_000000014054D270(pLocal4))
                             {
-                                pLocal6 = StrGetStringByKey(StringView("ControllerPromptItemEquipOnSelf"));
+                                pLocal6 = StrGetStringByKey(blz::string_view("ControllerPromptItemEquipOnSelf"));
                             }
                             else
                             {
                                 if ((sub_00000001404032B0(30) || sub_000000014054FF40()) && sub_000000014054FCF0((UNIT*)pLocal4))
                                 {
-                                    pLocal6 = StrGetStringByKey(StringView("ControllerPromptUseOnHireling"));
+                                    pLocal6 = StrGetStringByKey(blz::string_view("ControllerPromptUseOnHireling"));
                                 }
                                 else
                                 {
@@ -1237,17 +1229,17 @@ void* sub_000000014088F0B0(InventoryItemWidget* pThis, void* pArg2)
                                         D2ItemsTxt* pLocal11 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal10, nLocal9);
                                         if (pLocal11 && pLocal11->n80 == 0x20646B62)
                                         {
-                                            pLocal6 = StrGetStringByKey(StringView("ControllerPromptItemRead"));
+                                            pLocal6 = StrGetStringByKey(blz::string_view("ControllerPromptItemRead"));
                                         }
                                         else
                                         {
                                             if (pLocal11 && pLocal11->n80 == 0x20786F62)
                                             {
-                                                pLocal6 = StrGetStringByKey(StringView("ControllerPromptItemOpen"));
+                                                pLocal6 = StrGetStringByKey(blz::string_view("ControllerPromptItemOpen"));
                                             }
                                             else
                                             {
-                                                pLocal6 = StrGetStringByKey(StringView("ControllerPromptItemUse"));
+                                                pLocal6 = StrGetStringByKey(blz::string_view("ControllerPromptItemUse"));
                                             }
                                         }
                                     }
@@ -1255,7 +1247,7 @@ void* sub_000000014088F0B0(InventoryItemWidget* pThis, void* pArg2)
                                     {
                                         if (sub_0000000140550B90(pLocal4) && nLocal2)
                                         {
-                                            pLocal6 = StrGetStringByKey(StringView("ControllerPromptItemUnequip"));
+                                            pLocal6 = StrGetStringByKey(blz::string_view("ControllerPromptItemUnequip"));
                                         }
                                     }
                                 }
@@ -1266,7 +1258,7 @@ void* sub_000000014088F0B0(InventoryItemWidget* pThis, void* pArg2)
             }
             if (pLocal6)
             {
-                sub_000000014033DA40(&tLocal1, StrGetStringByKey(StringView("ControllerPromptHoldFormatString")), pLocal6);
+                sub_000000014033DA40(&tLocal1, StrGetStringByKey(blz::string_view("ControllerPromptHoldFormatString")), pLocal6);
             }
         }
     }
@@ -1275,16 +1267,11 @@ void* sub_000000014088F0B0(InventoryItemWidget* pThis, void* pArg2)
     return pArg2;
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140516440(&site, message); }() && (__debugbreak(), 0))))
 // 0x000000014088F7E0
 void* sub_000000014088F7E0(InventoryItemWidget* pThis, UNIT* pArg2)
 {
 #line 807 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(!GetItemInCursor() || sub_0000000140698380(), "!InventoryItemManager::GetItemInCursor() || ImbueItemsPanel::GetImbueItem()", "Performing an item action shortcut in an unexpected state.");
+    BC_ASSERT_MESSAGE(!GetItemInCursor() || sub_0000000140698380(), "!InventoryItemManager::GetItemInCursor() || ImbueItemsPanel::GetImbueItem()", sub_0000000140516440, "Performing an item action shortcut in an unexpected state.");
     unsigned char nLocal1 = 0;
     if (pArg2 && !sub_00000001406509C0(pArg2))
     {
@@ -1326,11 +1313,6 @@ void* sub_000000014088F7E0(InventoryItemWidget* pThis, UNIT* pArg2)
     if (!nLocal1)
         return SOUNDINST_PlaySound(3, nullptr, 0, 0, 0);
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140891EC0(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x000000014088FA20
 void* sub_000000014088FA20(InventoryItemWidget* pThis, void* pArg2)
@@ -1347,18 +1329,18 @@ void* sub_000000014088FA20(InventoryItemWidget* pThis, void* pArg2)
     {
         if (bLocal6)
         {
-            sub_0000000140387B90(&tLocal1, StrGetStringByKey(StringView("ControllerPromptItemDropOnGround")));
+            sub_0000000140387B90(&tLocal1, StrGetStringByKey(blz::string_view("ControllerPromptItemDropOnGround")));
             void* pLocal10 = nullptr;
             if (sub_00000001404032B0(13))
             {
                 UNIT* pLocal11 = (UNIT*)sub_0000000140698380();
                 if (sub_00000001406983C0(pLocal7) && !pLocal11)
                 {
-                    pLocal10 = StrGetStringByKey(StringView("ControllerPromptItemMoveToImbue"));
+                    pLocal10 = StrGetStringByKey(blz::string_view("ControllerPromptItemMoveToImbue"));
                 }
                 else if (sub_0000000140550B90(pLocal7) && pLocal7 == pLocal11)
                 {
-                    pLocal10 = StrGetStringByKey(StringView("ControllerPromptItemMoveToInventory"));
+                    pLocal10 = StrGetStringByKey(blz::string_view("ControllerPromptItemMoveToInventory"));
                 }
                 if (pLocal11)
                     sub_00000001403965F0(&tLocal1);
@@ -1367,29 +1349,29 @@ void* sub_000000014088FA20(InventoryItemWidget* pThis, void* pArg2)
             {
                 if (ITEMS_IsNotQuestItem(pLocal7) && UnitGetMode((UNIT const*)pLocal7) != 2)
                 {
-                    pLocal10 = StrGetStringByKey(StringView("NPCSellItems"));
+                    pLocal10 = StrGetStringByKey(blz::string_view("NPCSellItems"));
                 }
             }
             else if (sub_00000001404032B0(25))
             {
                 if (sub_0000000140551010(pLocal7))
                 {
-                    pLocal10 = StrGetStringByKey(StringView("ControllerPromptItemMoveToHoradricCube"));
+                    pLocal10 = StrGetStringByKey(blz::string_view("ControllerPromptItemMoveToHoradricCube"));
                 }
                 else if (sub_0000000140550B90(pLocal7) && !nLocal2)
                 {
-                    pLocal10 = StrGetStringByKey(StringView("ControllerPromptItemMoveToInventory"));
+                    pLocal10 = StrGetStringByKey(blz::string_view("ControllerPromptItemMoveToInventory"));
                 }
             }
             else if (sub_00000001404032B0(24))
             {
                 if (sub_0000000140746560() && !bLocal5 && sub_0000000140551010(pLocal7))
                 {
-                    pLocal10 = StrGetStringByKey(StringView("ControllerPromptItemMoveToHoradricCube"));
+                    pLocal10 = StrGetStringByKey(blz::string_view("ControllerPromptItemMoveToHoradricCube"));
                 }
                 else if (sub_0000000140550B90(pLocal7) && !nLocal2)
                 {
-                    void* pLocal26 = StrGetStringByKey(StringView("ControllerPromptItemMoveToInventory"));
+                    void* pLocal26 = StrGetStringByKey(blz::string_view("ControllerPromptItemMoveToInventory"));
                     if (!bLocal5)
                         pLocal10 = pLocal26;
                     else
@@ -1403,12 +1385,12 @@ void* sub_000000014088FA20(InventoryItemWidget* pThis, void* pArg2)
                     {
                         if (!sub_0000000140552540(*(int*)sub_0000000140562960(&tLocal27)))
                         {
-                            pLocal10 = StrGetStringByKey(StringView("ControllerPromptItemMoveToSharedStash"));
+                            pLocal10 = StrGetStringByKey(blz::string_view("ControllerPromptItemMoveToSharedStash"));
                         }
                     }
                     else
                     {
-                        pLocal10 = StrGetStringByKey(StringView("ControllerPromptItemMoveToPrivateStash"));
+                        pLocal10 = StrGetStringByKey(blz::string_view("ControllerPromptItemMoveToPrivateStash"));
                     }
                     sub_000000014055D6A0(&tLocal27);
                 }
@@ -1417,15 +1399,15 @@ void* sub_000000014088FA20(InventoryItemWidget* pThis, void* pArg2)
                 sub_00000001403965F0(&tLocal1);
             else if (sub_0000000140892310(pThis) && sub_0000000140551C50(pLocal7))
             {
-                pLocal10 = StrGetStringByKey(StringView("ControllerPromptItemMoveToBelt"));
+                pLocal10 = StrGetStringByKey(blz::string_view("ControllerPromptItemMoveToBelt"));
             }
             else if (sub_0000000140892290(pThis) && sub_0000000140550B90(pLocal7))
             {
-                pLocal10 = StrGetStringByKey(StringView("ControllerPromptItemMoveToInventory"));
+                pLocal10 = StrGetStringByKey(blz::string_view("ControllerPromptItemMoveToInventory"));
             }
             if (pLocal10)
             {
-                sub_000000014033DA40(&tLocal1, StrGetStringByKey(StringView("ControllerPromptHoldFormatString")), pLocal10);
+                sub_000000014033DA40(&tLocal1, StrGetStringByKey(blz::string_view("ControllerPromptHoldFormatString")), pLocal10);
             }
         }
         else if (sub_00000001404032B0(11) && ITEMS_IsNotQuestItem(pLocal7))
@@ -1438,8 +1420,8 @@ void* sub_000000014088FA20(InventoryItemWidget* pThis, void* pArg2)
             bool bLocal43;
             if (pLocal40 && pLocal40->bBuyStack && (nLocal41 = (short)sub_00000001404B9340(), (bLocal43 = sub_000000014036AEC0(), (nLocal42 = UnitGetGameVersion((UNIT const*)pLocal7), sub_0000000140A72B50(nLocal42, bLocal43, nLocal41, pLocal7)))))
             {
-                void* pLocal46 = StrGetStringByKey(StringView("NPCBulkBuy"));
-                void* pLocal49 = StrGetStringByKey(StringView("ControllerPromptHoldFormatStringStandalone"));
+                void* pLocal46 = StrGetStringByKey(blz::string_view("NPCBulkBuy"));
+                void* pLocal49 = StrGetStringByKey(blz::string_view("ControllerPromptHoldFormatStringStandalone"));
                 sub_00000001404109E0(&tLocal1, pLocal49, pLocal46);
             }
         }
@@ -1592,7 +1574,7 @@ void* sub_0000000140890770(InventoryItemWidget* pThis, void* pArg2)
         {
             if (!nLocal4 && sub_00000001405510D0(pLocal6))
             {
-                sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(StringView("ControllerPromptItemMoveToAdvancedStash")));
+                sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(blz::string_view("ControllerPromptItemMoveToAdvancedStash")));
             }
             else
             {
@@ -1601,12 +1583,12 @@ void* sub_0000000140890770(InventoryItemWidget* pThis, void* pArg2)
                     unsigned char nLocal8 = (unsigned char)sub_0000000140C6BB50((Object_140C6BB50*)pLocal6);
                     if (nLocal8 > 0)
                     {
-                        sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(StringView("ControllerPromptItemMoveToHoradricCube")));
+                        sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(blz::string_view("ControllerPromptItemMoveToHoradricCube")));
                         if (nLocal8 > 1)
                         {
                             unsigned char nLocal9 = sub_0000000140892660();
                             unsigned char nLocal10 = ((Object_140890770_2*)sub_0000000140892460(&nLocal9, &nLocal8))->n00;
-                            sub_00000001404109E0(&tLocal7, StrGetStringByKey(StringView("ControllerPromptItemBulkMove")), nLocal10);
+                            sub_00000001404109E0(&tLocal7, StrGetStringByKey(blz::string_view("ControllerPromptItemBulkMove")), nLocal10);
                         }
                     }
                 }
@@ -1615,7 +1597,7 @@ void* sub_0000000140890770(InventoryItemWidget* pThis, void* pArg2)
         if (!sub_00000001403975D0(&tLocal7))
         {
             void* pLocal11 = c_str(&tLocal7);
-            void* pLocal12 = StrGetStringByKey(StringView("ControllerPromptHoldFormatString"));
+            void* pLocal12 = StrGetStringByKey(blz::string_view("ControllerPromptHoldFormatString"));
             sub_000000014033DA40(&tLocal1, pLocal12, pLocal11);
         }
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal7));

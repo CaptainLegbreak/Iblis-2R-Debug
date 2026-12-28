@@ -4,16 +4,12 @@
 // iblis: std:c++17
 #include <cstring>
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "Fog/NarrowCast.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnRand.h"
 #include "D2Client/UnitPrivate.h"
 
-#define BC_VERIFY(expr) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
@@ -69,7 +65,6 @@ struct Object_14065A090;
 struct Object_14065A090_2;
 struct Object_1409F84E0;
 struct Unit;
-struct VerifySite;
 
 
 typedef void* (*Fn_140656E70)(void*, int, int);
@@ -467,15 +462,6 @@ struct Object_14065A090_2
 {
     char _unk0x00[0xE9];
     unsigned char anE9[1];                  // 0xE9
-};
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
 };
 class bc
 {
@@ -986,7 +972,7 @@ static void OBJECT_UpdateObjectFrame(UNIT* pArg1, float fArg2)
 static void sub_0000000140658360(Object_140657D50* ptUnit, float fArg2)
 {
 #line 492 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp"
-    D2_ASSERT(ptUnit);
+    BC_ASSERT(ptUnit);
     Object_140658360* pLocal1 = *((Object_140657D50_in58360*)ptUnit)->p10;
     int nLocal2 = (*((Object_140657D50_in58360*)ptUnit)->p10)->an98[(unsigned long long)((Object_140657D50_in58360*)ptUnit)->n0C];
     if (nLocal2 <= 256)

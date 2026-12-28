@@ -5,25 +5,16 @@
 #include <cstring>
 #include "D2R/Records.h"
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
 #include "D2Game/Damage.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/SkillsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 #define UnitGetId(hUnit) UnitGetIdEx(hUnit, __FILE__, __LINE__)
-#define D2_ASSERT_CASTS(expr, msg) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #msg, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_0000000140DE9FB0(&site, msg, nSkillId, nStartingSize, nMaxCasts); }() && (__debugbreak(), 0))))
 
 struct D2ArcAttackStrc;
-struct D2AssertSite;
 struct D2BloodOathStrc;
 struct D2DynamicPathStrc;
 struct D2Function_140DE3A60;
@@ -592,7 +583,7 @@ int sub_0000000140DDDF10(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         return 0;
     int nLocal2 = sub_0000000140DEA920(pArg1->gameVersion, pArg2, nArg3, nArg4, (short*)((unsigned char*)&pLocal1->wSrvMissileEx));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
-    D2_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->gameVersion), "eMissile >= 0 && eMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+    BC_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->gameVersion), "eMissile >= 0 && eMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
     if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 0;
     UNITS_SetUnitFlag40(pArg2, 1);
@@ -701,7 +692,7 @@ int sub_0000000140DDE5E0(D2GameStrc* ptGame, UNIT* pArg2, int nArg3, int nArg4)
         return 0;
     int nMissile = SKILLS_GetProgressiveSkillMissileId(pArg2, nArg3);
 #line 197 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
-    D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion));
+    BC_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion));
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ptGame->gameVersion))
         return 0;
     int nLocal2 = sub_0000000140B01F60(ptGame->gameVersion, nMissile, nArg4);
@@ -948,11 +939,11 @@ int sub_0000000140DDF8B0(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTar
 int sub_0000000140DDFAB0(Object_140DDFAB0_1* ptGame, int nArg2, D2UnitStrc* hUnit, UNIT* pArg4, Object_140DDFAB0* ptData, int nArg6)
 {
 #line 1086 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit)
         return 0;
 #line 1091 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
-    D2_ASSERT(ptData);
+    BC_ASSERT(ptData);
     if (!ptData)
         return 0;
     Object_140DDFAB0* pLocal1 = ptData;
@@ -961,7 +952,7 @@ int sub_0000000140DDFAB0(Object_140DDFAB0_1* ptGame, int nArg2, D2UnitStrc* hUni
     if (!ptSkill)
         return 0;
 #line 1106 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
-    D2_ASSERT(ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion));
     if (ptSkill->wAuraState < 0 || ptSkill->wAuraState >= DataTablesGetNumStates(ptGame->gameVersion))
         return 0;
     D2StatListStrc* pLocal3 = STATLIST_GetStatListFromUnitAndState(hUnit, ptSkill->wAuraState);
@@ -1089,7 +1080,7 @@ int sub_0000000140DE0460(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         return 0;
     int nLocal2 = SKILLS_GetProgressiveSkillMissileId(pArg2, nArg3);
 #line 1189 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
-    D2_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+    BC_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
     if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 0;
     int nLocal3;
@@ -1141,7 +1132,7 @@ int sub_0000000140DE0780(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     if (!pLocal2)
         return 0;
 #line 712 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
-    D2_ASSERT_TEXT(pLocal1->wAuraState >= 0 && pLocal1->wAuraState < DataTablesGetNumStates(pArg1->gameVersion), "ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion)");
+    BC_ASSERT_TEXT(pLocal1->wAuraState >= 0 && pLocal1->wAuraState < DataTablesGetNumStates(pArg1->gameVersion), "ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion)");
     if (pLocal1->wAuraState < 0 || pLocal1->wAuraState >= DataTablesGetNumStates(pArg1->gameVersion))
         return 0;
     if (!sub_0000000140DE3D30(pArg1, pArg2, pLocal2, nArg3))
@@ -1183,7 +1174,7 @@ void sub_0000000140DE0A60(D2GameStrc* pArg1, UNIT* pArg2, UNIT* hRaisedUnit)
     sub_00000001409F3A00(hRaisedUnit, 0x80000000, 1);
     SUNIT_SetAlignment(hRaisedUnit, 2, 1);
 #line 784 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
-    D2_ASSERT(StatsGetAlignment(hRaisedUnit) == ALIGNMENT_GOOD);
+    BC_ASSERT(StatsGetAlignment(hRaisedUnit) == ALIGNMENT_GOOD);
     MONSTERAI_ClearTargetOverride(hRaisedUnit);
     UNITS_SetTargetUnitForDynamicUnit(hRaisedUnit, nullptr);
     D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, 382);
@@ -1234,7 +1225,7 @@ int sub_0000000140DE0D20(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (!ptSkill)
         return 0;
 #line 1323 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
-    D2_ASSERT(ptSkill->wAuraState >= UNIT_STATE_NONE && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->wAuraState >= UNIT_STATE_NONE && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion));
     if (ptSkill->wAuraState < 0 || ptSkill->wAuraState >= DataTablesGetNumStates(ptGame->gameVersion))
         return 0;
     if (UnitTestFlagEx(hUnit, 0x20000000))
@@ -1310,7 +1301,7 @@ int sub_0000000140DE0D20(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (ptSkill->bPetType > 0 && ptSkill->bPetType < DataTablesGetNumPetTypes(ptGame->gameVersion))
     {
 #line 1432 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
-        D2_ASSERT(PlayerPetsIsPetOfType(hUnit, UnitGetId(hTarget), static_cast<EPETTYPE>(ptSkill->bPetType), true));
+        BC_ASSERT(PlayerPetsIsPetOfType(hUnit, UnitGetId(hTarget), static_cast<EPETTYPE>(ptSkill->bPetType), true));
 #line 1433 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
         int nBoundType = sub_0000000140D771C0(hUnit, UnitGetIdEx(hTarget, __FILE__, __LINE__));
         StatListSetStat(ptGame->gameVersion, hStatList, 84, nBoundType, 0);
@@ -1448,7 +1439,7 @@ int sub_0000000140DE19B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         UnitVector tUnits;
         sub_000000014048D700(&tUnits, (void*)(long long)nMaxCasts);
 #line 1822 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
-        D2_ASSERT_CASTS(nMaxCasts <= nStartingSize, "sWarStartHealthLink. Max casts is greater than the starting size for the embedded vector. Contant an engineer to increase the starting size so memory remains on the stack.");
+        BC_ASSERT_WITH(nMaxCasts <= nStartingSize, "nMaxCasts <= nStartingSize", "\"sWarStartHealthLink. Max casts is greater than the starting size for the embedded vector. Contant an engineer to increase the starting size so memory remains on the stack.\"", sub_0000000140DE9FB0, "sWarStartHealthLink. Max casts is greater than the starting size for the embedded vector. Contant an engineer to increase the starting size so memory remains on the stack.", nSkillId, nStartingSize, nMaxCasts);
         for (unsigned short i = 0; i < nCasts; ++i)
         {
             int nType = STATLIST_GetStatValue(ptGame->gameVersion, (D2StatListStrc*)hStatList, 353, i);
@@ -1911,7 +1902,7 @@ bool sub_0000000140DE3EE0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nS
         {
             int nMonMod = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->dwCalc[i]), nSkillId, nSkillLevel);
 #line 629 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
-            D2_ASSERT(nMonMod >= 0 || nMonMod < DataTablesGetNumMonUniqueMods(ptGame->gameVersion));
+            BC_ASSERT(nMonMod >= 0 || nMonMod < DataTablesGetNumMonUniqueMods(ptGame->gameVersion));
             if (nMonMod <= 0 || nMonMod > DataTablesGetNumMonUniqueMods(ptGame->gameVersion))
                 break;
             if (!sub_0000000140CA97F0(hTarget, nMonMod))
@@ -2031,7 +2022,7 @@ static void sub_0000000140DE4C10(Object_140DE4C10_1* pArg1, Object_1401B5340* pA
     int nLocal2 = 2;
     int nLocal3 = 0;
 #line 1500 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
-    D2_ASSERT_TEXT(sub_0000000140B09870(&pLocal1->n10, &nLocal3, &nLocal2), "bcInRange(data.petDamageCalcFieldIndex, 0, 2)");
+    BC_ASSERT_TEXT(sub_0000000140B09870(&pLocal1->n10, &nLocal3, &nLocal2), "bcInRange(data.petDamageCalcFieldIndex, 0, 2)");
     int nLocal4 = StatsGetCurrentMaxHP(pArg3);
     int nLocal5 = StatsGetCurrentStat(pArg3, 6, 0);
     int nLocal6 = sub_0000000140AE7590(pArg1->n106, (UNIT*)((Object_1401B5340*)pArg3), (unsigned int)(pLocal1->p00->an190[pLocal1->n10]), pLocal1->n08, pLocal1->n0C);
@@ -2118,7 +2109,7 @@ void sub_0000000140DE5310(unsigned char nArg1, UNIT* pArg2, int nArg3, D2StatLis
         {
             D2StatListStrc* hAffectedList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pLocal8, pLocal3->wAuraTargetState);
 #line 1736 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
-            D2_ASSERT(hAffectedList != nullptr);
+            BC_ASSERT(hAffectedList != nullptr);
             if (hAffectedList)
             {
                 int nLocal9 = STATLIST_GetStatValue(pLocal1->gameVersion, hAffectedList, 353, 0);
@@ -2296,7 +2287,7 @@ static int sub_0000000140DE5EB0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
     if (statList)
     {
 #line 2285 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
-        D2_ASSERT(statList == hList);
+        BC_ASSERT(statList == hList);
         SKILLS_RemoveStateAndRefreshPassives(pAuraCallback->pGame->gameVersion, hUnit, nState, (D2StatListStrc*)statList);
         sub_00000001409160B0(hUnit, statList);
         sub_00000001409147C0(pAuraCallback->pGame->gameVersion, (D2StatListStrc*)statList);
@@ -2466,7 +2457,7 @@ static unsigned char sub_0000000140DE7020(D2GameStrc* pArg1, UNIT* pArg2, D2Skil
     unsigned char nLocal5 = 0;
     int nTempExtraAttackSourceDamageInt = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nArg7, nLocal2, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp", 0xAFE);
 #line 2815 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
-    D2_ASSERT(nTempExtraAttackSourceDamageInt >= 0 && nTempExtraAttackSourceDamageInt <= USHRT_MAX);
+    BC_ASSERT(nTempExtraAttackSourceDamageInt >= 0 && nTempExtraAttackSourceDamageInt <= USHRT_MAX);
     nLocal5 = (unsigned char)nTempExtraAttackSourceDamageInt;
     Object_140DE7020_1 tLocal6;
     ((void*(*)(void*, int, int))sub_0000000140DE3A60)(&tLocal6, nArg4, nArg5);

@@ -4,28 +4,15 @@
 // iblis: std:c++17
 #include <cstring>
 #include "D2R/Records.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/UIPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct Buffer;
 struct Buffer_inE2650;
-struct D2AssertSite;
 struct D2DrlgActStrc;
 struct D2InventoryStrc;
 struct D2UnitStrc;
@@ -148,7 +135,6 @@ struct Registry_1409A3300;
 struct Static_1404AAC00;
 struct Temp_140446210;
 struct Vector_1403C02D0;
-struct VerifySite;
 struct sub_0000000140339790_Arg;
 struct sub_0000000140384120_Arg;
 struct sub_0000000140384160_Arg;
@@ -740,15 +726,6 @@ struct Vector_1403C02D0
     Element_1403C02D0& operator[](unsigned long long);   // 0x00000001403C02D0
     void* _unk0x00[1];
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000140339790_Arg
 {
     sub_0000000140339790_Arg(void*);   // 0x0000000140339790
@@ -822,12 +799,12 @@ static int sub_00000001408DF870(int nArg1)
 void sub_00000001408DF8A0(UNIT* pArg1, unsigned char* pArg2, int nArg3)
 {
 #line 1132 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\mods.cpp"
-    D2_ASSERT_TEXT(ITEMSIsA(pArg1, 53), "ITEMSIsA(hItem, ITEMTYPE_SOCKETFILLER_TYPE)");
+    BC_ASSERT_TEXT(ITEMSIsA(pArg1, 53), "ITEMSIsA(hItem, ITEMTYPE_SOCKETFILLER_TYPE)");
     int nLocal1 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\mods.cpp", 0x46D);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     D2ItemsTxt* pLocal3 = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 1134 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\mods.cpp"
-    D2_ASSERT_TEXT(pLocal3, "ptItemStats");
+    BC_ASSERT_TEXT(pLocal3, "ptItemStats");
     pArg2[0] = 0;
     char szLocal4[256];
     if (ITEMSIsA(pArg1, 20))
@@ -836,29 +813,29 @@ void sub_00000001408DF8A0(UNIT* pArg1, unsigned char* pArg2, int nArg3)
         unsigned char nLocal6 = UnitGetGameVersion((UNIT const*)pArg1);
         void* pLocal7 = sub_000000014095ED90(nLocal6, nLocal5);
 #line 1141 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\mods.cpp"
-        D2_ASSERT_TEXT(pLocal7, "ptGemMods");
-        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("newline")));
+        BC_ASSERT_TEXT(pLocal7, "ptGemMods");
+        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(blz::string_view("newline")));
         szLocal4[0] = 0;
         sub_000000014040D1B0(szLocal4, StrGetStringById(0x2B42));
-        sub_000000014040D1B0(szLocal4, StrGetStringByKey(StringView("space")));
+        sub_000000014040D1B0(szLocal4, StrGetStringByKey(blz::string_view("space")));
         sub_00000001408E2B60(pArg1, pLocal7, 2, (char*)pArg2, nArg3, szLocal4);
-        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("newline")));
+        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(blz::string_view("newline")));
         szLocal4[0] = 0;
         sub_000000014040D1B0(szLocal4, StrGetStringById(0x2B41));
-        sub_000000014040D1B0(szLocal4, StrGetStringByKey(StringView("space")));
+        sub_000000014040D1B0(szLocal4, StrGetStringByKey(blz::string_view("space")));
         sub_00000001408E2B60(pArg1, pLocal7, 1, (char*)pArg2, nArg3, szLocal4);
-        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("newline")));
+        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(blz::string_view("newline")));
         szLocal4[0] = 0;
         sub_000000014040D1B0(szLocal4, StrGetStringById(0x2B44));
-        sub_000000014040D1B0(szLocal4, StrGetStringByKey(StringView("space")));
+        sub_000000014040D1B0(szLocal4, StrGetStringByKey(blz::string_view("space")));
         sub_00000001408E2B60(pArg1, pLocal7, 1, (char*)pArg2, nArg3, szLocal4);
-        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("newline")));
+        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(blz::string_view("newline")));
         szLocal4[0] = 0;
         sub_000000014040D1B0(szLocal4, StrGetStringById(0x2B43));
-        sub_000000014040D1B0(szLocal4, StrGetStringByKey(StringView("space")));
+        sub_000000014040D1B0(szLocal4, StrGetStringByKey(blz::string_view("space")));
         sub_00000001408E2B60(pArg1, pLocal7, 0, (char*)pArg2, nArg3, szLocal4);
-        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("newline")));
-        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("newline")));
+        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(blz::string_view("newline")));
+        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(blz::string_view("newline")));
         return;
     }
     if (ITEMSIsA(pArg1, 75))
@@ -867,29 +844,29 @@ void sub_00000001408DF8A0(UNIT* pArg1, unsigned char* pArg2, int nArg3)
         unsigned char nLocal29 = UnitGetGameVersion((UNIT const*)pArg1);
         void* pLocal30 = sub_000000014095ED90(nLocal29, nLocal28);
 #line 1173 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\mods.cpp"
-        D2_ASSERT_TEXT(pLocal30, "ptGemMods");
-        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("newline")));
+        BC_ASSERT_TEXT(pLocal30, "ptGemMods");
+        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(blz::string_view("newline")));
         szLocal4[0] = 0;
         sub_000000014040D1B0(szLocal4, StrGetStringById(0x2B42));
-        sub_000000014040D1B0(szLocal4, StrGetStringByKey(StringView("space")));
+        sub_000000014040D1B0(szLocal4, StrGetStringByKey(blz::string_view("space")));
         sub_00000001408E29D0(pArg1, pLocal30, 2, (char*)pArg2, nArg3, szLocal4);
-        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("newline")));
+        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(blz::string_view("newline")));
         szLocal4[0] = 0;
         sub_000000014040D1B0(szLocal4, StrGetStringById(0x2B41));
-        sub_000000014040D1B0(szLocal4, StrGetStringByKey(StringView("space")));
+        sub_000000014040D1B0(szLocal4, StrGetStringByKey(blz::string_view("space")));
         sub_00000001408E29D0(pArg1, pLocal30, 1, (char*)pArg2, nArg3, szLocal4);
-        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("newline")));
+        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(blz::string_view("newline")));
         szLocal4[0] = 0;
         sub_000000014040D1B0(szLocal4, StrGetStringById(0x2B44));
-        sub_000000014040D1B0(szLocal4, StrGetStringByKey(StringView("space")));
+        sub_000000014040D1B0(szLocal4, StrGetStringByKey(blz::string_view("space")));
         sub_00000001408E29D0(pArg1, pLocal30, 1, (char*)pArg2, nArg3, szLocal4);
-        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("newline")));
+        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(blz::string_view("newline")));
         szLocal4[0] = 0;
         sub_000000014040D1B0(szLocal4, StrGetStringById(0x2B43));
-        sub_000000014040D1B0(szLocal4, StrGetStringByKey(StringView("space")));
+        sub_000000014040D1B0(szLocal4, StrGetStringByKey(blz::string_view("space")));
         sub_00000001408E29D0(pArg1, pLocal30, 0, (char*)pArg2, nArg3, szLocal4);
-        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("newline")));
-        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("newline")));
+        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(blz::string_view("newline")));
+        bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(blz::string_view("newline")));
     }
 }
 
@@ -923,8 +900,8 @@ void sub_00000001408E03F0(void* pArg1, void* pArg2, int nArg3, unsigned char nAr
     }
     else
     {
-        void* pLocal4 = StrGetStringByKey(StringView("newline"));
-        void* pLocal5 = StrGetStringByKey(StringView("KeyComma"));
+        void* pLocal4 = StrGetStringByKey(blz::string_view("newline"));
+        void* pLocal5 = StrGetStringByKey(blz::string_view("KeyComma"));
         aLocal1[nLocal3] = 0;
         bcStrCat(pArg2, (void*)(long long)nArg3, aLocal1);
         bcStrCat(pArg2, (void*)(long long)nArg3, pLocal4);
@@ -1103,7 +1080,7 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
             {
                 char aLocal4[256] = "";
                 char aLocal11[256] = "";
-                sub_00000001403BE0C0(aLocal4, StrGetStringByKey(StringView("strModFireDamage")));
+                sub_00000001403BE0C0(aLocal4, StrGetStringByKey(blz::string_view("strModFireDamage")));
                     Object_1408E0F20_2 tLocal5;
                 sub_00000001408E2650(&tLocal5, (char*)aLocal4, 0);
                     Object_1408E0F20_3 tLocal7;
@@ -1117,13 +1094,13 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
             else
             {
                 int nLocal12 = pLocal2->n04;
-                void* pLocal13 = StrGetStringByKey(StringView("strModFireDamage"));
+                void* pLocal13 = StrGetStringByKey(blz::string_view("strModFireDamage"));
                 ((int(*)(char (&)[256], const char*, ...))sub_0000000140381040)(*(char(*)[0x100])aLocal1, (char const*)pLocal13, nLocal12);
             }
         }
         else
         {
-            ((void(*)(Object_1408E52C0*, StringView, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, StringView("strModFireDamageRange"), aLocal1, 0);
+            ((void(*)(Object_1408E52C0*, blz::string_view, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, blz::string_view("strModFireDamageRange"), aLocal1, 0);
         }
         nLocal3 = 1;
         break;
@@ -1141,7 +1118,7 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
             {
                 char aLocal14[256] = "";
                 char aLocal21[256] = "";
-                sub_00000001403BE0C0(aLocal14, StrGetStringByKey(StringView("strModColdDamage")));
+                sub_00000001403BE0C0(aLocal14, StrGetStringByKey(blz::string_view("strModColdDamage")));
                     Object_1408E0F20_4 tLocal15;
                 sub_00000001408E2650(&tLocal15, (char*)aLocal14, 0);
                     Object_1408E0F20_5 tLocal17;
@@ -1155,13 +1132,13 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
             else
             {
                 int nLocal22 = pLocal2->n04;
-                void* pLocal23 = StrGetStringByKey(StringView("strModColdDamage"));
+                void* pLocal23 = StrGetStringByKey(blz::string_view("strModColdDamage"));
                 ((int(*)(char (&)[256], const char*, ...))sub_0000000140381040)(*(char(*)[0x100])aLocal1, (char const*)pLocal23, nLocal22);
             }
         }
         else
         {
-            ((void(*)(Object_1408E52C0*, StringView, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, StringView("strModColdDamageRange"), aLocal1, 0);
+            ((void(*)(Object_1408E52C0*, blz::string_view, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, blz::string_view("strModColdDamageRange"), aLocal1, 0);
         }
         nLocal3 = 1;
         break;
@@ -1179,7 +1156,7 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
             {
                 char aLocal24[256] = "";
                 char aLocal31[256] = "";
-                sub_00000001403BE0C0(aLocal24, StrGetStringByKey(StringView("strModLightningDamage")));
+                sub_00000001403BE0C0(aLocal24, StrGetStringByKey(blz::string_view("strModLightningDamage")));
                     Object_1408E0F20_6 tLocal25;
                 sub_00000001408E2650(&tLocal25, (char*)aLocal24, 0);
                     Object_1408E0F20_7 tLocal27;
@@ -1193,13 +1170,13 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
             else
             {
                 int nLocal32 = pLocal2->n04;
-                void* pLocal33 = StrGetStringByKey(StringView("strModLightningDamage"));
+                void* pLocal33 = StrGetStringByKey(blz::string_view("strModLightningDamage"));
                 ((int(*)(char (&)[256], const char*, ...))sub_0000000140381040)(*(char(*)[0x100])aLocal1, (char const*)pLocal33, nLocal32);
             }
         }
         else
         {
-            ((void(*)(Object_1408E52C0*, StringView, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, StringView("strModLightningDamageRange"), aLocal1, 0);
+            ((void(*)(Object_1408E52C0*, blz::string_view, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, blz::string_view("strModLightningDamageRange"), aLocal1, 0);
         }
         nLocal3 = 1;
         break;
@@ -1217,7 +1194,7 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
             {
                 char aLocal34[256] = "";
                 char aLocal41[256] = "";
-                sub_00000001403BE0C0(aLocal34, StrGetStringByKey(StringView("strModMagicDamage")));
+                sub_00000001403BE0C0(aLocal34, StrGetStringByKey(blz::string_view("strModMagicDamage")));
                     Object_1408E0F20_8 tLocal35;
                 sub_00000001408E2650(&tLocal35, (char*)aLocal34, 0);
                     Object_1408E0F20_9 tLocal37;
@@ -1231,13 +1208,13 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
             else
             {
                 int nLocal42 = pLocal2->n04;
-                void* pLocal43 = StrGetStringByKey(StringView("strModMagicDamage"));
+                void* pLocal43 = StrGetStringByKey(blz::string_view("strModMagicDamage"));
                 ((int(*)(char (&)[256], const char*, ...))sub_0000000140381040)(*(char(*)[0x100])aLocal1, (char const*)pLocal43, nLocal42);
             }
         }
         else
         {
-            ((void(*)(Object_1408E52C0*, StringView, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, StringView("strModMagicDamageRange"), aLocal1, 0);
+            ((void(*)(Object_1408E52C0*, blz::string_view, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, blz::string_view("strModMagicDamageRange"), aLocal1, 0);
         }
         nLocal3 = 1;
         break;
@@ -1260,12 +1237,12 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
         {
             int nLocal44 = pLocal2->n10 / 25;
             int nLocal45 = pLocal2->n04;
-            void* pLocal46 = StrGetStringByKey(StringView("strModPoisonDamage"));
+            void* pLocal46 = StrGetStringByKey(blz::string_view("strModPoisonDamage"));
             sub_00000001408EC270(aLocal1, pLocal46, nLocal45, nLocal44);
         }
         else
         {
-            ((void(*)(Object_1408E52C0*, StringView, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, StringView("strModPoisonDamageRange"), aLocal1, 1);
+            ((void(*)(Object_1408E52C0*, blz::string_view, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, blz::string_view("strModPoisonDamageRange"), aLocal1, 1);
         }
         nLocal3 = 1;
         break;
@@ -1296,7 +1273,7 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
             return 0;
         }
         pLocal2->n1C = 1;
-        ((void(*)(Object_1408E52C0*, StringView, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, StringView("strModMinDamageRange"), aLocal1, 0);
+        ((void(*)(Object_1408E52C0*, blz::string_view, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, blz::string_view("strModMinDamageRange"), aLocal1, 0);
         nLocal3 = 1;
         break;
     }
@@ -1313,7 +1290,7 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
             {
                 char aLocal47[256] = "";
                 char aLocal54[256] = "";
-                sub_00000001403BE0C0(aLocal47, StrGetStringByKey(StringView("strModEnhancedDamage")));
+                sub_00000001403BE0C0(aLocal47, StrGetStringByKey(blz::string_view("strModEnhancedDamage")));
                     Object_1408E0F20_10 tLocal48;
                 sub_00000001408E2650(&tLocal48, (char*)aLocal47, 0);
                     Object_1408E0F20_11 tLocal50;
@@ -1327,13 +1304,13 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
             else
             {
                 int nLocal55 = pLocal2->n04;
-                void* pLocal56 = StrGetStringByKey(StringView("strModEnhancedDamage"));
+                void* pLocal56 = StrGetStringByKey(blz::string_view("strModEnhancedDamage"));
                 ((int(*)(char (&)[256], const char*, ...))sub_0000000140381040)(*(char(*)[0x100])aLocal1, (char const*)pLocal56, nLocal55);
             }
         }
         else
         {
-            ((void(*)(Object_1408E52C0*, StringView, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, StringView("strModEnhancedDamageRange"), aLocal1, 0);
+            ((void(*)(Object_1408E52C0*, blz::string_view, void*, unsigned char))sub_00000001408E52C0)((Object_1408E52C0*)pLocal2, blz::string_view("strModEnhancedDamageRange"), aLocal1, 0);
         }
         nLocal3 = 1;
     }
@@ -1342,10 +1319,10 @@ static int sub_00000001408E0F20(void* pArg1, int nArg2, void* pArg3, void* pArg4
     {
         if (nArg5)
         {
-            bcStrCat(pArg3, pArg4, StrGetStringByKey(StringView("ChroniclePropertyGroupListBullet")));
+            bcStrCat(pArg3, pArg4, StrGetStringByKey(blz::string_view("ChroniclePropertyGroupListBullet")));
         }
         bcStrCat(pArg3, pArg4, aLocal1);
-        bcStrCat(pArg3, pArg4, StrGetStringByKey(StringView("newline")));
+        bcStrCat(pArg3, pArg4, StrGetStringByKey(blz::string_view("newline")));
     }
     return nLocal3;
 }
@@ -1424,9 +1401,9 @@ static int sub_00000001408E2110(UNIT* pArg1, D2StatListStrc* pArg2, int nArg3, i
 // 0x00000001408E2260
 static void sub_00000001408E2260(UNIT* pArg1, void* pArg2, int nArg3, Object_1408E2260* pArg4)
 {
-    void* pLocal1 = StrGetStringByKey(StringView("newline"));
-    void* pLocal2 = StrGetStringByKey(StringView("space"));
-    void* pLocal3 = StrGetStringByKey(StringView("plus"));
+    void* pLocal1 = StrGetStringByKey(blz::string_view("newline"));
+    void* pLocal2 = StrGetStringByKey(blz::string_view("space"));
+    void* pLocal3 = StrGetStringByKey(blz::string_view("plus"));
     int nLocal4 = ItemGetFileIndex(pArg1);
     for (unsigned int nLocal5 = 0; nLocal5 < g_000000014998F574; ++nLocal5)
     {
@@ -1468,12 +1445,12 @@ static void sub_00000001408E2260(UNIT* pArg1, void* pArg2, int nArg3, Object_140
                     else
                     {
 #line 336 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\mods.cpp"
-                        D2_ASSERT(0);
+                        BC_ASSERT(0);
                     }
                     break;
                 default:
 #line 340 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\mods.cpp"
-                    D2_ASSERT(0);
+                    BC_ASSERT(0);
                 }
                 bcStrCat(pArg2, (void*)(long long)nArg3, &tLocal10);
             }
@@ -1753,9 +1730,9 @@ void sub_00000001408E3B40(unsigned char nArg1, void* pArg2, int nArg3, void* pAr
 {
     Object_1408E3B40 tLocal1;
     ((void(*)(void*, void*, void*, Object_1408E3220_3*, Object_140600FA0))sub_00000001408E3220)(pArg4, pArg5, &tLocal1, (Object_1408E3220_3*)pArg8, Object_140600FA0(pArg9));
-    void* pLocal2 = StrGetStringByKey(StringView("newline"));
-    void* pLocal3 = StrGetStringByKey(StringView("space"));
-    void* pLocal4 = StrGetStringByKey(StringView("KeyComma"));
+    void* pLocal2 = StrGetStringByKey(blz::string_view("newline"));
+    void* pLocal3 = StrGetStringByKey(blz::string_view("space"));
+    void* pLocal4 = StrGetStringByKey(blz::string_view("KeyComma"));
     D2DataTablesStrc* pLocal5 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     bool nLocal6 = pArg8 && sub_00000001406011D0(pArg9);
     void* pLocal7 = (unsigned char*)&pLocal5->tbl1278;
@@ -1848,7 +1825,7 @@ void sub_00000001408E3B40(unsigned char nArg1, void* pArg2, int nArg3, void* pAr
             }
             if (nArg10)
             {
-                bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(StringView("ChroniclePropertyGroupListBullet")));
+                bcStrCat(pArg2, (void*)(long long)nArg3, StrGetStringByKey(blz::string_view("ChroniclePropertyGroupListBullet")));
             }
             pArg7->n00 = 1;
             bcStrCat(pArg2, (void*)(long long)nArg3, aLocal21);
@@ -1956,15 +1933,15 @@ void sub_00000001408E47A0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nA
             }
         }
     }
-    void* pLocal9 = StrGetStringByKey(StringView("newline"));
-    void* pLocal10 = StrGetStringByKey(StringView("space"));
-    void* pLocal11 = StrGetStringByKey(StringView("KeyComma"));
+    void* pLocal9 = StrGetStringByKey(blz::string_view("newline"));
+    void* pLocal10 = StrGetStringByKey(blz::string_view("space"));
+    void* pLocal11 = StrGetStringByKey(blz::string_view("KeyComma"));
     if (nArg4 && ITEMSIsA((UNIT*)pArg1, 57) && !sub_0000000140912590((UNIT*)pArg1, 122, 0))
     {
         int nLocal12 = 50;
         Object_1408E47A0_1 tLocal13;
-        ((int(*)(char (&)[256], const char*, ...))sub_0000000140381040)(*(char(*)[0x100])&tLocal13, (char const*)StrGetStringByKey(StringView("ModStr4f")), nLocal12);
-        sub_000000014040D1B0(&tLocal13, StrGetStringByKey(StringView("newline")));
+        ((int(*)(char (&)[256], const char*, ...))sub_0000000140381040)(*(char(*)[0x100])&tLocal13, (char const*)StrGetStringByKey(blz::string_view("ModStr4f")), nLocal12);
+        sub_000000014040D1B0(&tLocal13, StrGetStringByKey(blz::string_view("newline")));
         bcStrCat(pArg2, (void*)(long long)nArg3, &tLocal13);
     }
     int nLocal14 = 0;
@@ -2027,9 +2004,9 @@ static void sub_00000001408E5040(void* pArg1, int nArg2, int nArg3, Buffer* pArg
 {
     void* pLocal1;
     if (nArg5)
-        pLocal1 = StrGetStringByKey(StringView("ChronicleModifierRange"));
+        pLocal1 = StrGetStringByKey(blz::string_view("ChronicleModifierRange"));
     else
-        pLocal1 = StrGetStringByKey(StringView("ChronicleModifierRangeNoParen"));
+        pLocal1 = StrGetStringByKey(blz::string_view("ChronicleModifierRangeNoParen"));
     void* pLocal2 = pLocal1;
     Object_1408E5040 tLocal3 = { "" };
     sub_00000001403BE0C0(pArg1, g_0000000145CB53E7);
@@ -2172,9 +2149,9 @@ static bool sub_00000001408E59C0(void* pArg1, Object_1408E59C0* pArg2, int nArg3
     SStrPrintf((char*)aLocal6, 10, "%i", nArg3);
     char aLocal7[16];
     sub_00000001404C7360((Registry_1409A3300*)aLocal7, aLocal6);
-    void* pLocal8 = StrGetStringByKey(StringView("percent"));
-    void* pLocal9 = StrGetStringByKey(StringView("space"));
-    void* pLocal10 = StrGetStringByKey(StringView("plus"));
+    void* pLocal8 = StrGetStringByKey(blz::string_view("percent"));
+    void* pLocal9 = StrGetStringByKey(blz::string_view("space"));
+    void* pLocal10 = StrGetStringByKey(blz::string_view("plus"));
     switch (nLocal2)
     {
     case 1:
@@ -2385,7 +2362,7 @@ static bool sub_00000001408E59C0(void* pArg1, Object_1408E59C0* pArg2, int nArg3
     }
     case 31:
     {
-        pLocal1 = StrGetStringByKey(StringView("ChronicleRandomClassSkillLevel"));
+        pLocal1 = StrGetStringByKey(blz::string_view("ChronicleRandomClassSkillLevel"));
         bcSPrintf(pArg6, (void*)256, pLocal1, nArg3);
         break;
     }
@@ -2399,7 +2376,7 @@ static bool sub_00000001408E59C0(void* pArg1, Object_1408E59C0* pArg2, int nArg3
             return false;
         }
 #line 1782 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\mods.cpp"
-        D2_ASSERT_TEXT(nLocal16 >= 0 && nLocal16 < 3, "nTab >= 0 && nTab < NUM_SKILLTABS");
+        BC_ASSERT_TEXT(nLocal16 >= 0 && nLocal16 < 3, "nTab >= 0 && nTab < NUM_SKILLTABS");
         if (nLocal16 < 0 || nLocal16 >= 3)
         {
             return false;
@@ -2466,7 +2443,7 @@ static bool sub_00000001408E59C0(void* pArg1, Object_1408E59C0* pArg2, int nArg3
                     }
                 }
 #line 1841 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\mods.cpp"
-                D2_ASSERT_TEXT((void*)(long long)nLocal34 == sub_00000001403B8000(&tLocal29), "descLineCount == descLines.size()");
+                BC_ASSERT_TEXT((void*)(long long)nLocal34 == sub_00000001403B8000(&tLocal29), "descLineCount == descLines.size()");
                 if ((void*)(long long)nLocal34 == sub_00000001403B8000(&tLocal29))
                 {
                     switch ((unsigned long long)sub_00000001403B8000(&tLocal29))
@@ -2684,7 +2661,7 @@ static bool sub_00000001408E59C0(void* pArg1, Object_1408E59C0* pArg2, int nArg3
         {
             break;
         }
-        pLocal1 = StrGetStringByKey(StringView("ChronicleItemModifierClassSkillRandom"));
+        pLocal1 = StrGetStringByKey(blz::string_view("ChronicleItemModifierClassSkillRandom"));
         int nLocal96 = 8;
         if (sub_00000001409D76F0(nLocal5, nLocal94, (Object_1409D76F0*)(&nLocal96)))
         {
@@ -2811,9 +2788,9 @@ static bool sub_00000001408E7910(void* pArg1, Object_1408E7910* pArg2, int nArg3
     SStrPrintf((char*)aLocal6, 10, "%i", nArg3);
     char aLocal7[16];
     SStrPrintf((char*)aLocal7, 10, "%i", nArg4);
-    void* pLocal8 = StrGetStringByKey(StringView("percent"));
-    void* pLocal9 = StrGetStringByKey(StringView("space"));
-    void* pLocal10 = StrGetStringByKey(StringView("plus"));
+    void* pLocal8 = StrGetStringByKey(blz::string_view("percent"));
+    void* pLocal9 = StrGetStringByKey(blz::string_view("space"));
+    void* pLocal10 = StrGetStringByKey(blz::string_view("plus"));
     char aLocal11[256] = "";
     unsigned char nLocal12;
     ((void(*)(void*, int, int, Object_1403353E0, unsigned char))sub_00000001408E5040)(aLocal11, nArg3, nArg4, Object_1403353E0(g_0000000145CB545E, (unsigned long long)Allocator_143E5C680(&nLocal12)), 1);
@@ -3015,7 +2992,7 @@ static bool sub_00000001408E7910(void* pArg1, Object_1408E7910* pArg2, int nArg3
             return false;
         }
 #line 719 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\mods.cpp"
-        D2_ASSERT_TEXT(nLocal20 >= 0 && nLocal20 < 3, "nTab >= 0 && nTab < NUM_SKILLTABS");
+        BC_ASSERT_TEXT(nLocal20 >= 0 && nLocal20 < 3, "nTab >= 0 && nTab < NUM_SKILLTABS");
         if (nLocal20 < 0 || nLocal20 >= 3)
         {
             return false;
@@ -3087,7 +3064,7 @@ static bool sub_00000001408E7910(void* pArg1, Object_1408E7910* pArg2, int nArg3
                     }
                 }
 #line 785 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\mods.cpp"
-                D2_ASSERT_TEXT((void*)(long long)nLocal39 == sub_00000001403B8000(&tLocal34), "descLineCount == descLines.size()");
+                BC_ASSERT_TEXT((void*)(long long)nLocal39 == sub_00000001403B8000(&tLocal34), "descLineCount == descLines.size()");
                 if ((void*)(long long)nLocal39 == sub_00000001403B8000(&tLocal34))
                 {
                     switch ((unsigned long long)sub_00000001403B8000(&tLocal34))
@@ -3415,11 +3392,11 @@ void sub_00000001408EC4E0(unsigned char nArg1, void* pArg2, void* pArg3, void* p
         return;
     Buffer_inE2650 tLocal2;
     sub_000000014376F930(&tLocal2, sub_0000000140B1BDE0(nArg1, pArg2, pArg3, pArg4, nArg5, pArg6));
-    ((int(*)(void*, void*, ...))sub_00000001404C72F0)(pArg7, StrGetStringByKey(StringView("ChroniclePropertyGroupListHeader")), c_str(&tLocal2));
+    ((int(*)(void*, void*, ...))sub_00000001404C72F0)(pArg7, StrGetStringByKey(blz::string_view("ChroniclePropertyGroupListHeader")), c_str(&tLocal2));
     if (nArg8)
     {
-        sub_000000014040D210(pArg7, StrGetStringByKey(StringView("newline")));
-        sub_000000014040D210(pArg7, StrGetStringByKey(StringView("newline")));
+        sub_000000014040D210(pArg7, StrGetStringByKey(blz::string_view("newline")));
+        sub_000000014040D210(pArg7, StrGetStringByKey(blz::string_view("newline")));
     }
     FreeBuffer((Buffer&)tLocal2);
 }
@@ -3504,7 +3481,7 @@ void* sub_00000001408ED270(unsigned char nArg1, int nArg2)
     }
     int nLocal2 = (short)(*(unsigned short*)&nArg2);
 #line 1686 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
-    D2_ASSERT_TEXT(nLocal2 >= 0 && (void*)(long long)nLocal2 < ((void*)pLocal1->magicPropGroupCodeTbl.size()), "idx >= 0 && size_t(idx) < dataTable->magicPropGroupCodeTbl.size()");
+    BC_ASSERT_TEXT(nLocal2 >= 0 && (void*)(long long)nLocal2 < ((void*)pLocal1->magicPropGroupCodeTbl.size()), "idx >= 0 && size_t(idx) < dataTable->magicPropGroupCodeTbl.size()");
     if (nLocal2 < 0 || (void*)(long long)nLocal2 >= ((void*)pLocal1->magicPropGroupCodeTbl.size()))
     {
         return 0;
@@ -3517,7 +3494,7 @@ void* sub_00000001408ED390(unsigned char nArg1, int nArg2)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 1913 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
-    D2_ASSERT_TEXT(nArg2 >= 0 && (unsigned long long)(long long)nArg2 < (unsigned long long)((void*)pLocal1->monsterTypeTbl.size()), "nIndex >= 0 && size_t(nIndex) < dataTable->monsterTypeTbl.size()");
+    BC_ASSERT_TEXT(nArg2 >= 0 && (unsigned long long)(long long)nArg2 < (unsigned long long)((void*)pLocal1->monsterTypeTbl.size()), "nIndex >= 0 && size_t(nIndex) < dataTable->monsterTypeTbl.size()");
     if (nArg2 < 0 || (unsigned long long)(long long)nArg2 >= (unsigned long long)((void*)pLocal1->monsterTypeTbl.size()))
         return ((void*)pLocal1->monsterTypeTbl.data());
     return ((void*)&pLocal1->monsterTypeTbl[nArg2]);

@@ -3,7 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <initializer_list>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2R/Records.h"
@@ -11,18 +11,6 @@
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403AE8E0(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_ARGS(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
 
 struct Allocator_140335370;
 struct Buffer;
@@ -31,7 +19,6 @@ struct Class_143F66E30_143F68E40;
 struct Class_sub_000000014069E540;
 struct Class_sub_0000000143F66F20;
 struct Container_143F68920;
-struct D2AssertSite;
 struct D2UIWidgetStrc;
 struct Element_143F67F90;
 struct EnumType_0000000140122310;
@@ -562,7 +549,7 @@ void sub_0000000143F64350(SkillSelectPanel* pThis)
     }
     pThis->pC98 = pLocal2;
 #line 63 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pThis->m_buttonTemplate && pThis->m_selectionTray, "m_buttonTemplate && m_selectionTray", "SkillSelectPanel must have a SelectButtonTemplate and a SelectionTray child.");
+    BC_ASSERT_MESSAGE(pThis->m_buttonTemplate && pThis->m_selectionTray, "m_buttonTemplate && m_selectionTray", sub_00000001403AE8E0, "SkillSelectPanel must have a SelectButtonTemplate and a SelectionTray child.");
     void* pLocal3 = sub_00000001406994F0(pThis, (void*)"TitleTemplate");
     if (pLocal3)
     {
@@ -628,16 +615,11 @@ void sub_0000000143F64840(SkillSelectPanel* pThis)
     OnClosed(pThis);
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssertMessage(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000143F648A0
 void* sub_0000000143F648A0()
 {
 #line 45 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "displayGroups", 4, 360, TYPE_OF("SkillSelectDisplayGroup"), 400, 7, 3160 },
         { "centerMirrorSkills", TYPE_NONE(1), 3164, nullptr, 1, -1, -1 },
@@ -653,17 +635,7 @@ void* sub_0000000143F648A0()
     static sub_0000000143F68C30 s_tType((void*)s_aFields);
     return &s_tType;
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403AE8E0(&site, message); }() && (__debugbreak(), 0))))
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140516310(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000143F64DF0
 void sub_0000000143F64DF0(SkillSelectPanel* pThis)
 {
@@ -678,7 +650,7 @@ void sub_0000000143F64DF0(SkillSelectPanel* pThis)
     if (!nSide)
     {
 #line 99 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectPanel.cpp"
-        D2_ASSERT_TEXT_MESSAGE(false, "false", "SkillSelect panel was opened without side being set!");
+        BC_ASSERT_MESSAGE(false, "false", sub_0000000140516310, "SkillSelect panel was opened without side being set!");
         sub_00000001404035E0(3, 0);
         return;
     }
@@ -833,7 +805,7 @@ void sub_0000000143F64DF0(SkillSelectPanel* pThis)
             }
         }
 #line 313 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectPanel.cpp"
-        D2_ASSERT_TEXT(!skillsPerRowRemainder, "skillsPerRowRemainder == 0");
+        BC_ASSERT_TEXT(!skillsPerRowRemainder, "skillsPerRowRemainder == 0");
     }
     ((SkillSelectPanel_in64DF0*)pThis)->pC90->sub_00000001415B0C20(-nY);
     int nUsed = nButton;
@@ -865,11 +837,6 @@ void sub_0000000143F64DF0(SkillSelectPanel* pThis)
         pBindText->sub_00000001415D8460((tText.Make(&tView), tView));
     }
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403AE8E0(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x0000000143F66380
 int sub_0000000143F66380(D2SkillStrc* pArg1, unsigned char nArg2, int nArg3)
@@ -881,14 +848,14 @@ int sub_0000000143F66380(D2SkillStrc* pArg1, unsigned char nArg2, int nArg3)
     if (!pLocal2)
     {
 #line 405 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectPanel.cpp"
-        D2_ASSERT_ARGS(0, "false", "\"Skill has no associated data!\"", ((bool(*)(D2AssertSite*, const char*, D2SkillStrc*const&))sub_0000000140742F70), "Skill has no associated data!", pArg1);
+        BC_ASSERT_WITH(0, "false", "\"Skill has no associated data!\"", ((bool(*)(bcErrorRecord*, const char*, D2SkillStrc*const&))sub_0000000140742F70), "Skill has no associated data!", pArg1);
         return 7;
     }
     Object_143F66380_1* pLocal3 = (Object_143F66380_1*)sub_000000014038E6C0(nLocal1, pLocal2->n00);
     if (!pLocal3)
     {
 #line 411 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectPanel.cpp"
-        D2_ASSERT_ARGS(0, "false", "\"Skill has no associated description!\"", ((bool(*)(D2AssertSite*, const char*, D2SkillStrc*const&))sub_00000001407430D0), "Skill has no associated description!", pArg1);
+        BC_ASSERT_WITH(0, "false", "\"Skill has no associated description!\"", ((bool(*)(bcErrorRecord*, const char*, D2SkillStrc*const&))sub_00000001407430D0), "Skill has no associated description!", pArg1);
         return 7;
     }
     if (nArg2 && !(((unsigned char*)&pLocal2->anFlags)[3] & gdwBitMasks[6]))

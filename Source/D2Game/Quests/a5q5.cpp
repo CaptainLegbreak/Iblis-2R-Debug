@@ -4,16 +4,12 @@
 // iblis: std:c++17
 #include <cstring>
 #include "D2R/Quest.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/QuestsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2Act5Quest5StateStrc;
 struct D2AnyaSoundGuardStrc;
@@ -524,7 +520,7 @@ static UNIT** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned in
 }
 __forceinline Tables_140383AF0* GetTables(unsigned char nVersion)
 {
-    D2_ASSERT(nVersion >= 1 && nVersion <= 3);
+    BC_ASSERT(nVersion >= 1 && nVersion <= 3);
     return g_aDataTables[nVersion].pDataTables;
 }
 __forceinline unsigned int* StateBits(D2StatListStrc* pStats)
@@ -611,7 +607,7 @@ int sub_0000000140E0BE20(Object_140E0BE20* pArg1)
     ((void(*)(UNIT*, int))UNITS_ChangeAnimMode)(pArg1->p08, 1);
     pLocal2->n4C = 2;
 #line 1250 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q5.cpp"
-    D2_ASSERT_TEXT(UnitGetMode((UNIT const*)pArg1->p08), "UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL");
+    BC_ASSERT_TEXT(UnitGetMode((UNIT const*)pArg1->p08), "UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL");
     return 1;
 }
 
@@ -1126,7 +1122,7 @@ static int ACT5Q5_UnitIterate_SetPrimaryGoalDoneForPartyMembers(D2GameStrc* pArg
         if (!pQuestInfo)
         {
 #line 666 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q5.cpp"
-            D2_ASSERT(pQuestInfo != nullptr);
+            BC_ASSERT(pQuestInfo != nullptr);
             return 0;
         }
         if (STATLIST_GetUnitBaseStat(pArg2, 12, 0) < (pArg1->bDifficultyLevel + 1) * 20)

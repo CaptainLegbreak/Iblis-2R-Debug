@@ -5,32 +5,15 @@
 #include <cstring>
 #include <new>
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnRand.h"
 #include "D2UI/UISystem.h"
 #include "intrin.h"
 #include "D2Client/UnitPrivate.h"
 
-#define BC_VERIFY_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_ARGS(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014034D0B0(&site, message); }() && (__debugbreak(), 0))))
 
 struct Buffer;
-struct D2DetailedAssertSite;
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2GfxLightStrc;
@@ -161,7 +144,6 @@ struct Room;
 struct String_140BBDA90;
 struct TargetingController;
 struct UNIT_inA1AD0;
-struct VerifySite;
 struct sub_0000000140388900_UniquePtr;
 
 enum class Byte : unsigned char {};
@@ -809,15 +791,6 @@ struct UNIT_inA1AD0
     short nD4;                              // 0xD4
     short nD6;                              // 0xD6
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000140388900_UniquePtr
 {
     void* operator->();   // 0x0000000140388900
@@ -1168,7 +1141,7 @@ bool sub_00000001404A02E0(int nArg1)
 bool sub_00000001404A0320(UNIT* player)
 {
 #line 3633 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-    D2_ASSERT(player && UnitGetType(player) == UNIT_PLAYER);
+    BC_ASSERT(player && UnitGetType(player) == UNIT_PLAYER);
     bool bLocal1 = false;
     D2SkillsTxt* pLocal2;
     D2SkillsTxt* pLocal3;
@@ -1220,7 +1193,7 @@ int sub_00000001404A04A0(int nArg1)
 bool sub_00000001404A0540(UNIT* player, UNIT* townPortal)
 {
 #line 1956 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-    D2_ASSERT(player && UnitGetType(player) == UNIT_PLAYER);
+    BC_ASSERT(player && UnitGetType(player) == UNIT_PLAYER);
     if (!townPortal || UnitGetType(townPortal) != 2 || UnitGetClassEx(townPortal, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0x7A8) != 59)
         return false;
     int nLocal1 = sub_000000014050E060(UnitGetIdEx(townPortal, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"), 0x7AD));
@@ -1231,7 +1204,7 @@ bool sub_00000001404A0540(UNIT* player, UNIT* townPortal)
         return false;
     unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)player);
 #line 1982 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-    D2_ASSERT(townPortal->portalDestLevelId != INVALID_BYTE_LINK);
+    BC_ASSERT(townPortal->portalDestLevelId != INVALID_BYTE_LINK);
     D2LevelsTxt* pLocal4 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(nLocal3, townPortal->portalDestLevelId);
     if (!pLocal4 || sub_000000014036B040() && pLocal4->nAct == 4)
         return false;
@@ -1262,12 +1235,12 @@ void* sub_00000001404A07A0(UNIT* pArg1)
 bool sub_00000001404A07E0(UNIT* hUnit, int nArg2)
 {
 #line 3662 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-    D2_ASSERT_TEXT(hUnit, "hUnit");
+    BC_ASSERT(hUnit);
 #line 3663 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-    D2_ASSERT_TEXT((*(Object_1404A07E0_1**)&hUnit->uTypeData), "hUnit->uTypeData.ptPlrInfo");
+    BC_ASSERT_TEXT((*(Object_1404A07E0_1**)&hUnit->uTypeData), "hUnit->uTypeData.ptPlrInfo");
     Object_1404A07E0_2* snapshotCollection = (Object_1404A07E0_2*)(*(Object_1404A07E0_1**)&hUnit->uTypeData)->p218;
 #line 3666 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-    D2_ASSERT_TEXT(snapshotCollection, "snapshotCollection");
+    BC_ASSERT(snapshotCollection);
     bool nLocal2 = (unsigned int)sub_0000000140367DA0() >= snapshotCollection->nC4;
     if (nLocal2)
     {
@@ -1289,12 +1262,12 @@ bool sub_00000001404A07E0(UNIT* hUnit, int nArg2)
 void sub_00000001404A0980(UNIT* hUnit, unsigned int nArg2)
 {
 #line 3691 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-    D2_ASSERT_TEXT(hUnit, "hUnit");
+    BC_ASSERT(hUnit);
 #line 3692 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-    D2_ASSERT_TEXT((*(Object_1404A0980_1**)&hUnit->uTypeData), "hUnit->uTypeData.ptPlrInfo");
+    BC_ASSERT_TEXT((*(Object_1404A0980_1**)&hUnit->uTypeData), "hUnit->uTypeData.ptPlrInfo");
     Object_1404A0980_2* snapshotCollection = (Object_1404A0980_2*)(*(Object_1404A0980_1**)&hUnit->uTypeData)->p218;
 #line 3695 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-    D2_ASSERT_TEXT(snapshotCollection, "snapshotCollection");
+    BC_ASSERT(snapshotCollection);
     snapshotCollection->nC4 = nArg2;
     int nLocal2 = StatsGetCurrentStat(hUnit, 8, 0);
     int nLocal3 = nLocal2;
@@ -1321,12 +1294,12 @@ void sub_00000001404A0980(UNIT* hUnit, unsigned int nArg2)
 void sub_00000001404A0B50(UNIT* hUnit, unsigned int nArg2)
 {
 #line 3732 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-    D2_ASSERT_TEXT(hUnit, "hUnit");
+    BC_ASSERT(hUnit);
 #line 3733 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-    D2_ASSERT_TEXT((*(Object_1404A0B50_1**)&hUnit->uTypeData), "hUnit->uTypeData.ptPlrInfo");
+    BC_ASSERT_TEXT((*(Object_1404A0B50_1**)&hUnit->uTypeData), "hUnit->uTypeData.ptPlrInfo");
     Object_1404A0B50_2* snapshotCollection = (Object_1404A0B50_2*)(*(Object_1404A0B50_1**)&hUnit->uTypeData)->p218;
 #line 3736 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-    D2_ASSERT_TEXT(snapshotCollection, "snapshotCollection");
+    BC_ASSERT(snapshotCollection);
     int nLocal2 = StatsGetCurrentStat(hUnit, 8, 0);
     int nLocal3 = nLocal2;
     int nLocal4 = 800;
@@ -1466,9 +1439,9 @@ void sub_00000001404A1230(UNIT* pArg1)
         return;
     }
 #line 580 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-    D2_ASSERT_TEXT((void*)pArg1 == UnitGetControl(UnitGetControlIndex()), "playerUnit == UnitGetControl()");
+    BC_ASSERT_TEXT((void*)pArg1 == UnitGetControl(UnitGetControlIndex()), "playerUnit == UnitGetControl()");
 #line 581 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-    D2_ASSERT_TEXT(pArg1->dwAnimMode != 2 && pArg1->dwAnimMode != 3 && pArg1->dwAnimMode != 6, "playerUnit->playerMode != PMODE_WALK && playerUnit->playerMode != PMODE_RUN && playerUnit->playerMode != PMODE_TOWNWALK");
+    BC_ASSERT_TEXT(pArg1->dwAnimMode != 2 && pArg1->dwAnimMode != 3 && pArg1->dwAnimMode != 6, "playerUnit->playerMode != PMODE_WALK && playerUnit->playerMode != PMODE_RUN && playerUnit->playerMode != PMODE_TOWNWALK");
     void* pLocal1 = sub_000000014051D4C0();
     int nLocal2 = UnitGetControlIndex();
     sub_0000000140520240((Object_140520240*)pLocal1, nLocal2);
@@ -1740,7 +1713,7 @@ int sub_00000001404A1AD0(int nArg1, UNIT* pArg2, Object_1404A3D30* pArg3, int nA
         {
             nLocal20 = 1;
 #line 1175 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-            D2_ASSERT(newSkillType == SKILL_DODGE || newSkillType == SKILL_AVOID);
+            BC_ASSERT(newSkillType == SKILL_DODGE || newSkillType == SKILL_AVOID);
             if (sub_00000001403A9410(nLocal12, newSkillType) == 2 && ((UNIT_inA1AD0*)pArg2) == ((UNIT_inA1AD0*(*)(int))UnitGetControl)(UnitGetControlIndex()) && !sub_000000014039D190(((UNIT_inA1AD0*)pArg2)) && ((unsigned int(*)(const UNIT_inA1AD0*))UnitGetMode)((UNIT_inA1AD0 const*)((UNIT_inA1AD0*)pArg2)) != 1)
                 return 0;
         }
@@ -1928,7 +1901,7 @@ int sub_00000001404A1AD0(int nArg1, UNIT* pArg2, Object_1404A3D30* pArg3, int nA
         {
             UNIT_inA1AD0* pLocal25 = (UNIT_inA1AD0*)UnitGetFromId(nLocal17, nLocal16);
 #line 1483 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-            D2_ASSERT_TEXT(((UNIT_inA1AD0*)pArg2) == ((UNIT_inA1AD0*(*)(int))UnitGetControl)(UnitGetControlIndex()), "hUnit == UnitGetControl()");
+            BC_ASSERT_TEXT(((UNIT_inA1AD0*)pArg2) == ((UNIT_inA1AD0*(*)(int))UnitGetControl)(UnitGetControlIndex()), "hUnit == UnitGetControl()");
             unsigned char nLocal26 = ((int(*)(UNIT_inA1AD0*, const char*, int))UnitGetClassEx)(pLocal25, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0x5CE) == 59 ? true : false;
             unsigned char nLocal27 = ((int(*)(void*))UnitIsInTown)(((UNIT_inA1AD0*)pArg2)) ? true : false;
             if (nLocal26 && nLocal27 && ((bool(*)(void*, void*))sub_00000001404A0540)(((UNIT_inA1AD0*)pArg2), pLocal25))
@@ -3815,7 +3788,7 @@ void* sub_00000001404AAEC0(Object_1404AAEC0* pArg1, Object_1404AAEC0_1* pArg2)
 void sub_00000001404AB1B0(void* pArg1, ...)
 {
     void* pLocal1 = (void*)18;
-    sub_000000014034D200((D2AssertSite*)((D2DetailedAssertSite*)g_00000001499572D0), (void*)"The message queue for telemetry event %d must be of size greater than 0", &pLocal1);
+    sub_000000014034D200((bcErrorRecord*)(g_00000001499572D0), (void*)"The message queue for telemetry event %d must be of size greater than 0", &pLocal1);
 }
 
 // 0x00000001404ABDB0
@@ -3824,7 +3797,7 @@ void* sub_00000001404ABDB0(Object_1404ABDB0* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &pArg1->nA0);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_ARGS(!sub_00000001404AC9A0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(D2AssertSite*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 18);
+    BC_ASSERT_WITH(!sub_00000001404AC9A0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 18);
     if (sub_00000001404AC9A0(&pArg1->n08))
         sub_00000001404ABCF0(pArg1);
     void* pLocal2;
@@ -3864,14 +3837,14 @@ void sub_00000001404AC2A0(Object_1404AC2A0* pArg1, int nArg2)
 void* sub_00000001404AC2C0(Object_1404AC2C0* pArg1)
 {
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_ARGS(!sub_00000001404AC9A0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(D2AssertSite*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 18);
+    BC_ASSERT_WITH(!sub_00000001404AC9A0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 18);
     if (sub_00000001404AC9A0(&pArg1->n08))
         sub_00000001404ABCF0(pArg1);
     void* pLocal1 = &pArg1->n08;
     Object_1404ABF50* pLocal2 = (Object_1404ABF50*)sub_00000001404AAF90(pLocal1, pArg1->p98);
     pArg1->nA8 = 1;
 #line 218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_TEXT_MESSAGE(!sub_00000001404ABF50(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", "Trying to acquire a message that is already owned");
+    BC_ASSERT_MESSAGE(!sub_00000001404ABF50(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", sub_000000014034D0B0, "Trying to acquire a message that is already owned");
     sub_00000001404AC2A0((Object_1404AC2A0*)pLocal2, 1);
     return pLocal2;
 }

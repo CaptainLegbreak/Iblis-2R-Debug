@@ -2,7 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 3 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Game/UnitPrivate.h"
 
 
@@ -18,7 +18,7 @@
 int sub_0000000140F2FBF0(void* pArg1, UNIT* hPlayer, void* pArg3)
 {
 #line 20 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Friendly.cpp"
-    D2_ASSERT(UnitGetType(hPlayer) == UNIT_PLAYER);
+    BC_ASSERT(UnitGetType(hPlayer) == UNIT_PLAYER);
     PLAYERLIST_AllocPlayerList(pArg1, hPlayer, pArg3);
     PLAYERLIST_ToggleFlag(pArg1, hPlayer, (UNIT*)pArg3, 8, 0);
     return 1;
@@ -28,7 +28,7 @@ int sub_0000000140F2FBF0(void* pArg1, UNIT* hPlayer, void* pArg3)
 void sub_0000000140F2FC80(void* pArg1, UNIT* hPlayer, void* pArg3)
 {
 #line 35 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Friendly.cpp"
-    D2_ASSERT(UnitGetType(hPlayer) == UNIT_PLAYER);
+    BC_ASSERT(UnitGetType(hPlayer) == UNIT_PLAYER);
     PLAYERLIST_AllocPlayerList(pArg1, hPlayer, pArg3);
     PLAYERLIST_ToggleFlag(pArg1, hPlayer, (UNIT*)pArg3, 8, 1);
 }

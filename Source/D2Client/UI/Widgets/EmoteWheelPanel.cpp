@@ -3,16 +3,12 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <intrin.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2UI/Widgets.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssertMessage(&site, message); }() && (__debugbreak(), 0))))
 
 struct Buffer;
 struct Object_140512E70_1;
@@ -175,7 +171,7 @@ extern "C" float acosf(float);
 void* sub_0000000140895270()
 {
 #line 18 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\EmoteWheelPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "arrowPositions", 4, 376, TYPE_OF("IntPoint"), 8, 12, -1 },
         { nullptr, 0, 0, nullptr },
@@ -361,59 +357,59 @@ void sub_0000000140895B70(EmoteWheelPanel* pThis)
     if (((Object_1408957E0_in95B70*)pThis)->p170)
     {
         void* pLocal1 = c_str(sub_00000001408966D0(((Object_1408957E0_in95B70*)pThis)->p170));
-        if (!bcStrCmp(pLocal1, StrGetStringByKey(StringView("EmoteHelp"))))
+        if (!bcStrCmp(pLocal1, StrGetStringByKey(blz::string_view("EmoteHelp"))))
             MSG_SendWord(61, 26);
         else
         {
-            if (!bcStrCmp(pLocal1, StrGetStringByKey(StringView("EmoteFollowMe"))))
+            if (!bcStrCmp(pLocal1, StrGetStringByKey(blz::string_view("EmoteFollowMe"))))
                 MSG_SendWord(61, 27);
             else
             {
-                if (!bcStrCmp(pLocal1, StrGetStringByKey(StringView("EmoteForYou"))))
+                if (!bcStrCmp(pLocal1, StrGetStringByKey(blz::string_view("EmoteForYou"))))
                     MSG_SendWord(61, 28);
                 else
                 {
-                    if (!bcStrCmp(pLocal1, StrGetStringByKey(StringView("EmoteThanks"))))
+                    if (!bcStrCmp(pLocal1, StrGetStringByKey(blz::string_view("EmoteThanks"))))
                         MSG_SendWord(61, 29);
                     else
                     {
-                        if (!bcStrCmp(pLocal1, StrGetStringByKey(StringView("EmoteSorry"))))
+                        if (!bcStrCmp(pLocal1, StrGetStringByKey(blz::string_view("EmoteSorry"))))
                             MSG_SendWord(61, 30);
                         else
                         {
-                            if (!bcStrCmp(pLocal1, StrGetStringByKey(StringView("EmoteBye"))))
+                            if (!bcStrCmp(pLocal1, StrGetStringByKey(blz::string_view("EmoteBye"))))
                                 MSG_SendWord(61, 31);
                             else
                             {
-                                if (!bcStrCmp(pLocal1, StrGetStringByKey(StringView("EmoteDie"))))
+                                if (!bcStrCmp(pLocal1, StrGetStringByKey(blz::string_view("EmoteDie"))))
                                     MSG_SendWord(61, 32);
                                 else
                                 {
-                                    if (!bcStrCmp(pLocal1, StrGetStringByKey(StringView("EmoteRun"))))
+                                    if (!bcStrCmp(pLocal1, StrGetStringByKey(blz::string_view("EmoteRun"))))
                                         MSG_SendWord(61, 33);
                                     else
                                     {
-                                        if (!bcStrCmp(pLocal1, StrGetStringByKey(StringView("EmoteNotEnough"))))
+                                        if (!bcStrCmp(pLocal1, StrGetStringByKey(blz::string_view("EmoteNotEnough"))))
                                             MSG_SendWord(61, 34);
                                         else
                                         {
-                                            if (!bcStrCmp(pLocal1, StrGetStringByKey(StringView("EmoteNeedToTP"))))
+                                            if (!bcStrCmp(pLocal1, StrGetStringByKey(blz::string_view("EmoteNeedToTP"))))
                                                 MSG_SendWord(61, 35);
                                             else
                                             {
-                                                if (!bcStrCmp(pLocal1, StrGetStringByKey(StringView("EmoteBagFull"))))
+                                                if (!bcStrCmp(pLocal1, StrGetStringByKey(blz::string_view("EmoteBagFull"))))
                                                     MSG_SendWord(61, 36);
                                                 else
                                                 {
-                                                    if (!bcStrCmp(pLocal1, StrGetStringByKey(StringView("EmoteNeedThat"))))
+                                                    if (!bcStrCmp(pLocal1, StrGetStringByKey(blz::string_view("EmoteNeedThat"))))
                                                         MSG_SendWord(61, 37);
                                                     else
                                                     {
-                                                        if (!bcStrCmp(pLocal1, StrGetStringByKey(StringView("EmoteSelling"))))
+                                                        if (!bcStrCmp(pLocal1, StrGetStringByKey(blz::string_view("EmoteSelling"))))
                                                             MSG_SendWord(61, 38);
                                                         else
                                                         {
-                                                            if (!bcStrCmp(pLocal1, StrGetStringByKey(StringView("EmoteGG"))))
+                                                            if (!bcStrCmp(pLocal1, StrGetStringByKey(blz::string_view("EmoteGG"))))
                                                                 MSG_SendWord(61, 39);
                                                         }
                                                     }

@@ -5,23 +5,14 @@
 #include <cstring>
 #include <new>
 #include "D2R/Records.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2R/Game.h"
 #include "intrin.h"
 #include "D2Game/MonsterPrivate.h"
 
-#define BC_VERIFIED(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct D2AssertSite;
 struct D2DesecratedDataStrc;
 struct D2DesecratedModsStrc;
 struct D2DesecratedMonstersStrc;
@@ -43,7 +34,6 @@ struct Object_140D8B300_1;
 struct Object_140D8B390;
 struct Object_140D8B3C0;
 struct Object_140D8B4A0;
-struct VerifySite;
 
 enum class Byte : unsigned char {};
 
@@ -192,15 +182,6 @@ struct Object_140D8B4A0
     char _unk0x00[0x2E8];
     unsigned char n2E8;                     // 0x2E8
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 
 
@@ -215,7 +196,7 @@ void MonsterRegion_InitActRegions(unsigned char nVersion, D2MonsterRegionStrc** 
     ++aptRegions;
     const void* pctDifficultyLevel = ((const void*)DATATBLS_GetDifficultyLevelsTxtRecord(nVersion, nDifficulty));
 #line 132 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterRegion.cpp"
-    BC_VERIFIED(pctDifficultyLevel, "pctDifficultyLevel");
+    BC_VERIFY(pctDifficultyLevel);
     for (int i = 1; i < DataTablesGetNumLevels(nVersion); ++i)
     {
         D2MonsterRegionStrc* ptRegion = D2MonsterRegionStrc_ctor(sub_0000000141A00380());
@@ -433,7 +414,7 @@ int MonsterRegion_AdjustMonsterLevel(D2GameStrc* pArg1, int nArg2, int nArg3)
         }
         D2MonsterRegionStrc* region = (D2MonsterRegionStrc*)MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&((Object_140D8A420_1*)&pArg1->aptMonsterRegions)[0]), nArg2);
 #line 475 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterRegion.cpp"
-        D2_ASSERT_TEXT(region, "region");
+        BC_ASSERT(region);
         if (!region)
         {
             LogWrite("\"Desecrate\"", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterRegion.cpp", 478, "MonsterRegionAdjustMonsterLevel Could not find region %d", nArg2);
@@ -538,7 +519,7 @@ void MONSTERREGION_ClearDesecrated(D2MonsterRegionStrc* region)
 {
     ((D2MonsterRegionStrc_in8A880*)region)->tDesecratedData = D2DesecratedDataStrc{};
 #line 603 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterRegion.cpp"
-    D2_ASSERT_TEXT(((D2MonsterRegionStrc_in8A880*)region)->tDesecratedData.desecrated == false, "region->tDesecratedData.desecrated == false");
+    BC_ASSERT_TEXT(((D2MonsterRegionStrc_in8A880*)region)->tDesecratedData.desecrated == false, "region->tDesecratedData.desecrated == false");
 }
 
 // 0x0000000140D8A990

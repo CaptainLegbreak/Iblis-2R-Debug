@@ -2,17 +2,9 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 32 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/EnginePrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFY(expr) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 
 struct Object_1405F0FC0;
 struct Object_1405F1000;
@@ -38,7 +30,6 @@ struct Object_1405F2450;
 struct Object_1405F24A0;
 struct Object_1405F2560;
 struct Object_1405F2C20;
-struct VerifySite;
 struct sub_00000001405F0F40_Entry;
 struct sub_00000001405F16B0_Record;
 struct sub_00000001405F23F0_Record;
@@ -252,15 +243,6 @@ struct Object_1405F2C20
     char _unk0x00[0x98];
     unsigned char n98;                      // 0x98
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_00000001405F0F40_Entry
 {
     char _unk0x00[0x40];
@@ -294,7 +276,7 @@ void sub_00000001405F0EB0(void* pArg1)
         ptParticle = sub_00000001405F2E30(g_0000000149E81170);
     }
 #line 50 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Particle.cpp"
-    D2_ASSERT_TEXT(ptParticle, "ptParticle");
+    BC_ASSERT(ptParticle);
     memset(ptParticle, 0, 112);
     sub_000000014053BC30(pArg1, ptParticle);
 }
@@ -612,7 +594,7 @@ void GFXUTIL_UpdateMotion(UNIT* pArg1, float fArg2)
         if (hSourceUnit)
         {
 #line 420 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Particle.cpp"
-            D2_ASSERT(hSourceUnit);
+            BC_ASSERT(hSourceUnit);
             int nLocal2 = 0;
             int nLocal3 = 0;
             unsigned char nLocal4 = 8;
@@ -712,7 +694,7 @@ void sub_00000001405F1D90(UNIT* pArg1, float fArg2)
         if (hSourceUnit)
         {
 #line 553 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Particle.cpp"
-            D2_ASSERT(hSourceUnit);
+            BC_ASSERT(hSourceUnit);
             int nLocal2 = 0;
             int nLocal3 = 0;
             unsigned char nLocal4 = 8;

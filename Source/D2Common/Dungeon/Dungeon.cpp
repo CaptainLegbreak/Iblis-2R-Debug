@@ -5,31 +5,10 @@
 #include <cstring>
 #include <new>
 #include <intrin.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/DungeonPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001405581D0(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_000000014034D0B0(&site, message); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFY(expr) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 
-struct D2AssertSite;
 struct D2CoordStrc;
 struct D2Record14143B310Strc;
 struct Group_14090BF60_5;
@@ -161,7 +140,6 @@ struct Object_140B39C60;
 struct Object_140B39D90;
 struct Object_140B3C760;
 struct Room;
-struct VerifySite;
 
 
 typedef int (*Fn_14090B490)(void*, void*);
@@ -829,15 +807,6 @@ struct Object_140910760
     void** p08;                             // 0x08
     void* _unk0x10[2];
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 extern char g_0000000145CBF368[];   // 0x0000000145CBF368
 extern char g_0000000145CBF390[];   // 0x0000000145CBF390
@@ -1134,7 +1103,7 @@ ROOM* sub_000000014090BF60(unsigned char nArg1, void* pArg2, int nArg3, int nArg
         tGroup5.nLocal6 = nLocal3 + 3;
         void* hRoomTest = COLLISION_FindFreeSpotWithStep((ROOM*)pLocal4, (D2CoordStrc*)(&tGroup5.nLocal5), nArg7, 0x1C09, 0);
 #line 585 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp"
-        D2_ASSERT_TEXT_MESSAGE(hRoomTest, "hRoomTest", "Unable to find spawn location for act start");
+        BC_ASSERT_MESSAGE(hRoomTest, "hRoomTest", sub_00000001405581D0, "Unable to find spawn location for act start");
         pArg5->n00 = tGroup5.nLocal5;
         pArg6->n00 = tGroup5.nLocal6;
         return COLLISION_GetRoomBySubTileCoordinates((ROOM*)pLocal4, pArg5->n00, pArg6->n00);
@@ -1374,7 +1343,7 @@ int sub_000000014090CA40(Object_14090CA40_1* pArg1, ROOM* pArg2)
     Object_14090CA40_1* ptAct = pArg1;
     (void)(ptAct || (_wassert((wchar_t const*)L"ptAct", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 0x418), 0));
 #line 1049 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp"
-    D2_ASSERT_MESSAGE(!ptAct->fClient, "Only servers should use DungeonTestRoomCanUnTile.");
+    BC_ASSERT_MESSAGE(!ptAct->fClient, "!ptAct->fClient", sub_000000014034D0B0, "Only servers should use DungeonTestRoomCanUnTile.");
     (void)(pLocal1 || (_wassert((wchar_t const*)L"ptRoom", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 0x41A), 0));
     return sub_00000001409AD080(pLocal1->p18);
 }

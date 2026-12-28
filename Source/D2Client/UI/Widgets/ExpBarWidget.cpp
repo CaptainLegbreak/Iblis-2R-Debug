@@ -4,7 +4,7 @@
 // iblis: std:c++17
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
 
@@ -134,13 +134,13 @@ void* sub_0000000143F52DA0(ExpBarWidget* pThis)
             sub_0000000140F44E70(&tLocal2, pThis->n158, 128);
             Object_143F52DA0_2 tLocal3;
             sub_0000000140F44E70(&tLocal3, pThis->n15C, 128);
-            sub_00000001404109E0(&s_t14B8450B0, StrGetStringByKey(StringView("TooltipHUDExperienceBar")), &tLocal2, &tLocal3);
+            sub_00000001404109E0(&s_t14B8450B0, StrGetStringByKey(blz::string_view("TooltipHUDExperienceBar")), &tLocal2, &tLocal3);
         }
         else
         {
             int nLocal4 = pThis->n15C;
             int nLocal5 = pThis->n158;
-            void* pLocal6 = StrGetStringByKey(StringView("panelexp"));
+            void* pLocal6 = StrGetStringByKey(blz::string_view("panelexp"));
             sub_00000001404109E0(&s_t14B8450B0, pLocal6, nLocal5, nLocal4);
         }
         Object_143F52DA0_3 tLocal8;

@@ -5,20 +5,11 @@
 #include <initializer_list>
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014037A990(&site, message); }() && (__debugbreak(), 0))))
 
 struct Buffer;
-struct D2AssertSite;
 struct Interface_143F56EE0;
 struct Object_1415B0BC0;
 struct Object_1415B5BF0;
@@ -137,7 +128,7 @@ void sub_0000000143F56EE0(MiniMenuPanel* pThis)
 static void sub_0000000143F571A0(Object_143F571A0_1* pArg1, Object_143F571A0_2* pArg2)
 {
 #line 57 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\MiniMenuPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pArg1 && pArg2, "left && right", "Both out arguments must be set");
+    BC_ASSERT_MESSAGE(pArg1 && pArg2, "left && right", sub_000000014037A990, "Both out arguments must be set");
     std::initializer_list<int>&& list60 = { 22, 24, 25, 11, 23, 3 };
     Object_143F571A0* pLocal1 = (Object_143F571A0*)std::begin(list60);
     void* pLocal2 = (void*)std::end(list60);

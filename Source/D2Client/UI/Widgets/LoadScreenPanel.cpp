@@ -2,14 +2,10 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 18 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
 
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140366280(&site, message); }() && (__debugbreak(), 0))))
 
 struct Buffer;
 struct IAllocator_415AEB00;
@@ -228,7 +224,7 @@ void sub_0000000140365630(LoadScreenPanel* pThis)
             sub_00000001415B8980(pLocal3, &pThis->m_nonEnglishFilename.pData);
         }
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LoadScreenPanel.cpp"
-        D2_ASSERT_TEXT_MESSAGE(sub_00000001415B6E30(sub_0000000140367480((Object_1415B7850*)pThis->m_loadingScreenImage)), "m_loadingScreenImage->GetSprite()->IsValid()", "Loading screen image could not be loaded; open char progress bar sizing will be off");
+        BC_ASSERT_MESSAGE(sub_00000001415B6E30(sub_0000000140367480((Object_1415B7850*)pThis->m_loadingScreenImage)), "m_loadingScreenImage->GetSprite()->IsValid()", sub_0000000140366280, "Loading screen image could not be loaded; open char progress bar sizing will be off");
         Object_1415B7850* pLocal4 = (Object_1415B7850*)pThis->m_loadingScreenImage;
         sub_00000001415B7850(pLocal4, 0);
     }

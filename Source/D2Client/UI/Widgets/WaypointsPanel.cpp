@@ -3,41 +3,20 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <stdarg.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2Common/CmnAccess.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssertMessage(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_00000001406A2A40(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_ARGS(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
 
 struct Array_1406A4100;
 struct Buffer;
 struct D2Array_1406A36D0;
-struct D2AssertSite;
 struct D2ButtonWidgetStrc;
 struct D2UIWidgetStrc;
 struct Element_1406A4100;
@@ -139,7 +118,6 @@ struct Object_143EF3760;
 struct PropertyStore;
 struct StringView_1406013D0;
 struct TypeField;
-struct VerifySite;
 struct sub_0000000140384160_Arg;
 
 
@@ -684,15 +662,6 @@ struct TypeField
     int nIndex;                             // 0x24
     long long nExtra;                       // 0x28
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000140384160_Arg
 {
     sub_0000000140384160_Arg(void*);   // 0x0000000140384160
@@ -733,7 +702,7 @@ void sub_000000014069F9E0(WaypointsPanel* pThis)
     g_0000000149E89BA0 = -1;
     pThis->p170 = sub_00000001406A2CF0(pThis, (void*)"Tabs");
 #line 128 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\WaypointsPanel.cpp"
-    if (BC_VERIFY_VALUE_WITH(pThis->p170, "m_tabBar", "\"No tabs specified for waypoints panel\"", sub_000000014046CA40, "No tabs specified for waypoints panel"))
+    if (BC_VERIFY_MESSAGE(pThis->p170, "m_tabBar", sub_000000014046CA40, "No tabs specified for waypoints panel"))
     {
         int nLocal1 = 0;
         for (; nLocal1 < sub_00000001406A3DD0((Object_1406A3DD0*)pThis->p170); ++nLocal1)
@@ -746,7 +715,7 @@ void sub_000000014069F9E0(WaypointsPanel* pThis)
     }
     void* pLocal4 = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"Templates");
 #line 140 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\WaypointsPanel.cpp"
-    if (BC_VERIFY_VALUE_WITH(pLocal4, "templates", "\"Missing waypoints button templates\"", sub_0000000140341060, "Missing waypoints button templates"))
+    if (BC_VERIFY_MESSAGE(pLocal4, "templates", sub_0000000140341060, "Missing waypoints button templates"))
     {
         ((Interface_14069F9E0*)pLocal4)->vf9(0);
         ((Interface_14069F9E0*)pLocal4)->vf10(0);
@@ -874,7 +843,7 @@ void sub_00000001406A0100(WaypointsPanel* pThis)
 void* sub_00000001406A0270()
 {
 #line 106 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\WaypointsPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "buttonOffset", TYPE_NONE(0), 376, nullptr, 4, -1, -1 },
         { "selectableFontColor", 4, 396, TYPE_OF("D2WinFontColor"), 16, -1, -1 },
@@ -899,7 +868,7 @@ void sub_00000001406A0690(WaypointsPanel* pThis)
         {
             StringView_1406013D0 tLocal3;
             unsigned char nLocal4;
-            ((void*(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal3, (void const*)StrGetStringByKey(StringView("ControllerPromptTravelToWaypoint")), (unsigned long long)sub_0000000140335370(&nLocal4));
+            ((void*(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal3, (void const*)StrGetStringByKey(blz::string_view("ControllerPromptTravelToWaypoint")), (unsigned long long)sub_0000000140335370(&nLocal4));
             sub_00000001415DE3C0(pLocal1, 0, (StringView_1406013D0 const*)(&tLocal3));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal3));
             return;
@@ -937,8 +906,8 @@ void sub_00000001406A07B0(WaypointsPanel* pThis, Object_1406A07B0* pArg2)
             {
                 Object_140356B90 tLocal4;
                 sub_0000000140385CB0(&tLocal4);
-                void* pLocal7 = StrGetStringByKey(StringView("strOk"));
-                void* pLocal10 = StrGetStringByKey(StringView("DataNotDownloaded"));
+                void* pLocal7 = StrGetStringByKey(blz::string_view("strOk"));
+                void* pLocal10 = StrGetStringByKey(blz::string_view("DataNotDownloaded"));
                 sub_0000000141590370(pLocal10, pLocal7, &tLocal4, 0);
                 sub_0000000140356B90(&tLocal4);
             }
@@ -946,7 +915,7 @@ void sub_00000001406A07B0(WaypointsPanel* pThis, Object_1406A07B0* pArg2)
         break;
     default:
 #line 317 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\WaypointsPanel.cpp"
-        D2_ASSERT_MESSAGE(false, "Unknown Waypoints message");
+        BC_ASSERT_MESSAGE(false, "false", sub_00000001406A2A40, "Unknown Waypoints message");
     }
 }
 
@@ -1121,7 +1090,7 @@ void sub_00000001406A12C0(WaypointsPanel* pThis)
                     sub_00000001415DAAE0((Object_1415DAAE0*)pLocal8);
                     sub_00000001415DAC90((Object_1415DAC90*)pLocal8);
 #line 403 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\WaypointsPanel.cpp"
-                    if (BC_VERIFY_VALUE_WITH(!pLocal3, "!currentLevelButton", "\"Found more than one button for the current level.\"", sub_000000014034D0B0, "Found more than one button for the current level."))
+                    if (BC_VERIFY_MESSAGE(!pLocal3, "!currentLevelButton", sub_000000014034D0B0, "Found more than one button for the current level."))
                     {
                         pLocal3 = pLocal8;
                     }
@@ -1454,7 +1423,7 @@ void* sub_00000001406A35C0(Object_1406A35C0* pArg1, Object_1406A35C0_2* pArg2)
 void* sub_00000001406A3670(void* pArg1, unsigned long long nArg2)
 {
 #line 155 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\array.h"
-    D2_ASSERT_ARGS(nArg2 < 9, "n < N", "n", sub_0000000140334FE0, nArg2, 9);
+    BC_ASSERT_WITH(nArg2 < 9, "n < N", "n", sub_0000000140334FE0, nArg2, 9);
     return (char*)pArg1 + nArg2;
 }
 

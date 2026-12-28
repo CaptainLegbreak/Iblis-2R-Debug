@@ -5,22 +5,13 @@
 #include <new>
 #include <cstring>
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2Common/DataTblsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140A5F0C0(&site, message); }() && (__debugbreak(), 0))))
 
 struct Array_140B0FD90;
 struct BinField;
-struct D2AssertSite;
 struct Element_140B0FD90;
 struct Object_140B0CF10;
 struct Object_140B0CF10_1;
@@ -274,7 +265,7 @@ void sub_0000000140B0CF10(unsigned char nArg1)
     sub_0000000140B0F810(&pLocal1->n1588, sub_0000000140B0EB20(&tLocal2, nArg1, (void*)"inventory", aLocal3));
     sub_0000000140948030(&tLocal2);
 #line 103 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\InvTbls.cpp"
-    D2_ASSERT_TEXT_MESSAGE(((void*)((D2DataTablesStrc*)pLocal1)->inventoryInitStats.size()) == (void*)30, "dataTable->inventoryInitStats.size() == NUM_INVENTORY_PAGE_STATS * NUM_GAME_RESOLUTIONS", "Mismatched Inventory.txt data and inventory code, there should be 2 rows of inventory stats per inventory page");
+    BC_ASSERT_MESSAGE(((void*)((D2DataTablesStrc*)pLocal1)->inventoryInitStats.size()) == (void*)30, "dataTable->inventoryInitStats.size() == NUM_INVENTORY_PAGE_STATS * NUM_GAME_RESOLUTIONS", sub_0000000140A5F0C0, "Mismatched Inventory.txt data and inventory code, there should be 2 rows of inventory stats per inventory page");
 }
 
 // 0x0000000140B0E130

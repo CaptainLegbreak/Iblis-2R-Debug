@@ -3,16 +3,12 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <initializer_list>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
 #include "D2Client/BVTPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2InventoryStrc;
 struct Element_1403D49E0;
@@ -876,9 +872,9 @@ void sub_00000001407AF670(void* pArg1)
     int nLocal1;
     item = (UNIT*)sub_0000000140A6C250(inventory, 0, 0, &nLocal1, &nLocal1, 0, 0);
 #line 281 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT_TEXT(StatsGetCurrentStat(player, 14, 0) < 0x2328, "StatsGetCurrentStat(player, STATS_GOLD) < 9000");
+    BC_ASSERT_TEXT(StatsGetCurrentStat(player, 14, 0) < 0x2328, "StatsGetCurrentStat(player, STATS_GOLD) < 9000");
 #line 282 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DE00 == UnitGetClassEx(item, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp", 282), "itemClass == UnitGetClass(item)");
+    BC_ASSERT_TEXT(g_0000000149E8DE00 == UnitGetClassEx(item, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp", 282), "itemClass == UnitGetClass(item)");
 }
 
 // 0x00000001407AF900
@@ -886,7 +882,7 @@ void sub_00000001407AF900(void* pArg1)
 {
     g_0000000149E8DEC8 = UISystem::GetPanel("NpcDialogPanel");
 #line 438 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
     Object_1407BC9C0* pLocal1 = (Object_1407BC9C0*)sub_00000001407A4320(g_0000000149E8DEC8, (void*)"List");
     sub_00000001415E7330(sub_00000001407BC9C0(pLocal1, 1));
     sub_0000000141600C40(pLocal1, 1);
@@ -901,7 +897,7 @@ void sub_00000001407AFB00(void* pArg1)
     player = UnitGetControl(UnitGetControlIndex());
     item = (UNIT*)UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(player), 4, 306);
 #line 54 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(item);
+    BC_ASSERT(item);
     g_0000000149E8DDF8 = UnitGetIdEx(item, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp", 55);
     SELECT_RefreshHoverUnit(0, item);
     int nLocal1 = g_0000000149E8DDF8;
@@ -918,7 +914,7 @@ void sub_00000001407B01A0(void* pArg1)
 {
     g_0000000149E8DEC8 = UISystem::GetPanel("HireMenuPanel");
 #line 618 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
     void* pLocal1 = sub_00000001407A4320(g_0000000149E8DEC8, (void*)"ListContainer");
     UISystem::Broadcast(sub_00000001407BCA00(pLocal1));
 }
@@ -931,7 +927,7 @@ void sub_00000001407B0A10(void* pArg1)
     sub_0000000142A485A0(pLocal1, 2);
     npc = (UNIT*)UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(player), 1, 154);
 #line 206 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(npc);
+    BC_ASSERT(npc);
     g_0000000149E8DDFC = UnitGetIdEx(npc, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp", 207);
     int nLocal2 = UnitGetGameY(npc);
     int nLocal3 = UnitGetGameX(npc);
@@ -948,11 +944,11 @@ void sub_00000001407B0C20(void* pTest)
 {
     item = UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(g_0000000149E8DDE0), 4, 306);
 #line 90 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(item);
+    BC_ASSERT(item);
 #line 91 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(INVENTORYGetHandItem(inventory) != item);
+    BC_ASSERT(INVENTORYGetHandItem(inventory) != item);
 #line 92 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(!INVENTORYHasItemTest(inventory, item));
+    BC_ASSERT(!INVENTORYHasItemTest(inventory, item));
 }
 
 // 0x00000001407B0EF0
@@ -963,7 +959,7 @@ void sub_00000001407B0EF0(void* pArg1)
     sub_0000000142A485A0(pLocal1, 2);
     npc = (UNIT*)UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(player), 1, 150);
 #line 540 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(npc);
+    BC_ASSERT(npc);
     g_0000000149E8DDFC = UnitGetIdEx(npc, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp", 541);
     int nLocal2 = UnitGetGameY(npc);
     int nLocal3 = UnitGetGameX(npc);
@@ -980,9 +976,9 @@ void sub_00000001407B1290(void* pTest)
 {
     item = UnitGetFromId(g_0000000149E8DDF8, 4);
 #line 187 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(item);
+    BC_ASSERT(item);
 #line 188 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(INVENTORYHasItemTest(inventory, item));
+    BC_ASSERT(INVENTORYHasItemTest(inventory, item));
 }
 
 // 0x00000001407B1390
@@ -990,7 +986,7 @@ void sub_00000001407B1390(void* pTest)
 {
     item = UnitGetFromId(g_0000000149E8DDF8, 4);
 #line 72 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(INVENTORYGetHandItem(inventory) == item);
+    BC_ASSERT(INVENTORYGetHandItem(inventory) == item);
 #line 73 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
     sub_0000000140481FD0(0x18, UnitGetIdEx(item, __FILE__, __LINE__), 0, 0, 0);
 }
@@ -1000,7 +996,7 @@ void sub_00000001407B15F0(void* pArg1)
 {
     item = (UNIT*)UnitGetFromId(g_0000000149E8DDF8, 4);
 #line 504 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT_TEXT(INVENTORYHasItemTest((*(void**)&inventory), item), "INVENTORYHasItemTest(inventory, item)");
+    BC_ASSERT_TEXT(INVENTORYHasItemTest((*(void**)&inventory), item), "INVENTORYHasItemTest(inventory, item)");
     int nLocal1 = ItemGetInvPage(item);
     int nLocal2 = UnitGetGameY(item);
     int nLocal3 = UnitGetGameX(item);
@@ -1013,7 +1009,7 @@ void sub_00000001407B16E0(void* pArg1)
 {
     item = (UNIT*)UnitGetFromId(g_0000000149E8DDF8, 4);
 #line 510 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT_TEXT(INVENTORYGetHandItem((D2InventoryStrc*)inventory) == item, "INVENTORYGetHandItem(inventory) == item");
+    BC_ASSERT_TEXT(INVENTORYGetHandItem((D2InventoryStrc*)inventory) == item, "INVENTORYGetHandItem(inventory) == item");
     MSG_SendTwoDwords(26, g_0000000149E8DDF8, 4);
 }
 
@@ -1022,7 +1018,7 @@ void sub_00000001407B1840(void* pArg1)
 {
     npc = (UNIT*)UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(player), 1, 150);
 #line 549 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(npc);
+    BC_ASSERT(npc);
     g_0000000149E8DDFC = UnitGetIdEx(npc, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp", 550);
     SELECT_RefreshHoverUnit(0, npc);
     int nLocal1 = UnitGetGameY(npc);
@@ -1046,10 +1042,10 @@ void sub_00000001407B1BB0(void* pArg1)
 {
     player = UnitGetControl(UnitGetControlIndex());
 #line 163 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(!UnitIsDead(player));
+    BC_ASSERT(!UnitIsDead(player));
     npc = (UNIT*)UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(player), 2, 267);
 #line 166 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(npc);
+    BC_ASSERT(npc);
     g_0000000149E8DDFC = UnitGetIdEx(npc, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp", 167);
     SELECT_RefreshHoverUnit(0, npc);
     int nLocal1 = UnitGetGameY(npc);
@@ -1073,7 +1069,7 @@ void sub_00000001407B1EF0(void* pArg1)
 {
     g_0000000149E8DEC8 = sub_000000014158F7B0(11);
 #line 272 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
     Object_140355A80 tLocal1;
     Object_1405B5AC0* pLocal2 = (Object_1405B5AC0*)sub_0000000140355A80(&tLocal1, D2UINameStrc("InputMessage", 12), D2UINameStrc("RightMouseButtonDown", 20));
     UISystem::Broadcast(sub_00000001405B5AC0(pLocal2, g_0000000149E8DF00));
@@ -1088,7 +1084,7 @@ void sub_00000001407B2280(void* pArg1)
     sub_0000000142A485A0(pLocal1, 2);
     item = (UNIT*)UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(player), 4, 306);
 #line 304 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(item);
+    BC_ASSERT(item);
     g_0000000149E8DDF8 = UnitGetIdEx(item, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp", 305);
     SELECT_RefreshHoverUnit(0, item);
     int nLocal2 = g_0000000149E8DDF8;
@@ -1105,7 +1101,7 @@ void sub_00000001407B2490(void* pArg1)
 {
     g_0000000149E8DEC8 = UISystem::GetPanel("ScrollSpeechPanel");
 #line 559 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
     sub_00000001408DB240((Object_1408DB240*)sub_00000001407A4360(g_0000000149E8DEC8, (void*)"ScrollSpeechWidget"));
     sub_00000001404BA3C0(g_0000000149E8DDFC);
 }
@@ -1115,7 +1111,7 @@ void sub_00000001407B2540(void* pArg1)
 {
     g_0000000149E8DEC8 = UISystem::GetPanel("ScrollSpeechPanel");
 #line 332 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
     sub_00000001408DB240((Object_1408DB240*)sub_00000001407A4360(g_0000000149E8DEC8, (void*)"ScrollSpeechWidget"));
 }
 
@@ -1136,7 +1132,7 @@ void sub_00000001407B2A00(void* pArg1)
     item = (UNIT*)UnitGetFromId(g_0000000149E8DDF8, 4);
     inventory = UnitGetInventoryEx(player, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"), 353);
 #line 354 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(INVENTORYHasItemTest(inventory, item));
+    BC_ASSERT(INVENTORYHasItemTest(inventory, item));
     int nLocal1 = ItemGetInvPage(item);
     int nLocal2 = UnitGetGameY(item);
     int nLocal3 = UnitGetGameX(item);
@@ -1148,15 +1144,15 @@ void sub_00000001407B2A00(void* pArg1)
 void sub_00000001407B2B20(void* pArg1)
 {
 #line 360 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(INVENTORYGetHandItem(inventory) == item);
+    BC_ASSERT(INVENTORYGetHandItem(inventory) == item);
     g_0000000149E8DEC8 = sub_000000014158F7B0(11);
 #line 362 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
     Object_1407B2B20** pLocal1 = (Object_1407B2B20**)sub_000000014074AD70(g_0000000149E8DEC8, (void*)"grid");
     item = (UNIT*)(*pLocal1)->pC8(pLocal1, (void*)&(const Object_1407B2B20_1&)Object_1407B2B20_1{ 0, 0 });
     g_0000000149E8DE00 = UnitGetClassEx(item, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp", 365);
 #line 366 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(item);
+    BC_ASSERT(item);
     Object_1407B2B20_3 tLocal6;
     void* pLocal7 = (*pLocal1)->p80(pLocal1, &tLocal6, (void*)*(long long*)&(const Object_1407B2B20_2&)Object_1407B2B20_2{ 0, 0 });
     void* pLocal8;
@@ -1174,7 +1170,7 @@ void sub_00000001407B2F30(void* pArg1)
 {
     npc = (UNIT*)UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(player), 1, 154);
 #line 322 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(npc);
+    BC_ASSERT(npc);
     g_0000000149E8DDFC = UnitGetIdEx(npc, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp", 323);
     SELECT_RefreshHoverUnit(0, npc);
     int nLocal1 = UnitGetGameY(npc);
@@ -1197,9 +1193,9 @@ void sub_00000001407B2F30(void* pArg1)
 void sub_00000001407B30E0(void* pTest)
 {
 #line 474 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(StatsGetCurrentStat(item, STATS_DURABILITY) == StatsGetCurrentMaxDurability(item));
+    BC_ASSERT(StatsGetCurrentStat(item, STATS_DURABILITY) == StatsGetCurrentMaxDurability(item));
 #line 475 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(StatsGetCurrentStat(player, STATS_GOLD) < 9000);
+    BC_ASSERT(StatsGetCurrentStat(player, STATS_GOLD) < 9000);
 }
 
 // 0x00000001407B33A0
@@ -1207,7 +1203,7 @@ void sub_00000001407B33A0(void* pArg1)
 {
     npc = (UNIT*)UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(player), 1, 154);
 #line 215 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(npc);
+    BC_ASSERT(npc);
     g_0000000149E8DDFC = UnitGetIdEx(npc, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp", 216);
     SELECT_RefreshHoverUnit(0, npc);
     int nLocal1 = UnitGetGameY(npc);
@@ -1250,10 +1246,10 @@ void sub_00000001407B3590(void* pArg1)
 void sub_00000001407B3970(void* pArg1)
 {
 #line 588 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT_TEXT(!RosterPetsHasPets((UNIT*)player), "!RosterPetsHasPets(player)");
+    BC_ASSERT_TEXT(!RosterPetsHasPets((UNIT*)player), "!RosterPetsHasPets(player)");
     g_0000000149E8DEC8 = UISystem::GetPanel("NpcDialogPanel");
 #line 590 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
     void* pLocal1 = sub_00000001407A4320(g_0000000149E8DEC8, (void*)"List");
     sub_00000001415E7330((Object_1415E7330**)sub_00000001407BC9C0((Object_1407BC9C0*)pLocal1, 0));
     sub_0000000141600C40(pLocal1, 1);
@@ -1279,7 +1275,7 @@ void sub_00000001407B3D20(void* pArg1)
     player = UnitGetControl(UnitGetControlIndex());
     item = (UNIT*)UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(player), 4, 306);
 #line 396 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(item);
+    BC_ASSERT(item);
     g_0000000149E8DDF8 = UnitGetIdEx(item, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp", 397);
     SELECT_RefreshHoverUnit(0, item);
     int nLocal1 = g_0000000149E8DDF8;
@@ -1296,12 +1292,12 @@ void sub_00000001407B3EA0(void* pArg1)
 {
     g_0000000149E8DEC8 = sub_000000014158F7B0(11);
 #line 247 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
     Object_1407B3EA0** pLocal1 = (Object_1407B3EA0**)sub_000000014074AD70(g_0000000149E8DEC8, (void*)"grid");
     item = (UNIT*)(*pLocal1)->pC8(pLocal1, (void*)&(const Object_1407B3EA0_1&)Object_1407B3EA0_1{ 0, 0 });
     g_0000000149E8DE00 = UnitGetClassEx(item, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp", 250);
 #line 251 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(item);
+    BC_ASSERT(item);
     Object_1407B3EA0_3 tLocal6;
     void* pLocal7 = (*pLocal1)->p80(pLocal1, &tLocal6, (void*)*(long long*)&(const Object_1407B3EA0_2&)Object_1407B3EA0_2{ 0, 0 });
     void* pLocal8;
@@ -1329,7 +1325,7 @@ void sub_00000001407B42C0(void* pArg1)
 {
     npc = (UNIT*)UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(player), 1, 154);
 #line 416 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(npc);
+    BC_ASSERT(npc);
     g_0000000149E8DDFC = UnitGetIdEx(npc, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp", 417);
     SELECT_RefreshHoverUnit(0, npc);
     int nLocal1 = UnitGetGameY(npc);
@@ -1355,7 +1351,7 @@ void sub_00000001407B44B0(void* pArg1)
     inventory = UnitGetInventoryEx(player, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"), 63);
     item = (UNIT*)UnitGetFromId(g_0000000149E8DDF8, 4);
 #line 65 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(INVENTORYHasItemTest(inventory, item));
+    BC_ASSERT(INVENTORYHasItemTest(inventory, item));
     int nLocal1 = ItemGetInvPage(item);
     int nLocal2 = UnitGetGameY(item);
     int nLocal3 = UnitGetGameX(item);
@@ -1368,10 +1364,10 @@ bool sub_00000001407B4710(void* pArg1)
 {
     inventory = (D2InventoryStrc*)UnitGetInventoryEx((UNIT*)player, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp", 258);
 #line 259 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT_TEXT(!INVENTORYHasItemTest(inventory, item), "!INVENTORYHasItemTest(inventory, item)");
+    BC_ASSERT(!INVENTORYHasItemTest(inventory, item));
     g_0000000149E8DEC8 = UISystem::GetPanel("NpcDialogPanel");
 #line 261 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
     void* pLocal1 = sub_00000001407A4320(g_0000000149E8DEC8, (void*)"List");
     sub_00000001415E7330(sub_00000001407BC9C0((Object_1407BC9C0*)pLocal1, 0));
     sub_0000000141600C40(pLocal1, 1);
@@ -1406,7 +1402,7 @@ void sub_00000001407B4B50(void* pArg1)
 {
     npc = (UNIT*)UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(player), 1, 154);
 #line 313 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(npc);
+    BC_ASSERT(npc);
     g_0000000149E8DDFC = UnitGetIdEx(npc, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp", 314);
     int nLocal1 = UnitGetGameY(npc);
     int nLocal2 = UnitGetGameX(npc);
@@ -1421,7 +1417,7 @@ void sub_00000001407B4F90(void* pArg1)
 {
     item = (UNIT*)UnitGetFromId(g_0000000149E8DDF8, 4);
 #line 84 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT_TEXT(INVENTORYGetHandItem((D2InventoryStrc*)inventory) == item, "INVENTORYGetHandItem(inventory) == item");
+    BC_ASSERT_TEXT(INVENTORYGetHandItem((D2InventoryStrc*)inventory) == item, "INVENTORYGetHandItem(inventory) == item");
     sub_0000000140481EC0(23, g_0000000149E8DDF8);
 }
 
@@ -1431,7 +1427,7 @@ void sub_00000001407B5120(void* pArg1)
     player = UnitGetControl(UnitGetControlIndex());
     npc = (UNIT*)UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(player), 2, 267);
 #line 124 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(npc);
+    BC_ASSERT(npc);
     g_0000000149E8DDFC = UnitGetIdEx(npc, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp", 125);
     SELECT_RefreshHoverUnit(0, npc);
     int nLocal1 = UnitGetGameY(npc);
@@ -1455,7 +1451,7 @@ void sub_00000001407B5750(void* pArg1)
 {
     item = (UNIT*)UnitGetFromId(g_0000000149E8DDF8, 4);
 #line 147 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT_TEXT(INVENTORYHasItemTest(inventory, item), "INVENTORYHasItemTest(inventory, item)");
+    BC_ASSERT(INVENTORYHasItemTest(inventory, item));
 }
 
 // 0x00000001407B5930
@@ -1464,7 +1460,7 @@ void sub_00000001407B5930(void* pArg1)
     item = (UNIT*)UnitGetFromId(g_0000000149E8DDF8, 4);
     inventory = UnitGetInventoryEx(player, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"), 134);
 #line 135 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(INVENTORYHasItemTest(inventory, item));
+    BC_ASSERT(INVENTORYHasItemTest(inventory, item));
     int nLocal1 = ItemGetInvPage(item);
     int nLocal2 = UnitGetGameY(item);
     int nLocal3 = UnitGetGameX(item);
@@ -1477,7 +1473,7 @@ void sub_00000001407B5AB0(void* pTest)
 {
     item = UnitGetFromId(g_0000000149E8DDF8, 4);
 #line 181 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(INVENTORYGetHandItem(inventory) == item);
+    BC_ASSERT(INVENTORYGetHandItem(inventory) == item);
 #line 182 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
     sub_0000000140481FD0(0x18, UnitGetIdEx(item, __FILE__, __LINE__), 0, 0, 0);
 }
@@ -1487,7 +1483,7 @@ void sub_00000001407B5BB0(void* pTest)
 {
     item = UnitGetFromId(g_0000000149E8DDF8, 4);
 #line 141 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(INVENTORYGetHandItem(inventory) == item);
+    BC_ASSERT(INVENTORYGetHandItem(inventory) == item);
 #line 142 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
     sub_0000000140481FD0(0x18, UnitGetIdEx(item, __FILE__, __LINE__), 0, 0, 4);
 }
@@ -1510,7 +1506,7 @@ void sub_00000001407B60B0(void* pTest)
 {
     item = UnitGetFromId(g_0000000149E8DDF8, 4);
 #line 498 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(INVENTORYGetHandItem(inventory) == item);
+    BC_ASSERT(INVENTORYGetHandItem(inventory) == item);
 #line 499 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
     sub_0000000140481FD0(0x18, UnitGetIdEx(item, __FILE__, __LINE__), 0, 0, 0);
 }
@@ -1521,7 +1517,7 @@ void sub_00000001407B63B0(void* pArg1)
     player = UnitGetControl(UnitGetControlIndex());
     item = (UNIT*)UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(player), 4, 306);
 #line 113 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(item);
+    BC_ASSERT(item);
     g_0000000149E8DDF8 = UnitGetIdEx(item, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp", 114);
     SELECT_RefreshHoverUnit(0, item);
     int nLocal1 = g_0000000149E8DDF8;
@@ -1538,13 +1534,13 @@ void sub_00000001407B6BB0(void* pArg1)
 {
     item = (UNIT*)UnitGetFromId(g_0000000149E8DDF8, 4);
 #line 516 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(item);
+    BC_ASSERT(item);
 #line 517 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(INVENTORYGetHandItem(inventory) != item);
+    BC_ASSERT(INVENTORYGetHandItem(inventory) != item);
 #line 518 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(INVENTORYHasItemTest(inventory, item));
+    BC_ASSERT(INVENTORYHasItemTest(inventory, item));
 #line 519 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(INVENTORYGetItemBodyLocation(inventory, item) == INVBODYLOC_RARM);
+    BC_ASSERT(INVENTORYGetItemBodyLocation(inventory, item) == INVBODYLOC_RARM);
 }
 
 // 0x00000001407B6D00
@@ -1554,7 +1550,7 @@ void sub_00000001407B6D00(void* pArg1)
     sub_0000000142A485A0(pLocal1, 2);
     npc = (UNIT*)UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(player), 1, 154);
 #line 407 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(npc);
+    BC_ASSERT(npc);
     g_0000000149E8DDFC = UnitGetIdEx(npc, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp", 408);
     int nLocal2 = UnitGetGameY(npc);
     int nLocal3 = UnitGetGameX(npc);
@@ -1571,10 +1567,10 @@ void sub_00000001407B6E90(void* pArg1)
 {
     player = UnitGetControl(UnitGetControlIndex());
 #line 642 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT_TEXT(!UnitIsInTown((UNIT*)player), "!UnitIsInTown(player)");
+    BC_ASSERT_TEXT(!UnitIsInTown((UNIT*)player), "!UnitIsInTown(player)");
     npc = (UNIT*)UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(player), 2, 119);
 #line 645 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(npc);
+    BC_ASSERT(npc);
     g_0000000149E8DDFC = UnitGetIdEx(npc, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp", 646);
     SELECT_RefreshHoverUnit(0, npc);
     int nLocal1 = UnitGetGameY(npc);
@@ -1597,25 +1593,25 @@ void sub_00000001407B6E90(void* pArg1)
 void sub_00000001407B70D0(void* pArg1)
 {
 #line 374 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(INVENTORYGetHandItem(inventory) != item);
+    BC_ASSERT(INVENTORYGetHandItem(inventory) != item);
 #line 375 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(!INVENTORYHasItemTest(inventory, item));
+    BC_ASSERT(!INVENTORYHasItemTest(inventory, item));
 #line 376 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT_TEXT(StatsGetCurrentStat(player, 14, 0) > 0, "StatsGetCurrentStat(player, STATS_GOLD) > 0");
+    BC_ASSERT_TEXT(StatsGetCurrentStat(player, 14, 0) > 0, "StatsGetCurrentStat(player, STATS_GOLD) > 0");
 }
 
 // 0x00000001407B7300
 void sub_00000001407B7300(void* pUnused)
 {
 #line 624 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT(RosterPetsHasPets(player));
+    BC_ASSERT(RosterPetsHasPets(player));
 }
 
 // 0x00000001407B7610
 void sub_00000001407B7610(void* pArg1)
 {
 #line 450 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT_TEXT(StatsGetCurrentStat(item, 72, 0) == 1, "StatsGetCurrentStat(item, STATS_DURABILITY) == 1");
+    BC_ASSERT_TEXT(StatsGetCurrentStat(item, 72, 0) == 1, "StatsGetCurrentStat(item, STATS_DURABILITY) == 1");
     g_0000000149E8DEC8 = sub_000000014158F7B0(11);
     Object_140356B90 tLocal1;
     UISystem::Broadcast(sub_0000000140355A80(&tLocal1, D2UINameStrc("VendorPanelMessage", 18), D2UINameStrc("RepairAll", 9)));
@@ -1626,12 +1622,12 @@ void sub_00000001407B7610(void* pArg1)
 void sub_00000001407B7820(void* pArg1)
 {
 #line 456 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT_TEXT(StatsGetCurrentStat(item, 72, 0) == 1, "StatsGetCurrentStat(item, STATS_DURABILITY) == 1");
+    BC_ASSERT_TEXT(StatsGetCurrentStat(item, 72, 0) == 1, "StatsGetCurrentStat(item, STATS_DURABILITY) == 1");
 #line 457 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT_TEXT(!StatsGetCurrentStat(player, 14, 0), "StatsGetCurrentStat(player, STATS_GOLD) == 0");
+    BC_ASSERT_TEXT(!StatsGetCurrentStat(player, 14, 0), "StatsGetCurrentStat(player, STATS_GOLD) == 0");
     g_0000000149E8DEC8 = UISystem::GetPanel("NpcDialogPanel");
 #line 459 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
     Object_1407BC9C0* pLocal1 = (Object_1407BC9C0*)sub_00000001407A4320(g_0000000149E8DEC8, (void*)"List");
     sub_00000001415E7330(sub_00000001407BC9C0(pLocal1, 0));
     sub_0000000141600C40(pLocal1, 1);

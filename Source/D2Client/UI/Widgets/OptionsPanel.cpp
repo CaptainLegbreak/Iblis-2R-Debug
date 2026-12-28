@@ -6,23 +6,10 @@
 #include <new>
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
-#include "D2R/StringView.h"
+#include "bc/assert.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_ASSERT_SAY(expr, captures, text, message, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        __VA_ARGS__ }() && (__debugbreak(), 0)))
 
 struct Buffer;
 struct Buffer_inE3F50;
@@ -1038,7 +1025,7 @@ void sub_0000000143EDC4C0(OptionsPanel* pThis)
         pThis->m_leftPentagram = sub_00000001415B16D0(pThis, (void*)"LeftPentagram");
         pThis->m_rightPentagram = sub_00000001415B16D0(pThis, (void*)"RightPentagram");
 #line 45 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\OptionsPanel.cpp"
-        D2_ASSERT_TEXT(pThis->m_leftPentagram && pThis->m_rightPentagram, "m_leftPentagram && m_rightPentagram");
+        BC_ASSERT_TEXT(pThis->m_leftPentagram && pThis->m_rightPentagram, "m_leftPentagram && m_rightPentagram");
         sub_0000000143EDE920(pThis, 0);
         bLocal1 = true;
         Buffer tLocal2;
@@ -1086,7 +1073,7 @@ void sub_0000000143EDC6A0(OptionsPanel* pThis)
             if (pThis->b198)
             {
                 unsigned char nLocal10;
-                String_140335510 tText(StrGetStringByKey(StringView("ControllerSettingsAcceptAll")), sub_0000000140335370(&nLocal10));
+                String_140335510 tText(StrGetStringByKey(blz::string_view("ControllerSettingsAcceptAll")), sub_0000000140335370(&nLocal10));
                 ((Handler_1406013D0*)pLocal9)->sub_00000001415DE3C0(1, tText);
             }
             else
@@ -1401,7 +1388,7 @@ bool sub_0000000143EDD880(Object_143EDD880* pArg1, void* pArg2)
                         else
                         {
 #line 358 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\OptionsPanel.cpp"
-                            BC_ASSERT_SAY(false, (&c0 = *(Object_143EE36C0*)(&pLocal2)), "false", "\"Unsupported settings widget type\"", void* pLocal1 = sub_0000000140699950((&c0)->p00); return sub_00000001414ACE20(&site, (void*)"Unsupported settings widget type", &pLocal1););
+                            BC_ASSERT_SAY(false, (&c0 = *(Object_143EE36C0*)(&pLocal2)), "false", "\"Unsupported settings widget type\"", void* pLocal1 = sub_0000000140699950((&c0)->p00); return sub_00000001414ACE20(&record, (void*)"Unsupported settings widget type", &pLocal1););
                         }
                     }
                 }
@@ -1470,7 +1457,7 @@ void sub_0000000143EDDBF0(Object_143EDDBF0* pArg1, void* pArg2)
                                 {
                                 case 0:
 #line 413 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\OptionsPanel.cpp"
-                                    BC_ASSERT_SAY(false, (&c0 = *(Object_143EE3EB0*)(&pLocal1)), "false", "\"Unsupported settings widget type\"", void* pLocal1 = sub_0000000140699950((&c0)->p00); return sub_00000001414ACE20(&site, (void*)"Unsupported settings widget type", &pLocal1););
+                                    BC_ASSERT_SAY(false, (&c0 = *(Object_143EE3EB0*)(&pLocal1)), "false", "\"Unsupported settings widget type\"", void* pLocal1 = sub_0000000140699950((&c0)->p00); return sub_00000001414ACE20(&record, (void*)"Unsupported settings widget type", &pLocal1););
                                 }
                             }
                         }
@@ -1508,7 +1495,7 @@ void sub_0000000143EDDE20(Object_143EDDE20* pArg1, void* pArg2)
                 {
                     if (sub_0000000143EE4EE0(pArg1->p90))
                     {
-                        int nLocal5 = ((int(*)(Object_1416B4C50*, StringView))sub_00000001416B4C50)((Object_1416B4C50*)pLocal4, StringView((const char*)(((Object_142A481A0*)pArg1->p90)->sub_0000000142A481A0())));
+                        int nLocal5 = ((int(*)(Object_1416B4C50*, blz::string_view))sub_00000001416B4C50)((Object_1416B4C50*)pLocal4, blz::string_view((const char*)(((Object_142A481A0*)pArg1->p90)->sub_0000000142A481A0())));
                         if (nLocal5 >= 0)
                         {
                             sub_00000001416B4890((Object_1416B4890*)pLocal4, nLocal5);
@@ -1542,7 +1529,7 @@ void sub_0000000143EDDE20(Object_143EDDE20* pArg1, void* pArg2)
                                 {
                                 case 0:
 #line 466 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\OptionsPanel.cpp"
-                                    BC_ASSERT_SAY(false, (&c0 = *(Object_143EE3820*)(&pLocal1)), "false", "\"Unsupported settings widget type\"", void* pLocal1 = sub_0000000140699950((&c0)->p00); return sub_00000001414ACE20(&site, (void*)"Unsupported settings widget type", &pLocal1););
+                                    BC_ASSERT_SAY(false, (&c0 = *(Object_143EE3820*)(&pLocal1)), "false", "\"Unsupported settings widget type\"", void* pLocal1 = sub_0000000140699950((&c0)->p00); return sub_00000001414ACE20(&record, (void*)"Unsupported settings widget type", &pLocal1););
                                 }
                             }
                         }
@@ -1657,7 +1644,7 @@ void sub_0000000143EDE2A0(Object_143EDE2A0* pArg1, Object_143EDE2A0_2* pArg2, in
                             {
                             case 0:
 #line 549 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\OptionsPanel.cpp"
-                                BC_ASSERT_SAY(false, (&c0 = *(Object_143EE3C40*)(&pLocal1)), "false", "\"Unsupported settings widget type\"", void* pLocal1 = sub_0000000140699950((&c0)->p00); return sub_00000001414ACE20(&site, (void*)"Unsupported settings widget type", &pLocal1););
+                                BC_ASSERT_SAY(false, (&c0 = *(Object_143EE3C40*)(&pLocal1)), "false", "\"Unsupported settings widget type\"", void* pLocal1 = sub_0000000140699950((&c0)->p00); return sub_00000001414ACE20(&record, (void*)"Unsupported settings widget type", &pLocal1););
                             }
                         }
                     }
@@ -2035,7 +2022,7 @@ void sub_0000000143EE3920(Object_143EE3920* pArg1, void* pArg2)
         return;
     }
 #line 295 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\OptionsPanel.cpp"
-    BC_ASSERT_SAY(!FindDescendant((Widget*)pArg2, (char const*)c_str(&pArg1->n00)), (&c0 = *(char*)(&pArg1->n00)), "panel.FindDescendant(name.c_str()) == nullptr", "\"Option::EnableIf is only supported on carousel and button widgets\"", void* pLocal1 = c_str((&c0)); return sub_0000000140F47120(&site, (void*)"Option::EnableIf is only supported on carousel and button widgets", &pLocal1););
+    BC_ASSERT_SAY(!FindDescendant((Widget*)pArg2, (char const*)c_str(&pArg1->n00)), (&c0 = *(char*)(&pArg1->n00)), "panel.FindDescendant(name.c_str()) == nullptr", "\"Option::EnableIf is only supported on carousel and button widgets\"", void* pLocal1 = c_str((&c0)); return sub_0000000140F47120(&record, (void*)"Option::EnableIf is only supported on carousel and button widgets", &pLocal1););
 }
 
 // 0x0000000143EE3F50
@@ -2049,7 +2036,7 @@ void sub_0000000143EE3F50(void* pArg1, void* pArg2)
             pLocal1->Slot25();
             Buffer_inE3F50 tLocal2;
             unsigned char nLocal3;
-            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal2, (void const*)StrGetStringByKey(StringView("OptionsMenuOfflineDifficultyScalingTooltip")), (unsigned long long)sub_0000000140335370(&nLocal3));
+            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal2, (void const*)StrGetStringByKey(blz::string_view("OptionsMenuOfflineDifficultyScalingTooltip")), (unsigned long long)sub_0000000140335370(&nLocal3));
             sub_000000014072C340(pLocal1, &tLocal2);
             ((void(*)(Buffer_inE3F50&))FreeBuffer)(tLocal2);
             sub_00000001415FE740(pLocal1, 1);
@@ -2058,7 +2045,7 @@ void sub_0000000143EE3F50(void* pArg1, void* pArg2)
         pLocal1->Slot24();
         Buffer_inE3F50 tLocal4;
         unsigned char nLocal5;
-        ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal4, (void const*)StrGetStringByKey(StringView("OptionsMenuOfflineDifficultyScalingDisabledTooltip")), (unsigned long long)sub_0000000140335370(&nLocal5));
+        ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal4, (void const*)StrGetStringByKey(blz::string_view("OptionsMenuOfflineDifficultyScalingDisabledTooltip")), (unsigned long long)sub_0000000140335370(&nLocal5));
         sub_000000014072C340(pLocal1, &tLocal4);
         ((void(*)(Buffer_inE3F50&))FreeBuffer)(tLocal4);
         sub_00000001415FE740(pLocal1, 0);

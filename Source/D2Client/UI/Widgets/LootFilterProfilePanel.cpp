@@ -3,24 +3,14 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_VERIFY_VALUE(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 
 struct Buffer;
-struct D2AssertSite;
 struct D2ButtonWidgetStrc;
 struct D2UIWidgetStrc;
 struct Interface_143F16120;
@@ -114,7 +104,6 @@ struct Object_143FAB1A0;
 struct Object_143FACA80;
 struct PropertyStore;
 struct Reported;
-struct VerifySite;
 struct sub_00000001403C03E0_Pair;
 
 
@@ -639,15 +628,6 @@ struct Reported
     char _unk0x841[0x51B];
     char nD5C;                              // 0xD5C
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_00000001403C03E0_Pair
 {
     void* Make(void*);   // 0x00000001403C03E0
@@ -734,7 +714,7 @@ void sub_0000000143F15E50(LootFilterProfilePanel* pThis, void* pArg2)
 void sub_0000000143F16120(Object_143F16120* pArg1)
 {
 #line 214 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterProfilePanel.cpp"
-    if (BC_VERIFY_VALUE(pArg1->p190 && pArg1->p188, "m_rulesList && m_noRulesTextWidget"))
+    if (BC_VERIFY_TEXT(pArg1->p190 && pArg1->p188, "m_rulesList && m_noRulesTextWidget"))
     {
         int nLocal1 = sub_0000000141614900((Object_141614900*)pArg1->p190);
         ((Interface_143F16120*)pArg1->p190)->vf23();
@@ -767,7 +747,7 @@ void sub_0000000143F16120(Object_143F16120* pArg1)
         ((Object_143F16B60*)pArg1)->sub_0000000143F16B60(nLocal5, 0);
         unsigned char nLocal7;
         Object_143F16120_1 tLocal6;
-        ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal6, nLocal5 ? StrGetStringByKey(StringView("ProfileNoRules")) : StrGetStringByKey(StringView("NoProfileSelected")), (unsigned long long)sub_0000000140335370(&nLocal7));
+        ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal6, nLocal5 ? StrGetStringByKey(blz::string_view("ProfileNoRules")) : StrGetStringByKey(blz::string_view("NoProfileSelected")), (unsigned long long)sub_0000000140335370(&nLocal7));
         void* pLocal8 = pArg1->p188;
         Object_143F16120_2 tLocal9;
         ((sub_00000001403C03E0_Pair*)(&tLocal6))->Make(&tLocal9);
@@ -846,7 +826,7 @@ int sub_0000000143F16D50(Object_143F16D50* pArg1, int nArg2)
 void sub_0000000143F16FB0(Object_143F16FB0* pArg1, void* pArg2)
 {
 #line 310 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterProfilePanel.cpp"
-    if (BC_VERIFY_VALUE(pArg1->p180, "m_profileOptionsButton"))
+    if (BC_VERIFY_TEXT(pArg1->p180, "m_profileOptionsButton"))
     {
         void* pLocal1 = pArg1->p180;
         Object_143F16FB0_1 tLocal3;
@@ -857,7 +837,7 @@ void sub_0000000143F16FB0(Object_143F16FB0* pArg1, void* pArg2)
         sub_0000000141635E90(&tLocal5);
         unsigned char nLocal7;
         void* pLocal6 = sub_0000000140335370(&nLocal7);
-        void* pLocal10 = StrGetStringByKey(StringView("RenameProfile"));
+        void* pLocal10 = StrGetStringByKey(blz::string_view("RenameProfile"));
         Object_143F16FB0_4 tLocal11;
         ((void*(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal11, pLocal10, (unsigned long long)pLocal6);
         Object_143F16FB0_7 tLocal13;
@@ -874,7 +854,7 @@ void sub_0000000143F16FB0(Object_143F16FB0* pArg1, void* pArg2)
         {
             unsigned char nLocal17;
             void* pLocal16 = sub_0000000140335370(&nLocal17);
-            void* pLocal20 = StrGetStringByKey(StringView("ShareProfile"));
+            void* pLocal20 = StrGetStringByKey(blz::string_view("ShareProfile"));
             Object_143F16FB0_11 tLocal21;
             ((void*(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal21, pLocal20, (unsigned long long)pLocal16);
             Object_143F16FB0_12 tLocal22;
@@ -890,7 +870,7 @@ void sub_0000000143F16FB0(Object_143F16FB0* pArg1, void* pArg2)
         }
         unsigned char nLocal26;
         void* pLocal25 = sub_0000000140335370(&nLocal26);
-        void* pLocal29 = StrGetStringByKey(StringView("DeleteProfile"));
+        void* pLocal29 = StrGetStringByKey(blz::string_view("DeleteProfile"));
         Object_143F16FB0_16 tLocal30;
         ((void*(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal30, pLocal29, (unsigned long long)pLocal25);
         Object_143F16FB0_17 tLocal31;
@@ -999,7 +979,7 @@ void sub_0000000143F17C60(Object_143F17C60* pArg1, void* pArg2)
         {
             unsigned char nLocal14;
             void* pLocal13 = sub_0000000140335370(&nLocal14);
-            void* pLocal15 = StrGetStringByKey(StringView("EditRule"));
+            void* pLocal15 = StrGetStringByKey(blz::string_view("EditRule"));
             Object_143F17C60_5 tLocal16;
             ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal16, pLocal15, (unsigned long long)pLocal13);
             int nLocal17 = sub_00000001415A2C20((Object_1415A2C20*)pLocal1);
@@ -1010,7 +990,7 @@ void sub_0000000143F17C60(Object_143F17C60* pArg1, void* pArg2)
         }
         unsigned char nLocal20;
         void* pLocal19 = sub_0000000140335370(&nLocal20);
-        void* pLocal21 = StrGetStringByKey(StringView("RenameRule"));
+        void* pLocal21 = StrGetStringByKey(blz::string_view("RenameRule"));
         Object_143F17C60_8 tLocal22;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal22, pLocal21, (unsigned long long)pLocal19);
         int nLocal23 = sub_00000001415A2C20((Object_1415A2C20*)pLocal1);
@@ -1019,7 +999,7 @@ void sub_0000000143F17C60(Object_143F17C60* pArg1, void* pArg2)
         ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal24));
         unsigned char nLocal26;
         void* pLocal25 = sub_0000000140335370(&nLocal26);
-        void* pLocal27 = StrGetStringByKey(StringView("CopyRule"));
+        void* pLocal27 = StrGetStringByKey(blz::string_view("CopyRule"));
         Object_143F17C60_10 tLocal28;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal28, pLocal27, (unsigned long long)pLocal25);
         int nLocal29 = sub_00000001415A2C20((Object_1415A2C20*)pLocal1);
@@ -1028,7 +1008,7 @@ void sub_0000000143F17C60(Object_143F17C60* pArg1, void* pArg2)
         ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal30));
         unsigned char nLocal32;
         void* pLocal31 = sub_0000000140335370(&nLocal32);
-        void* pLocal33 = StrGetStringByKey(StringView("DeleteRule"));
+        void* pLocal33 = StrGetStringByKey(blz::string_view("DeleteRule"));
         Object_143F17C60_12 tLocal34;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal34, pLocal33, (unsigned long long)pLocal31);
         int nLocal35 = sub_00000001415A2C20((Object_1415A2C20*)pLocal1);

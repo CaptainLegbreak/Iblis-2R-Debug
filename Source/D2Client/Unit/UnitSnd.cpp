@@ -7,21 +7,12 @@
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
 #include "intrin.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/UnitPrivate.h"
 
-#define D2_ASSERT_ARGS(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014034D0B0(&site, message); }() && (__debugbreak(), 0))))
 
 struct Array_1404B7760;
 struct Buffer;
-struct D2DetailedAssertSite;
 struct D2InventoryStrc;
 struct D2Record1407BC900Strc;
 struct D2Record1407BC900Strc_inB5F30;
@@ -2543,7 +2534,7 @@ void* sub_00000001404B6530(Object_1404B6530* pArg1, Object_1404B6530_1* pArg2)
 void sub_00000001404B6B20(void* pArg1, ...)
 {
     void* pLocal1 = (void*)25;
-    sub_000000014034D200((D2AssertSite*)((D2DetailedAssertSite*)g_000000014995B300), (void*)"The message queue for telemetry event %d must be of size greater than 0", &pLocal1);
+    sub_000000014034D200((bcErrorRecord*)(g_000000014995B300), (void*)"The message queue for telemetry event %d must be of size greater than 0", &pLocal1);
 }
 
 // 0x00000001404B6FC0
@@ -2559,7 +2550,7 @@ void* sub_00000001404B7080(Object_1404B6FC0* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &((Object_1404B6FC0_inB7080*)pArg1)->n170);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_ARGS(!sub_00000001404B78E0(&((Object_1404B6FC0_inB7080*)pArg1)->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(D2AssertSite*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 25);
+    BC_ASSERT_WITH(!sub_00000001404B78E0(&((Object_1404B6FC0_inB7080*)pArg1)->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 25);
     if (sub_00000001404B78E0(&((Object_1404B6FC0_inB7080*)pArg1)->n08))
         sub_00000001404B6FC0((Object_1404B6FC0*)((Object_1404B6FC0_inB7080*)pArg1));
     void* pLocal2;
@@ -2593,14 +2584,14 @@ void sub_00000001404B7470(Object_1404B7470* pArg1, int nArg2)
 void* sub_00000001404B7490(Object_1404B6FC0* pArg1)
 {
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_ARGS(!sub_00000001404B78E0(&((Object_1404B6FC0_inB7490*)pArg1)->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(D2AssertSite*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 25);
+    BC_ASSERT_WITH(!sub_00000001404B78E0(&((Object_1404B6FC0_inB7490*)pArg1)->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 25);
     if (sub_00000001404B78E0(&((Object_1404B6FC0_inB7490*)pArg1)->n08))
         sub_00000001404B6FC0((Object_1404B6FC0*)((Object_1404B6FC0_inB7490*)pArg1));
     void* pLocal1 = &((Object_1404B6FC0_inB7490*)pArg1)->n08;
     Object_1404B7470* pLocal2 = (Object_1404B7470*)sub_00000001404B65E0(pLocal1, ((Object_1404B6FC0_inB7490*)pArg1)->p168);
     ((Object_1404B6FC0_inB7490*)pArg1)->n178 = 1;
 #line 218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_TEXT_MESSAGE(!sub_00000001404B7220(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", "Trying to acquire a message that is already owned");
+    BC_ASSERT_MESSAGE(!sub_00000001404B7220(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", sub_000000014034D0B0, "Trying to acquire a message that is already owned");
     sub_00000001404B7470(pLocal2, 1);
     return pLocal2;
 }

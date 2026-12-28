@@ -1,6 +1,7 @@
 #pragma once
 // What the files of D2Game/Ai share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/Inlines.h"
@@ -20,7 +21,6 @@ struct Buffer_140077640;
 struct D2AiFunctionRecordStrc;
 struct D2AiParamStrc;
 struct D2AiSearchStrc;
-struct D2AssertSite;
 struct D2DynamicPathStrc;
 struct D2HirelingAttackStrc;
 struct D2HirelingTxt;
@@ -778,7 +778,7 @@ void* sub_0000000140392000(void*, void*);   // 0x0000000140392000
 void sub_0000000140396920(void*, void*);   // 0x0000000140396920
 void sub_0000000140396AB0(void*, void*);   // 0x0000000140396AB0
 void sub_0000000140396E20(void*, void*);   // 0x0000000140396E20
-bool sub_00000001403B2FD0(D2AssertSite*, const char*, ...);   // 0x00000001403B2FD0
+bool sub_00000001403B2FD0(bcErrorRecord*, const char*, ...);   // 0x00000001403B2FD0
 void* sub_00000001403BE2E0(void*, void*);   // 0x00000001403BE2E0
 void* sub_00000001403BE3A0(void*, void*);   // 0x00000001403BE3A0
 void* sub_0000000140441E50(void*);   // 0x0000000140441E50

@@ -3,16 +3,12 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <intrin.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140891EC0(&site, message); }() && (__debugbreak(), 0))))
 
 struct Buffer;
 struct Interface_143F4DFB0;
@@ -541,7 +537,7 @@ void sub_0000000143F4ECF0(AttributeBallWidget* pThis, Object_143F4ECF0* pArg2)
 void* sub_0000000143F4EE90()
 {
 #line 72 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AttributeBallWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("FocusableWidget")[0] == '\0' || sub_00000001415A73B0((void*)"FocusableWidget"), "(\"FocusableWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"FocusableWidget\")", "TypeDesc for base type '" "FocusableWidget" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("FocusableWidget")[0] == '\0' || sub_00000001415A73B0((void*)"FocusableWidget"), "(\"FocusableWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"FocusableWidget\")", "\"TypeDesc for base type '\" \"FocusableWidget\" \"' not found! Check the registration order?\"", sub_0000000140891EC0, "TypeDesc for base type '" "FocusableWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "attribute", 5, 1368, TYPE_OF("AttributeBallType"), 4, -1, -1 },
         { "minLiquidHeight", TYPE_NONE(0), 1372, nullptr, 4, -1, -1 },
@@ -618,22 +614,12 @@ Object_143F50B60* sub_0000000143F50B60(void* pOwner, void* pFirst, void* pSecond
     return new Object_143F50B60(pFirst, pSecond);
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001406BC9C0(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000143F50BD0
 void* sub_0000000143F50BD0(AttributeBallWidget* pThis)
 {
 #line 332 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AttributeBallWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pThis->m_attribute == 0 || pThis->m_attribute == 1, "m_attribute == AttributeBallType::Health || m_attribute == AttributeBallType::Mana", "Attribute type must be set");
+    BC_ASSERT_MESSAGE(pThis->m_attribute == 0 || pThis->m_attribute == 1, "m_attribute == AttributeBallType::Health || m_attribute == AttributeBallType::Mana", sub_00000001406BC9C0, "Attribute type must be set");
     return &g_00000001489C7120[pThis->m_attribute];
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140891EC0(&site, message); }() && (__debugbreak(), 0))))
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F4DC30, 0x0000000143F50AA0

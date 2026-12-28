@@ -3,7 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Game/Damage.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
@@ -111,7 +111,7 @@ static int sub_0000000140E77F60(unsigned char nArg1, int nArg2);
 unsigned char MONSTERMODE_GetHpPercent128(UNIT* hUnit)
 {
 #line 357 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterEval.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit)
         return 0x80;
     const int nHitpoints = StatsGetCurrentStat(hUnit, 6, 0) >> 8;
@@ -125,7 +125,7 @@ unsigned char MONSTERMODE_GetHpPercent128(UNIT* hUnit)
 int sub_0000000140E76DE0(UNIT* hMonster)
 {
 #line 21 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterEval.cpp"
-    D2_ASSERT(hMonster && UnitGetType(hMonster) == UNIT_MONSTER);
+    BC_ASSERT(hMonster && UnitGetType(hMonster) == UNIT_MONSTER);
     if (!hMonster || UnitGetType(hMonster) != 1)
         return 0;
     return 1;
@@ -194,7 +194,7 @@ void D2GAME_MONSTER_ApplyCriticalDamage(UNIT* pArg1, void* pArg2, Object_140E770
 void MONSTERMODE_UpdateModeAttackStats(UNIT* hMonster, int nMode)
 {
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterEval.cpp"
-    D2_ASSERT(hMonster && UnitGetType(hMonster) == UNIT_MONSTER);
+    BC_ASSERT(hMonster && UnitGetType(hMonster) == UNIT_MONSTER);
     if (!hMonster || UnitGetType(hMonster) != UNIT_MONSTER)
         return;
     D2MonStatsTxt* ptStats = (D2MonStatsTxt*)sub_0000000140C1DDE0(hMonster);
@@ -211,7 +211,7 @@ void MONSTERMODE_UpdateModeAttackStats(UNIT* hMonster, int nMode)
     const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hMonster);
     int nDifficulty = gameCreateInfo.bDifficultyLevel;
 #line 123 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterEval.cpp"
-    D2_ASSERT(gameCreateInfo.bDifficultyLevel < (3));
+    BC_ASSERT(gameCreateInfo.bDifficultyLevel < (3));
     int bExpansion = gameCreateInfo.eGameType == GameType::Local && gameCreateInfo.bExpansion == 0 ? 0 : 1;
     int nBonus = 0;
     if (!StatsGetAlignment(hMonster))

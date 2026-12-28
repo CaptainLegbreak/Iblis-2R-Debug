@@ -4,23 +4,11 @@
 // iblis: std:c++17
 #include <intrin.h>
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "intrin.h"
 #include "D2Client/CorePrivate.h"
 
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403EA630(&site, message); }() && (__debugbreak(), 0))))
-#define BC_VERIFIED(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Array_1403ED7A0;
 struct Array_1403EE010;
@@ -28,7 +16,6 @@ struct Buffer;
 struct Class_1403EE840;
 struct Class_1403EEB40;
 struct ControllerInputHandler;
-struct D2AssertSite;
 struct D2Record140F0C810Strc;
 struct Element_1403ED7A0;
 struct Element_1403EF2C0;
@@ -151,7 +138,6 @@ struct Object_1403EF360_1;
 struct ProfilerBuffer;
 struct ProfilerContext;
 struct Vector_1403EF2C0;
-struct VerifySite;
 struct sub_0000000140385C90;
 
 typedef unsigned long long size_t;
@@ -771,15 +757,6 @@ struct Vector_1403EF2C0
     Element_1403EF2C0* m_data;              // 0x00
     unsigned long long m_size;              // 0x08
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000140385C90
 {
     sub_0000000140385C90();   // 0x0000000140385C90
@@ -884,7 +861,7 @@ void* sub_00000001403E74B0(int* pArg1, void* pArg2)
     }
     Object_1403E74B0* p = (Object_1403E74B0*)sub_00000001403E8CC0(*pArg1);
 #line 184 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
-    D2_ASSERT(p != nullptr);
+    BC_ASSERT(p != nullptr);
     sub_00000001403EC710(&p->n00, sub_00000001403EB910(pArg2));
     int nLocal2 = 0;
     sub_00000001403E8B60(sub_00000001403EB1D0((int*)(&p->n28), &nLocal2));
@@ -950,7 +927,7 @@ void* EventSystemUpdate(void* pArg1, int* pArg2)
     {
         Object_1403E7770_1* p = (Object_1403E7770_1*)sub_00000001403E8CC0(*pArg2);
 #line 277 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
-        D2_ASSERT(p != nullptr);
+        BC_ASSERT(p != nullptr);
         unsigned char nLocal2 = !p->n2C ? true : false;
         if (sub_00000001403EB5F0((Object_1403EB5F0_1*)(&p->n2C), &nLocal2))
             break;
@@ -991,7 +968,7 @@ void* EventSystemUpdate(void* pArg1, int* pArg2)
 void* sub_00000001403E7990(int nArg1, void* handler)
 {
 #line 319 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
-    D2_ASSERT(handler != nullptr);
+    BC_ASSERT(handler != nullptr);
     Object_1403E7990 tLocal1;
     sub_00000001403EC460(&tLocal1);
     tLocal1.p08 = handler;
@@ -1008,7 +985,7 @@ void* sub_00000001403E7990(int nArg1, void* handler)
     tLocal8 = tLocal5;
     void* pLocal9 = sub_00000001403EB640((Object_1403EB640*)pLocal7, pLocal6, &tLocal8);
 #line 331 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pLocal9 == sub_00000001403EE820((Object_1403EE820_1*)(&pLocal2->n28)), "i == manager.handlers.end()", "EventSystem is attempting to register a duplicate id and handler.");
+    BC_ASSERT_MESSAGE(pLocal9 == sub_00000001403EE820((Object_1403EE820_1*)(&pLocal2->n28)), "i == manager.handlers.end()", sub_00000001403EA630, "EventSystem is attempting to register a duplicate id and handler.");
     Object_1403E7990_4 tLocal10 = {};
     unsigned char nLocal11 = tLocal10.n00;
     unsigned char nLocal12 = nLocal11;
@@ -1043,7 +1020,7 @@ void sub_00000001403E7B90(int nArg1, void* pArg2)
 void sub_00000001403E7CD0(Object_1403E7CD0* pTbl, int nArg2, int nArg3)
 {
 #line 360 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
-    D2_ASSERT(pTbl);
+    BC_ASSERT(pTbl);
     for (unsigned int nLocal1 = 0; nLocal1 < nArg2; ++nLocal1)
     {
         sub_00000001403E7990(pTbl[(unsigned long long)nLocal1].n00, pTbl[(unsigned long long)nLocal1].p08);
@@ -1068,7 +1045,7 @@ void sub_00000001403E7CD0(Object_1403E7CD0* pTbl, int nArg2, int nArg3)
 void sub_00000001403E7DB0(Object_1403E7DB0* pTbl, int nArg2)
 {
 #line 392 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
-    D2_ASSERT(pTbl);
+    BC_ASSERT(pTbl);
     for (unsigned int nLocal1 = 0; nLocal1 < nArg2; ++nLocal1)
     {
         sub_00000001403E7B90(pTbl[(unsigned long long)nLocal1].n00, pTbl[(unsigned long long)nLocal1].p08);
@@ -1088,7 +1065,7 @@ void sub_00000001403E7E80()
 {
     Object_1403E7E80* pLocal1 = (Object_1403E7E80*)sub_00000001403E8980();
 #line 409 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
-    if (!BC_VERIFIED(!sub_00000001403EE770(&pLocal1->n840), "!manager.handlersStack.empty()"))
+    if (!BC_VERIFY_TEXT(!sub_00000001403EE770(&pLocal1->n840), "!manager.handlersStack.empty()"))
         return;
     sub_00000001403EC750(&pLocal1->n28, sub_00000001403EB920(sub_00000001403EE480((Object_1403EE480_1*)(&pLocal1->n840))));
     ((void*(*)(void*))sub_00000001403EF2C0)(&pLocal1->n840);
@@ -1324,17 +1301,12 @@ void EventSystemRun(void* pArg1)
     sub_0000000140356B70(pArg1);
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403EA500(&site, message); }() && (__debugbreak(), 0))))
 // 0x00000001403E8A00
 static int sub_00000001403E8A00(void* pArg1)
 {
     Object_1403E8A00* pLocal1 = (Object_1403E8A00*)sub_00000001403E8980();
 #line 105 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pLocal1->p20, "manager.idleOpIdMask != 0", "64 simultaneous idle ops ought to be enough for anybody!");
+    BC_ASSERT_MESSAGE(pLocal1->p20, "manager.idleOpIdMask != 0", sub_00000001403EA500, "64 simultaneous idle ops ought to be enough for anybody!");
     int nLocal2;
     ((void(*)(void*, void*))sub_00000001403E7430)(&nLocal2, pLocal1->p20);
     pLocal1->p20 = (void*)((long long)pLocal1->p20 & ~((long long)((void*)1) << nLocal2));
@@ -1345,16 +1317,11 @@ static int sub_00000001403E8A00(void* pArg1)
     int nLocal8;
     sub_00000001403EB2A0((Object_1403EB2A0*)pLocal5, &tLocal7, (void*)"", sub_00000001403EB8C0(&nLocal8, &nLocal6), &nLocal4);
 #line 112 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
-    D2_ASSERT_TEXT(tLocal7.n18, "emplaced.second");
+    BC_ASSERT_TEXT(tLocal7.n18, "emplaced.second");
     auto pLocal9 = sub_00000001403EB910(pArg1);
     sub_00000001403EC710(&((Object_1403E8A00_2*)sub_00000001403EC8D0(&tLocal7))->n08, pLocal9);
     return ((Object_1403E8A00_2*)sub_00000001403EC8D0(&tLocal7))->n00;
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403EA630(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x00000001403E8B60
 static void sub_00000001403E8B60(int nArg1)
@@ -1921,7 +1888,7 @@ bool sub_00000001403EBA40(int nArg1)
 {
     unsigned char nLocal1 = (unsigned char)nArg1;
 #line 22 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\NarrowCast.h"
-    D2_ASSERT_TEXT(nLocal1 == nArg1 && ((int(*)(void*))sub_00000001403EBCF0)(&nLocal1) == ((int(*)(void*))sub_00000001403A6770)(&nArg1), "t_sourceType(result) == val && signof(result) == signof(val)");
+    BC_ASSERT_TEXT(nLocal1 == nArg1 && ((int(*)(void*))sub_00000001403EBCF0)(&nLocal1) == ((int(*)(void*))sub_00000001403A6770)(&nArg1), "t_sourceType(result) == val && signof(result) == signof(val)");
     return *(bool*)&nLocal1;
 }
 
@@ -1987,7 +1954,7 @@ void* sub_00000001403ECA00(long long nArg1, double dArg2)
 static void sub_00000001403ECB80(Object_1403ECB80* pArg1)
 {
 #line 196 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
-    D2_ASSERT_TEXT(pArg1->p00, "p != nullptr");
+    BC_ASSERT_TEXT(pArg1->p00, "p != nullptr");
 }
 
 // 0x00000001403ECC10
@@ -2255,7 +2222,7 @@ static void sub_00000001403EF2C0(Vector_1403EF2C0* pThis)
 {
     unsigned char uTag;
 #line 578 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\vector.h"
-    D2_ASSERT_TEXT(pThis->m_size > 0, "m_size > 0");
+    BC_ASSERT_TEXT(pThis->m_size > 0, "m_size > 0");
     pThis->m_size--;
     sub_00000001403EAE80(&pThis->m_data[pThis->m_size], uTag);
 }

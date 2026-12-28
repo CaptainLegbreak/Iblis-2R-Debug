@@ -2,33 +2,16 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 9 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403AE8E0(&site, message); }() && (__debugbreak(), 0))))
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_00000001403AE420(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_ARGS(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
 
 struct Buffer;
-struct D2AssertSite;
 struct Object_140356B90;
 struct Object_14041E4B0;
 struct Object_14041E610;
@@ -244,7 +227,7 @@ void sub_0000000143F60900(KeyBindingItemWidget* pThis)
     pThis->m_primaryKeyName = sub_000000014069D660(pThis, (void*)"PrimaryKeyName");
     pThis->m_secondaryKeyName = sub_000000014069D660(pThis, (void*)"SecondaryKeyName");
 #line 124 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\KeyBindingItemWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pThis->m_bindingName && pThis->m_primaryKeyName && pThis->m_secondaryKeyName, "m_bindingName && m_primaryKeyName && m_secondaryKeyName", "KeyBindingItemWidget must have BindingName, PrimaryKeyName, SecondaryKeyName");
+    BC_ASSERT_MESSAGE(pThis->m_bindingName && pThis->m_primaryKeyName && pThis->m_secondaryKeyName, "m_bindingName && m_primaryKeyName && m_secondaryKeyName", sub_00000001403AE8E0, "KeyBindingItemWidget must have BindingName, PrimaryKeyName, SecondaryKeyName");
     sub_00000001415B01F0(pThis);
 }
 
@@ -300,16 +283,11 @@ void sub_0000000143F609D0(KeyBindingItemWidget* pThis)
     sub_00000001415E69A0(pThis);
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140891EC0(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000143F60DA0
 void* sub_0000000143F60DA0()
 {
 #line 23 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\KeyBindingItemWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("FocusableWidget")[0] == '\0' || sub_00000001415A73B0((void*)"FocusableWidget"), "(\"FocusableWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"FocusableWidget\")", "TypeDesc for base type '" "FocusableWidget" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("FocusableWidget")[0] == '\0' || sub_00000001415A73B0((void*)"FocusableWidget"), "(\"FocusableWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"FocusableWidget\")", "\"TypeDesc for base type '\" \"FocusableWidget\" \"' not found! Check the registration order?\"", sub_0000000140891EC0, "TypeDesc for base type '" "FocusableWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "selectedColor", 4, 1368, TYPE_OF("D2WinFontColor"), 16, -1, -1 },
         { "boundColor", 4, 1384, TYPE_OF("D2WinFontColor"), 16, -1, -1 },
@@ -322,11 +300,6 @@ void* sub_0000000143F60DA0()
     static sub_0000000143F631F0 s_tType((void*)s_aFields);
     return &s_tType;
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403AE8E0(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x0000000143F611B0
 void sub_0000000143F611B0(Object_143F611B0* pArg1, void* pArg2, int nArg3, int nArg4)
@@ -336,7 +309,7 @@ void sub_0000000143F611B0(Object_143F611B0* pArg1, void* pArg2, int nArg3, int n
     Object_1406A3DF0* primaryButton = (Object_1406A3DF0*)sub_00000001406A2C30(pArg1, (void*)"PrimaryKeyButton");
     Object_1406A3DF0* secondaryButton = (Object_1406A3DF0*)sub_00000001406A2C30(pArg1, (void*)"SecondaryKeyButton");
 #line 136 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\KeyBindingItemWidget.cpp"
-    D2_ASSERT_MESSAGE(primaryButton && secondaryButton, "KeyBindingItemWidget must have PrimaryKeyButton, SecondaryKeyButton");
+    BC_ASSERT_MESSAGE(primaryButton && secondaryButton, "primaryButton && secondaryButton", sub_00000001403AE420, "KeyBindingItemWidget must have PrimaryKeyButton, SecondaryKeyButton");
     sub_0000000140355A80_Arg tLocal1{By_611B0::sub_000000014035B680_Arg((void*)"KeyBindingPanelMessage", (void*)22), By_611B0::sub_000000014035B680_Arg((void*)"StartBinding", (void*)12)};
     Object_143F611B0_1 tLocal2;
     tLocal2.n00 = nArg4;
@@ -408,144 +381,144 @@ static void* sub_0000000143F61860(unsigned int nArg1)
     switch (nArg1)
     {
     case 0:
-        return StrGetStringByKey(StringView("CfgCharacter"));
+        return StrGetStringByKey(blz::string_view("CfgCharacter"));
     case 1:
-        return StrGetStringByKey(StringView("CfgInventory"));
+        return StrGetStringByKey(blz::string_view("CfgInventory"));
     case 2:
-        return StrGetStringByKey(StringView("CfgParty"));
+        return StrGetStringByKey(blz::string_view("CfgParty"));
     case 3:
-        return StrGetStringByKey(StringView("CfgMessageLog"));
+        return StrGetStringByKey(blz::string_view("CfgMessageLog"));
     case 4:
-        return StrGetStringByKey(StringView("CfgQuestLog"));
+        return StrGetStringByKey(blz::string_view("CfgQuestLog"));
     case 5:
-        return StrGetStringByKey(StringView("CfgChat"));
+        return StrGetStringByKey(blz::string_view("CfgChat"));
     case 6:
-        return StrGetStringByKey(StringView("CfgHelp"));
+        return StrGetStringByKey(blz::string_view("CfgHelp"));
     case 7:
-        return StrGetStringByKey(StringView("CfgAutoMap"));
+        return StrGetStringByKey(blz::string_view("CfgAutoMap"));
     case 8:
-        return StrGetStringByKey(StringView("CfgAutoMapCenter"));
+        return StrGetStringByKey(blz::string_view("CfgAutoMapCenter"));
     case 9:
-        return StrGetStringByKey(StringView("CfgAutoMapFade"));
+        return StrGetStringByKey(blz::string_view("CfgAutoMapFade"));
     case 10:
-        return StrGetStringByKey(StringView("CfgAutoMapParty"));
+        return StrGetStringByKey(blz::string_view("CfgAutoMapParty"));
     case 11:
-        return StrGetStringByKey(StringView("CfgAutoMapNames"));
+        return StrGetStringByKey(blz::string_view("CfgAutoMapNames"));
     case 45:
-        return StrGetStringByKey(StringView("CfgToggleminimap"));
+        return StrGetStringByKey(blz::string_view("CfgToggleminimap"));
     case 12:
-        return StrGetStringByKey(StringView("CfgSkillTree"));
+        return StrGetStringByKey(blz::string_view("CfgSkillTree"));
     case 13:
-        return StrGetStringByKey(StringView("CfgSkillPick"));
+        return StrGetStringByKey(blz::string_view("CfgSkillPick"));
     case 14:
-        return StrGetStringByKey(StringView("CfgSkill1"));
+        return StrGetStringByKey(blz::string_view("CfgSkill1"));
     case 15:
-        return StrGetStringByKey(StringView("CfgSkill2"));
+        return StrGetStringByKey(blz::string_view("CfgSkill2"));
     case 16:
-        return StrGetStringByKey(StringView("CfgSkill3"));
+        return StrGetStringByKey(blz::string_view("CfgSkill3"));
     case 17:
-        return StrGetStringByKey(StringView("CfgSkill4"));
+        return StrGetStringByKey(blz::string_view("CfgSkill4"));
     case 18:
-        return StrGetStringByKey(StringView("CfgSkill5"));
+        return StrGetStringByKey(blz::string_view("CfgSkill5"));
     case 19:
-        return StrGetStringByKey(StringView("CfgSkill6"));
+        return StrGetStringByKey(blz::string_view("CfgSkill6"));
     case 20:
-        return StrGetStringByKey(StringView("CfgSkill7"));
+        return StrGetStringByKey(blz::string_view("CfgSkill7"));
     case 21:
-        return StrGetStringByKey(StringView("CfgSkill8"));
+        return StrGetStringByKey(blz::string_view("CfgSkill8"));
     case 46:
-        return StrGetStringByKey(StringView("CfgSkill9"));
+        return StrGetStringByKey(blz::string_view("CfgSkill9"));
     case 47:
-        return StrGetStringByKey(StringView("CfgSkill10"));
+        return StrGetStringByKey(blz::string_view("CfgSkill10"));
     case 48:
-        return StrGetStringByKey(StringView("CfgSkill11"));
+        return StrGetStringByKey(blz::string_view("CfgSkill11"));
     case 49:
-        return StrGetStringByKey(StringView("CfgSkill12"));
+        return StrGetStringByKey(blz::string_view("CfgSkill12"));
     case 50:
-        return StrGetStringByKey(StringView("CfgSkill13"));
+        return StrGetStringByKey(blz::string_view("CfgSkill13"));
     case 51:
-        return StrGetStringByKey(StringView("CfgSkill14"));
+        return StrGetStringByKey(blz::string_view("CfgSkill14"));
     case 52:
-        return StrGetStringByKey(StringView("CfgSkill15"));
+        return StrGetStringByKey(blz::string_view("CfgSkill15"));
     case 53:
-        return StrGetStringByKey(StringView("CfgSkill16"));
+        return StrGetStringByKey(blz::string_view("CfgSkill16"));
     case 22:
-        return StrGetStringByKey(StringView("CfgBeltShow"));
+        return StrGetStringByKey(blz::string_view("CfgBeltShow"));
     case 23:
-        return StrGetStringByKey(StringView("CfgBelt1"));
+        return StrGetStringByKey(blz::string_view("CfgBelt1"));
     case 24:
-        return StrGetStringByKey(StringView("CfgBelt2"));
+        return StrGetStringByKey(blz::string_view("CfgBelt2"));
     case 25:
-        return StrGetStringByKey(StringView("CfgBelt3"));
+        return StrGetStringByKey(blz::string_view("CfgBelt3"));
     case 26:
-        return StrGetStringByKey(StringView("CfgBelt4"));
+        return StrGetStringByKey(blz::string_view("CfgBelt4"));
     case 27:
-        return StrGetStringByKey(StringView("CfgSay0"));
+        return StrGetStringByKey(blz::string_view("CfgSay0"));
     case 28:
-        return StrGetStringByKey(StringView("CfgSay1"));
+        return StrGetStringByKey(blz::string_view("CfgSay1"));
     case 29:
-        return StrGetStringByKey(StringView("CfgSay2"));
+        return StrGetStringByKey(blz::string_view("CfgSay2"));
     case 30:
-        return StrGetStringByKey(StringView("CfgSay3"));
+        return StrGetStringByKey(blz::string_view("CfgSay3"));
     case 31:
-        return StrGetStringByKey(StringView("CfgSay4"));
+        return StrGetStringByKey(blz::string_view("CfgSay4"));
     case 32:
-        return StrGetStringByKey(StringView("CfgSay5"));
+        return StrGetStringByKey(blz::string_view("CfgSay5"));
     case 33:
-        return StrGetStringByKey(StringView("CfgSay6"));
+        return StrGetStringByKey(blz::string_view("CfgSay6"));
     case 55:
-        return StrGetStringByKey(StringView("CfgSay7X"));
+        return StrGetStringByKey(blz::string_view("CfgSay7X"));
     case 34:
-        return StrGetStringByKey(StringView("CfgRun"));
+        return StrGetStringByKey(blz::string_view("CfgRun"));
     case 35:
-        return StrGetStringByKey(StringView("CfgRunLock"));
+        return StrGetStringByKey(blz::string_view("CfgRunLock"));
     case 36:
-        return StrGetStringByKey(StringView("CfgStandStill"));
+        return StrGetStringByKey(blz::string_view("CfgStandStill"));
     case 37:
-        return StrGetStringByKey(StringView("CfgShowItems"));
+        return StrGetStringByKey(blz::string_view("CfgShowItems"));
     case 38:
-        return StrGetStringByKey(StringView("CfgClearScreen"));
+        return StrGetStringByKey(blz::string_view("CfgClearScreen"));
     case 39:
-        return StrGetStringByKey(StringView("Cfgskillup"));
+        return StrGetStringByKey(blz::string_view("Cfgskillup"));
     case 40:
-        return StrGetStringByKey(StringView("Cfgskilldown"));
+        return StrGetStringByKey(blz::string_view("Cfgskilldown"));
     case 41:
-        return StrGetStringByKey(StringView("Cfgcleartextmsg"));
+        return StrGetStringByKey(blz::string_view("Cfgcleartextmsg"));
     case 42:
-        return StrGetStringByKey(StringView("CfgSnapshot"));
+        return StrGetStringByKey(blz::string_view("CfgSnapshot"));
     case 43:
-        return StrGetStringByKey(StringView("CfgTogglePortraits"));
+        return StrGetStringByKey(blz::string_view("CfgTogglePortraits"));
     case 44:
-        return StrGetStringByKey(StringView("Cfgswapweapons"));
+        return StrGetStringByKey(blz::string_view("Cfgswapweapons"));
     case 54:
-        return StrGetStringByKey(StringView("Cfghireling"));
+        return StrGetStringByKey(blz::string_view("Cfghireling"));
     case 57:
-        return StrGetStringByKey(StringView("Cfgzoom"));
+        return StrGetStringByKey(blz::string_view("Cfgzoom"));
     case 58:
-        return StrGetStringByKey(StringView("CfgToggleRenderer"));
+        return StrGetStringByKey(blz::string_view("CfgToggleRenderer"));
     case 59:
-        return StrGetStringByKey(StringView("CfgForceMove"));
+        return StrGetStringByKey(blz::string_view("CfgForceMove"));
     case 60:
-        return StrGetStringByKey(StringView("CfgOpenCube"));
+        return StrGetStringByKey(blz::string_view("CfgOpenCube"));
     case 61:
-        return StrGetStringByKey(StringView("CfgCycleStashLeft"));
+        return StrGetStringByKey(blz::string_view("CfgCycleStashLeft"));
     case 62:
-        return StrGetStringByKey(StringView("CfgCycleStashRight"));
+        return StrGetStringByKey(blz::string_view("CfgCycleStashRight"));
     case 63:
-        return StrGetStringByKey(StringView("CfgMoveUp"));
+        return StrGetStringByKey(blz::string_view("CfgMoveUp"));
     case 64:
-        return StrGetStringByKey(StringView("CfgMoveRight"));
+        return StrGetStringByKey(blz::string_view("CfgMoveRight"));
     case 65:
-        return StrGetStringByKey(StringView("CfgMoveDown"));
+        return StrGetStringByKey(blz::string_view("CfgMoveDown"));
     case 66:
-        return StrGetStringByKey(StringView("CfgMoveLeft"));
+        return StrGetStringByKey(blz::string_view("CfgMoveLeft"));
     case 67:
-        return StrGetStringByKey(StringView("CfgShowItemsUnfiltered"));
+        return StrGetStringByKey(blz::string_view("CfgShowItemsUnfiltered"));
     case 68:
-        return StrGetStringByKey(StringView("LootFilterOpenHotkey"));
+        return StrGetStringByKey(blz::string_view("LootFilterOpenHotkey"));
     }
 #line 115 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\KeyBindingItemWidget.cpp"
-    D2_ASSERT_ARGS(nArg1 < 0 || nArg1 >= 69, "binding < 0 || binding >= NUM_CMD", "\"A changeable binding is not accounted for!\"", sub_00000001404DBD50, "A changeable binding is not accounted for!", nArg1);
+    BC_ASSERT_WITH(nArg1 < 0 || nArg1 >= 69, "binding < 0 || binding >= NUM_CMD", "\"A changeable binding is not accounted for!\"", sub_00000001404DBD50, "A changeable binding is not accounted for!", nArg1);
     return nullptr;
 }
 

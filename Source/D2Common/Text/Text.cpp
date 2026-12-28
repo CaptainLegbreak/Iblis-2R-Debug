@@ -3,7 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/TextPrivate.h"
 
 
@@ -226,7 +226,7 @@ void sub_0000000140B00A30(Unk_1401979B0_Cache* pArg1)
 {
     Unk_1401979B0_Cache* pTextHead = pArg1;
 #line 74 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Text\\Text.cpp"
-    D2_ASSERT(pTextHead);
+    BC_ASSERT(pTextHead);
     sub_0000000140B01260((Object_140B01260*)((Object_140B01260_1*)pTextHead));
     void* pLocal1 = sub_0000000141A00380();
     sub_0000000140B01840(pLocal1, pTextHead);
@@ -237,7 +237,7 @@ void sub_0000000140B00AA0(Object_140B00AA0* pArg1, unsigned short nArg2, int nAr
 {
     Object_140B00AA0* pTextHead = pArg1;
 #line 87 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Text\\Text.cpp"
-    D2_ASSERT(pTextHead);
+    BC_ASSERT(pTextHead);
     Object_140B00AA0_1* pLocal1 = pTextHead->p08;
     Object_140B00AA0_1* pLocal2 = (Object_140B00AA0_1*)sub_0000000140B01A40(sub_0000000141A00380());
     pLocal2->p08 = pLocal1;
@@ -252,7 +252,7 @@ void sub_0000000140B00B60(Object_140B00B60* pArg1, unsigned short nArg2)
 {
     Object_140B00B60* pTextHead = pArg1;
 #line 105 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Text\\Text.cpp"
-    D2_ASSERT(pTextHead);
+    BC_ASSERT(pTextHead);
     Object_140B00B60_1* pLocal1 = nullptr;
     Object_140B00B60_1* pLocal2 = pTextHead->p08;
     while (pLocal2)
@@ -279,9 +279,9 @@ void sub_0000000140B00C70(Object_140B00C70* pArg1, Object_140B00C70_1* pMsgList)
 {
     Object_140B00C70* pTextHead = pArg1;
 #line 228 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Text\\Text.cpp"
-    D2_ASSERT(pTextHead != nullptr);
+    BC_ASSERT(pTextHead != nullptr);
 #line 229 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Text\\Text.cpp"
-    D2_ASSERT(pMsgList != nullptr);
+    BC_ASSERT(pMsgList != nullptr);
     memset(pMsgList, 0, 34);
     Object_140B00C70_2* pLocal1 = pTextHead->p08;
     pMsgList->n00 = pTextHead->n00;
@@ -289,7 +289,7 @@ void sub_0000000140B00C70(Object_140B00C70* pArg1, Object_140B00C70_1* pMsgList)
     while (pLocal1)
     {
 #line 238 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Text\\Text.cpp"
-        D2_ASSERT(Offset < 8);
+        BC_ASSERT(Offset < 8);
         if (Offset >= 8)
             break;
         pMsgList->at02[Offset].n00 = pLocal1->n04;
@@ -304,12 +304,12 @@ void sub_0000000140B00DC0(Object_140B00AA0* pArg1, Object_140B00DC0* pMsgList)
 {
     Object_140B00AA0* pTextHead = pArg1;
 #line 256 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Text\\Text.cpp"
-    D2_ASSERT(pTextHead != nullptr);
+    BC_ASSERT(pTextHead != nullptr);
 #line 257 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Text\\Text.cpp"
-    D2_ASSERT(pMsgList != nullptr);
+    BC_ASSERT(pMsgList != nullptr);
     sub_0000000140B01260((Object_140B01260*)pTextHead);
 #line 262 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Text\\Text.cpp"
-    D2_ASSERT(pMsgList->bCount < 8);
+    BC_ASSERT(pMsgList->bCount < 8);
     for (int nLocal1 = 0; nLocal1 < pMsgList->bCount; ++nLocal1)
     {
         sub_0000000140B00AA0(pArg1, pMsgList->at02[nLocal1].n02, pMsgList->at02[nLocal1].n00);
@@ -397,7 +397,7 @@ void sub_0000000140B010C0(Object_140B010C0* pArg1)
 {
     Object_140B010C0* pTextHead = pArg1;
 #line 343 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Text\\Text.cpp"
-    D2_ASSERT(pTextHead != nullptr);
+    BC_ASSERT(pTextHead != nullptr);
     if (pTextHead->n00 <= 1)
         return;
     Object_140B010C0_1* pLocal1 = pTextHead->p08;

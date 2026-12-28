@@ -4,16 +4,12 @@
 // iblis: std:c++17
 #include <new>
 #include <intrin.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403B2FD0(&site, message); }() && (__debugbreak(), 0))))
 
 struct Array_143FA6230;
 struct Buffer;
@@ -1338,7 +1334,7 @@ void sub_0000000143F9B3C0(Object_143F9B3C0* pArg1, unsigned char nArg2)
     pArg1->n8A = nArg2;
     UNIT* playerUnit = UnitGetControl(UnitGetControlIndex());
 #line 19 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleListViewModel.cpp"
-    D2_ASSERT(playerUnit);
+    BC_ASSERT(playerUnit);
     if (!playerUnit)
         return;
     pArg1->p90 = PlayerGetChronicleData(playerUnit);
@@ -1981,7 +1977,7 @@ void sub_0000000143F9D640(Object_143F9D640* pArg1)
         tLocal9.n00 = 1;
         tLocal9.n08 = pLocal7->n00;
         LootFilterString tLocal10;
-        sub_0000000140387B90(&tLocal10, sub_00000001404D02D0(StrGetStringByKey(StringView((const char*)(&pLocal7->n02)))));
+        sub_0000000140387B90(&tLocal10, sub_00000001404D02D0(StrGetStringByKey(blz::string_view((const char*)(&pLocal7->n02)))));
         tLocal9.b0A = sub_0000000143F9B510((Object_143F9B510*)pArg1, (unsigned short)(pLocal7->n00));
         void* pLocal11 = &pArg1->n80;
         int nLocal12 = -1;
@@ -2008,7 +2004,7 @@ void sub_0000000143F9D8E0(Object_143F9D8E0* pArg1)
         sub_0000000143FA3C30((Object_143FA3C30*)(&tLocal3));
         tLocal3.n00 = 2;
         Object_143F9D8E0_3 tLocal6;
-        sub_0000000140387B90((LootFilterString*)(&tLocal6), sub_00000001404D02D0(StrGetStringByKey(StringView((const char*)((const char*)(&((Object_143F9D8E0_4*)sub_0000000143FA4B30(g_0000000149E92B58, (void*)(long long)nLocal2))->p00->n02))))));
+        sub_0000000140387B90((LootFilterString*)(&tLocal6), sub_00000001404D02D0(StrGetStringByKey(blz::string_view((const char*)((const char*)(&((Object_143F9D8E0_4*)sub_0000000143FA4B30(g_0000000149E92B58, (void*)(long long)nLocal2))->p00->n02))))));
         tLocal3.n08 = (unsigned short)((Object_143F9D8E0_4*)sub_0000000143FA4B30(g_0000000149E92B58, (void*)(long long)nLocal2))->p00->n00;
         tLocal3.n0A = 0;
         void* pLocal7 = &pArg1->n80;
@@ -2106,7 +2102,7 @@ bool sub_0000000143F9FA60(void* pArg1, void* pArg2, void* pArg3)
     if (sub_0000000143FA5720(pArg1, pArg2, pArg3))
     {
 #line 67 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\sort.h"
-        D2_ASSERT_TEXT_MESSAGE(!sub_0000000143FA5720(pArg1, pArg3, pArg2), "!comp(y, x)", "Not a valid strict weak ordering");
+        BC_ASSERT_MESSAGE(!sub_0000000143FA5720(pArg1, pArg3, pArg2), "!comp(y, x)", sub_00000001403B2FD0, "Not a valid strict weak ordering");
         bool bLocal1 = true;
         sub_0000000143FA41F0(pArg1);
         return bLocal1;

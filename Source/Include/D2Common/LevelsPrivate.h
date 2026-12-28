@@ -1,6 +1,7 @@
 #pragma once
 // What the files of D2Common/Levels share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/Inlines.h"
@@ -14,7 +15,6 @@ enum class E8 : unsigned char {};
 struct Array_140A20900;
 struct Array_140A21260;
 struct Buffer;
-struct D2AssertSite;
 struct D2Element;
 struct D2ElementAllocator;
 struct D2ElementVector_140A1B520;
@@ -229,7 +229,7 @@ void* sub_0000000140390C30();   // 0x0000000140390C30
 void sub_0000000140392F40(D2ElementVector_140A1B520*);   // 0x0000000140392F40
 void* sub_0000000140396400(void*);   // 0x0000000140396400
 bool sub_00000001403975D0(void*);   // 0x00000001403975D0
-bool sub_00000001403B2FD0(D2AssertSite*, const char*, ...);   // 0x00000001403B2FD0
+bool sub_00000001403B2FD0(bcErrorRecord*, const char*, ...);   // 0x00000001403B2FD0
 void* sub_00000001403BD1A0(void*, void*);   // 0x00000001403BD1A0
 void sub_00000001403BF9E0(void*);   // 0x00000001403BF9E0
 void* sub_00000001403C4640(void*, void*);   // 0x00000001403C4640
@@ -240,15 +240,15 @@ void* sub_00000001403DBB70(void*, void*);   // 0x00000001403DBB70
 bool sub_00000001403DC950(Object_1403DC950*);   // 0x00000001403DC950
 void* sub_00000001403E40C0(void*);   // 0x00000001403E40C0
 void* sub_00000001403E4670(void*);   // 0x00000001403E4670
-bool sub_00000001403EA630(D2AssertSite*, const char*, ...);   // 0x00000001403EA630
-bool sub_00000001404882F0(D2AssertSite*, const char*);   // 0x00000001404882F0
+bool sub_00000001403EA630(bcErrorRecord*, const char*, ...);   // 0x00000001403EA630
+bool sub_00000001404882F0(bcErrorRecord*, const char*);   // 0x00000001404882F0
 int bcSPrintf(void*, void*, void*, ...);   // 0x00000001404D1230
 bool sub_000000014052CBF0(void*, void*, void*, int);   // 0x000000014052CBF0
 unsigned char sub_000000014052CEF0(void*, void*, float*, int);   // 0x000000014052CEF0
 bool sub_000000014052CFF0(void*, void*, void*, int);   // 0x000000014052CFF0
-bool sub_0000000140558560(D2AssertSite*, const char*, ...);   // 0x0000000140558560
-bool sub_00000001405831B0(D2AssertSite*, const char*, ...);   // 0x00000001405831B0
-bool sub_00000001405A7F20(D2AssertSite*, const char*, void*const&);   // 0x00000001405A7F20
+bool sub_0000000140558560(bcErrorRecord*, const char*, ...);   // 0x0000000140558560
+bool sub_00000001405831B0(bcErrorRecord*, const char*, ...);   // 0x00000001405831B0
+bool sub_00000001405A7F20(bcErrorRecord*, const char*, void*const&);   // 0x00000001405A7F20
 void sub_000000014067F890(void*, void*, unsigned long long, unsigned long long, void*);   // 0x000000014067F890
 void* sub_0000000140A0CD50(void*);   // 0x0000000140A0CD50
 void* sub_0000000140A0EE90();   // 0x0000000140A0EE90
@@ -261,10 +261,10 @@ bool sub_0000000140A108E0(void*, void*);   // 0x0000000140A108E0
 bool sub_0000000140A10A10(Array_140A20900*, Array_140A20900*);   // 0x0000000140A10A10
 bool sub_0000000140A10A60(Array_140A21260*, Array_140A21260*);   // 0x0000000140A10A60
 bool sub_0000000140A10A90(void*, void*);   // 0x0000000140A10A90
-bool sub_0000000140A10F00(D2AssertSite*, const char*, const int&);   // 0x0000000140A10F00
-bool sub_0000000140A11060(D2AssertSite*, const char*, const int&);   // 0x0000000140A11060
-bool sub_0000000140A111A0(D2AssertSite*, const char*, ...);   // 0x0000000140A111A0
-bool sub_0000000140A112F0(D2AssertSite*, const char*, const int&);   // 0x0000000140A112F0
+bool sub_0000000140A10F00(bcErrorRecord*, const char*, const int&);   // 0x0000000140A10F00
+bool sub_0000000140A11060(bcErrorRecord*, const char*, const int&);   // 0x0000000140A11060
+bool sub_0000000140A111A0(bcErrorRecord*, const char*, ...);   // 0x0000000140A111A0
+bool sub_0000000140A112F0(bcErrorRecord*, const char*, const int&);   // 0x0000000140A112F0
 bool sub_0000000140A11470(void*, void*, void*, void*);   // 0x0000000140A11470
 bool sub_0000000140A116B0(int*, Object_140A116B0*);   // 0x0000000140A116B0
 void sub_0000000140A11E60(void*, void*, Object_140A1EC10_7);   // 0x0000000140A11E60

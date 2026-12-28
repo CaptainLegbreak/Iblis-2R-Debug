@@ -4,13 +4,9 @@
 // iblis: std:c++17
 #include <new>
 #include "D2UI/UISystem.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/DrawPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Buffer;
 struct Channels_1404EBFE0;
@@ -1375,7 +1371,7 @@ static long long sub_00000001404EE390(const sub_00000001404EE390_Iterator* pLeft
 static void* sub_00000001404EEF80(Object_1404EFCB0* pArg1)
 {
 #line 130 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\include\\CircularQueue.h"
-    D2_ASSERT_TEXT(!sub_00000001404EFCB0((Object_1404EFCB0*)((Object_1404EFCB0_inEEF80*)pArg1)), "!empty()");
+    BC_ASSERT_TEXT(!sub_00000001404EFCB0((Object_1404EFCB0*)((Object_1404EFCB0_inEEF80*)pArg1)), "!empty()");
     return ((void*(*)(void*, void*))sub_00000001404F11D0)(((Object_1404EFCB0_inEEF80*)pArg1), !((Object_1404EFCB0_inEEF80*)pArg1)->p08 ? (void*)0x400 : (char*)((Object_1404EFCB0_inEEF80*)pArg1)->p08 - 1);
 }
 
@@ -1699,7 +1695,7 @@ static void* sub_00000001404F06F0(void* pArg1, void* pArg2, Object_1404F06F0_2* 
 unsigned long long sub_00000001404F0CE0(Object_1404F0CE0* pArg1, unsigned long long nArg2)
 {
 #line 762 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\include\\CircularQueue.h"
-    D2_ASSERT_TEXT(nArg2 < 0x401, "n < storage_length");
+    BC_ASSERT_TEXT(nArg2 < 0x401, "n < storage_length");
     return (nArg2 < pArg1->n00 ? nArg2 + 0x401 : nArg2) - pArg1->n00;
 }
 
@@ -1707,7 +1703,7 @@ unsigned long long sub_00000001404F0CE0(Object_1404F0CE0* pArg1, unsigned long l
 static void* sub_00000001404F0E10(Object_1404EFCB0* pArg1)
 {
 #line 120 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\include\\CircularQueue.h"
-    D2_ASSERT_TEXT(!sub_00000001404EFCB0((Object_1404EFCB0*)((Object_1404EFCB0_inF0E10*)pArg1)), "!empty()");
+    BC_ASSERT_TEXT(!sub_00000001404EFCB0((Object_1404EFCB0*)((Object_1404EFCB0_inF0E10*)pArg1)), "!empty()");
     return sub_00000001404F11D0(((Object_1404EFCB0_inF0E10*)pArg1), ((Object_1404EFCB0_inF0E10*)pArg1)->p00);
 }
 
@@ -1749,7 +1745,7 @@ void* sub_00000001404F0FB0(void* pArg1)
 static void* sub_00000001404F11D0(void* pArg1, unsigned long long nArg2)
 {
 #line 747 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\include\\CircularQueue.h"
-    D2_ASSERT_TEXT(nArg2 < 0x401, "n < storage_length");
+    BC_ASSERT_TEXT(nArg2 < 0x401, "n < storage_length");
     return (Object_1404F11D0*)sub_00000001404F0F90(pArg1) + (nArg2);
 }
 
@@ -1767,7 +1763,7 @@ static void* sub_00000001404F1300(void* pArg1)
 static void* sub_00000001404F1360(void* pArg1, void* pArg2, Object_1404F1360* pArg3)
 {
 #line 195 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\include\\CircularQueue.h"
-    D2_ASSERT_TEXT(pArg3->p00 == pArg1, "i.parent == this");
+    BC_ASSERT_TEXT(pArg3->p00 == pArg1, "i.parent == this");
     sub_00000001404EDB40(pArg2, pArg1, pArg3->p08);
     return pArg2;
 }

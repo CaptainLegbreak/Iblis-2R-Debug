@@ -2,30 +2,13 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 9 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2UI/Widgets.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014168EBE0(&site, message); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct Both_143EDAC30;
-struct D2AssertSite;
 struct Interface_143EDA220;
 struct Interface_143EDA220_1;
 struct Interface_143EDA220_2;
@@ -78,7 +61,6 @@ struct Object_143EDB670_3;
 struct Object_143EDBE50;
 struct Object_143EDC1E0;
 struct Object_143EDC1E0_1;
-struct VerifySite;
 struct sub_0000000140388900_UniquePtr;
 struct sub_00000001403C03E0_Pair;
 
@@ -312,15 +294,6 @@ struct Object_143EDC1E0_1
 {
     char _unk0x00[0x120];
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000140388900_UniquePtr
 {
     void* operator->();   // 0x0000000140388900
@@ -357,7 +330,7 @@ void sub_0000000143EDA0C0(HUDWarningsPanel* pThis)
     pThis->m_hostilePlayerWidget = FindDescendant(pThis, "HostileWarning");
     pThis->m_durabilityWidget = FindDescendant(pThis, "DurabilityWarning");
 #line 54 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HUDWarningsPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pThis->m_infoTextWidget && pThis->m_hostilePlayerWidget && pThis->m_durabilityWidget, "m_infoTextWidget && m_hostilePlayerWidget && m_durabilityWidget", "HUDWarningsPanel must have 'InfoText' TextBoxWidget, 'HostileWarning', and 'DurabilityWarning' descendants");
+    BC_ASSERT_MESSAGE(pThis->m_infoTextWidget && pThis->m_hostilePlayerWidget && pThis->m_durabilityWidget, "m_infoTextWidget && m_hostilePlayerWidget && m_durabilityWidget", sub_000000014168EBE0, "HUDWarningsPanel must have 'InfoText' TextBoxWidget, 'HostileWarning', and 'DurabilityWarning' descendants");
 }
 
 // 0x0000000143EDA1C0
@@ -441,7 +414,7 @@ void sub_0000000143EDA220(HUDWarningsPanel* pThis)
                     sub_000000014033D8E0(pLocal12, (void*)" ");
                 }
                 void* pLocal13 = &pThis->n1C0;
-                sub_000000014033DA40(pLocal13, StrGetStringByKey(StringView("CharacterSheetResistanceStat")), tLocal10.n04);
+                sub_000000014033DA40(pLocal13, StrGetStringByKey(blz::string_view("CharacterSheetResistanceStat")), tLocal10.n04);
                 void* pLocal14 = pThis->p178;
                 void* pLocal15 = &pThis->n1C0;
                 Object_143EDA220_7 tLocal16;
@@ -546,7 +519,7 @@ void sub_0000000143EDAC30(HUDWarningsPanel* pThis)
             {
                 void* pLocal12 = &pThis->n1E8;
                 int nLocal13 = ((Object_143EDAC30_4*)sub_0000000140FC3D40(pLocal9))->n00;
-                void* pLocal14 = StrGetStringByKey(StringView("DesecratedAutomapLevel"));
+                void* pLocal14 = StrGetStringByKey(blz::string_view("DesecratedAutomapLevel"));
                 sub_000000014033DA40(pLocal12, pLocal14, nLocal13);
                 sub_00000001403D8E40(&pThis->n1E8, 10);
                 sub_0000000143EDC1E0(&nLocal7, pLocal10->n00, &pThis->n1E8);
@@ -626,7 +599,7 @@ void sub_0000000143EDAC30(HUDWarningsPanel* pThis)
     sub_000000014033D8E0(pLocal41, sub_00000001405DB810(GameGetVersion()));
     sub_00000001403D8E40(&pThis->n198, 10);
 #line 337 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HUDWarningsPanel.cpp"
-    if (!sub_00000001403975D0(&pThis->n198) && BC_VERIFY_VALUE_WITH(((Object_143EDAC30_9*)sub_0000000141610730(&pThis->n198))->n00 == 10, "m_infoTextString.back() == u8'\\n'", "\"Somehow info string did not end in a newline??\"", sub_0000000140558430, "Somehow info string did not end in a newline??"))
+    if (!sub_00000001403975D0(&pThis->n198) && BC_VERIFY_MESSAGE(((Object_143EDAC30_9*)sub_0000000141610730(&pThis->n198))->n00 == 10, "m_infoTextString.back() == u8'\\n'", sub_0000000140558430, "Somehow info string did not end in a newline??"))
     {
         ((Object_14103BDD0*)(&pThis->n198))->sub_000000014103BDD0();
     }
@@ -644,7 +617,7 @@ void sub_0000000143EDB550(HUDWarningsPanel* pThis)
         Object_143EDB550_1 tLocal5;
         tLocal4 = *(Object_143EDB550*)((void*(*)(void*, void*, int))bcToDateTime)(&tLocal5, pLocal3, nLocal2);
         Object_143EDB550_3 tLocal8;
-        sub_0000000143EDBE10(&tLocal8, StrGetStringByKey(StringView("HUDWarningsShowClockFormat")), &tLocal4);
+        sub_0000000143EDBE10(&tLocal8, StrGetStringByKey(blz::string_view("HUDWarningsShowClockFormat")), &tLocal4);
         void* pLocal9 = &pThis->n198;
         sub_000000014033D8E0(pLocal9, &tLocal8);
         sub_00000001403D8E40(&pThis->n198, 10);
@@ -675,7 +648,7 @@ void sub_0000000143EDB670(HUDWarningsPanel* pThis)
     }
     if (!sub_00000001403975D0(&pThis->n210) && !sub_0000000140FA90D0((char*)c_str(&pThis->n210)))
     {
-        sub_0000000140387B60(&pThis->n210, StrGetStringByKey(StringView("CensorGameNameAndPassword")));
+        sub_0000000140387B60(&pThis->n210, StrGetStringByKey(blz::string_view("CensorGameNameAndPassword")));
     }
 }
 

@@ -2,22 +2,13 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 9 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct Buffer;
-struct D2AssertSite;
 struct D2UIWidgetStrc;
 struct Object_14033A3B0;
 struct Object_140356B90;
@@ -54,7 +45,6 @@ struct Object_143F8BD00_7;
 struct Object_143F8C6D0;
 struct Object_143F8CA10;
 struct PropertyStore;
-struct VerifySite;
 struct Widget_in8BD00;
 
 
@@ -233,15 +223,6 @@ struct Object_143F8C6D0
     char _unk0x17E[0x2];
     int n180;                               // 0x180
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct Widget_in8BD00
 {
     void OnMessage(void*);   // 0x00000001415B04B0
@@ -271,7 +252,7 @@ void sub_0000000143F8B320(ScrollSpeechPanel* pThis)
     void* pLocal1 = sub_0000000140FAE990(pThis, (void*)"ScrollController");
 #line 41 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ScrollSpeechPanel.cpp"
 #line 41 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ScrollSpeechPanel.cpp"
-    if (BC_VERIFY_VALUE_WITH(pLocal1, "controller", "\"No scroll controller widget declared in data\"", sub_00000001403A5B70, "No scroll controller widget declared in data") && BC_VERIFY_VALUE_WITH(pThis->p168, "m_scrollSpeechWidget", "\"No scrolling speech widget declared in data\"", sub_00000001405581D0, "No scrolling speech widget declared in data"))
+    if (BC_VERIFY_MESSAGE(pLocal1, "controller", sub_00000001403A5B70, "No scroll controller widget declared in data") && BC_VERIFY_MESSAGE(pThis->p168, "m_scrollSpeechWidget", sub_00000001405581D0, "No scrolling speech widget declared in data"))
     {
         void* pLocal2 = pThis->p168;
         sub_0000000141618520((Object_141618520*)pLocal2, pLocal1);

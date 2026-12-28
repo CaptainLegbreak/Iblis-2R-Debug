@@ -3,13 +3,9 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <initializer_list>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/BVTPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Allocator_1407F3250;
 struct Allocator_1407F3410;
@@ -171,9 +167,9 @@ void sub_00000001407F6BA0(Object_1407F6BA0* pArg1)
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
     void* pLocal2 = UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom((UNIT*)pLocal1), 1, 0);
 #line 71 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessNecromancerBVT.cpp"
-    D2_ASSERT_TEXT(StatsGetState((UNIT*)pLocal2, 60), "StatsGetState(skeleton, UNIT_STATE_DECREPIFY)");
+    BC_ASSERT_TEXT(StatsGetState((UNIT*)pLocal2, 60), "StatsGetState(skeleton, UNIT_STATE_DECREPIFY)");
 #line 73 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessNecromancerBVT.cpp"
-    D2_ASSERT_TEXT(CorrectAmountOfManaUsed(pArg1->n00), "CorrectAmountOfManaUsed(skillToTest)");
+    BC_ASSERT_TEXT(CorrectAmountOfManaUsed(pArg1->n00), "CorrectAmountOfManaUsed(skillToTest)");
 }
 
 // 0x00000001407F6CE0
@@ -181,9 +177,9 @@ void sub_00000001407F6CE0(Object_1407F6CE0* pArg1)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
 #line 41 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessNecromancerBVT.cpp"
-    D2_ASSERT_TEXT(RosterPetsCountOfType((UNIT*)pLocal1, 4, 0) == 1, "RosterPetsCountOfType(player, EPETTYPE_SKELETON, false) == 1");
+    BC_ASSERT_TEXT(RosterPetsCountOfType((UNIT*)pLocal1, 4, 0) == 1, "RosterPetsCountOfType(player, EPETTYPE_SKELETON, false) == 1");
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessNecromancerBVT.cpp"
-    D2_ASSERT_TEXT(CorrectAmountOfManaUsed(pArg1->n00), "CorrectAmountOfManaUsed(skillToTest)");
+    BC_ASSERT_TEXT(CorrectAmountOfManaUsed(pArg1->n00), "CorrectAmountOfManaUsed(skillToTest)");
 }
 
 // 0x00000001407F6DA0

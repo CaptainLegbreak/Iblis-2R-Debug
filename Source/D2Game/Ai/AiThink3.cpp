@@ -8,13 +8,9 @@
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Game/AiPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Block;
 struct D2AiParamStrc;
@@ -2807,7 +2803,7 @@ void sub_0000000140EDCA10(void* pArg1, UNIT* pArg2, Object_140EDCA10** pArg3)
     if (!pLocal1)
     {
 #line 3806 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp"
-        D2_ASSERT(0);
+        BC_ASSERT(0);
         return;
     }
     int nLocal2 = UnitGetGameX(pLocal1);
@@ -2916,7 +2912,7 @@ void AITHINK_Fn_PackAnimal(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick
         return;
     }
 #line 3933 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp"
-    D2_ASSERT(ptCmd->eCmd == CMD_WAYPOINT);
+    BC_ASSERT(ptCmd->eCmd == CMD_WAYPOINT);
     int nGoalX = ptCmd->nX + ptAiControl->nParam0;
     int nGoalY = ptCmd->nY + ptAiControl->nParam1;
     sub_0000000140CC5640(ptGame, hUnit);
@@ -4275,7 +4271,7 @@ void AITHINK_HirelingFight(D2GameStrc* ptGame, UNIT* hUnit, short nClass, int nH
         if (ptHireStats->nSkill[i] <= 0)
             break;
 #line 3206 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp"
-        D2_ASSERT(ptHireStats->nSkill[i] < DataTablesGetNumSkills(ptGame->gameVersion));
+        BC_ASSERT(ptHireStats->nSkill[i] < DataTablesGetNumSkills(ptGame->gameVersion));
         if (ptHireStats->nSkill[i] >= DataTablesGetNumSkills(ptGame->gameVersion))
             break;
         if (ptHireStats->nSkill[i] > 0)
@@ -4638,7 +4634,7 @@ bool sub_0000000140EE2520(void* pArg1, void* pArg2, void* pArg3)
                 if (nLocal3 > 1)
                 {
 #line 4649 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp"
-                    D2_ASSERT_TEXT(nLocal3 > 1, "nCurrentDist > 1");
+                    BC_ASSERT_TEXT(nLocal3 > 1, "nCurrentDist > 1");
                     pLocal1->nX = 0;
                 }
             }
@@ -4818,7 +4814,7 @@ bool sub_0000000140EE2FB0(void* pArg1, UNIT* pArg2, Object_140EE2FB0** pArg3)
     if (ptPresetPath && sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 100) < 66)
     {
 #line 4906 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp"
-        D2_ASSERT(ptPresetPath->nNodes);
+        BC_ASSERT(ptPresetPath->nNodes);
         if (ptPresetPath->nNodes == 0)
             return bLocal1;
         int nLocal3 = ptPresetPath->nNodes;

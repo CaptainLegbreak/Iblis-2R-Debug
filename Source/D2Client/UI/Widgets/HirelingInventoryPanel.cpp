@@ -3,35 +3,18 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <intrin.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2R/Records.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_0000000140727450(&site, message); }() && (__debugbreak(), 0))))
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssertMessage(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_ARGS(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
 
 struct Buffer;
-struct D2AssertSite;
 struct D2ClientEntryStrc;
 struct D2UIWidgetStrc;
 struct Entry24_8p_8p_4_4;
@@ -631,7 +614,7 @@ void sub_0000000143F83F70(HirelingInventoryPanel* pThis, Object_143F83F70_3* pAr
             break;
         default:
 #line 120 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HirelingInventoryPanel.cpp"
-            D2_ASSERT_MESSAGE(false, "Unknown hireable message");
+            BC_ASSERT_MESSAGE(false, "false", sub_0000000140727450, "Unknown hireable message");
         }
         break;
     case 0x4AE067C6248B6042ULL:
@@ -729,7 +712,7 @@ void sub_0000000143F843C0(HirelingInventoryPanel* pThis)
 void* sub_0000000143F845E0()
 {
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HirelingInventoryPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "slotBackgroundFilename", TYPE_NONE(3), 360, nullptr, 40, -1, -1 },
         { "slotBackgroundOverrides", 4, 400, TYPE_OF("HirelingSlotBackgroundOverride"), 12, 20, 640 },
@@ -747,7 +730,7 @@ void sub_0000000143F84830(HirelingInventoryPanel* pThis)
     {
         StringView_1406013D0 tLocal2;
         unsigned char nLocal3;
-        ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal2, (void const*)StrGetStringByKey(StringView("ControllerPromptViewAdvancedStats")), (unsigned long long)sub_0000000140335370(&nLocal3));
+        ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal2, (void const*)StrGetStringByKey(blz::string_view("ControllerPromptViewAdvancedStats")), (unsigned long long)sub_0000000140335370(&nLocal3));
         sub_00000001415DE3C0(pLocal1, 10, (StringView_1406013D0 const*)(&tLocal2));
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal2));
     }
@@ -768,32 +751,17 @@ void* sub_0000000143F849E0(HirelingInventoryPanel* pThis)
     return nLocal1 != -1 ? UnitGetFromId(nLocal1, 1) : nullptr;
 }
 
-#undef D2_ASSERT_MESSAGE
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_000000014037A990(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000143F84A40
 void* sub_0000000143F84A40(HirelingInventoryPanel* pThis, unsigned char nArg2, int nArg3)
 {
     D2MonStatsTxt* ptMonster = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nArg2, nArg3));
 #line 743 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HirelingInventoryPanel.cpp"
-    D2_ASSERT_MESSAGE(ptMonster, "No monster stats for hireable!");
+    BC_ASSERT_MESSAGE(ptMonster, "ptMonster", sub_000000014037A990, "No monster stats for hireable!");
     if (ptMonster)
         return StrGetStringById((*(short*)&ptMonster->wNameStr));
     return nullptr;
 }
-#undef D2_ASSERT_MESSAGE
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_0000000140727450(&site, message); }() && (__debugbreak(), 0))))
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014048B790(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000143F84AC0
 void sub_0000000143F84AC0(HirelingInventoryPanel* pThis, void* pArg2, Object_143F84AC0_14* pArg3)
 {
@@ -1103,7 +1071,7 @@ void sub_0000000143F84AC0(HirelingInventoryPanel* pThis, void* pArg2, Object_143
                 bcSPrintf(aLocal19, (void*)128, (void*)"%d-%d", aLocal64[1], aLocal65[1]);
                 sub_0000000140366AB0(aLocal72, aLocal19);
                     Object_143F84AC0_6 tLocal73;
-                ((void*(*)(StringView*, void*))sub_0000000140384160)((StringView*)(&tLocal73), g_00000001489D0E71);
+                ((void*(*)(blz::string_view*, void*))sub_0000000140384160)((blz::string_view*)(&tLocal73), g_00000001489D0E71);
                 ((void(*)(Object_1415D8460_1*, void*))sub_00000001415D8460)((Object_1415D8460_1*)pLocal71, &tLocal73);
             }
             else
@@ -1113,10 +1081,10 @@ void sub_0000000143F84AC0(HirelingInventoryPanel* pThis, void* pArg2, Object_143
                 bcSPrintf(aLocal19, (void*)128, (void*)"%d-%d", aLocal64[0], aLocal65[0]);
                 sub_0000000140366AB0(aLocal16, aLocal19);
                     Object_143F84AC0_7 tLocal75;
-                ((void*(*)(StringView*, void*))sub_0000000140384160)((StringView*)(&tLocal75), g_00000001489D0E72);
+                ((void*(*)(blz::string_view*, void*))sub_0000000140384160)((blz::string_view*)(&tLocal75), g_00000001489D0E72);
                 ((void(*)(Object_1415D8460_1*, void*))sub_00000001415D8460)((Object_1415D8460_1*)pLocal67, &tLocal75);
                     Object_143F84AC0_8 tLocal76;
-                ((void*(*)(StringView*, void*))sub_0000000140384160)((StringView*)(&tLocal76), g_00000001489D0E73);
+                ((void*(*)(blz::string_view*, void*))sub_0000000140384160)((blz::string_view*)(&tLocal76), g_00000001489D0E73);
                 ((void(*)(Object_1415D8460_1*, void*))sub_00000001415D8460)((Object_1415D8460_1*)pLocal69, &tLocal76);
             }
             break;
@@ -1221,7 +1189,7 @@ void sub_0000000143F84AC0(HirelingInventoryPanel* pThis, void* pArg2, Object_143
             }
             if (UISystem::GetRenderingToHD())
             {
-                sub_0000000140BC0310(aLocal16, StrGetStringByKey(StringView("CharacterSheetResistanceStat")), nLocal13);
+                sub_0000000140BC0310(aLocal16, StrGetStringByKey(blz::string_view("CharacterSheetResistanceStat")), nLocal13);
             }
             else
             {
@@ -1231,19 +1199,19 @@ void sub_0000000143F84AC0(HirelingInventoryPanel* pThis, void* pArg2, Object_143
         }
         default:
 #line 696 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HirelingInventoryPanel.cpp"
-            D2_ASSERT_TEXT_MESSAGE(false, "false", "Unknown hireable stats field");
+            BC_ASSERT_MESSAGE(false, "false", sub_000000014048B790, "Unknown hireable stats field");
         }
         if (pLocal11)
         {
             Object_143F84AC0_10 tLocal79;
-            ((void*(*)(StringView*, void*))sub_0000000140384160)((StringView*)(&tLocal79), aLocal16);
+            ((void*(*)(blz::string_view*, void*))sub_0000000140384160)((blz::string_view*)(&tLocal79), aLocal16);
             ((void(*)(Object_1415D8460_1*, void*))sub_00000001415D8460)((Object_1415D8460_1*)pLocal11, &tLocal79);
             *(Object_143F84AC0_11*)(&((Object_143F84AC0_12*)sub_000000014069E520((Object_14069E520*)pLocal11))->n08) = By_84AC0::sub_00000001416D5F80(aLocal15[0], 5);
         }
         if (pLocal12)
         {
             Object_143F84AC0_13 tLocal80;
-            ((void*(*)(StringView*, void*))sub_0000000140384160)((StringView*)(&tLocal80), aLocal72);
+            ((void*(*)(blz::string_view*, void*))sub_0000000140384160)((blz::string_view*)(&tLocal80), aLocal72);
             ((void(*)(Object_1415D8460_1*, void*))sub_00000001415D8460)((Object_1415D8460_1*)pLocal12, &tLocal80);
             *(Object_143F84AC0_11*)(&((Object_143F84AC0_12*)sub_000000014069E520((Object_14069E520*)pLocal12))->n08) = By_84AC0::sub_00000001416D5F80(aLocal15[1], 5);
         }
@@ -1267,12 +1235,12 @@ void sub_0000000143F84AC0(HirelingInventoryPanel* pThis, void* pArg2, Object_143
     {
         unsigned char nLocal87;
         void* pLocal86 = sub_0000000140335370(&nLocal87);
-        void* pLocal88 = StrGetStringByKey(StringView("strchrlvl"));
+        void* pLocal88 = StrGetStringByKey(blz::string_view("strchrlvl"));
         Object_143F84AC0_15 tLocal89;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal89, pLocal88, (unsigned long long)pLocal86);
-        sub_000000014033D8E0(&tLocal89, StrGetStringByKey(StringView("space")));
+        sub_000000014033D8E0(&tLocal89, StrGetStringByKey(blz::string_view("space")));
         sub_000000014033D8E0(&tLocal89, aLocal17);
-        sub_000000014033D8E0(&tLocal89, StrGetStringByKey(StringView("space")));
+        sub_000000014033D8E0(&tLocal89, StrGetStringByKey(blz::string_view("space")));
         int nLocal90 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HirelingInventoryPanel.cpp", 732);
         unsigned char nLocal91 = UnitGetGameVersion((UNIT const*)pArg2);
         void* pLocal92 = sub_0000000143F84A40(pThis, nLocal91, nLocal90);
@@ -1285,11 +1253,6 @@ void sub_0000000143F84AC0(HirelingInventoryPanel* pThis, void* pArg2, Object_143
         ((void(*)(Object_1415D8460_1*, void*))sub_00000001415D8460)((Object_1415D8460_1*)pLocal85, &tLocal93);
     }
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssertMessage(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x0000000143F86570
 void sub_0000000143F86570(HirelingInventoryPanel* pThis, void* pArg2, int nArg3)
@@ -1453,23 +1416,18 @@ bool sub_0000000143F87090(HirelingInventoryPanel* pThis, unsigned char nArg2, in
 {
     Object_143F87090* pLocal1 = (Object_143F87090*)sub_000000014038E6C0(nArg2, nArg3);
 #line 890 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HirelingInventoryPanel.cpp"
-    D2_ASSERT_ARGS(pLocal1, "skillDesc", "\"Skill has no associated description!\"", sub_0000000143F88030, "Skill has no associated description!", nArg3);
+    BC_ASSERT_WITH(pLocal1, "skillDesc", "\"Skill has no associated description!\"", sub_0000000143F88030, "Skill has no associated description!", nArg3);
     bool bLocal2 = false;
     if (pLocal1)
         bLocal2 = pLocal1->n07 >= 0;
     return bLocal2;
 }
 
-#undef D2_ASSERT_MESSAGE
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_000000014040C380(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000143F87130
 unsigned char sub_0000000143F87130(HirelingInventoryPanel* pThis, Object_143F87130* stats, int nArg3)
 {
 #line 902 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HirelingInventoryPanel.cpp"
-    D2_ASSERT_MESSAGE(stats, "No stats for hireling!");
+    BC_ASSERT_MESSAGE(stats, "stats", sub_000000014040C380, "No stats for hireling!");
     if (stats)
     {
         for (int nLocal1 = 0; nLocal1 < 6; ++nLocal1)
@@ -1481,11 +1439,6 @@ unsigned char sub_0000000143F87130(HirelingInventoryPanel* pThis, Object_143F871
     }
     return 0;
 }
-#undef D2_ASSERT_MESSAGE
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_0000000140727450(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x0000000143F88340
 void* sub_0000000143F88340(HirelingInventoryPanel* pThis, void* pArg2, void* pArg3)

@@ -4,13 +4,9 @@
 // iblis: std:c++17
 #include <new>
 #include <cstring>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/UIPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Array_14047B460;
 struct Array_14047B640;
@@ -1771,7 +1767,7 @@ static void sub_000000014046E760(void* pArg1)
     if (!g_0000000149D56648)
         return;
 #line 125 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilterPersistence.cpp"
-    D2_ASSERT_TEXT(sub_0000000140479BF0(pArg1, g_0000000145BEFE18), "document.HasMember(kMemberFieldCurrentVersion)");
+    BC_ASSERT_TEXT(sub_0000000140479BF0(pArg1, g_0000000145BEFE18), "document.HasMember(kMemberFieldCurrentVersion)");
     void* pLocal1 = Get();
     void* pLocal2 = g_0000000149955148;
     Object_14046E760 tLocal3;
@@ -2038,7 +2034,7 @@ static unsigned char sub_000000014046EF00()
             {
                 void* rule = sub_0000000140479B50((Object_140479B50*)(&tLocal29), (void*)nLocal37);
 #line 368 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilterPersistence.cpp"
-                D2_ASSERT_TEXT(rule, "rule");
+                BC_ASSERT(rule);
                 unsigned char nLocal40;
                 void* pLocal39 = Allocator_143E5C680(&nLocal40);
                 Object_14046EF00_13 tLocal42;
@@ -2877,7 +2873,7 @@ int sub_0000000140477B00(D2Record140D1D1F0Strc* pRecord)
 void* sub_0000000140477B50(Object_140477B50* pArg1)
 {
 #line 228 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\optional.h"
-    D2_ASSERT_TEXT(pArg1->n60, "m_init");
+    BC_ASSERT_TEXT(pArg1->n60, "m_init");
     void* pLocal1 = pArg1;
     return pLocal1;
 }
@@ -3027,7 +3023,7 @@ bool sub_0000000140479800(void* pArg1, unsigned char* pArg2, unsigned char* pArg
 bool sub_0000000140479A30(Object_140479C60* pArg1)
 {
 #line 1084 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT_TEXT(sub_0000000140479C60(pArg1), "IsBool()");
+    BC_ASSERT_TEXT(sub_0000000140479C60(pArg1), "IsBool()");
     return pArg1->n0E == 10;
 }
 

@@ -3,7 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/Quest.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Game.h"
 #include "D2Game/QuestsPrivate.h"
 
@@ -211,7 +211,7 @@ static int ACT2Q5_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pArg1, UNIT* pArg2,
         if (!pQuestInfo)
         {
 #line 240 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q5.cpp"
-            D2_ASSERT(pQuestInfo != nullptr);
+            BC_ASSERT(pQuestInfo != nullptr);
             return 0;
         }
         Object_140EAAA90* pLocal3 = (Object_140EAAA90*)(&pQuestInfo->tState);
@@ -222,7 +222,7 @@ static int ACT2Q5_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pArg1, UNIT* pArg2,
         {
             ROOM* hPlayerRoom = UnitGetRoom(pArg2);
 #line 255 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q5.cpp"
-            D2_ASSERT(hPlayerRoom);
+            BC_ASSERT(hPlayerRoom);
             ROOM** pLocal5;
             unsigned int nLocal6;
             RoomGetClientRooms(hPlayerRoom, &pLocal5, (int*)(&nLocal6));

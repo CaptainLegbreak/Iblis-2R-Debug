@@ -5,19 +5,11 @@
 #include <stddef.h>
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140558430(&site, message); }() && (__debugbreak(), 0))))
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
 
@@ -26,7 +18,6 @@ struct BothB1;
 struct BothB2;
 struct Ck_tLocal13;
 struct Ck_tLocal7;
-struct D2AssertSite;
 struct D2ButtonWidgetStrc;
 struct Eq_1403670A0;
 struct HeadB1;
@@ -455,7 +446,7 @@ void sub_0000000143F5CF80(KeyBindingPanel* pThis)
 {
     pThis->m_bindingsList = sub_00000001408AEB40(pThis, (void*)"BindingsList");
 #line 208 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\KeyBindingPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pThis->m_bindingsList, "m_bindingsList", "KeyBindingPanel must have a child BindingsList");
+    BC_ASSERT_MESSAGE(pThis->m_bindingsList, "m_bindingsList", sub_0000000140558430, "KeyBindingPanel must have a child BindingsList");
     pThis->p1A0 = sub_00000001406994F0(pThis, (void*)"ErrorMessage");
     if (pThis->p1A0)
     {
@@ -649,7 +640,7 @@ void sub_0000000143F5D530(KeyBindingPanel* pThis, Object_143F5D530_1* pArg2)
                 {
                     MsgT_140355A80 cancelMessage;
                     MsgT_140355A80 confirmMessage{ Str_14035B680((void*)"KeyBindingPanelMessage", (void*)22), Str_14035B680((void*)"SaveCustomDefaultsConfirm", (void*)25) };
-                    ((void(*)(void*, void*, void*, const MsgT_140355A80&, const MsgT_140355A80&, unsigned char))sub_00000001415907E0)(StrGetStringByKey(StringView("KeyBindingCustomDefaultsSaveConfirm")), StrGetStringByKey(StringView("strYes")), StrGetStringByKey(StringView("strNo")), confirmMessage, cancelMessage, 1);
+                    ((void(*)(void*, void*, void*, const MsgT_140355A80&, const MsgT_140355A80&, unsigned char))sub_00000001415907E0)(StrGetStringByKey(blz::string_view("KeyBindingCustomDefaultsSaveConfirm")), StrGetStringByKey(blz::string_view("strYes")), StrGetStringByKey(blz::string_view("strNo")), confirmMessage, cancelMessage, 1);
                 }
                 else
                 {
@@ -669,7 +660,7 @@ void sub_0000000143F5D530(KeyBindingPanel* pThis, Object_143F5D530_1* pArg2)
                 {
                     MsgT_140355A80 cancelMessage;
                     MsgT_140355A80 confirmMessage{ Str_14035B680((void*)"KeyBindingPanelMessage", (void*)22), Str_14035B680((void*)"DeleteCustomDefaultsConfirm", (void*)27) };
-                    ((void(*)(void*, void*, void*, const MsgT_140355A80&, const MsgT_140355A80&, unsigned char))sub_00000001415907E0)(StrGetStringByKey(StringView("KeyBindingCustomDefaultsDeleteConfirm")), StrGetStringByKey(StringView("strYes")), StrGetStringByKey(StringView("strNo")), confirmMessage, cancelMessage, 1);
+                    ((void(*)(void*, void*, void*, const MsgT_140355A80&, const MsgT_140355A80&, unsigned char))sub_00000001415907E0)(StrGetStringByKey(blz::string_view("KeyBindingCustomDefaultsDeleteConfirm")), StrGetStringByKey(blz::string_view("strYes")), StrGetStringByKey(blz::string_view("strNo")), confirmMessage, cancelMessage, 1);
                 }
                 break;
             }
@@ -829,16 +820,11 @@ L_3F5E915:;
     }
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssertMessage(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000143F5E9A0
 void* sub_0000000143F5E9A0()
 {
 #line 26 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\KeyBindingPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "primaryChangedSound", 5, 360, TYPE_OF("ESOUND"), 4, -1, -1 },
         { "startBindingKeySound", 5, 364, TYPE_OF("ESOUND"), 4, -1, -1 },
@@ -852,11 +838,6 @@ void* sub_0000000143F5E9A0()
     static sub_0000000143F60390 s_tType((void*)s_aFields);
     return &s_tType;
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140558430(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x0000000143F5EE30
 void sub_0000000143F5EE30(Object_143F5EE30* pArg1, int nArg2, unsigned char nArg3)
@@ -890,7 +871,7 @@ int sub_0000000143F5EEE0(void* pArg1)
 void sub_0000000143F5EF20(Object_143F60830* pArg1, unsigned short nArg2)
 {
 #line 596 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\KeyBindingPanel.cpp"
-    D2_ASSERT_TEXT(sub_0000000143F60830(pArg1), "IsBindInProgress()");
+    BC_ASSERT_TEXT(sub_0000000143F60830(pArg1), "IsBindInProgress()");
     void* pLocal1 = nullptr;
     if (sub_00000001404D5640(sub_0000000143F60810((Object_143F60810*)pArg1), pArg1->n190 ? 1 : 0, nArg2, &pLocal1))
     {
@@ -911,7 +892,7 @@ void sub_0000000143F5F020(Object_143F5F020* pArg1, void* pArg2)
         {
             void* pLocal1 = pArg1->p1A0;
             Object_143F5F020_1 tLocal2;
-            sub_0000000140384160((Object_140384160*)((StringView*)(&tLocal2)), StrGetStringByKey(StringView((const char*)pArg2)));
+            sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal2)), StrGetStringByKey(blz::string_view((const char*)pArg2)));
             sub_00000001415D8460((Object_1415D8460_1*)pLocal1, &tLocal2);
             ((Interface_143F5F020*)pArg1->p1A0)->vf10(1);
             void* pLocal3 = sub_0000000143F5F2F0(pArg1->f180);
@@ -1009,11 +990,6 @@ void* sub_0000000143F60350(Object_143F60350* pArg1)
     return pArg1;
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001409395B0(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000143F60440
 void sub_0000000143F60440(Object_143F60440_2* pArg1, Object_143F60440* pArg2)
 {
@@ -1032,15 +1008,10 @@ void sub_0000000143F60440(Object_143F60440_2* pArg1, Object_143F60440* pArg2)
         sub_00000001415B0C20((Object_1415B0C20*)pLocal1, sub_00000001408DC000(pLocal1) * (pArg1->p10->n00 + pArg1->p00->n00));
         void* bindingItem = sub_0000000143F5FDD0(pLocal1, (void*)"Binding");
 #line 235 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\KeyBindingPanel.cpp"
-        D2_ASSERT_TEXT_MESSAGE(bindingItem, "bindingItem", "The BindingsList template must have a Binding child");
+        BC_ASSERT_MESSAGE(bindingItem, "bindingItem", sub_00000001409395B0, "The BindingsList template must have a Binding child");
         sub_0000000143F611B0((Object_143F611B0*)bindingItem, pArg1->p08, pArg1->p10->n00, pArg2->n00);
         ++pArg1->p10->n00;
     }
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140558430(&site, message); }() && (__debugbreak(), 0))))
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F60100

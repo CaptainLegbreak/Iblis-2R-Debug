@@ -3,17 +3,9 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/PathPrivate.h"
 
-#define BC_VERIFY(expr) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2Coord;
 struct D2DynamicPathStrc;
@@ -89,7 +81,6 @@ struct Object_140B08390;
 struct Object_140B08390_1;
 struct Room_140263330;
 struct Vec2;
-struct VerifySite;
 
 typedef struct D2DynamicPathStrc D2DynamicPathStrc;
 typedef struct UNIT UNIT;
@@ -639,15 +630,6 @@ struct Object_140A684E0_1
 {
     unsigned short n00;                 // 0x00
     unsigned short n02;                 // 0x02
-};
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
 };
 
 extern unsigned char g_0000000149947545;   // 0x0000000149947545
@@ -1333,7 +1315,7 @@ static int sub_0000000140A66E60(Object_140A66E60* pArg1, D2FixedCoord* pArg2, Ob
                             pArg1->n2B4 = nLocal12;
                             int newPathLength = pArg1->n34 - pArg1->n30;
 #line 683 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp"
-                            D2_ASSERT_TEXT(newPathLength <= 50, "newPathLength <= PATH_MAX_BUFFER_NODES");
+                            BC_ASSERT_TEXT(newPathLength <= 50, "newPathLength <= PATH_MAX_BUFFER_NODES");
                             memcpy(pArg1->a2B8, &pArg1->aC8[pArg1->n30], (long long)newPathLength << 2);
                             pArg1->n380 = (unsigned char)newPathLength;
                             pArg1->n381 = 1;
@@ -1436,7 +1418,7 @@ static void sub_0000000140A67B00(D2DynamicPathStrc* pArg1)
 static void* sub_0000000140A67C10(Object_140A67C10 tArg1, float fArg2)
 {
 #line 850 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp"
-    D2_ASSERT_TEXT(fArg2 != 0.0f, "multipleRadians != 0.0f");
+    BC_ASSERT_TEXT(fArg2 != 0.0f, "multipleRadians != 0.0f");
     float fLocal2 = atan2f(tArg1.f04, tArg1.f00);
     float fLocal3 = fLocal2 / fArg2;
     float fLocal4 = roundf(fLocal3) * fArg2;

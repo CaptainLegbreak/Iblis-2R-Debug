@@ -3,7 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Client/WidgetsPrivate.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2UI/Widgets.h"
 
 
@@ -250,11 +250,11 @@ void sub_0000000143F2C530(LootFilterMiscItemPanel* pThis)
         void* pLocal3;
         if (sub_0000000140646410(pLocal1))
         {
-            pLocal3 = StrGetStringByKey(StringView("LootFilterShowGoldDesc"));
+            pLocal3 = StrGetStringByKey(blz::string_view("LootFilterShowGoldDesc"));
         }
         else
         {
-            pLocal3 = StrGetStringByKey(StringView("LootFilterHideGoldDesc"));
+            pLocal3 = StrGetStringByKey(blz::string_view("LootFilterHideGoldDesc"));
         }
         Object_143F2C530_3 tLocal8;
         sub_0000000140384160((Object_140384160*)(&tLocal8), pLocal3);

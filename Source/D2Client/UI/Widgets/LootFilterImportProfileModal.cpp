@@ -3,7 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Client/WidgetsPrivate.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2UI/Widgets.h"
 
 
@@ -182,14 +182,14 @@ void sub_0000000143F3BF50(LootFilterImportProfileModal* pThis)
     sub_0000000140339830(&tLocal5);
     bool bLocal6 = sub_00000001406F3B50(&pThis->n2B0, &tLocal4);
     if (!bLocal6)
-        sub_0000000140387B90(&tLocal5, StrGetStringByKey(StringView("LootFilterInvalidJsonTooltip")));
+        sub_0000000140387B90(&tLocal5, StrGetStringByKey(blz::string_view("LootFilterInvalidJsonTooltip")));
     else
     {
         void* pLocal7 = sub_0000000140479AF0((D2Record1403C3FE0Strc*)(&tLocal4));
         void* pLocal8 = pThis->p2A8;
         if (sub_0000000143FAB160(pLocal8, pLocal7))
         {
-            sub_00000001404109E0(&tLocal5, StrGetStringByKey(StringView("LootFilterProfileNameDuplicate")), c_str(pLocal7));
+            sub_00000001404109E0(&tLocal5, StrGetStringByKey(blz::string_view("LootFilterProfileNameDuplicate")), c_str(pLocal7));
             bLocal6 = false;
         }
     }

@@ -2,14 +2,10 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 5 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
 
-#define BC_VERIFIED(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 
 struct Buffer;
 struct Object_140384160_in3A3E0;
@@ -27,7 +23,6 @@ struct Object_143F3A5D0_1;
 struct Object_143F3AC50;
 struct Object_143FABAF0;
 struct Tagged14005F1C0;
-struct VerifySite;
 struct sub_00000001403C03E0_Pair;
 
 
@@ -78,15 +73,6 @@ struct Object_143F3AC50
     void* p2B8;                             // 0x2B8
     void* p2C0;                             // 0x2C0
     unsigned char n2C8;                     // 0x2C8
-};
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
 };
 struct sub_00000001403C03E0_Pair
 {
@@ -162,14 +148,14 @@ void sub_0000000143F3A7B0(LootFilterRenameProfileModal* pThis)
 {
     if (!
 #line 71 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRenameProfileModal.cpp"
-        BC_VERIFIED(pThis->p2B8, "m_profileNameTextBox") || sub_00000001403975D0(sub_00000001408F4AF0(pThis->p2B8)))
+        BC_VERIFY_TEXT(pThis->p2B8, "m_profileNameTextBox") || sub_00000001403975D0(sub_00000001408F4AF0(pThis->p2B8)))
         return;
     void* pLocal1 = sub_00000001408F4AF0(pThis->p2B8);
     Object_143FABAF0* pLocal2 = (Object_143FABAF0*)pThis->p2A8;
     bool bLocal3 = sub_0000000143FABAF0(pLocal2, &pThis->n2C8, pLocal1);
     if (bLocal3 && 
 #line 79 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRenameProfileModal.cpp"
-        BC_VERIFIED((Object_143F15EF0*)pThis->m_parent, "m_parent"))
+        BC_VERIFY_TEXT((Object_143F15EF0*)pThis->m_parent, "m_parent"))
     {
         ((Object_143F15EF0*)pThis->m_parent)->sub_0000000143F15EF0();
         sub_0000000143F38C30(pThis);

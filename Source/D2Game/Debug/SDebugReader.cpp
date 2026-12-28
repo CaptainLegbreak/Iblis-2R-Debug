@@ -5,7 +5,7 @@
 #include <cstdlib>
 #include <new>
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
 #include "D2Game/DebugPrivate.h"
@@ -13,7 +13,6 @@
 
 struct Array_140572060;
 struct Array_140DAFA20;
-struct D2AssertSite;
 struct D2DebugString;
 struct D2DebugWriter;
 struct D2DrlgRoomStrc;
@@ -671,7 +670,7 @@ static void sub_0000000140DAAB80_WriteUnit(D2GameStrc* ptGame, D2DebugWriter& tW
         petData.index = 0;
         sub_0000000140D77FF0(ptGame, hUnit, (void (*)(D2GameStrc*, UNIT*, UNIT*, void*))((void(*)(D2GameStrc*, UNIT*, UNIT*, void*))sub_0000000140DAAA40), &petData, true);
 #line 300 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\SDebugReader.cpp"
-        D2_ASSERT(petData.index == static_cast<int32>(numPets));
+        BC_ASSERT(petData.index == static_cast<int32>(numPets));
     }
     }
 }
@@ -854,7 +853,7 @@ static void sub_0000000140DAC260(void* pArg1, void* pArg2, void* pArg3, int nArg
         return;
     }
 #line 649 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\SDebugReader.cpp"
-    D2_ASSERT(0);
+    BC_ASSERT(0);
     exit(-1);
 }
 
@@ -907,7 +906,7 @@ static void sub_0000000140DADAC0(void** pArg1, D2SubstTxt* pArg2, int nArg3)
 bool sub_0000000140DADC00(Object_140DADC00* pArg1, ...)
 {
     void* pLocal1 = (void*)1022;
-    return sub_0000000140334FE0((D2AssertSite*)g_00000001499D9B30, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
+    return sub_0000000140334FE0((bcErrorRecord*)g_00000001499D9B30, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
 }
 
 // 0x0000000140DADCE0

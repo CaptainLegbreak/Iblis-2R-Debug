@@ -6,35 +6,17 @@
 #include <new>
 #include <intrin.h>
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "Fog/NarrowCast.h"
 #include "intrin.h"
 #include "D2Common/DataTblsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct Array_140ABC370;
 struct BinField;
 struct Buffer;
 struct Class_140597370;
 struct D2Array_140ABC310;
-struct D2AssertSite;
 struct D2DataTablesStrc_in8CB10;
 struct D2DataTablesStrc_in94C50;
 struct D2DataTablesStrc_in94D50;
@@ -407,7 +389,6 @@ struct Vector_140ABC8B0;
 struct Vector_140ABCA00;
 struct Vector_140ABCA00_in978B0;
 struct Vector_140ABCA00_in9FEB0;
-struct VerifySite;
 
 
 struct Array_140ABC370
@@ -2373,15 +2354,6 @@ struct Vector_140ABCA00_in9FEB0
     D2SuperUniquesTxt& operator[](unsigned long long); // 0x0000000140ABCA00
     void* _unk0x00[1];
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000140AC9180_Vector
 {
     void sub_0000000140AC9180();   // 0x0000000140AC9180
@@ -2590,7 +2562,7 @@ void sub_0000000140A8D220(unsigned char nArg1, int nArg2, unsigned int nArg3)
     if (nArg2 < 0 || (unsigned long long)(long long)nArg2 >= (unsigned long long)((void*)pLocal1->monsterStats.size()))
         return;
 #line 788 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-    D2_ASSERT_TEXT(nArg3 >= -32768 && nArg3 <= 0x7FFF, "dwNewValue >= (-32768) && dwNewValue <= 32767");
+    BC_ASSERT_TEXT(nArg3 >= -32768 && nArg3 <= 0x7FFF, "dwNewValue >= (-32768) && dwNewValue <= 32767");
     ((Object_140A8D220*)((void*)&pLocal1->monsterStats[nArg2]))->n68 = (short)nArg3;
 }
 
@@ -2888,13 +2860,13 @@ void* sub_0000000140A8E830(unsigned char nArg1, int nArg2, int nArg3, int nArg4)
 {
     Object_140A8E830_1* pLocal2 = (Object_140A8E830_1*)DataTablesGetInstance(nArg1);
 #line 1625 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-    D2_ASSERT_TEXT(nArg2 >= 0 && nArg2 < 3, "nDifficulty >= 0 && nDifficulty < (3)");
+    BC_ASSERT_TEXT(nArg2 >= 0 && nArg2 < 3, "nDifficulty >= 0 && nDifficulty < (3)");
     nArg2 = (nArg2 > 0 ? nArg2 : 0) < 2 ? (nArg2 > 0 ? nArg2 : 0) : 2;
 #line 1628 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-    D2_ASSERT_TEXT(nArg3 >= 0 && nArg3 < (int)(long long)DataTablesGetNumActs(nArg1), "nAct >= 0 && nAct < DataTablesGetNumActs(ver)");
+    BC_ASSERT_TEXT(nArg3 >= 0 && nArg3 < (int)(long long)DataTablesGetNumActs(nArg1), "nAct >= 0 && nAct < DataTablesGetNumActs(ver)");
     nArg3 = (nArg3 > 0 ? nArg3 : 0) < (int)(long long)DataTablesGetNumActs(nArg1) - 1 ? (nArg3 > 0 ? nArg3 : 0) : (int)(long long)DataTablesGetNumActs(nArg1) - 1;
 #line 1631 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-    D2_ASSERT_TEXT(nArg4 >= 0 && nArg4 < 3, "nIndex >= 0 && nIndex < OBJECT_TREASURE_LEVEL_MAX");
+    BC_ASSERT_TEXT(nArg4 >= 0 && nArg4 < 3, "nIndex >= 0 && nIndex < OBJECT_TREASURE_LEVEL_MAX");
     nArg4 = (nArg4 > 0 ? nArg4 : 0) < 2 ? (nArg4 > 0 ? nArg4 : 0) : 2;
     void* pLocal3 = &pLocal2->nDA8;
     void* pLocal4 = &((Array_140ABC370*)pLocal3)->operator[]((long long)nArg2);
@@ -2907,7 +2879,7 @@ void* sub_0000000140A8EAC0(unsigned char nArg1, unsigned short nArg2, int nArg3)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 1591 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-    D2_ASSERT_TEXT((void*)(unsigned long long)(unsigned int)nArg2 < ((void*)pLocal1->treasureClassExTbl.size()), "wIndex < dataTable->treasureClassExTbl.size()");
+    BC_ASSERT_TEXT((void*)(unsigned long long)(unsigned int)nArg2 < ((void*)pLocal1->treasureClassExTbl.size()), "wIndex < dataTable->treasureClassExTbl.size()");
     if (!nArg2 || (void*)(unsigned long long)(unsigned int)nArg2 >= ((void*)pLocal1->treasureClassExTbl.size()))
     {
         return 0;
@@ -3179,7 +3151,7 @@ static void sub_0000000140A8FAD0(unsigned char nArg1, unsigned long long nArg2)
             nLocal5 = ((Object_140A8FAD0*)&((Vector_1403A7050*)((unsigned char*)&pLocal1->monsterStats))->operator[](nLocal2))->n68 * nLocal5 / (unsigned int)((Object_140A8FAD0*)&((Vector_1403A7050*)((unsigned char*)&pLocal1->monsterStats))->operator[]((long long)nLocal3))->n68;
         }
 #line 47 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-        D2_ASSERT_TEXT(nLocal5 >= 0 && nLocal5 <= 0x7FFF, "nWalkAnimRate >= 0 && nWalkAnimRate <= 32767");
+        BC_ASSERT_TEXT(nLocal5 >= 0 && nLocal5 <= 0x7FFF, "nWalkAnimRate >= 0 && nWalkAnimRate <= 32767");
         int nLocal6;
         if ((nLocal5 > 0 ? nLocal5 : 0) < 0x7FFF)
         {
@@ -3206,7 +3178,7 @@ static void sub_0000000140A8FAD0(unsigned char nArg1, unsigned long long nArg2)
             nLocal7 = ((Object_140A8FAD0*)&((Vector_1403A7050*)((unsigned char*)&pLocal1->monsterStats))->operator[](nLocal2))->n6A * nLocal7 / (unsigned int)((Object_140A8FAD0*)&((Vector_1403A7050*)((unsigned char*)&pLocal1->monsterStats))->operator[]((long long)nLocal3))->n6A;
         }
 #line 65 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-        D2_ASSERT_TEXT(nLocal7 >= 0 && nLocal7 <= 0x7FFF, "nRunAnimRate >= 0 && nRunAnimRate <= 32767");
+        BC_ASSERT_TEXT(nLocal7 >= 0 && nLocal7 <= 0x7FFF, "nRunAnimRate >= 0 && nRunAnimRate <= 32767");
         int nLocal9;
         if ((nLocal7 > 0 ? nLocal7 : 0) < 0x7FFF)
         {
@@ -3619,7 +3591,7 @@ void sub_0000000140A90740(unsigned char nArg1)
     sub_0000000140ABC1F0(&pLocal1->n1060, sub_0000000140AADFD0(&tLocal4, nArg1, (void*)"wanderingmon", aLocal5));
     sub_0000000140948390(&tLocal4);
 #line 584 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-    D2_ASSERT_TEXT(((void*)((D2DataTablesStrc*)pLocal1)->monsterStats.size()) < (void*)0x7FFF, "dataTable->monsterStats.size() < 32767");
+    BC_ASSERT_TEXT(((void*)((D2DataTablesStrc*)pLocal1)->monsterStats.size()) < (void*)0x7FFF, "dataTable->monsterStats.size() < 32767");
     sub_0000000140A8FF50(nArg1);
     sub_0000000140A8FAD0(nArg1, (unsigned long long)((void*)((D2DataTablesStrc*)pLocal1)->monsterStats.size()));
     sub_00000001419DA690((Object_1419DDE00*)(&pLocal1->n2700), (void*)"MonStats", (Object_1419DA690*)aLocal3);
@@ -3699,7 +3671,7 @@ void* sub_0000000140A94EC0(unsigned char nArg1, void* pArg2)
 void sub_0000000140A94F10(Object_140A94F10* pArg1, void* pArg2)
 {
 #line 894 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-    D2_ASSERT_TEXT(sub_0000000140AD1F50(&pArg1->n38) < pArg2, "ptTC->entries.size() < nodes");
+    BC_ASSERT_TEXT(sub_0000000140AD1F50(&pArg1->n38) < pArg2, "ptTC->entries.size() < nodes");
     void* pLocal1 = &pArg1->n38;
     sub_0000000140ACFFE0(pLocal1, pArg2);
 }
@@ -3724,7 +3696,7 @@ void DATATBLS_UpdateTreasureClassProbabilities(Object_140A95050_1* pArg1, Object
 {
     unsigned long long nLocal1 = pArg2 - (Object_140A95050*)sub_0000000140AC96C0(&pArg1->n38);
 #line 915 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-    D2_ASSERT_TEXT((long long)nLocal1 >= 0 && nLocal1 < (unsigned long long)sub_0000000140AD1F50(&pArg1->n38), "nNodeIdx >= 0 && size_t(nNodeIdx) < ptTC->entries.size()");
+    BC_ASSERT_TEXT((long long)nLocal1 >= 0 && nLocal1 < (unsigned long long)sub_0000000140AD1F50(&pArg1->n38), "nNodeIdx >= 0 && size_t(nNodeIdx) < ptTC->entries.size()");
     do
     {
         int nLocal2;
@@ -3984,7 +3956,7 @@ static void* sub_0000000140A958E0(unsigned char nArg1, Object_140A958E0_9* pArg2
         }
     }
 #line 1279 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-    BC_ASSERT_HAND(nLocal3 && pLocal1, (&c0 = *(const int*)(&nArg5), &c1 = *(const int*)(&nArg6), &c2 = *(const char*)(&pArg3), &c3 = *(Reported* const*)(&pArg2)), "fFound && ptNode", "\"Couldn't parse treasure class item!\"", ((bool(*)(D2AssertSite*, const char*, const int&, const int&, const void*, const void*))sub_0000000140AA9450), "Couldn't parse treasure class item!", c0 + 2, c1 + 1, &c2, &c3->n50);
+    BC_ASSERT_HAND(nLocal3 && pLocal1, (&c0 = *(const int*)(&nArg5), &c1 = *(const int*)(&nArg6), &c2 = *(const char*)(&pArg3), &c3 = *(Reported* const*)(&pArg2)), "fFound && ptNode", "\"Couldn't parse treasure class item!\"", ((bool(*)(bcErrorRecord*, const char*, const int&, const int&, const void*, const void*))sub_0000000140AA9450), "Couldn't parse treasure class item!", c0 + 2, c1 + 1, &c2, &c3->n50);
     if (!nLocal3 || !pLocal1)
     {
         DebugTrace("Couldn't parse treasure class item!  (Line:%d  Item:%d  Str:%s  TC:%s)\n", *(int*)&nArg5 + 2, *(int*)&nArg6 + 1, pArg3, &pArg2->n50);
@@ -4228,7 +4200,7 @@ static void sub_0000000140A97040(unsigned char nArg1)
     sub_0000000140A96E70(nArg1);
     sub_0000000140924FF0(nArg1, (void*)"tccode", (unsigned char*)&pLocal1->tbl0D90);
 #line 1531 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-    D2_ASSERT_TEXT(((void*)pLocal1->treasureClassExTbl.size()) < (void*)0xFFFF, "dataTable->treasureClassExTbl.size() < 0xffff");
+    BC_ASSERT_TEXT(((void*)pLocal1->treasureClassExTbl.size()) < (void*)0xFFFF, "dataTable->treasureClassExTbl.size() < 0xffff");
     void* pLocal2 = (unsigned char*)&pLocal1->treasureClassExTbl;
     Object_140A97040* pLocal3 = (Object_140A97040*)sub_0000000140AC8CA0(pLocal2);
     for (Object_140A97040* pLocal4 = (Object_140A97040*)sub_0000000140AC9A80(pLocal2); pLocal3 != pLocal4; ++pLocal3)
@@ -4242,9 +4214,9 @@ static void sub_0000000140A97040(unsigned char nArg1)
             {
                 D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nArg1, ((int(*)(void*))sub_00000001403D26B0)((void*)nLocal6));
 #line 1543 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-                D2_ASSERT(ptItemStats);
+                BC_ASSERT(ptItemStats);
 #line 1547 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-                D2_ASSERT_TEXT(ptItemStats->nVersion < 100 || pLocal8->n0C & 0x10, "node.bFlags & ETREASURE_CLASS_EXPANSION");
+                BC_ASSERT_TEXT(ptItemStats->nVersion < 100 || pLocal8->n0C & 0x10, "node.bFlags & ETREASURE_CLASS_EXPANSION");
             }
         }
     }
@@ -4271,7 +4243,7 @@ void sub_0000000140A972F0(unsigned char nArg1)
 int sub_0000000140A97330()
 {
 #line 1655 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-    BC_VERIFY_WITH(false, "0", "\"should never call this function in expansion\"", sub_00000001403A5B70, "should never call this function in expansion");
+    BC_VERIFY_MESSAGE(false, "0", sub_00000001403A5B70, "should never call this function in expansion");
     return 0;
 }
 
@@ -4395,7 +4367,7 @@ void DATATBLS_LoadSuperUniquesTxt(unsigned char nArg1)
             DebugTrace("Missing hcIdx (%d) -- index incomplete", nLocal10);
         }
 #line 1812 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-        D2_ASSERT_TEXT(pLocal1->a1098[nLocal10] != 0xFFFF, "dataTable->pwSuperUniqueLookup[ii] != WORD(SUPERUNIQUE_NONE)");
+        BC_ASSERT_TEXT(pLocal1->a1098[nLocal10] != 0xFFFF, "dataTable->pwSuperUniqueLookup[ii] != WORD(SUPERUNIQUE_NONE)");
     }
 }
 
@@ -4507,11 +4479,11 @@ void DATATBLS_LoadHirelingTxt(unsigned char nArg1)
         ((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->n14C = ((unsigned short(*)(Object_140384160_in98180))sub_0000000140F449C0)(Object_140384160_in98180(&((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->nEC));
         ((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->n14E = ((unsigned short(*)(Object_140384160_in98180))sub_0000000140F449C0)(Object_140384160_in98180(&((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->n11C));
 #line 1952 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-        D2_ASSERT_TEXT(((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->n14C > 0, "dataTable->hirelingStats[ii].wNameFirst > 0");
+        BC_ASSERT_TEXT(((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->n14C > 0, "dataTable->hirelingStats[ii].wNameFirst > 0");
 #line 1953 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-        D2_ASSERT_TEXT(((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->n14E > ((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->n14C, "dataTable->hirelingStats[ii].wNameLast > dataTable->hirelingStats[ii].wNameFirst");
+        BC_ASSERT_TEXT(((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->n14E > ((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->n14C, "dataTable->hirelingStats[ii].wNameLast > dataTable->hirelingStats[ii].wNameFirst");
 #line 1954 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-        D2_ASSERT_TEXT(((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->n04 < 256, "dataTable->hirelingStats[ii].nId < MAX_HIRELING_ID");
+        BC_ASSERT_TEXT(((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->n04 < 256, "dataTable->hirelingStats[ii].nId < MAX_HIRELING_ID");
         if (((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->n04 >= 256)
         {
             ((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->n04 = -1;
@@ -4879,7 +4851,7 @@ int sub_0000000140A9CBD0(unsigned char nArg1, int nArg2, int nArg3)
             return 0;
         }
 #line 2623 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-        D2_ASSERT_TEXT(nLocal2 < 124, "nStackIndex < 124");
+        BC_ASSERT_TEXT(nLocal2 < 124, "nStackIndex < 124");
         if (nLocal2 > 124)
         {
             break;
@@ -5247,7 +5219,7 @@ void DATATBLS_LoadMonEquipTxt(unsigned char nArg1)
     sub_0000000140ABBE90(&pLocal1->n1290, sub_0000000140AAC4F0(&tLocal2, nArg1, (void*)"monequip", aLocal3));
     sub_0000000140948130(&tLocal2);
 #line 3119 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-    BC_VERIFY_WITH(((void*)((D2DataTablesStrc*)pLocal1)->monEquipTbl.size()) < (void*)0x7FFF, "dataTable->monEquipTbl.size() < 32767", "\"Monequip.txt exceeded maximum number of allowable rows\"", sub_00000001404DBE90, "Monequip.txt exceeded maximum number of allowable rows");
+    BC_VERIFY_MESSAGE(((void*)((D2DataTablesStrc*)pLocal1)->monEquipTbl.size()) < (void*)0x7FFF, "dataTable->monEquipTbl.size() < 32767", sub_00000001404DBE90, "Monequip.txt exceeded maximum number of allowable rows");
     int nLocal4 = 0;
     for (; nLocal4 < DataTablesGetMonsterCount(nArg1); ++nLocal4)
     {
@@ -6527,7 +6499,7 @@ unsigned short sub_0000000140AB66D0(long long nArg1)
 {
     unsigned short nLocal1 = (unsigned short)nArg1;
 #line 22 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\NarrowCast.h"
-    D2_ASSERT_TEXT((long long)(short)nLocal1 == nArg1 && sub_00000001409852A0((short*)(&nLocal1)) == ((int(*)(void*))sub_00000001403823D0)(&nArg1), "t_sourceType(result) == val && signof(result) == signof(val)");
+    BC_ASSERT_TEXT((long long)(short)nLocal1 == nArg1 && sub_00000001409852A0((short*)(&nLocal1)) == ((int(*)(void*))sub_00000001403823D0)(&nArg1), "t_sourceType(result) == val && signof(result) == signof(val)");
     return nLocal1;
 }
 

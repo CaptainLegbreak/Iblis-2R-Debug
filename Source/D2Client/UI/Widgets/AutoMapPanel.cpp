@@ -2,21 +2,13 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 8 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssertMessage(&site, message); }() && (__debugbreak(), 0))))
 
 struct Object_14033A3B0;
 struct Object_1403C38B0_1;
@@ -223,7 +215,7 @@ void sub_0000000143F74790(AutoMapPanel* pThis)
         Object_143F74790_4* pLocal3 = (Object_143F74790_4*)(&((Object_143F74790_1(&)[4])pThis->m_tilesDefaultFilename)[nLocal2]);
         Object_143F74790_9* pLocal4 = (Object_143F74790_9*)(&tLocal1.a00[nLocal2]);
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AutoMapPanel.cpp"
-        D2_ASSERT_TEXT(pLocal3->n280 > 0, "currIn.numPaths > 0");
+        BC_ASSERT_TEXT(pLocal3->n280 > 0, "currIn.numPaths > 0");
         Object_143F74790_5 tLocal5;
         sub_0000000143F76240(&tLocal5, &pLocal3->n00, (void*)(long long)pLocal3->n280);
         void* pLocal6 = &tLocal5;
@@ -233,7 +225,7 @@ void sub_0000000143F74790(AutoMapPanel* pThis)
         {
             void* pLocal9 = pLocal7;
 #line 50 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AutoMapPanel.cpp"
-            D2_ASSERT_TEXT(!sub_00000001403975D0(pLocal9), "!path.empty()");
+            BC_ASSERT_TEXT(!sub_00000001403975D0(pLocal9), "!path.empty()");
             void* pLocal10 = pLocal4;
             sub_00000001403C38B0((Object_1403C38B0_1*)pLocal10, pLocal9);
         }
@@ -246,7 +238,7 @@ void sub_0000000143F74790(AutoMapPanel* pThis)
         {
             void* pLocal15 = pLocal13;
 #line 56 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AutoMapPanel.cpp"
-            D2_ASSERT_TEXT(!sub_00000001403975D0(pLocal15), "!miniPath.empty()");
+            BC_ASSERT_TEXT(!sub_00000001403975D0(pLocal15), "!miniPath.empty()");
             void* pLocal16 = &pLocal4->n18;
             sub_00000001403C38B0((Object_1403C38B0_1*)pLocal16, pLocal15);
         }
@@ -360,7 +352,7 @@ void AutoMapPanel_Draw(AutoMapPanel* pThis)
 void* sub_0000000143F74FE0()
 {
 #line 36 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AutoMapPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "tilesDefaultFilename", TYPE_NONE(3), 360, nullptr, 40, 16, 1000 },
         { "miniTilesDefaultFilename", TYPE_NONE(3), 1008, nullptr, 40, 16, 1648 },

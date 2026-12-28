@@ -4,31 +4,14 @@
 // iblis: std:c++17
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
-#include "D2R/StringView.h"
+#include "bc/assert.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140516440(&site, message); }() && (__debugbreak(), 0))))
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct Buffer;
-struct D2AssertSite;
 struct LootFilterString;
 struct Object_1415DAAE0;
 struct Object_143F53C10_1;
@@ -39,7 +22,6 @@ struct Object_143F541F0_1;
 struct Object_143F552C0;
 struct Object_143F55790;
 struct TypeField;
-struct VerifySite;
 struct sub_0000000140384160_Arg;
 
 
@@ -110,15 +92,6 @@ struct TypeField
     int nIndex;                             // 0x24
     long long nExtra;                       // 0x28
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000140384160_Arg
 {
     sub_0000000140384160_Arg(void*);   // 0x0000000140384160
@@ -147,7 +120,7 @@ void sub_0000000143F53C10(MiniMenuButtonWidget* pThis)
     if (pThis->m_menu == 3 && !sub_0000000140369570())
     {
 #line 160 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\MiniMenuButtonWidget.cpp"
-        D2_ASSERT_TEXT_MESSAGE(false, "false", "The party button should not be clickable in single player!");
+        BC_ASSERT_MESSAGE(false, "false", sub_0000000140516440, "The party button should not be clickable in single player!");
         return;
     }
     if (pThis->m_menu == 5 && sub_00000001404032B0(26))
@@ -196,16 +169,11 @@ void sub_0000000143F53C10(MiniMenuButtonWidget* pThis)
     }
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140743210(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000143F53D90
 void* sub_0000000143F53D90()
 {
 #line 48 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\MiniMenuButtonWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("ButtonWidget")[0] == '\0' || sub_00000001415A73B0((void*)"ButtonWidget"), "(\"ButtonWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"ButtonWidget\")", "TypeDesc for base type '" "ButtonWidget" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("ButtonWidget")[0] == '\0' || sub_00000001415A73B0((void*)"ButtonWidget"), "(\"ButtonWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"ButtonWidget\")", "\"TypeDesc for base type '\" \"ButtonWidget\" \"' not found! Check the registration order?\"", sub_0000000140743210, "TypeDesc for base type '" "ButtonWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "menu", 5, 2952, TYPE_OF("MiniMenuButtonMenu"), 4, -1, -1 },
         { "statusUpdateNormalFrame", TYPE_NONE(0), 3012, nullptr, 4, -1, -1 },
@@ -216,11 +184,6 @@ void* sub_0000000143F53D90()
     static sub_0000000143F553B0 s_tType((void*)s_aFields);
     return &s_tType;
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140516440(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x0000000143F540B0
 void* sub_0000000143F540B0(Object_143F540B0* pArg1, void* pArg2)
@@ -230,7 +193,7 @@ void* sub_0000000143F540B0(Object_143F540B0* pArg1, void* pArg2)
     int nLocal2 = g_00000001489C7E00[pArg1->nB88].n08;
     if (nLocal2 != 69)
     {
-        void* pLocal3 = StrGetStringByKey(StringView("minipanelspecial"));
+        void* pLocal3 = StrGetStringByKey(blz::string_view("minipanelspecial"));
         if (sub_00000001404D5820(nLocal2, 1))
             sub_000000014033DA40(&tLocal1, pLocal3, sub_00000001404D5900(nLocal2, 1, 0));
         if (sub_00000001404D5820(nLocal2, 0))
@@ -247,7 +210,7 @@ void sub_0000000143F541F0(Object_143F541F0* pArg1, int nArg2)
     if (nArg2 >= 0 && nArg2 < 8)
     {
         pArg1->nB88 = nArg2;
-        sub_0000000140387B90((LootFilterString*)(&pArg1->nB90), StrGetStringByKey(StringView((const char*)(((Object_143F541F0_1*)g_00000001489C7E00)[pArg1->nB88].p00))));
+        sub_0000000140387B90((LootFilterString*)(&pArg1->nB90), StrGetStringByKey(blz::string_view((const char*)(((Object_143F541F0_1*)g_00000001489C7E00)[pArg1->nB88].p00))));
         if (nArg2 == 3 && GameIsSinglePlayer())
         {
             sub_00000001415DAAE0((Object_1415DAAE0*)pArg1);

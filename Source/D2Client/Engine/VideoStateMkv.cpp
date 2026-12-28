@@ -3,24 +3,11 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2Client/EnginePrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_00000001405581D0(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001406088E0(&site, message); }() && (__debugbreak(), 0))))
 
-struct D2AssertSite;
 struct Object_140345250;
 struct Object_14103D930;
 struct Object_141A16B40;
@@ -470,7 +457,7 @@ extern char g_00000001489B0DE0[];   // 0x00000001489B0DE0
 void* sub_0000000143EC8070(Object_143EC8070* pArg1)
 {
 #line 93 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoStateMkv.cpp"
-    D2_ASSERT_TEXT(sub_0000000143ECC170(&pArg1->n38), "m_currentFrame.get()");
+    BC_ASSERT_TEXT(sub_0000000143ECC170(&pArg1->n38), "m_currentFrame.get()");
     return sub_0000000143ECAFA0(&pArg1->n38);
 }
 
@@ -478,7 +465,7 @@ void* sub_0000000143EC8070(Object_143EC8070* pArg1)
 void* sub_0000000143EC80E0(Object_143EC80E0* pArg1)
 {
 #line 99 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoStateMkv.cpp"
-    D2_ASSERT_TEXT(sub_0000000143ECC170(&pArg1->n38), "m_currentFrame.get()");
+    BC_ASSERT_TEXT(sub_0000000143ECC170(&pArg1->n38), "m_currentFrame.get()");
     return &((Object_143EC80E0_1*)sub_0000000143ECAFA0(&pArg1->n38))->n18;
 }
 
@@ -569,7 +556,7 @@ void sub_0000000143EC8610(Object_143EC8610* pArg1, void* pArg2)
     sub_000000014060C040(&tLocal1);
     bool success = D2SoundSampleInit(&pArg1->n00, pArg2, 0, 1, 0, 255);
 #line 181 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoStateMkv.cpp"
-    D2_ASSERT_MESSAGE(success, "Could not initialize audio for video player");
+    BC_ASSERT_MESSAGE(success, "success", sub_00000001405581D0, "Could not initialize audio for video player");
     if (success)
         pArg1->n10 = 1;
 }
@@ -760,7 +747,7 @@ unsigned char sub_0000000143EC8E50(Object_143EC8E50_1* pArg1, Object_143EC8E50* 
         case 1:
         {
 #line 423 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoStateMkv.cpp"
-            D2_ASSERT_TEXT_MESSAGE(sub_000000014103D6B0(&pArg1->nC0, 0), "m_videoTrack == nullptr", "More than one video track not supported!");
+            BC_ASSERT_MESSAGE(sub_000000014103D6B0(&pArg1->nC0, 0), "m_videoTrack == nullptr", sub_00000001406088E0, "More than one video track not supported!");
             void* pLocal15 = pLocal14;
             int nLocal16 = sub_0000000141A1A530(pLocal14);
             sub_0000000143ECAD80(&pArg1->nC0, sub_0000000143ECA410(&tLocal2.n38, &nLocal13, &nLocal16, &pLocal15));

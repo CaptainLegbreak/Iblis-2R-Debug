@@ -7,7 +7,7 @@
 #include <new>
 #include <intrin.h>
 #include "D2HaltAssert.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/DrlgPrivate.h"
 

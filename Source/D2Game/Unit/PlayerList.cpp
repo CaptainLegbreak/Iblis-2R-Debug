@@ -3,7 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/Records.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Game/UnitPrivate.h"
 
 
@@ -323,7 +323,7 @@ void PLAYERLIST_BroadcastFlags(void* pArg1, void* pArg2, void* pArg3)
 void PLAYERLIST_InitializePlayerRelations(void* ptGame, UNIT* hPlayer)
 {
 #line 345 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\PlayerList.cpp"
-    D2_ASSERT(hPlayer);
+    BC_ASSERT(hPlayer);
     ((void(*)(void*, void (*)(), void*))SUNIT_IterateLivingPlayers)(ptGame, (void (*)())((void(*)())sub_0000000140D893E0), hPlayer);
 }
 

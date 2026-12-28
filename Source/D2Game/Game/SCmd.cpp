@@ -5,7 +5,7 @@
 #include <cstring>
 #include <stdlib.h>
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
 #include "Fog/NarrowCast.h"
@@ -14,17 +14,7 @@
 
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define VERIFY_FAILS(expr) \
-    ([](...) -> bool { \
-        static D2VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
-        return D2_ReportAssert(reinterpret_cast<D2AssertSite*>(&site)); }() && (__debugbreak(), 0))
-#define BC_VERIFY(expr) ((expr) || VERIFY_FAILS(expr))
 
-struct D2AssertSite;
 struct D2DynamicPathStrc;
 struct D2GSPacketRow;
 struct D2GSPacketSrv82;
@@ -41,7 +31,6 @@ struct D2SCmdItemCtx;
 struct D2ShortStatStrc;
 struct D2SkillRowStrc;
 struct D2SkillRowsStrc;
-struct D2VerifySite;
 struct Fld_1;
 struct Fld_2;
 struct Fld_4;
@@ -361,15 +350,6 @@ struct D2SkillRowStrc
     unsigned char n05;                      // 0x05
     unsigned short n06;                     // 0x06
     int n08;                                // 0x08
-};
-struct D2VerifySite
-{
-    const char* szFile;                     // 0x00
-    int nLine;                              // 0x08
-    const char* szMessage;                  // 0x10
-    const char* szTitle;                    // 0x18
-    const char* szExpression;               // 0x20
-    unsigned char eKind;                    // 0x28
 };
 struct Fld_1 { char pad[1]; char f; };
 struct Fld_2 { char pad[2]; char f; };
@@ -2034,7 +2014,7 @@ void D2GAME_PACKETS_SendPacket0x0D(void* pArg1, unsigned char nArg2, unsigned ch
     tLocal1.n0B = nArg8;
     tLocal1.n0C = nArg9;
 #line 301 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT(bTOU < NUM_UNITTYPE);
+    BC_ASSERT(bTOU < NUM_UNITTYPE);
     ((void(*)(void*, void*, void*))D2GAME_PACKETS_SendPacket)(pArg1, &tLocal1, (void*)13);
 }
 
@@ -2067,7 +2047,7 @@ void D2GAME_PACKETS_SendPacket0x0F(void* pArg1, unsigned char nArg2, unsigned ch
     tLocal1.n0C = nArg9;
     tLocal1.n0E = nArg10;
 #line 349 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT(bTOU < NUM_UNITTYPE);
+    BC_ASSERT(bTOU < NUM_UNITTYPE);
     ((void(*)(void*, void*, void*))D2GAME_PACKETS_SendPacket)(pArg1, &tLocal1, (void*)16);
 }
 
@@ -2083,7 +2063,7 @@ void sub_0000000140C756E0(void* pArg1, unsigned char nArg2, unsigned char bTOU, 
     tLocal1.n09 = nArg7;
     tLocal1.n0B = nArg8;
 #line 368 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT(bTOU == UNIT_PLAYER);
+    BC_ASSERT(bTOU == UNIT_PLAYER);
     ((void(*)(void*, void*, void*))D2GAME_PACKETS_SendPacket)(pArg1, &tLocal1, (void*)13);
 }
 
@@ -2114,7 +2094,7 @@ void D2GAME_PACKETS_SendPacket0x68(D2ClientStrc* ptClient, unsigned char nCmd, i
     }
     int nVel = StatsGetCurrentStat(hUnit, 67, 0);
 #line 406 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT(nVel >= (-32768) && nVel < 32767);
+    BC_ASSERT(nVel >= (-32768) && nVel < 32767);
     nVel = D2_MIN(D2_MAX(nVel, -32768), 32767);
     tPacket.nVelocity = (short)nVel;
     tPacket.nDistance = ((unsigned char(*)(D2PathStrc*))PATH_GetMaxDistance)(hPath);
@@ -2136,7 +2116,7 @@ void D2GAME_PACKETS_SendPacket0x67(D2ClientStrc* ptClient, unsigned char nCmd, i
     tPacket.nTargetY = nTargetY;
     UNIT* hUnit = SUNIT_GetServerUnit(ClientGetGame(ptClient), 1, nUnitId);
 #line 442 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit)
         return;
     D2PathStrc* hPath = ((D2PathStrc*)UnitGetPath(hUnit));
@@ -2159,7 +2139,7 @@ void D2GAME_PACKETS_SendPacket0x67(D2ClientStrc* ptClient, unsigned char nCmd, i
     tPacket.nY = (unsigned short)UnitGetGameY(hUnit);
     int nVel = StatsGetCurrentStat(hUnit, 67, 0);
 #line 469 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT(nVel >= (-32768) && nVel < 32767);
+    BC_ASSERT(nVel >= (-32768) && nVel < 32767);
     nVel = D2_MIN(D2_MAX(nVel, -32768), 32767);
     tPacket.nVelocity = (short)nVel;
     tPacket.nDistance = ((unsigned char(*)(D2PathStrc*))PATH_GetMaxDistance)(hPath);
@@ -2181,7 +2161,7 @@ void D2GAME_PACKETS_SendPacket0x68Ex(void* pArg1, unsigned char nArg2, int nArg3
     tLocal1.n0B = nArg6;
     void* hUnit = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((D2ClientStrc*)pArg1), 1, nArg3);
 #line 507 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(hUnit, "hUnit");
+    BC_ASSERT(hUnit);
     if (!hUnit)
     {
         return;
@@ -2198,7 +2178,7 @@ void D2GAME_PACKETS_SendPacket0x68Ex(void* pArg1, unsigned char nArg2, int nArg3
     }
     int nLocal4 = StatsGetCurrentStat((UNIT*)hUnit, 67, 0);
 #line 523 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(nLocal4 >= -0x8000 && nLocal4 < 0x7FFF, "nVel >= (-32768) && nVel < 32767");
+    BC_ASSERT_TEXT(nLocal4 >= -0x8000 && nLocal4 < 0x7FFF, "nVel >= (-32768) && nVel < 32767");
     nLocal4 = (nLocal4 > -0x8000 ? nLocal4 : -0x8000) < 0x7FFF ? (nLocal4 > -0x8000 ? nLocal4 : -0x8000) : 0x7FFF;
     tLocal1.n12 = *(unsigned short*)((char*)&nLocal4 + 0);
     tLocal1.n14 = nArg8;
@@ -2220,7 +2200,7 @@ void D2GAME_PACKETS_SendPacket0x67Ex(D2ClientStrc* ptClient, unsigned char nCmd,
     tPacket.nTargetY = nTargetY;
     UNIT* hUnit = SUNIT_GetServerUnit(ClientGetGame(ptClient), 1, nUnitId);
 #line 558 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit)
         return;
     D2PathStrc* hPath = ((D2PathStrc*)UnitGetPath(hUnit));
@@ -2243,7 +2223,7 @@ void D2GAME_PACKETS_SendPacket0x67Ex(D2ClientStrc* ptClient, unsigned char nCmd,
     tPacket.nY = (unsigned short)UnitGetGameY(hUnit);
     int nVel = StatsGetCurrentStat(hUnit, 67, 0);
 #line 585 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT(nVel >= (-32768) && nVel < 32767);
+    BC_ASSERT(nVel >= (-32768) && nVel < 32767);
     nVel = D2_MIN(D2_MAX(nVel, -32768), 32767);
     tPacket.nVelocity = (short)nVel;
     tPacket.nDistance = nDistance;
@@ -2374,7 +2354,7 @@ void sub_0000000140C767F0(void* pArg1, unsigned char nArg2, int nArg3, unsigned 
 {
     void* hUnit = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((D2ClientStrc*)pArg1), 1, nArg3);
 #line 2620 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(hUnit, "hUnit");
+    BC_ASSERT(hUnit);
     if (!hUnit)
     {
         return;
@@ -2407,7 +2387,7 @@ void sub_0000000140C76980(void* pArg1, unsigned char nArg2, int nArg3, unsigned 
     {
         void* hUnit = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((D2ClientStrc*)pArg1), 1, nArg3);
 #line 2670 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-        D2_ASSERT_TEXT(hUnit, "hUnit");
+        BC_ASSERT(hUnit);
         if (!hUnit)
         {
             return;
@@ -2469,7 +2449,7 @@ void D2GAME_PACKETS_SendPacket0x51(void* pArg1, unsigned char nArg2, unsigned ch
 {
     void* hUnit = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((D2ClientStrc*)pArg1), nArg3, nArg4);
 #line 908 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(hUnit, "hUnit");
+    BC_ASSERT(hUnit);
     Object_140C76D90 tLocal2;
     tLocal2.n00 = nArg2;
     tLocal2.n01 = nArg3;
@@ -2486,7 +2466,7 @@ void D2GAME_PACKETS_SendPacket0x51(void* pArg1, unsigned char nArg2, unsigned ch
 void ClientSend_SCMD_REMOVEUNIT(void* pArg1, unsigned char nArg2, unsigned char nArg3, int nArg4)
 {
 #line 934 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(nArg3 != 3, "bTOU != UNIT_MISSILE");
+    BC_ASSERT_TEXT(nArg3 != 3, "bTOU != UNIT_MISSILE");
     if (nArg3 == 3)
     {
         return;
@@ -2705,7 +2685,7 @@ void sub_0000000140C77790(void* pArg1, void* pArg2)
 void SCMD_SendUnitLifeAndPositionUpdate(void* pArg1, void* hUnit)
 {
 #line 1951 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(hUnit, "hUnit");
+    BC_ASSERT(hUnit);
     int nLocal1 = sub_00000001409F8B50((UNIT*)hUnit);
     Object_140C77800 tLocal2;
     memset(&tLocal2, 0, 10);
@@ -2907,7 +2887,7 @@ void sub_0000000140C78410(void* pArg1, unsigned char nArg2, unsigned char nArg3,
 void sub_0000000140C784B0(void* pArg1, unsigned char nArg2, void* pArg3)
 {
 #line 1570 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(strlen((const char*)pArg3) < 79, "strlen(pszString) < (80) - 1");
+    BC_ASSERT_TEXT(strlen((const char*)pArg3) < 79, "strlen(pszString) < (80) - 1");
     Object_140C784B0 tLocal1;
     tLocal1.n00 = nArg2;
     tLocal1.n01 = 0;
@@ -2921,7 +2901,7 @@ void sub_0000000140C784B0(void* pArg1, unsigned char nArg2, void* pArg3)
 void sub_0000000140C78580(void* pArg1, Object_140C78580* pArg2)
 {
 #line 1587 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(strlen((const char*)pArg2->an47) < 256, "strlen((char*)pChatData->bCustomText) < CHAT_MAX_CHAR_LENGTH");
+    BC_ASSERT_TEXT(strlen((const char*)pArg2->an47) < 256, "strlen((char*)pChatData->bCustomText) < CHAT_MAX_CHAR_LENGTH");
     if (pArg2->an47[255])
         pArg2->an47[255] = 0;
     Object_140C78580_1 tLocal1;
@@ -2993,7 +2973,7 @@ void sub_0000000140C78910(void* pArg1, int nArg2, unsigned char nArg3, unsigned 
     else
     {
 #line 2919 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-        D2_ASSERT_TEXT(false, "false");
+        BC_ASSERT(false);
         tLocal1.n0E = 0;
     }
     ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 31);
@@ -3210,10 +3190,10 @@ void D2GAME_PACKETS_SendPacket0x23(void* pArg1, unsigned char nArg2, int nArg3, 
 void SCMD_SendSkillList(void* pArg1, UNIT* hUnit)
 {
 #line 1490 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     D2SkillListStrc* hSkillInfo = UNITS_GetSkillList(hUnit);
 #line 1493 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT(hSkillInfo);
+    BC_ASSERT(hSkillInfo);
     Object_1409D5AE0* pLocal1 = (Object_1409D5AE0*)SKILLS_GetLeftSkillFromSkillList(hSkillInfo);
     int nSkills = 0;
     while (pLocal1)
@@ -3228,7 +3208,7 @@ void SCMD_SendSkillList(void* pArg1, UNIT* hUnit)
     Object_140C794C0_1* pLocal6 = (Object_140C794C0_1*)(&pLocal5->n06);
     pLocal5->n00 = 148;
 #line 1509 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT(nSkills < 256);
+    BC_ASSERT(nSkills < 256);
     pLocal5->n01 = (unsigned char)nSkills;
     pLocal5->n02 = ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0x5E7);
     pLocal1 = (Object_1409D5AE0*)SKILLS_GetLeftSkillFromSkillList(hSkillInfo);
@@ -3404,7 +3384,7 @@ void sub_0000000140C79DC0(D2ClientStrc* pArg1, unsigned int nArg2, int nArg3)
 void SCMD_AssertFail(void* pArg1, void* pArg2)
 {
 #line 3015 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(false, "0");
+    BC_ASSERT_TEXT(false, "0");
 }
 
 // 0x0000000140C79E60
@@ -3501,7 +3481,7 @@ void SCMD_Send0x75_PartyRosterUpdate(void* pArg1, void* pArg2)
 void D2GAME_PACKETS_SendPacket0x7B(unsigned char nArg1, void* pArg2, unsigned char nArg3, int nArg4, int nArg5, int nArg6)
 {
 #line 3217 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(nArg4 < DataTablesGetNumSkills(nArg1) && DataTablesGetNumSkills(nArg1) <= 0x8000, "nSkill < DataTablesGetNumSkills(ver) && DataTablesGetNumSkills(ver) <= 0x8000");
+    BC_ASSERT_TEXT(nArg4 < DataTablesGetNumSkills(nArg1) && DataTablesGetNumSkills(nArg1) <= 0x8000, "nSkill < DataTablesGetNumSkills(ver) && DataTablesGetNumSkills(ver) <= 0x8000");
     Group_140C7A2A0_1 tGroup1;
     tGroup1.nLocal1 = 123;
     tGroup1.nLocal2 = nArg3;
@@ -3520,7 +3500,7 @@ void sub_0000000140C7A360(D2ClientStrc* pArg1, UNIT* pArg2, unsigned char nArg3,
     Object_140C7A360 tLocal1 = {};
     UNIT* control = ClientGetControlUnit(pArg1, 0);
 #line 3296 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT(control);
+    BC_ASSERT(control);
     tLocal1.n00 = 131;
     tLocal1.n01 = ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(ClientGetControlUnit(pArg1, 0), (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0xCE3);
     tLocal1.n05 = ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0xCE4);
@@ -3709,7 +3689,7 @@ void D2GAME_PACKETS_SendPacket0xA6(void* pArg1, unsigned char nArg2, unsigned sh
     tLocal1.n04 = nArg3;
     unsigned long long nLocal2 = (long long)nArg4 + 6;
 #line 3756 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(nLocal2 < 0xFFFF, "nMsgSize < 0xffff");
+    BC_ASSERT_TEXT(nLocal2 < 0xFFFF, "nMsgSize < 0xffff");
     tLocal1.n02 = *(unsigned short*)((char*)&nLocal2 + 0);
     memcpy(&tLocal1.n06, pArg5, (long long)nArg4);
     D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, (long long)(&tLocal1), (long long)nLocal2);
@@ -3719,7 +3699,7 @@ void D2GAME_PACKETS_SendPacket0xA6(void* pArg1, unsigned char nArg2, unsigned sh
 void sub_0000000140C7ADD0(D2ClientStrc* hClient, unsigned char nArg2)
 {
 #line 3665 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT(hClient);
+    BC_ASSERT(hClient);
     if (!hClient)
         return;
     Object_140C7ADD0 tLocal1;
@@ -3736,7 +3716,7 @@ void sub_0000000140C7ADD0(D2ClientStrc* hClient, unsigned char nArg2)
 void ClientSendPacket(void* pArg1, void* pArg2)
 {
 #line 3626 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(pArg1 && pArg2, "hClient && chCmd");
+    BC_ASSERT_TEXT(pArg1 && pArg2, "hClient && chCmd");
     if (!pArg1 || !pArg2)
     {
         return;
@@ -3748,7 +3728,7 @@ void ClientSendPacket(void* pArg1, void* pArg2)
 void sub_0000000140C7AF30(D2ClientStrc* hClient, unsigned char nArg2, unsigned int nArg3)
 {
 #line 3639 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT(hClient);
+    BC_ASSERT(hClient);
     if (!hClient)
         return;
     Object_140C7AF30 tLocal1;
@@ -3833,7 +3813,7 @@ void SCMD_SendMonsterAssign(void* pArg1, UNIT* pArg2)
         return;
     }
 #line 3827 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT((unsigned int)UnitGetClassEx(pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0xEF3) >= 0 && (unsigned int)UnitGetClassEx(pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0xEF3) <= 0x7FFF, "UnitGetClassEx(hUnit, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Game\\\\SCmd.cpp\", 3827u) >= 0 && UnitGetClassEx(hUnit, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Game\\\\SCmd.cpp\", 3827u) <= 32767");
+    BC_ASSERT_TEXT((unsigned int)UnitGetClassEx(pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0xEF3) >= 0 && (unsigned int)UnitGetClassEx(pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0xEF3) <= 0x7FFF, "UnitGetClassEx(hUnit, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Game\\\\SCmd.cpp\", 3827u) >= 0 && UnitGetClassEx(hUnit, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Game\\\\SCmd.cpp\", 3827u) <= 32767");
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg2);
     Object_140C7B3B0 tLocal2;
     tLocal2.n00 = 172;
@@ -3881,7 +3861,7 @@ void SCMD_SendMonsterAssign(void* pArg1, UNIT* pArg2)
                 unsigned int nLocal9 = sub_0000000140B196D0(pArg2, nLocal7);
                 unsigned int nLocal10 = nLocal9 < 3 ? 1 : (unsigned int)sub_0000000140507130(nLocal9 - 1);
 #line 3877 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-                D2_ASSERT_TEXT(nLocal8 >= 0 && nLocal8 < 1 << nLocal10, "bPiece >= 0 && bPiece < (1 << nSize)");
+                BC_ASSERT_TEXT(nLocal8 >= 0 && nLocal8 < 1 << nLocal10, "bPiece >= 0 && bPiece < (1 << nSize)");
                 BitBufferPushInt((Object_1419F3BD0*)pLocal3, nLocal8, (unsigned long long)nLocal10, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0xF26);
             }
         }
@@ -4002,12 +3982,12 @@ void SCMD_SendMonsterAssign(void* pArg1, UNIT* pArg2)
                     if (pLocal28->a04[0] & ((int*)gdwBitMasks)[1])
                     {
 #line 4031 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-                        D2_ASSERT_TEXT(nLocal27 > -(1 << pLocal28->n08 - 1) && nLocal27 < 1 << pLocal28->n08 - 1, "nValue > -(1 << (ptStat->bSendBits - 1)) && nValue < (1 << (ptStat->bSendBits - 1))");
+                        BC_ASSERT_TEXT(nLocal27 > -(1 << pLocal28->n08 - 1) && nLocal27 < 1 << pLocal28->n08 - 1, "nValue > -(1 << (ptStat->bSendBits - 1)) && nValue < (1 << (ptStat->bSendBits - 1))");
                     }
                     else
                     {
 #line 4035 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-                        D2_ASSERT_TEXT(nLocal27 >= 0 && nLocal27 < 1 << pLocal28->n08, "nValue >= 0 && nValue < (1 << ptStat->bSendBits)");
+                        BC_ASSERT_TEXT(nLocal27 >= 0 && nLocal27 < 1 << pLocal28->n08, "nValue >= 0 && nValue < (1 << ptStat->bSendBits)");
                     }
                 }
                 if (!nLocal20)
@@ -4019,7 +3999,7 @@ void SCMD_SendMonsterAssign(void* pArg1, UNIT* pArg2)
                 if (pLocal28->n09)
                 {
 #line 4048 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-                    D2_ASSERT_TEXT(nLocal26 < 1 << pLocal28->n09, "wParam < (1 << ptStat->bSendParamBits)");
+                    BC_ASSERT_TEXT(nLocal26 < 1 << pLocal28->n09, "wParam < (1 << ptStat->bSendParamBits)");
                     BitBufferPushInt((Object_1419F3BD0*)pLocal3, nLocal26, (unsigned long long)(unsigned int)pLocal28->n09, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0xFD1);
                 }
                 BitBufferPushInt((Object_1419F3BD0*)pLocal3, nLocal27, (unsigned long long)(unsigned int)pLocal28->n08, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0xFD3);
@@ -4044,7 +4024,7 @@ void SCMD_SendMonsterAssign(void* pArg1, UNIT* pArg2)
     }
     void* pLocal29 = (char*)BITMANIP_GetSize((Object_1419F3B90*)pLocal3) + ((char*)(&tLocal2.n0D) - (char*)(&tLocal2));
 #line 4075 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(pLocal29 < (void*)244, "len < SCMD_NEWMONSTER_BUF_SIZE");
+    BC_ASSERT_TEXT(pLocal29 < (void*)244, "len < SCMD_NEWMONSTER_BUF_SIZE");
     tLocal2.n0C = *(unsigned char*)((char*)&pLocal29 + 0);
     D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, (long long)(&tLocal2), (long long)pLocal29);
 }
@@ -4055,7 +4035,7 @@ int D2GAME_PACKETS_SendPacket0xAE(void* pArg1, void* pArg2, unsigned long long n
     char aLocal2[512];
     Object_140C7C140* pLocal1 = (Object_140C7C140*)aLocal2;
 #line 4087 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(nArg3 <= 509, "nLen <= 509");
+    BC_ASSERT_TEXT(nArg3 <= 509, "nLen <= 509");
     if (nArg3 > 509)
     {
         return 0;
@@ -4202,7 +4182,7 @@ int D2GAME_SendP0x9C_ItemAction_AddToGround(void* pArg0, void* pArg1, int nValue
 int D2GAME_SendP0x9C_ItemAction_GroundToCursor(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 2125 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(UnitGetClient((UNIT*)pArg2) == pArg1, "UnitGetClient(hUnit) == hClient");
+    BC_ASSERT_TEXT(UnitGetClient((UNIT*)pArg2) == pArg1, "UnitGetClient(hUnit) == hClient");
     UNITS_SetXForStaticUnit((UNIT*)pArg3, 0);
     UNITS_SetYForStaticUnit((UNIT*)pArg3, 0);
     return ((int(*)(void*, void*, unsigned char, int, int))D2GAME_SendPacket0x9C)(pArg1, pArg3, 1, nArg4, 0);
@@ -4212,7 +4192,7 @@ int D2GAME_SendP0x9C_ItemAction_GroundToCursor(void* pArg1, void* pArg2, void* p
 void D2GAME_SendP0x9C_ItemAction_DropToGround(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 2136 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(UnitGetClient((UNIT*)pArg2) == pArg1, "UnitGetClient(hUnit) == hClient");
+    BC_ASSERT_TEXT(UnitGetClient((UNIT*)pArg2) == pArg1, "UnitGetClient(hUnit) == hClient");
     ((int(*)(void*, void*, unsigned char, int, int))D2GAME_SendPacket0x9C)(pArg1, pArg3, 2, nArg4, 0);
 }
 
@@ -4220,7 +4200,7 @@ void D2GAME_SendP0x9C_ItemAction_DropToGround(void* pArg1, void* pArg2, void* pA
 int D2GAME_SendP0x9C_ItemAction_OnGround(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 2145 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(UnitGetClient((UNIT*)pArg2) == pArg1, "UnitGetClient(hUnit) == hClient");
+    BC_ASSERT_TEXT(UnitGetClient((UNIT*)pArg2) == pArg1, "UnitGetClient(hUnit) == hClient");
     return ((int(*)(void*, void*, unsigned char, int, int))D2GAME_SendPacket0x9C)(pArg1, pArg3, 3, nArg4, 0);
 }
 
@@ -4327,7 +4307,7 @@ void sub_0000000140C7CDC0(D2ClientStrc* pArg1)
 int D2GAME_SendP0x9C_ItemAction_AddQuantity(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 2256 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(UnitGetClient((UNIT*)pArg2) == pArg1, "UnitGetClient(hUnit) == hClient");
+    BC_ASSERT_TEXT(UnitGetClient((UNIT*)pArg2) == pArg1, "UnitGetClient(hUnit) == hClient");
     return ((int(*)(void*, void*, unsigned char, int, int))D2GAME_SendPacket0x9C)(pArg1, pArg3, 10, nArg4, 0);
 }
 
@@ -4335,7 +4315,7 @@ int D2GAME_SendP0x9C_ItemAction_AddQuantity(void* pArg1, void* pArg2, void* pArg
 void D2GAME_SendP0x9C_ItemAction_SwapInContainer(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 2265 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(UnitGetClient((UNIT*)pArg2) == pArg1, "UnitGetClient(hUnit) == hClient");
+    BC_ASSERT_TEXT(UnitGetClient((UNIT*)pArg2) == pArg1, "UnitGetClient(hUnit) == hClient");
     ((int(*)(void*, void*, unsigned char, int, int))D2GAME_SendPacket0x9C)(pArg1, pArg3, 13, nArg4, 0);
 }
 
@@ -4368,13 +4348,13 @@ void sub_0000000140C7CFC0(void* pArg1, void* pArg2, unsigned char nArg3, int nAr
     sub_0000000140C81CF0(pLocal2, nLocal4);
     ((void(*)(void*, int, void*, void*, int))BitBufferPushInt)(pLocal2, nArg3 != 0, (void*)1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0x90B);
 #line 2316 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(nArg4 >= 0 && nArg4 < 511, "nStat >= 0 && nStat < MAX_STATS");
+    BC_ASSERT_TEXT(nArg4 >= 0 && nArg4 < 511, "nStat >= 0 && nStat < MAX_STATS");
     ((void(*)(void*, int, void*, void*, int))BitBufferPushInt)(pLocal2, nArg4, (void*)9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0x90D);
     sub_0000000140C81CF0(pLocal2, nArg5);
     sub_0000000140C81E60(pLocal2, nArg6);
     void* pLocal5 = (char*)BITMANIP_GetSize((Object_1419F3B90*)pLocal2) + ((char*)(&tLocal1.n02) - (char*)(&tLocal1));
 #line 2323 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(pLocal5 < (void*)32, "len < 32");
+    BC_ASSERT_TEXT(pLocal5 < (void*)32, "len < 32");
     tLocal1.n01 = *(unsigned char*)((char*)&pLocal5 + 0);
     D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, (long long)(&tLocal1), (long long)pLocal5);
 }
@@ -4520,7 +4500,7 @@ void sub_0000000140C7D800(D2ClientStrc* pArg1)
 {
     D2ClientStrc* ptClient = pArg1;
 #line 3582 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT(ptClient);
+    BC_ASSERT(ptClient);
     int nLocal1 = (*(int*)&ptClient->n4D8);
     if (nLocal1 == 0)
         return;
@@ -4572,7 +4552,7 @@ static void D2GAME_PACKETS_SendPacket(D2ClientStrc* pArg1, long long nArg2, long
 {
     void* ptClient = pArg1;
 #line 167 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(ptClient, "ptClient != nullptr");
+    BC_ASSERT_TEXT(ptClient, "ptClient != nullptr");
     if (!ptClient)
     {
         return;
@@ -4668,9 +4648,9 @@ static int PlayerUpdateItemStateList(UNIT* pArg1, UNIT* pArg2, int nArg3, int nA
 static int sub_0000000140C7DDF0(void* hPlayer, UNIT* hUnit, int nArg3, int nArg4)
 {
 #line 1927 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT(hPlayer);
+    BC_ASSERT(hPlayer);
 #line 1928 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     switch (UnitGetType(hUnit))
     {
     case 1:
@@ -4707,7 +4687,7 @@ void D2GAME_SendPacket0x9C(D2ClientStrc* hClient, UNIT* hItem, unsigned char nAc
 {
     UNIT* hUnit = ClientGetControlUnit(hClient, 0);
 #line 2030 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     SCmdItemEx msg;
     msg.nHeader = 0x9C;
     msg.nAction = nAction;
@@ -4720,7 +4700,7 @@ void D2GAME_SendPacket0x9C(D2ClientStrc* hClient, UNIT* hItem, unsigned char nAc
     D2SCmdItemCtx tContext;
     int len = ((int(*)(UNIT*, unsigned char*, int, int, int, int, D2SCmdItemCtx*))sub_0000000140A4B2F0)(hItem, msg.abData, 244, 0, 0, nArg5, &tContext) + (int)(msg.abData - (unsigned char*)&msg);
 #line 2048 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT(len <= sizeof(SCmdItemEx));
+    BC_ASSERT(len <= sizeof(SCmdItemEx));
     msg.nSize = len;
     ItemSetFlags(hItem, -1, 0);
     ItemSetFlags(hItem, nItemFlags, 1);
@@ -4750,7 +4730,7 @@ static void D2GAME_SendPacket0x9D(void* pArg1, void* pArg2, void* pArg3, unsigne
     sub_0000000140BC1730(&tLocal4);
     int nLocal5 = sub_0000000140A4B2F0((UNIT*)pArg3, &tLocal1.n0D, (void*)244, 0, 0, nArg6, &tLocal4) + (int)(long long)((char*)(&tLocal1.n0D) - (char*)(&tLocal1));
 #line 2094 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT((unsigned long long)(long long)nLocal5 <= 252, "len <= sizeof(SCmdItemEx)");
+    BC_ASSERT_TEXT((unsigned long long)(long long)nLocal5 <= 252, "len <= sizeof(SCmdItemEx)");
     if (nLocal3)
     {
         ItemSetBodyLoc((UNIT*)pArg3, 0);

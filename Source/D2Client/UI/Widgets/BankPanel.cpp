@@ -6,32 +6,14 @@
 #include <new>
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014074A950(&site, message); }() && (__debugbreak(), 0))))
-#define BC_VERIFIED(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct Buffer;
 struct D2Array_14074BB00;
-struct D2AssertSite;
 struct D2ButtonWidgetStrc;
 struct D2InventoryStrc;
 struct D2UIWidgetStrc;
@@ -140,7 +122,6 @@ struct Reported;
 struct Temp_14074B9E0;
 struct VCall_18;
 struct Value_1407481A0;
-struct VerifySite;
 struct sub_0000000140384160_Arg;
 struct sub_00000001415FBD30_Object;
 
@@ -661,15 +642,6 @@ struct Value_1407481A0
     char _unk0x00[0x8];
     int _unk0x08;
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000140384160_Arg
 {
     sub_0000000140384160_Arg(void*);   // 0x0000000140384160
@@ -727,7 +699,7 @@ void sub_00000001407455E0(BankPanel* pThis)
         *(Object_1407455E0_2*)(&pThis->n278) = *(Object_1407455E0_2*)(&tLocal2);
         pThis->m_horadricCube = sub_000000014074AE70(pThis, (void*)"advancedstash_horadriccube");
 #line 422 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BankPanel.cpp"
-        D2_ASSERT_TEXT(pThis->m_horadricCube, "m_horadricCube");
+        BC_ASSERT_TEXT(pThis->m_horadricCube, "m_horadricCube");
         void* pLocal3 = g_000000014997D1B4;
         Object_1407455E0_3* pLocal4 = (Object_1407455E0_3*)sub_000000014074C5A0(pLocal3);
         void* pLocal5 = sub_000000014074C600(pLocal3);
@@ -741,7 +713,7 @@ void sub_00000001407455E0(BankPanel* pThis)
             void* pLocal10 = &pThis->n278;
             void* widget = ((Object_1407455E0_5*)&((D2Array_14074BB00*)pLocal10)->operator[]((unsigned long long)(unsigned int)pLocal8->n00))->p00;
 #line 438 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BankPanel.cpp"
-            D2_ASSERT_TEXT(widget, "widget");
+            BC_ASSERT(widget);
             int nLocal12 = 0;
             for (; (void*)(long long)nLocal12 < sub_000000014069E350((Object_14069E350*)widget); ++nLocal12)
             {
@@ -797,7 +769,7 @@ void sub_00000001407459C0(BankPanel* pThis)
     if (nLocal4 < 0)
     {
 #line 340 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BankPanel.cpp"
-        D2_ASSERT_TEXT_MESSAGE(false, "false", "Gold stat was negative.");
+        BC_ASSERT_MESSAGE(false, "false", sub_000000014074A950, "Gold stat was negative.");
         nLocal4 = 0;
     }
     void* pLocal6 = sub_000000014069D660(pThis, (void*)"gold_amount");
@@ -1046,7 +1018,7 @@ void sub_0000000140746760(BankPanel* pThis, UNIT* pArg2)
     {
         void* player = UnitGetControl(UnitGetControlIndex());
 #line 680 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BankPanel.cpp"
-        D2_ASSERT_TEXT(player, "player");
+        BC_ASSERT(player);
         unsigned char nLocal21 = (unsigned char)sub_0000000140748EE0(pThis);
         void* pLocal22 = nLocal21 ? UnitGetAdvancedStashPrevSeasonProxy((UNIT*)player) : UnitGetAdvancedStashProxy((UNIT*)player);
         if (pLocal22)
@@ -1118,11 +1090,11 @@ void sub_0000000140746DF0(BankPanel* pThis)
     Object_140746DF0_3* pLocal6 = (Object_140746DF0_3*)sub_0000000140366710(pLocal5, (void*)"horadriccube_cover");
     if (!
 #line 733 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BankPanel.cpp"
-        BC_VERIFIED(pLocal2, "gridWidget") || !
+        BC_VERIFY_TEXT(pLocal2, "gridWidget") || !
 #line 733 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BankPanel.cpp"
-        BC_VERIFIED(pLocal4, "transmuteButton") || !
+        BC_VERIFY_TEXT(pLocal4, "transmuteButton") || !
 #line 733 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BankPanel.cpp"
-        BC_VERIFIED(pLocal6, "cubeCover"))
+        BC_VERIFY_TEXT(pLocal6, "cubeCover"))
         return;
     bool bLocal7 = sub_0000000140749510();
     pLocal2->Slot9(bLocal7);
@@ -1199,7 +1171,7 @@ void sub_00000001407472A0(BankPanel* pThis)
     {
         void* pLocal3 = sub_00000001407493B0(pThis);
         unsigned long long nLocal4 = (unsigned long long)(&((Object_1407472A0*)sub_0000000140746430(pThis))->n01);
-        void* pLocal7 = StrGetStringByKey(StringView("SharedStashPage"));
+        void* pLocal7 = StrGetStringByKey(blz::string_view("SharedStashPage"));
         Object_1407472A0_2 tLocal8;
         sub_00000001406A2E70(*(char(*)[0x14])&tLocal8, (char const*)pLocal7, (void*)nLocal4, pLocal3);
         Object_1407472A0_3 tLocal9;
@@ -1239,7 +1211,7 @@ void sub_0000000140747460(BankPanel* pThis, unsigned char nArg2)
         return;
     LootFilterString tLocal2;
     unsigned char nLocal3;
-    ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal2, (void const*)StrGetStringByKey(StringView("stashTabUnavailable")), (unsigned long long)sub_0000000140335370(&nLocal3));
+    ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal2, (void const*)StrGetStringByKey(blz::string_view("stashTabUnavailable")), (unsigned long long)sub_0000000140335370(&nLocal3));
     if (sub_0000000140748EE0(pThis))
     {
         void* pLocal4 = sub_0000000140748F30(pThis);
@@ -1247,7 +1219,7 @@ void sub_0000000140747460(BankPanel* pThis, unsigned char nArg2)
         {
             if (!sub_00000001403975D0(&tLocal2))
                 sub_000000014033D8E0(&tLocal2, (void*)"\n");
-            sub_000000014033DA40(&tLocal2, StrGetStringByKey(StringView("previousLadderSeasonStash")), sub_0000000140A6AC10(pLocal4));
+            sub_000000014033DA40(&tLocal2, StrGetStringByKey(blz::string_view("previousLadderSeasonStash")), sub_0000000140A6AC10(pLocal4));
         }
     }
     else
@@ -1264,13 +1236,13 @@ void sub_0000000140747460(BankPanel* pThis, unsigned char nArg2)
                 pLocal5 = sub_0000000140348600() ? (void*)"SharedStashMPNonLadderHardcore" : (void*)"SharedStashMPNonLadder";
         }
         if (pLocal5)
-            sub_0000000140387B90(&tLocal2, StrGetStringByKey(StringView((const char*)pLocal5)));
+            sub_0000000140387B90(&tLocal2, StrGetStringByKey(blz::string_view((const char*)pLocal5)));
     }
     if (nArg2)
     {
         Buffer tLocal7;
         unsigned char nLocal8;
-        ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal7, (void const*)sub_00000001404D02D0(StrGetStringByKey(StringView("shared"))), (unsigned long long)sub_0000000140335370(&nLocal8));
+        ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal7, (void const*)sub_00000001404D02D0(StrGetStringByKey(blz::string_view("shared"))), (unsigned long long)sub_0000000140335370(&nLocal8));
         sub_000000014033D8E0(&tLocal7, (void*)"\n");
         sub_00000001403C2910(&tLocal7, &tLocal2);
         sub_00000001415EB9F0(pLocal1, 1, &tLocal7);
@@ -1644,7 +1616,7 @@ void sub_0000000140748BD0(BankPanel* pThis)
     void* advancedStashProxy = UnitGetAdvancedStashProxy(UnitGetControl(UnitGetControlIndex()));
     void* advancedStashPrevSeasonProxy = UnitGetAdvancedStashPrevSeasonProxy(UnitGetControl(UnitGetControlIndex()));
 #line 1053 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BankPanel.cpp"
-    if (!BC_VERIFIED(advancedStashProxy != nullptr && advancedStashPrevSeasonProxy != nullptr, "advancedStashProxy != nullptr && advancedStashPrevSeasonProxy != nullptr"))
+    if (!BC_VERIFY(advancedStashProxy != nullptr && advancedStashPrevSeasonProxy != nullptr))
         return;
     sub_0000000140552A50((UNIT*)advancedStashProxy, (UNIT*)advancedStashPrevSeasonProxy);
 }
@@ -1802,7 +1774,7 @@ void* sub_00000001407493B0(BankPanel* pThis)
 void* sub_0000000140749430(unsigned char nArg1)
 {
     int nLocal1 = nArg1 ? sub_00000001409FF100(UnitGetControl(UnitGetControlIndex())) : sub_00000001409FF0E0(UnitGetControl(UnitGetControlIndex()));
-    sub_000000014074B310(*(char(*)[0x64])g_0000000149E8DB00, (char const*)StrGetStringByKey(StringView("GoldMax")), nLocal1);
+    sub_000000014074B310(*(char(*)[0x64])g_0000000149E8DB00, (char const*)StrGetStringByKey(blz::string_view("GoldMax")), nLocal1);
     return g_0000000149E8DB00;
 }
 
@@ -1943,7 +1915,7 @@ void sub_000000014074BA00(Object_14074BA00* pArg1)
 bool sub_000000014074BC70(Object_14074BC70* pArg1, ...)
 {
     void* pLocal1 = (void*)5;
-    return sub_0000000140334FE0((D2AssertSite*)g_000000014997D3C0, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
+    return sub_0000000140334FE0((bcErrorRecord*)g_000000014997D3C0, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
 }
 
 // 0x000000014074C070

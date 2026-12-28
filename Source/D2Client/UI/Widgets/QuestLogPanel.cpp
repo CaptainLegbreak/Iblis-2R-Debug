@@ -4,22 +4,13 @@
 // iblis: std:c++17
 #include <cstdarg>
 #include <intrin.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001406565B0(&site, message); }() && (__debugbreak(), 0))))
 
-struct D2AssertSite;
 struct D2ButtonWidgetStrc;
 struct Interface_143F6B350;
 struct Interface_143F6B350_1;
@@ -481,11 +472,11 @@ void* sub_0000000143F6B350(QuestLogPanel* pThis)
                         int nLocal19 = pLocal18->n00;
                         int nLocal20 = pLocal18->n04;
 #line 118 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\QuestLogPanel.cpp"
-                        D2_ASSERT_TEXT(nLocal19 >= 0 && nLocal19 <= 3, "column >= 0 && column <= NumColumns");
+                        BC_ASSERT_TEXT(nLocal19 >= 0 && nLocal19 <= 3, "column >= 0 && column <= NumColumns");
 #line 119 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\QuestLogPanel.cpp"
-                        D2_ASSERT_TEXT(nLocal20 >= 0 && nLocal20 <= 2, "row >= 0 && row <= NumRows");
+                        BC_ASSERT_TEXT(nLocal20 >= 0 && nLocal20 <= 2, "row >= 0 && row <= NumRows");
 #line 120 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\QuestLogPanel.cpp"
-                        D2_ASSERT_TEXT_MESSAGE(!((long long*)((Object_143F6B350_4*)(&(*(Object_143F6B350_6(*)[5])((char*)pThis + 0x180))[nLocal10]) + nLocal19))[nLocal20], "!m_questButtons[tab][column][row]", "Duplicate quest button found.");
+                        BC_ASSERT_MESSAGE(!((long long*)((Object_143F6B350_4*)(&(*(Object_143F6B350_6(*)[5])((char*)pThis + 0x180))[nLocal10]) + nLocal19))[nLocal20], "!m_questButtons[tab][column][row]", sub_00000001406565B0, "Duplicate quest button found.");
                         ((long long*)((Object_143F6B350_4*)(&(*(Object_143F6B350_6(*)[5])((char*)pThis + 0x180))[nLocal10]) + nLocal19))[nLocal20] = (long long)pLocal17;
                         Object_143F6B350_7 tLocal21;
                         tLocal21.n00 = pThis->m_gridColumnPositions[nLocal19];

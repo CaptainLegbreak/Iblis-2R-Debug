@@ -2,15 +2,11 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 107 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "Fog/NarrowCast.h"
 #include "D2Common/ItemsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 #define MAX_UNIQUE_ITEM_PROPERTIES 12
 
 struct D2GemPropertyListsStrc;
@@ -955,12 +951,12 @@ int sub_0000000140B1A600(UNIT* hItem, int nSkill, int nLevel, int* pArg4, D2Stat
     if (pArg5)
         *pArg5 = nullptr;
 #line 248 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(UnitGetType(hItem) == UNIT_ITEM);
+    BC_ASSERT(UnitGetType(hItem) == UNIT_ITEM);
     if (UnitGetType(hItem) != 4)
         return 0;
     unsigned char ver = UnitGetGameVersion((UNIT const*)hItem);
 #line 254 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(nSkill >= 0 && nSkill < DataTablesGetNumSkills(ver) && nLevel > 0 && nLevel <= 63);
+    BC_ASSERT(nSkill >= 0 && nSkill < DataTablesGetNumSkills(ver) && nLevel > 0 && nLevel <= 63);
     if (nSkill < 0 || nSkill >= DataTablesGetNumSkills(ver) || nLevel <= 0 || nLevel > 63)
         return 0;
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(ver);
@@ -998,7 +994,7 @@ int sub_0000000140B1A600(UNIT* hItem, int nSkill, int nLevel, int* pArg4, D2Stat
 int sub_0000000140B1A8E0(UNIT* hItem, int nArg2, int nArg3, int nArg4)
 {
 #line 314 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(UnitGetType(hItem) == UNIT_ITEM);
+    BC_ASSERT(UnitGetType(hItem) == UNIT_ITEM);
     if (UnitGetType(hItem) != 4)
         return 0;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hItem);
@@ -1094,7 +1090,7 @@ int sub_0000000140B1ADF0(int nArg1, int nArg2, int nArg3)
 void sub_0000000140B1AE20(int nArg1, int* pePlayer, int* pnTab, int* pnLevel)
 {
 #line 424 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(pePlayer && pnTab && pnLevel);
+    BC_ASSERT(pePlayer && pnTab && pnLevel);
     int nLocal1 = nArg1 & 0x1F;
     *pePlayer = nLocal1 / 3;
     *pnTab = nLocal1 % 3;
@@ -1111,7 +1107,7 @@ int sub_0000000140B1AED0(int nArg1, int nArg2, int nArg3)
 void sub_0000000140B1AF00(int nArg1, void* pArg2, void* hItem, void* pMods, int nArg5, int nArg6)
 {
 #line 1648 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(hItem, "hItem != nullptr");
+    BC_ASSERT_TEXT(hItem, "hItem != nullptr");
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hItem);
     int nLocal2 = 0;
     int nLocal3 = 0;
@@ -1197,7 +1193,7 @@ void sub_0000000140B1AF00(int nArg1, void* pArg2, void* hItem, void* pMods, int 
     }
     }
 #line 1765 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(pMods, "pMods");
+    BC_ASSERT(pMods);
     int nLocal12 = nLocal2;
     for (; nLocal12 < nLocal3; ++nLocal12)
     {
@@ -1221,7 +1217,7 @@ void sub_0000000140B1B580(void* pArg1, UNIT* pArg2)
         unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg2);
         D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 1628 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-        D2_ASSERT(ptItemStats);
+        BC_ASSERT(ptItemStats);
         sub_00000001409127B0(pArg2, 31, ITEMSDataTestFlagsDebug(pArg2, 0x10000000, 0x65D, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp") ? ptItemStats->nD8 : ptItemStats->nD4, 0);
     }
     if (ItemGetQuality(pArg2) != 2)
@@ -1360,7 +1356,7 @@ bool sub_0000000140B1BDA0(short* pArg1)
 int sub_0000000140B1BDE0(unsigned char nArg1, void* pArg2, UNIT* pArg3, void* pArg4, int nArg5, int* ptProperty)
 {
 #line 4008 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(ITEMMODSIsPropertyGroup(ptProperty));
+    BC_ASSERT(ITEMMODSIsPropertyGroup(ptProperty));
     if (!ITEMMODSIsPropertyGroup(ptProperty))
         return 0;
     Object_140B1BDE0* pLocal1 = (Object_140B1BDE0*)sub_00000001408ED270(nArg1, *ptProperty);
@@ -1411,7 +1407,7 @@ int sub_0000000140B1BDE0(unsigned char nArg1, void* pArg2, UNIT* pArg3, void* pA
         break;
     default:
 #line 4061 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-        D2_ASSERT(false);
+        BC_ASSERT(false);
     }
     int nLocal8 = 0;
     sub_0000000140B27B70(&tLocal4);
@@ -1422,11 +1418,11 @@ int sub_0000000140B1BDE0(unsigned char nArg1, void* pArg2, UNIT* pArg3, void* pA
 void sub_0000000140B1C070(int nArg1, void* pArg2, UNIT* hItem, void* pArg4, int nArg5, int nArg6, void* ptProperty, int nArg8, int nArg9, void* pArg10)
 {
 #line 4079 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(ptProperty);
+    BC_ASSERT(ptProperty);
     if (!sub_0000000140B1BD60((short*)ptProperty))
         return;
 #line 4086 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(hItem != nullptr);
+    BC_ASSERT(hItem != nullptr);
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hItem);
     if (ITEMMODSIsMagicProperty(ptProperty))
     {
@@ -1468,7 +1464,7 @@ int sub_0000000140B1C240(UNIT* pArg1, void* pArg2, int nArg3)
 void sub_0000000140B1C400(UNIT* hItem)
 {
 #line 1786 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(hItem);
+    BC_ASSERT(hItem);
     ItemSetFlags(hItem, 0x400000, 1);
     if (ITEMSIsA(hItem, 45))
     {
@@ -1543,13 +1539,13 @@ int sub_0000000140B1C740(unsigned char nArg1, int nArg2, int nArg3, int nArg4)
 void sub_0000000140B1C8A0(void* pArg1, void* pArg2, int nArg3)
 {
 #line 1891 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(nArg3, "nUnitState != UNIT_STATE_NONE");
+    BC_ASSERT_TEXT(nArg3, "nUnitState != UNIT_STATE_NONE");
     if (!nArg3)
     {
         return;
     }
 #line 1896 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(pArg2 && UnitGetType((UNIT*)pArg2) == 4, "hItem && UnitGetType(hItem) == UNIT_ITEM");
+    BC_ASSERT_TEXT(pArg2 && UnitGetType((UNIT*)pArg2) == 4, "hItem && UnitGetType(hItem) == UNIT_ITEM");
     if (!pArg2 || UnitGetType((UNIT*)pArg2) != 4)
     {
         return;
@@ -1609,7 +1605,7 @@ static int ITEMMODS_RollItemRange(UNIT* pArg1, int nMin, int nMax)
         nMin = nLocal1;
     }
 #line 56 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(nMin <= nMax);
+    BC_ASSERT(nMin <= nMax);
     int nLocal2 = 0;
     if (ItemGetVersion(pArg1) >= 1)
         nLocal2 = nMax - nMin + 1;
@@ -1617,7 +1613,7 @@ static int ITEMMODS_RollItemRange(UNIT* pArg1, int nMin, int nMax)
         nLocal2 = nMax - nMin;
     int nValue = sub_0000000140A20210(ITEMS_GetItemSeed(pArg1), nLocal2) + nMin;
 #line 69 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(nValue <= nMax);
+    BC_ASSERT(nValue <= nMax);
     return nValue;
 }
 
@@ -1625,9 +1621,9 @@ static int ITEMMODS_RollItemRange(UNIT* pArg1, int nMin, int nMax)
 static void* ITEMMODS_GetAffixProperty(Object_140B1CE30* ptMods, unsigned int nMod)
 {
 #line 119 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(ptMods);
+    BC_ASSERT(ptMods);
 #line 120 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(nMod < MAX_MAGICITEM_PROPERTIES && nMod >= 0);
+    BC_ASSERT(nMod < MAX_MAGICITEM_PROPERTIES && nMod >= 0);
     return &ptMods->at24[(unsigned long long)nMod];
 }
 
@@ -1635,7 +1631,7 @@ static void* ITEMMODS_GetAffixProperty(Object_140B1CE30* ptMods, unsigned int nM
 static D2PropertyStrc* ITEMMODS_GetGradeProperty(Object_140B1CEC0* pRecord, unsigned int nMod)
 {
 #line 127 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(nMod < MAX_UNIQUE_ITEM_PROPERTIES && nMod >= 0);
+    BC_ASSERT(nMod < MAX_UNIQUE_ITEM_PROPERTIES && nMod >= 0);
     return &pRecord->aProperties[nMod];
 }
 
@@ -1644,9 +1640,9 @@ static const D2PropertyStrc* ITEMMODS_GetGemProperty(const D2GemPropertyListsStr
 {
     const D2PropertyStrc* apProperties[3] = { pLists->tWeapon, pLists->tHelm, pLists->tShield };
 #line 141 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(nType < nNumGemProperties, "nType < nNumGemProperties");
+    BC_ASSERT(nType < nNumGemProperties);
 #line 142 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(nMod < MAX_GEMITEM_PROPERTIES && nMod >= 0, "nMod < MAX_GEMITEM_PROPERTIES && nMod >= 0");
+    BC_ASSERT(nMod < MAX_GEMITEM_PROPERTIES && nMod >= 0);
     return &apProperties[nType][nMod];
 }
 
@@ -1663,11 +1659,11 @@ static void* ITEMMODS_GetModsProperty(void* pArg1, int nArg2, int nArg3, int nAr
         return ((void*(*)(void*, int, int))ITEMMODS_GetGemProperty)(pArg1, nArg3, nArg4);
     case 3:
 #line 160 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-        D2_ASSERT_TEXT(false, "0");
+        BC_ASSERT_TEXT(false, "0");
         return 0;
     case 4:
 #line 163 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-        D2_ASSERT_TEXT(false, "0");
+        BC_ASSERT_TEXT(false, "0");
         return 0;
     case 5:
         return ((void*(*)(void*, int, int))ITEMMODS_GetGemProperty)(pArg1, nArg3, nArg4);
@@ -1677,7 +1673,7 @@ static void* ITEMMODS_GetModsProperty(void* pArg1, int nArg2, int nArg3, int nAr
         return pArg1;
     default:
 #line 172 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-        D2_ASSERT_TEXT(false, "0");
+        BC_ASSERT_TEXT(false, "0");
         return 0;
     }
 }
@@ -1707,7 +1703,7 @@ static void* ITEMMODS_GetOrCreateStatList(UNIT* pArg1, UNIT* pArg2, int nArg3, i
         }
     }
 #line 498 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(hStatsList);
+    BC_ASSERT(hStatsList);
     return hStatsList;
 }
 
@@ -1808,7 +1804,7 @@ static int ITEMMODS_AddRolledStatEx(unsigned char nArg1, int nArg2, void* pArg3,
     ITEMMODS_ShiftStatValue(nArg6, (int*)(&nLocal1));
     D2StatListStrc* hStatsList = (D2StatListStrc*)ITEMMODS_GetOrCreateStatList((UNIT*)pArg3, pArg4, nArg9, nArg10);
 #line 649 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(hStatsList);
+    BC_ASSERT(hStatsList);
     if (nArg7 != 0)
     {
         int nLocal2 = STATLIST_GetStatValue(nArg1, hStatsList, nArg6, 0);
@@ -1830,7 +1826,7 @@ static int ITEMMODS_AddValueStatEx(unsigned char nArg1, int nArg2, void* pArg3, 
     ITEMMODS_ShiftStatValue(nArg6, (int*)(&nArg5));
     D2StatListStrc* hStatsList = (D2StatListStrc*)ITEMMODS_GetOrCreateStatList((UNIT*)pArg3, (UNIT*)pArg4, nArg9, nArg10);
 #line 691 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(hStatsList);
+    BC_ASSERT(hStatsList);
     if (nArg7 != 0)
     {
         int nLocal1 = STATLIST_GetStatValue(nArg1, hStatsList, nArg6, 0);
@@ -1844,7 +1840,7 @@ static int ITEMMODS_AddValueStatEx(unsigned char nArg1, int nArg2, void* pArg3, 
 int ITEMMODS_AssignLayerStat(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B1D9F0* ptProperty, int nArg6, int nArg7, int nArg8, int nArg9)
 {
 #line 720 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(ptProperty);
+    BC_ASSERT(ptProperty);
     int nLocal1 = ptProperty->n04;
     if (nLocal1 == 0)
         return 0;
@@ -1853,7 +1849,7 @@ int ITEMMODS_AssignLayerStat(unsigned char nArg1, int nArg2, void* pArg3, void* 
     ITEMMODS_ShiftStatValue(nArg6, (int*)(&nLocal1));
     D2StatListStrc* hStatsList = (D2StatListStrc*)ITEMMODS_GetOrCreateStatList((UNIT*)pArg3, (UNIT*)pArg4, nArg8, nArg9);
 #line 734 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(hStatsList);
+    BC_ASSERT(hStatsList);
     if (nArg7 != 0)
         nLocal1 = -STATLIST_GetStatValue(nArg1, hStatsList, nArg6, 0);
     StatListAddStat(nArg1, hStatsList, nArg6, nLocal1, 0);
@@ -1877,7 +1873,7 @@ static int ITEMMODS_AddValueStat(unsigned char nArg1, int nArg2, void* pArg3, vo
 int ITEMMODS_ApplySocketCount(unsigned char, int, UNIT*, UNIT* pItem, const D2PropertyStrc* ptProperty)
 {
 #line 763 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(ptProperty);
+    BC_ASSERT(ptProperty);
     ItemSetFlags(pItem, 0x800, 1);
     ITEMS_SetSockets(pItem, ptProperty->nParam);
     return 1;
@@ -1918,7 +1914,7 @@ int ITEMMODS_AssignAllResist(unsigned char nArg1, int nArg2, UNIT* pArg3, UNIT* 
     if (ItemGetVersion(pArg4) >= 1)
     {
 #line 813 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-        D2_ASSERT(ptProperty);
+        BC_ASSERT(ptProperty);
         int nLocal1 = ITEMMODS_RollItemRange(pArg4, ptProperty->nMin, ptProperty->nMax);
         ITEMMODS_AddValueStat(nArg1, nArg2, pArg3, pArg4, nLocal1, 39, nArg7, nArg8, nArg9, pArg10);
         ITEMMODS_AddValueStat(nArg1, nArg2, pArg3, pArg4, nLocal1, 41, nArg7, nArg8, nArg9, pArg10);
@@ -1941,7 +1937,7 @@ int ITEMMODS_AssignAllMaxResist(unsigned char nArg1, int nArg2, UNIT* pArg3, UNI
     if (ItemGetVersion(pArg4) >= 1)
     {
 #line 840 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-        D2_ASSERT(ptProperty);
+        BC_ASSERT(ptProperty);
         int nLocal1 = ITEMMODS_RollItemRange(pArg4, ptProperty->nMin, ptProperty->nMax);
         ITEMMODS_AddValueStat(nArg1, nArg2, pArg3, pArg4, nLocal1, 40, nArg7, nArg8, nArg9, pArg10);
         ITEMMODS_AddValueStat(nArg1, nArg2, pArg3, pArg4, nLocal1, 42, nArg7, nArg8, nArg9, pArg10);
@@ -1962,7 +1958,7 @@ int ITEMMODS_AssignAllMaxResist(unsigned char nArg1, int nArg2, UNIT* pArg3, UNI
 int ITEMMODS_AssignMinDamage(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B1E5D0* ptProperty, void*, int nArg7, int nArg8, int nArg9, void* pArg10)
 {
 #line 863 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty");
+    BC_ASSERT(ptProperty);
     int nLocal1 = ITEMMODS_RollItemRange((UNIT*)pArg4, ptProperty->n08, ptProperty->n0C);
     D2ItemsTxt* pLocal2;
     if (pArg3 && UnitGetType((UNIT*)pArg3) == 4)
@@ -1992,7 +1988,7 @@ int ITEMMODS_AssignMinDamage(unsigned char nArg1, int nArg2, void* pArg3, void* 
 int ITEMMODS_AssignMaxDamage(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B1E8A0* ptProperty, void*, int nArg7, int nArg8, int nArg9, void* pArg10)
 {
 #line 888 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty");
+    BC_ASSERT(ptProperty);
     int nLocal1 = ITEMMODS_RollItemRange((UNIT*)pArg4, ptProperty->n08, ptProperty->n0C);
     D2ItemsTxt* pLocal2;
     if (pArg3 && UnitGetType((UNIT*)pArg3) == 4)
@@ -2024,7 +2020,7 @@ int ITEMMODS_AssignDamagePercent(unsigned char nArg1, int nArg2, void* pArg3, vo
     if (ItemGetVersion((UNIT*)pArg4) >= 1)
     {
 #line 915 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-        D2_ASSERT_TEXT(ptProperty, "ptProperty");
+        BC_ASSERT(ptProperty);
         int nLocal1 = ITEMMODS_RollItemRange((UNIT*)pArg4, ptProperty->nMin, ptProperty->nMax);
         D2ItemsTxt* ptItemStats;
         if (pArg3 && UnitGetType((UNIT*)pArg3) == 4)
@@ -2036,7 +2032,7 @@ int ITEMMODS_AssignDamagePercent(unsigned char nArg1, int nArg2, void* pArg3, vo
             ptItemStats = (D2ItemsTxt*)DataTables_GetItemsTxt(nArg1, UnitGetClassEx((UNIT*)pArg4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp", 925));
         }
 #line 926 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-        D2_ASSERT_TEXT(ptItemStats, "ptItemStats");
+        BC_ASSERT(ptItemStats);
         int nLocal3 = ptItemStats->n114 > ptItemStats->nMaxDamage ? ptItemStats->n114 : ptItemStats->nMaxDamage;
         int nLocal4 = nLocal3 + nLocal3 * nLocal1 / 100;
         if (ITEMSIsA((UNIT*)pArg4, 45) && nLocal4 <= nLocal3)
@@ -2079,21 +2075,21 @@ int ITEMMODS_AssignAllSkills(unsigned char nArg1, int nArg2, UNIT* pArg3, UNIT* 
 int ITEMMODS_AssignChargedSkill(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B1F0E0* ptProperty, int nArg6, void*, int nArg8, int nArg9)
 {
 #line 979 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty");
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
     {
         return 0;
     }
     int nLocal1 = ptProperty->n04;
 #line 986 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(nLocal1 >= 0 && nLocal1 < DataTablesGetNumSkills(nArg1), "nSkill >= 0 && nSkill < DataTablesGetNumSkills(ver)");
+    BC_ASSERT_TEXT(nLocal1 >= 0 && nLocal1 < DataTablesGetNumSkills(nArg1), "nSkill >= 0 && nSkill < DataTablesGetNumSkills(ver)");
     if (nLocal1 < 0 || nLocal1 >= DataTablesGetNumSkills(nArg1))
     {
         return 0;
     }
     void* ptSkill = (void*)SKILLS_GetSkillsTxtRecord(nArg1, nLocal1);
 #line 992 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptSkill, "ptSkill");
+    BC_ASSERT(ptSkill);
     if (!ptSkill)
     {
         return 0;
@@ -2155,19 +2151,19 @@ int ITEMMODS_AssignChargedSkill(unsigned char nArg1, int nArg2, void* pArg3, voi
 int ITEMMODS_AssignByTimeStat(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B1F530* ptProperty, int nArg6, void* pArg7, int nArg8, int nArg9)
 {
 #line 1058 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(ptProperty->nModMin <= ptProperty->nModMax);
+    BC_ASSERT(ptProperty->nModMin <= ptProperty->nModMax);
     int nPeriod = ptProperty->n04;
     int nLocal1 = ptProperty->nModMin + 256;
     int nLocal2 = ptProperty->nModMax + 256;
     void* hStatsList = ITEMMODS_GetOrCreateStatList((UNIT*)pArg3, (UNIT*)pArg4, nArg8, nArg9);
 #line 1064 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(hStatsList);
+    BC_ASSERT(hStatsList);
 #line 1066 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(nPeriod >= 0 && nPeriod <= 3);
+    BC_ASSERT(nPeriod >= 0 && nPeriod <= 3);
 #line 1067 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(nLocal1 >= 0 && nLocal1 < 0x400, "nMin >= 0 && nMin < (1 << ITEM_BYTIME_VAL_BITS)");
+    BC_ASSERT_TEXT(nLocal1 >= 0 && nLocal1 < 0x400, "nMin >= 0 && nMin < (1 << ITEM_BYTIME_VAL_BITS)");
 #line 1068 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < 0x400, "nMax >= 0 && nMax < (1 << ITEM_BYTIME_VAL_BITS)");
+    BC_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < 0x400, "nMax >= 0 && nMax < (1 << ITEM_BYTIME_VAL_BITS)");
     int nLocal3 = nPeriod + nLocal1 * 4 + (nLocal2 << 12);
     StatListSetStat(nArg1, hStatsList, nArg6, nLocal3, 0);
     return 1;
@@ -2212,7 +2208,7 @@ int ITEMMODS_AssignStatPair(unsigned char nArg1, int nArg2, void* pArg3, void* p
     }
     void* hStatsList = ITEMMODS_GetOrCreateStatList((UNIT*)pArg3, (UNIT*)pArg4, nArg8, nArg9);
 #line 1120 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(hStatsList, "hStatsList");
+    BC_ASSERT(hStatsList);
     if (nArg7)
     {
         nLocal1 = -STATLIST_GetStatValue(nArg1, (D2StatListStrc*)hStatsList, nLocal3, 0);
@@ -2241,7 +2237,7 @@ int ITEMMODS_AssignStatTriple(unsigned char nArg1, int nArg2, void* pArg3, void*
     ITEMMODS_ShiftStatValue(nLocal3, (int*)(&nLocal6));
     D2StatListStrc* hStatsList = (D2StatListStrc*)ITEMMODS_GetOrCreateStatList((UNIT*)pArg3, (UNIT*)pArg4, nArg8, nArg9);
 #line 1157 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(hStatsList);
+    BC_ASSERT(hStatsList);
     if (nArg7 != 0)
     {
         nLocal4 = -STATLIST_GetStatValue(nArg1, hStatsList, nLocal1, 0);
@@ -2260,7 +2256,7 @@ int ITEMMODS_AssignStatTriple(unsigned char nArg1, int nArg2, void* pArg3, void*
 int ITEMMODS_AssignSingleSkill(unsigned char nArg1, int nArg2, void* pArg3, UNIT* pArg4, Object_140B1FE30* ptProperty, void* pArg6, int nArg7, int nArg8, int nArg9)
 {
 #line 1190 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(ptProperty);
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
         return 0;
     int nLocal1 = ITEMMODS_RollItemRange(pArg4, ptProperty->n08, ptProperty->n0C);
@@ -2269,7 +2265,7 @@ int ITEMMODS_AssignSingleSkill(unsigned char nArg1, int nArg2, void* pArg3, UNIT
         return 0;
     Object_140915220* hList = (Object_140915220*)ITEMMODS_GetOrCreateStatList((UNIT*)pArg3, pArg4, nArg8, nArg9);
 #line 1204 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(hList);
+    BC_ASSERT(hList);
     if (!hList)
         return 0;
     if (nArg7 != 0)
@@ -2289,7 +2285,7 @@ int ITEMMODS_AssignElemSkill(unsigned char nArg1, int nArg2, void* pArg3, void* 
         return 0;
     void* hList = ITEMMODS_GetOrCreateStatList((UNIT*)pArg3, (UNIT*)pArg4, nArg8, nArg9);
 #line 1242 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(hList);
+    BC_ASSERT(hList);
     if (!hList)
         return 0;
     if (nArg7 != 0)
@@ -2309,7 +2305,7 @@ int sub_0000000140B200B0(unsigned char nArg1, int nArg2, void* pArg3, UNIT* pArg
         return 0;
     Object_140915220* hList = (Object_140915220*)ITEMMODS_GetOrCreateStatList((UNIT*)pArg3, pArg4, nArg8, nArg9);
 #line 1280 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(hList);
+    BC_ASSERT(hList);
     if (!hList)
         return 0;
     int nLocal2 = 0;
@@ -2349,7 +2345,7 @@ int sub_0000000140B200B0(unsigned char nArg1, int nArg2, void* pArg3, UNIT* pArg
 int sub_0000000140B202F0(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B202F0* ptProperty, int nArg6, int nArg7, int nArg8, int nArg9, void* pArg10)
 {
 #line 1320 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty");
+    BC_ASSERT(ptProperty);
     int nLocal1 = ITEMMODS_RollItemRange((UNIT*)pArg4, ptProperty->n08, ptProperty->n0C);
     return ((int(*)(unsigned char, int, void*, void*, int, int, int, int, int, int, void*))ITEMMODS_AddValueStatEx)(nArg1, nArg2, pArg3, pArg4, nLocal1, nArg6, nArg7, 0, nArg8, nArg9, pArg10);
 }
@@ -2363,16 +2359,16 @@ static void ITEMMODS_DispatchPropertyAssign(unsigned char ver, int nArg2, void* 
         return;
     }
 #line 1596 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(ptProperty);
+    BC_ASSERT(ptProperty);
     if (ITEMMODSIsMagicProperty(ptProperty))
     {
         int nModOffset = *ptProperty;
 #line 1600 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-        D2_ASSERT(nModOffset >= 0 && nModOffset < DataTablesGetNumMagicProperties(ver));
+        BC_ASSERT(nModOffset >= 0 && nModOffset < DataTablesGetNumMagicProperties(ver));
         if (nModOffset < 0 || nModOffset >= DataTablesGetNumMagicProperties(ver))
             return;
 #line 1605 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-        D2_ASSERT_TEXT(g_00000001499B51E0[nModOffset].p00, "sgtItemModCall[nModOffset].pfnFunction");
+        BC_ASSERT_TEXT(g_00000001499B51E0[nModOffset].p00, "sgtItemModCall[nModOffset].pfnFunction");
         if (!g_00000001499B51E0[nModOffset].p00)
             return;
         g_00000001499B51E0[nModOffset].p00(*(bool*)&ver, nArg2, pArg3, pArg4, ptProperty, g_00000001499B51E0[nModOffset].n08, nArg8, nArg10, nArg11, pArg12);
@@ -2443,19 +2439,19 @@ int ITEMMODS_RollRandomValueInRange(void* pArg1, int nArg2, int nArg3)
 static int ItemModsAddProperty(GameVersion ver, int nUnused, UNIT* hUnit, UNIT* hItem, const Property* ptProperty, int bSet, short nStat, unsigned short nParam, int nValue, int nState, int nFlags)
 {
 #line 2282 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(ptProperty);
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
         return 0;
     if (!nValue)
         return 0;
 #line 2293 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(ver != GameVersion::Invalid);
+    BC_ASSERT(ver != GameVersion::Invalid);
     ItemStatCostTxt* ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost((unsigned char)ver, nStat));
     if (!ptStat)
         return 0;
     StatList* hList = ((StatList*)ITEMMODS_GetOrCreateStatList(hUnit, hItem, nState, nFlags));
 #line 2302 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(hList);
+    BC_ASSERT(hList);
     if (!hList)
         return 0;
     if (bSet)
@@ -2477,7 +2473,7 @@ static int ItemModsAddProperty(GameVersion ver, int nUnused, UNIT* hUnit, UNIT* 
 int ITEMMODS_PropertyFunc01(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20A30* ptProperty, int nArg6, short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12)
 {
 #line 2344 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty");
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
     {
         return 0;
@@ -2494,7 +2490,7 @@ int ITEMMODS_PropertyFunc01(unsigned char nArg1, int nArg2, void* pArg3, void* p
 int ITEMMODS_PropertyFunc02(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20B80* ptProperty, int nArg6, short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12)
 {
 #line 2377 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty");
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
     {
         return 0;
@@ -2511,7 +2507,7 @@ int ITEMMODS_PropertyFunc02(unsigned char nArg1, int nArg2, void* pArg3, void* p
 int ITEMMODS_PropertyFunc03(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20CC0* ptProperty, int nArg6, short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12)
 {
 #line 2410 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty");
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
     {
         return 0;
@@ -2531,7 +2527,7 @@ int ITEMMODS_PropertyFunc03(unsigned char nArg1, int nArg2, void* pArg3, void* p
 int ITEMMODS_PropertyFunc04(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20E20* ptProperty, int nArg6, short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12)
 {
 #line 2446 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty");
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
     {
         return 0;
@@ -2551,20 +2547,20 @@ int ITEMMODS_PropertyFunc04(unsigned char nArg1, int nArg2, void* pArg3, void* p
 int ITEMMODS_PropertyFunc05(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20F70* ptProperty, int nArg6, void*, void*, int nArg9, int nArg10, int nArg11, void* pArg12)
 {
 #line 2482 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty");
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
     {
         return 0;
     }
 #line 2487 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(UnitGetType((UNIT*)pArg4) == 4, "UnitGetType(hItem) == UNIT_ITEM");
+    BC_ASSERT_TEXT(UnitGetType((UNIT*)pArg4) == 4, "UnitGetType(hItem) == UNIT_ITEM");
     if (UnitGetType((UNIT*)pArg4) != 4)
     {
         return 0;
     }
     Object_140B20F70_1* ptItemStats = (Object_140B20F70_1*)((void*(*)(unsigned char, void*, void*))sub_0000000140B20650)(nArg1, pArg3, pArg4);
 #line 2493 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptItemStats, "ptItemStats");
+    BC_ASSERT(ptItemStats);
     if (!ptItemStats)
     {
         return 0;
@@ -2616,20 +2612,20 @@ int ITEMMODS_PropertyFunc05(unsigned char nArg1, int nArg2, void* pArg3, void* p
 int ITEMMODS_PropertyFunc06(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B213B0* ptProperty, int nArg6, void*, void*, int nArg9, int nArg10, int nArg11, void* pArg12)
 {
 #line 2566 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty");
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
     {
         return 0;
     }
 #line 2571 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(UnitGetType((UNIT*)pArg4) == 4, "UnitGetType(hItem) == UNIT_ITEM");
+    BC_ASSERT_TEXT(UnitGetType((UNIT*)pArg4) == 4, "UnitGetType(hItem) == UNIT_ITEM");
     if (UnitGetType((UNIT*)pArg4) != 4)
     {
         return 0;
     }
     Object_140B213B0_1* ptItemStats = (Object_140B213B0_1*)((void*(*)(unsigned char, void*, void*))sub_0000000140B20650)(nArg1, pArg3, pArg4);
 #line 2577 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptItemStats, "ptItemStats");
+    BC_ASSERT(ptItemStats);
     if (!ptItemStats)
     {
         return 0;
@@ -2681,7 +2677,7 @@ int ITEMMODS_PropertyFunc06(unsigned char nArg1, int nArg2, void* pArg3, void* p
 int ITEMMODS_PropertyFunc07(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B217E0* ptProperty, int nArg6, unsigned short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12)
 {
 #line 2650 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty");
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
     {
         return 0;
@@ -2698,7 +2694,7 @@ int ITEMMODS_PropertyFunc07(unsigned char nArg1, int nArg2, void* pArg3, void* p
     }
     Object_140B217E0_1* ptItemStats = (Object_140B217E0_1*)((void*(*)(unsigned char, void*, void*))sub_0000000140B20650)(nArg1, pArg3, pArg4);
 #line 2670 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptItemStats, "ptItemStats");
+    BC_ASSERT(ptItemStats);
     if (!ptItemStats)
     {
         return 0;
@@ -2727,7 +2723,7 @@ int ITEMMODS_PropertyFunc07(unsigned char nArg1, int nArg2, void* pArg3, void* p
 int ITEMMODS_PropertyFunc08(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B21CB0* ptProperty, int nArg6, unsigned short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12)
 {
 #line 2720 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty");
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
     {
         return 0;
@@ -2743,7 +2739,7 @@ int ITEMMODS_PropertyFunc08(unsigned char nArg1, int nArg2, void* pArg3, void* p
 int ITEMMODS_PropertyFunc09(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B21DD0* ptProperty, int nArg6, unsigned short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12)
 {
 #line 2752 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty");
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
     {
         return 0;
@@ -2769,7 +2765,7 @@ int ITEMMODS_PropertyFunc09(unsigned char nArg1, int nArg2, void* pArg3, void* p
 int ITEMMODS_PropertyFunc24(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B21F40* ptProperty, int nArg6, unsigned short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12)
 {
 #line 2794 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty");
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
     {
         return 0;
@@ -2786,7 +2782,7 @@ int ITEMMODS_PropertyFunc24(unsigned char nArg1, int nArg2, void* pArg3, void* p
 int ITEMMODS_PropertyFunc10(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B22070* ptProperty, int nArg6, unsigned short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12)
 {
 #line 2827 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty");
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
     {
         return 0;
@@ -2802,7 +2798,7 @@ int ITEMMODS_PropertyFunc10(unsigned char nArg1, int nArg2, void* pArg3, void* p
     }
     int nLocal2 = ptProperty->n04;
 #line 2844 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumPlayerClass(nArg1) * 3, "nTab >= 0 && nTab < DataTablesGetNumPlayerClass(ver) * NUM_SKILLTABS");
+    BC_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumPlayerClass(nArg1) * 3, "nTab >= 0 && nTab < DataTablesGetNumPlayerClass(ver) * NUM_SKILLTABS");
     int nLocal3 = ptProperty->n04 / 3;
     nLocal2 = ptProperty->n04 % 3;
     nLocal2 += nLocal3 * 8;
@@ -2813,14 +2809,14 @@ int ITEMMODS_PropertyFunc10(unsigned char nArg1, int nArg2, void* pArg3, void* p
 int ITEMMODS_PropertyFunc11(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B22240* ptProperty, int nArg6, unsigned short nArg7, void*, void*, int nArg10, int nArg11, void* pArg12)
 {
 #line 2903 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty");
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
     {
         return 0;
     }
     int nLocal1 = ptProperty->n04;
 #line 2910 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(nLocal1 >= 0 && nLocal1 < DataTablesGetNumSkills(nArg1), "nSkill >= 0 && nSkill < DataTablesGetNumSkills(ver)");
+    BC_ASSERT_TEXT(nLocal1 >= 0 && nLocal1 < DataTablesGetNumSkills(nArg1), "nSkill >= 0 && nSkill < DataTablesGetNumSkills(ver)");
     if (nLocal1 < 0 || nLocal1 >= DataTablesGetNumSkills(nArg1))
     {
         return 0;
@@ -2835,7 +2831,7 @@ int ITEMMODS_PropertyFunc11(unsigned char nArg1, int nArg2, void* pArg3, void* p
     int nLocal5 = sub_0000000140B1C740(nArg1, nLocal4, nLocal3, nLocal1);
     D2SkillsTxt_in22240* pLocal6 = (D2SkillsTxt_in22240*)SKILLS_GetSkillsTxtRecord(nArg1, nLocal1);
 #line 2926 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(pLocal6 && pLocal6->nItemEffect, "ptSkill && ptSkill->nItemEffect != 0");
+    BC_ASSERT_TEXT(pLocal6 && pLocal6->nItemEffect, "ptSkill && ptSkill->nItemEffect != 0");
     int nLocal7 = (nLocal1 << 6) + (nLocal5 & 63);
     return ((int(*)(GameVersion, int, Unit*, Unit*, const Property*, int, short, unsigned short, int, int, int, void*))ItemModsAddProperty)((GameVersion)nArg1, nArg2, (Unit*)pArg3, (Unit*)pArg4, (Property const*)ptProperty, nArg6, (short)nArg7, *(unsigned short*)((char*)&nLocal7 + 0), nLocal2, nArg10, nArg11, pArg12);
 }
@@ -2844,11 +2840,11 @@ int ITEMMODS_PropertyFunc11(unsigned char nArg1, int nArg2, void* pArg3, void* p
 int ITEMMODS_PropertyFunc14(unsigned char nArg1, int nArg2, void* pArg3, UNIT* hItem, Object_140B22470* ptProperty, void* pArg6, void* pArg7, void* pArg8, int nArg9)
 {
 #line 2952 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(ptProperty);
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
         return 0;
 #line 2958 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(hItem && UnitGetType(hItem) == UNIT_ITEM);
+    BC_ASSERT(hItem && UnitGetType(hItem) == UNIT_ITEM);
     if (!hItem || UnitGetType(hItem) != 4)
         return 0;
     int nLocal1 = 1;
@@ -2877,7 +2873,7 @@ int ITEMMODS_PropertyFunc14(unsigned char nArg1, int nArg2, void* pArg3, UNIT* h
 int ITEMMODS_PropertyFunc19(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B22700* ptProperty, void*, short nArg7, void*, int nArg9, int nArg10, int nArg11)
 {
 #line 3016 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty");
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
     {
         return 0;
@@ -2888,7 +2884,7 @@ int ITEMMODS_PropertyFunc19(unsigned char nArg1, int nArg2, void* pArg3, void* p
     }
     int nLocal2 = ptProperty->n04;
 #line 3027 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumSkills(nArg1), "nSkill >= 0 && nSkill < DataTablesGetNumSkills(ver)");
+    BC_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumSkills(nArg1), "nSkill >= 0 && nSkill < DataTablesGetNumSkills(ver)");
     if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumSkills(nArg1))
     {
         return 0;
@@ -2956,7 +2952,7 @@ int ITEMMODS_PropertyFunc19(unsigned char nArg1, int nArg2, void* pArg3, void* p
 int ITEMMODS_PropertyFunc18(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B22B30* ptProperty, void* pArg6, short nArg7, void* pArg8, int nArg9, int nArg10, int nArg11)
 {
 #line 3109 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(ptProperty);
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
         return 0;
     void* pLocal1 = ((void*)DataTablesGetItemStatCost(nArg1, nArg7));
@@ -2966,17 +2962,17 @@ int ITEMMODS_PropertyFunc18(unsigned char nArg1, int nArg2, void* pArg3, void* p
     int nLocal2 = ptProperty->n08 + 256;
     int nLocal3 = ptProperty->n0C + 256;
 #line 3123 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(nPeriod >= 0 && nPeriod <= 3);
+    BC_ASSERT(nPeriod >= 0 && nPeriod <= 3);
     nPeriod = (nPeriod > 0 ? nPeriod : 0) < 3 ? nPeriod > 0 ? nPeriod : 0 : 3;
 #line 3125 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < 0x400, "nMin >= 0 && nMin < (1 << ITEM_BYTIME_VAL_BITS)");
+    BC_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < 0x400, "nMin >= 0 && nMin < (1 << ITEM_BYTIME_VAL_BITS)");
     nLocal2 = (nLocal2 > 0 ? nLocal2 : 0) < 1023 ? nLocal2 > 0 ? nLocal2 : 0 : 1023;
 #line 3127 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(nLocal3 >= 0 && nLocal3 < 0x400, "nMax >= 0 && nMax < (1 << ITEM_BYTIME_VAL_BITS)");
+    BC_ASSERT_TEXT(nLocal3 >= 0 && nLocal3 < 0x400, "nMax >= 0 && nMax < (1 << ITEM_BYTIME_VAL_BITS)");
     nLocal3 = (nLocal3 > 0 ? nLocal3 : 0) < 1023 ? nLocal3 > 0 ? nLocal3 : 0 : 1023;
     void* hList = ITEMMODS_GetOrCreateStatList((UNIT*)pArg3, (UNIT*)pArg4, nArg10, nArg11);
 #line 3131 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(hList);
+    BC_ASSERT(hList);
     if (!hList)
         return 0;
     nArg9 = nPeriod + nLocal2 * 4 + (nLocal3 << 12);
@@ -2988,7 +2984,7 @@ int ITEMMODS_PropertyFunc18(unsigned char nArg1, int nArg2, void* pArg3, void* p
 int ITEMMODS_PropertyFunc15(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B22E50* ptProperty, int nArg6, short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12)
 {
 #line 3161 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty");
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
     {
         return 0;
@@ -3009,7 +3005,7 @@ int ITEMMODS_PropertyFunc15(unsigned char nArg1, int nArg2, void* pArg3, void* p
 int ITEMMODS_PropertyFunc16(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B22FE0* ptProperty, int nArg6, short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12)
 {
 #line 3199 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty");
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
     {
         return 0;
@@ -3030,7 +3026,7 @@ int ITEMMODS_PropertyFunc16(unsigned char nArg1, int nArg2, void* pArg3, void* p
 int ITEMMODS_PropertyFunc17(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B23170* ptProperty, int nArg6, short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12)
 {
 #line 3237 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty");
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
     {
         return 0;
@@ -3061,17 +3057,17 @@ int ITEMMODS_PropertyFunc20(unsigned char nArg1, int nArg2, void* pArg3, UNIT* p
     if (UnitGetType(pArg4) != 4)
         return 0;
 #line 3287 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(ptProperty);
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
         return 0;
 #line 3293 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(Byte(nArg1) != Byte(0), "ver != GameVersion::Invalid");
+    BC_ASSERT_TEXT(Byte(nArg1) != Byte(0), "ver != GameVersion::Invalid");
     void* pLocal1 = ((void*)DataTablesGetItemStatCost(nArg1, 152));
     if (!pLocal1)
         return 0;
     void* hList = ITEMMODS_GetOrCreateStatList((UNIT*)pArg3, pArg4, nArg10, nArg11);
 #line 3302 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(hList);
+    BC_ASSERT(hList);
     if (!hList)
         return 0;
     StatListAddStat(nArg1, hList, 152, 1, 0);
@@ -3082,7 +3078,7 @@ int ITEMMODS_PropertyFunc20(unsigned char nArg1, int nArg2, void* pArg3, UNIT* p
 int ITEMMODS_PropertyFunc21(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B234A0* ptProperty, int nArg6, unsigned short nArg7, unsigned short nArg8, int nArg9, int nArg10, int nArg11, void* pArg12)
 {
 #line 3330 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty");
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
     {
         return 0;
@@ -3095,7 +3091,7 @@ int ITEMMODS_PropertyFunc21(unsigned char nArg1, int nArg2, void* pArg3, void* p
 int ITEMMODS_PropertyFunc36(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B235C0* ptProperty, int nArg6, unsigned short nArg7, short nArg8, int nArg9, int nArg10, int nArg11, void* pArg12)
 {
 #line 3359 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty");
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
     {
         return 0;
@@ -3108,7 +3104,7 @@ int ITEMMODS_PropertyFunc36(unsigned char nArg1, int nArg2, void* pArg3, void* p
 int ITEMMODS_PropertyFunc22(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B236E0* ptProperty, int nArg6, unsigned short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12)
 {
 #line 3391 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty");
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
     {
         return 0;
@@ -3121,7 +3117,7 @@ int ITEMMODS_PropertyFunc22(unsigned char nArg1, int nArg2, void* pArg3, void* p
 int ITEMMODS_PropertyFunc12(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B23800* ptProperty, int nArg6, unsigned short nArg7, void*, void*, int nArg10, int nArg11, void* pArg12)
 {
 #line 3420 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty");
+    BC_ASSERT(ptProperty);
     if (!ptProperty)
     {
         return 0;
@@ -3134,7 +3130,7 @@ int ITEMMODS_PropertyFunc12(unsigned char nArg1, int nArg2, void* pArg3, void* p
 int ITEMMODS_PropertyFunc13(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B23920* pArg5, int nArg6, short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12)
 {
 #line 3449 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(pArg4 && pArg5, "hItem && ptProperty");
+    BC_ASSERT_TEXT(pArg4 && pArg5, "hItem && ptProperty");
     if (!pArg5 || !pArg4)
     {
         return 0;
@@ -3161,7 +3157,7 @@ int ITEMMODS_PropertyFunc13(unsigned char nArg1, int nArg2, void* pArg3, void* p
 int ITEMMODS_PropertyFunc23(unsigned char nArg1, int nArg2, void* pArg3, UNIT* hItem, void* ptProperty)
 {
 #line 3492 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(hItem && ptProperty);
+    BC_ASSERT(hItem && ptProperty);
     if (!ptProperty || !hItem)
         return 0;
     if (UnitGetType(hItem) != 4)
@@ -3178,7 +3174,7 @@ int ITEMMODS_PropertyFunc23(unsigned char nArg1, int nArg2, void* pArg3, UNIT* h
 int sub_0000000140B23BA0(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B23BA0* ptProperty, int nArg6, unsigned short nArg7, void*, void*, int nArg10, int nArg11, void* pArg12)
 {
 #line 3535 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(ptProperty, "ptProperty != nullptr");
+    BC_ASSERT_TEXT(ptProperty, "ptProperty != nullptr");
     if (!ptProperty)
     {
         return 0;
@@ -3210,13 +3206,13 @@ int sub_0000000140B23BA0(unsigned char nArg1, int nArg2, void* pArg3, void* pArg
     if (nLocal3 > 1)
     {
 #line 3572 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-        D2_ASSERT_TEXT(false, "false");
+        BC_ASSERT(false);
         LogWrite("ItemMods", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp", 0xDF5, "Too many functions defined on property# %d. Ignoring extra definitions.", (short)(*(unsigned short*)((char*)ptProperty + 0)));
     }
     if (nLocal4 > 0)
     {
 #line 3577 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-        D2_ASSERT_TEXT(false, "false");
+        BC_ASSERT(false);
         LogWrite("ItemMods", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp", 0xDFA, "Too many stats defined on property# %d. Ignoring extra definitions.", (short)(*(unsigned short*)((char*)ptProperty + 0)));
     }
     if (ptProperty->n04 < 0 || ptProperty->n04 >= DataTablesGetNumMagicProperties(nArg1))
@@ -3258,11 +3254,11 @@ int sub_0000000140B23BA0(unsigned char nArg1, int nArg2, void* pArg3, void* pArg
 static void sub_0000000140B24000(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6, void* pArg7, int* ptProperty, int nArg9, int nArg10, void* pArg11)
 {
 #line 3688 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(ITEMMODSIsMagicProperty(ptProperty));
+    BC_ASSERT(ITEMMODSIsMagicProperty(ptProperty));
     if (!ITEMMODSIsMagicProperty(ptProperty))
         return;
 #line 3694 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(Byte(nArg1) != Byte(0), "ver != GameVersion::Invalid");
+    BC_ASSERT_TEXT(Byte(nArg1) != Byte(0), "ver != GameVersion::Invalid");
     Object_140B24000* pLocal1 = (Object_140B24000*)sub_00000001408B8430(nArg1, *ptProperty);
     if (!pLocal1)
         return;
@@ -3296,7 +3292,7 @@ int sub_0000000140B24210(Object_140B24210* pArg1, void* pArg2)
         }
     }
 #line 3761 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT_TEXT(nLocal1 == ((Object_140B24210_2*)sub_0000000140B2A2B0(pArg2))->n04, "totalChance == candidateList.back().chance");
+    BC_ASSERT_TEXT(nLocal1 == ((Object_140B24210_2*)sub_0000000140B2A2B0(pArg2))->n04, "totalChance == candidateList.back().chance");
     return nLocal1;
 }
 
@@ -3304,7 +3300,7 @@ int sub_0000000140B24210(Object_140B24210* pArg1, void* pArg2)
 static void sub_0000000140B24300(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, void* pArg5, int nArg6, int nArg7, int* ptProperty, int nArg9, int nArg10, void* pArg11)
 {
 #line 3961 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(ITEMMODSIsPropertyGroup(ptProperty));
+    BC_ASSERT(ITEMMODSIsPropertyGroup(ptProperty));
     if (!ITEMMODSIsPropertyGroup(ptProperty))
         return;
     Object_140B24300* pLocal1 = (Object_140B24300*)sub_00000001408ED270(nArg1, *ptProperty);
@@ -3336,7 +3332,7 @@ static void sub_0000000140B24300(unsigned char nArg1, int nArg2, void* pArg3, vo
         return;
     }
 #line 4001 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    D2_ASSERT(false);
+    BC_ASSERT(false);
 }
 
 // 0x0000000140B26C80
@@ -3478,7 +3474,7 @@ void* sub_0000000140B29A80(Object_140B29A80_1* pArg1, int nArg2, void* pArg3)
     if (pLocal4 == sub_0000000140B2A3D0(pArg3))
     {
 #line 3819 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-        D2_ASSERT(false);
+        BC_ASSERT(false);
         pLocal4 = sub_0000000140B27860(sub_0000000140B2A3D0(pArg3), (void*)1);
     }
     return pLocal4;

@@ -3,7 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/MonsterPrivate.h"
 
@@ -43,7 +43,7 @@ int sub_0000000140EB2AA0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
             UNITS_SetUsedSkill(pArg2, pLocal3, GameGetNextCastId(pArg1));
         }
 #line 300 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterSkill.cpp"
-        D2_ASSERT(ptMonster2->bResurrectMode >= 0 && ptMonster2->bResurrectMode < NUM_MONSTERMODES);
+        BC_ASSERT(ptMonster2->bResurrectMode >= 0 && ptMonster2->bResurrectMode < NUM_MONSTERMODES);
         if (ptMonster2->bResurrectMode < 0 || ptMonster2->bResurrectMode >= 16)
             return 1;
         return ptMonster2->bResurrectMode;

@@ -2,33 +2,20 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 21 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_0000000141584660(&site, message); }() && (__debugbreak(), 0))))
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssertMessage(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Buffer;
 struct Buffer_in7C5B0;
 struct Ck_tLocal35;
 struct D2Array_143F7E670;
-struct D2AssertSite;
 struct D2UIWidgetStrc;
 struct Frame_143F79B20_1;
 struct Handler_1406013D0;
@@ -764,7 +751,7 @@ void sub_0000000143F781E0(CharacterStatsPanel* pThis, Object_143F781E0* pArg2)
             break;
         default:
 #line 165 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\CharacterStatsPanel.cpp"
-            D2_ASSERT_MESSAGE(false, "Unknown character stats message");
+            BC_ASSERT_MESSAGE(false, "false", sub_0000000141584660, "Unknown character stats message");
         }
     }
     else
@@ -831,7 +818,7 @@ void sub_0000000143F784F0(CharacterStatsPanel* pThis)
 void* sub_0000000143F78770()
 {
 #line 34 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\CharacterStatsPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "defaultTextColor", 4, 360, TYPE_OF("D2WinFontColor"), 16, -1, -1 },
         { "statPointsRemainingActiveFontColor", 4, 376, TYPE_OF("D2WinFontColor"), 16, -1, -1 },
@@ -850,7 +837,7 @@ void sub_0000000143F78A30(CharacterStatsPanel* pThis)
     {
         StringView_1406013D0 tLocal2;
         unsigned char nLocal3;
-        ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal2, (void const*)StrGetStringByKey(StringView("ControllerPromptViewAdvancedStats")), (unsigned long long)sub_0000000140335370(&nLocal3));
+        ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal2, (void const*)StrGetStringByKey(blz::string_view("ControllerPromptViewAdvancedStats")), (unsigned long long)sub_0000000140335370(&nLocal3));
         sub_00000001415DE3C0(pLocal1, 10, (StringView_1406013D0 const*)(&tLocal2));
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal2));
         Object_1406A3D40* pLocal4 = (Object_1406A3D40*)sub_00000001406991F0(sub_0000000140533650((Object_140533650*)sub_000000014158F8B0()));
@@ -859,21 +846,21 @@ void sub_0000000143F78A30(CharacterStatsPanel* pThis)
             Buffer tLocal5;
             StringView_1406013D0 tLocal6;
             unsigned char nLocal7;
-            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal6, (void const*)c_str(sub_000000014376CC50(&tLocal5, StrGetStringByKey(StringView("ControllerPromptHoldFormatStringStandalone")), StrGetStringByKey(StringView("ControllerPromptAssignAllStatPoints")))), (unsigned long long)sub_0000000140335370(&nLocal7));
+            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal6, (void const*)c_str(sub_000000014376CC50(&tLocal5, StrGetStringByKey(blz::string_view("ControllerPromptHoldFormatStringStandalone")), StrGetStringByKey(blz::string_view("ControllerPromptAssignAllStatPoints")))), (unsigned long long)sub_0000000140335370(&nLocal7));
             sub_00000001415DE3C0(pLocal1, 4, (StringView_1406013D0 const*)(&tLocal6));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal6));
             ((void(*)(Buffer&))FreeBuffer)(tLocal5);
             Buffer tLocal8;
             StringView_1406013D0 tLocal9;
             unsigned char nLocal10;
-            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal9, (void const*)c_str(sub_000000014376CC50(&tLocal8, StrGetStringByKey(StringView("ControllerPromptHoldFormatStringStandalone")), StrGetStringByKey(StringView("ControllerPromptAssignFiveStatPoints")))), (unsigned long long)sub_0000000140335370(&nLocal10));
+            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal9, (void const*)c_str(sub_000000014376CC50(&tLocal8, StrGetStringByKey(blz::string_view("ControllerPromptHoldFormatStringStandalone")), StrGetStringByKey(blz::string_view("ControllerPromptAssignFiveStatPoints")))), (unsigned long long)sub_0000000140335370(&nLocal10));
             sub_00000001415DE3C0(pLocal1, 1, (StringView_1406013D0 const*)(&tLocal9));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal9));
             ((void(*)(Buffer&))FreeBuffer)(tLocal8);
             Buffer tLocal11;
             StringView_1406013D0 tLocal12;
             unsigned char nLocal13;
-            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal12, (void const*)c_str(sub_000000014376CC50(&tLocal11, StrGetStringByKey(StringView("ControllerPromptHoldFormatStringStandalone")), StrGetStringByKey(StringView("ControllerPromptAssignStatPoint")))), (unsigned long long)sub_0000000140335370(&nLocal13));
+            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal12, (void const*)c_str(sub_000000014376CC50(&tLocal11, StrGetStringByKey(blz::string_view("ControllerPromptHoldFormatStringStandalone")), StrGetStringByKey(blz::string_view("ControllerPromptAssignStatPoint")))), (unsigned long long)sub_0000000140335370(&nLocal13));
             sub_00000001415DE3C0(pLocal1, 0, (StringView_1406013D0 const*)(&tLocal12));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal12));
             ((void(*)(Buffer&))FreeBuffer)(tLocal11);
@@ -953,19 +940,19 @@ void sub_0000000143F790A0(CharacterStatsPanel* pThis, void* pArg2)
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg2);
     void* pLocal2 = sub_00000001406994F0(pThis, (void*)"CharacterName");
     Object_143F790A0 tLocal3;
-    sub_0000000140384160((Object_140384160*)((StringView*)(&tLocal3)), ROSTER_GetUnitName((UNIT*)pArg2));
+    sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal3)), ROSTER_GetUnitName((UNIT*)pArg2));
     sub_00000001415D8460((Object_1415D8460_1*)pLocal2, &tLocal3);
     int nLocal4 = STATLIST_GetUnitBaseStat((UNIT*)pArg2, 12, 0);
     Object_143F790A0_1* pLocal5 = (Object_143F790A0_1*)((void*)sub_000000014038E4C0(nLocal1, UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\CharacterStatsPanel.cpp", 279)));
     void* pLocal6 = sub_00000001406994F0(pThis, (void*)"FullClassInfo");
     if (pLocal6)
     {
-        void* pLocal7 = StrGetStringByKey(StringView((const char*)(&pLocal5->n20)));
-        void* pLocal8 = StrGetStringByKey(StringView("LevelAndClassDescription"));
+        void* pLocal7 = StrGetStringByKey(blz::string_view((const char*)(&pLocal5->n20)));
+        void* pLocal8 = StrGetStringByKey(blz::string_view("LevelAndClassDescription"));
         Object_143F790A0_2 tLocal9;
         sub_0000000140F7B5A0(&tLocal9, pLocal8, nLocal4, pLocal7);
         Object_143F790A0_3 tLocal10;
-        sub_0000000140384160((Object_140384160*)((StringView*)(&tLocal10)), &tLocal9);
+        sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal10)), &tLocal9);
         sub_00000001415D8460((Object_1415D8460_1*)pLocal6, &tLocal10);
         return;
     }
@@ -978,7 +965,7 @@ void sub_0000000143F790A0(CharacterStatsPanel* pThis, void* pArg2)
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal13));
     void* pLocal15 = sub_00000001406994F0(pThis, (void*)"ClassInfo");
     Object_143F790A0_6 tLocal16;
-    sub_0000000140384160((Object_140384160*)((StringView*)(&tLocal16)), StrGetStringByKey(StringView((const char*)(&pLocal5->n20))));
+    sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal16)), StrGetStringByKey(blz::string_view((const char*)(&pLocal5->n20))));
     sub_00000001415D8460((Object_1415D8460_1*)pLocal15, &tLocal16);
 }
 
@@ -1220,9 +1207,9 @@ void sub_0000000143F7A7D0(CharacterStatsPanel* pThis, void* pArg2)
         Object_143F7A7D0_2 tLocal14;
         unsigned char nLocal15;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal14, &tLocal7, (unsigned long long)sub_0000000140335370(&nLocal15));
-        sub_000000014033D8E0(&tLocal14, StrGetStringByKey(StringView("space")));
-        sub_000000014033D8E0(&tLocal14, StrGetStringByKey(StringView("ItemStats1j")));
-        sub_000000014033D8E0(&tLocal14, StrGetStringByKey(StringView("space")));
+        sub_000000014033D8E0(&tLocal14, StrGetStringByKey(blz::string_view("space")));
+        sub_000000014033D8E0(&tLocal14, StrGetStringByKey(blz::string_view("ItemStats1j")));
+        sub_000000014033D8E0(&tLocal14, StrGetStringByKey(blz::string_view("space")));
         sub_000000014033D8E0(&tLocal14, &tLocal6);
         Object_143F7A7D0_3 tLocal16;
         ((sub_00000001403C03E0_Pair*)(&tLocal14))->Make(&tLocal16);
@@ -1233,23 +1220,18 @@ void sub_0000000143F7A7D0(CharacterStatsPanel* pThis, void* pArg2)
     if (pLocal17)
     {
         Object_143F7A7D0_4 tLocal18;
-        sub_0000000140384160((Object_140384160*)((StringView*)(&tLocal18)), &tLocal6);
+        sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal18)), &tLocal6);
         sub_00000001415D8460((Object_1415D8460_1*)pLocal17, &tLocal18);
     }
     void* pLocal19 = sub_00000001406994F0(pThis, (void*)"CurrentXP");
     if (pLocal19)
     {
         Object_143F7A7D0_5 tLocal20;
-        sub_0000000140384160((Object_140384160*)((StringView*)(&tLocal20)), &tLocal7);
+        sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal20)), &tLocal7);
         sub_00000001415D8460((Object_1415D8460_1*)pLocal19, &tLocal20);
     }
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001409E2D30(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000143F7AB40
 void sub_0000000143F7AB40(CharacterStatsPanel* pThis, void* pArg2)
 {
@@ -1340,7 +1322,7 @@ void sub_0000000143F7AB40(CharacterStatsPanel* pThis, void* pArg2)
         }
         default:
 #line 388 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\CharacterStatsPanel.cpp"
-            D2_ASSERT_TEXT_MESSAGE(false, "false", "Unexpected value in character stats");
+            BC_ASSERT_MESSAGE(false, "false", sub_00000001409E2D30, "Unexpected value in character stats");
         }
         if (pLocal1)
         {
@@ -1368,11 +1350,6 @@ void sub_0000000143F7AB40(CharacterStatsPanel* pThis, void* pArg2)
         }
     }
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssertMessage(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x0000000143F7B040
 void sub_0000000143F7B040(CharacterStatsPanel* pThis, void* pArg2)
@@ -1383,7 +1360,7 @@ void sub_0000000143F7B040(CharacterStatsPanel* pThis, void* pArg2)
     if (UISystem::GetRenderingToHD() && UnitGetMode((UNIT const*)pArg2) == 3)
     {
         Object_143F7B040_3 tLocal3;
-        ((void*(*)(StringView*, void*))sub_0000000140384160)((StringView*)(&tLocal3), StrGetStringByKey(StringView("CharacterSheetBlankValue")));
+        ((void*(*)(blz::string_view*, void*))sub_0000000140384160)((blz::string_view*)(&tLocal3), StrGetStringByKey(blz::string_view("CharacterSheetBlankValue")));
         ((void(*)(Object_1415D8460_1*, void*))sub_00000001415D8460)((Object_1415D8460_1*)pLocal2, &tLocal3);
         *(Object_143F7B040*)(&((Object_143F7B040_2*)sub_000000014069E520((Object_14069E520*)pLocal2))->n08) = By_7B040::sub_00000001416D5F80(1, 5);
         return;
@@ -1457,16 +1434,16 @@ void* sub_0000000143F7C6D0(CharacterStatsPanel* pThis, void* pArg2, UNIT* pArg3,
     unsigned short nLocal6 = ((unsigned short(*)(int))sub_0000000140488EC0)(sub_000000014039CF70(pArg3));
     D2MonStatsTxt* monsterStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal3, (short)nLocal6));
 #line 878 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\CharacterStatsPanel.cpp"
-    D2_ASSERT(monsterStats);
+    BC_ASSERT(monsterStats);
     Object_143F7C6D0_1 tLocal7 = { "" };
     int nLocal8 = nLocal1;
     void* pLocal9 = sub_00000001404D02D0(StrGetStringById((*(short*)&monsterStats->wNameStr)));
-    void* pLocal12 = StrGetStringByKey(StringView("charmonsterX"));
+    void* pLocal12 = StrGetStringByKey(blz::string_view("charmonsterX"));
     Object_143F7C6D0_3 tLocal13;
     sub_0000000140381040(&tLocal13, pLocal12, pLocal9, nLocal8);
     sub_000000014040D1B0(&tLocal7, &tLocal13);
-    sub_000000014040D1B0(&tLocal7, StrGetStringByKey(StringView("newline")));
-    sub_000000014040D1B0(&tLocal7, StrGetStringByKey(StringView("charavghit")));
+    sub_000000014040D1B0(&tLocal7, StrGetStringByKey(blz::string_view("newline")));
+    sub_000000014040D1B0(&tLocal7, StrGetStringByKey(blz::string_view("charavghit")));
     unsigned char nLocal18;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(pArg2, (void const*)(&tLocal7), (unsigned long long)sub_0000000140335370(&nLocal18));
     return pArg2;
@@ -1532,7 +1509,7 @@ void sub_0000000143F7E1A0(CharacterStatsPanel* pThis)
 bool sub_0000000143F7E390(Object_143F7E390* pArg1, ...)
 {
     void* pLocal1 = (void*)10;
-    return sub_0000000140334FE0((D2AssertSite*)g_0000000149C93DC8, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
+    return sub_0000000140334FE0((bcErrorRecord*)g_0000000149C93DC8, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
 }
 
 // 0x0000000143F7E5A0

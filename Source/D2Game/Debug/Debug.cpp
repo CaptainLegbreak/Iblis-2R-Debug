@@ -2,16 +2,12 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 38 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Game.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/DebugPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Buffer;
 struct Class_140BA3D00;
@@ -612,7 +608,7 @@ void* DEBUG_GetUnitFromTypeAndGUID(int nArg1, int nArg2)
 {
     void* ptGame = sub_0000000140B9AAF0();
 #line 92 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\Debug.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame");
+    BC_ASSERT(ptGame);
     if (!ptGame)
     {
         return 0;
@@ -626,7 +622,7 @@ void* sub_0000000140BC4D30(int nArg1)
 {
     D2GameStrc* ptGame = (D2GameStrc*)sub_0000000140B9AAF0();
 #line 106 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\Debug.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame");
+    BC_ASSERT(ptGame);
     void* pLocal3 = &ptGame->tActs;
     void* pLocal1 = ((Object_140BC4D30_1*)((Class_140BA3D00*)pLocal3)->operator[]((void*)(long long)nArg1))->p00;
     return pLocal1;
@@ -637,7 +633,7 @@ int sub_0000000140BC4DB0(int nArg1, int nArg2)
 {
     void* ptGame = sub_0000000140B9AAF0();
 #line 114 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\Debug.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame");
+    BC_ASSERT(ptGame);
     if (!ptGame)
     {
         return 0;
@@ -651,7 +647,7 @@ int sub_0000000140BC4E40()
 {
     void* ptGame = sub_0000000140B9AAF0();
 #line 126 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\Debug.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     if (!ptGame)
     {
         return 0;
@@ -664,7 +660,7 @@ int DEBUG_GetMonsterCount()
 {
     Object_140BC4EA0* ptGame = (Object_140BC4EA0*)sub_0000000140B9AAF0();
 #line 158 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\Debug.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     int nLocal1 = 0;
     for (int nLocal2 = 0; nLocal2 < 128; ++nLocal2)
     {
@@ -683,7 +679,7 @@ void* sub_0000000140BC4F70(unsigned char nArg1, int nArg2, int nArg3)
 {
     D2GameStrc* pLocal1 = (D2GameStrc*)sub_0000000140B9AAF0();
 #line 177 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\Debug.cpp"
-    D2_ASSERT_TEXT(nArg1 < (int)(long long)DataTablesGetNumActs(pLocal1->gameVersion), "bAct < DataTablesGetNumActs(ptGame->gameVersion)");
+    BC_ASSERT_TEXT(nArg1 < (int)(long long)DataTablesGetNumActs(pLocal1->gameVersion), "bAct < DataTablesGetNumActs(ptGame->gameVersion)");
     void* pLocal2 = &pLocal1->tActs;
     void* pLocal3 = sub_000000014090BC00((Object_14090BC00*)((Object_140BC4F70_1*)((Class_140BA3D00*)pLocal2)->operator[]((void*)(unsigned long long)(unsigned int)nArg1))->p00, nArg2, nArg3);
     return pLocal3;
@@ -1139,7 +1135,7 @@ void sub_0000000140BC6980(UNIT* pArg1)
     void* pLocal3 = DEBUG_GetUnitFromTypeAndGUID(nLocal2, nLocal1);
     void* ptGame = sub_0000000140B9AAF0();
 #line 701 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\Debug.cpp"
-    D2_ASSERT(ptGame != nullptr);
+    BC_ASSERT(ptGame != nullptr);
     Object_140BC6980 tLocal4;
     sub_0000000140339760(&tLocal4);
     sub_0000000140BC6EB0(pLocal3, &tLocal4);

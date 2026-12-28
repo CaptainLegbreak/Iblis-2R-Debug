@@ -6,27 +6,14 @@
 #include <new>
 #include "D2R/Records.h"
 #include "D2Game/Damage.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnRand.h"
 #include "intrin.h"
 #include "D2Game/UnitPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFY(expr) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_0000000140C2CEA0(&site, message); }() && (__debugbreak(), 0))))
 
-struct D2AssertSite;
 struct D2DamageInfoStrc;
 struct D2DamageStatTableStrc;
 struct D2DifficultyLevelsTxt;
@@ -150,7 +137,6 @@ struct Object_140C2EA40_2;
 struct Object_140C2EDF0;
 struct Object_140E770C0_1;
 struct Unit;
-struct VerifySite;
 struct sub_0000000140915D60_Owner;
 
 enum class Byte : unsigned char {};
@@ -940,15 +926,6 @@ struct Object_140C2EDF0
     unsigned char n00;                  // 0x00
     unsigned char n01;                  // 0x01
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000140915D60_Owner
 {
     int n00;                                // 0x00
@@ -1143,7 +1120,7 @@ int SUNITDMG_IsHitSuccessful(void* pArg1, void* pArg2, int nArg3, int nArg4)
 void SUNITDMG_AllocCombat(void* pArg1, UNIT* hAttacker, UNIT* hEnemy, D2DamageStrc* pArg4, unsigned char nArg5)
 {
 #line 3516 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
-    D2_ASSERT(hAttacker && hEnemy);
+    BC_ASSERT(hAttacker && hEnemy);
     if (!hAttacker || !hEnemy)
         return;
     int nLocal1 = UnitGetType(hAttacker);
@@ -1175,7 +1152,7 @@ bool Drain(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4, unsigned char
         return bLocal1;
     UNIT* ptAttacker = pArg2;
 #line 3030 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
-    D2_ASSERT(ptAttacker);
+    BC_ASSERT(ptAttacker);
     Object_140C1E780* pLocal2 = (*(Object_140C1E780**)&ptAttacker->p108);
     while (pLocal2)
     {
@@ -1664,7 +1641,7 @@ void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, 
             }
             void* hList = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pArg3), nLocal17);
 #line 2818 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
-            D2_ASSERT_TEXT(hList, "hList");
+            BC_ASSERT(hList);
             if (hList)
             {
                 int nLocal21 = STATLIST_GetStatValue(pArg1->gameVersion, (D2StatListStrc*)hList, 350, 0);
@@ -1879,7 +1856,7 @@ void SUNITDMG_CalculateTotalDamage(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hT
 void SUNITDMG_FillDamageValues(void* pArg1, UNIT* hAttacker, UNIT* hEnemy, Object_140C25E40* pArg4, int nArg5, unsigned char nArg6)
 {
 #line 996 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
-    D2_ASSERT(hAttacker && hEnemy);
+    BC_ASSERT(hAttacker && hEnemy);
     if (!hAttacker || !hEnemy)
         return;
     if (!nArg6)
@@ -2079,7 +2056,7 @@ void* SUNITDMG_GetDamageFromUnits(UNIT* pArg1, UNIT* pArg2)
         return nullptr;
     UNIT* ptAttacker = pArg1;
 #line 3135 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
-    D2_ASSERT(ptAttacker);
+    BC_ASSERT(ptAttacker);
     Object_140C22720* pLocal1 = (*(Object_140C22720**)&ptAttacker->p108);
     while (pLocal1)
     {
@@ -2161,7 +2138,7 @@ void SUNITDMG_FreeAttackerCombatList(void* pArg1, UNIT* pArg2)
 {
     UNIT* ptSrcUnit = pArg2;
 #line 2195 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
-    D2_ASSERT(ptSrcUnit);
+    BC_ASSERT(ptSrcUnit);
     Object_140C22C80_1* pLocal1 = (*(Object_140C22C80_1**)&ptSrcUnit->p108);
     if (!pLocal1)
         return;
@@ -2220,15 +2197,15 @@ int sub_0000000140C22F00(Object_140C22F00_1* pArg1, Object_140C22F00* pArg2)
         return 0;
     Object_140C22F00_1* ptSrcUnit = pArg1;
 #line 3165 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
-    D2_ASSERT(ptSrcUnit);
+    BC_ASSERT(ptSrcUnit);
     Object_140C22F00* ptDestUnit = pArg2;
 #line 3167 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
-    D2_ASSERT(ptDestUnit);
+    BC_ASSERT(ptDestUnit);
     Object_140C22F00_2* ptSrcList = ptSrcUnit->p108;
     if (!ptSrcList)
         return 0;
 #line 3173 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
-    D2_ASSERT(ptSrcList);
+    BC_ASSERT(ptSrcList);
     while (ptSrcList)
     {
         if (ptSrcList->n08 == ptSrcUnit->n00 && ptSrcList->n0C == ptSrcUnit->n08 && ptSrcList->n10 == ptDestUnit->n00 && ptSrcList->n14 == ptDestUnit->n08)
@@ -2901,7 +2878,7 @@ static void SUNITDMG_ApplyColdState(UNIT* pArg1, D2UnitStrc* pArg2, int nArg3)
     {
         Object_140C25410* ptDifficultyLevel = (Object_140C25410*)DATATBLS_GetDifficultyLevelsTxtRecord(pLocal2->gameVersion, pLocal2->bDifficultyLevel);
 #line 574 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
-        D2_ASSERT(ptDifficultyLevel->nMonsterColdDivisor);
+        BC_ASSERT(ptDifficultyLevel->nMonsterColdDivisor);
         if (ptDifficultyLevel->nMonsterColdDivisor != 0)
             nArg3 /= ptDifficultyLevel->nMonsterColdDivisor;
     }
@@ -3005,7 +2982,7 @@ static void SUNITDMG_ApplyFreezeState(UNIT* hAttacker, UNIT* hTarget, int nLengt
         const GameCreateInfo& gameCreateInfo = ((GameCreateInfo(*)(D2GameStrc*, UNIT*))sub_0000000140C99B60)(ptGame, hTarget);
         D2DifficultyLevelsTxt* ptDifficultyLevel = (D2DifficultyLevelsTxt*)DATATBLS_GetDifficultyLevelsTxtRecord(ptGame->gameVersion, gameCreateInfo.bDifficultyLevel);
 #line 740 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
-        D2_ASSERT(ptDifficultyLevel->nMonsterFreezeDivisor);
+        BC_ASSERT(ptDifficultyLevel->nMonsterFreezeDivisor);
         nLength /= ptDifficultyLevel->nMonsterFreezeDivisor;
     }
     int nExpireFrame = ptGame->nFrame + nLength;
@@ -3194,7 +3171,7 @@ static int sub_0000000140C263D0(D2DamageInfoStrc* pArg1, D2DamageStatTableStrc* 
         }
     }
 #line 1452 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
-    D2_ASSERT_MESSAGE(nMasteryPct == basePierceStat + sumOfMods, "Base Pierce Stat plus the sum of Pierce Stat modifers does not equal the attacker's current Pierce Stat.");
+    BC_ASSERT_MESSAGE(nMasteryPct == basePierceStat + sumOfMods, "nMasteryPct == basePierceStat + sumOfMods", sub_0000000140C2CEA0, "Base Pierce Stat plus the sum of Pierce Stat modifers does not equal the attacker's current Pierce Stat.");
     nArg3 -= basePierceStat + nLocal4;
     int nLocal9 = nArg3;
     sub_0000000140C2DFF0(&tLocal3);
@@ -3482,10 +3459,10 @@ static void SUNITDMG_AddCombatRecord(void* pArg1, UNIT* pArg2, UNIT* pArg3, D2Da
 {
     UNIT* ptSrcUnit = pArg2;
 #line 2283 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
-    D2_ASSERT(ptSrcUnit);
+    BC_ASSERT(ptSrcUnit);
     UNIT* ptDestUnit = pArg3;
 #line 2285 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
-    D2_ASSERT(ptDestUnit);
+    BC_ASSERT(ptDestUnit);
     if (UnitGetType(pArg3) == 2 && (ptDestUnit->dwClassId == 7 || ptDestUnit->dwClassId == 11))
         return;
     if (ptDestUnit->dwUnitType != 1 && ptDestUnit->dwUnitType != 0)
@@ -3701,7 +3678,7 @@ static void SUNITDMG_DamageItems(void* pArg1, UNIT* pArg2, UNIT* pArg3)
         return;
     Object_140C281F0 tLocal3 = {};
 #line 2980 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
-    D2_ASSERT(snDurBodyTblSize == 7);
+    BC_ASSERT(snDurBodyTblSize == 7);
     int nLocal4 = 0;
     for (int nLocal5 = 0; nLocal5 < snDurBodyTblSize; ++nLocal5)
     {
@@ -3783,7 +3760,7 @@ static void SUNITDMG_ApplyTargetDefenseModifiers(void* pArg1, UNIT* pArg2, int* 
 static int SUNITDMG_GetWieldedTypeStatMax(void* hUnit)
 {
 #line 3578 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
-    D2_ASSERT_TEXT(hUnit, "hUnit");
+    BC_ASSERT(hUnit);
     if (!hUnit)
     {
         return 0;
@@ -4100,7 +4077,7 @@ static void SUNITDMG_PartyCallback_ComputePartyExperience(void* pArg1, UNIT* pAr
             return;
     }
 #line 4258 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
-    D2_ASSERT(pnPartyExp->nMembers < MAX_PLAYERS_PER_GAME);
+    BC_ASSERT(pnPartyExp->nMembers < MAX_PLAYERS_PER_GAME);
     pnPartyExp->ap08[pnPartyExp->nMembers] = pArg2;
     int nLocal8 = StatsGetCurrentStat(pArg2, 12, 0);
     pnPartyExp->an48[pnPartyExp->nMembers] = nLocal8;

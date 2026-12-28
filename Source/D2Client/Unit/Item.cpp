@@ -3,45 +3,12 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2UI/UISystem.h"
 #include "D2Client/UnitPrivate.h"
 
-#define BC_VERIFY_VALUE(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001404DBE90(&site, message); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_VERIFY_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE_sub_0000000140608A10(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140608A10(&site, message); }() && (__debugbreak(), 0))))
-#define BC_VERIFIED(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 
-struct D2AssertSite;
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
@@ -157,7 +124,6 @@ struct Object_140A6C5F0_1;
 struct Object_140A6CA10;
 struct Object_140A70680;
 struct Object_140A74310;
-struct VerifySite;
 struct sub_0000000140355A80_Arg;
 struct sub_000000014035B680_Value;
 
@@ -980,15 +946,6 @@ struct Object_140656C00
     unsigned int n24;                       // 0x24
     int n28;                                // 0x28
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000140355A80_Arg
 {
     void* _unk0x00[36];
@@ -1173,7 +1130,7 @@ void ITEM_UpdateItemAnim(UNIT* pArg1)
 void sub_000000014064A740(UNIT* ptUnit)
 {
 #line 915 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-    D2_ASSERT(ptUnit);
+    BC_ASSERT(ptUnit);
     switch ((unsigned int)ptUnit->dwAnimMode)
     {
     case 5:
@@ -1279,7 +1236,7 @@ void sub_000000014064AC50(Object_14064AC50* pArg1)
     Object_14064AC50_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
 #line 1169 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-    if (!BC_VERIFY_VALUE(!pArg1->n08, "ptCmd->bUnitTOU == UNIT_PLAYER"))
+    if (!BC_VERIFY_TEXT(!pArg1->n08, "ptCmd->bUnitTOU == UNIT_PLAYER"))
     {
         return;
     }
@@ -1341,7 +1298,7 @@ void sub_000000014064AFF0(Object_14064AFF0* pArg1)
     Object_14064AFF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
 #line 1247 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-    if (!BC_VERIFY_VALUE(!pArg1->n08, "ptCmd->bUnitTOU == UNIT_PLAYER"))
+    if (!BC_VERIFY_TEXT(!pArg1->n08, "ptCmd->bUnitTOU == UNIT_PLAYER"))
     {
         return;
     }
@@ -1550,7 +1507,7 @@ void ITEM_HandleItemOnGround(Object_14064B9D0* pArg1)
         }
         case 0:
 #line 1084 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-            D2_ASSERT_TEXT_MESSAGE(false, "0", "[UnitItemPlaceItemGroundEx] This should never happen!\n");
+            BC_ASSERT_MESSAGE(false, "0", sub_00000001404DBE90, "[UnitItemPlaceItemGroundEx] This should never happen!\n");
             exit(-1);
         }
         CUNIT_RemoveClientSideUnit(pArg1->n04, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x43F);
@@ -2219,7 +2176,7 @@ void ITEM_HandleAutoUnequip(Object_14064DB60* pArg1)
         else
         {
 #line 2785 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-            BC_VERIFY_WITH(false, "0", "\"Unable to insert item in grid\"", sub_00000001406565B0, "Unable to insert item in grid");
+            BC_VERIFY_MESSAGE(false, "0", sub_00000001406565B0, "Unable to insert item in grid");
         }
         sub_0000000140652560(pLocal4, 1);
         sub_0000000140652D30(pLocal4, 0);
@@ -2362,11 +2319,6 @@ void ITEM_HandleGridItemToBody(Object_14064E490* pArg1)
     ITEM_ClearUninterruptableState((UNIT*)pLocal7);
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140558300(&site, message); }() && (__debugbreak(), 0))))
 // 0x000000014064E8E0
 void* ITEM_HandleBodyGridSwap(Object_14064E8E0* pArg1)
 {
@@ -2375,13 +2327,13 @@ void* ITEM_HandleBodyGridSwap(Object_14064E8E0* pArg1)
     unsigned char nLocal3 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : ((Object_14064E8E0_1*)GetGlobalInitParams())->n9CF;
     sub_0000000140A4B390(nLocal3, &pArg1->n0D, pLocal2, 0, &tLocal4);
 #line 3000 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-    if (!BC_VERIFY_VALUE(!pArg1->n08, "ptCmd->bUnitTOU == UNIT_PLAYER"))
+    if (!BC_VERIFY_TEXT(!pArg1->n08, "ptCmd->bUnitTOU == UNIT_PLAYER"))
     {
         return 0;
     }
     void* pLocal5 = UnitGetFromId(pArg1->n09, pArg1->n08);
 #line 3005 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-    if (!BC_VERIFY_VALUE(pLocal5, "hUnit"))
+    if (!BC_VERIFY_TEXT(pLocal5, "hUnit"))
     {
         return 0;
     }
@@ -2391,12 +2343,12 @@ void* ITEM_HandleBodyGridSwap(Object_14064E8E0* pArg1)
     pLocal7 || (_wassert(L"hInventory", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBC6), 0);
     void* pLocal1 = 0;
 #line 3019 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-    if (!BC_VERIFY_VALUE(!StatsGetState((UNIT*)pLocal5, 7), "!StatsGetState(hUnit, UNIT_STATE_PLAYERBODY)"))
+    if (!BC_VERIFY_TEXT(!StatsGetState((UNIT*)pLocal5, 7), "!StatsGetState(hUnit, UNIT_STATE_PLAYERBODY)"))
     {
         return 0;
     }
 #line 3024 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-    if (StatsGetState((UNIT*)pLocal5, 186) && !BC_VERIFY_VALUE(INVENTORYGetLinkUnitId((Object_140A70680*)UnitGetInventoryEx((UNIT*)pLocal5, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBD0)) == UnitGetIdEx((UNIT*)pLocal6, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBD0), "!StatsGetState(hUnit, UNIT_STATE_SHAREDSTASH) || INVENTORYGetLinkUnitId(UnitGetInventory(hUnit)) == UnitGetId(hCtrlUnit)"))
+    if (StatsGetState((UNIT*)pLocal5, 186) && !BC_VERIFY_TEXT(INVENTORYGetLinkUnitId((Object_140A70680*)UnitGetInventoryEx((UNIT*)pLocal5, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBD0)) == UnitGetIdEx((UNIT*)pLocal6, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBD0), "!StatsGetState(hUnit, UNIT_STATE_SHAREDSTASH) || INVENTORYGetLinkUnitId(UnitGetInventory(hUnit)) == UnitGetId(hCtrlUnit)"))
     {
         return 0;
     }
@@ -2428,13 +2380,13 @@ void* ITEM_HandleBodyGridSwap(Object_14064E8E0* pArg1)
             }
         }
 #line 3058 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-        if (!BC_VERIFY_VALUE(tLocal4.n10 != 255, "tInfo.bPage != INV_NO_PAGE"))
+        if (!BC_VERIFY_TEXT(tLocal4.n10 != 255, "tInfo.bPage != INV_NO_PAGE"))
         {
             return 0;
         }
         pLocal1 = ((void*(*)(unsigned char, Object_1406516E0*, Object_1406516E0_1*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal3, (Object_1406516E0*)pArg1, (Object_1406516E0_1*)(&tLocal4), 0, 0, 0, nLocal8);
 #line 3063 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-        if (BC_VERIFY_VALUE(pLocal1, "hNewItem = sUnitItemAddNewUnitEx(ver, ptCmd, &tInfo, 0, 0, FALSE, createAsClientUnitForTrade)"))
+        if (BC_VERIFY_TEXT(pLocal1, "hNewItem = sUnitItemAddNewUnitEx(ver, ptCmd, &tInfo, 0, 0, FALSE, createAsClientUnitForTrade)"))
         {
             ITEM_PlaceItemAt(tLocal4.n04, tLocal4.n06, tLocal4.n10, (UNIT*)pLocal5, (UNIT*)pLocal1);
             if (sub_0000000140A4A520(pLocal1, pLocal5))
@@ -2553,7 +2505,7 @@ void* ITEM_HandleBodyGridSwap(Object_14064E8E0* pArg1)
                         sub_0000000140650D80();
                         DebugTrace("Unable to insert item in belt at %d in %s.  Quitting game", 0xC5F, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp");
 #line 3170 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-                        D2_ASSERT_TEXT_MESSAGE(false, "0", "Unable to insert item in belt.  Quitting game");
+                        BC_ASSERT_MESSAGE(false, "0", sub_0000000140558300, "Unable to insert item in belt.  Quitting game");
                         exit(-1);
                     }
                     if (sub_0000000140A4A520(pLocal1, pLocal5))
@@ -2564,7 +2516,7 @@ void* ITEM_HandleBodyGridSwap(Object_14064E8E0* pArg1)
                 else
                 {
 #line 3179 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-                    D2_ASSERT_TEXT_MESSAGE_sub_0000000140608A10(false, "0", "[RECREATE ITEM BELT] Could not add to inventory!");
+                    BC_ASSERT_MESSAGE(false, "0", sub_0000000140608A10, "[RECREATE ITEM BELT] Could not add to inventory!");
                     exit(-1);
                 }
                 if (ITEMS_CheckIfFlagIsSet(tLocal4.n0C, 0x400))
@@ -2600,11 +2552,6 @@ void* ITEM_HandleBodyGridSwap(Object_14064E8E0* pArg1)
     }
     return pLocal1;
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001404DBE90(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x000000014064F6A0
 void sub_000000014064F6A0(Object_14064F6A0* pArg1)
@@ -2660,11 +2607,11 @@ void sub_000000014064FA50(Object_14064FA50* pArg1)
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     void* proxy = UnitGetFromId(pArg1->n09, pArg1->n08);
 #line 3422 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-    if (!BC_VERIFIED(proxy, "proxy"))
+    if (!BC_VERIFY(proxy))
         return;
     UNIT* hItem = (UNIT*)UnitGetFromId(pArg1->n04, 4);
 #line 3428 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-    if (!BC_VERIFIED(hItem, "hItem"))
+    if (!BC_VERIFY(hItem))
         return;
     int nLocal4 = UnitGetClassEx(hItem, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xD69);
     if (!sub_0000000140C6BCC0(proxy, nLocal4))
@@ -2681,7 +2628,7 @@ void sub_000000014064FC00(Object_14064FC00* pArg1)
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetFromId(pArg1->n09, pArg1->n08);
 #line 3455 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-    if (!BC_VERIFY_VALUE(pLocal4, "proxy"))
+    if (!BC_VERIFY_TEXT(pLocal4, "proxy"))
     {
         return;
     }
@@ -3848,7 +3795,7 @@ static void sub_0000000140653DF0(unsigned char nArg1, void* pArg2, int nArg3, vo
 bool sub_0000000140656970(Object_140656970* pArg1, ...)
 {
     void* pLocal1 = (void*)3;
-    return sub_0000000140334FE0((D2AssertSite*)g_0000000149971780, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
+    return sub_0000000140334FE0((bcErrorRecord*)g_0000000149971780, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140656710

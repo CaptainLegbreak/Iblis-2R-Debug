@@ -3,14 +3,10 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstdlib>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/UnitPrivate.h"
 
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_0000000140484C00(&site, message); }() && (__debugbreak(), 0))))
 
 struct Object_14065B480;
 struct Object_14065B480_1;
@@ -58,7 +54,7 @@ void sub_000000014065B130(UNIT* pArg1)
         break;
     default:
 #line 52 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitGfx.cpp"
-        D2_ASSERT_MESSAGE(0, "[UnitInitGFX] Invalid unit type!\n");
+        BC_ASSERT_MESSAGE(0, "0", sub_0000000140484C00, "[UnitInitGFX] Invalid unit type!\n");
         exit(-1);
     }
 }

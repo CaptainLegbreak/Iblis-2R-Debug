@@ -2,17 +2,13 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 57 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Game.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/PlayerPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct A16_tLocal25;
 struct D2CharStatsTxt;
@@ -698,11 +694,11 @@ static bool sub_0000000140BEE3A0(Object_140BEE3A0* pArg1);
 void sub_0000000140BE5510(void* pArg1, void* pArg2, int eEventType, int nArg4, int nArg5, int nArg6)
 {
 #line 2537 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-    D2_ASSERT(eEventType >= 0 && eEventType < snEventFunctions);
+    BC_ASSERT(eEventType >= 0 && eEventType < snEventFunctions);
     if (eEventType < 0 || eEventType >= 15)
         return;
 #line 2542 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-    D2_ASSERT_TEXT(g_0000000145D16700[eEventType], "scpfnEventFunctions[eEventType]");
+    BC_ASSERT_TEXT(g_0000000145D16700[eEventType], "scpfnEventFunctions[eEventType]");
     if (!g_0000000145D16700[eEventType])
         return;
     g_0000000145D16700[eEventType](pArg1, pArg2, nArg4, nArg5, nArg6);
@@ -712,7 +708,7 @@ void sub_0000000140BE5510(void* pArg1, void* pArg2, int eEventType, int nArg4, i
 int PLRMODE_ChangeModeToCoords(D2GameStrc* ptGame, void* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7, void* pArg8)
 {
 #line 2311 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame");
+    BC_ASSERT(ptGame);
     int nLocal1 = 0;
     if (pArg3)
     {
@@ -752,7 +748,7 @@ int PLRMODE_ChangeModeToCoords(D2GameStrc* ptGame, void* pArg2, void* pArg3, int
 int sub_0000000140BE5800(D2GameStrc* ptGame, void* pArg2, void* pArg3, int nArg4, void* pArg5, void* pArg6, int nArg7, void* pArg8)
 {
 #line 2359 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame");
+    BC_ASSERT(ptGame);
     int nLocal1 = 0;
     unsigned char nLocal2 = 0;
     bool nLocal3 = 0;
@@ -921,23 +917,23 @@ void* sub_0000000140BE5D50(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4,
         sub_0000000140BBFFF0(&displaced);
     }
 #line 838 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-    D2_ASSERT_TEXT(displaced, "displaced");
+    BC_ASSERT(displaced);
     unsigned char success = (unsigned char)ITEMMODE_MoveItems((UNIT*)pArg2, 0, (D2ItemPlaceStrc*)((D2ItemSpotStrc*)(&tLocal2)), 0, (int*)(&tLocal8), 0, nLocal6, 1);
     if (false)
     {
         sub_0000000140BBFFF0(&success);
     }
 #line 842 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-    D2_ASSERT_TEXT(success, "success");
+    BC_ASSERT(success);
     void* hDeadBody = 0;
     if ((unsigned int)sub_0000000140A70BE0(UNITS_GetInventory((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 845)) < 16)
     {
         hRoom = COLLISION_GetRoomBySubTileCoordinates((ROOM*)hRoom, nArg3, nArg4);
 #line 848 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-        D2_ASSERT_TEXT(hRoom, "hRoom");
+        BC_ASSERT(hRoom);
         hDeadBody = sub_0000000140C98E50(0, UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 849), nArg3, nArg4, pArg1, (UNIT*)hRoom, 1, 17, 0, 0);
 #line 850 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-        D2_ASSERT_TEXT(hDeadBody, "hDeadBody");
+        BC_ASSERT(hDeadBody);
         void* pLocal36 = UnitGetClient((UNIT*)pArg2);
         UNITS_SetUnitFlag04((UNIT*)hDeadBody, 0);
         UnitSetClient((UNIT*)hDeadBody, pLocal36);
@@ -964,7 +960,7 @@ void* sub_0000000140BE5D50(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4,
             sub_0000000140BBFFF0(&added);
         }
 #line 872 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-        D2_ASSERT_TEXT(added, "added");
+        BC_ASSERT(added);
     }
     else
     {
@@ -1077,7 +1073,7 @@ void* sub_0000000140BE5D50(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4,
             nLocal78 = nLocal81 - nLocal80;
             nLocal77 -= nLocal78;
 #line 957 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-            D2_ASSERT_TEXT(nLocal77 >= 0, "nGoldBody >= 0");
+            BC_ASSERT_TEXT(nLocal77 >= 0, "nGoldBody >= 0");
         }
         sub_0000000140BC3240((UNIT*)pArg2, 15, nLocal77);
         StatsSetCurrentStat((UNIT*)pArg2, 14, nLocal78);
@@ -1237,7 +1233,7 @@ void* sub_0000000140BE7000(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
         sub_0000000140BBFFF0(&success);
     }
 #line 1164 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-    D2_ASSERT_TEXT(success, "success");
+    BC_ASSERT(success);
     Object_140BE7000_14 tLocal67;
     tLocal67 = sub_0000000140BEDE40(&pArg2, &pArg3);
     void* pLocal68 = pLocal32;
@@ -1386,7 +1382,7 @@ int PLRMODE_IsEndAnimDue(D2GameStrc* pArg1, void* pArg2)
 static int sub_0000000140BE8010(void* pArg1, UNIT* hPlayer, int nArg3, unsigned char nArg4)
 {
 #line 67 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-    D2_ASSERT(!StatsGetState(hPlayer, UNIT_STATE_UNINTERRUPTABLE));
+    BC_ASSERT(!StatsGetState(hPlayer, UNIT_STATE_UNINTERRUPTABLE));
     switch (nArg3)
     {
     case 0:
@@ -1598,7 +1594,7 @@ int PLRMODE_ModeCheck_Death(void* pArg1, void* pArg2, int nArg3, int nArg4)
 static void PLRMODE_StartMovement(D2GameStrc* ptGame, UNIT* pArg2, int nArg3)
 {
 #line 443 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     D2DynamicPathStrc* pLocal1 = UnitGetPath(pArg2);
     ROOM* pLocal2;
     switch (nArg3)
@@ -1636,7 +1632,7 @@ static void PLRMODE_StartMovement(D2GameStrc* ptGame, UNIT* pArg2, int nArg3)
 void sub_0000000140BE8A00(void* ptGame, UNIT* pArg2, int nArg3, void* pArg4)
 {
 #line 499 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     D2DynamicPathStrc* pLocal1 = UnitGetPath(pArg2);
     if (nArg3 == 19 && UnitGetMode((UNIT const*)pArg2) == 19)
         return;
@@ -1656,7 +1652,7 @@ void sub_0000000140BE8A00(void* ptGame, UNIT* pArg2, int nArg3, void* pArg4)
 void sub_0000000140BE8B00(void* ptGame, void* pArg2, int nArg3, unsigned int nArg4, unsigned int nArg5)
 {
 #line 528 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame");
+    BC_ASSERT(ptGame);
     void* pLocal1 = UnitGetPath((UNIT*)pArg2);
     PATH_SetTargetPos(pLocal1, nArg4, nArg5);
     PATH_ResetToPreviousType((D2DynamicPathStrc*)pLocal1);
@@ -1667,7 +1663,7 @@ void sub_0000000140BE8B00(void* ptGame, void* pArg2, int nArg3, unsigned int nAr
 void sub_0000000140BE8BA0(void* ptGame, void* pArg2, int nArg3, void* pArg4, float fArg5, unsigned short nArg6, unsigned short nArg7)
 {
 #line 541 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame");
+    BC_ASSERT(ptGame);
     Object_140BE8BA0 tLocal1;
     tLocal1.n00 = nArg6;
     tLocal1.n02 = nArg7;
@@ -1712,7 +1708,7 @@ static int PLRMODE_DrainRunStamina(Object_140BE8E40* pArg1, UNIT* hPlayer)
     if (g_0000000149E9FCD0)
         return 1;
 #line 608 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-    D2_ASSERT(hPlayer);
+    BC_ASSERT(hPlayer);
     if (!hPlayer)
         return 0;
     if (DungeonTestRoomTown((Room*)UnitGetRoom(hPlayer)))
@@ -1826,7 +1822,7 @@ void SUNITDMG_DropCorpseGold(void* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
         {
             UNIT* pLocal4 = tLocal2.ap00[nLocal3];
 #line 760 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-            D2_ASSERT_TEXT(ITEMSGetType(pLocal4) == 4, "ITEMSGetType(hGold) == ITEMTYPE_GOLD");
+            BC_ASSERT_TEXT(ITEMSGetType(pLocal4) == 4, "ITEMSGetType(hGold) == ITEMTYPE_GOLD");
             ItemSetOwnerGUID(pLocal4, UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 761));
             UNITS_StoreOwner(pLocal4, pArg2);
         }
@@ -1912,7 +1908,7 @@ static void PLRMODE_StartXY_Dead(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int 
 void PLRMODE_StartXY_Block(void* pArg1, void* hPlayer, int nArg3, int nArg4)
 {
 #line 1330 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-    D2_ASSERT_TEXT(hPlayer, "hPlayer");
+    BC_ASSERT(hPlayer);
     SUNIT_SetCombatMode((D2GameStrc*)pArg1, hPlayer, nArg3);
     SUNIT_InitializeAnimation((UNIT*)hPlayer);
     UNITS_SetUsedSkill((UNIT*)hPlayer, 0, -1);
@@ -1938,7 +1934,7 @@ int PLRMODE_StartID_AttackCastThrowKickSpecialSequence(D2GameStrc* pArg1, UNIT* 
 {
     SUNIT_SetCombatMode(pArg1, pArg2, nArg3);
 #line 1447 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-    D2_ASSERT(hTarget);
+    BC_ASSERT(hTarget);
     UNITS_SetTargetUnitForDynamicUnit(pArg2, hTarget);
     SUNIT_InitializeAnimation(pArg2);
     D2GAME_DeletePlayerPerFrameEvents(pArg1, pArg2);
@@ -1992,7 +1988,7 @@ static void sRestoreWeapon(void* pArg1, void* pArg2, void* pArg3)
     ((void(*)(void*, void*, void*, int, int, int, int, int, int))sub_0000000140DD98E0)(pArg1, pArg2, pArg3, nLocal4, 16, tLocal5.n00, tLocal5.n04, tLocal5.n0C, tLocal5.n08);
     unsigned char success = (unsigned char)((bool(*)(void*, void*, void*, void*, void*, void*, void*, unsigned char))ITEMMODE_MoveItems)(pArg2, 0, &tLocal5, 0, &nLocal6, 0, (void*)1, 0);
 #line 1493 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-    D2_ASSERT_TEXT(success, "success");
+    BC_ASSERT(success);
     if (false)
     {
         sub_0000000140BBFFF0(&success);
@@ -2278,7 +2274,7 @@ void sub_0000000140BEAAC0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nA
 {
     int nLocal1 = UnitGetMode((UNIT const*)pArg2);
 #line 2096 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-    D2_ASSERT_TEXT(((long long*)g_00000001499C4360)[UnitGetMode((UNIT const*)pArg2)], "sgpfnDoMode[UnitGetMode(hPlayer)]");
+    BC_ASSERT_TEXT(((long long*)g_00000001499C4360)[UnitGetMode((UNIT const*)pArg2)], "sgpfnDoMode[UnitGetMode(hPlayer)]");
     if (!((long long*)g_00000001499C4360)[UnitGetMode((UNIT const*)pArg2)])
     {
         return;
@@ -2345,7 +2341,7 @@ static void sub_0000000140BEC3C0(Object_140BEC3C0_1* pArg1, Object_140BEC3C0_2* 
     }
     default:
 #line 1176 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-        D2_ASSERT_TEXT(false, "false");
+        BC_ASSERT(false);
     }
     void* pLocal4 = pArg1->p08->p00;
     void* pLocal5 = SUNIT_GetGameFromUnit((UNIT*)pArg1->p08->p00);
@@ -2391,7 +2387,7 @@ static void sub_0000000140BEC5E0(Object_140BEC5E0_1* pArg1, void* pArg2)
         if (0)
             sub_0000000140BBFFF0(&success);
 #line 1149 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-        D2_ASSERT(success);
+        BC_ASSERT(success);
         return;
     }
     pArg1->p20[*pArg1->p28] = *pLocal5;
@@ -2459,7 +2455,7 @@ void sub_0000000140BECB00(Object_140BECB00_4* pArg1, Object_140BECB00* pArg2)
             sub_0000000140BBFFF0(&success);
         }
 #line 1081 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-        D2_ASSERT_TEXT(success, "success");
+        BC_ASSERT(success);
         return;
     }
     ((int*)pArg1->p20)[pArg1->p28->n00] = pLocal5->n00;
@@ -2499,7 +2495,7 @@ void sub_0000000140BED050(Object_140BED050_1* pArg1, void* pArg2)
         if (0)
             sub_0000000140BBFFF0(&success);
 #line 1116 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-        D2_ASSERT(success);
+        BC_ASSERT(success);
         return;
     }
     pArg1->p20[*pArg1->p28] = *pLocal5;

@@ -4,13 +4,9 @@
 // iblis: std:c++17
 #include <cstring>
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/SoundPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Array_140429660;
 struct Buffer;
@@ -999,7 +995,7 @@ void sub_0000000140421F20(int nArg1, void* pArg2, long long nArg3)
     else
         bcStrCat(pArg2, (void*)nArg3, (void*)"/SFX/");
 #line 923 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundHdr.cpp"
-    D2_ASSERT_TEXT(strlen((const char*)pArg2) + strlen((const char*)(&pLocal1->n32)) < nArg3, "bcStrLen(szFilename) + bcStrLen(ptHeader->szFilename) < bufferSize");
+    BC_ASSERT_TEXT(strlen((const char*)pArg2) + strlen((const char*)(&pLocal1->n32)) < nArg3, "bcStrLen(szFilename) + bcStrLen(ptHeader->szFilename) < bufferSize");
     bcStrCat(pArg2, (void*)nArg3, &pLocal1->n32);
     ((void(*)(void*, void*, void*))bcNormalizePath)(pArg2, (void*)nArg3, pArg2);
 }
@@ -1360,7 +1356,7 @@ int sub_0000000140424150(void* pArg1, Object_140427D90* pArg2, Object_140424150*
     int nLocal1 = pArg3->n00;
     int nLocal2 = pArg3->n04;
 #line 483 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\random.h"
-    D2_ASSERT_TEXT((unsigned int)(nLocal2 - nLocal1) <= -1, "URNG::max_val - URNG::min_val >= b - a");
+    BC_ASSERT_TEXT((unsigned int)(nLocal2 - nLocal1) <= -1, "URNG::max_val - URNG::min_val >= b - a");
     int nLocal3 = nLocal2 - nLocal1 + 1;
     unsigned int nLocal4 = 0;
     if (nLocal3 != 1)
@@ -1378,7 +1374,7 @@ void* sub_0000000140424280(void* pArg1, Object_140427D90* pArg2, Object_14042428
     long long nLocal1 = pArg3->n00;
     long long nLocal2 = pArg3->n08;
 #line 483 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\random.h"
-    D2_ASSERT_TEXT((unsigned long long)(nLocal2 - nLocal1) <= 0xFFFFFFFF, "URNG::max_val - URNG::min_val >= b - a");
+    BC_ASSERT_TEXT((unsigned long long)(nLocal2 - nLocal1) <= 0xFFFFFFFF, "URNG::max_val - URNG::min_val >= b - a");
     long long nLocal3 = nLocal2 - nLocal1 + 1;
     unsigned long long nLocal4 = 0;
     if (nLocal3 != 1)
@@ -1584,7 +1580,7 @@ void* sub_0000000140426C30(Object_140426C30* pArg1, int a, int b)
     pArg1->n00 = a;
     pArg1->n04 = b;
 #line 445 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\random.h"
-    D2_ASSERT(a <= b);
+    BC_ASSERT(a <= b);
     return pArg1;
 }
 
@@ -1594,7 +1590,7 @@ void* sub_0000000140426CB0(Object_140426CB0* pArg1, void* pArg2, void* pArg3)
     pArg1->p00 = pArg2;
     pArg1->p08 = pArg3;
 #line 445 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\random.h"
-    D2_ASSERT_TEXT(pArg2 <= pArg3, "a <= b");
+    BC_ASSERT_TEXT(pArg2 <= pArg3, "a <= b");
     return pArg1;
 }
 

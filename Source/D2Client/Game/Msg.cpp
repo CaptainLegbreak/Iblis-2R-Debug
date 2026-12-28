@@ -4,21 +4,12 @@
 // iblis: std:c++17
 #include <cstring>
 #include <intrin.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2R/Records.h"
 #include "D2Client/GamePrivate.h"
 
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
-struct D2AssertSite;
 struct Entry_140482AE0;
 struct Frame_140483BF0_1;
 struct Interface_140482E50;
@@ -141,7 +132,6 @@ struct Object_141999910;
 struct Object_1419D0A00;
 struct Object_142A47E70;
 struct Registry_1409A3300;
-struct VerifySite;
 struct sub_0000000140388900_UniquePtr;
 struct sub_0000000140481B90_Message;
 struct sub_0000000140481BD0_Packet;
@@ -963,15 +953,6 @@ struct Object_1404863D0
     void* p00;                          // 0x00
     unsigned long long n08;             // 0x08
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000140388900_UniquePtr
 {
     void* operator->();   // 0x0000000140388900
@@ -1049,7 +1030,7 @@ extern "C" int memcmp(const void*, const void*, unsigned long long);
 void sub_0000000140481A40(Object_140481A40* pArg1)
 {
 #line 488 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Msg.cpp"
-    BC_VERIFY_WITH(pArg1->n00 == ((int(*)(const Made_1403837F0&))sub_0000000140381860)(Made_1403837F0(43)), "tCmd.command == ANTICHEAT_PROTECTED_CONSTANT(CCMD_TRADEOFFER)", "\"Are you using the right overload?\"", sub_0000000140484C00, "Are you using the right overload?");
+    BC_VERIFY_MESSAGE(pArg1->n00 == ((int(*)(const Made_1403837F0&))sub_0000000140381860)(Made_1403837F0(43)), "tCmd.command == ANTICHEAT_PROTECTED_CONSTANT(CCMD_TRADEOFFER)", sub_0000000140484C00, "Are you using the right overload?");
     int nLocal1 = (int)((unsigned long long)(unsigned int)pArg1->n01 + 3);
     sub_0000000140484050((unsigned char*)pArg1, nLocal1);
 }
@@ -1058,7 +1039,7 @@ void sub_0000000140481A40(Object_140481A40* pArg1)
 void sub_0000000140481AD0(Object_140481AD0* pArg1)
 {
 #line 504 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Msg.cpp"
-    BC_VERIFY_WITH(pArg1->n00 == ((int(*)(const Made_1403837F0&))sub_0000000140381860)(Made_1403837F0(44)), "tCmd.command == ANTICHEAT_PROTECTED_CONSTANT(CCMD_TRADESETTING)", "\"Are you using the right overload?\"", sub_0000000140484C00, "Are you using the right overload?");
+    BC_VERIFY_MESSAGE(pArg1->n00 == ((int(*)(const Made_1403837F0&))sub_0000000140381860)(Made_1403837F0(44)), "tCmd.command == ANTICHEAT_PROTECTED_CONSTANT(CCMD_TRADESETTING)", sub_0000000140484C00, "Are you using the right overload?");
     int nLocal1 = (int)((unsigned long long)(unsigned int)pArg1->n01 + 3);
     sub_0000000140484050((unsigned char*)pArg1, nLocal1);
 }

@@ -5,7 +5,7 @@
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Game/MonsterPrivate.h"
 
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -195,11 +195,11 @@ void MONSTERAI_AssignHireling(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hMerc, un
 void MONSTERAI_UpdateMercStatsAndSkills(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hMerc, int nNewLevel)
 {
 #line 253 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterAI.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
 #line 254 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterAI.cpp"
-    D2_ASSERT(hPlayer);
+    BC_ASSERT(hPlayer);
 #line 255 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterAI.cpp"
-    D2_ASSERT(UnitGetType(hPlayer) == UNIT_PLAYER);
+    BC_ASSERT(UnitGetType(hPlayer) == UNIT_PLAYER);
     UNIT* hUnit;
     if (hMerc)
         hUnit = hMerc;
@@ -274,11 +274,11 @@ void MONSTERAI_UpdateMercStatsAndSkills(D2GameStrc* ptGame, UNIT* hPlayer, UNIT*
         if (ptMercStats->nSkill[i] <= 0)
             break;
 #line 366 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterAI.cpp"
-        D2_ASSERT(ptMercStats->nSkill[i] < DataTablesGetNumSkills(ptGame->gameVersion));
+        BC_ASSERT(ptMercStats->nSkill[i] < DataTablesGetNumSkills(ptGame->gameVersion));
         if (ptMercStats->nSkill[i] >= DataTablesGetNumSkills(ptGame->gameVersion))
             break;
 #line 371 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterAI.cpp"
-        D2_ASSERT(ptMercStats->bSkillMode[i] < NUM_MONSTERMODES);
+        BC_ASSERT(ptMercStats->bSkillMode[i] < NUM_MONSTERMODES);
         if (ptMercStats->bSkillMode[i] >= NUM_MONSTERMODES)
             break;
         int nSkillId = ptMercStats->nSkill[i];
@@ -482,7 +482,7 @@ void MONSTERAI_ClearTargetOverride(UNIT* hUnit)
 static int sub_0000000140E08230(UNIT* hMonster)
 {
 #line 395 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterAI.cpp"
-    D2_ASSERT(hMonster && UnitGetType(hMonster) == UNIT_MONSTER);
+    BC_ASSERT(hMonster && UnitGetType(hMonster) == UNIT_MONSTER);
     if (!hMonster || UnitGetType(hMonster) != 1)
         return 0;
     int nLocal1 = UnitGetClassEx(hMonster, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterAI.cpp"), 400);

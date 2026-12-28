@@ -9,7 +9,7 @@
 #include "D2Common/CmnAccess.h"
 #include "D2UI/UISystem.h"
 #include "D2R/Records.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/UIPrivate.h"
 
 
@@ -1085,7 +1085,7 @@ void sub_00000001405F82F0(Object_1405F82F0_5* pArg1)
             }
             else
             {
-                pLocal8 = StrGetStringByKey(StringView((const char*)(&pLocal12->n42)));
+                pLocal8 = StrGetStringByKey(blz::string_view((const char*)(&pLocal12->n42)));
             }
             break;
         }
@@ -1194,7 +1194,7 @@ void sub_00000001405F82F0(Object_1405F82F0_5* pArg1)
         break;
     }
     case 17:
-        sub_00000001406003C0(*(char(*)[0x132])aLocal7, "%s", StrGetStringByKey(StringView("DiabloCloneItemSold")));
+        sub_00000001406003C0(*(char(*)[0x132])aLocal7, "%s", StrGetStringByKey(blz::string_view("DiabloCloneItemSold")));
         break;
     case 18:
     {
@@ -2143,7 +2143,7 @@ void sub_00000001405FBA40(Object_1405FBA40_1* pArg1, int nArg2, int nArg3)
     {
         if (nLocal6 > 0)
         {
-            sub_000000014033E7C0(&tName, 0, StrGetStringByKey(StringView("newline")));
+            sub_000000014033E7C0(&tName, 0, StrGetStringByKey(blz::string_view("newline")));
         }
         sub_000000014033E7C0(&tName, 0, pLocal3->p00);
         pLocal3 = (Object_1405FBA40_4*)pLocal3->p08;

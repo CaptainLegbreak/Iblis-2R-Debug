@@ -9,36 +9,11 @@
 #include <intrin.h>
 #include <cmath>
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/PathPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define BC_ASSERT_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_ASSERT_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_VERIFIED(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 #define PATH_MISSILE_MASK 0x40000
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
-struct D2AssertSite;
 struct D2Coord;
 struct D2CoordinateStrc;
 struct D2DirectionStrc;
@@ -224,7 +199,6 @@ struct PathTrail;
 struct Room;
 struct Room_140263330;
 struct Vec2;
-struct VerifySite;
 struct Wide;
 
 typedef struct Object_1409E8A80 Object_1409E8A80;
@@ -1720,15 +1694,6 @@ struct PathTrail
     unsigned short nCount = 0;          // 0x00
     PathBlockCC t02 = {};               // 0x02
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct alignas(8) Wide { Vec2 v; };
 
 extern const D2Vector g_0000000145CD1AC8;   // 0x0000000145CD1AC8
@@ -2689,7 +2654,7 @@ void sub_00000001409E98A0(Object_1409E98A0* pArg1, float fArg2)
     else
         pLocal1->f80 = sub_00000001409F3640(pLocal1->f80 + fLocal2, 0.0f, 64.0f);
 #line 1861 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Path.cpp"
-    D2_ASSERT_TEXT((unsigned char)(int)pLocal1->f80 >= 0 && (unsigned char)(int)pLocal1->f80 < 64, "static_cast<BYTE>(ptPath->rDir) >= 0 && static_cast<BYTE>(ptPath->rDir) < PATH_NUM_DIRECTIONS");
+    BC_ASSERT_TEXT((unsigned char)(int)pLocal1->f80 >= 0 && (unsigned char)(int)pLocal1->f80 < 64, "static_cast<BYTE>(ptPath->rDir) >= 0 && static_cast<BYTE>(ptPath->rDir) < PATH_NUM_DIRECTIONS");
 }
 
 // 0x00000001409E9A00
@@ -3227,7 +3192,7 @@ void* sub_00000001409EAE10(void* pArg1)
 {
     Object_1409EAE10* ptPath = (Object_1409EAE10*)pArg1;
 #line 3184 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Path.cpp"
-    D2_ASSERT_TEXT(ptPath, "ptPath");
+    BC_ASSERT(ptPath);
     return &ptPath->n22C;
 }
 
@@ -3236,7 +3201,7 @@ float sub_00000001409EAE70(void* pArg1)
 {
     Object_1409EAE70* ptPath = (Object_1409EAE70*)pArg1;
 #line 3191 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Path.cpp"
-    D2_ASSERT_TEXT(ptPath, "ptPath");
+    BC_ASSERT(ptPath);
     return ptPath->f234;
 }
 
@@ -3245,7 +3210,7 @@ void sub_00000001409EAED0(D2DynamicPathStrc* pArg1, Object_140508DE0* pArg2, flo
 {
     D2DynamicPathStrc_inEAED0* ptPath = ((D2DynamicPathStrc_inEAED0*)pArg1);
 #line 3198 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Path.cpp"
-    D2_ASSERT(ptPath);
+    BC_ASSERT(ptPath);
     if (fArg3 != 0.0f && (ptPath->f234 == 0.0f || ptPath->f234 - fArg3 > 0.2f && 0.0f > sub_0000000140508DE0(pArg2, (Object_140508DE0_1*)(&ptPath->p22C))))
     {
         void* pLocal1;
@@ -3963,7 +3928,7 @@ static int sub_00000001409EE480(D2PathInfoStrc* ptInfo)
 {
     D2PathStrc* ptPath = ptInfo->ptPath;
 #line 630 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Path.cpp"
-    BC_VERIFIED(!(ptPath->dwFlags & PATH_MISSILE_MASK), "!(ptPath->dwFlags & PATH_MISSILE_MASK)", "");
+    BC_VERIFY(!(ptPath->dwFlags & PATH_MISSILE_MASK));
     unsigned short nStartX = ptInfo->tStart.nX;
     unsigned short nStartY = ptInfo->tStart.nY;
     unsigned short nTargetX = ptInfo->tTarget.nX;
@@ -4063,7 +4028,7 @@ static int sub_00000001409EEA80(D2DynamicPathStrc* pArg1, void* pArg2)
         return pArg1->n34;
     default:
 #line 939 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Path.cpp"
-        BC_VERIFY_WITH(false, "0", "\"Not a missile path!\"", sub_00000001409F1900, "Not a missile path!");
+        BC_VERIFY_MESSAGE(false, "0", sub_00000001409F1900, "Not a missile path!");
         pArg1->n48 &= 0xFFFFFFDF;
         return 0;
     }
@@ -4334,7 +4299,7 @@ int sub_00000001409F1FB0(unsigned short nArg1)
 {
     int nLocal1 = nArg1;
 #line 22 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\NarrowCast.h"
-    D2_ASSERT_TEXT((unsigned short)nLocal1 == nArg1 && sub_00000001409F20D0(&nLocal1) == ((int(*)(void*))sub_00000001403A6760)(&nArg1), "t_sourceType(result) == val && signof(result) == signof(val)");
+    BC_ASSERT_TEXT((unsigned short)nLocal1 == nArg1 && sub_00000001409F20D0(&nLocal1) == ((int(*)(void*))sub_00000001403A6760)(&nArg1), "t_sourceType(result) == val && signof(result) == signof(val)");
     return nLocal1;
 }
 

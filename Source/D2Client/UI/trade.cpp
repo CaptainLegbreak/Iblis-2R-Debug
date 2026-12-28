@@ -5,20 +5,12 @@
 #include <cstring>
 #include <new>
 #include "D2UI/UISystem.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
 #include "D2Client/UIPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 
 struct Array_1406B1880;
 struct Array_1406B1910;
@@ -236,7 +228,6 @@ struct Object_1419F3AF0;
 struct Object_1419F3B90;
 struct PropertyStore;
 struct Vector_1406AF080;
-struct VerifySite;
 
 enum class Byte : unsigned char {};
 
@@ -1353,15 +1344,6 @@ struct Vector_1406AF080
     Element_1406AF080& operator[](unsigned long long);   // 0x00000001406AF080
     void* _unk0x00[1];
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 extern int g_0000000149E89D48;   // 0x0000000149E89D48
 extern char g_0000000149E89C98[];   // 0x0000000149E89C98
@@ -1620,7 +1602,7 @@ void sub_00000001406A4DA0()
     if (!sub_00000001406A8360())
     {
 #line 1988 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-        D2_ASSERT_TEXT(!sub_00000001406B36A0(g_0000000149E89C98), "sgSnapShotInvLocs.size() == 0");
+        BC_ASSERT_TEXT(!sub_00000001406B36A0(g_0000000149E89C98), "sgSnapShotInvLocs.size() == 0");
         sub_00000001406A9820();
     }
 }
@@ -1780,7 +1762,7 @@ void sub_00000001406A5210(Object_1406A5210* pArg1)
 void sub_00000001406A52D0(void* pArg1)
 {
 #line 2038 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-    D2_ASSERT(false);
+    BC_ASSERT(false);
 }
 
 // 0x00000001406A5320
@@ -1850,7 +1832,7 @@ void sub_00000001406A54C0(Object_1406A7C30* pArg1)
     LogWrite((void*)((char const*)"\"trade.cpp\""), 3, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"), 0x602, (void*)((char const*)"ClientTradeEventComplete"));
     UNIT* pLocal1 = (UNIT*)UnitGetFromId(sub_00000001406A7B00(), 0);
 #line 1542 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-    D2_ASSERT_TEXT(UnitGetControl(UnitGetControlIndex()) == pLocal1, "UnitGetControl() == playerUnit");
+    BC_ASSERT_TEXT(UnitGetControl(UnitGetControlIndex()) == pLocal1, "UnitGetControl() == playerUnit");
     sub_00000001406AA590(pLocal1);
     g_0000000149E89D48 = 0;
     sub_00000001406B1F70(g_0000000149E89D18);
@@ -1922,7 +1904,7 @@ void sub_00000001406A5890()
 {
     void* hPlayer = UnitGetControl(UnitGetControlIndex());
 #line 1384 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-    D2_ASSERT_TEXT(hPlayer, "hPlayer");
+    BC_ASSERT(hPlayer);
     sub_00000001406B20D0(g_0000000149E89C98);
     sub_00000001406AA3F0(hPlayer, g_0000000149E89C98);
 }
@@ -2002,7 +1984,7 @@ bool sub_00000001406A5C40()
 static void sub_00000001406A5C70()
 {
 #line 1897 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-    D2_ASSERT(!sghDialogWaitingForOther);
+    BC_ASSERT(!sghDialogWaitingForOther);
     if (sub_0000000140336790())
         sghDialogWaitingForOther = sub_000000014069F320((void*)sub_00000001406AADF0, (void*)sub_00000001406AADF0, 1);
     else if (UISystem::GetRenderingToHD())
@@ -2479,7 +2461,7 @@ static bool sub_00000001406A7C80()
 static bool sub_00000001406A7D90(void* pArg1, void* pArg2)
 {
 #line 574 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-    D2_ASSERT_TEXT(g_0000000149E89CB8, "sTradeState.nActiveTradeId != 0");
+    BC_ASSERT_TEXT(g_0000000149E89CB8, "sTradeState.nActiveTradeId != 0");
     unsigned char nLocal1 = 0;
     void* pLocal2 = (void*)30;
     unsigned long long nLocal3 = 0;
@@ -2517,7 +2499,7 @@ static bool sub_00000001406A7D90(void* pArg1, void* pArg2)
 static unsigned char sub_00000001406A7FE0(void* pArg1, void* pArg2)
 {
 #line 617 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-    D2_ASSERT_TEXT(g_0000000149E89CB8, "sTradeState.nActiveTradeId != 0");
+    BC_ASSERT_TEXT(g_0000000149E89CB8, "sTradeState.nActiveTradeId != 0");
     void* pLocal1 = (void*)14;
     if (sub_00000001406B36C0(pArg1) > (void*)255)
     {
@@ -2685,7 +2667,7 @@ static void sub_00000001406A88D0()
 {
     LogWrite((void*)((char const*)"\"trade.cpp\""), 3, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"), 781, (void*)((char const*)"TradeNet::RejectInitialRequest"));
 #line 782 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-    D2_ASSERT_TEXT(g_0000000149E89CB0 != 0, "sTradeState.nPendingTradeId != 0");
+    BC_ASSERT_TEXT(g_0000000149E89CB0 != 0, "sTradeState.nPendingTradeId != 0");
     sub_00000001406A87E0(g_0000000149E89CB0);
 }
 
@@ -2829,9 +2811,9 @@ static void sub_00000001406A9220()
     UISystem::Broadcast(sub_0000000140390D80(pLocal1, (void*)"FriendsListPanel"));
     sub_0000000140356B90((Object_140356B90*)(&tLocal2));
 #line 948 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-    D2_ASSERT_TEXT(!sub_00000001404032B0(22), "!UIVisible(UI::Trade)");
+    BC_ASSERT_TEXT(!sub_00000001404032B0(22), "!UIVisible(UI::Trade)");
 #line 949 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-    D2_ASSERT_TEXT(UICanShow(22), "UICanShow(UI::Trade)");
+    BC_ASSERT_TEXT(UICanShow(22), "UICanShow(UI::Trade)");
 #line 950 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
     BC_VERIFY_TEXT(((bool(*)(int, unsigned char))sub_00000001404035B0)(22, 0), "UIShow(UI::Trade)");
     void* pLocal3 = UISystem::GetPropertyStore();
@@ -2924,9 +2906,9 @@ static void* sub_00000001406A9720()
 {
     ((void(*)(const char*, int, const char*, int, const char*, ...))LogWrite)((char const*)"\"trade.cpp\"", 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 0x422, (char const*)"StartTrading, trade mode is %s", g_0000000149974A90[g_0000000149E89D48]);
 #line 1060 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-    D2_ASSERT_TEXT(sub_00000001404032B0(22), "UIVisible(UI::Trade)");
+    BC_ASSERT_TEXT(sub_00000001404032B0(22), "UIVisible(UI::Trade)");
 #line 1061 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-    D2_ASSERT_TEXT(sub_00000001406A7B20(), "TradeNet::InActiveTrade()");
+    BC_ASSERT_TEXT(sub_00000001406A7B20(), "TradeNet::InActiveTrade()");
     g_0000000149E89D4C = 0;
     sub_00000001406A5DD0();
     sub_00000001406A6090(1);
@@ -3037,7 +3019,7 @@ static bool sub_00000001406A9CF0(void* pArg1)
         {
             nLocal4 = sub_00000001406A8DA0(nLocal4);
 #line 1216 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-            D2_ASSERT_TEXT(nLocal4 != -1, "itemId != INVALID_UNIT_ID");
+            BC_ASSERT_TEXT(nLocal4 != -1, "itemId != INVALID_UNIT_ID");
         }
         sub_00000001406AD3A0(pArg1, &nLocal4, ITEMSDataGetFlags((UNIT*)pLocal3), UnitGetClassEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 0x4C6), (unsigned short)UnitGetGameX((UNIT*)pLocal3), (unsigned short)UnitGetGameY((UNIT*)pLocal3), 0);
     }
@@ -3071,10 +3053,10 @@ static bool sub_00000001406A9E80(void* pArg1)
         {
             nLocal7 = sub_00000001406A8DA0(nLocal7);
 #line 1254 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-            D2_ASSERT_TEXT(nLocal7 != -1, "itemId != INVALID_UNIT_ID");
+            BC_ASSERT_TEXT(nLocal7 != -1, "itemId != INVALID_UNIT_ID");
         }
 #line 1257 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-        D2_ASSERT_TEXT(pLocal5 != sub_00000001406B24E0(&tLocal1), "iterPlace != places.end()");
+        BC_ASSERT_TEXT(pLocal5 != sub_00000001406B24E0(&tLocal1), "iterPlace != places.end()");
         int nLocal8 = -1;
         int nLocal9 = UnitGetClassEx((UNIT*)pLocal6, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 0x4EE);
         int nLocal10 = ITEMSDataGetFlags((UNIT*)pLocal6);
@@ -3110,7 +3092,7 @@ static void sub_00000001406AA210(void* pArg1)
         Object_1406AA210_1* pLocal5 = (Object_1406AA210_1*)pLocal3;
         void* pItem = UnitGetFromId(pLocal5->n00, 4);
 #line 1293 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-        D2_ASSERT_TEXT(pItem, "pItem");
+        BC_ASSERT(pItem);
         Object_1406AA210_2 tLocal7;
         sub_0000000140A6A180((Object_140A6A180*)(&tLocal7), pItem);
         if (ITEM_LOCATION_EQUALS((Object_140A6A4C0*)(&tLocal7), (Object_140A6A4C0_1*)(&pLocal5->n04)))
@@ -3139,7 +3121,7 @@ static void sub_00000001406AA3F0(void* pArg1, void* pArg2)
 {
     void* hInventory = UnitGetInventoryEx((UNIT*)pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 0x54D);
 #line 1358 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-    D2_ASSERT_TEXT(hInventory, "hInventory");
+    BC_ASSERT(hInventory);
     void* pLocal2 = INVENTORY_GetFirstItem((D2InventoryStrc const*)hInventory);
     for (; pLocal2; pLocal2 = ItemGetNextItem((UNIT*)pLocal2))
     {
@@ -3187,13 +3169,13 @@ static void sub_00000001406AA680(void* pArg1, void* pArg2)
 {
     void* inventory = UnitGetInventoryEx((UNIT*)pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 0x5AC);
 #line 1453 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-    D2_ASSERT_TEXT(inventory, "inventory");
+    BC_ASSERT(inventory);
     Object_1406AA680* pLocal2 = (Object_1406AA680*)sub_00000001406B1EB0(pArg2);
     while (pLocal2 != sub_00000001406B24A0(pArg2))
     {
         void* item = UnitGetFromId(pLocal2->n00, 4);
 #line 1458 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-        D2_ASSERT_TEXT(item, "item");
+        BC_ASSERT(item);
         Object_1406AA680_1 tLocal4;
         if (ITEM_LOCATION_EQUALS((Object_140A6A4C0*)sub_0000000140A6A180((Object_140A6A180*)(&tLocal4), item), (Object_140A6A4C0_1*)(&pLocal2->n04)))
         {
@@ -3210,7 +3192,7 @@ static void sub_00000001406AA680(void* pArg1, void* pArg2)
     {
         void* item = UnitGetFromId(pLocal5->n00, 4);
 #line 1473 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-        D2_ASSERT_TEXT(item, "item");
+        BC_ASSERT(item);
 #line 1475 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
         BC_VERIFY_TEXT(((bool(*)(UNIT*, D2InventoryStrc*, UNIT*, Object_1406AA680_3))ClientTradeInsertItem)((UNIT*)pArg1, (D2InventoryStrc*)inventory, (UNIT*)item, *(Object_1406AA680_3*)(&pLocal5->n04)), "ClientTradeInsertItem(player, inventory, item, (*it).tLoc)");
         pLocal5 = (Object_1406AA680_2*)sub_00000001406B2710((Object_1406B2710_2*)pArg2, (Object_1406B2710*)pLocal5);
@@ -3226,10 +3208,10 @@ static void sub_00000001406AA8C0()
     }
     void* pLocal1 = UnitGetFromId(sub_00000001406A7B00(), 0);
 #line 1489 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-    D2_ASSERT_TEXT(pLocal1 == UnitGetControl(UnitGetControlIndex()), "self == UnitGetControl()");
+    BC_ASSERT_TEXT(pLocal1 == UnitGetControl(UnitGetControlIndex()), "self == UnitGetControl()");
     sub_00000001406AA680(pLocal1, g_0000000149E89C98);
 #line 1492 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-    D2_ASSERT_TEXT(!sub_00000001406B36A0(g_0000000149E89C98), "sgSnapShotInvLocs.size() == 0");
+    BC_ASSERT_TEXT(!sub_00000001406B36A0(g_0000000149E89C98), "sgSnapShotInvLocs.size() == 0");
     sub_00000001406AA590((UNIT*)pLocal1);
     void* pLocal2 = UnitGetInventoryEx((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 0x5D8);
     if (INVENTORYGetHandItem((D2InventoryStrc*)pLocal2))

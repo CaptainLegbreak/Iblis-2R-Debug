@@ -3,30 +3,17 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <intrin.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "intrin.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssertMessage(&site, message); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct Buffer;
-struct D2AssertSite;
 struct EnumType_0000000140122310;
 struct Interface_143F0E9B0;
 struct Interface_143F0E9B0_1;
@@ -90,7 +77,6 @@ struct Object_143F11190;
 struct Object_143F112A0;
 struct Object_143F115A0;
 struct TypeField;
-struct VerifySite;
 struct sub_00000001403C03E0_Pair;
 
 
@@ -415,15 +401,6 @@ struct TypeField
     int nIndex;                             // 0x24
     long long nExtra;                       // 0x28
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_00000001403C03E0_Pair
 {
     void* Make(void*);   // 0x00000001403C03E0
@@ -507,7 +484,7 @@ float sub_0000000143F0D9C0(HelpPanel* pThis)
 void* sub_0000000143F0DCC0()
 {
 #line 61 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HelpPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "controllerXboxFilename", TYPE_NONE(3), 118008, nullptr, 40, -1, -1 },
         { "controllerXboxSeriesXFilename", TYPE_NONE(3), 118048, nullptr, 40, -1, -1 },
@@ -686,7 +663,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
     Object_143F0E9B0_18 tLocal26;
     sub_0000000143F106A0((Object_143F106A0*)(&tLocal26), (Object_143F106A0_2*)sub_0000000143F10B50(&tLocal27, (void*)"HelpSkill6", &tLocal5));
 #line 184 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HelpPanel.cpp"
-    if (BC_VERIFY_VALUE_WITH(nLocal4 >= 0 && nLocal4 <= 70, "0 <= formatCount && formatCount <= MaxChildrenWithFormatting", "\"Maximum amount of configurable children for HelpPanel exceeded, either remove children or increase MaxChildrenWithFormatting\"", sub_0000000143F107F0, "Maximum amount of configurable children for HelpPanel exceeded, either remove children or increase MaxChildrenWithFormatting"))
+    if (BC_VERIFY_MESSAGE(nLocal4 >= 0 && nLocal4 <= 70, "0 <= formatCount && formatCount <= MaxChildrenWithFormatting", sub_0000000143F107F0, "Maximum amount of configurable children for HelpPanel exceeded, either remove children or increase MaxChildrenWithFormatting"))
     {
         int nLocal28 = 0;
         for (; nLocal28 < nLocal4; ++nLocal28)
@@ -695,7 +672,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
             D2Value1414FAA90Strc(&tLocal29, &((Object_143F0E9B0_21*)pLocal3)[nLocal28].n00);
             void* pLocal30 = FindDescendant(pThis, (char const*)c_str(&tLocal29));
 #line 190 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HelpPanel.cpp"
-            if (BC_VERIFY_VALUE_WITH(pLocal30, "child", "\"Expected to find HelpPanel child %s\"", sub_00000001415847B0, "Expected to find HelpPanel child %s", c_str(&tLocal29)))
+            if (BC_VERIFY_WITH(pLocal30, "child", "\"Expected to find HelpPanel child %s\"", sub_00000001415847B0, "Expected to find HelpPanel child %s", c_str(&tLocal29)))
             {
                 ((Interface_143F0E9B0_1*)pLocal30)->vf10(((Object_143F0E9B0_21*)pLocal3)[nLocal28].n7C);
                 void* pLocal31 = &((Object_143F0E9B0_21*)pLocal3)[nLocal28].n28;
@@ -712,7 +689,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
                 {
                     void* pLocal35 = sub_00000001406993F0(pLocal30);
 #line 206 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HelpPanel.cpp"
-                    if (BC_VERIFY_VALUE_WITH(pLocal35, "textBox", "\"Expected HelpPanel child with command option set to be a TextBoxWidget\"", sub_0000000143CCFAD0, "Expected HelpPanel child with command option set to be a TextBoxWidget"))
+                    if (BC_VERIFY_MESSAGE(pLocal35, "textBox", sub_0000000143CCFAD0, "Expected HelpPanel child with command option set to be a TextBoxWidget"))
                     {
                         Object_143F0E9B0_23 tLocal36;
                         D2Value1414FAA90Strc(&tLocal36, &((Object_143F0E9B0_21*)pLocal3)[nLocal28].n80);
@@ -722,7 +699,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
                             void* pLocal38 = sub_00000001404D5BA0(((Object_143F0E9B0_24*)(&((Object_143F0E9B0_21*)pLocal3)[nLocal28].n00))->a3C[nLocal37], 0);
                             if (!pLocal38)
                             {
-                                pLocal38 = StrGetStringByKey(StringView("strNone"));
+                                pLocal38 = StrGetStringByKey(blz::string_view("strNone"));
                             }
                             void* pLocal39 = sub_000000014033E540((Object_14033E540*)(&tLocal36), (void*)"%s", 0);
                             if (pLocal39 != (void*)-1)
@@ -749,16 +726,16 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
                         {
                             void* pLocal46 = sub_00000001406993F0(pLocal30);
 #line 232 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HelpPanel.cpp"
-                            if (BC_VERIFY_VALUE_WITH(pLocal46, "textBox", "\"Expected HelpPanel child with command option set to be a TextBoxWidget\"", sub_0000000143CCFAD0, "Expected HelpPanel child with command option set to be a TextBoxWidget"))
+                            if (BC_VERIFY_MESSAGE(pLocal46, "textBox", sub_0000000143CCFAD0, "Expected HelpPanel child with command option set to be a TextBoxWidget"))
                             {
                                 void* pLocal47 = sub_00000001407447A0((Object_1407447A0*)pLocal46);
-                                void* pLocal48 = StrGetStringByKey(StringView("ControllerHelpInteract"));
+                                void* pLocal48 = StrGetStringByKey(blz::string_view("ControllerHelpInteract"));
                                 if (sub_000000014033E540((Object_14033E540*)pLocal47, pLocal48, 0) == (void*)-1)
                                 {
                                     Object_143F0E9B0_28 tLocal49;
                                     D2Value1414FAA90Strc(&tLocal49, sub_00000001407447A0((Object_1407447A0*)pLocal46));
                                     sub_00000001403FEA90(&tLocal49, (void*)"/");
-                                    sub_00000001403FEA90(&tLocal49, StrGetStringByKey(StringView("ControllerHelpInteract")));
+                                    sub_00000001403FEA90(&tLocal49, StrGetStringByKey(blz::string_view("ControllerHelpInteract")));
                                     Object_143F0E9B0_29 tLocal50;
                                     ((sub_00000001403C03E0_Pair*)(&tLocal49))->Make(&tLocal50);
                                     ((void(*)(Object_1415D8460_1*, void*))sub_00000001415D8460)((Object_1415D8460_1*)pLocal46, &tLocal50);

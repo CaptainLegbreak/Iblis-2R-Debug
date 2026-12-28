@@ -2,17 +2,13 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 4 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2UI/Widgets.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140743210(&site, message); }() && (__debugbreak(), 0))))
 
 struct Buffer;
 struct D2UIWidgetStrc;
@@ -152,7 +148,7 @@ extern char g_00000001489CD1D8[];   // 0x00000001489CD1D8
 void* sub_0000000143F6F080()
 {
 #line 19 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\QuestLogButtonWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("ButtonWidget")[0] == '\0' || sub_00000001415A73B0((void*)"ButtonWidget"), "(\"ButtonWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"ButtonWidget\")", "TypeDesc for base type '" "ButtonWidget" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("ButtonWidget")[0] == '\0' || sub_00000001415A73B0((void*)"ButtonWidget"), "(\"ButtonWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"ButtonWidget\")", "\"TypeDesc for base type '\" \"ButtonWidget\" \"' not found! Check the registration order?\"", sub_0000000140743210, "TypeDesc for base type '" "ButtonWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "gridPosition", 4, 2952, TYPE_OF("IntPoint"), 8, -1, -1 },
         { "ticksPerFrame", TYPE_NONE(0), 2960, nullptr, 4, -1, -1 },
@@ -174,7 +170,7 @@ void sub_0000000143F6F2C0(QuestLogButtonWidget* pThis)
         {
             StringView_1406013D0 tLocal4;
             unsigned char nLocal5;
-            ((void*(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal4, (void const*)StrGetStringByKey(StringView("playQuestDialogue")), (unsigned long long)sub_0000000140335370(&nLocal5));
+            ((void*(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal4, (void const*)StrGetStringByKey(blz::string_view("playQuestDialogue")), (unsigned long long)sub_0000000140335370(&nLocal5));
             sub_00000001415DE3C0(pLocal1, 0, (StringView_1406013D0 const*)(&tLocal4));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal4));
             return;

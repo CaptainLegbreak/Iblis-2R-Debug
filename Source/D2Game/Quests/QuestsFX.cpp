@@ -5,14 +5,10 @@
 #include <cstring>
 #include "D2R/Records.h"
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/QuestsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2UnitFindArgStrc;
 struct D2UnitFindDataStrc;
@@ -100,7 +96,7 @@ void QUESTSFX_SpawnCompellingOrbMissile(D2GameStrc* pArg1, UNIT* pArg2)
 {
     UNIT* hStairs = (UNIT*)UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(pArg2), 2, 386);
 #line 143 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\QuestsFX.cpp"
-    D2_ASSERT(hStairs);
+    BC_ASSERT(hStairs);
     D2MissileStrc tLocal1;
     memset(&tLocal1, 0, sizeof(D2MissileStrc));
     tLocal1.nFlags = 0x420;
@@ -174,7 +170,7 @@ void QUESTSFX_UberPrimeEvil(D2GameStrc* pArg1, UNIT* pArg2)
         break;
     default:
 #line 230 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\QuestsFX.cpp"
-        D2_ASSERT_TEXT(!"QuestPandemoniumFinale, hUnit not an Uber Boss", "!\"QuestPandemoniumFinale, hUnit not an Uber Boss\"");
+        BC_ASSERT(!"QuestPandemoniumFinale, hUnit not an Uber Boss");
     }
     if (pArg1->uberBossKilled_704 != 0 && pArg1->uberBossKilled_705 != 0 && pArg1->uberBossKilled_709 != 0)
     {
@@ -198,9 +194,9 @@ static void QUESTSFX_MainHandler(D2GameStrc* ptGame, UNIT* hUnit, int nRange, in
     int nX = UnitGetGameX(hUnit);
     int nY = UnitGetGameY(hUnit);
 #line 32 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\QuestsFX.cpp"
-    D2_ASSERT(nDelayMax);
+    BC_ASSERT(nDelayMax);
 #line 33 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\QuestsFX.cpp"
-    D2_ASSERT(nDelayMax > nDelayMin);
+    BC_ASSERT(nDelayMax > nDelayMin);
     D2UnitFindArgStrc tArgs = {};
     tArgs.nFlags = 0x583;
     tArgs.hUnit = hUnit;

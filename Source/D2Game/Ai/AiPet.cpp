@@ -4,17 +4,13 @@
 // iblis: std:c++17
 #include <initializer_list>
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/AiPrivate.h"
 
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403B2FD0(&site, message); }() && (__debugbreak(), 0))))
 
 struct D2CoordFStrc;
 struct D2GameCreateInfoStrc;
@@ -1523,7 +1519,7 @@ static UNIT* sub_0000000140EFF030_GetOwner(D2GameStrc* pGame, UNIT* pUnit)
 static unsigned char sub_0000000140EFF0D0(void* pet, UNIT* pArg2)
 {
 #line 275 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiPet.cpp"
-    D2_ASSERT(pet);
+    BC_ASSERT(pet);
     MONSTERAI_ClearTargetOverride(pet);
     if (!pArg2)
         return 1;
@@ -1677,7 +1673,7 @@ static void sub_0000000140EFFE60(D2GameStrc* pArg1, void* pArg2)
 static unsigned char sub_0000000140EFFF00(D2GameStrc* pArg1, void* pet, int nArg3, int nArg4, int nArg5, int nArg6, unsigned char nArg7, int nArg8)
 {
 #line 495 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiPet.cpp"
-    D2_ASSERT(pet);
+    BC_ASSERT(pet);
     sub_0000000140EFFE10(pet, nArg6, nArg7, nArg8);
     if ((nArg5 == 1 ? sub_0000000140CC8E00(pArg1, (UNIT*)pet, nArg3, nArg4) : sub_0000000140CC8440(pArg1, (UNIT*)pet, nArg3, nArg4)) != 0)
     {
@@ -1691,7 +1687,7 @@ static unsigned char sub_0000000140EFFF00(D2GameStrc* pArg1, void* pet, int nArg
 static unsigned char sub_0000000140EFFFD0(D2GameStrc* pArg1, void* pet, int nArg3, int nArg4, int nArg5, unsigned char nArg6, int nArg7, unsigned char nArg8, int nArg9)
 {
 #line 516 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiPet.cpp"
-    D2_ASSERT(pet);
+    BC_ASSERT(pet);
     sub_0000000140EFFE10(pet, nArg7, nArg8, nArg9);
     if (sub_0000000140CC95C0(pArg1, (UNIT*)pet, nArg3, nArg4, nArg6, nArg5, 4))
     {
@@ -1705,7 +1701,7 @@ static unsigned char sub_0000000140EFFFD0(D2GameStrc* pArg1, void* pet, int nArg
 unsigned char sub_0000000140F00170(D2GameStrc* pArg1, UNIT* pet, UNIT* target, int nArg4, int nArg5, unsigned char nArg6, int nArg7)
 {
 #line 556 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiPet.cpp"
-    D2_ASSERT(pet && target);
+    BC_ASSERT(pet && target);
     sub_0000000140EFFE10(pet, nArg5, nArg6, nArg7);
     if ((nArg4 == 1 ? sub_0000000140CC8C70(pArg1, pet, target, 4) : sub_0000000140CC8380(pArg1, pet, target, 4)) != 0)
     {
@@ -2769,7 +2765,7 @@ static void AIPET_RateSkill(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hOwner, D2Pet
     case 2:
     {
 #line 2151 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiPet.cpp"
-        D2_ASSERT(skillData && outRating.target);
+        BC_ASSERT(skillData && outRating.target);
         if (skillData->wAuraTargetState < 0 || skillData->wAuraTargetState >= DataTablesGetNumStates(ptGame->gameVersion))
             return;
         bool bHasState = false;
@@ -2834,7 +2830,7 @@ static void AIPET_RateSkill(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hOwner, D2Pet
     case 4:
     {
 #line 2248 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiPet.cpp"
-        D2_ASSERT(outRating.target);
+        BC_ASSERT(outRating.target);
         nScore += sub_0000000140F03FE0(nDistance, ptParams);
         outRating.nScore = nScore + sub_0000000140491090(ptSeed, ptParams->nRandom);
         break;
@@ -2843,7 +2839,7 @@ static void AIPET_RateSkill(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hOwner, D2Pet
     case 11:
     {
 #line 2257 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiPet.cpp"
-        D2_ASSERT(outRating.target);
+        BC_ASSERT(outRating.target);
         if (nDistance < ptParams->n34 / 2)
             nScore -= sub_0000000140F0AA30(10);
         if (ptSurroundings->nEnemiesNear > 0)
@@ -2855,7 +2851,7 @@ static void AIPET_RateSkill(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hOwner, D2Pet
     case 6:
     {
 #line 2277 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiPet.cpp"
-        D2_ASSERT(skillData);
+        BC_ASSERT(skillData);
         D2SkillStrc* ptRightSkill = UNITS_GetRightSkill(hUnit);
 #line 2281
         if (!ptRightSkill || sub_00000001409D54B0(ptRightSkill, __FILE__, __LINE__) != outRating.nSkill)
@@ -2937,7 +2933,7 @@ static void AIPET_RateSkill(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hOwner, D2Pet
     case 12:
     {
 #line 2388 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiPet.cpp"
-        D2_ASSERT(outRating.target);
+        BC_ASSERT(outRating.target);
         if (UnitGetType(outRating.target) == 1)
         {
             D2MonsterRowStrc* ptMonster = ((D2MonsterRowStrc*)sub_0000000140C1DDE0(outRating.target));
@@ -2962,7 +2958,7 @@ static void AIPET_RateSkill(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hOwner, D2Pet
     case 13:
     {
 #line 2420 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiPet.cpp"
-        D2_ASSERT(outRating.target);
+        BC_ASSERT(outRating.target);
         if (UNITS_IsInMeleeRange(hUnit, outRating.target, 0, 0))
         {
             outRating.nScore = sub_0000000140F0AA30((int)0x80000000);
@@ -3292,7 +3288,7 @@ static unsigned char sub_0000000140F08C00(unsigned char nArg1, void* pArg2, void
     if (((bool(*)(void*, Object_140F08BB0_Arg2, Object_140F08BB0_Arg3))sub_0000000140F08BB0)(&nArg1, *(Object_140F08BB0_Arg2*)pArg2, *(Object_140F08BB0_Arg3*)pArg3))
     {
 #line 67 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\sort.h"
-        D2_ASSERT_TEXT_MESSAGE(!((bool(*)(void*, Object_140F08BB0_Arg2, Object_140F08BB0_Arg3))sub_0000000140F08BB0)(&nArg1, *(Object_140F08BB0_Arg2*)pArg3, *(Object_140F08BB0_Arg3*)pArg2), "!comp(y, x)", "Not a valid strict weak ordering");
+        BC_ASSERT_MESSAGE(!((bool(*)(void*, Object_140F08BB0_Arg2, Object_140F08BB0_Arg3))sub_0000000140F08BB0)(&nArg1, *(Object_140F08BB0_Arg2*)pArg3, *(Object_140F08BB0_Arg3*)pArg2), "!comp(y, x)", sub_00000001403B2FD0, "Not a valid strict weak ordering");
         return 1;
     }
     return 0;

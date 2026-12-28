@@ -2,14 +2,10 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 12 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/GamePrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Interface_140711F70;
 struct Interface_140711F70_1;
@@ -647,7 +643,7 @@ void sub_0000000140711B50(Object_140711B50* pArg1, int nArg2)
     pLocal1->n17708 = 0;
     pLocal1->n00 = 0;
 #line 753 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Wall2.cpp"
-    D2_ASSERT_TEXT(pLocal1->p17718, "pWall->pSquares != nullptr");
+    BC_ASSERT_TEXT(pLocal1->p17718, "pWall->pSquares != nullptr");
     memset(pLocal1->p17718, 0, (unsigned long long)pLocal1->n17720 * 56);
     Object_140711B50_6 tLocal6;
     sub_00000001409D16A0(pArg1->n24, pArg1->n28, (int*)(&tLocal6), &tLocal6.n04);
@@ -668,7 +664,7 @@ void sub_0000000140711B50(Object_140711B50* pArg1, int nArg2)
     }
     tLocal6.p08 = UnitGetControl(UnitGetControlIndex());
 #line 776 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Wall2.cpp"
-    D2_ASSERT_TEXT(tLocal6.p08, "hUnit");
+    BC_ASSERT_TEXT(tLocal6.p08, "hUnit");
     tLocal3.p10 = UnitGetCenterRoom();
     g_0000000149E8D658 = (unsigned int)UnitGetGameX((UNIT*)tLocal6.p08) / 5;
     g_0000000149E8D65C = (unsigned int)UnitGetGameY((UNIT*)tLocal6.p08) / 5;
@@ -1192,9 +1188,9 @@ static int sub_00000001407133B0(void* pArg1, Object_1407133B0_1* pArg2)
                 nLocal14 -= pLocal2->n1770C;
                 nLocal15 -= pLocal2->n17710;
 #line 688 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Wall2.cpp"
-                D2_ASSERT_TEXT(nLocal14 >= 0 && nLocal14 < pLocal2->n17724, "lTileX >= 0 && lTileX < int32(pWall->dwSquareSide)");
+                BC_ASSERT_TEXT(nLocal14 >= 0 && nLocal14 < pLocal2->n17724, "lTileX >= 0 && lTileX < int32(pWall->dwSquareSide)");
 #line 689 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Wall2.cpp"
-                D2_ASSERT_TEXT(nLocal15 >= 0 && nLocal15 < pLocal2->n17724, "lTileY >= 0 && lTileY < int32(pWall->dwSquareSide)");
+                BC_ASSERT_TEXT(nLocal15 >= 0 && nLocal15 < pLocal2->n17724, "lTileY >= 0 && lTileY < int32(pWall->dwSquareSide)");
                 tLocal1.p18 = &(&pLocal2->p17718[(unsigned long long)(unsigned int)(nLocal15 * pLocal2->n17724)])[nLocal14];
                 if (CUNIT_IsUnitDead(pLocal13))
                     sub_0000000140713090((Object_140713090*)pLocal2, (Object_140713090_3*)(tLocal1.p18), pLocal13);

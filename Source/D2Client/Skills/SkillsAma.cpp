@@ -5,7 +5,7 @@
 #include <cstring>
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/SkillsPrivate.h"
 
 
@@ -194,7 +194,7 @@ int sub_0000000140898430(UNIT* pArg1, int nArg2, int nArg3)
     if (sub_00000001409FE6F0(pArg1) != 1 && pLocal1->an140[1] >= 0)
         nMissile = pLocal1->an140[1];
 #line 279 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAma.cpp"
-    D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver));
+    BC_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver));
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ver))
         return 0;
     int nLocal2 = sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&pLocal1->dwCalc)[0]), nArg2, nArg3);
@@ -339,7 +339,7 @@ int sub_0000000140898BE0(UNIT* pArg1, int nArg2, int nArg3)
     if (sub_00000001409FE6F0(pArg1) != 1 && pLocal1->an140[1] >= 0)
         nMissile = pLocal1->an140[1];
 #line 493 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAma.cpp"
-    D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver));
+    BC_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver));
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ver))
         return 0;
     D2MissileStrc tLocal9;

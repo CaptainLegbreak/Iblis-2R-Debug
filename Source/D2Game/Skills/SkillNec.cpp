@@ -5,7 +5,7 @@
 #include <cstring>
 #include "D2R/Records.h"
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/Damage.h"
 #include "D2Common/CmnRand.h"
@@ -13,10 +13,6 @@
 
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2AnimDataRecordStrc;
 struct D2AnimSeqTxt;
@@ -319,7 +315,7 @@ static bool D2GAME_EventFunc23(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, i
 extern D2DataTablesSlotStrc g_aDataTables[4];
 __forceinline D2DataTables* DATATBLS_GetDataTables(unsigned char nVersion)
 {
-    D2_ASSERT(nVersion >= 1 && nVersion <= 3);
+    BC_ASSERT(nVersion >= 1 && nVersion <= 3);
     return (*(D2DataTables**)&g_aDataTables[nVersion].pDataTables);
 }
 
@@ -327,7 +323,7 @@ __forceinline D2DataTables* DATATBLS_GetDataTables(unsigned char nVersion)
 int sub_0000000140E2A360(D2GameStrc* pArg1, UNIT* hPlayer, int nArg3)
 {
 #line 3128 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(hPlayer);
+    BC_ASSERT(hPlayer);
     if (!hPlayer)
         return nArg3;
     UNIT* pLocal1 = sub_0000000140D78200(pArg1, hPlayer, 3, 0);
@@ -705,11 +701,11 @@ int sub_0000000140E2C030(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (!ptSkill)
         return 0;
 #line 621 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(ptSkill->wAuraStat[0] >= -1 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->wAuraStat[0] >= -1 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ptGame->gameVersion));
     if (ptSkill->wAuraStat[0] < -1 || ptSkill->wAuraStat[0] >= DataTablesGetNumStats(ptGame->gameVersion))
         return 0;
 #line 626 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(ptSkill->wAuraTargetState >= 0 && ptSkill->wAuraTargetState < DataTablesGetNumStates(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->wAuraTargetState >= 0 && ptSkill->wAuraTargetState < DataTablesGetNumStates(ptGame->gameVersion));
     if (ptSkill->wAuraTargetState < 0 || ptSkill->wAuraTargetState >= DataTablesGetNumStates(ptGame->gameVersion))
         return 0;
     unsigned char nDifficulty = sub_0000000140C99B60(ptGame, hUnit).nDifficulty;
@@ -767,7 +763,7 @@ int sub_0000000140E2C5F0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     int nMode;
     int nMonster = sub_0000000140BF38C0(hUnit, 0, nSkillId, nSkillLevel, &nMode, nullptr, nullptr);
 #line 1623 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(nMonster >= 0);
+    BC_ASSERT(nMonster >= 0);
     if (nMonster < 0)
         return 0;
     int nType = ptSkill->bPetType;
@@ -775,7 +771,7 @@ int sub_0000000140E2C5F0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         return 0;
     unsigned char nPetType = ptSkill->bPetType;
 #line 1634 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(ptSkill->bPetType >= 0 && ptSkill->bPetType < DataTablesGetNumPetTypes(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->bPetType >= 0 && ptSkill->bPetType < DataTablesGetNumPetTypes(ptGame->gameVersion));
     if (nPetType < 0 || nPetType >= DataTablesGetNumPetTypes(ptGame->gameVersion))
         nPetType = 0;
     int nX = UnitGetGameX(hCorpse);
@@ -901,7 +897,7 @@ int sub_0000000140E2D3B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (!nSkillId)
         return 0;
 #line 1901 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(ptSkill->wSummon >= 0 && ptSkill->wSummon < DataTablesGetMonsterCount(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->wSummon >= 0 && ptSkill->wSummon < DataTablesGetMonsterCount(ptGame->gameVersion));
     if (ptSkill->wSummon < 0 || ptSkill->wSummon >= DataTablesGetMonsterCount(ptGame->gameVersion))
         return 0;
     bool bCorpse = (((unsigned char*)&ptSkill->anFlags)[2] & gdwBitMasks[4]) && (((unsigned char*)&ptSkill->anFlags)[3] & gdwBitMasks[0]);
@@ -923,12 +919,12 @@ int sub_0000000140E2D3B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     }
     unsigned char nPetType = ptSkill->bPetType;
 #line 1933 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(ptSkill->bPetType >= 0 && ptSkill->bPetType < DataTablesGetNumPetTypes(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->bPetType >= 0 && ptSkill->bPetType < DataTablesGetNumPetTypes(ptGame->gameVersion));
     if (nPetType < 0 || nPetType >= DataTablesGetNumPetTypes(ptGame->gameVersion))
         nPetType = 0;
     unsigned char bSummonMode = ptSkill->bSummonMode;
 #line 1939 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(bSummonMode >= 0 && bSummonMode < NUM_MONSTERMODES);
+    BC_ASSERT(bSummonMode >= 0 && bSummonMode < NUM_MONSTERMODES);
     if (bSummonMode < 0 || bSummonMode >= NUM_MONSTERMODES)
         bSummonMode = 1;
     D2SummonStrc tSummon = {};
@@ -969,12 +965,12 @@ int sub_0000000140E2D8F0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     int nMode;
     int nMonster = sub_0000000140BF38C0(hUnit, 0, nSkillId, nSkillLevel, &nMode, nullptr, nullptr);
 #line 2007 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(nMonster >= 0);
+    BC_ASSERT(nMonster >= 0);
     if (nMonster < 0)
         return 0;
     unsigned char nPetType = ptSkill->bPetType;
 #line 2013 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(ptSkill->bPetType >= 0 && ptSkill->bPetType < DataTablesGetNumPetTypes(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->bPetType >= 0 && ptSkill->bPetType < DataTablesGetNumPetTypes(ptGame->gameVersion));
     if (nPetType < 0 || nPetType >= DataTablesGetNumPetTypes(ptGame->gameVersion))
         nPetType = 0;
     D2SummonStrc tSummon;
@@ -1003,7 +999,7 @@ int sub_0000000140E2D8F0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     UNITROOM_RemoveUnitFromRoom((D2UnitStrc*)hItem);
     bool added = sub_0000000140C63420(ptGame, hGolem, hItem, nBodyLoc);
 #line 2049 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(added);
+    BC_ASSERT(added);
     if (0)
         sub_0000000140BBFFF0(&added);
     SKILLS_SetGolemStats(ptGame, hUnit, hGolem, nSkillId, nSkillLevel, GetUnitCastId(hUnit));
@@ -1020,7 +1016,7 @@ int sub_0000000140E2DD00(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         return 0;
     unsigned char nPetType = ptSkill->bPetType;
 #line 2160 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(ptSkill->bPetType >= 0 && ptSkill->bPetType < DataTablesGetNumPetTypes(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->bPetType >= 0 && ptSkill->bPetType < DataTablesGetNumPetTypes(ptGame->gameVersion));
     if (nPetType < 0 || nPetType >= DataTablesGetNumPetTypes(ptGame->gameVersion))
         nPetType = 0;
     UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
@@ -1067,11 +1063,11 @@ int sub_0000000140E2E210(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (!sub_0000000140E2A520(ptGame, hUnit, hTarget))
         return 0;
 #line 819 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(ptSkill->wAuraStat[0] >= -1 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->wAuraStat[0] >= -1 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ptGame->gameVersion));
     if (ptSkill->wAuraStat[0] < -1 || ptSkill->wAuraStat[0] >= DataTablesGetNumStats(ptGame->gameVersion))
         return 0;
 #line 824 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(ptSkill->wAuraTargetState >= 0 && ptSkill->wAuraTargetState < DataTablesGetNumStates(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->wAuraTargetState >= 0 && ptSkill->wAuraTargetState < DataTablesGetNumStates(ptGame->gameVersion));
     if (ptSkill->wAuraTargetState < 0 || ptSkill->wAuraTargetState >= DataTablesGetNumStates(ptGame->gameVersion))
         return 0;
     unsigned char nDifficulty = sub_0000000140C99B60(ptGame, hUnit).nDifficulty;
@@ -1126,12 +1122,12 @@ int sub_0000000140E2E670(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     int nLocal8;
     int nMonster = sub_0000000140BF38C0(pArg2, 0, nArg3, nArg4, &nLocal8, nullptr, nullptr);
 #line 2251 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(nMonster >= 0);
+    BC_ASSERT(nMonster >= 0);
     if (nMonster < 0)
         return 0;
     char cLocal9 = pLocal7->bPetType;
 #line 2257 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT_TEXT(pLocal7->bPetType >= -1 && pLocal7->bPetType < DataTablesGetNumPetTypes(pArg1->gameVersion), "ptSkill->bPetType >= -1 && ptSkill->bPetType < DataTablesGetNumPetTypes(ptGame->gameVersion)");
+    BC_ASSERT_TEXT(pLocal7->bPetType >= -1 && pLocal7->bPetType < DataTablesGetNumPetTypes(pArg1->gameVersion), "ptSkill->bPetType >= -1 && ptSkill->bPetType < DataTablesGetNumPetTypes(ptGame->gameVersion)");
     if ((unsigned char)cLocal9 < 0 || (unsigned char)cLocal9 >= DataTablesGetNumPetTypes(pArg1->gameVersion))
         cLocal9 = 0;
     D2SummonStrc tLocal10;
@@ -1162,7 +1158,7 @@ int sub_0000000140E2E670(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     if (nLocal14 <= 1)
         return 1;
 #line 2302 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT_TEXT(((short*)&pLocal7->wSrvMissileEx)[0] >= 0 && ((short*)&pLocal7->wSrvMissileEx)[0] < DataTablesGetNumMissileStats(pArg1->gameVersion), "ptSkill->wSrvMissileEx[0] >= 0 && ptSkill->wSrvMissileEx[0] < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+    BC_ASSERT_TEXT(((short*)&pLocal7->wSrvMissileEx)[0] >= 0 && ((short*)&pLocal7->wSrvMissileEx)[0] < DataTablesGetNumMissileStats(pArg1->gameVersion), "ptSkill->wSrvMissileEx[0] >= 0 && ptSkill->wSrvMissileEx[0] < DataTablesGetNumMissileStats(ptGame->gameVersion)");
     if (((short*)&pLocal7->wSrvMissileEx)[0] < 0 || ((short*)&pLocal7->wSrvMissileEx)[0] >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 1;
     D2MissileStrc tLocal15;
@@ -1204,11 +1200,11 @@ int sub_0000000140E2EDC0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (!ptSkill)
         return 0;
 #line 1023 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(ptSkill->wAuraStat[0] >= -1 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->wAuraStat[0] >= -1 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ptGame->gameVersion));
     if (ptSkill->wAuraStat[0] < -1 || ptSkill->wAuraStat[0] >= DataTablesGetNumStats(ptGame->gameVersion))
         return 0;
 #line 1028 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(ptSkill->wAuraTargetState >= 0 && ptSkill->wAuraTargetState < DataTablesGetNumStates(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->wAuraTargetState >= 0 && ptSkill->wAuraTargetState < DataTablesGetNumStates(ptGame->gameVersion));
     if (ptSkill->wAuraTargetState < 0 || ptSkill->wAuraTargetState >= DataTablesGetNumStates(ptGame->gameVersion))
         return 0;
     UNITS_SetUnitFlag40(hUnit, 1);
@@ -1288,7 +1284,7 @@ int sub_0000000140E2F5C0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (!nSkillId)
         return 0;
 #line 2471 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(ptSkill->wSrvMissileEx[0] >= 0 && ptSkill->wSrvMissileEx[0] < DataTablesGetNumMissileStats(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->wSrvMissileEx[0] >= 0 && ptSkill->wSrvMissileEx[0] < DataTablesGetNumMissileStats(ptGame->gameVersion));
     if (ptSkill->wSrvMissileEx[0] < 0 || ptSkill->wSrvMissileEx[0] >= DataTablesGetNumMissileStats(ptGame->gameVersion))
         return 1;
     UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
@@ -1320,7 +1316,7 @@ int sub_0000000140E2F7C0(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTar
     if (!ptSkill)
         return 0;
 #line 2671 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(nLevel > 0);
+    BC_ASSERT(nLevel > 0);
     if (nLevel < 0)
         nLevel = 1;
     if (ptSkill->wAuraTargetState < 0 || ptSkill->wAuraTargetState >= DataTablesGetNumStates(ptGame->gameVersion))
@@ -1395,7 +1391,7 @@ int sub_0000000140E2FD70(D2GameStrc* pArg1, int nArg2, UNIT* pArg3, UNIT* pArg4,
     if (!pLocal3)
         return 0;
 #line 2805 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(nLevel > 0);
+    BC_ASSERT(nLevel > 0);
     if (nLevel < 0)
         nLevel = 1;
     if (pLocal3->wAuraTargetState < 0 || pLocal3->wAuraTargetState >= DataTablesGetNumStates(pArg1->gameVersion))
@@ -1426,11 +1422,11 @@ int sub_0000000140E2FD70(D2GameStrc* pArg1, int nArg2, UNIT* pArg3, UNIT* pArg4,
 int sub_0000000140E30140(Object_140E30140_1* ptGame, int nArg2, D2UnitStrc* hUnit, void* pArg4, Object_140E30140* ptData, int nArg6)
 {
 #line 2861 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit)
         return 0;
 #line 2866 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(ptData);
+    BC_ASSERT(ptData);
     if (!ptData)
         return 0;
     Object_140E30140* pLocal1 = ptData;
@@ -1439,7 +1435,7 @@ int sub_0000000140E30140(Object_140E30140_1* ptGame, int nArg2, D2UnitStrc* hUni
     if (!ptSkill)
         return 0;
 #line 2881 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion));
     if (ptSkill->wAuraState < 0 || ptSkill->wAuraState >= DataTablesGetNumStates(ptGame->gameVersion))
         return 0;
     D2StatListStrc* pLocal3 = STATLIST_GetStatListFromUnitAndState(hUnit, ptSkill->wAuraState);
@@ -1948,7 +1944,7 @@ int SKILLS_AuraCallback_ApplyCorpseExplosionDamage(D2AuraCallbackStrc* pAuraCall
 {
     D2ExplosionStrc* ptCEInfo = (D2ExplosionStrc*)pAuraCallback->pArgs;
 #line 1724 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(ptCEInfo);
+    BC_ASSERT(ptCEInfo);
     if (!ptCEInfo)
         return 0;
     D2DamageStrc tDamage = *ptCEInfo->ptDamage;
@@ -2039,12 +2035,12 @@ static UNIT* SKILLS_SpawnBonePrisonPet(D2GameStrc* ptGame, UNIT* hUnit, int nX, 
     int nMode;
     int nMonster = sub_0000000140BF38C0(hUnit, 0, nSkillId, nSkillLevel, &nMode, nullptr, nullptr);
 #line 2365 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(nMonster >= 0);
+    BC_ASSERT(nMonster >= 0);
     if (nMonster < 0)
         return nullptr;
     unsigned char nPetType = ptSkill->bPetType;
 #line 2371 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    D2_ASSERT(ptSkill->bPetType >= 0 && ptSkill->bPetType < DataTablesGetNumPetTypes(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->bPetType >= 0 && ptSkill->bPetType < DataTablesGetNumPetTypes(ptGame->gameVersion));
     if (nPetType < 0 || nPetType >= DataTablesGetNumPetTypes(ptGame->gameVersion))
         nPetType = 0;
     ROOM* hRoom = COLLISION_GetRoomBySubTileCoordinates(UnitGetRoom(hUnit), nX, nY);

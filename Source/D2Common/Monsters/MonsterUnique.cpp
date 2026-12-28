@@ -2,7 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 12 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/MonstersPrivate.h"
 
@@ -72,7 +72,7 @@ static bool sub_0000000140A81490(int* pArg1, unsigned char nArg2);
 void sub_0000000140A80770(UNIT* hUnit, int nArg2)
 {
 #line 82 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\MonsterUnique.cpp"
-    D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != 1)
         return;
     Object_140A80770* pLocal1 = (Object_140A80770*)((unsigned long long(*)(void*))MONSTERUNIQUE_GetUMods)(hUnit);
@@ -108,7 +108,7 @@ void MONSTERUNIQUE_UMod8_Resistant(UNIT* hUnit, int nArg2, int nArg3)
 {
     int nLocal1 = 2;
 #line 174 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\MonsterUnique.cpp"
-    D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != 1)
         return;
     if (MonsterUniqueTestFlag(hUnit, 0x410))

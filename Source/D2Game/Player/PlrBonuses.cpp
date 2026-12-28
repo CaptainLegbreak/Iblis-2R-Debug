@@ -4,13 +4,9 @@
 // iblis: std:c++17
 #include <new>
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Game/PlayerPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2StatListExStrc;
 struct Game;
@@ -189,13 +185,13 @@ int UnitApplyLimitedTimeEventBonuses(UNIT* pArg1, void* pArg2)
 void GameApplyClientBonuses(D2GameStrc* game, D2ClientStrc* hClient, UNIT* hPlayer)
 {
 #line 123 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrBonuses.cpp"
-    D2_ASSERT(game);
+    BC_ASSERT(game);
 #line 124 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrBonuses.cpp"
-    D2_ASSERT(hClient);
+    BC_ASSERT(hClient);
 #line 125 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrBonuses.cpp"
-    D2_ASSERT(hPlayer);
+    BC_ASSERT(hPlayer);
 #line 126 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrBonuses.cpp"
-    D2_ASSERT_TEXT(ClientGetControlUnit(hClient, 0) == hPlayer, "ClientGetControlUnit(hClient) == hPlayer");
+    BC_ASSERT_TEXT(ClientGetControlUnit(hClient, 0) == hPlayer, "ClientGetControlUnit(hClient) == hPlayer");
     void* pLocal1;
     void* pLocal2 = sub_00000001408A7800(&pLocal1);
     void* pLocal3;
@@ -258,7 +254,7 @@ void GameApplyClientBonuses(D2GameStrc* game, D2ClientStrc* hClient, UNIT* hPlay
 static void sub_0000000140E94D70(unsigned char nArg1, UNIT* hUnit, int nArg3, D2StatListStrc* pArg4)
 {
 #line 94 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrBonuses.cpp"
-    D2_ASSERT(UnitGetType(hUnit) == UNIT_PLAYER);
+    BC_ASSERT(UnitGetType(hUnit) == UNIT_PLAYER);
     int nLocal1 = STATLIST_GetStatValue(nArg1, pArg4, 79, 0);
     if (nLocal1 != 0)
     {

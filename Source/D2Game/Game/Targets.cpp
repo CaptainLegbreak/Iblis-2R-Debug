@@ -2,7 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 10 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Game/GamePrivate.h"
 
 
@@ -139,11 +139,11 @@ static void* sub_0000000140E80150(Object_140E80150* ptGame, UNIT* hUnit);
 void GAME_ManageClients(Object_140E7F300* ptGame, UNIT* hUnit, int nArg3)
 {
 #line 23 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(ptGame && hUnit && UnitGetType(hUnit) == UNIT_PLAYER);
+    BC_ASSERT(ptGame && hUnit && UnitGetType(hUnit) == UNIT_PLAYER);
     if (!ptGame || !hUnit || UnitGetType(hUnit))
         return;
 #line 28 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(UnitGetTargetListNo(hUnit) == TARGET_LISTNO_NULL);
+    BC_ASSERT(UnitGetTargetListNo(hUnit) == TARGET_LISTNO_NULL);
     if (UnitGetTargetListNo(hUnit) != 11)
         return;
     Object_140E7F300_1** pLocal1 = (Object_140E7F300_1**)(&ptGame->ap21E8[0]);
@@ -155,11 +155,11 @@ void GAME_ManageClients(Object_140E7F300* ptGame, UNIT* hUnit, int nArg3)
         ++pLocal1;
     }
 #line 47 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(ptGame->nNumClients <= TARGET_LISTNO_MAX_REGULAR);
+    BC_ASSERT(ptGame->nNumClients <= TARGET_LISTNO_MAX_REGULAR);
     if (ptGame->nNumClients > 8)
         return;
 #line 52 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(nListNo < TARGET_LISTNO_MAX_REGULAR);
+    BC_ASSERT(nListNo < TARGET_LISTNO_MAX_REGULAR);
     if (nListNo >= 8)
         return;
     Object_140E7F300_1* pLocal2 = (Object_140E7F300_1*)sub_0000000140E80730(sub_0000000141A00380());
@@ -173,24 +173,24 @@ void GAME_ManageClients(Object_140E7F300* ptGame, UNIT* hUnit, int nArg3)
 void sub_0000000140E7F4E0(Object_140E7F4E0* ptGame, UNIT* hUnit, int nArg3, int nListNo)
 {
 #line 74 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(ptGame && hUnit);
+    BC_ASSERT(ptGame && hUnit);
     if (!ptGame || !hUnit)
         return;
 #line 79 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(UnitGetTargetListNo(hUnit) == TARGET_LISTNO_NULL);
+    BC_ASSERT(UnitGetTargetListNo(hUnit) == TARGET_LISTNO_NULL);
     if (UnitGetTargetListNo(hUnit) != 11)
         return;
 #line 84 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(nListNo < TARGET_LISTNO_MAX_REGULAR);
+    BC_ASSERT(nListNo < TARGET_LISTNO_MAX_REGULAR);
     if (nListNo >= 8)
         return;
 #line 89 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(UnitGetType(hUnit) == UNIT_PLAYER || UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(UnitGetType(hUnit) == UNIT_PLAYER || UnitGetType(hUnit) == UNIT_MONSTER);
     if (UnitGetType(hUnit) && UnitGetType(hUnit) != 1)
         return;
     Object_140E7F4E0_1* ptTargetHead = ptGame->ap21E8[nListNo];
 #line 96 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(ptTargetHead && ptTargetHead->hUnit);
+    BC_ASSERT(ptTargetHead && ptTargetHead->hUnit);
     if (!ptTargetHead || !ptTargetHead->hUnit)
         return;
     Object_140E7F4E0_1* pLocal1 = (Object_140E7F4E0_1*)sub_0000000140E80730(sub_0000000141A00380());
@@ -208,19 +208,19 @@ void sub_0000000140E7F4E0(Object_140E7F4E0* ptGame, UNIT* hUnit, int nArg3, int 
 void sub_0000000140E7F720(Object_140E7F720* ptGame, UNIT* hUnit, int nArg3, int nListNo)
 {
 #line 124 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(ptGame && hUnit);
+    BC_ASSERT(ptGame && hUnit);
     if (!ptGame || !hUnit)
         return;
 #line 129 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(UnitGetTargetListNo(hUnit) == TARGET_LISTNO_NULL);
+    BC_ASSERT(UnitGetTargetListNo(hUnit) == TARGET_LISTNO_NULL);
     if (UnitGetTargetListNo(hUnit) != 11)
         return;
 #line 134 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(nListNo >= TARGET_LISTNO_MAX_REGULAR && nListNo < TARGET_LISTNO_TOTAL);
+    BC_ASSERT(nListNo >= TARGET_LISTNO_MAX_REGULAR && nListNo < TARGET_LISTNO_TOTAL);
     if (nListNo < 8 || nListNo >= 10)
         return;
 #line 139 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(UnitGetType(hUnit) == UNIT_PLAYER || UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(UnitGetType(hUnit) == UNIT_PLAYER || UnitGetType(hUnit) == UNIT_MONSTER);
     if (UnitGetType(hUnit) && UnitGetType(hUnit) != 1)
         return;
     Object_140E7F720_1** pLocal1 = (Object_140E7F720_1**)(&ptGame->ap21E8[nListNo]);
@@ -241,7 +241,7 @@ void sub_0000000140E7F720(Object_140E7F720* ptGame, UNIT* hUnit, int nArg3, int 
 void sub_0000000140E7F910(Object_140E7F910* ptGame)
 {
 #line 316 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     if (!ptGame)
         return;
     void*** pLocal1 = (void***)(&ptGame->ap21E8[0]);
@@ -263,11 +263,11 @@ void sub_0000000140E7F910(Object_140E7F910* ptGame)
 void sub_0000000140E7F9F0(Object_140E7F9F0* ptGame, UNIT* hUnit)
 {
 #line 168 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(ptGame && hUnit);
+    BC_ASSERT(ptGame && hUnit);
     if (!ptGame || !hUnit)
         return;
 #line 173 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(UnitGetType(hUnit) == UNIT_PLAYER || UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(UnitGetType(hUnit) == UNIT_PLAYER || UnitGetType(hUnit) == UNIT_MONSTER);
     if (UnitGetType(hUnit) && UnitGetType(hUnit) != 1)
         return;
     int nListNo = UnitGetTargetListNo(hUnit);
@@ -278,16 +278,16 @@ void sub_0000000140E7F9F0(Object_140E7F9F0* ptGame, UNIT* hUnit)
     if (ptTargetHead)
     {
 #line 190 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-        D2_ASSERT(ptTargetHead->hUnit);
+        BC_ASSERT(ptTargetHead->hUnit);
 #line 191 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-        D2_ASSERT(nListNo > TARGET_LISTNO_MAX_REGULAR || UnitGetType(ptTargetHead->hUnit) == UNIT_PLAYER);
+        BC_ASSERT(nListNo > TARGET_LISTNO_MAX_REGULAR || UnitGetType(ptTargetHead->hUnit) == UNIT_PLAYER);
     }
     while (ptTargetHead)
     {
         Object_140E7F9F0_1* pLocal2 = ptTargetHead->p10;
         UNIT* hTarget = ptTargetHead->hUnit;
 #line 206 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-        D2_ASSERT(hTarget);
+        BC_ASSERT(hTarget);
         if (hTarget)
             sub_00000001409F5F90(hTarget, 11);
         void* pLocal3 = sub_0000000141A00380();
@@ -301,11 +301,11 @@ void sub_0000000140E7F9F0(Object_140E7F9F0* ptGame, UNIT* hUnit)
 void sub_0000000140E7FC10(Object_140E7FC10* ptGame, UNIT* hUnit)
 {
 #line 226 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(ptGame && hUnit);
+    BC_ASSERT(ptGame && hUnit);
     if (!ptGame || !hUnit)
         return;
 #line 231 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(UnitGetType(hUnit) == UNIT_PLAYER || UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(UnitGetType(hUnit) == UNIT_PLAYER || UnitGetType(hUnit) == UNIT_MONSTER);
     if (UnitGetType(hUnit) && UnitGetType(hUnit) != 1)
         return;
     int nLocal1 = UnitGetTargetListNo(hUnit);
@@ -313,7 +313,7 @@ void sub_0000000140E7FC10(Object_140E7FC10* ptGame, UNIT* hUnit)
         return;
     Object_140E7FC10_1* ptTarget = ptGame->ap21E8[nLocal1];
 #line 244 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(ptTarget);
+    BC_ASSERT(ptTarget);
     if (!ptTarget)
         return;
     if (nLocal1 < 8)
@@ -356,7 +356,7 @@ void sub_0000000140E7FC10(Object_140E7FC10* ptGame, UNIT* hUnit)
         }
     }
 #line 299 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(ptTarget);
+    BC_ASSERT(ptTarget);
     if (ptTarget)
     {
         void* pLocal3 = sub_0000000141A00380();
@@ -369,16 +369,16 @@ void sub_0000000140E7FC10(Object_140E7FC10* ptGame, UNIT* hUnit)
 void sub_0000000140E7FEE0(void* ptGame, UNIT* hUnit, int nArg3, int nArg4)
 {
 #line 428 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(ptGame && hUnit);
+    BC_ASSERT(ptGame && hUnit);
     if (!ptGame || !hUnit)
         return;
 #line 433 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(UnitGetType(hUnit) == UNIT_PLAYER || UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(UnitGetType(hUnit) == UNIT_PLAYER || UnitGetType(hUnit) == UNIT_MONSTER);
     if (UnitGetType(hUnit) && UnitGetType(hUnit) != 1)
         return;
     Object_140E7FEE0* ptTarget = (Object_140E7FEE0*)sub_0000000140E80150((Object_140E80150*)ptGame, hUnit);
 #line 440 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(ptTarget);
+    BC_ASSERT(ptTarget);
     if (!ptTarget)
         return;
     if (nArg4 != 0)
@@ -393,7 +393,7 @@ void sub_0000000140E7FEE0(void* ptGame, UNIT* hUnit, int nArg3, int nArg4)
 void* sub_0000000140E80040(Object_140E80040* ptGame)
 {
 #line 346 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     if (!ptGame)
         return nullptr;
     return &ptGame->ap21E8[0];
@@ -403,11 +403,11 @@ void* sub_0000000140E80040(Object_140E80040* ptGame)
 void* sub_0000000140E800B0(Object_140E800B0* ptGame, int nListNo)
 {
 #line 363 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     if (!ptGame)
         return nullptr;
 #line 368 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(nListNo < TARGET_LISTNO_TOTAL);
+    BC_ASSERT(nListNo < TARGET_LISTNO_TOTAL);
     if (nListNo >= 10)
         return nullptr;
     return ptGame->ap21E8[nListNo];
@@ -417,11 +417,11 @@ void* sub_0000000140E800B0(Object_140E800B0* ptGame, int nListNo)
 static void* sub_0000000140E80150(Object_140E80150* ptGame, UNIT* hUnit)
 {
 #line 384 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(ptGame && hUnit);
+    BC_ASSERT(ptGame && hUnit);
     if (!ptGame || !hUnit)
         return nullptr;
 #line 389 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(UnitGetType(hUnit) == UNIT_PLAYER || UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(UnitGetType(hUnit) == UNIT_PLAYER || UnitGetType(hUnit) == UNIT_MONSTER);
     if (UnitGetType(hUnit) && UnitGetType(hUnit) != 1)
         return nullptr;
     int nLocal1 = UnitGetTargetListNo(hUnit);
@@ -429,7 +429,7 @@ static void* sub_0000000140E80150(Object_140E80150* ptGame, UNIT* hUnit)
         return nullptr;
     Object_140E80150_1* ptTarget = ptGame->ap21E8[nLocal1];
 #line 403 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Targets.cpp"
-    D2_ASSERT(ptTarget);
+    BC_ASSERT(ptTarget);
     if (!ptTarget)
         return nullptr;
     while (ptTarget)

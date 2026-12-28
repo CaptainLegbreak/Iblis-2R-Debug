@@ -5,13 +5,9 @@
 #include <cstring>
 #include <intrin.h>
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/DebugPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Iter_140B14680;
 struct List_140B14680;
@@ -692,7 +688,7 @@ void sub_0000000140B14720(void* pArg1, void* pArg2, int nArg3, unsigned char nAr
     Object_140B14720 tLocal1;
     sub_0000000140366B60(&tLocal1, pArg2);
 #line 163 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Debug\\DebugReader.cpp"
-    D2_ASSERT_TEXT(sub_00000001403674B0((int*)(&tLocal1)), "hashKey.IsValid()");
+    BC_ASSERT_TEXT(sub_00000001403674B0((int*)(&tLocal1)), "hashKey.IsValid()");
     sub_0000000140B15110((Object_140B15110*)pArg1, 0);
     sub_0000000140B151D0((Object_140B151D0*)pArg1, tLocal1.n00);
     sub_0000000140B151D0((Object_140B151D0*)pArg1, nArg3);
@@ -707,7 +703,7 @@ void sub_0000000140B14830(void* pArg1, void* pArg2, int nArg3, unsigned short nA
     Object_140B14830 tLocal1;
     sub_0000000140366B60(&tLocal1, pArg2);
 #line 182 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Debug\\DebugReader.cpp"
-    D2_ASSERT_TEXT(sub_00000001403674B0((int*)(&tLocal1)), "hashKey.IsValid()");
+    BC_ASSERT_TEXT(sub_00000001403674B0((int*)(&tLocal1)), "hashKey.IsValid()");
     sub_0000000140B15110((Object_140B15110*)pArg1, 1);
     sub_0000000140B151D0((Object_140B151D0*)pArg1, tLocal1.n00);
     sub_0000000140B151D0((Object_140B151D0*)pArg1, nArg3);
@@ -722,7 +718,7 @@ void sub_0000000140B14940(void* pArg1, void* pArg2, int nArg3, int nArg4)
     Object_140B14940 tLocal1;
     sub_0000000140366B60(&tLocal1, pArg2);
 #line 201 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Debug\\DebugReader.cpp"
-    D2_ASSERT_TEXT(sub_00000001403674B0((int*)(&tLocal1)), "hashKey.IsValid()");
+    BC_ASSERT_TEXT(sub_00000001403674B0((int*)(&tLocal1)), "hashKey.IsValid()");
     sub_0000000140B15110((Object_140B15110*)pArg1, 2);
     sub_0000000140B151D0((Object_140B151D0*)pArg1, tLocal1.n00);
     sub_0000000140B151D0((Object_140B151D0*)pArg1, nArg3);
@@ -737,7 +733,7 @@ void sub_0000000140B14A50(void* pArg1, void* pArg2, int nArg3, void* pArg4)
     Object_140B14A50 tLocal1;
     sub_0000000140366B60(&tLocal1, pArg2);
 #line 220 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Debug\\DebugReader.cpp"
-    D2_ASSERT_TEXT(sub_00000001403674B0((int*)(&tLocal1)), "hashKey.IsValid()");
+    BC_ASSERT_TEXT(sub_00000001403674B0((int*)(&tLocal1)), "hashKey.IsValid()");
     sub_0000000140B15110((Object_140B15110*)pArg1, 5);
     sub_0000000140B151D0((Object_140B151D0*)pArg1, tLocal1.n00);
     sub_0000000140B151D0((Object_140B151D0*)pArg1, nArg3);
@@ -752,7 +748,7 @@ void sub_0000000140B14B60(Object_140B15110* pArg1, void* pArg2, int nArg3, float
     Object_140B14B60 tLocal1;
     sub_0000000140366B60(&tLocal1, pArg2);
 #line 239 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Debug\\DebugReader.cpp"
-    D2_ASSERT_TEXT(sub_00000001403674B0((int*)(&tLocal1)), "hashKey.IsValid()");
+    BC_ASSERT_TEXT(sub_00000001403674B0((int*)(&tLocal1)), "hashKey.IsValid()");
     sub_0000000140B15110(pArg1, 3);
     sub_0000000140B151D0((Object_140B151D0*)pArg1, tLocal1.n00);
     sub_0000000140B151D0((Object_140B151D0*)pArg1, nArg3);
@@ -770,7 +766,7 @@ void sub_0000000140B14C70(Object_140B15110* pArg1, void* pArg2, int nArg3, void*
     Object_140B14C70 tLocal2;
     sub_0000000140366B60(&tLocal2, pArg2);
 #line 264 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Debug\\DebugReader.cpp"
-    D2_ASSERT_TEXT(sub_00000001403674B0((int*)(&tLocal2)), "hashKey.IsValid()");
+    BC_ASSERT_TEXT(sub_00000001403674B0((int*)(&tLocal2)), "hashKey.IsValid()");
     sub_0000000140B15110(pArg1, 4);
     sub_0000000140B151D0((Object_140B151D0*)pArg1, tLocal2.n00);
     sub_0000000140B151D0((Object_140B151D0*)pArg1, nArg3);
@@ -1087,7 +1083,7 @@ bool sub_0000000140B15CD0(void* pArg1, void* pArg2, int nArg3)
     Object_140B15CD0 tLocal1;
     sub_0000000140366B60(&tLocal1, pArg2);
 #line 589 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Debug\\DebugReader.cpp"
-    D2_ASSERT_TEXT(sub_00000001403674B0((int*)(&tLocal1)), "hashKey.IsValid()");
+    BC_ASSERT_TEXT(sub_00000001403674B0((int*)(&tLocal1)), "hashKey.IsValid()");
     void* pLocal2 = pArg1;
     Object_140B15CD0_1 tLocal3;
     Object_140B15CD0_2* pLocal4 = (Object_140B15CD0_2*)sub_0000000140B17330((Object_140B17330*)pLocal2, sub_0000000140B14530((Object_140B14530*)(&tLocal3), sub_0000000140B174B0(&tLocal1), nArg3));
@@ -1100,7 +1096,7 @@ unsigned short sub_0000000140B15DB0(void* pArg1, void* pArg2, int nArg3)
     Object_140B15DB0 tLocal1;
     sub_0000000140366B60(&tLocal1, pArg2);
 #line 600 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Debug\\DebugReader.cpp"
-    D2_ASSERT_TEXT(sub_00000001403674B0((int*)(&tLocal1)), "hashKey.IsValid()");
+    BC_ASSERT_TEXT(sub_00000001403674B0((int*)(&tLocal1)), "hashKey.IsValid()");
     void* pLocal2 = pArg1;
     Object_140B15DB0_1 tLocal3;
     Object_140B15DB0_2* pLocal4 = (Object_140B15DB0_2*)sub_0000000140B17330((Object_140B17330*)pLocal2, sub_0000000140B14530((Object_140B14530*)(&tLocal3), sub_0000000140B174B0(&tLocal1), nArg3));
@@ -1113,7 +1109,7 @@ int sub_0000000140B15E90(void* pArg1, void* pArg2, int nArg3)
     Object_140B15E90 tLocal1;
     sub_0000000140366B60(&tLocal1, pArg2);
 #line 611 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Debug\\DebugReader.cpp"
-    D2_ASSERT_TEXT(sub_00000001403674B0((int*)(&tLocal1)), "hashKey.IsValid()");
+    BC_ASSERT_TEXT(sub_00000001403674B0((int*)(&tLocal1)), "hashKey.IsValid()");
     void* pLocal2 = pArg1;
     Object_140B15E90_1 tLocal3;
     Object_140B15E90_2* pLocal4 = (Object_140B15E90_2*)sub_0000000140B17330((Object_140B17330*)pLocal2, sub_0000000140B14530((Object_140B14530*)(&tLocal3), sub_0000000140B174B0(&tLocal1), nArg3));
@@ -1126,7 +1122,7 @@ void* sub_0000000140B15F70(void* pArg1, void* pArg2, int nArg3)
     Object_140B15F70 tLocal1;
     sub_0000000140366B60(&tLocal1, pArg2);
 #line 622 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Debug\\DebugReader.cpp"
-    D2_ASSERT_TEXT(sub_00000001403674B0((int*)(&tLocal1)), "hashKey.IsValid()");
+    BC_ASSERT_TEXT(sub_00000001403674B0((int*)(&tLocal1)), "hashKey.IsValid()");
     void* pLocal2 = pArg1;
     Object_140B15F70_1 tLocal3;
     Object_140B15F70_2* pLocal4 = (Object_140B15F70_2*)sub_0000000140B17330((Object_140B17330*)pLocal2, sub_0000000140B14530((Object_140B14530*)(&tLocal3), sub_0000000140B174B0(&tLocal1), nArg3));
@@ -1139,7 +1135,7 @@ float sub_0000000140B16050(void* pArg1, void* pArg2, int nArg3)
     Object_140B16050 tLocal1;
     sub_0000000140366B60(&tLocal1, pArg2);
 #line 633 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Debug\\DebugReader.cpp"
-    D2_ASSERT_TEXT(sub_00000001403674B0((int*)(&tLocal1)), "hashKey.IsValid()");
+    BC_ASSERT_TEXT(sub_00000001403674B0((int*)(&tLocal1)), "hashKey.IsValid()");
     void* pLocal2 = pArg1;
     Object_140B16050_1 tLocal3;
     Object_140B16050_2* pLocal4 = (Object_140B16050_2*)sub_0000000140B17330((Object_140B17330*)pLocal2, sub_0000000140B14530((Object_140B14530*)(&tLocal3), sub_0000000140B174B0(&tLocal1), nArg3));
@@ -1152,7 +1148,7 @@ void* sub_0000000140B16130(void* pArg1, void* pArg2, int nArg3)
     Object_140B16130 tLocal1;
     sub_0000000140366B60(&tLocal1, pArg2);
 #line 644 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Debug\\DebugReader.cpp"
-    D2_ASSERT_TEXT(sub_00000001403674B0((int*)(&tLocal1)), "hashKey.IsValid()");
+    BC_ASSERT_TEXT(sub_00000001403674B0((int*)(&tLocal1)), "hashKey.IsValid()");
     void* pLocal2 = pArg1;
     Object_140B16130_1 tLocal3;
     Object_140B16130_2* pLocal4 = (Object_140B16130_2*)sub_0000000140B17330((Object_140B17330*)pLocal2, sub_0000000140B14530((Object_140B14530*)(&tLocal3), sub_0000000140B174B0(&tLocal1), nArg3));
@@ -1320,7 +1316,7 @@ void sub_0000000140B17CB0(Object_140B17CB0_1* pArg1, Object_140B17CB0_2* pArg2)
     Object_140B17CB0 tLocal1;
     sub_0000000140B16FA0((void**)(&tLocal1), (void**)pArg1);
 #line 987 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\list.h"
-    D2_ASSERT_TEXT((void*)pArg2 != (void*)(&pArg1->n08), "p != &m_end");
+    BC_ASSERT_TEXT((void*)pArg2 != (void*)(&pArg1->n08), "p != &m_end");
     pArg2->p00->p08 = pArg2->p08;
     *pArg2->p08 = pArg2->p00;
     Object_140B17CB0_2* pLocal2 = pArg2;
@@ -1350,7 +1346,7 @@ void sub_0000000140B17F90(Object_140B17F90_3* pArg1, Object_140B17F90* pArg2, Ob
 void sub_0000000140B18010(Object_140B18010* pArg1, void* pArg2)
 {
 #line 116 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\DebugReader.h"
-    D2_ASSERT_TEXT(pArg1->p00, "m_memoryPool");
+    BC_ASSERT_TEXT(pArg1->p00, "m_memoryPool");
     sub_0000000140B16C10(pArg1->p00);
 }
 
@@ -1376,7 +1372,7 @@ void sub_0000000140B18180(Object_140B18180* pArg1)
 void sub_0000000140B18250(Object_140B18250* pArg1, void* pArg2)
 {
 #line 121 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\DebugReader.h"
-    D2_ASSERT_TEXT(pArg1->p00, "m_memoryPool");
+    BC_ASSERT_TEXT(pArg1->p00, "m_memoryPool");
     void* pLocal1 = pArg1->p00;
     sub_0000000140B17B30(pLocal1, pArg2);
 }
@@ -1385,7 +1381,7 @@ void sub_0000000140B18250(Object_140B18250* pArg1, void* pArg2)
 void sub_0000000140B18540(Object_140B18540* pArg1)
 {
 #line 588 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\list.h"
-    D2_ASSERT_TEXT(pArg1->n18 > 0, "m_size > 0");
+    BC_ASSERT_TEXT(pArg1->n18 > 0, "m_size > 0");
     sub_0000000140B17CB0((Object_140B17CB0_1*)pArg1, (Object_140B17CB0_2*)pArg1->p08);
 }
 

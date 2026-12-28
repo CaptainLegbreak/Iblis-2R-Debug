@@ -5,31 +5,13 @@
 #include <intrin.h>
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_VERIFY_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140743210(&site, message); }() && (__debugbreak(), 0))))
-#define BC_ASSERT_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_ASSERT_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct Buffer;
-struct D2AssertSite;
 struct D2ButtonWidgetStrc;
 struct Interface_143F59020;
 struct Interface_143F59020_1;
@@ -66,7 +48,6 @@ struct Object_143F5C3D0;
 struct Object_143F5C3D0_in5A340;
 struct Reported;
 struct TypeField;
-struct VerifySite;
 struct sub_00000001403C03E0_Pair;
 
 
@@ -248,15 +229,6 @@ struct TypeField
     int nKind;                              // 0x20
     int nIndex;                             // 0x24
     long long nExtra;                       // 0x28
-};
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
 };
 struct sub_00000001403C03E0_Pair
 {
@@ -520,7 +492,7 @@ void sub_0000000143F59BC0(LevelUpButtonWidget* pThis)
 void* sub_0000000143F59CF0()
 {
 #line 32 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LevelUpButtonWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("ButtonWidget")[0] == '\0' || sub_00000001415A73B0((void*)"ButtonWidget"), "(\"ButtonWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"ButtonWidget\")", "TypeDesc for base type '" "ButtonWidget" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("ButtonWidget")[0] == '\0' || sub_00000001415A73B0((void*)"ButtonWidget"), "(\"ButtonWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"ButtonWidget\")", "\"TypeDesc for base type '\" \"ButtonWidget\" \"' not found! Check the registration order?\"", sub_0000000140743210, "TypeDesc for base type '" "ButtonWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "type", 5, 2952, TYPE_OF("LevelUpType"), 4, 3, 2964 },
         { "isFloating", TYPE_NONE(1), 2968, nullptr, 1, -1, -1 },

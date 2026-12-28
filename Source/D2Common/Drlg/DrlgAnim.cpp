@@ -2,21 +2,13 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 9 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "bc/assert.h"
 #include <cstdlib>
 #include "D2HaltAssert.h"
 #include "stdarg.h"
 #include "D2Common/DrlgPrivate.h"
 
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
-struct D2AssertSite;
 struct Object_140B50A30;
 struct Object_140B50A30_1;
 struct Object_140B50A30_2;
@@ -46,7 +38,6 @@ struct Object_140B6FC50_3;
 struct Object_140B6FF90_4;
 struct Object_140B701A0_4;
 struct Object_143EAE470;
-struct VerifySite;
 struct sub_0000000143EAE510_Object;
 
 
@@ -205,15 +196,6 @@ struct Object_140B523B0
     void* p00;                              // 0x00
     unsigned char* p08;                     // 0x08
     unsigned char* p10;                     // 0x10
-};
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
 };
 
 extern char g_00000001499BAB00[];   // 0x00000001499BAB00

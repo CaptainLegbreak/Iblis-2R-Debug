@@ -1,6 +1,7 @@
 #pragma once
 // What the files of D2Client/Quest share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/Inlines.h"
@@ -15,7 +16,6 @@ enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_
 enum class E8 : unsigned char {};
 
 struct Buffer;
-struct D2AssertSite;
 struct D2UINameStrc;
 struct Object_140356B90;
 struct Object_140390C50;
@@ -138,7 +138,7 @@ void* sub_00000001404AAC00(Object_1404AAC00*);   // 0x00000001404AAC00
 void* sub_00000001404AAC70(Object_1404AAC70*, Object_1404AAC70_1*);   // 0x00000001404AAC70
 void* sub_00000001404BA630();   // 0x00000001404BA630
 void* sub_00000001404BA640();   // 0x00000001404BA640
-bool sub_00000001404DBE90(D2AssertSite*, const char*);   // 0x00000001404DBE90
+bool sub_00000001404DBE90(bcErrorRecord*, const char*);   // 0x00000001404DBE90
 void sub_000000014053BCA0(void*, int, int, int, int, int, int);   // 0x000000014053BCA0
 void sub_000000014053D6B0(unsigned char, unsigned int, int);   // 0x000000014053D6B0
 void* sub_0000000140547790(void*, void*);   // 0x0000000140547790

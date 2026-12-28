@@ -5,17 +5,13 @@
 #include <cstring>
 #include <string.h>
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "Fog/NarrowCast.h"
 #include "D2Game/PlayerPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 
@@ -1903,7 +1899,7 @@ int sub_0000000140DB14A0(void* pArg1, void* pArg2, void* pArg3, int nArg4)
     void* pLocal10 = pArg3;
     void* hClient = UnitGetClient((UNIT*)pArg2);
 #line 3084 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
-    D2_ASSERT_TEXT(hClient, "hClient");
+    BC_ASSERT(hClient);
     void* pLocal12 = sub_0000000140C83FA0((D2ClientStrc*)((Object_140C83FA0*)hClient));
     sub_00000001404863D0((Object_1404863D0*)pLocal12);
     void* pLocal14;
@@ -2043,7 +2039,7 @@ int sub_0000000140DB1DB0_HandleTrade(D2GameStrc* ptGame, UNIT* hPlayer, const vo
     const D2PackedTradeStrc* ptPacked = (const D2PackedTradeStrc*)pData;
     D2ClientStrc* hClient = UnitGetClient(hPlayer);
 #line 2428 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
-    D2_ASSERT(hClient);
+    BC_ASSERT(hClient);
     D2TradeBufferStrc& tBuffer = ((D2TradeBufferStrc&(*)(D2ClientStrc*))sub_0000000140C83FA0)(hClient);
     tBuffer.clear();
     D2GuardBuffer tGuard(D2UndoBuffer{ tBuffer });
@@ -2541,7 +2537,7 @@ UNIT* PLRTRADE_CreateCubeOutputs(D2GameStrc* pGame, UNIT* hPlayer, D2RecipeStrc*
                                 D2GuidStrc fixupGuid;
                                 bool result = fixupGuid.Create();
 #line 866 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
-                                D2_ASSERT(result && sizeof(fixupGuid) == sizeof(tGuid));
+                                BC_ASSERT(result && sizeof(fixupGuid) == sizeof(tGuid));
                                 memcpy(&tGuid, &fixupGuid, sizeof(tGuid));
                                 ItemSetGUID(hNewItems[ii], &tGuid);
                             }
@@ -2569,7 +2565,7 @@ UNIT* PLRTRADE_CreateCubeOutputs(D2GameStrc* pGame, UNIT* hPlayer, D2RecipeStrc*
                         nQuality = (unsigned char)ItemGetQuality(hItem);
                         int nModClass = ItemGetFileIndex(hItem);
 #line 897 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
-                        D2_ASSERT(nModClass < 32767);
+                        BC_ASSERT(nModClass < 32767);
                         nItemIndex = (unsigned short)(nModClass + 1);
                         nLevel = ItemGetItemLevel(hItem);
                         if (nQuality == 7 && !(pGame->anUniques[nModClass >> 5] & gdwBitMasks[nModClass & 31]))
@@ -2650,7 +2646,7 @@ UNIT* PLRTRADE_CreateCubeOutputs(D2GameStrc* pGame, UNIT* hPlayer, D2RecipeStrc*
             if (abRemoveMods[ii])
             {
 #line 1010 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
-                D2_ASSERT(UnitGetType(hNewItems[ii]) == UNIT_ITEM);
+                BC_ASSERT(UnitGetType(hNewItems[ii]) == UNIT_ITEM);
                 sub_0000000140C09C10(pGame, hNewItems[ii]);
 #line 1013 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
                 void* hInventory = UNITS_GetInventory(hNewItems[ii], __FILE__, __LINE__);
@@ -2666,7 +2662,7 @@ UNIT* PLRTRADE_CreateCubeOutputs(D2GameStrc* pGame, UNIT* hPlayer, D2RecipeStrc*
                         {
                             UNIT* removed = sub_0000000140A6B520(hInventory, hGem);
 #line 1021 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
-                            D2_ASSERT(removed);
+                            BC_ASSERT(removed);
                             if (false)
                                 sub_00000001403A6290(&removed);
                             ItemSetInvPage(hGem, 255);
@@ -2675,7 +2671,7 @@ UNIT* PLRTRADE_CreateCubeOutputs(D2GameStrc* pGame, UNIT* hPlayer, D2RecipeStrc*
                             ItemSetBodyLoc(hGem, 0);
                             UNITS_ChangeAnimMode(hGem, 4);
 #line 1028 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
-                            D2_ASSERT(nRemovedGemCount < blz::extent_v<decltype(hRemovedGems)>);
+                            BC_ASSERT(nRemovedGemCount < blz::extent_v<decltype(hRemovedGems)>);
                             hRemovedGems[nRemovedGemCount] = hGem;
                             ++nRemovedGemCount;
                         }
@@ -2822,12 +2818,12 @@ UNIT* PLRTRADE_CreateCubeOutputs(D2GameStrc* pGame, UNIT* hPlayer, D2RecipeStrc*
         return hNewItems[0];
     }
 #line 1205 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
-    D2_ASSERT(!nRecreate);
+    BC_ASSERT(!nRecreate);
     bool success = ((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, atItems, anItems, nItems, false);
     if (false)
         sub_0000000140BBFFF0(&success);
 #line 1208 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
-    D2_ASSERT(success);
+    BC_ASSERT(success);
     return nullptr;
 }
 
@@ -3426,7 +3422,7 @@ int PLRTRADE_RollRandomItemClassOfSameType(D2GameStrc* pArg1, int nArg2, int nAr
 {
     Object_140DB6B20_1* ptItemStats = (Object_140DB6B20_1*)((const D2ItemsTable*)DATATBLS_GetItemsTable(pArg1->gameVersion));
 #line 653 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
-    D2_ASSERT_TEXT(ptItemStats, "ptItemStats");
+    BC_ASSERT(ptItemStats);
     int nLocal4 = sub_0000000140382210((unsigned long long)(sub_00000001409A1B90(&ptItemStats->n00)));
     void* pLocal5 = sub_0000000140BA5230(pArg1);
     unsigned int nLocal6 = sub_0000000140A20210((D2SeedStrc*)pLocal5, nLocal4);
@@ -3498,11 +3494,11 @@ static bool sub_0000000140DB6E60(D2GameStrc* pArg1, D2ClientStrc* pArg2, UNIT* p
         Object_140DB6E60* pState = nullptr;
         ClientGetTradeState((D2ClientStrc*)((Object_140C83F60*)pLocal2), (D2TradeStateStrc**)((void**)(&pState)));
 #line 1544 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
-        D2_ASSERT(pState);
+        BC_ASSERT(pState);
         if (pState->n08 != nLocal1 || pState->n00 != nArg4)
             continue;
 #line 1550 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
-        D2_ASSERT(!found);
+        BC_ASSERT(!found);
         found = 1;
         *pArg7 = ClientGetControlUnit(pLocal2, 0);
         if (!*pArg7)
@@ -3616,7 +3612,7 @@ static void* sub_0000000140DB70E0(void* pArg1, void* pArg2, void* pArg3, void* p
         Object_140DB70E0_7* pLocal59 = (Object_140DB70E0_7*)pLocal57;
         void* hItem = SUNIT_GetServerUnit((D2GameStrc*)pArg2, 4, pLocal59->n00);
 #line 1913 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
-        D2_ASSERT_TEXT(hItem, "hItem");
+        BC_ASSERT(hItem);
         ItemSetItemCell((UNIT*)hItem, 1);
         D2ItemCellStrc tLocal61;
         tLocal61.nX = (unsigned short)UnitGetGameX((UNIT*)hItem);
@@ -3633,7 +3629,7 @@ static void* sub_0000000140DB70E0(void* pArg1, void* pArg2, void* pArg3, void* p
         Object_140DB70E0_10* pLocal65 = (Object_140DB70E0_10*)pLocal63;
         void* hItem = SUNIT_GetServerUnit((D2GameStrc*)pArg2, 4, pLocal65->n00);
 #line 1941 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
-        D2_ASSERT_TEXT(hItem, "hItem");
+        BC_ASSERT(hItem);
         D2ItemCellStrc tLocal67;
         tLocal67.nX = pLocal65->n0C;
         tLocal67.nY = pLocal65->n0E;
@@ -3675,7 +3671,7 @@ static void sub_0000000140DB7A60(D2GameStrc* pArg1, UNIT* pArg2)
 {
     void* inv = UNITS_GetInventory(pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp", 0x66F);
 #line 1648 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
-    D2_ASSERT_TEXT(inv, "inv");
+    BC_ASSERT(inv);
     void* pLocal2 = INVENTORY_GetFirstItem((D2InventoryStrc const*)inv);
     Object_140DB7A60 tLocal4;
     for (; pLocal2; pLocal2 = ItemGetNextItem((UNIT*)pLocal2))
@@ -5229,7 +5225,7 @@ void sub_0000000140DC36F0(Object_140DC36F0* pArg1)
     void* pLocal4 = *pArg1->p00;
     bool success = ITEMMODE_EquipCursorItem((UNIT*)pLocal4, (D2ItemPlaceStrc*)pLocal3, pLocal2, pLocal1, 0);
 #line 2217 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
-    D2_ASSERT(success);
+    BC_ASSERT(success);
     if (0)
         sub_0000000140BBFFF0(&success);
 }
@@ -5274,7 +5270,7 @@ void sub_0000000140DC3A40(Object_140DC3A40* pArg1)
     void* pLocal4 = *pArg1->p00;
     bool success = ((bool(*)(void*, void*, void*, void*, void*, void*, void*, unsigned char))ITEMMODE_MoveItems)(pLocal4, nullptr, pLocal3, nullptr, pLocal2, nullptr, pLocal1, 1);
 #line 2233 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
-    D2_ASSERT(success);
+    BC_ASSERT(success);
     if (0)
         sub_0000000140BBFFF0(&success);
 }

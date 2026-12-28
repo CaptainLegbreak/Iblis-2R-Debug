@@ -3,44 +3,18 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <initializer_list>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_ASSERT_SAY(expr, captures, text, message, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        __VA_ARGS__ }() && (__debugbreak(), 0)))
-#define BC_VERIFIED(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140743210(&site, message); }() && (__debugbreak(), 0))))
-#define BC_ASSERT_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_ASSERT_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct Buffer;
 struct Container_140743CD0;
-struct D2AssertSite;
 struct D2ButtonWidgetStrc;
 struct D2UIWidgetStrc;
 struct Element_140742B10;
@@ -121,7 +95,6 @@ struct TargetingController;
 struct Text5;
 struct Text6;
 struct TypeField;
-struct VerifySite;
 struct sub_00000001403C03E0_Pair;
 struct sub_00000001415FBD30_Object;
 
@@ -613,15 +586,6 @@ struct TypeField
     int nIndex;                             // 0x24
     long long nExtra;                       // 0x28
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct bcRefCount
 {
     ~bcRefCount();   // 0x0000000140743E70
@@ -666,7 +630,7 @@ Object_140744710* sub_0000000140744710(void* pOwner, void* pFirst, void* pSecond
 void sub_000000014073F240(SkillSelectButtonWidget* pThis)
 {
 #line 48 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectButtonWidget.cpp"
-    BC_ASSERT_SAY((int)pThis->m_skillIconFilenamesCount == 9, (&c0 = *(Object_140744420_2*)pThis), "m_skillIconFilenamesCount == NUM_PLAYERCLASS + 1", "\"skillIconFilenames must have the filenames for each class' skill icon plus one for the common icon shared for all classes\"", Object_140744420 tLocal1; tLocal1.n00 = 9; return sub_0000000140743380(&site, (void*)"skillIconFilenames must have the filenames for each class' skill icon plus one for the common icon shared for all classes", &(&c0)->nD88, &tLocal1););
+    BC_ASSERT_SAY((int)pThis->m_skillIconFilenamesCount == 9, (&c0 = *(Object_140744420_2*)pThis), "m_skillIconFilenamesCount == NUM_PLAYERCLASS + 1", "\"skillIconFilenames must have the filenames for each class' skill icon plus one for the common icon shared for all classes\"", Object_140744420 tLocal1; tLocal1.n00 = 9; return sub_0000000140743380(&record, (void*)"skillIconFilenames must have the filenames for each class' skill icon plus one for the common icon shared for all classes", &(&c0)->nD88, &tLocal1););
     sub_0000000140744820((Object_140744820*)pThis, &((Object_14073F240_1(&)[9])pThis->m_skillIconFilenames)[8]);
     pThis->pC00 = sub_0000000140366710(pThis, (void*)"SelectionBorder");
     pThis->pBF0 = sub_00000001406994F0(pThis, (void*)"QuantityText");
@@ -894,7 +858,7 @@ void sub_000000014073FE60(SkillSelectButtonWidget* pThis)
             return;
         int nLocal6 = sub_0000000140741EE0();
 #line 474 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectButtonWidget.cpp"
-        if (BC_VERIFIED(nLocal6 != 0, "targetSide != SkillSelectButtonSide::None"))
+        if (BC_VERIFY_TEXT(nLocal6 != 0, "targetSide != SkillSelectButtonSide::None"))
         {
             int nLocal7 = pThis->nC08;
             if (nLocal6 == 1)
@@ -923,7 +887,7 @@ void sub_000000014073FE60(SkillSelectButtonWidget* pThis)
 void* sub_0000000140740060()
 {
 #line 34 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectButtonWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("ButtonWidget")[0] == '\0' || sub_00000001415A73B0((void*)"ButtonWidget"), "(\"ButtonWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"ButtonWidget\")", "TypeDesc for base type '" "ButtonWidget" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("ButtonWidget")[0] == '\0' || sub_00000001415A73B0((void*)"ButtonWidget"), "(\"ButtonWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"ButtonWidget\")", "\"TypeDesc for base type '\" \"ButtonWidget\" \"' not found! Check the registration order?\"", sub_0000000140743210, "TypeDesc for base type '" "ButtonWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "side", 5, 2952, TYPE_OF("SkillSelectButtonSide"), 4, -1, -1 },
         { "skillButton", 5, 3096, TYPE_OF("SKILL_BUTTON"), 4, -1, -1 },

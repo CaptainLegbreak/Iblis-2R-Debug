@@ -4,28 +4,15 @@
 // iblis: std:c++17
 #include <initializer_list>
 #include <cstdlib>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
 #include "D2Client/BVTPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 #define UnitGetClass(u) UnitGetClassEx((u), __FILE__, __LINE__)
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014048B790(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE_sub_000000014040C4B0(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014040C4B0(&site, message); }() && (__debugbreak(), 0))))
 
 struct Buffer;
-struct D2AssertSite;
 struct Element_1403D49E0;
 struct Element_1403D49E0_in28EA0;
 struct Empty;
@@ -543,7 +530,7 @@ void sub_0000000140829380(void* pArg1)
 {
     void* pLocal1 = &((Object_140829380*)GetGlobalInitParams())->n140D;
 #line 53 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    D2_ASSERT_TEXT(!bcIsStrNullOrEmpty((char*)pLocal1), "!bcIsStrNullOrEmpty(bvtOutputDir)");
+    BC_ASSERT_TEXT(!bcIsStrNullOrEmpty((char*)pLocal1), "!bcIsStrNullOrEmpty(bvtOutputDir)");
     if (!sub_00000001437975D0(pLocal1))
     {
         int nLocal2 = sub_0000000143797690(pLocal1, 1);
@@ -574,9 +561,9 @@ void sub_000000014082F160(void* pTest)
 {
     UNIT* player = UnitGetControl(UnitGetControlIndex());
 #line 222 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    D2_ASSERT(player);
+    BC_ASSERT(player);
 #line 223 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    D2_ASSERT(UnitGetClass(player) == PLAYERCLASS_DEFAULT);
+    BC_ASSERT(UnitGetClass(player) == PLAYERCLASS_DEFAULT);
 }
 
 // 0x000000014082F320
@@ -584,14 +571,14 @@ void sub_000000014082F320(void* pArg1)
 {
     void* pLocal1 = UISystem::GetPanel("JoinGamePanel");
 #line 208 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pLocal1 && sub_000000014038FF10((Object_14038FF10*)pLocal1), "createGamePanel && createGamePanel->GetVisible()", "JoinGamePanel does not exist");
+    BC_ASSERT_MESSAGE(pLocal1 && sub_000000014038FF10((Object_14038FF10*)pLocal1), "createGamePanel && createGamePanel->GetVisible()", sub_000000014048B790, "JoinGamePanel does not exist");
     unsigned char nLocal3;
     void* pLocal2 = sub_0000000140335370(&nLocal3);
     void* pLocal4 = &((Object_14082F320*)GetGlobalInitParams())->n11FD;
     Object_14082F320_1 tLocal5;
     sub_00000001403353E0(&tLocal5, pLocal4, (unsigned long long)pLocal2);
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    D2_ASSERT_TEXT(!bcIsStrNullOrEmpty((char*)sub_000000014033DC20(&tLocal5)), "!bcIsStrNullOrEmpty(gameName.c_str())");
+    BC_ASSERT_TEXT(!bcIsStrNullOrEmpty((char*)sub_000000014033DC20(&tLocal5)), "!bcIsStrNullOrEmpty(gameName.c_str())");
     void* pLocal6 = sub_000000014082CE60(pLocal1, (void*)"NameInput");
     Object_14082F320_2 tLocal7;
     ((sub_00000001403C03E0_Pair*)(&tLocal5))->Make(&tLocal7);
@@ -601,11 +588,6 @@ void sub_000000014082F320(void* pArg1)
     FreeBuffer(*(Buffer*)(&tLocal5));
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001406990C0(&site, message); }() && (__debugbreak(), 0))))
 // 0x000000014082F510
 void sub_000000014082F510(void* pArg1)
 {
@@ -615,7 +597,7 @@ void sub_000000014082F510(void* pArg1)
         void* pLocal1 = UISystem::GetPanel("MainMenuPanel");
         Object_14038FF10* pLocal2 = (Object_14038FF10*)sub_00000001406A2C30(pLocal1, (void*)"SecondaryContextButton");
 #line 102 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-        D2_ASSERT_TEXT_MESSAGE(pLocal2 && sub_000000014038FF10(pLocal2), "lobbyButton && lobbyButton->GetVisible()", "Lobby button does not exist");
+        BC_ASSERT_MESSAGE(pLocal2 && sub_000000014038FF10(pLocal2), "lobbyButton && lobbyButton->GetVisible()", sub_00000001406990C0, "Lobby button does not exist");
         pLocal2->Slot24();
         return;
     }
@@ -623,11 +605,6 @@ void sub_000000014082F510(void* pArg1)
     Object_14082F510* pLocal4 = (Object_14082F510*)sub_00000001406A2C30(pLocal3, (void*)"QuickPlayButton");
     pLocal4->Slot24();
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014048B790(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x000000014082F7A0
 void sub_000000014082F7A0(void* pArg1)
@@ -642,11 +619,6 @@ void sub_000000014082F7A0(void* pArg1)
     UNITMODE_DoUnitAction(sub_0000000140381860((int*)sub_00000001403837F0(&nLocal7, &nLocal6)), pLocal1, nLocal4, nLocal5);
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014037A990(&site, message); }() && (__debugbreak(), 0))))
 // 0x000000014082F850
 void sub_000000014082F850(void* pArg1)
 {
@@ -654,7 +626,7 @@ void sub_000000014082F850(void* pArg1)
     {
         void* pLocal1 = UISystem::GetPanel("CreateGamePanel");
 #line 135 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-        D2_ASSERT_TEXT_MESSAGE(pLocal1 && sub_000000014038FF10((Object_14038FF10*)pLocal1), "createGamePanel && createGamePanel->GetVisible()", "CreateGamePanel does not exist");
+        BC_ASSERT_MESSAGE(pLocal1 && sub_000000014038FF10((Object_14038FF10*)pLocal1), "createGamePanel && createGamePanel->GetVisible()", sub_000000014037A990, "CreateGamePanel does not exist");
         void* pLocal2 = sub_000000014082CE60(pLocal1, (void*)"GameNameInput");
         Object_14082F850 tLocal4;
         void* pLocal3 = sub_0000000140829230(&tLocal4);
@@ -666,47 +638,27 @@ void sub_000000014082F850(void* pArg1)
         ((Interface_14082F850*)pLocal6)->vf24();
     }
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014048B790(&site, message); }() && (__debugbreak(), 0))))
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014082B430(&site, message); }() && (__debugbreak(), 0))))
 // 0x000000014082F9A0
 void sub_000000014082F9A0(void* pArg1)
 {
     Object_14038FF10* pLocal1 = (Object_14038FF10*)UISystem::GetPanel("LobbyBackgroundPanel");
 #line 204 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pLocal1 && sub_000000014038FF10(pLocal1), "lobbyBackgroundPanel && lobbyBackgroundPanel->GetVisible()", "We are not on the lobby screen when we expected to be");
+    BC_ASSERT_MESSAGE(pLocal1 && sub_000000014038FF10(pLocal1), "lobbyBackgroundPanel && lobbyBackgroundPanel->GetVisible()", sub_000000014082B430, "We are not on the lobby screen when we expected to be");
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014048B790(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x000000014082FB20
 void sub_000000014082FB20(void* pArg1)
 {
     UNIT* player = UnitGetControl(UnitGetControlIndex());
 #line 147 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    D2_ASSERT(player);
+    BC_ASSERT(player);
 #line 148 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    D2_ASSERT_TEXT(!UnitGetClassEx(player, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"), 148), "UnitGetClass(player) == PLAYERCLASS_DEFAULT");
+    BC_ASSERT_TEXT(!UnitGetClassEx(player, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"), 148), "UnitGetClass(player) == PLAYERCLASS_DEFAULT");
     if (GetGlobalInitParams()->n11FC)
         sub_0000000140829380((void*)((char const*)"game_ready"));
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014082B430(&site, message); }() && (__debugbreak(), 0))))
 // 0x000000014082FCB0
 void sub_000000014082FCB0(void* pArg1)
 {
@@ -714,36 +666,26 @@ void sub_000000014082FCB0(void* pArg1)
     {
         void* pLocal1 = UISystem::GetPanel("LobbyBackgroundPanel");
 #line 118 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-        D2_ASSERT_TEXT_MESSAGE(pLocal1 && sub_000000014038FF10((Object_14038FF10*)pLocal1), "lobbyBackgroundPanel && lobbyBackgroundPanel->GetVisible()", "We are not on the lobby screen when we expected to be");
+        BC_ASSERT_MESSAGE(pLocal1 && sub_000000014038FF10((Object_14038FF10*)pLocal1), "lobbyBackgroundPanel && lobbyBackgroundPanel->GetVisible()", sub_000000014082B430, "We are not on the lobby screen when we expected to be");
         void* pLocal2 = sub_00000001406B5E40(pLocal1, (void*)"LobbyTabs");
         sub_00000001415EB2B0((Object_1415EC9C0*)pLocal2, 0, 0);
         return;
     }
     void* pLocal3 = UISystem::GetPanel("PlayPanel");
 #line 126 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    D2_ASSERT_TEXT_MESSAGE_sub_000000014040C4B0(pLocal3 && sub_000000014038FF10((Object_14038FF10*)pLocal3), "playPanel && playPanel->GetVisible()", "PlayPanel doesn't exist or isn't visible.");
+    BC_ASSERT_MESSAGE(pLocal3 && sub_000000014038FF10((Object_14038FF10*)pLocal3), "playPanel && playPanel->GetVisible()", sub_000000014040C4B0, "PlayPanel doesn't exist or isn't visible.");
     void* pLocal4 = sub_00000001406A2C30(pLocal3, (void*)"SoloPlay");
     ((Interface_14082FCB0*)pLocal4)->vf24();
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014048B790(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x000000014082FE00
 void sub_000000014082FE00(void* pUnused)
 {
 #line 187 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    D2_ASSERT(OnlineServices::IsFullySignedIn());
+    BC_ASSERT(OnlineServices::IsFullySignedIn());
     sub_0000000140829380("client_online");
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001406990C0(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000140830080
 void sub_0000000140830080(void* pArg1)
 {
@@ -751,19 +693,14 @@ void sub_0000000140830080(void* pArg1)
     void* pLocal1 = UISystem::GetPanel("MainMenuPanel");
     Object_14038FF10* pLocal2 = (Object_14038FF10*)sub_00000001406A2C30(pLocal1, (void*)"SecondaryContextButton");
 #line 198 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pLocal2 && sub_000000014038FF10(pLocal2), "lobbyButton && lobbyButton->GetVisible()", "Lobby button does not exist");
+    BC_ASSERT_MESSAGE(pLocal2 && sub_000000014038FF10(pLocal2), "lobbyButton && lobbyButton->GetVisible()", sub_00000001406990C0, "Lobby button does not exist");
     pLocal2->Slot24();
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014048B790(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x00000001408301D0
 void sub_00000001408301D0(void* pArg1)
 {
 #line 239 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    D2_ASSERT(gnGameType == GT_JOIN_MULTIPLAYER && gfGameRunning);
+    BC_ASSERT(gnGameType == GT_JOIN_MULTIPLAYER && gfGameRunning);
 }
 

@@ -3,23 +3,11 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <intrin.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2UI/Widgets.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_00000001409E2D30(&site, message); }() && (__debugbreak(), 0))))
 
 struct Buffer;
 struct Class_sub_00000001415D8460;
@@ -52,7 +40,6 @@ struct Object_143F1FC50_in1F7C0;
 struct Object_143F1FD10;
 struct Object_143F204D0;
 struct StringView_1406013D0;
-struct VerifySite;
 struct sub_0000000140384160_Arg;
 
 enum class Byte : unsigned char {};
@@ -217,15 +204,6 @@ struct StringView_1406013D0
 {
     char _unk0x00[0x28];
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000140384160_Arg
 {
     sub_0000000140384160_Arg(void*);   // 0x0000000140384160
@@ -254,11 +232,11 @@ void sub_0000000143F1F240(LootFilterRuleDetailsListItem* pThis)
     pThis->m_subCatContainer = sub_000000014074ADF0(pThis, (void*)"SubCategoryTemplate");
     pThis->m_itemContainer = sub_000000014074ADF0(pThis, (void*)"ItemTemplate");
 #line 24 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListItem.cpp"
-    D2_ASSERT_TEXT(pThis->m_parentCatContainer, "m_parentCatContainer");
+    BC_ASSERT_TEXT(pThis->m_parentCatContainer, "m_parentCatContainer");
 #line 25 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListItem.cpp"
-    D2_ASSERT_TEXT(pThis->m_subCatContainer, "m_subCatContainer");
+    BC_ASSERT_TEXT(pThis->m_subCatContainer, "m_subCatContainer");
 #line 26 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListItem.cpp"
-    D2_ASSERT_TEXT(pThis->m_itemContainer, "m_itemContainer");
+    BC_ASSERT_TEXT(pThis->m_itemContainer, "m_itemContainer");
     sub_0000000143F1FD10(pThis, (Object_143F1FD10*)pThis->m_parentCatContainer, 0);
     sub_0000000143F1FD10(pThis, (Object_143F1FD10*)pThis->m_subCatContainer, 0);
     sub_0000000143F1FD10(pThis, (Object_143F1FD10*)pThis->m_itemContainer, 0);
@@ -323,7 +301,7 @@ void* sub_0000000143F1F700(Object_143F1FC50* pArg1, void* pArg2, unsigned char n
 {
     Widget* widgetContainer = (Widget*)sub_0000000143F1FC50(pArg1, nArg3);
 #line 96 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListItem.cpp"
-    D2_ASSERT(widgetContainer);
+    BC_ASSERT(widgetContainer);
     Widget* pLocal1 = FindTile_140496060(widgetContainer, (char const*)"Image");
     if (pLocal1)
     {
@@ -339,17 +317,17 @@ void* sub_0000000143F1F700(Object_143F1FC50* pArg1, void* pArg2, unsigned char n
 void sub_0000000143F1F7C0(Object_143F1F7C0* pArg1, void* pArg2)
 {
 #line 108 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListItem.cpp"
-    if (!BC_VERIFY_VALUE(pArg2 && sub_0000000143F20A60(pArg2), "entryData && entryData->GetCategoryDetails()"))
+    if (!BC_VERIFY_TEXT(pArg2 && sub_0000000143F20A60(pArg2), "entryData && entryData->GetCategoryDetails()"))
     {
         return;
     }
     ((Object_143F1FC50_in1F7C0*)pArg1)->sub_0000000143F1FD80((unsigned char)sub_0000000143F20AA0(pArg2));
 #line 114 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListItem.cpp"
-    D2_ASSERT_TEXT(pArg1->p850, "m_checkbox");
+    BC_ASSERT_TEXT(pArg1->p850, "m_checkbox");
 #line 115 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListItem.cpp"
-    D2_ASSERT_TEXT(pArg1->p858, "m_textWidget");
+    BC_ASSERT_TEXT(pArg1->p858, "m_textWidget");
 #line 116 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListItem.cpp"
-    D2_ASSERT_TEXT(pArg1->p868, "m_backgroundImage");
+    BC_ASSERT_TEXT(pArg1->p868, "m_backgroundImage");
     ((Class_sub_00000001415D8460*)(((void*)(pArg1->p858))))->sub_00000001415D8460(((void*)(sub_0000000143F20AC0(pArg2))));
     Object_143F1F7C0_1 tLocal3;
     unsigned char nLocal4;
@@ -400,7 +378,7 @@ void* sub_0000000143F1FC50(Object_143F1FC50* pArg1, unsigned char nArg2)
         break;
     default:
 #line 160 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListItem.cpp"
-        D2_ASSERT_MESSAGE(false, "unknown rule detail list entry type");
+        BC_ASSERT_MESSAGE(false, "false", sub_00000001409E2D30, "unknown rule detail list entry type");
         pLocal1 = nullptr;
     }
     return pLocal1;
@@ -426,9 +404,9 @@ void sub_0000000143F1FF60(LootFilterRuleDetailsListItem* pThis)
     {
         void* pLocal2;
         if (!sub_000000014074C0B0((Object_14074C0B0*)pThis->p860))
-            pLocal2 = StrGetStringByKey(StringView("LootFilterExpandCategory"));
+            pLocal2 = StrGetStringByKey(blz::string_view("LootFilterExpandCategory"));
         else
-            pLocal2 = StrGetStringByKey(StringView("LootFilterCollapseCategory"));
+            pLocal2 = StrGetStringByKey(blz::string_view("LootFilterCollapseCategory"));
         void* pLocal3 = pLocal2;
         StringView_1406013D0 tLocal4;
         unsigned char nLocal5;

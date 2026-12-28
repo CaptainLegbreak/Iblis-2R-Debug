@@ -5,14 +5,10 @@
 #include <xmmintrin.h>
 #include <cstdlib>
 #include "intrin.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/DrawPrivate.h"
 
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_000000014046CA40(&site, message); }() && (__debugbreak(), 0))))
 
 struct Cell_1404687D0;
 struct D2DrlgActStrc;
@@ -681,7 +677,7 @@ void* DLIGHTMAP_MakeLightEntry(UNIT* pArg1, int nArg2, int nArg3, unsigned char 
     else
     {
 #line 312 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dLightMap.cpp"
-        D2_ASSERT_MESSAGE(0, "Tried to add a light with zero radius");
+        BC_ASSERT_MESSAGE(0, "0", sub_000000014046CA40, "Tried to add a light with zero radius");
         exit(-1);
     }
     return nullptr;

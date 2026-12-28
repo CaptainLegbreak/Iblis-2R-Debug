@@ -7,36 +7,14 @@
 #include <intrin.h>
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "stdarg.h"
 #include "D2Client/EnginePrivate.h"
 
-#define BC_ASSERT_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_ASSERT_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_ASSERT_SAY(expr, captures, text, message, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        __VA_ARGS__ }() && (__debugbreak(), 0)))
 
 struct Buffer;
 struct Class_14049A420;
-struct D2AssertSite;
 struct D2HashedFileEntryStrc;
 struct D2HashedFileStrc;
 struct D2InventoryStrc;
@@ -3167,7 +3145,7 @@ static void* GFX_LoadHashedEntry(Object_14053E7C0_9* pArg1, void* pArg2)
             sub_0000000140547050(&pLocal17);
         }
 #line 449 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp"
-        D2_ASSERT_TEXT(pLocal17->n02 <= 64, "swapCofHeader->bNumDirections <= 64");
+        BC_ASSERT_TEXT(pLocal17->n02 <= 64, "swapCofHeader->bNumDirections <= 64");
         int nLocal18 = GFX_HashName(&tLocal1);
         pLocal16->p00 = (void*)pArg1->a18[nLocal18];
         pArg1->a18[nLocal18] = (long long)pLocal16;
@@ -3211,7 +3189,7 @@ static void sGFXLoadCofDataFile(Object_14053EBF0* pArg1, void* pArg2)
         ReleaseBuffer(*(Buffer*)(&tLocal9));
         ((Object_141321170_1404270D0*)(&tLocal8))->Object_141321170_1404270D0::~Object_141321170_1404270D0();
 #line 501 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp"
-        D2_ASSERT_TEXT(sub_00000001405338E0((Object_1405338E0*)((Class_14049A420*)(&tLocal2))->operator->()), "hnd->IsValid()");
+        BC_ASSERT_TEXT(sub_00000001405338E0((Object_1405338E0*)((Class_14049A420*)(&tLocal2))->operator->()), "hnd->IsValid()");
         pLocal3 = sub_000000014049AB90(((Class_14049A420*)(&tLocal2))->operator->());
         pLocal4 = sub_000000014054A7C0(((Class_14049A420*)(&tLocal2))->operator->());
     }
@@ -3245,9 +3223,9 @@ static void sGFXLoadCofDataFile(Object_14053EBF0* pArg1, void* pArg2)
         pLocal11 = (Object_14053EBF0_12*)(&((char*)pLocal11)[nLocal17]);
         nLocal12 -= nLocal17;
 #line 560 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp"
-        D2_ASSERT_TEXT(strlen((const char*)pLocal14->a0C) == 7, "bcStrLen(ptCofData->szFileName) == 7");
+        BC_ASSERT_TEXT(strlen((const char*)pLocal14->a0C) == 7, "bcStrLen(ptCofData->szFileName) == 7");
 #line 561 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp"
-        D2_ASSERT_TEXT((char)pLocal14->a0C[0], "ptCofData->szFileName[0] != '\\0'");
+        BC_ASSERT_TEXT((char)pLocal14->a0C[0], "ptCofData->szFileName[0] != '\\0'");
         pLocal11 = (Object_14053EBF0_12*)(&((char*)pLocal11)[pLocal14->n08]);
         nLocal12 -= pLocal14->n08;
         nLocal13 += pLocal14->n08 + 32ULL;
@@ -3659,7 +3637,7 @@ static int sub_0000000140540260(void* pArg1, int nArg2)
     {
         Object_140540260 tLocal7;
 #line 1465 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp"
-        BC_ASSERT_SAY(false, (&c0 = *(char*)(&tLocal7), &c1 = *(Object_1405492A0_in40260*)(&nArg2), &c2 = *(Object_1405492A0_2*)(&nLocal2)), "0", "csprintf(szTemp, \"[GFX.CPP] Mode (%i) is not used by monster (%i)\", nMode, nClass)", void* pLocal1 = sub_0000000140547950((&c0), (void*)"[GFX.CPP] Mode (%i) is not used by monster (%i)", (&c1)->n00, (&c2)->n00); return ((bool(*)(void*, void*))sub_0000000140546760)(&site, &pLocal1););
+        BC_ASSERT_SAY(false, (&c0 = *(char*)(&tLocal7), &c1 = *(Object_1405492A0_in40260*)(&nArg2), &c2 = *(Object_1405492A0_2*)(&nLocal2)), "0", "csprintf(szTemp, \"[GFX.CPP] Mode (%i) is not used by monster (%i)\", nMode, nClass)", void* pLocal1 = sub_0000000140547950((&c0), (void*)"[GFX.CPP] Mode (%i) is not used by monster (%i)", (&c1)->n00, (&c2)->n00); return ((bool(*)(void*, void*))sub_0000000140546760)(&record, &pLocal1););
         exit(-1);
     }
     return 1;
@@ -3723,7 +3701,7 @@ static int GFX_LoadObjectGfx(void* pArg1, unsigned int nArg2)
     {
         Object_140540550_1 tLocal9;
 #line 1554 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp"
-        BC_ASSERT_SAY(false, (&c0 = *(char*)(&tLocal9), &c1 = *(Object_140549680*)(&nArg2), &c2 = *(Object_140549680_2*)(&nLocal2)), "0", "csprintf(szTemp, \"[GFX.CPP] Mode (%i) is not used by object (%i)\", nMode, nClass)", void* pLocal1 = sub_0000000140547950((&c0), (void*)"[GFX.CPP] Mode (%i) is not used by object (%i)", (&c1)->n00, (&c2)->n00); return ((bool(*)(void*, void*))sub_0000000140546760)(&site, &pLocal1););
+        BC_ASSERT_SAY(false, (&c0 = *(char*)(&tLocal9), &c1 = *(Object_140549680*)(&nArg2), &c2 = *(Object_140549680_2*)(&nLocal2)), "0", "csprintf(szTemp, \"[GFX.CPP] Mode (%i) is not used by object (%i)\", nMode, nClass)", void* pLocal1 = sub_0000000140547950((&c0), (void*)"[GFX.CPP] Mode (%i) is not used by object (%i)", (&c1)->n00, (&c2)->n00); return ((bool(*)(void*, void*))sub_0000000140546760)(&record, &pLocal1););
         exit(-1);
     }
     return 1;
@@ -5294,9 +5272,9 @@ void sub_000000014054AD00(Object_14054AD00* pArg1, unsigned int nArg2, unsigned 
 void* sub_000000014054ADC0(void* dest, void* source, void* pArg3, void* pArg4)
 {
 #line 198 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\include\\SStr.inl"
-    D2_ASSERT_TEXT(dest, "dest != nullptr");
+    BC_ASSERT_TEXT(dest, "dest != nullptr");
 #line 199 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\include\\SStr.inl"
-    D2_ASSERT_TEXT(source, "source != nullptr");
+    BC_ASSERT_TEXT(source, "source != nullptr");
     void* pLocal1 = sub_0000000143AB2EA0(source, pArg3);
     if (pArg4)
     {
@@ -5324,7 +5302,7 @@ void sub_000000014054B060(Object_14054B060* pArg1, unsigned int nArg2)
     nArg2 = *(unsigned int*)sub_0000000140547730((Object_140547730*)(&nLocal2), (Object_140547730_1*)(&nArg2));
     void* mem = pArg1->p00->Slot1((void*)(unsigned long long)nArg2, 1);
 #line 434 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\internal\\vector.inl"
-    D2_ASSERT(mem != nullptr);
+    BC_ASSERT(mem != nullptr);
     void* pLocal3 = sub_0000000140546EB0(mem, pArg1->p08, pArg1->n10);
     sub_0000000140546E80(pArg1->p08, pArg1->n10);
     pArg1->p00->Slot4(pArg1->p08);

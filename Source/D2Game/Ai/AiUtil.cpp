@@ -3,17 +3,13 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/AiPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2AiFindStrc;
 struct D2AiSearchStrc;
@@ -378,19 +374,19 @@ static void* sub_0000000140E91D10(void* pArg1, void* pArg2, void* pArg3, void* p
 UNIT* AIUTIL_FindTargetWithCallback(D2GameStrc* pArg1, void* hUnit, D2AiSearchStrc* pArg3, void* pfnFind, int eFindType)
 {
 #line 1214 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
 #line 1215 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp"
-    D2_ASSERT(eFindType > AIFIND_NONE && eFindType < NUM_AIFIND);
+    BC_ASSERT(eFindType > AIFIND_NONE && eFindType < NUM_AIFIND);
 #line 1216 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp"
-    D2_ASSERT(eFindType != AIFIND_SPECIAL || pfnFind);
+    BC_ASSERT(eFindType != AIFIND_SPECIAL || pfnFind);
 #line 1217 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp"
-    D2_ASSERT(eFindType != AIFIND_SPECIAL_CONTROL || pfnFind);
+    BC_ASSERT(eFindType != AIFIND_SPECIAL_CONTROL || pfnFind);
     Object_140E8E9D0* pLocal1 = &g_0000000145D739D0[eFindType];
     int nLocal2 = pLocal1->n00;
     if (pLocal1->p08)
         pfnFind = pLocal1->p08;
 #line 1255 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp"
-    D2_ASSERT(pfnFind);
+    BC_ASSERT(pfnFind);
     if (!pfnFind)
         return nullptr;
     switch (nLocal2)
@@ -512,7 +508,7 @@ void sub_0000000140E8F190(UNIT* pArg1, int* pArg2, int* pArg3)
 {
     int type = pArg1->dwUnitType;
 #line 1861 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp"
-    D2_ASSERT(type == UNIT_PLAYER || type == UNIT_MONSTER);
+    BC_ASSERT(type == UNIT_PLAYER || type == UNIT_MONSTER);
     if (type != 0 && type != 1)
     {
         *pArg2 = 0;
@@ -540,7 +536,7 @@ void sub_0000000140E8F280(void* pArg1, int nArg2)
         return;
     }
 #line 1894 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp"
-    D2_ASSERT_TEXT(nArg2 >= -1 && nArg2 < 2, "thinkWrapperType >= AiThinkWrapperType::None && thinkWrapperType < AiThinkWrapperType::Count");
+    BC_ASSERT_TEXT(nArg2 >= -1 && nArg2 < 2, "thinkWrapperType >= AiThinkWrapperType::None && thinkWrapperType < AiThinkWrapperType::Count");
     pLocal1->nSpecialState = nArg2;
 }
 
@@ -672,7 +668,7 @@ void* sub_0000000140E8F560(void* pArg1, void* pArg2, void* pArg3, Object_140E8F5
                 if (pLocal10)
                 {
 #line 1353 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp"
-                    D2_ASSERT_TEXT(!UnitGetType((UNIT*)pLocal10->p00), "UnitGetType(ptTargetNode->hUnit) == UNIT_PLAYER");
+                    BC_ASSERT_TEXT(!UnitGetType((UNIT*)pLocal10->p00), "UnitGetType(ptTargetNode->hUnit) == UNIT_PLAYER");
                     void* pLocal16 = pLocal10->p00;
                     if (nLocal12 == UnitGetAct((UNIT*)pLocal16) && UnitGetRoom((UNIT*)pLocal16) && !DungeonTestRoomTown((Room*)UnitGetRoom((UNIT*)pLocal16)))
                     {
@@ -857,10 +853,10 @@ int AIUTIL_GetDistanceToCoordinates_FullUnitSize(UNIT* pArg1, UNIT* pArg2)
 int AIUTIL_GetDistanceToCoordinates(UNIT* hUnit, int nArg2, int nArg3)
 {
 #line 147 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     D2DynamicPathStrc* hPath = UnitGetPath(hUnit);
 #line 150 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp"
-    D2_ASSERT(hPath);
+    BC_ASSERT(hPath);
     int nLocal1 = sub_00000001409E8C20(hPath) - nArg2;
     if (nLocal1 < 0)
         nLocal1 = -nLocal1;
@@ -1467,7 +1463,7 @@ int AIUTIL_TargetCallback_CountLivingMonstersOfClass(void* pArg1, UNIT* pArg2, U
 static void* AIUTIL_FindTargetInAdjacentRooms(void* pArg1, UNIT* pArg2, void* pArg3, Fn_140E91870 pfnFind)
 {
 #line 1009 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp"
-    D2_ASSERT(pfnFind);
+    BC_ASSERT(pfnFind);
     ROOM* pLocal1 = UnitGetRoom(pArg2);
     if (!pLocal1)
         return nullptr;
@@ -1492,7 +1488,7 @@ static void* AIUTIL_FindTargetInAdjacentRooms(void* pArg1, UNIT* pArg2, void* pA
 static void* AIUTIL_FindPlayerTargetInAdjacentRooms(void* pArg1, UNIT* pArg2, void* pArg3, Fn_140E91990 pfnFind)
 {
 #line 1047 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp"
-    D2_ASSERT(pfnFind);
+    BC_ASSERT(pfnFind);
     ROOM* pLocal1 = UnitGetRoom(pArg2);
     if (!pLocal1)
         return nullptr;
@@ -1522,7 +1518,7 @@ static void* AIUTIL_FindPlayerTargetInAdjacentRooms(void* pArg1, UNIT* pArg2, vo
 static void* AIUTIL_FindTargetInAdjacentActiveRooms(void* pArg1, void* pArg2, void* pArg3, void* pfnFind)
 {
 #line 1091 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp"
-    D2_ASSERT_TEXT(pfnFind, "pfnFind");
+    BC_ASSERT(pfnFind);
     switch (UnitGetType((UNIT*)pArg2))
     {
     case 0:
@@ -1589,7 +1585,7 @@ static void sub_0000000140E91CA0(void* pArg1, void* pArg2, void* pArg3, void* pA
 static void* sub_0000000140E91D10(void* pArg1, void* pArg2, void* pArg3, void* pfnFind)
 {
 #line 1178 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp"
-    D2_ASSERT(pfnFind);
+    BC_ASSERT(pfnFind);
     UNIT* pLocal1 = (UNIT*)AIGENERAL_GetMinionOwner((UNIT*)pArg2);
     if (!pLocal1)
         return nullptr;

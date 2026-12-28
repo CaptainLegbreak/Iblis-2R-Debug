@@ -2,7 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 10 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/UnitPrivate.h"
 
@@ -202,7 +202,7 @@ extern char g_0000000149E88810[];   // 0x0000000149E88810
 void sub_000000014063C0B0(UNIT* hUnit)
 {
 #line 38 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnitEvent.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit)
         return;
     UNIT* pLocal1 = hUnit;
@@ -221,7 +221,7 @@ void sub_000000014063C0B0(UNIT* hUnit)
 void* sub_000000014063C170(Object_14063C170* hUnit, int nArg2, int nArg3, int nArg4, int nArg5, void* pArg6, int nArg7, int nArg8)
 {
 #line 67 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnitEvent.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit)
         return nullptr;
     Object_14063C170* pLocal1 = hUnit;
@@ -247,7 +247,7 @@ void* sub_000000014063C170(Object_14063C170* hUnit, int nArg2, int nArg3, int nA
 void sub_000000014063C2A0(UNIT* hUnit, int nArg2, int nArg3)
 {
 #line 105 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnitEvent.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit)
         return;
     UNIT* pLocal1 = hUnit;

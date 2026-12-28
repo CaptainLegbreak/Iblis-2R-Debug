@@ -5,14 +5,10 @@
 #include <new>
 #include <string.h>
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2Game/GamePrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Array_140DAA1E0;
 struct Buffer;
@@ -488,7 +484,7 @@ void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
     {
     case 105:
 #line 181 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\CCmd.cpp"
-        D2_ASSERT_TEXT((long long)nArg2 == 1, "nLen == sizeof(D2NETCLTSYSCMD)");
+        BC_ASSERT_TEXT((long long)nArg2 == 1, "nLen == sizeof(D2NETCLTSYSCMD)");
         ClientEndGame(nLocal1, 1);
         return;
     case 108:
@@ -503,7 +499,7 @@ void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
     case 103:
     {
 #line 198 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\CCmd.cpp"
-        D2_ASSERT_TEXT((long long)nArg2 == 401, "sizeof(command) == nLen");
+        BC_ASSERT_TEXT((long long)nArg2 == 401, "sizeof(command) == nLen");
         char aCreate[sizeof(CreatePacket_140DA5BB0)];
         memcpy(&((CreatePacket_140DA5BB0*)aCreate)->n350, pArg1, 401);
         if (!sub_0000000140DAA400(&((CreatePacket_140DA5BB0*)aCreate)->n36A, 0, 61))
@@ -531,10 +527,10 @@ void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
         {
             void* pLocal6 = GAME_IDToHandle(nLocal5);
 #line 216 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\CCmd.cpp"
-            D2_ASSERT_TEXT(pLocal6, "handle != HSGAMEDATA::UNUSED_SLOT");
+            BC_ASSERT_TEXT(pLocal6, "handle != HSGAMEDATA::UNUSED_SLOT");
             D2GameStrc* game = (D2GameStrc*)GAME_LookupByHandleImpl(pLocal6);
 #line 218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\CCmd.cpp"
-            D2_ASSERT_TEXT(game, "game");
+            BC_ASSERT(game);
             (*(unsigned char*)&game->nGameType) = ((CreatePacket_140DA5BB0*)aCreate)->n360;
         }
         break;
@@ -542,7 +538,7 @@ void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
     case 109:
     {
 #line 226 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\CCmd.cpp"
-        D2_ASSERT_TEXT((long long)nArg2 == 13, "sizeof(D2NETCLTHEARTBEAT) == nLen");
+        BC_ASSERT_TEXT((long long)nArg2 == 13, "sizeof(D2NETCLTHEARTBEAT) == nLen");
         D2ClientStrc* pLocal8 = (D2ClientStrc*)ClientOpenFromId(nLocal1);
         if (pLocal8)
         {
@@ -554,7 +550,7 @@ void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
     case 104:
     {
 #line 242 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\CCmd.cpp"
-        D2_ASSERT_TEXT((long long)nArg2 == 85, "nLen == sizeof(command)");
+        BC_ASSERT_TEXT((long long)nArg2 == 85, "nLen == sizeof(command)");
         char aJoin[sizeof(JoinPacket_140DA5BB0)];
         memcpy(&((JoinPacket_140DA5BB0*)aJoin)->n2F0, pArg1, 85);
             Object_140DA5BB0_6 tLocal9;
@@ -683,7 +679,7 @@ void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
     case 111:
     {
 #line 379 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\CCmd.cpp"
-        D2_ASSERT_TEXT((long long)nArg2 == 5, "nLen == sizeof(D2NETCLTSYSCLOOP)");
+        BC_ASSERT_TEXT((long long)nArg2 == 5, "nLen == sizeof(D2NETCLTSYSCLOOP)");
         Object_140DA5BB0_15* pLocal22 = (Object_140DA5BB0_15*)ClientOpenFromId(nLocal1);
         if (pLocal22)
         {
@@ -699,10 +695,10 @@ void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
             break;
         }
 #line 390 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\CCmd.cpp"
-        D2_ASSERT_TEXT((!ClientGetControlUnit((D2ClientStrc*)pLocal23, 0) || ClientGetState(pLocal23) > 2), "!ClientGetControlUnit(pClient) || ClientGetState(pClient) > CS_RECV_ACTDATA");
+        BC_ASSERT_TEXT((!ClientGetControlUnit((D2ClientStrc*)pLocal23, 0) || ClientGetState(pLocal23) > 2), "!ClientGetControlUnit(pClient) || ClientGetState(pClient) > CS_RECV_ACTDATA");
         void* pGame = ClientGetGame((D2ClientStrc*)pLocal23);
 #line 395 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\CCmd.cpp"
-        D2_ASSERT_TEXT(pGame, "pGame");
+        BC_ASSERT(pGame);
         if (ClientGetControlUnit((D2ClientStrc*)pLocal23, 0) && ClientGetState(pLocal23) >= 4)
         {
             void* pLocal25 = 0;
@@ -720,7 +716,7 @@ void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
         }
         ClientDeallocate((Object_140C86120*)((D2GameStrc*)pGame), nLocal1);
 #line 418 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\CCmd.cpp"
-        D2_ASSERT_TEXT(!ClientOpenFromId(nLocal1), "ClientOpenFromId(nClientId) == nullptr");
+        BC_ASSERT_TEXT(!ClientOpenFromId(nLocal1), "ClientOpenFromId(nClientId) == nullptr");
     }
     }
 }
@@ -740,14 +736,14 @@ void ProcessClientMessage(unsigned char* pData, int nSize, bool bKeepTime, const
     }
     D2ClientStrc* ptClient = GameGetClientByID(ptGame, nClientId);
 #line 555 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\CCmd.cpp"
-    D2_ASSERT(ptClient);
+    BC_ASSERT(ptClient);
     if (!bKeepTime)
         ptClient->n4E8 = ((unsigned long long(*)())sub_0000000143701610)();
     UNIT* hControlUnit = ClientGetControlUnit(ptClient, 0);
     if (!hControlUnit)
         return;
 #line 571 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\CCmd.cpp"
-    D2_ASSERT(UnitGetType(hControlUnit) == UNIT_PLAYER);
+    BC_ASSERT(UnitGetType(hControlUnit) == UNIT_PLAYER);
     ptGame->bProcessingClientMessage = 1;
     int eResult = sub_0000000140CCAB50(ptGame, hControlUnit, ptMessage->abData, nSize);
     ptGame->bProcessingClientMessage = 0;
@@ -908,7 +904,7 @@ void sub_0000000140DA8E80(Object_140DA8E80* pArg1)
 void* sub_0000000140DA8F70(Object_140DA8F70* pArg1)
 {
 #line 228 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\optional.h"
-    D2_ASSERT_TEXT(pArg1->n170, "m_init");
+    BC_ASSERT_TEXT(pArg1->n170, "m_init");
     void* pLocal1 = pArg1;
     return pLocal1;
 }

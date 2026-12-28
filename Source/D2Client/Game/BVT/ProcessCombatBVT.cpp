@@ -4,15 +4,11 @@
 // iblis: std:c++17
 #include <initializer_list>
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/BVTPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Class_1408155F0_Table_1407F3250;
 struct D2SettingStrc;
@@ -349,7 +345,7 @@ void sub_00000001407EF3A0(void* pArg1)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
 #line 92 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessCombatBVT.cpp"
-    D2_ASSERT_TEXT(StatsGetCurrentStat((UNIT*)pLocal1, 14, 0) == 100, "StatsGetCurrentStat(player, STATS_GOLD) == 100");
+    BC_ASSERT_TEXT(StatsGetCurrentStat((UNIT*)pLocal1, 14, 0) == 100, "StatsGetCurrentStat(player, STATS_GOLD) == 100");
 }
 
 // 0x00000001407EF420
@@ -357,7 +353,7 @@ void sub_00000001407EF420(void* pArg1)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
 #line 32 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessCombatBVT.cpp"
-    D2_ASSERT_TEXT(StatsGetCurrentStat((UNIT*)pLocal1, 6, 0) < StatsGetCurrentMaxHP((UNIT*)pLocal1), "StatsGetCurrentStat(player, STATS_HITPOINTS) < StatsGetCurrentMaxHP(player)");
+    BC_ASSERT_TEXT(StatsGetCurrentStat((UNIT*)pLocal1, 6, 0) < StatsGetCurrentMaxHP((UNIT*)pLocal1), "StatsGetCurrentStat(player, STATS_HITPOINTS) < StatsGetCurrentMaxHP(player)");
 }
 
 // 0x00000001407EF770
@@ -395,9 +391,9 @@ void sub_00000001407EFEB0(void* pArg1)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
 #line 59 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessCombatBVT.cpp"
-    D2_ASSERT_TEXT(!UnitGetAct((UNIT*)pLocal1), "UnitGetAct(player) == ACT_WILD");
+    BC_ASSERT_TEXT(!UnitGetAct((UNIT*)pLocal1), "UnitGetAct(player) == ACT_WILD");
 #line 60 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessCombatBVT.cpp"
-    D2_ASSERT_TEXT(UnitIsInTown((UNIT*)pLocal1), "UnitIsInTown(player)");
+    BC_ASSERT_TEXT(UnitIsInTown((UNIT*)pLocal1), "UnitIsInTown(player)");
 }
 
 // 0x00000001407EFF60
@@ -408,7 +404,7 @@ void sub_00000001407EFF60(void* pArg1)
     ROOM* pLocal3 = UnitGetRoom(pLocal1);
     UNIT* goldPile = (UNIT*)UNITFINDS_FindUnitInNeighboredRooms(pLocal3, 4, nLocal2);
 #line 115 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessCombatBVT.cpp"
-    D2_ASSERT(goldPile);
+    BC_ASSERT(goldPile);
     int nLocal4 = UnitGetGameY(goldPile);
     int nLocal5 = UnitGetGameX(goldPile);
     int nLocal6 = 1;
@@ -455,7 +451,7 @@ void sub_00000001407F0420(void* pArg1)
     int nLocal3 = UnitGetGameX((UNIT*)pLocal1);
     unsigned char nLocal4 = GameGetVersion();
 #line 182 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessCombatBVT.cpp"
-    D2_ASSERT_TEXT(UnitFindNearestXY(nLocal4, pLocal1, nLocal3, nLocal2, 0, (void*)UnitIsMonster), "UnitFindNearestXY(GameGetVersion(), player, UnitGetGameX(player), UnitGetGameY(player), 0, UnitIsMonster)");
+    BC_ASSERT_TEXT(UnitFindNearestXY(nLocal4, pLocal1, nLocal3, nLocal2, 0, (void*)UnitIsMonster), "UnitFindNearestXY(GameGetVersion(), player, UnitGetGameX(player), UnitGetGameY(player), 0, UnitIsMonster)");
 }
 
 // 0x00000001407F06E0
@@ -466,7 +462,7 @@ void sub_00000001407F06E0(Object_1407F06E0* pArg1)
     void* pLocal3 = UnitGetRoom((UNIT*)pLocal1);
     void* pLocal4 = UNITFINDS_FindUnitInNeighboredRooms((ROOM*)pLocal3, 1, nLocal2);
 #line 163 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessCombatBVT.cpp"
-    D2_ASSERT_TEXT(StatsGetCurrentStat((UNIT*)pLocal4, 6, 0) < StatsGetCurrentMaxHP((UNIT*)pLocal4), "StatsGetCurrentStat(monster, STATS_HITPOINTS) < StatsGetCurrentMaxHP(monster)");
+    BC_ASSERT_TEXT(StatsGetCurrentStat((UNIT*)pLocal4, 6, 0) < StatsGetCurrentMaxHP((UNIT*)pLocal4), "StatsGetCurrentStat(monster, STATS_HITPOINTS) < StatsGetCurrentMaxHP(monster)");
 }
 
 // 0x00000001407F07E0
@@ -477,7 +473,7 @@ bool sub_00000001407F07E0(int* pArg1)
     ROOM* pLocal3 = UnitGetRoom(pLocal1);
     UNIT* monster = (UNIT*)UNITFINDS_FindUnitInNeighboredRooms(pLocal3, 1, nLocal2);
 #line 154 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessCombatBVT.cpp"
-    D2_ASSERT(monster);
+    BC_ASSERT(monster);
     int nLocal4 = UnitGetGameY(monster);
     int nLocal5 = UnitGetGameX(monster);
     int nLocal6 = 1;

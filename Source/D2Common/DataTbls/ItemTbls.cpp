@@ -6,40 +6,14 @@
 #include <intrin.h>
 #include <cstring>
 #include <initializer_list>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "Fog/NarrowCast.h"
 #include "intrin.h"
 #include "D2Common/DataTblsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_ASSERT_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_ASSERT_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct BinField;
-struct D2AssertSite;
 struct D2ClientGlobalsStrc;
 struct D2ItemsTxt;
 struct D2Object140A44CB0Strc;
@@ -397,7 +371,6 @@ struct Vector_140505520;
 struct Vector_14067A820;
 struct Vector_140867F50;
 struct Vector_14098BA20;
-struct VerifySite;
 
 enum class Byte : unsigned char {};
 enum { ITEMS_PRE_EXPANSION_VERSION = 0, ITEMS_EXPANSION_VERSION_BASE = 100 };
@@ -2127,15 +2100,6 @@ struct Vector_14098BA20
     Element_14098BA20& operator[](unsigned long long);   // 0x000000014098BA20
     void* _unk0x00[1];
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000140998FE0_Vector
 {
     void sub_0000000140998FE0();   // 0x0000000140998FE0
@@ -2187,7 +2151,7 @@ int sub_000000014095E190(unsigned char nArg1, int nArg2)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 624 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
-    D2_ASSERT_TEXT(!sub_0000000140880B60((unsigned char*)&pLocal1->tbl15E8), "!dataTable->magicItemModsDataTblDesc.itemMods.empty()");
+    BC_ASSERT_TEXT(!sub_0000000140880B60((unsigned char*)&pLocal1->tbl15E8), "!dataTable->magicItemModsDataTblDesc.itemMods.empty()");
     if (nArg2 <= 0 || (unsigned long long)(long long)nArg2 > (unsigned long long)((void*)pLocal1->tbl15E8.size()))
         return 0;
     return ((int)(long long)&pLocal1->tbl15E8[(long long)(nArg2 - 1)]);
@@ -2228,7 +2192,7 @@ void sub_000000014095E480(unsigned char nArg1, unsigned int nArg2)
 {
     Object_14095E480* pLocal1 = (Object_14095E480*)DataTablesGetInstance(nArg1);
 #line 2114 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
-    D2_ASSERT_TEXT((void*)(unsigned long long)nArg2 < ((void*)((D2DataTablesStrc*)pLocal1)->runewordUICategoryTbl.size()), "size_t(nIndex) < dataTable->runewordUICategoryTbl.size()");
+    BC_ASSERT_TEXT((void*)(unsigned long long)nArg2 < ((void*)((D2DataTablesStrc*)pLocal1)->runewordUICategoryTbl.size()), "size_t(nIndex) < dataTable->runewordUICategoryTbl.size()");
     ((int)(long long)&((D2DataTablesStrc*)pLocal1)->runewordUICategoryTbl[(unsigned long long)nArg2]);
 }
 
@@ -2247,7 +2211,7 @@ unsigned char sub_000000014095E520(unsigned char nArg1, void* pArg2)
 void* sub_000000014095E590(unsigned char nArg1, int nIndex)
 {
 #line 2037 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
-    D2_ASSERT(nIndex >= 0);
+    BC_ASSERT(nIndex >= 0);
     if (nIndex <= 0 || nIndex > DataTablesGetNumItemUICategories(nArg1))
         return nullptr;
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
@@ -2352,7 +2316,7 @@ void* DATATBLS_GetItemRatioTxtRecord(unsigned char nArg1, int nArg2, unsigned ch
     int nLocal4 = sub_0000000140A414E0(nArg1, nArg2);
     int nLocal5 = sub_0000000140A41790(nArg1, nArg2);
 #line 1434 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
-    D2_ASSERT(wVersion == ITEMS_PRE_EXPANSION_VERSION || wVersion == ITEMS_EXPANSION_VERSION_BASE);
+    BC_ASSERT(wVersion == ITEMS_PRE_EXPANSION_VERSION || wVersion == ITEMS_EXPANSION_VERSION_BASE);
     for (long long nLocal6 = 0; (unsigned long long)nLocal6 < (unsigned long long)((void*)pLocal1->tbl16A0.size()); ++nLocal6)
     {
         Object_14095E9F0* pLocal8 = (Object_14095E9F0*)((void*)&pLocal1->tbl16A0[nLocal6]);
@@ -2392,7 +2356,7 @@ void* sub_000000014095EBF0(unsigned char nArg1, int nArg2)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 2359 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
-    D2_ASSERT_TEXT(nArg2 > 0 && (unsigned long long)(long long)nArg2 < (unsigned long long)((void*)pLocal1->runeWords.size()), "nIndex > 0 && size_t(nIndex) < dataTable->runeWordsTblDesc.runeWords.size()");
+    BC_ASSERT_TEXT(nArg2 > 0 && (unsigned long long)(long long)nArg2 < (unsigned long long)((void*)pLocal1->runeWords.size()), "nIndex > 0 && size_t(nIndex) < dataTable->runeWordsTblDesc.runeWords.size()");
     return ((void*)&pLocal1->runeWords[nArg2]);
 }
 
@@ -2400,7 +2364,7 @@ void* sub_000000014095EBF0(unsigned char nArg1, int nArg2)
 void* sub_000000014095EC90(unsigned char nArg1, int nArg2, void* pArg3)
 {
 #line 2347 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
-    D2_ASSERT_TEXT(nArg2 >= 0, "nIndex >= 0");
+    BC_ASSERT_TEXT(nArg2 >= 0, "nIndex >= 0");
     Object_14095EC90* pLocal1 = (Object_14095EC90*)DataTablesGetInstance(nArg1);
     if (((void*)((D2DataTablesStrc*)pLocal1)->runeWords.size()) <= (void*)(long long)nArg2)
     {
@@ -2966,7 +2930,7 @@ void DATATBLS_LoadUniqueItemsTxt(unsigned char nArg1)
     sub_000000014098B740(&pLocal1->n13C8, sub_000000014097CC90(&tLocal2, nArg1, (void*)"UniqueItems", aLocal3));
     sub_000000014086BBC0(&tLocal2);
 #line 822 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
-    BC_VERIFY_WITH(((void*)((D2DataTablesStrc*)pLocal1)->uniqueItemsTbl.size()) < (void*)0x7FFF, "dataTable->uniqueItemsTbl.size() < 32767", "\"uniqueitems table exceeded maximum number of entries.\"", sub_000000014082B430, "uniqueitems table exceeded maximum number of entries.");
+    BC_VERIFY_MESSAGE(((void*)((D2DataTablesStrc*)pLocal1)->uniqueItemsTbl.size()) < (void*)0x7FFF, "dataTable->uniqueItemsTbl.size() < 32767", sub_000000014082B430, "uniqueitems table exceeded maximum number of entries.");
     unsigned long long nLocal4 = 0;
     for (; (void*)nLocal4 < ((void*)((D2DataTablesStrc*)pLocal1)->uniqueItemsTbl.size()); ++nLocal4)
     {
@@ -3068,7 +3032,7 @@ void DATATBLS_LoadSets_SetItemsTxt(unsigned char nArg1)
     sub_000000014098B680(&pLocal1->n1388, sub_000000014097C970(&tLocal2, nArg1, (void*)"Sets", aLocal3));
     sub_000000014086BBA0(&tLocal2);
 #line 930 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
-    BC_VERIFY_WITH(((void*)((D2DataTablesStrc*)pLocal1)->setsTbl.size()) < (void*)0x7FFF, "dataTable->setsTbl.size() < 32767", "\"sets table exceeded maximum number of entries.\"", sub_0000000140558430, "sets table exceeded maximum number of entries.");
+    BC_VERIFY_MESSAGE(((void*)((D2DataTablesStrc*)pLocal1)->setsTbl.size()) < (void*)0x7FFF, "dataTable->setsTbl.size() < 32767", sub_0000000140558430, "sets table exceeded maximum number of entries.");
     BinField aLocal5[] = 
     {
         {"index", 1, 31, 2, nullptr},
@@ -3177,7 +3141,7 @@ void DATATBLS_LoadSets_SetItemsTxt(unsigned char nArg1)
     sub_000000014098B620(&pLocal1->n13A8, sub_000000014097C4C0(&tLocal4, nArg1, (void*)"SetItems", aLocal5));
     sub_00000001409482B0(&tLocal4);
 #line 1040 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
-    BC_VERIFY_WITH(((void*)((D2DataTablesStrc*)pLocal1)->setItemsTbl.size()) < (void*)0x7FFF, "dataTable->setItemsTbl.size() < 32767", "\"setitems table exceeded maximum number of entries.\"", sub_00000001408B7C80, "setitems table exceeded maximum number of entries.");
+    BC_VERIFY_MESSAGE(((void*)((D2DataTablesStrc*)pLocal1)->setItemsTbl.size()) < (void*)0x7FFF, "dataTable->setItemsTbl.size() < 32767", sub_00000001408B7C80, "setitems table exceeded maximum number of entries.");
     unsigned long long nLocal6 = 0;
     for (; (void*)nLocal6 < ((void*)((D2DataTablesStrc*)pLocal1)->setItemsTbl.size()); ++nLocal6)
     {
@@ -3192,7 +3156,7 @@ void DATATBLS_LoadSets_SetItemsTxt(unsigned char nArg1)
         void* pLocal9 = &pLocal1->n1388;
         Object_140964C80_4* pLocal10 = (Object_140964C80_4*)&((Vector_140867F50*)pLocal9)->operator[]((long long)pLocal8->n30);
 #line 1057 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
-        D2_ASSERT_TEXT(pLocal10->n0C < 6, "set.nNumItems < MAX_ITEMS_PER_SET");
+        BC_ASSERT_TEXT(pLocal10->n0C < 6, "set.nNumItems < MAX_ITEMS_PER_SET");
         if (pLocal10->n0C >= 6)
         {
             DebugTrace("Error: too many items in set %d", pLocal10->n00);
@@ -3511,7 +3475,7 @@ void* DATATBLS_LoadItemStatCostTxt(unsigned char nArg1)
     sub_000000014098B6E0(&pLocal1->n1258, sub_000000014097C9E0(&tLocal2, nArg1, (void*)"ItemStatCost", aLocal3));
     sub_0000000140948310(&tLocal2);
 #line 1559 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
-    D2_ASSERT_TEXT(((void*)((D2DataTablesStrc*)pLocal1)->statsTbl.size()) <= (void*)511, "dataTable->statsTbl.size() <= MAX_STATS");
+    BC_ASSERT_TEXT(((void*)((D2DataTablesStrc*)pLocal1)->statsTbl.size()) <= (void*)511, "dataTable->statsTbl.size() <= MAX_STATS");
     void* pLocal4 = &pLocal1->n1258;
     pLocal1->n14D0 = ((Object_1409695E0_2*)&((Vector_140505520*)pLocal4)->operator[](0))->n13C;
     if (pLocal1->n14D0 <= 0 || pLocal1->n14D0 > 8)
@@ -3842,7 +3806,7 @@ void DATATBLS_LoadGambleTxt(unsigned char nArg1)
             int nLocal10;
             D2ItemsTxt* ptItemStats = (D2ItemsTxt*)DataTablesGetItemStatsByCode(nArg1, pLocal8->n00, (Object_14095E090_1*)(&nLocal10));
 #line 1932 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
-            D2_ASSERT_TEXT(ptItemStats, "ptItemStats != nullptr");
+            BC_ASSERT_TEXT(ptItemStats, "ptItemStats != nullptr");
             pLocal8->n04 = ptItemStats->n10D;
             pLocal8->n08 = nLocal10;
         }
@@ -4295,7 +4259,7 @@ int sub_000000014096ED10(unsigned char nArg1, int nArg2, int nArg3)
             return 0;
         }
 #line 2151 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
-        D2_ASSERT_TEXT(nLocal2 < 124, "nStackIndex < 124");
+        BC_ASSERT_TEXT(nLocal2 < 124, "nStackIndex < 124");
         if (nLocal2 > 124)
         {
             break;
@@ -5599,7 +5563,7 @@ unsigned short sub_0000000140985210(unsigned int nArg1)
 {
     unsigned short nLocal1 = (unsigned short)nArg1;
 #line 22 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\NarrowCast.h"
-    D2_ASSERT_TEXT((short)nLocal1 == nArg1 && sub_00000001409852A0((short*)(&nLocal1)) == ((int(*)(int*))sub_0000000140340C30)((int*)(&nArg1)), "t_sourceType(result) == val && signof(result) == signof(val)");
+    BC_ASSERT_TEXT((short)nLocal1 == nArg1 && sub_00000001409852A0((short*)(&nLocal1)) == ((int(*)(int*))sub_0000000140340C30)((int*)(&nArg1)), "t_sourceType(result) == val && signof(result) == signof(val)");
     return nLocal1;
 }
 

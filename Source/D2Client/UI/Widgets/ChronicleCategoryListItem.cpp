@@ -2,16 +2,12 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 15 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "Fog/NarrowCast.h"
 #include "D2Client/WidgetsPrivate.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2UI/Widgets.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Buffer;
 struct D2UIWidgetStrc;
@@ -425,7 +421,7 @@ void sub_0000000143EF7690(Object_143EF7690_1* pArg1, Object_143EF7690* pArg2)
                 void* pLocal10 = pArg1->p830;
                 pArg1->p840 = sub_000000014074ADB0(pLocal10, (void*)"CategoryExpandButton");
 #line 54 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleCategoryListItem.cpp"
-                D2_ASSERT_TEXT(pArg1->p840, "m_activeExpandToggle");
+                BC_ASSERT_TEXT(pArg1->p840, "m_activeExpandToggle");
                 void* pLocal11 = pArg1->p840;
                 sub_00000001415FBDC0((Object_1415FD020*)pLocal11, pArg2->n0A);
                 void* pLocal12 = pArg1->p840;
@@ -439,7 +435,7 @@ void sub_0000000143EF7690(Object_143EF7690_1* pArg1, Object_143EF7690* pArg2)
         }
     }
 #line 60 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleCategoryListItem.cpp"
-    D2_ASSERT_TEXT(pArg1->p830 && pArg1->p838 && pArg1->p848, "m_activeCategoryWidget && m_activeCategoryToggle && m_activeCategoryNameText");
+    BC_ASSERT_TEXT(pArg1->p830 && pArg1->p838 && pArg1->p848, "m_activeCategoryWidget && m_activeCategoryToggle && m_activeCategoryNameText");
     if (!pArg1->p830 || !pArg1->p838 || !pArg1->p848)
     {
         return;
@@ -476,7 +472,7 @@ void sub_0000000143EF7690(Object_143EF7690_1* pArg1, Object_143EF7690* pArg2)
 void* sub_0000000143EF80A0(ChronicleCategoryListItem* pThis, void* pArg2, void* pArg3)
 {
 #line 116 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleCategoryListItem.cpp"
-    D2_ASSERT_TEXT(((Object_143EF80A0*)pThis)->Slot18(pArg3), "IsElementFocusable(elementIndex)");
+    BC_ASSERT_TEXT(((Object_143EF80A0*)pThis)->Slot18(pArg3), "IsElementFocusable(elementIndex)");
     void* pLocal1 = &pThis->n870;
     void* pLocal2 = *(void**)sub_0000000143EF92D0(pLocal1, (void*)(long long)(int)pArg3);
     sub_000000014069E3F0(pLocal2, pArg2);
@@ -571,7 +567,7 @@ void sub_0000000143EF85E0(ChronicleCategoryListItem* pThis)
                 void* pLocal2 = &pThis->n870;
                 if (((Object_143EF85E0_1*)sub_0000000143EF9260(pLocal2, (void*)(long long)pThis->n544))->p00 == pThis->p840)
                 {
-                    void* pLocal3 = sub_000000014074C0B0((Object_14074C0B0*)pThis->p840) ? StrGetStringByKey(StringView("ChronicleCollapseListEntry")) : StrGetStringByKey(StringView("ChronicleExpandListEntry"));
+                    void* pLocal3 = sub_000000014074C0B0((Object_14074C0B0*)pThis->p840) ? StrGetStringByKey(blz::string_view("ChronicleCollapseListEntry")) : StrGetStringByKey(blz::string_view("ChronicleExpandListEntry"));
                     unsigned short nLocal5;
                     Object_143EF85E0_2 tLocal4;
                     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal4, pLocal3, (unsigned long long)sub_0000000140335370(&nLocal5));

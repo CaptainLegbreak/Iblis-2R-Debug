@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 18 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "bc/assert.h"
 #include <intrin.h>
 #include <new>
 #include "D2R/Records.h"
@@ -9,7 +10,6 @@
 
 
 struct Class_1405C2330;
-struct D2AssertSite;
 struct D2ItemsTable;
 struct Object_1405A6450;
 struct Object_1405B5AC0;
@@ -234,7 +234,7 @@ void sub_00000001405C37A0(void* pArg1)
 bool sub_00000001405C3E40(Object_1405C3E40* pArg1, ...)
 {
     void* pLocal1 = c_str(pArg1->p00);
-    return sub_00000001405A7F20((D2AssertSite*)g_00000001499683D8, "Duplicate BVT test case", *(void*const*)(&pLocal1));
+    return sub_00000001405A7F20((bcErrorRecord*)g_00000001499683D8, "Duplicate BVT test case", *(void*const*)(&pLocal1));
 }
 
 // 0x00000001405C4360

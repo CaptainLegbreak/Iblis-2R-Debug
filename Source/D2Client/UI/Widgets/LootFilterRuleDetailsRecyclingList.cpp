@@ -3,27 +3,14 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "Fog/NarrowCast.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140727580(&site, message); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
-struct D2AssertSite;
 struct Interface_143F217B0;
 struct Interface_143F21C10;
 struct Interface_143F21C10_1;
@@ -63,7 +50,6 @@ struct Object_143F25190_1;
 struct Object_143F25310;
 struct Object_143F25430;
 struct TypeField;
-struct VerifySite;
 struct sub_00000001406FA4C0_Object;
 
 enum class Byte : unsigned char {};
@@ -320,15 +306,6 @@ struct TypeField
     int nIndex;                             // 0x24
     long long nExtra;                       // 0x28
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000143F24730
 {
     sub_0000000143F24730(void*);   // 0x0000000143F24730
@@ -360,7 +337,7 @@ int sub_0000000143F21290(LootFilterRuleDetailsRecyclingList* pThis)
 void* sub_0000000143F212F0()
 {
 #line 22 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsRecyclingList.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("RecyclingListWidget")[0] == '\0' || sub_00000001415A73B0((void*)"RecyclingListWidget"), "(\"RecyclingListWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"RecyclingListWidget\")", "TypeDesc for base type '" "RecyclingListWidget" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("RecyclingListWidget")[0] == '\0' || sub_00000001415A73B0((void*)"RecyclingListWidget"), "(\"RecyclingListWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"RecyclingListWidget\")", "\"TypeDesc for base type '\" \"RecyclingListWidget\" \"' not found! Check the registration order?\"", sub_0000000140727580, "TypeDesc for base type '" "RecyclingListWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "horizontalItemPadding", TYPE_NONE(0), 780, nullptr, 4, -1, -1 },
         { "numItemColumns", TYPE_NONE(0), 784, nullptr, 4, -1, -1 },
@@ -389,16 +366,11 @@ int sub_0000000143F21700(LootFilterRuleDetailsRecyclingList* pThis, void* pArg2)
     }
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001409F1900(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000143F217B0
 void* sub_0000000143F217B0(LootFilterRuleDetailsRecyclingList* pThis, Object_143F217B0_6* pArg2, int nArg3)
 {
 #line 81 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsRecyclingList.cpp"
-    D2_ASSERT_TEXT_MESSAGE(GetGeneratedItemCount(pThis) > 0 && nArg3 > 0 && nArg3 < GetGeneratedItemCount(pThis), "GetGeneratedItemCount() > 0 && index > 0 && index < GetGeneratedItemCount()", "Index out of bounds");
+    BC_ASSERT_MESSAGE(GetGeneratedItemCount(pThis) > 0 && nArg3 > 0 && nArg3 < GetGeneratedItemCount(pThis), "GetGeneratedItemCount() > 0 && index > 0 && index < GetGeneratedItemCount()", sub_00000001409F1900, "Index out of bounds");
     void* pLocal2;
     if (pThis->p300)
     {
@@ -411,7 +383,7 @@ void* sub_0000000143F217B0(LootFilterRuleDetailsRecyclingList* pThis, Object_143
     }
     void* pLocal3 = pLocal2;
 #line 84 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsRecyclingList.cpp"
-    if (!BC_VERIFY_VALUE(pLocal3 && pThis->pD0, "listEntry && m_template"))
+    if (!BC_VERIFY_TEXT(pLocal3 && pThis->pD0, "listEntry && m_template"))
     {
         __stosb((unsigned char*)pArg2, 0, 8);
         return pArg2;
@@ -441,11 +413,6 @@ void* sub_0000000143F217B0(LootFilterRuleDetailsRecyclingList* pThis, Object_143
     pArg2->p00 = pLocal9;
     return pArg2;
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140727580(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x0000000143F21C10
 void sub_0000000143F21C10(LootFilterRuleDetailsRecyclingList* pThis)
@@ -549,7 +516,7 @@ void sub_0000000143F22030(LootFilterRuleDetailsRecyclingList* pThis, Object_1416
     {
         int numItemCol = sub_0000000143F21700(pThis, pLocal6);
 #line 261 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsRecyclingList.cpp"
-        D2_ASSERT(numItemCol > 0);
+        BC_ASSERT(numItemCol > 0);
         Object_143F22030* pLocal7 = (Object_143F22030*)sub_0000000143F25270(pLocal6);
         int nLocal8 = (int)((unsigned long long)(long long)pLocal7->Slot8() % (long long)numItemCol);
         if (nLocal8 == 0)
@@ -601,7 +568,7 @@ int sub_0000000143F22380(LootFilterRuleDetailsRecyclingList* pThis, unsigned cha
 void sub_0000000143F22420(LootFilterRuleDetailsRecyclingList* pThis, Object_143F22420* pArg2, void* pArg3)
 {
 #line 320 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsRecyclingList.cpp"
-    D2_ASSERT_TEXT((pArg2->n00 == 16 || pArg2->n00 == 15), "direction == ControllerAction::NavigateDown || direction == ControllerAction::NavigateUp");
+    BC_ASSERT_TEXT((pArg2->n00 == 16 || pArg2->n00 == 15), "direction == ControllerAction::NavigateDown || direction == ControllerAction::NavigateUp");
     if (!pThis->p300)
     {
         return;
@@ -660,7 +627,7 @@ void sub_0000000143F22420(LootFilterRuleDetailsRecyclingList* pThis, Object_143F
 void sub_0000000143F227E0(LootFilterRuleDetailsRecyclingList* pThis, int* pArg2)
 {
 #line 383 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsRecyclingList.cpp"
-    D2_ASSERT_TEXT(*pArg2 == 18 || *pArg2 == 17, "direction == ControllerAction::NavigateRight || direction == ControllerAction::NavigateLeft");
+    BC_ASSERT_TEXT(*pArg2 == 18 || *pArg2 == 17, "direction == ControllerAction::NavigateRight || direction == ControllerAction::NavigateLeft");
     bool bLocal1 = *pArg2 == 18;
     int nLocal2 = bLocal1 ? sub_0000000141614900((Object_141614900*)pThis) + 1 : sub_0000000141614900((Object_141614900*)pThis) - 1;
     void* pLocal3 = sub_000000014168BDA0(pThis);

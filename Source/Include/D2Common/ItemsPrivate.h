@@ -1,6 +1,7 @@
 #pragma once
 // What the files of D2Common/Items share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/Inlines.h"
@@ -12,7 +13,6 @@ enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_
 enum class E8 : unsigned char {};
 
 struct Code;
-struct D2AssertSite;
 struct D2InventoryStrc;
 struct D2ItemKindFlagsStrc;
 struct D2ItemTypesTxt;
@@ -387,22 +387,22 @@ int sub_0000000140B2AB00(UNIT* hUnit, UNIT* pArg2, int nArg3);   // 0x0000000140
 // outside the folder
 void sub_0000000140336510(D2StringStrc*, unsigned long long);   // 0x0000000140336510
 void* sub_0000000140347B20(void*);   // 0x0000000140347B20
-bool sub_000000014040C5E0(D2AssertSite*, const char*, ...);   // 0x000000014040C5E0
+bool sub_000000014040C5E0(bcErrorRecord*, const char*, ...);   // 0x000000014040C5E0
 void Format(D2StringStrc*, const char*, ...);   // 0x00000001404109E0
 void sub_000000014041A880(void*);   // 0x000000014041A880
 void* sub_0000000140420FD0(void*);   // 0x0000000140420FD0
-bool sub_0000000140516310(D2AssertSite*, const char*, ...);   // 0x0000000140516310
-bool sub_0000000140546570(D2AssertSite*, const void*);   // 0x0000000140546570
+bool sub_0000000140516310(bcErrorRecord*, const char*, ...);   // 0x0000000140516310
+bool sub_0000000140546570(bcErrorRecord*, const void*);   // 0x0000000140546570
 int sub_0000000140571070(int);   // 0x0000000140571070
 int sub_000000014065C780(void*);   // 0x000000014065C780
 D2ItemTypesTxt* DATATBLS_GetItemTypesTxtRecord(unsigned char, int);   // 0x0000000140680160
 void* sub_000000014068A280(void*);   // 0x000000014068A280
 void* sub_000000014070C780(void*);   // 0x000000014070C780
 void* sub_0000000140727890(void*, void*, void*);   // 0x0000000140727890
-bool sub_000000014082B430(D2AssertSite*, const char*, ...);   // 0x000000014082B430
+bool sub_000000014082B430(bcErrorRecord*, const char*, ...);   // 0x000000014082B430
 void* sub_00000001408A7800(void*);   // 0x00000001408A7800
 void* sub_00000001408A7A40(void*, void*);   // 0x00000001408A7A40
-bool sub_00000001408B7C80(D2AssertSite*, const char*, ...);   // 0x00000001408B7C80
+bool sub_00000001408B7C80(bcErrorRecord*, const char*, ...);   // 0x00000001408B7C80
 void* sub_00000001408B8010(void*, void*);   // 0x00000001408B8010
 void* sub_00000001408B8430(unsigned char, int);   // 0x00000001408B8430
 void* sub_00000001408ED270(unsigned char, int);   // 0x00000001408ED270
@@ -479,7 +479,7 @@ bool sub_0000000140A3EEB0(void*, unsigned char);   // 0x0000000140A3EEB0
 int ITEMS_CheckIfFlagIsSet(int, int);   // 0x0000000140A42830
 int sub_0000000140A45FC0(void*);   // 0x0000000140A45FC0
 bool sub_0000000140A51A20(int);   // 0x0000000140A51A20
-bool sub_0000000140A5F0C0(D2AssertSite*, const char*, ...);   // 0x0000000140A5F0C0
+bool sub_0000000140A5F0C0(bcErrorRecord*, const char*, ...);   // 0x0000000140A5F0C0
 void sub_0000000140A5F280(void*, void*);   // 0x0000000140A5F280
 void sub_0000000140A5F310(void*, void*);   // 0x0000000140A5F310
 void sub_0000000140A5F4C0(void*);   // 0x0000000140A5F4C0

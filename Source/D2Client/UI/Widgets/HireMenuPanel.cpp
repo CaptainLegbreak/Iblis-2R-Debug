@@ -4,7 +4,7 @@
 // iblis: std:c++17
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
 
@@ -347,13 +347,13 @@ void sub_0000000143F8D7B0(HireMenuPanel* pThis)
         {
             StringView_1406013D0 tLocal3;
             unsigned char nLocal4;
-            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal3, (void const*)StrGetStringByKey(StringView("ControllerPromptHire")), (unsigned long long)sub_0000000140335370(&nLocal4));
+            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal3, (void const*)StrGetStringByKey(blz::string_view("ControllerPromptHire")), (unsigned long long)sub_0000000140335370(&nLocal4));
             sub_00000001415DE3C0(pLocal1, 0, (StringView_1406013D0 const*)(&tLocal3));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal3));
             Buffer tLocal5;
             StringView_1406013D0 tLocal6;
             unsigned char nLocal7;
-            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal6, (void const*)c_str(sub_000000014376CC50(&tLocal5, StrGetStringByKey(StringView("ControllerPromptHoldFormatStringStandalone")), StrGetStringByKey(StringView("ShowMercSkills")))), (unsigned long long)sub_0000000140335370(&nLocal7));
+            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal6, (void const*)c_str(sub_000000014376CC50(&tLocal5, StrGetStringByKey(blz::string_view("ControllerPromptHoldFormatStringStandalone")), StrGetStringByKey(blz::string_view("ShowMercSkills")))), (unsigned long long)sub_0000000140335370(&nLocal7));
             sub_00000001415DE3C0(pLocal1, 2, (StringView_1406013D0 const*)(&tLocal6));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal6));
             ((void(*)(Buffer&))FreeBuffer)(tLocal5);
@@ -471,8 +471,8 @@ void sub_0000000143F8DE40(HireMenuPanel* pThis, int nArg2, Object_143F8DE40_7* p
     Object_143F8DE40_6 tLocal11;
     ((sub_00000001403C03E0_Pair*)(&tLocal8))->Make(&tLocal11);
     sub_00000001415D8460((Object_1415D8460_1*)pLocal10, &tLocal11);
-    sub_0000000140387B90((LootFilterString*)(&tLocal9), StrGetStringByKey(StringView("strchrlvl")));
-    sub_00000001403FEA90(&tLocal9, StrGetStringByKey(StringView("space")));
+    sub_0000000140387B90((LootFilterString*)(&tLocal9), StrGetStringByKey(blz::string_view("strchrlvl")));
+    sub_00000001403FEA90(&tLocal9, StrGetStringByKey(blz::string_view("space")));
     Object_143F8DE40_8 tLocal12;
     sub_000000014038C1A0(&tLocal9, (Object_14038C1A0*)sub_000000014376F6D0(&tLocal12, pArg3->n04));
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal12));
@@ -549,39 +549,39 @@ void* sub_0000000143F8E460(HireMenuPanel* pThis, void* pArg2, Object_143F8E460* 
     sub_0000000140339830(&tLocal5);
     unsigned char nLocal7;
     void* pLocal6 = sub_0000000140335370(&nLocal7);
-    void* pLocal8 = StrGetStringByKey(StringView("colon"));
+    void* pLocal8 = StrGetStringByKey(blz::string_view("colon"));
     Object_143F8E460_2 tLocal9;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal9, pLocal8, (unsigned long long)pLocal6);
-    sub_00000001403FEA90(&tLocal9, StrGetStringByKey(StringView("space")));
+    sub_00000001403FEA90(&tLocal9, StrGetStringByKey(blz::string_view("space")));
     unsigned char nLocal11;
     void* pLocal10 = sub_0000000140335370(&nLocal11);
-    void* pLocal12 = StrGetStringByKey(StringView("space"));
+    void* pLocal12 = StrGetStringByKey(blz::string_view("space"));
     Object_143F8E460_3 tLocal13;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal13, pLocal12, (unsigned long long)pLocal10);
-    sub_00000001403FEA90(&tLocal13, StrGetStringByKey(StringView("space")));
+    sub_00000001403FEA90(&tLocal13, StrGetStringByKey(blz::string_view("space")));
     sub_0000000140387B90((LootFilterString*)(&tLocal5), StrGetStringById(((Object_143F8E460_4*)pThis->p168)->n00));
-    sub_00000001403FEA90(&tLocal5, StrGetStringByKey(StringView("space")));
-    sub_00000001403FEA90(&tLocal5, StrGetStringByKey(StringView("dash")));
-    sub_00000001403FEA90(&tLocal5, StrGetStringByKey(StringView("space")));
-    sub_00000001403FEA90(&tLocal5, StrGetStringByKey(StringView("Level")));
+    sub_00000001403FEA90(&tLocal5, StrGetStringByKey(blz::string_view("space")));
+    sub_00000001403FEA90(&tLocal5, StrGetStringByKey(blz::string_view("dash")));
+    sub_00000001403FEA90(&tLocal5, StrGetStringByKey(blz::string_view("space")));
+    sub_00000001403FEA90(&tLocal5, StrGetStringByKey(blz::string_view("Level")));
     sub_000000014038C1A0(&tLocal5, (Object_14038C1A0*)(&tLocal9));
     Object_143F8E460_6 tLocal14;
     sub_000000014038C1A0(&tLocal5, (Object_14038C1A0*)sub_000000014376F6D0(&tLocal14, nLocal1));
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal14));
     sub_000000014038C1A0(&tLocal5, (Object_14038C1A0*)(&tLocal13));
-    sub_00000001403FEA90(&tLocal5, StrGetStringByKey(StringView("HP")));
+    sub_00000001403FEA90(&tLocal5, StrGetStringByKey(blz::string_view("HP")));
     sub_000000014038C1A0(&tLocal5, (Object_14038C1A0*)(&tLocal9));
     Object_143F8E460_7 tLocal15;
     sub_000000014038C1A0(&tLocal5, (Object_14038C1A0*)sub_000000014376F6D0(&tLocal15, nLocal2));
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal15));
     sub_000000014038C1A0(&tLocal5, (Object_14038C1A0*)(&tLocal13));
-    sub_00000001403FEA90(&tLocal5, StrGetStringByKey(StringView("AC")));
+    sub_00000001403FEA90(&tLocal5, StrGetStringByKey(blz::string_view("AC")));
     sub_000000014038C1A0(&tLocal5, (Object_14038C1A0*)(&tLocal9));
     Object_143F8E460_8 tLocal16;
     sub_000000014038C1A0(&tLocal5, (Object_14038C1A0*)sub_000000014376F6D0(&tLocal16, nLocal3));
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal16));
     sub_000000014038C1A0(&tLocal5, (Object_14038C1A0*)(&tLocal13));
-    sub_00000001403FEA90(&tLocal5, StrGetStringByKey(StringView("Cost")));
+    sub_00000001403FEA90(&tLocal5, StrGetStringByKey(blz::string_view("Cost")));
     sub_000000014038C1A0(&tLocal5, (Object_14038C1A0*)(&tLocal9));
     Object_143F8E460_9 tLocal17;
     sub_000000014038C1A0(&tLocal5, (Object_14038C1A0*)sub_000000014376F6D0(&tLocal17, nLocal4));
@@ -595,7 +595,7 @@ void* sub_0000000143F8E460(HireMenuPanel* pThis, void* pArg2, Object_143F8E460* 
         char aLocal20[1024];
         sub_0000000140ADADD0(aLocal20, aLocal21, sub_0000000140B005B0(nLocal18, !sub_000000014036B040(), pArg3->n00, nLocal1), 0);
         sub_0000000143F8F770(aLocal19, aLocal20);
-        sub_00000001403FEA90(&tLocal5, StrGetStringByKey(StringView("newline")));
+        sub_00000001403FEA90(&tLocal5, StrGetStringByKey(blz::string_view("newline")));
         sub_00000001403FEA90(&tLocal5, aLocal20);
     }
     sub_0000000140335390(pArg2, &tLocal5);

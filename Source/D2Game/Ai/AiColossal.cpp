@@ -6,25 +6,11 @@
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/AiPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_ASSERT_SAY(expr, captures, text, message, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        __VA_ARGS__ }() && (__debugbreak(), 0)))
 
-struct D2AssertSite;
 struct D2DynamicPathStrc;
 struct D2LinkCollideStrc;
 struct D2ModeChangeStrc;
@@ -730,7 +716,7 @@ void AICOLOSSAL_Think_Leaper(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTi
 #line 699 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
         D2SkillsTxt* ptSkill = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, ptStats->nSkills[3]));
 #line 700 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
-        D2_ASSERT(ptSkill);
+        BC_ASSERT(ptSkill);
         if (ptSkill && !StatsGetState(hUnit, ptSkill->wAuraState) && sub_0000000140CC7D20(ptGame, hUnit, ptStats->nSkillModes[3], ptStats->nSkills[3], hTarget, 0, 0, 0))
             return;
     }
@@ -741,7 +727,7 @@ void AICOLOSSAL_Think_Leaper(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTi
         if (ptStats->nSkills[0] <= 0)
             break;
 #line 724 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
-        D2_ASSERT(AiHasSkill(hUnit, ptStats->nSkills[0]));
+        BC_ASSERT(AiHasSkill(hUnit, ptStats->nSkills[0]));
         if (!AiHasSkill(hUnit, ptStats->nSkills[0]))
             break;
         if (nDistance >= ptStats->anAiParams1[2])
@@ -839,7 +825,7 @@ void AICOLOSSAL_Think_Caster(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTi
 #line 877 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
         D2SkillsTxt* ptSkill = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, ptStats->nSkills[2]));
 #line 878 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
-        D2_ASSERT(ptSkill);
+        BC_ASSERT(ptSkill);
         if (ptSkill && !StatsGetState(hUnit, ptSkill->wAuraState) && sub_0000000140CC7D20(ptGame, hUnit, ptStats->nSkillModes[2], ptStats->nSkills[2], hTarget, 0, 0, 0))
             return;
     }
@@ -848,7 +834,7 @@ void AICOLOSSAL_Think_Caster(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTi
 #line 892 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
         D2SkillsTxt* ptSkill = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, ptStats->nSkills[3]));
 #line 893 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
-        D2_ASSERT(ptSkill);
+        BC_ASSERT(ptSkill);
         if (ptSkill && !StatsGetState(hUnit, ptSkill->wAuraState) && sub_0000000140CC7D20(ptGame, hUnit, ptStats->nSkillModes[3], ptStats->nSkills[3], hTarget, 0, 0, 0))
             return;
     }
@@ -970,7 +956,7 @@ void sub_0000000140E989D0(D2GameStrc* pArg1, void* pArg2, D2AiTickStrc* pArg3)
     {
         D2SkillsTxt* ptSkill = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, (short)pLocal1->a1C4[2]);
 #line 1113 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
-        D2_ASSERT_TEXT(ptSkill, "ptSkill");
+        BC_ASSERT(ptSkill);
         if (ptSkill && !StatsGetState((UNIT*)pArg2, ptSkill->wAuraState) && sub_0000000140CC7D20(pArg1, (UNIT*)pArg2, pLocal1->a1D4[2], (short)pLocal1->a1C4[2], (UNIT*)pLocal5, 0, 0, 0))
         {
             return;
@@ -1011,7 +997,7 @@ void sub_0000000140E989D0(D2GameStrc* pArg1, void* pArg2, D2AiTickStrc* pArg3)
     if ((short)pLocal1->a1C4[0] > 0 && nLocal14 < (short)pLocal1->a90[2] && sub_0000000140491090((D2SeedStrc*)pLocal2, 100) < (short)pLocal1->a96[2])
     {
 #line 1166 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
-        D2_ASSERT_TEXT(AiHasSkill((UNIT*)pArg2, (short)pLocal1->a1C4[0]), "AiHasSkill(hUnit, ptStats->nSkills[0])");
+        BC_ASSERT_TEXT(AiHasSkill((UNIT*)pArg2, (short)pLocal1->a1C4[0]), "AiHasSkill(hUnit, ptStats->nSkills[0])");
         if (AiHasSkill((UNIT*)pArg2, (short)pLocal1->a1C4[0]))
         {
             if (sub_0000000140E9DCF0((UNIT*)pArg2, 1))
@@ -1034,7 +1020,7 @@ void sub_0000000140E989D0(D2GameStrc* pArg1, void* pArg2, D2AiTickStrc* pArg3)
     if ((short)pLocal1->a1C4[7] > 0 && nLocal13 && sub_0000000140491090((D2SeedStrc*)pLocal2, 100) < (short)pLocal1->a96[1])
     {
 #line 1194 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
-        D2_ASSERT_TEXT(AiHasSkill((UNIT*)pArg2, (short)pLocal1->a1C4[7]), "AiHasSkill(hUnit, ptStats->nSkills[7])");
+        BC_ASSERT_TEXT(AiHasSkill((UNIT*)pArg2, (short)pLocal1->a1C4[7]), "AiHasSkill(hUnit, ptStats->nSkills[7])");
         if (AiHasSkill((UNIT*)pArg2, (short)pLocal1->a1C4[7]) && sub_0000000140CC7D20(pArg1, (UNIT*)pArg2, pLocal1->a1D4[7], (short)pLocal1->a1C4[7], (UNIT*)pLocal5, 0, 0, 0))
         {
             return;
@@ -1073,7 +1059,7 @@ void sub_0000000140E992B0(Object_140E992B0_3* pArg1, void* pArg2, Object_140E992
     short nLocal3 = (short)pLocal2->a1C4[1];
     D2SkillStrc* hSummonSkill = (D2SkillStrc*)SKILLS_GetHighestLevelSkillFromUnitAndId((UNIT*)pArg2, nLocal3, 0);
 #line 546 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
-    D2_ASSERT_TEXT(hSummonSkill, "hSummonSkill");
+    BC_ASSERT(hSummonSkill);
     if (hSummonSkill)
     {
         hSummonSkill->pfnDone = (void*)((void(*)(Object_140E9A6F0*, void*))sub_0000000140E9A6F0);
@@ -1119,7 +1105,7 @@ void sub_0000000140E99490(D2GameStrc* pArg1, UNIT* pArg2, Object_140E99490_1* pA
         if (pLocal1->an1C4[0] <= 0)
             break;
 #line 1269 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
-        D2_ASSERT_TEXT(AiHasSkill(pArg2, pLocal1->an1C4[0]), "AiHasSkill(hUnit, ptStats->nSkills[0])");
+        BC_ASSERT_TEXT(AiHasSkill(pArg2, pLocal1->an1C4[0]), "AiHasSkill(hUnit, ptStats->nSkills[0])");
         if (!AiHasSkill(pArg2, pLocal1->an1C4[0]))
             break;
         if (nLocal7 >= pLocal1->an90[2])
@@ -1205,7 +1191,7 @@ void sub_0000000140E99B50(D2GameStrc* pArg1, UNIT* pArg2, Object_140E99B50_1* pA
     if (pLocal1->an1C4[0] > 0 && nLocal6 != 0 && sub_0000000140491090(pLocal2, 100) < pLocal1->an96[2])
     {
 #line 1421 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
-        D2_ASSERT_TEXT(AiHasSkill(pArg2, pLocal1->an1C4[0]), "AiHasSkill(hUnit, ptStats->nSkills[0])");
+        BC_ASSERT_TEXT(AiHasSkill(pArg2, pLocal1->an1C4[0]), "AiHasSkill(hUnit, ptStats->nSkills[0])");
         if (AiHasSkill(pArg2, pLocal1->an1C4[0]))
         {
             sub_0000000140CC7D20(pArg1, pArg2, pLocal1->an1D4[0], pLocal1->an1C4[0], pLocal5, 0, 0, 0);
@@ -1215,7 +1201,7 @@ void sub_0000000140E99B50(D2GameStrc* pArg1, UNIT* pArg2, Object_140E99B50_1* pA
     if (pLocal1->an1C4[1] > 0 && nLocal6 != 0 && sub_0000000140491090(pLocal2, 100) < pLocal1->an9C[2] && pArg3->p00->n44 < pLocal1->anA2[2])
     {
 #line 1436 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
-        D2_ASSERT_TEXT(AiHasSkill(pArg2, pLocal1->an1C4[1]), "AiHasSkill(hUnit, ptStats->nSkills[1])");
+        BC_ASSERT_TEXT(AiHasSkill(pArg2, pLocal1->an1C4[1]), "AiHasSkill(hUnit, ptStats->nSkills[1])");
         if (AiHasSkill(pArg2, pLocal1->an1C4[1]))
         {
             sub_0000000140CC7D20(pArg1, pArg2, pLocal1->an1D4[1], pLocal1->an1C4[1], pLocal5, 0, 0, 0);
@@ -1272,9 +1258,9 @@ static void sub_0000000140E99FB0(Object_140E99FB0_1* pArg1, void* pArg2)
 int sub_0000000140E9A1D0(UNIT* hUnit, UNIT* hTarget)
 {
 #line 382 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
 #line 383 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
-    D2_ASSERT(hTarget);
+    BC_ASSERT(hTarget);
     return RoomGetLevelID(UnitGetRoom(hUnit)) == RoomGetLevelID(UnitGetRoom(hTarget)) ? 1 : 0;
 }
 
@@ -1403,7 +1389,7 @@ static void sub_0000000140E9AA50(UNIT* pArg1, D2AiTickStrc* pArg2)
     unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg1);
     D2SkillsTxt* ptSkill = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal3, nLocal2);
 #line 628 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
-    D2_ASSERT(ptSkill);
+    BC_ASSERT(ptSkill);
     if (ptSkill && !StatsGetState(pArg1, ptSkill->wAuraState))
         D2GAME_AssignSkill(pArg1, 0, ((short*)&pLocal1->nSkills)[5], -1);
 }
@@ -1478,7 +1464,7 @@ void* sub_0000000140E9C7E0(void* pArg1, void* pArg2, void* pArg3)
 void* sub_0000000140E9C8A0(Object_140E9C8A0* pArg1, void* pArg2)
 {
 #line 1120 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\internal\\chained_hash_table.h"
-    D2_ASSERT_TEXT(pArg1->p08, "m_buckets");
+    BC_ASSERT_TEXT(pArg1->p08, "m_buckets");
     return (void**)pArg1->p08 + (((long long)pArg2 & (long long)((char*)pArg1->p00 - 1)));
 }
 
@@ -1594,7 +1580,7 @@ void sub_0000000140E9CE20(Object_140E9CE20* pArg1, void* pArg2)
 void sub_0000000140E9CF50(Object_140E9CF50_1* pArg1, unsigned long long nArg2)
 {
 #line 1021 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\internal\\chained_hash_table.h"
-    BC_ASSERT_SAY((void*)nArg2 <= sub_0000000140E9CE00(pArg1), (&c0 = *(char*)(&nArg2), &c1 = *(char*)pArg1), "requested <= max_bucket_count()", "requested", void* pLocal1 = sub_0000000140E9CE00((&c1)); return sub_0000000140334FE0((D2AssertSite*)&site, (const unsigned long long&)(*(void*const*)(&c0)), (const unsigned long long&)(*(void*const*)(&pLocal1))););
+    BC_ASSERT_SAY((void*)nArg2 <= sub_0000000140E9CE00(pArg1), (&c0 = *(char*)(&nArg2), &c1 = *(char*)pArg1), "requested <= max_bucket_count()", "requested", void* pLocal1 = sub_0000000140E9CE00((&c1)); return sub_0000000140334FE0((bcErrorRecord*)&record, (const unsigned long long&)(*(void*const*)(&c0)), (const unsigned long long&)(*(void*const*)(&pLocal1))););
     Object_140E9CF50 tLocal1;
     sub_0000000140696600(pArg1, &tLocal1.n01);
     sub_0000000140696470(pArg1, &tLocal1.n02);
@@ -1769,12 +1755,12 @@ void* GAME_ProcessColossalAI(void* pArg1, Object_140E9DA30_2* pArg2, void* pArg3
     Object_140E9DA30 tLocal1;
     sub_0000000140E9D8C0((Object_140385240*)(&tLocal1), pArg2, (UNIT*)pArg3);
 #line 319 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
-    D2_ASSERT_TEXT(sub_00000001406A37A0(&tLocal1), "candidateIndexOpt");
+    BC_ASSERT_TEXT(sub_00000001406A37A0(&tLocal1), "candidateIndexOpt");
     if (sub_00000001406A37A0(&tLocal1))
     {
         Object_140E9DA30_1* pLocal2 = (Object_140E9DA30_1*)sub_00000001406A3800(&tLocal1);
 #line 324 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
-        D2_ASSERT_TEXT((void*)(long long)pLocal2->n00 < sub_0000000140E9BD00(pArg2->a1A658), "candidateIndex < blz::size(ptGame->colossalData.monsterHealedOnEscalationState)");
+        BC_ASSERT_TEXT((void*)(long long)pLocal2->n00 < sub_0000000140E9BD00(pArg2->a1A658), "candidateIndex < blz::size(ptGame->colossalData.monsterHealedOnEscalationState)");
         if ((void*)(long long)pLocal2->n00 >= sub_0000000140E9BD00(pArg2->a1A658))
         {
             sub_0000000140E9BE70(pArg1, g_0000000145D73F13);

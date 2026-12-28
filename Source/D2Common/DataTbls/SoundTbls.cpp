@@ -4,7 +4,7 @@
 // iblis: std:c++17
 #include <cstring>
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/DataTblsPrivate.h"
 
 
@@ -334,7 +334,7 @@ int sub_0000000140AE0C90(int nArg1)
         return ((int)(long long)&pLocal1->tbl0500[nArg1]);
     }
 #line 228 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SoundTbls.cpp"
-    D2_ASSERT(!SoundGetNumSoundEnviron());
+    BC_ASSERT(!SoundGetNumSoundEnviron());
     return 0;
 }
 

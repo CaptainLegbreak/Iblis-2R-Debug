@@ -2,22 +2,13 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 2 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2Client/WidgetsPrivate.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2UI/Widgets.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001406BC9C0(&site, message); }() && (__debugbreak(), 0))))
 
-struct D2AssertSite;
 struct Object_1406BC500;
 struct Object_1406BCAF0;
 
@@ -55,28 +46,28 @@ void* sub_00000001406BC500(YouDiedModal* pThis, void* pArg2)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
 #line 89 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\YouDiedModal.cpp"
-    D2_ASSERT_TEXT_MESSAGE((pLocal1 || pLocal1), "player", "Can't get dead player unit");
+    BC_ASSERT_MESSAGE((pLocal1 || pLocal1), "player", sub_00000001406BC9C0, "Can't get dead player unit");
     int nLocal2 = 512;
     Object_1406BC500 tLocal3;
     tLocal3.n00 = g_0000000145C73286;
     __stosb((unsigned char*)(&tLocal3.n01), 0, 511);
     if (sub_0000000140348600())
     {
-        sub_00000001403BE0F0(&tLocal3, StrGetStringByKey(StringView("Harddeathmessage")));
+        sub_00000001403BE0F0(&tLocal3, StrGetStringByKey(blz::string_view("Harddeathmessage")));
     }
     else
     {
         if (StatsGetCurrentStat((UNIT*)pLocal1, 175, 0))
         {
             int nLocal6 = StatsGetCurrentStat((UNIT*)pLocal1, 175, 0);
-            void* pLocal9 = StrGetStringByKey(StringView("Deathmessage"));
+            void* pLocal9 = StrGetStringByKey(blz::string_view("Deathmessage"));
             sub_00000001404C7210(&tLocal3, pLocal9, nLocal6);
         }
     }
     if (sub_000000014036AEC0() > 0 && !sub_0000000140348600())
     {
-        sub_000000014040D1E0(&tLocal3, StrGetStringByKey(StringView("newline")));
-        sub_000000014040D1E0(&tLocal3, StrGetStringByKey(StringView("Deathmessnight")));
+        sub_000000014040D1E0(&tLocal3, StrGetStringByKey(blz::string_view("newline")));
+        sub_000000014040D1E0(&tLocal3, StrGetStringByKey(blz::string_view("Deathmessnight")));
     }
     unsigned char nLocal14;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(pArg2, &tLocal3, (unsigned long long)sub_0000000140335370(&nLocal14));

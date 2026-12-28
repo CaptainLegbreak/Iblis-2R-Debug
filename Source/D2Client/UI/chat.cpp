@@ -6,7 +6,7 @@
 #include "D2UI/UISystem.h"
 #include "intrin.h"
 #include "stdarg.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/UIPrivate.h"
 
 
@@ -539,7 +539,7 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
         void* pLocal5 = sub_00000001404892D0() ? (void*)"D2CommandsResponsePickupDisabled" : (void*)"D2CommandsResponsePickupEnabled";
         unsigned char nLocal7;
         void* pLocal6 = Allocator_143E5C680(&nLocal7);
-        void* pLocal8 = StrGetStringByKey(StringView((const char*)pLocal5));
+        void* pLocal8 = StrGetStringByKey(blz::string_view((const char*)pLocal5));
         Object_1405E09A0_1 tLocal9;
         String_143E5C680(&tLocal9, pLocal8, (unsigned long long)pLocal6);
         sub_00000001408F9CA0(&tLocal9);
@@ -1066,7 +1066,7 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
         {
         }
         Object_1405E09A0_6 tLocal37;
-        sub_0000000140384160((Object_140384160*)((StringView*)(&tLocal37)), (void*)nLocal36);
+        sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal37)), (void*)nLocal36);
         sub_00000001403C4CE0(&tLocal37);
         return;
     }

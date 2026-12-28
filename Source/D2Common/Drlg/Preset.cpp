@@ -8,39 +8,18 @@
 #include <intrin.h>
 #include "D2HaltAssert.h"
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/DrlgPrivate.h"
 
-#define BC_ASSERT_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_ASSERT_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_000000014040C5E0(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 #define LEVEL_VIS_MAX 8
 #define MAX_POINT_LIST 256
 #define FALSE 0
-#define BC_VERIFY_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 
 struct Allocator_1436E8960;
 struct Array_140B491D0;
 struct BinField;
 struct Buffer;
-struct D2AssertSite;
 struct D2ItemStrc;
 struct D2ItemStrc_in46F30;
 struct D2ObjectsTxt;
@@ -288,7 +267,6 @@ struct Streamer;
 struct Temp;
 struct TempA;
 struct Vector_140B492A0;
-struct VerifySite;
 
 
 typedef void (*Fn_140B3F080)(void*, void*);
@@ -1708,15 +1686,6 @@ struct Vector_140B492A0
     Element_140B492A0& operator[](unsigned long long);   // 0x0000000140B492A0
     void* _unk0x00[1];
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 extern char g_0000000149E92BB8[];   // 0x0000000149E92BB8
 extern char g_0000000149E92BB0[];   // 0x0000000149E92BB0
@@ -2452,7 +2421,7 @@ void sub_0000000140B3E890(unsigned char nArg1, Object_140B3E890* pArg2)
     Object_140B3E890_1* pLocal1 = (Object_140B3E890_1*)sub_0000000140B46B90(sub_0000000141A00380());
     Object_140B3E890_2* ptPresetDef = (Object_140B3E890_2*)sub_00000001409AFA00(nArg1, pArg2->n1F8);
 #line 2683 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-    D2_ASSERT_MESSAGE(ptPresetDef, "Level labeled as Preset, but no preset claims the level");
+    BC_ASSERT_MESSAGE(ptPresetDef, "ptPresetDef", sub_000000014040C5E0, "Level labeled as Preset, but no preset claims the level");
     pArg2->p18 = pLocal1;
     if (ptPresetDef->n3C != 0)
         pLocal1->n08 = sub_0000000140491100(&pArg2->n1E4, ptPresetDef->n3C);
@@ -2830,7 +2799,7 @@ void sPresetFileLoadGuts(unsigned char nArg1, Object_140B3FCE0_6* ptFile, void* 
         ReleaseBuffer(*(Buffer*)(&tLocal6));
         ((Object_141321170_1404270D0*)(&tLocal5))->Object_141321170_1404270D0::~Object_141321170_1404270D0();
 #line 395 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-        D2_ASSERT_TEXT(sub_00000001405338E0((Object_1405338E0*)sub_000000014049A420(&tLocal2)), "hnd->IsValid()");
+        BC_ASSERT_TEXT(sub_00000001405338E0((Object_1405338E0*)sub_000000014049A420(&tLocal2)), "hnd->IsValid()");
         void* pLocal7 = sub_000000014054A7C0(sub_000000014049A420(&tLocal2));
         void* pLocal8 = sub_000000014049AB90(sub_000000014049A420(&tLocal2));
         *(Object_140B3FCE0_5*)(&tLocal3) = ((Object_140B3FCE0_5(*)(void*, void*))sub_0000000140548540)(pLocal8, pLocal7);
@@ -3997,7 +3966,7 @@ void sub_0000000140B48F00(Object_140B48F00* pArg1)
 void* sub_0000000140B49230(Object_140B49230* pArg1, unsigned int nArg2)
 {
 #line 342 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\internal\\vector.inl"
-    D2_ASSERT_TEXT(nArg2 < pArg1->n10, "index < m_size");
+    BC_ASSERT_TEXT(nArg2 < pArg1->n10, "index < m_size");
     return &((char*)pArg1->p08)[nArg2];
 }
 

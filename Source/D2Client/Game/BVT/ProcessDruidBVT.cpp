@@ -3,13 +3,9 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <initializer_list>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/BVTPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Allocator_140806B60;
 struct Allocator_140806D20;
@@ -162,9 +158,9 @@ void sub_000000014080A4E0(Object_14080A4E0* pArg1)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
 #line 73 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessDruidBVT.cpp"
-    D2_ASSERT_TEXT(RosterPetsCountOfType((UNIT*)pLocal1, 10, 0) == 1, "RosterPetsCountOfType(player, EPETTYPE_RAVEN, false) == 1");
+    BC_ASSERT_TEXT(RosterPetsCountOfType((UNIT*)pLocal1, 10, 0) == 1, "RosterPetsCountOfType(player, EPETTYPE_RAVEN, false) == 1");
 #line 75 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessDruidBVT.cpp"
-    D2_ASSERT_TEXT(CorrectAmountOfManaUsed(pArg1->n00), "CorrectAmountOfManaUsed(skillToTest)");
+    BC_ASSERT_TEXT(CorrectAmountOfManaUsed(pArg1->n00), "CorrectAmountOfManaUsed(skillToTest)");
 }
 
 // 0x000000014080A5A0
@@ -176,10 +172,10 @@ void sub_000000014080A5A0(Object_14080A5A0* pArg1)
     int nLocal4 = UnitGetClassEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessDruidBVT.cpp", 41);
     D2COMMON_11013_ConvertMode(pLocal1, (Object_1409D7940_3*)(&nLocal2), (Object_1409D7940_4*)(&nLocal4), (Object_1409D7940_5*)(&nLocal3), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessDruidBVT.cpp", 42);
 #line 45 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessDruidBVT.cpp"
-    D2_ASSERT_TEXT(nLocal2 == 1 && nLocal4 == 430 && nLocal3 == 1, "transformedUnitType == UNIT_MONSTER && transformedUnitClass == MONSTERCLASS_WOLF && transformedUnitMode == MMODE_NEUTRAL");
+    BC_ASSERT_TEXT(nLocal2 == 1 && nLocal4 == 430 && nLocal3 == 1, "transformedUnitType == UNIT_MONSTER && transformedUnitClass == MONSTERCLASS_WOLF && transformedUnitMode == MMODE_NEUTRAL");
 #line 47 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessDruidBVT.cpp"
-    D2_ASSERT_TEXT(StatsUnitIsDisguised(pLocal1), "StatsUnitIsDisguised(player)");
+    BC_ASSERT_TEXT(StatsUnitIsDisguised(pLocal1), "StatsUnitIsDisguised(player)");
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessDruidBVT.cpp"
-    D2_ASSERT_TEXT(CorrectAmountOfManaUsed(pArg1->n00), "CorrectAmountOfManaUsed(skillToTest)");
+    BC_ASSERT_TEXT(CorrectAmountOfManaUsed(pArg1->n00), "CorrectAmountOfManaUsed(skillToTest)");
 }
 

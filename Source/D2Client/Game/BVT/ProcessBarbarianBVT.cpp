@@ -4,13 +4,9 @@
 // iblis: std:c++17
 #include <initializer_list>
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/BVTPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Allocator_140801B70;
 struct Allocator_140801D30;
@@ -181,9 +177,9 @@ void sub_0000000140805580(Object_140805580* pArg1)
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
     void* pLocal2 = UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom((UNIT*)pLocal1), 1, 0);
 #line 50 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessBarbarianBVT.cpp"
-    D2_ASSERT_TEXT(StatsGetState((UNIT*)pLocal2, 27), "StatsGetState(skeleton, UNIT_STATE_TAUNT)");
+    BC_ASSERT_TEXT(StatsGetState((UNIT*)pLocal2, 27), "StatsGetState(skeleton, UNIT_STATE_TAUNT)");
 #line 52 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessBarbarianBVT.cpp"
-    D2_ASSERT_TEXT(CorrectAmountOfManaUsed(pArg1->n00), "CorrectAmountOfManaUsed(skillToTest)");
+    BC_ASSERT_TEXT(CorrectAmountOfManaUsed(pArg1->n00), "CorrectAmountOfManaUsed(skillToTest)");
 }
 
 // 0x0000000140805660
@@ -202,7 +198,7 @@ void sub_0000000140805B00(void* pArg1)
     UNIT* player = UnitGetControl(UnitGetControlIndex());
     void* enemy = UNITFINDS_FindUnitInNeighboredRooms((ROOM*)(UnitGetRoom(player)), 1, 5);
 #line 75 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessBarbarianBVT.cpp"
-    D2_ASSERT(!UnitsAreWithinRangeOfHavingLeapt(player, enemy));
+    BC_ASSERT(!UnitsAreWithinRangeOfHavingLeapt(player, enemy));
     ((bool(*)(int, int, int))sub_0000000140756110)(1, 5, 1);
 }
 
@@ -212,10 +208,10 @@ void sub_0000000140805C00(Object_140805C00* pArg1)
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
     void* pLocal2 = UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom((UNIT*)pLocal1), 1, 5);
 #line 83 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessBarbarianBVT.cpp"
-    D2_ASSERT_TEXT(CorrectAmountOfManaUsed(pArg1->n00), "CorrectAmountOfManaUsed(skillToTest)");
+    BC_ASSERT_TEXT(CorrectAmountOfManaUsed(pArg1->n00), "CorrectAmountOfManaUsed(skillToTest)");
 #line 85 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessBarbarianBVT.cpp"
-    D2_ASSERT_TEXT(StatsGetCurrentStat((UNIT*)pLocal2, 6, 0) < StatsGetCurrentMaxHP((UNIT*)pLocal2), "StatsGetCurrentStat(enemy, STATS_HITPOINTS) < StatsGetCurrentMaxHP(enemy)");
+    BC_ASSERT_TEXT(StatsGetCurrentStat((UNIT*)pLocal2, 6, 0) < StatsGetCurrentMaxHP((UNIT*)pLocal2), "StatsGetCurrentStat(enemy, STATS_HITPOINTS) < StatsGetCurrentMaxHP(enemy)");
 #line 87 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessBarbarianBVT.cpp"
-    D2_ASSERT_TEXT(UnitsAreWithinRangeOfHavingLeapt((UNIT*)pLocal1, (UNIT*)pLocal2), "UnitsAreWithinRangeOfHavingLeapt(player, enemy)");
+    BC_ASSERT_TEXT(UnitsAreWithinRangeOfHavingLeapt((UNIT*)pLocal1, (UNIT*)pLocal2), "UnitsAreWithinRangeOfHavingLeapt(player, enemy)");
 }
 

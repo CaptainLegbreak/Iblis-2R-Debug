@@ -3,28 +3,12 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "Fog/NarrowCast.h"
 #include "D2UI/UISystem.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFIED(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_00000001403AE7B0(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403B2FD0(&site, message); }() && (__debugbreak(), 0))))
 
 struct Alloc_140335370;
 struct Buffer;
@@ -115,7 +99,6 @@ struct Object_143FB0300;
 struct Object_143FB0300_inABD40;
 struct Record_14011B700;
 struct Text_140335510;
-struct VerifySite;
 struct sub_0000000140384160_Arg;
 
 
@@ -502,15 +485,6 @@ struct Text_140335510
     ~Text_140335510();   // 0x0000000140335510
     long long a00[5];                   // 0x00
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000140384160_Arg
 {
     sub_0000000140384160_Arg(void*);   // 0x0000000140384160
@@ -536,7 +510,7 @@ void sub_0000000143FAB100(Object_143FAB100* pArg1)
 {
     pArg1->p00 = sub_00000001403A8980(sub_0000000140642760());
 #line 41 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterViewModel.cpp"
-    D2_ASSERT_TEXT(pArg1->p00, "m_lootFilterConfig");
+    BC_ASSERT_TEXT(pArg1->p00, "m_lootFilterConfig");
 }
 
 // 0x0000000143FAB1A0
@@ -588,8 +562,8 @@ bool sub_0000000143FAB320(void** pArg1)
 void sub_0000000143FAB5A0(Object_143FAB5A0* pArg1, void* pArg2)
 {
 #line 69 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterViewModel.cpp"
-    D2_ASSERT_TEXT(!sub_00000001403975D0(pArg2) && pArg1->p00, "!profileName.empty() && m_lootFilterConfig");
-    if (((Class_1403BD260*)pArg2)->operator==(StrGetStringByKey(StringView("SelectAProfile"))))
+    BC_ASSERT_TEXT(!sub_00000001403975D0(pArg2) && pArg1->p00, "!profileName.empty() && m_lootFilterConfig");
+    if (((Class_1403BD260*)pArg2)->operator==(StrGetStringByKey(blz::string_view("SelectAProfile"))))
     {
         sub_00000001406426B0((Object_1406426B0*)pArg1->p00);
         pArg1->p08 = 0;
@@ -601,7 +575,7 @@ void sub_0000000143FAB5A0(Object_143FAB5A0* pArg1, void* pArg2)
     }
     void* player = UnitGetControl(UnitGetControlIndex());
 #line 82 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterViewModel.cpp"
-    D2_ASSERT_TEXT(player, "player");
+    BC_ASSERT(player);
     void* pLocal3 = UnitGetPlayerDataPtr((UNIT*)player);
     sub_000000014046D870((const char*)pLocal3, pArg1->p08 ? Text_140335510(*(Text_140335510*)sub_0000000140479AF0((D2Record1403C3FE0Strc*)pArg1->p08)) : Text_140335510(g_00000001489D78EF));
 }
@@ -708,7 +682,7 @@ void sub_0000000143FABBD0(Object_143FACA80* pArg1, unsigned char nArg2, unsigned
     if (pLocal1)
     {
 #line 173 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterViewModel.cpp"
-        if (BC_VERIFIED((unsigned long long)(unsigned int)nArg2 < (unsigned long long)sub_0000000140480FC0(pLocal1), "index < rules->size()"))
+        if (BC_VERIFY_TEXT((unsigned long long)(unsigned int)nArg2 < (unsigned long long)sub_0000000140480FC0(pLocal1), "index < rules->size()"))
         {
             void* pLocal2 = sub_0000000143FB1FE0(pLocal1, (void*)(unsigned long long)(unsigned int)nArg2);
             sub_00000001406FA880((unsigned char*)pLocal2, nArg3);
@@ -739,7 +713,7 @@ void sub_0000000143FABD40(Object_143FABD40* pArg1)
     Buffer tLocal1;
     sub_0000000140339830(&tLocal1);
     if (!sub_0000000140336690())
-        sub_000000014033DA40(&tLocal1, StrGetStringByKey(StringView("DefaultRuleName")), sub_0000000140480FC0(sub_0000000140479BC0(pArg1->p08)));
+        sub_000000014033DA40(&tLocal1, StrGetStringByKey(blz::string_view("DefaultRuleName")), sub_0000000140480FC0(sub_0000000140479BC0(pArg1->p08)));
     else
         sub_000000014033DA40(&tLocal1, (void*)"Rule %d", sub_0000000140480FC0(sub_0000000140479BC0(pArg1->p08)));
     Object_143FB0300_inABD40 tLocal2;
@@ -792,7 +766,7 @@ void sub_0000000143FABFC0(Object_143FACA80* pArg1, unsigned char nArg2)
     if (pLocal1)
     {
 #line 251 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterViewModel.cpp"
-        if (BC_VERIFIED((unsigned long long)(unsigned int)nArg2 < (unsigned long long)sub_0000000140480FC0(pLocal1), "ruleIndex < rules->size()"))
+        if (BC_VERIFY_TEXT((unsigned long long)(unsigned int)nArg2 < (unsigned long long)sub_0000000140480FC0(pLocal1), "ruleIndex < rules->size()"))
         {
             Object_143FAD360_inABFC0 tLocal2;
             UISystem::Broadcast(((void*(*)(Object_143FAD360_inABFC0*, D2UINameStrc, D2UINameStrc, void*))sub_0000000143FAD360)(&tLocal2, D2UINameStrc("LootFilterOptionsPanelMessage", 29), D2UINameStrc("TogglePanel", 11), (void*)"LootFilterRuleDetailsPanel"));
@@ -807,7 +781,7 @@ void sub_0000000143FABFC0(Object_143FACA80* pArg1, unsigned char nArg2)
         return;
     }
 #line 263 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterViewModel.cpp"
-    D2_ASSERT_MESSAGE(false, "Tried to open edit rule panel when tthere is no active loot filter profile");
+    BC_ASSERT_MESSAGE(false, "false", sub_00000001403AE7B0, "Tried to open edit rule panel when tthere is no active loot filter profile");
 }
 
 // 0x0000000143FAC1D0
@@ -859,7 +833,7 @@ void sub_0000000143FAC1D0(void* pArg1)
         {
             UICat = (Object_143FAC1D0_7*)sub_000000014095E590(nLocal1, pLocal13->n1BC);
 #line 362 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterViewModel.cpp"
-            D2_ASSERT_TEXT(UICat, "UICat");
+            BC_ASSERT(UICat);
         }
         if (UICat)
         {
@@ -1028,7 +1002,7 @@ unsigned char sub_0000000143FAD9B0(Fn_143FAD9B0 pArg1, void* pArg2, void* pArg3)
     if (pArg1(pArg2, pArg3))
     {
 #line 67 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\sort.h"
-        D2_ASSERT_TEXT_MESSAGE(!pArg1(pArg3, pArg2), "!comp(y, x)", "Not a valid strict weak ordering");
+        BC_ASSERT_MESSAGE(!pArg1(pArg3, pArg2), "!comp(y, x)", sub_00000001403B2FD0, "Not a valid strict weak ordering");
         return 1;
     }
     return 0;

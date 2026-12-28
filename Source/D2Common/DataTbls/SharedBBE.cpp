@@ -5,33 +5,11 @@
 #include <cctype>
 #include "Fog/NarrowCast.h"
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/DataTblsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_ASSERT_SAY(expr, captures, text, message, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        __VA_ARGS__ }() && (__debugbreak(), 0)))
-#define BC_ASSERT_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_ASSERT_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct Array_140AEC990;
-struct D2AssertSite;
 struct Element_140AEC990;
 struct Object_140AE7410_1;
 struct Object_140AE7590_1;
@@ -610,7 +588,7 @@ int sub_0000000140AE8450(unsigned char nArg1, int nArg2, int nArg3, int nArg4)
 int sub_0000000140AE8490(unsigned char nArg1, int nArg2, int nArg3, int nArg4, Object_140AE8490* pData)
 {
 #line 431 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-    D2_ASSERT(pData);
+    BC_ASSERT(pData);
     if (!pData)
         return 0;
     Object_140AE8490* pLocal1 = pData;
@@ -625,7 +603,7 @@ int sub_0000000140AE8490(unsigned char nArg1, int nArg2, int nArg3, int nArg4, O
 int sub_0000000140AE8560(unsigned char nArg1, int nArg2, int nArg3, int nArg4, Object_140AE8560* pData)
 {
 #line 454 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-    D2_ASSERT(pData);
+    BC_ASSERT(pData);
     if (!pData)
         return 0;
     Object_140AE8560* pLocal1 = pData;
@@ -644,7 +622,7 @@ int sub_0000000140AE8560(unsigned char nArg1, int nArg2, int nArg3, int nArg4, O
 int sub_0000000140AE8650(unsigned char nArg1, int nArg2, int nArg3, int nArg4, Object_140AE8650* pData)
 {
 #line 483 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-    D2_ASSERT(pData);
+    BC_ASSERT(pData);
     if (!pData)
         return 0;
     Object_140AE8650* pLocal1 = pData;
@@ -657,7 +635,7 @@ int sub_0000000140AE8650(unsigned char nArg1, int nArg2, int nArg3, int nArg4, O
 int sub_0000000140AE8700(unsigned char nArg1, int nArg2, int nArg3, int nArg4, void* pData)
 {
 #line 504 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-    D2_ASSERT_TEXT(pData, "pData");
+    BC_ASSERT(pData);
     if (!pData)
     {
         return 0;
@@ -693,7 +671,7 @@ int sub_0000000140AE8700(unsigned char nArg1, int nArg2, int nArg3, int nArg4, v
 int sub_0000000140AE8820(unsigned char nArg1, int nArg2, int nArg3, int nArg4, Object_140AE8820* pData)
 {
 #line 547 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-    D2_ASSERT(pData);
+    BC_ASSERT(pData);
     if (!pData)
         return 0;
     Object_140AE8820* pLocal1 = pData;
@@ -706,7 +684,7 @@ int sub_0000000140AE8820(unsigned char nArg1, int nArg2, int nArg3, int nArg4, O
 int sub_0000000140AE88F0(unsigned char nArg1, int nArg2, int nArg3, int nArg4, Object_140AE88F0* pData)
 {
 #line 567 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-    D2_ASSERT(pData);
+    BC_ASSERT(pData);
     if (!pData)
         return 0;
     Object_140AE88F0* pLocal1 = pData;
@@ -725,7 +703,7 @@ int sub_0000000140AE88F0(unsigned char nArg1, int nArg2, int nArg3, int nArg4, O
 int sub_0000000140AE89E0(unsigned char nArg1, int nArg2, int nArg3, int nArg4, Object_140AE89E0* pData)
 {
 #line 596 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-    D2_ASSERT(pData);
+    BC_ASSERT(pData);
     if (!pData)
         return 0;
     Object_140AE89E0* pLocal1 = pData;
@@ -776,7 +754,7 @@ static int sub_0000000140AE8B10(unsigned char nArg1, void* pArg2)
 static bool sub_0000000140AE8C70(unsigned char nArg1, int nArg2, int nArg3, int nArg4)
 {
 #line 134 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-    D2_ASSERT_TEXT(nArg2 >= 0 && nArg2 < 9, "opEx >= 0 && opEx < SharedBBECalcTableSize");
+    BC_ASSERT_TEXT(nArg2 >= 0 && nArg2 < 9, "opEx >= 0 && opEx < SharedBBECalcTableSize");
     if (((Object_140AE8C70*)&((Array_140AEC990*)g_0000000145CEE210)->operator[]((long long)nArg2))->n08 == -1)
     {
         switch (nArg2)
@@ -785,7 +763,7 @@ static bool sub_0000000140AE8C70(unsigned char nArg1, int nArg2, int nArg3, int 
             return nArg3 == ConditionGetNumParams(nArg4);
         }
 #line 142 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-        BC_ASSERT_SAY(false, (&c0 = *(Object_140AECE90_1_inE8C70*)(&nArg2), &c1 = *(char*)(&nArg3), &c2 = *(char*)(&nArg4)), "false", "\"Function has variable operands but no support to parse them.\"", void* pLocal1 = &((Object_140AECE90*)&((Array_140AEC990*)g_0000000145CEE210)->operator[]((long long)(&c0)->n00))->n08; void* pLocal2 = (&c2); void* pLocal3 = (&c1); void* pLocal4 = (&c0); return sub_0000000140AEB260(&site, (void*)"Function has variable operands but no support to parse them.", pLocal4, pLocal3, pLocal2, pLocal1););
+        BC_ASSERT_SAY(false, (&c0 = *(Object_140AECE90_1_inE8C70*)(&nArg2), &c1 = *(char*)(&nArg3), &c2 = *(char*)(&nArg4)), "false", "\"Function has variable operands but no support to parse them.\"", void* pLocal1 = &((Object_140AECE90*)&((Array_140AEC990*)g_0000000145CEE210)->operator[]((long long)(&c0)->n00))->n08; void* pLocal2 = (&c2); void* pLocal3 = (&c1); void* pLocal4 = (&c0); return sub_0000000140AEB260(&record, (void*)"Function has variable operands but no support to parse them.", pLocal4, pLocal3, pLocal2, pLocal1););
         return false;
     }
     return nArg3 == ((Object_140AE8C70*)&((Array_140AEC990*)g_0000000145CEE210)->operator[]((long long)nArg2))->n08;
@@ -796,15 +774,15 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* pArg2, Object_140AE8
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 165 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-    D2_ASSERT_TEXT(pLocal1->p1B8, "dataTable->hSkillNameIdx");
+    BC_ASSERT_TEXT(pLocal1->p1B8, "dataTable->hSkillNameIdx");
 #line 166 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-    D2_ASSERT_TEXT(pLocal1->p130, "dataTable->hSkillCalcIdx");
+    BC_ASSERT_TEXT(pLocal1->p130, "dataTable->hSkillCalcIdx");
 #line 167 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-    D2_ASSERT_TEXT(pLocal1->hMissileStatsIdx, "dataTable->hMissileStatsIdx");
+    BC_ASSERT_TEXT(pLocal1->hMissileStatsIdx, "dataTable->hMissileStatsIdx");
 #line 168 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-    D2_ASSERT_TEXT(pLocal1->p180, "dataTable->hMissCalcIdx");
+    BC_ASSERT_TEXT(pLocal1->p180, "dataTable->hMissCalcIdx");
 #line 169 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-    D2_ASSERT_TEXT(pLocal1->p1270, "dataTable->hStatsIdx");
+    BC_ASSERT_TEXT(pLocal1->p1270, "dataTable->hStatsIdx");
     if (nArg5 == 1)
     {
         switch (nArg6)
@@ -846,7 +824,7 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* pArg2, Object_140AE8
                 if (pArg3->n00 >= 0)
                 {
 #line 212 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-                    D2_ASSERT_TEXT(!*(int*)&pArg7, "operand == 0");
+                    BC_ASSERT_TEXT(!*(int*)&pArg7, "operand == 0");
                     pArg4->n00 = 1;
                 }
                 return true;
@@ -1061,7 +1039,7 @@ static int sub_0000000140AE9A30(unsigned char nArg1, void* pArg2, int* pArg3, in
 static int sub_0000000140AE9B10(unsigned char nArg1, int nArg2, Object_140AE9B10* pData)
 {
 #line 726 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-    D2_ASSERT(pData);
+    BC_ASSERT(pData);
     if (!pData)
         return 0;
     Object_140AE9B10* pLocal1 = pData;
@@ -1099,7 +1077,7 @@ static int sub_0000000140AE9C30(unsigned char nArg1, void* pArg2, int* pArg3, in
 static int sub_0000000140AE9D10(unsigned char nArg1, int nArg2, Object_140AE9D10* pData)
 {
 #line 885 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-    D2_ASSERT(pData);
+    BC_ASSERT(pData);
     if (!pData)
         return 0;
     Object_140AE9D10* pLocal1 = pData;
@@ -1238,7 +1216,7 @@ void* sub_0000000140AEC890(Object_140AEC890* pArg1, void* pArg2)
 bool sub_0000000140AECAF0(Object_140AECAF0* pArg1, ...)
 {
     void* pLocal1 = (void*)9;
-    return sub_0000000140334FE0((D2AssertSite*)g_00000001499ACDF0, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
+    return sub_0000000140334FE0((bcErrorRecord*)g_00000001499ACDF0, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
 }
 
 // 0x0000000140AECE90

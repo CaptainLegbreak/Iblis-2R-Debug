@@ -3,15 +3,11 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
 #include "D2Client/UnitPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2DynamicPathStrc;
 struct D2GfxLightStrc;
@@ -240,7 +236,7 @@ int sub_000000014070C7A0(UNIT* pArg1, void* pArg2)
 void PLRSKILLS_BeginState(UNIT* hUnit, int nArg2)
 {
 #line 1373 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit)
         return;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hUnit);
@@ -296,7 +292,7 @@ void PLRSKILLS_BeginState(UNIT* hUnit, int nArg2)
 void sub_000000014070CB10(UNIT* hUnit, int nArg2)
 {
 #line 1458 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit)
         return;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hUnit);
@@ -350,7 +346,7 @@ void sub_000000014070CB10(UNIT* hUnit, int nArg2)
 void* PLRSKILLS_SetStateStat(UNIT* hUnit, D2StatListStrc* pArg2, int nArg3, int nArg4, int nArg5, unsigned short nArg6)
 {
 #line 1534 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit)
         return nullptr;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hUnit);
@@ -390,7 +386,7 @@ void* PLRSKILLS_SetStateStat(UNIT* hUnit, D2StatListStrc* pArg2, int nArg3, int 
 void PLRSKILLS_StartClientState(UNIT* hUnit, int nArg2)
 {
 #line 1590 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit)
         return;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hUnit);
@@ -429,7 +425,7 @@ void PLRSKILLS_StartClientState(UNIT* hUnit, int nArg2)
 void sub_000000014070D2E0(UNIT* hUnit, int nArg2)
 {
 #line 1651 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit)
         return;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hUnit);
@@ -527,15 +523,15 @@ void PLRSKILLS_StatePrgOverlayLevel(UNIT* pArg1, int nArg2)
     if (!ptState)
         return;
 #line 143 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp"
-    D2_ASSERT_TEXT(ptState->an10[0] & gdwBitMasks[5], "(((BYTE*)(ptState->pdwFlags))[(STATEFLAG_PROGRESSIVE) >> 3] & gdwBitMasks[(STATEFLAG_PROGRESSIVE)&7])");
+    BC_ASSERT_TEXT(ptState->an10[0] & gdwBitMasks[5], "(((BYTE*)(ptState->pdwFlags))[(STATEFLAG_PROGRESSIVE) >> 3] & gdwBitMasks[(STATEFLAG_PROGRESSIVE)&7])");
     if (!(ptState->an10[0] & gdwBitMasks[5]))
         return;
 #line 148 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp"
-    D2_ASSERT(ptState->nProgOverlay > 0 && ptState->nProgOverlay < DataTablesGetNumOverlays(ver));
+    BC_ASSERT(ptState->nProgOverlay > 0 && ptState->nProgOverlay < DataTablesGetNumOverlays(ver));
     if (ptState->nProgOverlay <= 0 || ptState->nProgOverlay >= DataTablesGetNumOverlays(ver))
         return;
 #line 153 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp"
-    D2_ASSERT(ptState->nStat > 0 && ptState->nStat < DataTablesGetNumStats(ver));
+    BC_ASSERT(ptState->nStat > 0 && ptState->nStat < DataTablesGetNumStats(ver));
     if (ptState->nStat < 0 || ptState->nStat > DataTablesGetNumStats(ver))
         return;
     for (int nLocal1 = 0; nLocal1 < 3; ++nLocal1)
@@ -555,15 +551,15 @@ void sub_000000014070D9C0(UNIT* pArg1, int nArg2)
     if (!ptState)
         return;
 #line 184 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp"
-    D2_ASSERT_TEXT(ptState->an10[0] & gdwBitMasks[5], "(((BYTE*)(ptState->pdwFlags))[(STATEFLAG_PROGRESSIVE) >> 3] & gdwBitMasks[(STATEFLAG_PROGRESSIVE)&7])");
+    BC_ASSERT_TEXT(ptState->an10[0] & gdwBitMasks[5], "(((BYTE*)(ptState->pdwFlags))[(STATEFLAG_PROGRESSIVE) >> 3] & gdwBitMasks[(STATEFLAG_PROGRESSIVE)&7])");
     if (!(ptState->an10[0] & gdwBitMasks[5]))
         return;
 #line 189 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp"
-    D2_ASSERT(ptState->nProgOverlay > 0 && ptState->nProgOverlay < DataTablesGetNumOverlays(ver));
+    BC_ASSERT(ptState->nProgOverlay > 0 && ptState->nProgOverlay < DataTablesGetNumOverlays(ver));
     if (ptState->nProgOverlay <= 0 || ptState->nProgOverlay >= DataTablesGetNumOverlays(ver))
         return;
 #line 194 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp"
-    D2_ASSERT(ptState->nStat > 0 && ptState->nStat < DataTablesGetNumStats(ver));
+    BC_ASSERT(ptState->nStat > 0 && ptState->nStat < DataTablesGetNumStats(ver));
     if (ptState->nStat < 0 || ptState->nStat > DataTablesGetNumStats(ver))
         return;
     for (int nLocal1 = 0; nLocal1 < 3; ++nLocal1)
@@ -655,7 +651,7 @@ void PLRSKILLS_StateClearOwner(void* pArg1, int nArg2)
 void PLRSKILLS_ApplyStateMonster(UNIT* hUnit, int nArg2)
 {
 #line 324 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp"
-    D2_ASSERT(UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(UnitGetType(hUnit) == UNIT_MONSTER);
     if (UnitGetType(hUnit) != 1)
         return;
     D2StatListStrc* pLocal1 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, nArg2);
@@ -990,9 +986,9 @@ void sub_000000014070F310(UNIT* hUnit, int nArg2)
         if (!sub_0000000142AB94A0())
         {
 #line 861 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp"
-            D2_ASSERT(!hUnit->hAnimSequence);
+            BC_ASSERT(!hUnit->hAnimSequence);
 #line 862 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp"
-            D2_ASSERT(UnitGetMode(hUnit) == PMODE_CAST);
+            BC_ASSERT(UnitGetMode(hUnit) == PMODE_CAST);
         }
         int nLocal3 = hUnit->dwFrameCountPrecise - hUnit->nSeqCurrentFramePrecise;
         int nLocal4 = hUnit->wAnimSpeed;
@@ -1010,7 +1006,7 @@ void sub_000000014070F310(UNIT* hUnit, int nArg2)
     if (hUnit == UnitGetControl(UnitGetControlIndex()) && UnitGetMode((UNIT const*)hUnit) == 13)
     {
 #line 894 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp"
-        D2_ASSERT(!hUnit->hAnimSequence);
+        BC_ASSERT(!hUnit->hAnimSequence);
         int nLocal6 = hUnit->wAnimSpeed;
         int nLocal7 = nLocal1 * nLocal6;
         if (nLocal7 < hUnit->dwFrameCountPrecise)

@@ -4,18 +4,14 @@
 // iblis: std:c++17
 #include <new>
 #include <intrin.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssertMessage(&site, message); }() && (__debugbreak(), 0))))
 
 struct Buffer;
 struct D2InventoryStrc;
@@ -384,7 +380,7 @@ void sub_00000001406B40B0(ControllerOverlayPanel* pThis)
 void* sub_00000001406B4210()
 {
 #line 33 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ControllerOverlayPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "panels", 5, 360, TYPE_OF("UI"), 4, 16, 424 },
         { "tabNames", TYPE_NONE(3), 432, nullptr, 40, 16, 1072 },
@@ -598,14 +594,14 @@ void sub_00000001406B4DF0(ControllerOverlayPanel* pThis)
         {
             StringView_1406013D0 tLocal7;
             unsigned char nLocal8;
-            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal7, (void const*)StrGetStringByKey(StringView("ControllerPromptSpellCancel")), (unsigned long long)sub_0000000140335370(&nLocal8));
+            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal7, (void const*)StrGetStringByKey(blz::string_view("ControllerPromptSpellCancel")), (unsigned long long)sub_0000000140335370(&nLocal8));
             sub_00000001415DE3C0(pLocal1, 23, (StringView_1406013D0 const*)(&tLocal7));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal7));
             return;
         }
         StringView_1406013D0 tLocal9;
         unsigned char nLocal10;
-        ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal9, (void const*)StrGetStringByKey(StringView("ControllerPromptCloseMenu")), (unsigned long long)sub_0000000140335370(&nLocal10));
+        ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal9, (void const*)StrGetStringByKey(blz::string_view("ControllerPromptCloseMenu")), (unsigned long long)sub_0000000140335370(&nLocal10));
         sub_00000001415DE3C0(pLocal1, 23, (StringView_1406013D0 const*)(&tLocal9));
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal9));
     }

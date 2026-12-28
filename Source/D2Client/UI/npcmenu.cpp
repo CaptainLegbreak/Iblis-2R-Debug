@@ -9,35 +9,18 @@
 #include "D2R/Records.h"
 #include "D2UI/UISystem.h"
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "stdarg.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/UIPrivate.h"
 
-#define BC_VERIFY_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_ARGS(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014034D0B0(&site, message); }() && (__debugbreak(), 0))))
 
 struct Array_1404CC0E0;
 struct BinField;
 struct Buffer;
 struct Class_1404C8A50;
 struct Class_140A6A550;
-struct D2DetailedAssertSite;
 struct D2DynamicPathStrc;
 struct D2FoundPlaceStrc;
 struct D2HirelingDataStrc;
@@ -264,7 +247,6 @@ struct VCall_18;
 struct Vector_1404C8AC0;
 struct Vector_1404C8B30;
 struct Vector_1404C8BA0;
-struct VerifySite;
 struct sub_0000000140355A80_Arg;
 struct sub_0000000140355A80_Arg_inC0C70;
 struct sub_000000014035B680_Value;
@@ -298,14 +280,6 @@ struct Class_140A6A550
 {
     bool operator!=(void*);   // 0x0000000140A6A550
     void* _unk0x00[1];
-};
-struct D2DetailedAssertSite
-{
-    const char* szFile;                     // 0x00
-    int nLine;                              // 0x08
-    void* p10;                              // 0x10
-    const char* szTitle;                    // 0x18
-    const char* szDetails;                  // 0x20
 };
 struct D2FoundPlaceStrc
 {
@@ -1444,15 +1418,6 @@ struct Vector_1404C8BA0
     Element_1404C8BA0& operator[](unsigned long long);   // 0x00000001404C8BA0
     void* _unk0x00[1];
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000140355A80_Arg
 {
     char _unk0x00[0x120];
@@ -1669,7 +1634,7 @@ static unsigned char sub_00000001404C26C0(unsigned char nArg1);
 
 extern "C" void* memset(void*, int, unsigned long long);
 extern "C" unsigned long long strlen(const char*);
-bool D2_ReportSizeComparison(D2DetailedAssertSite* pSite, const Size* pValue, const Size* pSize);
+bool D2_ReportSizeComparison(bcErrorRecord* pSite, const Size* pValue, const Size* pSize);
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x00000001404B7D40
@@ -3107,8 +3072,8 @@ static bool sub_00000001404BBD90(unsigned char nArg1)
     {
         Object_140356B90 tLocal3;
         sub_0000000140385CB0(&tLocal3);
-        void* pLocal6 = StrGetStringByKey(StringView("strOk"));
-        void* pLocal9 = StrGetStringByKey(StringView("DataNotDownloaded"));
+        void* pLocal6 = StrGetStringByKey(blz::string_view("strOk"));
+        void* pLocal9 = StrGetStringByKey(blz::string_view("DataNotDownloaded"));
         sub_0000000141590370(pLocal9, pLocal6, &tLocal3, 0);
         sub_0000000140356B90(&tLocal3);
     }
@@ -3180,10 +3145,10 @@ static void sub_00000001404BBF00()
             void* pLocal15 = UnitGetFromId(nLocal14, 1);
             if (pLocal15 && sub_00000001409F5900(pLocal15) && sub_0000000140A6F3A0(sub_0000000140ADD250((UNIT*)pLocal15)))
             {
-                void* pLocal16 = StrGetStringByKey(StringView("VerifyTransaction9p2"));
+                void* pLocal16 = StrGetStringByKey(blz::string_view("VerifyTransaction9p2"));
                 void* pLocal17 = g_0000000149D5F8F8;
                 sub_000000014069F460(pLocal17, pLocal16, 4, 1, 0, 0);
-                void* pLocal18 = StrGetStringByKey(StringView("VerifyTransaction9p3"));
+                void* pLocal18 = StrGetStringByKey(blz::string_view("VerifyTransaction9p3"));
                 void* pLocal19 = g_0000000149D5F8F8;
                 sub_000000014069F460(pLocal19, pLocal18, 4, 1, 0, 0);
             }
@@ -3263,7 +3228,7 @@ static void sub_00000001404BC690()
         DebugTrace("Error at line %d of file %s\n", 0x119B, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp");
     }
 #line 4511 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp"
-    D2_ASSERT_TEXT(g_0000000149D5F8C8 == 3, "UIState.Transaction == NPCRepair");
+    BC_ASSERT_TEXT(g_0000000149D5F8C8 == 3, "UIState.Transaction == NPCRepair");
     SOUNDINST_PlaySound(1, 0, 0, 0, 0);
     sub_00000001404BD9A0(3);
     if (sub_0000000140336790())
@@ -3279,7 +3244,7 @@ static void sub_00000001404BC690()
     sub_00000001404C7280(g_0000000149D5F9A8, (void*)"%d", nLocal1);
     Object_1404BC690_1 tLocal2;
     InlineString16(&tLocal2);
-    sub_00000001404109E0(&tLocal2, StrGetStringByKey(StringView("RepairAllConfirmation")), nLocal1);
+    sub_00000001404109E0(&tLocal2, StrGetStringByKey(blz::string_view("RepairAllConfirmation")), nLocal1);
     void* pLocal3 = c_str(&tLocal2);
     void* pLocal4 = g_0000000149D5F8F8;
     sub_000000014069F460(pLocal4, pLocal3, 4, 1, 0, 0);
@@ -3406,7 +3371,7 @@ static void sub_00000001404BC8F0()
         sub_00000001404BD9A0(5);
         void* pLocal4 = UISystem::GetPropertyStore();
 #line 4048 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp"
-        D2_ASSERT_TEXT(sub_00000001404C5AB0(pLocal4, (void*)0x838E27F92C679132ULL) == 5, "UISystem::GetPropertyStore().Get<VendorPanel::State>(PropertyStore::VendorUIState) == VendorPanel::State::WaitingForServerResult");
+        BC_ASSERT_TEXT(sub_00000001404C5AB0(pLocal4, (void*)0x838E27F92C679132ULL) == 5, "UISystem::GetPropertyStore().Get<VendorPanel::State>(PropertyStore::VendorUIState) == VendorPanel::State::WaitingForServerResult");
         void* pLocal5 = UISystem::GetPropertyStore();
         int nLocal6 = 6;
         sub_00000001404C5F30(pLocal5, (void*)0x838E27F92C679132ULL, &nLocal6);
@@ -3581,7 +3546,7 @@ static void sub_00000001404BD0F0(unsigned char nArg1)
                         ((Object_1404BD0F0_2*)((Class_1404C8A50*)g_0000000149D5F768)->operator[]((void*)(long long)nLocal6))->n04 = 3;
                         if (nLocal13)
                         {
-                            sub_00000001404C7210(&tLocal11, StrGetStringByKey(StringView("NPCIdentify2")), nLocal12 * 100);
+                            sub_00000001404C7210(&tLocal11, StrGetStringByKey(blz::string_view("NPCIdentify2")), nLocal12 * 100);
                         }
                         else
                         {
@@ -4693,7 +4658,7 @@ static bool sub_00000001404C0C70(unsigned char nArg1)
         sub_00000001404BD9A0(2);
         PropertyStore* pLocal2 = UISystem::GetPropertyStore();
 #line 2829 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp"
-        D2_ASSERT_TEXT(sub_00000001404C5AB0(pLocal2, (void*)-8967185856902753998LL) == 6, "UISystem::GetPropertyStore().Get<VendorPanel::State>(PropertyStore::VendorUIState) == VendorPanel::State::DisplayingResult");
+        BC_ASSERT_TEXT(sub_00000001404C5AB0(pLocal2, (void*)-8967185856902753998LL) == 6, "UISystem::GetPropertyStore().Get<VendorPanel::State>(PropertyStore::VendorUIState) == VendorPanel::State::DisplayingResult");
         sub_0000000140355A80_Arg_inC0C70 tLocal3{sub_000000014035B680_Arg((void*)"VendorPanelMessage", (void*)18), sub_000000014035B680_Arg((void*)"ResetToIdle", (void*)11)};
         UISystem::Broadcast(&tLocal3);
         sub_0000000140356B90((Object_140356B90*)(&tLocal3));
@@ -4726,7 +4691,7 @@ static void sub_00000001404C0E50(void* pArg1)
     if (!((bool(*)(int, bool))sub_0000000140403610)(8, 0))
     {
 #line 2900 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp"
-        BC_VERIFY_TEXT("could not bring up npcmenu", "\"could not bring up npcmenu\"");
+        BC_VERIFY("could not bring up npcmenu");
         sub_00000001404BD0C0();
         return;
     }
@@ -4858,7 +4823,7 @@ static void NPCMENU_SendTradeRequest(unsigned char nArg1, unsigned char nArg2, u
     {
         void* pLocal28 = UISystem::GetPropertyStore();
 #line 3573 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp"
-        D2_ASSERT_TEXT(sub_00000001404C5AB0(pLocal28, (void*)0x838E27F92C679132ULL) == 4, "skipVerify || UISystem::GetPropertyStore().Get<VendorPanel::State>(PropertyStore::VendorUIState) == VendorPanel::State::WaitingForPlayerConfirmation");
+        BC_ASSERT_TEXT(sub_00000001404C5AB0(pLocal28, (void*)0x838E27F92C679132ULL) == 4, "skipVerify || UISystem::GetPropertyStore().Get<VendorPanel::State>(PropertyStore::VendorUIState) == VendorPanel::State::WaitingForPlayerConfirmation");
     }
     void* pLocal29 = UISystem::GetPropertyStore();
     int nLocal30 = 5;
@@ -5009,7 +4974,7 @@ static void sub_00000001404C2250()
     sub_00000001404BA340();
     PropertyStore* pLocal1 = UISystem::GetPropertyStore();
 #line 3830 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp"
-    D2_ASSERT_TEXT(sub_00000001404C5AB0(pLocal1, (void*)-8967185856902753998LL) == 5, "UISystem::GetPropertyStore().Get<VendorPanel::State>(PropertyStore::VendorUIState) == VendorPanel::State::WaitingForServerResult");
+    BC_ASSERT_TEXT(sub_00000001404C5AB0(pLocal1, (void*)-8967185856902753998LL) == 5, "UISystem::GetPropertyStore().Get<VendorPanel::State>(PropertyStore::VendorUIState) == VendorPanel::State::WaitingForServerResult");
     sub_0000000140355A80_Arg_inC0C70 tLocal2{sub_000000014035B680_Arg((void*)"VendorPanelMessage", (void*)18), sub_000000014035B680_Arg((void*)"ResetToIdle", (void*)11)};
     UISystem::Broadcast(&tLocal2);
     sub_0000000140356B90((Object_140356B90*)(&tLocal2));
@@ -5460,7 +5425,7 @@ void* sub_00000001404CA190(Object_1404CA190* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &pArg1->n270);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_ARGS(!sub_00000001404CC770(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(D2AssertSite*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 22);
+    BC_ASSERT_WITH(!sub_00000001404CC770(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 22);
     if (sub_00000001404CC770(&pArg1->n08))
         sub_00000001404CA040(pArg1);
     void* pLocal2;
@@ -5483,7 +5448,7 @@ void* sub_00000001404CA2D0(Object_1404CA2D0* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &pArg1->n70);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_ARGS(!sub_00000001404CC7B0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(D2AssertSite*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 24);
+    BC_ASSERT_WITH(!sub_00000001404CC7B0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 24);
     if (sub_00000001404CC7B0(&pArg1->n08))
         sub_00000001404CA080(pArg1);
     void* pLocal2;
@@ -5506,7 +5471,7 @@ void* sub_00000001404CA400(Object_1404CA400* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &pArg1->n130);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_ARGS(!sub_00000001404CC7F0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(D2AssertSite*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 23);
+    BC_ASSERT_WITH(!sub_00000001404CC7F0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 23);
     if (sub_00000001404CC7F0(&pArg1->n08))
         sub_00000001404CA0C0(pArg1);
     void* pLocal2;
@@ -5562,14 +5527,14 @@ float sub_00000001404CA820(Object_1404CA820* pArg1)
 void* sub_00000001404CA940(Object_1404CA940* pArg1)
 {
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_ARGS(!sub_00000001404CC770(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(D2AssertSite*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 22);
+    BC_ASSERT_WITH(!sub_00000001404CC770(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 22);
     if (sub_00000001404CC770(&pArg1->n08))
         sub_00000001404CA040(pArg1);
     void* pLocal1 = &pArg1->n08;
     void* pLocal2 = sub_00000001404C8900(pLocal1, pArg1->p268);
     pArg1->n278 = 1;
 #line 218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_TEXT_MESSAGE(!sub_00000001404CA5D0(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", "Trying to acquire a message that is already owned");
+    BC_ASSERT_MESSAGE(!sub_00000001404CA5D0(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", sub_000000014034D0B0, "Trying to acquire a message that is already owned");
     sub_00000001404CA8E0(pLocal2, 1);
     return pLocal2;
 }
@@ -5578,14 +5543,14 @@ void* sub_00000001404CA940(Object_1404CA940* pArg1)
 void* sub_00000001404CAA70(Object_1404CAA70* pArg1)
 {
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_ARGS(!sub_00000001404CC7B0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(D2AssertSite*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 24);
+    BC_ASSERT_WITH(!sub_00000001404CC7B0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 24);
     if (sub_00000001404CC7B0(&pArg1->n08))
         sub_00000001404CA080(pArg1);
     void* pLocal1 = &pArg1->n08;
     void* pLocal2 = sub_00000001404C8970(pLocal1, pArg1->p68);
     pArg1->n78 = 1;
 #line 218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_TEXT_MESSAGE(!sub_00000001404CA5F0(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", "Trying to acquire a message that is already owned");
+    BC_ASSERT_MESSAGE(!sub_00000001404CA5F0(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", sub_000000014034D0B0, "Trying to acquire a message that is already owned");
     sub_00000001404CA900(pLocal2, 1);
     return pLocal2;
 }
@@ -5594,14 +5559,14 @@ void* sub_00000001404CAA70(Object_1404CAA70* pArg1)
 void* sub_00000001404CAB90(Object_1404CAB90* pArg1)
 {
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_ARGS(!sub_00000001404CC7F0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(D2AssertSite*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 23);
+    BC_ASSERT_WITH(!sub_00000001404CC7F0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 23);
     if (sub_00000001404CC7F0(&pArg1->n08))
         sub_00000001404CA0C0(pArg1);
     void* pLocal1 = &pArg1->n08;
     void* pLocal2 = sub_00000001404C89E0(pLocal1, pArg1->p128);
     pArg1->n138 = 1;
 #line 218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_TEXT_MESSAGE(!sub_00000001404CA610(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", "Trying to acquire a message that is already owned");
+    BC_ASSERT_MESSAGE(!sub_00000001404CA610(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", sub_000000014034D0B0, "Trying to acquire a message that is already owned");
     sub_00000001404CA920(pLocal2, 1);
     return pLocal2;
 }

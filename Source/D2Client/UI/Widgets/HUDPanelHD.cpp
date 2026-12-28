@@ -4,7 +4,7 @@
 // iblis: std:c++17
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
 
@@ -256,10 +256,10 @@ void sub_0000000143F94BB0(HUDPanelHD* pThis)
         if (sub_0000000140336790())
         {
             Object_143F94BB0_2 tLocal3{By_94BB0::sub_000000014035B680_Arg((void*)"NotificationMessage", (void*)19), By_94BB0::sub_000000014035B680_Arg((void*)"LevelUp", (void*)7)};
-            sub_00000001407541F0(StrGetStringByKey(StringView("LevelUpNotificationController")), &tLocal3);
+            sub_00000001407541F0(StrGetStringByKey(blz::string_view("LevelUpNotificationController")), &tLocal3);
             ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal3));
             Object_143F94BB0_3 tLocal4{By_94BB0::sub_000000014035B680_Arg((void*)"NotificationMessage", (void*)19), By_94BB0::sub_000000014035B680_Arg((void*)"LevelUpStats", (void*)12)};
-            sub_00000001407541F0(StrGetStringByKey(StringView("LevelUpStatsNotificationController")), &tLocal4);
+            sub_00000001407541F0(StrGetStringByKey(blz::string_view("LevelUpStatsNotificationController")), &tLocal4);
             ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal4));
         }
     }
@@ -354,7 +354,7 @@ void sub_0000000143F94BB0(HUDPanelHD* pThis)
             int nLocal35 = tLocal33.month + 1;
             int nLocal36 = tLocal33.year + 0x76C;
             char aLocal37[256];
-            sub_0000000143F967C0(aLocal37, StrGetStringByKey(StringView("LadderSharedStashMessage")), nLocal34, nLocal35, nLocal36);
+            sub_0000000143F967C0(aLocal37, StrGetStringByKey(blz::string_view("LadderSharedStashMessage")), nLocal34, nLocal35, nLocal36);
             Object_143F94BB0_8 tLocal38{By_94BB0::sub_000000014035B680_Arg((void*)"NotificationMessage", (void*)19), By_94BB0::sub_000000014035B680_Arg((void*)"LadderNotification", (void*)18)};
             sub_00000001407541F0(aLocal37, &tLocal38);
             ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal38));

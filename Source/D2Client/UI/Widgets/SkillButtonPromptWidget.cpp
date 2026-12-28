@@ -2,22 +2,13 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 4 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssertMessage(&site, message); }() && (__debugbreak(), 0))))
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 
 struct Buffer;
-struct D2AssertSite;
 struct Object_1415D8460_1;
 struct Object_143F63C50_1;
 struct Object_143F63C50_2;
@@ -73,21 +64,16 @@ extern char g_00000001489CB678[];   // 0x00000001489CB678
 void sub_0000000143F639F0(SkillButtonPromptWidget* pThis)
 {
 #line 11 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillButtonPromptWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pThis->m_skillButton != -1, "m_skillButton != SKILL_BUTTON::SKILL_BUTTON_NONE", "Skill button prompt must be given a valid controller button in the json");
+    BC_ASSERT_MESSAGE(pThis->m_skillButton != -1, "m_skillButton != SKILL_BUTTON::SKILL_BUTTON_NONE", D2_ReportAssertMessage, "Skill button prompt must be given a valid controller button in the json");
     sub_0000000143F63C50(pThis);
     sub_00000001415B01F0(pThis);
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014034D340(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000143F63A80
 void* sub_0000000143F63A80()
 {
 #line 7 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillButtonPromptWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("TextBoxWidget")[0] == '\0' || sub_00000001415A73B0((void*)"TextBoxWidget"), "(\"TextBoxWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"TextBoxWidget\")", "TypeDesc for base type '" "TextBoxWidget" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("TextBoxWidget")[0] == '\0' || sub_00000001415A73B0((void*)"TextBoxWidget"), "(\"TextBoxWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"TextBoxWidget\")", "\"TypeDesc for base type '\" \"TextBoxWidget\" \"' not found! Check the registration order?\"", sub_000000014034D340, "TypeDesc for base type '" "TextBoxWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "skillButton", 5, 560, TYPE_OF("SKILL_BUTTON"), 4, -1, -1 },
         { nullptr, 0, 0, nullptr },
@@ -95,11 +81,6 @@ void* sub_0000000143F63A80()
     static sub_0000000143F63E00 s_tType((void*)s_aFields);
     return &s_tType;
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssertMessage(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x0000000143F63C50
 void sub_0000000143F63C50(SkillButtonPromptWidget* pThis)

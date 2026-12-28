@@ -2,21 +2,13 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 22 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/UIPrivate.h"
 
-#define BC_VERIFY_VALUE(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Buffer;
 struct D2InventoryStrc;
@@ -74,7 +66,6 @@ struct Object_1407357F0;
 struct Object_1407357F0_1;
 struct Object_1415F27A0_2;
 struct Object_1415F28C0_1;
-struct VerifySite;
 
 enum class Byte : unsigned char {};
 
@@ -305,15 +296,6 @@ struct Object_1407357F0_1
     char _unk0x00[0x12E];
     short n12E;                         // 0x12E
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 extern void* g_0000000145C83470;   // 0x0000000145C83470
 extern char g_0000000149E8D888[];   // 0x0000000149E8D888
@@ -332,19 +314,19 @@ void sub_0000000140732E40(unsigned char nArg1, int nArg2)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
 #line 17 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ChronicleCommon.cpp"
-    if (!BC_VERIFY_VALUE(pLocal1, "hPlayer"))
+    if (!BC_VERIFY_TEXT(pLocal1, "hPlayer"))
     {
         return;
     }
     void* pLocal2 = PlayerGetChronicleData((UNIT*)pLocal1);
 #line 22 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ChronicleCommon.cpp"
-    if (!BC_VERIFY_VALUE(pLocal2, "chronicle"))
+    if (!BC_VERIFY_TEXT(pLocal2, "chronicle"))
     {
         return;
     }
     void* pLocal3 = sub_0000000140B2F010(pLocal2, nArg1, nArg2);
 #line 28 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ChronicleCommon.cpp"
-    if (!BC_VERIFY_VALUE(pLocal3, "entry"))
+    if (!BC_VERIFY_TEXT(pLocal3, "entry"))
     {
         return;
     }
@@ -373,7 +355,7 @@ void sub_0000000140732E40(unsigned char nArg1, int nArg2)
     }
     unsigned char nLocal12;
     void* pLocal11 = Allocator_143E5C680(&nLocal12);
-    void* pLocal13 = StrGetStringByKey(StringView("colorcode"));
+    void* pLocal13 = StrGetStringByKey(blz::string_view("colorcode"));
     Object_140732E40_5 tLocal14;
     String_143E5C680(&tLocal14, pLocal13, (unsigned long long)pLocal11);
     unsigned long long nLocal15 = (unsigned long long)(&((Object_140732E40_6*)sub_000000014033EFC0(&tLocal14))->n01);
@@ -408,7 +390,7 @@ void sub_0000000140732E40(unsigned char nArg1, int nArg2)
     void* pLocal29 = (void*)": ";
     unsigned char nLocal31;
     void* pLocal30 = String_143E5C680(&tLocal6, pLocal29, (unsigned long long)Allocator_143E5C680(&nLocal31));
-    void* pLocal32 = StrGetStringByKey(StringView("ChronicleItemFoundPrefix"));
+    void* pLocal32 = StrGetStringByKey(blz::string_view("ChronicleItemFoundPrefix"));
     Object_140732E40_12 tLocal33;
     sub_0000000140335390(&tLocal33, sub_000000014037A820(pLocal32, pLocal30));
     FreeBuffer(*(Buffer*)(&tLocal6));
@@ -706,7 +688,7 @@ bool sub_0000000140735330(Object_140735330* pArg1)
 void* sub_0000000140735370(Object_140735370* pArg1)
 {
 #line 219 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\mem_unique_ptr.h"
-    D2_ASSERT_TEXT(pArg1->p28, "m_pointer");
+    BC_ASSERT_TEXT(pArg1->p28, "m_pointer");
     return pArg1->p28;
 }
 

@@ -1,6 +1,7 @@
 #pragma once
 // What the files of D2Client/Draw share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/Inlines.h"
@@ -15,7 +16,6 @@ enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_
 enum class E8 : unsigned char {};
 
 struct Buffer;
-struct D2AssertSite;
 struct Object_140381DA0;
 struct Object_140381DA0_1;
 struct Object_1403BE340;
@@ -190,7 +190,7 @@ void* sub_000000014040DB70(Object_14040DB70*);   // 0x000000014040DB70
 float sub_0000000140411050(float);   // 0x0000000140411050
 float sub_00000001404205A0(float);   // 0x00000001404205A0
 int sub_0000000140469730(int, int);   // 0x0000000140469730
-bool sub_000000014046CA40(D2AssertSite*, const char*, ...);   // 0x000000014046CA40
+bool sub_000000014046CA40(bcErrorRecord*, const char*, ...);   // 0x000000014046CA40
 void* sub_000000014046CB80(void*);   // 0x000000014046CB80
 void sub_000000014046CE20(void*);   // 0x000000014046CE20
 void sub_000000014046CFD0(void*);   // 0x000000014046CFD0

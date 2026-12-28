@@ -7,16 +7,12 @@
 #include <new>
 #include "D2R/Records.h"
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
 #include "D2Game/ObjectsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2ActListStrc;
 struct D2HoverTextStrc;
@@ -776,7 +772,7 @@ void sub_0000000140D8EE70(D2GameStrc* pArg1, void* pArg2)
     unsigned char nLocal2 = pArg1->gameVersion;
     D2LevelsTxt* ptLevelData = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(nLocal2, nLocal1);
 #line 2811 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT_TEXT(ptLevelData, "ptLevelData != nullptr");
+    BC_ASSERT_TEXT(ptLevelData, "ptLevelData != nullptr");
     if (g_0000000149EAA300)
     {
         sub_0000000140D95620(pArg1, pArg2);
@@ -826,11 +822,11 @@ void sub_0000000140D8EE70(D2GameStrc* pArg1, void* pArg2)
                     {
                         unsigned int nLocal18 = nLocal16;
 #line 2896 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-                        D2_ASSERT_TEXT((unsigned long long)(unsigned int)pLocal17->n15D < 10, "ptObjectType->bPopulateFunction < sizeof(sgPopulateTable) / sizeof(PTOBJECTADDTOGAME)");
+                        BC_ASSERT_TEXT((unsigned long long)(unsigned int)pLocal17->n15D < 10, "ptObjectType->bPopulateFunction < sizeof(sgPopulateTable) / sizeof(PTOBJECTADDTOGAME)");
                         if (((long long*)g_00000001499D7660)[(unsigned int)pLocal17->n15D])
                         {
 #line 2899 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-                            D2_ASSERT_TEXT(pLocal12->a20[nLocal15] < 128, "ptObjectGroup->bDensity[ObjIdx] < 128");
+                            BC_ASSERT_TEXT(pLocal12->a20[nLocal15] < 128, "ptObjectGroup->bDensity[ObjIdx] < 128");
                             ((void (*)(void*, void*, unsigned char, int, unsigned short))((void*)((long long*)g_00000001499D7660)[(unsigned int)pLocal17->n15D]))(pArg1, pArg2, pLocal12->a20[nLocal15], nLocal18, 100);
                         }
                         break;
@@ -855,7 +851,7 @@ void sub_0000000140D8F240(D2GameStrc* pArg1, void* pArg2, int nArg3)
     }
     Object_140D8F240_1* pLocal2 = (Object_140D8F240_1*)sub_0000000140A82780(pArg1->gameVersion, nArg3);
 #line 2950 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT_TEXT((unsigned long long)(unsigned int)pLocal2->n15D < 10, "ptObjectType->bPopulateFunction < sizeof(sgPopulateTable) / sizeof(PTOBJECTADDTOGAME)");
+    BC_ASSERT_TEXT((unsigned long long)(unsigned int)pLocal2->n15D < 10, "ptObjectType->bPopulateFunction < sizeof(sgPopulateTable) / sizeof(PTOBJECTADDTOGAME)");
     if (((long long*)g_00000001499D7660)[(unsigned int)pLocal2->n15D])
     {
         ((void (*)(void*, void*, unsigned char, int, unsigned short))((void*)((long long*)g_00000001499D7660)[(unsigned int)pLocal2->n15D]))(pArg1, pArg2, g_00000001499D7371, nArg3, 100);
@@ -890,11 +886,11 @@ void sub_0000000140D8F350(D2GameStrc* pArg1, void* pArg2, unsigned int nArg3)
                 int nLocal8 = nLocal7;
                 Object_140D8F350_2* pLocal9 = (Object_140D8F350_2*)sub_0000000140A82780(pArg1->gameVersion, nLocal7);
 #line 2989 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-                D2_ASSERT_TEXT((unsigned long long)(unsigned int)pLocal9->n15D < 10, "ptObjectType->bPopulateFunction < sizeof(sgPopulateTable) / sizeof(PTOBJECTADDTOGAME)");
+                BC_ASSERT_TEXT((unsigned long long)(unsigned int)pLocal9->n15D < 10, "ptObjectType->bPopulateFunction < sizeof(sgPopulateTable) / sizeof(PTOBJECTADDTOGAME)");
                 if (((long long*)g_00000001499D7660)[(unsigned int)pLocal9->n15D])
                 {
 #line 2992 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-                    D2_ASSERT_TEXT(pLocal2->a20[nLocal6] < 128, "ptObjectGroup->bDensity[ObjIdx] < 128");
+                    BC_ASSERT_TEXT(pLocal2->a20[nLocal6] < 128, "ptObjectGroup->bDensity[ObjIdx] < 128");
                     ((void (*)(void*, void*, unsigned char, int, unsigned short))((void*)((long long*)g_00000001499D7660)[(unsigned int)pLocal9->n15D]))(pArg1, pArg2, pLocal2->a20[nLocal6], nLocal8, 100);
                 }
                 break;
@@ -930,7 +926,7 @@ void OBJECTS_InitHandler(D2GameStrc* pArg1, void* pArg2, int nArg3, void* pArg4,
     if (nLocal2 >= 8)
     {
 #line 546 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-        D2_ASSERT_TEXT(nLocal2 < 8, "nMode < NUM_OBJECTMODES");
+        BC_ASSERT_TEXT(nLocal2 < 8, "nMode < NUM_OBJECTMODES");
         return;
     }
     if (pLocal1->nE8)
@@ -945,9 +941,9 @@ void OBJECTS_InitHandler(D2GameStrc* pArg1, void* pArg2, int nArg3, void* pArg4,
     unsigned short nLocal3 = (unsigned short)UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp", 560);
     sub_0000000140C94D70(pArg1, (UNIT*)pArg2);
 #line 566 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT_TEXT(nLocal3 < DataTablesGetNumObjects(pArg1->gameVersion), "wClass < DataTablesGetNumObjects(ptGame->gameVersion)");
+    BC_ASSERT_TEXT(nLocal3 < DataTablesGetNumObjects(pArg1->gameVersion), "wClass < DataTablesGetNumObjects(ptGame->gameVersion)");
 #line 568 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT_TEXT((unsigned long long)(unsigned int)pLocal1->n15C < 81, "ptTypeData->bInitFunction < sizeof(sgInitTable) / sizeof(PTOBJECTINIT)");
+    BC_ASSERT_TEXT((unsigned long long)(unsigned int)pLocal1->n15C < 81, "ptTypeData->bInitFunction < sizeof(sgInitTable) / sizeof(PTOBJECTINIT)");
     void* pLocal4 = OBJRGN_GetObjectControlFromGame(pArg1, (ROOM*)pArg4);
     if ((unsigned long long)(unsigned int)pLocal1->n15C < 81 && ((long long*)g_00000001499D73C0)[(unsigned int)pLocal1->n15C])
     {
@@ -1040,14 +1036,14 @@ void sub_0000000140D8FAC0(void* pArg1, void* pArg2, int nArg3)
 void* sub_0000000140D8FB00(D2GameStrc* ptGame, void* pArg2, unsigned char nArg3, int nArg4, unsigned short nArg5)
 {
 #line 2029 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame");
+    BC_ASSERT(ptGame);
     int nLocal2 = sub_000000014090C740(pArg2);
     if (sub_0000000140D99D80(ptGame, nLocal2))
     {
         return 0;
     }
 #line 2037 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT_TEXT(nArg3 <= 128, "bDensity <= 128");
+    BC_ASSERT_TEXT(nArg3 <= 128, "bDensity <= 128");
     D2ObjectsTxt* pLocal3 = (D2ObjectsTxt*)sub_0000000140A82780(ptGame->gameVersion, nArg4);
     int nLocal4 = pLocal3->nSizeX;
     int nLocal5 = pLocal3->nSizeY;
@@ -1079,10 +1075,10 @@ void* sub_0000000140D8FB00(D2GameStrc* ptGame, void* pArg2, unsigned char nArg3,
 void* sub_0000000140D8FD50(D2GameStrc* ptGame, void* hRoom, unsigned char nArg3, int nArg4, unsigned short nArg5)
 {
 #line 2165 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame");
+    BC_ASSERT(ptGame);
     D2ObjectsTxt* pLocal2 = (D2ObjectsTxt*)sub_0000000140A82780(ptGame->gameVersion, 7);
 #line 2168 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT_TEXT(nArg3 <= 128, "bDensity <= 128");
+    BC_ASSERT_TEXT(nArg3 <= 128, "bDensity <= 128");
     int nLocal3 = 0;
     void* pLocal4 = OBJRGN_GetObjectControlFromGame(ptGame, (ROOM*)hRoom);
     Object_140D8FD50_1 tLocal5;
@@ -1114,7 +1110,7 @@ void* sub_0000000140D8FD50(D2GameStrc* ptGame, void* hRoom, unsigned char nArg3,
         if (OBJECTS_CanPlaceObject((ROOM*)hRoom, (D2RoomCoordsStrc*)(&tLocal5.n10), (D2CoordStrc*)(&tLocal5), pLocal2->nSizeX, pLocal2->nSizeY) == 1)
         {
 #line 2224 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-            D2_ASSERT_TEXT(hRoom, "hRoom");
+            BC_ASSERT(hRoom);
             pLocal1 = sub_0000000140C98E50(2, nLocal8, tGroup9.nLocal9, tGroup9.nLocal10, ptGame, (UNIT*)hRoom, 1, 0, 0, 0);
             int nLocal11 = 1;
             ++nLocal3;
@@ -1150,7 +1146,7 @@ void* sub_0000000140D8FD50(D2GameStrc* ptGame, void* hRoom, unsigned char nArg3,
                         nLocal8 = 11;
                     }
 #line 2263 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-                    D2_ASSERT_TEXT(hRoom, "hRoom");
+                    BC_ASSERT(hRoom);
                     pLocal1 = sub_0000000140C98E50(2, nLocal8, tGroup9.nLocal9, tGroup9.nLocal10, ptGame, (UNIT*)hRoom, 1, 0, 0, 0);
                     ++nLocal3;
                     ++nLocal11;
@@ -1172,7 +1168,7 @@ void* sub_0000000140D902B0(D2GameStrc* pArg1, void* hRoom, unsigned char nArg3, 
 {
     D2ObjectsTxt* pLocal2 = (D2ObjectsTxt*)sub_0000000140A82780(pArg1->gameVersion, nArg4);
 #line 2291 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT_TEXT(nArg3 <= 128, "bDensity <= 128");
+    BC_ASSERT_TEXT(nArg3 <= 128, "bDensity <= 128");
     void* pLocal3 = OBJRGN_GetObjectControlFromGame(pArg1, (ROOM*)hRoom);
     Object_140D902B0_1 tLocal4;
     tLocal4.n08 = sub_0000000140491090((D2SeedStrc*)pLocal3, 100);
@@ -1204,7 +1200,7 @@ void* sub_0000000140D902B0(D2GameStrc* pArg1, void* hRoom, unsigned char nArg3, 
                 nLocal8 = ((int*)g_00000001499D7648)[(unsigned int)sub_0000000140491100(pLocal3, g_00000001499D771C)];
             }
 #line 2338 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-            D2_ASSERT_TEXT(hRoom, "hRoom");
+            BC_ASSERT(hRoom);
             pLocal1 = sub_0000000140C98E50(2, nLocal8, tGroup9.nLocal9, tGroup9.nLocal10, pArg1, (UNIT*)hRoom, 1, 0, 0, 0);
             int nLocal11 = 1;
             int nLocal12 = 1;
@@ -1229,7 +1225,7 @@ void* sub_0000000140D902B0(D2GameStrc* pArg1, void* hRoom, unsigned char nArg3, 
                 if (nLocal12)
                 {
 #line 2369 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-                    D2_ASSERT_TEXT(hRoom, "hRoom");
+                    BC_ASSERT(hRoom);
                     pLocal1 = sub_0000000140C98E50(2, nLocal8, tGroup9.nLocal9, tGroup9.nLocal10, pArg1, (UNIT*)hRoom, 1, 0, 0, 0);
                     if (pLocal1)
                     {
@@ -1253,7 +1249,7 @@ void* sub_0000000140D902B0(D2GameStrc* pArg1, void* hRoom, unsigned char nArg3, 
 void* sub_0000000140D90810(D2GameStrc* ptGame, void* pArg2, unsigned char nArg3, int nArg4, unsigned short nArg5)
 {
 #line 2079 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame");
+    BC_ASSERT(ptGame);
     D2ObjectsTxt* pLocal2 = (D2ObjectsTxt*)sub_0000000140A82780(ptGame->gameVersion, (unsigned int)nArg4);
     int nLocal3 = pLocal2->nSizeX;
     int nLocal4 = pLocal2->nSizeY;
@@ -1316,9 +1312,9 @@ void* sub_0000000140D90810(D2GameStrc* ptGame, void* pArg2, unsigned char nArg3,
 static void* sub_0000000140D90B10(D2GameStrc* ptGame, void* pArg2, unsigned char nArg3, int nArg4, unsigned short nArg5)
 {
 #line 1931 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame");
+    BC_ASSERT(ptGame);
 #line 1933 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT_TEXT(nArg3 <= 128, "bDensity <= 128");
+    BC_ASSERT_TEXT(nArg3 <= 128, "bDensity <= 128");
     D2ObjectsTxt* pLocal2 = (D2ObjectsTxt*)sub_0000000140A82780(ptGame->gameVersion, (unsigned int)nArg4);
     int nLocal3 = pLocal2->nSizeX;
     int nLocal4 = pLocal2->nSizeY;
@@ -1418,7 +1414,7 @@ UNIT* OBJECTS_PopulateRoomWithGroups(D2GameStrc* ptGame, ROOM* hRoom, unsigned c
         if (OBJECTS_CanPlaceObjectWithClearance(hRoom, &tRoom, &tPosition, ptObjectsTxt->nSizeX, ptObjectsTxt->nSizeY) == 1)
         {
 #line 1610 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-            D2_ASSERT(hRoom);
+            BC_ASSERT(hRoom);
             hObject = sub_0000000140C98E50(2, nNewId, tSpot.nX, tSpot.nY, ptGame, (UNIT*)hRoom, 1, 0, 0, nullptr);
             int nPlaced = 1;
             int bPlaced = 1;
@@ -1445,7 +1441,7 @@ UNIT* OBJECTS_PopulateRoomWithGroups(D2GameStrc* ptGame, ROOM* hRoom, unsigned c
                 {
                     nNewId = pnIds[((unsigned int(*)(D2SeedStrc*, int))sub_0000000140491100)(pSeed, nIds)];
 #line 1653 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-                    D2_ASSERT(hRoom);
+                    BC_ASSERT(hRoom);
                     hObject = sub_0000000140C98E50(2, nNewId, tSpot.nX, tSpot.nY, ptGame, (UNIT*)hRoom, 1, 0, 0, nullptr);
                     ++nPlaced;
                 }
@@ -1461,7 +1457,7 @@ UNIT* OBJECTS_PopulateRoomWithGroups(D2GameStrc* ptGame, ROOM* hRoom, unsigned c
 void* sub_0000000140D913E0(D2GameStrc* ptGame, void* hRoom, unsigned char nArg3, int nArg4, unsigned short nArg5)
 {
 #line 1751 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame");
+    BC_ASSERT(ptGame);
     void* pLocal2 = OBJRGN_GetObjectControlFromGame(ptGame, (ROOM*)hRoom);
     unsigned int nLocal3 = sub_0000000140491090((D2SeedStrc*)pLocal2, 100);
     if (nLocal3 > (unsigned int)nArg5)
@@ -1491,9 +1487,9 @@ void* sub_0000000140D913E0(D2GameStrc* ptGame, void* hRoom, unsigned char nArg3,
                 {
                     unsigned int nLocal9 = sub_0000000140491090((D2SeedStrc*)pLocal2, 2) + 57;
 #line 1800 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-                    D2_ASSERT_TEXT(nLocal9 <= 58, "UnitIDType <= OBJECTCLASS_ROGUESTAKEDCORPSE2");
+                    BC_ASSERT_TEXT(nLocal9 <= 58, "UnitIDType <= OBJECTCLASS_ROGUESTAKEDCORPSE2");
 #line 1801 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-                    D2_ASSERT_TEXT(hRoom, "hRoom");
+                    BC_ASSERT(hRoom);
                     pLocal1 = sub_0000000140C98E50(2, nLocal9, tLocal4.n08, tLocal4.n0C, ptGame, (UNIT*)hRoom, 1, 0, 0, 0);
                     if (pLocal1)
                     {
@@ -1523,9 +1519,9 @@ void* sub_0000000140D91790(void* pArg1, void* pArg2, unsigned char nArg3, int nA
 void* sub_0000000140D91800(D2GameStrc* ptGame, void* pArg2, unsigned char nArg3, int nArg4, unsigned short nArg5)
 {
 #line 1976 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame");
+    BC_ASSERT(ptGame);
 #line 1978 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT_TEXT(nArg3 <= 128, "bDensity <= 128");
+    BC_ASSERT_TEXT(nArg3 <= 128, "bDensity <= 128");
     D2ObjectsTxt* pLocal2 = (D2ObjectsTxt*)sub_0000000140A82780(ptGame->gameVersion, (unsigned int)nArg4);
     int nLocal3 = pLocal2->nSizeX;
     int nLocal4 = pLocal2->nSizeY;
@@ -1809,7 +1805,7 @@ void OBJECTS_InitFunction_TownPortal(D2ObjectInitStrc* pObjectParam)
     unsigned char nAct = DrlgGetActNum(pObjectParam->ptGame->gameVersion, nLevelId);
     int eLevelId = DUNGEON_GetTownLevelIdFromActNo(pObjectParam->ptGame->gameVersion, nAct);
 #line 1049 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT(eLevelId <= 255);
+    BC_ASSERT(eLevelId <= 255);
     UnitSetObjectInteractType(pObjectParam->hObject, eLevelId);
     if (UnitGetMode(pObjectParam->hObject) == 1)
     {
@@ -1969,7 +1965,7 @@ UNIT* OBJECTS_SpawnTomb(D2GameStrc* ptGame, ROOM* hRoom, int nId, int nX, int nY
         static const D2TombMapStrc g_tTombs({ { 574, { 136, 2, 6 } }, { 575, { 136, 7, 7 } }, { 576, { 136, 8, 11 } }, { 577, { 136, 12, 12 } }, { 578, { 136, 1, 5 } }, { 579, { 136, 14, 14 } } });   // 0x0000000149EAA318
         const D2TombStrc& tTomb = g_tTombs.At(nId);
 #line 218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-        D2_ASSERT(hRoom);
+        BC_ASSERT(hRoom);
         UNIT* hTomb = sub_0000000140C98E50(2, tTomb.nObjectId, nX, nY, ptGame, (UNIT*)hRoom, 1, nParam, 0, nullptr);
         int nShape = sub_0000000140491100(UNITS_GetSeed(hTomb), tTomb.nLastShape - tTomb.nFirstShape) + tTomb.nFirstShape;
         if (nShape == 5 || nShape == 4)
@@ -2025,7 +2021,7 @@ static UNIT* OBJECTS_SpawnActChest(D2GameStrc* ptGame, ROOM* hRoom, int nWantedI
     if (nWantedId == 371)
         nObjectId = 371;
 #line 332 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT(hRoom);
+    BC_ASSERT(hRoom);
     return sub_0000000140C98E50(2, nObjectId, nX, nY, ptGame, (UNIT*)hRoom, 1, 0, 0, nullptr);
 }
 
@@ -2063,7 +2059,7 @@ void sub_0000000140D93960(D2GameStrc* pArg1, UNIT* hRoom, int nArg3, int nArg4, 
 {
     int nLocal1 = sub_0000000140EA1DD0(pArg1);
 #line 378 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT(hRoom);
+    BC_ASSERT(hRoom);
     sub_0000000140C98E50(2, nLocal1, nArg4, nArg5, pArg1, hRoom, 1, 0, 0, nullptr);
 }
 
@@ -2113,7 +2109,7 @@ static int sub_0000000140D93B10(D2GameStrc* pArg1, unsigned char nArg2, unsigned
             if (nLocal2 == 0)
             {
 #line 631 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-                D2_ASSERT_TEXT(nLocal2 == 0, "(int)eShrineType == 0");
+                BC_ASSERT_TEXT(nLocal2 == 0, "(int)eShrineType == 0");
                 nLocal2 = 1;
             }
             Object_140D93B10_1* pLocal7 = (Object_140D93B10_1*)sub_0000000140A828D0(pArg1->gameVersion, (unsigned int)nLocal2);
@@ -2126,7 +2122,7 @@ static int sub_0000000140D93B10(D2GameStrc* pArg1, unsigned char nArg2, unsigned
     else
     {
 #line 645 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-        D2_ASSERT_TEXT(pLocal1->an00[(unsigned long long)(unsigned int)nArg2] != 0, "ptShrinePop->NumShrineSubTypes[bClass]");
+        BC_ASSERT_TEXT(pLocal1->an00[(unsigned long long)(unsigned int)nArg2] != 0, "ptShrinePop->NumShrineSubTypes[bClass]");
         nLocal2 = 1;
     }
     return nLocal2;
@@ -2136,7 +2132,7 @@ static int sub_0000000140D93B10(D2GameStrc* pArg1, unsigned char nArg2, unsigned
 static int OBJECTS_CanPlaceObjectWithClearance(ROOM* pArg1, D2RoomCoordsStrc* ptRoomCoords, D2CoordStrc* pArg3, int nArg4, int nArg5)
 {
 #line 1080 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT(ptRoomCoords);
+    BC_ASSERT(ptRoomCoords);
     if (ptRoomCoords->nWidth < nArg4 + 2 || ptRoomCoords->nHeight < nArg5 + 2)
         return 0;
     if ((unsigned short)pArg3->nX > ptRoomCoords->nX + 1 && (unsigned short)pArg3->nY > ptRoomCoords->nY + 1 && (unsigned short)pArg3->nX < ptRoomCoords->nX + ptRoomCoords->nWidth - nArg4 - 2 && (unsigned short)pArg3->nY < ptRoomCoords->nY + ptRoomCoords->nHeight - nArg5 - 2 && !COLLISION_CheckMaskWithSizeXY(pArg1, pArg3->nX, pArg3->nY, nArg4 + 7, nArg5 + 7, 0xC01) && !COLLISION_CheckMaskWithSizeXY(pArg1, pArg3->nX, pArg3->nY, nArg4, nArg5, 0x3F11))
@@ -2148,7 +2144,7 @@ static int OBJECTS_CanPlaceObjectWithClearance(ROOM* pArg1, D2RoomCoordsStrc* pt
 static int OBJECTS_CanPlaceObject(ROOM* pArg1, D2RoomCoordsStrc* ptRoomCoords, D2CoordStrc* pArg3, int nArg4, int nArg5)
 {
 #line 1120 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT(ptRoomCoords);
+    BC_ASSERT(ptRoomCoords);
     if (ptRoomCoords->nWidth < 2 || ptRoomCoords->nHeight < 2)
         return 0;
     if ((unsigned short)pArg3->nX > ptRoomCoords->nX + 2 && (unsigned short)pArg3->nY > ptRoomCoords->nY + 2 && (unsigned short)pArg3->nX < ptRoomCoords->nX + ptRoomCoords->nWidth - nArg4 && (unsigned short)pArg3->nY < ptRoomCoords->nY + ptRoomCoords->nHeight - nArg5 && !COLLISION_CheckMaskWithSizeXY(pArg1, pArg3->nX, pArg3->nY, nArg4 + 2, nArg5 + 2, 0x3F11))
@@ -2162,7 +2158,7 @@ static int sub_0000000140D93F90(D2GameStrc* ptGame, int nArg2, int nArg3, int nA
     int nLocal1 = 0;
     int nLocal2 = 0;
 #line 1155 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     Object_140D93F90 tLocal3;
     DUNGEON_GetRoomCoordinates(hRoom, (D2RoomCoordsStrc*)(&tLocal3));
     if (tLocal3.n08 < 2 || tLocal3.n0C < 2)
@@ -2181,7 +2177,7 @@ static int sub_0000000140D93F90(D2GameStrc* ptGame, int nArg2, int nArg3, int nA
     if (nLocal5 >= 5)
         return 0;
 #line 1189 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT(hRoom);
+    BC_ASSERT(hRoom);
     return ((int(*)(int, int, int, int, D2GameStrc*, UNIT*, unsigned short, int, int, void*))sub_0000000140C98E50)(2, nArg2, nLocal1, nLocal2, ptGame, (UNIT*)hRoom, 1, 0, 0, nullptr);
 }
 
@@ -2191,7 +2187,7 @@ static int sub_0000000140D94200(D2GameStrc* ptGame, int nArg2, int nArg3, int nA
     int nLocal1 = 0;
     int nLocal2 = 0;
 #line 1210 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     Object_140D94200 tLocal3;
     DUNGEON_GetRoomCoordinates(hRoom, (D2RoomCoordsStrc*)(&tLocal3));
     if (tLocal3.n08 < 2 || tLocal3.n0C < 2)
@@ -2212,7 +2208,7 @@ static int sub_0000000140D94200(D2GameStrc* ptGame, int nArg2, int nArg3, int nA
     if (nLocal5 >= 5)
         return 0;
 #line 1249 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT(hRoom);
+    BC_ASSERT(hRoom);
     return ((int(*)(int, int, int, int, D2GameStrc*, UNIT*, unsigned short, int, int, void*))sub_0000000140C98E50)(2, nArg2, nLocal1, nLocal2, ptGame, (UNIT*)hRoom, 1, 0, 0, nullptr);
 }
 
@@ -2222,7 +2218,7 @@ static int OBJECTS_SpawnObjectInRoomWithCallback(D2GameStrc* ptGame, int nArg2, 
     int nLocal1 = 0;
     int nLocal2 = 0;
 #line 1363 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     Object_140D944D0 tLocal3;
     DUNGEON_GetRoomCoordinates(hRoom, (D2RoomCoordsStrc*)(&tLocal3));
     if (tLocal3.n08 < nArg3 + 2 || tLocal3.n0C < nArg4 + 2)
@@ -2257,7 +2253,7 @@ static int OBJECTS_SpawnObjectInRoomWithCallback(D2GameStrc* ptGame, int nArg2, 
     if (nLocal5 >= 5)
         return 0;
 #line 1425 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT(hRoom);
+    BC_ASSERT(hRoom);
     return ((int(*)(int, int, int, int, D2GameStrc*, UNIT*, unsigned short, int, int, void*))sub_0000000140C98E50)(2, nArg2, nLocal1, nLocal2, ptGame, (UNIT*)hRoom, 1, 0, 0, nullptr);
 }
 
@@ -2271,7 +2267,7 @@ static void OBJECTS_SpawnFliesOnCorpse(D2GameStrc* pArg1, UNIT* pArg2)
         D2CoordStrc tLocal2;
         UNITS_GetCoords(pArg2, &tLocal2);
 #line 1732 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-        D2_ASSERT(hRoom);
+        BC_ASSERT(hRoom);
         sub_0000000140C98E50(2, 103, tLocal2.nX, tLocal2.nY, pArg1, (UNIT*)hRoom, 1, 0, 0, nullptr);
     }
 }
@@ -2320,7 +2316,7 @@ int OBJECTS_SpawnBarrel(D2GameStrc* pArg1, void* hRoom, D2RoomCoordsStrc* pArg3)
             if (OBJECTS_CanPlaceObject((ROOM*)hRoom, pArg3, (D2CoordStrc*)(&tGroup8.nLocal8), pLocal4->nSizeX, pLocal4->nSizeY) == 1)
             {
 #line 2463 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-                D2_ASSERT_TEXT(hRoom, "hRoom");
+                BC_ASSERT(hRoom);
                 sub_0000000140C98E50(2, nLocal10, tGroup8.nLocal8, tGroup8.nLocal9, pArg1, (UNIT*)hRoom, 1, 0, 0, 0);
                 ++nLocal3;
                 if (nLocal3 >= 32)
@@ -2396,7 +2392,7 @@ static void OBJECTS_SpawnArmorStandOrWeaponRack(D2GameStrc* pArg1, void* hRoom, 
                 if (OBJECTS_CanPlaceObjectWithClearance((ROOM*)hRoom, pArg3, (D2CoordStrc*)(&tLocal8), pLocal3->nSizeX, pLocal3->nSizeY) == 1)
                 {
 #line 2601 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-                    D2_ASSERT_TEXT(hRoom, "hRoom");
+                    BC_ASSERT(hRoom);
                     sub_0000000140C98E50(2, ((int*)((void**)g_00000001499D7880 + nArg4))[nLocal2], tLocal8.n00, tLocal8.n04, pArg1, (UNIT*)hRoom, 1, 0, 0, 0);
                 }
             }
@@ -2412,7 +2408,7 @@ static void OBJECTS_SpawnArmorStandOrWeaponRack(D2GameStrc* pArg1, void* hRoom, 
                 if (OBJECTS_CanPlaceObjectWithClearance((ROOM*)hRoom, pArg3, (D2CoordStrc*)(&tLocal8), pLocal3->nSizeX, pLocal3->nSizeY) == 1)
                 {
 #line 2621 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-                    D2_ASSERT_TEXT(hRoom, "hRoom");
+                    BC_ASSERT(hRoom);
                     sub_0000000140C98E50(2, ((int*)((void**)g_00000001499D7880 + nArg4))[nLocal2], tLocal8.n00, tLocal8.n04, pArg1, (UNIT*)hRoom, 1, 0, 0, 0);
                 }
             }
@@ -2420,7 +2416,7 @@ static void OBJECTS_SpawnArmorStandOrWeaponRack(D2GameStrc* pArg1, void* hRoom, 
         return;
     }
 #line 2629 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT_TEXT(nArg4 >= g_00000001499D7804, "MirrorOffset >= sgNumMirrorObjectSets");
+    BC_ASSERT_TEXT(nArg4 >= g_00000001499D7804, "MirrorOffset >= sgNumMirrorObjectSets");
 }
 
 // 0x0000000140D95230
@@ -2476,7 +2472,7 @@ static int OBJECTS_CanPopulateRoom(D2GameStrc* ptGame, Room* pArg2, Object_140D9
     if (sub_000000014090D3B0(pArg2))
         return 0;
 #line 2737 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"
-    D2_ASSERT(eLevelId < DataTablesGetNumLevels(ptGame->gameVersion));
+    BC_ASSERT(eLevelId < DataTablesGetNumLevels(ptGame->gameVersion));
     if (eLevelId >= DataTablesGetNumLevels(ptGame->gameVersion))
         return 0;
     if (DungeonTestRoomTown(pArg2))

@@ -3,16 +3,12 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/Records.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2R/Game.h"
 #include "D2Game/MonsterPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Object_140BCA290_1;
 struct Object_140BCA290_2;
@@ -89,9 +85,9 @@ extern "C" int memcmp(const void*, const void*, unsigned long long);
 void sub_0000000140BCA290(unsigned char nArg1, D2SeedStrc* hRand, D2RegionMonsterStrc* ptMonsterNode, int nArg4)
 {
 #line 111 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterChoose.cpp"
-    D2_ASSERT_TEXT(hRand, "hRand");
+    BC_ASSERT(hRand);
 #line 112 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterChoose.cpp"
-    D2_ASSERT_TEXT(ptMonsterNode, "ptMonsterNode");
+    BC_ASSERT(ptMonsterNode);
     Object_140BCA290_1* pLocal1 = (Object_140BCA290_1*)((void*)sub_00000001403A83B0(nArg1, ptMonsterNode->nMonsterId));
     if (!pLocal1)
     {

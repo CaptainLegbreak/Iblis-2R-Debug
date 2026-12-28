@@ -2,23 +2,13 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 9 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2UI/Widgets.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_VERIFY_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct Buffer;
-struct D2AssertSite;
 struct Handler_1406013D0;
 struct Handler_1406014D0;
 struct Object_140384160_in14270;
@@ -49,7 +39,6 @@ struct Object_143F15020;
 struct Reported;
 struct StringView_1406013D0;
 struct StringView_1406014D0;
-struct VerifySite;
 struct sub_0000000140384160_Arg;
 struct sub_00000001403C03E0_Pair;
 
@@ -180,15 +169,6 @@ struct StringView_1406014D0
 {
     char _unk0x00[0x28];
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000140384160_Arg
 {
     sub_0000000140384160_Arg(void*);   // 0x0000000140384160
@@ -223,17 +203,17 @@ void sub_0000000143F13530(LootFilterRuleSummaryListItem* pThis)
     pThis->m_moveRuleDownButton = sub_00000001406A2C30(pThis, (void*)"RuleDownArrow");
     pThis->m_ruleOptionsButton = sub_00000001406A2C30(pThis, (void*)"RuleOptions");
 #line 27 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleSummaryListItem.cpp"
-    D2_ASSERT_TEXT(pThis->m_enabledToggle && pThis->m_ruleNameText && pThis->m_ruleTypeText && pThis->m_moveRuleDownButton && pThis->m_moveRuleUpButton && pThis->m_ruleOptionsButton, "m_enabledToggle && m_ruleNameText && m_ruleTypeText && m_moveRuleDownButton && m_moveRuleUpButton && m_ruleOptionsButton");
+    BC_ASSERT_TEXT(pThis->m_enabledToggle && pThis->m_ruleNameText && pThis->m_ruleTypeText && pThis->m_moveRuleDownButton && pThis->m_moveRuleUpButton && pThis->m_ruleOptionsButton, "m_enabledToggle && m_ruleNameText && m_ruleTypeText && m_moveRuleDownButton && m_moveRuleUpButton && m_ruleOptionsButton");
     void* pLocal1 = pThis->m_ruleTypeText;
     Object_143F13530_1 tLocal2;
     sub_000000014069E460(pLocal1, (void**)(&tLocal2));
     tLocal2.f08 = sub_000000014069E380((Object_14069E330*)pThis->m_ruleTypeText);
     void* pLocal3 = sub_000000014069E520((Object_14069E520*)pThis->m_ruleTypeText);
-    void* pLocal4 = StrGetStringByKey(StringView("ShowRule"));
+    void* pLocal4 = StrGetStringByKey(blz::string_view("ShowRule"));
     void* pLocal5 = sub_00000001416D2A00(pLocal4, pLocal3, tLocal2.f08, &tLocal2);
     tLocal2.f0C = sub_000000014069E380((Object_14069E330*)pThis->m_ruleTypeText);
     void* pLocal6 = sub_000000014069E520((Object_14069E520*)pThis->m_ruleTypeText);
-    void* pLocal7 = StrGetStringByKey(StringView("HideRule"));
+    void* pLocal7 = StrGetStringByKey(blz::string_view("HideRule"));
     void* pLocal8 = sub_00000001416D2A00(pLocal7, pLocal6, tLocal2.f0C, &tLocal2);
     int nLocal9 = ((Object_143F13530_2*)sub_00000001403BE2E0(&pLocal5, &pLocal8))->n00;
     if (nLocal9 > tLocal2.n00)
@@ -277,31 +257,31 @@ void sub_0000000143F13EB0(LootFilterRuleSummaryListItem* pThis)
             void* pLocal3 = sub_0000000140335370(&nLocal2);
             void* pLocal4;
             if (sub_000000014074C0B0((Object_14074C0B0*)pThis->m_enabledToggle))
-                pLocal4 = StrGetStringByKey(StringView("LootFilterDisableRule"));
+                pLocal4 = StrGetStringByKey(blz::string_view("LootFilterDisableRule"));
             else
-                pLocal4 = StrGetStringByKey(StringView("LootFilterEnableRule"));
+                pLocal4 = StrGetStringByKey(blz::string_view("LootFilterEnableRule"));
             StringView_1406013D0 tLocal5;
             ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal5, (void const*)pLocal4, (unsigned long long)pLocal3);
             sub_00000001415DE3C0(pLocal1, 0, (StringView_1406013D0 const*)(&tLocal5));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal5));
             StringView_1406013D0 tLocal6;
             unsigned char nLocal7;
-            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal6, (void const*)StrGetStringByKey(StringView("LootFilterMoreOptions")), (unsigned long long)sub_0000000140335370(&nLocal7));
+            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal6, (void const*)StrGetStringByKey(blz::string_view("LootFilterMoreOptions")), (unsigned long long)sub_0000000140335370(&nLocal7));
             sub_00000001415DE3C0(pLocal1, 2, (StringView_1406013D0 const*)(&tLocal6));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal6));
             StringView_1406013D0 tLocal8;
             unsigned char nLocal9;
-            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal8, (void const*)StrGetStringByKey(StringView("EditRule")), (unsigned long long)sub_0000000140335370(&nLocal9));
+            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal8, (void const*)StrGetStringByKey(blz::string_view("EditRule")), (unsigned long long)sub_0000000140335370(&nLocal9));
             sub_00000001415DE3C0(pLocal1, 1, (StringView_1406013D0 const*)(&tLocal8));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal8));
             StringView_1406014D0 tLocal10;
             unsigned char nLocal11;
-            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal10, (void const*)StrGetStringByKey(StringView("LootFilterMoveRuleUp")), (unsigned long long)sub_0000000140335370(&nLocal11));
+            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal10, (void const*)StrGetStringByKey(blz::string_view("LootFilterMoveRuleUp")), (unsigned long long)sub_0000000140335370(&nLocal11));
             sub_00000001415DE440((Handler_1406014D0*)pLocal1, 12, (StringView_1406014D0 const*)(&tLocal10));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal10));
             StringView_1406014D0 tLocal12;
             unsigned char nLocal13;
-            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal12, (void const*)StrGetStringByKey(StringView("LootFilterMoveRuleDown")), (unsigned long long)sub_0000000140335370(&nLocal13));
+            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal12, (void const*)StrGetStringByKey(blz::string_view("LootFilterMoveRuleDown")), (unsigned long long)sub_0000000140335370(&nLocal13));
             sub_00000001415DE440((Handler_1406014D0*)pLocal1, 13, (StringView_1406014D0 const*)(&tLocal12));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal12));
         }

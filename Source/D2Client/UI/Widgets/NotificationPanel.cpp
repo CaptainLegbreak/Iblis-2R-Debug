@@ -4,15 +4,11 @@
 // iblis: std:c++17
 #include <new>
 #include <intrin.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140516440(&site, message); }() && (__debugbreak(), 0))))
 
 struct Object_140355A80;
 struct Object_140355A80_3;
@@ -241,7 +237,7 @@ void sub_0000000140753250(NotificationPanel* pThis)
     pThis->m_notificationDuration = nLocal1;
     void* pLocal2 = sub_000000014038CF00(nullptr);
 #line 19 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\NotificationPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(sub_0000000140755210(pThis->m_notificationDuration, (long long)pLocal2) && pThis->m_transitionSeconds > 0.0f, "m_notificationDuration > 0_s && m_transitionSeconds > 0.0f", "Durations of notifications must be greater than 0 seconds.");
+    BC_ASSERT_MESSAGE(sub_0000000140755210(pThis->m_notificationDuration, (long long)pLocal2) && pThis->m_transitionSeconds > 0.0f, "m_notificationDuration > 0_s && m_transitionSeconds > 0.0f", sub_0000000140516440, "Durations of notifications must be greater than 0 seconds.");
     pThis->n29C = sub_000000014069E540(pThis);
     sub_00000001415B01F0(pThis);
 }

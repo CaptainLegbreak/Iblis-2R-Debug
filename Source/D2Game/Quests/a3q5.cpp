@@ -5,7 +5,7 @@
 #include "D2R/Records.h"
 #include "D2R/Quest.h"
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Game/QuestsPrivate.h"
 
 
@@ -319,7 +319,7 @@ int ACT3Q5_OperateCompellingOrb(D2QuestObjectArgStrc* pObjectParam)
     if (nPartyId != 0xFFFF)
         PARTY_IteratePartyMembers(pObjectParam->ptGame, nPartyId, (void*)((int(*)(void*, void*, void*))ACT3Q5_UnitIterate_DeleteKhalimItems), nullptr);
 #line 792 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q5.cpp"
-    D2_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);
+    BC_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);
     return 1;
 }
 

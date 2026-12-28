@@ -5,27 +5,10 @@
 #include <cstdlib>
 #include "D2HaltAssert.h"
 #include "D2Common/CmnRand.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/DrlgPrivate.h"
 
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_00000001408B7C80(&site, message); }() && (__debugbreak(), 0))))
-#define BC_VERIFY(expr) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001408B7C80(&site, message); }() && (__debugbreak(), 0))))
 
-struct D2AssertSite;
 struct Object_1409A6F10;
 struct Object_1409A6F10_1;
 struct Object_140A2B640_1;
@@ -75,7 +58,6 @@ struct Object_140B5F030_3;
 struct Object_140B5F310;
 struct Object_140B5F310_2;
 struct Object_140B5F310_4;
-struct VerifySite;
 
 
 struct Object_140A2B640_1
@@ -312,15 +294,6 @@ struct Object_140B5F310_4
     char _unk0x14[0xC];
     Object_140B5F310_4* p20;                // 0x20
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 extern int g_00000001499960DC;   // 0x00000001499960DC
 extern int g_0000000149E90C40;   // 0x0000000149E90C40
@@ -517,7 +490,7 @@ void sub_0000000140B5A040(unsigned char nArg1, DRLG_LEVEL* ptDrlgLevel)
         {
         case 114:
 #line 2490 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
-            D2_ASSERT(ptDrlgLevel->ptRoomFirst);
+            BC_ASSERT(ptDrlgLevel->ptRoomFirst);
             nLocal1 = sub_0000000140491090((D2SeedStrc*)(&ptRoom->ptDrlgLevel->tSeed), 2) ? 0x40E : 0x40F;
             sub_0000000140B5AF30(ptDrlgLevel->ptRoomFirst, nLocal1, -1, 0);
             break;
@@ -547,7 +520,7 @@ void sub_0000000140B5A040(unsigned char nArg1, DRLG_LEVEL* ptDrlgLevel)
         break;
     default:
 #line 2527 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
-        D2_ASSERT_MESSAGE(0, "MazeLevelGenerate() - Some really bad voodoo here!");
+        BC_ASSERT_MESSAGE(0, "0", sub_00000001408B7C80, "MazeLevelGenerate() - Some really bad voodoo here!");
         exit(-1);
     }
     switch (ptDrlgLevel->eLevelId)
@@ -608,10 +581,10 @@ void sub_0000000140B5A980(DRLG_LEVEL* pArg1, int nArg2)
 static int sub_0000000140B5AA10(DRLG_LEVEL* ptDrlgLevel)
 {
 #line 39 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
-    D2_ASSERT(ptDrlgLevel);
+    BC_ASSERT(ptDrlgLevel);
     Object_140B5AA10_1* ptMazeDef = (*(Object_140B5AA10_1 **)&ptDrlgLevel->p18);
 #line 41 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
-    D2_ASSERT(ptMazeDef);
+    BC_ASSERT(ptMazeDef);
     return ptMazeDef->an04[(unsigned long long)(unsigned int)ptDrlgLevel->ptDrlg->n850] == 1 ? 1 : 0;
 }
 
@@ -841,7 +814,7 @@ static void* sub_0000000140B5B190(DRLG_ROOM* ptRoom, int nArg2)
     }
     default:
 #line 500 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
-        D2_ASSERT_TEXT_MESSAGE(false, "0", "sSetChamberPreset() - Some really bad voodoo here!");
+        BC_ASSERT_MESSAGE(false, "0", sub_00000001408B7C80, "sSetChamberPreset() - Some really bad voodoo here!");
         exit(-1);
     }
     return nLocal2 ? sub_0000000140B5AF30(ptRoom, nLocal2, nLocal3, nArg2) : ptRoom;
@@ -1101,7 +1074,7 @@ static void DRLGMAZE_PlaceAct5LavaPresets(DRLG_LEVEL* ptDrlgLevel)
     DRLG_ROOM* pLocal1 = ptDrlgLevel->ptRoomFirst;
     int nLocal2 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pLocal1->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 912)) << 1;
 #line 914 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
-    D2_ASSERT_TEXT(nLocal2 < 7, "nSet < scnLavaCombinations - 1");
+    BC_ASSERT_TEXT(nLocal2 < 7, "nSet < scnLavaCombinations - 1");
     Object_140B5C360_2* pLocal3 = &g_0000000145CF9930[nLocal2];
     DRLGMAZE_InitRoomFixedPreset(pLocal1, pLocal3->n04, pLocal3->n00, pLocal3->n08, 1);
     ++pLocal3;
@@ -1433,11 +1406,6 @@ static void DRLGMAZE_ScanReplaceSpecialAct2SewersPresets(DRLG_LEVEL* pArg1)
     }
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403AE2F0(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000140B5DA40
 static void DRLGMAZE_PlaceAct2TombStuff(DRLG_LEVEL* pArg1)
 {
@@ -1479,7 +1447,7 @@ static void DRLGMAZE_PlaceAct2TombStuff(DRLG_LEVEL* pArg1)
     }
     default:
 #line 1607 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
-        D2_ASSERT_TEXT_MESSAGE(false, "0", "sPlaceTombStuff() - Why isn't the first room the preset warp room?");
+        BC_ASSERT_MESSAGE(false, "0", sub_00000001403AE2F0, "sPlaceTombStuff() - Why isn't the first room the preset warp room?");
     }
     if (pArg1->eLevelId >= 55 && pArg1->eLevelId <= 58)
     {
@@ -1518,11 +1486,6 @@ static void DRLGMAZE_PlaceAct2TombStuff(DRLG_LEVEL* pArg1)
         DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5DA40_3*)g_0000000145CFA0C0 + (nLocal3 + 28)), (Object_140B5D0B0_1*)(&nLocal3));
     }
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001408B7C80(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x0000000140B5DE00
 static void DRLGMAZE_PlaceAct2LairStuff(DRLG_LEVEL* pArg1)
@@ -1592,7 +1555,7 @@ static void DRLGMAZE_PlaceAct5TempleStuff(DRLG_LEVEL* pArg1)
     if (pArg1->eLevelId == 123)
     {
 #line 1846 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
-        D2_ASSERT_TEXT(nLocal1 != nLocal2, "nDir != nStartDir");
+        BC_ASSERT_TEXT(nLocal1 != nLocal2, "nDir != nStartDir");
         DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5E1C0_1*)g_0000000145CFA770 + (nLocal1 + 3)), (Object_140B5D0B0_1*)(&nLocal1));
     }
 }

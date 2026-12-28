@@ -7,22 +7,13 @@
 #include <intrin.h>
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "intrin.h"
 #include "D2Game/UnitPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_MESSAGE(expr, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
-        return sub_0000000140D85B10((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
 
 struct Class_140BA3D00;
-struct D2AssertSite;
 struct D2DynamicPathStrc;
 struct D2InactiveItemStrc;
 struct D2InactiveListStrc;
@@ -100,7 +91,6 @@ struct Object_140D85FA0_1;
 struct Object_140D86140;
 struct Object_140D8FA10;
 struct Unit;
-struct VerifySite;
 
 
 struct Class_140BA3D00
@@ -592,20 +582,11 @@ struct Object_140D86140
     char _unk0x99[0xF];
     int nA8;                                // 0xA8
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 
 
-bool sub_0000000140546570(D2AssertSite*, char (&)[256]);   // 0x0000000140546570
+bool sub_0000000140546570(bcErrorRecord*, char (&)[256]);   // 0x0000000140546570
 // iblis: differs the caller's types
 
 static void SUNITINACTIVE_RestoreInactiveMonsters(D2GameStrc* ptGame, ROOM* hRoom);
@@ -764,7 +745,7 @@ void SUNITINACTIVE_RestoreInactiveUnits(D2GameStrc* pArg1, void* pArg2)
                     break;
                 case 0:
 #line 360 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
-                    D2_ASSERT_TEXT(pLocal2->n10 == 17, "ptInactiveUnitPrev->nMode == PMODE_DEAD");
+                    BC_ASSERT_TEXT(pLocal2->n10 == 17, "ptInactiveUnitPrev->nMode == PMODE_DEAD");
                     UNITS_ChangeAnimMode((UNIT*)hUnit, pLocal2->n10);
                 }
             }
@@ -781,7 +762,7 @@ void SUNITINACTIVE_RestoreInactiveUnits(D2GameStrc* pArg1, void* pArg2)
         case 2:
         {
 #line 389 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
-            D2_ASSERT_TEXT(hUnit, "hUnit");
+            BC_ASSERT(hUnit);
             UNIT* pLocal8 = (UNIT*)hUnit;
             Object_140D80B00_4* pLocal9 = (Object_140D80B00_4*)sub_0000000140A82780(pArg1->gameVersion, (*(unsigned int*)&pLocal8->dwClassId));
             if (sub_00000001409F8C20(hUnit) && pLocal2->n14)
@@ -806,7 +787,7 @@ void SUNITINACTIVE_RestoreInactiveUnits(D2GameStrc* pArg1, void* pArg2)
                 {
                     int nFrameDelta = pLocal9->a134[0];
 #line 416 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
-                    D2_ASSERT_TEXT(nFrameDelta, "nFrameDelta");
+                    BC_ASSERT(nFrameDelta);
                         unsigned char nLocal16;
                     if (pLocal2->n14 < pArg1->nFrame + nFrameDelta)
                     {
@@ -899,7 +880,7 @@ void SUNITINACTIVE_DeleteSingleListNode(Object_140D81190* pArg1, unsigned short 
 void sub_0000000140D812D0(Object_140D812D0* pArg1, unsigned short wType, int nArg3, unsigned char nArg4)
 {
 #line 838 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
-    D2_ASSERT(wType == UNIT_MONSTER);
+    BC_ASSERT(wType == UNIT_MONSTER);
     void* pLocal1 = &pArg1->n1B8;
     Object_140D812D0_1* pLocal2 = *(Object_140D812D0_1**)sub_0000000140D86240(pLocal1, (void*)(unsigned long long)(unsigned int)nArg4);
     while (pLocal2)
@@ -929,11 +910,11 @@ void sub_0000000140D812D0(Object_140D812D0* pArg1, unsigned short wType, int nAr
 int sub_0000000140D81420(D2GameStrc* ptGame, void* hRoomNear, int nArg3, int nArg4, short nArg5)
 {
 #line 1935 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame");
+    BC_ASSERT(ptGame);
 #line 1936 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
-    D2_ASSERT_TEXT(hRoomNear, "hRoomNear");
+    BC_ASSERT(hRoomNear);
 #line 1937 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
-    D2_ASSERT_TEXT(nArg3 && nArg4, "nGameX && nGameY");
+    BC_ASSERT_TEXT(nArg3 && nArg4, "nGameX && nGameY");
     void* pLocal1 = COLLISION_GetRoomBySubTileCoordinates((ROOM*)hRoomNear, nArg3, nArg4);
     int nLocal2 = RoomGetLevelID((ROOM*)hRoomNear);
     unsigned char nLocal3 = ptGame->gameVersion;
@@ -1160,11 +1141,6 @@ static void SUNITINACTIVE_RestoreInactiveMonsters(D2GameStrc* ptGame, ROOM* hRoo
     }
 }
 
-#undef D2_ASSERT_TEXT
-#define D2_ASSERT_TEXT(expr, message) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_0000000140546570(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000140D82490
 static void SUNITINACTIVE_CompressInactiveMonster(D2GameStrc* ptGame, D2UnitStrc* ptUnit)
 {
@@ -1197,7 +1173,7 @@ static void SUNITINACTIVE_CompressInactiveMonster(D2GameStrc* ptGame, D2UnitStrc
 #line 1447 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
         ((char*)csprintf(szTemp, "error trying to save monster class %d to inactive list", UnitGetClassEx(hUnit, __FILE__, __LINE__)));
 #line 1448 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
-        D2_ASSERT_TEXT(0, szTemp);
+        BC_ASSERT_WITH(0, "0", "szTemp", sub_0000000140546570, szTemp);
         exit(-1);
     }
     ptInactive->nGameFrame = ptGame->nFrame;
@@ -1271,11 +1247,6 @@ static void SUNITINACTIVE_CompressInactiveMonster(D2GameStrc* ptGame, D2UnitStrc
     ptInactive->pNext = ptList->pMonsters;
     ptList->pMonsters = ptInactive;
 }
-#undef D2_ASSERT_TEXT
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 // 0x0000000140D82BF0
 static void sub_0000000140D82BF0(void* pArg1, Object_140D82BF0* pArg2)
@@ -1488,7 +1459,7 @@ static UNIT* SUNITINACTIVE_RestoreItem(D2GameStrc* ptGame, UNIT* hUnit, D2Inacti
             if (!hSocketed)
             {
 #line 283 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
-                BC_VERIFY_MESSAGE(0, "Unable to create item");
+                BC_VERIFY_MESSAGE(0, "0", sub_0000000140D85B10, "Unable to create item");
                 return nullptr;
             }
             pData += nUsed;

@@ -3,7 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cmath>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmdPrivate.h"
 
 
@@ -41,7 +41,7 @@ struct Object_140AE71A0_1
 unsigned short sub_0000000140AE7010(Object_140AE7010* direction, float fArg2, unsigned char nArg3)
 {
 #line 18 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Cmd\\CmdUtil.cpp"
-    D2_ASSERT(bcIsNormalized(direction));
+    BC_ASSERT(bcIsNormalized(direction));
     float fLocal1 = sub_00000001409F3520(atan2f(direction->f04, direction->f00));
     unsigned short nLocal2 = (unsigned short)(int)sub_00000001409F1D60(fLocal1, -3.1415927f, 3.1415927f, 0.0f, 1024.0f);
     float fLocal3 = 1.0f;

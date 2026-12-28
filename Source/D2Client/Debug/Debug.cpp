@@ -4,13 +4,9 @@
 // iblis: std:c++17
 #include <cstring>
 #include <stdarg.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/DebugPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Array_1404E8060;
 struct Buffer;
@@ -310,7 +306,7 @@ void sub_00000001404E6290()
 void sub_00000001404E6370(int nArg1, int nArg2, UNIT* missile)
 {
 #line 173 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\Debug.cpp"
-    D2_ASSERT(UnitGetType(missile) == UNIT_MISSILE);
+    BC_ASSERT(UnitGetType(missile) == UNIT_MISSILE);
     Object_1404E6370 tLocal1;
     sub_00000001404262F0(&tLocal1);
     bool bLocal2 = sub_0000000142AE5380() != 1;
@@ -608,9 +604,9 @@ void sub_00000001404E70C0(unsigned char nArg1)
             Object_1404E70C0_1 tLocal9;
             DUNGEON_GetRoomCoordinates((Object_14090B9F0*)pLocal8, &tLocal9);
 #line 484 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\Debug.cpp"
-            D2_ASSERT_TEXT(tLocal9.n00 == tLocal5.n00, "tCoordsServer.nBackCornerGameX == tCoords.nBackCornerGameX");
+            BC_ASSERT_TEXT(tLocal9.n00 == tLocal5.n00, "tCoordsServer.nBackCornerGameX == tCoords.nBackCornerGameX");
 #line 485 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\Debug.cpp"
-            D2_ASSERT_TEXT(tLocal9.n04 == tLocal5.n04, "tCoordsServer.nBackCornerGameY == tCoords.nBackCornerGameY");
+            BC_ASSERT_TEXT(tLocal9.n04 == tLocal5.n04, "tCoordsServer.nBackCornerGameY == tCoords.nBackCornerGameY");
             int nLocal10 = tLocal5.n04;
             for (; nLocal10 < tLocal5.n04 + tLocal5.n0C; ++nLocal10)
             {
@@ -627,7 +623,7 @@ void sub_00000001404E70C0(unsigned char nArg1)
                             sub_00000001403A6290(&pLocal14);
                         }
 #line 497 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\Debug.cpp"
-                        D2_ASSERT_TEXT(!pLocal14, "!hUnitClient");
+                        BC_ASSERT_TEXT(!pLocal14, "!hUnitClient");
                     }
                 }
             }

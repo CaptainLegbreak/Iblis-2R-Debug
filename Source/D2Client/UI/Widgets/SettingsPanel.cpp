@@ -4,29 +4,12 @@
 // iblis: std:c++17
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
-#include "D2R/StringView.h"
+#include "bc/assert.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403B2FD0(&site, message); }() && (__debugbreak(), 0))))
-#define BC_ASSERT_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_ASSERT_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct Buffer;
-struct D2AssertSite;
 struct D2ButtonWidgetStrc;
 struct D2UIWidgetStrc;
 struct Handler_1406013D0;
@@ -227,7 +210,7 @@ void sub_0000000143EE6950(SettingsPanel* pThis)
         {
             StringView_1406013D0 tLocal3;
             unsigned char nLocal4;
-            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal3, (void const*)StrGetStringByKey(StringView("ControllerSettingsDefault")), (unsigned long long)sub_0000000140335370(&nLocal4));
+            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal3, (void const*)StrGetStringByKey(blz::string_view("ControllerSettingsDefault")), (unsigned long long)sub_0000000140335370(&nLocal4));
             sub_00000001415DE3C0(pLocal2, 2, (StringView_1406013D0 const*)(&tLocal3));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal3));
         }
@@ -323,7 +306,7 @@ void sub_0000000143EE6F00(SettingsPanel* pThis, Object_143EE6F00* pArg2)
         return;
     default:
 #line 142 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SettingsPanel.cpp"
-        D2_ASSERT_TEXT_MESSAGE(false, "false", "Unrecognized SettingsPanel event");
+        BC_ASSERT_MESSAGE(false, "false", sub_00000001403B2FD0, "Unrecognized SettingsPanel event");
     }
 }
 

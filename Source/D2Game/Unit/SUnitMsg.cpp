@@ -8,15 +8,11 @@
 #include <intrin.h>
 #include "D2R/Records.h"
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/UnitPrivate.h"
 
 #define UnitGetInventoryEx UNITS_GetInventory
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 #define MAX_STATE_BLOCKS 16
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -343,7 +339,7 @@ void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, D2ClientStrc* hC
 {
     D2UnitStrc* ptUnit = (D2UnitStrc*)hUnit;
 #line 140 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-    D2_ASSERT(ptUnit);
+    BC_ASSERT(ptUnit);
 #line 141 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
     unsigned short nClassId = UnitGetClassEx(hUnit, __FILE__, __LINE__);
     D2CoordStrc tCoords;
@@ -454,7 +450,7 @@ void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, D2ClientStrc* hC
         int isStashProxy = StatsGetState(hUnit, 186);
         int bCorpse = StatsGetState(hUnit, 7);
 #line 320 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-        D2_ASSERT(!isStashProxy || INVENTORYGetLinkUnitId(UnitGetInventoryEx(hUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp", 320u)) == UnitGetIdEx(hCtrlUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp", 320u));
+        BC_ASSERT(!isStashProxy || INVENTORYGetLinkUnitId(UnitGetInventoryEx(hUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp", 320u)) == UnitGetIdEx(hCtrlUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp", 320u));
         if (isStashProxy)
         {
 #line 323 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
@@ -498,7 +494,7 @@ void UnitSendRemoveToClient(void* pArg1, void* pArg2)
 {
     UNIT* ptUnit = (UNIT*)pArg1;
 #line 725 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-    D2_ASSERT_TEXT(ptUnit, "ptUnit");
+    BC_ASSERT(ptUnit);
     if ((*(unsigned int*)&ptUnit->dwUnitType) == 3)
     {
         ClientSend_SCMD_REMOVEMISSILE(pArg2, ptUnit);
@@ -544,7 +540,7 @@ void SUNITMSG_SendOverlay(UNIT* pArg1, void* pArg2)
     int nLocal2 = sub_00000001409154B0(UnitGetGameVersion((UNIT const*)pArg1), pLocal1, 178);
     int nLocal3 = nLocal2;
 #line 711 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-    D2_ASSERT_TEXT(nLocal3 >= 0 && nLocal3 < DataTablesGetNumOverlays(UnitGetGameVersion((UNIT const*)pArg1)), "nOverlay >= 0 && nOverlay < DataTablesGetNumOverlays(UnitGetGameVersion(hUnit))");
+    BC_ASSERT_TEXT(nLocal3 >= 0 && nLocal3 < DataTablesGetNumOverlays(UnitGetGameVersion((UNIT const*)pArg1)), "nOverlay >= 0 && nOverlay < DataTablesGetNumOverlays(UnitGetGameVersion(hUnit))");
     if (nLocal3 < 0 || nLocal3 > DataTablesGetNumOverlays(UnitGetGameVersion((UNIT const*)pArg1)))
         return;
     int nLocal4 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp", 717);
@@ -624,7 +620,7 @@ void SUNITMSG_QueueItemSkillOnPosition(void* pArg1, unsigned int nArg2, int nArg
 void D2GAME_MERCS_SendStat(UNIT* pArg1, unsigned short nArg2, int nArg3)
 {
 #line 867 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-    D2_ASSERT_TEXT(nArg2 < 255, "wStat < ((BYTE)-1)");
+    BC_ASSERT_TEXT(nArg2 < 255, "wStat < ((BYTE)-1)");
     Object_140DEE160* pLocal1 = (Object_140DEE160*)sub_0000000140DF13E0(g_0000000149EAA440);
     sub_00000001403361E0(pLocal1, (void*)48);
     pLocal1->n08 = 158;
@@ -848,13 +844,13 @@ void SUNITMSG_QueueMonsterPrecache(void* pArg1, unsigned short nArg2)
 void UnitSendStates(UNIT* hUnit, D2ClientStrc* hClient)
 {
 #line 378 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-    D2_ASSERT(DataTablesGetNumStates(UnitGetGameVersion(hUnit)) <= MAX_STATES);
+    BC_ASSERT(DataTablesGetNumStates(UnitGetGameVersion(hUnit)) <= MAX_STATES);
 #line 379 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-    D2_ASSERT(DataTablesGetNumStats(UnitGetGameVersion(hUnit)) <= MAX_STATS);
+    BC_ASSERT(DataTablesGetNumStats(UnitGetGameVersion(hUnit)) <= MAX_STATS);
 #line 380 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-    D2_ASSERT(DataTablesGetNumStateBlocks(UnitGetGameVersion(hUnit)) <= MAX_STATE_BLOCKS);
+    BC_ASSERT(DataTablesGetNumStateBlocks(UnitGetGameVersion(hUnit)) <= MAX_STATE_BLOCKS);
 #line 382 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit || !hClient)
         return;
     void* pStates = sub_00000001409D1B40(hUnit);
@@ -894,7 +890,7 @@ void UnitSendStates(UNIT* hUnit, D2ClientStrc* hClient)
                     continue;
                 }
 #line 430 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-                D2_ASSERT(StatsGetState(hUnit, state));
+                BC_ASSERT(StatsGetState(hUnit, state));
                 void* ptStatList = STATLIST_GetStatListFromUnitAndState(hUnit, state);
                 if (ptStatList)
                 {
@@ -918,13 +914,13 @@ void UnitSendStates(UNIT* hUnit, D2ClientStrc* hClient)
                                 if (ptStat->anFlags[0] & gdwBitMasks[1])
                                 {
 #line 459 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-                                    D2_ASSERT(nValue > -(1 << (ptStat->bSendBits - 1)) && nValue < (1 << (ptStat->bSendBits - 1)));
+                                    BC_ASSERT(nValue > -(1 << (ptStat->bSendBits - 1)) && nValue < (1 << (ptStat->bSendBits - 1)));
                                     nValue = D2_MIN(D2_MAX(nValue, -(1 << (ptStat->bSendBits - 1))), (1 << (ptStat->bSendBits - 1)) - 1);
                                 }
                                 else
                                 {
 #line 464 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-                                    D2_ASSERT(nValue >= 0 && nValue < (1 << ptStat->bSendBits));
+                                    BC_ASSERT(nValue >= 0 && nValue < (1 << ptStat->bSendBits));
                                     nValue = D2_MIN(D2_MAX(nValue, 0), (1 << ptStat->bSendBits) - 1);
                                 }
                             }
@@ -935,7 +931,7 @@ void UnitSendStates(UNIT* hUnit, D2ClientStrc* hClient)
                             if (ptStat->bSendParamBits)
                             {
 #line 476 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-                                D2_ASSERT(wParam < (1 << ptStat->bSendParamBits));
+                                BC_ASSERT(wParam < (1 << ptStat->bSendParamBits));
                                 tStat.wParam = wParam;
                                 nBits += ptStat->bSendParamBits;
                             }
@@ -993,7 +989,7 @@ void UnitSendStates(UNIT* hUnit, D2ClientStrc* hClient)
         BitBufferPushInt(ptBuffer, 511, (unsigned long long)9, __FILE__, __LINE__);
         len = BITMANIP_GetSize(ptBuffer) + (tPacket.abData - &tPacket.nHeader);
 #line 536 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-        D2_ASSERT(len < STATE_ONVAL_BUF_SIZE);
+        BC_ASSERT(len < STATE_ONVAL_BUF_SIZE);
         tPacket.nLength = len;
         SCMD_SendRawPacket(hClient, &tPacket, len);
     }
@@ -1003,9 +999,9 @@ void UnitSendStates(UNIT* hUnit, D2ClientStrc* hClient)
 void UnitSendStatesChangeEx(UNIT* hUnit, D2ClientStrc* hClient)
 {
 #line 550 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-    D2_ASSERT(DataTablesGetNumStateBlocks(UnitGetGameVersion(hUnit)) <= MAX_STATE_BLOCKS);
+    BC_ASSERT(DataTablesGetNumStateBlocks(UnitGetGameVersion(hUnit)) <= MAX_STATE_BLOCKS);
 #line 552 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit || !hClient)
         return;
     void* pStates = sub_00000001409D1B70(hUnit);
@@ -1021,11 +1017,11 @@ void UnitSendStatesChangeEx(UNIT* hUnit, D2ClientStrc* hClient)
         while (flag >= 0)
         {
 #line 571 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-            D2_ASSERT(!(block == 0 && flag == 0));
+            BC_ASSERT(!(block == 0 && flag == 0));
             (&adwStates[block])[flag >> 5] &= g_00000001460164C0[flag & 31];
             int state = flag + nFirst;
 #line 574 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-            D2_ASSERT(StatsTestStateChanged(hUnit, state));
+            BC_ASSERT(StatsTestStateChanged(hUnit, state));
             D2StatesTxt* ptStatesTxt = ((D2StatesTxt*)sub_000000014070C680(UnitGetGameVersion(hUnit), state));
             if (!ptStatesTxt)
             {
@@ -1071,13 +1067,13 @@ void UnitSendStatesChangeEx(UNIT* hUnit, D2ClientStrc* hClient)
                                     if (nValue <= -(1 << (ptStat->bSendBits - 1)) || nValue >= (1 << (ptStat->bSendBits - 1)))
                                         DebugTrace("Stat:%d value:%d out of bounds in UnitSendStatesChangeEx", nStat, nValue);
 #line 635 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-                                    D2_ASSERT(nValue > -(1 << (ptStat->bSendBits - 1)) && nValue < (1 << (ptStat->bSendBits - 1)));
+                                    BC_ASSERT(nValue > -(1 << (ptStat->bSendBits - 1)) && nValue < (1 << (ptStat->bSendBits - 1)));
                                     nValue = D2_MIN(D2_MAX(nValue, -(1 << (ptStat->bSendBits - 1))), (1 << (ptStat->bSendBits - 1)) - 1);
                                 }
                                 else
                                 {
 #line 640 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-                                    D2_ASSERT(nValue >= 0 && nValue < (1 << ptStat->bSendBits));
+                                    BC_ASSERT(nValue >= 0 && nValue < (1 << ptStat->bSendBits));
                                     nValue = D2_MIN(D2_MAX(nValue, 0), (1 << ptStat->bSendBits) - 1);
                                 }
                             }
@@ -1086,7 +1082,7 @@ void UnitSendStatesChangeEx(UNIT* hUnit, D2ClientStrc* hClient)
                             if (ptStat->bSendParamBits)
                             {
 #line 647 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-                                D2_ASSERT(wParam < (1 << ptStat->bSendParamBits));
+                                BC_ASSERT(wParam < (1 << ptStat->bSendParamBits));
 #line 648 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
                                 ((void(*)(D2BitBufferStrc*, int, int, const char*, int))BitBufferPushInt)(ptBuffer, wParam, ptStat->bSendParamBits, __FILE__, __LINE__);
                             }
@@ -1097,7 +1093,7 @@ void UnitSendStatesChangeEx(UNIT* hUnit, D2ClientStrc* hClient)
                                 BitBufferPushInt(ptBuffer, 511, (unsigned long long)9, __FILE__, __LINE__);
                         unsigned long long len = BITMANIP_GetSize(ptBuffer) + (tPacket.abData - &tPacket.nHeader);
 #line 655 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-                        D2_ASSERT(len < 0xff);
+                        BC_ASSERT(len < 0xff);
                         tPacket.nLength = len;
                         SCMD_SendRawPacket(hClient, &tPacket, len);
                     }

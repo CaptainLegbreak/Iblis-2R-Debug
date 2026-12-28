@@ -4,19 +4,11 @@
 // iblis: std:c++17
 #include <cstring>
 #include "D2R/Records.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Client/SkillsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_000000014048B790((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
 
 struct D2DynamicPathStrc;
 struct D2UnitStrc;
@@ -29,7 +21,6 @@ struct Object_14089FBD0;
 struct Object_14089FBD0_1;
 struct Object_140915950;
 struct StaticPath;
-struct VerifySiteMessage;
 
 
 struct DynamicPath{unsigned short u0,x,u4,y;};
@@ -103,15 +94,6 @@ struct Object_14089FBD0_1
     void* _unk0x48[11];
 };
 struct StaticPath{char unknown0[0x10];int x,y;};
-struct VerifySiteMessage
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 extern int g_0000000145CA4000[];   // 0x0000000145CA4000
 extern int g_0000000145CA4140[];   // 0x0000000145CA4140
@@ -125,8 +107,8 @@ void sub_000000014089FF20(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg
 static void sub_00000001408A00A0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8);
 
 extern "C" void* memset(void*, int, unsigned long long);
-inline int PathX(DynamicPath*p){D2_ASSERT(p);return p->x;}
-inline int PathY(DynamicPath*p){D2_ASSERT(p);return p->y;}
+inline int PathX(DynamicPath*p){BC_ASSERT(p);return p->x;}
+inline int PathY(DynamicPath*p){BC_ASSERT(p);return p->y;}
 inline int Owner(UNIT*u){if(!u)return -1;return u->n12C;}
 
 // 0x000000014089D9F0
@@ -141,7 +123,7 @@ int sub_000000014089D9F0(UNIT* pArg1, int nArg2, int nArg3)
         return 0;
     D2SkillStrc* pSkill = pLocal3;
 #line 91 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp"
-    D2_ASSERT(pSkill);
+    BC_ASSERT(pSkill);
     int nLocal4 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(((int*)&pLocal2->dwCalc)[0]), nArg2, nArg3);
     pSkill->nParam1 = nLocal4;
     pSkill->n28 = nLocal4;
@@ -199,7 +181,7 @@ int sub_000000014089DCD0(UNIT* pArg1, int nArg2, int nArg3)
     if (!ptSkill)
         return 0;
 #line 260 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp"
-    D2_ASSERT(ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ver));
+    BC_ASSERT(ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ver));
     if (ptSkill->wAuraState < 0 || ptSkill->wAuraState >= DataTablesGetNumStates(ver))
         return 0;
     if (StatsGetState(pArg1, ptSkill->wAuraState))
@@ -424,7 +406,7 @@ int sub_000000014089E9B0(void* pArg1, int nArg2, int nArg3)
         goto L_89ED21;
     }
 #line 870 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp"
-    D2_ASSERT_TEXT(pLocal2->nA0 >= 0 && pLocal2->nA0 < DataTablesGetNumStates(nLocal1), "ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ver)");
+    BC_ASSERT_TEXT(pLocal2->nA0 >= 0 && pLocal2->nA0 < DataTablesGetNumStates(nLocal1), "ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ver)");
     if (pLocal2->nA0 < 0 || pLocal2->nA0 >= DataTablesGetNumStates(nLocal1))
     {
         nLocal4 = pLocal2->n162;
@@ -432,7 +414,7 @@ int sub_000000014089E9B0(void* pArg1, int nArg2, int nArg3)
         goto L_89ED21;
     }
 #line 877 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp"
-    D2_ASSERT_TEXT((short)pLocal2->a74[0] >= 0 && (short)pLocal2->a74[0] < DataTablesGetNumStats(nLocal1), "ptSkill->wAuraStat[0] >= 0 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ver)");
+    BC_ASSERT_TEXT((short)pLocal2->a74[0] >= 0 && (short)pLocal2->a74[0] < DataTablesGetNumStats(nLocal1), "ptSkill->wAuraStat[0] >= 0 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ver)");
     if ((short)pLocal2->a74[0] < 0 || (short)pLocal2->a74[0] >= DataTablesGetNumStats(nLocal1))
     {
         nLocal4 = pLocal2->n162;
@@ -476,7 +458,7 @@ int sub_000000014089ED90(void* pArg1, int nArg2, int nArg3)
         goto L_89F0DA;
     }
 #line 927 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp"
-    D2_ASSERT_TEXT(pLocal2->nA0 >= 0 && pLocal2->nA0 < DataTablesGetNumStates(nLocal1), "ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ver)");
+    BC_ASSERT_TEXT(pLocal2->nA0 >= 0 && pLocal2->nA0 < DataTablesGetNumStates(nLocal1), "ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ver)");
     if (pLocal2->nA0 < 0 || pLocal2->nA0 >= DataTablesGetNumStates(nLocal1))
     {
         nLocal3 = pLocal2->n162;
@@ -484,7 +466,7 @@ int sub_000000014089ED90(void* pArg1, int nArg2, int nArg3)
         goto L_89F0DA;
     }
 #line 934 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp"
-    D2_ASSERT_TEXT((short)pLocal2->a74[0] >= 0 && (short)pLocal2->a74[0] < DataTablesGetNumStats(nLocal1), "ptSkill->wAuraStat[0] >= 0 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ver)");
+    BC_ASSERT_TEXT((short)pLocal2->a74[0] >= 0 && (short)pLocal2->a74[0] < DataTablesGetNumStats(nLocal1), "ptSkill->wAuraStat[0] >= 0 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ver)");
     if ((short)pLocal2->a74[0] < 0 || (short)pLocal2->a74[0] >= DataTablesGetNumStats(nLocal1))
     {
         nLocal3 = pLocal2->n162;
@@ -557,11 +539,11 @@ int sub_000000014089F2E0(UNIT* pArg1, int nArg2)
     if (!(((unsigned char*)&ptSkill->anFlags)[0] & gdwBitMasks[2]))
         return ptSkill->an140[0];
 #line 155 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp"
-    D2_ASSERT(ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ver));
+    BC_ASSERT(ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ver));
     if (ptSkill->wAuraState < 0 || ptSkill->wAuraState >= DataTablesGetNumStates(ver))
         return ptSkill->an140[0];
 #line 160 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp"
-    D2_ASSERT_TEXT(((short*)&ptSkill->wAuraStat)[0] >= 0 && ((short*)&ptSkill->wAuraStat)[0] < DataTablesGetNumStats(ver), "ptSkill->wAuraStat[0] >= 0 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ver)");
+    BC_ASSERT_TEXT(((short*)&ptSkill->wAuraStat)[0] >= 0 && ((short*)&ptSkill->wAuraStat)[0] < DataTablesGetNumStats(ver), "ptSkill->wAuraStat[0] >= 0 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ver)");
     if (((short*)&ptSkill->wAuraStat)[0] < 0 || ((short*)&ptSkill->wAuraStat)[0] >= DataTablesGetNumStats(ver))
         return ptSkill->an140[0];
     D2StatListStrc* pLocal1 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, ptSkill->wAuraState);
@@ -582,11 +564,11 @@ int sub_000000014089F5B0(UNIT* pArg1, int nArg2, int nArg3)
     if (!(((unsigned char*)&ptSkill->anFlags)[0] & gdwBitMasks[2]))
         return sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&ptSkill->adw58)[0]), nArg2, nArg3);
 #line 193 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp"
-    D2_ASSERT(ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ver));
+    BC_ASSERT(ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ver));
     if (ptSkill->wAuraState < 0 || ptSkill->wAuraState >= DataTablesGetNumStates(ver))
         return sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&ptSkill->adw58)[0]), nArg2, nArg3);
 #line 198 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp"
-    D2_ASSERT_TEXT(((short*)&ptSkill->wAuraStat)[0] >= 0 && ((short*)&ptSkill->wAuraStat)[0] < DataTablesGetNumStats(ver), "ptSkill->wAuraStat[0] >= 0 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ver)");
+    BC_ASSERT_TEXT(((short*)&ptSkill->wAuraStat)[0] >= 0 && ((short*)&ptSkill->wAuraStat)[0] < DataTablesGetNumStats(ver), "ptSkill->wAuraStat[0] >= 0 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ver)");
     if (((short*)&ptSkill->wAuraStat)[0] < 0 || ((short*)&ptSkill->wAuraStat)[0] >= DataTablesGetNumStats(ver))
         return sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&ptSkill->adw58)[0]), nArg2, nArg3);
     D2StatListStrc* pLocal1 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, ptSkill->wAuraState);
@@ -691,7 +673,7 @@ static void sub_000000014089FDA0(void* pArg1, int nArg2, int nArg3, int nArg4, i
     tLocal3.n40 = nArg7;
     tLocal3.n70 = 2;
 #line 676 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp"
-    if (BC_VERIFIED_MESSAGE(nSkip > 0, "nSkip > 0", "Trying to create zero bolts."))
+    if (BC_VERIFY_MESSAGE(nSkip > 0, "nSkip > 0", sub_000000014048B790, "Trying to create zero bolts."))
     {
         for (int nLocal4 = 0; nLocal4 < 64; nLocal4 += nSkip)
         {

@@ -5,7 +5,7 @@
 #include "D2R/Records.h"
 #include "D2R/Quest.h"
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Game/QuestsPrivate.h"
 
 
@@ -358,7 +358,7 @@ int ACT4Q3_OperateHellforge(D2QuestObjectArgStrc* pObjectParam)
     ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pObjectParam->ptGame, 0, pObjectParam->hPlayer, (int(*)(D2GameStrc*,UNIT*,void*))ACT4Q3_UnitIterate_SetCompletionFlag);
     ((void*(*)(void*, unsigned char))QUESTS_TriggerFX)(pObjectParam->ptGame, 14);
 #line 246 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q3.cpp"
-    D2_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL && UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_OPENED);
+    BC_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL && UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_OPENED);
     return 1;
 }
 

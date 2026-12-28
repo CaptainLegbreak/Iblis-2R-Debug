@@ -3,14 +3,10 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstdlib>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CompositPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2InventoryStrc;
 struct Object_140A6CA10;
@@ -119,11 +115,11 @@ void D2Common_10884_COMPOSIT_unk(UNIT* pArg1, int nArg2, int nArg3, int nArg4, D
     {
         ptToken = (Object_140AED840_1*)sub_0000000140B09CA0(nArg11, nArg2, 0);
 #line 100 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Composit\\Composit.cpp"
-        D2_ASSERT_TEXT(ptToken, "ptToken");
+        BC_ASSERT(ptToken);
         tLocal2.n00 = ptToken->n20;
         ptToken = (Object_140AED840_1*)sub_0000000140B09CA0(nArg11, nArg3, 1);
 #line 103 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Composit\\Composit.cpp"
-        D2_ASSERT_TEXT(ptToken, "ptToken");
+        BC_ASSERT(ptToken);
         tLocal3.n00 = ptToken->n20;
         if (nArg10)
         {
@@ -181,7 +177,7 @@ void D2Common_10884_COMPOSIT_unk(UNIT* pArg1, int nArg2, int nArg3, int nArg4, D
         tLocal2.n00 = pLocal9->n44;
         ptToken = (Object_140AED840_1*)sub_0000000140B09D40(nArg11, nArg3, 1);
 #line 161 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Composit\\Composit.cpp"
-        D2_ASSERT_TEXT(ptToken, "ptToken");
+        BC_ASSERT(ptToken);
         tLocal3.n00 = ptToken->n20;
         if (!nArg3 || nArg3 == 12)
         {
@@ -200,7 +196,7 @@ void D2Common_10884_COMPOSIT_unk(UNIT* pArg1, int nArg2, int nArg3, int nArg4, D
                 int nLocal11;
             pArg8->n00 = COMPOSIT_GetWeaponClassCode(pArg1, nArg4, nArg2, nArg3, pArg5, (Object_140AEE920*)(&nLocal11), nArg11);
 #line 179 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Composit\\Composit.cpp"
-            D2_ASSERT_TEXT(pArg8->n00, "*lpdwWClass");
+            BC_ASSERT_TEXT(pArg8->n00, "*lpdwWClass");
         }
         unsigned int nLocal12 = 0;
         for (; nLocal12 < g_00000001499AD794; ++nLocal12)
@@ -239,16 +235,16 @@ void D2Common_10884_COMPOSIT_unk(UNIT* pArg1, int nArg2, int nArg3, int nArg4, D
     {
         ptToken = (Object_140AED840_1*)sub_0000000140B09DE0(nArg11, nArg2, 0);
 #line 214 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Composit\\Composit.cpp"
-        D2_ASSERT_TEXT(ptToken, "ptToken");
+        BC_ASSERT(ptToken);
         tLocal2.n00 = ptToken->n20;
         ptToken = (Object_140AED840_1*)sub_0000000140B09DE0(nArg11, nArg3, 1);
 #line 217 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Composit\\Composit.cpp"
-        D2_ASSERT_TEXT(ptToken, "ptToken");
+        BC_ASSERT(ptToken);
         tLocal3.n00 = ptToken->n20;
             int nLocal16;
         pArg8->n00 = COMPOSIT_GetWeaponClassCode(pArg1, nArg4, nArg2, nArg3, pArg5, (Object_140AEE920*)(&nLocal16), nArg11);
 #line 221 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Composit\\Composit.cpp"
-        D2_ASSERT_TEXT(pArg8->n00, "*lpdwWClass");
+        BC_ASSERT_TEXT(pArg8->n00, "*lpdwWClass");
             unsigned char aLocal17[4];
         aLocal17[0] = (unsigned char)((char)(*(unsigned char*)((char*)pArg8 + 0)) != 32 ? (char)(*(unsigned char*)((char*)pArg8 + 0)) : 0);
         aLocal17[1] = (unsigned char)((char)(*(unsigned char*)((char*)pArg8 + 1)) != 32 ? (char)(*(unsigned char*)((char*)pArg8 + 1)) : 0);
@@ -276,7 +272,7 @@ void D2Common_10884_COMPOSIT_unk(UNIT* pArg1, int nArg2, int nArg3, int nArg4, D
     }
     default:
 #line 247 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Composit\\Composit.cpp"
-        D2_ASSERT_TEXT(false, "0");
+        BC_ASSERT_TEXT(false, "0");
     }
 }
 
@@ -284,7 +280,7 @@ void D2Common_10884_COMPOSIT_unk(UNIT* pArg1, int nArg2, int nArg3, int nArg4, D
 void D2Common_10885_COMPOSIT_unk(UNIT* hUnit, char* szPath, int* pWeaponClassCode, void* pArg4, int nArg5, int nArg6, D2InventoryStrc* pInventory, int nAnimMode, bool bArg9)
 {
 #line 265 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Composit\\Composit.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
 
     int nType = UnitGetType(hUnit);
 #line 268 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Composit\\Composit.cpp"
@@ -492,7 +488,7 @@ int COMPOSIT_GetWeaponClassCode(void* pArg1, int nArg2, int nArg3, int nArg4, vo
 int COMPOSIT_GetWeaponClassId(UNIT* hUnit, void* pArg2, void* pArg3, int nArg4, int nArg5)
 {
 #line 543 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Composit\\Composit.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit)
         return 0x20687468;
     int nLocal1 = UnitGetType(hUnit);
@@ -535,7 +531,7 @@ int COMPOSITIsRangedAttack(void* pArg1)
 int sub_0000000140AEF0E0(unsigned char eComponent, Object_140AEF0E0* pArg2)
 {
 #line 600 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Composit\\Composit.cpp"
-    D2_ASSERT(eComponent < NUM_COMPONENTS);
+    BC_ASSERT(eComponent < NUM_COMPONENTS);
     switch (eComponent)
     {
     case 1:
@@ -552,7 +548,7 @@ int sub_0000000140AEF0E0(unsigned char eComponent, Object_140AEF0E0* pArg2)
         return pArg2->n05;
     }
 #line 616 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Composit\\Composit.cpp"
-    D2_ASSERT(0);
+    BC_ASSERT(0);
     exit(-1);
     return 3;
 }

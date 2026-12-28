@@ -7,32 +7,11 @@
 #include <new>
 #include "D2HaltAssert.h"
 #include "D2Common/CmnRand.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/DrlgPrivate.h"
 
-#define BC_VERIFY(expr) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_VERIFY_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_VERIFY_SAY(expr, captures, text, message, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        __VA_ARGS__ }() && (__debugbreak(), 0)))
-#define BC_VERIFY_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct IAllocator;
 struct Interface_1409A9C80;
@@ -128,7 +107,6 @@ struct Object_140B59F90;
 struct Object_140B6F8B0;
 struct Object_143777E80;
 struct Object_14379ECC0;
-struct VerifySite;
 
 enum class Byte : unsigned char {};
 
@@ -744,15 +722,6 @@ struct Object_143777E80
     char* p00;                              // 0x00
     void* p08;                              // 0x08
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 extern char g_0000000149E90D50[];   // 0x0000000149E90D50
 extern char g_0000000149E90DF0[];   // 0x0000000149E90DF0
@@ -991,9 +960,9 @@ void DRLGANIM_InitCache(DRLG* pArg1, Object_140B6F8B0* ptTile)
 {
     DRLG* ptDrlg = pArg1;
 #line 1223 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
-    D2_ASSERT(ptDrlg);
+    BC_ASSERT(ptDrlg);
 #line 1224 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
-    D2_ASSERT(ptTile);
+    BC_ASSERT(ptTile);
     memset(ptTile, 0, 72);
     int nLocal1 = 0;
     int nLocal2 = 0;
@@ -1013,7 +982,7 @@ void DRLGANIM_InitCache(DRLG* pArg1, Object_140B6F8B0* ptTile)
     Object_1409A6500_1 tLocal3;
     int nSize = sub_0000000143EAEA60(&ptDrlg->aptTiles, 0, nLocal2, nLocal1, &tLocal3, 40);
 #line 1245 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
-    D2_ASSERT(nSize);
+    BC_ASSERT(nSize);
     void* pLocal4 = nullptr;
     if (nSize != 0)
         pLocal4 = tLocal3.ap00[0];
@@ -1173,7 +1142,7 @@ int DRLG_GetDirectionFromCoordinates(Object_1409A6F10* pArg1, Object_1409A6F10_1
 void* sub_00000001409A6FD0(DRLG_LEVEL* ptDrlgLevel, int nArg2, int nArg3)
 {
 #line 881 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
-    D2_ASSERT(ptDrlgLevel);
+    BC_ASSERT(ptDrlgLevel);
 #line 882 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
     BC_VERIFY(ptDrlgLevel->ptRoomFirst);
     DRLG_ROOM* pLocal1 = ptDrlgLevel->ptRoomFirst;
@@ -1246,9 +1215,9 @@ int sub_00000001409A7380(unsigned char nArg1, int nArg2)
 void sub_00000001409A7420(DRLG_LEVEL* ptDrlgLevel)
 {
 #line 853 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
-    D2_ASSERT(ptDrlgLevel);
+    BC_ASSERT(ptDrlgLevel);
 #line 854 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
-    BC_VERIFY_TEXT(ptDrlgLevel->ptRoomFirst, "ptDrlgLevel->ptRoomFirst");
+    BC_VERIFY(ptDrlgLevel->ptRoomFirst);
     int nLocal2;
     int nLocal4;
     int nLocal1;
@@ -1257,9 +1226,9 @@ void sub_00000001409A7420(DRLG_LEVEL* ptDrlgLevel)
     Object_1409A7420_1* pLocal5 = (Object_1409A7420_1*)(&ptDrlgLevel->tCoords);
     Object_1409A7420_2* pLocal6 = (Object_1409A7420_2*)ptDrlgLevel->ptRoomFirst;
 #line 861 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
-    BC_VERIFY_SAY(pLocal5->n08 >= nLocal3 - nLocal1, (&c0 = *(Object_1409AB950_3*)(&ptDrlgLevel), &c1 = *(Object_1409AB950_4*)(&pLocal5), &c2 = *(Object_1409AB950_inA7420*)(&nLocal3), &c3 = *(Object_1409AB950_2_inA7420*)(&nLocal1)), "ptCoordsLevel->nSizeTileX >= nTileMaxX - nTileMinX", "\"Level \"\0ptDrlgLevel->eLevelId\0\": has a width of \"\0ptCoordsLevel->nSizeTileX\0\" but a bounds width of \"\0nTileMaxX - nTileMinX", int nLocal1 = (&c2)->n00 - (&c3)->n00; return ((bool(*)(Object_1409A9540_2*, void*, void*, void*, void*, void*, void*))sub_00000001409A9540)((Object_1409A9540_2*)&site, (void*)"Level ", &(&c0)->p00->n1F8, (void*)": has a width of ", &(&c1)->p00->n08, (void*)" but a bounds width of ", &nLocal1););
+    BC_VERIFY_SAY(pLocal5->n08 >= nLocal3 - nLocal1, (&c0 = *(Object_1409AB950_3*)(&ptDrlgLevel), &c1 = *(Object_1409AB950_4*)(&pLocal5), &c2 = *(Object_1409AB950_inA7420*)(&nLocal3), &c3 = *(Object_1409AB950_2_inA7420*)(&nLocal1)), "ptCoordsLevel->nSizeTileX >= nTileMaxX - nTileMinX", "\"Level \"\0ptDrlgLevel->eLevelId\0\": has a width of \"\0ptCoordsLevel->nSizeTileX\0\" but a bounds width of \"\0nTileMaxX - nTileMinX", int nLocal1 = (&c2)->n00 - (&c3)->n00; return ((bool(*)(Object_1409A9540_2*, void*, void*, void*, void*, void*, void*))sub_00000001409A9540)((Object_1409A9540_2*)&record, (void*)"Level ", &(&c0)->p00->n1F8, (void*)": has a width of ", &(&c1)->p00->n08, (void*)" but a bounds width of ", &nLocal1););
 #line 862 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
-    BC_VERIFY_SAY(pLocal5->n0C >= nLocal4 - nLocal2, (&c0 = *(Object_1409AB7D0_3*)(&ptDrlgLevel), &c1 = *(Object_1409AB7D0_4*)(&pLocal5), &c2 = *(Object_1409AB7D0_inA7420*)(&nLocal4), &c3 = *(Object_1409AB7D0_2_inA7420*)(&nLocal2)), "ptCoordsLevel->nSizeTileY >= nTileMaxY - nTileMinY", "\"Level \"\0ptDrlgLevel->eLevelId\0\": has a height of \"\0ptCoordsLevel->nSizeTileY\0\" but a bounds height of \"\0nTileMaxY - nTileMinY", int nLocal1 = (&c2)->n00 - (&c3)->n00; return sub_00000001409A9730(&site, (void*)"Level ", &(&c0)->p00->n1F8, (void*)": has a height of ", &(&c1)->p00->n0C, (void*)" but a bounds height of ", &nLocal1););
+    BC_VERIFY_SAY(pLocal5->n0C >= nLocal4 - nLocal2, (&c0 = *(Object_1409AB7D0_3*)(&ptDrlgLevel), &c1 = *(Object_1409AB7D0_4*)(&pLocal5), &c2 = *(Object_1409AB7D0_inA7420*)(&nLocal4), &c3 = *(Object_1409AB7D0_2_inA7420*)(&nLocal2)), "ptCoordsLevel->nSizeTileY >= nTileMaxY - nTileMinY", "\"Level \"\0ptDrlgLevel->eLevelId\0\": has a height of \"\0ptCoordsLevel->nSizeTileY\0\" but a bounds height of \"\0nTileMaxY - nTileMinY", int nLocal1 = (&c2)->n00 - (&c3)->n00; return sub_00000001409A9730(&record, (void*)"Level ", &(&c0)->p00->n1F8, (void*)": has a height of ", &(&c1)->p00->n0C, (void*)" but a bounds height of ", &nLocal1););
     while (pLocal6)
     {
         Object_1409A7420_3* pLocal7 = (Object_1409A7420_3*)(&pLocal6->n68);
@@ -1333,7 +1302,7 @@ void* sub_00000001409A7770(Object_1409A7770* pArg1, int nArg2, int nArg3, int nA
 int DrlgTestClient(DRLG* ptDrlg)
 {
 #line 1213 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
-    D2_ASSERT(ptDrlg);
+    BC_ASSERT(ptDrlg);
     return ptDrlg->n110 & 1 ? 1 : 0;
 }
 

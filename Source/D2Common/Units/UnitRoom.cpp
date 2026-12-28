@@ -2,18 +2,10 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 9 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/UnitsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_00000001405581D0(&site, message); }() && (__debugbreak(), 0))))
 
 struct Object_14090DB00;
 struct Object_140A816F0;
@@ -54,14 +46,14 @@ int sub_0000000140A81570(UNIT* hUnit, ROOM* hRoom, int nArg3)
 {
     UNIT* ptUnit = hUnit;
 #line 73 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
-    D2_ASSERT(ptUnit);
+    BC_ASSERT(ptUnit);
 #line 74 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
-    D2_ASSERT(hRoom);
+    BC_ASSERT(hRoom);
 #line 84 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
-    D2_ASSERT(sTestUnitInRoom(hUnit, hRoom, 1));
+    BC_ASSERT(sTestUnitInRoom(hUnit, hRoom, 1));
     UNIT** pptUnitFirst = (UNIT**)sub_000000014090D8B0(hRoom);
 #line 89 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
-    D2_ASSERT(pptUnitFirst);
+    BC_ASSERT(pptUnitFirst);
     ptUnit->ptRoomNext = *pptUnitFirst;
     *pptUnitFirst = ptUnit;
     sub_0000000140A81DE0(hUnit);
@@ -127,15 +119,15 @@ void UNITROOM_RemoveUnitFromRoom(UNIT* hUnit)
 {
     int nLocal1 = 0;
 #line 252 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     UNIT* ptUnit = hUnit;
 #line 255 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
-    D2_ASSERT(ptUnit);
+    BC_ASSERT(ptUnit);
     ROOM* pLocal2 = UnitGetRoom(hUnit);
     if (!pLocal2)
     {
 #line 261 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
-        D2_ASSERT(!ptUnit->ptRoomNext);
+        BC_ASSERT(!ptUnit->ptRoomNext);
         return;
     }
     UNIT** pLocal3 = (UNIT**)sub_000000014090D8B0(pLocal2);
@@ -174,15 +166,15 @@ void UNITROOM_RemoveUnitFromRoom(UNIT* hUnit)
 void sub_0000000140A81A40(UNIT* pArg1)
 {
 #line 312 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
-    D2_ASSERT_TEXT(pArg1, "hUnit");
+    BC_ASSERT_TEXT(pArg1, "hUnit");
     UNIT* pLocal1 = pArg1;
 #line 315 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
-    D2_ASSERT_TEXT(pLocal1, "ptUnit");
+    BC_ASSERT_TEXT(pLocal1, "ptUnit");
     ROOM* pLocal2 = UnitGetRoom(pArg1);
     if (!pLocal2)
     {
 #line 324 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
-        D2_ASSERT_TEXT(!pLocal1->pChangeNextUnit, "!ptUnit->ptChangedNext");
+        BC_ASSERT_TEXT(!pLocal1->pChangeNextUnit, "!ptUnit->ptChangedNext");
         return;
     }
     UNIT** pLocal3 = (UNIT**)sub_000000014090E5C0(pLocal2, 0);
@@ -207,10 +199,10 @@ void sub_0000000140A81A40(UNIT* pArg1)
 int sub_0000000140A81BB0(void* pArg1, UNIT* hUnit)
 {
 #line 354 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     UNIT* ptUnit = hUnit;
 #line 357 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
-    D2_ASSERT(ptUnit);
+    BC_ASSERT(ptUnit);
     if (!pArg1)
         return 0;
     UNIT** pLocal1 = (UNIT**)sub_000000014090D8B0(pArg1);
@@ -231,7 +223,7 @@ void sub_0000000140A81CA0(UNIT* pArg1)
 {
     UNIT* ptUnit = pArg1;
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
-    D2_ASSERT(ptUnit);
+    BC_ASSERT(ptUnit);
     void** pLocal1;
     switch (ptUnit->dwUnitType)
     {
@@ -266,7 +258,7 @@ void sub_0000000140A81D50(void* pArg1)
 void sub_0000000140A81DE0(UNIT* hUnit)
 {
 #line 125 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     ROOM* pLocal1 = UnitGetRoom(hUnit);
     if (!pLocal1)
         return;
@@ -278,7 +270,7 @@ void sub_0000000140A81DE0(UNIT* hUnit)
     pLocal2->dwFlags |= 0x2000;
     UNIT** pptUnitFirst = (UNIT**)sub_000000014090E5C0(pLocal1, 1);
 #line 144 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
-    D2_ASSERT(pptUnitFirst);
+    BC_ASSERT(pptUnitFirst);
     pLocal2->pChangeNextUnit = *pptUnitFirst;
     *pptUnitFirst = pLocal2;
 }
@@ -291,14 +283,14 @@ static int sTestUnitInRoom(UNIT* hUnit, ROOM* hRoom, int nArg3)
     int nX = UnitGetGameX(hUnit);
     int nY = UnitGetGameY(hUnit);
 #line 45 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
-    D2_ASSERT(DungeonTestRoomGame(hRoom, nX, nY));
+    BC_ASSERT(DungeonTestRoomGame(hRoom, nX, nY));
     UNIT* hUnitCurr = (UNIT*)sub_000000014090E170(hRoom);
     while (hUnitCurr)
     {
         if (hUnit == hUnitCurr && nArg3 == 0)
             return 0;
 #line 60 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
-        D2_ASSERT_MESSAGE(hUnit != hUnitCurr, "Unit being added to a room it is already in");
+        BC_ASSERT_MESSAGE(hUnit != hUnitCurr, "hUnit != hUnitCurr", sub_00000001405581D0, "Unit being added to a room it is already in");
         hUnitCurr = sub_00000001409F4150(hUnitCurr);
     }
     return 1;

@@ -2,19 +2,11 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 2 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/ObjectsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFY(expr) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 
 struct Object_140BC19B0;
 struct Object_140C1F9A0;
@@ -23,7 +15,6 @@ struct Object_140F43D80_1;
 struct Object_140F43D80_2;
 struct Object_140F44190;
 struct Room;
-struct VerifySite;
 
 
 struct alignas(8) Object_140F43D80
@@ -82,15 +73,6 @@ struct Object_140F44190
     char _unk0x00[0x148];
     unsigned char bDamage;                  // 0x148
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 extern unsigned char g_0000000149E9F2F4;   // 0x0000000149E9F2F4
 
@@ -115,7 +97,7 @@ void OBJEVAL_ApplyTrapObjectDamage(D2GameStrc* pArg1, UNIT* pArg2, UNIT* hEnemy,
     }
     tLocal1.p30 = UNITS_GetSeed(pArg2);
 #line 65 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjEval.cpp"
-    D2_ASSERT_TEXT(hEnemy, "hEnemy != nullptr");
+    BC_ASSERT_TEXT(hEnemy, "hEnemy != nullptr");
     int nLocal2 = StatsGetCurrentStat(hEnemy, 6, 0);
     int nLocal3 = 1;
     int nLocal4 = nLocal2 >> 5;
@@ -183,7 +165,7 @@ void OBJEVAL_ApplyTrapObjectDamage(D2GameStrc* pArg1, UNIT* pArg2, UNIT* hEnemy,
 static int sub_0000000140F44190(UNIT* pArg1, unsigned int nMinD, int nMaxD)
 {
 #line 23 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjEval.cpp"
-    D2_ASSERT(nMinD <= nMaxD);
+    BC_ASSERT(nMinD <= nMaxD);
     int nLocal1 = sub_0000000140491100(UNITS_GetSeed(pArg1), nMaxD - nMinD + 256) + nMinD;
     Object_140F44190* ptObjectData = (Object_140F44190*)sub_0000000140A82780(UnitGetGameVersion((UNIT const*)pArg1), (unsigned int)(UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjEval.cpp", 28)));
     nLocal1 = (unsigned int)(nLocal1 * ptObjectData->bDamage) / 100;

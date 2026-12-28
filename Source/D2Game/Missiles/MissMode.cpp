@@ -7,20 +7,12 @@
 #include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/Damage.h"
 #include "intrin.h"
 #include "D2Game/MissilesPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140C4D880(&site, message); }() && (__debugbreak(), 0))))
 
 struct D2AddToListStrc;
 struct D2AnimDataRecordStrc;
@@ -1671,7 +1663,7 @@ void sub_0000000140C30590(void* pArg1, void* pArg2, int nArg3)
 void MISSMODE_SetDamageFlags(D2GameStrc* pArg1, UNIT* hMissile, UNIT* pArg3, Object_140E770C0_1* pArg4)
 {
 #line 6495 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
+    BC_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
     if (!hMissile || UnitGetType(hMissile) != 3)
         return;
     UNIT* pLocal1 = SUNIT_GetOwner(pArg1, hMissile);
@@ -1681,7 +1673,7 @@ void MISSMODE_SetDamageFlags(D2GameStrc* pArg1, UNIT* hMissile, UNIT* pArg3, Obj
     unsigned char nLocal3 = pArg1->gameVersion;
     D2MissilesTxt* ptStats = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal3, nLocal2));
 #line 6506 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(ptStats);
+    BC_ASSERT(ptStats);
     if (!ptStats)
         return;
     pArg4->n04 |= 1;
@@ -1812,7 +1804,7 @@ int sub_0000000140C30D70(D2GameStrc* pArg1, UNIT* pArg2)
     void* pLocal5 = UnitGetRoom(pArg2);
     void* pLocal6 = UnitGetPath(pArg2);
 #line 1328 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT_TEXT(pLocal5 && pLocal6, "hRoom && hPath");
+    BC_ASSERT_TEXT(pLocal5 && pLocal6, "hRoom && hPath");
     if (!pLocal5 || !pLocal6)
     {
         return 2;
@@ -1983,7 +1975,7 @@ int sub_0000000140C31900(unsigned char nArg1, UNIT* pArg2, Object_140C31900* pAr
 {
     Object_140C31900* ptData = pArg3;
 #line 273 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(ptData && ptData->ptStats);
+    BC_ASSERT(ptData && ptData->ptStats);
     if (!ptData || !ptData->ptStats)
         return 0;
     if (UnitGetType(pArg2) != 1)
@@ -1998,7 +1990,7 @@ int sub_0000000140C319D0(unsigned char nArg1, UNIT* pArg2, Object_140C319D0* pAr
 {
     Object_140C319D0* ptData = pArg3;
 #line 298 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(ptData && ptData->ptStats);
+    BC_ASSERT(ptData && ptData->ptStats);
     if (!ptData || !ptData->ptStats)
         return 0;
     switch (UnitGetType(pArg2))
@@ -2022,7 +2014,7 @@ int sub_0000000140C31AD0(unsigned char nArg1, void* pArg2, void* pArg3)
 {
     Object_140C31AD0* pLocal1 = (Object_140C31AD0*)pArg3;
 #line 332 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT_TEXT(pLocal1 && pLocal1->p18, "ptData && ptData->ptStats");
+    BC_ASSERT_TEXT(pLocal1 && pLocal1->p18, "ptData && ptData->ptStats");
     if (!pLocal1 || !pLocal1->p18)
     {
         return 0;
@@ -2049,7 +2041,7 @@ int sub_0000000140C31BB0(unsigned char nArg1, UNIT* pArg2, void* pArg3)
         return 0;
     D2MissilesTxt* ptStats = ((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, UnitGetClassEx(pArg2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"), 365)));
 #line 366 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(ptStats);
+    BC_ASSERT(ptStats);
     if (!ptStats || !(ptStats->an24[0] & gdwBitMasks[4]))
         return 0;
     return 1;
@@ -2140,13 +2132,13 @@ static int MISSMODE_RollDamageValue(UNIT* hMissile, int nMinStat, int nMaxStat, 
 int sub_0000000140C31FB0(UNIT* hMissile)
 {
 #line 498 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
+    BC_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
     if (!hMissile || UnitGetType(hMissile) != 3)
         return -1;
     int nLocal1 = UnitGetClassEx(hMissile, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 505);
     D2MissilesTxt* ptStats = ((D2MissilesTxt*)DataTables_GetMissileTxt(UnitGetGameVersion((UNIT const*)hMissile), nLocal1));
 #line 507 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(ptStats);
+    BC_ASSERT(ptStats);
     if (!ptStats)
         return -1;
     if (ptStats->n1B6 > 0 || ptStats->an24[1] & gdwBitMasks[7])
@@ -2739,7 +2731,7 @@ int sub_0000000140C34180(D2GameStrc* pArg1, UNIT* pArg2)
         return 2;
     D2DynamicPathStrc* hPath = UnitGetPath(pArg2);
 #line 1540 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(hPath);
+    BC_ASSERT(hPath);
     if (!hPath)
         return 2;
     if (sub_0000000140A65920(hPath))
@@ -2800,11 +2792,11 @@ int sub_0000000140C343E0(D2GameStrc* pArg1, UNIT* pArg2)
 static UNIT* MISSMODE_CreateMissileWithCollisionCheck(D2GameStrc* pArg1, UNIT* hMissile, int nArg3, int nDelay, int nArg5, int nArg6)
 {
 #line 1642 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(nDelay);
+    BC_ASSERT(nDelay);
     if (nDelay == 0)
         return nullptr;
 #line 1647 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
+    BC_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
     if (MISSILE_GetRemainingFrames(hMissile) % nDelay)
         return nullptr;
     UNIT* pLocal1 = SUNIT_GetOwner(pArg1, hMissile);
@@ -3000,12 +2992,12 @@ int MISSMODE_SrvDo_SummonPet(D2GameStrc* ptGame, UNIT* hMissile)
         int nMode;
         int nMonster = sub_0000000140BF38C0(hOwner, 0, nSkillId, nLevel, &nMode, nullptr, nullptr);
 #line 1925 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-        D2_ASSERT(nMonster >= 0);
+        BC_ASSERT(nMonster >= 0);
         if (nMonster < 0)
             return 0;
         char nPetType = ptSkill->bPetType;
 #line 1932 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-        D2_ASSERT(ptSkill->bPetType >= -1 && ptSkill->bPetType < DataTablesGetNumPetTypes(ptGame->gameVersion));
+        BC_ASSERT(ptSkill->bPetType >= -1 && ptSkill->bPetType < DataTablesGetNumPetTypes(ptGame->gameVersion));
         if ((unsigned char)nPetType < 0 || (unsigned char)nPetType >= DataTablesGetNumPetTypes(ptGame->gameVersion))
             nPetType = 0;
         UNIT* hTarget = (UNIT*)SUNIT_GetServerUnit(ptGame, 1, sub_0000000140AF1AE0(hMissile));
@@ -3083,7 +3075,7 @@ int sub_0000000140C35840(D2GameStrc* pArg1, UNIT* pArg2)
     tLocal6.n20 = ((short*)&pLocal3->awSubMissile)[0];
     unsigned int nDirectionIndex = sub_0000000140AF1960(pArg2);
 #line 2042 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(nDirectionIndex < nDirections);
+    BC_ASSERT(nDirectionIndex < nDirections);
     nDirectionIndex %= 64;
     tLocal6.nDX = g_0000000145D21D40[(unsigned long long)nDirectionIndex];
     tLocal6.nDY = g_0000000145D21E80[(unsigned long long)nDirectionIndex];
@@ -3258,12 +3250,12 @@ static void MISSMODE_SrvHit_MoveToTarget(D2GameStrc* ptGame, UNIT* hMissile, UNI
     {
         ROOM* hDestRoom = UnitGetRoom(hTarget);
 #line 2261 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-        D2_ASSERT(hDestRoom != nullptr);
+        BC_ASSERT(hDestRoom != nullptr);
         if (hDestRoom)
         {
             int fRet = ((int(*)(D2DynamicPathStrc*, UNIT*, ROOM*, int, int))sub_0000000140A655B0)(hPath, hMissile, UnitGetRoom(hTarget), UnitGetGameX(hTarget), UnitGetGameY(hTarget));
 #line 2265 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-            D2_ASSERT(fRet);
+            BC_ASSERT(fRet);
         }
     }
 }
@@ -3442,11 +3434,11 @@ int sub_0000000140C36F80(D2GameStrc* pArg1, UNIT* pArg2)
 int sub_0000000140C37150(D2GameStrc* pArg1, UNIT* pArg2, int nDelay, int nRadius)
 {
 #line 2483 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(nDelay > 0);
+    BC_ASSERT(nDelay > 0);
     if (nDelay <= 0)
         return 2;
 #line 2488 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(nRadius > 0);
+    BC_ASSERT(nRadius > 0);
     if (nRadius <= 0)
         return 2;
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x9BE);
@@ -3491,7 +3483,7 @@ int sub_0000000140C37150(D2GameStrc* pArg1, UNIT* pArg2, int nDelay, int nRadius
 int MISSMODE_SrvDo_DamageUnitsOnLink(D2GameStrc* ptGame, UNIT* hMissile, int nDelay)
 {
 #line 2548 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(nDelay > 0);
+    BC_ASSERT(nDelay > 0);
     if (nDelay <= 0)
         return 2;
     if (!sub_0000000140AF4A70(hMissile))
@@ -4504,7 +4496,7 @@ int sub_0000000140C3BB80(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
         {
             MISSMODE_SrvDmgHitHandler(pArg1, pLocal6, pArg3, 1);
 #line 4079 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-            D2_ASSERT_TEXT_MESSAGE(tLocal4.n20 == 563, "tMissile.eClass == MISSILE_ROYALSTRIKEMETEOR", "Seems we have another missile class (%i) that is using this hit function to try to create and immediately kill a missile. Any follow up missiles this creates shouldn't reference the missile to be removed as the source.");
+            BC_ASSERT_MESSAGE(tLocal4.n20 == 563, "tMissile.eClass == MISSILE_ROYALSTRIKEMETEOR", sub_0000000140C4D880, "Seems we have another missile class (%i) that is using this hit function to try to create and immediately kill a missile. Any follow up missiles this creates shouldn't reference the missile to be removed as the source.");
             GameFreeUnit(pArg1, pLocal6);
         }
     }
@@ -5821,7 +5813,7 @@ int MISSMODE_SrvHit23_ExecuteSkillDo(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3
 void MISSMODE_SrvDmg01_FireArrow_MagicArrow_ColdArrow(D2GameStrc* pArg1, UNIT* hMissile, void* pArg3, Object_140C41900* pArg4)
 {
 #line 5987 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
+    BC_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
     int nLocal1 = UnitGetClassEx(hMissile, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x1764);
     unsigned char nLocal2 = pArg1->gameVersion;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
@@ -5844,7 +5836,7 @@ void MISSMODE_SrvDmg01_FireArrow_MagicArrow_ColdArrow(D2GameStrc* pArg1, UNIT* h
 void MISSMODE_SrvDmg12_LightningJavelin(D2GameStrc* pArg1, UNIT* hMissile, void* pArg3, Object_140C41AF0* pArg4)
 {
 #line 6015 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
+    BC_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
     int nLocal1 = UnitGetClassEx(hMissile, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x1780);
     unsigned char nLocal2 = pArg1->gameVersion;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
@@ -5868,7 +5860,7 @@ void MISSMODE_SrvDmg12_LightningJavelin(D2GameStrc* pArg1, UNIT* hMissile, void*
 void MISSMODE_SrvDmg02_IceArrow_RoyalStrikeChaos(Object_140C41D00* pArg1, UNIT* hMissile, void* pArg3, Object_140C41D00_1* pArg4)
 {
 #line 6045 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
+    BC_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
     int nLocal1 = UnitGetClassEx(hMissile, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x179E);
     unsigned char nLocal2 = pArg1->n106;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
@@ -5885,7 +5877,7 @@ void MISSMODE_SrvDmg02_IceArrow_RoyalStrikeChaos(Object_140C41D00* pArg1, UNIT* 
 void sub_0000000140C41E50(Object_140C41E50* pArg1, UNIT* hMissile, void* pArg3, Object_140C41E50_1* pArg4)
 {
 #line 6068 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
+    BC_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
     int nLocal1 = UnitGetClassEx(hMissile, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x17B5);
     unsigned char nLocal2 = pArg1->n106;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
@@ -5906,7 +5898,7 @@ void MISSMODE_SrvDmg04_IceBlast(void* pArg1, void* pArg2, void* pArg3, D2Unknown
 void sub_0000000140C41F90(Object_140C41F90* pArg1, UNIT* hMissile, void* pArg3, Object_140C41F90_1* pArg4)
 {
 #line 6103 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
+    BC_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
     int nLocal1 = UnitGetClassEx(hMissile, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"), 0x17D8);
     unsigned char nLocal2 = pArg1->n106;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
@@ -5919,7 +5911,7 @@ void sub_0000000140C41F90(Object_140C41F90* pArg1, UNIT* hMissile, void* pArg3, 
 void MISSMODE_SrvDmg05_BlessedHammer(D2GameStrc* pArg1, UNIT* hMissile, UNIT* pArg3, void* pArg4)
 {
 #line 6122 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
+    BC_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
     int nLocal1 = UnitGetClassEx(hMissile, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x17EB);
     unsigned char nLocal2 = pArg1->gameVersion;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
@@ -5960,7 +5952,7 @@ void sub_0000000140C42220(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
 void MISSMODE_SrvDmg07_Warcry_ShockWave(D2GameStrc* pArg1, UNIT* hMissile, void* pArg3, Object_140C42290* pArg4)
 {
 #line 6177 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
+    BC_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
     int nLocal1 = UnitGetClassEx(hMissile, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x1822);
     unsigned char nLocal2 = pArg1->gameVersion;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
@@ -5986,7 +5978,7 @@ void MISSMODE_SrvDmg07_Warcry_ShockWave(D2GameStrc* pArg1, UNIT* hMissile, void*
 void sub_0000000140C42440(Object_140C42440* pArg1, UNIT* hMissile, void* pArg3, void* pArg4)
 {
 #line 6210 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
+    BC_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
     int nLocal1 = UnitGetClassEx(hMissile, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"), 0x1843);
     unsigned char nLocal2 = pArg1->n106;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
@@ -6000,7 +5992,7 @@ void sub_0000000140C42440(Object_140C42440* pArg1, UNIT* hMissile, void* pArg3, 
 void MISSMODE_SrvDmg09_Twister(D2GameStrc* pArg1, UNIT* hMissile, void* pArg3, Object_140C42520* pArg4)
 {
 #line 6231 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
+    BC_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
     int nLocal1 = UnitGetClassEx(hMissile, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x1858);
     unsigned char nLocal2 = pArg1->gameVersion;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
@@ -6063,7 +6055,7 @@ void MISSMODE_SrvDmg13_BlessedHammerEx(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pAr
 void MISSMODE_SrvDmg14_MoltenBoulder(Object_140C42870* pArg1, UNIT* hMissile, UNIT* pArg3, Object_140C42870_1* pArg4)
 {
 #line 6319 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
+    BC_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
     if (!hMissile || UnitGetType(hMissile) != 3)
         return;
     int nLocal1 = UnitGetClassEx(hMissile, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x18B4);
@@ -6127,7 +6119,7 @@ void MISSMODE_SrvDmg14_MoltenBoulder(Object_140C42870* pArg1, UNIT* hMissile, UN
 void sub_0000000140C42C20(D2GameStrc* pArg1, UNIT* hMissile, UNIT* pArg3, void* pArg4)
 {
 #line 6392 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
+    BC_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
     int nLocal1 = UnitGetClassEx(hMissile, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x18F9);
     unsigned char nLocal2 = pArg1->gameVersion;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
@@ -6188,7 +6180,7 @@ void sub_0000000140C430D0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, void* pAr
     unsigned char nLocal2 = pArg1->gameVersion;
     D2MissilesTxt* ptStats = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
 #line 6474 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(ptStats != nullptr);
+    BC_ASSERT(ptStats != nullptr);
     if (ptStats && ptStats->anB4[0] != -1)
     {
         int nLocal3 = MISSILE_GetLevel(pArg2);
@@ -6327,7 +6319,7 @@ int sub_0000000140C43930(D2GameStrc* pArg1, UNIT* pArg2)
         return 2;
     D2DynamicPathStrc* hPath = UnitGetPath(pArg2);
 #line 6771 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(hPath);
+    BC_ASSERT(hPath);
     if (!hPath)
         return 2;
     int nLocal5 = ((short*)&pLocal4->awSubMissile)[0];
@@ -6367,7 +6359,7 @@ int sub_0000000140C43BD0(D2GameStrc* pArg1, UNIT* pArg2)
         return 2;
     D2DynamicPathStrc* hPath = UnitGetPath(pArg2);
 #line 6819 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(hPath);
+    BC_ASSERT(hPath);
     if (!hPath)
         return 2;
     int nLocal5 = ((short*)&pLocal4->awSubMissile)[0];
@@ -6619,7 +6611,7 @@ int MISSMODE_SrvDo_FireLinkedMissile(D2GameStrc* ptGame, UNIT* hMissile)
         return 2;
     int eSubMissileClass = ptMissilesTxt->awSubMissile[0];
 #line 7189 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT((eSubMissileClass >= 0) && (eSubMissileClass < DataTablesGetNumMissileStats(ptGame->gameVersion)));
+    BC_ASSERT((eSubMissileClass >= 0) && (eSubMissileClass < DataTablesGetNumMissileStats(ptGame->gameVersion)));
     if (eSubMissileClass < 0 || eSubMissileClass >= DataTablesGetNumMissileStats(ptGame->gameVersion))
         return 2;
     D2PierceStrc tPierce = sub_0000000140C444F0(ptMissilesTxt->dwPar[0], ptMissilesTxt->dwPar[1] > 0 ? true : false);
@@ -6724,7 +6716,7 @@ int MISSMODE_SrvHit_FireAtUnitsAround(D2GameStrc* ptGame, UNIT* hMissile, UNIT* 
     if (!ptStats)
         return 1;
 #line 7369 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(ptStats->nHitSubMissile[0] >= 0);
+    BC_ASSERT(ptStats->nHitSubMissile[0] >= 0);
     if (ptStats->nHitSubMissile[0] < 0)
         return 1;
     UNIT* hOwner = SUNIT_GetOwner(ptGame, hMissile);
@@ -6944,7 +6936,7 @@ static void sub_0000000140C46240(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
     unsigned char nLocal2 = pArg1->gameVersion;
     D2MissilesTxt* ptStats = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
 #line 7963 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT(ptStats);
+    BC_ASSERT(ptStats);
     if (!ptStats->bNextHit || !pArg3)
         return;
     UNIT* pLocal3 = SUNIT_GetOwner(pArg1, pArg2);
@@ -6974,7 +6966,7 @@ bool MISSMODE_CheckMissileLink(D2GameStrc* ptGame, UNIT* hMissile)
     if (!pLink)
         return false;
 #line 8150 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    D2_ASSERT_TEXT(((bool(*)(const D2MissileLinkedStrc&))MissileLinkIsValid)(*pLink), "MissileLinkIsValid(*pLink)");
+    BC_ASSERT_TEXT(((bool(*)(const D2MissileLinkedStrc&))MissileLinkIsValid)(*pLink), "MissileLinkIsValid(*pLink)");
     D2MissileLinkStrc tOwnLink = sub_0000000140AF44B0(hMissile, 0);
     UNIT* hOwnUnit = hMissile;
     D2MissileLinkStrc* ptOtherLink = &pLink->tLink;

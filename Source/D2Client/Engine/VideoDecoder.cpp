@@ -3,34 +3,12 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2Client/EnginePrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_ASSERT_SAY(expr, captures, text, message, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        __VA_ARGS__ }() && (__debugbreak(), 0)))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014034D340(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_ARGS(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
 
 struct Buffer;
-struct D2AssertSite;
 struct D2VideoDecoderStrc;
 struct Interface_143F98490;
 struct Interface_143F98490_1;
@@ -411,9 +389,9 @@ void VideoDecoder_DecodeYCbCrBuffer420(Object_143F98490_1* pArg1, Object_143F984
         return;
     }
 #line 68 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoDecoder.cpp"
-    D2_ASSERT_TEXT(image, "image");
+    BC_ASSERT(image);
 #line 69 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoDecoder.cpp"
-    D2_ASSERT_TEXT(image->n00 == 258, "image->fmt == VPX_IMG_FMT_I420");
+    BC_ASSERT_TEXT(image->n00 == 258, "image->fmt == VPX_IMG_FMT_I420");
     int nLocal2 = 4;
     unsigned int nLocal3 = image->n18 * 4 + 1023 & 0xFFFFFC00;
     pArg1->p80->n20 = nLocal3;
@@ -588,7 +566,7 @@ static void sub_0000000143F99A90(void* pArg1)
         sub_000000014033D8E0(&tLocal1, pLocal2);
     }
 #line 57 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoDecoder.cpp"
-    BC_ASSERT_SAY(false, (&c0 = *(char*)(&tLocal1)), "false", "error.c_str()", void* pLocal1 = c_str((&c0)); return sub_0000000141564470((D2AssertSite*)&site, *(void*const*)(&pLocal1)););
+    BC_ASSERT_SAY(false, (&c0 = *(char*)(&tLocal1)), "false", "error.c_str()", void* pLocal1 = c_str((&c0)); return sub_0000000141564470((bcErrorRecord*)&record, *(void*const*)(&pLocal1)););
     FreeBuffer(*(Buffer*)(&tLocal1));
 }
 
@@ -596,9 +574,9 @@ static void sub_0000000143F99A90(void* pArg1)
 static void* sub_0000000143F9A360(Object_143F9A360* pArg1, void* pArg2, void* pArg3, int nArg4, unsigned char nArg5)
 {
 #line 264 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\Jobs.h"
-    D2_ASSERT_TEXT_MESSAGE(!sub_000000014033AD00(&pArg1->n00), "!m_shutdown", "Cannot enqueue a job before initializing the job system or while shutting down!");
+    BC_ASSERT_MESSAGE(!sub_000000014033AD00(&pArg1->n00), "!m_shutdown", sub_000000014034D340, "Cannot enqueue a job before initializing the job system or while shutting down!");
 #line 267 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\Jobs.h"
-    D2_ASSERT_ARGS(sub_0000000140356FE0(sub_0000000140357720(nArg5, 2)) || nArg4 == 0, "!(flags & JobMask::FileOperation) || pri == JobPriority::Normal", "\"FileOperation jobs may never be higher priority than normal or they may starve other critical work!\\n\" \"Ensure that all calls to EnqueueJob in code do not violate this rule!\"", sub_000000014034D470, "FileOperation jobs may never be higher priority than normal or they may starve other critical work!\nEnsure that all calls to EnqueueJob in code do not violate this rule!");
+    BC_ASSERT_WITH(sub_0000000140356FE0(sub_0000000140357720(nArg5, 2)) || nArg4 == 0, "!(flags & JobMask::FileOperation) || pri == JobPriority::Normal", "\"FileOperation jobs may never be higher priority than normal or they may starve other critical work!\\n\" \"Ensure that all calls to EnqueueJob in code do not violate this rule!\"", sub_000000014034D470, "FileOperation jobs may never be higher priority than normal or they may starve other critical work!\nEnsure that all calls to EnqueueJob in code do not violate this rule!");
     if (sub_0000000140357710(sub_0000000140357720(nArg5, 2)))
         nArg4 = 0;
     void* pLocal1 = sub_0000000141974F10((void*)72, (void*)8);

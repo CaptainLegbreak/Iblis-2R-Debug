@@ -5,7 +5,7 @@
 #include <cstdlib>
 #include <new>
 #include <intrin.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2HaltAssert.h"
 #include "D2Common/DrlgPrivate.h"
 
@@ -395,7 +395,7 @@ void* sub_0000000140B4DC90(Object_140B4DC90* pArg1)
     Object_140B4DC90* pLocal1 = pArg1;
     Object_140B4DC90_1* ptLogicalRoomInfo = pLocal1->pB0;
 #line 775 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgLogic.cpp"
-    D2_ASSERT(ptLogicalRoomInfo);
+    BC_ASSERT(ptLogicalRoomInfo);
     return ptLogicalRoomInfo->p58;
 }
 
@@ -509,7 +509,7 @@ static void* sub_0000000140B4E2E0(DRLG_ROOM* pArg1, int nArg2, int nArg3)
 {
     Object_140B4E2E0* ptLogicalRoomInfo = (*(Object_140B4E2E0 **)&pArg1->pB0);
 #line 722 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgLogic.cpp"
-    D2_ASSERT(ptLogicalRoomInfo);
+    BC_ASSERT(ptLogicalRoomInfo);
     if (ptLogicalRoomInfo->n00 & 1)
         return &ptLogicalRoomInfo->p58[0];
     nArg2 -= pArg1->tCoords.nBackCornerTileX;
@@ -636,7 +636,7 @@ static void sub_0000000140B4EB40(Object_140B4EB40* ptLogicalRoomInfo, int nArg2)
 {
     ptLogicalRoomInfo->n04 = nArg2;
 #line 262 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgLogic.cpp"
-    D2_ASSERT(ptLogicalRoomInfo->ptLogicalSubsets == nullptr);
+    BC_ASSERT(ptLogicalRoomInfo->ptLogicalSubsets == nullptr);
     for (int nLocal1 = 0; nLocal1 < nArg2; ++nLocal1)
     {
         Object_140B4EB40_1* pLocal2 = ptLogicalRoomInfo->ptLogicalSubsets;

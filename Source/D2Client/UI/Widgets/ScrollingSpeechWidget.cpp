@@ -2,15 +2,11 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 13 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001405581D0(&site, message); }() && (__debugbreak(), 0))))
 
 struct Interface_1408DAD00;
 struct Interface_1408DB490;
@@ -256,7 +252,7 @@ void sub_00000001408DA6F0(ScrollingSpeechWidget* pThis)
 {
     sub_0000000141614FA0(pThis);
 #line 44 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ScrollingSpeechWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(0.0f > pThis->m_defaultScrollRate, "m_defaultScrollRate < 0", "The scroll rate is expected to be negative.");
+    BC_ASSERT_MESSAGE(0.0f > pThis->m_defaultScrollRate, "m_defaultScrollRate < 0", sub_00000001405581D0, "The scroll rate is expected to be negative.");
     void* pLocal1 = sub_000000014069D660(pThis, (void*)"ScrollingText");
     pThis->p210 = pLocal1;
     if (pLocal1)

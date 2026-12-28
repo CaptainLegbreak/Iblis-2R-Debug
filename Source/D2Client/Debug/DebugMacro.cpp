@@ -8,24 +8,11 @@
 #include <string.h>
 #include <cstdlib>
 #include <math.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "Fog/NarrowCast.h"
 #include "intrin.h"
 #include "D2Client/DebugPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_ASSERT_SAY(expr, captures, text, message, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        __VA_ARGS__ }() && (__debugbreak(), 0)))
 
 struct Array_1403E2820;
 struct Array_1403E2A00;
@@ -33,7 +20,6 @@ struct Array_1403E3620;
 struct Bits64_0_63;
 struct Buffer;
 struct Cursor_140479FA0;
-struct D2AssertSite;
 struct D2Rect16Strc;
 struct DiyFp;
 struct Element_1403D45D0;
@@ -2694,7 +2680,7 @@ bool sub_00000001403C6A90(Object_1403C6A90_3* pArg1, void* pArg2)
         for (; sub_0000000140357020(&pLocal1, ((Object_1403C6A90*)MemberEnd(pArg1, &tLocal2))->p00); sub_00000001403D5C60(&pLocal1))
         {
 #line 1878 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-            D2_ASSERT_TEXT(sub_000000014035E5E0((Object_14035E5E0*)sub_00000001403574B0(&pLocal1)), "m->name.IsString()");
+            BC_ASSERT_TEXT(sub_000000014035E5E0((Object_14035E5E0*)sub_00000001403574B0(&pLocal1)), "m->name.IsString()");
                 unsigned char nLocal3;
             if (((Object_1403C6A90_2*)sub_00000001403574B0(&pLocal1))->n0E & 0x800)
             {
@@ -2751,7 +2737,7 @@ bool sub_00000001403C6A90(Object_1403C6A90_3* pArg1, void* pArg2)
     }
     default:
 #line 1898 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-        D2_ASSERT_TEXT(sub_00000001403DC370((Object_1403DC370*)pArg1) == 6, "GetType() == kNumberType");
+        BC_ASSERT_TEXT(sub_00000001403DC370((Object_1403DC370*)pArg1) == 6, "GetType() == kNumberType");
         if (sub_00000001403DC9C0((Object_1403DC9C0*)pArg1))
         {
             return sub_00000001403DB140(pArg2, pArg1->f00);
@@ -2898,7 +2884,7 @@ int sub_00000001403C8290(void* pArg1, unsigned int codepoint)
         return ((int(*)(void*, unsigned char))sub_00000001403DEA80)(pArg1, (unsigned char)(codepoint & 0x3F | 0x80));
     }
 #line 115 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\encodings.h"
-    D2_ASSERT(codepoint <= 0x10FFFF);
+    BC_ASSERT(codepoint <= 0x10FFFF);
     ((int(*)(void*, unsigned char))sub_00000001403DEA80)(pArg1, (unsigned char)(codepoint >> 18 & 0xFF | 0xF0));
     ((int(*)(void*, unsigned char))sub_00000001403DEA80)(pArg1, (unsigned char)(codepoint >> 12 & 0x3F | 0x80));
     ((int(*)(void*, unsigned char))sub_00000001403DEA80)(pArg1, (unsigned char)(codepoint >> 6 & 0x3F | 0x80));
@@ -3070,7 +3056,7 @@ void sub_00000001403C8C60(void* pArg1, int nArg2, void* pArg3)
             do
             {
 #line 2154 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                 sub_00000001403DFA00((Object_1403DFA00*)pArg1, 1, sub_00000001403E0FC0((Object_1403E0FC0*)pArg3));
             } while (false);
             do
@@ -3088,7 +3074,7 @@ void sub_00000001403C8C60(void* pArg1, int nArg2, void* pArg3)
             do
             {
 #line 2155 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                 sub_00000001403DFA00((Object_1403DFA00*)pArg1, 2, sub_00000001403E0FC0((Object_1403E0FC0*)pArg3));
             } while (false);
             do
@@ -3107,7 +3093,7 @@ void sub_00000001403C8C60(void* pArg1, int nArg2, void* pArg3)
             do
             {
 #line 2157 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                 sub_00000001403DFA00((Object_1403DFA00*)pArg1, 4, sub_00000001403E0FC0((Object_1403E0FC0*)pArg3));
             } while (false);
             do
@@ -3125,7 +3111,7 @@ void sub_00000001403C8C60(void* pArg1, int nArg2, void* pArg3)
             do
             {
 #line 2158 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                 sub_00000001403DFA00((Object_1403DFA00*)pArg1, 5, sub_00000001403E0FC0((Object_1403E0FC0*)pArg3));
             } while (false);
             do
@@ -3143,7 +3129,7 @@ void sub_00000001403C8C60(void* pArg1, int nArg2, void* pArg3)
             do
             {
 #line 2159 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                 sub_00000001403DFA00((Object_1403DFA00*)pArg1, 6, sub_00000001403E0FC0((Object_1403E0FC0*)pArg3));
             } while (false);
             do
@@ -3163,7 +3149,7 @@ void sub_00000001403C8C60(void* pArg1, int nArg2, void* pArg3)
             do
             {
 #line 2162 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                 sub_00000001403DFA00((Object_1403DFA00*)pArg1, 3, sub_00000001403E0FC0((Object_1403E0FC0*)pArg3));
             } while (false);
             do
@@ -3177,13 +3163,13 @@ void sub_00000001403C8C60(void* pArg1, int nArg2, void* pArg3)
         break;
     default:
 #line 2163 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-        D2_ASSERT_TEXT(nArg2 == 8, "src == IterativeParsingElementState");
+        BC_ASSERT_TEXT(nArg2 == 8, "src == IterativeParsingElementState");
         do
         {
             do
             {
 #line 2163 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                 sub_00000001403DFA00((Object_1403DFA00*)pArg1, 7, sub_00000001403E0FC0((Object_1403E0FC0*)pArg3));
             } while (false);
             do
@@ -3286,7 +3272,7 @@ void* sub_00000001403C9840(Object_1403C93A0* pArg1, Object_1403C93A0_1* pArg2, O
         do
         {
 #line 569 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-            D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+            BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
             sub_00000001403DFA00((Object_1403DFA00*)pArg1, 1, sub_00000001403E0FC0(pArg3));
         } while (0);
         do
@@ -3328,7 +3314,7 @@ void* sub_00000001403C9840(Object_1403C93A0* pArg1, Object_1403C93A0_1* pArg2, O
                 do
                 {
 #line 581 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                    D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                    BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                     sub_00000001403DFA00((Object_1403DFA00*)pArg1, 2, sub_00000001403E0FC0(pArg3));
                 } while (0);
                 do
@@ -3359,7 +3345,7 @@ void sub_00000001403C9BE0(void* pObject, const D2Rect16Strc* pValue)
 void sub_00000001403C9C20(void* pArg1, void* pArg2, void* pArg3)
 {
 #line 807 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-    D2_ASSERT_TEXT(Peek_1403DDA60((Object_1403DDA60_1*)pArg2) == 91, "is.Peek() == '['");
+    BC_ASSERT_TEXT(Peek_1403DDA60((Object_1403DDA60_1*)pArg2) == 91, "is.Peek() == '['");
     sub_00000001403E0F20((bool**)pArg2);
     if (!sub_00000001403DFDB0((Object_1403DFDB0*)pArg3))
     {
@@ -3368,7 +3354,7 @@ void sub_00000001403C9C20(void* pArg1, void* pArg2, void* pArg3)
             do
             {
 #line 811 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                 sub_00000001403DFA00((Object_1403DFA00*)pArg1, 16, sub_00000001403E0FC0((Object_1403E0FC0*)pArg2));
             } while (false);
             do
@@ -3397,7 +3383,7 @@ void sub_00000001403C9C20(void* pArg1, void* pArg2, void* pArg3)
                 do
                 {
 #line 818 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                    D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                    BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                     sub_00000001403DFA00((Object_1403DFA00*)pArg1, 16, sub_00000001403E0FC0((Object_1403E0FC0*)pArg2));
                 } while (false);
                 do
@@ -3453,7 +3439,7 @@ void sub_00000001403C9C20(void* pArg1, void* pArg2, void* pArg3)
                         do
                         {
 #line 836 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                            D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                            BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                             sub_00000001403DFA00((Object_1403DFA00*)pArg1, 16, sub_00000001403E0FC0((Object_1403E0FC0*)pArg2));
                         } while (false);
                         do
@@ -3474,7 +3460,7 @@ void sub_00000001403C9C20(void* pArg1, void* pArg2, void* pArg3)
                     do
                     {
 #line 840 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                        D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                        BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                         sub_00000001403DFA00((Object_1403DFA00*)pArg1, 7, sub_00000001403E0FC0((Object_1403E0FC0*)pArg2));
                     } while (false);
                     do
@@ -3498,7 +3484,7 @@ void sub_00000001403C9C20(void* pArg1, void* pArg2, void* pArg3)
                     do
                     {
 #line 845 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                        D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                        BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                         sub_00000001403DFA00((Object_1403DFA00*)pArg1, 16, sub_00000001403E0FC0((Object_1403E0FC0*)pArg2));
                     } while (false);
                     do
@@ -3521,7 +3507,7 @@ void sub_00000001403C9C20(void* pArg1, void* pArg2, void* pArg3)
 void ParseFalse_1403CA190(void* pArg1, void* pArg2, void* pArg3)
 {
 #line 881 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-    D2_ASSERT_TEXT(Peek_1403DDA60((Object_1403DDA60_1*)pArg2) == 102, "is.Peek() == 'f'");
+    BC_ASSERT_TEXT(Peek_1403DDA60((Object_1403DDA60_1*)pArg2) == 102, "is.Peek() == 'f'");
     sub_00000001403E0F20((bool**)pArg2);
     if (sub_00000001403C76D0(pArg2, 97) && sub_00000001403C76D0(pArg2, 108) && sub_00000001403C76D0(pArg2, 115) && sub_00000001403C76D0(pArg2, 101))
     {
@@ -3532,7 +3518,7 @@ void ParseFalse_1403CA190(void* pArg1, void* pArg2, void* pArg3)
                 do
                 {
 #line 886 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                    D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                    BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                     sub_00000001403DFA00((Object_1403DFA00*)pArg1, 16, sub_00000001403E0FC0((Object_1403E0FC0*)pArg2));
                 } while (false);
                 do
@@ -3551,7 +3537,7 @@ void ParseFalse_1403CA190(void* pArg1, void* pArg2, void* pArg3)
         do
         {
 #line 889 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-            D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+            BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
             sub_00000001403DFA00((Object_1403DFA00*)pArg1, 3, sub_00000001403E0FC0((Object_1403E0FC0*)pArg2));
         } while (false);
         do
@@ -3584,7 +3570,7 @@ int sub_00000001403CA3C0(Object_1403DFA00* pArg1, void* pArg2, void* pArg3)
             do
             {
 #line 917 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                 sub_00000001403DFA00(pArg1, 8, pArg3);
             } while (0);
             do
@@ -3602,7 +3588,7 @@ int sub_00000001403CA3C0(Object_1403DFA00* pArg1, void* pArg2, void* pArg3)
 void ParseNull_1403CA570(void* pArg1, void* pArg2, void* pArg3)
 {
 #line 855 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-    D2_ASSERT_TEXT(Peek_1403DDA60((Object_1403DDA60_1*)pArg2) == 110, "is.Peek() == 'n'");
+    BC_ASSERT_TEXT(Peek_1403DDA60((Object_1403DDA60_1*)pArg2) == 110, "is.Peek() == 'n'");
     sub_00000001403E0F20((bool**)pArg2);
     if (sub_00000001403C76D0(pArg2, 117) && sub_00000001403C76D0(pArg2, 108) && sub_00000001403C76D0(pArg2, 108))
     {
@@ -3613,7 +3599,7 @@ void ParseNull_1403CA570(void* pArg1, void* pArg2, void* pArg3)
                 do
                 {
 #line 860 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                    D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                    BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                     sub_00000001403DFA00((Object_1403DFA00*)pArg1, 16, sub_00000001403E0FC0((Object_1403E0FC0*)pArg2));
                 } while (false);
                 do
@@ -3632,7 +3618,7 @@ void ParseNull_1403CA570(void* pArg1, void* pArg2, void* pArg3)
         do
         {
 #line 863 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-            D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+            BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
             sub_00000001403DFA00((Object_1403DFA00*)pArg1, 3, sub_00000001403E0FC0((Object_1403E0FC0*)pArg2));
         } while (false);
         do
@@ -3726,7 +3712,7 @@ void sub_00000001403CA780(Object_1403CA780_3* pArg1, void* pArg2, void* pArg3)
                                 do
                                 {
 #line 1522 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                                    D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                                    BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                                     sub_00000001403DFA00((Object_1403DFA00*)pArg1, 3, sub_00000001403E0FE0(&pLocal2));
                                 } while (false);
                                 do
@@ -3748,7 +3734,7 @@ void sub_00000001403CA780(Object_1403CA780_3* pArg1, void* pArg2, void* pArg3)
                         do
                         {
 #line 1528 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                            D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                            BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                             sub_00000001403DFA00((Object_1403DFA00*)pArg1, 3, sub_00000001403E0FE0(&pLocal2));
                         } while (false);
                         do
@@ -3769,7 +3755,7 @@ void sub_00000001403CA780(Object_1403CA780_3* pArg1, void* pArg2, void* pArg3)
                     do
                     {
 #line 1532 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                        D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                        BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                         sub_00000001403DFA00((Object_1403DFA00*)pArg1, 3, sub_00000001403E0FE0(&pLocal2));
                     } while (false);
                     do
@@ -3835,7 +3821,7 @@ void sub_00000001403CA780(Object_1403CA780_3* pArg1, void* pArg2, void* pArg3)
                 do
                 {
 #line 1575 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                    D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                    BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                     sub_00000001403DFA00((Object_1403DFA00*)pArg1, 14, sub_00000001403E0FE0(&pLocal2));
                 } while (false);
                 do
@@ -3919,7 +3905,7 @@ void sub_00000001403CA780(Object_1403CA780_3* pArg1, void* pArg2, void* pArg3)
             if (nLocal17)
             {
 #line 1639 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                D2_ASSERT_TEXT(nLocal14 <= 0, "expFrac <= 0");
+                BC_ASSERT_TEXT(nLocal14 <= 0, "expFrac <= 0");
                 int nLocal18 = (nLocal14 + 0x7FFFFFF7) / 10;
                 while ((char)sub_00000001403DDA80(&pLocal2) >= 48 && (char)sub_00000001403DDA80(&pLocal2) <= 57)
                 {
@@ -3948,7 +3934,7 @@ void sub_00000001403CA780(Object_1403CA780_3* pArg1, void* pArg2, void* pArg3)
                             do
                             {
 #line 1655 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                                D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                                BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                                 sub_00000001403DFA00((Object_1403DFA00*)pArg1, 13, pLocal3);
                             } while (false);
                             do
@@ -3971,7 +3957,7 @@ void sub_00000001403CA780(Object_1403CA780_3* pArg1, void* pArg2, void* pArg3)
                 do
                 {
 #line 1660 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                    D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                    BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                     sub_00000001403DFA00((Object_1403DFA00*)pArg1, 15, sub_00000001403E0FE0(&pLocal2));
                 } while (false);
                 do
@@ -3998,7 +3984,7 @@ void sub_00000001403CA780(Object_1403CA780_3* pArg1, void* pArg2, void* pArg3)
             void* pLocal23 = sub_00000001403DEB30(pArg2);
             void* pLocal24 = (void*)((char*)sub_00000001403E0FE0(&pLocal2) - (char*)pLocal3);
 #line 1674 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-            D2_ASSERT_TEXT(pLocal24 <= (void*)0xFFFFFFFFLL, "length <= 0xFFFFFFFF");
+            BC_ASSERT_TEXT(pLocal24 <= (void*)0xFFFFFFFFLL, "length <= 0xFFFFFFFF");
             void* pLocal25 = pLocal23;
             nLocal22 = sub_00000001403DEC60((Object_1403DEC60*)pArg3, pLocal25, *(int*)((char*)&pLocal24 + 0), 0);
         }
@@ -4042,7 +4028,7 @@ void sub_00000001403CA780(Object_1403CA780_3* pArg1, void* pArg2, void* pArg3)
                     do
                     {
 #line 1707 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                        D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                        BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                         sub_00000001403DFA00((Object_1403DFA00*)pArg1, 13, pLocal3);
                     } while (false);
                     do
@@ -4097,7 +4083,7 @@ void sub_00000001403CA780(Object_1403CA780_3* pArg1, void* pArg2, void* pArg3)
             do
             {
 #line 1731 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                 sub_00000001403DFA00((Object_1403DFA00*)pArg1, 16, pLocal3);
             } while (false);
             do
@@ -4117,7 +4103,7 @@ void sub_00000001403CA780(Object_1403CA780_3* pArg1, void* pArg2, void* pArg3)
 void sub_00000001403CBE60(void* pArg1, void* pArg2, void* pArg3)
 {
 #line 739 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-    D2_ASSERT_TEXT(Peek_1403DDA60((Object_1403DDA60_1*)pArg2) == 123, "is.Peek() == '{'");
+    BC_ASSERT_TEXT(Peek_1403DDA60((Object_1403DDA60_1*)pArg2) == 123, "is.Peek() == '{'");
     sub_00000001403E0F20((bool**)pArg2);
     if (!sub_00000001403DFEA0((Object_1403DFEA0*)pArg3))
     {
@@ -4126,7 +4112,7 @@ void sub_00000001403CBE60(void* pArg1, void* pArg2, void* pArg3)
             do
             {
 #line 743 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                 sub_00000001403DFA00((Object_1403DFA00*)pArg1, 16, sub_00000001403E0FC0((Object_1403E0FC0*)pArg2));
             } while (false);
             do
@@ -4155,7 +4141,7 @@ void sub_00000001403CBE60(void* pArg1, void* pArg2, void* pArg3)
                 do
                 {
 #line 750 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                    D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                    BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                     sub_00000001403DFA00((Object_1403DFA00*)pArg1, 16, sub_00000001403E0FC0((Object_1403E0FC0*)pArg2));
                 } while (false);
                 do
@@ -4179,7 +4165,7 @@ void sub_00000001403CBE60(void* pArg1, void* pArg2, void* pArg3)
                 do
                 {
 #line 756 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                    D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                    BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                     sub_00000001403DFA00((Object_1403DFA00*)pArg1, 4, sub_00000001403E0FC0((Object_1403E0FC0*)pArg2));
                 } while (false);
                 do
@@ -4214,7 +4200,7 @@ void sub_00000001403CBE60(void* pArg1, void* pArg2, void* pArg3)
                 do
                 {
 #line 765 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                    D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                    BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                     sub_00000001403DFA00((Object_1403DFA00*)pArg1, 5, sub_00000001403E0FC0((Object_1403E0FC0*)pArg2));
                 } while (false);
                 do
@@ -4273,7 +4259,7 @@ void sub_00000001403CBE60(void* pArg1, void* pArg2, void* pArg3)
                     do
                     {
 #line 787 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                        D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                        BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                         sub_00000001403DFA00((Object_1403DFA00*)pArg1, 16, sub_00000001403E0FC0((Object_1403E0FC0*)pArg2));
                     } while (false);
                     do
@@ -4292,7 +4278,7 @@ void sub_00000001403CBE60(void* pArg1, void* pArg2, void* pArg3)
                 do
                 {
 #line 790 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                    D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                    BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                     sub_00000001403DFA00((Object_1403DFA00*)pArg1, 6, sub_00000001403E0FC0((Object_1403E0FC0*)pArg2));
                 } while (false);
                 do
@@ -4315,7 +4301,7 @@ void sub_00000001403CBE60(void* pArg1, void* pArg2, void* pArg3)
                     do
                     {
 #line 796 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                        D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                        BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                         sub_00000001403DFA00((Object_1403DFA00*)pArg1, 16, sub_00000001403E0FC0((Object_1403E0FC0*)pArg2));
                     } while (false);
                     do
@@ -4346,7 +4332,7 @@ void* sub_00000001403CC5E0(Object_1403CC5E0_1* pArg1, const D2Rect16Strc* pArg2)
     if (sub_00000001403D5A90(&pArg1->t50))
     {
 #line 2265 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-        D2_ASSERT_TEXT(sub_00000001403DC2D0(&pArg1->n20) == (void*)16, "stack_.GetSize() == sizeof(ValueType)");
+        BC_ASSERT_TEXT(sub_00000001403DC2D0(&pArg1->n20) == (void*)16, "stack_.GetSize() == sizeof(ValueType)");
         void* pLocal4 = &pArg1->n20;
         sub_00000001403D5300(pArg1, sub_00000001403CDF90(pLocal4, (void*)1));
     }
@@ -4363,7 +4349,7 @@ void sub_00000001403CC7A0(Object_1403CC7A0_2* pArg1, void* pArg2, void* pArg3, u
     sub_00000001403D3880((Object_1403D3880*)(&tLocal1), (Object_1403D3880_2*)pArg2);
     void* pLocal2 = &tLocal1;
 #line 961 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-    D2_ASSERT_TEXT(Peek_1403DDA60((Object_1403DDA60_1*)pLocal2) == 34, "s.Peek() == '\\\"'");
+    BC_ASSERT_TEXT(Peek_1403DDA60((Object_1403DDA60_1*)pLocal2) == 34, "s.Peek() == '\\\"'");
     sub_00000001403E0F20((bool**)pLocal2);
     unsigned char nLocal3 = 0;
     if (false)
@@ -4380,7 +4366,7 @@ void sub_00000001403CC7A0(Object_1403CC7A0_2* pArg1, void* pArg2, void* pArg3, u
         } while (false);
         unsigned long long nLocal5 = (unsigned long long)((char*)((void*(*)(void*, void*))sub_00000001403DEB80)(pLocal2, pLocal4) - 1);
 #line 970 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-        D2_ASSERT_TEXT(nLocal5 <= 0xFFFFFFFFLL, "length <= 0xFFFFFFFF");
+        BC_ASSERT_TEXT(nLocal5 <= 0xFFFFFFFFLL, "length <= 0xFFFFFFFF");
         void* pLocal6 = pLocal4;
         nLocal3 = nArg4 ? (unsigned char)sub_00000001403DCD60(pArg3, pLocal6, *(int*)((char*)&nLocal5 + 0), 0) : (unsigned char)sub_00000001403DFF90(pArg3, pLocal6, *(int*)((char*)&nLocal5 + 0), 0);
     }
@@ -4408,7 +4394,7 @@ void sub_00000001403CC7A0(Object_1403CC7A0_2* pArg1, void* pArg2, void* pArg3, u
             do
             {
 #line 983 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                 sub_00000001403DFA00((Object_1403DFA00*)pArg1, 16, sub_00000001403E0FC0((Object_1403E0FC0*)pLocal2));
             } while (false);
             do
@@ -4466,7 +4452,7 @@ void sub_00000001403CCB60(void* pArg1, void* pArg2, void* pArg3)
                                 do
                                 {
 #line 1023 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                                    D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                                    BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                                     sub_00000001403DFA00((Object_1403DFA00*)pArg1, 9, pLocal2);
                                 } while (false);
                                 do
@@ -4493,7 +4479,7 @@ void sub_00000001403CCB60(void* pArg1, void* pArg2, void* pArg3)
                                 do
                                 {
 #line 1027 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                                    D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                                    BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                                     sub_00000001403DFA00((Object_1403DFA00*)pArg1, 9, pLocal2);
                                 } while (false);
                                 do
@@ -4516,7 +4502,7 @@ void sub_00000001403CCB60(void* pArg1, void* pArg2, void* pArg3)
                         do
                         {
 #line 1033 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                            D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                            BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                             sub_00000001403DFA00((Object_1403DFA00*)pArg1, 10, pLocal2);
                         } while (false);
                         do
@@ -4549,7 +4535,7 @@ void sub_00000001403CCB60(void* pArg1, void* pArg2, void* pArg3)
                             do
                             {
 #line 1042 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                                D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                                BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                                 sub_00000001403DFA00((Object_1403DFA00*)pArg1, 11, sub_00000001403E0FC0((Object_1403E0FC0*)pArg2));
                             } while (false);
                             do
@@ -4568,7 +4554,7 @@ void sub_00000001403CCB60(void* pArg1, void* pArg2, void* pArg3)
                             do
                             {
 #line 1044 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                                D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                                BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                                 sub_00000001403DFA00((Object_1403DFA00*)pArg1, 12, sub_00000001403E0FC0((Object_1403E0FC0*)pArg2));
                             } while (false);
                             do
@@ -4591,7 +4577,7 @@ void sub_00000001403CCB60(void* pArg1, void* pArg2, void* pArg3)
                             do
                             {
 #line 1051 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                                D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                                BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                                 sub_00000001403DFA00((Object_1403DFA00*)pArg1, 12, pLocal6);
                             } while (false);
                             do
@@ -4613,7 +4599,7 @@ void sub_00000001403CCB60(void* pArg1, void* pArg2, void* pArg3)
 void ParseTrue_1403CD8A0(void* pArg1, void* pArg2, void* pArg3)
 {
 #line 868 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-    D2_ASSERT_TEXT(Peek_1403DDA60((Object_1403DDA60_1*)pArg2) == 116, "is.Peek() == 't'");
+    BC_ASSERT_TEXT(Peek_1403DDA60((Object_1403DDA60_1*)pArg2) == 116, "is.Peek() == 't'");
     sub_00000001403E0F20((bool**)pArg2);
     if (sub_00000001403C76D0(pArg2, 114) && sub_00000001403C76D0(pArg2, 117) && sub_00000001403C76D0(pArg2, 101))
     {
@@ -4624,7 +4610,7 @@ void ParseTrue_1403CD8A0(void* pArg1, void* pArg2, void* pArg3)
                 do
                 {
 #line 873 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                    D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                    BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                     sub_00000001403DFA00((Object_1403DFA00*)pArg1, 16, sub_00000001403E0FC0((Object_1403E0FC0*)pArg2));
                 } while (false);
                 do
@@ -4643,7 +4629,7 @@ void ParseTrue_1403CD8A0(void* pArg1, void* pArg2, void* pArg3)
         do
         {
 #line 876 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-            D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+            BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
             sub_00000001403DFA00((Object_1403DFA00*)pArg1, 3, sub_00000001403E0FC0((Object_1403E0FC0*)pArg2));
         } while (false);
         do
@@ -4660,7 +4646,7 @@ void ParseTrue_1403CD8A0(void* pArg1, void* pArg2, void* pArg3)
 void* sub_00000001403CDC90(Object_1403CDC90* pArg1, unsigned long long nArg2)
 {
 #line 139 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\stack.h"
-    D2_ASSERT_TEXT(sub_00000001403DC2A0((Object_1403DC2A0*)pArg1) >= (void*)nArg2, "GetSize() >= count * sizeof(T)");
+    BC_ASSERT_TEXT(sub_00000001403DC2A0((Object_1403DC2A0*)pArg1) >= (void*)nArg2, "GetSize() >= count * sizeof(T)");
     pArg1->p18 = (char*)pArg1->p18 - nArg2;
     return pArg1->p18;
 }
@@ -4669,7 +4655,7 @@ void* sub_00000001403CDC90(Object_1403CDC90* pArg1, unsigned long long nArg2)
 void* sub_00000001403CDDB0(Object_1403CDDB0* pArg1, void* pArg2)
 {
 #line 139 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\stack.h"
-    D2_ASSERT_TEXT(sub_00000001403DC2D0(pArg1) >= (void*)((long long)pArg2 << 2), "GetSize() >= count * sizeof(T)");
+    BC_ASSERT_TEXT(sub_00000001403DC2D0(pArg1) >= (void*)((long long)pArg2 << 2), "GetSize() >= count * sizeof(T)");
     pArg1->p18 = (char*)pArg1->p18 - ((long long)pArg2 << 2);
     return pArg1->p18;
 }
@@ -4678,7 +4664,7 @@ void* sub_00000001403CDDB0(Object_1403CDDB0* pArg1, void* pArg2)
 void* sub_00000001403CDE50(Object_1403CDE50* pArg1, void* pArg2)
 {
 #line 139 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\stack.h"
-    D2_ASSERT_TEXT(sub_00000001403DC2D0(pArg1) >= (void*)((long long)pArg2 * 32), "GetSize() >= count * sizeof(T)");
+    BC_ASSERT_TEXT(sub_00000001403DC2D0(pArg1) >= (void*)((long long)pArg2 * 32), "GetSize() >= count * sizeof(T)");
     pArg1->p18 = (char*)pArg1->p18 - (long long)pArg2 * 32;
     return pArg1->p18;
 }
@@ -4687,7 +4673,7 @@ void* sub_00000001403CDE50(Object_1403CDE50* pArg1, void* pArg2)
 void* sub_00000001403CDEF0(Object_1403CDEF0* pArg1, void* pArg2)
 {
 #line 139 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\stack.h"
-    D2_ASSERT_TEXT(sub_00000001403DC2A0((Object_1403DC2A0*)pArg1) >= (void*)((long long)pArg2 * 16), "GetSize() >= count * sizeof(T)");
+    BC_ASSERT_TEXT(sub_00000001403DC2A0((Object_1403DC2A0*)pArg1) >= (void*)((long long)pArg2 * 16), "GetSize() >= count * sizeof(T)");
     pArg1->p18 = (char*)pArg1->p18 - (long long)pArg2 * 16;
     return pArg1->p18;
 }
@@ -4703,9 +4689,9 @@ void sub_00000001403CE070(Entry_1403C74E0* pFirst, Entry_1403C74E0* pLast)
 void* sub_00000001403CE420(Object_1403CE420* pArg1, unsigned long long nArg2)
 {
 #line 130 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\stack.h"
-    D2_ASSERT_TEXT(pArg1->p18, "stackTop_");
+    BC_ASSERT_TEXT(pArg1->p18, "stackTop_");
 #line 131 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\stack.h"
-    D2_ASSERT_TEXT((long long)(nArg2 * 16) <= (long long)((char*)pArg1->p20 - (char*)pArg1->p18), "static_cast<std::ptrdiff_t>(sizeof(T) * count) <= (stackEnd_ - stackTop_)");
+    BC_ASSERT_TEXT((long long)(nArg2 * 16) <= (long long)((char*)pArg1->p20 - (char*)pArg1->p18), "static_cast<std::ptrdiff_t>(sizeof(T) * count) <= (stackEnd_ - stackTop_)");
     void* pLocal1 = pArg1->p18;
     pArg1->p18 = (Object_1403CE420_1*)pArg1->p18 + (nArg2);
     return pLocal1;
@@ -4858,7 +4844,7 @@ void sub_00000001403CED00(void* pArg1, void* pArg2)
                             do
                             {
 #line 717 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                                D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                                BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                                 sub_00000001403DFA00((Object_1403DFA00*)pArg1, 17, sub_00000001403E0FC0((Object_1403E0FC0*)pArg2));
                             } while (false);
                             do
@@ -4901,7 +4887,7 @@ void sub_00000001403CED00(void* pArg1, void* pArg2)
                         do
                         {
 #line 729 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                            D2_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
+                            BC_ASSERT_TEXT(!sub_00000001403DC680(pArg1), "!HasParseError()");
                             sub_00000001403DFA00((Object_1403DFA00*)pArg1, 17, sub_00000001403E0FC0((Object_1403E0FC0*)pArg2));
                         } while (false);
                         do
@@ -4930,7 +4916,7 @@ void* sub_00000001403CEF70(void* pArg1, void* pArg2, void* pArg3)
 void* sub_00000001403CEFB0(Object_1403CEFB0* pArg1)
 {
 #line 146 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\stack.h"
-    D2_ASSERT_TEXT(sub_00000001403DC2D0(pArg1) >= (void*)4, "GetSize() >= sizeof(T)");
+    BC_ASSERT_TEXT(sub_00000001403DC2D0(pArg1) >= (void*)4, "GetSize() >= sizeof(T)");
     return (char*)pArg1->p18 - 4;
 }
 
@@ -4938,7 +4924,7 @@ void* sub_00000001403CEFB0(Object_1403CEFB0* pArg1)
 void* sub_00000001403CF020(Object_1403CF020* pArg1)
 {
 #line 146 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\stack.h"
-    D2_ASSERT_TEXT(sub_00000001403DC2A0((Object_1403DC2A0*)pArg1) >= (void*)16, "GetSize() >= sizeof(T)");
+    BC_ASSERT_TEXT(sub_00000001403DC2A0((Object_1403DC2A0*)pArg1) >= (void*)16, "GetSize() >= sizeof(T)");
     return (char*)pArg1->p18 - 16;
 }
 
@@ -4988,7 +4974,7 @@ int sub_00000001403CF1C0(Object_1403DFA00* pArg1, int nArg2, int token, int dst,
             do
             {
 #line 2020 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                D2_ASSERT_TEXT(!sub_00000001403DC680(((Object_1403DFA00_inCF1C0*)pArg1)), "!HasParseError()");
+                BC_ASSERT_TEXT(!sub_00000001403DC680(((Object_1403DFA00_inCF1C0*)pArg1)), "!HasParseError()");
                 sub_00000001403DFA00((Object_1403DFA00*)((Object_1403DFA00_inCF1C0*)pArg1), 16, sub_00000001403E0FC0(pArg5));
             } while (0);
             return 1;
@@ -5006,7 +4992,7 @@ int sub_00000001403CF1C0(Object_1403DFA00* pArg1, int nArg2, int token, int dst,
             return dst;
     case 13:
 #line 2037 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-        D2_ASSERT(token == ColonToken);
+        BC_ASSERT(token == ColonToken);
         sub_00000001403E0F20((bool**)pArg5);
         return dst;
     case 5:
@@ -5031,7 +5017,7 @@ int sub_00000001403CF1C0(Object_1403DFA00* pArg1, int nArg2, int token, int dst,
             do
             {
 #line 2068 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                D2_ASSERT_TEXT(!sub_00000001403DC680(((Object_1403DFA00_inCF1C0*)pArg1)), "!HasParseError()");
+                BC_ASSERT_TEXT(!sub_00000001403DC680(((Object_1403DFA00_inCF1C0*)pArg1)), "!HasParseError()");
                 sub_00000001403DFA00((Object_1403DFA00*)((Object_1403DFA00_inCF1C0*)pArg1), 4, sub_00000001403E0FC0(pArg5));
             } while (0);
             return 1;
@@ -5050,7 +5036,7 @@ int sub_00000001403CF1C0(Object_1403DFA00* pArg1, int nArg2, int token, int dst,
             do
             {
 #line 2085 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                D2_ASSERT_TEXT(!sub_00000001403DC680(((Object_1403DFA00_inCF1C0*)pArg1)), "!HasParseError()");
+                BC_ASSERT_TEXT(!sub_00000001403DC680(((Object_1403DFA00_inCF1C0*)pArg1)), "!HasParseError()");
                 sub_00000001403DFA00((Object_1403DFA00*)((Object_1403DFA00_inCF1C0*)pArg1), 16, sub_00000001403E0FC0(pArg5));
             } while (0);
             return 1;
@@ -5066,7 +5052,7 @@ int sub_00000001403CF1C0(Object_1403DFA00* pArg1, int nArg2, int token, int dst,
             do
             {
 #line 2098 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                D2_ASSERT_TEXT(!sub_00000001403DC680(((Object_1403DFA00_inCF1C0*)pArg1)), "!HasParseError()");
+                BC_ASSERT_TEXT(!sub_00000001403DC680(((Object_1403DFA00_inCF1C0*)pArg1)), "!HasParseError()");
                 sub_00000001403DFA00((Object_1403DFA00*)((Object_1403DFA00_inCF1C0*)pArg1), 3, sub_00000001403E0FC0(pArg5));
             } while (0);
             return 1;
@@ -5085,7 +5071,7 @@ int sub_00000001403CF1C0(Object_1403DFA00* pArg1, int nArg2, int token, int dst,
             do
             {
 #line 2115 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                D2_ASSERT_TEXT(!sub_00000001403DC680(((Object_1403DFA00_inCF1C0*)pArg1)), "!HasParseError()");
+                BC_ASSERT_TEXT(!sub_00000001403DC680(((Object_1403DFA00_inCF1C0*)pArg1)), "!HasParseError()");
                 sub_00000001403DFA00((Object_1403DFA00*)((Object_1403DFA00_inCF1C0*)pArg1), 16, sub_00000001403E0FC0(pArg5));
             } while (0);
             return 1;
@@ -5095,7 +5081,7 @@ int sub_00000001403CF1C0(Object_1403DFA00* pArg1, int nArg2, int token, int dst,
         return nLocal8;
     }
 #line 2135 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-    D2_ASSERT(dst == IterativeParsingValueState);
+    BC_ASSERT(dst == IterativeParsingValueState);
     ((Reader_14047FDE0*)((Object_1403DFA00_inCF1C0*)pArg1))->sub_00000001403CDAB0((Cursor_140479FA0**)pArg5, pArg6);
     if (sub_00000001403DC680(((Object_1403DFA00_inCF1C0*)pArg1)))
         return 1;
@@ -5606,7 +5592,7 @@ void* sub_00000001403D3060(Object_1403D3060* pArg1, void* str, int len)
     pArg1->p00 = str ? str : g_0000000145BDAF3B;
     pArg1->n08 = len;
 #line 322 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT(str != 0 || len == 0u);
+    BC_ASSERT(str != 0 || len == 0u);
     return pArg1;
 }
 
@@ -5708,7 +5694,7 @@ void* sub_00000001403D42B0(Object_1403D42B0* pArg1, Object_1403D42B0_2* pArg2, O
 {
     pArg1->pD00 = (void*)1;
 #line 41 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\biginteger.h"
-    D2_ASSERT(length > 0);
+    BC_ASSERT(length > 0);
     pArg1->ap00[0] = nullptr;
     long long nLocal1 = 0;
     void* pLocal2 = (void*)19;
@@ -6176,7 +6162,7 @@ void* sub_00000001403D8FC0(Object_1403D8FC0* pArg1, unsigned long long nArg2)
     unsigned long long nLocal1 = nArg2 / 64;
     void* pLocal2 = (void*)(nArg2 % 64);
 #line 133 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\biginteger.h"
-    D2_ASSERT_TEXT((unsigned long long)(pArg1->nD00 + nLocal1) <= 416, "count_ + offset <= kCapacity");
+    BC_ASSERT_TEXT((unsigned long long)(pArg1->nD00 + nLocal1) <= 416, "count_ + offset <= kCapacity");
     if (!pLocal2)
     {
         memcpy(&((Object_1403D8FC0_1*)((void**)pArg1 + (nLocal1)))->n00, &pArg1->n00, pArg1->nD00 << 3);
@@ -6256,9 +6242,9 @@ unsigned char sub_00000001403D9620(Object_1403D9620* pArg1, Object_1403D9620_2* 
 void* sub_00000001403D9740(Object_14035E5A0* pArg1, Object_14035E5E0* pArg2, Object_1403DEC20* pArg3, void* pArg4)
 {
 #line 1288 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT_TEXT(sub_000000014035E5A0(pArg1), "IsObject()");
+    BC_ASSERT_TEXT(sub_000000014035E5A0(pArg1), "IsObject()");
 #line 1289 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT_TEXT(sub_000000014035E5E0(pArg2), "name.IsString()");
+    BC_ASSERT_TEXT(sub_000000014035E5E0(pArg2), "name.IsString()");
     Object_14035E5A0* pLocal1 = pArg1;
     if (pLocal1->n00 >= pLocal1->n04)
     {
@@ -6313,7 +6299,7 @@ void* sub_00000001403D9BA0(void* pArg1, void* pArg2, void* pArg3)
 void* sub_00000001403D9C60(Object_1403DC950* pArg1)
 {
 #line 1597 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT_TEXT(sub_00000001403DC950(pArg1), "IsArray()");
+    BC_ASSERT_TEXT(sub_00000001403DC950(pArg1), "IsArray()");
     return sub_000000014035DCE0((Object_14035DCE0*)pArg1);
 }
 
@@ -6485,7 +6471,7 @@ bool sub_00000001403DA850(Object_1403DA3E0* pArg1, Object_1403DA3E0_1* pArg2, Ob
 {
     int cmp = sub_00000001403DA3E0((Object_1403DA3E0*)((Object_1403DA3E0_inDA850*)pArg1), (Object_1403DA3E0_1*)((Object_1403DA3E0_1_inDA850*)pArg2));
 #line 188 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\biginteger.h"
-    D2_ASSERT(cmp != 0);
+    BC_ASSERT(cmp != 0);
     Object_1403DA3E0_inDA850* pLocal1;
     Object_1403DA3E0_1_inDA850* pLocal2;
     bool bLocal3;
@@ -6552,7 +6538,7 @@ bool sub_00000001403DB1D0(Object_1403DB1D0* pArg1)
 void* sub_00000001403DB270(Object_1403DB270_1* pArg1)
 {
 #line 1600 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT_TEXT(sub_00000001403DC950((Object_1403DC950*)pArg1), "IsArray()");
+    BC_ASSERT_TEXT(sub_00000001403DC950((Object_1403DC950*)pArg1), "IsArray()");
     return (Object_1403DB270*)sub_000000014035DCE0((Object_14035DCE0*)pArg1) + pArg1->n00;
 }
 
@@ -6571,9 +6557,9 @@ bool sub_00000001403DB310(Object_1403DB310* pArg1, unsigned int nArg2)
 bool sub_00000001403DB3B0(Object_1403DB3B0* pArg1, int nArg2)
 {
 #line 165 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\prettywriter.h"
-    D2_ASSERT_TEXT(sub_00000001403DC2A0((Object_1403DC2A0*)(&pArg1->n08)) >= (void*)16, "Base::level_stack_.GetSize() >= sizeof(typename Base::Level)");
+    BC_ASSERT_TEXT(sub_00000001403DC2A0((Object_1403DC2A0*)(&pArg1->n08)) >= (void*)16, "Base::level_stack_.GetSize() >= sizeof(typename Base::Level)");
 #line 166 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\prettywriter.h"
-    D2_ASSERT_TEXT(((Object_1403DB3B0_1*)sub_00000001403CF020((Object_1403CF020*)(&pArg1->n08)))->n08, "Base::level_stack_.template Top<typename Base::Level>()->inArray");
+    BC_ASSERT_TEXT(((Object_1403DB3B0_1*)sub_00000001403CF020((Object_1403CF020*)(&pArg1->n08)))->n08, "Base::level_stack_.template Top<typename Base::Level>()->inArray");
     void* pLocal1 = &pArg1->n08;
     bool bLocal2 = !*(void**)sub_00000001403CDEF0((Object_1403CDEF0*)pLocal1, (void*)1);
     if (!bLocal2 && !(pArg1->n48 & 1))
@@ -6584,7 +6570,7 @@ bool sub_00000001403DB3B0(Object_1403DB3B0* pArg1, int nArg2)
     }
     bool ret = sub_00000001403DB850((Object_1403DB850*)pArg1, sub_00000001403E1880((void**)pArg1));
 #line 175 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\prettywriter.h"
-    D2_ASSERT(ret == true);
+    BC_ASSERT(ret == true);
     if (sub_00000001403DB1D0((Object_1403DB1D0*)(&pArg1->n08)))
         sub_00000001403DB9A0(pArg1);
     return true;
@@ -6594,11 +6580,11 @@ bool sub_00000001403DB3B0(Object_1403DB3B0* pArg1, int nArg2)
 bool sub_00000001403DB630(Object_1403DB630* pArg1, int nArg2)
 {
 #line 139 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\prettywriter.h"
-    D2_ASSERT_TEXT(sub_00000001403DC2A0((Object_1403DC2A0*)(&pArg1->n08)) >= (void*)16, "Base::level_stack_.GetSize() >= sizeof(typename Base::Level)");
+    BC_ASSERT_TEXT(sub_00000001403DC2A0((Object_1403DC2A0*)(&pArg1->n08)) >= (void*)16, "Base::level_stack_.GetSize() >= sizeof(typename Base::Level)");
 #line 140 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\prettywriter.h"
-    D2_ASSERT_TEXT(!((Object_1403DB630_1*)sub_00000001403CF020((Object_1403CF020*)(&pArg1->n08)))->n08, "!Base::level_stack_.template Top<typename Base::Level>()->inArray");
+    BC_ASSERT_TEXT(!((Object_1403DB630_1*)sub_00000001403CF020((Object_1403CF020*)(&pArg1->n08)))->n08, "!Base::level_stack_.template Top<typename Base::Level>()->inArray");
 #line 141 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\prettywriter.h"
-    D2_ASSERT_TEXT(!(*(unsigned long long*)sub_00000001403CF020((Object_1403CF020*)(&pArg1->n08)) % 2), "0 == Base::level_stack_.template Top<typename Base::Level>()->valueCount % 2");
+    BC_ASSERT_TEXT(!(*(unsigned long long*)sub_00000001403CF020((Object_1403CF020*)(&pArg1->n08)) % 2), "0 == Base::level_stack_.template Top<typename Base::Level>()->valueCount % 2");
     void* pLocal1 = &pArg1->n08;
     bool bLocal2 = !*(void**)sub_00000001403CDEF0((Object_1403CDEF0*)pLocal1, (void*)1);
     if (!bLocal2)
@@ -6609,7 +6595,7 @@ bool sub_00000001403DB630(Object_1403DB630* pArg1, int nArg2)
     }
     bool ret = sub_00000001403DB850((Object_1403DB850*)pArg1, sub_00000001403E18C0((void**)pArg1));
 #line 151 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\prettywriter.h"
-    D2_ASSERT(ret == true);
+    BC_ASSERT(ret == true);
     if (sub_00000001403DB1D0((Object_1403DB1D0*)(&pArg1->n08)))
         sub_00000001403DB9A0(pArg1);
     return true;
@@ -6662,7 +6648,7 @@ double sub_00000001403DB910(double fArg1, int nArg2)
 void* sub_00000001403DBAB0(Object_1403DBAB0* pArg1)
 {
 #line 2413 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT_TEXT(pArg1->p10, "allocator_");
+    BC_ASSERT_TEXT(pArg1->p10, "allocator_");
     return pArg1->p10;
 }
 
@@ -6670,7 +6656,7 @@ void* sub_00000001403DBAB0(Object_1403DBAB0* pArg1)
 void* sub_00000001403DBB70(Object_1403DC950* pArg1, void* pArg2)
 {
 #line 1730 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT_TEXT(sub_00000001403DC950(pArg1), "IsArray()");
+    BC_ASSERT_TEXT(sub_00000001403DC950(pArg1), "IsArray()");
     sub_00000001403D2F70(pArg2, pArg1);
     return pArg2;
 }
@@ -6679,7 +6665,7 @@ void* sub_00000001403DBB70(Object_1403DC950* pArg1, void* pArg2)
 void* sub_00000001403DBBF0(void* pArg1, int nArg2, int* pArg3)
 {
 #line 253 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\diyfp.h"
-    D2_ASSERT_TEXT(nArg2 >= -348, "exp >= -348");
+    BC_ASSERT_TEXT(nArg2 >= -348, "exp >= -348");
     unsigned int nLocal1 = (unsigned int)(nArg2 + 348) / 8;
     *pArg3 = nLocal1 * 8 - 348;
     sub_00000001403DBD70(pArg1, nLocal1);
@@ -6703,7 +6689,7 @@ void* sub_00000001403DBCA0(void* pArg1, int nArg2, int* pArg3)
 void* sub_00000001403DBD70(void* pArg1, unsigned long long nArg2)
 {
 #line 234 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\diyfp.h"
-    D2_ASSERT_TEXT(nArg2 < 87, "index < 87");
+    BC_ASSERT_TEXT(nArg2 < 87, "index < 87");
     sub_00000001403D45D0((Object_1403D45D0*)pArg1, (void*)((long long*)g_0000000145BD9940)[nArg2], (short)((unsigned short*)g_0000000145BD9C90)[nArg2]);
     return pArg1;
 }
@@ -7000,7 +6986,7 @@ void* sub_00000001403DD070(Object_1403DD070_1* pArg1, Object_1403DD070* pArg2)
 void* sub_00000001403DD210(Object_14035E5A0* pArg1, unsigned int nArg2, void* pArg3)
 {
 #line 1179 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT_TEXT(sub_000000014035E5A0(pArg1), "IsObject()");
+    BC_ASSERT_TEXT(sub_000000014035E5A0(pArg1), "IsObject()");
     if (nArg2 > pArg1->n04)
     {
         long long nLocal1 = (unsigned long long)pArg1->n04 * 32;
@@ -7044,7 +7030,7 @@ void* sub_00000001403DD460(void* pArg1, unsigned int nArg2)
 double sub_00000001403DD520(Object_1403DD520** pArg1)
 {
 #line 33 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\ieee754.h"
-    D2_ASSERT_TEXT(!sub_00000001403DFCA0((Object_1403DFCA0*)pArg1), "!Sign()");
+    BC_ASSERT_TEXT(!sub_00000001403DFCA0((Object_1403DFCA0*)pArg1), "!Sign()");
     void* pLocal1;
     return sub_00000001403E1440((double*)sub_00000001403D4640(&pLocal1, &(*pArg1)->n01));
 }
@@ -7053,7 +7039,7 @@ double sub_00000001403DD520(Object_1403DD520** pArg1)
 void* sub_00000001403DD5A0(Object_1403DD5A0* pArg1, void* pArg2)
 {
 #line 103 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\diyfp.h"
-    D2_ASSERT_TEXT(pArg1->n00, "f != 0");
+    BC_ASSERT_TEXT(pArg1->n00, "f != 0");
     int nLocal1;
     _BitScanReverse64((unsigned long*)(&nLocal1), pArg1->n00);
     sub_00000001403D45D0((Object_1403D45D0*)pArg2, (void*)(pArg1->n00 << 63 - nLocal1), pArg1->n08 - (63 - nLocal1));
@@ -7110,7 +7096,7 @@ void* sub_00000001403DD990(char* pArg1, char* pArg2)
     for (char* pLocal2 = pArg1; pLocal2 != pArg2; ++pLocal2)
     {
 #line 242 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\biginteger.h"
-        D2_ASSERT_TEXT(*pLocal2 >= 48 && *pLocal2 <= 57, "*p >= '0' && *p <= '9'");
+        BC_ASSERT_TEXT(*pLocal2 >= 48 && *pLocal2 <= 57, "*p >= '0' && *p <= '9'");
         nLocal1 = nLocal1 * 10 + (unsigned long long)(unsigned int)(*pLocal2 - 48);
     }
     return (void*)nLocal1;
@@ -7186,7 +7172,7 @@ void sub_00000001403DDDE0(void* pArg1, void* pArg2, void* pArg3)
 double sub_00000001403DDEF0(int n)
 {
 #line 48 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\pow10.h"
-    D2_ASSERT(n >= 0 && n <= 308);
+    BC_ASSERT(n >= 0 && n <= 308);
     return g_0000000145BD9DA0[n];
 }
 
@@ -7307,12 +7293,12 @@ void sub_00000001403DE4E0(Object_1403DE4E0* pArg1, int nArg2)
                 sub_00000001403E1AD0((Object_1403E1AD0*)pArg1);
         }
 #line 243 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\prettywriter.h"
-        D2_ASSERT_TEXT(pLocal1->n08 || pLocal1->n00 % 2 || nArg2 == 5, "type == kStringType");
+        BC_ASSERT_TEXT(pLocal1->n08 || pLocal1->n00 % 2 || nArg2 == 5, "type == kStringType");
         ++pLocal1->n00;
         return;
     }
 #line 247 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\prettywriter.h"
-    D2_ASSERT_TEXT(!pArg1->n3C, "!Base::hasRoot_");
+    BC_ASSERT_TEXT(!pArg1->n3C, "!Base::hasRoot_");
     pArg1->n3C = 1;
 }
 
@@ -7320,7 +7306,7 @@ void sub_00000001403DE4E0(Object_1403DE4E0* pArg1, int nArg2)
 void* sub_00000001403DE840(Object_1403DC950* pArg1, Object_1403DEC20* pArg2, void* pArg3)
 {
 #line 1634 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT_TEXT(sub_00000001403DC950((Object_1403DC950*)((Object_1403DC950_inDE840*)pArg1)), "IsArray()");
+    BC_ASSERT_TEXT(sub_00000001403DC950((Object_1403DC950*)((Object_1403DC950_inDE840*)pArg1)), "IsArray()");
     if (((Object_1403DC950_inDE840*)pArg1)->n00 >= ((Object_1403DC950_inDE840*)pArg1)->n04)
     {
         sub_00000001403DF380((Object_1403DC950*)((Object_1403DC950_inDE840*)pArg1), ((Object_1403DC950_inDE840*)pArg1)->n04 == 0 ? 16 : (((Object_1403DC950_inDE840*)pArg1)->n04 + 1) / 2 + ((Object_1403DC950_inDE840*)pArg1)->n04, pArg3);
@@ -7344,7 +7330,7 @@ void sub_00000001403DEA40(void* pArg1, unsigned char nArg2)
 void sub_00000001403DEA80(void* pArg1, unsigned char nArg2)
 {
 #line 164 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\stream.h"
-    D2_ASSERT(false);
+    BC_ASSERT(false);
 }
 
 // 0x00000001403DEAD0
@@ -7359,7 +7345,7 @@ void sub_00000001403DEAD0(Object_1403DEAD0* pArg1, unsigned char nArg2)
 int sub_00000001403DEB80(void* pArg1, void* pArg2)
 {
 #line 166 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\stream.h"
-    D2_ASSERT(false);
+    BC_ASSERT(false);
     return 0;
 }
 
@@ -7504,7 +7490,7 @@ void* sub_00000001403DF2E0(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
 void* sub_00000001403DF380(Object_1403DC950* pArg1, unsigned int nArg2, void* pArg3)
 {
 #line 1615 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT_TEXT(sub_00000001403DC950((Object_1403DC950*)((Object_1403DC950_inDF380*)pArg1)), "IsArray()");
+    BC_ASSERT_TEXT(sub_00000001403DC950((Object_1403DC950*)((Object_1403DC950_inDF380*)pArg1)), "IsArray()");
     if (nArg2 > ((Object_1403DC950_inDF380*)pArg1)->n04)
     {
         long long nLocal1 = (unsigned long long)((Object_1403DC950_inDF380*)pArg1)->n04 * 16;
@@ -7695,7 +7681,7 @@ bool sub_00000001403DFF10(Object_1403DFF10* pArg1)
 bool sub_00000001403E0090(void* pArg1, void* str, int nArg3, unsigned char nArg4)
 {
 #line 111 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\prettywriter.h"
-    D2_ASSERT(str != 0);
+    BC_ASSERT(str != 0);
     sub_00000001403DE4E0((Object_1403DE4E0*)pArg1, 5);
     return sub_00000001403DB850((Object_1403DB850*)pArg1, sub_00000001403E2090((StringBuffer**)pArg1, str, nArg3));
 }
@@ -7704,7 +7690,7 @@ bool sub_00000001403E0090(void* pArg1, void* str, int nArg3, unsigned char nArg4
 void sub_00000001403E0130(double dArg1, Object_1403D42B0_2* pArg2, int dLen, int nArg4)
 {
 #line 209 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\strtod.h"
-    D2_ASSERT(dLen >= 0);
+    BC_ASSERT(dLen >= 0);
     Object_1403D42B0_inE0130 tLocal1;
     sub_00000001403D42B0((Object_1403D42B0*)(&tLocal1), pArg2, (Object_1403D42B0_1*)(unsigned long long)(unsigned int)dLen);
     void* pLocal2;
@@ -7777,7 +7763,7 @@ bool sub_00000001403E02A0(const char* decimals, int dLen, int dExp, double* resu
         };
         int adjustment = dExp - actualExp;
 #line 168 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\strtod.h"
-        D2_ASSERT_TEXT(adjustment >= 1 && adjustment < 8, "adjustment >= 1 && adjustment < 8");
+        BC_ASSERT(adjustment >= 1 && adjustment < 8);
         v = v.sub_00000001403D5BA0(kPow10[adjustment - 1]);
         if (dLen + adjustment > 19)
             error += kUlp / 2;
@@ -7841,27 +7827,27 @@ unsigned char sub_00000001403E0A20(double dArg1, int nArg2, double* pArg3)
 double sub_00000001403E0AD0(double fArg1, int nArg2, unsigned long long nArg3, unsigned long long nArg4, unsigned long long nArg5, int nArg6)
 {
 #line 227 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\strtod.h"
-    D2_ASSERT_TEXT(fArg1 >= 0.0, "d >= 0.0");
+    BC_ASSERT_TEXT(fArg1 >= 0.0, "d >= 0.0");
 #line 228 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\strtod.h"
-    D2_ASSERT_TEXT(nArg4 >= 1, "length >= 1");
+    BC_ASSERT_TEXT(nArg4 >= 1, "length >= 1");
     double fLocal1 = 0.0f;
     if (sub_00000001403E0A20(fArg1, nArg2, &fLocal1))
     {
         return fLocal1;
     }
 #line 234 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\strtod.h"
-    D2_ASSERT_TEXT(nArg4 <= 0x7FFFFFFF, "length <= INT_MAX");
+    BC_ASSERT_TEXT(nArg4 <= 0x7FFFFFFF, "length <= INT_MAX");
     int nLocal2 = *(int*)&nArg4;
 #line 237 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\strtod.h"
-    D2_ASSERT_TEXT(nArg4 >= nArg5, "length >= decimalPosition");
+    BC_ASSERT_TEXT(nArg4 >= nArg5, "length >= decimalPosition");
 #line 238 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\strtod.h"
-    D2_ASSERT_TEXT(nArg4 - nArg5 <= 0x7FFFFFFF, "length - decimalPosition <= INT_MAX");
+    BC_ASSERT_TEXT(nArg4 - nArg5 <= 0x7FFFFFFF, "length - decimalPosition <= INT_MAX");
     int nLocal3 = (int)(nArg4 - nArg5);
 #line 241 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\strtod.h"
-    D2_ASSERT_TEXT(nArg6 >= (-2147483647 - 1) + nLocal3, "exp >= INT_MIN + dExpAdjust");
+    BC_ASSERT_TEXT(nArg6 >= (-2147483647 - 1) + nLocal3, "exp >= INT_MIN + dExpAdjust");
     int nLocal4 = nArg6 - nLocal3;
 #line 245 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\strtod.h"
-    D2_ASSERT_TEXT(nLocal4 <= 0x7FFFFFFF - nLocal2, "dExp <= INT_MAX - dLen");
+    BC_ASSERT_TEXT(nLocal4 <= 0x7FFFFFFF - nLocal2, "dExp <= INT_MAX - dLen");
     while (nLocal2 > 0 && ((Object_1403E0AD0*)nArg3)->n00 == 48)
     {
         --nLocal2;
@@ -7928,7 +7914,7 @@ void* sub_00000001403E0FC0(Object_1403E0FC0* pArg1)
 double sub_00000001403E1010(Object_1403E1010* pArg1)
 {
 #line 146 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\diyfp.h"
-    D2_ASSERT_TEXT(pArg1->n00 <= 0x1FFFFFFFFFFFFF, "f <= kDpHiddenBit + kDpSignificandMask");
+    BC_ASSERT_TEXT(pArg1->n00 <= 0x1FFFFFFFFFFFFF, "f <= kDpHiddenBit + kDpSignificandMask");
     if (pArg1->n08 < -1074)
         return 0.0f;
     if (pArg1->n08 >= 972)
@@ -8198,7 +8184,7 @@ bool sub_00000001403E2090(StringBuffer** pArg1, void* pArg2, int nArg3)
             else
             {
 #line 413 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\writer.h"
-                D2_ASSERT(codepoint >= 0x010000 && codepoint <= 0x10FFFF);
+                BC_ASSERT(codepoint >= 0x010000 && codepoint <= 0x10FFFF);
                 unsigned int nLocal3 = codepoint - 0x10000;
                 unsigned int nLocal4 = (nLocal3 >> 10) + 0xD800;
                 unsigned int nLocal5 = (nLocal3 & 0x3FF) + 0xDC00;
@@ -8442,7 +8428,7 @@ int sub_00000001403E4250(Object_1403E4250* pArg1, void* pArg2, void* pArg3, void
 void* sub_00000001403E4450(double dArg1, unsigned char* pArg2, int maxDecimalPlaces)
 {
 #line 217 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\dtoa.h"
-    D2_ASSERT(maxDecimalPlaces >= 1);
+    BC_ASSERT(maxDecimalPlaces >= 1);
     Object_1403E4450 tLocal1;
     sub_00000001403D4610((double*)(&tLocal1), dArg1);
     if (sub_00000001403DCD10((long long*)(&tLocal1)))
@@ -8519,7 +8505,7 @@ void sub_00000001403E4A00(sub_00000001403E4A00_Object* pObject)
 void* sub_00000001403E4A30(int nArg1, unsigned char* buffer)
 {
 #line 116 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\itoa.h"
-    D2_ASSERT(buffer != 0);
+    BC_ASSERT(buffer != 0);
     int nLocal1 = nArg1;
     if (nArg1 < 0)
     {
@@ -8534,7 +8520,7 @@ void* sub_00000001403E4A30(int nArg1, unsigned char* buffer)
 void* sub_00000001403E4AD0(void* pArg1, unsigned long long buffer)
 {
 #line 295 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\itoa.h"
-    D2_ASSERT_TEXT(buffer, "buffer != 0");
+    BC_ASSERT_TEXT(buffer, "buffer != 0");
     unsigned long long nLocal1 = (unsigned long long)pArg1;
     if ((long long)pArg1 < 0)
     {
@@ -8629,7 +8615,7 @@ void* sub_00000001403E5160(Object_1403E5160* pArg1)
 void sub_00000001403E5490(Object_1403E5490* pArg1, void* pArg2)
 {
 #line 371 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\vector.h"
-    BC_ASSERT_SAY(pArg2 <= sub_00000001403480F0(pArg1), (&c0 = *(char*)(&pArg2), &c1 = *(char*)pArg1), "sz <= max_size()", "sz", void* pLocal1 = sub_00000001403480F0((&c1)); return sub_0000000140334FE0((D2AssertSite*)&site, (const unsigned long long&)(*(void*const*)(&c0)), (const unsigned long long&)(*(void*const*)(&pLocal1))););
+    BC_ASSERT_SAY(pArg2 <= sub_00000001403480F0(pArg1), (&c0 = *(char*)(&pArg2), &c1 = *(char*)pArg1), "sz <= max_size()", "sz", void* pLocal1 = sub_00000001403480F0((&c1)); return sub_0000000140334FE0((bcErrorRecord*)&record, (const unsigned long long&)(*(void*const*)(&c0)), (const unsigned long long&)(*(void*const*)(&pLocal1))););
     if (pArg2 < pArg1->p08)
     {
         sub_00000001403E4770((Object_1403E4770*)pArg1, (void*)((long long)pArg1->p00 + (long long)pArg2), (void*)((long long)pArg1->p00 + (long long)pArg1->p08));

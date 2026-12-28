@@ -3,14 +3,10 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/MonstersPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
@@ -250,7 +246,7 @@ int sub_0000000140ADB6F0(UNIT* pArg1, Object_140ADB6F0* pArg2)
 int sub_0000000140ADB7C0(UNIT* hUnit, int nArg2)
 {
 #line 29 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     unsigned int nLocal1 = UnitGetMode((UNIT const*)hUnit);
     if (nArg2 != 0)
     {
@@ -261,7 +257,7 @@ int sub_0000000140ADB7C0(UNIT* hUnit, int nArg2)
             nLocal2 = hUnit->nSeqCurrentFramePrecise >> 8;
         Object_140ADB7C0* monsterInfo = (Object_140ADB7C0*)UnitGetMonsterData(hUnit);
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp"
-        D2_ASSERT(monsterInfo != nullptr);
+        BC_ASSERT(monsterInfo != nullptr);
         int nLocal3 = monsterInfo->n2C;
         monsterInfo->n2C = nLocal2;
         int nLocal4 = ((int(*)(void*))sub_00000001409F5CC0)(hUnit);
@@ -382,7 +378,7 @@ int MONSTERS_IsUndead(UNIT* pArg1)
 int MONSTERS_IsBoss(Object_140ADBD30* pArg1, UNIT* hUnit)
 {
 #line 329 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit || UnitGetType(hUnit) != 1)
         return 0;
     if (!pArg1)
@@ -632,7 +628,7 @@ void MONSTERS_GetMinionSpawnInfo(void* pArg1, Object_140ADC300* pArg2, Object_14
         {
             pArg2->n00 = sub_0000000140ADECE0(UnitGetGameVersion((UNIT const*)pArg1), 0);
 #line 556 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp"
-            D2_ASSERT_TEXT(pfnSpawnClass, "pfnSpawnClass");
+            BC_ASSERT(pfnSpawnClass);
         }
         pArg3->n00 = UnitGetGameX((UNIT*)pArg1) + 2;
         pArg4->n00 = UnitGetGameY((UNIT*)pArg1) + 2;
@@ -690,15 +686,15 @@ void MONSTERS_GetMinionSpawnInfo(void* pArg1, Object_140ADC300* pArg2, Object_14
 void sub_0000000140ADCE90(void* pArg1, Object_140ADCE90* pArg2, Object_140ADCE90_1* pArg3)
 {
 #line 738 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp"
-    D2_ASSERT_TEXT(UnitGetType((UNIT*)pArg1) == 1, "UnitGetType(hMonster) == UNIT_MONSTER");
+    BC_ASSERT_TEXT(UnitGetType((UNIT*)pArg1) == 1, "UnitGetType(hMonster) == UNIT_MONSTER");
     int nLocal1 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp", 761);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     int nLocal3;
     DATATBLS_GetMonsterChainInfo(nLocal2, nLocal1, 0, &nLocal3);
 #line 762 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp"
-    D2_ASSERT_TEXT(nLocal3 < 4, "nIndex < scnDirectionTableSize");
+    BC_ASSERT_TEXT(nLocal3 < 4, "nIndex < scnDirectionTableSize");
 #line 763 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp"
-    D2_ASSERT_TEXT(nLocal3 >= 0, "nIndex >= 0");
+    BC_ASSERT_TEXT(nLocal3 >= 0, "nIndex >= 0");
     pArg2->n00 = ((int*)((void**)(void*)"" + nLocal3))[0];
     pArg3->n00 = ((int*)((void**)(void*)"" + nLocal3))[1];
 }
@@ -792,7 +788,7 @@ void sub_0000000140ADD320(UNIT* hMonster, int nArg2, unsigned char nArg3)
     if (!nArg3)
         return;
 #line 871 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp"
-    D2_ASSERT(hMonster && UnitGetType(hMonster) == UNIT_MONSTER);
+    BC_ASSERT(hMonster && UnitGetType(hMonster) == UNIT_MONSTER);
     if (!hMonster || UnitGetType(hMonster) != 1)
         return;
     int nLocal1 = UnitGetClassEx(hMonster, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp", 876);
@@ -819,7 +815,7 @@ void sub_0000000140ADD320(UNIT* hMonster, int nArg2, unsigned char nArg3)
             div = pLocal4->n10;
         }
 #line 936 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp"
-        D2_ASSERT(div != 0);
+        BC_ASSERT(div != 0);
         nLocal6 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal6, nLocal7, div, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp", 937);
         STATLIST_SetUnitStat(hMonster, pLocal4->n00, nLocal6, 0);
     }
@@ -915,12 +911,12 @@ int sub_0000000140ADD780(unsigned char nArg1, int nArg2, int nArg3)
 void sub_0000000140ADD870(UNIT* monster, unsigned short nArg2)
 {
 #line 187 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp"
-    D2_ASSERT(monster && UnitGetType(monster) == UNIT_MONSTER);
+    BC_ASSERT(monster && UnitGetType(monster) == UNIT_MONSTER);
     if (!monster || UnitGetType(monster) != 1)
         return;
     Object_140ADD870* info = (*(Object_140ADD870**)&monster->uTypeData);
 #line 194 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp"
-    D2_ASSERT(info);
+    BC_ASSERT(info);
     if (!info)
         return;
     info->n32 = nArg2;
@@ -930,12 +926,12 @@ void sub_0000000140ADD870(UNIT* monster, unsigned short nArg2)
 void sub_0000000140ADD940(UNIT* monster, unsigned short nArg2, unsigned short nArg3, unsigned short nArg4, unsigned short nArg5)
 {
 #line 206 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp"
-    D2_ASSERT(monster && UnitGetType(monster) == UNIT_MONSTER);
+    BC_ASSERT(monster && UnitGetType(monster) == UNIT_MONSTER);
     if (!monster || UnitGetType(monster) != 1)
         return;
     Object_140ADD940* info = (*(Object_140ADD940**)&monster->uTypeData);
 #line 213 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp"
-    D2_ASSERT(info);
+    BC_ASSERT(info);
     if (!info)
         return;
     info->n32 = nArg2;
@@ -965,7 +961,7 @@ void* sub_0000000140ADDA40(Object_140ADDA40* pArg1, unsigned char nArg2, unsigne
     default:
         tLocal1.n00 = 3;
 #line 1092 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp"
-        D2_ASSERT_TEXT(!"Invalid diablo clone type", "!\"Invalid diablo clone type\"");
+        BC_ASSERT(!"Invalid diablo clone type");
     }
     *pArg1 = tLocal1;
     return pArg1;

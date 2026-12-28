@@ -3,13 +3,9 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/GamePrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Object_1405F0440;
 struct Object_1405F0440_1;
@@ -118,7 +114,7 @@ void sub_00000001405F0770(Object_1405F0770* pArg1, Object_1405F0770* pArg2)
     unsigned char nLocal1;
     sub_0000000140528C30(&nLocal1, pArg1);
 #line 987 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\list.h"
-    D2_ASSERT_TEXT(pArg2 != pArg1, "p != &m_end");
+    BC_ASSERT_TEXT(pArg2 != pArg1, "p != &m_end");
     pArg2->p00->p08 = pArg2->p08;
     *pArg2->p08 = pArg2->p00;
     Object_1405F0770* pLocal2 = pArg2;

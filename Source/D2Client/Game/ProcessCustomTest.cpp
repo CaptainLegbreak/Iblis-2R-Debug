@@ -3,19 +3,11 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
 #include "D2Client/GamePrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014059AF10(&site, message); }() && (__debugbreak(), 0))))
 
 struct Bits64_0_63;
 struct Buffer;
@@ -476,7 +468,7 @@ void sub_0000000140598330()
                 if (g_0000000149DCEAD0)
                 {
 #line 408 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ProcessCustomTest.cpp"
-                    D2_ASSERT_TEXT(sub_000000014050A820(&s_t149DCEBB8) == (void*)(long long)g_0000000149DCEB00, "rSkillsToCast.size() == spawnedNpcCount");
+                    BC_ASSERT_TEXT(sub_000000014050A820(&s_t149DCEBB8) == (void*)(long long)g_0000000149DCEB00, "rSkillsToCast.size() == spawnedNpcCount");
                     int nLocal33 = 0;
                     for (; nLocal33 < g_0000000149DCEB00; ++nLocal33)
                     {
@@ -888,7 +880,7 @@ void sub_000000014059A2B0(void* pArg1, void* pArg2)
         if (sub_000000014050A820(&tLocal2) > nullptr)
         {
 #line 183 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ProcessCustomTest.cpp"
-            D2_ASSERT_TEXT_MESSAGE(!((unsigned long long)(long long)sub_000000014050A820(&tLocal2) % 2), "monsterIDs.size() % 2 == 0", "Please make sure the monster IDs are provided in the format: -perfmonsters monsterID, monsterCount");
+            BC_ASSERT_MESSAGE(!((unsigned long long)(long long)sub_000000014050A820(&tLocal2) % 2), "monsterIDs.size() % 2 == 0", sub_000000014059AF10, "Please make sure the monster IDs are provided in the format: -perfmonsters monsterID, monsterCount");
             if (!((unsigned long long)(long long)sub_000000014050A820(&tLocal2) % 2))
                 sub_000000014059B5C0((Object_14059B5C0_1*)pArg1, (Object_14059B5C0*)(&tLocal2));
         }

@@ -3,7 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
 #include "D2Game/UnitPrivate.h"
@@ -111,7 +111,7 @@ struct Object_140E76810_1
 void SUNITEVENT_FreeEventList(void* pArg1, UNIT* hUnit)
 {
 #line 54 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitEvent.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit)
         return;
     UNIT* pLocal1 = hUnit;
@@ -120,7 +120,7 @@ void SUNITEVENT_FreeEventList(void* pArg1, UNIT* hUnit)
     {
         Object_140E75E40_1* pLocal2 = ptEvent->p30;
 #line 65 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitEvent.cpp"
-        D2_ASSERT(!(ptEvent->wFlags & EVENTFLAG_PROCESSING));
+        BC_ASSERT(!(ptEvent->wFlags & EVENTFLAG_PROCESSING));
         void* pLocal3 = sub_0000000141A00380();
         sub_0000000140E767C0(pLocal3, ptEvent);
         ptEvent = pLocal2;
@@ -132,7 +132,7 @@ void SUNITEVENT_FreeEventList(void* pArg1, UNIT* hUnit)
 void* sub_0000000140E75F30(void* pArg1, UNIT* hUnit, int nArg3, int nArg4, int nArg5, int nArg6, void* pArg7, int nArg8, int nArg9, UNIT* pArg10)
 {
 #line 86 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitEvent.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit)
         return nullptr;
     UNIT* pLocal1 = hUnit;
@@ -163,7 +163,7 @@ void* sub_0000000140E75F30(void* pArg1, UNIT* hUnit, int nArg3, int nArg4, int n
 void SUNITEVENT_Unregister(void* pArg1, UNIT* hUnit, int nArg3, int nArg4)
 {
 #line 128 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitEvent.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit)
         return;
     UNIT* pLocal1 = hUnit;
@@ -239,7 +239,7 @@ int SUNITEVENT_Trigger(void* pArg1, int nArg2, UNIT* pArg3, void* pArg4, void* p
 unsigned char sub_0000000140E764E0(void* pArg1, UNIT* hUnit, int nArg3, int nArg4, int nArg5)
 {
 #line 176 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitEvent.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit)
         return 0;
     UNIT* pLocal1 = hUnit;

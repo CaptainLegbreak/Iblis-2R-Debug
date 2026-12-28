@@ -4,18 +4,10 @@
 // iblis: std:c++17
 #include <new>
 #include "D2R/Records.h"
-#include "D2Assert.h"
-#include "D2R/StringView.h"
+#include "bc/assert.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFIED(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 
 struct D2LootFilterRuleLess;
 struct D2LootFilterRuleStrc;
@@ -174,7 +166,6 @@ struct Object_143FD3BB0_1;
 struct Object_143FD3CA0;
 struct Object_143FD3CA0_1;
 struct Object_143FD3CA0_2;
-struct VerifySite;
 struct sub_00000001403C03E0_Pair;
 struct sub_00000001406FA4C0_Object;
 struct sub_0000000143FCA1F0_Arg;
@@ -1195,15 +1186,6 @@ struct Object_143FD3CA0_2
     Object_143FD3CA0* p08;                  // 0x08
     Object_143FD3CA0* p10;                  // 0x10
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_00000001403C03E0_Pair
 {
     void* Make(void*);   // 0x00000001403C03E0
@@ -1370,7 +1352,7 @@ void sub_0000000143FCA7E0(Object_143FCA7E0* pArg1, void* pArg2, unsigned char nA
 {
     pArg1->p38 = pArg2;
 #line 134 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListEntry.cpp"
-    D2_ASSERT_TEXT(pArg1->p10, "m_catDetails");
+    BC_ASSERT_TEXT(pArg1->p10, "m_catDetails");
     if (!nArg3 && pArg1->p30 && (E8)(unsigned char)sub_0000000143F20A80(pArg1->p30) == (E8)1)
     {
         pArg1->n28 = 1;
@@ -1458,7 +1440,7 @@ void* sub_0000000143FCAD30(Object_143FD1200* pArg1, Object_143FCAD30* pArg2, voi
     ((Object_143FD1200_inCAD30*)pArg1)->p10 = pArg2;
     ((Object_143FD1200_inCAD30*)pArg1)->p30 = pArg3;
     Object_143FCAD30_2 tLocal3;
-    sub_0000000140384160((Object_140384160*)(&tLocal3), sub_00000001404D02D0(StrGetStringByKey(StringView((const char*)((const char*)(&((Object_143FD1200_inCAD30*)pArg1)->p10->n02))))));
+    sub_0000000140384160((Object_140384160*)(&tLocal3), sub_00000001404D02D0(StrGetStringByKey(blz::string_view((const char*)((const char*)(&((Object_143FD1200_inCAD30*)pArg1)->p10->n02))))));
     sub_0000000140387BE0(&((Object_143FD1200_inCAD30*)pArg1)->n18, sub_0000000140387BE0(&((Object_143FD1200_inCAD30*)pArg1)->n18, &tLocal3));
     ((Object_143FD1200_inCAD30*)pArg1)->n08 = 1;
     return ((Object_143FD1200_inCAD30*)pArg1);
@@ -1482,7 +1464,7 @@ void sub_0000000143FCB120(Object_143FCB120* pArg1, void* pArg2)
 void* sub_0000000143FCB1C0(Object_143FCB1C0* pArg1, unsigned short nArg2)
 {
 #line 335 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListEntry.cpp"
-    D2_ASSERT_TEXT((void*)(unsigned long long)(unsigned int)nArg2 < sub_0000000143FBDAF0(&pArg1->n48), "index < m_childItems.size()");
+    BC_ASSERT_TEXT((void*)(unsigned long long)(unsigned int)nArg2 < sub_0000000143FBDAF0(&pArg1->n48), "index < m_childItems.size()");
     void* pLocal1 = &pArg1->n48;
     return sub_0000000143FD1570(pLocal1, (void*)(unsigned long long)(unsigned int)nArg2);
 }
@@ -1589,7 +1571,7 @@ void sub_0000000143FCB330(Object_143FD2330* pArg1, void* pArg2)
             {
                 unsigned long long nLocal40 = nLocal39 * nLocal34 + nLocal38;
 #line 433 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListEntry.cpp"
-                D2_ASSERT_TEXT(nLocal40 < (unsigned long long)sub_0000000143FBDAF0(&((Object_143FD2330_inCB330*)pArg1)->n48) && nLocal37 < (unsigned long long)sub_0000000143FBDAF0(&tLocal35), "newIndex < m_childItems.size() && i < unsortedItems.size()");
+                BC_ASSERT_TEXT(nLocal40 < (unsigned long long)sub_0000000143FBDAF0(&((Object_143FD2330_inCB330*)pArg1)->n48) && nLocal37 < (unsigned long long)sub_0000000143FBDAF0(&tLocal35), "newIndex < m_childItems.size() && i < unsortedItems.size()");
                 void* pLocal41 = sub_0000000143FD1570(&tLocal35, (void*)nLocal37);
                 void* pLocal42 = &((Object_143FD2330_inCB330*)pArg1)->n48;
                 sub_0000000143FD1440((Object_143FD1440*)(sub_0000000143FD1570(pLocal42, (void*)nLocal40)), (Object_143FD1440_1*)pLocal41);
@@ -1659,7 +1641,7 @@ bool sub_0000000143FCBD10(void* pArg1, Object_143FCBD10* pArg2, Object_143FCBD10
     void* pLocal3 = pArg3->Slot10();
     Object_143FCBD10_3** pLocal4 = (Object_143FCBD10_3**)(&pLocal3);
 #line 498 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListEntry.cpp"
-    D2_ASSERT_TEXT(*pLocal2 && *pLocal4, "lhsItemStats && rhsItemStats");
+    BC_ASSERT_TEXT(*pLocal2 && *pLocal4, "lhsItemStats && rhsItemStats");
     if ((*pLocal2)->n12E != (*pLocal4)->n12E)
         return (*pLocal2)->n12E < (*pLocal4)->n12E;
     else
@@ -1674,7 +1656,7 @@ bool sub_0000000143FCBE40(void* pArg1, Object_143FCBE40* pArg2, Object_143FCBE40
     void* pLocal3 = pArg3->Slot10();
     Object_143FCBE40_3** pLocal4 = (Object_143FCBE40_3**)(&pLocal3);
 #line 517 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListEntry.cpp"
-    D2_ASSERT_TEXT(*pLocal2 && *pLocal4, "lhsItemStats && rhsItemStats");
+    BC_ASSERT_TEXT(*pLocal2 && *pLocal4, "lhsItemStats && rhsItemStats");
     if ((*pLocal2)->n130 != (*pLocal4)->n130)
         return (*pLocal2)->n130 < (*pLocal4)->n130;
     else
@@ -1689,7 +1671,7 @@ bool sub_0000000143FCBF80(void* pArg1, Object_143FCBF80* pArg2, Object_143FCBF80
     void* pLocal3 = pArg3->Slot10();
     Object_143FCBF80_3** pLocal4 = (Object_143FCBF80_3**)(&pLocal3);
 #line 535 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListEntry.cpp"
-    D2_ASSERT_TEXT(*pLocal2 && *pLocal4, "lhsItemStats && rhsItemStats");
+    BC_ASSERT_TEXT(*pLocal2 && *pLocal4, "lhsItemStats && rhsItemStats");
     if ((*pLocal2)->n10C != (*pLocal4)->n10C)
         return (*pLocal2)->n10C < (*pLocal4)->n10C;
     else
@@ -1704,7 +1686,7 @@ bool sub_0000000143FCC0C0(Object_143FD2330* pArg1, Object_143FCC0C0* pArg2, Obje
     void* pLocal3 = pArg3->Slot10();
     Object_143FCC0C0_3** pLocal4 = (Object_143FCC0C0_3**)(&pLocal3);
 #line 552 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListEntry.cpp"
-    D2_ASSERT_TEXT(*pLocal2 && *pLocal4, "lhsItemStats && rhsItemStats");
+    BC_ASSERT_TEXT(*pLocal2 && *pLocal4, "lhsItemStats && rhsItemStats");
     if (Byte(sub_0000000143FD2330(pArg1)) == Byte(26) && (*pLocal2)->n12E != (*pLocal4)->n12E && ((*pLocal2)->n12E == 38 || (*pLocal4)->n12E == 38))
         return (*pLocal2)->n12E != 38;
     if (sub_0000000143FD2380(pArg2) != sub_0000000143FD2380(pArg3))
@@ -1758,7 +1740,7 @@ void* sub_0000000143FCC4E0(Object_143FD1200* pArg1, Object_143FCC4E0* pArg2)
     sub_0000000143FD0FB0(&((Object_143FD1200_inCC4E0*)pArg1)->n48);
     ((Object_143FD1200_inCC4E0*)pArg1)->p10 = pArg2;
     Object_143FCC4E0_2 tLocal3;
-    sub_0000000140384160((Object_140384160*)(&tLocal3), sub_00000001404D02D0(StrGetStringByKey(StringView((const char*)((const char*)(&((Object_143FD1200_inCC4E0*)pArg1)->p10->n02))))));
+    sub_0000000140384160((Object_140384160*)(&tLocal3), sub_00000001404D02D0(StrGetStringByKey(blz::string_view((const char*)((const char*)(&((Object_143FD1200_inCC4E0*)pArg1)->p10->n02))))));
     sub_0000000140387BE0(&((Object_143FD1200_inCC4E0*)pArg1)->n18, sub_0000000140387BE0(&((Object_143FD1200_inCC4E0*)pArg1)->n18, &tLocal3));
     ((Object_143FD1200_inCC4E0*)pArg1)->n08 = 0;
     return ((Object_143FD1200_inCC4E0*)pArg1);
@@ -1796,7 +1778,7 @@ void sub_0000000143FCC5B0(Object_143FCC5B0* pArg1, unsigned char nArg2)
 void sub_0000000143FCC6D0(Object_143FCC6D0_1* pArg1, void* pArg2)
 {
 #line 678 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListEntry.cpp"
-    D2_ASSERT_TEXT((E8)(unsigned char)sub_0000000140A3EEB0((Object_140A3EEB0*)pArg2, ((Object_143FCC6D0*)GetGlobalInitParams())->n9CF) == (E8)(unsigned char)sub_0000000143FD2330((Object_143FD2330*)pArg1), "catDetails.GetParentUICategory(GetGlobalInitParams().gameVersion) == GetCategory()");
+    BC_ASSERT_TEXT((E8)(unsigned char)sub_0000000140A3EEB0((Object_140A3EEB0*)pArg2, ((Object_143FCC6D0*)GetGlobalInitParams())->n9CF) == (E8)(unsigned char)sub_0000000143FD2330((Object_143FD2330*)pArg1), "catDetails.GetParentUICategory(GetGlobalInitParams().gameVersion) == GetCategory()");
     void* pLocal1 = &pArg1->n48;
     Object_143FCC6D0_2 tLocal3;
     void* pLocal2 = sub_0000000143FCAD30((Object_143FD1200*)(&tLocal3), (Object_143FCAD30*)pArg2, pArg1);
@@ -1816,7 +1798,7 @@ void sub_0000000143FCC7B0(Object_143FCC7B0* pArg1, void* pArg2, void* pArg3)
     void* pLocal4 = &pArg1->n48;
     Object_143FCC7B0_1 tLocal5;
 #line 685 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListEntry.cpp"
-    if (BC_VERIFIED(sub_0000000143FB90A0(&pLocal3, sub_0000000143FBC870(pLocal4, &tLocal5)), "it != m_childCategories.end()"))
+    if (BC_VERIFY_TEXT(sub_0000000143FB90A0(&pLocal3, sub_0000000143FBC870(pLocal4, &tLocal5)), "it != m_childCategories.end()"))
     {
         Object_143FCC7B0_2* pLocal6 = (Object_143FCC7B0_2*)(&((Object_143FCC7B0_3*)sub_0000000143FD1630(&pLocal3))->n08);
         pLocal6->Slot14(pArg2, pArg3);

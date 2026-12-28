@@ -6,45 +6,16 @@
 #include <intrin.h>
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140727580(&site, message); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
-#define BC_VERIFIED(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_0000000140727450((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
 
 struct Buffer;
-struct D2AssertSite;
 struct D2InventoryStrc;
 struct D2UIWidgetStrc;
 struct D2UnitStrc;
@@ -153,8 +124,6 @@ struct Point_140723740;
 struct Rect_140723740;
 struct StringView_1406013D0;
 struct TypeField;
-struct VerifySite;
-struct VerifySiteMessage;
 struct Widget_140723740;
 struct sub_0000000140384160_Arg;
 struct sub_00000001403C03E0_Pair;
@@ -719,24 +688,6 @@ struct TypeField
     int nIndex;                             // 0x24
     long long nExtra;                       // 0x28
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
-struct VerifySiteMessage
-{
-    const char* szFile;                     // 0x00
-    int nLine;                              // 0x08
-    const char* szMessage;                  // 0x10
-    const char* szTitle;                    // 0x18
-    const char* szExpression;               // 0x20
-    unsigned char nKind;                    // 0x28
-};
 struct Widget_140723740
 {
     Rect_140723740 GetRect();   // 0x00000001415B0EA0
@@ -842,7 +793,7 @@ void sub_00000001407229B0(BeltWidget* pThis)
                     ((Interface_1407229B0*)pThis->n660[nLocal5])->vf10(1);
                     void* pLocal9 = (void*)pThis->n660[nLocal5];
                     Object_1407229B0_1 tLocal10;
-                    sub_0000000140384160((Object_140384160*)((StringView*)(&tLocal10)), pLocal8);
+                    sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal10)), pLocal8);
                     sub_00000001415D8460((Object_1415D8460_1*)pLocal9, &tLocal10);
                 }
             }
@@ -860,7 +811,7 @@ void sub_00000001407229B0(BeltWidget* pThis)
             }
             void* pLocal13 = (void*)pThis->n680[nLocal5];
             int nLocal14 = sub_0000000140728400(pThis);
-            void* pLocal15 = StrGetStringByKey(StringView("BeltQuantityFormatString"));
+            void* pLocal15 = StrGetStringByKey(blz::string_view("BeltQuantityFormatString"));
             Object_1407229B0_2 tLocal17;
             void* pLocal16 = sub_000000014376CC50(&tLocal17, pLocal15, nLocal11, nLocal14);
             Object_1407229B0_3 tLocal18;
@@ -945,7 +896,7 @@ void sub_0000000140722F80(BeltWidget* pThis)
             continue;
         }
 #line 228 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp"
-        D2_ASSERT_TEXT(UnitGetGameX((UNIT*)pLocal18) == nLocal17, "UnitGetGameX(slotItem) == slot");
+        BC_ASSERT_TEXT(UnitGetGameX((UNIT*)pLocal18) == nLocal17, "UnitGetGameX(slotItem) == slot");
         tFrame1.pLocal19 = sub_0000000140536350();
         bool nLocal20 = sub_0000000140536D40() == 5 && pLocal18 == tFrame1.pLocal19;
         if (nLocal20 || !ITEMS_CheckIfUseable((UNIT*)pLocal18) || sub_00000001406509C0(pLocal18))
@@ -1204,7 +1155,7 @@ void sub_0000000140723D40(BeltWidget* pThis, void* pArg2)
 void* sub_0000000140723DC0()
 {
 #line 37 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("InventoryItemWidget")[0] == '\0' || sub_00000001415A73B0((void*)"InventoryItemWidget"), "(\"InventoryItemWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"InventoryItemWidget\")", "TypeDesc for base type '" "InventoryItemWidget" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("InventoryItemWidget")[0] == '\0' || sub_00000001415A73B0((void*)"InventoryItemWidget"), "(\"InventoryItemWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"InventoryItemWidget\")", "\"TypeDesc for base type '\" \"InventoryItemWidget\" \"' not found! Check the registration order?\"", sub_0000000140727580, "TypeDesc for base type '" "InventoryItemWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "poppedRowFilename", TYPE_NONE(3), 1496, nullptr, 40, -1, -1 },
         { "poppedCapFilename", TYPE_NONE(3), 1536, nullptr, 40, -1, -1 },
@@ -1244,7 +1195,7 @@ void sub_00000001407242A0(BeltWidget* pThis, void* pArg2)
 {
     void* pLocal1 = ((Interface_1407242A0*)pThis)->vf25(pArg2);
 #line 485 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp"
-    if (BC_VERIFY_VALUE(pLocal1 && !GetItemInCursor(), "beltItem && !InventoryItemManager::GetItemInCursor()") && !sub_00000001406509C0(pLocal1))
+    if (BC_VERIFY_TEXT(pLocal1 && !GetItemInCursor(), "beltItem && !InventoryItemManager::GetItemInCursor()") && !sub_00000001406509C0(pLocal1))
     {
         if (sub_00000001404032B0(22))
         {
@@ -1331,7 +1282,7 @@ void sub_0000000140724760(BeltWidget* pThis, Object_140724760_1* pArg2)
 {
     UNIT* itemInCursor = (UNIT*)GetItemInCursor();
 #line 563 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp"
-    if (BC_VERIFIED(itemInCursor && ITEMSIsBeltable(itemInCursor), "itemInCursor && ITEMSIsBeltable(itemInCursor)"))
+    if (BC_VERIFY(itemInCursor && ITEMSIsBeltable(itemInCursor)))
     {
         if (!sub_00000001406509C0(itemInCursor))
         {
@@ -1366,7 +1317,7 @@ void sub_00000001407248E0(BeltWidget* pThis)
         {
             StringView_1406013D0 tLocal2;
             unsigned char nLocal3;
-            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal2, (void const*)StrGetStringByKey(StringView("ControllerPromptHoldToPopulateBelt")), (unsigned long long)sub_0000000140335370(&nLocal3));
+            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal2, (void const*)StrGetStringByKey(blz::string_view("ControllerPromptHoldToPopulateBelt")), (unsigned long long)sub_0000000140335370(&nLocal3));
             sub_00000001415DE3C0(pLocal1, 4, (StringView_1406013D0 const*)(&tLocal2));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal2));
             return;
@@ -1680,17 +1631,17 @@ void* sub_0000000140725870(BeltWidget* pThis, void* pArg2, UNIT* pArg3)
     Object_14038C1A0 tLocal5;
     unsigned char nLocal6;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal5, (void const*)g_0000000145C8056D, (unsigned long long)sub_0000000140335370(&nLocal6));
-    void* pLocal9 = StrGetStringByKey(StringView("newline"));
+    void* pLocal9 = StrGetStringByKey(blz::string_view("newline"));
     if (sub_00000001404032B0(24))
     {
         if (sub_00000001405510D0(pArg3))
         {
-            void* pLocal12 = StrGetStringByKey(StringView("InventoryItemTooltipKeyComboCtrlLC"));
-            void* pLocal15 = StrGetStringByKey(StringView("InventoryItemTooltipKeyComboCtrlShiftLC"));
-            sub_00000001404109E0(&tLocal1, StrGetStringByKey(StringView("InventoryItemTooltipAppenderMoveAdvStash")), pLocal12);
+            void* pLocal12 = StrGetStringByKey(blz::string_view("InventoryItemTooltipKeyComboCtrlLC"));
+            void* pLocal15 = StrGetStringByKey(blz::string_view("InventoryItemTooltipKeyComboCtrlShiftLC"));
+            sub_00000001404109E0(&tLocal1, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderMoveAdvStash")), pLocal12);
             if (sub_0000000140551010(pArg3))
             {
-                sub_00000001404109E0(&tLocal5, StrGetStringByKey(StringView("InventoryItemTooltipAppenderMoveCube")), pLocal15);
+                sub_00000001404109E0(&tLocal5, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderMoveCube")), pLocal15);
             }
         }
         else if (sub_0000000140550CC0(pArg3))
@@ -1699,7 +1650,7 @@ void* sub_0000000140725870(BeltWidget* pThis, void* pArg2, UNIT* pArg3)
             sub_0000000140550C10(&tLocal20);
             if (!sub_0000000140561840(&tLocal20) || !sub_0000000140552540(*(int*)sub_0000000140562960(&tLocal20)))
             {
-                sub_0000000140387B90(&tLocal1, StrGetStringByKey(StringView("InventoryItemTooltipAppenderMove")));
+                sub_0000000140387B90(&tLocal1, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderMove")));
             }
             sub_000000014055D6A0(&tLocal20);
         }
@@ -1708,16 +1659,16 @@ void* sub_0000000140725870(BeltWidget* pThis, void* pArg2, UNIT* pArg3)
     {
         if (sub_0000000140551010(pArg3))
         {
-            sub_0000000140387B90(&tLocal1, StrGetStringByKey(StringView("InventoryItemTooltipAppenderMove")));
+            sub_0000000140387B90(&tLocal1, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderMove")));
         }
     }
     else if (sub_00000001404032B0(1) && !sub_00000001404032B0(22) && !sub_00000001404032B0(13) && !sub_00000001404032B0(11))
     {
-        sub_0000000140387B90(&tLocal1, StrGetStringByKey(StringView("InventoryItemTooltipAppenderDrop")));
+        sub_0000000140387B90(&tLocal1, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderDrop")));
     }
     if (sub_0000000140550B90(pArg3) && !sub_00000001404032B0(22))
     {
-        sub_0000000140387B90(&tLocal3, StrGetStringByKey(StringView("InventoryItemTooltipAppenderUnequip")));
+        sub_0000000140387B90(&tLocal3, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderUnequip")));
     }
     Buffer tLocal29;
     unsigned char nLocal30;
@@ -1750,7 +1701,7 @@ void* sub_0000000140725D60(void* pArg1, int nArg2, unsigned char nArg3, void* pA
     void* pLocal1 = 0;
     void* pLocal2;
 #line 945 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp"
-    if (BC_VERIFY_VALUE_WITH(nArg2 >= 0 && nArg2 < 4, "column >= 0 && column < INV_BELT_COLUMNS", "\"Belt column out of range\"", sub_0000000140727450, "Belt column out of range") && (pLocal2 = sub_000000014088DBF0((Object_14088DBF0*)pArg1), pLocal2))
+    if (BC_VERIFY_MESSAGE(nArg2 >= 0 && nArg2 < 4, "column >= 0 && column < INV_BELT_COLUMNS", sub_0000000140727450, "Belt column out of range") && (pLocal2 = sub_000000014088DBF0((Object_14088DBF0*)pArg1), pLocal2))
     {
         void* pLocal3 = UnitGetInventoryEx((UNIT*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 950);
         void* pLocal4 = 0;
@@ -1828,7 +1779,7 @@ void* sub_0000000140726140(BeltWidget* pThis, int* pArg2, int column)
     int nLocal1;
     sub_0000000140727930(&nLocal1);
 #line 1021 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp"
-    if (BC_VERIFIED_MESSAGE(column >= 0 && column < INV_BELT_COLUMNS, "column >= 0 && column < INV_BELT_COLUMNS", "Belt column out of range"))
+    if (BC_VERIFY_MESSAGE(column >= 0 && column < INV_BELT_COLUMNS, "column >= 0 && column < INV_BELT_COLUMNS", sub_0000000140727450, "Belt column out of range"))
     {
         for (int nLocal2 = column; nLocal2 < pThis->n6A4; nLocal2 += 4)
         {

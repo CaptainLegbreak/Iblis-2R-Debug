@@ -5,7 +5,7 @@
 #include <cstring>
 #include <new>
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2R/Records.h"
@@ -14,33 +14,11 @@
 #include "Fog/NarrowCast.h"
 #include "D2Game/MonsterPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_0000000140CB94C0((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
-#define D2_ASSERT_FORMAT(expr, report, format, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #format, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return report(&site, format, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_ASSERT_SAY(expr, captures, text, message, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        __VA_ARGS__ }() && (__debugbreak(), 0)))
 
 struct Array_140CBB9F0;
 struct Array_140CBBA50;
-struct D2AssertSite;
 struct D2DifficultyLevelsTxt;
 struct D2DynamicPathStrc;
 struct D2MonLvlTxt;
@@ -211,7 +189,6 @@ struct Object_140D8CB70;
 struct Object_1419D9380;
 struct UNIQUEMOD_NONE;
 struct Unit;
-struct VerifySiteMessage;
 
 enum class D2DataSet : unsigned char
 {
@@ -1100,15 +1077,6 @@ struct Object_140CBF120_6
     char _unk0x00[0x8];
     unsigned char n08;                  // 0x08
 };
-struct VerifySiteMessage
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 extern int gbAllowSuperUniqueAgain;   // 0x0000000149E9FCDC
 extern int g_0000000145D2DE78[];   // 0x0000000145D2DE78
@@ -1239,7 +1207,7 @@ extern "C" void* memset(void*, int, unsigned long long);
 UNIT* GAME_GenerateUniqueMonster(D2GameStrc* ptGame, ROOM* hRoom, int nX, int nY, int nSuperUnique, unsigned short wFlags)
 {
 #line 3514 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(ptGame->bDifficultyLevel < (3));
+    BC_ASSERT(ptGame->bDifficultyLevel < (3));
     if (ptGame->bDifficultyLevel >= 3)
         return nullptr;
     D2SuperUniquesTxt* ptSuperUnique = (D2SuperUniquesTxt*)DATATBLS_GetSuperUniquesTxtRecord(ptGame->gameVersion, nSuperUnique);
@@ -1269,7 +1237,7 @@ UNIT* GAME_GenerateUniqueMonster(D2GameStrc* ptGame, ROOM* hRoom, int nX, int nY
         return nullptr;
     unsigned char* ptMods = (unsigned char*)((unsigned char*(*)(UNIT*))MONSTERUNIQUE_GetUMods)(hUnit);
 #line 3572 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(ptMods);
+    BC_ASSERT(ptMods);
     if (!ptMods)
         return hUnit;
     (&ptGame->abSuperUniques[0])[nSuperUnique >> 3] |= gdwBitMasks[nSuperUnique & 7];
@@ -1280,7 +1248,7 @@ UNIT* GAME_GenerateUniqueMonster(D2GameStrc* ptGame, ROOM* hRoom, int nX, int nY
     int bAura = 0;
     int nK = MONSTERUNIQUE_GetUModCount(ptMods);
 #line 3592 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(nK < UNIQUE_MAX_MODS - 4);
+    BC_ASSERT(nK < UNIQUE_MAX_MODS - 4);
     if (nK >= UNIQUE_MAX_MODS - 4)
         return hUnit;
     ptMods += nK;
@@ -1299,7 +1267,7 @@ UNIT* GAME_GenerateUniqueMonster(D2GameStrc* ptGame, ROOM* hRoom, int nX, int nY
         }
     }
 #line 3626 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(nK < (UNIQUE_MAX_MODS - (4 + ptGame->bDifficultyLevel)));
+    BC_ASSERT(nK < (UNIQUE_MAX_MODS - (4 + ptGame->bDifficultyLevel)));
     {
         D2UModWeightsStrc tWeights;
         sub_0000000140CAB6B0(ptGame, hUnit, &tWeights);
@@ -1601,7 +1569,7 @@ bool sub_0000000140CA97F0(void* pArg1, unsigned char nArg2)
 void MONSTERUNIQUE_MakeUnique(D2GameStrc* ptGame, UNIT* hUnit)
 {
 #line 4082 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != UNIT_MONSTER)
         return;
     void* ptMods = (void*)((void*(*)(UNIT*))MONSTERUNIQUE_GetUMods)(hUnit);
@@ -1622,11 +1590,11 @@ void MONSTERUNIQUE_MakeUnique(D2GameStrc* ptGame, UNIT* hUnit)
 void sub_0000000140CA9A90(Object_140CAB2E0* pArg1, UNIT* hTarget, UNIT* hSource)
 {
 #line 4115 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(hTarget && UnitGetType(hTarget) == UNIT_MONSTER);
+    BC_ASSERT(hTarget && UnitGetType(hTarget) == UNIT_MONSTER);
     if (!hTarget || UnitGetType(hTarget) != 1)
         return;
 #line 4119 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(hSource && UnitGetType(hSource) == UNIT_MONSTER);
+    BC_ASSERT(hSource && UnitGetType(hSource) == UNIT_MONSTER);
     if (!hSource || UnitGetType(hSource) != 1)
         return;
     void* pLocal1 = (void*)((unsigned long long(*)(void*))MONSTERUNIQUE_GetUMods)(hTarget);
@@ -1645,7 +1613,7 @@ void sub_0000000140CA9A90(Object_140CAB2E0* pArg1, UNIT* hTarget, UNIT* hSource)
 void sub_0000000140CA9C10(void* pArg1, void* pArg2, int nArg3)
 {
 #line 4046 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT_TEXT(pArg2 && UnitGetType((UNIT*)pArg2) == 1, "hUnit && UnitGetType(hUnit) == UNIT_MONSTER");
+    BC_ASSERT_TEXT(pArg2 && UnitGetType((UNIT*)pArg2) == 1, "hUnit && UnitGetType(hUnit) == UNIT_MONSTER");
     if (!pArg2 || UnitGetType((UNIT*)pArg2) != 1)
     {
         return;
@@ -1674,7 +1642,7 @@ void sub_0000000140CA9C10(void* pArg1, void* pArg2, int nArg3)
 void D2GAME_BOSSES_AssignUMod(Object_140CAB2E0* pArg1, UNIT* hUnit, int nArg3, int nArg4)
 {
 #line 4009 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != 1)
         return;
     unsigned char* pLocal1 = (unsigned char*)((unsigned long long(*)(void*))MONSTERUNIQUE_GetUMods)(hUnit);
@@ -1934,9 +1902,9 @@ bool sub_0000000140CAAA80(Object_140CAAA80* pArg1, int nArg2, int nArg3, short n
         pArg1->n1A5D4 = ((Object_140CAAA80_3*)bcMax((int*)(&nLocal4), (int*)(&nLocal5)))->n00;
     }
 #line 4924 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT_TEXT(sub_0000000140CBFC40(&pLocal3->n60) > (void*)0 && sub_0000000140CBFC40(&pLocal3->n60) <= (void*)(long long)nLocal4, "difficulty.heraldTiers.size() > 0 && difficulty.heraldTiers.size() <= maxTiers");
+    BC_ASSERT_TEXT(sub_0000000140CBFC40(&pLocal3->n60) > (void*)0 && sub_0000000140CBFC40(&pLocal3->n60) <= (void*)(long long)nLocal4, "difficulty.heraldTiers.size() > 0 && difficulty.heraldTiers.size() <= maxTiers");
 #line 4925 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT_TEXT(pArg1->n1A5D4 >= 1, "game->desecratedZonesData.heraldTier >= 1");
+    BC_ASSERT_TEXT(pArg1->n1A5D4 >= 1, "game->desecratedZonesData.heraldTier >= 1");
     int nLocal6 = pArg1->n1A5D4;
     unsigned long long nLocal7 = (unsigned long long)((char*)sub_0000000140CBFC40(&pLocal3->n60) - 1);
     unsigned long long nLocal8 = (long long)nLocal6 - 1;
@@ -2016,7 +1984,7 @@ void sub_0000000140CAB070(void* pArg1, int nArg2)
 int sub_0000000140CAB0B0(unsigned char nArg1, int nArg2)
 {
 #line 107 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT_TEXT(nArg2 >= 0 && nArg2 < 34, "eConst >= 0 && eConst < NUM_UNIQUE_CONSTANT");
+    BC_ASSERT_TEXT(nArg2 >= 0 && nArg2 < 34, "eConst >= 0 && eConst < NUM_UNIQUE_CONSTANT");
     if (nArg2 < 0 || nArg2 >= DataTablesGetMonsterUniqueCount(nArg1))
     {
         return 0;
@@ -2066,10 +2034,10 @@ static void MONSTERUNIQUE_AddUMod(void* pArg1, int nArg2)
     if (!pLocal1)
         return;
 #line 213 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT_TEXT(nArg2 >= 0 && nArg2 <= 255, "eMod >= 0 && eMod <= UNIQUE_MODS(0xff)");
+    BC_ASSERT_TEXT(nArg2 >= 0 && nArg2 <= 255, "eMod >= 0 && eMod <= UNIQUE_MODS(0xff)");
     int nIndex = MONSTERUNIQUE_GetUModCount((unsigned char*)(pLocal1->an20));
 #line 216 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(nIndex < UNIQUE_MAX_MODS);
+    BC_ASSERT(nIndex < UNIQUE_MAX_MODS);
     if (nIndex >= 9)
         return;
     pLocal1->an20[nIndex] = (unsigned char)nArg2;
@@ -2079,7 +2047,7 @@ static void MONSTERUNIQUE_AddUMod(void* pArg1, int nArg2)
 static void MONSTERUNIQUE_MarkUnique(Object_140CAB2E0* pArg1, UNIT* hUnit)
 {
 #line 230 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != 1)
         return;
     if (!MonsterTestSummonerFlag(hUnit, 2))
@@ -2129,7 +2097,7 @@ static int MONSTERUNIQUE_CanAssignUMod(UNIT* pArg1, Object_140CAB3E0* pArg2, int
 static void sub_0000000140CAB5A0(unsigned char nArg1, Object_140CAB5A0* pArg2, void* pArg3)
 {
 #line 364 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    if (BC_VERIFIED_MESSAGE(pArg2->n00 >= 0 && pArg2->n00 < DataTablesGetMonsterUniqueCount(nArg1), "boost.uniqueMod >= UNIQUEMOD_NONE && boost.uniqueMod < DataTablesGetMonsterUniqueCount(ver)", "Invalid desecrated unique mod boost index."))
+    if (BC_VERIFY_MESSAGE(pArg2->n00 >= 0 && pArg2->n00 < DataTablesGetMonsterUniqueCount(nArg1), "boost.uniqueMod >= UNIQUEMOD_NONE && boost.uniqueMod < DataTablesGetMonsterUniqueCount(ver)", sub_0000000140CB94C0, "Invalid desecrated unique mod boost index."))
     {
         int* pLocal1 = (int*)sub_0000000140CBBD90(pArg3, &pArg2->n00);
         switch (pArg2->n08)
@@ -2179,12 +2147,12 @@ static void sub_0000000140CAB6B0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
 static int MONSTERUNIQUE_RollChampionUMod(D2GameStrc* ptGame, UNIT* hUnit, D2UModWeightsStrc& tWeights)
 {
 #line 425 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(ptGame != nullptr);
+    BC_ASSERT(ptGame != nullptr);
     if (!ptGame)
         return 0;
     const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
 #line 433 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(gameCreateInfo.bDifficultyLevel < (3));
+    BC_ASSERT(gameCreateInfo.bDifficultyLevel < (3));
     if (gameCreateInfo.bDifficultyLevel >= 3)
         return 0;
     unsigned char nDifficulty = gameCreateInfo.bDifficultyLevel;
@@ -2223,7 +2191,7 @@ static int MONSTERUNIQUE_RollChampionUMod(D2GameStrc* ptGame, UNIT* hUnit, D2UMo
         if (nRoll < tPick[nPick].nWeight)
         {
 #line 500 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-            D2_ASSERT(tPick[nPick].nMod > 0 && tPick[nPick].nMod < 0xff);
+            BC_ASSERT(tPick[nPick].nMod > 0 && tPick[nPick].nMod < 0xff);
             return tPick[nPick].nMod;
         }
         nRoll -= tPick[nPick].nWeight;
@@ -2235,12 +2203,12 @@ static int MONSTERUNIQUE_RollChampionUMod(D2GameStrc* ptGame, UNIT* hUnit, D2UMo
 static int MONSTERUNIQUE_RollNonChampionUMod(D2GameStrc* ptGame, UNIT* hUnit, unsigned char* pUsed, D2UModWeightsStrc& tWeights)
 {
 #line 517 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(ptGame != nullptr);
+    BC_ASSERT(ptGame != nullptr);
     if (!ptGame)
         return 0;
     const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
 #line 525 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(gameCreateInfo.bDifficultyLevel < (3));
+    BC_ASSERT(gameCreateInfo.bDifficultyLevel < (3));
     if (gameCreateInfo.bDifficultyLevel >= 3)
         return 0;
     unsigned char nDifficulty = gameCreateInfo.bDifficultyLevel;
@@ -2296,7 +2264,7 @@ static int MONSTERUNIQUE_RollNonChampionUMod(D2GameStrc* ptGame, UNIT* hUnit, un
         if (nRoll < tPick[nPick].nWeight)
         {
 #line 612 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-            D2_ASSERT(tPick[nPick].nMod > 0 && tPick[nPick].nMod < 0xff);
+            BC_ASSERT(tPick[nPick].nMod > 0 && tPick[nPick].nMod < 0xff);
             return tPick[nPick].nMod;
         }
         nRoll -= tPick[nPick].nWeight;
@@ -2308,7 +2276,7 @@ static int MONSTERUNIQUE_RollNonChampionUMod(D2GameStrc* ptGame, UNIT* hUnit, un
 static void MONSTERUNIQUE_AssignRandomUMods(Object_140CABFA0_5* ptGame, UNIT* pArg2, int nArg3, int nArg4, int nArg5, void* pArg6)
 {
 #line 631 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame != nullptr");
+    BC_ASSERT_TEXT(ptGame, "ptGame != nullptr");
     if (!ptGame)
     {
         sub_0000000140CBB980(pArg6);
@@ -2321,7 +2289,7 @@ static void MONSTERUNIQUE_AssignRandomUMods(Object_140CABFA0_5* ptGame, UNIT* pA
     tLocal3 = tLocal2;
     Object_140CABFA0_4* pLocal4 = (Object_140CABFA0_4*)(&tLocal3);
 #line 639 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT_TEXT(pLocal4->n00 < 3, "gameCreateInfo.bDifficultyLevel < (3)");
+    BC_ASSERT_TEXT(pLocal4->n00 < 3, "gameCreateInfo.bDifficultyLevel < (3)");
     if (pLocal4->n00 >= 3)
     {
         sub_0000000140CBB980(pArg6);
@@ -2340,7 +2308,7 @@ static void MONSTERUNIQUE_AssignRandomUMods(Object_140CABFA0_5* ptGame, UNIT* pA
     }
     int nLocal6 = MONSTERUNIQUE_GetUModCount((unsigned char*)nLocal5);
 #line 656 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT_TEXT(nLocal6 < 8, "nNumCurrMods < UNIQUE_MAX_MODS - 1");
+    BC_ASSERT_TEXT(nLocal6 < 8, "nNumCurrMods < UNIQUE_MAX_MODS - 1");
     if (nLocal6 >= 8)
     {
         sub_0000000140CBB980(pArg6);
@@ -2348,7 +2316,7 @@ static void MONSTERUNIQUE_AssignRandomUMods(Object_140CABFA0_5* ptGame, UNIT* pA
     }
     void* hRand = UNITS_GetSeed(pArg2);
 #line 663 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT_TEXT(hRand, "hRand");
+    BC_ASSERT(hRand);
     if (!hRand)
     {
         sub_0000000140CBB980(pArg6);
@@ -2406,7 +2374,7 @@ static void MONSTERUNIQUE_TransferUMods(void* pArg1, void* pArg2, unsigned char 
     unsigned long long nLocal1 = (unsigned long long)((void*(*)(void*))MONSTERUNIQUE_GetUMods)(pArg1);
     unsigned long long nLocal2 = (unsigned long long)((void*(*)(void*))MONSTERUNIQUE_GetUMods)(pArg2);
 #line 728 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT_TEXT(nLocal1 && nLocal2, "ptSrc && ptDst");
+    BC_ASSERT_TEXT(nLocal1 && nLocal2, "ptSrc && ptDst");
     if (!nLocal1 || !nLocal2)
     {
         return;
@@ -2577,7 +2545,7 @@ static void sub_0000000140CACE40(void* pArg1, int nArg2)
 void MONSTERUNIQUE_UMod2_HealthBonus(void* pArg1, int nArg2, int nArg3)
 {
 #line 997 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT_TEXT(pArg1 && UnitGetType((UNIT*)pArg1) == 1, "hUnit && UnitGetType(hUnit) == UNIT_MONSTER");
+    BC_ASSERT_TEXT(pArg1 && UnitGetType((UNIT*)pArg1) == 1, "hUnit && UnitGetType(hUnit) == UNIT_MONSTER");
     if (!pArg1 || UnitGetType((UNIT*)pArg1) != 1)
     {
         return;
@@ -2615,12 +2583,12 @@ void MONSTERUNIQUE_UMod2_HealthBonus(void* pArg1, int nArg2, int nArg3)
 void sub_0000000140CAD050(UNIT* hUnit, int nArg2, int nArg3)
 {
 #line 1040 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != 1)
         return;
     D2GameStrc* ptGame = SUNIT_GetGameFromUnit(hUnit);
 #line 1047 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     if (!ptGame)
         return;
     void* pLocal1 = sub_0000000140C1DDE0(hUnit);
@@ -2646,14 +2614,14 @@ void sub_0000000140CAD050(UNIT* hUnit, int nArg2, int nArg3)
 static void MONSTERUNIQUE_ApplyMonsterPenalty(void* pArg1, int nArg2, int nArg3)
 {
 #line 1086 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT_TEXT(pArg1 && UnitGetType((UNIT*)pArg1) == 1, "hUnit && UnitGetType(hUnit) == UNIT_MONSTER");
+    BC_ASSERT_TEXT(pArg1 && UnitGetType((UNIT*)pArg1) == 1, "hUnit && UnitGetType(hUnit) == UNIT_MONSTER");
     if (!pArg1 || UnitGetType((UNIT*)pArg1) != 1)
     {
         return;
     }
     void* ptGame = SUNIT_GetGameFromUnit((UNIT*)pArg1);
 #line 1093 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame");
+    BC_ASSERT(ptGame);
     if (!ptGame)
     {
         return;
@@ -2710,12 +2678,12 @@ static void MONSTERUNIQUE_ApplyMonsterPenalty(void* pArg1, int nArg2, int nArg3)
 void MONSTERUNIQUE_UMod36_Ghostly(UNIT* hUnit, int nUMod, int bUnique)
 {
 #line 1167 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != UNIT_MONSTER)
         return;
     D2GameStrc* ptGame = SUNIT_GetGameFromUnit(hUnit);
 #line 1174 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     if (!ptGame)
         return;
     if (!bUnique)
@@ -2744,7 +2712,7 @@ void MONSTERUNIQUE_UMod36_Ghostly(UNIT* hUnit, int nUMod, int bUnique)
 void MONSTERUNIQUE_UMod37_Fanatic(UNIT* hUnit, int nArg2, int nArg3)
 {
 #line 1221 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != 1)
         return;
     if (nArg3 == 0)
@@ -2757,7 +2725,7 @@ void MONSTERUNIQUE_UMod37_Fanatic(UNIT* hUnit, int nArg2, int nArg3)
 void MONSTERUNIQUE_UMod38_Possessed(UNIT* hUnit, int nArg2, int nArg3)
 {
 #line 1243 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != 1)
         return;
     if (nArg3 == 0)
@@ -2771,14 +2739,14 @@ void MONSTERUNIQUE_UMod38_Possessed(UNIT* hUnit, int nArg2, int nArg3)
 void MONSTERUNIQUE_UModChampion(void* pArg1, int nArg2, int nArg3)
 {
 #line 1267 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT_TEXT(pArg1 && UnitGetType((UNIT*)pArg1) == 1, "hUnit && UnitGetType(hUnit) == UNIT_MONSTER");
+    BC_ASSERT_TEXT(pArg1 && UnitGetType((UNIT*)pArg1) == 1, "hUnit && UnitGetType(hUnit) == UNIT_MONSTER");
     if (!pArg1 || UnitGetType((UNIT*)pArg1) != 1)
     {
         return;
     }
     Object_140CADA60_3* ptGame = (Object_140CADA60_3*)SUNIT_GetGameFromUnit((UNIT*)pArg1);
 #line 1274 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame");
+    BC_ASSERT(ptGame);
     if (!ptGame)
     {
         return;
@@ -2815,12 +2783,12 @@ void MONSTERUNIQUE_UModChampion(void* pArg1, int nArg2, int nArg3)
 void MONSTERUNIQUE_UMod41_AlwaysRun(UNIT* hUnit, int nArg2, int nArg3)
 {
 #line 1319 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != 1)
         return;
     D2GameStrc* ptGame = SUNIT_GetGameFromUnit(hUnit);
 #line 1326 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     if (!ptGame)
         return;
     EVENT_SetEvent((Game*)ptGame, (UNIT*)((Unit*)hUnit), 7, ptGame->nFrame + 75, nArg2, 0, 0);
@@ -2830,7 +2798,7 @@ void MONSTERUNIQUE_UMod41_AlwaysRun(UNIT* hUnit, int nArg2, int nArg3)
 void MONSTERUNIQUE_UMod26_Teleport(UNIT* hUnit, int nArg2, int nArg3)
 {
 #line 1341 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != 1)
         return;
     if (nArg3 == 0)
@@ -2850,7 +2818,7 @@ static int sub_0000000140CADE50(int nArg1, Object_140CADE50* pArg2)
 static void MONSTERUNIQUE_UMod30_AuraEnchanted(UNIT* pArg1, int nArg2, int nArg3)
 {
 #line 1440 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT_TEXT(pArg1 && UnitGetType(pArg1) == 1, "hUnit && UnitGetType(hUnit) == UNIT_MONSTER");
+    BC_ASSERT_TEXT(pArg1 && UnitGetType(pArg1) == 1, "hUnit && UnitGetType(hUnit) == UNIT_MONSTER");
     if (!pArg1 || UnitGetType(pArg1) != 1)
     {
         return;
@@ -2958,14 +2926,14 @@ static int sub_0000000140CAE2A0(int nArg1, void* pArg2, void* pArg3)
 void MONSTERUNIQUE_UMod5_Strong(void* pArg1, int nArg2, int nArg3)
 {
 #line 1543 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT_TEXT(pArg1 && UnitGetType((UNIT*)pArg1) == 1, "hUnit && UnitGetType(hUnit) == UNIT_MONSTER");
+    BC_ASSERT_TEXT(pArg1 && UnitGetType((UNIT*)pArg1) == 1, "hUnit && UnitGetType(hUnit) == UNIT_MONSTER");
     if (!pArg1 || UnitGetType((UNIT*)pArg1) != 1)
     {
         return;
     }
     Object_140CAE520_3* ptGame = (Object_140CAE520_3*)SUNIT_GetGameFromUnit((UNIT*)pArg1);
 #line 1550 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame");
+    BC_ASSERT(ptGame);
     if (!ptGame)
     {
         return;
@@ -3007,7 +2975,7 @@ void MONSTERUNIQUE_UMod5_Strong(void* pArg1, int nArg2, int nArg3)
 void MONSTERUNIQUE_UMod6_Fast(UNIT* hUnit, int nArg2, int nArg3)
 {
 #line 1599 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != 1)
         return;
     Object_140CAE790* pLocal1 = (Object_140CAE790*)((void*)DATATBLS_GetMonStatsTxtRecord(UnitGetGameVersion((UNIT const*)hUnit), UnitGetClassEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp", 0x645)));
@@ -3022,12 +2990,12 @@ void MONSTERUNIQUE_UMod6_Fast(UNIT* hUnit, int nArg2, int nArg3)
 void MONSTERUNIQUE_UMod9_FireEnchanted(UNIT* hUnit, int nUMod, int bUnique)
 {
 #line 1625 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != UNIT_MONSTER)
         return;
     D2GameStrc* ptGame = SUNIT_GetGameFromUnit(hUnit);
 #line 1632 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     if (!ptGame)
         return;
     const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
@@ -3060,12 +3028,12 @@ void MONSTERUNIQUE_UMod9_FireEnchanted(UNIT* hUnit, int nUMod, int bUnique)
 void MONSTERUNIQUE_UMod17_LightningEnchanted(UNIT* hUnit, int nUMod, int bUnique)
 {
 #line 1678 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != UNIT_MONSTER)
         return;
     D2GameStrc* ptGame = SUNIT_GetGameFromUnit(hUnit);
 #line 1685 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     if (!ptGame)
         return;
     const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
@@ -3097,12 +3065,12 @@ void MONSTERUNIQUE_UMod17_LightningEnchanted(UNIT* hUnit, int nUMod, int bUnique
 void MONSTERUNIQUE_UMod18_ColdEnchanted(UNIT* hUnit, int nUMod, int bUnique)
 {
 #line 1729 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != UNIT_MONSTER)
         return;
     D2GameStrc* ptGame = SUNIT_GetGameFromUnit(hUnit);
 #line 1736 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     if (!ptGame)
         return;
     const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
@@ -3135,12 +3103,12 @@ void MONSTERUNIQUE_UMod18_ColdEnchanted(UNIT* hUnit, int nUMod, int bUnique)
 void MONSTERUNIQUE_UMod23_PoisonEnchanted(UNIT* hUnit, int nUMod, int bUnique)
 {
 #line 1781 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != UNIT_MONSTER)
         return;
     D2GameStrc* ptGame = SUNIT_GetGameFromUnit(hUnit);
 #line 1788 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     if (!ptGame)
         return;
     const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
@@ -3173,12 +3141,12 @@ void MONSTERUNIQUE_UMod23_PoisonEnchanted(UNIT* hUnit, int nUMod, int bUnique)
 void MONSTERUNIQUE_UMod25_ManaSteal(UNIT* hUnit, int nUMod, int bUnique)
 {
 #line 1833 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != UNIT_MONSTER)
         return;
     D2GameStrc* ptGame = SUNIT_GetGameFromUnit(hUnit);
 #line 1840 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     if (!ptGame)
         return;
     const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
@@ -3210,12 +3178,12 @@ void MONSTERUNIQUE_UMod25_ManaSteal(UNIT* hUnit, int nUMod, int bUnique)
 void sub_0000000140CAFC20(UNIT* hUnit, int nArg2, int nArg3)
 {
 #line 1884 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != 1)
         return;
     D2GameStrc* ptGame = SUNIT_GetGameFromUnit(hUnit);
 #line 1891 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     if (!ptGame)
         return;
     SKILLS_GetPassiveState(hUnit, 187, 1);
@@ -3287,7 +3255,7 @@ static void MONSTERUNIQUE_ApplyElementalDamageStats(D2GameStrc* ptGame, UNIT* hU
 #line 2035 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
         D2MissilesTxt* ptStats = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__)));
 #line 2036 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-        D2_ASSERT(ptStats);
+        BC_ASSERT(ptStats);
         if (!ptStats)
             return;
         if (ptStats->an24[1] & gdwBitMasks[5])
@@ -3337,11 +3305,11 @@ static void MONSTERUNIQUE_CurseCallback_ApplyAmplifyDamage(D2GameStrc* ptGame, U
     if (!ptSkill)
         return;
 #line 2114 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT_TEXT(((short*)&ptSkill->wAuraStat)[0] >= -1 && ((short*)&ptSkill->wAuraStat)[0] < DataTablesGetNumStats(ptGame->gameVersion), "ptSkill->wAuraStat[0] >= -1 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ptGame->gameVersion)");
+    BC_ASSERT_TEXT(((short*)&ptSkill->wAuraStat)[0] >= -1 && ((short*)&ptSkill->wAuraStat)[0] < DataTablesGetNumStats(ptGame->gameVersion), "ptSkill->wAuraStat[0] >= -1 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ptGame->gameVersion)");
     if (((short*)&ptSkill->wAuraStat)[0] < -1 || ((short*)&ptSkill->wAuraStat)[0] >= DataTablesGetNumStats(ptGame->gameVersion))
         return;
 #line 2119 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(ptSkill->wAuraTargetState >= 0 && ptSkill->wAuraTargetState < DataTablesGetNumStates(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->wAuraTargetState >= 0 && ptSkill->wAuraTargetState < DataTablesGetNumStates(ptGame->gameVersion));
     if (ptSkill->wAuraTargetState < 0 || ptSkill->wAuraTargetState >= DataTablesGetNumStates(ptGame->gameVersion))
         return;
     Object_140CB0460_1 tLocal2;
@@ -4000,7 +3968,7 @@ void MONSTERUNIQUE_SetTrapDamage(D2GameStrc* ptGame, UNIT* hUnit, int nUMod, int
     STATLIST_SetUnitStat(hUnit, 12, nLevel, 0);
     STATLIST_SetUnitStat(hUnit, 19, nToHit, 0);
 #line 3099 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    D2_ASSERT(UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(UnitGetType(hUnit) == UNIT_MONSTER);
     void* hStatList = sub_0000000140912C50(hUnit, 1);
 #line 3101 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
     switch ((unsigned int)UnitGetClassEx(hUnit, __FILE__, __LINE__))
@@ -4137,13 +4105,13 @@ static void MONSTERUNIQUE_ExecuteUModCallbacks(D2GameStrc* ptGame, UNIT* hUnit, 
     if (eEvent == 2)
     {
 #line 3358 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-        D2_ASSERT_FORMAT(dwParam1 > UNIQUEMOD_NONE && dwParam1 < NUM_UNIQUEMODS, ((bool(*)(D2AssertSite*, const char*, const int&))sub_0000000140CB9610), "Param for MODE_EVENTDO not a valid UNIQUE_MOD, dwParam1: %u", (int)dwParam1);
+        BC_ASSERT_WITH(dwParam1 > UNIQUEMOD_NONE && dwParam1 < NUM_UNIQUEMODS, "dwParam1 > UNIQUEMOD_NONE && dwParam1 < NUM_UNIQUEMODS", "\"Param for MODE_EVENTDO not a valid UNIQUE_MOD, dwParam1: %u\"", ((bool(*)(bcErrorRecord*, const char*, const int&))sub_0000000140CB9610), "Param for MODE_EVENTDO not a valid UNIQUE_MOD, dwParam1: %u", (int)dwParam1);
         if (dwParam1 > UNIQUEMOD_NONE && dwParam1 < NUM_UNIQUEMODS)
         {
             int nUMod = dwParam1;
             bool hasMod = sub_0000000140CA97F0(hUnit, nUMod);
 #line 3363 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-            D2_ASSERT_FORMAT(hasMod, ((bool(*)(D2AssertSite*, const char*, const int&, const unsigned int&))sub_0000000140CB9790), "Monster, %u, does not have unique mod, %u, but an EVENT_UNIQUE_DO is being called on it", UnitGetClassEx(hUnit, __FILE__, __LINE__), (unsigned int)nUMod);
+            BC_ASSERT_WITH(hasMod, "hasMod", "\"Monster, %u, does not have unique mod, %u, but an EVENT_UNIQUE_DO is being called on it\"", ((bool(*)(bcErrorRecord*, const char*, const int&, const unsigned int&))sub_0000000140CB9790), "Monster, %u, does not have unique mod, %u, but an EVENT_UNIQUE_DO is being called on it", UnitGetClassEx(hUnit, __FILE__, __LINE__), (unsigned int)nUMod);
             if (hasMod && ((UModCallback*)&gaUModCallbacks[nUMod].apfnCallbacks)[eEvent])
                 ((UModCallback*)&gaUModCallbacks[nUMod].apfnCallbacks)[eEvent](ptGame, hUnit, nUMod, bChampion);
         }
@@ -4630,7 +4598,7 @@ void sub_0000000140CBC330(Object_140CBC330_1* pArg1, void* pArg2)
 bool sub_0000000140CBC490(Object_140CBC490* pArg1, ...)
 {
     void* pLocal1 = (void*)7;
-    return sub_0000000140334FE0((D2AssertSite*)g_00000001499CF9C8, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
+    return sub_0000000140334FE0((bcErrorRecord*)g_00000001499CF9C8, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
 }
 
 // 0x0000000140CBC6A0
@@ -4659,14 +4627,14 @@ int sub_0000000140CBDCF0(unsigned char nArg1, UNIT* hUnit, int nArg3)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 2006 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
-    D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != 1)
         return 0;
     D2MonStatsTxt* pLocal2 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(nArg1, UnitGetClassEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h", 0x7DB));
     if (!pLocal2 || pLocal2->wMonStatsEx < 0 || (unsigned long long)(long long)pLocal2->wMonStatsEx >= (unsigned long long)((void*)pLocal1->monsterTypeTbl.size()))
         return 0;
 #line 2017 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
-    D2_ASSERT_TEXT(nArg3 >= 0 && (unsigned long long)(long long)nArg3 < (unsigned long long)((void*)pLocal1->monsterTypeTbl.size()), "nType >= 0 && size_t(nType) < dataTable->monsterTypeTbl.size()");
+    BC_ASSERT_TEXT(nArg3 >= 0 && (unsigned long long)(long long)nArg3 < (unsigned long long)((void*)pLocal1->monsterTypeTbl.size()), "nType >= 0 && size_t(nType) < dataTable->monsterTypeTbl.size()");
     if (nArg3 < 0 || (unsigned long long)(long long)nArg3 >= (unsigned long long)((void*)pLocal1->monsterTypeTbl.size()))
         return 0;
     int* pLocal4 = (int*)((void*)&pLocal1->tbl1420[(long long)(nArg3 * pLocal1->n1438)]);
@@ -4684,7 +4652,7 @@ float sub_0000000140CBDFE0(D2SeedStrc* pArg1)
 void sub_0000000140CBF120(Object_140CBF120* pArg1, unsigned long long nArg2)
 {
 #line 1021 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\internal\\chained_hash_table.h"
-    BC_ASSERT_SAY((void*)nArg2 <= sub_0000000140CBF0E0(pArg1), (&c0 = *(char*)(&nArg2), &c1 = *(char*)pArg1), "requested <= max_bucket_count()", "requested", void* pLocal1 = sub_0000000140CBF0E0((&c1)); return sub_0000000140334FE0((D2AssertSite*)&site, (const unsigned long long&)(*(void*const*)(&c0)), (const unsigned long long&)(*(void*const*)(&pLocal1))););
+    BC_ASSERT_SAY((void*)nArg2 <= sub_0000000140CBF0E0(pArg1), (&c0 = *(char*)(&nArg2), &c1 = *(char*)pArg1), "requested <= max_bucket_count()", "requested", void* pLocal1 = sub_0000000140CBF0E0((&c1)); return sub_0000000140334FE0((bcErrorRecord*)&record, (const unsigned long long&)(*(void*const*)(&c0)), (const unsigned long long&)(*(void*const*)(&pLocal1))););
     unsigned char nLocal1;
     sub_0000000140CBE8A0(pArg1, &nLocal1);
     unsigned char nLocal2;

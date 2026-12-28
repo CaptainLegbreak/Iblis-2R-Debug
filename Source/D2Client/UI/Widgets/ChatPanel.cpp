@@ -2,18 +2,13 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 14 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014037A990(&site, message); }() && (__debugbreak(), 0))))
 
 struct Buffer;
-struct D2AssertSite;
 struct Group_1408F3A80_11;
 struct Object_14033E540;
 struct Object_140356B90;
@@ -259,7 +254,7 @@ void sub_00000001408F24B0(ChatPanel* pThis)
 {
     pThis->m_inputTextbox = sub_000000014082CE60(pThis, (void*)"InputBox");
 #line 30 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChatPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pThis->m_inputTextbox, "m_inputTextbox", "Missing input widget for chat.");
+    BC_ASSERT_MESSAGE(pThis->m_inputTextbox, "m_inputTextbox", sub_000000014037A990, "Missing input widget for chat.");
     pThis->p178 = sub_00000001406994F0(pThis, (void*)"ChannelName");
     pThis->n180 = sub_0000000140847840(pThis->m_inputTextbox);
     if (pThis->p178)
@@ -547,7 +542,7 @@ void sub_00000001408F4630(Object_1408F4630* pArg1)
 // 0x00000001408F4840
 bool sub_00000001408F4840(Object_1408F4840* pArg1, ...)
 {
-    return sub_0000000140334FE0((D2AssertSite*)g_000000014998FDC0, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pArg1->p08->n18)));
+    return sub_0000000140334FE0((bcErrorRecord*)g_000000014998FDC0, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pArg1->p08->n18)));
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001408F30D0, 0x00000001408F46A0, 0x00000001408F4920

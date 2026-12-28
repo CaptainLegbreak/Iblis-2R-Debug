@@ -4,7 +4,7 @@
 // iblis: std:c++17
 #include <cstring>
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/GamePrivate.h"
 
 
@@ -496,7 +496,7 @@ int ROSTERPETS_IsOwnedByPlayer(UNIT* pArg1)
     int nLocal1 = ROSTERPETS_FindRosterIndex(UnitGetIdEx(pArg1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\RosterPets.cpp"), 610));
     int dwControlId = UnitGetIdEx(UnitGetControl(UnitGetControlIndex()), (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\RosterPets.cpp"), 611);
 #line 613 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\RosterPets.cpp"
-    D2_ASSERT(dwControlId != 0xFFFFFFFF);
+    BC_ASSERT(dwControlId != 0xFFFFFFFF);
     if (nLocal1 != -1)
         return sub_000000014063BE40(nLocal1, dwControlId, 8);
     return 1;
@@ -663,7 +663,7 @@ void sub_0000000140511BF0(int nArg1, int nArg2, int nArg3, unsigned short nArg4,
     sub_0000000140511AD0(nArg1, nArg2, nArg3, nArg4);
     ptPet = sub_0000000140511F60(nArg1);
 #line 156 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\RosterPets.cpp"
-    D2_ASSERT(ptPet);
+    BC_ASSERT(ptPet);
     ptPet->n08 = nArg1;
     ptPet->dwOwnerId = nArg2;
     ptPet->nType = nArg3;

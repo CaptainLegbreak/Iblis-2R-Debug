@@ -3,7 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/Quest.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Game.h"
 #include "D2R/Records.h"
 #include "D2Game/QuestsPrivate.h"
@@ -263,7 +263,7 @@ int sub_0000000140F30AE0(Object_140F30AE0* pObjectParam)
         QUESTS_UnitIterate(pLocal1, 1, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT3Q1_UnitIterate_StatusCyclerEx, false);
     }
 #line 639 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q1.cpp"
-    D2_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);
+    BC_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);
     int nLocal8 = 1;
     sub_0000000140F43610(&tLocal3);
     return nLocal8;

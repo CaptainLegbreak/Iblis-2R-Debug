@@ -6,61 +6,17 @@
 #include <new>
 #include <intrin.h>
 #include "D2UI/UISystem.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "intrin.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/UIPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403EA630(&site, message); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_ASSERT_SAY(expr, captures, text, message, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        __VA_ARGS__ }() && (__debugbreak(), 0)))
-#define D2_ASSERT_TEXT_MESSAGE_sub_0000000140419ED0(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140419ED0(&site, message); }() && (__debugbreak(), 0))))
-#define BC_ASSERT_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "\"" message "\"", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, message, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_VERIFY_VALUE(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_ARGS(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
 
 struct ArrayRecord;
 struct Array_14041FD60;
 struct Bits64_0_63;
 struct Buffer;
-struct D2AssertArgsStrc;
-struct D2AssertSite;
-struct D2DetailedAssertSite;
 struct D2DrlgActStrc;
 struct D2ElementVector_14041C860;
 struct DynArray;
@@ -351,7 +307,6 @@ struct Tile_1403916E0;
 struct Tileset_149D3B350;
 struct Vector_1403C02D0;
 struct Vector_14041CC50;
-struct VerifySite;
 struct sub_00000001419998F0_SaveContainer;
 
 
@@ -375,14 +330,6 @@ struct Array_14041FD60
     unsigned long long nSize;               // 0x08
 };
 struct Bits64_0_63 { unsigned long long b : 63; };
-struct D2DetailedAssertSite
-{
-    const char* szFile;                     // 0x00
-    int nLine;                              // 0x08
-    void* p10;                              // 0x10
-    const char* szTitle;                    // 0x18
-    const char* szDetails;                  // 0x20
-};
 struct D2ElementVector_14041C860
 {
     D2ElementVector_14041C860& operator=(D2ElementVector_14041C860 const&);   // 0x000000014041C860
@@ -1898,15 +1845,6 @@ struct Vector_14041CC50
     Element_14041CC50& operator[](unsigned long long);   // 0x000000014041CC50
     void* _unk0x00[1];
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 extern bool g_0000000149D3B2D4;   // 0x0000000149D3B2D4
 extern Tileset_149D3B350 g_0000000149D3B350[4];   // 0x0000000149D3B350
@@ -2108,7 +2046,7 @@ void sub_0000000140411360()
     UISystem::Broadcast(sub_0000000140390D80(pLocal3, pLocal5));
     sub_0000000140356B90((Object_140356B90*)(&tLocal4));
 #line 479 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-    D2_ASSERT_TEXT_MESSAGE(((Object_140411360*)((char*)g_0000000149D3B350))[0].n4C > 0, "s_tilesets[0].totalTiles > 0", "Widget did not call AutoMapSetTilesetPaths() to load the sprites!");
+    BC_ASSERT_MESSAGE(((Object_140411360*)((char*)g_0000000149D3B350))[0].n4C > 0, "s_tilesets[0].totalTiles > 0", sub_00000001403EA630, "Widget did not call AutoMapSetTilesetPaths() to load the sprites!");
     int nLocal6 = 0;
     for (; nLocal6 < 0x800; ++nLocal6)
     {
@@ -2212,7 +2150,7 @@ void sub_0000000140411890(void* pArg1, Object_140411890_2* pArg2, Object_1404118
         {
             int nLocal5 = sub_0000000140417400();
 #line 2398 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-            if (BC_VERIFY_VALUE_WITH(nLocal5, "tilesetId != AutoMapTilesetId::Default", "\"The current layer somehow has custom tiles but no custom tileset\"", sub_0000000140419BF0, "The current layer somehow has custom tiles but no custom tileset"))
+            if (BC_VERIFY_MESSAGE(nLocal5, "tilesetId != AutoMapTilesetId::Default", sub_0000000140419BF0, "The current layer somehow has custom tiles but no custom tileset"))
             {
                 sub_0000000140415F50(nLocal5, &((Object_140411890_5*)g_0000000149D3D4B8)->n80, (Object_140415F50_4*)(&tLocal4), pArg3);
             }
@@ -2425,11 +2363,6 @@ void* sub_0000000140412580(void* pArg1)
         return sub_0000000140415910(nLocal2);
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140419AC0(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000140412660
 void sub_0000000140412660(int nArg1, int nArg2, int nArg3, int nArg4)
 {
@@ -2481,7 +2414,7 @@ void sub_0000000140412660(int nArg1, int nArg2, int nArg3, int nArg4)
     }
     default:
 #line 1811 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-        D2_ASSERT_TEXT_MESSAGE(false, "false", "AutoMapAddTown() - Why are you calling this function here???");
+        BC_ASSERT_MESSAGE(false, "false", sub_0000000140419AC0, "AutoMapAddTown() - Why are you calling this function here???");
         return;
     }
     tLocal3.p00 = (void*)((long long*)g_0000000145BE69C8)[pLocal4->n04];
@@ -2531,11 +2464,6 @@ void sub_0000000140412660(int nArg1, int nArg2, int nArg3, int nArg4)
         sub_0000000140415910(nLocal2);
     }
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403EA630(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x0000000140412B10
 void sub_0000000140412B10(int nArg1)
@@ -2552,16 +2480,11 @@ void sub_0000000140412B10(int nArg1)
     }
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001404194C0(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000140412BB0
 static void sub_0000000140412BB0(Object_140412BB0* pArg1)
 {
 #line 636 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-    D2_ASSERT_TEXT_MESSAGE(!sub_00000001403C2DA0(&pArg1->n00), "!tileChunkPaths.empty()", "AutoMapTilesetsInit was never called");
+    BC_ASSERT_MESSAGE(!sub_00000001403C2DA0(&pArg1->n00), "!tileChunkPaths.empty()", sub_00000001404194C0, "AutoMapTilesetsInit was never called");
     void* pLocal1 = sub_0000000140412B80() == 1 && !sub_00000001403C2DA0(&pArg1->n18) ? (void*)(&pArg1->n18) : (void*)pArg1;
     void* pLocal2 = pLocal1;
     int nLocal3 = (int)(long long)sub_00000001403B8000(pLocal2);
@@ -2589,12 +2512,12 @@ static void sub_0000000140412BB0(Object_140412BB0* pArg1)
             {
                 void* pLocal13 = &pArg1->n30;
 #line 656 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                BC_ASSERT_SAY(sub_00000001415B69A0((Object_1415B69A0*)&((Vector_14041CC50*)pLocal13)->operator[]((long long)nLocal5)) == pArg1->n48, (&c0 = *(Object_14041D970_1_in12BB0*)pArg1, &c1 = *(Object_14041D970_2*)(&nLocal5)), "tileChunks[i].GetNumFrames() == tilesPerChunk", "\"All tile chunks except the last must have the same number of tiles.\"", void* pLocal1 = &(&c0)->n30; int nLocal2 = sub_00000001415B69A0((Object_1415B69A0*)&((Vector_14041CC50*)pLocal1)->operator[]((long long)(&c1)->n00)); return sub_0000000140419D70(&site, (void*)"All tile chunks except the last must have the same number of tiles.", &(&c0)->n48, (&c1), &nLocal2););
+                BC_ASSERT_SAY(sub_00000001415B69A0((Object_1415B69A0*)&((Vector_14041CC50*)pLocal13)->operator[]((long long)nLocal5)) == pArg1->n48, (&c0 = *(Object_14041D970_1_in12BB0*)pArg1, &c1 = *(Object_14041D970_2*)(&nLocal5)), "tileChunks[i].GetNumFrames() == tilesPerChunk", "\"All tile chunks except the last must have the same number of tiles.\"", void* pLocal1 = &(&c0)->n30; int nLocal2 = sub_00000001415B69A0((Object_1415B69A0*)&((Vector_14041CC50*)pLocal1)->operator[]((long long)(&c1)->n00)); return sub_0000000140419D70(&record, (void*)"All tile chunks except the last must have the same number of tiles.", &(&c0)->n48, (&c1), &nLocal2););
                 void* pLocal14 = &pArg1->n30;
                 void* pLocal15 = &((Vector_14041CC50*)pLocal14)->operator[]((long long)nLocal5);
                 void* pLocal16;
 #line 659 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                BC_ASSERT_SAY(sub_000000014041CB00((Object_14041CB00*)sub_00000001415B6880((Object_1415B6880_1*)pLocal15, (Object_1415B6880_3*)(&pLocal16), 0), (Object_14041CB00_1*)(&pArg1->p50)), (&c0 = *(Object_14041DA20_1_in12BB0*)pArg1, &c1 = *(Object_14041DA20_2*)(&nLocal5)), "tileChunks[i].GetSize() == tileSize", "\"All tile chunks must have the same dimensions.\"", void* pLocal1 = &(&c0)->n30; void* pLocal2 = &((Vector_14041CC50*)pLocal1)->operator[]((long long)(&c1)->n00); void* pLocal4; void* pLocal3 = sub_00000001415B6880((Object_1415B6880_1*)pLocal2, (Object_1415B6880_3*)(&pLocal4), 0); void* pLocal5 = (&c1); void* pLocal6 = &(&c0)->n50; return ((bool(*)(Object_140419960_2*, void*, void*, void*, void*))sub_0000000140419960)((Object_140419960_2*)&site, (void*)"All tile chunks must have the same dimensions.", pLocal6, pLocal5, pLocal3););
+                BC_ASSERT_SAY(sub_000000014041CB00((Object_14041CB00*)sub_00000001415B6880((Object_1415B6880_1*)pLocal15, (Object_1415B6880_3*)(&pLocal16), 0), (Object_14041CB00_1*)(&pArg1->p50)), (&c0 = *(Object_14041DA20_1_in12BB0*)pArg1, &c1 = *(Object_14041DA20_2*)(&nLocal5)), "tileChunks[i].GetSize() == tileSize", "\"All tile chunks must have the same dimensions.\"", void* pLocal1 = &(&c0)->n30; void* pLocal2 = &((Vector_14041CC50*)pLocal1)->operator[]((long long)(&c1)->n00); void* pLocal4; void* pLocal3 = sub_00000001415B6880((Object_1415B6880_1*)pLocal2, (Object_1415B6880_3*)(&pLocal4), 0); void* pLocal5 = (&c1); void* pLocal6 = &(&c0)->n50; return ((bool(*)(Object_140419960_2*, void*, void*, void*, void*))sub_0000000140419960)((Object_140419960_2*)&record, (void*)"All tile chunks must have the same dimensions.", pLocal6, pLocal5, pLocal3););
             }
         }
     }
@@ -2605,13 +2528,8 @@ static void sub_0000000140412BB0(Object_140412BB0* pArg1)
         return;
     }
 #line 671 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-    D2_ASSERT_TEXT_MESSAGE_sub_0000000140419ED0(pArg1->n4C == nLocal17, "totalTiles == foundTiles", "Number of automap tiles should not change! This could cause map saves to be deleted!");
+    BC_ASSERT_MESSAGE(pArg1->n4C == nLocal17, "totalTiles == foundTiles", sub_0000000140419ED0, "Number of automap tiles should not change! This could cause map saves to be deleted!");
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403EA630(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x0000000140412F60
 static void sub_0000000140412F60(Object_140412F60* pArg1)
@@ -2627,9 +2545,9 @@ static void sub_0000000140412F60(Object_140412F60* pArg1)
 static void* sub_0000000140412FC0(Object_140412FC0* pArg1, int nArg2, int* frameOut)
 {
 #line 686 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-    D2_ASSERT_TEXT(nArg2 >= 0 && nArg2 < pArg1->n4C, "0 <= tileId && tileId < totalTiles");
+    BC_ASSERT_TEXT(nArg2 >= 0 && nArg2 < pArg1->n4C, "0 <= tileId && tileId < totalTiles");
 #line 687 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-    D2_ASSERT(frameOut);
+    BC_ASSERT(frameOut);
     *frameOut = nArg2 % pArg1->n48;
     void* pLocal1 = &pArg1->n30;
     return sub_000000014041CCC0(pLocal1, (void*)(long long)(nArg2 / pArg1->n48));
@@ -2806,12 +2724,12 @@ static void sub_00000001404139F0()
         else
         {
 #line 614 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-            BC_ASSERT_WITH(bcAbs((*(Scale_14041CF60*)g_0000000149D3D4C0).x - scale.x) < 0.00001f && bcAbs((*(Scale_14041CF60*)g_0000000149D3D4C0).y - scale.y) < 0.00001f, "bcAbs(s_tilesetsScale.x - scale.x) < 0.00001f && bcAbs(s_tilesetsScale.y - scale.y) < 0.00001f", "Automap tilesets must all have the same scale", ((bool(*)(D2AssertSite*, const char*, const Scale_14041CF60&, const Scale_14041CF60&))sub_00000001404197C0), (*(Scale_14041CF60*)g_0000000149D3D4C0), scale);
+            BC_ASSERT_WITH(bcAbs((*(Scale_14041CF60*)g_0000000149D3D4C0).x - scale.x) < 0.00001f && bcAbs((*(Scale_14041CF60*)g_0000000149D3D4C0).y - scale.y) < 0.00001f, "bcAbs(s_tilesetsScale.x - scale.x) < 0.00001f && bcAbs(s_tilesetsScale.y - scale.y) < 0.00001f", "\"Automap tilesets must all have the same scale\"", ((bool(*)(bcErrorRecord*, const char*, const Scale_14041CF60&, const Scale_14041CF60&))sub_00000001404197C0), "Automap tilesets must all have the same scale", (*(Scale_14041CF60*)g_0000000149D3D4C0), scale);
         }
     }
     (*(Sprite_149D3B328*)g_0000000149D3B328).sub_00000001415B6E90("AUTOMAP/Units", 0);
 #line 620 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-    BC_ASSERT_WITH((*(Sprite_149D3B328*)g_0000000149D3B328).sub_00000001415B69A0() >= 8, "s_unitMarkersSprite.GetNumFrames() >= int(AutoMapUnitMarker::Count)", "Not enough frames in unit marker sprite", ((bool(*)(D2AssertSite*, const char*, const int&, const int&))sub_0000000140419630), (*(Sprite_149D3B328*)g_0000000149D3B328).sub_00000001415B69A0(), 8);
+    BC_ASSERT_WITH((*(Sprite_149D3B328*)g_0000000149D3B328).sub_00000001415B69A0() >= 8, "s_unitMarkersSprite.GetNumFrames() >= int(AutoMapUnitMarker::Count)", "\"Not enough frames in unit marker sprite\"", ((bool(*)(bcErrorRecord*, const char*, const int&, const int&))sub_0000000140419630), "Not enough frames in unit marker sprite", (*(Sprite_149D3B328*)g_0000000149D3B328).sub_00000001415B69A0(), 8);
     void* pFrame;
     g_0000000149D3D4C8 = *(void**)(*(Sprite_149D3B328*)g_0000000149D3B328).sub_00000001415B6880(&pFrame, 0);
 }
@@ -2906,7 +2824,7 @@ static void* sub_0000000140414030(void* pArg1, void* pArg2)
     void* pLocal4 = (void*)(unsigned long long)(unsigned int)sub_0000000140340A90(&tLocal5);
     sub_0000000140BCB050(&tLocal5, pLocal4, pLocal2, pLocal3, 0);
 #line 1046 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-    D2_ASSERT_TEXT(sub_00000001403BD260(sub_000000014041E530(pArg1), &tLocal5), "container.GetName() == containerName");
+    BC_ASSERT_TEXT(sub_00000001403BD260(sub_000000014041E530(pArg1), &tLocal5), "container.GetName() == containerName");
     void* pLocal6 = g_0000000149951AF0;
     void* pLocal7 = sub_0000000140367DC0();
     Object_140414030_1 tLocal9;
@@ -3125,13 +3043,13 @@ static void AUTOMAP_LoadAutomapLayer(void* pArg1, void* pArg2)
                 ((void(*)(void*, void*))sub_000000014041B7D0)(&tFrame1.pLocal7, tFrame1.tLocal3.p20);
                 tFrame1.tLocal3.n10 = sub_00000001419FAAF0((Object_1419FAAF0*)pLocal1, sub_00000001404205C0(&tFrame1.pLocal7), tFrame1.tLocal3.n6C, (unsigned long long)pLocal6);
 #line 1337 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                D2_ASSERT_TEXT(tFrame1.tLocal3.n10 == tFrame1.tLocal3.n6C, "bytesRead == tAutoData.dwFloorSize");
+                BC_ASSERT_TEXT(tFrame1.tLocal3.n10 == tFrame1.tLocal3.n6C, "bytesRead == tAutoData.dwFloorSize");
                 pLocal6 = &((char*)pLocal6)[tFrame1.tLocal3.n10];
                 unsigned int nLocal8 = 0;
                 for (; (void*)(unsigned long long)nLocal8 < tFrame1.tLocal3.p20; nLocal8 += 3)
                 {
 #line 1342 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                    if (BC_VERIFY_VALUE(((Object_140414AF0_2*)((char*)g_0000000149D3B350))[0].n4C > 0, "s_tilesets[int(AutoMapTilesetId::Default)].totalTiles > 0") && ((Object_140414AF0_3*)sub_000000014041CBB0((short**)(&tFrame1.pLocal7), (void*)(unsigned long long)nLocal8))->n00 >= ((Object_140414AF0_2*)((char*)g_0000000149D3B350))[0].n4C)
+                    if (BC_VERIFY_TEXT(((Object_140414AF0_2*)((char*)g_0000000149D3B350))[0].n4C > 0, "s_tilesets[int(AutoMapTilesetId::Default)].totalTiles > 0") && ((Object_140414AF0_3*)sub_000000014041CBB0((short**)(&tFrame1.pLocal7), (void*)(unsigned long long)nLocal8))->n00 >= ((Object_140414AF0_2*)((char*)g_0000000149D3B350))[0].n4C)
                     {
                         AUTOMAP_UnlinkAutomapLayer(pLocal1, tFrame1.aLocal2, tFrame1.nLocal4);
                         break;
@@ -3152,13 +3070,13 @@ static void AUTOMAP_LoadAutomapLayer(void* pArg1, void* pArg2)
                 ((void(*)(void*, void*))sub_000000014041B7D0)(&tFrame1.pLocal13, tFrame1.tLocal3.p30);
                 tFrame1.tLocal3.n0C = sub_00000001419FAAF0((Object_1419FAAF0*)pLocal1, sub_00000001404205C0(&tFrame1.pLocal13), tFrame1.tLocal3.n70, (unsigned long long)pLocal6);
 #line 1358 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                D2_ASSERT_TEXT(tFrame1.tLocal3.n0C == tFrame1.tLocal3.n70, "bytesRead == tAutoData.dwWallsSize");
+                BC_ASSERT_TEXT(tFrame1.tLocal3.n0C == tFrame1.tLocal3.n70, "bytesRead == tAutoData.dwWallsSize");
                 pLocal6 = &((char*)pLocal6)[tFrame1.tLocal3.n0C];
                 unsigned int nLocal14 = 0;
                 for (; (void*)(unsigned long long)nLocal14 < tFrame1.tLocal3.p30; nLocal14 += 3)
                 {
 #line 1363 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                    if (BC_VERIFY_VALUE(((Object_140414AF0_2*)((char*)g_0000000149D3B350))[0].n4C > 0, "s_tilesets[int(AutoMapTilesetId::Default)].totalTiles > 0") && ((Object_140414AF0_3*)sub_000000014041CBB0((short**)(&tFrame1.pLocal13), (void*)(unsigned long long)nLocal14))->n00 >= ((Object_140414AF0_2*)((char*)g_0000000149D3B350))[0].n4C)
+                    if (BC_VERIFY_TEXT(((Object_140414AF0_2*)((char*)g_0000000149D3B350))[0].n4C > 0, "s_tilesets[int(AutoMapTilesetId::Default)].totalTiles > 0") && ((Object_140414AF0_3*)sub_000000014041CBB0((short**)(&tFrame1.pLocal13), (void*)(unsigned long long)nLocal14))->n00 >= ((Object_140414AF0_2*)((char*)g_0000000149D3B350))[0].n4C)
                     {
                         AUTOMAP_UnlinkAutomapLayer(pLocal1, tFrame1.aLocal2, tFrame1.nLocal4);
                         break;
@@ -3181,13 +3099,13 @@ static void AUTOMAP_LoadAutomapLayer(void* pArg1, void* pArg2)
                     ((void(*)(void*, void*))sub_000000014041B7D0)(&tFrame1.pLocal19, tFrame1.tLocal3.p40);
                     tFrame1.tLocal3.n14 = sub_00000001419FAAF0((Object_1419FAAF0*)pLocal1, sub_00000001404205C0(&tFrame1.pLocal19), tFrame1.tLocal3.n74, (unsigned long long)pLocal6);
 #line 1383 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                    D2_ASSERT_TEXT(tFrame1.tLocal3.n14 == tFrame1.tLocal3.n74, "bytesRead == tAutoData.dwUnitsSize");
+                    BC_ASSERT_TEXT(tFrame1.tLocal3.n14 == tFrame1.tLocal3.n74, "bytesRead == tAutoData.dwUnitsSize");
                     pLocal6 = &((char*)pLocal6)[tFrame1.tLocal3.n14];
                     tFrame1.nLocal20 = 0;
                     for (; (void*)(unsigned long long)tFrame1.nLocal20 < tFrame1.tLocal3.p40; tFrame1.nLocal20 += 3)
                     {
 #line 1388 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                        if (BC_VERIFY_VALUE(((Object_140414AF0_2*)((char*)g_0000000149D3B350))[0].n4C > 0, "s_tilesets[int(AutoMapTilesetId::Default)].totalTiles > 0") && ((Object_140414AF0_3*)sub_000000014041CBB0((short**)(&tFrame1.pLocal19), (void*)(unsigned long long)tFrame1.nLocal20))->n00 >= ((Object_140414AF0_2*)((char*)g_0000000149D3B350))[0].n4C)
+                        if (BC_VERIFY_TEXT(((Object_140414AF0_2*)((char*)g_0000000149D3B350))[0].n4C > 0, "s_tilesets[int(AutoMapTilesetId::Default)].totalTiles > 0") && ((Object_140414AF0_3*)sub_000000014041CBB0((short**)(&tFrame1.pLocal19), (void*)(unsigned long long)tFrame1.nLocal20))->n00 >= ((Object_140414AF0_2*)((char*)g_0000000149D3B350))[0].n4C)
                         {
                             AUTOMAP_UnlinkAutomapLayer(pLocal1, tFrame1.aLocal2, tFrame1.nLocal4);
                             break;
@@ -3213,7 +3131,7 @@ static void AUTOMAP_LoadAutomapLayer(void* pArg1, void* pArg2)
                 ((void(*)(void*, void*))sub_000000014041B7D0)(&tFrame1.tLocal3, tFrame1.tLocal3.p50);
                 tFrame1.tLocal3.n08 = sub_00000001419FAAF0((Object_1419FAAF0*)pLocal1, sub_00000001404205C0(&tFrame1.tLocal3), tFrame1.tLocal3.n78, (unsigned long long)pLocal6);
 #line 1411 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                D2_ASSERT_TEXT(tFrame1.tLocal3.n08 == tFrame1.tLocal3.n78, "bytesRead == tAutoData.dwExtraSize");
+                BC_ASSERT_TEXT(tFrame1.tLocal3.n08 == tFrame1.tLocal3.n78, "bytesRead == tAutoData.dwExtraSize");
                 if (false)
                 {
                     sub_000000014041A880(&tFrame1.tLocal3.n08);
@@ -3222,7 +3140,7 @@ static void AUTOMAP_LoadAutomapLayer(void* pArg1, void* pArg2)
                 for (; (void*)(unsigned long long)tFrame1.nLocal25 < tFrame1.tLocal3.p50; tFrame1.nLocal25 += 3)
                 {
 #line 1416 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                    if (BC_VERIFY_VALUE(((Object_140414AF0_2*)((char*)g_0000000149D3B350))[tFrame1.tLocal3.n64].n4C > 0, "s_tilesets[tAutoData.nExtra].totalTiles > 0") && ((Object_140414AF0_3*)sub_000000014041CBB0((short**)(&tFrame1.tLocal3), (void*)(unsigned long long)tFrame1.nLocal25))->n00 >= ((Object_140414AF0_2*)((char*)g_0000000149D3B350))[tFrame1.tLocal3.n64].n4C)
+                    if (BC_VERIFY_TEXT(((Object_140414AF0_2*)((char*)g_0000000149D3B350))[tFrame1.tLocal3.n64].n4C > 0, "s_tilesets[tAutoData.nExtra].totalTiles > 0") && ((Object_140414AF0_3*)sub_000000014041CBB0((short**)(&tFrame1.tLocal3), (void*)(unsigned long long)tFrame1.nLocal25))->n00 >= ((Object_140414AF0_2*)((char*)g_0000000149D3B350))[tFrame1.tLocal3.n64].n4C)
                     {
                         AUTOMAP_UnlinkAutomapLayer(pLocal1, tFrame1.aLocal2, tFrame1.nLocal4);
                         break;
@@ -3439,7 +3357,7 @@ static void sub_0000000140415F50(int nArg1, void* pArg2, Object_140415F50_4* pAr
 static bool AUTOMAP_GetAutomapUnitColor(UNIT* pArg1, int* outMarker, int* outName)
 {
 #line 1997 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-    D2_ASSERT(outMarker && outName);
+    BC_ASSERT(outMarker && outName);
     int nLocal1;
     unsigned int nLocal2;
     int nLocal3;
@@ -3639,7 +3557,7 @@ static void sub_0000000140416D70(void* pArg1, int nArg2, float fArg3)
     if (nArg2 == -1)
         return;
 #line 2231 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-    D2_ASSERT_ARGS(nArg2 >= 0 && nArg2 < 8, "AutoMapUnitMarker(0) <= type && type < AutoMapUnitMarker::Count", "\"Unknown automap unit marker type\"", sub_0000000140419380, "Unknown automap unit marker type", nArg2);
+    BC_ASSERT_WITH(nArg2 >= 0 && nArg2 < 8, "AutoMapUnitMarker(0) <= type && type < AutoMapUnitMarker::Count", "\"Unknown automap unit marker type\"", sub_0000000140419380, "Unknown automap unit marker type", nArg2);
     void* pLocal1 = sub_0000000140357790((Object_140357790_1*)((char*)&g_0000000149D3D4C8), 2);
     void* pLocal2 = sub_000000014041CE20((Object_14041CE20_1*)(&pLocal1), fArg3);
     sub_000000014041DD50((Object_14041DD50*)(&pArg1), (Object_14041DD50_1*)(&pLocal2));
@@ -3732,7 +3650,7 @@ static void sub_0000000140416E80(UNIT* pArg1, Object_140416E80_1* pArg2)
                 break;
             default:
 #line 2306 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                D2_ASSERT_ARGS(0, "false", "\"Unknown automap unit name type\"", sub_0000000140419220, "Unknown automap unit name type", nLocal1);
+                BC_ASSERT_WITH(0, "false", "\"Unknown automap unit name type\"", sub_0000000140419220, "Unknown automap unit name type", nLocal1);
             }
         }
     }
@@ -3825,13 +3743,13 @@ void* sub_0000000140419580(Object_140419580* pArg1, void* pArg2, void* pArg3, vo
 }
 
 // 0x0000000140419630
-void sub_0000000140419630(D2DetailedAssertSite* pArg1, void* pArg2, void* pArg3, void* pArg4)
+void sub_0000000140419630(bcErrorRecord* pArg1, void* pArg2, void* pArg3, void* pArg4)
 {
     Object_140419630 tLocal1;
     Object_140419630_1 tLocal2;
-    void* pLocal3 = sub_0000000140335480((Object_140335480*)(&tLocal2), &tLocal1, (void*)0x1000, pArg1->p10);
+    void* pLocal3 = sub_0000000140335480((Object_140335480*)(&tLocal2), &tLocal1, (void*)0x1000, (void*)pArg1->extra);
     void* pLocal4 = sub_0000000140419580((Object_140419580*)pLocal3, pArg2, pArg3, pArg4);
-    _bcCallHandleError(pArg1, (D2AssertArgsStrc const*)(&pLocal4));
+    _bcCallHandleError(pArg1, (bcErrorDetail const*)(&pLocal4));
 }
 
 // 0x00000001404198A0
@@ -3855,7 +3773,7 @@ void sub_0000000140419960(Object_140419960_2* pArg1, void* pArg2, void* pArg3, v
     Object_140419960_1 tLocal3;
     void* pLocal1 = sub_0000000140335480((Object_140335480*)(&tLocal2), &tLocal3, (void*)4096, pArg1->p10);
     void* pLocal4 = sub_00000001404198A0((Object_1404198A0*)pLocal1, pArg2, pArg3, pArg4, pArg5);
-    _bcCallHandleError(pArg1, (const D2AssertArgsStrc*)(&pLocal4));
+    _bcCallHandleError(pArg1, (const bcErrorDetail*)(&pLocal4));
 }
 
 // 0x0000000140419F90
@@ -4250,7 +4168,7 @@ void sub_000000014041D4E0(void* pArg1, ...)
 {
     int nLocal1 = 8;
     int nLocal2 = sub_00000001415B69A0(g_0000000149D3B328);
-    sub_0000000140419630((D2DetailedAssertSite*)g_0000000149951D60, (void*)"Not enough frames in unit marker sprite", &nLocal2, &nLocal1);
+    sub_0000000140419630((bcErrorRecord*)g_0000000149951D60, (void*)"Not enough frames in unit marker sprite", &nLocal2, &nLocal1);
 }
 
 // 0x000000014041D550

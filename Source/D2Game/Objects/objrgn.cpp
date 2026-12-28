@@ -6,7 +6,7 @@
 #include <new>
 #include "D2R/Records.h"
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
@@ -299,9 +299,9 @@ static void sub_0000000140D9A4B0(void* pArg1, void* pArg2);
 int sub_0000000140D99310(D2GameStrc* ptGame)
 {
 #line 38 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\objrgn.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
 #line 39 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\objrgn.cpp"
-    D2_ASSERT(ptGame != nullptr);
+    BC_ASSERT(ptGame != nullptr);
     Object_140A3EBC0* pLocal1 = (Object_140A3EBC0*)sub_0000000140D9ACC0(sub_0000000141A00380());
     (*(Object_140A3EBC0**)&ptGame->pObjectControl) = pLocal1;
     Object_140A3EBC0* pLocal2 = pLocal1;
@@ -362,9 +362,9 @@ int sub_0000000140D99310(D2GameStrc* ptGame)
 void GameFree_ObjectControl(Object_140D996D0* ptGame)
 {
 #line 114 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\objrgn.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
 #line 115 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\objrgn.cpp"
-    D2_ASSERT(ptGame != nullptr);
+    BC_ASSERT(ptGame != nullptr);
     if (ptGame->p21D8)
     {
         Object_140D996D0_1* pLocal1 = ptGame->p21D8;

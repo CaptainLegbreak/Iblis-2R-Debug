@@ -3,7 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
@@ -169,7 +169,7 @@ static void sub_0000000140DDD070(D2GameStrc* pArg1, UNIT* hMissile, UNIT* hSourc
 void sub_0000000140DDB700(void* pArg1, UNIT* hUnit, int nArg3)
 {
 #line 53 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit)
         return;
     D2MissileDataStrc_Alloc(hUnit);
@@ -184,7 +184,7 @@ void sub_0000000140DDB700(void* pArg1, UNIT* hUnit, int nArg3)
 void sub_0000000140DDB7C0(void* pArg1, UNIT* hMissile)
 {
 #line 73 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp"
-    D2_ASSERT(hMissile);
+    BC_ASSERT(hMissile);
     if (!hMissile)
         return;
     sub_0000000140AEFD10(hMissile);
@@ -216,20 +216,20 @@ void MISSILES_RemoveAll(Object_140DDB860* pArg1)
 UNIT* MISSILES_CreateMissileFromParams(D2GameStrc* ptGame, MissileParams* ptCreate)
 {
 #line 202 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp"
-    D2_ASSERT(ptCreate->hSource);
+    BC_ASSERT(ptCreate->hSource);
     if (!ptCreate->hSource)
         return nullptr;
 #line 227 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp"
-    D2_ASSERT(ptCreate->eClass >= 0 && ptCreate->eClass < DataTablesGetNumMissileStats(ptGame->gameVersion));
+    BC_ASSERT(ptCreate->eClass >= 0 && ptCreate->eClass < DataTablesGetNumMissileStats(ptGame->gameVersion));
     if (ptCreate->eClass < 0 || ptCreate->eClass >= DataTablesGetNumMissileStats(ptGame->gameVersion))
         return nullptr;
 #line 233 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp"
-    D2_ASSERT(UnitGetType(ptCreate->hSource) == UNIT_PLAYER || UnitGetType(ptCreate->hSource) == UNIT_MONSTER);
+    BC_ASSERT(UnitGetType(ptCreate->hSource) == UNIT_PLAYER || UnitGetType(ptCreate->hSource) == UNIT_MONSTER);
     if (UnitGetType(ptCreate->hSource) != UNIT_PLAYER && UnitGetType(ptCreate->hSource) != UNIT_MONSTER)
         return nullptr;
     D2MissilesTxt* ptStats = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(ptGame->gameVersion, ptCreate->eClass));
 #line 240 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp"
-    D2_ASSERT(ptStats);
+    BC_ASSERT(ptStats);
     if (!ptStats)
         return nullptr;
     int nX;
@@ -242,7 +242,7 @@ UNIT* MISSILES_CreateMissileFromParams(D2GameStrc* ptGame, MissileParams* ptCrea
     else
     {
 #line 255 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp"
-        D2_ASSERT(ptCreate->hSpawnLocation);
+        BC_ASSERT(ptCreate->hSpawnLocation);
         if (!ptCreate->hSpawnLocation)
             return nullptr;
         nX = UnitGetGameX(ptCreate->hSpawnLocation);
@@ -345,7 +345,7 @@ UNIT* MISSILES_CreateMissileFromParams(D2GameStrc* ptGame, MissileParams* ptCrea
         sub_0000000140AF1490(hMissile, nFrames - ptStats->nActivate);
     D2DynamicPathStrc* hPath = UnitGetPath(hMissile);
 #line 399 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp"
-    D2_ASSERT(hPath);
+    BC_ASSERT(hPath);
     if (!hPath)
         return nullptr;
 #line 405 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp"
@@ -379,7 +379,7 @@ UNIT* MISSILES_CreateMissileFromParams(D2GameStrc* ptGame, MissileParams* ptCrea
         unsigned int nXYVel = nVelocity;
         nXYVel <<= 4;
 #line 451 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp"
-        D2_ASSERT(nXYVel);
+        BC_ASSERT(nXYVel);
         int nWayFrames = 0;
         if (nXYVel)
             nWayFrames = nDistance / nXYVel;
@@ -459,7 +459,7 @@ bool sub_0000000140DDC830(void* pArg1, void* pArg2)
 void MISSILES_SyncToClient(D2ClientStrc* ptClient, D2GameStrc* ptGame, UNIT* hMissile, int bDelta)
 {
 #line 573 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp"
-    D2_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
+    BC_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
     if (!hMissile || UnitGetType(hMissile) != UNIT_MISSILE)
         return;
     UNIT* hOwner = SUNIT_GetOwner(ptGame, hMissile);
@@ -468,7 +468,7 @@ void MISSILES_SyncToClient(D2ClientStrc* ptClient, D2GameStrc* ptGame, UNIT* hMi
 #line 585 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp"
     D2MissilesTxt* ptStats = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__)));
 #line 586 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp"
-    D2_ASSERT(ptStats);
+    BC_ASSERT(ptStats);
     if (!ptStats || (!(ptStats->an24[0] & gdwBitMasks[5]) && !((D2MissileUnitStrc*)hMissile)->bSync && !sub_0000000140AF4F00(hMissile, ptClient->n270)))
         return;
     D2MissilePacketStrc tPacket;
@@ -551,18 +551,18 @@ static void MISSILES_ApplyMissileDamage(void* pArg1, void* pArg2, void* pArg3, v
 static void sub_0000000140DDD070(D2GameStrc* pArg1, UNIT* hMissile, UNIT* hSource)
 {
 #line 113 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp"
-    D2_ASSERT(hSource && hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
+    BC_ASSERT(hSource && hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
     if (!hSource || !hMissile || UnitGetType(hMissile) != 3)
         return;
 #line 119 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp"
-    D2_ASSERT(UnitGetType(hSource) == UNIT_PLAYER || UnitGetType(hSource) == UNIT_MONSTER);
+    BC_ASSERT(UnitGetType(hSource) == UNIT_PLAYER || UnitGetType(hSource) == UNIT_MONSTER);
     if (UnitGetType(hSource) && UnitGetType(hSource) != 1)
         return;
     int nLocal1 = UnitGetClassEx(hMissile, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp", 125);
     unsigned char nLocal2 = pArg1->gameVersion;
     D2MissilesTxt* ptStats = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
 #line 126 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp"
-    D2_ASSERT(ptStats);
+    BC_ASSERT(ptStats);
     if (!(ptStats->an24[0] & gdwBitMasks[2]))
         return;
     int nLocal3 = StatsGetCurrentStat(hSource, 166, 0);

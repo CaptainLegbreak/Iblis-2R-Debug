@@ -1,6 +1,7 @@
 #pragma once
 // What the files of D2Common/Stats share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/Inlines.h"
@@ -13,7 +14,6 @@ enum class E8 : unsigned char {};
 
 struct ACT;
 struct Array_140921520;
-struct D2AssertSite;
 struct D2SkillStrc;
 struct D2StatEntryStrc;
 struct D2StatListExStrc;
@@ -272,10 +272,10 @@ void sub_000000014037F3C0(int*, int*, unsigned char);   // 0x000000014037F3C0
 void* sub_00000001403857A0(void*);   // 0x00000001403857A0
 void sub_00000001403871D0(void*);   // 0x00000001403871D0
 void* sub_00000001403963A0(void*);   // 0x00000001403963A0
-bool sub_00000001403AE2F0(D2AssertSite*, const char*, ...);   // 0x00000001403AE2F0
+bool sub_00000001403AE2F0(bcErrorRecord*, const char*, ...);   // 0x00000001403AE2F0
 void* sub_0000000140441E50(void*);   // 0x0000000140441E50
 void sub_000000014046CB80(void*);   // 0x000000014046CB80
-bool sub_00000001405831B0(D2AssertSite*, const char*, ...);   // 0x00000001405831B0
+bool sub_00000001405831B0(bcErrorRecord*, const char*, ...);   // 0x00000001405831B0
 void sub_000000014059C2D0(void*);   // 0x000000014059C2D0
 void* sub_000000014070C780(void*);   // 0x000000014070C780
 void* sub_0000000140912C50(void*, int);   // 0x0000000140912C50

@@ -2,20 +2,12 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 4 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssertMessage(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Buffer;
 struct Object_1403576C0_1;
@@ -125,7 +117,7 @@ extern char g_00000001489C6E60[];   // 0x00000001489C6E60
 void* sub_0000000143F4C6C0()
 {
 #line 18 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SDHeadsUpPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "background640", TYPE_NONE(3), 360, nullptr, 40, -1, -1 },
         { "background640Offsets", TYPE_NONE(0), 400, nullptr, 4, 10, 440 },
@@ -201,21 +193,21 @@ void sub_0000000143F4CC30(SDHeadsUpPanel* pThis)
     tLocal2.n00 = -tLocal2.n08 / 2;
     void* left = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"Left");
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SDHeadsUpPanel.cpp"
-    D2_ASSERT_TEXT(left, "left");
+    BC_ASSERT(left);
     Object_143F4CC30_2 tLocal20;
     tLocal20.n00 = 0;
     tLocal20.n04 = tLocal2.n0C - sub_00000001408DC000(left);
     ((Object_1415B0AE0*)left)->sub_00000001415B0AE0((void**)(&tLocal20));
     void* middle = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"Middle");
 #line 103 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SDHeadsUpPanel.cpp"
-    D2_ASSERT_TEXT(middle, "middle");
+    BC_ASSERT(middle);
     Object_143F4CC30_3 tLocal22;
     tLocal22.n00 = (tLocal2.n08 - sub_0000000140847840(middle)) / 2;
     tLocal22.n04 = tLocal2.n0C - sub_00000001408DC000(middle);
     ((Object_1415B0AE0*)middle)->sub_00000001415B0AE0((void**)(&tLocal22));
     void* right = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"Right");
 #line 108 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SDHeadsUpPanel.cpp"
-    D2_ASSERT_TEXT(right, "right");
+    BC_ASSERT(right);
     Object_143F4CC30_4 tLocal24;
     tLocal24.n00 = tLocal2.n08 - sub_0000000140847840(right);
     tLocal24.n04 = tLocal2.n0C - sub_00000001408DC000(right);

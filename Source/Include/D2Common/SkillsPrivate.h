@@ -1,6 +1,7 @@
 #pragma once
 // What the files of D2Common/Skills share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/Inlines.h"
@@ -11,7 +12,6 @@ enum class GameVersion : unsigned char { Invalid = 0 };
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
 enum class E8 : unsigned char {};
 
-struct D2AssertSite;
 struct D2CoordStrc;
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
@@ -223,11 +223,11 @@ void sub_00000001409E71A0(S* a, S* b);   // 0x00000001409E71A0
 
 // outside the folder
 void* sub_00000001403361E0(void*, void*);   // 0x00000001403361E0
-bool sub_0000000140341060(D2AssertSite*, const char*, ...);   // 0x0000000140341060
+bool sub_0000000140341060(bcErrorRecord*, const char*, ...);   // 0x0000000140341060
 void* sub_0000000140343850(void*, void*);   // 0x0000000140343850
 void* sub_000000014038C210(void*, void*);   // 0x000000014038C210
 void* sub_000000014038E6C0(unsigned char, int);   // 0x000000014038E6C0
-bool sub_00000001403AE550(D2AssertSite*, const char*, ...);   // 0x00000001403AE550
+bool sub_00000001403AE550(bcErrorRecord*, const char*, ...);   // 0x00000001403AE550
 void* sub_0000000140441E50(void*);   // 0x0000000140441E50
 void sub_00000001404421C0(void*, void*);   // 0x00000001404421C0
 void sub_000000014046CB80(void*);   // 0x000000014046CB80
@@ -282,7 +282,7 @@ int sub_00000001409D4090();   // 0x00000001409D4090
 int sub_00000001409D40C0(unsigned char, int);   // 0x00000001409D40C0
 void* sub_00000001409D4A50(void*, int, int);   // 0x00000001409D4A50
 void sub_00000001409DF2C0(unsigned char, void*, int, void*);   // 0x00000001409DF2C0
-bool sub_00000001409E2D30(D2AssertSite*, const char*, ...);   // 0x00000001409E2D30
+bool sub_00000001409E2D30(bcErrorRecord*, const char*, ...);   // 0x00000001409E2D30
 void* sub_00000001409E2E40(void*);   // 0x00000001409E2E40
 void* sub_00000001409E2E70(void*);   // 0x00000001409E2E70
 bool sub_00000001409E3420(unsigned char, void*, void*);   // 0x00000001409E3420

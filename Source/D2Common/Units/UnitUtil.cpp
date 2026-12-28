@@ -2,14 +2,10 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 25 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/UnitsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2DynamicPathStrc;
 struct Object_1409A1EA0;
@@ -191,8 +187,8 @@ static void* sub_00000001409A4230(Object_1409A4230* pArg1, Object_1409A4230* pAr
 static void* sub_00000001409A44E0(Object_1409A44E0* pArg1, Object_1409A44E0* pArg2, void* pArg3);
 static void* sub_00000001409A45E0(Object_1409A45E0* pArg1, Object_1409A45E0* pArg2, void* pArg3, unsigned char nArg4);
 
-inline int PATH_GetXPosition(D2DynamicPathStrc* pPath) { D2_ASSERT(pPath); return pPath->nX; }
-inline int PATH_GetYPosition(D2DynamicPathStrc* pPath) { D2_ASSERT(pPath); return pPath->nY; }
+inline int PATH_GetXPosition(D2DynamicPathStrc* pPath) { BC_ASSERT(pPath); return pPath->nX; }
+inline int PATH_GetYPosition(D2DynamicPathStrc* pPath) { BC_ASSERT(pPath); return pPath->nY; }
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x00000001409A1EA0
@@ -276,9 +272,9 @@ int sub_00000001409A2420(UNIT* pArg1, int nArg2, int nArg3, int nArg4)
     if (nLocal1 < 8 && nLocal2 < 8 && nFirstSizeX < 4 && nSecondSizeX < 4)
     {
 #line 38 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitUtil.cpp"
-        D2_ASSERT(nFirstSizeX < 4);
+        BC_ASSERT(nFirstSizeX < 4);
 #line 39 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitUtil.cpp"
-        D2_ASSERT(nSecondSizeX < 4);
+        BC_ASSERT(nSecondSizeX < 4);
         int nLocal3 = g_0000000145CCA2A0[nLocal1 + nLocal2 * 8];
         if (nLocal3 < 0)
             return 0;
@@ -349,13 +345,13 @@ void* sub_00000001409A2930(unsigned char nArg1, UNIT* pArg2, Fn_1409A2930 pArg3,
 {
     int nSrcSize = GetCachedSizeX(pArg2);
 #line 208 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitUtil.cpp"
-    D2_ASSERT(nSrcSize < 4);
+    BC_ASSERT(nSrcSize < 4);
     if (nSrcSize <= 0 || nSrcSize >= 4)
         return nullptr;
     nSrcSize = (nSrcSize - 1) * 3;
     ROOM* hRoom = UnitGetRoom(pArg2);
 #line 216 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitUtil.cpp"
-    D2_ASSERT(hRoom);
+    BC_ASSERT(hRoom);
     if (!hRoom)
         return nullptr;
     int nLocal1 = UnitGetGameX(pArg2);
@@ -427,7 +423,7 @@ void* sub_00000001409A2930(unsigned char nArg1, UNIT* pArg2, Fn_1409A2930 pArg3,
                         break;
                     default:
 #line 314 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitUtil.cpp"
-                        D2_ASSERT(0);
+                        BC_ASSERT(0);
                     }
                     if (nLocal8 != 0 && pLocal6 != pArg2 && pArg3(*(bool*)&nArg1, pLocal6, pArg4))
                         return pLocal6;
@@ -443,13 +439,13 @@ void* sub_00000001409A2930(unsigned char nArg1, UNIT* pArg2, Fn_1409A2930 pArg3,
 void* sub_00000001409A2E60(unsigned char nArg1, ROOM* hRoom, int nArg3, int nArg4, int (*pArg5)(bool, void*, void*), void* pArg6, int nSize, int nArg8)
 {
 #line 342 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitUtil.cpp"
-    D2_ASSERT(hRoom);
+    BC_ASSERT(hRoom);
     if (!hRoom)
         return nullptr;
     int nLocal1 = nArg3;
     int nLocal2 = nArg4;
 #line 350 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitUtil.cpp"
-    D2_ASSERT(nSize < 4);
+    BC_ASSERT(nSize < 4);
     if (nSize <= 0 || nSize >= 4)
         return nullptr;
     nSize = (nSize - 1) * 3;
@@ -520,7 +516,7 @@ void* sub_00000001409A2E60(unsigned char nArg1, ROOM* hRoom, int nArg3, int nArg
                         break;
                     default:
 #line 447 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitUtil.cpp"
-                        D2_ASSERT(0);
+                        BC_ASSERT(0);
                     }
                     if (nLocal8 != 0 && pArg5(*(bool*)&nArg1, pLocal6, pArg6))
                         return pLocal6;
@@ -569,7 +565,7 @@ static int sub_00000001409A34E0(UNIT* pArg1, int nArg2)
 static bool sub_00000001409A3C10(Object_1409A3C10_1* pArg1, Object_1409A3C10* pArg2)
 {
 #line 500 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitUtil.cpp"
-    D2_ASSERT_TEXT(pArg2->n00 == *pArg1->p00, "e.castId == castId");
+    BC_ASSERT_TEXT(pArg2->n00 == *pArg1->p00, "e.castId == castId");
     return pArg2->n04 == *pArg1->p08 && pArg2->n08 == *pArg1->p10 && pArg2->n0C >= *pArg1->p18;
 }
 

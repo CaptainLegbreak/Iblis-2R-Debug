@@ -3,13 +3,9 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/WayPointPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2LevelsTxt;
 struct Object_140B2B240;
@@ -84,13 +80,13 @@ int WaypointRecordTestFlag(void* pArg1, unsigned short nArg2)
 {
     void* pHistory = pArg1;
 #line 226 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\WayPoint\\Waypoint.cpp"
-    D2_ASSERT_TEXT(pHistory, "pHistory != nullptr");
+    BC_ASSERT_TEXT(pHistory, "pHistory != nullptr");
 #line 227 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\WayPoint\\Waypoint.cpp"
-    D2_ASSERT_TEXT(g_00000001499B8350 == 112, "MAX_WAYPOINT_FIELDS == sgNumAddress");
+    BC_ASSERT_TEXT(g_00000001499B8350 == 112, "MAX_WAYPOINT_FIELDS == sgNumAddress");
     if (nArg2 >= 112)
     {
 #line 230 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\WayPoint\\Waypoint.cpp"
-        D2_ASSERT_TEXT(nArg2 < 112, "wField < MAX_WAYPOINT_FIELDS");
+        BC_ASSERT_TEXT(nArg2 < 112, "wField < MAX_WAYPOINT_FIELDS");
         return 0;
     }
     return ((unsigned short*)pHistory)[((Object_140B2B240*)g_00000001499B8190)->a00[nArg2].n00] & ((Object_140B2B240*)g_00000001499B8190)->a00[nArg2].n02;
@@ -101,13 +97,13 @@ void sub_0000000140B2B330(void* pArg1, unsigned short nArg2)
 {
     void* pHistory = pArg1;
 #line 242 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\WayPoint\\Waypoint.cpp"
-    D2_ASSERT_TEXT(pHistory, "pHistory != nullptr");
+    BC_ASSERT_TEXT(pHistory, "pHistory != nullptr");
 #line 243 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\WayPoint\\Waypoint.cpp"
-    D2_ASSERT_TEXT(g_00000001499B8350 == 112, "MAX_WAYPOINT_FIELDS == sgNumAddress");
+    BC_ASSERT_TEXT(g_00000001499B8350 == 112, "MAX_WAYPOINT_FIELDS == sgNumAddress");
     if (nArg2 >= 112)
     {
 #line 246 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\WayPoint\\Waypoint.cpp"
-        D2_ASSERT_TEXT(nArg2 < 112, "wField < MAX_WAYPOINT_FIELDS");
+        BC_ASSERT_TEXT(nArg2 < 112, "wField < MAX_WAYPOINT_FIELDS");
         return;
     }
     ((unsigned short*)pHistory)[(unsigned int)((Object_140B2B330*)g_00000001499B8190)->a00[(unsigned int)nArg2].n00] |= ((Object_140B2B330*)g_00000001499B8190)->a00[(unsigned int)nArg2].n02;
@@ -197,7 +193,7 @@ static int sub_0000000140B2B750(unsigned short* pArg1)
         else
         {
 #line 279 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\WayPoint\\Waypoint.cpp"
-            D2_ASSERT_TEXT(!pLocal1[0] || pLocal1[0] == 257, "pHistory[0] == 0 || pHistory[0] == 0x101");
+            BC_ASSERT_TEXT(!pLocal1[0] || pLocal1[0] == 257, "pHistory[0] == 0 || pHistory[0] == 0x101");
         }
         return 0;
     }

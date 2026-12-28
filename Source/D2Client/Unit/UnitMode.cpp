@@ -2,16 +2,12 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 26 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "Fog/NarrowCast.h"
 #include "D2R/Records.h"
 #include "D2Client/UnitPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
@@ -159,10 +155,10 @@ extern "C" void* memset(void*, int, unsigned long long);
 void sub_000000014049AD40(UNIT* hUnit)
 {
 #line 58 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     D2DynamicPathStrc* hPath = UnitGetPath(hUnit);
 #line 62 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp"
-    D2_ASSERT(hPath);
+    BC_ASSERT(hPath);
     if (!PATH_GetTargetUnit(hPath))
         return;
     int nLocal1;
@@ -265,7 +261,7 @@ void sub_000000014049B0E0(UNIT* hUnit, unsigned int nArg2, unsigned int nArg3, i
         return;
     }
 #line 329 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     UNIT* pLocal6 = hUnit;
     sub_00000001409E9E80((D2DynamicPathStrc*)(pLocal6->pPath), 0);
 }
@@ -290,7 +286,7 @@ bool sub_000000014049B330(UNIT* pArg1)
 void sub_000000014049B390(void* pArg1)
 {
 #line 450 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp"
-    D2_ASSERT_TEXT(((Object_14049B390*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->f18 == 1.0f, "sgpGame->rTimeScale == 1.0f");
+    BC_ASSERT_TEXT(((Object_14049B390*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->f18 == 1.0f, "sgpGame->rTimeScale == 1.0f");
     UNIT* pLocal1 = (UNIT*)pArg1;
     void* pLocal2 = UnitGetControl(UnitGetControlIndex());
     if (pLocal2 != pArg1 && sub_00000001409F4400(pLocal1))
@@ -350,9 +346,9 @@ void sub_000000014049B390(void* pArg1)
 void sub_000000014049B5D0(UNIT* pArg1)
 {
 #line 530 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp"
-    D2_ASSERT_TEXT(1.0f > ((Object_14049B5D0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->f18, "sgpGame->rTimeScale < 1.0f");
+    BC_ASSERT_TEXT(1.0f > ((Object_14049B5D0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->f18, "sgpGame->rTimeScale < 1.0f");
 #line 531 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp"
-    D2_ASSERT_TEXT(pArg1->n18C, "hUnit->tSimulationStateCopy.bInitialized");
+    BC_ASSERT_TEXT(pArg1->n18C, "hUnit->tSimulationStateCopy.bInitialized");
     sub_00000001405F1D90(pArg1, sub_0000000140369130());
     switch (pArg1->dwUnitType)
     {
@@ -539,7 +535,7 @@ void UNITMODE_DoUnitAction(int nArg1, void* pArg2, int nArg3, int nArg4)
     {
         nLocal4 = 1;
 #line 969 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp"
-        D2_ASSERT_TEXT(false, "0");
+        BC_ASSERT_TEXT(false, "0");
     }
     }
     if (nLocal3 == 1)
@@ -654,7 +650,7 @@ void sub_000000014049BFA0(void* pArg1)
 int sub_000000014049C1C0(int nArg1, UNIT* hUnit, Object_14049C1C0* pArg3, int nArg4, int nArg5)
 {
 #line 1026 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     UNIT* pLocal1 = hUnit;
     int nLocal2;
     int nLocal3;
@@ -810,7 +806,7 @@ void UNITMODE_InteractWithUnit(unsigned short nArg1, int nArg2)
         void* pLocal28 = sub_000000014051D4C0();
         bool nLocal29 = sub_0000000142A47E70((Object_142A47E70*)sub_00000001404528A0()) && sub_00000001405EFB30(sub_00000001403A8960((Object_1403A8960*)pLocal28)) == pLocal2;
 #line 692 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp"
-        D2_ASSERT_TEXT((!nLocal29 || ITEMSGetType(pLocal2) == 4), "!isAutoGold || ITEMSGetType(hTarget) == ITEMTYPE_GOLD");
+        BC_ASSERT_TEXT((!nLocal29 || ITEMSGetType(pLocal2) == 4), "!isAutoGold || ITEMSGetType(hTarget) == ITEMTYPE_GOLD");
         if (!nLocal29)
         {
             sub_000000014049EEB0(&tLocal6, (UNIT*)pLocal1);
@@ -960,7 +956,7 @@ void sub_000000014049CF60(void* pArg1, unsigned short nArg2, unsigned short nArg
 {
     int nLocal1 = UnitGetType((UNIT*)pArg1);
 #line 124 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp"
-    D2_ASSERT_TEXT((!nLocal1 || nLocal1 == 1), "unitType == UNIT_PLAYER || unitType == UNIT_MONSTER");
+    BC_ASSERT_TEXT((!nLocal1 || nLocal1 == 1), "unitType == UNIT_PLAYER || unitType == UNIT_MONSTER");
     if (nLocal1 && nLocal1 != 1)
     {
         return;

@@ -4,24 +4,11 @@
 // iblis: std:c++17
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140CB94C0(&site, message); }() && (__debugbreak(), 0))))
-#define BC_VERIFIED(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 
 struct Buffer;
-struct D2AssertSite;
 struct D2ButtonWidgetStrc;
 struct Object_140384120_1;
 struct Object_140384160_in3D070;
@@ -41,7 +28,6 @@ struct Object_143F3D5D0_1;
 struct Object_143F3D5D0_2;
 struct Object_143F3D920;
 struct Tagged14005F1C0;
-struct VerifySite;
 struct sub_00000001403C03E0_Pair;
 struct sub_0000000149E89E30_Static;
 
@@ -98,15 +84,6 @@ struct Object_143F3D920
     void* p2C0;                             // 0x2C0
     void* p2C8;                             // 0x2C8
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_00000001403C03E0_Pair
 {
     void* Make(void*);   // 0x00000001403C03E0
@@ -136,7 +113,7 @@ void sub_0000000143F3D070(LootFilterRenameRuleModal* pThis)
     sub_0000000143FAB260(pLocal2, &tLocal3, pThis->p2C8);
     void* pLocal4 = &tLocal3;
 #line 37 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRenameRuleModal.cpp"
-    D2_ASSERT_TEXT_MESSAGE(!sub_00000001403975D0(pLocal4), "!ruleName.empty()", "Unable to find loot filter rule to rename!");
+    BC_ASSERT_MESSAGE(!sub_00000001403975D0(pLocal4), "!ruleName.empty()", sub_0000000140CB94C0, "Unable to find loot filter rule to rename!");
     if (pThis->p2B0)
     {
         Object_143F3D070_2 tLocal5;
@@ -191,14 +168,14 @@ void sub_0000000143F3D4B0(LootFilterRenameRuleModal* pThis)
 {
     if (!
 #line 77 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRenameRuleModal.cpp"
-        BC_VERIFIED(pThis->p2B8, "m_ruleNameTextBox") || sub_00000001403975D0(sub_00000001408F4AF0(pThis->p2B8)))
+        BC_VERIFY_TEXT(pThis->p2B8, "m_ruleNameTextBox") || sub_00000001403975D0(sub_00000001408F4AF0(pThis->p2B8)))
         return;
     void* pLocal1 = sub_00000001408F4AF0(pThis->p2B8);
     void* pLocal2 = pThis->p2A8;
     unsigned char nLocal3 = sub_0000000143FABEC0(pLocal2, pThis->p2C8, pLocal1);
     if (nLocal3 && 
 #line 86 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRenameRuleModal.cpp"
-        BC_VERIFIED(pThis->m_parent, "m_parent"))
+        BC_VERIFY_TEXT(pThis->m_parent, "m_parent"))
     {
         sub_0000000143F16120((Object_143F16120*)(pThis->m_parent));
         sub_0000000143F38C30(pThis);
@@ -232,7 +209,7 @@ void* sub_0000000143F3D890(int nArg1)
 {
     void* pLocal1 = (void*)(long long)nArg1;
 #line 22 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\NarrowCast.h"
-    D2_ASSERT_TEXT((int)pLocal1 == nArg1 && ((int(*)(void*))sub_00000001403823D0)(&pLocal1) == ((int(*)(int*))sub_0000000140340C30)(&nArg1), "t_sourceType(result) == val && signof(result) == signof(val)");
+    BC_ASSERT_TEXT((int)pLocal1 == nArg1 && ((int(*)(void*))sub_00000001403823D0)(&pLocal1) == ((int(*)(int*))sub_0000000140340C30)(&nArg1), "t_sourceType(result) == val && signof(result) == signof(val)");
     return pLocal1;
 }
 

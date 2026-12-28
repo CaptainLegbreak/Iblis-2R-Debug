@@ -4,16 +4,12 @@
 // iblis: std:c++17
 #include <cstring>
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "intrin.h"
 #include "D2Game/GamePrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2EventTimerQueueStrc;
 struct D2EventTimerStrc_in95990;
@@ -255,7 +251,7 @@ bool sub_0000000140C94700(void* pArg1, void* hUnit, int nArg3, void* pArg4, void
     {
         Object_140C94700* pLocal2 = ptEvent->p38;
 #line 873 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-        D2_ASSERT(ptEvent->hUnit == hUnit);
+        BC_ASSERT(ptEvent->hUnit == hUnit);
         if (ptEvent->n00 == nArg3 && ptEvent->n04 > 0 && (ptEvent->n04 < nLocal1 || nLocal1 == 0) && (!sub_0000000140561840(pArg4) || ptEvent->an18[0] == *(int*)sub_0000000140562960(pArg4)) && (!sub_0000000140561840(pArg5) || ptEvent->an18[1] == *(int*)sub_0000000140562960(pArg5)) && (!sub_0000000140561840(pArg6) || ptEvent->an18[2] == *(int*)sub_0000000140562960(pArg6)))
         {
             if (!sub_0000000140561840(pArg4))
@@ -280,7 +276,7 @@ int EVENT_GetEventFrame(void* pArg1, void* hUnit, int nArg3, int nArg4)
     {
         Object_140C94950* pLocal2 = ptEvent->p38;
 #line 913 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-        D2_ASSERT(ptEvent->hUnit == hUnit);
+        BC_ASSERT(ptEvent->hUnit == hUnit);
         if (ptEvent->n00 == nArg3 && ptEvent->n04 > 0 && (ptEvent->n04 < nLocal1 || nLocal1 == 0) && (nArg4 == 0 || ptEvent->an18[0] == nArg4))
             nLocal1 = ptEvent->n04;
         ptEvent = pLocal2;
@@ -292,13 +288,13 @@ int EVENT_GetEventFrame(void* pArg1, void* hUnit, int nArg3, int nArg4)
 void EVENT_DeleteEvent(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
 #line 351 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT_TEXT(nArg3 != 14, "eEventType != EVENT_CALLBACK");
+    BC_ASSERT_TEXT(nArg3 != 14, "eEventType != EVENT_CALLBACK");
     D2EventTimerStrc* pLocal1 = (D2EventTimerStrc*)UnitGetEventList(pArg2);
     while (pLocal1)
     {
         D2EventTimerStrc* pLocal2 = pLocal1->pNext;
 #line 356 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-        D2_ASSERT_TEXT(pLocal1->pUnit == pArg2, "ptEvent->hUnit == hUnit");
+        BC_ASSERT_TEXT(pLocal1->pUnit == pArg2, "ptEvent->hUnit == hUnit");
         if (pLocal1->n00 == nArg3 && (nArg4 == 0 || pLocal1->an18[0] == nArg4))
             sub_0000000140C957A0(pArg1, pLocal1);
         pLocal1 = pLocal2;
@@ -309,13 +305,13 @@ void EVENT_DeleteEvent(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 void sub_0000000140C94B50(D2GameStrc* pArg1, void* pArg2, int nArg3, void* pArg4)
 {
 #line 379 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT_TEXT(nArg3 != 14, "eEventType != EVENT_CALLBACK");
+    BC_ASSERT_TEXT(nArg3 != 14, "eEventType != EVENT_CALLBACK");
     D2EventTimerStrc* pLocal1 = (D2EventTimerStrc*)UnitGetEventList(pArg2);
     while (pLocal1)
     {
         D2EventTimerStrc* pLocal2 = pLocal1->pNext;
 #line 384 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-        D2_ASSERT_TEXT((*(void**)&pLocal1->pUnit) == pArg2, "ptEvent->hUnit == hUnit");
+        BC_ASSERT_TEXT((*(void**)&pLocal1->pUnit) == pArg2, "ptEvent->hUnit == hUnit");
         if (pLocal1->n00 == nArg3 && sub_0000000140C98710(pArg4, pLocal1->an18[0], pLocal1->an18[1], pLocal1->an18[2]))
             sub_0000000140C957A0(pArg1, pLocal1);
         pLocal1 = pLocal2;
@@ -326,13 +322,13 @@ void sub_0000000140C94B50(D2GameStrc* pArg1, void* pArg2, int nArg3, void* pArg4
 void sub_0000000140C94C80(D2GameStrc* pArg1, void* pArg2, int nArg3, void* pArg4)
 {
 #line 407 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT_TEXT(nArg3 == 14, "eEventType == EVENT_CALLBACK");
+    BC_ASSERT_TEXT(nArg3 == 14, "eEventType == EVENT_CALLBACK");
     D2EventTimerStrc* pLocal1 = (D2EventTimerStrc*)UnitGetEventList(pArg2);
     while (pLocal1)
     {
         D2EventTimerStrc* pLocal2 = pLocal1->pNext;
 #line 412 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-        D2_ASSERT_TEXT((*(void**)&pLocal1->pUnit) == pArg2, "ptEvent->hUnit == hUnit");
+        BC_ASSERT_TEXT((*(void**)&pLocal1->pUnit) == pArg2, "ptEvent->hUnit == hUnit");
         if (pLocal1->n00 == nArg3 && pArg4 == pLocal1->p48)
             sub_0000000140C957A0(pArg1, pLocal1);
         pLocal1 = pLocal2;
@@ -343,7 +339,7 @@ void sub_0000000140C94C80(D2GameStrc* pArg1, void* pArg2, int nArg3, void* pArg4
 void sub_0000000140C94D70(void* pArg1, UNIT* hUnit)
 {
 #line 448 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT(!UnitGetEventList(hUnit));
+    BC_ASSERT(!UnitGetEventList(hUnit));
     if (UnitGetEventList(hUnit))
         sub_0000000140C94DF0(pArg1, hUnit);
     sub_0000000140C9B7A0(hUnit, nullptr);
@@ -384,7 +380,7 @@ void sub_0000000140C94E70(D2GameStrc* pArg1)
 void GAME_InitEvents(D2GameStrc* ptGame)
 {
 #line 820 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT(!ptGame->hEvents);
+    BC_ASSERT(!ptGame->hEvents);
     if ((*(Object_140C95080_1**)&ptGame->hEvents))
         sub_0000000140C95120(ptGame);
     Object_140C95080_1* pLocal1 = (Object_140C95080_1*)sub_0000000140C97C00(sub_0000000141A00380());
@@ -397,7 +393,7 @@ void sub_0000000140C95120(D2GameStrc* pArg1)
 {
     D2EventTimerQueueStrc* ptGameEventList = GameGetEvents(pArg1);
 #line 799 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT(ptGameEventList);
+    BC_ASSERT(ptGameEventList);
     if (!ptGameEventList)
         return;
     Object_140C95120* pLocal1 = (*(Object_140C95120**)&ptGameEventList->p1438);
@@ -417,9 +413,9 @@ void sub_0000000140C95120(D2GameStrc* pArg1)
 static D2EventTimerQueueStrc* GameGetEvents(D2GameStrc* ptGame)
 {
 #line 101 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
 #line 102 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT(ptGame->hEvents);
+    BC_ASSERT(ptGame->hEvents);
     return (D2EventTimerQueueStrc*)(ptGame->hEvents);
 }
 
@@ -427,10 +423,10 @@ static D2EventTimerQueueStrc* GameGetEvents(D2GameStrc* ptGame)
 static D2EventTimerStrc** sub_0000000140C95290(D2GameStrc* pArg1, int nArg2, int nArg3)
 {
 #line 115 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT_TEXT(nArg2 >= 0 && nArg2 < 6, "eTOU >= 0 && eTOU < NUM_UNITTYPE");
+    BC_ASSERT_TEXT(nArg2 >= 0 && nArg2 < 6, "eTOU >= 0 && eTOU < NUM_UNITTYPE");
     int nLocal1 = g_0000000145D2C278[nArg2];
 #line 118 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT_TEXT(nLocal1 != -1, "nUnitTypeIndex != EVENT_LIST_NONE");
+    BC_ASSERT_TEXT(nLocal1 != -1, "nUnitTypeIndex != EVENT_LIST_NONE");
     Object_140C95290* pLocal2 = (Object_140C95290*)GameGetEvents(pArg1);
     if (nArg3 == -1)
     {
@@ -447,10 +443,10 @@ static D2EventTimerStrc** sub_0000000140C95290(D2GameStrc* pArg1, int nArg2, int
 static D2EventTimerStrc** sub_0000000140C95390(D2GameStrc* pArg1, int nArg2, int nArg3)
 {
 #line 141 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT_TEXT(nArg2 >= 0 && nArg2 < 6, "eTOU >= 0 && eTOU < NUM_UNITTYPE");
+    BC_ASSERT_TEXT(nArg2 >= 0 && nArg2 < 6, "eTOU >= 0 && eTOU < NUM_UNITTYPE");
     int nLocal1 = g_0000000145D2C278[nArg2];
 #line 144 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT_TEXT(nLocal1 != -1, "nUnitTypeIndex != EVENT_LIST_NONE");
+    BC_ASSERT_TEXT(nLocal1 != -1, "nUnitTypeIndex != EVENT_LIST_NONE");
     Object_140C95390* pLocal2 = (Object_140C95390*)GameGetEvents(pArg1);
     if (nArg3 == -1)
     {
@@ -496,7 +492,7 @@ static void sub_0000000140C95530(D2EventTimerStrc* pArg1, Object_140C95530* pArg
 static void* sub_0000000140C95590(void* pArg1, D2EventTimerQueueStrc* ptGameEventList)
 {
 #line 203 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT(ptGameEventList);
+    BC_ASSERT(ptGameEventList);
     Object_140C95590_1* pLocal1 = (*(Object_140C95590_1**)&ptGameEventList->p1438);
     while (pLocal1)
     {
@@ -520,12 +516,12 @@ static void* sub_0000000140C95590(void* pArg1, D2EventTimerQueueStrc* ptGameEven
 static void EVENT_ReleaseTimer(D2EventTimerQueueStrc* ptGameEventList, D2EventTimerStrc* ptEvent)
 {
 #line 231 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT(ptEvent);
+    BC_ASSERT(ptEvent);
 #line 232 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT(ptGameEventList);
+    BC_ASSERT(ptGameEventList);
     Object_140C956A0* ptHeader = ptGameEventList->p1438;
 #line 237 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT(ptHeader);
+    BC_ASSERT(ptHeader);
     ptEvent->pNextFreeEventTimer = ptHeader->pBB80;
     (*(void**)&ptEvent->pPreviousQueuedTimer) = nullptr;
     ptHeader->pBB80 = ptEvent;
@@ -537,7 +533,7 @@ static void sub_0000000140C957A0(D2GameStrc* ptGame, D2EventTimerStrc* pTimer)
 {
     D2EventTimerQueueStrc* ptGameEventList = GameGetEvents(ptGame);
 #line 255 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT(ptGameEventList);
+    BC_ASSERT(ptGameEventList);
 
     if (pTimer->nFlags & 1)
     {
@@ -588,7 +584,7 @@ static void* sub_0000000140C95990(D2GameStrc* pArg1, UNIT* pArg2)
 {
     D2EventTimerQueueStrc* ptGameEventList = GameGetEvents(pArg1);
 #line 321 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT(ptGameEventList);
+    BC_ASSERT(ptGameEventList);
     D2EventTimerStrc_in95990* pLocal1 = (D2EventTimerStrc_in95990*)((void*(*)(void*, void*))sub_0000000140C95590)(pArg1, ptGameEventList);
     pLocal1->pUnit = pArg2;
     pLocal1->pNext = (D2EventTimerStrc_in95990*)UnitGetEventList(pArg2);
@@ -615,7 +611,7 @@ static void sub_0000000140C95AB0(D2GameStrc* pArg1, D2EventTimerQueueStrc* pArg2
             {
                 pArg3->nFlags |= 1;
 #line 475 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-                D2_ASSERT_TEXT(!(pArg3->nFlags & 2), "!(ptEvent->wFlags & EVENT_UNREGISTERED_FLAG)");
+                BC_ASSERT_TEXT(!(pArg3->nFlags & 2), "!(ptEvent->wFlags & EVENT_UNREGISTERED_FLAG)");
                 if ((*(Fn_140C95AB0*)&pArg3->p48))
                     (*(Fn_140C95AB0*)&pArg3->p48)(pArg1, (*(void**)&pArg3->pUnit), *(bool*)&pArg3->n00, pArg3->an18[0], pArg3->an18[1]);
                 else
@@ -632,7 +628,7 @@ static void sub_0000000140C95AB0(D2GameStrc* pArg1, D2EventTimerQueueStrc* pArg2
         pArg2->pCurrent = pArg3->pNextFreeEventTimer;
         pArg3->nFlags |= 1;
 #line 501 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-        D2_ASSERT_TEXT(!(pArg3->nFlags & 2), "!(ptEvent->wFlags & EVENT_UNREGISTERED_FLAG)");
+        BC_ASSERT_TEXT(!(pArg3->nFlags & 2), "!(ptEvent->wFlags & EVENT_UNREGISTERED_FLAG)");
         if ((*(Fn_140C95AB0*)&pArg3->p48))
             (*(Fn_140C95AB0*)&pArg3->p48)(pArg1, (*(void**)&pArg3->pUnit), *(bool*)&pArg3->n00, pArg3->an18[0], pArg3->an18[1]);
         else
@@ -657,7 +653,7 @@ static void sub_0000000140C96130(D2GameStrc* pArg1, D2EventTimerQueueStrc* pArg2
             {
                 pArg3->nFlags |= 1;
 #line 610 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-                D2_ASSERT_TEXT(!(pArg3->nFlags & 2), "!(ptEvent->wFlags & EVENT_UNREGISTERED_FLAG)");
+                BC_ASSERT_TEXT(!(pArg3->nFlags & 2), "!(ptEvent->wFlags & EVENT_UNREGISTERED_FLAG)");
                 if ((*(Fn_140C96130*)&pArg3->p48))
                     (*(Fn_140C96130*)&pArg3->p48)(pArg1, (*(void**)&pArg3->pUnit), *(bool*)&pArg3->n00, pArg3->an18[0], pArg3->an18[1]);
                 else
@@ -674,7 +670,7 @@ static void sub_0000000140C96130(D2GameStrc* pArg1, D2EventTimerQueueStrc* pArg2
         pArg2->pCurrent = pArg3->pNextFreeEventTimer;
         pArg3->nFlags |= 1;
 #line 636 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-        D2_ASSERT_TEXT(!(pArg3->nFlags & 2), "!(ptEvent->wFlags & EVENT_UNREGISTERED_FLAG)");
+        BC_ASSERT_TEXT(!(pArg3->nFlags & 2), "!(ptEvent->wFlags & EVENT_UNREGISTERED_FLAG)");
         if ((*(Fn_140C96130*)&pArg3->p48))
             (*(Fn_140C96130*)&pArg3->p48)(pArg1, (*(void**)&pArg3->pUnit), *(bool*)&pArg3->n00, pArg3->an18[0], pArg3->an18[1]);
         else
@@ -691,9 +687,9 @@ static void Event(D2GameStrc* ptGame, UNIT* hUnit, int eEventType, int nArg4, vo
 {
     int eTOU = UnitGetType(hUnit);
 #line 944 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT(eTOU >= 0 && eTOU < NUM_UNITTYPE);
+    BC_ASSERT(eTOU >= 0 && eTOU < NUM_UNITTYPE);
 #line 945 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT_TEXT(g_0000000145D2C278[eTOU] != -1, "sgcpnTypeToListLookup[eTOU] != EVENT_LIST_NONE");
+    BC_ASSERT_TEXT(g_0000000145D2C278[eTOU] != -1, "sgcpnTypeToListLookup[eTOU] != EVENT_LIST_NONE");
     if (eEventType == 2)
     {
         int nCount = 0;
@@ -702,7 +698,7 @@ static void Event(D2GameStrc* ptGame, UNIT* hUnit, int eEventType, int nArg4, vo
         {
             Object_140C96970* pLocal1 = ptEvent->p38;
 #line 957 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-            D2_ASSERT(ptEvent->hUnit == hUnit);
+            BC_ASSERT(ptEvent->hUnit == hUnit);
             if (ptEvent->n00 == 2)
                 ++nCount;
             ptEvent = pLocal1;
@@ -710,10 +706,10 @@ static void Event(D2GameStrc* ptGame, UNIT* hUnit, int eEventType, int nArg4, vo
         if (nCount >= 4)
             DebugTrace((char const*)"Monster %d has %d AI events!", UnitGetClassEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp", 968), nCount);
 #line 971 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-        D2_ASSERT(nCount <= 4);
+        BC_ASSERT(nCount <= 4);
     }
 #line 975 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT(ptGame && hUnit && eEventType < NUM_EVENTS);
+    BC_ASSERT(ptGame && hUnit && eEventType < NUM_EVENTS);
     if (eEventType >= 15)
         return;
     if (nArg4 == -1)
@@ -752,15 +748,15 @@ static void EVENT_InsertInfiniteTimer(D2GameStrc* ptGame, UNIT* hUnit, int eEven
 {
     int eTOU = UnitGetType(hUnit);
 #line 1043 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT(eTOU >= 0 && eTOU < NUM_UNITTYPE);
+    BC_ASSERT(eTOU >= 0 && eTOU < NUM_UNITTYPE);
 #line 1044 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT_TEXT(g_0000000145D2C278[eTOU] != -1, "sgcpnTypeToListLookup[eTOU] != EVENT_LIST_NONE");
+    BC_ASSERT_TEXT(g_0000000145D2C278[eTOU] != -1, "sgcpnTypeToListLookup[eTOU] != EVENT_LIST_NONE");
 #line 1047 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT(ptGame && hUnit && eEventType < NUM_EVENTS);
+    BC_ASSERT(ptGame && hUnit && eEventType < NUM_EVENTS);
     if (eEventType >= 15)
         return;
 #line 1052 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    D2_ASSERT(eEventType < NUM_EVENTS);
+    BC_ASSERT(eEventType < NUM_EVENTS);
     D2EventTimerStrc* pLocal1 = (D2EventTimerStrc*)sub_0000000140C95990(ptGame, hUnit);
     pLocal1->n00 = (unsigned char)eEventType;
     pLocal1->nUnitType = -1;

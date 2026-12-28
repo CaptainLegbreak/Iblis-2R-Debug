@@ -2,22 +2,13 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 9 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2UI/Widgets.h"
 
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014034D340(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Buffer;
-struct D2AssertSite;
 struct Group_140892FB0_1;
 struct Handler_1406013D0;
 struct Interface_140892BD0;
@@ -204,7 +195,7 @@ bool sub_00000001408939F0(void* pArg1);
 bool sub_0000000140892B50(ImbueSocketWidget* pThis, void* pArg2)
 {
 #line 64 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ImbueSocketWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(((Object_140892B50*)pThis)->Slot25(pArg2), "GetItem(elementIndex)", "Can only pick up an imbue item if it has already been inserted into the socket.");
+    BC_ASSERT_MESSAGE(((Object_140892B50*)pThis)->Slot25(pArg2), "GetItem(elementIndex)", sub_000000014034D340, "Can only pick up an imbue item if it has already been inserted into the socket.");
     return sub_00000001406984E0(InventoryItemManager::GetItemInCursor());
 }
 
@@ -212,7 +203,7 @@ bool sub_0000000140892B50(ImbueSocketWidget* pThis, void* pArg2)
 void sub_0000000140892BD0(ImbueSocketWidget* pThis, void* pArg2, unsigned char nArg3)
 {
 #line 70 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ImbueSocketWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(((Interface_140892BD0*)pThis)->vf25(pArg2), "GetItem(elementIndex)", "Can only pick up an imbue item if it has already been inserted into the socket.");
+    BC_ASSERT_MESSAGE(((Interface_140892BD0*)pThis)->vf25(pArg2), "GetItem(elementIndex)", sub_000000014034D340, "Can only pick up an imbue item if it has already been inserted into the socket.");
     void* pLocal1 = GetItemInCursor();
     if (pLocal1 && sub_00000001406984E0(pLocal1))
     {
@@ -246,23 +237,13 @@ void sub_0000000140892BD0(ImbueSocketWidget* pThis, void* pArg2, unsigned char n
     }
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140419BF0(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000140892D80
 bool sub_0000000140892D80(ImbueSocketWidget* pThis, void* pArg2)
 {
 #line 106 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ImbueSocketWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(!((Interface_140892D80*)pThis)->vf25(pArg2), "!GetItem(elementIndex)", "Cannot drop an item into the imbue socket if it already has one.");
+    BC_ASSERT_MESSAGE(!((Interface_140892D80*)pThis)->vf25(pArg2), "!GetItem(elementIndex)", sub_0000000140419BF0, "Cannot drop an item into the imbue socket if it already has one.");
     return sub_00000001406984E0(GetItemInCursor());
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014034D340(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x0000000140892E00
 void sub_0000000140892E00(ImbueSocketWidget* pThis)
@@ -275,7 +256,7 @@ void sub_0000000140892E00(ImbueSocketWidget* pThis)
         {
             StringView_1406013D0 tLocal2;
             unsigned char nLocal3;
-            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal2, (void const*)StrGetStringByKey(StringView("Upgrade")), (unsigned long long)sub_0000000140335370(&nLocal3));
+            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal2, (void const*)StrGetStringByKey(blz::string_view("Upgrade")), (unsigned long long)sub_0000000140335370(&nLocal3));
             sub_00000001415DE3C0(pLocal1, 2, (StringView_1406013D0 const*)(&tLocal2));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal2));
             return;

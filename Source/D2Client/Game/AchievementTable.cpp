@@ -3,33 +3,12 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/GamePrivate.h"
 
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_00000001403AE680((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014034D0B0(&site, message); }() && (__debugbreak(), 0))))
 
-struct D2AssertSite;
 struct D2InventoryStrc;
 struct Element_1403B01F0;
 struct Object_1403ACCE0;
@@ -53,8 +32,6 @@ struct Object_1403B1960_1;
 struct Object_1403B1B50;
 struct Object_1403B1B50_1;
 struct Vector_1403B01F0;
-struct VerifySite;
-struct VerifySiteMessage;
 
 enum class Byte : unsigned char {};
 
@@ -162,24 +139,6 @@ struct Vector_1403B01F0
     Element_1403B01F0& operator[](unsigned long long);   // 0x00000001403B01F0
     void* _unk0x00[1];
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
-struct VerifySiteMessage
-{
-    const char* szFile;                     // 0x00
-    int nLine;                              // 0x08
-    const char* szMessage;                  // 0x10
-    const char* szTitle;                    // 0x18
-    const char* szExpression;               // 0x20
-    unsigned char nKind;                    // 0x28
-};
 
 extern unsigned char g_0000000149D30198;   // 0x0000000149D30198
 extern unsigned short g_0000000149D3019C;   // 0x0000000149D3019C
@@ -194,62 +153,37 @@ bool sub_00000001403AC930(int nArg1, unsigned char nArg2)
 {
     if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !
 #line 88 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-        BC_VERIFIED_MESSAGE(g_0000000149D30198, "s_IsRegistered", "Achievement table hasn't been registered. Cannot check WillUnlock status."))
+        BC_VERIFY_MESSAGE(g_0000000149D30198, "s_IsRegistered", sub_00000001403AE680, "Achievement table hasn't been registered. Cannot check WillUnlock status."))
         return false;
     return sub_000000014197B090(nArg1, nArg2);
 }
 
-#undef BC_VERIFIED_MESSAGE
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_00000001403AE420((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
 // 0x00000001403ACA30
 void sub_00000001403ACA30(int nArg1, unsigned char nArg2, int nArg3)
 {
     if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !
 #line 110 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-        BC_VERIFIED_MESSAGE(g_0000000149D30198, "s_IsRegistered", "Achievement table hasn't been registered. Cannot IncrementProgress."))
+        BC_VERIFY_MESSAGE(g_0000000149D30198, "s_IsRegistered", sub_00000001403AE420, "Achievement table hasn't been registered. Cannot IncrementProgress."))
         return;
     sub_000000014199EB40(nArg1, nArg2, nArg3);
 }
-#undef BC_VERIFIED_MESSAGE
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_00000001403AE680((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
 
-#undef BC_VERIFIED_MESSAGE
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_00000001403AE1C0((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
 // 0x00000001403ACAB0
 void sub_00000001403ACAB0(int nArg1, unsigned char nArg2, void* pArg3)
 {
     if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !
 #line 121 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-        BC_VERIFIED_MESSAGE(g_0000000149D30198, "s_IsRegistered", "Achievement table hasn't been registered. Cannot SetProgress."))
+        BC_VERIFY_MESSAGE(g_0000000149D30198, "s_IsRegistered", sub_00000001403AE1C0, "Achievement table hasn't been registered. Cannot SetProgress."))
         return;
     sub_000000014199EA00(nArg1, nArg2, pArg3);
 }
-#undef BC_VERIFIED_MESSAGE
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_00000001403AE680((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
 
-#undef BC_VERIFIED_MESSAGE
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_00000001403AE2F0((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
 // 0x00000001403ACB30
 void sub_00000001403ACB30(int nArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
     if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !
 #line 227 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-        BC_VERIFIED_MESSAGE(g_0000000149D30198, "s_IsRegistered", "Achievement table hasn't been registered. Cannot NotifyStatUpdate."))
+        BC_VERIFY_MESSAGE(g_0000000149D30198, "s_IsRegistered", sub_00000001403AE2F0, "Achievement table hasn't been registered. Cannot NotifyStatUpdate."))
         return;
     if (pArg2 && !UnitGetType(pArg2))
     {
@@ -278,17 +212,12 @@ void sub_00000001403ACB30(int nArg1, UNIT* pArg2, int nArg3, int nArg4)
         sub_00000001403AD670(nArg1, pArg2);
     }
 }
-#undef BC_VERIFIED_MESSAGE
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_00000001403AE680((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
 
 // 0x00000001403ACCE0
 void sub_00000001403ACCE0(unsigned char nArg1, int nArg2, unsigned short nArg3)
 {
 #line 271 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-    if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !BC_VERIFY_VALUE_WITH(g_0000000149D30198, "s_IsRegistered", "\"Achievement table hasn't been registered. Cannot NotifyWaypointVisited.\"", D2_ReportAssertMessage, "Achievement table hasn't been registered. Cannot NotifyWaypointVisited."))
+    if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !BC_VERIFY_MESSAGE(g_0000000149D30198, "s_IsRegistered", D2_ReportAssertMessage, "Achievement table hasn't been registered. Cannot NotifyWaypointVisited."))
     {
         return;
     }
@@ -322,7 +251,7 @@ void sub_00000001403ACCE0(unsigned char nArg1, int nArg2, unsigned short nArg3)
 void sub_00000001403ACE50(int nArg1, unsigned char nArg2)
 {
 #line 302 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-    if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !BC_VERIFY_VALUE_WITH(g_0000000149D30198, "s_IsRegistered", "\"Achievement table hasn't been registered. Cannot NotifyQuestComplete.\"", sub_00000001403AE550, "Achievement table hasn't been registered. Cannot NotifyQuestComplete."))
+    if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !BC_VERIFY_MESSAGE(g_0000000149D30198, "s_IsRegistered", sub_00000001403AE550, "Achievement table hasn't been registered. Cannot NotifyQuestComplete."))
     {
         return;
     }
@@ -342,17 +271,12 @@ void sub_00000001403ACE50(int nArg1, unsigned char nArg2)
     sub_00000001403ACAB0(nArg1, 39, (void*)(unsigned long long)nLocal1);
 }
 
-#undef BC_VERIFIED_MESSAGE
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_00000001403AE2F0((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
 // 0x00000001403AD0B0
 void sub_00000001403AD0B0(int nArg1, void* pArg2)
 {
     if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !
 #line 362 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-        BC_VERIFIED_MESSAGE(g_0000000149D30198, "s_IsRegistered", "Achievement table hasn't been registered. Cannot NotifyInsertItem."))
+        BC_VERIFY_MESSAGE(g_0000000149D30198, "s_IsRegistered", sub_00000001403AE2F0, "Achievement table hasn't been registered. Cannot NotifyInsertItem."))
         return;
     if (pArg2 && ITEMSGetType(pArg2) == 7)
     {
@@ -374,11 +298,6 @@ void sub_00000001403AD0B0(int nArg1, void* pArg2)
         }
     }
 }
-#undef BC_VERIFIED_MESSAGE
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_00000001403AE680((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
 
 // 0x00000001403AD200
 void sub_00000001403AD200(unsigned short nArg1)
@@ -390,7 +309,7 @@ void sub_00000001403AD200(unsigned short nArg1)
 void sub_00000001403AD220(int nArg1, void* pArg2, unsigned short nArg3)
 {
 #line 399 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-    if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !BC_VERIFY_VALUE_WITH(g_0000000149D30198, "s_IsRegistered", "\"Achievement table hasn't been registered. Cannot NotifyInsertItem.\"", sub_00000001403AE2F0, "Achievement table hasn't been registered. Cannot NotifyInsertItem."))
+    if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !BC_VERIFY_MESSAGE(g_0000000149D30198, "s_IsRegistered", sub_00000001403AE2F0, "Achievement table hasn't been registered. Cannot NotifyInsertItem."))
     {
         return;
     }
@@ -420,46 +339,31 @@ void sub_00000001403AD220(int nArg1, void* pArg2, unsigned short nArg3)
         return;
     default:
 #line 436 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-        D2_ASSERT_TEXT_MESSAGE(false, "false", "Unknown hireable type, cannot unlock achievement.");
+        BC_ASSERT_MESSAGE(false, "false", sub_000000014034D0B0, "Unknown hireable type, cannot unlock achievement.");
     }
 }
 
-#undef BC_VERIFIED_MESSAGE
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_00000001403AE8E0((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
 // 0x00000001403AD3D0
 void sub_00000001403AD3D0(Object_1403AD3D0* pArg1)
 {
     if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !
 #line 132 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-        BC_VERIFIED_MESSAGE(g_0000000149D30198, "s_IsRegistered", "Achievement table hasn't been registered. Cannot process OnNotifyStatUpdate."))
+        BC_VERIFY_MESSAGE(g_0000000149D30198, "s_IsRegistered", sub_00000001403AE8E0, "Achievement table hasn't been registered. Cannot process OnNotifyStatUpdate."))
         return;
 #line 137 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-    D2_ASSERT_TEXT(pArg1->n08 > -1 && pArg1->n08 < 368, "args.stat > STATS_NONE && args.stat < NUM_STATS");
+    BC_ASSERT_TEXT(pArg1->n08 > -1 && pArg1->n08 < 368, "args.stat > STATS_NONE && args.stat < NUM_STATS");
     int nLocal1 = UnitGetControlIndex();
     UNIT* pLocal2 = UnitGetControl(nLocal1);
     if (pLocal2 && ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg1->p00, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp", 140) == ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp", 140))
         sub_00000001403ACB30(nLocal1, pArg1->p00, pArg1->n08, pArg1->n0C);
 }
-#undef BC_VERIFIED_MESSAGE
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_00000001403AE680((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
 
-#undef BC_VERIFIED_MESSAGE
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_00000001403AE550((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
 // 0x00000001403AD500
 void sub_00000001403AD500(int nArg1, int nArg2)
 {
     if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !
 #line 445 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-        BC_VERIFIED_MESSAGE(g_0000000149D30198, "s_IsRegistered", "Achievement table hasn't been registered. Cannot SetHellProgressFlag."))
+        BC_VERIFY_MESSAGE(g_0000000149D30198, "s_IsRegistered", sub_00000001403AE550, "Achievement table hasn't been registered. Cannot SetHellProgressFlag."))
         return;
     switch (nArg2)
     {
@@ -490,23 +394,13 @@ void sub_00000001403AD500(int nArg1, int nArg2)
     if (nArg2 != 7)
         sub_000000014199E870(nArg1, 37, (unsigned char)nArg2);
 }
-#undef BC_VERIFIED_MESSAGE
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_00000001403AE680((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
 
-#undef BC_VERIFIED_MESSAGE
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_000000014034D340((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
 // 0x00000001403AD670
 void sub_00000001403AD670(int nArg1, UNIT* pArg2)
 {
     if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !
 #line 150 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-        BC_VERIFIED_MESSAGE(g_0000000149D30198, "s_IsRegistered", "Achievement table hasn't been registered. Cannot ProcessMonsterKillForEndOfAct."))
+        BC_VERIFY_MESSAGE(g_0000000149D30198, "s_IsRegistered", sub_000000014034D340, "Achievement table hasn't been registered. Cannot ProcessMonsterKillForEndOfAct."))
         return;
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp", 155);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg2);
@@ -544,11 +438,6 @@ void sub_00000001403AD670(int nArg1, UNIT* pArg2)
         }
     }
 }
-#undef BC_VERIFIED_MESSAGE
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_00000001403AE680((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
 
 // 0x00000001403ADEF0
 void sub_00000001403ADEF0(void* pArg1, void* pArg2)
@@ -661,7 +550,7 @@ void sub_00000001403B1960(Object_1403B1960_1* pArg1, void* pArg2)
 void* sub_00000001403B1B50(Object_1403B1B50_1* pArg1, Object_1403B1B50* pArg2)
 {
 #line 692 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\vector.h"
-    D2_ASSERT_TEXT(pArg2 - pArg1->p00 < pArg1->n08, "uintptr_t(position - m_elements) < m_size");
+    BC_ASSERT_TEXT(pArg2 - pArg1->p00 < pArg1->n08, "uintptr_t(position - m_elements) < m_size");
     Object_1403B1B50* pLocal1 = pArg2;
     Object_1403B1B50* pLocal2 = (Object_1403B1B50*)((char*)(&pArg1->p00[pArg1->n08]) - 48);
     if (pLocal1 != pLocal2)

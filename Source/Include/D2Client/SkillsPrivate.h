@@ -1,6 +1,7 @@
 #pragma once
 // What the files of D2Client/Skills share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/Inlines.h"
@@ -16,7 +17,6 @@ enum class E8 : unsigned char {};
 
 struct Array_1408A6D70;
 struct D2AnimSeqTxt;
-struct D2AssertSite;
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
 struct D2StatListExStrc;
@@ -349,13 +349,13 @@ void CUNIT_SetPathTargetToTargetUnit(void*, int);   // 0x00000001403A01F0
 void sub_00000001403A02E0(void*);   // 0x00000001403A02E0
 void sub_00000001403A8B00(void*, void*);   // 0x00000001403A8B00
 void* sub_00000001403A91E0(void*);   // 0x00000001403A91E0
-bool sub_00000001403EA630(D2AssertSite*, const char*, ...);   // 0x00000001403EA630
+bool sub_00000001403EA630(bcErrorRecord*, const char*, ...);   // 0x00000001403EA630
 int sub_00000001403F3050();   // 0x00000001403F3050
 int sub_00000001403F3070();   // 0x00000001403F3070
 void* DLIGHTMAP_MakeLightEntry(UNIT*, int, int, unsigned char, unsigned char, unsigned char, unsigned char);   // 0x0000000140468A20
 void DLIGHTMAP_ReleaseLight(void*);   // 0x0000000140468C10
 void DLIGHTMAP_SetLightSize(void*, int);   // 0x0000000140468D10
-bool sub_000000014048B790(D2AssertSite*, const char*, ...);   // 0x000000014048B790
+bool sub_000000014048B790(bcErrorRecord*, const char*, ...);   // 0x000000014048B790
 void* sub_000000014048CC60(void*);   // 0x000000014048CC60
 void sub_000000014048CD00(void*);   // 0x000000014048CD00
 void* sub_000000014048D3C0(void*);   // 0x000000014048D3C0

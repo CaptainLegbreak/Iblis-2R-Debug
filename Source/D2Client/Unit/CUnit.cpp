@@ -3,41 +3,16 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "intrin.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/UnitPrivate.h"
 
-#define BC_ASSERT_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_ASSERT_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403A5B70(&site, message); }() && (__debugbreak(), 0))))
 
 struct Buffer;
-struct D2AssertSite;
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
@@ -181,7 +156,6 @@ struct TargetingController;
 struct Temp;
 struct UNIT_inA1070;
 struct Unit;
-struct VerifySite;
 struct sub_00000001403A9220_Object;
 
 typedef char* va_list_140084AD0;
@@ -880,15 +854,6 @@ struct UNIT_inA1070
     char _unk0xBA[0x1A];
     short nD4;                              // 0xD4
     short nD6;                              // 0xD6
-};
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
 };
 struct sub_00000001403A9220_Object
 {
@@ -1739,7 +1704,7 @@ int sub_000000014039CB00(void* pArg1, void* pArg2)
     {
         int nLocal5 = sub_00000001409D54B0(pLocal3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0xAFA);
 #line 2811 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
-        D2_ASSERT_TEXT((nLocal5 == 13 || nLocal5 == 18), "currentSkillType == SKILL_DODGE || currentSkillType == SKILL_AVOID");
+        BC_ASSERT_TEXT((nLocal5 == 13 || nLocal5 == 18), "currentSkillType == SKILL_DODGE || currentSkillType == SKILL_AVOID");
         if (sub_00000001403A9410(nLocal2, nLocal5) == 2)
         {
             return 1;
@@ -2360,7 +2325,7 @@ void sub_000000014039E770(void* pArg1, int nArg2, int nArg3, int nArg4)
     unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
     pLocal3 || (_wassert(L"hPath", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 425), 0);
 #line 427 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
-    D2_ASSERT_TEXT_MESSAGE((!nArg2 || !nArg3 || pLocal2), "!nX || !nY || hDest", "Tried to warp to a room we didn't know about");
+    BC_ASSERT_MESSAGE((!nArg2 || !nArg3 || pLocal2), "!nX || !nY || hDest", sub_00000001403A5B70, "Tried to warp to a room we didn't know about");
     if (UnitIsDead((UNIT*)pArg1))
     {
         return;
@@ -2593,7 +2558,7 @@ void* CUNIT_GetUnitName(UNIT* pArg1)
             }
             if ((*(*(Object_14039EFD0***)&pLocal1->uTypeData))->n12F && sub_00000001409F4EF0((Unit*)pArg1) & 0x80)
                 return StrGetStringById(0xCBE);
-            return StrGetStringByKey(StringView((const char*)((const char*)(&(*(*(Object_14039EFD0***)&pLocal1->uTypeData))->n42))));
+            return StrGetStringByKey(blz::string_view((const char*)((const char*)(&(*(*(Object_14039EFD0***)&pLocal1->uTypeData))->n42))));
         }
     case 1:
         pLocal4 = sub_00000001403A9060(pArg1);
@@ -3952,7 +3917,7 @@ void* sub_00000001403A3140(void* pArg1, void* pArg2)
     int nLocal3 = sub_000000014090C6D0(nLocal2, (Object_14090C6D0*)pArg1, nLocal1);
     if (nLocal3)
     {
-        return StrGetStringByKey(StringView((const char*)((const char*)(&((Object_1403A3140_1*)DATATBLS_GetLevelsTxtRecord(nLocal2, nLocal3))->n125))));
+        return StrGetStringByKey(blz::string_view((const char*)((const char*)(&((Object_1403A3140_1*)DATATBLS_GetLevelsTxtRecord(nLocal2, nLocal3))->n125))));
     }
     return 0;
 }
@@ -4101,7 +4066,7 @@ bool sub_00000001403A72B0(Object_1403A72B0* pArg1)
 void* sub_00000001403A72D0(Object_1403A72D0* pArg1)
 {
 #line 243 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\optional.h"
-    D2_ASSERT_TEXT(pArg1->n28, "m_init");
+    BC_ASSERT_TEXT(pArg1->n28, "m_init");
     void* pLocal1 = pArg1;
     return pLocal1;
 }
@@ -4146,7 +4111,7 @@ void* sub_00000001403A8A50(unsigned short nArg1, void* pArg2)
 void* sub_00000001403A9060(void* pArg1)
 {
 #line 492 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
-    D2_ASSERT_TEXT(pArg1 && UnitGetType((UNIT*)pArg1) == 1, "hUnit && UnitGetType(hUnit) == UNIT_MONSTER");
+    BC_ASSERT_TEXT(pArg1 && UnitGetType((UNIT*)pArg1) == 1, "hUnit && UnitGetType(hUnit) == UNIT_MONSTER");
     if (!pArg1 || UnitGetType((UNIT*)pArg1) != 1)
     {
         return 0;
@@ -4154,7 +4119,7 @@ void* sub_00000001403A9060(void* pArg1)
     Object_1403A9060* pLocal1 = (Object_1403A9060*)pArg1;
     Object_1403A9060_1* monsterInfo = (Object_1403A9060_1*)pLocal1->p10;
 #line 500 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
-    D2_ASSERT_TEXT(monsterInfo, "monsterInfo");
+    BC_ASSERT(monsterInfo);
     if (!monsterInfo)
     {
         return 0;

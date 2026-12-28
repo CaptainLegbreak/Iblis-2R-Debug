@@ -4,20 +4,15 @@
 // iblis: std:c++17
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
-#include "D2R/StringView.h"
+#include "bc/assert.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define BC_VERIFIED(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 
 struct Object_140356B90;
 struct Object_141598790;
 struct Object_143F82650;
 struct Object_143F82E70;
-struct VerifySite;
 
 
 struct Object_140356B90
@@ -34,15 +29,6 @@ struct Object_143F82E70
     void* p00;                          // 0x00
     char _unk0x08[0xB80];
     int nB88;                           // 0xB88
-};
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
 };
 
 extern char g_00000001489D09B0[];   // 0x00000001489D09B0
@@ -61,15 +47,15 @@ void sub_0000000143F82650(CharacterStatLevelUpButtonWidget* pThis)
     sub_0000000140385CB0(&tLocal2);
     Object_140356B90 tLocal3;
     void* pLocal4 = sub_0000000143F82D50(&tLocal3, D2UINameStrc("CharacterStatsPanelMessage", 26), D2UINameStrc("UseSkillPoint", 13), &tLocal1);
-    void* pLocal7 = StrGetStringByKey(StringView("strNo"));
-    void* pLocal10 = StrGetStringByKey(StringView("strYes"));
-    void* pLocal13 = StrGetStringByKey(StringView("AssignAllStatPointsConfirmation"));
+    void* pLocal7 = StrGetStringByKey(blz::string_view("strNo"));
+    void* pLocal10 = StrGetStringByKey(blz::string_view("strYes"));
+    void* pLocal13 = StrGetStringByKey(blz::string_view("AssignAllStatPointsConfirmation"));
     sub_00000001415907E0(pLocal13, pLocal10, pLocal7, pLocal4, &tLocal2, 1);
     sub_0000000140356B90(&tLocal3);
     sub_0000000140356B90(&tLocal2);
     Object_141598790* modal = (Object_141598790*)sub_00000001415969B0((void*)"ConfirmationModal");
 #line 96 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\CharacterStatLevelUpButtonWidget.cpp"
-    if (BC_VERIFIED(modal, "modal"))
+    if (BC_VERIFY(modal))
     {
         unsigned char nLocal14 = 0;
         Object_140356B90 tLocal15;

@@ -1,23 +1,9 @@
 #pragma once
 // The game's random numbers (D2Common/include/D2Common/CmnRand.h). ReleaseAssert folds the rolls into their callers.
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Seed.h"
 
-struct BcVerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
-bool sub_0000000140490840(D2AssertSite*, const char*, ...);   // 0x0000000140490840
-
-#define CMNRAND_VERIFY_FALSE() \
-    ((void)((false) || ([&](...) -> bool { \
-        static BcVerifySite site = { __FILE__, __LINE__, "\"Bad RANDFAST call\"", "Verification Failed", "BC_VERIFY: false", 2 }; \
-        return sub_0000000140490840((D2AssertSite*)&site, "Bad RANDFAST call"); }() && (__debugbreak(), 0))))
+bool sub_0000000140490840(bcErrorRecord*, const char*, ...);   // 0x0000000140490840
 
 // 0x00000001403A9280
 inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
@@ -54,9 +40,8 @@ inline unsigned int sub_0000000140490FC0(D2SeedStrc* pSeed, int nMax, const char
     else
     {
 #line 161 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnRand.h"
-        CMNRAND_VERIFY_FALSE();
+        BC_VERIFY_MESSAGE(false, "false", sub_0000000140490840, "Bad RANDFAST call");
         return 0;
     }
 }
 
-#undef CMNRAND_VERIFY_FALSE

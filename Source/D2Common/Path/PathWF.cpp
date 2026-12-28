@@ -2,14 +2,10 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 8 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2Common/PathPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2PathCoordStrc;
 struct D2PathInfoStrc;
@@ -290,7 +286,7 @@ extern "C" void* memcpy(void*, const void*, unsigned long long);
 int sub_0000000140B7D300(D2PathInfoStrc* ptPathInfo)
 {
 #line 752 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathWF.cpp"
-    D2_ASSERT((UnitGetType(ptPathInfo->ptPath->hUnit) == UNIT_PLAYER) || (UnitGetType(ptPathInfo->ptPath->hUnit) == UNIT_MONSTER));
+    BC_ASSERT((UnitGetType(ptPathInfo->ptPath->hUnit) == UNIT_PLAYER) || (UnitGetType(ptPathInfo->ptPath->hUnit) == UNIT_MONSTER));
     D2PathStrc* ptPath = ptPathInfo->ptPath;
     D2RoomStrc* pStartRoom = ptPathInfo->pStartRoom;
     int nCollisionPattern = ptPathInfo->nCollisionPattern;
@@ -499,7 +495,7 @@ static int sub_0000000140B7DBD0(Object_140B7DBD0* pArg1, Object_140B7DBD0_2* pAr
     int nLocal3 = pArg1->n30;
     int nLocal4 = pArg1->n34;
 #line 278 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathWF.cpp"
-    D2_ASSERT_TEXT((!UnitGetType((UNIT*)pArg1->p38->p40) || UnitGetType((UNIT*)pArg1->p38->p40) == 1), "(UnitGetType(ptPathInfo->ptPath->hUnit) == UNIT_PLAYER) || (UnitGetType(ptPathInfo->ptPath->hUnit) == UNIT_MONSTER)");
+    BC_ASSERT_TEXT((!UnitGetType((UNIT*)pArg1->p38->p40) || UnitGetType((UNIT*)pArg1->p38->p40) == 1), "(UnitGetType(ptPathInfo->ptPath->hUnit) == UNIT_PLAYER) || (UnitGetType(ptPathInfo->ptPath->hUnit) == UNIT_MONSTER)");
     pArg2->n10 = 0;
     int nLocal5 = 2;
     unsigned char aLocal11[] = { 0, 0 };
@@ -649,7 +645,7 @@ int sub_0000000140B7E280(D2PathInfoStrc* pArg1, int nArg2, Object_140B7E280_4* p
                         if (nLocal5 < pArg5->n00 && pLocal1->n0C == pArg3->a00[nLocal5].n00 && pLocal1->n0E == pArg3->a00[nLocal5].n02)
                         {
 #line 506 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathWF.cpp"
-                            D2_ASSERT_TEXT(pLocal1->n04 < nArg6, "ptCurrPath->nLoopLen < nMaxLength");
+                            BC_ASSERT_TEXT(pLocal1->n04 < nArg6, "ptCurrPath->nLoopLen < nMaxLength");
                             *(Object_140B7E280_6*)&*(int*)((char*)pLocal1 + (long long)pLocal1->n04 * 4 + 48) = *(Object_140B7E280_6*)&*(int*)((char*)pLocal1 + 12);
                             ++pLocal1->n04;
                             pLocal1->a30[pLocal1->n04].n00 = 0;

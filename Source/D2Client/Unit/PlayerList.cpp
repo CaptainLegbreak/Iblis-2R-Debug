@@ -3,7 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/UnitPrivate.h"
 
 
@@ -121,7 +121,7 @@ void* sub_000000014063BA20()
     IAllocator_415AEB00* pLocal1 = bc::AllocatorInstance();
     void* ptInfo = (*(Object_14063BA20**)&pLocal1->pVtbl)->p08(pLocal1, 8, 16);
 #line 42 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlayerList.cpp"
-    D2_ASSERT(ptInfo);
+    BC_ASSERT(ptInfo);
     memset(ptInfo, 0, 8);
     return ptInfo;
 }

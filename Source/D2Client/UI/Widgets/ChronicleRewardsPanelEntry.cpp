@@ -4,40 +4,14 @@
 // iblis: std:c++17
 #include <initializer_list>
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2UI/Widgets.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140A111A0(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE_sub_00000001403EA500(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403EA500(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE_sub_000000014034D0B0(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014034D0B0(&site, message); }() && (__debugbreak(), 0))))
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_ASSERT_SAY(expr, captures, text, message, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        __VA_ARGS__ }() && (__debugbreak(), 0)))
 
 struct Bits64_0_63;
 struct Buffer;
-struct D2AssertSite;
 struct D2ButtonWidgetStrc;
 struct D2UIWidgetStrc;
 struct Element_143EF2680;
@@ -374,18 +348,18 @@ void sub_0000000143EF1160(ChronicleRewardsPanelEntry* pThis)
     pThis->m_rewardSpriteSlot = FindTile_140496060(pThis, "EntrySlot");
     pThis->m_rewardAnimation = sub_0000000143EF26E0(pThis, (void*)"RewardAnimation");
 #line 30 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleRewardsPanelEntry.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pThis->m_skillSelectedCheckbox, "m_skillSelectedCheckbox", "Chronicle Reward Entry is missing skill selected checkbox");
+    BC_ASSERT_MESSAGE(pThis->m_skillSelectedCheckbox, "m_skillSelectedCheckbox", sub_0000000140A111A0, "Chronicle Reward Entry is missing skill selected checkbox");
 #line 31 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleRewardsPanelEntry.cpp"
-    D2_ASSERT_TEXT_MESSAGE_sub_00000001403EA500(pThis->m_progressBar, "m_progressBar", "Chronicle Reward Entry is missing completion progressbar");
+    BC_ASSERT_MESSAGE(pThis->m_progressBar, "m_progressBar", sub_00000001403EA500, "Chronicle Reward Entry is missing completion progressbar");
 #line 32 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleRewardsPanelEntry.cpp"
-    D2_ASSERT_TEXT_MESSAGE_sub_000000014034D0B0(pThis->m_completionText, "m_completionText", "Chronicle Reward Entry is missing completion text");
+    BC_ASSERT_MESSAGE(pThis->m_completionText, "m_completionText", sub_000000014034D0B0, "Chronicle Reward Entry is missing completion text");
 #line 33 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleRewardsPanelEntry.cpp"
-    D2_ASSERT_TEXT_MESSAGE_sub_00000001403EA500(pThis->m_rewardSpriteSlot, "m_rewardSpriteSlot", "Chronicle Reward Entry is missing skill sprite container");
+    BC_ASSERT_MESSAGE(pThis->m_rewardSpriteSlot, "m_rewardSpriteSlot", sub_00000001403EA500, "Chronicle Reward Entry is missing skill sprite container");
 #line 34 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleRewardsPanelEntry.cpp"
-    D2_ASSERT_TEXT_MESSAGE_sub_000000014034D0B0(pThis->m_rewardAnimation, "m_rewardAnimation", "Chronicle Reward Entry is missing skill animation");
+    BC_ASSERT_MESSAGE(pThis->m_rewardAnimation, "m_rewardAnimation", sub_000000014034D0B0, "Chronicle Reward Entry is missing skill animation");
     unsigned char nLocal2;
     void* pLocal1 = sub_0000000140335370(&nLocal2);
-    void* pLocal3 = StrGetStringByKey(StringView("ChronicleRewardsReturnToChronicle"));
+    void* pLocal3 = StrGetStringByKey(blz::string_view("ChronicleRewardsReturnToChronicle"));
     Object_143EF1160_1 tLocal4;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal4, pLocal3, (unsigned long long)pLocal1);
     sub_0000000143EF37A0(pThis, &tLocal4);
@@ -396,7 +370,7 @@ void sub_0000000143EF1160(ChronicleRewardsPanelEntry* pThis)
 void sub_0000000143EF14C0(Object_143EF14C0* pArg1)
 {
 #line 41 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleRewardsPanelEntry.cpp"
-    D2_ASSERT_TEXT(pArg1->p560 && pArg1->n558 != (E8)3, "m_chronData && m_chronicleRewardType != ChronicleEntryType::ENTRY_TYPE_INVALID");
+    BC_ASSERT_TEXT(pArg1->p560 && pArg1->n558 != (E8)3, "m_chronData && m_chronicleRewardType != ChronicleEntryType::ENTRY_TYPE_INVALID");
     if (!pArg1->p560 || pArg1->n558 == (E8)3)
     {
         return;
@@ -413,7 +387,7 @@ void sub_0000000143EF14C0(Object_143EF14C0* pArg1)
     {
         Object_143EF14C0_1 tLocal4;
         sub_0000000140339830(&tLocal4);
-        sub_00000001404109E0(&tLocal4, StrGetStringByKey(StringView("ChronicleEntryCompletePercent")), (int)(fLocal2 * 100.0f));
+        sub_00000001404109E0(&tLocal4, StrGetStringByKey(blz::string_view("ChronicleEntryCompletePercent")), (int)(fLocal2 * 100.0f));
         void* pLocal7 = pArg1->p570;
         Object_143EF14C0_3 tLocal8;
         sub_0000000140384160((Object_140384160*)(&tLocal8), c_str(&tLocal4));
@@ -585,9 +559,9 @@ void* sub_0000000143EF1FF0(ChronicleRewardsPanelEntry* pThis, void* pArg2)
     Buffer tLocal3;
     sub_0000000140339830(&tLocal3);
     sub_00000001403C2910(&tLocal3, &pThis->m_tooltipDescription.pData);
-    sub_000000014033D8E0(&tLocal3, StrGetStringByKey(StringView("newline")));
+    sub_000000014033D8E0(&tLocal3, StrGetStringByKey(blz::string_view("newline")));
     sub_000000014033D8E0(&tLocal3, sub_0000000140406C30((char*)(&tLocal2), 5));
-    sub_000000014033D8E0(&tLocal3, StrGetStringByKey(StringView("newline")));
+    sub_000000014033D8E0(&tLocal3, StrGetStringByKey(blz::string_view("newline")));
     sub_000000014033D8E0(&tLocal3, sub_0000000140406C30((char*)(&tLocal1), 4));
     sub_0000000140335390(pArg2, &tLocal3);
     ((void(*)(Buffer&))FreeBuffer)(tLocal3);
@@ -605,7 +579,7 @@ void sub_0000000143EF2770(Object_143EF2770* pArg1, void* pArg2, void* pArg3, uns
 {
     Object_143EF2770_1* pLocal1 = (Object_143EF2770_1*)sub_0000000140344220(pArg2, pArg3);
 #line 1593 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\string.h"
-    BC_ASSERT_SAY(pLocal1 <= sub_0000000140336360(pArg1), (&c0 = *(char*)(&pLocal1), &c1 = *(char*)pArg1), "n <= max_size()", "n", void* pLocal1 = sub_0000000140336360((&c1)); return sub_0000000140334FE0((D2AssertSite*)&site, (const unsigned long long&)(*(void*const*)(&c0)), (const unsigned long long&)(*(void*const*)(&pLocal1))););
+    BC_ASSERT_SAY(pLocal1 <= sub_0000000140336360(pArg1), (&c0 = *(char*)(&pLocal1), &c1 = *(char*)pArg1), "n <= max_size()", "n", void* pLocal1 = sub_0000000140336360((&c1)); return sub_0000000140334FE0((bcErrorRecord*)&record, (const unsigned long long&)(*(void*const*)(&c0)), (const unsigned long long&)(*(void*const*)(&pLocal1))););
     if ((void*)pLocal1 >= (void*)nArg4)
     {
         pArg1->p00 = sub_0000000140336120(pArg1, &pLocal1->n01);

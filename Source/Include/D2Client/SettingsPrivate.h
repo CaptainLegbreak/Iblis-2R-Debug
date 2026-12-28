@@ -1,6 +1,7 @@
 #pragma once
 // What the files of D2Client/Settings share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/Inlines.h"
@@ -15,7 +16,6 @@ enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_
 enum class E8 : unsigned char {};
 
 struct Buffer;
-struct D2AssertSite;
 struct D2UINameStrc;
 struct IAllocator_415AEB00;
 struct Object_140356B90;
@@ -79,7 +79,7 @@ void* sub_00000001405803D0();   // 0x00000001405803D0
 void* sub_00000001405827D0(void*, void*);   // 0x00000001405827D0
 void* sub_0000000140583010(void*, void*);   // 0x0000000140583010
 void* sub_0000000140583050(void*, void*);   // 0x0000000140583050
-bool sub_00000001405831B0(D2AssertSite*, const char*, ...);   // 0x00000001405831B0
+bool sub_00000001405831B0(bcErrorRecord*, const char*, ...);   // 0x00000001405831B0
 void* sub_00000001405864C0(void*, void*, void*, void*);   // 0x00000001405864C0
 void* sub_00000001405867F0(void*);   // 0x00000001405867F0
 void* sub_0000000140586AD0(void*, void*);   // 0x0000000140586AD0

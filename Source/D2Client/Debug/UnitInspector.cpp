@@ -8,14 +8,10 @@
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
-#include "D2Assert.h"
-#include "D2R/StringView.h"
+#include "bc/assert.h"
+#include "blz/string_view.h"
 #include "D2Client/DebugPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Array_140572060;
 struct Array_140574E70;
@@ -1984,7 +1980,7 @@ void sub_0000000140568D40(Object_140568D40_4* pArg1, UNIT* pArg2)
     case 2:
         pLocal6 = (Object_140568D40_2*)sub_0000000140A82780(pArg1->n400, (unsigned int)(pArg1->n10));
         sub_0000000140387B90((LootFilterString*)(&pArg1->n20), &pLocal6->n02);
-        sub_0000000140387B90((LootFilterString*)(&pArg1->n48), StrGetStringByKey(StringView((const char*)((const char*)(&pLocal6->n42)))));
+        sub_0000000140387B90((LootFilterString*)(&pArg1->n48), StrGetStringByKey(blz::string_view((const char*)((const char*)(&pLocal6->n42)))));
         sub_0000000140387B90((LootFilterString*)(&pArg1->n70), pArg2 ? CUNIT_GetUnitName(pArg2) : g_0000000145C30201);
         break;
     case 3:
@@ -2616,7 +2612,7 @@ void sub_000000014056AEA0(void* pArg1, UNIT* pArg2, void* pArg3)
                     clientDebugItem->n08 = UnitGetClassEx(pLocal8, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\UnitInspector.cpp", 0x5CB);
                 }
 #line 1485 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\UnitInspector.cpp"
-                D2_ASSERT(clientDebugItem);
+                BC_ASSERT(clientDebugItem);
                 clientDebugItem->n11 = 1;
                 clientDebugItem->b0D = !ITEMSDataTestFlagsDebug(pLocal8, 0x4000, 0x5D0, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\UnitInspector.cpp");
                 clientDebugItem->n0F = ITEMSDataTestFlagsDebug(pLocal8, 256, 0x5D1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\UnitInspector.cpp") ? true : false;
@@ -3927,7 +3923,7 @@ int sub_0000000140573970(void* pArg1, int nArg2, int nArg3)
 void* sub_0000000140573C30(void* pArg1, void* pArg2, unsigned long long nArg3, unsigned char nArg4)
 {
 #line 1001 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\function.h"
-    D2_ASSERT_TEXT(nArg3 <= 16, "align <= BC_DEFAULT_ALLOC_ALIGNMENT");
+    BC_ASSERT_TEXT(nArg3 <= 16, "align <= BC_DEFAULT_ALLOC_ALIGNMENT");
     void* pLocal2;
     if (nArg4 && pArg2 <= (void*)0x408 && nArg3 <= 8)
     {
@@ -4012,7 +4008,7 @@ void sub_0000000140574BA0(Object_140574BA0* pArg1, Object_140574BA0* pArg2)
     unsigned char nLocal1;
     sub_000000014056FE10(&nLocal1, pArg1);
 #line 987 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\list.h"
-    D2_ASSERT_TEXT(pArg2 != pArg1, "p != &m_end");
+    BC_ASSERT_TEXT(pArg2 != pArg1, "p != &m_end");
     pArg2->p00->p08 = pArg2->p08;
     *pArg2->p08 = pArg2->p00;
     Object_140574BA0* pLocal2 = pArg2;

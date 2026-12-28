@@ -6,19 +6,11 @@
 #include <new>
 #include <cstring>
 #include <intrin.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "Fog/NarrowCast.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/ChroniclePrivate.h"
 
-#define BC_VERIFY_VALUE(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2ItemsTxt;
 struct D2Record1414811A0Strc;
@@ -145,7 +137,6 @@ struct Object_1419F3B90;
 struct Object_1419F3BD0;
 struct Right_140B2F590_140B2F520;
 struct Vector_14040E610;
-struct VerifySite;
 
 enum class Byte : unsigned char {};
 
@@ -794,15 +785,6 @@ struct Vector_14040E610
     Element_14040E610& operator[](unsigned long long);   // 0x000000014040E610
     void* _unk0x00[1];
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 extern long long g_0000000149E92AF8;   // 0x0000000149E92AF8
 extern long long g_0000000149E92B00;   // 0x0000000149E92B00
@@ -858,7 +840,7 @@ void* sub_0000000140B2F0F0(void* pArg1, UNIT* pArg2)
         else
         {
 #line 120 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Chronicle\\Chronicle.cpp"
-            D2_ASSERT(false);
+            BC_ASSERT(false);
             return nullptr;
         }
         nLocal1 = ItemGetFileIndex(pArg2);
@@ -993,7 +975,7 @@ void* sub_0000000140B2F590(void* pArg1, Object_140B2F590* pArg2, void* pArg3)
                 pLocal25->n06 = 0;
             }
 #line 480 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Chronicle\\Chronicle.cpp"
-            if (!BC_VERIFY_VALUE(sValidateChronicalEntry((Object_140B30870*)pLocal25), "sValidateChronicalEntry(entry)"))
+            if (!BC_VERIFY_TEXT(sValidateChronicalEntry((Object_140B30870*)pLocal25), "sValidateChronicalEntry(entry)"))
             {
                 sub_0000000140B34580((Object_140B34580*)pArg1, g_0000000145CF5ADF);
                 sub_0000000140B349E0(&tLocal2);
@@ -1041,7 +1023,7 @@ bool SerializeToStream(Object_140B2FAB0_2* pArg1, Object_140B2FAB0* pArg2, void*
             Object_140B2FAB0_5* pLocal10 = (Object_140B2FAB0_5*)sub_0000000140B34BB0(&tLocal9);
             void* pLocal11 = &pLocal10->n04;
 #line 377 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Chronicle\\Chronicle.cpp"
-            if (!BC_VERIFY_VALUE(sValidateChronicalEntry((Object_140B30870*)pLocal11), "sValidateChronicalEntry(entry)"))
+            if (!BC_VERIFY_TEXT(sValidateChronicalEntry((Object_140B30870*)pLocal11), "sValidateChronicalEntry(entry)"))
             {
                 return false;
             }
@@ -1123,7 +1105,7 @@ void* sub_0000000140B30040(Object_140B30040* pArg1, unsigned char nArg2)
         return &pArg1->n40;
     }
 #line 139 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Chronicle\\Chronicle.cpp"
-    D2_ASSERT_TEXT("CHRONICLE: Trying to get a chronicle map of an unknown type", "\"CHRONICLE: Trying to get a chronicle map of an unknown type\"");
+    BC_ASSERT("CHRONICLE: Trying to get a chronicle map of an unknown type");
     return nullptr;
 }
 
@@ -1464,7 +1446,7 @@ void* sub_0000000140B32720(void* pArg1, void* pArg2, void* pArg3)
 void sub_0000000140B32920(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
 {
 #line 331 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\variant.h"
-    D2_ASSERT_TEXT(pArg1 < (void*)2, "index < variant_size<decay_t<Variant>>::value");
+    BC_ASSERT_TEXT(pArg1 < (void*)2, "index < variant_size<decay_t<Variant>>::value");
     void* pLocal1 = sub_0000000140B336E0(pArg4);
     void* pLocal2 = sub_0000000140B336C0(pArg3);
     void* pLocal3 = sub_0000000140B33750(pArg2);
@@ -1560,7 +1542,7 @@ void** sub_0000000140B33650(D2Record1414811A0Strc* pRecord)
 void* sub_0000000140B337D0(void* pArg1)
 {
 #line 1120 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\variant.h"
-    D2_ASSERT_TEXT(sub_0000000140B38830(pArg1) == (void*)1, "v.index() == I");
+    BC_ASSERT_TEXT(sub_0000000140B38830(pArg1) == (void*)1, "v.index() == I");
     return sub_0000000140B31FA0(sub_0000000140B33E30(pArg1));
 }
 
@@ -1568,7 +1550,7 @@ void* sub_0000000140B337D0(void* pArg1)
 void sub_0000000140B33840(void* pArg1)
 {
 #line 1126 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\variant.h"
-    D2_ASSERT_TEXT(sub_0000000140B38830(pArg1) == (void*)1, "v.index() == I");
+    BC_ASSERT_TEXT(sub_0000000140B38830(pArg1) == (void*)1, "v.index() == I");
     sub_0000000140B31FF0(pArg1);
 }
 
@@ -1576,7 +1558,7 @@ void sub_0000000140B33840(void* pArg1)
 void* sub_0000000140B338C0(void* pArg1)
 {
 #line 1120 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\variant.h"
-    D2_ASSERT_TEXT(!sub_0000000140B38830(pArg1), "v.index() == I");
+    BC_ASSERT_TEXT(!sub_0000000140B38830(pArg1), "v.index() == I");
     return sub_0000000140B32010(sub_0000000140B33E30(pArg1));
 }
 
@@ -1584,7 +1566,7 @@ void* sub_0000000140B338C0(void* pArg1)
 void* sub_0000000140B33930(void* pArg1)
 {
 #line 1114 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\variant.h"
-    D2_ASSERT_TEXT(!sub_0000000140B38830(pArg1), "v.index() == I");
+    BC_ASSERT_TEXT(!sub_0000000140B38830(pArg1), "v.index() == I");
     return sub_0000000140B32040(pArg1);
 }
 
@@ -1632,7 +1614,7 @@ unsigned short sub_0000000140B33E50(unsigned char nArg1)
 {
     unsigned short nLocal1 = (unsigned short)nArg1;
 #line 22 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\NarrowCast.h"
-    D2_ASSERT_TEXT(Byte((unsigned char)nLocal1) == Byte(nArg1) && sub_00000001409852A0((short*)(&nLocal1)) == sub_0000000140B33EE0(&nArg1), "t_sourceType(result) == val && signof(result) == signof(val)");
+    BC_ASSERT_TEXT(Byte((unsigned char)nLocal1) == Byte(nArg1) && sub_00000001409852A0((short*)(&nLocal1)) == sub_0000000140B33EE0(&nArg1), "t_sourceType(result) == val && signof(result) == signof(val)");
     return nLocal1;
 }
 
@@ -1758,7 +1740,7 @@ static bool sub_0000000140B35660(void* pArg1, Object_140B35660* pArg2)
 void sub_0000000140B35B00(Object_140B35B00* pArg1, Object_140B35B00_1* pArg2)
 {
 #line 737 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\variant.h"
-    D2_ASSERT_TEXT(pArg1->p08 == (void*)-1, "m_index == variant_npos");
+    BC_ASSERT_TEXT(pArg1->p08 == (void*)-1, "m_index == variant_npos");
     if (pArg2->p08 == (void*)-1)
     {
         sub_0000000140B36C90(pArg1);
@@ -1776,7 +1758,7 @@ void sub_0000000140B35B00(Object_140B35B00* pArg1, Object_140B35B00_1* pArg2)
 void sub_0000000140B36BA0(Object_140B36BA0* pArg1, Object_140B36BA0_1* pArg2)
 {
 #line 748 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\variant.h"
-    D2_ASSERT_TEXT(pArg1->p08 == (void*)-1, "m_index == variant_npos");
+    BC_ASSERT_TEXT(pArg1->p08 == (void*)-1, "m_index == variant_npos");
     if (pArg2->p08 == (void*)-1)
     {
         sub_0000000140B36C90(pArg1);

@@ -4,51 +4,14 @@
 // iblis: std:c++17
 #include <cstring>
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2UI/UISystem.h"
 #include "intrin.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/GamePrivate.h"
 
-#define BC_VERIFY_VALUE(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140500B60(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_0000000140500DC0(&site, message); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_VERIFIED(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_ARGS(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
 
 struct Array_140507E50;
 struct Array_140508B50;
@@ -56,7 +19,6 @@ struct At_4;
 struct Bits64_0_63;
 struct Bits64_63_1;
 struct Buffer;
-struct D2AssertSite;
 struct D2BitBufferStrc;
 struct D2BitBufferStrc_sSCmd_UnitStateAllEx;
 struct D2DrlgActStrc;
@@ -466,7 +428,6 @@ struct Room;
 struct String_140753620;
 struct Temp;
 struct Vector_1405054B0;
-struct VerifySite;
 struct sub_0000000140388900_UniquePtr;
 struct sub_00000001419998F0_SaveContainer;
 
@@ -3096,15 +3057,6 @@ struct Vector_1405054B0
     Element_1405054B0& operator[](unsigned long long);   // 0x00000001405054B0
     void* _unk0x00[1];
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000140388900_UniquePtr
 {
     void* operator->();   // 0x0000000140388900
@@ -3639,27 +3591,27 @@ static void sub_00000001404F1CE0()
         D2SaveHeadStrc(&tLocal11);
         tLocal11.n00 = -0x55AA55AB;
 #line 147 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-        D2_ASSERT_TEXT(pLocal9 >= (void*)64, "size >= sizeof(header)");
+        BC_ASSERT_TEXT(pLocal9 >= (void*)64, "size >= sizeof(header)");
 #line 148 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-        D2_ASSERT_TEXT(!memcmp(&tLocal11, pLocal10, 4), "!memcmp(&header.magic, stash, sizeof(header.magic))");
+        BC_ASSERT_TEXT(!memcmp(&tLocal11, pLocal10, 4), "!memcmp(&header.magic, stash, sizeof(header.magic))");
 #line 150 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-        if (!BC_VERIFY_VALUE(pLocal9 >= (void*)64 && !memcmp(&tLocal11, pLocal10, 4), "size >= sizeof(header) && !memcmp(&header.magic, stash, sizeof(header.magic))"))
+        if (!BC_VERIFY_TEXT(pLocal9 >= (void*)64 && !memcmp(&tLocal11, pLocal10, 4), "size >= sizeof(header) && !memcmp(&header.magic, stash, sizeof(header.magic))"))
         {
             break;
         }
         memcpy(&tLocal11, pLocal10, 64);
 #line 156 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-        if (!BC_VERIFY_VALUE(tLocal11.n04 == 2, "header.version == SHAREDSTASH_VERSION_CURRENT"))
+        if (!BC_VERIFY_TEXT(tLocal11.n04 == 2, "header.version == SHAREDSTASH_VERSION_CURRENT"))
         {
             break;
         }
 #line 160 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-        if (!BC_VERIFY_VALUE((unsigned int)tLocal11.n0C <= 0x7FFFFFFF && tLocal11.n0C <= 0x2625A0, "header.gold <= INT_MAX && 2'500'000 >= int(header.gold)"))
+        if (!BC_VERIFY_TEXT((unsigned int)tLocal11.n0C <= 0x7FFFFFFF && tLocal11.n0C <= 0x2625A0, "header.gold <= INT_MAX && 2'500'000 >= int(header.gold)"))
         {
             break;
         }
 #line 164 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-        if (!BC_VERIFY_VALUE((void*)(unsigned long long)(unsigned int)tLocal11.n10 <= pLocal9 && (unsigned long long)(unsigned int)tLocal11.n10 >= 64, "header.size <= size && header.size >= sizeof(header)"))
+        if (!BC_VERIFY_TEXT((void*)(unsigned long long)(unsigned int)tLocal11.n10 <= pLocal9 && (unsigned long long)(unsigned int)tLocal11.n10 >= 64, "header.size <= size && header.size >= sizeof(header)"))
         {
             break;
         }
@@ -3667,7 +3619,7 @@ static void sub_00000001404F1CE0()
         pLocal10 = &((char*)pLocal10)[(unsigned int)tLocal11.n10];
     }
 #line 172 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(!pLocal9, "!size");
+    BC_ASSERT_TEXT(!pLocal9, "!size");
     if (pLocal9)
     {
         sub_0000000141969BE0(5, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 176, g_0000000145C11D7E);
@@ -3837,7 +3789,7 @@ int SCMD_GetPlayerActNo()
     else
     {
 #line 1237 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-        D2_ASSERT_TEXT_MESSAGE(false, "0", "Could not get act!");
+        BC_ASSERT_MESSAGE(false, "0", sub_0000000140500B60, "Could not get act!");
         exit(-1);
         return 0;
     }
@@ -3855,7 +3807,7 @@ int SCMD_GetUnitActNo(void* pArg1)
     else
     {
 #line 1254 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-        D2_ASSERT_TEXT_MESSAGE(false, "0", "Could not get act!");
+        BC_ASSERT_MESSAGE(false, "0", sub_0000000140500B60, "Could not get act!");
         exit(-1);
         return 0;
     }
@@ -3952,7 +3904,7 @@ void Handle_SCMD_NEWUNIT(Object_1404F2C10* pArg1)
     unsigned short nLocal3 = ptCmd->n09;
     unsigned char nLocal4 = GetGlobalInitParams()->n9CF;
 #line 1400 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_MESSAGE(ptCmd->bTypeOfUnit != UNIT_MISSILE, "Attempting to add a missile on the client through sSCmd_NewUnit. Bad! Missiles should be going through sSCmd_CreateMissile");
+    BC_ASSERT_MESSAGE(ptCmd->bTypeOfUnit != UNIT_MISSILE, "ptCmd->bTypeOfUnit != UNIT_MISSILE", sub_0000000140500DC0, "Attempting to add a missile on the client through sSCmd_NewUnit. Bad! Missiles should be going through sSCmd_CreateMissile");
     UNIT* pLocal5 = (UNIT*)CUNIT_AllocClientUnit(nLocal4, nLocal1, ptCmd->n06, nLocal2, nLocal3, ptCmd->bTypeOfUnit, 0);
     int nLocal6;
     if (pLocal5 && (nLocal6 = UnitGetType(pLocal5)) == 1)
@@ -4373,14 +4325,14 @@ static void sub_00000001404F4820()
     }
     if (sub_000000014050A820(&tLocal1) > (void*)0)
     {
-        void* pLocal30 = StrGetStringByKey(StringView("BaseRemoveDesecratedFormat"));
+        void* pLocal30 = StrGetStringByKey(blz::string_view("BaseRemoveDesecratedFormat"));
         void* pLocal31 = sub_00000001403963A0(&tLocal1);
         void* pLocal32 = sub_000000014050A820(&tLocal1);
         sub_0000000143C5DAF0(pLocal32, pLocal31, pLocal30);
     }
     if (sub_000000014039A130(&((Object_1404F4820_3*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n80) > (void*)0)
     {
-        void* pLocal33 = StrGetStringByKey(StringView("BaseDesecratedFormat"));
+        void* pLocal33 = StrGetStringByKey(blz::string_view("BaseDesecratedFormat"));
         void* pLocal34 = sub_00000001403963A0(&tLocal2);
         void* pLocal35 = sub_000000014050A820(&tLocal2);
         sub_0000000143C5DAF0(pLocal35, pLocal34, pLocal33);
@@ -4392,11 +4344,6 @@ static void sub_00000001404F4820()
     sub_0000000140505140(&tLocal1);
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140500C90(&site, message); }() && (__debugbreak(), 0))))
 // 0x00000001404F4D00
 void Handle_SCMD_DESECRATE_UPDATE(void* pArg1)
 {
@@ -4404,7 +4351,7 @@ void Handle_SCMD_DESECRATE_UPDATE(void* pArg1)
     if (pLocal1->n02 == 1)
     {
 #line 1980 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-        D2_ASSERT_TEXT_MESSAGE(!sub_000000014050A840(&((Object_1404F4D00_1*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n4E8), "sgpGame->queuedDesecratedLevels.size() == 0", "sSCmd_DesecrateUpdate. Did not recieve all queued desecrated levels before a new queue was started.");
+        BC_ASSERT_MESSAGE(!sub_000000014050A840(&((Object_1404F4D00_1*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n4E8), "sgpGame->queuedDesecratedLevels.size() == 0", sub_0000000140500C90, "sSCmd_DesecrateUpdate. Did not recieve all queued desecrated levels before a new queue was started.");
         sub_0000000140508FA0(&((Object_1404F4D00_1*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n4E8);
     }
     if (pLocal1->n01 > 0)
@@ -4420,11 +4367,6 @@ void Handle_SCMD_DESECRATE_UPDATE(void* pArg1)
         sub_00000001404F4820();
     }
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140500B60(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x00000001404F4E40
 void Handle_SCMD_UNIT_DOOVERLAY(Object_1404F4E40* pArg1)
@@ -4457,7 +4399,7 @@ void Handle_SCMD_WARP_XY(void* pArg1)
         return;
     }
 #line 2039 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT((!UnitGetType((UNIT*)pLocal7) || UnitGetType((UNIT*)pLocal7) == 1), "UnitGetType(hUnit) == UNIT_PLAYER || UnitGetType(hUnit) == UNIT_MONSTER");
+    BC_ASSERT_TEXT((!UnitGetType((UNIT*)pLocal7) || UnitGetType((UNIT*)pLocal7) == 1), "UnitGetType(hUnit) == UNIT_PLAYER || UnitGetType(hUnit) == UNIT_MONSTER");
     if (pLocal7 == UnitGetControl(UnitGetControlIndex()) && ((Object_1404F4F10_1*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n6C)
     {
         if (((Object_1404F4F10_1*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n6C == 2 && (unsigned int)sub_000000014036AD40() >= ((Object_1404F4F10_1*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n70)
@@ -5374,7 +5316,7 @@ void Handle_SCMD_CORRECT_PATH(void* pArg1)
     Object_1404F7DB0_2* pLocal7 = (Object_1404F7DB0_2*)UnitGetPath((UNIT*)pLocal6);
     Object_1404F7DB0_3* snapshotCollection = (Object_1404F7DB0_3*)pLocal7->p388;
 #line 3249 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(snapshotCollection, "snapshotCollection");
+    BC_ASSERT(snapshotCollection);
     int nLocal9 = (snapshotCollection->n160 + 1) % 8;
     for (; nLocal9 != snapshotCollection->n160; nLocal9 = (nLocal9 + 1) % 8)
     {
@@ -5768,7 +5710,7 @@ void Handle_SCMD_CREATEMISSILE(void* pArg1)
     Object_1404F9370* pLocal1 = (Object_1404F9370*)pArg1;
     unsigned char nLocal2 = pLocal1->n14;
 #line 3899 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(nLocal2 <= 5, "bCount <= MAX_PACKED_MISSILES");
+    BC_ASSERT_TEXT(nLocal2 <= 5, "bCount <= MAX_PACKED_MISSILES");
     Object_1404F9370_1 tLocal3;
     tLocal3.n00 = pLocal1->n05;
     int nLocal4 = pLocal1->n09;
@@ -6002,7 +5944,7 @@ void Handle_SCMD_SERVERVER(void* pArg1)
 void Handle_SCMD_TRADEEVENT(Object_1406A7C30* pArg1)
 {
 #line 4220 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-    D2_ASSERT_TEXT(pArg1->n00 == 46, "*pbCmd == SCMD_TRADEEVENT");
+    BC_ASSERT_TEXT(pArg1->n00 == 46, "*pbCmd == SCMD_TRADEEVENT");
     Object_1406A7C30* pLocal1 = pArg1;
     switch (Byte(pLocal1->n01))
     {
@@ -6146,23 +6088,23 @@ void Handle_SCMD_UNITLINKSHAREDSTASH(void* pArg1)
     void* pLocal2 = UnitGetFromId(pLocal1->n01, 0);
     void* pLocal3 = UnitGetFromId(pLocal1->n05, 0);
 #line 4444 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-    if (!BC_VERIFY_VALUE(pLocal2 && !StatsGetState(pLocal2, 186) && !StatsGetState(pLocal2, 7), "player && !StatsGetState(player, UNIT_STATE_SHAREDSTASH) && !StatsGetState(player, UNIT_STATE_PLAYERBODY)"))
+    if (!BC_VERIFY_TEXT(pLocal2 && !StatsGetState(pLocal2, 186) && !StatsGetState(pLocal2, 7), "player && !StatsGetState(player, UNIT_STATE_SHAREDSTASH) && !StatsGetState(player, UNIT_STATE_PLAYERBODY)"))
     {
         return;
     }
 #line 4448 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-    if (!BC_VERIFY_VALUE(pLocal3 && StatsGetState(pLocal3, 186), "proxy && StatsGetState(proxy, UNIT_STATE_SHAREDSTASH)"))
+    if (!BC_VERIFY_TEXT(pLocal3 && StatsGetState(pLocal3, 186), "proxy && StatsGetState(proxy, UNIT_STATE_SHAREDSTASH)"))
     {
         return;
     }
     unsigned char nLocal4 = 0;
 #line 4453 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-    if (BC_VERIFY_VALUE(pLocal1->n17 >= 0 && pLocal1->n17 < 3, "ptCmd->eType >= 0 && ptCmd->eType < static_cast<BYTE>(ESHAREDSTASHTYPE::TYPE_COUNT)"))
+    if (BC_VERIFY_TEXT(pLocal1->n17 >= 0 && pLocal1->n17 < 3, "ptCmd->eType >= 0 && ptCmd->eType < static_cast<BYTE>(ESHAREDSTASHTYPE::TYPE_COUNT)"))
     {
         nLocal4 = pLocal1->n17;
     }
 #line 4457 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-    if (!BC_VERIFY_VALUE(INVENTORYGetLinkUnitId((Object_140A70680*)UnitGetInventoryEx((UNIT*)pLocal3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1169)) == UnitGetIdEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1169), "INVENTORYGetLinkUnitId(UnitGetInventory(proxy)) == UnitGetId(proxy)"))
+    if (!BC_VERIFY_TEXT(INVENTORYGetLinkUnitId((Object_140A70680*)UnitGetInventoryEx((UNIT*)pLocal3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1169)) == UnitGetIdEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1169), "INVENTORYGetLinkUnitId(UnitGetInventory(proxy)) == UnitGetId(proxy)"))
     {
         return;
     }
@@ -6173,12 +6115,12 @@ void Handle_SCMD_UNITLINKSHAREDSTASH(void* pArg1)
     void* pLocal9 = UnitGetInventoryEx((UNIT*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x116C);
     void* pLocal10 = sub_0000000140A6A870((D2InventoryStrc*)pLocal9, nLocal8, nLocal7, nLocal6, 1, nLocal4);
 #line 4461 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-    if (!BC_VERIFY_VALUE(pLocal10, "stashData"))
+    if (!BC_VERIFY_TEXT(pLocal10, "stashData"))
     {
         return;
     }
 #line 4463 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-    if (BC_VERIFY_VALUE(nLocal5 < (unsigned int)INVENTORYGetNumSharedStashProxies(UnitGetInventoryEx((UNIT*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x116F)), "count < INVENTORYGetNumSharedStashProxies(UnitGetInventory(player))"))
+    if (BC_VERIFY_TEXT(nLocal5 < (unsigned int)INVENTORYGetNumSharedStashProxies(UnitGetInventoryEx((UNIT*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x116F)), "count < INVENTORYGetNumSharedStashProxies(UnitGetInventory(player))"))
     {
         int nLocal11 = UnitGetIdEx((UNIT*)pLocal2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1171);
         void* pLocal12 = UnitGetInventoryEx((UNIT*)pLocal3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1171);
@@ -6267,7 +6209,7 @@ void Handle_SCMD_ITEMEX(Object_1404FAF60* pArg1)
     case 21:
     case 22:
 #line 4610 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-        BC_VERIFY_WITH(false, "0", "\"These should be scmd_itemunitex messages!\"", sub_000000014040C4B0, "These should be scmd_itemunitex messages!");
+        BC_VERIFY_MESSAGE(false, "0", sub_000000014040C4B0, "These should be scmd_itemunitex messages!");
         break;
     case 0:
         sub_000000014064AAF0((Object_14064AAF0*)(&tLocal2));
@@ -6330,7 +6272,7 @@ void Handle_SCMD_ITEMUNITEX(Object_1404FB170* pArg1)
     case 15:
     case 17:
 #line 4683 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-        BC_VERIFY_WITH(false, "0", "\"These should be scmd_itemex messages!\"", sub_000000014046CA40, "These should be scmd_itemex messages!");
+        BC_VERIFY_MESSAGE(false, "0", sub_000000014046CA40, "These should be scmd_itemex messages!");
         break;
     case 4:
         sub_000000014064AC50(&tLocal2);
@@ -6644,11 +6586,11 @@ static void sub_00000001404FCBC0(Object_1404FCBC0* pArg1)
     Object_1404FCBC0* pLocal1 = pArg1;
     int nLocal2 = pLocal1->n01;
 #line 5216 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-    if (!BC_VERIFIED(nLocal2 == 3, "subCmd == ChronicleCommands::CHRONICLE_CMD_BATCH_UPDATE"))
+    if (!BC_VERIFY_TEXT(nLocal2 == 3, "subCmd == ChronicleCommands::CHRONICLE_CMD_BATCH_UPDATE"))
         return;
     void* player = UnitGetFromId(pLocal1->n02, 0);
 #line 5222 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-    if (!BC_VERIFIED(player, "player"))
+    if (!BC_VERIFY(player))
         return;
     Object_1404FCBC0_1 tLocal3;
     sub_0000000140504B40(&tLocal3);
@@ -6864,27 +6806,17 @@ void* sub_00000001405012D0(Object_1405012D0* pArg1)
     return sub_0000000140506FF0((Object_140506FF0*)(&pArg1->n24B0));
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403B2FD0(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000140501350
 static unsigned char sub_0000000140501350(unsigned char nArg1, void* pArg2, void* pArg3)
 {
     if (sub_0000000140500E80(&nArg1, (Object_140500E80*)pArg2, (Object_140500E80_1*)pArg3))
     {
 #line 67 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\sort.h"
-        D2_ASSERT_TEXT_MESSAGE(!sub_0000000140500E80(&nArg1, (Object_140500E80*)pArg3, (Object_140500E80_1*)pArg2), "!comp(y, x)", "Not a valid strict weak ordering");
+        BC_ASSERT_MESSAGE(!sub_0000000140500E80(&nArg1, (Object_140500E80*)pArg3, (Object_140500E80_1*)pArg2), "!comp(y, x)", sub_00000001403B2FD0, "Not a valid strict weak ordering");
         return 1;
     }
     return 0;
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140500B60(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x00000001405013F0
 void sub_00000001405013F0(long long* pArg1, long long nArg2, unsigned char nArg3)
@@ -7059,9 +6991,9 @@ void sub_0000000140501F20(Object_140501F20* pArg1, void* pArg2, void* pArg3, uns
         unsigned long long nLocal1 = (long long)((char*)pArg2 - (char*)pArg1->p00) >> 3;
         unsigned long long nLocal2 = ((long long)((char*)pArg3 - (char*)pArg1->p00) >> 3) - 1;
 #line 934 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\vector.h"
-        BC_ASSERT_HAND(nLocal1 >= pArg1->n08, (&c0 = *(const char*)(&nLocal1), &c1 = *(const Reported*)pArg1), "i0 >= m_size", "i0\0m_size", ((bool(*)(D2AssertSite*, const void*, const void*))sub_0000000140334FE0), &c0, &c1.n08);
+        BC_ASSERT_HAND(nLocal1 >= pArg1->n08, (&c0 = *(const char*)(&nLocal1), &c1 = *(const Reported*)pArg1), "i0 >= m_size", "i0\0m_size", ((bool(*)(bcErrorRecord*, const void*, const void*))sub_0000000140334FE0), &c0, &c1.n08);
 #line 935 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\vector.h"
-        BC_ASSERT_HAND(nLocal2 >= pArg1->n08, (&c0 = *(const char*)(&nLocal2), &c1 = *(const Reported*)pArg1), "i1 >= m_size", "i1\0m_size", ((bool(*)(D2AssertSite*, const void*, const void*))sub_0000000140334FE0), &c0, &c1.n08);
+        BC_ASSERT_HAND(nLocal2 >= pArg1->n08, (&c0 = *(const char*)(&nLocal2), &c1 = *(const Reported*)pArg1), "i1 >= m_size", "i1\0m_size", ((bool(*)(bcErrorRecord*, const void*, const void*))sub_0000000140334FE0), &c0, &c1.n08);
     }
 }
 
@@ -7617,7 +7549,7 @@ void* sub_0000000140506FF0(Object_140506FF0* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &pArg1->n230);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_ARGS(!sub_0000000140509250(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(D2AssertSite*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 34);
+    BC_ASSERT_WITH(!sub_0000000140509250(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 34);
     if (sub_0000000140509250(&pArg1->n08))
         sub_0000000140506EE0(pArg1);
     void* pLocal2;
@@ -7641,31 +7573,21 @@ float sub_00000001405073C0(Object_1405073C0* pArg1)
     return sub_0000000143E32E70((void*)34);
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014034D0B0(&site, message); }() && (__debugbreak(), 0))))
 // 0x00000001405074A0
 void* sub_00000001405074A0(Object_1405074A0* pArg1)
 {
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_ARGS(!sub_0000000140509250(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(D2AssertSite*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 34);
+    BC_ASSERT_WITH(!sub_0000000140509250(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 34);
     if (sub_0000000140509250(&pArg1->n08))
         sub_0000000140506EE0(pArg1);
     void* pLocal1 = &pArg1->n08;
     void* pLocal2 = sub_0000000140505440(pLocal1, pArg1->p228);
     pArg1->n238 = 1;
 #line 218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_TEXT_MESSAGE(!sub_00000001405071E0(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", "Trying to acquire a message that is already owned");
+    BC_ASSERT_MESSAGE(!sub_00000001405071E0(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", sub_000000014034D0B0, "Trying to acquire a message that is already owned");
     sub_0000000140507480(pLocal2, 1);
     return pLocal2;
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140500B60(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x0000000140507600
 void sub_0000000140507600(Object_140507600_1* pArg1, Object_140507600* pArg2)
@@ -7772,7 +7694,7 @@ void* sub_0000000140509470(Object_140509470_1* pArg1, void* pArg2, void* pArg3)
 void* sub_0000000140509560(Object_140509560* pArg1)
 {
 #line 93 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\stdext\\10.9\\include\\stdext\\array_view.h"
-    D2_ASSERT_TEXT(sub_000000014050A800((Object_14050A800*)pArg1) > (void*)0, "size() > 0");
+    BC_ASSERT_TEXT(sub_000000014050A800((Object_14050A800*)pArg1) > (void*)0, "size() > 0");
     return pArg1->p00;
 }
 

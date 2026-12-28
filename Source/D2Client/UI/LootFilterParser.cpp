@@ -3,17 +3,9 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <initializer_list>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/UIPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 
 struct Buffer;
 struct Buffer_inF3EF0;
@@ -152,7 +144,6 @@ struct Text4;
 struct Text5;
 struct Text6;
 struct Text7;
-struct VerifySite;
 struct sub_0000000140350EC0_Arg;
 struct sub_00000001406463F0_Object;
 struct sub_00000001406FA4C0_Object;
@@ -712,15 +703,6 @@ struct Object_1406FA8A0
     char _unk0x00[0xB8];
     unsigned char nB8;                      // 0xB8
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000140350EC0_Arg
 {
     sub_0000000140350EC0_Arg(void*);   // 0x0000000140350EC0
@@ -763,7 +745,7 @@ static void* sub_00000001406F1D20()
 {
     static void* s_t149E8C3C8 = sub_00000001415A73B0((void*)"LootFilterRuleType");
 #line 20 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilterParser.h"
-    D2_ASSERT_TEXT(s_t149E8C3C8, "enumDesc");
+    BC_ASSERT_TEXT(s_t149E8C3C8, "enumDesc");
     return s_t149E8C3C8;
 }
 
@@ -1018,7 +1000,7 @@ void sub_00000001406F2FB0(void* pArg1, void* pArg2, void* pArg3)
             Object_1406F2FB0_10* pLocal30 = (Object_1406F2FB0_10*)sub_0000000140645BC0(&tLocal28);
             Object_1406F2FB0_12* pLocal31 = (Object_1406F2FB0_12*)sub_000000014095E590(3, pLocal30->n00);
 #line 198 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilterParser.cpp"
-            if (BC_VERIFY_VALUE(pLocal31, "catDetails"))
+            if (BC_VERIFY_TEXT(pLocal31, "catDetails"))
             {
                 Object_1406F2FB0_11 tLocal32;
                 ((Object_1403D32B0_1*)(&tLocal32))->Object_1403D32B0_1::Object_1403D32B0_1(&pLocal31->n02, pArg3);
@@ -1069,7 +1051,7 @@ void sub_00000001406F2FB0(void* pArg1, void* pArg2, void* pArg3)
             Object_1406F2FB0_21* pLocal44 = (Object_1406F2FB0_21*)sub_0000000140645BC0(&tLocal42);
             Object_1406F2FB0_23* pLocal45 = (Object_1406F2FB0_23*)sub_000000014095E590(3, pLocal44->n00);
 #line 229 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilterParser.cpp"
-            if (BC_VERIFY_VALUE(pLocal45, "catDetails"))
+            if (BC_VERIFY_TEXT(pLocal45, "catDetails"))
             {
                 Object_1406F2FB0_22 tLocal46;
                 ((Object_1403D32B0_1*)(&tLocal46))->Object_1403D32B0_1::Object_1403D32B0_1(&pLocal45->n02, pArg3);
@@ -1498,7 +1480,7 @@ void* sub_00000001406F8890(Object_1406F8890* pArg1)
 void sub_00000001406F9770(Object_1406F9770* pArg1, int nArg2)
 {
 #line 197 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\func_poly.h"
-    D2_ASSERT_TEXT(sub_00000001406FA6A0(&pArg1->n00), "m_func.Impl()");
+    BC_ASSERT_TEXT(sub_00000001406FA6A0(&pArg1->n00), "m_func.Impl()");
     Object_1406F9770_1** pLocal1 = (Object_1406F9770_1**)sub_00000001406FA6A0(&pArg1->n00);
     ((*pLocal1)->p08)(pLocal1, sub_0000000140472BD0(&nArg2));
 }
@@ -1507,7 +1489,7 @@ void sub_00000001406F9770(Object_1406F9770* pArg1, int nArg2)
 bool sub_00000001406FA0A0(Object_1406FA0A0* pArg1)
 {
 #line 1569 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT_TEXT(sub_00000001403DC950((Object_1403DC950*)pArg1), "IsArray()");
+    BC_ASSERT_TEXT(sub_00000001403DC950((Object_1403DC950*)pArg1), "IsArray()");
     return !pArg1->n00;
 }
 

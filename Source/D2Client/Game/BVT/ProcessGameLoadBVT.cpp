@@ -6,13 +6,9 @@
 #include <new>
 #include "intrin.h"
 #include "D2UI/UISystem.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/BVTPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Buffer;
 struct Capture_1407731A0;
@@ -1047,7 +1043,7 @@ int sub_0000000140789720(int* pArg1)
 void sub_00000001407897F0(Object_1407897F0* pArg1)
 {
 #line 138 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
-    D2_ASSERT_TEXT(!sub_0000000140790B80((void*)&(const Value_140F54600&)Value_140F54600(pArg1->p00)), "!FrontEndCharacter::Interface::GetCharacterIndexByName(characterName).has_value()");
+    BC_ASSERT_TEXT(!sub_0000000140790B80((void*)&(const Value_140F54600&)Value_140F54600(pArg1->p00)), "!FrontEndCharacter::Interface::GetCharacterIndexByName(characterName).has_value()");
 }
 
 // 0x00000001407898B0
@@ -1111,7 +1107,7 @@ void sub_000000014078ABE0(Object_14078ABE0_1* pArg1)
 {
     Object_14078ABE0* pLocal1 = (Object_14078ABE0*)sub_00000001408CF380(sub_000000014033DC20(&pArg1->n00));
 #line 351 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
-    D2_ASSERT_TEXT(!pLocal1 || Byte(pLocal1->n124) == Byte(3), "character->charVersionInfo.gameVersion == GameVersion::Garden");
+    BC_ASSERT_TEXT(!pLocal1 || Byte(pLocal1->n124) == Byte(3), "character->charVersionInfo.gameVersion == GameVersion::Garden");
 }
 
 // 0x000000014078ACF0
@@ -1119,9 +1115,9 @@ void sub_000000014078ACF0(void* pArg1)
 {
     void* pLocal1 = UISystem::GetPanel("DismissableModal");
 #line 81 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
-    D2_ASSERT_TEXT(pLocal1 && sub_000000014038FF10((Object_14038FF10*)pLocal1), "deceasedHardcoreModal && deceasedHardcoreModal->GetVisible()");
+    BC_ASSERT_TEXT(pLocal1 && sub_000000014038FF10((Object_14038FF10*)pLocal1), "deceasedHardcoreModal && deceasedHardcoreModal->GetVisible()");
 #line 82 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
-    D2_ASSERT_TEXT(!UnitGetControl(UnitGetControlIndex()), "!UnitGetControl()");
+    BC_ASSERT_TEXT(!UnitGetControl(UnitGetControlIndex()), "!UnitGetControl()");
 }
 
 // 0x000000014078B010
@@ -1137,7 +1133,7 @@ void sub_000000014078B010(Object_14078B010_1* pArg1)
             return;
         }
 #line 327 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
-        D2_ASSERT_TEXT(Byte(pLocal1->n124) == Byte(3), "character->charVersionInfo.gameVersion == GameVersion::Garden");
+        BC_ASSERT_TEXT(Byte(pLocal1->n124) == Byte(3), "character->charVersionInfo.gameVersion == GameVersion::Garden");
     }
 }
 
@@ -1153,7 +1149,7 @@ void sub_000000014078B590(void* pArg1)
 {
     Object_14038FF10* pLocal1 = (Object_14038FF10*)UISystem::GetPanel("DeleteCharacterModal");
 #line 121 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
-    D2_ASSERT_TEXT(pLocal1 && sub_000000014038FF10(pLocal1), "deleteCharacterModal && deleteCharacterModal->GetVisible()");
+    BC_ASSERT_TEXT(pLocal1 && sub_000000014038FF10(pLocal1), "deleteCharacterModal && deleteCharacterModal->GetVisible()");
     Object_14078B590 tLocal2 = {};
     if (sub_0000000140336690())
     {

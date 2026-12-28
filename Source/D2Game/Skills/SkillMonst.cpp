@@ -5,16 +5,12 @@
 #include <cstring>
 #include "D2R/Records.h"
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/Damage.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/SkillsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 
@@ -161,13 +157,13 @@ void* sub_0000000140E5BD80(D2GameStrc* pArg1, void* pArg2)
         int nLocal6 = STATLIST_GetStatValue(pArg1->gameVersion, (D2StatListStrc*)pLocal4, 351, 0);
         int nLocal7 = STATLIST_GetStatValue(pArg1->gameVersion, (D2StatListStrc*)pLocal4, 202, 0);
 #line 2668 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-        D2_ASSERT_TEXT(nLocal5 > 0 && nLocal5 < DataTablesGetNumSkills(pArg1->gameVersion), "nSkill > 0 && nSkill < DataTablesGetNumSkills(ptGame->gameVersion)");
+        BC_ASSERT_TEXT(nLocal5 > 0 && nLocal5 < DataTablesGetNumSkills(pArg1->gameVersion), "nSkill > 0 && nSkill < DataTablesGetNumSkills(ptGame->gameVersion)");
         if (nLocal5 <= 0 || nLocal5 >= DataTablesGetNumSkills(pArg1->gameVersion))
         {
             return pLocal1;
         }
 #line 2673 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-        D2_ASSERT_TEXT(nLocal6 > 0, "nLevel > 0");
+        BC_ASSERT_TEXT(nLocal6 > 0, "nLevel > 0");
         if (nLocal6 < 0)
         {
             nLocal6 = 1;
@@ -179,7 +175,7 @@ void* sub_0000000140E5BD80(D2GameStrc* pArg1, void* pArg2)
         }
         int nLocal9 = (short)((unsigned short*)&pLocal8->wSrvMissileEx)[0];
 #line 2684 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-        D2_ASSERT_TEXT(nLocal9 >= 0 && nLocal9 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+        BC_ASSERT_TEXT(nLocal9 >= 0 && nLocal9 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
         if (nLocal9 < 0 || nLocal9 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         {
             return pLocal1;
@@ -289,7 +285,7 @@ int sub_0000000140E5C5E0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     int nLocal2;
     int nMonster = sub_0000000140BF38C0(pArg2, 1, nArg3, nArg4, &nLocal2, nullptr, nullptr);
 #line 116 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-    D2_ASSERT(nMonster >= 0);
+    BC_ASSERT(nMonster >= 0);
     if (nMonster < 0)
         return 0;
     D2SkillStrc* pLocal3 = UNITS_GetUsedSkill(pArg2);
@@ -333,7 +329,7 @@ int sub_0000000140E5C870(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         return 0;
     int nMissile = ((short*)&ptSkill->wSrvMissileEx)[0];
 #line 178 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-    D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion));
+    BC_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion));
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ptGame->gameVersion))
         return 0;
     UNITS_SetUnitFlag40(hUnit, 1);
@@ -344,7 +340,7 @@ int sub_0000000140E5C870(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     DATATBLS_GetMonsterChainInfo(nVersion, nClassId, 0, &nOffset);
     nMissile += nOffset;
 #line 190 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-    D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion));
+    BC_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion));
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ptGame->gameVersion))
         return 0;
     UNIT* hMissile = SKILLS_CreateMissileAtOffset(ptGame, nMissile, hUnit, nSkillId, nSkillLevel, GetUnitCastId(hUnit), 0, 0, 0, 0, 0);
@@ -419,7 +415,7 @@ int sub_0000000140E5CDF0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     int nMode;
     int nMonster = sub_0000000140BF38C0(hUnit, 1, nSkillId, nSkillLevel, &nMode, nullptr, nullptr);
 #line 308 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-    D2_ASSERT(nMonster >= 0);
+    BC_ASSERT(nMonster >= 0);
     if (nMonster < 0)
         return 0;
     UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
@@ -467,7 +463,7 @@ int SKILLS_SrvDo088_AndrialSpray(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int 
         return 0;
     int nLocal2 = ((short*)&pLocal1->wSrvMissileEx)[0];
 #line 396 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-    D2_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+    BC_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
     if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 0;
     D2SkillStrc* pLocal3 = UNITS_GetUsedSkill(pArg2);
@@ -721,7 +717,7 @@ int SKILLS_SrvSt49_Nest_EvilHutSpawner(D2GameStrc* pArg1, UNIT* pArg2, int nArg3
     int nLocal5;
     int nMonster = sub_0000000140BF38C0(pArg2, 1, nArg3, nArg4, &nLocal3, &nLocal4, &nLocal5);
 #line 756 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-    D2_ASSERT(nMonster >= 0);
+    BC_ASSERT(nMonster >= 0);
     if (nMonster < 0)
         return 0;
     D2SkillStrc* pLocal6 = pLocal2;
@@ -759,7 +755,7 @@ int SKILLS_SrvDo091_Nest_EvilHutSpawner(D2GameStrc* pArg1, UNIT* pArg2, int nArg
     int nLocal7 = pLocal3->n30;
     unsigned int nNumSummons = pLocal3->quantity;
 #line 810 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-    D2_ASSERT(nNumSummons > 0);
+    BC_ASSERT(nNumSummons > 0);
     ROOM* pLocal8 = COLLISION_GetRoomBySubTileCoordinates(UnitGetRoom(pArg2), nLocal4, nLocal5);
     if (!pLocal8 || nLocal4 == 0 || nLocal5 == 0)
         return 0;
@@ -828,7 +824,7 @@ int SKILLS_SrvDo093_GargoyleTrap(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int 
         return 0;
     int nLocal2 = ((short*)&pLocal1->wSrvMissileEx)[0];
 #line 930 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-    D2_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+    BC_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
     if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 0;
     UNITS_SetUnitFlag40(pArg2, 1);
@@ -944,7 +940,7 @@ int SKILLS_SrvDo095_MonInferno(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, in
         return 0;
     int nMissile = ((short*)&ptSkill->wSrvMissileEx)[0];
 #line 1224 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-    D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion));
+    BC_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion));
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ptGame->gameVersion))
         return 0;
     D2MissilesTxt* ptMissile = ((D2MissilesTxt*)DataTables_GetMissileTxt(ptGame->gameVersion, nMissile));
@@ -999,7 +995,7 @@ int SKILLS_SrvDo152_DiabLight(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int
     D2SkillStrc* ptSkillData = hSkill;
     int nMissile = ((short*)&ptSkill->wSrvMissileEx)[0];
 #line 1298 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-    D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion));
+    BC_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion));
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ptGame->gameVersion))
         return 0;
     D2MissilesTxt* ptMissile = ((D2MissilesTxt*)DataTables_GetMissileTxt(ptGame->gameVersion, nMissile));
@@ -1074,7 +1070,7 @@ int sub_0000000140E5F720(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     UNITS_SetUnitFlag40(hUnit, 1);
     void* ptSkillInstance = SKILLS_GetHighestLevelSkillFromUnitAndId(hUnit, nSkillId, 0);
 #line 1402 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-    D2_ASSERT(ptSkillInstance);
+    BC_ASSERT(ptSkillInstance);
     if (!ptSkillInstance)
         return 0;
     int nPercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwCalc[0]), nSkillId, nSkillLevel);
@@ -1155,7 +1151,7 @@ int SKILLS_SrvDo099_PrimePoisonNova(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, i
         return 0;
     int nLocal2 = ((short*)&pLocal1->wSrvMissileEx)[0];
 #line 1585 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-    D2_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+    BC_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
     if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 0;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(pArg1->gameVersion, nLocal2));
@@ -1229,7 +1225,7 @@ int SKILLS_SrvDo101_FingerMageSpider(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, 
         return 0;
     int nLocal2 = ((short*)&pLocal1->wSrvMissileEx)[0];
 #line 1703 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-    D2_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+    BC_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
     if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 0;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(pArg1->gameVersion, nLocal2));
@@ -1278,7 +1274,7 @@ int SKILLS_SrvDo102_DiabWall(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int 
         return 0;
     int nMissile = ((short*)&ptSkill->wSrvMissileEx)[0];
 #line 1778 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-    D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion));
+    BC_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion));
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ptGame->gameVersion))
         return 0;
     UNITS_SetUnitFlag40(hUnit, 1);
@@ -1398,7 +1394,7 @@ int SKILLS_SrvDo104_DiabPrison(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, in
     int nMode;
     int nMonster = sub_0000000140BF38C0(hUnit, 0, nSkillId, nSkillLevel, &nMode, nullptr, nullptr);
 #line 1955 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-    D2_ASSERT(nMonster >= 0);
+    BC_ASSERT(nMonster >= 0);
     if (nMonster < 0)
         return 0;
     UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
@@ -1432,7 +1428,7 @@ int SKILLS_SrvDo105_DesertTurret(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int 
         return 0;
     int nLocal2 = ((short*)&pLocal1->wSrvMissileEx)[0];
 #line 2010 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-    D2_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+    BC_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
     if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 0;
     UNITS_SetUnitFlag40(pArg2, 1);
@@ -1507,7 +1503,7 @@ int SKILLS_SrvDo106_ArcaneTower(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int n
         return 0;
     int nLocal2 = ((short*)&pLocal1->wSrvMissileEx)[0];
 #line 2115 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-    D2_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+    BC_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
     if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 0;
     UNITS_SetUnitFlag40(pArg2, 1);
@@ -1638,13 +1634,13 @@ int sub_0000000140E62050(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         return 0;
     int nLocal3 = ((short*)&pLocal1->wSrvMissileEx)[0];
 #line 2366 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-    D2_ASSERT_TEXT(nLocal3 >= 0 && nLocal3 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+    BC_ASSERT_TEXT(nLocal3 >= 0 && nLocal3 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
     if (nLocal3 < 0 || nLocal3 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 0;
     bool bLocal4 = ((bool(*)(void*, unsigned char))sub_00000001405F7F20)(pArg2, 10);
     nLocal3 += bLocal4;
 #line 2373 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-    D2_ASSERT_TEXT(nLocal3 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+    BC_ASSERT_TEXT(nLocal3 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
     if (nLocal3 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 0;
     D2MissilesTxt* pLocal5 = ((D2MissilesTxt*)DataTables_GetMissileTxt(pArg1->gameVersion, nLocal3));
@@ -1669,13 +1665,13 @@ int SKILLS_SrvDo149_NecromageMissile(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, 
         return 0;
     int nLocal3 = ((short*)&pLocal1->wSrvMissileEx)[0];
 #line 2415 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-    D2_ASSERT_TEXT(nLocal3 >= 0 && nLocal3 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+    BC_ASSERT_TEXT(nLocal3 >= 0 && nLocal3 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
     if (nLocal3 < 0 || nLocal3 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 0;
     bool bLocal4 = ((bool(*)(void*, unsigned char))sub_00000001405F7F20)(pArg2, 11);
     nLocal3 += bLocal4;
 #line 2422 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-    D2_ASSERT_TEXT(nLocal3 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+    BC_ASSERT_TEXT(nLocal3 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
     if (nLocal3 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 0;
     D2MissilesTxt* pLocal5 = ((D2MissilesTxt*)DataTables_GetMissileTxt(pArg1->gameVersion, nLocal3));
@@ -1704,7 +1700,7 @@ int SKILLS_SrvDo110_Hireable_RogueMissile(D2GameStrc* pArg1, UNIT* pArg2, int nA
     {
         nLocal3 = ((short*)&pLocal1->wSrvMissileEx)[0];
 #line 2470 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-        D2_ASSERT_TEXT(nLocal3 >= 0 && nLocal3 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+        BC_ASSERT_TEXT(nLocal3 >= 0 && nLocal3 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
         if (nLocal3 < 0 || nLocal3 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
             return 0;
         D2MissilesTxt* pLocal4 = ((D2MissilesTxt*)DataTables_GetMissileTxt(pArg1->gameVersion, nLocal3));
@@ -1857,7 +1853,7 @@ int sub_0000000140E630B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         return 0;
     int nMissile = SKILLS_GetProgressiveSkillMissileId(hUnit, nSkillId);
 #line 2624 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-    D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion));
+    BC_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion));
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ptGame->gameVersion))
         return 0;
     int nCount = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwCalc[0]), nSkillId, nSkillLevel);
@@ -1927,7 +1923,7 @@ static int SKILLS_UpdateInfernoAnimationParameters(D2GameStrc* pArg1, UNIT* pArg
     if (nRange <= 0)
         nRange = ((int*)&pLocal4->dwPar)[1] + nArg5 - 1;
 #line 1115 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-    D2_ASSERT(nRange > 0 && nRange < 0xff);
+    BC_ASSERT(nRange > 0 && nRange < 0xff);
     nRange = (nRange > 1 ? nRange : 1) < 255 ? nRange > 1 ? nRange : 1 : 255;
     PATH_SetNewDistance(UnitGetPath(pArg3), (unsigned char)nRange);
     if (Byte(pArg1->gameVersion) == Byte(3))
@@ -1983,7 +1979,7 @@ int sub_0000000140E63800(UNIT* pArg1)
         int nLocal7 = pLocal1->nSeqCurrentFramePrecise >> 8;
         Object_140E63800* pLocal8 = (Object_140E63800*)sub_00000001409F6000(pArg1);
 #line 2330 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
-        D2_ASSERT_TEXT(nLocal6 <= pLocal8->n08, "(DWORD)nLength <= pctAnimInfo->dwFrames");
+        BC_ASSERT_TEXT(nLocal6 <= pLocal8->n08, "(DWORD)nLength <= pctAnimInfo->dwFrames");
         if (nLocal6 > pLocal8->n08)
             return 0;
         for (int nLocal9 = nLocal7 + 1; nLocal9 < (int)nLocal6; ++nLocal9)

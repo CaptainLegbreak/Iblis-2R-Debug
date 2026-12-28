@@ -3,13 +3,9 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <initializer_list>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/BVTPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Class_1408155F0_Table_1407F3250;
 struct Element_1403D49E0;
@@ -442,7 +438,7 @@ void sub_000000014081FB20(void* pArg1)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
 #line 121 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessWarlockBVT.cpp"
-    D2_ASSERT_TEXT(RosterPetsCountOfType((UNIT*)pLocal1, 21, 0) == 1, "RosterPetsCountOfType(player, EPETTYPE_BINDDEMON, false) == 1");
+    BC_ASSERT_TEXT(RosterPetsCountOfType((UNIT*)pLocal1, 21, 0) == 1, "RosterPetsCountOfType(player, EPETTYPE_BINDDEMON, false) == 1");
 }
 
 // 0x000000014081FBD0
@@ -459,7 +455,7 @@ void sub_000000014081FCD0(void* pArg1)
     sub_00000001408CF8D0(7);
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
 #line 74 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessWarlockBVT.cpp"
-    D2_ASSERT_TEXT(!RosterPetsCountOfType((UNIT*)pLocal1, 21, 0), "RosterPetsCountOfType(player, EPETTYPE_BINDDEMON, false) == 0");
+    BC_ASSERT_TEXT(!RosterPetsCountOfType((UNIT*)pLocal1, 21, 0), "RosterPetsCountOfType(player, EPETTYPE_BINDDEMON, false) == 0");
 }
 
 // 0x000000014081FD50
@@ -479,9 +475,9 @@ void sub_00000001408200B0(void* pArg1)
 {
     UNIT* player = UnitGetControl(UnitGetControlIndex());
 #line 152 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessWarlockBVT.cpp"
-    D2_ASSERT(RosterPetsCountOfType(player, EPETTYPE_BINDDEMON, false) == 0);
+    BC_ASSERT(RosterPetsCountOfType(player, EPETTYPE_BINDDEMON, false) == 0);
 #line 153 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessWarlockBVT.cpp"
-    D2_ASSERT(RosterPetsCountOfType(player, EPETTYPE_DEMON, false) == 1);
+    BC_ASSERT(RosterPetsCountOfType(player, EPETTYPE_DEMON, false) == 1);
 }
 
 // 0x00000001408202D0
@@ -489,9 +485,9 @@ bool sub_00000001408202D0(void* pArg1)
 {
     UNIT* monster = (UNIT*)UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(UnitGetControl(UnitGetControlIndex())), 1, 21);
 #line 92 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessWarlockBVT.cpp"
-    D2_ASSERT(monster != nullptr);
+    BC_ASSERT(monster != nullptr);
 #line 93 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessWarlockBVT.cpp"
-    D2_ASSERT(UnitGetType(monster) == UNIT_MONSTER);
+    BC_ASSERT(UnitGetType(monster) == UNIT_MONSTER);
     unsigned char nLocal1;
     ((float(*)(sub_0000000140383FB0_Arg_in202D0))sub_000000014036A8A0)(sub_0000000140383FB0_Arg_in202D0((void*)"setbinddemonchance 101", sub_0000000140335370(&nLocal1)));
     int nLocal2 = UnitGetClassEx(monster, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessWarlockBVT.cpp", 96);
@@ -510,7 +506,7 @@ bool sub_00000001408205C0(void* pArg1)
 {
     UNIT* player = UnitGetControl(UnitGetControlIndex());
 #line 101 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessWarlockBVT.cpp"
-    D2_ASSERT(RosterPetsCountOfType(player, EPETTYPE_BINDDEMON, false) == 1);
+    BC_ASSERT(RosterPetsCountOfType(player, EPETTYPE_BINDDEMON, false) == 1);
     unsigned char nLocal1;
     return ((bool(*)(sub_0000000140383FB0_Arg))sub_000000014036A8A0)(sub_0000000140383FB0_Arg((void*)"monai 0", sub_0000000140335370(&nLocal1)));
 }
@@ -520,7 +516,7 @@ void sub_00000001408207A0(void* pArg1)
 {
     UNIT* player = UnitGetControl(UnitGetControlIndex());
 #line 170 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessWarlockBVT.cpp"
-    D2_ASSERT(RosterPetsCountOfType(player, EPETTYPE_BINDDEMON, false) == 0);
+    BC_ASSERT(RosterPetsCountOfType(player, EPETTYPE_BINDDEMON, false) == 0);
 }
 
 // 0x0000000140820B40
@@ -528,8 +524,8 @@ void sub_0000000140820B40(Object_140820B40* pArg1)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
 #line 42 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessWarlockBVT.cpp"
-    D2_ASSERT_TEXT(RosterPetsCountOfType((UNIT*)pLocal1, 20, 0) == 1, "RosterPetsCountOfType(player, EPETTYPE_DEMON, false) == 1");
+    BC_ASSERT_TEXT(RosterPetsCountOfType((UNIT*)pLocal1, 20, 0) == 1, "RosterPetsCountOfType(player, EPETTYPE_DEMON, false) == 1");
 #line 44 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessWarlockBVT.cpp"
-    D2_ASSERT_TEXT(CorrectAmountOfManaUsed(pArg1->n00), "CorrectAmountOfManaUsed(skillToTest)");
+    BC_ASSERT_TEXT(CorrectAmountOfManaUsed(pArg1->n00), "CorrectAmountOfManaUsed(skillToTest)");
 }
 

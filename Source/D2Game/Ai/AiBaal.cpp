@@ -6,13 +6,9 @@
 #include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnRand.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Game/AiPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2AiFindStrc;
 struct D2DynamicPathStrc;
@@ -621,7 +617,7 @@ static int AIBAAL_GetUberTargetScore(UNIT* hUnit, UNIT* hTarget)
 static void* AIBAAL_GetUberTarget(void* pArg1, void* pArg2, Object_140EB4F80_3* pArg3, Object_140EB4F80_2* pArg4, void* pfnCull)
 {
 #line 164 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiBaal.cpp"
-    D2_ASSERT_TEXT(pfnCull, "pfnCull");
+    BC_ASSERT(pfnCull);
     void* pLocal1 = 0;
     int nLocal2 = 0;
     int nLocal3 = 0;
@@ -636,7 +632,7 @@ static void* AIBAAL_GetUberTarget(void* pArg1, void* pArg2, Object_140EB4F80_3* 
         if (pLocal5)
         {
 #line 187 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiBaal.cpp"
-            D2_ASSERT_TEXT(!UnitGetType((UNIT*)pLocal5->p00), "UnitGetType(ptTargetNode->hUnit) == UNIT_PLAYER");
+            BC_ASSERT_TEXT(!UnitGetType((UNIT*)pLocal5->p00), "UnitGetType(ptTargetNode->hUnit) == UNIT_PLAYER");
             void* pLocal10 = pLocal5->p00;
             if (((int (*)(void*, void*))pfnCull)(pArg2, pLocal10))
             {
@@ -735,9 +731,9 @@ static void* AIBAAL_GetUberTarget(void* pArg1, void* pArg2, Object_140EB4F80_3* 
 static int AIBAAL_CullPotentialTargets(UNIT* hBaal, void* hTarget)
 {
 #line 310 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiBaal.cpp"
-    D2_ASSERT(hBaal);
+    BC_ASSERT(hBaal);
 #line 311 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiBaal.cpp"
-    D2_ASSERT(hTarget);
+    BC_ASSERT(hTarget);
     if (((bool(*)(void*))UnitGetAct)(hBaal) != ((bool(*)(void*))UnitGetAct)(hTarget))
         return 0;
     return (unsigned int)sub_0000000140E904D0((UNIT*)hTarget, UnitGetGameX(hBaal), UnitGetGameY(hBaal)) < 1020 ? 1 : 0;

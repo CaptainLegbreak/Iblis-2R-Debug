@@ -5,16 +5,12 @@
 #include <cstring>
 #include <new>
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/UnitPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 #define INVALID_MONSTERCLASS -1
 
 struct D2BuyCallbackStrc;
@@ -745,7 +741,7 @@ void sub_0000000140DF2480(D2GameStrc* pArg1, D2ClientStrc* pArg2, UNIT* pArg3)
     int nLocal12;
     int nLocal10 = sub_0000000140DF9530(pArg1, (short)nLocal8, &nLocal11, &nLocal12);
 #line 387 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    D2_ASSERT_TEXT(nLocal10 != -1, "LastOffset != -1");
+    BC_ASSERT_TEXT(nLocal10 != -1, "LastOffset != -1");
     int nLocal13 = 0;
     for (; nLocal13 < nLocal10; ++nLocal13)
     {
@@ -883,9 +879,9 @@ int sub_0000000140DF2860(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4,
         int nLocal28 = UNITS_GetInventoryGoldLimit((UNIT*)pArg2);
         int nLocal29 = StatsGetCurrentStat((UNIT*)pArg2, 14, 0);
 #line 763 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-        D2_ASSERT_TEXT((unsigned int)nLocal28 <= 0x7FFFFFFF, "maxGold <= 2147483647");
+        BC_ASSERT_TEXT((unsigned int)nLocal28 <= 0x7FFFFFFF, "maxGold <= 2147483647");
 #line 764 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-        D2_ASSERT_TEXT(nLocal28 >= nLocal29, "int(maxGold) >= gold");
+        BC_ASSERT_TEXT(nLocal28 >= nLocal29, "int(maxGold) >= gold");
         if ((unsigned int)(nLocal28 - nLocal29) <= nArg9)
         {
             sub_0000000140BC3240((UNIT*)pArg2, 14, nLocal28 - nLocal29);
@@ -899,7 +895,7 @@ int sub_0000000140DF2860(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4,
         void* pLocal31 = pArg2;
         unsigned char added = (unsigned char)ITEMMODE_EquipCursorItem((UNIT*)pLocal31, (const D2ItemPlaceStrc*)pLocal30, &nArg4, (void*)1, 1);
 #line 774 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-        D2_ASSERT_TEXT(added, "added");
+        BC_ASSERT(added);
         if ((unsigned int)(nLocal28 - nLocal29) <= nArg9)
         {
             sub_0000000140BC3240((UNIT*)pArg2, 14, -(nLocal28 - nLocal29));
@@ -1049,10 +1045,10 @@ int SUNITNPC_BuyItem(D2GameStrc* ptGame, UNIT* player, UNIT* hNpc, int nItemGUID
             tGuard.Dismiss();
             int quantity = bFillStack ? sub_00000001403BE3A0((playerGold + bankGold) / cost, ITEMSGetMaxStack(hBook) - StatsGetCurrentStat(hBook, 70, 0)) : 1;
 #line 1145 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-            D2_ASSERT(quantity > 0);
+            BC_ASSERT(quantity > 0);
             int success = SUNITNPC_SpendGold(ptGame, player, cost * quantity);
 #line 1147 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-            D2_ASSERT(success);
+            BC_ASSERT(success);
             sub_0000000140C64DD0(ptGame, player, hBook, quantity);
 #line 1149 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
             if (!sub_0000000140A72B50((unsigned char)(*(GameVersion*)&ptGame->gameVersion), ptGame->bDifficultyLevel, UnitGetClassEx(hNpc, __FILE__, __LINE__), hItem))
@@ -1064,7 +1060,7 @@ int SUNITNPC_BuyItem(D2GameStrc* ptGame, UNIT* player, UNIT* hNpc, int nItemGUID
                 sub_00000001409F49D0(hItem, 0);
                 UNIT* removed = sub_0000000140A6B520(hNpcInventory, hItem);
 #line 1158 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-                D2_ASSERT(removed);
+                BC_ASSERT(removed);
                 if (0)
                     sub_00000001403A6290(&removed);
                 ITEMS_RemoveFromAllPlayers(ptGame, hItem);
@@ -1093,15 +1089,15 @@ int SUNITNPC_BuyItem(D2GameStrc* ptGame, UNIT* player, UNIT* hNpc, int nItemGUID
             STATLIST_SetUnitStat(hItem, 70, quantity, 0);
             tGuard.Dismiss();
 #line 1182 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-            D2_ASSERT(cost > 0 && cost <= unsigned(bankGold + playerGold));
+            BC_ASSERT(cost > 0 && cost <= unsigned(bankGold + playerGold));
 #line 1183 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-            D2_ASSERT(StatsGetCurrentStat(stackItem, STATS_QUANTITY) < ITEMSGetMaxStack(stackItem));
+            BC_ASSERT(StatsGetCurrentStat(stackItem, STATS_QUANTITY) < ITEMSGetMaxStack(stackItem));
             quantity = sub_00000001403BE3A0((playerGold + bankGold) / cost, ITEMSGetMaxStack(stackItem) - StatsGetCurrentStat(stackItem, 70, 0));
 #line 1185 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-            D2_ASSERT(quantity > 0 && quantity < ITEMSGetMaxStack(stackItem));
+            BC_ASSERT(quantity > 0 && quantity < ITEMSGetMaxStack(stackItem));
             int success = SUNITNPC_SpendGold(ptGame, player, cost * quantity);
 #line 1187 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-            D2_ASSERT(success);
+            BC_ASSERT(success);
             sub_0000000140912830(stackItem, 70, quantity, 0);
             sub_0000000140C7CFC0(UnitGetClient(player), stackItem, 1, 70, (unsigned int)(StatsGetCurrentStat(stackItem, 70, 0)), 0);
 #line 1190 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
@@ -1141,9 +1137,9 @@ int SUNITNPC_BuyItem(D2GameStrc* ptGame, UNIT* player, UNIT* hNpc, int nItemGUID
             sub_0000000140BC3240(player, 15, cost - playerGold);
         }
 #line 1223 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-        D2_ASSERT(playerGold == StatsGetCurrentStat(player, STATS_GOLD));
+        BC_ASSERT(playerGold == StatsGetCurrentStat(player, STATS_GOLD));
 #line 1224 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-        D2_ASSERT(bankGold == StatsGetCurrentStat(player, STATS_GOLDBANK));
+        BC_ASSERT(bankGold == StatsGetCurrentStat(player, STATS_GOLDBANK));
         return 4;
     }
     do
@@ -1151,7 +1147,7 @@ int SUNITNPC_BuyItem(D2GameStrc* ptGame, UNIT* player, UNIT* hNpc, int nItemGUID
 #line 1230 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
         UNIT* toInsert = sub_0000000140A72B50((unsigned char)(*(GameVersion*)&ptGame->gameVersion), ptGame->bDifficultyLevel, UnitGetClassEx(hNpc, __FILE__, __LINE__), hItem) ? sub_0000000140C0ABD0(ptGame, hItem, hNpc) : sub_0000000140A6B520(hNpcInventory, hItem);
 #line 1231 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-        D2_ASSERT(toInsert);
+        BC_ASSERT(toInsert);
 #line 1232 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
         int nInsertGUID = UnitGetIdEx(toInsert, __FILE__, __LINE__);
         if (!((unsigned char(*)(UNIT*, const D2ItemPlaceStrc*, const int*, int, unsigned char))ITEMMODE_EquipCursorItem)(player, &tFound.Get(), &nInsertGUID, 1, 0))
@@ -1189,7 +1185,7 @@ int SUNITNPC_BuyItem(D2GameStrc* ptGame, UNIT* player, UNIT* hNpc, int nItemGUID
         sub_0000000140D9BA50(ptGame, player, toInsert);
         int success = SUNITNPC_SpendGold(ptGame, player, cost);
 #line 1269 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-        D2_ASSERT(success);
+        BC_ASSERT(success);
         playerGold = StatsGetCurrentStat(player, 14, 0);
         bankGold = StatsGetCurrentStat(player, 15, 0);
     } while (bFillStack && (tFound = ITEMMODE_FindPlace(ptGame, player, hItem)).HasValue() && tFound.Get().nMode == 2 && playerGold + bankGold >= cost);
@@ -1212,13 +1208,13 @@ int SUNITNPC_BuyItem(D2GameStrc* ptGame, UNIT* player, UNIT* hNpc, int nItemGUID
                     indices.push_back(pIndex++);
             }
 #line 1306 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-            D2_ASSERT(!indices.empty());
+            BC_ASSERT(!indices.empty());
             const int* pChosen = indices[((unsigned int(*)(void*, int))sub_0000000140A3ED60)(sub_0000000140D7E850((Object_140D7E850_1*)ptGame), (int)indices.size())];
             int minItemLevel = 0;
             while (minItemLevel < 100 && ptGamble->tItems.GetData() + ptGamble->anCounts[minItemLevel] <= pChosen)
                 ++minItemLevel;
 #line 1313 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-            D2_ASSERT(minItemLevel < (100));
+            BC_ASSERT(minItemLevel < (100));
             hNewItem = sub_0000000140DFB3A0(ptGame, hNpc, *pChosen, sub_00000001403BE2E0(minItemLevel, sub_0000000140DFB530(StatsGetCurrentStat(player, 12, 0), sub_0000000140D7E850((Object_140D7E850_1*)ptGame))), sub_0000000140D7E850((Object_140D7E850_1*)ptGame));
         }
         else
@@ -1290,9 +1286,9 @@ int SUNITNPC_HireMercenary(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hNpc, unsign
     if (count <= 0)
         return 1;
 #line 1401 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    D2_ASSERT(count > 0);
+    BC_ASSERT(count > 0);
 #line 1402 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    D2_ASSERT(first >= 0);
+    BC_ASSERT(first >= 0);
     if (nName < first || nName - first >= count)
         return 1;
     if (nName - first >= ptNpc->tMercenaries.size())
@@ -1308,7 +1304,7 @@ int SUNITNPC_HireMercenary(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hNpc, unsign
         return 1;
     int hireClass = ptHirelingTxt->nMonsterClass;
 #line 1421 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    D2_ASSERT(hireClass != INVALID_MONSTERCLASS);
+    BC_ASSERT(hireClass != INVALID_MONSTERCLASS);
     tGuard.Dismiss();
     int nGold = StatsGetCurrentStat(hPlayer, 14, 0);
     int nStashGold = StatsGetCurrentStat(hPlayer, 15, 0);
@@ -1329,7 +1325,7 @@ int SUNITNPC_HireMercenary(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hNpc, unsign
     if (0)
         sub_0000000140DFE360(&success);
 #line 1443 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    D2_ASSERT(success);
+    BC_ASSERT(success);
     tMercenary.bHired = 1;
     MONSTERAI_AssignHireling(ptGame, hPlayer, hHireling, 0xFFFF, &tMercenary, 0);
     sub_0000000140DF2480(ptGame, UnitGetClient(hPlayer), hNpc);
@@ -1397,7 +1393,7 @@ int sub_0000000140DF63C0(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4,
         sub_0000000140DFE360(&tLocal11);
     }
 #line 1363 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    D2_ASSERT_TEXT(tLocal11.n00, "success");
+    BC_ASSERT_TEXT(tLocal11.n00, "success");
     sub_00000001409F3A00(pLocal5, 0x10000, 0);
     UNITS_ChangeAnimMode((UNIT*)pLocal5, 1);
     STATLIST_SetUnitStat((UNIT*)pLocal5, 6, StatsGetCurrentMaxHP((UNIT*)pLocal5), 0);
@@ -1467,7 +1463,7 @@ int sub_0000000140DF68D0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4,
             if (0)
                 sub_0000000140DFE360(&nLocal19);
 #line 1481 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-            D2_ASSERT_TEXT(nLocal19 != 0, "success");
+            BC_ASSERT_TEXT(nLocal19 != 0, "success");
             void* pLocal20 = sub_0000000140BC9360(pArg1, pArg2);
             int nLocal21 = pArg1->bDifficultyLevel;
             int nLocal22 = UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 0x5CA);
@@ -1545,7 +1541,7 @@ int sub_0000000140DF68D0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4,
         if (0)
             sub_0000000140DFE360(&nLocal47);
 #line 1524 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-        D2_ASSERT_TEXT(nLocal47 != 0, "success");
+        BC_ASSERT_TEXT(nLocal47 != 0, "success");
         D2GAME_NPC_RepairItem(pArg1, pLocal31, pArg2);
         int nLocal48 = StatsGetCurrentStat(pArg2, 14, 0);
         D2ClientStrc* pLocal49 = UnitGetClient(pArg2);
@@ -1574,7 +1570,7 @@ int sub_0000000140DF68D0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4,
             if (0)
                 sub_0000000140DFE360(&nLocal56);
 #line 1544 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-            D2_ASSERT_TEXT(nLocal56 != 0, "success");
+            BC_ASSERT_TEXT(nLocal56 != 0, "success");
             int nLocal57 = nLocal34 + nLocal55;
             int nLocal58 = *(int*)sub_0000000140618580((Object_140618580*)(&nLocal33), (Object_140618580_1*)(&nLocal57));
             D2ClientStrc* pLocal59 = UnitGetClient(pArg2);
@@ -1693,9 +1689,9 @@ int sub_0000000140DF7530(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4,
             sub_0000000140BC3240(pArg2, 15, nArg4 - nLocal13);
         }
 #line 1607 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-        D2_ASSERT_TEXT(nLocal13 == StatsGetCurrentStat(pArg2, 14, 0), "playerGold == StatsGetCurrentStat(player, STATS_GOLD)");
+        BC_ASSERT_TEXT(nLocal13 == StatsGetCurrentStat(pArg2, 14, 0), "playerGold == StatsGetCurrentStat(player, STATS_GOLD)");
 #line 1608 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-        D2_ASSERT_TEXT(nLocal14 == StatsGetCurrentStat(pArg2, 15, 0), "bankGold == StatsGetCurrentStat(player, STATS_GOLDBANK)");
+        BC_ASSERT_TEXT(nLocal14 == StatsGetCurrentStat(pArg2, 15, 0), "bankGold == StatsGetCurrentStat(player, STATS_GOLDBANK)");
         Object_140DF7530_6 tLocal33;
         void* pLocal34 = *(void**)sub_0000000140DFECE0(&tLocal33, &pArg1);
         void* pLocal35 = sub_0000000140DFE780(&tLocal21);
@@ -1708,7 +1704,7 @@ int sub_0000000140DF7530(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4,
     if (0)
         sub_0000000140DFE360(&success);
 #line 1615 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    D2_ASSERT(success);
+    BC_ASSERT(success);
     for (UNIT* pLocal37 = INVENTORY_GetFirstItem((D2InventoryStrc const*)((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 0x650)); pLocal37; pLocal37 = (UNIT*)ItemGetNextItem(pLocal37))
     {
         unsigned char nLocal38 = ItemGetInvPage(pLocal37);
@@ -1761,7 +1757,7 @@ void D2GAME_NPC_AssignMercenary(D2GameStrc* ptGame, UNIT* hPlayer, short nNpcId)
     }
     D2HireStatsStrc* ptHireStats = (D2HireStatsStrc*)sub_0000000140A8CEA0((unsigned char)(*(GameVersion*)&ptGame->gameVersion), (*(GameVersion*)&ptGame->gameVersion) != GameVersion::Classic, nNpcId, ptGame->bDifficultyLevel);
 #line 1935 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    D2_ASSERT(ptHireStats);
+    BC_ASSERT(ptHireStats);
     int nFirst = ptHireStats->nFirst;
     int nLast = ptHireStats->nLast;
     int nCount = nLast - nFirst + 1;
@@ -1793,7 +1789,7 @@ void D2GAME_NPC_AssignMercenary(D2GameStrc* ptGame, UNIT* hPlayer, short nNpcId)
         return;
     int mcHire = ptHirelingTxt->nMonsterClass;
 #line 1976 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    D2_ASSERT(mcHire != INVALID_MONSTERCLASS);
+    BC_ASSERT(mcHire != INVALID_MONSTERCLASS);
     if (bFound)
     {
         D2HirePacketStrc tPacket;
@@ -1834,7 +1830,7 @@ void* D2GAME_MERCS_Create(D2GameStrc* pArg1, UNIT* pArg2, unsigned short nArg3, 
         ptHireStats = (Object_140DF8450*)sub_0000000140A8CFB0(pArg1->gameVersion, Byte(pArg1->gameVersion) != Byte(1) ? 1 : 0, nLocal2, pArg1->bDifficultyLevel, nullptr);
     }
 #line 1028 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    D2_ASSERT(ptHireStats);
+    BC_ASSERT(ptHireStats);
     short nLocal7 = ptHireStats->n14;
     int nLocal8 = ptHireStats->n14C;
     if (nArg6 == 0)
@@ -1975,15 +1971,15 @@ void* sub_0000000140DF8EE0(Object_140DF8EE0* pArg1)
 void sub_0000000140DF8F60(UNIT* unit, Object_140DF8F60_2* proxy)
 {
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    D2_ASSERT_TEXT(unit, "unit");
+    BC_ASSERT(unit);
 #line 50 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    D2_ASSERT_TEXT(proxy, "proxy");
+    BC_ASSERT(proxy);
 #line 51 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    D2_ASSERT_TEXT(UnitGetType(unit) == 1, "UnitGetType(unit) == UNIT_MONSTER");
+    BC_ASSERT_TEXT(UnitGetType(unit) == 1, "UnitGetType(unit) == UNIT_MONSTER");
     int nLocal1 = UnitGetClassEx(unit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 52);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)unit);
 #line 52 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    D2_ASSERT_TEXT(MonsterClassTestFlag(nLocal2, nLocal1, 9), "MonsterClassTestFlag(UnitGetGameVersion(unit), UnitGetClassEx(unit, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Unit\\\\SUnitNpc.cpp\", 52u), MONFLAG_INTERACT)");
+    BC_ASSERT_TEXT(MonsterClassTestFlag(nLocal2, nLocal1, 9), "MonsterClassTestFlag(UnitGetGameVersion(unit), UnitGetClassEx(unit, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Unit\\\\SUnitNpc.cpp\", 52u), MONFLAG_INTERACT)");
     void* pLocal3 = sub_0000000140A04A10(&unit->n90);
     sub_00000001404AD310(pLocal3, 0);
     sub_0000000140DFE250(sub_0000000140A04A20(&unit->n90), &((Object_140DF8F60_1*)(&proxy->n08))->n00);
@@ -2096,7 +2092,7 @@ int sub_0000000140DF9530(D2GameStrc* pArg1, short nArg2, int* pArg3, int* pArg4)
     *pArg3 = pLocal1->nFirst;
     *pArg4 = pLocal1->nLast;
 #line 102 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    D2_ASSERT_TEXT(*pArg4 - *pArg3 + 1 != -1, "*pEndID - *pStartID + 1 != -1");
+    BC_ASSERT_TEXT(*pArg4 - *pArg3 + 1 != -1, "*pEndID - *pStartID + 1 != -1");
     return *pArg4 - *pArg3 + 1;
 }
 
@@ -2110,7 +2106,7 @@ void sub_0000000140DF9660(Object_140D7E850_1* pArg1, unsigned short nArg2, Objec
     int nLocal3;
     int nLocal4 = sub_0000000140DF9530((D2GameStrc*)pArg1, nArg2, (int*)(&nLocal3), (int*)(&nLocal2));
 #line 121 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    D2_ASSERT_TEXT(nLocal4 != -1, "LastOffset != -1");
+    BC_ASSERT_TEXT(nLocal4 != -1, "LastOffset != -1");
     int nLocal5 = nLocal3;
     void* pLocal6 = &pArg3->n18;
     sub_0000000140E01510(pLocal6, (void*)69);
@@ -2146,9 +2142,9 @@ void sub_0000000140DF9660(Object_140D7E850_1* pArg1, unsigned short nArg2, Objec
 void* D2GAME_NPC_GenerateStoreItem(void* hNPC, unsigned int nArg2, D2GameStrc* ptGame, int nArg4, int nArg5, int nArg6, int nArg7)
 {
 #line 227 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame");
+    BC_ASSERT(ptGame);
 #line 228 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    D2_ASSERT_TEXT(hNPC, "hNPC");
+    BC_ASSERT(hNPC);
     int nLocal2;
     D2ItemsTxt* pLocal1 = (D2ItemsTxt*)DataTablesGetItemStatsByCode((unsigned char)(*(E8*)&ptGame->gameVersion), nArg2, (Object_14095E090_1*)(&nLocal2));
     unsigned int nLocal3 = nArg2;
@@ -2441,7 +2437,7 @@ void D2GAME_NPC_FillStoreInventory(D2GameStrc* pArg1, void* pArg2, void* pArg3)
         return;
     }
 #line 574 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    D2_ASSERT_TEXT(pNPCNode, "pNPCNode != nullptr");
+    BC_ASSERT_TEXT(pNPCNode, "pNPCNode != nullptr");
 }
 
 // 0x0000000140DFA940
@@ -2692,7 +2688,7 @@ void sub_0000000140DFB5C0(void* pArg1, unsigned short nArg2, Object_140DFB5C0_1*
     int nLocal4;
     int nLocal5 = sub_0000000140DF9530((D2GameStrc*)pArg1, nArg2, (int*)(&nLocal3), (int*)(&nLocal4));
 #line 901 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    D2_ASSERT_TEXT(nLocal5 != -1, "LastOffset != -1");
+    BC_ASSERT_TEXT(nLocal5 != -1, "LastOffset != -1");
     for (int nLocal6 = 0; nLocal6 < nLocal5; ++nLocal6)
     {
         if (pLocal1[nLocal6].n0C != 0 && pLocal1[nLocal6].n08 == 0)

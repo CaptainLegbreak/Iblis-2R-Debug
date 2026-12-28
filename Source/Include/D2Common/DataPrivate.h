@@ -1,6 +1,7 @@
 #pragma once
 // What the files of D2Common/Data share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/Inlines.h"
@@ -12,7 +13,6 @@ enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_
 enum class E8 : unsigned char {};
 
 struct Archive_1434D0C70;
-struct D2AssertSite;
 struct File;
 struct FileManagerParams_140908D50;
 struct IAllocator_415AEB00;
@@ -54,9 +54,9 @@ void* sub_0000000140480EA0(void*, void*);   // 0x0000000140480EA0
 int sub_0000000140495C10(char*, const char*, ...);   // 0x0000000140495C10
 void* sub_00000001409077F0(void*, unsigned char);   // 0x00000001409077F0
 bool sub_0000000140907980(void*, void*, void*);   // 0x0000000140907980
-bool sub_0000000140907AE0(D2AssertSite*, const char*, const char*);   // 0x0000000140907AE0
+bool sub_0000000140907AE0(bcErrorRecord*, const char*, const char*);   // 0x0000000140907AE0
 bool sub_0000000140907C40(void*, void*, void*);   // 0x0000000140907C40
-bool sub_0000000140907DA0(D2AssertSite*, Archive_1434D0C70*const&, Archive_1434D0C70*const&);   // 0x0000000140907DA0
+bool sub_0000000140907DA0(bcErrorRecord*, Archive_1434D0C70*const&, Archive_1434D0C70*const&);   // 0x0000000140907DA0
 void* sub_0000000140908740(void*);   // 0x0000000140908740
 void* sub_0000000140908860(void*);   // 0x0000000140908860
 void* sub_0000000140908C40(void*);   // 0x0000000140908C40

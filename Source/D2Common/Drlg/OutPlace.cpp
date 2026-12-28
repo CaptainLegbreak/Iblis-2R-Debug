@@ -7,16 +7,12 @@
 #include <string.h>
 #include "D2HaltAssert.h"
 #include "D2Common/CmnRand.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/DrlgPrivate.h"
 
 #define LEVEL_VIS_MAX 8
 #define MAX_POINT_LIST 256
 #define FALSE 0
-#define BC_VERIFY_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 
 struct D2DrlgGridStrc;
 struct D2DrlgLinkStrc;
@@ -118,7 +114,6 @@ struct Object_140B6C640_1;
 struct Object_140B6C800_1;
 struct Object_140B80A30;
 struct Unit_1402AF680;
-struct VerifySite;
 
 
 typedef void (*D2OutdoorFlagFn)(DRLG_LEVEL* ptLevel, int nIndex, int* anDirections);
@@ -716,15 +711,6 @@ struct Object_140B6C800_1
     char _unk0x1C[0x8];
     int n24;                                // 0x24
     int n28;                                // 0x28
-};
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
 };
 
 extern char g_0000000145CFCAB8[];   // 0x0000000145CFCAB8

@@ -3,17 +3,13 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <stdbool.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Game/AiPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2AiFindStrc;
 struct D2DynamicPathStrc;
@@ -2818,7 +2814,7 @@ UNIT* AITHINK_PickNearbyPlayer(D2GameStrc* ptGame, UNIT* hUnit)
             if (RoomGetLevelID((ROOM*)(UnitGetRoom(hTarget))) == nLevelId && !UnitIsDead(hTarget) && ((unsigned int(*)(UNIT*, int, int))sub_0000000140E904D0)(hTarget, nUnitX, nUnitY) < 1020)
             {
 #line 5457 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink2.cpp"
-                D2_ASSERT(UnitGetType(hTarget) == UNIT_PLAYER);
+                BC_ASSERT(UnitGetType(hTarget) == UNIT_PLAYER);
                 int anWeights[8] = { 35, 40, 30, 15, 0, 20, 10, 25 };
 #line 5469 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink2.cpp"
                 int nScore = anWeights[(unsigned int)UnitGetClassEx(hTarget, __FILE__, __LINE__)];
@@ -3463,7 +3459,7 @@ void sub_0000000140EBC170(void* pArg1, void* pArg2, Object_140EBC170* pArg3)
     if (pLocal7)
     {
 #line 1071 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink2.cpp"
-        D2_ASSERT_TEXT(pLocal7->eCmd == 1, "ptCmd->eCmd == CMD_ATTACK");
+        BC_ASSERT_TEXT(pLocal7->eCmd == 1, "ptCmd->eCmd == CMD_ATTACK");
         void* pLocal8 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, pLocal7->nX, pLocal7->nY);
         if (pLocal8)
         {
@@ -7685,7 +7681,7 @@ static void sub_0000000140ECE290(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, vo
     unsigned char nLocal3 = pArg1->gameVersion;
     Object_140ECE290_1* ptStats = (Object_140ECE290_1*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal3, nLocal2));
 #line 62 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink2.cpp"
-    D2_ASSERT(ptStats != nullptr);
+    BC_ASSERT(ptStats != nullptr);
     if (!ptStats)
         return;
     unsigned int nLocal4 = (ptStats->n62 + ptStats->n63) / 2;

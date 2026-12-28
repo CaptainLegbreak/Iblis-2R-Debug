@@ -6,7 +6,7 @@
 #include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Game/Damage.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/SkillsPrivate.h"
@@ -155,7 +155,7 @@ int SKILLS_SrvSt29_Sacrifice(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int 
         return 0;
     D2SkillStrc* hSkill = UNITS_GetUsedSkill(hUnit);
 #line 36 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-    D2_ASSERT(hSkill);
+    BC_ASSERT(hSkill);
     if (!hSkill)
         return 0;
     UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
@@ -306,7 +306,7 @@ int SKILLS_SrvDo065_BasicAura(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int
         }
     }
 #line 552 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-    D2_ASSERT(ptSkill->wAuraState >= -1 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->wAuraState >= -1 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion));
     if (ptSkill->wAuraState > 0 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion))
     {
         tPulse.nState = ptSkill->wAuraState;
@@ -323,7 +323,7 @@ int SKILLS_SrvDo065_BasicAura(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int
         }
     }
 #line 572 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-    D2_ASSERT(ptSkill->wAuraTargetState >= -1 && ptSkill->wAuraTargetState < DataTablesGetNumStates(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->wAuraTargetState >= -1 && ptSkill->wAuraTargetState < DataTablesGetNumStates(ptGame->gameVersion));
     if (ptSkill->wAuraTargetState < 0 || ptSkill->wAuraTargetState >= DataTablesGetNumStates(ptGame->gameVersion))
         return 1;
     tPulse.nState = ptSkill->wAuraTargetState;
@@ -353,7 +353,7 @@ int SKILLS_SrvDo066_HolyFire_HolyShock_Sanctuary_Conviction(D2GameStrc* ptGame, 
     if (!ptSkill)
         return 0;
 #line 767 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-    D2_ASSERT(ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion));
     if (ptSkill->wAuraState < 0 || ptSkill->wAuraState >= DataTablesGetNumStates(ptGame->gameVersion))
         return 0;
     int nManaCost = SKILLS_GetManaCosts(ptGame->gameVersion, nSkillId, nSkillLevel);
@@ -388,7 +388,7 @@ int SKILLS_SrvDo066_HolyFire_HolyShock_Sanctuary_Conviction(D2GameStrc* ptGame, 
     tAura.nApplied = 0;
     tAura.bHasStats = 0;
 #line 817 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-    D2_ASSERT(ptSkill->wAuraTargetState >= -1 && ptSkill->wAuraTargetState < DataTablesGetNumStates(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->wAuraTargetState >= -1 && ptSkill->wAuraTargetState < DataTablesGetNumStates(ptGame->gameVersion));
     if (ptSkill->wAuraTargetState >= 0 && ptSkill->wAuraTargetState < DataTablesGetNumStates(ptGame->gameVersion))
     {
         for (int i = 0; i < 6; ++i)
@@ -444,7 +444,7 @@ int SKILLS_SrvSt31_Charge(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSk
         return 0;
     D2SkillStrc* hSkill = UNITS_GetUsedSkill(hUnit);
 #line 890 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-    D2_ASSERT(hSkill);
+    BC_ASSERT(hSkill);
     if (!hSkill)
         return 0;
     D2DynamicPathStrc* hPath = UnitGetPath(hUnit);
@@ -538,7 +538,7 @@ int SKILLS_SrvDo067_Charge(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nS
         return 0;
     void* hSkill = UNITS_GetUsedSkill(hUnit);
 #line 1041 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-    D2_ASSERT(hSkill);
+    BC_ASSERT(hSkill);
     if (!hSkill)
         return 0;
     int nFrames = 15;
@@ -673,7 +673,7 @@ int SKILLS_SrvSt35_Vengeance(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int 
         return 0;
     D2SkillStrc* hSkill = UNITS_GetUsedSkill(hUnit);
 #line 1265 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-    D2_ASSERT(hSkill);
+    BC_ASSERT(hSkill);
     if (!hSkill)
         return 0;
     UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
@@ -811,7 +811,7 @@ int SKILLS_SrvDo079_Conversion(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, in
     if (ptDamage)
         bConvert = SKILLS_CanConvertTarget((D2GameStrc*)((Object_140E3BB00*)ptGame), (UNIT*)((Object_1401B5340*)hUnit), hTarget, nSkillId, nSkillLevel, ptDamage, 1);
 #line 1570 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-    D2_ASSERT(ptSkill->wAuraTargetState >= 0 && ptSkill->wAuraTargetState < DataTablesGetNumStates(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->wAuraTargetState >= 0 && ptSkill->wAuraTargetState < DataTablesGetNumStates(ptGame->gameVersion));
     if (ptSkill->wAuraTargetState < 0 || ptSkill->wAuraTargetState >= DataTablesGetNumStates(ptGame->gameVersion))
         bConvert = 0;
     if (!bConvert)
@@ -920,7 +920,7 @@ int sub_0000000140E39790(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (!ptSkill)
         return 0;
 #line 1836 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-    D2_ASSERT(ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion));
     if (ptSkill->wAuraState < 0 || ptSkill->wAuraState >= DataTablesGetNumStates(ptGame->gameVersion))
         return 0;
     int nManaCost = SKILLS_GetManaCosts(ptGame->gameVersion, nSkillId, nSkillLevel);
@@ -954,7 +954,7 @@ int sub_0000000140E39790(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tAura.nLength = nLength;
     tAura.nState = ptSkill->wAuraTargetState;
 #line 1884 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-    D2_ASSERT(ptSkill->wAuraTargetState >= -1 && ptSkill->wAuraTargetState < DataTablesGetNumStates(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->wAuraTargetState >= -1 && ptSkill->wAuraTargetState < DataTablesGetNumStates(ptGame->gameVersion));
     if (ptSkill->wAuraTargetState >= 0 && ptSkill->wAuraTargetState < DataTablesGetNumStates(ptGame->gameVersion))
     {
         for (int i = 0; i < 6; ++i)
@@ -1006,7 +1006,7 @@ int sub_0000000140E39F00(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (!ptSkill)
         return 0;
 #line 2032 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-    D2_ASSERT(ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion));
+    BC_ASSERT(ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion));
     if (ptSkill->wAuraState < 0 || ptSkill->wAuraState >= DataTablesGetNumStates(ptGame->gameVersion))
         return 0;
     int nManaCost = SKILLS_GetManaCosts(ptGame->gameVersion, nSkillId, nSkillLevel);
@@ -1286,17 +1286,17 @@ int sub_0000000140E3B020(int nSkillId)
 void sub_0000000140E3B090(D2GameStrc* pArg1, UNIT* attacker, UNIT* target, int nArg4, int nArg5, void* pArg6)
 {
 #line 667 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-    D2_ASSERT(attacker);
+    BC_ASSERT(attacker);
 #line 668 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-    D2_ASSERT(target);
+    BC_ASSERT(target);
     D2SkillsTxt* skillData = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)attacker), nArg4);
 #line 670 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-    D2_ASSERT(skillData);
+    BC_ASSERT(skillData);
     int nParamIndex = sub_0000000140E3B020(nArg4);
     if (nParamIndex < 0 || nParamIndex >= 8)
     {
 #line 675 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-        D2_ASSERT(nParamIndex >= 0 && nParamIndex < 8);
+        BC_ASSERT(nParamIndex >= 0 && nParamIndex < 8);
         return;
     }
     float fLocal1 = (float)((int*)&skillData->dwParam)[nParamIndex] / 1e+02f;
@@ -1311,7 +1311,7 @@ void sub_0000000140E3B090(D2GameStrc* pArg1, UNIT* attacker, UNIT* target, int n
     if (maxRadiusSq <= 5)
     {
 #line 694 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-        D2_ASSERT(maxRadiusSq > AREA_DAMAGE_BONUS_MIN_RADIUS_SQ);
+        BC_ASSERT(maxRadiusSq > AREA_DAMAGE_BONUS_MIN_RADIUS_SQ);
         fLocal2 = 0.0f;
     }
     else if (nLocal7 > 5)

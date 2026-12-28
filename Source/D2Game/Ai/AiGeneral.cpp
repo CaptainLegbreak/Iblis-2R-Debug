@@ -6,14 +6,10 @@
 #include <new>
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2Game/AiPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Buffer_140077640;
 struct D2MapAIStrc;
@@ -341,7 +337,7 @@ void sub_0000000140CC45A0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, 
         if (pLocal1 == pArg2)
         {
 #line 452 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiGeneral.cpp"
-            D2_ASSERT(ptAi->ptParty == nullptr);
+            BC_ASSERT(ptAi->ptParty == nullptr);
         }
         else
         {
@@ -351,7 +347,7 @@ void sub_0000000140CC45A0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, 
                 for (Object_140CC45A0* pLocal3 = (*(Object_140CC45A0**)&pLocal2->ptParty); pLocal3; pLocal3 = pLocal3->p08)
                 {
 #line 459 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiGeneral.cpp"
-                    D2_ASSERT_TEXT(pLocal3->n00 != UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiGeneral.cpp", 459), "partyNode->dwId != UnitGetIdEx(hUnit, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Ai\\\\AiGeneral.cpp\", 459u)");
+                    BC_ASSERT_TEXT(pLocal3->n00 != UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiGeneral.cpp", 459), "partyNode->dwId != UnitGetIdEx(hUnit, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Ai\\\\AiGeneral.cpp\", 459u)");
                 }
             }
         }

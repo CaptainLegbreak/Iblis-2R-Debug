@@ -1,6 +1,7 @@
 #pragma once
 // What the files of D2Common/Path share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/Inlines.h"
@@ -11,7 +12,6 @@ enum class GameVersion : unsigned char { Invalid = 0 };
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
 enum class E8 : unsigned char {};
 
-struct D2AssertSite;
 struct D2AxisVectorStrc;
 struct D2FixedPointCoords;
 struct D2LinkCollideStrc;
@@ -308,7 +308,7 @@ void* sub_000000014046CB80(void*);   // 0x000000014046CB80
 void* sub_00000001404ED0E0(void*, void*, void*);   // 0x00000001404ED0E0
 void* sub_000000014052DBB0(void*, void*);   // 0x000000014052DBB0
 float sub_00000001405352B0(void*);   // 0x00000001405352B0
-bool sub_0000000140546760(D2AssertSite*, void* const&);   // 0x0000000140546760
+bool sub_0000000140546760(bcErrorRecord*, void* const&);   // 0x0000000140546760
 void* sub_0000000140547790(void*, void*);   // 0x0000000140547790
 void* sub_0000000140547950(void*, void*, ...);   // 0x0000000140547950
 void* sub_00000001405EDAB0(void*, void*);   // 0x00000001405EDAB0
@@ -326,7 +326,7 @@ int SKILLS_GetFlags(D2SkillStrc*);   // 0x00000001409D5F80
 void sub_00000001409EEF40(void*, void*);   // 0x00000001409EEF40
 int sub_00000001409EF080(unsigned char, void*, void*);   // 0x00000001409EF080
 void* sub_00000001409F1860(void*, void*);   // 0x00000001409F1860
-bool sub_00000001409F1900(D2AssertSite*, const char*);   // 0x00000001409F1900
+bool sub_00000001409F1900(bcErrorRecord*, const char*);   // 0x00000001409F1900
 int sub_00000001409F2040(int);   // 0x00000001409F2040
 int sub_00000001409F20D0(void*);   // 0x00000001409F20D0
 void* sub_00000001409F20F0(void*, void*);   // 0x00000001409F20F0

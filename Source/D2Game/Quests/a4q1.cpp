@@ -4,7 +4,7 @@
 // iblis: std:c++17
 #include "D2R/Quest.h"
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Game/QuestsPrivate.h"
 
 
@@ -339,7 +339,7 @@ static int ACT4Q1_UnitIterate_SetRewardPending(D2GameStrc* pArg1, UNIT* pArg2, v
     if (!pQuestInfo)
     {
 #line 413 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q1.cpp"
-        D2_ASSERT(pQuestInfo != nullptr);
+        BC_ASSERT(pQuestInfo != nullptr);
         return 0;
     }
     Object_140F28D90* pLocal2 = (Object_140F28D90*)(&pQuestInfo->tState);
@@ -354,7 +354,7 @@ static int ACT4Q1_UnitIterate_SetRewardPending(D2GameStrc* pArg1, UNIT* pArg2, v
         {
             ROOM* hPlayerRoom = UnitGetRoom(pArg2);
 #line 434 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q1.cpp"
-            D2_ASSERT(hPlayerRoom);
+            BC_ASSERT(hPlayerRoom);
             ROOM** pLocal6;
             unsigned int nLocal7;
             RoomGetClientRooms(hPlayerRoom, &pLocal6, (int*)(&nLocal7));

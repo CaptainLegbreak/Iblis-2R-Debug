@@ -7,13 +7,9 @@
 #include <cstring>
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/PathPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2AxesStrc;
 struct D2AxisListStrc;
@@ -1899,7 +1895,7 @@ bool sub_0000000140AD3320(Object_140AD3320* pArg1)
 void sub_0000000140AD3560(void* pArg1, Object_140AD3560* pArg2, PathTrail* pArg3, int nArg4, unsigned char nArg5)
 {
 #line 1898 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
-    D2_ASSERT_TEXT(pArg2->snapshotCollection, "hPath->snapshotCollection");
+    BC_ASSERT_TEXT(pArg2->snapshotCollection, "hPath->snapshotCollection");
     if (PATH_GetType((Object_1409E96E0*)pArg2) == 17)
     {
         return;
@@ -1929,7 +1925,7 @@ void sub_0000000140AD3560(void* pArg1, Object_140AD3560* pArg2, PathTrail* pArg3
         if (nLocal8)
         {
 #line 1963 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
-            D2_ASSERT_TEXT(pArg2->nPathLength <= 50, "hPath->nPathLength <= PATH_MAX_BUFFER_NODES");
+            BC_ASSERT_TEXT(pArg2->nPathLength <= 50, "hPath->nPathLength <= PATH_MAX_BUFFER_NODES");
             pArg3->tStart = tFirst;
             pArg3->nCC = (unsigned char)((const int&(*)(const int&, const int&))sub_0000000140618580)(pArg2->nPathLength, 50);
             memcpy(pArg3->a04, pArg2->aC8, (long long)pArg2->nPathLength << 2);
@@ -2057,7 +2053,7 @@ int sub_0000000140AD4420(D2DynamicPathStrc* pArg1)
 bool sub_0000000140AD4470(UNIT* player, unsigned int nArg2, Object_140AD4470_value* pArg3, Object_140AD4470_value* pArg4, void** pArg5)
 {
 #line 2194 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
-    D2_ASSERT(UnitGetType(player) == UNIT_PLAYER);
+    BC_ASSERT(UnitGetType(player) == UNIT_PLAYER);
     void* pLocal1;
     sub_0000000140391BE0(player, (D2ScreenPosStrc*)((Object_140391BE0*)(&pLocal1)));
     void* pLocal2 = sub_000000014040E7A0((Object_14040E7A0_1*)pArg3, 2.0f);
@@ -2204,7 +2200,7 @@ static void sub_0000000140AD4B50(D2Vector tIdeal, D2PathCoordStrc tFrom, D2PathC
         }
     }
 #line 172 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
-    D2_ASSERT(nextIndex >= 0);
+    BC_ASSERT(nextIndex >= 0);
 #line 177 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
     LogWrite("\"PathCorrections\"", 2, __FILE__, __LINE__, "First valid clip index is %d", nextIndex);
     D2PathCoordStrc tPrevious = nextIndex > 0 ? atPoints[nextIndex - 1] : tBefore;
@@ -2217,7 +2213,7 @@ static void sub_0000000140AD4B50(D2Vector tIdeal, D2PathCoordStrc tFrom, D2PathC
 static int sub_0000000140AD4E60(Object_140AD4E60* ptPathInfo, unsigned int nArg2, int* pArg3, int* pArg4)
 {
 #line 196 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
-    D2_ASSERT((UnitGetType(ptPathInfo->ptPath->hUnit) == UNIT_PLAYER) || (UnitGetType(ptPathInfo->ptPath->hUnit) == UNIT_MONSTER));
+    BC_ASSERT((UnitGetType(ptPathInfo->ptPath->hUnit) == UNIT_PLAYER) || (UnitGetType(ptPathInfo->ptPath->hUnit) == UNIT_MONSTER));
     Object_140AD4E60_1* pLocal1 = ptPathInfo->ptPath;
     Room_140263330* pLocal2 = ptPathInfo->p08;
     int nLocal3 = ptPathInfo->n30;
@@ -2257,7 +2253,7 @@ static int sub_0000000140AD4E60(Object_140AD4E60* ptPathInfo, unsigned int nArg2
     if (!nLocal7)
     {
 #line 242 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
-        D2_ASSERT_TEXT(pArg3[2] != 255, "pnTestDir[2] != PATH_DIR_NULL");
+        BC_ASSERT_TEXT(pArg3[2] != 255, "pnTestDir[2] != PATH_DIR_NULL");
         int nLocal13 = (unsigned short)((unsigned short)nArg2 + g_0000000145CEB260[pArg3[2]].n00);
         int nLocal14 = (unsigned short)((unsigned short)*(short*)((char*)&nArg2 + 2) + g_0000000145CEB260[pArg3[2]].n04);
         if (!sub_0000000140A35850((D2RoomStrc*)pLocal2, nLocal13, nLocal14, nLocal3, nLocal4))
@@ -2284,7 +2280,7 @@ static int sub_0000000140AD52B0(Object_140AD52B0* pArg1, int nArg2, Object_140AD
     int nLocal10 = pArg4->n00;
     int nLocal11 = pArg4->n04;
 #line 277 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
-    D2_ASSERT_TEXT((sub_000000014041DF40(nLocal10) > 0 || sub_000000014041DF40(nLocal11) > 0), "ABS(nSmallXVel) > 0 || ABS(nSmallYVel) > 0");
+    BC_ASSERT_TEXT((sub_000000014041DF40(nLocal10) > 0 || sub_000000014041DF40(nLocal11) > 0), "ABS(nSmallXVel) > 0 || ABS(nSmallYVel) > 0");
     sub_0000000140B07EC0(&nLocal10, &nLocal11);
     int nLocal14;
     if (sub_000000014041DF40(nLocal8) > sub_000000014041DF40(nLocal9))
@@ -2324,9 +2320,9 @@ static int sub_0000000140AD52B0(Object_140AD52B0* pArg1, int nArg2, Object_140AD
         }
     }
 #line 338 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
-    D2_ASSERT_TEXT(*(unsigned short*)((char*)&nLocal4 + 0), "tEnd.wX != 0");
+    BC_ASSERT_TEXT(*(unsigned short*)((char*)&nLocal4 + 0), "tEnd.wX != 0");
 #line 339 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
-    D2_ASSERT_TEXT(*(unsigned short*)((char*)&nLocal4 + 2), "tEnd.wY != 0");
+    BC_ASSERT_TEXT(*(unsigned short*)((char*)&nLocal4 + 2), "tEnd.wY != 0");
     return 1;
 }
 
@@ -2449,7 +2445,7 @@ void sub_0000000140AD5840(D2PathInfoStrc* ptInfo, const D2Vector& tFrom, const D
             }
         }
 #line 666 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
-        D2_ASSERT(advancedTile);
+        BC_ASSERT(advancedTile);
         sub_0000000140AD9550(&tVector);
     }
 }
@@ -2585,7 +2581,7 @@ int sub_0000000140AD5DB0(D2PathInfoStrc* pArg1)
                     if (tStart.nX != tWayEnd.nX || tStart.nY != tWayEnd.nY)
                     {
 #line 925 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
-                        D2_ASSERT_TEXT(((bool(*)(const D2Vector&))sub_00000001405349A0)(((D2Vector(*)(const D2Vector&, const D2Vector&))sub_0000000140388C40)(tLocal27, tPosition)), "bcIsZeroSafe(tilePos - startPos)");
+                        BC_ASSERT_TEXT(((bool(*)(const D2Vector&))sub_00000001405349A0)(((D2Vector(*)(const D2Vector&, const D2Vector&))sub_0000000140388C40)(tLocal27, tPosition)), "bcIsZeroSafe(tilePos - startPos)");
                         fWayAlignment = ((float(*)(const D2Vector&, const D2Vector&))sub_0000000140508DE0)(tDirection, ((D2Vector(*)(const D2Vector&))sub_0000000140534B10)(((D2Vector(*)(const D2Vector&, const D2Vector&))sub_0000000140388C40)(tLocal27, tPosition)));
                         fLocal28 = ((float(*)(const D2Vector&, const D2Vector&))sub_0000000140508DE0)(tSnapped, ((D2Vector(*)(const D2Vector&))sub_0000000140534B10)(((D2Vector(*)(const D2Vector&, const D2Vector&))sub_0000000140388C40)(tLocal27, tTilePosition)));
                     }
@@ -2628,7 +2624,7 @@ void PATH_GetScaledDirectionVector(int nArg1, int nArg2, int nArg3, Object_140AD
     pArg4->n00 = pArg4->n00 * nArg1 >> 8;
     pArg4->n04 = pArg4->n04 * nArg1 >> 8;
 #line 1293 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
-    D2_ASSERT_TEXT((sub_000000014041DF40(pArg4->n00) > sub_000000014041DF40(pArg4->n04) ? sub_000000014041DF40(pArg4->n00) : sub_000000014041DF40(pArg4->n04)) < 0x200000, "(((ABS(ptStep->nXV)) > (ABS(ptStep->nYV))) ? (ABS(ptStep->nXV)) : (ABS(ptStep->nYV))) < (32 << GAME_FIXED_SHIFT)");
+    BC_ASSERT_TEXT((sub_000000014041DF40(pArg4->n00) > sub_000000014041DF40(pArg4->n04) ? sub_000000014041DF40(pArg4->n00) : sub_000000014041DF40(pArg4->n04)) < 0x200000, "(((ABS(ptStep->nXV)) > (ABS(ptStep->nYV))) ? (ABS(ptStep->nXV)) : (ABS(ptStep->nYV))) < (32 << GAME_FIXED_SHIFT)");
 }
 
 // 0x0000000140AD6BD0
@@ -2642,7 +2638,7 @@ static int PATH_TraceSegment(Object_140AD6BD0* pArg1, int nArg2, int nArg3)
 
     PATH_GetScaledDirectionVector(pArg1->nA0, nArg2, nArg3, (Object_140AD6AF0*)(&tGroup1.nLocal1));
 #line 1309 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
-    D2_ASSERT_TEXT((sub_000000014041DF40(tGroup1.nLocal1) > 0 || sub_000000014041DF40(tGroup1.nLocal2) > 0), "ABS(tVelocity.nXV) > 0 || ABS(tVelocity.nYV) > 0");
+    BC_ASSERT_TEXT((sub_000000014041DF40(tGroup1.nLocal1) > 0 || sub_000000014041DF40(tGroup1.nLocal2) > 0), "ABS(tVelocity.nXV) > 0 || ABS(tVelocity.nYV) > 0");
     sub_0000000140B07EC0(&tGroup1.nLocal1, &tGroup1.nLocal2);
     return sub_0000000140AD52B0((Object_140AD52B0*)pArg1, nArg2, (Object_140AD52B0_1*)(&nArg3), (Object_140AD52B0_2*)(&tGroup1.nLocal1));
 }
@@ -2672,7 +2668,7 @@ static void sub_0000000140AD6D10(Object_140AD6D10* pArg1, int nArg2, int nArg3)
 static void sub_0000000140AD6DB0(Object_140AD6DB0* pArg1, void* pArg2, int nArg3, int nArg4)
 {
 #line 1562 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
-    D2_ASSERT_TEXT(pArg1->nD0E < 8, "debugCorrectionInfo.numReappliedSnapshots < MaxPathSnapshots");
+    BC_ASSERT_TEXT(pArg1->nD0E < 8, "debugCorrectionInfo.numReappliedSnapshots < MaxPathSnapshots");
     sub_0000000140AD6C90(pArg2, nArg3, pArg1->at29E[pArg1->nD0E].n140, nArg4, (Object_140AD6C90*)(&pArg1->at29E[pArg1->nD0E]));
     ++pArg1->nD0E;
 }
@@ -2763,7 +2759,7 @@ static unsigned char sub_0000000140AD7370(void* pArg1, D2DynamicPathStrc* pArg2,
     pArg5->n00 = *(int*)&tStart;
     Object_140AD7370_4* snapshotCollection = (Object_140AD7370_4*)((D2DynamicPathStrc_inD7370*)pArg2)->p388;
 #line 1681 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
-    D2_ASSERT_TEXT(snapshotCollection, "snapshotCollection");
+    BC_ASSERT(snapshotCollection);
     int nLocal5 = (snapshotCollection->n160 + 1) % 8;
     for (; nLocal5 != snapshotCollection->n160; nLocal5 = (nLocal5 + 1) % 8)
     {
@@ -2785,7 +2781,7 @@ static unsigned char sub_0000000140AD7370(void* pArg1, D2DynamicPathStrc* pArg2,
     snapshotCollection->n164 = 0;
     unsigned int currentTick = sub_0000000140367DA0();
 #line 1713 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
-    D2_ASSERT_TEXT(!((currentTick - nArg3) % 40), "(currentTick - startingTick) % SIMULATION_TICKS_PER_FRAME == 0");
+    BC_ASSERT_TEXT(!((currentTick - nArg3) % 40), "(currentTick - startingTick) % SIMULATION_TICKS_PER_FRAME == 0");
     Object_140AD7370_6 tLocal10;
     sub_0000000140AD91D0((Object_140AD91D0*)(&tLocal10), &nLocal5, &snapshotCollection, pArg4, pArg5, &nLocal3, &((D2DynamicPathStrc_inD7370*)pArg2), &currentTick, &nArg3, &tStart, &nLocal9, &nLocal7, &nLocal6, &nLocal8, &pArg1);
     unsigned int nLocal11 = nArg3 + 40;

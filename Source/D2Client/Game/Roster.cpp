@@ -4,27 +4,11 @@
 // iblis: std:c++17
 #include <cstring>
 #include "D2R/Records.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2Client/GamePrivate.h"
 
-#define BC_VERIFY(expr) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_000000014040C380(&site, message); }() && (__debugbreak(), 0))))
 #define UnitGetId(h) UnitGetIdEx(h, __FILE__, __LINE__)
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Buffer;
 struct CorpseNode;
@@ -135,7 +119,6 @@ struct Unit_00000001400E7DA0_in0D030;
 struct Unit_00000001400E7DA0_in0D6D0;
 struct Unit_00000001400E7DA0_in0DE40;
 struct Unit_00000001400E7DA0_RosterLinkTownPortal;
-struct VerifySite;
 struct sub_0000000140355A80_Arg;
 struct sub_000000014035B680_Value;
 
@@ -750,15 +733,6 @@ struct Unit_00000001400E7DA0_RosterLinkTownPortal
     int n80;                                // 0x80
     int n84;                                // 0x84
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000140355A80_Arg
 {
     void* _unk0x00[36];
@@ -1117,7 +1091,7 @@ void sub_000000014050B940(Object_14050B940* pArg1)
         break;
     case 1:
 #line 1527 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp"
-        D2_ASSERT(ptRoster->eButton != PARTYBUTTON_NONE);
+        BC_ASSERT(ptRoster->eButton != PARTYBUTTON_NONE);
         break;
     case 2:
         ptRoster->eButton = 1;
@@ -1133,7 +1107,7 @@ void sub_000000014050B940(Object_14050B940* pArg1)
         break;
     default:
 #line 1545 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp"
-        D2_ASSERT_MESSAGE(false, "invalid party command.");
+        BC_ASSERT_MESSAGE(false, "false", sub_000000014040C380, "invalid party command.");
         return;
     }
     sub_0000000140482D90(nLocal1, ptRoster->n48);
@@ -1258,9 +1232,9 @@ void* sub_000000014050BF00(int nArg1)
 void* ROSTER_GetUnitName(UNIT* hPlayer)
 {
 #line 1865 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp"
-    D2_ASSERT(hPlayer);
+    BC_ASSERT(hPlayer);
 #line 1866 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp"
-    D2_ASSERT(UnitGetType(hPlayer) == UNIT_PLAYER);
+    BC_ASSERT(UnitGetType(hPlayer) == UNIT_PLAYER);
     int nLocal1 = UnitGetIdEx(hPlayer, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp"), 0x74C);
     Unit_00000001400E7DA0_ROSTER_GetUnitName* pLocal2 = ((Unit_00000001400E7DA0_ROSTER_GetUnitName*)FindUnit(nLocal1));
     if (sub_0000000140336690() && GetGlobalInitParams()->n39 != 0)
@@ -1269,7 +1243,7 @@ void* ROSTER_GetUnitName(UNIT* hPlayer)
     {
         D2PlayerDataStrc* ptPlayerInfo = UnitGetPlayerInfo(hPlayer);
 #line 1879 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp"
-        D2_ASSERT(ptPlayerInfo);
+        BC_ASSERT(ptPlayerInfo);
         return ptPlayerInfo;
     }
     return &pLocal2->nAA;
@@ -1285,9 +1259,9 @@ void* sub_000000014050C080(void* pArg1)
 void* RosterGetField40(UNIT* hPlayer)
 {
 #line 1887 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp"
-    D2_ASSERT(hPlayer);
+    BC_ASSERT(hPlayer);
 #line 1888 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp"
-    D2_ASSERT(UnitGetType(hPlayer) == UNIT_PLAYER);
+    BC_ASSERT(UnitGetType(hPlayer) == UNIT_PLAYER);
 
 #line 1890 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp"
     int nId = UnitGetId(hPlayer);
@@ -1398,7 +1372,7 @@ void ROSTER_AddCorpse(int nArg1, int nArg2)
     {
         ptRoster = (Object_14050C720*)sub_0000000140510AF0(g_0000000149D80760);
 #line 2137 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp"
-        D2_ASSERT_TEXT(ptRoster, "ptRoster");
+        BC_ASSERT(ptRoster);
         memset(ptRoster, 0, 336);
         ptRoster->n48 = nArg1;
         ptRoster->p148 = g_0000000149D808A8;
@@ -1412,7 +1386,7 @@ void ROSTER_AddCorpse(int nArg1, int nArg2)
         }
         Object_14050C720_1* ptBody = (Object_14050C720_1*)sub_0000000140510A90(g_0000000149D806C0);
 #line 2154 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp"
-        D2_ASSERT_TEXT(ptBody, "ptBody");
+        BC_ASSERT(ptBody);
         sub_00000001403361E0(ptBody, (void*)16);
         ptBody->n00 = nArg2;
         ptBody->p08 = ptRoster->p78;
@@ -1619,7 +1593,7 @@ void sub_000000014050D030(void* pArg1, int dwUnitId, int nArg3, void* pArg4, uns
     Roster* pLocal2 = g_0000000149D808A8;
     Roster* pLocal3 = nullptr;
 #line 295 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp"
-    D2_ASSERT(dwUnitId != 0xFFFFFFFF);
+    BC_ASSERT(dwUnitId != 0xFFFFFFFF);
     sub_0000000143C63FB0(pArg1, pArg12);
     if (pArg1)
         sub_0000000143C66F20(pArg1);
@@ -1981,7 +1955,7 @@ static void* sub_000000014050E240()
     void* ptRoster = 0;
     ptRoster = FindUnit(UnitGetIdEx(UnitGetControl(UnitGetControlIndex()), "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp", 179));
 #line 180 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp"
-    D2_ASSERT_TEXT(ptRoster, "ptRoster");
+    BC_ASSERT(ptRoster);
     return ptRoster;
 }
 
@@ -2396,7 +2370,7 @@ static void sub_000000014050F000(Object_14050F000* ptRoster, unsigned short nArg
 {
     int nLocal1 = UnitGetIdEx(UnitGetControl(UnitGetControlIndex()), (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp"), 0x59C);
 #line 1438 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp"
-    D2_ASSERT(ptRoster);
+    BC_ASSERT(ptRoster);
     sub_000000014063BC00(nLocal1, ptRoster->n48);
     sub_000000014063BDC0(nLocal1, ptRoster->n48, nArg2, !sub_000000014063BE40(nLocal1, ptRoster->n48, nArg2) ? 1 : 0);
 }
@@ -2408,7 +2382,7 @@ static void* sub_000000014050F0D0()
     int nLocal2 = ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(UnitGetControl(UnitGetControlIndex()), "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp", 0x61D);
     ptRoster = (Object_14050F0D0*)FindUnit(nLocal2);
 #line 1568 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp"
-    D2_ASSERT_TEXT(ptRoster, "ptRoster");
+    BC_ASSERT(ptRoster);
     ptRoster->n5A = 0xFFFF;
     ptRoster->n68 = 1;
     sub_000000014050B250();

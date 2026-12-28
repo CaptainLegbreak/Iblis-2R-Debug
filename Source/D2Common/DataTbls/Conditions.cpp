@@ -3,18 +3,10 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/DataTblsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_ARGS(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
 
 struct D2DataTablesStrc_in27400;
 struct Object_140A27B50;
@@ -98,7 +90,7 @@ static unsigned char sub_0000000140A27FD0(UNIT* pArg1);
 void sub_0000000140A26C00(void* pArg1)
 {
 #line 613 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
-    D2_ASSERT_TEXT(sub_0000000140A29810(pArg1), "conditionsAPI");
+    BC_ASSERT_TEXT(sub_0000000140A29810(pArg1), "conditionsAPI");
     sub_0000000140A297B0(g_0000000149E918E0, pArg1);
     sub_0000000140A29770(pArg1);
 }
@@ -120,7 +112,7 @@ int ConditionGetNumParams(int nArg1)
         return 2;
     }
 #line 80 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
-    D2_ASSERT_ARGS(0, "false", "\"Unknown condition detected while getting number of params.\"", sub_0000000140A29050, "Unknown condition detected while getting number of params.", nArg1);
+    BC_ASSERT_WITH(0, "false", "\"Unknown condition detected while getting number of params.\"", sub_0000000140A29050, "Unknown condition detected while getting number of params.", nArg1);
     return 0;
 }
 
@@ -154,7 +146,7 @@ int sub_0000000140A26EA0(unsigned char nArg1, int nArg2, void* pArg3, void* pArg
     case 2:
     case 7:
 #line 301 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
-        D2_ASSERT_ARGS(0, "false", "\"Trying to parse a parameter from a condition that doesn't support parameters.\"", sub_0000000140A291D0, "Trying to parse a parameter from a condition that doesn't support parameters.", nArg2, pArg3);
+        BC_ASSERT_WITH(0, "false", "\"Trying to parse a parameter from a condition that doesn't support parameters.\"", sub_0000000140A291D0, "Trying to parse a parameter from a condition that doesn't support parameters.", nArg2, pArg3);
         return -1;
     case 0:
         return sub_0000000140A272F0(pArg3, (int*)pArg4);
@@ -170,7 +162,7 @@ int sub_0000000140A26EA0(unsigned char nArg1, int nArg2, void* pArg3, void* pArg
         return sub_0000000140A279D0(pArg3, (int*)pArg4);
     }
 #line 322 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
-    D2_ASSERT_ARGS(0, "false", "\"Unknown condition detected while parsing param string.\"", sub_0000000140A28EE0, "Unknown condition detected while parsing param string.", nArg2, pArg3);
+    BC_ASSERT_WITH(0, "false", "\"Unknown condition detected while parsing param string.\"", sub_0000000140A28EE0, "Unknown condition detected while parsing param string.", nArg2, pArg3);
     return -1;
 }
 
@@ -197,7 +189,7 @@ unsigned char sub_0000000140A26FF0(unsigned char nArg1, int nArg2, UNIT* pArg3, 
         return sub_0000000140A27FD0(pArg3);
     }
 #line 607 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
-    D2_ASSERT_ARGS(0, "false", "\"Unknown condition detected while evaluating.\"", sub_0000000140A28670, "Unknown condition detected while evaluating.", nArg2, nArg5);
+    BC_ASSERT_WITH(0, "false", "\"Unknown condition detected while evaluating.\"", sub_0000000140A28670, "Unknown condition detected while evaluating.", nArg2, nArg5);
     return 0;
 }
 
@@ -218,7 +210,7 @@ static int sub_0000000140A272F0(void* pArg1, int* pArg2)
     else if (!SStrCmpI(pArg1, (void*)"roomtile"))
         return 5;
 #line 113 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
-    D2_ASSERT_ARGS(0, "false", "\"Unknown unit type while parsing param string.\"", sub_0000000140A287E0, "Unknown unit type while parsing param string.", pArg1);
+    BC_ASSERT_WITH(0, "false", "\"Unknown unit type while parsing param string.\"", sub_0000000140A287E0, "Unknown unit type while parsing param string.", pArg1);
     return -1;
 }
 
@@ -228,13 +220,13 @@ static int sub_0000000140A27400(unsigned char nArg1, void* pArg2, int* pArg3)
     *pArg3 = 1;
     D2DataTablesStrc_in27400* dataTable = (D2DataTablesStrc_in27400*)((const D2DataTablesStrc_in27400*)DataTablesGetInstance(nArg1));
 #line 123 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
-    D2_ASSERT(dataTable->hPlayerClassCodeIdx);
+    BC_ASSERT(dataTable->hPlayerClassCodeIdx);
 #line 124 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
-    D2_ASSERT(dataTable->hMonsterStatsIdx);
+    BC_ASSERT(dataTable->hMonsterStatsIdx);
 #line 125 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
-    D2_ASSERT(dataTable->hMissileStatsIdx);
+    BC_ASSERT(dataTable->hMissileStatsIdx);
 #line 126 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
-    D2_ASSERT(dataTable->hItemIdx);
+    BC_ASSERT(dataTable->hItemIdx);
     if (dataTable->hPlayerClassCodeIdx && strlen((const char*)pArg2) <= 4)
     {
         int nLocal1;
@@ -264,7 +256,7 @@ static int sub_0000000140A27400(unsigned char nArg1, void* pArg2, int* pArg3)
             return nLocal6;
     }
 #line 168 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
-    D2_ASSERT_ARGS(0, "false", "\"Unknown unit class while parsing param string.\"", sub_0000000140A28940, "Unknown unit class while parsing param string.", pArg2);
+    BC_ASSERT_WITH(0, "false", "\"Unknown unit class while parsing param string.\"", sub_0000000140A28940, "Unknown unit class while parsing param string.", pArg2);
     return -1;
 }
 
@@ -285,7 +277,7 @@ static int sub_0000000140A27650(void* pArg1, int* pArg2)
     else if (!SStrCmpI(pArg1, (void*)"heraldminion"))
         return 0x400;
 #line 201 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
-    D2_ASSERT_ARGS(0, "false", "\"Unknown monster elite type while parsing param string.\"", sub_0000000140A28D60, "Unknown monster elite type while parsing param string.", pArg1);
+    BC_ASSERT_WITH(0, "false", "\"Unknown monster elite type while parsing param string.\"", sub_0000000140A28D60, "Unknown monster elite type while parsing param string.", pArg1);
     return -1;
 }
 
@@ -295,7 +287,7 @@ static int sub_0000000140A27760(unsigned char nArg1, void* pArg2, int* pArg3)
     *pArg3 = 1;
     D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
-    D2_ASSERT(dataTable->hItemTypesIdx);
+    BC_ASSERT(dataTable->hItemTypesIdx);
     if (dataTable->hItemTypesIdx && strlen((const char*)pArg2) <= 4)
     {
         int nLocal1;
@@ -305,7 +297,7 @@ static int sub_0000000140A27760(unsigned char nArg1, void* pArg2, int* pArg3)
             return nLocal2;
     }
 #line 224 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
-    D2_ASSERT_ARGS(0, "false", "\"Unknown item type while parsing param string.\"", sub_0000000140A287E0, "Unknown item type while parsing param string.", pArg2);
+    BC_ASSERT_WITH(0, "false", "\"Unknown item type while parsing param string.\"", sub_0000000140A287E0, "Unknown item type while parsing param string.", pArg2);
     return -1;
 }
 
@@ -332,7 +324,7 @@ static int sub_0000000140A27850(void* pArg1, int* pArg2)
     else if (!SStrCmpI(pArg1, (void*)"tempered"))
         return 9;
 #line 269 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
-    D2_ASSERT_ARGS(0, "false", "\"Unknown item mod type while parsing param string.\"", sub_0000000140A28AA0, "Unknown item mod type while parsing param string.", pArg1);
+    BC_ASSERT_WITH(0, "false", "\"Unknown item mod type while parsing param string.\"", sub_0000000140A28AA0, "Unknown item mod type while parsing param string.", pArg1);
     return -1;
 }
 
@@ -347,7 +339,7 @@ static int sub_0000000140A279D0(void* pArg1, int* pArg2)
     else if (!SStrCmpI(pArg1, (void*)"hell"))
         return 2;
 #line 290 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
-    D2_ASSERT_ARGS(0, "false", "\"Unknown difficulty level while parsing param string.\"", sub_0000000140A28C00, "Unknown difficulty level while parsing param string.", pArg1);
+    BC_ASSERT_WITH(0, "false", "\"Unknown difficulty level while parsing param string.\"", sub_0000000140A28C00, "Unknown difficulty level while parsing param string.", pArg1);
     return -1;
 }
 

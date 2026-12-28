@@ -4,7 +4,7 @@
 // iblis: std:c++17
 #include <cstring>
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Game.h"
 #include "D2R/Records.h"
@@ -13,21 +13,8 @@
 #include "intrin.h"
 #include "D2Game/MonsterPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_0000000140A111A0(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403AE420(&site, message); }() && (__debugbreak(), 0))))
 
 struct D2AiParamStrc;
-struct D2AssertSite;
 struct D2DifficultyLevelsTxt;
 struct D2DynamicPathStrc;
 struct D2HoverTextStrc;
@@ -571,11 +558,11 @@ extern "C" void* memset(void*, int, unsigned long long);
 void MONSTERMODE_GetModeChangeInfo(UNIT* hMonster, int nArg2, Object_140C16DB0* ptModeInit)
 {
 #line 2203 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT_TEXT(nArg2 < 16, "eMode < NUM_MONSTERMODES");
+    BC_ASSERT_TEXT(nArg2 < 16, "eMode < NUM_MONSTERMODES");
 #line 2204 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT_TEXT(ptModeInit, "ptModeInit");
+    BC_ASSERT(ptModeInit);
 #line 2205 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT_TEXT(hMonster, "hMonster");
+    BC_ASSERT(hMonster);
     UNITS_SetUsedSkill(hMonster, 0, -1);
     memset(ptModeInit, 0, 48);
     ptModeInit->n00 = nArg2;
@@ -589,7 +576,7 @@ void MONSTERMODE_GetModeChangeInfo(UNIT* hMonster, int nArg2, Object_140C16DB0* 
         nLocal4 = 101;
     }
 #line 2225 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT_TEXT((nLocal4 == 100 || nLocal4 == 101), "ePathType == PATH_TYPE_NONE || ePathType == PATH_TYPE_BEST");
+    BC_ASSERT_TEXT((nLocal4 == 100 || nLocal4 == 101), "ePathType == PATH_TYPE_NONE || ePathType == PATH_TYPE_BEST");
     ptModeInit->n21 = *(unsigned char*)((char*)&nLocal4 + 0);
     ptModeInit->n29 = 0;
 }
@@ -599,7 +586,7 @@ int D2GAME_ModeChange(Object_140C18400_1* pArg1, Object_140C16F40* pArg2, int nA
 {
     UNIT* hMonster = pArg2->p08;
 #line 2063 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT(UnitGetType(hMonster) == UNIT_MONSTER);
+    BC_ASSERT(UnitGetType(hMonster) == UNIT_MONSTER);
     if (UnitGetType(hMonster) != 1)
         return 0;
     D2DynamicPathStrc* pLocal1 = UnitGetPath(hMonster);
@@ -630,14 +617,14 @@ int D2GAME_ModeChange(Object_140C18400_1* pArg1, Object_140C16F40* pArg2, int nA
     }
     Object_140C16F40_1* cptModeEntry = (Object_140C16F40_1*)MONSTERMODE_GetCallbackTableRecord(hMonster, nLocal2);
 #line 2109 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT(cptModeEntry);
+    BC_ASSERT(cptModeEntry);
     if (!cptModeEntry)
     {
         MONSTERMODE_StartNeutralUnlessDead(pArg1, hMonster, nLocal2);
         return 0;
     }
 #line 2115 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT(cptModeEntry->pfnStart);
+    BC_ASSERT(cptModeEntry->pfnStart);
     if (!cptModeEntry->pfnStart)
     {
         MONSTERMODE_StartNeutralUnlessDead(pArg1, hMonster, nLocal2);
@@ -663,7 +650,7 @@ int D2GAME_ModeChange(Object_140C18400_1* pArg1, Object_140C16F40* pArg2, int nA
     D2GAME_DeletePlayerPerFrameEvents((D2GameStrc*)pArg1, hMonster);
     cptModeEntry = (Object_140C16F40_1*)MONSTERMODE_GetCallbackTableRecord(hMonster, nLocal3);
 #line 2159 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT(cptModeEntry);
+    BC_ASSERT(cptModeEntry);
     if (!cptModeEntry)
     {
         MONSTERMODE_StartNeutralUnlessDead(pArg1, hMonster, nLocal2);
@@ -744,9 +731,9 @@ void sub_0000000140C17570(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, 
         return;
     }
 #line 2353 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT_TEXT(UnitGetType((UNIT*)pArg2) == 1, "UnitGetType(hMonster) == UNIT_MONSTER");
+    BC_ASSERT_TEXT(UnitGetType((UNIT*)pArg2) == 1, "UnitGetType(hMonster) == UNIT_MONSTER");
 #line 2354 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT_TEXT(nArg3 >= 0 && nArg3 < 15, "eEvent >= 0 && eEvent < snEventFunctions");
+    BC_ASSERT_TEXT(nArg3 >= 0 && nArg3 < 15, "eEvent >= 0 && eEvent < snEventFunctions");
     if (nArg3 < 0 || nArg3 >= 15)
     {
         return;
@@ -786,7 +773,7 @@ void sub_0000000140C17570(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, 
         }
     }
 #line 2403 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT_TEXT(((long long*)g_0000000145D1BBC0)[nArg3], "scpfnProcessFunctions[eEvent]");
+    BC_ASSERT_TEXT(((long long*)g_0000000145D1BBC0)[nArg3], "scpfnProcessFunctions[eEvent]");
     if (!((long long*)g_0000000145D1BBC0)[nArg3])
     {
         return;
@@ -798,7 +785,7 @@ void sub_0000000140C17570(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, 
 int sub_0000000140C17800(Object_140C17800_2* pArg1, void* hUnit, int nArg3)
 {
 #line 850 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT_TEXT(hUnit, "hUnit");
+    BC_ASSERT(hUnit);
     if (!hUnit)
     {
         return 0;
@@ -835,7 +822,7 @@ unsigned short MonsterGetTreasureClassIndex(D2GameStrc* ptGame, UNIT* hUnit, int
 #line 383 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, (short)UnitGetClassEx(hUnit, __FILE__, __LINE__)));
 #line 384 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT(ptMonsterStats);
+    BC_ASSERT(ptMonsterStats);
     int nSuperUnique = sub_0000000140CA9F40(ptGame, hUnit);
     if (nSuperUnique != -1)
     {
@@ -881,7 +868,7 @@ unsigned short MonsterGetTreasureClassIndex(D2GameStrc* ptGame, UNIT* hUnit, int
             return ptMonsterStats->atTreasure[nDifficulty].awTreasure[0];
     }
 #line 451 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT_MESSAGE(false, "MonsterGetTreasureClassIndex: This should be unreachable!");
+    BC_ASSERT_MESSAGE(false, "false", sub_0000000140A111A0, "MonsterGetTreasureClassIndex: This should be unreachable!");
     return 0;
 }
 
@@ -890,13 +877,13 @@ void MONSTERMODE_TryDropTreasure(D2GameStrc* pArg1, D2ModeChangeStrc* pArg2, int
 {
     void* hUnit = (*(void**)&pArg2->hUnit);
 #line 532 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT_TEXT(hUnit, "hUnit");
+    BC_ASSERT(hUnit);
     if (sub_00000001409F4580(hUnit))
     {
         return;
     }
 #line 544 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT_TEXT_MESSAGE(UnitGetClassEx((UNIT*)hUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp", 544) != 344, "UnitGetClassEx(hUnit, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Monster\\\\MonsterMode.cpp\", 544u) != MONSTERCLASS_BONEWALL", "A bone wall died and didn't have the UNIT_MASK_SPAWNNOITEM bit set!");
+    BC_ASSERT_MESSAGE(UnitGetClassEx((UNIT*)hUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp", 544) != 344, "UnitGetClassEx(hUnit, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Monster\\\\MonsterMode.cpp\", 544u) != MONSTERCLASS_BONEWALL", sub_00000001403AE420, "A bone wall died and didn't have the UNIT_MASK_SPAWNNOITEM bit set!");
     int nLocal2 = UnitGetGameY((UNIT*)hUnit);
     int nLocal3 = UnitGetGameX((UNIT*)hUnit);
     void* pLocal4 = UnitGetRoom((UNIT*)hUnit);
@@ -906,12 +893,12 @@ void MONSTERMODE_TryDropTreasure(D2GameStrc* pArg1, D2ModeChangeStrc* pArg2, int
     }
     void* hRoom = UnitGetRoom((UNIT*)hUnit);
 #line 551 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT_TEXT(hRoom, "hRoom");
+    BC_ASSERT(hRoom);
     int nLocal6 = (short)UnitGetClassEx((UNIT*)hUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp", 555);
     unsigned char nLocal7 = pArg1->gameVersion;
     void* ptMonsterStats = ((void*)DATATBLS_GetMonStatsTxtRecord(nLocal7, nLocal6));
 #line 556 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT_TEXT(ptMonsterStats, "ptMonsterStats");
+    BC_ASSERT(ptMonsterStats);
     MONSTERMODE_DropTreasure(pArg1, (UNIT*)hUnit, 0, pArg2);
 }
 
@@ -1119,16 +1106,16 @@ static void MONSTERMODE_CleanupDeath(D2GameStrc* pArg1, void* pArg2, unsigned ch
 static void* MONSTERMODE_DropTreasure(D2GameStrc* ptGame, UNIT* hUnit, int nArg3, D2ModeChangeStrc* ptModeChange)
 {
 #line 468 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     ROOM* hRoom = UnitGetRoom(hUnit);
 #line 470 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT(hRoom);
+    BC_ASSERT(hRoom);
     int nLevelId = RoomGetLevelID(hRoom);
     unsigned char nAct = DrlgGetActNum(ptGame->gameVersion, nLevelId);
 #line 473 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, (short)UnitGetClassEx(hUnit, __FILE__, __LINE__)));
 #line 474 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT(ptMonsterStats);
+    BC_ASSERT(ptMonsterStats);
     int nDifficulty = sub_0000000140C99B60(ptGame, hUnit).bDifficultyLevel;
     int nItemLevel = ITEMS_GetItemLevelForNewItem(hUnit, nLevelId);
     unsigned char bChampion = sub_0000000140ADC090(hUnit);
@@ -1543,7 +1530,7 @@ int MONSTERMODE_StartDeath(D2GameStrc* ptGame, D2ModeChangeStrc* ptModeChange)
 void MONSTERMODE_EndDeath(D2GameStrc* pArg1, UNIT* hUnit)
 {
 #line 1197 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit)
         return;
     SUNIT_SetCombatMode(pArg1, hUnit, 12);
@@ -1578,7 +1565,7 @@ void MONSTERMODE_EndDeath(D2GameStrc* pArg1, UNIT* hUnit)
 int MONSTERMODE_UpdateDeath(void* pArg1, UNIT* hUnit, int nArg3, int nArg4)
 {
 #line 1254 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT(MonsterUtilTestModeMove(hUnit, MMODE_DEATH));
+    BC_ASSERT(MonsterUtilTestModeMove(hUnit, MMODE_DEATH));
     if (!MonsterUtilTestModeMove(hUnit, 0))
     {
         SUNIT_SetCombatMode((D2GameStrc*)pArg1, hUnit, 12);
@@ -1939,20 +1926,20 @@ int sub_0000000140C1B6F0(void* pArg1, void* pArg2, int nArg3, int nArg4)
 void* MONSTERMODE_GetCallbackTableRecord(UNIT* hMonster, int eMode)
 {
 #line 1822 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT(hMonster && UnitGetType(hMonster) == UNIT_MONSTER);
+    BC_ASSERT(hMonster && UnitGetType(hMonster) == UNIT_MONSTER);
     if (!hMonster || UnitGetType(hMonster) != 1)
         return nullptr;
     int nLocal1 = UnitGetClassEx(hMonster, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp", 0x723);
     Object_140C1B820* ptStats = (Object_140C1B820*)((void*)DATATBLS_GetMonStatsTxtRecord(UnitGetGameVersion((UNIT const*)hMonster), nLocal1));
 #line 1829 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT(ptStats);
+    BC_ASSERT(ptStats);
     if (!ptStats)
         return nullptr;
     if (eMode < 0 || eMode >= 16)
     {
         DebugTrace((char const*)"Invalid monster mode.  Class:%d  Mode:%d", nLocal1, eMode);
 #line 1840 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-        D2_ASSERT(eMode >= 0 && eMode < NUM_MONSTERMODES);
+        BC_ASSERT(eMode >= 0 && eMode < NUM_MONSTERMODES);
         return nullptr;
     }
     if (ptStats->n1F9)
@@ -2018,14 +2005,14 @@ void MONSTERMODE_EventModeChange(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     unsigned int nLocal1 = UnitGetMode((UNIT const*)pArg2);
     Object_140C1BBF0* cptModeEntry = (Object_140C1BBF0*)MONSTERMODE_GetCallbackTableRecord(pArg2, nLocal1);
 #line 2000 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT(cptModeEntry);
+    BC_ASSERT(cptModeEntry);
     if (!cptModeEntry)
     {
         MONSTERMODE_StartNeutralUnlessDead(pArg1, pArg2, nLocal1);
         return;
     }
 #line 2006 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT(cptModeEntry->pfnDo);
+    BC_ASSERT(cptModeEntry->pfnDo);
     if (!cptModeEntry->pfnDo)
     {
         MONSTERMODE_StartNeutralUnlessDead(pArg1, pArg2, nLocal1);
@@ -2042,7 +2029,7 @@ void MONSTERMODE_EventEndAnimation(void* pArg1, UNIT* pArg2, int nArg3, int nArg
     unsigned int nLocal1 = UnitGetMode((UNIT const*)pArg2);
     Object_140C1BD20* cptModeEntry = (Object_140C1BD20*)MONSTERMODE_GetCallbackTableRecord(pArg2, nLocal1);
 #line 2035 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    D2_ASSERT(cptModeEntry);
+    BC_ASSERT(cptModeEntry);
     if (!cptModeEntry)
     {
         MONSTERMODE_StartNeutralUnlessDead(pArg1, pArg2, nLocal1);

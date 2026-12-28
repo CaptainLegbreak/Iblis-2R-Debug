@@ -4,24 +4,11 @@
 // iblis: std:c++17
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define BC_VERIFY_VALUE(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140CB94C0(&site, message); }() && (__debugbreak(), 0))))
 
 struct Buffer;
-struct D2AssertSite;
 struct Object_140384160_in3EFF0;
 struct Object_1415D8460_1;
 struct Object_143F3EFF0_1;
@@ -31,7 +18,6 @@ struct Object_143F3F1E0;
 struct Object_143F3F1E0_1;
 struct Object_143F3F1E0_2;
 struct Object_143F3F5A0;
-struct VerifySite;
 struct sub_00000001403C03E0_Pair;
 
 
@@ -73,15 +59,6 @@ struct Object_143F3F5A0
     void* p2B0;                         // 0x2B0
     void* p2B8;                         // 0x2B8
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_00000001403C03E0_Pair
 {
     void* Make(void*);   // 0x00000001403C03E0
@@ -106,9 +83,9 @@ void sub_0000000143F3EFF0(LootFilterDeleteRuleModal* pThis)
     sub_0000000143FAB260(pLocal2, &tLocal3, pThis->p2B8);
     void* pLocal4 = &tLocal3;
 #line 32 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterDeleteRuleModal.cpp"
-    D2_ASSERT_TEXT_MESSAGE(!sub_00000001403975D0(pLocal4), "!ruleName.empty()", "Unable to find loot filter rule to delete!");
+    BC_ASSERT_MESSAGE(!sub_00000001403975D0(pLocal4), "!ruleName.empty()", sub_0000000140CB94C0, "Unable to find loot filter rule to delete!");
 #line 35 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterDeleteRuleModal.cpp"
-    if (BC_VERIFY_VALUE(pThis->p2B0, "m_labelTextBox"))
+    if (BC_VERIFY_TEXT(pThis->p2B0, "m_labelTextBox"))
     {
         Object_143F3EFF0_2 tLocal5;
         sub_0000000140339830(&tLocal5);

@@ -5,41 +5,11 @@
 #include <initializer_list>
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
-#include "D2R/StringView.h"
+#include "bc/assert.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140558300(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE_sub_000000014040C380(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014040C380(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE_sub_00000001406565B0(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001406565B0(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE_sub_0000000140529370(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140529370(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE_sub_00000001406990C0(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001406990C0(&site, message); }() && (__debugbreak(), 0))))
 
-struct D2AssertSite;
 struct Gold_143F8ABA0;
 struct Object_140FC3390;
 struct Object_140FC35D0;
@@ -233,22 +203,22 @@ void sub_0000000143F88980(DropGoldModal* pThis)
     {
     case 0:
     {
-        pLocal3 = StrGetStringByKey(StringView("strDropGoldHowMuch"));
-        pLocal4 = StrGetStringByKey(StringView("strGoldDrop"));
+        pLocal3 = StrGetStringByKey(blz::string_view("strDropGoldHowMuch"));
+        pLocal4 = StrGetStringByKey(blz::string_view("strGoldDrop"));
         pThis->m_maxGold = nLocal6;
         break;
     }
     case 1:
     {
-        pLocal3 = StrGetStringByKey(StringView("strTradeGoldHowMuch"));
-        pLocal4 = StrGetStringByKey(StringView("strGoldTrade"));
+        pLocal3 = StrGetStringByKey(blz::string_view("strTradeGoldHowMuch"));
+        pLocal4 = StrGetStringByKey(blz::string_view("strGoldTrade"));
         pThis->m_maxGold = nLocal6;
         break;
     }
     case 2:
     {
-        pLocal3 = StrGetStringByKey(StringView("strBankGoldDeposit"));
-        pLocal4 = StrGetStringByKey(StringView("strGoldDeposit"));
+        pLocal3 = StrGetStringByKey(blz::string_view("strBankGoldDeposit"));
+        pLocal4 = StrGetStringByKey(blz::string_view("strGoldDeposit"));
         pThis->m_maxGold = nLocal6;
         void* pLocal8 = UISystem::GetPropertyStore();
         sub_00000001408AEBB0(pLocal8, (void*)0xE05A46C897A3ADA6ULL, &pThis->m_maxGold);
@@ -256,8 +226,8 @@ void sub_0000000143F88980(DropGoldModal* pThis)
     }
     case 3:
     {
-        pLocal3 = StrGetStringByKey(StringView("strBankGoldWithdraw"));
-        pLocal4 = StrGetStringByKey(StringView("strGoldWithdraw"));
+        pLocal3 = StrGetStringByKey(blz::string_view("strBankGoldWithdraw"));
+        pLocal4 = StrGetStringByKey(blz::string_view("strGoldWithdraw"));
         void* pLocal9 = UISystem::GetPropertyStore();
         if (sub_000000014055F850(pLocal9, (void*)0x8D4D18A675312BD4ULL))
         {
@@ -284,7 +254,7 @@ void sub_0000000143F88980(DropGoldModal* pThis)
     if (pLocal15)
     {
         Object_143F88980_2 tLocal16;
-        sub_0000000140384160((Object_140384160*)((StringView*)(&tLocal16)), pLocal3);
+        sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal16)), pLocal3);
         sub_00000001415D8460((Object_1415D8460_1*)pLocal15, &tLocal16);
     }
     else
@@ -293,7 +263,7 @@ void sub_0000000143F88980(DropGoldModal* pThis)
         if (pLocal17)
         {
             Object_143F88980_3 tLocal18;
-            sub_0000000140384160((Object_140384160*)((StringView*)(&tLocal18)), pLocal4);
+            sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal18)), pLocal4);
             sub_00000001415D8460((Object_1415D8460_1*)pLocal17, &tLocal18);
         }
     }
@@ -355,7 +325,7 @@ void sub_0000000143F892D0(DropGoldModal* pThis)
     int nLocal2 = 0;
     int nLocal3 = sub_0000000140FAF850(pLocal1, &nLocal2);
 #line 145 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp"
-    D2_ASSERT_TEXT_MESSAGE(nLocal3 <= pThis->m_maxGold, "dropGoldAmount <= m_maxGold", "Attempted to drop more gold than the maximum.");
+    BC_ASSERT_MESSAGE(nLocal3 <= pThis->m_maxGold, "dropGoldAmount <= m_maxGold", sub_0000000140558300, "Attempted to drop more gold than the maximum.");
     if (!nLocal3)
     {
         if (pThis->n508 == 1)
@@ -403,7 +373,7 @@ void sub_0000000143F892D0(DropGoldModal* pThis)
             nLocal12 = StatsGetCurrentStat((UNIT*)pLocal8, 15, 0);
         }
 #line 192 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp"
-        D2_ASSERT_TEXT_MESSAGE_sub_000000014040C380(nLocal12 >= 0, "bankGold >= 0", "Bank gold is negative.");
+        BC_ASSERT_MESSAGE(nLocal12 >= 0, "bankGold >= 0", sub_000000014040C380, "Bank gold is negative.");
         int nLocal14 = 0;
         if (pThis->n508 == 2)
         {
@@ -455,11 +425,6 @@ void sub_0000000143F892D0(DropGoldModal* pThis)
     }
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001406088E0(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000143F897E0
 int sub_0000000143F897E0(DropGoldModal* pThis, int nArg2)
 {
@@ -480,13 +445,13 @@ int sub_0000000143F897E0(DropGoldModal* pThis, int nArg2)
     {
         void* stashUnit = UnitGetFromId(SharedInventoryGetProxyUnitId((int*)pLocal6->p00), 0);
 #line 271 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp"
-        D2_ASSERT_TEXT_MESSAGE(stashUnit, "stashUnit != nullptr", "Unable to retrive unit for shared stash.");
+        BC_ASSERT_MESSAGE(stashUnit, "stashUnit != nullptr", sub_00000001406088E0, "Unable to retrive unit for shared stash.");
         int nLocal8 = StatsGetCurrentStat((UNIT*)stashUnit, 15, 0);
         int nLocal9 = sub_00000001409FF0E0(stashUnit) - nLocal8;
         if (nLocal9 <= 0)
         {
 #line 277 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp"
-            D2_ASSERT_TEXT_MESSAGE_sub_00000001406565B0(!nLocal9, "maxDropAmount == 0", "Max drop amount was negative.");
+            BC_ASSERT_MESSAGE(!nLocal9, "maxDropAmount == 0", sub_00000001406565B0, "Max drop amount was negative.");
             continue;
         }
         int nLocal10 = ((Object_143F897E0_2*)sub_00000001403BE3A0(&nArg2, &nLocal9))->n00;
@@ -495,29 +460,19 @@ int sub_0000000143F897E0(DropGoldModal* pThis, int nArg2)
         nLocal2 -= nLocal10;
         nArg2 -= nLocal10;
 #line 287 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp"
-        D2_ASSERT_TEXT_MESSAGE_sub_0000000140529370(nLocal2 >= 0 && nArg2 >= 0, "playerGold >= 0 && totalDepositAmount >= 0", "Too much gold deposited into the bank.");
+        BC_ASSERT_MESSAGE(nLocal2 >= 0 && nArg2 >= 0, "playerGold >= 0 && totalDepositAmount >= 0", sub_0000000140529370, "Too much gold deposited into the bank.");
         if (!nArg2)
         {
             break;
         }
     }
 #line 296 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp"
-    D2_ASSERT_TEXT_MESSAGE_sub_00000001406990C0(!nArg2, "totalDepositAmount == 0", "Not all gold was deposited.");
+    BC_ASSERT_MESSAGE(!nArg2, "totalDepositAmount == 0", sub_00000001406990C0, "Not all gold was deposited.");
     int nLocal1 = 0;
     ((Temp_14074B9E0*)(&tLocal5))->Temp_14074B9E0::~Temp_14074B9E0();
     return nLocal1;
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140558300(&site, message); }() && (__debugbreak(), 0))))
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140F9C0B0(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000143F89B30
 void sub_0000000143F89B30(DropGoldModal* pThis, int nArg2)
 {
@@ -536,7 +491,7 @@ void sub_0000000143F89B30(DropGoldModal* pThis, int nArg2)
     {
         void* stashUnit = UnitGetFromId(SharedInventoryGetProxyUnitId((int*)((Object_143F89B30_1*)sub_0000000143F8AD60(&pLocal5))->p00), 0);
 #line 320 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp"
-        D2_ASSERT_TEXT_MESSAGE(stashUnit, "stashUnit != nullptr", "Unable to retrive unit for shared stash");
+        BC_ASSERT_MESSAGE(stashUnit, "stashUnit != nullptr", sub_0000000140F9C0B0, "Unable to retrive unit for shared stash");
         int nLocal7 = StatsGetCurrentStat((UNIT*)stashUnit, 15, 0);
         int nLocal8 = UNITS_GetInventoryGoldLimit((UNIT*)pLocal2) - nLocal1;
         if (nLocal7 <= 0 || nLocal8 <= 0)
@@ -555,11 +510,6 @@ void sub_0000000143F89B30(DropGoldModal* pThis, int nArg2)
     }
     ((Value_140A6B060*)(&tLocal4))->Value_140A6B060::~Value_140A6B060();
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140558300(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x0000000143F8AA20
 int sub_0000000143F8AA20(void* pArg1)

@@ -2,20 +2,12 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 60 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
 #include "D2Client/GamePrivate.h"
 
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct Array_1405EE280;
 struct Array_1405EE2F0;
@@ -26,9 +18,7 @@ struct ControllerManager;
 struct ControllerTarget12;
 struct ControllerTarget12Array;
 struct D2Array_1405EE1C0;
-struct D2AssertSite;
 struct D2CoordFStrc;
-struct D2DetailedAssertSite;
 struct Element_1405EE280;
 struct Element_1405EE2F0;
 struct Element_1405EE350;
@@ -175,7 +165,6 @@ struct TargetingBest;
 struct TargetingBestArray;
 struct TargetingController;
 struct Vec2_1405E81A0;
-struct VerifySite;
 struct sub_00000001403FF9C0_Value;
 
 using Size = unsigned long long;
@@ -218,14 +207,6 @@ struct D2Array_1405EE1C0
 {
     int& operator[](unsigned long long);   // 0x00000001405EE1C0
     void* _unk0x00[1];
-};
-struct D2DetailedAssertSite
-{
-    const char* szFile;                     // 0x00
-    int nLine;                              // 0x08
-    const char* p10;                        // 0x10
-    const char* szTitle;                    // 0x18
-    const char* szDetails;                  // 0x20
 };
 struct Object_1405ED8C0_2
 {
@@ -885,15 +866,6 @@ struct Vec2_1405E81A0
     float x;
     float y;
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_00000001403FF9C0_Value
 {
     ~sub_00000001403FF9C0_Value();   // 0x00000001403FC450
@@ -942,7 +914,7 @@ void* sub_00000001405EE000(Object_1405EE000* pArg1, void* pArg2, void* pArg3, vo
 static void sub_00000001405EE7B0(Object_1405EE7B0_1* pArg1, void* pArg2, float fArg3, int nArg4);
 void sub_00000001405EEC60(Object_1405EEC60_1* pArg1, float fArg2);
 
-bool D2_ReportSizeComparison(D2DetailedAssertSite* pSite, const Size* pValue, const Size* pSize);
+bool D2_ReportSizeComparison(bcErrorRecord* pSite, const Size* pValue, const Size* pSize);
 extern "C" float acosf(float);
 extern "C" void __stosb(unsigned char*, unsigned char, unsigned long long);
 
@@ -995,7 +967,7 @@ void sub_00000001405E48C0(Object_1405E48C0* pArg1, void* pArg2)
         {
             void* pLocal24 = pLocal22;
 #line 144 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"
-            if (BC_VERIFY_VALUE_WITH(nLocal18 < 8, "(classIndex < NUM_PLAYERCLASS)", "\"The player class index %i is invalid. Ignoring the data during load.\"", sub_0000000140529A40, "The player class index %i is invalid. Ignoring the data during load.", &nLocal18))
+            if (BC_VERIFY_WITH(nLocal18 < 8, "(classIndex < NUM_PLAYERCLASS)", "\"The player class index %i is invalid. Ignoring the data during load.\"", sub_0000000140529A40, "The player class index %i is invalid. Ignoring the data during load.", &nLocal18))
             {
                 void* pLocal25 = &pArg1->nE60;
                 void* pLocal26 = &((Array_1405EE3B0*)pLocal25)->operator[]((long long)nLocal18);
@@ -1026,7 +998,7 @@ void sub_00000001405E48C0(Object_1405E48C0* pArg1, void* pArg2)
         {
             void* pLocal40 = pLocal38;
 #line 157 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"
-            if (BC_VERIFY_VALUE_WITH(nLocal34 < 9, "(groupIndex < TARGET_GROUP_TYPE_COUNT)", "\"The target group index %i is invalid. Ignoring the data during load.\"", sub_0000000140529A40, "The target group index %i is invalid. Ignoring the data during load.", &nLocal34))
+            if (BC_VERIFY_WITH(nLocal34 < 9, "(groupIndex < TARGET_GROUP_TYPE_COUNT)", "\"The target group index %i is invalid. Ignoring the data during load.\"", sub_0000000140529A40, "The target group index %i is invalid. Ignoring the data during load.", &nLocal34))
             {
                 int nLocal41 = nLocal34;
                 void* pLocal42 = &pArg1->n1798;
@@ -1082,7 +1054,7 @@ void* GetSelectedTargetForSkill(TargetingController* pArg1, int nArg2)
     if (nArg2 == -1 || !playerUnit)
     {
 #line 228 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"
-        D2_ASSERT(playerUnit);
+        BC_ASSERT(playerUnit);
         void* pLocal2 = nullptr;
         sub_000000014033AAB0(&tLocal1);
         return pLocal2;
@@ -2531,7 +2503,7 @@ void sub_00000001405EAD30(void* pArg1, Object_1405EAD30_1* pArg2, int nArg3)
     int nLocal4 = 0;
     sub_000000014052C470(pArg1, (void*)"targetAcquisitionRangeCalc", (Object_14052C470_3*)(&nLocal4), 1);
 #line 39 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"
-    if (BC_VERIFY_VALUE_WITH(nLocal4 >= 0 && nLocal4 < 3, "(calcLoader >= TARGET_ACQUISITION_CALC_NORMAL && calcLoader < TARGET_ACQUISITION_CALC_COUNT)", "\"Invalid calc setting for target acquisition range for target type %i. Ignoring the data during load.\"", sub_00000001405ED360, "Invalid calc setting for target acquisition range for target type %i. Ignoring the data during load.", &nArg3))
+    if (BC_VERIFY_WITH(nLocal4 >= 0 && nLocal4 < 3, "(calcLoader >= TARGET_ACQUISITION_CALC_NORMAL && calcLoader < TARGET_ACQUISITION_CALC_COUNT)", "\"Invalid calc setting for target acquisition range for target type %i. Ignoring the data during load.\"", sub_00000001405ED360, "Invalid calc setting for target acquisition range for target type %i. Ignoring the data during load.", &nArg3))
     {
         int nLocal5 = nLocal4;
         void* pLocal6 = &pArg2->n30;
@@ -2544,7 +2516,7 @@ void sub_00000001405EAD30(void* pArg1, Object_1405EAD30_1* pArg2, int nArg3)
     nLocal4 = 0;
     sub_000000014052C470(pArg1, (void*)"targetAcquisitionDistanceCalc", (Object_14052C470_3*)(&nLocal4), 1);
 #line 48 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"
-    if (BC_VERIFY_VALUE_WITH(nLocal4 >= 0 && nLocal4 < 3, "(calcLoader >= TARGET_ACQUISITION_CALC_NORMAL && calcLoader < TARGET_ACQUISITION_CALC_COUNT)", "\"Invalid calc setting for target acquisition distance for target type %i. Ignoring the data during load.\"", sub_00000001405ED4C0, "Invalid calc setting for target acquisition distance for target type %i. Ignoring the data during load.", &nArg3))
+    if (BC_VERIFY_WITH(nLocal4 >= 0 && nLocal4 < 3, "(calcLoader >= TARGET_ACQUISITION_CALC_NORMAL && calcLoader < TARGET_ACQUISITION_CALC_COUNT)", "\"Invalid calc setting for target acquisition distance for target type %i. Ignoring the data during load.\"", sub_00000001405ED4C0, "Invalid calc setting for target acquisition distance for target type %i. Ignoring the data during load.", &nArg3))
     {
         int nLocal10 = nLocal4;
         void* pLocal11 = &pArg2->n90;
@@ -2557,7 +2529,7 @@ void sub_00000001405EAD30(void* pArg1, Object_1405EAD30_1* pArg2, int nArg3)
     nLocal4 = 0;
     sub_000000014052C470(pArg1, (void*)"targetAcquisitionWeightScaleCalc", (Object_14052C470_3*)(&nLocal4), 1);
 #line 57 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"
-    if (BC_VERIFY_VALUE_WITH(nLocal4 >= 0 && nLocal4 < 2, "(calcLoader >= TARGET_ACQUISITION_WEIGHTED_CALC_BLENDED && calcLoader < TARGET_ACQUISITION_WEIGHTED_CALC_COUNT)", "\"Invalid calc setting for target acquisition weight scale for target type %i. Ignoring the data during load.\"", sub_00000001405ED620, "Invalid calc setting for target acquisition weight scale for target type %i. Ignoring the data during load.", &nArg3))
+    if (BC_VERIFY_WITH(nLocal4 >= 0 && nLocal4 < 2, "(calcLoader >= TARGET_ACQUISITION_WEIGHTED_CALC_BLENDED && calcLoader < TARGET_ACQUISITION_WEIGHTED_CALC_COUNT)", "\"Invalid calc setting for target acquisition weight scale for target type %i. Ignoring the data during load.\"", sub_00000001405ED620, "Invalid calc setting for target acquisition weight scale for target type %i. Ignoring the data during load.", &nArg3))
     {
         int nLocal15 = nLocal4;
         void* pLocal16 = &pArg2->nF0;
@@ -2745,7 +2717,7 @@ void* sub_00000001405EE000(Object_1405EE000* pArg1, void* pArg2, void* pArg3, vo
 bool sub_00000001405EE630(Object_1405EE630* pArg1, ...)
 {
     void* pLocal1 = (void*)12;
-    return sub_0000000140334FE0((D2AssertSite*)g_000000014996A450, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
+    return sub_0000000140334FE0((bcErrorRecord*)g_000000014996A450, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
 }
 
 // 0x00000001405EE7B0

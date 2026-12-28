@@ -6,27 +6,14 @@
 #include <new>
 #include "D2R/Records.h"
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
 #include "D2Game/PlayerPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403B2FD0(&site, message); }() && (__debugbreak(), 0))))
 
 struct Class_140597370;
 struct Class_140BA3D00;
-struct D2AssertSite;
 struct D2DataTables;
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
@@ -148,7 +135,6 @@ struct Object_140D7DB80_1;
 struct Object_140D7DB80_2;
 struct Object_140D7DB80_3;
 struct Object_140D7DB80_4;
-struct VerifySite;
 
 
 typedef void (*Fn_140D7AC50)(void*, void*, void*, void*);
@@ -859,22 +845,13 @@ struct Object_140D7DB80_4
 {
     int n00;                            // 0x00
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 
 template <typename T>
 inline T NarrowCast(unsigned long long nValue)
 {
     const T nResult = static_cast<T>(nValue);
-    D2_ASSERT(static_cast<unsigned long long>(nResult) == nValue && nResult >= 0);
+    BC_ASSERT(static_cast<unsigned long long>(nResult) == nValue && nResult >= 0);
     return nResult;
 }
 
@@ -916,7 +893,7 @@ void sub_0000000140D76740(D2GameStrc* pArg1, UNIT* pArg2)
     D2PlayerDataStrc* ptInfo = UnitGetPlayerInfo(pArg2);
     void** pLocal1 = nullptr;
 #line 222 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-    D2_ASSERT(ptInfo);
+    BC_ASSERT(ptInfo);
     pLocal1 = (*(void***)&ptInfo->pPetList);
     if (pLocal1)
         PLAYERPETS_FreePetsFromPlayerData(pArg1, pArg2);
@@ -935,7 +912,7 @@ void sub_0000000140D76850(D2GameStrc* pArg1, UNIT* pArg2)
     D2PlayerDataStrc* ptInfo = UnitGetPlayerInfo(pArg2);
     void* pLocal1 = nullptr;
 #line 466 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-    D2_ASSERT(ptInfo);
+    BC_ASSERT(ptInfo);
     pLocal1 = ptInfo->pPetList;
     if (!pLocal1)
         return;
@@ -952,7 +929,7 @@ void PLAYERPETS_FreePetsFromPlayerData(D2GameStrc* pArg1, UNIT* pArg2)
     D2PlayerDataStrc* ptInfo = UnitGetPlayerInfo(pArg2);
     D2PlayerPetListStrc* pLocal1 = nullptr;
 #line 496 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-    D2_ASSERT(ptInfo);
+    BC_ASSERT(ptInfo);
     pLocal1 = (*(D2PlayerPetListStrc**)&ptInfo->pPetList);
     if (!pLocal1)
         return;
@@ -985,7 +962,7 @@ void sub_0000000140D76B60(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4)
     void* pLocal2 = 0;
     void* pLocal3 = 0;
 #line 636 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-    D2_ASSERT_TEXT(ptInfo, "ptInfo");
+    BC_ASSERT(ptInfo);
     pLocal2 = ptInfo->pPetList;
     if (!pLocal2)
     {
@@ -1015,7 +992,7 @@ void sub_0000000140D76CE0(Object_140D76CE0_1* pArg1, void* pArg2, void* pArg3)
     Object_140D76CE0_2* pLocal2 = 0;
     D2PlayerDataStrc* ptInfo = (D2PlayerDataStrc*)UnitGetPlayerInfo((UNIT*)pArg2);
 #line 675 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-    D2_ASSERT_TEXT(ptInfo, "ptInfo");
+    BC_ASSERT(ptInfo);
     int nLocal4 = UnitGetIdEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp", 677);
     pLocal1 = ptInfo->pPetList;
     if (!pLocal1)
@@ -1067,7 +1044,7 @@ int sub_0000000140D76F80(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
     Object_140D76F80** pLocal2 = nullptr;
     D2PlayerDataStrc* ptInfo = UnitGetPlayerInfo(pArg2);
 #line 728 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-    D2_ASSERT(ptInfo);
+    BC_ASSERT(ptInfo);
     int nLocal3 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp", 730);
     pLocal1 = ptInfo->pPetList;
     if (!pLocal1)
@@ -1110,7 +1087,7 @@ int sub_0000000140D771C0(UNIT* pArg1, int nArg2)
     D2PlayerDataStrc* ptInfo = UnitGetPlayerInfo(pArg1);
     void* pLocal1 = nullptr;
 #line 1051 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-    D2_ASSERT(ptInfo);
+    BC_ASSERT(ptInfo);
     pLocal1 = ptInfo->pPetList;
     if (!pLocal1)
         return 0;
@@ -1138,7 +1115,7 @@ void* PLAYERPETS_GetPetInfoFromPetGUID(UNIT* pArg1, int nArg2)
     D2PlayerDataStrc* ptInfo = UnitGetPlayerInfo(pArg1);
     void* pLocal1 = nullptr;
 #line 1138 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-    D2_ASSERT(ptInfo);
+    BC_ASSERT(ptInfo);
     pLocal1 = ptInfo->pPetList;
     if (!pLocal1)
         return nullptr;
@@ -1165,7 +1142,7 @@ int sub_0000000140D773F0(D2GameStrc* pArg1, void* pArg2, void* pArg3)
     D2PlayerDataStrc* ptInfo = (D2PlayerDataStrc*)UnitGetPlayerInfo((UNIT*)pArg2);
     void* pLocal2 = 0;
 #line 1088 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-    D2_ASSERT_TEXT(ptInfo, "ptInfo");
+    BC_ASSERT(ptInfo);
     pLocal2 = ptInfo->pPetList;
     if (!pLocal2)
     {
@@ -1230,7 +1207,7 @@ bool sub_0000000140D776F0(UNIT* pArg1, int nArg2, int nArg3)
 {
     D2PlayerDataStrc* playerInfo = UnitGetPlayerInfo(pArg1);
 #line 1016 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-    D2_ASSERT(playerInfo);
+    BC_ASSERT(playerInfo);
     if (!playerInfo->pPetList)
         return false;
     for (int nLocal1 = 1; nLocal1 < DataTablesGetNumPetTypes(UnitGetGameVersion((UNIT const*)pArg1)); ++nLocal1)
@@ -1271,7 +1248,7 @@ void sub_0000000140D77830(D2GameStrc* pArg1, void* pArg2)
     }
     void* hSkillInfo = UNITS_GetSkillList((UNIT*)pArg2);
 #line 1187 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-    D2_ASSERT_TEXT(hSkillInfo, "hSkillInfo");
+    BC_ASSERT(hSkillInfo);
     if (!hSkillInfo)
     {
         return;
@@ -1442,7 +1419,7 @@ UNIT* sub_0000000140D78200(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         return 0;
     }
 #line 1627 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-    D2_ASSERT_TEXT(nArg3 < DataTablesGetNumPetTypes(pArg1->gameVersion), "ePetType < DataTablesGetNumPetTypes(ptGame->gameVersion)");
+    BC_ASSERT_TEXT(nArg3 < DataTablesGetNumPetTypes(pArg1->gameVersion), "ePetType < DataTablesGetNumPetTypes(ptGame->gameVersion)");
     if (nArg3 < 0 || nArg3 >= DataTablesGetNumPetTypes(pArg1->gameVersion))
     {
         return 0;
@@ -1691,7 +1668,7 @@ static void PLAYERPETS_KillPet(D2GameStrc* pArg1, int nArg2)
 static void* sub_0000000140D78CD0(unsigned char nArg1, D2PlayerPetListStrc* pArg2, int nArg3)
 {
 #line 126 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-    D2_ASSERT_TEXT(nArg3 >= 0 && nArg3 < DataTablesGetNumPetTypes(nArg1), "eType >= EPETTYPE_NONE && eType < DataTablesGetNumPetTypes(ver)");
+    BC_ASSERT_TEXT(nArg3 >= 0 && nArg3 < DataTablesGetNumPetTypes(nArg1), "eType >= EPETTYPE_NONE && eType < DataTablesGetNumPetTypes(ver)");
     if (nArg3 < 0 || nArg3 >= DataTablesGetNumPetTypes(nArg1))
     {
         return 0;
@@ -1706,7 +1683,7 @@ void sub_0000000140D78D60(unsigned char nArg1, D2PlayerPetListStrc* ptList)
     if (nLocal1 == 0)
         return;
 #line 147 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-    D2_ASSERT_TEXT(!((D2PlayerPetListStrc_in78D60*)ptList)->ptPools, "!ptList->ptPools");
+    BC_ASSERT_TEXT(!((D2PlayerPetListStrc_in78D60*)ptList)->ptPools, "!ptList->ptPools");
     void* pLocal2 = sub_0000000141A00380();
     ((D2PlayerPetListStrc_in78D60*)ptList)->ptPools = (D2PlayerPairStrc_in78D60*)((void*(*)(void*, void*))sub_0000000140D7C970_New)(pLocal2, (void*)(unsigned long long)nLocal1);
     for (unsigned int nLocal3 = 0; nLocal3 < nLocal1; ++nLocal3)
@@ -1729,11 +1706,11 @@ void sub_0000000140D78D60(unsigned char nArg1, D2PlayerPetListStrc* ptList)
         D2PlayerPairStrc_in78D60* pLocal12 = ((D2PlayerPetListStrc_in78D60*)ptList)->ptPools;
         Object_140D78D60_3* pLocal13 = (Object_140D78D60_3*)sub_0000000140D7CF30((D2PlayerPairStrc*)pLocal12, pLocal11, nLocal10);
 #line 178 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-        D2_ASSERT_TEXT(pLocal13 && (void*)pLocal13 != (void*)sub_0000000140D7CFA0(((D2PlayerPetListStrc_in78D60*)ptList)->ptPools, (void*)(unsigned long long)nLocal1), "pool && pool != blz::next(ptList->ptPools, numPools)");
+        BC_ASSERT_TEXT(pLocal13 && (void*)pLocal13 != (void*)sub_0000000140D7CFA0(((D2PlayerPetListStrc_in78D60*)ptList)->ptPools, (void*)(unsigned long long)nLocal1), "pool && pool != blz::next(ptList->ptPools, numPools)");
         pLocal13->n00 = nLocal7;
         Object_140D78D60_4* ptSet = (Object_140D78D60_4*)sub_0000000140D78CD0(nArg1, (D2PlayerPetListStrc*)((D2PlayerPetListStrc_in78D60*)ptList), nLocal5);
 #line 184 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-        D2_ASSERT(ptSet->ptPool == nullptr);
+        BC_ASSERT(ptSet->ptPool == nullptr);
         ptSet->ptPool = pLocal13;
         Object_140D78D60_4** pLocal14 = (Object_140D78D60_4**)(&pLocal13->n10);
         while (*pLocal14)
@@ -1839,7 +1816,7 @@ static void PLAYERPETS_ClearPetList(void* pArg1, void* pArg2, Object_140D79100* 
             {
                 --pArg3->p10->n08;
 #line 324 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-                D2_ASSERT_TEXT(pArg3->p10->n08 >= 0, "ptSet->ptPool->current >= 0");
+                BC_ASSERT_TEXT(pArg3->p10->n08 >= 0, "ptSet->ptPool->current >= 0");
             }
             void* pLocal13 = sub_0000000141A00380();
             sub_0000000140D7C2D0(pLocal13, pLocal1);
@@ -1930,7 +1907,7 @@ static void sub_0000000140D79840(void* pArg1, void* pArg2, Object_140D79840_1* p
     Object_140D79840* ptPool = ptSet->p10;
     sub_0000000140D79640(pArg1, pArg2, (Object_140D79640_1*)ptSet, 0);
 #line 436 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-    D2_ASSERT(ptSet->nCurrent <= ptSet->nMax);
+    BC_ASSERT(ptSet->nCurrent <= ptSet->nMax);
     if (ptPool)
     {
         Object_140D79840_1* ptPoolSet = ptPool->p10;
@@ -1940,16 +1917,16 @@ static void sub_0000000140D79840(void* pArg1, void* pArg2, Object_140D79840_1* p
             {
                 sub_0000000140D79640(pArg1, pArg2, (Object_140D79640_1*)ptPoolSet, 0);
 #line 447 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-                D2_ASSERT(ptPoolSet->nCurrent <= ptPoolSet->nMax);
+                BC_ASSERT(ptPoolSet->nCurrent <= ptPoolSet->nMax);
 #line 448 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-                D2_ASSERT(ptPoolSet->nCurrent <= ptPool->current);
+                BC_ASSERT(ptPoolSet->nCurrent <= ptPool->current);
             }
             ptPoolSet = ptPoolSet->p18;
         }
 #line 453 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-        D2_ASSERT(ptSet->nCurrent <= ptPool->current);
+        BC_ASSERT(ptSet->nCurrent <= ptPool->current);
 #line 454 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-        D2_ASSERT(ptPool->current <= ptPool->max);
+        BC_ASSERT(ptPool->current <= ptPool->max);
     }
 }
 
@@ -1958,7 +1935,7 @@ static void sub_0000000140D79A10(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int 
 {
     D2PlayerDataStrc* ptInfo = UnitGetPlayerInfo(pArg2);
 #line 526 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-    D2_ASSERT(ptInfo);
+    BC_ASSERT(ptInfo);
     if (nArg3 == 1 && nMax != 1)
         return;
     void* pLocal1 = ptInfo->pPetList;
@@ -1974,7 +1951,7 @@ static void sub_0000000140D79A10(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int 
     if (nArg3 == 7)
     {
 #line 552 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-        D2_ASSERT(nMax == 1);
+        BC_ASSERT(nMax == 1);
         return;
     }
     if (nArg5)
@@ -2028,10 +2005,10 @@ static void sub_0000000140D79BA0(void* pArg1, Object_140D79BA0* pArg2, int nArg3
             {
                 --pArg2->p10->n08;
 #line 612 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-                D2_ASSERT_TEXT(pArg2->p10->n08 >= 0, "ptSet->ptPool->current >= 0");
+                BC_ASSERT_TEXT(pArg2->p10->n08 >= 0, "ptSet->ptPool->current >= 0");
             }
 #line 616 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-            D2_ASSERT_TEXT_MESSAGE(pArg2->n08 >= 0, "ptSet->nCurrent >= 0", "Too many pets removed from list!");
+            BC_ASSERT_MESSAGE(pArg2->n08 >= 0, "ptSet->nCurrent >= 0", sub_00000001403B2FD0, "Too many pets removed from list!");
             break;
         }
         pLocal1 = (Object_140D79BA0_2*)pLocal2;
@@ -2057,7 +2034,7 @@ static void sub_0000000140D79DD0(void* pArg1, void* pArg2, Object_140D79DD0* ptS
                 pLocal2 = pLocal2->p18;
             }
 #line 789 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-            D2_ASSERT(ptSet->nCurrent < ptSet->nMax && ptPool->current < ptPool->max);
+            BC_ASSERT(ptSet->nCurrent < ptSet->nMax && ptPool->current < ptPool->max);
         }
         return;
     }
@@ -2066,15 +2043,10 @@ static void sub_0000000140D79DD0(void* pArg1, void* pArg2, Object_140D79DD0* ptS
         int nLocal3 = -1;
         sub_0000000140D79640(pArg1, pArg2, (Object_140D79640_1*)ptSet, -1);
 #line 799 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-        D2_ASSERT(ptSet->nCurrent < ptSet->nMax);
+        BC_ASSERT(ptSet->nCurrent < ptSet->nMax);
     }
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001405581D0(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000140D79F70
 static bool sub_0000000140D79F70(void* pArg1, UNIT* pArg2, Object_140D79DD0* ptSet, UNIT* pArg4, void* pArg5, Object_140D79F70_1* pArg6)
 {
@@ -2088,7 +2060,7 @@ static bool sub_0000000140D79F70(void* pArg1, UNIT* pArg2, Object_140D79DD0* ptS
         }
     }
 #line 827 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-    D2_ASSERT_TEXT_MESSAGE(((Object_140D79DD0_in79F70*)ptSet)->nMax, "ptSet->nMax", "Attempt to add a pet when player shouldn't!");
+    BC_ASSERT_MESSAGE(((Object_140D79DD0_in79F70*)ptSet)->nMax, "ptSet->nMax", sub_00000001405581D0, "Attempt to add a pet when player shouldn't!");
     sub_0000000140D79DD0(pArg1, pArg2, (Object_140D79DD0*)((Object_140D79DD0_in79F70*)ptSet));
     Object_140D79F70* pLocal1 = ((Object_140D79DD0_in79F70*)ptSet)->p00;
     if (pLocal1)
@@ -2111,20 +2083,15 @@ static bool sub_0000000140D79F70(void* pArg1, UNIT* pArg2, Object_140D79DD0* ptS
         ((Object_140D79DD0_in79F70*)ptSet)->p00 = pLocal2;
     ++((Object_140D79DD0_in79F70*)ptSet)->nCurrent;
 #line 858 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-    D2_ASSERT_TEXT(((Object_140D79DD0_in79F70*)ptSet)->nCurrent <= ((Object_140D79DD0_in79F70*)ptSet)->nMax, "ptSet->nCurrent <= ptSet->nMax");
+    BC_ASSERT_TEXT(((Object_140D79DD0_in79F70*)ptSet)->nCurrent <= ((Object_140D79DD0_in79F70*)ptSet)->nMax, "ptSet->nCurrent <= ptSet->nMax");
     if (((Object_140D79DD0_in79F70*)ptSet)->ptPool)
     {
         ++((Object_140D79DD0_in79F70*)ptSet)->ptPool->current;
 #line 863 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-        D2_ASSERT_TEXT(((Object_140D79DD0_in79F70*)ptSet)->ptPool->current <= ((Object_140D79DD0_in79F70*)ptSet)->ptPool->max, "ptSet->ptPool->current <= ptSet->ptPool->max");
+        BC_ASSERT_TEXT(((Object_140D79DD0_in79F70*)ptSet)->ptPool->current <= ((Object_140D79DD0_in79F70*)ptSet)->ptPool->max, "ptSet->ptPool->current <= ptSet->ptPool->max");
     }
     return true;
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403B2FD0(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x0000000140D7A1C0
 void sub_0000000140D7A1C0(void* pArg1, UNIT* pArg2, Object_140D7A1C0* pArg3)
@@ -2153,7 +2120,7 @@ static void sub_0000000140D7A330(D2GameStrc* pArg1, void* pArg2, void* pArg3, in
     sub_0000000140D76B10(pArg1, pArg2, nArg4, nArg5);
     D2PlayerDataStrc* ptInfo = (D2PlayerDataStrc*)UnitGetPlayerInfo((UNIT*)pArg2);
 #line 920 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-    D2_ASSERT_TEXT(ptInfo, "ptInfo");
+    BC_ASSERT(ptInfo);
     if (!ptInfo)
     {
         return;
@@ -2200,7 +2167,7 @@ static void sub_0000000140D7A5A0(void* pArg1, Object_140D7A5A0_1* ptSet)
     {
         ptSet->ptPool->current -= ptSet->n08;
 #line 1268 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-        D2_ASSERT(ptSet->ptPool->current >= 0);
+        BC_ASSERT(ptSet->ptPool->current >= 0);
     }
     ptSet->p00 = nullptr;
     ptSet->n08 = 0;

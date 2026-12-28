@@ -2,15 +2,11 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 6 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
 #include "D2Client/UIPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Object_14039B4A0_1;
 struct Object_140A8D820_1;
@@ -164,12 +160,12 @@ int sub_0000000143FBE470(int nArg1)
     Object_143FBE470_4* pLocal7 = (Object_143FBE470_4*)(&tLocal6);
     int nLocal8 = sub_0000000143FBF450(pLocal7->n00);
 #line 199 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\char.cpp"
-    D2_ASSERT_TEXT(nLocal8 < 3, "difficultyLevel < (3)");
+    BC_ASSERT_TEXT(nLocal8 < 3, "difficultyLevel < (3)");
     unsigned char nLocal9 = UnitGetGameVersion((UNIT const*)pLocal2);
     short nLocal10 = (short)sub_0000000140488EC0(nLocal1);
     Object_143FBE470_5* ptStats = (Object_143FBE470_5*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal9, nLocal10));
 #line 206 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\char.cpp"
-    D2_ASSERT_TEXT(ptStats, "ptStats");
+    BC_ASSERT(ptStats);
     int nLocal12 = (short)ptStats->aFC[nLocal8];
     void* pLocal13 = UnitGetRoom((UNIT*)pLocal2);
     if (pLocal13)
@@ -229,7 +225,7 @@ int sub_0000000143FBE830()
     Object_143FBE830_4* pLocal8 = (Object_143FBE830_4*)(&tLocal7);
     int nLocal9 = sub_0000000143FBF450(pLocal8->n00);
 #line 288 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\char.cpp"
-    D2_ASSERT_TEXT(nLocal9 < 3, "nDifficultyLevel < (3)");
+    BC_ASSERT_TEXT(nLocal9 < 3, "nDifficultyLevel < (3)");
     unsigned char nLocal10 = UnitGetGameVersion((UNIT const*)pLocal2);
     short nLocal11 = (short)sub_0000000140488EF0(nLocal1);
     Object_143FBE830_5* pLocal12 = (Object_143FBE830_5*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal10, nLocal11));
@@ -316,7 +312,7 @@ int sub_0000000143FBECA0(int nArg1, void* pArg2)
     short nLocal7 = (short)((unsigned short(*)(int))sub_0000000140488EF0)(nLocal3);
     D2MonStatsTxt* statsTable = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(UnitGetGameVersion((UNIT const*)pLocal4), nLocal7));
 #line 143 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\char.cpp"
-    D2_ASSERT_TEXT(statsTable, "statsTable");
+    BC_ASSERT(statsTable);
     if (nLocal5)
     {
         return sub_0000000141611170(pArg2, (void*)128, StrGetStringById(0x2779), nLocal5, sub_00000001404D02D0(StrGetStringById(statsTable->wNameStr)), nArg1);
@@ -328,7 +324,7 @@ int sub_0000000143FBECA0(int nArg1, void* pArg2)
 static int sub_0000000143FBEED0(void* hUnit)
 {
 #line 60 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\char.cpp"
-    D2_ASSERT_TEXT(hUnit, "hUnit");
+    BC_ASSERT(hUnit);
     if (!hUnit)
     {
         return 0;
@@ -393,7 +389,7 @@ int sub_0000000143FBF450(unsigned char nArg1)
 {
     int nLocal1 = nArg1;
 #line 22 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\NarrowCast.h"
-    D2_ASSERT_TEXT((unsigned char)nLocal1 == nArg1 && ((int(*)(int*))sub_0000000140340C30)(&nLocal1) == ((int(*)(void*))sub_00000001403EBCF0)(&nArg1), "t_sourceType(result) == val && signof(result) == signof(val)");
+    BC_ASSERT_TEXT((unsigned char)nLocal1 == nArg1 && ((int(*)(int*))sub_0000000140340C30)(&nLocal1) == ((int(*)(void*))sub_00000001403EBCF0)(&nArg1), "t_sourceType(result) == val && signof(result) == signof(val)");
     return nLocal1;
 }
 

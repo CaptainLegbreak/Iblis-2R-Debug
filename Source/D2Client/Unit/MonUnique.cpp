@@ -6,7 +6,7 @@
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnRand.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/UnitPrivate.h"
 
 
@@ -426,7 +426,7 @@ bool sub_00000001406924B0(void* pArg1, void* pArg2)
     if (!bcIsStrNullOrEmpty((char*)pArg2))
     {
         Object_1406924B0_1 tLocal3;
-        sub_000000014040D2A0(&tLocal3, sub_00000001404D02D0(StrGetStringByKey(StringView((const char*)((const char*)pArg2)))));
+        sub_000000014040D2A0(&tLocal3, sub_00000001404D02D0(StrGetStringByKey(blz::string_view((const char*)((const char*)pArg2)))));
         sub_0000000140406C30((char*)(&tLocal3), 0);
         sub_00000001403BE0C0(pArg1, &tLocal3);
         Object_1406924B0_2 tLocal4;
@@ -454,7 +454,7 @@ bool sub_00000001406925F0(UNIT* pArg1, unsigned char* pArg2, void* pArg3)
     unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
     void* pLocal5 = g_0000000145C6CF25;
     if (!bcIsStrNullOrEmpty((char*)pArg3))
-        pLocal5 = sub_00000001404D02D0(StrGetStringByKey(StringView((const char*)pArg3)));
+        pLocal5 = sub_00000001404D02D0(StrGetStringByKey(blz::string_view((const char*)pArg3)));
     short nLocal6 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\MonUnique.cpp", 0x47B);
     if (nLocal6 >= 704 && nLocal6 <= 709)
     {
@@ -490,7 +490,7 @@ unsigned short sub_00000001406927F0(int nArg1)
     Object_1406927F0_1 tLocal4;
     sub_00000001403C2910(&tLocal2, sub_000000014376F6D0(&tLocal4, nArg1));
     FreeBuffer(*(Buffer*)(&tLocal4));
-    tFrame1.nLocal5 = ((unsigned short(*)(StringView))sub_0000000140F449C0)(StringView("HeraldName1"));
+    tFrame1.nLocal5 = ((unsigned short(*)(blz::string_view))sub_0000000140F449C0)(blz::string_view("HeraldName1"));
     Object_1406927F0_2 tLocal7;
     void* pLocal6 = &tLocal7;
     void* pLocal8 = ((sub_00000001403C03E0_Pair*)(&tLocal2))->Make(pLocal6);

@@ -3,15 +3,11 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/AiPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2AiParamStrc;
 struct D2DynamicPathStrc;
@@ -94,8 +90,8 @@ static void* sub_0000000140CC9D60(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, O
 static int sub_0000000140CC9E70(D2GameStrc* ptGame, UNIT* hUnit, UNIT* pArg3, int nArg4, int nArg5, int nArg6, unsigned char nArg7, unsigned short fFlags);
 
 extern "C" void* memset(void*, int, unsigned long long);
-inline int PATH_GetXPosition(D2DynamicPathStrc* pPath) { D2_ASSERT(pPath); return pPath->nX; }
-inline int PATH_GetYPosition(D2DynamicPathStrc* pPath) { D2_ASSERT(pPath); return pPath->nY; }
+inline int PATH_GetXPosition(D2DynamicPathStrc* pPath) { BC_ASSERT(pPath); return pPath->nX; }
+inline int PATH_GetYPosition(D2DynamicPathStrc* pPath) { BC_ASSERT(pPath); return pPath->nY; }
 
 // 0x0000000140CC7B00
 void sub_0000000140CC7B00(D2GameStrc* pArg1, void* pArg2, void* pArg3, unsigned short nArg4, int nArg5)
@@ -103,7 +99,7 @@ void sub_0000000140CC7B00(D2GameStrc* pArg1, void* pArg2, void* pArg3, unsigned 
     if (nArg4 <= 0 || nArg4 > 0xFFFF)
     {
 #line 773 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiTactics.cpp"
-        D2_ASSERT_TEXT(nArg4 > 0 && nArg4 <= 0xFFFF, "(wStringId > 0) && (wStringId <= 0xffff)");
+        BC_ASSERT_TEXT(nArg4 > 0 && nArg4 <= 0xFFFF, "(wStringId > 0) && (wStringId <= 0xffff)");
         return;
     }
     if (nArg5)
@@ -140,7 +136,7 @@ void sub_0000000140CC7B00(D2GameStrc* pArg1, void* pArg2, void* pArg3, unsigned 
 int sub_0000000140CC7D20(D2GameStrc* pArg1, UNIT* pArg2, unsigned char bMode, int nArg4, UNIT* pArg5, int nArg6, int nArg7, unsigned char nArg8)
 {
 #line 240 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiTactics.cpp"
-    D2_ASSERT(bMode < NUM_MONSTERMODES);
+    BC_ASSERT(bMode < NUM_MONSTERMODES);
     if (bMode >= 16)
         return 0;
     D2MonsterModeEvent tLocal1;
@@ -363,7 +359,7 @@ void D2GAME_AICORE_WalkToOwner(D2GameStrc* pGame, UNIT* pSource, UNIT* pUnit, un
 int sub_0000000140CC88D0(D2GameStrc* pArg1, UNIT* hUnit, UNIT* hTarget, unsigned char nArg4, int nArg5)
 {
 #line 539 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiTactics.cpp"
-    D2_ASSERT(hUnit && hTarget);
+    BC_ASSERT(hUnit && hTarget);
     if (!hUnit || !hTarget)
         return 0;
     if (nArg4 > 5)
@@ -463,7 +459,7 @@ int sub_0000000140CC8E00(D2GameStrc* pGame, UNIT* pUnit, int nX, int nY)
 int sub_0000000140CC8E60(D2GameStrc* pArg1, UNIT* hUnit, UNIT* hTarget, unsigned char nArg4, int nArg5)
 {
 #line 572 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiTactics.cpp"
-    D2_ASSERT(hUnit && hTarget);
+    BC_ASSERT(hUnit && hTarget);
     if (!hUnit || !hTarget)
         return 0;
     if (nArg4 > 5)
@@ -790,7 +786,7 @@ static void* sub_0000000140CC9D60(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, O
 static int sub_0000000140CC9E70(D2GameStrc* ptGame, UNIT* hUnit, UNIT* pArg3, int nArg4, int nArg5, int nArg6, unsigned char nArg7, unsigned short fFlags)
 {
 #line 330 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiTactics.cpp"
-    D2_ASSERT(ptGame && hUnit);
+    BC_ASSERT(ptGame && hUnit);
     if (nArg4 == 15 && StatsGetState(hUnit, 60))
     {
         sub_0000000140CC9B60(hUnit);
@@ -820,7 +816,7 @@ static int sub_0000000140CC9E70(D2GameStrc* ptGame, UNIT* hUnit, UNIT* pArg3, in
         if (fFlags & 2)
         {
 #line 376 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiTactics.cpp"
-            D2_ASSERT(fFlags & AIMOVE_EVENTDELETE);
+            BC_ASSERT(fFlags & AIMOVE_EVENTDELETE);
             nLocal2 = 1;
             if (sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(hUnit)), 100) < 70)
                 sub_0000000140CC8570(ptGame, hUnit, 4);

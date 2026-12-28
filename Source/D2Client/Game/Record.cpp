@@ -2,13 +2,9 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 9 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/GamePrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2DrlgActStrc;
 struct Group_1403F5880_4;
@@ -161,7 +157,7 @@ void sub_00000001403F56D0()
         return;
     }
 #line 421 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Record.cpp"
-    D2_ASSERT_TEXT(g_000000014994F6B0->n3E84 < 500, "sgptHolderCurr->nRecordReadCurr < RECORDS_PER_HOLDER");
+    BC_ASSERT_TEXT(g_000000014994F6B0->n3E84 < 500, "sgptHolderCurr->nRecordReadCurr < RECORDS_PER_HOLDER");
     if (!g_000000014994F6B0->p3E88 && g_000000014994F6B0->n3E80 == g_000000014994F6B0->n3E84)
     {
         return;
@@ -348,7 +344,7 @@ static void sub_00000001403F5DA0()
         {
             ((Object_1403F5DA0*)g_000000014994F6B0)->n3E80 = g_0000000149D39C38 - nLocal8;
 #line 267 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Record.cpp"
-            D2_ASSERT_TEXT(nLocal9 + 1 == g_0000000149D39C34, "i + 1 == sgtReadFileHeader.nHolders");
+            BC_ASSERT_TEXT(nLocal9 + 1 == g_0000000149D39C34, "i + 1 == sgtReadFileHeader.nHolders");
         }
         else
         {
@@ -365,7 +361,7 @@ static void sub_00000001403F5DA0()
 bool sub_00000001403F5FD0(Object_1403F5FD0* pArg1)
 {
 #line 309 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Record.cpp"
-    D2_ASSERT_TEXT(pArg1->n00 == GameGetFrameCount(), "ptRecord->nFrame == (int)GameGetFrameCount()");
+    BC_ASSERT_TEXT(pArg1->n00 == GameGetFrameCount(), "ptRecord->nFrame == (int)GameGetFrameCount()");
     switch ((unsigned int)pArg1->n04)
     {
     case 1:

@@ -6,17 +6,9 @@
 #include "D2HaltAssert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/DrlgPrivate.h"
 
-#define BC_VERIFY_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFY(expr) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 
 struct Object_140A2B880;
 struct Object_140B6EA90;
@@ -93,7 +85,6 @@ struct Object_140B73130;
 struct Object_140B75670;
 struct Object_140B75670_1;
 struct Object_143EAE560;
-struct VerifySite;
 struct sub_0000000143EAE510_Object;
 
 
@@ -561,15 +552,6 @@ struct Object_140B75670_1
 {
     Object_140B75670* p00;                  // 0x00
     void* p08;                              // 0x08
-};
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
 };
 
 extern int g_0000000145CFD240[];   // 0x0000000145CFD240
@@ -1260,9 +1242,9 @@ static char sub_0000000140B71240(int nDirection)
 static void sub_0000000140B71270(unsigned char nArg1, Object_140B71270* ptWarp, int nArg3)
 {
 #line 678 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
-    D2_ASSERT(ptWarp);
+    BC_ASSERT(ptWarp);
 #line 679 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
-    D2_ASSERT(ptWarp->ptDef);
+    BC_ASSERT(ptWarp->ptDef);
     if (ptWarp->ptDef->c5C != 98)
     {
         char cLocal1 = ((bool(*)(int))sub_0000000140B71240)(nArg3);

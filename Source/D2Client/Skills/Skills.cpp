@@ -4,21 +4,12 @@
 // iblis: std:c++17
 #include <cstring>
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnRand.h"
 #include "D2Client/SkillsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403EA630(&site, message); }() && (__debugbreak(), 0))))
 
-struct D2AssertSite;
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
 struct D2PetTypeTxt;
@@ -660,7 +651,7 @@ int SKILLS_DoClientSkill(void* pArg1, int nArg2, int nArg3, int nArg4, unsigned 
         nLocal22 = pLocal2->n20C;
     }
 #line 1831 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp"
-    D2_ASSERT_TEXT(nLocal22 >= 0 && nLocal22 < g_00000001499778D4, "nCltDoFunc >= 0 && nCltDoFunc < sgnDoSkill");
+    BC_ASSERT_TEXT(nLocal22 >= 0 && nLocal22 < g_00000001499778D4, "nCltDoFunc >= 0 && nCltDoFunc < sgnDoSkill");
     if (nLocal22 >= 0 && nLocal22 < g_00000001499778D4 && ((long long*)g_00000001499778E0)[nLocal22])
     {
         if (((int (*)(void*, int, int))((void*)((long long*)g_00000001499778E0)[nLocal22]))(pArg1, nArg2, nArg3))
@@ -901,7 +892,7 @@ void sub_00000001407042E0(UNIT* pArg1)
 void sub_0000000140704540(int nMissiles, Object_140704540* pArg2)
 {
 #line 2549 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp"
-    D2_ASSERT((nMissiles - 1) / 5 <= MISSILEARRAY_TABLE_LENGTH);
+    BC_ASSERT((nMissiles - 1) / 5 <= MISSILEARRAY_TABLE_LENGTH);
     pArg2->n2C = g_0000000145C7DA18[7];
     pArg2->n30 = g_0000000145C7DA40[7];
     sub_000000014061AB90(pArg2, 0);
@@ -1117,7 +1108,7 @@ void* sub_00000001407050B0(int nArg1, void* pArg2, int nArg3, int nArg4, int nAr
         }
     }
 #line 345 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp"
-    D2_ASSERT_TEXT(tLocal1.n2C && tLocal1.n30, "tMissile.nDX && tMissile.nDY");
+    BC_ASSERT_TEXT(tLocal1.n2C && tLocal1.n30, "tMissile.nDX && tMissile.nDY");
     if (!tLocal1.n2C || !tLocal1.n30)
     {
         return 0;
@@ -1169,12 +1160,12 @@ int sub_0000000140705360(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg5
 void sub_00000001407054E0(UNIT* hUnit, int nDelta, int nArg3, unsigned char nArg4)
 {
 #line 2838 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
 #line 2839 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp"
-    D2_ASSERT(nDelta != 0);
+    BC_ASSERT(nDelta != 0);
     D2SkillListStrc* hSkillInfo = UNITS_GetSkillList(hUnit);
 #line 2841 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp"
-    D2_ASSERT(hSkillInfo);
+    BC_ASSERT(hSkillInfo);
     Object_1409D5AE0* pLocal1 = (Object_1409D5AE0*)SKILLS_GetLeftSkillFromSkillList(hSkillInfo);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)hUnit);
     while (pLocal1)
@@ -1215,7 +1206,7 @@ void sub_00000001407054E0(UNIT* hUnit, int nDelta, int nArg3, unsigned char nArg
 void sub_0000000140705780(void* hUnit, void* pArg2, int nArg3, int nArg4, int nArg5, unsigned int nArg6, unsigned char nArg7)
 {
 #line 1953 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp"
-    D2_ASSERT_TEXT(hUnit, "hUnit");
+    BC_ASSERT(hUnit);
     if (!hUnit)
     {
         return;
@@ -1267,7 +1258,7 @@ void sub_0000000140705780(void* hUnit, void* pArg2, int nArg3, int nArg4, int nA
         nLocal8 = sub_000000014036B240();
     }
 #line 2009 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp"
-    D2_ASSERT_TEXT(nLocal8 && nLocal8 != -1, "nSkillCastId && nSkillCastId != 0xFFFFFFFFU");
+    BC_ASSERT_TEXT(nLocal8 && nLocal8 != -1, "nSkillCastId && nSkillCastId != 0xFFFFFFFFU");
     int nLocal10 = GetUnitCastId((UNIT*)hUnit);
     UnitSetCastId((UNIT*)hUnit, nLocal8);
     if ((short)pLocal2->a14C[0] >= 0 && (short)pLocal2->a14C[0] < g_00000001499778D4 && ((long long*)g_00000001499778E0)[(long long)(short)pLocal2->a14C[0]] && ((int (*)(void*, int, int))((void*)((long long*)g_00000001499778E0)[(long long)(short)pLocal2->a14C[0]]))(hUnit, nArg3, nArg4))
@@ -1306,7 +1297,7 @@ void sub_0000000140705780(void* hUnit, void* pArg2, int nArg3, int nArg4, int nA
 void sub_0000000140705C70(void* hUnit, void* pArg2, int nArg3, int nArg4, int nArg5, unsigned int nArg6, int nArg7)
 {
 #line 2071 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp"
-    D2_ASSERT_TEXT(hUnit, "hUnit");
+    BC_ASSERT(hUnit);
     if (!hUnit)
     {
         return;
@@ -1318,13 +1309,13 @@ void sub_0000000140705C70(void* hUnit, void* pArg2, int nArg3, int nArg4, int nA
         return;
     }
 #line 2084 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp"
-    D2_ASSERT_TEXT(pLocal2->nA0 >= 0 && pLocal2->nA0 < DataTablesGetNumStates(nLocal1), "ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ver)");
+    BC_ASSERT_TEXT(pLocal2->nA0 >= 0 && pLocal2->nA0 < DataTablesGetNumStates(nLocal1), "ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ver)");
     if (pLocal2->nA0 < 0 || pLocal2->nA0 >= DataTablesGetNumStates(nLocal1))
     {
         return;
     }
 #line 2089 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp"
-    D2_ASSERT_TEXT((short)pLocal2->a74[0] >= 0 && (short)pLocal2->a74[0] < DataTablesGetNumStats(nLocal1), "ptSkill->wAuraStat[0] >= 0 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ver)");
+    BC_ASSERT_TEXT((short)pLocal2->a74[0] >= 0 && (short)pLocal2->a74[0] < DataTablesGetNumStats(nLocal1), "ptSkill->wAuraStat[0] >= 0 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ver)");
     if ((short)pLocal2->a74[0] < 0 || (short)pLocal2->a74[0] >= DataTablesGetNumStats(nLocal1))
     {
         return;
@@ -1873,7 +1864,7 @@ int sub_0000000140707AF0(UNIT* pArg1, int nArg2)
     int nLocal5 = 0;
     int nLocal6 = 0;
 #line 2924 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp"
-    D2_ASSERT(ptStats);
+    BC_ASSERT(ptStats);
     if (!pLocal3)
         return 0;
     sub_0000000140704960(pArg1, &nLocal5, &nLocal6);
@@ -2047,7 +2038,7 @@ int SKILLS_CanScanUnit(UNIT* pArg1, UNIT* pArg2, int nArg3)
         nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
         ptMissile = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal4, nLocal1));
 #line 506 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp"
-        D2_ASSERT(ptMissile);
+        BC_ASSERT(ptMissile);
         if (!ptMissile || ptMissile->an24[0] & gdwBitMasks[1])
             return 0;
         break;
@@ -2246,7 +2237,7 @@ int SKILLS_ThrowWeapon(UNIT* pArg1, int nArg2, int nArg3)
 static void sub_0000000140708CF0(UNIT* pArg1, int nArg2, int nArg3)
 {
 #line 1228 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp"
-    D2_ASSERT_TEXT(pArg1 == UnitGetControl(UnitGetControlIndex()), "hPlayer == UnitGetControl()");
+    BC_ASSERT_TEXT(pArg1 == UnitGetControl(UnitGetControlIndex()), "hPlayer == UnitGetControl()");
     D2SkillStrc* pLocal1 = UNITS_GetUsedSkill(pArg1);
     int nLocal2;
     if (pLocal1 && sub_00000001409D54B0(pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp", 0x4D1) == nArg2 && (nLocal2 = SkillsGetItemId(pLocal1)) != -1)
@@ -2420,7 +2411,7 @@ static int SKILLS_StartClientSkill(void* pArg1, int nArg2, int nArg3, int nArg4,
     {
         int nLocal12 = SkillsGetLevel((UNIT*)pArg1, (Object_1409D5AE0*)pLocal6, 1, 0);
 #line 1466 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp"
-        D2_ASSERT_TEXT(nLocal12 == nArg4, "clientLevel == nLevel");
+        BC_ASSERT_TEXT(nLocal12 == nArg4, "clientLevel == nLevel");
         nArg4 = nLocal12;
     }
     else
@@ -2437,7 +2428,7 @@ static int SKILLS_StartClientSkill(void* pArg1, int nArg2, int nArg3, int nArg4,
             sub_00000001409D8A20(pArg1, nArg2, 0);
         }
 #line 1489 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp"
-        D2_ASSERT_TEXT_MESSAGE(SkillsGetLevel((UNIT*)pArg1, (Object_1409D5AE0*)pLocal6, 1, 1) == nArg4, "SkillsGetLevel(hUnit, hSkill, TRUE, true) == nLevel", "Setting the skill level received from server seems to have failed");
+        BC_ASSERT_MESSAGE(SkillsGetLevel((UNIT*)pArg1, (Object_1409D5AE0*)pLocal6, 1, 1) == nArg4, "SkillsGetLevel(hUnit, hSkill, TRUE, true) == nLevel", sub_00000001403EA630, "Setting the skill level received from server seems to have failed");
     }
     void* pLocal14 = UnitGetEnemy((UNIT*)pArg1);
     if (pLocal14 && !(pLocal2->anFlags[3] & ((int*)gdwBitMasks)[2]) && CUNIT_IsTargetBlocked((UNIT*)pArg1, (UNIT*)pLocal14, -1))

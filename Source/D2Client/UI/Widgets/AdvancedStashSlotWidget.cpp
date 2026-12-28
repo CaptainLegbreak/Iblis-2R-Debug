@@ -4,23 +4,15 @@
 // iblis: std:c++17
 #include <intrin.h>
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140727580(&site, message); }() && (__debugbreak(), 0))))
-#define BC_VERIFIED(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 
 struct Buffer;
 struct D2UIWidgetStrc;
@@ -67,7 +59,6 @@ struct Object_1415B00B0;
 struct Object_1415D8460_1;
 struct Object_142A47E70;
 struct TypeField;
-struct VerifySite;
 struct sub_00000001403C03E0_Pair;
 
 enum class Byte : unsigned char {};
@@ -376,15 +367,6 @@ struct TypeField
     int nIndex;                             // 0x24
     long long nExtra;                       // 0x28
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_00000001403C03E0_Pair
 {
     void* Make(void*);   // 0x00000001403C03E0
@@ -523,7 +505,7 @@ void sub_00000001408CAA20(AdvancedStashSlotWidget* pThis)
 void* sub_00000001408CABE0()
 {
 #line 15 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStashSlotWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("InventoryItemWidget")[0] == '\0' || sub_00000001415A73B0((void*)"InventoryItemWidget"), "(\"InventoryItemWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"InventoryItemWidget\")", "TypeDesc for base type '" "InventoryItemWidget" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("InventoryItemWidget")[0] == '\0' || sub_00000001415A73B0((void*)"InventoryItemWidget"), "(\"InventoryItemWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"InventoryItemWidget\")", "\"TypeDesc for base type '\" \"InventoryItemWidget\" \"' not found! Check the registration order?\"", sub_0000000140727580, "TypeDesc for base type '" "InventoryItemWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "itemCode", TYPE_NONE(3), 1496, nullptr, 40, -1, -1 },
         { "textBox", 4, 1560, TYPE_OF("TextBoxWidget"), 560, -1, -1 },
@@ -572,7 +554,7 @@ void sub_00000001408CAF40(AdvancedStashSlotWidget* pThis, void* pArg2, unsigned 
         break;
     default:
 #line 212 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStashSlotWidget.cpp"
-        D2_ASSERT(page);
+        BC_ASSERT(page);
     }
     SOUNDINST_PlaySound(sub_000000014064FEF0(pLocal1), nullptr, 0, 0, 0);
 }
@@ -591,14 +573,14 @@ void sub_00000001408CB050(Object_1408CBF00* pArg1, void* pArg2, unsigned char pa
         break;
     case Byte(255):
 #line 246 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStashSlotWidget.cpp"
-        D2_ASSERT(false);
+        BC_ASSERT(false);
         break;
     case Byte(3):
         sub_00000001405529C0((UNIT*)pLocal1, (UNIT*)pLocal2, 2, nArg4);
         break;
     default:
 #line 252 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStashSlotWidget.cpp"
-        D2_ASSERT(page);
+        BC_ASSERT(page);
     }
     SOUNDINST_PlaySound(sub_000000014064FEF0(pLocal1), nullptr, 0, 0, 0);
 }
@@ -621,27 +603,17 @@ bool sub_00000001408CB280(AdvancedStashSlotWidget* pThis, void* pArg2)
     return !pLocal1 || UnitGetClassEx((UNIT*)pLocal1, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStashSlotWidget.cpp"), 449) == UnitGetClassEx((UNIT*)(pThis->p600), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStashSlotWidget.cpp"), 449);
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403A5B70(&site, message); }() && (__debugbreak(), 0))))
 // 0x00000001408CB310
 int sub_00000001408CB310(Object_1408CB310* pArg1)
 {
 #line 151 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStashSlotWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(sub_000000014033EFC0(&pArg1->n5D8) <= (void*)4, "m_itemCode.size() <= 4", "item codes must be atleast 4 characters long");
+    BC_ASSERT_MESSAGE(sub_000000014033EFC0(&pArg1->n5D8) <= (void*)4, "m_itemCode.size() <= 4", sub_00000001403A5B70, "item codes must be atleast 4 characters long");
     int nLocal1;
     sub_00000001408CA430(c_str(&pArg1->n5D8), &nLocal1);
     int nLocal2 = nLocal1;
     unsigned char nLocal3 = GetGlobalInitParams()->n9CF;
     return DATATBLS_GetItemIdFromItemCode(nLocal3, nLocal2);
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140727580(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x00000001408CB3B0
 void sub_00000001408CB3B0(AdvancedStashSlotWidget* pThis, void* pArg2)
@@ -742,33 +714,33 @@ void* sub_00000001408CB6E0(AdvancedStashSlotWidget* pThis, void* pArg2, void* pA
     unsigned char nLocal6;
     Object_1408CB6E0_2 tLocal5;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal5, g_0000000145CB31EE, (unsigned long long)sub_0000000140335370(&nLocal6));
-    void* pLocal7 = StrGetStringByKey(StringView("newline"));
+    void* pLocal7 = StrGetStringByKey(blz::string_view("newline"));
     unsigned char nLocal8 = (unsigned char)sub_0000000140C6BB50((Object_140C6BB50*)pArg3);
     if (sub_0000000140550B90(pArg3))
     {
-        void* pLocal9 = StrGetStringByKey(StringView("InventoryItemTooltipKeyComboCtrlLC"));
-        sub_00000001404109E0(&tLocal1, StrGetStringByKey(StringView("InventoryItemTooltipAppenderMoveInventory")), pLocal9);
+        void* pLocal9 = StrGetStringByKey(blz::string_view("InventoryItemTooltipKeyComboCtrlLC"));
+        sub_00000001404109E0(&tLocal1, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderMoveInventory")), pLocal9);
         if (nLocal8 > 1)
         {
             unsigned char nLocal10 = sub_0000000140892660();
             unsigned char nLocal11 = ((Object_1408CB6E0_3*)sub_0000000140892460(&nLocal10, &nLocal8))->n00;
-            sub_000000014033DA40(&tLocal1, StrGetStringByKey(StringView("InventoryItemTooltipAppenderBulkMovePostfix")), nLocal11);
+            sub_000000014033DA40(&tLocal1, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderBulkMovePostfix")), nLocal11);
         }
     }
     if (sub_0000000140551010((UNIT*)pArg3))
     {
-        void* pLocal12 = StrGetStringByKey(StringView("InventoryItemTooltipKeyComboCtrlShiftLC"));
-        sub_00000001404109E0(&tLocal3, StrGetStringByKey(StringView("InventoryItemTooltipAppenderMoveCube")), pLocal12);
+        void* pLocal12 = StrGetStringByKey(blz::string_view("InventoryItemTooltipKeyComboCtrlShiftLC"));
+        sub_00000001404109E0(&tLocal3, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderMoveCube")), pLocal12);
         if (nLocal8 > 1)
         {
             unsigned char nLocal13 = sub_0000000140892660();
             unsigned char nLocal14 = ((Object_1408CB6E0_3*)sub_0000000140892460(&nLocal13, &nLocal8))->n00;
-            sub_000000014033DA40(&tLocal3, StrGetStringByKey(StringView("InventoryItemTooltipAppenderBulkMovePostfix")), nLocal14);
+            sub_000000014033DA40(&tLocal3, StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderBulkMovePostfix")), nLocal14);
         }
     }
     if (sub_0000000140551C50((UNIT*)pArg3))
     {
-        sub_0000000140387B90((LootFilterString*)(&tLocal5), StrGetStringByKey(StringView("InventoryItemTooltipAppenderEquip")));
+        sub_0000000140387B90((LootFilterString*)(&tLocal5), StrGetStringByKey(blz::string_view("InventoryItemTooltipAppenderEquip")));
     }
     unsigned char nLocal16;
     Object_1408CB6E0_4 tLocal15;
@@ -852,7 +824,7 @@ void* sub_00000001408CBE70(void* pArg1)
 {
     UNIT* player = UnitGetControl(UnitGetControlIndex());
 #line 135 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStashSlotWidget.cpp"
-    if (!BC_VERIFIED(player, "player"))
+    if (!BC_VERIFY(player))
         return nullptr;
     return sub_00000001407464E0() ? UnitGetAdvancedStashPrevSeasonProxy(player) : UnitGetAdvancedStashProxy(player);
 }

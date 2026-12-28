@@ -3,24 +3,11 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2UI/UISystem.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/UIPrivate.h"
 
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Class_1406BDCF0;
-struct D2AssertSite;
 struct Object_14041E4B0;
 struct Object_14041E630_1;
 struct Object_1406BD0A0;
@@ -40,7 +27,6 @@ struct Object_1406BDEC0;
 struct Object_1416D62F0_1;
 struct Size_1406BD0A0;
 struct Temp_1406BD0A0;
-struct VerifySite;
 
 
 #pragma pack(push, 1)
@@ -145,15 +131,6 @@ struct Temp_1406BD0A0
     int n00, n04, n08, n0C;             // 0x00
 };
 #pragma pack(pop)
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 extern int g_00000001499557E0;   // 0x00000001499557E0
 extern char g_000000014ABD0200[];   // 0x000000014ABD0200
@@ -252,7 +229,7 @@ bool sub_00000001406BD0A0(void* pArg1, Object_1406BD0A0_1* pArg2, Object_1406BD0
         tLocal18.f04 = 0.0f;
         pLocal19 = (void*)sub_000000014040F3F0((char*)sub_000000014107FCD0());
 #line 140 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\showitems_common.cpp"
-        if (BC_VERIFY_VALUE_WITH(pLocal19, "unitTransLayer", "\"No unit translation layer found for unit.\"", sub_000000014040C4B0, "No unit translation layer found for unit."))
+        if (BC_VERIFY_MESSAGE(pLocal19, "unitTransLayer", sub_000000014040C4B0, "No unit translation layer found for unit."))
         {
             if (sub_000000014113BD50(pLocal19, pArg1, &tLocal18, nArg6))
             {
@@ -281,7 +258,7 @@ bool sub_00000001406BD0A0(void* pArg1, Object_1406BD0A0_1* pArg2, Object_1406BD0
 void sub_00000001406BD5B0(void* pArg1, Object_1406BD5B0_2* pArg2, void* color)
 {
 #line 173 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\showitems_common.cpp"
-    D2_ASSERT_TEXT(color, "color");
+    BC_ASSERT(color);
     Object_1406BD5B0 tLocal1;
     tLocal1 = *(Object_1406BD5B0*)pArg1;
     sub_00000001406BD6D0((Object_1406BD6D0_2*)(&tLocal1));

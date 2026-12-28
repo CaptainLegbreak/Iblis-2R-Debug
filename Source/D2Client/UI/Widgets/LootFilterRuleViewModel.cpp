@@ -3,18 +3,10 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 
 struct Interface_143FB3E50;
 struct Interface_143FB3E50_1;
@@ -106,7 +98,6 @@ struct Object_143FBAB30_1;
 struct Object_143FC9150;
 struct Object_143FCB1C0;
 struct Object_143FCCAD0;
-struct VerifySite;
 struct sub_00000001406463F0_Object;
 struct sub_0000000143FBA830_Object;
 struct sub_0000000143FCA1F0_Arg;
@@ -624,15 +615,6 @@ struct Object_143FBAB30_1
     void* p10;                              // 0x10
     unsigned char n18;                      // 0x18
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000143FBA830_Object
 {
     char unk0x00[0x40];
@@ -674,11 +656,11 @@ void sub_0000000143FB9790(void* pArg1, Object_143FB9790* pArg2);
 void sub_0000000143FB36B0(Object_143FB36B0* pArg1, void* rule)
 {
 #line 29 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleViewModel.cpp"
-    D2_ASSERT_TEXT(rule, "rule");
+    BC_ASSERT(rule);
     pArg1->p00 = rule;
     ((Object_143FB3810*)pArg1)->sub_0000000143FB3810();
 #line 33 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleViewModel.cpp"
-    D2_ASSERT_TEXT(!sub_0000000143FBC830(&pArg1->n18), "!m_listData.empty()");
+    BC_ASSERT_TEXT(!sub_0000000143FBC830(&pArg1->n18), "!m_listData.empty()");
 }
 
 // 0x0000000143FB37C0
@@ -693,7 +675,7 @@ void sub_0000000143FB37C0(Object_143FB37C0* pArg1, unsigned char nArg2, void* pA
 void sub_0000000143FB3E50(Object_143FB3E50* pArg1)
 {
 #line 124 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleViewModel.cpp"
-    D2_ASSERT_TEXT(!sub_0000000143FBC830(&pArg1->n18), "!m_listData.empty()");
+    BC_ASSERT_TEXT(!sub_0000000143FBC830(&pArg1->n18), "!m_listData.empty()");
     void* pLocal1 = sub_0000000143FBA550(pArg1);
     sub_0000000143FBC7D0(pLocal1);
     sub_0000000143FBD7F0(pLocal1, (void*)(long long)DataTablesGetNumItemUICategories(((Object_143FB3E50_1*)GetGlobalInitParams())->n9CF));
@@ -807,7 +789,7 @@ void sub_0000000143FB4580(Object_143FB4580_1* pArg1, unsigned short nArg2, unsig
 {
     void* pLocal1 = sub_0000000143FB47B0(pArg1, nArg2);
 #line 249 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleViewModel.cpp"
-    if (!BC_VERIFY_VALUE(pLocal1, "listEntry"))
+    if (!BC_VERIFY_TEXT(pLocal1, "listEntry"))
     {
         return;
     }
@@ -887,7 +869,7 @@ void* sub_0000000143FB4990(Object_143FB4990* pArg1, int nArg2)
 void sub_0000000143FB49E0(Object_143FB49E0* pArg1, unsigned char nArg2, int nArg3)
 {
 #line 323 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleViewModel.cpp"
-    if (BC_VERIFY_VALUE(pArg1->p00, "m_rule"))
+    if (BC_VERIFY_TEXT(pArg1->p00, "m_rule"))
     {
         void* pLocal1 = pArg1->p00;
         sub_0000000140641280((Object_140641280*)pLocal1, nArg2, nArg3);
@@ -898,7 +880,7 @@ void sub_0000000143FB49E0(Object_143FB49E0* pArg1, unsigned char nArg2, int nArg
 void sub_0000000143FB4A60(Object_143FB4A60* pArg1, int nArg2)
 {
 #line 331 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleViewModel.cpp"
-    if (BC_VERIFY_VALUE(pArg1->p00, "m_rule"))
+    if (BC_VERIFY_TEXT(pArg1->p00, "m_rule"))
     {
         void* pLocal1 = pArg1->p00;
         sub_00000001406FA9C0(pLocal1, nArg2);

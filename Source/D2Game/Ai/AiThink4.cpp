@@ -4,17 +4,13 @@
 // iblis: std:c++17
 #include <cstring>
 #include <string.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnRand.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
 #include "D2Game/AiPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
@@ -1282,7 +1278,7 @@ void sub_0000000140EE7A50(void* pArg1, void* pArg2, int nArg3, int nArg4)
 {
     Object_140EE7A50* ptAi = (Object_140EE7A50*)pArg2;
 #line 5249 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp"
-    D2_ASSERT_TEXT(ptAi, "ptAi");
+    BC_ASSERT(ptAi);
     ptAi->n48 = nArg3;
     ptAi->n4C = nArg4;
 }
@@ -1557,7 +1553,7 @@ void D2GAME_AI_SpecialState12(D2GameStrc* pArg1, void* pArg2, Object_140EE8670_1
 UNIT* AIBAAL_GetTarget(D2GameStrc* pArg1, UNIT* pArg2, Object_140EE88D0_3* pArg3, Object_140EE88D0_2* pArg4, void* pArg5, void* pfnCull)
 {
 #line 992 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp"
-    D2_ASSERT_TEXT(pfnCull, "pfnCull");
+    BC_ASSERT(pfnCull);
     void* pLocal1 = UnitGetRoom(pArg2);
     void* pLocal2 = 0;
     int nLocal3 = 0;
@@ -1573,7 +1569,7 @@ UNIT* AIBAAL_GetTarget(D2GameStrc* pArg1, UNIT* pArg2, Object_140EE88D0_3* pArg3
         if (pLocal6)
         {
 #line 1021 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp"
-            D2_ASSERT_TEXT(!UnitGetType((UNIT*)pLocal6->p00), "UnitGetType(ptTargetNode->hUnit) == UNIT_PLAYER");
+            BC_ASSERT_TEXT(!UnitGetType((UNIT*)pLocal6->p00), "UnitGetType(ptTargetNode->hUnit) == UNIT_PLAYER");
             void* pLocal11 = pLocal6->p00;
             if (((int (*)(void*, void*))pfnCull)(pArg2, pLocal11))
             {
@@ -2282,7 +2278,7 @@ void AITHINK_Fn101_AssassinSentry(D2GameStrc* pArg1, UNIT* pArg2, Object_140EEB1
         return;
     void* hSkill = SKILLS_GetHighestLevelSkillFromUnitAndId(pArg2, nLocal4, 0);
 #line 2444 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp"
-    D2_ASSERT(hSkill);
+    BC_ASSERT(hSkill);
     if (!hSkill)
     {
         sub_0000000140CC97A0(pArg1, pArg2, 0, 0, 0);
@@ -2431,12 +2427,12 @@ void AITHINK_Fn104_DeathSentry(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF5820_
     int nLocal3 = pLocal1->an1C4[0];
     Object_1409D5AE0* hSkill = (Object_1409D5AE0*)SKILLS_GetHighestLevelSkillFromUnitAndId(pArg2, nLocal3, 0);
 #line 2655 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp"
-    D2_ASSERT(hSkill);
+    BC_ASSERT(hSkill);
     if (!hSkill)
         return;
     int nSkillLevel = SkillsGetLevel(pArg2, (D2SkillStrc*)hSkill, 1, 0);
 #line 2661 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp"
-    D2_ASSERT(nSkillLevel > 0);
+    BC_ASSERT(nSkillLevel > 0);
     if (nSkillLevel <= 0)
         return;
     int nLocal4;
@@ -4225,7 +4221,7 @@ int AIBAAL_GetTargetScore(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, D2AiCm
     if (ptCmd)
     {
 #line 524 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp"
-        D2_ASSERT(ptCmd->eCmd == CMD_HOME);
+        BC_ASSERT(ptCmd->eCmd == CMD_HOME);
         int nHomeDistance = sub_0000000140E901B0(hUnit, ptCmd->nX, ptCmd->nY);
         if (nHomeDistance > 85)
         {
@@ -4553,7 +4549,7 @@ int AIDIABLO_ChooseAction(D2AiControlStrc* ptAiControl, UNIT* hUnit, UNIT* hTarg
         if (hPortal && RoomGetLevelID((ROOM*)(UnitGetRoom(hPortal))) == 108)
         {
 #line 1476 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp"
-            D2_ASSERT(ptCmd != nullptr && ptCmd->eCmd == CMD_HOME);
+            BC_ASSERT(ptCmd != nullptr && ptCmd->eCmd == CMD_HOME);
             if (sub_00000001409A27E0(hPortal, ptCmd->nX, ptCmd->nY) < 85u)
                 bPortalNearHome = 1;
         }
@@ -4776,7 +4772,7 @@ int AITHINK_AssasinSentryHasLostTarget(D2GameStrc* pArg1, UNIT* pArg2, Object_14
         int nLocal3 = pArg3->p28->an1C4[0];
         D2SkillsTxt* ptSkill = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal3);
 #line 2393 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp"
-        D2_ASSERT(ptSkill);
+        BC_ASSERT(ptSkill);
         if (!ptSkill)
         {
             sub_0000000140CC97A0(pArg1, pArg2, 0, 0, 0);
@@ -5409,7 +5405,7 @@ int sub_0000000140EF7D30(void* pArg1, UNIT* pArg2)
 {
     ROOM* hRoom = UnitGetRoom(pArg2);
 #line 5358 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp"
-    D2_ASSERT(hRoom);
+    BC_ASSERT(hRoom);
     Object_140EF7D30 tLocal1;
     DUNGEON_GetRoomCoordinates(hRoom, &tLocal1);
     int nLocal2 = tLocal1.n00;
@@ -5460,7 +5456,7 @@ void AITHINK_AncientBarb1SkillHandler(D2GameStrc* pArg1, UNIT* pArg2, Object_140
         if (pLocal1->an1C4[0] <= 0)
             break;
 #line 5848 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp"
-        D2_ASSERT_TEXT(AiHasSkill(pArg2, pLocal1->an1C4[0]), "AiHasSkill(hUnit, ptStats->nSkills[0])");
+        BC_ASSERT_TEXT(AiHasSkill(pArg2, pLocal1->an1C4[0]), "AiHasSkill(hUnit, ptStats->nSkills[0])");
         if (!AiHasSkill(pArg2, pLocal1->an1C4[0]))
             break;
         if (nLocal8 >= pLocal1->an90[(unsigned long long)(unsigned int)nLocal2])
@@ -5576,7 +5572,7 @@ void AITHINK_AncientBarb3SkillHandler(D2GameStrc* pArg1, UNIT* pArg2, Object_140
     if (pLocal1->an1C4[0] > 0 && nLocal8 < pLocal1->an90[(unsigned long long)(unsigned int)nLocal2] && sub_0000000140491090(pLocal3, 100) < pLocal1->an96[(unsigned long long)(unsigned int)nLocal2])
     {
 #line 6045 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp"
-        D2_ASSERT_TEXT(AiHasSkill(pArg2, pLocal1->an1C4[0]), "AiHasSkill(hUnit, ptStats->nSkills[0])");
+        BC_ASSERT_TEXT(AiHasSkill(pArg2, pLocal1->an1C4[0]), "AiHasSkill(hUnit, ptStats->nSkills[0])");
         if (AiHasSkill(pArg2, pLocal1->an1C4[0]))
         {
             sub_0000000140CC9800(pArg1, pArg2, pLocal1->an1C4[0], pLocal6, 0, 0);
@@ -5627,7 +5623,7 @@ void AITHINK_BaalThroneSpawnMinions(UNIT* pArg1, int nArg2, Object_140EF8BF0_1**
     D2SkillStrc* hSkill = (D2SkillStrc*)SKILLS_GetHighestLevelSkillFromUnitAndId(pArg1, 286, 0);
     D2SkillStrc* pSkill = hSkill;
 #line 6135 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp"
-    D2_ASSERT(hSkill && pSkill);
+    BC_ASSERT(hSkill && pSkill);
     pSkill->n2C = nArg2;
     D2GameStrc* pLocal1 = SUNIT_GetGameFromUnit(pArg1);
     int nLocal2 = UnitGetGameY(pArg1) + 13;

@@ -2,14 +2,10 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 3 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/ItemsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2InventoryStrc;
 struct D2StatListStrc;
@@ -41,11 +37,11 @@ extern int g_0000000145CF5178[];   // 0x0000000145CF5178
 int sub_0000000140B2A730(UNIT* hUnit, UNIT* hItem, int nArg3, int nArg4)
 {
 #line 279 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemsMagic.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit)
         return 0;
 #line 284 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemsMagic.cpp"
-    D2_ASSERT(hItem && UnitGetType(hItem) == UNIT_ITEM);
+    BC_ASSERT(hItem && UnitGetType(hItem) == UNIT_ITEM);
     if (!hItem || UnitGetType(hItem) != 4)
         return 0;
     D2InventoryStrc* pLocal1 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemsMagic.cpp", 289);
@@ -128,7 +124,7 @@ int sub_0000000140B2AB00(UNIT* hUnit, UNIT* pArg2, int nArg3)
     if (nArg3 > 1)
         return 0;
 #line 174 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemsMagic.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit)
         return 0;
     if (!pArg2 || UnitGetType(pArg2) != 4)
@@ -145,7 +141,7 @@ int sub_0000000140B2AB00(UNIT* hUnit, UNIT* pArg2, int nArg3)
     int nLocal4 = pLocal3->n30;
     D2DataTablesStrc* pLocal5 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)hUnit));
 #line 199 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemsMagic.cpp"
-    D2_ASSERT_TEXT(nLocal4 >= 0 && (unsigned long long)(long long)nLocal4 < (unsigned long long)((void*)pLocal5->setsTbl.size()), "nSet >= 0 && size_t(nSet) < dataTable->setsTbl.size()");
+    BC_ASSERT_TEXT(nLocal4 >= 0 && (unsigned long long)(long long)nLocal4 < (unsigned long long)((void*)pLocal5->setsTbl.size()), "nSet >= 0 && size_t(nSet) < dataTable->setsTbl.size()");
     if (nLocal4 < 0 || (unsigned long long)(long long)nLocal4 >= (unsigned long long)((void*)pLocal5->setsTbl.size()))
         return 0;
     unsigned char nLocal6 = UnitGetGameVersion((UNIT const*)hUnit);
@@ -156,7 +152,7 @@ int sub_0000000140B2AB00(UNIT* hUnit, UNIT* pArg2, int nArg3)
     {
         nUnitState = g_0000000145CF5178[nLocal9];
 #line 214 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemsMagic.cpp"
-        D2_ASSERT(nUnitState);
+        BC_ASSERT(nUnitState);
         pLocal7 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, nUnitState);
         if (pLocal7)
         {

@@ -3,7 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/Quest.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Game.h"
 #include "D2R/Records.h"
 #include "D2Game/QuestsPrivate.h"
@@ -146,7 +146,7 @@ void ACT1Q1_SetRespecRewardGranted(D2GameStrc* pArg1, void* pArg2)
     if (!pQuestInfo)
     {
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q1.cpp"
-        D2_ASSERT(pQuestInfo != nullptr);
+        BC_ASSERT(pQuestInfo != nullptr);
         return;
     }
     pQuestInfo->bActive = 0;
@@ -350,7 +350,7 @@ void ACT1Q1_Callback08_MonsterKilled(D2QuestDataStrc* pArg1, Object_140F15410_1*
     if (!ptRegionStats)
     {
 #line 448 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q1.cpp"
-        D2_ASSERT(ptRegionStats != nullptr);
+        BC_ASSERT(ptRegionStats != nullptr);
         return;
     }
     pLocal2->n88 = ptRegionStats->n2CC - ptRegionStats->n2D0;

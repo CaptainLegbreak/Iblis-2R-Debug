@@ -2,21 +2,12 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 4 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014040C4B0(&site, message); }() && (__debugbreak(), 0))))
 
-struct D2AssertSite;
 struct D2UIWidgetStrc;
 struct Object_14038FF10;
 struct Object_14069E520;
@@ -160,7 +151,7 @@ void sub_0000000143F915A0(MessageLogPanel* pThis)
 {
     pThis->m_messageBox = sub_0000000143F921C0(pThis, (void*)"ListContainer");
 #line 17 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\MessageLogPanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pThis->m_messageBox, "m_messageBox", "Missing message list in message log panel");
+    BC_ASSERT_MESSAGE(pThis->m_messageBox, "m_messageBox", sub_000000014040C4B0, "Missing message list in message log panel");
     sub_00000001415B01F0(pThis);
 }
 

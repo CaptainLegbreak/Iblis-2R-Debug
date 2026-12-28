@@ -4,7 +4,7 @@
 // iblis: std:c++17
 #include "D2R/Records.h"
 #include "D2R/Quest.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/QuestsPrivate.h"
@@ -395,7 +395,7 @@ int ACT2Q6_OperateOrifice(D2QuestObjectArgStrc* pObjectParam)
     ITEMS_RemoveFromAllPlayers(pObjectParam->ptGame, hCursor);
     sub_0000000140E9F8B0(pObjectParam->ptGame, pObjectParam->hPlayer, pObjectParam->hObject);
 #line 1471 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q6.cpp"
-    D2_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);
+    BC_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);
     return 1;
 }
 
@@ -634,7 +634,7 @@ static int ACT2Q6_UnitIterate_SetLeaveTownFlag(D2GameStrc* pArg1, UNIT* pArg2, v
         if (!pQuestInfo)
         {
 #line 350 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q6.cpp"
-            D2_ASSERT(pQuestInfo != nullptr);
+            BC_ASSERT(pQuestInfo != nullptr);
             return 0;
         }
         unsigned char nLocal3 = 0;

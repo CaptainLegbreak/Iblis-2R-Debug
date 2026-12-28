@@ -4,14 +4,10 @@
 // iblis: std:c++17
 #include <string.h>
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "Fog/NarrowCast.h"
 #include "D2Common/DataTblsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Array_140B594A0;
 struct BinField;
@@ -258,7 +254,7 @@ void sub_0000000140B53F90(unsigned char nArg1, int nArg2)
 {
     Object_140B53F90* pLocal1 = (Object_140B53F90*)DataTablesGetInstance(nArg1);
 #line 762 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\HoradricCube.cpp"
-    D2_ASSERT_TEXT((void*)(long long)nArg2 < ((void*)((D2DataTablesStrc*)pLocal1)->cubeRecipes.size()), "size_t(nIndex) < dataTable->cubeRecipes.size()");
+    BC_ASSERT_TEXT((void*)(long long)nArg2 < ((void*)((D2DataTablesStrc*)pLocal1)->cubeRecipes.size()), "size_t(nIndex) < dataTable->cubeRecipes.size()");
     ((int)(long long)&((D2DataTablesStrc*)pLocal1)->cubeRecipes[nArg2]);
 }
 

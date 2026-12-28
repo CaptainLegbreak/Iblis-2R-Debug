@@ -3,20 +3,11 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "intrin.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/GamePrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140500B60(&site, message); }() && (__debugbreak(), 0))))
 
 struct Candidate;
-struct D2AssertSite;
 struct Float2;
 struct Interface_140736D20;
 struct Object_140388AC0_1;
@@ -1183,7 +1174,7 @@ bool sub_00000001407385D0(Object_1407385D0_1* pArg1, void* pArg2, Object_1407385
     }
     default:
 #line 317 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerCursorManager.cpp"
-        D2_ASSERT_TEXT_MESSAGE(false, "false", "Unknown CursorMode");
+        BC_ASSERT_MESSAGE(false, "false", sub_0000000140500B60, "Unknown CursorMode");
         return false;
         return false;
     }

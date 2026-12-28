@@ -5,17 +5,9 @@
 #include <stdarg.h>
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/CorePrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_ARGS(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
 
 struct Object_140356B90;
 struct Object_1404873C0;
@@ -90,7 +82,7 @@ void sub_00000001404871B0(unsigned int nArg1)
     if (sub_0000000140336690() && sub_000000014158F0F0())
         sub_0000000140FFCC00();
 #line 223 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\Video.cpp"
-    D2_ASSERT_TEXT(nArg1 < sub_0000000140488580(g_00000001499558E0), "uint(videoId) < bcCountOf(sgVideoList)");
+    BC_ASSERT_TEXT(nArg1 < sub_0000000140488580(g_00000001499558E0), "uint(videoId) < bcCountOf(sgVideoList)");
     sub_00000001404873C0(nArg1);
     Object_140356B90 tLocal1;
     void* pLocal2 = ((void*(*)(void*, D2UINameStrc, D2UINameStrc))sub_0000000140355A80)(&tLocal1, D2UINameStrc("ProgressionMessage", 18), D2UINameStrc("PlayVideo", 9));
@@ -204,7 +196,7 @@ void sub_00000001404873C0(int nArg1)
 void* sub_0000000140487BC0()
 {
 #line 252 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\Video.cpp"
-    D2_ASSERT_ARGS(!g_0000000145BF1C0C[0] || sub_00000001415A73B0((void*)"Widget"), "(\"Widget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Widget\")", "\"TypeDesc for base type '\" \"Widget\" \"' not found! Check the registration order?\"", sub_00000001404882F0, "TypeDesc for base type 'Widget' not found! Check the registration order?");
+    BC_ASSERT_WITH(!g_0000000145BF1C0C[0] || sub_00000001415A73B0((void*)"Widget"), "(\"Widget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Widget\")", "\"TypeDesc for base type '\" \"Widget\" \"' not found! Check the registration order?\"", sub_00000001404882F0, "TypeDesc for base type 'Widget' not found! Check the registration order?");
     static sub_0000000149D56C18_Static s_t149D56C18(g_0000000149D56BD8);
     return &s_t149D56C18;
 }

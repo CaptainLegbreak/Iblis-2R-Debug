@@ -7,7 +7,7 @@
 #include <initializer_list>
 #include <new>
 #include "stdarg.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
@@ -17,18 +17,6 @@
 #include "intrin.h"
 #include "D2Game/PlayerPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014034D340(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_ARGS(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
 
 struct Buffer;
 struct Class_14098BBE0;
@@ -2217,7 +2205,7 @@ int sub_0000000140BAA850(Object_140BBA320* pArg1, void* pArg2, void* pArg3)
                 int nLocal4 = UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x887);
                 D2ItemsTxt* ptStats = DataTables_GetItemsTxt(((Object_140BBA320_inAA850*)pArg1)->n106, nLocal4);
 #line 2185 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
-                D2_ASSERT(ptStats);
+                BC_ASSERT(ptStats);
                 void* pLocal5 = g_0000000145D0C7A0[(unsigned long long)nLocal3];
                 int nLocal6 = UnitGetIdEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x88D);
                 int nLocal7 = UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x88D);
@@ -2288,7 +2276,7 @@ int sub_0000000140BAACA0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
     void* pLocal11 = sub_0000000140BC4250(&tLocal1);
     bool removed = ((bool(*)(void*, void*, void*, void*, void*, void*, void*, unsigned char))ITEMMODE_MoveItems)(pArg2, nullptr, pLocal11, nullptr, pLocal10, nullptr, pLocal9, 1);
 #line 2258 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
-    D2_ASSERT(removed);
+    BC_ASSERT(removed);
     if (0)
         sub_0000000140BBFFF0(&removed);
     Object_140BC0770_inAACA0* pLocal12 = &tLocal2;
@@ -2509,7 +2497,7 @@ int sub_0000000140BAB440(D2GameStrc* pArg1, void* pArg2, void* pArg3)
     int nLocal17 = RoomGetLevelID((ROOM*)pLocal13);
     Object_140BAB440_1* ptMonsterStats = (Object_140BAB440_1*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nLocal1));
 #line 1101 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
-    D2_ASSERT_TEXT(ptMonsterStats, "ptMonsterStats");
+    BC_ASSERT(ptMonsterStats);
     int nLocal19 = ITEMS_GetItemLevelForNewItem((UNIT*)pLocal16, nLocal17);
     void* pLocal20 = sub_00000001437138D0(aLocal12, (void*)"w");
     if (!pLocal20)
@@ -2535,7 +2523,7 @@ int sub_0000000140BAB440(D2GameStrc* pArg1, void* pArg2, void* pArg3)
             unsigned char nLocal27 = pArg1->gameVersion;
             D2ItemsTxt* ptItemStats = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal27, nLocal26);
 #line 1146 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
-            D2_ASSERT_TEXT(ptItemStats, "ptItemStats");
+            BC_ASSERT(ptItemStats);
             if (!ptItemStats)
             {
                 continue;
@@ -2669,7 +2657,7 @@ int sub_0000000140BAC100(Object_140BAC100* pArg1, void* pArg2, void* pArg3)
 {
     Object_14068ADC0_1* affixes = (Object_14068ADC0_1*)sub_000000014095E160(pArg1->n106);
 #line 1489 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
-    D2_ASSERT(affixes);
+    BC_ASSERT(affixes);
     unsigned char nLocal1 = 0;
     int nLocal2 = 0;
     Object_14068ADC0_1* pLocal3 = affixes;
@@ -2707,7 +2695,7 @@ int sub_0000000140BAC2A0(D2GameStrc* pArg1, void* pArg2, void* pArg3)
     }
     Object_140BAC2A0_2* ptTableDesc = (Object_140BAC2A0_2*)sub_000000014095E160(pArg1->gameVersion);
 #line 1527 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
-    D2_ASSERT_TEXT(ptTableDesc, "ptTableDesc");
+    BC_ASSERT(ptTableDesc);
     Object_140BAC2A0_1 tLocal4;
     tLocal4.n18 = (long long)((char*)ptTableDesc->p20 - (char*)ptTableDesc->p18) / 140;
     unsigned long long nLocal5 = (long long)nLocal1;
@@ -2767,7 +2755,7 @@ int sub_0000000140BAC5C0(D2GameStrc* pArg1, void* pArg2, void* pArg3)
     }
     Object_140BAC5C0_1* ptTableDesc = (Object_140BAC5C0_1*)sub_000000014095E160(pArg1->gameVersion);
 #line 1588 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
-    D2_ASSERT_TEXT(ptTableDesc, "ptTableDesc");
+    BC_ASSERT(ptTableDesc);
     unsigned long long nLocal4 = (long long)((char*)((Object_140BAC5C0_2*)sub_000000014068A280(&ptTableDesc->n00) + (long long)sub_000000014068C090(ptTableDesc)) - (char*)ptTableDesc->p20) / 140;
     unsigned long long nLocal5 = (long long)nLocal1;
     for (; nLocal5 < nLocal4 && nLocal5 < (unsigned long long)(long long)nLocal2; ++nLocal5)
@@ -2825,7 +2813,7 @@ int sub_0000000140BAC910(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
     {
         D2ItemsTable* ptTableDesc = (D2ItemsTable*)((const D2ItemsTable*)DATATBLS_GetItemsTable(pArg1->gameVersion));
 #line 1681 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
-        D2_ASSERT(ptTableDesc);
+        BC_ASSERT(ptTableDesc);
         long long nLocal2 = (*(Object_140BAC910**)&ptTableDesc->p28) - (Object_140BAC910*)sub_00000001409994E0(&ptTableDesc->n00);
         Object_140BAC910_1* pLocal3 = (Object_140BAC910_1*)sub_00000001409994E0(&ptTableDesc->n00);
         unsigned long long nLocal4 = ((long long)(&pLocal3[(long long)sub_00000001409A1B90(ptTableDesc)]) - (long long)(*(Object_140BAC910**)&ptTableDesc->p28)) / 448;
@@ -2883,7 +2871,7 @@ int sub_0000000140BACC20(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
     {
         D2ItemsTable* ptTableDesc = (D2ItemsTable*)((const D2ItemsTable*)DATATBLS_GetItemsTable(pArg1->gameVersion));
 #line 1753 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
-        D2_ASSERT(ptTableDesc);
+        BC_ASSERT(ptTableDesc);
         long long nLocal2 = ptTableDesc->p18 - (Object_140BACC20*)sub_00000001409994E0(&ptTableDesc->n00);
         unsigned long long nLocal3 = (*(Object_140BACC20**)&ptTableDesc->p20) - ptTableDesc->p18;
         for (unsigned long long nLocal4 = 0; nLocal4 < nLocal3; ++nLocal4)
@@ -2936,7 +2924,7 @@ int sub_0000000140BACEE0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
     {
         D2ItemsTable* ptTableDesc = (D2ItemsTable*)((const D2ItemsTable*)DATATBLS_GetItemsTable(pArg1->gameVersion));
 #line 1812 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
-        D2_ASSERT(ptTableDesc);
+        BC_ASSERT(ptTableDesc);
         long long nLocal2 = ptTableDesc->p20 - (Object_140BACEE0*)sub_00000001409994E0(&ptTableDesc->n00);
         long long nLocal3 = ptTableDesc->p28 - ptTableDesc->p20;
         for (long long nLocal4 = 0; nLocal4 < nLocal3; ++nLocal4)
@@ -3777,7 +3765,7 @@ int PLRMSGCHEATS_CheatFreeze(D2GameStrc* pGame, UNIT* pPlayer, const char* szArg
     UNITS_GetCoords(pPlayer, &tCoords);
     UNIT* hItem = ITEMS_DropRandomItemNearCoordinates(pGame, UnitGetRoom(pPlayer), &tCoords, 0, nKind);
 #line 3767 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
-    D2_ASSERT(hItem);
+    BC_ASSERT(hItem);
     if (!g_00000001499C1FD0)
     {
         UNITS_SetFlag(hItem, 0x8000, 1);
@@ -4071,7 +4059,7 @@ static int sub_0000000140BAFD90(D2GameStrc* pArg1, void* pArg2, void* pArg3)
                                 nLocal3 = 100;
                             }
 #line 4070 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
-                            D2_ASSERT_TEXT(nLocal3 >= 0, "nQuantity >= 0");
+                            BC_ASSERT_TEXT(nLocal3 >= 0, "nQuantity >= 0");
                             if (ITEMSIsA((UNIT*)pLocal38, 4))
                             {
                                 StatsSetCurrentStat((UNIT*)pLocal38, 14, nLocal3);
@@ -4205,7 +4193,7 @@ int sub_0000000140BB1070(void* pArg1, UNIT* pArg2, void* pArg3)
 {
     D2InventoryStrc* hInventory = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x1145);
 #line 4422 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
-    D2_ASSERT(hInventory);
+    BC_ASSERT(hInventory);
     void* pLocal1 = ((void*(*)(void*))INVENTORY_GetFirstItem)(hInventory);
     while (pLocal1)
     {
@@ -5091,7 +5079,7 @@ int sub_0000000140BB3B50(D2GameStrc* pArg1, void* pArg2, unsigned long long nArg
         int nLocal21 = UnitGetIdEx((UNIT*)pLocal19, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0xB36);
         unsigned char removed = (unsigned char)ITEMMODE_MoveItems((UNIT*)pArg2, 0, (D2ItemPlaceStrc*)((D2ItemSpotStrc*)(&tLocal20)), 0, &nLocal21, 0, 1, 0);
 #line 2872 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
-        D2_ASSERT_TEXT(removed, "removed");
+        BC_ASSERT(removed);
         if (false)
         {
             sub_0000000140BBFFF0(&removed);
@@ -5139,7 +5127,7 @@ int sub_0000000140BB42B0(void* pArg1, UNIT* pArg2, void* pArg3)
 {
     D2InventoryStrc* hInventory = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x1158);
 #line 4441 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
-    D2_ASSERT(hInventory);
+    BC_ASSERT(hInventory);
     UNIT* pLocal1 = INVENTORY_GetFirstItem((D2InventoryStrc const*)hInventory);
     while (pLocal1)
     {
@@ -5149,7 +5137,7 @@ int sub_0000000140BB42B0(void* pArg1, UNIT* pArg2, void* pArg3)
             Object_140BB42B0 tLocal3;
             unsigned char nLocal4;
 #line 4451 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
-            D2_ASSERT_TEXT((nLocal4 = sub_00000001437A9AF0(&tLocal3)) && 0 != 1, "result && sizeof(fixupGuid) == sizeof(tGuid)");
+            BC_ASSERT_TEXT((nLocal4 = sub_00000001437A9AF0(&tLocal3)) && 0 != 1, "result && sizeof(fixupGuid) == sizeof(tGuid)");
             Object_140A40BB0 tLocal5;
             memcpy(&tLocal5, (const void*)(&tLocal3), 16);
             ((void(*)(UNIT*, Object_140A40BB0*))ItemSetGUID)(pLocal2, &tLocal5);
@@ -5772,7 +5760,7 @@ int sub_0000000140BB7A50_StashFill(D2GameStrc* ptGame, UNIT* hPlayer, const char
     ROOM* hRoom = ((ROOM*)GameGetActiveRoom(ptGame, UnitGetRoom(hPlayer), &tAt, &tDrop, true));
     D2ItemsTableStrc* ptTableDesc = DATATBLS_GetItemsTable((unsigned char)(*(GameVersion*)&ptGame->gameVersion));
 #line 6145 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
-    D2_ASSERT(ptTableDesc);
+    BC_ASSERT(ptTableDesc);
     int nFirst = (int)(ptTableDesc->ptArmor - ptTableDesc->tItems.data());
     int nArmors = (int)(ptTableDesc->ptMisc - ptTableDesc->ptArmor);
     int nPage = 4;
@@ -5901,7 +5889,7 @@ static void sub_0000000140BB8380(void* pArg1)
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     D2ItemsTxt* ptItemStats = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 4289 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
-    D2_ASSERT_TEXT(ptItemStats, "ptItemStats");
+    BC_ASSERT(ptItemStats);
     if (ITEMS_CheckIfStackable((UNIT*)pArg1))
     {
         int nLocal4 = ITEMS_GetMinStack((UNIT*)pArg1);
@@ -6460,7 +6448,7 @@ static int sub_0000000140BB9E20(unsigned char nArg1, Object_140BB9E20* pArg2)
                 {
                     int nLocal3;
 #line 1474 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
-                    D2_ASSERT_TEXT(DataTablesGetItemStatsByCode(nArg1, (unsigned int)(g_00000001499C2720[nLocal1].n04), &nLocal3), "DataTablesGetItemStatsByCode(ver, tDebugItemSearchTbl[i].dwCode, &nIndex)");
+                    BC_ASSERT_TEXT(DataTablesGetItemStatsByCode(nArg1, (unsigned int)(g_00000001499C2720[nLocal1].n04), &nLocal3), "DataTablesGetItemStatsByCode(ver, tDebugItemSearchTbl[i].dwCode, &nIndex)");
                     return nLocal3;
                 }
             }
@@ -6853,9 +6841,9 @@ void sub_0000000140BBF920(Object_140BBF920* pArg1, void* pArg2)
 void* sub_0000000140BBFBA0(Object_140BBFBA0* pArg1, void* pArg2, void* pArg3, int nArg4, unsigned char nArg5)
 {
 #line 264 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\Jobs.h"
-    D2_ASSERT_TEXT_MESSAGE(!sub_000000014033AD00(&pArg1->n00), "!m_shutdown", "Cannot enqueue a job before initializing the job system or while shutting down!");
+    BC_ASSERT_MESSAGE(!sub_000000014033AD00(&pArg1->n00), "!m_shutdown", sub_000000014034D340, "Cannot enqueue a job before initializing the job system or while shutting down!");
 #line 267 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\Jobs.h"
-    D2_ASSERT_ARGS(sub_0000000140356FE0(sub_0000000140357720(nArg5, 2)) || nArg4 == 0, "!(flags & JobMask::FileOperation) || pri == JobPriority::Normal", "\"FileOperation jobs may never be higher priority than normal or they may starve other critical work!\\n\" \"Ensure that all calls to EnqueueJob in code do not violate this rule!\"", sub_000000014034D470, "FileOperation jobs may never be higher priority than normal or they may starve other critical work!\nEnsure that all calls to EnqueueJob in code do not violate this rule!");
+    BC_ASSERT_WITH(sub_0000000140356FE0(sub_0000000140357720(nArg5, 2)) || nArg4 == 0, "!(flags & JobMask::FileOperation) || pri == JobPriority::Normal", "\"FileOperation jobs may never be higher priority than normal or they may starve other critical work!\\n\" \"Ensure that all calls to EnqueueJob in code do not violate this rule!\"", sub_000000014034D470, "FileOperation jobs may never be higher priority than normal or they may starve other critical work!\nEnsure that all calls to EnqueueJob in code do not violate this rule!");
     if (sub_0000000140357710(sub_0000000140357720(nArg5, 2)))
         nArg4 = 0;
     void* pLocal1 = sub_0000000141974F10((void*)72, (void*)8);

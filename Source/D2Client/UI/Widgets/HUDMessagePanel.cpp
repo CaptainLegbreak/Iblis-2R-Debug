@@ -4,19 +4,10 @@
 // iblis: std:c++17
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140608A10(&site, message); }() && (__debugbreak(), 0))))
 
-struct D2AssertSite;
 struct Interface_143F90AC0;
 struct Object_14040D610;
 struct Object_140895690;
@@ -238,7 +229,7 @@ void sub_0000000143F90740(HUDMessagePanel* pThis)
 {
     pThis->m_globalMessagesContainer = sub_0000000143F91210(pThis, (void*)"GlobalChatListContainer");
 #line 18 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HUDMessagePanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pThis->m_globalMessagesContainer, "m_globalMessagesContainer", "Missing global message list in HUD message panel");
+    BC_ASSERT_MESSAGE(pThis->m_globalMessagesContainer, "m_globalMessagesContainer", sub_0000000140608A10, "Missing global message list in HUD message panel");
     pThis->p170 = sub_0000000143F91210(pThis, (void*)"QuickChatListContainer");
     pThis->p178 = FindDescendant(pThis, "MessageBackground");
     if (!UISystem::GetRenderingToHD())

@@ -3,13 +3,9 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Common/CmnRand.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/PathPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Object_14090B9F0;
 struct Object_140B7BFE0;
@@ -541,7 +537,7 @@ static int PATH_IdaStar_ComputePathWithRooms(Object_140B7CAA0_1* pArg1, Object_1
     Object_140B7CAA0 tLocal3;
     Object_140B7CAA0_2* pLocal2 = (Object_140B7CAA0_2*)(&tLocal3);
 #line 373 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\IDAstar.cpp"
-    D2_ASSERT_TEXT((int)(pArg1->n08 * pArg1->n0C) <= 0xC350, "ptRoomCoords->nSizeGameX * ptRoomCoords->nSizeGameY <= MAXPROOM");
+    BC_ASSERT_TEXT((int)(pArg1->n08 * pArg1->n0C) <= 0xC350, "ptRoomCoords->nSizeGameX * ptRoomCoords->nSizeGameY <= MAXPROOM");
     memset(&pLocal2->nA8E4, 0, ((long long)(int)(pArg1->n08 + 6) << 2) * (long long)(int)(pArg1->n0C + 6));
     pLocal2->nA8CC = pArg1->n00;
     pLocal2->nA8CE = pArg1->n04;

@@ -3,7 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/Quest.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Game.h"
 #include "D2Game/QuestsPrivate.h"
 
@@ -235,7 +235,7 @@ static int ACT1Q2_UnitIterate_SetRewardPending(D2GameStrc* pArg1, UNIT* pArg2, v
     if (!pQuestInfo)
     {
 #line 274 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q2.cpp"
-        D2_ASSERT(pQuestInfo != nullptr);
+        BC_ASSERT(pQuestInfo != nullptr);
         return 0;
     }
     Object_140F163D0* pLocal2 = (Object_140F163D0*)(&pQuestInfo->tState);
@@ -252,7 +252,7 @@ static int ACT1Q2_UnitIterate_SetRewardPending(D2GameStrc* pArg1, UNIT* pArg2, v
         {
             ROOM* hPlayerRoom = UnitGetRoom(pArg2);
 #line 300 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q2.cpp"
-            D2_ASSERT(hPlayerRoom);
+            BC_ASSERT(hPlayerRoom);
             ROOM** pLocal6;
             unsigned int nLocal7;
             RoomGetClientRooms(hPlayerRoom, &pLocal6, (int*)(&nLocal7));

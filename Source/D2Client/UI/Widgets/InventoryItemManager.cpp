@@ -7,33 +7,16 @@
 #include "D2Common/CmnAccess.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2R/Records.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_00000001403A5B70((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
 
 struct Buffer;
 struct D2Array_14055DCB0;
 struct D2Array_14055DD10;
-struct D2AssertSite;
 struct D2InventoryStrc;
 struct D2ItemSpotStrc;
 struct D2UnitStrc;
@@ -290,8 +273,6 @@ struct PropertyStore;
 struct Room;
 struct S;
 struct Value_14055B140;
-struct VerifySite;
-struct VerifySiteMessage;
 struct sub_0000000140A6A0C0_Record;
 
 
@@ -1500,24 +1481,6 @@ struct S
     char _unk0xB89[0x27];
     char nBB0;                              // 0xBB0
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
-struct VerifySiteMessage
-{
-    const char* szFile;                     // 0x00
-    int nLine;                              // 0x08
-    const char* szMessage;                  // 0x10
-    const char* szTitle;                    // 0x18
-    const char* szExpression;               // 0x20
-    unsigned char nKind;                    // 0x28
-};
 struct sub_0000000140A6A0C0_Record
 {
     sub_0000000140A6A0C0_Record(short);   // 0x0000000140A6A0C0
@@ -1680,13 +1643,13 @@ int sub_000000014054D150(void* pArg1)
         {
             int nLocal5 = sub_00000001409F8A90((UNIT*)pLocal3);
 #line 297 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-            if (BC_VERIFY_VALUE_WITH(nLocal5 >= 0 && nLocal5 < 7, "beltType >= 0 && beltType < NUM_PANELBELTS", "\"Unknown belt type %s\"", sub_0000000140558090, "Unknown belt type %s", &nLocal5))
+            if (BC_VERIFY_WITH(nLocal5 >= 0 && nLocal5 < 7, "beltType >= 0 && beltType < NUM_PANELBELTS", "\"Unknown belt type %s\"", sub_0000000140558090, "Unknown belt type %s", &nLocal5))
             {
                 nLocal1 = ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal4, nLocal5);
             }
         }
 #line 302 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        D2_ASSERT_TEXT(nLocal1 <= 16, "numSlots <= MAX_INV_BELT_SLOTS");
+        BC_ASSERT_TEXT(nLocal1 <= 16, "numSlots <= MAX_INV_BELT_SLOTS");
     }
     return nLocal1;
 }
@@ -1719,10 +1682,10 @@ void* sub_000000014054D320(void* pArg1, int nArg2, unsigned char nArg3, int nArg
     {
         targetUnit = UnitGetFromId(nArg4, 0);
 #line 334 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        D2_ASSERT_TEXT(targetUnit, "targetUnit");
+        BC_ASSERT(targetUnit);
         targetInventory = ((void*(*)(UNIT*, void*, int))UnitGetInventoryEx)((UNIT*)targetUnit, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 335);
 #line 336 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        D2_ASSERT_TEXT(targetInventory, "targetInventory");
+        BC_ASSERT(targetInventory);
     }
     switch (sub_0000000140A70FE0(pLocal2, nArg2, pArg1, nArg3, 0))
     {
@@ -2646,7 +2609,7 @@ void sub_0000000140550480(void* pArg1, int nArg2)
                     void* pLocal32 = sub_00000001404AAC70((Object_1404AAC70*)pLocal30, (Object_1404AAC70_1*)sub_000000014055F7C0((Object_14055F7C0*)pLocal17));
                     unsigned char nLocal34;
                     void* pLocal33 = sub_0000000140335370(&nLocal34);
-                    void* pLocal37 = StrGetStringByKey(StringView("SharedStashCantUseItem"));
+                    void* pLocal37 = StrGetStringByKey(blz::string_view("SharedStashCantUseItem"));
                     Object_140550480_6 tLocal38;
                     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal38, pLocal37, (unsigned long long)pLocal33);
                     sub_00000001415BA7C0((Object_14055F7C0*)pLocal17, &tLocal38, 1, 0, (int*)pLocal32, pLocal29, pLocal26, pLocal23, pLocal20, 0);
@@ -2764,7 +2727,7 @@ void sub_0000000140550E50()
     void* pLocal16 = sub_00000001404AAC70((Object_1404AAC70*)pLocal14, (Object_1404AAC70_1*)sub_000000014055F7C0((Object_14055F7C0*)pLocal1));
     unsigned short nLocal18;
     void* pLocal17 = sub_0000000140335370(&nLocal18);
-    void* pLocal21 = StrGetStringByKey(StringView("SharedStashCantInsertItem"));
+    void* pLocal21 = StrGetStringByKey(blz::string_view("SharedStashCantInsertItem"));
     Object_140550E50_6 tLocal22;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal22, pLocal21, (unsigned long long)pLocal17);
     sub_00000001415BA7C0((Object_14055F7C0*)pLocal1, &tLocal22, 1, 0, (int*)pLocal16, pLocal13, pLocal10, pLocal7, pLocal4, 0);
@@ -3280,7 +3243,7 @@ void sub_0000000140552B90(UNIT* item, unsigned char nArg2)
     if (pLocal1)
     {
 #line 1808 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFIED_MESSAGE(item, "item", "An item must be given to pick up from a grid"))
+        if (BC_VERIFY_MESSAGE(item, "item", sub_00000001403A5B70, "An item must be given to pick up from a grid"))
         {
             if (!nArg2 || nArg2 == 2)
             {
@@ -3299,7 +3262,7 @@ void sub_0000000140552C60(void* pArg1, unsigned char nArg2, Object_140552C60_1* 
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
 #line 1826 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-    if (pLocal1 && BC_VERIFY_VALUE_WITH(pArg1, "item", "\"An item must be given to insert into a grid\"", sub_00000001405581D0, "An item must be given to insert into a grid"))
+    if (pLocal1 && BC_VERIFY_MESSAGE(pArg1, "item", sub_00000001405581D0, "An item must be given to insert into a grid"))
     {
         void* pLocal2 = ((void*(*)(UNIT*, void*, int))UnitGetInventoryEx)((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x724);
         ((bool(*)(UNIT*, D2InventoryStrc*, UNIT*, Object_140552C60_2))ClientTradeInsertItem)((UNIT*)pLocal1, (D2InventoryStrc*)pLocal2, (UNIT*)pArg1, By_52C60::sub_0000000140A6A120(nArg2, Object_140552C60{ (unsigned short)pArg3->n00, (unsigned short)pArg3->n04 }));
@@ -3319,12 +3282,12 @@ void sub_0000000140552D90(unsigned char nArg1, void* pArg2, void* pArg3, Object_
     {
         void* pLocal2 = ((void*(*)(UNIT*, void*, int))UnitGetInventoryEx)((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x734);
 #line 1846 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFY_VALUE_WITH(pArg3, "targetItem", "\"A target item must be given to swap a grid item\"", sub_0000000140558560, "A target item must be given to swap a grid item"))
+        if (BC_VERIFY_MESSAGE(pArg3, "targetItem", sub_0000000140558560, "A target item must be given to swap a grid item"))
         {
             sub_0000000140A6B520(pLocal2, (UNIT*)pArg3);
         }
 #line 1850 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFY_VALUE_WITH(pArg2, "sourceItem", "\"A source item must be given to swap a grid item\"", sub_0000000140558560, "A source item must be given to swap a grid item"))
+        if (BC_VERIFY_MESSAGE(pArg2, "sourceItem", sub_0000000140558560, "A source item must be given to swap a grid item"))
         {
             ((bool(*)(UNIT*, D2InventoryStrc*, UNIT*, Object_140552D90_2))ClientTradeInsertItem)((UNIT*)pLocal1, (D2InventoryStrc*)pLocal2, (UNIT*)pArg2, By_52D90::sub_0000000140A6A120(nArg1, Object_140552D90{ (unsigned short)pArg4->n00, (unsigned short)pArg4->n04 }));
         }
@@ -3342,7 +3305,7 @@ void sub_0000000140552EF0(UNIT* item)
     if (pLocal1)
     {
 #line 1866 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFIED_MESSAGE(item, "item", "An item must be given to pick up from a slot"))
+        if (BC_VERIFY_MESSAGE(item, "item", sub_00000001403A5B70, "An item must be given to pick up from a slot"))
         {
             void* pLocal2 = UnitGetInventoryEx(pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x74C);
             sub_0000000140A6B520(pLocal2, item);
@@ -3351,11 +3314,6 @@ void sub_0000000140552EF0(UNIT* item)
     }
 }
 
-#undef BC_VERIFIED_MESSAGE
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_00000001405581D0((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
 // 0x0000000140552F90
 void sub_0000000140552F90(UNIT* item, int nArg2)
 {
@@ -3363,7 +3321,7 @@ void sub_0000000140552F90(UNIT* item, int nArg2)
     if (pLocal1)
     {
 #line 1879 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFIED_MESSAGE(item, "item", "An item must be given to insert into a slot"))
+        if (BC_VERIFY_MESSAGE(item, "item", sub_00000001405581D0, "An item must be given to insert into a slot"))
         {
             D2InventoryStrc* pLocal2 = (D2InventoryStrc*)UnitGetInventoryEx(pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x759);
             Object_140A6A060 tLocal3;
@@ -3372,11 +3330,6 @@ void sub_0000000140552F90(UNIT* item, int nArg2)
         }
     }
 }
-#undef BC_VERIFIED_MESSAGE
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_00000001403A5B70((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
 
 // 0x0000000140553070
 void sub_0000000140553070(void* pArg1, void* pArg2, int nArg3)
@@ -3386,12 +3339,12 @@ void sub_0000000140553070(void* pArg1, void* pArg2, int nArg3)
     {
         void* pLocal2 = ((void*(*)(UNIT*, void*, int))UnitGetInventoryEx)((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x764);
 #line 1894 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFY_VALUE_WITH(pArg2, "targetItem", "\"A target item must be given to swap a slot item\"", sub_0000000140558560, "A target item must be given to swap a slot item"))
+        if (BC_VERIFY_MESSAGE(pArg2, "targetItem", sub_0000000140558560, "A target item must be given to swap a slot item"))
         {
             sub_0000000140A6B520(pLocal2, (UNIT*)pArg2);
         }
 #line 1898 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFY_VALUE_WITH(pArg1, "sourceItem", "\"A source item must be given to swap a slot item\"", sub_0000000140558560, "A source item must be given to swap a slot item"))
+        if (BC_VERIFY_MESSAGE(pArg1, "sourceItem", sub_0000000140558560, "A source item must be given to swap a slot item"))
         {
             Object_140553070_1 tLocal3;
             ((bool(*)(UNIT*, D2InventoryStrc*, UNIT*, Object_140553070))ClientTradeInsertItem)((UNIT*)pLocal1, (D2InventoryStrc*)pLocal2, (UNIT*)pArg1, *(Object_140553070*)((void*(*)(Object_140A6A060*, int))sub_0000000140A6A060)((Object_140A6A060*)(&tLocal3), nArg3));
@@ -3447,11 +3400,6 @@ void sub_00000001405531B0(UNIT* pArg1, UNIT* pArg2, UNIT* pArg3, UNIT* pArg4)
     sub_00000001404A9F60(pLocal9, (void*)-948060985116032494LL, &nLocal10);
 }
 
-#undef BC_VERIFIED_MESSAGE
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_0000000140558430((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
 // 0x0000000140553430
 void sub_0000000140553430(UNIT* item)
 {
@@ -3459,7 +3407,7 @@ void sub_0000000140553430(UNIT* item)
     if (pLocal1)
     {
 #line 1914 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFIED_MESSAGE(item, "item", "An item must be given to pick up from the belt"))
+        if (BC_VERIFY_MESSAGE(item, "item", sub_0000000140558430, "An item must be given to pick up from the belt"))
         {
             void* pLocal2 = UnitGetInventoryEx(pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x77C);
             sub_0000000140A6B520(pLocal2, item);
@@ -3467,18 +3415,13 @@ void sub_0000000140553430(UNIT* item)
         }
     }
 }
-#undef BC_VERIFIED_MESSAGE
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySiteMessage site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_00000001403A5B70((D2AssertSite*)&site, message); }() && (__debugbreak(), 0)))
 
 // 0x00000001405534D0
 void sub_00000001405534D0(void* pArg1, int nArg2)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
 #line 1927 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-    if (pLocal1 && BC_VERIFY_VALUE_WITH(pArg1, "item", "\"An item must be given to insert into the belt\"", sub_0000000140558300, "An item must be given to insert into the belt"))
+    if (pLocal1 && BC_VERIFY_MESSAGE(pArg1, "item", sub_0000000140558300, "An item must be given to insert into the belt"))
     {
         void* pLocal2 = ((void*(*)(UNIT*, void*, int))UnitGetInventoryEx)((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x789);
         Object_1405534D0_1 tLocal3;
@@ -3495,12 +3438,12 @@ void sub_00000001405535C0(void* pArg1, void* pArg2, int nArg3)
     {
         void* pLocal2 = UnitGetInventoryEx((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x794);
 #line 1942 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFY_VALUE_WITH(pArg2, "targetItem", "\"A target item must be given to swap a belt item\"", sub_0000000140558560, "A target item must be given to swap a belt item"))
+        if (BC_VERIFY_MESSAGE(pArg2, "targetItem", sub_0000000140558560, "A target item must be given to swap a belt item"))
         {
             sub_0000000140A6B520(pLocal2, (UNIT*)pArg2);
         }
 #line 1946 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFY_VALUE_WITH(pArg1, "sourceItem", "\"A source item must be given to swap a belt item\"", sub_0000000140558560, "A source item must be given to swap a belt item"))
+        if (BC_VERIFY_MESSAGE(pArg1, "sourceItem", sub_0000000140558560, "A source item must be given to swap a belt item"))
         {
             INVENTORY_PlaceItemInBeltSlot(pLocal2, (UNIT*)pArg1, nArg3);
             UNITS_ChangeAnimMode((UNIT*)pArg1, 2);
@@ -3516,7 +3459,7 @@ void sub_00000001405535C0(void* pArg1, void* pArg2, int nArg3)
 void sub_00000001405536D0(void* pArg1, void* pArg2)
 {
 #line 1961 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-    if (BC_VERIFY_VALUE_WITH(pArg2, "item", "\"An item must be given to move to the hand\"", sub_000000014040C4B0, "An item must be given to move to the hand"))
+    if (BC_VERIFY_MESSAGE(pArg2, "item", sub_000000014040C4B0, "An item must be given to move to the hand"))
     {
         Inventory_SetContainer((D2InventoryStrc*)pArg1, (UNIT*)pArg2);
         CURSOR_SetCursorItemState((UNIT*)INVENTORYGetHandItem((D2InventoryStrc*)pArg1));
@@ -3631,7 +3574,7 @@ void sub_0000000140553B70(UNIT* pArg1, void* pArg2, int nArg3)
 bool sub_0000000140553BE0(void* toRemove, void* pArg2, void* pArg3, D2ItemCellStrc* pArg4)
 {
 #line 1985 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-    D2_ASSERT_TEXT(toRemove, "toRemove");
+    BC_ASSERT(toRemove);
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
     Object_140553BE0 tLocal2;
     tLocal2.p20 = UnitGetInventoryEx((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x7C3);
@@ -4542,7 +4485,7 @@ void* sub_000000014055DDD0(Object_14055DDD0* pArg1, void* pArg2)
 void* sub_000000014055DF90(Object_14055DF90* pArg1)
 {
 #line 228 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\optional.h"
-    D2_ASSERT_TEXT(pArg1->n08, "m_init");
+    BC_ASSERT_TEXT(pArg1->n08, "m_init");
     void* pLocal1 = pArg1;
     return pLocal1;
 }
@@ -4551,7 +4494,7 @@ void* sub_000000014055DF90(Object_14055DF90* pArg1)
 void* sub_000000014055E0A0(Object_14055E0A0* pArg1)
 {
 #line 219 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\mem_unique_ptr.h"
-    D2_ASSERT_TEXT(pArg1->p18, "m_pointer");
+    BC_ASSERT_TEXT(pArg1->p18, "m_pointer");
     return pArg1->p18;
 }
 
@@ -4559,7 +4502,7 @@ void* sub_000000014055E0A0(Object_14055E0A0* pArg1)
 bool sub_000000014055E3F0(Object_14055E3F0* pArg1, ...)
 {
     void* pLocal1 = (void*)256;
-    return sub_0000000140334FE0((D2AssertSite*)g_0000000149966910, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
+    return sub_0000000140334FE0((bcErrorRecord*)g_0000000149966910, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
 }
 
 // 0x000000014055E810
@@ -4657,7 +4600,7 @@ bool sub_000000014055F850(void* pArg1, void* pArg2)
 void sub_000000014055F8F0(void* pArg1, void* pArg2)
 {
 #line 243 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\NoAllocFunction.h"
-    D2_ASSERT_TEXT(((Object_14055F8F0*)pArg1)->n10, "m_set");
+    BC_ASSERT_TEXT(((Object_14055F8F0*)pArg1)->n10, "m_set");
     Object_14055F8F0_1** pLocal1 = (Object_14055F8F0_1**)sub_000000014055F840(pArg1);
     ((*pLocal1)->p08)(pLocal1, sub_000000014055B0E0(&pArg2));
 }

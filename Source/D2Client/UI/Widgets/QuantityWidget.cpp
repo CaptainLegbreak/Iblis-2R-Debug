@@ -4,20 +4,12 @@
 // iblis: std:c++17
 #include <initializer_list>
 #include "D2R/Records.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001404882F0(&site, message); }() && (__debugbreak(), 0))))
 
 struct D2InventoryStrc;
 struct Object_14038FF10;
@@ -193,7 +185,7 @@ void sub_0000000143F72870(QuantityWidget* pThis)
             }
             int nLocal12 = ITEMS_GetQtyWarnCount((UNIT*)pLocal11);
 #line 69 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\QuantityWidget.cpp"
-            D2_ASSERT_TEXT(nLocal12 < 6, "dataWarningType < NUM_QUANTITYWARNINGS");
+            BC_ASSERT_TEXT(nLocal12 < 6, "dataWarningType < NUM_QUANTITYWARNINGS");
             if (!nLocal12)
             {
                 continue;
@@ -298,7 +290,7 @@ void sub_0000000143F72F20(QuantityWidget* pThis, Object_143F72F20* pArg2)
 void* sub_0000000143F73030()
 {
 #line 28 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\QuantityWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("Widget")[0] == '\0' || sub_00000001415A73B0((void*)"Widget"), "(\"Widget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Widget\")", "TypeDesc for base type '" "Widget" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("Widget")[0] == '\0' || sub_00000001415A73B0((void*)"Widget"), "(\"Widget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Widget\")", "\"TypeDesc for base type '\" \"Widget\" \"' not found! Check the registration order?\"", sub_00000001404882F0, "TypeDesc for base type '" "Widget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "spaceBetween", TYPE_NONE(0), 136, nullptr, 4, -1, -1 },
         { "amountsArrowsBolts", 4, 140, TYPE_OF("QuantityWarningAmounts"), 12, -1, -1 },
@@ -316,7 +308,7 @@ void* sub_0000000143F73030()
 int sub_0000000143F73460(Object_143F73460* pArg1)
 {
 #line 124 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\QuantityWidget.cpp"
-    D2_ASSERT_TEXT(pArg1->n00 < 5 && pArg1->n04 < 3, "itemType < ItemType::Count && urgency < Urgency::Count");
+    BC_ASSERT_TEXT(pArg1->n00 < 5 && pArg1->n04 < 3, "itemType < ItemType::Count && urgency < Urgency::Count");
     return pArg1->n00 * 3 + pArg1->n04;
 }
 

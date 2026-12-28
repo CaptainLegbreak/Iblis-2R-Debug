@@ -4,13 +4,9 @@
 // iblis: std:c++17
 #include <cstring>
 #include "D2UI/UISystem.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/UIPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct IAllocator_415AEB00;
 struct Object_140357790_1;
@@ -98,9 +94,9 @@ void* sub_000000014069F0A0(int nArg1, int nArg2, void* pfnCancel, void* pArg4, i
 {
     sub_000000014036ADF0();
 #line 38 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\dialog.cpp"
-    D2_ASSERT(pfnCancel);
+    BC_ASSERT(pfnCancel);
 #line 39 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\dialog.cpp"
-    D2_ASSERT(!sgpActiveDialog);
+    BC_ASSERT(!sgpActiveDialog);
     IAllocator_415AEB00* pLocal1 = ((IAllocator_415AEB00*)sub_00000001436E8960());
     void* pLocal2 = (*(Object_14069F0A0**)&pLocal1->pVtbl)->p08(pLocal1, 0x5D0, 16);
     memset(pLocal2, 0, 0x5D0);
@@ -157,7 +153,7 @@ void* sub_000000014069F320(void* pArg1, void* pArg2, int nArg3)
 void* sub_000000014069F3A0(void* hDialog)
 {
 #line 90 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\dialog.cpp"
-    D2_ASSERT(sgpActiveDialog == hDialog);
+    BC_ASSERT(sgpActiveDialog == hDialog);
     IAllocator_415AEB00* pLocal1 = ((IAllocator_415AEB00*)sub_00000001436E8960());
     void* pLocal3;
     pLocal1->pVtbl->p20(pLocal1, pLocal3 = sgpActiveDialog);
@@ -172,7 +168,7 @@ void sub_000000014069F460(void* pArg1, void* pArg2, int nArg3, int nArg4, long l
 {
     Object_14069F460* pLocal1 = (Object_14069F460*)pArg1;
 #line 106 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\dialog.cpp"
-    D2_ASSERT_TEXT(pLocal1->n1C < 10, "pDialog->NumLines < MAX_DIALOG_LINES");
+    BC_ASSERT_TEXT(pLocal1->n1C < 10, "pDialog->NumLines < MAX_DIALOG_LINES");
     int nLocal2 = pLocal1->n1C;
     ++pLocal1->n1C;
     *(int*)((char*)pLocal1 + (long long)nLocal2 * 144 + 168) = nArg4;

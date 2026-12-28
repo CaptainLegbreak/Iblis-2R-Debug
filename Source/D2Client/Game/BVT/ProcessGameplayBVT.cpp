@@ -4,18 +4,9 @@
 // iblis: std:c++17
 #include <initializer_list>
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/BVTPrivate.h"
 
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_ASSERT_SAY(expr, captures, text, message, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        __VA_ARGS__ }() && (__debugbreak(), 0)))
 
 struct Capture_140826C00;
 struct Duration_1408241A0;
@@ -312,9 +303,9 @@ void sub_00000001408276F0(Object_1408276F0* pArg1)
     sub_0000000140824A50(&pLocal1, (void*)"(", (int*)(&pArg1->n08));
     Object_1408276F0_1* pLocal2 = (Object_1408276F0_1*)sub_0000000140824AC0(&pArg1->n00, &pLocal1);
 #line 85 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameplayBVT.cpp"
-    BC_ASSERT_SAY((long long)g_0000000149E8E82C <= (long long)(&pLocal2->n01), (&c0 = *(char*)(&pLocal2)), "animationCount <= expectedCasts + 1", "\"Too many casts occurred: %d > %d + 1\"", return sub_0000000140824D80(&site, (void*)"Too many casts occurred: %d > %d + 1", &g_0000000149E8E82C, (&c0)););
+    BC_ASSERT_SAY((long long)g_0000000149E8E82C <= (long long)(&pLocal2->n01), (&c0 = *(char*)(&pLocal2)), "animationCount <= expectedCasts + 1", "\"Too many casts occurred: %d > %d + 1\"", return sub_0000000140824D80(&record, (void*)"Too many casts occurred: %d > %d + 1", &g_0000000149E8E82C, (&c0)););
 #line 86 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameplayBVT.cpp"
-    BC_ASSERT_SAY((long long)g_0000000149E8E82C >= (long long)pLocal2, (&c0 = *(char*)(&pLocal2)), "animationCount >= expectedCasts", "\"Too few casts occurred: %d < %d\"", return sub_0000000140824BF0(&site, (void*)"Too few casts occurred: %d < %d", &g_0000000149E8E82C, (&c0)););
+    BC_ASSERT_SAY((long long)g_0000000149E8E82C >= (long long)pLocal2, (&c0 = *(char*)(&pLocal2)), "animationCount >= expectedCasts", "\"Too few casts occurred: %d < %d\"", return sub_0000000140824BF0(&record, (void*)"Too few casts occurred: %d < %d", &g_0000000149E8E82C, (&c0)););
 }
 
 // 0x0000000140827810

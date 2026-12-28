@@ -1,6 +1,7 @@
 #pragma once
 // What the files of D2Client/Engine share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/Inlines.h"
@@ -18,7 +19,6 @@ struct Buffer;
 struct Cel;
 struct CelContext_1405374B0;
 struct CelFile;
-struct D2AssertSite;
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
 struct D2UIManagerStrc;
@@ -429,8 +429,8 @@ int sub_00000001403487C0();   // 0x00000001403487C0
 void* sub_0000000140348800();   // 0x0000000140348800
 void* sub_0000000140348910(void*);   // 0x0000000140348910
 void* sub_0000000140348A60(void*);   // 0x0000000140348A60
-bool sub_000000014034D340(D2AssertSite*, const char*, ...);   // 0x000000014034D340
-bool sub_000000014034D470(D2AssertSite*, const char*);   // 0x000000014034D470
+bool sub_000000014034D340(bcErrorRecord*, const char*, ...);   // 0x000000014034D340
+bool sub_000000014034D470(bcErrorRecord*, const char*);   // 0x000000014034D470
 void* sub_0000000140352180(void*);   // 0x0000000140352180
 void* sub_0000000140354380(void*, void*);   // 0x0000000140354380
 void* sub_00000001403555E0(void**, void**);   // 0x00000001403555E0
@@ -530,8 +530,8 @@ void* GetData(void*);   // 0x0000000140539C20
 int sub_0000000140539C40();   // 0x0000000140539C40
 void* sub_0000000140546300(void*, void*);   // 0x0000000140546300
 void sub_00000001405463F0(void*, void*);   // 0x00000001405463F0
-bool sub_0000000140546570(D2AssertSite*, const void*);   // 0x0000000140546570
-bool sub_0000000140546760(D2AssertSite*, void* const&);   // 0x0000000140546760
+bool sub_0000000140546570(bcErrorRecord*, const void*);   // 0x0000000140546570
+bool sub_0000000140546760(bcErrorRecord*, void* const&);   // 0x0000000140546760
 void* sub_0000000140546DB0(void*);   // 0x0000000140546DB0
 void sub_0000000140546E80(void*, int);   // 0x0000000140546E80
 void sub_0000000140547020();   // 0x0000000140547020
@@ -591,17 +591,17 @@ void* sub_000000014054BE60(void*, void*, void*, void*);   // 0x000000014054BE60
 void* sub_000000014054C320(void*);   // 0x000000014054C320
 void* sub_000000014054C360(void*, void*);   // 0x000000014054C360
 bool sub_000000014054C700();   // 0x000000014054C700
-bool sub_00000001405581D0(D2AssertSite*, const char*, ...);   // 0x00000001405581D0
-bool sub_0000000140558430(D2AssertSite*, const char*, ...);   // 0x0000000140558430
+bool sub_00000001405581D0(bcErrorRecord*, const char*, ...);   // 0x00000001405581D0
+bool sub_0000000140558430(bcErrorRecord*, const char*, ...);   // 0x0000000140558430
 void* sub_00000001405F0F40(UNIT*);   // 0x00000001405F0F40
 void* sub_00000001405F2E30(void*);   // 0x00000001405F2E30
 void sub_00000001405F2E90(void*, void*);   // 0x00000001405F2E90
 void GFXUTIL_CopyCompCode(void*, void*);   // 0x00000001405F2EF0
-bool sub_00000001405F78C0(D2AssertSite*, const char*, const void*);   // 0x00000001405F78C0
+bool sub_00000001405F78C0(bcErrorRecord*, const char*, const void*);   // 0x00000001405F78C0
 bool sub_00000001405F7A20(void*, void*, const void*);   // 0x00000001405F7A20
 void* sub_00000001405F7BD0(void*);   // 0x00000001405F7BD0
 void* sub_00000001405F7C00(void*, void*);   // 0x00000001405F7C00
-bool sub_00000001406088E0(D2AssertSite*, const char*, ...);   // 0x00000001406088E0
+bool sub_00000001406088E0(bcErrorRecord*, const char*, ...);   // 0x00000001406088E0
 float sub_000000014060BB40(void*, void*);   // 0x000000014060BB40
 void sub_000000014060C040(void*);   // 0x000000014060C040
 void* Handle_14068CC20(void*, void*);   // 0x000000014060C2C0
@@ -703,7 +703,7 @@ int sub_0000000141135660(int, int);   // 0x0000000141135660
 unsigned int GetUIScale();   // 0x0000000141416E20
 int sub_000000014154EAF0(void*);   // 0x000000014154EAF0
 bool sub_000000014155CF10();   // 0x000000014155CF10
-bool sub_0000000141564470(D2AssertSite*, void*const&);   // 0x0000000141564470
+bool sub_0000000141564470(bcErrorRecord*, void*const&);   // 0x0000000141564470
 void* sub_00000001415662E0(void*, int, unsigned char);   // 0x00000001415662E0
 void D2SoundSampleDestroy(void*);   // 0x00000001415666E0
 bool D2SoundSampleInit(void*, void*, unsigned char, unsigned char, int, unsigned char);   // 0x00000001415668A0

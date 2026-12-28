@@ -8,7 +8,7 @@
 #include "D2Common/CmnRand.h"
 #include "D2R/Game.h"
 #include "D2R/Records.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Game/UnitPrivate.h"
 
 
@@ -561,7 +561,7 @@ void* SUNITPROXY_GetNpcRecordFromClassId(void* pArg1, short mc, void* pArg3)
             ++*(int*)pArg3;
     }
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitProxy.cpp"
-    D2_ASSERT(mc != 0);
+    BC_ASSERT(mc != 0);
     return nullptr;
 }
 
@@ -583,7 +583,7 @@ static void sub_0000000140D7EA20(D2GameStrc* pArg1, Object_140D7EA20_1* pArg2, v
     if (offset >= 17)
     {
 #line 65 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitProxy.cpp"
-        D2_ASSERT(offset < MAX_NPC_INVENTORY);
+        BC_ASSERT(offset < MAX_NPC_INVENTORY);
         return;
     }
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion);

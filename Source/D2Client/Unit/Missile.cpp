@@ -7,13 +7,9 @@
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/UnitPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Class_14062B990_140491100;
 struct D2DrlgActStrc;
@@ -1961,7 +1957,7 @@ void MISSILE_CltDoMissile(UNIT* hUnit)
     fLocal6 /= (float)nLocal8;
     int nLocal9 = UnitGetIdEx(hUnit, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp"), 0x1EE5);
 #line 7910 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp"
-    D2_ASSERT(UnitGetType(hUnit) == UNIT_MISSILE);
+    BC_ASSERT(UnitGetType(hUnit) == UNIT_MISSILE);
     unsigned char nLocal10 = sub_00000001409F4340(hUnit) ? true : false;
     for (int nLocal11 = 0; nLocal11 < nLocal8; ++nLocal11)
     {
@@ -1978,7 +1974,7 @@ void MISSILE_CltDoMissile(UNIT* hUnit)
 void sub_000000014061C590(UNIT* ptUnit)
 {
 #line 7939 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp"
-    D2_ASSERT(UnitGetType(ptUnit) == UNIT_MISSILE);
+    BC_ASSERT(UnitGetType(ptUnit) == UNIT_MISSILE);
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)ptUnit);
     D2MissilesTxt* pLocal2 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal1, UnitGetClassEx(ptUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1F06)));
     if (!pLocal2 || pLocal2->n28 < 0 || pLocal2->n28 >= g_000000014997098C)
@@ -2155,7 +2151,7 @@ void sub_000000014061CD20(void* pArg1, float fArg2)
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2MissilesTxt* ptStats = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal1, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1FCD)));
 #line 8142 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp"
-    D2_ASSERT_TEXT(ptStats, "ptStats");
+    BC_ASSERT(ptStats);
     if (!ptStats)
     {
         return;

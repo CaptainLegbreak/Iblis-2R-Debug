@@ -5,24 +5,15 @@
 #include <cstring>
 #include "D2R/Quest.h"
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnRand.h"
 #include "D2R/Records.h"
 #include "D2Game/QuestsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFY(expr) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 
 struct D2Act1Quest4StateStrc;
 struct D2Act1Quest4Strc;
-struct D2AssertSite;
 struct D2EventClockStrc;
 struct D2EventQueueStrc;
 struct D2EventTimeStrc;
@@ -105,7 +96,6 @@ struct Quest;
 struct Room;
 struct Unit;
 struct Value_140F19B50;
-struct VerifySite;
 
 enum class Byte : unsigned char {};
 enum class D2Difficulty : unsigned char
@@ -737,15 +727,6 @@ struct Value_140F19B50
     Value_140F19B50(const Value_140F19B50&);
     unsigned char a00[2];
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 extern unsigned char g_0000000145D7AF63;   // 0x0000000145D7AF63
 // iblis: differs this file reads it as another type
@@ -975,7 +956,7 @@ void sub_0000000140F10050(D2GameStrc* pArg1, void* pArg2)
         return;
     }
 #line 724 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp"
-    D2_ASSERT(pQuestInfo);
+    BC_ASSERT(pQuestInfo);
 }
 
 // 0x0000000140F10110
@@ -1255,7 +1236,7 @@ int sub_0000000140F11570(Object_140F11570* pObjectParam)
     pLocal5->n47 = 1;
     pLocal5->n30 = ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pObjectParam->hObject, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp", 0x68B);
 #line 1677 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp"
-    D2_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);
+    BC_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);
     return 1;
 }
 
@@ -1289,7 +1270,7 @@ int ACT1Q4_OperateCainGibbet(D2QuestObjectArgStrc* pObjectParam)
     if (nPartyId != 0xFFFF)
         PARTY_IteratePartyMembers(pObjectParam->ptGame, nPartyId, (void*)((int(*)(void*, void*, void*))ACT1Q4_UnitIterate_SetPrimaryGoalDone), nullptr);
 #line 1474 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp"
-    D2_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);
+    BC_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);
     return 1;
 }
 
@@ -1428,7 +1409,7 @@ void sub_0000000140F13800(void* pArg1, void* pArg2)
         if (tLocal3.a03[nLocal5] >= 5)
         {
 #line 1709 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp"
-            D2_ASSERT_TEXT(tLocal3.a03[nLocal5] < 5, "Cmd.wOrder[idx] < 5");
+            BC_ASSERT_TEXT(tLocal3.a03[nLocal5] < 5, "Cmd.wOrder[idx] < 5");
             tLocal3.a03[nLocal5] = 0;
         }
     }
@@ -2158,7 +2139,7 @@ void ACT1Q4_SetMonolithOrder(D2QuestDataStrc* pQuestInfo)
     int aStones[] = { 17, 18, 19, 20, 21 };
     int nStones = 5;
 #line 1149 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp"
-    D2_ASSERT(pQuestInfo);
+    BC_ASSERT(pQuestInfo);
     int i;
     for (i = 0; i < nStones; ++i)
         pState->awOrder[i] = 0;

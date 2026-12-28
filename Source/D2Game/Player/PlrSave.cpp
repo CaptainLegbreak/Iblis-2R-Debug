@@ -6,7 +6,7 @@
 #include <stddef.h>
 #include <cstring>
 #include <string.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
@@ -15,31 +15,10 @@
 #include "D2R/ItemData.h"
 #include "D2Game/PlayerPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014037A990(&site, message); }() && (__debugbreak(), 0))))
-#define BC_VERIFIED(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 
 struct AffixArray;
 struct Allocator_1436E8960;
 struct Array_140BE0B40;
-struct D2AssertSite;
 struct D2ClientGlobalsStrc;
 struct D2InventoryStrc;
 struct D2ItemSpotStrc;
@@ -200,7 +179,6 @@ struct SetItemsTxt;
 struct StatEntry;
 struct StatList;
 struct UniqueItemsTxt;
-struct VerifySite;
 struct sub_0000000140A6AC50_Record;
 
 typedef struct D2GameStrc D2GameStrc;
@@ -1063,15 +1041,6 @@ struct UniqueItemsTxt
     char _unk0x00[0x22];
     unsigned short wNameStr;                // 0x22
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 extern char g_0000000145D0D7BF[];   // 0x0000000145D0D7BF
 extern char g_0000000145D0D803[];   // 0x0000000145D0D803
@@ -1123,7 +1092,7 @@ extern "C" int memcmp(const void*, const void*, unsigned long long);
 void GameSaveClients(void* ptGame, void* pArg2)
 {
 #line 2730 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     for (D2ClientStrc* pLocal1 = (D2ClientStrc*)sub_0000000140C83BB0(ptGame); pLocal1; pLocal1 = CLIENTS_GetNext(pLocal1))
     {
         UNIT* pLocal2 = ClientGetControlUnit(pLocal1, 0);
@@ -1141,7 +1110,7 @@ int sub_0000000140BCAED0(void* pArg1, void* pArg2, void* pArg3, void** pArg4)
     if (nLocal1 != 0)
         return nLocal1;
 #line 6339 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-    D2_ASSERT_TEXT(*pArg4, "*phUnit");
+    BC_ASSERT_TEXT(*pArg4, "*phUnit");
     if (!*pArg4)
         return 14;
     SKILLS_RefreshPassivesAndPetLimits((UNIT*)(*pArg4));
@@ -1156,7 +1125,7 @@ int sub_0000000140BCAF90(void* pArg1, void* pArg2, void** pArg3, void* pArg4, in
     if (nLocal1 != 0)
         return nLocal1;
 #line 6361 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-    D2_ASSERT_TEXT(*pArg3, "*phUnit");
+    BC_ASSERT_TEXT(*pArg3, "*phUnit");
     if (!*pArg3)
         return 14;
     SKILLS_RefreshPassivesAndPetLimits((UNIT*)(*pArg3));
@@ -1192,7 +1161,7 @@ int sub_0000000140BCB140(D2GameStrc* pArg1, void* pArg2, int nArg3, Object_140BC
     void* pLocal4 = PlrSave2_CreateHirelingUnit(pArg1, (UNIT*)pArg2, 0, 0, 1, 0, 0);
     pArg7->p00 = pLocal4;
 #line 5219 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-    if (!BC_VERIFY_VALUE_WITH(pLocal4, "sharedStashUnit", "\"Failed to create a shared stash proxy while loading\"", sub_00000001409395B0, "Failed to create a shared stash proxy while loading"))
+    if (!BC_VERIFY_MESSAGE(pLocal4, "sharedStashUnit", sub_00000001409395B0, "Failed to create a shared stash proxy while loading"))
     {
         return 27;
     }
@@ -2172,7 +2141,7 @@ int PLRSAVE_PlacePlayerItem(D2GameStrc* pArg1, void* pArg2, Object_140BD0490_1* 
             {
                 LogWrite("AdvancedStash", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 383, "Found non stackable item in stash itemClass=%d item=%p", nLocal2, pArg3->p00);
 #line 384 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-                D2_ASSERT_TEXT(false, "false");
+                BC_ASSERT(false);
                 sub_0000000140BE0F30((Object_140BE0F30_1*)(&tLocal1));
                 return 0;
             }
@@ -2748,7 +2717,7 @@ int sub_0000000140BD1AE0(void* pArg1, void* pArg2, void* pArg3, void* pArg4, int
     if (!nLocal1)
     {
 #line 1980 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-        D2_ASSERT_TEXT(!"Character has too many items", "!\"Character has too many items\"");
+        BC_ASSERT(!"Character has too many items");
         nLocal1 = nArg5;
         return -1;
     }
@@ -3202,7 +3171,7 @@ int PLRSAVE_WriteCorpseSection(void* pArg1, void* pArg2, Object_140BD3120* pArg3
         if ((unsigned long long)(long long)nArg4 < 12)
         {
 #line 2550 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-            D2_ASSERT_TEXT_MESSAGE(false, "0", "Out of memory in save buffer.\n");
+            BC_ASSERT_MESSAGE(false, "0", sub_000000014037A990, "Out of memory in save buffer.\n");
             exit(-1);
             return -1;
         }
@@ -3212,7 +3181,7 @@ int PLRSAVE_WriteCorpseSection(void* pArg1, void* pArg2, Object_140BD3120* pArg3
         nArg4 = (int)((long long)nArg4 - 12);
         int nLocal8 = PLRSAVE_WriteUnitItems(pArg1, (UNIT*)pLocal2, pArg3, nArg4, nArg5, 0);
 #line 2560 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-        D2_ASSERT_TEXT(nLocal8 > 0, "nLength > 0");
+        BC_ASSERT_TEXT(nLocal8 > 0, "nLength > 0");
         nLocal1 += nLocal8;
     }
     return nLocal1;
@@ -3267,9 +3236,9 @@ static void GameSaveClient(D2GameStrc* pArg1, void* pArg2, void* pArg3, void* pA
     sub_0000000140486560(&tLocal2, (void*)16384);
     int nLocal3 = PLAYERSAVEWrite(pArg1, pArg2, pArg3, sub_0000000140486430(&tLocal2), 0x4000, 0);
 #line 2682 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-    D2_ASSERT_TEXT(nLocal3 > 0, "nLength > 0");
+    BC_ASSERT_TEXT(nLocal3 > 0, "nLength > 0");
 #line 2685 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-    D2_ASSERT_TEXT(((*(E8*)&pArg1->gameVersion) != (E8)1 || !INVENTORYGetNumSharedStashProxies(UNITS_GetInventory((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0xA7D))), "!INVENTORYGetNumSharedStashProxies(UnitGetInventoryEx(hPlayer, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Player\\\\PlrSave.cpp\", 2685u))");
+    BC_ASSERT_TEXT(((*(E8*)&pArg1->gameVersion) != (E8)1 || !INVENTORYGetNumSharedStashProxies(UNITS_GetInventory((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0xA7D))), "!INVENTORYGetNumSharedStashProxies(UnitGetInventoryEx(hPlayer, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Player\\\\PlrSave.cpp\", 2685u))");
     ClientSetSaveData(nLocal1, (long long)sub_0000000140486430(&tLocal2), (long long)(&((Object_140BD35B0_2*)((long long)nLocal3))->n00), 1);
     if (sub_0000000140336860())
     {
@@ -3278,7 +3247,7 @@ static void GameSaveClient(D2GameStrc* pArg1, void* pArg2, void* pArg3, void* pA
         {
             void* pLocal5 = SUNIT_GetServerUnit(pArg1, 0, SharedInventoryGetProxyUnitId((int*)pLocal4));
 #line 2696 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-            D2_ASSERT_TEXT((!StatsGetState((UNIT*)pLocal5, 209) || IsFeatureAvailable((unsigned char)(*(E8*)&pArg1->gameVersion), 2)), "IsFeatureAvailable(ptGame->gameVersion, D2Feature::AdvancedSharedStash)");
+            BC_ASSERT_TEXT((!StatsGetState((UNIT*)pLocal5, 209) || IsFeatureAvailable((unsigned char)(*(E8*)&pArg1->gameVersion), 2)), "IsFeatureAvailable(ptGame->gameVersion, D2Feature::AdvancedSharedStash)");
             nLocal3 = PlrSave2_SerializeHireling(pArg1, pLocal5, (Object_140DC6ED0_2*)(sub_0000000140486430(&tLocal2)), 0);
             ClientSetSaveData(nLocal1, (long long)sub_0000000140486430(&tLocal2), (long long)(&((Object_140BD35B0_2*)((long long)nLocal3))->n00), 1);
         }
@@ -3849,7 +3818,7 @@ int PLRSAVE_ReadLegacyItems(D2GameStrc* ptGame, void* ptClient, unsigned short* 
     D2LegacyItemSeen atSeen[1024];
     D2LegacyItemSave tItem;
 #line 3602 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-    BC_VERIFIED(!"Old character format", "!\"Old character format\"");
+    BC_VERIFY(!"Old character format");
     if (*pwData != 0x4D4A)
         return 14;
     pwData = pwData + 1;
@@ -3864,7 +3833,7 @@ int PLRSAVE_ReadLegacyItems(D2GameStrc* ptGame, void* ptClient, unsigned short* 
     {
         memset(&tItem, 0, sizeof(tItem));
 #line 3643 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-            D2_ASSERT(dwVersion <= PLAYER_SAVE_PREVIOUS_VERSION19);
+            BC_ASSERT(dwVersion <= PLAYER_SAVE_PREVIOUS_VERSION19);
             if (*pwData != 0x4D4A)
                 return 14;
             pwData = pwData + 1;
@@ -3880,7 +3849,7 @@ int PLRSAVE_ReadLegacyItems(D2GameStrc* ptGame, void* ptClient, unsigned short* 
             {
                 memset(&tItem, 0, sizeof(tItem));
 #line 3668 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-            D2_ASSERT(dwVersion <= PLAYER_SAVE_PREVIOUS_VERSION19);
+            BC_ASSERT(dwVersion <= PLAYER_SAVE_PREVIOUS_VERSION19);
             if (*pwData != 0x4D4A)
                 return 14;
             pwData = pwData + 1;
@@ -3903,7 +3872,7 @@ int PLRSAVE_ReadLegacyItems(D2GameStrc* ptGame, void* ptClient, unsigned short* 
             {
                 memset(&tItem, 0, sizeof(tItem));
 #line 3697 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-            D2_ASSERT(dwVersion <= PLAYER_SAVE_PREVIOUS_VERSION19);
+            BC_ASSERT(dwVersion <= PLAYER_SAVE_PREVIOUS_VERSION19);
             if (*pwData != 0x4D4A)
                 return 14;
             pwData = pwData + 1;
@@ -3944,7 +3913,7 @@ int PLRSAVE_ReadLegacyItems(D2GameStrc* ptGame, void* ptClient, unsigned short* 
         {
             memset(&tItem, 0, sizeof(tItem));
 #line 3777 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-            D2_ASSERT(dwVersion <= PLAYER_SAVE_PREVIOUS_VERSION19);
+            BC_ASSERT(dwVersion <= PLAYER_SAVE_PREVIOUS_VERSION19);
             if (*pwData != 0x4D4A)
                 return 14;
             pwData = pwData + 1;
@@ -4076,7 +4045,7 @@ int sub_0000000140BD6700(Object_140BD6700* pArg1, void* pArg2, void* pArg3, unsi
                     sub_0000000140BE0700(aLocal4);
                 }
 #line 4001 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-                D2_ASSERT_TEXT(nLocal6 < 0x1000, "len < _Storm::Extent<typename _Storm::RemoveReference<decltype(szMessage)>::type>::value");
+                BC_ASSERT_TEXT(nLocal6 < 0x1000, "len < _Storm::Extent<typename _Storm::RemoveReference<decltype(szMessage)>::type>::value");
                 SStrPrintf((char*)(&aLocal4[nLocal6]), 0x1000 - nLocal6, "Item has no unique id!\n");
                 nLocal1 = 1;
                 nLocal3 = 0xFA4;
@@ -4942,7 +4911,7 @@ int sub_0000000140BD6700(Object_140BD6700* pArg1, void* pArg2, void* pArg3, unsi
     if (false || nLocal1 || ((unsigned long long(*)(const char*))SStrLen)((char const*)aLocal4) > 0 || nLocal2)
     {
 #line 4699 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-        D2_ASSERT_TEXT(pArg1 && ((unsigned long long(*)(const char*))SStrLen)((char const*)(&pArg1->n0A)) < 61, "ptGame != nullptr && SStrLen(ptGame->szGameName) < MAX_GAME_NAME_STORAGE_LEN");
+        BC_ASSERT_TEXT(pArg1 && ((unsigned long long(*)(const char*))SStrLen)((char const*)(&pArg1->n0A)) < 61, "ptGame != nullptr && SStrLen(ptGame->szGameName) < MAX_GAME_NAME_STORAGE_LEN");
         void* pLocal56 = ((void*(*)(void*, void*, void*, int))sub_0000000140BCBB20)(pArg1, pArg3, pArg2, 1);
         Object_140BD6700_10* pLocal57 = (Object_140BD6700_10*)sub_0000000140BCFCE0(pArg2);
         if (nLocal1)
@@ -4953,7 +4922,7 @@ int sub_0000000140BD6700(Object_140BD6700* pArg1, void* pArg2, void* pArg3, unsi
                 sub_0000000140BE0700(aLocal4);
             }
 #line 4707 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-            D2_ASSERT_TEXT(nLocal6 < 0x1000, "len < _Storm::Extent<typename _Storm::RemoveReference<decltype(szMessage)>::type>::value");
+            BC_ASSERT_TEXT(nLocal6 < 0x1000, "len < _Storm::Extent<typename _Storm::RemoveReference<decltype(szMessage)>::type>::value");
             SStrPrintf((char*)(&aLocal4[nLocal6]), 0x1000 - nLocal6, "Deleting bad item\n");
         }
         nLocal6 = ((unsigned long long(*)(const char*))SStrLen)((char const*)aLocal4);
@@ -4962,7 +4931,7 @@ int sub_0000000140BD6700(Object_140BD6700* pArg1, void* pArg2, void* pArg3, unsi
             sub_0000000140BE0700(aLocal4);
         }
 #line 4711 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-        D2_ASSERT_TEXT(nLocal6 < 0x1000, "len < _Storm::Extent<typename _Storm::RemoveReference<decltype(szMessage)>::type>::value");
+        BC_ASSERT_TEXT(nLocal6 < 0x1000, "len < _Storm::Extent<typename _Storm::RemoveReference<decltype(szMessage)>::type>::value");
         void* pLocal58;
         if (pLocal56)
         {
@@ -5679,7 +5648,7 @@ static int PLRSAVE_ReadLegacyMerc(D2GameStrc* pArg1, void* pArg2, Object_140BDA7
         {
             ptMercStats = (Object_140BDA730_6*)sub_0000000140A8CB10((unsigned char)(*(E8*)&pArg1->gameVersion), (*(E8*)&pArg1->gameVersion) != (E8)1, pLocal4->n0C, nLocal10);
 #line 5781 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-            D2_ASSERT_TEXT(ptMercStats, "ptMercStats");
+            BC_ASSERT(ptMercStats);
             int nLocal13 = nLocal10 + 1;
             if (nLocal13 > nLocal9)
             {
@@ -5694,7 +5663,7 @@ static int PLRSAVE_ReadLegacyMerc(D2GameStrc* pArg1, void* pArg2, Object_140BDA7
         }
         MONSTERAI_UpdateMercStatsAndSkills(pArg1, pArg2, pLocal8, nLocal10);
 #line 5798 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-        D2_ASSERT_TEXT(UNITS_GetInventory((UNIT*)pLocal8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x16A6), "UnitGetInventoryEx(hMerc, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Player\\\\PlrSave.cpp\", 5798u)");
+        BC_ASSERT_TEXT(UNITS_GetInventory((UNIT*)pLocal8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x16A6), "UnitGetInventoryEx(hMerc, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Player\\\\PlrSave.cpp\", 5798u)");
         if (nLocal5)
         {
             sub_00000001409F3A00((UNIT*)pLocal8, 0x10000, 1);
@@ -6046,7 +6015,7 @@ int PLRSAVE_ReadSaveData(void* pArg1, void* pArg2, void* pArg3, int nArg4, void*
 static int PLRSAVE_ReadSaveFromClient(void* pArg1, D2ClientStrc* pArg2, void** phUnit, void* pArg4, int nArg5, int nArg6)
 {
 #line 6293 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-    D2_ASSERT(phUnit);
+    BC_ASSERT(phUnit);
     *phUnit = nullptr;
     void* pLocal1 = ClientGetSaveSectionData(pArg2, nullptr);
     int nLocal2 = sub_0000000140C841C0(pArg2, nullptr);

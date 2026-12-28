@@ -2,29 +2,15 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 36 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "intrin.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_00000001406A2A40(&site, message); }() && (__debugbreak(), 0))))
 
 struct Buffer;
-struct D2AssertSite;
 struct D2ButtonWidgetStrc;
 struct D2UIWidgetStrc;
 struct Handler_1406013D0;
@@ -566,18 +552,18 @@ void sub_0000000143F2CF10(LootFilterRuleDetailsPanel* pThis)
     pThis->m_showRuleTypeBtn = sub_000000014074ADB0(pThis, (void*)"ShowBtn");
     pThis->m_hideRuleTypeBtn = sub_000000014074ADB0(pThis, (void*)"HideBtn");
 #line 39 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsPanel.cpp"
-    D2_ASSERT_TEXT(pThis->m_showRuleTypeBtn, "m_showRuleTypeBtn");
+    BC_ASSERT_TEXT(pThis->m_showRuleTypeBtn, "m_showRuleTypeBtn");
 #line 40 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsPanel.cpp"
-    D2_ASSERT_TEXT(pThis->m_hideRuleTypeBtn, "m_hideRuleTypeBtn");
+    BC_ASSERT_TEXT(pThis->m_hideRuleTypeBtn, "m_hideRuleTypeBtn");
     pThis->m_ruleNameTextBox = sub_000000014082CE60(pThis, (void*)"RuleNameInput");
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsPanel.cpp"
-    D2_ASSERT_TEXT(pThis->m_ruleNameTextBox, "m_ruleNameTextBox");
+    BC_ASSERT_TEXT(pThis->m_ruleNameTextBox, "m_ruleNameTextBox");
     pThis->m_backButton = sub_00000001406A2C30(pThis, (void*)"BackButton");
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsPanel.cpp"
-    D2_ASSERT_TEXT(pThis->m_backButton, "m_backButton");
+    BC_ASSERT_TEXT(pThis->m_backButton, "m_backButton");
     pThis->m_itemListTabs = sub_00000001406B5E40(pThis, (void*)"ItemListTabs");
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsPanel.cpp"
-    D2_ASSERT_TEXT(pThis->m_itemListTabs, "m_itemListTabs");
+    BC_ASSERT_TEXT(pThis->m_itemListTabs, "m_itemListTabs");
     if (!sub_0000000140336790())
     {
         sub_00000001415B6180(pThis);
@@ -667,7 +653,7 @@ void sub_0000000143F2D4B0(LootFilterRuleDetailsPanel* pThis)
             {
                 StringView_1406013D0 tLocal2;
                 unsigned char nLocal3;
-                ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal2, (void const*)StrGetStringByKey(StringView("LootFilterUndo")), (unsigned long long)sub_0000000140335370(&nLocal3));
+                ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal2, (void const*)StrGetStringByKey(blz::string_view("LootFilterUndo")), (unsigned long long)sub_0000000140335370(&nLocal3));
                 sub_00000001415DE3C0(pLocal1, 1, (StringView_1406013D0 const*)(&tLocal2));
                 ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal2));
                 pThis->n170 = 1;
@@ -694,7 +680,7 @@ void sub_0000000143F2D710(LootFilterRuleDetailsPanel* pThis, void* pArg2)
     {
         sub_0000000143F31AA0(&pThis->m_viewModel, sub_0000000143F30770(&pLocal1->n10));
 #line 172 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsPanel.cpp"
-        D2_ASSERT_TEXT(sub_0000000143F31BA0(&pThis->m_viewModel), "m_viewModel");
+        BC_ASSERT_TEXT(sub_0000000143F31BA0(&pThis->m_viewModel), "m_viewModel");
         sub_0000000143F2D9F0((Object_143F2D9F0*)pThis, ((Object_143F2D710_2*)sub_0000000143F31C10(&pThis->m_viewModel))->p00, !sub_0000000143F32980(sub_0000000143F31C10(&pThis->m_viewModel)) ? 0 : 1);
         if (pLocal1->n18 > -1)
         {
@@ -802,8 +788,8 @@ void sub_0000000143F2DED0(Object_143F2DED0* pArg1, int nArg2)
         unsigned short nLocal2 = sub_0000000143FB50D0((Object_143FB50D0*)pLocal1, nArg2);
         unsigned char nLocal4;
         Object_143F2DED0_1 tLocal3;
-        ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal3, !nArg2 ? StrGetStringByKey(StringView("LootFilterEquipment")) : StrGetStringByKey(StringView("LootFilterMiscItems")), (unsigned long long)sub_0000000140335370(&nLocal4));
-        sub_000000014033DA40(&tLocal3, StrGetStringByKey(StringView("LootFilterItemCount")), nLocal2);
+        ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal3, !nArg2 ? StrGetStringByKey(blz::string_view("LootFilterEquipment")) : StrGetStringByKey(blz::string_view("LootFilterMiscItems")), (unsigned long long)sub_0000000140335370(&nLocal4));
+        sub_000000014033DA40(&tLocal3, StrGetStringByKey(blz::string_view("LootFilterItemCount")), nLocal2);
         void* pLocal5 = pArg1->p3E0;
         sub_00000001415EB980((Object_1415EB980*)pLocal5, nArg2, &tLocal3);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal3));
@@ -957,16 +943,11 @@ void* sub_0000000143F2E570(void* pArg1, int nArg2)
     else
     {
 #line 410 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsPanel.cpp"
-        D2_ASSERT_MESSAGE(false, "Invalid Loot filter Panel");
+        BC_ASSERT_MESSAGE(false, "false", sub_00000001406A2A40, "Invalid Loot filter Panel");
         return g_00000001489C1305;
     }
 }
 
-#undef D2_ASSERT_MESSAGE
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_000000014037A990(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000143F2E710
 int sub_0000000143F2E710(LootFilterRuleDetailsPanel* pThis, void* pArg2)
 {
@@ -983,15 +964,10 @@ int sub_0000000143F2E710(LootFilterRuleDetailsPanel* pThis, void* pArg2)
     else
     {
 #line 423 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsPanel.cpp"
-        D2_ASSERT_MESSAGE(false, "Invalid Loot Filter Panel Name");
+        BC_ASSERT_MESSAGE(false, "false", sub_000000014037A990, "Invalid Loot Filter Panel Name");
         return 2;
     }
 }
-#undef D2_ASSERT_MESSAGE
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_00000001406A2A40(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x0000000143F2E810
 void* sub_0000000143F2E810(void* pArg1)
@@ -1210,7 +1186,7 @@ Object_143F328C0* sub_0000000143F328C0(void* pOwner, void* pFirst, void* pSecond
 int sub_0000000143F329F0(void* pArg1)
 {
 #line 91 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleViewModel.h"
-    D2_ASSERT_TEXT(*(void**)pArg1, "m_rule");
+    BC_ASSERT_TEXT(*(void**)pArg1, "m_rule");
     return sub_00000001406FA680(*(void**)pArg1);
 }
 

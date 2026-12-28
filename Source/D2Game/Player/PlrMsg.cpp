@@ -6,21 +6,13 @@
 #include <string.h>
 #include <new>
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
 #include "D2R/ItemData.h"
 #include "D2Game/PlayerPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001406088E0(&site, message); }() && (__debugbreak(), 0))))
 
 struct A16_tLocal43;
 struct Big_140CDC510;
@@ -23827,9 +23819,9 @@ int sub_0000000140CCAB50(D2GameStrc* pArg1, UNIT* pArg2, unsigned char* pArg3, i
     int nLocal3 = 0;
     unsigned char bCmd = *pArg3;
 #line 8501 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(bCmd < NUM_CCMDS);
+    BC_ASSERT(bCmd < NUM_CCMDS);
 #line 8502 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT(g_0000000145D32450[(unsigned long long)(unsigned int)bCmd], "sgcptIncomingMessageChart[bCmd].pfnProcess");
+    BC_ASSERT_TEXT(g_0000000145D32450[(unsigned long long)(unsigned int)bCmd], "sgcptIncomingMessageChart[bCmd].pfnProcess");
     switch (bCmd)
     {
     case 63:
@@ -23902,7 +23894,7 @@ void D2GAME_UpdateAttribute(UNIT* pUnit, int nStatId, int nValue, UNIT* pOwner, 
 {
     D2ClientStrc* hClient = UnitGetClient(pOwner);
 #line 422 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(hClient);
+    BC_ASSERT(hClient);
 
     if (pUnit == pOwner)
     {
@@ -23919,12 +23911,12 @@ void D2GAME_UpdateAttribute(UNIT* pUnit, int nStatId, int nValue, UNIT* pOwner, 
 int UnitSendPlayerDataUpdate(UNIT* hPlayer, UNIT* hClientUnit, int nArg3)
 {
 #line 530 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(hClientUnit && hPlayer);
+    BC_ASSERT(hClientUnit && hPlayer);
     if (!hClientUnit || !hPlayer)
         return 0;
     D2ClientStrc* hClient = UnitGetClient(hClientUnit);
 #line 536 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(hClient);
+    BC_ASSERT(hClient);
     if (!hClient)
         return 0;
     Object_140CCAF70* pLocal1 = (Object_140CCAF70*)ClientGetPlayerData(hClient);
@@ -24161,7 +24153,7 @@ int sub_0000000140CCBE50(void* pArg1, void* pArg2, void* pArg3, void* pArg4, voi
 int Handle_CCMD_USEITEM(Object_140CCBEC0_2* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
 {
 #line 5441 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 36, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 36, "len == sizeof(command)");
     Object_140CCBEC0 tLocal1;
     memcpy(&tLocal1, pArg3, nArg4);
     Object_140CCBEC0_1* pLocal2 = (Object_140CCBEC0_1*)sub_0000000140BA3EF0(&pArg1->n1AAB0);
@@ -24222,7 +24214,7 @@ void sub_0000000140CCC230(void* pArg1)
 void sub_0000000140CCC280(void* pArg1, UNIT* pArg2, UNIT* hDead)
 {
 #line 8589 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(UnitGetType(hDead) == UNIT_PLAYER);
+    BC_ASSERT(UnitGetType(hDead) == UNIT_PLAYER);
     if (pArg2 && UnitGetType(pArg2) == 1)
     {
         UNIT* pLocal1 = (UNIT*)AIGENERAL_GetMinionOwner(pArg2);
@@ -24358,7 +24350,7 @@ void sub_0000000140CCCAD0_SendMove(D2GameStrc* ptGame, UNIT* hUnit, D2ClientStrc
     {
         float* direction = sub_00000001409EAE10(ptPath);
 #line 302 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT(bcIsNormalized(direction));
+        BC_ASSERT(bcIsNormalized(direction));
         float fLength = sub_00000001409EAE70(ptPath);
         bool bRun = nMode == 3;
         unsigned short nAngle = sub_0000000140AE7010(direction, fLength, bRun);
@@ -25064,7 +25056,7 @@ static void* PLRMSG_SelectDualWieldSkill(UNIT* pArg1, D2SkillStrc* pArg2)
         {
             hSwapSkill = (D2SkillStrc*)((void*(*)(void*, int, int))sub_00000001409D4A50)(pArg1, 5, -1);
 #line 1664 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-            D2_ASSERT(hSwapSkill);
+            BC_ASSERT(hSwapSkill);
         }
     }
     return hSwapSkill;
@@ -25300,7 +25292,7 @@ static void sub_0000000140CCFEE0(UNIT* pArg1, void* hSkill)
     if (!pLocal1)
         return;
 #line 2012 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(hSkill);
+    BC_ASSERT(hSkill);
     int nLocal2 = sub_00000001409D54B0((D2SkillStrc*)hSkill, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x7DE);
     int nLocal3 = 0;
     int nLocal4 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x7E1);
@@ -25621,7 +25613,7 @@ void sub_0000000140CD0D80(void* pArg1, void* pArg2)
 int Handle_CCMD_DEBUGCHEAT(void* pArg1, void* pArg2, unsigned long long nArg3, int nArg4)
 {
 #line 2456 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((unsigned long long)(long long)nArg4 > 3, "len > __builtin_offsetof(CCmdStringPacked,buf)");
+    BC_ASSERT_TEXT((unsigned long long)(long long)nArg4 > 3, "len > __builtin_offsetof(CCmdStringPacked,buf)");
     nArg4 = (int)((long long)nArg4 - 3);
     nArg3 += 3;
     void* pLocal1 = (void*)nArg3;
@@ -25634,7 +25626,7 @@ int Handle_CCMD_DEBUGCHEAT(void* pArg1, void* pArg2, unsigned long long nArg3, i
     else
     {
 #line 2466 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT_TEXT(false, "0");
+        BC_ASSERT_TEXT(false, "0");
     }
     unsigned long long nLocal3 = (unsigned long long)sub_0000000143AB2EA0((void*)nArg3, (void*)(long long)nArg4);
     if (nLocal3 != (long long)nArg4)
@@ -25645,10 +25637,10 @@ int Handle_CCMD_DEBUGCHEAT(void* pArg1, void* pArg2, unsigned long long nArg3, i
     else
     {
 #line 2473 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT_TEXT(false, "0");
+        BC_ASSERT_TEXT(false, "0");
     }
 #line 2474 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT(nArg4 && nArg4 - 1 == ((Object_140CD0DC0*)nArg3)->n00, "len && len - 1 == *data");
+    BC_ASSERT_TEXT(nArg4 && nArg4 - 1 == ((Object_140CD0DC0*)nArg3)->n00, "len && len - 1 == *data");
     ++nArg3;
     --nArg4;
     if ((long long)nArg4 == 8)
@@ -25661,7 +25653,7 @@ int Handle_CCMD_DEBUGCHEAT(void* pArg1, void* pArg2, unsigned long long nArg3, i
         nArg4 = (int)((long long)nArg4 - 4);
     }
 #line 2493 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT(!nArg4, "!len");
+    BC_ASSERT_TEXT(!nArg4, "!len");
     sub_0000000140BBA980(pArg1, pArg2, pLocal1, g_0000000149E9D6F4);
     return 0;
 }
@@ -25670,7 +25662,7 @@ int Handle_CCMD_DEBUGCHEAT(void* pArg1, void* pArg2, unsigned long long nArg3, i
 int Handle_CCMD_OPERATE_WARP(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 2596 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 5, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 5, "len == sizeof(command)");
     Object_140CD10B0 tLocal1;
     memcpy(&tLocal1, pArg3, (long long)nArg4);
     if (sub_0000000140BE7DA0((D2GameStrc*)pArg1, (UNIT*)pArg2, 2, 0, 0))
@@ -25721,7 +25713,7 @@ int Handle_CCMD_OPERATE_WARP(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 int Handle_CCMD_OPERATE_OBJECT(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
 {
 #line 2630 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 13, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 13, "len == sizeof(command)");
     Object_140CD1340 tLocal1;
     memcpy(&tLocal1, pArg3, nArg4);
     UNIT* pLocal2 = (UNIT*)SUNIT_GetServerUnit(pArg1, 2, tLocal1.n01);
@@ -25785,7 +25777,7 @@ int Handle_CCMD_OPERATE_OBJECT(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int 
 int Handle_CCMD_LOOTCORPSE(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
 {
 #line 2676 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 9, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 9, "len == sizeof(command)");
     Object_140CD17F0 tLocal1;
     memcpy(&tLocal1, pArg3, nArg4);
     if (UnitIsDead(pArg2) || StatsGetState(pArg2, 54) || ((UNIT*(*)(void*))INVENTORYGetHandItem)(((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xA77)))
@@ -25880,7 +25872,7 @@ int Handle_CCMD_SWAPITEMSHAREDSTASH(D2GameStrc* ptGame, UNIT* hPlayer, const voi
 {
     D2CCmd_SWAPITEMSHAREDSTASH command;
 #line 2738 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int anItems[1] = { sub_0000000140CCD590(command.nItem) };
     int anStashItems[1] = { sub_0000000140CCD590(command.nStashItem) };
@@ -25960,7 +25952,7 @@ int Handle_CCMD_SWAPITEMSHAREDSTASH(D2GameStrc* ptGame, UNIT* hPlayer, const voi
 int Handle_CCMD_OPERATEITEM(void* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
 {
 #line 2852 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 17, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 17, "len == sizeof(command)");
     Object_140CD2940 tLocal1;
     memcpy(&tLocal1, pArg3, nArg4);
     void** pLocal2 = nullptr;
@@ -26006,7 +25998,7 @@ int Handle_CCMD_OPERATEITEMTOCUBE(D2GameStrc* ptGame, UNIT* hPlayer, const void*
 {
     D2CCmd_OPERATEITEMTOCUBE command;
 #line 2887 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     ROOM** ahRooms = nullptr;
     unsigned int nRooms = 0;
@@ -26061,7 +26053,7 @@ int Handle_CCMD_DROPITEMGROUND(D2GameStrc* ptGame, UNIT* hPlayer, const void* pD
 {
     D2CCmd_DROPITEMGROUND command;
 #line 2945 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     D2ItemPlaceStrc tFrom;
     int anItems[1] = { command.nItem };
@@ -26093,7 +26085,7 @@ int Handle_CCMD_BODYORGRIDTOGROUND(D2GameStrc* ptGame, UNIT* player, const void*
 {
     D2CCmd_BODYORGRIDTOGROUND command;
 #line 2980 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int nPage = sub_0000000140CCD530(command.nPage);
     D2ItemPlaceStrc tFrom = nPage == 255 ? By_D3440::sub_0000000140A6A060(sub_0000000140CCD560(command.nPlace)) : D2ItemPlaceStrc(nPage, ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace));
@@ -26111,7 +26103,7 @@ int Handle_CCMD_BODYORGRIDTOGROUND(D2GameStrc* ptGame, UNIT* player, const void*
                 break;
             case 2:
 #line 3001 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-                D2_ASSERT(false);
+                BC_ASSERT(false);
                 break;
             case 1:
                 return ((int(*)(const D2Error1_BODYORGRIDTOGROUND&))sub_0000000140D72000)(D2Error1_BODYORGRIDTOGROUND(ptGame, player, command));
@@ -26139,7 +26131,7 @@ int Handle_CCMD_BODYORGRIDTOGROUND(D2GameStrc* ptGame, UNIT* player, const void*
     else
     {
 #line 3031 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT(player == sourceUnit);
+        BC_ASSERT(player == sourceUnit);
         ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(ptGame, player, hItem, 1, 16, 4, 255, tFrom.nBodyLoc, D2ItemCellStrc());
         sub_0000000140C7D2F0(UnitGetClient(player), player);
     }
@@ -26166,7 +26158,7 @@ int Handle_CCMD_BODYORGRIDTOGROUND(D2GameStrc* ptGame, UNIT* player, const void*
 int Handle_CCMD_INSERTITEMINVGRID(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 3063 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 17, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 17, "len == sizeof(command)");
     Object_140CD3A80 tLocal1;
     memcpy(&tLocal1, pArg3, (long long)nArg4);
     int aLocal2[1];
@@ -26205,7 +26197,7 @@ int sub_0000000140CD3C80_StackInStash(D2GameStrc* ptGame, UNIT* hPlayer, int nIt
     if (!sub_0000000140C6BFE0(hItem))
     {
 #line 3108 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT(false);
+        BC_ASSERT(false);
         return ((int(*)(const D2KindError&))sub_0000000140D1EAF0)(D2KindError(ptGame, hPlayer, nItemId, nUnitId));
     }
 #line 3112 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
@@ -26246,7 +26238,7 @@ int sub_0000000140CD3C80_StackInStash(D2GameStrc* ptGame, UNIT* hPlayer, int nIt
     {
         bool success = sub_0000000140C6BD10(hStash, hItem);
 #line 3165 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT(success);
+        BC_ASSERT(success);
         if (!success)
             return ((int(*)(const D2AddError&))sub_0000000140D35160)(D2AddError(ptGame, hPlayer, hSource, nItemId, nUnitId));
     }
@@ -26257,7 +26249,7 @@ int sub_0000000140CD3C80_StackInStash(D2GameStrc* ptGame, UNIT* hPlayer, int nIt
         if (false)
             sub_0000000140BBFFF0(&success);
 #line 3177 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT(success);
+        BC_ASSERT(success);
         return ((int(*)(const D2GetError&))sub_0000000140D56010)(D2GetError(ptGame, hPlayer, nItemId, nUnitId));
     }
     if (bStacked)
@@ -26288,7 +26280,7 @@ int sub_0000000140CD4390_TakeFromStack(D2GameStrc* ptGame, UNIT* hPlayer, int nI
     D2TakeTo nWhere = (D2TakeTo)nTo;
     bool itemExistsInStash = sub_0000000140C6BCC0(hStash, itemClass);
 #line 3218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(itemExistsInStash);
+    BC_ASSERT(itemExistsInStash);
     if (!itemExistsInStash)
         return ((int(*)(const D2ItemError_TakeFromStack&))sub_0000000140D37FF0)(D2ItemError_TakeFromStack(ptGame, hPlayer, nItemId, nUnitId));
     if (!sub_0000000140C6BF30(hStash, itemClass))
@@ -26296,14 +26288,14 @@ int sub_0000000140CD4390_TakeFromStack(D2GameStrc* ptGame, UNIT* hPlayer, int nI
     D2GameStrc* ptUnitGame = SUNIT_GetGameFromUnit(hPlayer);
     UNIT* clonedItem = D2GAME_CreateItemUnit(hPlayer, itemClass, ptUnitGame, 4, 2, 1, 1, 1, 0, 0, 0);
 #line 3231 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(clonedItem);
+    BC_ASSERT(clonedItem);
     if (!clonedItem)
     {
         sub_0000000140C6BE50(hStash, itemClass);
         return ((int(*)(const D2CloneError&))sub_0000000140D2AC70)(D2CloneError(ptGame, hPlayer, nItemId, nUnitId));
     }
 #line 3238 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(itemClass == UnitGetClassEx(clonedItem, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 3238u));
+    BC_ASSERT(itemClass == UnitGetClassEx(clonedItem, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 3238u));
 #line 3239 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     if (itemClass != UnitGetClassEx(clonedItem, __FILE__, __LINE__))
     {
@@ -26429,7 +26421,7 @@ int sub_0000000140CD4CF0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
             D2GameStrc* pLocal13 = SUNIT_GetGameFromUnit(pArg2);
             targetItem = (UNIT*)((void*(*)(UNIT*, int, D2GameStrc*, int, int, int, int, int, int, int, int))D2GAME_CreateItemUnit)(pArg2, nLocal11, pLocal13, 0, 2, 1, 1, 1, 0, 0, 0);
 #line 3398 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-            D2_ASSERT(targetItem);
+            BC_ASSERT(targetItem);
             if (!targetItem)
             {
                 Object_140CD4CF0_5 tLocal14;
@@ -26453,7 +26445,7 @@ int sub_0000000140CD4CF0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         ItemData* sourceItemData = ItemGetData(pLocal10);
         ItemData* destItemData = ItemGetData(targetItem);
 #line 3416 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT(sourceItemData && destItemData);
+        BC_ASSERT(sourceItemData && destItemData);
         sub_0000000140CFD410(&tLocal6, &pLocal10, &pLocal2, &sourceItemData->nA4);
         if (!nLocal12)
             sub_0000000140CFD410(&tLocal6, &targetItem, &pLocal1, &destItemData->nA4);
@@ -26502,7 +26494,7 @@ int sub_0000000140CD4CF0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 void Handle_CCMD_ADVANCEDSTASHITEMCMD(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 3487 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 25, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 25, "len == sizeof(command)");
     Object_140CD5420 tLocal1;
     memcpy(&tLocal1, pArg3, (long long)nArg4);
     void* pLocal2 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 0, tLocal1.n09);
@@ -26551,7 +26543,7 @@ void Handle_CCMD_ADVANCEDSTASHITEMCMD(void* pArg1, void* pArg2, void* pArg3, int
 int Handle_CCMD_INSERTSHAREDSTASHITEM(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 3535 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 13, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 13, "len == sizeof(command)");
     Object_140CD5730 tLocal1;
     memcpy(&tLocal1, pArg3, (long long)nArg4);
     void* pLocal2 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 0, tLocal1.n05);
@@ -26590,7 +26582,7 @@ int Handle_CCMD_INSERTSHAREDSTASHITEM(void* pArg1, void* pArg2, void* pArg3, int
             sub_0000000140BBFFF0(&success);
         }
 #line 3563 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT_TEXT(success, "success");
+        BC_ASSERT(success);
         Object_140CD5730_7 tLocal13;
         return sub_0000000140D71830((Object_140D71830_2*)sub_0000000140D09EF0(&tLocal13, &pArg1, &pArg2, &tLocal1));
     }
@@ -26609,7 +26601,7 @@ int Handle_CCMD_INSERTSHAREDSTASHITEM(void* pArg1, void* pArg2, void* pArg3, int
 int Handle_CCMD_REMOVESHAREDSTASHITEM(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 3583 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 13, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 13, "len == sizeof(command)");
     Object_140CD5B30 tLocal1;
     memcpy(&tLocal1, pArg3, (long long)nArg4);
     void* pLocal2 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 0, tLocal1.n05);
@@ -26645,7 +26637,7 @@ int Handle_CCMD_REMOVESHAREDSTASHITEM(void* pArg1, void* pArg2, void* pArg3, int
             sub_0000000140BBFFF0(&success);
         }
 #line 3610 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT_TEXT(success, "success");
+        BC_ASSERT(success);
         Object_140CD5B30_6 tLocal12;
         return sub_0000000140D107B0((Object_140D107B0_2*)sub_0000000140CFECA0(&tLocal12, &pArg1, &pArg2, &tLocal1));
     }
@@ -26664,7 +26656,7 @@ int Handle_CCMD_GRIDSHAREDSTASHTRANSACTION(D2GameStrc* ptGame, UNIT* hPlayer, co
 {
     D2CCmd_GRIDSHAREDSTASHTRANSACTION command;
 #line 3631 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     UNIT* hStash = SUNIT_GetServerUnit(ptGame, 0, command.nStashId);
     int nPage = sub_0000000140CCD530(command.nPage);
@@ -26718,7 +26710,7 @@ int Handle_CCMD_GRIDSHAREDSTASHTRANSACTION(D2GameStrc* ptGame, UNIT* hPlayer, co
         if (false)
             sub_0000000140BBFFF0(&success);
 #line 3692 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT(success);
+        BC_ASSERT(success);
         return ((int(*)(const D2Error11&))sub_0000000140D5B270)(D2Error11(ptGame, hPlayer, command));
     }
     ItemSetFlags(hItem, 0x4000, 0);
@@ -26735,7 +26727,7 @@ int Handle_CCMD_GRIDSHAREDSTASHTRANSACTION(D2GameStrc* ptGame, UNIT* hPlayer, co
 int Handle_CCMD_REMOVEITEMINVGRID(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 3714 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 17, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 17, "len == sizeof(command)");
     Object_140CD66F0 tLocal1;
     memcpy(&tLocal1, pArg3, (long long)nArg4);
     int aLocal2[1];
@@ -26766,7 +26758,7 @@ int Handle_CCMD_REMOVEITEMINVGRID(void* pArg1, void* pArg2, void* pArg3, int nAr
 int Handle_CCMD_INSERTITEMBODY(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 3742 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 9, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 9, "len == sizeof(command)");
     Object_140CD6960 tLocal1;
     memcpy(&tLocal1, pArg3, (long long)nArg4);
     int aLocal2[1];
@@ -26792,7 +26784,7 @@ int Handle_CCMD_INSERTRMVOPPITEMBODY(D2GameStrc* ptGame, UNIT* hPlayer, const vo
 {
     D2CCmd_INSERTRMVOPPITEMBODY command;
 #line 3767 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int anItems[2] = { sub_0000000140CCD590(command.nItem), sub_0000000140CCD590(command.nOtherItem) };
     D2ItemPlaceStrc atFrom[2] = { D2ItemPlaceStrc(), ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc) == 5 ? 4 : 5) };
@@ -26814,7 +26806,7 @@ int Handle_CCMD_INSERTRMVOPPITEMBODY(D2GameStrc* ptGame, UNIT* hPlayer, const vo
 int Handle_CCMD_REMOVEITEMBODY(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 3794 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 9, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 9, "len == sizeof(command)");
     Object_140CD6E50 tLocal1;
     memcpy(&tLocal1, pArg3, (long long)nArg4);
     int aLocal2[1];
@@ -26842,7 +26834,7 @@ int Handle_CCMD_GRIDTOBODY(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
 {
     D2CCmd_GRIDTOBODY command;
 #line 3821 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int anItems[1] = { sub_0000000140CCD590(command.nItem) };
     D2ItemPlaceStrc tFrom(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace));
@@ -26861,7 +26853,7 @@ int Handle_CCMD_GRIDTOBODY(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
                 break;
             case 2:
 #line 3841 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-                D2_ASSERT(false);
+                BC_ASSERT(false);
                 break;
             case 1:
                 return ((int(*)(const D2Error1_GRIDTOBODY&))sub_0000000140D5F5E0)(D2Error1_GRIDTOBODY(ptGame, hPlayer, command));
@@ -26914,7 +26906,7 @@ int Handle_CCMD_GRIDTOBODYRMVOPP(D2GameStrc* ptGame, UNIT* hPlayer, const void* 
 {
     D2CCmd_GRIDTOBODYRMVOPP command;
 #line 3913 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int anItems[2] = { sub_0000000140CCD590(command.nItem), sub_0000000140CCD590(command.nWorn) };
     D2ItemPlaceStrc atFrom[2] = { D2ItemPlaceStrc(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)), ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc) == 5 ? 4 : 5) };
@@ -27000,7 +26992,7 @@ int Handle_CCMD_BODYTOGRID(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
 {
     D2CCmd_BODYTOGRID command;
 #line 4017 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int anItems[1] = { sub_0000000140CCD590(command.nItem) };
     D2ItemPlaceStrc atFrom[1] = { ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc)) };
@@ -27051,7 +27043,7 @@ int Handle_CCMD_BODYTOGRID(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
         if (false)
             sub_0000000140BBFFF0(&success);
 #line 4068 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT(success);
+        BC_ASSERT(success);
         return ((int(*)(const D2Error9_BODYTOGRID&))sub_0000000140D12660)(D2Error9_BODYTOGRID(ptGame, hPlayer, command));
         }
     }
@@ -27100,7 +27092,7 @@ int Handle_CCMD_SWAPITEMBODY(D2GameStrc* ptGame, UNIT* hPlayer, const void* pDat
 {
     D2CCmd_SWAPITEMBODY command;
 #line 4120 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int anItems[2] = { sub_0000000140CCD590(command.nItem), sub_0000000140CCD590(command.nWornItem) };
     D2ItemPlaceStrc atFrom[2] = { D2ItemPlaceStrc(), ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc)) };
@@ -27125,7 +27117,7 @@ int Handle_CCMD_DOUBLESWAPITEMBODY(D2GameStrc* ptGame, UNIT* hPlayer, const void
 {
     D2CCmd_DOUBLESWAPITEMBODY command;
 #line 4152 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     D2ThreeItemsStrc tItems = { sub_0000000140CCD590(command.nItem), sub_0000000140CCD590(command.nWorn), sub_0000000140CCD590(command.nOtherWorn) };
     D2ItemPlaceStrc atFrom[3] = { D2ItemPlaceStrc(), ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc) == 5 ? 5 : 4), ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc) == 5 ? 4 : 5) };
@@ -27162,7 +27154,7 @@ int Handle_CCMD_SWAPGRIDTOBODY(D2GameStrc* ptGame, UNIT* hPlayer, const void* pD
 {
     D2CCmd_SWAPGRIDTOBODY command;
 #line 4198 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int anItems[2] = { sub_0000000140CCD590(command.nItem), sub_0000000140CCD590(command.nWorn) };
     D2ItemPlaceStrc atFrom[2] = { D2ItemPlaceStrc(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)), ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command.nBodyLoc)) };
@@ -27248,7 +27240,7 @@ int Handle_CCMD_DOUBLESWAPGRIDTOBODY(D2GameStrc* ptGame, UNIT* hPlayer, const vo
 {
     D2CCmd_DOUBLESWAPGRIDTOBODY command[1];
 #line 4301 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(command, pData, len);
     D2ThreeItemsStrc tItems = { sub_0000000140CCD590(command->nItem), sub_0000000140CCD590(command->nWorn), sub_0000000140CCD590(command->nOtherWorn) };
     D2ItemPlaceStrc atFrom[3] = { D2ItemPlaceStrc(sub_0000000140CCD530(command->nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command->nPlace)), ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command->nBodyLoc) == 5 ? 5 : 4), ((D2ItemPlaceStrc(*)(int))sub_0000000140A6A060)(sub_0000000140CCD560(command->nBodyLoc) == 5 ? 4 : 5) };
@@ -27346,7 +27338,7 @@ int Handle_CCMD_SWAPITEMINVGRID(D2GameStrc* ptGame, UNIT* hPlayer, const void* p
 {
     D2CCmd_SWAPITEMINVGRID command;
 #line 4418 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int anItems[2] = { sub_0000000140CCD590(command.nItem), sub_0000000140CCD590(command.nBagItem) };
     D2ItemPlaceStrc atFrom[2] = { D2ItemPlaceStrc(), D2ItemPlaceStrc(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nBagPlace)) };
@@ -27432,7 +27424,7 @@ static int sub_0000000140CDB660_Transmute(D2GameStrc* ptGame, UNIT* hPlayer, con
         sub_0000000140B99950(ptGame);
         bool added = ((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, atPlaces, anItems, nItems - 1, false);
 #line 4514 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT(added);
+        BC_ASSERT(added);
         if (false)
             sub_0000000140BBFFF0(&added);
         return 4;
@@ -27446,10 +27438,10 @@ int Handle_CCMD_TRANSMUTE(Object_140CDBBC0_2* pArg1, UNIT* pArg2, void* pArg3, i
 {
     Object_140CDBBC0 tLocal1 = {};
 #line 4534 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT_MESSAGE((unsigned long long)(long long)nArg4 <= 0x508 && (unsigned long long)(long long)nArg4 >= 8, "len <= sizeof(command) && len >= __builtin_offsetof(TransmuteItems,transmuteItems)", "D2NetValidatePacket() did not do its job");
+    BC_ASSERT_MESSAGE((unsigned long long)(long long)nArg4 <= 0x508 && (unsigned long long)(long long)nArg4 >= 8, "len <= sizeof(command) && len >= __builtin_offsetof(TransmuteItems,transmuteItems)", sub_00000001406088E0, "D2NetValidatePacket() did not do its job");
     memcpy(&tLocal1, pArg3, nArg4);
 #line 4537 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT_MESSAGE((long long)nArg4 == ((unsigned long long)(unsigned int)tLocal1.n07 + 1) * 5 + 8, "len == __builtin_offsetof(TransmuteItems,transmuteItems) + (size_t(command->nPlace) + 1) * sizeof(command->transmuteItems[0])", "D2NetValidatePacket() did not do its job");
+    BC_ASSERT_MESSAGE((long long)nArg4 == ((unsigned long long)(unsigned int)tLocal1.n07 + 1) * 5 + 8, "len == __builtin_offsetof(TransmuteItems,transmuteItems) + (size_t(command->nPlace) + 1) * sizeof(command->transmuteItems[0])", sub_00000001406088E0, "D2NetValidatePacket() did not do its job");
     Object_140CDBBC0_1* pLocal2 = (Object_140CDBBC0_1*)sub_0000000140BA3EF0(&pArg1->n1AAB0);
     void* pLocal3 = pLocal2->Slot14();
     int nLocal4 = sub_0000000140CDB660_Transmute((D2GameStrc*)pArg1, pArg2, (const D2TransmuteStrc*)(&tLocal1), 0);
@@ -27470,7 +27462,7 @@ int Handle_CCMD_STACKITEM(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData, 
 {
     D2CCmd_STACKITEM command;
 #line 4560 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int anItems[2] = { sub_0000000140CCD590(command.nItem), sub_0000000140CCD590(command.nStack) };
     D2ItemPlaceStrc atPlaces[2] = { D2ItemPlaceStrc(), sub_0000000140CCD530(command.nPage) == 255 ? By_DBDC0::sub_0000000140A6A060(sub_0000000140CCD560(command.nPlace)) : D2ItemPlaceStrc(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)) };
@@ -27831,7 +27823,7 @@ static int sub_0000000140CDC510(D2GameStrc* pArg1, void* pArg2, int nArg3, int n
                     sub_0000000140BBFFF0(&tLocal69);
                 }
 #line 4757 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-                D2_ASSERT_TEXT(tLocal69.n00, "success");
+                BC_ASSERT_TEXT(tLocal69.n00, "success");
                 Object_140CDC510_56 tLocal70;
                 return sub_0000000140D5C340((Object_140D5C340_2*)sub_0000000140D07680(&tLocal70, &pArg1, &pArg2, &nArg3, &nArg4, &pArg5, &pArg7));
             }
@@ -27917,7 +27909,7 @@ static int sub_0000000140CDC510(D2GameStrc* pArg1, void* pArg2, int nArg3, int n
                     sub_0000000140BBFFF0(&tLocal89_n00);
                 }
 #line 4822 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-                D2_ASSERT_TEXT(tLocal89_n00, "success");
+                BC_ASSERT_TEXT(tLocal89_n00, "success");
                 Object_140CDC510_76 tLocal90;
                 tLocal2_n18 = sub_0000000140D3CD80((Object_140D3CD80_2*)sub_0000000140D03D80(&tLocal90, &pArg1, &pArg2, &nArg3, &nArg4, &pArg5, &pArg7));
                 sub_0000000140D0BB70(&tLocal85);
@@ -28110,11 +28102,11 @@ static int sub_0000000140CDC510(D2GameStrc* pArg1, void* pArg2, int nArg3, int n
 void Handle_CCMD_DISPLACEITEMS(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 4982 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((unsigned long long)(long long)nArg4 <= 0x70A && (unsigned long long)(long long)nArg4 >= 10, "len <= sizeof(command) && len >= __builtin_offsetof(DisplaceItems,displacedItems)");
+    BC_ASSERT_TEXT((unsigned long long)(long long)nArg4 <= 0x70A && (unsigned long long)(long long)nArg4 >= 10, "len <= sizeof(command) && len >= __builtin_offsetof(DisplaceItems,displacedItems)");
     Object_140CDEB70 tLocal1;
     memcpy(&tLocal1, pArg3, (long long)nArg4);
 #line 4984 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == ((unsigned long long)(unsigned int)tLocal1.n09 + 1) * 7 + 10, "len == __builtin_offsetof(DisplaceItems,displacedItems) + (size_t(command->nPlace) + 1) * sizeof(command->displacedItems[0])");
+    BC_ASSERT_TEXT((long long)nArg4 == ((unsigned long long)(unsigned int)tLocal1.n09 + 1) * 7 + 10, "len == __builtin_offsetof(DisplaceItems,displacedItems) + (size_t(command->nPlace) + 1) * sizeof(command->displacedItems[0])");
     ((void(*)(void*, void*, int, int, unsigned char, void*, int, void*, void*, void*))sub_0000000140CDC510)(pArg1, pArg2, tLocal1.n01, tLocal1.n05, tLocal1.n09, &tLocal1.n0A, 4, 0, 0, 0);
 }
 
@@ -28122,11 +28114,11 @@ void Handle_CCMD_DISPLACEITEMS(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 int Handle_CCMD_QUICKDISPLACEITEMS(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 4997 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((unsigned long long)(long long)nArg4 <= 0x719 && (unsigned long long)(long long)nArg4 >= 25, "len <= sizeof(command) && len >= __builtin_offsetof(QuickDisplaceItems,displacedItems)");
+    BC_ASSERT_TEXT((unsigned long long)(long long)nArg4 <= 0x719 && (unsigned long long)(long long)nArg4 >= 25, "len <= sizeof(command) && len >= __builtin_offsetof(QuickDisplaceItems,displacedItems)");
     Object_140CDECC0 tLocal2;
     memcpy(&tLocal2, pArg3, (long long)nArg4);
 #line 4999 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == ((unsigned long long)(unsigned int)tLocal2.n18 + 1) * 7 + 25, "len == __builtin_offsetof(QuickDisplaceItems,displacedItems) + (size_t(command->nPlace) + 1) * sizeof(command->displacedItems[0])");
+    BC_ASSERT_TEXT((long long)nArg4 == ((unsigned long long)(unsigned int)tLocal2.n18 + 1) * 7 + 25, "len == __builtin_offsetof(QuickDisplaceItems,displacedItems) + (size_t(command->nPlace) + 1) * sizeof(command->displacedItems[0])");
     if (INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1389)))
     {
         Object_140CDECC0_1 tLocal3;
@@ -28362,7 +28354,7 @@ int Handle_CCMD_QUICKDISPLACEITEMS(D2GameStrc* pArg1, void* pArg2, void* pArg3, 
 int Handle_CCMD_INSERTITEMBELT(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 5129 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 9, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 9, "len == sizeof(command)");
     Object_140CDFB20 tLocal1;
     memcpy(&tLocal1.n40, pArg3, (long long)nArg4);
     int aLocal2[1];
@@ -28385,7 +28377,7 @@ int Handle_CCMD_REMOVEITEMBELT(D2GameStrc* ptGame, UNIT* hPlayer, const void* pD
 {
     D2CCmd_REMOVEITEMBELT command;
 #line 5189 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     unsigned long long nItems = 0;
     D2BeltItemsStrc tItems;
@@ -28415,7 +28407,7 @@ int Handle_CCMD_SWAPITEMBELT(D2GameStrc* ptGame, UNIT* hPlayer, const void* pDat
 {
     D2CCmd_SWAPITEMBELT command;
 #line 5227 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int anItems[2] = { sub_0000000140CCD590(command.nItem), sub_0000000140CCD590(command.nBeltItem) };
     int nSlot;
@@ -28541,7 +28533,7 @@ static int sub_0000000140CE0350_UseItem(D2GameStrc* ptGame, UNIT* hPlayer, D2Use
         if (false)
             sub_0000000140BBFFF0(&success);
 #line 5373 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT(success);
+        BC_ASSERT(success);
         return ((int(*)(const D2Error23&))sub_0000000140D1B530)(D2Error23(ptGame, hPlayer, ptCommand));
     }
     if (sub_0000000140923BE0((unsigned char)(*(GameVersion*)&ptGame->gameVersion), hItem)->nUses == 1 && !bKeep)
@@ -28556,12 +28548,12 @@ static int sub_0000000140CE0350_UseItem(D2GameStrc* ptGame, UNIT* hPlayer, D2Use
             if (false)
                 sub_0000000140BBFFF0(&success);
 #line 5387 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-            D2_ASSERT(success);
+            BC_ASSERT(success);
             success = ((bool(*)(UNIT*, D2ItemPlaceStrc*, D2ItemPlaceStrc*, int*, unsigned long long, bool))sub_0000000140C664A0)(hPlayer, atTo, atFrom, anItems, nItems, false);
             if (false)
                 sub_0000000140BBFFF0(&success);
 #line 5390 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-            D2_ASSERT(success);
+            BC_ASSERT(success);
         }
         if (ITEMSIsA(hItem, 18))
             sub_0000000140912830(hItem, 70, 1, 0);
@@ -28606,7 +28598,7 @@ static int sub_0000000140CE0350_UseItem(D2GameStrc* ptGame, UNIT* hPlayer, D2Use
 int Handle_CCMD_BANKGOLD(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 5466 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 17, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 17, "len == sizeof(command)");
     Object_140CE1720 tLocal1;
     memcpy(&tLocal1, pArg3, (long long)nArg4);
     void* pLocal2 = 0;
@@ -28658,7 +28650,7 @@ int Handle_CCMD_BANKGOLD(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
     bool nLocal13 = tLocal1.n0D > 0x7FFFFFFF;
     unsigned int nLocal14 = tLocal1.n0D > 0x7FFFFFFF ? ~tLocal1.n0D + 1 : tLocal1.n0D + 1;
 #line 5500 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT(nLocal14 > 0, "value > 0");
+    BC_ASSERT_TEXT(nLocal14 > 0, "value > 0");
     if (nLocal14 > 0x7FFFFFFF)
     {
         Object_140CE1720_7 tLocal15;
@@ -28672,7 +28664,7 @@ int Handle_CCMD_BANKGOLD(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
             break;
         case 3:
 #line 5511 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-            D2_ASSERT_TEXT(false, "false");
+            BC_ASSERT(false);
             break;
         case 2:
             Object_140CE1720_8 tLocal16;
@@ -28772,7 +28764,7 @@ static int sub_0000000140CE1F10(D2GameStrc* pArg1, void* pArg2, Object_140CE1F10
     }
     int added = ITEMMODE_PlaceCursorItemInBelt(pArg1, (UNIT*)pArg2, pArg3->n01, pArg3->n05, 0);
 #line 5589 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT(added, "added");
+    BC_ASSERT(added);
     if (!added)
     {
         unsigned char restoredInserted = (unsigned char)ITEMMODE_EquipCursorItem((UNIT*)pArg2, (D2ItemPlaceStrc*)(&tLocal13), &nLocal3, (void*)1, 0);
@@ -28781,7 +28773,7 @@ static int sub_0000000140CE1F10(D2GameStrc* pArg1, void* pArg2, Object_140CE1F10
             sub_0000000140BBFFF0(&restoredInserted);
         }
 #line 5595 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT_TEXT(restoredInserted, "restoredInserted");
+        BC_ASSERT(restoredInserted);
         Object_140CE1F10_10 tLocal19;
         return sub_0000000140D61160((Object_140D61160_2*)sub_0000000140D08030(&tLocal19, &pArg1, &pArg2, &pArg3, &restoredInserted));
     }
@@ -28812,10 +28804,10 @@ static int sub_0000000140CE1F10(D2GameStrc* pArg1, void* pArg2, Object_140CE1F10
             }
             sub_0000000140D76650(pArg6, pLocal25);
 #line 5619 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-            D2_ASSERT_TEXT(sub_0000000140D0C0B0(pArg6), "runewordStats");
+            BC_ASSERT_TEXT(sub_0000000140D0C0B0(pArg6), "runewordStats");
             sub_00000001409160B0((UNIT*)pLocal20, ((Object_140CE1F10_13*)sub_0000000140D0C0F0(pArg6))->p10);
 #line 5621 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-            D2_ASSERT_TEXT(!((void*(*)(UNIT*, int, int))StatsGetListWithStateOrFlag)((UNIT*)pLocal20, 171, 64), "!StatsGetListWithStateOrFlag(item, UNIT_STATE_RUNEWORD, STATSLIST_ITEM_MASK)");
+            BC_ASSERT_TEXT(!((void*(*)(UNIT*, int, int))StatsGetListWithStateOrFlag)((UNIT*)pLocal20, 171, 64), "!StatsGetListWithStateOrFlag(item, UNIT_STATE_RUNEWORD, STATSLIST_ITEM_MASK)");
             void* pLocal26;
             sub_0000000140CF7840(&pLocal26);
             void* pLocal27 = sub_00000001437D54F0(24);
@@ -28835,10 +28827,10 @@ static int sub_0000000140CE1F10(D2GameStrc* pArg1, void* pArg2, Object_140CE1F10
             sub_0000000140D0BF10(&pLocal26);
             rune = sub_0000000140A6B520(UNITS_GetInventory((UNIT*)pLocal20, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x15FF), (UNIT*)rune);
 #line 5632 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-            D2_ASSERT_TEXT(rune, "rune");
+            BC_ASSERT(rune);
             unsigned char success = (unsigned char)ITEMMODE_EquipCursorItem((UNIT*)pArg2, (D2ItemPlaceStrc*)(&tLocal13), &nLocal3, (void*)1, 0);
 #line 5634 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-            D2_ASSERT_TEXT(success, "success");
+            BC_ASSERT(success);
             if (false)
             {
                 sub_0000000140BBFFF0(&success);
@@ -28849,9 +28841,9 @@ static int sub_0000000140CE1F10(D2GameStrc* pArg1, void* pArg2, Object_140CE1F10
         {
             Object_140CE1F10_14* originalRunewordStats = (Object_140CE1F10_14*)sub_0000000140D764F0(pArg6);
 #line 5641 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-            D2_ASSERT_TEXT(!sub_0000000140D0C0B0(pArg6), "!runewordStats");
+            BC_ASSERT_TEXT(!sub_0000000140D0C0B0(pArg6), "!runewordStats");
 #line 5642 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-            D2_ASSERT_TEXT(originalRunewordStats, "originalRunewordStats");
+            BC_ASSERT(originalRunewordStats);
             void* pLocal33 = sub_00000001437D54F0(24);
             void* pLocal36;
             if (pLocal33)
@@ -28866,7 +28858,7 @@ static int sub_0000000140CE1F10(D2GameStrc* pArg1, void* pArg2, Object_140CE1F10
             }
             sub_0000000140D76650(pArg6, pLocal36);
 #line 5644 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-            D2_ASSERT_TEXT(sub_0000000140D0C0B0(pArg6), "runewordStats");
+            BC_ASSERT_TEXT(sub_0000000140D0C0B0(pArg6), "runewordStats");
             sub_00000001409160B0((UNIT*)pLocal20, ((Object_140CE1F10_13*)sub_0000000140D0C0F0(pArg6))->p10);
             int nLocal37 = 0;
             void* pLocal38 = sub_0000000140913120((UNIT*)pLocal20, &nLocal37);
@@ -28880,9 +28872,9 @@ static int sub_0000000140CE1F10(D2GameStrc* pArg1, void* pArg2, Object_140CE1F10
                 sub_0000000140912FC0((UNIT*)pLocal38, (UNIT*)pLocal20, nLocal37);
             }
 #line 5666 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-            D2_ASSERT_TEXT(ITEMSDataTestFlagsDebug((UNIT*)pLocal20, 0x4000000, 0x1622, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"), "ITEMSDataTestFlagsDebug(item, ITEM_FLAG_RUNEWORD, 5666u, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Player\\\\PlrMsg.cpp\")");
+            BC_ASSERT_TEXT(ITEMSDataTestFlagsDebug((UNIT*)pLocal20, 0x4000000, 0x1622, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"), "ITEMSDataTestFlagsDebug(item, ITEM_FLAG_RUNEWORD, 5666u, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Player\\\\PlrMsg.cpp\")");
 #line 5667 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-            D2_ASSERT_TEXT(((void*(*)(UNIT*, int, int))StatsGetListWithStateOrFlag)((UNIT*)pLocal20, 171, 64) == originalRunewordStats->p10, "StatsGetListWithStateOrFlag(item, UNIT_STATE_RUNEWORD, STATSLIST_ITEM_MASK) == originalRunewordStats->list");
+            BC_ASSERT_TEXT(((void*(*)(UNIT*, int, int))StatsGetListWithStateOrFlag)((UNIT*)pLocal20, 171, 64) == originalRunewordStats->p10, "StatsGetListWithStateOrFlag(item, UNIT_STATE_RUNEWORD, STATSLIST_ITEM_MASK) == originalRunewordStats->list");
             D2GAME_RechargeItem(pArg1, (UNIT*)pArg2, (UNIT*)pLocal20);
             sub_0000000140C7C240(UnitGetClient((UNIT*)pArg2), 41);
         }
@@ -28912,7 +28904,7 @@ static int sub_0000000140CE1F10(D2GameStrc* pArg1, void* pArg2, Object_140CE1F10
 int Handle_CCMD_INSERTITEMITEMINV(Object_140CE2AE0_1* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 5693 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 21, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 21, "len == sizeof(command)");
     Object_140CE2AE0 tLocal3;
     memcpy(&tLocal3, pArg3, (long long)nArg4);
     void* pLocal4 = 0;
@@ -28948,7 +28940,7 @@ int Handle_CCMD_INSERTITEMITEMINV(Object_140CE2AE0_1* pArg1, void* pArg2, void* 
 int Handle_CCMD_INVADDSCROLLTOBOOK(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 5722 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 21, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 21, "len == sizeof(command)");
     Object_140CE2D20 tLocal1;
     memcpy(&tLocal1, pArg3, (long long)nArg4);
     int aLocal2[1];
@@ -28991,7 +28983,7 @@ int Handle_CCMD_INVTRANSMOGRIFYBOX(D2GameStrc* ptGame, UNIT* hPlayer, const void
 {
     D2CCmd_INVTRANSMOGRIFYBOX command;
 #line 5752 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int anItems[2] = { sub_0000000140CCD590(command.nItem), sub_0000000140CCD590(command.nBox) };
     D2ItemPlaceStrc atFrom[2] = { D2ItemPlaceStrc(), D2ItemPlaceStrc(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)) };
@@ -29017,7 +29009,7 @@ int Handle_CCMD_INVTRANSMOGRIFYBOX(D2GameStrc* ptGame, UNIT* hPlayer, const void
 int Handle_CCMD_END_QUEST_DIALOG(void* pGame, UNIT* pUnit, void* pData, int len)
 {
 #line 5825 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)len == 5, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)len == 5, "len == sizeof(command)");
     Object_140CE34F0 command;
     memcpy(&command, pData, len);
     if (UnitIsDead(pUnit) || StatsGetState(pUnit, 0x36))
@@ -29064,7 +29056,7 @@ static int sub_0000000140CE35F0(void* pArg1, UNIT* pArg2, Object_140CE35F0* pArg
 int Handle_CCMD_GET_QUEST_DIALOG(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 5867 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 5, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 5, "len == sizeof(command)");
     Object_140CE37A0 tLocal1;
     memcpy(&tLocal1, pArg3, (long long)nArg4);
     if (UnitIsDead((UNIT*)pArg2) || INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x16EE)) || StatsGetState((UNIT*)pArg2, 54))
@@ -29111,7 +29103,7 @@ int Handle_CCMD_GET_QUEST_DIALOG(D2GameStrc* pArg1, void* pArg2, void* pArg3, in
 int Handle_CCMD_QUEST_DIALOG(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 5905 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 8, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 8, "len == sizeof(command)");
     Object_140CE3B20 tLocal1;
     memcpy(&tLocal1, pArg3, (long long)nArg4);
     if ((tLocal1.n01 != 2 || tLocal1.n02 != 0x4EC9) && (UnitIsDead((UNIT*)pArg2) || INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1715)) || StatsGetState((UNIT*)pArg2, 54)))
@@ -29199,7 +29191,7 @@ int Handle_CCMD_QUEST_DIALOG(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 int Handle_CCMD_PURCHASE_TRANSACTION(Object_140CE4140_8* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 5986 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 24, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 24, "len == sizeof(command)");
     Object_140CE4140 tLocal4;
     memcpy(&tLocal4, pArg3, (long long)nArg4);
     Object_140CE4140_1 tLocal5;
@@ -29286,7 +29278,7 @@ int Handle_CCMD_SELL_TRANSACTION(D2GameStrc* ptGame, UNIT* hPlayer, const void* 
 {
     D2CCmd_SELL_TRANSACTION command;
 #line 6040 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     long long nTime = (*(D2ClockHolderStrc*)&ptGame->eventTable)->GetTime();
     int nResult = ((int(*)(D2GameStrc*, UNIT*, void*, int, int, D2ItemCellStrc, int, D2ItemCellStrc, int, bool, bool))sub_0000000140DF2860)(ptGame, hPlayer, sub_0000000140DF8C70(hPlayer, command.nItemId, 50), command.nNpcId, command.n16, D2ItemCellStrc{ command.nToX, command.nToY }, command.n15, D2ItemCellStrc{ command.nX, command.nY }, command.n01, command.nFlags & 1, false);
@@ -29301,7 +29293,7 @@ int Handle_CCMD_SELL_TRANSACTION(D2GameStrc* ptGame, UNIT* hPlayer, const void* 
 void Handle_CCMD_REPAIR_TRANSACTION(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 6095 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 16, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 16, "len == sizeof(command)");
     Object_140CE4860 tLocal1;
     memcpy(&tLocal1, pArg3, nArg4);
     Object_140CE4860_1 tLocal2;
@@ -29350,7 +29342,7 @@ void Handle_CCMD_REPAIR_TRANSACTION(void* pArg1, void* pArg2, void* pArg3, int n
 int Handle_CCMD_IDENTIFY_TRANSACTION(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
 {
 #line 6127 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 21, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 21, "len == sizeof(command)");
     Object_140D01040_3_IDENTIFY_TRANSACTION tLocal1;
     memcpy(&tLocal1, pArg3, nArg4);
     Object_140D0A530_IDENTIFY_TRANSACTION tLocal2;
@@ -29436,7 +29428,7 @@ int Handle_CCMD_IDENTIFY_TRANSACTION(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3
 int Handle_CCMD_HIRE_MERCENARY_TRANSACTION(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 6193 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 17, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 17, "len == sizeof(command)");
     Object_140CE5070 tLocal1;
     memcpy(&tLocal1, pArg3, nArg4);
     void* pLocal2 = sub_0000000140DF8C70((UNIT*)pArg2, tLocal1.n01, 50);
@@ -29455,7 +29447,7 @@ int Handle_CCMD_HIRE_MERCENARY_TRANSACTION(void* pArg1, void* pArg2, void* pArg3
 int Handle_CCMD_REZZ_MERCENARY_TRANSACTION(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 6211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 13, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 13, "len == sizeof(command)");
     Object_140CE51B0 tLocal1;
     memcpy(&tLocal1, pArg3, nArg4);
     void* pLocal2 = sub_0000000140DF8C70((UNIT*)pArg2, tLocal1.n01, 50);
@@ -29474,7 +29466,7 @@ int Handle_CCMD_REZZ_MERCENARY_TRANSACTION(void* pArg1, void* pArg2, void* pArg3
 int Handle_CCMD_TRAVEL(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
 {
 #line 6227 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 9, "sizeof(cmd) == len");
+    BC_ASSERT_TEXT((long long)nArg4 == 9, "sizeof(cmd) == len");
     Object_140CE52E0 tLocal1;
     memcpy(&tLocal1, pArg3, nArg4);
     UNIT* pLocal2 = (UNIT*)sub_0000000140DF8C70(pArg2, tLocal1.n01, 50);
@@ -29608,7 +29600,7 @@ static int sub_0000000140CE5730_DoQuestService(D2GameStrc* ptGame, UNIT* hPlayer
         sub_0000000140B99950(ptGame);
         bool added = ((bool(*)(UNIT*, D2ItemPlaceStrc*, int*, unsigned long long, bool))ITEMMODE_EquipCursorItem)(hPlayer, &tHand, anItems, nOne, false);
 #line 6361 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT(added);
+        BC_ASSERT(added);
         if (false)
             ((void(*)(bool*))sub_0000000140BBFFF0)(&added);
         if (ptReward->nService == 1)
@@ -29647,7 +29639,7 @@ static int sub_0000000140CE5730_DoQuestService(D2GameStrc* ptGame, UNIT* hPlayer
         ITEMS_RemoveFromAllPlayers(ptGame, item);
         item = ((UNIT*(*)(D2GameStrc*, D2ItemDropStrc*, int))GAME_CreateItemEx)(ptGame, &tDrop, 0);
 #line 6407 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT(item);
+        BC_ASSERT(item);
 #line 6408 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
         anItems[0] = UnitGetIdEx(item, __FILE__, __LINE__);
         sub_0000000140C654A0(ptGame, item, nullptr);
@@ -29666,7 +29658,7 @@ static int sub_0000000140CE5730_DoQuestService(D2GameStrc* ptGame, UNIT* hPlayer
         if (false)
             ((void(*)(bool*))sub_0000000140BBFFF0)(&success);
 #line 6425 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT(success);
+        BC_ASSERT(success);
         break;
     }
     case 2:
@@ -29696,7 +29688,7 @@ static int sub_0000000140CE5730_DoQuestService(D2GameStrc* ptGame, UNIT* hPlayer
     {
         D2PlayerDataStrc* ptPlayerInfo = UnitGetPlayerInfo(hPlayer);
 #line 6462 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT(ptPlayerInfo);
+        BC_ASSERT(ptPlayerInfo);
         ItemSetFlags(item, 0x1000000, 1);
         ((void(*)(UNIT*, const char*))ItemSetPlayerName)(item, ptPlayerInfo->szName);
         if (ptReward->nQuest)
@@ -29741,7 +29733,7 @@ static int sub_0000000140CE5730_DoQuestService(D2GameStrc* ptGame, UNIT* hPlayer
 int Handle_CCMD_UPGRADEITEM(Object_140CE6910_2* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
 {
 #line 6505 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 21, "sizeof(cmd) == len");
+    BC_ASSERT_TEXT((long long)nArg4 == 21, "sizeof(cmd) == len");
     Object_140CE6910 tLocal1;
     memcpy(&tLocal1, pArg3, nArg4);
     Object_140CE6910_1* pLocal2 = (Object_140CE6910_1*)sub_0000000140BA3EF0(&pArg1->n1AAB0);
@@ -29763,7 +29755,7 @@ int Handle_CCMD_UPGRADEITEM(Object_140CE6910_2* pArg1, UNIT* pArg2, void* pArg3,
 int Handle_CCMD_SUBSCRIBE_TO_VENDOR(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
 {
 #line 6529 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 9, "sizeof(cmd) == len");
+    BC_ASSERT_TEXT((long long)nArg4 == 9, "sizeof(cmd) == len");
     Object_140CE6AA0 tLocal1;
     memcpy(&tLocal1, pArg3, nArg4);
     UNIT* pLocal2 = (UNIT*)sub_0000000140DF8C70(pArg2, tLocal1.n05, 50);
@@ -29831,7 +29823,7 @@ int Handle_CCMD_SUBSCRIBE_TO_VENDOR(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3,
 int Handle_CCMD_RESPEC(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 6572 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 5, "sizeof(cmd) == len");
+    BC_ASSERT_TEXT((long long)nArg4 == 5, "sizeof(cmd) == len");
     Object_140CE6EF0 tLocal1;
     memcpy(&tLocal1, pArg3, nArg4);
     unsigned char nLocal2 = 0;
@@ -29875,7 +29867,7 @@ int Handle_CCMD_RESPEC(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
 int Handle_CCMD_STATCHANGE(void* pGame, UNIT* pUnit, void* pData, int len)
 {
 #line 6603 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)len == 5, "sizeof(cmd) == len");
+    BC_ASSERT_TEXT((long long)len == 5, "sizeof(cmd) == len");
     Object_140D0F910_3_packed command;
     memcpy(&command, pData, len);
     unsigned short nStat = command.n01;
@@ -29896,7 +29888,7 @@ int Handle_CCMD_STATCHANGE(void* pGame, UNIT* pUnit, void* pData, int len)
 int Handle_CCMD_NEWSKILL(Object_140CE7280_1* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 6628 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 5, "sizeof(cmd) == len");
+    BC_ASSERT_TEXT((long long)nArg4 == 5, "sizeof(cmd) == len");
     Object_140CE7280 tLocal1;
     memcpy(&tLocal1, pArg3, nArg4);
     int nLocal2 = tLocal1.n01;
@@ -29923,7 +29915,7 @@ int Handle_CCMD_NEWSKILL(Object_140CE7280_1* pArg1, void* pArg2, void* pArg3, in
 int Handle_CCMD_SETSKILL(Object_140CE7400_1* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
 {
 #line 6658 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 9, "sizeof(command) == len");
+    BC_ASSERT_TEXT((long long)nArg4 == 9, "sizeof(command) == len");
     Object_140CE7400 tLocal1;
     memcpy(&tLocal1, pArg3, nArg4);
     bool bLocal2 = tLocal1.n01 > 0x7FFFFFFF;
@@ -29951,7 +29943,7 @@ int Handle_CCMD_SETSKILL(Object_140CE7400_1* pArg1, UNIT* pArg2, void* pArg3, in
 int Handle_CCMD_PLAYSOUND(void* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
 {
 #line 6688 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 3, "sizeof(command) == len");
+    BC_ASSERT_TEXT((long long)nArg4 == 3, "sizeof(command) == len");
     Object_140CE7600 tLocal1;
     memcpy(&tLocal1, pArg3, nArg4);
     if (tLocal1.n01 < 26 || tLocal1.n01 > 39 || sub_00000001409F4610(pArg2))
@@ -29967,7 +29959,7 @@ int Handle_CCMD_PLAYSOUND(void* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
 int Handle_CCMD_REQUESTQUESTSTATUS(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 6703 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 1, "len == sizeof(CCmd)");
+    BC_ASSERT_TEXT((long long)nArg4 == 1, "len == sizeof(CCmd)");
     sub_0000000140D9CA50((Object_140D9CD70_2*)pArg1, (UNIT*)pArg2);
     return 0;
 }
@@ -29976,7 +29968,7 @@ int Handle_CCMD_REQUESTQUESTSTATUS(void* pArg1, void* pArg2, void* pArg3, int nA
 int Handle_CCMD_RESTART(Object_140CE7740_1* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 6714 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 1, "len == sizeof(CCmd)");
+    BC_ASSERT_TEXT((long long)nArg4 == 1, "len == sizeof(CCmd)");
     if (UnitGetMode((UNIT const*)pArg2) != 17)
     {
         Object_140CE7740 tLocal1;
@@ -29988,7 +29980,7 @@ int Handle_CCMD_RESTART(Object_140CE7740_1* pArg1, void* pArg2, void* pArg3, int
         return sub_0000000140D1D560((Object_140D1D560_2*)sub_0000000140D00350(&tLocal2, &pArg1, &pArg2));
     }
 #line 6722 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT(!ClientTestFlag((D2ClientStrc*)UnitGetClient((UNIT*)pArg2), 4), "!(ClientTestFlag(UnitGetClient(player), SAVE_FLAG_HARDCORE))");
+    BC_ASSERT_TEXT(!ClientTestFlag((D2ClientStrc*)UnitGetClient((UNIT*)pArg2), 4), "!(ClientTestFlag(UnitGetClient(player), SAVE_FLAG_HARDCORE))");
     int nLocal3 = 0;
     sub_0000000140BF32A0((UNIT*)pArg2);
     int nLocal4 = StatsGetCurrentMaxHP((UNIT*)pArg2);
@@ -30037,7 +30029,7 @@ int Handle_CCMD_PARTYPARAM(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
 {
     D2CCmd_PARTYPARAM command;
 #line 6777 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(sizeof(command) == len);
+    BC_ASSERT(sizeof(command) == len);
     memcpy(&command, pData, len);
     if ((command.nParam & 127) >= 8)
         return ((int(*)(const D2ParamError&))sub_0000000140D40A60)(D2ParamError(ptGame, hPlayer, command));
@@ -30053,7 +30045,7 @@ int Handle_CCMD_PARTYPARAM(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
 int Handle_CCMD_WARP_TO_WAYPOINT(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 6803 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 5, "sizeof(command) == len");
+    BC_ASSERT_TEXT((long long)nArg4 == 5, "sizeof(command) == len");
     Object_140CE7D40 tLocal15;
     memcpy(&tLocal15, pArg3, (long long)nArg4);
     void* pLocal17;
@@ -30194,7 +30186,7 @@ int Handle_CCMD_WARP_TO_WAYPOINT(D2GameStrc* pArg1, void* pArg2, void* pArg3, in
 int Handle_CCMD_UNITREMOVEDBYCLIENT(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 6883 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 9, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 9, "len == sizeof(command)");
     Object_140CE8630 tLocal1;
     memcpy(&tLocal1, pArg3, (long long)nArg4);
     void* pLocal2 = ClientGetRoom((D2ClientStrc*)(UnitGetClient((UNIT*)pArg2)));
@@ -30259,7 +30251,7 @@ int Handle_CCMD_UNITREMOVEDBYCLIENT(void* pArg1, void* pArg2, void* pArg3, int n
 int Handle_CCMD_HEARD_WELCOME(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 6933 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 5, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 5, "len == sizeof(command)");
     Object_140CE8A00 tLocal1;
     memcpy(&tLocal1, pArg3, nArg4);
     UNIT* pLocal2 = (UNIT*)sub_0000000140DF8C70((UNIT*)pArg2, tLocal1.n01, 50);
@@ -30286,7 +30278,7 @@ int Handle_CCMD_HEARD_WELCOME(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 int Handle_CCMD_PLAYERDROPGOLD(void* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
 {
 #line 6957 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 9, "sizeof(cmd) == len");
+    BC_ASSERT_TEXT((long long)nArg4 == 9, "sizeof(cmd) == len");
     Object_140CE8BE0 tLocal1;
     memcpy(&tLocal1, pArg3, nArg4);
     if (StatsGetCurrentStat(pArg2, 14, 0) != tLocal1.n01)
@@ -30300,13 +30292,13 @@ int Handle_CCMD_PLAYERDROPGOLD(void* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
         return sub_0000000140D5EA30((Object_140D5EA30_2*)(sub_0000000140D07B80(&tLocal3, &pArg1, &pArg2, &tLocal1)));
     }
 #line 6965 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT(StatsGetCurrentStat(pArg2, 14, 0) >= 0, "StatsGetCurrentStat(player, STATS_GOLD) >= 0");
+    BC_ASSERT_TEXT(StatsGetCurrentStat(pArg2, 14, 0) >= 0, "StatsGetCurrentStat(player, STATS_GOLD) >= 0");
     int nLocal4 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1B36);
     UNIT* pLocal5 = pArg2;
     void* pLocal6 = pArg1;
     int success = PLAYER_DropGold((D2GameStrc*)pLocal6, pLocal5, nLocal4, tLocal1.n05);
 #line 6967 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(success);
+    BC_ASSERT(success);
     return 0;
 }
 
@@ -30314,7 +30306,7 @@ int Handle_CCMD_PLAYERDROPGOLD(void* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
 int Handle_CCMD_SETHOTKEY(Object_140CE8DD0_1* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
 {
 #line 6979 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 9, "sizeof(command) == len");
+    BC_ASSERT_TEXT((long long)nArg4 == 9, "sizeof(command) == len");
     Object_140CE8DD0 tLocal1;
     memcpy(&tLocal1, pArg3, nArg4);
     bool bLocal2 = (tLocal1.n01 & 0xFFFF) > 0x7FFF;
@@ -30343,7 +30335,7 @@ int Handle_CCMD_SETHOTKEY(Object_140CE8DD0_1* pArg1, UNIT* pArg2, void* pArg3, i
     }
     int set = GameSetClientHotkeySkill(pArg1, pArg2, nLocal4, nLocal3, bLocal2, tLocal1.n05);
 #line 7002 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(set);
+    BC_ASSERT(set);
     return 0;
 }
 
@@ -30381,7 +30373,7 @@ int Handle_CCMD_RUNTOWALK(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 int Handle_CCMD_QUESTCOMPLETESEEN(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 7052 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 3, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 3, "len == sizeof(command)");
     Object_140CE9140 tLocal1;
     memcpy(&tLocal1, pArg3, (long long)nArg4);
     if (tLocal1.n01 >= 42)
@@ -30407,7 +30399,7 @@ int Handle_CCMD_QUESTCOMPLETESEEN(void* pArg1, void* pArg2, void* pArg3, int nAr
 int Handle_CCMD_STOPNPCREQUEST(void* pGame, UNIT* pUnit, void* pData, int len)
 {
 #line 7071 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)len == 5, "sizeof(cmd) == len");
+    BC_ASSERT_TEXT((long long)len == 5, "sizeof(cmd) == len");
     Object_140CE92F0 command;
     memcpy(&command, pData, (long long)len);
     UNIT* pTarget = (UNIT*)sub_0000000140DF8C70(pUnit, command.n01, 0x32);
@@ -30431,7 +30423,7 @@ int Handle_CCMD_WEAPONSWAP(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
 {
     D2CCmd_WEAPONSWAP command;
 #line 7093 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     unsigned long long nItems = 0;
     int anItems[4];
@@ -30549,7 +30541,7 @@ int Handle_CCMD_WEAPONSWAP(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
 int Handle_CCMD_GIVETOHIREABLE(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 7222 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 17, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 17, "len == sizeof(command)");
     Object_140CE9FD0_1 tLocal2;
     memcpy(&tLocal2, pArg3, (long long)nArg4);
     void* pLocal3 = sub_0000000140D78200(pArg1, (UNIT*)pArg2, 7, 0);
@@ -30677,7 +30669,7 @@ int Handle_CCMD_GRIDHIREABLETRANSACTION(D2GameStrc* ptGame, UNIT* hPlayer, const
 {
     D2CCmd_GRIDHIREABLETRANSACTION command;
 #line 7317 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     UNIT* hHireling = sub_0000000140D78200(ptGame, hPlayer, 7, 0);
 #line 7321 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
@@ -30777,7 +30769,7 @@ int Handle_CCMD_GRIDTOBELT(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
 {
     D2CCmd_GRIDTOBELT command;
 #line 7444 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int anItems[1] = { sub_0000000140CCD590(command.nItem) };
     D2ItemPlaceStrc atFrom[1] = { D2ItemPlaceStrc(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)) };
@@ -30795,7 +30787,7 @@ int Handle_CCMD_GRIDTOBELT(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
                 break;
             case 2:
 #line 7463 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-                D2_ASSERT(false);
+                BC_ASSERT(false);
                 break;
             case 1:
                 return ((int(*)(const D2Error1_GRIDTOBELT&))sub_0000000140D19F30)(D2Error1_GRIDTOBELT(ptGame, hPlayer, command));
@@ -30826,7 +30818,7 @@ int Handle_CCMD_GRIDTOBELT(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
         if (false)
             sub_0000000140BBFFF0(&success);
 #line 7493 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT(success);
+        BC_ASSERT(success);
         return ((int(*)(const D2Error8_GRIDTOBELT&))sub_0000000140D63880)(D2Error8_GRIDTOBELT(ptGame, hPlayer, command));
     }
     ItemSetItemCell(hItem, atFrom->nPage);
@@ -30844,7 +30836,7 @@ int Handle_CCMD_BELTTOGRIDORGROUND(D2GameStrc* ptGame, UNIT* hPlayer, const void
 {
     D2CCmd_BELTTOGRIDORGROUND command;
 #line 7515 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     unsigned long long nItems = 0;
     int anItems[4];
@@ -30904,7 +30896,7 @@ int Handle_CCMD_BELTTOGRIDORGROUND(D2GameStrc* ptGame, UNIT* hPlayer, const void
         if (false)
             sub_0000000140BBFFF0(&success);
 #line 7582 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT(success);
+        BC_ASSERT(success);
         return ((int(*)(const D2Error10_BELTTOGRIDORGROUND&))sub_0000000140D36D80)(D2Error10_BELTTOGRIDORGROUND(ptGame, hPlayer, command));
         }
     }
@@ -30955,7 +30947,7 @@ int Handle_CCMD_POPULATEBELT(D2GameStrc* ptGame, UNIT* hPlayer, const void* pDat
 {
     D2CCmd_POPULATEBELT command;
 #line 7645 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
 #line 7648 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     if (INVENTORYGetHandItem((D2InventoryStrc*)(UNITS_GetInventory(hPlayer, __FILE__, __LINE__))))
@@ -31009,7 +31001,7 @@ int Handle_CCMD_GRIDTOGRID(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
 {
     D2CCmd_GRIDTOGRID command;
 #line 7708 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(len == sizeof(command));
+    BC_ASSERT(len == sizeof(command));
     memcpy(&command, pData, len);
     int anItems[1] = { sub_0000000140CCD590(command.nItem) };
     D2ItemPlaceStrc atFrom[1] = { D2ItemPlaceStrc(sub_0000000140CCD530(command.nPage), ((D2ItemCellStrc(*)(int))sub_0000000140CCD490)(command.nPlace)) };
@@ -31043,13 +31035,13 @@ int Handle_CCMD_GRIDTOGRID(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
 int Handle_CCMD_REARRANGE_INVENTORY(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 7749 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((unsigned long long)(long long)nArg4 >= 7, "len >= __builtin_offsetof(blz::decay_t<decltype(command[0])>,items)");
+    BC_ASSERT_TEXT((unsigned long long)(long long)nArg4 >= 7, "len >= __builtin_offsetof(blz::decay_t<decltype(command[0])>,items)");
 #line 7750 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((unsigned long long)(long long)nArg4 <= 0x507, "len <= sizeof(command)");
+    BC_ASSERT_TEXT((unsigned long long)(long long)nArg4 <= 0x507, "len <= sizeof(command)");
     Command_140CED540 command[1];
     memcpy(command, pArg3, (long long)nArg4);
 #line 7752 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT(((unsigned long long)(unsigned int)command->n06 + 1) * 5 + 7 == (long long)nArg4, "(size_t(command->count) + 1) * sizeof(decltype(blz::decay_t<decltype(command[0])>::items[0])) + __builtin_offsetof(blz::decay_t<decltype(command[0])>,items) == len");
+    BC_ASSERT_TEXT(((unsigned long long)(unsigned int)command->n06 + 1) * 5 + 7 == (long long)nArg4, "(size_t(command->count) + 1) * sizeof(decltype(blz::decay_t<decltype(command[0])>::items[0])) + __builtin_offsetof(blz::decay_t<decltype(command[0])>,items) == len");
     if (INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1E4A)) && UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1E4A) == command->n02)
     {
         Object_140CED540_1 tLocal3;
@@ -31246,7 +31238,7 @@ int Handle_CCMD_CLIENTSHARE(void* pArg1, void* pArg2, long long nArg3, int nArg4
 {
     void* pLocal1 = UnitGetClient((UNIT*)pArg2);
 #line 7862 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT(pArg2 == ClientGetControlUnit((D2ClientStrc*)pLocal1, 0), "player == ClientGetControlUnit(client)");
+    BC_ASSERT_TEXT(pArg2 == ClientGetControlUnit((D2ClientStrc*)pLocal1, 0), "player == ClientGetControlUnit(client)");
     ClientSetShareData((Object_140C871D0*)pLocal1, nArg3, *(unsigned char*)&nArg4);
     ClientSetClientHasShareData(pLocal1, 1);
     return 0;
@@ -31256,7 +31248,7 @@ int Handle_CCMD_CLIENTSHARE(void* pArg1, void* pArg2, long long nArg3, int nArg4
 int Handle_CCMD_DEBUGDATAREQUEST(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
 #line 7878 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 13, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 13, "len == sizeof(command)");
     Object_140CEE490 tLocal1;
     memcpy(&tLocal1, pArg3, (long long)nArg4);
     int nLocal2 = tLocal1.a05[1];
@@ -31270,12 +31262,12 @@ int Handle_CCMD_DEBUGDATAREQUEST(void* pArg1, void* pArg2, void* pArg3, int nArg
 int Handle_CCMD_SET_CHRONICLE_COSMETICS(Object_140CEE580_1* pArg1, D2UnitStrc* pArg2, void* pArg3, int nArg4)
 {
 #line 7891 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT((long long)nArg4 == 13, "len == sizeof(command)");
+    BC_ASSERT_TEXT((long long)nArg4 == 13, "len == sizeof(command)");
     Object_140CEE580 tLocal1;
     memcpy(&tLocal1, pArg3, nArg4);
     void* chronData = PlayerGetChronicleData((UNIT*)pArg2);
 #line 7895 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(chronData);
+    BC_ASSERT(chronData);
     if (!chronData)
         return 1;
     unsigned char nLocal2 = 3;
@@ -31305,13 +31297,13 @@ int Handle_CCMD_SET_CHRONICLE_COSMETICS(Object_140CEE580_1* pArg1, D2UnitStrc* p
         {
             D2StatListStrc* newStatList = (D2StatListStrc*)sub_0000000140914660(0, 0, 0, UnitGetIdEx((UNIT*)pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1F02));
 #line 7939 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-            D2_ASSERT(newStatList);
+            BC_ASSERT(newStatList);
             sub_0000000140914A40(newStatList, tLocal1.n01);
             sub_0000000140911120((UNIT*)pArg2, (D2StatListExStrc*)newStatList, 1);
             portalStatsList = newStatList;
         }
 #line 7945 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT(portalStatsList);
+        BC_ASSERT(portalStatsList);
         StatListSetStat(pArg1->n106, portalStatsList, 364, tLocal1.n09, 0);
     }
     else if (portalStatsList)
@@ -32087,7 +32079,7 @@ void* sub_0000000140D0C060(Object_140D0C060* pArg1, Object_140D0C060_1* pArg2)
 void* sub_0000000140D0C170(Object_140D0C170* pArg1)
 {
 #line 243 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\optional.h"
-    D2_ASSERT_TEXT(pArg1->n58, "m_init");
+    BC_ASSERT_TEXT(pArg1->n58, "m_init");
     void* pLocal1 = pArg1;
     return pLocal1;
 }
@@ -32105,9 +32097,9 @@ void sub_0000000140D0C1E0(Object_140D0C1E0_2* pArg1)
     }
     void* other = SUNIT_GetPortalOwner((D2GameStrc*)pArg1->p00->p00, (Unit*)pLocal4);
 #line 5357 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT(other, "other");
+    BC_ASSERT(other);
 #line 5358 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT_TEXT(other != pLocal4, "other != portal");
+    BC_ASSERT_TEXT(other != pLocal4, "other != portal");
     DUNGEON_ToggleHasPortalFlag(UnitGetRoom((UNIT*)pLocal4), 1);
     DUNGEON_ToggleHasPortalFlag(UnitGetRoom((UNIT*)other), 1);
     GameFreeUnit((D2GameStrc*)pArg1->p00->p00, (UNIT*)((D2UnitStrc*)pLocal4));
@@ -32238,7 +32230,7 @@ void sub_0000000140D0E3A0(Object_140D0E3A0* pArg1)
     if (0)
         sub_0000000140BBFFF0(&success);
 #line 7382 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(success);
+    BC_ASSERT(success);
 }
 
 // 0x0000000140D0E450
@@ -32259,7 +32251,7 @@ void sub_0000000140D0E830(Object_140D0E830* pArg1)
 {
     bool success = ITEMMODE_EquipCursorItem((UNIT*)(*pArg1->p00), (D2ItemPlaceStrc*)(pArg1->p08), pArg1->p10, *pArg1->p18, 0);
 #line 4794 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(success);
+    BC_ASSERT(success);
 }
 
 // 0x0000000140D0E8D0
@@ -32271,7 +32263,7 @@ static void sub_0000000140D0E8D0(Object_140D0E8D0* pArg1)
         if (0)
             sub_0000000140BBFFF0(&bLocal1);
 #line 4768 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT_TEXT(bLocal1, "success");
+        BC_ASSERT_TEXT(bLocal1, "success");
         return;
     }
     if (*pArg1->p00 == 1)
@@ -32280,12 +32272,12 @@ static void sub_0000000140D0E8D0(Object_140D0E8D0* pArg1)
         if (0)
             sub_0000000140BBFFF0(&bLocal2);
 #line 4774 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT_TEXT(bLocal2, "success");
+        BC_ASSERT_TEXT(bLocal2, "success");
         bLocal2 = ITEMMODE_EquipCursorItem((UNIT*)(*pArg1->p28), (D2ItemPlaceStrc*)(*pArg1->p18), pArg1->p20, (void*)1, 0);
         if (0)
             sub_0000000140BBFFF0(&bLocal2);
 #line 4777 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT_TEXT(bLocal2, "success");
+        BC_ASSERT_TEXT(bLocal2, "success");
     }
 }
 
@@ -32348,7 +32340,7 @@ void sub_0000000140D0FC50(Object_140D0FC50* pArg1)
     if (0)
         sub_0000000140BBFFF0(&success);
 #line 2795 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(success);
+    BC_ASSERT(success);
 }
 
 // 0x0000000140D0FD70
@@ -32618,7 +32610,7 @@ void sub_0000000140D14920(Object_140D14920* pArg1)
     if (0)
         sub_0000000140BBFFF0(&success);
 #line 2815 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(success);
+    BC_ASSERT(success);
 }
 
 // 0x0000000140D14A60
@@ -33656,7 +33648,7 @@ void sub_0000000140D250E0(Object_140D250E0* pArg1)
     if (0)
         sub_0000000140BBFFF0(&success);
 #line 7400 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(success);
+    BC_ASSERT(success);
 }
 
 // 0x0000000140D251B0
@@ -34443,7 +34435,7 @@ static void sub_0000000140D30E00(Object_140D30E00* pArg1)
 {
     bool success = sub_0000000140C664A0((UNIT*)(*pArg1->p00), (D2ItemPlaceStrc*)(pArg1->p08), (D2ItemPlaceStrc*)(pArg1->p10), pArg1->p18, *pArg1->p20, 0);
 #line 4786 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(success);
+    BC_ASSERT(success);
 }
 
 // 0x0000000140D30EF0
@@ -34722,7 +34714,7 @@ void sub_0000000140D35BD0(Object_140D35BD0* pArg1)
     if (0)
         sub_0000000140BBFFF0(&success);
 #line 923 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(success);
+    BC_ASSERT(success);
 }
 
 // 0x0000000140D35CD0
@@ -37019,7 +37011,7 @@ void sub_0000000140D5C200(Object_140D5C200* pArg1)
     if (0)
         sub_0000000140BBFFF0(&success);
 #line 979 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(success);
+    BC_ASSERT(success);
 }
 
 // 0x0000000140D5C340
@@ -37042,7 +37034,7 @@ void sub_0000000140D5C720(Object_140D5C720* pArg1)
     if (0)
         sub_0000000140BBFFF0(&success);
 #line 4808 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(success);
+    BC_ASSERT(success);
 }
 
 // 0x0000000140D5C7E0
@@ -37201,7 +37193,7 @@ void sub_0000000140D5F500(Object_140D5F500* pArg1)
     if (0)
         sub_0000000140BBFFF0(&success);
 #line 941 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(success);
+    BC_ASSERT(success);
 }
 
 // 0x0000000140D5F5E0
@@ -37302,7 +37294,7 @@ void sub_0000000140D61080(Object_140D61080* pArg1)
     if (0)
         sub_0000000140BBFFF0(&success);
 #line 963 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(success);
+    BC_ASSERT(success);
 }
 
 // 0x0000000140D61160
@@ -37546,7 +37538,7 @@ void sub_0000000140D65700(Object_140D65700* pArg1)
     if (0)
         sub_0000000140BBFFF0(&success);
 #line 971 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(success);
+    BC_ASSERT(success);
 }
 
 // 0x0000000140D657F0
@@ -37968,7 +37960,7 @@ void sub_0000000140D6D930(Object_140D6D930* pArg1)
     if (0)
         sub_0000000140BBFFF0(&success);
 #line 987 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(success);
+    BC_ASSERT(success);
 }
 
 // 0x0000000140D6DA40
@@ -38069,7 +38061,7 @@ void sub_0000000140D6F580(Object_140D6F580* pArg1)
     if (0)
         sub_0000000140BBFFF0(&success);
 #line 932 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2_ASSERT(success);
+    BC_ASSERT(success);
 }
 
 // 0x0000000140D6F690
@@ -38283,7 +38275,7 @@ void sub_0000000140D72C30(Object_140D72C30* pArg1)
         if (0)
             sub_0000000140BBFFF0(&success);
 #line 4842 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-        D2_ASSERT(success);
+        BC_ASSERT(success);
     }
 }
 

@@ -4,7 +4,7 @@
 // iblis: std:c++17
 #include "D2R/Records.h"
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/SkillsPrivate.h"
@@ -81,7 +81,7 @@ int sub_0000000140E78860(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (!nSkillId)
         return 0;
 #line 136 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItemEffect.cpp"
-    D2_ASSERT(ptSkill->nItemEffect != 0);
+    BC_ASSERT(ptSkill->nItemEffect != 0);
     if (ptSkill->nItemEffect == 0)
         return 0;
     if ((((unsigned char*)&ptSkill->anFlags)[4] & gdwBitMasks[1]) && !sub_00000001409D8800(hUnit, nSkillId))

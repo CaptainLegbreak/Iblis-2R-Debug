@@ -1,6 +1,7 @@
 #pragma once
 // What the files of D2Common/Units share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/Inlines.h"
@@ -14,7 +15,6 @@ enum class E8 : unsigned char {};
 struct ACT;
 struct Coords;
 struct D2AnimSeqTxt;
-struct D2AssertSite;
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2FieldStrc;
@@ -588,7 +588,7 @@ float sub_00000001404200A0(float);   // 0x00000001404200A0
 float sub_0000000140420FB0(float);   // 0x0000000140420FB0
 void* sub_000000014046CB80(void*);   // 0x000000014046CB80
 void sub_000000014048D5D0(void*, void*);   // 0x000000014048D5D0
-bool sub_00000001405581D0(D2AssertSite*, const char*, ...);   // 0x00000001405581D0
+bool sub_00000001405581D0(bcErrorRecord*, const char*, ...);   // 0x00000001405581D0
 void* sub_0000000140571070(int);   // 0x0000000140571070
 void* sub_00000001405DDAA0(void*);   // 0x00000001405DDAA0
 unsigned char sub_00000001405DFF60(Object_1405DFF60*);   // 0x00000001405DFF60

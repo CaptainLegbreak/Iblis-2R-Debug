@@ -5,23 +5,13 @@
 #include <cstdarg>
 #include <new>
 #include <intrin.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "Fog/NarrowCast.h"
 #include "intrin.h"
 #include "D2Client/DebugPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct Buffer;
-struct D2AssertSite;
 struct D2DynamicPathStrc;
 struct DynArray;
 struct Element_1403C02D0;
@@ -1918,7 +1908,7 @@ void sub_00000001403B8A10(Object_1403B8A10* pArg1, long long nArg2)
         if (sub_00000001403C0120(pLocal7, pLocal9))
         {
 #line 491 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugConsole.cpp"
-            D2_ASSERT_TEXT(!"Trying to register a duplicate command name!", "!\"Trying to register a duplicate command name!\"");
+            BC_ASSERT(!"Trying to register a duplicate command name!");
             continue;
         }
         sub_00000001403C0030((Object_1403C0030*)(sub_00000001403C0170((Tree_140AA18E0*)pLocal3, &pLocal5->n00)), (Object_1403C0030_1*)pLocal5);
@@ -3427,7 +3417,7 @@ void* sub_00000001403C0170(Tree_140AA18E0* pArg1, void* pArg2)
 void* sub_00000001403C0B20(Object_1403C0B20* pArg1, void* pArg2, void* pArg3)
 {
 #line 197 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\func_poly.h"
-    D2_ASSERT_TEXT(sub_00000001403B7760(&pArg1->n00), "m_func.Impl()");
+    BC_ASSERT_TEXT(sub_00000001403B7760(&pArg1->n00), "m_func.Impl()");
     Object_1403C0B20_1** pLocal1 = (Object_1403C0B20_1**)sub_00000001403B7760(&pArg1->n00);
     ((*pLocal1)->p08)(pLocal1, pArg2, sub_00000001403B5580(pArg3));
     return pArg2;
@@ -3923,7 +3913,7 @@ int sub_00000001403C2B70(Object_1403C2B70* pArg1, void* pArg2)
 void* sub_00000001403C2E50(Object_1403C2E50* pArg1, unsigned long long nArg2, void* pArg3)
 {
 #line 805 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\string.h"
-    BC_ASSERT_HAND(nArg2 <= pArg1->n08, (&c0 = *(const char*)(&nArg2), &c1 = *(const Reported*)pArg1), "pos <= m_size", "pos\0m_size", ((bool(*)(D2AssertSite*, const void*, const void*))sub_0000000140334FE0), &c0, &c1.n08);
+    BC_ASSERT_HAND(nArg2 <= pArg1->n08, (&c0 = *(const char*)(&nArg2), &c1 = *(const Reported*)pArg1), "pos <= m_size", "pos\0m_size", ((bool(*)(bcErrorRecord*, const void*, const void*))sub_0000000140334FE0), &c0, &c1.n08);
     void* pLocal1;
     if (pArg3 < (pLocal1 = (void*)(pArg1->n08 - nArg2)))
     {
@@ -4129,7 +4119,7 @@ void* sub_00000001403C3A70(void* pArg1, void* pArg2, void* pArg3, Object_1403C3A
 void* sub_00000001403C3AD0(Object_1403C3AD0* pArg1, unsigned long long nArg2, void* pArg3, void* pArg4, unsigned long long nArg5)
 {
 #line 896 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\string.h"
-    BC_ASSERT_HAND(nArg2 <= pArg1->n08, (&c0 = *(const char*)(&nArg2), &c1 = *(const Reported*)pArg1), "pos <= m_size", "pos\0m_size", ((bool(*)(D2AssertSite*, const void*, const void*))sub_0000000140334FE0), &c0, &c1.n08);
+    BC_ASSERT_HAND(nArg2 <= pArg1->n08, (&c0 = *(const char*)(&nArg2), &c1 = *(const Reported*)pArg1), "pos <= m_size", "pos\0m_size", ((bool(*)(bcErrorRecord*, const void*, const void*))sub_0000000140334FE0), &c0, &c1.n08);
     void* pLocal1 = (void*)((char*)pArg4 - (char*)pArg1->p00);
     unsigned long long nLocal2;
     if (pArg3 < (void*)(nLocal2 = pArg1->n08 - nArg2))

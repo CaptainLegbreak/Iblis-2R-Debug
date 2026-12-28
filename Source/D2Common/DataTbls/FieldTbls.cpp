@@ -2,13 +2,9 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 9 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/DataTblsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 #define FIELD_CELL(pFieldArg, nPosX, nPosY) \
     gpFieldData[((((nPosY) - (pFieldArg)->nY + gnFieldCenterY) << 8) - (pFieldArg)->nX + gnFieldCenterX + (nPosX))]
 
@@ -133,7 +129,7 @@ void sub_0000000140B52430(unsigned char nArg1)
     sub_0000000140488590(&tLocal1, (void*)"%s\\ExpField.D2", "data\\global");
     sub_00000001419A91C0_Object* file = (sub_00000001419A91C0_Object*)FOpenFile(&tLocal1, 1);
 #line 57 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\FieldTbls.cpp"
-    D2_ASSERT(file);
+    BC_ASSERT(file);
     Object_140B52430_2 tLocal2;
     void* pLocal3;
     sub_0000000140B52CF0(&tLocal2, sub_0000000140B52D40(&pLocal3, &file));
@@ -190,7 +186,7 @@ void sub_0000000140B527B0(void* pArg1)
 {
     void* tField = pArg1;
 #line 139 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\FieldTbls.cpp"
-    D2_ASSERT(tField);
+    BC_ASSERT(tField);
     IAllocator_415AEB00* pLocal1 = bc::AllocatorInstance();
     pLocal1->pVtbl->p20(pLocal1, tField);
 }
@@ -200,7 +196,7 @@ void sub_0000000140B52830(D2FieldStrc* pArg1, int nArg2, int nArg3)
 {
     D2FieldStrc* tField = pArg1;
 #line 151 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\FieldTbls.cpp"
-    D2_ASSERT(tField);
+    BC_ASSERT(tField);
     tField->nX = nArg2;
     tField->nY = nArg3;
 }
@@ -210,7 +206,7 @@ unsigned char sub_0000000140B528A0(void* pArg1, int nArg2, int nArg3)
 {
     Object_140B528A0* tField = (Object_140B528A0*)pArg1;
 #line 164 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\FieldTbls.cpp"
-    D2_ASSERT_TEXT(tField, "tField");
+    BC_ASSERT(tField);
     int nLocal2 = (nArg3 - tField->n04) * 256 + (nArg2 - tField->n00);
     return (unsigned char)((unsigned char*)g_0000000149E92D88)[nLocal2];
 }
@@ -220,7 +216,7 @@ int D2Common_11098(D2FieldStrc* pArg1, Object_140B52940* pArg2, Object_140B52940
 {
     Object_140B52940_1* tField = (Object_140B52940_1*)pArg1;
 #line 179 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\FieldTbls.cpp"
-    D2_ASSERT_TEXT(tField, "tField");
+    BC_ASSERT(tField);
     int nLocal2 = (pArg3->n00 - tField->n04 + g_0000000149E92DA0) * 256 + (pArg2->n00 - tField->n00 + g_0000000149E92D9C);
     int nLocal3 = ((unsigned char*)g_0000000149E92D88)[nLocal2];
     pArg2->n00 += ((int*)g_00000001499BAC00)[nLocal3];

@@ -4,31 +4,14 @@
 // iblis: std:c++17
 #include <new>
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
 #include "D2R/Records.h"
 #include "D2Game/GamePrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_000000014082B430(&site, message); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct Class_140BA3D00;
-struct D2AssertSite;
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2SubstTxt;
@@ -104,7 +87,6 @@ struct Object_140C942D0_1;
 struct Object_140C942D0_2;
 struct Object_140D8A830;
 struct Object_140D9DFB0_1;
-struct VerifySite;
 
 enum class Byte : unsigned char {};
 
@@ -486,15 +468,6 @@ struct Object_140C942D0_2
     Object_140C942D0_1* p00;                // 0x00
     long long n08;                          // 0x08
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 
 
@@ -519,10 +492,10 @@ void LEVEL_ChangeAct(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4)
 {
     Object_140C8EFB0_1* ptClient = (Object_140C8EFB0_1*)pArg2;
 #line 425 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT_TEXT(ptClient, "ptClient");
+    BC_ASSERT(ptClient);
     unsigned char nLocal2 = DrlgGetActNum((unsigned char)(*(E8*)&pArg1->gameVersion), nArg3);
 #line 429 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT_TEXT(nLocal2 != ptClient->n2B8, "bNewAct != ptClient->bAct");
+    BC_ASSERT_TEXT(nLocal2 != ptClient->n2B8, "bNewAct != ptClient->bAct");
     void* pLocal3 = &pArg1->tActs;
     if (!((Object_140C8EFB0_2*)((Class_140BA3D00*)pLocal3)->operator[]((void*)(unsigned long long)(unsigned int)nLocal2))->p00)
     {
@@ -531,7 +504,7 @@ void LEVEL_ChangeAct(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4)
     ClientSetState(pArg2, 5);
     void* hUnit = ClientGetControlUnit((D2ClientStrc*)pArg2, 0);
 #line 440 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT_TEXT(hUnit, "hUnit");
+    BC_ASSERT(hUnit);
     if ((*(E8*)&pArg1->gameVersion) == (E8)1 && hUnit && !UnitGetType((UNIT*)hUnit))
     {
         sub_0000000140D76850(pArg1, (UNIT*)hUnit);
@@ -562,16 +535,16 @@ void LEVEL_ChangeAct(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4)
     void* pLocal15 = UnitGetRoom((UNIT*)hUnit);
     int fRet = ((int(*)(D2DynamicPathStrc*, void*, void*, unsigned int, int))sub_0000000140A655B0)((D2DynamicPathStrc*)pLocal14, hUnit, 0, 0, 0);
 #line 476 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT_TEXT(fRet, "fRet");
+    BC_ASSERT(fRet);
     SUNIT_SynchronizeRoomClients(pArg1, (UNIT*)hUnit, (ROOM*)pLocal15);
     fRet = ((int(*)(D2DynamicPathStrc*, void*, void*, unsigned int, int))sub_0000000140A655B0)((D2DynamicPathStrc*)pLocal14, hUnit, pLocal9, nLocal10, nLocal11);
 #line 481 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT_TEXT(fRet, "fRet");
+    BC_ASSERT(fRet);
     ClientSetRoom(pArg2, 0);
     D2GAME_PACKETS_SendHeaderOnlyPacket(pArg2, 5);
     ClientSetAct(pArg2, nLocal2);
 #line 489 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT_TEXT(hUnit, "hUnit");
+    BC_ASSERT(hUnit);
     void* pLocal17 = &pArg1->tActs;
     UNITS_SetDrlgAct((UNIT*)hUnit, nLocal2, (D2DrlgActStrc*)((Object_140C8EFB0_2*)((Class_140BA3D00*)pLocal17)->operator[]((void*)(unsigned long long)(unsigned int)nLocal2))->p00);
     sub_0000000140C910D0(pArg1, pArg2);
@@ -593,11 +566,11 @@ void LEVEL_ChangeAct(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4)
 void LEVEL_WarpUnit(D2GameStrc* ptGame, void* pArg2, int nArg3, int nArg4)
 {
 #line 512 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame");
+    BC_ASSERT(ptGame);
     unsigned char nLocal1 = DrlgGetActNum(ptGame->gameVersion, nArg3);
     void* hClient = UnitGetClient((UNIT*)pArg2);
 #line 517 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT_TEXT(hClient, "hClient");
+    BC_ASSERT(hClient);
     int nLocal3 = 0;
     void* pLocal4 = UnitGetRoom((UNIT*)pArg2);
     if (pLocal4)
@@ -624,9 +597,9 @@ void LEVEL_WarpUnit(D2GameStrc* ptGame, void* pArg2, int nArg3, int nArg4)
 int sub_0000000140C8F6E0(Object_140C8F6E0* ptGame, unsigned char nArg2)
 {
 #line 606 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame");
+    BC_ASSERT(ptGame);
 #line 607 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT_TEXT(nArg2 < (int)(long long)DataTablesGetNumActs(ptGame->n106), "bAct < DataTablesGetNumActs(ptGame->gameVersion)");
+    BC_ASSERT_TEXT(nArg2 < (int)(long long)DataTablesGetNumActs(ptGame->n106), "bAct < DataTablesGetNumActs(ptGame->gameVersion)");
     void* pLocal2 = &ptGame->n190;
     void* pLocal3 = DUNGEON_GetRoomFromAct((Object_14090C5E0*)((Object_140C8F6E0_1*)((Class_140BA3D00*)pLocal2)->operator[]((void*)(unsigned long long)(unsigned int)nArg2))->p00);
     int nLocal1 = 0;
@@ -663,7 +636,7 @@ bool GameLevelIsDesecrated(D2GameStrc* pArg1, int nArg2)
     bool inArray = sub_0000000140C92820((D2SubstTxt*)pLocal7, pLocal6, nLocal5);
     bool regionIsDesecrated = MonsterRegionIsDesecrated(pLocal1);
 #line 641 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT_MESSAGE(inArray == regionIsDesecrated, "Desecration mismatch between monster region and array");
+    BC_ASSERT_MESSAGE(inArray == regionIsDesecrated, "inArray == regionIsDesecrated", sub_000000014082B430, "Desecration mismatch between monster region and array");
     if (inArray != regionIsDesecrated)
         return false;
     return inArray;
@@ -673,12 +646,12 @@ bool GameLevelIsDesecrated(D2GameStrc* pArg1, int nArg2)
 bool sub_0000000140C8F930(Object_140C8F930* pArg1, E8 nArg2, void* pArg3, int nArg4, int nArg5, void* pArg6)
 {
 #line 679 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    if (!BC_VERIFY_VALUE_WITH(nArg2 != E8(), "desecrationType != DesecrationType::Invalid", "\"LevelDesecrate Invalid desecration type.\"", sub_0000000140C924E0, "LevelDesecrate Invalid desecration type.", &nArg4))
+    if (!BC_VERIFY_WITH(nArg2 != E8(), "desecrationType != DesecrationType::Invalid", "\"LevelDesecrate Invalid desecration type.\"", sub_0000000140C924E0, "LevelDesecrate Invalid desecration type.", &nArg4))
     {
         return false;
     }
 #line 684 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    if (!BC_VERIFY_VALUE_WITH(sub_00000001403674B0((int*)pArg3), "zoneId.IsValid()", "\"LevelDesecrate Invalid zone id.\"", sub_0000000140C92380, "LevelDesecrate Invalid zone id.", &nArg4))
+    if (!BC_VERIFY_WITH(sub_00000001403674B0((int*)pArg3), "zoneId.IsValid()", "\"LevelDesecrate Invalid zone id.\"", sub_0000000140C92380, "LevelDesecrate Invalid zone id.", &nArg4))
     {
         return false;
     }
@@ -815,7 +788,7 @@ bool sub_0000000140C90050(D2GameStrc* pArg1)
 void sub_0000000140C900A0(Object_140C900A0* pArg1, Object_140C900A0_3* pArg2, E8 nArg3)
 {
 #line 812 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    if (!BC_VERIFY_VALUE_WITH(nArg3 != E8(), "desecrationType != DesecrationType::Invalid", "\"GameDesecrateZone Invalid desecration type.\"", sub_00000001405581D0, "GameDesecrateZone Invalid desecration type."))
+    if (!BC_VERIFY_MESSAGE(nArg3 != E8(), "desecrationType != DesecrationType::Invalid", sub_00000001405581D0, "GameDesecrateZone Invalid desecration type."))
     {
         return;
     }
@@ -911,7 +884,7 @@ unsigned char sub_0000000140C906C0(D2GameStrc* pArg1, int nArg2)
             return 0;
         D2MonsterRegionStrc* region = MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&((void**)&pArg1->aptMonsterRegions)[0]), nArg2);
 #line 918 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-        D2_ASSERT(region);
+        BC_ASSERT(region);
         if (region)
             region->n2EC = pArg1->nCreatorLevel;
     }
@@ -933,7 +906,7 @@ void LEVEL_RemoveAllUnits(void* pArg1)
 void sub_0000000140C907D0(void* pArg1, ROOM* hRoom, D2ClientStrc* pArg3)
 {
 #line 219 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT(hRoom);
+    BC_ASSERT(hRoom);
     Object_140C907D0 tLocal1;
     DUNGEON_GetRoomCoordinates(hRoom, &tLocal1);
     sub_0000000140C78EA0(pArg3, RoomGetLevelID(hRoom), tLocal1.n10, tLocal1.n14);
@@ -957,7 +930,7 @@ void sub_0000000140C907D0(void* pArg1, ROOM* hRoom, D2ClientStrc* pArg3)
 void sub_0000000140C90930(void* pArg1, ROOM* hRoom, void* pArg3)
 {
 #line 276 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT(hRoom);
+    BC_ASSERT(hRoom);
     UNIT* pLocal1 = (UNIT*)sub_000000014090E170(hRoom);
     while (pLocal1)
     {
@@ -982,7 +955,7 @@ void sub_0000000140C90A60(Object_140C90A60* pArg1, ROOM* hRoom, void* pArg3)
     if (!sub_000000014090E0D0(*(void**)sub_0000000140BA3D00(pLocal1, (void*)(unsigned long long)ClientGetAct((D2ClientStrc*)pArg3))))
         return;
 #line 92 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT(hRoom);
+    BC_ASSERT(hRoom);
     void** pLocal2;
     unsigned int nLocal3;
     RoomGetClientRooms(hRoom, (ROOM***)(&pLocal2), (int*)(&nLocal3));
@@ -996,7 +969,7 @@ void sub_0000000140C90A60(Object_140C90A60* pArg1, ROOM* hRoom, void* pArg3)
 void sub_0000000140C90B40(ROOM* hRoom, void* pArg2)
 {
 #line 123 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT(hRoom);
+    BC_ASSERT(hRoom);
     void** pLocal1;
     unsigned int nLocal2;
     RoomGetClientRooms(hRoom, (ROOM***)(&pLocal1), (int*)(&nLocal2));
@@ -1010,7 +983,7 @@ void sub_0000000140C90B40(ROOM* hRoom, void* pArg2)
 void sub_0000000140C90BE0(void* pArg1, ROOM* hRoom, void* pArg3)
 {
 #line 339 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT(hRoom);
+    BC_ASSERT(hRoom);
     void** pLocal1;
     unsigned int nLocal2;
     RoomGetClientRooms(hRoom, (ROOM***)(&pLocal1), (int*)(&nLocal2));
@@ -1024,13 +997,13 @@ void sub_0000000140C90BE0(void* pArg1, ROOM* hRoom, void* pArg3)
 void LEVEL_RemoveUnitsExceptClientPlayer(ROOM* hRoom, D2ClientStrc* pArg2)
 {
 #line 136 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT(hRoom);
+    BC_ASSERT(hRoom);
     void** pLocal1;
     unsigned int nLocal2;
     RoomGetClientRooms(hRoom, (ROOM***)(&pLocal1), (int*)(&nLocal2));
     UNIT* hUnit = ClientGetControlUnit(pArg2, 0);
 #line 140 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     int nLocal3 = UnitGetType(hUnit);
     int nLocal4 = ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp", 142);
     for (unsigned int nLocal5 = 0; nLocal5 < nLocal2; ++nLocal5)
@@ -1075,7 +1048,7 @@ void sub_0000000140C90E70(D2GameStrc* pArg1)
 void LEVEL_UpdateQueuedUnitsInAllActs(D2GameStrc* ptGame)
 {
 #line 572 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame");
+    BC_ASSERT(ptGame);
     int nLocal1 = 0;
     for (; nLocal1 < (int)(long long)DataTablesGetNumActs(ptGame->gameVersion); ++nLocal1)
     {
@@ -1111,7 +1084,7 @@ void LEVEL_UpdateQueuedUnitsInAllActs(D2GameStrc* ptGame)
 void sub_0000000140C910D0(D2GameStrc* ptGame, void* pArg2)
 {
 #line 366 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame");
+    BC_ASSERT(ptGame);
     unsigned char nLocal1 = (unsigned char)ClientGetAct((D2ClientStrc*)pArg2);
     void* pLocal2 = &ptGame->tActs;
     int nLocal3 = sub_000000014090C590(((Object_140C910D0_1*)((Class_140BA3D00*)pLocal2)->operator[]((void*)(unsigned long long)(unsigned int)nLocal1))->p00);
@@ -1137,7 +1110,7 @@ void sub_0000000140C91190(void* pArg1, D2ClientStrc* pArg2)
 static void sub_0000000140C91210(void* pArg1, UNIT* hUnit, D2ClientStrc* pArg3)
 {
 #line 22 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     int nLocal1 = UnitGetType(hUnit);
     int nLocal2 = 0;
     if (sub_00000001409F4AB0(hUnit) && ClientGetControlUnit(pArg3, 0) != hUnit)
@@ -1171,7 +1144,7 @@ static void sub_0000000140C91210(void* pArg1, UNIT* hUnit, D2ClientStrc* pArg3)
 static void sub_0000000140C91380(void* pArg1, void* hRoom, void* pArg3)
 {
 #line 71 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT_TEXT(hRoom, "hRoom");
+    BC_ASSERT(hRoom);
     void* pLocal1 = sub_000000014090E080(hRoom);
     while (pLocal1)
     {
@@ -1185,7 +1158,7 @@ static void sub_0000000140C91380(void* pArg1, void* hRoom, void* pArg3)
 static void sub_0000000140C91420(void* hRoom, void* pArg2)
 {
 #line 103 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT_TEXT(hRoom, "hRoom");
+    BC_ASSERT(hRoom);
     void* pLocal1 = sub_000000014090E170(hRoom);
     while (pLocal1)
     {
@@ -1229,7 +1202,7 @@ static void LEVEL_DeleteMonsterEvents(void* pArg1, void* pArg2)
 static void sub_0000000140C91590(void* pArg1, UNIT* hUnit, void* pArg3)
 {
 #line 304 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     switch (UnitGetType(hUnit))
     {
     case 0:
@@ -1244,7 +1217,7 @@ static void sub_0000000140C91590(void* pArg1, UNIT* hUnit, void* pArg3)
 void sub_0000000140C91630(void* pArg1, void* hRoom, void* pArg3)
 {
 #line 322 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT_TEXT(hRoom, "hRoom");
+    BC_ASSERT(hRoom);
     void* pLocal1 = sub_000000014090E170(hRoom);
     while (pLocal1)
     {
@@ -1258,7 +1231,7 @@ static void sub_0000000140C916C0(D2GameStrc* pArg1, unsigned char nArg2)
 {
     int nLocal1 = DUNGEON_GetTownLevelIdFromActNo(pArg1->gameVersion, nArg2);
 #line 400 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    D2_ASSERT_TEXT(nLocal1 < DataTablesGetNumLevels(pArg1->gameVersion), "eLevelId < DataTablesGetNumLevels(ptGame->gameVersion)");
+    BC_ASSERT_TEXT(nLocal1 < DataTablesGetNumLevels(pArg1->gameVersion), "eLevelId < DataTablesGetNumLevels(ptGame->gameVersion)");
     void* pLocal2 = D2DRLG_InitAct(pArg1->gameVersion, nArg2, pArg1->dwSeed, 0, pArg1, pArg1->bDifficultyLevel, nLocal1, nullptr, nullptr);
     void* pLocal3 = &pArg1->tActs;
     *(void**)sub_0000000140BA3D00(pLocal3, (void*)(unsigned long long)(unsigned int)nArg2) = pLocal2;

@@ -4,14 +4,10 @@
 // iblis: std:c++17
 #include <cstdlib>
 #include "D2HaltAssert.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/DrlgPrivate.h"
 
-#define BC_VERIFY(expr) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 
 struct Object_1409A70A0;
 struct Object_1409F3E10;
@@ -46,7 +42,6 @@ struct Object_140B3A490_2;
 struct Object_140B3A490_3;
 struct Object_140B3A690;
 struct Object_140B3A9A0_1;
-struct VerifySite;
 
 enum { LEVEL_ID_NONE = 0 };
 
@@ -237,15 +232,6 @@ struct Object_140B3A9A0_1
     Object_140B3A9A0_1* p10;                // 0x10
     char _unk0x18[0x8];
     int n20;                                // 0x20
-};
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
 };
 
 extern void* g_0000000145CF63C0[];   // 0x0000000145CF63C0

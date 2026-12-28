@@ -5,7 +5,7 @@
 #include <cstring>
 #include <new>
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnRand.h"
 #include "D2R/Quest.h"
 #include "D2Common/CmnAccess.h"
@@ -13,10 +13,6 @@
 #include "intrin.h"
 #include "D2Game/QuestsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2AllocatorStrc;
 struct D2InventoryStrc;
@@ -1105,7 +1101,7 @@ int sub_0000000140D9B350(void* pArg1)
 {
     Object_140D9B350_1* ptGame = (Object_140D9B350_1*)pArg1;
 #line 2094 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame != nullptr");
+    BC_ASSERT_TEXT(ptGame, "ptGame != nullptr");
     Object_140D9B350* pLocal1 = (Object_140D9B350*)ptGame->p21E0;
     if (!pLocal1)
     {
@@ -1129,10 +1125,10 @@ int QuestIsActive(Game* hGame, int eQuest)
 {
     Game* ptGame = hGame;
 #line 2124 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-    D2_ASSERT(ptGame != nullptr);
+    BC_ASSERT(ptGame != nullptr);
     QuestHead* pQuestHead = ptGame->ptQuestHead;
 #line 2126 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-    D2_ASSERT(pQuestHead->bPickedSet);
+    BC_ASSERT(pQuestHead->bPickedSet);
     QuestData* ptQuest = pQuestHead->ptFirst;
     while (ptQuest)
     {
@@ -1673,7 +1669,7 @@ void sub_0000000140D9CCB0(D2GameStrc* pArg1, void* pArg2)
 {
     Object_140D9CCB0_1* pLocal1 = (Object_140D9CCB0_1*)(*(void**)&pArg1->pQuestControl);
 #line 2150 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-    D2_ASSERT_TEXT(pLocal1->n0C, "pQuestHead->bPickedSet");
+    BC_ASSERT_TEXT(pLocal1->n0C, "pQuestHead->bPickedSet");
     Object_140D9CCB0_2 tLocal2;
     tLocal2.n00 = 41;
     sub_00000001409A55B0((void**)pLocal1->p10, &tLocal2.n01, 96, 0);
@@ -1688,12 +1684,12 @@ void* sub_0000000140D9CD70(Object_140D9CD70* pArg1, Object_140D9CD70_2* game, vo
     Object_140D9CD70_1 tLocal2;
     memset(&tLocal1.an01, 0, 41);
 #line 1142 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-    D2_ASSERT(game->hsQuestList);
+    BC_ASSERT(game->hsQuestList);
     void* pLocal3 = sub_0000000140BC9360((D2GameStrc*)game, pArg3);
     for (Object_140D9CD70_4* pQuest = game->hsQuestList->p00; pQuest; pQuest = pQuest->p310)
     {
 #line 1147 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-        D2_ASSERT(pQuest->Id < (41) && pQuest->Id >= 0);
+        BC_ASSERT(pQuest->Id < (41) && pQuest->Id >= 0);
         if (!pQuest->n13)
             continue;
         else if (!pQuest->p2F8)
@@ -1819,7 +1815,7 @@ int sub_0000000140D9D590(D2GameStrc* pArg1)
     else
     {
 #line 2273 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-        D2_ASSERT(pQuestInfo);
+        BC_ASSERT(pQuestInfo);
         return 0;
     }
 }
@@ -1954,7 +1950,7 @@ int QUESTS_CreateChainRecord(D2GameStrc* pArg1, UNIT* pArg2, int nQuest)
     if (nQuest < 0)
     {
 #line 271 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-        D2_ASSERT(nQuest >= 0);
+        BC_ASSERT(nQuest >= 0);
         return 0;
     }
     D2QuestDataStrc* pLocal1 = QUESTS_GetQuestData(pArg1, nQuest);
@@ -2028,7 +2024,7 @@ void sub_0000000140D9DE20(D2GameStrc** pArg1)
         return;
     }
 #line 2523 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-    D2_ASSERT(pQuestInfo);
+    BC_ASSERT(pQuestInfo);
 }
 
 // 0x0000000140D9DEA0
@@ -2061,7 +2057,7 @@ int sub_0000000140D9DFB0(D2GameStrc* pArg1, int nArg2, int nArg3)
 {
     Object_140D9DFB0_1* pLocal1 = (Object_140D9DFB0_1*)(*(void**)&pArg1->pQuestControl);
 #line 2226 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-    D2_ASSERT_TEXT(pLocal1->n0C, "pQuestHead->bPickedSet");
+    BC_ASSERT_TEXT(pLocal1->n0C, "pQuestHead->bPickedSet");
     return sub_00000001409A5180(pLocal1->p10, nArg2, nArg3);
 }
 
@@ -2118,7 +2114,7 @@ void QUESTS_PlayerJoinedGame(D2GameStrc* ptGame, UNIT* hPlayer, int bNoPick)
                     else
                     {
 #line 1590 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-                        D2_ASSERT_TEXT(((D2QuestInitStrc*)sgQuestInit)[Index].bAct < DataTablesGetNumActs(ptGame->gameVersion), "sgQuestInit[Index].bAct < DataTablesGetNumActs(ptGame->gameVersion)");
+                        BC_ASSERT_TEXT(((D2QuestInitStrc*)sgQuestInit)[Index].bAct < DataTablesGetNumActs(ptGame->gameVersion), "sgQuestInit[Index].bAct < DataTablesGetNumActs(ptGame->gameVersion)");
                     }
                 }
             }
@@ -2176,7 +2172,7 @@ void QUESTS_PlayerJoinedGame(D2GameStrc* ptGame, UNIT* hPlayer, int bNoPick)
         else
         {
 #line 1650 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-            D2_ASSERT(pQuestInfo != nullptr);
+            BC_ASSERT(pQuestInfo != nullptr);
             tIntro.abNotIntro[Index] = 0;
         }
     }
@@ -2311,9 +2307,9 @@ void QUESTS_DebugCommand(D2GameStrc* ptGame, UNIT* hPlayer, const char* szComman
 int QUESTS_ActiveCycler(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hNPC)
 {
 #line 2165 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-    D2_ASSERT(UnitGetType(hPlayer) == (WORD)UNIT_PLAYER);
+    BC_ASSERT(UnitGetType(hPlayer) == (WORD)UNIT_PLAYER);
 #line 2166 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-    D2_ASSERT(UnitGetType(hNPC) == (WORD)UNIT_MONSTER);
+    BC_ASSERT(UnitGetType(hNPC) == (WORD)UNIT_MONSTER);
 #line 2167 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
     unsigned short nNpcId = UnitGetClassEx(hNPC, __FILE__, __LINE__);
 #line 2168 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
@@ -2321,7 +2317,7 @@ int QUESTS_ActiveCycler(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hNPC)
         return 0;
     D2QuestHeadStrc* pQuestHead = (*(D2QuestHeadStrc**)&ptGame->pQuestControl);
 #line 2173 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-    D2_ASSERT(pQuestHead->bPickedSet);
+    BC_ASSERT(pQuestHead->bPickedSet);
     D2ClientStrc* hClient = UnitGetClient(hPlayer);
     unsigned char nAct = ((unsigned char(*)(D2ClientStrc*))ClientGetAct)(hClient);
     D2QuestStrc* pQuest = pQuestHead->pFirst;
@@ -2335,10 +2331,10 @@ int QUESTS_ActiveCycler(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hNPC)
         if (pQuest->pActiveFilter)
         {
 #line 2187 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-            D2_ASSERT(UnitGetPlayerInfo(hPlayer) != nullptr);
+            BC_ASSERT(UnitGetPlayerInfo(hPlayer) != nullptr);
             void* hQuestRecord = sub_0000000140BC9360(ptGame, hPlayer);
 #line 2189 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-            D2_ASSERT(hQuestRecord != nullptr);
+            BC_ASSERT(hQuestRecord != nullptr);
             if (pQuest->pActiveFilter(pQuest, nNpcId, hPlayer, hQuestRecord, hNPC))
             {
                 D2QuestPacketStrc tPacket;
@@ -2353,7 +2349,7 @@ int QUESTS_ActiveCycler(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hNPC)
         else
         {
 #line 2203 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-            D2_ASSERT(pQuest->pActiveFilter != nullptr);
+            BC_ASSERT(pQuest->pActiveFilter != nullptr);
         }
         pQuest = pQuest->pNext;
     }
@@ -2452,7 +2448,7 @@ D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* ptGame, int nId)
     if (nId < 0)
     {
 #line 113 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-        D2_ASSERT(nId >= 0);
+        BC_ASSERT(nId >= 0);
         return 0;
     }
     if (!ptInfo)
@@ -2472,7 +2468,7 @@ void* sub_0000000140D9F710(void* hUnit, int nArg2)
 {
     Object_140D9F710* pLocal1 = (Object_140D9F710*)UnitGetQuestEventList((UNIT*)hUnit);
 #line 139 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-    D2_ASSERT_TEXT(hUnit, "hUnit");
+    BC_ASSERT(hUnit);
     while (pLocal1 && pLocal1->p00)
     {
         if (pLocal1->p00->n00 == nArg2)
@@ -2491,7 +2487,7 @@ void QUESTS_CreateTimer(Quest* pArg1, void* pArg2, int nArg3)
     if (pQuestHead)
     {
 #line 1020 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-        D2_ASSERT(!pQuestHead->bExecuting);
+        BC_ASSERT(!pQuestHead->bExecuting);
         Object_140D9F7B0_2* pLocal1 = (*(Object_140D9F7B0_2**)&pQuestHead->p18);
         Object_140D9F7B0_2* pLocal2 = (Object_140D9F7B0_2*)sub_0000000140DA5170(sub_0000000141A00380());
         pLocal2->p18 = pLocal1;
@@ -2510,7 +2506,7 @@ void sub_0000000140D9F8A0(Object_140D9F8A0_1* pArg1, void* pArg2)
     if (pQuestHead)
     {
 #line 1041 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-        D2_ASSERT(!pQuestHead->bExecuting);
+        BC_ASSERT(!pQuestHead->bExecuting);
         Object_140D9F8A0_3* pLocal1 = pQuestHead->p18;
         Object_140D9F8A0_3* pLocal2 = nullptr;
         while (pLocal1)
@@ -2552,7 +2548,7 @@ void QUESTS_DeleteItem(D2GameStrc* ptGame, UNIT* hPlayer, int dwCode, D2QuestDif
         int nItemGUID = UnitGetIdEx(hItem, __FILE__, __LINE__);
         bool success = ((bool(*)(void*, void*, void*, void*, void*, void*, void*, unsigned char))sub_0000000140C66C50)(hPlayer, nullptr, &tPlace, nullptr, &nItemGUID, nullptr, (void*)1, 1);
 #line 1241 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-        D2_ASSERT(success);
+        BC_ASSERT(success);
         if (0)
             sub_0000000140BBFFF0(&success);
         switch (tPlace.nMode)
@@ -2589,7 +2585,7 @@ void QUESTS_DeleteItem(D2GameStrc* ptGame, UNIT* hPlayer, int dwCode, D2QuestDif
             int nItemGUID = UnitGetIdEx(hItem, __FILE__, __LINE__);
             bool success = ((bool(*)(void*, void*, void*, void*, void*, void*, void*, unsigned char))sub_0000000140C66C50)(hCorpse, nullptr, &tPlace, nullptr, &nItemGUID, nullptr, (void*)1, 1);
 #line 1274 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-            D2_ASSERT(success);
+            BC_ASSERT(success);
             if (0)
                 sub_0000000140BBFFF0(&success);
             ITEMS_RemoveFromAllPlayers(ptGame, hItem);
@@ -2665,7 +2661,7 @@ void QUESTS_UnitIterate(D2QuestDataStrc* pArg1, int nArg2, UNIT* pArg3, int(*pfn
         if (pfnIterate != 0)
             ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pArg1->pGame, 0, pArg3, (int(*)(D2GameStrc*,UNIT*,void*))pfnIterate);
 #line 1488 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-        D2_ASSERT(pfnIterate != nullptr);
+        BC_ASSERT(pfnIterate != nullptr);
     }
 }
 
@@ -2935,7 +2931,7 @@ void* QUESTS_GetGlobalSeed(D2GameStrc* pArg1)
         return &pQuestHead->n24;
     }
 #line 520 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-    D2_ASSERT_TEXT(pQuestHead, "pQuestHead != nullptr");
+    BC_ASSERT_TEXT(pQuestHead, "pQuestHead != nullptr");
     return 0;
 }
 
@@ -2988,7 +2984,7 @@ int QUESTS_SetObjectSelection(D2QuestObjectArgStrc* pObjectParam)
     if (ptObjectsTxt->abOperable[1])
         EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 1, pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
 #line 3305 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-    D2_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);
+    BC_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);
     return 1;
 }
 
@@ -3062,9 +3058,9 @@ static int sub_0000000140DA17E0(void* pArg1, void* hUnit, void* pQuest)
 {
     Object_140DA17E0* pLocal1 = (Object_140DA17E0*)UnitGetQuestEventList((UNIT*)hUnit);
 #line 86 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
 #line 87 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-    D2_ASSERT(pQuest);
+    BC_ASSERT(pQuest);
     while (pLocal1 && pLocal1->p00)
     {
         if (pLocal1->p00 == pQuest)
@@ -3177,7 +3173,7 @@ void sub_0000000140DA1D20(Object_140DA1D20* pQuest, unsigned char* pArg2, void* 
         if (sub_00000001409A5180(pArg3, pQuest->eFilter, 13) == 1)
         {
 #line 1078 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-            D2_ASSERT(pQuest->eFilter < (41));
+            BC_ASSERT(pQuest->eFilter < (41));
             if (pQuest->eFilter < 41)
                 *pArg2 = pQuest->n13;
         }
@@ -3307,7 +3303,7 @@ static void sub_0000000140DA20F0(D2GameStrc* pArg1, int nArg2)
         return;
     }
 #line 1544 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-    D2_ASSERT(pQuestInfo != nullptr);
+    BC_ASSERT(pQuestInfo != nullptr);
 }
 
 // 0x0000000140DA2170
@@ -3321,7 +3317,7 @@ static void sub_0000000140DA2170(D2GameStrc* pArg1, int nArg2)
         return;
     }
 #line 1731 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-    D2_ASSERT(pQuestInfo != nullptr);
+    BC_ASSERT(pQuestInfo != nullptr);
 }
 
 // 0x0000000140DA21F0

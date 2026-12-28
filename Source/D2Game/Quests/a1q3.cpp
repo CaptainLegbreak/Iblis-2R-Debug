@@ -3,14 +3,10 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/Quest.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2Game/QuestsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Object_140DA0860;
 struct Object_140DA52F0;
@@ -337,7 +333,7 @@ int sub_0000000140F11250(Object_140F11250* pObjectParam)
         QUESTS_UnitIterate(pLocal3, 1, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT1Q3_UnitIterate_StatusCyclerEx, false);
     }
 #line 640 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q3.cpp"
-    D2_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);
+    BC_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);
     int nLocal11 = 1;
     sub_0000000140F234E0(&tLocal2);
     return nLocal11;
@@ -358,7 +354,7 @@ void sub_0000000140F121E0(void* pArg1, void* pArg2)
     if (!pQuestInfo)
     {
 #line 312 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q3.cpp"
-        D2_ASSERT_TEXT(pQuestInfo, "pQuestInfo != nullptr");
+        BC_ASSERT_TEXT(pQuestInfo, "pQuestInfo != nullptr");
         return;
     }
     pQuestInfo->bActive = 0;

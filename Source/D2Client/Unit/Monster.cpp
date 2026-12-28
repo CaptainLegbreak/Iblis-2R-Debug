@@ -6,16 +6,11 @@
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/UnitPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2AnimSeqTxt;
-struct D2DetailedAssertSite;
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2UnitStrc;
@@ -2392,7 +2387,7 @@ static void MONSTER_UpdateFrame(void* pArg1)
 static void sub_0000000140615550(UNIT* ptUnit)
 {
 #line 1134 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp"
-    D2_ASSERT(ptUnit && UnitGetType(ptUnit) == UNIT_MONSTER);
+    BC_ASSERT(ptUnit && UnitGetType(ptUnit) == UNIT_MONSTER);
     if (!ptUnit || UnitGetType(ptUnit) != 1)
         return;
     D2SkillStrc* pLocal1 = UNITS_GetUsedSkill(ptUnit);
@@ -2566,7 +2561,7 @@ int sub_0000000140615980(UNIT* pArg1, Object_140615980_2* pArg2)
 void sub_0000000140615BD0(UNIT* ptUnit, Object_140615BD0* ptModeTbl)
 {
 #line 1371 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp"
-    D2_ASSERT(ptUnit && UnitGetType(ptUnit) == UNIT_MONSTER && ptModeTbl);
+    BC_ASSERT(ptUnit && UnitGetType(ptUnit) == UNIT_MONSTER && ptModeTbl);
     switch (ptModeTbl->n04)
     {
     case 0:
@@ -2707,10 +2702,10 @@ static void sub_0000000140616340(void* pArg1, void* pArg2, Object_140616340_7* p
 {
     Object_140616340_1* ptParamsPath = (Object_140616340_1*)pArg2;
 #line 1889 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp"
-    D2_ASSERT_TEXT(ptParamsPath, "ptParamsPath");
+    BC_ASSERT(ptParamsPath);
     Object_140616340* ptPath = (Object_140616340*)UnitGetPath((UNIT*)pArg1);
 #line 1892 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp"
-    D2_ASSERT_TEXT(ptPath, "ptPath");
+    BC_ASSERT(ptPath);
     ptPath->nB8 = ptParamsPath->n39;
     if (ptPath->nB8 <= 0)
     {
@@ -2805,7 +2800,7 @@ void* sub_00000001406183B0(Object_1406183B0* pArg1)
 void sub_0000000140618BA0(void* pArg1, ...)
 {
     void* pLocal1 = (void*)12;
-    sub_000000014034D200((D2AssertSite*)((D2DetailedAssertSite*)g_0000000149970250), (void*)"The message queue for telemetry event %d must be of size greater than 0", &pLocal1);
+    sub_000000014034D200((bcErrorRecord*)(g_0000000149970250), (void*)"The message queue for telemetry event %d must be of size greater than 0", &pLocal1);
 }
 
 // 0x0000000140618F90

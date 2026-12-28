@@ -6,29 +6,12 @@
 #include <new>
 #include <intrin.h>
 #include <stdarg.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "Fog/NarrowCast.h"
 #include "intrin.h"
 #include "D2Common/DataTblsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001409395B0(&site, message); }() && (__debugbreak(), 0))))
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_VERIFY_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_ARGS(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
 
 struct Array_1409C8CC0;
 struct Array_1409C8EA0;
@@ -41,7 +24,6 @@ struct BinField;
 struct Buffer;
 struct Class_1409B3F10_1409C4C20;
 struct Class_1409B3F10_1409CF290;
-struct D2AssertSite;
 struct D2SubstTxt;
 struct D2TaskHandle;
 struct Element_1409C4DE0;
@@ -360,7 +342,6 @@ struct Streamer;
 struct TerrorZoneLevelGroupTxt;
 struct Vector_1409C4DE0;
 struct Vector_1409C4FA0;
-struct VerifySite;
 
 enum { NUM_LEVEL_TYPES = 36 };
 enum { NUM_BASE_TILES = 20 };
@@ -1887,15 +1868,6 @@ struct Vector_1409C4FA0
     Element_1409C4FA0& operator[](unsigned long long);   // 0x00000001409C4FA0
     void* _unk0x00[1];
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 extern void* g_00000001499973B0;   // 0x00000001499973B0
 extern char g_0000000149E90FF0[];   // 0x0000000149E90FF0
@@ -1949,7 +1921,7 @@ TerrorZoneLevelGroupTxt const* sub_00000001409AF0D0(unsigned char ver, int eLeve
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(ver);
 #line 70 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
-    D2_ASSERT(eLevelGroup > 0 && eLevelGroup < DataTablesGetNumLevelGroups(ver));
+    BC_ASSERT(eLevelGroup > 0 && eLevelGroup < DataTablesGetNumLevelGroups(ver));
     if (eLevelGroup <= 0 || eLevelGroup >= DataTablesGetNumLevelGroups(ver))
         return nullptr;
     return (TerrorZoneLevelGroupTxt const*)((void*)&pLocal1->tbl1480[eLevelGroup]);
@@ -1960,7 +1932,7 @@ void* DATATBLS_GetLevelsTxtRecord(unsigned char nArg1, int nArg2)
 {
     Object_1409AF180* pLocal1 = (Object_1409AF180*)DataTablesGetInstance(nArg1);
 #line 284 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
-    D2_ASSERT_TEXT(nArg2 > 0 && nArg2 < DataTablesGetNumLevels(nArg1), "eLevelId > 0 && eLevelId < DataTablesGetNumLevels(ver)");
+    BC_ASSERT_TEXT(nArg2 > 0 && nArg2 < DataTablesGetNumLevels(nArg1), "eLevelId > 0 && eLevelId < DataTablesGetNumLevels(ver)");
     if (nArg2 <= 0 || nArg2 >= DataTablesGetNumLevels(nArg1))
     {
         return 0;
@@ -1980,7 +1952,7 @@ unsigned char sub_00000001409AF270(unsigned char ver, int eLevelId)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(ver);
 #line 305 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
-    D2_ASSERT(eLevelId > 0 && eLevelId < DataTablesGetNumLevels(ver));
+    BC_ASSERT(eLevelId > 0 && eLevelId < DataTablesGetNumLevels(ver));
     if (eLevelId <= 0 || eLevelId >= DataTablesGetNumLevels(ver))
         return 0;
     return ((Object_1409AF270*)((void*)&pLocal1->levelDataTbl[eLevelId]))->n0F;
@@ -1991,7 +1963,7 @@ unsigned char sub_00000001409AF320(unsigned char ver, int eLevelId)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(ver);
 #line 318 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
-    D2_ASSERT(eLevelId > 0 && eLevelId < DataTablesGetNumLevels(ver));
+    BC_ASSERT(eLevelId > 0 && eLevelId < DataTablesGetNumLevels(ver));
     if (eLevelId <= 0 || eLevelId >= DataTablesGetNumLevels(ver))
         return 0;
     return ((Object_1409AF320*)((void*)&pLocal1->levelDataTbl[eLevelId]))->n11;
@@ -2002,7 +1974,7 @@ unsigned char sub_00000001409AF3D0(unsigned char ver, int eLevelId)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(ver);
 #line 331 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
-    D2_ASSERT(eLevelId > 0 && eLevelId < DataTablesGetNumLevels(ver));
+    BC_ASSERT(eLevelId > 0 && eLevelId < DataTablesGetNumLevels(ver));
     if (eLevelId <= 0 || eLevelId >= DataTablesGetNumLevels(ver))
         return 0;
     return ((Object_1409AF3D0*)((void*)&pLocal1->levelDataTbl[eLevelId]))->n10;
@@ -2012,7 +1984,7 @@ unsigned char sub_00000001409AF3D0(unsigned char ver, int eLevelId)
 int sub_00000001409AF480(unsigned char nArg1, int nArg2, unsigned char bDifficultyLevel, int nArg4)
 {
 #line 354 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
-    D2_ASSERT(bDifficultyLevel < (3));
+    BC_ASSERT(bDifficultyLevel < (3));
     if (bDifficultyLevel >= 3)
         return 1;
     Object_1409AF480* pLocal1 = (Object_1409AF480*)DATATBLS_GetLevelsTxtRecord(nArg1, nArg2);
@@ -2057,7 +2029,7 @@ int sub_00000001409AF610(int nArg1, int nArg2, int nArg3, int nArg4)
         return nLocal1;
     }
 #line 1306 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
-    D2_ASSERT_TEXT(nLocal5 != -1, "nEnd != -1");
+    BC_ASSERT_TEXT(nLocal5 != -1, "nEnd != -1");
     int nLocal6 = nLocal4;
     for (; nLocal6 < nLocal5; ++nLocal6)
     {
@@ -2078,7 +2050,7 @@ void* DATATBLS_GetLevelDefRecord(unsigned char ver, int eLevelId)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(ver);
 #line 500 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
-    D2_ASSERT(eLevelId >= 0 && eLevelId < DataTablesGetNumLevels(ver));
+    BC_ASSERT(eLevelId >= 0 && eLevelId < DataTablesGetNumLevels(ver));
     if (eLevelId < 0 || eLevelId >= DataTablesGetNumLevels(ver))
         return nullptr;
     void* pLocal2 = (unsigned char*)&pLocal1->tbl14A0;
@@ -2098,7 +2070,7 @@ void* DATATBLS_GetLvlPrestTxtRecord(unsigned char nArg1, int nArg2)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 730 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
-    D2_ASSERT_TEXT(nArg2 >= 0 && (unsigned long long)(long long)nArg2 < (unsigned long long)((void*)pLocal1->drlgPresetDefs.size()), "ePresetDef >= 0 && size_t(ePresetDef) < dataTable->drlgPresetDefs.size()");
+    BC_ASSERT_TEXT(nArg2 >= 0 && (unsigned long long)(long long)nArg2 < (unsigned long long)((void*)pLocal1->drlgPresetDefs.size()), "ePresetDef >= 0 && size_t(ePresetDef) < dataTable->drlgPresetDefs.size()");
     if (nArg2 < 0 || (unsigned long long)(long long)nArg2 >= (unsigned long long)((void*)pLocal1->drlgPresetDefs.size()))
         return nullptr;
     return ((void*)&pLocal1->drlgPresetDefs[nArg2]);
@@ -2122,7 +2094,7 @@ void* sub_00000001409AFAC0(unsigned char nArg1, int nArg2, unsigned char nArg3)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 808 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
-    D2_ASSERT_TEXT(!sub_00000001409CC9A0((unsigned char*)&pLocal1->tbl1890), "!dataTable->warpDefs.empty()");
+    BC_ASSERT_TEXT(!sub_00000001409CC9A0((unsigned char*)&pLocal1->tbl1890), "!dataTable->warpDefs.empty()");
     Object_1409AFAC0 tLocal2;
     void* pLocal3 = *(void**)sub_00000001409C27C0(&tLocal2, &nArg2, &nArg3);
     void* pLocal4 = pLocal3;
@@ -2130,7 +2102,7 @@ void* sub_00000001409AFAC0(unsigned char nArg1, int nArg2, unsigned char nArg3)
     void* pLocal6 = ((void*)pLocal1->tbl1890.data());
     void* pLocal7 = sub_00000001409C0AA0((Object_1409C0AA0*)pLocal6, pLocal5, pLocal4);
 #line 817 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pLocal7 != sub_00000001409CCB60((unsigned char*)&pLocal1->tbl1890), "i != dataTable->warpDefs.end()", "Error in DRLG related to stairs that connect levels");
+    BC_ASSERT_MESSAGE(pLocal7 != sub_00000001409CCB60((unsigned char*)&pLocal1->tbl1890), "i != dataTable->warpDefs.end()", sub_00000001409395B0, "Error in DRLG related to stairs that connect levels");
     return pLocal7 == sub_00000001409CCB60((unsigned char*)&pLocal1->tbl1890) ? nullptr : pLocal7;
 }
 
@@ -2145,7 +2117,7 @@ void* sub_00000001409AFC20(unsigned char nArg1, int nArg2)
     void* pLocal6 = ((void*)pLocal1->tbl18C0.data());
     void* pLocal7 = sub_00000001409C09C0((D2SubstTxt*)pLocal6, pLocal5, nLocal4);
 #line 864 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
-    D2_ASSERT_TEXT(pLocal7 != sub_00000001409CCA90((unsigned char*)&pLocal1->tbl18C0), "i != dataTable->mazeDefs.end()");
+    BC_ASSERT_TEXT(pLocal7 != sub_00000001409CCA90((unsigned char*)&pLocal1->tbl18C0), "i != dataTable->mazeDefs.end()");
     return pLocal7;
 }
 
@@ -2154,7 +2126,7 @@ void* sub_00000001409AFD00(unsigned char nArg1, int nType)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 981 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
-    D2_ASSERT(nType >= 0);
+    BC_ASSERT(nType >= 0);
     return ((void*)&pLocal1->tbl18D8[*(unsigned long long*)((void*)&pLocal1->tbl18F0[nType])]);
 }
 
@@ -2368,7 +2340,7 @@ void sub_00000001409B01A0(unsigned char nArg1)
     sub_00000001409C4AA0(&pLocal1->n1460, sub_00000001409BC3B0(&tLocal2, nArg1, (void*)"Levels", aLocal3));
     sub_0000000140947D10(&tLocal2);
 #line 253 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
-    D2_ASSERT_TEXT(((void*)((D2DataTablesStrc*)pLocal1)->levelDataTbl.size()) < (void*)0x400, "dataTable->levelDataTbl.size() < MAX_LEVEL_ID");
+    BC_ASSERT_TEXT(((void*)((D2DataTablesStrc*)pLocal1)->levelDataTbl.size()) < (void*)0x400, "dataTable->levelDataTbl.size() < MAX_LEVEL_ID");
     void* pLocal4 = &pLocal1->n1460;
     Object_1409B01A0_2* pLocal5 = (Object_1409B01A0_2*)sub_0000000140396420(pLocal4);
     void* pLocal6 = sub_0000000140397890((Object_140397890_1*)pLocal4);
@@ -2778,7 +2750,7 @@ void DATATBLS_LoadLvlSubTxt(unsigned char nArg1)
     {
         sub_0000000140B3EEC0(nArg1, (Object_140B3EEC0_1*)((void*)&pLocal1->tbl1938[nLocal22]), &((Object_1409B4F50_10*)(&pLocal16->n04))->n00);
 #line 945 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
-        D2_ASSERT_TEXT(((Object_1409B4F50_12*)((void*)&pLocal1->tbl1938[nLocal22]))->p00->n88, "dataTable->subsFiles[ii]->nClusters");
+        BC_ASSERT_TEXT(((Object_1409B4F50_12*)((void*)&pLocal1->tbl1938[nLocal22]))->p00->n88, "dataTable->subsFiles[ii]->nClusters");
     }
     sub_00000001409C4520(&tLocal15);
 }
@@ -2893,7 +2865,7 @@ void DATATBLS_LoadAutomapTxt(unsigned char nArg1)
             ++pLocal5->n1C;
         }
 #line 1264 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
-        D2_ASSERT_TEXT(pLocal5->n1C, "sub.nCelNum");
+        BC_ASSERT_TEXT(pLocal5->n1C, "sub.nCelNum");
     }
     sub_00000001409C4540(&tLocal1);
     int nLocal7 = 0;
@@ -2992,7 +2964,7 @@ static int sub_00000001409B6540(char* pArg1)
             return ii;
     }
 #line 1161 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
-    D2_ASSERT(ii < NUM_LEVEL_TYPES);
+    BC_ASSERT(ii < NUM_LEVEL_TYPES);
     return 0;
 }
 
@@ -3008,7 +2980,7 @@ static int sub_00000001409B65E0(char* pArg1)
             return ii;
     }
 #line 1208 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
-    D2_ASSERT(ii < NUM_BASE_TILES);
+    BC_ASSERT(ii < NUM_BASE_TILES);
     return 0;
 }
 
@@ -3347,18 +3319,13 @@ void* sub_00000001409BCBF0(void* pArg1, unsigned char nArg2, void* pArg3, void* 
     return pArg1;
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014034D340(&site, message); }() && (__debugbreak(), 0))))
 // 0x00000001409BCE30
 void* sub_00000001409BCE30(Object_1409BCE30* pArg1, void* pArg2, void* pArg3, int nArg4, unsigned char nArg5)
 {
 #line 264 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\Jobs.h"
-    D2_ASSERT_TEXT_MESSAGE(!sub_000000014033AD00(&pArg1->n00), "!m_shutdown", "Cannot enqueue a job before initializing the job system or while shutting down!");
+    BC_ASSERT_MESSAGE(!sub_000000014033AD00(&pArg1->n00), "!m_shutdown", sub_000000014034D340, "Cannot enqueue a job before initializing the job system or while shutting down!");
 #line 267 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\Jobs.h"
-    D2_ASSERT_ARGS(sub_0000000140356FE0(sub_0000000140357720(nArg5, 2)) || nArg4 == 0, "!(flags & JobMask::FileOperation) || pri == JobPriority::Normal", "\"FileOperation jobs may never be higher priority than normal or they may starve other critical work!\\n\" \"Ensure that all calls to EnqueueJob in code do not violate this rule!\"", sub_000000014034D470, "FileOperation jobs may never be higher priority than normal or they may starve other critical work!\nEnsure that all calls to EnqueueJob in code do not violate this rule!");
+    BC_ASSERT_WITH(sub_0000000140356FE0(sub_0000000140357720(nArg5, 2)) || nArg4 == 0, "!(flags & JobMask::FileOperation) || pri == JobPriority::Normal", "\"FileOperation jobs may never be higher priority than normal or they may starve other critical work!\\n\" \"Ensure that all calls to EnqueueJob in code do not violate this rule!\"", sub_000000014034D470, "FileOperation jobs may never be higher priority than normal or they may starve other critical work!\nEnsure that all calls to EnqueueJob in code do not violate this rule!");
     if (sub_0000000140357710(sub_0000000140357720(nArg5, 2)))
         nArg4 = 0;
     void* pLocal1 = sub_0000000141974F10((void*)72, (void*)8);
@@ -3377,11 +3344,6 @@ void* sub_00000001409BCE30(Object_1409BCE30* pArg1, void* pArg2, void* pArg3, in
     sub_0000000140356950(&pLocal3);
     return pArg2;
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001409395B0(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x00000001409BD240
 void* sub_00000001409BD240(void* pArg1)

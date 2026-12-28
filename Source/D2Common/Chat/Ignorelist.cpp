@@ -6,14 +6,10 @@
 #include <cstring>
 #include <intrin.h>
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2Common/ChatPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct IAllocator_415AEB00;
 struct Interface_1408FFD50;
@@ -746,7 +742,7 @@ public:
 int sub_00000001408FFC30(void* pArg1, void* pArg2, void* name, void* pArg4)
 {
 #line 420 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Chat\\Ignorelist.cpp"
-    D2_ASSERT_TEXT(name, "name");
+    BC_ASSERT(name);
     ((unsigned char*)name)[0] = 0;
     Object_1408FFC30 tLocal1 = {};
     sub_00000001408FFAB0(pArg1, (char*)pArg2, (char*)(&tLocal1), (void*)256);

@@ -4,7 +4,7 @@
 // iblis: std:c++17
 #include <cstring>
 #include "D2R/Records.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Client/SkillsPrivate.h"
@@ -43,7 +43,7 @@ int sub_000000014089C250(UNIT* pArg1, int nArg2, int nArg3)
         return 0;
     int nMissile = sub_000000014089F2E0(pArg1, nArg2);
 #line 133 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsDruid.cpp"
-    D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver));
+    BC_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver));
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ver))
         return 0;
     UNITS_SetUnitFlag40(pArg1, 1);
@@ -62,7 +62,7 @@ int sub_000000014089C3A0(UNIT* pArg1, int nArg2, int nArg3)
         return 0;
     int nMissile = sub_000000014089F2E0(pArg1, nArg2);
 #line 165 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsDruid.cpp"
-    D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver));
+    BC_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver));
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ver))
         return 0;
     UNITS_SetUnitFlag40(pArg1, 1);
@@ -81,7 +81,7 @@ int sub_000000014089C4F0(UNIT* pArg1, int nArg2, int nArg3)
         return 0;
     int nMissile = sub_000000014089F2E0(pArg1, nArg2);
 #line 197 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsDruid.cpp"
-    D2_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver));
+    BC_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver));
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ver))
         return 0;
     UNITS_SetUnitFlag40(pArg1, 1);

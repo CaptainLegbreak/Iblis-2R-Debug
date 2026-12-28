@@ -1,6 +1,7 @@
 #pragma once
 // Small functions the optimizer always folds into their callers: Blizzard has them in headers (Debug keeps one copy of each, among the first files
 // that use it). Which headers isn't known, so they stand together here. tools/file_check.py --headers compares every one with Debug.
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2R/Drlg.h"
@@ -683,7 +684,7 @@ inline void* sub_00000001403B12F0(Object_1403B12F0* pArg1)
 inline size_t SStrLen(const char* string)
 {
 #line 286 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\include\\SStr.inl"
-    D2_ASSERT(string != nullptr);
+    BC_ASSERT(string != nullptr);
     return strlen(string);
 }
 
@@ -695,17 +696,13 @@ inline void* sub_00000001403D3AC0(void* pArg1, void* pArg2)
     return pArg1;
 }
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 // 0x00000001403ED400
 inline void* SStrCatSafe(void* dest, void* source, void* pArg3)
 {
 #line 331 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\include\\SStr.inl"
-    D2_ASSERT_TEXT(dest, "dest != nullptr");
+    BC_ASSERT_TEXT(dest, "dest != nullptr");
 #line 332 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\include\\SStr.inl"
-    D2_ASSERT_TEXT(source, "source != nullptr");
+    BC_ASSERT_TEXT(source, "source != nullptr");
     unsigned long long nLocal1 = (unsigned long long)sub_0000000143AB2EA0(dest, pArg3);
     if ((void*)nLocal1 == pArg3)
     {
@@ -718,7 +715,6 @@ inline void* SStrCatSafe(void* dest, void* source, void* pArg3)
     return (char*)pLocal2 + nLocal1;
 }
 
-#undef D2_ASSERT_TEXT
 // 0x000000014040E7A0
 inline void* sub_000000014040E7A0(Object_14040E7A0_1* pArg1, float fArg2)
 {
@@ -1193,7 +1189,7 @@ inline int sub_00000001419D8A20(Object_1419D8A20* pArg1)
 {
     Object_1419D8A20* file = pArg1;
 #line 180 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\src\\Excel\\Excel.cpp"
-    D2_ASSERT(file);
+    BC_ASSERT(file);
     return file->n20;
 }
 
@@ -1201,7 +1197,7 @@ inline int sub_00000001419D8A20(Object_1419D8A20* pArg1)
 inline bool sub_00000001419D8AB0(Object_1419D8AB0* hIndex)
 {
 #line 782 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\src\\Excel\\Excel.cpp"
-    D2_ASSERT(hIndex);
+    BC_ASSERT(hIndex);
     Object_1419D8AB0* pLocal1 = hIndex;
     return sub_00000001419E1EA0(&pLocal1->n18);
 }

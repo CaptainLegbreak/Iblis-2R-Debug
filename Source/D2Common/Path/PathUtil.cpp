@@ -2,14 +2,10 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 27 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/PathPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2DynamicPathStrc;
 struct Object_140B07A50;
@@ -322,9 +318,9 @@ void sub_0000000140B07EC0(int* pArg1, int* pArg2)
 void sub_0000000140B07FB0(Object_140B07FB0* ptPath)
 {
 #line 558 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathUtil.cpp"
-    D2_ASSERT(ptPath);
+    BC_ASSERT(ptPath);
 #line 559 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathUtil.cpp"
-    D2_ASSERT(ptPath->hTarget);
+    BC_ASSERT(ptPath->hTarget);
     int nLocal1 = ((bool(*)(void*))PATH_GetDirection)(UnitGetPath(ptPath->hTarget));
     nLocal1 <<= 3;
     nLocal1 += ptPath->n8D << 8;
@@ -367,9 +363,9 @@ int sub_0000000140B080F0(Object_140B080F0_1* pArg1, Object_140B080F0* pArg2)
         nCurrY = nLocal10;
     }
 #line 548 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathUtil.cpp"
-    D2_ASSERT(nCurrX != 0x80008000);
+    BC_ASSERT(nCurrX != 0x80008000);
 #line 549 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathUtil.cpp"
-    D2_ASSERT(nCurrY != 0x80008000);
+    BC_ASSERT(nCurrY != 0x80008000);
     return 1;
 }
 
@@ -377,9 +373,9 @@ int sub_0000000140B080F0(Object_140B080F0_1* pArg1, Object_140B080F0* pArg2)
 void sub_0000000140B08390(Object_140B08390_1* pArg1, Object_140B08390* ptPath)
 {
 #line 579 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathUtil.cpp"
-    D2_ASSERT(ptPath);
+    BC_ASSERT(ptPath);
 #line 580 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathUtil.cpp"
-    D2_ASSERT(ptPath->hTarget);
+    BC_ASSERT(ptPath->hTarget);
     pArg1->n00 = UnitGetGameX(ptPath->hTarget);
     pArg1->n02 = UnitGetGameY(ptPath->hTarget);
     if (ptPath->n8D)
@@ -514,13 +510,13 @@ unsigned char sub_0000000140B08950(int nArg1, int nArg2, int* pArg3, int nArg4)
 int sub_0000000140B08A30(Object_140B08A30* ptPath, int nArg2, Object_140B08A30_1* ptGameCoord)
 {
 #line 737 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathUtil.cpp"
-    D2_ASSERT((UnitGetType(ptPath->hUnit) == UNIT_PLAYER) || (UnitGetType(ptPath->hUnit) == UNIT_MONSTER));
+    BC_ASSERT((UnitGetType(ptPath->hUnit) == UNIT_PLAYER) || (UnitGetType(ptPath->hUnit) == UNIT_MONSTER));
 #line 738 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathUtil.cpp"
-    D2_ASSERT(ptPath->eType != PATH_TYPE_MISSILE);
+    BC_ASSERT(ptPath->eType != PATH_TYPE_MISSILE);
 #line 739 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathUtil.cpp"
-    D2_ASSERT(ptGameCoord->wX != 0);
+    BC_ASSERT(ptGameCoord->wX != 0);
 #line 740 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathUtil.cpp"
-    D2_ASSERT(ptGameCoord->wY != 0);
+    BC_ASSERT(ptGameCoord->wY != 0);
     if (ptPath->nA0 == 0)
     {
         ptGameCoord->wX = (unsigned short)(ptPath->n00 >> 16);
@@ -668,7 +664,7 @@ int sub_0000000140B09040(Object_140B09040* pArg1)
     pArg1->n14 = nLocal3;
     int nLocal5 = ((int)(sub_000000014041DF40(nLocal2))) > sub_000000014041DF40(nLocal3) ? sub_000000014041DF40(nLocal2) : sub_000000014041DF40(nLocal3);
 #line 433 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathUtil.cpp"
-    D2_ASSERT_TEXT(nLocal5 < 0x200000, "nMaxVel < (32 << GAME_FIXED_SHIFT)");
+    BC_ASSERT_TEXT(nLocal5 < 0x200000, "nMaxVel < (32 << GAME_FIXED_SHIFT)");
     int nLocal6 = sub_000000014041DF40(nLocal2);
     int nLocal7 = sub_000000014041DF40(pArg1->n00 - pArg1->n04) << 16;
     int nLocal8 = sub_000000014041DF40(nLocal3);

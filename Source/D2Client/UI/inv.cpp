@@ -3,17 +3,13 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/Records.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2Common/CmnAccess.h"
 #include "D2UI/UISystem.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/UIPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Ck_tLocal54;
 struct D2DynamicPathStrc;
@@ -156,14 +152,14 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
     char aLocal2[512];
     __stosb((unsigned char*)aLocal2, 0, 512);
     char tLocal12[1024] = {};
-    void* pLocal3 = StrGetStringByKey(StringView("space"));
-    void* pLocal4 = StrGetStringByKey(StringView("newline"));
+    void* pLocal3 = StrGetStringByKey(blz::string_view("space"));
+    void* pLocal4 = StrGetStringByKey(blz::string_view("newline"));
     int nLocal5 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp", 154);
     Object_1404CE460_20* pLocal6 = 0;
     unsigned char nLocal7 = UnitGetGameVersion((UNIT const*)pArg1);
     D2ItemsTxt* ptItemStats = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal7, nLocal5);
 #line 161 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp"
-    D2_ASSERT_TEXT(ptItemStats, "ptItemStats");
+    BC_ASSERT(ptItemStats);
     int nLocal9 = ITEMSGetType(pArg1);
     if (ITEMSDataTestFlagsDebug((UNIT*)pArg1, 0x4000000, 164, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp"))
     {
@@ -203,7 +199,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
             {
                 Object_1404CE460_3* pPrefix = (Object_1404CE460_3*)((void*(*)(unsigned char, int))sub_000000014095E940)(nLocal7, ItemGetFileIndex((UNIT*)pArg1));
 #line 200 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp"
-                D2_ASSERT_TEXT(pPrefix, "pPrefix");
+                BC_ASSERT(pPrefix);
                 if (pPrefix)
                 {
                     void* pLocal14 = StrGetStringById(ptItemStats->wNameStr);
@@ -417,7 +413,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                 if (pLocal6 >= (void*)0x400)
                 {
 #line 412 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp"
-                    D2_ASSERT_TEXT(pLocal6 < (void*)0x400, "Len < sizeof(pszBuf)");
+                    BC_ASSERT_TEXT(pLocal6 < (void*)0x400, "Len < sizeof(pszBuf)");
                     sub_000000014040D2A0(pArg2, StrGetStringById(ptItemStats->wNameStr));
                     return;
                 }
@@ -562,14 +558,14 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                 if (pLocal6 >= (void*)0x400)
                 {
 #line 574 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp"
-                    D2_ASSERT_TEXT(pLocal6 < (void*)0x400, "Len < sizeof(pszBuf)");
+                    BC_ASSERT_TEXT(pLocal6 < (void*)0x400, "Len < sizeof(pszBuf)");
                     sub_000000014040D2A0(pArg2, StrGetStringById(ptItemStats->wNameStr));
                     return;
                 }
                 if (pLocal64 && !pLocal65)
                 {
                     void* pLocal69 = StrGetStringById(ptItemStats->wNameStr);
-                    void* pLocal70 = StrGetStringByKey(StringView("ItemNameMagicFormatPrefixOnly"));
+                    void* pLocal70 = StrGetStringByKey(blz::string_view("ItemNameMagicFormatPrefixOnly"));
                     sub_0000000140ADADD0(pArg2, pLocal70, aLocal1, pLocal69, 0);
                 }
                 else
@@ -577,7 +573,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                     if (!pLocal64 && pLocal65)
                     {
                         void* pLocal71 = StrGetStringById(ptItemStats->wNameStr);
-                        void* pLocal72 = StrGetStringByKey(StringView("ItemNameMagicFormatSuffixOnly"));
+                        void* pLocal72 = StrGetStringByKey(blz::string_view("ItemNameMagicFormatSuffixOnly"));
                         sub_0000000140ADADD0(pArg2, pLocal72, pLocal71, aLocal2, 0);
                     }
                     else
@@ -591,7 +587,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
             }
             default:
 #line 597 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp"
-                D2_ASSERT_TEXT(false, "0");
+                BC_ASSERT_TEXT(false, "0");
             }
         }
         else
@@ -617,7 +613,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
         sub_000000014040D060(tLocal79, "(%i)", ItemGetItemLevel((UNIT*)pArg1));
         char tLocal80[10];
         sub_00000001404C7360((Registry_1409A3300*)(tLocal80), tLocal79);
-        sub_000000014040D210(pArg2, StrGetStringByKey(StringView("space")));
+        sub_000000014040D210(pArg2, StrGetStringByKey(blz::string_view("space")));
         sub_000000014040D210(pArg2, tLocal80);
     }
     if (ptItemStats->n13A)
@@ -732,7 +728,7 @@ bool sub_00000001404D0430()
 static void* sub_00000001404D0460(int nClass)
 {
 #line 77 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp"
-    D2_ASSERT(nClass >= PLAYERCLASS_DEFAULT && nClass < NUM_PLAYERCLASS);
+    BC_ASSERT(nClass >= PLAYERCLASS_DEFAULT && nClass < NUM_PLAYERCLASS);
     switch (nClass)
     {
     case 0:

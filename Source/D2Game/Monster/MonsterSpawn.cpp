@@ -5,15 +5,11 @@
 #include <cstring>
 #include "D2Common/CmnAccess.h"
 #include "D2R/Game.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/MonsterPrivate.h"
 
-#define BC_VERIFY(expr) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 
 struct D2AncientItemsStrc;
 struct D2MonStats2Txt;
@@ -42,7 +38,6 @@ struct Object_140CA65C0_3;
 struct Object_140CA65C0_4;
 struct Object_140CA80A0;
 struct Object_140CAB2E0;
-struct VerifySite;
 
 
 struct D2PetItemStrc
@@ -199,15 +194,6 @@ struct Object_140CA80A0
     int n2C;                                // 0x2C
     unsigned short n30;                     // 0x30
     void* p38;                              // 0x38
-};
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
 };
 
 extern Object_140CA4480 g_00000001499CF040[];   // 0x00000001499CF040

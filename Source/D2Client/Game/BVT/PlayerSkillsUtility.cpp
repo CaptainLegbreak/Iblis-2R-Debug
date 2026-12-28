@@ -2,7 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 11 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/BVTPrivate.h"
 
@@ -76,7 +76,7 @@ void sub_0000000140756210(int nArg1, int nArg2, int nArg3)
     UNIT* pLocal1 = UnitGetControl(UnitGetControlIndex());
     UNIT* unit = (UNIT*)UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(pLocal1), nArg1, nArg2);
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\PlayerSkillsUtility.cpp"
-    D2_ASSERT(unit);
+    BC_ASSERT(unit);
     int nLocal2 = UnitGetIdEx(unit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\PlayerSkillsUtility.cpp", 50);
     SELECT_RefreshHoverUnit(0, unit);
     if (sub_0000000140336690())

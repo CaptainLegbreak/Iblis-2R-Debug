@@ -6,14 +6,10 @@
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2Game/MonsterPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_ATLEAST(a, b) ((a) < (b) ? (b) : (a))
@@ -645,14 +641,14 @@ void MONSTER_DeleteEvents(void* pArg1, void* pArg2)
 int sub_0000000140E03F50(D2GameStrc* pArg1, UNIT* hUnit, int nArg3, int nArg4)
 {
 #line 833 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp"
-    D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
+    BC_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != 1)
         return 0;
     Object_140E03F50* pLocal1 = (Object_140E03F50*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nArg3));
     if (!pLocal1)
         return 0;
 #line 843 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp"
-    D2_ASSERT_TEXT(pLocal1->an3C[3] & gdwBitMasks[1], "(((BYTE*)(ptStats->pdwFlags))[(MONFLAG_ENABLED) >> 3] & gdwBitMasks[(MONFLAG_ENABLED)&7])");
+    BC_ASSERT_TEXT(pLocal1->an3C[3] & gdwBitMasks[1], "(((BYTE*)(ptStats->pdwFlags))[(MONFLAG_ENABLED) >> 3] & gdwBitMasks[(MONFLAG_ENABLED)&7])");
     if (!(pLocal1->an3C[3] & gdwBitMasks[1]))
         return 0;
     ROOM* pLocal2 = UnitGetRoom(hUnit);
@@ -685,7 +681,7 @@ int MONSTER_GetHpBonus(int nPlayers)
 void MONSTER_GetPlayerCountBonus(Object_140E041B0_6* pArg1, Object_140E041B0_3* pArg2, void* pArg3, void* pArg4)
 {
 #line 721 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp"
-    D2_ASSERT_TEXT(pArg2 && pArg4 && UnitGetType((UNIT*)pArg4) == 1, "ptDiff && hUnit && UnitGetType(hUnit) == UNIT_MONSTER");
+    BC_ASSERT_TEXT(pArg2 && pArg4 && UnitGetType((UNIT*)pArg4) == 1, "ptDiff && hUnit && UnitGetType(hUnit) == UNIT_MONSTER");
     if (!pArg2)
     {
         return;
@@ -722,7 +718,7 @@ void MONSTER_GetPlayerCountBonus(Object_140E041B0_6* pArg1, Object_140E041B0_3* 
     *(Object_140E041B0_4*)(&tLocal1.n18) = *(Object_140E041B0_4*)((void*(*)(void*, void*, void*))sub_0000000140C99B60)(&tLocal3, pArg1, pArg4);
     unsigned char nLocal4 = tLocal1.n18;
 #line 758 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp"
-    D2_ASSERT_TEXT(nLocal4 < 3, "bDifficultyLevel < (3)");
+    BC_ASSERT_TEXT(nLocal4 < 3, "bDifficultyLevel < (3)");
     if (nLocal4 >= 3)
     {
         nLocal4 = 2;
@@ -768,11 +764,11 @@ void MONSTER_ResetMonsterModesInLevel(D2GameStrc* pArg1, short nArg2, short nArg
 void MONSTERAI_CreateAndEquipItem(Object_140E045F0* pArg1, UNIT* hMonster, Object_140E045F0_1* pArg3, int nArg4, int nArg5)
 {
 #line 881 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp"
-    D2_ASSERT(hMonster);
+    BC_ASSERT(hMonster);
 #line 882 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp"
-    D2_ASSERT(UnitGetType(hMonster) == UNIT_MONSTER);
+    BC_ASSERT(UnitGetType(hMonster) == UNIT_MONSTER);
 #line 883 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp"
-    D2_ASSERT_TEXT(UNITS_GetInventory(hMonster, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp", 883), "UnitGetInventoryEx(hMonster, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Monster\\\\Monster.cpp\", 883u)");
+    BC_ASSERT_TEXT(UNITS_GetInventory(hMonster, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp", 883), "UnitGetInventoryEx(hMonster, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Monster\\\\Monster.cpp\", 883u)");
     int nLocal1;
     void* pLocal2 = DataTablesGetItemStatsByCode(pArg1->n106, (unsigned int)(pArg3->n00), &nLocal1);
     if (pLocal2 && pArg3->n04)
@@ -880,9 +876,9 @@ static void MONSTER_InitializeStats(D2GameStrc* ptGame, UNIT* hUnit, D2MonsterLe
     int nExperience = tInit.n10 + ((int(*)(int, int, int, const char*, int))sub_000000014040F460)(tInit.n10, tBonus.nExperience, 100, __FILE__, __LINE__);
     STATLIST_SetUnitStat(hUnit, 13, nExperience, 0);
 #line 226 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp"
-    D2_ASSERT(ptStats->nRegenRate >= 0);
+    BC_ASSERT(ptStats->nRegenRate >= 0);
 #line 227 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp"
-    D2_ASSERT(ptStats->nRegenRate >> (HITPOINT_SHIFT + 4) == 0);
+    BC_ASSERT(ptStats->nRegenRate >> (HITPOINT_SHIFT + 4) == 0);
     int nRegen = sub_0000000140E048A0(nLife, ptStats->nRegenRate);
     STATLIST_SetUnitStat(hUnit, 74, nRegen, 0);
     sub_0000000140ADD320(hUnit, gameCreateInfo.bVersion != GameVersion::Classic, gameCreateInfo.bDifficultyLevel);

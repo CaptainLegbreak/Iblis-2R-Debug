@@ -2,16 +2,12 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 14 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/InventoryPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2InventoryStrc;
 struct D2IsRoomOf;
@@ -162,7 +158,7 @@ void sub_0000000140DD97C0(void* pArg1, D2InventoryStrc* pArg2)
             if (0)
                 sub_00000001403A6290(&pLocal2);
 #line 381 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Inventory\\InvMode.cpp"
-            D2_ASSERT_TEXT(pLocal2, "removed");
+            BC_ASSERT_TEXT(pLocal2, "removed");
             GameFreeUnit(pArg1, pLocal1);
         }
         UNIT* pLocal3;
@@ -172,7 +168,7 @@ void sub_0000000140DD97C0(void* pArg1, D2InventoryStrc* pArg2)
             if (0)
                 sub_00000001403A6290(&pLocal4);
 #line 388 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Inventory\\InvMode.cpp"
-            D2_ASSERT_TEXT(pLocal4, "removed");
+            BC_ASSERT_TEXT(pLocal4, "removed");
             GameFreeUnit(pArg1, pLocal3);
         }
     }
@@ -226,7 +222,7 @@ void sub_0000000140DD98E0_PlaceItem(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hItem
         else
         {
 #line 313 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Inventory\\InvMode.cpp"
-            D2_ASSERT(!"Unsupported unit.");
+            BC_ASSERT(!"Unsupported unit.");
         }
     }
 }

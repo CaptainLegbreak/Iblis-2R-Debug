@@ -4,13 +4,9 @@
 // iblis: std:c++17
 #include <intrin.h>
 #include "D2UI/UISystem.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/UIPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Class_143FC2D40;
 struct Object_140357670_1;
@@ -368,7 +364,7 @@ void sub_0000000143FC0030(Object_143FC0030* pArg1)
             }
         }
 #line 248 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\showitems.cpp"
-        D2_ASSERT_TEXT((void*)(long long)nLocal9 <= sub_0000000143FC3BD0(pArg1), "static_cast<size_t>(showItemIndex) <= m_showItemList.size()");
+        BC_ASSERT_TEXT((void*)(long long)nLocal9 <= sub_0000000143FC3BD0(pArg1), "static_cast<size_t>(showItemIndex) <= m_showItemList.size()");
         Object_143FC0030_4 tLocal18 = {};
         unsigned char nLocal17 = tLocal18.n00;
         unsigned char nLocal19 = nLocal17;

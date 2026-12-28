@@ -2,25 +2,9 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 19 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/DataPrivate.h"
 
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "\"" message "\"", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, message, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_VERIFY_VALUES(expr, text, report, ...) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "sgRootArchive", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_ARGS(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
 
 struct Allocator_140335370;
 struct Archive_1434D0C70;
@@ -64,7 +48,6 @@ struct Object_14090A1D0;
 struct Object_14090A570;
 struct Object_14090A640;
 struct Options_140905BE0;
-struct VerifySite;
 struct View_140384160;
 struct sub_0000000140908CA0_Arg;
 struct sub_00000001419A91C0_Object;
@@ -267,15 +250,6 @@ struct Options_140905BE0
     char szB66[0x104];                  // 0xB66
     char szC6A[0x104];                  // 0xC6A
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct View_140384160
 {
     View_140384160(const char*);        // 0x0000000140384160
@@ -347,7 +321,7 @@ bool sub_0000000140905BE0(const Options_140905BE0& tOptions)
     Function_1409076F0 fnAdd = Lambda_1409088D0(tParams);
     ((void(*)(int, Function_1409076F0))sub_00000001409065D0)(nLocale, fnAdd);
 #line 113 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Data\\D2Data.cpp"
-    if (!BC_VERIFY_WITH(((bool(*)(FileManagerParams_140908D50*))sub_00000001419A8220)(&tParams), "InitializeFileManager(fileManagerParams)", "Failed to initialize file manager", ((bool(*)(D2AssertSite*, const char*, const int&))sub_0000000140907980), tOptions.nF8))
+    if (!BC_VERIFY_WITH(((bool(*)(FileManagerParams_140908D50*))sub_00000001419A8220)(&tParams), "InitializeFileManager(fileManagerParams)", "\"Failed to initialize file manager\"", ((bool(*)(bcErrorRecord*, const char*, const int&))sub_0000000140907980), "Failed to initialize file manager", tOptions.nF8))
     {
         return false;
     }
@@ -380,7 +354,7 @@ bool sub_0000000140905BE0(const Options_140905BE0& tOptions)
         sub_0000000140906D00(nLocale);
     }
 #line 160 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Data\\D2Data.cpp"
-    return BC_VERIFY_VALUES((*(Archive_1434D0C70**)&g_0000000149E90900) || (*(Archive_1434D0C70**)&g_0000000149E908D0), "sgRootArchive || sgDirectAccessArchive", sub_0000000140907DA0, (*(Archive_1434D0C70**)&g_0000000149E90900), (*(Archive_1434D0C70**)&g_0000000149E908D0));
+    return BC_VERIFY_WITH((*(Archive_1434D0C70**)&g_0000000149E90900) || (*(Archive_1434D0C70**)&g_0000000149E908D0), "sgRootArchive || sgDirectAccessArchive", "sgRootArchive", sub_0000000140907DA0, (*(Archive_1434D0C70**)&g_0000000149E90900), (*(Archive_1434D0C70**)&g_0000000149E908D0));
 }
 
 // 0x0000000140906290
@@ -674,7 +648,7 @@ void sub_0000000140909480(Object_140909480* pArg1, ...)
 void sub_0000000140909580(Object_140909580* pArg1, unsigned char nArg2, void* pArg3)
 {
 #line 197 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\func_poly.h"
-    D2_ASSERT_TEXT(sub_0000000140909CB0(&pArg1->n00), "m_func.Impl()");
+    BC_ASSERT_TEXT(sub_0000000140909CB0(&pArg1->n00), "m_func.Impl()");
     Object_140909580_1** pLocal1 = (Object_140909580_1**)sub_0000000140909CB0(&pArg1->n00);
     (*pLocal1)->p08(pLocal1, sub_0000000140908860(&nArg2), sub_0000000140472B30(&pArg3));
 }
@@ -700,7 +674,7 @@ void sub_000000014090A1D0(Object_14090A1D0* pArg1)
 void sub_000000014090A570(void* pArg1, void* pArg2)
 {
 #line 33 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\fixed_vector.h"
-    D2_ASSERT_ARGS(0, "0", "\"A Fixed sized vector tried to reallocate\"", sub_0000000140907AE0, "A Fixed sized vector tried to reallocate", "auto __cdecl Fog::fixed_vector_allocator<unsigned char>::allocate::<lambda_642dd20ef40adcdf7907b685255f5f9a>::operator ()(...) const");
+    BC_ASSERT_WITH(0, "0", "\"A Fixed sized vector tried to reallocate\"", sub_0000000140907AE0, "A Fixed sized vector tried to reallocate", "auto __cdecl Fog::fixed_vector_allocator<unsigned char>::allocate::<lambda_642dd20ef40adcdf7907b685255f5f9a>::operator ()(...) const");
     LogWrite((char const*)"FixedVector", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\fixed_vector.h", 35, (char const*)"A Fixed sized vector tried to reallocate [%s]", "unsigned char *__cdecl Fog::fixed_vector_allocator<unsigned char>::allocate(unsigned __int64)");
     IAllocator_415AEB00* pLocal1 = FOG_GetAllocator();
     (*(Object_14090A570**)&pLocal1->pVtbl)->p08(pLocal1, pArg2, 1);
@@ -710,7 +684,7 @@ void sub_000000014090A570(void* pArg1, void* pArg2)
 void* sub_000000014090A640(void* pArg1, long long nArg2)
 {
 #line 33 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\fixed_vector.h"
-    D2_ASSERT_ARGS(0, "0", "\"A Fixed sized vector tried to reallocate\"", sub_0000000140907C40, "A Fixed sized vector tried to reallocate", "auto __cdecl Fog::fixed_vector_allocator<class blz::basic_embedded_string<char,32,struct blz::char_traits<char>,class blz::allocator<char> > >::allocate::<lambda_088749a333869dd522ecbe577bb0e9d3>::operator ()(...) const");
+    BC_ASSERT_WITH(0, "0", "\"A Fixed sized vector tried to reallocate\"", sub_0000000140907C40, "A Fixed sized vector tried to reallocate", "auto __cdecl Fog::fixed_vector_allocator<class blz::basic_embedded_string<char,32,struct blz::char_traits<char>,class blz::allocator<char> > >::allocate::<lambda_088749a333869dd522ecbe577bb0e9d3>::operator ()(...) const");
     LogWrite((char const*)"FixedVector", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\fixed_vector.h", 35, (char const*)"A Fixed sized vector tried to reallocate [%s]", "class blz::basic_embedded_string<char,32,struct blz::char_traits<char>,class blz::allocator<char> > *__cdecl Fog::fixed_vector_allocator<class blz::basic_embedded_string<char,32,struct blz::char_traits<char>,class blz::allocator<char> > >::allocate(unsigned __int64)");
     IAllocator_415AEB00* pLocal1 = FOG_GetAllocator();
     return pLocal1->pVtbl->p08(pLocal1, (void*)(nArg2 * 56), 8);

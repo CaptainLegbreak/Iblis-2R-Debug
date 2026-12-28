@@ -2,19 +2,10 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 8 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/DataTblsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014037A990(&site, message); }() && (__debugbreak(), 0))))
 
-struct D2AssertSite;
 struct D2InventoryStrc;
 struct IAllocator_415AEB00;
 struct Interface_140B53280;
@@ -169,7 +160,7 @@ void sub_0000000140B52FB0(unsigned char nArg1, void* pArg2, int nArg3)
         return;
     }
 #line 347 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\AnimTbls.cpp"
-    D2_ASSERT_TEXT_MESSAGE(false, "0", "DataTablesUnitAnimInfoDebugSet");
+    BC_ASSERT_MESSAGE(false, "0", sub_000000014037A990, "DataTablesUnitAnimInfoDebugSet");
     exit(-1);
 }
 
@@ -213,12 +204,12 @@ void* sub_0000000140B53280(unsigned char nArg1)
     sub_0000000140495C10((char*)(&tLocal4), "%s\\AnimData.D2", (void*)"data\\global");
     void* file = FOpenFile(&tLocal4, 1);
 #line 143 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\AnimTbls.cpp"
-    D2_ASSERT_TEXT(file, "file");
+    BC_ASSERT(file);
     void* pLocal6 = sub_00000001419A91C0((sub_00000001419A91C0_Object*)file);
     void* pLocal7 = FOG_GetAllocator();
     pLocal1->p00 = ((Interface_140B53280_1*)pLocal7)->vf1(pLocal6, 16);
 #line 147 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\AnimTbls.cpp"
-    D2_ASSERT_TEXT(pLocal1->p00, "ptTbl->pbMemBlock");
+    BC_ASSERT_TEXT(pLocal1->p00, "ptTbl->pbMemBlock");
     FReadFile((Object_1419A8F70_1*)file, pLocal1->p00, pLocal6, 0);
     sub_00000001419A8F50(file);
     Object_140B53280_4* pLocal8 = (Object_140B53280_4*)pLocal1->p00;
@@ -265,9 +256,9 @@ static int DATATBLS_HashAnimDataName(unsigned char* pArg1)
 static int DATATBLS_AreAnimDataNamesEqual(int* pArg1, int* pArg2)
 {
 #line 231 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\AnimTbls.cpp"
-    D2_ASSERT_TEXT(((unsigned long long(*)(const char*))SStrLen)((char const*)pArg1) <= 8, "SStrLen((const char*)pdwName1) <= 8");
+    BC_ASSERT_TEXT(((unsigned long long(*)(const char*))SStrLen)((char const*)pArg1) <= 8, "SStrLen((const char*)pdwName1) <= 8");
 #line 232 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\AnimTbls.cpp"
-    D2_ASSERT_TEXT(((unsigned long long(*)(const char*))SStrLen)((char const*)pArg2) <= 8, "SStrLen((const char*)pdwName2) <= 8");
+    BC_ASSERT_TEXT(((unsigned long long(*)(const char*))SStrLen)((char const*)pArg2) <= 8, "SStrLen((const char*)pdwName2) <= 8");
     int nLocal1 = *pArg1;
     int nLocal2 = *pArg2;
     ++pArg2;

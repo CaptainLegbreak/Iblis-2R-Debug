@@ -5,29 +5,16 @@
 #include <intrin.h>
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2Common/CmnAccess.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssertMessage(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_ARGS(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
 
 struct Buffer;
-struct D2AssertSite;
 struct D2ButtonWidgetStrc;
 struct D2UIManagerStrc;
 struct D2UIWidgetStrc;
@@ -1008,7 +995,7 @@ void sub_0000000143F44E00(SkillsTreePanel* pThis)
 void* sub_0000000143F44E70()
 {
 #line 57 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillsTreePanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "skillRow", TYPE_NONE(0), 360, nullptr, 4, 6, -1 },
         { "skillColumn", TYPE_NONE(0), 384, nullptr, 4, 3, -1 },
@@ -1059,7 +1046,7 @@ void sub_0000000143F459B0(SkillsTreePanel* pThis)
             Buffer tLocal5;
             StringView_1406013D0 tLocal6;
             unsigned char nLocal7;
-            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal6, (void const*)c_str(sub_000000014376CC50(&tLocal5, StrGetStringByKey(StringView("ControllerPromptHoldFormatStringStandalone")), StrGetStringByKey(StringView("ControllerPromptAssignSkillPoint")))), (unsigned long long)sub_0000000140335370(&nLocal7));
+            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal6, (void const*)c_str(sub_000000014376CC50(&tLocal5, StrGetStringByKey(blz::string_view("ControllerPromptHoldFormatStringStandalone")), StrGetStringByKey(blz::string_view("ControllerPromptAssignSkillPoint")))), (unsigned long long)sub_0000000140335370(&nLocal7));
             sub_00000001415DE3C0(pLocal1, 0, (StringView_1406013D0 const*)(&tLocal6));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal6));
             ((void(*)(Buffer&))FreeBuffer)(tLocal5);
@@ -1070,7 +1057,7 @@ void sub_0000000143F459B0(SkillsTreePanel* pThis)
         {
             StringView_1406013D0 tLocal8;
             unsigned char nLocal9;
-            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal8, (void const*)StrGetStringByKey(StringView("ControllerPromptBindSkillButton")), (unsigned long long)sub_0000000140335370(&nLocal9));
+            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal8, (void const*)StrGetStringByKey(blz::string_view("ControllerPromptBindSkillButton")), (unsigned long long)sub_0000000140335370(&nLocal9));
             sub_00000001415DE3C0(pLocal1, 1, (StringView_1406013D0 const*)(&tLocal8));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal8));
             return;
@@ -1099,11 +1086,6 @@ void* sub_0000000143F45C90(SkillsTreePanel* pThis, int nArg2)
     return pLocal1;
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014040C5E0(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000143F45D90
 void sub_0000000143F45D90(SkillsTreePanel* pThis)
 {
@@ -1117,7 +1099,7 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
     }
     void* templateCounter = sub_000000014069D660(pThis, (void*)"CounterTemplate");
 #line 312 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillsTreePanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(templateCounter, "templateCounter", "Layout for Template doesn't have TextBoxWidget Counter.");
+    BC_ASSERT_MESSAGE(templateCounter, "templateCounter", sub_000000014040C5E0, "Layout for Template doesn't have TextBoxWidget Counter.");
     ((Interface_143F45D90*)templateCounter)->vf10(0);
     ((Interface_143F45D90*)templateCounter)->vf9(0);
     void* pLocal6 = sub_0000000143F45D10(pThis, 0);
@@ -1386,11 +1368,6 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
     }
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal8.n2D8));
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssertMessage(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x0000000143F473C0
 void sub_0000000143F473C0(SkillsTreePanel* pThis)
@@ -1441,7 +1418,7 @@ void sub_0000000143F473C0(SkillsTreePanel* pThis)
         }
         if (UISystem::GetRenderingToHD())
         {
-            void* pLocal19 = StrGetStringByKey(StringView((const char*)((const char*)(nLocal15 == 1 ? (void*)"SkillTreeSkillChoicesRemainingSingular" : (void*)"SkillTreeSkillChoicesRemainingPlural"))));
+            void* pLocal19 = StrGetStringByKey(blz::string_view((const char*)((const char*)(nLocal15 == 1 ? (void*)"SkillTreeSkillChoicesRemainingSingular" : (void*)"SkillTreeSkillChoicesRemainingPlural"))));
             Object_143F473C0_5 tLocal20;
             sub_0000000140339830(&tLocal20);
             sub_00000001404109E0(&tLocal20, pLocal19, nLocal15);
@@ -1643,14 +1620,14 @@ int sub_0000000143F482A0(D2SkillStrc* pArg1, unsigned char nArg2, int nArg3)
     if (!pLocal2)
     {
 #line 713 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillsTreePanel.cpp"
-        D2_ASSERT_ARGS(0, "false", "\"Skill has no associated data!\"", ((bool(*)(D2AssertSite*, const char*, D2SkillStrc*const&))sub_0000000140742F70), "Skill has no associated data!", pArg1);
+        BC_ASSERT_WITH(0, "false", "\"Skill has no associated data!\"", ((bool(*)(bcErrorRecord*, const char*, D2SkillStrc*const&))sub_0000000140742F70), "Skill has no associated data!", pArg1);
         return 7;
     }
     Object_143F482A0_1* pLocal3 = (Object_143F482A0_1*)sub_000000014038E6C0(nLocal1, pLocal2->n00);
     if (!pLocal3)
     {
 #line 719 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillsTreePanel.cpp"
-        D2_ASSERT_ARGS(0, "false", "\"Skill has no associated description!\"", ((bool(*)(D2AssertSite*, const char*, D2SkillStrc*const&))sub_00000001407430D0), "Skill has no associated description!", pArg1);
+        BC_ASSERT_WITH(0, "false", "\"Skill has no associated description!\"", ((bool(*)(bcErrorRecord*, const char*, D2SkillStrc*const&))sub_00000001407430D0), "Skill has no associated description!", pArg1);
         return 7;
     }
     if (nArg2 && !(((unsigned char*)&pLocal2->anFlags)[3] & gdwBitMasks[6]))

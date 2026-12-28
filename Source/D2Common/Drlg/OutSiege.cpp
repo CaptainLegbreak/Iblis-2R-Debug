@@ -4,31 +4,14 @@
 // iblis: std:c++17
 #include <cstdlib>
 #include <cstring>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnRand.h"
 #include "D2HaltAssert.h"
 #include "D2Common/DrlgPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_00000001406565B0(&site, message); }() && (__debugbreak(), 0))))
 
 struct Context;
 struct Coord;
-struct D2AssertSite;
 struct D2DataTablesSlotStrc_in8B070;
 struct D2DataTablesStrc_in8B070;
 struct D2LevelContext;
@@ -78,7 +61,6 @@ struct Point;
 struct Record;
 struct Seed;
 struct Special;
-struct VerifySite;
 
 using U64=unsigned long long;
 using StoredCallback=void(*)();
@@ -338,15 +320,6 @@ struct Point
 };
 struct Record{char p[0x24];int sizeX,sizeY;char rest[0x180];};
 struct Special{int level,tall,wide,arg,unused10,count,required;};
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 extern Object_140B8B750_1 g_0000000145D00938[];   // 0x0000000145D00938
 extern char g_0000000145D00980[];   // 0x0000000145D00980
@@ -374,7 +347,7 @@ static void SiegeToTown(unsigned char nArg1, DRLG_LEVEL* pArg2);
 
 extern "C" void* memset(void*,int,unsigned long long);
 extern D2DataTablesSlotStrc_in8B070 g_aDataTables[4];
-__forceinline Record*GetRecord(unsigned char v,int id){D2_ASSERT(v>=1&&v<=3);if(id>=0){auto t=g_aDataTables[v].tables;if(static_cast<U64>(id)<t->count)return &t->records[id];}return nullptr;}
+__forceinline Record*GetRecord(unsigned char v,int id){BC_ASSERT(v>=1&&v<=3);if(id>=0){auto t=g_aDataTables[v].tables;if(static_cast<U64>(id)<t->count)return &t->records[id];}return nullptr;}
 bool sub_00000001402BB130(Owner_1402BB130*,int,int,int,int,U64);
 int sub_00000001402BB090(D2LevelContext*,int,int);
 void sub_00000001402ABAE0(Owner1402ABAE0*,int,int);
@@ -661,7 +634,7 @@ static void Ravine(unsigned char nArg1, DRLG_LEVEL* pArg2)
 static int DRLGOUTSIEGE_GetSecondaryBorderPresetId(Object_140B8C420* pArg1, int nStyle, int nArg3)
 {
 #line 491 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
-    D2_ASSERT((nStyle == 48) || (nStyle == 49));
+    BC_ASSERT((nStyle == 48) || (nStyle == 49));
     int nLocal1 = pArg1->n1F8 == 117 ? 1 : 0;
     for (int nLocal2 = 0; nLocal2 < 10; ++nLocal2)
     {
@@ -673,7 +646,7 @@ static int DRLGOUTSIEGE_GetSecondaryBorderPresetId(Object_140B8C420* pArg1, int 
         }
     }
 #line 587 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
-    D2_ASSERT(0);
+    BC_ASSERT(0);
     return 0;
 }
 
@@ -736,7 +709,7 @@ static void SpecialPresets(unsigned char nArg1, DRLG_LEVEL* pArg2)
                 nLocal5 = DRLGOUTDOORS_SpawnOutdoorLevelPreset(nArg1, pArg2, nLocal3, nLocal4, 0, 15);
             }
 #line 839 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
-            D2_ASSERT_TEXT(nLocal5 != 0 || g_0000000145D00BC0[nLocal2].n18 == 0, "fAdded || !scppnPresetChart[i].fMustHave");
+            BC_ASSERT_TEXT(nLocal5 != 0 || g_0000000145D00BC0[nLocal2].n18 == 0, "fAdded || !scppnPresetChart[i].fMustHave");
         }
     }
 }
@@ -763,7 +736,7 @@ static void sub_0000000140B8C940(unsigned char nArg1, DRLG_LEVEL* pArg2)
     }
     Object_140B8C940_1* ptLevelData = (Object_140B8C940_1*)pArg2->p18;
 #line 867 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
-    D2_ASSERT(ptLevelData);
+    BC_ASSERT(ptLevelData);
     int nLocal2 = 90;
     int nLocal3 = 0;
     int nLocal4 = 0;
@@ -793,23 +766,23 @@ static void sub_0000000140B8C940(unsigned char nArg1, DRLG_LEVEL* pArg2)
         }
     }
 #line 907 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
-    BC_VERIFY_WITH(nLocal4 >= 3, "nPrisons >= PRISONS_PER_LEVEL", "\"Could not place enough prisons for quest 2. Please include seed in bug report.\"", sub_0000000140743210, "Could not place enough prisons for quest 2. Please include seed in bug report.");
+    BC_VERIFY_MESSAGE(nLocal4 >= 3, "nPrisons >= PRISONS_PER_LEVEL", sub_0000000140743210, "Could not place enough prisons for quest 2. Please include seed in bug report.");
 }
 
 // 0x0000000140B8CBB0
 static void Connect(unsigned char nArg1, DRLG_LEVEL* ptDrlgLevel)
 {
 #line 930 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
-    D2_ASSERT(ptDrlgLevel);
+    BC_ASSERT(ptDrlgLevel);
 #line 931 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
-    D2_ASSERT(ptDrlgLevel->eLevelId == LEVEL_ID_ACT5_BARRICADE_1);
+    BC_ASSERT(ptDrlgLevel->eLevelId == LEVEL_ID_ACT5_BARRICADE_1);
     Object_140B8CBB0* ptLevelData = (*(Object_140B8CBB0 **)&ptDrlgLevel->p18);
 #line 934 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
-    D2_ASSERT(ptLevelData);
+    BC_ASSERT(ptLevelData);
     int nLocal1 = 880;
     Object_140B8CBB0_1* ptPresetDef = (Object_140B8CBB0_1*)DATATBLS_GetLvlPrestTxtRecord(nArg1, nLocal1);
 #line 938 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
-    D2_ASSERT(ptPresetDef);
+    BC_ASSERT(ptPresetDef);
     int nLocal2 = ptPresetDef->n24 / 8;
     int nLocal3 = ptPresetDef->n28 / 8;
     int nLocal4 = ptLevelData->nB0 - nLocal2;
@@ -823,10 +796,10 @@ static void SiegeToTown(unsigned char nArg1, DRLG_LEVEL* pArg2)
 {
     Object_140B8CD80* ptLevelData = (*(Object_140B8CD80 **)&pArg2->p18);
 #line 957 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
-    D2_ASSERT(ptLevelData);
+    BC_ASSERT(ptLevelData);
     Object_140B8CD80_1* ptPresetDef = (Object_140B8CD80_1*)DATATBLS_GetLvlPrestTxtRecord(nArg1, 865);
 #line 960 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
-    D2_ASSERT(ptPresetDef);
+    BC_ASSERT(ptPresetDef);
     int nLocal1 = ptPresetDef->n24 / 8;
     int nRoomX = ptLevelData->nB0 - nLocal1;
     int nLocal2 = 0;
@@ -834,7 +807,7 @@ static void SiegeToTown(unsigned char nArg1, DRLG_LEVEL* pArg2)
     {
         int nLocal4 = nLocal3 + 865;
 #line 968 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
-        D2_ASSERT_MESSAGE(nRoomX >= 0, "Siege Level is the wrong size");
+        BC_ASSERT_MESSAGE(nRoomX >= 0, "nRoomX >= 0", sub_00000001406565B0, "Siege Level is the wrong size");
         DRLGOUTDOORS_SpawnOutdoorLevelPresetEx(nArg1, pArg2, nRoomX, nLocal2, nLocal4, 0, (unsigned char)false);
         nRoomX -= nLocal1;
     }

@@ -6,14 +6,10 @@
 #include "D2R/Records.h"
 #include "intrin.h"
 #include "D2UI/UISystem.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/UIPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Class_140A6A550;
 struct Class_1419D0A00;
@@ -864,7 +860,7 @@ static int sub_00000001404D26D0()
 static void* sub_00000001404D2760(int nArg1)
 {
 #line 51 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\spellsel.cpp"
-    D2_ASSERT_TEXT(nArg1 >= 0 && nArg1 < 16, "index >= 0 && index < MAX_HOTKEYS");
+    BC_ASSERT_TEXT(nArg1 >= 0 && nArg1 < 16, "index >= 0 && index < MAX_HOTKEYS");
     if (sub_0000000140336790())
     {
         return (Object_1404D2760*)g_0000000149D5FC70 + (nArg1 + sub_00000001404D26D0());

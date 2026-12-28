@@ -2,14 +2,10 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 4 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
 
-#define BC_VERIFY_VALUE(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 
 struct Buffer;
 struct Object_140384160_in3B100;
@@ -21,7 +17,6 @@ struct Object_143F3B270;
 struct Object_143F3B270_1;
 struct Object_143F3B270_2;
 struct Object_143F3B600;
-struct VerifySite;
 struct sub_00000001403C03E0_Pair;
 
 
@@ -63,15 +58,6 @@ struct Object_143F3B600
     void* p2B0;                         // 0x2B0
     unsigned char n2B8;                 // 0x2B8
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_00000001403C03E0_Pair
 {
     void* Make(void*);   // 0x00000001403C03E0
@@ -93,7 +79,7 @@ void sub_0000000143F3B100(LootFilterDeleteProfileModal* pThis)
     String_000000014005D040(&pThis->n2B8, sub_0000000143F38B10(pThis, &tLocal1));
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal1));
 #line 30 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterDeleteProfileModal.cpp"
-    if (BC_VERIFY_VALUE(pThis->p2B0, "m_labelTextBox"))
+    if (BC_VERIFY_TEXT(pThis->p2B0, "m_labelTextBox"))
     {
         Object_143F3B100_2 tLocal2;
         sub_0000000140339830(&tLocal2);

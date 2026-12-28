@@ -4,7 +4,7 @@
 // iblis: std:c++17
 #include <new>
 #include "D2UI/UISystem.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2Client/GamePrivate.h"
 
 
@@ -743,14 +743,14 @@ void* sub_00000001403F6860(void* pArg1, unsigned char nArg2)
 {
     unsigned char nLocal1;
     void* pLocal2 = sub_0000000140335370(&nLocal1);
-    void* pLocal5 = StrGetStringByKey(StringView("MissingEntitlement"));
+    void* pLocal5 = StrGetStringByKey(blz::string_view("MissingEntitlement"));
     Buffer tLocal6;
     sub_00000001403353E0(&tLocal6, (void const*)pLocal5, (unsigned long long)pLocal2);
     switch (Byte(nArg2))
     {
     case Byte(0):
         sub_00000001403D8E40(&tLocal6, 10);
-        sub_00000001403FEA90(&tLocal6, StrGetStringByKey(StringView("RotWLong")));
+        sub_00000001403FEA90(&tLocal6, StrGetStringByKey(blz::string_view("RotWLong")));
     }
     sub_0000000140335390(pArg1, &tLocal6);
     FreeBuffer(tLocal6);
@@ -1035,8 +1035,8 @@ void sub_00000001403FCDB0(Object_1403FCDB0* pArg1)
     }
     Object_1403FCDB0_2 tLocal3;
     sub_0000000140385CB0((Object_140385CB0*)(&tLocal3));
-    void* pLocal4 = StrGetStringByKey(StringView("strOk"));
-    void* pLocal5 = StrGetStringByKey(StringView("strcantconnectserver"));
+    void* pLocal4 = StrGetStringByKey(blz::string_view("strOk"));
+    void* pLocal5 = StrGetStringByKey(blz::string_view("strcantconnectserver"));
     sub_0000000141590370(pLocal5, pLocal4, &tLocal3, 0);
     sub_0000000140356B90((Object_140356B90*)(&tLocal3));
     nLocal1 = 1;
@@ -1084,11 +1084,11 @@ void sub_00000001403FCFC0(Object_1403FCFC0* pArg1)
         {
             sub_000000014158EA90();
             if (!sub_0000000143C5C720())
-                sub_0000000140387B90(&tLocal2, StrGetStringByKey(StringView("GoOnlineNotification")));
+                sub_0000000140387B90(&tLocal2, StrGetStringByKey(blz::string_view("GoOnlineNotification")));
         }
         Object_140356B90 tLocal6;
         sub_0000000140385CB0((Object_140385CB0*)(&tLocal6));
-        sub_0000000141590370(c_str(&tLocal2), StrGetStringByKey(StringView("strOk")), &tLocal6, 0);
+        sub_0000000141590370(c_str(&tLocal2), StrGetStringByKey(blz::string_view("strOk")), &tLocal6, 0);
         sub_0000000140356B90(&tLocal6);
         nLocal1 = 1;
     }
@@ -1214,8 +1214,8 @@ void sub_00000001403FDF90(Object_1403FDF90_3* pArg1)
 {
     Object_140356B90 tLocal1;
     sub_0000000140385CB0((Object_140385CB0*)(&tLocal1));
-    void* pLocal4 = StrGetStringByKey(StringView("strOk"));
-    void* pLocal7 = StrGetStringByKey(StringView("strcantconnectserver"));
+    void* pLocal4 = StrGetStringByKey(blz::string_view("strOk"));
+    void* pLocal7 = StrGetStringByKey(blz::string_view("strcantconnectserver"));
     sub_0000000141590370(pLocal7, pLocal4, &tLocal1, 0);
     sub_0000000140356B90(&tLocal1);
     Object_1403FDF90_2 tLocal8;

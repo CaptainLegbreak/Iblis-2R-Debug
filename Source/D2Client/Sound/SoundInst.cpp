@@ -5,27 +5,14 @@
 #include <cstring>
 #include <new>
 #include <intrin.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2Client/SoundPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140608A10(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE_sub_00000001406088E0(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001406088E0(&site, message); }() && (__debugbreak(), 0))))
 
 struct Array_14060DE20;
 struct Bits64_0_63;
 struct Buffer;
-struct D2AssertSite;
 struct D2LootFilterRuleStrc;
 struct ErrorCode_1412C7280;
 struct Error_1412C7280;
@@ -2306,7 +2293,7 @@ void sub_0000000140602E10()
                 else
                 {
 #line 688 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundInst.cpp"
-                    D2_ASSERT_TEXT_MESSAGE(false, "false", "Incorrect data format for metadata-audio-vo.json");
+                    BC_ASSERT_MESSAGE(false, "false", sub_0000000140608A10, "Incorrect data format for metadata-audio-vo.json");
                 }
             }
             sub_0000000140444B00(&pLocal2);
@@ -2314,7 +2301,7 @@ void sub_0000000140602E10()
         else
         {
 #line 694 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundInst.cpp"
-            D2_ASSERT_TEXT_MESSAGE_sub_00000001406088E0(false, "false", "metadata-audio-vo.json must be an arrary");
+            BC_ASSERT_MESSAGE(false, "false", sub_00000001406088E0, "metadata-audio-vo.json must be an arrary");
         }
     }
     sub_0000000140354060((Object_140354060*)(&tLocal1.n40), 0, (void*)1024, 0);
@@ -2801,7 +2788,7 @@ void sub_0000000140604E10()
             nLocal11 = 1;
         }
 #line 1859 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundInst.cpp"
-        D2_ASSERT(newHeader != nullptr);
+        BC_ASSERT(newHeader != nullptr);
         pLocal4->n04 = nLocal10;
         Object_140604E10_5 tLocal16;
         sub_0000000140421F20(nLocal10, &tLocal16, (unsigned long long)(unsigned int)sub_000000014060A3B0(&tLocal16));
@@ -3176,7 +3163,7 @@ static void sub_0000000140606310(Object_140606310* pArg1, Object_140606310_1* pA
 static bool sub_0000000140606410(Object_140605AE0* instance, void* pArg2, unsigned char nArg3)
 {
 #line 532 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundInst.cpp"
-    D2_ASSERT_TEXT(!((Object_140605AE0_in06410*)instance)->hChannel, "!instance->hChannel");
+    BC_ASSERT_TEXT(!((Object_140605AE0_in06410*)instance)->hChannel, "!instance->hChannel");
     if (sub_00000001406EE9E0() && !sub_00000001406EE9F0() || sub_00000001406EE9F0() && !sub_0000000140486DD0(((Object_140605AE0_in06410*)instance)))
     {
         ((Object_140605AE0_in06410*)instance)->n4A = 1;
@@ -3350,7 +3337,7 @@ void* sub_0000000140608730(void* pArg1, void* pArg2)
     else
     {
 #line 1139 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-        D2_ASSERT(false);
+        BC_ASSERT(false);
         void* pLocal5 = operator new(16, g_0000000149E887A8);
         return sub_0000000140354340(pLocal5);
     }
@@ -3380,27 +3367,17 @@ static unsigned char sub_0000000140608B40(Object_140608B40_1* pArg1, Object_1406
     return 1;
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001403B2FD0(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000140608F90
 unsigned char sub_0000000140608F90(void* pArg1, void* pArg2, void* pArg3)
 {
     if (sub_0000000140608AD0(pArg1, pArg2, pArg3))
     {
 #line 67 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\sort.h"
-        D2_ASSERT_TEXT_MESSAGE(!sub_0000000140608AD0(pArg1, pArg3, pArg2), "!comp(y, x)", "Not a valid strict weak ordering");
+        BC_ASSERT_MESSAGE(!sub_0000000140608AD0(pArg1, pArg3, pArg2), "!comp(y, x)", sub_00000001403B2FD0, "Not a valid strict weak ordering");
         return 1;
     }
     return 0;
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_0000000140608A10(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x0000000140609030
 void sub_0000000140609030(D2LootFilterRuleStrc* pArg1, D2LootFilterRuleStrc* pArg2, long long nArg3, void* pArg4)
@@ -3955,7 +3932,7 @@ unsigned char sub_000000014060C830(Object_14060C830_1* pArg1, Object_14060C830* 
 void* sub_000000014060CE40(void* pArg1, void* pArg2, unsigned long long nArg3, unsigned char nArg4)
 {
 #line 1001 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\function.h"
-    D2_ASSERT_TEXT(nArg3 <= 16, "align <= BC_DEFAULT_ALLOC_ALIGNMENT");
+    BC_ASSERT_TEXT(nArg3 <= 16, "align <= BC_DEFAULT_ALLOC_ALIGNMENT");
     void* pLocal2;
     if (nArg4 && pArg2 <= (void*)520 && nArg3 <= 8)
     {
@@ -4028,7 +4005,7 @@ void sub_000000014060F540(Object_14060F540* pArg1)
 void* sub_000000014060F6F0(Object_14060F6F0* pArg1, void** pArg2)
 {
 #line 692 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\vector.h"
-    D2_ASSERT_TEXT(pArg2 - pArg1->p00 < pArg1->n08, "uintptr_t(position - m_elements) < m_size");
+    BC_ASSERT_TEXT(pArg2 - pArg1->p00 < pArg1->n08, "uintptr_t(position - m_elements) < m_size");
     void** pLocal1 = pArg2;
     void** pLocal2 = &pArg1->p00[pArg1->n08 - 1];
     if (pLocal1 != pLocal2)
@@ -4043,7 +4020,7 @@ void* sub_000000014060F6F0(Object_14060F6F0* pArg1, void** pArg2)
 void* sub_000000014060F7F0(Object_14060F7F0_1* pArg1, Object_14060F7F0* pArg2)
 {
 #line 692 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\vector.h"
-    D2_ASSERT_TEXT(pArg2 - pArg1->p00 < pArg1->n08, "uintptr_t(position - m_elements) < m_size");
+    BC_ASSERT_TEXT(pArg2 - pArg1->p00 < pArg1->n08, "uintptr_t(position - m_elements) < m_size");
     Object_14060F7F0* pLocal1 = pArg2;
     Object_14060F7F0* pLocal2 = (Object_14060F7F0*)((char*)(&pArg1->p00[pArg1->n08]) - 24);
     if (pLocal1 != pLocal2)

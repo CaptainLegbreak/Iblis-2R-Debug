@@ -4,22 +4,13 @@
 // iblis: std:c++17
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
-#include "D2R/StringView.h"
+#include "bc/assert.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define BC_ASSERT_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_ASSERT_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct Alloc_140335370;
 struct Buffer;
-struct D2AssertSite;
 struct D2UIWidgetStrc;
 struct Handler_1406013D0;
 struct Iterator_143ED0220;
@@ -541,7 +532,7 @@ void* sub_0000000143ECD620(Object_143ECD620* pArg1, void* pArg2, int nArg3)
         return pArg2;
     }
 #line 419 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChroniclePanel.cpp"
-    D2_ASSERT(false);
+    BC_ASSERT(false);
     unsigned char nLocal1;
     sub_000000014162A850(pArg2, g_00000001489B0ECF, sub_0000000140335370(&nLocal1));
     return pArg2;
@@ -599,7 +590,7 @@ void sub_0000000143ECD800(ChroniclePanel* pThis, Object_143ECD800* pArg2)
                     {
                             unsigned char nLocal8;
                         void* pLocal7 = sub_0000000140335370(&nLocal8);
-                        void* pLocal9 = StrGetStringByKey(StringView("ControllerPromptCloseMenu"));
+                        void* pLocal9 = StrGetStringByKey(blz::string_view("ControllerPromptCloseMenu"));
                             Object_143ECD800_2 tLocal10;
                         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal10, pLocal9, (unsigned long long)pLocal7);
                         sub_00000001415DE3C0((Handler_1406013D0*)pLocal6, 23, (StringView_1406013D0 const*)(&tLocal10));

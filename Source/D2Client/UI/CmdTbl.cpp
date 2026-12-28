@@ -3,33 +3,14 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cctype>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "intrin.h"
 #include "D2Client/UIPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001404DBE90(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_ARGS(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct AutoMapCentersSetting_140098060;
 struct Bits32_31_1;
-struct D2AssertSite;
-struct D2DetailedAssertSite;
 struct D2UnknownStrc;
 struct InventoryItemManager;
 struct Maker_1419D0A00_inD8DF0;
@@ -989,7 +970,7 @@ void sub_00000001404D5150()
         if ((unsigned long long)(long long)nLocal10 < 15)
         {
 #line 2060 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\CmdTbl.cpp"
-            D2_ASSERT_TEXT_MESSAGE(((Object_1404D5150_3*)g_0000000149960510)[nLocal10].n04 < 0xFFFF, "int(s_defaultControllerMapping[i].action) < CMDMAPPING_NONE", "ControllerAction value is too large to fit in a short.");
+            BC_ASSERT_MESSAGE(((Object_1404D5150_3*)g_0000000149960510)[nLocal10].n04 < 0xFFFF, "int(s_defaultControllerMapping[i].action) < CMDMAPPING_NONE", sub_00000001404DBE90, "ControllerAction value is too large to fit in a short.");
             ((Object_1404D5150_4*)g_00000001499605D0)[nLocal10].n00 = ((Object_1404D5150_3*)g_0000000149960510)[nLocal10].n00;
             ((Object_1404D5150_4*)g_00000001499605D0)[nLocal10].n04 = *(unsigned short*)&((Object_1404D5150_3*)g_0000000149960510)[nLocal10].n04;
             ((Object_1404D5150_4*)g_00000001499605D0)[nLocal10].n06 = ((Object_1404D5150_3*)g_0000000149960510)[nLocal10].n08;
@@ -1323,16 +1304,11 @@ bool sub_00000001404D6110()
     return bLocal1;
 }
 
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001404DBFC0(&site, message); }() && (__debugbreak(), 0))))
 // 0x00000001404D6190
 void sub_00000001404D6190(int nArg1, unsigned char nArg2)
 {
 #line 2877 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\CmdTbl.cpp"
-    D2_ASSERT_TEXT_MESSAGE(!UISystem::InFrontEnd(), "!UISystem::InFrontEnd()", "Toggling CmdTbl in FrontEnd could lead to in-game panels opening in FrontEnd.");
+    BC_ASSERT_MESSAGE(!UISystem::InFrontEnd(), "!UISystem::InFrontEnd()", sub_00000001404DBFC0, "Toggling CmdTbl in FrontEnd could lead to in-game panels opening in FrontEnd.");
     g_0000000149D60350 = nArg1;
     if (nArg1 != 0)
     {
@@ -1361,11 +1337,6 @@ void sub_00000001404D6190(int nArg1, unsigned char nArg2)
         sub_00000001404D6110();
     sub_00000001404D6360();
 }
-#undef D2_ASSERT_TEXT_MESSAGE
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001404DBE90(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x00000001404D62B0
 void sub_00000001404D62B0(void* pArg1, unsigned char nArg2)
@@ -2571,7 +2542,7 @@ static void* sub_00000001404D86D0(unsigned int nArg1)
         return (void*)"Loot Filter";
     }
 #line 1912 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\CmdTbl.cpp"
-    D2_ASSERT_ARGS(nArg1 < 0 || nArg1 >= 69, "binding < 0 || binding >= NUM_CMD", "\"A changeable binding is not accounted for!\"", sub_00000001404DBD50, "A changeable binding is not accounted for!", nArg1);
+    BC_ASSERT_WITH(nArg1 < 0 || nArg1 >= 69, "binding < 0 || binding >= NUM_CMD", "\"A changeable binding is not accounted for!\"", sub_00000001404DBD50, "A changeable binding is not accounted for!", nArg1);
     return nullptr;
 }
 
@@ -2607,9 +2578,9 @@ float sub_00000001404D8C00()
         Object_1404D8C00_2* pLocal3 = (Object_1404D8C00_2*)((Object_1404D8C00*)g_000000014995E920 + nLocal2);
         Object_1404D8C00_3* pLocal4 = (Object_1404D8C00_3*)((Object_1404D8C00_1*)g_000000014995EE90 + nLocal2);
 #line 1941 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\CmdTbl.cpp"
-        D2_ASSERT_TEXT(pLocal3->n00 == pLocal4->n00, "currentMapping.cmd == previousMapping.cmd");
+        BC_ASSERT_TEXT(pLocal3->n00 == pLocal4->n00, "currentMapping.cmd == previousMapping.cmd");
 #line 1942 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\CmdTbl.cpp"
-        D2_ASSERT_TEXT(pLocal3->n06 == pLocal4->n06, "currentMapping.type == previousMapping.type");
+        BC_ASSERT_TEXT(pLocal3->n06 == pLocal4->n06, "currentMapping.type == previousMapping.type");
         if (pLocal3->n04 != pLocal4->n04)
         {
             void* pLocal5 = sub_00000001404E56F0(sub_00000001404E43E0(pLocal1));
@@ -3663,7 +3634,7 @@ bool sub_00000001404E32C0(Object_1404E32C0*** pArg1, unsigned char nArg2)
 void sub_00000001404E3440(void* pArg1, ...)
 {
     void* pLocal1 = (void*)3;
-    sub_000000014034D200((D2DetailedAssertSite*)g_00000001499616A8, (void*)"The message queue for telemetry event %d must be of size greater than 0", &pLocal1);
+    sub_000000014034D200((bcErrorRecord*)g_00000001499616A8, (void*)"The message queue for telemetry event %d must be of size greater than 0", &pLocal1);
 }
 
 // 0x00000001404E3510
@@ -3830,7 +3801,7 @@ bool sub_00000001404E4E60(Object_1404E4E60* pArg1, Object_1404E4E60_1* pArg2, un
     }
     default:
 #line 146 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\CmdTbl.cpp"
-        BC_ASSERT_HAND("Unknown command mapping type", (&c0 = *(const Reported*)pArg1), "\"Unknown command mapping type\"", "type", ((bool(*)(D2AssertSite*, const void*))sub_00000001404DC0F0), &c0.n06);
+        BC_ASSERT_HAND("Unknown command mapping type", (&c0 = *(const Reported*)pArg1), "\"Unknown command mapping type\"", "type", ((bool(*)(bcErrorRecord*, const void*))sub_00000001404DC0F0), &c0.n06);
     }
     switch (pArg1->n06)
     {

@@ -6,23 +6,13 @@
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "D2Common/CmnAccess.h"
-#include "D2Assert.h"
-#include "D2R/StringView.h"
+#include "bc/assert.h"
+#include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_ASSERT_SAY(expr, captures, text, message, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        __VA_ARGS__ }() && (__debugbreak(), 0)))
 
 struct Buffer;
 struct Class_14069E3F0;
-struct D2AssertSite;
 struct D2ButtonWidgetStrc;
 struct D2InventoryStrc;
 struct D2UIWidgetStrc;
@@ -386,7 +376,7 @@ void sub_000000014074C8C0(VendorPanel* pThis)
         char aLocal7[24];
         sub_00000001406A2E70(*(char(*)[0x14])aLocal7, "%u", nLocal6);
         Object_14074C8C0 tLocal8;
-        sub_0000000140384160((Object_140384160*)((StringView*)(&tLocal8)), aLocal7);
+        sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal8)), aLocal7);
         sub_00000001415D8460((Object_1415D8460_1*)pLocal5, &tLocal8);
     }
     void* pLocal9 = sub_000000014072BAA0(pThis, (void*)"StashWidget");
@@ -394,7 +384,7 @@ void sub_000000014074C8C0(VendorPanel* pThis)
     {
         Object_14074C8C0_1 tLocal10;
         tLocal10 = ((Class_14069E3F0*)pLocal9)->sub_000000014069E3F0();
-        void* pLocal11 = StrGetStringByKey(StringView("stash"));
+        void* pLocal11 = StrGetStringByKey(blz::string_view("stash"));
         ((void(*)(void*, Object_14074C8C0_1, void*, void*))sub_000000014158FB40)(pLocal11, tLocal10, g_000000014ABD0140, g_0000000145C89485);
     }
     void* pLocal12;
@@ -425,7 +415,7 @@ void sub_000000014074C8C0(VendorPanel* pThis)
         if (pLocal21)
         {
             Object_14074C8C0_6 tLocal22;
-            sub_0000000140384160((Object_140384160*)((StringView*)(&tLocal22)), pLocal20);
+            sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal22)), pLocal20);
             sub_00000001415D8460((Object_1415D8460_1*)pLocal21, &tLocal22);
         }
         if (sub_0000000140336790())
@@ -526,7 +516,7 @@ void sub_000000014074D0F0(VendorPanel* pThis)
                 break;
             default:
 #line 210 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VendorPanel.cpp"
-                BC_ASSERT_SAY(false, (&c0 = *(Object_140750A40*)(&pLocal1)), "false", "\"Unexpected NPC vendor class %d\"", unsigned short nLocal1 = (unsigned short)UnitGetClassEx((UNIT*)(&c0)->p00, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VendorPanel.cpp", 210); return sub_0000000140750350(&site, (void*)"Unexpected NPC vendor class %d", &nLocal1););
+                BC_ASSERT_SAY(false, (&c0 = *(Object_140750A40*)(&pLocal1)), "false", "\"Unexpected NPC vendor class %d\"", unsigned short nLocal1 = (unsigned short)UnitGetClassEx((UNIT*)(&c0)->p00, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VendorPanel.cpp", 210); return sub_0000000140750350(&record, (void*)"Unexpected NPC vendor class %d", &nLocal1););
             }
         }
         void* pLocal2 = ((void*(*)(Object_1415B16D0*, void*))sub_00000001415B16D0)((Object_1415B16D0*)pThis, (void*)"tabs");
@@ -688,17 +678,17 @@ void sub_000000014074DF10(VendorPanel* pThis)
         {
             LootFilterString tLocal5;
             sub_0000000140339830(&tLocal5);
-            void* pLocal6 = StrGetStringByKey(StringView("strrepairallequip"));
+            void* pLocal6 = StrGetStringByKey(blz::string_view("strrepairallequip"));
             void* pLocal7 = sub_000000014069F740(sub_0000000140533650((Object_140533650*)sub_000000014158F8B0()));
             void* pLocal8 = pLocal7 && (unsigned long long)sub_000000014088DBF0((Object_14088DBF0*)pLocal7) == (unsigned long long)UnitGetControl(UnitGetControlIndex()) ? sub_000000014088DC80((Object_14088DC80_2*)pLocal7, nullptr) : nullptr;
             if (pLocal8 && sub_000000014074F420(pThis, sub_000000014088DC80((Object_14088DC80_2*)pLocal7, nullptr), 0) && bLocal3)
-                sub_0000000140387B90(&tLocal5, StrGetStringByKey(StringView("NPCRepairItems")));
+                sub_0000000140387B90(&tLocal5, StrGetStringByKey(blz::string_view("NPCRepairItems")));
             if (sub_000000014074F4F0(pThis) > 0)
             {
                 if (sub_00000001403975D0(&tLocal5))
-                    sub_000000014033DA40(&tLocal5, StrGetStringByKey(StringView("ControllerPromptHoldFormatStringStandalone")), pLocal6);
+                    sub_000000014033DA40(&tLocal5, StrGetStringByKey(blz::string_view("ControllerPromptHoldFormatStringStandalone")), pLocal6);
                 else
-                    sub_000000014033DA40(&tLocal5, StrGetStringByKey(StringView("ControllerPromptHoldFormatString")), pLocal6);
+                    sub_000000014033DA40(&tLocal5, StrGetStringByKey(blz::string_view("ControllerPromptHoldFormatString")), pLocal6);
             }
             if (sub_00000001403975D0(&tLocal5))
                 sub_00000001415DE6A0(pLocal1, 3);
@@ -711,7 +701,7 @@ void sub_000000014074DF10(VendorPanel* pThis)
         {
             StringView_1406013D0 tLocal9;
             unsigned char nLocal10;
-            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal9, (void const*)StrGetStringByKey(StringView("refresh")), (unsigned long long)sub_0000000140335370(&nLocal10));
+            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal9, (void const*)StrGetStringByKey(blz::string_view("refresh")), (unsigned long long)sub_0000000140335370(&nLocal10));
             sub_00000001415DE3C0(pLocal1, 3, (StringView_1406013D0 const*)(&tLocal9));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal9));
             return;

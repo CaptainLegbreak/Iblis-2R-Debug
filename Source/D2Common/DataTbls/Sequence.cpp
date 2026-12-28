@@ -2,14 +2,10 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 8 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/DataTblsPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2AnimSeqRecordStrc;
 struct D2AnimSeqTxt;
@@ -126,7 +122,7 @@ void DATATBLS_ComputeSequenceAnimation(Object_140B18C50* pArg1, int nArg2, int n
     int nLocal3 = nArg3 >> 8;
     Object_140B18C50* ptSeq = &pLocal1[nLocal2];
 #line 1746 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Sequence.cpp"
-    D2_ASSERT(ptSeq);
+    BC_ASSERT(ptSeq);
     *pArg4 = ptSeq->n02;
     *pArg5 = ptSeq->n03;
     *pArg6 = ptSeq->n04;
@@ -157,7 +153,7 @@ void DATATBLS_GetSequenceEvent(Object_140B18DE0* pArg1, int nArg2, int* pArg3)
     Object_140B18DE0* pLocal1 = pArg1;
     Object_140B18DE0* ptSeq = &pLocal1[nArg2 >> 8];
 #line 1777 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Sequence.cpp"
-    D2_ASSERT(ptSeq);
+    BC_ASSERT(ptSeq);
     *pArg3 = ptSeq->n05;
 }
 
@@ -193,7 +189,7 @@ static const D2AnimSeqRecordStrc* DATATBLS_GetSeqRecordFromUnit(UNIT* pArg1)
         pLocal4 = g_00000001499B40D0[nLocal2];
         int nLocal5 = sub_0000000140B18E80(pArg1, pLocal4->p00->n02);
 #line 1662 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Sequence.cpp"
-        D2_ASSERT_TEXT(nLocal5 != -1, "nWClassIndex != -1");
+        BC_ASSERT_TEXT(nLocal5 != -1, "nWClassIndex != -1");
         pLocal4 = &pLocal4[nLocal5];
     }
     else

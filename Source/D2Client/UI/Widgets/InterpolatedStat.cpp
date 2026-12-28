@@ -2,23 +2,10 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 5 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_000000014074A950(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001409E2D30(&site, message); }() && (__debugbreak(), 0))))
 
-struct D2AssertSite;
 struct Object_143FBDB10;
 struct Object_143FBDBC0;
 struct Object_143FBDBC0_1;
@@ -98,7 +85,7 @@ struct Object_143FBDF90
 void sub_0000000143FBDB10(Object_143FBDB10* pArg1, int valueStat, int maxValueStat, void* pArg4, void* pArg5, unsigned char nArg6)
 {
 #line 9 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InterpolatedStat.cpp"
-    D2_ASSERT_MESSAGE(valueStat != STATS_NONE && maxValueStat != STATS_NONE, "Must provide real stats");
+    BC_ASSERT_MESSAGE(valueStat != STATS_NONE && maxValueStat != STATS_NONE, "valueStat != STATS_NONE && maxValueStat != STATS_NONE", sub_000000014074A950, "Must provide real stats");
     pArg1->n00 = valueStat;
     pArg1->n04 = maxValueStat;
     pArg1->p30 = pArg4;
@@ -111,7 +98,7 @@ void sub_0000000143FBDB10(Object_143FBDB10* pArg1, int valueStat, int maxValueSt
 void sub_0000000143FBDBC0(Object_143FBDBC0* pArg1)
 {
 #line 77 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InterpolatedStat.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pArg1->n00 != -1 && pArg1->n04 != -1, "m_valueStat != STATS_NONE && m_maxValueStat != STATS_NONE", "Must call Initialize() before using");
+    BC_ASSERT_MESSAGE(pArg1->n00 != -1 && pArg1->n04 != -1, "m_valueStat != STATS_NONE && m_maxValueStat != STATS_NONE", sub_00000001409E2D30, "Must call Initialize() before using");
     void* pLocal1 = (void*)TIME_GetNanoseconds();
     if (!UnitGetControl(UnitGetControlIndex()))
     {
@@ -169,7 +156,7 @@ void sub_0000000143FBDDA0(Object_143FBDDA0* pArg1, void* pArg2, int nArg3)
 int sub_0000000143FBDDF0(Object_143FBDDF0* pArg1)
 {
 #line 20 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InterpolatedStat.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pArg1->n00 != -1, "m_valueStat != STATS_NONE", "Must call Initialize() before using");
+    BC_ASSERT_MESSAGE(pArg1->n00 != -1, "m_valueStat != STATS_NONE", sub_00000001409E2D30, "Must call Initialize() before using");
     if (UnitGetControl(UnitGetControlIndex()))
     {
         int nLocal1 = pArg1->n00;

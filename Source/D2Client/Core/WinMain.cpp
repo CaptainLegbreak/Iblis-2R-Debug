@@ -9,36 +9,16 @@
 #include <intrin.h>
 #include "D2R/Records.h"
 #include "D2UI/UISystem.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2Client/CorePrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_000000014034D340(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_ARGS(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct Array_140360130;
 struct Bits64_0_63;
 struct Bits8_1_1;
 struct Buffer;
 struct Container_140355700;
-struct D2AssertArgsStrc;
-struct D2AssertSite;
-struct D2DetailedAssertSite;
 struct D2Record14131BB30Strc;
 struct Element_14034B9C0;
 struct Element_140360130;
@@ -375,11 +355,6 @@ struct Container_140355700
     // iblis: differs a constructor
     ~Container_140355700();   // 0x0000000140356A50
     void* _unk0x00[1];
-};
-struct D2DetailedAssertSite
-{
-    char _unk0x00[0x10];
-    void* p10;                              // 0x10
 };
 struct D2Record14131BB30Strc
 {
@@ -2305,7 +2280,7 @@ static void* sub_0000000140348D30(void* pArg1, Object_140348D30_1* pArg2)
         break;
     default:
 #line 324 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\WinMain.cpp"
-        D2_ASSERT_TEXT(!"Unknown game version", "!\"Unknown game version\"");
+        BC_ASSERT(!"Unknown game version");
         sub_0000000140355A50((int*)pArg1, 0);
         sub_0000000140356B00((Object_140356B00*)(&tLocal1));
         return pArg1;
@@ -3030,13 +3005,13 @@ void* sub_000000014034D170(Object_14034D170* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x000000014034D200
-void sub_000000014034D200(D2DetailedAssertSite* pArg1, void* pArg2, void* pArg3)
+void sub_000000014034D200(bcErrorRecord* pArg1, void* pArg2, void* pArg3)
 {
     Object_14034D200 tLocal1;
     Object_14034D200_1 tLocal2;
-    void* pLocal3 = sub_0000000140335480((Object_140335480*)(&tLocal2), &tLocal1, (void*)0x1000, pArg1->p10);
+    void* pLocal3 = sub_0000000140335480((Object_140335480*)(&tLocal2), &tLocal1, (void*)0x1000, (void*)pArg1->extra);
     void* pLocal4 = sub_000000014034D170((Object_14034D170*)pLocal3, pArg2, pArg3);
-    _bcCallHandleError(pArg1, (D2AssertArgsStrc const*)(&pLocal4));
+    _bcCallHandleError(pArg1, (bcErrorDetail const*)(&pLocal4));
 }
 
 // 0x000000014034D690
@@ -3069,7 +3044,7 @@ void sub_000000014034D8D0(Object_14034D8D0* pArg1, void* pArg2)
 void* sub_000000014034DD50(void* pArg1, void* pArg2)
 {
 #line 978 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\function.h"
-    D2_ASSERT_TEXT(!sub_000000014035E3A0(pArg1), "Impl() == nullptr");
+    BC_ASSERT_TEXT(!sub_000000014035E3A0(pArg1), "Impl() == nullptr");
     Object_14034DD50 tLocal1;
     Object_14034DD50_1 tLocal2;
     tLocal1 = *(Object_14034DD50*)sub_0000000140350270(&tLocal2);
@@ -3112,9 +3087,9 @@ void sub_000000014034E0D0(void* pArg1, void* pArg2)
 static void* sub_000000014034EB50(Object_14034EB50* pArg1, void* pArg2, void* pArg3, int nArg4, unsigned char nArg5)
 {
 #line 264 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\Jobs.h"
-    D2_ASSERT_TEXT_MESSAGE(!sub_000000014033AD00(&pArg1->n00), "!m_shutdown", "Cannot enqueue a job before initializing the job system or while shutting down!");
+    BC_ASSERT_MESSAGE(!sub_000000014033AD00(&pArg1->n00), "!m_shutdown", sub_000000014034D340, "Cannot enqueue a job before initializing the job system or while shutting down!");
 #line 267 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\Jobs.h"
-    D2_ASSERT_ARGS(sub_0000000140356FE0(sub_0000000140357720(nArg5, 2)) || nArg4 == 0, "!(flags & JobMask::FileOperation) || pri == JobPriority::Normal", "\"FileOperation jobs may never be higher priority than normal or they may starve other critical work!\\n\" \"Ensure that all calls to EnqueueJob in code do not violate this rule!\"", sub_000000014034D470, "FileOperation jobs may never be higher priority than normal or they may starve other critical work!\nEnsure that all calls to EnqueueJob in code do not violate this rule!");
+    BC_ASSERT_WITH(sub_0000000140356FE0(sub_0000000140357720(nArg5, 2)) || nArg4 == 0, "!(flags & JobMask::FileOperation) || pri == JobPriority::Normal", "\"FileOperation jobs may never be higher priority than normal or they may starve other critical work!\\n\" \"Ensure that all calls to EnqueueJob in code do not violate this rule!\"", sub_000000014034D470, "FileOperation jobs may never be higher priority than normal or they may starve other critical work!\nEnsure that all calls to EnqueueJob in code do not violate this rule!");
     if (sub_0000000140357710(sub_0000000140357720(nArg5, 2)))
         nArg4 = 0;
     void* pLocal1 = sub_0000000141974F10((void*)72, (void*)8);
@@ -3137,9 +3112,9 @@ static void* sub_000000014034EB50(Object_14034EB50* pArg1, void* pArg2, void* pA
 void* sub_000000014034FF90(Object_14035E5A0* pArg1, void* pArg2, Object_14035E5E0* pArg3)
 {
 #line 1255 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT_TEXT(sub_000000014035E5A0(pArg1), "IsObject()");
+    BC_ASSERT_TEXT(sub_000000014035E5A0(pArg1), "IsObject()");
 #line 1256 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT_TEXT(sub_000000014035E5E0(pArg3), "name.IsString()");
+    BC_ASSERT_TEXT(sub_000000014035E5E0(pArg3), "name.IsString()");
     void* pLocal1;
     sub_000000014035E670(pArg1, &pLocal1);
     Object_14034FF90 tLocal2;
@@ -3239,7 +3214,7 @@ void* sub_0000000140350370(void* pArg1)
 void sub_0000000140350670(void* pArg1, void* pArg2)
 {
 #line 935 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\function.h"
-    D2_ASSERT_TEXT(!sub_000000014035E3A0(pArg1), "Impl() == nullptr");
+    BC_ASSERT_TEXT(!sub_000000014035E3A0(pArg1), "Impl() == nullptr");
     Object_140350670* pLocal1 = (Object_140350670*)sub_000000014035E3A0(pArg2);
     if (!pLocal1)
     {
@@ -3257,7 +3232,7 @@ void sub_0000000140350670(void* pArg1, void* pArg2)
     else
     {
 #line 950 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\function.h"
-        D2_ASSERT_TEXT(sub_000000014035E500(pArg2), "x.IsDynamic()");
+        BC_ASSERT_TEXT(sub_000000014035E500(pArg2), "x.IsDynamic()");
         sub_000000014035F340(pArg1, sub_000000014035E3A0(pArg2));
         sub_000000014035F340(pArg2, nullptr);
     }
@@ -3314,9 +3289,9 @@ bool sub_0000000140350C50(void* pArg1, void* pArg2, unsigned char* pArg3, void* 
 bool sub_0000000140350D70(Object_14035E5E0* pArg1, Object_14035E5E0* pArg2)
 {
 #line 2092 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT_TEXT(sub_000000014035E5E0(pArg1), "IsString()");
+    BC_ASSERT_TEXT(sub_000000014035E5E0(pArg1), "IsString()");
 #line 2093 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT_TEXT(sub_000000014035E5E0(pArg2), "rhs.IsString()");
+    BC_ASSERT_TEXT(sub_000000014035E5E0(pArg2), "rhs.IsString()");
     unsigned int nLocal1 = sub_000000014035E250(pArg1);
     int nLocal2 = sub_000000014035E250(pArg2);
     if (nLocal1 != nLocal2)
@@ -3724,7 +3699,7 @@ void* sub_0000000140353270(Object_140353270* pArg1, Object_140353270* pArg2, Obj
 int sub_0000000140353380(long long nArg1, long long nArg2, long long nArg3, unsigned long long nArg4, void* pArg5, unsigned long long nArg6)
 {
 #line 36 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\algo_string.h"
-    D2_ASSERT_ARGS((unsigned long long)nArg3 <= nArg2, "pos1 <= s1_size", "pos1", sub_0000000140334FE0, *(const unsigned long long*)&nArg3, *(const unsigned long long*)&nArg2);
+    BC_ASSERT_WITH((unsigned long long)nArg3 <= nArg2, "pos1 <= s1_size", "pos1", sub_0000000140334FE0, *(const unsigned long long*)&nArg3, *(const unsigned long long*)&nArg2);
     unsigned long long nLocal1 = nArg2 - nArg3;
     if (nArg4 < nLocal1)
         nLocal1 = nArg4;
@@ -4458,14 +4433,14 @@ void sub_0000000140357A90(Object_140357A90_1* pArg1)
 void sub_0000000140357BA0(void* pArg1, ...)
 {
     void* pLocal1 = (void*)37;
-    sub_000000014034D200((D2DetailedAssertSite*)g_0000000149945310, (void*)"The message queue for telemetry event %d must be of size greater than 0", &pLocal1);
+    sub_000000014034D200((bcErrorRecord*)g_0000000149945310, (void*)"The message queue for telemetry event %d must be of size greater than 0", &pLocal1);
 }
 
 // 0x0000000140357CD0
 void sub_0000000140357CD0(void* pArg1, ...)
 {
     void* pLocal1 = (void*)2;
-    sub_000000014034D200((D2DetailedAssertSite*)g_0000000149945990, (void*)"The message queue for telemetry event %d must be of size greater than 0", &pLocal1);
+    sub_000000014034D200((bcErrorRecord*)g_0000000149945990, (void*)"The message queue for telemetry event %d must be of size greater than 0", &pLocal1);
 }
 
 // 0x0000000140357DA0
@@ -4480,7 +4455,7 @@ static int sub_0000000140357DA0(void* pArg1)
 void sub_0000000140357DD0(void* pArg1, ...)
 {
     void* pLocal1 = (void*)39;
-    sub_000000014034D200((D2DetailedAssertSite*)g_0000000149945290, (void*)"The message queue for telemetry event %d must be of size greater than 0", &pLocal1);
+    sub_000000014034D200((bcErrorRecord*)g_0000000149945290, (void*)"The message queue for telemetry event %d must be of size greater than 0", &pLocal1);
 }
 
 // 0x0000000140357E20
@@ -4532,14 +4507,14 @@ Item_140CB4170* sub_0000000140358050(struct Owner_140CB4170*)
 void sub_00000001403581E0(void* pArg1, ...)
 {
     void* pLocal1 = (void*)4;
-    sub_000000014034D200((D2DetailedAssertSite*)g_00000001499458D0, (void*)"The message queue for telemetry event %d must be of size greater than 0", &pLocal1);
+    sub_000000014034D200((bcErrorRecord*)g_00000001499458D0, (void*)"The message queue for telemetry event %d must be of size greater than 0", &pLocal1);
 }
 
 // 0x00000001403582D0
 void sub_00000001403582D0(void* pArg1, ...)
 {
     void* pLocal1 = (void*)1;
-    sub_000000014034D200((D2DetailedAssertSite*)g_0000000149945410, (void*)"The message queue for telemetry event %d must be of size greater than 0", &pLocal1);
+    sub_000000014034D200((bcErrorRecord*)g_0000000149945410, (void*)"The message queue for telemetry event %d must be of size greater than 0", &pLocal1);
 }
 
 // 0x0000000140358560
@@ -4567,7 +4542,7 @@ static unsigned char sub_00000001403586E0(void* pArg1, unsigned char nArg2)
 void sub_0000000140358820(void* pArg1, ...)
 {
     void* pLocal1 = (void*)38;
-    sub_000000014034D200((D2DetailedAssertSite*)g_0000000149945690, (void*)"The message queue for telemetry event %d must be of size greater than 0", &pLocal1);
+    sub_000000014034D200((bcErrorRecord*)g_0000000149945690, (void*)"The message queue for telemetry event %d must be of size greater than 0", &pLocal1);
 }
 
 // 0x0000000140358A40
@@ -4593,7 +4568,7 @@ static void sub_0000000140358A70(void* pArg1, void* pArg2, void* pArg3, void* pA
 void sub_0000000140359660(void* pArg1, ...)
 {
     void* pLocal1 = (void*)40;
-    sub_000000014034D200((D2DetailedAssertSite*)g_0000000149945510, (void*)"The message queue for telemetry event %d must be of size greater than 0", &pLocal1);
+    sub_000000014034D200((bcErrorRecord*)g_0000000149945510, (void*)"The message queue for telemetry event %d must be of size greater than 0", &pLocal1);
 }
 
 // 0x00000001403598C0
@@ -4637,7 +4612,7 @@ void sub_0000000140359F40(void* pArg1, void* pArg2, int nArg3, int nArg4)
 void sub_000000014035A110(void* pArg1, ...)
 {
     void* pLocal1 = (void*)36;
-    sub_000000014034D200((D2DetailedAssertSite*)g_0000000149945810, (void*)"The message queue for telemetry event %d must be of size greater than 0", &pLocal1);
+    sub_000000014034D200((bcErrorRecord*)g_0000000149945810, (void*)"The message queue for telemetry event %d must be of size greater than 0", &pLocal1);
 }
 
 // 0x000000014035A190
@@ -4849,7 +4824,7 @@ void* sub_000000014035D2E0(Object_14035CC50* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &((Object_14035CC50_in5D2E0*)pArg1)->n260);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_ARGS(!sub_00000001403629B0(&((Object_14035CC50_in5D2E0*)pArg1)->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(D2AssertSite*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 37);
+    BC_ASSERT_WITH(!sub_00000001403629B0(&((Object_14035CC50_in5D2E0*)pArg1)->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 37);
     if (sub_00000001403629B0(&((Object_14035CC50_in5D2E0*)pArg1)->n08))
         sub_000000014035CC50((Object_14035CC50*)((Object_14035CC50_in5D2E0*)pArg1));
     void* pLocal2;
@@ -4872,7 +4847,7 @@ void* sub_000000014035D420(Object_14035D420* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &pArg1->n2B0);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_ARGS(!sub_00000001403629F0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(D2AssertSite*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 36);
+    BC_ASSERT_WITH(!sub_00000001403629F0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 36);
     if (sub_00000001403629F0(&pArg1->n08))
         sub_000000014035CC90(pArg1);
     void* pLocal2;
@@ -4895,7 +4870,7 @@ void* sub_000000014035D560(Object_14035D560* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &pArg1->n300);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_ARGS(!sub_0000000140362A30(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(D2AssertSite*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 40);
+    BC_ASSERT_WITH(!sub_0000000140362A30(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 40);
     if (sub_0000000140362A30(&pArg1->n08))
         sub_000000014035CCD0(pArg1);
     void* pLocal2;
@@ -4918,7 +4893,7 @@ void* sub_000000014035D920(Object_14035CD90* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &((Object_14035CD90_in5D920*)pArg1)->nB8);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_ARGS(!sub_0000000140362AF0(&((Object_14035CD90_in5D920*)pArg1)->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(D2AssertSite*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 1);
+    BC_ASSERT_WITH(!sub_0000000140362AF0(&((Object_14035CD90_in5D920*)pArg1)->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 1);
     if (sub_0000000140362AF0(&((Object_14035CD90_in5D920*)pArg1)->n08))
         sub_000000014035CD90((Object_14035CD90*)((Object_14035CD90_in5D920*)pArg1));
     void* pLocal2;
@@ -4941,7 +4916,7 @@ void* sub_000000014035DA60(Object_14035DA60* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &pArg1->nC0);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_ARGS(!sub_0000000140362B30(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(D2AssertSite*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 2);
+    BC_ASSERT_WITH(!sub_0000000140362B30(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 2);
     if (sub_0000000140362B30(&pArg1->n08))
         sub_000000014035CDD0(pArg1);
     void* pLocal2;
@@ -4964,7 +4939,7 @@ void* sub_000000014035DBA0(Object_14035CE10* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &((Object_14035CE10_in5DBA0*)pArg1)->n1B0);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    D2_ASSERT_ARGS(!sub_0000000140362B70(&((Object_14035CE10_in5DBA0*)pArg1)->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(D2AssertSite*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 4);
+    BC_ASSERT_WITH(!sub_0000000140362B70(&((Object_14035CE10_in5DBA0*)pArg1)->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 4);
     if (sub_0000000140362B70(&((Object_14035CE10_in5DBA0*)pArg1)->n08))
         sub_000000014035CE10((Object_14035CE10*)((Object_14035CE10_in5DBA0*)pArg1));
     void* pLocal2;
@@ -5040,7 +5015,7 @@ int sub_000000014035E190(char* pThis)
 void* sub_000000014035E1B0(Object_14035E1B0* pArg1)
 {
 #line 1773 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT_TEXT(sub_000000014035E5E0((Object_14035E5E0*)pArg1), "IsString()");
+    BC_ASSERT_TEXT(sub_000000014035E5E0((Object_14035E5E0*)pArg1), "IsString()");
     return pArg1->n0E & 0x1000 ? pArg1 : sub_000000014035E2F0(pArg1);
 }
 
@@ -5048,7 +5023,7 @@ void* sub_000000014035E1B0(Object_14035E1B0* pArg1)
 int sub_000000014035E250(Object_14035E5E0* pArg1)
 {
 #line 1778 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT_TEXT(sub_000000014035E5E0((Object_14035E5E0*)((Object_14035E5E0_in5E250*)pArg1)), "IsString()");
+    BC_ASSERT_TEXT(sub_000000014035E5E0((Object_14035E5E0*)((Object_14035E5E0_in5E250*)pArg1)), "IsString()");
     return ((Object_14035E5E0_in5E250*)pArg1)->n0E & 0x1000 ? sub_000000014035DD60((char*)(&((Object_14035E5E0_in5E250*)pArg1)->n00)) : ((Object_14035E5E0_in5E250*)pArg1)->n00;
 }
 
@@ -5074,7 +5049,7 @@ bool sub_000000014035E5E0(Object_14035E5E0* pArg1)
 void* sub_000000014035E670(Object_14035E5A0* pArg1, void* pArg2)
 {
 #line 1167 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT_TEXT(sub_000000014035E5A0(pArg1), "IsObject()");
+    BC_ASSERT_TEXT(sub_000000014035E5A0(pArg1), "IsObject()");
     sub_00000001403541E0(pArg2, sub_000000014035DD90(pArg1));
     return pArg2;
 }
@@ -5083,7 +5058,7 @@ void* sub_000000014035E670(Object_14035E5A0* pArg1, void* pArg2)
 void* View_14035E6F0(Object_14035E5A0* pArg1, void* pArg2)
 {
 #line 1170 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    D2_ASSERT_TEXT(sub_000000014035E5A0((Object_14035E5A0*)((Object_14035E5A0_View*)pArg1)), "IsObject()");
+    BC_ASSERT_TEXT(sub_000000014035E5A0((Object_14035E5A0*)((Object_14035E5A0_View*)pArg1)), "IsObject()");
     sub_00000001403541E0(pArg2, ((Object_14035E6F0*)sub_000000014035DD90(((Object_14035E5A0_View*)pArg1))) + (unsigned long long)((Object_14035E5A0_View*)pArg1)->n00);
     return pArg2;
 }

@@ -4,13 +4,9 @@
 // iblis: std:c++17
 #include <initializer_list>
 #include "D2UI/UISystem.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/BVTPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Element_1403D49E0;
 struct Element_1403D49E0_in57760;
@@ -684,9 +680,9 @@ bool sub_000000014076A380(void* pArg1)
 {
     g_0000000149E8DCF8 = UISystem::GetPanel("KeyBindingMenu");
 #line 244 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
 #line 246 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(CmdTblGetCmd(3, 1) == 77, "CmdTblGetCmd(CMD_MESSAGELOG, CmdType::Primary) == 77");
+    BC_ASSERT_TEXT(CmdTblGetCmd(3, 1) == 77, "CmdTblGetCmd(CMD_MESSAGELOG, CmdType::Primary) == 77");
     return sub_00000001404D5640(3, 1, 78, nullptr);
 }
 
@@ -695,7 +691,7 @@ void sub_000000014076A6B0(void* pArg1)
 {
     g_0000000149E8DCF8 = UISystem::GetPanel("GameplayOptionsPanel");
 #line 210 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DCF8 && !sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && !currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DCF8 && !sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && !currPanel->GetVisible()");
 }
 
 // 0x000000014076A8B0
@@ -703,7 +699,7 @@ void sub_000000014076A8B0(void* pArg1)
 {
     g_0000000149E8DCF8 = UISystem::GetPanel("SoundOptionsPanel");
 #line 143 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
     g_0000000149E8DCF8 = UISystem::GetPanel("SettingsPanel");
     sub_0000000140757FA0(0);
 }
@@ -713,9 +709,9 @@ void sub_000000014076A990(void* pArg1)
 {
     g_0000000149E8DCF8 = UISystem::GetPanel("SoundOptionsPanel");
 #line 62 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
 #line 64 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(!sub_0000000142A47E70((Object_142A47E70*)MasterVolume()), "Settings::MasterVolume().Get() == 0");
+    BC_ASSERT_TEXT(!sub_0000000142A47E70((Object_142A47E70*)MasterVolume()), "Settings::MasterVolume().Get() == 0");
     Object_140355A80 tLocal1;
     void* pLocal2 = sub_0000000140355A80(&tLocal1, D2UINameStrc("SliderWidgetMessage", 19), D2UINameStrc("Right", 5));
     UISystem::Broadcast(sub_0000000140390D80(pLocal2, (void*)"Sound"));
@@ -727,11 +723,11 @@ void sub_000000014076AC20(void* pArg1)
 {
     g_0000000149E8DCF8 = UISystem::GetPanel("SoundOptionsPanel");
 #line 90 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
 #line 92 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(sub_0000000142A47E70(MasterVolume()) > 0, "Settings::MasterVolume().Get() > 0");
+    BC_ASSERT_TEXT(sub_0000000142A47E70(MasterVolume()) > 0, "Settings::MasterVolume().Get() > 0");
 #line 93 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(sub_00000001407715D0((Object_1407715D0*)sub_0000000140762AD0(g_0000000149E8DCF8, (void*)"Sound")) > 0, "currPanel->FindDescendant<SettingsSliderWidget>(\"Sound\")->GetValue() > 0");
+    BC_ASSERT_TEXT(sub_00000001407715D0((Object_1407715D0*)sub_0000000140762AD0(g_0000000149E8DCF8, (void*)"Sound")) > 0, "currPanel->FindDescendant<SettingsSliderWidget>(\"Sound\")->GetValue() > 0");
 }
 
 // 0x000000014076ADB0
@@ -739,9 +735,9 @@ void sub_000000014076ADB0(void* pArg1)
 {
     g_0000000149E8DCF8 = UISystem::GetPanel("CinematicsModal");
 #line 358 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
 #line 360 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT(!PrismCutsceneIsPlaying());
+    BC_ASSERT(!PrismCutsceneIsPlaying());
     Object_14076ADB0* pLocal1 = (Object_14076ADB0*)sub_00000001406A2C30(g_0000000149E8DCF8, (void*)"Option0");
     pLocal1->Slot24();
 }
@@ -759,9 +755,9 @@ void sub_000000014076AF70(void* pArg1)
 {
     g_0000000149E8DCF8 = UISystem::GetPanel("KeyBindingMenu");
 #line 264 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
 #line 266 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(CmdTblGetCmd(3, 1) == 78, "CmdTblGetCmd(CMD_MESSAGELOG, CmdType::Primary) == 78");
+    BC_ASSERT_TEXT(CmdTblGetCmd(3, 1) == 78, "CmdTblGetCmd(CMD_MESSAGELOG, CmdType::Primary) == 78");
 }
 
 // 0x000000014076B100
@@ -771,7 +767,7 @@ void sub_000000014076B100(void* pArg1)
     sub_0000000142A485A0(pLocal1, 0);
     g_0000000149E8DCF8 = sub_000000014158F7B0(9);
 #line 112 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
     Object_14076B100* pLocal2 = (Object_14076B100*)sub_00000001406A2C30(g_0000000149E8DCF8, (void*)"Settings");
     pLocal2->Slot24();
 }
@@ -788,7 +784,7 @@ void sub_000000014076B3B0(void* pArg1)
 {
     g_0000000149E8DCF8 = UISystem::GetPanel("VideoOptionsPanel");
 #line 83 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
     g_0000000149E8DCF8 = UISystem::GetPanel("SettingsPanel");
     sub_0000000140757FA0(1);
 }
@@ -805,7 +801,7 @@ void sub_000000014076B720(void* pArg1)
 {
     g_0000000149E8DCF8 = UISystem::GetPanel("SettingsPanel");
 #line 117 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
     sub_0000000140757FA0(0);
 }
 
@@ -814,7 +810,7 @@ void sub_000000014076B9C0(void* pArg1)
 {
     g_0000000149E8DCF8 = UISystem::GetPanel("SettingsPanel");
 #line 238 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
     sub_0000000140757FA0(3);
 }
 
@@ -823,7 +819,7 @@ void sub_000000014076BA50(void* pArg1)
 {
     g_0000000149E8DCF8 = UISystem::GetPanel("MainMenuButtonRibbon");
 #line 329 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
     Object_14076BA50* pLocal1 = (Object_14076BA50*)sub_00000001406A2C30(g_0000000149E8DCF8, (void*)"Credits");
     pLocal1->Slot24();
 }
@@ -840,11 +836,11 @@ void sub_000000014076BDA0(void* pArg1)
 {
     g_0000000149E8DCF8 = UISystem::GetPanel("GameplayOptionsPanel");
 #line 188 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
 #line 190 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(!sub_0000000142A47E70(AutomapFadeAllOpacity()), "Settings::AutomapFadeAllOpacity().Get() == 0");
+    BC_ASSERT_TEXT(!sub_0000000142A47E70(AutomapFadeAllOpacity()), "Settings::AutomapFadeAllOpacity().Get() == 0");
 #line 191 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(!sub_00000001407715D0((Object_1407715D0*)sub_0000000140762AD0(g_0000000149E8DCF8, (void*)"AutomapFadeAllOpacity")), "currPanel->FindDescendant<SettingsSliderWidget>(\"AutomapFadeAllOpacity\")->GetValue() == 0");
+    BC_ASSERT_TEXT(!sub_00000001407715D0((Object_1407715D0*)sub_0000000140762AD0(g_0000000149E8DCF8, (void*)"AutomapFadeAllOpacity")), "currPanel->FindDescendant<SettingsSliderWidget>(\"AutomapFadeAllOpacity\")->GetValue() == 0");
     for (int nLocal1 = 0; nLocal1 < 21; ++nLocal1)
     {
         Object_140356B90 tLocal2;
@@ -859,7 +855,7 @@ void sub_000000014076C030(void* pArg1)
 {
     g_0000000149E8DCF8 = sub_000000014158F7B0(9);
 #line 315 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
 }
 
 // 0x000000014076C390
@@ -868,7 +864,7 @@ void sub_000000014076C390(void* pArg1)
     sub_00000001404D5640(3, 1, 77, nullptr);
     g_0000000149E8DCF8 = sub_000000014158F7B0(9);
 #line 233 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
     Object_14076C390* pLocal1 = (Object_14076C390*)sub_00000001406A2C30(g_0000000149E8DCF8, (void*)"Settings");
     pLocal1->Slot24();
 }
@@ -878,9 +874,9 @@ void sub_000000014076C7A0(void* pArg1)
 {
     g_0000000149E8DCF8 = UISystem::GetPanel("VideoOptionsPanel");
 #line 123 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
 #line 125 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(!sub_0000000142A47E70(sub_000000014042CC00()), "Settings::BlendedShadows().Get() == 0");
+    BC_ASSERT_TEXT(!sub_0000000142A47E70(sub_000000014042CC00()), "Settings::BlendedShadows().Get() == 0");
     Object_14076C7A0* pLocal1 = (Object_14076C7A0*)sub_000000014074ADB0(g_0000000149E8DCF8, (void*)"BlendedShadows");
     pLocal1->Slot24();
 }
@@ -889,7 +885,7 @@ void sub_000000014076C7A0(void* pArg1)
 void sub_000000014076C8E0(void* pArg1)
 {
 #line 366 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(PrismCutsceneIsPlaying(), "PrismCutsceneIsPlaying()");
+    BC_ASSERT(PrismCutsceneIsPlaying());
 }
 
 // 0x000000014076CB20
@@ -897,7 +893,7 @@ void sub_000000014076CB20(void* pArg1)
 {
     g_0000000149E8DCF8 = sub_000000014158F7B0(9);
 #line 177 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
     Object_14076CB20* pLocal1 = (Object_14076CB20*)sub_00000001406A2C30(g_0000000149E8DCF8, (void*)"Settings");
     pLocal1->Slot24();
 }
@@ -907,7 +903,7 @@ void sub_000000014076CC50(void* pArg1)
 {
     g_0000000149E8DCF8 = UISystem::GetPanel("SettingsPanel");
 #line 182 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
     sub_0000000140757FA0(2);
 }
 
@@ -915,9 +911,9 @@ void sub_000000014076CC50(void* pArg1)
 void sub_000000014076D330(void* pArg1)
 {
 #line 200 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(sub_0000000142A47E70((Object_142A47E70*)AutomapFadeAllOpacity()) == 100, "Settings::AutomapFadeAllOpacity().Get() == 100");
+    BC_ASSERT_TEXT(sub_0000000142A47E70((Object_142A47E70*)AutomapFadeAllOpacity()) == 100, "Settings::AutomapFadeAllOpacity().Get() == 100");
 #line 201 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(sub_00000001407715D0((Object_1407715D0*)sub_0000000140762AD0(g_0000000149E8DCF8, (void*)"AutomapFadeAllOpacity")) == 100, "currPanel->FindDescendant<SettingsSliderWidget>(\"AutomapFadeAllOpacity\")->GetValue() == 100");
+    BC_ASSERT_TEXT(sub_00000001407715D0((Object_1407715D0*)sub_0000000140762AD0(g_0000000149E8DCF8, (void*)"AutomapFadeAllOpacity")) == 100, "currPanel->FindDescendant<SettingsSliderWidget>(\"AutomapFadeAllOpacity\")->GetValue() == 100");
 }
 
 // 0x000000014076D4A0
@@ -925,7 +921,7 @@ void sub_000000014076D4A0(void* pArg1)
 {
     g_0000000149E8DCF8 = UISystem::GetPanel("SettingsPanel");
 #line 56 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
     sub_0000000140757FA0(1);
 }
 
@@ -949,11 +945,11 @@ void sub_000000014076DA20(void* pArg1)
     g_0000000149E8DCF8 = UISystem::GetPanel("VideoOptionsPanel");
     Object_14074C0B0* pLocal1 = (Object_14074C0B0*)sub_000000014074ADB0(g_0000000149E8DCF8, (void*)"BlendedShadows");
 #line 151 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
 #line 153 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(sub_0000000142A47E70(sub_000000014042CC00()) == 1, "Settings::BlendedShadows().Get() == 1");
+    BC_ASSERT_TEXT(sub_0000000142A47E70(sub_000000014042CC00()) == 1, "Settings::BlendedShadows().Get() == 1");
 #line 154 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(sub_000000014074C0B0(pLocal1), "blendedShadowsToggle->IsToggled()");
+    BC_ASSERT_TEXT(sub_000000014074C0B0(pLocal1), "blendedShadowsToggle->IsToggled()");
 }
 
 // 0x000000014076DDC0
@@ -961,7 +957,7 @@ void sub_000000014076DDC0(void* pArg1)
 {
     g_0000000149E8DCF8 = UISystem::GetPanel("VideoOptionsPanel");
 #line 296 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    D2_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
+    BC_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
 }
 
 // 0x00000001407715D0

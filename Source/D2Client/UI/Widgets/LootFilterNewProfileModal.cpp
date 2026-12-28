@@ -2,15 +2,11 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 5 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
-#include "D2R/StringView.h"
+#include "blz/string_view.h"
 #include "D2UI/Widgets.h"
 
-#define BC_VERIFIED(expr, text) \
-    ((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0)))
 
 struct Buffer;
 struct D2ButtonWidgetStrc;
@@ -25,7 +21,6 @@ struct Object_143F39400_1;
 struct Object_143F394A0;
 struct Object_143F39890_1;
 struct Object_143F39DD0;
-struct VerifySite;
 
 
 struct Buffer
@@ -60,15 +55,6 @@ struct Object_143F39DD0
     void* p2B0;                             // 0x2B0
     void* p2B8;                             // 0x2B8
     void* p2C0;                             // 0x2C0
-};
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
 };
 
 extern char g_00000001489C24D8[];   // 0x00000001489C24D8
@@ -118,13 +104,13 @@ void sub_0000000143F39680(LootFilterNewProfileModal* pThis)
 {
     if (!
 #line 62 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterNewProfileModal.cpp"
-        BC_VERIFIED(pThis->p2B8, "m_profileNameTextBox") || sub_00000001403975D0(sub_00000001408F4AF0(pThis->p2B8)))
+        BC_VERIFY_TEXT(pThis->p2B8, "m_profileNameTextBox") || sub_00000001403975D0(sub_00000001408F4AF0(pThis->p2B8)))
         return;
     void* pLocal1 = sub_00000001408F4AF0(pThis->p2B8);
     unsigned char nLocal2 = 0;
     if (
 #line 70 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterNewProfileModal.cpp"
-        BC_VERIFIED((Object_14169F8A0*)pThis->p2B0, "m_profileDropdownWidget") && sub_000000014169F8A0((Object_14169F8A0*)pThis->p2B0))
+        BC_VERIFY_TEXT((Object_14169F8A0*)pThis->p2B0, "m_profileDropdownWidget") && sub_000000014169F8A0((Object_14169F8A0*)pThis->p2B0))
     {
         Object_14169F8A0* pLocal3 = (Object_14169F8A0*)pThis->p2B0;
         Buffer tLocal4;
@@ -141,7 +127,7 @@ void sub_0000000143F39680(LootFilterNewProfileModal* pThis)
     }
     if (nLocal2 && 
 #line 80 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterNewProfileModal.cpp"
-        BC_VERIFIED((Object_143F15EF0*)pThis->m_parent, "m_parent"))
+        BC_VERIFY_TEXT((Object_143F15EF0*)pThis->m_parent, "m_parent"))
     {
         ((Object_143F15EF0*)pThis->m_parent)->sub_0000000143F15EF0();
         sub_0000000143F38C30(pThis);
@@ -160,7 +146,7 @@ void sub_0000000143F39890(LootFilterNewProfileModal* pThis)
         Buffer tLocal4;
         sub_0000000140339830(&tLocal4);
         void* pLocal5 = c_str(pLocal1);
-        void* pLocal8 = StrGetStringByKey(StringView("LootFilterProfileNameDuplicate"));
+        void* pLocal8 = StrGetStringByKey(blz::string_view("LootFilterProfileNameDuplicate"));
         sub_00000001404109E0(&tLocal4, pLocal8, pLocal5);
         sub_00000001406436F0(&tLocal2, &tLocal4);
         ((void(*)(Buffer&))FreeBuffer)(tLocal4);

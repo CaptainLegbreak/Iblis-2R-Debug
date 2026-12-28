@@ -5,25 +5,11 @@
 #include <cstring>
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssertMessage(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_00000001408F6810(&site, message); }() && (__debugbreak(), 0))))
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
-struct D2AssertSite;
 struct D2InventoryStrc;
 struct D2UIWidgetStrc;
 struct Object_140356B90;
@@ -164,7 +150,7 @@ void sub_00000001408F51F0(TradePanel* pThis, Object_1408F51F0* pArg2)
 void* sub_00000001408F52A0()
 {
 #line 28 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\TradePanel.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "enabledTint", 4, 360, TYPE_OF("Color"), 16, -1, -1 },
         { "disabledTint", 4, 376, TYPE_OF("Color"), 16, -1, -1 },
@@ -187,7 +173,7 @@ void sub_00000001408F54F0(TradePanel* pThis)
 void sub_00000001408F5540(TradePanel* pThis)
 {
 #line 155 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\TradePanel.cpp"
-    D2_ASSERT_MESSAGE(!TradeWaitingForServer() || GameShouldExitGame(), "Still waiting for trade response from server, but trade UI is closing. This can cause unpredictable behavior.");
+    BC_ASSERT_MESSAGE(!TradeWaitingForServer() || GameShouldExitGame(), "!TradeWaitingForServer() || GameShouldExitGame()", sub_00000001408F6810, "Still waiting for trade response from server, but trade UI is closing. This can cause unpredictable behavior.");
     sub_00000001408F55F0(pThis, nullptr);
     sub_00000001404035E0(1, 0);
     PropertyStore* pLocal1 = UISystem::GetPropertyStore();

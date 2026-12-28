@@ -7,18 +7,12 @@
 #include <intrin.h>
 #include "D2Common/CmnAccess.h"
 #include "D2UI/UISystem.h"
-#include "D2Assert.h"
-#include "D2R/StringView.h"
+#include "bc/assert.h"
+#include "blz/string_view.h"
 #include "D2Client/DebugPrivate.h"
 
-#define D2_CAPTURES(...) __VA_ARGS__
-#define BC_ASSERT_HAND(expr, captures, text, message, report, ...) \
-    ((expr) || ([D2_CAPTURES captures](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return report(&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
 
 struct Buffer;
-struct D2AssertSite;
 struct D2ElementVector_14041C860;
 struct D2StatStrc;
 struct D2UnitStrc;
@@ -1504,7 +1498,7 @@ void sub_00000001405CF7D0(Object_1405CF7D0* pArg1, unsigned char nArg2)
                 {
                     Object_1405CF7D0_5 tLocal30;
                     sub_0000000140385CB0((Object_140385CB0*)(&tLocal30));
-                    sub_0000000141590370((void*)"Select a valid local character and try again", StrGetStringByKey(StringView("strOk")), &tLocal30, 0);
+                    sub_0000000141590370((void*)"Select a valid local character and try again", StrGetStringByKey(blz::string_view("strOk")), &tLocal30, 0);
                     sub_0000000140356B90((Object_140356B90*)(&tLocal30));
                 }
             }
@@ -2637,7 +2631,7 @@ void* sub_00000001405DE110(Object_1405DE110_2* pArg1, Object_1405DE110* pArg2)
 void* sub_00000001405DEBA0(Object_1405DEBA0* pArg1, unsigned long long nArg2, void* pArg3, unsigned long long nArg4, unsigned char nArg5)
 {
 #line 944 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\string.h"
-    BC_ASSERT_HAND(nArg2 <= pArg1->n08, (&c0 = *(const char*)(&nArg2), &c1 = *(const Reported*)pArg1), "pos <= m_size", "pos\0m_size", ((bool(*)(D2AssertSite*, const void*, const void*))sub_0000000140334FE0), &c0, &c1.n08);
+    BC_ASSERT_HAND(nArg2 <= pArg1->n08, (&c0 = *(const char*)(&nArg2), &c1 = *(const Reported*)pArg1), "pos <= m_size", "pos\0m_size", ((bool(*)(bcErrorRecord*, const void*, const void*))sub_0000000140334FE0), &c0, &c1.n08);
     unsigned long long nLocal1;
     if (pArg3 < (void*)(nLocal1 = pArg1->n08 - nArg2))
     {

@@ -3,13 +3,9 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <initializer_list>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/BVTPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Allocator_1407F8040;
 struct Allocator_1407F8200;
@@ -171,9 +167,9 @@ void sub_00000001407FBA30(Object_1407FBA30* pArg1)
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
     void* pLocal2 = UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom((UNIT*)pLocal1), 1, 0);
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessPaladinBVT.cpp"
-    D2_ASSERT_TEXT(StatsGetAlignment((UNIT*)pLocal2) == 2, "StatsGetAlignment(skeleton) == ALIGNMENT_GOOD");
+    BC_ASSERT_TEXT(StatsGetAlignment((UNIT*)pLocal2) == 2, "StatsGetAlignment(skeleton) == ALIGNMENT_GOOD");
 #line 48 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessPaladinBVT.cpp"
-    D2_ASSERT_TEXT(CorrectAmountOfManaUsed(pArg1->n00), "CorrectAmountOfManaUsed(skillToTest)");
+    BC_ASSERT_TEXT(CorrectAmountOfManaUsed(pArg1->n00), "CorrectAmountOfManaUsed(skillToTest)");
 }
 
 // 0x00000001407FBDF0
@@ -191,8 +187,8 @@ void sub_00000001407FBEA0(Object_1407FBEA0* pArg1)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
 #line 73 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessPaladinBVT.cpp"
-    D2_ASSERT_TEXT(StatsGetState((UNIT*)pLocal1, 3), "StatsGetState(player, UNIT_STATE_RESISTFIRE)");
+    BC_ASSERT_TEXT(StatsGetState((UNIT*)pLocal1, 3), "StatsGetState(player, UNIT_STATE_RESISTFIRE)");
 #line 75 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessPaladinBVT.cpp"
-    D2_ASSERT_TEXT(CorrectAmountOfManaUsed(pArg1->n00), "CorrectAmountOfManaUsed(skillToTest)");
+    BC_ASSERT_TEXT(CorrectAmountOfManaUsed(pArg1->n00), "CorrectAmountOfManaUsed(skillToTest)");
 }
 

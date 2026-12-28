@@ -1,6 +1,7 @@
 #pragma once
 // What the files of D2Client/Game/BVT share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/Inlines.h"
@@ -20,7 +21,6 @@ struct Capture_140773410;
 struct Capture_1407736D0;
 struct Capture_140826C00;
 struct Capture_1408D67F0;
-struct D2AssertSite;
 struct D2InventoryStrc;
 struct D2SettingStrc;
 struct D2TableList_1408CFCA0;
@@ -248,7 +248,7 @@ bool sub_000000014036B040();   // 0x000000014036B040
 bool sub_000000014036B570(int);   // 0x000000014036B570
 void sub_000000014036B9E0();   // 0x000000014036B9E0
 void* sub_0000000140379D00(void*, void*, void*);   // 0x0000000140379D00
-bool sub_000000014037A990(D2AssertSite*, const char*, ...);   // 0x000000014037A990
+bool sub_000000014037A990(bcErrorRecord*, const char*, ...);   // 0x000000014037A990
 int sub_0000000140381040(void*, void*, ...);   // 0x0000000140381040
 int sub_0000000140381860(int*);   // 0x0000000140381860
 void* sub_00000001403837F0(void*, void*);   // 0x00000001403837F0
@@ -264,7 +264,7 @@ UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void sub_00000001403A6290(void*);   // 0x00000001403A6290
 void* sub_00000001403D49E0(void*, void*, void*);   // 0x00000001403D49E0
 void sub_00000001404035B0(int, unsigned char);   // 0x00000001404035B0
-bool sub_000000014040C4B0(D2AssertSite*, const char*);   // 0x000000014040C4B0
+bool sub_000000014040C4B0(bcErrorRecord*, const char*);   // 0x000000014040C4B0
 void* sub_00000001404109E0(void*, void*, ...);   // 0x00000001404109E0
 void sub_000000014041C7D0(void*);   // 0x000000014041C7D0
 void* sub_000000014042CC00();   // 0x000000014042CC00
@@ -276,7 +276,7 @@ void sub_0000000140481FD0(unsigned char, int, int, int, int);   // 0x00000001404
 void* sub_0000000140485370(void*, void*, void*);   // 0x0000000140485370
 int sub_0000000140488590(void*, void*, ...);   // 0x0000000140488590
 void SELECT_RefreshHoverUnit(int, void*);   // 0x0000000140488F20
-bool sub_000000014048B790(D2AssertSite*, const char*, ...);   // 0x000000014048B790
+bool sub_000000014048B790(bcErrorRecord*, const char*, ...);   // 0x000000014048B790
 void UNITMODE_DoUnitAction(int, void*, int, int);   // 0x000000014049B7B0
 void sub_00000001404BA3C0(int);   // 0x00000001404BA3C0
 void sub_00000001404D13B0(int, unsigned char, int, int);   // 0x00000001404D13B0
@@ -287,10 +287,10 @@ int RosterPetsCountOfMonsterClass(void*, short);   // 0x0000000140511120
 int RosterPetsHasPets(UNIT*);   // 0x0000000140511260
 void* sub_000000014051D4C0();   // 0x000000014051D4C0
 int sub_000000014051E890(int, unsigned char);   // 0x000000014051E890
-bool sub_0000000140529370(D2AssertSite*, const char*, ...);   // 0x0000000140529370
+bool sub_0000000140529370(bcErrorRecord*, const char*, ...);   // 0x0000000140529370
 void* sub_000000014052EE80(void*);   // 0x000000014052EE80
 void sub_0000000140536CB0(void*);   // 0x0000000140536CB0
-bool sub_0000000140558560(D2AssertSite*, const char*, ...);   // 0x0000000140558560
+bool sub_0000000140558560(bcErrorRecord*, const char*, ...);   // 0x0000000140558560
 void* sub_00000001405715E0(void*);   // 0x00000001405715E0
 void sub_0000000140572060(void*);   // 0x0000000140572060
 void* MasterVolume();   // 0x000000014057FF70
@@ -303,7 +303,7 @@ void sub_000000014059D430(int);   // 0x000000014059D430
 void sub_000000014059D650(int);   // 0x000000014059D650
 int sub_000000014059D690(int);   // 0x000000014059D690
 void* sub_00000001405B5AC0(void*, void*);   // 0x00000001405B5AC0
-bool sub_00000001406990C0(D2AssertSite*, const char*, ...);   // 0x00000001406990C0
+bool sub_00000001406990C0(bcErrorRecord*, const char*, ...);   // 0x00000001406990C0
 void* sub_000000014069F900(void*, void*);   // 0x000000014069F900
 void* sub_00000001406A2C30(void*, void*);   // 0x00000001406A2C30
 void* sub_00000001406B5E40(void*, void*);   // 0x00000001406B5E40
@@ -412,12 +412,12 @@ Capture_140826C00 sub_0000000140826C00(int*, bool*, int*);   // 0x0000000140826C
 int* sub_0000000140826C60(void*, int*);   // 0x0000000140826C60
 void* sub_0000000140826D10(void*);   // 0x0000000140826D10
 void* sub_0000000140828B00(void*);   // 0x0000000140828B00
-bool sub_000000014082B430(D2AssertSite*, const char*, ...);   // 0x000000014082B430
+bool sub_000000014082B430(bcErrorRecord*, const char*, ...);   // 0x000000014082B430
 void* sub_000000014082CE60(void*, void*);   // 0x000000014082CE60
 void sub_0000000140831D50(void*, void*);   // 0x0000000140831D50
 bool sub_0000000140835D60(void*, void*, const void*, const void*, const void*, const void*);   // 0x0000000140835D60
-bool sub_0000000140835F30(D2AssertSite*, const char*, const void*, const void*, const void*, const void*);   // 0x0000000140835F30
-bool sub_00000001408360C0(D2AssertSite*, const char*, const void*);   // 0x00000001408360C0
+bool sub_0000000140835F30(bcErrorRecord*, const char*, const void*, const void*, const void*, const void*);   // 0x0000000140835F30
+bool sub_00000001408360C0(bcErrorRecord*, const char*, const void*);   // 0x00000001408360C0
 float sub_0000000140877DB0(void*);   // 0x0000000140877DB0
 void sub_00000001408CD280(void*);   // 0x00000001408CD280
 void sub_00000001408CD2A0(void*, unsigned char);   // 0x00000001408CD2A0
@@ -430,7 +430,7 @@ void sub_00000001408D1C10(void*, void*);   // 0x00000001408D1C10
 void* sub_00000001408D1CD0(void*, void*);   // 0x00000001408D1CD0
 void* sub_00000001408D1DE0(void*, int);   // 0x00000001408D1DE0
 void sub_00000001408D25C0(void*, void*);   // 0x00000001408D25C0
-bool sub_00000001408D2B00(D2AssertSite*, const char*, void*const&);   // 0x00000001408D2B00
+bool sub_00000001408D2B00(bcErrorRecord*, const char*, void*const&);   // 0x00000001408D2B00
 void sub_00000001408D2BD0(void*, unsigned char);   // 0x00000001408D2BD0
 void sub_00000001408D2C50(void*, unsigned char);   // 0x00000001408D2C50
 void* sub_00000001408D4950(void*);   // 0x00000001408D4950

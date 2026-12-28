@@ -4,20 +4,12 @@
 // iblis: std:c++17
 #include <initializer_list>
 #include <intrin.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
-#define D2_ASSERT_TEXT_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return sub_00000001404882F0(&site, message); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct Container_143F71600;
 struct D2InventoryStrc;
@@ -229,7 +221,7 @@ void sub_0000000143F70160(DurabilityWidget* pThis, Object_143F70160* pArg2)
 void* sub_0000000143F70270()
 {
 #line 22 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DurabilityWidget.cpp"
-    D2_ASSERT_TEXT_MESSAGE(("Widget")[0] == '\0' || sub_00000001415A73B0((void*)"Widget"), "(\"Widget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Widget\")", "TypeDesc for base type '" "Widget" "' not found! Check the registration order?");
+    BC_ASSERT_WITH(("Widget")[0] == '\0' || sub_00000001415A73B0((void*)"Widget"), "(\"Widget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Widget\")", "\"TypeDesc for base type '\" \"Widget\" \"' not found! Check the registration order?\"", sub_00000001404882F0, "TypeDesc for base type '" "Widget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "requiredDamageLevel", 5, 136, TYPE_OF("DurabilityUrgency"), 4, -1, -1 },
         { "lowDamageFraction", TYPE_NONE(2), 140, nullptr, 4, -1, -1 },
@@ -248,7 +240,7 @@ void* sub_0000000143F70270()
 void sub_0000000143F706D0(DurabilityWidget* pThis, int nArg2, int nArg3)
 {
 #line 47 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DurabilityWidget.cpp"
-    D2_ASSERT_TEXT(nArg2 >= 0 && nArg2 < 7, "slot >= 0 && slot < s_NumBodyLocations");
+    BC_ASSERT_TEXT(nArg2 >= 0 && nArg2 < 7, "slot >= 0 && slot < s_NumBodyLocations");
     ((int(&)[1])pThis->nB8)[nArg2] = nArg3;
     if (nArg3 >= pThis->m_requiredDamageLevel)
     {

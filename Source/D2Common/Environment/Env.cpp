@@ -5,13 +5,9 @@
 #include <cmath>
 #include <new>
 #include <intrin.h>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/EnvironmentPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2DrlgActStrc;
 struct Object_14090D9B0;
@@ -559,10 +555,10 @@ void sub_0000000140A0A230(unsigned char nArg1, D2DrlgActStrc* pArg2, ROOM* pArg3
 void sub_0000000140A0A420(unsigned char nArg1, D2DrlgActStrc* pArg2, void* pArg3, int nArg4, float fArg5, int nArg6)
 {
 #line 654 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Environment\\Env.cpp"
-    D2_ASSERT_TEXT(fArg5 >= 0.0f && 1.0f >= fArg5, "progress >= 0.0f && progress <= 1.0f");
+    BC_ASSERT_TEXT(fArg5 >= 0.0f && 1.0f >= fArg5, "progress >= 0.0f && progress <= 1.0f");
     Object_140A0A420_2* ptEnv = (Object_140A0A420_2*)sub_000000014090D9B0(pArg2);
 #line 657 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Environment\\Env.cpp"
-    D2_ASSERT_TEXT(ptEnv, "ptEnv");
+    BC_ASSERT(ptEnv);
     int nLocal2 = nArg4 + 1;
     if ((long long)nLocal2 == 6)
     {
@@ -698,7 +694,7 @@ bool sub_0000000140A0AA70(void* pArg1)
 {
     Object_140A0AA70* ptEnv = (Object_140A0AA70*)sub_000000014090D9B0(pArg1);
 #line 774 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Environment\\Env.cpp"
-    D2_ASSERT_TEXT(ptEnv, "ptEnv");
+    BC_ASSERT(ptEnv);
     return ptEnv->n34 ? true : false;
 }
 

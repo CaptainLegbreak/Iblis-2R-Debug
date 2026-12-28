@@ -5,30 +5,13 @@
 #include <cstdlib>
 #include "D2HaltAssert.h"
 #include "D2Common/CmnRand.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/DrlgPrivate.h"
 
-#define BC_VERIFY_WITH(expr, text, message, report, ...) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0))))
-#define BC_VERIFY_VALUE_WITH(expr, text, message, report, ...) \
-    ((expr) || ([&](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return report((D2AssertSite*)&site, __VA_ARGS__); }() && (__debugbreak(), 0)))
-#define BC_VERIFIED(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
-#define BC_VERIFIED_MESSAGE(expr, text, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, #message, "Verification Failed", "BC_VERIFY: " text, 2 }; \
-        return sub_0000000140558560((D2AssertSite*)&site, message); }() && (__debugbreak(), 0))))
 #define LEVEL_VIS_MAX 8
 #define MAX_POINT_LIST 256
 #define FALSE 0
 
-struct D2AssertSite;
 struct D2SeedStrc_in77F10;
 struct D2SubstFileStrc;
 struct D2SubstGroupStrc;
@@ -113,7 +96,6 @@ struct Object_140B77B90_4;
 struct Object_140B81D10;
 struct Object_140B82D20;
 struct Object_140B82D20_1;
-struct VerifySite;
 
 
 typedef bool (*Fn_140B75EF0)(void*, int, int, int, void*, void*);
@@ -619,15 +601,6 @@ struct Object_140B77B90_4
     char _unk0x10[0x4];
     int n14;                                // 0x14
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 extern const char g_0000000145CFE150[];   // 0x0000000145CFE150
 extern const char g_0000000145CFE178[];   // 0x0000000145CFE178
@@ -720,7 +693,7 @@ void sub_0000000140B75A80(unsigned char nArg1, Object_140B75A80* pArg2)
         int aLocal4[] = { 0, 0, nLocal1, nLocal2 };
         int nLocal3 = 0;
 #line 834 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\TileSub.cpp"
-        BC_VERIFY_WITH(pArg2->p158->n88, "ptTileSub->ptFile->nClusters", "\"Substitution File was not saved with substitution groups\"", sub_00000001403EA500, "Substitution File was not saved with substitution groups");
+        BC_VERIFY_MESSAGE(pArg2->p158->n88, "ptTileSub->ptFile->nClusters", sub_00000001403EA500, "Substitution File was not saved with substitution groups");
         nLocal3 = 0;
         for (; nLocal3 < pArg2->p158->n1C; ++nLocal3)
         {
@@ -1250,7 +1223,7 @@ static void sub_0000000140B77F10(unsigned char nVersion, D2TileGridStrc* ptGrid,
             DebugTrace("%08x", *pdwMemory++);
         DebugTrace(g_0000000145CFE178);
 #line 689 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\TileSub.cpp"
-        BC_VERIFIED_MESSAGE(0, "0", "Please save this log and send to Peter Kemmer!\n");
+        BC_VERIFY_MESSAGE(0, "0", sub_0000000140558560, "Please save this log and send to Peter Kemmer!\n");
         return;
     }
     for (int nPlaced = 0; nPlaced < nMax; ++nPlaced)

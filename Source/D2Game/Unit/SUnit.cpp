@@ -4,7 +4,7 @@
 // iblis: std:c++17
 #include <cstdlib>
 #include <new>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2R/Game.h"
@@ -13,21 +13,8 @@
 #include "intrin.h"
 #include "D2Game/UnitPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_0000000140490840(&site, message); }() && (__debugbreak(), 0))))
-#define BC_VERIFY(expr) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 
 struct D2AnimSeqTxt;
-struct D2AssertSite;
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2GameStrc_SUNIT_AddToList;
@@ -110,7 +97,6 @@ struct Object_140E7F300;
 struct Registry_1409A3300;
 struct Room;
 struct Unit;
-struct VerifySite;
 struct sub_0000000140CA1B90_Arg;
 
 typedef unsigned int uint;
@@ -551,15 +537,6 @@ struct Object_140E7F300
     char _unk0x00[0x106];
     unsigned char n106;                     // 0x106
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 struct sub_0000000140CA1B90_Arg
 {
     sub_0000000140CA1B90_Arg(void*);   // 0x0000000140CA1B90
@@ -595,10 +572,10 @@ extern "C" void* memset(void*, int, unsigned long long);
 void sub_0000000140C98890(UNIT* pArg1, int nArg2, int nArg3, Game* ptGame, ROOM* hRoom, int nArg6)
 {
 #line 947 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     UNIT* ptUnit = pArg1;
 #line 951 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(ptUnit);
+    BC_ASSERT(ptUnit);
     int nLocal1 = RoomGetLevelID(hRoom);
     unsigned char nLocal2 = ptGame->gameVersion;
     bool bLocal3 = ((bool(*)(unsigned char, int))DrlgGetActNum)(nLocal2, nLocal1);
@@ -625,7 +602,7 @@ void sub_0000000140C98890(UNIT* pArg1, int nArg2, int nArg3, Game* ptGame, ROOM*
         if (pLocal5->anE0[(unsigned long long)(*(unsigned int*)&ptUnit->dwAnimMode)])
             UNITS_BlockCollisionPath(pArg1, hRoom, nArg2, nArg3);
 #line 984 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-        D2_ASSERT(hRoom);
+        BC_ASSERT(hRoom);
         sub_0000000140A81540(pArg1, hRoom);
         break;
     case 4:
@@ -645,12 +622,12 @@ void sub_0000000140C98890(UNIT* pArg1, int nArg2, int nArg3, Game* ptGame, ROOM*
         sub_00000001409F84E0((Object_1409F84E0*)pArg1, hRoom, nArg2, nArg3);
         UNITS_BlockCollisionPath(pArg1, hRoom, nArg2, nArg3);
 #line 1018 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-        D2_ASSERT(hRoom);
+        BC_ASSERT(hRoom);
         sub_0000000140A81540(pArg1, hRoom);
         break;
     default:
 #line 1023 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-        D2_ASSERT(0);
+        BC_ASSERT(0);
     }
     SUNIT_AddToList((D2GameStrc*)ptGame, (D2UnitStrc*)ptUnit);
     if (UnitGetRoom(pArg1))
@@ -664,7 +641,7 @@ void SUNIT_InitSeed(UNIT* pArg1, D2SeedStrc* pArg2)
 {
     UNIT* ptUnit = pArg1;
 #line 374 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(ptUnit);
+    BC_ASSERT(ptUnit);
     sub_0000000140A3EBC0((Object_140A3EBC0*)((unsigned char*)&ptUnit->tSeed));
     if (pArg2)
         (*(unsigned int*)&ptUnit->nDataSet) = SEED_RollRandomNumber(pArg2);
@@ -715,12 +692,12 @@ void* sub_0000000140C98E50(int nArg1, int nArg2, int nArg3, int nArg4, D2GameStr
 void GameFreeUnit(D2GameStrc* ptGame, D2UnitStrc* pArg2)
 {
 #line 77 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(ptGame != 0);
+    BC_ASSERT(ptGame != 0);
     D2UnitStrc_GameFreeUnit* ptUnit = ((D2UnitStrc_GameFreeUnit*)pArg2);
 #line 80 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(ptUnit);
+    BC_ASSERT(ptUnit);
 #line 84 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(ptUnit->eType < NUM_UNITTYPE);
+    BC_ASSERT(ptUnit->eType < NUM_UNITTYPE);
     sub_0000000140C99A80((UNIT*)((D2UnitStrc_GameFreeUnit*)pArg2), (Object_140C9EF80*)ptGame, 0);
     if (ptUnit->pC0)
     {
@@ -768,7 +745,7 @@ void GameFreeUnit(D2GameStrc* ptGame, D2UnitStrc* pArg2)
         break;
     case 4:
 #line 138 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-        D2_ASSERT(ptUnit->eType == UNIT_ITEM);
+        BC_ASSERT(ptUnit->eType == UNIT_ITEM);
         sub_0000000140C08570(ptGame, ((D2UnitStrc_GameFreeUnit*)pArg2));
         ItemDataFree((UNIT*)ptUnit);
         UnitFreeStaticPath((UNIT*)((D2UnitStrc_GameFreeUnit*)pArg2));
@@ -798,7 +775,7 @@ void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, void* pAr
     {
     case 0:
 #line 573 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-        D2_ASSERT_TEXT(nLocal2 < DataTablesGetNumPlayerClass(pArg1->gameVersion), "nClass < (DWORD)DataTablesGetNumPlayerClass(ptGame->gameVersion)");
+        BC_ASSERT_TEXT(nLocal2 < DataTablesGetNumPlayerClass(pArg1->gameVersion), "nClass < (DWORD)DataTablesGetNumPlayerClass(ptGame->gameVersion)");
         if (nLocal2 >= DataTablesGetNumPlayerClass(pArg1->gameVersion))
         {
             void* pLocal9 = nullptr;
@@ -815,7 +792,7 @@ void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, void* pAr
             return pLocal10;
         }
 #line 587 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-        D2_ASSERT_TEXT(pLocal8->an3C[3] & gdwBitMasks[1], "(((BYTE*)(ptStats->pdwFlags))[(MONFLAG_ENABLED) >> 3] & gdwBitMasks[(MONFLAG_ENABLED)&7])");
+        BC_ASSERT_TEXT(pLocal8->an3C[3] & gdwBitMasks[1], "(((BYTE*)(ptStats->pdwFlags))[(MONFLAG_ENABLED) >> 3] & gdwBitMasks[(MONFLAG_ENABLED)&7])");
         if (!(pLocal8->an3C[3] & gdwBitMasks[1]))
         {
             void* pLocal11 = nullptr;
@@ -896,9 +873,9 @@ void UnitSetClient(UNIT* hUnit, void* pArg2)
 {
     UNIT* ptUnit = hUnit;
 #line 1137 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(ptUnit);
+    BC_ASSERT(ptUnit);
 #line 1138 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(UnitGetType(hUnit) == UNIT_PLAYER);
+    BC_ASSERT(UnitGetType(hUnit) == UNIT_PLAYER);
     D2PlayerDataStrc* pLocal1 = UnitGetPlayerInfo(hUnit);
     (*(void**)&pLocal1->pClient) = pArg2;
 }
@@ -926,7 +903,7 @@ void sub_0000000140C999B0(Object_140C999B0* pArg1, void* pArg2)
 {
     Object_140C999B0* ptUnit = pArg1;
 #line 172 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(ptUnit);
+    BC_ASSERT(ptUnit);
     ptUnit->p158 = pArg2;
 }
 
@@ -935,7 +912,7 @@ void* SUNIT_GetNextUnitFromList(UNIT* pArg1)
 {
     UNIT* ptUnit = pArg1;
 #line 183 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(ptUnit);
+    BC_ASSERT(ptUnit);
     return (*(void**)&ptUnit->pListNext);
 }
 
@@ -944,9 +921,9 @@ void sub_0000000140C99A80(UNIT* pArg1, Object_140C9EF80* pArg2, int nArg3)
 {
     UNIT* pLocal1 = pArg1;
 #line 873 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT_TEXT(pLocal1, "ptUnit");
+    BC_ASSERT_TEXT(pLocal1, "ptUnit");
 #line 874 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT_TEXT(pLocal1->dwUnitType < 6, "ptUnit->eType < NUM_UNITTYPE");
+    BC_ASSERT_TEXT(pLocal1->dwUnitType < 6, "ptUnit->eType < NUM_UNITTYPE");
     switch (pLocal1->dwUnitType)
     {
     case 0:
@@ -985,7 +962,7 @@ D2UnitLevelSettingsStrc sub_0000000140C99B60(D2GameStrc* pGame, UNIT* pUnit)
 UNIT* SUNIT_GetServerUnit(D2GameStrc* ptGame, int nArg2, int nArg3)
 {
 #line 719 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     Object_140C99C80** pLocal1;
     if (nArg2 == 5)
         pLocal1 = (Object_140C99C80**)((unsigned char*)&ptGame->pTileList);
@@ -1007,7 +984,7 @@ UNIT* SUNIT_GetServerUnit(D2GameStrc* ptGame, int nArg2, int nArg3)
 UNIT* SUNIT_GetOwner(D2GameStrc* pArg1, UNIT* hUnit)
 {
 #line 785 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT_TEXT(hUnit, "hUnit");
+    BC_ASSERT(hUnit);
     if (!hUnit)
     {
         return 0;
@@ -1025,7 +1002,7 @@ UNIT* SUNIT_GetLastAttacker(D2GameStrc* pArg1, UNIT* pArg2)
 {
     Object_140C99DF0* ptUnit = (Object_140C99DF0*)pArg2;
 #line 804 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT_TEXT(ptUnit, "ptUnit");
+    BC_ASSERT(ptUnit);
     if (ptUnit->n128 & 0x20000)
     {
         return (UNIT*)(SUNIT_GetServerUnit(pArg1, ptUnit->nF0, ptUnit->nF4));
@@ -1041,7 +1018,7 @@ void SUNIT_ClearUpdateData(void* pArg1, UNIT* pArg2)
 {
     UNIT* ptUnit = pArg2;
 #line 1192 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(ptUnit);
+    BC_ASSERT(ptUnit);
     sub_00000001409135D0(pArg2);
     D2GAME_SUNITMSG_FreeUnitMessages(pArg2);
     sub_00000001409F46B0(pArg2, 0);
@@ -1094,7 +1071,7 @@ void SUNIT_ClearUpdateData(void* pArg1, UNIT* pArg2)
 void sub_0000000140C9A0D0(D2GameStrc* ptGame)
 {
 #line 270 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     UNIT* pLocal1 = ptGame->pTileList;
     while (pLocal1)
     {
@@ -1109,9 +1086,9 @@ void sub_0000000140C9A0D0(D2GameStrc* ptGame)
 void sub_0000000140C9A170(D2GameStrc* ptGame, void* hTarget, void* pArg3)
 {
 #line 300 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame");
+    BC_ASSERT(ptGame);
 #line 301 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT_TEXT(hTarget, "hTarget");
+    BC_ASSERT(hTarget);
     void* pLocal1 = UnitGetRoom((UNIT*)pArg3);
     Object_140C9A170 tLocal2;
     tLocal2.n08 = UnitGetClassEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp", 307);
@@ -1126,7 +1103,7 @@ void sub_0000000140C9A170(D2GameStrc* ptGame, void* hTarget, void* pArg3)
     tLocal2.n00 = UnitGetGameX((UNIT*)pLocal4);
     tLocal2.n04 = UnitGetGameY((UNIT*)pLocal4);
 #line 320 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT_TEXT(!UnitGetType((UNIT*)hTarget), "UnitGetType(hTarget) == UNIT_PLAYER");
+    BC_ASSERT_TEXT(!UnitGetType((UNIT*)hTarget), "UnitGetType(hTarget) == UNIT_PLAYER");
     void* pLocal7 = COLLISION_FindFreeSpotWithStep((ROOM*)pLocal6, (D2CoordStrc*)(&tLocal2), GetCachedSizeX((UNIT*)hTarget), 0x1C09, 1);
     if (!pLocal7)
     {
@@ -1161,7 +1138,7 @@ void SUNIT_AttachSound(UNIT* ptUnit, unsigned short nSoundId, UNIT* pTarget)
 #line 1256 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
     UNIT* pUnit = ptUnit;
 #line 1257 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT_TEXT(pUnit, "ptUnit");
+    BC_ASSERT_TEXT(pUnit, "ptUnit");
 
     pUnit->nUpdateType = nSoundId;
     pUnit->pB8 = pTarget;
@@ -1193,9 +1170,9 @@ void SUNIT_SynchronizeRoomClients(D2GameStrc* pArg1, UNIT* pArg2, ROOM* pArg3)
     while (nLocal4 < nLocal2 && nLocal5 < nLocal3)
     {
 #line 225 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-        D2_ASSERT(phClientsCurr);
+        BC_ASSERT(phClientsCurr);
 #line 226 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-        D2_ASSERT(phClientsPrev);
+        BC_ASSERT(phClientsPrev);
         if (phClientsCurr[nLocal4] < phClientsPrev[nLocal5])
         {
             if (pArg2 != ClientGetControlUnit(phClientsCurr[nLocal4], 0))
@@ -1217,14 +1194,14 @@ void SUNIT_SynchronizeRoomClients(D2GameStrc* pArg1, UNIT* pArg2, ROOM* pArg3)
     for (; nLocal4 < nLocal2; ++nLocal4)
     {
 #line 250 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-        D2_ASSERT(phClientsCurr);
+        BC_ASSERT(phClientsCurr);
         if (pArg2 != ClientGetControlUnit(phClientsCurr[nLocal4], 0))
             SUNITMSG_SendUnitToClient(pArg1, pArg2, (D2ClientStrc*)(phClientsCurr[nLocal4]));
     }
     for (; nLocal5 < nLocal3; ++nLocal5)
     {
 #line 257 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-        D2_ASSERT(phClientsPrev);
+        BC_ASSERT(phClientsPrev);
         if (pArg2 != ClientGetControlUnit(phClientsPrev[nLocal5], 0))
             UnitSendRemoveToClient(pArg2, phClientsPrev[nLocal5]);
     }
@@ -1237,7 +1214,7 @@ void SUNIT_InitializeAnimation(UNIT* pArg1)
 {
     UNIT* ptUnit = pArg1;
 #line 1268 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(ptUnit);
+    BC_ASSERT(ptUnit);
     UNITS_ClearActionFrame(pArg1);
     int nLocal1 = 0;
     if (ptUnit->dwUnitType == 0 && ptUnit->dwAnimMode == 18)
@@ -1270,7 +1247,7 @@ void SUNIT_InitializeAnimation(UNIT* pArg1)
 void sub_0000000140C9AB00(Object_140C9AB00* ptGame, ROOM* pArg2)
 {
 #line 1468 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     if (!ptGame)
         return;
     Object_140C9F150_1_in9AB00* pLocal1 = (Object_140C9F150_1_in9AB00*)sub_000000014090C190(pArg2);
@@ -1417,12 +1394,12 @@ void sub_0000000140C9AB00(Object_140C9AB00* ptGame, ROOM* pArg2)
 void SUNIT_ValidateTargetUnit(D2GameStrc* ptGame, UNIT* hUnit)
 {
 #line 1655 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
 #line 1656 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     D2DynamicPathStrc* hPath = UnitGetPath(hUnit);
 #line 1659 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(hPath);
+    BC_ASSERT(hPath);
     if (!PATH_GetTargetUnit(hPath))
         return;
     int nLocal1;
@@ -1445,7 +1422,7 @@ void SUNIT_ValidateTargetUnit(D2GameStrc* ptGame, UNIT* hUnit)
 int SUNIT_UpdateUnitPath(void* ptGame, UNIT* pArg2)
 {
 #line 1702 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
     D2DynamicPathStrc* pLocal1 = UnitGetPath(pArg2);
     SUNIT_ValidateTargetUnit((D2GameStrc*)ptGame, pArg2);
     int nLocal2;
@@ -1487,10 +1464,10 @@ void SUNIT_LinkPortalCoordinates(UNIT* pArg1, UNIT* pArg2)
 {
     UNIT* ptFirst = pArg1;
 #line 1742 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(ptFirst);
+    BC_ASSERT(ptFirst);
     UNIT* ptSecond = pArg2;
 #line 1744 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(ptSecond);
+    BC_ASSERT(ptSecond);
     int nLocal1 = UnitGetGameX(pArg2);
     (*(Object_140C9B3B0**)&ptFirst->uTypeData)->n2C = nLocal1;
     int nLocal2 = UnitGetGameY(pArg2);
@@ -1521,7 +1498,7 @@ UNIT* SUNIT_GetPortalOwner(D2GameStrc* pArg1, UNIT* pArg2)
 {
     UNIT* ptPortal = pArg2;
 #line 1796 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\UNIT\\SUnit.cpp"
-    D2_ASSERT(ptPortal);
+    BC_ASSERT(ptPortal);
     unsigned char nLocal1 = sub_00000001409F4EF0(pArg2);
     int nLocal2 = ((bool(*)(unsigned char, int))DrlgGetActNum)(pArg1->gameVersion, nLocal1);
     int nLocal3 = (*(Object_140C9B580**)&ptPortal->uTypeData)->n24;
@@ -1557,7 +1534,7 @@ void sub_0000000140C9B700(void* pArg1, void* pArg2, int nArg3, int nArg4)
 void sub_0000000140C9B7A0(void* hUnit, void* pArg2)
 {
 #line 1926 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT_TEXT(hUnit, "hUnit");
+    BC_ASSERT(hUnit);
     if (!hUnit)
     {
         return;
@@ -1570,7 +1547,7 @@ void sub_0000000140C9B7A0(void* hUnit, void* pArg2)
 void* UnitGetEventList(void* hUnit)
 {
 #line 1940 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT_TEXT(hUnit, "hUnit");
+    BC_ASSERT(hUnit);
     if (!hUnit)
     {
         return 0;
@@ -1583,9 +1560,9 @@ void* UnitGetEventList(void* hUnit)
 UNIT* SUNIT_IterateUnitsOfType(Object_140C9B880* ptGame, int nArg2, void* pArg3, void* pfnIterate)
 {
 #line 1839 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT_TEXT(ptGame, "ptGame");
+    BC_ASSERT(ptGame);
 #line 1840 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT_TEXT(pfnIterate, "pfnIterate");
+    BC_ASSERT(pfnIterate);
     Object_140C9B880_4* pLocal1 = 0;
     if (!nArg2)
     {
@@ -1636,7 +1613,7 @@ void SUNIT_IterateLivingPlayers(Object_140C9BA40* ptGame, Fn_140C9BA40 pfnIterat
 {
     UNIT** pLocal1 = (UNIT**)(&ptGame->ap2238[0]);
 #line 1900 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(ptGame && pfnIterate);
+    BC_ASSERT(ptGame && pfnIterate);
     for (int nLocal2 = 0; nLocal2 < 128; ++nLocal2)
     {
         UNIT* pLocal3 = *pLocal1;
@@ -1660,7 +1637,7 @@ void UnitCheckUnitAlloc()
         {
             sub_0000000141969E50((void*)"UnitCheckUnitAlloc  --  UnitType:%d  Number:%d\n", nLocal1, ((int*)g_0000000149EAA2C8)[nLocal1]);
 #line 1829 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-            D2_ASSERT_TEXT(!((int*)g_0000000149EAA2C8)[nLocal1], "sgnUnitAlloc[i] == 0");
+            BC_ASSERT_TEXT(!((int*)g_0000000149EAA2C8)[nLocal1], "sgnUnitAlloc[i] == 0");
         }
     }
 }
@@ -1691,7 +1668,7 @@ void SUNIT_ScheduleAnimationEvents(Game* pArg1, UNIT* pArg2)
         nLocal4 = pLocal2->dwFrameCountPrecise;
     }
 #line 1988 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(nAnimRate);
+    BC_ASSERT(nAnimRate);
     if (nAnimRate == 0)
     {
         EVENT_SetEvent((D2GameStrc*)pArg1, (UNIT*)((Unit*)pArg2), 1, pArg1->n170 + 1, 0, 0, 0);
@@ -1773,7 +1750,7 @@ void SUNIT_RewindAnimationByPercentage(D2GameStrc* pArg1, UNIT* pArg2, int nArg3
         nLocal5 = pLocal2->dwFrameCountPrecise;
     }
 #line 2103 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(nAnimRate);
+    BC_ASSERT(nAnimRate);
     if (nAnimRate == 0)
     {
         EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg2), 1, pArg1->nFrame + 1, 0, 0, 0);
@@ -1792,7 +1769,7 @@ void SUNIT_RewindAnimationByPercentage(D2GameStrc* pArg1, UNIT* pArg2, int nArg3
         while (nPrevFrame <= nLocal8)
         {
 #line 2129 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-            D2_ASSERT(nPrevFrame < (144));
+            BC_ASSERT(nPrevFrame < (144));
             int nLocal9;
             if (pLocal2->hAnimSequence)
                 DATATBLS_GetSequenceEvent(pLocal2->hAnimSequence, nPrevFrame << 8, &nLocal9);
@@ -1822,7 +1799,7 @@ void SUNIT_RewindAnimationByPercentage(D2GameStrc* pArg1, UNIT* pArg2, int nArg3
 void SUNIT_RewindAnimationByFrames(D2GameStrc* pArg1, UNIT* pArg2, int nRollback)
 {
 #line 2172 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(nRollback > 0);
+    BC_ASSERT(nRollback > 0);
     if (nRollback <= 0)
         return;
     EVENT_DeleteEvent(pArg1, pArg2, 0, 0);
@@ -1848,7 +1825,7 @@ void SUNIT_RewindAnimationByFrames(D2GameStrc* pArg1, UNIT* pArg2, int nRollback
         nLocal5 = pLocal2->dwFrameCountPrecise;
     }
 #line 2211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(nAnimRate);
+    BC_ASSERT(nAnimRate);
     if (nAnimRate == 0)
     {
         EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg2), 1, pArg1->nFrame + 1, 0, 0, 0);
@@ -1867,7 +1844,7 @@ void SUNIT_RewindAnimationByFrames(D2GameStrc* pArg1, UNIT* pArg2, int nRollback
         while (nPrevFrame <= nLocal8)
         {
 #line 2236 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-            D2_ASSERT(nPrevFrame < (144));
+            BC_ASSERT(nPrevFrame < (144));
             int nLocal9;
             if (pLocal2->hAnimSequence)
                 DATATBLS_GetSequenceEvent(pLocal2->hAnimSequence, nPrevFrame << 8, &nLocal9);
@@ -1917,7 +1894,7 @@ void D2GAME_SKILLS_RewindSkillEx(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
         nLocal4 = pLocal2->dwFrameCountPrecise;
     }
 #line 2308 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(nAnimRate);
+    BC_ASSERT(nAnimRate);
     if (nAnimRate == 0)
     {
         EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg2), 1, pArg1->nFrame + 1, 0, 0, 0);
@@ -1936,7 +1913,7 @@ void D2GAME_SKILLS_RewindSkillEx(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
         while (nPrevFrame <= nLocal7)
         {
 #line 2333 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-            D2_ASSERT(nPrevFrame < (144));
+            BC_ASSERT(nPrevFrame < (144));
             int nLocal8;
             if (pLocal2->hAnimSequence)
                 DATATBLS_GetSequenceEvent(pLocal2->hAnimSequence, nPrevFrame << 8, &nLocal8);
@@ -1985,7 +1962,7 @@ void sub_0000000140C9C9D0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         nLocal4 = pLocal2->dwFrameCountPrecise;
     }
 #line 2403 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(animRate);
+    BC_ASSERT(animRate);
     if (animRate == 0)
     {
         EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg2), 1, pArg1->nFrame + 1, 0, 0, 0);
@@ -2003,7 +1980,7 @@ void sub_0000000140C9C9D0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         while (prevLoopFrame <= nLocal8)
         {
 #line 2424 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-            D2_ASSERT(prevLoopFrame < (144));
+            BC_ASSERT(prevLoopFrame < (144));
             int nLocal9;
             if (pLocal2->hAnimSequence)
                 DATATBLS_GetSequenceEvent(pLocal2->hAnimSequence, prevLoopFrame << 8, &nLocal9);
@@ -2038,9 +2015,9 @@ void SUNIT_FillUnitInfo(UNIT* pArg1, Object_140C9CD50* ptInfo)
     UNIT* ptUnit = pArg1;
     D2PlayerDataStrc* pLocal1 = nullptr;
 #line 2479 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(ptInfo);
+    BC_ASSERT(ptInfo);
 #line 2480 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(ptUnit);
+    BC_ASSERT(ptUnit);
     switch (UnitGetType(pArg1))
     {
     case 0:
@@ -2067,7 +2044,7 @@ void SUNIT_FillUnitInfo(UNIT* pArg1, Object_140C9CD50* ptInfo)
 void sub_0000000140C9CED0(void* pArg1, void* unit)
 {
 #line 2510 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT_TEXT(unit, "unit");
+    BC_ASSERT(unit);
     void* pLocal1 = UNITS_GetInventory((UNIT*)unit, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp", 0x9D0);
     if (pLocal1)
     {
@@ -2079,7 +2056,7 @@ void sub_0000000140C9CED0(void* pArg1, void* unit)
 D2GameStrc* SUNIT_GetGameFromUnit(UNIT* hUnit)
 {
 #line 2520 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     UNIT* pUnit = hUnit;
     return (*(D2GameStrc**)&pUnit->pGame);
 }
@@ -2088,7 +2065,7 @@ D2GameStrc* SUNIT_GetGameFromUnit(UNIT* hUnit)
 void SUNIT_SetTrackedSummonGUID(void* hUnit, int nArg2)
 {
 #line 2529 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT_TEXT(hUnit, "hUnit");
+    BC_ASSERT(hUnit);
     Object_140C9CFB0_1* pLocal1 = (Object_140C9CFB0_1*)hUnit;
     pLocal1->p10->n94 = nArg2;
 }
@@ -2097,7 +2074,7 @@ void SUNIT_SetTrackedSummonGUID(void* hUnit, int nArg2)
 int SUNIT_GetTrackedSummonGUID(UNIT* hUnit)
 {
 #line 2539 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     UNIT* ptUnit = hUnit;
     return (*(D2PlayerDataStrc**)&ptUnit->uTypeData)->n94;
 }
@@ -2106,7 +2083,7 @@ int SUNIT_GetTrackedSummonGUID(UNIT* hUnit)
 void D2GAME_SetSparkChest(void* hUnit, unsigned char nArg2)
 {
 #line 2549 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT_TEXT(hUnit, "hUnit");
+    BC_ASSERT(hUnit);
     Object_140C9D080* pLocal1 = (Object_140C9D080*)hUnit;
     pLocal1->nC8 = nArg2;
 }
@@ -2115,7 +2092,7 @@ void D2GAME_SetSparkChest(void* hUnit, unsigned char nArg2)
 bool D2GAME_CheckIfSparklyChest(UNIT* hUnit)
 {
 #line 2558 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     UNIT* pLocal1 = hUnit;
     return (*(bool*)&pLocal1->nC8);
 }
@@ -2163,9 +2140,9 @@ void sub_0000000140C9D250(void* pArg1)
 void SUNIT_Restore(Game* ptGame, UNIT* hUnit, ROOM* pArg3, int nArg4, int nArg5)
 {
 #line 1044 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(ptGame);
+    BC_ASSERT(ptGame);
 #line 1045 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     UNIT* pLocal1 = hUnit;
     int nLocal2 = RoomGetLevelID(pArg3);
     unsigned char nLocal3 = ptGame->gameVersion;
@@ -2233,7 +2210,7 @@ void SUNIT_Restore(Game* ptGame, UNIT* hUnit, ROOM* pArg3, int nArg4, int nArg5)
         break;
     default:
 #line 1122 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-        D2_ASSERT_MESSAGE(0, "Illegal unit type");
+        BC_ASSERT_MESSAGE(0, "0", sub_0000000140490840, "Illegal unit type");
         exit(-1);
     }
     if (UnitGetRoom(hUnit))
@@ -2245,7 +2222,7 @@ void SUNIT_Restore(Game* ptGame, UNIT* hUnit, ROOM* pArg3, int nArg4, int nArg5)
 int sub_0000000140C9D7B0(UNIT* hUnit)
 {
 #line 2632 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     if (!hUnit)
         return 1;
     if (UnitTestFlag(hUnit, (unsigned int)0x10000))
@@ -2433,11 +2410,11 @@ void SUNIT_EndStun(UNIT* hUnit, int bKeep)
 int PlayerTrackMovement_ValidateMove(D2GameStrc* ptGame, UNIT* hUnit, ROOM* hRoom, int nX, int nY, int nFlags, int bTeleport)
 {
 #line 3102 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(hUnit);
+    BC_ASSERT(hUnit);
     ROOM* hOldRoom = UnitGetRoom(hUnit);
     D2DynamicPathStrc* hPath = UnitGetPath(hUnit);
 #line 3106 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(hPath);
+    BC_ASSERT(hPath);
     D2CoordStrc tCoords;
     tCoords.nX = nX;
     tCoords.nY = nY;
@@ -2547,7 +2524,7 @@ void SUNIT_SetAlignment(UNIT* pArg1, unsigned char nArg2, int nArg3)
     if (!pArg1)
         return;
 #line 2997 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(eAlignNew < NUM_ALIGNMENT);
+    BC_ASSERT(eAlignNew < NUM_ALIGNMENT);
     if (UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp", 0xBB8) != 351 && UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp", 0xBB8) != 352 && UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp", 0xBB8) != 353 && eAlignNew == 0 && UnitTestFlag(pArg1, (unsigned int)0x80000000))
         return;
     D2StatListStrc* hList = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pArg1), 105);
@@ -2576,7 +2553,7 @@ void SUNIT_SetAlignment(UNIT* pArg1, unsigned char nArg2, int nArg3)
 bool sub_0000000140C9E770(void* player)
 {
 #line 3272 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT_TEXT(player, "player");
+    BC_ASSERT(player);
     if (UnitGetType((UNIT*)player))
     {
         return false;
@@ -2699,7 +2676,7 @@ static void sub_0000000140C9EC50(UNIT* pArg1, int nArg2)
 int sub_0000000140C9EC90(D2GameStrc* pArg1, int nArg2)
 {
 #line 415 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT_TEXT(nArg2 < 6, "eTOU < NUM_UNITTYPE");
+    BC_ASSERT_TEXT(nArg2 < 6, "eTOU < NUM_UNITTYPE");
     Object_140C9EC90_2* pLocal1 = (Object_140C9EC90_2*)(&((Object_140C9EC90_1*)&pArg1->n144)[nArg2]);
     int nLocal2 = pLocal1->n00 + 1;
     if (nLocal2 == -1)
@@ -2729,11 +2706,6 @@ static D2UnitStrc** sub_0000000140C9ED20(int nArg1, D2GameStrc* pArg2, int nArg3
     return nullptr;
 }
 
-#undef D2_ASSERT_MESSAGE
-#define D2_ASSERT_MESSAGE(expr, message, code) \
-    ((void)((expr) || ([&](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, code, "Assertion Failed", "BC_ASSERT: !ptUnitCurr || (ptUnitCurr->dwId != ptUnit->dwId)", true }; \
-        return sub_0000000140546760(&site, message); }() && (__debugbreak(), 0))))
 // 0x0000000140C9EE00
 static void SUNIT_AddToList(D2GameStrc* ptGame, D2UnitStrc* ptUnit)
 {
@@ -2751,18 +2723,13 @@ static void SUNIT_AddToList(D2GameStrc* ptGame, D2UnitStrc* ptUnit)
     }
     char szTemp[256];
 #line 831 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT_MESSAGE(!ptUnitCurr || ((*(unsigned int*)&ptUnitCurr->dwId) != (*(unsigned int*)&ptUnit->dwId)), csprintf(szTemp, "Tried to add a duplicate unit - Type:%d Class:%d Id:%u\n", ptUnit->dwType, ptUnit->nClassId, uint((*(unsigned int*)&ptUnit->dwId))),        "csprintf(szTemp, \"Tried to add a duplicate unit - Type:%d Class:%d Id:%u\\n\", ptUnit->eType, ptUnit->nClass, uint(ptUnit->dwId))");
+    BC_ASSERT_WITH(!ptUnitCurr || ((*(unsigned int*)&ptUnitCurr->dwId) != (*(unsigned int*)&ptUnit->dwId)), "!ptUnitCurr || (ptUnitCurr->dwId != ptUnit->dwId)", "csprintf(szTemp, \"Tried to add a duplicate unit - Type:%d Class:%d Id:%u\\n\", ptUnit->eType, ptUnit->nClass, uint(ptUnit->dwId))", sub_0000000140546760, csprintf(szTemp, "Tried to add a duplicate unit - Type:%d Class:%d Id:%u\n", ptUnit->dwType, ptUnit->nClassId, uint((*(unsigned int*)&ptUnit->dwId))));
     ptUnit->ptNext = ptUnitCurr;
     if (ptUnitPrev)
         ptUnitPrev->ptNext = ptUnit;
     else
         *pptList = ptUnit;
 }
-#undef D2_ASSERT_MESSAGE
-#define D2_ASSERT_MESSAGE(expr, message) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, #message, "Assertion Failed", "BC_ASSERT: " #expr, true }; \
-        return sub_0000000140490840(&site, message); }() && (__debugbreak(), 0))))
 
 // 0x0000000140C9EF80
 static void sub_0000000140C9EF80(Object_140C9EF80* pArg1, UNIT* pArg2)
@@ -2917,7 +2884,7 @@ static void sub_0000000140C9F4A0(UNIT* pArg1, int nArg2, int nArg3, int nArg4)
 int PlayerTrackMovement_Reset(void* pArg1, UNIT* hUnit, unsigned char nArg3, int nArg4)
 {
 #line 3081 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    D2_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_PLAYER);
+    BC_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_PLAYER);
     if (!hUnit || UnitGetType(hUnit))
         return 0;
     D2PlayerDataStrc* pLocal1 = UnitGetPlayerInfo(hUnit);

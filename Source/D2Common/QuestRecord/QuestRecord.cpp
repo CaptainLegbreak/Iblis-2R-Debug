@@ -3,14 +3,10 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "intrin.h"
 #include "D2Common/QuestRecordPrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct IAllocator;
 struct Object_1409A5340;
@@ -43,7 +39,7 @@ static int sub_00000001409A5630(int nArg1, int nArg2);
 int sub_00000001409A5180(void** hQuestRecord, int nArg2, int nArg3)
 {
 #line 33 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\QuestRecord\\QuestRecord.cpp"
-    D2_ASSERT(hQuestRecord != nullptr);
+    BC_ASSERT(hQuestRecord != nullptr);
     void** pLocal1 = hQuestRecord;
     int nLocal2 = sub_00000001409A5630(nArg2, nArg3);
     void* pLocal3 = *pLocal1;
@@ -54,7 +50,7 @@ int sub_00000001409A5180(void** hQuestRecord, int nArg2, int nArg3)
 void sub_00000001409A5220(void** hQuestRecord, int nArg2, int nArg3)
 {
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\QuestRecord\\QuestRecord.cpp"
-    D2_ASSERT(hQuestRecord != nullptr);
+    BC_ASSERT(hQuestRecord != nullptr);
     void** pLocal1 = hQuestRecord;
     int nLocal2 = sub_00000001409A5630(nArg2, nArg3);
     void* pLocal3 = *pLocal1;
@@ -65,7 +61,7 @@ void sub_00000001409A5220(void** hQuestRecord, int nArg2, int nArg3)
 void sub_00000001409A5340(void* hQuestRecord, int nArg2)
 {
 #line 63 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\QuestRecord\\QuestRecord.cpp"
-    D2_ASSERT_TEXT(hQuestRecord, "hQuestRecord != nullptr");
+    BC_ASSERT_TEXT(hQuestRecord, "hQuestRecord != nullptr");
     Object_1409A5340* pLocal1 = (Object_1409A5340*)hQuestRecord;
     int nLocal2 = 2;
     for (; nLocal2 <= 11; ++nLocal2)
@@ -106,7 +102,7 @@ void sub_00000001409A5450(void* pArg1)
 void sub_00000001409A54C0(void** pArg1, void* pArg2, short nArg3, int nArg4)
 {
 #line 107 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\QuestRecord\\QuestRecord.cpp"
-    D2_ASSERT_TEXT((unsigned long long)(unsigned int)(unsigned short)nArg3 == 96, "wBufSize == NUM_QUEST_WORDS * sizeof(WORD)");
+    BC_ASSERT_TEXT((unsigned long long)(unsigned int)(unsigned short)nArg3 == 96, "wBufSize == NUM_QUEST_WORDS * sizeof(WORD)");
     void** pLocal1 = pArg1;
     memcpy(*pLocal1, pArg2, 96);
     if (nArg4 != 0)
@@ -125,7 +121,7 @@ void sub_00000001409A54C0(void** pArg1, void* pArg2, short nArg3, int nArg4)
 void* sub_00000001409A55B0(void** pArg1, void* pArg2, unsigned short nArg3, int nArg4)
 {
 #line 129 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\QuestRecord\\QuestRecord.cpp"
-    D2_ASSERT_TEXT((unsigned long long)(unsigned int)nArg3 == 96, "wBufSize == NUM_QUEST_WORDS * sizeof(WORD)");
+    BC_ASSERT_TEXT((unsigned long long)(unsigned int)nArg3 == 96, "wBufSize == NUM_QUEST_WORDS * sizeof(WORD)");
     void** pLocal1 = pArg1;
     return memcpy(pArg2, *pLocal1, 96);
 }

@@ -6,14 +6,10 @@
 #include <new>
 #include <intrin.h>
 #include "D2HaltAssert.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/DrlgPrivate.h"
 
-#define BC_VERIFY(expr) \
-    ((void)((expr) || ([](...) -> bool { \
-        static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
-        return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 
 struct Object_140A29E70_1;
 struct Object_140A29E70_2;
@@ -64,7 +60,6 @@ struct Object_140A2C880;
 struct Object_140A2C880_1;
 struct Object_140A2C880_2;
 struct Object_140A2D5F0;
-struct VerifySite;
 
 enum { LEVEL_ID_NONE = 0 };
 enum { LEVEL_VIS_MAX = 8 };
@@ -375,15 +370,6 @@ struct Object_140A2D5F0
     virtual void Slot0();
     virtual void* Slot1(int, int);
 };
-struct VerifySite
-{
-    const char* szFile;
-    int nLine;
-    const char* szMessage;
-    const char* szTitle;
-    const char* szExpression;
-    unsigned char nKind;
-};
 
 extern char g_0000000149E91908[];   // 0x0000000149E91908
 
@@ -456,12 +442,12 @@ int sub_0000000140A2A090(unsigned char nArg1, void* hRoom, int nArg3)
     int nLocal2;
     ROOM* hDungeonRoomOther = (ROOM*)sub_0000000140B395C0(nArg1, (DRLG_ROOM*)hRoom, nArg3, (int*)(&nLocal2), (Object_140B395C0_1**)(&pLocal1));
 #line 765 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgRoom.cpp"
-    D2_ASSERT(hDungeonRoomOther);
+    BC_ASSERT(hDungeonRoomOther);
     DRLG_ROOM* ptRoomOther = (DRLG_ROOM*)sub_000000014090E3B0(hDungeonRoomOther);
 #line 767 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgRoom.cpp"
-    D2_ASSERT(ptRoomOther);
+    BC_ASSERT(ptRoomOther);
 #line 768 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgRoom.cpp"
-    D2_ASSERT(ptRoomOther->ptDrlgLevel);
+    BC_ASSERT(ptRoomOther->ptDrlgLevel);
     return ptRoomOther->ptDrlgLevel->eLevelId;
 }
 
@@ -612,11 +598,11 @@ void* sub_0000000140A2A820(unsigned char nArg1, DRLG* pArg2, int nArg3)
 void* sub_0000000140A2A910(DRLG_ROOM* ptRoom)
 {
 #line 1251 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgRoom.cpp"
-    D2_ASSERT(ptRoom);
+    BC_ASSERT(ptRoom);
 #line 1252 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgRoom.cpp"
-    D2_ASSERT(ptRoom->ptDrlgLevel);
+    BC_ASSERT(ptRoom->ptDrlgLevel);
 #line 1253 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgRoom.cpp"
-    D2_ASSERT(ptRoom->ptDrlgLevel->ptDrlg);
+    BC_ASSERT(ptRoom->ptDrlgLevel->ptDrlg);
     return ptRoom->ptDrlgLevel->ptDrlg;
 }
 

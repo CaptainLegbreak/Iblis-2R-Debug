@@ -4,14 +4,10 @@
 // iblis: std:c++17
 #include <new>
 #include "D2UI/UISystem.h"
-#include "D2Assert.h"
+#include "bc/assert.h"
 #include "D2Common/CmnRand.h"
 #include "D2Client/EnginePrivate.h"
 
-#define D2_ASSERT_TEXT(expr, text) \
-    ((void)((expr) || ([](...) -> bool { \
-        static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
-        return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct AnimatedCursor_1405374B0;
 struct AssetHandle_1405374B0;
@@ -603,7 +599,7 @@ void sub_0000000140536090(int nArg1, int nArg2)
 void sub_0000000140536180(int nArg1, UNIT* item)
 {
 #line 328 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Cursor.cpp"
-    D2_ASSERT(!item || UnitGetType(item) == UNIT_ITEM);
+    BC_ASSERT(!item || UnitGetType(item) == UNIT_ITEM);
     int nLocal1 = g_0000000149DC7298;
     g_0000000149DC7290 = item;
     g_0000000149DC7298 = item ? 5 : 6;
@@ -637,7 +633,7 @@ void CURSOR_SetCursorItemState(UNIT* item)
     else
     {
 #line 367 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Cursor.cpp"
-        D2_ASSERT(UnitGetType(item) == UNIT_ITEM);
+        BC_ASSERT(UnitGetType(item) == UNIT_ITEM);
         sub_0000000140537250(3, 0.0f);
     }
     sub_00000001405372C0();
@@ -984,7 +980,7 @@ static float sub_00000001405370F0()
 static void* sub_0000000140537150(int nArg1)
 {
 #line 210 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Cursor.cpp"
-    D2_ASSERT_TEXT(nArg1 < 10, "state < NUM_CURSOR_STATES");
+    BC_ASSERT_TEXT(nArg1 < 10, "state < NUM_CURSOR_STATES");
     return (Object_140537150*)g_0000000149965C60 + nArg1;
 }
 
@@ -1010,7 +1006,7 @@ static bool sub_0000000140537210(int* pArg1)
 static void sub_0000000140537250(int nArg1, float fArg2)
 {
 #line 231 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Cursor.cpp"
-    D2_ASSERT_TEXT(StateIsAnimated((Object_1405371D0*)sub_0000000140537150(nArg1)), "StateIsAnimated(GetStateInfo(state))");
+    BC_ASSERT_TEXT(StateIsAnimated((Object_1405371D0*)sub_0000000140537150(nArg1)), "StateIsAnimated(GetStateInfo(state))");
     g_0000000149DC7298 = nArg1;
     g_0000000149DC72A0 = fArg2;
 }
