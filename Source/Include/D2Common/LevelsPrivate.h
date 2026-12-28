@@ -3,6 +3,7 @@
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
+#include "D2Common/Inlines.h"
 #include "D2R/Drlg.h"
 #include "D2R/ItemData.h"
 
@@ -17,7 +18,6 @@ struct D2AssertSite;
 struct D2Element;
 struct D2ElementAllocator;
 struct D2ElementVector_140A1B520;
-struct D2Record1412C6E60Strc;
 struct Element_140A20900;
 struct Element_140A21260;
 struct FJSONUtils;
@@ -28,9 +28,6 @@ struct Object_140355D20;
 struct Object_14035E5A0;
 struct Object_1403852F0;
 struct Object_1403852F0_1;
-struct Object_140385380;
-struct Object_1403853E0;
-struct Object_140397860;
 struct Object_1403DC950;
 struct Object_140A0D9D0_1;
 struct Object_140A0E740;
@@ -214,7 +211,6 @@ void* sub_0000000140A26150(Object_140A26150* pArg1, void* pArg2);   // 0x0000000
 // outside the folder
 void* sub_0000000140335390(void*, void*);   // 0x0000000140335390
 void FreeBuffer(Buffer&);   // 0x0000000140335510
-void* sub_0000000140335550(void*, void*);   // 0x0000000140335550
 void* InlineString16(void*);   // 0x0000000140339830
 void* c_str(void*);   // 0x000000014033DC20
 void* sub_0000000140354060(Object_140354060*, void*, void*, void*);   // 0x0000000140354060
@@ -225,20 +221,14 @@ void* FindMember(void*, void*, void*);   // 0x000000014035CEF0
 bool sub_000000014035E5A0(Object_14035E5A0*);   // 0x000000014035E5A0
 void* MemberEnd(void*, void*);   // 0x000000014035E790
 void* sub_0000000140366B60(void*, void*);   // 0x0000000140366B60
-bool sub_00000001403674B0(int*);   // 0x00000001403674B0
 void sub_000000014037F6E0(D2Element*, D2Element*, D2ElementAllocator);   // 0x000000014037F6E0
 void* sub_00000001403852F0(Object_1403852F0*, Object_1403852F0_1*);   // 0x00000001403852F0
-void* sub_0000000140385380(Object_140385380*, void**);   // 0x0000000140385380
-void* sub_00000001403853E0(Object_1403853E0*, unsigned char);   // 0x00000001403853E0
 void sub_0000000140386F50(void*);   // 0x0000000140386F50
 void sub_00000001403872D0(void*);   // 0x00000001403872D0
-int DataTablesGetNumLevels(unsigned char);   // 0x000000014038E480
 void* sub_0000000140390C30();   // 0x0000000140390C30
 void sub_0000000140392F40(D2ElementVector_140A1B520*);   // 0x0000000140392F40
 void* sub_0000000140396400(void*);   // 0x0000000140396400
 bool sub_00000001403975D0(void*);   // 0x00000001403975D0
-void* sub_0000000140397860(Object_140397860*);   // 0x0000000140397860
-int sub_0000000140397E90(D2Record1412C6E60Strc*);   // 0x0000000140397E90
 bool sub_00000001403B2FD0(D2AssertSite*, const char*, ...);   // 0x00000001403B2FD0
 void* sub_00000001403BD1A0(void*, void*);   // 0x00000001403BD1A0
 void sub_00000001403BF9E0(void*);   // 0x00000001403BF9E0
@@ -252,9 +242,7 @@ void* sub_00000001403E40C0(void*);   // 0x00000001403E40C0
 void* sub_00000001403E4670(void*);   // 0x00000001403E4670
 bool sub_00000001403EA630(D2AssertSite*, const char*, ...);   // 0x00000001403EA630
 bool sub_00000001404882F0(D2AssertSite*, const char*);   // 0x00000001404882F0
-void* bcMax(void*, void*);   // 0x00000001404AA3B0
 int bcSPrintf(void*, void*, void*, ...);   // 0x00000001404D1230
-void* sub_0000000140502C70(void*, void*, void*);   // 0x0000000140502C70
 bool sub_000000014052CBF0(void*, void*, void*, int);   // 0x000000014052CBF0
 unsigned char sub_000000014052CEF0(void*, void*, float*, int);   // 0x000000014052CEF0
 bool sub_000000014052CFF0(void*, void*, void*, int);   // 0x000000014052CFF0
@@ -262,7 +250,6 @@ bool sub_0000000140558560(D2AssertSite*, const char*, ...);   // 0x0000000140558
 bool sub_00000001405831B0(D2AssertSite*, const char*, ...);   // 0x00000001405831B0
 bool sub_00000001405A7F20(D2AssertSite*, const char*, void*const&);   // 0x00000001405A7F20
 void sub_000000014067F890(void*, void*, unsigned long long, unsigned long long, void*);   // 0x000000014067F890
-int DataTablesGetNumMonUniqueMods(unsigned char);   // 0x00000001406962B0
 void* sub_0000000140A0CD50(void*);   // 0x0000000140A0CD50
 void* sub_0000000140A0EE90();   // 0x0000000140A0EE90
 void sub_0000000140A10550(void*, void*);   // 0x0000000140A10550

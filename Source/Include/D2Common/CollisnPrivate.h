@@ -3,6 +3,7 @@
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
+#include "D2Common/Inlines.h"
 #include "D2R/Drlg.h"
 #include "D2R/ItemData.h"
 
@@ -56,7 +57,6 @@ void sub_0000000140A39C40(ROOM* hRoom, Object_140A39C40_1* pArg2, void* pArg3); 
 
 // outside the folder
 void* sub_00000001403361E0(void*, void*);   // 0x00000001403361E0
-int sub_000000014041DF40(int);   // 0x000000014041DF40
 void* DUNGEON_GetWallTilesFromRoom(Object_14090B810*, int*);   // 0x000000014090B810
 void* DungeonGetRoomFloorTiles(Object_14090B890*, int*);   // 0x000000014090B890
 void* sub_000000014090B940(Object_14090B940*, int*);   // 0x000000014090B940
@@ -82,5 +82,4 @@ void* sub_0000000140B52720();   // 0x0000000140B52720
 void sub_0000000140B527B0(void*);   // 0x0000000140B527B0
 void sub_0000000140B52830(void*, int, int);   // 0x0000000140B52830
 int D2Common_11099(D2FieldStrc*, ROOM*, int, int, int);   // 0x0000000140B52A90
-void* sub_0000000141A00380();   // 0x0000000141A00380
 void* sub_0000000143EAE650(void*);   // 0x0000000143EAE650

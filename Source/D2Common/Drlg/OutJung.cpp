@@ -261,8 +261,8 @@ void sub_0000000140B893D0(unsigned char nArg1, DRLG_LEVEL* pArg2, int nArg3, int
     nLocal9 = 0;
     for (; nLocal9 < nLocal6; ++nLocal9)
     {
-        int nLocal10 = sub_0000000140491100((D2SeedStrc*)(&pArg2->tSeed), nLocal6);
-        int nLocal11 = sub_0000000140491100((D2SeedStrc*)(&pArg2->tSeed), nLocal6);
+        int nLocal10 = sub_0000000140491100(&pArg2->tSeed, nLocal6);
+        int nLocal11 = sub_0000000140491100(&pArg2->tSeed, nLocal6);
         long long nLocal12 = ((long long*)pLocal8)[nLocal10];
         *(Object_140B893D0_3*)&((long long*)pLocal8)[nLocal10] = *(Object_140B893D0_3*)&((long long*)pLocal8)[nLocal11];
         ((long long*)pLocal8)[nLocal11] = nLocal12;
@@ -272,7 +272,7 @@ void sub_0000000140B893D0(unsigned char nArg1, DRLG_LEVEL* pArg2, int nArg3, int
     {
         int nLocal13 = ((Object_140B893D0_2*)pLocal8)[nLocal9].n00;
         int nLocal14 = ((Object_140B893D0_2*)pLocal8)[nLocal9].n04;
-        int nLocal15 = nArg3 + sub_0000000140491100((D2SeedStrc*)(&pArg2->tSeed), nLocal2);
+        int nLocal15 = nArg3 + sub_0000000140491100(&pArg2->tSeed, nLocal2);
         if (DRLGOUTDOORS_TestOutdoorLevelPreset(nArg1, (Object_140B62580*)pArg2, nLocal13, nLocal14, nLocal15, 0, 15))
         {
             DRLGOUTDOORS_SpawnOutdoorLevelPresetEx(nArg1, pArg2, nLocal13, nLocal14, nLocal15, -1, 0);

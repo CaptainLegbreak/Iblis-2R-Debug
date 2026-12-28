@@ -3,8 +3,8 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
-#include "D2Assert.h"
 #include "D2Common/CmnAccess.h"
+#include "D2Assert.h"
 #include "D2Common/DataTblsPrivate.h"
 
 
@@ -305,8 +305,7 @@ void* sub_0000000140AE0B60(int nArg1)
     Object_140AE0B60* pLocal1 = (Object_140AE0B60*)DataTablesGetInstance(3);
     if (nArg1 >= 0 && nArg1 < sub_0000000140ADF5A0())
     {
-        void* pLocal2 = &pLocal1->n4E0;
-        return sub_0000000140AE3E00(pLocal2, (void*)(long long)nArg1);
+        return ((void*)&((D2DataTablesStrc*)pLocal1)->tbl04E0[nArg1]);
     }
     return 0;
 }
@@ -332,8 +331,7 @@ int sub_0000000140AE0C90(int nArg1)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(3);
     if (nArg1 >= 0 && nArg1 < SoundGetNumSoundEnviron())
     {
-        void* pLocal2 = &pLocal1->n500;
-        return sub_0000000140AE3D90(pLocal2, (void*)(long long)nArg1);
+        return ((int)(long long)&pLocal1->tbl0500[nArg1]);
     }
 #line 228 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SoundTbls.cpp"
     D2_ASSERT(!SoundGetNumSoundEnviron());

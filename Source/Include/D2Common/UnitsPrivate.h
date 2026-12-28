@@ -3,6 +3,7 @@
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
+#include "D2Common/Inlines.h"
 #include "D2R/Drlg.h"
 #include "D2R/ItemData.h"
 
@@ -30,10 +31,6 @@ struct D2StatListStrc;
 struct D2UnitStrc;
 struct Object_1402B3DB0;
 struct Object_140385C00;
-struct Object_140508DE0;
-struct Object_140508DE0_1;
-struct Object_14057F5D0;
-struct Object_1405DE0D0_1;
 struct Object_1405DFF60;
 struct Object_14090DB00;
 struct Object_140914E60;
@@ -120,7 +117,6 @@ struct Object_140AFD3D0;
 struct Object_140AFD570;
 struct Object_140AFFDA0;
 struct Object_140AFFEC0;
-struct Room;
 struct Spec;
 struct Unit;
 struct sub_00000001409FF2C0_Record;
@@ -287,7 +283,6 @@ unsigned int UnitGetFlags(UNIT* hUnit);   // 0x00000001409F3C70
 int UnitGetIdEx(UNIT* hUnit, const char* szFile, int nLine);   // 0x00000001409F3D30
 void sub_00000001409F3DB0(UNIT* hUnit, int nArg2);   // 0x00000001409F3DB0
 void UnitSetClassEx(UNIT* hUnit, int nArg2);   // 0x00000001409F3E90
-unsigned int UnitGetMode(const UNIT* hUnit);   // 0x00000001409F3EF0
 unsigned char UnitGetAct(UNIT* hUnit);   // 0x00000001409F3F50
 ACT* UnitGetDrlgAct(UNIT* hUnit);   // 0x00000001409F3FA0
 void UNITS_SetDrlgAct(UNIT* hUnit, unsigned char nAct, D2DrlgActStrc* pAct);   // 0x00000001409F3FF0
@@ -412,7 +407,6 @@ int UNITS_GetCollisionMask(UNIT* pArg1);   // 0x00000001409F74C0
 D2PathPointStrc sub_00000001409F7610(UNIT* pUnit);   // 0x00000001409F7610
 void UNITS_GetCoords(UNIT* pArg1, Object_1409F7650_1* pctGamePoint);   // 0x00000001409F7650
 void UNITS_GetClientCoords(Object_1409F7770* pArg1, Object_1409F7770_1* pctPixelPoint);   // 0x00000001409F7770
-ROOM* UnitGetRoom(UNIT* pArg1);   // 0x00000001409F7870
 void sub_00000001409F7920(UNIT* hUnit);   // 0x00000001409F7920
 void UNITS_SetTargetUnitForDynamicUnit(UNIT* pArg1, void* pArg2);   // 0x00000001409F7A00
 int UNITS_GetTargetTypeFromDynamicUnit(UNIT* pArg1);   // 0x00000001409F7AC0
@@ -579,7 +573,6 @@ void* sub_0000000140A05530(Object_140A05530* pArg1, Object_140A05530_1* pArg2); 
 void* sub_0000000140A09570(void* pObject, unsigned int nFlags);   // 0x0000000140A09570
 
 // outside the folder
-void* sub_0000000140335550(void*, void*);   // 0x0000000140335550
 void* sub_00000001403361E0(void*, void*);   // 0x00000001403361E0
 void* sub_0000000140343850(void*, void*);   // 0x0000000140343850
 void* sub_0000000140344000(void*, void*);   // 0x0000000140344000
@@ -587,46 +580,22 @@ void sub_000000014037ECD0(void*, void*);   // 0x000000014037ECD0
 void sub_000000014037F860(void*, void*, unsigned char);   // 0x000000014037F860
 void* sub_0000000140385C00(Object_140385C00*);   // 0x0000000140385C00
 void* sub_0000000140387010(void*);   // 0x0000000140387010
-void* sub_0000000140388C40(void*, void*);   // 0x0000000140388C40
-int UnitIsInTown(UNIT*);   // 0x0000000140391EC0
-float sub_00000001403961C0(float);   // 0x00000001403961C0
 void* UnitGetFromId(int, int);   // 0x000000014039C750
 void* sub_000000014039C7B0(int, int);   // 0x000000014039C7B0
-int sub_00000001403A66D0(int);   // 0x00000001403A66D0
-int sub_00000001403A6770(void*);   // 0x00000001403A6770
 void sub_00000001403A8B00(void*, void*);   // 0x00000001403A8B00
 void* sub_00000001403A91E0(void*);   // 0x00000001403A91E0
-int sub_00000001403D26B0(void*);   // 0x00000001403D26B0
-int sub_000000014041DF40(int);   // 0x000000014041DF40
 float sub_00000001404200A0(float);   // 0x00000001404200A0
 float sub_0000000140420FB0(float);   // 0x0000000140420FB0
 void* sub_000000014046CB80(void*);   // 0x000000014046CB80
-void sub_000000014048D3E0(void*);   // 0x000000014048D3E0
 void sub_000000014048D5D0(void*, void*);   // 0x000000014048D5D0
-int sub_0000000140491050(void*, int, int);   // 0x0000000140491050
-int sub_0000000140491100(void*, int);   // 0x0000000140491100
-int sub_00000001404AA320(int*);   // 0x00000001404AA320
-void* bcMax(void*, void*);   // 0x00000001404AA3B0
-int sub_00000001404D38A0(void*);   // 0x00000001404D38A0
-void* sub_0000000140502C70(void*, void*, void*);   // 0x0000000140502C70
-int DataTablesGetNumOverlays(unsigned char);   // 0x0000000140506D40
-float sub_0000000140508DE0(Object_140508DE0*, Object_140508DE0_1*);   // 0x0000000140508DE0
-float sub_0000000140508E30(void*);   // 0x0000000140508E30
-void* sub_0000000140534B10(void*);   // 0x0000000140534B10
 bool sub_00000001405581D0(D2AssertSite*, const char*, ...);   // 0x00000001405581D0
 void* sub_0000000140571070(int);   // 0x0000000140571070
-void* sub_000000014057F580(void*);   // 0x000000014057F580
-void* sub_000000014057F5D0(Object_14057F5D0*);   // 0x000000014057F5D0
 void* sub_00000001405DDAA0(void*);   // 0x00000001405DDAA0
-void* sub_00000001405DE0D0(Object_1405DE0D0_1*);   // 0x00000001405DE0D0
 unsigned char sub_00000001405DFF60(Object_1405DFF60*);   // 0x00000001405DFF60
 float sub_00000001405EF1F0(float);   // 0x00000001405EF1F0
 void GFXUTIL_SetMotionVectorA(void*, int, int, int);   // 0x00000001405F1200
-void* sub_000000014060CC40(void*, float);   // 0x000000014060CC40
-void* sub_0000000140618580(void*, void*);   // 0x0000000140618580
 void sub_0000000140638630(void*, void*, unsigned char);   // 0x0000000140638630
 int sub_0000000140639780(int, int);   // 0x0000000140639780
-int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
 void sub_000000014063A410(void*);   // 0x000000014063A410
 int sub_000000014065C780(void*);   // 0x000000014065C780
 void* sub_000000014068C050(void*);   // 0x000000014068C050
@@ -636,7 +605,6 @@ void* sub_00000001408A5970(void*);   // 0x00000001408A5970
 void* DUNGEON_GetRoomCoordinates(void*, void*);   // 0x000000014090B9F0
 void RoomGetClientRooms(ROOM*, ROOM***, int*);   // 0x000000014090BA80
 int sub_000000014090D280(unsigned char, int);   // 0x000000014090D280
-int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 int sub_000000014090D340(ROOM*);   // 0x000000014090D340
 void* sub_000000014090D8B0(void*);   // 0x000000014090D8B0
 void sub_000000014090DB00(Object_14090DB00*);   // 0x000000014090DB00
@@ -794,7 +762,6 @@ void sub_0000000140A360B0(void*, int, int, int, int, int);   // 0x0000000140A360
 void sub_0000000140A36420(void*, int, int, int, int, int);   // 0x0000000140A36420
 int sub_0000000140A36AA0(void*, void*, void*, int);   // 0x0000000140A36AA0
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
-unsigned char ItemGetBodyLoc(UNIT*);   // 0x0000000140A3F330
 int ITEMS_CheckType(unsigned char, int, int);   // 0x0000000140A41060
 int ITEMSIsA(UNIT*, int);   // 0x0000000140A411A0
 bool ITEMS_GetComponent(UNIT*);   // 0x0000000140A41F50
@@ -866,7 +833,6 @@ int D2Common_11098(D2FieldStrc*, int*, int*);   // 0x0000000140B52940
 void* sub_0000000140B537C0(void*, int, int, int, void*, unsigned char);   // 0x0000000140B537C0
 void LOGMANAGER_LogWritePrefixedLine(const char*, const char*, ...);   // 0x0000000141962FC0
 void sub_0000000141969E50(void*, ...);   // 0x0000000141969E50
-void* sub_0000000141A00380();   // 0x0000000141A00380
 void* sub_0000000141A00430();   // 0x0000000141A00430
 void* sub_00000001436E8960();   // 0x00000001436E8960
 void* sub_000000014379ECC0(void*, void*, int, int, int, int);   // 0x000000014379ECC0

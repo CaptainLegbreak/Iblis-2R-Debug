@@ -40,14 +40,7 @@ struct Extra2_140AD9430;
 struct Group_140AD6BD0_1;
 struct Group_140ADA410_3;
 struct Object_140388AC0_1;
-struct Object_140388C40_1;
-struct Object_140388C40_2;
 struct Object_140391BE0;
-struct Object_140396180;
-struct Object_14040E800_1;
-struct Object_14040E800_2;
-struct Object_140508DE0;
-struct Object_140508DE0_1;
 struct Object_14073C0F0;
 struct Object_14073C0F0_2;
 struct Object_14073C0F0_3;
@@ -106,6 +99,7 @@ struct Object_140AD4390;
 struct Object_140AD4390_2;
 struct Object_140AD4420;
 struct Object_140AD4420_1;
+struct Object_140AD4470_value;
 struct Object_140AD46A0;
 struct Object_140AD46A0_1;
 struct Object_140AD46A0_2;
@@ -534,10 +528,6 @@ struct Group_140ADA410_3
     float fLocal3;
     float fLocal4;
 };
-struct Object_140396180
-{
-    void* p00;                              // 0x00
-};
 #pragma pack(push, 1)
 struct Object_140AD21D0
 {
@@ -875,6 +865,10 @@ struct Object_140AD4420_1
 {
     char _unk0x00[0x160];
     int n160;                           // 0x160
+};
+struct Object_140AD4470_value
+{
+    void* p00;                              // 0x00
 };
 struct Object_140AD46A0
 {
@@ -1828,8 +1822,8 @@ int sub_0000000140AD31A0(unsigned int nArg1, int nArg2, void* pArg3, int nArg4, 
         void* pLocal6 = sub_0000000140B085C0(((int*)pArg3)[nLocal5]);
         void* pLocal7 = pLocal6;
         void* pLocal8 = sub_0000000140ADA700(pLocal3, pLocal4, pLocal7);
-        void* pLocal9 = sub_0000000140388C40(&pLocal8, &pLocal3);
-        float fLocal10 = sub_0000000140508E30(&pLocal9);
+        void* pLocal9 = sub_0000000140388C40((Object_140388C40_1*)(&pLocal8), (Object_140388C40_2*)(&pLocal3));
+        float fLocal10 = sub_0000000140508E30((Object_140508E30*)(&pLocal9));
         if (fLocal2 > fLocal10)
         {
             int nLocal11 = sub_0000000140B08610(pLocal8);
@@ -1937,7 +1931,7 @@ void sub_0000000140AD3560(void* pArg1, Object_140AD3560* pArg2, PathTrail* pArg3
 #line 1963 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
             D2_ASSERT_TEXT(pArg2->nPathLength <= 50, "hPath->nPathLength <= PATH_MAX_BUFFER_NODES");
             pArg3->tStart = tFirst;
-            pArg3->nCC = (unsigned char)sub_0000000140618580(pArg2->nPathLength, 50);
+            pArg3->nCC = (unsigned char)((const int&(*)(const int&, const int&))sub_0000000140618580)(pArg2->nPathLength, 50);
             memcpy(pArg3->a04, pArg2->aC8, (long long)pArg2->nPathLength << 2);
             pCollection->t166.nD12 = 1;
             ((void(*)(void*, int, D2Coord, D2Coord, PathState*))sub_0000000140AD6C90)(pArg3->a04, pArg3->nCC - 1, pArg3->tStart, pArg3->a04[pArg3->nCC - 1], &pCollection->t166.tD14);
@@ -2060,14 +2054,14 @@ int sub_0000000140AD4420(D2DynamicPathStrc* pArg1)
 }
 
 // 0x0000000140AD4470
-bool sub_0000000140AD4470(UNIT* player, unsigned int nArg2, Object_140396180* pArg3, Object_140396180* pArg4, void** pArg5)
+bool sub_0000000140AD4470(UNIT* player, unsigned int nArg2, Object_140AD4470_value* pArg3, Object_140AD4470_value* pArg4, void** pArg5)
 {
 #line 2194 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
     D2_ASSERT(UnitGetType(player) == UNIT_PLAYER);
     void* pLocal1;
     sub_0000000140391BE0(player, (D2ScreenPosStrc*)((Object_140391BE0*)(&pLocal1)));
-    void* pLocal2 = sub_000000014040E7A0(pArg3, 2.0f);
-    void* pLocal3 = sub_000000014040E800(&pLocal1, &pLocal2);
+    void* pLocal2 = sub_000000014040E7A0((Object_14040E7A0_1*)pArg3, 2.0f);
+    void* pLocal3 = sub_000000014040E800((Object_14040E800_1*)(&pLocal1), (Object_14040E800_2*)(&pLocal2));
     *pArg5 = pLocal3;
     *pArg4 = *pArg3;
     bool bLocal4 = true;
@@ -2079,15 +2073,15 @@ bool sub_0000000140AD4470(UNIT* player, unsigned int nArg2, Object_140396180* pA
         if (!sub_0000000140B08C20((Object_140B08C20*)pLocal6, nLocal7, (Object_140B08C20_1*)(&nLocal5)))
             bLocal4 = false;
         void* pLocal8 = sub_0000000140B085C0(nArg2);
-        void* pLocal9 = sub_000000014040E7A0(pArg3, 2.0f);
-        void* pLocal10 = sub_000000014040E800(&pLocal8, &pLocal9);
+        void* pLocal9 = sub_000000014040E7A0((Object_14040E7A0_1*)pArg3, 2.0f);
+        void* pLocal10 = sub_000000014040E800((Object_14040E800_1*)(&pLocal8), (Object_14040E800_2*)(&pLocal9));
         *pArg5 = pLocal10;
-        void* pLocal11 = sub_0000000140388C40(pArg5, &pLocal1);
+        void* pLocal11 = sub_0000000140388C40((Object_140388C40_1*)pArg5, (Object_140388C40_2*)(&pLocal1));
         pArg4->p00 = pLocal11;
-        float fLocal12 = sub_0000000140396180(pArg4);
+        float fLocal12 = sub_0000000140396180((Object_140396180*)pArg4);
         if (fLocal12 > sub_0000000140739980(0.5f))
         {
-            void* pLocal13 = sub_0000000140534B10(pArg4);
+            void* pLocal13 = sub_0000000140534B10((Object_140534B10*)pArg4);
             pArg4->p00 = pLocal13;
         }
         else
@@ -2110,7 +2104,7 @@ static int sub_0000000140AD46A0(void* pArg1, int nArg2, Object_140AD46A0_1* pArg
         Object_140AD46A0 tLocal4;
         tLocal4.f00 = (float)(pArg3->a00[nLocal3].n00 - *(unsigned short*)&nArg2);
         tLocal4.f04 = (float)(pArg3->a00[nLocal3].n02 - *(unsigned short*)((char*)&nArg2 + 2));
-        void* pLocal5 = sub_0000000140534B10(&tLocal4);
+        void* pLocal5 = sub_0000000140534B10((Object_140534B10*)(&tLocal4));
         *(long long*)((char*)&tLocal4 + 0) = (long long)pLocal5;
         if (sub_0000000140508DE0((Object_140508DE0*)(&tLocal4), (Object_140508DE0_1*)(&pArg1)) >= fLocal2)
         {
@@ -2429,7 +2423,7 @@ void sub_0000000140AD5840(D2PathInfoStrc* ptInfo, const D2Vector& tFrom, const D
         }
         unsigned char nAllocator;
         D2AxisVectorStrc tVector;
-        sub_0000000140AD9390(&tVector, { g_tAxisX, sub_000000014073B180(g_tAxisX), g_tAxisY, sub_000000014073B180(g_tAxisY) }, sub_0000000140AD9380(&nAllocator));
+        sub_0000000140AD9390(&tVector, { g_tAxisX, ((D2Vector(*)(const D2Vector&))sub_000000014073B180)(g_tAxisX), g_tAxisY, ((D2Vector(*)(const D2Vector&))sub_000000014073B180)(g_tAxisY) }, sub_0000000140AD9380(&nAllocator));
         bool advancedTile = false;
         D2AxisVectorStrc* pAxes = &tVector;
         const D2Vector* pAxis = sub_0000000140ADAD10(pAxes);
@@ -2439,7 +2433,7 @@ void sub_0000000140AD5840(D2PathInfoStrc* ptInfo, const D2Vector& tFrom, const D
             const D2Vector& tAxis = *pAxis;
             D2Vector tEdge = ((D2Vector(*)(const D2Vector&, const D2Vector&))sub_0000000140388C40)(tTile, ((D2Vector(*)(const D2Vector&, float))sub_000000014040E7A0)(tAxis, 0.5f));
             float fSlope = ((float(*)(const D2Vector&, const D2Vector&))sub_0000000140508DE0)(tAxis, tDirection);
-            if (bcIsZeroSafe(fSlope))
+            if (sub_0000000140732870(fSlope))
             {
                 float fSteps = ((float(*)(const D2Vector&, const D2Vector&))sub_0000000140508DE0)(((D2Vector(*)(const D2Vector&, const D2Vector&))sub_0000000140388C40)(tEdge, tPosition), tAxis) / fSlope;
                 if (fSteps >= 0.0f)
@@ -2957,8 +2951,8 @@ static void sub_0000000140ADA410(Object_140ADA410_1* pArg1, Object_140ADA410_5* 
 // 0x0000000140ADA700
 void* sub_0000000140ADA700(void* pArg1, void* pArg2, void* pArg3)
 {
-    void* pLocal1 = sub_0000000140388C40(&pArg3, &pArg2);
-    void* pLocal2 = sub_0000000140534B80(&pLocal1);
+    void* pLocal1 = sub_0000000140388C40((Object_140388C40_1*)(&pArg3), (Object_140388C40_2*)(&pArg2));
+    void* pLocal2 = sub_0000000140534B80((void**)(&pLocal1));
     void* pLocal3 = sub_000000014073BC30(pArg1, pLocal2, pArg2);
     void* pLocal4 = sub_0000000140ADAC80(&pArg2, &pArg3);
     void* pLocal5 = sub_0000000140ADAC10((Object_140ADAC10_1*)(&pArg2), (Object_140ADAC10_2*)(&pArg3));

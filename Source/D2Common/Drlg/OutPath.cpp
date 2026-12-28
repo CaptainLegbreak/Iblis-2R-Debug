@@ -317,8 +317,8 @@ static int sub_0000000140B901B0(int nArg1, int nArg2, int nArg3, int nArg4)
 {
     int nLocal1 = sub_000000014041DF40(nArg1 - nArg3);
     int nLocal2 = sub_000000014041DF40(nArg2 - nArg4);
-    int nLocal3 = *(int*)sub_0000000140618580(&nLocal1, &nLocal2);
-    int nLocal4 = *(int*)bcMax(&nLocal1, &nLocal2);
+    int nLocal3 = *(int*)sub_0000000140618580((Object_140618580*)(&nLocal1), (Object_140618580_1*)(&nLocal2));
+    int nLocal4 = *(int*)bcMax((int*)(&nLocal1), (int*)(&nLocal2));
     return nLocal3 + nLocal4 * 2;
 }
 

@@ -19,7 +19,7 @@ struct D2ItemKindFlagsStrc;
 struct D2ItemKindStrc;
 struct D2ItemsTxt;
 struct D2PropertyStrc;
-struct D2SkillsTxt;
+struct D2SkillsTxt_in22240;
 struct D2StatListStrc;
 struct ItemStatCostTxt;
 struct Object_140915220;
@@ -246,7 +246,7 @@ struct D2ItemsTxt
     char _unk0x156[0x67];
     unsigned char n1BD;                     // 0x1BD
 };
-struct D2SkillsTxt
+struct D2SkillsTxt_in22240
 {
     char _unk0x00[0x2C];
     char nCharClass;                        // 0x2C
@@ -2833,7 +2833,7 @@ int ITEMMODS_PropertyFunc11(unsigned char nArg1, int nArg2, void* pArg3, void* p
     int nLocal3 = ItemGetItemLevel((UNIT*)pArg4);
     int nLocal4 = ptProperty->n0C;
     int nLocal5 = sub_0000000140B1C740(nArg1, nLocal4, nLocal3, nLocal1);
-    D2SkillsTxt* pLocal6 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nArg1, nLocal1);
+    D2SkillsTxt_in22240* pLocal6 = (D2SkillsTxt_in22240*)SKILLS_GetSkillsTxtRecord(nArg1, nLocal1);
 #line 2926 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
     D2_ASSERT_TEXT(pLocal6 && pLocal6->nItemEffect, "ptSkill && ptSkill->nItemEffect != 0");
     int nLocal7 = (nLocal1 << 6) + (nLocal5 & 63);
@@ -3440,20 +3440,20 @@ int sub_0000000140B29820(Object_140B29820* pArg1, void* pArg2)
         return ITEMMODS_RollRandomValueInRange(pArg1->p18, pArg1->p30->n08, pArg1->p30->n0C);
     void* pLocal1 = &pArg1->p30->n08;
     int nLocal2 = 1;
-    return *(int*)bcMax(&nLocal2, pLocal1);
+    return *(int*)bcMax((int*)(&nLocal2), (int*)pLocal1);
 }
 
 // 0x0000000140B299A0
 int DataTablesGetNumMagicProperties(unsigned char nArg1)
 {
-    return sub_0000000140382210((unsigned long long)(sub_00000001408B8650(&((Object_140B299A0*)DataTablesGetInstance(nArg1))->n240)));
+    return sub_0000000140382210((unsigned long long)(((void*)((D2DataTablesStrc*)DataTablesGetInstance(nArg1))->magicPropCodeTbl.size())));
 }
 
 // 0x0000000140B299E0
 int sub_0000000140B299E0(Object_140B299E0* pArg1)
 {
     int nLocal1 = 1;
-    return sub_0000000140571070(*(int*)bcMax(&nLocal1, &pArg1->n14));
+    return sub_0000000140571070(*(int*)bcMax((int*)(&nLocal1), (int*)(&pArg1->n14)));
 }
 
 // 0x0000000140B29A20

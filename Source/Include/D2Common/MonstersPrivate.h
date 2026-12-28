@@ -3,6 +3,7 @@
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
+#include "D2Common/Inlines.h"
 #include "D2R/Drlg.h"
 #include "D2R/ItemData.h"
 
@@ -83,7 +84,6 @@ bool sub_0000000140ADDCE0(unsigned char nArg1, unsigned short nArg2, int nArg3);
 bool sub_0000000140ADDD20(unsigned char nArg1, int nArg2, int nArg3);   // 0x0000000140ADDD20
 
 // outside the folder
-void sub_000000014037F480(void*, void*, unsigned char);   // 0x000000014037F480
 void* sub_0000000140381E10(void*);   // 0x0000000140381E10
 void* sub_0000000140383E30(void*);   // 0x0000000140383E30
 bool sub_000000014038FF30(unsigned short);   // 0x000000014038FF30
@@ -104,15 +104,12 @@ int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
 int sub_00000001409E9060(D2DynamicPathStrc*);   // 0x00000001409E9060
 int sub_00000001409E9090(D2DynamicPathStrc*);   // 0x00000001409E9090
 int UnitTestFlag(void*, unsigned int);   // 0x00000001409F3900
-unsigned int UnitGetMode(const UNIT*);   // 0x00000001409F3EF0
 D2DynamicPathStrc* UnitGetPath(UNIT*);   // 0x00000001409F41F0
 D2InventoryStrc* UnitGetInventoryEx(UNIT*, const char*, int);   // 0x00000001409F4B40
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 unsigned char sub_00000001409F5CC0(void*);   // 0x00000001409F5CC0
-ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int UNITS_GetEventFrameInfo(void*, int);   // 0x00000001409FB770
 bool MonsterUniqueTestFlag(UNIT*, unsigned short);   // 0x0000000140A80620
-unsigned short sub_0000000140A806F0(void*);   // 0x0000000140A806F0
 int MONSTERUNIQUE_GetUMods(void*);   // 0x0000000140A80730
 void* sub_0000000140A81110(void*, void*, void*);   // 0x0000000140A81110
 void* sub_0000000140A81300(void*, void*);   // 0x0000000140A81300

@@ -42,6 +42,9 @@ In Debug the original's form is visible, so the rule is simple: write what is th
 ## Shared inline functions
 
 `D2Common/CmnAccess.h` (unit and data-table accessors), `D2Common/CmnRand.h` (random numbers) and `Fog/NarrowCast.h` hold functions Blizzard has in headers of
-those names. Include them instead of declaring `UnitGetGameX`, `SKILLS_GetSkillsTxtRecord` and the like, and compile the unit as C++17.
+those names; `D2Common/Inlines.h` holds the small ones whose header isn't known (abs, min, max, clamp, 2D vectors, container ends). Include them instead of declaring `UnitGetGameX`, `SKILLS_GetSkillsTxtRecord` and the like, and compile the unit as C++17.
 `python tools/file_check.py --headers` compares every one with Debug. A unit that includes `CmnAccess.h` takes `UNIT` and `D2DataTablesStrc` from it,
 so it can't include `D2R/Structs.h` or define them itself.
+
+A lookup in the data tables is written as one: `&pTables->levelDataTbl[nLevel]`, `pTables->skillDataTbl.size()`. `D2R/DataTables.h` has every table, its row type, and the
+addresses Debug has for each table's `operator[]`, `size()` and `data()`. Never declare those as `sub_...` functions: ReleaseAssert folds them in and can't match then.

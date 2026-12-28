@@ -172,7 +172,7 @@ int UNITFINDS_InitializeUnitFindData(unsigned char nArg1, Object_140AE6180* ufDa
     D2_ASSERT(ufData);
 #line 187 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitFinds.cpp"
     D2_ASSERT(ufData);
-    sub_000000014048D3E0(&ufData->n00);
+    sub_000000014048D3E0((Object_14048D3E0*)(&ufData->n00));
     if (!ufData->p18)
     {
         LOGMANAGER_LogWritePrefixedLine((char const*)g_0000000145CEDBF3, (char const*)"[UnitFindCullRange] no ufData->hRoom!");

@@ -911,8 +911,8 @@ static bool sub_0000000140B76710(unsigned char nArg1, Object_140B76710* pArg2, O
     nLocal11 = 0;
     for (; nLocal11 < nLocal9; ++nLocal11)
     {
-        int nLocal13 = sub_0000000140491100((D2SeedStrc*)(&pLocal1->n1E4), nLocal9);
-        int nLocal14 = sub_0000000140491100((D2SeedStrc*)(&pLocal1->n1E4), nLocal9);
+        int nLocal13 = sub_0000000140491100(&pLocal1->n1E4, nLocal9);
+        int nLocal14 = sub_0000000140491100(&pLocal1->n1E4, nLocal9);
         tLocal12.n00 = ((long long*)((char*)&tLocal12 + 16))[nLocal13];
         *(Object_140B76710_8*)&((long long*)((char*)&tLocal12 + 16))[nLocal13] = *(Object_140B76710_8*)&((long long*)((char*)&tLocal12 + 16))[nLocal14];
         ((long long*)((char*)&tLocal12 + 16))[nLocal14] = tLocal12.n00;
@@ -930,7 +930,7 @@ static bool sub_0000000140B76710(unsigned char nArg1, Object_140B76710* pArg2, O
         {
 #line 276 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\TileSub.cpp"
             D2_HALT_ASSERT_TEXT(pArg4->n14, "ptCluster->nSubstitutions");
-            int nLocal17 = sub_0000000140491100((D2SeedStrc*)(&pLocal1->n1E4), pArg4->n14);
+            int nLocal17 = sub_0000000140491100(&pLocal1->n1E4, pArg4->n14);
             int nLocal18 = (pArg4->n08 + 1) * (nLocal17 + 1);
             sub_0000000140B76300(nArg1, nLocal15, nLocal16, (Object_140B76300*)pArg2, (Object_140B76300_1*)pArg4, (Object_140B76300_2*)pArg3, nLocal18);
             if (!pArg3->n44 || pArg3->n44 == 1)
@@ -956,7 +956,7 @@ static void sub_0000000140B76C30(unsigned char nArg1, Object_140B76C30_1* pArg2,
     if (pArg2->n24 == -1)
         pArg2->n24 = 62;
     if (pArg3->n44 == 0)
-        nLocal4 = sub_0000000140491100((D2SeedStrc*)(&pLocal1->n1E4), nLocal3);
+        nLocal4 = sub_0000000140491100(&pLocal1->n1E4, nLocal3);
     for (int nLocal5 = 0; nLocal5 < nLocal3; ++nLocal5)
     {
         int nLocal6;
@@ -1212,7 +1212,7 @@ static void sub_0000000140B77B90(unsigned char nArg1, Object_140B77B90_1* pArg2,
 #line 630 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\TileSub.cpp"
                         D2_HALT_ASSERT_TEXT(pLocal4->n14, "ptCluster->nSubstitutions");
                         int nLocal14 = 0;
-                        int nLocal15 = sub_0000000140491100((D2SeedStrc*)(&pLocal1->n30), pLocal4->n14);
+                        int nLocal15 = sub_0000000140491100(&pLocal1->n30, pLocal4->n14);
                         nLocal14 = (pLocal4->n08 + 1) * (nLocal15 + 1);
                         sub_0000000140B76F60(nArg1, nLocal13, nLocal12, (Object_140B76F60_2*)pArg2, (Object_140B76F60_4*)pLocal4, (Object_140B76F60*)pArg3, nLocal14, nLocal3);
                     }
@@ -1255,7 +1255,7 @@ static void sub_0000000140B77F10(unsigned char nVersion, D2TileGridStrc* ptGrid,
     }
     for (int nPlaced = 0; nPlaced < nMax; ++nPlaced)
     {
-        int nGroup = sub_0000000140491100((D2SeedStrc*)(&ptRoom->tSeed), ptFile->nGroups);
+        int nGroup = sub_0000000140491100(&ptRoom->tSeed, ptFile->nGroups);
         D2SubstGroupStrc* ptGroup = &ptFile->atGroups[nGroup];
         int nMinX = 1;
         int nMinY = 1;
@@ -1281,8 +1281,8 @@ static void sub_0000000140B77F10(unsigned char nVersion, D2TileGridStrc* ptGrid,
             }
             for (int j = 0; j < nSizeP; ++j)
             {
-                int nFirst = sub_0000000140491100((D2SeedStrc*)(&ptRoom->tSeed), nSizeP);
-                int nSecond = sub_0000000140491100((D2SeedStrc*)(&ptRoom->tSeed), nSizeP);
+                int nFirst = sub_0000000140491100(&ptRoom->tSeed, nSizeP);
+                int nSecond = sub_0000000140491100(&ptRoom->tSeed, nSizeP);
                 D2TilePointStrc tPoint = atPoints[nFirst];
                 atPoints[nFirst] = atPoints[nSecond];
                 atPoints[nSecond] = tPoint;
@@ -1302,8 +1302,8 @@ static void sub_0000000140B77F10(unsigned char nVersion, D2TileGridStrc* ptGrid,
         {
             for (int i = 0; i < nTrials; ++i)
             {
-                int nX = sub_0000000140491100((D2SeedStrc*)(&ptRoom->tSeed), nMaxX - nMinX) + nMinX;
-                int nY = sub_0000000140491100((D2SeedStrc*)(&ptRoom->tSeed), nMaxY - nMinY) + nMinY;
+                int nX = sub_0000000140491100(&ptRoom->tSeed, nMaxX - nMinX) + nMinX;
+                int nY = sub_0000000140491100(&ptRoom->tSeed, nMaxY - nMinY) + nMinY;
                 if (sub_0000000140B775B0(nX, nY, (Object_140B775B0*)((D2TileGridStrc_in77F10*)ptGrid), (Object_140B775B0_1*)ptGroup, (Object_140B775B0_2*)ptSubst))
                 {
                     sub_0000000140B76F60(nVersion, nX, nY, (Object_140B76F60_2*)((D2TileGridStrc_in77F10*)ptGrid), (Object_140B76F60_4*)ptGroup, (Object_140B76F60*)ptSubst, 0, nGroup);

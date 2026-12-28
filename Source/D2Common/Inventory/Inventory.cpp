@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
+#include <new>
 #include <intrin.h>
 #include "D2Common/CmnAccess.h"
 #include "D2Assert.h"
@@ -37,11 +38,8 @@ struct InvGrid;
 struct Inventory;
 struct ItemData_in6D7E0;
 struct ItemData_in73050;
-struct Object_140420460;
-struct Object_1404C82D0;
 struct Object_14095E090_1;
 struct Object_1409F4B40;
-struct Object_140A6A120;
 struct Object_140A6A5A0;
 struct Object_140A6A660;
 struct Object_140A6A6A0;
@@ -3765,7 +3763,7 @@ int INVENTORYCountUnidentified(UNIT* pArg1, unsigned char nArg2, Object_140A7151
             if (pArg3)
             {
                 Object_140A71510_1 tLocal3;
-                pArg3[nLocal1] = *(Object_140A71510*)sub_0000000140A6A180(&tLocal3, pLocal2);
+                pArg3[nLocal1] = *(Object_140A71510*)((void*(*)(void*, void*))sub_0000000140A6A180)(&tLocal3, pLocal2);
             }
             if (pArg4)
                 pArg4[nLocal1] = UnitGetIdEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 0x14C9);
@@ -5614,7 +5612,7 @@ bool sub_0000000140A77670(unsigned char nArg1, int nArg2, int nArg3)
 void* sub_0000000140A7B010(void* pArg1)
 {
     Object_140A7B010_1* pLocal1 = (Object_140A7B010_1*)((IAllocator*)sub_0000000141A00430());
-    void* pLocal3 = sub_0000000140335550((void*)24, ((void* (*)(void*, int, int))pLocal1->p00->p08)(pLocal1, 24, 16));
+    void* pLocal3 = operator new(24, ((void* (*)(void*, int, int))pLocal1->p00->p08)(pLocal1, 24, 16));
     __stosb((unsigned char*)pLocal3, 0, 24);
     void* pLocal4 = pLocal3;
     return pLocal4;
@@ -5624,7 +5622,7 @@ void* sub_0000000140A7B010(void* pArg1)
 void* sub_0000000140A7B130(void* pArg1)
 {
     Object_140A7B130* pLocal1 = (Object_140A7B130*)sub_0000000141A00430();
-    Object_140A7B850* pLocal2 = (Object_140A7B850*)sub_0000000140335550((void*)128, pLocal1->Slot1(128, 16));
+    Object_140A7B850* pLocal2 = (Object_140A7B850*)operator new(128, pLocal1->Slot1(128, 16));
     __stosb((unsigned char*)pLocal2, 0, 128);
     void* pLocal3 = sub_0000000140A7B850(pLocal2);
     return pLocal3;

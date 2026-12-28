@@ -220,7 +220,7 @@ void sub_0000000140B87460(unsigned char nArg1, DRLG_LEVEL* pArg2)
 // 0x0000000140B877A0
 static void DRLGOUTDESR_PlacePresetVariants(unsigned char nArg1, DRLG_LEVEL* pArg2, int* pArg3, int nArg4, int nArg5)
 {
-    int nLocal1 = sub_0000000140491100((D2SeedStrc*)(&pArg2->tSeed), nArg4);
+    int nLocal1 = sub_0000000140491100(&pArg2->tSeed, nArg4);
     int nLocal2 = ((Object_140B877A0_1*)DATATBLS_GetLvlPrestTxtRecord(nArg1, pArg3[nLocal1]))->n3C;
     int nLocal3 = 0;
     int nLocal4 = 0;

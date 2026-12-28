@@ -28,8 +28,6 @@ struct D2LevelDefTxt;
 struct D2OutdoorLinkDataStrc;
 struct D2OutdoorPosChart;
 struct Layout_1402AF080;
-struct Object_140618580;
-struct Object_140618580_1;
 struct Object_140B66190;
 struct Object_140B66190_2;
 struct Object_140B662A0_10;
@@ -1798,7 +1796,7 @@ static void* DRLG_GenerateJungles(unsigned char nArg1, DRLG_LEVEL* pArg2)
     DRLGOUTPLACE_OffsetByDirection((Object_140B69E40_1*)(&pArg2->tCoords.nBackCornerTileX), (Object_140B69E40*)(&tLocal16.a00[0]), 0, nLocal6, nLocal7);
     while (nLocal4 < 3)
     {
-        int nLocal17 = sub_0000000140491100((D2SeedStrc*)((unsigned char*)&pLocal5->tSeed), nLocal4);
+        int nLocal17 = sub_0000000140491100((unsigned char*)&pLocal5->tSeed, nLocal4);
         int nLocal18 = sub_0000000140491090((D2SeedStrc*)((unsigned char*)&pLocal5->tSeed), 5);
         DRLGOUTPLACE_OffsetByDirection((Object_140B69E40_1*)(&tLocal16.a00[nLocal17]), (Object_140B69E40*)(&tLocal16.a00[nLocal4]), nLocal18, nLocal6, nLocal7);
         nLocal14 = 0;
@@ -1952,7 +1950,7 @@ L_B6A736:;
         }
         while (nLocal37 > 3)
         {
-            int nLocal40 = sub_0000000140491100((D2SeedStrc*)((unsigned char*)&pLocal5->tSeed), nLocal37);
+            int nLocal40 = sub_0000000140491100((unsigned char*)&pLocal5->tSeed, nLocal37);
             int nLocal41 = 0;
             int nLocal42 = 0;
             nLocal21 = 0;

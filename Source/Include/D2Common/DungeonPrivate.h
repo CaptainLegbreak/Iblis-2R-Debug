@@ -3,6 +3,7 @@
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
+#include "D2Common/Inlines.h"
 #include "D2R/Drlg.h"
 #include "D2R/ItemData.h"
 
@@ -78,7 +79,6 @@ struct Object_140A2A780;
 struct Object_140B39C60;
 struct Object_140B39D90;
 struct Object_140B3C760;
-struct Room;
 
 // Dungeon.cpp
 void* sub_000000014090B1B0(unsigned char nArg1, Object_14090B1B0* pArg2, int nArg3, void** pArg4);   // 0x000000014090B1B0
@@ -135,7 +135,6 @@ void* sub_000000014090D140(Object_14090D140* pArg1, Object_14090D140_1* pArg2); 
 int sub_000000014090D1D0(Object_14090D1D0* pArg1);   // 0x000000014090D1D0
 int sub_000000014090D260(int nArg1);   // 0x000000014090D260
 int sub_000000014090D280(unsigned char nArg1, int nArg2);   // 0x000000014090D280
-int DungeonTestRoomTown(Room* pArg1);   // 0x000000014090D300
 int sub_000000014090D340(ROOM* pArg1);   // 0x000000014090D340
 int DUNGEON_GetTownLevelIdFromActNo(unsigned char nArg1, unsigned char nArg2);   // 0x000000014090D370
 int sub_000000014090D3B0(void* pArg1);   // 0x000000014090D3B0
@@ -199,11 +198,9 @@ void sub_0000000140910010(Object_140910010* pArg1);   // 0x0000000140910010
 void* sub_0000000140910760(void*** pArg1, void** pArg2, void** pArg3);   // 0x0000000140910760
 
 // outside the folder
-void* sub_0000000140335550(void*, void*);   // 0x0000000140335550
 float sub_000000014033A3B0(void*, void*, unsigned char);   // 0x000000014033A3B0
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 bool sub_000000014034D0B0(D2AssertSite*, const char*, ...);   // 0x000000014034D0B0
-int sub_00000001403D26B0(void*);   // 0x00000001403D26B0
 bool sub_00000001405581D0(D2AssertSite*, const char*, ...);   // 0x00000001405581D0
 void sub_000000014090F6C0(void*, void*);   // 0x000000014090F6C0
 void sub_000000014090F780(void*, void*);   // 0x000000014090F780
@@ -251,7 +248,6 @@ UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
 int sub_00000001409F43A0(void*);   // 0x00000001409F43A0
 void sub_00000001409F43D0(void*, int);   // 0x00000001409F43D0
 void sub_00000001409F4430(UNIT*, int);   // 0x00000001409F4430
-ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 int sub_0000000140A29DF0(void*);   // 0x0000000140A29DF0
 int sub_0000000140A29E70(void*, void*);   // 0x0000000140A29E70
 int sub_0000000140A2A010(void*);   // 0x0000000140A2A010
@@ -284,6 +280,5 @@ void* sub_0000000140B4DC30(void*, int, int);   // 0x0000000140B4DC30
 void* sub_0000000140B4DC90(void*);   // 0x0000000140B4DC90
 void sub_0000000140B50960(void*, float);   // 0x0000000140B50960
 void sub_0000000140B50A30(void*, void*);   // 0x0000000140B50A30
-void* sub_0000000141A00380();   // 0x0000000141A00380
 void* sub_0000000141A00430();   // 0x0000000141A00430
 void _wassert(const wchar_t*, const wchar_t*, unsigned int);   // 0x0000000143A72220

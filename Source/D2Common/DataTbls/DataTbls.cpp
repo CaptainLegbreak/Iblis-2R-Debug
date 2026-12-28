@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <initializer_list>
+#include <new>
 #include <cstring>
 #include <intrin.h>
 #include "D2Assert.h"
@@ -59,9 +60,6 @@ struct Element_140949B90;
 struct Element_140949CD0;
 struct Joined_tLocal2_tLocal1;
 struct Object_14033A3B0;
-struct Object_140384160;
-struct Object_1403977E0;
-struct Object_14049AAE0;
 struct Object_140923BE0;
 struct Object_140923CC0;
 struct Object_140923D30;
@@ -369,7 +367,6 @@ struct Object_14094B920;
 struct Object_14094B950;
 struct Object_14094BC50;
 struct Object_140956D50;
-struct Object_140958C00_1;
 struct Object_140958DA0;
 struct Object_140959EF0;
 struct Object_14095B9F0;
@@ -380,7 +377,6 @@ struct Object_140ADF6E0;
 struct Object_140AE0180;
 struct Object_1419A8F70_1;
 struct Object_1419D9080;
-struct Object_1419D9910;
 struct Object_1419DA690;
 struct Object_1419DDE00;
 struct Registry_1409A3300;
@@ -2725,7 +2721,7 @@ void* sub_00000001409246E0(unsigned char nArg1)
 // 0x0000000140924710
 void* sub_0000000140924710(unsigned char nArg1)
 {
-    return sub_00000001409570F0(&((Object_140924710*)DataTablesGetInstance(nArg1))->n1240);
+    return ((void*)((D2DataTablesStrc*)DataTablesGetInstance(nArg1))->plrDataTbl.data());
 }
 
 // 0x0000000140924740
@@ -2804,13 +2800,12 @@ void* sub_0000000140924A60(unsigned char nArg1, int nArg2)
 int sub_0000000140924AD0(unsigned char nArg1, void* pArg2)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    pArg2 < sub_000000014095DD80(&pLocal1->n1E0) || (_wassert(L"nIdx < dataTable->monsterComponentTbl.size()", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 324), 0);
-    if (pArg2 >= sub_000000014095DD80(&pLocal1->n1E0))
+    pArg2 < ((void*)pLocal1->monsterComponentTbl.size()) || (_wassert(L"nIdx < dataTable->monsterComponentTbl.size()", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 324), 0);
+    if (pArg2 >= ((void*)pLocal1->monsterComponentTbl.size()))
     {
         return 0;
     }
-    void* pLocal2 = &pLocal1->n1E0;
-    return ((Object_140924AD0_1*)sub_0000000140949C60(pLocal2, pArg2))->n00;
+    return ((Object_140924AD0_1*)((void*)&pLocal1->monsterComponentTbl[(unsigned long long)pArg2]))->n00;
 }
 
 // 0x0000000140924B70
@@ -2845,7 +2840,7 @@ int DATATBLS_GetCurrentLevelFromExp(unsigned char nArg1, int nArg2, unsigned int
     {
         nArg2 = 0;
     }
-    Object_140924CB0_2* pLocal1 = (Object_140924CB0_2*)(&((Object_140924CB0*)sub_00000001409570B0(&((Object_140924CB0_1*)DataTablesGetInstance(nArg1))->n14E0))->n24);
+    Object_140924CB0_2* pLocal1 = (Object_140924CB0_2*)(&((Object_140924CB0*)((void*)((D2DataTablesStrc*)DataTablesGetInstance(nArg1))->tbl14E0.data()))->n24);
     int nLocal2 = DATATBLS_GetMaxLevel(nArg1, nArg2);
     unsigned int nLocal3 = ((int*)pLocal1)[nArg2];
     int nLocal4 = 0;
@@ -2861,13 +2856,13 @@ int DATATBLS_GetCurrentLevelFromExp(unsigned char nArg1, int nArg2, unsigned int
 int sub_0000000140924DB0(unsigned char nArg1, int nArg2)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    if (sub_0000000140958A70(&pLocal1->n14E0))
+    if (sub_0000000140958A70((unsigned char*)&pLocal1->tbl14E0))
         return 0;
     if (nArg2 <= 0)
-        return ((Object_140924DB0*)sub_0000000140959A30(&pLocal1->n14E0))->n20;
+        return ((Object_140924DB0*)((void*)pLocal1->tbl14E0.begin()))->n20;
     if (nArg2 > DATATBLS_GetMaxLevel(nArg1, 0))
         return 0;
-    void* pLocal2 = &pLocal1->n14E0;
+    void* pLocal2 = (unsigned char*)&pLocal1->tbl14E0;
     return ((Object_140924DB0_1*)sub_0000000140949DB0((Object_140949DB0*)pLocal2, nArg2 + 1))->n20;
 }
 
@@ -2875,10 +2870,9 @@ int sub_0000000140924DB0(unsigned char nArg1, int nArg2)
 void* DATATBLS_GetDifficultyLevelsTxtRecord(unsigned char nArg1, int nArg2)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    (void)(nArg2 >= 0 && (unsigned long long)(long long)nArg2 < (unsigned long long)sub_000000014095DDC0(&pLocal1->n14F8) || (_wassert((wchar_t const*)L"nDifficultyLevel >= 0 && size_t(nDifficultyLevel) < dataTable->difficultyLevels.size()", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 0x5A5), 0));
-    nArg2 = (nArg2 > 0 ? nArg2 : 0) < ((int(*)(void*))sub_0000000140382210)(sub_000000014095DDC0(&pLocal1->n14F8)) - 1 ? nArg2 > 0 ? nArg2 : 0 : ((int(*)(void*))sub_0000000140382210)(sub_000000014095DDC0(&pLocal1->n14F8)) - 1;
-    void* pLocal2 = &pLocal1->n14F8;
-    return sub_0000000140949D40(pLocal2, (void*)(long long)nArg2);
+    (void)(nArg2 >= 0 && (unsigned long long)(long long)nArg2 < (unsigned long long)((void*)pLocal1->difficultyLevels.size()) || (_wassert((wchar_t const*)L"nDifficultyLevel >= 0 && size_t(nDifficultyLevel) < dataTable->difficultyLevels.size()", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 0x5A5), 0));
+    nArg2 = (nArg2 > 0 ? nArg2 : 0) < ((int(*)(void*))sub_0000000140382210)(((void*)pLocal1->difficultyLevels.size())) - 1 ? nArg2 > 0 ? nArg2 : 0 : ((int(*)(void*))sub_0000000140382210)(((void*)pLocal1->difficultyLevels.size())) - 1;
+    return ((void*)&pLocal1->difficultyLevels[nArg2]);
 }
 
 // 0x0000000140924F80
@@ -2892,7 +2886,7 @@ unsigned short sub_0000000140924FB0(void* pArg1)
 {
     Object_140924FB0 tLocal1;
     Object_140924FB0* pLocal2 = &tLocal1;
-    return sub_0000000140F44A10(sub_0000000140384160(pLocal2, pArg1), 0x1506);
+    return sub_0000000140F44A10(sub_0000000140384160((Object_140384160*)pLocal2, pArg1), 0x1506);
 }
 
 // 0x0000000140924FF0
@@ -2917,7 +2911,7 @@ void sub_0000000140924FF0(unsigned char nArg1, void* pArg2, void* pArg3)
                 unsigned char nLocal4 = 0;
                 sub_00000001409251D0(pArg3, (long long)(&nLocal4), 1);
             }
-            int nLocal5 = sub_00000001403D26B0(size(pArg3));
+            int nLocal5 = ((int(*)(void*))sub_00000001403D26B0)(size(pArg3));
             void* pLocal6 = sub_0000000140486430(pArg3);
             int nLocal8;
             int nLocal7 = bcWriteFile(&pLocal2, pLocal6, nLocal5, &nLocal8);
@@ -3045,7 +3039,7 @@ static void DATATBLS_LoadSomeTxts(unsigned char nArg1)
     Object_1409257D0_1 tLocal2;
     sub_00000001409497D0(&pLocal1->nE0, sub_000000014093B600(&tLocal2, nArg1, (void*)"actinfo", aLocal3, (void*)"actcode", (void*)"actcode"));
     sub_0000000140947BB0(&tLocal2);
-    void* pLocal4 = &pLocal1->tActs;
+    void* pLocal4 = (unsigned char*)&pLocal1->tbl0100;
     ((Object_14095BD80*)pLocal4)->sub_000000014095BD80(sub_000000014095DD80(&pLocal1->nE0));
     BinField aLocal6[] = 
     {
@@ -3054,7 +3048,7 @@ static void DATATBLS_LoadSomeTxts(unsigned char nArg1)
     };
     pLocal1->p1F8 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 200);
     Object_1409257D0_2 tLocal5;
-    sub_00000001409497D0(&pLocal1->n1E0, sub_000000014093B590(&tLocal5, nArg1, (void*)"compcode", aLocal6));
+    sub_00000001409497D0((unsigned char*)&pLocal1->monsterComponentTbl, sub_000000014093B590(&tLocal5, nArg1, (void*)"compcode", aLocal6));
     sub_0000000140947BB0(&tLocal5);
     BinField aLocal8[] = 
     {
@@ -3192,8 +3186,8 @@ static void sub_00000001409267D0(unsigned char nArg1)
     sub_0000000140956C90(&pLocal1->nE0);
     sub_000000014095D1F0(&pLocal1->nE0);
     sub_00000001419D8B70(pLocal1->pF8);
-    sub_0000000140956C90(&pLocal1->n1E0);
-    sub_000000014095D1F0(&pLocal1->n1E0);
+    sub_0000000140956C90((unsigned char*)&pLocal1->monsterComponentTbl);
+    sub_000000014095D1F0((unsigned char*)&pLocal1->monsterComponentTbl);
     sub_00000001419D8B70(pLocal1->p1F8);
     sub_0000000140956CF0(&pLocal1->n00);
     sub_000000014095D330(&pLocal1->n00);
@@ -3268,7 +3262,7 @@ static void sub_0000000140926B40(unsigned char nArg1)
         {"end", 0, 0, 0, nullptr}
     };
     Object_140926B40_1 tLocal2;
-    sub_0000000140949710(&pLocal1->tActs, sub_000000014093B0A0(&tLocal2, nArg1, (void*)"actinfo", aLocal3));
+    sub_0000000140949710((unsigned char*)&pLocal1->tbl0100, sub_000000014093B0A0(&tLocal2, nArg1, (void*)"actinfo", aLocal3));
     sub_0000000140947B50(&tLocal2);
 }
 
@@ -3365,8 +3359,8 @@ static void DATATBLS_LoadCharStatsTxt(unsigned char nArg1)
     Object_140927110_1 tLocal2;
     sub_00000001409499B0(&pLocal1->n1240, sub_000000014093C300(&tLocal2, nArg1, (void*)"charstats", aLocal3));
     sub_0000000140947E90(&tLocal2);
-    void* pLocal4 = sub_000000014039A170(&pLocal1->n1240);
-    void* pLocal5 = sub_00000001409570F0(&pLocal1->n1240);
+    void* pLocal4 = ((void*)((D2DataTablesStrc*)pLocal1)->plrDataTbl.size());
+    void* pLocal5 = ((void*)((D2DataTablesStrc*)pLocal1)->plrDataTbl.data());
     sub_00000001409255D0(pLocal5, (unsigned long long)pLocal4, 208, 32, 0, 16);
 }
 
@@ -3388,7 +3382,7 @@ static void DATATBLS_LoadExperienceTxt(unsigned char nArg1)
         {"end", 0, 0, 0, nullptr}
     };
     Object_140928640_1 tLocal2;
-    sub_00000001409498F0(&pLocal1->n14E0, sub_000000014093BDA0(&tLocal2, nArg1, (void*)"experience", aLocal3));
+    sub_00000001409498F0((unsigned char*)&pLocal1->tbl14E0, sub_000000014093BDA0(&tLocal2, nArg1, (void*)"experience", aLocal3));
     sub_0000000140947CB0(&tLocal2);
 }
 
@@ -3866,7 +3860,7 @@ static void DATATBLS_LoadSkills_SkillDescTxt(unsigned char nArg1)
     sub_0000000140949A10(&pLocal1->n11B0, sub_000000014093C5B0(&tLocal11, nArg1, (void*)"skills", aLocal12));
     sub_0000000140947EF0(&tLocal11);
 #line 1223 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
-    BC_VERIFY_WITH(sub_000000014039A190(&pLocal1->n11B0) < (void*)0x7FFF, "dataTable->skillDataTbl.size() < 32767", "\"Skills table exceeded maximum number of entries.\"", sub_0000000140608A10, "Skills table exceeded maximum number of entries.");
+    BC_VERIFY_WITH(((void*)((D2DataTablesStrc*)pLocal1)->skillDataTbl.size()) < (void*)0x7FFF, "dataTable->skillDataTbl.size() < 32767", "\"Skills table exceeded maximum number of entries.\"", sub_0000000140608A10, "Skills table exceeded maximum number of entries.");
     Object_140928A60_7 tLocal13 = {};
     sub_000000014093AD90((void*)"skills", &pLocal1->n11B0, pLocal1->p11C8, tLocal13.n00);
     pLocal1->p11A8 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 0x4CA);
@@ -3874,7 +3868,7 @@ static void DATATBLS_LoadSkills_SkillDescTxt(unsigned char nArg1)
     sub_0000000140949A70(&pLocal1->n1190, sub_000000014093C860(&tLocal14, nArg1, (void*)"skilldesc", aLocal15));
     sub_0000000140947F10(&tLocal14);
 #line 1228 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
-    BC_VERIFY_WITH(sub_000000014039A1B0(&pLocal1->n1190) < (void*)0x7FFF, "dataTable->skillDescTbl.size() < 32767", "\"SkillDesc table exceeded maximum number of entries.\"", sub_00000001409395B0, "SkillDesc table exceeded maximum number of entries.");
+    BC_VERIFY_WITH(((void*)((D2DataTablesStrc*)pLocal1)->tbl1190.size()) < (void*)0x7FFF, "dataTable->skillDescTbl.size() < 32767", "\"SkillDesc table exceeded maximum number of entries.\"", sub_00000001409395B0, "SkillDesc table exceeded maximum number of entries.");
     sub_00000001419DA690((Object_1419DDE00*)(&pLocal1->n2700), (void*)"Skills", (Object_1419DA690*)aLocal12);
     sub_0000000140924FF0(nArg1, (void*)"skillscode", &pLocal1->n138);
     sub_0000000140924FF0(nArg1, (void*)"skilldesccode", &pLocal1->n150);
@@ -3914,13 +3908,13 @@ static void DATATBLS_LoadSkills_SkillDescTxt(unsigned char nArg1)
     pLocal1->n11E8 < 255 || (_wassert(L"dataTable->nMaxSkillsForAnyClass < 0xff", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 0x4F9), 0);
     void* pLocal29 = &pLocal1->n11F0;
     sub_000000014095B9F0((Object_14095B9F0*)pLocal29, (long long)(nLocal17 * pLocal1->n11E8));
-    void* pLocal30 = sub_000000014050A820(&pLocal1->n11D0);
-    void* pLocal31 = sub_0000000140691AA0(&pLocal1->n11D0);
+    void* pLocal30 = ((void*)((D2DataTablesStrc*)pLocal1)->tbl11D0.size());
+    void* pLocal31 = ((void*)((D2DataTablesStrc*)pLocal1)->tbl11D0.begin());
     sub_000000014046CB00(pLocal31, (unsigned long long)pLocal30);
     void* pLocal32 = &pLocal1->n1208;
     sub_000000014095B030(pLocal32, (void*)(long long)nLocal16);
     unsigned long long nLocal33 = 0;
-    for (; (void*)nLocal33 < sub_000000014039A190(&pLocal1->n11B0); ++nLocal33)
+    for (; (void*)nLocal33 < ((void*)((D2DataTablesStrc*)pLocal1)->skillDataTbl.size()); ++nLocal33)
     {
         void* pLocal34 = &pLocal1->n11B0;
         Object_140928A60_13* pLocal35 = (Object_140928A60_13*)&((Vector_1403883C0*)pLocal34)->operator[](nLocal33);
@@ -3941,7 +3935,7 @@ static void DATATBLS_LoadSkills_SkillDescTxt(unsigned char nArg1)
         }
     }
     unsigned long long nLocal42 = 0;
-    for (; (void*)nLocal42 < sub_000000014039A190(&pLocal1->n11B0); ++nLocal42)
+    for (; (void*)nLocal42 < ((void*)((D2DataTablesStrc*)pLocal1)->skillDataTbl.size()); ++nLocal42)
     {
         void* pLocal43 = &pLocal1->n11B0;
         Object_140928A60_17* pLocal44 = (Object_140928A60_17*)&((Vector_1403883C0*)pLocal43)->operator[](nLocal42);
@@ -3966,22 +3960,22 @@ static void DATATBLS_LoadSkills_SkillDescTxt(unsigned char nArg1)
 static void sub_000000014092FA60(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    sub_000000014059C2D0(&pLocal1->n11D0);
-    sub_000000014095CCF0(&pLocal1->n11D0);
-    sub_0000000140956B70(&pLocal1->n11F0);
-    sub_000000014095CBB0(&pLocal1->n11F0);
+    sub_000000014059C2D0((unsigned char*)&pLocal1->tbl11D0);
+    sub_000000014095CCF0((unsigned char*)&pLocal1->tbl11D0);
+    sub_0000000140956B70((Object_140956B70*)((unsigned char*)&pLocal1->tbl11F0));
+    sub_000000014095CBB0((unsigned char*)&pLocal1->tbl11F0);
     pLocal1->n11E8 = 0;
-    sub_0000000140956B70(&pLocal1->n1208);
-    sub_000000014095CBB0(&pLocal1->n1208);
-    sub_00000001404863D0(&pLocal1->n138);
-    sub_000000014095CA70(&pLocal1->n138);
-    sub_00000001404863D0(&pLocal1->n150);
-    sub_000000014095CA70(&pLocal1->n150);
+    sub_0000000140956B70((Object_140956B70*)((unsigned char*)&pLocal1->passiveSkills));
+    sub_000000014095CBB0((unsigned char*)&pLocal1->passiveSkills);
+    sub_00000001404863D0((unsigned char*)&pLocal1->tbl0138);
+    sub_000000014095CA70((unsigned char*)&pLocal1->tbl0138);
+    sub_00000001404863D0((unsigned char*)&pLocal1->tbl0150);
+    sub_000000014095CA70((unsigned char*)&pLocal1->tbl0150);
     sub_0000000140956ED0((unsigned char*)&pLocal1->skillDataTbl);
     sub_000000014095D970((unsigned char*)&pLocal1->skillDataTbl);
     sub_00000001419D8B70(pLocal1->pSkillLink);
-    sub_0000000140956F30(&pLocal1->n1190);
-    sub_000000014095DAB0(&pLocal1->n1190);
+    sub_0000000140956F30((unsigned char*)&pLocal1->tbl1190);
+    sub_000000014095DAB0((unsigned char*)&pLocal1->tbl1190);
     sub_00000001419D8B70(pLocal1->p11A8);
     sub_00000001419D8B70(pLocal1->p26B8);
     sub_00000001419D8B70(pLocal1->p26D8);
@@ -4033,9 +4027,9 @@ static int DATATBLS_LoadDifficultyLevelsTxt(unsigned char nArg1)
         {"end", 0, 0, 0, nullptr}
     };
     Object_14092FC30_1 tLocal2;
-    sub_0000000140949890(&pLocal1->n14F8, sub_000000014093BAF0(&tLocal2, nArg1, (void*)"difficultylevels", aLocal3));
+    sub_0000000140949890((unsigned char*)&pLocal1->difficultyLevels, sub_000000014093BAF0(&tLocal2, nArg1, (void*)"difficultylevels", aLocal3));
     sub_0000000140947BF0(&tLocal2);
-    if (sub_000000014095DDC0(&pLocal1->n14F8) != (void*)3)
+    if (((void*)pLocal1->difficultyLevels.size()) != (void*)3)
     {
         _wassert(L"dataTable->difficultyLevels.size() == NUM_DIFFICULTY_LEVELS", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 0x59D);
         return 0;
@@ -4047,10 +4041,9 @@ void sub_00000001409304F0(unsigned char nArg1, void* pArg2, int nArg3)
 {
     Object_1409304F0* pLocal1 = (Object_1409304F0*)DataTablesGetInstance(nArg1);
     unsigned long long nLocal2 = 0;
-    for (; (void*)nLocal2 < sub_00000001405780A0(&pLocal1->n290); ++nLocal2)
+    for (; (void*)nLocal2 < ((void*)((D2DataTablesStrc*)pLocal1)->statesTbl.size()); ++nLocal2)
     {
-        void* pLocal3 = &pLocal1->n290;
-        Object_1409304F0_1* pLocal4 = (Object_1409304F0_1*)sub_000000014070BFD0(pLocal3, (void*)nLocal2);
+        Object_1409304F0_1* pLocal4 = (Object_1409304F0_1*)((void*)&((D2DataTablesStrc*)pLocal1)->statesTbl[nLocal2]);
         if (pLocal4->a10[nArg3 >> 3] & ((int*)gdwBitMasks)[nArg3 & 7])
         {
             ((int*)pArg2)[(nLocal2 >> 5)] |= ((int*)gdwBitMasks)[(nLocal2 & 31)];
@@ -4064,8 +4057,8 @@ static void* DATATBLS_BuildStateListByFlag(void* pArg1, unsigned char nArg2, int
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg2);
     Object_1409305E0 tLocal2;
     sub_000000014041C2F0(&tLocal2);
-    sub_000000014095B030(&tLocal2, sub_00000001405780A0((unsigned char*)&pLocal1->statesTbl));
-    for (long long nLocal3 = 0; (unsigned long long)nLocal3 < (unsigned long long)sub_00000001405780A0((unsigned char*)&pLocal1->statesTbl); ++nLocal3)
+    sub_000000014095B030(&tLocal2, ((void*)pLocal1->statesTbl.size()));
+    for (long long nLocal3 = 0; (unsigned long long)nLocal3 < (unsigned long long)((void*)pLocal1->statesTbl.size()); ++nLocal3)
     {
         Object_1409305E0_1* pLocal4;
         void* pLocal5;
@@ -4086,12 +4079,11 @@ static void* sub_0000000140930700(void* pArg1, unsigned char nArg2, int nArg3)
     Object_140930700_1* pLocal1 = (Object_140930700_1*)DataTablesGetInstance(nArg2);
     Object_140930700 tLocal2;
     sub_000000014041C2F0(&tLocal2);
-    sub_000000014095B030(&tLocal2, sub_00000001405780A0(&pLocal1->n290));
+    sub_000000014095B030(&tLocal2, ((void*)((D2DataTablesStrc*)pLocal1)->statesTbl.size()));
     unsigned long long nLocal3 = 0;
-    for (; (void*)nLocal3 < sub_00000001405780A0(&pLocal1->n290); ++nLocal3)
+    for (; (void*)nLocal3 < ((void*)((D2DataTablesStrc*)pLocal1)->statesTbl.size()); ++nLocal3)
     {
-        void* pLocal4 = &pLocal1->n290;
-        void* pLocal5 = sub_000000014070BFD0(pLocal4, (void*)nLocal3);
+        void* pLocal5 = ((void*)&((D2DataTablesStrc*)pLocal1)->statesTbl[nLocal3]);
         if ((short)(*(unsigned short*)((char*)pLocal5 + (long long)nArg3)) > 0)
         {
             unsigned short nLocal6 = *(unsigned short*)((char*)&nLocal3 + 0);
@@ -4190,17 +4182,16 @@ void DATATBLS_LoadStatesTxt(unsigned char nArg1)
     sub_0000000140949AD0(&pLocal1->n290, sub_000000014093CB10(&tLocal2, nArg1, (void*)"states", aLocal3));
     sub_0000000140947F30(&tLocal2);
 #line 1598 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
-    BC_VERIFY_WITH(sub_00000001405780A0(&pLocal1->n290) <= (void*)511, "dataTable->statesTbl.size() <= MAX_STATES", "\"Exceeded maximum allowable number of states\"", sub_00000001405581D0, "Exceeded maximum allowable number of states");
+    BC_VERIFY_WITH(((void*)((D2DataTablesStrc*)pLocal1)->statesTbl.size()) <= (void*)511, "dataTable->statesTbl.size() <= MAX_STATES", "\"Exceeded maximum allowable number of states\"", sub_00000001405581D0, "Exceeded maximum allowable number of states");
 #line 1599 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
-    BC_VERIFY_WITH(sub_00000001405780A0(&pLocal1->n290) < (void*)512, "dataTable->statesTbl.size() < MAX_STATE_BLOCKS * 32", "\"Exceeded maximum allowable number of states (block size)\"", sub_00000001403EA500, "Exceeded maximum allowable number of states (block size)");
-    int nLocal4 = sub_0000000140382210((unsigned long long)((void*)((unsigned long long)(&((Object_140930800_2*)sub_00000001405780A0(&pLocal1->n290))->n1F) / 32)));
+    BC_VERIFY_WITH(((void*)((D2DataTablesStrc*)pLocal1)->statesTbl.size()) < (void*)512, "dataTable->statesTbl.size() < MAX_STATE_BLOCKS * 32", "\"Exceeded maximum allowable number of states (block size)\"", sub_00000001403EA500, "Exceeded maximum allowable number of states (block size)");
+    int nLocal4 = sub_0000000140382210((unsigned long long)((void*)((unsigned long long)(&((Object_140930800_2*)((void*)((D2DataTablesStrc*)pLocal1)->statesTbl.size()))->n1F) / 32)));
     void* pLocal5 = &pLocal1->n2B0;
     sub_000000014095BC50(pLocal5, (void*)(long long)(nLocal4 * 43));
     int nLocal6 = 0;
     for (; nLocal6 < 43; ++nLocal6)
     {
-        void* pLocal7 = &pLocal1->n2B0;
-        pLocal1->a2C8[nLocal6] = (long long)sub_0000000140867EE0(pLocal7, (void*)(long long)(nLocal6 * nLocal4));
+        pLocal1->a2C8[nLocal6] = (long long)((void*)&((D2DataTablesStrc*)pLocal1)->tbl02B0[(long long)(nLocal6 * nLocal4)]);
         sub_00000001409304F0(nArg1, (void*)pLocal1->a2C8[nLocal6], nLocal6);
     }
     Object_140930800_3 tLocal8;
@@ -4233,17 +4224,17 @@ void DATATBLS_LoadStatesTxt(unsigned char nArg1)
 void sub_0000000140931E20(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    sub_0000000140956BD0(&pLocal1->n2B0);
-    sub_000000014095CE30(&pLocal1->n2B0);
-    sub_0000000140956B70(&pLocal1->tChargeStates);
+    sub_0000000140956BD0((unsigned char*)&pLocal1->tbl02B0);
+    sub_000000014095CE30((unsigned char*)&pLocal1->tbl02B0);
+    sub_0000000140956B70((Object_140956B70*)(&pLocal1->tChargeStates));
     sub_000000014095CBB0(&pLocal1->tChargeStates);
-    sub_0000000140956B70((unsigned char*)&pLocal1->tCurableStates);
+    sub_0000000140956B70((Object_140956B70*)((unsigned char*)&pLocal1->tCurableStates));
     sub_000000014095CBB0((unsigned char*)&pLocal1->tCurableStates);
-    sub_0000000140956B70(&pLocal1->n450);
+    sub_0000000140956B70((Object_140956B70*)(&pLocal1->n450));
     sub_000000014095CBB0(&pLocal1->n450);
-    sub_0000000140956B70(&pLocal1->tChargeStates_468);
-    sub_000000014095CBB0(&pLocal1->tChargeStates_468);
-    sub_0000000140956B70(&pLocal1->n498);
+    sub_0000000140956B70((Object_140956B70*)((unsigned char*)&pLocal1->tbl0468));
+    sub_000000014095CBB0((unsigned char*)&pLocal1->tbl0468);
+    sub_0000000140956B70((Object_140956B70*)(&pLocal1->n498));
     sub_000000014095CBB0(&pLocal1->n498);
     ((void*(*)(void*, void*))sub_0000000140940C90)((unsigned char*)&pLocal1->ap2C8, (void*)43);
     sub_0000000140956F90((unsigned char*)&pLocal1->statesTbl);
@@ -4370,7 +4361,7 @@ static void DATATBLS_GetItemDebugName(unsigned char nDataFlag, char* szBuffer, i
     D2ItemsTxt* pRecord = DataTables_GetItemsTxt(nDataFlag, nItemId);
     if (pRecord && pRecord->wNameStr != 0x1506)
     {
-        const unsigned short* pName = ((const unsigned short*(*)(unsigned short))StrGetStringById)(pRecord->wNameStr);
+        const unsigned short* pName = ((const unsigned short*)StrGetStringById(pRecord->wNameStr));
         ((void(*)(char*, unsigned long long, const unsigned short*))bcStrCopy)(szBuffer, nLength, pName);
         return;
     }
@@ -4408,13 +4399,13 @@ void sub_0000000140932A80(unsigned char nArg1, void* pArg2, void* pArg3, int nAr
 // 0x0000000140932B30
 static void sub_0000000140932B30(unsigned char nArg1, void** pArg2, char* pArg3, void* pArg4, long long nArg5, void* pArg6, unsigned char nArg7)
 {
-    int nLocal1 = sub_00000001419D8A20(*pArg2);
+    int nLocal1 = sub_00000001419D8A20((Object_1419D8A20*)(*pArg2));
     unsigned int* pLocal2 = (unsigned int*)(&nLocal1);
     long long nLocal3 = (unsigned long long)*pLocal2 * nArg5;
     void** pLocal4 = (void**)(&nLocal3);
     void* pLocal5 = sub_000000014094C140(pArg6, (void*)(unsigned long long)*pLocal2);
     void** pLocal6 = &pLocal5;
-    int nLocal7 = sub_00000001403D26B0((void*)nArg5);
+    int nLocal7 = ((int(*)(void*))sub_00000001403D26B0)((void*)nArg5);
     int nLocal8 = sub_00000001409426F0(*pLocal2);
     void* pLocal9 = *pLocal6;
     void* pLocal10 = *pArg2;
@@ -4425,7 +4416,7 @@ static void sub_0000000140932B30(unsigned char nArg1, void** pArg2, char* pArg3,
         Object_140932B30 tLocal11;
         sub_0000000140485370(&tLocal11, pArg3, (void*)".bin");
         int nLocal12 = sub_00000001409426F0(*pLocal2);
-        int nLocal13 = sub_00000001403D26B0(*pLocal4);
+        int nLocal13 = ((int(*)(void*))sub_00000001403D26B0)(*pLocal4);
         void* pLocal14 = *pLocal6;
         ((void(*)(unsigned char, void*, void*, int, int))sub_0000000140932A80)(nArg1, &tLocal11, pLocal14, nLocal13, nLocal12);
     }
@@ -4488,7 +4479,7 @@ static void sub_0000000140932FC0(unsigned char nArg1, void* pArg2, void* pArg3)
     sub_0000000140925290(nArg1, pArg2, &tLocal1);
     void* pLocal2 = sub_00000001419D8500(&tLocal1);
     void** pLocal3 = &pLocal2;
-    int nLocal4 = sub_00000001419D8A20(*pLocal3);
+    int nLocal4 = sub_00000001419D8A20((Object_1419D8A20*)(*pLocal3));
     int* pLocal5 = &nLocal4;
     int nLocal6 = sub_00000001409426F0(*pLocal5);
     void* pLocal7 = *pLocal3;
@@ -4534,7 +4525,7 @@ void* sub_0000000140937150(Object_140937150* pArg1)
 {
     sub_0000000140345250(pArg1);
     pArg1->p00 = g_0000000145CC58F8;
-    void* pLocal1 = sub_0000000140335550((void*)10016, &pArg1->n10);
+    void* pLocal1 = operator new(10016, &pArg1->n10);
     __stosb((unsigned char*)pLocal1, 0, 10016);
     sub_0000000140946610((Object_140946610*)pLocal1);
     return pArg1;
@@ -5029,7 +5020,7 @@ void sub_000000014093DA50(Object_14093DA50* pArg1, void* pArg2)
 {
     for (; pArg1 != pArg2; pArg1 = (Object_14093DA50*)(&pArg1->n8C))
     {
-        void* pLocal1 = sub_0000000140335550((void*)140, pArg1);
+        void* pLocal1 = operator new(140, pArg1);
         __stosb((unsigned char*)pLocal1, 0, 140);
     }
 }
@@ -5039,7 +5030,7 @@ void sub_000000014093DAC0(Object_14093DAC0* pArg1, void* pArg2)
 {
     for (; pArg1 != pArg2; pArg1 = (Object_14093DAC0*)(&pArg1->n02))
     {
-        void* pLocal1 = sub_0000000140335550((void*)2, pArg1);
+        void* pLocal1 = operator new(2, pArg1);
         __stosb((unsigned char*)pLocal1, 0, 2);
     }
 }
@@ -5049,7 +5040,7 @@ void sub_000000014093DB30(Object_14093DB30* pArg1, void* pArg2)
 {
     for (; pArg1 != pArg2; pArg1 = (Object_14093DB30*)(&pArg1->n04))
     {
-        void* pLocal1 = sub_0000000140335550((void*)4, pArg1);
+        void* pLocal1 = operator new(4, pArg1);
         __stosb((unsigned char*)pLocal1, 0, 4);
     }
 }
@@ -5059,7 +5050,7 @@ void sub_000000014093DBA0(Object_14093DBA0* pArg1, void* pArg2)
 {
     for (; pArg1 != pArg2; pArg1 = (Object_14093DBA0*)(&pArg1->n04))
     {
-        void* pLocal1 = sub_0000000140335550((void*)52, pArg1);
+        void* pLocal1 = operator new(52, pArg1);
         __stosb((unsigned char*)pLocal1, 0, 52);
     }
 }
@@ -5069,7 +5060,7 @@ void sub_000000014093DC10(Object_14093DC10* pArg1, void* pArg2)
 {
     for (; pArg1 != pArg2; pArg1 = (Object_14093DC10*)(&pArg1->n84))
     {
-        void* pLocal1 = sub_0000000140335550((void*)132, pArg1);
+        void* pLocal1 = operator new(132, pArg1);
         __stosb((unsigned char*)pLocal1, 0, 132);
     }
 }
@@ -5079,7 +5070,7 @@ void sub_000000014093DC80(Object_14093DC80* pArg1, void* pArg2)
 {
     for (; pArg1 != pArg2; pArg1 = (Object_14093DC80*)(&pArg1->n24))
     {
-        void* pLocal1 = sub_0000000140335550((void*)36, pArg1);
+        void* pLocal1 = operator new(36, pArg1);
         __stosb((unsigned char*)pLocal1, 0, 36);
     }
 }
@@ -5089,7 +5080,7 @@ void sub_000000014093DCF0(Object_14093DCF0* pArg1, Object_14093DCF0* pArg2)
 {
     for (; pArg1 != pArg2; ++pArg1)
     {
-        void* pLocal1 = sub_0000000140335550((void*)200, pArg1);
+        void* pLocal1 = operator new(200, pArg1);
         __stosb((unsigned char*)pLocal1, 0, 200);
     }
 }
@@ -5099,7 +5090,7 @@ void sub_000000014093DD60(Object_14093DD60* pArg1, void* pArg2)
 {
     for (; pArg1 != pArg2; pArg1 = (Object_14093DD60*)(&pArg1->n24))
     {
-        void* pLocal1 = sub_0000000140335550((void*)0xD0, pArg1);
+        void* pLocal1 = operator new(0xD0, pArg1);
         __stosb((unsigned char*)pLocal1, 0, 0xD0);
     }
 }
@@ -5109,7 +5100,7 @@ void sub_000000014093DDD0(Object_14093DDD0* pArg1, void* pArg2)
 {
     for (; pArg1 != pArg2; pArg1 = (Object_14093DDD0*)(&pArg1->n12C))
     {
-        void* pLocal1 = sub_0000000140335550((void*)0x2EC, pArg1);
+        void* pLocal1 = operator new(0x2EC, pArg1);
         __stosb((unsigned char*)pLocal1, 0, 0x2EC);
     }
 }
@@ -5119,7 +5110,7 @@ void sub_000000014093DE40(Object_14093DE40* pArg1, void* pArg2)
 {
     for (; pArg1 != pArg2; pArg1 = (Object_14093DE40*)(&pArg1->n12C))
     {
-        void* pLocal1 = sub_0000000140335550((void*)300, pArg1);
+        void* pLocal1 = operator new(300, pArg1);
         __stosb((unsigned char*)pLocal1, 0, 300);
     }
 }
@@ -5129,7 +5120,7 @@ void sub_000000014093DEB0(Object_14093DEB0* pArg1, void* pArg2)
 {
     for (; pArg1 != pArg2; pArg1 = (Object_14093DEB0*)(&pArg1->n44))
     {
-        void* pLocal1 = sub_0000000140335550((void*)68, pArg1);
+        void* pLocal1 = operator new(68, pArg1);
         __stosb((unsigned char*)pLocal1, 0, 68);
     }
 }

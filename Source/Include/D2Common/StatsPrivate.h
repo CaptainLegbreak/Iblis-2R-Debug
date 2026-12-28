@@ -3,6 +3,7 @@
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
+#include "D2Common/Inlines.h"
 #include "D2R/Drlg.h"
 #include "D2R/ItemData.h"
 
@@ -20,9 +21,6 @@ struct D2StatListStrc;
 struct D2StatStrc;
 struct D2UnitStrc;
 struct Element_140921520;
-struct Object_1403977E0;
-struct Object_1403B12F0;
-struct Object_140420460;
 struct Object_140914550;
 struct Object_1409148A0;
 struct Object_1409148F0;
@@ -268,20 +266,15 @@ void* sub_0000000140922B20(int** pArg1, int* pArg2, int* pArg3);   // 0x00000001
 int sub_0000000140922BE0(void*** pArg1, void** pArg2, void* pArg3);   // 0x0000000140922BE0
 
 // outside the folder
-void* sub_0000000140335550(void*, void*);   // 0x0000000140335550
 int sub_0000000140340BA0(void*);   // 0x0000000140340BA0
 void* sub_0000000140343850(void*, void*);   // 0x0000000140343850
 void sub_000000014037F3C0(int*, int*, unsigned char);   // 0x000000014037F3C0
 void* sub_00000001403857A0(void*);   // 0x00000001403857A0
 void sub_00000001403871D0(void*);   // 0x00000001403871D0
 void* sub_00000001403963A0(void*);   // 0x00000001403963A0
-void* sub_00000001403977E0(Object_1403977E0*);   // 0x00000001403977E0
 bool sub_00000001403AE2F0(D2AssertSite*, const char*, ...);   // 0x00000001403AE2F0
-void* sub_00000001403B12F0(Object_1403B12F0*);   // 0x00000001403B12F0
-void* sub_0000000140420460(Object_140420460*);   // 0x0000000140420460
 void* sub_0000000140441E50(void*);   // 0x0000000140441E50
 void sub_000000014046CB80(void*);   // 0x000000014046CB80
-int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 bool sub_00000001405831B0(D2AssertSite*, const char*, ...);   // 0x00000001405831B0
 void sub_000000014059C2D0(void*);   // 0x000000014059C2D0
 void* sub_000000014070C780(void*);   // 0x000000014070C780
@@ -348,7 +341,6 @@ void sub_00000001409235C0(void*, void*);   // 0x00000001409235C0
 void sub_00000001409236F0(void*, void*);   // 0x00000001409236F0
 void sub_00000001409239E0(void*, void*);   // 0x00000001409239E0
 void* sub_0000000140923AA0(void*);   // 0x0000000140923AA0
-int DataTablesGetNumStateBlocks(unsigned char);   // 0x00000001409D4040
 void UNITS_SetFlag(UNIT*, int, int);   // 0x00000001409F3AA0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 ACT* UnitGetDrlgAct(UNIT*);   // 0x00000001409F3FA0
@@ -356,7 +348,6 @@ D2StatListExStrc* UNITS_GetStatListEx(UNIT*);   // 0x00000001409F4E40
 void sub_00000001409F4E90(UNIT*, void*);   // 0x00000001409F4E90
 int sub_0000000140A0A6C0(void*, int*);   // 0x0000000140A0A6C0
 void* sub_0000000140A2E750();   // 0x0000000140A2E750
-unsigned char ItemGetBodyLoc(UNIT*);   // 0x0000000140A3F330
 void sub_0000000140A81DE0(UNIT*);   // 0x0000000140A81DE0
 int sub_0000000140B1ACA0(int, int, int, int*, int*, int*);   // 0x0000000140B1ACA0
 void* sub_000000014379ECC0(Object_14379ECC0*, void*, int, int, int, int);   // 0x000000014379ECC0

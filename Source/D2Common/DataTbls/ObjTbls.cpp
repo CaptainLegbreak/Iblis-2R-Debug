@@ -2,6 +2,8 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 28 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include <new>
+#include "D2Common/CmnAccess.h"
 #include "D2Assert.h"
 #include "intrin.h"
 #include "D2Common/DataTblsPrivate.h"
@@ -264,28 +266,26 @@ void* sub_0000000140A82780(unsigned char nArg1, unsigned int nArg2)
 {
     Object_140A82780* pLocal1 = (Object_140A82780*)DataTablesGetInstance(nArg1);
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ObjTbls.cpp"
-    D2_ASSERT_TEXT((void*)(unsigned long long)nArg2 < sub_0000000140A8C910(&pLocal1->n1528), "nIndex < dataTable->objectData.size()");
-    void* pLocal2 = &pLocal1->n1528;
-    return sub_0000000140A89A50(pLocal2, (void*)(unsigned long long)nArg2);
+    D2_ASSERT_TEXT((void*)(unsigned long long)nArg2 < ((void*)((D2DataTablesStrc*)pLocal1)->objectData.size()), "nIndex < dataTable->objectData.size()");
+    return ((void*)&((D2DataTablesStrc*)pLocal1)->objectData[(unsigned long long)nArg2]);
 }
 
 // 0x0000000140A82820
 int sub_0000000140A82820(unsigned char nArg1, unsigned int nArg2)
 {
     Object_140A82820* pLocal1 = (Object_140A82820*)DataTablesGetInstance(nArg1);
-    if ((void*)(unsigned long long)nArg2 >= sub_0000000140A8C8F0(&pLocal1->n1540))
+    if ((void*)(unsigned long long)nArg2 >= ((void*)((D2DataTablesStrc*)pLocal1)->tbl1540.size()))
     {
         return 0;
     }
-    void* pLocal2 = &pLocal1->n1540;
-    return sub_0000000140A899E0(pLocal2, (void*)(unsigned long long)nArg2);
+    return ((int)(long long)&((D2DataTablesStrc*)pLocal1)->tbl1540[(unsigned long long)nArg2]);
 }
 
 // 0x0000000140A82890
 int DataTablesGetNumObjects(unsigned char nArg1)
 {
     Object_140A82890* pLocal1 = (Object_140A82890*)DataTablesGetInstance(nArg1);
-    return ((int(*)(void*))sub_0000000140A8C910)(&pLocal1->n1528);
+    return ((int)((D2DataTablesStrc*)pLocal1)->objectData.size());
 }
 
 // 0x0000000140A828D0
@@ -293,16 +293,15 @@ void* sub_0000000140A828D0(unsigned char nArg1, unsigned int nArg2)
 {
     Object_140A828D0* pLocal1 = (Object_140A828D0*)DataTablesGetInstance(nArg1);
 #line 314 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ObjTbls.cpp"
-    D2_ASSERT_TEXT((void*)(unsigned long long)nArg2 < sub_0000000140A8C930(&pLocal1->n19B0), "nIndex < dataTable->shrineDataTable.size()");
-    void* pLocal2 = &pLocal1->n19B0;
-    return sub_0000000140A89AC0(pLocal2, (void*)(unsigned long long)nArg2);
+    D2_ASSERT_TEXT((void*)(unsigned long long)nArg2 < ((void*)((D2DataTablesStrc*)pLocal1)->shrineDataTable.size()), "nIndex < dataTable->shrineDataTable.size()");
+    return ((void*)&((D2DataTablesStrc*)pLocal1)->shrineDataTable[(unsigned long long)nArg2]);
 }
 
 // 0x0000000140A82970
 int sub_0000000140A82970(unsigned char nArg1)
 {
     Object_140A82970* pLocal1 = (Object_140A82970*)DataTablesGetInstance(nArg1);
-    return sub_00000001403D26B0(sub_0000000140A8C930(&pLocal1->n19B0));
+    return ((int(*)(void*))sub_00000001403D26B0)(((void*)((D2DataTablesStrc*)pLocal1)->shrineDataTable.size()));
 }
 
 // 0x0000000140A829B0
@@ -581,7 +580,7 @@ void* sub_0000000140A87580(void* pArg1, unsigned char nArg2, void* pArg3, void* 
     return pArg1;
     Object_140A87580_2 tLocal5;
     sub_0000000140945B30(&tLocal5);
-    sub_0000000140A8C040(&tLocal5, (void*)((unsigned long long(*)(void*))sub_0000000140A8C910)(&tLocal1));
+    sub_0000000140A8C040(&tLocal5, (void*)sub_0000000140A8C910(&tLocal1));
     Object_140A87580_3 tLocal6 = {};
     unsigned char nLocal7 = tLocal6.n00;
     unsigned char nLocal8 = nLocal7;
@@ -605,7 +604,7 @@ void sub_0000000140A87DB0(Object_140A87DB0* pArg1, void* pArg2)
 {
     for (; pArg1 != pArg2; pArg1 = (Object_140A87DB0*)(&pArg1->n78))
     {
-        void* pLocal1 = sub_0000000140335550((void*)0x168, pArg1);
+        void* pLocal1 = operator new(0x168, pArg1);
         __stosb((unsigned char*)pLocal1, 0, 0x168);
     }
 }

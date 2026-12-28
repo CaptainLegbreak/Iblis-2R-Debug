@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstdlib>
+#include <new>
 #include <intrin.h>
 #include "D2HaltAssert.h"
 #include "D2Common/DrlgPrivate.h"
@@ -331,7 +332,7 @@ void* sub_0000000140B7FCC0(unsigned char nArg1, DRLG_LEVEL* pArg2, int nArg3, in
     Object_140B7FCC0_2* ptOutdoor = (*(Object_140B7FCC0_2 **)&pLocal1->p48);
 #line 145 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutRoom.cpp"
     D2_HALT_ASSERT(ptOutdoor);
-    ptOutdoor->nA8 = sub_00000001403D26B0(pArg8);
+    ptOutdoor->nA8 = ((int(*)(void*))sub_00000001403D26B0)(pArg8);
     ptOutdoor->pB0 = pArg9;
     Object_140B7FCC0_3* pLocal3 = (Object_140B7FCC0_3*)DATATBLS_GetLevelDefRecord(nArg1, pArg2->eLevelId);
     ptOutdoor->nC4 = pLocal3->n38;
@@ -357,7 +358,7 @@ static void sub_0000000140B7FE90(Owner* owner)
 void* sub_0000000140B80270(void* pArg1)
 {
     Object_140B80270* pLocal1 = (Object_140B80270*)sub_0000000141A00430();
-    void* pLocal2 = sub_0000000140335550((void*)208, pLocal1->Slot1(208, 16));
+    void* pLocal2 = operator new(208, pLocal1->Slot1(208, 16));
     __stosb((unsigned char*)pLocal2, 0, 208);
     void* pLocal3 = sub_0000000140B80370(pLocal2);
     return pLocal3;

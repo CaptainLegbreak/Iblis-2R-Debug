@@ -604,8 +604,8 @@ static void DRLGOUTSIEGE_PlaceCliffBorder(unsigned char nArg1, DRLG_LEVEL* pArg2
         }
         if (pLocal2->n0C & 1)
         {
-            int nLocal17 = *(int*)bcMax(&pLocal2->n00, &pLocal3->n00) - (nLocal9 << 2) & 0xFFFFFFFE;
-            int nLocal18 = *(int*)bcMax(&pLocal2->n04, &pLocal3->n04) - (nLocal10 << 2) & 0xFFFFFFFE;
+            int nLocal17 = *(int*)bcMax((int*)(&pLocal2->n00), (int*)(&pLocal3->n00)) - (nLocal9 << 2) & 0xFFFFFFFE;
+            int nLocal18 = *(int*)bcMax((int*)(&pLocal2->n04), (int*)(&pLocal3->n04)) - (nLocal10 << 2) & 0xFFFFFFFE;
             sub_0000000140B815D0((D2DrlgGridStrc*)(&pLocal1->n58), nLocal17, nLocal18, (void*)0x400, 0);
             nLocal17 += nLocal9 * 2;
             nLocal18 += nLocal10 * 2;

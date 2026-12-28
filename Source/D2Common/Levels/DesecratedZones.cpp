@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 152 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include <new>
 #include <intrin.h>
 #include <cstdarg>
 #include "D2Assert.h"
@@ -45,7 +46,7 @@ struct Class_140387C60;
 struct Class_140A243D0;
 struct D2AssertSite;
 struct D2DesecratedZoneStrc;
-struct D2Record1412C6E60Strc;
+struct D2Record1412C6E60Strc_in0F5C0;
 struct D2ZoneIdStrc;
 struct D2ZoneRulesStrc;
 struct Element_140A1C190;
@@ -64,9 +65,6 @@ struct Object_140355D20;
 struct Object_14035E5A0;
 struct Object_1403852F0;
 struct Object_1403852F0_1;
-struct Object_140385380;
-struct Object_1403853E0;
-struct Object_140397860;
 struct Object_1403DC950;
 struct Object_140A0CEC0;
 struct Object_140A0CFA0;
@@ -401,7 +399,7 @@ struct D2DesecratedZoneStrc
 
     ~D2DesecratedZoneStrc();   // 0x0000000140A1B270
 };
-struct D2Record1412C6E60Strc
+struct D2Record1412C6E60Strc_in0F5C0
 {
     char _unk0x00[0x10];
 };
@@ -2332,12 +2330,12 @@ void* DesecrateGetWarnings(void* pArg1)
 // 0x0000000140A0DE30
 int sub_0000000140A0DE30(int nArg1, int nArg2, int nArg3, int nArg4, void* pArg5)
 {
-    int nLocal1 = *(int*)bcMax(&nArg2, &nArg4);
+    int nLocal1 = *(int*)bcMax((int*)(&nArg2), (int*)(&nArg4));
     int nLocal2 = -1;
     if (nArg1 != -1)
     {
         int nLocal3 = nArg1 + nArg3;
-        nLocal2 = *(int*)sub_0000000140502C70(&nLocal3, &nArg4, &pArg5);
+        nLocal2 = *(int*)sub_0000000140502C70((int*)(&nLocal3), (int*)(&nArg4), (int*)(&pArg5));
     }
     bool bLocal4 = nLocal1 > nLocal2;
     int nLocal5 = bLocal4 ? nLocal1 : nLocal2;
@@ -2770,9 +2768,9 @@ static void* sDesecrateGetCurrentZoneBreakStartTime(Object_1403853E0* pArg1, Obj
 // 0x0000000140A0F5C0
 static bool sub_0000000140A0F5C0(void* pArg1, long long nArg2)
 {
-    D2Record1412C6E60Strc tLocal1;
+    D2Record1412C6E60Strc_in0F5C0 tLocal1;
     sDesecrateGetCurrentZoneBreakStartTime((Object_1403853E0*)(&tLocal1), (Object_140A0F500*)pArg1, (void*)nArg2);
-    bool bLocal2 = (unsigned char)sub_0000000140397E90(&tLocal1) && nArg2 >= *(long long*)sub_0000000140A261F0(&tLocal1);
+    bool bLocal2 = (unsigned char)sub_0000000140397E90((D2Record1412C6E60Strc*)(&tLocal1)) && nArg2 >= *(long long*)sub_0000000140A261F0(&tLocal1);
     sub_0000000140386F50(&tLocal1);
     return bLocal2;
 }
@@ -3000,7 +2998,7 @@ void sub_0000000140A11CE0(void* pArg1, void* pArg2, void* pArg3)
 // 0x0000000140A14860
 void* sub_0000000140A14860(void* pArg1, void* pArg2, unsigned char nArg3)
 {
-    void* pLocal1 = sub_0000000140335550((void*)0x3E8, pArg1);
+    void* pLocal1 = operator new(0x3E8, pArg1);
     return sub_0000000140A1AA80(pLocal1, pArg2);
 }
 
@@ -3042,7 +3040,7 @@ void* sub_0000000140A15070(Object_140A15070_1* pArg1, Object_140A15070_1* pArg2,
 {
     for (; pArg1 != pArg2; ++pArg3, ++pArg1)
     {
-        void* pLocal1 = sub_0000000140335550((void*)1000, sub_0000000140A15F10(pArg3));
+        void* pLocal1 = operator new(1000, sub_0000000140A15F10(pArg3));
         sub_0000000140A1AA80(pLocal1, pArg1);
     }
     return pArg3;
@@ -3063,7 +3061,7 @@ void* sub_0000000140A152B0(void* pArg1, void* pArg2, Object_140A152B0* pArg3, un
 {
     for (; sub_0000000140A10700(&pArg1, &pArg2); ++pArg3, sub_0000000140A1C630((Object_140A1C630**)(&pArg1)))
     {
-        void* pLocal1 = sub_0000000140335550((void*)0x6F8, sub_0000000140A15EE0(pArg3));
+        void* pLocal1 = operator new(0x6F8, sub_0000000140A15EE0(pArg3));
         void* pLocal2 = sub_0000000140A1C300(&pArg1);
         sub_0000000140A1A290(pLocal1, pLocal2);
     }
@@ -3085,7 +3083,7 @@ void* sub_0000000140A155E0(void* pArg1, void* pArg2, Object_140A155E0* pArg3, un
 {
     for (; sub_0000000140A108E0(&pArg1, &pArg2); ++pArg3, sub_0000000140A1C720((Object_140A1C720**)(&pArg1)))
     {
-        void* pLocal1 = sub_0000000140335550((void*)1000, sub_0000000140A15F10(pArg3));
+        void* pLocal1 = operator new(1000, sub_0000000140A15F10(pArg3));
         void* pLocal2 = sub_0000000140A1C3A0(&pArg1);
         sub_0000000140A1AA10(pLocal1, pLocal2);
     }
@@ -3107,7 +3105,7 @@ void* sub_0000000140A15950(Object_140A15950_1* pArg1, Object_140A15950_1* pArg2,
 {
     for (; pArg1 != pArg2; ++pArg3, ++pArg1)
     {
-        void* pLocal1 = sub_0000000140335550((void*)0x6F8, sub_0000000140A15EE0(pArg3));
+        void* pLocal1 = operator new(0x6F8, sub_0000000140A15EE0(pArg3));
         void* pLocal2 = sub_0000000140A17990(pArg1);
         sub_0000000140A1A290(pLocal1, pLocal2);
     }
@@ -3119,7 +3117,7 @@ void* sub_0000000140A15C20(Object_140A15C20_1* pArg1, Object_140A15C20_1* pArg2,
 {
     for (; pArg1 != pArg2; ++pArg3, ++pArg1)
     {
-        void* pLocal1 = sub_0000000140335550((void*)1000, sub_0000000140A15F10(pArg3));
+        void* pLocal1 = operator new(1000, sub_0000000140A15F10(pArg3));
         void* pLocal2 = sub_0000000140A179C0(pArg1);
         sub_0000000140A1AA10(pLocal1, pLocal2);
     }
@@ -3131,7 +3129,7 @@ void* sub_0000000140A15D80(Object_140A15D80_1* pArg1, void* pArg2, Object_140A15
 {
     for (; pArg1 != pArg2; pArg3 = (Object_140A15D80*)(&pArg3->n298), pArg1 = (Object_140A15D80_1*)(&pArg1->n298))
     {
-        void* pLocal1 = sub_0000000140335550((void*)664, sub_0000000140A15F30(pArg3));
+        void* pLocal1 = operator new(664, sub_0000000140A15F30(pArg3));
         void* pLocal2 = sub_0000000140A179E0(pArg1);
         sub_0000000140A1AB90((Object_140A1AB90*)pLocal1, (Object_140A1AB90_1*)pLocal2);
     }
@@ -3144,7 +3142,7 @@ void* sub_0000000140A16990(Object_140A16990* pArg1)
     if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
         sub_0000000140A25810(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
     void* pLocal1 = &pArg1->p00[pArg1->n08];
-    void* pLocal2 = sub_0000000140335550((void*)8, pLocal1);
+    void* pLocal2 = operator new(8, pLocal1);
     __stosb((unsigned char*)pLocal2, 0, 8);
     sub_0000000140A1A260(pLocal2);
     ++pArg1->n08;
@@ -3157,7 +3155,7 @@ void* sub_0000000140A16F30(Object_140A16F30* pArg1)
     if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
         sub_0000000140A25E10(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
     Object_140A16F30_1* pLocal1 = &pArg1->p00[pArg1->n08];
-    void* pLocal2 = sub_0000000140335550((void*)664, pLocal1);
+    void* pLocal2 = operator new(664, pLocal1);
     __stosb((unsigned char*)pLocal2, 0, 664);
     sub_0000000140A1AD40((Object_140A1AD40*)pLocal2);
     ++pArg1->n08;
@@ -3170,7 +3168,7 @@ void* sub_0000000140A17020(Object_140A17020* pArg1)
     if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
         sub_0000000140A25ED0(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
     Object_140A17020_1* pLocal1 = &pArg1->p00[pArg1->n08];
-    sub_0000000140A1AEC0_Value* pLocal2 = (sub_0000000140A1AEC0_Value*)sub_0000000140335550((void*)12, pLocal1);
+    sub_0000000140A1AEC0_Value* pLocal2 = (sub_0000000140A1AEC0_Value*)operator new(12, pLocal1);
     __stosb((unsigned char*)pLocal2, 0, 12);
     sub_0000000140A1AEC0(pLocal2);
     ++pArg1->n08;
@@ -3183,7 +3181,7 @@ void* sub_0000000140A17110(Object_140A17110* pArg1, void* pArg2)
     if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
         sub_0000000140A258D0(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
     Object_140A17110_1* pLocal1 = &pArg1->p00[pArg1->n08];
-    void* pLocal2 = sub_0000000140335550((void*)0x6F8, pLocal1);
+    void* pLocal2 = operator new(0x6F8, pLocal1);
     void* pLocal3 = sub_0000000140A17830(pArg2);
     sub_0000000140A1A2C0(pLocal2, pLocal3);
     ++pArg1->n08;
@@ -3196,7 +3194,7 @@ void* sub_0000000140A17200(Object_140A17200* pArg1, void* pArg2)
     if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
         sub_0000000140A25C90(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
     Object_140A17200_1* pLocal1 = &pArg1->p00[pArg1->n08];
-    void* pLocal2 = sub_0000000140335550((void*)1000, pLocal1);
+    void* pLocal2 = operator new(1000, pLocal1);
     void* pLocal3 = sub_0000000140A17840(pArg2);
     sub_0000000140A1AA80(pLocal2, pLocal3);
     ++pArg1->n08;
@@ -3741,7 +3739,7 @@ void sub_0000000140A1D4A0(Object_140A1D4A0_1** pArg1, void* pArg2)
     int nLocal3 = sub_0000000140A1FF30(pArg2, (void*)"minion_behavior");
     int nLocal4 = sub_0000000140A16380(2);
     int nLocal5 = sub_0000000140A16380(0);
-    pLocal1->n18 = *(int*)sub_0000000140502C70(&nLocal3, &nLocal5, &nLocal4);
+    pLocal1->n18 = *(int*)sub_0000000140502C70((int*)(&nLocal3), (int*)(&nLocal5), (int*)(&nLocal4));
     pLocal1->n1C = sub_0000000140A1FF30(pArg2, (void*)"min_minions");
     pLocal1->n20 = sub_0000000140A1FF30(pArg2, (void*)"max_minions");
     if (sub_0000000140A11A80(pArg2, (void*)"minions"))
@@ -3783,7 +3781,7 @@ void sub_0000000140A1DAB0(Object_140A1DAB0_1** pArg1, void* pArg2)
     int nLocal2 = sub_0000000140A1FF30(pArg2, (void*)"behavior");
     int nLocal3 = sub_0000000140A163A0(2);
     int nLocal4 = sub_0000000140A163A0(0);
-    pLocal1->n08 = *(int*)sub_0000000140502C70(&nLocal2, &nLocal4, &nLocal3);
+    pLocal1->n08 = *(int*)sub_0000000140502C70((int*)(&nLocal2), (int*)(&nLocal4), (int*)(&nLocal3));
 }
 
 // 0x0000000140A1DE00
@@ -3868,7 +3866,7 @@ void sub_0000000140A1E470(Object_140A1E470_1** pArg1, void* pArg2)
     int nLocal2 = sub_0000000140A1FF30(pArg2, (void*)"minion_type");
     int nLocal3 = sub_0000000140A16390(2);
     int nLocal4 = sub_0000000140A16390(0);
-    pLocal1->n00 = *(int*)sub_0000000140502C70(&nLocal2, &nLocal4, &nLocal3);
+    pLocal1->n00 = *(int*)sub_0000000140502C70((int*)(&nLocal2), (int*)(&nLocal4), (int*)(&nLocal3));
     pLocal1->n08 = sub_0000000140A1FF30(pArg2, (void*)"monster");
     pLocal1->b04 = sub_0000000140A1FEB0(pArg2, (void*)"always_include");
     pLocal1->n0C = sub_0000000140A1FF30(pArg2, (void*)"chance");

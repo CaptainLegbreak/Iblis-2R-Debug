@@ -4,8 +4,8 @@
 // iblis: std:c++17
 #include <cstdlib>
 #include <cstring>
-#include <intrin.h>
 #include <new>
+#include <intrin.h>
 #include "D2HaltAssert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Assert.h"
@@ -70,9 +70,7 @@ struct Object_14033A3B0;
 struct Object_1403558F0;
 struct Object_140384120;
 struct Object_140384120_1;
-struct Object_1405338E0;
 struct Object_140549BF0;
-struct Object_14054AFB0;
 struct Object_14095E090_1;
 struct Object_1409C3C80;
 struct Object_140A2A9E0_1;
@@ -291,7 +289,6 @@ struct Temp;
 struct TempA;
 struct Vector_140B492A0;
 struct VerifySite;
-struct sub_000000014033A950_Object;
 
 
 typedef void (*Fn_140B3F080)(void*, void*);
@@ -2167,7 +2164,7 @@ void* sub_0000000140B3D720(unsigned char nArg1, DRLG_LEVEL* ptDrlgLevel, int nAr
     Object_140B3D720_1* pLocal1 = (Object_140B3D720_1*)sub_0000000140B46CB0(sub_0000000141A00380());
     pLocal1->p08 = (Object_140B3D720_2*)DATATBLS_GetLvlPrestTxtRecord(nArg1, nArg3);
     pLocal1->n00 = nArg3;
-    pLocal1->n04 = sub_0000000140491100((D2SeedStrc*)pArg5, pLocal1->p08->n3C);
+    pLocal1->n04 = sub_0000000140491100(pArg5, pLocal1->p08->n3C);
     pLocal1->n18 = pArg4->n00;
     pLocal1->n1C = pArg4->n04;
     pLocal1->p90 = sub_00000001403A6350(g_0000000149E92BB8, 5);
@@ -2242,10 +2239,10 @@ void* sub_0000000140B3DA00(unsigned char nArg1, void* pArg2, void* pArg3, void* 
                 tLocal13.n04 = nLocal15;
                 int nLocal19 = 8;
                 int nLocal20 = nLocal11 - nLocal17;
-                tLocal13.n08 = ((Object_140B3DA00_7*)sub_0000000140618580(&nLocal20, &nLocal19))->n00;
+                tLocal13.n08 = ((Object_140B3DA00_7*)sub_0000000140618580((Object_140618580*)(&nLocal20), (Object_140618580_1*)(&nLocal19)))->n00;
                 int nLocal21 = 8;
                 int nLocal22 = nLocal12 - nLocal15;
-                tLocal13.n0C = ((Object_140B3DA00_7*)sub_0000000140618580(&nLocal22, &nLocal21))->n00;
+                tLocal13.n0C = ((Object_140B3DA00_7*)sub_0000000140618580((Object_140618580*)(&nLocal22), (Object_140618580_1*)(&nLocal21)))->n00;
                 void* pLocal23 = GridGetVal((D2DrlgGridStrc*)(&tLocal4), nLocal18, nLocal16);
                 pArg4 = pLocal23;
                 void* pLocal25;
@@ -2458,7 +2455,7 @@ void sub_0000000140B3E890(unsigned char nArg1, Object_140B3E890* pArg2)
     D2_ASSERT_MESSAGE(ptPresetDef, "Level labeled as Preset, but no preset claims the level");
     pArg2->p18 = pLocal1;
     if (ptPresetDef->n3C != 0)
-        pLocal1->n08 = sub_0000000140491100((D2SeedStrc*)(&pArg2->n1E4), ptPresetDef->n3C);
+        pLocal1->n08 = sub_0000000140491100(&pArg2->n1E4, ptPresetDef->n3C);
     else
         pLocal1->n08 = -1;
     DRLG_SetLevelPositionAndSize(nArg1, (DRLG*)(pArg2->p1C8), (Object_1409A8770*)pArg2);
@@ -2677,12 +2674,12 @@ void sub_0000000140B3F3D0(unsigned char nArg1)
     {
         Object_140B3F3D0_3* pLocal7 = (Object_140B3F3D0_3*)pLocal5;
         --pLocal7->n04;
-        if ((void*)(unsigned long long)pLocal7->n04 >= sub_0000000140B4DB90(&pLocal1->n1A70))
+        if ((void*)(unsigned long long)pLocal7->n04 >= ((void*)pLocal1->tbl1A70.size()))
         {
-            void* pLocal8 = &pLocal1->n1A70;
+            void* pLocal8 = (unsigned char*)&pLocal1->tbl1A70;
             ((Object_140B4CBB0_1*)pLocal8)->sub_0000000140B4D910((void*)(unsigned long long)(pLocal7->n04 + 1));
         }
-        void* pLocal9 = &pLocal1->n1A70;
+        void* pLocal9 = (unsigned char*)&pLocal1->tbl1A70;
         void* pLocal10 = &((Vector_140B492A0*)pLocal9)->operator[]((unsigned long long)pLocal7->n04);
         if ((void*)(unsigned long long)pLocal7->n00 >= sub_0000000140B4DBB0(pLocal10))
         {
@@ -2699,10 +2696,9 @@ void sub_0000000140B3F3D0(unsigned char nArg1)
 int sub_0000000140B3F690(unsigned char nArg1, int nArg2, int nArg3)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    if (nArg2 < 0 || (unsigned long long)(long long)nArg2 >= (unsigned long long)sub_0000000140B4DB90(&pLocal1->n1A70))
+    if (nArg2 < 0 || (unsigned long long)(long long)nArg2 >= (unsigned long long)((void*)pLocal1->tbl1A70.size()))
         return -1;
-    void* pLocal2 = &pLocal1->n1A70;
-    void* pLocal3 = sub_0000000140B492A0(pLocal2, (void*)(long long)nArg2);
+    void* pLocal3 = ((void*)&pLocal1->tbl1A70[nArg2]);
     if (nArg3 < 0 || (unsigned long long)(long long)nArg3 >= (unsigned long long)sub_0000000140B4DBB0(pLocal3))
         return -1;
     return *(int*)sub_0000000140B49310(pLocal3, (void*)(long long)nArg3);
@@ -2712,19 +2708,18 @@ int sub_0000000140B3F690(unsigned char nArg1, int nArg2, int nArg3)
 void sub_0000000140B3F760(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    sub_0000000140B4C820(&pLocal1->n1A70);
+    sub_0000000140B4C820((unsigned char*)&pLocal1->tbl1A70);
 }
 
 // 0x0000000140B3F7A0
 int sub_0000000140B3F7A0(unsigned char nArg1, int nArg2)
 {
     Object_140B3F7A0* pLocal1 = (Object_140B3F7A0*)DataTablesGetInstance(nArg1);
-    if (nArg2 < 0 || (void*)(long long)nArg2 >= sub_0000000140B4DB90(&pLocal1->n1A70))
+    if (nArg2 < 0 || (void*)(long long)nArg2 >= ((void*)((D2DataTablesStrc*)pLocal1)->tbl1A70.size()))
     {
         return 0;
     }
-    void* pLocal2 = &pLocal1->n1A70;
-    return (int)(long long)sub_0000000140B492A0(pLocal2, (void*)(long long)nArg2);
+    return (int)(long long)((void*)&((D2DataTablesStrc*)pLocal1)->tbl1A70[nArg2]);
 }
 
 // 0x0000000140B3F820
@@ -2873,7 +2868,7 @@ void sPresetFileLoadGuts(unsigned char nArg1, Object_140B3FCE0_6* ptFile, void* 
         int nLocal17 = 0;
         for (; nLocal17 < nLocal16; ++nLocal17)
         {
-            pLocal15 = (Object_140B3FCE0_7*)((char*)pLocal15 + SStrLen((char const*)pLocal15) + 1);
+            pLocal15 = (Object_140B3FCE0_7*)((char*)pLocal15 + ((unsigned long long(*)(const char*))SStrLen)((char const*)pLocal15) + 1);
         }
     }
     int nLocal18 = (ptFile->n14 + 1) * (ptFile->n18 + 1);
@@ -3404,7 +3399,7 @@ static void DRLGPRESET_AddPresetRiverObjects(unsigned char nArg1, D2PresetRegion
         DRLGPRESET_AddSpawnedObjectPresetUnit(nArg1, pArg2, nLocal2 + 15, nLocal3, 41);
         DRLGPRESET_AddSpawnedObjectPresetUnit(nArg1, pArg2, nLocal2 + 20, nLocal3, 42);
         int nLocal4 = 0;
-        void* pLocal5 = GridGetVal((D2DrlgGridStrc*)pArg4, ((Object_140B41820_1*)bcMax(&nArg3, &nLocal4))->n00, nLocal1);
+        void* pLocal5 = GridGetVal((D2DrlgGridStrc*)pArg4, ((Object_140B41820_1*)bcMax((int*)(&nArg3), (int*)(&nLocal4)))->n00, nLocal1);
         void* pLocal6 = pLocal5;
         unsigned char nLocal7 = (unsigned char)((unsigned long long)((long long)pLocal6 & 0x3F00000) >> 20);
         unsigned char nLocal8 = (unsigned char)((unsigned long long)((long long)pLocal6 & 0xFF00) >> 8);
@@ -3622,10 +3617,10 @@ static void sub_0000000140B42410(D2PresetRegionStrc* pArg1, int nArg2)
     for (int nLocal1 = 0; nLocal1 < nArg2; ++nLocal1)
     {
         Object_140B42410_1* pLocal2 = &pArg1->p80[nLocal1];
-        int nLocal3 = *(int*)sub_0000000140618580(&pLocal2->n00, &pLocal2->n08);
-        int nLocal4 = *(int*)sub_0000000140618580(&pLocal2->n04, &pLocal2->n0C);
-        int nLocal5 = *(int*)bcMax(&pLocal2->n00, &pLocal2->n08);
-        int nLocal6 = *(int*)bcMax(&pLocal2->n04, &pLocal2->n0C);
+        int nLocal3 = *(int*)sub_0000000140618580((Object_140618580*)(&pLocal2->n00), (Object_140618580_1*)(&pLocal2->n08));
+        int nLocal4 = *(int*)sub_0000000140618580((Object_140618580*)(&pLocal2->n04), (Object_140618580_1*)(&pLocal2->n0C));
+        int nLocal5 = *(int*)bcMax((int*)(&pLocal2->n00), (int*)(&pLocal2->n08));
+        int nLocal6 = *(int*)bcMax((int*)(&pLocal2->n04), (int*)(&pLocal2->n0C));
         pLocal2->n00 = nLocal3 + pArg1->nX;
         pLocal2->n04 = nLocal4 + pArg1->nY;
         pLocal2->n08 = nLocal5 - nLocal3 + 1;
@@ -3860,7 +3855,7 @@ static void sub_0000000140B432A0(Object_140B432A0* pArg1, int nArg2, Object_140B
 void* sub_0000000140B46CB0(void* pArg1)
 {
     Object_140B46CB0* pLocal1 = (Object_140B46CB0*)sub_0000000141A00430();
-    Object_140B48DD0* pLocal2 = (Object_140B48DD0*)sub_0000000140335550((void*)152, pLocal1->Slot1(152, 16));
+    Object_140B48DD0* pLocal2 = (Object_140B48DD0*)operator new(152, pLocal1->Slot1(152, 16));
     __stosb((unsigned char*)pLocal2, 0, 152);
     void* pLocal3 = sub_0000000140B48DD0(pLocal2);
     return pLocal3;
@@ -3870,7 +3865,7 @@ void* sub_0000000140B46CB0(void* pArg1)
 void* sub_0000000140B46D40(void* pArg1)
 {
     Object_140B46D40* pLocal1 = (Object_140B46D40*)sub_0000000141A00430();
-    void* pLocal2 = sub_0000000140335550((void*)488, pLocal1->Slot1(488, 16));
+    void* pLocal2 = operator new(488, pLocal1->Slot1(488, 16));
     __stosb((unsigned char*)pLocal2, 0, 488);
     void* pLocal3 = sub_0000000140B48E00((Object_140B48E00*)pLocal2);
     return pLocal3;
@@ -3907,7 +3902,7 @@ void sub_0000000140B47240(Object_140B47240* pArg1, void* pArg2)
 {
     for (; pArg1 != pArg2; pArg1 = (Object_140B47240*)(&pArg1->n270))
     {
-        void* pLocal1 = sub_0000000140335550((void*)624, pArg1);
+        void* pLocal1 = operator new(624, pArg1);
         sub_0000000140B48B60(pLocal1);
     }
 }
@@ -3917,7 +3912,7 @@ void* sub_0000000140B47900(Object_140B47900_1* pArg1, Object_140B47900_1* pArg2,
 {
     for (; pArg1 != pArg2; ++pArg3, ++pArg1)
     {
-        void* pLocal1 = sub_0000000140335550((void*)624, sub_0000000140B47A30(pArg3));
+        void* pLocal1 = operator new(624, sub_0000000140B47A30(pArg3));
         void* pLocal2 = sub_0000000140B47EB0(pArg1);
         sub_0000000140B48B00(pLocal1, pLocal2);
     }

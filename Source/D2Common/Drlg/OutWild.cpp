@@ -343,7 +343,7 @@ static void sub_0000000140B854C0(unsigned char nArg1, Object_140B854C0* pArg2, i
     Object_140B854C0_1* pLocal1 = (Object_140B854C0_1*)pArg2->p18;
     int nLocal2 = pLocal1->n00 & 4;
     int nLocal3 = pLocal1->nB4 - 2;
-    int nLocal4 = sub_0000000140491100((D2SeedStrc*)(&pArg2->n1E4), nLocal3);
+    int nLocal4 = sub_0000000140491100(&pArg2->n1E4, nLocal3);
 #line 203 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutWild.cpp"
     D2_HALT_ASSERT_TEXT(nLocal3 > 0, "nSizeY > 0");
     int nLocal5 = 0;

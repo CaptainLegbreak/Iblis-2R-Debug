@@ -2,7 +2,9 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 19 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include <new>
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 #include "D2Assert.h"
 #include "intrin.h"
 #include "D2Common/DataTblsPrivate.h"
@@ -272,7 +274,7 @@ void sub_0000000140B0CF10(unsigned char nArg1)
     sub_0000000140B0F810(&pLocal1->n1588, sub_0000000140B0EB20(&tLocal2, nArg1, (void*)"inventory", aLocal3));
     sub_0000000140948030(&tLocal2);
 #line 103 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\InvTbls.cpp"
-    D2_ASSERT_TEXT_MESSAGE(sub_0000000140B10860(&pLocal1->n1588) == (void*)30, "dataTable->inventoryInitStats.size() == NUM_INVENTORY_PAGE_STATS * NUM_GAME_RESOLUTIONS", "Mismatched Inventory.txt data and inventory code, there should be 2 rows of inventory stats per inventory page");
+    D2_ASSERT_TEXT_MESSAGE(((void*)((D2DataTablesStrc*)pLocal1)->inventoryInitStats.size()) == (void*)30, "dataTable->inventoryInitStats.size() == NUM_INVENTORY_PAGE_STATS * NUM_GAME_RESOLUTIONS", "Mismatched Inventory.txt data and inventory code, there should be 2 rows of inventory stats per inventory page");
 }
 
 // 0x0000000140B0E130
@@ -328,7 +330,7 @@ void sub_0000000140B0EEC0(Object_140B0EEC0* pArg1, void* pArg2)
 {
     for (; pArg1 != pArg2; pArg1 = (Object_140B0EEC0*)(&pArg1->nF0))
     {
-        void* pLocal1 = sub_0000000140335550((void*)240, pArg1);
+        void* pLocal1 = operator new(240, pArg1);
         __stosb((unsigned char*)pLocal1, 0, 240);
     }
 }

@@ -38,7 +38,10 @@ struct D2PathPointStrc;
 struct D2PlayerDataStrc;
 struct D2SkillListStrc;
 struct D2SkillStrc;
-struct D2SkillsTxt;
+struct D2SkillsTxt_in00A00;
+struct D2SkillsTxt_inF9E00;
+struct D2SkillsTxt_inFA080;
+struct D2SkillsTxt_inFCBF0;
 struct D2StatListExStrc;
 struct D2StatListStrc;
 struct D2StaticPathStrc_inF6E70;
@@ -51,12 +54,7 @@ struct MonsterData;
 struct ObjectData;
 struct Object_1402B3DB0;
 struct Object_140385C00;
-struct Object_140388C40_1;
-struct Object_140388C40_2;
 struct Object_140391BE0;
-struct Object_140508DE0;
-struct Object_140508DE0_1;
-struct Object_140534B10;
 struct Object_1405DFF60;
 struct Object_140914E60;
 struct Object_1409D7940_3;
@@ -325,7 +323,58 @@ struct Object_140A00A00_1
 {
     char _unk0x00[0x6];
 };
-struct D2SkillsTxt
+struct D2SkillsTxt_in00A00
+{
+    char _unk0x00[0x24];
+    unsigned char anFlags[1];               // 0x24
+    char _unk0x25[0xD];
+    char c32;                               // 0x32
+    char _unk0x33[0x1];
+    char n34;                               // 0x34
+    char _unk0x35[0x3];
+    Object_140A00A00_1 a38[1];              // 0x38
+    char _unk0x3E[0x152];
+    int anParams[1];                        // 0x190
+    char _unk0x194[0xB9];
+    unsigned char nSrcDamage;               // 0x24D
+    char _unk0x24E[0x36];
+    unsigned char n284;                     // 0x284
+};
+struct D2SkillsTxt_inF9E00
+{
+    char _unk0x00[0x24];
+    unsigned char anFlags[1];               // 0x24
+    char _unk0x25[0xD];
+    char c32;                               // 0x32
+    char _unk0x33[0x1];
+    char n34;                               // 0x34
+    char _unk0x35[0x3];
+    Object_140A00A00_1 a38[1];              // 0x38
+    char _unk0x3E[0x152];
+    int anParams[1];                        // 0x190
+    char _unk0x194[0xB9];
+    unsigned char nSrcDamage;               // 0x24D
+    char _unk0x24E[0x36];
+    unsigned char n284;                     // 0x284
+};
+struct D2SkillsTxt_inFA080
+{
+    char _unk0x00[0x24];
+    unsigned char anFlags[1];               // 0x24
+    char _unk0x25[0xD];
+    char c32;                               // 0x32
+    char _unk0x33[0x1];
+    char n34;                               // 0x34
+    char _unk0x35[0x3];
+    Object_140A00A00_1 a38[1];              // 0x38
+    char _unk0x3E[0x152];
+    int anParams[1];                        // 0x190
+    char _unk0x194[0xB9];
+    unsigned char nSrcDamage;               // 0x24D
+    char _unk0x24E[0x36];
+    unsigned char n284;                     // 0x284
+};
+struct D2SkillsTxt_inFCBF0
 {
     char _unk0x00[0x24];
     unsigned char anFlags[1];               // 0x24
@@ -3721,7 +3770,7 @@ void UNITS_UpdateFrame(UNIT* pArg1, float fArg2)
     UNITS_SetFlag(pArg1, 0x8000000, nLocal2 >= pLocal1->dwFrameCountPrecise ? 1 : 0);
     int nLocal3 = pLocal1->dwFrameCountPrecise - 1;
     int nLocal4 = 0;
-    pLocal1->nSeqCurrentFramePrecise = *(int*)sub_0000000140502C70(&pLocal1->nSeqCurrentFramePrecise, &nLocal4, &nLocal3);
+    pLocal1->nSeqCurrentFramePrecise = *(int*)sub_0000000140502C70((int*)(&pLocal1->nSeqCurrentFramePrecise), (int*)(&nLocal4), (int*)(&nLocal3));
 }
 
 // 0x00000001409F9880
@@ -3880,7 +3929,7 @@ int UNITS_CanAnimModeUseAttackRate(UNIT* pArg1, int eTOU, int nArg3, int nArg4)
         return 0;
     int nLocal3 = sub_00000001409D54B0(pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp", 0xE08);
     unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
-    D2SkillsTxt* pLocal5 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal4, nLocal3);
+    D2SkillsTxt_inF9E00* pLocal5 = (D2SkillsTxt_inF9E00*)SKILLS_GetSkillsTxtRecord(nLocal4, nLocal3);
     return pLocal5->anFlags[2] & gdwBitMasks[3];
 }
 
@@ -3953,7 +4002,7 @@ int UNITS_IsSeqAnimSpeedModulatedByFCR(UNIT* pArg1, int nArg2, int nArg3)
             if (!pLocal1)
                 break;
             int nLocal2 = sub_00000001409D54B0(pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp", 0xE5B);
-            D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal2);
+            D2SkillsTxt_inFA080* pLocal3 = (D2SkillsTxt_inFA080*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal2);
             if (!pLocal3)
                 break;
             if (pLocal3->c32 == 10)
@@ -4456,7 +4505,7 @@ void sub_00000001409FC080(unsigned char nArg1, Object_1409FC080_1* pArg2)
     tLocal1.f00 = sub_00000001409FBFC0((float)nArg1);
     pArg2->f00 = sub_0000000140420FB0(tLocal1.f00);
     pArg2->f04 = sub_00000001405EF1F0(tLocal1.f00);
-    tLocal1.p04 = sub_0000000140534B10(pArg2);
+    tLocal1.p04 = sub_0000000140534B10((Object_140534B10*)pArg2);
     *(long long*)((char*)pArg2 + 0) = (long long)tLocal1.p04;
 }
 
@@ -4682,7 +4731,7 @@ int UNITS_GetDefense(void* pArg1)
             int nLocal6 = STATLIST_GetStatValue(nLocal2, (D2StatListStrc*)pLocal4, 351, 0);
             if (nLocal5 > 0 && nLocal6 > 0)
             {
-                D2SkillsTxt* pLocal7 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal2, nLocal5);
+                D2SkillsTxt_inFCBF0* pLocal7 = (D2SkillsTxt_inFCBF0*)((const D2SkillsTxt_inFCBF0*)SKILLS_GetSkillsTxtRecord(nLocal2, nLocal5));
                 if (pLocal7)
                 {
                     void* pLocal8 = 0;
@@ -6018,7 +6067,7 @@ static bool sub_0000000140A00A00(void* pArg1, unsigned char nArg2, void* pArg3, 
             {
                 return false;
             }
-            D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pLocal2);
+            D2SkillsTxt_in00A00* pLocal3 = (D2SkillsTxt_in00A00*)SKILLS_GetSkillsTxtRecordFromSkill(pLocal2);
             if (!pLocal3)
             {
                 return false;
@@ -6135,7 +6184,7 @@ void* sub_0000000140A04590(Object_140A04590* pArg1)
 void* sub_0000000140A04780(void* pArg1)
 {
     Object_140A04780* pLocal1 = (Object_140A04780*)sub_0000000141A00430();
-    void* pLocal2 = sub_0000000140335550((void*)40, pLocal1->Slot1(40, 16));
+    void* pLocal2 = operator new(40, pLocal1->Slot1(40, 16));
     __stosb((unsigned char*)pLocal2, 0, 40);
     void* pLocal3 = pLocal2;
     return pLocal3;
@@ -6145,7 +6194,7 @@ void* sub_0000000140A04780(void* pArg1)
 void* D2PlayerDataStrc_Alloc(void* pArg1)
 {
     Object_140A04810_1* pLocal2 = (Object_140A04810_1*)((IAllocator*)sub_0000000141A00430());
-    void* pLocal4 = sub_0000000140335550((void*)640, ((void* (*)(void*, int, int))pLocal2->p00->p08)(pLocal2, 640, 16));
+    void* pLocal4 = operator new(640, ((void* (*)(void*, int, int))pLocal2->p00->p08)(pLocal2, 640, 16));
     __stosb((unsigned char*)pLocal4, 0, 640);
     void* pLocal1 = sub_0000000140A05080((Object_140A05080*)pLocal4);
     return pLocal1;
@@ -6154,7 +6203,7 @@ void* D2PlayerDataStrc_Alloc(void* pArg1)
 // 0x0000000140A048A0
 void* sub_0000000140A048A0(void* pArg1)
 {
-    void* pLocal1 = sub_0000000140335550((void*)176, pArg1);
+    void* pLocal1 = operator new(176, pArg1);
     __stosb((unsigned char*)pLocal1, 0, 176);
     return sub_0000000140A05000((Object_140A05000*)pLocal1);
 }
@@ -6162,7 +6211,7 @@ void* sub_0000000140A048A0(void* pArg1)
 // 0x0000000140A048F0
 void D2UnitStrc_Alloc(void* pArg1)
 {
-    void* pLocal1 = sub_0000000140335550((void*)448, pArg1);
+    void* pLocal1 = operator new(448, pArg1);
     __stosb((unsigned char*)pLocal1, 0, 448);
     sub_0000000140A05100((Object_140A05100*)pLocal1);
 }

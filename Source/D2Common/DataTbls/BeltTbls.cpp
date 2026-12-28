@@ -2,8 +2,10 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 17 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include <new>
 #include <intrin.h>
 #include <cstring>
+#include "D2Common/CmnAccess.h"
 #include "D2Assert.h"
 #include "D2Common/DataTblsPrivate.h"
 
@@ -266,7 +268,7 @@ void sub_0000000140B10AE0(unsigned char nArg1)
     sub_0000000140B134C0(&pLocal1->n1558, sub_0000000140B127D0(&tLocal2, nArg1, (void*)"belts", aLocal3));
     sub_0000000140947F50(&tLocal2);
 #line 63 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\BeltTbls.cpp"
-    D2_ASSERT_TEXT((unsigned long long)sub_0000000140B14510(&pLocal1->n1558) / 2 == 7, "dataTable->beltInitStats.size() / NUM_GAME_RESOLUTIONS == NUM_BELT_STATS");
+    D2_ASSERT_TEXT((unsigned long long)((void*)((D2DataTablesStrc*)pLocal1)->beltInitStats.size()) / 2 == 7, "dataTable->beltInitStats.size() / NUM_GAME_RESOLUTIONS == NUM_BELT_STATS");
 }
 
 // 0x0000000140B11D80
@@ -315,7 +317,7 @@ void sub_0000000140B12B70(Object_140B12B70* pArg1, Object_140B12B70* pArg2)
 {
     for (; pArg1 != pArg2; ++pArg1)
     {
-        void* pLocal1 = sub_0000000140335550((void*)288, pArg1);
+        void* pLocal1 = operator new(288, pArg1);
         __stosb((unsigned char*)pLocal1, 0, 288);
     }
 }

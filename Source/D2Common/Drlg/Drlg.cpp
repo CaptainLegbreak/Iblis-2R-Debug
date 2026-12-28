@@ -9,6 +9,7 @@
 #include "D2Common/CmnRand.h"
 #include "D2Assert.h"
 #include "intrin.h"
+#include "D2Common/CmnAccess.h"
 #include "D2Common/DrlgPrivate.h"
 
 #define BC_VERIFY(expr) \
@@ -35,7 +36,6 @@
 
 struct IAllocator;
 struct Interface_1409A9C80;
-struct Object_140335480;
 struct Object_14090E210;
 struct Object_1409A5BA0;
 struct Object_1409A5C40;
@@ -1652,7 +1652,7 @@ int* sub_00000001409A9CD0(const char* szName, unsigned long long nCount)
 // 0x00000001409A9D80
 void sub_00000001409A9D80(void* pArg1)
 {
-    void* pLocal1 = sub_0000000140335550((void*)0x8A0, pArg1);
+    void* pLocal1 = operator new(0x8A0, pArg1);
     __stosb((unsigned char*)pLocal1, 0, 0x8A0);
     sub_00000001409AA710((Object_1409AA710*)pLocal1);
 }
@@ -1774,7 +1774,7 @@ void sub_00000001409AB950(Object_1409AB950* pArg1, ...)
 // 0x00000001409ABEB0
 void* DataTablesGetNumActs(unsigned char nArg1)
 {
-    return sub_000000014054C340(&((Object_1409ABEB0*)DataTablesGetInstance(nArg1))->n100);
+    return ((void*)((D2DataTablesStrc*)DataTablesGetInstance(nArg1))->tbl0100.size());
 }
 
 // Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x00000001409ABBC0

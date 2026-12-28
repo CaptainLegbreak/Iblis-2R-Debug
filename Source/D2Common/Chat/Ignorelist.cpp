@@ -5,6 +5,7 @@
 #include <cstdio>
 #include <cstring>
 #include <intrin.h>
+#include <new>
 #include "D2Assert.h"
 #include "intrin.h"
 #include "D2Common/ChatPrivate.h"
@@ -772,7 +773,7 @@ unsigned char sub_00000001408FFD50(Object_1408FFD50_1* pArg1, void* pArg2)
     if (pArg1->pE0)
     {
         void* pLocal3 = pArg1->pE0;
-        unsigned long long nLocal4 = SStrLen((char const*)(&tLocal2));
+        unsigned long long nLocal4 = ((unsigned long long(*)(const char*))SStrLen)((char const*)(&tLocal2));
         fwrite(&tLocal2, nLocal4, 1, (FILE*)pLocal3);
         nLocal1 = !fclose((FILE*)pArg1->pE0);
     }
@@ -792,7 +793,7 @@ void sub_00000001408FFEC0(Object_1408FFEC0* pArg1)
     while (sub_0000000143AD8C50(aLocal2, 256, pLocal1))
     {
         unsigned long long nLocal3 = 0;
-        for (; nLocal3 < SStrLen((char const*)aLocal2); ++nLocal3)
+        for (; nLocal3 < ((unsigned long long(*)(const char*))SStrLen)((char const*)aLocal2); ++nLocal3)
         {
             if ((char)aLocal2[nLocal3] == 13 || (char)aLocal2[nLocal3] == 10)
             {
@@ -1604,7 +1605,7 @@ void sub_0000000140904D90(Object_140904D90* pArg1, unsigned int nArg2)
         nLocal2 = 0;
         for (; nLocal2 < nLocal6; ++nLocal2)
         {
-            void* pLocal7 = sub_0000000140335550((void*)24, &pArg1->p08[(unsigned long long)nLocal2]);
+            void* pLocal7 = operator new(24, &pArg1->p08[(unsigned long long)nLocal2]);
             sub_00000001409015F0(pLocal7, &pLocal1[(unsigned long long)nLocal2]);
             Object_140904D90_1* pLocal8 = &pLocal1[(unsigned long long)nLocal2];
             sub_0000000140902330(pLocal8, 0);
@@ -1636,7 +1637,7 @@ void sub_0000000140905510(Object_140905510* pArg1, unsigned int nArg2)
         sub_0000000140905330((Object_140905330*)pArg1, nArg2 - pArg1->n00, 1);
         for (unsigned int nLocal1 = pArg1->n00; nLocal1 < nArg2; ++nLocal1)
         {
-            void* pLocal2 = sub_0000000140335550((void*)24, &pArg1->p08[(unsigned long long)nLocal1]);
+            void* pLocal2 = operator new(24, &pArg1->p08[(unsigned long long)nLocal1]);
             sub_0000000140901620(pLocal2);
         }
     }

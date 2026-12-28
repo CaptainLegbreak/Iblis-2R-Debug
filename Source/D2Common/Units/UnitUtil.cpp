@@ -12,7 +12,6 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2DynamicPathStrc;
-struct Object_1405DE0D0_1;
 struct Object_1409A1EA0;
 struct Object_1409A1EA0_1;
 struct Object_1409A1EA0_2;

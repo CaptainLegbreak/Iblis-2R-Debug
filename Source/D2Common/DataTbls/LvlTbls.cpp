@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
+#include <new>
 #include <intrin.h>
 #include <stdarg.h>
 #include "D2Assert.h"
@@ -57,7 +58,6 @@ struct Handle_14052F3F0;
 struct IAllocator_415AEB00;
 struct JobSystem_141974FF0;
 struct Object_1403558F0;
-struct Object_140397890_1;
 struct Object_1409AF180;
 struct Object_1409AF270;
 struct Object_1409AF320;
@@ -1952,8 +1952,7 @@ TerrorZoneLevelGroupTxt const* sub_00000001409AF0D0(unsigned char ver, int eLeve
     D2_ASSERT(eLevelGroup > 0 && eLevelGroup < DataTablesGetNumLevelGroups(ver));
     if (eLevelGroup <= 0 || eLevelGroup >= DataTablesGetNumLevelGroups(ver))
         return nullptr;
-    void* pLocal2 = &pLocal1->n1480;
-    return (TerrorZoneLevelGroupTxt const*)sub_00000001409C4F30(pLocal2, (void*)(long long)eLevelGroup);
+    return (TerrorZoneLevelGroupTxt const*)((void*)&pLocal1->tbl1480[eLevelGroup]);
 }
 
 // 0x00000001409AF180
@@ -1966,15 +1965,14 @@ void* DATATBLS_GetLevelsTxtRecord(unsigned char nArg1, int nArg2)
     {
         return 0;
     }
-    void* pLocal2 = &pLocal1->n1460;
-    return sub_00000001409C4EC0(pLocal2, (void*)(long long)nArg2);
+    return ((void*)&((D2DataTablesStrc*)pLocal1)->levelDataTbl[nArg2]);
 }
 
 // 0x00000001409AF230
 void* sub_00000001409AF230(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    return sub_000000014039A150(&pLocal1->n1460);
+    return ((void*)pLocal1->levelDataTbl.size());
 }
 
 // 0x00000001409AF270
@@ -1985,8 +1983,7 @@ unsigned char sub_00000001409AF270(unsigned char ver, int eLevelId)
     D2_ASSERT(eLevelId > 0 && eLevelId < DataTablesGetNumLevels(ver));
     if (eLevelId <= 0 || eLevelId >= DataTablesGetNumLevels(ver))
         return 0;
-    void* pLocal2 = &pLocal1->n1460;
-    return ((Object_1409AF270*)sub_00000001409C4EC0(pLocal2, (void*)(long long)eLevelId))->n0F;
+    return ((Object_1409AF270*)((void*)&pLocal1->levelDataTbl[eLevelId]))->n0F;
 }
 
 // 0x00000001409AF320
@@ -1997,8 +1994,7 @@ unsigned char sub_00000001409AF320(unsigned char ver, int eLevelId)
     D2_ASSERT(eLevelId > 0 && eLevelId < DataTablesGetNumLevels(ver));
     if (eLevelId <= 0 || eLevelId >= DataTablesGetNumLevels(ver))
         return 0;
-    void* pLocal2 = &pLocal1->n1460;
-    return ((Object_1409AF320*)sub_00000001409C4EC0(pLocal2, (void*)(long long)eLevelId))->n11;
+    return ((Object_1409AF320*)((void*)&pLocal1->levelDataTbl[eLevelId]))->n11;
 }
 
 // 0x00000001409AF3D0
@@ -2009,8 +2005,7 @@ unsigned char sub_00000001409AF3D0(unsigned char ver, int eLevelId)
     D2_ASSERT(eLevelId > 0 && eLevelId < DataTablesGetNumLevels(ver));
     if (eLevelId <= 0 || eLevelId >= DataTablesGetNumLevels(ver))
         return 0;
-    void* pLocal2 = &pLocal1->n1460;
-    return ((Object_1409AF3D0*)sub_00000001409C4EC0(pLocal2, (void*)(long long)eLevelId))->n10;
+    return ((Object_1409AF3D0*)((void*)&pLocal1->levelDataTbl[eLevelId]))->n10;
 }
 
 // 0x00000001409AF480
@@ -2086,7 +2081,7 @@ void* DATATBLS_GetLevelDefRecord(unsigned char ver, int eLevelId)
     D2_ASSERT(eLevelId >= 0 && eLevelId < DataTablesGetNumLevels(ver));
     if (eLevelId < 0 || eLevelId >= DataTablesGetNumLevels(ver))
         return nullptr;
-    void* pLocal2 = &pLocal1->n14A0;
+    void* pLocal2 = (unsigned char*)&pLocal1->tbl14A0;
     return sub_00000001409C4D70((Object_1409C4D70*)pLocal2, eLevelId);
 }
 
@@ -2103,11 +2098,10 @@ void* DATATBLS_GetLvlPrestTxtRecord(unsigned char nArg1, int nArg2)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 730 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
-    D2_ASSERT_TEXT(nArg2 >= 0 && (unsigned long long)(long long)nArg2 < (unsigned long long)sub_00000001404E9990(&pLocal1->n14B8), "ePresetDef >= 0 && size_t(ePresetDef) < dataTable->drlgPresetDefs.size()");
-    if (nArg2 < 0 || (unsigned long long)(long long)nArg2 >= (unsigned long long)sub_00000001404E9990(&pLocal1->n14B8))
+    D2_ASSERT_TEXT(nArg2 >= 0 && (unsigned long long)(long long)nArg2 < (unsigned long long)((void*)pLocal1->drlgPresetDefs.size()), "ePresetDef >= 0 && size_t(ePresetDef) < dataTable->drlgPresetDefs.size()");
+    if (nArg2 < 0 || (unsigned long long)(long long)nArg2 >= (unsigned long long)((void*)pLocal1->drlgPresetDefs.size()))
         return nullptr;
-    void* pLocal2 = &pLocal1->n14B8;
-    return sub_00000001409C4E50(pLocal2, (void*)(long long)nArg2);
+    return ((void*)&pLocal1->drlgPresetDefs[nArg2]);
 }
 
 // 0x00000001409AFA00
@@ -2117,10 +2111,10 @@ void* sub_00000001409AFA00(unsigned char nArg1, int nArg2)
     int nLocal2;
     int nLocal3 = *(int*)sub_00000001409C25E0(&nLocal2, &nArg2);
     int nLocal4 = nLocal3;
-    void* pLocal5 = sub_00000001409CCAB0((Object_1409CCAB0_1*)(&pLocal1->n14B8));
-    void* pLocal6 = sub_00000001409CC1E0(&pLocal1->n14B8);
+    void* pLocal5 = sub_00000001409CCAB0((Object_1409CCAB0_1*)((unsigned char*)&pLocal1->drlgPresetDefs));
+    void* pLocal6 = ((void*)pLocal1->drlgPresetDefs.begin());
     void* pLocal7 = sub_00000001409C0A30((Object_1409C0A30*)pLocal6, pLocal5, nLocal4);
-    return pLocal7 == sub_00000001409CCAB0((Object_1409CCAB0_1*)(&pLocal1->n14B8)) ? nullptr : pLocal7;
+    return pLocal7 == sub_00000001409CCAB0((Object_1409CCAB0_1*)((unsigned char*)&pLocal1->drlgPresetDefs)) ? nullptr : pLocal7;
 }
 
 // 0x00000001409AFAC0
@@ -2128,16 +2122,16 @@ void* sub_00000001409AFAC0(unsigned char nArg1, int nArg2, unsigned char nArg3)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 808 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
-    D2_ASSERT_TEXT(!sub_00000001409CC9A0(&pLocal1->n1890), "!dataTable->warpDefs.empty()");
+    D2_ASSERT_TEXT(!sub_00000001409CC9A0((unsigned char*)&pLocal1->tbl1890), "!dataTable->warpDefs.empty()");
     Object_1409AFAC0 tLocal2;
     void* pLocal3 = *(void**)sub_00000001409C27C0(&tLocal2, &nArg2, &nArg3);
     void* pLocal4 = pLocal3;
-    void* pLocal5 = sub_00000001409CCB60(&pLocal1->n1890);
-    void* pLocal6 = sub_00000001409CC260(&pLocal1->n1890);
+    void* pLocal5 = sub_00000001409CCB60((unsigned char*)&pLocal1->tbl1890);
+    void* pLocal6 = ((void*)pLocal1->tbl1890.data());
     void* pLocal7 = sub_00000001409C0AA0((Object_1409C0AA0*)pLocal6, pLocal5, pLocal4);
 #line 817 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
-    D2_ASSERT_TEXT_MESSAGE(pLocal7 != sub_00000001409CCB60(&pLocal1->n1890), "i != dataTable->warpDefs.end()", "Error in DRLG related to stairs that connect levels");
-    return pLocal7 == sub_00000001409CCB60(&pLocal1->n1890) ? nullptr : pLocal7;
+    D2_ASSERT_TEXT_MESSAGE(pLocal7 != sub_00000001409CCB60((unsigned char*)&pLocal1->tbl1890), "i != dataTable->warpDefs.end()", "Error in DRLG related to stairs that connect levels");
+    return pLocal7 == sub_00000001409CCB60((unsigned char*)&pLocal1->tbl1890) ? nullptr : pLocal7;
 }
 
 // 0x00000001409AFC20
@@ -2147,11 +2141,11 @@ void* sub_00000001409AFC20(unsigned char nArg1, int nArg2)
     int nLocal2;
     int nLocal3 = *(int*)sub_00000001409C2580(&nLocal2, &nArg2);
     int nLocal4 = nLocal3;
-    void* pLocal5 = sub_00000001409CCA90(&pLocal1->n18C0);
-    void* pLocal6 = sub_00000001409CC1C0(&pLocal1->n18C0);
+    void* pLocal5 = sub_00000001409CCA90((unsigned char*)&pLocal1->tbl18C0);
+    void* pLocal6 = ((void*)pLocal1->tbl18C0.data());
     void* pLocal7 = sub_00000001409C09C0((D2SubstTxt*)pLocal6, pLocal5, nLocal4);
 #line 864 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
-    D2_ASSERT_TEXT(pLocal7 != sub_00000001409CCA90(&pLocal1->n18C0), "i != dataTable->mazeDefs.end()");
+    D2_ASSERT_TEXT(pLocal7 != sub_00000001409CCA90((unsigned char*)&pLocal1->tbl18C0), "i != dataTable->mazeDefs.end()");
     return pLocal7;
 }
 
@@ -2161,16 +2155,14 @@ void* sub_00000001409AFD00(unsigned char nArg1, int nType)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 981 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
     D2_ASSERT(nType >= 0);
-    void* pLocal2 = &pLocal1->n18D8;
-    void* pLocal3 = &pLocal1->n18F0;
-    return sub_00000001409C4FA0(pLocal2, *(void**)sub_00000001409C5080(pLocal3, (void*)(long long)nType));
+    return ((void*)&pLocal1->tbl18D8[*(unsigned long long*)((void*)&pLocal1->tbl18F0[nType])]);
 }
 
 // 0x00000001409AFDA0
 void* sub_00000001409AFDA0(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    return (Object_1409AFDA0*)sub_00000001409CC7A0(&pLocal1->n18D8) + (long long)sub_00000001409D12B0(&pLocal1->n18D8);
+    return (Object_1409AFDA0*)((void*)pLocal1->tbl18D8.data()) + (long long)((void*)pLocal1->tbl18D8.size());
 }
 
 // 0x00000001409AFE00
@@ -2188,9 +2180,9 @@ void sub_00000001409AFE00(unsigned char nArg1)
     };
     pLocal1->p1498 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp", 48);
     Object_1409AFE00_1 tLocal2;
-    sub_00000001409C4B00(&pLocal1->n1480, sub_00000001409BC660(&tLocal2, nArg1, (void*)"LevelGroups", aLocal3));
+    sub_00000001409C4B00((unsigned char*)&pLocal1->tbl1480, sub_00000001409BC660(&tLocal2, nArg1, (void*)"LevelGroups", aLocal3));
     sub_0000000140947D30(&tLocal2);
-    void* pLocal4 = &pLocal1->n1480;
+    void* pLocal4 = (unsigned char*)&pLocal1->tbl1480;
     Object_1409AFE00_2* pLocal5 = (Object_1409AFE00_2*)sub_00000001409CC200(pLocal4);
     void* pLocal6 = sub_00000001409CCAE0(pLocal4);
     for (; pLocal5 != pLocal6; pLocal5 = (Object_1409AFE00_2*)(&pLocal5->n18))
@@ -2215,8 +2207,8 @@ void sub_00000001409AFE00(unsigned char nArg1)
 void sub_00000001409B0140(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    sub_00000001409CC520(&pLocal1->n1480);
-    sub_00000001409D0A70(&pLocal1->n1480);
+    sub_00000001409CC520((unsigned char*)&pLocal1->tbl1480);
+    sub_00000001409D0A70((unsigned char*)&pLocal1->tbl1480);
     sub_00000001419D8B70(pLocal1->p1498);
 }
 
@@ -2376,7 +2368,7 @@ void sub_00000001409B01A0(unsigned char nArg1)
     sub_00000001409C4AA0(&pLocal1->n1460, sub_00000001409BC3B0(&tLocal2, nArg1, (void*)"Levels", aLocal3));
     sub_0000000140947D10(&tLocal2);
 #line 253 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
-    D2_ASSERT_TEXT(sub_000000014039A150(&pLocal1->n1460) < (void*)0x400, "dataTable->levelDataTbl.size() < MAX_LEVEL_ID");
+    D2_ASSERT_TEXT(((void*)((D2DataTablesStrc*)pLocal1)->levelDataTbl.size()) < (void*)0x400, "dataTable->levelDataTbl.size() < MAX_LEVEL_ID");
     void* pLocal4 = &pLocal1->n1460;
     Object_1409B01A0_2* pLocal5 = (Object_1409B01A0_2*)sub_0000000140396420(pLocal4);
     void* pLocal6 = sub_0000000140397890((Object_140397890_1*)pLocal4);
@@ -2389,19 +2381,19 @@ void sub_00000001409B01A0(unsigned char nArg1)
         void* pLocal11 = sub_00000001409C07F0((Object_1409C07F0*)(&pLocal7->n3E));
         void* pLocal12 = sub_00000001409C0460(&pLocal7->n3E);
         void* pLocal13 = sub_00000001409C0950((short*)pLocal12, (short*)pLocal11, nLocal10);
-        pLocal7->n3B = (unsigned char)sub_00000001403EBAD0((long long)sub_000000014041B590(sub_00000001409C0460(&pLocal7->n3E), pLocal13));
+        pLocal7->n3B = (unsigned char)((bool(*)(long long))sub_00000001403EBAD0)((long long)sub_000000014041B590(sub_00000001409C0460(&pLocal7->n3E), pLocal13));
         unsigned char nLocal14 = tLocal9.n00;
         unsigned char nLocal15 = nLocal14;
         void* pLocal16 = sub_00000001409C07F0((Object_1409C07F0*)(&pLocal7->n70));
         void* pLocal17 = sub_00000001409C0460(&pLocal7->n70);
         pLocal13 = sub_00000001409C0950((short*)pLocal17, (short*)pLocal16, nLocal15);
-        pLocal7->n3C = (unsigned char)sub_00000001403EBAD0((long long)sub_000000014041B590(sub_00000001409C0460(&pLocal7->n70), pLocal13));
+        pLocal7->n3C = (unsigned char)((bool(*)(long long))sub_00000001403EBAD0)((long long)sub_000000014041B590(sub_00000001409C0460(&pLocal7->n70), pLocal13));
         unsigned char nLocal18 = tLocal9.n00;
         unsigned char nLocal19 = nLocal18;
         void* pLocal20 = sub_00000001409C07F0((Object_1409C07F0*)(&pLocal7->nA2));
         void* pLocal21 = sub_00000001409C0460(&pLocal7->nA2);
         pLocal13 = sub_00000001409C0950((short*)pLocal21, (short*)pLocal20, nLocal19);
-        pLocal7->n3D = (unsigned char)sub_00000001403EBAD0((long long)sub_000000014041B590(sub_00000001409C0460(&pLocal7->nA2), pLocal13));
+        pLocal7->n3D = (unsigned char)((bool(*)(long long))sub_00000001403EBAD0)((long long)sub_000000014041B590(sub_00000001409C0460(&pLocal7->nA2), pLocal13));
         if (pLocal7->n08 > 0 && pLocal7->n08 < DataTablesGetNumLevelGroups(nArg1))
         {
             Object_1409B01A0_5* pLocal22 = (Object_1409B01A0_5*)sub_00000001409AF0D0(nArg1, pLocal7->n08);
@@ -2418,8 +2410,8 @@ void sub_00000001409B01A0(unsigned char nArg1)
 void sub_00000001409B29C0(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    sub_00000001409CC4C0(&pLocal1->n1460);
-    sub_00000001409D0930(&pLocal1->n1460);
+    sub_00000001409CC4C0((unsigned char*)&pLocal1->levelDataTbl);
+    sub_00000001409D0930((unsigned char*)&pLocal1->levelDataTbl);
     sub_00000001419D8B70(pLocal1->p1478);
 }
 
@@ -2474,19 +2466,19 @@ void DATATBLS_LoadLevelDefsBin(unsigned char nArg1)
     };
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     Object_1409B2A20_1 tLocal2;
-    sub_00000001409C4920(&pLocal1->n14A0, sub_00000001409BB960(&tLocal2, nArg1, (void*)"Levels", aLocal3, (void*)"leveldefs", (void*)"leveldefs"));
+    sub_00000001409C4920((unsigned char*)&pLocal1->tbl14A0, sub_00000001409BB960(&tLocal2, nArg1, (void*)"Levels", aLocal3, (void*)"leveldefs", (void*)"leveldefs"));
     sub_0000000140947C10(&tLocal2);
-    sub_00000001409B62D0(nArg1, (Object_1409B62D0*)sub_00000001409CC6C0(&pLocal1->n14A0));
+    sub_00000001409B62D0(nArg1, (Object_1409B62D0*)((void*)pLocal1->tbl14A0.data()));
 }
 
 // 0x00000001409B3510
 void sub_00000001409B3510(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    sub_00000001409CC340(&pLocal1->n14A0);
-    sub_00000001409D0430(&pLocal1->n14A0);
-    sub_0000000140396740(&pLocal1->n18A8);
-    sub_00000001409D0F70(&pLocal1->n18A8);
+    sub_00000001409CC340((unsigned char*)&pLocal1->tbl14A0);
+    sub_00000001409D0430((unsigned char*)&pLocal1->tbl14A0);
+    sub_0000000140396740((Object_140396740*)((unsigned char*)&pLocal1->tbl18A8));
+    sub_00000001409D0F70((unsigned char*)&pLocal1->tbl18A8);
 }
 
 // 0x00000001409B3580
@@ -2586,11 +2578,11 @@ void sub_00000001409B3F10(unsigned char nArg1, unsigned char nArg2)
     };
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     Object_1409B3F10_1 tLocal2;
-    sub_00000001409C4A40(&pLocal1->n14B8, sub_00000001409BC100(&tLocal2, nArg1, (void*)"LvlPrest", aLocal3));
+    sub_00000001409C4A40((unsigned char*)&pLocal1->drlgPresetDefs, sub_00000001409BC100(&tLocal2, nArg1, (void*)"LvlPrest", aLocal3));
     sub_0000000140947C70(&tLocal2);
-    Object_1409B3F10_2* pLocal4 = (Object_1409B3F10_2*)sub_00000001409CC720(&pLocal1->n14B8);
+    Object_1409B3F10_2* pLocal4 = (Object_1409B3F10_2*)((void*)pLocal1->drlgPresetDefs.data());
     unsigned long long nLocal5 = 0;
-    for (; (void*)nLocal5 < sub_00000001404E9990(&pLocal1->n14B8); ++nLocal5, pLocal4 = (Object_1409B3F10_2*)(&pLocal4->n1AC))
+    for (; (void*)nLocal5 < ((void*)pLocal1->drlgPresetDefs.size()); ++nLocal5, pLocal4 = (Object_1409B3F10_2*)(&pLocal4->n1AC))
     {
         unsigned int nLocal6 = 0;
         for (; nLocal6 < 6; ++nLocal6)
@@ -2600,17 +2592,17 @@ void sub_00000001409B3F10(unsigned char nArg1, unsigned char nArg2)
     }
     if (nArg2)
     {
-        pLocal4 = (Object_1409B3F10_2*)sub_00000001409CC720(&pLocal1->n14B8);
-        ((Class_1409B3F10_1409CF290*)(&pLocal1->n1920))->sub_00000001409CF290((void*)((long long)sub_00000001404E9990(&pLocal1->n14B8) * 6));
+        pLocal4 = (Object_1409B3F10_2*)((void*)pLocal1->drlgPresetDefs.data());
+        ((Class_1409B3F10_1409CF290*)((unsigned char*)&pLocal1->tbl1920))->sub_00000001409CF290((void*)((long long)((void*)pLocal1->drlgPresetDefs.size()) * 6));
         unsigned long long nLocal8 = 0;
-        for (; (void*)nLocal8 < sub_00000001404E9990(&pLocal1->n14B8); ++nLocal8, pLocal4 = (Object_1409B3F10_2*)(&pLocal4->n1AC))
+        for (; (void*)nLocal8 < ((void*)pLocal1->drlgPresetDefs.size()); ++nLocal8, pLocal4 = (Object_1409B3F10_2*)(&pLocal4->n1AC))
         {
             unsigned int nLocal9 = 0;
             for (; nLocal9 < 6; ++nLocal9)
             {
                 if (strlen((const char*)(&pLocal4->a40[nLocal9])) > 1)
                 {
-                    sub_0000000140B3EEC0(nArg1, (Object_140B3EEC0_1*)((Class_1409B3F10_1409C4C20*)(&pLocal1->n1920))->sub_00000001409C4C20((void*)(nLocal8 * 6 + (unsigned long long)nLocal9)), &((Object_1409B3F10_4*)(&pLocal4->a40[nLocal9]))->n00);
+                    sub_0000000140B3EEC0(nArg1, (Object_140B3EEC0_1*)((Class_1409B3F10_1409C4C20*)((unsigned char*)&pLocal1->tbl1920))->sub_00000001409C4C20((void*)(nLocal8 * 6 + (unsigned long long)nLocal9)), &((Object_1409B3F10_4*)(&pLocal4->a40[nLocal9]))->n00);
                 }
             }
         }
@@ -2621,22 +2613,21 @@ void sub_00000001409B3F10(unsigned char nArg1, unsigned char nArg2)
 void sub_00000001409B4700(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    if (!sub_00000001409CC960(&pLocal1->n1920))
+    if (!sub_00000001409CC960((unsigned char*)&pLocal1->tbl1920))
     {
-        for (long long nLocal2 = 0; (unsigned long long)nLocal2 < (long long)sub_00000001404E9990(&pLocal1->n14B8) * 6; ++nLocal2)
+        for (long long nLocal2 = 0; (unsigned long long)nLocal2 < (long long)((void*)pLocal1->drlgPresetDefs.size()) * 6; ++nLocal2)
         {
             void* pLocal3;
-            if (*(void**)(pLocal3 = &pLocal1->n1920, sub_00000001409C4C20(pLocal3, (void*)nLocal2)))
+            if (*(void**)(pLocal3 = (unsigned char*)&pLocal1->tbl1920, sub_00000001409C4C20(pLocal3, (void*)nLocal2)))
             {
-                void* pLocal4 = &pLocal1->n1920;
-                sub_0000000140B3F080(sub_00000001409C4C20(pLocal4, (void*)nLocal2));
+                sub_0000000140B3F080(((void*)&pLocal1->tbl1920[nLocal2]));
             }
         }
-        sub_00000001409CC280(&pLocal1->n1920);
-        sub_00000001409D01B0(&pLocal1->n1920);
+        sub_00000001409CC280((unsigned char*)&pLocal1->tbl1920);
+        sub_00000001409D01B0((unsigned char*)&pLocal1->tbl1920);
     }
-    sub_00000001409CC460(&pLocal1->n14B8);
-    sub_00000001409D07F0(&pLocal1->n14B8);
+    sub_00000001409CC460((unsigned char*)&pLocal1->drlgPresetDefs);
+    sub_00000001409D07F0((unsigned char*)&pLocal1->drlgPresetDefs);
 }
 
 // 0x00000001409B4810
@@ -2663,7 +2654,7 @@ void sub_00000001409B4810(unsigned char nArg1)
     };
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     Object_1409B4810_1 tLocal2;
-    sub_00000001409C4BC0(&pLocal1->n1890, sub_00000001409BCB80(&tLocal2, nArg1, (void*)"LvlWarp", aLocal3));
+    sub_00000001409C4BC0((unsigned char*)&pLocal1->tbl1890, sub_00000001409BCB80(&tLocal2, nArg1, (void*)"LvlWarp", aLocal3));
     sub_00000001409483D0(&tLocal2);
 }
 
@@ -2671,8 +2662,8 @@ void sub_00000001409B4810(unsigned char nArg1)
 void sub_00000001409B4C50(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    sub_00000001409CC640(&pLocal1->n1890);
-    sub_00000001409D0E30(&pLocal1->n1890);
+    sub_00000001409CC640((unsigned char*)&pLocal1->tbl1890);
+    sub_00000001409D0E30((unsigned char*)&pLocal1->tbl1890);
 }
 
 // 0x00000001409B4CA0
@@ -2691,7 +2682,7 @@ void DATATBLS_LoadLvlMazeTxt(unsigned char nArg1)
     };
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     Object_1409B4CA0_1 tLocal2;
-    sub_00000001409C49E0(&pLocal1->n18C0, sub_00000001409BBE50(&tLocal2, nArg1, (void*)"LvlMaze", aLocal3));
+    sub_00000001409C49E0((unsigned char*)&pLocal1->tbl18C0, sub_00000001409BBE50(&tLocal2, nArg1, (void*)"LvlMaze", aLocal3));
     sub_0000000140947C50(&tLocal2);
 }
 
@@ -2699,8 +2690,8 @@ void DATATBLS_LoadLvlMazeTxt(unsigned char nArg1)
 void sub_00000001409B4F00(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    sub_00000001409CC400(&pLocal1->n18C0);
-    sub_00000001409D06B0(&pLocal1->n18C0);
+    sub_00000001409CC400((unsigned char*)&pLocal1->tbl18C0);
+    sub_00000001409D06B0((unsigned char*)&pLocal1->tbl18C0);
 }
 
 // 0x00000001409B4F50
@@ -2733,10 +2724,10 @@ void DATATBLS_LoadLvlSubTxt(unsigned char nArg1)
     };
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     Object_1409B4F50_1 tLocal2;
-    sub_00000001409C4B60(&pLocal1->n18D8, sub_00000001409BCB10(&tLocal2, nArg1, (void*)"LvlSub", aLocal3));
+    sub_00000001409C4B60((unsigned char*)&pLocal1->tbl18D8, sub_00000001409BCB10(&tLocal2, nArg1, (void*)"LvlSub", aLocal3));
     sub_0000000140948010(&tLocal2);
     int nLocal4 = 0;
-    void* pLocal5 = &pLocal1->n18D8;
+    void* pLocal5 = (unsigned char*)&pLocal1->tbl18D8;
     Object_1409B4F50_2* pLocal6 = (Object_1409B4F50_2*)sub_00000001409CC220(pLocal5);
     void* pLocal7 = sub_00000001409CCB00((Object_1409CCB00_1*)pLocal5);
     for (; pLocal6 != pLocal7; pLocal6 = (Object_1409B4F50_2*)(&pLocal6->n2F0))
@@ -2749,27 +2740,26 @@ void DATATBLS_LoadLvlSubTxt(unsigned char nArg1)
     }
     if (nLocal4)
     {
-        void* pLocal9 = &pLocal1->n18F0;
+        void* pLocal9 = (unsigned char*)&pLocal1->tbl18F0;
         sub_00000001409D0080(pLocal9, (void*)(long long)(nLocal4 + 1));
         int nLocal10 = 0;
         unsigned long long nLocal11 = 0;
-        for (; (void*)nLocal11 < sub_00000001409D12B0(&pLocal1->n18D8); ++nLocal11)
+        for (; (void*)nLocal11 < ((void*)pLocal1->tbl18D8.size()); ++nLocal11)
         {
-            void* pLocal12 = &pLocal1->n18D8;
+            void* pLocal12 = (unsigned char*)&pLocal1->tbl18D8;
             if (((Object_1409B4F50_4*)&((Vector_1409C4FA0*)pLocal12)->operator[](nLocal11))->n00 != nLocal10)
             {
-                void* pLocal13 = &pLocal1->n18D8;
+                void* pLocal13 = (unsigned char*)&pLocal1->tbl18D8;
                 nLocal10 = ((Object_1409B4F50_4*)&((Vector_1409C4FA0*)pLocal13)->operator[](nLocal11))->n00;
-                void* pLocal14 = &pLocal1->n18F0;
-                ((Object_1409B4F50_5*)sub_00000001409C5080(pLocal14, (void*)(long long)nLocal10))->p00 = (void*)nLocal11;
+                ((Object_1409B4F50_5*)((void*)&pLocal1->tbl18F0[nLocal10]))->p00 = (void*)nLocal11;
             }
         }
     }
     Object_1409B4F50_6 tLocal15;
     sub_00000001409C3630(&tLocal15);
-    Object_1409B4F50_7* pLocal16 = (Object_1409B4F50_7*)sub_00000001409CC7A0(&pLocal1->n18D8);
+    Object_1409B4F50_7* pLocal16 = (Object_1409B4F50_7*)((void*)pLocal1->tbl18D8.data());
     unsigned long long nLocal17 = 0;
-    for (; (void*)nLocal17 < sub_00000001409D12B0(&pLocal1->n18D8); ++nLocal17, pLocal16 = (Object_1409B4F50_7*)(&pLocal16->n2F0))
+    for (; (void*)nLocal17 < ((void*)pLocal1->tbl18D8.size()); ++nLocal17, pLocal16 = (Object_1409B4F50_7*)(&pLocal16->n2F0))
     {
         sub_00000001409B6450((void*)"data\\global\\tiles", &pLocal16->n04);
         void* pLocal18 = sub_00000001419855E0();
@@ -2780,17 +2770,15 @@ void DATATBLS_LoadLvlSubTxt(unsigned char nArg1)
         ReleaseBuffer(*(Buffer*)(&tLocal20));
         ((Object_141321170_1404270D0*)(&tLocal19))->Object_141321170_1404270D0::~Object_141321170_1404270D0();
     }
-    pLocal16 = (Object_1409B4F50_7*)sub_00000001409CC7A0(&pLocal1->n18D8);
-    void* pLocal21 = &pLocal1->n1938;
-    sub_00000001409CF290(pLocal21, sub_00000001409D12B0(&pLocal1->n18D8));
+    pLocal16 = (Object_1409B4F50_7*)((void*)pLocal1->tbl18D8.data());
+    void* pLocal21 = (unsigned char*)&pLocal1->tbl1938;
+    sub_00000001409CF290(pLocal21, ((void*)pLocal1->tbl18D8.size()));
     unsigned long long nLocal22 = 0;
-    for (; (void*)nLocal22 < sub_00000001409D12B0(&pLocal1->n18D8); ++nLocal22, pLocal16 = (Object_1409B4F50_7*)(&pLocal16->n2F0))
+    for (; (void*)nLocal22 < ((void*)pLocal1->tbl18D8.size()); ++nLocal22, pLocal16 = (Object_1409B4F50_7*)(&pLocal16->n2F0))
     {
-        void* pLocal23 = &pLocal1->n1938;
-        sub_0000000140B3EEC0(nArg1, (Object_140B3EEC0_1*)sub_00000001409C4C20(pLocal23, (void*)nLocal22), &((Object_1409B4F50_10*)(&pLocal16->n04))->n00);
-        void* pLocal24 = &pLocal1->n1938;
+        sub_0000000140B3EEC0(nArg1, (Object_140B3EEC0_1*)((void*)&pLocal1->tbl1938[nLocal22]), &((Object_1409B4F50_10*)(&pLocal16->n04))->n00);
 #line 945 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
-        D2_ASSERT_TEXT(((Object_1409B4F50_12*)sub_00000001409C4C20(pLocal24, (void*)nLocal22))->p00->n88, "dataTable->subsFiles[ii]->nClusters");
+        D2_ASSERT_TEXT(((Object_1409B4F50_12*)((void*)&pLocal1->tbl1938[nLocal22]))->p00->n88, "dataTable->subsFiles[ii]->nClusters");
     }
     sub_00000001409C4520(&tLocal15);
 }
@@ -2799,26 +2787,26 @@ void DATATBLS_LoadLvlSubTxt(unsigned char nArg1)
 void sub_00000001409B58F0(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    void* pLocal2 = &pLocal1->n1938;
+    void* pLocal2 = (unsigned char*)&pLocal1->tbl1938;
     Object_1409B58F0* pLocal3 = (Object_1409B58F0*)sub_00000001409CC140(pLocal2);
     for (Object_1409B58F0* pLocal4 = (Object_1409B58F0*)sub_00000001409CC9E0(pLocal2); pLocal3 != pLocal4; ++pLocal3)
     {
         Object_1409B58F0* pLocal5 = pLocal3;
         sub_0000000140B3F080((void**)pLocal5);
     }
-    sub_00000001409CC280(&pLocal1->n1938);
-    sub_00000001409D01B0(&pLocal1->n1938);
-    Object_1409CCB00_1* pLocal6 = (Object_1409CCB00_1*)(&pLocal1->n18D8);
+    sub_00000001409CC280((unsigned char*)&pLocal1->tbl1938);
+    sub_00000001409D01B0((unsigned char*)&pLocal1->tbl1938);
+    Object_1409CCB00_1* pLocal6 = (Object_1409CCB00_1*)((unsigned char*)&pLocal1->tbl18D8);
     Object_140B75D30* pLocal7 = (Object_140B75D30*)sub_00000001409CC220(pLocal6);
     for (Object_140B75D30* pLocal8 = (Object_140B75D30*)sub_00000001409CCB00(pLocal6); pLocal7 != pLocal8; ++pLocal7)
     {
         Object_140B75D30* pLocal9 = pLocal7;
         sub_0000000140B75D30(pLocal9);
     }
-    sub_00000001409CC5E0(&pLocal1->n18D8);
-    sub_00000001409D0CF0(&pLocal1->n18D8);
-    sub_00000001406C2E80(&pLocal1->n18F0);
-    sub_00000001409D10B0(&pLocal1->n18F0);
+    sub_00000001409CC5E0((unsigned char*)&pLocal1->tbl18D8);
+    sub_00000001409D0CF0((unsigned char*)&pLocal1->tbl18D8);
+    sub_00000001406C2E80((unsigned char*)&pLocal1->tbl18F0);
+    sub_00000001409D10B0((unsigned char*)&pLocal1->tbl18F0);
 }
 
 // 0x00000001409B5A50
@@ -2826,10 +2814,10 @@ void sub_00000001409B5A50(unsigned char nArg1)
 {
     Object_1409B5A50* pLocal1 = (Object_1409B5A50*)DataTablesGetInstance(nArg1);
     void* pLocal2 = &pLocal1->n1908;
-    ((Object_1409CD430_1_inB5A50*)pLocal2)->sub_00000001409CFD00((void*)((long long)sub_00000001409D1250(&pLocal1->n1878) * 32));
-    Object_1409B5A50_5* pLocal3 = (Object_1409B5A50_5*)sub_00000001409CC780(&pLocal1->n1908);
+    ((Object_1409CD430_1_inB5A50*)pLocal2)->sub_00000001409CFD00((void*)((long long)((void*)((D2DataTablesStrc*)pLocal1)->tbl1878.size()) * 32));
+    Object_1409B5A50_5* pLocal3 = (Object_1409B5A50_5*)((void*)((D2DataTablesStrc*)pLocal1)->tbl1908.data());
     unsigned long long nLocal4 = 0;
-    for (; (void*)nLocal4 < sub_00000001409D1250(&pLocal1->n1878); ++nLocal4)
+    for (; (void*)nLocal4 < ((void*)((D2DataTablesStrc*)pLocal1)->tbl1878.size()); ++nLocal4)
     {
         int nLocal5 = 0;
         for (; nLocal5 < 32; ++nLocal5)
@@ -2946,7 +2934,7 @@ static void sub_00000001409B62D0(unsigned char nArg1, Object_1409B62D0* pArg2)
             ++nLocal2;
         ++pLocal3;
     }
-    void* pLocal5 = &pLocal1->n18A8;
+    void* pLocal5 = (unsigned char*)&pLocal1->tbl18A8;
     sub_0000000140399770(pLocal5, (void*)nLocal2);
     pLocal3 = pArg2;
     for (int nLocal6 = 0; nLocal6 < DataTablesGetNumLevels(nArg1); ++nLocal6)
@@ -2954,7 +2942,7 @@ static void sub_00000001409B62D0(unsigned char nArg1, Object_1409B62D0* pArg2)
         int nLocal7 = nLocal6;
         if (pLocal3->n8C != 0)
         {
-            void* pLocal8 = &pLocal1->n18A8;
+            void* pLocal8 = (unsigned char*)&pLocal1->tbl18A8;
             sub_00000001403987F0(pLocal8, &nLocal7);
         }
         ++pLocal3;
@@ -2965,8 +2953,8 @@ static void sub_00000001409B62D0(unsigned char nArg1, Object_1409B62D0* pArg2)
 void* sub_00000001409B63F0(unsigned char nArg1, int* pArg2)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    *pArg2 = sub_0000000140382210((unsigned long long)(sub_000000014039A1F0(&pLocal1->n18A8)));
-    return sub_00000001409CC800(&pLocal1->n18A8);
+    *pArg2 = sub_0000000140382210((unsigned long long)(((void*)pLocal1->tbl18A8.size())));
+    return ((void*)pLocal1->tbl18A8.data());
 }
 
 // 0x00000001409B6450
@@ -2988,7 +2976,7 @@ static void sub_00000001409B6450(void* pArg1, void* pArg2)
     {
         Object_1409B6450_1 tLocal3;
         ((void(*)(void*, void*, void*, void*))sub_00000001409C03F0)(&tLocal3, (void*)"%s\\%s", pArg1, pArg2);
-        ((void(*)(Registry_1409A3300*, int, void*))bcStrCopy)((Registry_1409A3300*)pArg2, 60, &tLocal3);
+        bcStrCopy((Registry_1409A3300*)pArg2, 60, &tLocal3);
     }
 }
 
@@ -3085,7 +3073,7 @@ void sub_00000001409BA470(Object_1409BA470* pArg1, void* pArg2)
 {
     sub_000000014035C5D0(pArg1);
     void* pLocal1 = pArg1->p00->Slot1(216, 8);
-    void* pLocal2 = sub_0000000140335550((void*)216, pLocal1);
+    void* pLocal2 = operator new(216, pLocal1);
     void* pLocal3 = sub_00000001409BFFE0(pArg2);
     pArg1->p08 = sub_00000001409B94E0(pLocal2, pLocal3);
 }
@@ -3093,7 +3081,7 @@ void sub_00000001409BA470(Object_1409BA470* pArg1, void* pArg2)
 // 0x00000001409BAA70
 void sub_00000001409BAA70(void* pArg1, void* pArg2)
 {
-    void* pLocal1 = sub_0000000140335550((void*)0xC8, pArg1);
+    void* pLocal1 = operator new(0xC8, pArg1);
     void* pLocal2 = sub_00000001409BFF30(pArg2);
     sub_00000001409B8EE0(pLocal1, pLocal2);
 }
@@ -3374,7 +3362,7 @@ void* sub_00000001409BCE30(Object_1409BCE30* pArg1, void* pArg2, void* pArg3, in
     if (sub_0000000140357710(sub_0000000140357720(nArg5, 2)))
         nArg4 = 0;
     void* pLocal1 = sub_0000000141974F10((void*)72, (void*)8);
-    void* pLocal2 = sub_0000000140335550((void*)72, pLocal1);
+    void* pLocal2 = operator new(72, pLocal1);
     void* pLocal3;
     sub_0000000140355620(&pLocal3, sub_0000000140354380(pLocal2, &pArg1->n1A8));
     ((Object_1409BCE30_1*)sub_0000000140357520(&pLocal3))->n2B = nArg5;
@@ -3409,7 +3397,7 @@ void* sub_00000001409BD240(void* pArg1)
 // 0x00000001409BD710
 void sub_00000001409BD710(Object_1409BD710* pArg1, void* pArg2)
 {
-    void* pLocal1 = sub_0000000140335550((void*)0xC8, pArg2);
+    void* pLocal1 = operator new(0xC8, pArg2);
     void* pLocal2 = sub_00000001409C0300(sub_00000001409C83C0(&pArg1->n08));
     sub_00000001409B8EE0(pLocal1, pLocal2);
 }
@@ -3420,7 +3408,7 @@ void sub_00000001409BDA30(Object_1409BDA30* pArg1, void* pArg2)
     for (; pArg1 != pArg2; pArg1 = (Object_1409BDA30*)(&pArg1->n08))
     {
         void* pLocal1 = (void*)8;
-        void* pLocal2 = sub_0000000140335550(pLocal1, pArg1);
+        void* pLocal2 = operator new((unsigned long long)(pLocal1), pArg1);
         __stosb((unsigned char*)pLocal2, 0, (unsigned long long)pLocal1);
     }
 }
@@ -3430,7 +3418,7 @@ void sub_00000001409BDB90(Object_1409BDB90* pArg1, void* pArg2)
 {
     for (; pArg1 != pArg2; pArg1 = (Object_1409BDB90*)(&pArg1->n9C))
     {
-        void* pLocal1 = sub_0000000140335550((void*)156, pArg1);
+        void* pLocal1 = operator new(156, pArg1);
         __stosb((unsigned char*)pLocal1, 0, 156);
     }
 }
@@ -3440,7 +3428,7 @@ void sub_00000001409BDC00(Object_1409BDC00* pArg1, void* pArg2)
 {
     for (; pArg1 != pArg2; pArg1 = (Object_1409BDC00*)(&pArg1->n30))
     {
-        void* pLocal1 = sub_0000000140335550((void*)0x781, pArg1);
+        void* pLocal1 = operator new(0x781, pArg1);
         __stosb((unsigned char*)pLocal1, 0, 0x781);
     }
 }
@@ -3450,7 +3438,7 @@ void sub_00000001409BDC70(Object_1409BDC70* pArg1, void* pArg2)
 {
     for (; pArg1 != pArg2; pArg1 = (Object_1409BDC70*)(&pArg1->n30))
     {
-        void* pLocal1 = sub_0000000140335550((void*)28, pArg1);
+        void* pLocal1 = operator new(28, pArg1);
         __stosb((unsigned char*)pLocal1, 0, 28);
     }
 }
@@ -3460,7 +3448,7 @@ void sub_00000001409BDCE0(Object_1409BDCE0* pArg1, Object_1409BDCE0* pArg2)
 {
     for (; pArg1 != pArg2; ++pArg1)
     {
-        void* pLocal1 = sub_0000000140335550((void*)428, pArg1);
+        void* pLocal1 = operator new(428, pArg1);
         __stosb((unsigned char*)pLocal1, 0, 428);
     }
 }
@@ -3470,7 +3458,7 @@ void sub_00000001409BDD50(Object_1409BDD50* pArg1, Object_1409BDD50* pArg2)
 {
     for (; pArg1 != pArg2; ++pArg1)
     {
-        void* pLocal1 = sub_0000000140335550((void*)396, pArg1);
+        void* pLocal1 = operator new(396, pArg1);
         __stosb((unsigned char*)pLocal1, 0, 396);
     }
 }
@@ -3480,7 +3468,7 @@ void sub_00000001409BDDC0(Object_1409BDDC0* pArg1, void* pArg2)
 {
     for (; pArg1 != pArg2; pArg1 = (Object_1409BDDC0*)(&pArg1->n1C0))
     {
-        void* pLocal1 = sub_0000000140335550((void*)24, pArg1);
+        void* pLocal1 = operator new(24, pArg1);
         __stosb((unsigned char*)pLocal1, 0, 24);
         sub_00000001409C3CD0((Object_1409C3CD0*)pLocal1);
     }
@@ -3491,7 +3479,7 @@ void sub_00000001409BDE40(Object_1409BDE40* pArg1, Object_1409BDE40* pArg2)
 {
     for (; pArg1 != pArg2; ++pArg1)
     {
-        void* pLocal1 = sub_0000000140335550((void*)256, pArg1);
+        void* pLocal1 = operator new(256, pArg1);
         __stosb((unsigned char*)pLocal1, 0, 256);
     }
 }
@@ -3501,7 +3489,7 @@ void sub_00000001409BDEB0(Object_1409BDEB0* pArg1, Object_1409BDEB0* pArg2)
 {
     for (; pArg1 != pArg2; ++pArg1)
     {
-        void* pLocal1 = sub_0000000140335550((void*)344, pArg1);
+        void* pLocal1 = operator new(344, pArg1);
         __stosb((unsigned char*)pLocal1, 0, 344);
     }
 }
@@ -3511,7 +3499,7 @@ void sub_00000001409BDF20(Object_1409BDF20* pArg1, void* pArg2)
 {
     for (; pArg1 != pArg2; pArg1 = (Object_1409BDF20*)(&pArg1->n30))
     {
-        void* pLocal1 = sub_0000000140335550((void*)0x60, pArg1);
+        void* pLocal1 = operator new(0x60, pArg1);
         __stosb((unsigned char*)pLocal1, 0, 0x60);
     }
 }
@@ -3567,7 +3555,7 @@ void sub_00000001409BEE80(Object_1409BEE80* pArg1, Object_1409BEE80* pArg2, unsi
 // 0x00000001409BEEB0
 void sub_00000001409BEEB0(void* pArg1, void* pArg2, unsigned char nArg3)
 {
-    void* pLocal1 = sub_0000000140335550((void*)16, pArg1);
+    void* pLocal1 = operator new(16, pArg1);
     void* pLocal2 = sub_00000001409C0B10(pArg2);
     sub_000000014052F340(pLocal1, pLocal2);
 }
@@ -4259,7 +4247,7 @@ bool sub_00000001409C79A0(Object_1409C79A0_1* pArg1, void* pArg2)
 // 0x00000001409C7F60
 void sub_00000001409C7F60(Object_1409C7F60* pArg1, void* pArg2)
 {
-    void* pLocal1 = sub_0000000140335550((void*)200, pArg2);
+    void* pLocal1 = operator new(200, pArg2);
     void* pLocal2 = sub_00000001409C83C0(&pArg1->n08);
     sub_00000001409B86E0(pLocal1, pLocal2);
 }
@@ -4267,7 +4255,7 @@ void sub_00000001409C7F60(Object_1409C7F60* pArg1, void* pArg2)
 // 0x00000001409C8200
 int DataTablesGetNumLevelGroups(unsigned char nArg1)
 {
-    return sub_0000000140382210((unsigned long long)(sub_00000001409D1290(&((Object_1409C8200*)DataTablesGetInstance(nArg1))->n1480)));
+    return sub_0000000140382210((unsigned long long)(((void*)((D2DataTablesStrc*)DataTablesGetInstance(nArg1))->tbl1480.size())));
 }
 
 // 0x00000001409C8CC0

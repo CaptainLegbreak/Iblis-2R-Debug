@@ -14,7 +14,7 @@
 
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
-struct D2SkillsTxt;
+struct D2SkillsTxt_inDC0E0;
 struct Object_14095E090_1;
 struct Object_140ADB6F0;
 struct Object_140ADB6F0_1;
@@ -49,7 +49,7 @@ struct Source_140ADDB10;
 enum { MONMODE_DEATH = 0, MONMODE_DEAD = 12 };
 enum class Byte : unsigned char {};
 
-struct D2SkillsTxt
+struct D2SkillsTxt_inDC0E0
 {
     char _unk0x00[0x110];
     short nSummon;                          // 0x110
@@ -491,7 +491,7 @@ int sub_0000000140ADC0E0(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int* pArg
     }
     else
     {
-        D2SkillsTxt* pLocal5 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nArg3);
+        D2SkillsTxt_inDC0E0* pLocal5 = (D2SkillsTxt_inDC0E0*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nArg3);
         if (!pLocal5)
             return -1;
         if (pLocal5->nSummon < 0 || pLocal5->nSummon >= DataTablesGetMonsterCount(UnitGetGameVersion((UNIT const*)pArg1)))

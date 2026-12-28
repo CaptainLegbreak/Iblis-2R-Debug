@@ -3,6 +3,7 @@
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
+#include "D2Common/Inlines.h"
 #include "D2R/Drlg.h"
 #include "D2R/ItemData.h"
 
@@ -22,12 +23,9 @@ struct D2PresetUnitStrc;
 struct D2Record14143B310Strc;
 struct IAllocator_415AEB00;
 struct Level;
-struct Object_140335480;
 struct Object_1403558F0;
 struct Object_140384120;
 struct Object_140384120_1;
-struct Object_1405338E0;
-struct Object_14054AFB0;
 struct Object_14090E210;
 struct Object_14095E090_1;
 struct Object_1409A6030;
@@ -55,8 +53,6 @@ struct Object_1409ACD20;
 struct Object_1409ACE90;
 struct Object_1409AD030;
 struct Object_1409AD350;
-struct Object_1409D14A0;
-struct Object_1409D14A0_1;
 struct Object_140A2A1D0;
 struct Object_140A2A260;
 struct Object_140A2A780;
@@ -176,7 +172,6 @@ struct Object_140B8DB10_1;
 struct Object_143777E80;
 struct Object_14379ECC0;
 struct Streamer;
-struct sub_000000014033A950_Object;
 struct sub_0000000143EAE510_Object;
 
 // Activate.cpp
@@ -479,7 +474,6 @@ void* sub_0000000140B48E00(Object_140B48E00* pArg1);   // 0x0000000140B48E00
 void sub_0000000140B48F00(Object_140B48F00* pArg1);   // 0x0000000140B48F00
 void* sub_0000000140B491D0(void*, void*);   // 0x0000000140B491D0
 void* sub_0000000140B49230(Object_140B49230* pArg1, unsigned int nArg2);   // 0x0000000140B49230
-void* sub_0000000140B492A0(void*, void*);   // 0x0000000140B492A0
 void* sub_0000000140B4B440(Object_140B4B440* pArg1, void* pArg2);   // 0x0000000140B4B440
 void* sub_0000000140B4B750(Object_140B4B750* pArg1);   // 0x0000000140B4B750
 void sub_0000000140B4C0E0(Object_140B4C0E0* pArg1);   // 0x0000000140B4C0E0
@@ -518,12 +512,8 @@ void sub_0000000140B75D30(Object_140B75D30* pArg1);   // 0x0000000140B75D30
 
 // outside the folder
 void* Allocator_143E5C680(void*);   // 0x0000000140335370
-void* sub_0000000140335480(Object_140335480*, void*, void*, void*);   // 0x0000000140335480
-void* sub_0000000140335550(void*, void*);   // 0x0000000140335550
-void sub_00000001403397F0(void*, void*);   // 0x00000001403397F0
 void* sub_0000000140339D20(void*, void*);   // 0x0000000140339D20
 void* ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
-void sub_000000014033A950(sub_000000014033A950_Object*);   // 0x000000014033A950
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* sub_000000014033D8E0(void*, void*);   // 0x000000014033D8E0
 void* sub_0000000140343850(void*, void*);   // 0x0000000140343850
@@ -536,36 +526,26 @@ int sub_0000000140367BA0(void*, void*, ...);   // 0x0000000140367BA0
 void* Handle_141293D00(Object_140384120*, Object_140384120_1*);   // 0x0000000140384120
 void Member_14006EFD0(D2BucketTable*);   // 0x0000000140387190
 void* sub_0000000140388120(void*, void*);   // 0x0000000140388120
-int DataTablesGetNumLevels(unsigned char);   // 0x000000014038E480
 void* sub_0000000140396840(void*);   // 0x0000000140396840
 void* sub_000000014039A110(void*);   // 0x000000014039A110
-void* sub_00000001403A6350(void*, int);   // 0x00000001403A6350
 bool sub_00000001403AE2F0(D2AssertSite*, const char*, ...);   // 0x00000001403AE2F0
-unsigned long long SStrLen(const char*);   // 0x00000001403B7930
-int sub_00000001403D26B0(void*);   // 0x00000001403D26B0
 void* sub_00000001403E5730(void*);   // 0x00000001403E5730
 bool sub_00000001403EA500(D2AssertSite*, const char*);   // 0x00000001403EA500
 bool sub_000000014040C5E0(D2AssertSite*, const char*, ...);   // 0x000000014040C5E0
 void sub_000000014041A330(void*, void*);   // 0x000000014041A330
-int sub_000000014041DF40(int);   // 0x000000014041DF40
 void ReleaseBuffer(Buffer&);   // 0x0000000140427010
 void* sub_000000014046CB00(void*, unsigned long long);   // 0x000000014046CB00
 void sub_000000014046CB80(void*);   // 0x000000014046CB80
 void sub_0000000140490900(void*, void*);   // 0x0000000140490900
 void* sub_0000000140490970(void*, void*);   // 0x0000000140490970
-int sub_0000000140491100(D2SeedStrc*, int);   // 0x0000000140491100
 int sub_0000000140495C10(char*, const char*, ...);   // 0x0000000140495C10
 void* sub_000000014049A420(void*);   // 0x000000014049A420
 void* sub_000000014049AB90(void*);   // 0x000000014049AB90
-void* bcMax(void*, void*);   // 0x00000001404AA3B0
-int DataTablesGetDrlgPresets(unsigned char);   // 0x00000001404E9950
 void* sub_000000014052F480(void*);   // 0x000000014052F480
 void* sub_0000000140531230(void*, void*);   // 0x0000000140531230
-bool sub_00000001405338E0(Object_1405338E0*);   // 0x00000001405338E0
 bool sub_0000000140546570(D2AssertSite*, const void*);   // 0x0000000140546570
 bool sub_0000000140546760(D2AssertSite*, void* const&);   // 0x0000000140546760
 void* sub_0000000140548540(void*, void*, void*);   // 0x0000000140548540
-void* sub_0000000140548620(void*, void*);   // 0x0000000140548620
 void sub_0000000140549BF0(void*);   // 0x0000000140549BF0
 void* sub_0000000140549D10(void*);   // 0x0000000140549D10
 void* sub_0000000140549D30(void*);   // 0x0000000140549D30
@@ -575,14 +555,10 @@ bool sub_000000014054AA80(void*);   // 0x000000014054AA80
 bool sub_000000014054AB00(void*);   // 0x000000014054AB00
 void sub_000000014054AD00(void*, unsigned int, unsigned char);   // 0x000000014054AD00
 void sub_000000014054AF80(void*);   // 0x000000014054AF80
-int sub_000000014054AFB0(Object_14054AFB0*);   // 0x000000014054AFB0
 int sub_000000014054B000(void*);   // 0x000000014054B000
-void sub_000000014054BA60(char*);   // 0x000000014054BA60
-void* sub_000000014054C340(void*);   // 0x000000014054C340
 bool sub_0000000140558560(D2AssertSite*, const char*, ...);   // 0x0000000140558560
 void sub_00000001405A7FF0(void*, void*);   // 0x00000001405A7FF0
 bool sub_0000000140608A10(D2AssertSite*, const char*, ...);   // 0x0000000140608A10
-void* sub_0000000140618580(void*, void*);   // 0x0000000140618580
 bool sub_00000001406565B0(D2AssertSite*, const char*, ...);   // 0x00000001406565B0
 bool sub_0000000140743210(D2AssertSite*, const char*);   // 0x0000000140743210
 bool sub_00000001408B7C80(D2AssertSite*, const char*, ...);   // 0x00000001408B7C80
@@ -626,7 +602,6 @@ void* sub_00000001409AFC20(unsigned char, int);   // 0x00000001409AFC20
 void* sub_00000001409AFD00(unsigned char, int);   // 0x00000001409AFD00
 void* sub_00000001409AFDA0(unsigned char);   // 0x00000001409AFDA0
 void* sub_00000001409C3C80(void*);   // 0x00000001409C3C80
-void sub_00000001409D14A0(Object_1409D14A0*, Object_1409D14A0_1*);   // 0x00000001409D14A0
 void SKILLS_GameTileToSubtileCoords(int*, int*);   // 0x00000001409D1630
 void sub_0000000140A2D3C0(void*, void*);   // 0x0000000140A2D3C0
 void sub_0000000140A2D480(void*, void*);   // 0x0000000140A2D480
@@ -685,7 +660,6 @@ void* sub_0000000140B4C9B0(void*);   // 0x0000000140B4C9B0
 void sub_0000000140B4D7F0(void*, void*);   // 0x0000000140B4D7F0
 void sub_0000000140B4DA40(void*, void*, void*);   // 0x0000000140B4DA40
 void* sub_0000000140B4DB60(void*);   // 0x0000000140B4DB60
-void* sub_0000000140B4DB90(void*);   // 0x0000000140B4DB90
 void* sub_0000000140B4DBB0(void*);   // 0x0000000140B4DBB0
 void sub_0000000140B50450(void*, void*);   // 0x0000000140B50450
 void sub_0000000140B504E0(void*, void*);   // 0x0000000140B504E0
@@ -727,7 +701,6 @@ void sub_0000000140B8A7E0(unsigned char, void*);   // 0x0000000140B8A7E0
 void sub_0000000141969E50(void*, ...);   // 0x0000000141969E50
 void* sub_00000001419855E0();   // 0x00000001419855E0
 void* sub_0000000141985900(Streamer*, void*, void*, int);   // 0x0000000141985900
-void* sub_0000000141A00380();   // 0x0000000141A00380
 void* sub_0000000141A00430();   // 0x0000000141A00430
 IAllocator_415AEB00* FOG_GetAllocator();   // 0x00000001436E8960
 void* sub_0000000143701610();   // 0x0000000143701610

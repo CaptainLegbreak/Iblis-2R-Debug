@@ -3,6 +3,7 @@
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
+#include "D2Common/Inlines.h"
 #include "D2R/Drlg.h"
 #include "D2R/ItemData.h"
 
@@ -36,10 +37,8 @@ void* sub_0000000140A0C1A0(void* pArg1);   // 0x0000000140A0C1A0
 void* sub_0000000140A0CC20(Object_140A0CC20* pArg1);   // 0x0000000140A0CC20
 
 // outside the folder
-void* sub_0000000140335550(void*, void*);   // 0x0000000140335550
 float sub_000000014033A3B0(void*, void*, unsigned char);   // 0x000000014033A3B0
 void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
-int sub_000000014041DF40(int);   // 0x000000014041DF40
 void sub_000000014057FC10(void*, void*);   // 0x000000014057FC10
 int RoomGetLevelID(ROOM*);   // 0x000000014090C630
 void* sub_000000014090D9B0(void*);   // 0x000000014090D9B0
@@ -49,7 +48,6 @@ void sub_0000000140A0CAF0(void*, void*);   // 0x0000000140A0CAF0
 void* sub_0000000140A0CC40(void*);   // 0x0000000140A0CC40
 void* sub_0000000140A2E750();   // 0x0000000140A2E750
 bool sub_0000000140A2E7F0(void*);   // 0x0000000140A2E7F0
-void* sub_0000000141A00380();   // 0x0000000141A00380
 void* sub_0000000141A00430();   // 0x0000000141A00430
 unsigned long long sub_0000000143701610();   // 0x0000000143701610
 void _wassert(const wchar_t*, const wchar_t*, unsigned int);   // 0x0000000143A72220

@@ -3,6 +3,7 @@
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
+#include "D2Common/Inlines.h"
 #include "D2R/Drlg.h"
 #include "D2R/ItemData.h"
 
@@ -40,4 +41,3 @@ void sub_0000000140B018D0(void*, void*);   // 0x0000000140B018D0
 void sub_0000000140B01960(void*, void*);   // 0x0000000140B01960
 void* sub_0000000140B01A40(void*);   // 0x0000000140B01A40
 void* sub_0000000140B01B20(void*, void*);   // 0x0000000140B01B20
-void* sub_0000000141A00380();   // 0x0000000141A00380

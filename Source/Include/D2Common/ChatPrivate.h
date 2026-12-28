@@ -3,6 +3,7 @@
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
+#include "D2Common/Inlines.h"
 #include "D2R/Drlg.h"
 #include "D2R/ItemData.h"
 
@@ -137,13 +138,9 @@ void sub_00000001409058D0(Object_1409058D0* pArg1);   // 0x00000001409058D0
 void sub_00000001409059F0(void* pArg1);   // 0x00000001409059F0
 
 // outside the folder
-void* sub_0000000140335550(void*, void*);   // 0x0000000140335550
 int SStrCmpI(void*, void*);   // 0x0000000140335800
 void* SStrCopySafe(void*, void*, void*);   // 0x00000001403358A0
 void OpenArchiveFile(void*, void*, void*);   // 0x00000001403B4C10
-unsigned long long SStrLen(const char*);   // 0x00000001403B7930
-void* SStrCatSafe(void*, void*, void*);   // 0x00000001403ED400
-int sub_0000000140547660(void*);   // 0x0000000140547660
 void* sub_000000014054C360(void*, void*);   // 0x000000014054C360
 void sub_00000001408FFAB0(void*, char*, char*, void*);   // 0x00000001408FFAB0
 void sub_00000001408FFB90(void*, void*, void*, void*);   // 0x00000001408FFB90

@@ -3,6 +3,7 @@
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
+#include "D2Common/Inlines.h"
 #include "D2R/Drlg.h"
 #include "D2R/ItemData.h"
 
@@ -17,10 +18,7 @@ unsigned short sub_0000000140AE7010(Object_140AE7010* direction, float fArg2, un
 void sub_0000000140AE71A0(short nArg1, long long* pArg2, float* pArg3, unsigned char* pArg4);   // 0x0000000140AE71A0
 
 // outside the folder
-void* sub_00000001404ED230(void*, void*, void*);   // 0x00000001404ED230
 float sub_00000001409F1D60(float, float, float, float, float);   // 0x00000001409F1D60
 float sub_00000001409F3520(float);   // 0x00000001409F3520
-bool bcIsNormalized(void*);   // 0x0000000140AE73B0
 void BITMANIP_Initialize(void*, void*, long long);   // 0x00000001419F3AF0
 void BitBufferPushInt(void*, int, unsigned long long, void*, int);   // 0x00000001419F3BD0
-int BITMANIP_Read(void*, void*, void*, int);   // 0x00000001419F3F20

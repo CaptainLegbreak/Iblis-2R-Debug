@@ -3,9 +3,9 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <string.h>
+#include "D2Common/CmnAccess.h"
 #include "D2Assert.h"
 #include "Fog/NarrowCast.h"
-#include "D2Common/CmnAccess.h"
 #include "D2Common/DataTblsPrivate.h"
 
 #define D2_ASSERT_TEXT(expr, text) \
@@ -258,16 +258,15 @@ void sub_0000000140B53F90(unsigned char nArg1, int nArg2)
 {
     Object_140B53F90* pLocal1 = (Object_140B53F90*)DataTablesGetInstance(nArg1);
 #line 762 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\HoradricCube.cpp"
-    D2_ASSERT_TEXT((void*)(long long)nArg2 < sub_0000000140B59F70(&pLocal1->n1570), "size_t(nIndex) < dataTable->cubeRecipes.size()");
-    void* pLocal2 = &pLocal1->n1570;
-    sub_0000000140B58F80(pLocal2, (void*)(long long)nArg2);
+    D2_ASSERT_TEXT((void*)(long long)nArg2 < ((void*)((D2DataTablesStrc*)pLocal1)->cubeRecipes.size()), "size_t(nIndex) < dataTable->cubeRecipes.size()");
+    ((int)(long long)&((D2DataTablesStrc*)pLocal1)->cubeRecipes[nArg2]);
 }
 
 // 0x0000000140B54030
 int sub_0000000140B54030(unsigned char nArg1)
 {
     Object_140B54030* pLocal1 = (Object_140B54030*)DataTablesGetInstance(nArg1);
-    return sub_0000000140382210((unsigned long long)(sub_0000000140B59F70(&pLocal1->n1570)));
+    return sub_0000000140382210((unsigned long long)(((void*)((D2DataTablesStrc*)pLocal1)->cubeRecipes.size())));
 }
 
 // 0x0000000140B54070
@@ -494,8 +493,7 @@ static int sub_0000000140B55C80(unsigned char nArg1, Object_140B55C80* pArg2, vo
         int nLocal12 = sub_00000001419D9380((Object_1419D9380*)pLocal4->p13A0, (char*)pLocal1, 0);
         if (nLocal12 >= 0)
         {
-            void* pLocal13 = (unsigned char*)&pLocal4->setItemsTbl;
-            DataTablesGetItemStatsByCode(nArg1, ((Object_140B55C80_4*)sub_000000014040E5A0(pLocal13, (void*)(long long)nLocal12))->n28, (Object_14095E090_1*)(&tLocal9));
+            DataTablesGetItemStatsByCode(nArg1, ((Object_140B55C80_4*)((void*)&pLocal4->setItemsTbl[nLocal12]))->n28, (Object_14095E090_1*)(&tLocal9));
             pArg2->n00 = (unsigned short)(pArg2->n00 | 65);
             pArg2->n06 = 5;
             pArg2->n04 = (unsigned short)(nLocal12 + 1);
@@ -769,16 +767,14 @@ static int sub_0000000140B56450(unsigned char nArg1, Object_140B56450* pArg2, vo
         int nLocal14 = sub_00000001419D9380((Object_1419D9380*)pLocal7->p13A0, (char*)pLocal1, 0);
         if (nLocal14 >= 0)
         {
-            void* pLocal15 = (unsigned char*)&pLocal7->setItemsTbl;
             Object_140B56450_6 tLocal16;
-            DataTablesGetItemStatsByCode(nArg1, ((Object_140B56450_5*)sub_000000014040E5A0(pLocal15, (void*)(long long)nLocal14))->n28, (Object_14095E090_1*)(&tLocal16));
+            DataTablesGetItemStatsByCode(nArg1, ((Object_140B56450_5*)((void*)&pLocal7->setItemsTbl[nLocal14]))->n28, (Object_14095E090_1*)(&tLocal16));
             pArg2->n0D = 252;
             pArg2->n04 = (unsigned short)(pArg2->n04 | 8);
             pArg2->n0A = 5;
             pArg2->n08 = (unsigned short)(nLocal14 + 1);
             pArg2->n06 = tLocal16.n00;
-            void* pLocal17 = (unsigned char*)&pLocal7->setItemsTbl;
-            pArg2->n10 = ((Object_140B56450_5*)sub_000000014040E5A0(pLocal17, (void*)(long long)nLocal14))->n34;
+            pArg2->n10 = ((Object_140B56450_5*)((void*)&pLocal7->setItemsTbl[nLocal14]))->n34;
         }
     }
     if (!nLocal3)

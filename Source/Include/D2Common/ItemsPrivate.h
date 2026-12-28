@@ -3,6 +3,7 @@
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
+#include "D2Common/Inlines.h"
 #include "D2R/Drlg.h"
 #include "D2R/ItemData.h"
 
@@ -23,7 +24,6 @@ struct D2UniqueItemsTxt;
 struct D2UnitStrc;
 struct D2Value_140A5FCA0;
 struct ItemModifier;
-struct Object_140420460;
 struct Object_140914E60;
 struct Object_1409156D0_2;
 struct Object_140A40AB0;
@@ -85,7 +85,6 @@ struct Object_140B29D00_6;
 struct Object_140B29DE0;
 struct Object_140B2A000;
 struct Object_1419F3B90;
-struct Registry_1409A3300;
 
 // ItemMods.cpp
 int sub_0000000140B1A600(UNIT* hItem, int nSkill, int nLevel, int* pArg4, D2StatListStrc** pArg5);   // 0x0000000140B1A600
@@ -165,7 +164,6 @@ void ITEMSDataChronicleInit(void* hItem);   // 0x0000000140A3EFC0
 void ItemDataFree(UNIT* hItem);   // 0x0000000140A3F100
 void sub_0000000140A3F1F0(UNIT* hItem);   // 0x0000000140A3F1F0
 void sub_0000000140A3F2E0(UNIT* pArg1);   // 0x0000000140A3F2E0
-unsigned char ItemGetBodyLoc(UNIT* hItem);   // 0x0000000140A3F330
 void ItemSetBodyLoc(UNIT* hItem, unsigned char nArg2);   // 0x0000000140A3F3F0
 D2SeedStrc* ITEMS_GetItemSeed(UNIT* hItem);   // 0x0000000140A3F4C0
 void ItemSeedInit(UNIT* hItem);   // 0x0000000140A3F580
@@ -238,7 +236,6 @@ int sub_0000000140A43060(UNIT* hUnit, UNIT* hItem, int* pArg3, int nArg4);   // 
 int sub_0000000140A43490(void* hUnit, void* hItem, Object_140A43490* pArg3, int nArg4, int nArg5);   // 0x0000000140A43490
 int ITEMS_GetMissileType(UNIT* hItem);   // 0x0000000140A43BA0
 unsigned char sub_0000000140A43C60(UNIT* hItem);   // 0x0000000140A43C60
-unsigned char ItemGetInvPage(UNIT* hItem);   // 0x0000000140A43D20
 void ItemSetInvPage(UNIT* hItem, unsigned char nArg2);   // 0x0000000140A43DE0
 int ItemGetSavedBodyLoc(UNIT* hItem);   // 0x0000000140A43EB0
 void ItemSetSavedBodyLoc(UNIT* hItem, int nArg2);   // 0x0000000140A43F70
@@ -388,41 +385,26 @@ int sub_0000000140B2A8F0(UNIT* pArg1, int nArg2);   // 0x0000000140B2A8F0
 int sub_0000000140B2AB00(UNIT* hUnit, UNIT* pArg2, int nArg3);   // 0x0000000140B2AB00
 
 // outside the folder
-void* sub_0000000140335550(void*, void*);   // 0x0000000140335550
 void sub_0000000140336510(D2StringStrc*, unsigned long long);   // 0x0000000140336510
 void* sub_0000000140347B20(void*);   // 0x0000000140347B20
-void* sub_0000000140352A80(void*, void*, void*);   // 0x0000000140352A80
-void* sub_000000014039A1B0(void*);   // 0x000000014039A1B0
 bool sub_000000014040C5E0(D2AssertSite*, const char*, ...);   // 0x000000014040C5E0
 void Format(D2StringStrc*, const char*, ...);   // 0x00000001404109E0
-void* sub_0000000140411090(void*);   // 0x0000000140411090
 void sub_000000014041A880(void*);   // 0x000000014041A880
-int sub_000000014041DF40(int);   // 0x000000014041DF40
-void* sub_0000000140420460(Object_140420460*);   // 0x0000000140420460
 void* sub_0000000140420FD0(void*);   // 0x0000000140420FD0
-void sub_00000001404853B0(Registry_1409A3300*, void*);   // 0x00000001404853B0
-void* bcMax(void*, void*);   // 0x00000001404AA3B0
-int DataTablesGetNumSkills(unsigned char);   // 0x00000001404D4850
 bool sub_0000000140516310(D2AssertSite*, const char*, ...);   // 0x0000000140516310
 bool sub_0000000140546570(D2AssertSite*, const void*);   // 0x0000000140546570
 int sub_0000000140571070(int);   // 0x0000000140571070
-int DataTablesGetNumItemUICategories(unsigned char);   // 0x00000001406460D0
 int sub_000000014065C780(void*);   // 0x000000014065C780
 D2ItemTypesTxt* DATATBLS_GetItemTypesTxtRecord(unsigned char, int);   // 0x0000000140680160
-int DataTablesGetNumPlayerClass(unsigned char);   // 0x0000000140680250
 void* sub_000000014068A280(void*);   // 0x000000014068A280
-int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 void* sub_000000014070C780(void*);   // 0x000000014070C780
 void* sub_0000000140727890(void*, void*, void*);   // 0x0000000140727890
 bool sub_000000014082B430(D2AssertSite*, const char*, ...);   // 0x000000014082B430
-void* sub_0000000140867EE0(void*, void*);   // 0x0000000140867EE0
 void* sub_00000001408A7800(void*);   // 0x00000001408A7800
 void* sub_00000001408A7A40(void*, void*);   // 0x00000001408A7A40
 bool sub_00000001408B7C80(D2AssertSite*, const char*, ...);   // 0x00000001408B7C80
 void* sub_00000001408B8010(void*, void*);   // 0x00000001408B8010
 void* sub_00000001408B8430(unsigned char, int);   // 0x00000001408B8430
-void* sub_00000001408B8650(void*);   // 0x00000001408B8650
-void* sub_00000001408B8670(void*);   // 0x00000001408B8670
 void* sub_00000001408ED270(unsigned char, int);   // 0x00000001408ED270
 void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
@@ -477,7 +459,6 @@ int UnitTestFlagEx(UNIT*, unsigned int);   // 0x00000001409F3980
 void UNITS_SetFlag(UNIT*, int, int);   // 0x00000001409F3AA0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 void UnitSetClassEx(UNIT*, int);   // 0x00000001409F3E90
-unsigned int UnitGetMode(const UNIT*);   // 0x00000001409F3EF0
 int sub_00000001409F4340(void*);   // 0x00000001409F4340
 D2InventoryStrc* UnitGetInventoryEx(UNIT*, void*, int);   // 0x00000001409F4B40
 ItemData* ItemGetData(UNIT*);   // 0x00000001409F4C50
@@ -573,10 +554,8 @@ void sub_0000000141969E50(void*, ...);   // 0x0000000141969E50
 void BITMANIP_Initialize(void*, void*, long long);   // 0x00000001419F3AF0
 void* BITMANIP_GetSize(Object_1419F3B90*);   // 0x00000001419F3B90
 void BitBufferPushInt(void*, int, unsigned long long, void*, int);   // 0x00000001419F3BD0
-int BITMANIP_Read(void*, void*, void*, int);   // 0x00000001419F3F20
 int BITMANIP_ReadSigned(void*, void*, void*, int);   // 0x00000001419F3F70
 void BITMANIP_GoToNextByte(void*);   // 0x00000001419F40F0
-void* sub_0000000141A00380();   // 0x0000000141A00380
 void* sub_0000000141A00430();   // 0x0000000141A00430
 void LogWrite(const char*, int, const char*, int, const char*, ...);   // 0x00000001437D6450
 int SStrPrintf(char*, unsigned long long, const char*, ...);   // 0x00000001437DCF20

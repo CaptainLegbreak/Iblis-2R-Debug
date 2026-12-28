@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 169 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include <new>
 #include "D2Assert.h"
 #include "D2Common/CmnAccess.h"
 #include "Fog/NarrowCast.h"
@@ -30,7 +31,6 @@ struct D2AssertSite;
 struct D2ItemStatCostTxt;
 struct D2SkillStrc;
 struct D2SkillStrc_in14C60;
-struct D2SkillsTxt;
 struct D2StatEntryStrc;
 struct D2StatListExStrc;
 struct D2StatListStrc;
@@ -41,8 +41,6 @@ struct D2UnitStrc;
 struct Element_140921520;
 struct ItemStatCostTxt;
 struct Object_1403857A0;
-struct Object_1403977E0;
-struct Object_1403B12F0;
 struct Object_140910DA0_Owner;
 struct Object_140911120;
 struct Object_140911120_1;
@@ -4180,7 +4178,7 @@ void sub_000000014091C690(Object_14091C690** pArg1, void* pArg2, unsigned char n
 // 0x000000014091C710
 void sub_000000014091C710(void* pArg1)
 {
-    void* pLocal1 = sub_0000000140335550((void*)0x90, pArg1);
+    void* pLocal1 = operator new(0x90, pArg1);
     __stosb((unsigned char*)pLocal1, 0, 0x90);
     sub_000000014091E260((Object_14091E260*)pLocal1);
 }
@@ -4188,7 +4186,7 @@ void sub_000000014091C710(void* pArg1)
 // 0x000000014091C760
 void sub_000000014091C760(void* pArg1)
 {
-    void* pLocal1 = sub_0000000140335550((void*)0xB80, pArg1);
+    void* pLocal1 = operator new(0xB80, pArg1);
     __stosb((unsigned char*)pLocal1, 0, 0xB80);
     sub_000000014091E2F0((Object_14091E2F0*)pLocal1);
 }
@@ -4204,7 +4202,7 @@ void* sub_000000014091CE50(void* pArg1, void* pArg2, Object_14091CE50* pArg3, un
 {
     for (; sub_000000014091C3B0(&pArg1, &pArg2); pArg3 = (Object_14091CE50*)(&pArg3->nA0), sub_000000014091ED20((Object_14091ED20**)(&pArg1)))
     {
-        void* pLocal1 = sub_0000000140335550((void*)160, sub_000000014091D1D0(pArg3));
+        void* pLocal1 = operator new(160, sub_000000014091D1D0(pArg3));
         void* pLocal2 = sub_000000014091ECB0(&pArg1);
         sub_000000014091E200(pLocal1, pLocal2);
     }
@@ -4233,7 +4231,7 @@ void* sub_000000014091D3F0(Object_14091D3F0* pArg1, void* pArg2)
     if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
         sub_00000001409239E0(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
     Object_14091D3F0_1* pLocal1 = &pArg1->p00[pArg1->n08];
-    void* pLocal2 = sub_0000000140335550((void*)160, pLocal1);
+    void* pLocal2 = operator new(160, pLocal1);
     void* pLocal3 = sub_000000014091D560(pArg2);
     sub_000000014091E200(pLocal2, pLocal3);
     ++pArg1->n08;

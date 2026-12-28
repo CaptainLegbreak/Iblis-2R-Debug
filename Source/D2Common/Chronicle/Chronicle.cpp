@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <xmmintrin.h>
+#include <new>
 #include <cstring>
 #include <intrin.h>
 #include "D2Assert.h"
@@ -26,7 +27,6 @@ struct Group_140B300D0_13;
 struct Group_140B303F0_10;
 struct Joined_tLocal9_tLocal12;
 struct Left_140B2F590_140B2F520;
-struct Object_14086F3F0_1;
 struct Object_140B2F0F0;
 struct Object_140B2F1E0;
 struct Object_140B2F1E0_1;
@@ -1017,9 +1017,9 @@ bool SerializeToStream(Object_140B2FAB0_2* pArg1, Object_140B2FAB0* pArg2, void*
     memset(&tHeader.n70, 0, 20);
     tHeader.n70 = -0x3F151240;
     tHeader.n74 = 1;
-    tHeader.n76 = sub_00000001403A6640((long long)sub_0000000140B39560(&pArg1->n00));
-    tHeader.n78 = sub_00000001403A6640((long long)sub_0000000140B39560(&pArg1->n20));
-    tHeader.n7A = sub_00000001403A6640((long long)sub_0000000140B39560(&pArg1->n40));
+    tHeader.n76 = sub_00000001403A6640((unsigned long long)((long long)sub_0000000140B39560(&pArg1->n00)));
+    tHeader.n78 = sub_00000001403A6640((unsigned long long)((long long)sub_0000000140B39560(&pArg1->n20)));
+    tHeader.n7A = sub_00000001403A6640((unsigned long long)((long long)sub_0000000140B39560(&pArg1->n40)));
     if (sub_0000000140503460(pLocal1, pArg3) < (void*)20)
     {
         return false;
@@ -1132,9 +1132,9 @@ int sub_0000000140B300D0()
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(3);
     sub_0000000140B379E0(g_0000000149E92B10);
-    sub_0000000140B390A0(g_0000000149E92B10, sub_0000000140411090((unsigned char*)&pLocal1->uniqueItemsTbl));
+    sub_0000000140B390A0(g_0000000149E92B10, ((void*)pLocal1->uniqueItemsTbl.size()));
     int nLocal2 = 0;
-    for (; (void*)(long long)nLocal2 < sub_0000000140411090((unsigned char*)&pLocal1->uniqueItemsTbl); ++nLocal2)
+    for (; (void*)(long long)nLocal2 < ((void*)pLocal1->uniqueItemsTbl.size()); ++nLocal2)
     {
         void* pLocal3 = (unsigned char*)&pLocal1->uniqueItemsTbl;
         if (!sub_0000000140A45250(&((Object_140B300D0_1*)&((Vector_14040E610*)pLocal3)->operator[]((long long)nLocal2))->n2C))
@@ -1158,17 +1158,15 @@ int sub_0000000140B300D0()
     }
     sub_0000000140B39420(g_0000000149E92B10);
     sub_0000000140B378C0(g_0000000149E92B70);
-    sub_0000000140B38E60(g_0000000149E92B70, sub_000000014064A100(&pLocal1->n1300));
+    sub_0000000140B38E60(g_0000000149E92B70, ((void*)pLocal1->tbl1300.size()));
     int nLocal9 = 0;
-    for (; (void*)(long long)nLocal9 < sub_000000014064A100(&pLocal1->n1300); ++nLocal9)
+    for (; (void*)(long long)nLocal9 < ((void*)pLocal1->tbl1300.size()); ++nLocal9)
     {
-        void* pLocal10 = &pLocal1->n1300;
-        if (!((Object_140B300D0_3*)sub_000000014098B8D0(pLocal10, (void*)(long long)nLocal9))->n08)
+        if (!((Object_140B300D0_3*)((void*)&pLocal1->tbl1300[nLocal9]))->n08)
         {
             continue;
         }
-        void* pLocal11 = &pLocal1->n1300;
-        short nLocal12 = (short)((Object_140B300D0_3*)sub_000000014098B8D0(pLocal11, (void*)(long long)nLocal9))->n00;
+        short nLocal12 = (short)((Object_140B300D0_3*)((void*)&pLocal1->tbl1300[nLocal9]))->n00;
         int nLocal14;
         Group_140B300D0_13 tGroup13;
         tGroup13.nLocal13 = ((Object_140B300D0_4*)sub_0000000140B33FA0((short*)(&nLocal14), &nLocal12))->n00;
@@ -1180,8 +1178,7 @@ int sub_0000000140B300D0()
         {
             continue;
         }
-        void* pLocal19 = &pLocal1->n1300;
-        void* pLocal20 = sub_000000014098B8D0(pLocal19, (void*)(long long)nLocal9);
+        void* pLocal20 = ((void*)&pLocal1->tbl1300[nLocal9]);
         sub_0000000140B331A0(g_0000000149E92B70, &pLocal20);
     }
     sub_0000000140B392E0(g_0000000149E92B70);
@@ -1207,12 +1204,11 @@ int sub_0000000140B303F0()
     }
     D2DataTablesStrc* pLocal6 = (D2DataTablesStrc*)DataTablesGetInstance(3);
     sub_0000000140B37920(g_0000000149E92B58);
-    sub_0000000140B38F20(g_0000000149E92B58, sub_00000001409A1AD0(&pLocal6->n1320));
+    sub_0000000140B38F20(g_0000000149E92B58, ((void*)pLocal6->runewordUICategoryTbl.size()));
     int nLocal7 = 0;
-    for (; (void*)(long long)nLocal7 < sub_00000001409A1AD0(&pLocal6->n1320); ++nLocal7)
+    for (; (void*)(long long)nLocal7 < ((void*)pLocal6->runewordUICategoryTbl.size()); ++nLocal7)
     {
-        void* pLocal8 = &pLocal6->n1320;
-        unsigned short nLocal9 = ((Object_140B303F0_3*)sub_000000014098B940(pLocal8, (void*)(long long)nLocal7))->n00;
+        unsigned short nLocal9 = ((Object_140B303F0_3*)((void*)&pLocal6->runewordUICategoryTbl[nLocal7]))->n00;
         int nLocal11;
         Group_140B303F0_10 tGroup10;
         tGroup10.nLocal10 = ((Object_140B303F0_4*)sub_0000000140B34150(&nLocal11, &nLocal9))->n00;
@@ -1224,8 +1220,7 @@ int sub_0000000140B303F0()
         {
             continue;
         }
-        void* pLocal16 = &pLocal6->n1320;
-        void* pLocal17 = sub_000000014098B940(pLocal16, (void*)(long long)nLocal7);
+        void* pLocal17 = ((void*)&pLocal6->runewordUICategoryTbl[nLocal7]);
         sub_0000000140B33290(g_0000000149E92B58, &pLocal17);
     }
     return sub_0000000140382210((unsigned long long)(sub_0000000140B39580(g_0000000149E92B40)));
@@ -1236,7 +1231,7 @@ int sub_0000000140B30640()
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(3);
     sub_0000000140B37A40(g_0000000149E92B28);
-    sub_0000000140B39220(g_0000000149E92B28, (char*)sub_00000001408B8670((unsigned char*)&pLocal1->setsTbl) + (long long)sub_0000000140411070((unsigned char*)&pLocal1->setItemsTbl));
+    sub_0000000140B39220(g_0000000149E92B28, (char*)((void*)pLocal1->setsTbl.size()) + (long long)((void*)pLocal1->setItemsTbl.size()));
     int nLocal2 = 0;
     void* pLocal3 = (unsigned char*)&pLocal1->setsTbl;
     Object_140B30640_1* pLocal4 = (Object_140B30640_1*)sub_000000014086F030(pLocal3);
@@ -1391,7 +1386,7 @@ void* sub_0000000140B31640(Object_140B31640* pArg1, Object_140B31640_2* pArg2)
 // 0x0000000140B31770
 void* sub_0000000140B31770(void* pArg1, unsigned char nArg2, void* pArg3, void* pArg4)
 {
-    Object_140B31770* pLocal1 = (Object_140B31770*)sub_0000000140335550((void*)8, sub_0000000140B32B10(sub_0000000140B31FD0(pArg3)));
+    Object_140B31770* pLocal1 = (Object_140B31770*)operator new(8, sub_0000000140B32B10(sub_0000000140B31FD0(pArg3)));
     pLocal1->p00 = ((Object_140B31770_1*)((void*(*)(void*))sub_0000000140B33840)(pArg4))->p00;
     return pArg3;
 }
@@ -1399,7 +1394,7 @@ void* sub_0000000140B31770(void* pArg1, unsigned char nArg2, void* pArg3, void* 
 // 0x0000000140B317E0
 void* sub_0000000140B317E0(void* pArg1, unsigned char nArg2, void* pArg3, void* pArg4)
 {
-    Object_140B317E0* pLocal1 = (Object_140B317E0*)sub_0000000140335550((void*)8, sub_0000000140B32B10(sub_0000000140B31FD0(pArg3)));
+    Object_140B317E0* pLocal1 = (Object_140B317E0*)operator new(8, sub_0000000140B32B10(sub_0000000140B31FD0(pArg3)));
     pLocal1->p00 = ((Object_140B317E0_1*)sub_0000000140B337D0(sub_0000000140B33E30(pArg4)))->p00;
     return pArg3;
 }
@@ -1419,7 +1414,7 @@ void* sub_0000000140B32140(void* pArg1, void* pArg2, Object_140B32140* pArg3, un
 {
     for (; sub_0000000140B316A0(&pArg1, &pArg2); ++pArg3, sub_0000000140B34D70(&pArg1))
     {
-        void* pLocal1 = sub_0000000140335550((void*)12, sub_0000000140B32B30(pArg3));
+        void* pLocal1 = operator new(12, sub_0000000140B32B30(pArg3));
         void* pLocal2 = sub_0000000140B34BF0(&pArg1);
         sub_0000000140B34820((Object_140B34820*)pLocal1, (Object_140B34820_1*)pLocal2);
     }
@@ -1439,7 +1434,7 @@ void* sub_0000000140B32440(Object_140B32440_1* pArg1, void* pArg2, Object_140B32
 {
     for (; pArg1 != pArg2; pArg3 = (Object_140B32440*)(&pArg3->n150), pArg1 = (Object_140B32440_1*)(&pArg1->n150))
     {
-        void* pLocal1 = sub_0000000140335550((void*)12, sub_0000000140B32B30(pArg3));
+        void* pLocal1 = operator new(12, sub_0000000140B32B30(pArg3));
         void* pLocal2 = sub_0000000140B33E20(pArg1);
         sub_0000000140B34820((Object_140B34820*)((Object_140B34820*)pLocal1), (Object_140B34820_1*)((Object_140B34820_1*)pLocal2));
     }
@@ -1549,7 +1544,7 @@ void* sub_0000000140B32FD0(Object_140B32FD0* pArg1)
     if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
         sub_0000000140B39160(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
     Object_140B32FD0_1* pLocal1 = &pArg1->p00[pArg1->n08];
-    void* pLocal2 = sub_0000000140335550((void*)12, pLocal1);
+    void* pLocal2 = operator new(12, pLocal1);
     __stosb((unsigned char*)pLocal2, 0, 12);
     ++pArg1->n08;
     return pLocal1;
@@ -1619,7 +1614,7 @@ void* sub_0000000140B33AC0(Object_140B33AC0* pArg1, void* pArg2, void* pArg3)
         return pArg2;
     }
     void* pLocal9 = sub_0000000140B37470(&nLocal3, (void*)1);
-    void* pLocal10 = sub_0000000140335550((void*)24, pLocal9);
+    void* pLocal10 = operator new(24, pLocal9);
     void* pLocal11 = sub_0000000140B33790(pArg3);
     sub_0000000140B31500(pLocal10, pLocal6, pLocal11);
     *pLocal5 = pLocal9;

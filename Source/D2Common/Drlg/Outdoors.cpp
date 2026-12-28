@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <cstdlib>
 #include <cstring>
+#include <new>
 #include <intrin.h>
 #include "D2HaltAssert.h"
 #include "D2Assert.h"
@@ -769,8 +770,8 @@ int DRLGOUTDOORS_SpawnPresetFarAway(unsigned char nArg1, DRLG_LEVEL* pArg2, Obje
     int nLocal3 = pArg2->tCoords.nBackCornerTileY;
     int nLocal4 = pLocal1->nB0 - 2;
     int nLocal5 = pLocal1->nB4 - 2;
-    int nLocal6 = sub_0000000140491100((D2SeedStrc*)((unsigned char*)&pArg2->tSeed), nLocal4);
-    int nLocal7 = sub_0000000140491100((D2SeedStrc*)((unsigned char*)&pArg2->tSeed), nLocal5);
+    int nLocal6 = sub_0000000140491100((unsigned char*)&pArg2->tSeed, nLocal4);
+    int nLocal7 = sub_0000000140491100((unsigned char*)&pArg2->tSeed, nLocal5);
     int nLocal8 = pArg3->n08 / 2 + pArg3->n00;
     int nLocal9 = pArg3->n0C / 2 + pArg3->n04;
     int nLocal10 = 0;
@@ -830,8 +831,8 @@ int DRLGOUTDOORS_SpawnOutdoorLevelPreset(unsigned char nArg1, DRLG_LEVEL* pArg2,
     nLocal5 = 0;
     for (; nLocal5 < nLocal4; ++nLocal5)
     {
-        int nLocal7 = sub_0000000140491100((D2SeedStrc*)(&pArg2->tSeed), nLocal4);
-        int nLocal8 = sub_0000000140491100((D2SeedStrc*)(&pArg2->tSeed), nLocal4);
+        int nLocal7 = sub_0000000140491100(&pArg2->tSeed, nLocal4);
+        int nLocal8 = sub_0000000140491100(&pArg2->tSeed, nLocal4);
         tLocal6.n00 = ((long long*)((char*)&tLocal6 + 16))[nLocal7];
         *(Object_140B62EC0_4*)&((long long*)((char*)&tLocal6 + 16))[nLocal7] = *(Object_140B62EC0_4*)&((long long*)((char*)&tLocal6 + 16))[nLocal8];
         ((long long*)((char*)&tLocal6 + 16))[nLocal8] = tLocal6.n00;
@@ -879,8 +880,8 @@ int DRLGOUTDOORS_SpawnRandomOutdoorDS1(unsigned char nArg1, DRLG_LEVEL* pArg2, i
     nLocal6 = 0;
     for (; nLocal6 < nLocal5; ++nLocal6)
     {
-        int nLocal8 = sub_0000000140491100((D2SeedStrc*)(&pArg2->tSeed), nLocal5);
-        int nLocal9 = sub_0000000140491100((D2SeedStrc*)(&pArg2->tSeed), nLocal5);
+        int nLocal8 = sub_0000000140491100(&pArg2->tSeed, nLocal5);
+        int nLocal9 = sub_0000000140491100(&pArg2->tSeed, nLocal5);
         long long nLocal10 = ((long long*)((char*)&tLocal7 + 8))[nLocal8];
         *(Object_140B63180_5*)&((long long*)((char*)&tLocal7 + 8))[nLocal8] = *(Object_140B63180_5*)&((long long*)((char*)&tLocal7 + 8))[nLocal9];
         ((long long*)((char*)&tLocal7 + 8))[nLocal9] = nLocal10;
@@ -970,8 +971,8 @@ void DRLGOUTDOORS_SpawnAct12Waypoint(unsigned char nVersion, D2DrlgLevelStrc* pt
     }
     for (ii = 0; ii < nSizeP; ++ii)
     {
-        int nFirst = sub_0000000140491100((D2SeedStrc*)(&((D2DrlgLevelStrc_in63600*)ptLevel)->tSeed), nSizeP);
-        int nSecond = sub_0000000140491100((D2SeedStrc*)(&((D2DrlgLevelStrc_in63600*)ptLevel)->tSeed), nSizeP);
+        int nFirst = sub_0000000140491100(&((D2DrlgLevelStrc_in63600*)ptLevel)->tSeed, nSizeP);
+        int nSecond = sub_0000000140491100(&((D2DrlgLevelStrc_in63600*)ptLevel)->tSeed, nSizeP);
         D2GridPointStrc tPoint = atPoints[nFirst];
         atPoints[nFirst] = atPoints[nSecond];
         atPoints[nSecond] = tPoint;
@@ -1016,8 +1017,8 @@ void DRLGOUTDOORS_SpawnAct12Shrines(Object_140B63BC0* pArg1, int nArg2)
     nLocal6 = 0;
     for (; nLocal6 < nLocal5; ++nLocal6)
     {
-        int nLocal8 = sub_0000000140491100((D2SeedStrc*)(&pArg1->n1E4), nLocal5);
-        int nLocal9 = sub_0000000140491100((D2SeedStrc*)(&pArg1->n1E4), nLocal5);
+        int nLocal8 = sub_0000000140491100(&pArg1->n1E4, nLocal5);
+        int nLocal9 = sub_0000000140491100(&pArg1->n1E4, nLocal5);
         tLocal7.n00 = ((long long*)((char*)&tLocal7 + 8))[nLocal8];
         *(Object_140B63BC0_4*)&((long long*)((char*)&tLocal7 + 8))[nLocal8] = *(Object_140B63BC0_4*)&((long long*)((char*)&tLocal7 + 8))[nLocal9];
         ((long long*)((char*)&tLocal7 + 8))[nLocal9] = tLocal7.n00;
@@ -1184,7 +1185,7 @@ static int sub_0000000140B64340(unsigned char nArg1, DRLG_LEVEL* pArg2, int nArg
         D2_HALT_ASSERT_TEXT(pLocal2->n3C, "ptPresetDef->nFiles");
         pLocal1->n00 = pLocal2->n00;
         pLocal1->n04 = pLocal2->n3C;
-        pLocal1->n08 = sub_0000000140491100((D2SeedStrc*)((unsigned char*)&pArg2->tSeed), pLocal2->n3C);
+        pLocal1->n08 = sub_0000000140491100((unsigned char*)&pArg2->tSeed, pLocal2->n3C);
         pLocal1->p10 = (*(Object_140B64340 **)&pArg2->p1F0);
         (*(Object_140B64340 **)&pArg2->p1F0) = pLocal1;
     }
@@ -1340,7 +1341,7 @@ void* sub_0000000140B64C80(Object_140B64C80_1* pArg1, int nArg2)
 void* sub_0000000140B659F0(void* pArg1)
 {
     Object_140B659F0* pLocal1 = (Object_140B659F0*)sub_0000000141A00430();
-    void* pLocal2 = sub_0000000140335550((void*)832, pLocal1->Slot1(832, 16));
+    void* pLocal2 = operator new(832, pLocal1->Slot1(832, 16));
     __stosb((unsigned char*)pLocal2, 0, 832);
     void* pLocal3 = sub_0000000140B65A80((Object_140B65A80*)pLocal2);
     return pLocal3;

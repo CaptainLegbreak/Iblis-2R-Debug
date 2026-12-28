@@ -21,6 +21,11 @@ struct vector
     unsigned long long m_capacity;          // 0x10
 
     unsigned long long size() const { return m_size; }
+    // one body in Debug under several addresses: the const and the plain ones
+    T* data() const { return m_data; }
+    T* begin() const { return m_data; }
+    T* cbegin() const { return m_data; }
+    T* cdata() const { return m_data; }
     const T& operator[](unsigned long long n) const
     {
 #line 459 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\vector.h"

@@ -3,6 +3,7 @@
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
+#include "D2Common/Inlines.h"
 #include "D2R/Drlg.h"
 #include "D2R/ItemData.h"
 
@@ -16,10 +17,7 @@ struct D2ItemSpotStrc;
 struct D2ItemsTable;
 struct D2ItemsTxt;
 struct Inventory;
-struct Object_140420460;
-struct Object_1404C82D0;
 struct Object_14095E090_1;
-struct Object_140A6A120;
 struct Object_140A6A6A0;
 struct Object_140A6B1B0;
 struct Object_140A6B1F0;
@@ -157,13 +155,10 @@ void sub_0000000140A803A0(void* pArg1);   // 0x0000000140A803A0
 
 // outside the folder
 D2ClientGlobalsStrc* GetGlobalInitParams();   // 0x00000001403341C0
-void* sub_0000000140335550(void*, void*);   // 0x0000000140335550
 bool sub_0000000140336850();   // 0x0000000140336850
 bool sub_0000000140336860();   // 0x0000000140336860
 void* UnitGetFromId(int, int);   // 0x000000014039C750
-void* sub_0000000140420460(Object_140420460*);   // 0x0000000140420460
 void sub_00000001404AD310(void*, void*);   // 0x00000001404AD310
-void* sub_00000001404C82D0(Object_1404C82D0*, void*);   // 0x00000001404C82D0
 int sub_0000000140571070(int);   // 0x0000000140571070
 void* sub_000000014068AD90(void*);   // 0x000000014068AD90
 void* sub_000000014070C780(void*);   // 0x000000014070C780
@@ -181,7 +176,6 @@ D2ItemsTxt* DataTablesGetItemStatsByCode(unsigned char, unsigned int, Object_140
 int sub_000000014095E940(unsigned char, int);   // 0x000000014095E940
 int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
-unsigned int UnitGetMode(const UNIT*);   // 0x00000001409F3EF0
 ItemData* ItemGetData(UNIT*);   // 0x00000001409F4C50
 void UNITS_SetXForStaticUnit(UNIT*, int);   // 0x00000001409F6C50
 void UNITS_SetYForStaticUnit(UNIT*, int);   // 0x00000001409F6DB0
@@ -195,7 +189,6 @@ void sub_0000000140A05270(void*);   // 0x0000000140A05270
 void sub_0000000140A052F0(void*);   // 0x0000000140A052F0
 void* sub_0000000140A09B20(void*);   // 0x0000000140A09B20
 void sub_0000000140A09BB0(void*, void*);   // 0x0000000140A09BB0
-unsigned char ItemGetBodyLoc(UNIT*);   // 0x0000000140A3F330
 int ItemGetQuality(UNIT*);   // 0x0000000140A3F7E0
 unsigned short ItemGetMagicSuffix(UNIT*, int);   // 0x0000000140A3FCB0
 int ITEMSDataTestFlagsDebug(UNIT*, int, int, void*);   // 0x0000000140A40170
@@ -210,7 +203,6 @@ void ITEMS_GetDimensions(void*, void*, void*, const char*, int);   // 0x00000001
 int ITEMSGetType(void*);   // 0x0000000140A42620
 int sub_0000000140A42910(UNIT*, UNIT*, int, int*, int*, int*, int);   // 0x0000000140A42910
 int sub_0000000140A42F90(UNIT*, int);   // 0x0000000140A42F90
-unsigned char ItemGetInvPage(UNIT*);   // 0x0000000140A43D20
 void ItemSetInvPage(UNIT*, unsigned char);   // 0x0000000140A43DE0
 int ITEMS_CheckWeaponIfTwoHanded(void*);   // 0x0000000140A44FB0
 int sub_0000000140A45320(void*, int);   // 0x0000000140A45320
@@ -228,8 +220,6 @@ void* ITEMS_GetColor(void*, void*, void*, int);   // 0x0000000140A49020
 int ItemsCanStack(UNIT*, UNIT*);   // 0x0000000140A49F20
 int ITEMS_CanBeEquipped(void*);   // 0x0000000140A4A4B0
 int sub_0000000140A4B040(void*, void*, int);   // 0x0000000140A4B040
-void* sub_0000000140A6A120(Object_140A6A120*, int, int);   // 0x0000000140A6A120
-void* sub_0000000140A6A180(void*, void*);   // 0x0000000140A6A180
 void* sub_0000000140A6AB50(void*);   // 0x0000000140A6AB50
 void* sub_0000000140A6AB70(void*);   // 0x0000000140A6AB70
 bool sub_0000000140A6AC30(void*);   // 0x0000000140A6AC30
@@ -270,7 +260,6 @@ void sub_0000000140B10880(unsigned char, int, int, void*);   // 0x0000000140B108
 void sub_0000000140B10940(unsigned char, int, short*);   // 0x0000000140B10940
 void sub_0000000140B109D0(unsigned char, int, int*);   // 0x0000000140B109D0
 bool sub_0000000140C6BB50(Object_140C6BB50*);   // 0x0000000140C6BB50
-void* sub_0000000141A00380();   // 0x0000000141A00380
 void* sub_0000000141A00430();   // 0x0000000141A00430
 int sub_0000000143776CB0(char*, char*);   // 0x0000000143776CB0
 int SStrPrintf(char*, unsigned long long, const char*, ...);   // 0x00000001437DCF20

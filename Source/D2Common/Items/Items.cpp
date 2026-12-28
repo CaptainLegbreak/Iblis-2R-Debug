@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
+#include <new>
 #include <intrin.h>
 #include "D2Assert.h"
 #include "D2R/ItemData.h"
@@ -44,7 +45,8 @@ struct D2AssertSite;
 struct D2InventoryStrc;
 struct D2ItemTypesTxt;
 struct D2ItemsTxt;
-struct D2SkillsTxt;
+struct D2SkillsTxt_in4C120;
+struct D2SkillsTxt_in648C0;
 struct D2StatListExStrc;
 struct D2StatListStrc;
 struct D2StringStrc;
@@ -52,7 +54,6 @@ struct D2UniqueItemsTxt;
 struct Interface_140A55890;
 struct Interface_140A55E60;
 struct ItemModifier;
-struct Object_140420460;
 struct Object_140914E60;
 struct Object_1409156D0_2;
 struct Object_14095E090_1;
@@ -333,7 +334,18 @@ struct D2ItemsTxt
     char _unk0x156[0x67];
     unsigned char n1BD;                     // 0x1BD
 };
-struct D2SkillsTxt
+struct D2SkillsTxt_in4C120
+{
+    char _unk0x00[0x2C];
+    char nCharClass;                        // 0x2C
+    char _unk0x2D[0x1DD];
+    short nItemEffect;                      // 0x20A
+    char _unk0x20C[0x8];
+    short nAiRating;                        // 0x214
+    char _unk0x216[0x26];
+    short n23C;                             // 0x23C
+};
+struct D2SkillsTxt_in648C0
 {
     char _unk0x00[0x2C];
     char nCharClass;                        // 0x2C
@@ -1877,15 +1889,13 @@ int ITEMS_CheckItemTypeIdByItemId(unsigned char ver, int nArg2, int nItemType)
     if (nType < 0 || nType >= DataTablesGetNumItemTypes(ver))
         return 0;
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(ver);
-    void* pLocal2 = &pLocal1->n1368;
-    int* pLocal3 = (int*)sub_0000000140867EE0(pLocal2, (void*)(long long)(nType * pLocal1->n1360));
+    int* pLocal3 = (int*)((void*)&pLocal1->tbl1368[(long long)(nType * pLocal1->n1360)]);
     if (pLocal3[nItemType >> 5] & gdwBitMasks[nItemType & 0x1F])
         return 1;
     nType = ptItem->n130;
     if (nType == 0 || nType >= DataTablesGetNumItemTypes(ver))
         return 0;
-    void* pLocal4 = &pLocal1->n1368;
-    pLocal3 = (int*)sub_0000000140867EE0(pLocal4, (void*)(long long)(nType * pLocal1->n1360));
+    pLocal3 = (int*)((void*)&pLocal1->tbl1368[(long long)(nType * pLocal1->n1360)]);
     return pLocal3[nItemType >> 5] & gdwBitMasks[nItemType & 0x1F];
 }
 
@@ -1901,8 +1911,7 @@ int ITEMS_CheckType(unsigned char ver, int nType, int nItemType)
     if (nItemType < 0 || nItemType >= DataTablesGetNumItemTypes(ver))
         return 0;
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(ver);
-    void* pLocal2 = &pLocal1->n1368;
-    int* pLocal3 = (int*)sub_0000000140867EE0(pLocal2, (void*)(long long)(nType * pLocal1->n1360));
+    int* pLocal3 = (int*)((void*)&pLocal1->tbl1368[(long long)(nType * pLocal1->n1360)]);
     return pLocal3[nItemType >> 5] & gdwBitMasks[nItemType & 0x1F];
 }
 
@@ -1921,8 +1930,7 @@ int ITEMSIsA(UNIT* hItem, int nArg2)
     if (nLocal3 == -1)
         return 0;
     D2DataTablesStrc* pLocal4 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)hItem));
-    void* pLocal5 = &pLocal4->n1368;
-    int* pLocal6 = (int*)sub_0000000140867EE0(pLocal5, (void*)(long long)(nLocal3 * pLocal4->n1360));
+    int* pLocal6 = (int*)((void*)&pLocal4->tbl1368[(long long)(nLocal3 * pLocal4->n1360)]);
     if (pLocal6[nArg2 >> 5] & gdwBitMasks[nArg2 & 0x1F])
         return 1;
     int nLocal7 = UnitGetClassEx(hItem, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x1283);
@@ -1933,8 +1941,7 @@ int ITEMSIsA(UNIT* hItem, int nArg2)
     if (pLocal9->n130 <= 0 || pLocal9->n130 >= DataTablesGetNumItemTypes(UnitGetGameVersion((UNIT const*)hItem)))
         return 0;
     nLocal3 = pLocal9->n130;
-    void* pLocal10 = &pLocal4->n1368;
-    pLocal6 = (int*)sub_0000000140867EE0(pLocal10, (void*)(long long)(nLocal3 * pLocal4->n1360));
+    pLocal6 = (int*)((void*)&pLocal4->tbl1368[(long long)(nLocal3 * pLocal4->n1360)]);
     return pLocal6[nArg2 >> 5] & gdwBitMasks[nArg2 & 0x1F];
 }
 
@@ -5201,8 +5208,8 @@ unsigned char sub_0000000140A4B940(unsigned char nArg1, ItemModifier nArg2, int 
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     int nLocal2 = nArg2.nCode;
 #line 9074 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
-    D2_ASSERT_TEXT(nLocal2 >= 0 && (void*)(long long)nLocal2 < sub_00000001408B8650(&pLocal1->n240), "idx >= 0 && size_t(idx) < dataTable->magicPropCodeTbl.size()");
-    if (nLocal2 < 0 || (void*)(long long)nLocal2 >= sub_00000001408B8650(&pLocal1->n240))
+    D2_ASSERT_TEXT(nLocal2 >= 0 && (void*)(long long)nLocal2 < ((void*)pLocal1->magicPropCodeTbl.size()), "idx >= 0 && size_t(idx) < dataTable->magicPropCodeTbl.size()");
+    if (nLocal2 < 0 || (void*)(long long)nLocal2 >= ((void*)pLocal1->magicPropCodeTbl.size()))
     {
         return 0;
     }
@@ -5210,8 +5217,7 @@ unsigned char sub_0000000140A4B940(unsigned char nArg1, ItemModifier nArg2, int 
     {
         return 1;
     }
-    void* pLocal3 = &pLocal1->n240;
-    Object_140A4B940_2* pLocal4 = (Object_140A4B940_2*)sub_00000001408B8010(pLocal3, (void*)(long long)nLocal2);
+    Object_140A4B940_2* pLocal4 = (Object_140A4B940_2*)((void*)&pLocal1->magicPropCodeTbl[nLocal2]);
     void* pLocal5;
     return sub_0000000140A5F5E0((Object_140A5F5E0*)(&pLocal4->n20), (Object_140A5F5E0*)(&pLocal4->n2E), ((Object_140A4B940_1*)sub_0000000140A5FC20(&pLocal5, &nArg3))->p00);
 }
@@ -5226,19 +5232,17 @@ int sub_0000000140A4BAB0(unsigned char nArg1, Code nArg2)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     int nLocal2 = (short)(*(unsigned short*)&nArg2);
 #line 9107 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
-    D2_ASSERT_TEXT(nLocal2 >= 0 && (void*)(long long)nLocal2 < sub_00000001408B8650(&pLocal1->n240), "idx >= 0 && size_t(idx) < dataTable->magicPropCodeTbl.size()");
-    if (nLocal2 < 0 || (void*)(long long)nLocal2 >= sub_00000001408B8650(&pLocal1->n240))
+    D2_ASSERT_TEXT(nLocal2 >= 0 && (void*)(long long)nLocal2 < ((void*)pLocal1->magicPropCodeTbl.size()), "idx >= 0 && size_t(idx) < dataTable->magicPropCodeTbl.size()");
+    if (nLocal2 < 0 || (void*)(long long)nLocal2 >= ((void*)pLocal1->magicPropCodeTbl.size()))
     {
         return 4;
     }
-    void* pLocal3 = &pLocal1->n240;
     void* pLocal4;
-    if (((Object_140A4BAB0_1*)sub_00000001408B8010(pLocal3, (void*)(long long)nLocal2))->n2E < 0 || (pLocal4 = &pLocal1->n240, ((Object_140A4BAB0_1*)sub_00000001408B8010(pLocal4, (void*)(long long)nLocal2))->n2E >= 7))
+    if (((Object_140A4BAB0_1*)((void*)&pLocal1->magicPropCodeTbl[nLocal2]))->n2E < 0 || (pLocal4 = (unsigned char*)&pLocal1->magicPropCodeTbl, ((Object_140A4BAB0_1*)sub_00000001408B8010(pLocal4, (void*)(long long)nLocal2))->n2E >= 7))
     {
         return 4;
     }
-    void* pLocal5 = &pLocal1->n240;
-    return ((Object_140A4BAB0_1*)sub_00000001408B8010(pLocal5, (void*)(long long)nLocal2))->n2E;
+    return ((Object_140A4BAB0_1*)((void*)&pLocal1->magicPropCodeTbl[nLocal2]))->n2E;
 }
 
 // 0x0000000140A4BC00
@@ -5489,7 +5493,7 @@ static int ITEMS_GetRequiredLevel(void* pArg1, void* pArg2)
     for (; nLocal46 < nLocal44; ++nLocal46)
     {
         int nLocal47 = (unsigned short)(tLocal45.a00[nLocal46].n00 & 0xFFFF);
-        D2SkillsTxt* pLocal48 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal47);
+        D2SkillsTxt_in4C120* pLocal48 = (D2SkillsTxt_in4C120*)((const D2SkillsTxt_in4C120*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal47));
         if (!pLocal48)
         {
             continue;
@@ -5502,7 +5506,7 @@ static int ITEMS_GetRequiredLevel(void* pArg1, void* pArg2)
     for (; nLocal51 < nLocal49; ++nLocal51)
     {
         int nLocal52 = (unsigned short)(tLocal50.a00[nLocal51].n00 & 0xFFFF);
-        D2SkillsTxt* pLocal53 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal52);
+        D2SkillsTxt_in4C120* pLocal53 = (D2SkillsTxt_in4C120*)((const D2SkillsTxt_in4C120*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal52));
         if (!pLocal53)
         {
             continue;
@@ -7147,7 +7151,7 @@ static int ITEMS_DecodeItemBitstreamComplete(void* pArg1, void* pArg2, int nArg3
                 nLocal15 = -1;
             }
             D2DataTablesStrc* pLocal16 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal5);
-            if ((void*)(long long)nLocal15 >= sub_0000000140411090((unsigned char*)&pLocal16->uniqueItemsTbl))
+            if ((void*)(long long)nLocal15 >= ((void*)pLocal16->uniqueItemsTbl.size()))
             {
                 nLocal15 = -1;
             }
@@ -8802,7 +8806,7 @@ static bool sub_0000000140A5F180(int** pArg1, short* pArg2)
 void* sub_0000000140A5F360(void* pArg1)
 {
     Object_140A5F360* pLocal1 = (Object_140A5F360*)sub_0000000141A00430();
-    void* pLocal2 = sub_0000000140335550((void*)72, pLocal1->Slot1(72, 16));
+    void* pLocal2 = operator new(72, pLocal1->Slot1(72, 16));
     __stosb((unsigned char*)pLocal2, 0, 72);
     void* pLocal3 = pLocal2;
     return pLocal3;
@@ -8812,7 +8816,7 @@ void* sub_0000000140A5F360(void* pArg1)
 void* D2ItemDataStrc_Alloc(void* pArg1)
 {
     Object_140A5F3F0* pLocal1 = (Object_140A5F3F0*)sub_0000000141A00430();
-    void* pLocal2 = sub_0000000140335550((void*)224, pLocal1->Slot1(224, 16));
+    void* pLocal2 = operator new(224, pLocal1->Slot1(224, 16));
     __stosb((unsigned char*)pLocal2, 0, 224);
     void* pLocal3 = pLocal2;
     return pLocal3;
@@ -8955,13 +8959,13 @@ static unsigned char sub_0000000140A646A0(Object_140A646A0* pArg1, int nArg2)
 // 0x0000000140A648C0
 int sub_0000000140A648C0(unsigned char nArg1, int nArg2)
 {
-    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nArg1, nArg2);
+    D2SkillsTxt_in648C0* pLocal1 = (D2SkillsTxt_in648C0*)SKILLS_GetSkillsTxtRecord(nArg1, nArg2);
     if (!pLocal1)
     {
         return 0;
     }
     int nLocal2 = pLocal1->n23C;
-    if (nLocal2 < 0 || (void*)(long long)nLocal2 >= sub_000000014039A1B0(&((Object_140A648C0_1*)DataTablesGetInstance(nArg1))->n1190))
+    if (nLocal2 < 0 || (void*)(long long)nLocal2 >= ((void*)((D2DataTablesStrc*)DataTablesGetInstance(nArg1))->tbl1190.size()))
     {
         return 0;
     }

@@ -3,6 +3,7 @@
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
+#include "D2Common/Inlines.h"
 #include "D2R/Drlg.h"
 #include "D2R/ItemData.h"
 
@@ -12,7 +13,6 @@ enum class E8 : unsigned char {};
 
 struct D2ItemsTxt;
 struct D2Record1414811A0Strc;
-struct Object_14086F3F0_1;
 struct Object_140B2F590;
 struct Object_140B2FAB0;
 struct Object_140B2FAB0_2;
@@ -99,33 +99,23 @@ void sub_0000000140B36BA0(Object_140B36BA0* pArg1, Object_140B36BA0_1* pArg2);  
 void* sub_0000000140B382C0(Object_140B382C0_1* pArg1, void* pArg2);   // 0x0000000140B382C0
 
 // outside the folder
-void* sub_0000000140335550(void*, void*);   // 0x0000000140335550
 void* sub_0000000140344420(void*);   // 0x0000000140344420
-unsigned short sub_00000001403A6640(long long);   // 0x00000001403A6640
 void* sub_00000001403EB6D0(void*);   // 0x00000001403EB6D0
 void* sub_00000001403ED120(void*, void*);   // 0x00000001403ED120
 void* sub_00000001403EDFF0(void*, void*);   // 0x00000001403EDFF0
-void* sub_0000000140411070(void*);   // 0x0000000140411070
-void* sub_0000000140411090(void*);   // 0x0000000140411090
 void* sub_0000000140472AD0(void*);   // 0x0000000140472AD0
 void* sub_0000000140503460(void*, void*);   // 0x0000000140503460
 void* sub_0000000140503930(void*);   // 0x0000000140503930
 void* sub_0000000140539080(const float&, const float&, const float&);   // 0x0000000140539080
-void* sub_000000014064A100(void*);   // 0x000000014064A100
 int sub_000000014065C780(void*);   // 0x000000014065C780
 void* sub_00000001406ADEC0(void*);   // 0x00000001406ADEC0
 void* sub_00000001406ADEE0(void*);   // 0x00000001406ADEE0
 void* sub_000000014086F030(void*);   // 0x000000014086F030
-void* sub_000000014086F3F0(Object_14086F3F0_1*);   // 0x000000014086F3F0
-void* sub_00000001408B8670(void*);   // 0x00000001408B8670
 D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 int DATATBLS_GetItemIdFromItemCode(unsigned char, int);   // 0x000000014095E120
 void* sub_000000014095EBC0(unsigned char);   // 0x000000014095EBC0
 int sub_00000001409852A0(short*);   // 0x00000001409852A0
-void* sub_000000014098B8D0(void*, void*);   // 0x000000014098B8D0
-void* sub_000000014098B940(void*, void*);   // 0x000000014098B940
 void* sub_000000014098BDA0(void*, void*);   // 0x000000014098BDA0
-void* sub_00000001409A1AD0(void*);   // 0x00000001409A1AD0
 void* sub_00000001409A1BF0(void*);   // 0x00000001409A1BF0
 void* sub_0000000140A044D0(void*, void*);   // 0x0000000140A044D0
 void* sub_0000000140A09910(void*, void*);   // 0x0000000140A09910
@@ -250,4 +240,3 @@ void LOGMANAGER_LogWritePrefixedLine(const char*, const char*, ...);   // 0x0000
 void BITMANIP_Initialize(Object_1419F3AF0*, void*, long long);   // 0x00000001419F3AF0
 void* BITMANIP_GetSize(Object_1419F3B90*);   // 0x00000001419F3B90
 void BitBufferPushInt(Object_1419F3BD0*, int, unsigned long long, void*, int);   // 0x00000001419F3BD0
-int BITMANIP_Read(void*, void*, void*, int);   // 0x00000001419F3F20

@@ -18,8 +18,6 @@
         static VerifySite site = { __FILE__, __LINE__, "", "Verification Failed", "BC_VERIFY: " #expr, 2 }; \
         return D2_ReportAssert((D2AssertSite*)&site); }() && (__debugbreak(), 0))))
 
-struct Object_1409D14A0;
-struct Object_1409D14A0_1;
 struct Object_140A2B880;
 struct Object_140B6EA90;
 struct Object_140B6EE30_1;
@@ -1096,7 +1094,7 @@ void* FindHTile(DRLG_ROOM* pArg1, int nArg2, void* pArg3)
         BC_VERIFY_TEXT(aLocal6[nLocal7], "phTileArray[ii]");
         nLocal8 += sub_0000000143EAE510((sub_0000000143EAE510_Object*)aLocal6[nLocal7]);
     }
-    int nLocal9 = sub_0000000140491100((D2SeedStrc*)(&pArg1->tSeed), nLocal8) + 1;
+    int nLocal9 = sub_0000000140491100(&pArg1->tSeed, nLocal8) + 1;
     nLocal7 = 0;
     for (; nLocal8 && nLocal5 > 1 && nLocal9 > 0; ++nLocal7)
     {

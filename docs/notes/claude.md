@@ -198,3 +198,12 @@
   - 0x140A71B00 is a plain switch. 0x140A68390 really has gotos.
   - `&base()[size()]` is `base() + size()` (0x1409AFDA0). 0x140B537C0 passes a buffer and its size as size_t.
 - `tools/file_check.py` compiles a file once per batch now; a broken function is still reported.
+
+## Why DataTbls matched ReleaseAssert so rarely (27 Dec 2026)
+
+- D2DataTablesStrc has the same layout in both builds (over 60 offsets compared); layout was not the reason.
+- The cause: every table is a blz::vector<Row>, and our sources called its operator[], size() and data() as unknown outside functions. ReleaseAssert folds them in. 99 tables
+  now have typed vectors, 35 with the name an assert prints. The same for placement new (0x140335550) and 92 small functions in Inlines.h.
+- About half of these four big files' Debug functions don't exist in ReleaseAssert: they are such templates, folded away. They can never match there.
+- D2Common: 1,156 -> 1,255 optimized matches; DataTbls 79 -> 117. Still written the old way: 0x14095EF90 and DATATBLS_LoadGemsTxt (their Debug bytes change).
+- A Debug address far in front of D2Common's own code, for a function D2Common uses, means a header: the compiler keeps one copy, in the first file that needs it.

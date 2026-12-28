@@ -49,7 +49,6 @@ struct D2ScreenPosStrc
 };
 
 D2DataTablesStrc const* DataTablesGetInstance(unsigned char ver);   // 0x0000000140924590
-int DataTablesGetMonsterCount(unsigned char ver);   // 0x00000001403A8560
 int UnitGetType(UNIT* hUnit);   // 0x00000001409F3CD0
 int UnitGetClassEx(UNIT* hUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
 unsigned char UnitGetGameVersion(const UNIT* hUnit);   // 0x00000001409F3830
@@ -65,6 +64,67 @@ extern unsigned int gdwBitMasks[];   // 0x0000000146016440
     ((void)((expr) || ([](...) -> bool { \
         static D2AssertSite site = { __FILE__, __LINE__, "", "Assertion Failed", "BC_ASSERT: " text, true }; \
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
+
+// How many rows a table has. They carry no line number; that Debug has them among the first functions that use this header puts them here.
+// 0x000000014038E480
+inline int DataTablesGetNumLevels(unsigned char ver)
+{
+    return sub_0000000140382210(DataTablesGetInstance(ver)->levelDataTbl.size());
+}
+
+// 0x00000001404D4850
+inline int DataTablesGetNumSkills(unsigned char ver)
+{
+    return sub_0000000140382210(DataTablesGetInstance(ver)->skillDataTbl.size());
+}
+
+// 0x00000001404E9950
+inline int DataTablesGetDrlgPresets(unsigned char ver)
+{
+    return sub_0000000140382210(DataTablesGetInstance(ver)->drlgPresetDefs.size());
+}
+
+// 0x0000000140506D40
+inline int DataTablesGetNumOverlays(unsigned char ver)
+{
+    return sub_0000000140382210(DataTablesGetInstance(ver)->overlayStats.size());
+}
+
+// 0x0000000140573F50
+inline int DataTablesGetNumStates(unsigned char ver)
+{
+    return sub_0000000140382210(DataTablesGetInstance(ver)->statesTbl.size());
+}
+
+// 0x0000000140639C30
+inline int DataTablesGetNumMissileStats(unsigned char ver)
+{
+    return sub_0000000140382210(DataTablesGetInstance(ver)->missileStats.size());
+}
+
+// 0x00000001406460D0
+inline int DataTablesGetNumItemUICategories(unsigned char ver)
+{
+    return sub_0000000140382210(DataTablesGetInstance(ver)->tbl1300.size());
+}
+
+// 0x000000014069E2F0
+inline int DataTablesGetNumPetTypes(unsigned char ver)
+{
+    return sub_0000000140382210(DataTablesGetInstance(ver)->petTypeTbl.size());
+}
+
+// 0x000000014070C520
+inline int DataTablesGetNumStats(unsigned char ver)
+{
+    return sub_0000000140382210(DataTablesGetInstance(ver)->statsTbl.size());
+}
+
+// 0x00000001403A8560
+inline int DataTablesGetMonsterCount(unsigned char ver)
+{
+    return sub_0000000140382210(DataTablesGetInstance(ver)->monsterStats.size());
+}
 
 // 0x000000014040F460
 inline unsigned short sub_000000014040F460(int a, int b, int d, const char* szFile, int nLine)

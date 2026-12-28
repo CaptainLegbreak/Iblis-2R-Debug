@@ -3,6 +3,7 @@
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
+#include "D2Common/Inlines.h"
 #include "D2R/Drlg.h"
 #include "D2R/ItemData.h"
 
@@ -21,12 +22,6 @@ struct D2StatListExStrc;
 struct D2StatListStrc;
 struct D2StatStrc;
 struct D2UnitStrc;
-struct Object_140388C40_1;
-struct Object_140388C40_2;
-struct Object_14040E7A0_1;
-struct Object_140420460;
-struct Object_140508E30;
-struct Object_140534B10;
 struct Object_14055C0E0_2;
 struct Object_14055C0E0_3;
 struct Object_140915950;
@@ -61,7 +56,6 @@ struct Object_1409E4A70_1;
 struct Object_1409E8EF0;
 struct Object_140A6CA10;
 struct Object_14379ECC0;
-struct Room;
 struct S;
 
 // Skills.cpp
@@ -228,35 +222,19 @@ int sub_00000001409E62C0(unsigned char nArg1, int nArg2, int nArg3);   // 0x0000
 void sub_00000001409E71A0(S* a, S* b);   // 0x00000001409E71A0
 
 // outside the folder
-void* sub_0000000140335550(void*, void*);   // 0x0000000140335550
 void* sub_00000001403361E0(void*, void*);   // 0x00000001403361E0
 bool sub_0000000140341060(D2AssertSite*, const char*, ...);   // 0x0000000140341060
 void* sub_0000000140343850(void*, void*);   // 0x0000000140343850
-void* sub_0000000140388C40(Object_140388C40_1*, Object_140388C40_2*);   // 0x0000000140388C40
 void* sub_000000014038C210(void*, void*);   // 0x000000014038C210
 void* sub_000000014038E6C0(unsigned char, int);   // 0x000000014038E6C0
 bool sub_00000001403AE550(D2AssertSite*, const char*, ...);   // 0x00000001403AE550
-void* sub_000000014040E7A0(Object_14040E7A0_1*, float);   // 0x000000014040E7A0
-void* sub_0000000140420460(Object_140420460*);   // 0x0000000140420460
-void* sub_0000000140420FD0(void*);   // 0x0000000140420FD0
 void* sub_0000000140441E50(void*);   // 0x0000000140441E50
 void sub_00000001404421C0(void*, void*);   // 0x00000001404421C0
 void sub_000000014046CB80(void*);   // 0x000000014046CB80
-int DataTablesGetNumSkills(unsigned char);   // 0x00000001404D4850
-void* sub_0000000140502C70(void*, void*, void*);   // 0x0000000140502C70
 void* sub_00000001405038E0(void*);   // 0x00000001405038E0
-float sub_0000000140508E30(Object_140508E30*);   // 0x0000000140508E30
-bool sub_00000001405349A0(void*);   // 0x00000001405349A0
-void* sub_0000000140534B10(Object_140534B10*);   // 0x0000000140534B10
 void sub_000000014055C0E0(Object_14055C0E0_2*, Object_14055C0E0_3*);   // 0x000000014055C0E0
-int DataTablesGetNumStates(unsigned char);   // 0x0000000140573F50
 void* sub_0000000140597370(void*, void*);   // 0x0000000140597370
-int DataTablesGetNumMissileStats(unsigned char);   // 0x0000000140639C30
-int MISSILE_GetSkillMissileRange(unsigned char, int, int);   // 0x000000014063A2C0
-int DataTablesGetNumPlayerClass(unsigned char);   // 0x0000000140680250
-void* sub_000000014068C070(void*);   // 0x000000014068C070
 void* sub_00000001406ADEC0(void*);   // 0x00000001406ADEC0
-int DataTablesGetNumStats(unsigned char);   // 0x000000014070C520
 void* sub_000000014070C780(void*);   // 0x000000014070C780
 int sub_000000014072E590(unsigned char, int);   // 0x000000014072E590
 int sub_0000000140860C00(unsigned char, int, int);   // 0x0000000140860C00
@@ -267,8 +245,6 @@ int sub_0000000140899EF0(unsigned char, int);   // 0x0000000140899EF0
 int sub_0000000140899F50(unsigned char, int);   // 0x0000000140899F50
 int sub_00000001408A0F50(unsigned char, int);   // 0x00000001408A0F50
 int sub_00000001408AC0D0(unsigned char, int);   // 0x00000001408AC0D0
-int sub_00000001408AC130(unsigned char, int, int);   // 0x00000001408AC130
-int DungeonTestRoomTown(Room*);   // 0x000000014090D300
 void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
 D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
@@ -293,7 +269,6 @@ void sub_00000001409164B0(void*, int);   // 0x00000001409164B0
 int sub_00000001409164E0(unsigned char, void*);   // 0x00000001409164E0
 int sub_0000000140916770(UNIT*, int, void*, int);   // 0x0000000140916770
 int DATATBLS_GetMaxLevel(unsigned char, int);   // 0x0000000140924C10
-void* sub_0000000140949BF0(void*, void*);   // 0x0000000140949BF0
 D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 int sub_00000001409A27E0(UNIT*, int, int);   // 0x00000001409A27E0
 void SKILLS_GetPassiveState(void*, int, int);   // 0x00000001409D1BD0
@@ -336,7 +311,6 @@ int PATH_SetType(D2DynamicPathStrc*, int);   // 0x00000001409E9480
 int PATH_GetUnitCollisionPattern(UNIT*);   // 0x00000001409E9F90
 int UnitTestFlagEx(UNIT*, unsigned int);   // 0x00000001409F3980
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
-unsigned int UnitGetMode(const UNIT*);   // 0x00000001409F3EF0
 D2DynamicPathStrc* UnitGetPath(UNIT*);   // 0x00000001409F41F0
 int sub_00000001409F46F0(void*);   // 0x00000001409F46F0
 D2InventoryStrc* UnitGetInventoryEx(UNIT*, void*, int);   // 0x00000001409F4B40
@@ -352,7 +326,6 @@ void* UNITS_GetRightSkill(void*);   // 0x00000001409F6480
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 int sub_00000001409F6A00(void*, void*);   // 0x00000001409F6A00
 int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
-ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 unsigned char sub_00000001409F8920(UNIT*);   // 0x00000001409F8920
 int sub_00000001409F89E0(UNIT*);   // 0x00000001409F89E0
 int UNITS_AnimModeAllowsAnimSpeed(void*, int, int, int);   // 0x00000001409F9F50
@@ -364,7 +337,6 @@ int sub_00000001409FF7D0(UNIT*);   // 0x00000001409FF7D0
 int sub_0000000140A35850(void*, int, int, int, int);   // 0x0000000140A35850
 ROOM* COLLISION_FindFreeSpotWithStep(ROOM*, D2CoordStrc*, int, int, int);   // 0x0000000140A36670
 int sub_0000000140A36AA0(void*, void*, void*, int);   // 0x0000000140A36AA0
-unsigned char ItemGetBodyLoc(UNIT*);   // 0x0000000140A3F330
 int ITEMSDataTestFlagsDebug(UNIT*, int, int, void*);   // 0x0000000140A40170
 int ITEMS_CheckType(unsigned char, int, int);   // 0x0000000140A41060
 int ITEMSIsA(UNIT*, int);   // 0x0000000140A411A0

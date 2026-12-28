@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <cstring>
 #include <intrin.h>
+#include <new>
 #include "D2Assert.h"
 #include "D2Common/DebugPrivate.h"
 
@@ -952,7 +953,7 @@ void sub_0000000140B155D0(Object_140B155D0* pArg1, void* pArg2)
     unsigned int nLocal1 = 0;
     memcpy(&nLocal1, &((char*)pArg1->p28)[pArg1->n20], 4);
     pArg1->n20 = (unsigned int)((unsigned long long)pArg1->n20 + 4);
-    sub_00000001403620E0((Object_140336000*)pArg2, (long long)(&((char*)pArg1->p28)[pArg1->n20]), (void*)(unsigned long long)nLocal1);
+    ((void*(*)(Object_140336000*, long long, void*))sub_00000001403620E0)((Object_140336000*)pArg2, (long long)(&((char*)pArg1->p28)[pArg1->n20]), (void*)(unsigned long long)nLocal1);
     pArg1->n20 += nLocal1;
 }
 
@@ -1206,7 +1207,7 @@ void* sub_0000000140B16BA0(Object_140B16BA0_1* pArg1, unsigned char nArg2, void*
 // 0x0000000140B16CC0
 void* sub_0000000140B16CC0(void* pArg1)
 {
-    void* pLocal1 = sub_0000000140335550((void*)512, pArg1);
+    void* pLocal1 = operator new(512, pArg1);
     return sub_0000000140B16AD0((Object_140B16AD0*)pLocal1);
 }
 
@@ -1214,7 +1215,7 @@ void* sub_0000000140B16CC0(void* pArg1)
 void* sub_0000000140B16D90(Object_140B16D90* pArg1)
 {
     Object_140B16D90_1* pLocal1 = (Object_140B16D90_1*)sub_0000000140B17BD0(pArg1);
-    void* pLocal2 = sub_0000000140335550((void*)512, pLocal1);
+    void* pLocal2 = operator new(512, pLocal1);
     sub_0000000140B16AD0((Object_140B16AD0*)pLocal2);
     sub_0000000140B17F90((Object_140B17F90_3*)pArg1, (Object_140B17F90*)pLocal1, (Object_140B17F90_1*)(&pArg1->n08));
     return &pLocal1->n10;
@@ -1224,7 +1225,7 @@ void* sub_0000000140B16D90(Object_140B16D90* pArg1)
 void* sub_0000000140B16E10(Object_140B16E10* pArg1)
 {
     Object_140B16E10_1* pLocal1 = (Object_140B16E10_1*)sub_0000000140B17BD0(pArg1);
-    void* pLocal2 = sub_0000000140335550((void*)512, pLocal1);
+    void* pLocal2 = operator new(512, pLocal1);
     sub_0000000140B16AD0((Object_140B16AD0*)pLocal2);
     sub_0000000140B17F90((Object_140B17F90_3*)pArg1, (Object_140B17F90*)pLocal1, (Object_140B17F90_1*)(pArg1->p10));
     return &pLocal1->n10;
@@ -1296,7 +1297,7 @@ void* sub_0000000140B17330(Object_140B17330* pArg1, void* pArg2)
     if (!pLocal6)
     {
         pLocal6 = (Object_140B17330_1*)sub_0000000140B180E0(&nLocal3, (void*)1);
-        void* pLocal7 = sub_0000000140335550((void*)96, pLocal6);
+        void* pLocal7 = operator new(96, pLocal6);
         void* pLocal8 = sub_0000000140B16EB0(pArg2);
         Object_140B17330_1* pLocal9 = *pLocal4;
         sub_0000000140B16B00(pLocal7, pLocal9, g_0000000145CF3886, pLocal8);
@@ -1394,7 +1395,7 @@ void sub_0000000140B18A60(Object_140B18A60* pArg1, unsigned long long nArg2)
     while (pArg1->n18 < nArg2)
     {
         void* pLocal1 = sub_0000000140B17BD0(pArg1);
-        void* pLocal2 = sub_0000000140335550((void*)512, pLocal1);
+        void* pLocal2 = operator new(512, pLocal1);
         sub_0000000140B16AD0((Object_140B16AD0*)pLocal2);
         sub_0000000140B17F90((Object_140B17F90_3*)pArg1, (Object_140B17F90*)pLocal1, (Object_140B17F90_1*)(&pArg1->n08));
     }

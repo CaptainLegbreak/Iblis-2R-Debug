@@ -57,8 +57,6 @@ struct D2RoomStrc;
 struct D2SkillStrc;
 struct D2UnitStrc;
 struct D2Vector;
-struct Object_140508DE0;
-struct Object_140508DE0_1;
 struct Object_140535610;
 struct Object_1409E7210;
 struct Object_1409E7210_1;
@@ -3253,7 +3251,7 @@ void sub_00000001409EAED0(D2DynamicPathStrc* pArg1, Object_140508DE0* pArg2, flo
         void* pLocal1;
         ptPath->t238 = *(Object_1409EAED0_1*)sub_00000001419EA9C0(&pLocal1);
     }
-    void* pLocal2 = sub_0000000140534B80(pArg2);
+    void* pLocal2 = sub_0000000140534B80((void**)pArg2);
     ptPath->p22C = pLocal2;
     ptPath->f234 = fArg3;
 }
@@ -3747,7 +3745,7 @@ void sub_00000001409ED610(Object_1409ED610* pArg1, float fArg2)
         }
         if (pArg1->n50 == 17)
         {
-            nLocal3 = sub_00000001404D38A0(&nLocal3) << 3;
+            nLocal3 = sub_00000001404D38A0((Object_1404D38A0*)(&nLocal3)) << 3;
         }
         pArg1->f88 = (float)nLocal3;
     }
@@ -4327,7 +4325,7 @@ float sub_00000001409F1D60(float fArg1, float fArg2, float fArg3, float fArg4, f
     float fLocal1 = sub_00000001409F1CE0(fArg1, fArg2, fArg3, fArg4, fArg5);
     void* pLocal2 = sub_0000000140547790(&fArg4, &fArg5);
     void* pLocal3 = sub_00000001405EDAB0(&fArg4, &fArg5);
-    float fLocal4 = *(float*)sub_00000001404ED230(&fLocal1, pLocal3, pLocal2);
+    float fLocal4 = *(float*)sub_00000001404ED230((float*)(&fLocal1), (float*)pLocal3, (float*)pLocal2);
     return fLocal4;
 }
 
@@ -4336,7 +4334,7 @@ int sub_00000001409F1FB0(unsigned short nArg1)
 {
     int nLocal1 = nArg1;
 #line 22 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\NarrowCast.h"
-    D2_ASSERT_TEXT((unsigned short)nLocal1 == nArg1 && sub_00000001409F20D0(&nLocal1) == sub_00000001403A6760(&nArg1), "t_sourceType(result) == val && signof(result) == signof(val)");
+    D2_ASSERT_TEXT((unsigned short)nLocal1 == nArg1 && sub_00000001409F20D0(&nLocal1) == ((int(*)(void*))sub_00000001403A6760)(&nArg1), "t_sourceType(result) == val && signof(result) == signof(val)");
     return nLocal1;
 }
 

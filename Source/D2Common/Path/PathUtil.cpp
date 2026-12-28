@@ -12,13 +12,6 @@
         return D2_ReportAssert(&site); }() && (__debugbreak(), 0))))
 
 struct D2DynamicPathStrc;
-struct Object_140388C40_1;
-struct Object_140388C40_2;
-struct Object_140396180;
-struct Object_14040E7A0_1;
-struct Object_14040E800_1;
-struct Object_14040E800_2;
-struct Object_140508E30;
 struct Object_140B07A50;
 struct Object_140B07C30;
 struct Object_140B07D00;
@@ -466,7 +459,7 @@ unsigned char sub_0000000140B08640(unsigned int nArg1, unsigned int nArg2, void*
             Object_140B08640_1 tLocal12;
             *(void**)&tLocal12.f00 = sub_0000000140534B80(&pLocal8);
             float fLocal13 = 2.0f * (*(float*)&*(int*)((char*)&tLocal12 + 0) * *(float*)&*(int*)((char*)&tLocal11 + 0) + *(float*)&*(int*)((char*)&tLocal12 + 4) * *(float*)&*(int*)((char*)&tLocal11 + 4) - fLocal3);
-            if (bcIsZeroSafe(fLocal13))
+            if (sub_0000000140732870(fLocal13))
             {
                 float fLocal14 = (sub_0000000140739980(fLocal3) - sub_0000000140396180((Object_140396180*)(&tLocal11))) / fLocal13;
                 void* pLocal15 = sub_000000014040E7A0((Object_14040E7A0_1*)(&tLocal12), fLocal14);
@@ -487,12 +480,12 @@ unsigned char sub_0000000140B08640(unsigned int nArg1, unsigned int nArg2, void*
 bool sub_0000000140B08880(void* pArg1, void* pArg2, void* pArg3)
 {
     Object_140B08880 tLocal1;
-    tLocal1.p04 = sub_0000000140388C40(&pArg1, &pArg2);
-    tLocal1.p0C = sub_0000000140388C40(&pArg3, &pArg1);
-    tLocal1.p14 = sub_0000000140388C40(&pArg3, &pArg2);
-    float fLocal2 = sub_0000000140508E30(&tLocal1.p04);
-    tLocal1.f00 = fLocal2 + sub_0000000140508E30(&tLocal1.p0C);
-    return 1.1920929e-07f >= bcAbs(tLocal1.f00 - sub_0000000140508E30(&tLocal1.p14));
+    tLocal1.p04 = sub_0000000140388C40((Object_140388C40_1*)(&pArg1), (Object_140388C40_2*)(&pArg2));
+    tLocal1.p0C = sub_0000000140388C40((Object_140388C40_1*)(&pArg3), (Object_140388C40_2*)(&pArg1));
+    tLocal1.p14 = sub_0000000140388C40((Object_140388C40_1*)(&pArg3), (Object_140388C40_2*)(&pArg2));
+    float fLocal2 = sub_0000000140508E30((Object_140508E30*)(&tLocal1.p04));
+    tLocal1.f00 = fLocal2 + sub_0000000140508E30((Object_140508E30*)(&tLocal1.p0C));
+    return 1.1920929e-07f >= bcAbs(tLocal1.f00 - sub_0000000140508E30((Object_140508E30*)(&tLocal1.p14)));
 }
 
 // 0x0000000140B08950

@@ -3,6 +3,7 @@
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
+#include "D2Common/Inlines.h"
 #include "D2R/Drlg.h"
 #include "D2R/ItemData.h"
 
@@ -15,8 +16,6 @@ struct D2AssertSite;
 struct File;
 struct FileManagerParams_140908D50;
 struct IAllocator_415AEB00;
-struct LootFilterString;
-struct Object_14049AAE0;
 struct Object_140906290;
 struct Object_140908D50;
 struct Object_140909580;
@@ -47,15 +46,12 @@ void* sub_000000014033DF70(void*);   // 0x000000014033DF70
 void* sub_000000014033EFC0(void*);   // 0x000000014033EFC0
 int sub_0000000140340B00(void*, void*, ...);   // 0x0000000140340B00
 void* sub_0000000140352190(void*);   // 0x0000000140352190
-void* from_c_str(void*, void*);   // 0x0000000140384160
-void* sub_0000000140387B90(LootFilterString*, void*);   // 0x0000000140387B90
 void sub_00000001403965F0(void*);   // 0x00000001403965F0
 void* sub_00000001403D3C30(void*, void*, void*);   // 0x00000001403D3C30
 float sub_00000001403D4E00(void*);   // 0x00000001403D4E00
 void* sub_0000000140472B30(void*);   // 0x0000000140472B30
 void* sub_0000000140480EA0(void*, void*);   // 0x0000000140480EA0
 int sub_0000000140495C10(char*, const char*, ...);   // 0x0000000140495C10
-void sub_000000014049AAE0(Object_14049AAE0*);   // 0x000000014049AAE0
 void* sub_00000001409077F0(void*, unsigned char);   // 0x00000001409077F0
 bool sub_0000000140907980(void*, void*, void*);   // 0x0000000140907980
 bool sub_0000000140907AE0(D2AssertSite*, const char*, const char*);   // 0x0000000140907AE0
@@ -77,7 +73,6 @@ void sub_0000000141566850();   // 0x0000000141566850
 unsigned char sub_00000001419A8220(FileManagerParams_140908D50*);   // 0x00000001419A8220
 void sub_00000001419A85D0();   // 0x00000001419A85D0
 File* FileManagerOpenLocale(const char*, unsigned int, const char*);   // 0x00000001419A85F0
-void sub_00000001419A8760(void**);   // 0x00000001419A8760
 void* FOpenFile(void*, unsigned char);   // 0x00000001419A8DC0
 bool sub_00000001419A8ED0(void*);   // 0x00000001419A8ED0
 void sub_00000001419A8F50(void*);   // 0x00000001419A8F50

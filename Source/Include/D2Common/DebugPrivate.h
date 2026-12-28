@@ -3,6 +3,7 @@
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
+#include "D2Common/Inlines.h"
 #include "D2R/Drlg.h"
 #include "D2R/ItemData.h"
 
@@ -10,7 +11,6 @@ enum class GameVersion : unsigned char { Invalid = 0 };
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
 enum class E8 : unsigned char {};
 
-struct Object_140336000;
 struct Object_140B14530;
 struct Object_140B145B0;
 struct Object_140B14650;
@@ -122,12 +122,9 @@ void sub_0000000140B18A60(Object_140B18A60* pArg1, unsigned long long nArg2);   
 int sub_0000000140B18B10(void* pArg1);   // 0x0000000140B18B10
 
 // outside the folder
-void* sub_0000000140335550(void*, void*);   // 0x0000000140335550
 void* InlineString16(void*);   // 0x0000000140339830
 void* sub_000000014033DC20(void*);   // 0x000000014033DC20
-void* sub_00000001403620E0(Object_140336000*, long long, void*);   // 0x00000001403620E0
 void* sub_0000000140366B60(void*, void*);   // 0x0000000140366B60
-bool sub_00000001403674B0(int*);   // 0x00000001403674B0
 void* Erase(void*, void*);   // 0x00000001403BFE60
 void* sub_0000000140563390(void*, void*);   // 0x0000000140563390
 float sub_00000001405647E0(void*);   // 0x00000001405647E0

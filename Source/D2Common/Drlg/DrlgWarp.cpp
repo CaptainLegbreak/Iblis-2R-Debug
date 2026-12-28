@@ -606,7 +606,7 @@ static void* sub_0000000140B3A720(DRLG_LEVEL* ptDrlgLevel)
     BC_VERIFY(ptDrlgLevel);
 #line 362 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgWarp.cpp"
     BC_VERIFY(ptDrlgLevel->ptRoomFirst);
-    int nLocal1 = sub_0000000140491100((D2SeedStrc*)(&ptDrlgLevel->tSeed), ptDrlgLevel->n08);
+    int nLocal1 = sub_0000000140491100(&ptDrlgLevel->tSeed, ptDrlgLevel->n08);
     DRLG_ROOM* pLocal2 = ptDrlgLevel->ptRoomFirst;
     while (nLocal1-- != 0)
     {

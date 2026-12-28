@@ -3,8 +3,8 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
-#include <intrin.h>
 #include <new>
+#include <intrin.h>
 #include "D2Assert.h"
 #include "D2Common/DungeonPrivate.h"
 
@@ -974,7 +974,7 @@ void* DUNGEON_GetWallTilesFromRoom(ROOM* pArg1, int* pArg2)
 {
     ROOM* pLocal1 = pArg1;
     (void)(pLocal1 || (_wassert((const wchar_t*)L"ptRoom", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 208), 0));
-    *pArg2 = sub_00000001403D26B0(sub_0000000140910C90(&((Object_14090B810_1*)pLocal1->p08)->n00));
+    *pArg2 = ((int(*)(void*))sub_00000001403D26B0)(sub_0000000140910C90(&((Object_14090B810_1*)pLocal1->p08)->n00));
     return sub_00000001409105C0(&((Object_14090B810_1*)pLocal1->p08)->n00);
 }
 
@@ -991,7 +991,7 @@ void* DungeonGetRoomFloorTiles(Object_14090B890* pArg1, int* pArg2)
         *pArg2 = 0;
         return nullptr;
     }
-    *pArg2 = sub_00000001403D26B0(sub_0000000140910C90(&pLocal1->p08->n20));
+    *pArg2 = ((int(*)(void*))sub_00000001403D26B0)(sub_0000000140910C90(&pLocal1->p08->n20));
     return sub_00000001409105C0(&pLocal1->p08->n20);
 }
 
@@ -1000,7 +1000,7 @@ void* sub_000000014090B940(ROOM* pArg1, int* pArg2)
 {
     ROOM* pLocal1 = pArg1;
     (void)(pLocal1 || (_wassert((const wchar_t*)L"ptRoom", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 219), 0));
-    *pArg2 = sub_00000001403D26B0(sub_0000000140910C90(&((Object_14090B940_1*)pLocal1->p08)->n40));
+    *pArg2 = ((int(*)(void*))sub_00000001403D26B0)(sub_0000000140910C90(&((Object_14090B940_1*)pLocal1->p08)->n40));
     return sub_00000001409105C0(&((Object_14090B940_1*)pLocal1->p08)->n40);
 }
 
@@ -2064,7 +2064,7 @@ void sub_000000014090F710(void* pArg1, void* pArg2)
 void* D2DrlgActStrc_alloc(void* pArg1)
 {
     Object_14090F860* pLocal1 = (Object_14090F860*)sub_0000000141A00430();
-    void* pLocal2 = sub_0000000140335550((void*)144, pLocal1->Slot1(144, 16));
+    void* pLocal2 = operator new(144, pLocal1->Slot1(144, 16));
     __stosb((unsigned char*)pLocal2, 0, 144);
     void* pLocal3 = pLocal2;
     return pLocal3;
@@ -2074,7 +2074,7 @@ void* D2DrlgActStrc_alloc(void* pArg1)
 void* sub_000000014090F8F0(void* pArg1)
 {
     Object_14090F8F0* pLocal1 = (Object_14090F8F0*)sub_0000000141A00430();
-    void* pLocal2 = sub_0000000140335550((void*)16, pLocal1->Slot1(16, 16));
+    void* pLocal2 = operator new(16, pLocal1->Slot1(16, 16));
     __stosb((unsigned char*)pLocal2, 0, 16);
     void* pLocal3 = pLocal2;
     return pLocal3;
@@ -2084,7 +2084,7 @@ void* sub_000000014090F8F0(void* pArg1)
 void* sub_000000014090F980(void* pArg1)
 {
     Object_14090F980* pLocal1 = (Object_14090F980*)sub_0000000141A00430();
-    Object_14090FFC0* pLocal2 = (Object_14090FFC0*)sub_0000000140335550((void*)192, pLocal1->Slot1(192, 16));
+    Object_14090FFC0* pLocal2 = (Object_14090FFC0*)operator new(192, pLocal1->Slot1(192, 16));
     __stosb((unsigned char*)pLocal2, 0, 192);
     void* pLocal3 = sub_000000014090FFC0(pLocal2);
     return pLocal3;

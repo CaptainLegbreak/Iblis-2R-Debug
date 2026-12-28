@@ -2,8 +2,9 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 5 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
-#include "Fog/NarrowCast.h"
+#include <new>
 #include "D2Common/CmnAccess.h"
+#include "Fog/NarrowCast.h"
 #include "D2Assert.h"
 #include "intrin.h"
 #include "D2Common/DataTblsPrivate.h"
@@ -29,7 +30,6 @@ struct Object_140B058C0_1;
 struct Object_140B058C0_2;
 struct Object_140B058C0_3;
 struct Object_140B05F70;
-struct Object_1419D9910;
 struct Object_1419DA690;
 struct Object_1419DDE00;
 struct Record_1400C5F30;
@@ -275,7 +275,7 @@ unsigned char sub_0000000140B02020(unsigned char nArg1)
     Object_140B02020_2 tLocal5 = {};
     sub_0000000140B058C0(pLocal2, &pLocal1->n1120, pLocal1->p1138, tLocal5.n00);
     unsigned long long nLocal6 = 0;
-    for (; (void*)nLocal6 < sub_00000001403A9650(&pLocal1->n1120); ++nLocal6)
+    for (; (void*)nLocal6 < ((void*)((D2DataTablesStrc*)pLocal1)->missileStats.size()); ++nLocal6)
     {
         sub_0000000140B04690(nArg1, pLocal2, aLocal4, sub_0000000140382210((unsigned long long)((void*)nLocal6)), 427, 1, 0, 8);
     }
@@ -287,8 +287,8 @@ unsigned char sub_0000000140B02020(unsigned char nArg1)
 void sub_0000000140B045E0(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    sub_00000001404863D0(&pLocal1->n188);
-    sub_000000014095CA70(&pLocal1->n188);
+    sub_00000001404863D0((unsigned char*)&pLocal1->tbl0188);
+    sub_000000014095CA70((unsigned char*)&pLocal1->tbl0188);
     sub_0000000140B073B0((unsigned char*)&pLocal1->missileStats);
     sub_0000000140B07910((unsigned char*)&pLocal1->missileStats);
     if (pLocal1->hMissileStatsIdx)
@@ -425,7 +425,7 @@ void sub_0000000140B05F70(Object_140B05F70* pArg1, void* pArg2)
 {
     for (; pArg1 != pArg2; pArg1 = (Object_140B05F70*)(&pArg1->n1CC))
     {
-        void* pLocal1 = sub_0000000140335550((void*)460, pArg1);
+        void* pLocal1 = operator new(460, pArg1);
         __stosb((unsigned char*)pLocal1, 0, 460);
     }
 }

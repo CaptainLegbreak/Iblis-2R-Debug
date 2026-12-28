@@ -145,8 +145,8 @@ int sub_0000000140B2AB00(UNIT* hUnit, UNIT* pArg2, int nArg3)
     int nLocal4 = pLocal3->n30;
     D2DataTablesStrc* pLocal5 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)hUnit));
 #line 199 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemsMagic.cpp"
-    D2_ASSERT_TEXT(nLocal4 >= 0 && (unsigned long long)(long long)nLocal4 < (unsigned long long)sub_00000001408B8670((unsigned char*)&pLocal5->setsTbl), "nSet >= 0 && size_t(nSet) < dataTable->setsTbl.size()");
-    if (nLocal4 < 0 || (unsigned long long)(long long)nLocal4 >= (unsigned long long)sub_00000001408B8670((unsigned char*)&pLocal5->setsTbl))
+    D2_ASSERT_TEXT(nLocal4 >= 0 && (unsigned long long)(long long)nLocal4 < (unsigned long long)((void*)pLocal5->setsTbl.size()), "nSet >= 0 && size_t(nSet) < dataTable->setsTbl.size()");
+    if (nLocal4 < 0 || (unsigned long long)(long long)nLocal4 >= (unsigned long long)((void*)pLocal5->setsTbl.size()))
         return 0;
     unsigned char nLocal6 = UnitGetGameVersion((UNIT const*)hUnit);
     D2StatListStrc* pLocal7 = nullptr;

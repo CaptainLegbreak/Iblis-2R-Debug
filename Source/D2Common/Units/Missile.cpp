@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 126 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include <new>
 #include "D2Assert.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
@@ -17,13 +18,9 @@ struct Coords;
 struct D2DynamicPathStrc;
 struct D2MissilesTxt;
 struct D2SkillStrc;
-struct D2SkillsTxt;
+struct D2SkillsTxt_inF6500;
 struct D2StatListStrc;
 struct Object_140391BE0;
-struct Object_140508DE0;
-struct Object_140508DE0_1;
-struct Object_140534B10;
-struct Object_14057F5D0;
 struct Object_1409E8A10;
 struct Object_1409F3E10;
 struct Object_1409F4B40;
@@ -218,7 +215,7 @@ struct Object_140A00A00_1
 {
     char _unk0x00[0x6];
 };
-struct D2SkillsTxt
+struct D2SkillsTxt_inF6500
 {
     char _unk0x00[0x24];
     unsigned char anFlags[1];               // 0x24
@@ -2506,7 +2503,7 @@ int sub_0000000140AF4AB0(UNIT* pArg1, void* pArg2)
         }
         int nLocal10 = sub_00000001409EAAC0();
         int nLocal11 = 1;
-        nLocal1 = *(int*)sub_0000000140502C70(&nLocal1, &nLocal11, &nLocal10);
+        nLocal1 = *(int*)sub_0000000140502C70((int*)(&nLocal1), (int*)(&nLocal11), (int*)(&nLocal10));
     }
     return nLocal1;
 }
@@ -2524,8 +2521,8 @@ bool sub_0000000140AF4BF0(UNIT* pArg1, void* pArg2, int nArg3, int nArg4, Object
         {
             void* pLocal2;
             sub_0000000140391BE0(pArg1, (D2ScreenPosStrc*)((Object_140391BE0*)(&pLocal2)));
-            void* pLocal3 = sub_0000000140388C40(&pLocal2, &tLocal1.f20);
-            tLocal1.f0C = sub_0000000140508E30(&pLocal3);
+            void* pLocal3 = sub_0000000140388C40((Object_140388C40_1*)(&pLocal2), (Object_140388C40_2*)(&tLocal1.f20));
+            tLocal1.f0C = sub_0000000140508E30((Object_140508E30*)(&pLocal3));
             D2DynamicPathStrc* pLocal4 = (D2DynamicPathStrc*)UnitGetPath((UNIT*)pArg2);
             if (!pLocal4)
             {
@@ -2536,7 +2533,7 @@ bool sub_0000000140AF4BF0(UNIT* pArg1, void* pArg2, int nArg3, int nArg4, Object
             void* pLocal5 = sub_0000000140534B10((Object_140534B10*)(&tLocal1));
             *(long long*)((char*)&tLocal1 + 0) = (long long)pLocal5;
             float fLocal6 = (float)pLocal4->nA0 / 65536.0f;
-            sub_000000014060CC40(&tLocal1, fLocal6);
+            sub_000000014060CC40((Object_14060CC40*)(&tLocal1), fLocal6);
             int nLocal7 = sub_0000000140B01F60(UnitGetGameVersion((UNIT const*)pArg1), nArg3, nArg4) << 8;
             if (!nLocal7)
             {
@@ -2664,9 +2661,9 @@ bool sub_0000000140AF52E0(unsigned char nArg1, void* pArg2, void* pArg3, int nAr
         return false;
     }
     int nLocal7 = 1;
-    int nLocal8 = ((Object_140AF52E0_1*)bcMax(&nLocal7, &pLocal1->a5C[0]))->n00;
+    int nLocal8 = ((Object_140AF52E0_1*)bcMax((int*)(&nLocal7), (int*)(&pLocal1->a5C[0])))->n00;
     int nLocal9 = 1;
-    int nLocal10 = ((Object_140AF52E0_1*)bcMax(&nLocal9, &pLocal1->a5C[1]))->n00;
+    int nLocal10 = ((Object_140AF52E0_1*)bcMax((int*)(&nLocal9), (int*)(&pLocal1->a5C[1])))->n00;
     if (!(MISSILE_GetHitClass((UNIT*)pArg2) & 4))
     {
         sub_0000000140AEFE90((UNIT*)pArg2, MISSILE_GetHitClass((UNIT*)pArg2) | 4);
@@ -2694,7 +2691,7 @@ bool sub_0000000140AF52E0(unsigned char nArg1, void* pArg2, void* pArg3, int nAr
     {
         ++nLocal19;
     }
-    int nLocal20 = sub_00000001403D26B0(sub_0000000140B000C0(&tLocal18));
+    int nLocal20 = ((int(*)(void*))sub_00000001403D26B0)(sub_0000000140B000C0(&tLocal18));
     nLocal19 = ((Object_140AF52E0_5*)sub_0000000140344000(&nLocal19, &nLocal20))->n00;
     sub_0000000140B00000(pArg6, (void*)(unsigned long long)(nLocal19 - nLocal3));
     for (; nLocal3 < nLocal19; ++nLocal3)
@@ -2760,7 +2757,7 @@ bool sub_0000000140AF5820(unsigned char nArg1, void* pArg2, void* pArg3, int nAr
     if (nLocal5 > 0)
     {
         int nLocal8 = PATH_GetVelocity((D2DynamicPathStrc*)pLocal2);
-        if (nLocal7 >= sub_00000001403A66D0(nLocal5) && nLocal8 <= 256)
+        if (nLocal7 >= sub_00000001403A66D0((unsigned int)nLocal5) && nLocal8 <= 256)
         {
             int nLocal11 = pLocal1->nVelocity + pLocal1->nVelocityPerLevel * MISSILE_GetLevel((UNIT*)pArg2) / 8 << 8;
             PATH_SetVelocity((D2DynamicPathStrc*)pLocal2, nLocal11, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp", 0x90A);
@@ -2832,7 +2829,7 @@ int sub_0000000140AF5BB0(UNIT* pArg1, UNIT* pArg2, void* pArg3)
                 return 2;
             int nLocal7 = 50;
             int nLocal8 = sub_00000001409A26A0(pArg1, pArg2);
-            int nLocal9 = *(int*)sub_0000000140618580(&nLocal8, &nLocal7);
+            int nLocal9 = *(int*)sub_0000000140618580((Object_140618580*)(&nLocal8), (Object_140618580_1*)(&nLocal7));
             nLocal9 <<= 16;
             int nLocal10 = PATH_GetVelocity(pLocal2);
             int nLocal11 = sub_00000001404AA320(&nLocal10) << 4;
@@ -2840,7 +2837,7 @@ int sub_0000000140AF5BB0(UNIT* pArg1, UNIT* pArg2, void* pArg3)
                 return 2;
             int nLocal12 = nLocal9 / nLocal11;
             int nLocal13 = 1;
-            nLocal12 = *(int*)bcMax(&nLocal13, &nLocal12);
+            nLocal12 = *(int*)bcMax((int*)(&nLocal13), (int*)(&nLocal12));
             sub_0000000140AF18A0(pArg1, 4);
             MISSILE_SetTotalFrames(pArg1, nLocal12);
             MISSILE_SetCurrentFrame(pArg1, nLocal12);
@@ -3037,7 +3034,7 @@ void MISSILE_GetSpecialParamValue(Object_140AF6500_4* pArg1, void* pArg2, void* 
                 nLocal5 = ptStats->n1B6;
             }
         }
-        D2SkillsTxt* ptSkill = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal2, nLocal5);
+        D2SkillsTxt_inF6500* ptSkill = (D2SkillsTxt_inF6500*)((const D2SkillsTxt_inF6500*)SKILLS_GetSkillsTxtRecord(nLocal2, nLocal5));
 #line 2703 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp"
         D2_ASSERT_TEXT(ptSkill, "ptSkill");
         if (!ptSkill)
@@ -3640,15 +3637,15 @@ static int sub_0000000140AF89F0(unsigned char nArg1, int nArg2, int nArg3, void*
     if (nArg6 > 0)
     {
         int nLocal5 = (unsigned int)nArg7 / 2;
-        int nLocal6 = (sub_00000001403A66D0(nArg6) + 1) / 2;
-        int nLocal7 = *(int*)sub_0000000140618580(&nLocal6, &nLocal5);
+        int nLocal6 = (sub_00000001403A66D0((unsigned int)nArg6) + 1) / 2;
+        int nLocal7 = *(int*)sub_0000000140618580((Object_140618580*)(&nLocal6), (Object_140618580_1*)(&nLocal5));
         int nLocal8 = sub_00000001404AA320(&nLocal4);
         int nLocal9 = nLocal5 - nLocal7;
-        int nLocal10 = *(int*)sub_0000000140618580(&nLocal9, &nLocal8);
+        int nLocal10 = *(int*)sub_0000000140618580((Object_140618580*)(&nLocal9), (Object_140618580_1*)(&nLocal8));
         if (nLocal10 <= nLocal8)
         {
             int nLocal11 = nLocal8 - nLocal10;
-            nLocal3 -= nLocal11 * sub_00000001404D38A0(&nLocal4);
+            nLocal3 -= nLocal11 * sub_00000001404D38A0((Object_1404D38A0*)(&nLocal4));
         }
     }
     if (nLocal3 < 0)
@@ -4010,7 +4007,7 @@ static bool sub_0000000140AFA370(int nArg1, int nArg2, int nArg3, int nArg4)
 // 0x0000000140AFCEE0
 void* sub_0000000140AFCEE0(void* pArg1)
 {
-    void* pLocal1 = sub_0000000140335550((void*)96, pArg1);
+    void* pLocal1 = operator new(96, pArg1);
     __stosb((unsigned char*)pLocal1, 0, 96);
     return sub_0000000140AFD570((Object_140AFD570*)pLocal1);
 }
@@ -4032,7 +4029,7 @@ void* sub_0000000140AFCFE0(Object_140AFCFE0_1* pArg1, Object_140AFCFE0_1* pArg2,
 {
     for (; pArg1 != pArg2; ++pArg3, ++pArg1)
     {
-        void* pLocal1 = sub_0000000140335550((void*)160, sub_000000014091D1D0(pArg3));
+        void* pLocal1 = operator new(160, sub_000000014091D1D0(pArg3));
         sub_0000000140AFD5A0(pLocal1, pArg1);
     }
     return pArg3;
@@ -4053,7 +4050,7 @@ bool sub_0000000140AFD1C0(int nArg1)
 {
     char cLocal1 = (char)nArg1;
 #line 22 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\NarrowCast.h"
-    D2_ASSERT_TEXT(cLocal1 == nArg1 && sub_0000000140AFD250(&cLocal1) == sub_00000001403A6770(&nArg1), "t_sourceType(result) == val && signof(result) == signof(val)");
+    D2_ASSERT_TEXT(cLocal1 == nArg1 && sub_0000000140AFD250(&cLocal1) == ((int(*)(void*))sub_00000001403A6770)(&nArg1), "t_sourceType(result) == val && signof(result) == signof(val)");
     return *(bool*)&cLocal1;
 }
 

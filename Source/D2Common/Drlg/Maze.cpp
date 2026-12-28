@@ -1027,7 +1027,7 @@ static void* sub_0000000140B5BDD0(DRLG_LEVEL* ptDrlgLevel, int nArg2)
 // 0x0000000140B5BFC0
 static void* sub_0000000140B5BFC0(DRLG_LEVEL* pArg1)
 {
-    int nLocal1 = sub_0000000140491100((D2SeedStrc*)(&pArg1->tSeed), pArg1->n08);
+    int nLocal1 = sub_0000000140491100(&pArg1->tSeed, pArg1->n08);
     DRLG_ROOM* pLocal2 = pArg1->ptRoomFirst;
     while (nLocal1-- != 0)
     {
@@ -1899,7 +1899,7 @@ static void sub_0000000140B5F030(DRLG_LEVEL* pArg1, Object_140B5F030* pArg2, int
             pLocal5 = (Object_140B5F030_3*)sub_0000000140B60B70(sub_0000000141A00380());
             pLocal5->n00 = nLocal2;
             pLocal5->n04 = nLocal3;
-            pLocal5->n08 = sub_0000000140491100((D2SeedStrc*)((unsigned char*)&pArg1->tSeed), nLocal3);
+            pLocal5->n08 = sub_0000000140491100((unsigned char*)&pArg1->tSeed, nLocal3);
             pLocal5->p10 = (*(Object_140B5F030_3 **)&pArg1->p1F0);
             (*(Object_140B5F030_3 **)&pArg1->p1F0) = pLocal5;
         }

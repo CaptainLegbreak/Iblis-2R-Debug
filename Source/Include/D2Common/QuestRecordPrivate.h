@@ -3,6 +3,7 @@
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
+#include "D2Common/Inlines.h"
 #include "D2R/Drlg.h"
 #include "D2R/ItemData.h"
 
@@ -27,7 +28,6 @@ void* sub_00000001409A5980(void* pArg1, void* pArg2);   // 0x00000001409A5980
 
 // outside the folder
 void* sub_0000000140340EB0(void*, void*);   // 0x0000000140340EB0
-void* sub_0000000140539030(long long, long long);   // 0x0000000140539030
 void sub_00000001409A52B0(void*, int, int);   // 0x00000001409A52B0
 void sub_00000001409A57C0(void*, void*);   // 0x00000001409A57C0
 void sub_00000001409A5850(void*, void*);   // 0x00000001409A5850
@@ -36,5 +36,4 @@ void sub_00000001419F34C0(void*, int);   // 0x00000001419F34C0
 int sub_00000001419F3510(unsigned char*, int);   // 0x00000001419F3510
 void sub_00000001419F3550(void*, int);   // 0x00000001419F3550
 void BITMANIP_Initialize(Object_1419F3AF0*, void*, long long);   // 0x00000001419F3AF0
-void* sub_0000000141A00380();   // 0x0000000141A00380
 IAllocator* sub_0000000141A00430();   // 0x0000000141A00430

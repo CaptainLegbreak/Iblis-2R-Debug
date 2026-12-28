@@ -33,12 +33,6 @@ struct Direction_140A67CD0;
 struct Group_140A66A10_2;
 struct Group_140A684E0_2;
 struct Object_140388AC0_1;
-struct Object_14040E7A0_1;
-struct Object_14040E800_1;
-struct Object_14040E800_2;
-struct Object_140508DE0;
-struct Object_140508DE0_1;
-struct Object_140534B10;
 struct Object_1409EAB70;
 struct Object_1409EAED0_1;
 struct Object_1409ED8B0;
@@ -1509,7 +1503,7 @@ static void sub_0000000140A67F60(D2DynamicPathStrc* pArg1, float fArg2)
     float fLocal1 = 1.0f;
     if (pArg1->n50 == 17)
     {
-        unsigned char nLocal2 = (unsigned char)sub_000000014073B010(&pArg1->n240, (void*)"");
+        unsigned char nLocal2 = (unsigned char)sub_000000014073B010((Object_14073B010*)(&pArg1->n240), (Object_14073B010_1*)((void*)""));
         float fLocal3 = 1.0f;
         if (nLocal2)
         {
@@ -1527,7 +1521,7 @@ static void sub_0000000140A67F60(D2DynamicPathStrc* pArg1, float fArg2)
             Object_140A67F60_1 tLocal8;
             tLocal8.f00 = (float)pArg1->n8E;
             tLocal8.f04 = (float)pArg1->n92;
-            void* pLocal9 = sub_0000000140534B80(&tLocal8);
+            void* pLocal9 = sub_0000000140534B80((void**)(&tLocal8));
             *(long long*)((char*)&tLocal8 + 0) = (long long)pLocal9;
             float fLocal10 = sub_0000000140508DE0((Object_140508DE0*)(&tLocal8), (Object_140508DE0_1*)(&pArg1->n22C));
             fLocal3 = sub_00000001409F1D60(fLocal10, fLocal6, fLocal7, fLocal4, fLocal5);

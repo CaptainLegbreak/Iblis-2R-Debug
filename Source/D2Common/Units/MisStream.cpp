@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 2 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include <new>
 #include "D2Assert.h"
 #include "D2Common/UnitsPrivate.h"
 
@@ -137,7 +138,7 @@ void sub_0000000140B19D50(void* pArg1, void* pArg2, int nArg3, int nArg4, void* 
 void* sub_0000000140B1A4F0(void* pArg1)
 {
     void* pLocal2 = ((IAllocator*)sub_0000000141A00430());
-    void* pLocal3 = sub_0000000140335550((void*)24, ((Interface_140B1A4F0*)pLocal2)->vf1(24, 16));
+    void* pLocal3 = operator new(24, ((Interface_140B1A4F0*)pLocal2)->vf1(24, 16));
     void* pLocal1 = sub_0000000140945410(pLocal3);
     return pLocal1;
 }

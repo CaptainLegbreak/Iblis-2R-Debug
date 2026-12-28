@@ -46,7 +46,7 @@ unsigned short sub_0000000140AE7010(Object_140AE7010* direction, float fArg2, un
     unsigned short nLocal2 = (unsigned short)(int)sub_00000001409F1D60(fLocal1, -3.1415927f, 3.1415927f, 0.0f, 1024.0f);
     float fLocal3 = 1.0f;
     float fLocal4 = 0.0f;
-    unsigned short nLocal5 = (unsigned short)(int)(*(float*)sub_00000001404ED230(&fArg2, &fLocal4, &fLocal3) * 31.0f);
+    unsigned short nLocal5 = (unsigned short)(int)(*(float*)sub_00000001404ED230((float*)(&fArg2), (float*)(&fLocal4), (float*)(&fLocal3)) * 31.0f);
     Object_140AE7010_1 tLocal6;
     unsigned short nLocal7;
     ((void(*)(void*, void*, void*))BITMANIP_Initialize)(&tLocal6, &nLocal7, (void*)2);
