@@ -290,7 +290,7 @@ static int sTestUnitInRoom(UNIT* hUnit, ROOM* hRoom, int nArg3)
         if (hUnit == hUnitCurr && nArg3 == 0)
             return 0;
 #line 60 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
-        BC_ASSERT_MESSAGE(hUnit != hUnitCurr, "hUnit != hUnitCurr", sub_00000001405581D0, "Unit being added to a room it is already in");
+        BC_ASSERT(hUnit != hUnitCurr, "Unit being added to a room it is already in");
         hUnitCurr = sub_00000001409F4150(hUnitCurr);
     }
     return 1;

@@ -154,7 +154,7 @@ bool sub_00000001403AC930(int nArg1, unsigned char nArg2)
 {
     if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !
 #line 88 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-        BC_VERIFY_MESSAGE(g_0000000149D30198, "s_IsRegistered", sub_00000001403AE680, "Achievement table hasn't been registered. Cannot check WillUnlock status."))
+        BC_VERIFY_TEXT(g_0000000149D30198, "s_IsRegistered", "Achievement table hasn't been registered. Cannot check WillUnlock status."))
         return false;
     return sub_000000014197B090(nArg1, nArg2);
 }
@@ -164,7 +164,7 @@ void sub_00000001403ACA30(int nArg1, unsigned char nArg2, int nArg3)
 {
     if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !
 #line 110 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-        BC_VERIFY_MESSAGE(g_0000000149D30198, "s_IsRegistered", sub_00000001403AE420, "Achievement table hasn't been registered. Cannot IncrementProgress."))
+        BC_VERIFY_TEXT(g_0000000149D30198, "s_IsRegistered", "Achievement table hasn't been registered. Cannot IncrementProgress."))
         return;
     sub_000000014199EB40(nArg1, nArg2, nArg3);
 }
@@ -174,7 +174,7 @@ void sub_00000001403ACAB0(int nArg1, unsigned char nArg2, void* pArg3)
 {
     if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !
 #line 121 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-        BC_VERIFY_MESSAGE(g_0000000149D30198, "s_IsRegistered", sub_00000001403AE1C0, "Achievement table hasn't been registered. Cannot SetProgress."))
+        BC_VERIFY_TEXT(g_0000000149D30198, "s_IsRegistered", "Achievement table hasn't been registered. Cannot SetProgress."))
         return;
     sub_000000014199EA00(nArg1, nArg2, pArg3);
 }
@@ -184,7 +184,7 @@ void sub_00000001403ACB30(int nArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
     if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !
 #line 227 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-        BC_VERIFY_MESSAGE(g_0000000149D30198, "s_IsRegistered", sub_00000001403AE2F0, "Achievement table hasn't been registered. Cannot NotifyStatUpdate."))
+        BC_VERIFY_TEXT(g_0000000149D30198, "s_IsRegistered", "Achievement table hasn't been registered. Cannot NotifyStatUpdate."))
         return;
     if (pArg2 && !UnitGetType(pArg2))
     {
@@ -215,10 +215,10 @@ void sub_00000001403ACB30(int nArg1, UNIT* pArg2, int nArg3, int nArg4)
 }
 
 // 0x00000001403ACCE0
-void sub_00000001403ACCE0(unsigned char nArg1, int nArg2, unsigned short nArg3)
+void sub_00000001403ACCE0(unsigned char nArg1, int nArg2, unsigned short levelId)
 {
 #line 271 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-    if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !BC_VERIFY_MESSAGE(g_0000000149D30198, "s_IsRegistered", D2_ReportAssertMessage, "Achievement table hasn't been registered. Cannot NotifyWaypointVisited."))
+    if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !BC_VERIFY_TEXT(g_0000000149D30198, "s_IsRegistered", "Achievement table hasn't been registered. Cannot NotifyWaypointVisited."))
     {
         return;
     }
@@ -234,7 +234,7 @@ void sub_00000001403ACCE0(unsigned char nArg1, int nArg2, unsigned short nArg3)
             int nLocal6 = ((Object_1403ACCE0_1*)&((Vector_1403B01F0*)pLocal5)->operator[]((long long)nLocal3))->a68[nLocal4];
             if (nLocal6 > 0 && nLocal6 < 138)
             {
-                if (nLocal6 == nArg3)
+                if (nLocal6 == levelId)
                 {
                     sub_000000014199E870(nArg2, 20, nLocal2);
                     nLocal1 = 1;
@@ -245,14 +245,14 @@ void sub_00000001403ACCE0(unsigned char nArg1, int nArg2, unsigned short nArg3)
         }
     }
 #line 295 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-    BC_VERIFY_WITH(nLocal1, "found", "\"Waypoint wasn't found for levelId %d.\"", sub_00000001403AE080, "Waypoint wasn't found for levelId %d.", &nArg3);
+    BC_VERIFY_TEXT(nLocal1, "found", "Waypoint wasn't found for levelId %d.", levelId);
 }
 
 // 0x00000001403ACE50
 void sub_00000001403ACE50(int nArg1, unsigned char nArg2)
 {
 #line 302 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-    if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !BC_VERIFY_MESSAGE(g_0000000149D30198, "s_IsRegistered", sub_00000001403AE550, "Achievement table hasn't been registered. Cannot NotifyQuestComplete."))
+    if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !BC_VERIFY_TEXT(g_0000000149D30198, "s_IsRegistered", "Achievement table hasn't been registered. Cannot NotifyQuestComplete."))
     {
         return;
     }
@@ -277,7 +277,7 @@ void sub_00000001403AD0B0(int nArg1, void* pArg2)
 {
     if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !
 #line 362 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-        BC_VERIFY_MESSAGE(g_0000000149D30198, "s_IsRegistered", sub_00000001403AE2F0, "Achievement table hasn't been registered. Cannot NotifyInsertItem."))
+        BC_VERIFY_TEXT(g_0000000149D30198, "s_IsRegistered", "Achievement table hasn't been registered. Cannot NotifyInsertItem."))
         return;
     if (pArg2 && ITEMSGetType(pArg2) == 7)
     {
@@ -310,7 +310,7 @@ void sub_00000001403AD200(unsigned short nArg1)
 void sub_00000001403AD220(int nArg1, void* pArg2, unsigned short nArg3)
 {
 #line 399 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-    if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !BC_VERIFY_MESSAGE(g_0000000149D30198, "s_IsRegistered", sub_00000001403AE2F0, "Achievement table hasn't been registered. Cannot NotifyInsertItem."))
+    if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !BC_VERIFY_TEXT(g_0000000149D30198, "s_IsRegistered", "Achievement table hasn't been registered. Cannot NotifyInsertItem."))
     {
         return;
     }
@@ -340,7 +340,7 @@ void sub_00000001403AD220(int nArg1, void* pArg2, unsigned short nArg3)
         return;
     default:
 #line 436 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-        BC_ASSERT_MESSAGE(false, "false", sub_000000014034D0B0, "Unknown hireable type, cannot unlock achievement.");
+        BC_ASSERT(false, "Unknown hireable type, cannot unlock achievement.");
     }
 }
 
@@ -349,7 +349,7 @@ void sub_00000001403AD3D0(Object_1403AD3D0* pArg1)
 {
     if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !
 #line 132 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-        BC_VERIFY_MESSAGE(g_0000000149D30198, "s_IsRegistered", sub_00000001403AE8E0, "Achievement table hasn't been registered. Cannot process OnNotifyStatUpdate."))
+        BC_VERIFY_TEXT(g_0000000149D30198, "s_IsRegistered", "Achievement table hasn't been registered. Cannot process OnNotifyStatUpdate."))
         return;
 #line 137 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
     BC_ASSERT_TEXT(pArg1->n08 > -1 && pArg1->n08 < 368, "args.stat > STATS_NONE && args.stat < NUM_STATS");
@@ -364,7 +364,7 @@ void sub_00000001403AD500(int nArg1, int nArg2)
 {
     if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !
 #line 445 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-        BC_VERIFY_MESSAGE(g_0000000149D30198, "s_IsRegistered", sub_00000001403AE550, "Achievement table hasn't been registered. Cannot SetHellProgressFlag."))
+        BC_VERIFY_TEXT(g_0000000149D30198, "s_IsRegistered", "Achievement table hasn't been registered. Cannot SetHellProgressFlag."))
         return;
     switch (nArg2)
     {
@@ -401,7 +401,7 @@ void sub_00000001403AD670(int nArg1, UNIT* pArg2)
 {
     if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !
 #line 150 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-        BC_VERIFY_MESSAGE(g_0000000149D30198, "s_IsRegistered", sub_000000014034D340, "Achievement table hasn't been registered. Cannot ProcessMonsterKillForEndOfAct."))
+        BC_VERIFY_TEXT(g_0000000149D30198, "s_IsRegistered", "Achievement table hasn't been registered. Cannot ProcessMonsterKillForEndOfAct."))
         return;
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp", 155);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg2);

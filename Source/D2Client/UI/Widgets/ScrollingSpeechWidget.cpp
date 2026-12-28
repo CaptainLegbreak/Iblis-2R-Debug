@@ -252,7 +252,7 @@ void sub_00000001408DA6F0(ScrollingSpeechWidget* pThis)
 {
     sub_0000000141614FA0(pThis);
 #line 44 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ScrollingSpeechWidget.cpp"
-    BC_ASSERT_MESSAGE(0.0f > pThis->m_defaultScrollRate, "m_defaultScrollRate < 0", sub_00000001405581D0, "The scroll rate is expected to be negative.");
+    BC_ASSERT_TEXT(0.0f > pThis->m_defaultScrollRate, "m_defaultScrollRate < 0", "The scroll rate is expected to be negative.");
     void* pLocal1 = sub_000000014069D660(pThis, (void*)"ScrollingText");
     pThis->p210 = pLocal1;
     if (pLocal1)

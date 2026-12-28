@@ -229,7 +229,7 @@ void sub_0000000143F90740(HUDMessagePanel* pThis)
 {
     pThis->m_globalMessagesContainer = sub_0000000143F91210(pThis, (void*)"GlobalChatListContainer");
 #line 18 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HUDMessagePanel.cpp"
-    BC_ASSERT_MESSAGE(pThis->m_globalMessagesContainer, "m_globalMessagesContainer", sub_0000000140608A10, "Missing global message list in HUD message panel");
+    BC_ASSERT_TEXT(pThis->m_globalMessagesContainer, "m_globalMessagesContainer", "Missing global message list in HUD message panel");
     pThis->p170 = sub_0000000143F91210(pThis, (void*)"QuickChatListContainer");
     pThis->p178 = FindDescendant(pThis, "MessageBackground");
     if (!UISystem::GetRenderingToHD())

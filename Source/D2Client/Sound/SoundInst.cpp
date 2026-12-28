@@ -2293,7 +2293,7 @@ void sub_0000000140602E10()
                 else
                 {
 #line 688 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundInst.cpp"
-                    BC_ASSERT_MESSAGE(false, "false", sub_0000000140608A10, "Incorrect data format for metadata-audio-vo.json");
+                    BC_ASSERT(false, "Incorrect data format for metadata-audio-vo.json");
                 }
             }
             sub_0000000140444B00(&pLocal2);
@@ -2301,7 +2301,7 @@ void sub_0000000140602E10()
         else
         {
 #line 694 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundInst.cpp"
-            BC_ASSERT_MESSAGE(false, "false", sub_00000001406088E0, "metadata-audio-vo.json must be an arrary");
+            BC_ASSERT(false, "metadata-audio-vo.json must be an arrary");
         }
     }
     sub_0000000140354060((Object_140354060*)(&tLocal1.n40), 0, (void*)1024, 0);
@@ -3373,7 +3373,7 @@ unsigned char sub_0000000140608F90(void* pArg1, void* pArg2, void* pArg3)
     if (sub_0000000140608AD0(pArg1, pArg2, pArg3))
     {
 #line 67 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\sort.h"
-        BC_ASSERT_MESSAGE(!sub_0000000140608AD0(pArg1, pArg3, pArg2), "!comp(y, x)", sub_00000001403B2FD0, "Not a valid strict weak ordering");
+        BC_ASSERT_TEXT(!sub_0000000140608AD0(pArg1, pArg3, pArg2), "!comp(y, x)", "Not a valid strict weak ordering");
         return 1;
     }
     return 0;

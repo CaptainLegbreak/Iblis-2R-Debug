@@ -3975,7 +3975,7 @@ static void sub_00000001409195B0(unsigned char nArg1, D2StatListExStrc* pArg2)
             else
             {
 #line 1248 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-                BC_ASSERT_MESSAGE(false, "0", sub_00000001403AE2F0, "A Unit Stats object was added to the children list, this will leak");
+                BC_ASSERT_TEXT(false, "0", "A Unit Stats object was added to the children list, this will leak");
             }
             pLocal2 = (Object_1409195B0_2*)pLocal3;
         }
@@ -3997,7 +3997,7 @@ static void sub_00000001409195B0(unsigned char nArg1, D2StatListExStrc* pArg2)
             else
             {
 #line 1272 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-                BC_ASSERT_MESSAGE(false, "0", sub_00000001403AE2F0, "A Unit Stats object was added to the inactive list, this will leak");
+                BC_ASSERT_TEXT(false, "0", "A Unit Stats object was added to the inactive list, this will leak");
             }
             pLocal2 = (Object_1409195B0_2*)pLocal4;
         }
@@ -4005,7 +4005,7 @@ static void sub_00000001409195B0(unsigned char nArg1, D2StatListExStrc* pArg2)
         sub_000000014059C2D0(&pLocal1->nC0);
         sub_00000001409210A0(g_0000000149E909E0, pLocal1);
 #line 1285 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-        BC_ASSERT_MESSAGE((!sub_0000000140921300(g_0000000149E909E0) || sub_00000001409212C0((Object_1409212C0*)g_0000000149E90940)), "s_StatsPool.IsEmpty()", sub_00000001405831B0, "We have leaked Stats when the unit stats have all been deleted");
+        BC_ASSERT_TEXT((!sub_0000000140921300(g_0000000149E909E0) || sub_00000001409212C0((Object_1409212C0*)g_0000000149E90940)), "s_StatsPool.IsEmpty()", "We have leaked Stats when the unit stats have all been deleted");
         return;
     }
     sub_0000000140921060(g_0000000149E90940, pArg2);

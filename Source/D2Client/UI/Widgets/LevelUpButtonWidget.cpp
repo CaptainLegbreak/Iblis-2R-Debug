@@ -492,7 +492,7 @@ void sub_0000000143F59BC0(LevelUpButtonWidget* pThis)
 void* sub_0000000143F59CF0()
 {
 #line 32 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LevelUpButtonWidget.cpp"
-    BC_ASSERT_WITH(("ButtonWidget")[0] == '\0' || sub_00000001415A73B0((void*)"ButtonWidget"), "(\"ButtonWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"ButtonWidget\")", "\"TypeDesc for base type '\" \"ButtonWidget\" \"' not found! Check the registration order?\"", sub_0000000140743210, "TypeDesc for base type '" "ButtonWidget" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("ButtonWidget")[0] == '\0' || sub_00000001415A73B0((void*)"ButtonWidget"), "(\"ButtonWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"ButtonWidget\")", "TypeDesc for base type '" "ButtonWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "type", 5, 2952, TYPE_OF("LevelUpType"), 4, 3, 2964 },
         { "isFloating", TYPE_NONE(1), 2968, nullptr, 1, -1, -1 },

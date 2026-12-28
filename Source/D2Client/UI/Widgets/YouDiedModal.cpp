@@ -46,7 +46,7 @@ void* sub_00000001406BC500(YouDiedModal* pThis, void* pArg2)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
 #line 89 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\YouDiedModal.cpp"
-    BC_ASSERT_MESSAGE((pLocal1 || pLocal1), "player", sub_00000001406BC9C0, "Can't get dead player unit");
+    BC_ASSERT_TEXT((pLocal1 || pLocal1), "player", "Can't get dead player unit");
     int nLocal2 = 512;
     Object_1406BC500 tLocal3;
     tLocal3.n00 = g_0000000145C73286;

@@ -4,6 +4,8 @@
 // iblis: std:c++17
 #include <cstring>
 #include <new>
+void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
+// iblis: differs the placement form of <new>, by its own signature
 #include <intrin.h>
 #include "intrin.h"
 #include "D2Client/SoundPrivate.h"
@@ -1381,6 +1383,20 @@ bool sub_00000001406C7220(float fArg1)
 bool sub_00000001406C7270(float fArg1)
 {
     return sub_00000001406C93D0(fArg1) == 2;
+}
+
+void* __cdecl operator new(unsigned long long nSize);   // 0x00000001437D54F0
+struct Object_1406C7330
+{
+    Object_1406C7330();                     // 0x00000001406C76C0
+    char aData[0xFFFA8];
+};
+
+// 0x00000001406C7330
+void* sub_00000001406C7330(void* pResult)
+{
+    sub_00000001406C6B00(pResult, new Object_1406C7330());
+    return pResult;
 }
 
 // 0x00000001406C7890

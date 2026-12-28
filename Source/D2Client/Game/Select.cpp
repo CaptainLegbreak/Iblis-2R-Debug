@@ -338,7 +338,7 @@ void sub_0000000140488B70(void* pArg1)
             if (nLocal11 > 0x7530)
             {
 #line 861 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Select.cpp"
-                BC_VERIFY_MESSAGE(false, "0", sub_000000014048B790, "Far too many units on screen");
+                BC_VERIFY_TEXT(false, "0", "Far too many units on screen");
                 break;
             }
             if (!sub_000000014039DE50(pLocal8, nLocal1, nLocal2))
@@ -843,7 +843,7 @@ void SelectUpdate(int nArg1)
             if (nLocal22 > 0x7530)
             {
 #line 622 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Select.cpp"
-                BC_VERIFY_MESSAGE(false, "0", sub_000000014048B790, "Far too many units on screen");
+                BC_VERIFY_TEXT(false, "0", "Far too many units on screen");
                 break;
             }
             if (pLocal18 == pLocal10)
@@ -1119,7 +1119,7 @@ static unsigned char sub_000000014048B910(void* pArg1, void** pArg2, void** pArg
     if (sub_000000014048CE10((Object_14048CE10*)(&pArg1), *pArg2, *pArg3))
     {
 #line 67 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\sort.h"
-        BC_ASSERT_MESSAGE(!sub_000000014048CE10((Object_14048CE10*)(&pArg1), *pArg3, *pArg2), "!comp(y, x)", sub_00000001403B2FD0, "Not a valid strict weak ordering");
+        BC_ASSERT_TEXT(!sub_000000014048CE10((Object_14048CE10*)(&pArg1), *pArg3, *pArg2), "!comp(y, x)", "Not a valid strict weak ordering");
         return 1;
     }
     return 0;

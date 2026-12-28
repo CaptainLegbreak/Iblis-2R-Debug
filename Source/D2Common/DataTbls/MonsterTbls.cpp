@@ -4243,7 +4243,7 @@ void sub_0000000140A972F0(unsigned char nArg1)
 int sub_0000000140A97330()
 {
 #line 1655 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-    BC_VERIFY_MESSAGE(false, "0", sub_00000001403A5B70, "should never call this function in expansion");
+    BC_VERIFY_TEXT(false, "0", "should never call this function in expansion");
     return 0;
 }
 
@@ -5219,7 +5219,7 @@ void DATATBLS_LoadMonEquipTxt(unsigned char nArg1)
     sub_0000000140ABBE90(&pLocal1->n1290, sub_0000000140AAC4F0(&tLocal2, nArg1, (void*)"monequip", aLocal3));
     sub_0000000140948130(&tLocal2);
 #line 3119 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-    BC_VERIFY_MESSAGE(((void*)((D2DataTablesStrc*)pLocal1)->monEquipTbl.size()) < (void*)0x7FFF, "dataTable->monEquipTbl.size() < 32767", sub_00000001404DBE90, "Monequip.txt exceeded maximum number of allowable rows");
+    BC_VERIFY_TEXT(((void*)((D2DataTablesStrc*)pLocal1)->monEquipTbl.size()) < (void*)0x7FFF, "dataTable->monEquipTbl.size() < 32767", "Monequip.txt exceeded maximum number of allowable rows");
     int nLocal4 = 0;
     for (; nLocal4 < DataTablesGetMonsterCount(nArg1); ++nLocal4)
     {

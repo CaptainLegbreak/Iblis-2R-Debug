@@ -520,7 +520,7 @@ void sub_0000000140B5A040(unsigned char nArg1, DRLG_LEVEL* ptDrlgLevel)
         break;
     default:
 #line 2527 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
-        BC_ASSERT_MESSAGE(0, "0", sub_00000001408B7C80, "MazeLevelGenerate() - Some really bad voodoo here!");
+        BC_ASSERT(0, "MazeLevelGenerate() - Some really bad voodoo here!");
         exit(-1);
     }
     switch (ptDrlgLevel->eLevelId)
@@ -814,7 +814,7 @@ static void* sub_0000000140B5B190(DRLG_ROOM* ptRoom, int nArg2)
     }
     default:
 #line 500 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
-        BC_ASSERT_MESSAGE(false, "0", sub_00000001408B7C80, "sSetChamberPreset() - Some really bad voodoo here!");
+        BC_ASSERT_TEXT(false, "0", "sSetChamberPreset() - Some really bad voodoo here!");
         exit(-1);
     }
     return nLocal2 ? sub_0000000140B5AF30(ptRoom, nLocal2, nLocal3, nArg2) : ptRoom;
@@ -1447,7 +1447,7 @@ static void DRLGMAZE_PlaceAct2TombStuff(DRLG_LEVEL* pArg1)
     }
     default:
 #line 1607 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
-        BC_ASSERT_MESSAGE(false, "0", sub_00000001403AE2F0, "sPlaceTombStuff() - Why isn't the first room the preset warp room?");
+        BC_ASSERT_TEXT(false, "0", "sPlaceTombStuff() - Why isn't the first room the preset warp room?");
     }
     if (pArg1->eLevelId >= 55 && pArg1->eLevelId <= 58)
     {

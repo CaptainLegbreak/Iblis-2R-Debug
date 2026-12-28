@@ -302,8 +302,7 @@
 - `bc/assert.h` replaces 26 kinds of hand-written assert macros in the real files: 439 files, 17,347 functions, all equal, ReleaseAssert's counts the same (1,255 / 1,734 / 1,534). 4,915 asserts.
 - Killshot's `bc_assert.h` gives the record, the detail and `bcDebugArgs`; 15 of its functions and templates were compiled here and have the program's bytes. Its `BC_ASSERT` was a statement and two bytes short: at 21,852
   places the program has `xor eax, eax` after `int 3`, so the assert is an expression that ends in `false`, as BC_VERIFY is.
-- Blizzard writes BC_ASSERT(expr, "message", value). Our forms still name the reporter by address: every set of argument types is an instance of `bcErrorRecord::operator()`, and the judge has no way to mark an
-  operator or tell instances of a template apart. Teaching it that is the owner's call; then the calls could be written as Blizzard's.
+- Blizzard writes BC_ASSERT(expr, "message", value), and since 2026-12-28 so do our files (below).
 - 0x140384160 makes a `blz::string_view` (Warcraft III's symbols have the class). Two of D2Game's files still have a private D2StringView.
 - 61 function names of Killshot's third export: refs/ida_names/README.md. 127 sources renamed; 11 Drlg sources include D2Assert.h themselves now.
 
@@ -324,3 +323,12 @@
   0x143433B00 had its mark above the wrong overload. The program's 104 bytes are `ReorderingBuffer::append(UChar32, uint8_t, UErrorCode&)`; the mark stood on the 740-byte `append(const UChar*, ...)`, and the old judge took the first of the two.
   0x1409F64E0 and 0x1409F5D60 no longer compiled: Structs.h lost `UNIT::pSkills` when it was generated again. They use D2R/Unit.h now.
 - consistency.py: functions outside a class may share a name when their parameters differ (`free_overload`; a struct and its handle count as one type). An `operator()` is no longer read as a function called `operator`.
+
+**2026-12-28: asserts with messages and values as Blizzard writes them**
+
+- `BC_ASSERT(pos1 <= size, pos1, size)`, `BC_ASSERT(false, "Unknown belt type %s", beltType)`: 422 asserts no longer name their reporter by address. `bc/assert_reporters.h` has 353 instances of
+  `bcErrorRecord::operator()`, by argument types. 39 stay with BC_ASSERT_WITH: their list has an enum whose name nobody knows. 61 with written-out captures (_HAND, _SAY) are as they were.
+- The program keeps the values' names right behind the message (`"Unhandled skill status"\0skill\0skillStatus\0`). Our texts had stopped at the first zero; they are complete now, and 60 variables have the names given there.
+- `*(char const* const*)&pArg1` in an assert means our parameter is a `char*` where Blizzard has `const char*`.
+- Nine of the 56 functions left out of D2Client's files are in: the placement `operator new` has a mark of its own. The other 47 don't wait for the judge. Many are C++14 sources with calls through a function pointer, 10 bytes longer in
+  C++17 (0x14038D9C0, 0x14088DE60): write a real virtual call. The rest have private types that differ from the file's.

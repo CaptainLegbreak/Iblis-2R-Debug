@@ -94,7 +94,7 @@ Object_143F12BC0_1 sub_000000014035B680_Arg(void*, void*);   // 0x000000014035B6
 void* sub_0000000143F129F0()
 {
 #line 23 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\PausePanel.cpp"
-    BC_ASSERT_WITH(("OptionsPanel")[0] == '\0' || sub_00000001415A73B0((void*)"OptionsPanel"), "(\"OptionsPanel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"OptionsPanel\")", "\"TypeDesc for base type '\" \"OptionsPanel\" \"' not found! Check the registration order?\"", sub_0000000140743210, "TypeDesc for base type '" "OptionsPanel" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("OptionsPanel")[0] == '\0' || sub_00000001415A73B0((void*)"OptionsPanel"), "(\"OptionsPanel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"OptionsPanel\")", "TypeDesc for base type '" "OptionsPanel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "onlineLogoWidgetPosition", 4, 416, TYPE_OF("IntPoint"), 8, -1, -1 },
         { nullptr, 0, 0, nullptr },

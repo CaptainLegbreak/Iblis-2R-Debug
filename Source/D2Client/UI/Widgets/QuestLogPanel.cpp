@@ -477,7 +477,7 @@ void* sub_0000000143F6B350(QuestLogPanel* pThis)
 #line 119 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\QuestLogPanel.cpp"
                         BC_ASSERT_TEXT(nLocal20 >= 0 && nLocal20 <= 2, "row >= 0 && row <= NumRows");
 #line 120 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\QuestLogPanel.cpp"
-                        BC_ASSERT_MESSAGE(!((long long*)((Object_143F6B350_4*)(&(*(Object_143F6B350_6(*)[5])((char*)pThis + 0x180))[nLocal10]) + nLocal19))[nLocal20], "!m_questButtons[tab][column][row]", sub_00000001406565B0, "Duplicate quest button found.");
+                        BC_ASSERT_TEXT(!((long long*)((Object_143F6B350_4*)(&(*(Object_143F6B350_6(*)[5])((char*)pThis + 0x180))[nLocal10]) + nLocal19))[nLocal20], "!m_questButtons[tab][column][row]", "Duplicate quest button found.");
                         ((long long*)((Object_143F6B350_4*)(&(*(Object_143F6B350_6(*)[5])((char*)pThis + 0x180))[nLocal10]) + nLocal19))[nLocal20] = (long long)pLocal17;
                         Object_143F6B350_7 tLocal21;
                         tLocal21.n00 = pThis->m_gridColumnPositions[nLocal19];

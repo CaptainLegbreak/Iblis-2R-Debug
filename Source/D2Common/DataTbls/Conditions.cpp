@@ -194,28 +194,28 @@ unsigned char sub_0000000140A26FF0(unsigned char nArg1, int nArg2, UNIT* pArg3, 
 }
 
 // 0x0000000140A272F0
-static int sub_0000000140A272F0(void* pArg1, int* pArg2)
+static int sub_0000000140A272F0(void* idenString, int* pArg2)
 {
     *pArg2 = 1;
-    if (!SStrCmpI(pArg1, (void*)"player"))
+    if (!SStrCmpI(idenString, (void*)"player"))
         return 0;
-    else if (!SStrCmpI(pArg1, (void*)"monster"))
+    else if (!SStrCmpI(idenString, (void*)"monster"))
         return 1;
-    else if (!SStrCmpI(pArg1, (void*)"object"))
+    else if (!SStrCmpI(idenString, (void*)"object"))
         return 2;
-    else if (!SStrCmpI(pArg1, (void*)"missile"))
+    else if (!SStrCmpI(idenString, (void*)"missile"))
         return 3;
-    else if (!SStrCmpI(pArg1, (void*)"item"))
+    else if (!SStrCmpI(idenString, (void*)"item"))
         return 4;
-    else if (!SStrCmpI(pArg1, (void*)"roomtile"))
+    else if (!SStrCmpI(idenString, (void*)"roomtile"))
         return 5;
 #line 113 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
-    BC_ASSERT_WITH(0, "false", "\"Unknown unit type while parsing param string.\"", sub_0000000140A287E0, "Unknown unit type while parsing param string.", pArg1);
+    BC_ASSERT_NAMED(0, "false", "\"Unknown unit type while parsing param string.\"\0idenString\0", "Unknown unit type while parsing param string.", *(char const* const*)&idenString);
     return -1;
 }
 
 // 0x0000000140A27400
-static int sub_0000000140A27400(unsigned char nArg1, void* pArg2, int* pArg3)
+static int sub_0000000140A27400(unsigned char nArg1, void* idenString, int* pArg3)
 {
     *pArg3 = 1;
     D2DataTablesStrc_in27400* dataTable = (D2DataTablesStrc_in27400*)((const D2DataTablesStrc_in27400*)DataTablesGetInstance(nArg1));
@@ -227,119 +227,119 @@ static int sub_0000000140A27400(unsigned char nArg1, void* pArg2, int* pArg3)
     BC_ASSERT(dataTable->hMissileStatsIdx);
 #line 126 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
     BC_ASSERT(dataTable->hItemIdx);
-    if (dataTable->hPlayerClassCodeIdx && strlen((const char*)pArg2) <= 4)
+    if (dataTable->hPlayerClassCodeIdx && strlen((const char*)idenString) <= 4)
     {
         int nLocal1;
-        sub_0000000140A27130(pArg2, &nLocal1);
+        sub_0000000140A27130(idenString, &nLocal1);
         int nLocal2 = FOG_GetLinkIndexByCode(dataTable->hPlayerClassCodeIdx, nLocal1, 0);
         if (nLocal2 >= 0)
             return nLocal2;
     }
     if (dataTable->hMonsterStatsIdx)
     {
-        int nLocal3 = sub_00000001419D9380(dataTable->hMonsterStatsIdx, pArg2, 0);
+        int nLocal3 = sub_00000001419D9380(dataTable->hMonsterStatsIdx, idenString, 0);
         if (nLocal3 >= 0)
             return nLocal3;
     }
     if (dataTable->hMissileStatsIdx)
     {
-        int nLocal4 = sub_00000001419D9380(dataTable->hMissileStatsIdx, pArg2, 0);
+        int nLocal4 = sub_00000001419D9380(dataTable->hMissileStatsIdx, idenString, 0);
         if (nLocal4 >= 0)
             return nLocal4;
     }
-    if (dataTable->hItemIdx && strlen((const char*)pArg2) <= 4)
+    if (dataTable->hItemIdx && strlen((const char*)idenString) <= 4)
     {
         int nLocal5;
-        sub_0000000140A27130(pArg2, &nLocal5);
+        sub_0000000140A27130(idenString, &nLocal5);
         int nLocal6 = DATATBLS_GetItemIdFromItemCode(nArg1, nLocal5);
         if (nLocal6 >= 0)
             return nLocal6;
     }
 #line 168 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
-    BC_ASSERT_WITH(0, "false", "\"Unknown unit class while parsing param string.\"", sub_0000000140A28940, "Unknown unit class while parsing param string.", pArg2);
+    BC_ASSERT_NAMED(0, "false", "\"Unknown unit class while parsing param string.\"\0idenString\0", "Unknown unit class while parsing param string.", *(char const* const*)&idenString);
     return -1;
 }
 
 // 0x0000000140A27650
-static int sub_0000000140A27650(void* pArg1, int* pArg2)
+static int sub_0000000140A27650(void* idenString, int* pArg2)
 {
     *pArg2 = 1;
-    if (!SStrCmpI(pArg1, (void*)"unique"))
+    if (!SStrCmpI(idenString, (void*)"unique"))
         return 8;
-    else if (!SStrCmpI(pArg1, (void*)"champion"))
+    else if (!SStrCmpI(idenString, (void*)"champion"))
         return 4;
-    else if (!SStrCmpI(pArg1, (void*)"super"))
+    else if (!SStrCmpI(idenString, (void*)"super"))
         return 2;
-    else if (!SStrCmpI(pArg1, (void*)"minion"))
+    else if (!SStrCmpI(idenString, (void*)"minion"))
         return 16;
-    else if (!SStrCmpI(pArg1, (void*)"herald"))
+    else if (!SStrCmpI(idenString, (void*)"herald"))
         return 512;
-    else if (!SStrCmpI(pArg1, (void*)"heraldminion"))
+    else if (!SStrCmpI(idenString, (void*)"heraldminion"))
         return 0x400;
 #line 201 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
-    BC_ASSERT_WITH(0, "false", "\"Unknown monster elite type while parsing param string.\"", sub_0000000140A28D60, "Unknown monster elite type while parsing param string.", pArg1);
+    BC_ASSERT_NAMED(0, "false", "\"Unknown monster elite type while parsing param string.\"\0idenString\0", "Unknown monster elite type while parsing param string.", *(char const* const*)&idenString);
     return -1;
 }
 
 // 0x0000000140A27760
-static int sub_0000000140A27760(unsigned char nArg1, void* pArg2, int* pArg3)
+static int sub_0000000140A27760(unsigned char nArg1, void* idenString, int* pArg3)
 {
     *pArg3 = 1;
     D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
     BC_ASSERT(dataTable->hItemTypesIdx);
-    if (dataTable->hItemTypesIdx && strlen((const char*)pArg2) <= 4)
+    if (dataTable->hItemTypesIdx && strlen((const char*)idenString) <= 4)
     {
         int nLocal1;
-        sub_0000000140A27130(pArg2, &nLocal1);
+        sub_0000000140A27130(idenString, &nLocal1);
         int nLocal2 = FOG_GetLinkIndexByCode(dataTable->hItemTypesIdx, nLocal1, 0);
         if (nLocal2 >= 0)
             return nLocal2;
     }
 #line 224 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
-    BC_ASSERT_WITH(0, "false", "\"Unknown item type while parsing param string.\"", sub_0000000140A287E0, "Unknown item type while parsing param string.", pArg2);
+    BC_ASSERT_NAMED(0, "false", "\"Unknown item type while parsing param string.\"\0idenString\0", "Unknown item type while parsing param string.", *(char const* const*)&idenString);
     return -1;
 }
 
 // 0x0000000140A27850
-static int sub_0000000140A27850(void* pArg1, int* pArg2)
+static int sub_0000000140A27850(void* idenString, int* pArg2)
 {
     *pArg2 = 1;
-    if (!SStrCmpI(pArg1, (void*)"unique"))
+    if (!SStrCmpI(idenString, (void*)"unique"))
         return 7;
-    else if (!SStrCmpI(pArg1, (void*)"set"))
+    else if (!SStrCmpI(idenString, (void*)"set"))
         return 5;
-    else if (!SStrCmpI(pArg1, (void*)"rare"))
+    else if (!SStrCmpI(idenString, (void*)"rare"))
         return 6;
-    else if (!SStrCmpI(pArg1, (void*)"magic"))
+    else if (!SStrCmpI(idenString, (void*)"magic"))
         return 4;
-    else if (!SStrCmpI(pArg1, (void*)"crafted"))
+    else if (!SStrCmpI(idenString, (void*)"crafted"))
         return 8;
-    else if (!SStrCmpI(pArg1, (void*)"lowquality"))
+    else if (!SStrCmpI(idenString, (void*)"lowquality"))
         return 1;
-    else if (!SStrCmpI(pArg1, (void*)"normal"))
+    else if (!SStrCmpI(idenString, (void*)"normal"))
         return 2;
-    else if (!SStrCmpI(pArg1, (void*)"hiquality"))
+    else if (!SStrCmpI(idenString, (void*)"hiquality"))
         return 3;
-    else if (!SStrCmpI(pArg1, (void*)"tempered"))
+    else if (!SStrCmpI(idenString, (void*)"tempered"))
         return 9;
 #line 269 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
-    BC_ASSERT_WITH(0, "false", "\"Unknown item mod type while parsing param string.\"", sub_0000000140A28AA0, "Unknown item mod type while parsing param string.", pArg1);
+    BC_ASSERT_NAMED(0, "false", "\"Unknown item mod type while parsing param string.\"\0idenString\0", "Unknown item mod type while parsing param string.", *(char const* const*)&idenString);
     return -1;
 }
 
 // 0x0000000140A279D0
-static int sub_0000000140A279D0(void* pArg1, int* pArg2)
+static int sub_0000000140A279D0(void* idenString, int* pArg2)
 {
     *pArg2 = 1;
-    if (!SStrCmpI(pArg1, (void*)"normal"))
+    if (!SStrCmpI(idenString, (void*)"normal"))
         return 0;
-    else if (!SStrCmpI(pArg1, (void*)"nightmare"))
+    else if (!SStrCmpI(idenString, (void*)"nightmare"))
         return 1;
-    else if (!SStrCmpI(pArg1, (void*)"hell"))
+    else if (!SStrCmpI(idenString, (void*)"hell"))
         return 2;
 #line 290 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Conditions.cpp"
-    BC_ASSERT_WITH(0, "false", "\"Unknown difficulty level while parsing param string.\"", sub_0000000140A28C00, "Unknown difficulty level while parsing param string.", pArg1);
+    BC_ASSERT_NAMED(0, "false", "\"Unknown difficulty level while parsing param string.\"\0idenString\0", "Unknown difficulty level while parsing param string.", *(char const* const*)&idenString);
     return -1;
 }
 

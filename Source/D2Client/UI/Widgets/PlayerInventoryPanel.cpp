@@ -585,7 +585,7 @@ void sub_0000000140729760(PlayerInventoryPanel* pThis)
 void* sub_0000000140729960()
 {
 #line 33 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\PlayerInventoryPanel.cpp"
-    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "activeWeaponSwapFontColor", 4, 364, TYPE_OF("D2WinFontColor"), 16, -1, -1 },
         { "inactiveWeaponSwapFontColor", 4, 380, TYPE_OF("D2WinFontColor"), 16, -1, -1 },

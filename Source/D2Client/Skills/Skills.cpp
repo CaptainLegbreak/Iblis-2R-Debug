@@ -2428,7 +2428,7 @@ static int SKILLS_StartClientSkill(void* pArg1, int nArg2, int nArg3, int nArg4,
             sub_00000001409D8A20(pArg1, nArg2, 0);
         }
 #line 1489 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp"
-        BC_ASSERT_MESSAGE(SkillsGetLevel((UNIT*)pArg1, (Object_1409D5AE0*)pLocal6, 1, 1) == nArg4, "SkillsGetLevel(hUnit, hSkill, TRUE, true) == nLevel", sub_00000001403EA630, "Setting the skill level received from server seems to have failed");
+        BC_ASSERT_TEXT(SkillsGetLevel((UNIT*)pArg1, (Object_1409D5AE0*)pLocal6, 1, 1) == nArg4, "SkillsGetLevel(hUnit, hSkill, TRUE, true) == nLevel", "Setting the skill level received from server seems to have failed");
     }
     void* pLocal14 = UnitGetEnemy((UNIT*)pArg1);
     if (pLocal14 && !(pLocal2->anFlags[3] & ((int*)gdwBitMasks)[2]) && CUNIT_IsTargetBlocked((UNIT*)pArg1, (UNIT*)pLocal14, -1))

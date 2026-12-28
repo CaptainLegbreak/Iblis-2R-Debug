@@ -550,7 +550,7 @@ void sub_0000000143F64350(SkillSelectPanel* pThis)
     }
     pThis->pC98 = pLocal2;
 #line 63 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectPanel.cpp"
-    BC_ASSERT_MESSAGE(pThis->m_buttonTemplate && pThis->m_selectionTray, "m_buttonTemplate && m_selectionTray", sub_00000001403AE8E0, "SkillSelectPanel must have a SelectButtonTemplate and a SelectionTray child.");
+    BC_ASSERT_TEXT(pThis->m_buttonTemplate && pThis->m_selectionTray, "m_buttonTemplate && m_selectionTray", "SkillSelectPanel must have a SelectButtonTemplate and a SelectionTray child.");
     void* pLocal3 = sub_00000001406994F0(pThis, (void*)"TitleTemplate");
     if (pLocal3)
     {
@@ -620,7 +620,7 @@ void sub_0000000143F64840(SkillSelectPanel* pThis)
 void* sub_0000000143F648A0()
 {
 #line 45 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectPanel.cpp"
-    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "displayGroups", 4, 360, TYPE_OF("SkillSelectDisplayGroup"), 400, 7, 3160 },
         { "centerMirrorSkills", TYPE_NONE(1), 3164, nullptr, 1, -1, -1 },
@@ -651,7 +651,7 @@ void sub_0000000143F64DF0(SkillSelectPanel* pThis)
     if (!nSide)
     {
 #line 99 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectPanel.cpp"
-        BC_ASSERT_MESSAGE(false, "false", sub_0000000140516310, "SkillSelect panel was opened without side being set!");
+        BC_ASSERT(false, "SkillSelect panel was opened without side being set!");
         sub_00000001404035E0(3, 0);
         return;
     }

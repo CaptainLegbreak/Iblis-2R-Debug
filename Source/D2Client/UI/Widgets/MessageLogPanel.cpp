@@ -151,7 +151,7 @@ void sub_0000000143F915A0(MessageLogPanel* pThis)
 {
     pThis->m_messageBox = sub_0000000143F921C0(pThis, (void*)"ListContainer");
 #line 17 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\MessageLogPanel.cpp"
-    BC_ASSERT_MESSAGE(pThis->m_messageBox, "m_messageBox", sub_000000014040C4B0, "Missing message list in message log panel");
+    BC_ASSERT_TEXT(pThis->m_messageBox, "m_messageBox", "Missing message list in message log panel");
     sub_00000001415B01F0(pThis);
 }
 

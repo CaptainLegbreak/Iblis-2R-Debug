@@ -673,7 +673,7 @@ static void sub_000000014089FDA0(void* pArg1, int nArg2, int nArg3, int nArg4, i
     tLocal3.n40 = nArg7;
     tLocal3.n70 = 2;
 #line 676 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp"
-    if (BC_VERIFY_MESSAGE(nSkip > 0, "nSkip > 0", sub_000000014048B790, "Trying to create zero bolts."))
+    if (BC_VERIFY(nSkip > 0, "Trying to create zero bolts."))
     {
         for (int nLocal4 = 0; nLocal4 < 64; nLocal4 += nSkip)
         {

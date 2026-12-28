@@ -182,11 +182,11 @@ void sub_0000000140896730(BordersPanel* pThis)
     pThis->m_rightClickCatcher = FindDescendant(pThis, "RightClickCatcher");
     pThis->m_leftClickCatcher = FindDescendant(pThis, "LeftClickCatcher");
 #line 23 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BordersPanel.cpp"
-    BC_ASSERT_MESSAGE(pThis->m_leftClickCatcher && pThis->m_rightClickCatcher, "m_leftClickCatcher && m_rightClickCatcher", sub_0000000140484C00, "Panel borders need click catchers");
+    BC_ASSERT_TEXT(pThis->m_leftClickCatcher && pThis->m_rightClickCatcher, "m_leftClickCatcher && m_rightClickCatcher", "Panel borders need click catchers");
     pThis->m_leftBorderHD = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"LeftAnchor");
     pThis->m_rightBorderHD = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"RightAnchor");
 #line 28 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BordersPanel.cpp"
-    BC_ASSERT_MESSAGE((!UISystem::GetRenderingToHD() || (pThis->m_leftBorderHD && pThis->m_rightBorderHD)), "m_leftBorderHD && m_rightBorderHD", sub_000000014037A990, "HD panel borders are not valid");
+    BC_ASSERT_TEXT((!UISystem::GetRenderingToHD() || (pThis->m_leftBorderHD && pThis->m_rightBorderHD)), "m_leftBorderHD && m_rightBorderHD", "HD panel borders are not valid");
     sub_00000001415B01F0(pThis);
 }
 
@@ -266,7 +266,7 @@ void BordersPanel_Draw(BordersPanel* pThis)
 void* sub_0000000140896F40()
 {
 #line 15 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BordersPanel.cpp"
-    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "filename", TYPE_NONE(3), 360, nullptr, 40, -1, -1 },
         { "leftPositions", 4, 400, TYPE_OF("IntPoint"), 8, 5, 440 },

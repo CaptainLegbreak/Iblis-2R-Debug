@@ -888,7 +888,7 @@ void sub_000000014073FE60(SkillSelectButtonWidget* pThis)
 void* sub_0000000140740060()
 {
 #line 34 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectButtonWidget.cpp"
-    BC_ASSERT_WITH(("ButtonWidget")[0] == '\0' || sub_00000001415A73B0((void*)"ButtonWidget"), "(\"ButtonWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"ButtonWidget\")", "\"TypeDesc for base type '\" \"ButtonWidget\" \"' not found! Check the registration order?\"", sub_0000000140743210, "TypeDesc for base type '" "ButtonWidget" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("ButtonWidget")[0] == '\0' || sub_00000001415A73B0((void*)"ButtonWidget"), "(\"ButtonWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"ButtonWidget\")", "TypeDesc for base type '" "ButtonWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "side", 5, 2952, TYPE_OF("SkillSelectButtonSide"), 4, -1, -1 },
         { "skillButton", 5, 3096, TYPE_OF("SKILL_BUTTON"), 4, -1, -1 },

@@ -747,7 +747,7 @@ extern void* g_0000000145C83470;   // 0x0000000145C83470
 void* sub_000000014088D930()
 {
 #line 38 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemWidget.cpp"
-    BC_ASSERT_WITH(("FocusableWidget")[0] == '\0' || sub_00000001415A73B0((void*)"FocusableWidget"), "(\"FocusableWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"FocusableWidget\")", "\"TypeDesc for base type '\" \"FocusableWidget\" \"' not found! Check the registration order?\"", sub_0000000140891EC0, "TypeDesc for base type '" "FocusableWidget" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("FocusableWidget")[0] == '\0' || sub_00000001415A73B0((void*)"FocusableWidget"), "(\"FocusableWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"FocusableWidget\")", "TypeDesc for base type '" "FocusableWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "cellSize", 4, 1464, TYPE_OF("IntPoint"), 8, -1, -1 },
         { "gemSocketFilename", TYPE_NONE(3), 1408, nullptr, 40, -1, -1 },
@@ -778,7 +778,7 @@ void* sub_000000014088DBF0(Object_14088DBF0* pArg1)
     {
         activeUnit = UnitGetFromId(pArg1->n5C4, pArg1->n5C8);
 #line 378 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemWidget.cpp"
-        BC_ASSERT_MESSAGE(activeUnit, "activeUnit", sub_0000000140891FF0, "Active unit lookup failed. Seems the values to lookup the unit were not cleared but the unit was removed.");
+        BC_ASSERT(activeUnit, "Active unit lookup failed. Seems the values to lookup the unit were not cleared but the unit was removed.");
     }
     return activeUnit;
 }
@@ -1271,7 +1271,7 @@ void* sub_000000014088F0B0(InventoryItemWidget* pThis, void* pArg2)
 void* sub_000000014088F7E0(InventoryItemWidget* pThis, UNIT* pArg2)
 {
 #line 807 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemWidget.cpp"
-    BC_ASSERT_MESSAGE(!GetItemInCursor() || sub_0000000140698380(), "!InventoryItemManager::GetItemInCursor() || ImbueItemsPanel::GetImbueItem()", sub_0000000140516440, "Performing an item action shortcut in an unexpected state.");
+    BC_ASSERT_TEXT(!GetItemInCursor() || sub_0000000140698380(), "!InventoryItemManager::GetItemInCursor() || ImbueItemsPanel::GetImbueItem()", "Performing an item action shortcut in an unexpected state.");
     unsigned char nLocal1 = 0;
     if (pArg2 && !sub_00000001406509C0(pArg2))
     {

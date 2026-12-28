@@ -113,7 +113,7 @@ void sub_0000000143F3D070(LootFilterRenameRuleModal* pThis)
     sub_0000000143FAB260(pLocal2, &tLocal3, pThis->p2C8);
     void* pLocal4 = &tLocal3;
 #line 37 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRenameRuleModal.cpp"
-    BC_ASSERT_MESSAGE(!sub_00000001403975D0(pLocal4), "!ruleName.empty()", sub_0000000140CB94C0, "Unable to find loot filter rule to rename!");
+    BC_ASSERT_TEXT(!sub_00000001403975D0(pLocal4), "!ruleName.empty()", "Unable to find loot filter rule to rename!");
     if (pThis->p2B0)
     {
         Object_143F3D070_2 tLocal5;

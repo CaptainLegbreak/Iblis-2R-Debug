@@ -221,7 +221,7 @@ void sub_0000000143F70160(DurabilityWidget* pThis, Object_143F70160* pArg2)
 void* sub_0000000143F70270()
 {
 #line 22 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DurabilityWidget.cpp"
-    BC_ASSERT_WITH(("Widget")[0] == '\0' || sub_00000001415A73B0((void*)"Widget"), "(\"Widget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Widget\")", "\"TypeDesc for base type '\" \"Widget\" \"' not found! Check the registration order?\"", sub_00000001404882F0, "TypeDesc for base type '" "Widget" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("Widget")[0] == '\0' || sub_00000001415A73B0((void*)"Widget"), "(\"Widget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Widget\")", "TypeDesc for base type '" "Widget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "requiredDamageLevel", 5, 136, TYPE_OF("DurabilityUrgency"), 4, -1, -1 },
         { "lowDamageFraction", TYPE_NONE(2), 140, nullptr, 4, -1, -1 },

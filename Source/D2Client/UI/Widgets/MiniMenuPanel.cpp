@@ -128,7 +128,7 @@ void sub_0000000143F56EE0(MiniMenuPanel* pThis)
 static void sub_0000000143F571A0(Object_143F571A0_1* pArg1, Object_143F571A0_2* pArg2)
 {
 #line 57 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\MiniMenuPanel.cpp"
-    BC_ASSERT_MESSAGE(pArg1 && pArg2, "left && right", sub_000000014037A990, "Both out arguments must be set");
+    BC_ASSERT_TEXT(pArg1 && pArg2, "left && right", "Both out arguments must be set");
     std::initializer_list<int>&& list60 = { 22, 24, 25, 11, 23, 3 };
     Object_143F571A0* pLocal1 = (Object_143F571A0*)std::begin(list60);
     void* pLocal2 = (void*)std::end(list60);

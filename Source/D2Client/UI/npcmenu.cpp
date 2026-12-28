@@ -5426,7 +5426,7 @@ void* sub_00000001404CA190(Object_1404CA190* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &pArg1->n270);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_WITH(!sub_00000001404CC770(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 22);
+    BC_ASSERT_NAMED(!sub_00000001404CC770(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)22);
     if (sub_00000001404CC770(&pArg1->n08))
         sub_00000001404CA040(pArg1);
     void* pLocal2;
@@ -5449,7 +5449,7 @@ void* sub_00000001404CA2D0(Object_1404CA2D0* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &pArg1->n70);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_WITH(!sub_00000001404CC7B0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 24);
+    BC_ASSERT_NAMED(!sub_00000001404CC7B0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)24);
     if (sub_00000001404CC7B0(&pArg1->n08))
         sub_00000001404CA080(pArg1);
     void* pLocal2;
@@ -5472,7 +5472,7 @@ void* sub_00000001404CA400(Object_1404CA400* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &pArg1->n130);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_WITH(!sub_00000001404CC7F0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 23);
+    BC_ASSERT_NAMED(!sub_00000001404CC7F0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)23);
     if (sub_00000001404CC7F0(&pArg1->n08))
         sub_00000001404CA0C0(pArg1);
     void* pLocal2;
@@ -5528,14 +5528,14 @@ float sub_00000001404CA820(Object_1404CA820* pArg1)
 void* sub_00000001404CA940(Object_1404CA940* pArg1)
 {
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_WITH(!sub_00000001404CC770(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 22);
+    BC_ASSERT_NAMED(!sub_00000001404CC770(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)22);
     if (sub_00000001404CC770(&pArg1->n08))
         sub_00000001404CA040(pArg1);
     void* pLocal1 = &pArg1->n08;
     void* pLocal2 = sub_00000001404C8900(pLocal1, pArg1->p268);
     pArg1->n278 = 1;
 #line 218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_MESSAGE(!sub_00000001404CA5D0(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", sub_000000014034D0B0, "Trying to acquire a message that is already owned");
+    BC_ASSERT_TEXT(!sub_00000001404CA5D0(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", "Trying to acquire a message that is already owned");
     sub_00000001404CA8E0(pLocal2, 1);
     return pLocal2;
 }
@@ -5544,14 +5544,14 @@ void* sub_00000001404CA940(Object_1404CA940* pArg1)
 void* sub_00000001404CAA70(Object_1404CAA70* pArg1)
 {
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_WITH(!sub_00000001404CC7B0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 24);
+    BC_ASSERT_NAMED(!sub_00000001404CC7B0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)24);
     if (sub_00000001404CC7B0(&pArg1->n08))
         sub_00000001404CA080(pArg1);
     void* pLocal1 = &pArg1->n08;
     void* pLocal2 = sub_00000001404C8970(pLocal1, pArg1->p68);
     pArg1->n78 = 1;
 #line 218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_MESSAGE(!sub_00000001404CA5F0(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", sub_000000014034D0B0, "Trying to acquire a message that is already owned");
+    BC_ASSERT_TEXT(!sub_00000001404CA5F0(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", "Trying to acquire a message that is already owned");
     sub_00000001404CA900(pLocal2, 1);
     return pLocal2;
 }
@@ -5560,14 +5560,14 @@ void* sub_00000001404CAA70(Object_1404CAA70* pArg1)
 void* sub_00000001404CAB90(Object_1404CAB90* pArg1)
 {
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_WITH(!sub_00000001404CC7F0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 23);
+    BC_ASSERT_NAMED(!sub_00000001404CC7F0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)23);
     if (sub_00000001404CC7F0(&pArg1->n08))
         sub_00000001404CA0C0(pArg1);
     void* pLocal1 = &pArg1->n08;
     void* pLocal2 = sub_00000001404C89E0(pLocal1, pArg1->p128);
     pArg1->n138 = 1;
 #line 218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_MESSAGE(!sub_00000001404CA610(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", sub_000000014034D0B0, "Trying to acquire a message that is already owned");
+    BC_ASSERT_TEXT(!sub_00000001404CA610(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", "Trying to acquire a message that is already owned");
     sub_00000001404CA920(pLocal2, 1);
     return pLocal2;
 }

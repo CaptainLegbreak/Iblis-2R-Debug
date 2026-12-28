@@ -3089,10 +3089,10 @@ static void* GFX_LoadHashedEntry(Object_14053E7C0_9* pArg1, void* pArg2)
     unsigned long long nLocal2 = strlen((const char*)(&tLocal1));
     if (nLocal2 >= 8)
     {
-        Object_14053E7C0_1 tLocal3;
-        sub_0000000140547950(&tLocal3, (void*)"'%s' (File Name > %i)", &tLocal1, 8);
+        Object_14053E7C0_1 szTemp;
+        sub_0000000140547950(&szTemp, (void*)"'%s' (File Name > %i)", &tLocal1, 8);
 #line 401 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp"
-        BC_ASSERT_WITH(false, "0", "szTemp", sub_0000000140546570, &tLocal3);
+        BC_ASSERT_NAMED(false, "0", "szTemp\0", (const char (&)[256])szTemp);
         exit(-1);
         return 0;
     }

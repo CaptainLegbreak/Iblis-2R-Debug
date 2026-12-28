@@ -955,11 +955,11 @@ static void* sub_000000014039A590(Object_14039A590* pArg1)
     void* pLocal3 = sub_00000001403A8A50(pLocal1->n04, g_0000000145BCFE2E);
     void* pLocal4 = sub_00000001403A8A50(pLocal1->n06, g_0000000145BCFE2F);
     void* pLocal5 = sub_00000001403A8A50(pLocal1->n08, 0);
-    Object_14039A590_3 tLocal6;
-    sub_0000000140ADADD0(&tLocal6, pLocal2, pLocal3, pLocal4, pLocal5, 0);
-    unsigned long long nLocal7 = strlen((const char*)(&tLocal6));
+    Object_14039A590_3 szName;
+    sub_0000000140ADADD0(&szName, pLocal2, pLocal3, pLocal4, pLocal5, 0);
+    unsigned long long nLocal7 = strlen((const char*)(&szName));
 #line 477 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
-    BC_ASSERT_WITH(nLocal7 < 256, "len < 256", "\"Monster name exceeds maximum of 256 characters\"", sub_00000001403A5CC0, "Monster name exceeds maximum of 256 characters", &tLocal6);
+    BC_ASSERT_NAMED(nLocal7 < 256, "len < 256", "\"Monster name exceeds maximum of 256 characters\"\0szName\0", "Monster name exceeds maximum of 256 characters", (const char (&)[1024])szName);
     if (pLocal1->p10)
     {
         void* pLocal8 = FOG_GetAllocator();
@@ -967,7 +967,7 @@ static void* sub_000000014039A590(Object_14039A590* pArg1)
     }
     void* pLocal9 = FOG_GetAllocator();
     pLocal1->p10 = ((Interface_14039A590_1*)pLocal9)->vf1((void*)(nLocal7 + 1), 16);
-    ((void*(*)(void*, unsigned long long, void*))bcStrCopy)(pLocal1->p10, nLocal7 + 1, &tLocal6);
+    ((void*(*)(void*, unsigned long long, void*))bcStrCopy)(pLocal1->p10, nLocal7 + 1, &szName);
     return pLocal1->p10;
 }
 
@@ -1039,10 +1039,10 @@ void* sub_000000014039A910(int nArg1, int nArg2)
     }
     if (!pLocal3)
     {
-        Object_14039A910 tLocal4;
-        SStrPrintf((char*)(&tLocal4), 512, "Unable to find room for unit...  hControlUnit:%p  hUnitRoom:%p  ghAct:%p  nX:%d  nY:%d", pLocal1, pLocal2, gpGlobal_007A0634, nArg1, nArg2);
+        Object_14039A910 szTemp;
+        SStrPrintf((char*)(&szTemp), 512, "Unable to find room for unit...  hControlUnit:%p  hUnitRoom:%p  ghAct:%p  nX:%d  nY:%d", pLocal1, pLocal2, gpGlobal_007A0634, nArg1, nArg2);
 #line 380 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
-        BC_VERIFY_WITH(pLocal3, "hFindRoom", "szTemp", sub_00000001403A5A40, &tLocal4);
+        BC_VERIFY_NAMED(pLocal3, "hFindRoom", "szTemp\0", (const char (&)[512])szTemp);
         pLocal3 || (_wassert(L"hFindRoom", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 381), 0);
     }
     return pLocal3;
@@ -2326,7 +2326,7 @@ void sub_000000014039E770(void* pArg1, int nArg2, int nArg3, int nArg4)
     unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
     pLocal3 || (_wassert(L"hPath", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 425), 0);
 #line 427 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
-    BC_ASSERT_MESSAGE((!nArg2 || !nArg3 || pLocal2), "!nX || !nY || hDest", sub_00000001403A5B70, "Tried to warp to a room we didn't know about");
+    BC_ASSERT_TEXT((!nArg2 || !nArg3 || pLocal2), "!nX || !nY || hDest", "Tried to warp to a room we didn't know about");
     if (UnitIsDead((UNIT*)pArg1))
     {
         return;

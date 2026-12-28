@@ -2930,7 +2930,7 @@ void DATATBLS_LoadUniqueItemsTxt(unsigned char nArg1)
     sub_000000014098B740(&pLocal1->n13C8, sub_000000014097CC90(&tLocal2, nArg1, (void*)"UniqueItems", aLocal3));
     sub_000000014086BBC0(&tLocal2);
 #line 822 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
-    BC_VERIFY_MESSAGE(((void*)((D2DataTablesStrc*)pLocal1)->uniqueItemsTbl.size()) < (void*)0x7FFF, "dataTable->uniqueItemsTbl.size() < 32767", sub_000000014082B430, "uniqueitems table exceeded maximum number of entries.");
+    BC_VERIFY_TEXT(((void*)((D2DataTablesStrc*)pLocal1)->uniqueItemsTbl.size()) < (void*)0x7FFF, "dataTable->uniqueItemsTbl.size() < 32767", "uniqueitems table exceeded maximum number of entries.");
     unsigned long long nLocal4 = 0;
     for (; (void*)nLocal4 < ((void*)((D2DataTablesStrc*)pLocal1)->uniqueItemsTbl.size()); ++nLocal4)
     {
@@ -3032,7 +3032,7 @@ void DATATBLS_LoadSets_SetItemsTxt(unsigned char nArg1)
     sub_000000014098B680(&pLocal1->n1388, sub_000000014097C970(&tLocal2, nArg1, (void*)"Sets", aLocal3));
     sub_000000014086BBA0(&tLocal2);
 #line 930 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
-    BC_VERIFY_MESSAGE(((void*)((D2DataTablesStrc*)pLocal1)->setsTbl.size()) < (void*)0x7FFF, "dataTable->setsTbl.size() < 32767", sub_0000000140558430, "sets table exceeded maximum number of entries.");
+    BC_VERIFY_TEXT(((void*)((D2DataTablesStrc*)pLocal1)->setsTbl.size()) < (void*)0x7FFF, "dataTable->setsTbl.size() < 32767", "sets table exceeded maximum number of entries.");
     BinField aLocal5[] = 
     {
         {"index", 1, 31, 2, nullptr},
@@ -3141,7 +3141,7 @@ void DATATBLS_LoadSets_SetItemsTxt(unsigned char nArg1)
     sub_000000014098B620(&pLocal1->n13A8, sub_000000014097C4C0(&tLocal4, nArg1, (void*)"SetItems", aLocal5));
     sub_00000001409482B0(&tLocal4);
 #line 1040 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
-    BC_VERIFY_MESSAGE(((void*)((D2DataTablesStrc*)pLocal1)->setItemsTbl.size()) < (void*)0x7FFF, "dataTable->setItemsTbl.size() < 32767", sub_00000001408B7C80, "setitems table exceeded maximum number of entries.");
+    BC_VERIFY_TEXT(((void*)((D2DataTablesStrc*)pLocal1)->setItemsTbl.size()) < (void*)0x7FFF, "dataTable->setItemsTbl.size() < 32767", "setitems table exceeded maximum number of entries.");
     unsigned long long nLocal6 = 0;
     for (; (void*)nLocal6 < ((void*)((D2DataTablesStrc*)pLocal1)->setItemsTbl.size()); ++nLocal6)
     {
@@ -3726,17 +3726,17 @@ void DATATBLS_LoadPropertiesTxt(unsigned char nArg1)
     if (GetGlobalInitParams().txt && sub_00000001419D9910((Object_1419D9910*)pLocal1->p270) > (void*)0 && sub_00000001419D9910((Object_1419D9910*)pLocal1->p278) > (void*)0)
     {
         void* pLocal8 = sub_00000001419D9910((Object_1419D9910*)pLocal1->p278);
-        unsigned long long nLocal9 = 0;
-        for (; (void*)nLocal9 < pLocal8; ++nLocal9)
+        unsigned long long index = 0;
+        for (; (void*)index < pLocal8; ++index)
         {
-            int nLocal10 = sub_0000000140382210((unsigned long long)((void*)nLocal9));
+            int nLocal10 = sub_0000000140382210((unsigned long long)((void*)index));
             void* pLocal11 = pLocal1->p278;
-            void* pLocal12 = sub_00000001419D95A0(pLocal11, nLocal10, 1);
-            if (!bcIsStrNullOrEmpty((char*)pLocal12) && sub_00000001419D9380((Object_1419D9380*)pLocal1->p270, (char*)pLocal12, 0) >= 0)
+            void* str = sub_00000001419D95A0(pLocal11, nLocal10, 1);
+            if (!bcIsStrNullOrEmpty((char*)str) && sub_00000001419D9380((Object_1419D9380*)pLocal1->p270, (char*)str, 0) >= 0)
             {
 #line 1837 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
-                BC_ASSERT_WITH(!"Detected duplicate property group name and property name", "!\"Detected duplicate property group name and property name\"", "index\0str", sub_00000001409773D0, &nLocal9, &pLocal12);
-                DebugTrace("Detected duplicate property group name and property name: index=%d, str=%s", *(int*)((char*)&nLocal9 + 0), pLocal12);
+                BC_ASSERT_NAMED(!"Detected duplicate property group name and property name", "!\"Detected duplicate property group name and property name\"", "index\0str\0", *(unsigned __int64 const*)&index, *(char const* const*)&str);
+                DebugTrace("Detected duplicate property group name and property name: index=%d, str=%s", *(int*)((char*)&index + 0), str);
             }
         }
     }
@@ -4375,7 +4375,7 @@ long long sub_0000000140976E20(void* pArg1, void* pArg2)
 }
 
 // 0x0000000140979650
-static void sub_0000000140979650(void* pArg1, void* pArg2, void* pArg3, unsigned char nArg4)
+static void sub_0000000140979650(void* filename, void* pArg2, void* pArg3, unsigned char nArg4)
 {
     Object_140979650 tLocal1;
     sub_000000014085FA60(&tLocal1);
@@ -4385,41 +4385,41 @@ static void sub_0000000140979650(void* pArg1, void* pArg2, void* pArg3, unsigned
     for (; pLocal3 != pLocal4; pLocal3 = (Object_140979650_1*)(&pLocal3->n30))
     {
         void* pLocal5 = pLocal3;
-        int nLocal6 = (short)sub_000000014098FA50(&nArg4, pLocal5);
-        void* pLocal7 = sub_00000001419D95A0(pArg3, nLocal6, 0);
+        int index = (short)sub_000000014098FA50(&nArg4, pLocal5);
+        void* entryKey = sub_00000001419D95A0(pArg3, index, 0);
         Object_140979650_2 tLocal8;
-        sub_0000000140959AB0(&tLocal1, &tLocal8, &nLocal6);
+        sub_0000000140959AB0(&tLocal1, &tLocal8, &index);
         void* pLocal9 = sub_00000001409419E0(sub_0000000140937140(&tLocal8));
         Object_140979650_3* pLocal10 = (Object_140979650_3*)sub_00000001409419B0(sub_0000000140937140(&tLocal8));
 #line 224 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnDTbls.h"
-        BC_ASSERT_WITH(pLocal10->n00, "inserted", "\"Detected duplicate entry\"", sub_00000001409392F0, "Detected duplicate entry", &pArg1, &nLocal6, &pLocal7);
+        BC_ASSERT_NAMED(pLocal10->n00, "inserted", "\"Detected duplicate entry\"\0filename\0index\0entryKey\0", "Detected duplicate entry", *(char const* const*)&filename, index, *(char const* const*)&entryKey);
         if (false)
         {
             sub_00000001408D5890(pLocal10);
         }
         if (false)
         {
-            sub_000000014093D850(&pLocal7);
+            sub_000000014093D850(&entryKey);
         }
     }
     sub_000000014085FAD0(&tLocal1);
-    void* pLocal11 = sub_00000001419D9910((Object_1419D9910*)pArg3);
-    if (pLocal11 > (void*)0)
+    void* numIndices = sub_00000001419D9910((Object_1419D9910*)pArg3);
+    if (numIndices > (void*)0)
     {
-        void* pLocal12 = sub_00000001408B8650(pArg2);
+        void* numEntries = sub_00000001408B8650(pArg2);
 #line 238 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnDTbls.h"
-        BC_ASSERT_WITH((pLocal12 == pLocal11 || !"Detected index size mismatch"), "!\"Detected index size mismatch\"", "filename\0numEntries\0numIndices", sub_0000000140939880, &pArg1, &pLocal12, &pLocal11);
+        BC_ASSERT_NAMED((numEntries == numIndices || !"Detected index size mismatch"), "!\"Detected index size mismatch\"", "filename\0numEntries\0numIndices\0", *(char const* const*)&filename, *(unsigned __int64 const*)&numEntries, *(unsigned __int64 const*)&numIndices);
         unsigned long long nLocal13 = 0;
-        for (; (void*)nLocal13 < pLocal11; ++nLocal13)
+        for (; (void*)nLocal13 < numIndices; ++nLocal13)
         {
 #line 246 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnDTbls.h"
-            BC_ASSERT_WITH((!bcIsStrNullOrEmpty((char*)sub_00000001419D95A0(pArg3, sub_0000000140382210((unsigned long long)((void*)nLocal13)), 1)) || !"Detected empty row in data table"), "!\"Detected empty row in data table\"", "filename\0index", sub_000000014034D5C0, &pArg1, &nLocal13);
+            BC_ASSERT_NAMED((!bcIsStrNullOrEmpty((char*)sub_00000001419D95A0(pArg3, sub_0000000140382210((unsigned long long)((void*)nLocal13)), 1)) || !"Detected empty row in data table"), "!\"Detected empty row in data table\"", "filename\0index\0", *(char const* const*)&filename, *(unsigned __int64 const*)&nLocal13);
         }
     }
 }
 
 // 0x0000000140979960
-static void sub_0000000140979960(void* pArg1, void* pArg2, void* pArg3, unsigned char nArg4)
+static void sub_0000000140979960(void* filename, void* pArg2, void* pArg3, unsigned char nArg4)
 {
     Object_140979960 tLocal1;
     sub_000000014085FA60(&tLocal1);
@@ -4429,35 +4429,35 @@ static void sub_0000000140979960(void* pArg1, void* pArg2, void* pArg3, unsigned
     for (; pLocal3 != pLocal4; pLocal3 = (Object_140979960_1*)(&pLocal3->nC8))
     {
         void* pLocal5 = pLocal3;
-        int nLocal6 = sub_000000014098DF00(&nArg4, (int const*)pLocal5);
-        void* pLocal7 = sub_00000001419D95A0(pArg3, nLocal6, 0);
+        int index = sub_000000014098DF00(&nArg4, (int const*)pLocal5);
+        void* entryKey = sub_00000001419D95A0(pArg3, index, 0);
         Object_140979960_2 tLocal8;
-        sub_0000000140959AB0(&tLocal1, &tLocal8, &nLocal6);
+        sub_0000000140959AB0(&tLocal1, &tLocal8, &index);
         void* pLocal9 = sub_00000001409419E0(sub_0000000140937140(&tLocal8));
         Object_140979960_3* pLocal10 = (Object_140979960_3*)sub_00000001409419B0(sub_0000000140937140(&tLocal8));
 #line 224 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnDTbls.h"
-        BC_ASSERT_WITH(pLocal10->n00, "inserted", "\"Detected duplicate entry\"", sub_00000001409392F0, "Detected duplicate entry", &pArg1, &nLocal6, &pLocal7);
+        BC_ASSERT_NAMED(pLocal10->n00, "inserted", "\"Detected duplicate entry\"\0filename\0index\0entryKey\0", "Detected duplicate entry", *(char const* const*)&filename, index, *(char const* const*)&entryKey);
         if (false)
         {
             sub_00000001408D5890(pLocal10);
         }
         if (false)
         {
-            sub_000000014093D850(&pLocal7);
+            sub_000000014093D850(&entryKey);
         }
     }
     sub_000000014085FAD0(&tLocal1);
-    void* pLocal11 = sub_00000001419D9910((Object_1419D9910*)pArg3);
-    if (pLocal11 > (void*)0)
+    void* numIndices = sub_00000001419D9910((Object_1419D9910*)pArg3);
+    if (numIndices > (void*)0)
     {
-        void* pLocal12 = sub_00000001408ED530(pArg2);
+        void* numEntries = sub_00000001408ED530(pArg2);
 #line 238 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnDTbls.h"
-        BC_ASSERT_WITH((pLocal12 == pLocal11 || !"Detected index size mismatch"), "!\"Detected index size mismatch\"", "filename\0numEntries\0numIndices", sub_0000000140939880, &pArg1, &pLocal12, &pLocal11);
+        BC_ASSERT_NAMED((numEntries == numIndices || !"Detected index size mismatch"), "!\"Detected index size mismatch\"", "filename\0numEntries\0numIndices\0", *(char const* const*)&filename, *(unsigned __int64 const*)&numEntries, *(unsigned __int64 const*)&numIndices);
         unsigned long long nLocal13 = 0;
-        for (; (void*)nLocal13 < pLocal11; ++nLocal13)
+        for (; (void*)nLocal13 < numIndices; ++nLocal13)
         {
 #line 246 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnDTbls.h"
-            BC_ASSERT_WITH((!bcIsStrNullOrEmpty((char*)sub_00000001419D95A0(pArg3, sub_0000000140382210((unsigned long long)((void*)nLocal13)), 1)) || !"Detected empty row in data table"), "!\"Detected empty row in data table\"", "filename\0index", sub_000000014034D5C0, &pArg1, &nLocal13);
+            BC_ASSERT_NAMED((!bcIsStrNullOrEmpty((char*)sub_00000001419D95A0(pArg3, sub_0000000140382210((unsigned long long)((void*)nLocal13)), 1)) || !"Detected empty row in data table"), "!\"Detected empty row in data table\"", "filename\0index\0", *(char const* const*)&filename, *(unsigned __int64 const*)&nLocal13);
         }
     }
 }

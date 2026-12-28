@@ -1915,7 +1915,7 @@ static void SKILLS_CreateChargedBoltMissileRing(D2GameStrc* ptGame, UNIT* hUnit,
         -30, -29, -29, -28, -27, -26, -24, -23, -21, -19, -16, -14, -11, -8, -5, -2 };
     int nCount = 64;
 #line 888 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAss.cpp"
-    if (BC_VERIFY_MESSAGE(nSkip > 0, "nSkip > 0", sub_000000014048B790, "Trying to create zero bolts."))
+    if (BC_VERIFY(nSkip > 0, "Trying to create zero bolts."))
     {
         for (int i = 0; i < nCount; i += nSkip)
         {

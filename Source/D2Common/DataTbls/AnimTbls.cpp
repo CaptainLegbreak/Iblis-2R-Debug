@@ -160,7 +160,7 @@ void sub_0000000140B52FB0(unsigned char nArg1, void* pArg2, int nArg3)
         return;
     }
 #line 347 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\AnimTbls.cpp"
-    BC_ASSERT_MESSAGE(false, "0", sub_000000014037A990, "DataTablesUnitAnimInfoDebugSet");
+    BC_ASSERT_TEXT(false, "0", "DataTablesUnitAnimInfoDebugSet");
     exit(-1);
 }
 

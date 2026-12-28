@@ -2103,7 +2103,7 @@ bool sub_0000000143F9FA60(void* pArg1, void* pArg2, void* pArg3)
     if (sub_0000000143FA5720(pArg1, pArg2, pArg3))
     {
 #line 67 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\sort.h"
-        BC_ASSERT_MESSAGE(!sub_0000000143FA5720(pArg1, pArg3, pArg2), "!comp(y, x)", sub_00000001403B2FD0, "Not a valid strict weak ordering");
+        BC_ASSERT_TEXT(!sub_0000000143FA5720(pArg1, pArg3, pArg2), "!comp(y, x)", "Not a valid strict weak ordering");
         bool bLocal1 = true;
         sub_0000000143FA41F0(pArg1);
         return bLocal1;

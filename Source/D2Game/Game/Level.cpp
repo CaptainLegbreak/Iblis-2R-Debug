@@ -636,7 +636,7 @@ bool GameLevelIsDesecrated(D2GameStrc* pArg1, int nArg2)
     bool inArray = sub_0000000140C92820((D2SubstTxt*)pLocal7, pLocal6, nLocal5);
     bool regionIsDesecrated = MonsterRegionIsDesecrated(pLocal1);
 #line 641 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    BC_ASSERT_MESSAGE(inArray == regionIsDesecrated, "inArray == regionIsDesecrated", sub_000000014082B430, "Desecration mismatch between monster region and array");
+    BC_ASSERT(inArray == regionIsDesecrated, "Desecration mismatch between monster region and array");
     if (inArray != regionIsDesecrated)
         return false;
     return inArray;
@@ -788,7 +788,7 @@ bool sub_0000000140C90050(D2GameStrc* pArg1)
 void sub_0000000140C900A0(Object_140C900A0* pArg1, Object_140C900A0_3* pArg2, E8 nArg3)
 {
 #line 812 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    if (!BC_VERIFY_MESSAGE(nArg3 != E8(), "desecrationType != DesecrationType::Invalid", sub_00000001405581D0, "GameDesecrateZone Invalid desecration type."))
+    if (!BC_VERIFY_TEXT(nArg3 != E8(), "desecrationType != DesecrationType::Invalid", "GameDesecrateZone Invalid desecration type."))
     {
         return;
     }

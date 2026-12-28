@@ -2553,7 +2553,7 @@ void sub_0000000140923E00(unsigned char nArg1)
 }
 
 // 0x0000000140924160
-void DataTablesInitAll(unsigned char nArg1)
+void DataTablesInitAll(unsigned char server)
 {
     unsigned char nLocal1 = (unsigned char)sub_0000000140388CA0(1);
     for (; nLocal1 < sub_0000000140388CA0(4); ++nLocal1)
@@ -2575,9 +2575,9 @@ void DataTablesInitAll(unsigned char nArg1)
         ZoneScoped((Object_14033A3B0*)(&tLocal6), g_0000000145CC5660, 1);
         Object_140924160_2* pLocal7 = (Object_140924160_2*)DataTablesGetInstance(nLocal4);
 #line 2161 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
-        BC_ASSERT_WITH(pLocal7, "dataTable != nullptr", "\"Invalid data tables initialization\"", sub_0000000140939470, "Invalid data tables initialization", &nArg1);
+        BC_ASSERT_NAMED(pLocal7, "dataTable != nullptr", "\"Invalid data tables initialization\"\0server\0", "Invalid data tables initialization", *(bool const*)&server);
         DATATBLS_LoadSomeTxts(nLocal4);
-        if (nArg1)
+        if (server)
         {
             sub_0000000140ADF6E0((Object_140ADF6E0*)pLocal7);
             sub_0000000140AE0180((Object_140AE0180*)pLocal7);
@@ -2603,7 +2603,7 @@ void DataTablesInitAll(unsigned char nArg1)
         DATATBLS_LoadBooksTxt(nLocal4);
         DATATBLS_LoadQualityItemsTxt(nLocal4);
         DATATBLS_LoadLowQualityItemsTxt(nLocal4);
-        DATATBLS_LoadRunesTxt(nLocal4, nArg1);
+        DATATBLS_LoadRunesTxt(nLocal4, server);
         DATATBLS_LoadItemRatioTxt(nLocal4);
         DATATBLS_LoadGambleTxt(nLocal4);
         sub_0000000140B09F20(nLocal4);
@@ -2625,7 +2625,7 @@ void DataTablesInitAll(unsigned char nArg1)
         }
         sub_0000000140A829B0(nLocal4);
         sub_0000000140B3F3D0(nLocal4);
-        sub_00000001409B3F10(nLocal4, nArg1);
+        sub_00000001409B3F10(nLocal4, server);
         sub_00000001409B4810(nLocal4);
         DATATBLS_LoadLvlMazeTxt(nLocal4);
         DATATBLS_LoadLvlSubTxt(nLocal4);
@@ -2635,7 +2635,7 @@ void DataTablesInitAll(unsigned char nArg1)
         sub_0000000140B0CF10(nLocal4);
         sub_0000000140B52430(nLocal4);
         sub_0000000140B10AE0(nLocal4);
-        sub_0000000140B54070(nLocal4, nArg1);
+        sub_0000000140B54070(nLocal4, server);
         sub_000000014096E880(nLocal4);
         DATATBLS_LoadDifficultyLevelsTxt(nLocal4);
         sub_000000014033AAB0(&tLocal6);
@@ -3812,7 +3812,7 @@ static void DATATBLS_LoadSkills_SkillDescTxt(unsigned char nArg1)
     sub_0000000140949A10(&pLocal1->n11B0, sub_000000014093C5B0(&tLocal11, nArg1, (void*)"skills", aLocal12));
     sub_0000000140947EF0(&tLocal11);
 #line 1223 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
-    BC_VERIFY_MESSAGE(((void*)((D2DataTablesStrc*)pLocal1)->skillDataTbl.size()) < (void*)0x7FFF, "dataTable->skillDataTbl.size() < 32767", sub_0000000140608A10, "Skills table exceeded maximum number of entries.");
+    BC_VERIFY_TEXT(((void*)((D2DataTablesStrc*)pLocal1)->skillDataTbl.size()) < (void*)0x7FFF, "dataTable->skillDataTbl.size() < 32767", "Skills table exceeded maximum number of entries.");
     Object_140928A60_7 tLocal13 = {};
     sub_000000014093AD90((void*)"skills", &pLocal1->n11B0, pLocal1->p11C8, tLocal13.n00);
     pLocal1->p11A8 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 0x4CA);
@@ -3820,7 +3820,7 @@ static void DATATBLS_LoadSkills_SkillDescTxt(unsigned char nArg1)
     sub_0000000140949A70(&pLocal1->n1190, sub_000000014093C860(&tLocal14, nArg1, (void*)"skilldesc", aLocal15));
     sub_0000000140947F10(&tLocal14);
 #line 1228 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
-    BC_VERIFY_MESSAGE(((void*)((D2DataTablesStrc*)pLocal1)->tbl1190.size()) < (void*)0x7FFF, "dataTable->skillDescTbl.size() < 32767", sub_00000001409395B0, "SkillDesc table exceeded maximum number of entries.");
+    BC_VERIFY_TEXT(((void*)((D2DataTablesStrc*)pLocal1)->tbl1190.size()) < (void*)0x7FFF, "dataTable->skillDescTbl.size() < 32767", "SkillDesc table exceeded maximum number of entries.");
     sub_00000001419DA690((Object_1419DDE00*)(&pLocal1->n2700), (void*)"Skills", (Object_1419DA690*)aLocal12);
     sub_0000000140924FF0(nArg1, (void*)"skillscode", &pLocal1->n138);
     sub_0000000140924FF0(nArg1, (void*)"skilldesccode", &pLocal1->n150);
@@ -4134,9 +4134,9 @@ void DATATBLS_LoadStatesTxt(unsigned char nArg1)
     sub_0000000140949AD0(&pLocal1->n290, sub_000000014093CB10(&tLocal2, nArg1, (void*)"states", aLocal3));
     sub_0000000140947F30(&tLocal2);
 #line 1598 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
-    BC_VERIFY_MESSAGE(((void*)((D2DataTablesStrc*)pLocal1)->statesTbl.size()) <= (void*)511, "dataTable->statesTbl.size() <= MAX_STATES", sub_00000001405581D0, "Exceeded maximum allowable number of states");
+    BC_VERIFY_TEXT(((void*)((D2DataTablesStrc*)pLocal1)->statesTbl.size()) <= (void*)511, "dataTable->statesTbl.size() <= MAX_STATES", "Exceeded maximum allowable number of states");
 #line 1599 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
-    BC_VERIFY_MESSAGE(((void*)((D2DataTablesStrc*)pLocal1)->statesTbl.size()) < (void*)512, "dataTable->statesTbl.size() < MAX_STATE_BLOCKS * 32", sub_00000001403EA500, "Exceeded maximum allowable number of states (block size)");
+    BC_VERIFY_TEXT(((void*)((D2DataTablesStrc*)pLocal1)->statesTbl.size()) < (void*)512, "dataTable->statesTbl.size() < MAX_STATE_BLOCKS * 32", "Exceeded maximum allowable number of states (block size)");
     int nLocal4 = sub_0000000140382210((unsigned long long)((void*)((unsigned long long)(&((Object_140930800_2*)((void*)((D2DataTablesStrc*)pLocal1)->statesTbl.size()))->n1F) / 32)));
     void* pLocal5 = &pLocal1->n2B0;
     sub_000000014095BC50(pLocal5, (void*)(long long)(nLocal4 * 43));
@@ -4387,11 +4387,11 @@ static void sub_0000000140932D00(unsigned char nArg1, void* pArg2, void* pArg3, 
 }
 
 // 0x0000000140932DC0
-static void sub_0000000140932DC0(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
+static void sub_0000000140932DC0(void* sourceFile, void* pArg2, void* pArg3, void* pArg4)
 {
     if (false)
     {
-        sub_000000014093D850(&pArg1);
+        sub_000000014093D850(&sourceFile);
     }
 #line 1965 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
     if (!BC_VERIFY_TEXT(size(pArg2) >= (void*)4, "fileData.size() >= sizeof(excelLines)"))
@@ -4401,7 +4401,7 @@ static void sub_0000000140932DC0(void* pArg1, void* pArg2, void* pArg3, void* pA
     void* pLocal1 = (char*)size(pArg2) - 4;
     Object_140932DC0* pLocal2 = (Object_140932DC0*)(&pLocal1);
 #line 1970 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
-    if (pLocal2->p00 && BC_VERIFY_WITH(!((unsigned long long)pLocal2->p00 % (unsigned long long)pArg3), "!(excelSize % nRecordSize)", "\"Binary Data size does not match expected size - you might need to rebuild bins\"", sub_0000000140939700, "Binary Data size does not match expected size - you might need to rebuild bins", &pArg1))
+    if (pLocal2->p00 && BC_VERIFY_NAMED(!((unsigned long long)pLocal2->p00 % (unsigned long long)pArg3), "!(excelSize % nRecordSize)", "\"Binary Data size does not match expected size - you might need to rebuild bins\"\0sourceFile\0", "Binary Data size does not match expected size - you might need to rebuild bins", *(char const* const*)&sourceFile))
     {
         unsigned int nLocal3;
         memcpy(&nLocal3, sub_0000000140396860(pArg2), 4);
@@ -4555,7 +4555,7 @@ void sub_00000001409399D0(Object_1409399D0* pArg1, unsigned char* pArg2)
 }
 
 // 0x000000014093AD90
-static void sub_000000014093AD90(void* pArg1, void* pArg2, void* pArg3, unsigned char nArg4)
+static void sub_000000014093AD90(void* filename, void* pArg2, void* pArg3, unsigned char nArg4)
 {
     Object_14093AD90 tLocal1;
     sub_000000014085FA60(&tLocal1);
@@ -4565,35 +4565,35 @@ static void sub_000000014093AD90(void* pArg1, void* pArg2, void* pArg3, unsigned
     for (; pLocal3 != pLocal4; pLocal3 = (Object_14093AD90_1*)(&pLocal3->n2EC))
     {
         void* pLocal5 = pLocal3;
-        int nLocal6 = (short)sub_000000014094B6B0(&nArg4, (unsigned short*)pLocal5);
-        void* pLocal7 = sub_00000001419D95A0(pArg3, nLocal6, 0);
+        int index = (short)sub_000000014094B6B0(&nArg4, (unsigned short*)pLocal5);
+        void* entryKey = sub_00000001419D95A0(pArg3, index, 0);
         Object_14093AD90_2 tLocal8;
-        sub_0000000140959AB0(&tLocal1, &tLocal8, &nLocal6);
+        sub_0000000140959AB0(&tLocal1, &tLocal8, &index);
         void* pLocal9 = sub_00000001409419E0(sub_0000000140937140(&tLocal8));
         Object_14093AD90_3* pLocal10 = (Object_14093AD90_3*)sub_00000001409419B0(sub_0000000140937140(&tLocal8));
 #line 224 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnDTbls.h"
-        BC_ASSERT_WITH(pLocal10->n00, "inserted", "\"Detected duplicate entry\"", sub_00000001409392F0, "Detected duplicate entry", &pArg1, &nLocal6, &pLocal7);
+        BC_ASSERT_NAMED(pLocal10->n00, "inserted", "\"Detected duplicate entry\"\0filename\0index\0entryKey\0", "Detected duplicate entry", *(char const* const*)&filename, index, *(char const* const*)&entryKey);
         if (false)
         {
             sub_00000001408D5890(pLocal10);
         }
         if (false)
         {
-            sub_000000014093D850(&pLocal7);
+            sub_000000014093D850(&entryKey);
         }
     }
     sub_000000014085FAD0(&tLocal1);
-    void* pLocal11 = sub_00000001419D9910((Object_1419D9910*)pArg3);
-    if (pLocal11 > (void*)0)
+    void* numIndices = sub_00000001419D9910((Object_1419D9910*)pArg3);
+    if (numIndices > (void*)0)
     {
-        void* pLocal12 = sub_000000014039A190(pArg2);
+        void* numEntries = sub_000000014039A190(pArg2);
 #line 238 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnDTbls.h"
-        BC_ASSERT_WITH((pLocal12 == pLocal11 || !"Detected index size mismatch"), "!\"Detected index size mismatch\"", "filename\0numEntries\0numIndices", sub_0000000140939880, &pArg1, &pLocal12, &pLocal11);
+        BC_ASSERT_NAMED((numEntries == numIndices || !"Detected index size mismatch"), "!\"Detected index size mismatch\"", "filename\0numEntries\0numIndices\0", *(char const* const*)&filename, *(unsigned __int64 const*)&numEntries, *(unsigned __int64 const*)&numIndices);
         unsigned long long nLocal13 = 0;
-        for (; (void*)nLocal13 < pLocal11; ++nLocal13)
+        for (; (void*)nLocal13 < numIndices; ++nLocal13)
         {
 #line 246 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnDTbls.h"
-            BC_ASSERT_WITH((!bcIsStrNullOrEmpty((char*)sub_00000001419D95A0(pArg3, sub_0000000140382210((unsigned long long)((void*)nLocal13)), 1)) || !"Detected empty row in data table"), "!\"Detected empty row in data table\"", "filename\0index", sub_000000014034D5C0, &pArg1, &nLocal13);
+            BC_ASSERT_NAMED((!bcIsStrNullOrEmpty((char*)sub_00000001419D95A0(pArg3, sub_0000000140382210((unsigned long long)((void*)nLocal13)), 1)) || !"Detected empty row in data table"), "!\"Detected empty row in data table\"", "filename\0index\0", *(char const* const*)&filename, *(unsigned __int64 const*)&nLocal13);
         }
     }
 }

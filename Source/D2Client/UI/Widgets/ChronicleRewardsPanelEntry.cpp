@@ -4,6 +4,8 @@
 // iblis: std:c++17
 #include <initializer_list>
 #include <new>
+void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
+// iblis: differs the placement form of <new>, by its own signature
 #include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "blz/string_view.h"
@@ -348,15 +350,15 @@ void sub_0000000143EF1160(ChronicleRewardsPanelEntry* pThis)
     pThis->m_rewardSpriteSlot = FindTile_140496060(pThis, "EntrySlot");
     pThis->m_rewardAnimation = sub_0000000143EF26E0(pThis, (void*)"RewardAnimation");
 #line 30 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleRewardsPanelEntry.cpp"
-    BC_ASSERT_MESSAGE(pThis->m_skillSelectedCheckbox, "m_skillSelectedCheckbox", sub_0000000140A111A0, "Chronicle Reward Entry is missing skill selected checkbox");
+    BC_ASSERT_TEXT(pThis->m_skillSelectedCheckbox, "m_skillSelectedCheckbox", "Chronicle Reward Entry is missing skill selected checkbox");
 #line 31 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleRewardsPanelEntry.cpp"
-    BC_ASSERT_MESSAGE(pThis->m_progressBar, "m_progressBar", sub_00000001403EA500, "Chronicle Reward Entry is missing completion progressbar");
+    BC_ASSERT_TEXT(pThis->m_progressBar, "m_progressBar", "Chronicle Reward Entry is missing completion progressbar");
 #line 32 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleRewardsPanelEntry.cpp"
-    BC_ASSERT_MESSAGE(pThis->m_completionText, "m_completionText", sub_000000014034D0B0, "Chronicle Reward Entry is missing completion text");
+    BC_ASSERT_TEXT(pThis->m_completionText, "m_completionText", "Chronicle Reward Entry is missing completion text");
 #line 33 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleRewardsPanelEntry.cpp"
-    BC_ASSERT_MESSAGE(pThis->m_rewardSpriteSlot, "m_rewardSpriteSlot", sub_00000001403EA500, "Chronicle Reward Entry is missing skill sprite container");
+    BC_ASSERT_TEXT(pThis->m_rewardSpriteSlot, "m_rewardSpriteSlot", "Chronicle Reward Entry is missing skill sprite container");
 #line 34 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleRewardsPanelEntry.cpp"
-    BC_ASSERT_MESSAGE(pThis->m_rewardAnimation, "m_rewardAnimation", sub_000000014034D0B0, "Chronicle Reward Entry is missing skill animation");
+    BC_ASSERT_TEXT(pThis->m_rewardAnimation, "m_rewardAnimation", "Chronicle Reward Entry is missing skill animation");
     unsigned char nLocal2;
     void* pLocal1 = sub_0000000140335370(&nLocal2);
     void* pLocal3 = StrGetStringByKey(blz::string_view("ChronicleRewardsReturnToChronicle"));
@@ -667,6 +669,21 @@ void* sub_0000000143EF32D0(void* pArg1, void* pArg2)
     }
     else
         return &tLocal3.p00->n24;
+}
+
+struct Object_143EF36F0
+{
+    char aData[0x958];
+
+    void* operator new(unsigned long long nSize) noexcept;   // 0x0000000140367000
+
+    Object_143EF36F0(void* pFirst, void* pSecond);   // 0x0000000143EF2D90
+};
+
+// 0x0000000143EF36F0
+Object_143EF36F0* sub_0000000143EF36F0(void* pOwner, void* pFirst, void* pSecond)
+{
+    return new Object_143EF36F0(pFirst, pSecond);
 }
 
 // 0x0000000143EF3760

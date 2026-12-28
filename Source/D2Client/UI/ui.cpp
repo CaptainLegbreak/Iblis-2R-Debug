@@ -2160,7 +2160,7 @@ void* sub_0000000140406D30(char* pArg1, int nArg2)
 int sub_0000000140406E30(UNIT* hSelected)
 {
 #line 696 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp"
-    BC_ASSERT_MESSAGE(hSelected, "hSelected", sub_000000014040C5E0, "Attempting to get the UI color for an null UNIT pointer");
+    BC_ASSERT(hSelected, "Attempting to get the UI color for an null UNIT pointer");
     int nLocal1 = 13;
     switch (ItemGetQuality(hSelected))
     {
@@ -2226,7 +2226,7 @@ int sub_0000000140406E30(UNIT* hSelected)
 void sub_00000001404070A0(UNIT* pArg1, void* str, int nArg3, int* pArg4)
 {
 #line 772 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp"
-    BC_ASSERT_MESSAGE(str != nullptr, "str != nullptr", sub_000000014040C380, "Missing tooltip output");
+    BC_ASSERT(str != nullptr, "Missing tooltip output");
     if (!pArg1)
         return;
     *pArg4 = sub_0000000140406E30(pArg1);
@@ -2851,7 +2851,7 @@ static bool sub_00000001404094D0(int nArg1, int nArg2, unsigned char nArg3)
                 if (nArg3)
                 {
 #line 2713 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp"
-                    BC_ASSERT_MESSAGE(UISystem::GetPanel("YouDiedModal"), "UISystem::GetPanel(\"YouDiedModal\")", sub_000000014040C4B0, "You died, but the death screen isn't open");
+                    BC_ASSERT(UISystem::GetPanel("YouDiedModal"), "You died, but the death screen isn't open");
                     Object_1404094D0_1 tLocal3;
                     void* pLocal2 = ((void*(*)(Object_140355A80*, Object_1404094D0, Object_1404094D0))sub_0000000140355A80)((Object_140355A80*)(&tLocal3), By_094D0::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), By_094D0::sub_000000014035B680_Arg((void*)"ClosePanel", (void*)10));
                     UISystem::Broadcast((Object_14158E890_2*)sub_0000000140390D80(pLocal2, (void*)"YouDiedModal"));
@@ -3363,7 +3363,7 @@ void* sub_000000014040F240(Object_14040F240* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &pArg1->n78);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_WITH(!sub_0000000140410690(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 5);
+    BC_ASSERT_NAMED(!sub_0000000140410690(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)5);
     if (sub_0000000140410690(&pArg1->n08))
         sub_000000014040F200(pArg1);
     void* pLocal2;
@@ -3424,14 +3424,14 @@ void sub_000000014040F760(Object_14040F760* pArg1, unsigned char nArg2)
 void* sub_000000014040F7A0(Object_14040F7A0* pArg1)
 {
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_WITH(!sub_0000000140410690(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 5);
+    BC_ASSERT_NAMED(!sub_0000000140410690(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)5);
     if (sub_0000000140410690(&pArg1->n08))
         sub_000000014040F200(pArg1);
     void* pLocal1 = &pArg1->n08;
     void* pLocal2 = sub_000000014040E530(pLocal1, pArg1->p70);
     pArg1->n80 = 1;
 #line 218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_MESSAGE(!sub_000000014040F3D0(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", sub_000000014034D0B0, "Trying to acquire a message that is already owned");
+    BC_ASSERT_TEXT(!sub_000000014040F3D0(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", "Trying to acquire a message that is already owned");
     sub_000000014040F780(pLocal2, 1);
     return pLocal2;
 }

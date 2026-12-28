@@ -970,7 +970,7 @@ void sub_00000001404D5150()
         if ((unsigned long long)(long long)nLocal10 < 15)
         {
 #line 2060 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\CmdTbl.cpp"
-            BC_ASSERT_MESSAGE(((Object_1404D5150_3*)g_0000000149960510)[nLocal10].n04 < 0xFFFF, "int(s_defaultControllerMapping[i].action) < CMDMAPPING_NONE", sub_00000001404DBE90, "ControllerAction value is too large to fit in a short.");
+            BC_ASSERT_TEXT(((Object_1404D5150_3*)g_0000000149960510)[nLocal10].n04 < 0xFFFF, "int(s_defaultControllerMapping[i].action) < CMDMAPPING_NONE", "ControllerAction value is too large to fit in a short.");
             ((Object_1404D5150_4*)g_00000001499605D0)[nLocal10].n00 = ((Object_1404D5150_3*)g_0000000149960510)[nLocal10].n00;
             ((Object_1404D5150_4*)g_00000001499605D0)[nLocal10].n04 = *(unsigned short*)&((Object_1404D5150_3*)g_0000000149960510)[nLocal10].n04;
             ((Object_1404D5150_4*)g_00000001499605D0)[nLocal10].n06 = ((Object_1404D5150_3*)g_0000000149960510)[nLocal10].n08;
@@ -1308,7 +1308,7 @@ bool sub_00000001404D6110()
 void sub_00000001404D6190(int nArg1, unsigned char nArg2)
 {
 #line 2877 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\CmdTbl.cpp"
-    BC_ASSERT_MESSAGE(!UISystem::InFrontEnd(), "!UISystem::InFrontEnd()", sub_00000001404DBFC0, "Toggling CmdTbl in FrontEnd could lead to in-game panels opening in FrontEnd.");
+    BC_ASSERT(!UISystem::InFrontEnd(), "Toggling CmdTbl in FrontEnd could lead to in-game panels opening in FrontEnd.");
     g_0000000149D60350 = nArg1;
     if (nArg1 != 0)
     {

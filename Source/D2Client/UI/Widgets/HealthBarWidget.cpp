@@ -128,7 +128,7 @@ extern char g_00000001499F5678[];   // 0x00000001499F5678
 void* sub_0000000140894160()
 {
 #line 59 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HealthBarWidget.cpp"
-    BC_ASSERT_WITH(("ProgressBarWidget")[0] == '\0' || sub_00000001415A73B0((void*)"ProgressBarWidget"), "(\"ProgressBarWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"ProgressBarWidget\")", "\"TypeDesc for base type '\" \"ProgressBarWidget\" \"' not found! Check the registration order?\"", sub_0000000140366280, "TypeDesc for base type '" "ProgressBarWidget" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("ProgressBarWidget")[0] == '\0' || sub_00000001415A73B0((void*)"ProgressBarWidget"), "(\"ProgressBarWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"ProgressBarWidget\")", "TypeDesc for base type '" "ProgressBarWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "warningHealthPercent", TYPE_NONE(0), 344, nullptr, 4, -1, -1 },
         { "criticalHealthPercent", TYPE_NONE(0), 348, nullptr, 4, -1, -1 },

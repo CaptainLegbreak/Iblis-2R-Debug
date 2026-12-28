@@ -2210,7 +2210,7 @@ void SUNIT_Restore(Game* ptGame, UNIT* hUnit, ROOM* pArg3, int nArg4, int nArg5)
         break;
     default:
 #line 1122 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-        BC_ASSERT_MESSAGE(0, "0", sub_0000000140490840, "Illegal unit type");
+        BC_ASSERT(0, "Illegal unit type");
         exit(-1);
     }
     if (UnitGetRoom(hUnit))

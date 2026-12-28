@@ -1161,7 +1161,7 @@ int sub_0000000140BCB140(D2GameStrc* pArg1, void* pArg2, int nArg3, Object_140BC
     void* pLocal4 = PlrSave2_CreateHirelingUnit(pArg1, (UNIT*)pArg2, 0, 0, 1, 0, 0);
     pArg7->p00 = pLocal4;
 #line 5219 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-    if (!BC_VERIFY_MESSAGE(pLocal4, "sharedStashUnit", sub_00000001409395B0, "Failed to create a shared stash proxy while loading"))
+    if (!BC_VERIFY_TEXT(pLocal4, "sharedStashUnit", "Failed to create a shared stash proxy while loading"))
     {
         return 27;
     }
@@ -3171,7 +3171,7 @@ int PLRSAVE_WriteCorpseSection(void* pArg1, void* pArg2, Object_140BD3120* pArg3
         if ((unsigned long long)(long long)nArg4 < 12)
         {
 #line 2550 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
-            BC_ASSERT_MESSAGE(false, "0", sub_000000014037A990, "Out of memory in save buffer.\n");
+            BC_ASSERT_TEXT(false, "0", "Out of memory in save buffer.\n");
             exit(-1);
             return -1;
         }

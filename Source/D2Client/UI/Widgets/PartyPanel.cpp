@@ -5,6 +5,8 @@
 #include "D2R/GlobalInitParams.h"
 #include <cstring>
 #include <new>
+void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
+// iblis: differs the placement form of <new>, by its own signature
 #include <intrin.h>
 #include "bc/assert.h"
 #include "D2UI/UISystem.h"
@@ -986,7 +988,7 @@ void sub_0000000143ED1710(PartyPanel* pThis)
     sub_0000000143ED30E0(pThis);
     pThis->m_listContainer = sub_00000001408AEB40(pThis, (void*)"ListContainer");
 #line 62 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\PartyPanel.cpp"
-    BC_ASSERT_MESSAGE(pThis->m_listContainer, "m_listContainer", sub_0000000140529370, "Missing list container for party panel");
+    BC_ASSERT_TEXT(pThis->m_listContainer, "m_listContainer", "Missing list container for party panel");
     void* pLocal1 = &pThis->n198;
     sub_00000001415B6E90((Object_1415B6E90*)pLocal1, (char*)"Menu\\partybar", 0);
     void* pLocal2 = (void*)"PartyBorder%d";
@@ -1213,7 +1215,7 @@ void sub_0000000143ED2370(PartyPanel* pThis, void* pArg2)
 void* sub_0000000143ED2490()
 {
 #line 51 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\PartyPanel.cpp"
-    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "hostileOffset", 4, 360, TYPE_OF("IntPoint"), 8, -1, -1 },
         { "playerOffset", 4, 368, TYPE_OF("IntPoint"), 8, -1, -1 },
@@ -1273,7 +1275,7 @@ void sub_0000000143ED2B60(PartyPanel* pThis, Object_143ED2B60* pArg2)
         break;
     default:
 #line 1055 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\PartyPanel.cpp"
-        BC_ASSERT_MESSAGE(false, "false", sub_000000014037A990, "Unexpected Party Panel message");
+        BC_ASSERT(false, "Unexpected Party Panel message");
     }
     sub_000000014158F900();
 }
@@ -1388,7 +1390,7 @@ void sub_0000000143ED3260(PartyPanel* pThis, void* pArg2, void* pArg3)
     bool nLocal6 = nLocal5 && pThis->n1E8 == nLocal3;
     void* partyText = sub_00000001406994F0(pArg2, (void*)"PartyInfoText");
 #line 609 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\PartyPanel.cpp"
-    BC_ASSERT_MESSAGE(partyText, "partyText", sub_000000014040C4B0, "Missing party info textbox in party panel");
+    BC_ASSERT(partyText, "Missing party info textbox in party panel");
     void* pLocal8 = sub_00000001406994F0(pArg2, (void*)"LocationText");
     ((Interface_143ED3260*)partyText)->vf10((unsigned char)nLocal5);
     ((Interface_143ED3260*)partyText)->vf9((unsigned char)nLocal5);
@@ -1581,7 +1583,7 @@ void sub_0000000143ED40E0(PartyPanel* pThis, void* pArg2, void* pArg3)
     sub_00000001415FBD30_Object* lootButton = (sub_00000001415FBD30_Object*)sub_0000000140FC06B0(pArg2, (void*)"LootBodyButton");
     sub_00000001415FBD30_Object* pLocal1 = (sub_00000001415FBD30_Object*)sub_0000000140FC06B0(pArg2, (void*)"SquelchPlayerButton");
 #line 839 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\PartyPanel.cpp"
-    BC_ASSERT_MESSAGE(hostileButton && lootButton, "hostileButton && lootButton", sub_0000000140484C00, "Missing party panel toggle button");
+    BC_ASSERT(hostileButton && lootButton, "Missing party panel toggle button");
     bool bLocal2 = !ROSTER_TestHostileFlag(pArg3);
     sub_00000001415FBDC0((Object_1415FD020*)hostileButton, bLocal2);
     if (sub_0000000143ED5D30(pThis, pArg3) || g_0000000149E80F1C != 0)
@@ -1630,7 +1632,7 @@ void sub_0000000143ED44A0(PartyPanel* pThis, void* pArg2, void* pArg3, unsigned 
 {
     void* inviteButton = sub_0000000140699470(pArg2, (void*)"InviteButton");
 #line 744 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\PartyPanel.cpp"
-    BC_ASSERT_MESSAGE(inviteButton, "inviteButton", sub_00000001406990C0, "Missing party invite button");
+    BC_ASSERT(inviteButton, "Missing party invite button");
     bool nLocal2 = !nArg4;
     Object_143ED44A0 tLocal3;
     sub_0000000140339830(&tLocal3);
@@ -2340,6 +2342,21 @@ void sub_0000000143ED8ED0(PartyPanel* pThis)
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->m_partyFrameFilename.pData));
     sub_00000001415B67F0(&pThis->n198);
     sub_00000001415B5CC0(pThis);
+}
+
+struct Object_143ED9490
+{
+    char aData[0x290];
+
+    void* operator new(unsigned long long nSize) noexcept;   // 0x0000000140367000
+
+    Object_143ED9490(void* pFirst, void* pSecond);   // 0x0000000143ED8BC0
+};
+
+// 0x0000000143ED9490
+Object_143ED9490* sub_0000000143ED9490(void* pOwner, void* pFirst, void* pSecond)
+{
+    return new Object_143ED9490(pFirst, pSecond);
 }
 
 // 0x0000000143ED9500

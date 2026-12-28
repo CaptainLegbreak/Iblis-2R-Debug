@@ -340,7 +340,7 @@ Setting_140580700& sub_0000000140580700()
 void* sub_0000000140580A90(void* pArg1, void* pArg2)
 {
 #line 286 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Settings\\SoundSettings.cpp"
-    BC_ASSERT_MESSAGE(!sub_000000014058B000(pArg2), "!channels.empty()", sub_00000001405831B0, "Advanced Sound Setting should control at least 1 audio channel");
+    BC_ASSERT_TEXT(!sub_000000014058B000(pArg2), "!channels.empty()", "Advanced Sound Setting should control at least 1 audio channel");
     Object_140580A90 tLocal1;
     sub_0000000140586B20(&tLocal1, pArg2);
     void* pLocal2 = sub_000000014057FEF0();

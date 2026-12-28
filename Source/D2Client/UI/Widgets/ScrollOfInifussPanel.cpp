@@ -180,32 +180,32 @@ void sub_0000000140751500(ScrollOfInifussPanel* pThis)
                 SOUNDINST_PlaySound(0xA6F, 0, 0, 0, 0);
             }
         }
-        int nLocal11 = 0;
-        for (; nLocal11 < 5; ++nLocal11)
+        int order = 0;
+        for (; order < 5; ++order)
         {
-            int nLocal12 = ((int*)g_0000000149E8DBF8)[nLocal11];
+            int stone = ((int*)g_0000000149E8DBF8)[order];
 #line 247 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ScrollOfInifussPanel.cpp"
-            BC_ASSERT_WITH(nLocal12 >= 0 && nLocal12 < 5, "stone >= 0 && stone < NumCairnStones", "\"Invalid cairn stone order\"", sub_0000000140752520, "Invalid cairn stone order", &nLocal11, &nLocal12);
-            if (nLocal11 < pThis->n184)
+            BC_ASSERT_TEXT(stone >= 0 && stone < 5, "stone >= 0 && stone < NumCairnStones", "Invalid cairn stone order", order, stone);
+            if (order < pThis->n184)
             {
-                sub_0000000140751AF0(pThis, nLocal12, 1);
-                if (((long long(&)[1])pThis->p1C0)[nLocal12])
+                sub_0000000140751AF0(pThis, stone, 1);
+                if (((long long(&)[1])pThis->p1C0)[stone])
                 {
-                    void* pLocal13 = (void*)((long long(&)[1])pThis->p1C0)[nLocal12];
-                    sub_00000001415B7850((Object_1415B7850*)pLocal13, nLocal11);
+                    void* pLocal13 = (void*)((long long(&)[1])pThis->p1C0)[stone];
+                    sub_00000001415B7850((Object_1415B7850*)pLocal13, order);
                     void* pLocal14 = sub_0000000140751F60(pThis->m_fadeInSeconds);
-                    unsigned long long nLocal15 = (long long)nLocal12;
+                    unsigned long long nLocal15 = (long long)stone;
                     float fLocal16 = pThis->f170[nLocal15] + (float)sub_000000014068DAF0((long long)pLocal6, (long long)pLocal14);
                     float fLocal17 = 1.0f;
                     float fLocal18 = ((Object_140751500_2*)sub_000000014060B0C0(&fLocal17, &fLocal16))->f00;
-                    pThis->f170[nLocal12] = fLocal18;
-                    void* pLocal19 = (void*)((long long(&)[1])pThis->p1C0)[nLocal12];
+                    pThis->f170[stone] = fLocal18;
+                    void* pLocal19 = (void*)((long long(&)[1])pThis->p1C0)[stone];
                     sub_000000014069E5A0((Object_14069E5A0*)pLocal19, fLocal18);
                 }
             }
             else
             {
-                sub_0000000140751AF0(pThis, nLocal12, 0);
+                sub_0000000140751AF0(pThis, stone, 0);
             }
         }
     }

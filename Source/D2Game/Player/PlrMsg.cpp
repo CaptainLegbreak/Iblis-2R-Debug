@@ -27438,10 +27438,10 @@ int Handle_CCMD_TRANSMUTE(Object_140CDBBC0_2* pArg1, UNIT* pArg2, void* pArg3, i
 {
     Object_140CDBBC0 tLocal1 = {};
 #line 4534 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    BC_ASSERT_MESSAGE((unsigned long long)(long long)nArg4 <= 0x508 && (unsigned long long)(long long)nArg4 >= 8, "len <= sizeof(command) && len >= __builtin_offsetof(TransmuteItems,transmuteItems)", sub_00000001406088E0, "D2NetValidatePacket() did not do its job");
+    BC_ASSERT_TEXT((unsigned long long)(long long)nArg4 <= 0x508 && (unsigned long long)(long long)nArg4 >= 8, "len <= sizeof(command) && len >= __builtin_offsetof(TransmuteItems,transmuteItems)", "D2NetValidatePacket() did not do its job");
     memcpy(&tLocal1, pArg3, nArg4);
 #line 4537 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    BC_ASSERT_MESSAGE((long long)nArg4 == ((unsigned long long)(unsigned int)tLocal1.n07 + 1) * 5 + 8, "len == __builtin_offsetof(TransmuteItems,transmuteItems) + (size_t(command->nPlace) + 1) * sizeof(command->transmuteItems[0])", sub_00000001406088E0, "D2NetValidatePacket() did not do its job");
+    BC_ASSERT_TEXT((long long)nArg4 == ((unsigned long long)(unsigned int)tLocal1.n07 + 1) * 5 + 8, "len == __builtin_offsetof(TransmuteItems,transmuteItems) + (size_t(command->nPlace) + 1) * sizeof(command->transmuteItems[0])", "D2NetValidatePacket() did not do its job");
     Object_140CDBBC0_1* pLocal2 = (Object_140CDBBC0_1*)sub_0000000140BA3EF0(&pArg1->n1AAB0);
     void* pLocal3 = pLocal2->Slot14();
     int nLocal4 = sub_0000000140CDB660_Transmute((D2GameStrc*)pArg1, pArg2, (const D2TransmuteStrc*)(&tLocal1), 0);

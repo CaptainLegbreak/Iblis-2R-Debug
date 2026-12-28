@@ -143,7 +143,7 @@ extern char g_00000001489C4550[];   // 0x00000001489C4550
 void* sub_0000000143F40010()
 {
 #line 18 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\CalibrationPanel.cpp"
-    BC_ASSERT_WITH(("OptionsPanel")[0] == '\0' || sub_00000001415A73B0((void*)"OptionsPanel"), "(\"OptionsPanel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"OptionsPanel\")", "\"TypeDesc for base type '\" \"OptionsPanel\" \"' not found! Check the registration order?\"", sub_0000000140743210, "TypeDesc for base type '" "OptionsPanel" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("OptionsPanel")[0] == '\0' || sub_00000001415A73B0((void*)"OptionsPanel"), "(\"OptionsPanel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"OptionsPanel\")", "TypeDesc for base type '" "OptionsPanel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "parentOptionsPanelName", TYPE_NONE(3), 416, nullptr, 40, -1, -1 },
         { "saveAndClosePosition", 4, 456, TYPE_OF("IntPoint"), 8, -1, -1 },

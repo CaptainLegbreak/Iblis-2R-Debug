@@ -325,7 +325,7 @@ void sub_0000000143F892D0(DropGoldModal* pThis)
     int nLocal2 = 0;
     int nLocal3 = sub_0000000140FAF850(pLocal1, &nLocal2);
 #line 145 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp"
-    BC_ASSERT_MESSAGE(nLocal3 <= pThis->m_maxGold, "dropGoldAmount <= m_maxGold", sub_0000000140558300, "Attempted to drop more gold than the maximum.");
+    BC_ASSERT_TEXT(nLocal3 <= pThis->m_maxGold, "dropGoldAmount <= m_maxGold", "Attempted to drop more gold than the maximum.");
     if (!nLocal3)
     {
         if (pThis->n508 == 1)
@@ -373,7 +373,7 @@ void sub_0000000143F892D0(DropGoldModal* pThis)
             nLocal12 = StatsGetCurrentStat((UNIT*)pLocal8, 15, 0);
         }
 #line 192 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp"
-        BC_ASSERT_MESSAGE(nLocal12 >= 0, "bankGold >= 0", sub_000000014040C380, "Bank gold is negative.");
+        BC_ASSERT_TEXT(nLocal12 >= 0, "bankGold >= 0", "Bank gold is negative.");
         int nLocal14 = 0;
         if (pThis->n508 == 2)
         {
@@ -445,13 +445,13 @@ int sub_0000000143F897E0(DropGoldModal* pThis, int nArg2)
     {
         void* stashUnit = UnitGetFromId(SharedInventoryGetProxyUnitId((int*)pLocal6->p00), 0);
 #line 271 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp"
-        BC_ASSERT_MESSAGE(stashUnit, "stashUnit != nullptr", sub_00000001406088E0, "Unable to retrive unit for shared stash.");
+        BC_ASSERT_TEXT(stashUnit, "stashUnit != nullptr", "Unable to retrive unit for shared stash.");
         int nLocal8 = StatsGetCurrentStat((UNIT*)stashUnit, 15, 0);
         int nLocal9 = sub_00000001409FF0E0(stashUnit) - nLocal8;
         if (nLocal9 <= 0)
         {
 #line 277 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp"
-            BC_ASSERT_MESSAGE(!nLocal9, "maxDropAmount == 0", sub_00000001406565B0, "Max drop amount was negative.");
+            BC_ASSERT_TEXT(!nLocal9, "maxDropAmount == 0", "Max drop amount was negative.");
             continue;
         }
         int nLocal10 = ((Object_143F897E0_2*)sub_00000001403BE3A0(&nArg2, &nLocal9))->n00;
@@ -460,14 +460,14 @@ int sub_0000000143F897E0(DropGoldModal* pThis, int nArg2)
         nLocal2 -= nLocal10;
         nArg2 -= nLocal10;
 #line 287 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp"
-        BC_ASSERT_MESSAGE(nLocal2 >= 0 && nArg2 >= 0, "playerGold >= 0 && totalDepositAmount >= 0", sub_0000000140529370, "Too much gold deposited into the bank.");
+        BC_ASSERT_TEXT(nLocal2 >= 0 && nArg2 >= 0, "playerGold >= 0 && totalDepositAmount >= 0", "Too much gold deposited into the bank.");
         if (!nArg2)
         {
             break;
         }
     }
 #line 296 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp"
-    BC_ASSERT_MESSAGE(!nArg2, "totalDepositAmount == 0", sub_00000001406990C0, "Not all gold was deposited.");
+    BC_ASSERT_TEXT(!nArg2, "totalDepositAmount == 0", "Not all gold was deposited.");
     int nLocal1 = 0;
     ((Temp_14074B9E0*)(&tLocal5))->Temp_14074B9E0::~Temp_14074B9E0();
     return nLocal1;
@@ -491,7 +491,7 @@ void sub_0000000143F89B30(DropGoldModal* pThis, int nArg2)
     {
         void* stashUnit = UnitGetFromId(SharedInventoryGetProxyUnitId((int*)((Object_143F89B30_1*)sub_0000000143F8AD60(&pLocal5))->p00), 0);
 #line 320 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp"
-        BC_ASSERT_MESSAGE(stashUnit, "stashUnit != nullptr", sub_0000000140F9C0B0, "Unable to retrive unit for shared stash");
+        BC_ASSERT_TEXT(stashUnit, "stashUnit != nullptr", "Unable to retrive unit for shared stash");
         int nLocal7 = StatsGetCurrentStat((UNIT*)stashUnit, 15, 0);
         int nLocal8 = UNITS_GetInventoryGoldLimit((UNIT*)pLocal2) - nLocal1;
         if (nLocal7 <= 0 || nLocal8 <= 0)

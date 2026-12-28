@@ -254,7 +254,7 @@ void sub_00000001408F24B0(ChatPanel* pThis)
 {
     pThis->m_inputTextbox = sub_000000014082CE60(pThis, (void*)"InputBox");
 #line 30 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChatPanel.cpp"
-    BC_ASSERT_MESSAGE(pThis->m_inputTextbox, "m_inputTextbox", sub_000000014037A990, "Missing input widget for chat.");
+    BC_ASSERT_TEXT(pThis->m_inputTextbox, "m_inputTextbox", "Missing input widget for chat.");
     pThis->p178 = sub_00000001406994F0(pThis, (void*)"ChannelName");
     pThis->n180 = sub_0000000140847840(pThis->m_inputTextbox);
     if (pThis->p178)

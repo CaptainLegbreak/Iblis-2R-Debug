@@ -765,11 +765,11 @@ void* sub_00000001408AF540(void* pArg1, UNIT* pArg2, void* pArg3, UNIT* pArg4)
 void* sub_00000001408AF790(void* pArg1, void* wearer, void* requirementsUnit, void* selectedItem, int nArg5, unsigned char nArg6, unsigned char nArg7, void* pArg8, void* pArg9)
 {
 #line 1620 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp"
-    BC_ASSERT_MESSAGE(wearer, "wearer", sub_00000001408B7C80, "Tooltip cannot be generated without a target unit.");
+    BC_ASSERT(wearer, "Tooltip cannot be generated without a target unit.");
 #line 1621 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp"
-    BC_ASSERT_MESSAGE(requirementsUnit, "requirementsUnit", sub_00000001403EA500, "Tooltip cannot be generated without a requirements unit.");
+    BC_ASSERT(requirementsUnit, "Tooltip cannot be generated without a requirements unit.");
 #line 1622 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp"
-    BC_ASSERT_MESSAGE(selectedItem, "selectedItem", sub_00000001408B7C80, "Tooltip cannot be generated without a target item.");
+    BC_ASSERT(selectedItem, "Tooltip cannot be generated without a target item.");
     Object_1408AF790 tLocal1;
     InlineString16(&tLocal1);
     void* pLocal2 = UnitGetInventoryEx((UNIT*)wearer, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 0x65A);
@@ -1039,7 +1039,7 @@ void* sub_00000001408AF790(void* pArg1, void* wearer, void* requirementsUnit, vo
 void* sub_00000001408B0910(void* pArg1, void* selectedItem, int nArg3, unsigned char nArg4, void* pArg5, void* pArg6)
 {
 #line 1922 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp"
-    BC_ASSERT_MESSAGE(selectedItem, "selectedItem", sub_00000001408B7C80, "Tooltip cannot be generated without a target item.");
+    BC_ASSERT(selectedItem, "Tooltip cannot be generated without a target item.");
     Object_1408B0910 tLocal1;
     InlineString16(&tLocal1);
     int nLocal2 = UnitGetClassEx((UNIT*)selectedItem, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 0x786);

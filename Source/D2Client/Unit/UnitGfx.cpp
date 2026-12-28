@@ -54,7 +54,7 @@ void sub_000000014065B130(UNIT* pArg1)
         break;
     default:
 #line 52 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitGfx.cpp"
-        BC_ASSERT_MESSAGE(0, "0", sub_0000000140484C00, "[UnitInitGFX] Invalid unit type!\n");
+        BC_ASSERT(0, "[UnitInitGFX] Invalid unit type!\n");
         exit(-1);
     }
 }

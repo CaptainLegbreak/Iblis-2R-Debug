@@ -881,7 +881,7 @@ void sub_000000014059A2B0(void* pArg1, void* pArg2)
         if (sub_000000014050A820(&tLocal2) > nullptr)
         {
 #line 183 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ProcessCustomTest.cpp"
-            BC_ASSERT_MESSAGE(!((unsigned long long)(long long)sub_000000014050A820(&tLocal2) % 2), "monsterIDs.size() % 2 == 0", sub_000000014059AF10, "Please make sure the monster IDs are provided in the format: -perfmonsters monsterID, monsterCount");
+            BC_ASSERT_TEXT(!((unsigned long long)(long long)sub_000000014050A820(&tLocal2) % 2), "monsterIDs.size() % 2 == 0", "Please make sure the monster IDs are provided in the format: -perfmonsters monsterID, monsterCount");
             if (!((unsigned long long)(long long)sub_000000014050A820(&tLocal2) % 2))
                 sub_000000014059B5C0((Object_14059B5C0_1*)pArg1, (Object_14059B5C0*)(&tLocal2));
         }

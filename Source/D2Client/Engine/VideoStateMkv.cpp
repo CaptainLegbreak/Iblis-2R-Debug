@@ -556,7 +556,7 @@ void sub_0000000143EC8610(Object_143EC8610* pArg1, void* pArg2)
     sub_000000014060C040(&tLocal1);
     bool success = D2SoundSampleInit(&pArg1->n00, pArg2, 0, 1, 0, 255);
 #line 181 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoStateMkv.cpp"
-    BC_ASSERT_MESSAGE(success, "success", sub_00000001405581D0, "Could not initialize audio for video player");
+    BC_ASSERT(success, "Could not initialize audio for video player");
     if (success)
         pArg1->n10 = 1;
 }
@@ -747,7 +747,7 @@ unsigned char sub_0000000143EC8E50(Object_143EC8E50_1* pArg1, Object_143EC8E50* 
         case 1:
         {
 #line 423 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoStateMkv.cpp"
-            BC_ASSERT_MESSAGE(sub_000000014103D6B0(&pArg1->nC0, 0), "m_videoTrack == nullptr", sub_00000001406088E0, "More than one video track not supported!");
+            BC_ASSERT_TEXT(sub_000000014103D6B0(&pArg1->nC0, 0), "m_videoTrack == nullptr", "More than one video track not supported!");
             void* pLocal15 = pLocal14;
             int nLocal16 = sub_0000000141A1A530(pLocal14);
             sub_0000000143ECAD80(&pArg1->nC0, sub_0000000143ECA410(&tLocal2.n38, &nLocal13, &nLocal16, &pLocal15));

@@ -101,7 +101,7 @@ void sub_0000000143F3DEC0(LootFilterCopyRuleModal* pThis)
     Object_143F3DEC0_1 tLocal3;
     sub_0000000143FAB260(pLocal2, &tLocal3, pThis->p2C8);
 #line 38 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterCopyRuleModal.cpp"
-    BC_ASSERT_MESSAGE(!sub_00000001403975D0(&tLocal3), "!ruleName.empty()", sub_00000001406088E0, "Unable to find loot filter rule to copy!");
+    BC_ASSERT_TEXT(!sub_00000001403975D0(&tLocal3), "!ruleName.empty()", "Unable to find loot filter rule to copy!");
 #line 41 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterCopyRuleModal.cpp"
     if (BC_VERIFY_TEXT(pThis->p2B0, "m_labelTextBox"))
     {

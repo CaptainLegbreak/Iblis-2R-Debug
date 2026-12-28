@@ -1108,7 +1108,7 @@ void sub_000000014050B940(Object_14050B940* pArg1)
         break;
     default:
 #line 1545 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp"
-        BC_ASSERT_MESSAGE(false, "false", sub_000000014040C380, "invalid party command.");
+        BC_ASSERT(false, "invalid party command.");
         return;
     }
     sub_0000000140482D90(nLocal1, ptRoster->n48);

@@ -2626,7 +2626,7 @@ void SrvPrint(int nArg1, void* pArg2, ...)
     {
         aLocal3[200] = 0;
 #line 389 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp"
-        BC_VERIFY_MESSAGE(false, "false", sub_000000014040C4B0, "Excessively long message sent to SrvPrint");
+        BC_VERIFY(false, "Excessively long message sent to SrvPrint");
         LOGMANAGER_LogWritePrefixedLine("WARN", "Excessively long message starting with: %s", aLocal3);
     }
 }

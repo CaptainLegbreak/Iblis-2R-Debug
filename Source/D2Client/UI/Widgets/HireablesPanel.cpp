@@ -3,6 +3,8 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
+void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
+// iblis: differs the placement form of <new>, by its own signature
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "D2R/GlobalInitParams.h"
@@ -767,7 +769,7 @@ void sub_000000014069A870(HireablesPanel* pThis, void* pArg2)
 void* sub_000000014069A920()
 {
 #line 179 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HireablesPanel.cpp"
-    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "nextIconOffset", 4, 368, TYPE_OF("IntPoint"), 8, -1, -1 },
         { "secondSetPosition", 4, 376, TYPE_OF("IntPoint"), 8, -1, -1 },
@@ -1266,6 +1268,21 @@ void* sub_000000014069E100(void* pArg1, int nArg2)
     if (nArg2 & 1)
         sub_00000001437D55F0(pArg1, (size_t)16);
     return pArg1;
+}
+
+struct Object_14069E280
+{
+    char aData[0x1E8];
+
+    void* operator new(unsigned long long nSize) noexcept;   // 0x0000000140367000
+
+    Object_14069E280(void* pFirst, void* pSecond);   // 0x000000014069D9E0
+};
+
+// 0x000000014069E280
+Object_14069E280* sub_000000014069E280(void* pOwner, void* pFirst, void* pSecond)
+{
+    return new Object_14069E280(pFirst, pSecond);
 }
 
 // 0x000000014069E330

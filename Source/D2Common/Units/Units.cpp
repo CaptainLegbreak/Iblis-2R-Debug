@@ -6051,7 +6051,7 @@ static bool sub_0000000140A00A00(void* pArg1, unsigned char nArg2, void* pArg3, 
             break;
         default:
 #line 4924 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp"
-            BC_ASSERT_MESSAGE(false, "false", sub_00000001405581D0, "Invalid value for SkillPassiveDualWieldType");
+            BC_ASSERT(false, "Invalid value for SkillPassiveDualWieldType");
             return false;
         }
         if (nArg6 == 48)

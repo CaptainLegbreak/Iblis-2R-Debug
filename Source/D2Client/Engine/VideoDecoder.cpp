@@ -574,9 +574,9 @@ static void sub_0000000143F99A90(void* pArg1)
 static void* sub_0000000143F9A360(Object_143F9A360* pArg1, void* pArg2, void* pArg3, int nArg4, unsigned char nArg5)
 {
 #line 264 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\Jobs.h"
-    BC_ASSERT_MESSAGE(!sub_000000014033AD00(&pArg1->n00), "!m_shutdown", sub_000000014034D340, "Cannot enqueue a job before initializing the job system or while shutting down!");
+    BC_ASSERT_TEXT(!sub_000000014033AD00(&pArg1->n00), "!m_shutdown", "Cannot enqueue a job before initializing the job system or while shutting down!");
 #line 267 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\Jobs.h"
-    BC_ASSERT_WITH(sub_0000000140356FE0(sub_0000000140357720(nArg5, 2)) || nArg4 == 0, "!(flags & JobMask::FileOperation) || pri == JobPriority::Normal", "\"FileOperation jobs may never be higher priority than normal or they may starve other critical work!\\n\" \"Ensure that all calls to EnqueueJob in code do not violate this rule!\"", sub_000000014034D470, "FileOperation jobs may never be higher priority than normal or they may starve other critical work!\nEnsure that all calls to EnqueueJob in code do not violate this rule!");
+    BC_ASSERT_NAMED(sub_0000000140356FE0(sub_0000000140357720(nArg5, 2)) || nArg4 == 0, "!(flags & JobMask::FileOperation) || pri == JobPriority::Normal", "\"FileOperation jobs may never be higher priority than normal or they may starve other critical work!\\n\" \"Ensure that all calls to EnqueueJob in code do not violate this rule!\"\0", "FileOperation jobs may never be higher priority than normal or they may starve other critical work!\nEnsure that all calls to EnqueueJob in code do not violate this rule!");
     if (sub_0000000140357710(sub_0000000140357720(nArg5, 2)))
         nArg4 = 0;
     void* pLocal1 = sub_0000000141974F10((void*)72, (void*)8);

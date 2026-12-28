@@ -3930,7 +3930,7 @@ void* SKILLS_GetLeftSkillFromSkillList(void** skillInfo)
 void* sub_00000001409D4920(D2SkillListStrc* skillInfo)
 {
 #line 791 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp"
-    BC_ASSERT_MESSAGE(skillInfo, "skillInfo", sub_0000000140341060, "[SkillsGetLeft] nullptr skillInfo!");
+    BC_ASSERT(skillInfo, "[SkillsGetLeft] nullptr skillInfo!");
     return (*(void**)&skillInfo->p08);
 }
 
@@ -3938,7 +3938,7 @@ void* sub_00000001409D4920(D2SkillListStrc* skillInfo)
 void* sub_00000001409D4970(D2SkillListStrc* skillInfo)
 {
 #line 814 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp"
-    BC_ASSERT_MESSAGE(skillInfo, "skillInfo", sub_00000001409E2D30, "[SkillsGetRight] nullptr skillInfo!");
+    BC_ASSERT(skillInfo, "[SkillsGetRight] nullptr skillInfo!");
     return (*(void**)&skillInfo->p10);
 }
 
@@ -7811,7 +7811,7 @@ static int SKILLS_CheckSkillDelay(UNIT* pArg1, Object_1409D5AE0* pArg2)
     {
         D2StatListStrc* statsList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 185);
 #line 2048 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp"
-        BC_ASSERT_MESSAGE(statsList, "statsList", sub_00000001403AE550, "Local cooldown state is active on the unit but no statslist was found");
+        BC_ASSERT(statsList, "Local cooldown state is active on the unit but no statslist was found");
         int nLocal2;
         if (statsList && (nLocal2 = STATLIST_GetStatValue(nLocal1, statsList, 359, sub_00000001409D54B0(pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x803))) > 0)
             return 0;

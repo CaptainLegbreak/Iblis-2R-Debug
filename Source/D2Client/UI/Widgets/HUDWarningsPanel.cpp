@@ -331,7 +331,7 @@ void sub_0000000143EDA0C0(HUDWarningsPanel* pThis)
     pThis->m_hostilePlayerWidget = FindDescendant(pThis, "HostileWarning");
     pThis->m_durabilityWidget = FindDescendant(pThis, "DurabilityWarning");
 #line 54 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HUDWarningsPanel.cpp"
-    BC_ASSERT_MESSAGE(pThis->m_infoTextWidget && pThis->m_hostilePlayerWidget && pThis->m_durabilityWidget, "m_infoTextWidget && m_hostilePlayerWidget && m_durabilityWidget", sub_000000014168EBE0, "HUDWarningsPanel must have 'InfoText' TextBoxWidget, 'HostileWarning', and 'DurabilityWarning' descendants");
+    BC_ASSERT_TEXT(pThis->m_infoTextWidget && pThis->m_hostilePlayerWidget && pThis->m_durabilityWidget, "m_infoTextWidget && m_hostilePlayerWidget && m_durabilityWidget", "HUDWarningsPanel must have 'InfoText' TextBoxWidget, 'HostileWarning', and 'DurabilityWarning' descendants");
 }
 
 // 0x0000000143EDA1C0
@@ -600,7 +600,7 @@ void sub_0000000143EDAC30(HUDWarningsPanel* pThis)
     sub_000000014033D8E0(pLocal41, sub_00000001405DB810(GameGetVersion()));
     sub_00000001403D8E40(&pThis->n198, 10);
 #line 337 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HUDWarningsPanel.cpp"
-    if (!sub_00000001403975D0(&pThis->n198) && BC_VERIFY_MESSAGE(((Object_143EDAC30_9*)sub_0000000141610730(&pThis->n198))->n00 == 10, "m_infoTextString.back() == u8'\\n'", sub_0000000140558430, "Somehow info string did not end in a newline??"))
+    if (!sub_00000001403975D0(&pThis->n198) && BC_VERIFY_TEXT(((Object_143EDAC30_9*)sub_0000000141610730(&pThis->n198))->n00 == 10, "m_infoTextString.back() == u8'\\n'", "Somehow info string did not end in a newline??"))
     {
         ((Object_14103BDD0*)(&pThis->n198))->sub_000000014103BDD0();
     }

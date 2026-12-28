@@ -693,7 +693,7 @@ void sub_0000000140B75A80(unsigned char nArg1, Object_140B75A80* pArg2)
         int aLocal4[] = { 0, 0, nLocal1, nLocal2 };
         int nLocal3 = 0;
 #line 834 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\TileSub.cpp"
-        BC_VERIFY_MESSAGE(pArg2->p158->n88, "ptTileSub->ptFile->nClusters", sub_00000001403EA500, "Substitution File was not saved with substitution groups");
+        BC_VERIFY_TEXT(pArg2->p158->n88, "ptTileSub->ptFile->nClusters", "Substitution File was not saved with substitution groups");
         nLocal3 = 0;
         for (; nLocal3 < pArg2->p158->n1C; ++nLocal3)
         {
@@ -1223,7 +1223,7 @@ static void sub_0000000140B77F10(unsigned char nVersion, D2TileGridStrc* ptGrid,
             DebugTrace("%08x", *pdwMemory++);
         DebugTrace(g_0000000145CFE178);
 #line 689 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\TileSub.cpp"
-        BC_VERIFY_MESSAGE(0, "0", sub_0000000140558560, "Please save this log and send to Peter Kemmer!\n");
+        BC_VERIFY(0, "Please save this log and send to Peter Kemmer!\n");
         return;
     }
     for (int nPlaced = 0; nPlaced < nMax; ++nPlaced)

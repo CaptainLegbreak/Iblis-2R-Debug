@@ -290,7 +290,7 @@ void sub_0000000143F72F20(QuantityWidget* pThis, Object_143F72F20* pArg2)
 void* sub_0000000143F73030()
 {
 #line 28 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\QuantityWidget.cpp"
-    BC_ASSERT_WITH(("Widget")[0] == '\0' || sub_00000001415A73B0((void*)"Widget"), "(\"Widget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Widget\")", "\"TypeDesc for base type '\" \"Widget\" \"' not found! Check the registration order?\"", sub_00000001404882F0, "TypeDesc for base type '" "Widget" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("Widget")[0] == '\0' || sub_00000001415A73B0((void*)"Widget"), "(\"Widget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Widget\")", "TypeDesc for base type '" "Widget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "spaceBetween", TYPE_NONE(0), 136, nullptr, 4, -1, -1 },
         { "amountsArrowsBolts", 4, 140, TYPE_OF("QuantityWarningAmounts"), 12, -1, -1 },

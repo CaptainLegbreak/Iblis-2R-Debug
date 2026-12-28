@@ -1155,7 +1155,7 @@ void sub_0000000140723D40(BeltWidget* pThis, void* pArg2)
 void* sub_0000000140723DC0()
 {
 #line 37 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp"
-    BC_ASSERT_WITH(("InventoryItemWidget")[0] == '\0' || sub_00000001415A73B0((void*)"InventoryItemWidget"), "(\"InventoryItemWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"InventoryItemWidget\")", "\"TypeDesc for base type '\" \"InventoryItemWidget\" \"' not found! Check the registration order?\"", sub_0000000140727580, "TypeDesc for base type '" "InventoryItemWidget" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("InventoryItemWidget")[0] == '\0' || sub_00000001415A73B0((void*)"InventoryItemWidget"), "(\"InventoryItemWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"InventoryItemWidget\")", "TypeDesc for base type '" "InventoryItemWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "poppedRowFilename", TYPE_NONE(3), 1496, nullptr, 40, -1, -1 },
         { "poppedCapFilename", TYPE_NONE(3), 1536, nullptr, 40, -1, -1 },
@@ -1701,7 +1701,7 @@ void* sub_0000000140725D60(void* pArg1, int nArg2, unsigned char nArg3, void* pA
     void* pLocal1 = 0;
     void* pLocal2;
 #line 945 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp"
-    if (BC_VERIFY_MESSAGE(nArg2 >= 0 && nArg2 < 4, "column >= 0 && column < INV_BELT_COLUMNS", sub_0000000140727450, "Belt column out of range") && (pLocal2 = sub_000000014088DBF0((Object_14088DBF0*)pArg1), pLocal2))
+    if (BC_VERIFY_TEXT(nArg2 >= 0 && nArg2 < 4, "column >= 0 && column < INV_BELT_COLUMNS", "Belt column out of range") && (pLocal2 = sub_000000014088DBF0((Object_14088DBF0*)pArg1), pLocal2))
     {
         void* pLocal3 = UnitGetInventoryEx((UNIT*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 950);
         void* pLocal4 = 0;
@@ -1779,7 +1779,7 @@ void* sub_0000000140726140(BeltWidget* pThis, int* pArg2, int column)
     int nLocal1;
     sub_0000000140727930(&nLocal1);
 #line 1021 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp"
-    if (BC_VERIFY_MESSAGE(column >= 0 && column < INV_BELT_COLUMNS, "column >= 0 && column < INV_BELT_COLUMNS", sub_0000000140727450, "Belt column out of range"))
+    if (BC_VERIFY(column >= 0 && column < INV_BELT_COLUMNS, "Belt column out of range"))
     {
         for (int nLocal2 = column; nLocal2 < pThis->n6A4; nLocal2 += 4)
         {

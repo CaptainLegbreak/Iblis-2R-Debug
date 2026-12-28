@@ -3,6 +3,8 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
+void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
+// iblis: differs the placement form of <new>, by its own signature
 #include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "blz/string_view.h"
@@ -715,15 +717,15 @@ void sub_0000000143EE8710(ChronicleBaseListPanel* pThis)
     pThis->m_rewardsButtonTextWidget = sub_000000014069D660(pThis, (void*)"RewardsButtonText");
     pThis->m_filterInputTextWidget = sub_000000014082CE60(pThis, (void*)"SearchInput");
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleBaseListPanel.cpp"
-    BC_ASSERT_MESSAGE(pThis->m_itemListWidget, "m_itemListWidget", sub_000000014040C4B0, "Chronicle List panel is missing item list");
+    BC_ASSERT_TEXT(pThis->m_itemListWidget, "m_itemListWidget", "Chronicle List panel is missing item list");
 #line 47 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleBaseListPanel.cpp"
-    BC_ASSERT_MESSAGE(pThis->m_categoryListWidget, "m_categoryListWidget", sub_00000001406088E0, "Chronicle List panel is missing tab list");
+    BC_ASSERT_TEXT(pThis->m_categoryListWidget, "m_categoryListWidget", "Chronicle List panel is missing tab list");
 #line 48 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleBaseListPanel.cpp"
-    BC_ASSERT_MESSAGE(pThis->m_rewardsButtonWidget, "m_rewardsButtonWidget", sub_0000000140558430, "Chronicle List panel is missing rewards button");
+    BC_ASSERT_TEXT(pThis->m_rewardsButtonWidget, "m_rewardsButtonWidget", "Chronicle List panel is missing rewards button");
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleBaseListPanel.cpp"
-    BC_ASSERT_MESSAGE(pThis->m_rewardsButtonTextWidget, "m_rewardsButtonTextWidget", sub_00000001409395B0, "Chronicle List panel is missing rewards button text");
+    BC_ASSERT_TEXT(pThis->m_rewardsButtonTextWidget, "m_rewardsButtonTextWidget", "Chronicle List panel is missing rewards button text");
 #line 50 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleBaseListPanel.cpp"
-    BC_ASSERT_MESSAGE(pThis->m_filterInputTextWidget, "m_filterInputTextWidget", sub_00000001403EA500, "Chronicle List panel is missing search input text widget");
+    BC_ASSERT_TEXT(pThis->m_filterInputTextWidget, "m_filterInputTextWidget", "Chronicle List panel is missing search input text widget");
     void* pLocal1 = &pThis->n1D8;
     void* pLocal2 = sub_000000014074ADB0(pThis, (void*)"NormalQualityCheck");
     int nLocal3 = 0;
@@ -1260,6 +1262,21 @@ void* sub_0000000143EED970(Object_143EED970_1** pArg1, void* pArg2, int nArg3)
     sub_000000014040D610(pArg2, 0, 0, 0, 0);
     sub_0000000143EED2F0(&tLocal1);
     return pArg2;
+}
+
+struct Object_143EEE2F0
+{
+    char aData[0x2E0];
+
+    void* operator new(unsigned long long nSize) noexcept;   // 0x0000000140367000
+
+    Object_143EEE2F0(void* pFirst, void* pSecond);   // 0x0000000143EECBF0
+};
+
+// 0x0000000143EEE2F0
+Object_143EEE2F0* sub_0000000143EEE2F0(void* pOwner, void* pFirst, void* pSecond)
+{
+    return new Object_143EEE2F0(pFirst, pSecond);
 }
 
 // 0x0000000143EEE480

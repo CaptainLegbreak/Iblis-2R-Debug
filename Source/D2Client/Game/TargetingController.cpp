@@ -957,7 +957,7 @@ void sub_00000001405E48C0(Object_1405E48C0* pArg1, void* pArg2)
     void* pLocal17;
     if (sub_0000000140357070(&pLocal14, ((Object_1405E48C0_2*)sub_00000001403541B0((void**)pLocal15, (void**)Owner_14083F040::sub_00000001403FFE80(pArg2, &pLocal17)))->p00))
     {
-        int nLocal18 = 0;
+        int classIndex = 0;
         void* pLocal19 = &((Object_1405E48C0_3*)sub_00000001403574D0(&pLocal14))->n10;
         void* pLocal20;
         sub_000000014044D900(pLocal19, &pLocal20);
@@ -968,16 +968,16 @@ void sub_00000001405E48C0(Object_1405E48C0* pArg1, void* pArg2)
         {
             void* pLocal24 = pLocal22;
 #line 144 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"
-            if (BC_VERIFY_WITH(nLocal18 < 8, "(classIndex < NUM_PLAYERCLASS)", "\"The player class index %i is invalid. Ignoring the data during load.\"", sub_0000000140529A40, "The player class index %i is invalid. Ignoring the data during load.", &nLocal18))
+            if (BC_VERIFY_TEXT(classIndex < 8, "(classIndex < NUM_PLAYERCLASS)", "The player class index %i is invalid. Ignoring the data during load.", classIndex))
             {
                 void* pLocal25 = &pArg1->nE60;
-                void* pLocal26 = &((Array_1405EE3B0*)pLocal25)->operator[]((long long)nLocal18);
+                void* pLocal26 = &((Array_1405EE3B0*)pLocal25)->operator[]((long long)classIndex);
                 void* pLocal28;
                 void* pLocal27 = &pLocal28;
                 void* pLocal29 = sub_00000001403FF9C0(pLocal24, pLocal27);
                 sub_00000001405EB050(pLocal29, pLocal26, -1);
             }
-            ++nLocal18;
+            ++classIndex;
         }
         sub_0000000140444B00(&pLocal20);
     }
@@ -988,7 +988,7 @@ void sub_00000001405E48C0(Object_1405E48C0* pArg1, void* pArg2)
     void* pLocal33;
     if (sub_0000000140357070(&pLocal30, ((Object_1405E48C0_2*)sub_00000001403541B0((void**)pLocal31, (void**)Owner_14083F040::sub_00000001403FFE80(pArg2, &pLocal33)))->p00))
     {
-        int nLocal34 = 0;
+        int groupIndex = 0;
         void* pLocal35 = &((Object_1405E48C0_3*)sub_00000001403574D0(&pLocal30))->n10;
         void* pLocal36;
         sub_000000014044D900(pLocal35, &pLocal36);
@@ -999,31 +999,31 @@ void sub_00000001405E48C0(Object_1405E48C0* pArg1, void* pArg2)
         {
             void* pLocal40 = pLocal38;
 #line 157 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"
-            if (BC_VERIFY_WITH(nLocal34 < 9, "(groupIndex < TARGET_GROUP_TYPE_COUNT)", "\"The target group index %i is invalid. Ignoring the data during load.\"", sub_0000000140529A40, "The target group index %i is invalid. Ignoring the data during load.", &nLocal34))
+            if (BC_VERIFY_TEXT(groupIndex < 9, "(groupIndex < TARGET_GROUP_TYPE_COUNT)", "The target group index %i is invalid. Ignoring the data during load.", groupIndex))
             {
-                int nLocal41 = nLocal34;
+                int nLocal41 = groupIndex;
                 void* pLocal42 = &pArg1->n1798;
-                ((Object_1405E48C0_6*)&((Array_1405EE350*)pLocal42)->operator[]((long long)nLocal34))->n00 = nLocal41;
+                ((Object_1405E48C0_6*)&((Array_1405EE350*)pLocal42)->operator[]((long long)groupIndex))->n00 = nLocal41;
                 int nLocal43 = 0;
                 void* pLocal44;
                 sub_000000014052C590(sub_00000001403FF9C0(pLocal40, &pLocal44), (void*)"primaryTargetFlags", &nLocal43, 1);
                 ((sub_00000001403FF9C0_Value*)(&pLocal44))->sub_00000001403FF9C0_Value::~sub_00000001403FF9C0_Value();
                 void* pLocal45 = &pArg1->n1798;
-                ((Object_1405E48C0_6*)&((Array_1405EE350*)pLocal45)->operator[]((long long)nLocal34))->n04 = *(unsigned short*)((char*)&nLocal43 + 0);
+                ((Object_1405E48C0_6*)&((Array_1405EE350*)pLocal45)->operator[]((long long)groupIndex))->n04 = *(unsigned short*)((char*)&nLocal43 + 0);
                 nLocal43 = 0;
                 void* pLocal46;
                 sub_000000014052C590(sub_00000001403FF9C0(pLocal40, &pLocal46), (void*)"classTargetFlags", &nLocal43, 1);
                 ((sub_00000001403FF9C0_Value*)(&pLocal46))->sub_00000001403FF9C0_Value::~sub_00000001403FF9C0_Value();
                 void* pLocal47 = &pArg1->n1798;
-                ((Object_1405E48C0_6*)&((Array_1405EE350*)pLocal47)->operator[]((long long)nLocal34))->n06 = *(unsigned short*)((char*)&nLocal43 + 0);
+                ((Object_1405E48C0_6*)&((Array_1405EE350*)pLocal47)->operator[]((long long)groupIndex))->n06 = *(unsigned short*)((char*)&nLocal43 + 0);
                 void* pLocal48 = &pArg1->n1798;
-                void* pLocal49 = &((Object_1405E48C0_6*)&((Array_1405EE350*)pLocal48)->operator[]((long long)nLocal34))->n08;
+                void* pLocal49 = &((Object_1405E48C0_6*)&((Array_1405EE350*)pLocal48)->operator[]((long long)groupIndex))->n08;
                 void* pLocal51;
                 void* pLocal50 = sub_00000001403FF9C0(pLocal40, &pLocal51);
                 sub_00000001405ED8C0(pLocal50, (void*)"targetColor", pLocal49, 1);
                 ((sub_00000001403FF9C0_Value*)(&pLocal51))->sub_00000001403FF9C0_Value::~sub_00000001403FF9C0_Value();
             }
-            ++nLocal34;
+            ++groupIndex;
         }
         sub_0000000140444B00(&pLocal36);
     }

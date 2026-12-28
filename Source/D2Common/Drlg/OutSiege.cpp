@@ -766,7 +766,7 @@ static void sub_0000000140B8C940(unsigned char nArg1, DRLG_LEVEL* pArg2)
         }
     }
 #line 907 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
-    BC_VERIFY_MESSAGE(nLocal4 >= 3, "nPrisons >= PRISONS_PER_LEVEL", sub_0000000140743210, "Could not place enough prisons for quest 2. Please include seed in bug report.");
+    BC_VERIFY_TEXT(nLocal4 >= 3, "nPrisons >= PRISONS_PER_LEVEL", "Could not place enough prisons for quest 2. Please include seed in bug report.");
 }
 
 // 0x0000000140B8CBB0
@@ -807,7 +807,7 @@ static void SiegeToTown(unsigned char nArg1, DRLG_LEVEL* pArg2)
     {
         int nLocal4 = nLocal3 + 865;
 #line 968 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
-        BC_ASSERT_MESSAGE(nRoomX >= 0, "nRoomX >= 0", sub_00000001406565B0, "Siege Level is the wrong size");
+        BC_ASSERT(nRoomX >= 0, "Siege Level is the wrong size");
         DRLGOUTDOORS_SpawnOutdoorLevelPresetEx(nArg1, pArg2, nRoomX, nLocal2, nLocal4, 0, (unsigned char)false);
         nRoomX -= nLocal1;
     }

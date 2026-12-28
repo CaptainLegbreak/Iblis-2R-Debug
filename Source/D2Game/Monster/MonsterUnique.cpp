@@ -2097,7 +2097,7 @@ static int MONSTERUNIQUE_CanAssignUMod(UNIT* pArg1, Object_140CAB3E0* pArg2, int
 static void sub_0000000140CAB5A0(unsigned char nArg1, Object_140CAB5A0* pArg2, void* pArg3)
 {
 #line 364 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    if (BC_VERIFY_MESSAGE(pArg2->n00 >= 0 && pArg2->n00 < DataTablesGetMonsterUniqueCount(nArg1), "boost.uniqueMod >= UNIQUEMOD_NONE && boost.uniqueMod < DataTablesGetMonsterUniqueCount(ver)", sub_0000000140CB94C0, "Invalid desecrated unique mod boost index."))
+    if (BC_VERIFY_TEXT(pArg2->n00 >= 0 && pArg2->n00 < DataTablesGetMonsterUniqueCount(nArg1), "boost.uniqueMod >= UNIQUEMOD_NONE && boost.uniqueMod < DataTablesGetMonsterUniqueCount(ver)", "Invalid desecrated unique mod boost index."))
     {
         int* pLocal1 = (int*)sub_0000000140CBBD90(pArg3, &pArg2->n00);
         switch (pArg2->n08)
@@ -4105,13 +4105,13 @@ static void MONSTERUNIQUE_ExecuteUModCallbacks(D2GameStrc* ptGame, UNIT* hUnit, 
     if (eEvent == 2)
     {
 #line 3358 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-        BC_ASSERT_WITH(dwParam1 > UNIQUEMOD_NONE && dwParam1 < NUM_UNIQUEMODS, "dwParam1 > UNIQUEMOD_NONE && dwParam1 < NUM_UNIQUEMODS", "\"Param for MODE_EVENTDO not a valid UNIQUE_MOD, dwParam1: %u\"", ((bool(*)(bcErrorRecord*, const char*, const int&))sub_0000000140CB9610), "Param for MODE_EVENTDO not a valid UNIQUE_MOD, dwParam1: %u", (int)dwParam1);
+        BC_ASSERT_NAMED(dwParam1 > UNIQUEMOD_NONE && dwParam1 < NUM_UNIQUEMODS, "dwParam1 > UNIQUEMOD_NONE && dwParam1 < NUM_UNIQUEMODS", "\"Param for MODE_EVENTDO not a valid UNIQUE_MOD, dwParam1: %u\"\0uint32(dwParam1)\0", "Param for MODE_EVENTDO not a valid UNIQUE_MOD, dwParam1: %u", (unsigned int)(int)dwParam1);
         if (dwParam1 > UNIQUEMOD_NONE && dwParam1 < NUM_UNIQUEMODS)
         {
             int nUMod = dwParam1;
             bool hasMod = sub_0000000140CA97F0(hUnit, nUMod);
 #line 3363 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-            BC_ASSERT_WITH(hasMod, "hasMod", "\"Monster, %u, does not have unique mod, %u, but an EVENT_UNIQUE_DO is being called on it\"", ((bool(*)(bcErrorRecord*, const char*, const int&, const unsigned int&))sub_0000000140CB9790), "Monster, %u, does not have unique mod, %u, but an EVENT_UNIQUE_DO is being called on it", UnitGetClassEx(hUnit, __FILE__, __LINE__), (unsigned int)nUMod);
+            BC_ASSERT_NAMED(hasMod, "hasMod", "\"Monster, %u, does not have unique mod, %u, but an EVENT_UNIQUE_DO is being called on it\"\0uint32(UnitGetClassEx(hUnit, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Monster\\\\MonsterUnique.cpp\", 3363u))\0uint32(eMod)\0", "Monster, %u, does not have unique mod, %u, but an EVENT_UNIQUE_DO is being called on it", (unsigned int)UnitGetClassEx(hUnit, __FILE__, __LINE__), (unsigned int)(unsigned int)nUMod);
             if (hasMod && ((UModCallback*)&gaUModCallbacks[nUMod].apfnCallbacks)[eEvent])
                 ((UModCallback*)&gaUModCallbacks[nUMod].apfnCallbacks)[eEvent](ptGame, hUnit, nUMod, bChampion);
         }

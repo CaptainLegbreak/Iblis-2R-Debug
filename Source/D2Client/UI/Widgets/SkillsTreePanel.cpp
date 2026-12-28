@@ -996,7 +996,7 @@ void sub_0000000143F44E00(SkillsTreePanel* pThis)
 void* sub_0000000143F44E70()
 {
 #line 57 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillsTreePanel.cpp"
-    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "skillRow", TYPE_NONE(0), 360, nullptr, 4, 6, -1 },
         { "skillColumn", TYPE_NONE(0), 384, nullptr, 4, 3, -1 },
@@ -1100,7 +1100,7 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
     }
     void* templateCounter = sub_000000014069D660(pThis, (void*)"CounterTemplate");
 #line 312 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillsTreePanel.cpp"
-    BC_ASSERT_MESSAGE(templateCounter, "templateCounter", sub_000000014040C5E0, "Layout for Template doesn't have TextBoxWidget Counter.");
+    BC_ASSERT(templateCounter, "Layout for Template doesn't have TextBoxWidget Counter.");
     ((Interface_143F45D90*)templateCounter)->vf10(0);
     ((Interface_143F45D90*)templateCounter)->vf9(0);
     void* pLocal6 = sub_0000000143F45D10(pThis, 0);

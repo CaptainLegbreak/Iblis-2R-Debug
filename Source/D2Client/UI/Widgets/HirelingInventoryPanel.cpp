@@ -614,7 +614,7 @@ void sub_0000000143F83F70(HirelingInventoryPanel* pThis, Object_143F83F70_3* pAr
             break;
         default:
 #line 120 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HirelingInventoryPanel.cpp"
-            BC_ASSERT_MESSAGE(false, "false", sub_0000000140727450, "Unknown hireable message");
+            BC_ASSERT(false, "Unknown hireable message");
         }
         break;
     case 0x4AE067C6248B6042ULL:
@@ -712,7 +712,7 @@ void sub_0000000143F843C0(HirelingInventoryPanel* pThis)
 void* sub_0000000143F845E0()
 {
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HirelingInventoryPanel.cpp"
-    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "slotBackgroundFilename", TYPE_NONE(3), 360, nullptr, 40, -1, -1 },
         { "slotBackgroundOverrides", 4, 400, TYPE_OF("HirelingSlotBackgroundOverride"), 12, 20, 640 },
@@ -756,7 +756,7 @@ void* sub_0000000143F84A40(HirelingInventoryPanel* pThis, unsigned char nArg2, i
 {
     D2MonStatsTxt* ptMonster = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nArg2, nArg3));
 #line 743 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HirelingInventoryPanel.cpp"
-    BC_ASSERT_MESSAGE(ptMonster, "ptMonster", sub_000000014037A990, "No monster stats for hireable!");
+    BC_ASSERT(ptMonster, "No monster stats for hireable!");
     if (ptMonster)
         return StrGetStringById((*(short*)&ptMonster->wNameStr));
     return nullptr;
@@ -1199,7 +1199,7 @@ void sub_0000000143F84AC0(HirelingInventoryPanel* pThis, void* pArg2, Object_143
         }
         default:
 #line 696 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HirelingInventoryPanel.cpp"
-            BC_ASSERT_MESSAGE(false, "false", sub_000000014048B790, "Unknown hireable stats field");
+            BC_ASSERT(false, "Unknown hireable stats field");
         }
         if (pLocal11)
         {
@@ -1412,11 +1412,11 @@ void sub_0000000143F86990(HirelingInventoryPanel* pThis, void* pArg2)
 }
 
 // 0x0000000143F87090
-bool sub_0000000143F87090(HirelingInventoryPanel* pThis, unsigned char nArg2, int nArg3)
+bool sub_0000000143F87090(HirelingInventoryPanel* pThis, unsigned char nArg2, int skill)
 {
-    Object_143F87090* pLocal1 = (Object_143F87090*)sub_000000014038E6C0(nArg2, nArg3);
+    Object_143F87090* pLocal1 = (Object_143F87090*)sub_000000014038E6C0(nArg2, skill);
 #line 890 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HirelingInventoryPanel.cpp"
-    BC_ASSERT_WITH(pLocal1, "skillDesc", "\"Skill has no associated description!\"", sub_0000000143F88030, "Skill has no associated description!", nArg3);
+    BC_ASSERT_TEXT(pLocal1, "skillDesc", "Skill has no associated description!", skill);
     bool bLocal2 = false;
     if (pLocal1)
         bLocal2 = pLocal1->n07 >= 0;
@@ -1427,7 +1427,7 @@ bool sub_0000000143F87090(HirelingInventoryPanel* pThis, unsigned char nArg2, in
 unsigned char sub_0000000143F87130(HirelingInventoryPanel* pThis, Object_143F87130* stats, int nArg3)
 {
 #line 902 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HirelingInventoryPanel.cpp"
-    BC_ASSERT_MESSAGE(stats, "stats", sub_000000014040C380, "No stats for hireling!");
+    BC_ASSERT(stats, "No stats for hireling!");
     if (stats)
     {
         for (int nLocal1 = 0; nLocal1 < 6; ++nLocal1)

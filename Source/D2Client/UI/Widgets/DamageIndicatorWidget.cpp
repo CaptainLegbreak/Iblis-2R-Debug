@@ -66,7 +66,7 @@ extern char g_00000001489D69C8[];   // 0x00000001489D69C8
 void* sub_0000000143F97A60()
 {
 #line 10 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DamageIndicatorWidget.cpp"
-    BC_ASSERT_WITH(("RectangleWidget")[0] == '\0' || sub_00000001415A73B0((void*)"RectangleWidget"), "(\"RectangleWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"RectangleWidget\")", "\"TypeDesc for base type '\" \"RectangleWidget\" \"' not found! Check the registration order?\"", sub_0000000140891EC0, "TypeDesc for base type '" "RectangleWidget" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("RectangleWidget")[0] == '\0' || sub_00000001415A73B0((void*)"RectangleWidget"), "(\"RectangleWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"RectangleWidget\")", "TypeDesc for base type '" "RectangleWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "baseColor", 4, 192, TYPE_OF("Color"), 16, -1, -1 },
         { "damageColor", 4, 208, TYPE_OF("Color"), 16, -1, -1 },

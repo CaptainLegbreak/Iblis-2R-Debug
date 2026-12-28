@@ -227,7 +227,7 @@ void sub_0000000143F60900(KeyBindingItemWidget* pThis)
     pThis->m_primaryKeyName = sub_000000014069D660(pThis, (void*)"PrimaryKeyName");
     pThis->m_secondaryKeyName = sub_000000014069D660(pThis, (void*)"SecondaryKeyName");
 #line 124 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\KeyBindingItemWidget.cpp"
-    BC_ASSERT_MESSAGE(pThis->m_bindingName && pThis->m_primaryKeyName && pThis->m_secondaryKeyName, "m_bindingName && m_primaryKeyName && m_secondaryKeyName", sub_00000001403AE8E0, "KeyBindingItemWidget must have BindingName, PrimaryKeyName, SecondaryKeyName");
+    BC_ASSERT_TEXT(pThis->m_bindingName && pThis->m_primaryKeyName && pThis->m_secondaryKeyName, "m_bindingName && m_primaryKeyName && m_secondaryKeyName", "KeyBindingItemWidget must have BindingName, PrimaryKeyName, SecondaryKeyName");
     sub_00000001415B01F0(pThis);
 }
 
@@ -287,7 +287,7 @@ void sub_0000000143F609D0(KeyBindingItemWidget* pThis)
 void* sub_0000000143F60DA0()
 {
 #line 23 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\KeyBindingItemWidget.cpp"
-    BC_ASSERT_WITH(("FocusableWidget")[0] == '\0' || sub_00000001415A73B0((void*)"FocusableWidget"), "(\"FocusableWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"FocusableWidget\")", "\"TypeDesc for base type '\" \"FocusableWidget\" \"' not found! Check the registration order?\"", sub_0000000140891EC0, "TypeDesc for base type '" "FocusableWidget" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("FocusableWidget")[0] == '\0' || sub_00000001415A73B0((void*)"FocusableWidget"), "(\"FocusableWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"FocusableWidget\")", "TypeDesc for base type '" "FocusableWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "selectedColor", 4, 1368, TYPE_OF("D2WinFontColor"), 16, -1, -1 },
         { "boundColor", 4, 1384, TYPE_OF("D2WinFontColor"), 16, -1, -1 },
@@ -309,7 +309,7 @@ void sub_0000000143F611B0(Object_143F611B0* pArg1, void* pArg2, int nArg3, int n
     Object_1406A3DF0* primaryButton = (Object_1406A3DF0*)sub_00000001406A2C30(pArg1, (void*)"PrimaryKeyButton");
     Object_1406A3DF0* secondaryButton = (Object_1406A3DF0*)sub_00000001406A2C30(pArg1, (void*)"SecondaryKeyButton");
 #line 136 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\KeyBindingItemWidget.cpp"
-    BC_ASSERT_MESSAGE(primaryButton && secondaryButton, "primaryButton && secondaryButton", sub_00000001403AE420, "KeyBindingItemWidget must have PrimaryKeyButton, SecondaryKeyButton");
+    BC_ASSERT(primaryButton && secondaryButton, "KeyBindingItemWidget must have PrimaryKeyButton, SecondaryKeyButton");
     sub_0000000140355A80_Arg tLocal1{By_611B0::sub_000000014035B680_Arg((void*)"KeyBindingPanelMessage", (void*)22), By_611B0::sub_000000014035B680_Arg((void*)"StartBinding", (void*)12)};
     Object_143F611B0_1 tLocal2;
     tLocal2.n00 = nArg4;

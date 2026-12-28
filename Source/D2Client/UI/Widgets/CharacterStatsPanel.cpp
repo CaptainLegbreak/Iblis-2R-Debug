@@ -751,7 +751,7 @@ void sub_0000000143F781E0(CharacterStatsPanel* pThis, Object_143F781E0* pArg2)
             break;
         default:
 #line 165 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\CharacterStatsPanel.cpp"
-            BC_ASSERT_MESSAGE(false, "false", sub_0000000141584660, "Unknown character stats message");
+            BC_ASSERT(false, "Unknown character stats message");
         }
     }
     else
@@ -818,7 +818,7 @@ void sub_0000000143F784F0(CharacterStatsPanel* pThis)
 void* sub_0000000143F78770()
 {
 #line 34 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\CharacterStatsPanel.cpp"
-    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "defaultTextColor", 4, 360, TYPE_OF("D2WinFontColor"), 16, -1, -1 },
         { "statPointsRemainingActiveFontColor", 4, 376, TYPE_OF("D2WinFontColor"), 16, -1, -1 },
@@ -1322,7 +1322,7 @@ void sub_0000000143F7AB40(CharacterStatsPanel* pThis, void* pArg2)
         }
         default:
 #line 388 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\CharacterStatsPanel.cpp"
-            BC_ASSERT_MESSAGE(false, "false", sub_00000001409E2D30, "Unexpected value in character stats");
+            BC_ASSERT(false, "Unexpected value in character stats");
         }
         if (pLocal1)
         {

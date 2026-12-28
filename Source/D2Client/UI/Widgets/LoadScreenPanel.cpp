@@ -224,7 +224,7 @@ void sub_0000000140365630(LoadScreenPanel* pThis)
             sub_00000001415B8980(pLocal3, &pThis->m_nonEnglishFilename.pData);
         }
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LoadScreenPanel.cpp"
-        BC_ASSERT_MESSAGE(sub_00000001415B6E30(sub_0000000140367480((Object_1415B7850*)pThis->m_loadingScreenImage)), "m_loadingScreenImage->GetSprite()->IsValid()", sub_0000000140366280, "Loading screen image could not be loaded; open char progress bar sizing will be off");
+        BC_ASSERT_TEXT(sub_00000001415B6E30(sub_0000000140367480((Object_1415B7850*)pThis->m_loadingScreenImage)), "m_loadingScreenImage->GetSprite()->IsValid()", "Loading screen image could not be loaded; open char progress bar sizing will be off");
         Object_1415B7850* pLocal4 = (Object_1415B7850*)pThis->m_loadingScreenImage;
         sub_00000001415B7850(pLocal4, 0);
     }

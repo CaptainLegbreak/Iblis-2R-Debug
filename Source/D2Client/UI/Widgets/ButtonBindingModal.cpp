@@ -51,7 +51,7 @@ void sub_0000000143F6A7D0(ButtonBindingModal* pThis)
 {
     void* currentSkill = sub_0000000143F4A150(pThis, (void*)"SkillToRebind");
 #line 16 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ButtonBindingModal.cpp"
-    BC_ASSERT_MESSAGE(currentSkill, "currentSkill", sub_0000000142F08310, "ButtonBindingModal requires a SkillSelectButtonWidget child named SkillToRebind to display the current skill");
+    BC_ASSERT(currentSkill, "ButtonBindingModal requires a SkillSelectButtonWidget child named SkillToRebind to display the current skill");
     void* pLocal2 = UISystem::GetPropertyStore();
     int nLocal3 = sub_0000000143F6AEE0(pLocal2, (void*)0xE01C5126BE0FBC44ULL);
     void* pLocal4 = UISystem::GetPropertyStore();
@@ -59,7 +59,7 @@ void sub_0000000143F6A7D0(ButtonBindingModal* pThis)
     void* pLocal6 = UISystem::GetPropertyStore();
     unsigned char nLocal7 = (unsigned char)sub_000000014040C970(pLocal6, (void*)0x7EABCE179DE298C3ULL);
 #line 21 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ButtonBindingModal.cpp"
-    BC_ASSERT_MESSAGE(nLocal3 != -1, "newSkillType != INVALID_SKILL", sub_0000000143F6ADB0, "ButtonBindingModal requires the skill it should display to be set in PropertyStore::ButtonBindingModalSkillType before it is opened");
+    BC_ASSERT_TEXT(nLocal3 != -1, "newSkillType != INVALID_SKILL", "ButtonBindingModal requires the skill it should display to be set in PropertyStore::ButtonBindingModalSkillType before it is opened");
     if (sub_00000001409DC850(nLocal3))
     {
         sub_0000000140741020((Object_140741AD0*)currentSkill, nLocal3);

@@ -3790,7 +3790,7 @@ int SCMD_GetPlayerActNo()
     else
     {
 #line 1237 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-        BC_ASSERT_MESSAGE(false, "0", sub_0000000140500B60, "Could not get act!");
+        BC_ASSERT_TEXT(false, "0", "Could not get act!");
         exit(-1);
         return 0;
     }
@@ -3808,7 +3808,7 @@ int SCMD_GetUnitActNo(void* pArg1)
     else
     {
 #line 1254 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-        BC_ASSERT_MESSAGE(false, "0", sub_0000000140500B60, "Could not get act!");
+        BC_ASSERT_TEXT(false, "0", "Could not get act!");
         exit(-1);
         return 0;
     }
@@ -3905,7 +3905,7 @@ void Handle_SCMD_NEWUNIT(Object_1404F2C10* pArg1)
     unsigned short nLocal3 = ptCmd->n09;
     unsigned char nLocal4 = GetGlobalInitParams().gameVersion;
 #line 1400 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-    BC_ASSERT_MESSAGE(ptCmd->bTypeOfUnit != UNIT_MISSILE, "ptCmd->bTypeOfUnit != UNIT_MISSILE", sub_0000000140500DC0, "Attempting to add a missile on the client through sSCmd_NewUnit. Bad! Missiles should be going through sSCmd_CreateMissile");
+    BC_ASSERT(ptCmd->bTypeOfUnit != UNIT_MISSILE, "Attempting to add a missile on the client through sSCmd_NewUnit. Bad! Missiles should be going through sSCmd_CreateMissile");
     UNIT* pLocal5 = (UNIT*)CUNIT_AllocClientUnit(nLocal4, nLocal1, ptCmd->n06, nLocal2, nLocal3, ptCmd->bTypeOfUnit, 0);
     int nLocal6;
     if (pLocal5 && (nLocal6 = UnitGetType(pLocal5)) == 1)
@@ -4352,7 +4352,7 @@ void Handle_SCMD_DESECRATE_UPDATE(void* pArg1)
     if (pLocal1->n02 == 1)
     {
 #line 1980 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-        BC_ASSERT_MESSAGE(!sub_000000014050A840(&((Object_1404F4D00_1*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n4E8), "sgpGame->queuedDesecratedLevels.size() == 0", sub_0000000140500C90, "sSCmd_DesecrateUpdate. Did not recieve all queued desecrated levels before a new queue was started.");
+        BC_ASSERT_TEXT(!sub_000000014050A840(&((Object_1404F4D00_1*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n4E8), "sgpGame->queuedDesecratedLevels.size() == 0", "sSCmd_DesecrateUpdate. Did not recieve all queued desecrated levels before a new queue was started.");
         sub_0000000140508FA0(&((Object_1404F4D00_1*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n4E8);
     }
     if (pLocal1->n01 > 0)
@@ -6210,7 +6210,7 @@ void Handle_SCMD_ITEMEX(Object_1404FAF60* pArg1)
     case 21:
     case 22:
 #line 4610 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-        BC_VERIFY_MESSAGE(false, "0", sub_000000014040C4B0, "These should be scmd_itemunitex messages!");
+        BC_VERIFY_TEXT(false, "0", "These should be scmd_itemunitex messages!");
         break;
     case 0:
         sub_000000014064AAF0((Object_14064AAF0*)(&tLocal2));
@@ -6273,7 +6273,7 @@ void Handle_SCMD_ITEMUNITEX(Object_1404FB170* pArg1)
     case 15:
     case 17:
 #line 4683 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-        BC_VERIFY_MESSAGE(false, "0", sub_000000014046CA40, "These should be scmd_itemex messages!");
+        BC_VERIFY_TEXT(false, "0", "These should be scmd_itemex messages!");
         break;
     case 4:
         sub_000000014064AC50(&tLocal2);
@@ -6813,7 +6813,7 @@ static unsigned char sub_0000000140501350(unsigned char nArg1, void* pArg2, void
     if (sub_0000000140500E80(&nArg1, (Object_140500E80*)pArg2, (Object_140500E80_1*)pArg3))
     {
 #line 67 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\sort.h"
-        BC_ASSERT_MESSAGE(!sub_0000000140500E80(&nArg1, (Object_140500E80*)pArg3, (Object_140500E80_1*)pArg2), "!comp(y, x)", sub_00000001403B2FD0, "Not a valid strict weak ordering");
+        BC_ASSERT_TEXT(!sub_0000000140500E80(&nArg1, (Object_140500E80*)pArg3, (Object_140500E80_1*)pArg2), "!comp(y, x)", "Not a valid strict weak ordering");
         return 1;
     }
     return 0;
@@ -7550,7 +7550,7 @@ void* sub_0000000140506FF0(Object_140506FF0* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &pArg1->n230);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_WITH(!sub_0000000140509250(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 34);
+    BC_ASSERT_NAMED(!sub_0000000140509250(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)34);
     if (sub_0000000140509250(&pArg1->n08))
         sub_0000000140506EE0(pArg1);
     void* pLocal2;
@@ -7578,14 +7578,14 @@ float sub_00000001405073C0(Object_1405073C0* pArg1)
 void* sub_00000001405074A0(Object_1405074A0* pArg1)
 {
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_WITH(!sub_0000000140509250(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 34);
+    BC_ASSERT_NAMED(!sub_0000000140509250(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)34);
     if (sub_0000000140509250(&pArg1->n08))
         sub_0000000140506EE0(pArg1);
     void* pLocal1 = &pArg1->n08;
     void* pLocal2 = sub_0000000140505440(pLocal1, pArg1->p228);
     pArg1->n238 = 1;
 #line 218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_MESSAGE(!sub_00000001405071E0(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", sub_000000014034D0B0, "Trying to acquire a message that is already owned");
+    BC_ASSERT_TEXT(!sub_00000001405071E0(pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", "Trying to acquire a message that is already owned");
     sub_0000000140507480(pLocal2, 1);
     return pLocal2;
 }

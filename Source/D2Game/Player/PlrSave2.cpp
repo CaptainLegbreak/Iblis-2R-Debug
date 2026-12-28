@@ -3128,7 +3128,7 @@ int sub_0000000140DCBE00(void* pArg1, void* pArg2, unsigned long long nArg3, voi
                     return 27;
                 }
 #line 2167 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp"
-                BC_ASSERT_MESSAGE(nLocal9 == nLocal8, "lengthRead == tabBufLength", sub_00000001403AE1C0, "length of shared stash tab save did not match expected length");
+                BC_ASSERT_TEXT(nLocal9 == nLocal8, "lengthRead == tabBufLength", "length of shared stash tab save did not match expected length");
                 pLocal2 = (Object_140DCBE00*)(&((char*)pLocal2)[nLocal9]);
             }
             else
@@ -3234,7 +3234,7 @@ int sub_0000000140DCC3D0(void* pArg1, void* pArg2, void* pArg3)
         void* pLocal7 = &((Object_140DCC3D0_3*)ClientGetSaveSectionData(pArg2, (void*)(long long)nLocal2))->n40;
         unsigned long long size = (long long)sub_0000000140C841C0(pArg2, (void*)(long long)nLocal2) - 64;
 #line 2309 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp"
-        BC_ASSERT_MESSAGE(size, "size", sub_000000014034D0B0, "Expected data to be present in stash header body.");
+        BC_ASSERT(size, "Expected data to be present in stash header body.");
         Object_140DCC3D0_4 tLocal9;
         sub_0000000140DD6380(&tLocal3, sub_0000000140B2F590(&tLocal9, &pLocal7, (char*)pLocal7 + size));
         sub_0000000140DD6270(&tLocal9);

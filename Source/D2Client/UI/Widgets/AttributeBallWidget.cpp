@@ -537,7 +537,7 @@ void sub_0000000143F4ECF0(AttributeBallWidget* pThis, Object_143F4ECF0* pArg2)
 void* sub_0000000143F4EE90()
 {
 #line 72 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AttributeBallWidget.cpp"
-    BC_ASSERT_WITH(("FocusableWidget")[0] == '\0' || sub_00000001415A73B0((void*)"FocusableWidget"), "(\"FocusableWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"FocusableWidget\")", "\"TypeDesc for base type '\" \"FocusableWidget\" \"' not found! Check the registration order?\"", sub_0000000140891EC0, "TypeDesc for base type '" "FocusableWidget" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("FocusableWidget")[0] == '\0' || sub_00000001415A73B0((void*)"FocusableWidget"), "(\"FocusableWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"FocusableWidget\")", "TypeDesc for base type '" "FocusableWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "attribute", 5, 1368, TYPE_OF("AttributeBallType"), 4, -1, -1 },
         { "minLiquidHeight", TYPE_NONE(0), 1372, nullptr, 4, -1, -1 },
@@ -618,7 +618,7 @@ Object_143F50B60* sub_0000000143F50B60(void* pOwner, void* pFirst, void* pSecond
 void* sub_0000000143F50BD0(AttributeBallWidget* pThis)
 {
 #line 332 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AttributeBallWidget.cpp"
-    BC_ASSERT_MESSAGE(pThis->m_attribute == 0 || pThis->m_attribute == 1, "m_attribute == AttributeBallType::Health || m_attribute == AttributeBallType::Mana", sub_00000001406BC9C0, "Attribute type must be set");
+    BC_ASSERT_TEXT(pThis->m_attribute == 0 || pThis->m_attribute == 1, "m_attribute == AttributeBallType::Health || m_attribute == AttributeBallType::Mana", "Attribute type must be set");
     return &g_00000001489C7120[pThis->m_attribute];
 }
 

@@ -378,7 +378,7 @@ void* sub_0000000143F1FC50(Object_143F1FC50* pArg1, unsigned char nArg2)
         break;
     default:
 #line 160 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListItem.cpp"
-        BC_ASSERT_MESSAGE(false, "false", sub_00000001409E2D30, "unknown rule detail list entry type");
+        BC_ASSERT(false, "unknown rule detail list entry type");
         pLocal1 = nullptr;
     }
     return pLocal1;

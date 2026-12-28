@@ -484,7 +484,7 @@ float sub_0000000143F0D9C0(HelpPanel* pThis)
 void* sub_0000000143F0DCC0()
 {
 #line 61 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HelpPanel.cpp"
-    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "controllerXboxFilename", TYPE_NONE(3), 118008, nullptr, 40, -1, -1 },
         { "controllerXboxSeriesXFilename", TYPE_NONE(3), 118048, nullptr, 40, -1, -1 },
@@ -663,7 +663,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
     Object_143F0E9B0_18 tLocal26;
     sub_0000000143F106A0((Object_143F106A0*)(&tLocal26), (Object_143F106A0_2*)sub_0000000143F10B50(&tLocal27, (void*)"HelpSkill6", &tLocal5));
 #line 184 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HelpPanel.cpp"
-    if (BC_VERIFY_MESSAGE(nLocal4 >= 0 && nLocal4 <= 70, "0 <= formatCount && formatCount <= MaxChildrenWithFormatting", sub_0000000143F107F0, "Maximum amount of configurable children for HelpPanel exceeded, either remove children or increase MaxChildrenWithFormatting"))
+    if (BC_VERIFY_TEXT(nLocal4 >= 0 && nLocal4 <= 70, "0 <= formatCount && formatCount <= MaxChildrenWithFormatting", "Maximum amount of configurable children for HelpPanel exceeded, either remove children or increase MaxChildrenWithFormatting"))
     {
         int nLocal28 = 0;
         for (; nLocal28 < nLocal4; ++nLocal28)
@@ -672,7 +672,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
             D2Value1414FAA90Strc(&tLocal29, &((Object_143F0E9B0_21*)pLocal3)[nLocal28].n00);
             void* pLocal30 = FindDescendant(pThis, (char const*)c_str(&tLocal29));
 #line 190 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HelpPanel.cpp"
-            if (BC_VERIFY_WITH(pLocal30, "child", "\"Expected to find HelpPanel child %s\"", sub_00000001415847B0, "Expected to find HelpPanel child %s", c_str(&tLocal29)))
+            if (BC_VERIFY_NAMED(pLocal30, "child", "\"Expected to find HelpPanel child %s\"\0name.c_str()\0", "Expected to find HelpPanel child %s", (char const*)c_str(&tLocal29)))
             {
                 ((Interface_143F0E9B0_1*)pLocal30)->vf10(((Object_143F0E9B0_21*)pLocal3)[nLocal28].n7C);
                 void* pLocal31 = &((Object_143F0E9B0_21*)pLocal3)[nLocal28].n28;
@@ -689,7 +689,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
                 {
                     void* pLocal35 = sub_00000001406993F0(pLocal30);
 #line 206 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HelpPanel.cpp"
-                    if (BC_VERIFY_MESSAGE(pLocal35, "textBox", sub_0000000143CCFAD0, "Expected HelpPanel child with command option set to be a TextBoxWidget"))
+                    if (BC_VERIFY_TEXT(pLocal35, "textBox", "Expected HelpPanel child with command option set to be a TextBoxWidget"))
                     {
                         Object_143F0E9B0_23 tLocal36;
                         D2Value1414FAA90Strc(&tLocal36, &((Object_143F0E9B0_21*)pLocal3)[nLocal28].n80);
@@ -726,7 +726,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
                         {
                             void* pLocal46 = sub_00000001406993F0(pLocal30);
 #line 232 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HelpPanel.cpp"
-                            if (BC_VERIFY_MESSAGE(pLocal46, "textBox", sub_0000000143CCFAD0, "Expected HelpPanel child with command option set to be a TextBoxWidget"))
+                            if (BC_VERIFY_TEXT(pLocal46, "textBox", "Expected HelpPanel child with command option set to be a TextBoxWidget"))
                             {
                                 void* pLocal47 = sub_00000001407447A0((Object_1407447A0*)pLocal46);
                                 void* pLocal48 = StrGetStringByKey(blz::string_view("ControllerHelpInteract"));

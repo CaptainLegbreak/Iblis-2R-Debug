@@ -2047,7 +2047,7 @@ void sub_0000000140411360()
     UISystem::Broadcast(sub_0000000140390D80(pLocal3, pLocal5));
     sub_0000000140356B90((Object_140356B90*)(&tLocal4));
 #line 479 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-    BC_ASSERT_MESSAGE(((Object_140411360*)((char*)g_0000000149D3B350))[0].n4C > 0, "s_tilesets[0].totalTiles > 0", sub_00000001403EA630, "Widget did not call AutoMapSetTilesetPaths() to load the sprites!");
+    BC_ASSERT_TEXT(((Object_140411360*)((char*)g_0000000149D3B350))[0].n4C > 0, "s_tilesets[0].totalTiles > 0", "Widget did not call AutoMapSetTilesetPaths() to load the sprites!");
     int nLocal6 = 0;
     for (; nLocal6 < 0x800; ++nLocal6)
     {
@@ -2151,7 +2151,7 @@ void sub_0000000140411890(void* pArg1, Object_140411890_2* pArg2, Object_1404118
         {
             int nLocal5 = sub_0000000140417400();
 #line 2398 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-            if (BC_VERIFY_MESSAGE(nLocal5, "tilesetId != AutoMapTilesetId::Default", sub_0000000140419BF0, "The current layer somehow has custom tiles but no custom tileset"))
+            if (BC_VERIFY_TEXT(nLocal5, "tilesetId != AutoMapTilesetId::Default", "The current layer somehow has custom tiles but no custom tileset"))
             {
                 sub_0000000140415F50(nLocal5, &((Object_140411890_5*)g_0000000149D3D4B8)->n80, (Object_140415F50_4*)(&tLocal4), pArg3);
             }
@@ -2415,7 +2415,7 @@ void sub_0000000140412660(int nArg1, int nArg2, int nArg3, int nArg4)
     }
     default:
 #line 1811 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-        BC_ASSERT_MESSAGE(false, "false", sub_0000000140419AC0, "AutoMapAddTown() - Why are you calling this function here???");
+        BC_ASSERT(false, "AutoMapAddTown() - Why are you calling this function here???");
         return;
     }
     tLocal3.p00 = (void*)((long long*)g_0000000145BE69C8)[pLocal4->n04];
@@ -2485,7 +2485,7 @@ void sub_0000000140412B10(int nArg1)
 static void sub_0000000140412BB0(Object_140412BB0* pArg1)
 {
 #line 636 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-    BC_ASSERT_MESSAGE(!sub_00000001403C2DA0(&pArg1->n00), "!tileChunkPaths.empty()", sub_00000001404194C0, "AutoMapTilesetsInit was never called");
+    BC_ASSERT_TEXT(!sub_00000001403C2DA0(&pArg1->n00), "!tileChunkPaths.empty()", "AutoMapTilesetsInit was never called");
     void* pLocal1 = sub_0000000140412B80() == 1 && !sub_00000001403C2DA0(&pArg1->n18) ? (void*)(&pArg1->n18) : (void*)pArg1;
     void* pLocal2 = pLocal1;
     int nLocal3 = (int)(long long)sub_00000001403B8000(pLocal2);
@@ -2529,7 +2529,7 @@ static void sub_0000000140412BB0(Object_140412BB0* pArg1)
         return;
     }
 #line 671 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-    BC_ASSERT_MESSAGE(pArg1->n4C == nLocal17, "totalTiles == foundTiles", sub_0000000140419ED0, "Number of automap tiles should not change! This could cause map saves to be deleted!");
+    BC_ASSERT_TEXT(pArg1->n4C == nLocal17, "totalTiles == foundTiles", "Number of automap tiles should not change! This could cause map saves to be deleted!");
 }
 
 // 0x0000000140412F60
@@ -2725,12 +2725,12 @@ static void sub_00000001404139F0()
         else
         {
 #line 614 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-            BC_ASSERT_WITH(bcAbs((*(Scale_14041CF60*)g_0000000149D3D4C0).x - scale.x) < 0.00001f && bcAbs((*(Scale_14041CF60*)g_0000000149D3D4C0).y - scale.y) < 0.00001f, "bcAbs(s_tilesetsScale.x - scale.x) < 0.00001f && bcAbs(s_tilesetsScale.y - scale.y) < 0.00001f", "\"Automap tilesets must all have the same scale\"", ((bool(*)(bcErrorRecord*, const char*, const Scale_14041CF60&, const Scale_14041CF60&))sub_00000001404197C0), "Automap tilesets must all have the same scale", (*(Scale_14041CF60*)g_0000000149D3D4C0), scale);
+            BC_ASSERT_NAMED(bcAbs((*(Scale_14041CF60*)g_0000000149D3D4C0).x - scale.x) < 0.00001f && bcAbs((*(Scale_14041CF60*)g_0000000149D3D4C0).y - scale.y) < 0.00001f, "bcAbs(s_tilesetsScale.x - scale.x) < 0.00001f && bcAbs(s_tilesetsScale.y - scale.y) < 0.00001f", "\"Automap tilesets must all have the same scale\"\0s_tilesetsScale\0scale\0", "Automap tilesets must all have the same scale", (bcVec2 const&)(*(Scale_14041CF60*)g_0000000149D3D4C0), (bcVec2 const&)scale);
         }
     }
     (*(Sprite_149D3B328*)g_0000000149D3B328).sub_00000001415B6E90("AUTOMAP/Units", 0);
 #line 620 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-    BC_ASSERT_WITH((*(Sprite_149D3B328*)g_0000000149D3B328).sub_00000001415B69A0() >= 8, "s_unitMarkersSprite.GetNumFrames() >= int(AutoMapUnitMarker::Count)", "\"Not enough frames in unit marker sprite\"", ((bool(*)(bcErrorRecord*, const char*, const int&, const int&))sub_0000000140419630), "Not enough frames in unit marker sprite", (*(Sprite_149D3B328*)g_0000000149D3B328).sub_00000001415B69A0(), 8);
+    BC_ASSERT_NAMED((*(Sprite_149D3B328*)g_0000000149D3B328).sub_00000001415B69A0() >= 8, "s_unitMarkersSprite.GetNumFrames() >= int(AutoMapUnitMarker::Count)", "\"Not enough frames in unit marker sprite\"\0s_unitMarkersSprite.GetNumFrames()\0int(AutoMapUnitMarker::Count)\0", "Not enough frames in unit marker sprite", (*(Sprite_149D3B328*)g_0000000149D3B328).sub_00000001415B69A0(), (int)8);
     void* pFrame;
     g_0000000149D3D4C8 = *(void**)(*(Sprite_149D3B328*)g_0000000149D3B328).sub_00000001415B6880(&pFrame, 0);
 }

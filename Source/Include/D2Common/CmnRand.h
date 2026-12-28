@@ -3,7 +3,6 @@
 #include "bc/assert.h"
 #include "D2R/Seed.h"
 
-bool sub_0000000140490840(bcErrorRecord*, const char*, ...);   // 0x0000000140490840
 
 // 0x00000001403A9280
 inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
@@ -40,7 +39,7 @@ inline unsigned int sub_0000000140490FC0(D2SeedStrc* pSeed, int nMax, const char
     else
     {
 #line 161 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnRand.h"
-        BC_VERIFY_MESSAGE(false, "false", sub_0000000140490840, "Bad RANDFAST call");
+        BC_VERIFY(false, "Bad RANDFAST call");
         return 0;
     }
 }

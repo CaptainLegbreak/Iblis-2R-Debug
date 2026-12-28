@@ -2680,7 +2680,7 @@ static void sub_00000001406CAF70(void* pArg1, float fArg2, int nArg3, int nArg4)
 static void* sub_00000001406CB070(Object_1406CB070_2* pArg1, void* pArg2, void* pArg3, Object_1406CB070_9* pArg4, unsigned char nArg5, unsigned char nArg6)
 {
 #line 334 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundHD.cpp"
-    BC_ASSERT_MESSAGE(D2SoundGetAttenuationMode() == 1, "D2SoundGetAttenuationMode() == AttenuationMode::Resurrected", sub_00000001403A5B70, "Cannot use HD sound in non-resurrected mode!");
+    BC_ASSERT_TEXT(D2SoundGetAttenuationMode() == 1, "D2SoundGetAttenuationMode() == AttenuationMode::Resurrected", "Cannot use HD sound in non-resurrected mode!");
     Object_1406CB070 tLocal1;
     sub_00000001406C3D80(&tLocal1, pArg2);
     int nLocal2 = sub_0000000140421A40(pArg2);
@@ -2716,7 +2716,7 @@ static void* sub_00000001406CB070(Object_1406CB070_2* pArg1, void* pArg2, void* 
         return pArg1;
     }
 #line 364 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundHD.cpp"
-    BC_ASSERT_MESSAGE(!(pLocal3->aAF[1] & ((int*)gdwBitMasks)[0]), "!TESTBIT(header->pdwFlags, SOUNDFLAG_IS2D)", sub_00000001403EA500, "Placing 2D sounds on 3D Audio Emitters is not supported!");
+    BC_ASSERT_TEXT(!(pLocal3->aAF[1] & ((int*)gdwBitMasks)[0]), "!TESTBIT(header->pdwFlags, SOUNDFLAG_IS2D)", "Placing 2D sounds on 3D Audio Emitters is not supported!");
     tLocal1.n18 = 6;
     bool nLocal6 = (pLocal3->aAF[0] & ((int*)gdwBitMasks)[5]) != 0;
     bool nLocal7 = nArg6 || pLocal3->aAF[1] & ((int*)gdwBitMasks)[4];
@@ -4037,7 +4037,7 @@ void sub_00000001406E7060(Object_1406E7060_3* pArg1, int nArg2, Object_1406E7060
 void sub_00000001406E7380(Object_1406E7380* pArg1, void* pArg2)
 {
 #line 507 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundHD.cpp"
-    BC_ASSERT_MESSAGE(!sub_00000001406EC390(pArg1->p00), "!result.has_value()", sub_000000014046CA40, "More than one unit had a control tag!");
+    BC_ASSERT_TEXT(!sub_00000001406EC390(pArg1->p00), "!result.has_value()", "More than one unit had a control tag!");
     Object_1406E7380_1* pLocal1 = (Object_1406E7380_1*)sub_00000001406DAD30((Object_1406DAD30*)(pArg1->p00));
     void* pLocal2 = ((void*(*)(void*))sub_00000001406CBC70)(pArg2);
     pLocal1->n00 = *(int*)((char*)&pLocal2 + 0);

@@ -704,9 +704,9 @@ void sub_0000000143ECDF90(Object_143ECDF90* pArg1)
 }
 
 // 0x0000000143ECE0D0
-void sub_0000000143ECE0D0(Object_143ECE0D0* pArg1, void* pArg2)
+void sub_0000000143ECE0D0(Object_143ECE0D0* pArg1, void* panelName)
 {
-    int nLocal1 = ((int(*)(Object_143ECD570*, Name_14162A850))sub_0000000143ECD570)((Object_143ECD570*)pArg1, pArg2);
+    int nLocal1 = ((int(*)(Object_143ECD570*, Name_14162A850))sub_0000000143ECD570)((Object_143ECD570*)pArg1, panelName);
     if (pArg1->n1A0 != nLocal1)
     {
         if (sub_0000000143ECD710(pArg1) && !sub_0000000140336790())
@@ -730,11 +730,11 @@ void sub_0000000143ECE0D0(Object_143ECE0D0* pArg1, void* pArg2)
         return;
     }
 #line 351 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChroniclePanel.cpp"
-    BC_ASSERT_WITH(((Names_143ED0F00*)pArg1->a340)->sub_0000000143ED0F00(pArg2) != ((Names_143ED0F00*)pArg1->a340)->sub_0000000143ED0E20(), "m_tabNameToEnum.find(panelName) != m_tabNameToEnum.end()", "\"Name of toggled panel is not a child of ChroniclePanel\"", sub_0000000140A28D60, "Name of toggled panel is not a child of ChroniclePanel", &pArg2);
+    BC_ASSERT_NAMED(((Names_143ED0F00*)pArg1->a340)->sub_0000000143ED0F00(panelName) != ((Names_143ED0F00*)pArg1->a340)->sub_0000000143ED0E20(), "m_tabNameToEnum.find(panelName) != m_tabNameToEnum.end()", "\"Name of toggled panel is not a child of ChroniclePanel\"\0panelName\0", "Name of toggled panel is not a child of ChroniclePanel", *(char const* const*)&panelName);
     pArg1->n1A0 = nLocal1;
     Object_143ECE0D0_6 tLocal16;
     void* pLocal15 = ((void*(*)(Object_140355A80*, Object_143ECE0D0_5, Object_143ECE0D0_5))sub_0000000140355A80)((Object_140355A80*)(&tLocal16), (const Object_143ECE0D0_5&)By_CE0D0::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), (const Object_143ECE0D0_5&)By_CE0D0::sub_000000014035B680_Arg((void*)"OpenPanel", (void*)9));
-    void* pLocal17 = pArg2;
+    void* pLocal17 = panelName;
     UISystem::Broadcast((Object_14158E890_2*)sub_0000000140390D80(pLocal15, pLocal17));
     ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal16));
     if (sub_0000000143ECD710(pArg1) && !sub_0000000140336790())

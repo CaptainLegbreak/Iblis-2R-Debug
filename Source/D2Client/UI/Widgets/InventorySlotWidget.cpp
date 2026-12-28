@@ -371,7 +371,7 @@ void sub_00000001408C3A80(InventorySlotWidget* pThis)
 void* sub_00000001408C4010()
 {
 #line 32 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventorySlotWidget.cpp"
-    BC_ASSERT_WITH(("InventoryItemWidget")[0] == '\0' || sub_00000001415A73B0((void*)"InventoryItemWidget"), "(\"InventoryItemWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"InventoryItemWidget\")", "\"TypeDesc for base type '\" \"InventoryItemWidget\" \"' not found! Check the registration order?\"", sub_0000000140727580, "TypeDesc for base type '" "InventoryItemWidget" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("InventoryItemWidget")[0] == '\0' || sub_00000001415A73B0((void*)"InventoryItemWidget"), "(\"InventoryItemWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"InventoryItemWidget\")", "TypeDesc for base type '" "InventoryItemWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "location", 5, 1496, TYPE_OF("EINVBODYLOC"), 4, -1, -1 },
         { "swappedOffset", 4, 1500, TYPE_OF("IntPoint"), 8, -1, -1 },
@@ -493,7 +493,7 @@ void sub_00000001408C48B0(InventorySlotWidget* pThis, int nArg2)
     {
         void* grid = sub_000000014072BAA0(pLocal1, (void*)"grid");
 #line 269 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventorySlotWidget.cpp"
-        BC_ASSERT_MESSAGE(grid, "grid", sub_00000001405581D0, "Expected inventory panel to have grid child");
+        BC_ASSERT(grid, "Expected inventory panel to have grid child");
         sub_00000001415E7330(grid);
         sub_000000014158F900();
         return;

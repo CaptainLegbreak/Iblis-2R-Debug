@@ -2238,7 +2238,7 @@ void* sub_0000000140A0D9D0(Object_140A0D9D0_1* pArg1, unsigned char nArg2, int d
         return sub_0000000140A241B0(pLocal2, pArg1->ap20[difficultyLevel]);
     }
 #line 898 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Levels\\DesecratedZones.cpp"
-    BC_ASSERT_WITH(0, "false", "\"Unknown difficulty! Using normal expansion difficulty\"", sub_0000000140A11060, "Unknown difficulty! Using normal expansion difficulty", difficultyLevel);
+    BC_ASSERT_TEXT(0, "false", "Unknown difficulty! Using normal expansion difficulty", difficultyLevel);
     void* pLocal4 = &cfg->n280;
     return sub_0000000140A241B0(pLocal4, pArg1->ap08[0]);
 }
@@ -2918,15 +2918,15 @@ bool sub_0000000140A11A80(void* pArg1, void* pArg2)
 }
 
 // 0x0000000140A11B60
-static void sub_0000000140A11B60(void* pArg1, void* pArg2, void* pArg3)
+static void sub_0000000140A11B60(void* pArg1, void* member, void* pArg3)
 {
     void* pLocal1;
-    FindMember(pArg1, &pLocal1, pArg2);
+    FindMember(pArg1, &pLocal1, member);
     void* pLocal2;
     if (sub_0000000140357020(&pLocal1, *(void**)MemberEnd(pArg1, &pLocal2)))
     {
 #line 310 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Levels\\DesecratedZones.cpp"
-        BC_ASSERT_WITH(sub_00000001403DC950((Object_1403DC950*)(&((Object_140A11B60*)sub_00000001403574B0(&pLocal1))->n10)), "iter->value.IsArray()", "\"Member is not an array.\"", sub_00000001405A7F20, "Member is not an array.", pArg2);
+        BC_ASSERT_NAMED(sub_00000001403DC950((Object_1403DC950*)(&((Object_140A11B60*)sub_00000001403574B0(&pLocal1))->n10)), "iter->value.IsArray()", "\"Member is not an array.\"\0member\0", "Member is not an array.", *(char const* const*)&member);
         void* pLocal3 = &((Object_140A11B60_1*)sub_00000001403574B0(&pLocal1))->n10;
         void* pLocal4;
         sub_00000001403DBB70(pLocal3, &pLocal4);
@@ -2942,15 +2942,15 @@ static void sub_0000000140A11B60(void* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x0000000140A11CE0
-void sub_0000000140A11CE0(void* pArg1, void* pArg2, void* pArg3)
+void sub_0000000140A11CE0(void* pArg1, void* member, void* pArg3)
 {
     void* pLocal1;
-    FindMember(pArg1, &pLocal1, pArg2);
+    FindMember(pArg1, &pLocal1, member);
     void* pLocal2;
     if (sub_0000000140357020(&pLocal1, *(void**)MemberEnd(pArg1, &pLocal2)))
     {
 #line 310 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Levels\\DesecratedZones.cpp"
-        BC_ASSERT_WITH(sub_00000001403DC950((Object_1403DC950*)(&((Object_140A11CE0*)sub_00000001403574B0(&pLocal1))->n10)), "iter->value.IsArray()", "\"Member is not an array.\"", sub_00000001405A7F20, "Member is not an array.", pArg2);
+        BC_ASSERT_NAMED(sub_00000001403DC950((Object_1403DC950*)(&((Object_140A11CE0*)sub_00000001403574B0(&pLocal1))->n10)), "iter->value.IsArray()", "\"Member is not an array.\"\0member\0", "Member is not an array.", *(char const* const*)&member);
         void* pLocal3 = &((Object_140A11CE0_1*)sub_00000001403574B0(&pLocal1))->n10;
         void* pLocal4;
         sub_00000001403DBB70(pLocal3, &pLocal4);
@@ -3648,7 +3648,7 @@ static unsigned char sub_0000000140A1D0A0(Object_140A1D0A0_4* pArg1, Object_140A
         void* pLocal3 = pArg1->p00;
         sub_0000000140A1DE00(pLocal3, (void*)"Desecrated zone id is not valid.");
 #line 201 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\ReadDesecratedZonesConfig.h"
-        BC_ASSERT_MESSAGE(false, "false", sub_00000001403B2FD0, "Desecrated zone id is not valid.");
+        BC_ASSERT(false, "Desecrated zone id is not valid.");
         unsigned char nLocal4 = 0;
         FreeBuffer(*(Buffer*)(&tLocal1));
         return (unsigned char)nLocal4;
@@ -3892,18 +3892,18 @@ void DesecrateReadConfig(Object_140A1EC10* pArg1, void* pArg2)
     __stosb((unsigned char*)aLocal8, 0, 24);
     void* cfgGameDifficulties = sub_0000000140A1FF70(pArg2, (void*)"game_difficulties");
 #line 149 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\ReadDesecratedZonesConfig.h"
-    BC_ASSERT_MESSAGE(cfgGameDifficulties, "cfgGameDifficulties", sub_0000000140558560, "Config must have \"game_difficulties\" filled out");
+    BC_ASSERT(cfgGameDifficulties, "Config must have \"game_difficulties\" filled out");
     void* pLocal10;
     sub_0000000140A18B20(&pLocal10, &pLocal5);
     void* cfgExpansion = sub_0000000140A1FF70(cfgGameDifficulties, (void*)"expansion");
 #line 177 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\ReadDesecratedZonesConfig.h"
-    BC_ASSERT_MESSAGE(cfgExpansion, "cfgExpansion", sub_00000001405831B0, "Config must have \"expansion\" in \"game_difficulties\" filled out");
+    BC_ASSERT(cfgExpansion, "Config must have \"expansion\" in \"game_difficulties\" filled out");
     aLocal7[0] = (long long)sub_0000000140A1F8D0((Object_140A1F8D0_3*)(&pLocal10), (Object_140A1F8D0*)(&pLocal2->a28[0]), cfgExpansion, (void*)"normal");
     aLocal7[1] = (long long)sub_0000000140A1F8D0((Object_140A1F8D0_3*)(&pLocal10), (Object_140A1F8D0*)(&pLocal2->a28[1]), cfgExpansion, (void*)"nightmare");
     aLocal7[2] = (long long)sub_0000000140A1F8D0((Object_140A1F8D0_3*)(&pLocal10), (Object_140A1F8D0*)(&pLocal2->a28[2]), cfgExpansion, (void*)"hell");
     void* cfgGarden = sub_0000000140A1FF70(cfgGameDifficulties, (void*)"rotw");
 #line 185 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\ReadDesecratedZonesConfig.h"
-    BC_ASSERT_MESSAGE(cfgGarden, "cfgGarden", sub_0000000140A111A0, "Config must have \"rotw\" in \"game_difficulties\" filled out");
+    BC_ASSERT(cfgGarden, "Config must have \"rotw\" in \"game_difficulties\" filled out");
     aLocal8[0] = (long long)sub_0000000140A1F8D0((Object_140A1F8D0_3*)(&pLocal10), (Object_140A1F8D0*)(&pLocal2->a130[0]), cfgGarden, (void*)"normal");
     aLocal8[1] = (long long)sub_0000000140A1F8D0((Object_140A1F8D0_3*)(&pLocal10), (Object_140A1F8D0*)(&pLocal2->a130[1]), cfgGarden, (void*)"nightmare");
     aLocal8[2] = (long long)sub_0000000140A1F8D0((Object_140A1F8D0_3*)(&pLocal10), (Object_140A1F8D0*)(&pLocal2->a130[2]), cfgGarden, (void*)"hell");
@@ -3946,25 +3946,25 @@ void sub_0000000140A1F410(Object_140A1F410* pArg1, void* pArg2)
 // 0x0000000140A1F580
 void sub_0000000140A1F580(Object_140A1F580* pArg1, void* pArg2)
 {
-    int nLocal1 = sub_0000000140A1FF30(pArg2, (void*)"group_id");
-    if (nLocal1 == 0)
+    int groupId = sub_0000000140A1FF30(pArg2, (void*)"group_id");
+    if (groupId == 0)
     {
         void* pLocal2 = pArg1->p00;
-        sub_0000000140A1DE00(pLocal2, (void*)"Invalid desecrated zone group id %d. Skipping.", nLocal1);
+        sub_0000000140A1DE00(pLocal2, (void*)"Invalid desecrated zone group id %d. Skipping.", groupId);
 #line 293 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\ReadDesecratedZonesConfig.h"
-        BC_ASSERT_WITH(0, "false", "\"Invalid desecrated zone group id. Skipping.\"", sub_0000000140A10F00, "Invalid desecrated zone group id. Skipping.", nLocal1);
+        BC_ASSERT_TEXT(0, "false", "Invalid desecrated zone group id. Skipping.", groupId);
         return;
     }
     if (!sub_0000000140A11A80(pArg2, (void*)"zones"))
     {
         void* pLocal3 = pArg1->p00;
-        sub_0000000140A1DE00(pLocal3, (void*)"Empty or non-existant zone array for zone group %d. Skipping.", nLocal1);
+        sub_0000000140A1DE00(pLocal3, (void*)"Empty or non-existant zone array for zone group %d. Skipping.", groupId);
 #line 302 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\ReadDesecratedZonesConfig.h"
-        BC_ASSERT_WITH(0, "false", "\"Empty or non-existant zone array for zone group. Skipping.\"", sub_0000000140A112F0, "Empty or non-existant zone array for zone group. Skipping.", nLocal1);
+        BC_ASSERT_TEXT(0, "false", "Empty or non-existant zone array for zone group. Skipping.", groupId);
         return;
     }
     int* pLocal4 = (int*)(&((Vector_14027E660*)(&pArg1->p08->n268))->EmplaceBack());
-    *pLocal4 = nLocal1;
+    *pLocal4 = groupId;
     Object_140A1F580_2 tLocal5;
     Object_140A1F580_3 tLocal6;
     tLocal6 = *(Object_140A1F580_3*)sub_0000000140A17E60(&tLocal5, pArg1->p10, pLocal4);
@@ -3982,7 +3982,7 @@ void* sub_0000000140A1F8D0(Object_140A1F8D0_3* pArg1, Object_140A1F8D0* pArg2, v
 {
     void* cfgGameDifficulty = sub_0000000140A1FF70(pArg3, pArg4);
 #line 153 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\ReadDesecratedZonesConfig.h"
-    BC_ASSERT_MESSAGE(cfgGameDifficulty, "cfgGameDifficulty", sub_00000001404882F0, "Config must have all game difficulties filled out in \"game_difficulties\"");
+    BC_ASSERT(cfgGameDifficulty, "Config must have all game difficulties filled out in \"game_difficulties\"");
     pArg2->n00 = (unsigned char)sub_0000000140A1FEB0(cfgGameDifficulty, (void*)"ladder_enabled");
     pArg2->n01 = (unsigned char)sub_0000000140A1FEB0(cfgGameDifficulty, (void*)"non_ladder_enabled");
     pArg2->n04 = sub_0000000140A20080(cfgGameDifficulty, (void*)"max_herald_tokens");
@@ -3991,7 +3991,7 @@ void* sub_0000000140A1F8D0(Object_140A1F8D0_3* pArg1, Object_140A1F8D0* pArg2, v
     sub_0000000140A11CE0(cfgGameDifficulty, (void*)"always_unique_mod_pool", ((Object_140A1F8D0_1*)sub_0000000140A17F40(&tLocal2, pArg2))->p00);
     void* cfgDifficulty = sub_0000000140A1FF70(cfgGameDifficulty, (void*)"defaults");
 #line 168 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\ReadDesecratedZonesConfig.h"
-    BC_ASSERT_MESSAGE(cfgDifficulty, "cfgDifficulty", sub_00000001403EA630, "Config must have \"defaults\" filled out in all \"game_difficulties\"");
+    BC_ASSERT(cfgDifficulty, "Config must have \"defaults\" filled out in all \"game_difficulties\"");
     void* pLocal4 = pArg1->p00;
     return sub_0000000140A1C7B0((Object_140A1C7B0_1*)pLocal4, cfgDifficulty, (void*)0xFFFFFFFFFFFFFFFFULL);
 }

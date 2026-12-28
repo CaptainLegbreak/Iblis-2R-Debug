@@ -1031,7 +1031,7 @@ extern "C" int memcmp(const void*, const void*, unsigned long long);
 void sub_0000000140481A40(Object_140481A40* pArg1)
 {
 #line 488 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Msg.cpp"
-    BC_VERIFY_MESSAGE(pArg1->n00 == ((int(*)(const Made_1403837F0&))sub_0000000140381860)(Made_1403837F0(43)), "tCmd.command == ANTICHEAT_PROTECTED_CONSTANT(CCMD_TRADEOFFER)", sub_0000000140484C00, "Are you using the right overload?");
+    BC_VERIFY_TEXT(pArg1->n00 == ((int(*)(const Made_1403837F0&))sub_0000000140381860)(Made_1403837F0(43)), "tCmd.command == ANTICHEAT_PROTECTED_CONSTANT(CCMD_TRADEOFFER)", "Are you using the right overload?");
     int nLocal1 = (int)((unsigned long long)(unsigned int)pArg1->n01 + 3);
     sub_0000000140484050((unsigned char*)pArg1, nLocal1);
 }
@@ -1040,7 +1040,7 @@ void sub_0000000140481A40(Object_140481A40* pArg1)
 void sub_0000000140481AD0(Object_140481AD0* pArg1)
 {
 #line 504 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Msg.cpp"
-    BC_VERIFY_MESSAGE(pArg1->n00 == ((int(*)(const Made_1403837F0&))sub_0000000140381860)(Made_1403837F0(44)), "tCmd.command == ANTICHEAT_PROTECTED_CONSTANT(CCMD_TRADESETTING)", sub_0000000140484C00, "Are you using the right overload?");
+    BC_VERIFY_TEXT(pArg1->n00 == ((int(*)(const Made_1403837F0&))sub_0000000140381860)(Made_1403837F0(44)), "tCmd.command == ANTICHEAT_PROTECTED_CONSTANT(CCMD_TRADESETTING)", "Are you using the right overload?");
     int nLocal1 = (int)((unsigned long long)(unsigned int)pArg1->n01 + 3);
     sub_0000000140484050((unsigned char*)pArg1, nLocal1);
 }

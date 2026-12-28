@@ -44,11 +44,11 @@ void sub_0000000143EF07C0(ChronicleRewardsPanel* pThis)
     pThis->p1A8 = sub_0000000143EF0D20(pThis, (void*)"SetsRewards");
     pThis->p1B0 = sub_0000000143EF0D20(pThis, (void*)"RunewordsRewards");
 #line 17 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleRewardsPanel.cpp"
-    if (!BC_VERIFY_MESSAGE(pThis->p1A0, "m_uniquesRewardEntry", sub_00000001403B2FD0, "Missing entry for uniques reward")
+    if (!BC_VERIFY_TEXT(pThis->p1A0, "m_uniquesRewardEntry", "Missing entry for uniques reward")
 #line 18 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleRewardsPanel.cpp"
-        || !BC_VERIFY_MESSAGE(pThis->p1A8, "m_setsRewardEntry", sub_00000001406565B0, "Missing entry for sets reward")
+        || !BC_VERIFY_TEXT(pThis->p1A8, "m_setsRewardEntry", "Missing entry for sets reward")
 #line 19 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleRewardsPanel.cpp"
-        || !BC_VERIFY_MESSAGE(pThis->p1B0, "m_runewordsRewardEntry", sub_0000000140341060, "Missing entry for runewords reward"))
+        || !BC_VERIFY_TEXT(pThis->p1B0, "m_runewordsRewardEntry", "Missing entry for runewords reward"))
     {
         return;
     }

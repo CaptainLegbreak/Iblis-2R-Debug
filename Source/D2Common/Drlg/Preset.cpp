@@ -2249,17 +2249,17 @@ void sub_0000000140B3DE80(unsigned char nArg1, DRLG_ROOM* ptRoom)
         sub_0000000140B3EEC0(nArg1, (Object_140B3EEC0_1*)(&pLocal2->p10), pLocal3);
         if (pLocal2->p10->n14 != pLocal2->n20)
         {
-            char aLocal4[256] = "";
-            sub_0000000140367BA0(aLocal4, (void*)"File's X (%d) != Region's X (%d): %s", pLocal2->p10->n14, pLocal2->n20, pLocal3);
+            char szTemp[256] = "";
+            sub_0000000140367BA0(szTemp, (void*)"File's X (%d) != Region's X (%d): %s", pLocal2->p10->n14, pLocal2->n20, pLocal3);
 #line 1418 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-            BC_ASSERT_WITH(false, "false", "szTemp", sub_0000000140546570, aLocal4);
+            BC_ASSERT_NAMED(false, "false", "szTemp\0", (const char (&)[256])szTemp);
         }
         if (pLocal2->p10->n18 != pLocal2->n24)
         {
             char aLocal5[256] = "";
             sub_0000000140367BA0(aLocal5, (void*)"File's Y (%d) != Region's Y (%d): %s", pLocal2->p10->n18, pLocal2->n24, pLocal3);
 #line 1427 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-            BC_ASSERT_WITH(false, "false", "szTemp", sub_0000000140546570, aLocal5);
+            BC_ASSERT_NAMED(false, "false", "szTemp\0", (const char (&)[256])aLocal5);
         }
         sub_0000000140B41330(nArg1, (D2PresetRegionStrc*)pLocal2, (D2SeedStrc*)(&ptRoom->tSeed));
     }
@@ -2421,7 +2421,7 @@ void sub_0000000140B3E890(unsigned char nArg1, Object_140B3E890* pArg2)
     Object_140B3E890_1* pLocal1 = (Object_140B3E890_1*)sub_0000000140B46B90(sub_0000000141A00380());
     Object_140B3E890_2* ptPresetDef = (Object_140B3E890_2*)sub_00000001409AFA00(nArg1, pArg2->n1F8);
 #line 2683 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-    BC_ASSERT_MESSAGE(ptPresetDef, "ptPresetDef", sub_000000014040C5E0, "Level labeled as Preset, but no preset claims the level");
+    BC_ASSERT(ptPresetDef, "Level labeled as Preset, but no preset claims the level");
     pArg2->p18 = pLocal1;
     if (ptPresetDef->n3C != 0)
         pLocal1->n08 = sub_0000000140491100(&pArg2->n1E4, ptPresetDef->n3C);

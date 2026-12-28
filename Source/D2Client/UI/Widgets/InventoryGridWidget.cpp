@@ -5,6 +5,8 @@
 #include <cmath>
 #include <intrin.h>
 #include <new>
+void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
+// iblis: differs the placement form of <new>, by its own signature
 #include "D2Common/CmnRand.h"
 #include "D2R/Records.h"
 #include "D2UI/UISystem.h"
@@ -1596,7 +1598,7 @@ void* sub_00000001408B9990(InventoryGridWidget* pThis, Object_1408B9990_1* pArg2
 void* sub_00000001408B9A40()
 {
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp"
-    BC_ASSERT_WITH(("InventoryItemWidget")[0] == '\0' || sub_00000001415A73B0((void*)"InventoryItemWidget"), "(\"InventoryItemWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"InventoryItemWidget\")", "\"TypeDesc for base type '\" \"InventoryItemWidget\" \"' not found! Check the registration order?\"", sub_0000000140727580, "TypeDesc for base type '" "InventoryItemWidget" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("InventoryItemWidget")[0] == '\0' || sub_00000001415A73B0((void*)"InventoryItemWidget"), "(\"InventoryItemWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"InventoryItemWidget\")", "TypeDesc for base type '" "InventoryItemWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "cellCount", 4, 1576, TYPE_OF("IntPoint"), 8, -1, -1 },
         { "directionBufferMilliseconds", TYPE_NONE(0), 1560, nullptr, 4, -1, -1 },
@@ -2547,11 +2549,11 @@ bool sub_00000001408BD290(InventoryGridWidget* pThis, Object_1408BD290_2* pArg2)
     unsigned char nLocal1 = 0;
     void* activeUnit = sub_000000014088DBF0((Object_14088DBF0*)pThis);
 #line 725 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp"
-    BC_ASSERT_MESSAGE(activeUnit, "activeUnit", sub_00000001405831B0, "Active unit was nullptr. This is bad as we expect it to exist.");
+    BC_ASSERT(activeUnit, "Active unit was nullptr. This is bad as we expect it to exist.");
     void* pLocal3 = UnitGetInventoryEx((UNIT*)activeUnit, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 726);
     void* controlUnit = UnitGetControl(UnitGetControlIndex());
 #line 729 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp"
-    BC_ASSERT_MESSAGE(controlUnit, "controlUnit", sub_00000001408C1AD0, "Control unit was nullptr. This is bad as we expect it to exist.");
+    BC_ASSERT(controlUnit, "Control unit was nullptr. This is bad as we expect it to exist.");
     void* pLocal5 = INVENTORYGetHandItem((D2InventoryStrc*)UnitGetInventoryEx((UNIT*)controlUnit, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 730));
     int nLocal6 = sub_00000001409F8DC0((UNIT*)activeUnit, pThis->n630, !sub_000000014036B040());
     int nLocal7 = UnitGetClassEx((UNIT*)pLocal5, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 733);
@@ -3289,6 +3291,21 @@ static float sub_00000001408C2960(void*** pArg1, int nArg2, int nArg3)
 void sub_00000001408C29C0(Object_1408C29C0** pArg1, ...)
 {
     sub_00000001408C1990(g_000000014998D648, (void*)"Cell Y index %d out of range.", &(*pArg1)->n04);
+}
+
+struct Object_1408C2BF0
+{
+    char aData[0x700];
+
+    void* operator new(unsigned long long nSize) noexcept;   // 0x0000000140367000
+
+    Object_1408C2BF0(void* pFirst, void* pSecond);   // 0x00000001408C2020
+};
+
+// 0x00000001408C2BF0
+Object_1408C2BF0* sub_00000001408C2BF0(void* pOwner, void* pFirst, void* pSecond)
+{
+    return new Object_1408C2BF0(pFirst, pSecond);
 }
 
 // 0x00000001408C2C60

@@ -1236,9 +1236,9 @@ void ITEMSDataChronicleInit(void* hItem)
     {
         DebugTrace(" ----- Invalid or incorrectly typed UNIT passed in at ITEMSDataChronicleInit. From FILE: %s  LINE: %d", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 212);
 #line 214 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
-        BC_ASSERT_MESSAGE(hItem, "hItem", sub_0000000140516310, "Attempting to init Chronicle Data on an invalid unit");
+        BC_ASSERT(hItem, "Attempting to init Chronicle Data on an invalid unit");
 #line 215 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
-        BC_ASSERT_MESSAGE(UnitGetType((UNIT*)hItem) == 4, "UnitGetType(hItem) == UNIT_ITEM", sub_00000001408B7C80, "Attempting to init Chronicle Data on non-item unit");
+        BC_ASSERT_TEXT(UnitGetType((UNIT*)hItem) == 4, "UnitGetType(hItem) == UNIT_ITEM", "Attempting to init Chronicle Data on non-item unit");
         return;
     }
     void* pLocal1 = sub_0000000140A5F360(sub_0000000141A00380());
@@ -1279,9 +1279,9 @@ void sub_0000000140A3F1F0(UNIT* hItem)
     {
         DebugTrace(" ----- Invalid or incorrectly typed UNIT passed in at ITEMSDataChronicleInit. From FILE: %s  LINE: %d", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 282);
 #line 284 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
-        BC_ASSERT_MESSAGE(hItem, "hItem", sub_000000014040C5E0, "Attempting to release Chronicle Data on an invalid unit");
+        BC_ASSERT(hItem, "Attempting to release Chronicle Data on an invalid unit");
 #line 285 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
-        BC_ASSERT_MESSAGE(UnitGetType(hItem) == 4, "UnitGetType(hItem) == UNIT_ITEM", sub_000000014082B430, "Attempting to release Chronicle Data on non-item unit");
+        BC_ASSERT_TEXT(UnitGetType(hItem) == 4, "UnitGetType(hItem) == UNIT_ITEM", "Attempting to release Chronicle Data on non-item unit");
         return;
     }
     void* pLocal1 = ItemGetChronicleData(hItem);
@@ -6352,7 +6352,7 @@ static unsigned char sub_0000000140A501F0(int nClass, int nArg2)
 void* sub_0000000140A50290(Object_140A50290_1* pArg1, unsigned char nArg2)
 {
 #line 5162 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
-    BC_ASSERT_MESSAGE(nArg2 != 255, "transformCode != INVALID_BYTE_LINK", sub_0000000140A5F0C0, "We should not be decoding invalid transforms.  First verify transformCode != INVALID_BYTE_LINK before calling.");
+    BC_ASSERT_TEXT(nArg2 != 255, "transformCode != INVALID_BYTE_LINK", "We should not be decoding invalid transforms.  First verify transformCode != INVALID_BYTE_LINK before calling.");
     int nLocal1 = nArg2 & 31;
     int nLocal2 = nArg2 >> 5;
     Object_140A50290 tLocal3;
@@ -7904,18 +7904,18 @@ static void sub_0000000140A55100(void* pArg1, unsigned int nArg2, void* pArg3, v
 {
     if (pArg3 != (void*)32)
     {
-        Object_140A55100 tLocal1;
+        Object_140A55100 szErrorMsg;
         if (nArg2 >= (unsigned int)(1 << (long long)pArg3))
         {
-            SStrPrintf((char*)(&tLocal1), 256, "Error writing item to stream (%s:%d)", pArg4, !nArg5 ? (int)nArg2 : nArg5);
+            SStrPrintf((char*)(&szErrorMsg), 256, "Error writing item to stream (%s:%d)", pArg4, !nArg5 ? (int)nArg2 : nArg5);
 #line 7874 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
-            BC_VERIFY_WITH(nArg2 < (unsigned int)(1 << (long long)pArg3), "(DWORD)value < (DWORD)(1 << size)", "szErrorMsg", sub_0000000140546570, &tLocal1);
+            BC_VERIFY_NAMED(nArg2 < (unsigned int)(1 << (long long)pArg3), "(DWORD)value < (DWORD)(1 << size)", "szErrorMsg\0", (const char (&)[256])szErrorMsg);
         }
         if ((int)nArg2 < 0)
         {
-            SStrPrintf((char*)(&tLocal1), 256, "Error writing item to stream (%s:%d)", pArg4, !nArg5 ? (int)nArg2 : nArg5);
+            SStrPrintf((char*)(&szErrorMsg), 256, "Error writing item to stream (%s:%d)", pArg4, !nArg5 ? (int)nArg2 : nArg5);
 #line 7879 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
-            BC_VERIFY_WITH((int)nArg2 >= 0, "(int)value >= 0", "szErrorMsg", sub_0000000140546570, &tLocal1);
+            BC_VERIFY_NAMED((int)nArg2 >= 0, "(int)value >= 0", "szErrorMsg\0", (const char (&)[256])szErrorMsg);
         }
         unsigned int nLocal2;
         if (nArg2 > 0)

@@ -3351,7 +3351,7 @@ extern "C" float cosf(float);
 void sub_000000014051D540(Object_14051D540* pArg1)
 {
 #line 55 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-    BC_ASSERT_MESSAGE(!pArg1->n1948, "!m_initialized", sub_000000014040C5E0, "Controller manager is being initialized more than once.");
+    BC_ASSERT_TEXT(!pArg1->n1948, "!m_initialized", "Controller manager is being initialized more than once.");
     Object_14051D540_1 tLocal1;
     tLocal1.n00 = 0;
     tLocal1.n01 = 0;
@@ -3418,7 +3418,7 @@ void sub_000000014051D540(Object_14051D540* pArg1)
 void sub_000000014051D8E0(Object_14051D8E0* pArg1)
 {
 #line 89 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-    BC_ASSERT_MESSAGE(pArg1->n1948, "m_initialized", sub_0000000140529370, "Controller manager is not initialized.");
+    BC_ASSERT_TEXT(pArg1->n1948, "m_initialized", "Controller manager is not initialized.");
     if (pArg1->p39C10)
     {
         void* pLocal1 = sub_0000000140507350(sub_0000000140A2E750());
@@ -3735,11 +3735,11 @@ unsigned char sub_000000014051E960(int nArg1, int* pArg2, bool* pArg3)
 }
 
 // 0x000000014051EA30
-void* sub_000000014051EA30(void* pArg1, int nArg2, unsigned char nArg3)
+void* sub_000000014051EA30(void* pArg1, int hotkeyIndex, unsigned char nArg3)
 {
     int nLocal1;
     unsigned char nLocal2;
-    if (sub_000000014051E960(nArg2, &nLocal1, (bool*)(&nLocal2)))
+    if (sub_000000014051E960(hotkeyIndex, &nLocal1, (bool*)(&nLocal2)))
     {
         switch (nLocal1)
         {
@@ -3764,7 +3764,7 @@ void* sub_000000014051EA30(void* pArg1, int nArg2, unsigned char nArg3)
         }
     }
 #line 913 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-    BC_ASSERT_WITH(0, "false", "\"Unknown SKILL_BUTTON/hotkeyIndex\"", sub_0000000140529230, "Unknown SKILL_BUTTON/hotkeyIndex", nArg2);
+    BC_ASSERT_TEXT(0, "false", "Unknown SKILL_BUTTON/hotkeyIndex", hotkeyIndex);
     unsigned char nLocal3;
     sub_00000001403353E0(pArg1, (void const*)g_0000000145C215BB, (unsigned long long)sub_0000000140335370(&nLocal3));
     return pArg1;
@@ -4140,13 +4140,13 @@ float sub_000000014051FD20(Object_14051FD20* pArg1, UNIT* pArg2)
 }
 
 // 0x000000014051FF10
-void* sub_000000014051FF10(Object_14051FF10* pArg1, int nArg2)
+void* sub_000000014051FF10(Object_14051FF10* pArg1, int skillType)
 {
 #line 1246 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-    if (BC_VERIFY_WITH(nArg2 >= 0 && nArg2 < DataTablesGetNumSkills(GuessGameVersion()), "(skillType >= 0 && skillType < DataTablesGetNumSkills(GuessGameVersion()))", "\"Attempting to access skill data outside of the range of valid skilltypes %i\"", sub_0000000140529BA0, "Attempting to access skill data outside of the range of valid skilltypes %i", &nArg2))
+    if (BC_VERIFY_TEXT(skillType >= 0 && skillType < DataTablesGetNumSkills(GuessGameVersion()), "(skillType >= 0 && skillType < DataTablesGetNumSkills(GuessGameVersion()))", "Attempting to access skill data outside of the range of valid skilltypes %i", skillType))
     {
         void* pLocal1 = &pArg1->n26E8;
-        return &((Vector_140531BC0*)pLocal1)->operator[]((long long)nArg2);
+        return &((Vector_140531BC0*)pLocal1)->operator[]((long long)skillType);
     }
     return 0;
 }
@@ -4524,7 +4524,7 @@ void* sub_00000001405211E0(Object_1405211E0_1* pArg1)
 int sub_0000000140521260(void* pArg1, int index)
 {
 #line 2643 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-    BC_ASSERT_MESSAGE(index == 0 || index == 1, "index == 0 || index == 1", sub_0000000140529E40, "The button queue only has two indices and a value outside of that range was passed in.");
+    BC_ASSERT(index == 0 || index == 1, "The button queue only has two indices and a value outside of that range was passed in.");
     int nLocal1 = -1;
     void* pLocal2 = pArg1;
     void* pLocal3;
@@ -4649,7 +4649,7 @@ void sub_00000001405227E0(Object_1405227E0_5* pArg1, void* pArg2)
     Object_1405227E0_1 tLocal5;
     if (sub_0000000140357070(&pLocal2, ((Object_1405227E0*)sub_00000001403541B0((void**)pLocal3, (void**)Owner_14083F040::sub_00000001403FFE80(pArg2, &tLocal5)))->p00))
     {
-        int nLocal6 = 0;
+        int classIndex = 0;
         void* pLocal8;
         ((Class_1405227E0_14044D900*)((&((Object_1405227E0_2*)sub_00000001403574D0(&pLocal2))->n10)))->sub_000000014044D900(&pLocal8);
         void* pLocal9 = &pLocal8;
@@ -4659,7 +4659,7 @@ void sub_00000001405227E0(Object_1405227E0_5* pArg1, void* pArg2)
         {
             void* pLocalX = pLocal10;
 #line 323 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-            if (BC_VERIFY_WITH(nLocal6 < 8, "(classIndex < NUM_PLAYERCLASS)", "\"The player class index %i is invalid. Ignoring the data during load.\"", sub_0000000140529A40, "The player class index %i is invalid. Ignoring the data during load.", &nLocal6))
+            if (BC_VERIFY_TEXT(classIndex < 8, "(classIndex < NUM_PLAYERCLASS)", "The player class index %i is invalid. Ignoring the data during load.", classIndex))
             {
                 void* pLocal13;
                 ((Class_1405227E0_14044D900*)(pLocalX))->sub_000000014044D900(&pLocal13);
@@ -4669,27 +4669,27 @@ void sub_00000001405227E0(Object_1405227E0_5* pArg1, void* pArg2)
                 for (; pLocal15 != pLocal16; pLocal15 = (Object_1405227E0_4*)(&pLocal15->n10))
                 {
                     void* pLocal17 = pLocal15;
-                    int nLocal18 = -1;
-                    sub_000000014052CBF0(pLocal17, (void*)"button", &nLocal18, 1);
+                    int buttonIndex = -1;
+                    sub_000000014052CBF0(pLocal17, (void*)"button", &buttonIndex, 1);
 #line 329 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-                    if (BC_VERIFY_WITH(nLocal18 > -1 && nLocal18 < 16, "(buttonIndex > SKILL_BUTTON_NONE && buttonIndex < SKILL_BUTTON_COUNT)", "\"Default button index %i is invalid. Ignoring the data during load.\"", sub_00000001405298E0, "Default button index %i is invalid. Ignoring the data during load.", &nLocal18))
+                    if (BC_VERIFY_TEXT(buttonIndex > -1 && buttonIndex < 16, "(buttonIndex > SKILL_BUTTON_NONE && buttonIndex < SKILL_BUTTON_COUNT)", "Default button index %i is invalid. Ignoring the data during load.", buttonIndex))
                     {
-                        int nLocal19 = -1;
-                        sub_000000014052CBF0(pLocal17, (void*)"skill", &nLocal19, 1);
+                        int skillType = -1;
+                        sub_000000014052CBF0(pLocal17, (void*)"skill", &skillType, 1);
 #line 333 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-                        if (BC_VERIFY_WITH(nLocal19 >= 0 && nLocal19 < DataTablesGetNumSkills(nLocal1), "(skillType >= 0 && skillType < DataTablesGetNumSkills(ver))", "\"The button default skill index %i is invalid. Ignoring the data during load.\"", sub_0000000140529D00, "The button default skill index %i is invalid. Ignoring the data during load.", &nLocal19))
+                        if (BC_VERIFY_TEXT(skillType >= 0 && skillType < DataTablesGetNumSkills(nLocal1), "(skillType >= 0 && skillType < DataTablesGetNumSkills(ver))", "The button default skill index %i is invalid. Ignoring the data during load.", skillType))
                         {
-                            int nLocal20 = nLocal19;
+                            int nLocal20 = skillType;
                             void* pLocal21 = &pArg1->n24E8;
-                            void* pLocal22 = &((Array_140531AA0*)pLocal21)->operator[]((long long)nLocal6);
-                            unsigned long long nLocal23 = (long long)nLocal18;
+                            void* pLocal22 = &((Array_140531AA0*)pLocal21)->operator[]((long long)classIndex);
+                            unsigned long long nLocal23 = (long long)buttonIndex;
                             ((Object_1405227E0_6*)&((D2Array_140531B60*)pLocal22)->operator[](nLocal23))->n00 = nLocal20;
                         }
                     }
                 }
                 sub_0000000140444B00(&pLocal13);
             }
-            ++nLocal6;
+            ++classIndex;
         }
         sub_0000000140444B00(&pLocal8);
     }
@@ -4741,7 +4741,7 @@ bool sub_0000000140522C80(Object_140522C80* pArg1, int nArg2, int nArg3)
     void* pLocal1 = &pArg1->n1950;
     Object_140522C80_1* pLocal2 = (Object_140522C80_1*)sub_00000001405319C0(pLocal1, (void*)(unsigned long long)(unsigned int)nArg2);
 #line 1356 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-    if (!BC_VERIFY_MESSAGE(pLocal2->n1C == -1, "controllerUser.controllerActiveSkillButton == SKILL_BUTTON_NONE", sub_000000014052A550, "Something went wrong since we are attempting to trigger a different skill before another has finished."))
+    if (!BC_VERIFY_TEXT(pLocal2->n1C == -1, "controllerUser.controllerActiveSkillButton == SKILL_BUTTON_NONE", "Something went wrong since we are attempting to trigger a different skill before another has finished."))
         return true;
     UNIT* pLocal3 = UnitGetControl(nArg2);
     Object_140522C80_2* pLocal4 = nullptr;

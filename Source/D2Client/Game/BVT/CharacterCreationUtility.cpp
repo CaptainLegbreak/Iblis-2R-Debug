@@ -554,7 +554,7 @@ void sub_00000001408CF150(void* pArg1)
     {
         Object_14038FF10* pLocal1 = (Object_14038FF10*)UISystem::GetPanel("CharacterCreateNamePanel");
 #line 164 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
-        BC_ASSERT_MESSAGE(pLocal1 && sub_000000014038FF10(pLocal1), "characterCreateNamePanel && characterCreateNamePanel->GetVisible()", sub_0000000140529370, "Character naming panel is not visible.");
+        BC_ASSERT_TEXT(pLocal1 && sub_000000014038FF10(pLocal1), "characterCreateNamePanel && characterCreateNamePanel->GetVisible()", "Character naming panel is not visible.");
         void* pLocal2 = sub_000000014082CE60(pLocal1, (void*)"InputText");
         Object_1408CF150 tLocal3;
         sub_0000000140384160((Object_140384160*)(&tLocal3), pArg1);
@@ -564,7 +564,7 @@ void sub_00000001408CF150(void* pArg1)
     }
     Object_14038FF10* pLocal4 = (Object_14038FF10*)UISystem::GetPanel("CharacterCreatePanel");
 #line 173 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
-    BC_ASSERT_MESSAGE(pLocal4 && sub_000000014038FF10(pLocal4), "characterCreatePanel && characterCreatePanel->GetVisible()", sub_0000000140529370, "Character create panel is not visible.");
+    BC_ASSERT_TEXT(pLocal4 && sub_000000014038FF10(pLocal4), "characterCreatePanel && characterCreatePanel->GetVisible()", "Character create panel is not visible.");
     void* pLocal5 = sub_000000014082CE60(pLocal4, (void*)"InputText");
     Object_1408CF150_1 tLocal6;
     sub_0000000140384160((Object_140384160*)(&tLocal6), pArg1);
@@ -574,25 +574,25 @@ void sub_00000001408CF150(void* pArg1)
 }
 
 // 0x00000001408CF2C0
-void sub_00000001408CF2C0(void* pArg1)
+void sub_00000001408CF2C0(void* name)
 {
     void* pLocal1 = sub_00000001408CEC60();
     void* pLocal2 = sub_00000001407A4320(pLocal1, (void*)"CharacterList");
     Object_1408CF2C0 tLocal3;
-    sub_0000000140F54600(&tLocal3, pArg1);
+    sub_0000000140F54600(&tLocal3, name);
 #line 188 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
-    BC_ASSERT_WITH(sub_0000000140790B80(&tLocal3), "characterIndex.has_value()", "\"Character with the name %s does not exist\"", sub_00000001408D2B00, "Character with the name %s does not exist", pArg1);
+    BC_ASSERT_NAMED(sub_0000000140790B80(&tLocal3), "characterIndex.has_value()", "\"Character with the name %s does not exist\"\0name\0", "Character with the name %s does not exist", *(char const* const*)&name);
     sub_00000001416007D0(pLocal2, ((Object_1408CF2C0_1*)sub_00000001408D7570(&tLocal3))->n08, 0, 1);
     sub_0000000140787B80(&tLocal3);
 }
 
 // 0x00000001408CF380
-void* sub_00000001408CF380(void* pArg1)
+void* sub_00000001408CF380(void* name)
 {
     Object_1408CF380 tLocal1;
-    sub_0000000140F54600(&tLocal1, pArg1);
+    sub_0000000140F54600(&tLocal1, name);
 #line 196 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
-    BC_ASSERT_WITH(sub_0000000140790B80(&tLocal1), "characterIndex.has_value()", "\"Character with the name %s does not exist\"", sub_00000001408D2B00, "Character with the name %s does not exist", pArg1);
+    BC_ASSERT_NAMED(sub_0000000140790B80(&tLocal1), "characterIndex.has_value()", "\"Character with the name %s does not exist\"\0name\0", "Character with the name %s does not exist", *(char const* const*)&name);
     if (sub_00000001408D7550(&tLocal1))
     {
         void* pLocal2 = sub_0000000140F51B50(*(Object_140F51B50_Arg1*)sub_00000001408D75E0(&tLocal1));
@@ -618,7 +618,7 @@ void sub_00000001408CF460()
             return;
         }
 #line 214 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
-        BC_ASSERT_MESSAGE(false, "false", sub_0000000140558560, "Could not find QuickPlayButton, was it renamed?");
+        BC_ASSERT(false, "Could not find QuickPlayButton, was it renamed?");
     }
 }
 
@@ -663,7 +663,7 @@ void sub_00000001408CF780(int nArg1)
         else
         {
 #line 247 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
-            BC_ASSERT_MESSAGE(false, "false", D2_ReportAssertMessage, "The MainMenuButtonRibbon does not exist, or we are on the wrong screen.");
+            BC_ASSERT(false, "The MainMenuButtonRibbon does not exist, or we are on the wrong screen.");
         }
         return;
     }
@@ -677,7 +677,7 @@ void sub_00000001408CF780(int nArg1)
             return;
         }
 #line 260 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
-        BC_ASSERT_MESSAGE(false, "false", sub_000000014040C4B0, "Unable to select the Local Characters Tab");
+        BC_ASSERT(false, "Unable to select the Local Characters Tab");
     }
 }
 

@@ -506,7 +506,7 @@ void sub_00000001408CAA20(AdvancedStashSlotWidget* pThis)
 void* sub_00000001408CABE0()
 {
 #line 15 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStashSlotWidget.cpp"
-    BC_ASSERT_WITH(("InventoryItemWidget")[0] == '\0' || sub_00000001415A73B0((void*)"InventoryItemWidget"), "(\"InventoryItemWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"InventoryItemWidget\")", "\"TypeDesc for base type '\" \"InventoryItemWidget\" \"' not found! Check the registration order?\"", sub_0000000140727580, "TypeDesc for base type '" "InventoryItemWidget" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("InventoryItemWidget")[0] == '\0' || sub_00000001415A73B0((void*)"InventoryItemWidget"), "(\"InventoryItemWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"InventoryItemWidget\")", "TypeDesc for base type '" "InventoryItemWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "itemCode", TYPE_NONE(3), 1496, nullptr, 40, -1, -1 },
         { "textBox", 4, 1560, TYPE_OF("TextBoxWidget"), 560, -1, -1 },
@@ -608,7 +608,7 @@ bool sub_00000001408CB280(AdvancedStashSlotWidget* pThis, void* pArg2)
 int sub_00000001408CB310(Object_1408CB310* pArg1)
 {
 #line 151 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStashSlotWidget.cpp"
-    BC_ASSERT_MESSAGE(sub_000000014033EFC0(&pArg1->n5D8) <= (void*)4, "m_itemCode.size() <= 4", sub_00000001403A5B70, "item codes must be atleast 4 characters long");
+    BC_ASSERT_TEXT(sub_000000014033EFC0(&pArg1->n5D8) <= (void*)4, "m_itemCode.size() <= 4", "item codes must be atleast 4 characters long");
     int nLocal1;
     sub_00000001408CA430(c_str(&pArg1->n5D8), &nLocal1);
     int nLocal2 = nLocal1;

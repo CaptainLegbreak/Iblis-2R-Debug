@@ -306,7 +306,7 @@ void sub_0000000143EE6F00(SettingsPanel* pThis, Object_143EE6F00* pArg2)
         return;
     default:
 #line 142 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SettingsPanel.cpp"
-        BC_ASSERT_MESSAGE(false, "false", sub_00000001403B2FD0, "Unrecognized SettingsPanel event");
+        BC_ASSERT(false, "Unrecognized SettingsPanel event");
     }
 }
 
@@ -386,25 +386,25 @@ void sub_0000000143EE7430(SettingsPanel* pThis)
 }
 
 // 0x0000000143EE75A0
-void sub_0000000143EE75A0(SettingsPanel* pThis, void* pArg2)
+void sub_0000000143EE75A0(SettingsPanel* pThis, void* panelName)
 {
     Object_143EE75A0 tLocal1;
     D2Value1414FAA90Strc(&tLocal1, g_000000014B843258);
-    if (!UISystem::GetRenderingToHD() || sub_00000001406085D0(&tLocal1, pArg2))
+    if (!UISystem::GetRenderingToHD() || sub_00000001406085D0(&tLocal1, panelName))
     {
         sub_0000000143EE7430(pThis);
     }
-    if (sub_00000001403BD260(&tLocal1, pArg2))
+    if (sub_00000001403BD260(&tLocal1, panelName))
     {
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal1));
         return;
     }
 #line 387 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SettingsPanel.cpp"
-    BC_ASSERT_WITH(sub_0000000143EE8280((Object_143EE8280*)sub_0000000143EE8660(g_000000014B843280), sub_0000000143EE8670(g_000000014B843280), (Object_143EE8280_1*)(&pArg2)) != sub_0000000143EE8670(g_000000014B843280), "blz::find(s_optionsPanelNames.begin(), s_optionsPanelNames.end(), panelName) != s_optionsPanelNames.end()", "\"Name of toggled panel is not a child of SettingsPanel\"", sub_0000000143EE80C0, "Name of toggled panel is not a child of SettingsPanel", &pArg2);
-    sub_0000000140387B90((LootFilterString*)g_000000014B843258, pArg2);
+    BC_ASSERT_NAMED(sub_0000000143EE8280((Object_143EE8280*)sub_0000000143EE8660(g_000000014B843280), sub_0000000143EE8670(g_000000014B843280), (Object_143EE8280_1*)(&panelName)) != sub_0000000143EE8670(g_000000014B843280), "blz::find(s_optionsPanelNames.begin(), s_optionsPanelNames.end(), panelName) != s_optionsPanelNames.end()", "\"Name of toggled panel is not a child of SettingsPanel\"\0panelName\0", "Name of toggled panel is not a child of SettingsPanel", *(char const* const*)&panelName);
+    sub_0000000140387B90((LootFilterString*)g_000000014B843258, panelName);
     Object_143EE75A0_2 tLocal3;
     void* pLocal2 = ((void*(*)(Object_140355A80*, Object_143EE75A0_1, Object_143EE75A0_1))sub_0000000140355A80)((Object_140355A80*)(&tLocal3), By_E75A0::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), By_E75A0::sub_000000014035B680_Arg((void*)"OpenPanel", (void*)9));
-    void* pLocal4 = pArg2;
+    void* pLocal4 = panelName;
     UISystem::Broadcast(sub_0000000140390D80(pLocal2, pLocal4));
     ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal3));
     sub_0000000143EE72B0((Object_14038FF10*)pThis, 0);

@@ -196,7 +196,7 @@ void sub_00000001404873C0(int nArg1)
 void* sub_0000000140487BC0()
 {
 #line 252 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\Video.cpp"
-    BC_ASSERT_WITH(!g_0000000145BF1C0C[0] || sub_00000001415A73B0((void*)"Widget"), "(\"Widget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Widget\")", "\"TypeDesc for base type '\" \"Widget\" \"' not found! Check the registration order?\"", sub_00000001404882F0, "TypeDesc for base type 'Widget' not found! Check the registration order?");
+    BC_ASSERT_NAMED(!g_0000000145BF1C0C[0] || sub_00000001415A73B0((void*)"Widget"), "(\"Widget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Widget\")", "\"TypeDesc for base type '\" \"Widget\" \"' not found! Check the registration order?\"\0", "TypeDesc for base type 'Widget' not found! Check the registration order?");
     static sub_0000000149D56C18_Static s_t149D56C18(g_0000000149D56BD8);
     return &s_t149D56C18;
 }

@@ -3,6 +3,8 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
+void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
+// iblis: differs the placement form of <new>, by its own signature
 #include <intrin.h>
 #include "bc/assert.h"
 #include "D2UI/UISystem.h"
@@ -380,7 +382,7 @@ void sub_00000001406B40B0(ControllerOverlayPanel* pThis)
 void* sub_00000001406B4210()
 {
 #line 33 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ControllerOverlayPanel.cpp"
-    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "panels", 5, 360, TYPE_OF("UI"), 4, 16, 424 },
         { "tabNames", TYPE_NONE(3), 432, nullptr, 40, 16, 1072 },
@@ -706,6 +708,21 @@ void* sub_00000001406B7180(ControllerOverlayPanel* pThis, void* pArg2, void* pAr
     sub_00000001406B70E0(&pThis->n458);
     sub_00000001406B7090(&pThis->n478);
     return (Object_1415B5BF0*)pThis;
+}
+
+struct Object_1406B7BF0
+{
+    char aData[0x498];
+
+    void* operator new(unsigned long long nSize) noexcept;   // 0x0000000140367000
+
+    Object_1406B7BF0(void* pFirst, void* pSecond);   // 0x00000001406B7180
+};
+
+// 0x00000001406B7BF0
+Object_1406B7BF0* sub_00000001406B7BF0(void* pOwner, void* pFirst, void* pSecond)
+{
+    return new Object_1406B7BF0(pFirst, pSecond);
 }
 
 // 0x00000001406B7CA0

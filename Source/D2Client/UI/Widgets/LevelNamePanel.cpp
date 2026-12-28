@@ -177,10 +177,10 @@ void sub_0000000143F76920(LevelNamePanel* pThis)
     sub_00000001415B01F0(pThis);
     pThis->m_textWidget = sub_00000001406994F0(pThis, (void*)"NameText");
 #line 32 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LevelNamePanel.cpp"
-    BC_ASSERT_MESSAGE(pThis->m_textWidget, "m_textWidget", sub_00000001406088E0, "LevelNamePanel requires a NameText child");
+    BC_ASSERT_TEXT(pThis->m_textWidget, "m_textWidget", "LevelNamePanel requires a NameText child");
     pThis->m_desecratedTextWidget = sub_00000001406994F0(pThis, (void*)"DesecratedText");
 #line 35 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LevelNamePanel.cpp"
-    BC_ASSERT_MESSAGE(pThis->m_desecratedTextWidget, "m_desecratedTextWidget", sub_0000000140558430, "LevelNamePanel requires a DesecratedText child");
+    BC_ASSERT_TEXT(pThis->m_desecratedTextWidget, "m_desecratedTextWidget", "LevelNamePanel requires a DesecratedText child");
     void* pLocal1 = (void*)TIME_GetNanoseconds();
     pThis->p1A8 = pLocal1;
 }

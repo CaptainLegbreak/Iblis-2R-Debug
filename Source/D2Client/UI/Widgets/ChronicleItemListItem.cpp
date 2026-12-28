@@ -561,7 +561,7 @@ void sub_0000000143EF4AE0(Object_143EF4AE0* pArg1, Object_143EF4AE0_1* pArg2)
 void* sub_0000000143EF5140()
 {
 #line 21 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleItemListItem.cpp"
-    BC_ASSERT_WITH(("ListItemWidget")[0] == '\0' || sub_00000001415A73B0((void*)"ListItemWidget"), "(\"ListItemWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"ListItemWidget\")", "\"TypeDesc for base type '\" \"ListItemWidget\" \"' not found! Check the registration order?\"", sub_000000014141AB40, "TypeDesc for base type '" "ListItemWidget" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("ListItemWidget")[0] == '\0' || sub_00000001415A73B0((void*)"ListItemWidget"), "(\"ListItemWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"ListItemWidget\")", "TypeDesc for base type '" "ListItemWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "childFocusIndicatorPadding", 4, 2200, TYPE_OF("IntRectMargin"), 16, -1, -1 },
         { "standaloneFocusIndicatorPadding", 4, 2216, TYPE_OF("IntRectMargin"), 16, -1, -1 },
@@ -754,13 +754,13 @@ bool sub_0000000143EF6010(Object_143EF6010* pArg1, void* pArg2, unsigned char nA
     void* pLocal1 = pArg1->p840;
     pArg1->p848 = FindTile_140496060((Widget*)pLocal1, "ItemSprite");
 #line 323 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleItemListItem.cpp"
-    BC_ASSERT_MESSAGE(pArg1->p850, "m_activeItemNameText", sub_0000000140558430, "Chronicle List entry is missing item name text");
+    BC_ASSERT_TEXT(pArg1->p850, "m_activeItemNameText", "Chronicle List entry is missing item name text");
 #line 324 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleItemListItem.cpp"
-    BC_ASSERT_MESSAGE(pArg1->p840, "m_activeItemIconImageContainer", sub_00000001409395B0, "Chronicle List entry is missing item icon container");
+    BC_ASSERT_TEXT(pArg1->p840, "m_activeItemIconImageContainer", "Chronicle List entry is missing item icon container");
 #line 325 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleItemListItem.cpp"
-    BC_ASSERT_MESSAGE(pArg1->p848, "m_activeItemIconImage", sub_000000014040C4B0, "Chronicle List entry is missing item icon");
+    BC_ASSERT_TEXT(pArg1->p848, "m_activeItemIconImage", "Chronicle List entry is missing item icon");
 #line 329 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleItemListItem.cpp"
-    BC_ASSERT_MESSAGE((!nArg3 || pArg1->p858), "m_activeItemTimestampText", sub_0000000140558430, "Chronicle List entry is missing timestamp text");
+    BC_ASSERT_TEXT((!nArg3 || pArg1->p858), "m_activeItemTimestampText", "Chronicle List entry is missing timestamp text");
     return pArg1->p850 && pArg1->p840 && pArg1->p848 && (!nArg3 || pArg1->p858);
 }
 

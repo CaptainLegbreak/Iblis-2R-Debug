@@ -124,7 +124,7 @@ void sub_0000000143F0B340(Object_143EDE720_1* pArg1)
     void* size = sub_0000000140FAE950(pArg1, (void*)"AutomapSize");
     Object_14161BE80_1* fade = (Object_14161BE80_1*)sub_0000000140FAE950(pArg1, (void*)"AutomapFade");
 #line 30 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\GameplayOptionsPanel.cpp"
-    if (BC_VERIFY_MESSAGE(size && fade, "size && fade", sub_00000001415B3080, "Expected GameplayOptionsPanel to have CarouselWidget childs named AutomapSize and AutomapFade"))
+    if (BC_VERIFY(size && fade, "Expected GameplayOptionsPanel to have CarouselWidget childs named AutomapSize and AutomapFade"))
     {
         Object_143F0B340 tLocal1;
         Object_143F0B340* pLocal2 = &tLocal1;
@@ -151,7 +151,7 @@ void sub_0000000143F0B490(void* pArg1)
         void* pLocal1 = sub_000000014074ADB0(pArg1, (void*)"ShowParty");
         void* pLocal2 = sub_000000014074ADB0(pArg1, (void*)"ShowNames");
 #line 52 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\GameplayOptionsPanel.cpp"
-        if (BC_VERIFY_MESSAGE(pLocal1 && pLocal2, "showParty && showNames", sub_00000001415B3080, "Expected GameplayOptionsPanel to have ToggleButtonWidget childs named ShowParty and ShowNames"))
+        if (BC_VERIFY_TEXT(pLocal1 && pLocal2, "showParty && showNames", "Expected GameplayOptionsPanel to have ToggleButtonWidget childs named ShowParty and ShowNames"))
         {
             if (!sub_000000014074C0B0((Object_14074C0B0*)pLocal1))
             {
@@ -170,7 +170,7 @@ void sub_0000000143F0B490(void* pArg1)
     void* pLocal4 = sub_0000000140FAE950(pArg1, (void*)"ShowParty");
     void* pLocal5 = sub_0000000140FAE950(pArg1, (void*)"ShowNames");
 #line 71 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\GameplayOptionsPanel.cpp"
-    if (BC_VERIFY_MESSAGE(pLocal4 && pLocal5, "showParty && showNames", sub_0000000143013CC0, "Expected GameplayOptionsPanel to have CarouselWidget childs named ShowParty and ShowNames"))
+    if (BC_VERIFY_TEXT(pLocal4 && pLocal5, "showParty && showNames", "Expected GameplayOptionsPanel to have CarouselWidget childs named ShowParty and ShowNames"))
     {
         Object_143F0B490 tLocal7;
         void* pLocal6 = &tLocal7;
@@ -193,7 +193,7 @@ void sub_0000000143F0B700(void* pArg1)
     {
         void* fade = sub_0000000140FAE950(pArg1, (void*)"AutomapFade");
 #line 93 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\GameplayOptionsPanel.cpp"
-        if (BC_VERIFY_MESSAGE(fade, "fade", sub_0000000140743210, "Expected GameplayOptionsPanel to have a CarouselWidget child named AutomapFade"))
+        if (BC_VERIFY(fade, "Expected GameplayOptionsPanel to have a CarouselWidget child named AutomapFade"))
         {
             Object_143F0B700_1 tLocal2;
             Object_143F0B700_1* pLocal3 = &tLocal2;
@@ -216,7 +216,7 @@ void sub_0000000143F0B840(void* pArg1)
 {
     Object_14161BE80_1* carousel = (Object_14161BE80_1*)sub_0000000140FAE950(pArg1, (void*)"DefaultKeyBindings");
 #line 114 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\GameplayOptionsPanel.cpp"
-    if (BC_VERIFY_MESSAGE(carousel, "carousel", sub_0000000140366280, "Expected GameplayOptionsPanel to have CarouselWidget child named DefaultKeyBindings"))
+    if (BC_VERIFY(carousel, "Expected GameplayOptionsPanel to have CarouselWidget child named DefaultKeyBindings"))
     {
         if (sub_00000001404D53E0())
         {

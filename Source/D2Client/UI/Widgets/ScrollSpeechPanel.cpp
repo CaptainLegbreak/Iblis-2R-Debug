@@ -252,7 +252,7 @@ void sub_0000000143F8B320(ScrollSpeechPanel* pThis)
     void* pLocal1 = sub_0000000140FAE990(pThis, (void*)"ScrollController");
 #line 41 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ScrollSpeechPanel.cpp"
 #line 41 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ScrollSpeechPanel.cpp"
-    if (BC_VERIFY_MESSAGE(pLocal1, "controller", sub_00000001403A5B70, "No scroll controller widget declared in data") && BC_VERIFY_MESSAGE(pThis->p168, "m_scrollSpeechWidget", sub_00000001405581D0, "No scrolling speech widget declared in data"))
+    if (BC_VERIFY_TEXT(pLocal1, "controller", "No scroll controller widget declared in data") && BC_VERIFY_TEXT(pThis->p168, "m_scrollSpeechWidget", "No scrolling speech widget declared in data"))
     {
         void* pLocal2 = pThis->p168;
         sub_0000000141618520((Object_141618520*)pLocal2, pLocal1);

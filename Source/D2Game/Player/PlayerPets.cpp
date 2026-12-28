@@ -2008,7 +2008,7 @@ static void sub_0000000140D79BA0(void* pArg1, Object_140D79BA0* pArg2, int nArg3
                 BC_ASSERT_TEXT(pArg2->p10->n08 >= 0, "ptSet->ptPool->current >= 0");
             }
 #line 616 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-            BC_ASSERT_MESSAGE(pArg2->n08 >= 0, "ptSet->nCurrent >= 0", sub_00000001403B2FD0, "Too many pets removed from list!");
+            BC_ASSERT_TEXT(pArg2->n08 >= 0, "ptSet->nCurrent >= 0", "Too many pets removed from list!");
             break;
         }
         pLocal1 = (Object_140D79BA0_2*)pLocal2;
@@ -2060,7 +2060,7 @@ static bool sub_0000000140D79F70(void* pArg1, UNIT* pArg2, Object_140D79DD0* ptS
         }
     }
 #line 827 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-    BC_ASSERT_MESSAGE(((Object_140D79DD0_in79F70*)ptSet)->nMax, "ptSet->nMax", sub_00000001405581D0, "Attempt to add a pet when player shouldn't!");
+    BC_ASSERT_TEXT(((Object_140D79DD0_in79F70*)ptSet)->nMax, "ptSet->nMax", "Attempt to add a pet when player shouldn't!");
     sub_0000000140D79DD0(pArg1, pArg2, (Object_140D79DD0*)((Object_140D79DD0_in79F70*)ptSet));
     Object_140D79F70* pLocal1 = ((Object_140D79DD0_in79F70*)ptSet)->p00;
     if (pLocal1)

@@ -3,7 +3,9 @@
 // operator[]. Every instance has addresses of its own: give them with `// 0x<VA> instance:vector<T>::size` lines beside the type.
 #include "bc/assert.h"
 
+// bcErrorRecord::operator()<unsigned __int64, unsigned __int64>, for the asserts whose captures are written out
 bool sub_0000000140334FE0(bcErrorRecord*, const unsigned long long&, const unsigned long long&);   // 0x0000000140334FE0
+
 
 namespace blz
 {
@@ -23,7 +25,7 @@ struct vector
     const T& operator[](unsigned long long n) const
     {
 #line 459 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\vector.h"
-        BC_ASSERT_WITH(n < m_size, "n < m_size", "n", sub_0000000140334FE0, n, m_size);
+        BC_ASSERT(n < m_size, n, m_size);
         return m_data[n];
     }
 };

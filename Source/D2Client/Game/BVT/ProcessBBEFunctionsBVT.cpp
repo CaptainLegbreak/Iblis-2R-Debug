@@ -105,35 +105,35 @@ void sub_0000000140831E80()
 }
 
 // 0x00000001408329B0
-static bool sBBETest(unsigned char nArg1, int nArg2, void* pArg3, int nArg4, long long nArg5, unsigned char nArg6, void* pArg7, void* pArg8, int nArg9, int nArg10)
+static bool sBBETest(unsigned char nArg1, int nArg2, void* string, int expected, long long expectedMax, unsigned char nArg6, void* pArg7, void* pArg8, int nArg9, int nArg10)
 {
     int nLocal1 = 0;
     Object_1408329B0 tLocal2;
     sub_0000000140385710(&tLocal2);
     unsigned char nLocal4;
-    unsigned char nLocal3 = (unsigned char)sub_0000000140AE7FC0(nArg1, pArg3, &nLocal4, 0, &tLocal2, nArg2);
+    unsigned char nLocal3 = (unsigned char)sub_0000000140AE7FC0(nArg1, string, &nLocal4, 0, &tLocal2, nArg2);
 #line 29 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessBBEFunctionsBVT.cpp"
-    BC_ASSERT_WITH(nLocal3, "parseResult", "\"Failed to parse.\"", sub_00000001408360C0, "Failed to parse.", &pArg3);
+    BC_ASSERT_NAMED(nLocal3, "parseResult", "\"Failed to parse.\"\0string\0", "Failed to parse.", *(char const* const*)&string);
     if (!nLocal3)
     {
         unsigned char nLocal5 = 0;
         sub_00000001403871B0(&tLocal2);
         return *(bool*)&nLocal5;
     }
-    int nLocal6 = sub_0000000140AE80B0(nArg1, pArg7, pArg8, nArg9, nArg10, 0, &tLocal2, nArg2);
+    int evalResult = sub_0000000140AE80B0(nArg1, pArg7, pArg8, nArg9, nArg10, 0, &tLocal2, nArg2);
     if (nArg6)
     {
 #line 39 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessBBEFunctionsBVT.cpp"
-        BC_ASSERT_WITH(nLocal6 >= nArg4 && nLocal6 <= *(int*)&nArg5, "evalResult >= expected && evalResult <= expectedMax", "\"Failed to eval.\"\0string\0evalResult\0expected\0expectedMax", sub_0000000140835D60, "Failed to eval.", &pArg3, &nLocal6, &nArg4, &nArg5);
-        bool nLocal7 = nLocal6 >= nArg4 && nLocal6 <= *(int*)&nArg5;
+        BC_ASSERT_NAMED(evalResult >= expected && evalResult <= *(int*)&expectedMax, "evalResult >= expected && evalResult <= expectedMax", "\"Failed to eval.\"\0string\0evalResult\0expected\0expectedMax\0", "Failed to eval.", *(char const* const*)&string, *(int const*)&evalResult, *(int const*)&expected, *(int const*)&expectedMax);
+        bool nLocal7 = evalResult >= expected && evalResult <= *(int*)&expectedMax;
         sub_00000001403871B0(&tLocal2);
         return (bool)nLocal7;
     }
     else
     {
 #line 44 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessBBEFunctionsBVT.cpp"
-        BC_ASSERT_WITH(nLocal6 == nArg4, "evalResult == expected", "\"Failed to eval.\"\0parseType\0string\0evalResult\0expected", sub_0000000140835F30, "Failed to eval.", &nArg2, &pArg3, &nLocal6, &nArg4);
-        bool nLocal8 = nLocal6 == nArg4;
+        BC_ASSERT_WITH(evalResult == expected, "evalResult == expected", "\"Failed to eval.\"\0parseType\0string\0evalResult\0expected", sub_0000000140835F30, "Failed to eval.", &nArg2, &string, &evalResult, &expected);
+        bool nLocal8 = evalResult == expected;
         sub_00000001403871B0(&tLocal2);
         return (bool)nLocal8;
     }

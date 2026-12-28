@@ -1174,7 +1174,7 @@ bool sub_00000001407385D0(Object_1407385D0_1* pArg1, void* pArg2, Object_1407385
     }
     default:
 #line 317 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerCursorManager.cpp"
-        BC_ASSERT_MESSAGE(false, "false", sub_0000000140500B60, "Unknown CursorMode");
+        BC_ASSERT(false, "Unknown CursorMode");
         return false;
         return false;
     }

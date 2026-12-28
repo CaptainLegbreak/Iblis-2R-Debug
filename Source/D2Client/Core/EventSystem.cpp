@@ -986,7 +986,7 @@ void* sub_00000001403E7990(int nArg1, void* handler)
     tLocal8 = tLocal5;
     void* pLocal9 = sub_00000001403EB640((Object_1403EB640*)pLocal7, pLocal6, &tLocal8);
 #line 331 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
-    BC_ASSERT_MESSAGE(pLocal9 == sub_00000001403EE820((Object_1403EE820_1*)(&pLocal2->n28)), "i == manager.handlers.end()", sub_00000001403EA630, "EventSystem is attempting to register a duplicate id and handler.");
+    BC_ASSERT_TEXT(pLocal9 == sub_00000001403EE820((Object_1403EE820_1*)(&pLocal2->n28)), "i == manager.handlers.end()", "EventSystem is attempting to register a duplicate id and handler.");
     Object_1403E7990_4 tLocal10 = {};
     unsigned char nLocal11 = tLocal10.n00;
     unsigned char nLocal12 = nLocal11;
@@ -1307,7 +1307,7 @@ static int sub_00000001403E8A00(void* pArg1)
 {
     Object_1403E8A00* pLocal1 = (Object_1403E8A00*)sub_00000001403E8980();
 #line 105 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
-    BC_ASSERT_MESSAGE(pLocal1->p20, "manager.idleOpIdMask != 0", sub_00000001403EA500, "64 simultaneous idle ops ought to be enough for anybody!");
+    BC_ASSERT_TEXT(pLocal1->p20, "manager.idleOpIdMask != 0", "64 simultaneous idle ops ought to be enough for anybody!");
     int nLocal2;
     ((void(*)(void*, void*))sub_00000001403E7430)(&nLocal2, pLocal1->p20);
     pLocal1->p20 = (void*)((long long)pLocal1->p20 & ~((long long)((void*)1) << nLocal2));

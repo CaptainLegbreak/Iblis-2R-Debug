@@ -120,7 +120,7 @@ void sub_0000000143F53C10(MiniMenuButtonWidget* pThis)
     if (pThis->m_menu == 3 && !sub_0000000140369570())
     {
 #line 160 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\MiniMenuButtonWidget.cpp"
-        BC_ASSERT_MESSAGE(false, "false", sub_0000000140516440, "The party button should not be clickable in single player!");
+        BC_ASSERT(false, "The party button should not be clickable in single player!");
         return;
     }
     if (pThis->m_menu == 5 && sub_00000001404032B0(26))
@@ -173,7 +173,7 @@ void sub_0000000143F53C10(MiniMenuButtonWidget* pThis)
 void* sub_0000000143F53D90()
 {
 #line 48 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\MiniMenuButtonWidget.cpp"
-    BC_ASSERT_WITH(("ButtonWidget")[0] == '\0' || sub_00000001415A73B0((void*)"ButtonWidget"), "(\"ButtonWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"ButtonWidget\")", "\"TypeDesc for base type '\" \"ButtonWidget\" \"' not found! Check the registration order?\"", sub_0000000140743210, "TypeDesc for base type '" "ButtonWidget" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("ButtonWidget")[0] == '\0' || sub_00000001415A73B0((void*)"ButtonWidget"), "(\"ButtonWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"ButtonWidget\")", "TypeDesc for base type '" "ButtonWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "menu", 5, 2952, TYPE_OF("MiniMenuButtonMenu"), 4, -1, -1 },
         { "statusUpdateNormalFrame", TYPE_NONE(0), 3012, nullptr, 4, -1, -1 },

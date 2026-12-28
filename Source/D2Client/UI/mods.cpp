@@ -2744,7 +2744,7 @@ static bool sub_00000001408E59C0(void* pArg1, Object_1408E59C0* pArg2, int nArg3
 static bool sub_00000001408E7910(void* pArg1, Object_1408E7910* pArg2, int nArg3, int nArg4, int nArg5, unsigned char nArg6, void* pArg7, int nArg8)
 {
     void* pLocal1 = 0;
-    int nLocal2 = pArg2->n32;
+    int nDescFunc = pArg2->n32;
     int nLocal3 = pArg2->n33;
     unsigned short nLocal4 = pArg2->n38;
     unsigned char nLocal5 = UnitGetGameVersion((UNIT const*)pArg1);
@@ -2752,17 +2752,17 @@ static bool sub_00000001408E7910(void* pArg1, Object_1408E7910* pArg2, int nArg3
     {
     case 2:
     {
-        nLocal2 = 30;
+        nDescFunc = 30;
         break;
     }
     case 3:
     {
-        nLocal2 = 31;
+        nDescFunc = 31;
     }
     }
     if (nArg6)
     {
-        nLocal2 = pArg2->n3C;
+        nDescFunc = pArg2->n3C;
         nLocal3 = pArg2->n3D;
         nLocal4 = pArg2->n42;
         if (nArg3 >= 0)
@@ -2795,7 +2795,7 @@ static bool sub_00000001408E7910(void* pArg1, Object_1408E7910* pArg2, int nArg3
     char aLocal11[256] = "";
     unsigned char nLocal12;
     ((void(*)(void*, int, int, Object_1403353E0, unsigned char))sub_00000001408E5040)(aLocal11, nArg3, nArg4, Object_1403353E0(g_0000000145CB545E, (unsigned long long)Allocator_143E5C680(&nLocal12)), 1);
-    switch (nLocal2)
+    switch (nDescFunc)
     {
     case 1:
     case 6:
@@ -2804,7 +2804,7 @@ static bool sub_00000001408E7910(void* pArg1, Object_1408E7910* pArg2, int nArg3
         char aLocal13[256] = "";
         if (nArg3 > 0)
         {
-            if (nLocal2 == 12)
+            if (nDescFunc == 12)
             {
                 if (nArg3 > 1)
                 {
@@ -3304,12 +3304,12 @@ static bool sub_00000001408E7910(void* pArg1, Object_1408E7910* pArg2, int nArg3
     case 22:
     case 23:
 #line 998 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\mods.cpp"
-        BC_VERIFY_WITH(false, "false", "\"Tried to get a ranged mod string on an invalid DescFunc type %i\"", sub_0000000140529620, "Tried to get a ranged mod string on an invalid DescFunc type %i", &nLocal2);
+        BC_VERIFY(false, "Tried to get a ranged mod string on an invalid DescFunc type %i", nDescFunc);
         break;
     default:
         return false;
     }
-    switch (nLocal2)
+    switch (nDescFunc)
     {
     case 6:
     case 7:

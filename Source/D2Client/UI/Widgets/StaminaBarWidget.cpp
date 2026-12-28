@@ -70,7 +70,7 @@ extern char g_00000001489C78D0[];   // 0x00000001489C78D0
 void* sub_0000000143F51F90()
 {
 #line 20 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\StaminaBarWidget.cpp"
-    BC_ASSERT_WITH(("ProgressBarWidget")[0] == '\0' || sub_00000001415A73B0((void*)"ProgressBarWidget"), "(\"ProgressBarWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"ProgressBarWidget\")", "\"TypeDesc for base type '\" \"ProgressBarWidget\" \"' not found! Check the registration order?\"", sub_0000000140366280, "TypeDesc for base type '" "ProgressBarWidget" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("ProgressBarWidget")[0] == '\0' || sub_00000001415A73B0((void*)"ProgressBarWidget"), "(\"ProgressBarWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"ProgressBarWidget\")", "TypeDesc for base type '" "ProgressBarWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "maxSmoothingSeconds", TYPE_NONE(2), 344, nullptr, 4, -1, -1 },
         { "jumpSmoothingSeconds", TYPE_NONE(2), 348, nullptr, 4, -1, -1 },

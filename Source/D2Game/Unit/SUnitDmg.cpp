@@ -3171,7 +3171,7 @@ static int sub_0000000140C263D0(D2DamageInfoStrc* pArg1, D2DamageStatTableStrc* 
         }
     }
 #line 1452 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
-    BC_ASSERT_MESSAGE(nMasteryPct == basePierceStat + sumOfMods, "nMasteryPct == basePierceStat + sumOfMods", sub_0000000140C2CEA0, "Base Pierce Stat plus the sum of Pierce Stat modifers does not equal the attacker's current Pierce Stat.");
+    BC_ASSERT(nMasteryPct == basePierceStat + sumOfMods, "Base Pierce Stat plus the sum of Pierce Stat modifers does not equal the attacker's current Pierce Stat.");
     nArg3 -= basePierceStat + nLocal4;
     int nLocal9 = nArg3;
     sub_0000000140C2DFF0(&tLocal3);

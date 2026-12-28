@@ -3243,7 +3243,7 @@ void sub_0000000140552B90(UNIT* item, unsigned char nArg2)
     if (pLocal1)
     {
 #line 1808 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFY_MESSAGE(item, "item", sub_00000001403A5B70, "An item must be given to pick up from a grid"))
+        if (BC_VERIFY(item, "An item must be given to pick up from a grid"))
         {
             if (!nArg2 || nArg2 == 2)
             {
@@ -3262,7 +3262,7 @@ void sub_0000000140552C60(void* pArg1, unsigned char nArg2, Object_140552C60_1* 
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
 #line 1826 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-    if (pLocal1 && BC_VERIFY_MESSAGE(pArg1, "item", sub_00000001405581D0, "An item must be given to insert into a grid"))
+    if (pLocal1 && BC_VERIFY_TEXT(pArg1, "item", "An item must be given to insert into a grid"))
     {
         void* pLocal2 = ((void*(*)(UNIT*, void*, int))UnitGetInventoryEx)((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x724);
         ((bool(*)(UNIT*, D2InventoryStrc*, UNIT*, Object_140552C60_2))ClientTradeInsertItem)((UNIT*)pLocal1, (D2InventoryStrc*)pLocal2, (UNIT*)pArg1, By_52C60::sub_0000000140A6A120(nArg2, Object_140552C60{ (unsigned short)pArg3->n00, (unsigned short)pArg3->n04 }));
@@ -3282,12 +3282,12 @@ void sub_0000000140552D90(unsigned char nArg1, void* pArg2, void* pArg3, Object_
     {
         void* pLocal2 = ((void*(*)(UNIT*, void*, int))UnitGetInventoryEx)((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x734);
 #line 1846 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFY_MESSAGE(pArg3, "targetItem", sub_0000000140558560, "A target item must be given to swap a grid item"))
+        if (BC_VERIFY_TEXT(pArg3, "targetItem", "A target item must be given to swap a grid item"))
         {
             sub_0000000140A6B520(pLocal2, (UNIT*)pArg3);
         }
 #line 1850 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFY_MESSAGE(pArg2, "sourceItem", sub_0000000140558560, "A source item must be given to swap a grid item"))
+        if (BC_VERIFY_TEXT(pArg2, "sourceItem", "A source item must be given to swap a grid item"))
         {
             ((bool(*)(UNIT*, D2InventoryStrc*, UNIT*, Object_140552D90_2))ClientTradeInsertItem)((UNIT*)pLocal1, (D2InventoryStrc*)pLocal2, (UNIT*)pArg2, By_52D90::sub_0000000140A6A120(nArg1, Object_140552D90{ (unsigned short)pArg4->n00, (unsigned short)pArg4->n04 }));
         }
@@ -3305,7 +3305,7 @@ void sub_0000000140552EF0(UNIT* item)
     if (pLocal1)
     {
 #line 1866 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFY_MESSAGE(item, "item", sub_00000001403A5B70, "An item must be given to pick up from a slot"))
+        if (BC_VERIFY(item, "An item must be given to pick up from a slot"))
         {
             void* pLocal2 = UnitGetInventoryEx(pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x74C);
             sub_0000000140A6B520(pLocal2, item);
@@ -3321,7 +3321,7 @@ void sub_0000000140552F90(UNIT* item, int nArg2)
     if (pLocal1)
     {
 #line 1879 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFY_MESSAGE(item, "item", sub_00000001405581D0, "An item must be given to insert into a slot"))
+        if (BC_VERIFY(item, "An item must be given to insert into a slot"))
         {
             D2InventoryStrc* pLocal2 = (D2InventoryStrc*)UnitGetInventoryEx(pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x759);
             Object_140A6A060 tLocal3;
@@ -3339,12 +3339,12 @@ void sub_0000000140553070(void* pArg1, void* pArg2, int nArg3)
     {
         void* pLocal2 = ((void*(*)(UNIT*, void*, int))UnitGetInventoryEx)((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x764);
 #line 1894 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFY_MESSAGE(pArg2, "targetItem", sub_0000000140558560, "A target item must be given to swap a slot item"))
+        if (BC_VERIFY_TEXT(pArg2, "targetItem", "A target item must be given to swap a slot item"))
         {
             sub_0000000140A6B520(pLocal2, (UNIT*)pArg2);
         }
 #line 1898 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFY_MESSAGE(pArg1, "sourceItem", sub_0000000140558560, "A source item must be given to swap a slot item"))
+        if (BC_VERIFY_TEXT(pArg1, "sourceItem", "A source item must be given to swap a slot item"))
         {
             Object_140553070_1 tLocal3;
             ((bool(*)(UNIT*, D2InventoryStrc*, UNIT*, Object_140553070))ClientTradeInsertItem)((UNIT*)pLocal1, (D2InventoryStrc*)pLocal2, (UNIT*)pArg1, *(Object_140553070*)((void*(*)(Object_140A6A060*, int))sub_0000000140A6A060)((Object_140A6A060*)(&tLocal3), nArg3));
@@ -3407,7 +3407,7 @@ void sub_0000000140553430(UNIT* item)
     if (pLocal1)
     {
 #line 1914 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFY_MESSAGE(item, "item", sub_0000000140558430, "An item must be given to pick up from the belt"))
+        if (BC_VERIFY(item, "An item must be given to pick up from the belt"))
         {
             void* pLocal2 = UnitGetInventoryEx(pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x77C);
             sub_0000000140A6B520(pLocal2, item);
@@ -3421,7 +3421,7 @@ void sub_00000001405534D0(void* pArg1, int nArg2)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
 #line 1927 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-    if (pLocal1 && BC_VERIFY_MESSAGE(pArg1, "item", sub_0000000140558300, "An item must be given to insert into the belt"))
+    if (pLocal1 && BC_VERIFY_TEXT(pArg1, "item", "An item must be given to insert into the belt"))
     {
         void* pLocal2 = ((void*(*)(UNIT*, void*, int))UnitGetInventoryEx)((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x789);
         Object_1405534D0_1 tLocal3;
@@ -3438,12 +3438,12 @@ void sub_00000001405535C0(void* pArg1, void* pArg2, int nArg3)
     {
         void* pLocal2 = UnitGetInventoryEx((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x794);
 #line 1942 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFY_MESSAGE(pArg2, "targetItem", sub_0000000140558560, "A target item must be given to swap a belt item"))
+        if (BC_VERIFY_TEXT(pArg2, "targetItem", "A target item must be given to swap a belt item"))
         {
             sub_0000000140A6B520(pLocal2, (UNIT*)pArg2);
         }
 #line 1946 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFY_MESSAGE(pArg1, "sourceItem", sub_0000000140558560, "A source item must be given to swap a belt item"))
+        if (BC_VERIFY_TEXT(pArg1, "sourceItem", "A source item must be given to swap a belt item"))
         {
             INVENTORY_PlaceItemInBeltSlot(pLocal2, (UNIT*)pArg1, nArg3);
             UNITS_ChangeAnimMode((UNIT*)pArg1, 2);
@@ -3459,7 +3459,7 @@ void sub_00000001405535C0(void* pArg1, void* pArg2, int nArg3)
 void sub_00000001405536D0(void* pArg1, void* pArg2)
 {
 #line 1961 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-    if (BC_VERIFY_MESSAGE(pArg2, "item", sub_000000014040C4B0, "An item must be given to move to the hand"))
+    if (BC_VERIFY_TEXT(pArg2, "item", "An item must be given to move to the hand"))
     {
         Inventory_SetContainer((D2InventoryStrc*)pArg1, (UNIT*)pArg2);
         CURSOR_SetCursorItemState((UNIT*)INVENTORYGetHandItem((D2InventoryStrc*)pArg1));

@@ -1439,7 +1439,7 @@ int sub_0000000140DE19B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         UnitVector tUnits;
         sub_000000014048D700(&tUnits, (void*)(long long)nMaxCasts);
 #line 1822 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
-        BC_ASSERT_WITH(nMaxCasts <= nStartingSize, "nMaxCasts <= nStartingSize", "\"sWarStartHealthLink. Max casts is greater than the starting size for the embedded vector. Contant an engineer to increase the starting size so memory remains on the stack.\"", sub_0000000140DE9FB0, "sWarStartHealthLink. Max casts is greater than the starting size for the embedded vector. Contant an engineer to increase the starting size so memory remains on the stack.", nSkillId, nStartingSize, nMaxCasts);
+        BC_ASSERT_NAMED(nMaxCasts <= nStartingSize, "nMaxCasts <= nStartingSize", "\"sWarStartHealthLink. Max casts is greater than the starting size for the embedded vector. Contant an engineer to increase the starting size so memory remains on the stack.\"\0nSkill\0nStartingSize\0nMaxCasts\0", "sWarStartHealthLink. Max casts is greater than the starting size for the embedded vector. Contant an engineer to increase the starting size so memory remains on the stack.", nSkillId, nStartingSize, nMaxCasts);
         for (unsigned short i = 0; i < nCasts; ++i)
         {
             int nType = STATLIST_GetStatValue(ptGame->gameVersion, (D2StatListStrc*)hStatList, 353, i);

@@ -2191,7 +2191,7 @@ void sub_0000000143F00E40(Object_143F00E40* pArg1)
 void* sub_0000000143F01390()
 {
 #line 31 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VideoOptionsPanel.cpp"
-    BC_ASSERT_WITH(("OptionsPanel")[0] == '\0' || sub_00000001415A73B0((void*)"OptionsPanel"), "(\"OptionsPanel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"OptionsPanel\")", "\"TypeDesc for base type '\" \"OptionsPanel\" \"' not found! Check the registration order?\"", sub_0000000140743210, "TypeDesc for base type '" "OptionsPanel" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("OptionsPanel")[0] == '\0' || sub_00000001415A73B0((void*)"OptionsPanel"), "(\"OptionsPanel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"OptionsPanel\")", "TypeDesc for base type '" "OptionsPanel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "vramUsageBarTintColor", 4, 424, TYPE_OF("Color"), 16, -1, -1 },
         { "vramUsageBarDefaultTintColor", 4, 440, TYPE_OF("Color"), 16, -1, -1 },

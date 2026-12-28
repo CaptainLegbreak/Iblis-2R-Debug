@@ -868,7 +868,7 @@ unsigned short MonsterGetTreasureClassIndex(D2GameStrc* ptGame, UNIT* hUnit, int
             return ptMonsterStats->atTreasure[nDifficulty].awTreasure[0];
     }
 #line 451 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    BC_ASSERT_MESSAGE(false, "false", sub_0000000140A111A0, "MonsterGetTreasureClassIndex: This should be unreachable!");
+    BC_ASSERT(false, "MonsterGetTreasureClassIndex: This should be unreachable!");
     return 0;
 }
 
@@ -883,7 +883,7 @@ void MONSTERMODE_TryDropTreasure(D2GameStrc* pArg1, D2ModeChangeStrc* pArg2, int
         return;
     }
 #line 544 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    BC_ASSERT_MESSAGE(UnitGetClassEx((UNIT*)hUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp", 544) != 344, "UnitGetClassEx(hUnit, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Monster\\\\MonsterMode.cpp\", 544u) != MONSTERCLASS_BONEWALL", sub_00000001403AE420, "A bone wall died and didn't have the UNIT_MASK_SPAWNNOITEM bit set!");
+    BC_ASSERT_TEXT(UnitGetClassEx((UNIT*)hUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp", 544) != 344, "UnitGetClassEx(hUnit, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Monster\\\\MonsterMode.cpp\", 544u) != MONSTERCLASS_BONEWALL", "A bone wall died and didn't have the UNIT_MASK_SPAWNNOITEM bit set!");
     int nLocal2 = UnitGetGameY((UNIT*)hUnit);
     int nLocal3 = UnitGetGameX((UNIT*)hUnit);
     void* pLocal4 = UnitGetRoom((UNIT*)hUnit);

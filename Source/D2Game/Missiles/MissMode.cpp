@@ -4496,7 +4496,7 @@ int sub_0000000140C3BB80(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
         {
             MISSMODE_SrvDmgHitHandler(pArg1, pLocal6, pArg3, 1);
 #line 4079 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-            BC_ASSERT_MESSAGE(tLocal4.n20 == 563, "tMissile.eClass == MISSILE_ROYALSTRIKEMETEOR", sub_0000000140C4D880, "Seems we have another missile class (%i) that is using this hit function to try to create and immediately kill a missile. Any follow up missiles this creates shouldn't reference the missile to be removed as the source.");
+            BC_ASSERT_TEXT(tLocal4.n20 == 563, "tMissile.eClass == MISSILE_ROYALSTRIKEMETEOR", "Seems we have another missile class (%i) that is using this hit function to try to create and immediately kill a missile. Any follow up missiles this creates shouldn't reference the missile to be removed as the source.");
             GameFreeUnit(pArg1, pLocal6);
         }
     }

@@ -337,7 +337,7 @@ int sub_0000000143F21290(LootFilterRuleDetailsRecyclingList* pThis)
 void* sub_0000000143F212F0()
 {
 #line 22 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsRecyclingList.cpp"
-    BC_ASSERT_WITH(("RecyclingListWidget")[0] == '\0' || sub_00000001415A73B0((void*)"RecyclingListWidget"), "(\"RecyclingListWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"RecyclingListWidget\")", "\"TypeDesc for base type '\" \"RecyclingListWidget\" \"' not found! Check the registration order?\"", sub_0000000140727580, "TypeDesc for base type '" "RecyclingListWidget" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("RecyclingListWidget")[0] == '\0' || sub_00000001415A73B0((void*)"RecyclingListWidget"), "(\"RecyclingListWidget\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"RecyclingListWidget\")", "TypeDesc for base type '" "RecyclingListWidget" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "horizontalItemPadding", TYPE_NONE(0), 780, nullptr, 4, -1, -1 },
         { "numItemColumns", TYPE_NONE(0), 784, nullptr, 4, -1, -1 },
@@ -370,7 +370,7 @@ int sub_0000000143F21700(LootFilterRuleDetailsRecyclingList* pThis, void* pArg2)
 void* sub_0000000143F217B0(LootFilterRuleDetailsRecyclingList* pThis, Object_143F217B0_6* pArg2, int nArg3)
 {
 #line 81 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsRecyclingList.cpp"
-    BC_ASSERT_MESSAGE(GetGeneratedItemCount(pThis) > 0 && nArg3 > 0 && nArg3 < GetGeneratedItemCount(pThis), "GetGeneratedItemCount() > 0 && index > 0 && index < GetGeneratedItemCount()", sub_00000001409F1900, "Index out of bounds");
+    BC_ASSERT_TEXT(GetGeneratedItemCount(pThis) > 0 && nArg3 > 0 && nArg3 < GetGeneratedItemCount(pThis), "GetGeneratedItemCount() > 0 && index > 0 && index < GetGeneratedItemCount()", "Index out of bounds");
     void* pLocal2;
     if (pThis->p300)
     {

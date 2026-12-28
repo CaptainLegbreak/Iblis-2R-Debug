@@ -572,7 +572,7 @@ void sub_000000014082F320(void* pArg1)
 {
     void* pLocal1 = UISystem::GetPanel("JoinGamePanel");
 #line 208 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    BC_ASSERT_MESSAGE(pLocal1 && sub_000000014038FF10((Object_14038FF10*)pLocal1), "createGamePanel && createGamePanel->GetVisible()", sub_000000014048B790, "JoinGamePanel does not exist");
+    BC_ASSERT_TEXT(pLocal1 && sub_000000014038FF10((Object_14038FF10*)pLocal1), "createGamePanel && createGamePanel->GetVisible()", "JoinGamePanel does not exist");
     unsigned char nLocal3;
     void* pLocal2 = sub_0000000140335370(&nLocal3);
     void* pLocal4 = &GetGlobalInitParams().bvtgamename;
@@ -598,7 +598,7 @@ void sub_000000014082F510(void* pArg1)
         void* pLocal1 = UISystem::GetPanel("MainMenuPanel");
         Object_14038FF10* pLocal2 = (Object_14038FF10*)sub_00000001406A2C30(pLocal1, (void*)"SecondaryContextButton");
 #line 102 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-        BC_ASSERT_MESSAGE(pLocal2 && sub_000000014038FF10(pLocal2), "lobbyButton && lobbyButton->GetVisible()", sub_00000001406990C0, "Lobby button does not exist");
+        BC_ASSERT_TEXT(pLocal2 && sub_000000014038FF10(pLocal2), "lobbyButton && lobbyButton->GetVisible()", "Lobby button does not exist");
         pLocal2->Slot24();
         return;
     }
@@ -627,7 +627,7 @@ void sub_000000014082F850(void* pArg1)
     {
         void* pLocal1 = UISystem::GetPanel("CreateGamePanel");
 #line 135 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-        BC_ASSERT_MESSAGE(pLocal1 && sub_000000014038FF10((Object_14038FF10*)pLocal1), "createGamePanel && createGamePanel->GetVisible()", sub_000000014037A990, "CreateGamePanel does not exist");
+        BC_ASSERT_TEXT(pLocal1 && sub_000000014038FF10((Object_14038FF10*)pLocal1), "createGamePanel && createGamePanel->GetVisible()", "CreateGamePanel does not exist");
         void* pLocal2 = sub_000000014082CE60(pLocal1, (void*)"GameNameInput");
         Object_14082F850 tLocal4;
         void* pLocal3 = sub_0000000140829230(&tLocal4);
@@ -645,7 +645,7 @@ void sub_000000014082F9A0(void* pArg1)
 {
     Object_14038FF10* pLocal1 = (Object_14038FF10*)UISystem::GetPanel("LobbyBackgroundPanel");
 #line 204 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    BC_ASSERT_MESSAGE(pLocal1 && sub_000000014038FF10(pLocal1), "lobbyBackgroundPanel && lobbyBackgroundPanel->GetVisible()", sub_000000014082B430, "We are not on the lobby screen when we expected to be");
+    BC_ASSERT_TEXT(pLocal1 && sub_000000014038FF10(pLocal1), "lobbyBackgroundPanel && lobbyBackgroundPanel->GetVisible()", "We are not on the lobby screen when we expected to be");
 }
 
 // 0x000000014082FB20
@@ -667,14 +667,14 @@ void sub_000000014082FCB0(void* pArg1)
     {
         void* pLocal1 = UISystem::GetPanel("LobbyBackgroundPanel");
 #line 118 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-        BC_ASSERT_MESSAGE(pLocal1 && sub_000000014038FF10((Object_14038FF10*)pLocal1), "lobbyBackgroundPanel && lobbyBackgroundPanel->GetVisible()", sub_000000014082B430, "We are not on the lobby screen when we expected to be");
+        BC_ASSERT_TEXT(pLocal1 && sub_000000014038FF10((Object_14038FF10*)pLocal1), "lobbyBackgroundPanel && lobbyBackgroundPanel->GetVisible()", "We are not on the lobby screen when we expected to be");
         void* pLocal2 = sub_00000001406B5E40(pLocal1, (void*)"LobbyTabs");
         sub_00000001415EB2B0((Object_1415EC9C0*)pLocal2, 0, 0);
         return;
     }
     void* pLocal3 = UISystem::GetPanel("PlayPanel");
 #line 126 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    BC_ASSERT_MESSAGE(pLocal3 && sub_000000014038FF10((Object_14038FF10*)pLocal3), "playPanel && playPanel->GetVisible()", sub_000000014040C4B0, "PlayPanel doesn't exist or isn't visible.");
+    BC_ASSERT_TEXT(pLocal3 && sub_000000014038FF10((Object_14038FF10*)pLocal3), "playPanel && playPanel->GetVisible()", "PlayPanel doesn't exist or isn't visible.");
     void* pLocal4 = sub_00000001406A2C30(pLocal3, (void*)"SoloPlay");
     ((Interface_14082FCB0*)pLocal4)->vf24();
 }
@@ -694,7 +694,7 @@ void sub_0000000140830080(void* pArg1)
     void* pLocal1 = UISystem::GetPanel("MainMenuPanel");
     Object_14038FF10* pLocal2 = (Object_14038FF10*)sub_00000001406A2C30(pLocal1, (void*)"SecondaryContextButton");
 #line 198 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    BC_ASSERT_MESSAGE(pLocal2 && sub_000000014038FF10(pLocal2), "lobbyButton && lobbyButton->GetVisible()", sub_00000001406990C0, "Lobby button does not exist");
+    BC_ASSERT_TEXT(pLocal2 && sub_000000014038FF10(pLocal2), "lobbyButton && lobbyButton->GetVisible()", "Lobby button does not exist");
     pLocal2->Slot24();
 }
 

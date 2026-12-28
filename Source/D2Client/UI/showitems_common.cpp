@@ -229,7 +229,7 @@ bool sub_00000001406BD0A0(void* pArg1, Object_1406BD0A0_1* pArg2, Object_1406BD0
         tLocal18.f04 = 0.0f;
         pLocal19 = (void*)sub_000000014040F3F0((char*)sub_000000014107FCD0());
 #line 140 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\showitems_common.cpp"
-        if (BC_VERIFY_MESSAGE(pLocal19, "unitTransLayer", sub_000000014040C4B0, "No unit translation layer found for unit."))
+        if (BC_VERIFY_TEXT(pLocal19, "unitTransLayer", "No unit translation layer found for unit."))
         {
             if (sub_000000014113BD50(pLocal19, pArg1, &tLocal18, nArg6))
             {

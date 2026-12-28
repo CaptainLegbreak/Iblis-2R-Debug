@@ -782,7 +782,7 @@ void sub_0000000143FABFC0(Object_143FACA80* pArg1, unsigned char nArg2)
         return;
     }
 #line 263 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterViewModel.cpp"
-    BC_ASSERT_MESSAGE(false, "false", sub_00000001403AE7B0, "Tried to open edit rule panel when tthere is no active loot filter profile");
+    BC_ASSERT(false, "Tried to open edit rule panel when tthere is no active loot filter profile");
 }
 
 // 0x0000000143FAC1D0
@@ -1003,7 +1003,7 @@ unsigned char sub_0000000143FAD9B0(Fn_143FAD9B0 pArg1, void* pArg2, void* pArg3)
     if (pArg1(pArg2, pArg3))
     {
 #line 67 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\sort.h"
-        BC_ASSERT_MESSAGE(!pArg1(pArg3, pArg2), "!comp(y, x)", sub_00000001403B2FD0, "Not a valid strict weak ordering");
+        BC_ASSERT_TEXT(!pArg1(pArg3, pArg2), "!comp(y, x)", "Not a valid strict weak ordering");
         return 1;
     }
     return 0;

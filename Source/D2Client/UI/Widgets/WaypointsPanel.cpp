@@ -703,7 +703,7 @@ void sub_000000014069F9E0(WaypointsPanel* pThis)
     g_0000000149E89BA0 = -1;
     pThis->p170 = sub_00000001406A2CF0(pThis, (void*)"Tabs");
 #line 128 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\WaypointsPanel.cpp"
-    if (BC_VERIFY_MESSAGE(pThis->p170, "m_tabBar", sub_000000014046CA40, "No tabs specified for waypoints panel"))
+    if (BC_VERIFY_TEXT(pThis->p170, "m_tabBar", "No tabs specified for waypoints panel"))
     {
         int nLocal1 = 0;
         for (; nLocal1 < sub_00000001406A3DD0((Object_1406A3DD0*)pThis->p170); ++nLocal1)
@@ -716,7 +716,7 @@ void sub_000000014069F9E0(WaypointsPanel* pThis)
     }
     void* pLocal4 = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"Templates");
 #line 140 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\WaypointsPanel.cpp"
-    if (BC_VERIFY_MESSAGE(pLocal4, "templates", sub_0000000140341060, "Missing waypoints button templates"))
+    if (BC_VERIFY_TEXT(pLocal4, "templates", "Missing waypoints button templates"))
     {
         ((Interface_14069F9E0*)pLocal4)->vf9(0);
         ((Interface_14069F9E0*)pLocal4)->vf10(0);
@@ -844,7 +844,7 @@ void sub_00000001406A0100(WaypointsPanel* pThis)
 void* sub_00000001406A0270()
 {
 #line 106 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\WaypointsPanel.cpp"
-    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "buttonOffset", TYPE_NONE(0), 376, nullptr, 4, -1, -1 },
         { "selectableFontColor", 4, 396, TYPE_OF("D2WinFontColor"), 16, -1, -1 },
@@ -916,7 +916,7 @@ void sub_00000001406A07B0(WaypointsPanel* pThis, Object_1406A07B0* pArg2)
         break;
     default:
 #line 317 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\WaypointsPanel.cpp"
-        BC_ASSERT_MESSAGE(false, "false", sub_00000001406A2A40, "Unknown Waypoints message");
+        BC_ASSERT(false, "Unknown Waypoints message");
     }
 }
 
@@ -1091,7 +1091,7 @@ void sub_00000001406A12C0(WaypointsPanel* pThis)
                     sub_00000001415DAAE0((Object_1415DAAE0*)pLocal8);
                     sub_00000001415DAC90((Object_1415DAC90*)pLocal8);
 #line 403 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\WaypointsPanel.cpp"
-                    if (BC_VERIFY_MESSAGE(!pLocal3, "!currentLevelButton", sub_000000014034D0B0, "Found more than one button for the current level."))
+                    if (BC_VERIFY_TEXT(!pLocal3, "!currentLevelButton", "Found more than one button for the current level."))
                     {
                         pLocal3 = pLocal8;
                     }

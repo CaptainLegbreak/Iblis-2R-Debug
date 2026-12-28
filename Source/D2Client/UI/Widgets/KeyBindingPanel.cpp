@@ -446,7 +446,7 @@ void sub_0000000143F5CF80(KeyBindingPanel* pThis)
 {
     pThis->m_bindingsList = sub_00000001408AEB40(pThis, (void*)"BindingsList");
 #line 208 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\KeyBindingPanel.cpp"
-    BC_ASSERT_MESSAGE(pThis->m_bindingsList, "m_bindingsList", sub_0000000140558430, "KeyBindingPanel must have a child BindingsList");
+    BC_ASSERT_TEXT(pThis->m_bindingsList, "m_bindingsList", "KeyBindingPanel must have a child BindingsList");
     pThis->p1A0 = sub_00000001406994F0(pThis, (void*)"ErrorMessage");
     if (pThis->p1A0)
     {
@@ -824,7 +824,7 @@ L_3F5E915:;
 void* sub_0000000143F5E9A0()
 {
 #line 26 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\KeyBindingPanel.cpp"
-    BC_ASSERT_WITH(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "\"TypeDesc for base type '\" \"Panel\" \"' not found! Check the registration order?\"", D2_ReportAssertMessage, "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
+    BC_ASSERT_TEXT(("Panel")[0] == '\0' || sub_00000001415A73B0((void*)"Panel"), "(\"Panel\")[0] == '\\0' || TypeDesc::GetTypeDesc(\"Panel\")", "TypeDesc for base type '" "Panel" "' not found! Check the registration order?");
     static TypeField s_aFields[] = {
         { "primaryChangedSound", 5, 360, TYPE_OF("ESOUND"), 4, -1, -1 },
         { "startBindingKeySound", 5, 364, TYPE_OF("ESOUND"), 4, -1, -1 },
@@ -1008,7 +1008,7 @@ void sub_0000000143F60440(Object_143F60440_2* pArg1, Object_143F60440* pArg2)
         sub_00000001415B0C20((Object_1415B0C20*)pLocal1, sub_00000001408DC000(pLocal1) * (pArg1->p10->n00 + pArg1->p00->n00));
         void* bindingItem = sub_0000000143F5FDD0(pLocal1, (void*)"Binding");
 #line 235 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\KeyBindingPanel.cpp"
-        BC_ASSERT_MESSAGE(bindingItem, "bindingItem", sub_00000001409395B0, "The BindingsList template must have a Binding child");
+        BC_ASSERT(bindingItem, "The BindingsList template must have a Binding child");
         sub_0000000143F611B0((Object_143F611B0*)bindingItem, pArg1->p08, pArg1->p10->n00, pArg2->n00);
         ++pArg1->p10->n00;
     }

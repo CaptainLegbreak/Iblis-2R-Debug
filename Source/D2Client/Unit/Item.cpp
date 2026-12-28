@@ -1508,7 +1508,7 @@ void ITEM_HandleItemOnGround(Object_14064B9D0* pArg1)
         }
         case 0:
 #line 1084 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-            BC_ASSERT_MESSAGE(false, "0", sub_00000001404DBE90, "[UnitItemPlaceItemGroundEx] This should never happen!\n");
+            BC_ASSERT_TEXT(false, "0", "[UnitItemPlaceItemGroundEx] This should never happen!\n");
             exit(-1);
         }
         CUNIT_RemoveClientSideUnit(pArg1->n04, 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x43F);
@@ -2177,7 +2177,7 @@ void ITEM_HandleAutoUnequip(Object_14064DB60* pArg1)
         else
         {
 #line 2785 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-            BC_VERIFY_MESSAGE(false, "0", sub_00000001406565B0, "Unable to insert item in grid");
+            BC_VERIFY_TEXT(false, "0", "Unable to insert item in grid");
         }
         sub_0000000140652560(pLocal4, 1);
         sub_0000000140652D30(pLocal4, 0);
@@ -2506,7 +2506,7 @@ void* ITEM_HandleBodyGridSwap(Object_14064E8E0* pArg1)
                         sub_0000000140650D80();
                         DebugTrace("Unable to insert item in belt at %d in %s.  Quitting game", 0xC5F, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp");
 #line 3170 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-                        BC_ASSERT_MESSAGE(false, "0", sub_0000000140558300, "Unable to insert item in belt.  Quitting game");
+                        BC_ASSERT_TEXT(false, "0", "Unable to insert item in belt.  Quitting game");
                         exit(-1);
                     }
                     if (sub_0000000140A4A520(pLocal1, pLocal5))
@@ -2517,7 +2517,7 @@ void* ITEM_HandleBodyGridSwap(Object_14064E8E0* pArg1)
                 else
                 {
 #line 3179 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-                    BC_ASSERT_MESSAGE(false, "0", sub_0000000140608A10, "[RECREATE ITEM BELT] Could not add to inventory!");
+                    BC_ASSERT_TEXT(false, "0", "[RECREATE ITEM BELT] Could not add to inventory!");
                     exit(-1);
                 }
                 if (ITEMS_CheckIfFlagIsSet(tLocal4.n0C, 0x400))

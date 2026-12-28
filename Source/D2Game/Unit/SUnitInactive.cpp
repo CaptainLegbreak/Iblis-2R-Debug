@@ -586,7 +586,6 @@ struct Object_140D86140
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 
 
-bool sub_0000000140546570(bcErrorRecord*, char (&)[256]);   // 0x0000000140546570
 // iblis: differs the caller's types
 
 static void SUNITINACTIVE_RestoreInactiveMonsters(D2GameStrc* ptGame, ROOM* hRoom);
@@ -1173,7 +1172,7 @@ static void SUNITINACTIVE_CompressInactiveMonster(D2GameStrc* ptGame, D2UnitStrc
 #line 1447 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
         ((char*)csprintf(szTemp, "error trying to save monster class %d to inactive list", UnitGetClassEx(hUnit, __FILE__, __LINE__)));
 #line 1448 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
-        BC_ASSERT_WITH(0, "0", "szTemp", sub_0000000140546570, szTemp);
+        BC_ASSERT_NAMED(0, "0", "szTemp\0", (const char (&)[256])szTemp);
         exit(-1);
     }
     ptInactive->nGameFrame = ptGame->nFrame;
@@ -1459,7 +1458,7 @@ static UNIT* SUNITINACTIVE_RestoreItem(D2GameStrc* ptGame, UNIT* hUnit, D2Inacti
             if (!hSocketed)
             {
 #line 283 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
-                BC_VERIFY_MESSAGE(0, "0", sub_0000000140D85B10, "Unable to create item");
+                BC_VERIFY(0, "Unable to create item");
                 return nullptr;
             }
             pData += nUsed;

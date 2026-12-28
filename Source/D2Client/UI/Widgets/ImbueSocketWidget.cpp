@@ -195,7 +195,7 @@ bool sub_00000001408939F0(void* pArg1);
 bool sub_0000000140892B50(ImbueSocketWidget* pThis, void* pArg2)
 {
 #line 64 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ImbueSocketWidget.cpp"
-    BC_ASSERT_MESSAGE(((Object_140892B50*)pThis)->Slot25(pArg2), "GetItem(elementIndex)", sub_000000014034D340, "Can only pick up an imbue item if it has already been inserted into the socket.");
+    BC_ASSERT_TEXT(((Object_140892B50*)pThis)->Slot25(pArg2), "GetItem(elementIndex)", "Can only pick up an imbue item if it has already been inserted into the socket.");
     return sub_00000001406984E0(InventoryItemManager::GetItemInCursor());
 }
 
@@ -203,7 +203,7 @@ bool sub_0000000140892B50(ImbueSocketWidget* pThis, void* pArg2)
 void sub_0000000140892BD0(ImbueSocketWidget* pThis, void* pArg2, unsigned char nArg3)
 {
 #line 70 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ImbueSocketWidget.cpp"
-    BC_ASSERT_MESSAGE(((Interface_140892BD0*)pThis)->vf25(pArg2), "GetItem(elementIndex)", sub_000000014034D340, "Can only pick up an imbue item if it has already been inserted into the socket.");
+    BC_ASSERT_TEXT(((Interface_140892BD0*)pThis)->vf25(pArg2), "GetItem(elementIndex)", "Can only pick up an imbue item if it has already been inserted into the socket.");
     void* pLocal1 = GetItemInCursor();
     if (pLocal1 && sub_00000001406984E0(pLocal1))
     {
@@ -241,7 +241,7 @@ void sub_0000000140892BD0(ImbueSocketWidget* pThis, void* pArg2, unsigned char n
 bool sub_0000000140892D80(ImbueSocketWidget* pThis, void* pArg2)
 {
 #line 106 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ImbueSocketWidget.cpp"
-    BC_ASSERT_MESSAGE(!((Interface_140892D80*)pThis)->vf25(pArg2), "!GetItem(elementIndex)", sub_0000000140419BF0, "Cannot drop an item into the imbue socket if it already has one.");
+    BC_ASSERT_TEXT(!((Interface_140892D80*)pThis)->vf25(pArg2), "!GetItem(elementIndex)", "Cannot drop an item into the imbue socket if it already has one.");
     return sub_00000001406984E0(GetItemInCursor());
 }
 

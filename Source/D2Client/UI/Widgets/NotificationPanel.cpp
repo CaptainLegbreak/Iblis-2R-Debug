@@ -3,6 +3,8 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
+void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
+// iblis: differs the placement form of <new>, by its own signature
 #include <intrin.h>
 #include "bc/assert.h"
 #include "D2UI/UISystem.h"
@@ -237,7 +239,7 @@ void sub_0000000140753250(NotificationPanel* pThis)
     pThis->m_notificationDuration = nLocal1;
     void* pLocal2 = sub_000000014038CF00(nullptr);
 #line 19 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\NotificationPanel.cpp"
-    BC_ASSERT_MESSAGE(sub_0000000140755210(pThis->m_notificationDuration, (long long)pLocal2) && pThis->m_transitionSeconds > 0.0f, "m_notificationDuration > 0_s && m_transitionSeconds > 0.0f", sub_0000000140516440, "Durations of notifications must be greater than 0 seconds.");
+    BC_ASSERT_TEXT(sub_0000000140755210(pThis->m_notificationDuration, (long long)pLocal2) && pThis->m_transitionSeconds > 0.0f, "m_notificationDuration > 0_s && m_transitionSeconds > 0.0f", "Durations of notifications must be greater than 0 seconds.");
     pThis->n29C = sub_000000014069E540(pThis);
     sub_00000001415B01F0(pThis);
 }
@@ -462,6 +464,21 @@ void* sub_00000001407553B0(long long* pArg1, long long nArg2)
 {
     *pArg1 -= nArg2;
     return pArg1;
+}
+
+struct Object_140755500
+{
+    char aData[0x2D0];
+
+    void* operator new(unsigned long long nSize) noexcept;   // 0x0000000140367000
+
+    Object_140755500(void* pFirst, void* pSecond);   // 0x0000000140754EA0
+};
+
+// 0x0000000140755500
+Object_140755500* sub_0000000140755500(void* pOwner, void* pFirst, void* pSecond)
+{
+    return new Object_140755500(pFirst, pSecond);
 }
 
 // 0x0000000140755BD0

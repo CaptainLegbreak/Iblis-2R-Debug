@@ -770,7 +770,7 @@ static bool sub_0000000140AE8C70(unsigned char nArg1, int nArg2, int nArg3, int 
 }
 
 // 0x0000000140AE8D90
-static bool sub_0000000140AE8D90(unsigned char nArg1, void* pArg2, Object_140AE8D90_1* pArg3, Object_140AE8D90_2* pArg4, int nArg5, int nArg6, void* pArg7, Object_140AE8D90_3* pArg8, void* pArg9)
+static bool sub_0000000140AE8D90(unsigned char nArg1, void* idenString, Object_140AE8D90_1* pArg3, Object_140AE8D90_2* pArg4, int nArg5, int nArg6, void* operand, Object_140AE8D90_3* pArg8, void* pArg9)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 165 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
@@ -788,11 +788,11 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* pArg2, Object_140AE8
         switch (nArg6)
         {
         case 3:
-            if (!*(int*)&pArg7)
+            if (!*(int*)&operand)
             {
-                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)pLocal1->p1B8, (char*)pArg2, 0);
+                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)pLocal1->p1B8, (char*)idenString, 0);
 #line 181 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-                BC_ASSERT_WITH(pArg3->n00 >= 0, "outIndex >= 0", "\"Skill string in a \\\"skill\\\" function does not correspond to an existing skill.\"", sub_0000000140AEB550, "Skill string in a \"skill\" function does not correspond to an existing skill.", &pArg2);
+                BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Skill string in a \\\"skill\\\" function does not correspond to an existing skill.\"\0idenString\0", "Skill string in a \"skill\" function does not correspond to an existing skill.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
                 {
                     pArg4->n00 = 1;
@@ -802,12 +802,12 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* pArg2, Object_140AE8
             else
             {
 #line 190 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-                BC_ASSERT_WITH(*(int*)&pArg7 == 1, "operand == 1", "\"Only one parameter is supported for \\\"skill\\\" functions\"", sub_0000000140AEAF20, "Only one parameter is supported for \"skill\" functions", &pArg2, &pArg7);
+                BC_ASSERT_NAMED(*(int*)&operand == 1, "operand == 1", "\"Only one parameter is supported for \\\"skill\\\" functions\"\0idenString\0operand\0", "Only one parameter is supported for \"skill\" functions", *(char const* const*)&idenString, *(int const*)&operand);
                 unsigned int nLocal2;
-                sub_0000000140AE7AA0(pArg2, &nLocal2);
+                sub_0000000140AE7AA0(idenString, &nLocal2);
                 pArg3->n00 = FOG_GetLinkIndexByCode((Object_1419D8BC0*)pLocal1->p130, nLocal2, 1);
 #line 195 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-                BC_ASSERT_WITH(pArg3->n00 >= 0, "outIndex >= 0", "\"Skill identifier in a \\\"skill\\\" function does not correspond to an existing identifier in skillcalc.txt.\"", sub_0000000140AEBD90, "Skill identifier in a \"skill\" function does not correspond to an existing identifier in skillcalc.txt.", &pArg2);
+                BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Skill identifier in a \\\"skill\\\" function does not correspond to an existing identifier in skillcalc.txt.\"\0idenString\0", "Skill identifier in a \"skill\" function does not correspond to an existing identifier in skillcalc.txt.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
                 {
                     pArg4->n00 = 0;
@@ -816,15 +816,15 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* pArg2, Object_140AE8
             }
             break;
         case 4:
-            if (!*(int*)&pArg7)
+            if (!*(int*)&operand)
             {
-                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)pLocal1->hMissileStatsIdx, (char*)pArg2, 0);
+                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)pLocal1->hMissileStatsIdx, (char*)idenString, 0);
 #line 209 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-                BC_ASSERT_WITH(pArg3->n00 >= 0, "outIndex >= 0", "\"Missile string in a \\\"miss\\\" function does not correspond to an existing missile.\"", sub_0000000140AEB6B0, "Missile string in a \"miss\" function does not correspond to an existing missile.", &pArg2);
+                BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Missile string in a \\\"miss\\\" function does not correspond to an existing missile.\"\0idenString\0", "Missile string in a \"miss\" function does not correspond to an existing missile.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
                 {
 #line 212 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-                    BC_ASSERT_TEXT(!*(int*)&pArg7, "operand == 0");
+                    BC_ASSERT_TEXT(!*(int*)&operand, "operand == 0");
                     pArg4->n00 = 1;
                 }
                 return true;
@@ -832,12 +832,12 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* pArg2, Object_140AE8
             else
             {
 #line 219 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-                BC_ASSERT_WITH(*(int*)&pArg7 == 1, "operand == 1", "\"Only one parameter is supported for \\\"miss\\\" functions\"", sub_0000000140AEAD90, "Only one parameter is supported for \"miss\" functions", &pArg2, &pArg7);
+                BC_ASSERT_NAMED(*(int*)&operand == 1, "operand == 1", "\"Only one parameter is supported for \\\"miss\\\" functions\"\0idenString\0operand\0", "Only one parameter is supported for \"miss\" functions", *(char const* const*)&idenString, *(int const*)&operand);
                 unsigned int nLocal3;
-                sub_0000000140AE7AA0(pArg2, &nLocal3);
+                sub_0000000140AE7AA0(idenString, &nLocal3);
                 pArg3->n00 = FOG_GetLinkIndexByCode((Object_1419D8BC0*)pLocal1->p180, nLocal3, 1);
 #line 224 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-                BC_ASSERT_WITH(pArg3->n00 >= 0, "outIndex >= 0", "\"Missile identifier in a \\\"miss\\\" function does not correspond to an existing identifier in misscalc.txt.\"", sub_0000000140AEBD90, "Missile identifier in a \"miss\" function does not correspond to an existing identifier in misscalc.txt.", &pArg2);
+                BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Missile identifier in a \\\"miss\\\" function does not correspond to an existing identifier in misscalc.txt.\"\0idenString\0", "Missile identifier in a \"miss\" function does not correspond to an existing identifier in misscalc.txt.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
                 {
                     pArg4->n00 = 0;
@@ -846,11 +846,11 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* pArg2, Object_140AE8
             }
             break;
         case 5:
-            if (!*(int*)&pArg7)
+            if (!*(int*)&operand)
             {
-                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)pLocal1->p1270, (char*)pArg2, 0);
+                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)pLocal1->p1270, (char*)idenString, 0);
 #line 239 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-                BC_ASSERT_WITH(pArg3->n00 >= 0, "outIndex >= 0", "\"Stat string in a \\\"stat\\\" function does not correspond to an existing stat.\"", sub_0000000140AEB3F0, "Stat string in a \"stat\" function does not correspond to an existing stat.", &pArg2);
+                BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Stat string in a \\\"stat\\\" function does not correspond to an existing stat.\"\0idenString\0", "Stat string in a \"stat\" function does not correspond to an existing stat.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
                 {
                     pArg4->n00 = 1;
@@ -860,20 +860,20 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* pArg2, Object_140AE8
             else
             {
 #line 248 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-                BC_ASSERT_WITH(*(int*)&pArg7 == 1, "operand == 1", "\"Only one parameter is supported for \\\"stat\\\" functions\"", sub_0000000140AEAD90, "Only one parameter is supported for \"stat\" functions", &pArg2, &pArg7);
-                if (!SStrCmpI(pArg2, (void*)"base"))
+                BC_ASSERT_NAMED(*(int*)&operand == 1, "operand == 1", "\"Only one parameter is supported for \\\"stat\\\" functions\"\0idenString\0operand\0", "Only one parameter is supported for \"stat\" functions", *(char const* const*)&idenString, *(int const*)&operand);
+                if (!SStrCmpI(idenString, (void*)"base"))
                 {
                     pArg3->n00 = sub_0000000140AEBE80(1);
                 }
                 else
                 {
-                    if (!SStrCmpI(pArg2, (void*)"mod"))
+                    if (!SStrCmpI(idenString, (void*)"mod"))
                     {
                         pArg3->n00 = sub_0000000140AEBE80(2);
                     }
                     else
                     {
-                        if (!SStrCmpI(pArg2, (void*)"accr"))
+                        if (!SStrCmpI(idenString, (void*)"accr"))
                         {
                             pArg3->n00 = sub_0000000140AEBE80(0);
                         }
@@ -884,17 +884,17 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* pArg2, Object_140AE8
                     }
                 }
 #line 267 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-                BC_ASSERT_WITH(pArg3->n00 >= 0, "outIndex >= 0", "\"Stat identifier in a \\\"stat\\\" function does not correspond to \\\"base\\\", \\\"mod\\\", or \\\"accr\\\".\"", sub_0000000140AEB970, "Stat identifier in a \"stat\" function does not correspond to \"base\", \"mod\", or \"accr\".", &pArg2);
+                BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Stat identifier in a \\\"stat\\\" function does not correspond to \\\"base\\\", \\\"mod\\\", or \\\"accr\\\".\"\0idenString\0", "Stat identifier in a \"stat\" function does not correspond to \"base\", \"mod\", or \"accr\".", *(char const* const*)&idenString);
                 pArg4->n00 = 1;
                 return true;
             }
             break;
         case 6:
-            if (!*(int*)&pArg7)
+            if (!*(int*)&operand)
             {
-                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)pLocal1->p1B8, (char*)pArg2, 0);
+                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)pLocal1->p1B8, (char*)idenString, 0);
 #line 279 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-                BC_ASSERT_WITH(pArg3->n00 >= 0, "outIndex >= 0", "\"Skill string in a \\\"sklvl\\\" function does not correspond to an existing skill.\"", sub_0000000140AEB550, "Skill string in a \"sklvl\" function does not correspond to an existing skill.", &pArg2);
+                BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Skill string in a \\\"sklvl\\\" function does not correspond to an existing skill.\"\0idenString\0", "Skill string in a \"sklvl\" function does not correspond to an existing skill.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
                 {
                     pArg4->n00 = 1;
@@ -903,22 +903,22 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* pArg2, Object_140AE8
             }
             else
             {
-                if (*(int*)&pArg7 == 1)
+                if (*(int*)&operand == 1)
                 {
-                    pArg3->n00 = ((int (*)(unsigned char, void*, void*))pArg9)(nArg1, pArg2, pArg4);
+                    pArg3->n00 = ((int (*)(unsigned char, void*, void*))pArg9)(nArg1, idenString, pArg4);
 #line 289 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-                    BC_ASSERT_WITH(pArg3->n00 >= 0, "outIndex >= 0", "\"Level in a \\\"sklvl\\\" function does not correspond to an existing identifier for the base BBE type.\"", sub_0000000140AEBC30, "Level in a \"sklvl\" function does not correspond to an existing identifier for the base BBE type.", &pArg2);
+                    BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Level in a \\\"sklvl\\\" function does not correspond to an existing identifier for the base BBE type.\"\0idenString\0", "Level in a \"sklvl\" function does not correspond to an existing identifier for the base BBE type.", *(char const* const*)&idenString);
                     return true;
                 }
                 else
                 {
 #line 294 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-                    BC_ASSERT_WITH(*(int*)&pArg7 == 2, "operand == 2", "\"Only two parameters are supported for \\\"sklvl\\\" functions\"", sub_0000000140AEB0B0, "Only two parameters are supported for \"sklvl\" functions", &pArg2, &pArg7);
+                    BC_ASSERT_NAMED(*(int*)&operand == 2, "operand == 2", "\"Only two parameters are supported for \\\"sklvl\\\" functions\"\0idenString\0operand\0", "Only two parameters are supported for \"sklvl\" functions", *(char const* const*)&idenString, *(int const*)&operand);
                     unsigned int nLocal4;
-                    sub_0000000140AE7AA0(pArg2, &nLocal4);
+                    sub_0000000140AE7AA0(idenString, &nLocal4);
                     pArg3->n00 = FOG_GetLinkIndexByCode((Object_1419D8BC0*)pLocal1->p130, nLocal4, 1);
 #line 299 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-                    BC_ASSERT_WITH(pArg3->n00 >= 0, "outIndex >= 0", "\"Skill identifier in a \\\"sklvl\\\" function does not correspond to an existing identifier in skillcalc.txt.\"", sub_0000000140AEBD90, "Skill identifier in a \"sklvl\" function does not correspond to an existing identifier in skillcalc.txt.", &pArg2);
+                    BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Skill identifier in a \\\"sklvl\\\" function does not correspond to an existing identifier in skillcalc.txt.\"\0idenString\0", "Skill identifier in a \"sklvl\" function does not correspond to an existing identifier in skillcalc.txt.", *(char const* const*)&idenString);
                     if (pArg3->n00 >= 0)
                     {
                         pArg4->n00 = 0;
@@ -928,11 +928,11 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* pArg2, Object_140AE8
             }
             break;
         case 7:
-            if (!*(int*)&pArg7)
+            if (!*(int*)&operand)
             {
-                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)pLocal1->p1B8, (char*)pArg2, 0);
+                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)pLocal1->p1B8, (char*)idenString, 0);
 #line 313 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-                BC_ASSERT_WITH(pArg3->n00 >= 0, "outIndex >= 0", "\"Skill string in a \\\"sksrc\\\" function does not correspond to an existing skill.\"", sub_0000000140AEB550, "Skill string in a \"sksrc\" function does not correspond to an existing skill.", &pArg2);
+                BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Skill string in a \\\"sksrc\\\" function does not correspond to an existing skill.\"\0idenString\0", "Skill string in a \"sksrc\" function does not correspond to an existing skill.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
                 {
                     pArg4->n00 = 1;
@@ -942,12 +942,12 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* pArg2, Object_140AE8
             else
             {
 #line 322 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-                BC_ASSERT_WITH(*(int*)&pArg7 == 1, "operand == 1", "\"Only one parameter is supported for \\\"sksrc\\\" functions\"", sub_0000000140AEAF20, "Only one parameter is supported for \"sksrc\" functions", &pArg2, &pArg7);
+                BC_ASSERT_NAMED(*(int*)&operand == 1, "operand == 1", "\"Only one parameter is supported for \\\"sksrc\\\" functions\"\0idenString\0operand\0", "Only one parameter is supported for \"sksrc\" functions", *(char const* const*)&idenString, *(int const*)&operand);
                 unsigned int nLocal5;
-                sub_0000000140AE7AA0(pArg2, &nLocal5);
+                sub_0000000140AE7AA0(idenString, &nLocal5);
                 pArg3->n00 = FOG_GetLinkIndexByCode((Object_1419D8BC0*)pLocal1->p130, nLocal5, 1);
 #line 327 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-                BC_ASSERT_WITH(pArg3->n00 >= 0, "outIndex >= 0", "\"Skill identifier in a \\\"sksrc\\\" function does not correspond to an existing identifier in skillcalc.txt.\"", sub_0000000140AEBD90, "Skill identifier in a \"sksrc\" function does not correspond to an existing identifier in skillcalc.txt.", &pArg2);
+                BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Skill identifier in a \\\"sksrc\\\" function does not correspond to an existing identifier in skillcalc.txt.\"\0idenString\0", "Skill identifier in a \"sksrc\" function does not correspond to an existing identifier in skillcalc.txt.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
                 {
                     pArg4->n00 = 0;
@@ -956,11 +956,11 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* pArg2, Object_140AE8
             }
         case 8:
         {
-            if (!*(int*)&pArg7)
+            if (!*(int*)&operand)
             {
-                pArg3->n00 = sub_0000000140A26D80(pArg2);
+                pArg3->n00 = sub_0000000140A26D80(idenString);
 #line 340 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-                BC_ASSERT_WITH(pArg3->n00 >= 0, "outIndex >= 0", "\"Condition string in a \\\"cond\\\" function does not correspond to an existing condition.\"", sub_0000000140AEB810, "Condition string in a \"cond\" function does not correspond to an existing condition.", &pArg2);
+                BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Condition string in a \\\"cond\\\" function does not correspond to an existing condition.\"\0idenString\0", "Condition string in a \"cond\" function does not correspond to an existing condition.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
                 {
                     pArg8->n00 = pArg3->n00;
@@ -971,10 +971,10 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* pArg2, Object_140AE8
             }
             int nLocal6 = pArg8->n00;
 #line 351 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-            BC_ASSERT_HAND(*(int*)&pArg7 <= ConditionGetNumParams(nLocal6), (&c0 = *(const char*)(&nLocal6), &c1 = *(const char*)pArg8, &c2 = *(const char*)(&pArg2), &c3 = *(const char*)(&pArg7)), "operand <= ConditionGetNumParams(condition)", "\"Too many paramaters for \\\"cond\\\" function\"", sub_0000000140AEABE0, "Too many paramaters for \"cond\" function", &c0, &c1, &c2, &c3);
-            pArg3->n00 = sub_0000000140A26EA0(nArg1, nLocal6, pArg2, pArg4);
+            BC_ASSERT_HAND(*(int*)&operand <= ConditionGetNumParams(nLocal6), (&c0 = *(const char*)(&nLocal6), &c1 = *(const char*)pArg8, &c2 = *(const char*)(&idenString), &c3 = *(const char*)(&operand)), "operand <= ConditionGetNumParams(condition)", "\"Too many paramaters for \\\"cond\\\" function\"", sub_0000000140AEABE0, "Too many paramaters for \"cond\" function", &c0, &c1, &c2, &c3);
+            pArg3->n00 = sub_0000000140A26EA0(nArg1, nLocal6, idenString, pArg4);
 #line 354 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-            BC_ASSERT_WITH(pArg3->n00 >= 0, "outIndex >= 0", "\"Condition parameter in a \\\"cond\\\" function does not correspond to an existing parameter.\"", sub_0000000140AEBAD0, "Condition parameter in a \"cond\" function does not correspond to an existing parameter.", &pArg2);
+            BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Condition parameter in a \\\"cond\\\" function does not correspond to an existing parameter.\"\0idenString\0", "Condition parameter in a \"cond\" function does not correspond to an existing parameter.", *(char const* const*)&idenString);
             return true;
         }
         }

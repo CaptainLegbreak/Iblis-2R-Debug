@@ -3088,9 +3088,9 @@ void sub_000000014034E0D0(void* pArg1, void* pArg2)
 static void* sub_000000014034EB50(Object_14034EB50* pArg1, void* pArg2, void* pArg3, int nArg4, unsigned char nArg5)
 {
 #line 264 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\Jobs.h"
-    BC_ASSERT_MESSAGE(!sub_000000014033AD00(&pArg1->n00), "!m_shutdown", sub_000000014034D340, "Cannot enqueue a job before initializing the job system or while shutting down!");
+    BC_ASSERT_TEXT(!sub_000000014033AD00(&pArg1->n00), "!m_shutdown", "Cannot enqueue a job before initializing the job system or while shutting down!");
 #line 267 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\Jobs.h"
-    BC_ASSERT_WITH(sub_0000000140356FE0(sub_0000000140357720(nArg5, 2)) || nArg4 == 0, "!(flags & JobMask::FileOperation) || pri == JobPriority::Normal", "\"FileOperation jobs may never be higher priority than normal or they may starve other critical work!\\n\" \"Ensure that all calls to EnqueueJob in code do not violate this rule!\"", sub_000000014034D470, "FileOperation jobs may never be higher priority than normal or they may starve other critical work!\nEnsure that all calls to EnqueueJob in code do not violate this rule!");
+    BC_ASSERT_NAMED(sub_0000000140356FE0(sub_0000000140357720(nArg5, 2)) || nArg4 == 0, "!(flags & JobMask::FileOperation) || pri == JobPriority::Normal", "\"FileOperation jobs may never be higher priority than normal or they may starve other critical work!\\n\" \"Ensure that all calls to EnqueueJob in code do not violate this rule!\"\0", "FileOperation jobs may never be higher priority than normal or they may starve other critical work!\nEnsure that all calls to EnqueueJob in code do not violate this rule!");
     if (sub_0000000140357710(sub_0000000140357720(nArg5, 2)))
         nArg4 = 0;
     void* pLocal1 = sub_0000000141974F10((void*)72, (void*)8);
@@ -3700,7 +3700,7 @@ void* sub_0000000140353270(Object_140353270* pArg1, Object_140353270* pArg2, Obj
 int sub_0000000140353380(long long nArg1, long long nArg2, long long nArg3, unsigned long long nArg4, void* pArg5, unsigned long long nArg6)
 {
 #line 36 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\algo_string.h"
-    BC_ASSERT_WITH((unsigned long long)nArg3 <= nArg2, "pos1 <= s1_size", "pos1", sub_0000000140334FE0, *(const unsigned long long*)&nArg3, *(const unsigned long long*)&nArg2);
+    BC_ASSERT_NAMED((unsigned long long)nArg3 <= nArg2, "pos1 <= s1_size", "pos1\0s1_size\0", *(const unsigned long long*)&nArg3, *(const unsigned long long*)&nArg2);
     unsigned long long nLocal1 = nArg2 - nArg3;
     if (nArg4 < nLocal1)
         nLocal1 = nArg4;
@@ -4825,7 +4825,7 @@ void* sub_000000014035D2E0(Object_14035CC50* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &((Object_14035CC50_in5D2E0*)pArg1)->n260);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_WITH(!sub_00000001403629B0(&((Object_14035CC50_in5D2E0*)pArg1)->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 37);
+    BC_ASSERT_NAMED(!sub_00000001403629B0(&((Object_14035CC50_in5D2E0*)pArg1)->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)37);
     if (sub_00000001403629B0(&((Object_14035CC50_in5D2E0*)pArg1)->n08))
         sub_000000014035CC50((Object_14035CC50*)((Object_14035CC50_in5D2E0*)pArg1));
     void* pLocal2;
@@ -4848,7 +4848,7 @@ void* sub_000000014035D420(Object_14035D420* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &pArg1->n2B0);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_WITH(!sub_00000001403629F0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 36);
+    BC_ASSERT_NAMED(!sub_00000001403629F0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)36);
     if (sub_00000001403629F0(&pArg1->n08))
         sub_000000014035CC90(pArg1);
     void* pLocal2;
@@ -4871,7 +4871,7 @@ void* sub_000000014035D560(Object_14035D560* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &pArg1->n300);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_WITH(!sub_0000000140362A30(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 40);
+    BC_ASSERT_NAMED(!sub_0000000140362A30(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)40);
     if (sub_0000000140362A30(&pArg1->n08))
         sub_000000014035CCD0(pArg1);
     void* pLocal2;
@@ -4894,7 +4894,7 @@ void* sub_000000014035D920(Object_14035CD90* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &((Object_14035CD90_in5D920*)pArg1)->nB8);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_WITH(!sub_0000000140362AF0(&((Object_14035CD90_in5D920*)pArg1)->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 1);
+    BC_ASSERT_NAMED(!sub_0000000140362AF0(&((Object_14035CD90_in5D920*)pArg1)->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)1);
     if (sub_0000000140362AF0(&((Object_14035CD90_in5D920*)pArg1)->n08))
         sub_000000014035CD90((Object_14035CD90*)((Object_14035CD90_in5D920*)pArg1));
     void* pLocal2;
@@ -4917,7 +4917,7 @@ void* sub_000000014035DA60(Object_14035DA60* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &pArg1->nC0);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_WITH(!sub_0000000140362B30(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 2);
+    BC_ASSERT_NAMED(!sub_0000000140362B30(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)2);
     if (sub_0000000140362B30(&pArg1->n08))
         sub_000000014035CDD0(pArg1);
     void* pLocal2;
@@ -4940,7 +4940,7 @@ void* sub_000000014035DBA0(Object_14035CE10* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &((Object_14035CE10_in5DBA0*)pArg1)->n1B0);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_WITH(!sub_0000000140362B70(&((Object_14035CE10_in5DBA0*)pArg1)->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"", ((bool(*)(bcErrorRecord*, const char*, const unsigned long long&))sub_000000014034D200), "The message queue for telemetry event %d must be of size greater than 0", 4);
+    BC_ASSERT_NAMED(!sub_0000000140362B70(&((Object_14035CE10_in5DBA0*)pArg1)->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)4);
     if (sub_0000000140362B70(&((Object_14035CE10_in5DBA0*)pArg1)->n08))
         sub_000000014035CE10((Object_14035CE10*)((Object_14035CE10_in5DBA0*)pArg1));
     void* pLocal2;

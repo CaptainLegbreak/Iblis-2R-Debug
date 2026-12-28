@@ -943,7 +943,7 @@ void* sub_0000000143F2E570(void* pArg1, int nArg2)
     else
     {
 #line 410 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsPanel.cpp"
-        BC_ASSERT_MESSAGE(false, "false", sub_00000001406A2A40, "Invalid Loot filter Panel");
+        BC_ASSERT(false, "Invalid Loot filter Panel");
         return g_00000001489C1305;
     }
 }
@@ -964,7 +964,7 @@ int sub_0000000143F2E710(LootFilterRuleDetailsPanel* pThis, void* pArg2)
     else
     {
 #line 423 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsPanel.cpp"
-        BC_ASSERT_MESSAGE(false, "false", sub_000000014037A990, "Invalid Loot Filter Panel Name");
+        BC_ASSERT(false, "Invalid Loot Filter Panel Name");
         return 2;
     }
 }

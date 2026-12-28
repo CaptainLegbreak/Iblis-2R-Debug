@@ -1103,7 +1103,7 @@ ROOM* sub_000000014090BF60(unsigned char nArg1, void* pArg2, int nArg3, int nArg
         tGroup5.nLocal6 = nLocal3 + 3;
         void* hRoomTest = COLLISION_FindFreeSpotWithStep((ROOM*)pLocal4, (D2CoordStrc*)(&tGroup5.nLocal5), nArg7, 0x1C09, 0);
 #line 585 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp"
-        BC_ASSERT_MESSAGE(hRoomTest, "hRoomTest", sub_00000001405581D0, "Unable to find spawn location for act start");
+        BC_ASSERT(hRoomTest, "Unable to find spawn location for act start");
         pArg5->n00 = tGroup5.nLocal5;
         pArg6->n00 = tGroup5.nLocal6;
         return COLLISION_GetRoomBySubTileCoordinates((ROOM*)pLocal4, pArg5->n00, pArg6->n00);
@@ -1343,7 +1343,7 @@ int sub_000000014090CA40(Object_14090CA40_1* pArg1, ROOM* pArg2)
     Object_14090CA40_1* ptAct = pArg1;
     (void)(ptAct || (_wassert((wchar_t const*)L"ptAct", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 0x418), 0));
 #line 1049 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp"
-    BC_ASSERT_MESSAGE(!ptAct->fClient, "!ptAct->fClient", sub_000000014034D0B0, "Only servers should use DungeonTestRoomCanUnTile.");
+    BC_ASSERT(!ptAct->fClient, "Only servers should use DungeonTestRoomCanUnTile.");
     (void)(pLocal1 || (_wassert((wchar_t const*)L"ptRoom", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 0x41A), 0));
     return sub_00000001409AD080(pLocal1->p18);
 }

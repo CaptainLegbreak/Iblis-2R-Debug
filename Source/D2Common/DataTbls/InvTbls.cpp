@@ -265,7 +265,7 @@ void sub_0000000140B0CF10(unsigned char nArg1)
     sub_0000000140B0F810(&pLocal1->n1588, sub_0000000140B0EB20(&tLocal2, nArg1, (void*)"inventory", aLocal3));
     sub_0000000140948030(&tLocal2);
 #line 103 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\InvTbls.cpp"
-    BC_ASSERT_MESSAGE(((void*)((D2DataTablesStrc*)pLocal1)->inventoryInitStats.size()) == (void*)30, "dataTable->inventoryInitStats.size() == NUM_INVENTORY_PAGE_STATS * NUM_GAME_RESOLUTIONS", sub_0000000140A5F0C0, "Mismatched Inventory.txt data and inventory code, there should be 2 rows of inventory stats per inventory page");
+    BC_ASSERT_TEXT(((void*)((D2DataTablesStrc*)pLocal1)->inventoryInitStats.size()) == (void*)30, "dataTable->inventoryInitStats.size() == NUM_INVENTORY_PAGE_STATS * NUM_GAME_RESOLUTIONS", "Mismatched Inventory.txt data and inventory code, there should be 2 rows of inventory stats per inventory page");
 }
 
 // 0x0000000140B0E130

@@ -4028,7 +4028,7 @@ static int sub_00000001409EEA80(D2DynamicPathStrc* pArg1, void* pArg2)
         return pArg1->n34;
     default:
 #line 939 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Path.cpp"
-        BC_VERIFY_MESSAGE(false, "0", sub_00000001409F1900, "Not a missile path!");
+        BC_VERIFY_TEXT(false, "0", "Not a missile path!");
         pArg1->n48 &= 0xFFFFFFDF;
         return 0;
     }

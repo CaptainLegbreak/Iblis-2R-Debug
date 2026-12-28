@@ -4,6 +4,8 @@
 // iblis: std:c++17
 #include <stdarg.h>
 #include <new>
+void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
+// iblis: differs the placement form of <new>, by its own signature
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "bc/assert.h"
@@ -769,7 +771,7 @@ void sub_00000001407459C0(BankPanel* pThis)
     if (nLocal4 < 0)
     {
 #line 340 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BankPanel.cpp"
-        BC_ASSERT_MESSAGE(false, "false", sub_000000014074A950, "Gold stat was negative.");
+        BC_ASSERT(false, "Gold stat was negative.");
         nLocal4 = 0;
     }
     void* pLocal6 = sub_000000014069D660(pThis, (void*)"gold_amount");
@@ -1916,6 +1918,21 @@ bool sub_000000014074BC70(Object_14074BC70* pArg1, ...)
 {
     void* pLocal1 = (void*)5;
     return sub_0000000140334FE0((bcErrorRecord*)g_000000014997D3C0, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
+}
+
+struct Object_14074C000
+{
+    char aData[0x2B0];
+
+    void* operator new(unsigned long long nSize) noexcept;   // 0x0000000140367000
+
+    Object_14074C000(void* pFirst, void* pSecond);   // 0x000000014074B780
+};
+
+// 0x000000014074C000
+Object_14074C000* sub_000000014074C000(void* pOwner, void* pFirst, void* pSecond)
+{
+    return new Object_14074C000(pFirst, pSecond);
 }
 
 // 0x000000014074C070

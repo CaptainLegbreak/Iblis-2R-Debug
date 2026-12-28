@@ -3288,7 +3288,7 @@ static unsigned char sub_0000000140F08C00(unsigned char nArg1, void* pArg2, void
     if (((bool(*)(void*, Object_140F08BB0_Arg2, Object_140F08BB0_Arg3))sub_0000000140F08BB0)(&nArg1, *(Object_140F08BB0_Arg2*)pArg2, *(Object_140F08BB0_Arg3*)pArg3))
     {
 #line 67 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\sort.h"
-        BC_ASSERT_MESSAGE(!((bool(*)(void*, Object_140F08BB0_Arg2, Object_140F08BB0_Arg3))sub_0000000140F08BB0)(&nArg1, *(Object_140F08BB0_Arg2*)pArg3, *(Object_140F08BB0_Arg3*)pArg2), "!comp(y, x)", sub_00000001403B2FD0, "Not a valid strict weak ordering");
+        BC_ASSERT_TEXT(!((bool(*)(void*, Object_140F08BB0_Arg2, Object_140F08BB0_Arg3))sub_0000000140F08BB0)(&nArg1, *(Object_140F08BB0_Arg2*)pArg3, *(Object_140F08BB0_Arg3*)pArg2), "!comp(y, x)", "Not a valid strict weak ordering");
         return 1;
     }
     return 0;
