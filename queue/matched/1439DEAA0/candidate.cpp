@@ -30,16 +30,23 @@ struct Object_1439DEAA0
 void* sub_0000000140338050(void*, unsigned char);   // 0x0000000140338050
 void* sub_0000000140338080(void*, void*);   // 0x0000000140338080
 void* sub_000000014033C580();   // 0x000000014033C580
+// iblis: differs this caller does not show the class behind the pointer
 void* sub_000000014033E0D0(void*, void*);   // 0x000000014033E0D0
+// iblis: differs this caller does not show the class behind the pointer
 void** sub_000000014033E5F0(D2Record140F0C810Strc*);   // 0x000000014033E5F0
 bool sub_000000014033EA80(void*, int);   // 0x000000014033EA80
+// iblis: differs this caller does not show the class behind the pointer
 void sub_000000014033F6B0(void*, void*, int);   // 0x000000014033F6B0
+// iblis: differs this caller does not show the class behind the pointer
 void* sub_0000000141014D70(void*, float);   // 0x0000000141014D70
 void* sub_0000000142A13800(void*);   // 0x0000000142A13800
 void* sub_0000000142A13B40(void*);   // 0x0000000142A13B40
 void* sub_0000000142A13CB0(void*, void*);   // 0x0000000142A13CB0
-ProfilerBuffer* sub_00000001439DAAC0();   // 0x00000001439DAAC0
+namespace tracy {
+ProfilerBuffer* GetToken();   // 0x00000001439DAAC0
+}
 float sub_00000001439F2430(void*);   // 0x00000001439F2430
+// iblis: differs this caller does not show the class behind the pointer
 
 // 0x00000001439DEAA0
 void sub_00000001439DEAA0(Object_1439DEAA0* pArg1)
@@ -57,7 +64,7 @@ void sub_00000001439DEAA0(Object_1439DEAA0* pArg1)
         if (fLocal6 >= 0.0f)
         {
             pArg1->n158 = nLocal5;
-            ProfilerBuffer* pLocal7 = sub_00000001439DAAC0();
+            ProfilerBuffer* pLocal7 = tracy::GetToken();
             void* pLocal8 = sub_000000014033E5F0((D2Record140F0C810Strc*)pLocal7);
             Object_1439DEAA0_1* pLocal9;
             Object_1439DEAA0_2* pLocal10 = (Object_1439DEAA0_2*)sub_000000014033E0D0(pLocal7, &pLocal9);

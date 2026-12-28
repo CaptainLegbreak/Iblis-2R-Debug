@@ -5,7 +5,7 @@ extern void* g_0000000149AEE740;   // 0x0000000149AEE740
 void bcAtomicThreadFence(int);   // 0x0000000141A0DEF0
 
 // 0x0000000143780F10
-void* sub_0000000143780F10(void* handler)
+void* _bcSetHandleError(void* handler)
 {
     void* previous = g_0000000149AEE740;
     bcAtomicThreadFence(3);

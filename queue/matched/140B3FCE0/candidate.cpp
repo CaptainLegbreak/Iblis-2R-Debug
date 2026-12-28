@@ -1,5 +1,6 @@
 // Written from the Debug code by contrib/translate.py; names without a source are placeholders.
 // iblis: std:c++17
+#include "D2Assert.h"
 #include "D2HaltAssert.h"
 #include "D2Common/CmnAccess.h"
 

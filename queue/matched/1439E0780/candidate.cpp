@@ -7,8 +7,10 @@ struct ProfilerThreadBlock_5A40
 
 ProfilerThreadBlock_5A40* sub_00000001439E05A0();   // 0x00000001439E05A0
 
+namespace tracy { void* GetInitTime(); }
+
 // 0x00000001439E0780
-void* sub_00000001439E0780()
+void* tracy::GetInitTime()
 {
     return sub_00000001439E05A0()->p00;
 }

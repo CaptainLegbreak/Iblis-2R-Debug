@@ -5,7 +5,7 @@ void* bcStrCopy(void*, void*, void*);   // 0x0000000143776A30
 void* bcStrCat(void*, void*, void*);   // 0x0000000143776B80
 
 // 0x0000000143777530
-void* sub_0000000143777530(void* dst, void* dstLen, void* value)
+void* bcToDebugString(void* dst, void* dstLen, void* value)
 {
     if (!value)
         return bcStrCopy(dst, dstLen, (void*)"nullptr");

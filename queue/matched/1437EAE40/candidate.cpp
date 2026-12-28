@@ -96,7 +96,7 @@ extern char g_000000014827739F[];   // 0x000000014827739F
 void* sub_00000001409015B0(void*, void*);   // 0x00000001409015B0
 int sub_00000001416CEE80(void*);   // 0x00000001416CEE80
 void* sub_0000000143702EF0(void*, int);   // 0x0000000143702EF0
-void* sub_0000000143782820();   // 0x0000000143782820
+void* NtCurrentTeb();   // 0x0000000143782820
 void sLogHeader(void*, void*, void*);   // 0x00000001437E84A0
 int sModuleCompareProc(void*, void*);   // 0x00000001437E91E0
 void sLogModule(int, void*, void*, void*, void*, int);   // 0x00000001437E9760
@@ -144,7 +144,7 @@ void sub_00000001437EAE40(int nArg1, void* pArg2, void* pArg3)
         {
             __try
             {
-                Object_1437EAE40_5* pLocal5 = (Object_1437EAE40_5*)((Object_1437EAE40_4*)sub_0000000143782820())->p60;
+                Object_1437EAE40_5* pLocal5 = (Object_1437EAE40_5*)((Object_1437EAE40_4*)NtCurrentTeb())->p60;
                 Object_1437EAE40_6* pLocal6 = (Object_1437EAE40_6*)pLocal5->p18;
                 Object_1437EAE40_7* pLocal7 = (Object_1437EAE40_7*)pLocal6->p20;
                 for (; pLocal7 != (void*)(&pLocal6->p20); pLocal7 = (Object_1437EAE40_7*)pLocal7->p00)

@@ -29,7 +29,7 @@ int sub_0000000143823010(void*, void*, void*, ...);   // 0x0000000143823010
 int sub_0000000143823070(void*, void*, void*, ...);   // 0x0000000143823070
 
 // 0x00000001438221C0
-void sub_00000001438221C0(Object_1438221C0* pArg1, void* pArg2, unsigned int nArg3)
+void FormatModuleDebugInfo(Object_1438221C0* pArg1, void* pArg2, unsigned int nArg3)
 {
     ((unsigned char*)pArg2)[0] = 0;
     unsigned char aLocal1[16];

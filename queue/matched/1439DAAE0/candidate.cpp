@@ -13,8 +13,10 @@ struct ProfilerThreadBlock_5A40
 
 ProfilerThreadBlock_5A40* sub_00000001439E05A0();   // 0x00000001439E05A0
 
+namespace tracy { ProfilerContext* GetProfiler(); }
+
 // 0x00000001439DAAE0
-ProfilerContext* sub_00000001439DAAE0()
+ProfilerContext* tracy::GetProfiler()
 {
     return &sub_00000001439E05A0()->tField48;
 }

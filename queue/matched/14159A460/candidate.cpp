@@ -136,6 +136,7 @@ struct Inner_141321170
 };
 extern char g_000000014AAE2570[];   // 0x000000014AAE2570
 extern char g_000000014AAE2588[];   // 0x000000014AAE2588
+// iblis: differs this caller does not show the class behind the pointer
 extern char g_000000014AAE2590[];   // 0x000000014AAE2590
 extern char g_000000014AAE2598[];   // 0x000000014AAE2598
 extern unsigned char g_000000014AAE2599;   // 0x000000014AAE2599
@@ -151,6 +152,7 @@ void* sub_000000014055F7C0(Object_14055F7C0*);   // 0x000000014055F7C0
 void* sub_0000000140580530();   // 0x0000000140580530
 bool sub_00000001406011D0(void*);   // 0x00000001406011D0
 void* sub_0000000140699710(void*);   // 0x0000000140699710
+// iblis: differs this caller does not show the class behind the pointer
 int sub_000000014069E540(void*);   // 0x000000014069E540
 float sub_0000000140F67700(void*);   // 0x0000000140F67700
 int sub_0000000141599D20(int);   // 0x0000000141599D20
@@ -158,9 +160,11 @@ void sub_000000014159A3F0();   // 0x000000014159A3F0
 bool sub_000000014159B320(Object_14159B320*);   // 0x000000014159B320
 void* sub_000000014159B370(Object_14159B370*, int);   // 0x000000014159B370
 void* sub_000000014159BBA0(void*, void*, int);   // 0x000000014159BBA0
+// iblis: differs this caller does not show the class behind the pointer
 void sub_000000014159BF00(Object_14159BF00*, float, int);   // 0x000000014159BF00
 void* sub_000000014159BFF0(void*, void*, Object_14159BFF0_1*);   // 0x000000014159BFF0
 void sub_000000014159C3F0(void*);   // 0x000000014159C3F0
+// iblis: differs this caller does not show the class behind the pointer
 void sub_000000014159CA00(void*);   // 0x000000014159CA00
 void* sub_000000014159CA80(void*, void*);   // 0x000000014159CA80
 int GetGeneratedItemCount(void*);   // 0x00000001415A2BF0
@@ -174,8 +178,10 @@ int sub_0000000142A47E70(Object_142A47E70*);   // 0x0000000142A47E70
 void* sub_000000014376CC50(void*, void*, ...);   // 0x000000014376CC50
 unsigned char sub_000000014378F650(void*);   // 0x000000014378F650
 int sub_000000014378F7B0(void*, void*, void*, int);   // 0x000000014378F7B0
+// iblis: differs this caller does not show the class behind the pointer
 bool sub_000000014378F980(void*);   // 0x000000014378F980
-bool sub_00000001437AC900(void*, unsigned char, unsigned char);   // 0x00000001437AC900
+bool bcCreateSyncEvent(void*, unsigned char, unsigned char);   // 0x00000001437AC900
+// iblis: differs this caller does not show the class behind the pointer
 extern "C" int rand();
 bool sub_0000000143C5CCD0(void*);   // 0x0000000143C5CCD0
 
@@ -194,7 +200,7 @@ void sub_000000014159A460(Object_14159A460_1* pArg1, Object_14159A460* pArg2)
         {
             if (!sub_000000014378F980(g_000000014AAE2570))
             {
-                sub_00000001437AC900(g_000000014AAE2588, 0, 0);
+                bcCreateSyncEvent(g_000000014AAE2588, 0, 0);
                 unsigned char nLocal3 = 0;
                 sub_0000000140338810(g_000000014AAE2598, &nLocal3);
                 sub_000000014378F650(g_000000014AAE2590);

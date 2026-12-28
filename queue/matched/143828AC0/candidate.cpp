@@ -13,10 +13,10 @@ struct Object_143828AC0
 };
 
 extern char g_000000014B0E39C0[];   // 0x000000014B0E39C0
-bool sub_0000000143828970(void*, void*, void*, void*, int);   // 0x0000000143828970
+bool ExecuteEnumCallback(void*, void*, void*, void*, int);   // 0x0000000143828970
 
 // 0x0000000143828AC0
-bool sub_0000000143828AC0(void* pArg1, void* pArg2)
+bool EnumModuleDebugInfo_PSAPI(void* pArg1, void* pArg2)
 {
     void* pLocal1 = GetCurrentProcess();
     void* pLocal2 = LoadLibraryW((void*)L"psapi.dll");
@@ -52,7 +52,7 @@ bool sub_0000000143828AC0(void* pArg1, void* pArg2)
         {
             aLocal10[0] = 0;
         }
-        if (!sub_0000000143828970(pArg1, pArg2, tLocal9.p00, aLocal10, -1))
+        if (!ExecuteEnumCallback(pArg1, pArg2, tLocal9.p00, aLocal10, -1))
         {
             break;
         }

@@ -140,12 +140,15 @@ void* sub_0000000143602E60(unsigned char);   // 0x0000000143602E60
 int sub_0000000143612090(Object_1436132D0*, void*, long long, int, void*, void*, void*);   // 0x0000000143612090
 void* sub_0000000143612E30(Object_143612E30_1*, void**, void*, Object_143612E30_2*, Object_143612E30_3*, void*, void*, void*);   // 0x0000000143612E30
 int sub_0000000143616660(void*, void*, unsigned char, void*, void*);   // 0x0000000143616660
+// iblis: differs this caller does not show the class behind the pointer
 int sub_0000000143622A50(Object_143622FC0*, void*, Object_143622A50*);   // 0x0000000143622A50
 void sub_000000014378F6B0(D2PoolLock*);   // 0x000000014378F6B0
 void sub_000000014378F730(D2PoolLock*);   // 0x000000014378F730
-bool sub_00000001437AC900(void*, unsigned char, unsigned char);   // 0x00000001437AC900
+bool bcCreateSyncEvent(void*, unsigned char, unsigned char);   // 0x00000001437AC900
+// iblis: differs this caller does not show the class behind the pointer
 void sub_00000001437AC980(void*);   // 0x00000001437AC980
 void LogWrite(char const*, int, char const*, int, char const*, ...);   // 0x00000001437D6450
+// iblis: differs this caller does not show the class behind the pointer
 
 // 0x00000001435F31C0
 int sub_00000001435F31C0(Object_1435F31C0_2* pArg1, void* pArg2, Object_1435F31C0_7* pArg3, void* pArg4, Object_1435F31C0* pArg5, void* pArg6, void* pArg7, int nArg8)
@@ -201,7 +204,7 @@ int sub_00000001435F31C0(Object_1435F31C0_2* pArg1, void* pArg2, Object_1435F31C
     pLocal12->p20 = pArg6;
     pLocal12->p28 = pArg7;
     pLocal12->n40 = nArg8;
-    sub_00000001437AC900(&pLocal12->n30, 1, 0);
+    bcCreateSyncEvent(&pLocal12->n30, 1, 0);
     void* pLocal13 = sub_0000000143602E60(1);
     pArg5->p00 = pLocal13;
     void* pLocal14;

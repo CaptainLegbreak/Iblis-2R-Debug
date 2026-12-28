@@ -67,15 +67,21 @@ struct Object_1439DC410
 void* sub_0000000140338050(void*, unsigned char);   // 0x0000000140338050
 void* sub_00000001403380C0(void*, void*);   // 0x00000001403380C0
 void* sub_000000014033E0D0(void*, void*);   // 0x000000014033E0D0
+// iblis: differs this caller does not show the class behind the pointer
 void** sub_000000014033E5F0(D2Record140F0C810Strc*);   // 0x000000014033E5F0
 bool sub_000000014033EA80(void*, int);   // 0x000000014033EA80
+// iblis: differs this caller does not show the class behind the pointer
 void sub_000000014033F6B0(void*, void*, int);   // 0x000000014033F6B0
+// iblis: differs this caller does not show the class behind the pointer
 void* sub_0000000142A11230(void*, void*);   // 0x0000000142A11230
+// iblis: differs this caller does not show the class behind the pointer
 void sub_0000000142A12C20(void*);   // 0x0000000142A12C20
 void sub_00000001439D5740();   // 0x00000001439D5740
 void* sub_00000001439DAA80(void*);   // 0x00000001439DAA80
 void sub_00000001439DAAA0(void*);   // 0x00000001439DAAA0
-ProfilerBuffer* sub_00000001439DAAC0();   // 0x00000001439DAAC0
+namespace tracy {
+ProfilerBuffer* GetToken();   // 0x00000001439DAAC0
+}
 bool sub_00000001439DB330();   // 0x00000001439DB330
 void* sub_00000001439E2760(void*, unsigned char);   // 0x00000001439E2760
 void* sub_00000001439E2790(void*, short);   // 0x00000001439E2790
@@ -86,13 +92,15 @@ void* sub_00000001439E74D0(void*);   // 0x00000001439E74D0
 void sub_00000001439E7AF0(Object_1439E7AF0*, Object_1439E7AF0_1*);   // 0x00000001439E7AF0
 bool sub_00000001439E7CD0(Object_1439E7CD0*);   // 0x00000001439E7CD0
 void sub_00000001439E7D20(void*);   // 0x00000001439E7D20
-void sub_00000001439E9DA0(void*);   // 0x00000001439E9DA0
+void SetThreadName(void*);   // 0x00000001439E9DA0
+// iblis: differs this caller does not show the class behind the pointer
 void sub_00000001439F1AE0(void*, void*, int, int);   // 0x00000001439F1AE0
+// iblis: differs this caller does not show the class behind the pointer
 
 // 0x00000001439DC410
 void sub_00000001439DC410(Object_1439DC410* pArg1)
 {
-    sub_00000001439E9DA0((void*)"Tracy DXT1");
+    SetThreadName((void*)"Tracy DXT1");
     while (!((Object_1439E6EA0_This*)(&pArg1->n18))->sub_00000001439E6EA0(0))
     {
         int nLocal1 = 10;
@@ -133,7 +141,7 @@ void sub_00000001439DC410(Object_1439DC410* pArg1)
                 void* pLocal13 = sub_00000001439DAA80(pLocal12);
                 sub_00000001439F1AE0(pLocal8->p00, pLocal13, nLocal10, nLocal11);
                 sub_00000001439DAAA0(pLocal8->p00);
-                ProfilerBuffer* pLocal14 = sub_00000001439DAAC0();
+                ProfilerBuffer* pLocal14 = tracy::GetToken();
                 void* pLocal15 = sub_000000014033E5F0((D2Record140F0C810Strc*)pLocal14);
                 Object_1439DC410_2* pLocal16;
                 Object_1439DC410_3* pLocal17 = (Object_1439DC410_3*)sub_000000014033E0D0(pLocal14, &pLocal16);

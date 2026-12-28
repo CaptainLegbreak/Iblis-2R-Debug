@@ -7,9 +7,12 @@ struct ProfilerThreadBlock_5C00
 };
 
 ProfilerThreadBlock_5C00* sub_00000001439E06A0();   // 0x00000001439E06A0
+// iblis: differs this caller does not show the class behind the pointer
+
+namespace tracy { void* GetGpuCtx(); }
 
 // 0x00000001439DAB40
-void* sub_00000001439DAB40()
+void* tracy::GetGpuCtx()
 {
     return &sub_00000001439E06A0()->tField18;
 }

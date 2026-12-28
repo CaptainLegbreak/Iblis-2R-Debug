@@ -66,35 +66,60 @@ void sub_000000014196A560(void**, void*, ...);   // 0x000000014196A560
 bool sub_000000014196A7C0();   // 0x000000014196A7C0
 int sub_000000014196AF60(void*, void*);   // 0x000000014196AF60
 void sub_000000014196B260(void*, int);   // 0x000000014196B260
+// iblis: differs this caller does not show the class behind the pointer
 void* sub_00000001419705E0(void*, void*);   // 0x00000001419705E0
 void sub_0000000141970620(void*, void*);   // 0x0000000141970620
 void sub_0000000141970A00(void*, void*);   // 0x0000000141970A00
 void* sub_00000001419715C0(Object_1419715C0*);   // 0x00000001419715C0
 void* sub_00000001419718B0(void*, void*);   // 0x00000001419718B0
 void sub_0000000141971B40(void*);   // 0x0000000141971B40
-Entry14074CAC0* sub_0000000141973390(Obj14074CAC0*, int);   // 0x0000000141973390
+namespace crashy { namespace Report {
+Entry14074CAC0* attachment(Obj14074CAC0*, int);   // 0x0000000141973390
+} }
 int sub_00000001419734E0(void*, int, int);   // 0x00000001419734E0
 void* sub_0000000141973580(void*);   // 0x0000000141973580
 void* sub_00000001419735A0(void*);   // 0x00000001419735A0
-int sub_0000000141973600(char*);   // 0x0000000141973600
+namespace crashy { namespace Report {
+int num_attachments(char*);   // 0x0000000141973600
+} }
 bool sub_00000001437D7640();   // 0x00000001437D7640
 int sub_000000014381FB00();   // 0x000000014381FB00
 void sub_000000014381FB20(int);   // 0x000000014381FB20
-void sub_00000001438201A0(void*, void*);   // 0x00000001438201A0
-void sub_00000001438209B0(void*, void*);   // 0x00000001438209B0
-void sub_0000000143820C10(int, void*, void*);   // 0x0000000143820C10
-void sub_0000000143821A00(int, void*, void*, void*, unsigned char, unsigned char, int, void*, int, int);   // 0x0000000143821A00
-void sub_0000000143821BB0(int, void*, int, void*, void*, unsigned char, unsigned char, int, void*, int);   // 0x0000000143821BB0
-void sub_0000000143821F70(void(*)(void*,void*), void*, int);   // 0x0000000143821F70
+namespace crashy {
+void SubmitReport(void*, void*);   // 0x00000001438201A0
+// iblis: differs this caller does not show the class behind the pointer
+}
+namespace crashy {
+void LogModules(void*, void*);   // 0x00000001438209B0
+}
+namespace crashy {
+void LogThreadRegisters(int, void*, void*);   // 0x0000000143820C10
+}
+namespace crashy {
+void LogStackTrace(int, void*, void*, void*, unsigned char, unsigned char, int, void*, int, int);   // 0x0000000143821A00
+// iblis: differs this caller does not show the class behind the pointer
+}
+namespace crashy {
+void LogStackFrames(int, void*, int, void*, void*, unsigned char, unsigned char, int, void*, int);   // 0x0000000143821BB0
+// iblis: differs this caller does not show the class behind the pointer
+}
+namespace crashy {
+void LogAllThreads(void(*)(void*,void*), void*, int);   // 0x0000000143821F70
+}
 void* sub_0000000143823490(Object_143823490*);   // 0x0000000143823490
 void sub_0000000143823500(void*);   // 0x0000000143823500
 bool open(Object_143823530_2*, void*);   // 0x0000000143823530
-bool sub_0000000143823770(sub_0000000140B6F570Strc*);   // 0x0000000143823770
+namespace crashy { namespace Report {
+bool close(sub_0000000140B6F570Strc*);   // 0x0000000143823770
+} }
 namespace crashy { namespace Report { 
 void add_attachment(void*, void*, unsigned char);   // 0x00000001438237F0
+// iblis: differs this caller does not show the class behind the pointer
 }}
 int sub_00000001438239D0(Object_1438239D0*, void*, ...);   // 0x00000001438239D0
-unsigned char sub_00000001438247E0(void*, void*, void*, int);   // 0x00000001438247E0
+namespace NDebugHelp {
+unsigned char WriteMiniDump(void*, void*, void*, int);   // 0x00000001438247E0
+}
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x000000014196CBB0
@@ -147,40 +172,40 @@ int sub_000000014196CBB0(Object_14196CBB0_1* pArg1, void* pArg2)
     }
     if (pArg1->p10)
     {
-        sub_0000000143821BB0(pArg1->n20, pArg1->p10, pArg1->n18, (void*)sub_000000014196AF60, &tLocal9, 0, 1, 0, 0, 0);
+        crashy::LogStackFrames(pArg1->n20, pArg1->p10, pArg1->n18, (void*)sub_000000014196AF60, &tLocal9, 0, 1, 0, 0, 0);
     }
     else
     {
-        sub_0000000143821A00(pArg1->n20, pLocal4, (void*)sub_000000014196AF60, &tLocal9, 0, 1, nLocal13, 0, 0, 0);
+        crashy::LogStackTrace(pArg1->n20, pLocal4, (void*)sub_000000014196AF60, &tLocal9, 0, 1, nLocal13, 0, 0, 0);
     }
     sub_00000001438239D0((Object_1438239D0*)(&tLocal9), (void*)"<:Exception.Assertion>\n");
     sub_00000001438239D0((Object_1438239D0*)(&tLocal9), (void*)"Registers:\n");
-    sub_0000000143820C10(pArg1->n20, (void*)sub_000000014196AF60, &tLocal9);
+    crashy::LogThreadRegisters(pArg1->n20, (void*)sub_000000014196AF60, &tLocal9);
     sub_00000001438239D0((Object_1438239D0*)(&tLocal9), (void*)"Threads:\n");
-    sub_0000000143821F70((void(*)(void*,void*))sub_000000014196AF60, &tLocal9, pArg1->n20);
+    crashy::LogAllThreads((void(*)(void*,void*))sub_000000014196AF60, &tLocal9, pArg1->n20);
     sub_00000001438239D0((Object_1438239D0*)(&tLocal9), (void*)"<Exception.DebugModules:>\n");
-    sub_00000001438209B0((void*)sub_000000014196AF60, &tLocal9);
+    crashy::LogModules((void*)sub_000000014196AF60, &tLocal9);
     sub_00000001438239D0((Object_1438239D0*)(&tLocal9), (void*)"<:Exception.DebugModules>\n");
     sub_00000001438239D0((Object_1438239D0*)(&tLocal9), (void*)"<Exception.HashBlock:>\n");
     sub_00000001438239D0((Object_1438239D0*)(&tLocal9), (void*)"DBG-OPTIONS<FunctionsOnly>\n");
     if (pArg1->p10)
     {
-        sub_0000000143821BB0(pArg1->n20, pArg1->p10, pArg1->n18, (void*)sub_000000014196AF60, &tLocal9, 0, 0, 0, 0, 0);
+        crashy::LogStackFrames(pArg1->n20, pArg1->p10, pArg1->n18, (void*)sub_000000014196AF60, &tLocal9, 0, 0, 0, 0, 0);
     }
     else
     {
-        sub_0000000143821A00(pArg1->n20, pLocal4, (void*)sub_000000014196AF60, &tLocal9, 0, 0, nLocal13, 0, 0, 0);
+        crashy::LogStackTrace(pArg1->n20, pLocal4, (void*)sub_000000014196AF60, &tLocal9, 0, 0, nLocal13, 0, 0, 0);
     }
     sub_00000001438239D0((Object_1438239D0*)(&tLocal9), (void*)"DBG-OPTIONS<>\n");
     sub_0000000141970620(g_000000014ADE17D0, sub_0000000141973580(&tLocal9));
     sub_00000001419705E0(g_000000014ADE17D0, (void*)"/Minidump.dmp");
-    unsigned char nLocal14 = sub_00000001438247E0(g_000000014ADE17D0, g_000000014600628A, pArg1->p28, 0);
+    unsigned char nLocal14 = NDebugHelp::WriteMiniDump(g_000000014ADE17D0, g_000000014600628A, pArg1->p28, 0);
     if (nLocal14)
     {
         crashy::Report::add_attachment(&tLocal9, g_000000014ADE17D0, 0);
     }
     sub_00000001438239D0((Object_1438239D0*)(&tLocal9), (void*)"<:Exception.HashBlock>\n");
-    sub_0000000143823770((sub_0000000140B6F570Strc*)(&tLocal9));
+    crashy::Report::close((sub_0000000140B6F570Strc*)(&tLocal9));
     Object_14196CBB0_6 tLocal15;
     sub_00000001419715C0((Object_1419715C0*)(&tLocal15));
     memset(&tLocal15, 0, 200);
@@ -191,17 +216,17 @@ int sub_000000014196CBB0(Object_14196CBB0_1* pArg1, void* pArg2)
         tLocal15.n18 |= 16;
     }
     int nLocal16 = 0;
-    for (; nLocal16 < sub_0000000141973600((char*)(&tLocal9)); ++nLocal16)
+    for (; nLocal16 < crashy::Report::num_attachments((char*)(&tLocal9)); ++nLocal16)
     {
         if ((unsigned long long)(long long)nLocal16 < 16)
         {
-            tLocal15.a20[nLocal16] = (long long)sub_0000000141973390((Obj14074CAC0*)(&tLocal9), nLocal16);
+            tLocal15.a20[nLocal16] = (long long)crashy::Report::attachment((Obj14074CAC0*)(&tLocal9), nLocal16);
             ++tLocal15.nA0;
         }
     }
     if (!sub_00000001437D7640() && true)
     {
-        sub_00000001438201A0(sub_00000001419735A0(&tLocal9), &tLocal15);
+        crashy::SubmitReport(sub_00000001419735A0(&tLocal9), &tLocal15);
     }
     gbWritingCrashReport = 0;
     sub_000000014381FB20(-1);

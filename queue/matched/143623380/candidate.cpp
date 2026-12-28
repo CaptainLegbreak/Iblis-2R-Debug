@@ -26,10 +26,12 @@ void* sub_0000000140548280(void*, int);   // 0x0000000140548280
 void* sub_0000000141573E70(unsigned char*, unsigned char);   // 0x0000000141573E70
 void* sub_0000000143625280(void*, unsigned char);   // 0x0000000143625280
 void* sub_0000000143625440(void*);   // 0x0000000143625440
+// iblis: differs this caller does not show the class behind the pointer
 void* sub_00000001436478A0(void*, void*);   // 0x00000001436478A0
 // iblis: differs this caller does not show the class behind the pointer
 bool sub_00000001437AC6D0(void*);   // 0x00000001437AC6D0
-bool sub_00000001437ADD20(void*, int);   // 0x00000001437ADD20
+bool bcCreateSemaphore(void*, int);   // 0x00000001437ADD20
+// iblis: differs this caller does not show the class behind the pointer
 
 // 0x0000000143623380
 void* sub_0000000143623380(Object_143623380* pArg1, void* pArg2)
@@ -50,6 +52,6 @@ void* sub_0000000143623380(Object_143623380* pArg1, void* pArg2)
     void* pLocal5 = &pArg1->nE8;
     sub_0000000143625280(pLocal5, 0);
     sub_00000001437AC6D0(&pArg1->nD0);
-    sub_00000001437ADD20(&pArg1->nD8, 0);
+    bcCreateSemaphore(&pArg1->nD8, 0);
     return pArg1;
 }

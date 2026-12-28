@@ -14,17 +14,17 @@ struct Object_1437ADD20
     void* p00;                          // 0x00
 };
 
-void sub_00000001437CFEE0();   // 0x00000001437CFEE0
+void bcPanic();   // 0x00000001437CFEE0
 
 // 0x00000001437ADD20
-bool sub_00000001437ADD20(Object_1437ADD20* pArg1, int nArg2)
+bool bcCreateSemaphore(Object_1437ADD20* pArg1, int nArg2)
 {
     pArg1->p00 = CreateSemaphoreExW(0, nArg2, 0x7FFFFFFF, 0, 0, 0x1F0003);
     if (!pArg1->p00)
     {
 #line 17 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\semaphore.win32.cpp"
         D2_ASSERT_FAIL("Failed to create bcSemaphore.");
-        sub_00000001437CFEE0();
+        bcPanic();
     }
     return true;
 }

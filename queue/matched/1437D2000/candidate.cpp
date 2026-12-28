@@ -19,7 +19,7 @@ struct Object_1437D2000_1
 {
 };
 
-void sub_00000001437CFEE0();   // 0x00000001437CFEE0
+void bcPanic();   // 0x00000001437CFEE0
 void* sub_00000001437D2380(void*, void*, void*);   // 0x00000001437D2380
 extern "C" unsigned long long strlen(const char*);
 
@@ -32,7 +32,7 @@ bool sub_00000001437D2000(Object_1437D2000* pArg1, void* pArg2)
     {
 #line 20 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\src\\named_mutex.win32.cpp"
         D2_ASSERT_FAIL("Failed to create bcRecursiveNamedMutex.");
-        sub_00000001437CFEE0();
+        bcPanic();
     }
     return true;
 }

@@ -30,13 +30,16 @@ struct Object_1438201A0_1
 extern char g_000000014B09E7D0[];   // 0x000000014B09E7D0
 extern char g_000000014B09EBD0[];   // 0x000000014B09EBD0
 void sub_0000000143820680(Object_143820680*, void*, void*, void*);   // 0x0000000143820680
-bool sub_0000000143825EC0(void*, int, void*);   // 0x0000000143825EC0
+bool LaunchProcess(void*, int, void*);   // 0x0000000143825EC0
+// iblis: differs this caller does not show the class behind the pointer
 unsigned char sub_0000000143826470(void*);   // 0x0000000143826470
 unsigned long long strlcpy(void*, void*, void*);   // 0x0000000143827290
 void* sub_0000000143827390(void*, void*, void*);   // 0x0000000143827390
 
+namespace crashy { bool SubmitReport(void* pArg1, Object_1438201A0_1* pArg2); }
+
 // 0x00000001438201A0
-bool sub_00000001438201A0(void* pArg1, Object_1438201A0_1* pArg2)
+bool crashy::SubmitReport(void* pArg1, Object_1438201A0_1* pArg2)
 {
     Object_1438201A0 tLocal1;
     tLocal1.p08 = g_000000014B09EBD0;
@@ -122,5 +125,5 @@ bool sub_00000001438201A0(void* pArg1, Object_1438201A0_1* pArg2)
         sub_0000000143820680((Object_143820680*)(&tLocal1), aLocal2, (void*)128, pArg2->pC0);
     }
     sub_0000000143820680((Object_143820680*)(&tLocal1), aLocal2, (void*)128, pArg1);
-    return sub_0000000143825EC0(tLocal1.p08, tLocal1.n00, aLocal2);
+    return LaunchProcess(tLocal1.p08, tLocal1.n00, aLocal2);
 }

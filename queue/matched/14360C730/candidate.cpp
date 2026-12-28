@@ -32,8 +32,10 @@ void* sub_0000000140335550(void*, void*);   // 0x0000000140335550
 void* sub_0000000141573E70(unsigned char*, unsigned char);   // 0x0000000141573E70
 bool bcIsPowerOf2(int);   // 0x0000000142D88DC0
 void* sub_000000014360C910(void*, void*, int);   // 0x000000014360C910
+// iblis: differs this caller does not show the class behind the pointer
 unsigned char sub_000000014378F650(void*);   // 0x000000014378F650
-bool sub_00000001437ADD20(void*, int);   // 0x00000001437ADD20
+bool bcCreateSemaphore(void*, int);   // 0x00000001437ADD20
+// iblis: differs this caller does not show the class behind the pointer
 
 // 0x000000014360C730
 void* sub_000000014360C730(Object_14360C730* pArg1, Object_14360C730_1* pArg2, unsigned int cachePageCount, int cachePageSize)
@@ -55,6 +57,6 @@ void* sub_000000014360C730(Object_14360C730* pArg1, Object_14360C730_1* pArg2, u
         sub_000000014360C910(pLocal3, pArg2, cachePageSize);
     }
     sub_000000014378F650(&pArg1->n10);
-    sub_00000001437ADD20(&pArg1->n18, 0);
+    bcCreateSemaphore(&pArg1->n18, 0);
     return pArg1;
 }

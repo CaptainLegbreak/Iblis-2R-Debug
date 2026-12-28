@@ -29,7 +29,7 @@ void* GUID(void*);   // 0x0000000143823200
 }}
 
 // 0x0000000143828500
-void sub_0000000143828500(Object_143828500_1* pArg1, Object_143828500* pArg2)
+void CopySignature(Object_143828500_1* pArg1, Object_143828500* pArg2)
 {
     pArg2->n20C = pArg1->n08;
     Object_143828500_2 tLocal1;

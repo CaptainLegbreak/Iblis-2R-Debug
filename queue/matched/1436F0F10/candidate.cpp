@@ -15,14 +15,14 @@ struct Object_1436F0F10
 };
 
 int sub_00000001436FA930(void*);   // 0x00000001436FA930
-void* sub_00000001436FF570(char);   // 0x00000001436FF570
+void* bcUtf8CharacterLength(char);   // 0x00000001436FF570
 
 // 0x00000001436F0F10
 int sub_00000001436F0F10(Object_1436F0F10* key)
 {
 #line 807 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Os\\src\\W32\\Input.cpp"
     D2_ASSERT_TEXT(key, "key != nullptr");
-    void* pLocal1 = sub_00000001436FF570((char)key->n00);
+    void* pLocal1 = bcUtf8CharacterLength((char)key->n00);
     if (!pLocal1)
     {
         return 0;

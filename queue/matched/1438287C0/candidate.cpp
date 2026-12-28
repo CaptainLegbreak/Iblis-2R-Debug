@@ -29,20 +29,21 @@ struct Object_1438287C0
     int n228;                               // 0x228
 };
 
-bool sub_00000001438282E0(unsigned short*);   // 0x00000001438282E0
-bool sub_0000000143828310(void*);   // 0x0000000143828310
-bool sub_0000000143828350(void*, int*, unsigned int*);   // 0x0000000143828350
-unsigned char sub_0000000143828710(long long, Object_143828710*, int, void*);   // 0x0000000143828710
+bool CheckDosHeader(unsigned short*);   // 0x00000001438282E0
+bool CheckNtHeaders(void*);   // 0x0000000143828310
+// iblis: differs this caller does not show the class behind the pointer
+bool GetDebugDirectoryRVA(void*, int*, unsigned int*);   // 0x0000000143828350
+unsigned char GetFirstDebugInfo(long long, Object_143828710*, int, void*);   // 0x0000000143828710
 
 // 0x00000001438287C0
-bool sub_00000001438287C0(Object_1438287C0_1* pArg1, Object_1438287C0* pArg2)
+bool GetModuleDebugInfo(Object_1438287C0_1* pArg1, Object_1438287C0* pArg2)
 {
     pArg2->p00 = pArg1;
     Object_1438287C0_1* pLocal1 = pArg1;
-    if (!sub_00000001438282E0((unsigned short*)pLocal1))
+    if (!CheckDosHeader((unsigned short*)pLocal1))
         return false;
     Object_1438287C0_2* pLocal2 = (Object_1438287C0_2*)((long long)pLocal1 + (long long)pLocal1->n3C);
-    if (!sub_0000000143828310(pLocal2))
+    if (!CheckNtHeaders(pLocal2))
         return false;
     pArg2->n08 = pLocal2->n50;
     pArg2->n224 = pLocal2->n08;
@@ -54,11 +55,11 @@ bool sub_00000001438287C0(Object_1438287C0_1* pArg1, Object_1438287C0* pArg2)
     }
     unsigned int nLocal3 = 0;
     unsigned int nLocal4 = 0;
-    if (sub_0000000143828350(&pLocal2->n18, (int*)(&nLocal3), &nLocal4) && nLocal3 != 0 && nLocal4 != 0)
+    if (GetDebugDirectoryRVA(&pLocal2->n18, (int*)(&nLocal3), &nLocal4) && nLocal3 != 0 && nLocal4 != 0)
     {
         Object_143828710* pLocal5 = (Object_143828710*)((long long)pArg1 + (unsigned long long)nLocal3);
         if ((unsigned long long)nLocal4 >= 28)
-            sub_0000000143828710((long long)pArg1, pLocal5, nLocal4, pArg2);
+            GetFirstDebugInfo((long long)pArg1, pLocal5, nLocal4, pArg2);
     }
     return true;
 }

@@ -47,18 +47,23 @@ struct Object_143603640
 
 void sub_0000000140BBFFF0(void*);   // 0x0000000140BBFFF0
 void* sub_00000001434DAC00(void*);   // 0x00000001434DAC00
+// iblis: differs this caller does not show the class behind the pointer
 bool sub_000000014360A0E0(D2AssertSite*, unsigned char const&);   // 0x000000014360A0E0
 void* sub_000000014360B410(void*, void*, void*, void*);   // 0x000000014360B410
+// iblis: differs this caller does not show the class behind the pointer
 void sub_000000014360BB40(void*);   // 0x000000014360BB40
 void sub_000000014360BB90(void*);   // 0x000000014360BB90
 void* sub_000000014360C030(void*, void*, int);   // 0x000000014360C030
 void* sub_000000014360C070(void*, void*, int);   // 0x000000014360C070
 void* sub_000000014360C0F0(void*, void*, int, int);   // 0x000000014360C0F0
 void* sub_000000014360C180(void*, void*, int, int);   // 0x000000014360C180
+// iblis: differs this caller does not show the class behind the pointer
 void* sub_000000014360C210(void*, void*, int, int);   // 0x000000014360C210
 void* sub_0000000143660EA0(void*, void*);   // 0x0000000143660EA0
+// iblis: differs this caller does not show the class behind the pointer
 bool sub_00000001437AC6D0(void*);   // 0x00000001437AC6D0
-bool sub_00000001437ADD20(void*, int);   // 0x00000001437ADD20
+bool bcCreateSemaphore(void*, int);   // 0x00000001437ADD20
+// iblis: differs this caller does not show the class behind the pointer
 
 // 0x0000000143603640
 void* sub_0000000143603640(Object_143603640* pArg1, void* pArg2, unsigned int nArg3, unsigned int nArg4, unsigned char nArg5, void* pArg6, void* pArg7, void* pArg8, void* pArg9, void* pArg10)
@@ -87,7 +92,7 @@ void* sub_0000000143603640(Object_143603640* pArg1, void* pArg2, unsigned int nA
     if (0)
         sub_0000000140BBFFF0(&pArg8);
     sub_00000001437AC6D0(&pArg1->n38);
-    sub_00000001437ADD20(&pArg1->n40, 0);
+    bcCreateSemaphore(&pArg1->n40, 0);
     if (nArg3 > 0 && nArg4 > 0)
         pArg1->p30 = sub_000000014360B410(pArg2, pArg2, &nArg3, &nArg4);
     unsigned char nLocal6 = 0;

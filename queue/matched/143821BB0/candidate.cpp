@@ -20,6 +20,7 @@ unsigned char sub_000000014381F910(int, unsigned char*, int);   // 0x00000001438
 bool sub_000000014381F970(int, long long*, long long*, void**);   // 0x000000014381F970
 int sub_000000014381FF20(Object_14381FF20*, int, void*, int);   // 0x000000014381FF20
 void sub_0000000143822480(void*, void*, void*, int, unsigned char);   // 0x0000000143822480
+// iblis: differs this caller does not show the class behind the pointer
 namespace crashy { 
 void GetSymbol(void*, void*);   // 0x0000000143827E70
 // iblis: differs the types here are the ones this caller shows; the other units saw plain pointers and integers
@@ -27,8 +28,10 @@ void GetSymbol(void*, void*);   // 0x0000000143827E70
 extern "C" unsigned long long strlen(const char*);
 
 struct Symbol_143821BB0 { char a00[848]; };
+namespace crashy { void LogStackFrames(int nArg1, void* pArg2, unsigned int nArg3, void* pArg4, void* pArg5, unsigned char nArg6, unsigned char nArg7, void*, void* pArg9, int nArg10); }
+
 // 0x0000000143821BB0
-void sub_0000000143821BB0(int nArg1, void* pArg2, unsigned int nArg3, void* pArg4, void* pArg5, unsigned char nArg6, unsigned char nArg7, void*, void* pArg9, int nArg10)
+void crashy::LogStackFrames(int nArg1, void* pArg2, unsigned int nArg3, void* pArg4, void* pArg5, unsigned char nArg6, unsigned char nArg7, void*, void* pArg9, int nArg10)
 {
     char aLocal7[1024];
     if (nArg7)

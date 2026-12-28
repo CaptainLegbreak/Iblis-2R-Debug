@@ -10,8 +10,10 @@ struct Object_143777E20
 
 extern "C" unsigned long long strlen(const char*);
 
+namespace bcDebugArgs { void UpdateStrLen(Object_143777E20* pArg1); }
+
 // 0x0000000143777E20
-void sub_0000000143777E20(Object_143777E20* pArg1)
+void bcDebugArgs::UpdateStrLen(Object_143777E20* pArg1)
 {
     unsigned long long nLocal1 = strlen((const char*)((char*)pArg1->p00 + pArg1->n10));
     void* pLocal2 = (void*)pArg1->n10;

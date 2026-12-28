@@ -178,7 +178,9 @@ char const* GetHostInfo();   // 0x00000001439DFBE0
 void* sub_00000001439DFEC0();   // 0x00000001439DFEC0
 void* sub_00000001439DFEE0(void*, long long, int*);   // 0x00000001439DFEE0
 void* sub_00000001439E0580();   // 0x00000001439E0580
-void* sub_00000001439E0780();   // 0x00000001439E0780
+namespace tracy {
+void* GetInitTime();   // 0x00000001439E0780
+}
 void sub_00000001439E2380(void*, void*);   // 0x00000001439E2380
 void* sub_00000001439E2460(Object_1439E2460*, Object_1439E2460_1*);   // 0x00000001439E2460
 bool sub_00000001439E2630(void*, void*);   // 0x00000001439E2630
@@ -237,7 +239,7 @@ void sub_00000001439DB4B0(Object_1439DB4B0* pArg1)
     unsigned char nLocal13 = 0;
     Packet_1439DB4B0 tPacket;
     sub_00000001439E2800(tPacket.a00, pArg1->f00);
-    sub_0000000140338080(tPacket.a08, sub_00000001439E0780());
+    sub_0000000140338080(tPacket.a08, tracy::GetInitTime());
     void* pLocal16 = &pArg1->n18;
     sub_0000000140338080(tPacket.a10, sub_00000001439E6EA0(pLocal16, 0));
     sub_00000001403380C0(tPacket.a18, pArg1->p10);

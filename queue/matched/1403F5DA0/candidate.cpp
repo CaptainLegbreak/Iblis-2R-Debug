@@ -31,10 +31,13 @@ extern int g_0000000149D39C4C;   // 0x0000000149D39C4C
 extern int g_0000000149D39C50;   // 0x0000000149D39C50
 bool sub_000000014033AD30(int*);   // 0x000000014033AD30
 void sub_00000001403F5BB0();   // 0x00000001403F5BB0
-void sub_0000000143780E20(void*, void*, void*, void*, int, void*);   // 0x0000000143780E20
+void bcDisplayError(void*, void*, void*, void*, int, void*);   // 0x0000000143780E20
+// iblis: differs this caller does not show the class behind the pointer
 void* sub_00000001437905E0(void*);   // 0x00000001437905E0
+// iblis: differs this caller does not show the class behind the pointer
 void sub_0000000143790650(void*);   // 0x0000000143790650
 int sub_0000000143791140(void*, void*, int, int);   // 0x0000000143791140
+// iblis: differs this caller does not show the class behind the pointer
 int bcReadFile(void**, void*, int, int*);   // 0x00000001437917F0
 
 // 0x00000001403F5DA0
@@ -53,7 +56,7 @@ void sub_00000001403F5DA0()
     int nLocal3 = bcReadFile(&pLocal1, &nLocal4, 4, &nLocal5);
     if ((unsigned long long)nLocal4 != 20)
     {
-        sub_0000000143780E20((void*)"Bad file size: \"Record.dr1\"", (void*)"nFileHeaderSize != sizeof(sgtReadFileHeader)", g_0000000145BDEE7B, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Record.cpp", 236, 0);
+        bcDisplayError((void*)"Bad file size: \"Record.dr1\"", (void*)"nFileHeaderSize != sizeof(sgtReadFileHeader)", g_0000000145BDEE7B, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Record.cpp", 236, 0);
         sub_0000000143790650(&pLocal1);
         return;
     }

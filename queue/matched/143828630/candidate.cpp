@@ -16,7 +16,8 @@ struct Object_143828630
     unsigned char n10;                      // 0x10
 };
 
-void sub_0000000143828500(void*, void*);   // 0x0000000143828500
+void CopySignature(void*, void*);   // 0x0000000143828500
+// iblis: differs this caller does not show the class behind the pointer
 int sub_00000001438291C0(void*, void*, void*);   // 0x00000001438291C0
 
 // 0x0000000143828630
@@ -25,6 +26,6 @@ unsigned char sub_0000000143828630(Object_143828630* pArg1, Object_143828630_1* 
     Object_143828630* pLocal1 = pArg1;
     sub_00000001438291C0(&pArg2->n10C, &pLocal1->n10, (void*)-1);
     pArg2->n220 = pLocal1->n0C;
-    sub_0000000143828500(pLocal1, pArg2);
+    CopySignature(pLocal1, pArg2);
     return 1;
 }

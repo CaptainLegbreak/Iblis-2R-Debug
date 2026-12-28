@@ -31,7 +31,7 @@ struct bcStackFrame
 void* sub_0000000143730870(void*);   // 0x0000000143730870
 void* bcWalkStack(void*);   // 0x0000000143782120
 // iblis: differs the types here are placeholders, and the code is the same
-void* sub_0000000143782820();   // 0x0000000143782820
+void* NtCurrentTeb();   // 0x0000000143782820
 extern "C" __declspec(dllimport) void RtlCaptureContext(void*);
 
 // 0x0000000143782040
@@ -45,7 +45,7 @@ void* sub_0000000143782040(bcStackFrame* pArg1)
     f.instruction = context.Rip;
     f.stack = context.Rsp;
     f.frame = context.Rbp;
-    f.limit = ((Object_143782040_2*)sub_0000000143782820())->p08;
+    f.limit = ((Object_143782040_2*)NtCurrentTeb())->p08;
     f.link = nullptr;
     bcWalkStack(&f);
     bcWalkStack(&f);

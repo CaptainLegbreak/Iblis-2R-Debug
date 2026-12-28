@@ -8,16 +8,17 @@ struct Object_143828310
     unsigned char n18;                  // 0x18
 };
 
-int sub_00000001438282A0(void*);   // 0x00000001438282A0
+int CheckPE32(void*);   // 0x00000001438282A0
+// iblis: differs this caller does not show the class behind the pointer
 
 // 0x0000000143828310
-bool sub_0000000143828310(Object_143828310* pArg1)
+bool CheckNtHeaders(Object_143828310* pArg1)
 {
     if (pArg1->n00 != 0x4550)
     {
         return false;
     }
-    if (!sub_00000001438282A0(&pArg1->n18))
+    if (!CheckPE32(&pArg1->n18))
     {
         return false;
     }

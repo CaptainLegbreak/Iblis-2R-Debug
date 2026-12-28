@@ -20,7 +20,7 @@ struct Object_143822130_1
 
 
 // 0x0000000143822130
-bool sub_0000000143822130(void* pArg1, void* pArg2)
+bool CollectModulesCallback(void* pArg1, void* pArg2)
 {
     Object_143822130_1* pLocal1 = (Object_143822130_1*)pArg2;
     if (!pLocal1)

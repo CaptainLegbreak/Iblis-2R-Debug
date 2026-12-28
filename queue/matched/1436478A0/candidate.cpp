@@ -29,7 +29,9 @@ extern void* g_0000000148245720;   // 0x0000000148245720
 void sub_00000001416FC730(void*);   // 0x00000001416FC730
 void* sub_000000014364DA80(void*, void*, int);   // 0x000000014364DA80
 void* sub_0000000143660DC0(void*);   // 0x0000000143660DC0
-bool sub_00000001437ADD20(void*, int);   // 0x00000001437ADD20
+// iblis: differs this caller does not show the class behind the pointer
+bool bcCreateSemaphore(void*, int);   // 0x00000001437ADD20
+// iblis: differs this caller does not show the class behind the pointer
 
 // 0x00000001436478A0
 void* sub_00000001436478A0(Object_1436478A0* pArg1, void** pArg2)
@@ -50,6 +52,6 @@ void* sub_00000001436478A0(Object_1436478A0* pArg1, void** pArg2)
     pArg1->n91 = 0;
     pArg1->n92 = 0;
     sub_00000001416FC730(&pArg1->n80);
-    sub_00000001437ADD20(&pArg1->n88, 0);
+    bcCreateSemaphore(&pArg1->n88, 0);
     return pArg1;
 }

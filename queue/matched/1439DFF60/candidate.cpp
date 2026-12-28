@@ -71,8 +71,12 @@ void sub_000000014033F6B0(Object_14033F6B0*, void*, int);   // 0x000000014033F6B
 int sub_0000000140367BA0(void*, void*, ...);   // 0x0000000140367BA0
 void sub_0000000142A12C20(const Made_142A11230&);   // 0x0000000142A12C20
 // iblis: differs an object made on the spot is handed on
-ProfilerBuffer* sub_00000001439DAAC0();   // 0x00000001439DAAC0
-ProfilerContext* sub_00000001439DAAE0();   // 0x00000001439DAAE0
+namespace tracy {
+ProfilerBuffer* GetToken();   // 0x00000001439DAAC0
+}
+namespace tracy {
+ProfilerContext* GetProfiler();   // 0x00000001439DAAE0
+}
 void sub_00000001439DB2F0(void*, int, void*);   // 0x00000001439DB2F0
 bool sub_00000001439E5520(Object_1439E5520*);   // 0x00000001439E5520
 void sub_00000001439E5FF0(Object_1439E5FF0*);   // 0x00000001439E5FF0
@@ -83,7 +87,7 @@ int sub_0000000143A451ED(void*, void*);   // 0x0000000143A451ED
 // 0x00000001439DFF60
 int sub_00000001439DFF60(Object_1439DFF60_1* pArg1)
 {
-    if (!sub_000000014033C620((Object_14033C620*)sub_00000001439DAAE0()))
+    if (!sub_000000014033C620((Object_14033C620*)tracy::GetProfiler()))
     {
         return 0;
     }
@@ -156,7 +160,7 @@ int sub_00000001439DFF60(Object_1439DFF60_1* pArg1)
     default:
         return 0;
     }
-    void* pLocal3 = sub_00000001439DAAC0();
+    void* pLocal3 = tracy::GetToken();
     void* pLocal4 = sub_000000014033E5F0((D2Record140F0C810Strc*)pLocal3);
     long long nLocal6;
     Object_1439DFF60_2* pLocal5 = (Object_1439DFF60_2*)sub_000000014033E0D0((Object_14033E0D0*)pLocal3, &nLocal6);
@@ -164,7 +168,7 @@ int sub_00000001439DFF60(Object_1439DFF60_1* pArg1)
     pLocal5->p01 = (void*)sub_000000014033C580();
     pLocal5->p09 = g_000000014B0E89E0;
     sub_000000014033F6B0((Object_14033F6B0*)pLocal4, (void*)(nLocal6 + 1), 3);
-    void* pLocal7 = sub_00000001439DAAE0();
+    void* pLocal7 = tracy::GetProfiler();
     sub_00000001439DB2F0(pLocal7, 60, (void*)"KiUserExceptionDispatcher");
     void* pLocal8 = sub_0000000143A45001(4, 0);
     if (pLocal8 == (void*)-1)
@@ -194,15 +198,15 @@ int sub_00000001439DFF60(Object_1439DFF60_1* pArg1)
         }
     } while (sub_0000000143A451ED(pLocal8, &tLocal9));
     CloseHandle(pLocal8);
-    void* pLocal13 = sub_00000001439DAAC0();
+    void* pLocal13 = tracy::GetToken();
     void* pLocal14 = sub_000000014033E5F0((D2Record140F0C810Strc*)pLocal13);
     long long nLocal16;
     Object_1439DFF60_4* pLocal15 = (Object_1439DFF60_4*)sub_000000014033E0D0((Object_14033E0D0*)pLocal13, &nLocal16);
     sub_0000000140338050(&pLocal15->n00, 39);
     sub_000000014033F6B0((Object_14033F6B0*)pLocal14, (void*)(nLocal16 + 1), 3);
     sub_0000000142A12C20(Made_142A11230(500));
-    sub_00000001439E5FF0((Object_1439E5FF0*)sub_00000001439DAAE0());
-    while (!sub_00000001439E5520((Object_1439E5520*)sub_00000001439DAAE0()))
+    sub_00000001439E5FF0((Object_1439E5FF0*)tracy::GetProfiler());
+    while (!sub_00000001439E5520((Object_1439E5520*)tracy::GetProfiler()))
     {
         sub_0000000142A12C20(Made_142A11230(10));
     }

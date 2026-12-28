@@ -16,13 +16,13 @@ struct Object_143828D00_1
     long long _unk0x00[130];
 };
 
-bool sub_0000000143828970(void*, void*, void*, void*, int);   // 0x0000000143828970
+bool ExecuteEnumCallback(void*, void*, void*, void*, int);   // 0x0000000143828970
 void* sub_0000000143A45001(int, int);   // 0x0000000143A45001
 int sub_0000000143A45043(void*, void*);   // 0x0000000143A45043
 int sub_0000000143A45049(void*, void*);   // 0x0000000143A45049
 
 // 0x0000000143828D00
-bool sub_0000000143828D00(void* pArg1, void* pArg2)
+bool EnumModuleDebugInfo_TH32(void* pArg1, void* pArg2)
 {
     void* pLocal1 = sub_0000000143A45001(8, 0);
     if (pLocal1 == (void*)-1)
@@ -36,7 +36,7 @@ bool sub_0000000143828D00(void* pArg1, void* pArg2)
         do
         {
             Object_143828D00_1 tLocal3;
-            if (!sub_0000000143828970(pArg1, pArg2, tLocal2.p18, &tLocal3, -1))
+            if (!ExecuteEnumCallback(pArg1, pArg2, tLocal2.p18, &tLocal3, -1))
             {
                 break;
             }

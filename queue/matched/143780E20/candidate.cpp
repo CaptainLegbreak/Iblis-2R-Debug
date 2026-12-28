@@ -11,7 +11,7 @@ void _bcOutputError(void*, void*, int);   // 0x0000000143781080
 unsigned char _bcDisplayError(void*, void*, void*, void*, int, void*);   // 0x00000001437D0C60
 
 // 0x0000000143780E20
-unsigned char sub_0000000143780E20(void* title, void* message, void* details, void* file, int line, Object_143780E20* ignoreAlways)
+unsigned char bcDisplayError(void* title, void* message, void* details, void* file, int line, Object_143780E20* ignoreAlways)
 {
     if (ignoreAlways && ignoreAlways->n00)
     {

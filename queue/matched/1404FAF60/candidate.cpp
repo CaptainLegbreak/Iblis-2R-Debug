@@ -51,7 +51,8 @@ void sub_000000014064D7E0(Object_14064D7E0*);   // 0x000000014064D7E0
 void sub_000000014064DA20(Object_14064DA20*);   // 0x000000014064DA20
 void ITEM_HandleItemToCursor(Object_14064E050*);   // 0x000000014064E050
 void sub_0000000141969E50(void*, ...);   // 0x0000000141969E50
-void sub_0000000143780E20(void*, void*, void*, void*, int, void*);   // 0x0000000143780E20
+void bcDisplayError(void*, void*, void*, void*, int, void*);   // 0x0000000143780E20
+// iblis: differs this caller does not show the class behind the pointer
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x00000001404FAF60
@@ -61,7 +62,7 @@ void Handle_SCMD_ITEMEX(Object_1404FAF60* pArg1)
     unsigned long long nLocal1 = (unsigned long long)(unsigned int)pArg1->n02;
     if (nLocal1 < 8 || nLocal1 > 252)
     {
-        sub_0000000143780E20((void*)"Malformed Command", (void*)"cmdSize >= offsetof(SCmdItemEx, bBuf) && cmdSize <= sizeof(*cmd)", (void*)"Invalid length for SCmdItemEx", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x11EC, 0);
+        bcDisplayError((void*)"Malformed Command", (void*)"cmdSize >= offsetof(SCmdItemEx, bBuf) && cmdSize <= sizeof(*cmd)", (void*)"Invalid length for SCmdItemEx", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x11EC, 0);
         return;
     }
     memcpy(&tLocal2, pArg1, nLocal1);

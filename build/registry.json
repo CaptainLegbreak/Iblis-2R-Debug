@@ -409383,10 +409383,10 @@
 "text": "void sub_0000000141972FE0(Array_141972FE0* pArray);"
 },
 "0x0000000141973390": {
-"name": "sub_0000000141973390",
+"name": "crashy::Report::attachment",
 "proto": "Entry14074CAC0*(Obj14074CAC0*,int)",
 "source": "definition in 0x0000000141973390",
-"text": "Entry14074CAC0* sub_0000000141973390(Obj14074CAC0* pThis, int nIndex);"
+"text": "Entry14074CAC0* crashy::Report::attachment(Obj14074CAC0* pThis, int nIndex);"
 },
 "0x00000001419733C0": {
 "name": "begin",
@@ -409467,10 +409467,10 @@
 "text": null
 },
 "0x0000000141973600": {
-"name": "sub_0000000141973600",
+"name": "crashy::Report::num_attachments",
 "proto": "int(char*)",
 "source": "definition in 0x0000000141973600",
-"text": "int sub_0000000141973600(char* pThis);"
+"text": "int crashy::Report::num_attachments(char* pThis);"
 },
 "0x0000000141973620": {
 "name": "sub_0000000141973620",
@@ -634929,10 +634929,10 @@
 "text": "void* sub_00000001436FEC40(void*);"
 },
 "0x00000001436FF570": {
-"name": "sub_00000001436FF570",
+"name": "bcUtf8CharacterLength",
 "proto": "void*(char)",
 "source": "definition in 0x00000001436FF570",
-"text": "void* sub_00000001436FF570(char cArg1);"
+"text": "void* bcUtf8CharacterLength(char cArg1);"
 },
 "0x00000001436FF670": {
 "name": "sub_00000001436FF670",
@@ -644169,10 +644169,10 @@
 "text": "void* sub_00000001437774D0(void* dst, void* dstLen, unsigned char value);"
 },
 "0x0000000143777530": {
-"name": "sub_0000000143777530",
+"name": "bcToDebugString",
 "proto": "void*(void*,void*,void*)",
 "source": "definition in 0x0000000143777530",
-"text": "void* sub_0000000143777530(void* dst, void* dstLen, void* value);"
+"text": "void* bcToDebugString(void* dst, void* dstLen, void* value);"
 },
 "0x00000001437775B0": {
 "name": "sub_00000001437775B0",
@@ -644235,16 +644235,16 @@
 "text": "void* bcToDebugStringNotSet(void* dst, void* dstLen);"
 },
 "0x0000000143777CD0": {
-"name": "sub_0000000143777CD0",
+"name": "bcDebugArgs::AppendPrefix",
 "proto": "void(Object_143777CD0*)",
 "source": "definition in 0x0000000143777CD0",
-"text": "void sub_0000000143777CD0(Object_143777CD0* pArg1);"
+"text": "void bcDebugArgs::AppendPrefix(Object_143777CD0* pArg1);"
 },
 "0x0000000143777E20": {
-"name": "sub_0000000143777E20",
+"name": "bcDebugArgs::UpdateStrLen",
 "proto": "void(Object_143777E20*)",
 "source": "definition in 0x0000000143777E20",
-"text": "void sub_0000000143777E20(Object_143777E20* pArg1);"
+"text": "void bcDebugArgs::UpdateStrLen(Object_143777E20* pArg1);"
 },
 "0x0000000143777E80": {
 "name": "bcDebugArgs::Truncate",
@@ -644691,10 +644691,10 @@
 "text": "void* _bcStrCopySpan(void* dst, unsigned long long len, void* src, void* n);"
 },
 "0x000000014377FE40": {
-"name": "sub_000000014377FE40",
+"name": "bcIsUtf8Trailing",
 "proto": "bool(char)",
 "source": "definition in 0x000000014377FE40",
-"text": "bool sub_000000014377FE40(char cArg1);"
+"text": "bool bcIsUtf8Trailing(char cArg1);"
 },
 "0x000000014377FE80": {
 "name": "sub_000000014377FE80",
@@ -644787,10 +644787,10 @@
 "text": "bool _bcCallHandleError(void* record, void* detail);"
 },
 "0x0000000143780C10": {
-"name": "sub_0000000143780C10",
+"name": "bcGenericError",
 "proto": "void(Ctx_140B532B0*,void**)",
 "source": "definition in 0x0000000143780C10",
-"text": "void sub_0000000143780C10(Ctx_140B532B0* pCtx, void** ppValue);"
+"text": "void bcGenericError(Ctx_140B532B0* pCtx, void** ppValue);"
 },
 "0x0000000143780CD0": {
 "name": "sub_0000000143780CD0",
@@ -644805,16 +644805,16 @@
 "text": "bool sub_0000000143780DA0(void* pArg1, void* message, void* pArg3, void* file, int line, unsigned char* ignoreAlways);"
 },
 "0x0000000143780E20": {
-"name": "sub_0000000143780E20",
+"name": "bcDisplayError",
 "proto": "unsigned char(void*,void*,void*,void*,int,Object_143780E20*)",
 "source": "definition in 0x0000000143780E20",
-"text": "unsigned char sub_0000000143780E20(void* title, void* message, void* details, void* file, int line, Object_143780E20* ignoreAlways);"
+"text": "unsigned char bcDisplayError(void* title, void* message, void* details, void* file, int line, Object_143780E20* ignoreAlways);"
 },
 "0x0000000143780F10": {
-"name": "sub_0000000143780F10",
+"name": "_bcSetHandleError",
 "proto": "void*(void*)",
 "source": "definition in 0x0000000143780F10",
-"text": "void* sub_0000000143780F10(void* handler);"
+"text": "void* _bcSetHandleError(void* handler);"
 },
 "0x0000000143780F60": {
 "name": "sub_0000000143780F60",
@@ -644901,10 +644901,10 @@
 "text": "void* sub_0000000143781B80(long long dst, long long len, void** pArg3, void* pArg4, void* pArg5, void* pArg6, void* pArg7, void* pArg8);"
 },
 "0x0000000143781C80": {
-"name": "sub_0000000143781C80",
+"name": "bcMultiToString",
 "proto": "void*(long long,void*,void*,void*,void*,void*,void*)",
 "source": "definition in 0x0000000143781C80",
-"text": "void* sub_0000000143781C80(long long dst, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6, void* pArg7);"
+"text": "void* bcMultiToString(long long dst, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6, void* pArg7);"
 },
 "0x0000000143781D00": {
 "name": "sub_0000000143781D00",
@@ -644979,10 +644979,10 @@
 "text": "int _NtQueryInformationThreadInitialize(void* pArg1, int b, void* pArg3, int d, void* e);"
 },
 "0x0000000143782820": {
-"name": "sub_0000000143782820",
+"name": "NtCurrentTeb",
 "proto": "void*()",
 "source": "definition in 0x0000000143782820",
-"text": "void* sub_0000000143782820();"
+"text": "void* NtCurrentTeb();"
 },
 "0x0000000143782830": {
 "name": "bcVSPrintf",
@@ -647343,10 +647343,10 @@
 "text": "void sub_00000001437AC860(void*);"
 },
 "0x00000001437AC900": {
-"name": "sub_00000001437AC900",
+"name": "bcCreateSyncEvent",
 "proto": "bool(Object_1437AC900*,unsigned char,unsigned char)",
 "source": "definition in 0x00000001437AC900",
-"text": "bool sub_00000001437AC900(Object_1437AC900* pArg1, unsigned char nArg2, unsigned char nArg3);"
+"text": "bool bcCreateSyncEvent(Object_1437AC900* pArg1, unsigned char nArg2, unsigned char nArg3);"
 },
 "0x00000001437AC980": {
 "name": "sub_00000001437AC980",
@@ -647421,10 +647421,10 @@
 "text": "void* sub_00000001437ADCF0(void* n);"
 },
 "0x00000001437ADD20": {
-"name": "sub_00000001437ADD20",
+"name": "bcCreateSemaphore",
 "proto": "bool(Object_1437ADD20*,int)",
 "source": "definition in 0x00000001437ADD20",
-"text": "bool sub_00000001437ADD20(Object_1437ADD20* pArg1, int nArg2);"
+"text": "bool bcCreateSemaphore(Object_1437ADD20* pArg1, int nArg2);"
 },
 "0x00000001437ADDA0": {
 "name": "sub_00000001437ADDA0",
@@ -649269,10 +649269,10 @@
 "text": "int sub_00000001437CFEC0(int, int);"
 },
 "0x00000001437CFEE0": {
-"name": "sub_00000001437CFEE0",
+"name": "bcPanic",
 "proto": "void()",
 "source": "definition in 0x00000001437CFEE0",
-"text": "void sub_00000001437CFEE0();"
+"text": "void bcPanic();"
 },
 "0x00000001437CFF10": {
 "name": "sub_00000001437CFF10",
@@ -649305,22 +649305,22 @@
 "text": "int _bcHideMainWindowEnumThreadWndProc(void* hwnd, void* pArg2);"
 },
 "0x00000001437D03B0": {
-"name": "sub_00000001437D03B0",
+"name": "_bcHideMainWindow",
 "proto": "void()",
 "source": "definition in 0x00000001437D03B0",
-"text": "void sub_00000001437D03B0();"
+"text": "void _bcHideMainWindow();"
 },
 "0x00000001437D03E0": {
-"name": "sub_00000001437D03E0",
+"name": "_bcDisplayError_TaskDialog",
 "proto": "bool(void*,void*,void*,void*,void*,int,Object_1437D03E0_6*)",
 "source": "definition in 0x00000001437D03E0",
-"text": "bool sub_00000001437D03E0(void* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, int nArg6, Object_1437D03E0_6* pArg7);"
+"text": "bool _bcDisplayError_TaskDialog(void* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, int nArg6, Object_1437D03E0_6* pArg7);"
 },
 "0x00000001437D08B0": {
-"name": "sub_00000001437D08B0",
+"name": "_bcDisplayError_MessageBox",
 "proto": "bool(void*,void*,void*,void*,int)",
 "source": "definition in 0x00000001437D08B0",
-"text": "bool sub_00000001437D08B0(void* pArg1, void* pArg2, void* pArg3, void* pArg4, int nArg5);"
+"text": "bool _bcDisplayError_MessageBox(void* pArg1, void* pArg2, void* pArg3, void* pArg4, int nArg5);"
 },
 "0x00000001437D0C60": {
 "name": "_bcDisplayError",
@@ -652227,10 +652227,10 @@
 "text": "void sub_0000000143820170();"
 },
 "0x00000001438201A0": {
-"name": "sub_00000001438201A0",
+"name": "crashy::SubmitReport",
 "proto": "bool(void*,Object_1438201A0_1*)",
 "source": "definition in 0x00000001438201A0",
-"text": "bool sub_00000001438201A0(void* pArg1, Object_1438201A0_1* pArg2);"
+"text": "bool crashy::SubmitReport(void* pArg1, Object_1438201A0_1* pArg2);"
 },
 "0x0000000143820680": {
 "name": "sub_0000000143820680",
@@ -652239,34 +652239,34 @@
 "text": "void sub_0000000143820680(Object_143820680* pArg1, void* pArg2, void* pArg3, void* pArg4);"
 },
 "0x00000001438209B0": {
-"name": "sub_00000001438209B0",
+"name": "crashy::LogModules",
 "proto": "void(void*,void*)",
 "source": "definition in 0x00000001438209B0",
-"text": "void sub_00000001438209B0(void* pArg1, void* pArg2);"
+"text": "void crashy::LogModules(void* pArg1, void* pArg2);"
 },
 "0x0000000143820C10": {
-"name": "sub_0000000143820C10",
+"name": "crashy::LogThreadRegisters",
 "proto": "void(int,void*,void*)",
 "source": "definition in 0x0000000143820C10",
-"text": "void sub_0000000143820C10(int nArg1, void* pArg2, void* pArg3);"
+"text": "void crashy::LogThreadRegisters(int nArg1, void* pArg2, void* pArg3);"
 },
 "0x0000000143821A00": {
-"name": "sub_0000000143821A00",
+"name": "crashy::LogStackTrace",
 "proto": "void(int,void*,void*,void*,unsigned char,unsigned char,unsigned int,void*,int,int)",
 "source": "definition in 0x0000000143821A00",
-"text": "void sub_0000000143821A00(int nArg1, void* pArg2, void* pArg3, void* pArg4, unsigned char nArg5, unsigned char nArg6, unsigned int nArg7, void* pArg8, int nArg9, int nArg10);"
+"text": "void crashy::LogStackTrace(int nArg1, void* pArg2, void* pArg3, void* pArg4, unsigned char nArg5, unsigned char nArg6, unsigned int nArg7, void* pArg8, int nArg9, int nArg10);"
 },
 "0x0000000143821BB0": {
-"name": "sub_0000000143821BB0",
+"name": "crashy::LogStackFrames",
 "proto": "void(int,void*,unsigned int,void*,void*,unsigned char,unsigned char,void*,void*,int)",
 "source": "definition in 0x0000000143821BB0",
-"text": "void sub_0000000143821BB0(int nArg1, void* pArg2, unsigned int nArg3, void* pArg4, void* pArg5, unsigned char nArg6, unsigned char nArg7, void*, void* pArg9, int nArg10);"
+"text": "void crashy::LogStackFrames(int nArg1, void* pArg2, unsigned int nArg3, void* pArg4, void* pArg5, unsigned char nArg6, unsigned char nArg7, void*, void* pArg9, int nArg10);"
 },
 "0x0000000143821F70": {
-"name": "sub_0000000143821F70",
+"name": "crashy::LogAllThreads",
 "proto": "void(void(*)(void*,void*),void*,int)",
 "source": "definition in 0x0000000143821F70",
-"text": "void sub_0000000143821F70(Fn_143821F70 pArg1, void* pArg2, int nArg3);"
+"text": "void crashy::LogAllThreads(Fn_143821F70 pArg1, void* pArg2, int nArg3);"
 },
 "0x00000001438220C0": {
 "name": "sub_00000001438220C0",
@@ -652275,16 +652275,16 @@
 "text": "int sub_00000001438220C0(void** pArg1, void** pArg2);"
 },
 "0x0000000143822130": {
-"name": "sub_0000000143822130",
+"name": "CollectModulesCallback",
 "proto": "bool(void*,void*)",
 "source": "definition in 0x0000000143822130",
-"text": "bool sub_0000000143822130(void* pArg1, void* pArg2);"
+"text": "bool CollectModulesCallback(void* pArg1, void* pArg2);"
 },
 "0x00000001438221C0": {
-"name": "sub_00000001438221C0",
+"name": "FormatModuleDebugInfo",
 "proto": "void(Object_1438221C0*,void*,unsigned int)",
 "source": "definition in 0x00000001438221C0",
-"text": "void sub_00000001438221C0(Object_1438221C0* pArg1, void* pArg2, unsigned int nArg3);"
+"text": "void FormatModuleDebugInfo(Object_1438221C0* pArg1, void* pArg2, unsigned int nArg3);"
 },
 "0x0000000143822480": {
 "name": "sub_0000000143822480",
@@ -652389,10 +652389,10 @@
 "text": "bool open(Object_143823530_2* pArg1, void* pArg2);"
 },
 "0x0000000143823770": {
-"name": "sub_0000000143823770",
+"name": "crashy::Report::close",
 "proto": "bool(sub_0000000140B6F570Strc*)",
 "source": "definition in 0x0000000143823770",
-"text": "bool sub_0000000143823770(sub_0000000140B6F570Strc* p);"
+"text": "bool crashy::Report::close(sub_0000000140B6F570Strc* p);"
 },
 "0x00000001438237F0": {
 "name": "add_attachment",
@@ -652491,10 +652491,10 @@
 "text": "unsigned char sub_0000000143824650(void* pArg1, void* pArg2, void* pArg3);"
 },
 "0x00000001438247E0": {
-"name": "sub_00000001438247E0",
+"name": "NDebugHelp::WriteMiniDump",
 "proto": "unsigned char(void*,void*,void*,int)",
 "source": "definition in 0x00000001438247E0",
-"text": "unsigned char sub_00000001438247E0(void* pArg1, void* pArg2, void* pArg3, int nArg4);"
+"text": "unsigned char NDebugHelp::WriteMiniDump(void* pArg1, void* pArg2, void* pArg3, int nArg4);"
 },
 "0x00000001438249D0": {
 "name": "sub_00000001438249D0",
@@ -652629,10 +652629,10 @@
 "text": "int snprintf(void*, void*, void*, ...);"
 },
 "0x0000000143826950": {
-"name": "sub_0000000143826950",
+"name": "crashy::internal::GetPathLeaf",
 "proto": "void*(void*)",
 "source": "definition in 0x0000000143826950",
-"text": "void* sub_0000000143826950(void* pArg1);"
+"text": "void* crashy::internal::GetPathLeaf(void* pArg1);"
 },
 "0x00000001438269F0": {
 "name": "GetPathLeaf",
@@ -652719,34 +652719,34 @@
 "text": "unsigned char sub_0000000143828140(int nArg1, Object_143828140* pArg2);"
 },
 "0x0000000143828240": {
-"name": "sub_0000000143828240",
+"name": "crashy::EnumerateModules",
 "proto": "void(void*,void*)",
 "source": "definition in 0x0000000143828240",
-"text": "void sub_0000000143828240(void* pArg1, void* pArg2);"
+"text": "void crashy::EnumerateModules(void* pArg1, void* pArg2);"
 },
 "0x00000001438282A0": {
-"name": "sub_00000001438282A0",
+"name": "CheckPE32",
 "proto": "int(unsigned short*)",
 "source": "definition in 0x00000001438282A0",
-"text": "int sub_00000001438282A0(unsigned short* pArg1);"
+"text": "int CheckPE32(unsigned short* pArg1);"
 },
 "0x00000001438282E0": {
-"name": "sub_00000001438282E0",
+"name": "CheckDosHeader",
 "proto": "bool(unsigned short*)",
 "source": "definition in 0x00000001438282E0",
-"text": "bool sub_00000001438282E0(unsigned short* pArg1);"
+"text": "bool CheckDosHeader(unsigned short* pArg1);"
 },
 "0x0000000143828310": {
-"name": "sub_0000000143828310",
+"name": "CheckNtHeaders",
 "proto": "bool(Object_143828310*)",
 "source": "definition in 0x0000000143828310",
-"text": "bool sub_0000000143828310(Object_143828310* pArg1);"
+"text": "bool CheckNtHeaders(Object_143828310* pArg1);"
 },
 "0x0000000143828350": {
-"name": "sub_0000000143828350",
+"name": "GetDebugDirectoryRVA",
 "proto": "bool(void*,int*,unsigned int*)",
 "source": "definition in 0x0000000143828350",
-"text": "bool sub_0000000143828350(void* pArg1, int* pArg2, unsigned int* pArg3);"
+"text": "bool GetDebugDirectoryRVA(void* pArg1, int* pArg2, unsigned int* pArg3);"
 },
 "0x0000000143828420": {
 "name": "sub_0000000143828420",
@@ -652761,10 +652761,10 @@
 "text": "void sub_0000000143828490(void* pArg1, Object_143828490_1* pArg2, Object_143828490_3* pArg3);"
 },
 "0x0000000143828500": {
-"name": "sub_0000000143828500",
+"name": "CopySignature",
 "proto": "void(Object_143828500_1*,Object_143828500*)",
 "source": "definition in 0x0000000143828500",
-"text": "void sub_0000000143828500(Object_143828500_1* pArg1, Object_143828500* pArg2);"
+"text": "void CopySignature(Object_143828500_1* pArg1, Object_143828500* pArg2);"
 },
 "0x0000000143828580": {
 "name": "sub_0000000143828580",
@@ -652773,10 +652773,10 @@
 "text": "void* sub_0000000143828580(Object_143828580_1* pArg1, Object_143828580* pArg2);"
 },
 "0x00000001438285C0": {
-"name": "sub_00000001438285C0",
+"name": "GetDebugInfo",
 "proto": "unsigned char(int*,int,void*)",
 "source": "definition in 0x00000001438285C0",
-"text": "unsigned char sub_00000001438285C0(int* pArg1, int nArg2, void* pArg3);"
+"text": "unsigned char GetDebugInfo(int* pArg1, int nArg2, void* pArg3);"
 },
 "0x0000000143828630": {
 "name": "sub_0000000143828630",
@@ -652791,40 +652791,40 @@
 "text": "unsigned char sub_00000001438286A0(Object_1438286A0* pArg1, Object_1438286A0_1* pArg2);"
 },
 "0x0000000143828710": {
-"name": "sub_0000000143828710",
+"name": "GetFirstDebugInfo",
 "proto": "unsigned char(long long,Object_143828710*,int,void*)",
 "source": "definition in 0x0000000143828710",
-"text": "unsigned char sub_0000000143828710(long long nArg1, Object_143828710* pArg2, int nArg3, void* pArg4);"
+"text": "unsigned char GetFirstDebugInfo(long long nArg1, Object_143828710* pArg2, int nArg3, void* pArg4);"
 },
 "0x00000001438287C0": {
-"name": "sub_00000001438287C0",
+"name": "GetModuleDebugInfo",
 "proto": "bool(Object_1438287C0_1*,Object_1438287C0*)",
 "source": "definition in 0x00000001438287C0",
-"text": "bool sub_00000001438287C0(Object_1438287C0_1* pArg1, Object_1438287C0* pArg2);"
+"text": "bool GetModuleDebugInfo(Object_1438287C0_1* pArg1, Object_1438287C0* pArg2);"
 },
 "0x0000000143828970": {
-"name": "sub_0000000143828970",
+"name": "ExecuteEnumCallback",
 "proto": "bool(void*,void*,void*,void*,int)",
 "source": "definition in 0x0000000143828970",
-"text": "bool sub_0000000143828970(void* pArg1, void* pArg2, void* pArg3, void* pArg4, int nArg5);"
+"text": "bool ExecuteEnumCallback(void* pArg1, void* pArg2, void* pArg3, void* pArg4, int nArg5);"
 },
 "0x0000000143828AC0": {
-"name": "sub_0000000143828AC0",
+"name": "EnumModuleDebugInfo_PSAPI",
 "proto": "bool(void*,void*)",
 "source": "definition in 0x0000000143828AC0",
-"text": "bool sub_0000000143828AC0(void* pArg1, void* pArg2);"
+"text": "bool EnumModuleDebugInfo_PSAPI(void* pArg1, void* pArg2);"
 },
 "0x0000000143828D00": {
-"name": "sub_0000000143828D00",
+"name": "EnumModuleDebugInfo_TH32",
 "proto": "bool(void*,void*)",
 "source": "definition in 0x0000000143828D00",
-"text": "bool sub_0000000143828D00(void* pArg1, void* pArg2);"
+"text": "bool EnumModuleDebugInfo_TH32(void* pArg1, void* pArg2);"
 },
 "0x0000000143828DE0": {
-"name": "sub_0000000143828DE0",
+"name": "EnumModuleDebugInfo_Undocumented",
 "proto": "bool(void*,void*)",
 "source": "definition in 0x0000000143828DE0",
-"text": "bool sub_0000000143828DE0(void* pArg1, void* pArg2);"
+"text": "bool EnumModuleDebugInfo_Undocumented(void* pArg1, void* pArg2);"
 },
 "0x00000001438291C0": {
 "name": "sub_00000001438291C0",
@@ -670221,40 +670221,40 @@
 "text": "void sub_00000001439DAAA0(void*);"
 },
 "0x00000001439DAAC0": {
-"name": "sub_00000001439DAAC0",
+"name": "tracy::GetToken",
 "proto": "ProfilerBuffer*()",
 "source": "definition in 0x00000001439DAAC0",
-"text": "ProfilerBuffer* sub_00000001439DAAC0();"
+"text": "ProfilerBuffer* tracy::GetToken();"
 },
 "0x00000001439DAAE0": {
-"name": "sub_00000001439DAAE0",
+"name": "tracy::GetProfiler",
 "proto": "ProfilerContext*()",
 "source": "definition in 0x00000001439DAAE0",
-"text": "ProfilerContext* sub_00000001439DAAE0();"
+"text": "ProfilerContext* tracy::GetProfiler();"
 },
 "0x00000001439DAB00": {
-"name": "sub_00000001439DAB00",
+"name": "tracy::GetLockCounter",
 "proto": "void*()",
 "source": "definition in 0x00000001439DAB00",
-"text": "void* sub_00000001439DAB00();"
+"text": "void* tracy::GetLockCounter();"
 },
 "0x00000001439DAB20": {
-"name": "sub_00000001439DAB20",
+"name": "tracy::GetGpuCtxCounter",
 "proto": "void*()",
 "source": "definition in 0x00000001439DAB20",
-"text": "void* sub_00000001439DAB20();"
+"text": "void* tracy::GetGpuCtxCounter();"
 },
 "0x00000001439DAB40": {
-"name": "sub_00000001439DAB40",
+"name": "tracy::GetGpuCtx",
 "proto": "void*()",
 "source": "definition in 0x00000001439DAB40",
-"text": "void* sub_00000001439DAB40();"
+"text": "void* tracy::GetGpuCtx();"
 },
 "0x00000001439DAB60": {
-"name": "sub_00000001439DAB60",
+"name": "tracy::InitRPMallocThread",
 "proto": "void()",
 "source": "definition in 0x00000001439DAB60",
-"text": "void sub_00000001439DAB60();"
+"text": "void tracy::InitRPMallocThread();"
 },
 "0x00000001439DAB80": {
 "name": "sub_00000001439DAB80",
@@ -670449,76 +670449,76 @@
 "text": "void sub_00000001439DEAA0(Object_1439DEAA0* pArg1);"
 },
 "0x00000001439DEC00": {
-"name": "sub_00000001439DEC00",
+"name": "___tracy_alloc_srcloc",
 "proto": "unsigned char*(int,unsigned long long,unsigned char*)",
 "source": "definition in 0x00000001439DEC00",
-"text": "unsigned char* sub_00000001439DEC00(int nField, unsigned long long nValue, unsigned char* pTarget);"
+"text": "unsigned char* ___tracy_alloc_srcloc(int nField, unsigned long long nValue, unsigned char* pTarget);"
 },
 "0x00000001439DEC30": {
-"name": "sub_00000001439DEC30",
+"name": "___tracy_alloc_srcloc_name",
 "proto": "void*(int,void*,void*,void*,void*)",
 "source": "definition in 0x00000001439DEC30",
-"text": "void* sub_00000001439DEC30(int nArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5);"
+"text": "void* ___tracy_alloc_srcloc_name(int nArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5);"
 },
 "0x00000001439DEC80": {
-"name": "sub_00000001439DEC80",
+"name": "___tracy_emit_zone_begin",
 "proto": "void*(void*,int)",
 "source": "definition in 0x00000001439DEC80",
-"text": "void* sub_00000001439DEC80(void* pArg1, int nArg2);"
+"text": "void* ___tracy_emit_zone_begin(void* pArg1, int nArg2);"
 },
 "0x00000001439DEDF0": {
-"name": "sub_00000001439DEDF0",
+"name": "___tracy_emit_zone_begin_callstack",
 "proto": "void*(void*,int,int)",
 "source": "definition in 0x00000001439DEDF0",
-"text": "void* sub_00000001439DEDF0(void* pArg1, int nArg2, int nArg3);"
+"text": "void* ___tracy_emit_zone_begin_callstack(void* pArg1, int nArg2, int nArg3);"
 },
 "0x00000001439DEF80": {
-"name": "sub_00000001439DEF80",
+"name": "___tracy_emit_zone_begin_alloc",
 "proto": "void*(void*,int)",
 "source": "definition in 0x00000001439DEF80",
-"text": "void* sub_00000001439DEF80(void* pArg1, int nArg2);"
+"text": "void* ___tracy_emit_zone_begin_alloc(void* pArg1, int nArg2);"
 },
 "0x00000001439DF100": {
-"name": "sub_00000001439DF100",
+"name": "___tracy_emit_zone_begin_alloc_callstack",
 "proto": "void*(void*,int,int)",
 "source": "definition in 0x00000001439DF100",
-"text": "void* sub_00000001439DF100(void* pArg1, int nArg2, int nArg3);"
+"text": "void* ___tracy_emit_zone_begin_alloc_callstack(void* pArg1, int nArg2, int nArg3);"
 },
 "0x00000001439DF2A0": {
-"name": "sub_00000001439DF2A0",
+"name": "___tracy_emit_zone_end",
 "proto": "void(void*)",
 "source": "definition in 0x00000001439DF2A0",
-"text": "void sub_00000001439DF2A0(void* pArg1);"
+"text": "void ___tracy_emit_zone_end(void* pArg1);"
 },
 "0x00000001439DF3A0": {
-"name": "sub_00000001439DF3A0",
+"name": "___tracy_emit_zone_text",
 "proto": "void(Object_1439DF3A0,void*,unsigned long long)",
 "source": "definition in 0x00000001439DF3A0",
-"text": "void sub_00000001439DF3A0(Object_1439DF3A0 tArg1, void* pArg2, unsigned long long nArg3);"
+"text": "void ___tracy_emit_zone_text(Object_1439DF3A0 tArg1, void* pArg2, unsigned long long nArg3);"
 },
 "0x00000001439DF4F0": {
-"name": "sub_00000001439DF4F0",
+"name": "___tracy_emit_zone_name",
 "proto": "void(void*,void*,unsigned long long)",
 "source": "definition in 0x00000001439DF4F0",
-"text": "void sub_00000001439DF4F0(void* pArg1, void* pArg2, unsigned long long nArg3);"
+"text": "void ___tracy_emit_zone_name(void* pArg1, void* pArg2, unsigned long long nArg3);"
 },
 "0x00000001439DF800": {
-"name": "sub_00000001439DF800",
+"name": "___tracy_emit_frame_mark_start",
 "proto": "void(void*)",
 "source": "definition in 0x00000001439DF800",
-"text": "void sub_00000001439DF800(void* pArg1);"
+"text": "void ___tracy_emit_frame_mark_start(void* pArg1);"
 },
 "0x00000001439DF820": {
-"name": "sub_00000001439DF820",
+"name": "___tracy_emit_frame_mark_end",
 "proto": "void(void*)",
 "source": "definition in 0x00000001439DF820",
-"text": "void sub_00000001439DF820(void* pArg1);"
+"text": "void ___tracy_emit_frame_mark_end(void* pArg1);"
 },
 "0x00000001439DF840": {
-"name": "sub_00000001439DF840",
+"name": "___tracy_emit_frame_image",
 "proto": "void(void*,unsigned short,unsigned short,unsigned char,int)",
 "source": "definition in 0x00000001439DF840",
-"text": "void sub_00000001439DF840(void* pArg1, unsigned short nArg2, unsigned short nArg3, unsigned char nArg4, int nArg5);"
+"text": "void ___tracy_emit_frame_image(void* pArg1, unsigned short nArg2, unsigned short nArg3, unsigned char nArg4, int nArg5);"
 },
 "0x00000001439DF900": {
 "name": "sub_00000001439DF900",
@@ -670593,10 +670593,10 @@
 "text": "Object_1439E45A0& sub_00000001439E06A0();"
 },
 "0x00000001439E0780": {
-"name": "sub_00000001439E0780",
+"name": "tracy::GetInitTime",
 "proto": "void*()",
 "source": "definition in 0x00000001439E0780",
-"text": "void* sub_00000001439E0780();"
+"text": "void* tracy::GetInitTime();"
 },
 "0x00000001439E07A0": {
 "name": "sub_00000001439E07A0",

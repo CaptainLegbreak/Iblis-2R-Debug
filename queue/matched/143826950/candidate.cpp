@@ -8,8 +8,10 @@ struct Object_143826950
     unsigned char n01;                      // 0x01
 };
 
+namespace crashy { namespace internal { void* GetPathLeaf(void* pArg1); } }
+
 // 0x0000000143826950
-void* sub_0000000143826950(void* pArg1)
+void* crashy::internal::GetPathLeaf(void* pArg1)
 {
     void* pLocal1 = pArg1;
     Object_143826950* pLocal2 = (Object_143826950*)strrchr((const char*)pLocal1, 47);

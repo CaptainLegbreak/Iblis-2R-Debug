@@ -7,8 +7,10 @@ struct sub_0000000140B6F570Strc
     _iobuf* pFile;
 };
 
+namespace crashy { namespace Report { bool close(sub_0000000140B6F570Strc* p); } }
+
 // 0x0000000143823770
-bool sub_0000000143823770(sub_0000000140B6F570Strc* p)
+bool crashy::Report::close(sub_0000000140B6F570Strc* p)
 {
     if (p->pFile)
     {

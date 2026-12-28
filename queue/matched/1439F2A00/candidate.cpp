@@ -69,8 +69,12 @@ void* sub_00000001403380C0(void*, void*);   // 0x00000001403380C0
 void* sub_000000014033E0D0(Object_14033E0D0*, long long*);   // 0x000000014033E0D0
 void** sub_000000014033E5F0(D2Record140F0C810Strc*);   // 0x000000014033E5F0
 void sub_000000014033F6B0(Object_14033F6B0*, void*, int);   // 0x000000014033F6B0
-ProfilerBuffer* sub_00000001439DAAC0();   // 0x00000001439DAAC0
-ProfilerContext* sub_00000001439DAAE0();   // 0x00000001439DAAE0
+namespace tracy {
+ProfilerBuffer* GetToken();   // 0x00000001439DAAC0
+}
+namespace tracy {
+ProfilerContext* GetProfiler();   // 0x00000001439DAAE0
+}
 void sub_00000001439DB360(void*, void*, void*, E8);   // 0x00000001439DB360
 void* sub_00000001439F3750(void*, void*);   // 0x00000001439F3750
 int sub_0000000143A45289(void*, void*, int);   // 0x0000000143A45289
@@ -95,7 +99,7 @@ void SysTraceSendExternalName(void* pArg1)
             void* pLocal4 = wcstombs(&tLocal5, pLocal3, (void*)256);
             if (pLocal4)
             {
-                void* pLocal6 = sub_00000001439DAAE0();
+                void* pLocal6 = tracy::GetProfiler();
                 sub_00000001439DB360(pLocal6, pArg1, &tLocal5, (E8)71);
                 nLocal1 = 1;
             }
@@ -125,7 +129,7 @@ void SysTraceSendExternalName(void* pArg1)
                             Object_1439F2A00_3 tLocal18;
                             if (((int (*)(void*, void*, void*, int))g_000000014B0EA050)(pLocal11, tLocal12.a00[nLocal17], &tLocal18, 24) && nLocal9 >= tLocal18.n00 && (void*)nLocal9 <= (void*)(tLocal18.n00 + (unsigned long long)tLocal18.n08) && ((int (*)(void*, void*, void*, int))g_000000014B0EA058)(pLocal11, tLocal12.a00[nLocal17], &tLocal19, 0x400))
                             {
-                                void* pLocal20 = sub_00000001439DAAE0();
+                                void* pLocal20 = tracy::GetProfiler();
                                 sub_00000001439DB360(pLocal20, pArg1, &tLocal19, (E8)71);
                                 nLocal1 = 1;
                             }
@@ -138,14 +142,14 @@ void SysTraceSendExternalName(void* pArg1)
         CloseHandle(pLocal2);
         if (!nLocal1)
         {
-            void* pLocal21 = sub_00000001439DAAE0();
+            void* pLocal21 = tracy::GetProfiler();
             sub_00000001439DB360(pLocal21, pArg1, (void*)"???", (E8)71);
             nLocal1 = 1;
         }
         if (nLocal7)
         {
             void* pLocal22 = (void*)(unsigned long long)nLocal7;
-            void* pLocal23 = sub_00000001439DAAC0();
+            void* pLocal23 = tracy::GetToken();
             void* pLocal24 = sub_000000014033E5F0((D2Record140F0C810Strc*)pLocal23);
             long long nLocal26;
             Object_1439F2A00_5* pLocal25 = (Object_1439F2A00_5*)sub_000000014033E0D0((Object_14033E0D0*)pLocal23, &nLocal26);
@@ -155,7 +159,7 @@ void SysTraceSendExternalName(void* pArg1)
             sub_000000014033F6B0((Object_14033F6B0*)pLocal24, (void*)(nLocal26 + 1), 3);
             if (nLocal7 == 4)
             {
-                void* pLocal27 = sub_00000001439DAAE0();
+                void* pLocal27 = tracy::GetProfiler();
                 sub_00000001439DB360(pLocal27, pArg1, (void*)"System", (E8)70);
                 return;
             }
@@ -178,7 +182,7 @@ void SysTraceSendExternalName(void* pArg1)
                         {
                             ++nLocal31;
                         }
-                        void* pLocal32 = sub_00000001439DAAE0();
+                        void* pLocal32 = tracy::GetProfiler();
                         sub_00000001439DB360(pLocal32, pArg1, (void*)nLocal31, (E8)70);
                         return;
                     }
@@ -188,9 +192,9 @@ void SysTraceSendExternalName(void* pArg1)
     }
     if (!nLocal1)
     {
-        void* pLocal33 = sub_00000001439DAAE0();
+        void* pLocal33 = tracy::GetProfiler();
         sub_00000001439DB360(pLocal33, pArg1, (void*)"???", (E8)71);
     }
-    void* pLocal34 = sub_00000001439DAAE0();
+    void* pLocal34 = tracy::GetProfiler();
     sub_00000001439DB360(pLocal34, pArg1, (void*)"???", (E8)70);
 }

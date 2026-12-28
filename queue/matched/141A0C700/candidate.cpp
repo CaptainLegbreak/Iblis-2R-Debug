@@ -35,7 +35,8 @@ void* sub_0000000142A17440(void*, void*, void*);   // 0x0000000142A17440
 bool sub_0000000142A18250(Object_142A18250*, void*, unsigned short);   // 0x0000000142A18250
 bool sub_000000014378F980(void*);   // 0x000000014378F980
 unsigned long long sub_000000014378F9C0(sub_000000014378F9C0_Thread const*);   // 0x000000014378F9C0
-bool sub_00000001437AC900(void*, unsigned char, unsigned char);   // 0x00000001437AC900
+bool bcCreateSyncEvent(void*, unsigned char, unsigned char);   // 0x00000001437AC900
+// iblis: differs this caller does not show the class behind the pointer
 
 // 0x0000000141A0C700
 void* sub_0000000141A0C700(void* pArg1, void* pArg2, int nArg3)
@@ -52,7 +53,7 @@ void* sub_0000000141A0C700(void* pArg1, void* pArg2, int nArg3)
     pLocal1->n50 = 0;
     pLocal1->pA8 = pArg2;
     pLocal1->nB0 = nArg3;
-    sub_00000001437AC900(&pLocal1->n48, 0, 0);
+    bcCreateSyncEvent(&pLocal1->n48, 0, 0);
     sub_0000000141969E50((void*)"Created Thread ID: %04x for Connect Async (%s)\n", (int)sub_000000014378F9C0((sub_000000014378F9C0_Thread const*)(&pLocal1->n08)), &((Object_141A0C700_1*)(&pLocal1->n54))->n00);
     if (!pLocal1->p40)
     {

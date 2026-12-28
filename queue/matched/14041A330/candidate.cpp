@@ -9,14 +9,19 @@ struct Object_14041A330
 };
 
 void* sub_0000000143777850(void*, void*, int);   // 0x0000000143777850
-void sub_0000000143777CD0(void*);   // 0x0000000143777CD0
-void sub_0000000143777E20(void*);   // 0x0000000143777E20
+namespace bcDebugArgs {
+void AppendPrefix(void*);   // 0x0000000143777CD0
 // iblis: differs this caller does not show the class behind the pointer
+}
+namespace bcDebugArgs {
+void UpdateStrLen(void*);   // 0x0000000143777E20
+// iblis: differs this caller does not show the class behind the pointer
+}
 
 // 0x000000014041A330
 void sub_000000014041A330(Object_14041A330* pArg1, int* pArg2)
 {
-    sub_0000000143777CD0(pArg1);
+    bcDebugArgs::AppendPrefix(pArg1);
     sub_0000000143777850((void*)(pArg1->n00 + pArg1->n10), (void*)(pArg1->n08 - pArg1->n10), *pArg2);
-    sub_0000000143777E20(pArg1);
+    bcDebugArgs::UpdateStrLen(pArg1);
 }

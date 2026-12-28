@@ -62,7 +62,9 @@ struct ThreadNameData
 std::atomic<ThreadNameData*>& GetThreadNameData();   // 0x00000001439E07A0
 // iblis: differs this is the library's own prototype; the other units have placeholders with plain pointers and integers
 
+namespace tracy {
 void InitRPMallocThread();   // 0x00000001439DAB60
+}
 
 // 0x00000001439E9DA0
 void SetThreadName( const char* name )
@@ -71,7 +73,7 @@ void SetThreadName( const char* name )
     mbstowcs( buf, name, 256 );   // 0x0000000143AF9610
     SetThreadDescription( GetCurrentThread(), buf );
     {
-        InitRPMallocThread();
+        tracy::InitRPMallocThread();
         const auto sz = strlen( name );
         char* buf = (char*)tracy_malloc( sz+1 );
         memcpy( buf, name, sz );
@@ -552,7 +554,7 @@ static constexpr size_t QueueDataSize[] = {
 
 namespace tracy
 {
-void InitRPMallocThread();
+void tracy::InitRPMallocThread();
 
 }
 
@@ -563,7 +565,7 @@ struct ThreadHandleWrapper
     uint64_t val;
 };
 
-void InitRPMallocThread();
+void tracy::InitRPMallocThread();
 
 thread_local ThreadHandleWrapper s_threadHandle { detail::GetThreadHandleImpl() };
 

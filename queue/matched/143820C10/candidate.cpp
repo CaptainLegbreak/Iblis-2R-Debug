@@ -45,8 +45,10 @@ int sub_0000000142074940(void*, void*, void*, void*, ...);   // 0x00000001420749
 // iblis: differs it takes any number of arguments after these
 unsigned char sub_0000000143828140(int, Object_143828140*);   // 0x0000000143828140
 
+namespace crashy { void LogThreadRegisters(int nArg1, void* pArg2, void* pArg3); }
+
 // 0x0000000143820C10
-void sub_0000000143820C10(int nArg1, void* pArg2, void* pArg3)
+void crashy::LogThreadRegisters(int nArg1, void* pArg2, void* pArg3)
 {
     CONTEXT tLocal1;
     if (!sub_0000000143828140(nArg1, (Object_143828140*)(&tLocal1)))

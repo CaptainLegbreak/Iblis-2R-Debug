@@ -11,5 +11,19 @@
  "functions_verified": [
   "0x00000001439DAB40"
  ],
- "verified": "2026-12-24 22:27:26"
+ "verified": "2026-12-24 22:27:26",
+ "imports": {},
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2d-kn28",
+   "verified": "2026-12-28 04:36:41",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x00000001439DAB40"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

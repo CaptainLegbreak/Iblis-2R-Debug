@@ -14,8 +14,10 @@ void Append(Object_14377EC80*, void*);   // 0x000000014377EC80
 }
 extern "C" unsigned long long strlen(const char*);
 
+namespace bcDebugArgs { void AppendPrefix(Object_143777CD0* pArg1); }
+
 // 0x0000000143777CD0
-void sub_0000000143777CD0(Object_143777CD0* pArg1)
+void bcDebugArgs::AppendPrefix(Object_143777CD0* pArg1)
 {
     if ((char)((unsigned char*)pArg1->m_dst)[0])
     {

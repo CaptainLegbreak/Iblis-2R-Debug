@@ -20,7 +20,7 @@ void* _bcGetFileLineWideString(void*, int, void*, void*);   // 0x00000001437D027
 // iblis: differs the result is used here
 
 // 0x00000001437D08B0
-bool sub_00000001437D08B0(void* pArg1, void* pArg2, void* pArg3, void* pArg4, int nArg5)
+bool _bcDisplayError_MessageBox(void* pArg1, void* pArg2, void* pArg3, void* pArg4, int nArg5)
 {
     int nLocal1 = IsDebuggerPresent();
     void* pLocal2 = nLocal1 ? (void*)"\n\nPress OK to exit\nPress Cancel to break to debugger" : (void*)"\n\nPress OK to exit\nPress Cancel to ignore";

@@ -3,7 +3,7 @@
 void sub_00000001439E61E0(void*, unsigned char);   // 0x00000001439E61E0
 
 // 0x00000001439DF820
-void sub_00000001439DF820(void* pArg1)
+void ___tracy_emit_frame_mark_end(void* pArg1)
 {
     sub_00000001439E61E0(pArg1, 44);
 }

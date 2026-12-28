@@ -39,8 +39,10 @@ bool ERRORMANAGER_LoadDbgHelp();   // 0x0000000143824F00
 void* sub_0000000143825E60(void*);   // 0x0000000143825E60
 void sub_0000000143825E90(void*);   // 0x0000000143825E90
 
+namespace NDebugHelp { unsigned char WriteMiniDump(void* pArg1, void* pArg2, void* pArg3, int nArg4); }
+
 // 0x00000001438247E0
-unsigned char sub_00000001438247E0(void* pArg1, void* pArg2, void* pArg3, int nArg4)
+unsigned char NDebugHelp::WriteMiniDump(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
     if (!g_000000014B0CB82D)
     {

@@ -56,10 +56,13 @@ struct Object_143622C40_5
 };
 
 void sub_00000001435FB360(void*);   // 0x00000001435FB360
+// iblis: differs this caller does not show the class behind the pointer
 int sub_0000000143622A50(Object_143622FC0*, void*, Object_143622A50*);   // 0x0000000143622A50
-bool sub_00000001437AC900(void*, unsigned char, unsigned char);   // 0x00000001437AC900
+bool bcCreateSyncEvent(void*, unsigned char, unsigned char);   // 0x00000001437AC900
+// iblis: differs this caller does not show the class behind the pointer
 void sub_00000001437AC980(void*);   // 0x00000001437AC980
 void sub_00000001437ACA90(void*);   // 0x00000001437ACA90
+// iblis: differs this caller does not show the class behind the pointer
 
 // 0x0000000143622C40
 int sub_0000000143622C40(Object_143622C40_1* pArg1)
@@ -70,7 +73,7 @@ int sub_0000000143622C40(Object_143622C40_1* pArg1)
     tLocal1.n10 = pArg1->n28;
     *(Object_143622C40_4*)(&tLocal1.n30) = *(Object_143622C40_4*)(&tLocal1.p08);
     Object_143622C40_5 tLocal2;
-    sub_00000001437AC900(&tLocal2, 1, 0);
+    bcCreateSyncEvent(&tLocal2, 1, 0);
     sub_0000000143622A50((Object_143622FC0*)pArg1, &tLocal1.n20, (Object_143622A50*)(&tLocal1));
     sub_00000001437ACA90(&pArg1->p58->n30);
     sub_00000001437AC980(&pArg1->p58->n30);

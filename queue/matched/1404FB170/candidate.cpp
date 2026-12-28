@@ -40,22 +40,29 @@ struct Object_1404FB170_1
 bool sub_000000014046CA40(D2AssertSite*, const char*);   // 0x000000014046CA40
 // iblis: differs the variables are handed on by their address
 void sub_000000014064AC50(void*);   // 0x000000014064AC50
+// iblis: differs this caller does not show the class behind the pointer
 void sub_000000014064AFF0(void*);   // 0x000000014064AFF0
+// iblis: differs this caller does not show the class behind the pointer
 void ITEM_HandleEquipItem(Object_14064BCB0*);   // 0x000000014064BCB0
 void ITEM_HandleIndirectSwapBodyItem(void*);   // 0x000000014064C160
+// iblis: differs this caller does not show the class behind the pointer
 void ITEM_HandleUnequipItem(Object_14064C790*);   // 0x000000014064C790
 void sub_000000014064CCA0(Object_14064CCA0*);   // 0x000000014064CCA0
 void sub_000000014064CDA0(Object_14064CDA0*);   // 0x000000014064CDA0
 void ITEM_HandleAutoUnequip(void*);   // 0x000000014064DB60
+// iblis: differs this caller does not show the class behind the pointer
 void ITEM_HandleItemToSocket(Object_14064E210*);   // 0x000000014064E210
 void ITEM_HandleGridItemToBody(Object_14064E490*);   // 0x000000014064E490
 void ITEM_HandleBodyGridSwap(void*);   // 0x000000014064E8E0
+// iblis: differs this caller does not show the class behind the pointer
 void sub_000000014064F6A0(Object_14064F6A0*);   // 0x000000014064F6A0
 void sub_000000014064F890(Object_14064F890*);   // 0x000000014064F890
 void sub_000000014064FA50(Object_14064FA50*);   // 0x000000014064FA50
 void sub_000000014064FC00(void*);   // 0x000000014064FC00
+// iblis: differs this caller does not show the class behind the pointer
 void sub_0000000141969E50(void*, ...);   // 0x0000000141969E50
-void sub_0000000143780E20(void*, void*, void*, void*, int, void*);   // 0x0000000143780E20
+void bcDisplayError(void*, void*, void*, void*, int, void*);   // 0x0000000143780E20
+// iblis: differs this caller does not show the class behind the pointer
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x00000001404FB170
@@ -65,7 +72,7 @@ void Handle_SCMD_ITEMUNITEX(Object_1404FB170* pArg1)
     unsigned long long nLocal1 = (unsigned long long)(unsigned int)pArg1->n02;
     if (nLocal1 < 13 || nLocal1 > 257)
     {
-        sub_0000000143780E20((void*)"Malformed Command", (void*)"cmdSize >= offsetof(struct SCmdItemUnitEx, bBuf) && cmdSize <= sizeof(*cmd)", (void*)"Invalid length for SCmdItemUnitEx", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1234, 0);
+        bcDisplayError((void*)"Malformed Command", (void*)"cmdSize >= offsetof(struct SCmdItemUnitEx, bBuf) && cmdSize <= sizeof(*cmd)", (void*)"Invalid length for SCmdItemUnitEx", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1234, 0);
         return;
     }
     memcpy(&tLocal2, pArg1, nLocal1);

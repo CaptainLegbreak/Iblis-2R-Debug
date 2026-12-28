@@ -87,23 +87,29 @@ void* sub_0000000140338080(void*, void*);   // 0x0000000140338080
 void* sub_00000001403380C0(void*, void*);   // 0x00000001403380C0
 bool sub_000000014033C620(Object_14033C620*);   // 0x000000014033C620
 void* sub_000000014033E0D0(void*, void*);   // 0x000000014033E0D0
+// iblis: differs this caller does not show the class behind the pointer
 void** sub_000000014033E5F0(D2Record140F0C810Strc*);   // 0x000000014033E5F0
 void sub_000000014033F6B0(void*, void*, int);   // 0x000000014033F6B0
-ProfilerBuffer* sub_00000001439DAAC0();   // 0x00000001439DAAC0
-ProfilerContext* sub_00000001439DAAE0();   // 0x00000001439DAAE0
+// iblis: differs this caller does not show the class behind the pointer
+namespace tracy {
+ProfilerBuffer* GetToken();   // 0x00000001439DAAC0
+}
+namespace tracy {
+ProfilerContext* GetProfiler();   // 0x00000001439DAAE0
+}
 void* sub_00000001439E2760(void*, unsigned char);   // 0x00000001439E2760
 void* sub_00000001439F3720(void*, unsigned char);   // 0x00000001439F3720
 
 // 0x00000001439F3000
 void sub_00000001439F3000(Object_1439F3000* pArg1)
 {
-    if (!sub_000000014033C620((Object_14033C620*)sub_00000001439DAAE0()))
+    if (!sub_000000014033C620((Object_14033C620*)tracy::GetProfiler()))
         return;
     Object_1439F3000* pLocal1 = pArg1;
     if (pLocal1->n2D == 36)
     {
         Object_1439F3000_1* pLocal2 = pArg1->p60;
-        ProfilerBuffer* pLocal3 = sub_00000001439DAAC0();
+        ProfilerBuffer* pLocal3 = tracy::GetToken();
         void* pLocal4 = sub_000000014033E5F0((D2Record140F0C810Strc*)pLocal3);
         Object_1439F3000_2* pLocal5;
         Object_1439F3000_3* pLocal6 = (Object_1439F3000_3*)sub_000000014033E0D0(pLocal3, &pLocal5);
@@ -122,7 +128,7 @@ void sub_00000001439F3000(Object_1439F3000* pArg1)
     if (pLocal1->n2D == 50)
     {
         Object_1439F3000_1* pLocal7 = pArg1->p60;
-        ProfilerBuffer* pLocal8 = sub_00000001439DAAC0();
+        ProfilerBuffer* pLocal8 = tracy::GetToken();
         void* pLocal9 = sub_000000014033E5F0((D2Record140F0C810Strc*)pLocal8);
         Object_1439F3000_4* pLocal10;
         Object_1439F3000_5* pLocal11 = (Object_1439F3000_5*)sub_000000014033E0D0(pLocal8, &pLocal10);
@@ -140,7 +146,7 @@ void sub_00000001439F3000(Object_1439F3000* pArg1)
         if (!pLocal13)
             return;
         void* pLocal14 = (void*)(unsigned long long)pLocal12->n00;
-        ProfilerBuffer* pLocal15 = sub_00000001439DAAC0();
+        ProfilerBuffer* pLocal15 = tracy::GetToken();
         void* pLocal16 = sub_000000014033E5F0((D2Record140F0C810Strc*)pLocal15);
         Object_1439F3000_6* pLocal17;
         Object_1439F3000_7* pLocal18 = (Object_1439F3000_7*)sub_000000014033E0D0(pLocal15, &pLocal17);

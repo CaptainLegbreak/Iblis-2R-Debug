@@ -5,7 +5,7 @@ extern "C" __declspec(dllimport) void EnumThreadWindows(int, void*, int);
 extern "C" __declspec(dllimport) int GetCurrentThreadId();
 
 // 0x00000001437D03B0
-void sub_00000001437D03B0()
+void _bcHideMainWindow()
 {
     EnumThreadWindows(GetCurrentThreadId(), (void*)_bcHideMainWindowEnumThreadWndProc, 0);
 }

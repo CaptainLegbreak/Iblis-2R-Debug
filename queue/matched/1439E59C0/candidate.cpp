@@ -28,13 +28,20 @@ void* sub_0000000140338050(void*, unsigned char);   // 0x0000000140338050
 void* sub_0000000140338080(void*, void*);   // 0x0000000140338080
 void* sub_00000001403380C0(void*, void*);   // 0x00000001403380C0
 void* sub_000000014033C580();   // 0x000000014033C580
+// iblis: differs this caller does not show the class behind the pointer
 void* sub_000000014033E0D0(Object_14033E0D0*, long long*);   // 0x000000014033E0D0
 void** sub_000000014033E5F0(D2Record140F0C810Strc*);   // 0x000000014033E5F0
 void sub_000000014033F6B0(void*, void*, int);   // 0x000000014033F6B0
+// iblis: differs this caller does not show the class behind the pointer
 void* sub_00000001439DAA80(void*);   // 0x00000001439DAA80
-ProfilerBuffer* sub_00000001439DAAC0();   // 0x00000001439DAAC0
-ProfilerContext* sub_00000001439DAAE0();   // 0x00000001439DAAE0
+namespace tracy {
+ProfilerBuffer* GetToken();   // 0x00000001439DAAC0
+}
+namespace tracy {
+ProfilerContext* GetProfiler();   // 0x00000001439DAAE0
+}
 void sub_00000001439E5440(void*, void*);   // 0x00000001439E5440
+// iblis: differs this caller does not show the class behind the pointer
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x00000001439E59C0
@@ -43,14 +50,14 @@ void sub_00000001439E59C0(void* pArg1, unsigned long long nArg2)
     void* pLocal1 = sub_00000001439DAA80((void*)(nArg2 + 1));
     memcpy(pLocal1, pArg1, nArg2);
     ((Object_1439E59C0_1*)((char*)pLocal1 + nArg2))->n00 = 0;
-    void* pLocal2 = sub_00000001439DAAC0();
+    void* pLocal2 = tracy::GetToken();
     void* pLocal3 = sub_000000014033E5F0((D2Record140F0C810Strc*)pLocal2);
     long long nLocal5;
     Object_1439E59C0_2* pLocal4 = (Object_1439E59C0_2*)sub_000000014033E0D0((Object_14033E0D0*)pLocal2, &nLocal5);
     sub_0000000140338050(&pLocal4->n00, 6);
     sub_0000000140338080(&pLocal4->n01, sub_000000014033C580());
     sub_00000001403380C0(&pLocal4->n09, pLocal1);
-    void* pLocal6 = sub_00000001439DAAE0();
+    void* pLocal6 = tracy::GetProfiler();
     sub_00000001439E5440(pLocal6, pLocal4);
     sub_000000014033F6B0(pLocal3, (void*)(nLocal5 + 1), 3);
 }

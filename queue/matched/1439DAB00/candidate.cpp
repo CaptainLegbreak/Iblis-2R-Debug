@@ -8,8 +8,10 @@ struct ProfilerThreadBlock_5A40
 
 ProfilerThreadBlock_5A40* sub_00000001439E05A0();   // 0x00000001439E05A0
 
+namespace tracy { void* GetLockCounter(); }
+
 // 0x00000001439DAB00
-void* sub_00000001439DAB00()
+void* tracy::GetLockCounter()
 {
     return &sub_00000001439E05A0()->tField1B0;
 }

@@ -28,7 +28,9 @@ struct ProfilerContext
 bool sub_000000014033C620(Object_14033C620*);   // 0x000000014033C620
 void* sub_000000014033EA30(void*, int);   // 0x000000014033EA30
 void* sub_00000001439DAA80(void*);   // 0x00000001439DAA80
-ProfilerContext* sub_00000001439DAAE0();   // 0x00000001439DAAE0
+namespace tracy {
+ProfilerContext* GetProfiler();   // 0x00000001439DAAE0
+}
 void sub_00000001439E68A0(Object_1439E68A0*);   // 0x00000001439E68A0
 void sub_00000001439E6EF0(void*);   // 0x00000001439E6EF0
 void* sub_00000001439E7060(Object_1439E7060*);   // 0x00000001439E7060
@@ -37,7 +39,7 @@ void sub_00000001439E7D20(void*);   // 0x00000001439E7D20
 // 0x00000001439E6060
 void sub_00000001439E6060(void* pArg1, unsigned short nArg2, unsigned short nArg3, unsigned char nArg4, unsigned char nArg5)
 {
-    ProfilerContext* pLocal1 = sub_00000001439DAAE0();
+    ProfilerContext* pLocal1 = tracy::GetProfiler();
     if (!sub_000000014033C620((Object_14033C620*)pLocal1))
         return;
     long long nLocal2 = (unsigned long long)(unsigned int)nArg2 * (unsigned long long)(unsigned int)nArg3 << 2;

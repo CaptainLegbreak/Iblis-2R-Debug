@@ -94,7 +94,7 @@ int sub_00000001437D1350(void*);   // 0x00000001437D1350
 void* sub_00000001437D13C0(void*);   // 0x00000001437D13C0
 
 // 0x00000001437D03E0
-bool sub_00000001437D03E0(void* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, int nArg6, Object_1437D03E0_6* pArg7)
+bool _bcDisplayError_TaskDialog(void* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, int nArg6, Object_1437D03E0_6* pArg7)
 {
     unsigned long long nLocal1 = (unsigned long long)(&((Object_1437D03E0*)_bcGetTitleWideString(pArg2, 0, 0))->n01);
     void* pLocal2 = _alloca(nLocal1 << 1);

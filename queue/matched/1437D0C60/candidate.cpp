@@ -27,10 +27,10 @@ extern char g_0000000148274D22[];   // 0x0000000148274D22
 extern char g_0000000148274D23[];   // 0x0000000148274D23
 extern char g_0000000148274D26[];   // 0x0000000148274D26
 extern char g_000000014B087000[];   // 0x000000014B087000
-void sub_00000001437D03B0();   // 0x00000001437D03B0
-bool sub_00000001437D03E0(void*, void*, void*, void*, void*, int, void*);   // 0x00000001437D03E0
+void _bcHideMainWindow();   // 0x00000001437D03B0
+bool _bcDisplayError_TaskDialog(void*, void*, void*, void*, void*, int, void*);   // 0x00000001437D03E0
 // iblis: differs the types it is used with here
-bool sub_00000001437D08B0(void*, void*, void*, void*, int);   // 0x00000001437D08B0
+bool _bcDisplayError_MessageBox(void*, void*, void*, void*, int);   // 0x00000001437D08B0
 
 // 0x00000001437D0C60
 unsigned char _bcDisplayError(void* title, void* message, void* details, void* file, int line, void* ignoreAlways)
@@ -54,8 +54,8 @@ unsigned char _bcDisplayError(void* title, void* message, void* details, void* f
     {
         pLocal3 = GetProcAddress(comctrl32, (void*)"TaskDialogIndirect");
     }
-    sub_00000001437D03B0();
-    unsigned char result = pLocal3 ? (unsigned char)sub_00000001437D03E0(pLocal3, title, message, details, file, line, ignoreAlways) : (unsigned char)sub_00000001437D08B0(title, message, details, file, line);
+    _bcHideMainWindow();
+    unsigned char result = pLocal3 ? (unsigned char)_bcDisplayError_TaskDialog(pLocal3, title, message, details, file, line, ignoreAlways) : (unsigned char)_bcDisplayError_MessageBox(title, message, details, file, line);
     if (comctrl32)
     {
         FreeLibrary(comctrl32);

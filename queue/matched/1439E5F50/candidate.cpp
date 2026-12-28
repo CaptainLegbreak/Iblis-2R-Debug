@@ -10,14 +10,16 @@ struct Object_1439E5F50
     unsigned char nD0;                  // 0xD0
 };
 
-ProfilerContext* sub_00000001439DAAE0();   // 0x00000001439DAAE0
+namespace tracy {
+ProfilerContext* GetProfiler();   // 0x00000001439DAAE0
+}
 void sub_00000001439E6EF0(void*);   // 0x00000001439E6EF0
 void* sub_00000001439E70B0(void*);   // 0x00000001439E70B0
 
 // 0x00000001439E5F50
 void* sub_00000001439E5F50()
 {
-    Object_1439E5F50* pLocal1 = (Object_1439E5F50*)sub_00000001439DAAE0();
+    Object_1439E5F50* pLocal1 = (Object_1439E5F50*)tracy::GetProfiler();
     sub_00000001439E6EF0(&pLocal1->nD0);
     return sub_00000001439E70B0(&pLocal1->nA0);
 }

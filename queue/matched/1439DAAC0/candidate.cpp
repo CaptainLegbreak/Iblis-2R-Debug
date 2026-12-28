@@ -9,9 +9,12 @@ struct ProfilerThreadBlock_5C00
 };
 
 ProfilerThreadBlock_5C00* sub_00000001439E06A0();   // 0x00000001439E06A0
+// iblis: differs this caller does not show the class behind the pointer
+
+namespace tracy { ProfilerBuffer* GetToken(); }
 
 // 0x00000001439DAAC0
-ProfilerBuffer* sub_00000001439DAAC0()
+ProfilerBuffer* tracy::GetToken()
 {
     return sub_00000001439E06A0()->pField10;
 }

@@ -35,11 +35,11 @@ struct Object_143828DE0_4
     void* p50;                          // 0x50
 };
 
-void* sub_0000000143782820();   // 0x0000000143782820
-bool sub_0000000143828970(void*, void*, void*, void*, int);   // 0x0000000143828970
+void* NtCurrentTeb();   // 0x0000000143782820
+bool ExecuteEnumCallback(void*, void*, void*, void*, int);   // 0x0000000143828970
 
 // 0x0000000143828DE0
-bool sub_0000000143828DE0(void* pArg1, void* pArg2)
+bool EnumModuleDebugInfo_Undocumented(void* pArg1, void* pArg2)
 {
     if (!GetModuleHandleW((void*)L"ntdll.dll"))
     {
@@ -47,13 +47,13 @@ bool sub_0000000143828DE0(void* pArg1, void* pArg2)
     }
     __try
     {
-        Object_143828DE0_1* pLocal1 = (Object_143828DE0_1*)((Object_143828DE0*)sub_0000000143782820())->p60;
+        Object_143828DE0_1* pLocal1 = (Object_143828DE0_1*)((Object_143828DE0*)NtCurrentTeb())->p60;
         Object_143828DE0_2* pLocal2 = (Object_143828DE0_2*)pLocal1->p18;
         Object_143828DE0_3* pLocal3 = (Object_143828DE0_3*)pLocal2->p20;
         for (; (void*)pLocal3 != (void*)&pLocal2->p20; pLocal3 = (Object_143828DE0_3*)pLocal3->p00)
         {
             Object_143828DE0_4* pLocal4 = (Object_143828DE0_4*)((char*)pLocal3 - 16);
-            if (!sub_0000000143828970(pArg1, pArg2, pLocal4->p30, pLocal4->p50, pLocal4->n48))
+            if (!ExecuteEnumCallback(pArg1, pArg2, pLocal4->p30, pLocal4->p50, pLocal4->n48))
             {
                 break;
             }

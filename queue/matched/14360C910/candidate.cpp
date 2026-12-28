@@ -27,7 +27,8 @@ struct Interface_14360C910
 
 extern char g_000000014823BAA8[];   // 0x000000014823BAA8
 void sub_000000014360C0B0(void*, void*, int);   // 0x000000014360C0B0
-bool sub_00000001437AC900(void*, unsigned char, unsigned char);   // 0x00000001437AC900
+bool bcCreateSyncEvent(void*, unsigned char, unsigned char);   // 0x00000001437AC900
+// iblis: differs this caller does not show the class behind the pointer
 
 // 0x000000014360C910
 void* sub_000000014360C910(Object_14360C910* pArg1, void* pArg2, unsigned int nArg3)
@@ -45,6 +46,6 @@ void* sub_000000014360C910(Object_14360C910* pArg1, void* pArg2, unsigned int nA
     void* pLocal1 = &pArg1->n38;
     sub_000000014360C0B0(pLocal1, pArg2, 16);
     pArg1->p18 = ((Interface_14360C910*)pArg2)->vf1((unsigned long long)nArg3, 0x1000);
-    sub_00000001437AC900(&pArg1->n68, 1, 0);
+    bcCreateSyncEvent(&pArg1->n68, 1, 0);
     return pArg1;
 }

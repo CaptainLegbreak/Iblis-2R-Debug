@@ -8,8 +8,10 @@ struct ProfilerThreadBlock_5A40
 
 ProfilerThreadBlock_5A40* sub_00000001439E05A0();   // 0x00000001439E05A0
 
+namespace tracy { void* GetGpuCtxCounter(); }
+
 // 0x00000001439DAB20
-void* sub_00000001439DAB20()
+void* tracy::GetGpuCtxCounter()
 {
     return &sub_00000001439E05A0()->tField1B4;
 }
