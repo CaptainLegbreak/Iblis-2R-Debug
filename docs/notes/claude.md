@@ -274,3 +274,16 @@
 - The pet AI's settings (AiPet.cpp) were two structs and are one, D2PetAiParamsStrc, with its default values. +0x08 is a speed: one source had called it a teleport delay.
 - Left over: 0x140C6CF20 and 0x140E7A240 read the skill row's +0x38 as 6-byte elements; D2QuestItemStrc and D2FiredStrc have constructors that differ only in && .
 - D2Common's files still have private versions of the same rows; Records.h is meant for them too.
+
+## All of D2Client as real files (28 Dec 2026)
+
+- 246 files, 8,155 functions, all equal to Debug from their file; 1,534 give ReleaseAssert's code too (1,296 from single sources, 1,612 from either). With D2Common and D2Game: 439 files,
+  17,347 functions, all equal.
+- About 525 matched functions with a known file aren't in it and keep their single source: class members, templates, what the compiler makes, and some 57 that don't fit their file yet. The last comment of
+  each file lists them. 0x1404FB500 and 0x1404FB890 (SCmd.cpp) only match as C++14 so far: C++17 stores a 16-bit argument before a ternary shift where Debug works it out in place.
+- D2R/Records.h serves D2Client too and got the fields it reads. Its own records are less settled than D2Game's: 307 private versions `X_in12345` are left, mostly placeholders.
+- 668 `iblis: differs` notes say where a file's type or name is not the one the single source uses. Many are functions that return a record by value, which can't be called through a cast.
+- UISystem::Broadcast takes the message. Many sources had the message as `this`, `((UISystem*)msg)->Broadcast()`.
+- `g = !g` with an unsigned char is `g = !g ? 1 : 0` in C++17. `x->p00->p18(&x->p00)` is a virtual call. A record passed by value through a cast makes a copy.
+- The judge tells overloads apart only by a class in the first parameter. Two that differ in a basic type (int, unsigned short), in `&&`, or the plain and placement `operator new`,
+  can't both be marked in one file. That is why some functions stay out. Changing the judge is the owner's call.

@@ -83,11 +83,6 @@ struct D2CharStatsTxt
     unsigned char n3C;                      // 0x3C
     unsigned char nRunSpeed;                // 0x3D
 };
-struct D2ClientGlobalsStrc
-{
-    char _unk0x00[0xEEC];
-    unsigned char nEEC;                     // 0xEEC
-};
 struct D2HolyFreezeStrc
 {
     int nState;                             // 0x00

@@ -7,6 +7,7 @@ struct D2AiCmdStrc;
 struct D2AiControlStrc;
 struct D2AiTickStrc;
 struct D2AuraCallbackStrc;
+struct D2ClientGlobalsStrc;
 struct D2ClientStrc;
 struct D2CoordStrc;
 struct D2CurseStrc;
@@ -55,7 +56,7 @@ struct D2SkillsTxt
     char c32;                               // 0x32
     char _unk0x33[0x1];
     char n34;                               // 0x34
-    char _unk0x35[0x1];
+    unsigned char n35;                      // 0x35
     unsigned char n36;                      // 0x36
     char _unk0x37[0x15];
     short wSrvStFunc;                       // 0x4C
@@ -89,17 +90,27 @@ struct D2SkillsTxt
     int adwSumSkillCalc[5];                 // 0x124
     int dwSumUModCalc;                      // 0x138
     short nSumOverlay;                      // 0x13C
-    char _unk0x13E[0x14];
+    short n13E;                             // 0x13E
+    short an140[1];                         // 0x140
+    char _unk0x142[0x6];
+    short n148;                             // 0x148
+    char _unk0x14A[0x8];
     short n152;                             // 0x152
-    char _unk0x154[0xA];
+    unsigned short n154;                    // 0x154
+    short n156;                             // 0x156
+    short an158[1];                         // 0x158
+    char _unk0x15A[0x2];
+    short n15C;                             // 0x15C
     short n15E;                             // 0x15E
-    char _unk0x160[0x2];
+    short n160;                             // 0x160
     short wPrgOverlay;                      // 0x162
-    char _unk0x164[0x2];
+    short n164;                             // 0x164
     short anOverlay[1];                     // 0x166
-    char _unk0x168[0x10];
+    int _unk0x168;
+    int calc[3];                            // 0x16C
     unsigned char nItemTarget;              // 0x178
-    char _unk0x179[0x7];
+    short n17A;                             // 0x17A
+    short n17C;                             // 0x17C
     int dwPeriodicDelayCalc;                // 0x180
     char _unk0x184[0x2];
     unsigned short wResultFlags;            // 0x186
@@ -146,7 +157,7 @@ struct D2SkillsTxt
     short n2DA;                             // 0x2DA
     char _unk0x2DC[0xA];
     short n2E6;                             // 0x2E6
-    char _unk0x2E8[0x4];
+    short n2E8;                             // 0x2E8
 };
 
 struct D2ItemsTxt
@@ -193,7 +204,7 @@ struct D2ItemsTxt
     int n108;                               // 0x108
     char _unk0x10C[0x1];
     unsigned char n10D;                     // 0x10D
-    char _unk0x10E[0x1];
+    unsigned char n10E;                     // 0x10E
     unsigned char nMinDamage;               // 0x10F
     unsigned char nMaxDamage;               // 0x110
     unsigned char n111;                     // 0x111
@@ -219,11 +230,14 @@ struct D2ItemsTxt
     short n130;                             // 0x130
     char _unk0x132[0x2];
     short n134;                             // 0x134
-    char _unk0x136[0x3];
+    short n136;                             // 0x136
+    unsigned char n138;                     // 0x138
     unsigned char n139;                     // 0x139
     unsigned char n13A;                     // 0x13A
     unsigned char bQuestDifficulty;         // 0x13B
-    int _unk0x13C;
+    unsigned char n13C;                     // 0x13C
+    unsigned char n13D;                     // 0x13D
+    char _unk0x13E[0x2];
     unsigned char n140;                     // 0x140
     unsigned char n141;                     // 0x141
     unsigned char n142;                     // 0x142
@@ -241,9 +255,11 @@ struct D2ItemsTxt
     unsigned char n150;                     // 0x150
     unsigned char n151;                     // 0x151
     unsigned char n152;                     // 0x152
-    char _unk0x153[0x2];
+    char _unk0x153[0x1];
+    unsigned char n154;                     // 0x154
     unsigned char n155;                     // 0x155
-    char _unk0x156[0x12];
+    unsigned char n156;                     // 0x156
+    char _unk0x157[0x11];
     unsigned char an168[1];                 // 0x168
     char _unk0x169[0x21];
     unsigned char an18A[1];                 // 0x18A
@@ -259,27 +275,39 @@ struct D2ItemsTxt
 
 struct D2MissilesTxt
 {
-    char _unk0x00[0x24];
+    short n00;                              // 0x00
+    char _unk0x02[0x22];
     unsigned char an24[1];                  // 0x24
-    char _unk0x25[0x7];
+    char _unk0x25[0x3];
+    short n28;                              // 0x28
+    short n2A;                              // 0x2A
     short n2C;                              // 0x2C
     short wSrvHitFunc;                      // 0x2E
     short n30;                              // 0x30
-    char _unk0x32[0x8];
+    short n32;                              // 0x32
+    short n34;                              // 0x34
+    char _unk0x36[0x2];
+    short n38;                              // 0x38
     short awSubMissile[3];                  // 0x3A
-    char _unk0x40[0x6];
+    short an40[1];                          // 0x40
+    char _unk0x42[0x4];
     short nHitSubMissile[2];                // 0x46
-    char _unk0x4A[0xE];
+    char _unk0x4A[0x4];
+    short an4E[1];                          // 0x4E
+    char _unk0x50[0x6];
+    short n56;                              // 0x56
     short wHitOverlay;                      // 0x58
     int dwPar[5];                           // 0x5C
     int dwHitPar[2];                        // 0x70
     int _unk0x78;
     int an7C[1];                            // 0x7C
-    char _unk0x80[0x1C];
+    char _unk0x80[0x10];
+    int an90[1];                            // 0x90
+    char _unk0x94[0x8];
     int an9C[1];                            // 0x9C
     int _unk0xA0;
     int dwCalc[1];                          // 0xA4
-    int _unk0xA8;
+    int anA8[1];                            // 0xA8
     int dwSubCalc[1];                       // 0xAC
     int _unk0xB0;
     int anB4[1];                            // 0xB4
@@ -294,41 +322,58 @@ struct D2MissilesTxt
     int dwHitFlags;                         // 0xD0
     unsigned short wResultFlags;            // 0xD4
     unsigned char nD6;                      // 0xD6
-    char _unk0xD7[0x6D];
+    char _unk0xD7[0x35];
+    unsigned char n10C;                     // 0x10C
+    char _unk0x10D[0x37];
     int n144;                               // 0x144
     unsigned char n148;                     // 0x148
-    char _unk0x149[0x14];
+    char _unk0x149[0xB];
+    unsigned char n154;                     // 0x154
+    char _unk0x155[0x3];
+    unsigned char n158;                     // 0x158
+    unsigned char n159;                     // 0x159
+    unsigned char n15A;                     // 0x15A
+    unsigned char n15B;                     // 0x15B
+    unsigned char n15C;                     // 0x15C
     unsigned char n15D;                     // 0x15D
     unsigned char nActivate;                // 0x15E
-    char _unk0x15F[0x41];
+    unsigned char n15F;                     // 0x15F
+    unsigned char n160;                     // 0x160
+    char _unk0x161[0x3F];
     unsigned char n1A0;                     // 0x1A0
-    char _unk0x1A1[0x7];
+    int n1A4;                               // 0x1A4
     unsigned char n1A8;                     // 0x1A8
     unsigned char n1A9;                     // 0x1A9
     unsigned char n1AA;                     // 0x1AA
     unsigned char nCollideType;             // 0x1AB
     unsigned char bSize;                    // 0x1AC
-    char _unk0x1AD[0x1];
+    unsigned char n1AD;                     // 0x1AD
     unsigned char bCollideKill;             // 0x1AE
-    char _unk0x1AF[0x1];
+    unsigned char n1AF;                     // 0x1AF
     unsigned char bNextHit;                 // 0x1B0
     unsigned char nNextDelay;               // 0x1B1
     unsigned char nSize;                    // 0x1B2
-    char _unk0x1B3[0x3];
+    char _unk0x1B3[0x1];
+    unsigned char n1B4;                     // 0x1B4
     short n1B6;                             // 0x1B6
     char _unk0x1B8[0x8];
     int n1C0;                               // 0x1C0
-    int _unk0x1C4;
+    unsigned char n1C4;                     // 0x1C4
+    unsigned char n1C5;                     // 0x1C5
     int dwHoming;                           // 0x1C8
 };
 
 struct D2MonStatsTxt
 {
-    char _unk0x00[0x36];
+    char _unk0x00[0x2];
+    unsigned char n02;                      // 0x02
+    char _unk0x03[0x33];
     unsigned short wNameStr;                // 0x36
     int _unk0x38;
     unsigned char anFlags[4];               // 0x3C
-    char _unk0x40[0x10];
+    char _unk0x40[0x8];
+    short n48;                              // 0x48
+    char _unk0x4A[0x6];
     short wMonStatsEx;                      // 0x50
     char _unk0x52[0x8];
     short awSpawn[2];                       // 0x5A
@@ -341,7 +386,7 @@ struct D2MonStatsTxt
     short nMissile2;                        // 0x72
     char _unk0x74[0x13];
     unsigned char nAlign;                   // 0x87
-    char _unk0x88[0x1];
+    unsigned char n88;                      // 0x88
     unsigned char nThreat;                  // 0x89
     unsigned char anAIDelay[3];             // 0x8A
     char _unk0x8D[0x3];
@@ -396,7 +441,9 @@ struct D2ObjectsTxt
     unsigned int dwFrameCnt[8];             // 0x98
     char _unk0xB8[0x10];
     unsigned char abHasCollision[8];        // 0xC8
-    char _unk0xD0[0x2C];
+    char _unk0xD0[0x2A];
+    unsigned char nFA;                      // 0xFA
+    char _unk0xFB[0x1];
     unsigned char nFC;                      // 0xFC
     char _unk0xFD[0x1];
     unsigned char abOperable[8];            // 0xFE
@@ -407,7 +454,9 @@ struct D2ObjectsTxt
     unsigned char nOperateFlags;            // 0x127
     char _unk0x128[0xC];
     int anParams[8];                        // 0x134
-    char _unk0x154[0x14];
+    char _unk0x154[0xF];
+    unsigned char n163;                     // 0x163
+    char _unk0x164[0x4];
 };
 
 struct D2LevelsTxt
@@ -448,7 +497,7 @@ struct D2SkillStrc
     int dwFlags;                            // 0x14
     int n18;                                // 0x18
     int n1C;                                // 0x1C
-    int _unk0x20;
+    int n20;                                // 0x20
     int nParam1;                            // 0x24
     int n28;                                // 0x28
     int n2C;                                // 0x2C
@@ -684,6 +733,49 @@ struct D2ItemCellStrc
     unsigned short nY;                      // 0x02
 };
 
+#pragma pack(push, 1)
+struct D2ClientGlobalsStrc
+{
+    unsigned char n00;                      // 0x00
+    char _unk0x01[0x20];
+    unsigned char n21;                      // 0x21
+    char _unk0x22[0x17];
+    int n39;                                // 0x39
+    char _unk0x3D[0x8];
+    unsigned char n45;                      // 0x45
+    char _unk0x46[0xB1];
+    unsigned char nF7;                      // 0xF7
+    char _unk0xF8[0x107];
+    char a1FF[1];                           // 0x1FF
+    char _unk0x200[0x458];
+    unsigned char n658;                     // 0x658
+    char _unk0x659[0x3];
+    unsigned short wFlags65C;               // 0x65C
+    char _unk0x65E[0x371];
+    unsigned char n9CF;                     // 0x9CF
+    char _unk0x9D0[0x1A];
+    unsigned char n9EA;                     // 0x9EA
+    char _unk0x9EB[0x157];
+    unsigned char nB42;                     // 0xB42
+    char _unk0xB43[0x1B];
+    unsigned char nB5E;                     // 0xB5E
+    char _unk0xB5F[0x10B];
+    unsigned char nC6A;                     // 0xC6A
+    char _unk0xC6B[0x162];
+    unsigned char nDCD;                     // 0xDCD
+    char _unk0xDCE[0x11E];
+    unsigned char nEEC;                     // 0xEEC
+    char _unk0xEED[0x30F];
+    unsigned char n11FC;                    // 0x11FC
+    char _unk0x11FD[0x72B];
+    unsigned char n1928;                    // 0x1928
+    char _unk0x1929[0x21F];
+    unsigned char n1B48;                    // 0x1B48
+    char _unk0x1B49[0x20F];
+    unsigned char n1D58;                    // 0x1D58
+};
+#pragma pack(pop)
+
 struct D2PlayerDataStrc
 {
     char szName[64];                        // 0x00
@@ -726,7 +818,9 @@ struct D2PlayerDataStrc
     unsigned int n204;                      // 0x204
     int n208;                               // 0x208
     int n20C;                               // 0x20C
-    char _unk0x210[0x10];
+    unsigned int n210;                      // 0x210
+    unsigned int n214;                      // 0x214
+    char _unk0x218[0x8];
     unsigned char n220;                     // 0x220
 };
 
@@ -770,11 +864,13 @@ struct D2MissileStrc
     int n3C;                                // 0x3C
     int n40;                                // 0x40
     int n44;                                // 0x44
-    char _unk0x48[0xC];
+    char _unk0x48[0x8];
+    int n50;                                // 0x50
     int n54;                                // 0x54
     int n58;                                // 0x58
     int n5C;                                // 0x5C
-    char _unk0x60[0x8];
+    int n60;                                // 0x60
+    int _unk0x64;
     int n68;                                // 0x68
     int _unk0x6C;
     int n70;                                // 0x70
@@ -795,6 +891,7 @@ struct D2MonsterRegionStrc
     unsigned char nMonsters;                // 0x10
     unsigned char n11;                      // 0x11
     unsigned char n12;                      // 0x12
+    char _unk0x13[0x1];
     D2RegionMonsterStrc atMonsters[1];      // 0x14
     char _unk0x48[0x270];
     int n2B8;                               // 0x2B8

@@ -1,22 +1,123 @@
 // Source/D2Client/UI/Widgets/RuleDetailsListItemContainer.cpp
-// D2R 91923 Debug - 6 functions, 524 bytes
-//
-// STATUS: stub - addresses and sizes only, no reconstruction yet
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 5 functions in the order the Debug program has them.
+// tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
+// iblis: std:c++17
+#include "D2Client/WidgetsPrivate.h"
+
+
+struct Buffer;
+struct Object_143F20CC0;
+struct Object_143F20D00;
+struct Object_143F20DC0;
+struct S;
+struct sub_00000001415F2B80_Object;
+
+
+struct Object_143F20CC0
+{
+    char _unk0x00[0x880];
+    void* p880;                             // 0x880
+};
+struct Object_143F20D00
+{
+    char _unk0x00[0x888];
+    void* p888;                             // 0x888
+};
+struct Object_143F20DC0
+{
+    void* p00;                              // 0x00
+    char _unk0x08[0x828];
+    unsigned char n830;                     // 0x830
+    char _unk0x831[0x27];
+    unsigned char n858;                     // 0x858
+};
+struct S
+{
+    char base;                              // 0x00
+    char _unk0x01[0xF];
+    char f2;                                // 0x10
+    void* qword18;                          // 0x18
+    char f1;                                // 0x20
+    char _unk0x21[0x7];
+    char f3;                                // 0x28
+    char _unk0x29[0x27];
+    char n50;                               // 0x50
+    char _unk0x51[0x2F];
+    char n80;                               // 0x80
+    char _unk0x81[0x7];
+    char n88;                               // 0x88
+    char _unk0x89[0xF7];
+    char n180;                              // 0x180
+    char _unk0x181[0x27];
+    char n1A8;                              // 0x1A8
+    char _unk0x1A9[0x57];
+    char n200;                              // 0x200
+    char _unk0x201[0x62F];
+    char n830;                              // 0x830
+    char _unk0x831[0x27];
+    char n858;                              // 0x858
+    char _unk0x859[0x32F];
+    char nB88;                              // 0xB88
+    char _unk0xB89[0x27];
+    char nBB0;                              // 0xBB0
+};
+struct sub_00000001415F2B80_Object
+{
+    char _unk0x00[0x830];
+    unsigned char n830;                     // 0x830
+    char _unk0x831[0x27];
+    unsigned char n858;                     // 0x858
+    char _unk0x859[0x27];
+    void* p880;                             // 0x880
+    void* p888;                             // 0x888
+};
+
+extern char g_00000001489BFA78[];   // 0x00000001489BFA78
+
+
+
+
 
 // 0x0000000143F20B10
-// sub_0000000143F20B10 - 184 bytes
+void sub_0000000143F20B10(sub_00000001415F2B80_Object* pArg1)
+{
+    sub_00000001415B01F0((Object_1415B01F0*)pArg1);
+    pArg1->p880 = sub_000000014072BA60(pArg1, c_str(&pArg1->n830));
+    pArg1->p888 = sub_000000014072BA60(pArg1, c_str(&pArg1->n858));
+    if (!pArg1->p880 || !pArg1->p888)
+        LogWrite((void*)((char const*)"RuleDetailsListItemContainer"), 3, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\RuleDetailsListItemContainer.cpp"), 22, (void*)((char const*)"Missing Top or Bottom Focus Widget"));
+}
 
 // 0x0000000143F20CC0
-// sub_0000000143F20CC0 - 46 bytes
+void sub_0000000143F20CC0(Object_143F20CC0* pArg1)
+{
+    if (pArg1->p880)
+        sub_00000001415E7330(pArg1->p880);
+}
 
 // 0x0000000143F20D00
-// sub_0000000143F20D00 - 46 bytes
+void sub_0000000143F20D00(Object_143F20D00* pArg1)
+{
+    if (pArg1->p888)
+        sub_00000001415E7330(pArg1->p888);
+}
 
 // 0x0000000143F20DC0
-// sub_0000000143F20DC0 - 102 bytes
+void* sub_0000000143F20DC0(Object_143F20DC0* pArg1, void* pArg2, void* pArg3)
+{
+    sub_00000001416144C0(pArg1, pArg2, pArg3);
+    pArg1->p00 = g_00000001489BFA78;
+    sub_0000000140339830(&pArg1->n830);
+    sub_0000000140339830(&pArg1->n858);
+    return pArg1;
+}
 
 // 0x0000000143F20EA0
-// sub_0000000143F20EA0 - 62 bytes
+void sub_0000000143F20EA0(S* p)
+{
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)&p->n858);
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)&p->n830);
+    sub_0000000141614670(p);
+}
 
-// 0x0000000143F20F60
-// sub_0000000143F20F60 - 84 bytes
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F20F60
