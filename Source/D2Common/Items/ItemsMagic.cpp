@@ -6,21 +6,17 @@
 #include "D2Common/CmnAccess.h"
 #include "D2Common/ItemsPrivate.h"
 #include "D2R/TableRows.h"
+#include "D2Common/Types.h"
 
 
 struct D2InventoryStrc;
 struct D2StatListStrc;
 struct D2UnitStrc;
-struct Object_140915220;
-struct Object_140B2A8F0;
+struct Object_140914E60;
+struct D2SetItemsTxt;
 
 enum class Byte : unsigned char {};
 
-struct Object_140B2A8F0
-{
-    char _unk0x00[0x95];
-    unsigned char n95;                      // 0x95
-};
 
 extern int g_0000000145CF5178[];   // 0x0000000145CF5178
 
@@ -61,7 +57,7 @@ int sub_0000000140B2A8F0(UNIT* pArg1, int nArg2)
         return 0;
     if (ItemGetQuality(pArg1) != 5)
         return 0;
-    Object_140B2A8F0* pLocal1 = (Object_140B2A8F0*)sub_0000000140A489D0(pArg1);
+    D2SetItemsTxt* pLocal1 = (D2SetItemsTxt*)sub_0000000140A489D0(pArg1);
     if (!pLocal1)
         return 0;
     int nLocal2;
@@ -69,7 +65,7 @@ int sub_0000000140B2A8F0(UNIT* pArg1, int nArg2)
     int nLocal4;
     int nLocal5;
     int nLocal6;
-    switch (Byte(pLocal1->n95))
+    switch (Byte(pLocal1->addFunc))
     {
     case Byte(0):
         return 0;
@@ -173,7 +169,7 @@ int sub_0000000140B2AB00(UNIT* hUnit, UNIT* pArg2, int nArg3)
     switch (nArg3)
     {
     case 0:
-        StatListAddStat(nLocal6, (Object_140915220*)pLocal7, 71, nSet, 0);
+        StatListAddStat(nLocal6, (Object_140914E60*)pLocal7, 71, nSet, 0);
         sub_0000000140B1C8A0(hUnit, pArg2, nUnitState);
         break;
     case 1:

@@ -6,6 +6,7 @@
 #include "D2Common/CmnAccess.h"
 #include "D2R/Game.h"
 #include "D2Game/QuestsPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct D2BitBufferStrc;
@@ -14,7 +15,7 @@ struct Object_140E13EF0;
 struct Object_140E13EF0_1;
 struct Object_140E14180;
 struct Object_140E14180_1;
-struct Object_140E14350;
+struct Object_140D9F560;
 struct Object_140E14350_1;
 struct Object_140E145E0;
 struct Object_140E145E0_1;
@@ -65,17 +66,6 @@ struct Object_140E14180_1
     short n28;                              // 0x28
     char _unk0x2A[0x6];
     unsigned short n30;                     // 0x30
-};
-struct Object_140E14350
-{
-    char _unk0x00[0x8];
-    void* p08;                              // 0x08
-    char _unk0x10[0x1];
-    unsigned char n11;                      // 0x11
-    char _unk0x12[0x2];
-    unsigned char n14;                      // 0x14
-    char _unk0x15[0x2DB];
-    int n2F0;                               // 0x2F0
 };
 struct Object_140E14350_1
 {
@@ -169,7 +159,7 @@ bool ACT5Q4_Callback02_NpcDeactivate(D2QuestDataStrc* pArg1, Object_140E13EF0* p
 static int ACT5Q4_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pArg1, void* pArg2, void* pArg3);
 static bool sub_0000000140E140E0(D2QuestDataStrc* pArg1);
 void ACT5Q4_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140E14180_1* pArg2);
-void ACT5Q4_Callback00_NpcActivate(Object_140E14350* pArg1, Object_140E14350_1* pArg2);
+void ACT5Q4_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140E14350_1* pArg2);
 int ACT5Q4_Callback10_PlayerLeavesGame(Object_140E145E0* pArg1, Object_140E145E0_1* pArg2);
 static int ACT5Q4_UnitIterate_SetRewardPending(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);
 static int ACT5Q4_UnitIterate_SetPrimaryGoalDoneForPartyMembers(void* pArg1, void* pArg2, void* pArg3);
@@ -297,9 +287,9 @@ void ACT5Q4_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140E14180_1*
 }
 
 // 0x0000000140E14350
-void ACT5Q4_Callback00_NpcActivate(Object_140E14350* pArg1, Object_140E14350_1* pArg2)
+void ACT5Q4_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140E14350_1* pArg2)
 {
-    Object_140E14350* pLocal1 = pArg1;
+    Object_140D9F560* pLocal1 = pArg1;
     void* pLocal2 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pLocal1->p08, pArg2->p18);
     int nLocal3 = sub_00000001409A5180(pLocal2, pLocal1->n2F0, 0);
     int nLocal4 = sub_00000001409A5180(pLocal2, pLocal1->n2F0, 13);

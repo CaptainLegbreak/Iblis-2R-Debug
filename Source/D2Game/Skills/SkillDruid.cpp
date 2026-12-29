@@ -10,6 +10,7 @@
 #include "D2Game/Damage.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/SkillsPrivate.h"
+#include "D2Game/Types.h"
 
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -18,13 +19,12 @@ struct D2ChargeStatesStrc;
 struct D2OptionalAreaStrc;
 struct D2SkillHitStrc;
 struct D2UnitStrc;
-struct Defaults_140377340_1404118E0;
+struct D2GameStrc;
 struct Game;
 struct MissileParams;
 struct NullOptStrc;
 struct Object_140915950;
-struct Object_140BF6CC0;
-struct Object_140C1E5D0;
+struct Object_140BC19B0;
 struct Object_140C25E40;
 struct Object_140E57310;
 struct Object_140E58FD0;
@@ -392,7 +392,7 @@ int sub_0000000140E56760(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     sub_0000000140E7F4E0(ptGame, hPet, 0, UnitGetTargetListNo(hUnit));
     int nLevel = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->calc[1]), nSkillId, nSkillLevel);
     nLevel = nLevel < 1 ? 1 : nLevel;
-    D2GAME_SKILLS_SetSummonBaseStats((D2GameStrc*)((Defaults_140377340_1404118E0*)ptGame), (UNIT*)((Unit*)hUnit), (UNIT*)((Unit*)hPet), nLevel, nSkillLevel);
+    D2GAME_SKILLS_SetSummonBaseStats((D2GameStrc*)(ptGame), (UNIT*)((Unit*)hUnit), (UNIT*)((Unit*)hPet), nLevel, nSkillLevel);
     D2GAME_SetSummonPassiveStats(ptGame, hUnit, hPet, nSkillId, nSkillLevel, GetUnitCastId(hUnit), 0);
     return 1;
 }
@@ -525,7 +525,7 @@ int SKILLS_SrvSt57_Rabies(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSk
             tDamage.nHitClass = ptSkillsTxt->HitClass;
         tDamage.nEnhancedDamagePct = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->calc[0]), nSkillId, nSkillLevel);
         D2GAME_RollElementalDamage(hUnit, (D2DamageStrc*)(&tDamage), nSkillId, nSkillLevel);
-        sub_0000000140BF6CC0(hUnit, (Object_140BF6CC0*)&tDamage, nLength, nSkillId);
+        sub_0000000140BF6CC0(hUnit, (Object_140BC19B0*)&tDamage, nLength, nSkillId);
     }
     SUNITDMG_AllocCombat(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, 128);
     Drain(ptGame, hUnit, hTarget, 0, true);
@@ -915,7 +915,7 @@ int SKILLS_AllocTransformSkillCombat(D2GameStrc* ptGame, UNIT* hUnit, int nSkill
     D2DamageStrc tDamage = {};
     tDamage.wResultFlags = ((unsigned short(*)(D2GameStrc*, UNIT*, UNIT*, int, unsigned char, int))SUNITDMG_GetResultFlags)(ptGame, hUnit, hTarget, nToHit, false, 0);
     tDamage.nHitClass = 1;
-    SUNITDMG_AllocCombat(ptGame, hUnit, hTarget, (D2DamageStrc*)((Object_140C1E5D0*)&tDamage), nSrcDamage);
+    SUNITDMG_AllocCombat(ptGame, hUnit, hTarget, (D2DamageStrc*)((Object_140BC19B0*)&tDamage), nSrcDamage);
     return 1;
 }
 

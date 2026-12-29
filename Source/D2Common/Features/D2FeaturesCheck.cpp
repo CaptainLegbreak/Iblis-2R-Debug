@@ -6,14 +6,6 @@
 #include "D2Common/FeaturesPrivate.h"
 
 
-
-
-
-
-
-
-
-
 // 0x0000000140ADED90
 bool IsFeatureAvailable(unsigned char nArg1, int nArg2)
 {

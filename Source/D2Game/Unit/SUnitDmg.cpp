@@ -12,6 +12,9 @@
 #include "D2Common/CmnRand.h"
 #include "intrin.h"
 #include "D2Game/UnitPrivate.h"
+#include "D2R/TableRows.h"
+#include "D2Game/Types.h"
+#include "D2Common/Types.h"
 
 
 struct D2DamageInfoStrc;
@@ -28,24 +31,20 @@ struct IAllocator;
 struct Local;
 struct Object_140914A00;
 struct Object_140915950;
-struct Object_140922940_1;
+struct Object_14091D3F0;
 struct Object_1409F3E10;
 struct Object_140ADBD30;
 struct Object_140AE6180;
 struct Object_140BC19B0;
 struct Object_140C16DB0;
-struct Object_140C16F40;
+struct D2MonsterModeEvent;
 struct Object_140C18400_1;
 struct Object_140C1E060_1;
 struct Object_140C1E060_2;
 struct Object_140C1E780;
 struct Object_140C1F9A0;
 struct Object_140C1F9A0_2;
-struct Object_140C1F9A0_3;
-struct Object_140C1F9A0_4;
 struct Object_140C22720;
-struct Object_140C22C80_1;
-struct Object_140C22DB0_2;
 struct Object_140C22F00;
 struct Object_140C22F00_1;
 struct Object_140C22F00_2;
@@ -54,39 +53,28 @@ struct Object_140C231B0_1;
 struct Object_140C23EE0;
 struct Object_140C23EE0_1;
 struct Object_140C23EE0_2;
-struct Object_140C240C0;
 struct Object_140C240C0_1;
 struct Object_140C24140;
 struct Object_140C241D0;
-struct Object_140C247A0_2;
+struct Object_140B3DA00_7;
 struct Object_140C24EA0;
 struct Object_140C24EA0_1;
-struct Object_140C24EA0_2;
 struct Object_140C24EA0_3;
-struct Object_140C25DD0;
 struct Object_140C25E40;
-struct Object_140C25E40_SUNITDMG_FillDamageValues;
 struct Object_140C25EF0_1;
 struct Object_140C25EF0_2;
-struct Object_140C25EF0_3;
 struct Object_140C260F0_3;
 struct Object_140C260F0_4;
-struct Object_140C263D0_3;
-struct Object_140C263D0_4;
-struct Object_140C266D0_3;
+struct D2DifficultyLevelsTxt;
 struct Object_140C26940_1;
 struct Object_140C26940_1_SUNITDMG_ApplyResistancesAndAbsorb;
 struct Object_140C26CB0_1;
 struct Object_140C26EE0_1;
-struct Object_140C27030;
-struct Object_140C27030_1;
-struct Object_140C27790_1;
+struct Object_140C17800;
+struct Object_140C17800_1;
 struct Object_140C27CE0;
-struct Object_140C27CE0_1;
 struct Object_140C27CE0_2;
 struct Object_140C27CE0_3;
-struct Object_140C27ED0;
-struct Object_140C27F40;
 struct Object_140C281F0;
 struct Object_140C281F0_1;
 struct Object_140C28460;
@@ -97,31 +85,20 @@ struct Object_140C29590;
 struct Object_140C29730;
 struct Object_140C29AB0_2;
 struct Object_140C2D2A0;
-struct Object_140C2D2A0_1;
+struct Object_140A04810_1;
 struct Object_140C2D760;
-struct Object_140C2D760_1;
-struct Object_140C2D760_Arg4;
-struct Object_140C2D7E0;
-struct Object_140C2D7E0_1;
-struct Object_140C2D7E0_Arg4;
+struct Object_140917C80;
 struct Object_140C2D8A0;
 struct Object_140C2DAE0;
 struct Object_140C2DAE0_1;
 struct Object_140C2DC50;
-struct Object_140C2DC50_1;
 struct Object_140C2DC50_2;
 struct Object_140C2DC50_Drain;
-struct Object_140C2DC50_SUNITDMG_SetMissileDamageFlagsForNearbyUnits;
-struct Object_140C2DFC0;
-struct Object_140C2E660;
 struct Object_140C2E900;
-struct Object_140C2E900_1;
-struct Object_140C2E900_2;
 struct Object_140C2E900_3;
 struct Object_140C2E900_4;
 struct Object_140C2E900_5;
 struct Object_140C2EA40;
-struct Object_140C2EA40_1;
 struct Object_140C2EA40_2;
 struct Object_140C2EDF0;
 struct Object_140E770C0_1;
@@ -223,42 +200,47 @@ struct Object_140C1F9A0_2
     void* p40;                          // 0x40
     void* _unk0x48[3];
 };
-struct Object_140C1F9A0_3
+struct UNIT;
+struct Object_140C23EE0_1
 {
-    void* _unk0x00[6];
+    void* _unk0x00[3];
 };
-struct Object_140C1F9A0_4
+struct Object_140C2D8A0
 {
-    void* _unk0x00[6];
+    unsigned char n00;                      // 0x00
+    unsigned char n01;                      // 0x01
 };
-struct Object_140C22720
+struct Object_140C24EA0_1
 {
-    char _unk0x00[0x8];
+    void* _unk0x00[4];
+};
+struct Object_140C260F0_4
+{
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+};
+struct Object_140C23EE0_2
+{
+    Object_140C2EA40** p00;                 // 0x00
+    UNIT** p08;                             // 0x08
+    unsigned char* p10;                     // 0x10
+};
+struct Object_140C2D760
+{
+    int n00;                                // 0x00
+    int n04;                                // 0x04
     int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    unsigned char n18;                      // 0x18
-    char _unk0x19[0x17F];
-    Object_140C22720* p198;                 // 0x198
 };
-struct Object_140C22C80_1
+struct Object_140C24EA0_3
 {
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    char _unk0x10[0x188];
-    Object_140C22C80_1* p198;               // 0x198
+    Object_140C2E900* p00;                  // 0x00
+    Object_140C2E900_3* p08;                // 0x08
+    Object_140C2E900_4* p10;                // 0x10
+    Object_140C2E900_5* p18;                // 0x18
 };
-struct Object_140C22DB0_2
+struct Object_140C260F0_3
 {
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    char _unk0x18[0x180];
-    Object_140C22DB0_2* p198;               // 0x198
+    char _unk0x00[0x70];
 };
 struct Object_140C22F00
 {
@@ -309,116 +291,22 @@ struct Object_140C23EE0
 {
     void* _unk0x00[3];
 };
-struct Object_140C23EE0_1
-{
-    void* _unk0x00[3];
-};
-struct Object_140C23EE0_2
-{
-    void* _unk0x00[3];
-};
-#pragma pack(push, 1)
-struct Object_140C240C0
-{
-    char _unk0x00[0x4];
-    unsigned short n04;                 // 0x04
-    char _unk0x06[0x112];
-    int n118;                           // 0x118
-    int n11C;                           // 0x11C
-    char _unk0x120[0xC];
-    int n12C;                           // 0x12C
-    char _unk0x130[0xC];
-    void* p13C;                         // 0x13C
-};
-#pragma pack(pop)
 struct Object_140C240C0_1
 {
     void* p00;                          // 0x00
-};
-struct Object_140C24140
-{
-    char _unk0x00[0x18];
-    int n18;                                // 0x18
-    char _unk0x1C[0x4];
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-    char _unk0x28[0x4];
-    int n2C;                                // 0x2C
-    int n30;                                // 0x30
-    int n34;                                // 0x34
-    int n38;                                // 0x38
-    char _unk0x3C[0xF8];
-    int n134;                               // 0x134
 };
 struct Object_140C241D0
 {
     char _unk0x00[0x28];
 };
-struct Object_140C247A0_2
-{
-    int n00;                            // 0x00
-};
 struct Object_140C24EA0
 {
     void* _unk0x00[4];
-};
-struct Object_140C24EA0_1
-{
-    void* _unk0x00[4];
-};
-struct Object_140C24EA0_2
-{
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-    unsigned char n0C;                      // 0x0C
-    char _unk0x0D[0x3];
-    int n10;                                // 0x10
-    unsigned char n14;                      // 0x14
-    char _unk0x15[0x23];
-    int n38;                                // 0x38
-    int n3C;                                // 0x3C
-    unsigned char n40;                      // 0x40
-};
-struct Object_140C24EA0_3
-{
-    void* _unk0x00[4];
-};
-struct Object_140C25DD0
-{
-    char _unk0x00[0x1C];
-    int n1C;                            // 0x1C
 };
 struct Object_140C25E40
 {
     char _unk0x00[0x1C];
     int n1C;                                // 0x1C
-};
-struct Object_140C25E40_SUNITDMG_FillDamageValues
-{
-    int n00;                                // 0x00
-    unsigned short n04;                     // 0x04
-    char _unk0x06[0x12];
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-    int n28;                                // 0x28
-    int n2C;                                // 0x2C
-    int n30;                                // 0x30
-    int n34;                                // 0x34
-    int n38;                                // 0x38
-    int n3C;                                // 0x3C
-    char _unk0x40[0xD8];
-    int n118;                               // 0x118
-    int n11C;                               // 0x11C
-    int n120;                               // 0x120
-    int n124;                               // 0x124
-    int n128;                               // 0x128
-    int n12C;                               // 0x12C
-    char _unk0x130[0x19];
-    unsigned char n149;                     // 0x149
-    char _unk0x14A[0x2];
-    int n14C;                               // 0x14C
 };
 struct Object_140C25EF0_2
 {
@@ -428,36 +316,6 @@ struct Object_140C25EF0_2
 struct Object_140C25EF0_1
 {
     Object_140C25EF0_2 a00[128];
-};
-struct Object_140C25EF0_3
-{
-    char _unk0x00[0x1C];
-    int n1C;                            // 0x1C
-};
-struct Object_140C260F0_3
-{
-    char _unk0x00[0x70];
-};
-struct Object_140C260F0_4
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-};
-struct Object_140C263D0_3
-{
-    char _unk0x00[0x70];
-};
-struct Object_140C263D0_4
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-};
-struct Object_140C266D0_3
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    char _unk0x08[0x78];
-    int n80;                                // 0x80
 };
 struct Object_140C26940_1
 {
@@ -502,29 +360,6 @@ struct Object_140C26EE0_1
     int n118;                               // 0x118
     int n11C;                               // 0x11C
 };
-struct Object_140C27030
-{
-    int _unk0x00[3];
-};
-struct Object_140C27030_1
-{
-    unsigned char n00;                  // 0x00
-    unsigned char _unk0x01;
-    unsigned short _unk0x02;
-    int _unk0x04;
-    void* _unk0x08[1];
-    unsigned char n10;                  // 0x10
-};
-struct Object_140C27790_1
-{
-    void* p00;                              // 0x00
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    D2DamageStrc tDamage;                   // 0x18
-    Object_140C27790_1* p198;               // 0x198
-};
 struct Object_140C27CE0_3
 {
     Object_140C27CE0_2* p00;            // 0x00
@@ -559,34 +394,9 @@ struct Object_140C27CE0
     int n88;                            // 0x88
     char _unk0x8C[0x4];
 };
-struct Object_140C27CE0_1
-{
-    char _unk0x00[0x4];
-    unsigned short n04;                 // 0x04
-    char _unk0x06[0x1A];
-    unsigned char n20;                  // 0x20
-    char _unk0x21[0xB];
-    unsigned char n2C;                  // 0x2C
-    char _unk0x2D[0x7];
-    unsigned char n34;                  // 0x34
-    char _unk0x35[0x3];
-    unsigned char n38;                  // 0x38
-};
 struct Object_140C27CE0_2
 {
     int n00;                            // 0x00
-};
-struct Object_140C27ED0
-{
-    char _unk0x00[0x144];
-    int n144;                           // 0x144
-    unsigned char n148;                 // 0x148
-};
-struct Object_140C27F40
-{
-    char _unk0x00[0x144];
-    int n144;                           // 0x144
-    unsigned char n148;                 // 0x148
 };
 struct Object_140C281F0
 {
@@ -597,18 +407,6 @@ struct Object_140C281F0_1
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
-};
-struct Object_140C28460
-{
-    UNIT* p00;                              // 0x00
-    UNIT* p08;                              // 0x08
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-    void* _unk0x28[2];
 };
 struct Object_140C28790_1
 {
@@ -649,44 +447,6 @@ struct Object_140C2D2A0
 {
     char _unk0x00[0x8];
     void* p08;                          // 0x08
-};
-struct Object_140C2D2A0_1
-{
-    Object_140C2D2A0* p00;              // 0x00
-};
-struct Object_140C2D760
-{
-    char _unk0x00[0xC];
-};
-struct Object_140C2D760_1
-{
-    void* _unk0x00[4];
-};
-struct Object_140C2D760_Arg4
-{
-    char _unk0x00[0x20];
-};
-struct Object_140C2D7E0
-{
-    char _unk0x00[0xA0];
-};
-struct Object_140C2D7E0_1
-{
-    void* _unk0x00[3];
-};
-struct Object_140C2D7E0_Arg4
-{
-    char _unk0x00[0x18];
-};
-struct Object_140C2D8A0
-{
-    unsigned char n00;                      // 0x00
-    unsigned char n01;                      // 0x01
-};
-struct Object_140C2DAE0
-{
-    Object_140C2DAE0_1* p00;                // 0x00
-    void* p08;                              // 0x08
 };
 struct Object_140C2DAE0_1
 {
@@ -740,50 +500,6 @@ struct Object_140C2DC50
     unsigned char n158;                     // 0x158
 };
 #pragma pack(pop)
-#pragma pack(push, 1)
-struct Object_140C2DC50_1
-{
-    int n00;                                // 0x00
-    short n04;                              // 0x04
-    char _unk0x06[0x2];
-    int n08;                                // 0x08
-    unsigned char n0C;                      // 0x0C
-    char _unk0x0D[0x3];
-    int n10;                                // 0x10
-    unsigned char n14;                      // 0x14
-    char _unk0x15[0x3];
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-    int n28;                                // 0x28
-    int n2C;                                // 0x2C
-    int n30;                                // 0x30
-    int n34;                                // 0x34
-    int n38;                                // 0x38
-    int n3C;                                // 0x3C
-    unsigned char n40;                      // 0x40
-    char _unk0x41[0xD7];
-    int n118;                               // 0x118
-    int n11C;                               // 0x11C
-    int n120;                               // 0x120
-    int n124;                               // 0x124
-    int n128;                               // 0x128
-    int n12C;                               // 0x12C
-    int n130;                               // 0x130
-    int n134;                               // 0x134
-    int n138;                               // 0x138
-    Object_140C2DC50_2 t13C;                // 0x13C
-    int n144;                               // 0x144
-    unsigned char n148;                     // 0x148
-    unsigned char n149;                     // 0x149
-    char _unk0x14A[0x2];
-    int n14C;                               // 0x14C
-    int n150;                               // 0x150
-    char _unk0x154[0x4];
-    unsigned char n158;                     // 0x158
-};
-#pragma pack(pop)
 struct Object_140C2DC50_Drain
 {
     int n00;                                // 0x00
@@ -792,36 +508,9 @@ struct Object_140C2DC50_Drain
     int n150;                               // 0x150
     char _unk0x154[0x2C];
 };
-struct Object_140C2DC50_SUNITDMG_SetMissileDamageFlagsForNearbyUnits
-{
-    char _unk0x00[0x180];
-};
-struct Object_140C2DFC0
-{
-    char _unk0x00[0x18];
-    unsigned char n18;                      // 0x18
-};
-struct Object_140C2E660
-{
-    unsigned char n00;                  // 0x00
-    unsigned char n01;                  // 0x01
-};
 struct Object_140C2E900
 {
     int n00;                            // 0x00
-};
-struct Object_140C2E900_1
-{
-    Object_140C2E900* p00;              // 0x00
-    Object_140C2E900_3* p08;            // 0x08
-    Object_140C2E900_4* p10;            // 0x10
-    Object_140C2E900_5* p18;            // 0x18
-};
-struct Object_140C2E900_2
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
 };
 struct Object_140C2E900_3
 {
@@ -839,12 +528,6 @@ struct Object_140C2EA40
 {
     char _unk0x00[0x40];
     unsigned char n40;                      // 0x40
-};
-struct Object_140C2EA40_1
-{
-    Object_140C2EA40** p00;                 // 0x00
-    UNIT** p08;                             // 0x08
-    unsigned char* p10;                     // 0x10
 };
 struct Object_140C2EA40_2
 {
@@ -875,7 +558,7 @@ extern int g_0000000145D1D048[];   // 0x0000000145D1D048
 extern int g_0000000145D1D078[];   // 0x0000000145D1D078
 
 
-int SUNITDMG_SetMissileDamageFlagsForNearbyUnits(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, Object_140C2DC50_1* pArg6, int nArg7, int nArg8, Fn_140C231B0 pArg9, int nArg10);   // 0x0000000140C231B0
+int SUNITDMG_SetMissileDamageFlagsForNearbyUnits(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, Object_140BC19B0* pArg6, int nArg7, int nArg8, Fn_140C231B0 pArg9, int nArg10);   // 0x0000000140C231B0
 // iblis: differs the caller's types
 void PARTY_IteratePartyMembersInSameLevel(D2GameStrc* pArg1, UNIT* pArg2, Fn_140D87110 pArg3, void* pArg4);   // 0x0000000140D87110
 // iblis: differs the caller's types
@@ -889,16 +572,16 @@ static int SUNITDMG_DrainMana(UNIT* pArg1, int nArg2);
 static int SUNITDMG_DrainStamina(UNIT* pArg1, int nArg2);
 static void SUNITDMG_ApplyStun(UNIT* pArg1, UNIT* pArg2, int nArg3);
 static void SUNITDMG_ApplyPoisonDamage(UNIT* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7);
-static void sub_0000000140C24EA0(UNIT* pArg1, UNIT* pArg2, Object_140C24EA0_2* pArg3);
+static void sub_0000000140C24EA0(UNIT* pArg1, UNIT* pArg2, Object_140BC19B0* pArg3);
 static void SUNITDMG_RemoveShatterState(unsigned char nArg1, UNIT* pArg2, int nArg3, void* pArg4);
 static void SUNITDMG_ApplyBurnDamage(UNIT* pArg1, D2UnitStrc* pArg2, int nArg3, int nArg4);
 static int SUNITDMG_IsMonsterWithoutDeadCol(void* pArg1);
 static void SUNITDMG_ApplyColdState(UNIT* pArg1, D2UnitStrc* pArg2, int nArg3);
 static void SUNITDMG_RemoveFreezeState(unsigned char nVersion, UNIT* hUnit, int nState, void* ptStatList);
 static void SUNITDMG_ApplyFreezeState(UNIT* hAttacker, UNIT* hTarget, int nLength);
-static void sub_0000000140C25DD0(void* pArg1, void* pArg2, Object_140C25DD0* pArg3);
+static void sub_0000000140C25DD0(void* pArg1, void* pArg2, Object_140BC19B0* pArg3);
 static void SUNITDMG_AddUndeadDamagePercent(UNIT* pArg1, void* pArg2, Object_140C25E40* pArg3);
-static void SUNITDMG_AddMonTypeDamagePercent(void* pArg1, void* pArg2, Object_140C25EF0_3* pArg3);
+static void SUNITDMG_AddMonTypeDamagePercent(void* pArg1, void* pArg2, Object_140BC19B0* pArg3);
 static void SUNITDMG_ApplyDamageTargetAc(void* pArg1, void* pArg2);
 static int sub_0000000140C260F0(D2DamageInfoStrc* pArg1, D2DamageStatTableStrc* pArg2, int nArg3);
 static int sub_0000000140C263D0(D2DamageInfoStrc* pArg1, D2DamageStatTableStrc* pArg2, int nArg3);
@@ -912,9 +595,9 @@ static void SUNITDMG_ApplyLeech(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, D2D
 static void SUNITDMG_AddCombatRecord(void* pArg1, UNIT* pArg2, UNIT* pArg3, D2DamageStrc* pArg4);
 static int SUNITDMG_ShouldSkipHitRecovery(UNIT* pArg1, D2DamageStrc* pArg2, int nArg3);
 static void SUNITDMG_OpenBarricadeObject(UNIT* pArg1, int nArg2);
-static int SUNITDMG_GetHitClass(Object_140C27CE0_1* pArg1, int nArg2);
-static void SUNITDMG_ApplyHitClass(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140C27ED0* pArg4);
-static void SUNITDMG_SetHitClassIfUnset(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140C27F40* pArg4);
+static int SUNITDMG_GetHitClass(Object_140BC19B0* pArg1, int nArg2);
+static void SUNITDMG_ApplyHitClass(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140BC19B0* pArg4);
+static void SUNITDMG_SetHitClassIfUnset(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140BC19B0* pArg4);
 static void SUNITDMG_SendHit(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, D2DamageStrc* ptDamage);
 static void SUNITDMG_DamageItems(void* pArg1, UNIT* pArg2, UNIT* pArg3);
 static void* SUNITDMG_PreventMonsterHeal(UNIT* pArg1, UNIT* pArg2);
@@ -931,11 +614,11 @@ static void SUNITDMG_DistributePartyExperience(void* pArg1, void* pArg2, void* p
 static void* SUNITDMG_GetExperienceOwner(void* pArg1, void* pArg2, void* pArg3);
 static void SUNITDMG_AddExperienceForHireling(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4, int nArg5);
 static void* sub_0000000140C2D760(void* pArg1, Object_140C2D760* pArg2, void* pArg3, void* pArg4);
-static void* sub_0000000140C2D7E0(void* pArg1, Object_140C2D7E0* pArg2, void* pArg3, void* pArg4);
+static void* sub_0000000140C2D7E0(void* pArg1, Object_140917C80* pArg2, void* pArg3, void* pArg4);
 static void* sub_0000000140C2D8A0(Object_140C2D8A0* pArg1, unsigned char* pArg2, unsigned char* pArg3);
-static bool sub_0000000140C2E660(Object_140C2E660* pArg1, int nArg2);
-static void sub_0000000140C2E900(Object_140C2E900_1* pArg1, Object_140C2E900_2* pArg2);
-static void sub_0000000140C2EA40(Object_140C2EA40_1* pArg1, sub_0000000140915D60_Owner* pArg2);
+static bool sub_0000000140C2E660(Object_140C2D8A0* pArg1, int nArg2);
+static void sub_0000000140C2E900(Object_140C24EA0_3* pArg1, Object_140C2D760* pArg2);
+static void sub_0000000140C2EA40(Object_140C23EE0_2* pArg1, sub_0000000140915D60_Owner* pArg2);
 static bool sub_0000000140C2EDF0(Object_140C2EDF0* pArg1, int nArg2);
 
 extern "C" void* memset(void*, int, unsigned long long);
@@ -1095,7 +778,7 @@ bool Drain(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4, unsigned char
     if (!pLocal2)
         return bLocal1;
     Object_140C2DC50_Drain tLocal3;
-    Damage_14034DCB0((Object_140C2DC50*)(&tLocal3), (Object_140C2DC50_1*)(&pLocal2->n18));
+    Damage_14034DCB0((Object_140C2DC50*)(&tLocal3), (Object_140BC19B0*)(&pLocal2->n18));
     nArg4 += sub_00000001409F6B20(pArg2);
     if (UNITS_IsInMeleeRange(pArg2, pArg3, nArg4, nullptr))
     {
@@ -1126,7 +809,7 @@ bool Drain(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4, unsigned char
             SUNITDMG_ExecuteEvents(pArg1, pArg2, pArg3, 0, (D2DamageStrc*)(&tLocal3));
             if (tLocal3.n150 > 0)
                 UNITS_SetOverlay(pArg3, (int)(tLocal3.n150), 0);
-            SUNITDMG_ApplyHitClass(pArg1, pArg2, pArg3, (Object_140C27ED0*)(&tLocal3));
+            SUNITDMG_ApplyHitClass(pArg1, pArg2, pArg3, (Object_140BC19B0*)(&tLocal3));
             if (nArg5)
                 SUNITDMG_DamageItems(pArg1, pArg2, pArg3);
             bLocal1 = true;
@@ -1272,7 +955,7 @@ void SUNITDMG_ExecuteEvents(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget, 
     SUNITDMG_ApplyColdState(hAttacker, (D2UnitStrc*)hTarget, ptDamage->nColdLength);
     SUNITDMG_ApplyFreezeState(hAttacker, hTarget, ptDamage->nFreezeLength);
     if (((bool(*)(unsigned char, int))sub_0000000140AFF8A0)(ptGame->gameVersion, 2))
-        sub_0000000140C24EA0(hAttacker, hTarget, (Object_140C24EA0_2*)ptDamage);
+        sub_0000000140C24EA0(hAttacker, hTarget, (Object_140BC19B0*)ptDamage);
     else
         SUNITDMG_ApplyPoisonDamage(hAttacker, hTarget, ptDamage->nPoisonDamage, ptDamage->nPoisonLength, -1, -1, -1);
     SUNITDMG_ApplyBurnDamage(hAttacker, (D2UnitStrc*)hTarget, ptDamage->nBurnDamage, ptDamage->nBurnLength);
@@ -1392,7 +1075,7 @@ void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, 
     }
     if (pArg4->n04 & 1)
     {
-        SUNITDMG_SetHitClassIfUnset(pArg1, pArg2, pArg3, (Object_140C27F40*)pArg4);
+        SUNITDMG_SetHitClassIfUnset(pArg1, pArg2, pArg3, (Object_140BC19B0*)pArg4);
         UnitSetNodeIndex(pArg3, pArg4->n144);
     }
     SUNITDMG_SendHit(pArg1, pArg2, pArg3, (D2DamageStrc*)pArg4);
@@ -1436,7 +1119,7 @@ void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, 
             {
                 MONSTERMODE_GetModeChangeInfo(pArg3, 13, (D2MonsterModeEvent*)((Object_140C16DB0*)(&tLocal4.n30)));
                 tLocal4.p40 = pArg2;
-                D2GAME_ModeChange((D2GameStrc*)((Object_140C18400_1*)pArg1), (D2MonsterModeEvent*)((Object_140C16F40*)(&tLocal4.n30)), 1);
+                D2GAME_ModeChange((D2GameStrc*)((Object_140C18400_1*)pArg1), (D2MonsterModeEvent*)((D2MonsterModeEvent*)(&tLocal4.n30)), 1);
             }
             else
             {
@@ -1456,7 +1139,7 @@ void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, 
                             tLocal4.n1C = UnitGetGameY(pArg2);
                         }
                     }
-                    D2GAME_ModeChange((D2GameStrc*)((Object_140C18400_1*)pArg1), (D2MonsterModeEvent*)((Object_140C16F40*)(&tLocal4)), 1);
+                    D2GAME_ModeChange((D2GameStrc*)((Object_140C18400_1*)pArg1), (D2MonsterModeEvent*)((D2MonsterModeEvent*)(&tLocal4)), 1);
                 }
                 else
                 {
@@ -1488,9 +1171,9 @@ void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, 
                             }
                             else
                             {
-                                    Object_140C1F9A0_3 tLocal8;
+                                    D2MonsterModeEvent tLocal8;
                                 MONSTERMODE_GetModeChangeInfo(pArg3, 6, (D2MonsterModeEvent*)((Object_140C16DB0*)(&tLocal8)));
-                                D2GAME_ModeChange((D2GameStrc*)((Object_140C18400_1*)pArg1), (D2MonsterModeEvent*)((Object_140C16F40*)(&tLocal8)), 1);
+                                D2GAME_ModeChange((D2GameStrc*)((Object_140C18400_1*)pArg1), (D2MonsterModeEvent*)((D2MonsterModeEvent*)(&tLocal8)), 1);
                             }
                         }
                     }
@@ -1507,9 +1190,9 @@ void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, 
                             }
                             else
                             {
-                                    Object_140C1F9A0_4 tLocal10;
+                                    D2MonsterModeEvent tLocal10;
                                 MONSTERMODE_GetModeChangeInfo(pArg3, 3, (D2MonsterModeEvent*)((Object_140C16DB0*)(&tLocal10)));
-                                D2GAME_ModeChange((D2GameStrc*)((Object_140C18400_1*)pArg1), (D2MonsterModeEvent*)((Object_140C16F40*)(&tLocal10)), 1);
+                                D2GAME_ModeChange((D2GameStrc*)((Object_140C18400_1*)pArg1), (D2MonsterModeEvent*)((D2MonsterModeEvent*)(&tLocal10)), 1);
                                 MONSTERUNIQUE_ExecuteUModDamagedCallbacks(pArg1, pArg3);
                             }
                         }
@@ -1796,17 +1479,17 @@ void SUNITDMG_FillDamageValues(void* pArg1, UNIT* hAttacker, UNIT* hEnemy, Objec
     PLAYER_ApplyWeaponStatsForSkill(hAttacker, nArg5);
     int nLocal1 = UnitGetType(hAttacker);
     int nLocal2 = UnitGetType(hEnemy);
-    ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n00 |= 32;
+    ((Object_140BC19B0*)pArg4)->n00 |= 32;
     if ((nLocal1 == 0 || StatsGetAlignment(hAttacker) == 2) && nLocal2 == 1)
     {
         SUNITDMG_ApplyDamageTargetAc(hAttacker, hEnemy);
-        sub_0000000140C25DD0(hAttacker, hEnemy, (Object_140C25DD0*)((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4));
-        SUNITDMG_AddUndeadDamagePercent(hAttacker, hEnemy, (Object_140C25E40*)((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4));
-        SUNITDMG_AddMonTypeDamagePercent(hAttacker, hEnemy, (Object_140C25EF0_3*)((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4));
+        sub_0000000140C25DD0(hAttacker, hEnemy, (Object_140BC19B0*)((Object_140BC19B0*)pArg4));
+        SUNITDMG_AddUndeadDamagePercent(hAttacker, hEnemy, (Object_140C25E40*)((Object_140BC19B0*)pArg4));
+        SUNITDMG_AddMonTypeDamagePercent(hAttacker, hEnemy, (Object_140BC19B0*)((Object_140BC19B0*)pArg4));
     }
-    if (!(((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n00 & 1))
+    if (!(((Object_140BC19B0*)pArg4)->n00 & 1))
     {
-        ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n18 = SUNITDMG_ApplyDamageBonuses(hAttacker, 1, nullptr, 0, 0, ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n1C, ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n18, nArg6);
+        ((Object_140BC19B0*)pArg4)->n18 = SUNITDMG_ApplyDamageBonuses(hAttacker, 1, nullptr, 0, 0, ((Object_140BC19B0*)pArg4)->n1C, ((Object_140BC19B0*)pArg4)->n18, nArg6);
         int nLocal3 = 0;
         if (nLocal3 == 0 && nArg5 == 0)
         {
@@ -1835,149 +1518,149 @@ void SUNITDMG_FillDamageValues(void* pArg1, UNIT* hAttacker, UNIT* hEnemy, Objec
         }
         if (nLocal3 != 0)
         {
-            ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n18 += ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n18;
-            ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n04 |= 0x2000;
+            ((Object_140BC19B0*)pArg4)->n18 += ((Object_140BC19B0*)pArg4)->n18;
+            ((Object_140BC19B0*)pArg4)->n04 |= 0x2000;
         }
     }
     if (nArg6 != 128)
     {
-        ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n20 = SUNITDMG_AddStatDamage(hAttacker, 48, 49, 329, 0, 0, ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n20) * nArg6 / 128;
-        ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n2C = SUNITDMG_AddStatDamage(hAttacker, 50, 51, 330, 0, 0, ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n2C) * nArg6 / 128;
-        ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n34 = SUNITDMG_AddStatDamage(hAttacker, 54, 55, 331, 0, 0, ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n34) * nArg6 / 128;
-        ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n30 = SUNITDMG_AddStatDamage(hAttacker, 52, 53, 357, 0, 0, ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n30) * nArg6 / 128;
+        ((Object_140BC19B0*)pArg4)->n20 = SUNITDMG_AddStatDamage(hAttacker, 48, 49, 329, 0, 0, ((Object_140BC19B0*)pArg4)->n20) * nArg6 / 128;
+        ((Object_140BC19B0*)pArg4)->n2C = SUNITDMG_AddStatDamage(hAttacker, 50, 51, 330, 0, 0, ((Object_140BC19B0*)pArg4)->n2C) * nArg6 / 128;
+        ((Object_140BC19B0*)pArg4)->n34 = SUNITDMG_AddStatDamage(hAttacker, 54, 55, 331, 0, 0, ((Object_140BC19B0*)pArg4)->n34) * nArg6 / 128;
+        ((Object_140BC19B0*)pArg4)->n30 = SUNITDMG_AddStatDamage(hAttacker, 52, 53, 357, 0, 0, ((Object_140BC19B0*)pArg4)->n30) * nArg6 / 128;
     }
     else
     {
-        ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n20 = SUNITDMG_AddStatDamage(hAttacker, 48, 49, 329, 0, 0, ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n20);
-        ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n2C = SUNITDMG_AddStatDamage(hAttacker, 50, 51, 330, 0, 0, ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n2C);
-        ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n34 = SUNITDMG_AddStatDamage(hAttacker, 54, 55, 331, 0, 0, ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n34);
-        ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n30 = SUNITDMG_AddStatDamage(hAttacker, 52, 53, 357, 0, 0, ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n30);
+        ((Object_140BC19B0*)pArg4)->n20 = SUNITDMG_AddStatDamage(hAttacker, 48, 49, 329, 0, 0, ((Object_140BC19B0*)pArg4)->n20);
+        ((Object_140BC19B0*)pArg4)->n2C = SUNITDMG_AddStatDamage(hAttacker, 50, 51, 330, 0, 0, ((Object_140BC19B0*)pArg4)->n2C);
+        ((Object_140BC19B0*)pArg4)->n34 = SUNITDMG_AddStatDamage(hAttacker, 54, 55, 331, 0, 0, ((Object_140BC19B0*)pArg4)->n34);
+        ((Object_140BC19B0*)pArg4)->n30 = SUNITDMG_AddStatDamage(hAttacker, 52, 53, 357, 0, 0, ((Object_140BC19B0*)pArg4)->n30);
     }
     unsigned int nLocal11 = MonsterIsHireable(hAttacker);
     if (nLocal1 == 1 && nLocal11 == 0)
     {
-        if (!(((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n00 & 4))
+        if (!(((Object_140BC19B0*)pArg4)->n00 & 4))
         {
-            int nLocal12 = SUNITDMG_AddStatDamage(hAttacker, 60, 61, -1, 0, 0, ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n120) * nArg6 / 128;
-            int nLocal13 = ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n120;
-            ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n120 = nLocal13 + nLocal12;
+            int nLocal12 = SUNITDMG_AddStatDamage(hAttacker, 60, 61, -1, 0, 0, ((Object_140BC19B0*)pArg4)->n120) * nArg6 / 128;
+            int nLocal13 = ((Object_140BC19B0*)pArg4)->n120;
+            ((Object_140BC19B0*)pArg4)->n120 = nLocal13 + nLocal12;
         }
-        if (!(((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n00 & 8))
+        if (!(((Object_140BC19B0*)pArg4)->n00 & 8))
         {
-            int nLocal14 = SUNITDMG_AddStatDamage(hAttacker, 62, 63, -1, 0, 0, ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n124) * nArg6 / 128;
-            int nLocal15 = ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n124;
-            ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n124 = nLocal15 + nLocal14;
+            int nLocal14 = SUNITDMG_AddStatDamage(hAttacker, 62, 63, -1, 0, 0, ((Object_140BC19B0*)pArg4)->n124) * nArg6 / 128;
+            int nLocal15 = ((Object_140BC19B0*)pArg4)->n124;
+            ((Object_140BC19B0*)pArg4)->n124 = nLocal15 + nLocal14;
         }
-        if (!(((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n00 & 0x10))
+        if (!(((Object_140BC19B0*)pArg4)->n00 & 0x10))
         {
-            int nLocal16 = SUNITDMG_AddStatDamage(hAttacker, 64, 65, -1, 0, 0, ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n128) * nArg6 / 128;
-            int nLocal17 = ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n128;
-            ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n128 = nLocal17 + nLocal16;
+            int nLocal16 = SUNITDMG_AddStatDamage(hAttacker, 64, 65, -1, 0, 0, ((Object_140BC19B0*)pArg4)->n128) * nArg6 / 128;
+            int nLocal17 = ((Object_140BC19B0*)pArg4)->n128;
+            ((Object_140BC19B0*)pArg4)->n128 = nLocal17 + nLocal16;
         }
     }
     else if (nLocal1 == 0 || nLocal11 != 0)
     {
-        if (!(((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n00 & 4))
+        if (!(((Object_140BC19B0*)pArg4)->n00 & 4))
         {
             int nLocal18 = StatsGetCurrentStat(hAttacker, 60, 0);
-            int nLocal19 = ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n120;
-            ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n120 = nLocal19 + nLocal18;
+            int nLocal19 = ((Object_140BC19B0*)pArg4)->n120;
+            ((Object_140BC19B0*)pArg4)->n120 = nLocal19 + nLocal18;
         }
-        if (!(((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n00 & 8))
+        if (!(((Object_140BC19B0*)pArg4)->n00 & 8))
         {
             int nLocal20 = StatsGetCurrentStat(hAttacker, 62, 0);
-            int nLocal21 = ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n124;
-            ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n124 = nLocal21 + nLocal20;
+            int nLocal21 = ((Object_140BC19B0*)pArg4)->n124;
+            ((Object_140BC19B0*)pArg4)->n124 = nLocal21 + nLocal20;
         }
         if (StatsGetCurrentStat(hAttacker, 103, 0))
-            ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n00 |= 256;
+            ((Object_140BC19B0*)pArg4)->n00 |= 256;
         if (StatsGetCurrentStat(hAttacker, 104, 0))
-            ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n00 |= 512;
+            ((Object_140BC19B0*)pArg4)->n00 |= 512;
         if (StatsGetCurrentStat(hAttacker, 106, 0))
-            ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n00 |= 0x400;
+            ((Object_140BC19B0*)pArg4)->n00 |= 0x400;
     }
-    sub_0000000140C23EE0(hAttacker, ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4), nArg6);
+    sub_0000000140C23EE0(hAttacker, ((Object_140BC19B0*)pArg4), nArg6);
     int nLocal22 = StatsGetCurrentStat(hAttacker, 57, 0);
     int nLocal23 = StatsGetCurrentStat(hAttacker, 58, 0);
     int nLocal24 = 0;
     if (nLocal23 > 0)
         nLocal24 = StatsGetCurrentStat(hAttacker, 332, 0);
-    ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n38 = SUNITDMG_RollDamageValueInRange(hAttacker, nLocal22, nLocal23, nLocal24, nLocal24, ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n38) * nArg6 / 128;
-    if (((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n38 != 0)
+    ((Object_140BC19B0*)pArg4)->n38 = SUNITDMG_RollDamageValueInRange(hAttacker, nLocal22, nLocal23, nLocal24, nLocal24, ((Object_140BC19B0*)pArg4)->n38) * nArg6 / 128;
+    if (((Object_140BC19B0*)pArg4)->n38 != 0)
     {
         int nLocal25 = StatsGetCurrentStat(hAttacker, 101, 0);
         if (nLocal25 > 0)
-            ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n3C += nLocal25;
+            ((Object_140BC19B0*)pArg4)->n3C += nLocal25;
         else
         {
             int nLocal26 = StatsGetCurrentStat(hAttacker, 59, 0);
-            int nLocal27 = ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n3C;
-            ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n3C = nLocal27 + nLocal26;
+            int nLocal27 = ((Object_140BC19B0*)pArg4)->n3C;
+            ((Object_140BC19B0*)pArg4)->n3C = nLocal27 + nLocal26;
             int nLocal28 = StatsGetCurrentStat(hAttacker, 326, 0);
             if (nLocal28 > 1)
-                ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n3C /= nLocal28;
+                ((Object_140BC19B0*)pArg4)->n3C /= nLocal28;
         }
     }
-    if (((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n34 > 0)
+    if (((Object_140BC19B0*)pArg4)->n34 > 0)
     {
         int nLocal29 = StatsGetCurrentStat(hAttacker, 56, 0) * nArg6 / 128;
-        int nLocal30 = ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n118;
-        ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n118 = nLocal30 + nLocal29;
+        int nLocal30 = ((Object_140BC19B0*)pArg4)->n118;
+        ((Object_140BC19B0*)pArg4)->n118 = nLocal30 + nLocal29;
     }
-    if (((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n12C == 0)
+    if (((Object_140BC19B0*)pArg4)->n12C == 0)
     {
         int nLocal31 = StatsGetCurrentStat(hAttacker, 66, 0) * nArg6 / 128;
-        int nLocal32 = ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n12C;
-        ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n12C = nLocal32 + nLocal31;
+        int nLocal32 = ((Object_140BC19B0*)pArg4)->n12C;
+        ((Object_140BC19B0*)pArg4)->n12C = nLocal32 + nLocal31;
     }
-    int nLocal33 = SUNITDMG_RollDamageValueInRange(hAttacker, 316, 317, 0, 0, ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n24 * nArg6) / 128;
-    int nLocal34 = ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n24;
-    ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n24 = nLocal34 + nLocal33;
-    if (((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n28 != 0)
+    int nLocal33 = SUNITDMG_RollDamageValueInRange(hAttacker, 316, 317, 0, 0, ((Object_140BC19B0*)pArg4)->n24 * nArg6) / 128;
+    int nLocal34 = ((Object_140BC19B0*)pArg4)->n24;
+    ((Object_140BC19B0*)pArg4)->n24 = nLocal34 + nLocal33;
+    if (((Object_140BC19B0*)pArg4)->n28 != 0)
     {
         int nLocal35 = StatsGetCurrentStat(hAttacker, 315, 0) * nArg6 / 128;
-        int nLocal36 = ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n28;
-        ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n28 = nLocal36 + nLocal35;
+        int nLocal36 = ((Object_140BC19B0*)pArg4)->n28;
+        ((Object_140BC19B0*)pArg4)->n28 = nLocal36 + nLocal35;
     }
-    if ((nLocal1 == 0 || nLocal11 != 0) && !(((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n04 & 0x20))
-        sub_0000000140C241D0((D2GameStrc*)pArg1, 3, hEnemy, hAttacker, (D2DamageStrc*)((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4));
-    if (((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n149 > 0)
+    if ((nLocal1 == 0 || nLocal11 != 0) && !(((Object_140BC19B0*)pArg4)->n04 & 0x20))
+        sub_0000000140C241D0((D2GameStrc*)pArg1, 3, hEnemy, hAttacker, (D2DamageStrc*)((Object_140BC19B0*)pArg4));
+    if (((Object_140BC19B0*)pArg4)->n149 > 0)
     {
-        int nLocal37 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n18, ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n14C, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 0x4B2);
-        ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n18 -= nLocal37;
-        ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n18 = ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n18 > 0 ? ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n18 : 0;
-        unsigned char nLocal38 = ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n149;
+        int nLocal37 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(((Object_140BC19B0*)pArg4)->n18, ((Object_140BC19B0*)pArg4)->n14C, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 0x4B2);
+        ((Object_140BC19B0*)pArg4)->n18 -= nLocal37;
+        ((Object_140BC19B0*)pArg4)->n18 = ((Object_140BC19B0*)pArg4)->n18 > 0 ? ((Object_140BC19B0*)pArg4)->n18 : 0;
+        unsigned char nLocal38 = ((Object_140BC19B0*)pArg4)->n149;
         if (nLocal38 == 10)
             nLocal38 = (unsigned char)(sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(hAttacker)), 5) + 1);
         switch (nLocal38)
         {
         case 1:
-            ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n20 += nLocal37;
+            ((Object_140BC19B0*)pArg4)->n20 += nLocal37;
             break;
         case 2:
-            ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n2C += nLocal37;
+            ((Object_140BC19B0*)pArg4)->n2C += nLocal37;
             break;
         case 3:
-            ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n30 += nLocal37;
+            ((Object_140BC19B0*)pArg4)->n30 += nLocal37;
             break;
         case 4:
-            ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n34 += nLocal37;
-            ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n118 = ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n118 < 50 ? 50 : ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n118;
+            ((Object_140BC19B0*)pArg4)->n34 += nLocal37;
+            ((Object_140BC19B0*)pArg4)->n118 = ((Object_140BC19B0*)pArg4)->n118 < 50 ? 50 : ((Object_140BC19B0*)pArg4)->n118;
             break;
         case 5:
-            ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n38 = nLocal37 / 8 + ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n38;
-            ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n3C = ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n3C < 50 ? 50 : ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n3C;
+            ((Object_140BC19B0*)pArg4)->n38 = nLocal37 / 8 + ((Object_140BC19B0*)pArg4)->n38;
+            ((Object_140BC19B0*)pArg4)->n3C = ((Object_140BC19B0*)pArg4)->n3C < 50 ? 50 : ((Object_140BC19B0*)pArg4)->n3C;
             break;
         case 11:
-            ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n20 += nLocal37;
-            ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n28 = ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n28 < 50 ? 50 : ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n28;
+            ((Object_140BC19B0*)pArg4)->n20 += nLocal37;
+            ((Object_140BC19B0*)pArg4)->n28 = ((Object_140BC19B0*)pArg4)->n28 < 50 ? 50 : ((Object_140BC19B0*)pArg4)->n28;
             break;
         case 12:
-            ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n34 += nLocal37;
-            ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n11C = ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n11C < 50 ? 50 : ((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4)->n11C;
+            ((Object_140BC19B0*)pArg4)->n34 += nLocal37;
+            ((Object_140BC19B0*)pArg4)->n11C = ((Object_140BC19B0*)pArg4)->n11C < 50 ? 50 : ((Object_140BC19B0*)pArg4)->n11C;
         }
     }
-    D2GAME_MONSTER_ApplyCriticalDamage(hAttacker, hEnemy, (Object_140E770C0_1*)((Object_140C25E40_SUNITDMG_FillDamageValues*)pArg4));
+    D2GAME_MONSTER_ApplyCriticalDamage(hAttacker, hEnemy, (Object_140E770C0_1*)((Object_140BC19B0*)pArg4));
     sub_0000000140BE2D50(hAttacker, nArg5);
 }
 
@@ -1993,7 +1676,7 @@ void* SUNITDMG_GetDamageFromUnits(UNIT* pArg1, UNIT* pArg2)
     while (pLocal1)
     {
         if (pLocal1->n08 == UnitGetType(pArg1) && pLocal1->n0C == UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 0xC45) && pLocal1->n10 == UnitGetType(pArg2) && pLocal1->n14 == UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 0xC47))
-            return &pLocal1->n18;
+            return &pLocal1->tDamage;
         pLocal1 = pLocal1->p198;
     }
     return nullptr;
@@ -2071,17 +1754,17 @@ void SUNITDMG_FreeAttackerCombatList(void* pArg1, UNIT* pArg2)
     UNIT* ptSrcUnit = pArg2;
 #line 2195 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
     BC_ASSERT(ptSrcUnit);
-    Object_140C22C80_1* pLocal1 = (*(Object_140C22C80_1**)&ptSrcUnit->p108);
+    Object_140C22720* pLocal1 = (*(Object_140C22720**)&ptSrcUnit->p108);
     if (!pLocal1)
         return;
-    Object_140C22C80_1* pLocal2 = nullptr;
+    Object_140C22720* pLocal2 = nullptr;
     while (pLocal1)
     {
-        Object_140C22C80_1* pLocal3 = pLocal1->p198;
+        Object_140C22720* pLocal3 = pLocal1->p198;
         if (pLocal1->n08 == ptSrcUnit->dwUnitType && pLocal1->n0C == ptSrcUnit->dwUnitId)
         {
             if (!pLocal2)
-                (*(Object_140C22C80_1**)&ptSrcUnit->p108) = pLocal1->p198;
+                (*(Object_140C22720**)&ptSrcUnit->p108) = pLocal1->p198;
             else
                 pLocal2->p198 = pLocal1->p198;
             void* pLocal4 = sub_0000000141A00380();
@@ -2100,17 +1783,17 @@ void SUNITDMG_FreeAttackerDefenderCombatList(D2GameStrc* pArg1, UNIT* pArg2, UNI
     UNIT* pLocal2 = pArg3;
     if (!pLocal1 || !pLocal2)
         return;
-    Object_140C22DB0_2* pLocal3 = (*(Object_140C22DB0_2**)&pLocal1->p108);
+    Object_140C22720* pLocal3 = (*(Object_140C22720**)&pLocal1->p108);
     if (!pLocal3)
         return;
-    Object_140C22DB0_2* pLocal4 = nullptr;
+    Object_140C22720* pLocal4 = nullptr;
     while (pLocal3)
     {
-        Object_140C22DB0_2* pLocal5 = pLocal3->p198;
+        Object_140C22720* pLocal5 = pLocal3->p198;
         if (pLocal3->n08 == pLocal1->dwUnitType && pLocal3->n0C == pLocal1->dwUnitId && pLocal3->n10 == pLocal2->dwUnitType && pLocal3->n14 == pLocal2->dwUnitId)
         {
             if (!pLocal4)
-                (*(Object_140C22DB0_2**)&pLocal1->p108) = pLocal3->p198;
+                (*(Object_140C22720**)&pLocal1->p108) = pLocal3->p198;
             else
                 pLocal4->p198 = pLocal3->p198;
             void* pLocal6 = sub_0000000141A00380();
@@ -2165,7 +1848,7 @@ int SUNITDMG_ApplyBlockOrDodge(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int 
 }
 
 // 0x0000000140C231B0
-int SUNITDMG_SetMissileDamageFlagsForNearbyUnits(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, Object_140C2DC50_1* pArg6, int nArg7, int nArg8, Fn_140C231B0 pArg9, int nArg10)
+int SUNITDMG_SetMissileDamageFlagsForNearbyUnits(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, Object_140BC19B0* pArg6, int nArg7, int nArg8, Fn_140C231B0 pArg9, int nArg10)
 {
     ROOM* pLocal1 = UnitGetRoom(pArg2);
     pLocal1 = COLLISION_GetRoomBySubTileCoordinates(pLocal1, nArg3, nArg4);
@@ -2205,7 +1888,7 @@ int SUNITDMG_SetMissileDamageFlagsForNearbyUnits(D2GameStrc* pArg1, UNIT* pArg2,
         UNIT* pLocal12 = *pLocal10;
         if ((pLocal6 != pLocal12 || nArg8 != 0) && (pLocal5 != pLocal12 || nArg7 != 0) && sub_0000000140C9D9E0(pArg1, pLocal5, pLocal12) && SKILLS_TestLineToUnit(nArg3, nArg4, pLocal12, 0x805))
         {
-            Object_140C2DC50_SUNITDMG_SetMissileDamageFlagsForNearbyUnits tLocal13;
+            Object_140BC19B0 tLocal13;
             Damage_14034DCB0((Object_140C2DC50*)(&tLocal13), pArg6);
             if (pArg9)
             {
@@ -2435,7 +2118,7 @@ int sub_0000000140C23E70(int nArg1, int nArg2, int nArg3, int nArg4)
 // 0x0000000140C23EE0
 void* sub_0000000140C23EE0(void* pArg1, void* pArg2, unsigned char nArg3)
 {
-    Object_140922940_1* pLocal1 = (Object_140922940_1*)sub_0000000140915D10(pArg1);
+    Object_14091D3F0* pLocal1 = (Object_14091D3F0*)sub_0000000140915D10(pArg1);
     Object_140C23EE0 tLocal2;
     Object_140C23EE0_1 tLocal3;
     tLocal3 = *(Object_140C23EE0_1*)sub_0000000140C2D960(&tLocal2, &pArg2, &pArg1, &nArg3);
@@ -2444,7 +2127,7 @@ void* sub_0000000140C23EE0(void* pArg1, void* pArg2, unsigned char nArg3)
     void* pLocal5 = sub_0000000140922940(pLocal1);
     void* pLocal6 = sub_00000001409226A0(pLocal1);
     Object_140C23EE0_2 tLocal7;
-    return ((void*(*)(void*, void*, void*, Object_140C2D7E0_Arg4))sub_0000000140C2D7E0)(&tLocal7, pLocal6, pLocal5, *(Object_140C2D7E0_Arg4*)(&tLocal4));
+    return ((void*(*)(void*, void*, void*, Object_140C23EE0_1))sub_0000000140C2D7E0)(&tLocal7, pLocal6, pLocal5, *(Object_140C23EE0_1*)(&tLocal4));
 }
 
 // 0x0000000140C23FC0
@@ -2456,7 +2139,7 @@ void SUNITDMG_ScaleDamage(D2DamageStrc* ptDamage, float fScale)
 }
 
 // 0x0000000140C240C0
-void sub_0000000140C240C0(Object_140C240C0* pArg1)
+void sub_0000000140C240C0(Object_140BC19B0* pArg1)
 {
     pArg1->n118 = 0;
     pArg1->n11C = 0;
@@ -2624,7 +2307,7 @@ static void SUNITDMG_ApplyStun(UNIT* pArg1, UNIT* pArg2, int nArg3)
         {
             D2GameStrc* pLocal4 = (D2GameStrc*)SUNIT_GetGameFromUnit(pArg2);
             D2DifficultyLevelsTxt* pLocal5 = (D2DifficultyLevelsTxt*)DATATBLS_GetDifficultyLevelsTxtRecord(pLocal4->gameVersion, pLocal4->bDifficultyLevel);
-            nArg3 = ((Object_140C247A0_2*)sub_0000000140618580((Object_140618580*)(&nArg3), (Object_140618580_1*)(&pLocal5->MercenaryMaxStunLength)))->n00;
+            nArg3 = ((Object_140B3DA00_7*)sub_0000000140618580((Object_140618580*)(&nArg3), (Object_140618580_1*)(&pLocal5->MercenaryMaxStunLength)))->n00;
         }
     }
     if (nArg3 <= 0)
@@ -2713,7 +2396,7 @@ static void SUNITDMG_ApplyPoisonDamage(UNIT* pArg1, UNIT* pArg2, int nArg3, int 
 }
 
 // 0x0000000140C24EA0
-static void sub_0000000140C24EA0(UNIT* pArg1, UNIT* pArg2, Object_140C24EA0_2* pArg3)
+static void sub_0000000140C24EA0(UNIT* pArg1, UNIT* pArg2, Object_140BC19B0* pArg3)
 {
     int nLocal1 = 0;
     int nLocal2 = 0;
@@ -2725,7 +2408,7 @@ static void sub_0000000140C24EA0(UNIT* pArg1, UNIT* pArg2, Object_140C24EA0_2* p
     void* pLocal6 = sub_0000000140C2F800(&pArg3->n40);
     void* pLocal7 = sub_0000000140C2F7B0(&pArg3->n40);
     Object_140C24EA0_3 tLocal8;
-    ((void*(*)(void*, void*, void*, Object_140C2D760_Arg4))sub_0000000140C2D760)(&tLocal8, pLocal7, pLocal6, *(Object_140C2D760_Arg4*)(&tLocal5));
+    ((void*(*)(void*, void*, void*, Object_140C24EA0_1))sub_0000000140C2D760)(&tLocal8, pLocal7, pLocal6, *(Object_140C24EA0_1*)(&tLocal5));
     if (pArg3->n0C)
     {
         SUNITDMG_ApplyPoisonDamage(pArg1, pArg2, pArg3->n38 - nLocal1, pArg3->n3C - nLocal2, pArg3->n08, -1, -1);
@@ -2943,7 +2626,7 @@ static void SUNITDMG_ApplyFreezeState(UNIT* hAttacker, UNIT* hTarget, int nLengt
 }
 
 // 0x0000000140C25DD0
-static void sub_0000000140C25DD0(void* pArg1, void* pArg2, Object_140C25DD0* pArg3)
+static void sub_0000000140C25DD0(void* pArg1, void* pArg2, Object_140BC19B0* pArg3)
 {
     if (!MONSTERS_IsDemon((UNIT*)pArg2))
     {
@@ -2973,7 +2656,7 @@ static void SUNITDMG_AddUndeadDamagePercent(UNIT* pArg1, void* pArg2, Object_140
 }
 
 // 0x0000000140C25EF0
-static void SUNITDMG_AddMonTypeDamagePercent(void* pArg1, void* pArg2, Object_140C25EF0_3* pArg3)
+static void SUNITDMG_AddMonTypeDamagePercent(void* pArg1, void* pArg2, Object_140BC19B0* pArg3)
 {
     if (UnitGetType((UNIT*)pArg2) != 1)
     {
@@ -3083,20 +2766,20 @@ static int sub_0000000140C263D0(D2DamageInfoStrc* pArg1, D2DamageStatTableStrc* 
     bool bLocal1 = STATLIST_GetUnitBaseStat(pArg1->hTarget, pArg2->n08, 0) >= 100;
     short nLocal2;
     sub_0000000140C2D8A0((Object_140C2D8A0*)(&nLocal2), (unsigned char*)(&bLocal1), &pArg1->ptGame->gameVersion);
-    Object_140C263D0_3 tLocal3;
+    Object_140C260F0_3 tLocal3;
     sub_0000000140C2DAB0(&tLocal3);
     sub_00000001409120C0(pArg1->hAttacker, pArg2->n10, &tLocal3);
     int nLocal4 = 0;
     int sumOfMods = 0;
-    Object_140C263D0_3* pLocal5 = &tLocal3;
-    Object_140C263D0_4* pLocal6 = (Object_140C263D0_4*)sub_0000000140C2F790(pLocal5);
-    for (Object_140C263D0_4* pLocal7 = (Object_140C263D0_4*)sub_0000000140C2F7D0(pLocal5); pLocal6 != pLocal7; ++pLocal6)
+    Object_140C260F0_3* pLocal5 = &tLocal3;
+    Object_140C260F0_4* pLocal6 = (Object_140C260F0_4*)sub_0000000140C2F790(pLocal5);
+    for (Object_140C260F0_4* pLocal7 = (Object_140C260F0_4*)sub_0000000140C2F7D0(pLocal5); pLocal6 != pLocal7; ++pLocal6)
     {
-        Object_140C263D0_4* pLocal8 = pLocal6;
+        Object_140C260F0_4* pLocal8 = pLocal6;
         sumOfMods += pLocal8->n04;
         if (pLocal8->n04 > 0)
         {
-            if (sub_0000000140C2E660((Object_140C2E660*)(&nLocal2), pLocal8->n00))
+            if (sub_0000000140C2E660((Object_140C2D8A0*)(&nLocal2), pLocal8->n00))
                 nLocal4 += pLocal8->n04 / 5;
             else
                 nLocal4 += pLocal8->n04;
@@ -3121,12 +2804,12 @@ static int SUNITDMG_GetEffectiveResistance(D2DamageInfoStrc* pArg1, D2DamageStat
     if (pArg1->bTargetMonster == 0 && pArg2->n08 != 36 && pArg2->n08 != 37)
     {
         if (Byte(pArg1->ptGame->gameVersion) != Byte(1))
-            nLocal1 += (*(Object_140C266D0_3**)&pArg1->ptDifficultyLevel)->n00;
+            nLocal1 += (*(D2DifficultyLevelsTxt**)&pArg1->ptDifficultyLevel)->ResistPenalty;
         else
-            nLocal1 += (*(Object_140C266D0_3**)&pArg1->ptDifficultyLevel)->n04;
+            nLocal1 += (*(D2DifficultyLevelsTxt**)&pArg1->ptDifficultyLevel)->ResistPenaltyNonExpansion;
     }
     if (sub_0000000140B996E0(pArg1->ptGame))
-        nLocal1 = nLocal1 > (*(Object_140C266D0_3**)&pArg1->ptDifficultyLevel)->n80 ? nLocal1 : (*(Object_140C266D0_3**)&pArg1->ptDifficultyLevel)->n80;
+        nLocal1 = nLocal1 > (*(D2DifficultyLevelsTxt**)&pArg1->ptDifficultyLevel)->ResistFloor ? nLocal1 : (*(D2DifficultyLevelsTxt**)&pArg1->ptDifficultyLevel)->ResistFloor;
     else if (nLocal1 <= 0)
     {
         nLocal1 = nLocal1 > -100 ? nLocal1 : -100;
@@ -3277,8 +2960,8 @@ static int SUNITDMG_GetMonsterDrain(void* pArg1, void* pArg2)
     {
         return 0;
     }
-    Object_140C27030_1 tLocal2;
-    *(Object_140C27030*)(&tLocal2) = *(Object_140C27030*)((void*(*)(void*, void*, void*))sub_0000000140C99B60)(&tLocal2.n10, pArg1, pArg2);
+    Object_140C17800_1 tLocal2;
+    *(Object_140C17800*)(&tLocal2) = *(Object_140C17800*)((void*(*)(void*, void*, void*))sub_0000000140C99B60)(&tLocal2.n10, pArg1, pArg2);
     unsigned char nLocal3 = tLocal2.n00;
     return pLocal1->Drain[(unsigned int)nLocal3];
 }
@@ -3399,15 +3082,15 @@ static void SUNITDMG_AddCombatRecord(void* pArg1, UNIT* pArg2, UNIT* pArg3, D2Da
         return;
     if (ptDestUnit->dwUnitType != 1 && ptDestUnit->dwUnitType != 0)
         return;
-    Object_140C27790_1* pLocal1 = (Object_140C27790_1*)sub_0000000140C2D2A0(sub_0000000141A00380());
+    Object_140C22720* pLocal1 = (Object_140C22720*)sub_0000000140C2D2A0(sub_0000000141A00380());
     pLocal1->p00 = pArg1;
     pLocal1->n08 = ptSrcUnit->dwUnitType;
     pLocal1->n0C = ptSrcUnit->dwUnitId;
     pLocal1->n10 = ptDestUnit->dwUnitType;
     pLocal1->n14 = ptDestUnit->dwUnitId;
-    pLocal1->tDamage = D2DamageStrc(*(D2DamageStrc const*)pArg4);
-    pLocal1->p198 = (*(Object_140C27790_1**)&ptSrcUnit->p108);
-    (*(Object_140C27790_1**)&ptSrcUnit->p108) = pLocal1;
+    (*(D2DamageStrc*)&pLocal1->tDamage) = D2DamageStrc(*(D2DamageStrc const*)pArg4);
+    pLocal1->p198 = (*(Object_140C22720**)&ptSrcUnit->p108);
+    (*(Object_140C22720**)&ptSrcUnit->p108) = pLocal1;
 }
 
 // 0x0000000140C27950
@@ -3504,7 +3187,7 @@ static void SUNITDMG_OpenBarricadeObject(UNIT* pArg1, int nArg2)
 }
 
 // 0x0000000140C27CE0
-static int SUNITDMG_GetHitClass(Object_140C27CE0_1* pArg1, int nArg2)
+static int SUNITDMG_GetHitClass(Object_140BC19B0* pArg1, int nArg2)
 {
     int nLocal1 = 0;
     Object_140C27CE0 tLocal2;
@@ -3550,7 +3233,7 @@ static int SUNITDMG_GetHitClass(Object_140C27CE0_1* pArg1, int nArg2)
 }
 
 // 0x0000000140C27ED0
-static void SUNITDMG_ApplyHitClass(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140C27ED0* pArg4)
+static void SUNITDMG_ApplyHitClass(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140BC19B0* pArg4)
 {
     if (!pArg4->n148 && !(pArg4->n144 & 15))
     {
@@ -3559,11 +3242,11 @@ static void SUNITDMG_ApplyHitClass(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, 
 }
 
 // 0x0000000140C27F40
-static void SUNITDMG_SetHitClassIfUnset(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140C27F40* pArg4)
+static void SUNITDMG_SetHitClassIfUnset(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140BC19B0* pArg4)
 {
     if (!pArg4->n148 && !(pArg4->n144 & 240))
     {
-        pArg4->n144 = SUNITDMG_GetHitClass((Object_140C27CE0_1*)pArg4, pArg4->n144);
+        pArg4->n144 = SUNITDMG_GetHitClass(pArg4, pArg4->n144);
     }
 }
 
@@ -3586,8 +3269,8 @@ static void SUNITDMG_SendHit(D2GameStrc* ptGame, UNIT* hAttacker, UNIT* hTarget,
         if (!bHit)
         {
             D2DamageStrc tDamage(*ptDamage);
-            SUNITDMG_ApplyHitClass(ptGame, hAttacker, hTarget, (Object_140C27ED0*)(&tDamage));
-            SUNITDMG_SetHitClassIfUnset(ptGame, hAttacker, hTarget, (Object_140C27F40*)(&tDamage));
+            SUNITDMG_ApplyHitClass(ptGame, hAttacker, hTarget, (Object_140BC19B0*)(&tDamage));
+            SUNITDMG_SetHitClassIfUnset(ptGame, hAttacker, hTarget, (Object_140BC19B0*)(&tDamage));
             nHitClass = tDamage.nHitClass;
         }
         sub_0000000140DEEE70(hAttacker, hTarget, nStrength, bHit, bCritical, nHitClass);
@@ -4136,10 +3819,10 @@ static void SUNITDMG_AddExperienceForHireling(D2GameStrc* pArg1, UNIT* pArg2, UN
 // 0x0000000140C2D2A0
 void* sub_0000000140C2D2A0(void* pArg1)
 {
-    Object_140C2D2A0_1* pLocal1 = (Object_140C2D2A0_1*)sub_0000000141A00430();
-    void* pLocal3 = operator new(416, ((void* (*)(void*, int, int))pLocal1->p00->p08)(pLocal1, 416, 16));
+    Object_140A04810_1* pLocal1 = (Object_140A04810_1*)sub_0000000141A00430();
+    void* pLocal3 = operator new(416, ((void* (*)(void*, int, int))((Object_140C2D2A0 *)pLocal1->p00)->p08)(pLocal1, 416, 16));
     __stosb((unsigned char*)pLocal3, 0, 416);
-    void* pLocal4 = sub_0000000140C2DFC0((Object_140C2DFC0*)pLocal3);
+    void* pLocal4 = sub_0000000140C2DFC0((Object_140C22720*)pLocal3);
     return pLocal4;
 }
 
@@ -4154,20 +3837,20 @@ static void* sub_0000000140C2D760(void* pArg1, Object_140C2D760* pArg2, void* pA
 {
     for (; pArg2 != pArg3; pArg2 = pArg2 + 1)
     {
-        sub_0000000140C2E900((Object_140C2E900_1*)pArg4, (Object_140C2E900_2*)pArg2);
+        sub_0000000140C2E900((Object_140C24EA0_3*)pArg4, pArg2);
     }
-    *(Object_140C2D760_1*)pArg1 = *(Object_140C2D760_1*)pArg4;
+    *(Object_140C24EA0_3*)pArg1 = *(Object_140C24EA0_3*)pArg4;
     return pArg1;
 }
 
 // 0x0000000140C2D7E0
-static void* sub_0000000140C2D7E0(void* pArg1, Object_140C2D7E0* pArg2, void* pArg3, void* pArg4)
+static void* sub_0000000140C2D7E0(void* pArg1, Object_140917C80* pArg2, void* pArg3, void* pArg4)
 {
     for (; pArg2 != pArg3; pArg2 = pArg2 + 1)
     {
-        sub_0000000140C2EA40((Object_140C2EA40_1*)pArg4, (sub_0000000140915D60_Owner*)pArg2);
+        sub_0000000140C2EA40((Object_140C23EE0_2*)pArg4, (sub_0000000140915D60_Owner*)pArg2);
     }
-    *(Object_140C2D7E0_1*)pArg1 = *(Object_140C2D7E0_1*)pArg4;
+    *(Object_140C23EE0_2*)pArg1 = *(Object_140C23EE0_2*)pArg4;
     return pArg1;
 }
 
@@ -4190,10 +3873,10 @@ void* sub_0000000140C2DAE0(void* pArg1, Object_140C2DAE0* pArg2)
 }
 
 // 0x0000000140C2DC50
-void* Damage_14034DCB0(Object_140C2DC50* pArg1, Object_140C2DC50_1* pArg2)
+void* Damage_14034DCB0(Object_140C2DC50* pArg1, Object_140BC19B0* pArg2)
 {
     pArg1->n00 = pArg2->n00;
-    pArg1->n04 = pArg2->n04;
+    pArg1->n04 = (*(short*)&pArg2->n04);
     pArg1->n08 = pArg2->n08;
     pArg1->n0C = pArg2->n0C;
     pArg1->n10 = pArg2->n10;
@@ -4219,7 +3902,7 @@ void* Damage_14034DCB0(Object_140C2DC50* pArg1, Object_140C2DC50_1* pArg2)
     pArg1->n130 = pArg2->n130;
     pArg1->n134 = pArg2->n134;
     pArg1->n138 = pArg2->n138;
-    pArg1->t13C = pArg2->t13C;
+    pArg1->t13C = (*(Object_140C2DC50_2*)&pArg2->p13C);
     pArg1->n144 = pArg2->n144;
     pArg1->n148 = pArg2->n148;
     pArg1->n149 = pArg2->n149;
@@ -4231,14 +3914,14 @@ void* Damage_14034DCB0(Object_140C2DC50* pArg1, Object_140C2DC50_1* pArg2)
 }
 
 // 0x0000000140C2DFC0
-void* sub_0000000140C2DFC0(Object_140C2DFC0* pArg1)
+void* sub_0000000140C2DFC0(Object_140C22720* pArg1)
 {
-    sub_0000000140C026E0(&pArg1->n18);
+    sub_0000000140C026E0(&pArg1->tDamage);
     return pArg1;
 }
 
 // 0x0000000140C2E660
-static bool sub_0000000140C2E660(Object_140C2E660* pArg1, int nArg2)
+static bool sub_0000000140C2E660(Object_140C2D8A0* pArg1, int nArg2)
 {
     if (!nArg2 || !pArg1->n00)
     {
@@ -4253,7 +3936,7 @@ static bool sub_0000000140C2E660(Object_140C2E660* pArg1, int nArg2)
 }
 
 // 0x0000000140C2E900
-static void sub_0000000140C2E900(Object_140C2E900_1* pArg1, Object_140C2E900_2* pArg2)
+static void sub_0000000140C2E900(Object_140C24EA0_3* pArg1, Object_140C2D760* pArg2)
 {
     pArg1->p00->n00 += pArg2->n04;
     pArg1->p08->n00 += pArg2->n08;
@@ -4261,7 +3944,7 @@ static void sub_0000000140C2E900(Object_140C2E900_1* pArg1, Object_140C2E900_2* 
 }
 
 // 0x0000000140C2EA40
-static void sub_0000000140C2EA40(Object_140C2EA40_1* pArg1, sub_0000000140915D60_Owner* pArg2)
+static void sub_0000000140C2EA40(Object_140C23EE0_2* pArg1, sub_0000000140915D60_Owner* pArg2)
 {
     void* pLocal1 = &(*pArg1->p00)->n40;
     Object_140C2EA40_2 tLocal2;

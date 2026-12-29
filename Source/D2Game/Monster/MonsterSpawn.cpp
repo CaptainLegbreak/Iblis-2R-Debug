@@ -9,6 +9,8 @@
 #include "D2R/Records.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/MonsterPrivate.h"
+#include "D2Game/Types.h"
+#include "D2Common/Types.h"
 
 
 struct D2AncientItemsStrc;
@@ -26,10 +28,8 @@ struct Object_14095E090_1;
 struct Object_140CA4480;
 struct Object_140CA47B0;
 struct Object_140CA47B0_1;
-struct Object_140CA4CD0;
-struct Object_140CA65C0;
-struct Object_140CA65C0_1;
-struct Object_140CA65C0_2;
+struct Object_140A37C60;
+struct Object_140A39AA0;
 struct Object_140CA65C0_3;
 struct Object_140CA65C0_4;
 struct Object_140CA80A0;
@@ -101,10 +101,6 @@ struct GameCreateInfo
     int bExpansion = 0;                     // 0x04
     GameType eGameType = GameType::Local;   // 0x08
 };
-struct Object_140CA4480
-{
-    char _unk0x00[0xC];
-};
 struct Object_140CA47B0
 {
     int n00;                            // 0x00
@@ -113,31 +109,6 @@ struct Object_140CA47B0
 struct Object_140CA47B0_1
 {
     void* _unk0x00[6];
-};
-struct Object_140CA4CD0
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-};
-struct Object_140CA65C0
-{
-    char _unk0x00[0x10];
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-    char _unk0x18[0x8];
-};
-struct Object_140CA65C0_1
-{
-    long long _unk0x00[9];
-};
-struct Object_140CA65C0_2
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    char _unk0x10[0x10];
-    void* p20;                          // 0x20
 };
 struct Object_140CA65C0_3
 {
@@ -328,7 +299,7 @@ int sub_0000000140CA4480(void* pArg1, void* pArg2, int nArg3, int nArg4, UNIT* p
             return 0;
         nArg3 = UnitGetGameX(pArg5);
         nArg4 = UnitGetGameY(pArg5);
-        nLocal1 = sub_0000000140CA4CD0(pArg1, pArg2, nArg3, nArg4, nullptr, nArg6, 8, (Object_140CA4CD0*)(&g_00000001499CF040[0]), nArg7);
+        nLocal1 = sub_0000000140CA4CD0(pArg1, pArg2, nArg3, nArg4, nullptr, nArg6, 8, (Object_140CA4480*)(&g_00000001499CF040[0]), nArg7);
     }
     return nLocal1;
 }
@@ -454,7 +425,7 @@ int sub_0000000140CA4B90(void* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nAr
 }
 
 // 0x0000000140CA4CD0
-int sub_0000000140CA4CD0(void* pArg1, void* pArg2, int nArg3, int nArg4, UNIT* pArg5, int nArg6, int nArg7, Object_140CA4CD0* pArg8, unsigned short nArg9)
+int sub_0000000140CA4CD0(void* pArg1, void* pArg2, int nArg3, int nArg4, UNIT* pArg5, int nArg6, int nArg7, Object_140CA4480* pArg8, unsigned short nArg9)
 {
     int nLocal1 = 0;
     void* pLocal2 = nullptr;
@@ -547,7 +518,7 @@ static void MONSTERSPAWN_EquipAncientBarbarians(UNIT* hUnit, short nFirstClass)
             tItem.dwItemCode = ptItemsTxt->ultracode;
             break;
         }
-        MONSTERAI_CreateAndEquipItem((Object_140E045F0*)(ptGame), hUnit, (Object_140E045F0_1*)((D2PetItemStrc*)&tItem), nItemLevel, sub_0000000140CA51E0((short)nFirstClass));
+        MONSTERAI_CreateAndEquipItem((D2GameStrc*)(ptGame), hUnit, (Object_140E045F0_1*)((D2PetItemStrc*)&tItem), nItemLevel, sub_0000000140CA51E0((short)nFirstClass));
     }
 }
 
@@ -835,12 +806,12 @@ static int MONSTERSPAWN_FindFloorPosition(D2GameStrc* pArg1, ROOM* pArg2, Object
     {
         ++nLocal5;
     }
-    Object_140CA65C0 tLocal6;
+    Object_140A37C60 tLocal6;
     DUNGEON_GetRoomCoordinates((Object_14090B9F0*)pArg2, &tLocal6);
     int nLocal7 = nLocal5;
     for (; nLocal7 != nLocal5 - 1; nLocal7 = (unsigned int)(nLocal7 + 1) % (unsigned int)nLocal2)
     {
-        Object_140CA65C0_2* pLocal8 = (Object_140CA65C0_2*)(&((Object_140CA65C0_1*)pLocal1)[nLocal7]);
+        Object_140A39AA0* pLocal8 = (Object_140A39AA0*)(&((Object_140A39AA0*)pLocal1)[nLocal7]);
         if (!pLocal8->p20)
         {
             continue;

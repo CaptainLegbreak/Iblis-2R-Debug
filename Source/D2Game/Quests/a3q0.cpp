@@ -5,6 +5,7 @@
 #include "D2R/Quest.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/QuestsPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct D2MapAIStrc;
@@ -67,8 +68,6 @@ struct Object_140F34870
     char _unk0x20[0x8];
     void* p28;                              // 0x28
 };
-
-
 
 
 void ACT3Q0_Callback00_NpcActivate(void* pArg1, Object_140F34870* pArg2);

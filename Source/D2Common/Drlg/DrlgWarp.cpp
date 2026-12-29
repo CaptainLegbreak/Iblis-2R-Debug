@@ -8,18 +8,18 @@
 #include "D2Common/CmnRand.h"
 #include "D2Common/DrlgPrivate.h"
 #include "D2R/TableRows.h"
+#include "D2R/Drlg.h"
+#include "D2Common/Types.h"
 
 
 struct Object_1409A70A0;
 struct Object_1409F3E10;
-struct Object_140A2A820_1;
-struct Object_140B395C0;
+struct DRLG;
+struct D2RoomTileStrc;
 struct Object_140B395C0_1;
-struct Object_140B39770_1;
 struct Object_140B39770_2;
 struct Object_140B39850;
 struct Object_140B39850_1;
-struct Object_140B39B50_1;
 struct Object_140B39B50_2;
 struct Object_140B39C60;
 struct Object_140B39C60_1;
@@ -30,38 +30,21 @@ struct Object_140B39D90_1;
 struct Object_140B39D90_2;
 struct Object_140B39D90_3;
 struct Object_140B39EC0;
-struct Object_140B39EC0_1;
 struct Object_140B39F70;
 struct Object_140B3A1A0;
-struct Object_140B3A1A0_1;
 struct Object_140B3A1A0_2;
 struct Object_140B3A1A0_3;
-struct Object_140B3A490_1;
+struct Object_140A2A9E0;
 struct Object_140B3A490_2;
 struct Object_140B3A690;
 struct Object_140B3A9A0_1;
 
 enum { LEVEL_ID_NONE = 0 };
 
-struct Object_140B395C0
-{
-    DRLG_ROOM* p00;                  // 0x00
-    Object_140B395C0* p08;                  // 0x08
-    char _unk0x10[0x10];
-    Object_140B395C0_1* p20;                // 0x20
-};
 struct Object_140B395C0_1
 {
     char _unk0x00[0x2C];
     int n2C;                                // 0x2C
-};
-struct Object_140B39770_1
-{
-    char _unk0x00[0x8];
-    Object_140B39770_1* p08;                // 0x08
-    int n10;                                // 0x10
-    char _unk0x14[0xC];
-    Object_140B39770_2* p20;                // 0x20
 };
 struct Object_140B39770_2
 {
@@ -78,13 +61,6 @@ struct Object_140B39850_1
     char _unk0x00[0x8];
     void* p08;                          // 0x08
     int n10;                            // 0x10
-};
-struct Object_140B39B50_1
-{
-    char _unk0x00[0x8];
-    Object_140B39B50_1* p08;                // 0x08
-    char _unk0x10[0x10];
-    Object_140B39B50_2* p20;                // 0x20
 };
 struct Object_140B39B50_2
 {
@@ -153,11 +129,6 @@ struct Object_140B39EC0
     char _unk0x25[0x23];
     Object_140B39EC0* p48;                  // 0x48
 };
-struct Object_140B39EC0_1
-{
-    char _unk0x00[0x118];
-    Object_140B39EC0* p118;                 // 0x118
-};
 struct Object_140B39F70
 {
     char _unk0x00[0x1C8];
@@ -170,12 +141,6 @@ struct Object_140B3A1A0
     int n00;                                // 0x00
     int n04;                                // 0x04
 };
-struct Object_140B3A1A0_1
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-};
 struct Object_140B3A1A0_2
 {
     char _unk0x00[0x4];
@@ -185,17 +150,6 @@ struct Object_140B3A1A0_3
 {
     char _unk0x00[0x4];
     int n04;                                // 0x04
-};
-struct Object_140B3A490_1
-{
-    char _unk0x00[0x4];
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    char _unk0x0C[0x4];
-    Object_140B3A490_1* p10;                // 0x10
-    char _unk0x18[0x8];
-    int n20;                                // 0x20
-    int n24;                                // 0x24
 };
 struct Object_140B3A490_2
 {
@@ -236,7 +190,7 @@ void* sub_0000000140B395C0(unsigned char nArg1, DRLG_ROOM* pArg2, int nArg3, int
 {
     sub_00000001409AD400(nArg1, pArg2);
     DRLG_ROOM* pLocal1 = pArg2;
-    Object_140B395C0* pLocal2 = (*(Object_140B395C0 **)&pLocal1->ptWarps);
+    D2RoomTileStrc* pLocal2 = (*(D2RoomTileStrc **)&pLocal1->ptWarps);
     while (pLocal2 && pLocal2->p20->n2C != nArg3)
     {
         pLocal2 = pLocal2->p08;
@@ -244,7 +198,7 @@ void* sub_0000000140B395C0(unsigned char nArg1, DRLG_ROOM* pArg2, int nArg3, int
     if (pLocal2)
     {
         DRLG_ROOM* pLocal3 = pLocal2->p00;
-        Object_140B395C0* ptWarpDest = (*(Object_140B395C0 **)&pLocal3->ptWarps);
+        D2RoomTileStrc* ptWarpDest = (*(D2RoomTileStrc **)&pLocal3->ptWarps);
         while (ptWarpDest && ptWarpDest->p00 != pLocal1)
         {
             ptWarpDest = ptWarpDest->p08;
@@ -271,16 +225,16 @@ void* sub_0000000140B39770(DRLG_ROOM* pArg1, void* pArg2)
     DRLG_ROOM* ptDrlgRoom = pArg1;
 #line 532 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgWarp.cpp"
     D2_HALT_ASSERT(ptDrlgRoom);
-    Object_140B39770_1* pLocal2 = (*(Object_140B39770_1 **)&ptDrlgRoom->ptWarps);
+    D2RoomTileStrc* pLocal2 = (*(D2RoomTileStrc **)&ptDrlgRoom->ptWarps);
     unsigned char nLocal3 = UnitGetClassEx((UNIT*)((Object_1409F3E10*)pArg2), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgWarp.cpp"), 535);
     while (pLocal2)
     {
-        if (pLocal2->p20->n2C == nLocal3)
+        if (((Object_140B39770_2 *)pLocal2->p20)->n2C == nLocal3)
         {
             if (pLocal2->n10 == 0)
                 return nullptr;
             else
-                return pLocal2->p20;
+                return ((Object_140B39770_2 *)pLocal2->p20);
         }
         pLocal2 = pLocal2->p08;
     }
@@ -350,15 +304,15 @@ int sub_0000000140B39B50(DRLG_ROOM* pArg1, void* pArg2, int* pArg3)
     DRLG_ROOM* ptDrlgRoom = pArg1;
 #line 567 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgWarp.cpp"
     D2_HALT_ASSERT(ptDrlgRoom);
-    Object_140B39B50_1* pLocal2 = (*(Object_140B39B50_1 **)&ptDrlgRoom->ptWarps);
+    D2RoomTileStrc* pLocal2 = (*(D2RoomTileStrc **)&ptDrlgRoom->ptWarps);
     unsigned char nLocal3 = UnitGetClassEx((UNIT*)((Object_1409F3E10*)pArg2), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgWarp.cpp"), 570);
-    while (pLocal2 && pLocal2->p20->n2C != nLocal3)
+    while (pLocal2 && ((Object_140B39B50_2 *)pLocal2->p20)->n2C != nLocal3)
     {
         pLocal2 = pLocal2->p08;
     }
     if (pLocal2)
     {
-        *pArg3 = pLocal2->p20->n58 == 0 ? 1 : 0;
+        *pArg3 = ((Object_140B39B50_2 *)pLocal2->p20)->n58 == 0 ? 1 : 0;
         return 1;
     }
     return 0;
@@ -425,7 +379,7 @@ void DRLGWARP_UpdateWarpRoomDeselect(Object_140B39D90* pArg1, int nArg2)
 // 0x0000000140B39EC0
 void* sub_0000000140B39EC0(unsigned char nArg1, void* pArg2, int nArg3)
 {
-    Object_140B39EC0* ptVisInfo = ((Object_140B39EC0_1*)pArg2)->p118;
+    Object_140B39EC0* ptVisInfo = ((Object_140B39EC0 *)((DRLG*)pArg2)->p118);
     while (ptVisInfo)
     {
 #line 476 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgWarp.cpp"
@@ -518,7 +472,7 @@ static void* sub_0000000140B3A490(unsigned char nArg1, DRLG_LEVEL* pArg2, int* p
         if (sub_0000000140A2A710(pLocal1))
         {
             sub_00000001409AD400(nArg1, pLocal1);
-            Object_140B3A490_1* pLocal2 = (*(Object_140B3A490_1 **)&pLocal1->pA0);
+            Object_140A2A9E0* pLocal2 = (*(Object_140A2A9E0 **)&pLocal1->pA0);
             while (pLocal2)
             {
                 Object_140B3A490_2 tLocal3;
@@ -586,7 +540,7 @@ static void* sub_0000000140B3A720(DRLG_LEVEL* ptDrlgLevel)
 // 0x0000000140B3A7F0
 static int sub_0000000140B3A7F0(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, int nArg5)
 {
-    void* pLocal1 = sub_0000000140A2A820(nArg1, (DRLG*)((Object_140A2A820_1*)pArg2), nArg3);
+    void* pLocal1 = sub_0000000140A2A820(nArg1, (DRLG*)((DRLG*)pArg2), nArg3);
     int nLocal2 = 0;
     unsigned char nLocal3 = 0;
     for (; nLocal3 < 8; ++nLocal3)

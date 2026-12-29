@@ -11,6 +11,7 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 #include "Fog/NarrowCast.h"
 #include "D2Common/SkillsPrivate.h"
 #include "D2R/TableRows.h"
+#include "D2Common/Types.h"
 
 
 struct D2AnimDataRecordStrc;
@@ -48,7 +49,7 @@ struct Object_14055C0E0_3;
 struct Object_140914E60;
 struct Object_140915950;
 struct Object_140915990;
-struct Object_1409D4120_1;
+struct Object_1409E4400;
 struct Object_1409D4600;
 struct Object_1409D4660;
 struct Object_1409D4660_1;
@@ -60,10 +61,10 @@ struct Object_1409D51D0;
 struct Object_1409D54B0;
 struct Object_1409D54B0_1;
 struct Object_1409D5510;
-struct Object_1409D58B0_2;
+struct D2SkillsTxt;
 struct Object_1409D5A20;
 struct Object_1409D5AE0;
-struct Object_1409D5AE0_inD56A0;
+struct Object_1409DE8A0;
 struct Object_1409D5C10;
 struct Object_1409D5C70;
 struct Object_1409D5CD0;
@@ -76,7 +77,7 @@ struct Object_1409D73D0;
 struct Object_1409D7520;
 struct Object_1409D76F0;
 struct Object_1409D7780;
-struct Object_1409D7940_1;
+struct Object_140A7B580;
 struct Object_1409D7940_3;
 struct Object_1409D7940_4;
 struct Object_1409D7940_5;
@@ -97,14 +98,14 @@ struct Object_1409D8560_2;
 struct Object_1409D8560_3;
 struct Object_1409D8560_4;
 struct Object_1409D8CF0;
-struct Object_1409D8CF0_1;
+struct Object_1409151A0;
 struct Object_1409D8F40;
 struct Object_1409D9520;
 struct Object_1409D9520_1;
 struct Object_1409D9520_2;
 struct Object_1409D98F0;
 struct Object_1409D98F0_1;
-struct Object_1409D98F0_4;
+struct Object_140AD46A0;
 struct Object_1409DA600_1;
 struct Object_1409DA600_2;
 struct Object_1409DA600_3;
@@ -121,12 +122,9 @@ struct Object_1409DD0B0_1;
 struct Object_1409DD0B0_2;
 struct Object_1409DD0B0_3;
 struct Object_1409DD0B0_4;
-struct Object_1409DD0B0_5;
 struct Object_1409DDC60_3;
 struct Object_1409DE080;
 struct Object_1409DE080_1;
-struct Object_1409DE080_2_inDE080;
-struct Object_1409DE8A0;
 struct Object_1409DEA40;
 struct Object_1409DEA40_1;
 struct Object_1409DEA40_2;
@@ -142,20 +140,12 @@ struct Object_1409E2C60;
 struct Object_1409E2C60_1;
 struct Object_1409E2C60_2;
 struct Object_1409E2DF0;
-struct Object_1409E2DF0_1;
 struct Object_1409E3970;
-struct Object_1409E4400;
-struct Object_1409E4400_1;
-struct Object_1409E4470;
-struct Object_1409E46C0;
+struct Object_14091DE30;
 struct Object_1409E4840;
 struct Object_1409E4880;
-struct Object_1409E4A10;
-struct Object_1409E4A10_1;
 struct Object_1409E4A70;
 struct Object_1409E4A70_1;
-struct Object_1409E5DA0;
-struct Object_1409E5DE0;
 struct Object_1409E8EF0;
 struct Object_1409F3E10;
 struct Object_1409F4B40;
@@ -207,9 +197,23 @@ struct Object_1409D8060_2
 };
 struct Object_14055C0E0_2 { unsigned short n00; };
 struct Object_14055C0E0_3 { unsigned short n00; };
-struct Object_1409D4120_1
+struct Object_1409DE8A0
 {
-    unsigned short n00;                 // 0x00
+    D2SkillsTxt* pSkillsTxt;                // 0x00
+    Object_1409DE8A0* pNextSkill;           // 0x08
+    int n10;                                // 0x10
+    char _unk0x14[0x2C];
+    int n40;                                // 0x40
+    char _unk0x44[0x8];
+    int nOwnerGUID;                         // 0x4C
+    int nCharges;                           // 0x50
+    int n54;                                // 0x54
+};
+struct Object_1409DD0B0_4
+{
+    unsigned short n00;                     // 0x00
+    char _unk0x02[0x6];
+    unsigned char n08;                      // 0x08
 };
 struct Object_1409D4600
 {
@@ -266,15 +270,6 @@ struct Object_1409D5510
     char _unk0x02[0x31];
     unsigned char n33;                      // 0x33
 };
-struct Object_1409D58B0_2
-{
-    char _unk0x00[0x4E];
-    short n4E;                          // 0x4E
-    char _unk0x50[0x1D8];
-    short n228;                         // 0x228
-    short n22A;                         // 0x22A
-    short n22C;                         // 0x22C
-};
 struct Object_1409D5A20
 {
     void* ptData;                          // 0x00
@@ -285,10 +280,6 @@ struct Object_1409D5AE0
     int n40;                                // 0x40
     char _unk0x44[0x8];
     int n4C;                                // 0x4C
-};
-struct Object_1409D5AE0_inD56A0
-{
-    D2SkillsTxt* p00;                   // 0x00
 };
 struct Object_1409D5C10
 {
@@ -350,11 +341,6 @@ struct Object_1409D7780
     char _unk0x00[0x48];
     int n48;                            // 0x48
 };
-struct Object_1409D7940_1
-{
-    unsigned short n00;                 // 0x00
-    unsigned char n02;                  // 0x02
-};
 struct Object_1409D7940_3
 {
     int n00;                            // 0x00
@@ -388,17 +374,6 @@ struct Object_1409D8060_4
 struct Object_1409D8060_3
 {
     Object_1409D8060_4 a00[32];
-};
-struct Object_1409D8330
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    void* _unk0x08[1];
-};
-struct Object_1409D8330_1
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
 };
 struct Object_1409D8430_1
 {
@@ -439,14 +414,9 @@ struct Object_1409D8560_4
     char _unk0x00[0x24];
     unsigned char a24[1];
 };
-struct Object_1409D8CF0_1
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x4];
-};
 struct Object_1409D8CF0
 {
-    Object_1409D8CF0_1 a00[512];
+    Object_1409151A0 a00[512];
 };
 struct Object_1409D8F40
 {
@@ -487,11 +457,6 @@ struct Object_1409D98F0_1
     short n00;                          // 0x00
     char _unk0x02[0x18E];
     int a190[1];
-};
-struct Object_1409D98F0_4
-{
-    float f00;                          // 0x00
-    float f04;                          // 0x04
 };
 struct Object_1409DA600_1
 {
@@ -564,15 +529,6 @@ struct Object_1409DD0B0_3
 {
     void* p00;                          // 0x00
 };
-struct Object_1409DD0B0_4
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
-};
-struct Object_1409DD0B0_5
-{
-    unsigned short n00;                 // 0x00
-};
 struct Object_1409DDC60_3
 {
     short* p00;                             // 0x00
@@ -590,23 +546,6 @@ struct Object_1409DE080_1
     short* pSkillsTxt;                  // 0x00
     char _unk0x08[0x44];
     int nOwnerGUID;                     // 0x4C
-};
-struct Object_1409DE080_2_inDE080
-{
-    D2SkillsTxt* pSkillsTxt;            // 0x00
-    Object_1409DE080_2_inDE080* pNextSkill;     // 0x08
-    int n10;                                // 0x10
-    char _unk0x14[0x2C];
-    int n40;                                // 0x40
-    char _unk0x44[0x8];
-    int nOwnerGUID;                     // 0x4C
-    int nCharges;                       // 0x50
-    int n54;                                // 0x54
-};
-struct Object_1409DE8A0
-{
-    char _unk0x00[0x4C];
-    int n4C;                            // 0x4C
 };
 struct Object_1409DEA40_2
 {
@@ -691,32 +630,6 @@ struct Object_1409E2DF0
     char _unk0x00[0x4];
     int n04;                                // 0x04
 };
-struct Object_1409E2DF0_1
-{
-    char _unk0x00[0x4];
-    int n04;                                // 0x04
-};
-struct Object_1409E3970
-{
-    char _unk0x00[0x8];
-};
-struct Object_1409E4400
-{
-    short n00;                          // 0x00
-};
-struct Object_1409E4400_1
-{
-    short n00;                          // 0x00
-};
-struct Object_1409E4470
-{
-    char _unk0x00[0x8];
-};
-struct Object_1409E46C0
-{
-    char _unk0x00[0x98];
-    unsigned char n98;                  // 0x98
-};
 struct Object_1409E4840
 {
     void* p00;                              // 0x00
@@ -732,18 +645,6 @@ struct Object_1409E4880
     void* p18;                              // 0x18
     void* p20;                              // 0x20
 };
-struct Object_1409E4A10
-{
-    short n00;                              // 0x00
-    char _unk0x02[0x2];
-    int n04;                                // 0x04
-};
-struct Object_1409E4A10_1
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x3];
-    unsigned char n04;                      // 0x04
-};
 struct Object_1409E4A70
 {
     short n00;                              // 0x00
@@ -755,16 +656,6 @@ struct Object_1409E4A70_1
     short n00;                              // 0x00
     char _unk0x02[0x2];
     int n04;                                // 0x04
-};
-struct Object_1409E5DA0
-{
-    char _unk0x00[0x1348];
-    unsigned char n1348;                    // 0x1348
-};
-struct Object_1409E5DE0
-{
-    char _unk0x00[0x1208];
-    unsigned char n1208;                    // 0x1208
 };
 struct S { unsigned short f0; char pad[2]; unsigned int f4; };
 struct Temp_1409DCDE0_1
@@ -918,10 +809,10 @@ static int SKILLS_UnitHasSkillsTxtRecord(UNIT* pUnit, D2SkillsTxt* pSkillsTxtRec
 static int sub_00000001409DFA30(int nArg1, UNIT* pArg2, int nArg3, int nArg4);
 static int sub_00000001409DFB20(UNIT* pArg1, int nArg2);
 static int SKILLS_IsPointOutsideTown(void* pArg1, int nArg2, int nArg3);
-static bool sub_00000001409E2DF0(void* pArg1, Object_1409E2DF0* pArg2, Object_1409E2DF0_1* pArg3);
+static bool sub_00000001409E2DF0(void* pArg1, Object_1409E2DF0* pArg2, Object_1409E3970* pArg3);
 void sub_00000001409E3970(Object_1409E3970* pArg1, Object_1409E3970* pArg2, unsigned char nArg3);
 void* sub_00000001409E3E40(void** pArg1, long long nArg2, long long nArg3, void* pArg4, unsigned char nArg5);
-void sub_00000001409E4470(Object_1409E4470* pArg1, Object_1409E4470* pArg2, unsigned char nArg3);
+void sub_00000001409E4470(Object_1409E3970* pArg1, Object_1409E3970* pArg2, unsigned char nArg3);
 
 
 // 0x00000001409D4120
@@ -970,7 +861,7 @@ void SKILLS_RefreshSkill(void* pArg1, int nArg2, unsigned char nArg3)
         }
         int nLocal7 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, ptSkill->passivecalc[nLocal6], nArg2, nLocal4);
         unsigned short nLocal8 = 0;
-        unsigned short statParam = ((Object_1409D4120_1*)sub_00000001409E4400((Object_1409E4400*)(&ptSkill->passiveitype), (Object_1409E4400_1*)(&nLocal8)))->n00;
+        unsigned short statParam = (*(unsigned short*)&((Object_1409E4400*)sub_00000001409E4400((Object_1409E4400*)(&ptSkill->passiveitype), (Object_1409E4400*)(&nLocal8)))->n00);
 #line 521 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp"
         BC_ASSERT_TEXT(statParam <= 0x3FFF, "statParam <= SKILL_DUALWIELD_CLEAR_MASK");
         unsigned short nLocal10 = (unsigned short)(ptSkill->passivereqweaponcount << 14);
@@ -1413,32 +1304,32 @@ int SKILLS_GetSeqNumFromSkill(UNIT* hUnit, Object_1409D5510** hSkill)
 // 0x00000001409D56A0
 int SKILLS_GetUseState(UNIT* pArg1, Object_1409D5AE0* pArg2)
 {
-    Object_1409D5AE0_inD56A0* ptSkill = ((Object_1409D5AE0_inD56A0*)pArg2);
+    Object_1409DE8A0* ptSkill = ((Object_1409DE8A0*)pArg2);
 #line 2378 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp"
     BC_ASSERT(ptSkill);
-    if (!ptSkill->p00 || !(ptSkill->p00->flags[1] & gdwBitMasks[2]))
+    if (!ptSkill->pSkillsTxt || !(ptSkill->pSkillsTxt->flags[1] & gdwBitMasks[2]))
         return 3;
-    if (!SkillsGetLevel(pArg1, (Object_1409D5AE0*)((Object_1409D5AE0_inD56A0*)pArg2), 1, 0))
+    if (!SkillsGetLevel(pArg1, (Object_1409D5AE0*)((Object_1409DE8A0*)pArg2), 1, 0))
         return 7;
-    if (ptSkill->p00->flags[0] & gdwBitMasks[5])
+    if (ptSkill->pSkillsTxt->flags[0] & gdwBitMasks[5])
         return 6;
-    if (ptSkill->p00->flags[0] & gdwBitMasks[4])
+    if (ptSkill->pSkillsTxt->flags[0] & gdwBitMasks[4])
         return 5;
-    if (!SKILLS_CheckSkillQuantity(pArg1, (D2SkillStrc*)((Object_1409D5AE0_inD56A0*)pArg2)))
+    if (!SKILLS_CheckSkillQuantity(pArg1, (D2SkillStrc*)((Object_1409DE8A0*)pArg2)))
         return 2;
-    if (!sub_00000001409D8560(pArg1, ((Object_1409D5AE0_inD56A0*)pArg2)))
+    if (!sub_00000001409D8560(pArg1, ((Object_1409DE8A0*)pArg2)))
         return 2;
-    if (!sub_00000001409DE430(pArg1, ((Object_1409D5AE0_inD56A0*)pArg2)))
+    if (!sub_00000001409DE430(pArg1, ((Object_1409DE8A0*)pArg2)))
         return 1;
-    if (!sub_00000001409DEFB0(pArg1, ((Object_1409D5AE0_inD56A0*)pArg2)))
+    if (!sub_00000001409DEFB0(pArg1, ((Object_1409DE8A0*)pArg2)))
         return 4;
-    if (!sub_00000001409DF000(pArg1, (Object_1409DF000**)((Object_1409D5AE0_inD56A0*)pArg2)))
+    if (!sub_00000001409DF000(pArg1, (Object_1409DF000**)((Object_1409DE8A0*)pArg2)))
         return 1;
-    if (!SKILLS_HasChargesLeft(pArg1, ((Object_1409D5AE0_inD56A0*)pArg2)))
+    if (!SKILLS_HasChargesLeft(pArg1, ((Object_1409DE8A0*)pArg2)))
         return 2;
-    if (!SKILLS_CheckSkillDelay(pArg1, (Object_1409D5AE0*)((Object_1409D5AE0_inD56A0*)pArg2)))
+    if (!SKILLS_CheckSkillDelay(pArg1, (Object_1409D5AE0*)((Object_1409DE8A0*)pArg2)))
         return 8;
-    if (!((bool(*)(void*, void*))sub_00000001409DF300)(pArg1, ((Object_1409D5AE0_inD56A0*)pArg2)))
+    if (!((bool(*)(void*, void*))sub_00000001409DF300)(pArg1, ((Object_1409DE8A0*)pArg2)))
         return 4;
     return 0;
 }
@@ -1456,7 +1347,7 @@ bool sub_00000001409D58B0(void* pArg1, D2SkillStrc* pArg2, int nArg3, int nArg4)
         }
         return true;
     }
-    Object_1409D58B0_2* ptData = (Object_1409D58B0_2*)(*(void**)&pArg2->pSkillsTxt);
+    D2SkillsTxt* ptData = (D2SkillsTxt*)(*(void**)&pArg2->pSkillsTxt);
     int nLocal4 = SkillsGetLevel((UNIT*)pArg1, (Object_1409D5AE0*)pArg2, 1, 0) - 1;
 #line 2444 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp"
     BC_ASSERT(ptData);
@@ -1464,14 +1355,14 @@ bool sub_00000001409D58B0(void* pArg1, D2SkillStrc* pArg2, int nArg3, int nArg4)
     {
         nLocal4 = 0;
     }
-    int nLocal5 = ptData->n22A + ptData->n22C * nLocal4;
-    nLocal5 <<= ptData->n228;
+    int nLocal5 = ptData->mana + ptData->lvlmana * nLocal4;
+    nLocal5 <<= ptData->manashift;
     if (StatsGetState((UNIT*)pArg1, 114))
     {
         nLocal5 = nLocal5;
         return nArg3 >= nLocal5;
     }
-    if (ptData->n4E == 116 && StatsUnitIsDisguised(pArg1))
+    if (ptData->srvdofunc == 116 && StatsUnitIsDisguised(pArg1))
     {
         return true;
     }
@@ -1740,7 +1631,7 @@ int SKILLS_CheckRequiredSkills(UNIT* pArg1, int nArg2)
         D2SkillsTxt* pLocal5 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal4, nLocal3);
         if (!pLocal5)
             return 0;
-        if (!SKILLS_UnitHasSkillsTxtRecord(pArg1, (D2SkillsTxt*)pLocal5))
+        if (!SKILLS_UnitHasSkillsTxtRecord(pArg1, pLocal5))
             return 0;
         if (sub_00000001409DF820(pArg1, pLocal1->reqskill[0]) <= 0)
             return 0;
@@ -1752,7 +1643,7 @@ int SKILLS_CheckRequiredSkills(UNIT* pArg1, int nArg2)
         D2SkillsTxt* pLocal8 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal7, nLocal6);
         if (!pLocal8)
             return 0;
-        if (!SKILLS_UnitHasSkillsTxtRecord(pArg1, (D2SkillsTxt*)pLocal8))
+        if (!SKILLS_UnitHasSkillsTxtRecord(pArg1, pLocal8))
             return 0;
         if (sub_00000001409DF820(pArg1, pLocal1->reqskill[1]) <= 0)
             return 0;
@@ -1764,7 +1655,7 @@ int SKILLS_CheckRequiredSkills(UNIT* pArg1, int nArg2)
         D2SkillsTxt* pLocal11 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal10, nLocal9);
         if (!pLocal11)
             return 0;
-        if (!SKILLS_UnitHasSkillsTxtRecord(pArg1, (D2SkillsTxt*)pLocal11))
+        if (!SKILLS_UnitHasSkillsTxtRecord(pArg1, pLocal11))
             return 0;
         if (sub_00000001409DF820(pArg1, pLocal1->reqskill[2]) <= 0)
             return 0;
@@ -2205,9 +2096,9 @@ void D2COMMON_11013_ConvertMode(void* pArg1, Object_1409D7940_3* pArg2, Object_1
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal1);
     void* pLocal3 = (unsigned char*)&pLocal2->tbl0468;
-    Object_1409D7940_1* pLocal4 = (Object_1409D7940_1*)sub_000000014070C780(pLocal3);
+    Object_140A7B580* pLocal4 = (Object_140A7B580*)sub_000000014070C780(pLocal3);
     void* pLocal5 = sub_0000000140420460((Object_140420460*)pLocal3);
-    for (; pLocal4 != pLocal5; pLocal4 = (Object_1409D7940_1*)(&pLocal4->n02))
+    for (; pLocal4 != pLocal5; pLocal4 = (Object_140A7B580*)(&pLocal4->n02))
     {
         short nLocal6 = (short)pLocal4->n00;
         if (!StatsGetState((UNIT*)pArg1, nLocal6))
@@ -3042,7 +2933,7 @@ bool sub_00000001409D98F0(void* pArg1, void* pArg2)
         {
             void* pLocal13;
             sub_0000000140391BE0((UNIT*)pArg1, (D2ScreenPosStrc*)((Object_140391BE0*)(&pLocal13)));
-            Object_1409D98F0_4 tLocal14;
+            Object_140AD46A0 tLocal14;
             tLocal14.f00 = (float)nLocal3 + 0.5f;
             tLocal14.f04 = (float)nLocal4 + 0.5f;
             void* pLocal15 = sub_0000000140388C40((Object_140388C40_1*)(&tLocal14), (Object_140388C40_2*)(&pLocal13));
@@ -4333,7 +4224,7 @@ bool sub_00000001409DD0B0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nA
         void* pLocal27 = sub_00000001409E6C10(pLocal25);
         for (; pLocal26 != pLocal27; pLocal26 = (Object_1409DD0B0_4*)(&pLocal26->n08))
         {
-            Object_1409DD0B0_5* pLocal28 = (Object_1409DD0B0_5*)pLocal26;
+            Object_1409DD0B0_4* pLocal28 = pLocal26;
             if (pLocal28->n00 > nLocal9)
             {
                 nLocal9 = pLocal28->n00;
@@ -4588,8 +4479,8 @@ static void SKILLS_UpdateChargedSkill(UNIT* pArg1, int nArg2, int nArg3, int nAr
             SKILLS_SetRightActiveSkill(pArg1, 0, -1);
         if ((*(void**)&pLocal2->p18) && nArg3 == sub_00000001409D54B0((*(void**)&pLocal2->p18), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x4E5))
             (*(void**)&pLocal2->p18) = nullptr;
-        Object_1409DE080_2_inDE080* pLocal7 = (*(Object_1409DE080_2_inDE080**)&pLocal2->p00);
-        Object_1409DE080_2_inDE080* pLocal8 = nullptr;
+        Object_1409DE8A0* pLocal7 = (*(Object_1409DE8A0**)&pLocal2->p00);
+        Object_1409DE8A0* pLocal8 = nullptr;
         while (pLocal7)
         {
             if (pLocal7->nOwnerGUID == nArg2 && pLocal7->pSkillsTxt == pLocal1)
@@ -4597,7 +4488,7 @@ static void SKILLS_UpdateChargedSkill(UNIT* pArg1, int nArg2, int nArg3, int nAr
                 if (pLocal8)
                     pLocal8->pNextSkill = pLocal7->pNextSkill;
                 else
-                    (*(Object_1409DE080_2_inDE080**)&pLocal2->p00) = pLocal7->pNextSkill;
+                    (*(Object_1409DE8A0**)&pLocal2->p00) = pLocal7->pNextSkill;
                 sub_00000001409E5F20(g_0000000149E91180, pLocal7);
                 return;
             }
@@ -4606,8 +4497,8 @@ static void SKILLS_UpdateChargedSkill(UNIT* pArg1, int nArg2, int nArg3, int nAr
         }
         return;
     }
-    Object_1409DE080_2_inDE080* pLocal9 = (*(Object_1409DE080_2_inDE080**)&pLocal2->p00);
-    Object_1409DE080_2_inDE080* pLocal10 = nullptr;
+    Object_1409DE8A0* pLocal9 = (*(Object_1409DE8A0**)&pLocal2->p00);
+    Object_1409DE8A0* pLocal10 = nullptr;
     while (pLocal9)
     {
         if (pLocal9->nOwnerGUID == nArg2 && pLocal9->pSkillsTxt == pLocal1)
@@ -4620,7 +4511,7 @@ static void SKILLS_UpdateChargedSkill(UNIT* pArg1, int nArg2, int nArg3, int nAr
         pLocal10 = pLocal9;
         pLocal9 = pLocal9->pNextSkill;
     }
-    Object_1409DE080_2_inDE080* pLocal11 = (Object_1409DE080_2_inDE080*)sub_00000001409E2E40(g_0000000149E91180);
+    Object_1409DE8A0* pLocal11 = (Object_1409DE8A0*)sub_00000001409E2E40(g_0000000149E91180);
     sub_00000001403361E0(pLocal11, (void*)88);
     pLocal11->pSkillsTxt = pLocal1;
     switch (Byte(pLocal1->anim))
@@ -4645,7 +4536,7 @@ static void SKILLS_UpdateChargedSkill(UNIT* pArg1, int nArg2, int nArg3, int nAr
         pLocal10->pNextSkill = pLocal11;
         return;
     }
-    (*(Object_1409DE080_2_inDE080**)&pLocal2->p00) = pLocal11;
+    (*(Object_1409DE8A0**)&pLocal2->p00) = pLocal11;
 }
 
 // 0x00000001409DE430
@@ -4782,7 +4673,7 @@ static int SKILLS_HasChargesLeft(void* hUnit, void* hSkill)
         return 1;
     }
     Object_1409DE8A0* pLocal2 = (Object_1409DE8A0*)hSkill;
-    if (pLocal2->n4C == -1)
+    if (pLocal2->nOwnerGUID == -1)
     {
         return 1;
     }
@@ -4793,7 +4684,7 @@ static int SKILLS_HasChargesLeft(void* hUnit, void* hSkill)
     while (pLocal6)
     {
         void* pLocal7 = INVENTORY_UnitIsItem((UNIT*)pLocal6);
-        if (pLocal7 && UnitGetIdEx((UNIT*)pLocal7, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x6B6) == pLocal2->n4C)
+        if (pLocal7 && UnitGetIdEx((UNIT*)pLocal7, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x6B6) == pLocal2->nOwnerGUID)
         {
             int nLocal8 = StatsGetCurrentStat((UNIT*)pLocal7, 204, *(unsigned short*)((char*)&nLocal5 + 0));
             int nLocal9 = nLocal8 & 255;
@@ -5069,7 +4960,7 @@ static int SKILLS_UnitHasSkillsTxtRecord(UNIT* pUnit, D2SkillsTxt* pSkillsTxtRec
 
     while (ptSkills)
     {
-        if ((*(D2SkillsTxt**)&ptSkills->pSkillsTxt) == ((D2SkillsTxt*)pSkillsTxtRecord))
+        if ((*(D2SkillsTxt**)&ptSkills->pSkillsTxt) == (pSkillsTxtRecord))
         {
             return 1;
         }
@@ -5190,7 +5081,7 @@ void* sub_00000001409E2C60(Object_1409E2C60* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x00000001409E2DF0
-static bool sub_00000001409E2DF0(void* pArg1, Object_1409E2DF0* pArg2, Object_1409E2DF0_1* pArg3)
+static bool sub_00000001409E2DF0(void* pArg1, Object_1409E2DF0* pArg2, Object_1409E3970* pArg3)
 {
     return pArg2->n04 > pArg3->n04;
 }
@@ -5342,10 +5233,10 @@ void sub_00000001409E3970(Object_1409E3970* pArg1, Object_1409E3970* pArg2, unsi
         void* pLocal3 = *(void**)sub_00000001409E4460(pLocal1);
         while (pLocal2 != pArg1 && sub_00000001409E3420(nArg3, &pLocal3, (char*)pLocal2 - 8))
         {
-            sub_00000001409E4A10((Object_1409E4A10*)pLocal2, (Object_1409E4A10_1*)(sub_00000001409E4460((char*)pLocal2 - 8)));
+            sub_00000001409E4A10(pLocal2, (Object_1409E3970*)(sub_00000001409E4460((char*)pLocal2 - 8)));
             --pLocal2;
         }
-        sub_00000001409E4A10((Object_1409E4A10*)pLocal2, (Object_1409E4A10_1*)(sub_00000001409E4460(&pLocal3)));
+        sub_00000001409E4A10(pLocal2, (Object_1409E3970*)(sub_00000001409E4460(&pLocal3)));
     }
 }
 
@@ -5371,19 +5262,13 @@ void* sub_00000001409E3E40(void** pArg1, long long nArg2, long long nArg3, void*
     while (nArg3 > nArg2)
     {
         long long nLocal1 = nArg3 - 1 >> 1;
-        if (!sub_00000001409E2DF0(&nArg5, (Object_1409E2DF0*)(&pArg1[nLocal1]), (Object_1409E2DF0_1*)pArg4))
+        if (!sub_00000001409E2DF0(&nArg5, (Object_1409E2DF0*)(&pArg1[nLocal1]), (Object_1409E3970*)pArg4))
             break;
-        sub_00000001409E4A10((Object_1409E4A10*)(&pArg1[nArg3]), (Object_1409E4A10_1*)(sub_00000001409E4460(&pArg1[nLocal1])));
+        sub_00000001409E4A10((Object_1409E3970*)(&pArg1[nArg3]), (Object_1409E3970*)(sub_00000001409E4460(&pArg1[nLocal1])));
         nArg3 = nLocal1;
     }
-    return sub_00000001409E4A10((Object_1409E4A10*)(&pArg1[nArg3]), (Object_1409E4A10_1*)(sub_00000001409E4460(pArg4)));
+    return sub_00000001409E4A10((Object_1409E3970*)(&pArg1[nArg3]), (Object_1409E3970*)(sub_00000001409E4460(pArg4)));
 }
-
-struct Object_1409E4110;
-struct Object_1409E4110
-{
-    char _unk0x00[1];
-};
 
 // 0x00000001409E4110
 void* sub_00000001409E4110(void* pArg1, long long nArg2, long long nArg3, void* pArg4, void* pArg5)
@@ -5392,17 +5277,17 @@ void* sub_00000001409E4110(void* pArg1, long long nArg2, long long nArg3, void* 
     long long nLocal2 = nArg2 * 2 + 2;
     while (nLocal2 < nArg3)
     {
-        if (sub_00000001409E2DF0(&pArg5, (Object_1409E2DF0*)((void**)pArg1 + (nLocal2)), (Object_1409E2DF0_1*)((char*)pArg1 + -8 + nLocal2 * 8)))
+        if (sub_00000001409E2DF0(&pArg5, (Object_1409E2DF0*)((void**)pArg1 + (nLocal2)), (Object_1409E3970*)((char*)pArg1 + -8 + nLocal2 * 8)))
         {
             --nLocal2;
         }
-        sub_00000001409E4A10((Object_1409E4A10*)((void**)pArg1 + (nArg2)), (Object_1409E4A10_1*)sub_00000001409E4460((void**)pArg1 + (nLocal2)));
+        sub_00000001409E4A10((Object_1409E3970*)((void**)pArg1 + (nArg2)), (Object_1409E3970*)sub_00000001409E4460((void**)pArg1 + (nLocal2)));
         nArg2 = nLocal2;
         nLocal2 = nArg2 * 2 + 2;
     }
     if (nLocal2 == nArg3)
     {
-        sub_00000001409E4A10((Object_1409E4A10*)((void**)pArg1 + (nArg2)), (Object_1409E4A10_1*)sub_00000001409E4460((char*)pArg1 + -8 + nLocal2 * 8));
+        sub_00000001409E4A10((Object_1409E3970*)((void**)pArg1 + (nArg2)), (Object_1409E3970*)sub_00000001409E4460((char*)pArg1 + -8 + nLocal2 * 8));
         nArg2 = nLocal2 - 1;
     }
     unsigned char nLocal3 = *(unsigned char*)&pArg5;
@@ -5411,26 +5296,26 @@ void* sub_00000001409E4110(void* pArg1, long long nArg2, long long nArg3, void* 
 }
 
 // 0x00000001409E4400
-void* sub_00000001409E4400(Object_1409E4400* pArg1, Object_1409E4400_1* pArg2)
+void* sub_00000001409E4400(Object_1409E4400* pArg1, Object_1409E4400* pArg2)
 {
     void* pLocal1 = pArg1->n00 > pArg2->n00 ? (void*)pArg1 : (void*)pArg2;
     return pLocal1;
 }
 
 // 0x00000001409E4470
-void sub_00000001409E4470(Object_1409E4470* pArg1, Object_1409E4470* pArg2, unsigned char nArg3)
+void sub_00000001409E4470(Object_1409E3970* pArg1, Object_1409E3970* pArg2, unsigned char nArg3)
 {
     while (pArg2 - pArg1 > 1)
     {
         --pArg2;
         void* pLocal1 = *(void**)sub_00000001409E4460(pArg2);
-        sub_00000001409E4A10((Object_1409E4A10*)pArg2, (Object_1409E4A10_1*)(sub_00000001409E4460(pArg1)));
+        sub_00000001409E4A10(pArg2, (Object_1409E3970*)(sub_00000001409E4460(pArg1)));
         ((void*(*)(void*, void*, void*, void*, unsigned char))sub_00000001409E4110)(pArg1, nullptr, (void*)(pArg2 - pArg1), sub_00000001409E4460(&pLocal1), nArg3);
     }
 }
 
 // 0x00000001409E46C0
-void* sub_00000001409E46C0(Object_1409E46C0* pArg1, void* pArg2, int nArg3, int nArg4)
+void* sub_00000001409E46C0(Object_14091DE30* pArg1, void* pArg2, int nArg3, int nArg4)
 {
     sub_000000014379ECC0((Object_14379ECC0*)pArg1, pArg2, (int)(long long)sub_0000000140343850((void*)0x58, (void*)8), 8, nArg3, nArg4);
     sub_000000014046CB80(&pArg1->n98);
@@ -5458,9 +5343,9 @@ void* sub_00000001409E4880(Object_1409E4880* pArg1)
 }
 
 // 0x00000001409E4A10
-void* sub_00000001409E4A10(Object_1409E4A10* pArg1, Object_1409E4A10_1* pArg2)
+void* sub_00000001409E4A10(Object_1409E3970* pArg1, Object_1409E3970* pArg2)
 {
-    pArg1->n00 = *(short*)sub_00000001409E45A0(&pArg2->n00);
+    (*(short*)&pArg1->n00) = *(short*)sub_00000001409E45A0(&pArg2->n00);
     pArg1->n04 = *(int*)sub_0000000140441E50(&pArg2->n04);
     return pArg1;
 }

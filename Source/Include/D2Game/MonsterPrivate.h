@@ -1,4 +1,6 @@
 #pragma once
+#include "D2Common/Types.h"
+#include "D2Game/Types.h"
 // What the files of D2Game/Monster share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
@@ -38,28 +40,25 @@ struct Object_14090D790;
 struct Object_1409E96E0;
 struct Object_1409E97E0;
 struct Object_1409E9810;
-struct Object_1409EA2D0;
-struct Object_140A36750_1;
+struct D2CoordStrc;
 struct Object_140ADB6F0;
-struct Object_140BCA770;
+struct D2MonsterRegionStrc;
 struct Object_140C16DB0;
-struct Object_140C16F40;
+struct D2MonsterModeEvent;
 struct Object_140C17510;
 struct Object_140C17510_2;
 struct Object_140C17510_3;
-struct Object_140C17800_2;
+struct D2GameStrc;
 struct Object_140C18170;
 struct Object_140C18400_1;
 struct Object_140C1F9A0;
-struct Object_140CA4CD0;
+struct Object_140CA4480;
 struct Object_140CA80A0;
 struct Object_140CA8E80;
-struct Object_140CA91B0;
 struct Object_140CAA350;
-struct Object_140CAAA80;
 struct Object_140CAB2E0;
 struct Object_140CB8EE0;
-struct Object_140CB90A0_Arg2;
+struct Object_140CB48E0;
 struct Object_140CBA220;
 struct Object_140CBA2F0;
 struct Object_140CBA8C0;
@@ -68,40 +67,32 @@ struct Object_140CBAFE0;
 struct Object_140CBAFE0_2;
 struct Object_140CBB050;
 struct Object_140CBB100;
-struct Object_140CBB100_1;
+struct Object_140CAFD50;
 struct Object_140CBB670;
 struct Object_140CBB670_1;
 struct Object_140CBBAB0;
-struct Object_140CBBC30;
 struct Object_140CBC490;
-struct Object_140CBF120;
 struct Object_140D8A2C0;
-struct Object_140D8A830;
-struct Object_140D8A990;
-struct Object_140D8B390;
 struct Object_140D8B4A0;
 struct Object_140D8B680;
 struct Object_140D8C5E0;
 struct Object_140D8CB70;
-struct Object_140DF8F60_2;
+struct Object_140DF9660;
 struct Object_140E03160;
-struct Object_140E037E0;
 struct Object_140E03990;
 struct Object_140E041B0_3;
-struct Object_140E041B0_6;
-struct Object_140E045F0;
 struct Object_140E045F0_1;
 struct Object_140E770C0_1;
 struct Object_140E7F4E0;
 struct Object_140E7F720;
 struct Object_140E7FC10;
-struct Object_1419D9380;
+struct Object_1419D8AB0;
 
 // Monster.cpp
 int sub_0000000140E03040(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x0000000140E03040
 void sub_0000000140E03160(D2GameStrc* pArg1, ROOM* pArg2, UNIT* pArg3, int nArg4, Object_140E03160* pArg5);   // 0x0000000140E03160
 void sub_0000000140E03780(void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140E03780
-void sub_0000000140E037E0(Object_140E037E0* pArg1);   // 0x0000000140E037E0
+void sub_0000000140E037E0(D2GameStrc* pArg1);   // 0x0000000140E037E0
 void sub_0000000140E03880(D2GameStrc* pArg1, UNIT* pArg2);   // 0x0000000140E03880
 void sub_0000000140E03990(Object_140E03990* pArg1, UNIT* pArg2);   // 0x0000000140E03990
 int sub_0000000140E03AD0(void* pArg1);   // 0x0000000140E03AD0
@@ -115,9 +106,9 @@ void MONSTER_UpdateAiCallbackEvent(D2GameStrc* pArg1, UNIT* pArg2, unsigned char
 void MONSTER_DeleteEvents(void* pArg1, void* pArg2);   // 0x0000000140E03F00
 int sub_0000000140E03F50(D2GameStrc* pArg1, UNIT* hUnit, int nArg3, int nArg4);   // 0x0000000140E03F50
 int MONSTER_GetHpBonus(int nPlayers);   // 0x0000000140E04160
-void MONSTER_GetPlayerCountBonus(Object_140E041B0_6* pArg1, Object_140E041B0_3* pArg2, void* pArg3, void* pArg4);   // 0x0000000140E041B0
+void MONSTER_GetPlayerCountBonus(D2GameStrc* pArg1, Object_140E041B0_3* pArg2, void* pArg3, void* pArg4);   // 0x0000000140E041B0
 void MONSTER_ResetMonsterModesInLevel(D2GameStrc* pArg1, short nArg2, short nArg3, int nArg4);   // 0x0000000140E04420
-void MONSTERAI_CreateAndEquipItem(Object_140E045F0* pArg1, UNIT* hMonster, Object_140E045F0_1* pArg3, int nArg4, int nArg5);   // 0x0000000140E045F0
+void MONSTERAI_CreateAndEquipItem(D2GameStrc* pArg1, UNIT* hMonster, Object_140E045F0_1* pArg3, int nArg4, int nArg5);   // 0x0000000140E045F0
 bool sub_0000000140E04800(void* pArg1, void* pArg2);   // 0x0000000140E04800
 void sub_0000000140E04850(void* pArg1, void* pArg2);   // 0x0000000140E04850
 int sub_0000000140E048A0(int nArg1, int nArg2);   // 0x0000000140E048A0
@@ -139,7 +130,7 @@ void MONSTERAI_ClearTargetOverride(UNIT* hUnit);   // 0x0000000140E081D0
 // MonsterChoose.cpp
 void sub_0000000140BCA290(unsigned char nArg1, D2SeedStrc* hRand, D2RegionMonsterStrc* ptMonsterNode, int nArg4);   // 0x0000000140BCA290
 long long sub_0000000140BCA730(void* pArg1);   // 0x0000000140BCA730
-int sub_0000000140BCA770(Object_140BCA770* pArg1, ROOM* pArg2);   // 0x0000000140BCA770
+int sub_0000000140BCA770(D2MonsterRegionStrc* pArg1, ROOM* pArg2);   // 0x0000000140BCA770
 int sub_0000000140BCA880(D2GameStrc* pArg1, D2MonsterRegionStrc* pArg2, ROOM* pArg3, void** pArg4, unsigned char nArg5, int nArg6);   // 0x0000000140BCA880
 
 // MonsterEval.cpp
@@ -154,13 +145,13 @@ void MONSTERMODE_UpdateModeAttackStats(UNIT* hMonster, int nMode);   // 0x000000
 
 // MonsterMode.cpp
 void MONSTERMODE_GetModeChangeInfo(UNIT* hMonster, int nArg2, Object_140C16DB0* ptModeInit);   // 0x0000000140C16DB0
-int D2GAME_ModeChange(Object_140C18400_1* pArg1, Object_140C16F40* pArg2, int nArg3);   // 0x0000000140C16F40
+int D2GAME_ModeChange(Object_140C18400_1* pArg1, D2MonsterModeEvent* pArg2, int nArg3);   // 0x0000000140C16F40
 bool sub_0000000140C173C0(void* pArg1, int nArg2);   // 0x0000000140C173C0
 void MONSTERMODE_SetVelocityParams(void* pArg1, int nArg2, int nArg3, unsigned char nArg4);   // 0x0000000140C17420
 void sub_0000000140C174A0(void* pArg1);   // 0x0000000140C174A0
 void sub_0000000140C17510(void* pArg1, Object_140C17510* pArg2, Object_140C17510_2* pArg3, Object_140C17510_3* pArg4);   // 0x0000000140C17510
 void sub_0000000140C17570(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6);   // 0x0000000140C17570
-int sub_0000000140C17800(Object_140C17800_2* pArg1, void* hUnit, int nArg3);   // 0x0000000140C17800
+int sub_0000000140C17800(D2GameStrc* pArg1, void* hUnit, int nArg3);   // 0x0000000140C17800
 unsigned short MonsterGetTreasureClassIndex(D2GameStrc* ptGame, UNIT* hUnit, int nDifficulty, unsigned char bChampion);   // 0x0000000140C179E0
 void MONSTERMODE_TryDropTreasure(D2GameStrc* pArg1, D2ModeChangeStrc* pArg2, int nArg3);   // 0x0000000140C17DE0
 void sub_0000000140C17FA0(void* pArg1, void* pArg2, void* pArg3, int nArg4);   // 0x0000000140C17FA0
@@ -203,11 +194,11 @@ float sub_0000000140D8A670(D2GameStrc* pArg1, int nArg2);   // 0x0000000140D8A67
 float sub_0000000140D8A6E0(D2GameStrc* pArg1, int nArg2);   // 0x0000000140D8A6E0
 void* sub_0000000140D8A750(D2GameStrc* pArg1, int nArg2);   // 0x0000000140D8A750
 int sub_0000000140D8A7C0(D2GameStrc* pArg1, int nArg2);   // 0x0000000140D8A7C0
-void sub_0000000140D8A830(Object_140D8A830* pArg1, int nArg2, void* pArg3);   // 0x0000000140D8A830
+void sub_0000000140D8A830(D2MonsterRegionStrc* pArg1, int nArg2, void* pArg3);   // 0x0000000140D8A830
 void MONSTERREGION_ClearDesecrated(D2MonsterRegionStrc* region);   // 0x0000000140D8A880
-int sub_0000000140D8A990(Object_140D8A990* pArg1);   // 0x0000000140D8A990
+int sub_0000000140D8A990(D2MonsterRegionStrc* pArg1);   // 0x0000000140D8A990
 D2MonsterRegionStrc* D2MonsterRegionStrc_ctor(void* pArg1);   // 0x0000000140D8B300
-void* sub_0000000140D8B390(Object_140D8B390* pArg1);   // 0x0000000140D8B390
+void* sub_0000000140D8B390(D2MonsterRegionStrc* pArg1);   // 0x0000000140D8B390
 void* sub_0000000140D8B3C0(void* pArg1);   // 0x0000000140D8B3C0
 void sub_0000000140D8B4A0(Object_140D8B4A0* pArg1);   // 0x0000000140D8B4A0
 
@@ -230,7 +221,7 @@ int sub_0000000140CA47B0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nAr
 void* sub_0000000140CA49C0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8, unsigned short nArg9);   // 0x0000000140CA49C0
 int sub_0000000140CA4A80(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, unsigned short nArg7);   // 0x0000000140CA4A80
 int sub_0000000140CA4B90(void* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8, unsigned short nArg9);   // 0x0000000140CA4B90
-int sub_0000000140CA4CD0(void* pArg1, void* pArg2, int nArg3, int nArg4, UNIT* pArg5, int nArg6, int nArg7, Object_140CA4CD0* pArg8, unsigned short nArg9);   // 0x0000000140CA4CD0
+int sub_0000000140CA4CD0(void* pArg1, void* pArg2, int nArg3, int nArg4, UNIT* pArg5, int nArg6, int nArg7, Object_140CA4480* pArg8, unsigned short nArg9);   // 0x0000000140CA4CD0
 int sub_0000000140CA51E0(short nArg1);   // 0x0000000140CA51E0
 void* sub_0000000140CA80A0(Object_140CA80A0* pArg1);   // 0x0000000140CA80A0
 
@@ -238,7 +229,7 @@ void* sub_0000000140CA80A0(Object_140CA80A0* pArg1);   // 0x0000000140CA80A0
 UNIT* GAME_GenerateUniqueMonster(D2GameStrc* ptGame, ROOM* hRoom, int nX, int nY, int nSuperUnique, unsigned short wFlags);   // 0x0000000140CA8180
 UNIT* MONSTERUNIQUE_SpawnRandomUnique(D2GameStrc* ptGame, ROOM* hRoom, D2CoordStrc* ptCoord, int nArg4, int nArg5, unsigned short nX, unsigned short nY, int nArg8, unsigned short wFlags);   // 0x0000000140CA8C80
 void* sub_0000000140CA8E80(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, Object_140CA8E80* pArg7, unsigned short nArg8, unsigned char nArg9, unsigned char nArg10, unsigned char nArg11, unsigned short nArg12, unsigned char* pArg13);   // 0x0000000140CA8E80
-void* sub_0000000140CA91B0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, Object_140CA91B0* pArg7, unsigned char nArg8, unsigned char* pArg9);   // 0x0000000140CA91B0
+void* sub_0000000140CA91B0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, Object_140CA8E80* pArg7, unsigned char nArg8, unsigned char* pArg9);   // 0x0000000140CA91B0
 void* sub_0000000140CA9520(void* pArg1, unsigned short nArg2, unsigned short nArg3, unsigned short nArg4, unsigned char* pArg5);   // 0x0000000140CA9520
 int sub_0000000140CA96B0(UNIT* pArg1);   // 0x0000000140CA96B0
 int sub_0000000140CA9790(void* pArg1);   // 0x0000000140CA9790
@@ -260,7 +251,7 @@ bool sub_0000000140CAA690(UNIT* pArg1, unsigned short nArg2);   // 0x0000000140C
 bool sub_0000000140CAA860(D2GameStrc* pArg1, D2SeedStrc* pArg2, float fArg3);   // 0x0000000140CAA860
 unsigned char sub_0000000140CAA930(D2GameStrc* pArg1, UNIT* pArg2, ROOM* pArg3);   // 0x0000000140CAA930
 bool sub_0000000140CAAA00(void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140CAAA00
-bool sub_0000000140CAAA80(Object_140CAAA80* pArg1, int nArg2, int nArg3, short nArg4, void* pArg5);   // 0x0000000140CAAA80
+bool sub_0000000140CAAA80(D2GameStrc* pArg1, int nArg2, int nArg3, short nArg4, void* pArg5);   // 0x0000000140CAAA80
 void MONSTERUNIQUE_ExecuteUModModeStartCallbacks(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140CAAF10
 void MONSTERUNIQUE_ExecuteUModModeChangeCallbacks(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140CAAF50
 void* sub_0000000140CAAFA0(void* pArg1, void* pArg2, int nArg5, int nArg6);   // 0x0000000140CAAFA0
@@ -276,16 +267,16 @@ void sub_0000000140CBA8C0(Object_140CBA8C0* pArg1, void* pArg2, void* pArg3);   
 void* sub_0000000140CBAEF0(Object_140CBAEF0* pArg1, void* pArg2, void* pArg3, void* pArg4);   // 0x0000000140CBAEF0
 void* sub_0000000140CBAFE0(Object_140CBAFE0* pArg1, Object_140CBAFE0_2* pArg2);   // 0x0000000140CBAFE0
 void* sub_0000000140CBB050(Object_140CBB050* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5);   // 0x0000000140CBB050
-void* sub_0000000140CBB100(Object_140CBB100* pArg1, Object_140CBB100_1* pArg2);   // 0x0000000140CBB100
+void* sub_0000000140CBB100(Object_140CBB100* pArg1, Object_140CAFD50* pArg2);   // 0x0000000140CBB100
 void* sub_0000000140CBB670(Object_140CBB670* pArg1, unsigned char nArg2, Object_140CBB670_1* pArg3);   // 0x0000000140CBB670
 void* sub_0000000140CBBA50(void*, void*);   // 0x0000000140CBBA50
 void* sub_0000000140CBBAB0(Object_140CBBAB0* pArg1, void** pArg2);   // 0x0000000140CBBAB0
-void* sub_0000000140CBBC30(Object_140CBBC30* pArg1, void** pArg2);   // 0x0000000140CBBC30
+void* sub_0000000140CBBC30(Object_140CBBAB0* pArg1, void** pArg2);   // 0x0000000140CBBC30
 bool sub_0000000140CBC490(Object_140CBC490* pArg1, ...);   // 0x0000000140CBC490
 int DataTablesGetMonsterUniqueCount(unsigned char nArg1);   // 0x0000000140CBDAA0
 int sub_0000000140CBDCF0(unsigned char nArg1, UNIT* hUnit, int nArg3);   // 0x0000000140CBDCF0
 float sub_0000000140CBDFE0(D2SeedStrc* pArg1);   // 0x0000000140CBDFE0
-void sub_0000000140CBF120(Object_140CBF120* pArg1, unsigned long long nArg2);   // 0x0000000140CBF120
+void sub_0000000140CBF120(Object_140CBBAB0* pArg1, unsigned long long nArg2);   // 0x0000000140CBF120
 
 // outside the folder
 bool sub_0000000140336850();   // 0x0000000140336850
@@ -385,7 +376,7 @@ void PATH_SetNewDistance(void*, unsigned char);   // 0x00000001409E9710
 void PATH_SetDist(Object_1409E97E0*, unsigned char);   // 0x00000001409E97E0
 bool sub_00000001409E9810(Object_1409E9810*);   // 0x00000001409E9810
 void sub_00000001409EA170(void*, int);   // 0x00000001409EA170
-int sub_00000001409EA2D0(Object_1409EA2D0*);   // 0x00000001409EA2D0
+int sub_00000001409EA2D0(Object_1409E9810*);   // 0x00000001409EA2D0
 void PATH_AddCollisionFootprintForUnit(void*);   // 0x00000001409EA330
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 void sub_00000001409F3A00(void*, int, int);   // 0x00000001409F3A00
@@ -459,7 +450,7 @@ unsigned short COLLISION_CheckMask(ROOM*, int, int, int);   // 0x0000000140A3556
 int sub_0000000140A355A0(void*, int, int, int, int);   // 0x0000000140A355A0
 unsigned short sub_0000000140A35740(void*, int, int, int, int);   // 0x0000000140A35740
 ROOM* COLLISION_FindFreeSpotWithStep(ROOM*, D2CoordStrc*, int, int, int);   // 0x0000000140A36670
-void sub_0000000140A36750(ROOM*, Object_140A36750_1*, int, int, ROOM**);   // 0x0000000140A36750
+void sub_0000000140A36750(ROOM*, D2CoordStrc*, int, int, ROOM**);   // 0x0000000140A36750
 void sub_0000000140A3EBC0(D2SeedStrc*);   // 0x0000000140A3EBC0
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
 void ItemSetFlags(UNIT*, int, int);   // 0x0000000140A40250
@@ -603,7 +594,7 @@ void* sub_0000000140CB8D20(void*, void*, void*, void*);   // 0x0000000140CB8D20
 void* sub_0000000140CB8E40(void*, void*, void*, void*);   // 0x0000000140CB8E40
 void sub_0000000140CB8FA0(void*, void*);   // 0x0000000140CB8FA0
 void* sub_0000000140CB8FC0(void*, void*);   // 0x0000000140CB8FC0
-void* sub_0000000140CB90A0(void*, Object_140CB90A0_Arg2);   // 0x0000000140CB90A0
+void* sub_0000000140CB90A0(void*, Object_140CB48E0);   // 0x0000000140CB90A0
 void* sub_0000000140CB91B0(void*, void*);   // 0x0000000140CB91B0
 void* sub_0000000140CB92C0(void*, void*);   // 0x0000000140CB92C0
 bool sub_0000000140CB94C0(bcErrorRecord*, const char*, ...);   // 0x0000000140CB94C0
@@ -702,7 +693,7 @@ void D2GAME_MERCS_SendStat(UNIT*, unsigned short, int);   // 0x0000000140DEE160
 void sub_0000000140DEE380(void*, unsigned short, unsigned char, unsigned char);   // 0x0000000140DEE380
 void SUNITMSG_SendQueuedMessages(void*, void*);   // 0x0000000140DEE4A0
 void sub_0000000140DEEDD0(void*, unsigned char);   // 0x0000000140DEEDD0
-void sub_0000000140DF8F60(UNIT*, Object_140DF8F60_2*);   // 0x0000000140DF8F60
+void sub_0000000140DF8F60(UNIT*, Object_140DF9660*);   // 0x0000000140DF8F60
 int MONSTER_GetMonPropTxtRecord(unsigned char, int);   // 0x0000000140E067E0
 void sub_0000000140E1DE80(D2GameStrc*, UNIT*);   // 0x0000000140E1DE80
 void SKILLS_EquipMonsterFromTable(D2GameStrc*, UNIT*, UNIT*, int, int, int, int);   // 0x0000000140E47680
@@ -725,7 +716,7 @@ void QUESTSFX_ShenkTheOverseer(D2GameStrc*, UNIT*);   // 0x0000000140EB36B0
 void sub_0000000140EB3700(D2GameStrc*, UNIT*);   // 0x0000000140EB3700
 void QUESTSFX_UberPrimeEvil(D2GameStrc*, UNIT*);   // 0x0000000140EB3720
 int sub_0000000140F26210(void*);   // 0x0000000140F26210
-int sub_00000001419D9380(Object_1419D9380*, char*, int);   // 0x00000001419D9380
+int sub_00000001419D9380(Object_1419D8AB0*, char*, int);   // 0x00000001419D9380
 IAllocator* sub_0000000141A00430();   // 0x0000000141A00430
 void LogWrite(const char*, int, const char*, int, const char*, ...);   // 0x00000001437D6450
 bool sub_0000000143EAB610(D2RectStrc*, D2CoordStrc);   // 0x0000000143EAB610

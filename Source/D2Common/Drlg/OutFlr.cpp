@@ -6,47 +6,40 @@
 #include "D2HaltAssert.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/DrlgPrivate.h"
+#include "D2R/Drlg.h"
+#include "D2Common/Types.h"
 
 
 struct Input;
 struct Object_140B82250;
-struct Object_140B82250_2;
-struct Object_140B82960;
+struct DrlgCoords;
+struct Object_1409C3C30;
 struct Object_140B8DB10;
 struct Object_140B8DB10_1;
 struct Object_140B8DBC0_1;
-struct Object_140B8DBC0_2;
+struct Object_140B48E00;
 struct Object_140B8DD00;
 struct Object_140B8E070_1;
-struct Object_140B8E070_2;
 struct Object_140B8E070_3;
-struct Object_140B8E070_4;
-struct Object_140B8E070_5;
-struct Object_140B8E1B0_1;
-struct Object_140B8E1B0_2;
 struct Object_140B8E1B0_3;
 struct Object_140B8E1B0_4;
 struct Object_140B8E480;
-struct Object_140B8E480_10;
+struct Object_140B8E480_5;
 struct Object_140B8E480_11;
 struct Object_140B8E480_12;
 struct Object_140B8E480_1;
 struct Object_140B8E480_2;
 struct Object_140B8E480_3;
 struct Object_140B8E480_4;
-struct Object_140B8E480_5;
 struct Object_140B8E480_6;
-struct Object_140B8E480_7;
-struct Object_140B8E480_8;
 struct Object_140B8E480_9;
 struct Object_140B8EA70;
 struct Object_140B8EA70_1;
 struct Object_140B8EA70_2;
 struct Object_140B8EFD0;
 struct Object_140B8EFD0_1;
-struct Object_140B8EFD0_2;
+struct D2DrlgVertexStrc;
 struct Object_140B8EFD0_3;
-struct Object_140B8EFD0_4;
 struct Object_140B8EFD0_5;
 struct Object_140B8EFD0_6;
 struct Object_140B8EFD0_7;
@@ -80,10 +73,16 @@ struct Object_140B8DBC0_1
 {
     unsigned char n00;                  // 0x00
 };
-struct Object_140B8DBC0_2
+struct Object_140B8E480_6
 {
-    char _unk0x00[0x78];
-    unsigned char n78;                  // 0x78
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+};
+struct Object_140B8E480_5
+{
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    unsigned char n08;                      // 0x08
 };
 struct Object_140B8DD00
 {
@@ -94,41 +93,11 @@ struct Object_140B8E070_1
     char _unk0x00[0x18];
     void* p18;                          // 0x18
 };
-struct Object_140B8E070_2
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-};
 struct Object_140B8E070_3
 {
     char _unk0x00[0xC0];
     long long aC0[78];
     int n330;                           // 0x330
-};
-struct Object_140B8E070_4
-{
-    char _unk0x00[0x10];
-    void* p10;                          // 0x10
-};
-struct Object_140B8E070_5
-{
-    char _unk0x00[0x78];
-    unsigned char n78;                  // 0x78
-};
-struct Object_140B8E1B0_1
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-};
-struct Object_140B8E1B0_2
-{
-    char _unk0x00[0x50];
-    unsigned char n50;                  // 0x50
-    char _unk0x51[0x27];
-    unsigned char n78;                  // 0x78
 };
 struct Object_140B8E1B0_3
 {
@@ -168,12 +137,6 @@ struct Object_140B8E480_1
     char _unk0x334[0x4];
     void* p338;                         // 0x338
 };
-struct Object_140B8E480_10
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
-};
 struct Object_140B8E480_11
 {
     int n00;                            // 0x00
@@ -192,28 +155,6 @@ struct Object_140B8E480_3
     unsigned int n08;                   // 0x08
     char _unk0x0C[0x14];
     void* p20;                          // 0x20
-};
-struct Object_140B8E480_5
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
-};
-struct Object_140B8E480_6
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-};
-struct Object_140B8E480_7
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
-};
-struct Object_140B8E480_8
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
 };
 struct Object_140B8E480_9
 {
@@ -296,20 +237,6 @@ struct Object_140B8EFD0_1
     Object_140B8EFD0_5 a210[6];
     Object_140B8EFD0_3 a2A0[1];
 };
-struct Object_140B8EFD0_2
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    char _unk0x08[0x8];
-    void* p10;                          // 0x10
-};
-struct Object_140B8EFD0_4
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    char _unk0x08[0x8];
-    void* p10;                          // 0x10
-};
 struct Object_140B8EFD0_6
 {
     void* _unk0x00[2];
@@ -327,7 +254,6 @@ extern unsigned char g_0000000145D01010[];   // 0x0000000145D01010
 extern int g_0000000145D013B8[];   // 0x0000000145D013B8
 extern int g_0000000145D013D0[];   // 0x0000000145D013D0
 extern char g_0000000145D01408[];   // 0x0000000145D01408
-
 
 
 static int sub_0000000140B8DC80(void* pArg1);
@@ -360,10 +286,10 @@ void sub_0000000140B8DB10(Object_140B8DB10_1* pArg1)
 // 0x0000000140B8DBC0
 void sub_0000000140B8DBC0(void* pArg1, DRLG_ROOM* pArg2)
 {
-    Object_140B8DBC0_2* ptOutdoorInfo = (Object_140B8DBC0_2*)pArg2->p48;
+    Object_140B48E00* ptOutdoorInfo = (Object_140B48E00*)pArg2->p48;
 #line 484 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutFlr.cpp"
     D2_HALT_ASSERT(ptOutdoorInfo);
-    sub_0000000140B82960((Object_140B82960*)(&((Object_140B8DBC0_1*)(&ptOutdoorInfo->n78))->n00), pArg2->tCoords.nSizeTileX + 3, pArg2->tCoords.nSizeTileY + 3);
+    sub_0000000140B82960((Object_1409C3C30*)(&((Object_140B8DBC0_1*)(&ptOutdoorInfo->n78))->n00), pArg2->tCoords.nSizeTileX + 3, pArg2->tCoords.nSizeTileY + 3);
     sub_0000000140B8E070((Object_140B8E070_1*)pArg1, pArg2);
     sub_0000000140B8E1B0(pArg2);
 }
@@ -434,24 +360,24 @@ static void sub_0000000140B8E070(Object_140B8E070_1* pArg1, DRLG_ROOM* pArg2)
 {
     void* pLocal1 = pArg2->p48;
     Object_140B8E070_3* pLocal2 = (Object_140B8E070_3*)pArg1->p18;
-    Object_140B8E070_5* pLocal3 = (Object_140B8E070_5*)pLocal1;
-    Object_140B8E070_2 tLocal4;
+    Object_140B48E00* pLocal3 = (Object_140B48E00*)pLocal1;
+    DrlgCoords tLocal4;
     memcpy(&tLocal4, &pArg2->tCoords, 16);
-    --tLocal4.n00;
-    --tLocal4.n04;
-    tLocal4.n08 += 3;
-    tLocal4.n0C += 3;
+    --tLocal4.nBackCornerTileX;
+    --tLocal4.nBackCornerTileY;
+    tLocal4.nSizeTileX += 3;
+    tLocal4.nSizeTileY += 3;
     int nLocal5 = 0;
     for (; nLocal5 < pLocal2->n330; ++nLocal5)
     {
-        Object_140B8E070_4* pLocal6 = (Object_140B8E070_4*)pLocal2->aC0[nLocal5];
+        Object_140B82250* pLocal6 = (Object_140B82250*)pLocal2->aC0[nLocal5];
         while (pLocal6)
         {
-            if (pLocal6->p10)
+            if (((void *)pLocal6->p10))
             {
-                sub_0000000140B82250(&pLocal3->n78, (Object_140B82250*)pLocal6, (Object_140B82250_2*)(&tLocal4), (void*)1, 0, 2);
+                sub_0000000140B82250(&pLocal3->n78, pLocal6, (DrlgCoords*)(&tLocal4), (void*)1, 0, 2);
             }
-            pLocal6 = (Object_140B8E070_4*)pLocal6->p10;
+            pLocal6 = (Object_140B82250*)pLocal6->p10;
         }
     }
 }
@@ -460,12 +386,12 @@ static void sub_0000000140B8E070(Object_140B8E070_1* pArg1, DRLG_ROOM* pArg2)
 static void sub_0000000140B8E1B0(DRLG_ROOM* pArg1)
 {
     void* pLocal1 = pArg1->p48;
-    Object_140B8E1B0_2* pLocal2 = (Object_140B8E1B0_2*)pLocal1;
-    Object_140B8E1B0_1* pLocal3 = (Object_140B8E1B0_1*)(&pArg1->tCoords);
+    Object_140B48E00* pLocal2 = (Object_140B48E00*)pLocal1;
+    DrlgCoords* pLocal3 = (DrlgCoords*)(&pArg1->tCoords);
     int nLocal4 = 1;
-    for (; nLocal4 <= pLocal3->n08 + 1; ++nLocal4)
+    for (; nLocal4 <= pLocal3->nSizeTileX + 1; ++nLocal4)
     {
-        int nLocal5 = pLocal3->n0C + 1;
+        int nLocal5 = pLocal3->nSizeTileY + 1;
         Object_140B8E1B0_3 tLocal6;
         sub_0000000140B8DE00(&pLocal2->n78, (void**)(&tLocal6), nLocal4, nLocal5);
         for (; nLocal5 >= 1; --nLocal5)
@@ -537,8 +463,8 @@ static void sub_0000000140B8E480(Object_140B8E480* pArg1)
         }
         case 26:
         {
-            Object_140B8E480_7* pLocal7 = (Object_140B8E480_7*)(&pLocal1->aF0[pLocal1->n330]);
-            Object_140B8E480_8* pLocal8 = (Object_140B8E480_8*)(&pLocal2->p00->n24);
+            Object_140B8E480_5* pLocal7 = (Object_140B8E480_5*)(&pLocal1->aF0[pLocal1->n330]);
+            Object_140B8E480_6* pLocal8 = (Object_140B8E480_6*)(&pLocal2->p00->n24);
             pLocal7->n00 = pLocal8->n00 + 27;
             pLocal7->n04 = pLocal8->n04 + 13;
             pLocal7->n08 = 1;
@@ -557,7 +483,7 @@ static void sub_0000000140B8E480(Object_140B8E480* pArg1)
             int nLocal12 = *(int*)((char*)&pLocal11 + 0);
             void* pLocal13 = GridGetVal((D2DrlgGridStrc*)(&pLocal1->n58), nLocal9, nLocal10);
             int nLocal14 = (int)((unsigned long long)((long long)pLocal13 & 0xF0000) >> 16);
-            Object_140B8E480_10* pLocal15 = (Object_140B8E480_10*)(&pLocal1->aF0[pLocal1->n330]);
+            Object_140B8E480_5* pLocal15 = (Object_140B8E480_5*)(&pLocal1->aF0[pLocal1->n330]);
             pLocal15->n00 = pLocal3->n00 + nLocal9 * 8 + 3;
             pLocal15->n04 = pLocal3->n04 + nLocal10 * 8 + 3;
             pLocal15->n08 = 4;
@@ -628,7 +554,7 @@ static void sub_0000000140B8EA70(Origin* pArg1)
     int nLocal3 = -1;
     int nLocal4 = -1;
     if (pLocal1->n00 & 0x10)
-        sub_0000000140B85170((Object_140B85170_1*)pArg1, &nLocal3, &nLocal4);
+        sub_0000000140B85170((Object_140B62500_1*)pArg1, &nLocal3, &nLocal4);
     if (nLocal3 != -1)
     {
         int nLocal5 = pArg1->n24 + nLocal3 * 8 + 3;
@@ -714,8 +640,8 @@ static void sub_0000000140B8EA70(Origin* pArg1)
 static void sub_0000000140B8EFD0(Object_140B8EFD0* pArg1, int nArg2)
 {
     Object_140B8EFD0_1* pLocal1 = (Object_140B8EFD0_1*)pArg1->p18;
-    Object_140B8EFD0_4* ptVertexCurr = (Object_140B8EFD0_4*)pLocal1->aC0[nArg2];
-    Object_140B8EFD0_2* pLocal3 = 0;
+    D2DrlgVertexStrc* ptVertexCurr = (D2DrlgVertexStrc*)pLocal1->aC0[nArg2];
+    D2DrlgVertexStrc* pLocal3 = 0;
     int nLocal4 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->n1E4), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutFlr.cpp"), 837));
 #line 839 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutFlr.cpp"
     D2_HALT_ASSERT(ptVertexCurr);
@@ -725,7 +651,7 @@ static void sub_0000000140B8EFD0(Object_140B8EFD0* pArg1, int nArg2)
     }
     if (*(unsigned char*)((char*)pLocal1 + (long long)nArg2 * 24 + 680) != 4)
     {
-        pLocal3 = (Object_140B8EFD0_2*)sub_0000000140B80520(0);
+        pLocal3 = (D2DrlgVertexStrc*)sub_0000000140B80520(0);
         pLocal3->n00 = pLocal1->a2A0[nArg2].n00;
         pLocal3->n04 = pLocal1->a2A0[nArg2].n04;
         pLocal3->p10 = ptVertexCurr;
@@ -733,7 +659,7 @@ static void sub_0000000140B8EFD0(Object_140B8EFD0* pArg1, int nArg2)
     }
     ptVertexCurr->n00 = pLocal1->a210[nArg2].n00;
     ptVertexCurr->n04 = pLocal1->a210[nArg2].n04;
-    ptVertexCurr = (Object_140B8EFD0_4*)ptVertexCurr->p10;
+    ptVertexCurr = (D2DrlgVertexStrc*)ptVertexCurr->p10;
     while (ptVertexCurr)
     {
         if (ptVertexCurr->p10)
@@ -751,13 +677,13 @@ static void sub_0000000140B8EFD0(Object_140B8EFD0* pArg1, int nArg2)
         {
             ptVertexCurr->n00 = pLocal1->a180[nArg2].n00;
             ptVertexCurr->n04 = pLocal1->a180[nArg2].n04;
-            pLocal3 = (Object_140B8EFD0_2*)sub_0000000140B80520(0);
+            pLocal3 = (D2DrlgVertexStrc*)sub_0000000140B80520(0);
             pLocal3->n00 = pLocal1->aF0[nArg2].n00;
             pLocal3->n04 = pLocal1->aF0[nArg2].n04;
             ptVertexCurr->p10 = pLocal3;
             break;
         }
-        ptVertexCurr = (Object_140B8EFD0_4*)ptVertexCurr->p10;
+        ptVertexCurr = (D2DrlgVertexStrc*)ptVertexCurr->p10;
     }
 }
 

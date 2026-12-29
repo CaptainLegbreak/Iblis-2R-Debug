@@ -27,7 +27,7 @@ struct Object_140AF4850_1;
 struct Object_140AF6210;
 struct Object_140C339E0_1;
 struct Object_140DDB830;
-struct Object_140DDB860;
+struct D2GameStrc;
 struct Object_140DDC790;
 struct Object_140DDCFA0;
 struct UNIT_PLAYER;
@@ -140,11 +140,6 @@ struct Object_140DDB830
     char _unk0x00[0x3238];
     unsigned char n3238;                    // 0x3238
 };
-struct Object_140DDB860
-{
-    char _unk0x00[0x3238];
-    void* ap3238[1];                        // 0x3238
-};
 struct Object_140DDC790
 {
     char _unk0x00[0x24];
@@ -197,11 +192,11 @@ void* sub_0000000140DDB830(Object_140DDB830* pArg1)
 }
 
 // 0x0000000140DDB860
-void MISSILES_RemoveAll(Object_140DDB860* pArg1)
+void MISSILES_RemoveAll(D2GameStrc* pArg1)
 {
     for (int nLocal1 = 0; nLocal1 < 128; ++nLocal1)
     {
-        void* pLocal2 = pArg1->ap3238[nLocal1];
+        void* pLocal2 = ((void **)pArg1->pMissileList)[nLocal1];
         while (pLocal2)
         {
             void* pLocal3 = pLocal2;

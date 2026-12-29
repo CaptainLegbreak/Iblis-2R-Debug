@@ -8,20 +8,21 @@
 #include "bc/assert.h"
 #include "intrin.h"
 #include "D2Common/DataTblsPrivate.h"
+#include "D2R/DataTables.h"
+#include "D2Common/Types.h"
 
 
 struct BinField;
-struct Object_140B02020;
+struct D2DataTablesStrc;
 struct Object_140B02020_1;
 struct Object_140B02020_2;
 struct Object_140B04690;
-struct Object_140B04690_1;
-struct Object_140B058C0;
-struct Object_140B058C0_1;
-struct Object_140B058C0_2;
-struct Object_140B058C0_3;
-struct Object_140B05F70;
 struct Object_1419DA690;
+struct Object_14093AD90;
+struct Object_140B058C0_1;
+struct Object_14093AD90_2;
+struct Object_14093AD90_3;
+struct Object_140B05F70;
 struct Object_1419DDE00;
 struct Record_1400C5F30;
 
@@ -33,25 +34,6 @@ struct BinField
     int nLength;                            // 0x0C
     long long nOffset;                      // 0x10
     void* pLink;                            // 0x18
-};
-struct Object_140B02020
-{
-    char _unk0x00[0x78];
-    unsigned char n78;                  // 0x78
-    char _unk0x79[0x10F];
-    unsigned char n188;                 // 0x188
-    char _unk0x189[0x2F];
-    unsigned char n1B8;                 // 0x1B8
-    char _unk0x1B9[0x33F];
-    unsigned char n4F8;                 // 0x4F8
-    char _unk0x4F9[0xC27];
-    unsigned char n1120;                // 0x1120
-    char _unk0x1121[0x17];
-    void* p1138;                        // 0x1138
-    char _unk0x1140[0xE0];
-    unsigned char n1220;                // 0x1220
-    char _unk0x1221[0x14DF];
-    unsigned char n2700;                // 0x2700
 };
 struct Object_140B02020_1
 {
@@ -65,38 +47,16 @@ struct Object_140B04690
 {
     int n00;                            // 0x00
 };
-struct Object_140B04690_1
-{
-    void* p00;                          // 0x00
-    int n08;                            // 0x08
-    char _unk0x0C[0x4];
-    void* p10;                          // 0x10
-    char _unk0x18[0x8];
-};
-struct Object_140B058C0
-{
-    void* _unk0x00[4];
-};
 struct Object_140B058C0_1
 {
     char _unk0x00[0x1CC];
     unsigned char n1CC;                  // 0x1CC
-};
-struct Object_140B058C0_2
-{
-    void* _unk0x00[4];
-};
-struct Object_140B058C0_3
-{
-    unsigned char n00;                  // 0x00
 };
 struct Object_140B05F70
 {
     char _unk0x00[0x1CC];
     unsigned char n1CC;                 // 0x1CC
 };
-
-
 
 
 static void sub_0000000140B04690(unsigned char nArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8);
@@ -106,10 +66,10 @@ static void sub_0000000140B058C0(void* pArg1, void* pArg2, void* pArg3, unsigned
 // 0x0000000140B02020
 unsigned char sub_0000000140B02020(unsigned char nArg1)
 {
-    Object_140B02020* pLocal1 = (Object_140B02020*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal4[] = 
     {
-        {"Missile", 19, 31, 0, &pLocal1->p1138},
+        {"Missile", 19, 31, 0, &pLocal1->hMissileStatsIdx},
         {"LastCollide", 29, 0, 36, nullptr},
         {"Explosion", 29, 1, 36, nullptr},
         {"Pierce", 29, 2, 36, nullptr},
@@ -152,26 +112,26 @@ unsigned char sub_0000000140B02020(unsigned char nArg1)
         {"dParam1", 2, 0, 156, nullptr},
         {"dParam2", 2, 0, 160, nullptr},
         {"DmgCalc1", 28, 0, 180, (void*)sub_0000000140AE7D80},
-        {"TravelSound", 22, 0, 50, &pLocal1->n4F8},
-        {"HitSound", 22, 0, 52, &pLocal1->n4F8},
-        {"OnDiedSound", 22, 0, 54, &pLocal1->n4F8},
-        {"ProgSound", 22, 0, 86, &pLocal1->n4F8},
-        {"ProgOverlay", 22, 0, 88, &pLocal1->n1220},
-        {"ExplosionMissile", 22, 0, 56, &pLocal1->p1138},
-        {"SubMissile1", 22, 0, 58, &pLocal1->p1138},
-        {"SubMissile2", 22, 0, 60, &pLocal1->p1138},
-        {"SubMissile3", 22, 0, 62, &pLocal1->p1138},
-        {"HitSubMissile1", 22, 0, 70, &pLocal1->p1138},
-        {"HitSubMissile2", 22, 0, 72, &pLocal1->p1138},
-        {"HitSubMissile3", 22, 0, 74, &pLocal1->p1138},
-        {"HitSubMissile4", 22, 0, 76, &pLocal1->p1138},
-        {"CltSubMissile1", 22, 0, 64, &pLocal1->p1138},
-        {"CltSubMissile2", 22, 0, 66, &pLocal1->p1138},
-        {"CltSubMissile3", 22, 0, 68, &pLocal1->p1138},
-        {"CltHitSubMissile1", 22, 0, 78, &pLocal1->p1138},
-        {"CltHitSubMissile2", 22, 0, 80, &pLocal1->p1138},
-        {"CltHitSubMissile3", 22, 0, 82, &pLocal1->p1138},
-        {"CltHitSubMissile4", 22, 0, 84, &pLocal1->p1138},
+        {"TravelSound", 22, 0, 50, (unsigned char*)&pLocal1->p4F8},
+        {"HitSound", 22, 0, 52, (unsigned char*)&pLocal1->p4F8},
+        {"OnDiedSound", 22, 0, 54, (unsigned char*)&pLocal1->p4F8},
+        {"ProgSound", 22, 0, 86, (unsigned char*)&pLocal1->p4F8},
+        {"ProgOverlay", 22, 0, 88, (unsigned char*)&pLocal1->p1220},
+        {"ExplosionMissile", 22, 0, 56, &pLocal1->hMissileStatsIdx},
+        {"SubMissile1", 22, 0, 58, &pLocal1->hMissileStatsIdx},
+        {"SubMissile2", 22, 0, 60, &pLocal1->hMissileStatsIdx},
+        {"SubMissile3", 22, 0, 62, &pLocal1->hMissileStatsIdx},
+        {"HitSubMissile1", 22, 0, 70, &pLocal1->hMissileStatsIdx},
+        {"HitSubMissile2", 22, 0, 72, &pLocal1->hMissileStatsIdx},
+        {"HitSubMissile3", 22, 0, 74, &pLocal1->hMissileStatsIdx},
+        {"HitSubMissile4", 22, 0, 76, &pLocal1->hMissileStatsIdx},
+        {"CltSubMissile1", 22, 0, 64, &pLocal1->hMissileStatsIdx},
+        {"CltSubMissile2", 22, 0, 66, &pLocal1->hMissileStatsIdx},
+        {"CltSubMissile3", 22, 0, 68, &pLocal1->hMissileStatsIdx},
+        {"CltHitSubMissile1", 22, 0, 78, &pLocal1->hMissileStatsIdx},
+        {"CltHitSubMissile2", 22, 0, 80, &pLocal1->hMissileStatsIdx},
+        {"CltHitSubMissile3", 22, 0, 82, &pLocal1->hMissileStatsIdx},
+        {"CltHitSubMissile4", 22, 0, 84, &pLocal1->hMissileStatsIdx},
         {"ResultFlags", 3, 0, 212, nullptr},
         {"HitFlags", 8, 0, 208, nullptr},
         {"HitClass", 4, 0, 184, nullptr},
@@ -182,7 +142,7 @@ unsigned char sub_0000000140B02020(unsigned char nArg1)
         {"yoffset", 3, 0, 202, nullptr},
         {"zoffset", 3, 0, 204, nullptr},
         {"MissileSkill", 29, 15, 36, nullptr},
-        {"Skill", 22, 0, 438, &pLocal1->n1B8},
+        {"Skill", 22, 0, 438, (unsigned char*)&pLocal1->hSkillNameIdx},
         {"MinDamage", 2, 0, 216, nullptr},
         {"MinLevDam1", 2, 0, 224, nullptr},
         {"MinLevDam2", 2, 0, 228, nullptr},
@@ -196,7 +156,7 @@ unsigned char sub_0000000140B02020(unsigned char nArg1)
         {"MaxLevDam4", 2, 0, 256, nullptr},
         {"MaxLevDam5", 2, 0, 260, nullptr},
         {"DmgSymPerCalc", 28, 0, 264, (void*)sub_0000000140AE7D80},
-        {"EType", 13, 0, 268, &pLocal1->n78},
+        {"EType", 13, 0, 268, (unsigned char*)&pLocal1->p78},
         {"EMin", 2, 0, 272, nullptr},
         {"MinELev1", 2, 0, 280, nullptr},
         {"MinELev2", 2, 0, 284, nullptr},
@@ -259,18 +219,18 @@ unsigned char sub_0000000140B02020(unsigned char nArg1)
         {"end", 0, 0, 0, nullptr}
     };
     void* pLocal2 = (void*)"Missiles";
-    pLocal1->p1138 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MissileTbls.cpp", 279);
+    pLocal1->hMissileStatsIdx = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MissileTbls.cpp", 279);
     Object_140B02020_1 tLocal3;
-    sub_0000000140B06980(&pLocal1->n1120, sub_0000000140B05BD0(&tLocal3, nArg1, pLocal2, aLocal4));
+    sub_0000000140B06980(&pLocal1->missileStats, sub_0000000140B05BD0(&tLocal3, nArg1, pLocal2, aLocal4));
     sub_0000000140947D50(&tLocal3);
     Object_140B02020_2 tLocal5 = {};
-    sub_0000000140B058C0(pLocal2, &pLocal1->n1120, pLocal1->p1138, tLocal5.n00);
+    sub_0000000140B058C0(pLocal2, &pLocal1->missileStats, pLocal1->hMissileStatsIdx, tLocal5.n00);
     unsigned long long nLocal6 = 0;
-    for (; (void*)nLocal6 < ((void*)((D2DataTablesStrc*)pLocal1)->missileStats.size()); ++nLocal6)
+    for (; (void*)nLocal6 < ((void*)(pLocal1)->missileStats.size()); ++nLocal6)
     {
         sub_0000000140B04690(nArg1, pLocal2, aLocal4, sub_0000000140382210((unsigned long long)((void*)nLocal6)), 427, 1, 0, 8);
     }
-    sub_0000000140924FF0(nArg1, (void*)"misscode", &pLocal1->n188);
+    sub_0000000140924FF0(nArg1, (void*)"misscode", &pLocal1->tbl0188);
     return sub_00000001419DA690((Object_1419DDE00*)(&pLocal1->n2700), (void*)"Missiles", (Object_1419DA690*)aLocal4);
 }
 
@@ -324,14 +284,14 @@ static void sub_0000000140B04690(unsigned char nArg1, void* pArg2, void* pArg3, 
     if (nLocal3 < nArg7 || nLocal3 > nArg8)
     {
         int nLocal4 = 0;
-        while (((Object_140B04690_1*)pArg3)[nLocal4].n08 && ((Object_140B04690_1*)pArg3)[nLocal4].p10 != (void*)(long long)nArg5)
+        while (((Object_1419DA690*)pArg3)[nLocal4].n08 && ((Object_1419DA690*)pArg3)[nLocal4].p10 != (void*)(long long)nArg5)
         {
             ++nLocal4;
         }
         void* pLocal5 = (void*)"???";
-        if (((Object_140B04690_1*)pArg3)[nLocal4].n08)
+        if (((Object_1419DA690*)pArg3)[nLocal4].n08)
         {
-            pLocal5 = ((Object_140B04690_1*)pArg3)[nLocal4].p00;
+            pLocal5 = ((Object_1419DA690*)pArg3)[nLocal4].p00;
         }
         DebugTrace("Range error in entry %d in table '%s' field '%s'.  Value must be between %d and %d.", nArg4, pArg2, pLocal5, nArg7, nArg8);
         nLocal3 = (nLocal3 > nArg7 ? nLocal3 : nArg7) < nArg8 ? (nLocal3 > nArg7 ? nLocal3 : nArg7) : nArg8;
@@ -370,7 +330,7 @@ static void sub_0000000140B04690(unsigned char nArg1, void* pArg2, void* pArg3, 
 // 0x0000000140B058C0
 static void sub_0000000140B058C0(void* filename, void* pArg2, void* pArg3, unsigned char nArg4)
 {
-    Object_140B058C0 tLocal1;
+    Object_14093AD90 tLocal1;
     sub_000000014085FA60(&tLocal1);
     void* pLocal2 = pArg2;
     Object_140B058C0_1* pLocal3 = (Object_140B058C0_1*)sub_0000000140B07390(pLocal2);
@@ -380,10 +340,10 @@ static void sub_0000000140B058C0(void* filename, void* pArg2, void* pArg3, unsig
         void* pLocal5 = pLocal3;
         int index = (short)sub_0000000140B06A50(&nArg4, pLocal5);
         void* entryKey = sub_00000001419D95A0(pArg3, index, 0);
-        Object_140B058C0_2 tLocal8;
+        Object_14093AD90_2 tLocal8;
         sub_0000000140959AB0(&tLocal1, &tLocal8, &index);
         void* pLocal9 = sub_00000001409419E0(sub_0000000140937140(&tLocal8));
-        Object_140B058C0_3* pLocal10 = (Object_140B058C0_3*)sub_00000001409419B0(sub_0000000140937140(&tLocal8));
+        Object_14093AD90_3* pLocal10 = (Object_14093AD90_3*)sub_00000001409419B0(sub_0000000140937140(&tLocal8));
 #line 224 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnDTbls.h"
         BC_ASSERT_NAMED(pLocal10->n00, "inserted", "\"Detected duplicate entry\"\0filename\0index\0entryKey\0", "Detected duplicate entry", *(char const* const*)&filename, index, *(char const* const*)&entryKey);
         if (false)
@@ -396,7 +356,7 @@ static void sub_0000000140B058C0(void* filename, void* pArg2, void* pArg3, unsig
         }
     }
     sub_000000014085FAD0(&tLocal1);
-    void* numIndices = sub_00000001419D9910((Object_1419D9910*)pArg3);
+    void* numIndices = sub_00000001419D9910((Object_1419D8AB0*)pArg3);
     if (numIndices > (void*)0)
     {
         void* numEntries = sub_00000001403A9650(pArg2);

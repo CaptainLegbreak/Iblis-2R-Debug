@@ -1,4 +1,6 @@
 #pragma once
+#include "D2Common/Types.h"
+#include "D2Game/Types.h"
 // What the files of D2Game/Quests share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
@@ -34,10 +36,9 @@ struct Object_140A3EBC0;
 struct Object_140ADBD30;
 struct Object_140AE6180;
 struct Object_140B00AA0;
-struct Object_140B00C70;
 struct Object_140B00C70_1;
 struct Object_140C903A0;
-struct Object_140D9B790_1;
+struct D2GameStrc;
 struct Object_140D9CD70;
 struct Object_140D9CD70_2;
 struct Object_140D9DD40;
@@ -48,14 +49,10 @@ struct Object_140D9F480_1;
 struct Object_140D9F560;
 struct Object_140D9F8A0_1;
 struct Object_140DA07C0;
-struct Object_140DA0860;
 struct Object_140DA0930;
-struct Object_140DA0950;
-struct Object_140DA09B0;
-struct Object_140DA0AC0;
 struct Object_140DA0B80;
 struct Object_140DA0B80_1;
-struct Object_140DA0C40;
+struct D2CoordStrc;
 struct Object_140DA0C40_2;
 struct Object_140DA1D20;
 struct Object_140DA52F0;
@@ -63,8 +60,6 @@ struct Object_140E096C0;
 struct Object_140E09A10;
 struct Object_140E09D50;
 struct Object_140E0A1B0;
-struct Object_140E0A230;
-struct Object_140E0A2B0;
 struct Object_140E0A330;
 struct Object_140E0A500;
 struct Object_140E0A5E0;
@@ -80,16 +75,13 @@ struct Object_140E14D30;
 struct Object_140E16D80;
 struct Object_140E1CFE0_Arg2;
 struct Object_140E1D750;
-struct Object_140EA0810;
+struct D2ObjectParamStrc;
 struct Object_140EA1770;
 struct Object_140EA1820;
 struct Object_140EA1920;
 struct Object_140EA1A10;
 struct Object_140EA33B0;
-struct Object_140EA33B0_2;
 struct Object_140EA3550_2;
-struct Object_140EA3920_1;
-struct Object_140EA5B90;
 struct Object_140EA8060;
 struct Object_140EABE50_1;
 struct Object_140EAD110;
@@ -102,9 +94,7 @@ struct Object_140F11C10;
 struct Object_140F11CF0;
 struct Object_140F11F10;
 struct Object_140F13FD0;
-struct Object_140F13FD0_1;
 struct Object_140F141B0;
-struct Object_140F141B0_2;
 struct Object_140F16BC0;
 struct Object_140F17CF0;
 struct Object_140F17E20_1;
@@ -131,7 +121,6 @@ struct Object_140F37F70;
 struct Object_140F3A070;
 struct Quest;
 struct Unk_1401979B0_Cache;
-struct sub_0000000140DA0910_Object;
 
 // Quests.cpp
 bool sub_0000000140D9AFE0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4);   // 0x0000000140D9AFE0
@@ -139,7 +128,7 @@ int sub_0000000140D9B350(void* pArg1);   // 0x0000000140D9B350
 void* sub_0000000140D9B3D0(D2GameStrc* pArg1);   // 0x0000000140D9B3D0
 int QuestIsActive(Game* hGame, int eQuest);   // 0x0000000140D9B420
 void GAME_InitQuestManager(D2GameStrc* pArg1);   // 0x0000000140D9B510
-void GameFree_QuestControl(Object_140D9B790_1* pArg1);   // 0x0000000140D9B790
+void GameFree_QuestControl(D2GameStrc* pArg1);   // 0x0000000140D9B790
 void sub_0000000140D9B880(D2GameStrc* pArg1, void* pArg2);   // 0x0000000140D9B880
 void QUESTS_SetGoldenBirdSpawn(D2GameStrc* pArg1, void* pArg2);   // 0x0000000140D9B9B0
 void sub_0000000140D9BA50(void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140D9BA50
@@ -193,15 +182,15 @@ void sub_0000000140DA0410(UNIT* pArg1, int nArg2, unsigned char nArg3);   // 0x0
 void QUESTS_StatusCyclerEx(D2GameStrc* pArg1, UNIT* pArg2, unsigned char nArg3);   // 0x0000000140DA04C0
 void QUESTS_StateDebug(D2QuestDataStrc* pArg1, int nArg2, void* pArg3, int nArg4);   // 0x0000000140DA06A0
 void QUESTS_AddPlayerGUID(Object_140DA07C0* pArg1, int nArg2);   // 0x0000000140DA07C0
-int QUESTS_FastRemovePlayerGUID(Object_140DA0860* pArg1, int nArg2);   // 0x0000000140DA0860
-unsigned short sub_0000000140DA0910(sub_0000000140DA0910_Object* pObject);   // 0x0000000140DA0910
+int QUESTS_FastRemovePlayerGUID(Object_140DA07C0* pArg1, int nArg2);   // 0x0000000140DA0860
+unsigned short sub_0000000140DA0910(Object_140DA07C0* pObject);   // 0x0000000140DA0910
 void sub_0000000140DA0930(Object_140DA0930* pArg1);   // 0x0000000140DA0930
-int QUESTS_QuickCheckPlayerGUID(Object_140DA0950* pArg1, int nArg2);   // 0x0000000140DA0950
-void sub_0000000140DA09B0(D2GameStrc* pArg1, Object_140DA09B0* pArg2, int nArg3, unsigned int nArg4);   // 0x0000000140DA09B0
-int QUESTS_CheckPlayerGUID(Object_140DA0AC0* pArg1, int nArg2);   // 0x0000000140DA0AC0
+int QUESTS_QuickCheckPlayerGUID(Object_140DA07C0* pArg1, int nArg2);   // 0x0000000140DA0950
+void sub_0000000140DA09B0(D2GameStrc* pArg1, Object_140DA07C0* pArg2, int nArg3, unsigned int nArg4);   // 0x0000000140DA09B0
+int QUESTS_CheckPlayerGUID(Object_140D9F560* pArg1, int nArg2);   // 0x0000000140DA0AC0
 void QUESTS_QuickRemovePlayerGUID(D2QuestDataStrc* pQuest, D2QuestArgStrc* pQuestArg);   // 0x0000000140DA0B20
 void QUESTS_RemovePlayerGUID(Object_140DA0B80* pArg1, Object_140DA0B80_1* pArg2);   // 0x0000000140DA0B80
-void QUESTS_GetFreePosition(void* pArg1, void* pArg2, Object_140DA0C40* pArg3, unsigned int nArg4, int nArg5, Object_140DA0C40_2* pArg6, void*, int nArg8);   // 0x0000000140DA0C40
+void QUESTS_GetFreePosition(void* pArg1, void* pArg2, D2CoordStrc* pArg3, unsigned int nArg4, int nArg5, Object_140DA0C40_2* pArg6, void*, int nArg8);   // 0x0000000140DA0C40
 void QUESTS_RemoveItemFromRoom(void* pArg1, void* pArg2);   // 0x0000000140DA0F40
 void QUESTS_UpdatePlayerFlags(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140DA0FE0
 void* QUESTS_GetGlobalSeed(D2GameStrc* pArg1);   // 0x0000000140DA1040
@@ -237,7 +226,7 @@ bool ACT1Q2_ActiveFilterCallback(Object_140F16BC0* pArg1, short nArg2, void* pAr
 // a1q3.cpp
 int sub_0000000140F11250(Object_140F11250* pObjectParam);   // 0x0000000140F11250
 void sub_0000000140F121E0(void* pArg1, void* pArg2);   // 0x0000000140F121E0
-void sub_0000000140F141B0(Object_140F141B0* pArg1, Object_140F141B0_2* pArg2);   // 0x0000000140F141B0
+void sub_0000000140F141B0(Object_140F141B0* pArg1, Object_140D9DD40* pArg2);   // 0x0000000140F141B0
 void ACT1Q3_UnitIterate_SetPrimaryGoalDone(void* pArg1, UNIT* pArg2, void* pArg3);   // 0x0000000140F170D0
 unsigned char ACT1Q3_ActiveFilterCallback(Object_140F17CF0* pArg1, short nArg2, UNIT* pArg3, void* pArg4);   // 0x0000000140F17CF0
 void ACT1Q3_UnitIterate_CheckForMalus(void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140F17DB0
@@ -271,7 +260,7 @@ void ACT1Q4_SetInvisibleObjectGUID(D2GameStrc* pGame, D2QuestDataStrc* pQuestDat
 void sub_0000000140F13800(void* pArg1, void* pArg2);   // 0x0000000140F13800
 int sub_0000000140F13950(D2QuestDataStrc* pArg1);   // 0x0000000140F13950
 void ACT1Q4_OnCainGibbet(D2GameStrc* ptGame, UNIT* hGibbet);   // 0x0000000140F139A0
-void sub_0000000140F13FD0(Object_140F13FD0* pArg1, Object_140F13FD0_1* pArg2);   // 0x0000000140F13FD0
+void sub_0000000140F13FD0(Object_140F13FD0* pArg1, Object_140D9DDB0* pArg2);   // 0x0000000140F13FD0
 void ACT1Q4_SetMonolithOrder(D2QuestDataStrc* pQuestInfo);   // 0x0000000140F1A5F0
 bool ACT1Q4_ActiveFilterCallback(Object_140F1A7A0* pArg1, short nArg2, UNIT* pArg3, void* pArg4);   // 0x0000000140F1A7A0
 void ACT1Q4_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);   // 0x0000000140F1A950
@@ -297,8 +286,8 @@ void ACT2Q1_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pArg1, UNIT* pArg2, void*
 void ACT2Q2_UnitIterate_DetermineHoradricScrollDropCount(D2GameStrc* pArg1, UNIT* pArg2);   // 0x0000000140E9F7C0
 
 // a2q3.cpp
-int sub_0000000140EA0810(Object_140EA0810* pArg1);   // 0x0000000140EA0810
-void sub_0000000140EA3920(D2QuestDataStrc* pArg1, Object_140EA3920_1* pArg2);   // 0x0000000140EA3920
+int sub_0000000140EA0810(D2ObjectParamStrc* pArg1);   // 0x0000000140EA0810
+void sub_0000000140EA3920(D2QuestDataStrc* pArg1, Object_140D9DF40* pArg2);   // 0x0000000140EA3920
 void ACT2Q3_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);   // 0x0000000140EA7D50
 unsigned char ACT2Q3_ActiveFilterCallback(Object_140EA8060* pArg1, short nArg2, void* pArg3, void* pArg4);   // 0x0000000140EA8060
 
@@ -306,7 +295,7 @@ unsigned char ACT2Q3_ActiveFilterCallback(Object_140EA8060* pArg1, short nArg2, 
 int OBJECTS_OperateHorazonsJournal(D2QuestObjectArgStrc* pObjectParam);   // 0x0000000140EA1290
 void OBJECTS_InitializeArcanePortal(D2QuestObjectArgStrc* pObjectParam);   // 0x0000000140EA1450
 void sub_0000000140EA1A10(Object_140EA1A10* pArg1);   // 0x0000000140EA1A10
-void sub_0000000140EA33B0(Object_140EA33B0* pArg1, Object_140EA33B0_2* pArg2);   // 0x0000000140EA33B0
+void sub_0000000140EA33B0(Object_140EA33B0* pArg1, Object_140D9DEA0* pArg2);   // 0x0000000140EA33B0
 void sub_0000000140EA3550(D2QuestDataStrc* pArg1, Object_140EA3550_2* pArg2);   // 0x0000000140EA3550
 void sub_0000000140EA3700(D2QuestDataStrc* pArg1, UNIT* pArg2);   // 0x0000000140EA3700
 void sub_0000000140EA5FC0(D2GameStrc* pArg1);   // 0x0000000140EA5FC0
@@ -418,8 +407,8 @@ unsigned char ACT5Q4_ActiveFilterCallback(Object_140E14D30* pArg1, short nArg2, 
 // a5q5.cpp
 void sub_0000000140E096C0(Object_140E096C0* pArg1);   // 0x0000000140E096C0
 void sub_0000000140E0A1B0(Object_140E0A1B0* pArg1);   // 0x0000000140E0A1B0
-void sub_0000000140E0A230(Object_140E0A230* pArg1);   // 0x0000000140E0A230
-void sub_0000000140E0A2B0(Object_140E0A2B0* pArg1);   // 0x0000000140E0A2B0
+void sub_0000000140E0A230(Object_140E0A1B0* pArg1);   // 0x0000000140E0A230
+void sub_0000000140E0A2B0(Object_140E0A1B0* pArg1);   // 0x0000000140E0A2B0
 void* sub_0000000140E0BAA0(D2GameStrc* pArg1, short nArg2);   // 0x0000000140E0BAA0
 int sub_0000000140E0BE20(Object_140E0BE20* pArg1);   // 0x0000000140E0BE20
 int OBJECTS_OperateFrozenAnya(D2QuestObjectArgStrc* pObjectParam);   // 0x0000000140E0BFA0
@@ -548,7 +537,7 @@ void sub_0000000140AF2320(void*, unsigned char);   // 0x0000000140AF2320
 void* sub_0000000140B009F0();   // 0x0000000140B009F0
 void sub_0000000140B00A30(Unk_1401979B0_Cache*);   // 0x0000000140B00A30
 void sub_0000000140B00AA0(Object_140B00AA0*, unsigned short, int);   // 0x0000000140B00AA0
-void sub_0000000140B00C70(Object_140B00C70*, Object_140B00C70_1*);   // 0x0000000140B00C70
+void sub_0000000140B00C70(Object_140B00AA0*, Object_140B00C70_1*);   // 0x0000000140B00C70
 void sub_0000000140B2B330(void*, unsigned short);   // 0x0000000140B2B330
 int WaypointRecordConvertLevelId(unsigned char, int, void*);   // 0x0000000140B2B620
 void* sub_0000000140B3BAC0(void*, void*);   // 0x0000000140B3BAC0
@@ -704,7 +693,7 @@ void sub_0000000140EA3DD0(void*);   // 0x0000000140EA3DD0
 int ACT2Q1_UnitIterate_StatusCyclerEx(void*, void*, void*);   // 0x0000000140EA4600
 int sub_0000000140EA5AA0(void*, void*);   // 0x0000000140EA5AA0
 int sub_0000000140EA5B40(void*, void*, void*);   // 0x0000000140EA5B40
-bool sub_0000000140EA5B90(Object_140EA5B90*, void*, unsigned char*);   // 0x0000000140EA5B90
+bool sub_0000000140EA5B90(Object_140D9F560*, void*, unsigned char*);   // 0x0000000140EA5B90
 int ACT2Q3_UnitIterate_SetRewardPending(D2GameStrc*, UNIT*, void*);   // 0x0000000140EA8830
 unsigned char ACT2Q3_Timer_StatusCycler(void*, void*);   // 0x0000000140EA8930
 int ACT2Q3_UnitIterate_AttachCompletionSound(void*, void*, void*);   // 0x0000000140EA89A0

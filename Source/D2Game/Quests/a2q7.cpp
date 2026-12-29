@@ -5,6 +5,7 @@
 #include "D2R/Quest.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/QuestsPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct Object_140EADC70;
@@ -12,7 +13,7 @@ struct Object_140EADC70_1;
 struct Object_140EADC70_2;
 struct Object_140EADD00;
 struct Object_140EADD00_1;
-struct Object_140EADDB0;
+struct Object_140D9F560;
 struct Object_140EADDB0_1;
 
 
@@ -47,11 +48,6 @@ struct Object_140EADD00_1
     char _unk0x00[0x270];
     void* ap270[1];                         // 0x270
 };
-struct Object_140EADDB0
-{
-    char _unk0x00[0x8];
-    D2GameStrc* p08;                        // 0x08
-};
 struct Object_140EADDB0_1
 {
     void* p00;                              // 0x00
@@ -63,11 +59,9 @@ struct Object_140EADDB0_1
 };
 
 
-
-
 static void ACT2Q7_Callback02_NpcDeactivate(void* pArg1, Object_140EADC70* pArg2);
 void ACT2Q7_Callback11_ScrollMessage(Object_140EADD00_1* pArg1, Object_140EADD00* pArg2);
-void ACT2Q7_Callback00_NpcActivate(Object_140EADDB0* pArg1, Object_140EADDB0_1* pArg2);
+void ACT2Q7_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140EADDB0_1* pArg2);
 
 
 // 0x0000000140EADC70
@@ -104,9 +98,9 @@ void ACT2Q7_Callback11_ScrollMessage(Object_140EADD00_1* pArg1, Object_140EADD00
 }
 
 // 0x0000000140EADDB0
-void ACT2Q7_Callback00_NpcActivate(Object_140EADDB0* pArg1, Object_140EADDB0_1* pArg2)
+void ACT2Q7_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140EADDB0_1* pArg2)
 {
-    Object_140EADDB0* pLocal1 = pArg1;
+    Object_140D9F560* pLocal1 = pArg1;
     short nLocal2 = UnitGetClassEx(pArg2->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q7.cpp", 81);
     if (nLocal2 == 377)
     {
@@ -118,31 +112,31 @@ void ACT2Q7_Callback00_NpcActivate(Object_140EADDB0* pArg1, Object_140EADDB0_1* 
             {
                 int nLocal5 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2->p18)), 3) + 2;
                 void* pLocal6 = pArg2->p28;
-                QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pLocal6, nLocal2, nLocal5);
+                QUESTS_InitScrollTextChain(pLocal1, pLocal6, nLocal2, nLocal5);
                 return;
             }
             else
             {
-                D2QuestDataStrc* pLocal7 = QUESTS_GetQuestData(pLocal1->p08, 8);
+                D2QuestDataStrc* pLocal7 = QUESTS_GetQuestData(((D2GameStrc *)pLocal1->p08), 8);
                 if (pLocal7 && !pLocal7->bNotIntro)
                 {
                     int nLocal8 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2->p18)), 3) + 2;
                     void* pLocal9 = pArg2->p28;
-                    QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pLocal9, nLocal2, nLocal8);
+                    QUESTS_InitScrollTextChain(pLocal1, pLocal9, nLocal2, nLocal8);
                     return;
                 }
                 if (!sub_00000001409A5180(pLocal3, 30, 13))
                 {
                     int nLocal10 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2->p18)), 2);
                     void* pLocal11 = pArg2->p28;
-                    QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pLocal11, nLocal2, nLocal10);
+                    QUESTS_InitScrollTextChain(pLocal1, pLocal11, nLocal2, nLocal10);
                     return;
                 }
             }
         }
         int nLocal12 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2->p18)), 3) + 2;
         void* pLocal13 = pArg2->p28;
-        QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pLocal13, nLocal2, nLocal12);
+        QUESTS_InitScrollTextChain(pLocal1, pLocal13, nLocal2, nLocal12);
     }
 }
 

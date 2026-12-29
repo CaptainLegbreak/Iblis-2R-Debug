@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include "bc/assert.h"
 #include "D2Common/DataTblsPrivate.h"
+#include "D2Common/Types.h"
 
 
 struct D2InventoryStrc;
@@ -14,8 +15,7 @@ struct Interface_140B534A0;
 struct Interface_140B534A0_1;
 struct Object_1409F4B40;
 struct Object_140B52FB0;
-struct Object_140B53100;
-struct Object_140B53100_1;
+struct Object_140B537C0;
 struct Object_140B53280;
 struct Object_140B53280_2;
 struct Object_140B53280_3;
@@ -23,10 +23,7 @@ struct Object_140B53280_4;
 struct Object_140B53280_5;
 struct Object_140B534A0;
 struct Object_140B53680;
-struct Object_140B53680_1;
 struct Object_140B53680_2;
-struct Object_140B53680_3;
-struct Object_140B537C0;
 struct Object_1419A8F70_1;
 struct Temp;
 struct sub_00000001419A91C0_Object;
@@ -58,21 +55,13 @@ struct Interface_140B534A0_1
     virtual void vf3();
     virtual void vf4(void*);
 };
-struct Object_140B52FB0
-{
-    char _unk0x00[0xC];
-    int n0C;                            // 0x0C
-};
-struct Object_140B53100
+struct Object_140B537C0
 {
     char _unk0x00[0x8];
-    unsigned int n08;                       // 0x08
-    int n0C;                                // 0x0C
-    unsigned char an10[1];                  // 0x10
-};
-struct Object_140B53100_1
-{
-    char _unk0x00[0x810];
+    long long a08[1];                       // 0x08
+    char _unk0x10[0x7F8];
+    unsigned char n808;                     // 0x808
+    char _unk0x809[0x7];
     unsigned int n810;                      // 0x810
     int n814;                               // 0x814
 };
@@ -109,31 +98,15 @@ struct Object_140B53680
 {
     char n00;                           // 0x00
 };
-struct Object_140B53680_1
-{
-    char _unk0x00[0x8];
-    long long a08[1];
-};
 struct Object_140B53680_2
 {
     int n00;                            // 0x00
     unsigned char n04;                  // 0x04
 };
-struct Object_140B53680_3
-{
-    char _unk0x00[0xA0];
-    unsigned char nA0;                  // 0xA0
-};
-struct Object_140B537C0
-{
-    char _unk0x00[0x808];
-    unsigned char n808;                 // 0x808
-};
 struct Temp
 {
     void* p;                                // 0x00
 };
-
 
 
 unsigned int sub_0000000140A5F730(char (&)[8]);   // 0x0000000140A5F730
@@ -167,15 +140,15 @@ void sub_0000000140B52FB0(unsigned char nArg1, void* pArg2, int nArg3)
 // 0x0000000140B53100
 int sub_0000000140B53100(unsigned char nArg1, void* pArg2, unsigned int* pArg3, int* pArg4, unsigned int* pArg5)
 {
-    Object_140B53100* pLocal1 = (Object_140B53100*)DATATBLS_GetAnimDataRecordFromPath(nArg1, pArg2);
+    Object_140B52FB0* pLocal1 = (Object_140B52FB0*)DATATBLS_GetAnimDataRecordFromPath(nArg1, pArg2);
     if (pLocal1)
     {
-        *pArg3 = pLocal1->n08;
+        *pArg3 = (*(unsigned int*)&pLocal1->n08);
         *pArg4 = pLocal1->n0C;
         unsigned int nLocal2 = 0;
-        for (; nLocal2 < pLocal1->n08 && nLocal2 < 144; ++nLocal2)
+        for (; nLocal2 < (*(unsigned int*)&pLocal1->n08) && nLocal2 < 144; ++nLocal2)
         {
-            if (pLocal1->an10[(unsigned long long)nLocal2])
+            if (pLocal1->a10[(unsigned long long)nLocal2])
                 break;
         }
         *pArg5 = nLocal2;
@@ -185,7 +158,7 @@ int sub_0000000140B53100(unsigned char nArg1, void* pArg2, unsigned int* pArg3, 
     {
         void* pLocal3 = bcIsStrNullOrEmpty((char*)pArg2) ? (void*)"?\??" : pArg2;
         LogWrite((char const*)"AnimTbls", 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\AnimTbls.cpp", 397, (char const*)"Failed to retrieve animation file '%s'.", pLocal3);
-        Object_140B53100_1* pLocal4 = (Object_140B53100_1*)sub_0000000140924F80(nArg1);
+        Object_140B537C0* pLocal4 = (Object_140B537C0*)sub_0000000140924F80(nArg1);
         *pArg3 = pLocal4->n810;
         *pArg4 = pLocal4->n814;
         *pArg5 = *pArg3;
@@ -282,18 +255,18 @@ static void* DATATBLS_GetAnimDataRecordFromPath(unsigned char nArg1, void* pArg2
         }
         ++nLocal1;
     }
-    Object_140B53680_1* pLocal2 = (Object_140B53680_1*)sub_0000000140924F80(nArg1);
+    Object_140B537C0* pLocal2 = (Object_140B537C0*)sub_0000000140924F80(nArg1);
     int nLocal3 = DATATBLS_HashAnimDataName((unsigned char*)(&((char*)pArg2)[0]));
     Object_140B53680_2* pLocal4 = (Object_140B53680_2*)pLocal2->a08[nLocal3];
     int nLocal5 = pLocal4->n00;
-    Object_140B53680_3* pLocal6 = (Object_140B53680_3*)(&pLocal4->n04);
+    Object_140B52FB0* pLocal6 = (Object_140B52FB0*)(&pLocal4->n04);
     while (nLocal5 > 0)
     {
         if (DATATBLS_AreAnimDataNamesEqual((int*)(&((char*)pArg2)[0]), (int*)(&((char*)pLocal6)[0])))
         {
             return pLocal6;
         }
-        pLocal6 = (Object_140B53680_3*)(&pLocal6->nA0);
+        pLocal6 = (Object_140B52FB0*)(&pLocal6->nA0);
         --nLocal5;
     }
     return 0;

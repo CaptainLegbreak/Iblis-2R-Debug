@@ -6,6 +6,7 @@
 #include "D2R/Game.h"
 #include "D2R/Records.h"
 #include "D2Game/QuestsPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct D2Act3Quest4StateStrc;
@@ -16,7 +17,7 @@ struct Object_140E1D750;
 struct Object_140F33A30;
 struct Object_140F33B70;
 struct Object_140F33B70_1;
-struct Object_140F39BA0;
+struct Object_140D9F560;
 struct Object_140F39BA0_1;
 struct Object_140F39EF0;
 struct Object_140F39EF0_1;
@@ -81,11 +82,6 @@ struct Object_140F33A30
     char _unk0x08[0x4];
     unsigned char n0C;                      // 0x0C
 };
-struct Object_140F33B70
-{
-    char _unk0x00[0x20];
-    unsigned char n20;                  // 0x20
-};
 struct Object_140F33B70_1
 {
     char _unk0x00[0x1];
@@ -93,11 +89,6 @@ struct Object_140F33B70_1
     unsigned char n02;                  // 0x02
     char _unk0x03[0x1];
     int n04;                            // 0x04
-};
-struct Object_140F39BA0
-{
-    char _unk0x00[0x20];
-    unsigned char n20;                      // 0x20
 };
 struct Object_140F39BA0_1
 {
@@ -217,7 +208,7 @@ extern const D2NoValueStrc g_0000000145D80283;   // 0x0000000145D80283
 
 void QUESTS_UnitIterate(D2QuestDataStrc* pArg1, int nArg2, UNIT* pArg3, int (*pfnIterate)(D2GameStrc*, UNIT*, void*), bool bArg5);   // 0x0000000140DA0340
 
-void ACT3Q4_Callback00_NpcActivate(Object_140F39BA0* pArg1, Object_140F39BA0_1* pArg2);
+void ACT3Q4_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140F39BA0_1* pArg2);
 int ACT3Q4_Callback03_ChangedLevel(void* pArg1, D2QuestArgStrc* pArg2);
 static void ACT3Q4_Callback02_NpcDeactivate(D2QuestDataStrc* pArg1, Object_140F39EF0* pArg2);
 static int ACT3Q4_UpdatePartyQuestState(void* pArg1, void* pArg2, void* pArg3);
@@ -258,9 +249,9 @@ void ACT3Q4_CheckGoldenBirdBoss(Object_140F33B70* pArg1, void* pArg2)
 }
 
 // 0x0000000140F39BA0
-void ACT3Q4_Callback00_NpcActivate(Object_140F39BA0* pArg1, Object_140F39BA0_1* pArg2)
+void ACT3Q4_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140F39BA0_1* pArg2)
 {
-    Object_140F39BA0* pLocal1 = pArg1;
+    Object_140D9F560* pLocal1 = pArg1;
     void* pLocal2 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArg2->p00, pArg2->p18);
     int nLocal3 = sub_00000001409A5180(pLocal2, 20, 0);
     short nLocal4 = UnitGetClassEx(pArg2->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q4.cpp", 184);
@@ -454,7 +445,7 @@ void ACT3Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
     void* hQuestRecord = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArgs->ptGame, pArgs->hPlayer);
     if (sub_00000001409A5180(hQuestRecord, 20, 0) == 1)
         return;
-    D2Act3Quest4StateStrc* pState = (D2Act3Quest4StateStrc*)(char*)&pQuest->tState;
+    D2Act3Quest4StateStrc* pState = (D2Act3Quest4StateStrc*)&pQuest->tState;
     if (nNpcId == 245)
     {
         if (nMessage == 527)
@@ -698,7 +689,7 @@ void ACT3Q4_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData, D2QuestArg
         }
     }
     D2QuestDataStrc* pQuest = pQuestData;
-    D2Act3Quest4StateStrc* pState = (D2Act3Quest4StateStrc*)(char*)&pQuest->tState;
+    D2Act3Quest4StateStrc* pState = (D2Act3Quest4StateStrc*)&pQuest->tState;
     bool bBird = false;
     bool bFigurine = false;
     if (((void*(*)(void*, void*, int))sub_0000000140C08760)(pArgs->ptGame, pArgs->hPlayer, ' 43j'))

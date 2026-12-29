@@ -73,11 +73,13 @@ struct D2AiControlStrc
 {
     int n00;                                // 0x00
     void* pfnAi;                            // 0x08
-    int _unk0x10;
+    int n10;                                // 0x10
     int nSpecialState;                      // 0x14
     int _unk0x18;
     bool bTakingPending;                    // 0x1C
-    char _unk0x1D[0x1B];
+    char _unk0x1D[0x3];
+    unsigned char n20;                      // 0x20
+    char _unk0x21[0x17];
     unsigned short n38;                     // 0x38
     int nLinkedUnitId;                      // 0x3C
     int nLinkedUnitType;                    // 0x40
@@ -420,7 +422,8 @@ struct D2MonsterRegionStrc
     int n2FC;                               // 0x2FC
     int n300;                               // 0x300
     float f304;                             // 0x304
-    char _unk0x308[0x8];
+    float f308;                             // 0x308
+    char _unk0x30C[0x4];
     unsigned char n310;                     // 0x310
     char _unk0x311[0x6D7];
     int n9E8;                               // 0x9E8

@@ -7,6 +7,7 @@
 #include "D2R/Game.h"
 #include "bc/assert.h"
 #include "D2Game/QuestsPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct D2Act3Quest5StateStrc;
@@ -21,7 +22,7 @@ struct Object_140DA52F0;
 struct Object_140F31B10;
 struct Object_140F31B10_1;
 struct Object_140F33F70;
-struct Object_140F3BC10;
+struct Object_140D9F560;
 struct Object_140F3BC10_1;
 struct Object_140F3BDB0;
 struct Object_140F3BDB0_1;
@@ -140,17 +141,6 @@ struct Object_140F33F70
     int n30;                                // 0x30
     int n34;                                // 0x34
 };
-struct Object_140F3BC10
-{
-    char _unk0x00[0x11];
-    unsigned char n11;                      // 0x11
-    char _unk0x12[0x2];
-    unsigned char n14;                      // 0x14
-    char _unk0x15[0x17];
-    unsigned char n2C;                      // 0x2C
-    char _unk0x2D[0x2C3];
-    int n2F0;                               // 0x2F0
-};
 struct Object_140F3BC10_1
 {
     void* p00;                              // 0x00
@@ -254,7 +244,7 @@ extern int g_00000001499EEED0[];   // 0x00000001499EEED0
 
 void QUESTS_UnitIterate(D2QuestDataStrc* pArg1, int nArg2, UNIT* pArg3, int (*pfnIterate)(D2GameStrc*, UNIT*, void*), bool bArg5);   // 0x0000000140DA0340
 
-void ACT3Q5_Callback00_NpcActivate(Object_140F3BC10* pArg1, Object_140F3BC10_1* pArg2);
+void ACT3Q5_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140F3BC10_1* pArg2);
 static void* ACT3Q5_Callback02_NpcDeactivate(D2QuestDataStrc* pArg1, Object_140F3BDB0* pArg2);
 void ACT3Q5_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg2);
 void ACT3Q5_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140F3C060* pArg2);
@@ -287,7 +277,7 @@ int ACT3Q5_OperateCompellingOrb(D2QuestObjectArgStrc* pObjectParam)
         return 0;
     tGuard.Dismiss();
     D2QuestDataStrc* pQuest = QUESTS_GetQuestData(pObjectParam->ptGame, 19);
-    D2Act3Quest5StateStrc* pState = (D2Act3Quest5StateStrc*)(char*)&pQuest->tState;
+    D2Act3Quest5StateStrc* pState = (D2Act3Quest5StateStrc*)&pQuest->tState;
     if (++pState->nHits < 2)
         return 1;
     ((void(*)(void*, void*, int, D2ItemMatchStrc))QUESTS_DeleteItem)(pObjectParam->ptGame, pObjectParam->hPlayer, ' yeq', g_0000000145D80283);
@@ -383,9 +373,9 @@ void sub_0000000140F33F70(D2GameStrc* pArg1, UNIT* pArg2)
 }
 
 // 0x0000000140F3BC10
-void ACT3Q5_Callback00_NpcActivate(Object_140F3BC10* pArg1, Object_140F3BC10_1* pArg2)
+void ACT3Q5_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140F3BC10_1* pArg2)
 {
-    Object_140F3BC10* pLocal1 = pArg1;
+    Object_140D9F560* pLocal1 = pArg1;
     void* pLocal2 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArg2->p00, pArg2->p18);
     int nLocal3 = sub_00000001409A5180(pLocal2, 21, 0);
     int nLocal4 = sub_00000001409A5180(pLocal2, 21, 13);

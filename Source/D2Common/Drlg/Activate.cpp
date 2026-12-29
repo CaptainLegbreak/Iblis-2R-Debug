@@ -5,6 +5,8 @@
 #include <cstdlib>
 #include "D2HaltAssert.h"
 #include "D2Common/DrlgPrivate.h"
+#include "D2R/Drlg.h"
+#include "D2Common/Types.h"
 
 
 struct D2Record14143B310Strc;
@@ -15,15 +17,11 @@ struct Object_1409ACE90;
 struct Object_1409ACE90_1;
 struct Object_1409AD030;
 struct Object_1409AD080_2;
-struct Object_1409AD350;
+struct DRLG;
 struct Object_1409AD350_1;
-struct Object_1409AD7F0_1;
-struct Object_1409AD9E0_2;
 struct Object_1409AD9E0_3;
 struct Object_1409AD9E0_4;
-struct Object_1409AD9E0_5;
-struct Object_1409ADF60;
-struct Object_1409AE190;
+struct DRLG_ROOM;
 
 
 typedef void (*Fn_1409ADBD0)(bool, void*);
@@ -32,10 +30,6 @@ struct D2Record14143B310Strc
 {
     unsigned char pad0x00[0x78];        // 0x00
     unsigned char nField;               // 0x78
-};
-struct Object_1409AC930
-{
-    void* _unk0x00[2];
 };
 struct Object_1409ACD20
 {
@@ -62,13 +56,6 @@ struct Object_1409AD030
     char _unk0x00[0x58];
     int n58;                                // 0x58
 };
-struct Object_1409AD080_2
-{
-    char _unk0x00[0x50];
-    Object_1409AD080_2* p50;                // 0x50
-    char _unk0x58[0x20];
-    unsigned char n78;                      // 0x78
-};
 struct Object_1409AD350_1
 {
     char _unk0x00[0x40];
@@ -79,43 +66,14 @@ struct Object_1409AD350_1
     Object_1409AD350_1* p1B8;               // 0x1B8
     char _unk0x1C0[0x8];
 };
-struct Object_1409AD350
-{
-    char _unk0x00[0x130];
-    Object_1409AD350_1 at130[1];            // 0x130
-};
-struct Object_1409AD7F0_1
-{
-    char _unk0x00[0xC];
-    int n0C;                                // 0x0C
-    char _unk0x10[0x114];
-    unsigned char n124;                     // 0x124
-};
 struct Object_1409AD9E0_3
 {
     void* _unk0x00[57];
 };
-struct Object_1409AD9E0_2
-{
-    char _unk0x00[0x130];
-    Object_1409AD9E0_3 a130[1];
-};
 struct Object_1409AD9E0_4
 {
     char _unk0x00[0x1B8];
-    Object_1409AD9E0_5* p1B8;           // 0x1B8
-};
-struct Object_1409AD9E0_5
-{
-    char _unk0x00[0x40];
-    void* p40;                          // 0x40
-};
-struct Object_1409ADF60
-{
-    char _unk0x00[0x28];
-    unsigned short an28[1];                 // 0x28
-    char _unk0x2A[0x4E];
-    unsigned char n78;                      // 0x78
+    DRLG_ROOM* p1B8;           // 0x1B8
 };
 
 extern char g_0000000145CCB570[];   // 0x0000000145CCB570
@@ -127,7 +85,6 @@ extern int g_0000000149E90FC8;   // 0x0000000149E90FC8
 extern int g_0000000149E90FCC;   // 0x0000000149E90FCC
 extern int g_0000000149E90FD0;   // 0x0000000149E90FD0
 extern int g_0000000149E90FD4;   // 0x0000000149E90FD4
-
 
 
 static void sub_00000001409AD530(unsigned char nArg1, DRLG_ROOM* pArg2);
@@ -257,12 +214,12 @@ void sub_00000001409ACE90(unsigned char nArg1, void* pArg2, int nArg3, int nArg4
     Object_1409ACE90* pLocal3 = pArg6;
     if (pLocal3 && pLocal3->p98->n1F8 != nArg3)
         pLocal3 = nullptr;
-    Object_1409AE190* ptRoom = (Object_1409AE190*)sub_00000001409A70A0(nArg1, nArg4, nArg5, ptDrlg, (Object_1409A70A0*)pLocal3, (DRLG_LEVEL*)ptDrlgLevel);
+    DRLG_ROOM* ptRoom = (DRLG_ROOM*)sub_00000001409A70A0(nArg1, nArg4, nArg5, ptDrlg, (Object_1409A70A0*)pLocal3, (DRLG_LEVEL*)ptDrlgLevel);
 #line 529 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Activate.cpp"
     D2_HALT_ASSERT(ptRoom);
     if (!ptRoom)
         return;
-    sub_00000001409AE190(nArg1, (DRLG_ROOM*)ptRoom, 1);
+    sub_00000001409AE190(nArg1, ptRoom, 1);
 }
 
 // 0x00000001409AD030
@@ -340,13 +297,13 @@ void* sub_00000001409AD230(DRLG* pArg1, DRLG_ROOM* pArg2)
 }
 
 // 0x00000001409AD350
-void sub_00000001409AD350(Object_1409AD350* pArg1)
+void sub_00000001409AD350(DRLG* pArg1)
 {
     for (unsigned int nLocal1 = 0; nLocal1 < 4; ++nLocal1)
     {
-        pArg1->at130[(unsigned long long)nLocal1].p40 = &pArg1->at130[(unsigned long long)nLocal1];
-        pArg1->at130[(unsigned long long)nLocal1].p1B8 = &pArg1->at130[(unsigned long long)nLocal1];
-        pArg1->at130[(unsigned long long)nLocal1].n78 = (unsigned char)nLocal1;
+        ((Object_1409AD350_1*)pArg1->at130)[(unsigned long long)nLocal1].p40 = &((Object_1409AD350_1*)pArg1->at130)[(unsigned long long)nLocal1];
+        ((Object_1409AD350_1*)pArg1->at130)[(unsigned long long)nLocal1].p1B8 = &((Object_1409AD350_1*)pArg1->at130)[(unsigned long long)nLocal1];
+        ((Object_1409AD350_1*)pArg1->at130)[(unsigned long long)nLocal1].n78 = (unsigned char)nLocal1;
     }
 }
 
@@ -426,7 +383,7 @@ static void sub_00000001409AD7F0(unsigned char nArg1, DRLG_ROOM* pArg2)
 {
 #line 70 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Activate.cpp"
     D2_HALT_ASSERT_TEXT(!(pArg2->dwFlags & 0x100000), "(ptRoom->dwFlags & DRLG_ROOM_TILED_MASK) == 0");
-    Object_1409AD7F0_1* pLocal1 = (*(Object_1409AD7F0_1 **)&pArg2->ptDrlgLevel->ptDrlg);
+    DRLG* pLocal1 = (*(DRLG **)&pArg2->ptDrlgLevel->ptDrlg);
     if (sub_00000001409AF010((unsigned char*)&pArg2->ptVisibleRooms))
         sub_0000000140A2BA70(nArg1, pArg2);
     sub_0000000140B6ED10(nArg1, pArg2);
@@ -462,11 +419,11 @@ static void sub_00000001409AD9E0(DRLG_ROOM* ptRoom, unsigned char nArg2)
     sub_00000001409AD910(ptRoom);
     if (nArg2 < 4)
     {
-        Object_1409AD9E0_4* pLocal1 = (Object_1409AD9E0_4*)(&((Object_1409AD9E0_2*)ptRoom->ptDrlgLevel->ptDrlg)->a130[nArg2]);
+        Object_1409AD9E0_4* pLocal1 = (Object_1409AD9E0_4*)(&((Object_1409AD9E0_3*)((DRLG*)ptRoom->ptDrlgLevel->ptDrlg)->at130)[nArg2]);
         (*(void **)&ptRoom->p40) = pLocal1;
         (*(void **)&ptRoom->p1B8) = pLocal1->p1B8;
-        pLocal1->p1B8->p40 = ptRoom;
-        pLocal1->p1B8 = (Object_1409AD9E0_5*)ptRoom;
+        (*(void **)&pLocal1->p1B8->p40) = ptRoom;
+        pLocal1->p1B8 = ptRoom;
         ptRoom->bZoneCurr = nArg2;
     }
 }
@@ -553,17 +510,17 @@ static void sub_00000001409ADEA0(unsigned char nArg1, DRLG_ROOM* ptRoom, unsigne
 // 0x00000001409ADF60
 static void sub_00000001409ADF60(void* pArg1)
 {
-    (void)(((Object_1409ADF60*)pArg1)->n78 >= 0 || (_wassert((wchar_t const*)L"ptRoom->bZoneCurr >= 0", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Activate.cpp", 353), 0));
-    if (((Object_1409ADF60*)pArg1)->n78 < 4 && ((Object_1409ADF60*)pArg1)->an28[(unsigned long long)(unsigned int)((Object_1409ADF60*)pArg1)->n78])
+    (void)(((DRLG_ROOM*)pArg1)->bZoneCurr >= 0 || (_wassert((wchar_t const*)L"ptRoom->bZoneCurr >= 0", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Activate.cpp", 353), 0));
+    if (((DRLG_ROOM*)pArg1)->bZoneCurr < 4 && ((DRLG_ROOM*)pArg1)->an28[(unsigned long long)(unsigned int)((DRLG_ROOM*)pArg1)->bZoneCurr])
         return;
     unsigned char nLocal1 = 0;
     for (; nLocal1 < 4; ++nLocal1)
     {
-        if (((Object_1409ADF60*)pArg1)->an28[(unsigned long long)(unsigned int)nLocal1])
+        if (((DRLG_ROOM*)pArg1)->an28[(unsigned long long)(unsigned int)nLocal1])
             break;
     }
     sub_00000001409AD9E0((DRLG_ROOM*)pArg1, nLocal1);
-    ((Object_1409ADF60*)pArg1)->n78 = nLocal1;
+    ((DRLG_ROOM*)pArg1)->bZoneCurr = nLocal1;
 }
 
 // 0x00000001409AE020

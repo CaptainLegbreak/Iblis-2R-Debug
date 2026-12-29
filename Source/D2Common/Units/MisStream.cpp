@@ -5,6 +5,7 @@
 #include <new>
 #include "bc/assert.h"
 #include "D2Common/UnitsPrivate.h"
+#include "D2Common/Types.h"
 
 
 struct D2DynamicPathStrc;
@@ -37,14 +38,6 @@ struct Object_140B19D50
     Object_140B19D50_1 a00[1];
     Object_140B19D50_2 a04[1];
 };
-struct Object_140B19D50_3
-{
-    int n00;                            // 0x00
-};
-
-
-
-
 
 
 // 0x0000000140B19D50

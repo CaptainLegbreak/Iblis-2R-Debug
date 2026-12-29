@@ -7,6 +7,7 @@
 #include "D2Common/CmnRand.h"
 #include "D2Common/MonstersPrivate.h"
 #include "D2R/TableRows.h"
+#include "D2Common/Types.h"
 
 
 struct D2DynamicPathStrc;
@@ -20,7 +21,7 @@ struct Object_140ADC300_2;
 struct Object_140ADC300_3;
 struct Object_140ADCE90;
 struct Object_140ADCE90_1;
-struct Object_140ADCFD0;
+struct Object_1409FF7D0;
 struct Object_140ADD320_1;
 struct Object_140ADD870;
 struct Object_140ADD940;
@@ -64,11 +65,6 @@ struct Object_140ADCE90
 struct Object_140ADCE90_1
 {
     int n00;                            // 0x00
-};
-struct Object_140ADCFD0
-{
-    char _unk0x00[0xC];
-    int n0C;                                // 0x0C
 };
 struct Object_140ADD320_1
 {
@@ -605,7 +601,7 @@ unsigned int MonsterIsHireable(UNIT* pArg1)
     else
         nLocal2 = 0;
     unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_140ADCFD0* pLocal4 = (Object_140ADCFD0*)sub_0000000140A8CDB0(nLocal3, nLocal2, nLocal1);
+    Object_1409FF7D0* pLocal4 = (Object_1409FF7D0*)sub_0000000140A8CDB0(nLocal3, nLocal2, nLocal1);
     if (pLocal4)
         return pLocal4->n0C;
     return 0;

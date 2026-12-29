@@ -1,4 +1,5 @@
 #pragma once
+#include "D2Common/Types.h"
 // What the files of D2Common/Chronicle share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
@@ -15,7 +16,7 @@ struct D2ItemsTxt;
 struct D2Record1414811A0Strc;
 struct Object_140B2F590;
 struct Object_140B2FAB0;
-struct Object_140B2FAB0_2;
+struct Object_140B2EC70;
 struct Object_140B30040;
 struct Object_140B31070;
 struct Object_140B31140;
@@ -34,15 +35,9 @@ struct Object_140B32440_1;
 struct Object_140B32FD0;
 struct Object_140B33AC0;
 struct Object_140B34230;
-struct Object_140B342A0;
 struct Object_140B34580;
 struct Object_140B34820;
-struct Object_140B34820_1;
-struct Object_140B35B00;
 struct Object_140B35B00_1;
-struct Object_140B36BA0;
-struct Object_140B36BA0_1;
-struct Object_140B382C0_1;
 struct Object_1419F3AF0;
 struct Object_1419F3B90;
 struct Object_1419F3BD0;
@@ -52,7 +47,7 @@ void* sub_0000000140B2F0F0(void* pArg1, UNIT* pArg2);   // 0x0000000140B2F0F0
 float sub_0000000140B2F1E0(void* pArg1, unsigned char nArg2);   // 0x0000000140B2F1E0
 bool sub_0000000140B2F520(void* pArg1, void* pArg2);   // 0x0000000140B2F520
 void* sub_0000000140B2F590(void* pArg1, Object_140B2F590* pArg2, void* pArg3);   // 0x0000000140B2F590
-bool SerializeToStream(Object_140B2FAB0_2* pArg1, Object_140B2FAB0* pArg2, void* pArg3);   // 0x0000000140B2FAB0
+bool SerializeToStream(Object_140B2EC70* pArg1, Object_140B2FAB0* pArg2, void* pArg3);   // 0x0000000140B2FAB0
 bool sub_0000000140B2FF50(unsigned char nArg1);   // 0x0000000140B2FF50
 void sub_0000000140B2FF80();   // 0x0000000140B2FF80
 void sub_0000000140B2FFC0();   // 0x0000000140B2FFC0
@@ -90,13 +85,13 @@ bool sub_0000000140B33A70(void* pArg1);   // 0x0000000140B33A70
 void* sub_0000000140B33AC0(Object_140B33AC0* pArg1, void* pArg2, void* pArg3);   // 0x0000000140B33AC0
 unsigned short sub_0000000140B33E50(unsigned char nArg1);   // 0x0000000140B33E50
 void* sub_0000000140B34230(Object_140B34230* pArg1, void* pArg2);   // 0x0000000140B34230
-void* sub_0000000140B342A0(Object_140B342A0* pArg1, void* pArg2);   // 0x0000000140B342A0
+void* sub_0000000140B342A0(Object_140B34230* pArg1, void* pArg2);   // 0x0000000140B342A0
 void* sub_0000000140B34580(Object_140B34580* pArg1, unsigned char nArg2);   // 0x0000000140B34580
-void* sub_0000000140B34820(Object_140B34820* pArg1, Object_140B34820_1* pArg2);   // 0x0000000140B34820
+void* sub_0000000140B34820(Object_140B34820* pArg1, Object_140B34820* pArg2);   // 0x0000000140B34820
 void* sub_0000000140B34AC0(void*, void*);   // 0x0000000140B34AC0
-void sub_0000000140B35B00(Object_140B35B00* pArg1, Object_140B35B00_1* pArg2);   // 0x0000000140B35B00
-void sub_0000000140B36BA0(Object_140B36BA0* pArg1, Object_140B36BA0_1* pArg2);   // 0x0000000140B36BA0
-void* sub_0000000140B382C0(Object_140B382C0_1* pArg1, void* pArg2);   // 0x0000000140B382C0
+void sub_0000000140B35B00(Object_140B34230* pArg1, Object_140B35B00_1* pArg2);   // 0x0000000140B35B00
+void sub_0000000140B36BA0(Object_140B34230* pArg1, Object_140B35B00_1* pArg2);   // 0x0000000140B36BA0
+void* sub_0000000140B382C0(Object_140B33AC0* pArg1, void* pArg2);   // 0x0000000140B382C0
 
 // outside the folder
 void* sub_0000000140344420(void*);   // 0x0000000140344420

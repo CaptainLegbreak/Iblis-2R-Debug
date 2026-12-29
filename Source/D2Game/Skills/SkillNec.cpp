@@ -53,7 +53,7 @@ struct D2UnitGfxDataStrc;
 struct D2UnitLevelSettingsStrc;
 struct D2UnitPacketListStrc;
 struct D2UnitStrc;
-struct Defaults_140377340_1404118E0;
+struct D2GameStrc;
 struct DrlgRoom;
 struct Game;
 struct GamePrefix;
@@ -69,7 +69,7 @@ struct Object_140E30140;
 struct Object_140E30140_1;
 struct Object_140E314A0;
 struct Object_140E316B0;
-struct Object_140E316B0_1;
+struct D2CurseStrc;
 struct Object_140E31BE0;
 struct Object_140E7F4E0;
 struct Object_140E7F720;
@@ -224,18 +224,6 @@ struct Object_140E316B0
     char _unk0x44[0x14];
     int n58;                                // 0x58
     int n5C;                                // 0x5C
-};
-struct Object_140E316B0_1
-{
-    UNIT* p00;                              // 0x00
-    UNIT* p08;                              // 0x08
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    int _unk0x20;
-    int n24;                                // 0x24
-    void* p28;                              // 0x28
 };
 struct Object_140E31BE0
 {
@@ -1764,16 +1752,16 @@ static int SKILLS_AuraCallback_ApplyConfuse(UNIT* pArg1, Object_140E316B0* pArg2
     if (!nLocal3 && !nLocal4)
         return 0;
     sub_0000000140BF7DC0(pArg1, pLocal1->n58, 0);
-    Object_140E316B0_1 tLocal5;
+    D2CurseStrc tLocal5;
     memset(&tLocal5, 0, 48);
-    tLocal5.p00 = pLocal1->p08;
-    tLocal5.p08 = pArg1;
-    tLocal5.n10 = pLocal1->n18;
-    tLocal5.n14 = pLocal1->n1C;
-    tLocal5.n18 = pLocal1->n24;
-    tLocal5.n1C = -1;
-    tLocal5.n24 = pLocal1->n58;
-    tLocal5.p28 = (void*)((void(*)(unsigned char, void*, int, void*))SKILLS_CurseStateCallback_ResetAlignment);
+    tLocal5.hOwner = pLocal1->p08;
+    tLocal5.hUnit = pArg1;
+    tLocal5.nSkillId = pLocal1->n18;
+    tLocal5.nSkillLevel = pLocal1->n1C;
+    tLocal5.nLength = pLocal1->n24;
+    tLocal5.nStat = -1;
+    tLocal5.nState = pLocal1->n58;
+    tLocal5.pfnRemove = (void*)((void(*)(unsigned char, void*, int, void*))SKILLS_CurseStateCallback_ResetAlignment);
     D2StatListStrc* pLocal6 = (D2StatListStrc*)SKILLS_ApplyStateEffect((D2CurseStrc*)(&tLocal5));
     if (!pLocal6)
         return 0;
@@ -1800,7 +1788,7 @@ static int SKILLS_AuraCallback_ApplyConfuse(UNIT* pArg1, Object_140E316B0* pArg2
         {
             nLocal10 = nLocal7;
             int nLocal13 = pLocal1->n5C;
-            int nLocal14 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(tLocal5.p00)), 100) + 1;
+            int nLocal14 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(tLocal5.hOwner)), 100) + 1;
             if (nLocal13 >= nLocal14)
             {
                 bLocal11 = true;
@@ -1923,7 +1911,7 @@ int SKILLS_AuraCallback_ApplyCorpseExplosionDamage(D2AuraCallbackStrc* pAuraCall
 // 0x0000000140E32300
 void SKILLS_SetGolemStats(void* p1, void* p2, void* p3, int n4, int n5, int n6)
 {
-    D2GAME_SKILLS_SetSummonBaseStats((D2GameStrc*)((Defaults_140377340_1404118E0*)p1), (UNIT*)p2, (UNIT*)p3, 0, n5);
+    D2GAME_SKILLS_SetSummonBaseStats((D2GameStrc*)((D2GameStrc*)p1), (UNIT*)p2, (UNIT*)p3, 0, n5);
     D2GAME_SetSummonPassiveStats((D2GameStrc*)p1, (UNIT*)p2, (UNIT*)p3, n4, n5, n6, 0);
     SKILLS_SetSummonResistance((UNIT*)p2, (UNIT*)p3);
 }

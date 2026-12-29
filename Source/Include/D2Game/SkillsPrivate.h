@@ -1,4 +1,6 @@
 #pragma once
+#include "D2Common/Types.h"
+#include "D2Game/Types.h"
 // What the files of D2Game/Skills share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
@@ -48,9 +50,8 @@ struct Object_1401B5340;
 struct Object_1409148F0;
 struct Object_140914910;
 struct Object_140914940;
-struct Object_140914970;
-struct Object_140914A80;
-struct Object_140915220;
+struct D2StatListStrc;
+struct Object_140914E60;
 struct Object_140915950;
 struct Object_1409E8A10;
 struct Object_1409E8AC0;
@@ -66,52 +67,39 @@ struct Object_140BEE9F0;
 struct Object_140BEE9F0_1;
 struct Object_140BF1500;
 struct Object_140BF3980_1;
-struct Object_140BF58D0;
-struct Object_140BF6CC0;
+struct D2GameStrc;
+struct Object_140BC19B0;
 struct Object_140BF7980;
 struct Object_140BF8960;
 struct Object_140BF9AC0_1;
 struct Object_140C00F00;
-struct Object_140C01150;
-struct Object_140C01300;
-struct Object_140C019D0;
-struct Object_140C01BA0;
-struct Object_140C01DC0;
-struct Object_140C01F20;
-struct Object_140C02040;
-struct Object_140C02100;
 struct Object_140C026A0;
 struct Object_140C026E0;
 struct Object_140C02730;
 struct Object_140C02770;
 struct Object_140C027E0;
-struct Object_140C02C80;
 struct Object_140C02C80_1;
 struct Object_140C04E50;
 struct Object_140C868E0;
-struct Object_140C941A0_1;
-struct Object_140C9DA60;
+struct Object_140C92980;
 struct Object_140CAB2E0;
 struct Object_140CC5260_1;
 struct Object_140DDE210_2;
 struct Object_140DDFAB0;
 struct Object_140DDFAB0_1;
-struct Object_140DE2410;
+struct Object_140C24140;
 struct Object_140DEB610;
 struct Object_140E1E4D0;
 struct Object_140E2B430;
 struct Object_140E2FD70;
 struct Object_140E30140;
 struct Object_140E30140_1;
-struct Object_140E416B0_1;
 struct Object_140E498B0;
 struct Object_140E51B70_1;
 struct Object_140E57310;
 struct Object_140E58FD0;
 struct Object_140E58FD0_1;
 struct Object_140E5EB10;
-struct Object_140E662D0_1;
-struct Object_140E66500;
 struct Object_140E67040;
 struct Object_140E67040_1;
 struct Object_140E67560;
@@ -121,13 +109,12 @@ struct Object_140E6E3A0;
 struct Object_140E6EFE0;
 struct Object_140E70020;
 struct Object_140E716F0;
-struct Object_140EB2AA0;
 struct PetEventFunction;
 struct Room_140263330;
 struct Unit;
 struct UnitDistance;
 struct UnitDistanceList;
-struct Vector_140C04B90;
+struct Object_140C44550_2;
 struct WarlockDamageContext;
 
 // SkilPal.cpp
@@ -231,7 +218,7 @@ int SKILLS_SrvDo076_Whirlwind(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int
 int sub_0000000140E40DE0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel);   // 0x0000000140E40DE0
 int sub_0000000140E41010(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x0000000140E41010
 int GAME_ProcessSkillBar(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel);   // 0x0000000140E410D0
-int sub_0000000140E416B0(Object_140E416B0_1* pArg1, UNIT* pArg2, unsigned short nArg3, D2SkillStrc* pArg4);   // 0x0000000140E416B0
+int sub_0000000140E416B0(D2GameStrc* pArg1, UNIT* pArg2, unsigned short nArg3, D2SkillStrc* pArg4);   // 0x0000000140E416B0
 int SKILLS_SrvSt40_Leap(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel);   // 0x0000000140E41810
 int SKILLS_SrvDo077_Leap(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel);   // 0x0000000140E41D80
 int SKILLS_SrvSt41_LeapAttack(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel);   // 0x0000000140E42030
@@ -304,8 +291,8 @@ int SKILLS_SrvDo147_UpdateRiderPath(D2GameStrc* pGame, UNIT* pUnit, int nSkillId
 // SkillItem.cpp
 void SKILLITEM_ActivateAura(D2GameStrc* pArg1, UNIT* hUnit, int nArg3, int nArg4, int nArg5, int nArg6);   // 0x0000000140E65F50
 void SKILLITEM_DeactivateAura(D2GameStrc* pArg1, D2UnitStrc* hUnit, int nArg3, int nArg4);   // 0x0000000140E66160
-void sub_0000000140E662D0(Object_140E662D0_1* pArg1, void* pArg2, UNIT* pArg3, UNIT* pArg4);   // 0x0000000140E662D0
-bool sub_0000000140E66500(Object_140E66500* pArg1, UNIT* pArg2, UNIT* pArg3, UNIT* pArg4);   // 0x0000000140E66500
+void sub_0000000140E662D0(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, UNIT* pArg4);   // 0x0000000140E662D0
+bool sub_0000000140E66500(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, UNIT* pArg4);   // 0x0000000140E66500
 bool sub_0000000140E66750(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hItem);   // 0x0000000140E66750
 int sub_0000000140E667D0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel);   // 0x0000000140E667D0
 int sub_0000000140E66850(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel);   // 0x0000000140E66850
@@ -496,7 +483,7 @@ int sub_0000000140DE1560(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4); 
 int sub_0000000140DE1700(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140DE1700
 int sub_0000000140DE19B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel);   // 0x0000000140DE19B0
 int sub_0000000140DE2110(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140DE2110
-int sub_0000000140DE2410(D2GameStrc* pArg1, int nArg2, D2UnitStrc* pArg3, UNIT* pArg4, Object_140DE2410* pArg5, int nArg6, int nArg7);   // 0x0000000140DE2410
+int sub_0000000140DE2410(D2GameStrc* pArg1, int nArg2, D2UnitStrc* pArg3, UNIT* pArg4, Object_140C24140* pArg5, int nArg6, int nArg7);   // 0x0000000140DE2410
 int sub_0000000140DE2860(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel);   // 0x0000000140DE2860
 int sub_0000000140DE2BE0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel);   // 0x0000000140DE2BE0
 int sub_0000000140DE3020(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel);   // 0x0000000140DE3020
@@ -584,7 +571,7 @@ int sub_0000000140BF4EE0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
 bool sub_0000000140BF5440(int nIndex, void* pfnFunction);   // 0x0000000140BF5440
 void sub_0000000140BF54A0(D2GameStrc* ptGame, UNIT* hUnit, int nFunction, int nSkillId, int nSkillLevel, int nCastId);   // 0x0000000140BF54A0
 int SKILLS_StartSkill(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel, int bFree);   // 0x0000000140BF5540
-int sub_0000000140BF58D0(Object_140BF58D0* pArg1, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140BF58D0
+int sub_0000000140BF58D0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140BF58D0
 int SKILLS_ExecuteSkill(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel, int bPay, int bItemSkill, int bSecond);   // 0x0000000140BF59E0
 int SKILLS_IsActiveSkill(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140BF63B0
 int sub_0000000140BF6490(UNIT* hUnit, int nMana);   // 0x0000000140BF6490
@@ -593,7 +580,7 @@ bool sub_0000000140BF66B0(D2GameStrc* ptGame, UNIT* hUnit, int nArg3, int nArg4,
 void* sub_0000000140BF6720(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140BF6720
 int sub_0000000140BF68B0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, unsigned char nArg4);   // 0x0000000140BF68B0
 int sub_0000000140BF6B00(void* pArg1, UNIT* pArg2, unsigned char nArg3);   // 0x0000000140BF6B00
-void sub_0000000140BF6CC0(UNIT* pArg1, Object_140BF6CC0* pArg2, int nArg3, int nArg4);   // 0x0000000140BF6CC0
+void sub_0000000140BF6CC0(UNIT* pArg1, Object_140BC19B0* pArg2, int nArg3, int nArg4);   // 0x0000000140BF6CC0
 void sub_0000000140BF6FE0(Game* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4);   // 0x0000000140BF6FE0
 int SKILLS_GetCrossbowClassFlag(UNIT* hUnit);   // 0x0000000140BF7230
 void SKILLS_RewindUnitAnimation(UNIT* pArg1, int nArg2);   // 0x0000000140BF72A0
@@ -616,27 +603,27 @@ void sub_0000000140BF8D70(int nArg1, int nArg2, int* pArg3);   // 0x0000000140BF
 int sub_0000000140BF9AC0(Object_140BF9AC0_1* pArg1, UNIT* pArg2);   // 0x0000000140BF9AC0
 void SKILLS_StatRemoveCallback_ResetAiAndRefresh(unsigned char nVersion, UNIT* hUnit, int nState, D2StatListStrc* ptStatList);   // 0x0000000140BFC520
 D2Object_140C00920* sub_0000000140C00920(void* pUnused);   // 0x0000000140C00920
-void sub_0000000140C00A50(Object_140C01150* pArg1, Object_140C01150* pArg2, long long nArg3, unsigned char nArg4);   // 0x0000000140C00A50
+void sub_0000000140C00A50(Object_140C00F00* pArg1, Object_140C00F00* pArg2, long long nArg3, unsigned char nArg4);   // 0x0000000140C00A50
 void sub_0000000140C00F00(Object_140C00F00* pArg1, Object_140C00F00* pArg2, unsigned char nArg3);   // 0x0000000140C00F00
-void* sub_0000000140C01150(Object_140C01150* pArg1, Object_140C01150* pArg2, unsigned char nArg3);   // 0x0000000140C01150
-void sub_0000000140C01300(Object_140C01300* pArg1, long long nArg2, long long nArg3, void* pArg4, void* pArg5);   // 0x0000000140C01300
-void sub_0000000140C01570(Object_140C02100* pFirst, long long nHole, long long nBottom, Object_140C02100* pValue, D2HeapPredicate tPredicate);   // 0x0000000140C01570
-void sub_0000000140C01750(Object_140C01300* pFirst, long long nHole, long long nBottom, Object_140C01300* pValue, D2HeapPredicate tPredicate);   // 0x0000000140C01750
-void sub_0000000140C019D0(Object_140C019D0* pArg1, Object_140C019D0* pArg2, unsigned char nArg3);   // 0x0000000140C019D0
-void sub_0000000140C01BA0(Object_140C01BA0* pArg1, Object_140C01BA0* pArg2, unsigned char nArg3);   // 0x0000000140C01BA0
-void sub_0000000140C01C90(Object_140C01150* pFirst, Object_140C01150* pLast, unsigned char nPredicate);   // 0x0000000140C01C90
-void sub_0000000140C01DC0(Object_140C01DC0* pArg1, Object_140C01DC0* pArg2, unsigned char nArg3);   // 0x0000000140C01DC0
-void sub_0000000140C01F20(Object_140C01F20* pArg1, Object_140C01F20* pArg2, unsigned char nArg3);   // 0x0000000140C01F20
-void sub_0000000140C02040(Object_140C02040* pFirst, Object_140C02040* pLast, D2HeapPredicate tPredicate);   // 0x0000000140C02040
-void sub_0000000140C02100(Object_140C02100* pArg1, long long nArg2, long long nArg3, void* pArg4, void* pArg5);   // 0x0000000140C02100
+void* sub_0000000140C01150(Object_140C00F00* pArg1, Object_140C00F00* pArg2, unsigned char nArg3);   // 0x0000000140C01150
+void sub_0000000140C01300(Object_140C00F00* pArg1, long long nArg2, long long nArg3, void* pArg4, void* pArg5);   // 0x0000000140C01300
+void sub_0000000140C01570(Object_140C00F00* pFirst, long long nHole, long long nBottom, Object_140C00F00* pValue, D2HeapPredicate tPredicate);   // 0x0000000140C01570
+void sub_0000000140C01750(Object_140C00F00* pFirst, long long nHole, long long nBottom, Object_140C00F00* pValue, D2HeapPredicate tPredicate);   // 0x0000000140C01750
+void sub_0000000140C019D0(Object_140C00F00* pArg1, Object_140C00F00* pArg2, unsigned char nArg3);   // 0x0000000140C019D0
+void sub_0000000140C01BA0(Object_140C00F00* pArg1, Object_140C00F00* pArg2, unsigned char nArg3);   // 0x0000000140C01BA0
+void sub_0000000140C01C90(Object_140C00F00* pFirst, Object_140C00F00* pLast, unsigned char nPredicate);   // 0x0000000140C01C90
+void sub_0000000140C01DC0(Object_140C00F00* pArg1, Object_140C00F00* pArg2, unsigned char nArg3);   // 0x0000000140C01DC0
+void sub_0000000140C01F20(Object_140C00F00* pArg1, Object_140C00F00* pArg2, unsigned char nArg3);   // 0x0000000140C01F20
+void sub_0000000140C02040(Object_140C00F00* pFirst, Object_140C00F00* pLast, D2HeapPredicate tPredicate);   // 0x0000000140C02040
+void sub_0000000140C02100(Object_140C00F00* pArg1, long long nArg2, long long nArg3, void* pArg4, void* pArg5);   // 0x0000000140C02100
 void sub_0000000140C022F0(D2Area& tLeft, D2Area& tRight);   // 0x0000000140C022F0
 void* sub_0000000140C026A0(Object_140C026A0* pArg1);   // 0x0000000140C026A0
 void* sub_0000000140C026E0(Object_140C026E0* pArg1);   // 0x0000000140C026E0
 void* sub_0000000140C02730(Object_140C02730* pArg1);   // 0x0000000140C02730
 void* sub_0000000140C02770(Object_140C02770* pArg1);   // 0x0000000140C02770
 void* sub_0000000140C027E0(Object_140C027E0* pArg1);   // 0x0000000140C027E0
-void* sub_0000000140C02C80(Object_140C02C80* pArg1, Object_140C02C80_1* pArg2);   // 0x0000000140C02C80
-void sub_0000000140C04B90(Vector_140C04B90* pThis);   // 0x0000000140C04B90
+void* sub_0000000140C02C80(Object_140BC19B0* pArg1, Object_140C02C80_1* pArg2);   // 0x0000000140C02C80
+void sub_0000000140C04B90(Object_140C44550_2* pThis);   // 0x0000000140C04B90
 void sub_0000000140C04E50(Object_140C04E50* pArg1);   // 0x0000000140C04E50
 
 // outside the folder
@@ -696,16 +683,16 @@ void* sub_00000001409148A0(void*);   // 0x00000001409148A0
 void sub_00000001409148F0(Object_1409148F0*, int);   // 0x00000001409148F0
 void sub_0000000140914910(Object_140914910*, int, int*);   // 0x0000000140914910
 void sub_0000000140914940(Object_140914940*, int, int);   // 0x0000000140914940
-void sub_0000000140914970(Object_140914970*, int, int);   // 0x0000000140914970
+void sub_0000000140914970(D2StatListStrc*, int, int);   // 0x0000000140914970
 void sub_00000001409149A0(void*, int);   // 0x00000001409149A0
 void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
-int sub_0000000140914A80(Object_140914A80*);   // 0x0000000140914A80
+int sub_0000000140914A80(D2StatListStrc*);   // 0x0000000140914A80
 int sub_0000000140914AB0(unsigned char, D2StatListExStrc*, int, unsigned short);   // 0x0000000140914AB0
 void sub_0000000140914C00(void*, int);   // 0x0000000140914C00
 int StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 int sub_0000000140914E60(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E60
 void sub_0000000140914FB0(unsigned char, void*, int, int, unsigned short, void*);   // 0x0000000140914FB0
-void StatListAddStat(unsigned char, Object_140915220*, int, int, unsigned short);   // 0x0000000140915220
+void StatListAddStat(unsigned char, Object_140914E60*, int, int, unsigned short);   // 0x0000000140915220
 void sub_0000000140915950(Object_140915950*, void*);   // 0x0000000140915950
 int sub_00000001409160B0(UNIT*, void*);   // 0x00000001409160B0
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
@@ -1165,7 +1152,7 @@ void sub_0000000140C900A0(void*, void*, unsigned char);   // 0x0000000140C900A0
 void* sub_0000000140C94130(void*);   // 0x0000000140C94130
 void* sub_0000000140C94150(void*);   // 0x0000000140C94150
 void* sub_0000000140C94170(void*);   // 0x0000000140C94170
-void* sub_0000000140C941A0(Object_140C941A0_1*);   // 0x0000000140C941A0
+void* sub_0000000140C941A0(Object_140C92980*);   // 0x0000000140C941A0
 void EVENT_SetRecurringEvent(void*, void*, int, int, int, int);   // 0x0000000140C94570
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 int EVENT_GetEventFrame(void*, void*, int, int);   // 0x0000000140C94950
@@ -1191,7 +1178,7 @@ void SUNIT_SetTrackedSummonGUID(void*, int);   // 0x0000000140C9CFB0
 int SUNIT_GetTrackedSummonGUID(void*);   // 0x0000000140C9D020
 int sub_0000000140C9D9E0(void*, void*, void*);   // 0x0000000140C9D9E0
 int sub_0000000140C9DA20(void*, void*, void*);   // 0x0000000140C9DA20
-int SUNIT_CanPetBeTargetedBySkill(Object_140C9DA60*, UNIT*, UNIT*, int);   // 0x0000000140C9DA60
+int SUNIT_CanPetBeTargetedBySkill(D2GameStrc*, UNIT*, UNIT*, int);   // 0x0000000140C9DA60
 int SUNIT_CanAllyBeTargetedBySkill(void*, void*, void*, int);   // 0x0000000140C9DB50
 int SUNIT_AreUnitsAligned(void*, UNIT*, UNIT*);   // 0x0000000140C9DCD0
 void SUNIT_EndStun(UNIT*, int);   // 0x0000000140C9DDD0
@@ -1314,6 +1301,6 @@ int sub_0000000140E81460(D2GameStrc*, UNIT*, int, int, unsigned char);   // 0x00
 void sub_0000000140E8EBD0(void*, void*, void*, int, int, int);   // 0x0000000140E8EBD0
 void AIUTIL_SetOwnerGUIDAndType(UNIT*, UNIT*);   // 0x0000000140E8ED50
 void sub_0000000140E8F280(void*, int);   // 0x0000000140E8F280
-int sub_0000000140EB2AA0(Object_140EB2AA0*, UNIT*, int);   // 0x0000000140EB2AA0
+int sub_0000000140EB2AA0(D2GameStrc*, UNIT*, int);   // 0x0000000140EB2AA0
 int BITMANIP_GetLowestSetBit(int);   // 0x00000001419F4450
 IAllocator* sub_0000000141A00430();   // 0x0000000141A00430

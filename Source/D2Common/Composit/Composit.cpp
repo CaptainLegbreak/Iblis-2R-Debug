@@ -7,20 +7,20 @@
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CompositPrivate.h"
 #include "D2R/TableRows.h"
+#include "D2Common/Types.h"
 
 
 struct D2InventoryStrc;
 struct Object_140A6CA10;
 struct Object_140AED840;
-struct Object_140AED840_1;
+struct Object_140A70CA0_1;
 struct Object_140AED840_2;
-struct Object_140AED840_3;
+struct Object_140AEF200;
 struct Object_140AED840_4;
 struct Object_140AED840_6;
 struct Object_140AEE8C0;
 struct Object_140AEE920;
 struct Object_140AEF0E0;
-struct Object_140AEF200;
 
 enum { NUM_COMPONENTS = 16 };
 
@@ -28,16 +28,7 @@ struct Object_140AED840
 {
     int n00;                            // 0x00
 };
-struct Object_140AED840_1
-{
-    char _unk0x00[0x20];
-    int n20;                            // 0x20
-};
 struct Object_140AED840_2
-{
-    int n00;                            // 0x00
-};
-struct Object_140AED840_3
 {
     int n00;                            // 0x00
 };
@@ -69,10 +60,6 @@ struct Object_140AEF0E0
     unsigned char n04;                      // 0x04
     unsigned char n05;                      // 0x05
 };
-struct Object_140AEF200
-{
-    int n00;                            // 0x00
-};
 
 extern char g_00000001499AD770[];   // 0x00000001499AD770
 extern unsigned int g_00000001499AD784;   // 0x00000001499AD784
@@ -85,20 +72,20 @@ static void sub_0000000140AEF200(Object_140AEF200* pArg1, int nArg2);
 
 
 // 0x0000000140AED840
-void D2Common_10884_COMPOSIT_unk(UNIT* pArg1, int nArg2, int nArg3, int nArg4, D2InventoryStrc* pArg5, void* pArg6, unsigned long long pArg7, Object_140AED840_3* pArg8, int nArg9, int nArg10, unsigned char nArg11)
+void D2Common_10884_COMPOSIT_unk(UNIT* pArg1, int nArg2, int nArg3, int nArg4, D2InventoryStrc* pArg5, void* pArg6, unsigned long long pArg7, Object_140AEF200* pArg8, int nArg9, int nArg10, unsigned char nArg11)
 {
     switch (nArg4)
     {
-        Object_140AED840_1* ptToken;
+        Object_140A70CA0_1* ptToken;
         Object_140AED840 tLocal2;
         Object_140AED840_2 tLocal3;
     case 0:
     {
-        ptToken = (Object_140AED840_1*)sub_0000000140B09CA0(nArg11, nArg2, 0);
+        ptToken = (Object_140A70CA0_1*)sub_0000000140B09CA0(nArg11, nArg2, 0);
 #line 100 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Composit\\Composit.cpp"
         BC_ASSERT(ptToken);
         tLocal2.n00 = ptToken->n20;
-        ptToken = (Object_140AED840_1*)sub_0000000140B09CA0(nArg11, nArg3, 1);
+        ptToken = (Object_140A70CA0_1*)sub_0000000140B09CA0(nArg11, nArg3, 1);
 #line 103 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Composit\\Composit.cpp"
         BC_ASSERT(ptToken);
         tLocal3.n00 = ptToken->n20;
@@ -122,7 +109,7 @@ void D2Common_10884_COMPOSIT_unk(UNIT* pArg1, int nArg2, int nArg3, int nArg4, D
                 tLocal3.n00 = ((Object_140AED840_4*)g_00000001499AD770)[nLocal5].n00;
             }
         }
-        sub_0000000140AEF200((Object_140AEF200*)pArg8, nArg3);
+        sub_0000000140AEF200(pArg8, nArg3);
             unsigned char aLocal6[4];
         aLocal6[0] = (unsigned char)((char)(*(unsigned char*)((char*)pArg8 + 0)) != 32 ? (char)(*(unsigned char*)((char*)pArg8 + 0)) : 0);
         aLocal6[1] = (unsigned char)((char)(*(unsigned char*)((char*)pArg8 + 1)) != 32 ? (char)(*(unsigned char*)((char*)pArg8 + 1)) : 0);
@@ -156,7 +143,7 @@ void D2Common_10884_COMPOSIT_unk(UNIT* pArg1, int nArg2, int nArg3, int nArg4, D
             break;
         }
         tLocal2.n00 = pLocal9->Code;
-        ptToken = (Object_140AED840_1*)sub_0000000140B09D40(nArg11, nArg3, 1);
+        ptToken = (Object_140A70CA0_1*)sub_0000000140B09D40(nArg11, nArg3, 1);
 #line 161 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Composit\\Composit.cpp"
         BC_ASSERT(ptToken);
         tLocal3.n00 = ptToken->n20;
@@ -214,11 +201,11 @@ void D2Common_10884_COMPOSIT_unk(UNIT* pArg1, int nArg2, int nArg3, int nArg4, D
     }
     case 2:
     {
-        ptToken = (Object_140AED840_1*)sub_0000000140B09DE0(nArg11, nArg2, 0);
+        ptToken = (Object_140A70CA0_1*)sub_0000000140B09DE0(nArg11, nArg2, 0);
 #line 214 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Composit\\Composit.cpp"
         BC_ASSERT(ptToken);
         tLocal2.n00 = ptToken->n20;
-        ptToken = (Object_140AED840_1*)sub_0000000140B09DE0(nArg11, nArg3, 1);
+        ptToken = (Object_140A70CA0_1*)sub_0000000140B09DE0(nArg11, nArg3, 1);
 #line 217 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Composit\\Composit.cpp"
         BC_ASSERT(ptToken);
         tLocal3.n00 = ptToken->n20;

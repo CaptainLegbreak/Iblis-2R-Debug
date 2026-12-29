@@ -11,26 +11,23 @@
 #include "D2R/Game.h"
 #include "intrin.h"
 #include "D2Game/MonsterPrivate.h"
+#include "D2Game/Types.h"
+#include "D2Common/Types.h"
 
 
 struct D2DesecratedDataStrc;
 struct D2DesecratedModsStrc;
 struct D2DesecratedMonstersStrc;
 struct D2LevelMonstersStrc;
-struct D2MonsterRegionStrc_in8A880;
+struct D2MonsterRegionStrc;
 struct D2RegionMonstersStrc;
 struct IAllocator;
 struct Object_140D8A2C0;
 struct Object_140D8A420_1;
-struct Object_140D8A420_3;
-struct Object_140D8A6E0;
-struct Object_140D8A6E0_2;
-struct Object_140D8A7C0_2;
-struct Object_140D8A830;
-struct Object_140D8A990;
+struct Object_140CAAA80_4;
+struct D2MonsterRegionListStrc;
 struct Object_140D8B300;
-struct Object_140D8B300_1;
-struct Object_140D8B390;
+struct Object_140A04810_1;
 struct Object_140D8B3C0;
 struct Object_140D8B4A0;
 
@@ -78,11 +75,6 @@ struct D2LevelMonstersStrc
     short awMonsters[25];                   // 0x3E
     short awNightmareMonsters[25];          // 0x70
 };
-struct D2MonsterRegionStrc_in8A880
-{
-    char _unk0x000[0x2E8];
-    D2DesecratedDataStrc tDesecratedData;   // 0x2E8
-};
 struct D2RegionMonstersStrc
 {
     char _unk0x00[0x10];
@@ -106,51 +98,10 @@ struct Object_140D8A420_1
 {
     long long _unk0x00[1];
 };
-struct Object_140D8A420_3
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-};
-struct Object_140D8A6E0
-{
-    char _unk0x00[0x308];
-    float f308;                         // 0x308
-};
-struct Object_140D8A6E0_2
-{
-    void* _unk0x00[1];
-};
-struct Object_140D8A7C0_2
-{
-    void* _unk0x00[1];
-};
-struct Object_140D8A830
-{
-    char _unk0x00[0x2E8];
-    unsigned char n2E8;                 // 0x2E8
-    char _unk0x2E9[0x3];
-    int n2EC;                           // 0x2EC
-    unsigned char n2F0;                 // 0x2F0
-};
-struct Object_140D8A990
-{
-    char _unk0x00[0x2EC];
-    int n2EC;                               // 0x2EC
-};
 struct Object_140D8B300
 {
     char _unk0x00[0x8];
     void* p08;                          // 0x08
-};
-struct Object_140D8B300_1
-{
-    Object_140D8B300* p00;              // 0x00
-};
-struct Object_140D8B390
-{
-    char _unk0x00[0x2E8];
-    unsigned char n2E8;                     // 0x2E8
 };
 struct Object_140D8B3C0
 {
@@ -413,7 +364,7 @@ int MonsterRegion_AdjustMonsterLevel(D2GameStrc* pArg1, int nArg2, int nArg3)
             return nArg3;
         }
         int nLocal2 = region->n2EC;
-        Object_140D8A420_3* pLocal3 = (Object_140D8A420_3*)(&region->n2F0);
+        Object_140CAAA80_4* pLocal3 = (Object_140CAAA80_4*)(&region->n2F0);
         return sub_0000000140A0DE30(nLocal2, nArg3, pLocal3->n08, pLocal3->n00, pLocal3->n04);
     }
     else
@@ -463,7 +414,7 @@ float sub_0000000140D8A6E0(D2GameStrc* pArg1, int nArg2)
 {
     if (GameLevelIsDesecrated(pArg1, nArg2))
     {
-        Object_140D8A6E0* pLocal1 = (Object_140D8A6E0*)MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&((Object_140D8A6E0_2*)&pArg1->aptMonsterRegions)[0]), nArg2);
+        D2MonsterRegionStrc* pLocal1 = (D2MonsterRegionStrc*)MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&((D2MonsterRegionListStrc*)&pArg1->aptMonsterRegions)[0]), nArg2);
         return pLocal1->f308;
     }
     else
@@ -489,7 +440,7 @@ int sub_0000000140D8A7C0(D2GameStrc* pArg1, int nArg2)
 {
     if (GameLevelIsDesecrated(pArg1, nArg2))
     {
-        D2MonsterRegionStrc* pLocal1 = (D2MonsterRegionStrc*)MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&((Object_140D8A7C0_2*)&pArg1->aptMonsterRegions)[0]), nArg2);
+        D2MonsterRegionStrc* pLocal1 = (D2MonsterRegionStrc*)MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&((D2MonsterRegionListStrc*)&pArg1->aptMonsterRegions)[0]), nArg2);
         return pLocal1->n9E8;
     }
     else
@@ -499,9 +450,9 @@ int sub_0000000140D8A7C0(D2GameStrc* pArg1, int nArg2)
 }
 
 // 0x0000000140D8A830
-void sub_0000000140D8A830(Object_140D8A830* pArg1, int nArg2, void* pArg3)
+void sub_0000000140D8A830(D2MonsterRegionStrc* pArg1, int nArg2, void* pArg3)
 {
-    pArg1->n2E8 = 1;
+    (*(unsigned char*)&pArg1->tDesecratedData) = 1;
     pArg1->n2EC = nArg2;
     sub_0000000140C93320(&pArg1->n2F0, pArg3);
 }
@@ -509,13 +460,13 @@ void sub_0000000140D8A830(Object_140D8A830* pArg1, int nArg2, void* pArg3)
 // 0x0000000140D8A880
 void MONSTERREGION_ClearDesecrated(D2MonsterRegionStrc* region)
 {
-    ((D2MonsterRegionStrc_in8A880*)region)->tDesecratedData = D2DesecratedDataStrc{};
+    (*(D2DesecratedDataStrc*)&(region)->tDesecratedData) = D2DesecratedDataStrc{};
 #line 603 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterRegion.cpp"
-    BC_ASSERT_TEXT(((D2MonsterRegionStrc_in8A880*)region)->tDesecratedData.desecrated == false, "region->tDesecratedData.desecrated == false");
+    BC_ASSERT_TEXT((*(D2DesecratedDataStrc*)&((D2MonsterRegionStrc*)region)->tDesecratedData).desecrated == false, "region->tDesecratedData.desecrated == false");
 }
 
 // 0x0000000140D8A990
-int sub_0000000140D8A990(Object_140D8A990* pArg1)
+int sub_0000000140D8A990(D2MonsterRegionStrc* pArg1)
 {
     return pArg1->n2EC == -1 ? 1 : 0;
 }
@@ -578,17 +529,17 @@ static void MONSTERREGION_PickMonsters(unsigned char nVersion, D2LevelMonstersSt
 // 0x0000000140D8B300
 D2MonsterRegionStrc* D2MonsterRegionStrc_ctor(void* pArg1)
 {
-    Object_140D8B300_1* pLocal2 = (Object_140D8B300_1*)sub_0000000141A00430();
-    void* pLocal4 = operator new(2544, ((void* (*)(void*, int, int))pLocal2->p00->p08)(pLocal2, 0x9F0, 16));
+    Object_140A04810_1* pLocal2 = (Object_140A04810_1*)sub_0000000141A00430();
+    void* pLocal4 = operator new(2544, ((void* (*)(void*, int, int))((Object_140D8B300 *)pLocal2->p00)->p08)(pLocal2, 0x9F0, 16));
     __stosb((unsigned char*)pLocal4, 0, 2544);
-    void* pLocal1 = sub_0000000140D8B390((Object_140D8B390*)pLocal4);
+    void* pLocal1 = sub_0000000140D8B390((D2MonsterRegionStrc*)pLocal4);
     return (D2MonsterRegionStrc*)(pLocal1);
 }
 
 // 0x0000000140D8B390
-void* sub_0000000140D8B390(Object_140D8B390* pArg1)
+void* sub_0000000140D8B390(D2MonsterRegionStrc* pArg1)
 {
-    sub_0000000140D8B3C0(&pArg1->n2E8);
+    sub_0000000140D8B3C0(&pArg1->tDesecratedData);
     return pArg1;
 }
 

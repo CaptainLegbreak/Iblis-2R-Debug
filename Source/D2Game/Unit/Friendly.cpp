@@ -6,14 +6,6 @@
 #include "D2Game/UnitPrivate.h"
 
 
-
-
-
-
-
-
-
-
 // 0x0000000140F2FBF0
 int sub_0000000140F2FBF0(void* pArg1, UNIT* hPlayer, void* pArg3)
 {

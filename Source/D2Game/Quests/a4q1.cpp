@@ -6,14 +6,15 @@
 #include "D2R/Game.h"
 #include "bc/assert.h"
 #include "D2Game/QuestsPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct D2BitBufferStrc;
 struct Object_1409F7650_1;
-struct Object_140DA0860;
+struct Object_140DA07C0;
 struct Object_140F283A0;
 struct Object_140F283A0_1;
-struct Object_140F286E0;
+struct Object_140D9F560;
 struct Object_140F286E0_1;
 struct Object_140F28B30;
 struct Object_140F28B30_1;
@@ -47,15 +48,6 @@ struct Object_140F283A0_1
     short n28;                              // 0x28
     char _unk0x2A[0x6];
     unsigned short n30;                     // 0x30
-};
-struct Object_140F286E0
-{
-    char _unk0x00[0x11];
-    unsigned char n11;                      // 0x11
-    char _unk0x12[0x2];
-    unsigned char n14;                      // 0x14
-    char _unk0x15[0x2DB];
-    int n2F0;                               // 0x2F0
 };
 struct Object_140F286E0_1
 {
@@ -131,7 +123,7 @@ extern int g_00000001499EC348[];   // 0x00000001499EC348
 void QUESTS_UnitIterate(D2QuestDataStrc* pArg1, int nArg2, UNIT* pArg3, int (*pfnIterate)(D2GameStrc*, UNIT*, void*), bool bArg5);   // 0x0000000140DA0340
 
 void ACT4Q1_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140F283A0_1* pArg2);
-void ACT4Q1_Callback00_NpcActivate(Object_140F286E0* pArg1, Object_140F286E0_1* pArg2);
+void ACT4Q1_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140F286E0_1* pArg2);
 static int ACT4Q1_UnitIterate_SetCompletionFlag(void* pArg1, void* pArg2, void* pArg3);
 int ACT4Q1_UnitIterate_AttachCompletionSound(D2GameStrc* ptGame, UNIT* hUnit, void* pData);
 static int ACT4Q1_UnitIterate_SetPrimaryGoalDoneForPartyMembers(void* pArg1, void* pArg2, void* pArg3);
@@ -200,9 +192,9 @@ void ACT4Q1_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140F283A0_1*
 }
 
 // 0x0000000140F286E0
-void ACT4Q1_Callback00_NpcActivate(Object_140F286E0* pArg1, Object_140F286E0_1* pArg2)
+void ACT4Q1_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140F286E0_1* pArg2)
 {
-    Object_140F286E0* pLocal1 = pArg1;
+    Object_140D9F560* pLocal1 = pArg1;
     void* pLocal2 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArg2->p00, pArg2->p18);
     int nLocal3 = sub_00000001409A5180(pLocal2, pLocal1->n2F0, 0);
     int nLocal4 = sub_00000001409A5180(pLocal2, pLocal1->n2F0, 13);
@@ -296,7 +288,7 @@ static int ACT4Q1_UnitIterate_SetPrimaryGoalDoneForPartyMembers(void* pArg1, voi
 int sub_0000000140F28B30(void* pArg1, Object_140F28B30_1* pArg2)
 {
     Object_140F28B30* pLocal1 = (Object_140F28B30*)pArg1;
-    return QUESTS_FastRemovePlayerGUID((Object_140DA0860*)(&pLocal1->n1E8), UnitGetIdEx((UNIT*)pArg2->p18, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q1.cpp", 366));
+    return QUESTS_FastRemovePlayerGUID((Object_140DA07C0*)(&pLocal1->n1E8), UnitGetIdEx((UNIT*)pArg2->p18, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q1.cpp", 366));
 }
 
 // 0x0000000140F28B90

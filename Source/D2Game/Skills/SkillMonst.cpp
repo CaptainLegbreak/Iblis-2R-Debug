@@ -23,14 +23,13 @@ struct Game;
 struct MissileParams;
 struct Object_1409E8AC0;
 struct Object_1409E97E0;
-struct Object_140DE0A60;
+struct D2GameStrc;
 struct Object_140E5BD80;
-struct Object_140E5C1A0_1;
+struct D2SkillsTxt;
 struct Object_140E5D0C0;
 struct Object_140E5EB10;
 struct Object_140E634A0;
 struct Object_140E63800;
-struct Object_140EB2AA0;
 struct Path;
 struct Room;
 struct Room_140263330;
@@ -765,7 +764,7 @@ int SKILLS_SrvDo091_Nest_EvilHutSpawner(D2GameStrc* pArg1, UNIT* pArg2, int nArg
         if (((bool(*)(void*))sub_00000001409F8CE0)(pArg2))
         {
             MONSTERREGION_RecordMonsterKill(&((void**)&pArg1->aptMonsterRegions)[0], pLocal12);
-            sub_0000000140DE0A60((D2GameStrc*)((Object_140DE0A60*)pArg1), pArg2, pLocal12);
+            sub_0000000140DE0A60((D2GameStrc*)(pArg1), pArg2, pLocal12);
         }
         if ((*(Fn_140E5E130*)&pLocal3->pfnDone))
             (*(Fn_140E5E130*)&pLocal3->pfnDone)(pArg1, pLocal12);
@@ -953,7 +952,7 @@ int SKILLS_SrvDo095_MonInferno(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, in
         return 0;
     }
     SKILLS_UpdateInfernoAnimationParameters((D2GameStrc*)((Object_140E634A0*)ptGame), hUnit, hMissile, nSkillId, nSkillLevel);
-    sub_0000000140E5C1A0((D2SkillsTxt*)((Object_140E5C1A0_1*)ptSkill), hUnit);
+    sub_0000000140E5C1A0((D2SkillsTxt*)((D2SkillsTxt*)ptSkill), hUnit);
     D2SkillStrc* ptSkillData = hSkill;
     int nEndFrame = ptSkillData->nParam1;
     if (ptGame->nFrame < nEndFrame && StatsGetState(hUnit, 12))
@@ -1008,7 +1007,7 @@ int SKILLS_SrvDo152_DiabLight(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int
         return 0;
     }
     SKILLS_UpdateInfernoAnimationParameters((D2GameStrc*)((Object_140E634A0*)ptGame), hUnit, hMissile, nSkillId, nSkillLevel);
-    sub_0000000140E5C1A0((D2SkillsTxt*)((Object_140E5C1A0_1*)ptSkill), hUnit);
+    sub_0000000140E5C1A0((D2SkillsTxt*)((D2SkillsTxt*)ptSkill), hUnit);
     int nEndFrame = ptSkillData->nParam1;
     if (ptGame->nFrame < nEndFrame && StatsGetState(hUnit, 12))
     {
@@ -1096,15 +1095,15 @@ int SKILLS_SrvDo097_Resurrect(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nAr
     SKILLS_ResurrectUnit(pArg1, pLocal2);
     if (UnitGetType(pLocal2) == 1)
     {
-        int nLocal8 = sub_0000000140EB2AA0((Object_140EB2AA0*)pArg1, pLocal2, 1);
+        int nLocal8 = sub_0000000140EB2AA0(pArg1, pLocal2, 1);
         D2MonsterModeEvent tLocal9;
         MONSTERMODE_GetModeChangeInfo(pLocal2, nLocal8, &tLocal9);
-        sub_0000000140EB2AA0((Object_140EB2AA0*)pArg1, pLocal2, 1);
+        sub_0000000140EB2AA0(pArg1, pLocal2, 1);
         D2GAME_ModeChange(pArg1, &tLocal9, nLocal8 != 14 ? 1 : 0);
         if (((bool(*)(void*))sub_00000001409F8CE0)(pArg2))
         {
             MONSTERREGION_RecordMonsterKill(&((void**)&pArg1->aptMonsterRegions)[0], pLocal2);
-            sub_0000000140DE0A60((D2GameStrc*)((Object_140DE0A60*)pArg1), pArg2, pLocal2);
+            sub_0000000140DE0A60((D2GameStrc*)(pArg1), pArg2, pLocal2);
         }
     }
     if (pLocal1->srvoverlay >= 0 && pLocal1->srvoverlay < DataTablesGetNumOverlays(pArg1->gameVersion))

@@ -6,6 +6,7 @@
 #include "D2R/Game.h"
 #include "bc/assert.h"
 #include "D2Game/QuestsPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct Object_140EA1C60;
@@ -13,7 +14,7 @@ struct Object_140EA47B0;
 struct Object_140EA47B0_1;
 struct Object_140EA4970;
 struct Object_140EA4970_1;
-struct Object_140EA4C50;
+struct Object_140D9F560;
 struct Object_140EA4C50_1;
 struct Object_140EA4F90;
 struct Object_140EA51F0_1;
@@ -57,13 +58,6 @@ struct Object_140EA4970_1
     unsigned char n10;                      // 0x10
     char _unk0x11[0x7];
     unsigned char n18;                      // 0x18
-};
-struct Object_140EA4C50
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                      // 0x14
-    char _unk0x15[0x2DB];
-    int n2F0;                               // 0x2F0
 };
 struct Object_140EA4C50_1
 {
@@ -119,7 +113,7 @@ void QUESTS_UnitIterate(D2QuestDataStrc* pArg1, int nArg2, UNIT* pArg3, int (*pf
 void ACT2Q1_Callback02_NpcDeactivate(D2QuestDataStrc* pArg1, Object_140EA47B0* pArg2);
 static int ACT2Q1_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pArg1, void* pArg2, void* pArg3);
 void ACT2Q1_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140EA4970* pArg2);
-void ACT2Q1_Callback00_NpcActivate(Object_140EA4C50* pArg1, Object_140EA4C50_1* pArg2);
+void ACT2Q1_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140EA4C50_1* pArg2);
 static int ACT2Q1_UnitIterate_SetCompletionFlag(void* pArg1, void* pArg2, void* pArg3);
 static int ACT2Q1_UnitIterate_SetPrimaryGoalDoneForPartyMembers(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);
 static bool ACT2Q1_Timer_StatusCycler(void* pArg1, D2QuestDataStrc* pArg2);
@@ -251,9 +245,9 @@ void ACT2Q1_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140EA4970* p
 }
 
 // 0x0000000140EA4C50
-void ACT2Q1_Callback00_NpcActivate(Object_140EA4C50* pArg1, Object_140EA4C50_1* pArg2)
+void ACT2Q1_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140EA4C50_1* pArg2)
 {
-    Object_140EA4C50* pLocal1 = pArg1;
+    Object_140D9F560* pLocal1 = pArg1;
     short nLocal2 = UnitGetClassEx(pArg2->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q1.cpp", 269);
     void* pLocal3 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArg2->p00, pArg2->p18);
     int nLocal4 = sub_00000001409A5180(pLocal3, pLocal1->n2F0, 13);

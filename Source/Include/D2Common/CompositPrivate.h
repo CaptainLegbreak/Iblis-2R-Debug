@@ -1,4 +1,5 @@
 #pragma once
+#include "D2Common/Types.h"
 // What the files of D2Common/Composit share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
@@ -13,12 +14,12 @@ enum class E8 : unsigned char {};
 
 struct D2InventoryStrc;
 struct Object_140A6CA10;
-struct Object_140AED840_3;
+struct Object_140AEF200;
 struct Object_140AEE920;
 struct Object_140AEF0E0;
 
 // Composit.cpp
-void D2Common_10884_COMPOSIT_unk(UNIT* pArg1, int nArg2, int nArg3, int nArg4, D2InventoryStrc* pArg5, void* pArg6, unsigned long long pArg7, Object_140AED840_3* pArg8, int nArg9, int nArg10, unsigned char nArg11);   // 0x0000000140AED840
+void D2Common_10884_COMPOSIT_unk(UNIT* pArg1, int nArg2, int nArg3, int nArg4, D2InventoryStrc* pArg5, void* pArg6, unsigned long long pArg7, Object_140AEF200* pArg8, int nArg9, int nArg10, unsigned char nArg11);   // 0x0000000140AED840
 void D2Common_10885_COMPOSIT_unk(UNIT* hUnit, char* szPath, int* pWeaponClassCode, void* pArg4, int nArg5, int nArg6, D2InventoryStrc* pInventory, int nAnimMode, bool bArg9);   // 0x0000000140AEE770
 int COMPOSIT_GetWeaponClassIdFromCode(int nArg1);   // 0x0000000140AEE8C0
 int COMPOSIT_GetWeaponClassCode(void* pArg1, int nArg2, int nArg3, int nArg4, void* pArg5, Object_140AEE920* pArg6, unsigned char nArg7);   // 0x0000000140AEE920

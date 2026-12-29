@@ -8,6 +8,8 @@
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/QuestsPrivate.h"
+#include "D2Game/Types.h"
+#include "D2Common/Types.h"
 
 
 struct D2Act2Quest6StateStrc;
@@ -20,14 +22,14 @@ struct D2OrificeSoundStrc;
 struct D2QuestObjectArgStrc;
 struct Game;
 struct Object_14090C150;
-struct Object_140C9B880;
+struct D2GameStrc;
 struct Object_140EA1770;
 struct Object_140EA1770_1;
 struct Object_140EA1820;
 struct Object_140EA1820_1;
 struct Object_140EA1920;
 struct Object_140EA1920_1;
-struct Object_140EAB250;
+struct Object_140D9F560;
 struct Object_140EAB250_1;
 struct Object_140EAB250_2;
 struct Object_140EAB250_3;
@@ -169,15 +171,6 @@ struct Object_140EA1920_1
     unsigned char n0C;                      // 0x0C
     char _unk0x0D[0x13];
     int n20;                                // 0x20
-};
-struct Object_140EAB250
-{
-    char _unk0x00[0x8];
-    void* p08;                              // 0x08
-    char _unk0x10[0x4];
-    unsigned char n14;                      // 0x14
-    char _unk0x15[0xB];
-    unsigned char n20;                      // 0x20
 };
 struct Object_140EAB250_1
 {
@@ -333,7 +326,7 @@ extern unsigned char g_0000000145D74E33;   // 0x0000000145D74E33
 
 void QUESTS_UnitIterate(D2QuestDataStrc* pArg1, int nArg2, UNIT* pArg3, int (*pfnIterate)(D2GameStrc*, UNIT*, void*), bool bArg5);   // 0x0000000140DA0340
 
-void ACT2Q6_Callback00_NpcActivate(Object_140EAB250* pArg1, Object_140EAB250_1* pArg2);
+void ACT2Q6_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140EAB250_1* pArg2);
 static int ACT2Q6_UnitIterate_StatusCyclerEx(void* pArg1, void* pArg2, void* pArg3);
 static int ACT2Q6_UnitIterate_UpdateQuestStateFlags(void* pArg1, void* pArg2, void* pArg3);
 int ACT2Q6_UnitIterate_AttachCompletionSound(D2GameStrc* ptGame, UNIT* hUnit, void* pData);
@@ -458,9 +451,9 @@ void sub_0000000140EA1920(Object_140EA1920* pArg1)
 }
 
 // 0x0000000140EAB250
-void ACT2Q6_Callback00_NpcActivate(Object_140EAB250* pArg1, Object_140EAB250_1* pArg2)
+void ACT2Q6_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140EAB250_1* pArg2)
 {
-    Object_140EAB250* pLocal1 = pArg1;
+    Object_140D9F560* pLocal1 = pArg1;
     void* pLocal2 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArg2->p00, pArg2->p18);
     short nLocal3 = UnitGetClassEx(pArg2->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q6.cpp", 117);
     if (nLocal3 == 251)
@@ -910,7 +903,7 @@ void ACT2Q6_Callback08_MonsterKilled(void* pArg1, D2QuestArgStrc* pArg2)
     pLocal4->n01 = 1;
     pLocal4->p68 = UnitGetRoom((UNIT*)(*(void**)&pArg2->hTarget));
     QUESTS_TriggerFX((D2GameStrc*)pLocal1->pGame, 8);
-    SUNIT_IterateUnitsOfType((D2GameStrc*)((Object_140C9B880*)pLocal1->pGame), 0, 0, (void*)ACT2Q6_UnitIterate_SetCustom1FlagForPartyMembers);
+    SUNIT_IterateUnitsOfType((D2GameStrc*)((D2GameStrc*)pLocal1->pGame), 0, 0, (void*)ACT2Q6_UnitIterate_SetCustom1FlagForPartyMembers);
     if (pLocal4->n05)
     {
         void* pLocal5 = SUNIT_GetServerUnit((D2GameStrc*)pLocal1->pGame, 2, pLocal4->n2C);
@@ -1108,7 +1101,7 @@ void ACT2Q6_Callback13_PlayerStartedGame(Object_140EAD450* pArg1, Object_140EAD4
 // 0x0000000140EAD5A0
 static bool ACT2Q6_Timer_UpdateObjects(D2GameStrc* ptGame, D2QuestDataStrc* pQuest)
 {
-    D2Act2Quest6StateStrc* pState = (D2Act2Quest6StateStrc*)(char*)&pQuest->tState;
+    D2Act2Quest6StateStrc* pState = (D2Act2Quest6StateStrc*)&pQuest->tState;
     int nObjects = 0;
     if (pState->bPending == 1)
     {

@@ -9,22 +9,11 @@
 #include "D2R/TableRows.h"
 
 
-struct Object_140DB0280;
+struct D2GameStrc;
 struct Object_140DB0280_2;
 
 
 typedef void (*Fn_140DB0280)(void*, int, void*, short, short);
-struct Object_140DB0280
-{
-    char _unk0x00[0x8];
-    unsigned short n08;                     // 0x08
-    char _unk0x0A[0xF8];
-    unsigned char n102;                     // 0x102
-    char _unk0x103[0x3];
-    unsigned char n106;                     // 0x106
-    char _unk0x107[0x1A9A9];
-    unsigned char n1AAB0;                   // 0x1AAB0
-};
 struct Object_140DB0280_2
 {
     char _unk0x00[0x40];
@@ -92,15 +81,15 @@ void sub_0000000140DAFF50(D2GameStrc* pArg1, void* pArg2, unsigned char bAct)
 }
 
 // 0x0000000140DB0280
-void sub_0000000140DB0280(Object_140DB0280* pArg1, UNIT* pArg2)
+void sub_0000000140DB0280(D2GameStrc* pArg1, UNIT* pArg2)
 {
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrEval.cpp", 151);
     int nLocal2 = STATLIST_GetUnitBaseStat(pArg2, 12, 0);
     int nLocal3 = StatsGetCurrentStat(pArg2, 13, 0);
-    unsigned char nLocal4 = pArg1->n106;
+    unsigned char nLocal4 = pArg1->gameVersion;
     int nLocal5 = DATATBLS_GetCurrentLevelFromExp(nLocal4, nLocal1, nLocal3);
     STATLIST_SetUnitStat(pArg2, 12, nLocal5, 0);
-    STATLIST_SetUnitStat(pArg2, 30, DATATBLS_GetLevelThreshold(pArg1->n106, nLocal1, nLocal5), 0);
+    STATLIST_SetUnitStat(pArg2, 30, DATATBLS_GetLevelThreshold(pArg1->gameVersion, nLocal1, nLocal5), 0);
     int nLocal6 = nLocal5 - nLocal2;
     if (nLocal6 <= 0)
         return;
@@ -112,8 +101,8 @@ void sub_0000000140DB0280(Object_140DB0280* pArg1, UNIT* pArg2)
             pLocal7 = pLocal9;
     }
     if (pLocal7 == pArg2)
-        pArg1->n102 = STATLIST_GetUnitBaseStat(pArg2, 12, 0);
-    D2CharStatsTxt* pLocal10 = (D2CharStatsTxt*)sub_000000014038E4C0(pArg1->n106, nLocal1);
+        pArg1->nCreatorLevel = STATLIST_GetUnitBaseStat(pArg2, 12, 0);
+    D2CharStatsTxt* pLocal10 = (D2CharStatsTxt*)sub_000000014038E4C0(pArg1->gameVersion, nLocal1);
     if (!pLocal10)
         return;
     int nLocal11 = STATLIST_GetUnitBaseStat(pArg2, 7, 0) + (pLocal10->LifePerLevel * nLocal6 << 6);
@@ -135,8 +124,8 @@ void sub_0000000140DB0280(Object_140DB0280* pArg1, UNIT* pArg2)
     sub_0000000140DB0AF0(pArg1, pArg2);
     D2GAME_UpdatePlayerVitals(pArg1, pArg2);
     D2GAME_UpdatePlayerItems(pArg1, pArg2, 1);
-    Object_140DB0280_2** pLocal17 = (Object_140DB0280_2**)sub_0000000140BA3EF0(&pArg1->n1AAB0);
-    ((*pLocal17)->p40)(pLocal17, pArg1->n08, UnitGetPlayerDataPtr(pArg2), (short)nLocal1, (short)nLocal5);
+    Object_140DB0280_2** pLocal17 = (Object_140DB0280_2**)sub_0000000140BA3EF0(&pArg1->eventTable);
+    ((*pLocal17)->p40)(pLocal17, (*(unsigned short*)&pArg1->wGameID), UnitGetPlayerDataPtr(pArg2), (short)nLocal1, (short)nLocal5);
 }
 
 // 0x0000000140DB06F0

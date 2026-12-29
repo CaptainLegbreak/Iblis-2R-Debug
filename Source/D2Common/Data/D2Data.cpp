@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include "bc/assert.h"
 #include "D2Common/DataPrivate.h"
+#include "D2Common/Types.h"
 
 
 struct Allocator_140335370;
@@ -20,28 +21,16 @@ struct Names_14090AA80;
 struct Object_140906290;
 struct Object_140906290_1;
 struct Object_140906400;
-struct Object_140906400_1;
+struct Object_140909580;
 struct Object_140906770;
-struct Object_140906770_10;
-struct Object_140906770_1;
-struct Object_140906770_2;
-struct Object_140906770_3;
-struct Object_140906770_4;
-struct Object_140906770_5;
-struct Object_140906770_6;
-struct Object_140906770_7;
-struct Object_140906770_8;
-struct Object_140906770_9;
-struct Object_140906D00;
-struct Object_140906D00_1;
-struct Object_140906D00_2;
+struct Object_140924FB0;
 struct Object_140906EB0;
+struct Object_140906D00;
 struct Object_140908D50;
 struct Object_140909240;
 struct Object_140909240_1;
 struct Object_140909480;
 struct Object_140909480_1;
-struct Object_140909580;
 struct Object_140909580_1;
 struct Object_1409098A0;
 struct Object_14090A1D0;
@@ -116,69 +105,13 @@ struct Object_140906400
 {
     unsigned char n00;                      // 0x00
 };
-struct Object_140906400_1
-{
-    char _unk0x00[0x28];
-};
 struct Object_140906770
 {
     long long _unk0x00[98];
 };
-struct Object_140906770_1
-{
-    void* _unk0x00[2];
-};
-struct Object_140906770_10
-{
-    void* _unk0x00[3];
-};
-struct Object_140906770_2
-{
-    void* _unk0x00[2];
-};
-struct Object_140906770_3
-{
-    void* _unk0x00[2];
-};
-struct Object_140906770_4
-{
-    void* _unk0x00[2];
-};
-struct Object_140906770_5
-{
-    void* _unk0x00[2];
-};
-struct Object_140906770_6
-{
-    void* _unk0x00[2];
-};
-struct Object_140906770_7
-{
-    void* _unk0x00[2];
-};
-struct Object_140906770_8
-{
-    void* _unk0x00[2];
-};
-struct Object_140906770_9
-{
-    void* _unk0x00[2];
-};
 struct Object_140906D00
 {
     long long _unk0x00[98];
-};
-struct Object_140906D00_1
-{
-    void* _unk0x00[2];
-};
-struct Object_140906D00_2
-{
-    void* _unk0x00[2];
-};
-struct Object_140906EB0
-{
-    void* _unk0x00[2];
 };
 struct Object_140908D50
 {
@@ -206,10 +139,6 @@ struct Object_140909480_1
 {
     char _unk0x00[0xF8];
     unsigned char nF8;                  // 0xF8
-};
-struct Object_140909580
-{
-    unsigned char m_func;                      // 0x00
 };
 struct Object_140909580_1
 {
@@ -280,7 +209,6 @@ extern char g_0000000149E908F0[];   // 0x0000000149E908F0
 extern char g_0000000149E908F8[];   // 0x0000000149E908F8
 extern char g_00000001499904A8[];   // 0x00000001499904A8
 extern char g_0000000149990368[];   // 0x0000000149990368
-
 
 
 static void sub_0000000140906EB0();
@@ -402,7 +330,7 @@ void sub_0000000140906400(int nArg1)
         sub_00000001419A8760((void**)g_0000000149E908F0);
         sub_00000001419A8760((void**)g_0000000149E908F8);
         Object_140906400 tLocal1 = {};
-        Object_140906400_1 tLocal2;
+        Object_140909580 tLocal2;
         sub_00000001409077F0(&tLocal2, tLocal1.n00);
         ((void(*)(int, sub_0000000140908CA0_Arg))sub_00000001409065D0)(nArg1, sub_0000000140908CA0_Arg(&tLocal2));
         sub_0000000140908F90(&tLocal2);
@@ -487,10 +415,10 @@ void sub_0000000140906770(int nArg1)
         LogWrite("LOCALE", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Data\\D2Data.cpp", 218, "Using Locale %s", sub_0000000140F4C340(nArg1));
         Object_140906770 tLocal1;
         sub_0000000140340B00(&tLocal1, (void*)"locales/data/%s/data/local", sub_0000000140F4C340(nArg1));
-        Object_140906770_1 tLocal3;
+        Object_140906EB0 tLocal3;
         void* pLocal2 = &tLocal3;
         void* pLocal4 = sub_0000000140384160((Object_140384160*)pLocal2, &tLocal1);
-        Object_140906770_2 tLocal6;
+        Object_140906EB0 tLocal6;
         void* pLocal5 = &tLocal6;
         void* pLocal7 = sub_0000000140384160((Object_140384160*)pLocal5, (void*)"data/local");
         void* pLocal8 = g_0000000149E90900;
@@ -501,10 +429,10 @@ void sub_0000000140906770(int nArg1)
             LogWrite("LOCALE", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Data\\D2Data.cpp", 227, "Failed to load localized data path: %s", &tLocal1);
         }
         sub_0000000140340B00(&tLocal1, (void*)"locales/audio/%s/data/local", sub_0000000140F4C340(nArg1));
-        Object_140906770_3 tLocal10;
+        Object_140906EB0 tLocal10;
         void* pLocal9 = &tLocal10;
         void* pLocal11 = sub_0000000140384160((Object_140384160*)pLocal9, &tLocal1);
-        Object_140906770_4 tLocal13;
+        Object_140906EB0 tLocal13;
         void* pLocal12 = &tLocal13;
         void* pLocal14 = sub_0000000140384160((Object_140384160*)pLocal12, (void*)"data/local");
         void* pLocal15 = g_0000000149E90900;
@@ -515,10 +443,10 @@ void sub_0000000140906770(int nArg1)
             LogWrite("LOCALE", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Data\\D2Data.cpp", 236, "Failed to load localized audio path: %s", &tLocal1);
         }
         sub_0000000140340B00(&tLocal1, (void*)"locales/data/%s/data/hd/local", sub_0000000140F4C340(nArg1));
-        Object_140906770_5 tLocal17;
+        Object_140906EB0 tLocal17;
         void* pLocal16 = &tLocal17;
         void* pLocal18 = sub_0000000140384160((Object_140384160*)pLocal16, &tLocal1);
-        Object_140906770_6 tLocal20;
+        Object_140906EB0 tLocal20;
         void* pLocal19 = &tLocal20;
         void* pLocal21 = sub_0000000140384160((Object_140384160*)pLocal19, (void*)"data/hd/local");
         void* pLocal22 = g_0000000149E90900;
@@ -529,10 +457,10 @@ void sub_0000000140906770(int nArg1)
             LogWrite("LOCALE", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Data\\D2Data.cpp", 244, "Failed to load localized data path: %s", &tLocal1);
         }
         sub_0000000140340B00(&tLocal1, (void*)"locales/data/%s/data/hd/global/video", sub_0000000140F4C340(nArg1));
-        Object_140906770_7 tLocal24;
+        Object_140906EB0 tLocal24;
         void* pLocal23 = &tLocal24;
         void* pLocal25 = sub_0000000140384160((Object_140384160*)pLocal23, &tLocal1);
-        Object_140906770_8 tLocal27;
+        Object_140906EB0 tLocal27;
         void* pLocal26 = &tLocal27;
         void* pLocal28 = sub_0000000140384160((Object_140384160*)pLocal26, (void*)"data/hd/global/video");
         void* pLocal29 = g_0000000149E90900;
@@ -543,10 +471,10 @@ void sub_0000000140906770(int nArg1)
             LogWrite("LOCALE", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Data\\D2Data.cpp", 253, "Failed to load localized data path: %s", &tLocal1);
         }
         sub_0000000140340B00(&tLocal1, (void*)"locales/audio/%s/data/hd/local", sub_0000000140F4C340(nArg1));
-        Object_140906770_9 tLocal31;
+        Object_140906EB0 tLocal31;
         void* pLocal30 = &tLocal31;
         void* pLocal32 = sub_0000000140384160((Object_140384160*)pLocal30, &tLocal1);
-        Object_140906770_10 tLocal34;
+        Object_140924FB0 tLocal34;
         void* pLocal33 = &tLocal34;
         void* pLocal35 = sub_0000000140384160((Object_140384160*)pLocal33, (void*)"data/hd/local");
         void* pLocal36 = g_0000000149E90900;
@@ -570,14 +498,14 @@ void sub_0000000140906D00(int nArg1)
         Object_140906D00 tLocal3;
         sub_0000000140340B00(&tLocal3, (void*)"%s/data/locales/data/%s/", pLocal2, pLocal1);
         sub_000000014033CA50((void*)"locale data overlay directory: %s\n", &tLocal3);
-        Object_140906D00_1 tLocal5;
+        Object_140906EB0 tLocal5;
         void* pLocal4 = &tLocal5;
         *(long long*)g_0000000149E908D8 = (long long)sub_00000001434D0C70(sub_0000000140384160((Object_140384160*)pLocal4, &tLocal3), 1, 0x2713, 0, 0, (bool)1);
         void* pLocal6 = sub_0000000140F4C340(nArg1);
         void* pLocal7 = sub_00000001419A9270();
         sub_0000000140340B00(&tLocal3, (void*)"%s/data/locales/audio/%s/", pLocal7, pLocal6);
         sub_000000014033CA50((void*)"locale audio overlay directory: %s\n", &tLocal3);
-        Object_140906D00_2 tLocal9;
+        Object_140906EB0 tLocal9;
         void* pLocal8 = &tLocal9;
         *(long long*)g_0000000149E908E0 = (long long)sub_00000001434D0C70(sub_0000000140384160((Object_140384160*)pLocal8, &tLocal3), 1, 0x2714, 0, 0, (bool)1);
     }

@@ -6,37 +6,30 @@
 #include <cstring>
 #include "D2HaltAssert.h"
 #include "D2Common/DrlgPrivate.h"
+#include "D2R/Drlg.h"
+#include "D2Common/Types.h"
 
 
 struct Object_140B816D0;
-struct Object_140B81950;
+struct Object_1409C3C30;
 struct Object_140B81950_1;
 struct Object_140B81950_2;
-struct Object_140B81950_3;
 struct Object_140B81BA0;
 struct Object_140B81BA0_1;
-struct Object_140B81BA0_2;
 struct Object_140B81D10;
 struct Object_140B81D10_1;
 struct Object_140B81E20;
 struct Object_140B81E20_1;
 struct Object_140B82250;
 struct Object_140B82250_1;
-struct Object_140B82250_2;
+struct DrlgCoords;
 struct Object_140B82690;
 struct Object_140B827B0;
 struct Object_140B827B0_1;
-struct Object_140B82960;
 struct Object_140B82B60;
 struct Object_140B82D20;
-struct Object_140B82D20_1;
-struct Object_140B830A0;
-struct Object_140B83330;
-struct Object_140B83330_1;
+struct Object_140B41A60;
 struct Object_140B836D0;
-struct Object_140B83740;
-struct Object_140B83880;
-struct Object_140B839C0;
 
 
 typedef void (*Fn_140B815D0)(void*, void*);
@@ -47,15 +40,6 @@ struct Object_140B816D0
     int n00;                            // 0x00
     int n04;                            // 0x04
 };
-struct Object_140B81950
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    char _unk0x10[0x8];
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
-};
 struct Object_140B81950_1
 {
     char _unk0x00[0x8];
@@ -65,10 +49,6 @@ struct Object_140B81950_2
 {
     char _unk0x00[0x8];
     unsigned char n08;                  // 0x08
-};
-struct Object_140B81950_3
-{
-    char _unk0x00[1];
 };
 struct Object_140B81BA0
 {
@@ -84,10 +64,6 @@ struct Object_140B81BA0_1
     char _unk0x00[0x8];
     unsigned char n08;                  // 0x08
 };
-struct Object_140B81BA0_2
-{
-    char _unk0x00[1];
-};
 struct Object_140B81D10
 {
     char _unk0x00[0x8];
@@ -101,31 +77,12 @@ struct Object_140B81D10_1
 {
     char _unk0x00[0x8];
 };
-struct Object_140B81E20
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    char _unk0x08[0x8];
-    Object_140B81E20_1* p10;            // 0x10
-};
 struct Object_140B81E20_1
 {
     int n00;                            // 0x00
     int n04;                            // 0x04
 };
-struct Object_140B82250
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    char _unk0x08[0x8];
-    Object_140B82250_1* p10;                // 0x10
-};
 struct Object_140B82250_1
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-};
-struct Object_140B82250_2
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
@@ -155,16 +112,6 @@ struct Object_140B827B0_1
     char _unk0x14[0x4];
     void* p18;                              // 0x18
 };
-struct Object_140B82960
-{
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    int n10;                                // 0x10
-    char _unk0x14[0x4];
-    long long n18;                          // 0x18
-    int* p20;                               // 0x20
-};
 struct Object_140B82B60
 {
     char _unk0x00[0x8];
@@ -182,83 +129,27 @@ struct Object_140B82D20
     int n08;                            // 0x08
     int n0C;                            // 0x0C
 };
-struct Object_140B82D20_1
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    char _unk0x14[0x4];
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
-};
-struct Object_140B830A0
-{
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    int n10;                                // 0x10
-    char _unk0x14[0x4];
-    void* p18;                              // 0x18
-    int* p20;                               // 0x20
-};
-struct Object_140B83330
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-};
-struct Object_140B83330_1
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    char _unk0x14[0x4];
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
-};
 struct Object_140B836D0
 {
     char _unk0x00[0x18];
     void* p18;                              // 0x18
     void* p20;                              // 0x20
 };
-struct Object_140B83740
-{
-    char _unk0x00[0x18];
-    void* p18;                              // 0x18
-    void* p20;                              // 0x20
-};
-struct Object_140B83880
-{
-    char _unk0x00[0x18];
-    void* p18;                              // 0x18
-    void* p20;                              // 0x20
-};
-struct Object_140B839C0
-{
-    char _unk0x00[0x18];
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
-};
 
 extern Fn_g_00000001499BDFA0 g_00000001499BDFA0[];   // 0x00000001499BDFA0
 // iblis: differs this file reads it as another type
 
 
-
-static bool sub_0000000140B83880(Object_140B83880* ptGrid, int nArg2, int nArg3);
-static void* sub_0000000140B839C0(Object_140B839C0* pArg1, int nArg2, int nArg3);
+static bool sub_0000000140B83880(Object_1409C3C30* ptGrid, int nArg2, int nArg3);
+static void* sub_0000000140B839C0(Object_1409C3C30* pArg1, int nArg2, int nArg3);
 
 
 // 0x0000000140B815D0
 void sub_0000000140B815D0(D2DrlgGridStrc* pArg1, int nArg2, int nArg3, void* pArg4, int nArg5)
 {
 #line 109 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgGrid.cpp"
-    D2_HALT_ASSERT_TEXT(sub_0000000140B83880((Object_140B83880*)pArg1, nArg2, nArg3), "sVerifyGridAndInput(ptGrid, nX, nY)");
-    void* pLocal1 = sub_0000000140B839C0((Object_140B839C0*)pArg1, nArg2, nArg3);
+    D2_HALT_ASSERT_TEXT(sub_0000000140B83880((Object_1409C3C30*)pArg1, nArg2, nArg3), "sVerifyGridAndInput(ptGrid, nX, nY)");
+    void* pLocal1 = sub_0000000140B839C0((Object_1409C3C30*)pArg1, nArg2, nArg3);
 #line 113 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgGrid.cpp"
     D2_HALT_ASSERT_TEXT(((Fn_140B815D0*)g_00000001499BDFA0)[nArg5], "sgpfnGridOperaters[eOp]");
     ((Fn_140B815D0*)g_00000001499BDFA0)[nArg5](pLocal1, pArg4);
@@ -270,8 +161,8 @@ void sub_0000000140B816D0(void* pArg1, Object_140B816D0* ptVertex, void* pArg3, 
 #line 122 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgGrid.cpp"
     D2_HALT_ASSERT(ptVertex);
 #line 123 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgGrid.cpp"
-    D2_HALT_ASSERT_TEXT(sub_0000000140B83880((Object_140B83880*)pArg1, ptVertex->n00, ptVertex->n04), "sVerifyGridAndInput(ptGrid, ptVertex->nX, ptVertex->nY)");
-    void* pLocal1 = sub_0000000140B839C0((Object_140B839C0*)pArg1, ptVertex->n00, ptVertex->n04);
+    D2_HALT_ASSERT_TEXT(sub_0000000140B83880((Object_1409C3C30*)pArg1, ptVertex->n00, ptVertex->n04), "sVerifyGridAndInput(ptGrid, ptVertex->nX, ptVertex->nY)");
+    void* pLocal1 = sub_0000000140B839C0((Object_1409C3C30*)pArg1, ptVertex->n00, ptVertex->n04);
 #line 127 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgGrid.cpp"
     D2_HALT_ASSERT_TEXT(((long long*)g_00000001499BDFA0)[nArg4], "sgpfnGridOperaters[eOp]");
     ((void (*)(void*, void*))((void*)((long long*)g_00000001499BDFA0)[nArg4]))(pLocal1, pArg3);
@@ -281,8 +172,8 @@ void sub_0000000140B816D0(void* pArg1, Object_140B816D0* ptVertex, void* pArg3, 
 void* sub_0000000140B81820(void* pArg1, int nArg2, int nArg3)
 {
 #line 136 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgGrid.cpp"
-    D2_HALT_ASSERT_TEXT(sub_0000000140B83880((Object_140B83880*)pArg1, nArg2, nArg3), "sVerifyGridAndInput(ptGrid, nX, nY)");
-    void* pLocal1 = sub_0000000140B839C0((Object_140B839C0*)pArg1, nArg2, nArg3);
+    D2_HALT_ASSERT_TEXT(sub_0000000140B83880((Object_1409C3C30*)pArg1, nArg2, nArg3), "sVerifyGridAndInput(ptGrid, nX, nY)");
+    void* pLocal1 = sub_0000000140B839C0((Object_1409C3C30*)pArg1, nArg2, nArg3);
     return pLocal1;
 }
 
@@ -290,13 +181,13 @@ void* sub_0000000140B81820(void* pArg1, int nArg2, int nArg3)
 void* GridGetVal(D2DrlgGridStrc* pArg1, int nArg2, int nArg3)
 {
 #line 148 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgGrid.cpp"
-    D2_HALT_ASSERT_TEXT(sub_0000000140B83880((Object_140B83880*)pArg1, nArg2, nArg3), "sVerifyGridAndInput(ptGrid, nX, nY)");
-    void** pLocal1 = (void**)sub_0000000140B839C0((Object_140B839C0*)pArg1, nArg2, nArg3);
+    D2_HALT_ASSERT_TEXT(sub_0000000140B83880((Object_1409C3C30*)pArg1, nArg2, nArg3), "sVerifyGridAndInput(ptGrid, nX, nY)");
+    void** pLocal1 = (void**)sub_0000000140B839C0((Object_1409C3C30*)pArg1, nArg2, nArg3);
     return *pLocal1;
 }
 
 // 0x0000000140B81950
-void sub_0000000140B81950(Object_140B81950* pArg1, void* pArg2, int nArg3)
+void sub_0000000140B81950(Object_1409C3C30* pArg1, void* pArg2, int nArg3)
 {
     Object_140B81950_1* pLocal1 = (Object_140B81950_1*)((void**)pArg1->p18 + ((int*)pArg1->p20)[0]);
     Object_140B81950_2* pLocal2 = (Object_140B81950_2*)((void**)pArg1->p18 + ((int*)pArg1->p20)[pArg1->n0C - 1]);
@@ -360,9 +251,9 @@ void sub_0000000140B81D10(Object_140B81D10* pArg1, void* pArg2, int nArg3)
 void sub_0000000140B81E20(void* pArg1, Object_140B81E20* pArg2, void* pArg3, int nArg4, int nArg5)
 {
 #line 238 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgGrid.cpp"
-    D2_HALT_ASSERT_TEXT(sub_0000000140B83880((Object_140B83880*)pArg1, pArg2->n00, pArg2->n04), "sVerifyGridAndInput(ptGrid, ptVertex->nX, ptVertex->nY)");
+    D2_HALT_ASSERT_TEXT(sub_0000000140B83880((Object_1409C3C30*)pArg1, pArg2->n00, pArg2->n04), "sVerifyGridAndInput(ptGrid, ptVertex->nX, ptVertex->nY)");
 #line 239 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgGrid.cpp"
-    D2_HALT_ASSERT_TEXT(sub_0000000140B83880((Object_140B83880*)pArg1, pArg2->p10->n00, pArg2->p10->n04), "sVerifyGridAndInput(ptGrid, ptVertex->ptNext->nX, ptVertex->ptNext->nY)");
+    D2_HALT_ASSERT_TEXT(sub_0000000140B83880((Object_1409C3C30*)pArg1, pArg2->p10->n00, pArg2->p10->n04), "sVerifyGridAndInput(ptGrid, ptVertex->ptNext->nX, ptVertex->ptNext->nY)");
     if (pArg2->n00 == pArg2->p10->n00 && pArg2->n04 == pArg2->p10->n04)
     {
         sub_0000000140B815D0((D2DrlgGridStrc*)pArg1, pArg2->n00, pArg2->n04, pArg3, nArg4);
@@ -418,7 +309,7 @@ void sub_0000000140B81E20(void* pArg1, Object_140B81E20* pArg2, void* pArg3, int
     void* pLocal6;
     while (nLocal2 != nLocal3 || nLocal4 != nLocal5)
     {
-        pLocal6 = sub_0000000140B839C0((Object_140B839C0*)pArg1, nLocal2, nLocal4);
+        pLocal6 = sub_0000000140B839C0((Object_1409C3C30*)pArg1, nLocal2, nLocal4);
         ((void (*)(void*, void*))((void*)((long long*)g_00000001499BDFA0)[nArg4]))(pLocal6, pArg3);
         if (nLocal1)
         {
@@ -429,17 +320,17 @@ void sub_0000000140B81E20(void* pArg1, Object_140B81E20* pArg2, void* pArg3, int
             ++nLocal4;
         }
     }
-    pLocal6 = sub_0000000140B839C0((Object_140B839C0*)pArg1, pArg2->n00, pArg2->n04);
+    pLocal6 = sub_0000000140B839C0((Object_1409C3C30*)pArg1, pArg2->n00, pArg2->n04);
     ((void (*)(void*, void*))((void*)((long long*)g_00000001499BDFA0)[nArg4]))(pLocal6, pArg3);
     if (nArg5)
     {
-        pLocal6 = sub_0000000140B839C0((Object_140B839C0*)pArg1, pArg2->p10->n00, pArg2->p10->n04);
+        pLocal6 = sub_0000000140B839C0((Object_1409C3C30*)pArg1, pArg2->p10->n00, pArg2->p10->n04);
         ((void (*)(void*, void*))((void*)((long long*)g_00000001499BDFA0)[nArg4]))(pLocal6, pArg3);
     }
 }
 
 // 0x0000000140B82250
-void sub_0000000140B82250(void* pArg1, Object_140B82250* pArg2, Object_140B82250_2* pArg3, void* pArg4, int nArg5, int nArg6)
+void sub_0000000140B82250(void* pArg1, Object_140B82250* pArg2, DrlgCoords* pArg3, void* pArg4, int nArg5, int nArg6)
 {
     int nLocal1 = pArg2->n00;
     int nLocal2 = pArg2->n04;
@@ -461,15 +352,15 @@ void sub_0000000140B82250(void* pArg1, Object_140B82250* pArg2, Object_140B82250
     }
     else
         nLocal6 = 1;
-    int nLocal7 = nLocal1 - pArg3->n00;
-    int nLocal8 = nLocal2 - pArg3->n04;
+    int nLocal7 = nLocal1 - pArg3->nBackCornerTileX;
+    int nLocal8 = nLocal2 - pArg3->nBackCornerTileY;
     int nLocal9 = 0;
     if (nLocal3 < nLocal4)
     {
         int nLocal10 = 0;
         for (; nLocal10 < nArg6; ++nLocal10)
         {
-            if (sub_0000000140A2B880((Object_140A2B880*)pArg3, nLocal1 + nLocal10, nLocal2))
+            if (sub_0000000140A2B880(pArg3, nLocal1 + nLocal10, nLocal2))
                 sub_0000000140B815D0((D2DrlgGridStrc*)pArg1, nLocal7 + nLocal10, nLocal8, pArg4, nArg5);
         }
         nLocal10 = 0;
@@ -482,11 +373,11 @@ void sub_0000000140B82250(void* pArg1, Object_140B82250* pArg2, Object_140B82250
                 nLocal1 += nLocal5;
                 nLocal9 -= nLocal4;
             }
-            nLocal7 = nLocal1 - pArg3->n00;
-            nLocal8 = nLocal2 - pArg3->n04;
+            nLocal7 = nLocal1 - pArg3->nBackCornerTileX;
+            nLocal8 = nLocal2 - pArg3->nBackCornerTileY;
             for (int nLocal11 = 0; nLocal11 < nArg6; ++nLocal11)
             {
-                if (sub_0000000140A2B880((Object_140A2B880*)pArg3, nLocal1 + nLocal11, nLocal2))
+                if (sub_0000000140A2B880(pArg3, nLocal1 + nLocal11, nLocal2))
                     sub_0000000140B815D0((D2DrlgGridStrc*)pArg1, nLocal7 + nLocal11, nLocal8, pArg4, nArg5);
             }
         }
@@ -495,7 +386,7 @@ void sub_0000000140B82250(void* pArg1, Object_140B82250* pArg2, Object_140B82250
     int nLocal12 = 0;
     for (; nLocal12 < nArg6; ++nLocal12)
     {
-        if (sub_0000000140A2B880((Object_140A2B880*)pArg3, nLocal1, nLocal2 + nLocal12))
+        if (sub_0000000140A2B880(pArg3, nLocal1, nLocal2 + nLocal12))
             sub_0000000140B815D0((D2DrlgGridStrc*)pArg1, nLocal7, nLocal8 + nLocal12, pArg4, nArg5);
     }
     nLocal12 = 0;
@@ -508,11 +399,11 @@ void sub_0000000140B82250(void* pArg1, Object_140B82250* pArg2, Object_140B82250
             nLocal2 += nLocal6;
             nLocal9 -= nLocal3;
         }
-        nLocal7 = nLocal1 - pArg3->n00;
-        nLocal8 = nLocal2 - pArg3->n04;
+        nLocal7 = nLocal1 - pArg3->nBackCornerTileX;
+        nLocal8 = nLocal2 - pArg3->nBackCornerTileY;
         for (int nLocal13 = 0; nLocal13 < nArg6; ++nLocal13)
         {
-            if (sub_0000000140A2B880((Object_140A2B880*)pArg3, nLocal1, nLocal2 + nLocal13))
+            if (sub_0000000140A2B880(pArg3, nLocal1, nLocal2 + nLocal13))
                 sub_0000000140B815D0((D2DrlgGridStrc*)pArg1, nLocal7, nLocal8 + nLocal13, pArg4, nArg5);
         }
     }
@@ -553,7 +444,7 @@ void* sub_0000000140B827B0(Object_140B827B0* pArg1, Object_140B827B0_1* pArg2)
 }
 
 // 0x0000000140B82960
-void sub_0000000140B82960(Object_140B82960* ptGrid, int nArg2, int nArg3)
+void sub_0000000140B82960(Object_1409C3C30* ptGrid, int nArg2, int nArg3)
 {
 #line 484 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgGrid.cpp"
     D2_HALT_ASSERT_TEXT(nArg2 > 0, "nSizeX > 0");
@@ -568,12 +459,12 @@ void sub_0000000140B82960(Object_140B82960* ptGrid, int nArg2, int nArg3)
     unsigned int nLocal3 = (unsigned int)((long long)nArg3 << 2);
     void* pLocal4 = sub_0000000141A00380();
     int* pLocal5 = (int*)sub_00000001409A5980(pLocal4, (void*)(unsigned long long)(nLocal2 + nLocal3));
-    ptGrid->p20 = pLocal5;
-    ptGrid->n18 = (long long)pLocal5 + (unsigned long long)nLocal3;
+    (*(int **)&ptGrid->p20) = pLocal5;
+    (*(long long*)&ptGrid->p18) = (long long)pLocal5 + (unsigned long long)nLocal3;
     int nLocal6 = 0;
     for (int nLocal7 = 0; nLocal7 < nArg3; ++nLocal7)
     {
-        ptGrid->p20[nLocal7] = nLocal6;
+        ((int *)ptGrid->p20)[nLocal7] = nLocal6;
         nLocal6 += nArg2;
     }
     ptGrid->n10 = 0;
@@ -603,7 +494,7 @@ void sub_0000000140B82B60(Object_140B82B60* ptGrid, void* pArg2, int nArg3, int 
 }
 
 // 0x0000000140B82D20
-void sub_0000000140B82D20(Object_140B82D20_1* ptGrid, void* pArg2, Object_140B82D20* pArg3, int nArg4)
+void sub_0000000140B82D20(Object_1409C3C30* ptGrid, void* pArg2, Object_140B82D20* pArg3, int nArg4)
 {
 #line 577 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgGrid.cpp"
     D2_HALT_ASSERT_TEXT(pArg3->n00 >= 0, "ptCoords->nBackCornerTileX >= 0");
@@ -636,7 +527,7 @@ void sub_0000000140B82D20(Object_140B82D20_1* ptGrid, void* pArg2, Object_140B82
 }
 
 // 0x0000000140B830A0
-void sub_0000000140B830A0(Object_140B830A0* ptGrid, int nArg2, int nArg3, void* pArg4, int* pArg5)
+void sub_0000000140B830A0(Object_1409C3C30* ptGrid, int nArg2, int nArg3, void* pArg4, int* pArg5)
 {
 #line 520 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgGrid.cpp"
     D2_HALT_ASSERT_TEXT(nArg2 > 0, "nSizeX > 0");
@@ -653,18 +544,18 @@ void sub_0000000140B830A0(Object_140B830A0* ptGrid, int nArg2, int nArg3, void* 
     D2_HALT_ASSERT_TEXT(nArg3 <= 256, "nSizeY <= MAX_GRID_NOFFSETS");
     ptGrid->p18 = pArg4;
     memset(ptGrid->p18, 0, (long long)nLocal1 << 3);
-    ptGrid->p20 = pArg5;
+    (*(int **)&ptGrid->p20) = pArg5;
     int nLocal2 = 0;
     for (int nLocal3 = 0; nLocal3 < nArg3; ++nLocal3)
     {
-        ptGrid->p20[nLocal3] = nLocal2;
+        ((int *)ptGrid->p20)[nLocal3] = nLocal2;
         nLocal2 += nArg2;
     }
     ptGrid->n10 = 0;
 }
 
 // 0x0000000140B83330
-void sub_0000000140B83330(Object_140B83330_1* ptGrid, void* pArg2, Object_140B83330* pArg3, int nArg4, void* pArg5)
+void sub_0000000140B83330(Object_1409C3C30* ptGrid, void* pArg2, Object_140B41A60* pArg3, int nArg4, void* pArg5)
 {
 #line 607 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgGrid.cpp"
     D2_HALT_ASSERT_TEXT(pArg3->n00 >= 0, "ptCoords->nBackCornerTileX >= 0");
@@ -710,14 +601,14 @@ void sub_0000000140B836D0(Object_140B836D0* pArg1)
 }
 
 // 0x0000000140B83740
-void sub_0000000140B83740(Object_140B83740* pArg1)
+void sub_0000000140B83740(Object_1409C3C30* pArg1)
 {
     pArg1->p18 = nullptr;
     pArg1->p20 = nullptr;
 }
 
 // 0x0000000140B83880
-static bool sub_0000000140B83880(Object_140B83880* ptGrid, int nArg2, int nArg3)
+static bool sub_0000000140B83880(Object_1409C3C30* ptGrid, int nArg2, int nArg3)
 {
 #line 88 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgGrid.cpp"
     D2_HALT_ASSERT(ptGrid);
@@ -731,7 +622,7 @@ static bool sub_0000000140B83880(Object_140B83880* ptGrid, int nArg2, int nArg3)
 }
 
 // 0x0000000140B839C0
-static void* sub_0000000140B839C0(Object_140B839C0* pArg1, int nArg2, int nArg3)
+static void* sub_0000000140B839C0(Object_1409C3C30* pArg1, int nArg2, int nArg3)
 {
     return (void**)((void**)pArg1->p18 + ((int*)pArg1->p20)[nArg3]) + nArg2;
 }

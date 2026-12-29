@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <cstdarg>
 #include "D2Common/LoggingPrivate.h"
+#include "D2Common/Types.h"
 
 
 struct Object_140A26320;
@@ -15,18 +16,6 @@ struct Object_140A26760;
 struct Object_140A26320
 {
     long long _unk0x00[64];
-};
-struct Object_140A26680
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    char _unk0x10[0x18];
-};
-struct Object_140A26680_1
-{
-    void* _unk0x00[5];
 };
 struct Object_140A26760
 {
@@ -41,7 +30,6 @@ struct sub_00000001433997B0_Guard
 extern void* g_0000000149E918C8;   // 0x0000000149E918C8
 extern char g_0000000149E918D0[];   // 0x0000000149E918D0
 extern unsigned char g_0000000149E918D8;   // 0x0000000149E918D8
-
 
 
 static void* sub_0000000140A26680(void* pArg1, void* pArg2);

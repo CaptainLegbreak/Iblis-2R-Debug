@@ -5,6 +5,7 @@
 #include "D2Common/CmnRand.h"
 #include "bc/assert.h"
 #include "D2Common/PathPrivate.h"
+#include "D2Common/Types.h"
 
 
 struct Object_14090B9F0;
@@ -29,27 +30,25 @@ struct Object_140B7C4E0_6;
 struct Object_140B7C4E0_7;
 struct Object_140B7C4E0_8;
 struct Object_140B7C4E0_9;
-struct Object_140B7C910;
 struct Object_140B7C910_1;
-struct Object_140B7C910_2;
-struct Object_140B7C910_3;
 struct Object_140B7C910_4;
 struct Object_140B7CAA0;
 struct Object_140B7CAA0_1;
 struct Object_140B7CAA0_2;
-struct Object_140B7CAA0_3;
 struct Object_140B7CAA0_4;
 struct Object_140B7CAA0_5;
 struct Object_140B7CAA0_6;
 
 
-struct Object_140B7BFE0
+struct Object_140B7C400
 {
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
-    void* p10;                          // 0x10
-    char _unk0x18[0x4];
-    unsigned char n1C;                  // 0x1C
+    char _unk0x00[0x6];
+    short n06;                              // 0x06
+    unsigned short n08;                     // 0x08
+    unsigned short n0A;                     // 0x0A
+    Object_140B7C400_1* p10;                // 0x10
+    char _unk0x18[0x8];
+    Object_140B7C400* p20;                  // 0x20
 };
 struct Object_140B7BFE0_1
 {
@@ -105,15 +104,6 @@ struct Object_140B7C360_1
 struct Object_140B7C360_2
 {
     int n00;                            // 0x00
-};
-struct Object_140B7C400
-{
-    char _unk0x00[0x6];
-    short n06;                              // 0x06
-    char _unk0x08[0x8];
-    Object_140B7C400_1* p10;                // 0x10
-    char _unk0x18[0x8];
-    Object_140B7C400* p20;                  // 0x20
 };
 struct Object_140B7C400_1
 {
@@ -188,29 +178,10 @@ struct Object_140B7C4E0_9
 {
     int n00;                            // 0x00
 };
-struct Object_140B7C910
-{
-    char _unk0x00[0x38];
-    void* p38;                          // 0x38
-};
 struct Object_140B7C910_1
 {
     char _unk0x00[0xC8];
     unsigned char nC8;                  // 0xC8
-};
-struct Object_140B7C910_2
-{
-    char _unk0x00[0x8];
-    unsigned short n08;                 // 0x08
-    unsigned short n0A;                 // 0x0A
-    char _unk0x0C[0x14];
-    Object_140B7C910_3* p20;            // 0x20
-};
-struct Object_140B7C910_3
-{
-    char _unk0x00[0x8];
-    unsigned short n08;                 // 0x08
-    unsigned short n0A;                 // 0x0A
 };
 struct Object_140B7C910_4
 {
@@ -248,17 +219,6 @@ struct Object_140B7CAA0_2
     int n3B624;                         // 0x3B624
     void* p3B628;                       // 0x3B628
 };
-struct Object_140B7CAA0_3
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    char _unk0x08[0x1C];
-    unsigned char n24;                  // 0x24
-    char _unk0x25[0x3];
-    int n28;                            // 0x28
-    char _unk0x2C[0xC];
-    Object_140B7CAA0_4* p38;            // 0x38
-};
 struct Object_140B7CAA0_4
 {
     char _unk0x00[0x40];
@@ -288,15 +248,14 @@ extern char g_0000000145CFEC30[];   // 0x0000000145CFEC30
 extern char g_0000000145CFEE70[];   // 0x0000000145CFEE70
 
 
-
 static void* PATH_IDAStar_GetNewNode(Object_140B7C230* pArg1);
 static void* PATH_GetNeighborsSequence(int nArg1, int nArg2);
 static int sub_0000000140B7C2F0(Object_140B7C2F0* pArg1, int nArg2);
 static void PATH_IDAStar_GetNextNeighborIndex(Object_140B7C360_1* pArg1, Object_140B7C360* pArg2);
 static void* PATH_NextNode(Object_140B7C400* pArg1, Object_140B7C400** pArg2);
 static void* PATH_IDAStar_VisitNodes(Object_140B7C4E0_2* pArg1, int nArg2, Object_140B7C4E0_1* pArg3);
-static int PATH_IDAStar_FlushNodeToDynamicPath(Object_140B7C910_2* pArg1, Object_140B7C910* pArg2);
-static int PATH_IdaStar_ComputePathWithRooms(Object_140B7CAA0_1* pArg1, Object_140B7CAA0_3* pArg2);
+static int PATH_IDAStar_FlushNodeToDynamicPath(Object_140B7C400* pArg1, Object_140B7BFE0* pArg2);
+static int PATH_IdaStar_ComputePathWithRooms(Object_140B7CAA0_1* pArg1, Object_140B7BFE0* pArg2);
 
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 extern "C" void* memset(void*, int, unsigned long long);
@@ -343,7 +302,7 @@ int sub_0000000140B7BFE0(Object_140B7BFE0* pArg1)
         tLocal2.n04 -= 10;
         tLocal2.n0C += 20;
     }
-    int nLocal1 = PATH_IdaStar_ComputePathWithRooms((Object_140B7CAA0_1*)(&tLocal2), (Object_140B7CAA0_3*)pArg1);
+    int nLocal1 = PATH_IdaStar_ComputePathWithRooms((Object_140B7CAA0_1*)(&tLocal2), pArg1);
     return nLocal1;
 }
 
@@ -499,7 +458,7 @@ static void* PATH_IDAStar_VisitNodes(Object_140B7C4E0_2* pArg1, int nArg2, Objec
 }
 
 // 0x0000000140B7C910
-static int PATH_IDAStar_FlushNodeToDynamicPath(Object_140B7C910_2* pArg1, Object_140B7C910* pArg2)
+static int PATH_IDAStar_FlushNodeToDynamicPath(Object_140B7C400* pArg1, Object_140B7BFE0* pArg2)
 {
     Object_140B7C910_1* pLocal2 = (Object_140B7C910_1*)pArg2->p38;
     void* pLocal3 = &pLocal2->nC8;
@@ -521,7 +480,7 @@ static int PATH_IDAStar_FlushNodeToDynamicPath(Object_140B7C910_2* pArg1, Object
                 nLocal5 = nLocal7;
             }
         }
-        pArg1 = (Object_140B7C910_2*)pArg1->p20;
+        pArg1 = (Object_140B7C400*)pArg1->p20;
     }
     if (nLocal1 <= 1 || nLocal1 >= 78)
     {
@@ -532,7 +491,7 @@ static int PATH_IDAStar_FlushNodeToDynamicPath(Object_140B7C910_2* pArg1, Object
 }
 
 // 0x0000000140B7CAA0
-static int PATH_IdaStar_ComputePathWithRooms(Object_140B7CAA0_1* pArg1, Object_140B7CAA0_3* pArg2)
+static int PATH_IdaStar_ComputePathWithRooms(Object_140B7CAA0_1* pArg1, Object_140B7BFE0* pArg2)
 {
     Object_140B7CAA0 tLocal3;
     Object_140B7CAA0_2* pLocal2 = (Object_140B7CAA0_2*)(&tLocal3);
@@ -618,7 +577,7 @@ static int PATH_IdaStar_ComputePathWithRooms(Object_140B7CAA0_1* pArg1, Object_1
     int nLocal1 = 0;
     if (pLocal12)
     {
-        nLocal1 = PATH_IDAStar_FlushNodeToDynamicPath((Object_140B7C910_2*)pLocal12, (Object_140B7C910*)pArg2);
+        nLocal1 = PATH_IDAStar_FlushNodeToDynamicPath((Object_140B7C400*)pLocal12, pArg2);
         if (nLocal1 >= 78)
         {
             nLocal1 = 0;

@@ -233,7 +233,8 @@ struct D2ItemStatCostTxt                 // ItemStatCost.txt
     unsigned char opParam;                  // 0x51
     unsigned short opBase;                  // 0x52
     unsigned short opStat[3];               // 0x54  op stat1 to op stat3
-    char _unk0x5A[0x80];
+    unsigned char n5A;                      // 0x5A
+    char _unk0x5B[0x7F];
     unsigned char nDA;                      // 0xDA  no column
     char _unk0xDB[0x61];
     int stuff;                              // 0x13C

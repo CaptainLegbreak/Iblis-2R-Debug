@@ -1,4 +1,5 @@
 #pragma once
+#include "D2Common/Types.h"
 // What the files of D2Common/Items share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
@@ -28,16 +29,15 @@ struct Object_140914E60;
 struct Object_1409156D0_2;
 struct Object_140A40AB0;
 struct Object_140A40BB0;
-struct Object_140A41AB0;
 struct Object_140A423C0;
 struct Object_140A43490;
 struct Object_140A448A0;
 struct Object_140A49020_5;
 struct Object_140A4AE40;
 struct Object_140A4B3E0_1;
-struct Object_140A4D110_3;
-struct Object_140A4D110_5;
-struct Object_140A4D110_6;
+struct Object_140A4CBA0_2;
+struct Object_140A4CBA0_4;
+struct Object_140A4CBA0_5;
 struct Object_140A50290_1;
 struct Object_140A7FFC0;
 struct Object_140B1AC30;
@@ -48,39 +48,18 @@ struct Object_140B1B6F0;
 struct Object_140B1B7D0;
 struct Object_140B1B990;
 struct Object_140B20A30;
-struct Object_140B20B80;
-struct Object_140B20CC0;
-struct Object_140B20E20;
-struct Object_140B20F70;
-struct Object_140B213B0;
-struct Object_140B217E0;
-struct Object_140B21CB0;
-struct Object_140B21DD0;
-struct Object_140B21F40;
-struct Object_140B22070;
-struct Object_140B22240;
 struct Object_140B22470;
 struct Object_140B22700;
 struct Object_140B22B30;
-struct Object_140B22E50;
-struct Object_140B22FE0;
-struct Object_140B23170;
-struct Object_140B234A0;
-struct Object_140B235C0;
-struct Object_140B236E0;
-struct Object_140B23800;
-struct Object_140B23920;
-struct Object_140B24210;
-struct Object_140B26C80_1;
-struct Object_140B278E0;
+struct Object_140B1BDE0;
 struct Object_140B27A90;
+struct Object_140B278E0;
 struct Object_140B27BB0;
 struct Object_140B27BB0_1;
-struct Object_140B29820;
 struct Object_140B299E0;
 struct Object_140B29A80_1;
 struct Object_140B29D00;
-struct Object_140B29D00_3;
+struct Object_140B26C80_2;
 struct Object_140B29D00_6;
 struct Object_140B29DE0;
 struct Object_140B2A000;
@@ -118,43 +97,43 @@ void sub_0000000140B1C8A0(void* pArg1, void* pArg2, int nArg3);   // 0x000000014
 void sub_0000000140B20650(unsigned char nArg1, void* pArg2, void* pArg3);   // 0x0000000140B20650
 int ITEMMODS_RollRandomValueInRange(void* pArg1, int nArg2, int nArg3);   // 0x0000000140B206D0
 int ITEMMODS_PropertyFunc01(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20A30* ptProperty, int nArg6, short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B20A30
-int ITEMMODS_PropertyFunc02(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20B80* ptProperty, int nArg6, short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B20B80
-int ITEMMODS_PropertyFunc03(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20CC0* ptProperty, int nArg6, short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B20CC0
-int ITEMMODS_PropertyFunc04(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20E20* ptProperty, int nArg6, short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B20E20
-int ITEMMODS_PropertyFunc05(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20F70* ptProperty, int nArg6, void*, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B20F70
-int ITEMMODS_PropertyFunc06(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B213B0* ptProperty, int nArg6, void*, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B213B0
-int ITEMMODS_PropertyFunc07(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B217E0* ptProperty, int nArg6, unsigned short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B217E0
-int ITEMMODS_PropertyFunc08(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B21CB0* ptProperty, int nArg6, unsigned short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B21CB0
-int ITEMMODS_PropertyFunc09(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B21DD0* ptProperty, int nArg6, unsigned short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B21DD0
-int ITEMMODS_PropertyFunc24(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B21F40* ptProperty, int nArg6, unsigned short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B21F40
-int ITEMMODS_PropertyFunc10(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B22070* ptProperty, int nArg6, unsigned short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B22070
-int ITEMMODS_PropertyFunc11(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B22240* ptProperty, int nArg6, unsigned short nArg7, void*, void*, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B22240
+int ITEMMODS_PropertyFunc02(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20A30* ptProperty, int nArg6, short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B20B80
+int ITEMMODS_PropertyFunc03(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20A30* ptProperty, int nArg6, short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B20CC0
+int ITEMMODS_PropertyFunc04(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20A30* ptProperty, int nArg6, short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B20E20
+int ITEMMODS_PropertyFunc05(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20A30* ptProperty, int nArg6, void*, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B20F70
+int ITEMMODS_PropertyFunc06(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20A30* ptProperty, int nArg6, void*, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B213B0
+int ITEMMODS_PropertyFunc07(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20A30* ptProperty, int nArg6, unsigned short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B217E0
+int ITEMMODS_PropertyFunc08(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20A30* ptProperty, int nArg6, unsigned short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B21CB0
+int ITEMMODS_PropertyFunc09(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20A30* ptProperty, int nArg6, unsigned short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B21DD0
+int ITEMMODS_PropertyFunc24(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20A30* ptProperty, int nArg6, unsigned short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B21F40
+int ITEMMODS_PropertyFunc10(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20A30* ptProperty, int nArg6, unsigned short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B22070
+int ITEMMODS_PropertyFunc11(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20A30* ptProperty, int nArg6, unsigned short nArg7, void*, void*, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B22240
 int ITEMMODS_PropertyFunc14(unsigned char nArg1, int nArg2, void* pArg3, UNIT* hItem, Object_140B22470* ptProperty, void* pArg6, void* pArg7, void* pArg8, int nArg9);   // 0x0000000140B22470
 int ITEMMODS_PropertyFunc19(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B22700* ptProperty, void*, short nArg7, void*, int nArg9, int nArg10, int nArg11);   // 0x0000000140B22700
 int ITEMMODS_PropertyFunc18(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B22B30* ptProperty, void* pArg6, short nArg7, void* pArg8, int nArg9, int nArg10, int nArg11);   // 0x0000000140B22B30
-int ITEMMODS_PropertyFunc15(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B22E50* ptProperty, int nArg6, short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B22E50
-int ITEMMODS_PropertyFunc16(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B22FE0* ptProperty, int nArg6, short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B22FE0
-int ITEMMODS_PropertyFunc17(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B23170* ptProperty, int nArg6, short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B23170
+int ITEMMODS_PropertyFunc15(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20A30* ptProperty, int nArg6, short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B22E50
+int ITEMMODS_PropertyFunc16(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20A30* ptProperty, int nArg6, short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B22FE0
+int ITEMMODS_PropertyFunc17(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20A30* ptProperty, int nArg6, short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B23170
 int ITEMMODS_PropertyFunc20(unsigned char nArg1, int nArg2, void* pArg3, UNIT* pArg4, void* ptProperty, void* pArg6, void* pArg7, void* pArg8, void* pArg9, int nArg10, int nArg11);   // 0x0000000140B23350
-int ITEMMODS_PropertyFunc21(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B234A0* ptProperty, int nArg6, unsigned short nArg7, unsigned short nArg8, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B234A0
-int ITEMMODS_PropertyFunc36(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B235C0* ptProperty, int nArg6, unsigned short nArg7, short nArg8, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B235C0
-int ITEMMODS_PropertyFunc22(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B236E0* ptProperty, int nArg6, unsigned short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B236E0
-int ITEMMODS_PropertyFunc12(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B23800* ptProperty, int nArg6, unsigned short nArg7, void*, void*, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B23800
-int ITEMMODS_PropertyFunc13(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B23920* pArg5, int nArg6, short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B23920
+int ITEMMODS_PropertyFunc21(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20A30* ptProperty, int nArg6, unsigned short nArg7, unsigned short nArg8, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B234A0
+int ITEMMODS_PropertyFunc36(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20A30* ptProperty, int nArg6, unsigned short nArg7, short nArg8, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B235C0
+int ITEMMODS_PropertyFunc22(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20A30* ptProperty, int nArg6, unsigned short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B236E0
+int ITEMMODS_PropertyFunc12(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20A30* ptProperty, int nArg6, unsigned short nArg7, void*, void*, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B23800
+int ITEMMODS_PropertyFunc13(unsigned char nArg1, int nArg2, void* pArg3, void* pArg4, Object_140B20A30* pArg5, int nArg6, short nArg7, void*, int nArg9, int nArg10, int nArg11, void* pArg12);   // 0x0000000140B23920
 int ITEMMODS_PropertyFunc23(unsigned char nArg1, int nArg2, void* pArg3, UNIT* hItem, void* ptProperty);   // 0x0000000140B23AD0
-int sub_0000000140B24210(Object_140B24210* pArg1, void* pArg2);   // 0x0000000140B24210
-void sub_0000000140B26C80(Object_140B26C80_1* pArg1);   // 0x0000000140B26C80
+int sub_0000000140B24210(Object_140B1BDE0* pArg1, void* pArg2);   // 0x0000000140B24210
+void sub_0000000140B26C80(Object_140B27A90* pArg1);   // 0x0000000140B26C80
 void* sub_0000000140B278E0(Object_140B278E0* pArg1, Object_140B278E0* pArg2, void* pArg3, unsigned char nArg4);   // 0x0000000140B278E0
 void* sub_0000000140B27A90(Object_140B27A90* pArg1);   // 0x0000000140B27A90
 bool sub_0000000140B27BB0(Object_140B27BB0* pArg1, Object_140B27BB0_1* pArg2);   // 0x0000000140B27BB0
 int sub_0000000140B297E0(void* pArg1, void* pArg2);   // 0x0000000140B297E0
-int sub_0000000140B29820(Object_140B29820* pArg1, void* pArg2);   // 0x0000000140B29820
+int sub_0000000140B29820(Object_140B27A90* pArg1, void* pArg2);   // 0x0000000140B29820
 int DataTablesGetNumMagicProperties(unsigned char nArg1);   // 0x0000000140B299A0
 int sub_0000000140B299E0(Object_140B299E0* pArg1);   // 0x0000000140B299E0
 void* sub_0000000140B29A20(void* pArg1, int nArg2, void* pArg3);   // 0x0000000140B29A20
 void* sub_0000000140B29A80(Object_140B29A80_1* pArg1, int nArg2, void* pArg3);   // 0x0000000140B29A80
 void sub_0000000140B29CA0(void* pArg1, void* pArg2, void* pArg3, void* pArg4);   // 0x0000000140B29CA0
-void sub_0000000140B29D00(Object_140B29D00* pArg1, Object_140B29D00_3* pArg2, Object_140B29D00_6* pArg3, void* pArg4);   // 0x0000000140B29D00
+void sub_0000000140B29D00(Object_140B29D00* pArg1, Object_140B26C80_2* pArg2, Object_140B29D00_6* pArg3, void* pArg4);   // 0x0000000140B29D00
 void sub_0000000140B29DE0(void* pArg1, Object_140B29DE0* pArg2, void* pArg3, void* pArg4);   // 0x0000000140B29DE0
 void sub_0000000140B2A000(Object_140B2A000* pArg1);   // 0x0000000140B2A000
 
@@ -208,7 +187,7 @@ int sub_0000000140A41790(unsigned char nArg1, int nArg2);   // 0x0000000140A4179
 int sub_0000000140A41860(UNIT* hItem);   // 0x0000000140A41860
 int sub_0000000140A41910(UNIT* hItem);   // 0x0000000140A41910
 int sub_0000000140A419F0(UNIT* hItem);   // 0x0000000140A419F0
-int sub_0000000140A41AB0(Object_140A41AB0* ptItemStats);   // 0x0000000140A41AB0
+int sub_0000000140A41AB0(D2ItemsTxt* ptItemStats);   // 0x0000000140A41AB0
 int ITEMS_GetWeaponClassCode(UNIT* hItem);   // 0x0000000140A41B50
 int ITEMS_Get2HandWeaponClassCode(UNIT* hItem);   // 0x0000000140A41C40
 int UnitGetItemCode(UNIT* hItem);   // 0x0000000140A41D30
@@ -367,7 +346,7 @@ int sub_0000000140A4BAB0(unsigned char nArg1, Code nArg2);   // 0x0000000140A4BA
 bool sub_0000000140A4BE20(void* pArg1);   // 0x0000000140A4BE20
 bool sub_0000000140A4BE60(void* pArg1);   // 0x0000000140A4BE60
 int sub_0000000140A4CEE0(void* pArg1, int nArg2);   // 0x0000000140A4CEE0
-void sub_0000000140A4D110(void* pArg1, Object_140A4D110_3* pArg2, Object_140A4D110_5* pArg3, Object_140A4D110_6* pArg4, int nArg5);   // 0x0000000140A4D110
+void sub_0000000140A4D110(void* pArg1, Object_140A4CBA0_2* pArg2, Object_140A4CBA0_4* pArg3, Object_140A4CBA0_5* pArg4, int nArg5);   // 0x0000000140A4D110
 int sub_0000000140A4E250(void* pArg1, void* pArg2, int nArg3, void* pArg4, int nArg5, int nArg6);   // 0x0000000140A4E250
 int sub_0000000140A50050(UNIT* pArg1, void* pArg2);   // 0x0000000140A50050
 void* sub_0000000140A50290(Object_140A50290_1* pArg1, unsigned char nArg2);   // 0x0000000140A50290

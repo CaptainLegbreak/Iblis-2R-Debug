@@ -10,6 +10,7 @@
 #include "D2Common/CmnRand.h"
 #include "D2R/Records.h"
 #include "D2Game/QuestsPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct D2Act1Quest4StateStrc;
@@ -27,7 +28,7 @@ struct Game;
 struct Object_14090BA80;
 struct Object_1409F7650_1;
 struct Object_140D81190;
-struct Object_140DA0860;
+struct Object_140DA07C0;
 struct Object_140DA52F0;
 struct Object_140E1D750;
 struct Object_140F0F8E0;
@@ -58,14 +59,14 @@ struct Object_140F13800_1;
 struct Object_140F13800_2;
 struct Object_140F13950_1;
 struct Object_140F13FD0;
-struct Object_140F13FD0_1;
+struct Object_140D9DDB0;
 struct Object_140F13FD0_2;
 struct Object_140F183C0;
 struct Object_140F184C0;
 struct Object_140F184C0_1;
 struct Object_140F18960;
 struct Object_140F18960_1;
-struct Object_140F19280;
+struct Object_140D9F560;
 struct Object_140F19280_1;
 struct Object_140F19280_2;
 struct Object_140F19870;
@@ -78,9 +79,9 @@ struct Object_140F19B50_2;
 struct Object_140F19B50_3;
 struct Object_140F19E80;
 struct Object_140F19E80_1;
-struct Object_140F19F90;
+struct Object_140DA0B80;
 struct Object_140F19F90_1;
-struct Object_140F19F90_2;
+struct Object_140DA0B80_1;
 struct Object_140F1A030;
 struct Object_140F1A400;
 struct Object_140F1A400_1;
@@ -89,7 +90,7 @@ struct Object_140F1A570_1;
 struct Object_140F1A7A0;
 struct Object_140F1A7A0_1;
 struct Object_140F1ABE0_1;
-struct Object_140F232B0;
+struct Object_140E1D5D0;
 struct Object_140F232B0_1;
 struct Object_140F232B0_2;
 struct Quest;
@@ -461,11 +462,6 @@ struct Object_140F13FD0
     char _unk0x00[0x20];
     unsigned char n20;                  // 0x20
 };
-struct Object_140F13FD0_1
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
-};
 struct Object_140F13FD0_2
 {
     char _unk0x00[0x34];
@@ -510,13 +506,6 @@ struct Object_140F18960_1
     unsigned char n65;                      // 0x65
     char _unk0x66[0x35];
     unsigned char n9B;                      // 0x9B
-};
-struct Object_140F19280
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                      // 0x14
-    char _unk0x15[0xB];
-    unsigned char n20;                      // 0x20
 };
 struct Object_140F19280_1
 {
@@ -608,22 +597,12 @@ struct Object_140F19E80_1
     char _unk0x00[0x10];
     UNIT* p10;                              // 0x10
 };
-struct Object_140F19F90
-{
-    char _unk0x00[0x20];
-    unsigned char n20;                  // 0x20
-};
 struct Object_140F19F90_1
 {
     char _unk0x00[0xC0];
     unsigned char nC0;                  // 0xC0
     char _unk0xC1[0x83];
     unsigned char n144;                 // 0x144
-};
-struct Object_140F19F90_2
-{
-    char _unk0x00[0x18];
-    void* p18;                          // 0x18
 };
 struct Object_140F1A030
 {
@@ -682,14 +661,6 @@ struct Object_140F1ABE0_1
     char _unk0x00[0x78];
     void* p78;                          // 0x78
 };
-struct Object_140F232B0
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x4];
-    void* p08;                          // 0x08
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-};
 struct Object_140F232B0_1
 {
     int n00;                            // 0x00
@@ -741,7 +712,7 @@ static void sub_0000000140F184C0(D2GameStrc* pArg1, ROOM* pArg2, int nArg3, int 
 static int ACT1Q4_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);
 void ACT1Q4_Callback02_NpcDeactivate(D2QuestDataStrc* pArg1, Object_140F18960* pArg2);
 void ACT1Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pArgs);
-void ACT1Q4_Callback00_NpcActivate(Object_140F19280* pArg1, Object_140F19280_1* pArg2);
+void ACT1Q4_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140F19280_1* pArg2);
 static void ACT1Q4_DebugStartedQuest(D2QuestDataStrc* pArg1);
 static bool sub_0000000140F19870(void* pArg1, Object_140F19870* pArg2);
 static void ACT1Q4_UnitIterate_RemoveCainFromTristram(Quest* pArg1, unsigned char nArg2, unsigned char nArg3);
@@ -749,7 +720,7 @@ static int ACT1Q4_UnitIterate_AddPlayerGUIDs(D2GameStrc* pArg1, UNIT* pArg2, voi
 void ACT1Q4_Callback14_PlayerJoinedGame(void* pArg1, Object_140F19B50_1* pArg2);
 static void ACT1Q4_ResetInifussTree(D2QuestDataStrc* pQuestData);
 static void ACT1Q4_Callback09_PlayerDroppedWithQuestItem(D2QuestDataStrc* pArg1, Object_140F19E80_1* pArg2);
-int ACT1Q4_Callback10_PlayerLeavesGame(void* pArg1, Object_140F19F90_2* pArg2);
+int ACT1Q4_Callback10_PlayerLeavesGame(void* pArg1, Object_140DA0B80_1* pArg2);
 void sub_0000000140F1A030(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg2);
 static bool ACT1Q4_OpenPortalToTristram(void* pArg1, Object_140F1A400* pArg2);
 void ACT1Q4_Callback04_ItemPickedUp(void* pArg1, void* pArg2);
@@ -758,7 +729,7 @@ static int ACT1Q4_UnitIterate_SetPrimaryGoalDoneForPartyMembers(void* pArg1, UNI
 static int ACT1Q4_UnitIterate_SetCompletionFlag(void* pArg1, void* pArg2, void* pArg3);
 static int ACT1Q4_UnitIterate_FindPlayersInTristram(void* pArg1, void* pArg2, void* pArg3);
 unsigned char sub_0000000140F1AD40(D2QuestDataStrc* pArg1);
-void* sub_0000000140F232B0(Object_140F232B0* pArg1, int nArg2, void* pArg3, Object_140F232B0_1* pArg4, Object_140F232B0_2* pArg5);
+void* sub_0000000140F232B0(Object_140E1D5D0* pArg1, int nArg2, void* pArg3, Object_140F232B0_1* pArg4, Object_140F232B0_2* pArg5);
 
 extern "C" void* memset(void*, int, unsigned long long);
 
@@ -1246,7 +1217,7 @@ int ACT1Q4_OperateCainGibbet(D2QuestObjectArgStrc* pObjectParam)
     if (UnitGetMode(pObjectParam->hObject))
         return 0;
     D2QuestDataStrc* pQuest = QUESTS_GetQuestData(pObjectParam->ptGame, 4);
-    D2Act1Quest4StateStrc* pState = (D2Act1Quest4StateStrc*)(char*)&pQuest->tState;
+    D2Act1Quest4StateStrc* pState = (D2Act1Quest4StateStrc*)&pQuest->tState;
     if (!pQuest->bNotIntro || pState->bCainFreed || pQuest->fState >= 6)
         return 0;
     void* hQuestRecord = sub_0000000140BC9360((D2GameStrc*)(pObjectParam->ptGame), pObjectParam->hPlayer);
@@ -1346,7 +1317,7 @@ int ACT1Q4_RemovePlayerGUID(void* pArg1, void* pArg2)
 {
     D2QuestDataStrc* pLocal1 = (D2QuestDataStrc*)QUESTS_GetQuestData((D2GameStrc*)pArg1, 4);
     Object_140F13680_1* pLocal2 = (Object_140F13680_1*)(&pLocal1->tState);
-    return QUESTS_FastRemovePlayerGUID((Object_140DA0860*)(&pLocal2->nC0), UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp", 0x807));
+    return QUESTS_FastRemovePlayerGUID((Object_140DA07C0*)(&pLocal2->nC0), UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp", 0x807));
 }
 
 // 0x0000000140F136F0
@@ -1437,7 +1408,7 @@ void ACT1Q4_OnCainGibbet(D2GameStrc* ptGame, UNIT* hGibbet)
     D2Act1Quest4StateStrc* pState = nullptr;
     if (pQuest)
     {
-        pState = (D2Act1Quest4StateStrc*)(char*)&pQuest->tState;
+        pState = (D2Act1Quest4StateStrc*)&pQuest->tState;
         if (!pQuest->bNotIntro || pState->bCainFreed == 1)
             return;
     }
@@ -1505,7 +1476,7 @@ void ACT1Q4_OnCainGibbet(D2GameStrc* ptGame, UNIT* hGibbet)
 }
 
 // 0x0000000140F13FD0
-void sub_0000000140F13FD0(Object_140F13FD0* pArg1, Object_140F13FD0_1* pArg2)
+void sub_0000000140F13FD0(Object_140F13FD0* pArg1, Object_140D9DDB0* pArg2)
 {
     if (!pArg1)
     {
@@ -1662,7 +1633,7 @@ void ACT1Q4_Callback02_NpcDeactivate(D2QuestDataStrc* pArg1, Object_140F18960* p
 void ACT1Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pArgs)
 {
     D2QuestDataStrc* pQuest = pQuestData;
-    D2Act1Quest4StateStrc* pState = (D2Act1Quest4StateStrc*)(char*)&pQuest->tState;
+    D2Act1Quest4StateStrc* pState = (D2Act1Quest4StateStrc*)&pQuest->tState;
     short nNpcId = pArgs->nNpcId;
     unsigned short nMessage = pArgs->nMessage;
     void* hQuestRecord = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArgs->ptGame, pArgs->hPlayer);
@@ -1774,9 +1745,9 @@ void ACT1Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
 }
 
 // 0x0000000140F19280
-void ACT1Q4_Callback00_NpcActivate(Object_140F19280* pArg1, Object_140F19280_1* pArg2)
+void ACT1Q4_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140F19280_1* pArg2)
 {
-    Object_140F19280* pLocal1 = pArg1;
+    Object_140D9F560* pLocal1 = pArg1;
     void* pLocal2 = ((void*(*)(void*, void*, int))sub_0000000140C08760)(pArg2->p00, pArg2->p18, 0x20736B62);
     short nLocal3 = UnitGetClassEx(pArg2->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp", 361);
     void* pLocal4 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArg2->p00, pArg2->p18);
@@ -2011,13 +1982,13 @@ static void ACT1Q4_Callback09_PlayerDroppedWithQuestItem(D2QuestDataStrc* pArg1,
 }
 
 // 0x0000000140F19F90
-int ACT1Q4_Callback10_PlayerLeavesGame(void* pArg1, Object_140F19F90_2* pArg2)
+int ACT1Q4_Callback10_PlayerLeavesGame(void* pArg1, Object_140DA0B80_1* pArg2)
 {
-    Object_140F19F90* pLocal1 = (Object_140F19F90*)pArg1;
-    QUESTS_RemovePlayerGUID((Object_140DA0B80*)pLocal1, (Object_140DA0B80_1*)pArg2);
+    Object_140DA0B80* pLocal1 = (Object_140DA0B80*)pArg1;
+    QUESTS_RemovePlayerGUID(pLocal1, pArg2);
     Object_140F19F90_1* pLocal2 = (Object_140F19F90_1*)(&pLocal1->n20);
-    QUESTS_FastRemovePlayerGUID((Object_140DA0860*)(&pLocal2->nC0), UnitGetIdEx((UNIT*)pArg2->p18, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp", 897));
-    return QUESTS_FastRemovePlayerGUID((Object_140DA0860*)(&pLocal2->n144), UnitGetIdEx((UNIT*)pArg2->p18, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp", 898));
+    QUESTS_FastRemovePlayerGUID((Object_140DA07C0*)(&pLocal2->nC0), UnitGetIdEx((UNIT*)pArg2->p18, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp", 897));
+    return QUESTS_FastRemovePlayerGUID((Object_140DA07C0*)(&pLocal2->n144), UnitGetIdEx((UNIT*)pArg2->p18, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp", 898));
 }
 
 // 0x0000000140F1A030
@@ -2038,7 +2009,7 @@ void sub_0000000140F1A030(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg2)
     if (nLocal3 == 1)
     {
         ((int(*)(void*, void*))QUESTS_QuickRemovePlayerGUID)(pLocal1, pArg2);
-        QUESTS_FastRemovePlayerGUID((Object_140DA0860*)(&pLocal2->nC0), ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg2->hPlayer, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp", 927));
+        QUESTS_FastRemovePlayerGUID((Object_140DA07C0*)(&pLocal2->nC0), ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg2->hPlayer, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp", 927));
         void* pLocal5 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArg2->ptGame, pArg2->hPlayer);
         if (sub_00000001409A5180(pLocal5, pLocal1->nQuestFlag, 0) == 1 || sub_00000001409A5180(pLocal5, pLocal1->nQuestFlag, 1) == 1)
             return;
@@ -2135,7 +2106,7 @@ void ACT1Q4_Callback06_ResetInifussTree(void* pArg1, void* pArg2)
 // 0x0000000140F1A5F0
 void ACT1Q4_SetMonolithOrder(D2QuestDataStrc* pQuestInfo)
 {
-    D2Act1Quest4StateStrc* pState = (D2Act1Quest4StateStrc*)(char*)&pQuestInfo->tState;
+    D2Act1Quest4StateStrc* pState = (D2Act1Quest4StateStrc*)&pQuestInfo->tState;
     int aStones[] = { 17, 18, 19, 20, 21 };
     int nStones = 5;
 #line 1149 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp"
@@ -2295,7 +2266,7 @@ unsigned char sub_0000000140F1AD40(D2QuestDataStrc* pArg1)
 }
 
 // 0x0000000140F232B0
-void* sub_0000000140F232B0(Object_140F232B0* pArg1, int nArg2, void* pArg3, Object_140F232B0_1* pArg4, Object_140F232B0_2* pArg5)
+void* sub_0000000140F232B0(Object_140E1D5D0* pArg1, int nArg2, void* pArg3, Object_140F232B0_1* pArg4, Object_140F232B0_2* pArg5)
 {
     pArg1->n00 = nArg2;
     pArg1->p08 = pArg3;

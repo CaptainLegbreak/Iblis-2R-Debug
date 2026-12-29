@@ -8,25 +8,13 @@
 
 
 struct Fn_140C9BA40;
-struct Object_140C9BA40;
+struct D2GameStrc;
 struct Object_140D88A10;
 struct Object_140D88AC0;
 struct Object_140D88C10;
-struct Object_140D88D10;
-struct Object_140D88E60;
-struct Object_140D88EC0;
-struct Object_140D88F20;
-struct Object_140D88F80;
-struct Object_140D89040;
-struct Object_140D89140;
 struct Object_140D89220;
-struct Object_140D89220_1;
-struct Object_140D89290;
 struct Object_140D89290_1;
 struct Object_140D89300;
-struct Object_140D89300_1;
-struct Object_140D89300_PLAYERLIST_CheckFlag;
-struct Object_140D893E0;
 
 
 struct Object_140D88A10
@@ -34,73 +22,26 @@ struct Object_140D88A10
     char _unk0x00[0x18];
     Object_140D88A10* p18;                  // 0x18
 };
-struct Object_140D88AC0
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x4];
-    void* p08;                          // 0x08
-    int n10;                            // 0x10
-    char _unk0x14[0x4];
-    void* p18;                          // 0x18
-};
 struct Object_140D88C10
 {
     int n00;                                // 0x00
-    char _unk0x04[0x14];
+    short n04;                              // 0x04
+    char _unk0x06[0xA];
+    int n10;                                // 0x10
     Object_140D88C10* p18;                  // 0x18
 };
-struct Object_140D88D10
-{
-    char _unk0x00[0x4];
-    int n04;                                // 0x04
-};
-struct Object_140D88E60
-{
-    char _unk0x00[0x4];
-    unsigned short n04;                 // 0x04
-};
-struct Object_140D88EC0
-{
-    char _unk0x00[0x10];
-    int n10;                            // 0x10
-};
-struct Object_140D88F20
-{
-    char _unk0x00[0x10];
-    unsigned short n10;                 // 0x10
-};
-struct Object_140D88F80
-{
-    char _unk0x00[0x10];
-    unsigned char n10;                      // 0x10
-};
-struct Object_140D89040
-{
-    char _unk0x00[0x4];
-    unsigned short n04;                 // 0x04
-};
-struct Object_140D89140
+struct Object_140D88AC0
 {
     int n00;                                // 0x00
-    char _unk0x04[0xC];
+    int dwFlags;                            // 0x04
+    void* p08;                              // 0x08
     int n10;                                // 0x10
-    char _unk0x14[0x4];
-    Object_140D89140* p18;                  // 0x18
+    void* p18;                              // 0x18
 };
 struct Object_140D89220
 {
     char _unk0x00[0x1E8];
     void* p1E8;                         // 0x1E8
-};
-struct Object_140D89220_1
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
-};
-struct Object_140D89290
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
 };
 struct Object_140D89290_1
 {
@@ -112,28 +53,9 @@ struct Object_140D89300
     char _unk0x00[0x88];
     void* p88;                          // 0x88
 };
-struct Object_140D89300_1
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x14];
-    void* p18;                          // 0x18
-};
-struct Object_140D89300_PLAYERLIST_CheckFlag
-{
-    int n00;                                // 0x00
-    int dwFlags;                            // 0x04
-};
-struct Object_140D893E0
-{
-    int n00;                                // 0x00
-    short n04;                              // 0x04
-    char _unk0x06[0x12];
-    Object_140D893E0* p18;                  // 0x18
-};
 
 
-
-void SUNIT_IterateLivingPlayers(Object_140C9BA40* ptGame, Fn_140C9BA40 pfnIterate, void* pArg3);   // 0x0000000140C9BA40
+void SUNIT_IterateLivingPlayers(D2GameStrc* ptGame, Fn_140C9BA40 pfnIterate, void* pArg3);   // 0x0000000140C9BA40
 // iblis: differs the caller's types
 
 static void* sub_0000000140D89300(void* pArg1, void* pArg2);
@@ -225,16 +147,16 @@ void PLAYERLIST_IterateCallback_FreePlayerList(void* pArg1, UNIT* pArg2, UNIT* p
 // 0x0000000140D88D10
 void PLAYERLIST_ToggleFlag(void* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4, int nArg5)
 {
-    Object_140D88D10* pLocal1 = (Object_140D88D10*)sub_0000000140D89300(pArg2, pArg3);
+    Object_140D88AC0* pLocal1 = (Object_140D88AC0*)sub_0000000140D89300(pArg2, pArg3);
     if (pArg2 == pArg3)
         return;
     if (pLocal1)
     {
         if (nArg5 != 0)
-            pLocal1->n04 |= nArg4;
+            pLocal1->dwFlags |= nArg4;
         else
-            pLocal1->n04 &= ~nArg4;
-        short nLocal2 = (short)pLocal1->n04;
+            pLocal1->dwFlags &= ~nArg4;
+        short nLocal2 = (short)pLocal1->dwFlags;
         int nLocal3 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\PlayerList.cpp", 193);
         int nLocal4 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\PlayerList.cpp", 192);
         SCMD_BroadcastPlayerRelationship(pArg1, nLocal4, nLocal3, nLocal2);
@@ -244,7 +166,7 @@ void PLAYERLIST_ToggleFlag(void* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4, int
 // 0x0000000140D88E00
 int PLAYERLIST_CheckFlag(void* hPlayer, void* hOther, int nFlag)
 {
-    Object_140D89300_PLAYERLIST_CheckFlag* ptEntry = (Object_140D89300_PLAYERLIST_CheckFlag*)sub_0000000140D89300(hPlayer, hOther);
+    Object_140D88AC0* ptEntry = (Object_140D88AC0*)sub_0000000140D89300(hPlayer, hOther);
     if (hPlayer == hOther)
         return 0;
     if (ptEntry)
@@ -255,14 +177,14 @@ int PLAYERLIST_CheckFlag(void* hPlayer, void* hOther, int nFlag)
 // 0x0000000140D88E60
 unsigned short PLAYERLIST_GetFlags(void* pArg1, void* pArg2)
 {
-    Object_140D88E60* pLocal1 = (Object_140D88E60*)sub_0000000140D89300(pArg1, pArg2);
+    Object_140D88AC0* pLocal1 = (Object_140D88AC0*)sub_0000000140D89300(pArg1, pArg2);
     if (pArg1 == pArg2)
     {
         return 0;
     }
     if (pLocal1)
     {
-        return (unsigned short)pLocal1->n04;
+        return (unsigned short)(*(unsigned short*)&pLocal1->dwFlags);
     }
     return 0;
 }
@@ -270,7 +192,7 @@ unsigned short PLAYERLIST_GetFlags(void* pArg1, void* pArg2)
 // 0x0000000140D88EC0
 void PLAYERLIST_SetPartyState(void* pArg1, void* pArg2, int nArg3)
 {
-    Object_140D88EC0* pLocal1 = (Object_140D88EC0*)sub_0000000140D89300(pArg1, pArg2);
+    Object_140D88AC0* pLocal1 = (Object_140D88AC0*)sub_0000000140D89300(pArg1, pArg2);
     if (pArg1 == pArg2)
     {
         return;
@@ -284,14 +206,14 @@ void PLAYERLIST_SetPartyState(void* pArg1, void* pArg2, int nArg3)
 // 0x0000000140D88F20
 unsigned short PLAYERLIST_GetPartyState(void* pArg1, void* pArg2)
 {
-    Object_140D88F20* pLocal1 = (Object_140D88F20*)sub_0000000140D89300(pArg1, pArg2);
+    Object_140D88AC0* pLocal1 = (Object_140D88AC0*)sub_0000000140D89300(pArg1, pArg2);
     if (pArg1 == pArg2)
     {
         return 1;
     }
     if (pLocal1)
     {
-        return (unsigned short)pLocal1->n10;
+        return (unsigned short)(*(unsigned short*)&pLocal1->n10);
     }
     return 0;
 }
@@ -299,20 +221,20 @@ unsigned short PLAYERLIST_GetPartyState(void* pArg1, void* pArg2)
 // 0x0000000140D88F80
 void PLAYERLIST_SendPartyState(UNIT* pArg1, UNIT* pArg2)
 {
-    Object_140D88F80* pLocal1 = (Object_140D88F80*)sub_0000000140D89300(pArg1, pArg2);
+    Object_140D88AC0* pLocal1 = (Object_140D88AC0*)sub_0000000140D89300(pArg1, pArg2);
     if (UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\PlayerList.cpp", 271) == UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\PlayerList.cpp", 271))
         return;
     if (pLocal1)
-        D2GAME_PACKETS_SendPacket0x8B(UnitGetClient(pArg1), UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\PlayerList.cpp", 278), pLocal1->n10);
+        D2GAME_PACKETS_SendPacket0x8B(UnitGetClient(pArg1), UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\PlayerList.cpp", 278), (*(unsigned char*)&pLocal1->n10));
 }
 
 // 0x0000000140D89040
 void PLAYERLIST_BroadcastFlags(void* pArg1, void* pArg2, void* pArg3)
 {
-    Object_140D89040* pLocal1 = (Object_140D89040*)sub_0000000140D89300(pArg2, pArg3);
+    Object_140D88AC0* pLocal1 = (Object_140D88AC0*)sub_0000000140D89300(pArg2, pArg3);
     if (pLocal1)
     {
-        unsigned short nLocal2 = pLocal1->n04;
+        unsigned short nLocal2 = (*(unsigned short*)&pLocal1->dwFlags);
         int nLocal3 = UnitGetIdEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\PlayerList.cpp", 296);
         int nLocal4 = UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\PlayerList.cpp", 295);
         SCMD_BroadcastPlayerRelationship(pArg1, nLocal4, nLocal3, nLocal2);
@@ -331,9 +253,9 @@ void PLAYERLIST_InitializePlayerRelations(void* ptGame, UNIT* hPlayer)
 void PLAYERLIST_ResetPendingPartyInvitations(D2GameStrc* pArg1, UNIT* pArg2)
 {
     D2PlayerDataStrc* pLocal1 = nullptr;
-    Object_140D89140* pLocal2 = nullptr;
+    Object_140D88C10* pLocal2 = nullptr;
     pLocal1 = UnitGetPlayerInfo(pArg2);
-    pLocal2 = (*(Object_140D89140**)&pLocal1->p88);
+    pLocal2 = (*(Object_140D88C10**)&pLocal1->p88);
     while (pLocal2)
     {
         if (pLocal2->n10 == 2)
@@ -363,7 +285,7 @@ void* PLAYERLIST_GetHostileDelay(void* pArg1, void* pArg2)
             return pLocal1->p1E8;
         }
     }
-    Object_140D89220_1* pLocal2 = (Object_140D89220_1*)sub_0000000140D89300(pArg1, pArg2);
+    Object_140D88AC0* pLocal2 = (Object_140D88AC0*)sub_0000000140D89300(pArg1, pArg2);
     if (!pLocal2)
     {
         return 0;
@@ -374,7 +296,7 @@ void* PLAYERLIST_GetHostileDelay(void* pArg1, void* pArg2)
 // 0x0000000140D89290
 void PLAYERLIST_SetHostileDelay(void* pArg1, void* pArg2, void* pArg3)
 {
-    Object_140D89290* pLocal1 = (Object_140D89290*)sub_0000000140D89300(pArg1, pArg2);
+    Object_140D88AC0* pLocal1 = (Object_140D88AC0*)sub_0000000140D89300(pArg1, pArg2);
     if (pLocal1)
     {
         pLocal1->p08 = pArg3;
@@ -390,20 +312,20 @@ void PLAYERLIST_SetHostileDelay(void* pArg1, void* pArg2, void* pArg3)
 static void* sub_0000000140D89300(void* pArg1, void* pArg2)
 {
     Object_140D89300* pLocal1 = (Object_140D89300*)UnitGetPlayerInfo((UNIT*)pArg1);
-    Object_140D89300_1* pLocal2 = 0;
+    Object_140D88AC0* pLocal2 = 0;
     int nLocal3 = UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\PlayerList.cpp", 44);
     if (pArg1 == pArg2)
     {
         return 0;
     }
-    pLocal2 = (Object_140D89300_1*)pLocal1->p88;
+    pLocal2 = (Object_140D88AC0*)pLocal1->p88;
     while (pLocal2)
     {
         if (pLocal2->n00 == nLocal3)
         {
             return pLocal2;
         }
-        pLocal2 = (Object_140D89300_1*)pLocal2->p18;
+        pLocal2 = (Object_140D88AC0*)pLocal2->p18;
     }
     return 0;
 }
@@ -412,7 +334,7 @@ static void* sub_0000000140D89300(void* pArg1, void* pArg2)
 static void sub_0000000140D893E0(void* pArg1, UNIT* pArg2, UNIT* pArg3)
 {
     D2PlayerDataStrc* pLocal1 = nullptr;
-    Object_140D893E0* pLocal2 = nullptr;
+    Object_140D88C10* pLocal2 = nullptr;
     UNIT* pLocal3 = pArg3;
     int nLocal4 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\PlayerList.cpp", 311);
     PLAYERLIST_AllocPlayerList(pArg1, pArg2, pLocal3);
@@ -426,7 +348,7 @@ static void sub_0000000140D893E0(void* pArg1, UNIT* pArg2, UNIT* pArg3)
     PLAYERLIST_SendPartyState(pLocal3, pArg2);
     PLAYERLIST_SendPartyState(pArg2, pLocal3);
     pLocal1 = UnitGetPlayerInfo(pArg2);
-    pLocal2 = (*(Object_140D893E0**)&pLocal1->p88);
+    pLocal2 = (*(Object_140D88C10**)&pLocal1->p88);
     while (pLocal2)
     {
         D2GAME_PACKETS_SendPacket0x8C(pLocal3, nLocal4, pLocal2->n00, pLocal2->n04);

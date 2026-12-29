@@ -7,6 +7,9 @@
 #include <intrin.h>
 #include "bc/assert.h"
 #include "D2Common/DungeonPrivate.h"
+#include "D2R/Records.h"
+#include "D2R/Drlg.h"
+#include "D2Common/Types.h"
 
 
 struct D2CoordStrc;
@@ -15,12 +18,11 @@ struct Group_14090BF60_5;
 struct IAllocator;
 struct Interface_14090F710;
 struct Interface_14090FA10;
-struct Object_14090B1B0;
+struct ROOM;
 struct Object_14090B330;
 struct Object_14090B330_1;
 struct Object_14090B3C0;
 struct Object_14090B490;
-struct Object_14090B530;
 struct Object_14090B530_1;
 struct Object_14090B530_2;
 struct Object_14090B6B0;
@@ -30,7 +32,6 @@ struct Object_14090B7B0;
 struct Object_14090B810_1;
 struct Object_14090B890;
 struct Object_14090B890_1;
-struct Object_14090B940_1;
 struct Object_14090B9C0;
 struct Object_14090BA80;
 struct Object_14090BAF0;
@@ -39,13 +40,11 @@ struct Object_14090BAF0_2;
 struct Object_14090BAF0_3;
 struct Object_14090BC00;
 struct Object_14090BC80;
-struct Object_14090BD20;
 struct Object_14090BD20_1;
 struct Object_14090BDD0;
-struct Object_14090BE10_1;
+struct D2RoomTileStrc;
 struct Object_14090BE10_2;
 struct Object_14090BF60;
-struct Object_14090BF60_1;
 struct Object_14090BF60_2;
 struct Object_14090C0D0;
 struct Object_14090C150;
@@ -59,64 +58,45 @@ struct Object_14090C490_1;
 struct Object_14090C530;
 struct Object_14090C530_1;
 struct Object_14090C590;
-struct Object_14090C5E0;
-struct Object_14090C630;
 struct Object_14090C690_1;
 struct Object_14090C6D0;
 struct Object_14090C740;
 struct Object_14090C7A0;
-struct Object_14090C7F0;
 struct Object_14090C850;
-struct Object_14090C850_1;
 struct Object_14090C8E0;
 struct Object_14090C990;
-struct Object_14090CA40_1;
 struct Object_14090CB00;
 struct Object_14090CB40;
 struct Object_14090CBB0;
-struct Object_14090CBB0_1;
-struct Object_14090CC40_1;
 struct Object_14090CCF0;
 struct Object_14090CDF0;
 struct Object_14090CE40;
 struct Object_14090D0F0;
 struct Object_14090D140;
 struct Object_14090D140_1;
-struct Object_14090D1D0;
 struct Object_14090D3B0;
 struct Object_14090D430;
 struct Object_14090D480;
 struct Object_14090D4E0;
-struct Object_14090D520;
 struct Object_14090D570;
-struct Object_14090D5D0;
 struct Object_14090D630;
 struct Object_14090D6A0;
 struct Object_14090D790;
 struct Object_14090D7C0;
-struct Object_14090D7F0;
 struct Object_14090D8B0;
 struct Object_14090D900;
-struct Object_14090D950;
-struct Object_14090D9B0;
 struct Object_14090DA00;
 struct Object_14090DA00_1;
 struct Object_14090DB40;
 struct Object_14090DBE0;
-struct Object_14090DC40;
 struct Object_14090DC40_1;
-struct Object_14090DD60;
 struct Object_14090DDC0;
-struct Object_14090DE40;
-struct Object_14090DE70;
-struct Object_14090DEA0;
+struct RoomCoords;
 struct Object_14090DF40;
-struct Object_14090DFD0;
 struct Object_14090E030;
 struct Object_14090E080;
 struct Object_14090E0D0;
 struct Object_14090E120;
-struct Object_14090E170;
 struct Object_14090E1C0;
 struct Object_14090E210_in0E210;
 struct Object_14090E360;
@@ -134,11 +114,10 @@ struct Object_14090FFC0;
 struct Object_140910010;
 struct Object_140910760;
 struct Object_1409A6230;
-struct Object_140A2A4A0;
+struct DRLG_ROOM;
 struct Object_140A2A780;
 struct Object_140B39C60;
 struct Object_140B39D90;
-struct Object_140B3C760;
 struct Room;
 
 
@@ -166,15 +145,28 @@ struct Interface_14090FA10
     virtual void vf0();
     virtual void vf1(void*, int);
 };
-struct Object_14090B1B0
+struct Object_14090C530
 {
-    char _unk0x00[0x18];
-    void* p18;                              // 0x18
+    void* _unk0x00[3];
 };
-struct Object_14090B330
+struct Object_14090B810_1
 {
-    char _unk0x00[0xB8];
-    Object_14090B330* pB8;                  // 0xB8
+    unsigned char n00;                      // 0x00
+    char _unk0x01[0x3F];
+    unsigned char n40;                      // 0x40
+};
+struct Object_14090C690_1
+{
+    char _unk0x00[0x20];
+    unsigned char n20;                      // 0x20
+    char _unk0x21[0x67];
+    int n88;                                // 0x88
+};
+struct Object_14090CBB0
+{
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    Object_14090CBB0* p08;                  // 0x08
 };
 struct Object_14090B330_1
 {
@@ -192,11 +184,6 @@ struct Object_14090B490
     void** p00;                             // 0x00
     char _unk0x08[0x38];
     unsigned int n40;                       // 0x40
-};
-struct Object_14090B530
-{
-    char _unk0x00[0x80];
-    unsigned char n80;                  // 0x80
 };
 struct Object_14090B530_1
 {
@@ -237,10 +224,6 @@ struct Object_14090B7B0
     char _unk0x00[0x18];
     void* p18;                          // 0x18
 };
-struct Object_14090B810_1
-{
-    unsigned char n00;                      // 0x00
-};
 struct Object_14090B890
 {
     char _unk0x00[0x8];
@@ -250,11 +233,6 @@ struct Object_14090B890_1
 {
     char _unk0x00[0x20];
     unsigned char n20;                      // 0x20
-};
-struct Object_14090B940_1
-{
-    char _unk0x00[0x40];
-    unsigned char n40;                      // 0x40
 };
 struct Object_14090B9C0
 {
@@ -305,11 +283,6 @@ struct Object_14090BC80
     int n08;                            // 0x08
     int n0C;                            // 0x0C
 };
-struct Object_14090BD20
-{
-    char _unk0x00[0x80];
-    unsigned char n80;                  // 0x80
-};
 struct Object_14090BD20_1
 {
     char _unk0x00[0x10];
@@ -323,13 +296,6 @@ struct Object_14090BDD0
     char _unk0x00[0x18];
     void* p18;                              // 0x18
 };
-struct Object_14090BE10_1
-{
-    char _unk0x00[0x8];
-    Object_14090BE10_1* p08;                // 0x08
-    char _unk0x10[0x10];
-    Object_14090BE10_2* p20;                // 0x20
-};
 struct Object_14090BE10_2
 {
     char _unk0x00[0x2C];
@@ -342,10 +308,6 @@ struct Object_14090BF60
     char _unk0x00[0x70];
     void* p70;                          // 0x70
 };
-struct Object_14090BF60_1
-{
-    int n00;                            // 0x00
-};
 struct Object_14090BF60_2
 {
     int n00;                            // 0x00
@@ -354,11 +316,6 @@ struct Object_14090C0D0
 {
     char _unk0x00[0x70];
     void* p70;                          // 0x70
-};
-struct Object_14090C150
-{
-    char _unk0x00[0x70];
-    void* p70;                              // 0x70
 };
 struct Object_14090C190
 {
@@ -382,26 +339,10 @@ struct Object_14090C1E0_2
     char _unk0x00[0x18];
     Object_14090C1E0* p18;                  // 0x18
 };
-struct Object_14090C2A0
-{
-    char _unk0x00[0x18];
-    ROOM* p18;                          // 0x18
-    char _unk0x20[0x60];
-    int n80;                                // 0x80
-};
 struct Object_14090C490
 {
     char _unk0x00[0x18];
     void* p18;                              // 0x18
-};
-struct Object_14090C490_1
-{
-    char _unk0x00[0x18];
-    void* p18;                              // 0x18
-};
-struct Object_14090C530
-{
-    void* _unk0x00[3];
 };
 struct Object_14090C530_1
 {
@@ -412,21 +353,6 @@ struct Object_14090C590
 {
     char _unk0x00[0x10];
     int n10;                            // 0x10
-};
-struct Object_14090C5E0
-{
-    char _unk0x00[0x18];
-    void* p18;                              // 0x18
-};
-struct Object_14090C630
-{
-    char _unk0x00[0x18];
-    void* p18;                          // 0x18
-};
-struct Object_14090C690_1
-{
-    char _unk0x00[0x20];
-    unsigned char n20;                      // 0x20
 };
 struct Object_14090C6D0
 {
@@ -443,17 +369,7 @@ struct Object_14090C7A0
     char _unk0x00[0x18];
     void* p18;                          // 0x18
 };
-struct Object_14090C7F0
-{
-    char _unk0x00[0x18];
-    void* p18;                          // 0x18
-};
 struct Object_14090C850
-{
-    char _unk0x00[0x18];
-    void* p18;                              // 0x18
-};
-struct Object_14090C850_1
 {
     char _unk0x00[0x18];
     void* p18;                              // 0x18
@@ -468,11 +384,6 @@ struct Object_14090C990
     char _unk0x00[0x70];
     void* p70;                              // 0x70
 };
-struct Object_14090CA40_1
-{
-    char _unk0x00[0x80];
-    int fClient;                            // 0x80
-};
 struct Object_14090CB00
 {
     char _unk0x00[0x18];
@@ -482,22 +393,6 @@ struct Object_14090CB40
 {
     char _unk0x00[0x70];
     void* p70;                              // 0x70
-};
-struct Object_14090CBB0
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    Object_14090CBB0* p08;                  // 0x08
-};
-struct Object_14090CBB0_1
-{
-    char _unk0x00[0x88];
-    int n88;                                // 0x88
-};
-struct Object_14090CC40_1
-{
-    char _unk0x00[0x8];
-    Object_14090CC40_1* p08;                // 0x08
 };
 struct Object_14090CCF0
 {
@@ -529,13 +424,6 @@ struct Object_14090D140_1
     char _unk0x00[0x18];
     void* p18;                              // 0x18
 };
-struct Object_14090D1D0
-{
-    char _unk0x00[0x10];
-    int n10;                                // 0x10
-    char _unk0x14[0x54];
-    unsigned char n68;                      // 0x68
-};
 struct Object_14090D3B0
 {
     char _unk0x00[0x18];
@@ -556,17 +444,7 @@ struct Object_14090D4E0
     char _unk0x00[0x70];
     void* p70;                          // 0x70
 };
-struct Object_14090D520
-{
-    char _unk0x00[0x18];
-    void* p18;                          // 0x18
-};
 struct Object_14090D570
-{
-    char _unk0x00[0x18];
-    void* p18;                          // 0x18
-};
-struct Object_14090D5D0
 {
     char _unk0x00[0x18];
     void* p18;                          // 0x18
@@ -591,11 +469,6 @@ struct Object_14090D7C0
     char _unk0x00[0x44];
     int n44;                                // 0x44
 };
-struct Object_14090D7F0
-{
-    char _unk0x00[0xB0];
-    void* pB0;                              // 0xB0
-};
 struct Object_14090D8B0
 {
     char _unk0x00[0xB0];
@@ -605,16 +478,6 @@ struct Object_14090D900
 {
     char _unk0x00[0x38];
     void* p38;                          // 0x38
-};
-struct Object_14090D950
-{
-    char _unk0x00[0x38];
-    void* p38;                              // 0x38
-};
-struct Object_14090D9B0
-{
-    char _unk0x00[0x8];
-    void* p08;                              // 0x08
 };
 struct Object_14090DA00
 {
@@ -636,51 +499,20 @@ struct Object_14090DBE0
     char _unk0x00[0x78];
     void* p78;                          // 0x78
 };
-struct Object_14090DC40
-{
-    void* _unk0x00[3];
-};
 struct Object_14090DC40_1
 {
     char _unk0x00[0x18];
     void* p18;                              // 0x18
-};
-struct Object_14090DD60
-{
-    char _unk0x00[0x54];
-    int n54;                                // 0x54
 };
 struct Object_14090DDC0
 {
     char _unk0x00[0x54];
     int n54;                                // 0x54
 };
-struct Object_14090DE40
-{
-    char _unk0x00[0x84];
-    int n84;                                // 0x84
-};
-struct Object_14090DE70
-{
-    char _unk0x00[0x84];
-    int n84;                                // 0x84
-};
-struct Object_14090DEA0
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-};
 struct Object_14090DF40
 {
     char _unk0x00[0xB8];
     void* pB8;                          // 0xB8
-};
-struct Object_14090DFD0
-{
-    char _unk0x00[0x88];
-    int n88;                                // 0x88
 };
 struct Object_14090E030
 {
@@ -699,11 +531,6 @@ struct Object_14090E0D0
 struct Object_14090E120
 {
     int n00;                            // 0x00
-};
-struct Object_14090E170
-{
-    char _unk0x00[0xB0];
-    void* pB0;                              // 0xB0
 };
 struct Object_14090E1C0
 {
@@ -824,9 +651,9 @@ static int sValidateClients(ROOM* pArg1);
 
 
 // 0x000000014090B1B0
-void* sub_000000014090B1B0(unsigned char nArg1, Object_14090B1B0* pArg2, int nArg3, void** pArg4)
+void* sub_000000014090B1B0(unsigned char nArg1, ROOM* pArg2, int nArg3, void** pArg4)
 {
-    Object_14090B1B0* pLocal1 = pArg2;
+    ROOM* pLocal1 = pArg2;
     (void)(pLocal1 || (_wassert((wchar_t const*)L"ptRoom", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 110), 0));
     void* pLocal2;
     int nLocal3;
@@ -860,7 +687,7 @@ void* sub_000000014090B330(Object_14090B330_1* pArg1, int nArg2, int nArg3)
     while (pLocal1)
     {
         (void)(pLocal1 || (_wassert((const wchar_t*)L"pRoom", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 429), 0));
-        if (sub_000000014090BD20((Object_14090BD20*)pLocal1, nArg2, nArg3))
+        if (sub_000000014090BD20(pLocal1, nArg2, nArg3))
             return pLocal1;
         pLocal1 = pLocal1->pB8;
     }
@@ -876,7 +703,7 @@ void* sub_000000014090B3C0(Object_14090B3C0* pArg1, int nArg2, int nArg3)
     {
         void* pLocal3 = pLocal1->p00[(unsigned long long)nLocal2];
         (void)(pLocal3 || (_wassert((wchar_t const*)L"pTemp", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 449), 0));
-        if (sub_000000014090BD20((Object_14090BD20*)pLocal3, nArg2, nArg3))
+        if (sub_000000014090BD20((Object_14090B330*)pLocal3, nArg2, nArg3))
             return pLocal3;
     }
     return nullptr;
@@ -897,9 +724,9 @@ void sub_000000014090B490(Object_14090B490* pArg1, Fn_14090B490 pArg2, void* pAr
 // 0x000000014090B530
 int sub_000000014090B530(void* pArg1, Object_14090B530_2* pArg2)
 {
-    Object_14090B530* pLocal1 = (Object_14090B530*)pArg1;
+    ROOM* pLocal1 = (ROOM*)pArg1;
     pLocal1 || (_wassert(L"pRoom", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 479), 0);
-    Object_14090B530_1* pLocal2 = (Object_14090B530_1*)(&pLocal1->n80);
+    Object_14090B530_1* pLocal2 = (Object_14090B530_1*)(&pLocal1->tCoords);
     int nLocal3;
     sub_00000001409D1750(pLocal2->n10, pLocal2->n14, &nLocal3, &pArg2->n04);
     sub_00000001409D1750(pLocal2->n10, pLocal2->n14 + pLocal2->n1C, &pArg2->n00, &nLocal3);
@@ -969,8 +796,8 @@ void* sub_000000014090B940(ROOM* pArg1, int* pArg2)
 {
     ROOM* pLocal1 = pArg1;
     (void)(pLocal1 || (_wassert((const wchar_t*)L"ptRoom", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 219), 0));
-    *pArg2 = ((int(*)(void*))sub_00000001403D26B0)(sub_0000000140910C90(&((Object_14090B940_1*)pLocal1->p08)->n40));
-    return sub_00000001409105C0(&((Object_14090B940_1*)pLocal1->p08)->n40);
+    *pArg2 = ((int(*)(void*))sub_00000001403D26B0)(sub_0000000140910C90(&((Object_14090B810_1*)pLocal1->p08)->n40));
+    return sub_00000001409105C0(&((Object_14090B810_1*)pLocal1->p08)->n40);
 }
 
 // 0x000000014090B9C0
@@ -1046,7 +873,7 @@ int sub_000000014090BC80(Object_14090BC80* pArg1, int nArg2, int nArg3)
 }
 
 // 0x000000014090BD20
-int sub_000000014090BD20(Object_14090BD20* pArg1, int nArg2, int nArg3)
+int sub_000000014090BD20(Object_14090B330* pArg1, int nArg2, int nArg3)
 {
     pArg1 || (_wassert(L"hRoom", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 375), 0);
     Object_14090BD20_1* pLocal1 = (Object_14090BD20_1*)(&pArg1->n80);
@@ -1075,20 +902,20 @@ int sub_000000014090BE10(UNIT* pArg1)
     (void)(pLocal1 || (_wassert((wchar_t const*)L"room", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 151), 0));
     DRLG_ROOM* pLocal2 = (DRLG_ROOM*)sub_000000014090E3B0(pLocal1);
     (void)(pLocal2 || (_wassert((wchar_t const*)L"drlgRoom", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 153), 0));
-    Object_14090BE10_1* pLocal3 = (*(Object_14090BE10_1 **)&pLocal2->ptWarps);
-    while (pLocal3 && pLocal3->p20->n2C != UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 155))
+    D2RoomTileStrc* pLocal3 = (*(D2RoomTileStrc **)&pLocal2->ptWarps);
+    while (pLocal3 && ((Object_14090BE10_2 *)pLocal3->p20)->n2C != UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 155))
     {
         pLocal3 = pLocal3->p08;
     }
     if (!pLocal3)
         return 0;
-    if (pLocal3->p20->n58 != 0)
+    if (((Object_14090BE10_2 *)pLocal3->p20)->n58 != 0)
         return 0;
     return 1;
 }
 
 // 0x000000014090BF60
-ROOM* sub_000000014090BF60(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, Object_14090BF60_1* pArg5, Object_14090BF60_2* pArg6, int nArg7)
+ROOM* sub_000000014090BF60(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, D2CoordStrc* pArg5, Object_14090BF60_2* pArg6, int nArg7)
 {
     Object_14090BF60* pLocal1 = (Object_14090BF60*)pArg2;
     pLocal1 || (_wassert(L"ptAct", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 572), 0);
@@ -1104,9 +931,9 @@ ROOM* sub_000000014090BF60(unsigned char nArg1, void* pArg2, int nArg3, int nArg
         void* hRoomTest = COLLISION_FindFreeSpotWithStep((ROOM*)pLocal4, (D2CoordStrc*)(&tGroup5.nLocal5), nArg7, 0x1C09, 0);
 #line 585 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp"
         BC_ASSERT(hRoomTest, "Unable to find spawn location for act start");
-        pArg5->n00 = tGroup5.nLocal5;
+        pArg5->nX = tGroup5.nLocal5;
         pArg6->n00 = tGroup5.nLocal6;
-        return COLLISION_GetRoomBySubTileCoordinates((ROOM*)pLocal4, pArg5->n00, pArg6->n00);
+        return COLLISION_GetRoomBySubTileCoordinates((ROOM*)pLocal4, pArg5->nX, pArg6->n00);
     }
     return 0;
 }
@@ -1133,7 +960,7 @@ void* sub_000000014090C190(void* pArg1)
 {
     Object_14090C190* pLocal1 = (Object_14090C190*)pArg1;
     pLocal1 || (_wassert(L"ptRoom", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 717), 0);
-    return sub_0000000140A2A4A0((Object_140A2A4A0*)pLocal1->p18);
+    return sub_0000000140A2A4A0((DRLG_ROOM*)pLocal1->p18);
 }
 
 // 0x000000014090C1E0
@@ -1196,7 +1023,7 @@ void sub_000000014090C2A0(Object_14090C2A0* pArg1, ROOM* pArg2)
             }
         }
     }
-    sub_0000000140A2A420(pLocal1->p18, pLocal2->n80, pLocal1->n54);
+    sub_0000000140A2A420(pLocal1->p18, pLocal2->fClient, pLocal1->n54);
     sub_000000014090E3E0(pLocal1);
 }
 
@@ -1229,11 +1056,11 @@ int sub_000000014090C590(void* pArg1)
 }
 
 // 0x000000014090C5E0
-void* DUNGEON_GetRoomFromAct(Object_14090C5E0* pArg1)
+void* DUNGEON_GetRoomFromAct(Object_14090C2A0* pArg1)
 {
-    Object_14090C5E0* pLocal1 = pArg1;
+    Object_14090C2A0* pLocal1 = pArg1;
     (void)(pLocal1 || (_wassert((const wchar_t*)L"ptAct", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 827), 0));
-    return pLocal1->p18;
+    return ((void *)pLocal1->p18);
 }
 
 // 0x000000014090C630
@@ -1243,7 +1070,7 @@ int RoomGetLevelID(ROOM* pArg1)
     {
         return 0;
     }
-    Object_14090C630* pLocal1 = (Object_14090C630*)pArg1;
+    ROOM* pLocal1 = pArg1;
     pLocal1 || (_wassert(L"ptRoom", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 855), 0);
     return sub_0000000140A2A010(pLocal1->p18);
 }
@@ -1295,13 +1122,13 @@ int sub_000000014090C7F0(void* pArg1)
     {
         return 0;
     }
-    Object_14090C7F0* pLocal1 = (Object_14090C7F0*)pArg1;
+    ROOM* pLocal1 = (ROOM*)pArg1;
     pLocal1 || (_wassert(L"ptRoom", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 937), 0);
     return (int)(long long)sub_0000000140A2A2E0(pLocal1->p18);
 }
 
 // 0x000000014090C850
-void sub_000000014090C850(unsigned char nArg1, Object_14090C850* pArg2, Object_14090C850_1* pArg3)
+void sub_000000014090C850(unsigned char nArg1, Object_14090C850* pArg2, Object_14090C490_1* pArg3)
 {
     void* pLocal1 = nullptr;
     void* pLocal2 = nullptr;
@@ -1312,7 +1139,7 @@ void sub_000000014090C850(unsigned char nArg1, Object_14090C850* pArg2, Object_1
     }
     if (pArg3)
     {
-        Object_14090C850_1* pLocal4 = pArg3;
+        Object_14090C490_1* pLocal4 = pArg3;
         pLocal2 = pLocal4->p18;
     }
     sub_00000001409ACBE0(nArg1, pLocal1, pLocal2);
@@ -1337,10 +1164,10 @@ void sub_000000014090C990(unsigned char nArg1, Object_14090C990* pArg2, int nArg
 }
 
 // 0x000000014090CA40
-int sub_000000014090CA40(Object_14090CA40_1* pArg1, ROOM* pArg2)
+int sub_000000014090CA40(Object_14090C2A0* pArg1, ROOM* pArg2)
 {
     ROOM* pLocal1 = pArg2;
-    Object_14090CA40_1* ptAct = pArg1;
+    Object_14090C2A0* ptAct = pArg1;
     (void)(ptAct || (_wassert((wchar_t const*)L"ptAct", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 0x418), 0));
 #line 1049 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp"
     BC_ASSERT(!ptAct->fClient, "Only servers should use DungeonTestRoomCanUnTile.");
@@ -1373,7 +1200,7 @@ void DUNGEON_AllocDrlgDelete(ROOM* pArg1, int nArg2, int nArg3)
     pLocal2->n04 = nArg3;
     pLocal2->p08 = (*(Object_14090CBB0 **)&pLocal1->p28);
     (*(Object_14090CBB0 **)&pLocal1->p28) = pLocal2;
-    (*(Object_14090CBB0_1 **)&pLocal1->p48)->n88 = 1;
+    (*(Object_14090C690_1 **)&pLocal1->p48)->n88 = 1;
 }
 
 // 0x000000014090CC40
@@ -1381,17 +1208,17 @@ void sub_000000014090CC40(ROOM* pArg1)
 {
     ROOM* pLocal1 = pArg1;
     (void)(pLocal1 || (_wassert((const wchar_t*)L"ptRoom", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 969), 0));
-    Object_14090CC40_1* pLocal2 = (*(Object_14090CC40_1 **)&pLocal1->p28);
+    Object_14090CBB0* pLocal2 = (*(Object_14090CBB0 **)&pLocal1->p28);
     if (!pLocal2)
         return;
     while (pLocal2)
     {
-        Object_14090CC40_1* pLocal3 = pLocal2;
+        Object_14090CBB0* pLocal3 = pLocal2;
         pLocal2 = pLocal2->p08;
         void* pLocal4 = sub_0000000141A00380();
         sub_000000014090F6C0(pLocal4, pLocal3);
     }
-    (*(Object_14090CC40_1 **)&pLocal1->p28) = nullptr;
+    (*(Object_14090CBB0 **)&pLocal1->p28) = nullptr;
 }
 
 // 0x000000014090CCF0
@@ -1411,7 +1238,7 @@ int sub_000000014090CD40(ROOM* pArg1)
         return 0;
     for (unsigned int nLocal2 = 0; nLocal2 < pLocal1->n40; ++nLocal2)
     {
-        if (!sub_000000014090DD60((Object_14090DD60*)(pLocal1->p00[(unsigned long long)nLocal2])))
+        if (!sub_000000014090DD60((ROOM*)(pLocal1->p00[(unsigned long long)nLocal2])))
             return 0;
     }
     return 1;
@@ -1486,9 +1313,9 @@ void* sub_000000014090D140(Object_14090D140* pArg1, Object_14090D140_1* pArg2)
 }
 
 // 0x000000014090D1D0
-int sub_000000014090D1D0(Object_14090D1D0* pArg1)
+int sub_000000014090D1D0(ROOM* pArg1)
 {
-    Object_14090D1D0* pLocal1 = pArg1;
+    ROOM* pLocal1 = pArg1;
     (void)(pLocal1 || (_wassert((const wchar_t*)L"ptRoom", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 0x4C7), 0));
     if (sub_0000000140910630(&pLocal1->n68))
         ++pLocal1->n10;
@@ -1577,7 +1404,7 @@ int DUNGEON_GetNumberOfPopulatedRoomsInLevel(unsigned char nArg1, void* pArg2, i
 // 0x000000014090D520
 void* sub_000000014090D520(void* pArg1)
 {
-    Object_14090D520* pLocal1 = (Object_14090D520*)pArg1;
+    ROOM* pLocal1 = (ROOM*)pArg1;
     pLocal1 || (_wassert(L"ptRoom", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 0x5DB), 0);
     return sub_00000001409A6480(pLocal1->p18);
 }
@@ -1593,7 +1420,7 @@ void DUNGEON_UpdateWarpRoomSelect(void* pArg1, int nArg2)
 // 0x000000014090D5D0
 void sub_000000014090D5D0(void* pArg1, int nArg2)
 {
-    Object_14090D5D0* pLocal1 = (Object_14090D5D0*)pArg1;
+    ROOM* pLocal1 = (ROOM*)pArg1;
     pLocal1 || (_wassert(L"ptRoom", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 0x5F3), 0);
     DRLGWARP_UpdateWarpRoomDeselect((Object_140B39D90*)pLocal1->p18, nArg2);
 }
@@ -1610,7 +1437,7 @@ void sub_000000014090D630(void* pArg1, int nArg2, int nArg3, int nArg4)
 void sub_000000014090D6A0(void* pArg1, void* pArg2, void* pArg3)
 {
     Object_14090D6A0* pLocal1 = (Object_14090D6A0*)pArg1;
-    sub_0000000140B3C760((Object_140B3C760*)pLocal1->p18, (void**)pArg2, (int*)pArg3);
+    sub_0000000140B3C760((DRLG_ROOM*)pLocal1->p18, (void**)pArg2, (int*)pArg3);
 }
 
 // 0x000000014090D6E0
@@ -1647,12 +1474,12 @@ int sub_000000014090D7C0(Object_14090D7C0* pArg1)
 }
 
 // 0x000000014090D7F0
-void* sub_000000014090D7F0(Object_14090D7F0* pArg1)
+void* sub_000000014090D7F0(ROOM* pArg1)
 {
-    Object_14090D7F0* pLocal1 = pArg1;
+    ROOM* pLocal1 = pArg1;
     (void)(pLocal1 || (_wassert((const wchar_t*)L"ptRoom", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 603), 0));
     sub_0000000140A816F0(pArg1);
-    return pLocal1->pB0;
+    return ((void *)pLocal1->pB0);
 }
 
 // 0x000000014090D850
@@ -1682,17 +1509,17 @@ void* sub_000000014090D900(void* pArg1)
 }
 
 // 0x000000014090D950
-void sub_000000014090D950(Object_14090D950* pArg1, void* pArg2)
+void sub_000000014090D950(ROOM* pArg1, void* pArg2)
 {
-    Object_14090D950* pLocal1 = pArg1;
+    ROOM* pLocal1 = pArg1;
     (void)(pLocal1 || (_wassert((const wchar_t*)L"ptRoom", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 738), 0));
-    pLocal1->p38 = pArg2;
+    (*(void **)&pLocal1->p38) = pArg2;
 }
 
 // 0x000000014090D9B0
-void* sub_000000014090D9B0(Object_14090D9B0* pArg1)
+void* sub_000000014090D9B0(Object_14090C150* pArg1)
 {
-    Object_14090D9B0* pLocal1 = pArg1;
+    Object_14090C150* pLocal1 = pArg1;
     (void)(pLocal1 || (_wassert((const wchar_t*)L"ptAct", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 0x56E), 0));
     return pLocal1->p08;
 }
@@ -1757,7 +1584,7 @@ void sub_000000014090DBE0(void* pArg1, void* pArg2)
 // 0x000000014090DC40
 void DungeonAnimateTiles(Object_14090DC40_1* pArg1, float fArg2)
 {
-    Object_14090DC40 tLocal1;
+    Object_14090C530 tLocal1;
     tracy::ZoneScoped(&tLocal1, g_0000000145CBF390, 1);
     Object_14090DC40_1* pLocal2 = pArg1;
     if (!pLocal2)
@@ -1780,9 +1607,9 @@ void sub_000000014090DCB0(ROOM* pArg1, void** pArg2, void** pArg3)
 }
 
 // 0x000000014090DD60
-int sub_000000014090DD60(Object_14090DD60* pArg1)
+int sub_000000014090DD60(ROOM* pArg1)
 {
-    Object_14090DD60* ptRoom = pArg1;
+    ROOM* ptRoom = pArg1;
 #line 1088 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp"
     BC_VERIFY(ptRoom);
     return ptRoom->n54 & 1;
@@ -1803,16 +1630,16 @@ void sub_000000014090DDC0(Object_14090DDC0* pArg1, int nArg2)
 }
 
 // 0x000000014090DE40
-int sub_000000014090DE40(Object_14090DE40* pArg1)
+int sub_000000014090DE40(Object_14090C2A0* pArg1)
 {
-    Object_14090DE40* pLocal1 = pArg1;
+    Object_14090C2A0* pLocal1 = pArg1;
     return pLocal1->n84;
 }
 
 // 0x000000014090DE70
-void sub_000000014090DE70(Object_14090DE70* pArg1, int nArg2)
+void sub_000000014090DE70(Object_14090C2A0* pArg1, int nArg2)
 {
-    Object_14090DE70* pLocal1 = pArg1;
+    Object_14090C2A0* pLocal1 = pArg1;
     pLocal1->n84 = nArg2;
 }
 
@@ -1821,8 +1648,8 @@ int DungeonTestRoomGame(ROOM* pArg1, int nArg2, int nArg3)
 {
     if (!pArg1)
         return 0;
-    Object_14090DEA0* pLocal1 = (Object_14090DEA0*)(&pArg1->tCoords);
-    return nArg2 >= pLocal1->n00 && nArg2 < pLocal1->n00 + pLocal1->n08 && nArg3 >= pLocal1->n04 && nArg3 < pLocal1->n04 + pLocal1->n0C ? 1 : 0;
+    RoomCoords* pLocal1 = (RoomCoords*)(&pArg1->tCoords);
+    return nArg2 >= pLocal1->nBackCornerGameX && nArg2 < pLocal1->nBackCornerGameX + pLocal1->nSizeGameX && nArg3 >= pLocal1->nBackCornerGameY && nArg3 < pLocal1->nBackCornerGameY + pLocal1->nSizeGameY ? 1 : 0;
 }
 
 // 0x000000014090DF40
@@ -1844,9 +1671,9 @@ void* sub_000000014090DF90(ROOM* pArg1)
 }
 
 // 0x000000014090DFD0
-void sub_000000014090DFD0(Object_14090DFD0* pArg1, int nArg2)
+void sub_000000014090DFD0(Object_14090C2A0* pArg1, int nArg2)
 {
-    Object_14090DFD0* pLocal1 = pArg1;
+    Object_14090C2A0* pLocal1 = pArg1;
     (void)(pLocal1 || (_wassert((const wchar_t*)L"ptAct", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 1002), 0));
     pLocal1->n88 = nArg2;
 }
@@ -1886,9 +1713,9 @@ void sub_000000014090E120(void* pArg1, int nArg2)
 // 0x000000014090E170
 void* sub_000000014090E170(void* pArg1)
 {
-    Object_14090E170* pLocal1 = (Object_14090E170*)pArg1;
+    ROOM* pLocal1 = (ROOM*)pArg1;
     pLocal1 || (_wassert(L"ptRoom", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 0x267), 0);
-    return pLocal1->pB0;
+    return ((void *)pLocal1->pB0);
 }
 
 // 0x000000014090E1C0

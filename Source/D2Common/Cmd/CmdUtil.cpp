@@ -33,10 +33,6 @@ struct Object_140AE71A0_1
 };
 
 
-
-
-
-
 // 0x0000000140AE7010
 unsigned short sub_0000000140AE7010(Object_140AE7010* direction, float fArg2, unsigned char nArg3)
 {

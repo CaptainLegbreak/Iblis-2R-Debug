@@ -18,7 +18,6 @@ struct Object_140DD9E50;
 struct Object_140DDB030;
 struct Object_140DDB180;
 struct Object_140DDB2C0;
-struct Object_140DDB3A0;
 struct Object_140DDB500;
 struct Object_140DDB500_1;
 struct Object_140DDB5A0;
@@ -60,18 +59,8 @@ struct Object_140DDB180
 {
     void* p00;                          // 0x00
 };
+struct UNIT;
 struct Object_140DDB2C0
-{
-    UNIT* p00;                              // 0x00
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    unsigned int n10;                       // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    short n1C;                              // 0x1C
-    short n1E;                              // 0x1E
-};
-struct Object_140DDB3A0
 {
     UNIT* p00;                              // 0x00
     int n08;                                // 0x08
@@ -115,13 +104,11 @@ struct Object_140DDB6A0_2
 };
 
 
-
-
 static int INVMODE_SendItemToClient(UNIT* pArg1, UNIT* pArg2, void* pArg3, D2ClientStrc* pArg4);
 static bool sub_0000000140DDB030(Object_140DDB030* pArg1, ROOM** pArg2, void* pArg3);
 static bool sub_0000000140DDB180(Object_140DDB180* pArg1, ROOM** pArg2, void* pArg3);
 void* sub_0000000140DDB2C0(Object_140DDB2C0* pArg1, UNIT* pArg2);
-void sub_0000000140DDB3A0(Object_140DDB3A0* pArg1);
+void sub_0000000140DDB3A0(Object_140DDB2C0* pArg1);
 static bool sub_0000000140DDB500(Object_140DDB500_1* pArg1, void* pArg2);
 bool sub_0000000140DDB5A0(Object_140DDB5A0_1* pArg1, void* pArg2);
 static bool sub_0000000140DDB6A0(Object_140DDB6A0_1* pArg1, void* pArg2);
@@ -483,16 +470,16 @@ void* sub_0000000140DDB2C0(Object_140DDB2C0* pArg1, UNIT* pArg2)
     pArg1->p00 = pArg2;
     pArg1->n08 = ITEMSDataGetFlags(pArg2);
     pArg1->n0C = ItemGetCommandFlags(pArg2);
-    pArg1->n10 = UnitGetMode((UNIT const*)pArg2);
-    pArg1->n14 = ItemGetInvPage(pArg2);
-    pArg1->n18 = ItemGetBodyLoc(pArg2);
-    pArg1->n1C = UnitGetGameX(pArg2);
-    pArg1->n1E = UnitGetGameY(pArg2);
+    (*(unsigned int*)&pArg1->n10) = UnitGetMode((UNIT const*)pArg2);
+    (*(int*)&pArg1->n14) = ItemGetInvPage(pArg2);
+    (*(int*)&pArg1->n18) = ItemGetBodyLoc(pArg2);
+    (*(short*)&pArg1->n1C) = UnitGetGameX(pArg2);
+    (*(short*)&pArg1->n1E) = UnitGetGameY(pArg2);
     return pArg1;
 }
 
 // 0x0000000140DDB3A0
-void sub_0000000140DDB3A0(Object_140DDB3A0* pArg1)
+void sub_0000000140DDB3A0(Object_140DDB2C0* pArg1)
 {
     ItemSetFlags(pArg1->p00, -1, 0);
     ItemSetCommandFlags(pArg1->p00, -1, 0);

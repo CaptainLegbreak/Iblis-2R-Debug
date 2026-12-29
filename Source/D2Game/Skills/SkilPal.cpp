@@ -11,6 +11,8 @@
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/SkillsPrivate.h"
+#include "D2Game/Types.h"
+#include "D2Common/Types.h"
 
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -27,16 +29,16 @@ struct D2UnitStrc;
 struct Game;
 struct MissileParams;
 struct Object_1401B5340;
-struct Object_1409147C0;
+struct D2StatListStrc;
 struct Object_140914850;
 struct Object_1409148F0;
 struct Object_140914910;
 struct Object_140914940;
 struct Object_140914A40;
 struct Object_140915950;
-struct Object_1409176B0;
+struct Object_140914E60;
 struct Object_1409E9D90;
-struct Object_140C1E5D0;
+struct Object_140BC19B0;
 struct Object_140E3BB00;
 struct Object_140E7F4E0;
 struct Room;
@@ -639,7 +641,7 @@ int SKILLS_SrvDo067_Charge(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nS
                 }
             }
             tDamage.nHitClass = 112;
-            SUNITDMG_AllocCombat(ptGame, hUnit, hTarget, (D2DamageStrc*)((Object_140C1E5D0*)&tDamage), ptSkillsTxt->SrcDam);
+            SUNITDMG_AllocCombat(ptGame, hUnit, hTarget, (D2DamageStrc*)((Object_140BC19B0*)&tDamage), ptSkillsTxt->SrcDam);
             ((bool(*)(D2GameStrc*, UNIT*, UNIT*, int, unsigned char))Drain)(ptGame, hUnit, hTarget, 0, true);
             UNITS_SetOverlay(hTarget, (int)147, 0);
         }
@@ -814,7 +816,7 @@ int SKILLS_SrvDo079_Conversion(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, in
             return 0;
         sub_0000000140914A40((D2StatListStrc*)((Object_140914A40*)hStatList), ptSkill->wAuraTargetState);
         sub_0000000140915950((Object_140915950*)hStatList, (void*)((int(*)(unsigned char, UNIT*, int, Object_140914850*))sub_0000000140E3B7E0));
-        sub_0000000140911120(hTarget, (D2StatListExStrc*)((Object_1409176B0*)hStatList), 1);
+        sub_0000000140911120(hTarget, (D2StatListExStrc*)((Object_140914E60*)hStatList), 1);
         SKILLS_GetPassiveState(hTarget, ptSkill->wAuraTargetState, 1);
     }
     sub_00000001409165B0(hStatList, ptSkill->sumskill[0]);
@@ -832,7 +834,7 @@ int SKILLS_SrvDo079_Conversion(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, in
     while (hOldList)
     {
         sub_00000001409160B0(hTarget, hOldList);
-        sub_00000001409147C0(ptGame->gameVersion, (D2StatListStrc*)((Object_1409147C0*)hOldList));
+        sub_00000001409147C0(ptGame->gameVersion, (D2StatListStrc*)((D2StatListStrc*)hOldList));
         hOldList = sub_0000000140912C50(hTarget, 8);
     }
     int nTargetLevel = StatsGetCurrentStat(hTarget, 12, 0);
@@ -846,7 +848,7 @@ int SKILLS_SrvDo079_Conversion(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, in
         if (!hLevelList)
             return 1;
         sub_0000000140914A40((D2StatListStrc*)((Object_140914A40*)hLevelList), 109);
-        sub_0000000140911120(hTarget, (D2StatListExStrc*)((Object_1409176B0*)hLevelList), 1);
+        sub_0000000140911120(hTarget, (D2StatListExStrc*)((Object_140914E60*)hLevelList), 1);
         int nLife = StatsGetCurrentStat(hTarget, 6, 0) >> 8;
         int nMaxLife = StatsGetCurrentMaxHP(hTarget) >> 8;
         StatListSetStat(ptGame->gameVersion, hLevelList, 176, nTargetLevel, 0);

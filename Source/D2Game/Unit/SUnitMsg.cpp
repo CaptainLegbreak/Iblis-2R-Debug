@@ -11,6 +11,8 @@
 #include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/UnitPrivate.h"
+#include "D2R/Unit.h"
+#include "D2Game/Types.h"
 
 #define UnitGetInventoryEx UNITS_GetInventory
 #define MAX_STATE_BLOCKS 16
@@ -34,9 +36,8 @@ struct D2StatesPacketStrc;
 struct D2UnitStrc;
 struct Object_140B19410;
 struct Object_140B194B0;
-struct Object_140C78580;
+struct Object_140BAA550;
 struct Object_140DEDC30;
-struct Object_140DEDE30;
 struct Object_140DEE000;
 struct Object_140DEE0B0;
 struct Object_140DEE160;
@@ -44,13 +45,12 @@ struct Object_140DEE230;
 struct Object_140DEE2F0;
 struct Object_140DEE380;
 struct Object_140DEE410_1;
-struct Object_140DEE4A0_1;
 struct Object_140DEEBB0;
 struct Object_140DEECE0;
 struct Object_140DEEDD0;
 struct Object_140DEEE70;
 struct Object_140DEEF40;
-struct Object_140DF05E0;
+struct UNIT;
 struct Object_140DF05E0_1;
 struct Object_140DF1520;
 struct Object_140DF1520_1;
@@ -141,18 +141,21 @@ struct Object_140DEDC30
     short n06;                              // 0x06
 };
 #pragma pack(pop)
-struct Object_140DEDE30
+struct Object_140DEE410_1
 {
-    unsigned char n00;                  // 0x00
-    unsigned char n01;                  // 0x01
-    unsigned char n02;                  // 0x02
-    unsigned char n03;                  // 0x03
-    int n04;                            // 0x04
-    unsigned char n08;                  // 0x08
-    unsigned char n09;                  // 0x09
-    unsigned char a0A[61];
-    unsigned char n47;                  // 0x47
-    char _unk0x48[0x108];
+    void* p00;                              // 0x00
+    unsigned char n08;                      // 0x08
+    char _unk0x09[0x7];
+    unsigned short n10;                     // 0x10
+    unsigned char n12;                      // 0x12
+    unsigned char n13;                      // 0x13
+    int n14;                                // 0x14
+    int n18;                                // 0x18
+    int n1C;                                // 0x1C
+    int n20;                                // 0x20
+    int n24;                                // 0x24
+    int n28;                                // 0x28
+    int n2C;                                // 0x2C
 };
 struct Object_140DEE000
 {
@@ -216,26 +219,6 @@ struct Object_140DEE380
     unsigned char n12;                  // 0x12
     unsigned char n13;                  // 0x13
 };
-struct Object_140DEE410_1
-{
-    void* p00;                          // 0x00
-};
-struct Object_140DEE4A0_1
-{
-    void* p00;                          // 0x00
-    unsigned char n08;                  // 0x08
-    char _unk0x09[0x7];
-    unsigned short n10;                 // 0x10
-    unsigned char n12;                  // 0x12
-    unsigned char n13;                  // 0x13
-    int n14;                            // 0x14
-    int n18;                            // 0x18
-    int n1C;                            // 0x1C
-    int n20;                            // 0x20
-    int n24;                            // 0x24
-    int n28;                            // 0x28
-    int n2C;                            // 0x2C
-};
 struct Object_140DEEBB0
 {
     void* p00;                              // 0x00
@@ -294,12 +277,6 @@ struct Object_140DEEF40
     unsigned char n08;                  // 0x08
     char _unk0x09[0x7];
     unsigned short n10;                 // 0x10
-};
-struct Object_140DF05E0
-{
-    char _unk0x00[0x168];
-    void* p168;                         // 0x168
-    Object_140DF05E0_1* p170;           // 0x170
 };
 struct Object_140DF05E0_1
 {
@@ -558,7 +535,7 @@ void SUNITMSG_SendHoverText(UNIT* pArg1, D2ClientStrc* pArg2)
                 return;
             }
         }
-        Object_140DEDE30 tLocal4;
+        Object_140BAA550 tLocal4;
         tLocal4.n00 = 38;
         tLocal4.n04 = UnitGetIdEx(pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp", 766);
         tLocal4.n03 = (unsigned char)UnitGetType(pArg1);
@@ -567,9 +544,9 @@ void SUNITMSG_SendHoverText(UNIT* pArg1, D2ClientStrc* pArg2)
         tLocal4.n02 = (unsigned char)sub_0000000140B194B0((Object_140B194B0*)pLocal1);
         tLocal4.n09 = 0;
         tLocal4.n08 = 0;
-        memset(&tLocal4.n47, 0, 256);
-        sub_0000000140B19410((Object_140B19410*)pLocal1, &tLocal4.n47);
-        sub_0000000140C78580(pArg2, (Object_140C78580*)(&tLocal4));
+        memset(&tLocal4.a47, 0, 256);
+        sub_0000000140B19410((Object_140B19410*)pLocal1, &tLocal4.a47);
+        sub_0000000140C78580(pArg2, (Object_140BAA550*)(&tLocal4));
         return;
     }
     int nLocal5 = UnitGetIdEx(pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp", 779);
@@ -689,7 +666,7 @@ void SUNITMSG_SendQueuedMessages(UNIT* pArg1, D2ClientStrc* pArg2)
     {
         return;
     }
-    Object_140DEE4A0_1* pLocal1 = (Object_140DEE4A0_1*)pArg1->p168;
+    Object_140DEE410_1* pLocal1 = (Object_140DEE410_1*)pArg1->p168;
     while (pLocal1)
     {
         switch ((int)pLocal1->n08)
@@ -742,7 +719,7 @@ void SUNITMSG_SendQueuedMessages(UNIT* pArg1, D2ClientStrc* pArg2)
         case 33:
             ((void(*)(D2ClientStrc*, UNIT*, unsigned short, unsigned char, int))D2GAME_PACKETS_SendPacket0x21_UpdateSkills)(pArg2, pArg1, pLocal1->n10, pLocal1->n12, pLocal1->n13);
         }
-        pLocal1 = (Object_140DEE4A0_1*)pLocal1->p00;
+        pLocal1 = (Object_140DEE410_1*)pLocal1->p00;
     }
 }
 
@@ -1110,16 +1087,16 @@ void UnitSendStatesChangeEx(UNIT* hUnit, D2ClientStrc* hClient)
 // 0x0000000140DF05E0
 static void SUNITMSG_AppendUnitMessage(void* pArg1, void* pArg2)
 {
-    Object_140DF05E0* pLocal1 = (Object_140DF05E0*)pArg1;
+    UNIT* pLocal1 = (UNIT*)pArg1;
     if (!pLocal1->p168)
     {
         pLocal1->p168 = pArg2;
     }
-    if (pLocal1->p170)
+    if (((Object_140DF05E0_1 *)pLocal1->p170))
     {
-        pLocal1->p170->p00 = pArg2;
+        ((Object_140DF05E0_1 *)pLocal1->p170)->p00 = pArg2;
     }
-    pLocal1->p170 = (Object_140DF05E0_1*)pArg2;
+    (*(Object_140DF05E0_1 **)&pLocal1->p170) = (Object_140DF05E0_1*)pArg2;
     sub_0000000140A81DE0((UNIT*)pArg1);
 }
 

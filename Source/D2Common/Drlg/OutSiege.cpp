@@ -9,32 +9,27 @@
 #include "D2HaltAssert.h"
 #include "D2Common/DrlgPrivate.h"
 #include "D2R/TableRows.h"
+#include "D2Common/Types.h"
 
 
 struct Context;
 struct Coord;
-struct D2DataTablesSlotStrc_in8B070;
+struct D2DataTablesSlotStrc_100;
 struct D2DataTablesStrc_in8B070;
 struct D2LevelContext;
 struct Grid;
 struct Level;
-struct Object_140B64150;
-struct Object_140B64340_1;
+struct DRLG_LEVEL;
 struct Object_140B80A30;
 struct Object_140B8B140;
 struct Object_140B8B140_1;
-struct Object_140B8B140_2;
+struct Object_140B8B5A0;
 struct Object_140B8B140_3;
 struct Object_140B8B2F0;
 struct Object_140B8B2F0_1;
 struct Object_140B8B2F0_2;
-struct Object_140B8B2F0_3;
-struct Object_140B8B2F0_4;
 struct Object_140B8B410;
-struct Object_140B8B410_1;
 struct Object_140B8B410_2;
-struct Object_140B8B5A0;
-struct Object_140B8B650;
 struct Object_140B8B650_1;
 struct Object_140B8B750;
 struct Object_140B8B750_1;
@@ -42,17 +37,15 @@ struct Object_140B8B960;
 struct Object_140B8B960_in8BA30;
 struct Object_140B8BBF0;
 struct Object_140B8BCB0;
-struct Object_140B8C050_1;
+struct Object_140B3E9D0_1;
 struct Object_140B8C420;
 struct Object_140B8C420_1;
 struct Object_140B8C620;
-struct Object_140B8C620_1;
+struct Object_140B75EF0;
 struct Object_140B8C720_1;
-struct Object_140B8C940_1;
 struct Object_140B8CBB0;
-struct Object_140B8CBB0_1;
+struct Object_140B3E480;
 struct Object_140B8CD80;
-struct Object_140B8CD80_1;
 struct Outdoor;
 struct Owner1402ABAE0;
 struct Owner_1402ABB50;
@@ -68,7 +61,13 @@ enum { LEVEL_ID_ACT5_BARRICADE_1 = 111 };
 
 struct Context{Level*level;int*dimensions;Grid*grid0,*grid2;int target,best,start;StoredCallback unused30,unused38,testBorder,presetId,alter,blank,spawn;};
 struct Coord{int x,y,width,height;};
-struct D2DataTablesSlotStrc_in8B070{D2DataTablesStrc_in8B070*tables;void*unused;};
+struct Object_140B8B5A0
+{
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+};
 struct D2DataTablesStrc_in8B070{char prefix[0x14B8];Record*records;U64 count;};
 struct Grid{int x,y,width,height,flags;U64*cells;int*rows;};
 struct Seed{unsigned low,high;};
@@ -102,10 +101,6 @@ struct Object_140B8B140_1
     int n0C;                            // 0x0C
     char _unk0x10[0x8];
 };
-struct Object_140B8B140_2
-{
-    unsigned char n00;                  // 0x00
-};
 struct Object_140B8B2F0_1
 {
     char _unk0x00[16];
@@ -127,31 +122,11 @@ struct Object_140B8B2F0_2
     int n0C;                            // 0x0C
     char _unk0x10[0x8];
 };
-struct Object_140B8B2F0_3
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-};
-struct Object_140B8B2F0_4
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    char _unk0x08[0x4];
-    int n0C;                            // 0x0C
-};
-struct Object_140B8B410_1
-{
-    char _unk0x00[0x4];
-    int n04;                            // 0x04
-    char _unk0x08[0x8];
-};
 struct Object_140B8B410
 {
     unsigned char n00;                  // 0x00
     char _unk0x01[0xB];
-    Object_140B8B410_1 a0C[15];
+    Object_140B8B5A0 a0C[15];
     char _unk0xFC[0xC];
     int a108[15];
     int a144[45];
@@ -162,17 +137,6 @@ struct Object_140B8B410_2
 {
     char _unk0x00[0xC];
     int n0C;                            // 0x0C
-};
-struct Object_140B8B5A0
-{
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-};
-struct Object_140B8B650
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
 };
 struct Object_140B8B650_1
 {
@@ -219,19 +183,6 @@ struct Object_140B8BCB0
     char _unk0x59[0x5F];
     Object_140B80A30* pB8;                  // 0xB8
 };
-struct Object_140B8C050_1
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
-    char _unk0x09[0xA7];
-    int nB0;                            // 0xB0
-    int nB4;                            // 0xB4
-};
-struct Object_140B8C420
-{
-    char _unk0x00[0x1F8];
-    int n1F8;                               // 0x1F8
-};
 struct Object_140B8C420_1
 {
     int n00;                                // 0x00
@@ -249,24 +200,6 @@ struct Object_140B8C620
     char _unk0x59[0x4F];
     unsigned char nA8;                      // 0xA8
 };
-struct Object_140B8C620_1
-{
-    DRLG_LEVEL* p00;                             // 0x00
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-    void* p18;                              // 0x18
-    int _unk0x20;
-    int n24;                                // 0x24
-    int n28;                                // 0x28
-    int _unk0x2C;
-    void* _unk0x30[2];
-    void* p40;                              // 0x40
-    void* p48;                              // 0x48
-    void* p50;                              // 0x50
-    void* p58;                              // 0x58
-    void* p60;                              // 0x60
-    void* _unk0x68[1];
-};
 struct Object_140B8C720_1
 {
     int n00;                                // 0x00
@@ -277,33 +210,16 @@ struct Object_140B8C720_1
     int n14;                                // 0x14
     int fMustHave;                                // 0x18
 };
-struct Object_140B8C940_1
-{
-    char _unk0x00[0xB0];
-    int nB0;                            // 0xB0
-    int nB4;                            // 0xB4
-};
 struct Object_140B8CBB0
 {
     char _unk0x00[0xB0];
     int nB0;                                // 0xB0
     int nB4;                                // 0xB4
 };
-struct Object_140B8CBB0_1
-{
-    char _unk0x00[0x24];
-    int n24;                                // 0x24
-    int n28;                                // 0x28
-};
 struct Object_140B8CD80
 {
     char _unk0x00[0xB0];
     int nB0;                                // 0xB0
-};
-struct Object_140B8CD80_1
-{
-    char _unk0x00[0x24];
-    int n24;                                // 0x24
 };
 struct Outdoor{unsigned flags;Grid grids[4];int width,count,gridWidth,gridHeight;};
 struct Point
@@ -322,7 +238,7 @@ extern Object_140B8C720_1 scppnPresetChart[];   // 0x0000000145D00BC0
 
 
 static void sub_0000000140B8B5A0(Object_140B8B5A0* pArg1, int nArg2);
-static void sub_0000000140B8B650(Object_140B8B650_1* pArg1, Object_140B8B650* pArg2, int nArg3, int nArg4);
+static void sub_0000000140B8B650(Object_140B8B650_1* pArg1, Object_140B8B5A0* pArg2, int nArg3, int nArg4);
 static void DRLGOUTSIEGE_PlaceCaves(unsigned char nArg1, DRLG_LEVEL* pArg2);
 static int DRLGOUTSIEGE_SpawnPresetAtLvlLinkCell(unsigned char nArg1, DRLG_LEVEL* pArg2, Object_140B8B960* pArg3, int nArg4, int nArg5, int nArg6);
 static void DRLGOUTSIEGE_PlaceBarricadeEntrancesAndExits(unsigned char nArg1, DRLG_LEVEL* pArg2);
@@ -339,7 +255,7 @@ static void Connect(unsigned char nArg1, DRLG_LEVEL* ptDrlgLevel);
 static void SiegeToTown(unsigned char nArg1, DRLG_LEVEL* pArg2);
 
 extern "C" void* memset(void*,int,unsigned long long);
-extern D2DataTablesSlotStrc_in8B070 g_aDataTables[4];
+extern D2DataTablesSlotStrc_100 g_aDataTables[4];
 __forceinline Record*GetRecord(unsigned char v,int id){BC_ASSERT(v>=1&&v<=3);if(id>=0){auto t=g_aDataTables[v].tables;if(static_cast<U64>(id)<t->count)return &t->records[id];}return nullptr;}
 bool sub_00000001402BB130(Owner_1402BB130*,int,int,int,int,U64);
 int sub_00000001402BB090(D2LevelContext*,int,int);
@@ -375,7 +291,7 @@ int sub_0000000140B8B140(unsigned char nArg1, Object_140B8B140* pArg2)
         }
     }
     int nLocal2 = ((Object_140B8B140_1*)pArg2->p100)[pArg2->n1F8].n0C;
-    sub_0000000140B8B650((Object_140B8B650_1*)(&((Object_140B8B140_2*)(&pArg2->a0C[nLocal2]))->n00), (Object_140B8B650*)(&pArg2->a0C[pArg2->n1F8]), pArg2->a108[nLocal2], pArg2->a108[pArg2->n1F8]);
+    sub_0000000140B8B650((Object_140B8B650_1*)(&((Object_140B8B5A0*)(&pArg2->a0C[nLocal2]))->n00), (Object_140B8B5A0*)(&pArg2->a0C[pArg2->n1F8]), pArg2->a108[nLocal2], pArg2->a108[pArg2->n1F8]);
     return 1;
 }
 
@@ -385,10 +301,10 @@ int sub_0000000140B8B2F0(unsigned char nArg1, Object_140B8B2F0* pArg2)
     int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->n00), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"), 81));
     pArg2->a108[pArg2->n1F8] = nLocal1;
     pArg2->a144[pArg2->n1F8] = nLocal1;
-    Object_140B8B2F0_3* pLocal2 = (Object_140B8B2F0_3*)(&pArg2->a0C[pArg2->n1F8]);
-    sub_0000000140B8B5A0((Object_140B8B5A0*)pLocal2, nLocal1);
+    Object_140B8B5A0* pLocal2 = (Object_140B8B5A0*)(&pArg2->a0C[pArg2->n1F8]);
+    sub_0000000140B8B5A0(pLocal2, nLocal1);
     int nLocal3 = ((Object_140B8B2F0_2*)pArg2->p100)[pArg2->n1F8].n0C;
-    Object_140B8B2F0_4* pLocal4 = (Object_140B8B2F0_4*)(&pArg2->a0C[nLocal3]);
+    Object_140B8B5A0* pLocal4 = (Object_140B8B5A0*)(&pArg2->a0C[nLocal3]);
     pLocal2->n00 = pLocal4->n00 - pLocal2->n08;
     pLocal2->n04 = pLocal4->n04 - pLocal2->n0C + pLocal4->n0C - 16;
     return 1;
@@ -435,9 +351,9 @@ static void sub_0000000140B8B5A0(Object_140B8B5A0* pArg1, int nArg2)
 }
 
 // 0x0000000140B8B650
-static void sub_0000000140B8B650(Object_140B8B650_1* pArg1, Object_140B8B650* pArg2, int nArg3, int nArg4)
+static void sub_0000000140B8B650(Object_140B8B650_1* pArg1, Object_140B8B5A0* pArg2, int nArg3, int nArg4)
 {
-    sub_0000000140B8B5A0((Object_140B8B5A0*)pArg2, nArg4);
+    sub_0000000140B8B5A0(pArg2, nArg4);
     int nLocal1 = nArg4 + nArg3 * 2;
 #line 51 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
     D2_HALT_ASSERT_TEXT(nLocal1 < 4 && nLocal1 >= 0, "nIndex < 4 && nIndex >= 0");
@@ -593,7 +509,7 @@ static void DRLGOUTSIEGE_PlaceCliffBorder(unsigned char nArg1, DRLG_LEVEL* pArg2
 // 0x0000000140B8C050
 static void Ravine(unsigned char nArg1, DRLG_LEVEL* pArg2)
 {
-    Object_140B8C050_1* pLocal1 = (Object_140B8C050_1*)pArg2->p18;
+    Object_140B3E9D0_1* pLocal1 = (Object_140B3E9D0_1*)pArg2->p18;
     int nLocal2 = pLocal1->nB0 - 2;
     int nLocal3 = 0;
     int nLocal4 = nLocal2;
@@ -657,7 +573,7 @@ static bool DRLGOUTSIEGE_TestSecondaryBorderCell(void* pArg1, int nArg2, int nAr
     {
         return false;
     }
-    if (!DRLGOUTDOORS_TestGridCellNonLvlLink((Object_140B62480_1*)pArg1, nArg2, nArg3))
+    if (!DRLGOUTDOORS_TestGridCellNonLvlLink((Object_140B8C420*)pArg1, nArg2, nArg3))
     {
         return false;
     }
@@ -670,9 +586,9 @@ static void Secondary(unsigned char nArg1, DRLG_LEVEL* pArg2)
     if (pArg2->eLevelId == 110)
         return;
     Object_140B8C620* pLocal1 = (*(Object_140B8C620 **)&pArg2->p18);
-    Object_140B8C620_1 tLocal2;
+    Object_140B75EF0 tLocal2;
     memset(&tLocal2, 0, 104);
-    tLocal2.p00 = pArg2;
+    (*(DRLG_LEVEL **)&tLocal2.p00) = pArg2;
     tLocal2.p08 = &pLocal1->nA8;
     tLocal2.p10 = &pLocal1->n08;
     tLocal2.p18 = &pLocal1->n58;
@@ -710,13 +626,13 @@ static void SpecialPresets(unsigned char nArg1, DRLG_LEVEL* pArg2)
 // 0x0000000140B8C8B0
 static int DRLGOUTSIEGE_PlacePrisonAtCell(unsigned char nArg1, void* pArg2, int nArg3, int nArg4)
 {
-    int nLocal1 = DRLGOUTDOORS_GetPresetIndexFromGridCell((Object_140B64150*)pArg2, nArg3, nArg4);
+    int nLocal1 = DRLGOUTDOORS_GetPresetIndexFromGridCell((DRLG_LEVEL*)pArg2, nArg3, nArg4);
     if (nLocal1 < 915 || nLocal1 > 922)
     {
         return 0;
     }
     int nLocal2 = nLocal1 + 16;
-    DRLGOUTDOORS_SpawnOutdoorLevelPresetEx(nArg1, (DRLG_LEVEL*)((Object_140B64340_1*)pArg2), nArg3, nArg4, nLocal2, -1, 0);
+    DRLGOUTDOORS_SpawnOutdoorLevelPresetEx(nArg1, (DRLG_LEVEL*)((DRLG_LEVEL*)pArg2), nArg3, nArg4, nLocal2, -1, 0);
     return 1;
 }
 
@@ -727,7 +643,7 @@ static void sub_0000000140B8C940(unsigned char nArg1, DRLG_LEVEL* pArg2)
     {
         return;
     }
-    Object_140B8C940_1* ptLevelData = (Object_140B8C940_1*)pArg2->p18;
+    Object_140B3E9D0_1* ptLevelData = (Object_140B3E9D0_1*)pArg2->p18;
 #line 867 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
     BC_ASSERT(ptLevelData);
     int nLocal2 = 90;
@@ -773,7 +689,7 @@ static void Connect(unsigned char nArg1, DRLG_LEVEL* ptDrlgLevel)
 #line 934 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
     BC_ASSERT(ptLevelData);
     int nLocal1 = 880;
-    Object_140B8CBB0_1* ptPresetDef = (Object_140B8CBB0_1*)DATATBLS_GetLvlPrestTxtRecord(nArg1, nLocal1);
+    Object_140B3E480* ptPresetDef = (Object_140B3E480*)DATATBLS_GetLvlPrestTxtRecord(nArg1, nLocal1);
 #line 938 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
     BC_ASSERT(ptPresetDef);
     int nLocal2 = ptPresetDef->n24 / 8;
@@ -790,7 +706,7 @@ static void SiegeToTown(unsigned char nArg1, DRLG_LEVEL* pArg2)
     Object_140B8CD80* ptLevelData = (*(Object_140B8CD80 **)&pArg2->p18);
 #line 957 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
     BC_ASSERT(ptLevelData);
-    Object_140B8CD80_1* ptPresetDef = (Object_140B8CD80_1*)DATATBLS_GetLvlPrestTxtRecord(nArg1, 865);
+    Object_140B3E480* ptPresetDef = (Object_140B3E480*)DATATBLS_GetLvlPrestTxtRecord(nArg1, 865);
 #line 960 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
     BC_ASSERT(ptPresetDef);
     int nLocal1 = ptPresetDef->n24 / 8;

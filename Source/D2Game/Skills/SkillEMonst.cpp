@@ -56,10 +56,9 @@ struct Object_140CC5260_1;
 struct Object_140E716F0;
 struct Object_140E71810_2;
 struct Object_140E71810_4;
-struct Object_140E72BF0;
+struct D2CurseStrc;
 struct Object_140E74070;
-struct Object_140E74720;
-struct Object_140E74720_1;
+struct D2GameStrc;
 struct Unit;
 
 enum class DataSet : unsigned char
@@ -136,18 +135,6 @@ struct Object_140E71810_4
     char _unk0x00[0x24];
     int n24;                            // 0x24
 };
-struct Object_140E72BF0
-{
-    UNIT* p00;                              // 0x00
-    UNIT* p08;                              // 0x08
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int _unk0x18;
-    int n1C;                                // 0x1C
-    int _unk0x20;
-    int n24;                                // 0x24
-    void* p28;                              // 0x28
-};
 struct Object_140E74070
 {
     int n00;                                // 0x00
@@ -162,18 +149,6 @@ struct Object_140E74070
     void* _unk0x28[1];
     void* p30;                              // 0x30
     void* _unk0x38[1];
-};
-struct Object_140E74720_1
-{
-    UNIT* p00;                          // 0x00
-    void* p08;                              // 0x08
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    int _unk0x20;
-    int n24;                                // 0x24
-    void* _unk0x28[1];
 };
 
 extern const NullOptStrc g_0000000145D70113;   // 0x0000000145D70113
@@ -350,7 +325,7 @@ int SKILLITEM_HandleItemEffectSkill(D2GameStrc* pArg1, void* pArg2, int nArg3, i
         MISSILE_SetTotalFrames((UNIT*)pLocal12, nLocal14);
         MISSILE_SetCurrentFrame((UNIT*)pLocal12, nLocal14);
     }
-    sub_0000000140E5C1A0((D2SkillsTxt*)pLocal1, (UNIT*)pArg2);
+    sub_0000000140E5C1A0(pLocal1, (UNIT*)pArg2);
     if (pArg1->nFrame < pLocal5->n24 && StatsGetState((UNIT*)pArg2, 12))
     {
         EVENT_DeleteEvent(pArg1, (UNIT*)pArg2, 1, 0);
@@ -550,7 +525,7 @@ int sub_0000000140E727F0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     if (nLocal3 == 0 && StatsGetState(pLocal2, ptSkill->wAuraTargetState))
         nLocal3 = 1;
     if (nLocal3 != 0)
-        sub_0000000140E74720((D2GameStrc*)((Object_140E74720*)pArg1), pArg2, pLocal2, nArg3, nArg4);
+        sub_0000000140E74720((D2GameStrc*)(pArg1), pArg2, pLocal2, nArg3, nArg4);
     else
         sub_0000000140E74850(pArg1, pArg2, pLocal2, nArg3, nArg4);
     return 1;
@@ -588,15 +563,15 @@ int sub_0000000140E72BF0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         return 0;
     if (!sub_0000000140E71410(pArg2, pLocal2))
         return 0;
-    Object_140E72BF0 tLocal3;
+    D2CurseStrc tLocal3;
     memset(&tLocal3, 0, 48);
-    tLocal3.p00 = pArg2;
-    tLocal3.p08 = pLocal2;
-    tLocal3.n10 = nArg3;
-    tLocal3.n14 = nArg4;
-    tLocal3.n1C = -1;
-    tLocal3.n24 = 110;
-    tLocal3.p28 = (void*)((void*(*)(unsigned char, void*, int, void*))sub_0000000140E74B50);
+    tLocal3.hOwner = pArg2;
+    tLocal3.hUnit = pLocal2;
+    tLocal3.nSkillId = nArg3;
+    tLocal3.nSkillLevel = nArg4;
+    tLocal3.nStat = -1;
+    tLocal3.nState = 110;
+    tLocal3.pfnRemove = (void*)((void*(*)(unsigned char, void*, int, void*))sub_0000000140E74B50);
     SKILLS_ApplyStateEffect((D2CurseStrc*)(&tLocal3));
     return 1;
 }
@@ -994,15 +969,15 @@ static void sub_0000000140E74720(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, in
     D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg4);
     if (!pLocal1)
         return;
-    Object_140E74720_1 tLocal2;
+    D2CurseStrc tLocal2;
     memset(&tLocal2, 0, 48);
-    tLocal2.p00 = pArg2;
-    tLocal2.p08 = pArg3;
-    tLocal2.n10 = nArg4;
-    tLocal2.n14 = nArg5;
-    tLocal2.n18 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(pLocal1->auralencalc), nArg4, nArg5);
-    tLocal2.n1C = -1;
-    tLocal2.n24 = pLocal1->wAuraTargetState;
+    tLocal2.hOwner = pArg2;
+    (*(void **)&tLocal2.hUnit) = pArg3;
+    tLocal2.nSkillId = nArg4;
+    tLocal2.nSkillLevel = nArg5;
+    tLocal2.nLength = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(pLocal1->auralencalc), nArg4, nArg5);
+    tLocal2.nStat = -1;
+    tLocal2.nState = pLocal1->wAuraTargetState;
     void* pLocal3 = SKILLS_ApplyStateEffect((D2CurseStrc*)(&tLocal2));
     if (!pLocal3)
         return;

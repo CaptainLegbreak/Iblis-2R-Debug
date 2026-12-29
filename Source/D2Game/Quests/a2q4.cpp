@@ -8,6 +8,7 @@
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/QuestsPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct D2Act2Quest4StateStrc;
@@ -20,21 +21,20 @@ struct Object_140EA1A10;
 struct Object_140EA1A10_2;
 struct Object_140EA33B0;
 struct Object_140EA33B0_1;
-struct Object_140EA33B0_2;
+struct Object_140D9DEA0;
 struct Object_140EA3550;
 struct Object_140EA3550_2;
-struct Object_140EA3550_3;
+struct D2CoordStrc;
 struct Object_140EA3700;
 struct Object_140EA8C60;
 struct Object_140EA8C60_1;
-struct Object_140EA9110;
+struct Object_140D9F560;
 struct Object_140EA9110_1;
 struct Object_140EA9110_2;
 struct Object_140EA9580;
 struct Object_140EA9580_1;
 struct Object_140EA9660;
 struct Object_140EA9710;
-struct Object_140EA9710_2;
 struct Object_140EAA0A0;
 struct Object_140EAA0A0_1;
 struct Object_140EAA0A0_2;
@@ -129,14 +129,6 @@ struct Object_140EA33B0_1
     char _unk0x12[0x2E];
     int n40;                            // 0x40
 };
-struct Object_140EA33B0_2
-{
-    char _unk0x00[0x10];
-    void* p10;                          // 0x10
-    char _unk0x18[0x10];
-    int n28;                            // 0x28
-    int n2C;                            // 0x2C
-};
 struct Object_140EA3550
 {
     char _unk0x00[0x11];
@@ -153,11 +145,6 @@ struct Object_140EA3550_2
     char _unk0x18[0x10];
     int n28;                                // 0x28
     int n2C;                                // 0x2C
-};
-struct Object_140EA3550_3
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
 };
 struct Object_140EA3700
 {
@@ -192,17 +179,6 @@ struct Object_140EA8C60_1
     ROOM* p08;                              // 0x08
     char _unk0x10[0xA];
     unsigned char n1A;                      // 0x1A
-};
-struct Object_140EA9110
-{
-    char _unk0x00[0x8];
-    void* p08;                              // 0x08
-    char _unk0x10[0x1];
-    unsigned char n11;                      // 0x11
-    char _unk0x12[0x2];
-    unsigned char n14;                      // 0x14
-    char _unk0x15[0xB];
-    unsigned char n20;                      // 0x20
 };
 struct Object_140EA9110_1
 {
@@ -254,11 +230,6 @@ struct Object_140EA9710
     char _unk0x34[0xC];
     int n40;                                // 0x40
 };
-struct Object_140EA9710_2
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-};
 struct Object_140EAA0A0
 {
     char _unk0x00[0x8];
@@ -303,12 +274,12 @@ extern int g_00000001499E76D0[];   // 0x00000001499E76D0
 void QUESTS_UnitIterate(D2QuestDataStrc* pArg1, int nArg2, UNIT* pArg3, int (*pfnIterate)(D2GameStrc*, UNIT*, void*), bool bArg5);   // 0x0000000140DA0340
 
 void ACT2Q4_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140EA8C60* pArg2);
-void ACT2Q4_Callback00_NpcActivate(Object_140EA9110* pArg1, Object_140EA9110_1* pArg2);
+void ACT2Q4_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140EA9110_1* pArg2);
 static int sub_0000000140EA9390(void* pArg1, void* pArg2, void* pArg3);
 static int sub_0000000140EA9440(D2GameStrc* pArg1, void* pArg2, void* pArg3);
 void* sub_0000000140EA9580(D2QuestDataStrc* pArg1, Object_140EA9580* pArg2);
 static void ACT2Q4_OpenPalace(D2QuestDataStrc* pArg1, Object_140EA9660* pArg2);
-static void sub_0000000140EA9710(D2QuestDataStrc* pArg1, void* pArg2, ROOM* pArg3, Object_140EA9710_2* pArg4);
+static void sub_0000000140EA9710(D2QuestDataStrc* pArg1, void* pArg2, ROOM* pArg3, D2CoordStrc* pArg4);
 void ACT2Q4_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pArgs);
 static int ACT2Q4_UnitIterate_SetCompletionFlag(void* pArg1, void* pArg2, void* pArg3);
 static int ACT2Q4_UnitIterate_SetPrimaryGoalDoneForPartyMembers(void* pArg1, UNIT* pArg2, void* pArg3);
@@ -353,7 +324,7 @@ void OBJECTS_InitializeArcanePortal(D2QuestObjectArgStrc* pObjectParam)
     if (!pQuest)
         return;
     int nLevelId = RoomGetLevelID((ROOM*)((*(ROOM**)&pObjectParam->hPlayer)));
-    D2Act2Quest4StateStrc* pState = (D2Act2Quest4StateStrc*)(char*)&pQuest->tState;
+    D2Act2Quest4StateStrc* pState = (D2Act2Quest4StateStrc*)&pQuest->tState;
     if (nLevelId == 74)
     {
         UNITS_ChangeAnimMode((UNIT*)(pObjectParam->hObject), pState->nSanctuaryMode);
@@ -392,7 +363,7 @@ void sub_0000000140EA1A10(Object_140EA1A10* pArg1)
 }
 
 // 0x0000000140EA33B0
-void sub_0000000140EA33B0(Object_140EA33B0* pArg1, Object_140EA33B0_2* pArg2)
+void sub_0000000140EA33B0(Object_140EA33B0* pArg1, Object_140D9DEA0* pArg2)
 {
     int nLocal1 = 0;
     Object_140EA33B0_1* pLocal2 = (Object_140EA33B0_1*)(&pArg1->n20);
@@ -435,13 +406,13 @@ void sub_0000000140EA3550(D2QuestDataStrc* pArg1, Object_140EA3550_2* pArg2)
         sub_0000000140CA41B0(pArg1->pGame, pLocal3, pLocal2->n34, pLocal2->n38, 331, 1, 0);
     }
     EVENT_SetEvent((D2GameStrc*)(pArg2->p00), pArg2->p08, 7, pArg2->p00->n170 + 1, 0, 0, 0);
-    Object_140EA3550_3 tLocal4;
-    tLocal4.n00 = pArg2->n28;
-    tLocal4.n04 = pArg2->n2C;
+    D2CoordStrc tLocal4;
+    tLocal4.nX = pArg2->n28;
+    tLocal4.nY = pArg2->n2C;
     if (pLocal2->n11)
         return;
     if (sub_0000000140D9DFB0((D2GameStrc*)(pArg1->pGame), 8, 13) || sub_0000000140D9DFB0((D2GameStrc*)(pArg1->pGame), 9, 13) || ACT2Q6_IsJerhynTalkDone(pArg1->pGame))
-        sub_0000000140EA9710(pArg1, pArg2->p08, (ROOM*)(pArg2->p10), (Object_140EA9710_2*)(&tLocal4));
+        sub_0000000140EA9710(pArg1, pArg2->p08, (ROOM*)(pArg2->p10), (D2CoordStrc*)(&tLocal4));
 }
 
 // 0x0000000140EA3700
@@ -572,9 +543,9 @@ void ACT2Q4_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140EA8C60* p
 }
 
 // 0x0000000140EA9110
-void ACT2Q4_Callback00_NpcActivate(Object_140EA9110* pArg1, Object_140EA9110_1* pArg2)
+void ACT2Q4_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140EA9110_1* pArg2)
 {
-    Object_140EA9110* pLocal1 = pArg1;
+    Object_140D9F560* pLocal1 = pArg1;
     void* pLocal2 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArg2->p00, pArg2->p18);
     short nLocal3 = UnitGetClassEx(pArg2->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q4.cpp", 422);
     if (nLocal3 == 331)
@@ -681,7 +652,7 @@ static void ACT2Q4_OpenPalace(D2QuestDataStrc* pArg1, Object_140EA9660* pArg2)
 }
 
 // 0x0000000140EA9710
-static void sub_0000000140EA9710(D2QuestDataStrc* pArg1, void* pArg2, ROOM* pArg3, Object_140EA9710_2* pArg4)
+static void sub_0000000140EA9710(D2QuestDataStrc* pArg1, void* pArg2, ROOM* pArg3, D2CoordStrc* pArg4)
 {
     Object_140EA9710* pLocal1 = (Object_140EA9710*)(&pArg1->tState);
     if (pLocal1->n10 == 1)
@@ -700,15 +671,15 @@ static void sub_0000000140EA9710(D2QuestDataStrc* pArg1, void* pArg2, ROOM* pArg
     if (pLocal1->n11 == 1)
         return;
     if (ACT2Q6_IsJerhynTalkDone((D2GameStrc*)pArg1->pGame))
-        pArg4->n00 += 15;
+        pArg4->nX += 15;
     else
-        pArg4->n00 -= 10;
-    pArg4->n04 -= 3;
-    ROOM* pLocal4 = COLLISION_GetRoomBySubTileCoordinates(pArg3, pArg4->n00, pArg4->n04);
+        pArg4->nX -= 10;
+    pArg4->nY -= 3;
+    ROOM* pLocal4 = COLLISION_GetRoomBySubTileCoordinates(pArg3, pArg4->nX, pArg4->nY);
     ((void(*)(void*, void*, void*, int, int, void*, int, int))QUESTS_GetFreePosition)(pArg1->pGame, pArg3, pArg4, 3, 256, &pLocal4, 9, 100);
-    UNIT* pLocal5 = (UNIT*)D2GAME_SpawnMonster(pArg1->pGame, pLocal4, pArg4->n00, pArg4->n04, 201, 1, -1, 0);
+    UNIT* pLocal5 = (UNIT*)D2GAME_SpawnMonster(pArg1->pGame, pLocal4, pArg4->nX, pArg4->nY, 201, 1, -1, 0);
     if (!pLocal5)
-        pLocal5 = (UNIT*)D2GAME_SpawnMonster(pArg1->pGame, pLocal4, pArg4->n00, pArg4->n04, 201, 1, 2, 0);
+        pLocal5 = (UNIT*)D2GAME_SpawnMonster(pArg1->pGame, pLocal4, pArg4->nX, pArg4->nY, 201, 1, 2, 0);
     if (pLocal5)
     {
         pLocal5->dwFlags |= 0x3000000;
@@ -716,8 +687,8 @@ static void sub_0000000140EA9710(D2QuestDataStrc* pArg1, void* pArg2, ROOM* pArg
         if (!pLocal1->n19)
         {
             pLocal1->n19 = 1;
-            pLocal1->n2C = pArg4->n00;
-            pLocal1->n30 = pArg4->n04;
+            pLocal1->n2C = pArg4->nX;
+            pLocal1->n30 = pArg4->nY;
         }
     }
 }
@@ -754,7 +725,7 @@ void ACT2Q4_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2QuestArgStrc*
     }
     if (nOldLevelId == 40)
     {
-        D2Act2Quest4StateStrc* pState = (D2Act2Quest4StateStrc*)(char*)&pQuest->tState;
+        D2Act2Quest4StateStrc* pState = (D2Act2Quest4StateStrc*)&pQuest->tState;
         if (pState->bSummonerTalks == 1)
         {
             UNIT* hNpc = SUNIT_GetServerUnit(pQuest->pGame, 1, pState->nNpcGUID);
@@ -779,7 +750,7 @@ void ACT2Q4_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2QuestArgStrc*
             {
                 D2CoordStrc tCoords;
                 UNITS_GetCoords(hJournal, &tCoords);
-                sub_0000000140EA9710(pQuest, hJournal, UnitGetRoom(hJournal), (Object_140EA9710_2*)&tCoords);
+                sub_0000000140EA9710(pQuest, hJournal, UnitGetRoom(hJournal), (D2CoordStrc*)&tCoords);
             }
         }
         ((int(*)(void*, void*))QUESTS_QuickRemovePlayerGUID)(pQuest, pArgs);

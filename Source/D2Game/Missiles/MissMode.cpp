@@ -12,6 +12,7 @@
 #include "D2Game/Damage.h"
 #include "intrin.h"
 #include "D2Game/MissilesPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct D2AddToListStrc;
@@ -85,54 +86,42 @@ struct NullOptStrc;
 struct Object_14063B800_1;
 struct Object_140915950;
 struct Object_1409E85E0;
-struct Object_1409F65C0;
+struct UNIT;
 struct Object_1409F7650_1;
-struct Object_140B99640;
+struct D2GameStrc;
 struct Object_140BC19B0;
 struct Object_140C026E0;
-struct Object_140C026E0_in3D840;
-struct Object_140C241D0_1;
-struct Object_140C2FB30_2;
+struct Object_140C50C20;
 struct Object_140C2FB30_3;
 struct Object_140C2FB30_4;
 struct Object_140C2FB30_5;
 struct Object_140C2FB30_6;
-struct Object_140C2FB30_7;
-struct Object_140C2FB30_8;
 struct Object_140C30350;
 struct Object_140C30350_1;
-struct Object_140C30D70;
 struct Object_140C30D70_2;
 struct Object_140C30D70_3;
 struct Object_140C30D70_4;
 struct Object_140C31230;
-struct Object_140C312C0;
+struct D2MissileLinkedStrc;
 struct Object_140C31730;
 struct Object_140C31730_1;
 struct Object_140C317D0;
 struct Object_140C31900;
 struct Object_140C319D0;
 struct Object_140C31AD0;
-struct Object_140C328E0_1;
-struct Object_140C32D60_1;
-struct Object_140C32E40_1;
 struct Object_140C33020;
 struct Object_140C33020_1;
-struct Object_140C33180;
-struct Object_140C33380_1;
 struct Object_140C339E0;
 struct Object_140C339E0_1;
 struct Object_140C3CF80;
 struct Object_140C3CF80_1;
 struct Object_140C3D0A0;
-struct Object_140C3D470;
+struct D2CurseStrc;
 struct Object_140C3D670;
 struct Object_140C3D670_1;
 struct Object_140C3D840;
 struct Object_140C406F0;
 struct Object_140C40DF0;
-struct Object_140C41900;
-struct Object_140C41AF0;
 struct Object_140C41D00;
 struct Object_140C41D00_1;
 struct Object_140C41E50;
@@ -143,15 +132,14 @@ struct Object_140C42290;
 struct Object_140C42440;
 struct Object_140C42520;
 struct Object_140C426B0;
-struct Object_140C427B0;
 struct Object_140C42870;
 struct Object_140C42870_1;
 struct Object_140C44550;
 struct Object_140C44550_1;
 struct Object_140C44550_2;
-struct Object_140C44550_3;
+struct Object_140BF9CF0_3;
 struct Object_140C44720;
-struct Object_140C44720_1;
+struct Object_140C4FD10;
 struct Object_140C44F70;
 struct Object_140C44F70_1;
 struct Object_140C44F70_2;
@@ -159,11 +147,9 @@ struct Object_140C45F70;
 struct Object_140C45F70_1;
 struct Object_140C45F70_2;
 struct Object_140C4CCA0;
-struct Object_140C4D310_Arg2;
 struct Object_140C4FC50;
 struct Object_140C4FC50_1;
 struct Object_140C4FC50_2;
-struct Object_140C4FD10;
 struct Object_140C4FD10_1;
 struct Object_140C4FD10_2;
 struct Object_140C4FD10_3;
@@ -171,7 +157,6 @@ struct Object_140C4FDF0;
 struct Object_140C4FDF0_1;
 struct Object_140C4FDF0_2;
 struct Object_140C4FDF0_3;
-struct Object_140C4FE80;
 struct Object_140C4FE80_1;
 struct Object_140C4FE80_2;
 struct Object_140C4FE80_3;
@@ -181,24 +166,18 @@ struct Object_140C4FEE0_2;
 struct Object_140C4FEE0_3;
 struct Object_140C4FFD0;
 struct Object_140C4FFD0_1;
-struct Object_140C4FFD0_2;
 struct Object_140C4FFD0_3;
 struct Object_140C50350;
-struct Object_140C50350_1;
 struct Object_140C505E0;
 struct Object_140C505E0_1;
 struct Object_140C50670;
 struct Object_140C50750;
 struct Object_140C507A0;
-struct Object_140C507E0;
 struct Object_140C50830;
-struct Object_140C508D0;
 struct Object_140C50950;
-struct Object_140C50C20;
 struct Object_140C51060;
 struct Object_140C51060_1;
 struct Object_140C51550;
-struct Object_140C51700;
 struct Object_140C51E50;
 struct Object_140C52320;
 struct Object_140C52450;
@@ -208,12 +187,9 @@ struct Object_140C52450_3;
 struct Object_140C52510;
 struct Object_140C52A80;
 struct Object_140C52A80_1;
-struct Object_140C52FC0;
 struct Object_140C52FC0_1;
-struct Object_140C53940;
 struct Object_140C54270;
 struct Object_140CAB2E0;
-struct Object_140D8A3C0;
 struct Object_140E770C0_1;
 struct Object_140E7F720;
 struct ROOM_MISSMODE_SrvHit33_TowerChestSpawner;
@@ -513,21 +489,51 @@ struct Object_140C026E0
     unsigned char n148;                     // 0x148
     char _unk0x149[0x37];
 };
-struct Object_140C026E0_in3D840
+struct Object_140C2FB30_4
 {
-    char _unk0x00[0x180];
+    long long _unk0x00[5];
 };
-struct Object_140C2FB30_2
+struct Object_140C4FEE0_2
 {
-    void* _unk0x00[4];
+    unsigned char n00;                      // 0x00
+};
+struct Object_140C44F70
+{
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    unsigned short n18;                     // 0x18
+    short _unk0x1A;
+    int _unk0x1C;
+    unsigned char n20;                      // 0x20
+    char _unk0x21;
+    short _unk0x22;
+    int _unk0x24;
+    void* _unk0x28[7];
+    unsigned int n60;                       // 0x60
+    int _unk0x64;
+    void* _unk0x68;
+};
+struct Object_140C4FD10
+{
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    int n10;                                // 0x10
+    int _unk0x14;
+    void* _unk0x18;
+};
+struct Object_140C50C20
+{
+    unsigned char n00;                      // 0x00
+    char _unk0x01;
+    short _unk0x02;
+    int _unk0x04;
+    void* _unk0x08[2];
+    unsigned char n18;                      // 0x18
 };
 struct Object_140C2FB30_3
 {
     void* _unk0x00[3];
-};
-struct Object_140C2FB30_4
-{
-    long long _unk0x00[5];
 };
 struct Object_140C2FB30_5
 {
@@ -537,28 +543,6 @@ struct Object_140C2FB30_6
 {
     void* _unk0x00[3];
 };
-struct Object_140C2FB30_7
-{
-    long long _unk0x00[5];
-};
-struct Object_140C2FB30_8
-{
-    long long _unk0x00[48];
-};
-#pragma pack(push, 1)
-struct Object_140C30350
-{
-    unsigned char n00;                      // 0x00
-    int n01;                                // 0x01
-    int n05;                                // 0x05
-    int n09;                                // 0x09
-    unsigned short n0D;                     // 0x0D
-    unsigned char n0F;                      // 0x0F
-    int n10;                                // 0x10
-    unsigned char n14;                      // 0x14
-    char _unk0x15[0x15B];
-};
-#pragma pack(pop)
 struct Object_140C30350_1
 {
     char _unk0x00[0x30];
@@ -581,11 +565,6 @@ struct Object_140C30D70_3
 struct Object_140C31230
 {
     long long _unk0x00[66];
-};
-struct Object_140C312C0
-{
-    char _unk0x00[0x8];
-    E8 n08;                             // 0x08
 };
 struct Object_140C31730
 {
@@ -622,108 +601,12 @@ struct Object_140C31AD0
     void* p10;                          // 0x10
     void* ptStats;                          // 0x18
 };
-struct Object_140C328E0_1
-{
-    char _unk0x00[0x4];
-    unsigned short n04;                     // 0x04
-    char _unk0x06[0x12];
-    int n18;                                // 0x18
-    char _unk0x1C[0x4];
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-    int n28;                                // 0x28
-    int n2C;                                // 0x2C
-    int n30;                                // 0x30
-    int n34;                                // 0x34
-    int n38;                                // 0x38
-    int n3C;                                // 0x3C
-    char _unk0x40[0xD8];
-    int n118;                               // 0x118
-    int n11C;                               // 0x11C
-    int n120;                               // 0x120
-    int n124;                               // 0x124
-    int n128;                               // 0x128
-    int n12C;                               // 0x12C
-};
-struct Object_140C32D60_1
-{
-    char _unk0x00[0x28];
-    int n28;                                // 0x28
-    char _unk0x2C[0x10];
-    int n3C;                                // 0x3C
-    char _unk0x40[0xD8];
-    int n118;                               // 0x118
-    int n11C;                               // 0x11C
-    char _unk0x120[0xC];
-    int n12C;                               // 0x12C
-};
-struct Object_140C32E40_1
-{
-    char _unk0x00[0x18];
-    int n18;                                // 0x18
-    char _unk0x1C[0x4];
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-    int n28;                                // 0x28
-    int n2C;                                // 0x2C
-    int n30;                                // 0x30
-    int n34;                                // 0x34
-    int n38;                                // 0x38
-    int n3C;                                // 0x3C
-    char _unk0x40[0xD8];
-    int n118;                               // 0x118
-    int n11C;                               // 0x11C
-    int n120;                               // 0x120
-    int n124;                               // 0x124
-    int n128;                               // 0x128
-    int n12C;                               // 0x12C
-};
 struct Object_140C33020
 {
     char _unk0x00[0x106];
     unsigned char n106;                     // 0x106
 };
 struct Object_140C33020_1
-{
-    char _unk0x00[0x18];
-    int n18;                                // 0x18
-    char _unk0x1C[0x4];
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-    char _unk0x28[0x4];
-    int n2C;                                // 0x2C
-    int n30;                                // 0x30
-    int n34;                                // 0x34
-    int n38;                                // 0x38
-    char _unk0x3C[0xE4];
-    int n120;                               // 0x120
-    int n124;                               // 0x124
-    int n128;                               // 0x128
-    int n12C;                               // 0x12C
-};
-struct Object_140C33180
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x14];
-    int n18;                                // 0x18
-    char _unk0x1C[0x4];
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-    int n28;                                // 0x28
-    int n2C;                                // 0x2C
-    int n30;                                // 0x30
-    int n34;                                // 0x34
-    int n38;                                // 0x38
-    int n3C;                                // 0x3C
-    char _unk0x40[0xD8];
-    int n118;                               // 0x118
-    int n11C;                               // 0x11C
-    int n120;                               // 0x120
-    int n124;                               // 0x124
-    int n128;                               // 0x128
-    int n12C;                               // 0x12C
-};
-struct Object_140C33380_1
 {
     char _unk0x00[0x18];
     int n18;                                // 0x18
@@ -784,18 +667,6 @@ struct Object_140C3D0A0
     int _unk0x24;
     void* _unk0x28[1];
 };
-struct Object_140C3D470
-{
-    UNIT* p00;                              // 0x00
-    void* p08;                              // 0x08
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    int _unk0x1C;
-    int _unk0x20;
-    int n24;                                // 0x24
-    void* p28;                              // 0x28
-};
 struct Object_140C3D670
 {
     UNIT* p00;                              // 0x00
@@ -836,16 +707,6 @@ struct Object_140C40DF0
 {
     char _unk0x00[0x106];
     unsigned char n106;                     // 0x106
-};
-struct Object_140C41900
-{
-    char _unk0x00[0x18];
-    int n18;                                // 0x18
-};
-struct Object_140C41AF0
-{
-    char _unk0x00[0x18];
-    int n18;                                // 0x18
 };
 struct Object_140C41D00
 {
@@ -904,11 +765,6 @@ struct Object_140C426B0
     int n38;                                // 0x38
     int n3C;                                // 0x3C
 };
-struct Object_140C427B0
-{
-    char _unk0x00[0x18];
-    int n18;                                // 0x18
-};
 struct Object_140C42870
 {
     char _unk0x00[0x106];
@@ -932,27 +788,10 @@ struct Object_140C44550_1
     int n00;                                // 0x00
     int n04;                                // 0x04
 };
-struct Object_140C44550_2
-{
-    char _unk0x00[0xA0];
-};
-struct Object_140C44550_3
-{
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-};
 struct Object_140C44720
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
-};
-struct Object_140C44720_1
-{
-    void* _unk0x00[4];
-};
-struct Object_140C44F70
-{
-    void* _unk0x00[14];
 };
 struct Object_140C44F70_1
 {
@@ -961,10 +800,6 @@ struct Object_140C44F70_1
 struct Object_140C44F70_2
 {
     void* _unk0x00[2];
-};
-struct Object_140C45F70
-{
-    void* _unk0x00[3];
 };
 struct Object_140C45F70_1
 {
@@ -980,10 +815,6 @@ struct Object_140C4CCA0
 {
     char _unk0x00[0x20];
 };
-struct Object_140C4D310_Arg2
-{
-    char _unk0x00[0x18];
-};
 struct Object_140C4FC50
 {
     void* p00;                          // 0x00
@@ -997,12 +828,6 @@ struct Object_140C4FC50_1
 struct Object_140C4FC50_2
 {
     void* p00;                          // 0x00
-};
-struct Object_140C4FD10
-{
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-    int n10;                            // 0x10
 };
 struct Object_140C4FD10_1
 {
@@ -1034,13 +859,6 @@ struct Object_140C4FDF0_3
 {
     void* p00;                          // 0x00
 };
-struct Object_140C4FE80
-{
-    void* p00;                          // 0x00
-    int n08;                            // 0x08
-    char _unk0x0C[0x4];
-    void* p10;                          // 0x10
-};
 struct Object_140C4FE80_1
 {
     void* p00;                          // 0x00
@@ -1064,10 +882,6 @@ struct Object_140C4FEE0_1
 {
     void* p00;                          // 0x00
 };
-struct Object_140C4FEE0_2
-{
-    unsigned char n00;                  // 0x00
-};
 struct Object_140C4FEE0_3
 {
     void* p00;                          // 0x00
@@ -1084,10 +898,6 @@ struct Object_140C4FFD0_1
 {
     void* p00;                          // 0x00
 };
-struct Object_140C4FFD0_2
-{
-    unsigned char n00;                  // 0x00
-};
 struct Object_140C4FFD0_3
 {
     void* p00;                          // 0x00
@@ -1095,11 +905,6 @@ struct Object_140C4FFD0_3
 struct Object_140C50350
 {
     void* _unk0x00[3];
-};
-struct Object_140C50350_1
-{
-    char _unk0x00[0x18];
-    unsigned char n18;                  // 0x18
 };
 struct Object_140C505E0
 {
@@ -1134,23 +939,7 @@ struct Object_140C507A0
     int n04;                                // 0x04
     int n08;                                // 0x08
 };
-struct Object_140C507E0
-{
-    char _unk0x00[0x15];
-    unsigned char n15;                  // 0x15
-};
 struct Object_140C50830
-{
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-    void* p10;                          // 0x10
-    unsigned short n18;                 // 0x18
-    char _unk0x1A[0x6];
-    unsigned char n20;                  // 0x20
-    char _unk0x21[0x3F];
-    int n60;                            // 0x60
-};
-struct Object_140C508D0
 {
     void* p00;                          // 0x00
     void* p08;                          // 0x08
@@ -1166,17 +955,7 @@ struct Object_140C50950
     char _unk0x00[0x33];
     unsigned char n33;                      // 0x33
 };
-struct Object_140C50C20
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x17];
-    unsigned char n18;                      // 0x18
-};
 struct Object_140C51060
-{
-    void* p00;                          // 0x00
-};
-struct Object_140C51060_1
 {
     void* p00;                          // 0x00
 };
@@ -1185,12 +964,6 @@ struct Object_140C51550
     void* p00;                              // 0x00
     void* p08;                              // 0x08
     void* p10;                              // 0x10
-};
-struct Object_140C51700
-{
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-    int n10;                            // 0x10
 };
 struct Object_140C51E50
 {
@@ -1241,27 +1014,9 @@ struct Object_140C52A80_1
     Object_140C52A80* p00;              // 0x00
     void* p08;                          // 0x08
 };
-struct Object_140C52FC0
-{
-    char _unk0x00[0x20];
-    unsigned char n20;                  // 0x20
-    char _unk0x21[0x3F];
-    unsigned int n60;                   // 0x60
-};
 struct Object_140C52FC0_1
 {
     void* p00;                          // 0x00
-};
-struct Object_140C53940
-{
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-    void* p10;                          // 0x10
-    unsigned short n18;                 // 0x18
-    char _unk0x1A[0x6];
-    unsigned char n20;                  // 0x20
-    char _unk0x21[0x3F];
-    unsigned int n60;                   // 0x60
 };
 struct Object_140C54270
 {
@@ -1353,7 +1108,7 @@ void VectorConstructorIterator(long long, long long, long long, void(*)(void*));
 void* sub_00000001409A2E60(unsigned char, ROOM*, int, int, int (*)(bool, void*, void*), void*, int, int);   // 0x00000001409A2E60
 
 static UNIT* sub_0000000140C31230(D2GameStrc* pArg1, void* pArg2);
-static unsigned char sub_0000000140C312C0(Object_140C312C0* pArg1, UNIT* pArg2);
+static unsigned char sub_0000000140C312C0(D2MissileLinkedStrc* pArg1, UNIT* pArg2);
 static void MISSMODE_ForEachUnitOnMissileLink(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hExcept, const D2UnitCallStrc& tCall);
 static void sub_0000000140C315D0(D2GameStrc* pArg1, void* pArg2, void* pArg3, void* pArg4);
 static void sub_0000000140C31680(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hTarget);
@@ -1384,8 +1139,8 @@ static int MISSMODE_SrvHit38_CatapultChargedBall(D2GameStrc* ptGame, UNIT* hMiss
 int MISSMODE_SrvHit58_BaalTauntLightningControl(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hTarget);
 int MISSMODE_SrvHit59_BaalTauntPoisonControl(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);
 int MISSMODE_SrvHit23_ExecuteSkillDo(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);
-void MISSMODE_SrvDmg01_FireArrow_MagicArrow_ColdArrow(D2GameStrc* pArg1, UNIT* hMissile, void* pArg3, Object_140C41900* pArg4);
-void MISSMODE_SrvDmg12_LightningJavelin(D2GameStrc* pArg1, UNIT* hMissile, void* pArg3, Object_140C41AF0* pArg4);
+void MISSMODE_SrvDmg01_FireArrow_MagicArrow_ColdArrow(D2GameStrc* pArg1, UNIT* hMissile, void* pArg3, Object_140BC19B0* pArg4);
+void MISSMODE_SrvDmg12_LightningJavelin(D2GameStrc* pArg1, UNIT* hMissile, void* pArg3, Object_140BC19B0* pArg4);
 static int MISSMODE_RadamentDeathAreaEffectCallback(Game* game, UNIT* unit, UNIT* target, int value);
 static int MISSMODE_RadamentDeathAreaEffectCallbackFirstFrame(Game* game, UNIT* unit, UNIT* target, int value);
 int sub_0000000140C43300(D2GameStrc* pArg1, UNIT* pArg2);
@@ -1405,26 +1160,26 @@ void* sub_0000000140C4CCA0(Object_140C4CCA0* pArg1, void* pArg2);
 void* sub_0000000140C4FC50(Object_140C4FC50* pArg1, Object_140C4FC50_1* pArg2, Object_140C4FC50_2* pArg3, void* pArg4);
 static void* sub_0000000140C4FD10(Object_140C4FD10* pArg1, Object_140C4FD10_1* pArg2, Object_140C4FD10_2* pArg3, Object_140C4FD10_3* pArg4);
 void* sub_0000000140C4FDF0(Object_140C4FDF0* pArg1, Object_140C4FDF0_1* pArg2, Object_140C4FDF0_2* pArg3, Object_140C4FDF0_3* pArg4);
-static void* sub_0000000140C4FE80(Object_140C4FE80* pArg1, Object_140C4FE80_1* pArg2, Object_140C4FE80_2* pArg3, Object_140C4FE80_3* pArg4);
+static void* sub_0000000140C4FE80(Object_140C45F70* pArg1, Object_140C4FE80_1* pArg2, Object_140C4FE80_2* pArg3, Object_140C4FE80_3* pArg4);
 void* sub_0000000140C4FEE0(Object_140C4FEE0* pArg1, Object_140C4FEE0_1* pArg2, Object_140C4FEE0_2* pArg3, Object_140C4FEE0_3* pArg4);
-void* sub_0000000140C4FFD0(Object_140C4FFD0* pArg1, Object_140C4FFD0_1* pArg2, Object_140C4FFD0_2* pArg3, Object_140C4FFD0_3* pArg4, void* pArg5);
-static void* sub_0000000140C50350(Object_140C50350_1* pArg1, void* pArg2);
+void* sub_0000000140C4FFD0(Object_140C4FFD0* pArg1, Object_140C4FFD0_1* pArg2, Object_140C4FEE0_2* pArg3, Object_140C4FFD0_3* pArg4, void* pArg5);
+static void* sub_0000000140C50350(Object_140C50C20* pArg1, void* pArg2);
 void* sub_0000000140C50830(Object_140C50830* pArg1, void* pArg2, void* pArg3, void* pArg4, unsigned short nArg5);
-static void* sub_0000000140C508D0(Object_140C508D0* pArg1, void* pArg2);
+static void* sub_0000000140C508D0(Object_140C44F70* pArg1, void* pArg2);
 static void sub_0000000140C50C20(Object_140C50C20* pArg1);
 int sub_0000000140C50FE0(D2GameStrc** pArg1, int nArg2, int nArg3);
 bool sub_0000000140C51060(Object_140C51060* pArg1, void* pArg2);
 void sub_0000000140C512D0(D2PairStrc* pPair, void* pArg);
 void sub_0000000140C51550(Object_140C51550* pArg1, void* pArg2);
-static void* sub_0000000140C51700(Object_140C51700* pArg1, void* pArg2, void* pArg3);
+static void* sub_0000000140C51700(Object_140C4FD10* pArg1, void* pArg2, void* pArg3);
 void sub_0000000140C51E50(Object_140C51E50* pArg1, void* pArg2);
 void sub_0000000140C52320(Object_140C52320* pArg1, void* pArg2);
 static void sub_0000000140C52450(Object_140C52450_1* pArg1);
 void sub_0000000140C52510(Object_140C52510* pArg1, UNIT* pArg2);
 void sub_0000000140C52A80(Object_140C52A80_1* pArg1, void* pArg2);
-static void sub_0000000140C52FC0(Object_140C52FC0* pArg1, void* pArg2);
+static void sub_0000000140C52FC0(Object_140C44F70* pArg1, void* pArg2);
 static void Fire(void* pArg1, void* pArg2, void* pArg3, void* pArg4);
-static void sub_0000000140C53940(Object_140C53940* pArg1);
+static void sub_0000000140C53940(Object_140C44F70* pArg1);
 
 int PATH_GetXPosition(D2DynamicPathStrc* pPath);
 int PATH_GetYPosition(D2DynamicPathStrc* pPath);
@@ -1496,9 +1251,9 @@ int MISSMODE_SrvDmgHitHandler(D2GameStrc* pArg1, void* pArg2, void* pArg3, int n
     }
     if (pArg3 && pLocal6->ToHit && !MISSMODE_RollMissileHit(pLocal7, pArg3, pArg2))
     {
-        Object_140C2FB30_2 tLocal18;
+        Object_140C50C20 tLocal18;
         Object_140C2FB30_3 tLocal19;
-        sub_0000000140C50350((Object_140C50350_1*)(&tLocal18), sub_0000000140C4FF40(&tLocal19, &pArg1, &pArg2, &pArg3));
+        sub_0000000140C50350((Object_140C50C20*)(&tLocal18), sub_0000000140C4FF40(&tLocal19, &pArg1, &pArg2, &pArg3));
         Object_140C2FB30_4 tLocal20;
         sub_0000000140BC1400(&tLocal20);
         SUNITEVENT_Trigger(pArg1, 0, (UNIT*)pArg3, pArg2, 0, &tLocal20);
@@ -1528,7 +1283,7 @@ int MISSMODE_SrvDmgHitHandler(D2GameStrc* pArg1, void* pArg2, void* pArg3, int n
         Object_140C2FB30_5 tLocal23;
         Object_140C2FB30_6 tLocal24;
         sub_0000000140C503F0(&tLocal23, sub_0000000140C50040(&tLocal24, &pArg1, &pArg2, &pArg3));
-        Object_140C2FB30_7 tLocal25;
+        Object_140C2FB30_4 tLocal25;
         sub_0000000140BC1400(&tLocal25);
         SUNITEVENT_Trigger(pArg1, 0, (UNIT*)pArg3, pArg2, 0, &tLocal25);
         ((DamageCallbackStorage*)(&tLocal25))->DamageCallbackStorage::~DamageCallbackStorage();
@@ -1547,7 +1302,7 @@ int MISSMODE_SrvDmgHitHandler(D2GameStrc* pArg1, void* pArg2, void* pArg3, int n
     }
     if (pArg3 && nLocal8 & 2 && !nLocal10)
     {
-        Object_140C2FB30_8 tLocal26;
+        Object_140BC19B0 tLocal26;
         sub_0000000140C026E0((Object_140C026E0*)(&tLocal26));
         MISSMODE_FillDamageParams(pArg1, (UNIT*)pLocal7, (UNIT*)pArg2, (UNIT*)pArg3, (D2DamageStrc*)(&tLocal26));
         if (pLocal6->pSrvDmgFunc > 0 && pLocal6->pSrvDmgFunc < g_00000001499C8648)
@@ -1582,7 +1337,7 @@ void sub_0000000140C30350(UNIT* pArg1, UNIT** pArg2, unsigned char nArg3, void* 
         unsigned char nLocal3 = *(unsigned char*)((void*(*)(void*, void*, void*))sub_0000000140C4F2E0)(&nArg3, &nLocal2, &nLocal1);
         nArg3 -= nLocal3;
         Object_140C30350 tLocal4;
-        sub_0000000140C507E0((Object_140C507E0*)(&tLocal4));
+        sub_0000000140C507E0((Object_140C30350*)(&tLocal4));
         memset(&tLocal4, 0, 356);
         tLocal4.n00 = 115;
         tLocal4.n01 = 0;
@@ -1667,14 +1422,14 @@ void MISSMODE_SetDamageFlags(D2GameStrc* pArg1, UNIT* hMissile, UNIT* pArg3, Obj
         pArg4->n00 |= 128;
     pArg4->n138 = StatsGetCurrentStat(hMissile, 327, 0);
     int nLocal6 = GetUnitCastId(pLocal1);
-    UnitSetCastId((UNIT*)((Object_1409F65C0*)pLocal1), GetUnitCastId(hMissile));
+    UnitSetCastId((UNIT*)(pLocal1), GetUnitCastId(hMissile));
     if (pArg4->n04 & 1)
     {
         SUNITDMG_ExecuteEvents(pArg1, pLocal1, pArg3, 1, (D2DamageStrc*)pArg4);
         sub_0000000140BF4E90(pArg1, pLocal1, pArg3, pArg4);
     }
     SUNITDMG_ExecuteMissileDamage(pArg1, pLocal1, pArg3, (D2DamageStrc*)pArg4);
-    UnitSetCastId((UNIT*)((Object_1409F65C0*)pLocal1), nLocal6);
+    UnitSetCastId((UNIT*)(pLocal1), nLocal6);
 }
 
 // 0x0000000140C30AF0
@@ -1828,10 +1583,10 @@ static UNIT* sub_0000000140C31230(D2GameStrc* pArg1, void* pArg2)
 }
 
 // 0x0000000140C312C0
-static unsigned char sub_0000000140C312C0(Object_140C312C0* pArg1, UNIT* pArg2)
+static unsigned char sub_0000000140C312C0(D2MissileLinkedStrc* pArg1, UNIT* pArg2)
 {
     unsigned char nLocal1 = 0;
-    if (pArg1->n08 == (E8)2)
+    if ((*(E8*)&pArg1->tLink.nKind) == (E8)2)
     {
         if (pArg2)
         {
@@ -2206,7 +1961,7 @@ void MISSMODE_FillDamageParams(D2GameStrc* ptGame, UNIT* hOwner, UNIT* hMissile,
 }
 
 // 0x0000000140C328E0
-int MISSMODE_GetDamageValue(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140C328E0_1* pArg4)
+int MISSMODE_GetDamageValue(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140BC19B0* pArg4)
 {
     if (!pArg2)
         return 0;
@@ -2278,7 +2033,7 @@ int MISSMODE_GetDamageValue(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_
 }
 
 // 0x0000000140C32D60
-void MISSMODE_SetElementalLength(D2GameStrc* pArg1, void* pArg2, void* pArg3, Object_140C32D60_1* pArg4, int nArg5)
+void MISSMODE_SetElementalLength(D2GameStrc* pArg1, void* pArg2, void* pArg3, Object_140BC19B0* pArg4, int nArg5)
 {
     if (!pArg2)
         return;
@@ -2304,7 +2059,7 @@ void MISSMODE_SetElementalLength(D2GameStrc* pArg1, void* pArg2, void* pArg3, Ob
 }
 
 // 0x0000000140C32E40
-void sub_0000000140C32E40(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, Object_140C32E40_1* pArg4, int nArg5)
+void sub_0000000140C32E40(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, Object_140BC19B0* pArg4, int nArg5)
 {
     if (!pArg2)
         return;
@@ -2396,7 +2151,7 @@ int sub_0000000140C33020(Object_140C33020* pArg1, UNIT* pArg2, void* pArg3, Obje
 }
 
 // 0x0000000140C33180
-void sub_0000000140C33180(D2GameStrc* pArg1, UNIT* pArg2, Object_140C33180* pArg3)
+void sub_0000000140C33180(D2GameStrc* pArg1, UNIT* pArg2, Object_140BC19B0* pArg3)
 {
     if (!pArg2)
         return;
@@ -2442,7 +2197,7 @@ void sub_0000000140C33180(D2GameStrc* pArg1, UNIT* pArg2, Object_140C33180* pArg
 }
 
 // 0x0000000140C33380
-void sub_0000000140C33380(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, Object_140C33380_1* pArg4, int nArg5)
+void sub_0000000140C33380(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, Object_140BC19B0* pArg4, int nArg5)
 {
     if (!pArg2)
         return;
@@ -3175,7 +2930,7 @@ int MISSMODE_SrvDo_DropGoldAround(D2GameStrc* ptGame, UNIT* hMissile)
             ROOM* hRoom = (ROOM*)GameGetActiveRoom(ptGame, UnitGetRoom(hMissile), &tCoord, &tFree, 1);
             if (hRoom)
             {
-                int nItemLevel = sub_0000000140D8A3C0((Object_140D8A3C0*)ptGame, RoomGetLevelID(hRoom), ptGame->bDifficultyLevel, (D2DataSet)ptGame->gameVersion != D2DataSet::Classic);
+                int nItemLevel = sub_0000000140D8A3C0(ptGame, RoomGetLevelID(hRoom), ptGame->bDifficultyLevel, (D2DataSet)ptGame->gameVersion != D2DataSet::Classic);
                 D2ItemCreateStrc tItem;
                 memset(&tItem, 0, 200);
                 tItem.hSpawner = hMissile;
@@ -3194,7 +2949,7 @@ int MISSMODE_SrvDo_DropGoldAround(D2GameStrc* ptGame, UNIT* hMissile)
             }
         }
     }
-    return sub_0000000140C30D70((D2GameStrc*)((Object_140C30D70*)ptGame), hMissile);
+    return sub_0000000140C30D70((D2GameStrc*)(ptGame), hMissile);
 }
 
 // 0x0000000140C36560
@@ -3424,11 +3179,11 @@ int sub_0000000140C37150(D2GameStrc* pArg1, UNIT* pArg2, int nDelay, int nRadius
         if (pLocal6)
         {
             nLocal10 = GetUnitCastId(pLocal6);
-            ((void(*)(Object_1409F65C0*, int))UnitSetCastId)((Object_1409F65C0*)pLocal6, GetUnitCastId(pArg2));
+            ((void(*)(UNIT*, int))UnitSetCastId)(pLocal6, GetUnitCastId(pArg2));
         }
         ((int(*)(void*, void*, int, int, int, void*, int, sub_0000000140C02660_Arg))sub_0000000140BF3B60)(pArg1, pArg2, 0, 0, nRadius, &tLocal8, pLocal5->aurafilter, sub_0000000140C02660_Arg((*(unsigned char*)&g_0000000145D1DE1F)));
         if (pLocal6)
-            ((void(*)(Object_1409F65C0*, int))UnitSetCastId)((Object_1409F65C0*)pLocal6, nLocal10);
+            ((void(*)(UNIT*, int))UnitSetCastId)(pLocal6, nLocal10);
         sub_0000000140BC19B0((Object_140BC19B0*)(&tLocal8));
     }
     return sub_0000000140C30D70(pArg1, pArg2);
@@ -3699,7 +3454,7 @@ int MISSMODE_SrvDo_RainAroundUnit(D2GameStrc* ptGame, UNIT* hMissile)
                 sub_0000000140AF1FA0(hChild, sub_0000000140916490(hStatList));
         }
     }
-    sub_0000000140C30D70((D2GameStrc*)((Object_140C30D70*)ptGame), hMissile);
+    sub_0000000140C30D70((D2GameStrc*)(ptGame), hMissile);
     return 1;
 }
 
@@ -3878,7 +3633,7 @@ int MISSMODE_SrvHit01_Fireball_ExplodingArrow_FreezingArrowExplosion(D2GameStrc*
     int nX = UnitGetGameX(hMissile);
     int nY = UnitGetGameY(hMissile);
     D2DamageStrc tDamage = {};
-    MISSMODE_GetDamageValue(ptGame, hMissile, hTarget, (Object_140C328E0_1*)&tDamage);
+    MISSMODE_GetDamageValue(ptGame, hMissile, hTarget, (Object_140BC19B0*)&tDamage);
     tDamage.dwHitFlags |= ptMissilesTxt->HitFlags;
     tDamage.wResultFlags |= ptMissilesTxt->ResultFlags;
     tDamage.nSkillId = MISSILE_GetSkill(hMissile);
@@ -4209,7 +3964,7 @@ int MISSMODE_SrvHit09_ImmolationArrow(D2GameStrc* ptGame, UNIT* hMissile, UNIT* 
         nRange = nRange < 1 ? 1 : nRange;
     }
     D2DamageStrc tDamage = {};
-    MISSMODE_GetDamageValue(ptGame, hMissile, hTarget, (Object_140C328E0_1*)&tDamage);
+    MISSMODE_GetDamageValue(ptGame, hMissile, hTarget, (Object_140BC19B0*)&tDamage);
     tDamage.dwHitFlags |= ptMissilesTxt->HitFlags;
     tDamage.wResultFlags |= ptMissilesTxt->ResultFlags;
     int nOldCastId = GetUnitCastId(hOwner);
@@ -4350,9 +4105,9 @@ int MISSMODE_SrvHit12_ChainLightning_LightningStrike(D2GameStrc* pArg1, UNIT* pA
     UNIT* pLocal12 = pArg3;
     int nLocal13 = 0x88583;
     int nLocal14 = GetUnitCastId(pLocal4);
-    UnitSetCastId((UNIT*)((Object_1409F65C0*)pLocal4), GetUnitCastId(pArg2));
+    UnitSetCastId((UNIT*)(pLocal4), GetUnitCastId(pArg2));
     pArg3 = (UNIT*)SKILLS_FindNextAuraTarget(pArg1, pLocal4, nLocal6, nLocal7, nLocal8, nLocal13, UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0xF60), nullptr);
-    UnitSetCastId((UNIT*)((Object_1409F65C0*)pLocal4), nLocal14);
+    UnitSetCastId((UNIT*)(pLocal4), nLocal14);
     if (!pArg3 || pArg3 == pLocal12)
         return 3;
     D2MissileStrc tLocal15;
@@ -4403,9 +4158,9 @@ int MISSMODE_SrvHit13_GlacialSpike_HellMeteorDown(D2GameStrc* ptGame, UNIT* hMis
     int nX = UnitGetGameX(hMissile);
     int nY = UnitGetGameY(hMissile);
     D2DamageStrc tDamage = {};
-    MISSMODE_GetDamageValue(ptGame, hMissile, hTarget, (Object_140C328E0_1*)&tDamage);
+    MISSMODE_GetDamageValue(ptGame, hMissile, hTarget, (Object_140BC19B0*)&tDamage);
     if (nLength > 0)
-        MISSMODE_SetElementalLength(ptGame, hMissile, hTarget, (Object_140C32D60_1*)&tDamage, nLength);
+        MISSMODE_SetElementalLength(ptGame, hMissile, hTarget, (Object_140BC19B0*)&tDamage, nLength);
     tDamage.dwHitFlags |= ptMissilesTxt->HitFlags;
     tDamage.wResultFlags |= ptMissilesTxt->ResultFlags;
     UNIT* hOwner = SUNIT_GetOwner(ptGame, hMissile);
@@ -4765,9 +4520,9 @@ int MISSMODE_SrvHit20_LightningFury(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
     if (!sub_0000000140BF4C70(pArg1, pLocal7, pLocal6, nLocal4, nLocal5))
     {
         int nLocal14 = GetUnitCastId(pLocal7);
-        UnitSetCastId((UNIT*)((Object_1409F65C0*)pLocal7), GetUnitCastId(pArg2));
+        UnitSetCastId((UNIT*)(pLocal7), GetUnitCastId(pArg2));
         sub_0000000140BF3D90(pArg1, pLocal7, nLocal8, nLocal9, nLocal10, nLocal12, (void*)MISSMODE_LightningFury_AuraCallback, &tLocal13, 1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x11C3);
-        UnitSetCastId((UNIT*)((Object_1409F65C0*)pLocal7), nLocal14);
+        UnitSetCastId((UNIT*)(pLocal7), nLocal14);
     }
     return 3;
 }
@@ -4790,15 +4545,15 @@ int MISSMODE_SrvHit21_BattleCry(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
         nLocal5 = 0xA783;
     if (!sub_0000000140BF3CB0(pLocal1, (UNIT*)pArg3, nLocal5))
         return 1;
-    Object_140C3D470 tLocal6;
+    D2CurseStrc tLocal6;
     memset(&tLocal6, 0, 48);
-    tLocal6.p00 = pLocal1;
-    tLocal6.p08 = pArg3;
-    tLocal6.n10 = nLocal2;
-    tLocal6.n14 = nLocal3;
-    tLocal6.n18 = sub_0000000140AE7590(pArg1->gameVersion, pLocal1, (unsigned int)(pLocal4->auralencalc), nLocal2, nLocal3);
-    tLocal6.n24 = pLocal4->wAuraTargetState;
-    tLocal6.p28 = nullptr;
+    tLocal6.hOwner = pLocal1;
+    (*(void **)&tLocal6.hUnit) = pArg3;
+    tLocal6.nSkillId = nLocal2;
+    tLocal6.nSkillLevel = nLocal3;
+    tLocal6.nLength = sub_0000000140AE7590(pArg1->gameVersion, pLocal1, (unsigned int)(pLocal4->auralencalc), nLocal2, nLocal3);
+    tLocal6.nState = pLocal4->wAuraTargetState;
+    tLocal6.pfnRemove = nullptr;
     void* pLocal7 = SKILLS_ApplyStateEffect(&tLocal6);
     if (pLocal7)
         SKILLS_ApplyAuraStatsToStatList((UNIT*)pArg3, pLocal7, pLocal4, nLocal2, nLocal3);
@@ -4873,7 +4628,7 @@ int sub_0000000140C3D840(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
         nLocal13 = sub_0000000140AE7590(pArg1->gameVersion, pLocal4, (unsigned int)(((int*)&pLocal7->calc)[3]), nLocal5, nLocal6);
         nLocal13 = nLocal13 < 1 ? 1 : nLocal13;
     }
-    Object_140C026E0_in3D840 tLocal14;
+    Object_140BC19B0 tLocal14;
     sub_0000000140C026E0((Object_140C026E0*)(&tLocal14));
     MISSMODE_FillDamageParams(pArg1, pLocal4, pArg2, pArg3, (D2DamageStrc*)(&tLocal14));
     MISSMODE_ApplyDamageFlagsAndTargetAc(pArg1, pArg2, pArg3, &tLocal14);
@@ -4892,9 +4647,9 @@ int sub_0000000140C3D840(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
     if (!sub_0000000140BF4C70(pArg1, pLocal4, pLocal7, nLocal5, nLocal6))
     {
         int nLocal17 = GetUnitCastId(pLocal4);
-        UnitSetCastId((UNIT*)((Object_1409F65C0*)pLocal4), GetUnitCastId(pArg2));
+        UnitSetCastId((UNIT*)(pLocal4), GetUnitCastId(pArg2));
         sub_0000000140BF3D90(pArg1, pLocal4, nLocal10, nLocal11, nLocal12, nLocal15, (void*)MISSMODE_FistOfTheHeavensDelay_AuraCallback, &tLocal16, 0, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x1287);
-        UnitSetCastId((UNIT*)((Object_1409F65C0*)pLocal4), nLocal17);
+        UnitSetCastId((UNIT*)(pLocal4), nLocal17);
     }
     int nLocal18 = 1;
     sub_0000000140BC19B0((Object_140BC19B0*)(&tLocal14));
@@ -5105,7 +4860,7 @@ int MISSMODE_SrvHit31_FireHead(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hTarget
     if (!hOwner || !hTarget)
         return 1;
     D2DamageStrc tDamage = {};
-    int nDamage = MISSMODE_GetDamageValue(ptGame, hMissile, hTarget, (Object_140C328E0_1*)&tDamage);
+    int nDamage = MISSMODE_GetDamageValue(ptGame, hMissile, hTarget, (Object_140BC19B0*)&tDamage);
     nDamage = nDamage < 0 ? 0 : nDamage;
     int nMaxLife = StatsGetCurrentMaxHP(hOwner);
     int nLife = StatsGetCurrentStat(hOwner, 6, 0) + nDamage;
@@ -5152,7 +4907,7 @@ int MISSMODE_SrvHit_DamageOncePerCast(D2GameStrc* ptGame, UNIT* hMissile, UNIT* 
     switch (sub_0000000140AF5BB0(hMissile, hOwner, hTarget))
     {
     case 0:
-        UnitSetCastId((UNIT*)((Object_1409F65C0*)hMissile), GameGetNextCastId((Object_140B99640*)ptGame));
+        UnitSetCastId((UNIT*)(hMissile), GameGetNextCastId(ptGame));
         return 4;
     case 1:
         if (hTarget)
@@ -5172,7 +4927,7 @@ int MISSMODE_SrvHit_DamageOncePerCast(D2GameStrc* ptGame, UNIT* hMissile, UNIT* 
                 MISSMODE_ApplyDamageFlagsAndTargetAc(ptGame, hMissile, hTarget, &tDamage);
                 if (!(MISSILE_GetHitClass(hMissile) & 4) && tDamage.wResultFlags & 1)
                 {
-                    sub_0000000140C241D0(ptGame, 15, hOwner, hTarget, (Object_140C241D0_1*)&tDamage);
+                    sub_0000000140C241D0(ptGame, 15, hOwner, hTarget, (Object_140BC19B0*)&tDamage);
                     sub_0000000140AEFE90(hMissile, MISSILE_GetHitClass(hMissile) | 4);
                 }
 #line 5162 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
@@ -5765,7 +5520,7 @@ int MISSMODE_SrvHit23_ExecuteSkillDo(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3
 }
 
 // 0x0000000140C41900
-void MISSMODE_SrvDmg01_FireArrow_MagicArrow_ColdArrow(D2GameStrc* pArg1, UNIT* hMissile, void* pArg3, Object_140C41900* pArg4)
+void MISSMODE_SrvDmg01_FireArrow_MagicArrow_ColdArrow(D2GameStrc* pArg1, UNIT* hMissile, void* pArg3, Object_140BC19B0* pArg4)
 {
 #line 5987 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
     BC_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
@@ -5788,7 +5543,7 @@ void MISSMODE_SrvDmg01_FireArrow_MagicArrow_ColdArrow(D2GameStrc* pArg1, UNIT* h
 }
 
 // 0x0000000140C41AF0
-void MISSMODE_SrvDmg12_LightningJavelin(D2GameStrc* pArg1, UNIT* hMissile, void* pArg3, Object_140C41AF0* pArg4)
+void MISSMODE_SrvDmg12_LightningJavelin(D2GameStrc* pArg1, UNIT* hMissile, void* pArg3, Object_140BC19B0* pArg4)
 {
 #line 6015 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
     BC_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
@@ -5806,9 +5561,9 @@ void MISSMODE_SrvDmg12_LightningJavelin(D2GameStrc* pArg1, UNIT* hMissile, void*
     nLocal7 = nLocal7 < 100 ? nLocal7 : 100;
     int nLocal8 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(pArg4->n18, nLocal7, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x178C);
     nLocal8 = nLocal8 < pArg4->n18 ? nLocal8 : pArg4->n18;
-    nLocal8 += MISSMODE_GetDamageValue(pArg1, hMissile, (UNIT*)pArg3, (Object_140C328E0_1*)pArg4);
-    sub_0000000140C33180(pArg1, hMissile, (Object_140C33180*)pArg4);
-    sub_0000000140C33380(pArg1, hMissile, pArg3, (Object_140C33380_1*)pArg4, nLocal8);
+    nLocal8 += MISSMODE_GetDamageValue(pArg1, hMissile, (UNIT*)pArg3, pArg4);
+    sub_0000000140C33180(pArg1, hMissile, pArg4);
+    sub_0000000140C33380(pArg1, hMissile, pArg3, pArg4, nLocal8);
 }
 
 // 0x0000000140C41D00
@@ -5872,7 +5627,7 @@ void MISSMODE_SrvDmg05_BlessedHammer(D2GameStrc* pArg1, UNIT* hMissile, UNIT* pA
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3)
         return;
-    int nLocal4 = MISSMODE_GetDamageValue(pArg1, hMissile, pArg3, (Object_140C328E0_1*)pArg4);
+    int nLocal4 = MISSMODE_GetDamageValue(pArg1, hMissile, pArg3, (Object_140BC19B0*)pArg4);
     if (pLocal3->dParam[0] > 0 && MONSTERS_IsUndead(pArg3))
     {
         int nLocal5 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal4, pLocal3->dParam[0], 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x17F4);
@@ -5992,7 +5747,7 @@ void MISSMODE_SrvDmg11_RabiesContagion(D2GameStrc* pArg1, UNIT* pArg2, void* pAr
 }
 
 // 0x0000000140C427B0
-void MISSMODE_SrvDmg13_BlessedHammerEx(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140C427B0* pArg4)
+void MISSMODE_SrvDmg13_BlessedHammerEx(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140BC19B0* pArg4)
 {
     if (!pArg3 || UnitGetType(pArg3) != 1)
         return;
@@ -6080,7 +5835,7 @@ void sub_0000000140C42C20(D2GameStrc* pArg1, UNIT* hMissile, UNIT* pArg3, void* 
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3)
         return;
-    int nLocal4 = MISSMODE_GetDamageValue(pArg1, hMissile, pArg3, (Object_140C328E0_1*)pArg4);
+    int nLocal4 = MISSMODE_GetDamageValue(pArg1, hMissile, pArg3, (Object_140BC19B0*)pArg4);
     bool bLocal5 = false;
     switch (UnitGetType(pArg3))
     {
@@ -6106,7 +5861,7 @@ void sub_0000000140C42C20(D2GameStrc* pArg1, UNIT* hMissile, UNIT* pArg3, void* 
     if (pLocal3->dParam[0] >= 0 && !bLocal5)
     {
         int nLocal6 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal4, pLocal3->dParam[0], 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x191D);
-        sub_0000000140C32E40(pArg1, hMissile, pArg3, (Object_140C32E40_1*)pArg4, nLocal6);
+        sub_0000000140C32E40(pArg1, hMissile, pArg3, (Object_140BC19B0*)pArg4, nLocal6);
     }
 }
 
@@ -6490,7 +6245,7 @@ static void* sub_0000000140C44550(void* pArg1, UNIT* pArg2, int nArg3, UNIT* pAr
     {
         if (pArg4)
             pLocal5 = *(void**)sub_0000000140C02FD0(&tLocal4, nullptr);
-        else if (sub_0000000140C04E90(&tLocal4) > (void*)1 && ((Object_140C44550_3*)sub_0000000140C02FD0(&tLocal4, nullptr))->n08 == 0)
+        else if (sub_0000000140C04E90(&tLocal4) > (void*)1 && ((Object_140BF9CF0_3*)sub_0000000140C02FD0(&tLocal4, nullptr))->n08 == 0)
             pLocal5 = *(void**)sub_0000000140C02FD0(&tLocal4, (void*)1);
         else
             pLocal5 = *(void**)sub_0000000140C02FD0(&tLocal4, nullptr);
@@ -6514,7 +6269,7 @@ static UNIT* sub_0000000140C44720(D2GameStrc* pArg1, UNIT* pArg2, unsigned char 
     Object_140C44720 tLocal6;
     tLocal6.n00 = sub_0000000140571070(sub_00000001409F5770(pArg2));
     tLocal6.n04 = sub_0000000140571070(sub_00000001409F57A0(pArg2));
-    Object_140C44720_1 tLocal7;
+    Object_140C4FD10 tLocal7;
     sub_0000000140C4FD10((Object_140C4FD10*)(&tLocal7), (Object_140C4FD10_1*)(&pArg1), (Object_140C4FD10_2*)(&pArg2), (Object_140C4FD10_3*)(&nLocal5));
     UNIT* pLocal8 = nullptr;
     int nLocal9;
@@ -6535,7 +6290,7 @@ static UNIT* sub_0000000140C44720(D2GameStrc* pArg1, UNIT* pArg2, unsigned char 
         if (pLocal2)
             pLocal8 = pLocal2;
         else
-            pLocal8 = (UNIT*)sub_0000000140C51700((Object_140C51700*)(&tLocal7), pArg2, &tLocal6);
+            pLocal8 = (UNIT*)sub_0000000140C51700((Object_140C4FD10*)(&tLocal7), pArg2, &tLocal6);
         break;
     case 3:
         if (pLocal1)
@@ -6545,14 +6300,14 @@ static UNIT* sub_0000000140C44720(D2GameStrc* pArg1, UNIT* pArg2, unsigned char 
         pLocal8 = (UNIT*)SUNIT_GetLastAttacker(pArg1, pArg2);
         break;
     case 5:
-        pLocal8 = (UNIT*)sub_0000000140C51700((Object_140C51700*)(&tLocal7), pArg2, nullptr);
+        pLocal8 = (UNIT*)sub_0000000140C51700((Object_140C4FD10*)(&tLocal7), pArg2, nullptr);
         break;
     case 6:
-        pLocal8 = (UNIT*)sub_0000000140C51700((Object_140C51700*)(&tLocal7), pLocal2, &tLocal6);
+        pLocal8 = (UNIT*)sub_0000000140C51700((Object_140C4FD10*)(&tLocal7), pLocal2, &tLocal6);
         break;
     case 7:
         if (pLocal1)
-            pLocal8 = (UNIT*)sub_0000000140C51700((Object_140C51700*)(&tLocal7), pLocal1, nullptr);
+            pLocal8 = (UNIT*)sub_0000000140C51700((Object_140C4FD10*)(&tLocal7), pLocal1, nullptr);
     }
     return (UNIT*)(pLocal8);
 }
@@ -6641,7 +6396,7 @@ int sub_0000000140C44F70(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
         if (!pArg3)
             pLocal5 = pArg2;
         Object_140C44F70 tLocal6;
-        sub_0000000140C508D0((Object_140C508D0*)(&tLocal6), pLocal4);
+        sub_0000000140C508D0((Object_140C44F70*)(&tLocal6), pLocal4);
         D2MissileStrc tLocal7;
         sub_00000001403361E0(&tLocal7, (void*)152);
         tLocal7.nFlags = 1;
@@ -6657,7 +6412,7 @@ int sub_0000000140C44F70(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
         Object_140C44F70_1* pLocal9 = &tLocal8;
         Object_140C44F70_2 tLocal10;
         Fire(&tLocal6, pArg1, &tLocal7, sub_0000000140C4D700(pLocal9, sub_0000000140C50130(&tLocal10, &pLocal3, &pArg3)));
-        sub_0000000140C53940((Object_140C53940*)(&tLocal6));
+        sub_0000000140C53940((Object_140C44F70*)(&tLocal6));
         sub_0000000140C50E90(&tLocal6);
     }
     return MISSMODE_SrvHit12_ChainLightning_LightningStrike(pArg1, pArg2, pArg3);
@@ -6828,12 +6583,12 @@ int sub_0000000140C45F70(D2GameStrc* pArg1, UNIT* pArg2)
     unsigned int nLocal3 = UnitGetMode((UNIT const*)pArg2);
     UNIT* pLocal4 = SUNIT_GetOwner(pArg1, pArg2);
     Object_140C45F70 tLocal5;
-    sub_0000000140C4FE80((Object_140C4FE80*)(&tLocal5), (Object_140C4FE80_1*)(&pArg1), (Object_140C4FE80_2*)(&nLocal3), (Object_140C4FE80_3*)(&pLocal4));
+    sub_0000000140C4FE80((Object_140C45F70*)(&tLocal5), (Object_140C4FE80_1*)(&pArg1), (Object_140C4FE80_2*)(&nLocal3), (Object_140C4FE80_3*)(&pLocal4));
     int nLocal6 = ((Object_140C45F70_1*)gtMissileCollision)[(int)nLocal3].n08;
     UNIT* pLocal7 = pLocal4;
     Object_140C45F70_2 tLocal8;
     Object_140C45F70_2* pLocal9 = &tLocal8;
-    void* pLocal10 = sub_0000000140C4D310(pLocal9, *(Object_140C4D310_Arg2*)(&tLocal5));
+    void* pLocal10 = sub_0000000140C4D310(pLocal9, *(Object_140C45F70*)(&tLocal5));
     bool bLocal11 = sub_0000000140AF5E40(pArg2, nLocal6, pLocal10, pLocal7);
     return bLocal11 ? 1 : nLocal2;
 }
@@ -7060,7 +6815,7 @@ void* sub_0000000140C4FDF0(Object_140C4FDF0* pArg1, Object_140C4FDF0_1* pArg2, O
 }
 
 // 0x0000000140C4FE80
-static void* sub_0000000140C4FE80(Object_140C4FE80* pArg1, Object_140C4FE80_1* pArg2, Object_140C4FE80_2* pArg3, Object_140C4FE80_3* pArg4)
+static void* sub_0000000140C4FE80(Object_140C45F70* pArg1, Object_140C4FE80_1* pArg2, Object_140C4FE80_2* pArg3, Object_140C4FE80_3* pArg4)
 {
     pArg1->p00 = pArg2->p00;
     pArg1->n08 = pArg3->n00;
@@ -7078,7 +6833,7 @@ void* sub_0000000140C4FEE0(Object_140C4FEE0* pArg1, Object_140C4FEE0_1* pArg2, O
 }
 
 // 0x0000000140C4FFD0
-void* sub_0000000140C4FFD0(Object_140C4FFD0* pArg1, Object_140C4FFD0_1* pArg2, Object_140C4FFD0_2* pArg3, Object_140C4FFD0_3* pArg4, void* pArg5)
+void* sub_0000000140C4FFD0(Object_140C4FFD0* pArg1, Object_140C4FFD0_1* pArg2, Object_140C4FEE0_2* pArg3, Object_140C4FFD0_3* pArg4, void* pArg5)
 {
     pArg1->p00 = pArg2->p00;
     pArg1->n08 = pArg3->n00;
@@ -7088,7 +6843,7 @@ void* sub_0000000140C4FFD0(Object_140C4FFD0* pArg1, Object_140C4FFD0_1* pArg2, O
 }
 
 // 0x0000000140C50350
-static void* sub_0000000140C50350(Object_140C50350_1* pArg1, void* pArg2)
+static void* sub_0000000140C50350(Object_140C50C20* pArg1, void* pArg2)
 {
     *(Object_140C50350*)pArg1 = *(Object_140C50350*)sub_0000000140C4F8A0(pArg2);
     pArg1->n18 = 1;
@@ -7144,7 +6899,7 @@ void* sub_0000000140C507A0(Object_140C507A0* pArg1)
 }
 
 // 0x0000000140C507E0
-void* sub_0000000140C507E0(Object_140C507E0* pArg1)
+void* sub_0000000140C507E0(Object_140C30350* pArg1)
 {
     ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n15, 67, 5, (void(*)(void*))sub_0000000140C50950);
     return pArg1;
@@ -7163,14 +6918,14 @@ void* sub_0000000140C50830(Object_140C50830* pArg1, void* pArg2, void* pArg3, vo
 }
 
 // 0x0000000140C508D0
-static void* sub_0000000140C508D0(Object_140C508D0* pArg1, void* pArg2)
+static void* sub_0000000140C508D0(Object_140C44F70* pArg1, void* pArg2)
 {
     pArg1->p00 = pArg2;
     pArg1->p08 = 0;
     pArg1->p10 = 0;
     pArg1->n18 = 0;
     __stosb((unsigned char*)(&pArg1->n20), 0, 64);
-    pArg1->n60 = 0;
+    (*(int*)&pArg1->n60) = 0;
     return pArg1;
 }
 
@@ -7221,7 +6976,7 @@ void sub_0000000140C51550(Object_140C51550* pArg1, void* pArg2)
 }
 
 // 0x0000000140C51700
-static void* sub_0000000140C51700(Object_140C51700* pArg1, void* pArg2, void* pArg3)
+static void* sub_0000000140C51700(Object_140C4FD10* pArg1, void* pArg2, void* pArg3)
 {
     return sub_0000000140C44550(pArg1->p00, (UNIT*)pArg1->p08, pArg1->n10, (UNIT*)pArg2, (long long*)pArg3);
 }
@@ -7284,11 +7039,11 @@ void sub_0000000140C52A80(Object_140C52A80_1* pArg1, void* pArg2)
 }
 
 // 0x0000000140C52FC0
-static void sub_0000000140C52FC0(Object_140C52FC0* pArg1, void* pArg2)
+static void sub_0000000140C52FC0(Object_140C44F70* pArg1, void* pArg2)
 {
     if (pArg1->n60 == 8)
     {
-        sub_0000000140C53940((Object_140C53940*)pArg1);
+        sub_0000000140C53940(pArg1);
     }
     void* pLocal1 = &pArg1->n20;
     ((Object_140C52FC0_1*)sub_0000000140C50EB0(pLocal1, (void*)(unsigned long long)pArg1->n60))->p00 = pArg2;
@@ -7305,13 +7060,13 @@ static void Fire(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
         {
             sub_0000000140C52B40(pArg4, pLocal1);
         }
-        sub_0000000140C52FC0((Object_140C52FC0*)pArg1, pLocal1);
+        sub_0000000140C52FC0((Object_140C44F70*)pArg1, pLocal1);
     }
     ((D2UnitCallStrc_Fire*)pArg4)->D2UnitCallStrc_Fire::~D2UnitCallStrc_Fire();
 }
 
 // 0x0000000140C53940
-static void sub_0000000140C53940(Object_140C53940* pArg1)
+static void sub_0000000140C53940(Object_140C44F70* pArg1)
 {
     sub_0000000140C30350((UNIT*)pArg1->p00, (UNIT**)sub_0000000140C543D0(&pArg1->n20), *(unsigned char*)((char*)pArg1 + 96), pArg1->p08, pArg1->p10, pArg1->n18);
     pArg1->n60 = 0;

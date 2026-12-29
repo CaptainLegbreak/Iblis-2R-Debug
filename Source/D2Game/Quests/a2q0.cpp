@@ -3,12 +3,13 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Game/QuestsPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct Object_140EA4290;
 struct Object_140EA4290_1;
 struct Object_140EA4290_2;
-struct Object_140EA4380;
+struct Object_140D9F560;
 struct Object_140EA4380_1;
 struct Object_140EA4380_2;
 struct Object_140EA4530;
@@ -34,13 +35,6 @@ struct Object_140EA4290_1
 struct Object_140EA4290_2
 {
     unsigned char n00;                      // 0x00
-};
-struct Object_140EA4380
-{
-    char _unk0x00[0x8];
-    void* p08;                              // 0x08
-    char _unk0x10[0x10];
-    unsigned char n20;                      // 0x20
 };
 struct Object_140EA4380_1
 {
@@ -71,10 +65,8 @@ struct Object_140EA4530_2
 };
 
 
-
-
 void ACT2Q0_Callback11_ScrollMessage(Object_140EA4290_1* pArg1, Object_140EA4290* pArg2);
-void ACT2Q0_Callback00_NpcActivate(Object_140EA4380* pArg1, Object_140EA4380_1* pArg2);
+void ACT2Q0_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140EA4380_1* pArg2);
 bool ACT2Q0_ActiveFilterCallback(void* pArg1, short nArg2, void* pArg3, void* pArg4);
 int ACT2Q0_Callback10_PlayerLeavesGame(Object_140EA4530* pArg1, Object_140EA4530_2* pArg2);
 
@@ -102,9 +94,9 @@ void ACT2Q0_Callback11_ScrollMessage(Object_140EA4290_1* pArg1, Object_140EA4290
 }
 
 // 0x0000000140EA4380
-void ACT2Q0_Callback00_NpcActivate(Object_140EA4380* pArg1, Object_140EA4380_1* pArg2)
+void ACT2Q0_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140EA4380_1* pArg2)
 {
-    Object_140EA4380* pLocal1 = pArg1;
+    Object_140D9F560* pLocal1 = pArg1;
     short nLocal2 = UnitGetClassEx(pArg2->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q0.cpp", 57);
     void* pLocal3 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArg2->p00, pArg2->p18);
     if (nLocal2 == 201)
@@ -139,6 +131,6 @@ int ACT2Q0_Callback10_PlayerLeavesGame(Object_140EA4530* pArg1, Object_140EA4530
 {
     Object_140EA4530* pLocal1 = pArg1;
     Object_140EA4530_1* pLocal2 = (Object_140EA4530_1*)(&pLocal1->n20);
-    return QUESTS_FastRemovePlayerGUID((Object_140DA0860*)(&pLocal2->n00), UnitGetIdEx((UNIT*)(pArg2->p18), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q0.cpp", 107));
+    return QUESTS_FastRemovePlayerGUID((Object_140DA07C0*)(&pLocal2->n00), UnitGetIdEx((UNIT*)(pArg2->p18), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q0.cpp", 107));
 }
 

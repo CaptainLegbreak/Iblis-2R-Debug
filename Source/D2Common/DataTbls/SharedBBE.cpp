@@ -7,21 +7,14 @@
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "D2Common/DataTblsPrivate.h"
+#include "D2Common/Types.h"
 
 
 struct Array_140AEC990;
 struct Element_140AEC990;
 struct Object_140AE7410_1;
-struct Object_140AE7590_1;
-struct Object_140AE76A0_1;
-struct Object_140AE77B0_1;
-struct Object_140AE78B0_1;
-struct Object_140AE79A0_1;
 struct Object_140AE80B0;
-struct Object_140AE80B0_1;
-struct Object_140AE80B0_2;
 struct Object_140AE80B0_3;
-struct Object_140AE80B0_4;
 struct Object_140AE8490;
 struct Object_140AE8560;
 struct Object_140AE8650;
@@ -36,20 +29,15 @@ struct Object_140AE8D90_3;
 struct Object_140AE9840;
 struct Object_140AE9B10;
 struct Object_140AE9D10;
-struct Object_140AEC380;
 struct Object_140AEC430;
 struct Object_140AEC530;
-struct Object_140AEC670;
-struct Object_140AEC770;
-struct Object_140AEC890;
 struct Object_140AECAF0;
 struct Object_140AECE90;
 struct Object_140AECE90_1;
-struct Object_140AECE90_1_inE8C70;
+struct Object_1409A9540_2;
 struct Object_140AED680;
 struct Object_140AED730;
-struct Object_1419D8BC0;
-struct Object_1419D9380;
+struct Object_1419D8AB0;
 
 
 struct Array_140AEC990
@@ -61,43 +49,7 @@ struct Object_140AE7410_1
 {
     void* _unk0x00[12];
 };
-struct Object_140AE7590_1
-{
-    void* _unk0x00[10];
-};
-struct Object_140AE76A0_1
-{
-    void* _unk0x00[10];
-};
-struct Object_140AE77B0_1
-{
-    void* _unk0x00[10];
-};
-struct Object_140AE78B0_1
-{
-    void* _unk0x00[10];
-};
-struct Object_140AE79A0_1
-{
-    void* _unk0x00[10];
-};
-struct Object_140AE80B0
-{
-    void* _unk0x00[10];
-};
-struct Object_140AE80B0_1
-{
-    void* _unk0x00[12];
-};
-struct Object_140AE80B0_2
-{
-    void* _unk0x00[10];
-};
 struct Object_140AE80B0_3
-{
-    void* _unk0x00[9];
-};
-struct Object_140AE80B0_4
 {
     void* _unk0x00[9];
 };
@@ -181,19 +133,6 @@ struct Object_140AE9D10
     int n50;                                // 0x50
     int n54;                                // 0x54
 };
-struct Object_140AEC380
-{
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-    void* p18;                              // 0x18
-    void* p20;                              // 0x20
-    void* p28;                              // 0x28
-    void* p30;                              // 0x30
-    void* p38;                              // 0x38
-    int n40;                                // 0x40
-    unsigned char n44;                      // 0x44
-};
 struct Object_140AEC430
 {
     void* p00;                              // 0x00
@@ -225,45 +164,6 @@ struct Object_140AEC530
     int n50;                                // 0x50
     int n54;                                // 0x54
 };
-struct Object_140AEC670
-{
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-    void* p18;                              // 0x18
-    void* p20;                              // 0x20
-    void* p28;                              // 0x28
-    void* p30;                              // 0x30
-    void* p38;                              // 0x38
-    int n40;                                // 0x40
-};
-struct Object_140AEC770
-{
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-    void* p18;                              // 0x18
-    void* p20;                              // 0x20
-    void* p28;                              // 0x28
-    void* p30;                              // 0x30
-    void* p38;                              // 0x38
-    int n40;                                // 0x40
-    char _unk0x44[0x4];
-    int n48;                                // 0x48
-    int n4C;                                // 0x4C
-};
-struct Object_140AEC890
-{
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-    void* p18;                              // 0x18
-    void* p20;                              // 0x20
-    void* p28;                              // 0x28
-    void* p30;                              // 0x30
-    void* p38;                              // 0x38
-    int n40;                                // 0x40
-};
 struct Object_140AECAF0
 {
     void* p00;                          // 0x00
@@ -278,10 +178,6 @@ struct Object_140AECE90_1
     int* p00;                               // 0x00
     void* p08;                              // 0x08
     void* p10;                              // 0x10
-};
-struct Object_140AECE90_1_inE8C70
-{
-    int n00;                            // 0x00
 };
 struct Object_140AED680
 {
@@ -310,7 +206,6 @@ extern char g_0000000145CEF8E0[];   // 0x0000000145CEF8E0
 extern char g_0000000145CEF920[];   // 0x0000000145CEF920
 extern char g_00000001499ACDF0[];   // 0x00000001499ACDF0
 extern char g_00000001499ACE70[];   // 0x00000001499ACE70
-
 
 
 int sub_0000000140AE8410(unsigned char nArg1, int nArg2, int nArg3, int nArg4);
@@ -377,8 +272,8 @@ int sub_0000000140AE7590(unsigned char nArg1, void* pArg2, unsigned int nArg3, i
     {
         return 0;
     }
-    Object_140AE7590_1 tLocal2;
-    sub_0000000140AEC770((Object_140AEC770*)(&tLocal2), pArg2, nArg4, nArg5);
+    Object_140AE80B0 tLocal2;
+    sub_0000000140AEC770((Object_140AE80B0*)(&tLocal2), pArg2, nArg4, nArg5);
     int nLocal3 = sub_0000000140382210((unsigned long long)((char*)((void*)pLocal1->tbl0138.size()) - (unsigned long long)nArg3));
     void* pLocal4 = (unsigned char*)&pLocal1->tbl0138;
     void* pLocal5 = sub_0000000140AEC9F0(pLocal4, (void*)(unsigned long long)nArg3);
@@ -393,8 +288,8 @@ int sub_0000000140AE76A0(unsigned char nArg1, void* pArg2, unsigned int nArg3, i
     {
         return 0;
     }
-    Object_140AE76A0_1 tLocal2;
-    sub_0000000140AEC770((Object_140AEC770*)(&tLocal2), pArg2, nArg4, nArg5);
+    Object_140AE80B0 tLocal2;
+    sub_0000000140AEC770((Object_140AE80B0*)(&tLocal2), pArg2, nArg4, nArg5);
     int nLocal3 = sub_0000000140382210((unsigned long long)((char*)((void*)pLocal1->tbl0150.size()) - (unsigned long long)nArg3));
     void* pLocal4 = (unsigned char*)&pLocal1->tbl0150;
     void* pLocal5 = sub_0000000140AEC9F0(pLocal4, (void*)(unsigned long long)nArg3);
@@ -409,7 +304,7 @@ int sub_0000000140AE77B0(unsigned char nArg1, void* pArg2, void* pArg3, unsigned
     {
         return 0;
     }
-    Object_140AE77B0_1 tLocal2;
+    Object_140AE80B0 tLocal2;
     sub_0000000140AEC430((Object_140AEC430*)(&tLocal2), pArg2, pArg3);
     int nLocal3 = sub_0000000140382210((unsigned long long)((char*)((void*)pLocal1->tbl0228.size()) - (unsigned long long)nArg4));
     void* pLocal4 = (unsigned char*)&pLocal1->tbl0228;
@@ -425,8 +320,8 @@ int sub_0000000140AE78B0(unsigned char nArg1, void* pArg2, unsigned int nArg3)
     {
         return 0;
     }
-    Object_140AE78B0_1 tLocal2;
-    sub_0000000140AEC890((Object_140AEC890*)(&tLocal2), pArg2);
+    Object_140AE80B0 tLocal2;
+    sub_0000000140AEC890((Object_140AE80B0*)(&tLocal2), pArg2);
     int nLocal3 = sub_0000000140382210((unsigned long long)((char*)((void*)pLocal1->tbl0D90.size()) - (unsigned long long)nArg3));
     void* pLocal4 = (unsigned char*)&pLocal1->tbl0D90;
     void* pLocal5 = sub_0000000140AEC9F0(pLocal4, (void*)(unsigned long long)nArg3);
@@ -441,8 +336,8 @@ int sub_0000000140AE79A0(unsigned char nArg1, void* pArg2, void* pArg3, unsigned
     {
         return 0;
     }
-    Object_140AE79A0_1 tLocal2;
-    sub_0000000140AEC670((Object_140AEC670*)(&tLocal2), pArg2, pArg3);
+    Object_140AE80B0 tLocal2;
+    sub_0000000140AEC670((Object_140AE80B0*)(&tLocal2), pArg2, pArg3);
     int nLocal3 = sub_0000000140382210((unsigned long long)((char*)((void*)pLocal1->tbl12C0.size()) - (unsigned long long)nArg4));
     void* pLocal4 = (unsigned char*)&pLocal1->tbl12C0;
     void* pLocal5 = sub_0000000140AEC9F0(pLocal4, (void*)(unsigned long long)nArg4);
@@ -530,14 +425,14 @@ int sub_0000000140AE80B0(unsigned char nArg1, void* pArg2, void* pArg3, int nArg
     case 0:
     {
             Object_140AE80B0 tLocal1;
-        sub_0000000140AEC770((Object_140AEC770*)(&tLocal1), pArg2, nArg4, nArg5);
+        sub_0000000140AEC770((Object_140AE80B0*)(&tLocal1), pArg2, nArg4, nArg5);
         int nLocal2 = sub_0000000140382210((unsigned long long)((char*)size(pArg7) - (unsigned long long)nArg6));
         void* pLocal3 = sub_0000000140AEC9F0(pArg7, (void*)(unsigned long long)nArg6);
         return sub_0000000140AE9960(nArg1, pLocal3, nLocal2, (void*)sub_0000000140AE9B10, &tLocal1);
     }
     case 1:
     {
-            Object_140AE80B0_1 tLocal4;
+            Object_140AE7410_1 tLocal4;
         sub_0000000140AEC530((Object_140AEC530*)(&tLocal4), pArg2, pArg3, nArg4, nArg5);
         int nLocal5 = sub_0000000140382210((unsigned long long)((char*)size(pArg7) - (unsigned long long)nArg6));
         void* pLocal6 = sub_0000000140AEC9F0(pArg7, (void*)(unsigned long long)nArg6);
@@ -545,7 +440,7 @@ int sub_0000000140AE80B0(unsigned char nArg1, void* pArg2, void* pArg3, int nArg
     }
     case 2:
     {
-            Object_140AE80B0_2 tLocal7;
+            Object_140AE80B0 tLocal7;
         sub_0000000140AEC430((Object_140AEC430*)(&tLocal7), pArg2, pArg3);
         int nLocal8 = sub_0000000140382210((unsigned long long)((char*)size(pArg7) - (unsigned long long)nArg6));
         void* pLocal9 = sub_0000000140AEC9F0(pArg7, (void*)(unsigned long long)nArg6);
@@ -554,15 +449,15 @@ int sub_0000000140AE80B0(unsigned char nArg1, void* pArg2, void* pArg3, int nArg
     case 3:
     {
             Object_140AE80B0_3 tLocal10;
-        sub_0000000140AEC670((Object_140AEC670*)(&tLocal10), pArg2, pArg3);
+        sub_0000000140AEC670((Object_140AE80B0*)(&tLocal10), pArg2, pArg3);
         int nLocal11 = sub_0000000140382210((unsigned long long)((char*)size(pArg7) - (unsigned long long)nArg6));
         void* pLocal12 = sub_0000000140AEC9F0(pArg7, (void*)(unsigned long long)nArg6);
         return sub_0000000140AE9960(nArg1, pLocal12, nLocal11, (void*)sub_0000000140AE9F40, &tLocal10);
     }
     case 4:
     {
-            Object_140AE80B0_4 tLocal13;
-        sub_0000000140AEC890((Object_140AEC890*)(&tLocal13), pArg2);
+            Object_140AE80B0_3 tLocal13;
+        sub_0000000140AEC890((Object_140AE80B0*)(&tLocal13), pArg2);
         int nLocal14 = sub_0000000140382210((unsigned long long)((char*)size(pArg7) - (unsigned long long)nArg6));
         void* pLocal15 = sub_0000000140AEC9F0(pArg7, (void*)(unsigned long long)nArg6);
         return sub_0000000140AE9960(nArg1, pLocal15, nLocal14, (void*)sub_0000000140AEA000, &tLocal13);
@@ -763,7 +658,7 @@ static bool sub_0000000140AE8C70(unsigned char nArg1, int opEx, int nArg3, int n
             return nArg3 == ConditionGetNumParams(nArg4);
         }
 #line 142 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-        BC_ASSERT_SAY(false, (&c0 = *(Object_140AECE90_1_inE8C70*)(&opEx), &c1 = *(char*)(&nArg3), &c2 = *(char*)(&nArg4)), "false", "\"Function has variable operands but no support to parse them.\"", void* pLocal1 = &((Object_140AECE90*)&((Array_140AEC990*)g_0000000145CEE210)->operator[]((long long)(&c0)->n00))->n08; void* pLocal2 = (&c2); void* pLocal3 = (&c1); void* pLocal4 = (&c0); return sub_0000000140AEB260(&record, (void*)"Function has variable operands but no support to parse them.", pLocal4, pLocal3, pLocal2, pLocal1););
+        BC_ASSERT_SAY(false, (&c0 = *(Object_1409A9540_2*)(&opEx), &c1 = *(char*)(&nArg3), &c2 = *(char*)(&nArg4)), "false", "\"Function has variable operands but no support to parse them.\"", void* pLocal1 = &((Object_140AECE90*)&((Array_140AEC990*)g_0000000145CEE210)->operator[]((long long)(&c0)->n00))->n08; void* pLocal2 = (&c2); void* pLocal3 = (&c1); void* pLocal4 = (&c0); return sub_0000000140AEB260(&record, (void*)"Function has variable operands but no support to parse them.", pLocal4, pLocal3, pLocal2, pLocal1););
         return false;
     }
     return nArg3 == ((Object_140AE8C70*)&((Array_140AEC990*)g_0000000145CEE210)->operator[]((long long)opEx))->n08;
@@ -790,7 +685,7 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* idenString, Object_1
         case 3:
             if (!*(int*)&operand)
             {
-                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)dataTable->hSkillNameIdx, (char*)idenString, 0);
+                pArg3->n00 = sub_00000001419D9380((Object_1419D8AB0*)dataTable->hSkillNameIdx, (char*)idenString, 0);
 #line 181 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
                 BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Skill string in a \\\"skill\\\" function does not correspond to an existing skill.\"\0idenString\0", "Skill string in a \"skill\" function does not correspond to an existing skill.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
@@ -805,7 +700,7 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* idenString, Object_1
                 BC_ASSERT_NAMED(*(int*)&operand == 1, "operand == 1", "\"Only one parameter is supported for \\\"skill\\\" functions\"\0idenString\0operand\0", "Only one parameter is supported for \"skill\" functions", *(char const* const*)&idenString, *(int const*)&operand);
                 unsigned int nLocal2;
                 sub_0000000140AE7AA0(idenString, &nLocal2);
-                pArg3->n00 = FOG_GetLinkIndexByCode((Object_1419D8BC0*)dataTable->hSkillCalcIdx, nLocal2, 1);
+                pArg3->n00 = FOG_GetLinkIndexByCode((Object_1419D8AB0*)dataTable->hSkillCalcIdx, nLocal2, 1);
 #line 195 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
                 BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Skill identifier in a \\\"skill\\\" function does not correspond to an existing identifier in skillcalc.txt.\"\0idenString\0", "Skill identifier in a \"skill\" function does not correspond to an existing identifier in skillcalc.txt.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
@@ -818,7 +713,7 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* idenString, Object_1
         case 4:
             if (!*(int*)&operand)
             {
-                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)dataTable->hMissileStatsIdx, (char*)idenString, 0);
+                pArg3->n00 = sub_00000001419D9380((Object_1419D8AB0*)dataTable->hMissileStatsIdx, (char*)idenString, 0);
 #line 209 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
                 BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Missile string in a \\\"miss\\\" function does not correspond to an existing missile.\"\0idenString\0", "Missile string in a \"miss\" function does not correspond to an existing missile.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
@@ -835,7 +730,7 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* idenString, Object_1
                 BC_ASSERT_NAMED(*(int*)&operand == 1, "operand == 1", "\"Only one parameter is supported for \\\"miss\\\" functions\"\0idenString\0operand\0", "Only one parameter is supported for \"miss\" functions", *(char const* const*)&idenString, *(int const*)&operand);
                 unsigned int nLocal3;
                 sub_0000000140AE7AA0(idenString, &nLocal3);
-                pArg3->n00 = FOG_GetLinkIndexByCode((Object_1419D8BC0*)dataTable->hMissCalcIdx, nLocal3, 1);
+                pArg3->n00 = FOG_GetLinkIndexByCode((Object_1419D8AB0*)dataTable->hMissCalcIdx, nLocal3, 1);
 #line 224 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
                 BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Missile identifier in a \\\"miss\\\" function does not correspond to an existing identifier in misscalc.txt.\"\0idenString\0", "Missile identifier in a \"miss\" function does not correspond to an existing identifier in misscalc.txt.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
@@ -848,7 +743,7 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* idenString, Object_1
         case 5:
             if (!*(int*)&operand)
             {
-                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)dataTable->hStatsIdx, (char*)idenString, 0);
+                pArg3->n00 = sub_00000001419D9380((Object_1419D8AB0*)dataTable->hStatsIdx, (char*)idenString, 0);
 #line 239 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
                 BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Stat string in a \\\"stat\\\" function does not correspond to an existing stat.\"\0idenString\0", "Stat string in a \"stat\" function does not correspond to an existing stat.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
@@ -892,7 +787,7 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* idenString, Object_1
         case 6:
             if (!*(int*)&operand)
             {
-                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)dataTable->hSkillNameIdx, (char*)idenString, 0);
+                pArg3->n00 = sub_00000001419D9380((Object_1419D8AB0*)dataTable->hSkillNameIdx, (char*)idenString, 0);
 #line 279 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
                 BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Skill string in a \\\"sklvl\\\" function does not correspond to an existing skill.\"\0idenString\0", "Skill string in a \"sklvl\" function does not correspond to an existing skill.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
@@ -916,7 +811,7 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* idenString, Object_1
                     BC_ASSERT_NAMED(*(int*)&operand == 2, "operand == 2", "\"Only two parameters are supported for \\\"sklvl\\\" functions\"\0idenString\0operand\0", "Only two parameters are supported for \"sklvl\" functions", *(char const* const*)&idenString, *(int const*)&operand);
                     unsigned int nLocal4;
                     sub_0000000140AE7AA0(idenString, &nLocal4);
-                    pArg3->n00 = FOG_GetLinkIndexByCode((Object_1419D8BC0*)dataTable->hSkillCalcIdx, nLocal4, 1);
+                    pArg3->n00 = FOG_GetLinkIndexByCode((Object_1419D8AB0*)dataTable->hSkillCalcIdx, nLocal4, 1);
 #line 299 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
                     BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Skill identifier in a \\\"sklvl\\\" function does not correspond to an existing identifier in skillcalc.txt.\"\0idenString\0", "Skill identifier in a \"sklvl\" function does not correspond to an existing identifier in skillcalc.txt.", *(char const* const*)&idenString);
                     if (pArg3->n00 >= 0)
@@ -930,7 +825,7 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* idenString, Object_1
         case 7:
             if (!*(int*)&operand)
             {
-                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)dataTable->hSkillNameIdx, (char*)idenString, 0);
+                pArg3->n00 = sub_00000001419D9380((Object_1419D8AB0*)dataTable->hSkillNameIdx, (char*)idenString, 0);
 #line 313 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
                 BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Skill string in a \\\"sksrc\\\" function does not correspond to an existing skill.\"\0idenString\0", "Skill string in a \"sksrc\" function does not correspond to an existing skill.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
@@ -945,7 +840,7 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* idenString, Object_1
                 BC_ASSERT_NAMED(*(int*)&operand == 1, "operand == 1", "\"Only one parameter is supported for \\\"sksrc\\\" functions\"\0idenString\0operand\0", "Only one parameter is supported for \"sksrc\" functions", *(char const* const*)&idenString, *(int const*)&operand);
                 unsigned int nLocal5;
                 sub_0000000140AE7AA0(idenString, &nLocal5);
-                pArg3->n00 = FOG_GetLinkIndexByCode((Object_1419D8BC0*)dataTable->hSkillCalcIdx, nLocal5, 1);
+                pArg3->n00 = FOG_GetLinkIndexByCode((Object_1419D8AB0*)dataTable->hSkillCalcIdx, nLocal5, 1);
 #line 327 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
                 BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Skill identifier in a \\\"sksrc\\\" function does not correspond to an existing identifier in skillcalc.txt.\"\0idenString\0", "Skill identifier in a \"sksrc\" function does not correspond to an existing identifier in skillcalc.txt.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
@@ -1104,7 +999,7 @@ int sub_0000000140AE9E80(unsigned char nArg1, int nArg2, void* pArg3)
 }
 
 // 0x0000000140AEC380
-void* sub_0000000140AEC380(Object_140AEC380* pArg1)
+void* sub_0000000140AEC380(Object_140AE80B0* pArg1)
 {
     pArg1->p00 = g_0000000145CEE448;
     pArg1->p08 = nullptr;
@@ -1122,7 +1017,7 @@ void* sub_0000000140AEC380(Object_140AEC380* pArg1)
 // 0x0000000140AEC430
 void* sub_0000000140AEC430(Object_140AEC430* pArg1, void* pArg2, void* pArg3)
 {
-    sub_0000000140AEC380((Object_140AEC380*)pArg1);
+    sub_0000000140AEC380((Object_140AE80B0*)pArg1);
     pArg1->p00 = g_0000000145CEF900;
     pArg1->p48 = nullptr;
     pArg1->p48 = pArg3;
@@ -1141,7 +1036,7 @@ void* sub_0000000140AEC430(Object_140AEC430* pArg1, void* pArg2, void* pArg3)
 // 0x0000000140AEC530
 void* sub_0000000140AEC530(Object_140AEC530* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5)
 {
-    sub_0000000140AEC380((Object_140AEC380*)pArg1);
+    sub_0000000140AEC380((Object_140AE80B0*)pArg1);
     pArg1->p00 = g_0000000145CEF8F0;
     pArg1->p48 = nullptr;
     pArg1->n50 = -1;
@@ -1161,9 +1056,9 @@ void* sub_0000000140AEC530(Object_140AEC530* pArg1, void* pArg2, void* pArg3, in
 }
 
 // 0x0000000140AEC670
-void* sub_0000000140AEC670(Object_140AEC670* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000140AEC670(Object_140AE80B0* pArg1, void* pArg2, void* pArg3)
 {
-    sub_0000000140AEC380((Object_140AEC380*)pArg1);
+    sub_0000000140AEC380(pArg1);
     pArg1->p00 = g_0000000145CEF910;
     pArg1->p08 = pArg2;
     pArg1->p18 = pArg2;
@@ -1177,9 +1072,9 @@ void* sub_0000000140AEC670(Object_140AEC670* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x0000000140AEC770
-void* sub_0000000140AEC770(Object_140AEC770* pArg1, void* pArg2, int nArg3, int nArg4)
+void* sub_0000000140AEC770(Object_140AE80B0* pArg1, void* pArg2, int nArg3, int nArg4)
 {
-    sub_0000000140AEC380((Object_140AEC380*)pArg1);
+    sub_0000000140AEC380(pArg1);
     pArg1->p00 = g_0000000145CEF8E0;
     pArg1->n48 = -1;
     pArg1->n4C = 0;
@@ -1197,9 +1092,9 @@ void* sub_0000000140AEC770(Object_140AEC770* pArg1, void* pArg2, int nArg3, int 
 }
 
 // 0x0000000140AEC890
-void* sub_0000000140AEC890(Object_140AEC890* pArg1, void* pArg2)
+void* sub_0000000140AEC890(Object_140AE80B0* pArg1, void* pArg2)
 {
-    sub_0000000140AEC380((Object_140AEC380*)pArg1);
+    sub_0000000140AEC380(pArg1);
     pArg1->p00 = g_0000000145CEF920;
     pArg1->p08 = pArg2;
     pArg1->p18 = pArg2;

@@ -12,9 +12,8 @@
 
 struct Object_140BCA290_2;
 struct Object_140BCA290_3;
-struct Object_140BCA290_4;
-struct Object_140BCA770;
-struct Object_140BCA880_3;
+struct D2MonsterRegionStrc;
+struct D2RegionMonsterStrc;
 
 
 struct Object_140BCA290_2
@@ -24,29 +23,7 @@ struct Object_140BCA290_2
 };
 struct Object_140BCA290_3
 {
-    long long _unk0x00[2];
-};
-struct Object_140BCA290_4
-{
-    long long _unk0x00[2];
-};
-struct Object_140BCA770
-{
-    char _unk0x00[0x4];
-    int n04;                                // 0x04
-    char _unk0x08[0x4];
-    int n0C;                                // 0x0C
-    char _unk0x10[0x2AC];
-    unsigned char n2BC;                     // 0x2BC
-    unsigned char n2BD;                     // 0x2BD
-    char _unk0x2BE[0xA];
-    unsigned char n2C8;                     // 0x2C8
-};
-struct Object_140BCA880_3
-{
-    short n00;                              // 0x00
-    unsigned char n02;                      // 0x02
-    char _unk0x03[0x31];
+    void* _unk0x00[2];
 };
 
 extern char g_00000001499C32B8[];   // 0x00000001499C32B8
@@ -157,7 +134,7 @@ void sub_0000000140BCA290(unsigned char nArg1, D2SeedStrc* hRand, D2RegionMonste
             int nLocal16 = 0;
             for (; nLocal16 < ptMonsterNode->n03; ++nLocal16)
             {
-                if (!memcmp(pLocal4, &((Object_140BCA290_4*)pLocal5)[nLocal16], 16))
+                if (!memcmp(pLocal4, &((Object_140BCA290_3*)pLocal5)[nLocal16], 16))
                 {
                     nLocal15 = 1;
                     --nLocal14;
@@ -177,15 +154,15 @@ long long sub_0000000140BCA730(void* pArg1)
 }
 
 // 0x0000000140BCA770
-int sub_0000000140BCA770(Object_140BCA770* pArg1, ROOM* pArg2)
+int sub_0000000140BCA770(D2MonsterRegionStrc* pArg1, ROOM* pArg2)
 {
     unsigned char nLocal1 = pArg1->n2BC;
     unsigned char nLocal2 = pArg1->n2BD;
-    unsigned char nLocal3 = pArg1->n2C8;
+    unsigned char nLocal3 = (*(unsigned char*)&pArg1->n2C8);
     int nLocal4;
     if (nLocal3 < nLocal1)
     {
-        int nLocal5 = pArg1->n0C;
+        int nLocal5 = pArg1->n00C;
         if (nLocal5 != 0)
         {
             int nLocal6 = pArg1->n04;
@@ -229,15 +206,15 @@ int sub_0000000140BCA880(D2GameStrc* pArg1, D2MonsterRegionStrc* pArg2, ROOM* pA
         return 0;
     }
     int nLocal5 = sub_0000000140491100(pLocal1, pArg2->n11) + 1;
-    Object_140BCA880_3* pLocal6 = (Object_140BCA880_3*)((unsigned char*)&pArg2->atMonsters);
+    D2RegionMonsterStrc* pLocal6 = (D2RegionMonsterStrc*)((unsigned char*)&pArg2->atMonsters);
     for (int nLocal7 = 0; nLocal7 < pArg2->nMonsters; ++nLocal7)
     {
-        nLocal5 -= pLocal6->n02;
+        nLocal5 -= pLocal6->nRarity;
         if (nLocal5 <= 0)
             break;
         ++pLocal6;
     }
-    short nLocal8 = pLocal6->n00;
+    short nLocal8 = pLocal6->nMonsterId;
     D2MonStatsTxt* pLocal9 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nLocal8));
     if (pLocal9 && pLocal9->spawn >= 0 && pLocal9->pdwFlags[2] & gdwBitMasks[7] && sub_0000000140491090((D2SeedStrc*)pLocal1, 100) > nArg5)
         nLocal8 = pLocal9->spawn;

@@ -10,30 +10,28 @@
 #include "bc/assert.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/DrlgPrivate.h"
+#include "D2R/Drlg.h"
+#include "D2Common/Types.h"
 
 #define LEVEL_VIS_MAX 8
 #define MAX_POINT_LIST 256
 #define FALSE 0
 
 struct D2DrlgGridStrc;
-struct D2DrlgLevelStrc_in63600;
+struct Object_140B62500_1;
 struct D2DrlgOutdoorStrc;
 struct D2GridFlagsStrc;
 struct D2GridPointStrc;
 struct D2SeedStrc_in63600;
 struct Object_1409C3C80;
-struct Object_140B3D720_3;
-struct Object_140B61C40;
+struct DrlgCoords;
+struct DRLG_LEVEL;
 struct Object_140B61CE0;
-struct Object_140B61CE0_1;
-struct Object_140B61CE0_2;
+struct Object_140B3E480;
 struct Object_140B62260_1;
 struct Object_140B62480;
-struct Object_140B62480_1;
+struct Object_140B8C420;
 struct Object_140B62500;
-struct Object_140B62500_1;
-struct Object_140B62580;
-struct Object_140B62580_1;
 struct Object_140B62580_2;
 struct Object_140B628A0;
 struct Object_140B62920;
@@ -41,16 +39,13 @@ struct Object_140B62920_1;
 struct Object_140B629A0;
 struct Object_140B62BA0;
 struct Object_140B62BA0_1;
-struct Object_140B62EC0_1;
+struct Object_140B3E9D0_1;
 struct Object_140B62EC0_2;
 struct Object_140B62EC0_3;
 struct Object_140B62EC0_4;
-struct Object_140B63180;
-struct Object_140B63180_2;
 struct Object_140B63180_3;
 struct Object_140B63180_4;
 struct Object_140B63180_5;
-struct Object_140B63BC0;
 struct Object_140B63BC0_1;
 struct Object_140B63BC0_2;
 struct Object_140B63BC0_3;
@@ -59,25 +54,20 @@ struct Object_140B63EC0_1;
 struct Object_140B63F70_1;
 struct Object_140B63F70_2;
 struct Object_140B63F70_3;
-struct Object_140B64150;
 struct Object_140B64150_1;
 struct Object_140B64240;
-struct Object_140B64240_2;
+struct Object_140B75EF0;
 struct Object_140B64340;
-struct Object_140B64340_2;
 struct Object_140B644C0;
-struct Object_140B64610_1;
 struct Object_140B64610_2;
 struct Object_140B64610_3;
-struct Object_140B64610_4;
 struct Object_140B64C80;
 struct Object_140B64C80_1;
 struct Object_140B659F0;
 struct Object_140B65A80;
-struct Object_140B80560;
+struct D2DrlgVertexStrc;
 struct Object_140B80560_1;
 struct Object_140B80560_2;
-struct Object_140B807F0;
 
 enum class Byte : unsigned char {};
 
@@ -88,16 +78,6 @@ struct D2DrlgGridStrc
 struct D2SeedStrc_in63600
 {
     int an00[5];                            // 0x00
-};
-struct D2DrlgLevelStrc_in63600
-{
-    char ab00[0x18];                        // 0x00
-    D2DrlgOutdoorStrc* ptOutdoor;           // 0x18
-    char ab20[0x1A8];                       // 0x20
-    DRLG* ptDrlg;                     // 0x1C8
-    char ab1D0[0x14];                       // 0x1D0
-    D2SeedStrc_in63600 tSeed;                       // 0x1E4
-    int nLevelId;                           // 0x1F8
 };
 struct D2DrlgOutdoorStrc
 {
@@ -117,12 +97,6 @@ struct D2GridPointStrc
     int nX;                                 // 0x00
     int nY;                                 // 0x04
 };
-struct Object_140B61C40
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x14];
-    void* p18;                              // 0x18
-};
 struct Object_140B61CE0
 {
     char _unk0x00[0x8];
@@ -141,18 +115,6 @@ struct Object_140B61CE0
     unsigned char nB8;                      // 0xB8
     char _unk0xB9[0x27F];
     Object_140B80560_1* p338;               // 0x338
-};
-struct Object_140B61CE0_1
-{
-    char _unk0x00[0x24];
-    int n24;                                // 0x24
-    int n28;                                // 0x28
-};
-struct Object_140B61CE0_2
-{
-    char _unk0x00[0x24];
-    int n24;                                // 0x24
-    int n28;                                // 0x28
 };
 struct Object_140B62260_1
 {
@@ -187,31 +149,10 @@ struct Object_140B62480
     char _unk0x00[0x58];
     unsigned char n58;                      // 0x58
 };
-struct Object_140B62480_1
-{
-    char _unk0x00[0x18];
-    Object_140B62480* p18;                  // 0x18
-};
 struct Object_140B62500
 {
     char _unk0x00[0x58];
     unsigned char n58;                      // 0x58
-};
-struct Object_140B62500_1
-{
-    char _unk0x00[0x18];
-    Object_140B62500* p18;                  // 0x18
-};
-struct Object_140B62580
-{
-    char _unk0x00[0x18];
-    void* p18;                          // 0x18
-};
-struct Object_140B62580_1
-{
-    char _unk0x00[0x24];
-    int n24;                            // 0x24
-    int n28;                            // 0x28
 };
 struct Object_140B62580_2
 {
@@ -257,12 +198,6 @@ struct Object_140B62BA0_1
     int n08;                                // 0x08
     int n0C;                                // 0x0C
 };
-struct Object_140B62EC0_1
-{
-    char _unk0x00[0xB0];
-    int nB0;                            // 0xB0
-    int nB4;                            // 0xB4
-};
 struct Object_140B62EC0_3
 {
     int n00;                            // 0x00
@@ -278,20 +213,6 @@ struct Object_140B62EC0_4
 {
     long long _unk0x00[1];
 };
-struct Object_140B63180
-{
-    char _unk0x00[0x24];
-    int n24;                            // 0x24
-    int n28;                            // 0x28
-};
-struct Object_140B63180_2
-{
-    char _unk0x00[0x58];
-    unsigned char n58;                  // 0x58
-    char _unk0x59[0x57];
-    int nB0;                            // 0xB0
-    int nB4;                            // 0xB4
-};
 struct Object_140B63180_4
 {
     int n00;                            // 0x00
@@ -305,13 +226,6 @@ struct alignas(8) Object_140B63180_3
 struct Object_140B63180_5
 {
     long long _unk0x00[1];
-};
-struct Object_140B63BC0
-{
-    char _unk0x00[0x18];
-    void* p18;                          // 0x18
-    char _unk0x20[0x1C4];
-    unsigned char n1E4;                 // 0x1E4
 };
 struct Object_140B63BC0_1
 {
@@ -365,12 +279,6 @@ struct Object_140B63F70_3
     void* p18;                          // 0x18
     void* p20;                          // 0x20
 };
-struct Object_140B64150
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x14];
-    Object_140B64150_1* p18;                // 0x18
-};
 struct Object_140B64150_1
 {
     char _unk0x00[0x8];
@@ -387,60 +295,6 @@ struct Object_140B64240
     char _unk0x59[0x4F];
     unsigned char nA8;                      // 0xA8
 };
-struct Object_140B64240_2
-{
-    DRLG_LEVEL* p00;                // 0x00
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-    void* p18;                              // 0x18
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-    int n28;                                // 0x28
-    int _unk0x2C;
-    void* p30;                              // 0x30
-    void* p38;                              // 0x38
-    void* _unk0x40[2];
-    void* p50;                              // 0x50
-    void* p58;                              // 0x58
-    void* p60;                              // 0x60
-    void* _unk0x68[1];
-};
-struct Object_140B64340
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    char _unk0x0C[0x4];
-    Object_140B64340* p10;                  // 0x10
-};
-struct Object_140B64340_2
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x38];
-    int n3C;                                // 0x3C
-};
-struct Object_140B644C0
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    unsigned char n08;                      // 0x08
-    char _unk0x09[0x3];
-    int n0C;                                // 0x0C
-    Object_140B644C0* p10;                  // 0x10
-};
-struct Object_140B64610_1
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
-    char _unk0x09[0x27];
-    unsigned char n30;                  // 0x30
-    char _unk0x31[0x27];
-    unsigned char n58;                  // 0x58
-    char _unk0x59[0x27];
-    unsigned char n80;                  // 0x80
-    char _unk0x81[0x27];
-    unsigned char nA8;                  // 0xA8
-};
 struct Object_140B64610_2
 {
     int n00;                            // 0x00
@@ -449,13 +303,6 @@ struct Object_140B64610_2
 struct Object_140B64610_3
 {
     char _unk0x00[0x8];
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-};
-struct Object_140B64610_4
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
     int n08;                            // 0x08
     int n0C;                            // 0x0C
 };
@@ -497,17 +344,16 @@ extern int g_0000000145CFB040[];   // 0x0000000145CFB040
 extern char g_0000000145CFAE20[];   // 0x0000000145CFAE20
 
 
-
 static int sub_0000000140B64340(unsigned char nArg1, DRLG_LEVEL* pArg2, int nArg3);
 static void sub_0000000140B644C0(Object_140B644C0** pArg1, void* pArg2);
 static void sub_0000000140B64610(unsigned char nArg1, DRLG_LEVEL* ptDrlgLevel);
 
 
 // 0x0000000140B61C40
-void sub_0000000140B61C40(Object_140B61C40* pArg1)
+void sub_0000000140B61C40(DRLG_LEVEL* pArg1)
 {
 #line 945 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Outdoors.cpp"
-    D2_HALT_ASSERT_TEXT(pArg1->n00 == 3, "ptDrlgLevel->eDrlgType == DRLG_TYPE_OUTDOOR");
+    D2_HALT_ASSERT_TEXT(pArg1->eDrlgType == 3, "ptDrlgLevel->eDrlgType == DRLG_TYPE_OUTDOOR");
     void* pLocal1 = sub_0000000140B659F0(sub_0000000141A00380());
     pArg1->p18 = pLocal1;
 }
@@ -524,12 +370,12 @@ void sub_0000000140B61CE0(unsigned char nArg1, DRLG_LEVEL* pArg2)
     pLocal1->nB4 = pArg2->tCoords.nSizeTileY / 8;
     int nLocal2 = pLocal1->nB0;
     int nLocal3 = pLocal1->nB4;
-    sub_0000000140B82960((Object_140B82960*)(&pLocal1->n08), nLocal2, nLocal3);
-    sub_0000000140B82960((Object_140B82960*)(&pLocal1->n30), nLocal2, nLocal3);
-    sub_0000000140B82960((Object_140B82960*)(&pLocal1->n58), nLocal2, nLocal3);
-    sub_0000000140B82960((Object_140B82960*)(&pLocal1->n80), nLocal2, nLocal3);
+    sub_0000000140B82960((Object_1409C3C30*)(&pLocal1->n08), nLocal2, nLocal3);
+    sub_0000000140B82960((Object_1409C3C30*)(&pLocal1->n30), nLocal2, nLocal3);
+    sub_0000000140B82960((Object_1409C3C30*)(&pLocal1->n58), nLocal2, nLocal3);
+    sub_0000000140B82960((Object_1409C3C30*)(&pLocal1->n80), nLocal2, nLocal3);
     bool bLocal4 = ((bool(*)(unsigned char, int))DrlgGetActNum)(nArg1, pArg2->eLevelId);
-    sub_0000000140B80560((Object_140B80560**)(&pLocal1->nB8), (Object_140B80560_2*)((unsigned char*)&pArg2->tCoords), 0, pLocal1->p338);
+    sub_0000000140B80560((D2DrlgVertexStrc**)(&pLocal1->nB8), (Object_140B80560_2*)((unsigned char*)&pArg2->tCoords), 0, pLocal1->p338);
     sub_0000000140B644C0((Object_140B644C0**)(&pLocal1->nB8), (unsigned char*)&pArg2->tCoords);
     if (pArg2->eLevelId == 134)
         bLocal4 = true;
@@ -556,7 +402,7 @@ void sub_0000000140B61CE0(unsigned char nArg1, DRLG_LEVEL* pArg2)
         int nLocal6 = nLocal5 != 0 ? g_0000000149E90C40 : g_0000000149E90C44;
         if (nLocal6 != 0)
         {
-            Object_140B61CE0_1* pLocal7 = (Object_140B61CE0_1*)DATATBLS_GetLvlPrestTxtRecord(nArg1, nLocal6);
+            Object_140B3E480* pLocal7 = (Object_140B3E480*)DATATBLS_GetLvlPrestTxtRecord(nArg1, nLocal6);
             unsigned char nLocal8 = 0;
             unsigned char nLocal9 = 0;
             int nLocal10 = -1;
@@ -574,7 +420,7 @@ void sub_0000000140B61CE0(unsigned char nArg1, DRLG_LEVEL* pArg2)
                         nLocal8 = 1;
                     else if (!nLocal9)
                     {
-                        Object_140B61CE0_2* pLocal19 = (Object_140B61CE0_2*)DATATBLS_GetLvlPrestTxtRecord(nArg1, nLocal17);
+                        Object_140B3E480* pLocal19 = (Object_140B3E480*)DATATBLS_GetLvlPrestTxtRecord(nArg1, nLocal17);
                         if (pLocal19->n24 == pLocal7->n24 && pLocal19->n28 == pLocal7->n28)
                         {
                             nLocal10 = nLocal13;
@@ -623,10 +469,10 @@ void sub_0000000140B62260(DRLG_LEVEL* pArg1, int nArg2)
     sub_0000000140B836D0((Object_140B836D0*)(&pLocal1->n30));
     sub_0000000140B836D0((Object_140B836D0*)(&pLocal1->n58));
     sub_0000000140B836D0((Object_140B836D0*)(&pLocal1->n80));
-    sub_0000000140B807F0((Object_140B807F0**)(&pLocal1->nB8));
+    sub_0000000140B807F0((Object_140B644C0**)(&pLocal1->nB8));
     for (int nLocal2 = 0; nLocal2 < 6; ++nLocal2)
     {
-        sub_0000000140B807F0((Object_140B807F0**)(&pLocal1->apC0[nLocal2]));
+        sub_0000000140B807F0((Object_140B644C0**)(&pLocal1->apC0[nLocal2]));
     }
     memset(&pLocal1->nF0, 0, 144);
     memset(&pLocal1->n180, 0, 144);
@@ -644,7 +490,7 @@ void sub_0000000140B62260(DRLG_LEVEL* pArg1, int nArg2)
 }
 
 // 0x0000000140B62480
-bool DRLGOUTDOORS_TestGridCellNonLvlLink(Object_140B62480_1* pArg1, int nArg2, int nArg3)
+bool DRLGOUTDOORS_TestGridCellNonLvlLink(Object_140B8C420* pArg1, int nArg2, int nArg3)
 {
     Object_140B62480* pLocal1 = pArg1->p18;
     long long nLocal2 = (long long)GridGetVal((D2DrlgGridStrc*)(&pLocal1->n58), nArg2, nArg3);
@@ -655,14 +501,14 @@ bool DRLGOUTDOORS_TestGridCellNonLvlLink(Object_140B62480_1* pArg1, int nArg2, i
 // 0x0000000140B62500
 bool sub_0000000140B62500(Object_140B62500_1* pArg1, int nArg2, int nArg3)
 {
-    Object_140B62500* pLocal1 = pArg1->p18;
+    Object_140B62500* pLocal1 = ((Object_140B62500 *)pArg1->ptOutdoor);
     long long nLocal2 = (long long)GridGetVal((D2DrlgGridStrc*)(&pLocal1->n58), nArg2, nArg3);
     long long nLocal3 = nLocal2;
     return !(nLocal3 & 0x1B81);
 }
 
 // 0x0000000140B62580
-bool DRLGOUTDOORS_TestOutdoorLevelPreset(unsigned char nArg1, Object_140B62580* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7)
+bool DRLGOUTDOORS_TestOutdoorLevelPreset(unsigned char nArg1, DRLG_LEVEL* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7)
 {
     Object_140B62580_2* pLocal1 = (Object_140B62580_2*)pArg2->p18;
     int nLocal2 = 0;
@@ -676,7 +522,7 @@ bool DRLGOUTDOORS_TestOutdoorLevelPreset(unsigned char nArg1, Object_140B62580* 
     }
     else
     {
-        Object_140B62580_1* pLocal4 = (Object_140B62580_1*)DATATBLS_GetLvlPrestTxtRecord(nArg1, nArg5);
+        Object_140B3E480* pLocal4 = (Object_140B3E480*)DATATBLS_GetLvlPrestTxtRecord(nArg1, nArg5);
 #line 207 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Outdoors.cpp"
         D2_HALT_ASSERT_TEXT(!(pLocal4->n24 % 8), "(pctPresetDef->nSizeTileX % GENERIC_ROOM_SIZE) == 0");
 #line 208 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Outdoors.cpp"
@@ -783,7 +629,7 @@ int DRLGOUTDOORS_SpawnPresetFarAway(unsigned char nArg1, DRLG_LEVEL* pArg2, Obje
         {
             int nLocal15 = (nLocal14 + nLocal6) % nLocal4 + 1;
             int nLocal16 = (nLocal13 + nLocal7) % nLocal5 + 1;
-            if (DRLGOUTDOORS_TestOutdoorLevelPreset(nArg1, (Object_140B62580*)pArg2, nLocal15, nLocal16, nArg4, nArg6, nArg7))
+            if (DRLGOUTDOORS_TestOutdoorLevelPreset(nArg1, pArg2, nLocal15, nLocal16, nArg4, nArg6, nArg7))
             {
                 int nLocal17 = sub_000000014041DF40(nLocal2 + nLocal15 * 8 + 4 - nLocal8);
                 int nLocal18 = sub_000000014041DF40(nLocal3 + nLocal16 * 8 + 4 - nLocal9);
@@ -810,7 +656,7 @@ int DRLGOUTDOORS_SpawnPresetFarAway(unsigned char nArg1, DRLG_LEVEL* pArg2, Obje
 // 0x0000000140B62EC0
 int DRLGOUTDOORS_SpawnOutdoorLevelPreset(unsigned char nArg1, DRLG_LEVEL* pArg2, int nArg3, int nArg4, int nArg5, int nArg6)
 {
-    Object_140B62EC0_1* pLocal1 = (Object_140B62EC0_1*)pArg2->p18;
+    Object_140B3E9D0_1* pLocal1 = (Object_140B3E9D0_1*)pArg2->p18;
     int nLocal2 = pLocal1->nB0 - 2;
     int nLocal3 = pLocal1->nB4 - 2;
     int nLocal4 = nLocal2 * nLocal3;
@@ -842,7 +688,7 @@ int DRLGOUTDOORS_SpawnOutdoorLevelPreset(unsigned char nArg1, DRLG_LEVEL* pArg2,
     {
         int nLocal9 = tLocal6.a10[nLocal5].n00 + 1;
         int nLocal10 = tLocal6.a10[nLocal5].n04 + 1;
-        if (DRLGOUTDOORS_TestOutdoorLevelPreset(nArg1, (Object_140B62580*)(pArg2), nLocal9, nLocal10, nArg3, nArg5, nArg6))
+        if (DRLGOUTDOORS_TestOutdoorLevelPreset(nArg1, (DRLG_LEVEL*)(pArg2), nLocal9, nLocal10, nArg3, nArg5, nArg6))
         {
             DRLGOUTDOORS_SpawnOutdoorLevelPresetEx(nArg1, pArg2, nLocal9, nLocal10, nArg3, nArg4, 0);
             return 1;
@@ -854,12 +700,12 @@ int DRLGOUTDOORS_SpawnOutdoorLevelPreset(unsigned char nArg1, DRLG_LEVEL* pArg2,
 // 0x0000000140B63180
 int DRLGOUTDOORS_SpawnRandomOutdoorDS1(unsigned char nArg1, DRLG_LEVEL* pArg2, int nArg3, int nArg4)
 {
-    Object_140B63180* pLocal1 = (Object_140B63180*)DATATBLS_GetLvlPrestTxtRecord(nArg1, nArg3);
+    Object_140B3E480* pLocal1 = (Object_140B3E480*)DATATBLS_GetLvlPrestTxtRecord(nArg1, nArg3);
 #line 494 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Outdoors.cpp"
     D2_HALT_ASSERT_TEXT(pLocal1->n24 == 8, "pctPresetDef->nSizeTileX == 8");
 #line 495 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Outdoors.cpp"
     D2_HALT_ASSERT_TEXT(pLocal1->n28 == 8, "pctPresetDef->nSizeTileY == 8");
-    Object_140B63180_2* pLocal2 = (Object_140B63180_2*)pArg2->p18;
+    Object_140B3E9D0_1* pLocal2 = (Object_140B3E9D0_1*)pArg2->p18;
     int nLocal3 = pLocal2->nB0 - 2;
     int nLocal4 = pLocal2->nB4 - 2;
     int nLocal5 = nLocal3 * nLocal4;
@@ -899,7 +745,7 @@ int DRLGOUTDOORS_SpawnRandomOutdoorDS1(unsigned char nArg1, DRLG_LEVEL* pArg2, i
             {
                 int nLocal14 = nLocal11 + (char)((unsigned char*)g_0000000145CFB008)[nLocal13];
                 int nLocal15 = nLocal12 + (char)g_0000000145CFB018[nLocal13];
-                if (DRLGOUTDOORS_TestOutdoorLevelPreset(nArg1, (Object_140B62580*)(pArg2), nLocal14, nLocal15, nArg3, 0, 15))
+                if (DRLGOUTDOORS_TestOutdoorLevelPreset(nArg1, (DRLG_LEVEL*)(pArg2), nLocal14, nLocal15, nArg3, 0, 15))
                 {
                     DRLGOUTDOORS_SpawnOutdoorLevelPresetEx(nArg1, pArg2, nLocal14, nLocal15, nArg3, nArg4, 0);
                     return 1;
@@ -913,12 +759,12 @@ int DRLGOUTDOORS_SpawnRandomOutdoorDS1(unsigned char nArg1, DRLG_LEVEL* pArg2, i
 // 0x0000000140B63600
 void DRLGOUTDOORS_SpawnAct12Waypoint(unsigned char nVersion, D2DrlgLevelStrc* ptLevel)
 {
-    int nLevelId = ((D2DrlgLevelStrc_in63600*)ptLevel)->nLevelId;
-    D2DrlgOutdoorStrc* ptOutdoor = ((D2DrlgLevelStrc_in63600*)ptLevel)->ptOutdoor;
+    int nLevelId = ((Object_140B62500_1*)ptLevel)->nLevelId;
+    D2DrlgOutdoorStrc* ptOutdoor = ((D2DrlgOutdoorStrc *)((Object_140B62500_1*)ptLevel)->ptOutdoor);
     int ii = 0;
     if (nLevelId == 3)
     {
-        int* anVis = ((int*)sub_0000000140A2A820(nVersion, ((D2DrlgLevelStrc_in63600*)ptLevel)->ptDrlg, nLevelId));
+        int* anVis = ((int*)sub_0000000140A2A820(nVersion, ((Object_140B62500_1*)ptLevel)->ptDrlg, nLevelId));
         for (ii = 0; ii < 8; ++ii)
         {
             if (anVis[ii] == 2)
@@ -971,8 +817,8 @@ void DRLGOUTDOORS_SpawnAct12Waypoint(unsigned char nVersion, D2DrlgLevelStrc* pt
     }
     for (ii = 0; ii < nSizeP; ++ii)
     {
-        int nFirst = sub_0000000140491100(&((D2DrlgLevelStrc_in63600*)ptLevel)->tSeed, nSizeP);
-        int nSecond = sub_0000000140491100(&((D2DrlgLevelStrc_in63600*)ptLevel)->tSeed, nSizeP);
+        int nFirst = sub_0000000140491100(&((Object_140B62500_1*)ptLevel)->tSeed, nSizeP);
+        int nSecond = sub_0000000140491100(&((Object_140B62500_1*)ptLevel)->tSeed, nSizeP);
         D2GridPointStrc tPoint = atPoints[nFirst];
         atPoints[nFirst] = atPoints[nSecond];
         atPoints[nSecond] = tPoint;
@@ -981,7 +827,7 @@ void DRLGOUTDOORS_SpawnAct12Waypoint(unsigned char nVersion, D2DrlgLevelStrc* pt
     {
         int nX = atPoints[ii].nX + 1;
         int nY = atPoints[ii].nY + 1;
-        if (sub_0000000140B62500((Object_140B62500_1*)((D2DrlgLevelStrc_in63600*)ptLevel), nX, nY))
+        if (sub_0000000140B62500((Object_140B62500_1*)((Object_140B62500_1*)ptLevel), nX, nY))
         {
             ((void(*)(D2DrlgGridStrc*, int, int, int, int))sub_0000000140B815D0)(&ptOutdoor->tFlagGrid, nX, nY, 0x10000, 0);
             ((void(*)(D2DrlgGridStrc*, int, int, int, int))sub_0000000140B815D0)(&ptOutdoor->tCellGrid, nX, nY, 0x800, 0);
@@ -993,10 +839,10 @@ void DRLGOUTDOORS_SpawnAct12Waypoint(unsigned char nVersion, D2DrlgLevelStrc* pt
 }
 
 // 0x0000000140B63BC0
-void DRLGOUTDOORS_SpawnAct12Shrines(Object_140B63BC0* pArg1, int nArg2)
+void DRLGOUTDOORS_SpawnAct12Shrines(DRLG_LEVEL* pArg1, int nArg2)
 {
     Object_140B63BC0_1* pLocal1 = (Object_140B63BC0_1*)pArg1->p18;
-    int nLocal2 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->n1E4), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Outdoors.cpp"), 718));
+    int nLocal2 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Outdoors.cpp"), 718));
     int nLocal3 = pLocal1->nB0 - 2;
     int nLocal4 = pLocal1->nB4 - 2;
     int nLocal5 = nLocal3 * nLocal4;
@@ -1017,8 +863,8 @@ void DRLGOUTDOORS_SpawnAct12Shrines(Object_140B63BC0* pArg1, int nArg2)
     nLocal6 = 0;
     for (; nLocal6 < nLocal5; ++nLocal6)
     {
-        int nLocal8 = sub_0000000140491100(&pArg1->n1E4, nLocal5);
-        int nLocal9 = sub_0000000140491100(&pArg1->n1E4, nLocal5);
+        int nLocal8 = sub_0000000140491100(&pArg1->tSeed, nLocal5);
+        int nLocal9 = sub_0000000140491100(&pArg1->tSeed, nLocal5);
         tLocal7.n00 = ((long long*)((char*)&tLocal7 + 8))[nLocal8];
         *(Object_140B63BC0_4*)&((long long*)((char*)&tLocal7 + 8))[nLocal8] = *(Object_140B63BC0_4*)&((long long*)((char*)&tLocal7 + 8))[nLocal9];
         ((long long*)((char*)&tLocal7 + 8))[nLocal9] = tLocal7.n00;
@@ -1114,7 +960,7 @@ int sub_0000000140B63F70(unsigned char nArg1, DRLG_LEVEL* pArg2, Object_140B63F7
     Object_140B63F70_3* pLocal5 = (Object_140B63F70_3*)pLocal1->p338;
     while (pLocal5)
     {
-        if (nLocal2 == pLocal5->n08 && sub_0000000140A2B880((Object_140A2B880*)(pLocal5->p18), nLocal3, nLocal4))
+        if (nLocal2 == pLocal5->n08 && sub_0000000140A2B880((DrlgCoords*)(pLocal5->p18), nLocal3, nLocal4))
         {
             break;
         }
@@ -1132,11 +978,11 @@ int sub_0000000140B63F70(unsigned char nArg1, DRLG_LEVEL* pArg2, Object_140B63F7
 }
 
 // 0x0000000140B64150
-int DRLGOUTDOORS_GetPresetIndexFromGridCell(Object_140B64150* pArg1, int nArg2, int nArg3)
+int DRLGOUTDOORS_GetPresetIndexFromGridCell(DRLG_LEVEL* pArg1, int nArg2, int nArg3)
 {
 #line 124 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Outdoors.cpp"
-    D2_HALT_ASSERT_TEXT(pArg1->n00 == 3, "ptDrlgLevel->eDrlgType == DRLG_TYPE_OUTDOOR");
-    Object_140B64150_1* pLocal1 = pArg1->p18;
+    D2_HALT_ASSERT_TEXT(pArg1->eDrlgType == 3, "ptDrlgLevel->eDrlgType == DRLG_TYPE_OUTDOOR");
+    Object_140B64150_1* pLocal1 = ((Object_140B64150_1 *)pArg1->p18);
     long long nLocal2 = (long long)GridGetVal((D2DrlgGridStrc*)(&pLocal1->n58), nArg2, nArg3);
     if (!(nLocal2 & 0x200))
         return 0;
@@ -1149,9 +995,9 @@ int DRLGOUTDOORS_GetPresetIndexFromGridCell(Object_140B64150* pArg1, int nArg2, 
 void sub_0000000140B64240(unsigned char nArg1, DRLG_LEVEL* pArg2, int nArg3, int nArg4)
 {
     Object_140B64240* pLocal1 = (*(Object_140B64240 **)&pArg2->p18);
-    Object_140B64240_2 tLocal2;
+    Object_140B75EF0 tLocal2;
     memset(&tLocal2, 0, 104);
-    tLocal2.p00 = pArg2;
+    (*(DRLG_LEVEL **)&tLocal2.p00) = pArg2;
     tLocal2.p08 = &pLocal1->nA8;
     tLocal2.p10 = &pLocal1->n08;
     tLocal2.p18 = &pLocal1->n58;
@@ -1170,7 +1016,7 @@ void sub_0000000140B64240(unsigned char nArg1, DRLG_LEVEL* pArg2, int nArg3, int
 static int sub_0000000140B64340(unsigned char nArg1, DRLG_LEVEL* pArg2, int nArg3)
 {
     Object_140B64340* pLocal1 = (*(Object_140B64340 **)&pArg2->p1F0);
-    Object_140B64340_2* pLocal2 = nullptr;
+    Object_140B3E480* pLocal2 = nullptr;
     while (pLocal1)
     {
         if (pLocal1->n00 == nArg3)
@@ -1179,7 +1025,7 @@ static int sub_0000000140B64340(unsigned char nArg1, DRLG_LEVEL* pArg2, int nArg
     }
     if (!pLocal1)
     {
-        pLocal2 = (Object_140B64340_2*)DATATBLS_GetLvlPrestTxtRecord(nArg1, nArg3);
+        pLocal2 = (Object_140B3E480*)DATATBLS_GetLvlPrestTxtRecord(nArg1, nArg3);
         pLocal1 = (Object_140B64340*)sub_0000000140B60B70(sub_0000000141A00380());
 #line 291 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Outdoors.cpp"
         D2_HALT_ASSERT_TEXT(pLocal2->n3C, "ptPresetDef->nFiles");
@@ -1227,7 +1073,7 @@ static void sub_0000000140B64610(unsigned char nArg1, DRLG_LEVEL* ptDrlgLevel)
 {
 #line 823 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Outdoors.cpp"
     D2_HALT_ASSERT(ptDrlgLevel);
-    Object_140B64610_1* pLocal1 = (Object_140B64610_1*)ptDrlgLevel->p18;
+    Object_140B3E9D0_1* pLocal1 = (Object_140B3E9D0_1*)ptDrlgLevel->p18;
     Object_140B64610_2* pLocal2 = (Object_140B64610_2*)(&ptDrlgLevel->tCoords);
     Object_140B64610_3* pLocal3 = (Object_140B64610_3*)(&pLocal1->nA8);
     int nLocal4 = 0;
@@ -1307,12 +1153,12 @@ static void sub_0000000140B64610(unsigned char nArg1, DRLG_LEVEL* ptDrlgLevel)
                 {
                     continue;
                 }
-                Object_140B64610_4 tLocal17;
-                tLocal17.n00 = nLocal7;
-                tLocal17.n04 = nLocal5;
-                tLocal17.n08 = 0;
-                tLocal17.n0C = 0;
-                void* pLocal18 = sub_0000000140B3D720(nArg1, ptDrlgLevel, nLocal16, (Object_140B3D720_3*)(&tLocal17), &ptDrlgLevel->tSeed);
+                DrlgCoords tLocal17;
+                tLocal17.nBackCornerTileX = nLocal7;
+                tLocal17.nBackCornerTileY = nLocal5;
+                tLocal17.nSizeTileX = 0;
+                tLocal17.nSizeTileY = 0;
+                void* pLocal18 = sub_0000000140B3D720(nArg1, ptDrlgLevel, nLocal16, (DrlgCoords*)(&tLocal17), &ptDrlgLevel->tSeed);
                 int nLocal19 = (int)((unsigned long long)((long long)pLocal14 & 0xF0000) >> 16);
                 sub_0000000140B3E390((Object_140B3E390*)pLocal18, nLocal19);
                 sub_0000000140B3DA00(nArg1, ptDrlgLevel, pLocal18, pLocal12, 0);

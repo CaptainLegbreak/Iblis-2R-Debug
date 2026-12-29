@@ -9,40 +9,25 @@
 
 struct D2InventoryStrc;
 struct Object_140A70680;
-struct Object_140D866F0;
+struct D2GameStrc;
 struct Object_140D867D0;
-struct Object_140D867D0_1;
-struct Object_140D867D0_2;
-struct Object_140D867D0_3;
+struct Object_140D87870;
+struct Object_140D86CF0;
 struct Object_140D86930;
 struct Object_140D86930_1;
 struct Object_140D86A10;
-struct Object_140D86A10_2;
-struct Object_140D86B00;
+struct D2PartyStrc;
 struct Object_140D86B00_1;
-struct Object_140D86CF0;
-struct Object_140D86CF0_1;
-struct Object_140D86EC0;
 struct Object_140D86EC0_1;
 struct Object_140D86F80;
-struct Object_140D86FF0;
 struct Object_140D86FF0_1;
-struct Object_140D87110;
 struct Object_140D87110_1;
-struct Object_140D872D0;
 struct Object_140D872D0_1;
-struct Object_140D87550;
 struct Object_140D87550_1;
-struct Object_140D87620;
 struct Object_140D87620_1;
 struct Object_140D87620_2;
-struct Object_140D877A0;
 struct Object_140D877A0_2;
-struct Object_140D87870;
-struct Object_140D87870_1;
-struct Object_140D87990;
 struct Object_140D87990_2;
-struct Object_140D87A40;
 struct Object_140D87A40_1;
 struct Object_140D87AD0;
 struct Object_140D87B40;
@@ -51,31 +36,31 @@ struct Object_140D87B90_1;
 
 
 typedef void (*Fn_140D87110)(void*, void*, void*);
-struct Object_140D866F0
+struct Object_140D86A10
 {
-    char _unk0x00[0x5670];
-    short* hParty;                          // 0x5670
+    unsigned short n00;                     // 0x00
+    Object_140D87870* p08;                  // 0x08
+};
+struct D2PartyStrc
+{
+    char _unk0x00[0x8];
+    void* p08;                              // 0x08
+};
+struct Object_140D86CF0
+{
+    int n00;                                // 0x00
+    Object_140D86CF0* p08;                  // 0x08
+};
+struct Object_140D87870
+{
+    unsigned short n00;                     // 0x00
+    Object_140D86CF0* p08;                  // 0x08
+    Object_140D87870* p10;                  // 0x10
 };
 struct Object_140D867D0
 {
     char _unk0x00[0x8];
-    Object_140D867D0_1* p08;                // 0x08
-};
-struct Object_140D867D0_1
-{
-    char _unk0x00[0x8];
-    Object_140D867D0_2* p08;                // 0x08
-    Object_140D867D0_1* p10;                // 0x10
-};
-struct Object_140D867D0_2
-{
-    char _unk0x00[0x8];
-    Object_140D867D0_2* p08;                // 0x08
-};
-struct Object_140D867D0_3
-{
-    char _unk0x00[0x5670];
-    Object_140D867D0* p5670;                // 0x5670
+    Object_140D87870* p08;                // 0x08
 };
 struct Object_140D86930
 {
@@ -88,43 +73,11 @@ struct Object_140D86930_1
     char _unk0x02[0xE];
     Object_140D86930_1* p10;                // 0x10
 };
-struct Object_140D86A10
-{
-    char _unk0x00[0x8];
-    Object_140D86A10_2* p08;                // 0x08
-};
-struct Object_140D86A10_2
-{
-    unsigned short n00;                     // 0x00
-    char _unk0x02[0xE];
-    Object_140D86A10_2* p10;                // 0x10
-};
-struct Object_140D86B00
-{
-    char _unk0x00[0x8];
-    Object_140D86B00_1* p08;                // 0x08
-};
 struct Object_140D86B00_1
 {
     int n00;                                // 0x00
     char _unk0x04[0x4];
     Object_140D86B00_1* p08;                // 0x08
-};
-struct Object_140D86CF0
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x4];
-    Object_140D86CF0* p08;                  // 0x08
-};
-struct Object_140D86CF0_1
-{
-    char _unk0x00[0x8];
-    Object_140D86CF0* p08;                  // 0x08
-};
-struct Object_140D86EC0
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
 };
 struct Object_140D86EC0_1
 {
@@ -137,21 +90,11 @@ struct Object_140D86F80
     int _unk0x04;
     void* _unk0x08[1];
 };
-struct Object_140D86FF0
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
-};
 struct Object_140D86FF0_1
 {
     int n00;                            // 0x00
     char _unk0x04[0x4];
     void* p08;                          // 0x08
-};
-struct Object_140D87110
-{
-    char _unk0x00[0x8];
-    Object_140D87110_1* p08;                // 0x08
 };
 struct Object_140D87110_1
 {
@@ -159,32 +102,17 @@ struct Object_140D87110_1
     char _unk0x04[0x4];
     Object_140D87110_1* p08;                // 0x08
 };
-struct Object_140D872D0
-{
-    char _unk0x00[0x8];
-    Object_140D872D0_1* p08;                // 0x08
-};
 struct Object_140D872D0_1
 {
     int n00;                                // 0x00
     char _unk0x04[0x4];
     Object_140D872D0_1* p08;                // 0x08
 };
-struct Object_140D87550
-{
-    char _unk0x00[0x8];
-    Object_140D87550_1* p08;                // 0x08
-};
 struct Object_140D87550_1
 {
     int n00;                                // 0x00
     char _unk0x04[0x4];
     Object_140D87550_1* p08;                // 0x08
-};
-struct Object_140D87620
-{
-    char _unk0x00[0x8];
-    Object_140D87620_2* p08;                // 0x08
 };
 struct Object_140D87620_1
 {
@@ -199,44 +127,17 @@ struct Object_140D87620_2
     Object_140D87620_1* p08;                // 0x08
     Object_140D87620_2* p10;                // 0x10
 };
-struct Object_140D877A0
-{
-    unsigned short n00;                     // 0x00
-    char _unk0x02[0x6];
-    Object_140D877A0_2* p08;                // 0x08
-};
 struct Object_140D877A0_2
 {
     unsigned short n00;                     // 0x00
     char _unk0x02[0xE];
     Object_140D877A0_2* p10;                // 0x10
 };
-struct Object_140D87870
-{
-    char _unk0x00[0x8];
-    Object_140D87870_1* p08;                // 0x08
-};
-struct Object_140D87870_1
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x4];
-    Object_140D87870_1* p08;                // 0x08
-};
-struct Object_140D87990
-{
-    char _unk0x00[0x8];
-    Object_140D87990_2* p08;                // 0x08
-};
 struct Object_140D87990_2
 {
     unsigned short n00;                     // 0x00
     char _unk0x02[0xE];
     Object_140D87990_2* p10;                // 0x10
-};
-struct Object_140D87A40
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
 };
 struct Object_140D87A40_1
 {
@@ -262,21 +163,20 @@ struct Object_140D87B90_1
 };
 
 
-
 void PARTY_IteratePartyMembersInSameLevel(D2GameStrc* pArg1, UNIT* pArg2, Fn_140D87110 pArg3, void* pArg4);   // 0x0000000140D87110
 // iblis: differs the caller's types
 
 static int sub_0000000140D877A0(D2GameStrc* pArg1);
 static void sub_0000000140D87870(D2GameStrc* pArg1, Object_140D87870* ptParty);
 static void* PARTY_FindParty(D2GameStrc* pArg1, unsigned short nArg2);
-static int sub_0000000140D87A40(Object_140D87A40* ptParty, int nArg2);
+static int sub_0000000140D87A40(D2PartyStrc* ptParty, int nArg2);
 static void sub_0000000140D87AD0(void* pArg1, void* pArg2, void* pArg3);
 static void sub_0000000140D87B40(void* pArg1, void* pArg2, void* pArg3);
 static void sub_0000000140D87B90(void* pArg1, int nArg2, Object_140D87B90_1* pArg3, Object_140D87B90* pArg4);
 
 
 // 0x0000000140D866F0
-void GAME_InitParty(Object_140D866F0* ptGame)
+void GAME_InitParty(D2GameStrc* ptGame)
 {
     short* ptSystem = nullptr;
 #line 25 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
@@ -287,22 +187,22 @@ void GAME_InitParty(Object_140D866F0* ptGame)
 #line 28 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
     BC_ASSERT(ptSystem);
     *ptSystem = 3;
-    ptGame->hParty = ptSystem;
+    (*(short **)&ptGame->hParty) = ptSystem;
 }
 
 // 0x0000000140D867D0
-void PARTY_FreePartyControl(Object_140D867D0_3* ptGame)
+void PARTY_FreePartyControl(D2GameStrc* ptGame)
 {
     Object_140D867D0* pLocal1 = nullptr;
-    Object_140D867D0_1* pLocal2 = nullptr;
-    Object_140D867D0_1* pLocal3 = nullptr;
-    Object_140D867D0_2* pLocal4 = nullptr;
-    Object_140D867D0_2* pLocal5 = nullptr;
+    Object_140D87870* pLocal2 = nullptr;
+    Object_140D87870* pLocal3 = nullptr;
+    Object_140D86CF0* pLocal4 = nullptr;
+    Object_140D86CF0* pLocal5 = nullptr;
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
     BC_ASSERT(ptGame);
-    if (!ptGame->p5670)
+    if (!((Object_140D867D0 *)ptGame->hParty))
         return;
-    pLocal1 = ptGame->p5670;
+    pLocal1 = ((Object_140D867D0 *)ptGame->hParty);
     pLocal2 = pLocal1->p08;
     while (pLocal2)
     {
@@ -321,7 +221,7 @@ void PARTY_FreePartyControl(Object_140D867D0_3* ptGame)
     }
     void* pLocal8 = sub_0000000141A00380();
     sub_0000000140D882D0(pLocal8, pLocal1);
-    ptGame->p5670 = nullptr;
+    (*(Object_140D867D0 **)&ptGame->hParty) = nullptr;
 }
 
 // 0x0000000140D86930
@@ -344,8 +244,8 @@ unsigned short PARTY_CreateParty(D2GameStrc* pArg1)
 void PARTY_RemoveParty(D2GameStrc* pArg1, unsigned short nArg2)
 {
     Object_140D86A10* ptSystem = (*(Object_140D86A10**)&pArg1->hParty);
-    Object_140D86A10_2* pLocal1 = nullptr;
-    Object_140D86A10_2* pLocal2 = nullptr;
+    Object_140D87870* pLocal1 = nullptr;
+    Object_140D87870* pLocal2 = nullptr;
 #line 177 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
     BC_ASSERT(ptSystem);
     pLocal1 = ptSystem->p08;
@@ -357,7 +257,7 @@ void PARTY_RemoveParty(D2GameStrc* pArg1, unsigned short nArg2)
                 pLocal2->p10 = pLocal1->p10;
             else
                 ptSystem->p08 = pLocal1->p10;
-            sub_0000000140D87870(pArg1, (Object_140D87870*)pLocal1);
+            sub_0000000140D87870(pArg1, pLocal1);
             break;
         }
         pLocal2 = pLocal1;
@@ -369,7 +269,7 @@ void PARTY_RemoveParty(D2GameStrc* pArg1, unsigned short nArg2)
 int PARTY_AddPlayerToParty(D2GameStrc* pArg1, unsigned short nArg2, UNIT* hPlayer)
 {
     void* pLocal1 = nullptr;
-    Object_140D86B00* ptParty = (Object_140D86B00*)PARTY_FindParty(pArg1, nArg2);
+    D2PartyStrc* ptParty = (D2PartyStrc*)PARTY_FindParty(pArg1, nArg2);
     Object_140D86B00_1* ptNode = nullptr;
     int nLocal2 = UnitGetIdEx(hPlayer, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp", 247);
     if (!ptParty || UnitGetType(hPlayer))
@@ -380,14 +280,14 @@ int PARTY_AddPlayerToParty(D2GameStrc* pArg1, unsigned short nArg2, UNIT* hPlaye
         BC_ASSERT(UnitGetType(hPlayer) == UNIT_PLAYER);
         return 0;
     }
-    if (sub_0000000140D87A40((Object_140D87A40*)ptParty, nLocal2))
+    if (sub_0000000140D87A40(ptParty, nLocal2))
         return 1;
     ptNode = (Object_140D86B00_1*)sub_0000000140D883B0(sub_0000000141A00380());
 #line 262 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
     BC_ASSERT(ptNode);
     ptNode->n00 = nLocal2;
-    ptNode->p08 = ptParty->p08;
-    ptParty->p08 = ptNode;
+    ptNode->p08 = ((Object_140D86B00_1 *)ptParty->p08);
+    (*(Object_140D86B00_1 **)&ptParty->p08) = ptNode;
     SCMD_BroadcastPlayerParty(pArg1, hPlayer);
     ptNode = ptNode->p08;
     while (ptNode)
@@ -408,7 +308,7 @@ void PARTY_LeaveParty(D2GameStrc* pArg1, UNIT* hPlayer)
 {
     Object_140D86CF0* pLocal1 = nullptr;
     Object_140D86CF0* pLocal2 = nullptr;
-    Object_140D86CF0_1* ptParty = nullptr;
+    D2PartyStrc* ptParty = nullptr;
     int nLocal3 = UnitGetIdEx(hPlayer, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp", 297);
     unsigned short nLocal4 = 0xFFFF;
 #line 300 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
@@ -416,10 +316,10 @@ void PARTY_LeaveParty(D2GameStrc* pArg1, UNIT* hPlayer)
     nLocal4 = PARTY_GetPartyIdForUnitOwner(pArg1, hPlayer);
     if (nLocal4 == 0xFFFF)
         return;
-    ptParty = (Object_140D86CF0_1*)PARTY_FindParty(pArg1, nLocal4);
+    ptParty = (D2PartyStrc*)PARTY_FindParty(pArg1, nLocal4);
 #line 308 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
     BC_ASSERT(ptParty);
-    pLocal1 = ptParty->p08;
+    pLocal1 = ((Object_140D86CF0 *)ptParty->p08);
     while (pLocal1)
     {
         if (pLocal1->n00 == nLocal3)
@@ -427,7 +327,7 @@ void PARTY_LeaveParty(D2GameStrc* pArg1, UNIT* hPlayer)
             if (pLocal2)
                 pLocal2->p08 = pLocal1->p08;
             else
-                ptParty->p08 = pLocal1->p08;
+                (*(Object_140D86CF0 **)&ptParty->p08) = pLocal1->p08;
             sub_0000000140F24710(pArg1, hPlayer);
             SCMD_SendPlayerRelationshipCallback(hPlayer, hPlayer);
             void* pLocal5 = sub_0000000141A00380();
@@ -447,7 +347,7 @@ void PARTY_LeaveParty(D2GameStrc* pArg1, UNIT* hPlayer)
 // 0x0000000140D86EC0
 int PARTY_GetPartyMemberCount(void* pArg1, unsigned short nArg2)
 {
-    Object_140D86EC0* pLocal1 = (Object_140D86EC0*)PARTY_FindParty((D2GameStrc*)pArg1, nArg2);
+    D2PartyStrc* pLocal1 = (D2PartyStrc*)PARTY_FindParty((D2GameStrc*)pArg1, nArg2);
     int nLocal2 = 0;
     if (!pLocal1)
     {
@@ -489,7 +389,7 @@ int PARTY_AddLivingMemberLevelCallback(void* pArg1, void* pArg2)
 // 0x0000000140D86FF0
 void PARTY_IteratePartyMembers(void* pArg1, unsigned short wPartyId, void* pArg3, void* pArg4)
 {
-    Object_140D86FF0* pLocal1 = (Object_140D86FF0*)PARTY_FindParty((D2GameStrc*)pArg1, wPartyId);
+    D2PartyStrc* pLocal1 = (D2PartyStrc*)PARTY_FindParty((D2GameStrc*)pArg1, wPartyId);
     if (!pLocal1)
     {
         return;
@@ -530,10 +430,10 @@ void PARTY_IteratePartyMembersInSameLevel(D2GameStrc* pArg1, UNIT* pArg2, Fn_140
         pArg3(pArg1, pArg2, pArg4);
         return;
     }
-    Object_140D87110* pLocal4 = (Object_140D87110*)PARTY_FindParty(pArg1, nLocal3);
+    D2PartyStrc* pLocal4 = (D2PartyStrc*)PARTY_FindParty(pArg1, nLocal3);
     if (!pLocal4)
         return;
-    Object_140D87110_1* pLocal5 = pLocal4->p08;
+    Object_140D87110_1* pLocal5 = ((Object_140D87110_1 *)pLocal4->p08);
     while (pLocal5)
     {
         UNIT* hUnit = (UNIT*)SUNIT_GetServerUnit(pArg1, 0, pLocal5->n00);
@@ -564,7 +464,7 @@ int sub_0000000140D872D0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
         return nLocal2;
     }
     unsigned short nLocal4 = sub_0000000140C9E490(pArg2);
-    Object_140D872D0* pLocal5 = (Object_140D872D0*)PARTY_FindParty(pArg1, nLocal4);
+    D2PartyStrc* pLocal5 = (D2PartyStrc*)PARTY_FindParty(pArg1, nLocal4);
     if (!pLocal5)
     {
         nLocal3 = 0;
@@ -575,7 +475,7 @@ int sub_0000000140D872D0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
     }
     int nLocal6 = nArg3 / nLocal1;
     int nLocal7 = RoomGetLevelID(UnitGetRoom(pArg2));
-    Object_140D872D0_1* pLocal8 = pLocal5->p08;
+    Object_140D872D0_1* pLocal8 = ((Object_140D872D0_1 *)pLocal5->p08);
     while (pLocal8)
     {
         UNIT* pLocal9 = (UNIT*)SUNIT_GetServerUnit(pArg1, 0, pLocal8->n00);
@@ -608,10 +508,10 @@ void PARTY_SynchronizeWithClient(D2GameStrc* pArg1, UNIT* pArg2)
     unsigned short nLocal2 = sub_0000000140C9E490(pArg2);
     if (nLocal2 == 0xFFFF)
         return;
-    Object_140D87550* pLocal3 = (Object_140D87550*)PARTY_FindParty(pArg1, nLocal2);
+    D2PartyStrc* pLocal3 = (D2PartyStrc*)PARTY_FindParty(pArg1, nLocal2);
     if (!pLocal3)
         return;
-    Object_140D87550_1* pLocal4 = pLocal3->p08;
+    Object_140D87550_1* pLocal4 = ((Object_140D87550_1 *)pLocal3->p08);
     while (pLocal4)
     {
         UNIT* pLocal5 = SUNIT_GetServerUnit(pArg1, 0, pLocal4->n00);
@@ -624,7 +524,7 @@ void PARTY_SynchronizeWithClient(D2GameStrc* pArg1, UNIT* pArg2)
 // 0x0000000140D87620
 unsigned short PARTY_GetPartyIdForUnitOwner(D2GameStrc* ptGame, UNIT* hPlayer)
 {
-    Object_140D87620* pLocal1 = nullptr;
+    Object_140D86A10* pLocal1 = nullptr;
     D2InventoryStrc* pLocal2 = nullptr;
     Object_140D87620_1* pLocal3 = nullptr;
     Object_140D87620_2* pLocal4 = nullptr;
@@ -636,10 +536,10 @@ unsigned short PARTY_GetPartyIdForUnitOwner(D2GameStrc* ptGame, UNIT* hPlayer)
     BC_ASSERT(UnitGetType(hPlayer) == UNIT_PLAYER);
 #line 639 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
     BC_ASSERT(ptGame);
-    pLocal1 = (*(Object_140D87620**)&ptGame->hParty);
+    pLocal1 = (*(Object_140D86A10**)&ptGame->hParty);
     if (!pLocal1)
         return 0xFFFF;
-    pLocal4 = pLocal1->p08;
+    pLocal4 = ((Object_140D87620_2 *)pLocal1->p08);
     while (pLocal4)
     {
         pLocal3 = pLocal4->p08;
@@ -657,14 +557,14 @@ unsigned short PARTY_GetPartyIdForUnitOwner(D2GameStrc* ptGame, UNIT* hPlayer)
 // 0x0000000140D877A0
 static int sub_0000000140D877A0(D2GameStrc* pArg1)
 {
-    Object_140D877A0* pLocal1 = (*(Object_140D877A0**)&pArg1->hParty);
+    Object_140D86A10* pLocal1 = (*(Object_140D86A10**)&pArg1->hParty);
     unsigned short nLocal2 = pLocal1->n00;
     if (nLocal2 < 3)
         nLocal2 = 3;
     int nLocal3;
     do
     {
-        Object_140D877A0_2* pLocal4 = pLocal1->p08;
+        Object_140D877A0_2* pLocal4 = ((Object_140D877A0_2 *)pLocal1->p08);
         nLocal3 = 0;
         while (pLocal4)
         {
@@ -688,7 +588,7 @@ static void sub_0000000140D87870(D2GameStrc* pArg1, Object_140D87870* ptParty)
 {
 #line 146 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
     BC_ASSERT(ptParty);
-    Object_140D87870_1* pLocal1 = ptParty->p08;
+    Object_140D86CF0* pLocal1 = ptParty->p08;
     while (pLocal1)
     {
         UNIT* hUnit = (UNIT*)SUNIT_GetServerUnit(pArg1, 0, pLocal1->n00);
@@ -699,7 +599,7 @@ static void sub_0000000140D87870(D2GameStrc* pArg1, Object_140D87870* ptParty)
             sub_0000000140F24710(pArg1, hUnit);
             SCMD_SendPlayerRelationshipCallback(hUnit, hUnit);
         }
-        Object_140D87870_1* pLocal2 = pLocal1->p08;
+        Object_140D86CF0* pLocal2 = pLocal1->p08;
         void* pLocal3 = sub_0000000141A00380();
         sub_0000000140D88240(pLocal3, pLocal1);
         pLocal1 = pLocal2;
@@ -711,11 +611,11 @@ static void sub_0000000140D87870(D2GameStrc* pArg1, Object_140D87870* ptParty)
 // 0x0000000140D87990
 static void* PARTY_FindParty(D2GameStrc* pArg1, unsigned short nArg2)
 {
-    Object_140D87990* ptSystem = (*(Object_140D87990**)&pArg1->hParty);
+    Object_140D86A10* ptSystem = (*(Object_140D86A10**)&pArg1->hParty);
     Object_140D87990_2* pLocal1 = nullptr;
 #line 207 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
     BC_ASSERT(ptSystem);
-    pLocal1 = ptSystem->p08;
+    pLocal1 = ((Object_140D87990_2 *)ptSystem->p08);
     while (pLocal1)
     {
         if (pLocal1->n00 == nArg2)
@@ -726,7 +626,7 @@ static void* PARTY_FindParty(D2GameStrc* pArg1, unsigned short nArg2)
 }
 
 // 0x0000000140D87A40
-static int sub_0000000140D87A40(Object_140D87A40* ptParty, int nArg2)
+static int sub_0000000140D87A40(D2PartyStrc* ptParty, int nArg2)
 {
 #line 226 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
     BC_ASSERT(ptParty);

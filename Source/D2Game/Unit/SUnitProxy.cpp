@@ -10,6 +10,7 @@
 #include "D2R/Records.h"
 #include "bc/assert.h"
 #include "D2Game/UnitPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct D2ItemsTable;
@@ -22,28 +23,23 @@ struct Frame_140D7E550_2;
 struct Object_140387770;
 struct Object_14095E090_1;
 struct Object_140A3EBC0;
-struct Object_140C9BA40;
-struct Object_140D7DFD0;
+struct D2GameStrc;
 struct Object_140D7DFD0_1;
-struct Object_140D7DFD0_2;
+struct Object_140D7F750;
 struct Object_140D7DFD0_3;
 struct Object_140D7E210;
 struct Object_140D7E210_1;
-struct Object_140D7E210_2;
 struct Object_140D7E2E0;
 struct Object_140D7E850;
 struct Object_140D7E850_1;
 struct Object_140D7E8D0;
 struct Object_140D7E8D0_1;
 struct Object_140D7E8D0_2;
-struct Object_140D7EA20_1;
 struct Object_140D7EA20_2;
 struct Object_140D7EB40;
 struct Object_140D7EB40_1;
-struct Object_140D7EB40_2;
 struct Object_140D7EC30;
 struct Object_140D7F0C0_1;
-struct Object_140D7F0C0_2;
 struct Object_140D7F0C0_4;
 struct Object_140D7F0C0_5;
 struct Object_140D7F0C0_6;
@@ -52,10 +48,8 @@ struct Object_140D7F4E0;
 struct Object_140D7F4E0_1;
 struct Object_140D7F660;
 struct Object_140D7F660_1;
-struct Object_140D7F750;
 struct Object_140D7FAE0;
 struct Object_140D7FAE0_1;
-struct Object_140DF8EE0;
 
 enum class Byte : unsigned char {};
 enum
@@ -95,14 +89,12 @@ struct Frame_140D7E550_2
     int nLocal3;
     void* pLocal1;
 };
-struct Object_140D7DFD0
+struct Object_140D7EB40_1
 {
-    char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
-    char _unk0x107[0x3739];
-    unsigned char n3840;                // 0x3840
-    char _unk0x3841[0x1E17];
-    unsigned char n5658;                // 0x5658
+    void* p00;                              // 0x00
+    Object_140D7F0C0_1* p08;                // 0x08
+    Object_140D7F0C0_5* p10;                // 0x10
+    Object_140D7F0C0_6* p18;                // 0x18
 };
 struct Object_140D7DFD0_1
 {
@@ -137,12 +129,6 @@ struct Object_140D7DFD0_1
     unsigned short _unk0x72;
     int _unk0x74;
 };
-struct Object_140D7DFD0_2
-{
-    unsigned short n00;                 // 0x00
-    char _unk0x02[0x2];
-    int n04;                            // 0x04
-};
 struct Object_140D7DFD0_3
 {
     char _unk0x00[0x18];
@@ -155,11 +141,6 @@ struct Object_140D7E210
 struct Object_140D7E210_1
 {
     void* _unk0x00[2];
-};
-struct Object_140D7E210_2
-{
-    char _unk0x00[0x3840];
-    unsigned char n3840;                // 0x3840
 };
 struct Object_140D7E2E0
 {
@@ -191,13 +172,6 @@ struct Object_140D7E8D0_2
     short n00;                              // 0x00
     char _unk0x02[0x76];
 };
-struct Object_140D7EA20_1
-{
-    char _unk0x00[0x40];
-    unsigned char n40;                      // 0x40
-    char _unk0x41[0x17];
-    unsigned char n58;                      // 0x58
-};
 struct Object_140D7EA20_2
 {
     char _unk0x00[0x18];
@@ -207,15 +181,6 @@ struct Object_140D7EB40
 {
     void* _unk0x00[4];
 };
-struct Object_140D7EB40_1
-{
-    void* _unk0x00[4];
-};
-struct Object_140D7EB40_2
-{
-    char _unk0x00[0x3840];
-    unsigned char n3840;                    // 0x3840
-};
 struct Object_140D7EC30
 {
     int n00;                            // 0x00
@@ -224,13 +189,6 @@ struct Object_140D7EC30
 struct Object_140D7F0C0_1
 {
     D2GameStrc* p00;                    // 0x00
-};
-struct Object_140D7F0C0_2
-{
-    void* p00;                          // 0x00
-    Object_140D7F0C0_1* p08;            // 0x08
-    Object_140D7F0C0_5* p10;            // 0x10
-    Object_140D7F0C0_6* p18;            // 0x18
 };
 struct Object_140D7F0C0_4
 {
@@ -269,10 +227,6 @@ struct Object_140D7F660
     long long n10;                          // 0x10
 };
 struct Object_140D7F660_1
-{
-    char _unk0x00[0x78];
-};
-struct Object_140D7F750
 {
     char _unk0x00[0x78];
 };
@@ -321,37 +275,37 @@ extern char g_0000000149EAA2F4[];   // 0x0000000149EAA2F4
 extern char g_0000000149EAA2F8[];   // 0x0000000149EAA2F8
 
 
-void SUNIT_IterateLivingPlayers(Object_140C9BA40* ptGame, Fn_140C9BA40 pfnIterate, void* pArg3);   // 0x0000000140C9BA40
+void SUNIT_IterateLivingPlayers(D2GameStrc* ptGame, Fn_140C9BA40 pfnIterate, void* pArg3);   // 0x0000000140C9BA40
 // iblis: differs the caller's types
 
-static void sub_0000000140D7EA20(D2GameStrc* pArg1, Object_140D7EA20_1* pArg2, void* pArg3, int offset);
+static void sub_0000000140D7EA20(D2GameStrc* pArg1, Object_140D7F750* pArg2, void* pArg3, int offset);
 static void* sub_0000000140D7EB00(void* pArg1, void* pArg2);
-static void* sub_0000000140D7EB40(Object_140D7EB40_2* pArg1, void* pArg2, unsigned char nArg3, int nArg4);
+static void* sub_0000000140D7EB40(D2GameStrc* pArg1, void* pArg2, unsigned char nArg3, int nArg4);
 static void SUNITPROXY_CountPlayersInLevel(void* pArg1, void* pArg2, void* pArg3);
 static void* sub_0000000140D7F080(void*** pArg1, void* pArg2);
-static void sub_0000000140D7F0C0(Object_140D7F0C0_2* pArg1, D2NpcRecordStrc* pArg2);
+static void sub_0000000140D7F0C0(Object_140D7EB40_1* pArg1, D2NpcRecordStrc* pArg2);
 static void* sub_0000000140D7F750(Object_140D7F750* pArg1, unsigned long long nArg2, void* pArg3);
 static void* sub_0000000140D7F7C0(D2NpcRecordStrc* pArg1, unsigned long long nArg2, void* pArg3);
 
 
 // 0x0000000140D7DFD0
-void GAME_InitMonsterData(Object_140D7DFD0* pArg1)
+void GAME_InitMonsterData(D2GameStrc* pArg1)
 {
     sub_0000000140A3EBC0((Object_140A3EBC0*)(&pArg1->n5658));
     sub_0000000140A3EC10((D2SeedStrc*)(&pArg1->n5658), SEED_RollRandomNumber((D2SeedStrc*)sub_0000000140BA5230(pArg1)));
     if (!*(int*)g_0000000149EAA2F4)
     {
-        DataTablesGetItemStatsByCode(pArg1->n106, 0x20767163, (Object_14095E090_1*)g_0000000149EAA2F4);
+        DataTablesGetItemStatsByCode(pArg1->gameVersion, 0x20767163, (Object_14095E090_1*)g_0000000149EAA2F4);
     }
     if (!*(int*)g_0000000149EAA2F8)
     {
-        DataTablesGetItemStatsByCode(pArg1->n106, 0x20767161, (Object_14095E090_1*)g_0000000149EAA2F8);
+        DataTablesGetItemStatsByCode(pArg1->gameVersion, 0x20767161, (Object_14095E090_1*)g_0000000149EAA2F8);
     }
-    int nLocal1 = DataTablesGetMonsterCount(pArg1->n106);
+    int nLocal1 = DataTablesGetMonsterCount(pArg1->gameVersion);
     int nLocal2 = 0;
     for (; nLocal2 < nLocal1; ++nLocal2)
     {
-        if (MonsterClassTestFlag(pArg1->n106, nLocal2, 9))
+        if (MonsterClassTestFlag(pArg1->gameVersion, nLocal2, 9))
         {
             Object_140D7DFD0_1 tLocal3;
             __stosb((unsigned char*)(&tLocal3.n70), 0, 8);
@@ -362,24 +316,24 @@ void GAME_InitMonsterData(Object_140D7DFD0* pArg1)
             sub_0000000140ABA3D0(&tLocal3.n40);
             sub_0000000140945410(&tLocal3.n58);
             void* pLocal4 = &pArg1->n3840;
-            Object_140D7DFD0_2* pLocal5 = (Object_140D7DFD0_2*)sub_0000000140D7F660((Object_140D7F660*)pLocal4, &tLocal3);
+            Object_140D7F750* pLocal5 = (Object_140D7F750*)sub_0000000140D7F660((Object_140D7F660*)pLocal4, &tLocal3);
             sub_0000000140387770((Object_140387770*)(&tLocal3));
             pLocal5->n00 = *(unsigned short*)((char*)&nLocal2 + 0);
             pLocal5->n04 = -1;
-            sub_0000000140DF8EE0((Object_140DF8EE0*)pLocal5);
-            Object_140D7DFD0_3* pLocal6 = (Object_140D7DFD0_3*)sub_0000000140A8D100(pArg1->n106, nLocal2);
+            sub_0000000140DF8EE0(pLocal5);
+            Object_140D7DFD0_3* pLocal6 = (Object_140D7DFD0_3*)sub_0000000140A8D100(pArg1->gameVersion, nLocal2);
             if (pLocal6 && pLocal6->n18 != -1)
             {
                 int nLocal7 = pLocal6->n18;
-                void* pLocal8 = (void*)DATATBLS_GetItemsTable(pArg1->n106);
-                sub_0000000140D7EA20((D2GameStrc*)pArg1, (Object_140D7EA20_1*)pLocal5, pLocal8, nLocal7);
+                void* pLocal8 = (void*)DATATBLS_GetItemsTable(pArg1->gameVersion);
+                sub_0000000140D7EA20(pArg1, pLocal5, pLocal8, nLocal7);
             }
         }
     }
 }
 
 // 0x0000000140D7E210
-void sub_0000000140D7E210(Object_140D7E210_2* pArg1)
+void sub_0000000140D7E210(D2GameStrc* pArg1)
 {
     Object_140D7E210_1 tLocal2;
     void* pLocal1 = ((Object_140D7E210*)sub_0000000140D7F860(&tLocal2, &pArg1))->p00;
@@ -407,24 +361,24 @@ void sub_0000000140D7E2E0(void* pArg1, void* pArg2, int nArg3, int nArg4)
     switch (nArg3)
     {
     case 1:
-        ((void(*)(Object_140C9BA40*, void (*)(void*, void*, void*), void*))SUNIT_IterateLivingPlayers)((Object_140C9BA40*)pArg1, (void(*)(void*,void*,void*))SUNITPROXY_CountPlayersInLevel, &tLocal1);
-        sub_0000000140D7EB40((Object_140D7EB40_2*)pArg1, pArg2, 0, !tLocal1.n04);
+        ((void(*)(D2GameStrc*, void (*)(void*, void*, void*), void*))SUNIT_IterateLivingPlayers)((D2GameStrc*)pArg1, (void(*)(void*,void*,void*))SUNITPROXY_CountPlayersInLevel, &tLocal1);
+        sub_0000000140D7EB40((D2GameStrc*)pArg1, pArg2, 0, !tLocal1.n04);
         break;
     case 40:
-        ((void(*)(Object_140C9BA40*, void (*)(void*, void*, void*), void*))SUNIT_IterateLivingPlayers)((Object_140C9BA40*)pArg1, (void(*)(void*,void*,void*))SUNITPROXY_CountPlayersInLevel, &tLocal1);
-        sub_0000000140D7EB40((Object_140D7EB40_2*)pArg1, pArg2, 1, !tLocal1.n04);
+        ((void(*)(D2GameStrc*, void (*)(void*, void*, void*), void*))SUNIT_IterateLivingPlayers)((D2GameStrc*)pArg1, (void(*)(void*,void*,void*))SUNITPROXY_CountPlayersInLevel, &tLocal1);
+        sub_0000000140D7EB40((D2GameStrc*)pArg1, pArg2, 1, !tLocal1.n04);
         break;
     case 75:
-        ((void(*)(Object_140C9BA40*, void (*)(void*, void*, void*), void*))SUNIT_IterateLivingPlayers)((Object_140C9BA40*)pArg1, (void(*)(void*,void*,void*))SUNITPROXY_CountPlayersInLevel, &tLocal1);
-        sub_0000000140D7EB40((Object_140D7EB40_2*)pArg1, pArg2, 2, !tLocal1.n04);
+        ((void(*)(D2GameStrc*, void (*)(void*, void*, void*), void*))SUNIT_IterateLivingPlayers)((D2GameStrc*)pArg1, (void(*)(void*,void*,void*))SUNITPROXY_CountPlayersInLevel, &tLocal1);
+        sub_0000000140D7EB40((D2GameStrc*)pArg1, pArg2, 2, !tLocal1.n04);
         break;
     case 103:
-        ((void(*)(Object_140C9BA40*, void (*)(void*, void*, void*), void*))SUNIT_IterateLivingPlayers)((Object_140C9BA40*)pArg1, (void(*)(void*,void*,void*))SUNITPROXY_CountPlayersInLevel, &tLocal1);
-        sub_0000000140D7EB40((Object_140D7EB40_2*)pArg1, pArg2, 3, !tLocal1.n04);
+        ((void(*)(D2GameStrc*, void (*)(void*, void*, void*), void*))SUNIT_IterateLivingPlayers)((D2GameStrc*)pArg1, (void(*)(void*,void*,void*))SUNITPROXY_CountPlayersInLevel, &tLocal1);
+        sub_0000000140D7EB40((D2GameStrc*)pArg1, pArg2, 3, !tLocal1.n04);
         break;
     case 109:
-        ((void(*)(Object_140C9BA40*, void (*)(void*, void*, void*), void*))SUNIT_IterateLivingPlayers)((Object_140C9BA40*)pArg1, (void(*)(void*,void*,void*))SUNITPROXY_CountPlayersInLevel, &tLocal1);
-        sub_0000000140D7EB40((Object_140D7EB40_2*)pArg1, pArg2, 4, !tLocal1.n04);
+        ((void(*)(D2GameStrc*, void (*)(void*, void*, void*), void*))SUNIT_IterateLivingPlayers)((D2GameStrc*)pArg1, (void(*)(void*,void*,void*))SUNITPROXY_CountPlayersInLevel, &tLocal1);
+        sub_0000000140D7EB40((D2GameStrc*)pArg1, pArg2, 4, !tLocal1.n04);
     }
     switch (nArg4)
     {
@@ -489,9 +443,9 @@ void sub_0000000140D7E550(D2GameStrc* pArg1, void* pArg2)
         }
         if (tFrame1.nLocal6)
         {
-            ((void(*)(Object_140C9BA40*, void (*)(void*, void*, void*), void*))SUNIT_IterateLivingPlayers)((Object_140C9BA40*)pArg1, (void(*)(void*,void*,void*))SUNITPROXY_CountPlayersInLevel, &tFrame2.nLocal4);
+            ((void(*)(D2GameStrc*, void (*)(void*, void*, void*), void*))SUNIT_IterateLivingPlayers)(pArg1, (void(*)(void*,void*,void*))SUNITPROXY_CountPlayersInLevel, &tFrame2.nLocal4);
             --tFrame2.nLocal3;
-            sub_0000000140D7EB40((Object_140D7EB40_2*)pArg1, pArg2, tFrame1.nLocal5, !tFrame2.nLocal3);
+            sub_0000000140D7EB40(pArg1, pArg2, tFrame1.nLocal5, !tFrame2.nLocal3);
         }
     }
 }
@@ -573,12 +527,12 @@ void sub_0000000140D7E9C0(void* pArg1, D2NpcRecordStrc* pArg2, void* pArg3)
     (*(void**)&pArg2->p38) = 0;
     if (pArg3)
     {
-        sub_0000000140DF8F60((UNIT*)pArg3, (Object_140DF8F60_2*)pArg2);
+        sub_0000000140DF8F60((UNIT*)pArg3, (Object_140DF9660*)pArg2);
     }
 }
 
 // 0x0000000140D7EA20
-static void sub_0000000140D7EA20(D2GameStrc* pArg1, Object_140D7EA20_1* pArg2, void* pArg3, int offset)
+static void sub_0000000140D7EA20(D2GameStrc* pArg1, Object_140D7F750* pArg2, void* pArg3, int offset)
 {
     if (offset >= 17)
     {
@@ -595,11 +549,11 @@ static void sub_0000000140D7EA20(D2GameStrc* pArg1, Object_140D7EA20_1* pArg2, v
 static void* sub_0000000140D7EB00(void* pArg1, void* pArg2)
 {
     sub_0000000140DD97C0(pArg1, (D2InventoryStrc*)(sub_0000000140DF8F30(pArg2)));
-    return sub_0000000140DF8EE0((Object_140DF8EE0*)pArg2);
+    return sub_0000000140DF8EE0((Object_140D7F750*)pArg2);
 }
 
 // 0x0000000140D7EB40
-static void* sub_0000000140D7EB40(Object_140D7EB40_2* pArg1, void* pArg2, unsigned char nArg3, int nArg4)
+static void* sub_0000000140D7EB40(D2GameStrc* pArg1, void* pArg2, unsigned char nArg3, int nArg4)
 {
     Object_140D7EB40 tLocal1;
     Object_140D7EB40_1 tLocal2;
@@ -634,7 +588,7 @@ static void* sub_0000000140D7F080(void*** pArg1, void* pArg2)
 }
 
 // 0x0000000140D7F0C0
-static void sub_0000000140D7F0C0(Object_140D7F0C0_2* pArg1, D2NpcRecordStrc* pArg2)
+static void sub_0000000140D7F0C0(Object_140D7EB40_1* pArg1, D2NpcRecordStrc* pArg2)
 {
     Object_140D7F0C0_4* pLocal1 = (Object_140D7F0C0_4*)sub_0000000140A8D100(pArg1->p08->p00->gameVersion, pArg2->n00);
     if (pLocal1 && pLocal1->n0A == pArg1->p10->n00 && (pLocal1->n09 || pLocal1->n08) && pArg2->n30 && pArg2->n34)
@@ -694,7 +648,7 @@ static void* sub_0000000140D7F7C0(D2NpcRecordStrc* pArg1, unsigned long long nAr
 {
     for (; nArg2 > 0; --nArg2, pArg1 = pArg1 + 1)
     {
-        sub_0000000140D7F0C0((Object_140D7F0C0_2*)pArg3, pArg1);
+        sub_0000000140D7F0C0((Object_140D7EB40_1*)pArg3, pArg1);
     }
     return pArg1;
 }

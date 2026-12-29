@@ -9,6 +9,7 @@
 #include "D2R/Records.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/AiPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct D2AiControlStrc_AITHINK_ExecuteAi;
@@ -23,33 +24,26 @@ struct D2MonStats2Txt;
 struct Object_14090D750;
 struct Object_140ADBD30;
 struct Object_140CC00A0;
-struct Object_140CC00A0_1;
-struct Object_140CC00A0_2;
+struct D2GameStrc;
+struct D2AiControlStrc;
 struct Object_140CC00A0_3;
-struct Object_140CC00A0_4;
+struct Object_140CC2EE0;
 struct Object_140CC00A0_5;
 struct Object_140CC00A0_6;
-struct Object_140CC00A0_8;
 struct Object_140CC00A0_9;
-struct Object_140CC0520;
 struct Object_140CC05C0;
 struct Object_140CC0620;
 struct Object_140CC0680;
 struct Object_140CC07B0;
 struct Object_140CC0970;
-struct Object_140CC09C0_1;
-struct Object_140CC09C0_2;
 struct Object_140CC0AD0;
-struct Object_140CC0B40;
-struct Object_140CC0CC0;
+struct D2AiTickStrc;
 struct Object_140CC0CC0_1;
-struct Object_140CC0CC0_2;
+struct Object_140CC8240;
 struct Object_140CC0E60;
 struct Object_140CC10A0;
-struct Object_140CC17A0_2;
 struct Object_140CC2AE0;
 struct Object_140CC2AE0_1;
-struct Object_140CC2EE0;
 struct Object_140CC2F70;
 struct Object_140CC35E0;
 struct Object_140CC35E0_1;
@@ -133,40 +127,13 @@ struct Object_140CC00A0
 {
     long long _unk0x00[5];
 };
-struct Object_140CC00A0_1
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
-};
-struct Object_140CC00A0_2
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x4];
-    void* p08;                          // 0x08
-    int n10;                            // 0x10
-    char _unk0x14[0x30];
-    unsigned char n44;                  // 0x44
-};
 struct Object_140CC00A0_3
 {
     char _unk0x00[0x8];
-    void* pfnThinkInit;                          // 0x08
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
+    void* pfnThinkInit;                     // 0x08
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
 };
-#pragma pack(push, 1)
-struct Object_140CC00A0_4
-{
-    Object_140CC00A0_8* p00;            // 0x00
-    int _unk0x08[8];
-    void* ptStats;                          // 0x28
-    void* ptStats2;                          // 0x30
-    unsigned char n38;                  // 0x38
-    unsigned char _unk0x39;
-    unsigned short _unk0x3A;
-    int _unk0x3C[4];
-};
-#pragma pack(pop)
 struct Object_140CC00A0_5
 {
     Object_140CC00A0_5() = default; Object_140CC00A0_5(int);
@@ -177,22 +144,10 @@ struct Object_140CC00A0_6
     Object_140CC00A0_6() = default; Object_140CC00A0_6(int);
     int _unk0x00[3];
 };
-struct Object_140CC00A0_8
-{
-    char _unk0x00[0x14];
-    int n14;                            // 0x14
-};
 struct Object_140CC00A0_9
 {
     char _unk0x00[0x8];
     void* p08;                          // 0x08
-};
-struct Object_140CC0520
-{
-    char _unk0x00[0x44];
-    int n44;                            // 0x44
-    int n48;                            // 0x48
-    int n4C;                            // 0x4C
 };
 struct Object_140CC05C0
 {
@@ -222,14 +177,6 @@ struct Object_140CC0970
 {
     void* _unk0x00[2];
 };
-struct Object_140CC09C0_1
-{
-    char _unk0x00[0x20];
-};
-struct Object_140CC09C0_2
-{
-    char _unk0x00[0x20];
-};
 struct Object_140CC0AD0
 {
     char _unk0x00[0x1C];
@@ -237,27 +184,10 @@ struct Object_140CC0AD0
     char _unk0x1D[0x3];
     unsigned char n20;                  // 0x20
 };
-struct Object_140CC0B40
-{
-    char _unk0x00[0x20];
-    unsigned char n20;                      // 0x20
-};
-struct Object_140CC0CC0
-{
-    char _unk0x00[0x28];
-    void* p28;                          // 0x28
-};
 struct Object_140CC0CC0_1
 {
     char _unk0x00[0x3C];
     unsigned char a3C[1];
-};
-struct Object_140CC0CC0_2
-{
-    void* p00;                          // 0x00
-    char _unk0x08[0x10];
-    int n18;                            // 0x18
-    char _unk0x1C[0x54];
 };
 struct Object_140CC0E60
 {
@@ -277,15 +207,6 @@ struct Object_140CC10A0
     char _unk0x25[0x13];
     unsigned char n38;                      // 0x38
 };
-struct Object_140CC17A0_2
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x10];
-    unsigned int n18;                       // 0x18
-    char _unk0x1C[0xC];
-    void* p28;                              // 0x28
-    char _unk0x30[0x40];
-};
 struct Object_140CC2AE0
 {
     Object_140CC2AE0_1* p00;                // 0x00
@@ -295,11 +216,6 @@ struct Object_140CC2AE0
 struct Object_140CC2AE0_1
 {
     char _unk0x00[0x30];
-};
-struct Object_140CC2EE0
-{
-    char _unk0x00[0x38];
-    unsigned char n38;                      // 0x38
 };
 struct Object_140CC2F70
 {
@@ -338,14 +254,16 @@ struct Object_140CC40F0_2
 
 extern int g_0000000149E9F2F8;   // 0x0000000149E9F2F8
 extern char g_00000001499D10A0[];   // 0x00000001499D10A0
-extern Object_140CC09C0_2 g_00000001499D10D0[];   // 0x00000001499D10D0
-extern Object_140CC09C0_1 g_00000001499D2810[];   // 0x00000001499D2810
+extern Object_140CC00A0_3 g_00000001499D10D0[];   // 0x00000001499D10D0
+// iblis: differs one merged record; the single source has its own placeholder of it
+extern Object_140CC00A0_3 g_00000001499D2810[];   // 0x00000001499D2810
+// iblis: differs one merged record; the single source has its own placeholder of it
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 
 
 static bool sub_0000000140CC0A80(void* pArg1, int nArg2);
 static bool sub_0000000140CC0AD0(void* pArg1);
-static void sub_0000000140CC0B40(void* ptGame, UNIT* hUnit, Object_140CC0B40* hAi, int eThink, void* pArg5);
+static void sub_0000000140CC0B40(void* ptGame, UNIT* hUnit, D2AiControlStrc* hAi, int eThink, void* pArg5);
 
 extern "C" void* memset(void*, int, unsigned long long);
 
@@ -388,7 +306,7 @@ void AITHINK_ExecuteAi(D2GameStrc* ptGame, UNIT* hUnit, int nParam1, int nParam2
             auto&& ptPending = tPending.First();
             if (!ptPending->tCondition.IsMet(hUnit, ptPending->nState))
                 break;
-            sub_0000000140CC00A0((Object_140CC00A0_1*)ptGame, hUnit, (D2AiControlStrc*)(tAiParms.ptAiControl), ptPending->nState);
+            sub_0000000140CC00A0(ptGame, hUnit, (D2AiControlStrc*)(tAiParms.ptAiControl), ptPending->nState);
             tPending.Remove(ptPending);
         }
     }
@@ -402,7 +320,7 @@ void AITHINK_ExecuteAi(D2GameStrc* ptGame, UNIT* hUnit, int nParam1, int nParam2
 }
 
 // 0x0000000140CC00A0
-void sub_0000000140CC00A0(Object_140CC00A0_1* pArg1, UNIT* pArg2, D2AiControlStrc* pArg3, int nArg4)
+void sub_0000000140CC00A0(D2GameStrc* pArg1, UNIT* pArg2, D2AiControlStrc* pArg3, int nArg4)
 {
     if (!pArg1)
     {
@@ -428,30 +346,30 @@ void sub_0000000140CC00A0(Object_140CC00A0_1* pArg1, UNIT* pArg2, D2AiControlStr
     {
         Object_140CC00A0 tLocal1;
         sub_0000000140CC2350(&tLocal1, (void*)sub_0000000140CC0A80);
-        sub_0000000140CC0B40(pArg1, pArg2, (Object_140CC0B40*)pArg3, nArg4, &tLocal1);
+        sub_0000000140CC0B40(pArg1, pArg2, pArg3, nArg4, &tLocal1);
         sub_0000000140CC30A0(&tLocal1);
         return;
     }
     int nLocal2 = UnitGetClassEx(pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp", 521);
-    if (nLocal2 >= DataTablesGetMonsterCount(pArg1->n106))
+    if (nLocal2 >= DataTablesGetMonsterCount(pArg1->gameVersion))
     {
         nArg4 = 1;
     }
-    Object_140CC00A0_2* pLocal3 = (Object_140CC00A0_2*)pArg3;
+    D2AiControlStrc* pLocal3 = pArg3;
     pLocal3->n10 = -1;
     Object_140CC00A0_3* ptAiThink;
-    if (pLocal3->p08)
+    if (pLocal3->pfnAi)
     {
         ptAiThink = (Object_140CC00A0_3*)sub_0000000140CC09C0(pArg2, pLocal3->n00);
-        if (pLocal3->p08 == ptAiThink->p10 && ptAiThink->p18)
+        if (pLocal3->pfnAi == ptAiThink->p10 && ptAiThink->p18)
         {
             pLocal3->n00 = nArg4;
             pLocal3->n10 = 2;
-            pLocal3->p08 = ptAiThink->p18;
+            pLocal3->pfnAi = ptAiThink->p18;
             return;
         }
     }
-    memset(&pLocal3->n44, 0, 12);
+    memset(&pLocal3->nParam0, 0, 12);
     sub_0000000140CC5180(pArg1, pArg2);
     ptAiThink = (Object_140CC00A0_3*)sub_0000000140CC09C0(pArg2, nArg4);
     if (!ptAiThink)
@@ -460,16 +378,16 @@ void sub_0000000140CC00A0(Object_140CC00A0_1* pArg1, UNIT* pArg2, D2AiControlStr
     }
     if (ptAiThink->pfnThinkInit)
     {
-        Object_140CC00A0_4 tAiParms;
+        Object_140CC2EE0 tAiParms;
         sub_0000000140CC2EE0((Object_140CC2EE0*)(&tAiParms));
         memset(&tAiParms, 0, 72);
-        tAiParms.p00 = (Object_140CC00A0_8*)pArg3;
+        tAiParms.p00 = pArg3;
         Object_140CC00A0_6 tLocal6;
         Object_140CC00A0_5 tLocal7;
         tLocal7 = *(Object_140CC00A0_5*)sub_0000000140C99B60(&tLocal6, pArg1, pArg2);
         *(Object_140CC00A0_5*)(&tAiParms.n38) = tLocal7;
-        tAiParms.ptStats = ((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->n106, nLocal2));
-        tAiParms.ptStats2 = ((void*)sub_00000001403A83B0(pArg1->n106, nLocal2));
+        tAiParms.ptStats = ((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nLocal2));
+        tAiParms.ptStats2 = ((void*)sub_00000001403A83B0(pArg1->gameVersion, nLocal2));
 #line 572 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp"
         BC_ASSERT(tAiParms.ptStats && tAiParms.ptStats2);
         if (!tAiParms.ptStats || !tAiParms.ptStats2)
@@ -479,7 +397,7 @@ void sub_0000000140CC00A0(Object_140CC00A0_1* pArg1, UNIT* pArg2, D2AiControlStr
 #line 577 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp"
         BC_ASSERT(ptAiThink->pfnThinkInit);
         pLocal3->n10 = 0;
-        Object_140CC00A0_9* pLocal8 = (Object_140CC00A0_9*)sub_0000000140CC0970(tAiParms.p00->n14);
+        Object_140CC00A0_9* pLocal8 = (Object_140CC00A0_9*)sub_0000000140CC0970(tAiParms.p00->nSpecialState);
         if (pLocal8 && pLocal8->p08)
         {
             ((void (*)(void*, void*, void*, void*))pLocal8->p08)(pArg1, pArg2, &tAiParms, ptAiThink->pfnThinkInit);
@@ -496,7 +414,7 @@ void sub_0000000140CC00A0(Object_140CC00A0_1* pArg1, UNIT* pArg2, D2AiControlStr
     }
     pLocal3->n00 = nArg4;
     pLocal3->n10 = 1;
-    pLocal3->p08 = pLocal9;
+    pLocal3->pfnAi = pLocal9;
 }
 
 // 0x0000000140CC0520
@@ -506,18 +424,18 @@ void AITHINK_SetAiControlParams(void* pArg1, int nArg2, int nArg3, int nArg4)
     {
         return;
     }
-    Object_140CC0520* pLocal1 = (Object_140CC0520*)pArg1;
+    D2AiControlStrc* pLocal1 = (D2AiControlStrc*)pArg1;
     if (nArg2 != -666)
     {
-        pLocal1->n44 = nArg2;
+        pLocal1->nParam0 = nArg2;
     }
     if (nArg3 != -666)
     {
-        pLocal1->n48 = nArg3;
+        pLocal1->nParam1 = nArg3;
     }
     if (nArg4 != -666)
     {
-        pLocal1->n4C = nArg4;
+        pLocal1->nParam2 = nArg4;
     }
 }
 
@@ -570,7 +488,7 @@ void sub_0000000140CC07B0(D2GameStrc* pArg1, UNIT* pArg2, Object_140CC07B0* pArg
     UNIT* pLocal2 = pArg3->p10;
     if (AIUTIL_IsGettingHit(pArg2) || nLocal1 < 4)
     {
-        sub_0000000140CC00A0((Object_140CC00A0_1*)pArg1, pArg2, (D2AiControlStrc*)(pArg3->p00), 0);
+        sub_0000000140CC00A0(pArg1, pArg2, (D2AiControlStrc*)(pArg3->p00), 0);
         sub_0000000140CC9980(pArg1, pArg2, 10);
         return;
     }
@@ -623,7 +541,7 @@ void* sub_0000000140CC09C0(void* pArg1, int nArg2)
         return &g_00000001499D2810[nArg2];
     if (pLocal1->AI < 0 || (unsigned long long)(long long)pLocal1->AI >= 155)
         return g_00000001499D10D0;
-    Object_140CC09C0_2* pLocal3 = &g_00000001499D10D0[pLocal1->AI];
+    Object_140CC00A0_3* pLocal3 = &g_00000001499D10D0[pLocal1->AI];
     return pLocal3;
 }
 
@@ -645,7 +563,7 @@ static bool sub_0000000140CC0AD0(void* pArg1)
 }
 
 // 0x0000000140CC0B40
-static void sub_0000000140CC0B40(void* ptGame, UNIT* hUnit, Object_140CC0B40* hAi, int eThink, void* pArg5)
+static void sub_0000000140CC0B40(void* ptGame, UNIT* hUnit, D2AiControlStrc* hAi, int eThink, void* pArg5)
 {
 #line 474 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp"
     BC_ASSERT(ptGame);
@@ -667,21 +585,21 @@ static void sub_0000000140CC0B40(void* ptGame, UNIT* hUnit, Object_140CC0B40* hA
         return;
     if (UnitGetType(hUnit) != 1)
         return;
-    Object_140CC0B40* pLocal1 = hAi;
+    D2AiControlStrc* pLocal1 = hAi;
     Object_140CC2AE0* pLocal2 = (Object_140CC2AE0*)(&pLocal1->n20);
     sub_0000000140CC2AE0(pLocal2, &eThink, sub_0000000140CC2C40(pArg5));
 }
 
 // 0x0000000140CC0CC0
-int AITHINK_TryOpenNearbyDoor(D2GameStrc* pArg1, void* pArg2, Object_140CC0CC0* pArg3)
+int AITHINK_TryOpenNearbyDoor(D2GameStrc* pArg1, void* pArg2, D2AiTickStrc* pArg3)
 {
-    Object_140CC0CC0_1* pLocal1 = (Object_140CC0CC0_1*)pArg3->p28;
+    Object_140CC0CC0_1* pLocal1 = (Object_140CC0CC0_1*)pArg3->ptStats;
     if (pLocal1->a3C[0] & ((int*)gdwBitMasks)[3])
     {
         unsigned short nLocal2 = PATH_GetCollidedWithMask(UnitGetPath((UNIT*)pArg2));
         if (nLocal2 & 0x800)
         {
-            Object_140CC0CC0_2 tLocal3;
+            Object_140CC8240 tLocal3;
             tLocal3.p00 = 0;
             tLocal3.n18 = 9;
             AIUTIL_FindTargetWithCallback(pArg1, pArg2, (D2AiSearchStrc*)(&tLocal3), 0, 7);
@@ -755,7 +673,7 @@ int AITHINK_CheckAiTickPreconditions(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickStr
         sub_0000000140CC9980(pArg1, pArg2, 3);
         return 1;
     }
-    if (AITHINK_TryOpenNearbyDoor(pArg1, pArg2, (Object_140CC0CC0*)pArg3))
+    if (AITHINK_TryOpenNearbyDoor(pArg1, pArg2, pArg3))
     {
         return 1;
     }
@@ -785,7 +703,7 @@ int sub_0000000140CC10A0(D2GameStrc* pArg1, UNIT* pArg2, Object_140CC10A0* pArg3
             return 1;
         return 0;
     case 2:
-        pArg3->p10 = sub_0000000140E8F560(pArg1, pArg2, pArg3->p00, (Object_140E8F560_6*)(&pArg3->n20), (Object_140E8F560_5*)(&pArg3->n24), nLocal3);
+        pArg3->p10 = sub_0000000140E8F560(pArg1, pArg2, pArg3->p00, (Object_140CC81C0*)(&pArg3->n20), (Object_140E8F560_5*)(&pArg3->n24), nLocal3);
         return 0;
     case 5:
         pArg3->p10 = sub_0000000140CC8080(pArg1, pArg2, pArg3->p00, &pArg3->n20, &pArg3->n24, nLocal3);
@@ -901,10 +819,10 @@ int AITHINK_HandleMonsterAiPreActions(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickSt
         void* pLocal10 = (*(void**)&pArg3->hTarget);
         if (AIUTIL_HasClearApproachToTarget(pArg2, pLocal10))
             break;
-        Object_140CC17A0_2 tLocal11;
+        Object_140CC8240 tLocal11;
         tLocal11.p00 = nullptr;
-        tLocal11.n18 = 0x7FFFFFFF;
-        tLocal11.p28 = pLocal10;
+        (*(unsigned int*)&tLocal11.n18) = 0x7FFFFFFF;
+        (*(void **)&tLocal11.n28) = pLocal10;
         AIUTIL_FindTargetWithCallback(pArg1, pArg2, (D2AiSearchStrc*)(&tLocal11), nullptr, 9);
         if (!tLocal11.p00)
         {
@@ -912,7 +830,7 @@ int AITHINK_HandleMonsterAiPreActions(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickSt
             return 1;
         }
         (*(void**)&pArg3->hTarget) = tLocal11.p00;
-        pArg3->nDistance = tLocal11.n18;
+        pArg3->nDistance = (*(unsigned int*)&tLocal11.n18);
         break;
     }
     return 0;

@@ -5,6 +5,7 @@
 #include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/MonstersPrivate.h"
+#include "D2Common/Types.h"
 
 
 struct MonsterData;
@@ -14,23 +15,12 @@ struct Object_140A811B0_1;
 struct Object_140A811B0_2;
 struct Object_140A811B0_3;
 struct Object_140A811B0_4;
-struct Object_140A81330;
-struct Object_140A813E0;
 
 
 struct MonsterData
 {
     char _unk0x00[0x2A];
     short wBossHcIdx;                       // 0x2A
-};
-struct Object_140A80770
-{
-    char _unk0x00[0x9];
-    unsigned char n09;                      // 0x09
-};
-struct Object_140A811B0
-{
-    void* _unk0x00[3];
 };
 struct Object_140A811B0_1
 {
@@ -48,20 +38,6 @@ struct Object_140A811B0_4
 {
     unsigned char n00;                  // 0x00
 };
-struct Object_140A81330
-{
-    long long n00;                          // 0x00
-    long long n08;                          // 0x08
-    unsigned char n10;                      // 0x10
-};
-struct Object_140A813E0
-{
-    void* p00;                          // 0x00
-    unsigned long long n08;             // 0x08
-    unsigned char n10;                  // 0x10
-};
-
-
 
 
 static void* sub_0000000140A811B0(unsigned long long nArg1, void* pArg2, int nArg3);
@@ -256,7 +232,7 @@ void* sub_0000000140A81150(unsigned char* pArg1, long long nArg2, unsigned char*
 static void* sub_0000000140A811B0(unsigned long long nArg1, void* pArg2, int nArg3)
 {
     Object_140A811B0 tLocal1;
-    sub_0000000140A81330((Object_140A81330*)(&tLocal1), (long long)sub_0000000140503460((void*)nArg1, pArg2));
+    sub_0000000140A81330((Object_140A811B0*)(&tLocal1), (long long)sub_0000000140503460((void*)nArg1, pArg2));
     unsigned long long nLocal2 = (unsigned long long)sub_0000000140A81520(&tLocal1);
     unsigned long long nLocal3 = nArg1;
     for (; (void*)nArg1 != pArg2; ++nArg1)
@@ -277,27 +253,27 @@ static void* sub_0000000140A811B0(unsigned long long nArg1, void* pArg2, int nAr
     }
     sub_0000000140485710(sub_0000000140A81520(&tLocal1), (void*)nLocal2, (void*)nLocal3);
     void* pLocal4 = (void*)nLocal3;
-    sub_0000000140A813E0((Object_140A813E0*)(&tLocal1));
+    sub_0000000140A813E0((Object_140A811B0*)(&tLocal1));
     return pLocal4;
 }
 
 // 0x0000000140A81330
-void* sub_0000000140A81330(Object_140A81330* pArg1, long long nArg2)
+void* sub_0000000140A81330(Object_140A811B0* pArg1, long long nArg2)
 {
     sub_0000000140383E30(&pArg1->n10);
     void* pLocal1 = &pArg1->n10;
     long long nLocal2 = (long long)sub_0000000140395C30(pLocal1, (void*)nArg2);
     sub_00000001404851A0((void*)nLocal2, (void*)(nLocal2 + nArg2));
-    pArg1->n00 = nLocal2;
+    (*(long long*)&pArg1->p00) = nLocal2;
     pArg1->n08 = nArg2;
     return pArg1;
 }
 
 // 0x0000000140A813E0
-void sub_0000000140A813E0(Object_140A813E0* pArg1)
+void sub_0000000140A813E0(Object_140A811B0* pArg1)
 {
     unsigned char nLocal1;
-    sub_000000014037F480(pArg1->p00, (char*)pArg1->p00 + pArg1->n08, nLocal1);
+    sub_000000014037F480(pArg1->p00, (char*)pArg1->p00 + (*(unsigned long long*)&pArg1->n08), nLocal1);
     void* pLocal2 = &pArg1->n10;
     sub_0000000140396880(pLocal2, pArg1->p00);
 }

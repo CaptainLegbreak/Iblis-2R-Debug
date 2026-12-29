@@ -6,6 +6,7 @@
 #include "D2Common/CmnAccess.h"
 #include "D2Common/StatsPrivate.h"
 #include "D2R/TableRows.h"
+#include "D2Common/Types.h"
 
 
 struct Object_1409D25A0;
@@ -39,7 +40,7 @@ struct Object_1409D30D0;
 struct Object_1409D3120;
 struct Object_1409D3240;
 struct Object_1409D32C0;
-struct Object_1409D32C0_1;
+struct Object_140A7B580;
 struct Unit;
 
 enum { NUM_STATEFLAGS = 43 };
@@ -198,11 +199,6 @@ struct Object_1409D32C0
 {
     char _unk0x00[0x4C8];
     unsigned char n4C8;                 // 0x4C8
-};
-struct Object_1409D32C0_1
-{
-    unsigned short n00;                 // 0x00
-    unsigned char n02;                  // 0x02
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
@@ -663,9 +659,9 @@ int sub_00000001409D32C0(void* pArg1)
     int nLocal1 = 0;
     Object_1409D32C0* pLocal2 = (Object_1409D32C0*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
     void* pLocal3 = &pLocal2->n4C8;
-    Object_1409D32C0_1* pLocal4 = (Object_1409D32C0_1*)sub_000000014070C780(pLocal3);
+    Object_140A7B580* pLocal4 = (Object_140A7B580*)sub_000000014070C780(pLocal3);
     void* pLocal5 = sub_0000000140420460((Object_140420460*)pLocal3);
-    for (; pLocal4 != pLocal5; pLocal4 = (Object_1409D32C0_1*)(&pLocal4->n02))
+    for (; pLocal4 != pLocal5; pLocal4 = (Object_140A7B580*)(&pLocal4->n02))
     {
         short nLocal6 = (short)pLocal4->n00;
         if (sub_00000001409D1C80((UNIT*)pArg1, nLocal6))

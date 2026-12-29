@@ -6,13 +6,14 @@
 #include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Game/QuestsPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct D2Act3Quest2StateStrc;
 struct D2QuestDataStrc_a3q2;
 struct Object_140F323B0;
 struct Object_140F323B0_1;
-struct Object_140F36270;
+struct Object_140D9F560;
 struct Object_140F36270_1;
 struct Object_140F36700;
 struct Object_140F36770;
@@ -47,13 +48,6 @@ struct Object_140F323B0_1
     char _unk0x01[0x3];
     int n04;                                // 0x04
     int n08;                                // 0x08
-};
-struct Object_140F36270
-{
-    char _unk0x00[0x8];
-    void* p08;                              // 0x08
-    char _unk0x10[0x4];
-    unsigned char n14;                      // 0x14
 };
 struct Object_140F36270_1
 {
@@ -109,7 +103,7 @@ struct Object_140F43930
 
 void QUESTS_UnitIterate(D2QuestDataStrc* pArg1, int nArg2, UNIT* pArg3, int (*pfnIterate)(D2GameStrc*, UNIT*, void*), bool bArg5);   // 0x0000000140DA0340
 
-void sub_0000000140F36270(Object_140F36270* pArg1, Object_140F36270_1* pArg2);
+void sub_0000000140F36270(Object_140D9F560* pArg1, Object_140F36270_1* pArg2);
 void ACT3Q2_Callback03_ChangedLevel(void* pArg1, Object_140F36700* pArg2);
 bool sub_0000000140F36770(Object_140F36770* pArg1, void* pArg2, void* pArg3, void* pArg4, unsigned char* pArg5);
 static void ACT3Q2_Callback02_NpcDeactivate(D2QuestDataStrc* pArg1, Object_140F36A00* pArg2);
@@ -139,7 +133,7 @@ void sub_0000000140F323B0(Object_140F323B0* pArg1)
 void ACT3Q2_OpenObject(D2QuestDataStrc* pQuest, void* pArgs)
 {
     UNIT* hObject = nullptr;
-    D2Act3Quest2StateStrc* pState = (D2Act3Quest2StateStrc*)(char*)&pQuest->tState;
+    D2Act3Quest2StateStrc* pState = (D2Act3Quest2StateStrc*)&pQuest->tState;
     if (pState->bCreated == 1)
     {
         hObject = SUNIT_GetServerUnit(pQuest->pGame, 2, pState->nObjectGUID);
@@ -160,16 +154,16 @@ void ACT3Q2_OpenObject(D2QuestDataStrc* pQuest, void* pArgs)
 }
 
 // 0x0000000140F36270
-void sub_0000000140F36270(Object_140F36270* pArg1, Object_140F36270_1* pArg2)
+void sub_0000000140F36270(Object_140D9F560* pArg1, Object_140F36270_1* pArg2)
 {
-    Object_140F36270* pLocal1 = pArg1;
+    Object_140D9F560* pLocal1 = pArg1;
     void* pLocal2 = sub_0000000140BC9360((D2GameStrc*)(pArg2->p00), pArg2->p18);
     short nLocal3 = UnitGetClassEx(pArg2->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q2.cpp", 164);
     if (nLocal3 == 245)
     {
         if (pLocal1->n14 >= 1 && !sub_00000001409A5180(pLocal2, 18, 2))
         {
-            QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal3, 0);
+            QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal3, 0);
             return;
         }
         int nLocal4 = 0;
@@ -183,7 +177,7 @@ void sub_0000000140F36270(Object_140F36270* pArg1, Object_140F36270_1* pArg2)
             ++nLocal5;
             if (!sub_00000001409A5180(pLocal2, 18, 7) && sub_0000000140F337A0(pLocal1->p08))
             {
-                QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal3, 5);
+                QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal3, 5);
                 return;
             }
         }
@@ -193,7 +187,7 @@ void sub_0000000140F36270(Object_140F36270* pArg1, Object_140F36270_1* pArg2)
             ++nLocal6;
             if (!sub_00000001409A5180(pLocal2, 18, 5))
             {
-                QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal3, 4);
+                QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal3, 4);
                 return;
             }
         }
@@ -203,7 +197,7 @@ void sub_0000000140F36270(Object_140F36270* pArg1, Object_140F36270_1* pArg2)
             ++nLocal7;
             if (!sub_00000001409A5180(pLocal2, 18, 3))
             {
-                QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal3, 1);
+                QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal3, 1);
                 return;
             }
         }
@@ -213,7 +207,7 @@ void sub_0000000140F36270(Object_140F36270* pArg1, Object_140F36270_1* pArg2)
             ++nLocal8;
             if (!sub_00000001409A5180(pLocal2, 18, 6))
             {
-                QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal3, 2);
+                QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal3, 2);
                 return;
             }
         }
@@ -223,7 +217,7 @@ void sub_0000000140F36270(Object_140F36270* pArg1, Object_140F36270_1* pArg2)
             ++nLocal9;
             if (!sub_00000001409A5180(pLocal2, 18, 4))
             {
-                QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal3, 3);
+                QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal3, 3);
                 return;
             }
         }
@@ -231,34 +225,34 @@ void sub_0000000140F36270(Object_140F36270* pArg1, Object_140F36270_1* pArg2)
         {
             if (nLocal6 != 0)
             {
-                QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal3, 10);
+                QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal3, 10);
                 return;
             }
             if (nLocal8 != 0)
             {
-                QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal3, 8);
+                QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal3, 8);
                 return;
             }
             if (nLocal7 != 0)
             {
-                QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal3, 7);
+                QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal3, 7);
                 return;
             }
             if (nLocal9 != 0)
             {
-                QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal3, 9);
+                QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal3, 9);
                 return;
             }
-            QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal3, 6);
+            QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal3, 6);
             return;
         }
         if (nLocal5 != 0)
         {
-            QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal3, 11);
+            QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal3, 11);
             return;
         }
         if (sub_00000001409A5180(pLocal2, 18, 2))
-            QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal3, 6);
+            QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal3, 6);
     }
 }
 

@@ -1,4 +1,5 @@
 #pragma once
+#include "D2Common/Types.h"
 // What the files of D2Common/Path share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
@@ -52,8 +53,7 @@ struct Object_1409E9BF0;
 struct Object_1409E9D90;
 struct Object_1409E9F30;
 struct Object_1409E9F60;
-struct Object_1409EA2D0;
-struct Object_1409EA830;
+struct Object_1409E9060;
 struct Object_1409EA860;
 struct Object_1409EAB70;
 struct Object_1409EB670;
@@ -64,19 +64,12 @@ struct Object_1409ED610;
 struct Object_1409EF020;
 struct Object_1409EF050;
 struct Object_1409F1710;
-struct Object_1409F2290;
-struct Object_1409F2320;
+struct Object_14091DE30;
 struct Object_1409F2400;
-struct Object_1409F2690;
-struct Object_140A65CD0_1;
-struct Object_140A66210;
-struct Object_140A66210_1;
-struct Object_140A66210_3;
+struct Object_140B08A30;
 struct Object_140A66210_4;
 struct Object_140A66650;
-struct Object_140AD21D0_1;
-struct Object_140AD2670_1;
-struct Object_140AD26B0_1;
+struct Object_140AD4E60;
 struct Object_140AD2780;
 struct Object_140AD28D0;
 struct Object_140AD2990;
@@ -86,30 +79,22 @@ struct Object_140AD31A0;
 struct Object_140AD3320;
 struct Object_140AD3560;
 struct Object_140AD4470_value;
-struct Object_140AD55F0_1;
-struct Object_140AD6AF0;
 struct Object_140AD9110;
 struct Object_140AD95B0;
-struct Object_140AD95B0_1;
 struct Object_140ADAC10_1;
-struct Object_140ADAC10_2;
-struct Object_140B07FB0;
+struct Object_140AD46A0;
+struct Object_1409EECD0;
 struct Object_140B080F0;
 struct Object_140B080F0_1;
 struct Object_140B08390;
-struct Object_140B08390_1;
+struct Object_140A684E0_1;
 struct Object_140B08640_2;
-struct Object_140B08A30;
-struct Object_140B08A30_1;
-struct Object_140B08BD0_1;
-struct Object_140B08C20;
-struct Object_140B08C20_1;
-struct Object_140B09040;
+struct Object_140B7D740;
 struct Object_140B79DD0;
 struct Object_140B7BFE0;
 struct Object_140B7C4E0;
-struct Object_140B7E280_2;
-struct Object_140B7E280_3;
+struct Object_140B7E180_1;
+struct Object_140B7E180_7;
 struct Object_140B7E280_4;
 struct Object_140B7EA10_1;
 struct PathTrail;
@@ -170,11 +155,11 @@ void sub_00000001409EA000(UNIT* pArg1, int nArg2);   // 0x00000001409EA000
 void sub_00000001409EA070(UNIT* pArg1);   // 0x00000001409EA070
 void sub_00000001409EA170(void* pArg1, int nArg2);   // 0x00000001409EA170
 int PATH_ComputeSquaredDistance(int nArg1, int nArg2, int nArg3, int nArg4);   // 0x00000001409EA270
-int sub_00000001409EA2D0(Object_1409EA2D0* pArg1);   // 0x00000001409EA2D0
+int sub_00000001409EA2D0(Object_1409E9810* pArg1);   // 0x00000001409EA2D0
 void sub_00000001409EA300(void* pArg1);   // 0x00000001409EA300
 void PATH_AddCollisionFootprintForUnit(void* pArg1);   // 0x00000001409EA330
 int PATH_RemoveCollisionFootprintForUnit(UNIT* pArg1, int nArg2);   // 0x00000001409EA510
-int sub_00000001409EA830(Object_1409EA830* pArg1);   // 0x00000001409EA830
+int sub_00000001409EA830(Object_1409E9060* pArg1);   // 0x00000001409EA830
 int sub_00000001409EA860(Object_1409EA860* pArg1);   // 0x00000001409EA860
 int sub_00000001409EA890(unsigned char nArg1, int nArg2);   // 0x00000001409EA890
 int sub_00000001409EA9B0(UNIT* pArg1, int nArg2);   // 0x00000001409EA9B0
@@ -218,10 +203,10 @@ bool sub_00000001409F19C0(float fArg1, float fArg2, float fArg3);   // 0x0000000
 float sub_00000001409F1CE0(float fArg1, float fArg2, float fArg3, float fArg4, float fArg5);   // 0x00000001409F1CE0
 float sub_00000001409F1D60(float fArg1, float fArg2, float fArg3, float fArg4, float fArg5);   // 0x00000001409F1D60
 int sub_00000001409F1FB0(unsigned short nArg1);   // 0x00000001409F1FB0
-void* sub_00000001409F2290(Object_1409F2290* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x00000001409F2290
-void* sub_00000001409F2320(Object_1409F2320* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x00000001409F2320
+void* sub_00000001409F2290(Object_14091DE30* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x00000001409F2290
+void* sub_00000001409F2320(Object_14091DE30* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x00000001409F2320
 void* sub_00000001409F2400(Object_1409F2400* pArg1);   // 0x00000001409F2400
-void* sub_00000001409F2690(Object_1409F2690* pArg1, unsigned long long nArg2);   // 0x00000001409F2690
+void* sub_00000001409F2690(Object_1409F1710* pArg1, unsigned long long nArg2);   // 0x00000001409F2690
 bool sub_00000001409F2D60(void* pArg1, void* pArg2);   // 0x00000001409F2D60
 int sub_00000001409F2FF0(void* pTarget, const char* pszFormat, ...);   // 0x00000001409F2FF0
 int sub_00000001409F3040(void* pArg1, const char* pArg2, char* pArg3);   // 0x00000001409F3040
@@ -230,9 +215,9 @@ float sub_00000001409F3640(float fArg1, float fArg2, float fArg3);   // 0x000000
 int sub_00000001409F3770(void* pArg1);   // 0x00000001409F3770
 
 // PathMisc.cpp
-int sub_0000000140AD21D0(Object_140AD21D0_1* pArg1);   // 0x0000000140AD21D0
-int sub_0000000140AD2670(Object_140AD2670_1* pArg1);   // 0x0000000140AD2670
-int sub_0000000140AD26B0(Object_140AD26B0_1* pArg1);   // 0x0000000140AD26B0
+int sub_0000000140AD21D0(Object_140AD4E60* pArg1);   // 0x0000000140AD21D0
+int sub_0000000140AD2670(Object_140AD4E60* pArg1);   // 0x0000000140AD2670
+int sub_0000000140AD26B0(Object_140AD4E60* pArg1);   // 0x0000000140AD26B0
 int sub_0000000140AD2780(Object_140AD2780* pArg1);   // 0x0000000140AD2780
 int sub_0000000140AD28D0(Object_140AD28D0* pArg1);   // 0x0000000140AD28D0
 int sub_0000000140AD2990(Object_140AD2990* pArg1);   // 0x0000000140AD2990
@@ -243,14 +228,14 @@ int sub_0000000140AD31A0(unsigned int nArg1, int nArg2, void* pArg3, int nArg4, 
 bool sub_0000000140AD3320(Object_140AD3320* pArg1);   // 0x0000000140AD3320
 void sub_0000000140AD3560(void* pArg1, Object_140AD3560* pArg2, PathTrail* pArg3, int nArg4, unsigned char nArg5);   // 0x0000000140AD3560
 bool sub_0000000140AD4470(UNIT* player, unsigned int nArg2, Object_140AD4470_value* pArg3, Object_140AD4470_value* pArg4, void** pArg5);   // 0x0000000140AD4470
-int sub_0000000140AD55F0(Object_140AD55F0_1* pArg1);   // 0x0000000140AD55F0
+int sub_0000000140AD55F0(Object_140AD4E60* pArg1);   // 0x0000000140AD55F0
 void sub_0000000140AD5840(D2PathInfoStrc* ptInfo, const D2Vector& tFrom, const D2Vector& tDirection, int nMaxDistance, D2PathCoordStrc* ptBest, float* pfDistance, float* pfDot, unsigned short* pnBlocked);   // 0x0000000140AD5840
 int sub_0000000140AD5DB0(D2PathInfoStrc* pArg1);   // 0x0000000140AD5DB0
-void PATH_GetScaledDirectionVector(int nArg1, int nArg2, int nArg3, Object_140AD6AF0* pArg4);   // 0x0000000140AD6AF0
+void PATH_GetScaledDirectionVector(int nArg1, int nArg2, int nArg3, D2FixedPointCoords* pArg4);   // 0x0000000140AD6AF0
 void* sub_0000000140AD9110(Object_140AD9110* pArg1, Object_140AD9110* pArg2, void** pArg3, unsigned char nArg4);   // 0x0000000140AD9110
-bool sub_0000000140AD95B0(Object_140AD95B0* pArg1, Object_140AD95B0_1* pArg2);   // 0x0000000140AD95B0
+bool sub_0000000140AD95B0(Object_140AD95B0* pArg1, Object_140AD95B0* pArg2);   // 0x0000000140AD95B0
 void* sub_0000000140ADA700(void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140ADA700
-void* sub_0000000140ADAC10(Object_140ADAC10_1* pArg1, Object_140ADAC10_2* pArg2);   // 0x0000000140ADAC10
+void* sub_0000000140ADAC10(Object_140ADAC10_1* pArg1, Object_140AD46A0* pArg2);   // 0x0000000140ADAC10
 
 // PathUtil.cpp
 int sub_0000000140B07A50(int nArg1, int nArg2, int nArg3, int nArg4);   // 0x0000000140B07A50
@@ -261,27 +246,27 @@ void sub_0000000140B07D00(int nArg1, int nArg2, int* pArg3);   // 0x0000000140B0
 int sub_0000000140B07DD0(unsigned int nArg1, unsigned int nArg2);   // 0x0000000140B07DD0
 int sub_0000000140B07E20(unsigned int nArg1, unsigned int nArg2);   // 0x0000000140B07E20
 void sub_0000000140B07EC0(int* pArg1, int* pArg2);   // 0x0000000140B07EC0
-void sub_0000000140B07FB0(Object_140B07FB0* ptPath);   // 0x0000000140B07FB0
+void sub_0000000140B07FB0(Object_1409EECD0* ptPath);   // 0x0000000140B07FB0
 int sub_0000000140B080F0(Object_140B080F0_1* pArg1, Object_140B080F0* pArg2);   // 0x0000000140B080F0
-void sub_0000000140B08390(Object_140B08390_1* pArg1, Object_140B08390* ptPath);   // 0x0000000140B08390
+void sub_0000000140B08390(Object_140A684E0_1* pArg1, Object_140B08390* ptPath);   // 0x0000000140B08390
 int sub_0000000140B08510(unsigned int nArg1, unsigned int nArg2);   // 0x0000000140B08510
 void* sub_0000000140B085C0(unsigned int nArg1);   // 0x0000000140B085C0
 int sub_0000000140B08610(void* pArg1);   // 0x0000000140B08610
 unsigned char sub_0000000140B08640(unsigned int nArg1, unsigned int nArg2, void* pArg3, int nArg4, Object_140B08640_2* pArg5);   // 0x0000000140B08640
 bool sub_0000000140B08880(void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140B08880
 unsigned char sub_0000000140B08950(int nArg1, int nArg2, int* pArg3, int nArg4);   // 0x0000000140B08950
-int sub_0000000140B08A30(Object_140B08A30* ptPath, int nArg2, Object_140B08A30_1* ptGameCoord);   // 0x0000000140B08A30
-int sub_0000000140B08BD0(Object_140B08BD0_1* pArg1, D2PathCoordStrc* pArg2);   // 0x0000000140B08BD0
-int sub_0000000140B08C20(Object_140B08C20* pArg1, unsigned int nArg2, Object_140B08C20_1* pArg3);   // 0x0000000140B08C20
+int sub_0000000140B08A30(Object_140B08A30* ptPath, int nArg2, Object_140B7D740* ptGameCoord);   // 0x0000000140B08A30
+int sub_0000000140B08BD0(Object_140B08A30* pArg1, D2PathCoordStrc* pArg2);   // 0x0000000140B08BD0
+int sub_0000000140B08C20(Object_140B08A30* pArg1, unsigned int nArg2, Object_140B7D740* pArg3);   // 0x0000000140B08C20
 int sub_0000000140B08C90(int nArg1, int nArg2, int nArg3, int nArg4);   // 0x0000000140B08C90
 void sub_0000000140B08F60(int nArg1, int nArg2, int nArg3, int nArg4, int* pArg5);   // 0x0000000140B08F60
-int sub_0000000140B09040(Object_140B09040* pArg1);   // 0x0000000140B09040
+int sub_0000000140B09040(Object_140B080F0* pArg1);   // 0x0000000140B09040
 bool sub_0000000140B09870(int* pArg1, int* pArg2, int* pArg3);   // 0x0000000140B09870
 int sub_0000000140B098D0(int nArg1, int nArg2);   // 0x0000000140B098D0
 
 // PathWF.cpp
 int sub_0000000140B7D300(D2PathInfoStrc* ptPathInfo);   // 0x0000000140B7D300
-int sub_0000000140B7E280(D2PathInfoStrc* pArg1, int nArg2, Object_140B7E280_4* pArg3, Object_140B7E280_2* pArg4, Object_140B7E280_3* pArg5, int nArg6, int nArg7);   // 0x0000000140B7E280
+int sub_0000000140B7E280(D2PathInfoStrc* pArg1, int nArg2, Object_140B7E280_4* pArg3, Object_140B7E180_1* pArg4, Object_140B7E180_7* pArg5, int nArg6, int nArg7);   // 0x0000000140B7E280
 int sub_0000000140B7EA10(int nArg1, D2PathCoordStrc* pArg2, Object_140B7EA10_1* pArg3, int nArg4, unsigned char nArg5);   // 0x0000000140B7EA10
 
 // Step.cpp
@@ -291,9 +276,9 @@ int sub_0000000140A65700(Object_140A66650* pArg1, UNIT* hUnit, Room_140263330* p
 void D2Common_10235_PATH_UpdateRiderPath(void* pArg1, void* pArg2);   // 0x0000000140A65970
 int sub_0000000140A65AC0(UNIT* pArg1);   // 0x0000000140A65AC0
 int sub_0000000140A65B80(UNIT* pArg1, int nArg2);   // 0x0000000140A65B80
-int sub_0000000140A65CD0(Object_140A65CD0_1* pArg1, int nArg2, int nArg3);   // 0x0000000140A65CD0
+int sub_0000000140A65CD0(Object_140B08A30* pArg1, int nArg2, int nArg3);   // 0x0000000140A65CD0
 int PATH_GetDirectionBetweenFixedPoints(D2FixedPointCoords tFrom, D2FixedPointCoords tTo);   // 0x0000000140A661D0
-void sub_0000000140A66210(Object_140A66210 tArg1, Object_140A66210_1 tArg2, Object_140A66210_3* pArg3, Object_140A66210_4* pArg4);   // 0x0000000140A66210
+void sub_0000000140A66210(D2FixedPointCoords tArg1, D2FixedPointCoords tArg2, D2FixedPointCoords* pArg3, Object_140A66210_4* pArg4);   // 0x0000000140A66210
 void sub_0000000140A66420(unsigned int nArg1, unsigned int nArg2, void* pArg3, void* pArg4);   // 0x0000000140A66420
 void* sub_0000000140A68390(UNIT* pArg1);   // 0x0000000140A68390
 float sub_0000000140A69DF0(float* pArg1, float* pArg2, float* pArg3, float fArg4, float fArg5);   // 0x0000000140A69DF0

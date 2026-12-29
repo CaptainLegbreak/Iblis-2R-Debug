@@ -8,6 +8,7 @@
 #include "D2Common/CmnRand.h"
 #include "bc/assert.h"
 #include "D2Game/AiPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct D2AiFindStrc;
@@ -15,50 +16,38 @@ struct D2DynamicPathStrc;
 struct D2GameCreateInfoStrc;
 struct D2MonStats2Txt;
 struct D2UnitStrc;
-struct Object_140CC5110_1;
+struct D2AiCmdStrc;
 struct Object_140E041B0_3;
-struct Object_140E041B0_6;
+struct D2GameStrc;
 struct Object_140E80040;
-struct Object_140EB4150;
 struct Object_140EB42D0;
 struct Object_140EB42D0_1;
 struct Object_140EB42D0_2;
-struct Object_140EB42D0_5;
 struct Object_140EB48A0;
 struct Object_140EB4F80;
 struct Object_140EB4F80_1;
 struct Object_140EB4F80_2;
 struct Object_140EB4F80_3;
-struct Object_140EB5710;
+struct Object_140C17800;
 struct Object_140EB5710_1;
 struct Object_140EB5710_2;
 struct Object_140EB5990;
 struct Object_140EB5990_1;
-struct Object_140EB5C80;
 struct Object_140EB5C80_1;
-struct Object_140EB5C80_2;
 struct Object_140EB60D0;
-struct Object_140EB60D0_1;
-struct Object_140EB6810;
-struct Object_140EB6810_1;
-struct Object_140EB6B70;
-struct Object_140EB6B70_1;
 struct Object_140EB6F20;
 struct Object_140EB6F20_1;
-struct Object_140EB6F20_3;
 struct Object_140EB6F20_4;
-struct Object_140EB6F20_5;
-struct Object_140EB6F20_6;
+struct Object_140C17800_1;
 struct Object_140EB7D30;
 struct Object_140EB9760;
 struct Object_140EB9760_1;
-struct Object_140EB9760_2;
+struct Object_140CBA8C0_2;
 struct Object_140EB9850;
 struct Object_140EB9850_1;
 struct Object_140EB9850_2;
 struct Object_140EB9850_3;
 struct Object_140EB9970;
-struct Object_140EB9970_1;
 struct Object_140EB9970_2;
 struct Object_140EB9970_AIBAAL_SummonClone;
 struct Object_140EB9D80;
@@ -72,14 +61,17 @@ struct D2GameCreateInfoStrc
     int n04 = 0;                            // 0x04
     unsigned char n08 = 0;                  // 0x08
 };
-struct Object_140EB4150
+struct Object_140EB60D0
 {
-    void* _unk0x00[2];
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    int _unk0x1C;
-    void* _unk0x20[1];
+    char _unk0x00[0x44];
+    int n44;                                // 0x44
+    int n48;                                // 0x48
+};
+struct Object_140EB42D0_2
+{
+    char _unk0x00[0x1C4];
+    unsigned short a1C4[8];                 // 0x1C4
+    unsigned char a1D4[1];                  // 0x1D4
 };
 struct Object_140EB42D0
 {
@@ -115,32 +107,6 @@ struct Object_140EB42D0_1
     char _unk0x08[0x20];
     void* p28;                          // 0x28
 };
-struct Object_140EB42D0_2
-{
-    char _unk0x00[0x1C4];
-    unsigned short a1C4[8];
-    unsigned char a1D4[1];
-};
-struct Object_140EB42D0_5
-{
-    char _unk0x00[0x1C4];
-    unsigned short a1C4[8];
-    unsigned char a1D4[1];
-};
-struct Object_140EB48A0
-{
-    void* _unk0x00[2];
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    int _unk0x1C;
-    void* _unk0x20[2];
-};
-struct Object_140EB4F80
-{
-    void* p00;                          // 0x00
-    unsigned char n08;                  // 0x08
-};
 struct Object_140EB4F80_1
 {
     void* hUnit;                          // 0x00
@@ -154,10 +120,6 @@ struct Object_140EB4F80_2
 struct Object_140EB4F80_3
 {
     int n00;                            // 0x00
-};
-struct Object_140EB5710
-{
-    int _unk0x00[3];
 };
 struct Object_140EB5710_1
 {
@@ -188,10 +150,6 @@ struct Object_140EB5990_1
     int _unk0x14;
     void* _unk0x18[2];
 };
-struct Object_140EB5C80
-{
-    int _unk0x00[3];
-};
 struct Object_140EB5C80_1
 {
     int n00;                            // 0x00
@@ -212,74 +170,13 @@ struct Object_140EB5C80_1
     int n2C;                            // 0x2C
     void* _unk0x30[1];
 };
-struct Object_140EB5C80_2
-{
-    char _unk0x00[0x48];
-    int n48;                            // 0x48
-};
-struct Object_140EB60D0
-{
-    char _unk0x00[0x44];
-    int n44;                                // 0x44
-};
-struct Object_140EB60D0_1
-{
-    char _unk0x00[0x14];
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-};
-struct Object_140EB6810
-{
-    char _unk0x00[0x48];
-    int n48;                            // 0x48
-};
-struct Object_140EB6810_1
-{
-    void* _unk0x00[1];
-    int _unk0x08;
-    int n0C;                            // 0x0C
-    void* _unk0x10[1];
-};
-struct Object_140EB6B70
-{
-    char _unk0x00[0x44];
-    int n44;                            // 0x44
-};
-struct Object_140EB6B70_1
-{
-    char _unk0x00[0x14];
-    int n14;                            // 0x14
-    int n18;                            // 0x18
-};
-struct Object_140EB6F20
-{
-    void* _unk0x00[4];
-};
 struct Object_140EB6F20_1
 {
     void* _unk0x00[6];
 };
-struct Object_140EB6F20_3
-{
-    int _unk0x00[3];
-};
 struct Object_140EB6F20_4
 {
     void* _unk0x00[2];
-};
-struct Object_140EB6F20_5
-{
-    unsigned char n00;                  // 0x00
-    unsigned char _unk0x01;
-    unsigned short _unk0x02;
-    int _unk0x04;
-    void* _unk0x08[1];
-    void* p10;                          // 0x10
-};
-struct Object_140EB6F20_6
-{
-    char _unk0x00[0x48];
-    int n48;                            // 0x48
 };
 struct Object_140EB7D30
 {
@@ -302,10 +199,6 @@ struct Object_140EB9760
     void* p00;                          // 0x00
 };
 struct Object_140EB9760_1
-{
-    void* p00;                          // 0x00
-};
-struct Object_140EB9760_2
 {
     void* p00;                          // 0x00
 };
@@ -333,18 +226,13 @@ struct Object_140EB9970
     void* p00;                          // 0x00
     unsigned char n08;                  // 0x08
 };
-struct Object_140EB9970_1
-{
-    void* p00;                          // 0x00
-    unsigned char n08;                  // 0x08
-};
 struct Object_140EB9970_2
 {
     void* _unk0x00[3];
 };
 struct Object_140EB9970_AIBAAL_SummonClone
 {
-    Object_140EB9970_AIBAAL_SummonClone(Object_140EB9970_1*);   // 0x0000000140EB9970
+    Object_140EB9970_AIBAAL_SummonClone(Object_140EB6F20*);   // 0x0000000140EB9970
     Object_140EB9970_AIBAAL_SummonClone(const Object_140EB9970_AIBAAL_SummonClone&);
     void* _unk0x00[4];
 };
@@ -369,13 +257,13 @@ static int sub_0000000140EB55B0(void* pArg1);
 static int AI_GetRandomArrayIndex(int* pArg1, int nArg2, UNIT* pArg3);
 static int AIBAAL_RollMeleeAiParam(void* pArg1, void* pArg2, void* pArg3, void* pArg4, int nArg5, int nArg6);
 static int AIBAAL_RollRangedAiParam(void* pArg1, void* pArg2, void* pArg3, void* pArg4, int nArg5, int nArg6, int nArg7, int nArg8);
-static int AIBAAL_RollRandomAiParamForNonCollidingUnit(void* pArg1, Object_140EB5C80_2* pArg2, void* pArg3, void* pArg4, int nArg5, int nArg6, int nArg7, int nArg8, int nArg9);
-static int AIBAAL_RollRandomAiParam(D2GameStrc* pArg1, UNIT* pArg2, Object_140EB60D0* pArg3, UNIT* pArg4, int nArg5, int nArg6, Object_140EB60D0_1* pArg7);
+static int AIBAAL_RollRandomAiParamForNonCollidingUnit(void* pArg1, Object_140EB60D0* pArg2, void* pArg3, void* pArg4, int nArg5, int nArg6, int nArg7, int nArg8, int nArg9);
+static int AIBAAL_RollRandomAiParam(D2GameStrc* pArg1, UNIT* pArg2, Object_140EB60D0* pArg3, UNIT* pArg4, int nArg5, int nArg6, D2AiCmdStrc* pArg7);
 static int sub_0000000140EB6420(void* pArg1, void* pArg2, void* pArg3, void* pArg4, void*, int nArg6);
 static int sub_0000000140EB65F0(void* pArg1, void* pArg2, void* pArg3, void* pArg4, int nArg5, int nArg6, int nArg7);
-static int sub_0000000140EB6810(void* pArg1, Object_140EB6810* pArg2, void* pArg3, void* pArg4, int nArg5, int nArg6, int nArg7, void*, int nArg9);
-static int sub_0000000140EB6B70(void* pArg1, void* pArg2, Object_140EB6B70* pArg3, void* pArg4, int nArg5, int nArg6, Object_140EB6B70_1* pArg7);
-static bool AIBAAL_SummonClone(D2GameStrc* pArg1, UNIT* pArg2, Object_140EB6F20_6* pArg3);
+static int sub_0000000140EB6810(void* pArg1, Object_140EB60D0* pArg2, void* pArg3, void* pArg4, int nArg5, int nArg6, int nArg7, void*, int nArg9);
+static int sub_0000000140EB6B70(void* pArg1, void* pArg2, Object_140EB60D0* pArg3, void* pArg4, int nArg5, int nArg6, D2AiCmdStrc* pArg7);
+static bool AIBAAL_SummonClone(D2GameStrc* pArg1, UNIT* pArg2, Object_140EB60D0* pArg3);
 static void AIBAAL_MainSkillHandler(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick, UNIT* hTarget, int eAction, D2AiCmdStrc* ptCmd);
 
 
@@ -388,15 +276,15 @@ void sub_0000000140EB4150(void* pArg1, UNIT* pArg2, void** pArg3)
     void* pLocal4 = AIGENERAL_GetAiCommandFromParam(pArg2, 7, 0);
     if (!pLocal4)
     {
-        Object_140EB4150 tLocal5;
-        tLocal5.n10 = 7;
-        tLocal5.n14 = UnitGetGameX(pArg2);
-        tLocal5.n18 = UnitGetGameY(pArg2);
-        sub_0000000140CC5110((D2GameStrc*)pArg1, pArg2, (Object_140CC5110_1*)(&tLocal5));
+        D2AiCmdStrc tLocal5;
+        tLocal5.eCmd = 7;
+        tLocal5.nX = UnitGetGameX(pArg2);
+        tLocal5.nY = UnitGetGameY(pArg2);
+        sub_0000000140CC5110((D2GameStrc*)pArg1, pArg2, (D2AiCmdStrc*)(&tLocal5));
         pLocal4 = AIGENERAL_GetAiCommandFromParam(pArg2, 7, 0);
     }
     void* pLocal6 = *pArg3;
-    int nLocal7 = AIBAAL_RollRandomAiParam((D2GameStrc*)pArg1, pArg2, (Object_140EB60D0*)pLocal6, (UNIT*)pLocal3, nLocal1, nLocal2, (Object_140EB60D0_1*)pLocal4);
+    int nLocal7 = AIBAAL_RollRandomAiParam((D2GameStrc*)pArg1, pArg2, (Object_140EB60D0*)pLocal6, (UNIT*)pLocal3, nLocal1, nLocal2, (D2AiCmdStrc*)pLocal4);
     AIBAAL_MainSkillHandler((D2GameStrc*)pArg1, pArg2, (D2AiTickStrc*)pLocal6, (UNIT*)pLocal3, nLocal7, (D2AiCmdStrc*)pLocal4);
     sub_0000000140CC98F0((D2GameStrc*)pArg1, pArg2, 25);
 }
@@ -473,16 +361,16 @@ void sub_0000000140EB42D0(D2GameStrc* pArg1, void* pArg2, Object_140EB42D0_1* pA
         tLocal6.n10 = 7;
         tLocal6.n14 = UnitGetGameX((UNIT*)pArg2);
         tLocal6.n18 = UnitGetGameY((UNIT*)pArg2);
-        sub_0000000140CC5110(pArg1, (UNIT*)pArg2, (Object_140CC5110_1*)(&tLocal6));
+        sub_0000000140CC5110(pArg1, (UNIT*)pArg2, (D2AiCmdStrc*)(&tLocal6));
         pLocal9 = AIGENERAL_GetAiCommandFromParam((UNIT*)pArg2, 7, 0);
     }
     void* pLocal10 = pArg3->p00;
-    int nLocal11 = sub_0000000140EB6B70(pArg1, pArg2, (Object_140EB6B70*)pLocal10, pLocal3, nLocal1, nLocal2, (Object_140EB6B70_1*)pLocal9);
+    int nLocal11 = sub_0000000140EB6B70(pArg1, pArg2, (Object_140EB60D0*)pLocal10, pLocal3, nLocal1, nLocal2, (D2AiCmdStrc*)pLocal9);
     if (pLocal3)
     {
         if (UNITS_TestCollisionWithUnit((UNIT*)pArg2, (UNIT*)pLocal3, 6))
         {
-            Object_140EB42D0_5* pLocal12 = (Object_140EB42D0_5*)pArg3->p28;
+            Object_140EB42D0_2* pLocal12 = (Object_140EB42D0_2*)pArg3->p28;
             int nLocal13 = UnitGetGameY((UNIT*)pLocal3);
             int nLocal14 = UnitGetGameX((UNIT*)pLocal3);
             int nLocal15 = (short)pLocal12->a1C4[4];
@@ -523,11 +411,11 @@ void sub_0000000140EB48A0(D2GameStrc* pArg1, UNIT* pArg2, void** pArg3)
         tLocal6.n10 = 7;
         tLocal6.n14 = UnitGetGameX(pArg2);
         tLocal6.n18 = UnitGetGameY(pArg2);
-        sub_0000000140CC5110(pArg1, pArg2, (Object_140CC5110_1*)(&tLocal6));
+        sub_0000000140CC5110(pArg1, pArg2, (D2AiCmdStrc*)(&tLocal6));
         pLocal5 = AIGENERAL_GetAiCommandFromParam(pArg2, 7, 0);
     }
     void* pLocal7 = *pArg3;
-    int nLocal8 = AIBAAL_RollRandomAiParam(pArg1, pArg2, (Object_140EB60D0*)pLocal7, (UNIT*)pLocal4, nLocal2, nLocal3, (Object_140EB60D0_1*)pLocal5);
+    int nLocal8 = AIBAAL_RollRandomAiParam(pArg1, pArg2, (Object_140EB60D0*)pLocal7, (UNIT*)pLocal4, nLocal2, nLocal3, (D2AiCmdStrc*)pLocal5);
     if (nLocal8 == 7 || nLocal8 == 9 || nLocal8 == 14 || nLocal8 == 15)
         nLocal8 = 2;
     if (pLocal4)
@@ -797,7 +685,7 @@ static int AIBAAL_RollMeleeAiParam(void* pArg1, void* pArg2, void* pArg3, void* 
     int aLocal4[] = { 0, 50, 0, 0, 0, 0, 0, 0, 20, 30, 150, 10, 10, 70, 40, 0 };
     Object_140EB5710_2 tLocal2;
     Object_140EB5710_1 tLocal1;
-    *(Object_140EB5710*)(&tLocal2.n04) = *(Object_140EB5710*)sub_0000000140C99B60(&tLocal1, pArg1, pArg3);
+    *(Object_140C17800*)(&tLocal2.n04) = *(Object_140C17800*)sub_0000000140C99B60(&tLocal1, pArg1, pArg3);
     unsigned char nLocal3 = tLocal2.n04;
     if (!nLocal3)
     {
@@ -873,11 +761,11 @@ static int AIBAAL_RollRangedAiParam(void* pArg1, void* pArg2, void* pArg3, void*
 }
 
 // 0x0000000140EB5C80
-static int AIBAAL_RollRandomAiParamForNonCollidingUnit(void* pArg1, Object_140EB5C80_2* pArg2, void* pArg3, void* pArg4, int nArg5, int nArg6, int nArg7, int nArg8, int nArg9)
+static int AIBAAL_RollRandomAiParamForNonCollidingUnit(void* pArg1, Object_140EB60D0* pArg2, void* pArg3, void* pArg4, int nArg5, int nArg6, int nArg7, int nArg8, int nArg9)
 {
     int aLocal3[] = { 0, 100, 5, 5, 5, 0, 5, 0, 40, 40, 0, 70, 80, 60, 20, 20 };
     Object_140EB5C80_1 tLocal1;
-    *(Object_140EB5C80*)(&tLocal1.n04) = *(Object_140EB5C80*)sub_0000000140C99B60(&tLocal1.n10, pArg1, pArg3);
+    *(Object_140C17800*)(&tLocal1.n04) = *(Object_140C17800*)sub_0000000140C99B60(&tLocal1.n10, pArg1, pArg3);
     unsigned char nLocal2 = tLocal1.n04;
     if (!nLocal2)
     {
@@ -914,7 +802,7 @@ static int AIBAAL_RollRandomAiParamForNonCollidingUnit(void* pArg1, Object_140EB
     {
         aLocal3[8] += 30;
     }
-    MONSTER_GetPlayerCountBonus((Object_140E041B0_6*)pArg1, (Object_140E041B0_3*)(&tLocal1.n20), UnitGetRoom((UNIT*)pArg3), pArg3);
+    MONSTER_GetPlayerCountBonus((D2GameStrc*)pArg1, (Object_140E041B0_3*)(&tLocal1.n20), UnitGetRoom((UNIT*)pArg3), pArg3);
     if (nArg5 < 2 && tLocal1.n2C < 2)
     {
         aLocal3[8] = 0;
@@ -944,7 +832,7 @@ static int AIBAAL_RollRandomAiParamForNonCollidingUnit(void* pArg1, Object_140EB
 }
 
 // 0x0000000140EB60D0
-static int AIBAAL_RollRandomAiParam(D2GameStrc* pArg1, UNIT* pArg2, Object_140EB60D0* pArg3, UNIT* pArg4, int nArg5, int nArg6, Object_140EB60D0_1* pArg7)
+static int AIBAAL_RollRandomAiParam(D2GameStrc* pArg1, UNIT* pArg2, Object_140EB60D0* pArg3, UNIT* pArg4, int nArg5, int nArg6, D2AiCmdStrc* pArg7)
 {
     int nLocal1 = pArg3->n44;
     if (nLocal1 != 0)
@@ -968,14 +856,14 @@ static int AIBAAL_RollRandomAiParam(D2GameStrc* pArg1, UNIT* pArg2, Object_140EB
     {
         int nLocal7 = PLAYER_GetUniqueIdFromPlayerData(pArg4);
         pLocal5 = (UNIT*)SUNIT_GetServerUnit(pArg1, 2, nLocal7);
-        if (pLocal5 && RoomGetLevelID(UnitGetRoom(pLocal5)) == 132 && (!pArg7 || (unsigned int)sub_00000001409A27E0(pLocal5, pArg7->n14, pArg7->n18) < 75))
+        if (pLocal5 && RoomGetLevelID(UnitGetRoom(pLocal5)) == 132 && (!pArg7 || (unsigned int)sub_00000001409A27E0(pLocal5, pArg7->nX, pArg7->nY) < 75))
             nLocal6 = 1;
     }
     int nLocal8 = 0;
     int nLocal9 = 0;
     if (pArg7)
     {
-        int nLocal10 = sub_0000000140E901B0(pArg4, pArg7->n14, pArg7->n18);
+        int nLocal10 = sub_0000000140E901B0(pArg4, pArg7->nX, pArg7->nY);
         if (nLocal10 > 75)
             nLocal8 = 1;
         if (nLocal10 > 100)
@@ -986,7 +874,7 @@ static int AIBAAL_RollRandomAiParam(D2GameStrc* pArg1, UNIT* pArg2, Object_140EB
     if (nLocal11 != 0)
         return AIBAAL_RollMeleeAiParam(pArg1, pArg3, pArg2, pArg4, nLocal6, nLocal12);
     else if (nLocal12 != 0)
-        return AIBAAL_RollRandomAiParamForNonCollidingUnit(pArg1, (Object_140EB5C80_2*)pArg3, pArg2, pArg4, nArg6, nLocal8, nLocal9, nLocal6, nArg5);
+        return AIBAAL_RollRandomAiParamForNonCollidingUnit(pArg1, pArg3, pArg2, pArg4, nArg6, nLocal8, nLocal9, nLocal6, nArg5);
     else
         return AIBAAL_RollRangedAiParam(pArg1, pArg3, pArg2, pArg4, nArg6, nLocal8, nLocal9, nLocal6);
 }
@@ -1047,7 +935,7 @@ static int sub_0000000140EB65F0(void* pArg1, void* pArg2, void* pArg3, void* pAr
 }
 
 // 0x0000000140EB6810
-static int sub_0000000140EB6810(void* pArg1, Object_140EB6810* pArg2, void* pArg3, void* pArg4, int nArg5, int nArg6, int nArg7, void*, int nArg9)
+static int sub_0000000140EB6810(void* pArg1, Object_140EB60D0* pArg2, void* pArg3, void* pArg4, int nArg5, int nArg6, int nArg7, void*, int nArg9)
 {
     int aLocal1[] = { 0, 0, 80, 5, 0, 0, 20, 0, 10, 10, 0, 70, 80, 60, 80, 20 };
     aLocal1[15] -= pArg2->n48 * 10;
@@ -1078,8 +966,8 @@ static int sub_0000000140EB6810(void* pArg1, Object_140EB6810* pArg2, void* pArg
     {
         aLocal1[8] += 30;
     }
-    Object_140EB6810_1 tLocal3;
-    MONSTER_GetPlayerCountBonus((Object_140E041B0_6*)pArg1, (Object_140E041B0_3*)(&tLocal3), UnitGetRoom((UNIT*)pArg3), pArg3);
+    Object_140E041B0_3 tLocal3;
+    MONSTER_GetPlayerCountBonus((D2GameStrc*)pArg1, (Object_140E041B0_3*)(&tLocal3), UnitGetRoom((UNIT*)pArg3), pArg3);
     if (nArg5 < 2 && tLocal3.n0C < 2)
     {
         aLocal1[8] = 0;
@@ -1104,7 +992,7 @@ static int sub_0000000140EB6810(void* pArg1, Object_140EB6810* pArg2, void* pArg
 }
 
 // 0x0000000140EB6B70
-static int sub_0000000140EB6B70(void* pArg1, void* pArg2, Object_140EB6B70* pArg3, void* pArg4, int nArg5, int nArg6, Object_140EB6B70_1* pArg7)
+static int sub_0000000140EB6B70(void* pArg1, void* pArg2, Object_140EB60D0* pArg3, void* pArg4, int nArg5, int nArg6, D2AiCmdStrc* pArg7)
 {
     int nLocal1 = pArg3->n44;
     if (nLocal1)
@@ -1136,7 +1024,7 @@ static int sub_0000000140EB6B70(void* pArg1, void* pArg2, Object_140EB6B70* pArg
     {
         int nLocal7 = PLAYER_GetUniqueIdFromPlayerData(pArg4);
         pLocal5 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 2, nLocal7);
-        if (pLocal5 && RoomGetLevelID((ROOM*)(UnitGetRoom((UNIT*)pLocal5))) == 132 && (!pArg7 || (unsigned int)sub_00000001409A27E0((UNIT*)pLocal5, pArg7->n14, pArg7->n18) < 75))
+        if (pLocal5 && RoomGetLevelID((ROOM*)(UnitGetRoom((UNIT*)pLocal5))) == 132 && (!pArg7 || (unsigned int)sub_00000001409A27E0((UNIT*)pLocal5, pArg7->nX, pArg7->nY) < 75))
         {
             nLocal6 = 1;
         }
@@ -1188,7 +1076,7 @@ void AIBAAL_CountLivingMinions(UNIT* pUnit, UNIT* pSelf, int* pCount)
 }
 
 // 0x0000000140EB6F20
-static bool AIBAAL_SummonClone(D2GameStrc* pArg1, UNIT* pArg2, Object_140EB6F20_6* pArg3)
+static bool AIBAAL_SummonClone(D2GameStrc* pArg1, UNIT* pArg2, Object_140EB60D0* pArg3)
 {
     int nLocal1 = 0;
     void* pLocal2 = &nLocal1;
@@ -1196,7 +1084,7 @@ static bool AIBAAL_SummonClone(D2GameStrc* pArg1, UNIT* pArg2, Object_140EB6F20_
     sub_0000000140EB9630(&tLocal3, (void*)AIBAAL_CountLivingMinions, g_0000000145D776B3, &pArg2, &pLocal2);
     Object_140EB6F20_1 tLocal5;
     void* pLocal4 = &tLocal5;
-    void* pLocal6 = ((void*(*)(void*, Object_140EB9970_AIBAAL_SummonClone))sub_0000000140EB90E0)(pLocal4, Object_140EB9970_AIBAAL_SummonClone((Object_140EB9970_1*)(&tLocal3)));
+    void* pLocal6 = ((void*(*)(void*, Object_140EB9970_AIBAAL_SummonClone))sub_0000000140EB90E0)(pLocal4, Object_140EB9970_AIBAAL_SummonClone((Object_140EB6F20*)(&tLocal3)));
     void* pLocal7 = pArg2;
     ((void(*)(void*, void*))sub_0000000140CC47F0)(pLocal7, pLocal6);
     if (nLocal1)
@@ -1210,9 +1098,9 @@ static bool AIBAAL_SummonClone(D2GameStrc* pArg1, UNIT* pArg2, Object_140EB6F20_
     }
     int nLocal9 = sub_0000000140ADECE0(pArg1->gameVersion, 570);
     int nLocal10 = 1;
-    Object_140EB6F20_5 tLocal12;
+    Object_140C17800_1 tLocal12;
     Object_140EB6F20_4 tLocal11;
-    *(Object_140EB6F20_3*)(&tLocal12) = *(Object_140EB6F20_3*)sub_0000000140C99B60(&tLocal11, pArg1, pArg2);
+    *(Object_140C17800*)(&tLocal12) = *(Object_140C17800*)sub_0000000140C99B60(&tLocal11, pArg1, pArg2);
     unsigned char nLocal13 = tLocal12.n00;
     int nLocal14;
     int nLocal15;
@@ -1232,7 +1120,7 @@ static bool AIBAAL_SummonClone(D2GameStrc* pArg1, UNIT* pArg2, Object_140EB6F20_
         int nLocal24 = nLocal15;
         int nLocal25 = nLocal14;
         void* pLocal26 = UnitGetRoom(pArg2);
-        tLocal12.p10 = COLLISION_GetRoomBySubTileCoordinates((ROOM*)pLocal26, nLocal25, nLocal24);
+        (*(void **)&tLocal12.n10) = COLLISION_GetRoomBySubTileCoordinates((ROOM*)pLocal26, nLocal25, nLocal24);
         void* pLocal27 = D2GAME_SpawnMonster(pArg1, pLocal23, nLocal14, nLocal15, nLocal9, nLocal10, -1, 0);
         if (pLocal27)
         {
@@ -1346,7 +1234,7 @@ static void AIBAAL_MainSkillHandler(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStr
         break;
     }
     case 15:
-        AIBAAL_SummonClone(ptGame, hUnit, (Object_140EB6F20_6*)ptTick);
+        AIBAAL_SummonClone(ptGame, hUnit, (Object_140EB60D0*)ptTick);
         sub_0000000140CC9980(ptGame, hUnit, 5);
         break;
     case 7:
@@ -1405,7 +1293,7 @@ void AIBAAL_SpawnUberBaalMinion(void* pArg1, void* pArg2)
 // 0x0000000140EB9760
 void sub_0000000140EB9760(Object_140EB9760* pArg1, void* pArg2, void* pArg3, void* pArg4)
 {
-    ((void (*)(void*, void*, void*))pArg1->p00)((((Object_140EB9760_2*)sub_000000014055BBC0(pArg2))->p00), (((Object_140EB9760_2*)sub_000000014055BBC0(pArg3))->p00), (((Object_140EB9760_1*)sub_0000000140EB96F0(pArg4))->p00));
+    ((void (*)(void*, void*, void*))pArg1->p00)((((Object_140CBA8C0_2*)sub_000000014055BBC0(pArg2))->p00), (((Object_140CBA8C0_2*)sub_000000014055BBC0(pArg3))->p00), (((Object_140EB9760_1*)sub_0000000140EB96F0(pArg4))->p00));
 }
 
 // 0x0000000140EB9850
@@ -1417,7 +1305,7 @@ void* sub_0000000140EB9850(Object_140EB9850* pArg1, Object_140EB9850_2* pArg2)
 }
 
 // 0x0000000140EB9970
-void* sub_0000000140EB9970(Object_140EB9970* pArg1, Object_140EB9970_1* pArg2)
+void* sub_0000000140EB9970(Object_140EB9970* pArg1, Object_140EB6F20* pArg2)
 {
     pArg1->p00 = pArg2->p00;
     *(Object_140EB9970_2*)(&pArg1->n08) = *(Object_140EB9970_2*)(&pArg2->n08);

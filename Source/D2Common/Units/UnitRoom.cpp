@@ -5,23 +5,20 @@
 #include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/UnitsPrivate.h"
+#include "D2R/Unit.h"
+#include "D2Common/Types.h"
 
 
 struct Object_14090DB00;
 struct Object_140A816F0;
-struct Object_140A816F0_2;
+struct UNIT;
 struct Object_140A81D50;
-struct Object_140A81EF0;
+struct Object_140A37C60;
 
 
 struct Object_140A816F0
 {
     void* p00;                          // 0x00
-};
-struct Object_140A816F0_2
-{
-    char _unk0x00[0x160];
-    void* p160;                         // 0x160
 };
 struct Object_140A81D50
 {
@@ -30,12 +27,6 @@ struct Object_140A81D50
     char _unk0x128[0x28];
     Object_140A81D50* p150;                 // 0x150
 };
-struct Object_140A81EF0
-{
-    char _unk0x00[0x20];
-};
-
-
 
 
 static int sTestUnitInRoom(UNIT* hUnit, ROOM* hRoom, int nArg3);
@@ -73,7 +64,7 @@ int sub_0000000140A81570(UNIT* hUnit, ROOM* hRoom, int nArg3)
 void sub_0000000140A816F0(void* pArg1)
 {
     Object_140A816F0* pLocal1 = (Object_140A816F0*)sub_000000014090D8B0(pArg1);
-    Object_140A816F0_2* pLocal2 = 0;
+    UNIT* pLocal2 = 0;
     UNIT* pLocal3 = (UNIT*)pLocal1->p00;
     if (!pLocal3)
     {
@@ -92,7 +83,7 @@ void sub_0000000140A816F0(void* pArg1)
             {
                 if (pLocal2)
                 {
-                    pLocal2->p160 = pLocal4;
+                    (*(void **)&pLocal2->ptRoomNext) = pLocal4;
                 }
                 else
                 {
@@ -100,13 +91,13 @@ void sub_0000000140A816F0(void* pArg1)
                 }
                 (*(void**)&pLocal3->ptRoomNext) = (*(void**)&pLocal4->ptRoomNext);
                 (*(void**)&pLocal4->ptRoomNext) = pLocal3;
-                pLocal2 = (Object_140A816F0_2*)pLocal4;
+                pLocal2 = pLocal4;
                 pLocal4 = (UNIT*)(*(void**)&pLocal3->ptRoomNext);
                 nLocal5 = 1;
             }
             else
             {
-                pLocal2 = (Object_140A816F0_2*)pLocal3;
+                pLocal2 = pLocal3;
                 pLocal3 = pLocal4;
                 pLocal4 = (UNIT*)(*(void**)&pLocal4->ptRoomNext);
             }
@@ -278,7 +269,7 @@ void sub_0000000140A81DE0(UNIT* hUnit)
 // 0x0000000140A81EF0
 static int sTestUnitInRoom(UNIT* hUnit, ROOM* hRoom, int nArg3)
 {
-    Object_140A81EF0 tLocal1;
+    Object_140A37C60 tLocal1;
     DUNGEON_GetRoomCoordinates(hRoom, &tLocal1);
     int nX = UnitGetGameX(hUnit);
     int nY = UnitGetGameY(hUnit);

@@ -6,11 +6,12 @@
 #include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Game/QuestsPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct Object_140DA52F0;
 struct Object_140E9F7C0;
-struct Object_140EA5B90;
+struct Object_140D9F560;
 struct Object_140EA6080;
 struct Object_140EA6080_1;
 struct Object_140EA6360;
@@ -167,12 +168,12 @@ void ACT2Q2_Callback00_NpcActivate(void* pArg1, Object_140EA6360* pArg2)
         return;
     }
     unsigned char nLocal6;
-    if (sub_0000000140EA5B90((Object_140EA5B90*)pLocal1, pArg2->p18, &nLocal6) && nLocal6 != 255)
+    if (sub_0000000140EA5B90((Object_140D9F560*)pLocal1, pArg2->p18, &nLocal6) && nLocal6 != 255)
     {
         QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, 244, nLocal6);
         return;
     }
-    if (QUESTS_CheckPlayerGUID((Object_140DA0AC0*)pLocal1, UnitGetIdEx((UNIT*)pArg2->p18, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q2.cpp", 441)))
+    if (QUESTS_CheckPlayerGUID((Object_140D9F560*)pLocal1, UnitGetIdEx((UNIT*)pArg2->p18, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q2.cpp", 441)))
     {
         QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal5, 5);
         return;

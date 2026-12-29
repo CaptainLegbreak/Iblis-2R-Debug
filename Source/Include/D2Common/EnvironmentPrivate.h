@@ -1,4 +1,5 @@
 #pragma once
+#include "D2Common/Types.h"
 // What the files of D2Common/Environment share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
@@ -12,7 +13,7 @@ enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_
 enum class E8 : unsigned char {};
 
 struct D2DrlgActStrc;
-struct Object_140A0CC20;
+struct Object_1403B12F0;
 
 // Env.cpp
 int EnvironmentProcess(unsigned char nArg1, void* pArg2, ROOM* pArg3, float fArg4);   // 0x0000000140A09C40
@@ -34,7 +35,7 @@ void sub_0000000140A0AA00(unsigned char nArg1, void* pArg2);   // 0x0000000140A0
 bool sub_0000000140A0AA70(void* pArg1);   // 0x0000000140A0AA70
 int sub_0000000140A0B790(void* pArg1);   // 0x0000000140A0B790
 void* sub_0000000140A0C1A0(void* pArg1);   // 0x0000000140A0C1A0
-void* sub_0000000140A0CC20(Object_140A0CC20* pArg1);   // 0x0000000140A0CC20
+void* sub_0000000140A0CC20(Object_1403B12F0* pArg1);   // 0x0000000140A0CC20
 
 // outside the folder
 float sub_000000014033A3B0(void*, void*, unsigned char);   // 0x000000014033A3B0

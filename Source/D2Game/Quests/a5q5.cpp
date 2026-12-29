@@ -9,6 +9,7 @@
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/QuestsPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct D2Act5Quest5StateStrc;
@@ -21,16 +22,14 @@ struct MissileParams;
 struct ModeChange;
 struct Object_1409F7650_1;
 struct Object_140D81190;
-struct Object_140D9F480;
+struct D2GameStrc;
 struct Object_140D9F480_1;
-struct Object_140DA0860;
+struct Object_140DA07C0;
 struct Object_140E096C0;
 struct Object_140E096C0_1;
 struct Object_140E0A1B0;
 struct Object_140E0A1B0_2;
-struct Object_140E0A230;
 struct Object_140E0A230_2;
-struct Object_140E0A2B0;
 struct Object_140E0A2B0_2;
 struct Object_140E0BAA0;
 struct Object_140E0BE20;
@@ -48,7 +47,7 @@ struct Object_140E154B0_2_ACT5Q5_Callback11_ScrollMessage;
 struct Object_140E15620;
 struct Object_140E15620_in0DCE0;
 struct Object_140E158A0;
-struct Object_140E15CC0;
+struct Object_140D9F560;
 struct Object_140E15CC0_1;
 struct Object_140E15CC0_2;
 struct Object_140E163A0;
@@ -62,7 +61,6 @@ struct Object_140E16D80;
 struct Object_140E16E80;
 struct Object_140E16E80_1;
 struct Object_140E16E80_2;
-struct Object_140E16F80;
 struct Object_140E16F80_1;
 struct Quest;
 struct QuestHead;
@@ -152,30 +150,15 @@ struct Object_140E096C0_1
     int n5C;                                // 0x5C
     int n60;                                // 0x60
 };
-struct Object_140E0A1B0
-{
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-};
 struct Object_140E0A1B0_2
 {
     char _unk0x00[0x14];
     int a14[1];
 };
-struct Object_140E0A230
-{
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-};
 struct Object_140E0A230_2
 {
     char _unk0x00[0x14];
     int a14[1];
-};
-struct Object_140E0A2B0
-{
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
 };
 struct Object_140E0A2B0_2
 {
@@ -321,19 +304,6 @@ struct Object_140E158A0
     char _unk0x2A[0x6];
     unsigned short n30;                     // 0x30
 };
-struct Object_140E15CC0
-{
-    char _unk0x00[0x8];
-    void* p08;                              // 0x08
-    char _unk0x10[0x1];
-    unsigned char n11;                      // 0x11
-    char _unk0x12[0x2];
-    unsigned char n14;                      // 0x14
-    char _unk0x15[0xB];
-    unsigned char n20;                      // 0x20
-    char _unk0x21[0x2CF];
-    int n2F0;                               // 0x2F0
-};
 struct Object_140E15CC0_1
 {
     char _unk0x00[0x10];
@@ -427,11 +397,6 @@ struct Object_140E16E80_2
     char _unk0x00[0x4A];
     unsigned char n4A;                      // 0x4A
 };
-struct Object_140E16F80
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
-};
 struct Object_140E16F80_1
 {
     char _unk0x00[0x30];
@@ -480,7 +445,7 @@ static int ACT5Q5_ActivateAncientStatues(D2QuestDataStrc* pArg1, Object_140E154B
 static void ACT5Q5_DeactivateAncientMonsters(D2GameStrc* pArg1, D2QuestDataStrc* pArg2, Object_140E15620* pArg3);
 static int ACT5Q5_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);
 void ACT5Q5_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140E158A0* pArg2);
-void ACT5Q5_Callback00_NpcActivate(Object_140E15CC0* pArg1, Object_140E15CC0_2* pArg2);
+void ACT5Q5_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140E15CC0_2* pArg2);
 static void ACT5Q5_RewardPlayer(D2GameStrc* pArg1, UNIT* pArg2);
 int ACT5Q5_Callback10_PlayerLeavesGame(void* pArg1, Object_140E163A0_1* pArg2);
 static int ACT5Q5_UnitIterate_SetCompletionFlag(void* pArg1, void* pArg2, void* pArg3);
@@ -489,7 +454,7 @@ static void ACT5Q5_SpawnStatueMissile(Object_140E16610* pArg1, Object_140E16610_
 void ACT5Q5_Callback08_MonsterKilled(Quest* pArg1, Object_140E16610_1* pArg2);
 void ACT5Q5_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg2);
 void ACT5Q5_Callback13_PlayerStartedGame(Object_140E16E80* pArg1, Object_140E16E80_1* pArg2);
-static void ACT5Q5_SetAncientStatueMode(Object_140E16F80* pArg1, Object_140E16F80_1* pArg2);
+static void ACT5Q5_SetAncientStatueMode(Object_140E0A1B0* pArg1, Object_140E16F80_1* pArg2);
 static int ACT5Q5_UnitIterate_ClosePortals(void* pArg1, void* pArg2, void* pArg3);
 static UNIT* ACT5Q5_ClosePortals(D2GameStrc* pArg1);
 
@@ -543,25 +508,25 @@ void sub_0000000140E0A1B0(Object_140E0A1B0* pArg1)
     D2QuestDataStrc* pLocal1 = (D2QuestDataStrc*)QUESTS_GetQuestData((D2GameStrc*)pArg1->p00, 35);
     Object_140E0A1B0_2* pLocal2 = (Object_140E0A1B0_2*)(&pLocal1->tState);
     pLocal2->a14[1] = UnitGetIdEx((UNIT*)pArg1->p08, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q5.cpp", 0x485);
-    ACT5Q5_SetAncientStatueMode((Object_140E16F80*)pArg1, (Object_140E16F80_1*)pLocal2);
+    ACT5Q5_SetAncientStatueMode(pArg1, (Object_140E16F80_1*)pLocal2);
 }
 
 // 0x0000000140E0A230
-void sub_0000000140E0A230(Object_140E0A230* pArg1)
+void sub_0000000140E0A230(Object_140E0A1B0* pArg1)
 {
     D2QuestDataStrc* pLocal1 = (D2QuestDataStrc*)QUESTS_GetQuestData((D2GameStrc*)pArg1->p00, 35);
     Object_140E0A230_2* pLocal2 = (Object_140E0A230_2*)(&pLocal1->tState);
     pLocal2->a14[2] = UnitGetIdEx((UNIT*)pArg1->p08, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q5.cpp", 0x490);
-    ACT5Q5_SetAncientStatueMode((Object_140E16F80*)pArg1, (Object_140E16F80_1*)pLocal2);
+    ACT5Q5_SetAncientStatueMode(pArg1, (Object_140E16F80_1*)pLocal2);
 }
 
 // 0x0000000140E0A2B0
-void sub_0000000140E0A2B0(Object_140E0A2B0* pArg1)
+void sub_0000000140E0A2B0(Object_140E0A1B0* pArg1)
 {
     D2QuestDataStrc* pLocal1 = (D2QuestDataStrc*)QUESTS_GetQuestData((D2GameStrc*)pArg1->p00, 35);
     Object_140E0A2B0_2* pLocal2 = (Object_140E0A2B0_2*)(&pLocal1->tState);
     pLocal2->a14[0] = UnitGetIdEx((UNIT*)pArg1->p08, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q5.cpp", 0x47A);
-    ACT5Q5_SetAncientStatueMode((Object_140E16F80*)pArg1, (Object_140E16F80_1*)pLocal2);
+    ACT5Q5_SetAncientStatueMode(pArg1, (Object_140E16F80_1*)pLocal2);
 }
 
 // 0x0000000140E0BAA0
@@ -615,7 +580,7 @@ int OBJECTS_OperateFrozenAnya(D2QuestObjectArgStrc* pObjectParam)
     void* hQuestRecord = sub_0000000140BC9360((D2GameStrc*)(pObjectParam->ptGame), pObjectParam->hPlayer);
     if (!sub_00000001409A5180(hQuestRecord, pQuest->nQuestFlag, 0) && !sub_00000001409A5180(hQuestRecord, pQuest->nQuestFlag, 1))
         return 0;
-    D2Act5Quest5StateStrc* pState = (D2Act5Quest5StateStrc*)(char*)&pQuest->tState;
+    D2Act5Quest5StateStrc* pState = (D2Act5Quest5StateStrc*)&pQuest->tState;
     if (pQuest->bNotIntro && !pState->b00)
         return 0;
     if (pState->b48 && !pState->b00)
@@ -693,7 +658,7 @@ void sub_0000000140E0DCE0(D2QuestDataStrc* pArg1, UNIT* pArg2)
     }
     Object_1409F7650_1 tLocal4;
     ((void(*)(UNIT*, Object_1409F7650_1*))UNITS_GetCoords)(pArg2, &tLocal4);
-    UNIT* pLocal5 = (UNIT*)((void*(*)(Object_140D9F480*, UNIT*, Object_140D9F480_1*, int, int))sub_0000000140D9F480)((Object_140D9F480*)pArg1->pGame, pArg2, (Object_140D9F480_1*)(&tLocal4), 2, nLocal3);
+    UNIT* pLocal5 = (UNIT*)((void*(*)(D2GameStrc*, UNIT*, Object_140D9F480_1*, int, int))sub_0000000140D9F480)((D2GameStrc*)pArg1->pGame, pArg2, (Object_140D9F480_1*)(&tLocal4), 2, nLocal3);
     if (!pLocal5)
     {
         ((void(*)(Game*, Unit*, int, unsigned int, int, int, int))EVENT_SetEvent)((Game*)pArg1->pGame, (Unit*)pArg2, 7, pArg1->pGame->nFrame + 10, 0, 0, 0);
@@ -965,9 +930,9 @@ void ACT5Q5_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140E158A0* p
 }
 
 // 0x0000000140E15CC0
-void ACT5Q5_Callback00_NpcActivate(Object_140E15CC0* pArg1, Object_140E15CC0_2* pArg2)
+void ACT5Q5_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140E15CC0_2* pArg2)
 {
-    Object_140E15CC0* pLocal1 = pArg1;
+    Object_140D9F560* pLocal1 = pArg1;
     Object_140E15CC0_1* pLocal2 = (Object_140E15CC0_1*)(&pLocal1->n20);
     void* pLocal3 = sub_0000000140BC9360((D2GameStrc*)(pLocal1->p08), pArg2->p18);
     int nLocal4 = sub_00000001409A5180(pLocal3, pLocal1->n2F0, 0);
@@ -981,42 +946,42 @@ void ACT5Q5_Callback00_NpcActivate(Object_140E15CC0* pArg1, Object_140E15CC0_2* 
         {
         case 511:
             if (!sub_00000001409A5180(pLocal3, pLocal1->n2F0, 5))
-                QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal5, 5);
+                QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal5, 5);
             else if (nLocal6 != 0)
-                QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal5, 3);
+                QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal5, 3);
             return;
         case 520:
             if (!sub_00000001409A5180(pLocal3, pLocal1->n2F0, 6))
-                QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal5, 5);
+                QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal5, 5);
             else if (nLocal6 != 0)
-                QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal5, 3);
+                QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal5, 3);
             return;
         case 512:
             if (!sub_00000001409A5180(pLocal3, pLocal1->n2F0, 7))
-                QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal5, 5);
+                QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal5, 5);
             else if (nLocal6 != 0)
-                QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal5, 3);
+                QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal5, 3);
             return;
         case 513:
             if (!sub_00000001409A5180(pLocal3, pLocal1->n2F0, 8))
-                QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal5, 5);
+                QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal5, 5);
             else if (nLocal6 != 0)
-                QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal5, 3);
+                QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal5, 3);
             return;
         case 515:
             if (!sub_00000001409A5180(pLocal3, pLocal1->n2F0, 9))
-                QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal5, 5);
+                QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal5, 5);
             else if (nLocal6 != 0)
-                QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal5, 3);
+                QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal5, 3);
             return;
         }
         return;
     }
     if (nLocal5 >= 537 && nLocal5 <= 539 && !pLocal2->n10)
-        QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal5, 4);
+        QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal5, 4);
     int nLocal7 = g_00000001499DE9E8[(unsigned long long)(unsigned int)pLocal1->n14];
     if (nLocal7 != -1 && (unsigned long long)(long long)nLocal7 < 9)
-        QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal5, nLocal7);
+        QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal5, nLocal7);
 }
 
 // 0x0000000140E16080
@@ -1092,7 +1057,7 @@ void ACT5Q5_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pArg1, void* pArg2, void*
 int ACT5Q5_Callback10_PlayerLeavesGame(void* pArg1, Object_140E163A0_1* pArg2)
 {
     Object_140E163A0* pLocal1 = (Object_140E163A0*)pArg1;
-    return QUESTS_FastRemovePlayerGUID((Object_140DA0860*)(&pLocal1->n1E8), UnitGetIdEx((UNIT*)pArg2->p18, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q5.cpp", 635));
+    return QUESTS_FastRemovePlayerGUID((Object_140DA07C0*)(&pLocal1->n1E8), UnitGetIdEx((UNIT*)pArg2->p18, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q5.cpp", 635));
 }
 
 // 0x0000000140E16400
@@ -1322,7 +1287,7 @@ void ACT5Q5_Callback13_PlayerStartedGame(Object_140E16E80* pArg1, Object_140E16E
 }
 
 // 0x0000000140E16F80
-static void ACT5Q5_SetAncientStatueMode(Object_140E16F80* pArg1, Object_140E16F80_1* pArg2)
+static void ACT5Q5_SetAncientStatueMode(Object_140E0A1B0* pArg1, Object_140E16F80_1* pArg2)
 {
     int nLocal1 = 0;
     switch (UnitGetClassEx((UNIT*)pArg1->p08, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q5.cpp", 0x462))

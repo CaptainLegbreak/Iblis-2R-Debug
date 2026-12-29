@@ -7,57 +7,31 @@
 #include "D2Common/CmnRand.h"
 #include "bc/assert.h"
 #include "D2Common/DrlgPrivate.h"
+#include "D2R/Drlg.h"
+#include "D2Common/Types.h"
 
 
-struct Object_1409A6F10;
-struct Object_1409A6F10_1;
+struct DrlgCoords;
 struct Object_140A2B640_1;
 struct Object_140B59F90;
 struct Object_140B5AA10_1;
-struct Object_140B5AAD0_2;
-struct Object_140B5AB20_1;
-struct Object_140B5AB20_3;
+struct Object_140B3E9D0_1;
+struct Object_140A2BA00;
 struct Object_140B5AEA0;
-struct Object_140B5AEA0_1;
-struct Object_140B5AF30_1;
-struct Object_140B5B080_1;
+struct DRLG_ROOM;
 struct Object_140B5B190_1;
 struct Object_140B5B190_3;
-struct Object_140B5B680;
+struct DRLG_LEVEL;
 struct Object_140B5B7A0_2;
-struct Object_140B5B7A0_3;
-struct Object_140B5BCF0;
 struct Object_140B5C030_1;
 struct Object_140B5C360_2;
 struct Object_140B5CDB0;
 struct Object_140B5D0B0;
 struct Object_140B5D0B0_1;
-struct Object_140B5D1A0_1;
-struct Object_140B5D2F0_1;
-struct Object_140B5D430_1;
-struct Object_140B5D580_1;
-struct Object_140B5D620_1;
-struct Object_140B5DA40_1;
 struct Object_140B5DA40_2;
-struct Object_140B5DA40_3;
-struct Object_140B5DE00_1;
-struct Object_140B5DF00_1;
-struct Object_140B5DF70_1;
-struct Object_140B5E010_1;
-struct Object_140B5E0B0_1;
-struct Object_140B5E1C0_1;
-struct Object_140B5E2A0_1;
-struct Object_140B5E340_2;
-struct Object_140B5E340_4;
-struct Object_140B5E340_5;
-struct Object_140B5E860_4;
-struct Object_140B5EB60_1;
 struct Object_140B5F030;
 struct Object_140B5F030_1;
-struct Object_140B5F030_3;
-struct Object_140B5F310;
-struct Object_140B5F310_2;
-struct Object_140B5F310_4;
+struct Object_140B64340;
 
 
 struct Object_140A2B640_1
@@ -82,41 +56,12 @@ struct Object_140B5AA10_1
     char _unk0x00[0x4];
     int an04[1];                            // 0x04
 };
-struct Object_140B5AAD0_2
-{
-    char _unk0x00[0x10];
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-};
-struct Object_140B5AB20_1
+struct Object_140B5D0B0
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
     int n08;                                // 0x08
     int n0C;                                // 0x0C
-};
-struct Object_140B5AB20_3
-{
-    char _unk0x00[0x18];
-    void* p18;                              // 0x18
-    Object_140B5AB20_3* p20;                // 0x20
-};
-struct Object_140B5AEA0
-{
-    char _unk0x00[0x10];
-    long long n10;                          // 0x10
-};
-struct Object_140B5AF30_1
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    char _unk0x08[0x8];
-    long long n10;                          // 0x10
-};
-struct Object_140B5B080_1
-{
-    char _unk0x00[0x4];
-    int n04;                                // 0x04
 };
 struct Object_140B5B190_1
 {
@@ -133,12 +78,6 @@ struct Object_140B5B7A0_2
 {
     char _unk0x00[0x18];
     int n18;                                // 0x18
-};
-struct Object_140B5B7A0_3
-{
-    DRLG_ROOM* p00;                  // 0x00
-    char _unk0x08[0x18];
-    Object_140B5B7A0_3* p20;                // 0x20
 };
 struct Object_140B5C030_1
 {
@@ -158,101 +97,13 @@ struct Object_140B5CDB0
     char _unk0x0C[0x14];
     Object_140B5CDB0* p20;                  // 0x20
 };
-struct Object_140B5D0B0
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-};
 struct Object_140B5D0B0_1
 {
     int n00;                            // 0x00
 };
-struct Object_140B5D1A0_1
-{
-    long long _unk0x00[2];
-};
-struct Object_140B5D2F0_1
-{
-    long long _unk0x00[2];
-};
-struct Object_140B5D430_1
-{
-    long long _unk0x00[2];
-};
-struct Object_140B5D580_1
-{
-    long long _unk0x00[2];
-};
-struct Object_140B5D620_1
-{
-    long long _unk0x00[2];
-};
-struct Object_140B5DA40_1
-{
-    char _unk0x00[0x48];
-    void* p48;                          // 0x48
-    void* p50;                          // 0x50
-};
 struct Object_140B5DA40_2
 {
     int n00;                            // 0x00
-};
-struct Object_140B5DA40_3
-{
-    long long _unk0x00[2];
-};
-struct Object_140B5DE00_1
-{
-    long long _unk0x00[2];
-};
-struct Object_140B5DF00_1
-{
-    long long _unk0x00[2];
-};
-struct Object_140B5DF70_1
-{
-    long long _unk0x00[2];
-};
-struct Object_140B5E010_1
-{
-    long long _unk0x00[2];
-};
-struct Object_140B5E0B0_1
-{
-    long long _unk0x00[2];
-};
-struct Object_140B5E1C0_1
-{
-    long long _unk0x00[2];
-};
-struct Object_140B5E2A0_1
-{
-    long long _unk0x00[2];
-};
-struct Object_140B5E340_2
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-};
-struct Object_140B5E340_4
-{
-    char _unk0x00[0x10];
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-};
-struct Object_140B5E340_5
-{
-    long long _unk0x00[2];
-};
-struct Object_140B5E860_4
-{
-    long long _unk0x00[2];
-};
-struct Object_140B5EB60_1
-{
-    long long _unk0x00[2];
 };
 struct Object_140B5F030
 {
@@ -266,34 +117,6 @@ struct Object_140B5F030_1
     char _unk0x04[0x38];
     int n3C;                                // 0x3C
 };
-struct Object_140B5F030_3
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    char _unk0x0C[0x4];
-    Object_140B5F030_3* p10;                // 0x10
-};
-struct Object_140B5F310
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-};
-struct Object_140B5F310_2
-{
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-};
-struct Object_140B5F310_4
-{
-    void* p00;                              // 0x00
-    int n08;                                // 0x08
-    char _unk0x0C[0x4];
-    int n10;                                // 0x10
-    char _unk0x14[0xC];
-    Object_140B5F310_4* p20;                // 0x20
-};
 
 extern int g_00000001499960DC;   // 0x00000001499960DC
 extern int g_0000000149E90C40;   // 0x0000000149E90C40
@@ -304,8 +127,10 @@ extern int g_0000000149E90C4C;   // 0x0000000149E90C4C
 extern Object_140B5B190_3 g_0000000145CF9690[];   // 0x0000000145CF9690
 extern Object_140B5C360_2 g_0000000145CF9930[];   // 0x0000000145CF9930
 extern char g_0000000145CF99E0[];   // 0x0000000145CF99E0
-extern Object_140B5D1A0_1 g_0000000145CF9A10[];   // 0x0000000145CF9A10
-extern Object_140B5D2F0_1 g_0000000145CF9B90[];   // 0x0000000145CF9B90
+extern Object_140B5D0B0 g_0000000145CF9A10[];   // 0x0000000145CF9A10
+// iblis: differs one merged record; the single source has its own placeholder of it
+extern Object_140B5D0B0 g_0000000145CF9B90[];   // 0x0000000145CF9B90
+// iblis: differs one merged record; the single source has its own placeholder of it
 extern char g_0000000145CF9D10[];   // 0x0000000145CF9D10
 extern char g_0000000145CF9E90[];   // 0x0000000145CF9E90
 extern char g_0000000145CF9F30[];   // 0x0000000145CF9F30
@@ -321,7 +146,6 @@ extern char g_0000000145CFA8C0[];   // 0x0000000145CFA8C0
 extern char g_0000000145CFA900[];   // 0x0000000145CFA900
 extern char g_0000000145CFA9F8[];   // 0x0000000145CFA9F8
 extern char g_0000000145CFAA80[];   // 0x0000000145CFAA80
-
 
 
 static int sub_0000000140B5AA10(DRLG_LEVEL* ptDrlgLevel);
@@ -591,7 +415,7 @@ static int sub_0000000140B5AA10(DRLG_LEVEL* ptDrlgLevel)
 // 0x0000000140B5AAD0
 static void sub_0000000140B5AAD0(DRLG_ROOM* pArg1)
 {
-    Object_140B5AAD0_2* pLocal1 = (Object_140B5AAD0_2*)pArg1->ptDrlgLevel->p18;
+    Object_140B3E9D0_1* pLocal1 = (Object_140B3E9D0_1*)pArg1->ptDrlgLevel->p18;
     pArg1->tCoords.nSizeTileX = pLocal1->n10;
     pArg1->tCoords.nSizeTileY = pLocal1->n14;
 }
@@ -600,48 +424,48 @@ static void sub_0000000140B5AAD0(DRLG_ROOM* pArg1)
 static int sub_0000000140B5AB20(DRLG_ROOM* pArg1, DRLG_ROOM* pArg2, int nArg3)
 {
     Object_140A2B640_1* pLocal1 = (Object_140A2B640_1*)((unsigned char*)&pArg1->tCoords);
-    Object_140B5AB20_1* pLocal2 = (Object_140B5AB20_1*)((unsigned char*)&pArg2->tCoords);
+    DrlgCoords* pLocal2 = (DrlgCoords*)((unsigned char*)&pArg2->tCoords);
 #line 67 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
-    D2_HALT_ASSERT_TEXT(pLocal1->n08 == pLocal2->n08, "ptRoomCoords->nSizeTileX == ptRentCoords->nSizeTileX");
+    D2_HALT_ASSERT_TEXT(pLocal1->n08 == pLocal2->nSizeTileX, "ptRoomCoords->nSizeTileX == ptRentCoords->nSizeTileX");
 #line 68 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
-    D2_HALT_ASSERT_TEXT(pLocal1->n0C == pLocal2->n0C, "ptRoomCoords->nSizeTileY == ptRentCoords->nSizeTileY");
+    D2_HALT_ASSERT_TEXT(pLocal1->n0C == pLocal2->nSizeTileY, "ptRoomCoords->nSizeTileY == ptRentCoords->nSizeTileY");
     switch (nArg3)
     {
     case 0:
-        pLocal1->n00 = pLocal2->n00 - pLocal2->n08;
-        pLocal1->n04 = pLocal2->n04;
+        pLocal1->n00 = pLocal2->nBackCornerTileX - pLocal2->nSizeTileX;
+        pLocal1->n04 = pLocal2->nBackCornerTileY;
         break;
     case 1:
-        pLocal1->n00 = pLocal2->n00;
-        pLocal1->n04 = pLocal2->n04 - pLocal2->n0C;
+        pLocal1->n00 = pLocal2->nBackCornerTileX;
+        pLocal1->n04 = pLocal2->nBackCornerTileY - pLocal2->nSizeTileY;
         break;
     case 2:
-        pLocal1->n00 = pLocal2->n00 + pLocal2->n08;
-        pLocal1->n04 = pLocal2->n04;
+        pLocal1->n00 = pLocal2->nBackCornerTileX + pLocal2->nSizeTileX;
+        pLocal1->n04 = pLocal2->nBackCornerTileY;
         break;
     case 3:
-        pLocal1->n00 = pLocal2->n00;
-        pLocal1->n04 = pLocal2->n04 + pLocal2->n0C;
+        pLocal1->n00 = pLocal2->nBackCornerTileX;
+        pLocal1->n04 = pLocal2->nBackCornerTileY + pLocal2->nSizeTileY;
         break;
     case 4:
-        pLocal1->n00 = pLocal2->n00 - pLocal2->n08;
-        pLocal1->n04 = pLocal2->n04 - pLocal2->n0C;
+        pLocal1->n00 = pLocal2->nBackCornerTileX - pLocal2->nSizeTileX;
+        pLocal1->n04 = pLocal2->nBackCornerTileY - pLocal2->nSizeTileY;
         break;
     case 5:
-        pLocal1->n00 = pLocal2->n00 + pLocal2->n08;
-        pLocal1->n04 = pLocal2->n04 - pLocal2->n0C;
+        pLocal1->n00 = pLocal2->nBackCornerTileX + pLocal2->nSizeTileX;
+        pLocal1->n04 = pLocal2->nBackCornerTileY - pLocal2->nSizeTileY;
         break;
     case 6:
-        pLocal1->n00 = pLocal2->n00 + pLocal2->n08;
-        pLocal1->n04 = pLocal2->n04 + pLocal2->n0C;
+        pLocal1->n00 = pLocal2->nBackCornerTileX + pLocal2->nSizeTileX;
+        pLocal1->n04 = pLocal2->nBackCornerTileY + pLocal2->nSizeTileY;
         break;
     case 7:
-        pLocal1->n00 = pLocal2->n00 - pLocal2->n08;
-        pLocal1->n04 = pLocal2->n04 + pLocal2->n0C;
+        pLocal1->n00 = pLocal2->nBackCornerTileX - pLocal2->nSizeTileX;
+        pLocal1->n04 = pLocal2->nBackCornerTileY + pLocal2->nSizeTileY;
     }
     if (pArg1->ptDrlgLevel->eLevelId != 107 && pArg1->ptDrlgLevel->eLevelId != 28 && !sub_0000000140A2B640(pArg1->ptDrlgLevel, pLocal1))
         return 0;
-    Object_140B5AB20_3* pLocal3 = (*(Object_140B5AB20_3 **)&pArg2->p00);
+    Object_140A2BA00* pLocal3 = (*(Object_140A2BA00 **)&pArg2->p00);
     while (pLocal3)
     {
         if (!sub_0000000140A2B380(pLocal1, pLocal3->p18, 0))
@@ -667,10 +491,10 @@ static void* sub_0000000140B5AF30(DRLG_ROOM* ptRoom, int nArg2, int nArg3, int n
     D2_HALT_ASSERT(ptRoom);
 #line 158 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
     D2_HALT_ASSERT_TEXT(sub_0000000140B5AEA0(ptRoom), "sGetChamberReplaceable(ptRoom)");
-    Object_140B5AF30_1* ptInfo = (*(Object_140B5AF30_1 **)&ptRoom->p48);
+    Object_140B5AEA0* ptInfo = (*(Object_140B5AEA0 **)&ptRoom->p48);
 #line 162 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
     D2_HALT_ASSERT(ptInfo);
-    ptInfo->n00 = nArg2;
+    (*(int*)&ptInfo->n00) = nArg2;
     ptInfo->n04 = nArg3;
     if (nArg4 != 0)
         ptInfo->n10 &= -3;
@@ -686,7 +510,7 @@ static void* sub_0000000140B5B080(DRLG_ROOM* ptRoom, int nArg2)
     D2_HALT_ASSERT(ptRoom);
 #line 186 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
     D2_HALT_ASSERT_TEXT(sub_0000000140B5AEA0(ptRoom), "sGetChamberReplaceable(ptRoom)");
-    Object_140B5B080_1* ptInfo = (*(Object_140B5B080_1 **)&ptRoom->p48);
+    Object_140B5AEA0* ptInfo = (*(Object_140B5AEA0 **)&ptRoom->p48);
 #line 190 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
     D2_HALT_ASSERT(ptInfo);
     ptInfo->n04 = nArg2;
@@ -857,14 +681,14 @@ static void DRLGMAZE_MergeMazeRooms(DRLG_ROOM* pArg1)
             {
                 int nLocal3 = 0;
                 int nLocal4 = 0;
-                int nLocal5 = sub_0000000140A2B1F0((Object_140A2B1F0*)((unsigned char*)&pArg1->tCoords), (Object_140A2B1F0_1*)((unsigned char*)&pLocal1->tCoords), 1, (int*)(&nLocal3), (int*)(&nLocal4));
+                int nLocal5 = sub_0000000140A2B1F0((DrlgCoords*)((unsigned char*)&pArg1->tCoords), (DrlgCoords*)((unsigned char*)&pLocal1->tCoords), 1, (int*)(&nLocal3), (int*)(&nLocal4));
                 if (nLocal5 == 0 && nLocal3 != nLocal4)
                 {
-                    Object_140B5B7A0_3* pLocal6 = (*(Object_140B5B7A0_3 **)&pArg1->p00);
+                    Object_140A2BA00* pLocal6 = (*(Object_140A2BA00 **)&pArg1->p00);
                     int nLocal7 = 0;
                     while (pLocal6)
                     {
-                        if (pLocal6->p00 == pLocal1)
+                        if (((DRLG_ROOM *)pLocal6->p00) == pLocal1)
                         {
                             nLocal7 = 1;
                             break;
@@ -873,7 +697,7 @@ static void DRLGMAZE_MergeMazeRooms(DRLG_ROOM* pArg1)
                     }
                     if (nLocal7 == 0 && sub_0000000140491090((D2SeedStrc*)((unsigned char*)&pLocal1->tSeed), 1000) < pLocal2->n18)
                     {
-                        int nLocal8 = DRLG_GetDirectionFromCoordinates((Object_1409A6F10*)((unsigned char*)&pLocal1->tCoords), (Object_1409A6F10_1*)((unsigned char*)&pArg1->tCoords));
+                        int nLocal8 = DRLG_GetDirectionFromCoordinates((DrlgCoords*)((unsigned char*)&pLocal1->tCoords), (DrlgCoords*)((unsigned char*)&pArg1->tCoords));
                         if (nLocal8 != -1)
                         {
                             sub_0000000140A2AFC0(pLocal1, pArg1, nLocal8);
@@ -1198,7 +1022,7 @@ static int DRLGMAZE_CheckIfMayPlaceAdjacentPresetRoom(Object_140B5CDB0** ptRoom,
 {
 #line 1088 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
     D2_HALT_ASSERT(ptRoom);
-    if (!sub_0000000140B5AEA0((DRLG_ROOM*)((Object_140B5AEA0_1*)ptRoom)))
+    if (!sub_0000000140B5AEA0((DRLG_ROOM*)((DRLG_ROOM*)ptRoom)))
         return 0;
     Object_140B5CDB0* pLocal1 = *ptRoom;
     while (pLocal1)
@@ -1273,9 +1097,9 @@ static void* DRLGMAZE_GetFreeLocationForRoomNorth(DRLG_LEVEL* pArg1)
 // 0x0000000140B5D0B0
 static void DRLGMAZE_ScanReplaceSpecialPreset(void* pArg1, Object_140B5D0B0* pArg2, Object_140B5D0B0_1* pArg3)
 {
-    if (!DRLGMAZE_ReplaceRoomPreset((DRLG_LEVEL*)((Object_140B5B680*)pArg1), pArg2->n00, pArg2->n04, pArg2->n08, 0))
+    if (!DRLGMAZE_ReplaceRoomPreset((DRLG_LEVEL*)((DRLG_LEVEL*)pArg1), pArg2->n00, pArg2->n04, pArg2->n08, 0))
     {
-        void* ptTemp = DRLGMAZE_AddSpecialPreset((DRLG_LEVEL*)((Object_140B5BCF0*)pArg1), pArg2->n0C, pArg2->n04, pArg2->n08);
+        void* ptTemp = DRLGMAZE_AddSpecialPreset((DRLG_LEVEL*)((DRLG_LEVEL*)pArg1), pArg2->n0C, pArg2->n04, pArg2->n08);
 #line 1237 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
         D2_HALT_ASSERT(ptTemp);
     }
@@ -1332,31 +1156,31 @@ static void DRLGMAZE_PlaceAct1CryptStuff(DRLG_LEVEL* pArg1)
 static void DRLGMAZE_PlaceAct1JailStuff(DRLG_LEVEL* pArg1)
 {
     int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x56D));
-    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5D430_1*)g_0000000145CF9D10)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
+    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5D0B0*)g_0000000145CF9D10)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
     if (pArg1->eLevelId == 29)
     {
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D430_1*)g_0000000145CF9D10 + (nLocal1 + 12)), (Object_140B5D0B0_1*)(&nLocal1));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CF9D10 + (nLocal1 + 12)), (Object_140B5D0B0_1*)(&nLocal1));
     }
     if (pArg1->eLevelId == 30)
     {
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D430_1*)g_0000000145CF9D10 + (nLocal1 + 16)), (Object_140B5D0B0_1*)(&nLocal1));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CF9D10 + (nLocal1 + 16)), (Object_140B5D0B0_1*)(&nLocal1));
     }
     if (pArg1->eLevelId == 31)
     {
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D430_1*)g_0000000145CF9D10 + (nLocal1 + 4)), (Object_140B5D0B0_1*)(&nLocal1));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CF9D10 + (nLocal1 + 4)), (Object_140B5D0B0_1*)(&nLocal1));
         return;
     }
-    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D430_1*)g_0000000145CF9D10 + (nLocal1 + 8)), (Object_140B5D0B0_1*)(&nLocal1));
+    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CF9D10 + (nLocal1 + 8)), (Object_140B5D0B0_1*)(&nLocal1));
 }
 
 // 0x0000000140B5D580
 static void DRLGMAZE_PlaceAct1CatacombsStuff(DRLG_LEVEL* pArg1)
 {
     int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x59A));
-    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5D580_1*)g_0000000145CF9E90)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
+    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5D0B0*)g_0000000145CF9E90)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
     if (pArg1->eLevelId == 35)
     {
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D580_1*)g_0000000145CF9E90 + (nLocal1 + 4)), (Object_140B5D0B0_1*)(&nLocal1));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CF9E90 + (nLocal1 + 4)), (Object_140B5D0B0_1*)(&nLocal1));
     }
 }
 
@@ -1388,28 +1212,28 @@ static void DRLGMAZE_ScanReplaceSpecialAct2SewersPresets(DRLG_LEVEL* pArg1)
         ptTemp = sub_0000000140B5BBD0(ptTemp, nLocal3, 0);
 #line 1503 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
         D2_HALT_ASSERT(ptTemp);
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D620_1*)g_0000000145CF9F30 + (nLocal4 + 4)), (Object_140B5D0B0_1*)(&nLocal4));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CF9F30 + (nLocal4 + 4)), (Object_140B5D0B0_1*)(&nLocal4));
         return;
     }
     case 48:
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5D620_1*)g_0000000145CF9F30)[nLocal4 + 0]), (Object_140B5D0B0_1*)(&nLocal4));
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D620_1*)g_0000000145CF9F30 + (nLocal4 + 8)), (Object_140B5D0B0_1*)(&nLocal4));
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D620_1*)g_0000000145CF9F30 + (nLocal4 + 4)), (Object_140B5D0B0_1*)(&nLocal4));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5D0B0*)g_0000000145CF9F30)[nLocal4 + 0]), (Object_140B5D0B0_1*)(&nLocal4));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CF9F30 + (nLocal4 + 8)), (Object_140B5D0B0_1*)(&nLocal4));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CF9F30 + (nLocal4 + 4)), (Object_140B5D0B0_1*)(&nLocal4));
         return;
     case 49:
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5D620_1*)g_0000000145CF9F30)[nLocal4 + 0]), (Object_140B5D0B0_1*)(&nLocal4));
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D620_1*)g_0000000145CF9F30 + (nLocal4 + 12)), (Object_140B5D0B0_1*)(&nLocal4));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5D0B0*)g_0000000145CF9F30)[nLocal4 + 0]), (Object_140B5D0B0_1*)(&nLocal4));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CF9F30 + (nLocal4 + 12)), (Object_140B5D0B0_1*)(&nLocal4));
         return;
     case 65:
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5D620_1*)g_0000000145CF9F30)[nLocal4 + 0]), (Object_140B5D0B0_1*)(&nLocal4));
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D620_1*)g_0000000145CF9F30 + (nLocal4 + 16)), (Object_140B5D0B0_1*)(&nLocal4));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5D0B0*)g_0000000145CF9F30)[nLocal4 + 0]), (Object_140B5D0B0_1*)(&nLocal4));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CF9F30 + (nLocal4 + 16)), (Object_140B5D0B0_1*)(&nLocal4));
     }
 }
 
 // 0x0000000140B5DA40
 static void DRLGMAZE_PlaceAct2TombStuff(DRLG_LEVEL* pArg1)
 {
-    Object_140B5DA40_1* ptRoom = (Object_140B5DA40_1*)pArg1->ptRoomFirst;
+    DRLG_ROOM* ptRoom = (DRLG_ROOM*)pArg1->ptRoomFirst;
     Object_140B5DA40_2* pLocal2 = 0;
     int nLocal3 = 0;
     while (ptRoom)
@@ -1419,7 +1243,7 @@ static void DRLGMAZE_PlaceAct2TombStuff(DRLG_LEVEL* pArg1)
         {
             break;
         }
-        ptRoom = (Object_140B5DA40_1*)ptRoom->p50;
+        ptRoom = (DRLG_ROOM*)ptRoom->ptNext;
     }
 #line 1596 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
     D2_HALT_ASSERT(ptRoom);
@@ -1451,39 +1275,39 @@ static void DRLGMAZE_PlaceAct2TombStuff(DRLG_LEVEL* pArg1)
     }
     if (pArg1->eLevelId >= 55 && pArg1->eLevelId <= 58)
     {
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5DA40_3*)g_0000000145CFA0C0)[nLocal3 + 0]), (Object_140B5D0B0_1*)(&nLocal3));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5D0B0*)g_0000000145CFA0C0)[nLocal3 + 0]), (Object_140B5D0B0_1*)(&nLocal3));
     }
     if (pArg1->eLevelId == 57)
     {
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5DA40_3*)g_0000000145CFA0C0 + (nLocal3 + 4)), (Object_140B5D0B0_1*)(&nLocal3));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CFA0C0 + (nLocal3 + 4)), (Object_140B5D0B0_1*)(&nLocal3));
     }
     if (pArg1->eLevelId == 59 || pArg1->eLevelId == 61)
     {
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5DA40_3*)g_0000000145CFA0C0 + (nLocal3 + 8)), (Object_140B5D0B0_1*)(&nLocal3));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CFA0C0 + (nLocal3 + 8)), (Object_140B5D0B0_1*)(&nLocal3));
     }
     if (pArg1->eLevelId >= 66 && pArg1->eLevelId <= 72 && pArg1->eLevelId != pArg1->ptDrlg->n120)
     {
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5DA40_3*)g_0000000145CFA0C0 + (nLocal3 + 8)), (Object_140B5D0B0_1*)(&nLocal3));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CFA0C0 + (nLocal3 + 8)), (Object_140B5D0B0_1*)(&nLocal3));
     }
     if (pArg1->eLevelId == 59)
     {
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5DA40_3*)g_0000000145CFA0C0 + (nLocal3 + 12)), (Object_140B5D0B0_1*)(&nLocal3));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CFA0C0 + (nLocal3 + 12)), (Object_140B5D0B0_1*)(&nLocal3));
     }
     if (pArg1->eLevelId == 60)
     {
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5DA40_3*)g_0000000145CFA0C0 + (nLocal3 + 16)), (Object_140B5D0B0_1*)(&nLocal3));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CFA0C0 + (nLocal3 + 16)), (Object_140B5D0B0_1*)(&nLocal3));
     }
     if (pArg1->eLevelId == 59 || pArg1->eLevelId == 61)
     {
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5DA40_3*)g_0000000145CFA0C0 + (nLocal3 + 20)), (Object_140B5D0B0_1*)(&nLocal3));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CFA0C0 + (nLocal3 + 20)), (Object_140B5D0B0_1*)(&nLocal3));
     }
     if (pArg1->eLevelId == pArg1->ptDrlg->n120)
     {
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5DA40_3*)g_0000000145CFA0C0 + (nLocal3 + 24)), (Object_140B5D0B0_1*)(&nLocal3));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CFA0C0 + (nLocal3 + 24)), (Object_140B5D0B0_1*)(&nLocal3));
     }
     if (pArg1->eLevelId == pArg1->ptDrlg->n894)
     {
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5DA40_3*)g_0000000145CFA0C0 + (nLocal3 + 28)), (Object_140B5D0B0_1*)(&nLocal3));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CFA0C0 + (nLocal3 + 28)), (Object_140B5D0B0_1*)(&nLocal3));
     }
 }
 
@@ -1493,53 +1317,53 @@ static void DRLGMAZE_PlaceAct2LairStuff(DRLG_LEVEL* pArg1)
     int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x698));
     if (pArg1->eLevelId == 64)
     {
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5DE00_1*)g_0000000145CFA3F0)[12]), (Object_140B5D0B0_1*)(&nLocal1));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5D0B0*)g_0000000145CFA3F0)[12]), (Object_140B5D0B0_1*)(&nLocal1));
         nLocal1 = 3;
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5DE00_1*)g_0000000145CFA3F0 + (nLocal1 + 8)), (Object_140B5D0B0_1*)(&nLocal1));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CFA3F0 + (nLocal1 + 8)), (Object_140B5D0B0_1*)(&nLocal1));
     }
     else
     {
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5DE00_1*)g_0000000145CFA3F0 + (nLocal1 + 4)), (Object_140B5D0B0_1*)(&nLocal1));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CFA3F0 + (nLocal1 + 4)), (Object_140B5D0B0_1*)(&nLocal1));
     }
-    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5DE00_1*)g_0000000145CFA3F0)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
+    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5D0B0*)g_0000000145CFA3F0)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
 }
 
 // 0x0000000140B5DF00
 static void sub_0000000140B5DF00(DRLG_LEVEL* pArg1)
 {
     int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x6BD));
-    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5DF00_1*)g_0000000145CFA4F0)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
+    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5D0B0*)g_0000000145CFA4F0)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
 }
 
 // 0x0000000140B5DF70
 static void sub_0000000140B5DF70(DRLG_LEVEL* pArg1)
 {
     int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x6D2));
-    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5DF70_1*)g_0000000145CFA540)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
-    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5DF70_1*)g_0000000145CFA540 + (nLocal1 + 4)), (Object_140B5D0B0_1*)(&nLocal1));
+    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5D0B0*)g_0000000145CFA540)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
+    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CFA540 + (nLocal1 + 4)), (Object_140B5D0B0_1*)(&nLocal1));
 }
 
 // 0x0000000140B5E010
 static void sub_0000000140B5E010(DRLG_LEVEL* pArg1)
 {
     int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x6EB));
-    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5E010_1*)g_0000000145CFA5E0)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
-    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5E010_1*)g_0000000145CFA5E0 + (nLocal1 + 4)), (Object_140B5D0B0_1*)(&nLocal1));
+    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5D0B0*)g_0000000145CFA5E0)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
+    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CFA5E0 + (nLocal1 + 4)), (Object_140B5D0B0_1*)(&nLocal1));
 }
 
 // 0x0000000140B5E0B0
 static void DRLGMAZE_PlaceAct3MephistoStuff(DRLG_LEVEL* pArg1)
 {
     int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x708));
-    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5E0B0_1*)g_0000000145CFA680)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
+    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5D0B0*)g_0000000145CFA680)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
     if (pArg1->eLevelId == 101)
     {
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5E0B0_1*)g_0000000145CFA680 + (nLocal1 + 4)), (Object_140B5D0B0_1*)(&nLocal1));
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5E0B0_1*)g_0000000145CFA680 + (nLocal1 + 8)), (Object_140B5D0B0_1*)(&nLocal1));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CFA680 + (nLocal1 + 4)), (Object_140B5D0B0_1*)(&nLocal1));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CFA680 + (nLocal1 + 8)), (Object_140B5D0B0_1*)(&nLocal1));
     }
     if (pArg1->eLevelId == 100)
     {
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5E0B0_1*)g_0000000145CFA680 + (nLocal1 + 8)), (Object_140B5D0B0_1*)(&nLocal1));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CFA680 + (nLocal1 + 8)), (Object_140B5D0B0_1*)(&nLocal1));
     }
 }
 
@@ -1550,13 +1374,13 @@ static void DRLGMAZE_PlaceAct5TempleStuff(DRLG_LEVEL* pArg1)
     int nStartDir = nDir;
     if (pArg1->eLevelId != 124)
     {
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5E1C0_1*)g_0000000145CFA770)[nDir + 0]), (Object_140B5D0B0_1*)(&nDir));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5D0B0*)g_0000000145CFA770)[nDir + 0]), (Object_140B5D0B0_1*)(&nDir));
     }
     if (pArg1->eLevelId == 123)
     {
 #line 1846 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
         BC_ASSERT(nDir != nStartDir);
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5E1C0_1*)g_0000000145CFA770 + (nDir + 3)), (Object_140B5D0B0_1*)(&nDir));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CFA770 + (nDir + 3)), (Object_140B5D0B0_1*)(&nDir));
     }
 }
 
@@ -1564,10 +1388,10 @@ static void DRLGMAZE_PlaceAct5TempleStuff(DRLG_LEVEL* pArg1)
 static void DRLGMAZE_PlaceAct5BaalStuff(DRLG_LEVEL* pArg1)
 {
     int nLocal1 = sub_0000000140491090((D2SeedStrc*)(&pArg1->tSeed), 4);
-    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5E2A0_1*)g_0000000145CFA820)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
+    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5D0B0*)g_0000000145CFA820)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
     if (pArg1->eLevelId == 129)
     {
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5E2A0_1*)g_0000000145CFA820 + (nLocal1 + 4)), (Object_140B5D0B0_1*)(&nLocal1));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CFA820 + (nLocal1 + 4)), (Object_140B5D0B0_1*)(&nLocal1));
     }
 }
 
@@ -1575,14 +1399,14 @@ static void DRLGMAZE_PlaceAct5BaalStuff(DRLG_LEVEL* pArg1)
 static void DRLGMAZE_PlaceAct1Barracks(unsigned char nArg1, DRLG_LEVEL* pArg2)
 {
     DRLG_LEVEL* pLocal1 = (DRLG_LEVEL*)DRLG_GetLevel(nArg1, (DRLG*)pArg2->ptDrlg, 27);
-    Object_140B5E340_2* pLocal2 = (Object_140B5E340_2*)pLocal1->p18;
+    Object_140B3E9D0_1* pLocal2 = (Object_140B3E9D0_1*)pLocal1->p18;
     int nLocal3 = pLocal2->n08;
 #line 1896 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
     D2_HALT_ASSERT_TEXT(((long long*)g_0000000145CFA8C0)[nLocal3], "scpfnGetRoom[nFile]");
     DRLG_ROOM* ptRoom = (DRLG_ROOM*)((void* (*)(void*))((void*)((long long*)g_0000000145CFA8C0)[nLocal3]))(pArg2);
 #line 1900 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
     D2_HALT_ASSERT(ptRoom);
-    Object_140B5E340_4* pLocal5 = (Object_140B5E340_4*)pArg2->p18;
+    Object_140B3E9D0_1* pLocal5 = (Object_140B3E9D0_1*)pArg2->p18;
     int nLocal6 = pLocal1->tCoords.nBackCornerTileX;
     int nLocal7 = pLocal1->tCoords.nBackCornerTileY;
     switch (nLocal3)
@@ -1613,13 +1437,13 @@ static void DRLGMAZE_PlaceAct1Barracks(unsigned char nArg1, DRLG_LEVEL* pArg2)
     }
     if ((int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->tSeed), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x79F)))
     {
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg2, (Object_140B5D0B0*)(&((Object_140B5E340_5*)g_0000000145CFA900)[nLocal3 + 0]), (Object_140B5D0B0_1*)(&nLocal3));
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg2, (Object_140B5D0B0*)((Object_140B5E340_5*)g_0000000145CFA900 + (nLocal3 + 4)), (Object_140B5D0B0_1*)(&nLocal3));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg2, (Object_140B5D0B0*)(&((Object_140B5D0B0*)g_0000000145CFA900)[nLocal3 + 0]), (Object_140B5D0B0_1*)(&nLocal3));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg2, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CFA900 + (nLocal3 + 4)), (Object_140B5D0B0_1*)(&nLocal3));
     }
     else
     {
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg2, (Object_140B5D0B0*)((Object_140B5E340_5*)g_0000000145CFA900 + (nLocal3 + 4)), (Object_140B5D0B0_1*)(&nLocal3));
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg2, (Object_140B5D0B0*)(&((Object_140B5E340_5*)g_0000000145CFA900)[nLocal3 + 0]), (Object_140B5D0B0_1*)(&nLocal3));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg2, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CFA900 + (nLocal3 + 4)), (Object_140B5D0B0_1*)(&nLocal3));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg2, (Object_140B5D0B0*)(&((Object_140B5D0B0*)g_0000000145CFA900)[nLocal3 + 0]), (Object_140B5D0B0_1*)(&nLocal3));
     }
     ptRoom = (DRLG_ROOM*)pArg2->ptRoomFirst;
     while (ptRoom)
@@ -1659,7 +1483,7 @@ static void DRLGMAZE_PlaceAct4Lava(unsigned char nArg1, DRLG_LEVEL* pArg2)
     sub_0000000140A2B160(&pLocal2->p00, pLocal1, 1, 0);
     int nLocal3 = pLocal1->tCoords.nBackCornerTileX + pLocal2->tCoords.nSizeTileX * 2 - pLocal2->tCoords.nBackCornerTileX;
     int nLocal4 = pLocal1->tCoords.nBackCornerTileY + pLocal1->tCoords.nSizeTileY - pLocal2->tCoords.nBackCornerTileY;
-    DRLGMAZE_ScanReplaceSpecialPreset(pArg2, (Object_140B5D0B0*)((Object_140B5E860_4*)g_0000000145CFA9F8 + (unsigned int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->tSeed), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x7E7))), 0);
+    DRLGMAZE_ScanReplaceSpecialPreset(pArg2, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CFA9F8 + (unsigned int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->tSeed), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x7E7))), 0);
     DRLGMAZE_FillBlankMazeSpaces(pArg2, 836, pLocal2);
     pLocal2 = (DRLG_ROOM*)pArg2->ptRoomFirst;
     while (pLocal2)
@@ -1685,16 +1509,16 @@ static void DRLGMAZE_PlaceAct4Lava(unsigned char nArg1, DRLG_LEVEL* pArg2)
 static void DRLGMAZE_PlaceAct5IceStuff(DRLG_LEVEL* pArg1)
 {
     int nLocal1 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg1->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 0x826));
-    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5EB60_1*)g_0000000145CFAA80)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
-    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5EB60_1*)g_0000000145CFAA80 + (nLocal1 + 4)), (Object_140B5D0B0_1*)(&nLocal1));
-    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5EB60_1*)g_0000000145CFAA80 + (nLocal1 + 8)), (Object_140B5D0B0_1*)(&nLocal1));
+    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5D0B0*)g_0000000145CFAA80)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
+    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CFAA80 + (nLocal1 + 4)), (Object_140B5D0B0_1*)(&nLocal1));
+    DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CFAA80 + (nLocal1 + 8)), (Object_140B5D0B0_1*)(&nLocal1));
     switch (pArg1->eLevelId)
     {
     case 115:
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5EB60_1*)g_0000000145CFAA80 + (nLocal1 + 12)), (Object_140B5D0B0_1*)(&nLocal1));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CFAA80 + (nLocal1 + 12)), (Object_140B5D0B0_1*)(&nLocal1));
     case 113:
     case 118:
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5EB60_1*)g_0000000145CFAA80 + (nLocal1 + 16)), (Object_140B5D0B0_1*)(&nLocal1));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5D0B0*)g_0000000145CFAA80 + (nLocal1 + 16)), (Object_140B5D0B0_1*)(&nLocal1));
     }
 }
 
@@ -1850,7 +1674,7 @@ static void sub_0000000140B5F030(DRLG_LEVEL* pArg1, Object_140B5F030* pArg2, int
     }
     if (nLocal4 != 0 && nLocal2 > nLocal4 && nLocal2 < nLocal4 + 16)
     {
-        Object_140B5F030_3* pLocal5 = (*(Object_140B5F030_3 **)&pArg1->p1F0);
+        Object_140B64340* pLocal5 = (*(Object_140B64340 **)&pArg1->p1F0);
         while (pLocal5)
         {
             if (pLocal5->n00 == nLocal2)
@@ -1859,12 +1683,12 @@ static void sub_0000000140B5F030(DRLG_LEVEL* pArg1, Object_140B5F030* pArg2, int
         }
         if (!pLocal5)
         {
-            pLocal5 = (Object_140B5F030_3*)sub_0000000140B60B70(sub_0000000141A00380());
+            pLocal5 = (Object_140B64340*)sub_0000000140B60B70(sub_0000000141A00380());
             pLocal5->n00 = nLocal2;
             pLocal5->n04 = nLocal3;
             pLocal5->n08 = sub_0000000140491100((unsigned char*)&pArg1->tSeed, nLocal3);
-            pLocal5->p10 = (*(Object_140B5F030_3 **)&pArg1->p1F0);
-            (*(Object_140B5F030_3 **)&pArg1->p1F0) = pLocal5;
+            pLocal5->p10 = (*(Object_140B64340 **)&pArg1->p1F0);
+            (*(Object_140B64340 **)&pArg1->p1F0) = pLocal5;
         }
         ++pLocal5->n08;
         pLocal5->n08 %= pLocal5->n04;
@@ -1875,16 +1699,16 @@ static void sub_0000000140B5F030(DRLG_LEVEL* pArg1, Object_140B5F030* pArg2, int
 // 0x0000000140B5F310
 static void DRLGMAZE_BuildRoomPresetArea(unsigned char nArg1, DRLG_LEVEL* pArg2, DRLG_ROOM* pArg3)
 {
-    Object_140B5F310* ptInfo = (*(Object_140B5F310 **)&pArg3->p48);
+    Object_140B5AEA0* ptInfo = (*(Object_140B5AEA0 **)&pArg3->p48);
 #line 2279 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
     D2_HALT_ASSERT(ptInfo);
-    Object_140B5F310_2* pLocal2 = (Object_140B5F310_2*)((unsigned char*)&pArg3->tCoords);
-    void* pLocal3 = sub_0000000140B3D720(nArg1, pArg2, ptInfo->n00, (Object_140B3D720_3*)pLocal2, (unsigned char*)&pArg2->tSeed);
+    DrlgCoords* pLocal2 = (DrlgCoords*)((unsigned char*)&pArg3->tCoords);
+    void* pLocal3 = sub_0000000140B3D720(nArg1, pArg2, (*(int*)&ptInfo->n00), pLocal2, (unsigned char*)&pArg2->tSeed);
     sub_0000000140B5F030(pArg2, (Object_140B5F030*)pLocal3, ptInfo->n04);
     int nLocal4 = 12;
-    int nLocal5 = pLocal2->n08 <= nLocal4 && pLocal2->n0C <= nLocal4 ? 1 : 0;
+    int nLocal5 = pLocal2->nSizeTileX <= nLocal4 && pLocal2->nSizeTileY <= nLocal4 ? 1 : 0;
     void* pLocal6 = sub_0000000140B3DA00(nArg1, pArg2, pLocal3, nullptr, nLocal5 != 0 ? true : false);
-    Object_140B5F310_4* pLocal7 = (*(Object_140B5F310_4 **)&pArg3->p00);
+    Object_140A2BA00* pLocal7 = (*(Object_140A2BA00 **)&pArg3->p00);
     while (pLocal7)
     {
         if (pLocal7->n10 == 1)

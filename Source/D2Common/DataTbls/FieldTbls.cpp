@@ -113,7 +113,6 @@ public:
 };
 
 
-
 extern "C" unsigned char* gpFieldData;
 extern "C" int gnFieldCenterX;
 extern "C" int gnFieldCenterY;

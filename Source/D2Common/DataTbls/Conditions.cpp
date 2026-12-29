@@ -6,6 +6,7 @@
 #include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/DataTblsPrivate.h"
+#include "D2Common/Types.h"
 
 
 struct D2DataTablesStrc_in27400;
@@ -15,13 +16,13 @@ struct Object_140A27E70;
 struct Object_140A27E70_1;
 struct Object_140A27FD0;
 struct Object_140A27FD0_1;
-struct Object_1419D8BC0;
+struct Object_1419D8AB0;
 
 
 struct D2DataTablesStrc_in27400
 {
     char _unk0x00[0x18];
-    Object_1419D8BC0* hPlayerClassCodeIdx;  // 0x18
+    Object_1419D8AB0* hPlayerClassCodeIdx;  // 0x18
     char _unk0x20[0x200];
     void* hItemIdx;                         // 0x220
     char _unk0x228[0xD48];
@@ -68,7 +69,6 @@ struct Object_140A27FD0_1
 
 extern char g_0000000149E918E0[];   // 0x0000000149E918E0
 extern char g_0000000149E918F0[];   // 0x0000000149E918F0
-
 
 
 static int sub_0000000140A272F0(void* pArg1, int* pArg2);

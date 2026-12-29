@@ -7,36 +7,37 @@
 #include "D2Common/CmnRand.h"
 #include "bc/assert.h"
 #include "D2Common/DrlgPrivate.h"
+#include "D2Common/Types.h"
 
 
-struct Object_140B877A0;
-struct Object_140B877A0_1;
-struct Object_140B877A0_2;
+struct DRLG_LEVEL;
+struct Object_140B3E480;
 struct Object_140B87900;
 struct Object_140B87900_1;
 struct Object_140B87900_2;
 struct Object_140B879F0;
 struct Object_140B87D30;
 struct Object_140B87DC0;
-struct Object_140B87DC0_1;
-struct Object_140B87ED0;
-struct Object_140B87FA0;
 struct Object_140B88020;
-struct Object_140B881B0;
 struct Object_140B881B0_1;
-struct Owner_1402BC040;
 struct Row_1402B9DA0;
 
 
-struct Object_140B877A0_1
+struct Object_140B88020
 {
-    char _unk0x00[0x3C];
-    int n3C;                                // 0x3C
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
+    char _unk0x14[0x4];
 };
-struct Object_140B877A0_2
+struct Object_140B87DC0
 {
-    char _unk0x00[0x3C];
-    int n3C;                                // 0x3C
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
 };
 struct Object_140B87900
 {
@@ -76,52 +77,6 @@ struct Object_140B87D30
     int n18;                                // 0x18
     char _unk0x1C[0x4];
 };
-struct Object_140B87DC0
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-};
-struct Object_140B87DC0_1
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-};
-struct Object_140B87ED0
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-};
-struct Object_140B87FA0
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-};
-struct Object_140B88020
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    int n10;                                // 0x10
-    char _unk0x14[0x4];
-};
-struct Object_140B881B0
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    int n10;                                // 0x10
-    char _unk0x14[0x4];
-};
 struct Object_140B881B0_1
 {
     int n00;                                // 0x00
@@ -140,7 +95,6 @@ extern const Row_1402B9DA0 g_0000000145D002B0[9];   // 0x0000000145D002B0
 // iblis: differs this file reads it as another type
 
 
-
 static void DRLGOUTDESR_PlacePresetVariants(unsigned char nArg1, DRLG_LEVEL* pArg2, int* pArg3, int nArg4, int nArg5);
 static void DRLGOUTDESR_PlaceDesertTransitionToTown(unsigned char nArg1, DRLG_LEVEL* pArg2);
 static void sub_0000000140B879F0(unsigned char nArg1, DRLG_LEVEL* pArg2);
@@ -152,7 +106,7 @@ static void DRLGOUTDESR_PlaceFarOasisVariants(unsigned char nArg1, void* pArg2);
 static void DRLGOUTDESR_PlaceFillsInFarOasis(unsigned char nArg1, void* pArg2);
 static void DRLGOUTDESR_PlaceRuinsInLostCity(unsigned char nArg1, void* pArg2);
 static void DRLGOUTDESR_PlaceFillsInLostCity(unsigned char nArg1, void* pArg2);
-static void DRLGOUTDESR_PlaceTombEntriesInCanyon(unsigned char nVersion, Owner_1402BC040* pLevel);
+static void DRLGOUTDESR_PlaceTombEntriesInCanyon(unsigned char nVersion, DRLG_LEVEL* pLevel);
 static void DRLGOUTDESR_PlaceFillsInCanyon(unsigned char nArg1, void* pArg2);
 
 
@@ -167,7 +121,7 @@ void sub_0000000140B87460(unsigned char nArg1, DRLG_LEVEL* pArg2)
         DRLGOUTDESR_PlaceDesertTransitionToTown(nArg1, pArg2);
         DRLGOUTDESR_PlaceBorders(nArg1, pArg2);
         ((int(*)(unsigned char, void*))DRLGOUTDESR_AddExits)(nArg1, pArg2);
-        DRLGOUTDOORS_SpawnAct12Shrines((Object_140B63BC0*)pArg2, 5);
+        DRLGOUTDOORS_SpawnAct12Shrines(pArg2, 5);
         DRLGOUTDESR_PlaceRockyWasteVariants(nArg1, pArg2);
         break;
     case 42:
@@ -175,7 +129,7 @@ void sub_0000000140B87460(unsigned char nArg1, DRLG_LEVEL* pArg2)
         DRLGOUTDESR_PlaceBorders(nArg1, pArg2);
         ((int(*)(unsigned char, void*))DRLGOUTDESR_AddExits)(nArg1, pArg2);
         DRLGOUTDOORS_SpawnAct12Waypoint(nArg1, (D2DrlgLevelStrc*)pArg2);
-        DRLGOUTDOORS_SpawnAct12Shrines((Object_140B63BC0*)pArg2, 5);
+        DRLGOUTDOORS_SpawnAct12Shrines(pArg2, 5);
         DRLGOUTDESR_PlaceDryHillsVariants(nArg1, pArg2);
         break;
     case 43:
@@ -184,7 +138,7 @@ void sub_0000000140B87460(unsigned char nArg1, DRLG_LEVEL* pArg2)
         ((int(*)(unsigned char, void*))DRLGOUTDESR_AddExits)(nArg1, pArg2);
         DRLGOUTDESR_PlaceFarOasisVariants(nArg1, pArg2);
         DRLGOUTDOORS_SpawnAct12Waypoint(nArg1, (D2DrlgLevelStrc*)pArg2);
-        DRLGOUTDOORS_SpawnAct12Shrines((Object_140B63BC0*)pArg2, 5);
+        DRLGOUTDOORS_SpawnAct12Shrines(pArg2, 5);
         DRLGOUTDESR_PlaceFillsInFarOasis(nArg1, pArg2);
         break;
     case 44:
@@ -193,23 +147,23 @@ void sub_0000000140B87460(unsigned char nArg1, DRLG_LEVEL* pArg2)
         ((int(*)(unsigned char, void*))DRLGOUTDESR_AddExits)(nArg1, pArg2);
         DRLGOUTDESR_PlaceRuinsInLostCity(nArg1, pArg2);
         DRLGOUTDOORS_SpawnAct12Waypoint(nArg1, (D2DrlgLevelStrc*)pArg2);
-        DRLGOUTDOORS_SpawnAct12Shrines((Object_140B63BC0*)pArg2, 5);
+        DRLGOUTDOORS_SpawnAct12Shrines(pArg2, 5);
         DRLGOUTDESR_PlaceFillsInLostCity(nArg1, pArg2);
         break;
     case 45:
         ((int(*)(unsigned char, void*))DRLGOUTDESR_AddExits)(nArg1, pArg2);
         break;
     case 46:
-        DRLGOUTDESR_PlaceTombEntriesInCanyon(nArg1, (Owner_1402BC040*)(pArg2));
+        DRLGOUTDESR_PlaceTombEntriesInCanyon(nArg1, (DRLG_LEVEL*)(pArg2));
         DRLGOUTDESR_PlaceBorders(nArg1, pArg2);
-        DRLGOUTDOORS_SpawnAct12Shrines((Object_140B63BC0*)pArg2, 5);
+        DRLGOUTDOORS_SpawnAct12Shrines(pArg2, 5);
         DRLGOUTDESR_PlaceFillsInCanyon(nArg1, pArg2);
         break;
     case 134:
         DRLGOUTDOORS_SpawnOutdoorLevelPresetEx(nArg1, pArg2, 4, 4, 394, -1, (unsigned char)false);
         DRLGOUTDESR_PlaceBorders(nArg1, pArg2);
         DRLGOUTDESR_PlaceFillsInCanyon(nArg1, pArg2);
-        DRLGOUTDOORS_SpawnAct12Shrines((Object_140B63BC0*)pArg2, 5);
+        DRLGOUTDOORS_SpawnAct12Shrines(pArg2, 5);
     }
 }
 
@@ -217,7 +171,7 @@ void sub_0000000140B87460(unsigned char nArg1, DRLG_LEVEL* pArg2)
 static void DRLGOUTDESR_PlacePresetVariants(unsigned char nArg1, DRLG_LEVEL* pArg2, int* pArg3, int nArg4, int nArg5)
 {
     int nLocal1 = sub_0000000140491100(&pArg2->tSeed, nArg4);
-    int nLocal2 = ((Object_140B877A0_1*)DATATBLS_GetLvlPrestTxtRecord(nArg1, pArg3[nLocal1]))->n3C;
+    int nLocal2 = ((Object_140B3E480*)DATATBLS_GetLvlPrestTxtRecord(nArg1, pArg3[nLocal1]))->n3C;
     int nLocal3 = 0;
     int nLocal4 = 0;
     nLocal3 = 0;
@@ -225,7 +179,7 @@ static void DRLGOUTDESR_PlacePresetVariants(unsigned char nArg1, DRLG_LEVEL* pAr
     {
         if (nArg5 != 0)
         {
-            nLocal2 = ((Object_140B877A0_2*)DATATBLS_GetLvlPrestTxtRecord(nArg1, pArg3[nLocal1]))->n3C;
+            nLocal2 = ((Object_140B3E480*)DATATBLS_GetLvlPrestTxtRecord(nArg1, pArg3[nLocal1]))->n3C;
             nLocal4 = 0;
             for (; nLocal4 < nLocal2; ++nLocal4)
             {
@@ -326,7 +280,7 @@ static void DRLGOUTDESR_PlaceDryHillsVariants(unsigned char nArg1, void* pArg2)
     tLocal1.n04 = 411;
     tLocal1.n08 = 400;
     tLocal1.n0C = 398;
-    Object_140B87DC0_1 tLocal2;
+    Object_140B87DC0 tLocal2;
     tLocal2.n00 = 404;
     tLocal2.n04 = 405;
     tLocal2.n08 = 406;
@@ -340,13 +294,13 @@ static void DRLGOUTDESR_PlaceFarOasisVariants(unsigned char nArg1, void* pArg2)
 {
     int nLocal1 = 396;
     int nLocal2 = 397;
-    DRLGOUTDESR_PlacePresetVariants(nArg1, (DRLG_LEVEL*)((Object_140B877A0*)pArg2), &nLocal1, 2, 0);
+    DRLGOUTDESR_PlacePresetVariants(nArg1, (DRLG_LEVEL*)((DRLG_LEVEL*)pArg2), &nLocal1, 2, 0);
 }
 
 // 0x0000000140B87ED0
 static void DRLGOUTDESR_PlaceFillsInFarOasis(unsigned char nArg1, void* pArg2)
 {
-    Object_140B87ED0 tLocal1;
+    Object_140B87DC0 tLocal1;
     tLocal1.n00 = 411;
     tLocal1.n04 = 399;
     tLocal1.n08 = 398;
@@ -360,7 +314,7 @@ static void DRLGOUTDESR_PlaceFillsInFarOasis(unsigned char nArg1, void* pArg2)
 // 0x0000000140B87FA0
 static void DRLGOUTDESR_PlaceRuinsInLostCity(unsigned char nArg1, void* pArg2)
 {
-    Object_140B87FA0 tLocal1;
+    Object_140B87DC0 tLocal1;
     tLocal1.n00 = 413;
     tLocal1.n04 = 408;
     tLocal1.n08 = 409;
@@ -384,20 +338,20 @@ static void DRLGOUTDESR_PlaceFillsInLostCity(unsigned char nArg1, void* pArg2)
 }
 
 // 0x0000000140B880F0
-static void DRLGOUTDESR_PlaceTombEntriesInCanyon(unsigned char nVersion, Owner_1402BC040* pLevel)
+static void DRLGOUTDESR_PlaceTombEntriesInCanyon(unsigned char nVersion, DRLG_LEVEL* pLevel)
 {
     for (int i = 0; i < 9; ++i)
     {
         const Row_1402B9DA0& tRow = g_0000000145D002B0[i];
-        DRLGOUTDOORS_SpawnOutdoorLevelPresetEx(nVersion, (DRLG_LEVEL*)pLevel, tRow.nX, tRow.nY, tRow.nPreset, tRow.nPicked, (unsigned char)false);
+        DRLGOUTDOORS_SpawnOutdoorLevelPresetEx(nVersion, pLevel, tRow.nX, tRow.nY, tRow.nPreset, tRow.nPicked, (unsigned char)false);
     }
-    DRLGOUTDOORS_SpawnOutdoorLevelPresetEx(nVersion, (DRLG_LEVEL*)pLevel, 4, 4, 0x18A, -1, (unsigned char)false);
+    DRLGOUTDOORS_SpawnOutdoorLevelPresetEx(nVersion, pLevel, 4, 4, 0x18A, -1, (unsigned char)false);
 }
 
 // 0x0000000140B881B0
 static void DRLGOUTDESR_PlaceFillsInCanyon(unsigned char nArg1, void* pArg2)
 {
-    Object_140B881B0 tLocal1;
+    Object_140B88020 tLocal1;
     tLocal1.n00 = 401;
     tLocal1.n04 = 402;
     tLocal1.n08 = 406;

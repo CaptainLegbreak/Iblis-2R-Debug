@@ -7,12 +7,13 @@
 #include "D2Common/CmnRand.h"
 #include "D2Game/ObjectsPrivate.h"
 #include "D2R/TableRows.h"
+#include "D2Game/Types.h"
 
 
 struct Object_140BC19B0;
 struct Object_140C1F9A0;
 struct Object_140F43D80;
-struct Object_140F43D80_1;
+struct Object_140E9A290_3;
 struct Object_140F43D80_2;
 struct Room;
 
@@ -60,10 +61,6 @@ struct alignas(8) Object_140F43D80
     int n17C;                           // 0x17C
     void* _unk0x180[2];
 };
-struct Object_140F43D80_1
-{
-    int n00;                            // 0x00
-};
 struct Object_140F43D80_2
 {
     long long _unk0x00[5];
@@ -95,11 +92,11 @@ void OBJEVAL_ApplyTrapObjectDamage(D2GameStrc* pArg1, UNIT* pArg2, UNIT* hEnemy,
     int nLocal2 = StatsGetCurrentStat(hEnemy, 6, 0);
     int nLocal3 = 1;
     int nLocal4 = nLocal2 >> 5;
-    unsigned int nLocal5 = ((Object_140F43D80_1*)sub_00000001403BE2E0(&nLocal4, &nLocal3))->n00;
+    unsigned int nLocal5 = ((Object_140E9A290_3*)sub_00000001403BE2E0(&nLocal4, &nLocal3))->n00;
     unsigned int nLocal6 = nLocal5;
     tLocal1.n00 = nLocal6 + 1;
     tLocal1.n04 = nLocal2 >> 3;
-    tLocal1.n18 = ((Object_140F43D80_1*)sub_00000001403BE2E0(&tLocal1.n04, &tLocal1))->n00;
+    tLocal1.n18 = ((Object_140E9A290_3*)sub_00000001403BE2E0(&tLocal1.n04, &tLocal1))->n00;
     tLocal1.n10 = 125;
     int nLocal7 = StatsGetCurrentStat(hEnemy, 12, 0);
     unsigned char nLocal8 = (unsigned char)(nLocal7 + sub_0000000140491100(tLocal1.p30, nLocal7 >> 2));

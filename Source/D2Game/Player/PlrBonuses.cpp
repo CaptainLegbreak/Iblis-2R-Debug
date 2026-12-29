@@ -14,18 +14,14 @@ struct Object_140915950;
 struct Object_140E94630;
 struct Object_140E94630_1;
 struct Object_140E94870_1;
-struct Object_140E94870_2;
-struct Object_140E94870_3;
+struct Object_140E95DA0;
 struct Object_140E95240;
 struct Object_140E95240_1;
 struct Object_140E95240_2;
-struct Object_140E95820;
 struct Object_140E95AF0;
 struct Object_140E95BC0;
 struct Object_140E95BC0_1;
-struct Object_140E95DA0;
 struct Object_140E95DA0_2;
-struct Object_140E95DA0_3;
 struct Object_140E95DA0_4;
 struct Object_140E95DA0_5;
 struct Unit;
@@ -48,21 +44,17 @@ struct Object_140E94870_1
 {
     void* _unk0x00[4];
 };
-struct Object_140E94870_2
-{
-    void* _unk0x00[3];
-};
-struct Object_140E94870_3
+struct Object_140E95240
 {
     unsigned char n00;                      // 0x00
     char _unk0x01[0x27];
     unsigned long long n28;                 // 0x28
 };
-struct Object_140E95240
+struct Object_140E95DA0
 {
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x27];
-    unsigned long long n28;             // 0x28
+    void* p00;                              // 0x00
+    Object_140E95DA0_2* p08;                // 0x08
+    Object_140E95DA0_4* p10;                // 0x10
 };
 struct Object_140E95240_1
 {
@@ -71,10 +63,6 @@ struct Object_140E95240_1
 struct Object_140E95240_2
 {
     Object_140E95240_1* p00;            // 0x00
-};
-struct Object_140E95820
-{
-    char _unk0x00[0x30];
 };
 struct Object_140E95AF0
 {
@@ -91,19 +79,9 @@ struct Object_140E95BC0_1
     char _unk0x00[0x10];
     unsigned char nC0;                      // 0x10
 };
-struct Object_140E95DA0
-{
-    void* p00;                          // 0x00
-    Object_140E95DA0_2* p08;            // 0x08
-    Object_140E95DA0_4* p10;            // 0x10
-};
 struct Object_140E95DA0_2
 {
     D2GameStrc* p00;                    // 0x00
-};
-struct Object_140E95DA0_3
-{
-    int n00;                            // 0x00
 };
 struct Object_140E95DA0_4
 {
@@ -120,10 +98,9 @@ extern char g_000000014A890E30[];   // 0x000000014A890E30
 extern char g_0000000145D73C0D[];   // 0x0000000145D73C0D
 
 
-
 static void sub_0000000140E94D70(unsigned char nArg1, UNIT* hUnit, int nArg3, D2StatListStrc* pArg4);
 static bool sub_0000000140E95240(Object_140E95240_2* pArg1, Object_140E95240* pArg2);
-static bool sub_0000000140E95820(Object_140E95820* pArg1, void* pArg2, void* pArg3);
+static bool sub_0000000140E95820(Object_140E95240* pArg1, void* pArg2, void* pArg3);
 static void* sub_0000000140E95DA0(Object_140E95DA0* pArg1, void* pArg2);
 
 
@@ -202,17 +179,17 @@ void GameApplyClientBonuses(D2GameStrc* game, D2ClientStrc* hClient, UNIT* hPlay
     void* pLocal8 = pLocal7;
     void* pLocal9 = sub_0000000140E96830(&hClient->n150);
     void* pLocal10 = sub_0000000140E96620(&hClient->n150);
-    if (sub_0000000140E95820((Object_140E95820*)pLocal10, pLocal9, pLocal8))
+    if (sub_0000000140E95820((Object_140E95240*)pLocal10, pLocal9, pLocal8))
         return;
     Object_140E94870_1 tLocal11;
     sub_0000000140E95B30(&tLocal11);
-    Object_140E94870_2 tLocal12;
+    Object_140E95DA0 tLocal12;
     sub_0000000140E95890(&tLocal12, &tLocal11, &game, &hPlayer);
     void* pLocal13 = &hClient->n150;
-    Object_140E94870_3* pLocal14 = (Object_140E94870_3*)sub_0000000140E96620(pLocal13);
-    for (Object_140E94870_3* pLocal15 = (Object_140E94870_3*)sub_0000000140E96830(pLocal13); pLocal14 != pLocal15; ++pLocal14)
+    Object_140E95240* pLocal14 = (Object_140E95240*)sub_0000000140E96620(pLocal13);
+    for (Object_140E95240* pLocal15 = (Object_140E95240*)sub_0000000140E96830(pLocal13); pLocal14 != pLocal15; ++pLocal14)
     {
-        Object_140E94870_3* pLocal16 = pLocal14;
+        Object_140E95240* pLocal16 = pLocal14;
         if (nLocal5 > pLocal16->n28)
             continue;
         long long nLocal17 = pLocal16->n28 - nLocal5;
@@ -329,11 +306,11 @@ void* sub_0000000140E95480(void* pArg1, void* pArg2)
 }
 
 // 0x0000000140E95820
-static bool sub_0000000140E95820(Object_140E95820* pArg1, void* pArg2, void* pArg3)
+static bool sub_0000000140E95820(Object_140E95240* pArg1, void* pArg2, void* pArg3)
 {
     for (; pArg1 != pArg2; pArg1 = pArg1 + 1)
     {
-        if (sub_0000000140E95240((Object_140E95240_2*)(&pArg3), (Object_140E95240*)pArg1))
+        if (sub_0000000140E95240((Object_140E95240_2*)(&pArg3), pArg1))
         {
             return false;
         }

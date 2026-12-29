@@ -5,6 +5,7 @@
 #include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/MonsterPrivate.h"
+#include "D2Common/Types.h"
 
 
 struct D2DynamicPathStrc;
@@ -13,12 +14,10 @@ struct Group_140E9DEE0_13;
 struct Object_1409D5AE0;
 struct Object_1409E96E0;
 struct Object_1409E9810;
-struct Object_1409EA2D0;
 struct Object_140ADB6F0;
 struct Object_140E9DEE0;
-struct Object_140E9DEE0_1;
 struct Object_140E9EAB0;
-struct Object_140E9EAB0_1;
+struct Object_140A80770;
 
 
 struct Group_140E9DEE0_13
@@ -28,31 +27,20 @@ struct Group_140E9DEE0_13
 };
 struct Object_140E9DEE0
 {
-    long long _unk0x00[3];
-};
-struct Object_140E9DEE0_1
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    int n10;                                // 0x10
+    int n14;                                // 0x14
 };
 struct Object_140E9EAB0
 {
     void* _unk0x00[2];
 };
-struct Object_140E9EAB0_1
-{
-    unsigned char n00;                      // 0x00
-    unsigned char n01;                      // 0x01
-    unsigned char n02;                      // 0x02
-};
 
 extern char g_0000000145D74300[];   // 0x0000000145D74300
 extern Object_140E9DEE0 g_0000000145D74620[];   // 0x0000000145D74620
-
 
 
 static void sub_0000000140E9EAB0(UNIT* pArg1, void* pArg2);
@@ -72,7 +60,7 @@ void MONSTERMSG_SendMonsterModeUpdate(void* pArg1, void* hMonster, void* hClient
 #line 302 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMsg.cpp"
     BC_ASSERT(hClient);
     int nLocal5 = UnitGetMode((UNIT const*)hMonster);
-    Object_140E9DEE0_1* pLocal6 = (Object_140E9DEE0_1*)(g_0000000145D74620 + nLocal5);
+    Object_140E9DEE0* pLocal6 = (Object_140E9DEE0*)(g_0000000145D74620 + nLocal5);
     void* pLocal7 = SUNIT_GetTargetUnit((D2GameStrc*)pArg1, (UNIT*)hMonster);
     if ((pLocal7 && !sub_0000000140C82BB0(pLocal7, hClient)) || !pLocal6->n00)
     {
@@ -175,7 +163,7 @@ void MONSTERMSG_SendMonsterModeUpdate(void* pArg1, void* hMonster, void* hClient
     }
     default:
     {
-        nLocal4 = (unsigned char)((bool(*)(Object_1409EA2D0*))sub_00000001409EA2D0)((Object_1409EA2D0*)hPath);
+        nLocal4 = (unsigned char)((bool(*)(Object_1409E9810*))sub_00000001409EA2D0)((Object_1409E9810*)hPath);
     }
     }
     if (nLocal5 == 1)
@@ -299,7 +287,7 @@ static void sub_0000000140E9EAB0(UNIT* pArg1, void* pArg2)
     sub_0000000140E9F690(&tLocal6);
     if (MonsterTestSummonerFlag(pArg1, 1))
     {
-        Object_140E9EAB0_1* pLocal7 = (Object_140E9EAB0_1*)((unsigned long long(*)(void*))MONSTERUNIQUE_GetUMods)(pArg1);
+        Object_140A80770* pLocal7 = (Object_140A80770*)((unsigned long long(*)(void*))MONSTERUNIQUE_GetUMods)(pArg1);
         if (pLocal7)
         {
             nLocal1 = 1;

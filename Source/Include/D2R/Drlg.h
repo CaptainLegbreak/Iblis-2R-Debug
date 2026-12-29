@@ -134,11 +134,13 @@ struct ROOM
 {
     ROOM** p00;                         // 0x00
     void* p08;                          // 0x08
-    char _unk0x10[0x8];
+    int n10;                                // 0x10
+    char _unk0x14[0x4];
     DRLG_ROOM* p18;                     // 0x18
     unsigned char n20;                  // 0x20
     void* p28;                          // 0x28
-    char _unk0x30[0x10];
+    char _unk0x30[0x8];
+    void* p38;                              // 0x38
     int n40;                            // 0x40
     int n44;                            // 0x44
     void* p48;                          // 0x48

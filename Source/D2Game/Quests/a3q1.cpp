@@ -7,17 +7,18 @@
 #include "D2R/Game.h"
 #include "D2R/Records.h"
 #include "D2Game/QuestsPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct D2ItemMatchStrc;
 struct D2NoValueStrc;
-struct Object_140DA0860;
+struct Object_140DA07C0;
 struct Object_140DA52F0;
 struct Object_140F30AE0;
 struct Object_140F30AE0_1;
 struct Object_140F30AE0_2;
 struct Object_140F30AE0_3;
-struct Object_140F34C50;
+struct Object_140D9F560;
 struct Object_140F34C50_1;
 struct Object_140F351F0;
 struct Object_140F351F0_1;
@@ -77,13 +78,6 @@ struct Object_140F30AE0_3
     char _unk0x0C[0x8];
     int n14;                                // 0x14
     int n18;                                // 0x18
-};
-struct Object_140F34C50
-{
-    char _unk0x00[0x11];
-    unsigned char n11;                      // 0x11
-    char _unk0x12[0x2];
-    unsigned char n14;                      // 0x14
 };
 struct Object_140F34C50_1
 {
@@ -206,7 +200,7 @@ extern const D2NoValueStrc g_0000000145D80283;   // 0x0000000145D80283
 
 void QUESTS_UnitIterate(D2QuestDataStrc* pArg1, int nArg2, UNIT* pArg3, int (*pfnIterate)(D2GameStrc*, UNIT*, void*), bool bArg5);   // 0x0000000140DA0340
 
-static void ACT3Q1_Callback00_NpcActivate(Object_140F34C50* pArg1, Object_140F34C50_1* pArg2);
+static void ACT3Q1_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140F34C50_1* pArg2);
 static int ACT3Q1_UnitIterate_SetPrimaryGoalDone(D2GameStrc* ptGame, UNIT* hPlayer, void* pData);
 static int ACT3Q1_UnitIterate_AddStatPointReward(void* pArg1, void* pArg2, void* pArg3);
 static int ACT3Q1_UnitIterate_SetCompletionFlag(void* pArg1, void* pArg2, void* pArg3);
@@ -270,9 +264,9 @@ int sub_0000000140F30AE0(Object_140F30AE0* pObjectParam)
 }
 
 // 0x0000000140F34C50
-static void ACT3Q1_Callback00_NpcActivate(Object_140F34C50* pArg1, Object_140F34C50_1* pArg2)
+static void ACT3Q1_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140F34C50_1* pArg2)
 {
-    Object_140F34C50* pLocal1 = pArg1;
+    Object_140D9F560* pLocal1 = pArg1;
     void* pLocal2 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArg2->p00, pArg2->p18);
     int nLocal3 = sub_00000001409A5180(pLocal2, 17, 0);
     int nLocal4 = sub_00000001409A5180(pLocal2, 17, 13);
@@ -471,7 +465,7 @@ void ACT3Q1_Callback05_ItemDropped(D2QuestDataStrc* pArg1, Object_140F357A0_1* p
 {
     D2QuestDataStrc* pLocal1 = pArg1;
     Object_140F357A0* pLocal2 = (Object_140F357A0*)(&pLocal1->tState);
-    QUESTS_FastRemovePlayerGUID((Object_140DA0860*)(&pLocal2->n1C), ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg2->p18, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q1.cpp", 584));
+    QUESTS_FastRemovePlayerGUID((Object_140DA07C0*)(&pLocal2->n1C), ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg2->p18, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q1.cpp", 584));
     if (!pLocal1->bNotIntro)
         return;
     ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q1.cpp", 590);

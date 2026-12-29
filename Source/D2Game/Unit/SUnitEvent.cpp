@@ -7,6 +7,7 @@
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
 #include "D2Game/UnitPrivate.h"
+#include "D2Common/Types.h"
 
 
 struct IAllocator;
@@ -18,7 +19,7 @@ struct Object_140E76220_1;
 struct Object_140E76220_2;
 struct Object_140E764E0_1;
 struct Object_140E76810;
-struct Object_140E76810_1;
+struct Object_140A04810_1;
 
 enum
 {
@@ -97,14 +98,6 @@ struct Object_140E76810
     char _unk0x00[0x8];
     void* p08;                          // 0x08
 };
-struct Object_140E76810_1
-{
-    Object_140E76810* p00;              // 0x00
-};
-
-
-
-
 
 
 // 0x0000000140E75E40
@@ -257,8 +250,8 @@ unsigned char sub_0000000140E764E0(void* pArg1, UNIT* hUnit, int nArg3, int nArg
 // 0x0000000140E76810
 void* sub_0000000140E76810(void* pArg1)
 {
-    Object_140E76810_1* pLocal1 = (Object_140E76810_1*)sub_0000000141A00430();
-    void* pLocal3 = operator new(56, ((void* (*)(void*, int, int))pLocal1->p00->p08)(pLocal1, 56, 16));
+    Object_140A04810_1* pLocal1 = (Object_140A04810_1*)sub_0000000141A00430();
+    void* pLocal3 = operator new(56, ((void* (*)(void*, int, int))((Object_140E76810 *)pLocal1->p00)->p08)(pLocal1, 56, 16));
     __stosb((unsigned char*)pLocal3, 0, 56);
     void* pLocal4 = sub_0000000140E768D0(pLocal3);
     return pLocal4;

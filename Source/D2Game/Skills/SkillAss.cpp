@@ -10,6 +10,8 @@
 #include "D2Common/CmnAccess.h"
 #include "D2Game/Damage.h"
 #include "D2Game/SkillsPrivate.h"
+#include "D2Game/Types.h"
+#include "D2Common/Types.h"
 
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -22,28 +24,27 @@ struct D2ChargeCleanupGuard;
 struct D2ChargeClosureStrc;
 struct D2ChargeStatesStrc;
 struct D2CloakStrc;
-struct D2DataTablesSlotStrc_in49D40;
+struct D2DataTablesSlotStrc_100;
 struct D2DataTablesStrc_in49D40;
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
 struct D2MindBlastStrc;
 struct D2OptionalAreaStrc;
 struct D2PetItemStrc;
-struct D2SeedStrc_in48C70;
+struct Object_140CADE90;
 struct D2SrvDo51Strc;
 struct D2UnitStrc;
 struct DamagePair;
-struct Defaults_140377340_1404118E0;
+struct D2GameStrc;
 struct DynamicPath;
 struct Game;
 struct MissileData;
 struct MissileParams;
 struct NullOptStrc;
 struct Object_1401B5340;
-struct Object_1409147C0;
-struct Object_140915220;
+struct D2StatListStrc;
+struct Object_140914E60;
 struct Object_140915950;
-struct Object_1409176B0;
 struct Object_1409D5AE0;
 struct Object_140A3EC50;
 struct Object_140A3EC90;
@@ -54,10 +55,8 @@ struct Object_140BF7980;
 struct Object_140C25E40;
 struct Object_140E47BD0;
 struct Object_140E498B0;
-struct Object_140E4DE70_1;
-struct Object_140E4E440;
 struct Object_140E4E6E0_1;
-struct Object_140E50440_1;
+struct D2SummonStrc;
 struct Object_140E51B70;
 struct Object_140E51B70_1;
 struct Object_140E54750;
@@ -141,11 +140,6 @@ struct D2CloakStrc
     int anStat[6];                          // 0x10
     int anValue[6];                         // 0x28
 };
-struct D2DataTablesSlotStrc_in49D40
-{
-    D2DataTablesStrc_in49D40* pDataTables;          // 0x00
-    void* pUnused;                          // 0x08
-};
 struct D2DataTablesStrc_in49D40{char gap[0x1160];int missileCount;};
 struct D2MindBlastStrc
 {
@@ -169,12 +163,6 @@ struct D2PetItemStrc
     int dwItemCode;                         // 0x00
     unsigned char nBodyLoc;                 // 0x04
     unsigned char b05;                      // 0x05
-};
-struct D2SeedStrc_in48C70
-{
-    unsigned int nLowSeed;                  // 0x00
-    unsigned int nHighSeed;                 // 0x04
-    char _unk0x08[0x8];
 };
 struct D2SrvDo51Strc
 {
@@ -241,39 +229,11 @@ struct Object_140E498B0
     char _unk0x00[0x106];
     unsigned char n106;                     // 0x106
 };
-struct Object_140E4DE70_1
-{
-    char _unk0x00[0x1C];
-    int n1C;                                // 0x1C
-};
-struct Object_140E4E440
-{
-    char _unk0x00[0x4];
-    unsigned short n04;                     // 0x04
-    char _unk0x06[0x112];
-    int n118;                               // 0x118
-    int n11C;                               // 0x11C
-};
 struct Object_140E4E6E0_1
 {
     int n00;                                // 0x00
     int _unk0x04;
     void* _unk0x08[1];
-};
-struct Object_140E50440_1
-{
-    int n00;                                // 0x00
-    int _unk0x04;
-    UNIT* p08;                              // 0x08
-    short n10;                              // 0x10
-    short _unk0x12;
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-    int n28;                                // 0x28
-    int _unk0x2C;
 };
 struct Object_140E51B70
 {
@@ -322,9 +282,9 @@ extern const int g_0000000145D1694C;   // 0x0000000145D1694C
 
 
 static int sub_0000000140E4DA40(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, int nArg6);
-static void SKILLS_ApplyProgressiveDamageBonus(D2GameStrc* pArg1, UNIT* pArg2, D2StatListStrc* pArg3, Object_140E4DE70_1* pArg4);
+static void SKILLS_ApplyProgressiveDamageBonus(D2GameStrc* pArg1, UNIT* pArg2, D2StatListStrc* pArg3, Object_140BC19B0* pArg4);
 static void SKILLS_ApplyProgressiveLeech(D2GameStrc* pArg1, UNIT* pArg2, D2StatListStrc* pArg3, D2DamageStrc* pArg4);
-static void SKILLS_ApplyProgressiveElementalDamage(UNIT* pArg1, D2StatListStrc* pArg2, Object_140E4E440* pArg3);
+static void SKILLS_ApplyProgressiveElementalDamage(UNIT* pArg1, D2StatListStrc* pArg2, Object_140BC19B0* pArg3);
 static void SKILLS_ApplyProgressiveElementalConversion(D2GameStrc* pArg1, UNIT* pArg2, D2StatListStrc* pArg3, Object_140BF7980* pArg4);
 static void SKILLS_CreateChargedBoltMissileRing(D2GameStrc* ptGame, UNIT* hUnit, int nSeed, int nMissile, int nX, int nY, int nSkillId, int nSkillLevel, int nSkip);
 void SKILLS_CreateCurvingMissileRing(D2GameStrc* ptGame, UNIT* hUnit, int nSeed, int nMissile, int nX, int nY, int nSkillId, int nSkillLevel, int nSkip);
@@ -358,8 +318,8 @@ inline int GetX(UNIT*u){switch(u->dwUnitType){case 2:case 4:case 5:return (*(Sta
 inline int GetY(UNIT*u){switch(u->dwUnitType){case 2:case 4:case 5:return (*(StaticPath**)&u->pPath)->y;default:if((*(DynamicPath**)&u->pPath))return (*(DynamicPath**)&u->pPath)->y;return 0;}}
 static_assert(sizeof(MissileParams)==0x98,"actualparameterextent");
 inline unsigned Context(UNIT*u){if(!u)return (unsigned)-1;return (*(unsigned int*)&u->n12C);}
-extern D2DataTablesSlotStrc_in49D40 g_aDataTables[4];
-inline int MissileCount(unsigned char version){BC_ASSERT(version>=1&&version<=3);return g_aDataTables[version].pDataTables->missileCount;}
+extern D2DataTablesSlotStrc_100 g_aDataTables[4];
+inline int MissileCount(unsigned char version){BC_ASSERT(version>=1&&version<=3);return ((D2DataTablesStrc_in49D40 *)g_aDataTables[version].tables)->missileCount;}
 inline void SetSkillFlag(UNIT*u){if(u)(*(unsigned int*)&u->dwFlags)|=0x40;}
 int sub_0000000140368A20(D2GameStrc*,UNIT*,int*,int*);
 
@@ -689,7 +649,7 @@ int sub_0000000140E48B10(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 // 0x0000000140E48C70
 int sub_0000000140E48C70(D2GameStrc* pGame, UNIT* pUnit, int nSkillId, int nSkillLevel)
 {
-    const unsigned int nLowSeed = ((unsigned int(*)(D2SeedStrc_in48C70*))SEED_RollRandomNumber)(((D2SeedStrc_in48C70*(*)(UNIT*))UNITS_GetSeed)(pUnit));
+    const unsigned int nLowSeed = ((unsigned int(*)(Object_140CADE90*))SEED_RollRandomNumber)(((Object_140CADE90*(*)(UNIT*))UNITS_GetSeed)(pUnit));
     const D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(pGame->gameVersion, nSkillId);
     if (!pSkillsTxtRecord)
     {
@@ -817,10 +777,10 @@ int sub_0000000140E49540(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 // 0x0000000140E49620
 int sub_0000000140E49620(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
-    unsigned int nLocal1 = ((unsigned int(*)(D2SeedStrc_in48C70*))SEED_RollRandomNumber)(((D2SeedStrc_in48C70*(*)(UNIT*))UNITS_GetSeed)(pArg2));
-    D2SeedStrc_in48C70 tLocal2;
-    D2SeedStrc_in48C70* pLocal3 = &tLocal2;
-    ((void(*)(D2SeedStrc_in48C70*, int))sub_0000000140A3EC10)(pLocal3, nLocal1);
+    unsigned int nLocal1 = ((unsigned int(*)(Object_140CADE90*))SEED_RollRandomNumber)(((Object_140CADE90*(*)(UNIT*))UNITS_GetSeed)(pArg2));
+    Object_140CADE90 tLocal2;
+    Object_140CADE90* pLocal3 = &tLocal2;
+    ((void(*)(Object_140CADE90*, int))sub_0000000140A3EC10)(pLocal3, nLocal1);
     D2SkillsTxt* pLocal4 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
     if (!pLocal4)
         return 0;
@@ -1513,7 +1473,7 @@ void sub_0000000140E4CD60(D2GameStrc* pArg1, UNIT* pArg2, D2DamageStrc* pArg3)
         switch (Byte(pLocal8->prgdam))
         {
         case Byte(1):
-            SKILLS_ApplyProgressiveDamageBonus(pArg1, pArg2, pLocal6, (Object_140E4DE70_1*)pArg3);
+            SKILLS_ApplyProgressiveDamageBonus(pArg1, pArg2, pLocal6, (Object_140BC19B0*)pArg3);
         }
     }
 }
@@ -1543,7 +1503,7 @@ void SKILLS_ApplyProgressiveLeechAndElementalDamage(D2GameStrc* ptGame, UNIT* hU
             SKILLS_ApplyProgressiveLeech(ptGame, hUnit, (D2StatListStrc*)hStatList, ptDamage);
             break;
         case (D2ProgressiveType)3:
-            SKILLS_ApplyProgressiveElementalDamage(hUnit, (D2StatListStrc*)hStatList, (Object_140E4E440*)ptDamage);
+            SKILLS_ApplyProgressiveElementalDamage(hUnit, (D2StatListStrc*)hStatList, (Object_140BC19B0*)ptDamage);
             break;
         case (D2ProgressiveType)4:
             SKILLS_ApplyProgressiveElementalConversion(ptGame, hUnit, (D2StatListStrc*)hStatList, (Object_140BF7980*)ptDamage);
@@ -1675,7 +1635,7 @@ static int sub_0000000140E4DA40(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4, 
         {
             int nLocal10 = ((short*)&pLocal1->wAuraStat)[1];
             int nLocal11 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->aurastatcalc)[1]), nArg3, nArg4);
-            StatListAddStat(pArg1->gameVersion, (Object_140915220*)pLocal5, nLocal10, nLocal11, 0);
+            StatListAddStat(pArg1->gameVersion, (Object_140914E60*)pLocal5, nLocal10, nLocal11, 0);
         }
         SKILLS_GetPassiveState(pArg2, nArg5, 1);
         sub_00000001409D1D40(pArg2, nArg5, 1);
@@ -1684,7 +1644,7 @@ static int sub_0000000140E4DA40(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4, 
 }
 
 // 0x0000000140E4DE70
-static void SKILLS_ApplyProgressiveDamageBonus(D2GameStrc* pArg1, UNIT* pArg2, D2StatListStrc* pArg3, Object_140E4DE70_1* pArg4)
+static void SKILLS_ApplyProgressiveDamageBonus(D2GameStrc* pArg1, UNIT* pArg2, D2StatListStrc* pArg3, Object_140BC19B0* pArg4)
 {
     int nLocal1 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg2), pArg3, 350, 0);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg2);
@@ -1751,7 +1711,7 @@ static void SKILLS_ApplyProgressiveLeech(D2GameStrc* pArg1, UNIT* pArg2, D2StatL
 }
 
 // 0x0000000140E4E440
-static void SKILLS_ApplyProgressiveElementalDamage(UNIT* pArg1, D2StatListStrc* pArg2, Object_140E4E440* pArg3)
+static void SKILLS_ApplyProgressiveElementalDamage(UNIT* pArg1, D2StatListStrc* pArg2, Object_140BC19B0* pArg3)
 {
     int nLocal1 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), pArg2, 350, 0);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
@@ -2071,22 +2031,22 @@ static void* SKILLS_SummonSkillMonster(D2GameStrc* pArg1, UNIT* hUnit, int nArg3
         return nullptr;
     if (!(((unsigned char*)&pArg5->flags)[1] & gdwBitMasks[0]) && DungeonTestRoomTown((Room*)pLocal8))
         return nullptr;
-    Object_140E50440_1 tLocal9;
+    D2SummonStrc tLocal9;
     memset(&tLocal9, 0, 48);
-    tLocal9.n00 = 1;
-    tLocal9.p08 = hUnit;
-    tLocal9.n10 = (short)nMonster;
-    tLocal9.n14 = 0;
-    tLocal9.n18 = nLocal1;
-    tLocal9.n24 = nPetType;
-    tLocal9.n28 = nLocal4;
-    tLocal9.n1C = nArg3;
-    tLocal9.n20 = nArg4;
+    tLocal9.nFlags = 1;
+    tLocal9.hOwner = hUnit;
+    (*(short*)&tLocal9.wMonster) = (short)nMonster;
+    tLocal9.nMonAI = 0;
+    tLocal9.nMonMode = nLocal1;
+    tLocal9.nPetType = nPetType;
+    tLocal9.nPetMax = nLocal4;
+    tLocal9.nX = nArg3;
+    tLocal9.nY = nArg4;
     Unit* pLocal10 = (Unit*)D2GAME_SummonPet(pArg1, (D2SummonStrc*)(&tLocal9));
     if (!pLocal10)
         return nullptr;
     SUNIT_SetAlignment((UNIT*)pLocal10, 2, 1);
-    D2GAME_SKILLS_SetSummonBaseStats((D2GameStrc*)((Defaults_140377340_1404118E0*)pArg1), (UNIT*)((Unit*)hUnit), (UNIT*)pLocal10, 0, nArg7);
+    D2GAME_SKILLS_SetSummonBaseStats((D2GameStrc*)(pArg1), (UNIT*)((Unit*)hUnit), (UNIT*)pLocal10, 0, nArg7);
     D2GAME_SetSummonPassiveStats(pArg1, hUnit, (UNIT*)pLocal10, nArg6, nArg7, GetUnitCastId(hUnit), 0);
     D2MonsterModeEvent tLocal11;
     MONSTERMODE_GetModeChangeInfo((UNIT*)pLocal10, nLocal1, &tLocal11);
@@ -2188,7 +2148,7 @@ static void sub_0000000140E50E80(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hPet, co
     void* hStatList = sub_0000000140914660(0, 0, nPetType, nPetId);
     if (!hStatList)
         return;
-    sub_0000000140911120(hPet, (D2StatListExStrc*)((Object_1409176B0*)hStatList), 1);
+    sub_0000000140911120(hPet, (D2StatListExStrc*)((Object_140914E60*)hStatList), 1);
     for (int i = 0; i < 6; ++i)
     {
         if (ptSkillsTxt->wAuraStat[i] >= 0 && ptSkillsTxt->wAuraStat[i] < DataTablesGetNumStats(ptGame->gameVersion))
@@ -2274,7 +2234,7 @@ static int sub_0000000140E51530(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, 
             return 0;
         sub_0000000140914A40((D2StatListStrc*)hStatList, 53);
         sub_0000000140915950((Object_140915950*)hStatList, (void*)&SKILLS_StatRemoveCallback_MindBlast);
-        sub_0000000140911120(hTarget, (D2StatListExStrc*)((Object_1409176B0*)hStatList), 1);
+        sub_0000000140911120(hTarget, (D2StatListExStrc*)((Object_140914E60*)hStatList), 1);
         SKILLS_GetPassiveState(hTarget, 53, 1);
     }
     sub_00000001409164B0(hStatList, nExpire);
@@ -2286,7 +2246,7 @@ static int sub_0000000140E51530(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, 
     while (hOldList)
     {
         sub_00000001409160B0(hTarget, hOldList);
-        sub_00000001409147C0(ptGame->gameVersion, (D2StatListStrc*)((Object_1409147C0*)hOldList));
+        sub_00000001409147C0(ptGame->gameVersion, (D2StatListStrc*)((D2StatListStrc*)hOldList));
         hOldList = sub_0000000140912C50(hTarget, 8);
     }
     UNITS_SetTargetUnitForDynamicUnit(hUnit, nullptr);
@@ -2301,7 +2261,7 @@ static int sub_0000000140E51530(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, 
         if (!hLevelList)
             return 1;
         sub_0000000140914A40((D2StatListStrc*)hLevelList, 109);
-        sub_0000000140911120(hTarget, (D2StatListExStrc*)((Object_1409176B0*)hLevelList), 1);
+        sub_0000000140911120(hTarget, (D2StatListExStrc*)((Object_140914E60*)hLevelList), 1);
         int nLife = StatsGetCurrentStat(hTarget, 6, 0) >> 8;
         int nMaxLife = StatsGetCurrentMaxHP(hTarget) >> 8;
         StatListSetStat(ptGame->gameVersion, hLevelList, 176, nTargetLevel, 0);
@@ -2388,7 +2348,7 @@ static void sub_0000000140E54C80(D2ChargeClosureStrc* ptThis)
     if (*ptThis->pnCharges <= 0 || !*ptThis->pptSkillsTxt)
     {
         sub_00000001409160B0(*ptThis->phUnit, *ptThis->phStatList);
-        sub_00000001409147C0((*ptThis->pptGame)->gameVersion, (D2StatListStrc*)((Object_1409147C0*)*ptThis->phStatList));
+        sub_00000001409147C0((*ptThis->pptGame)->gameVersion, (D2StatListStrc*)((D2StatListStrc*)*ptThis->phStatList));
         return;
     }
     *ptThis->pbKept = true;

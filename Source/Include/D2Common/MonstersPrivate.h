@@ -1,4 +1,5 @@
 #pragma once
+#include "D2Common/Types.h"
 // What the files of D2Common/Monsters share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
@@ -14,8 +15,7 @@ enum class E8 : unsigned char {};
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
 struct Object_14095E090_1;
-struct Object_140A81330;
-struct Object_140A813E0;
+struct Object_140A811B0;
 struct Object_140ADB6F0;
 struct Object_140ADBD30;
 struct Object_140ADC300;
@@ -41,8 +41,8 @@ bool sub_0000000140A80DF0(unsigned short nArg1, unsigned char nArg2);   // 0x000
 bool sub_0000000140A80E70(void* pArg1, unsigned char nArg2);   // 0x0000000140A80E70
 void* sub_0000000140A810C0(long long nArg1, long long nArg2, void* pArg3, unsigned char nArg4);   // 0x0000000140A810C0
 void* sub_0000000140A81150(unsigned char* pArg1, long long nArg2, unsigned char* pArg3);   // 0x0000000140A81150
-void* sub_0000000140A81330(Object_140A81330* pArg1, long long nArg2);   // 0x0000000140A81330
-void sub_0000000140A813E0(Object_140A813E0* pArg1);   // 0x0000000140A813E0
+void* sub_0000000140A81330(Object_140A811B0* pArg1, long long nArg2);   // 0x0000000140A81330
+void sub_0000000140A813E0(Object_140A811B0* pArg1);   // 0x0000000140A813E0
 
 // Monsters.cpp
 int sub_0000000140ADB6F0(UNIT* pArg1, Object_140ADB6F0* pArg2);   // 0x0000000140ADB6F0

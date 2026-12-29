@@ -6,9 +6,10 @@
 #include "bc/assert.h"
 #include "D2R/Records.h"
 #include "D2Game/QuestsPrivate.h"
+#include "D2Game/Types.h"
 
 
-struct Object_140DA0860;
+struct Object_140DA07C0;
 struct Object_140DA52F0;
 struct Object_140F11250;
 struct Object_140F11250_1;
@@ -16,12 +17,12 @@ struct Object_140F11250_2;
 struct Object_140F11250_3;
 struct Object_140F141B0;
 struct Object_140F141B0_1;
-struct Object_140F141B0_2;
+struct Object_140D9DD40;
 struct Object_140F16FD0;
 struct Object_140F16FD0_1;
 struct Object_140F17180;
 struct Object_140F17180_1;
-struct Object_140F174F0;
+struct Object_140D9F560;
 struct Object_140F174F0_1;
 struct Object_140F17690;
 struct Object_140F177F0_1;
@@ -32,7 +33,7 @@ struct Object_140F179E0;
 struct Object_140F179E0_1;
 struct Object_140F17B50;
 struct Object_140F17C10;
-struct Object_140F17C70;
+struct D2QuestDataStrc;
 struct Object_140F17C70_1;
 struct Object_140F17CF0;
 struct Object_140F17DB0_1;
@@ -88,11 +89,6 @@ struct Object_140F141B0_1
     char _unk0x08[0x90];
     int n98;                            // 0x98
 };
-struct Object_140F141B0_2
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
-};
 struct Object_140F16FD0
 {
     char _unk0x00[0x10];
@@ -126,11 +122,6 @@ struct Object_140F17180_1
     int n9C;                                // 0x9C
     char _unk0xA0[0x1];
     unsigned char nA1;                      // 0xA1
-};
-struct Object_140F174F0
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                      // 0x14
 };
 struct Object_140F174F0_1
 {
@@ -206,13 +197,6 @@ struct Object_140F17C10
     char _unk0x00[0x14];
     char tPlayerGUIDs[1];                   // 0x14
 };
-struct Object_140F17C70
-{
-    char _unk0x00[0x11];
-    unsigned char n11;                  // 0x11
-    char _unk0x12[0xE];
-    unsigned char n20;                  // 0x20
-};
 struct Object_140F17C70_1
 {
     char _unk0x00[0x98];
@@ -266,7 +250,7 @@ void QUESTS_UnitIterate(D2QuestDataStrc* pArg1, int nArg2, UNIT* pArg3, int (*pf
 
 void ACT1Q3_Callback02_NpcDeactivate(D2QuestDataStrc* pArg1, Object_140F16FD0* pArg2);
 void ACT1Q3_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140F17180* pArg2);
-void ACT1Q3_Callback00_NpcActivate(Object_140F174F0* pArg1, Object_140F174F0_1* pArg2);
+void ACT1Q3_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140F174F0_1* pArg2);
 void ACT1Q3_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, Object_140F17690* pArg2);
 static bool ACT1Q3_ResetMalus(void* pArg1);
 void ACT1Q3_Callback04_ItemPickedUp(D2QuestDataStrc* pArg1, Object_140F17910* pArg2);
@@ -362,7 +346,7 @@ void sub_0000000140F121E0(void* pArg1, void* pArg2)
 }
 
 // 0x0000000140F141B0
-void sub_0000000140F141B0(Object_140F141B0* pArg1, Object_140F141B0_2* pArg2)
+void sub_0000000140F141B0(Object_140F141B0* pArg1, Object_140D9DD40* pArg2)
 {
     if (!pArg1)
     {
@@ -474,9 +458,9 @@ void ACT1Q3_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140F17180* p
 }
 
 // 0x0000000140F174F0
-void ACT1Q3_Callback00_NpcActivate(Object_140F174F0* pArg1, Object_140F174F0_1* pArg2)
+void ACT1Q3_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140F174F0_1* pArg2)
 {
-    Object_140F174F0* pLocal1 = pArg1;
+    Object_140D9F560* pLocal1 = pArg1;
     void* pLocal2 = sub_0000000140BC9360((D2GameStrc*)(pArg2->p00), pArg2->p18);
     int nLocal3 = sub_00000001409A5180(pLocal2, 3, 13);
     int nLocal4 = sub_00000001409A5180(pLocal2, 3, 0);
@@ -490,7 +474,7 @@ void ACT1Q3_Callback00_NpcActivate(Object_140F174F0* pArg1, Object_140F174F0_1* 
             return;
         if (sub_00000001409A5180(pLocal2, 3, 0))
             return;
-        QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal5, 3);
+        QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal5, 3);
         return;
     }
     if (nLocal4 == 1)
@@ -501,7 +485,7 @@ void ACT1Q3_Callback00_NpcActivate(Object_140F174F0* pArg1, Object_140F174F0_1* 
         return;
     int nLocal7 = g_00000001499EA848[(unsigned long long)(unsigned int)pLocal1->n14];
     if (nLocal7 != -1 && (unsigned long long)(long long)nLocal7 < 6)
-        QUESTS_InitScrollTextChain((Object_140D9F560*)pLocal1, pArg2->p28, nLocal5, nLocal7);
+        QUESTS_InitScrollTextChain(pLocal1, pArg2->p28, nLocal5, nLocal7);
 }
 
 // 0x0000000140F17690
@@ -635,18 +619,18 @@ void ACT1Q3_Callback10_PlayerLeavesGame(D2QuestDataStrc* pQuestData, D2QuestArgS
 {
     D2QuestDataStrc* ptQuestData = pQuestData;
     Object_140F17C10* ptQuest = (Object_140F17C10*)&ptQuestData->tState;
-    QUESTS_FastRemovePlayerGUID((Object_140DA0860*)ptQuest->tPlayerGUIDs, UnitGetIdEx(pQuestArg->hPlayer, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q3.cpp", 568));
+    QUESTS_FastRemovePlayerGUID((Object_140DA07C0*)ptQuest->tPlayerGUIDs, UnitGetIdEx(pQuestArg->hPlayer, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q3.cpp", 568));
 }
 
 // 0x0000000140F17C70
 void ACT1Q3_Callback06_MalusRemoved(void* pArg1, void* pArg2)
 {
-    Object_140F17C70* pLocal1 = (Object_140F17C70*)pArg1;
-    if (!pLocal1->n11)
+    D2QuestDataStrc* pLocal1 = (D2QuestDataStrc*)pArg1;
+    if (!pLocal1->bNotIntro)
     {
         return;
     }
-    Object_140F17C70_1* pLocal2 = (Object_140F17C70_1*)(&pLocal1->n20);
+    Object_140F17C70_1* pLocal2 = (Object_140F17C70_1*)(&pLocal1->tState);
     --pLocal2->n9C;
     if (!pLocal2->n9C && pLocal2->n98 == 2)
     {

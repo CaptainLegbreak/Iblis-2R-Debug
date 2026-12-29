@@ -10,6 +10,10 @@
 #include "D2Common/CmnRand.h"
 #include "intrin.h"
 #include "D2Game/ObjectsPrivate.h"
+#include "D2R/TableRows.h"
+#include "D2R/Drlg.h"
+#include "D2Game/Types.h"
+#include "D2Common/Types.h"
 
 
 struct Class_140BA3D00;
@@ -30,7 +34,7 @@ struct D2TreasureClassStrc;
 struct D2UnitStrc;
 struct Game;
 struct MissileParams;
-struct Object_14090BF60_1;
+struct D2CoordStrc;
 struct Object_14090BF60_2;
 struct Object_140914E60;
 struct Object_140915950;
@@ -39,32 +43,29 @@ struct Object_140A6CA10;
 struct Object_140A74310;
 struct Object_140ADBD30;
 struct Object_140AE6180;
-struct Object_140D8FA10;
+struct D2ObjectsTxt;
 struct Object_140E81360_1;
 struct Object_140E81460;
-struct Object_140E81AA0;
+struct Object_140D93A90;
 struct Object_140E81AA0_1;
 struct Object_140E823E0;
 struct Object_140E82610;
 struct Object_140E82C40;
 struct Object_140E82C40_4;
-struct Object_140E83910;
 struct Object_140E83EB0;
 struct Object_140E84CB0;
 struct Object_140E85410;
 struct Object_140E85AA0;
 struct Object_140E85C60;
 struct Object_140E85C60_1;
-struct Object_140E85C60_2;
+struct Object_140CE7D40_7;
 struct Object_140E86B40;
 struct Object_140E86B40_2;
 struct Object_140E870F0;
-struct Object_140E870F0_2;
-struct Object_140E870F0_3;
-struct Object_140E87DE0;
-struct Object_140E88510;
-struct Object_140E885B0;
-struct Object_140E88650;
+struct DRLG;
+struct Object_140A37C60;
+struct D2CurseStrc;
+struct D2ObjectParamStrc;
 struct Object_140E88740;
 struct Object_140E88740_1;
 struct Object_140E88800;
@@ -76,7 +77,7 @@ struct Object_140E88D50;
 struct Object_140E88FF0;
 struct Object_140E88FF0_1;
 struct Object_140E88FF0_2;
-struct Object_140E88FF0_3;
+struct Object_140C51060_1;
 struct Object_140E89400;
 struct Object_140E894A0;
 struct Object_140E894A0_1;
@@ -91,20 +92,16 @@ struct Object_140E89EE0;
 struct Object_140E89EE0_1;
 struct Object_140E89EE0_2;
 struct Object_140E89EE0_3;
-struct Object_140E89F70;
 struct Object_140E89F70_1;
 struct Object_140E89F70_2;
 struct Object_140E89F70_3;
 struct Object_140E89F70_4;
-struct Object_140E8A0A0;
 struct Object_140E8A0A0_1;
 struct Object_140E8A0A0_2;
 struct Object_140E8A0A0_3;
 struct Object_140E8A0A0_4;
-struct Object_140E8A840;
 struct Object_140E8AA10;
-struct Object_140E8AAA0;
-struct Object_140E8AD40;
+struct Object_140BCFD40;
 struct Object_140E8D8F0;
 struct Object_140E8D8F0_1;
 struct Object_140E8D8F0_2;
@@ -119,7 +116,6 @@ struct Object_140E8E260;
 struct Room;
 struct Search_140466350;
 struct Unit;
-struct sub_00000001409FF2C0_Record;
 
 enum class Byte : unsigned char {};
 
@@ -224,9 +220,20 @@ struct Object_140E81460
 {
     unsigned int n00;                   // 0x00
 };
-struct Object_140E81AA0
+struct Object_140E82610
 {
-    void* p00;                          // 0x00
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
+    void* _unk0x20[2];
+};
+struct Object_140E89DE0
+{
+    unsigned char bCode;                    // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
 };
 struct Object_140E81AA0_1
 {
@@ -239,14 +246,6 @@ struct Object_140E823E0
     int n08;                                // 0x08
     char _unk0x0C[0x14];
 };
-struct Object_140E82610
-{
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-    void* _unk0x20[2];
-};
 struct Object_140E82C40
 {
     char _unk0x00[0x106];
@@ -255,14 +254,6 @@ struct Object_140E82C40
 struct Object_140E82C40_4
 {
     unsigned char n00;                  // 0x00
-};
-struct Object_140E83910
-{
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-    void* _unk0x20[2];
 };
 struct Object_140E83EB0
 {
@@ -299,11 +290,6 @@ struct Object_140E85C60_1
     char _unk0x18[0x8];
     int n20;                                // 0x20
 };
-struct Object_140E85C60_2
-{
-    char _unk0x00[0x1388];
-    unsigned char n1388;                    // 0x1388
-};
 struct Object_140E86B40
 {
     D2GameStrc* p00;                    // 0x00
@@ -320,45 +306,6 @@ struct Object_140E870F0
     D2GameStrc* p00;                    // 0x00
     void* p08;                          // 0x08
     void* hPlayer;                          // 0x10
-};
-struct Object_140E870F0_2
-{
-    void* p00;                          // 0x00
-};
-struct Object_140E870F0_3
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-};
-struct Object_140E87DE0
-{
-    char _unk0x00[0x10];
-    short n10;                              // 0x10
-    char _unk0x12[0x2];
-    short n14;                              // 0x14
-    char _unk0x16[0xA];
-};
-struct Object_140E88510
-{
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-    void* p28;                              // 0x28
-};
-struct Object_140E885B0
-{
-    char _unk0x00[0x10];
-    void* p10;                          // 0x10
-};
-struct Object_140E88650
-{
-    char _unk0x00[0x10];
-    void* p10;                          // 0x10
 };
 struct Object_140E88740
 {
@@ -445,11 +392,6 @@ struct Object_140E88FF0_2
     char _unk0x00[0x4];
     int n04;                            // 0x04
     int n08;                            // 0x08
-};
-struct Object_140E88FF0_3
-{
-    void* p00;                          // 0x00
-    unsigned char n08;                  // 0x08
 };
 struct Object_140E89400
 {
@@ -597,14 +539,6 @@ struct Object_140E89940_2
     int n04;                            // 0x04
     int n08;                            // 0x08
 };
-struct Object_140E89DE0
-{
-    unsigned char bCode;                    // 0x00
-    char _unk0x01[0x3];
-    int n04;                                // 0x04
-    char _unk0x08[0x4];
-    int n0C;                                // 0x0C
-};
 struct Object_140E89DE0_1
 {
     char _unk0x00[0x8];
@@ -638,14 +572,6 @@ struct Object_140E89EE0_3
     char _unk0x00[0xC];
     int n0C;                            // 0x0C
 };
-struct Object_140E89F70
-{
-    unsigned char bCode;                  // 0x00
-    char _unk0x01[0x3];
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-};
 struct Object_140E89F70_1
 {
     void* _unk0x00[2];
@@ -665,14 +591,6 @@ struct Object_140E89F70_4
 {
     char _unk0x00[0x106];
     unsigned char n106;                 // 0x106
-};
-struct Object_140E8A0A0
-{
-    unsigned char bCode;                  // 0x00
-    char _unk0x01[0x3];
-    int n04;                            // 0x04
-    char _unk0x08[0x4];
-    int n0C;                            // 0x0C
 };
 struct Object_140E8A0A0_1
 {
@@ -695,38 +613,9 @@ struct Object_140E8A0A0_4
     char _unk0x00[0x106];
     unsigned char n106;                 // 0x106
 };
-struct Object_140E8A840
-{
-    void* _unk0x00[1];
-    UNIT* p08;                              // 0x08
-    void* _unk0x10[4];
-};
 struct Object_140E8AA10
 {
     unsigned char n00;                  // 0x00
-};
-struct Object_140E8AAA0
-{
-    char _unk0x00[0x134];
-    int an134[1];                           // 0x134
-};
-struct Object_140E8AD40
-{
-    UNIT* p00;                              // 0x00
-    void* p08;                              // 0x08
-    D2GameStrc* p10;                        // 0x10
-    int n18;                                // 0x18
-    char _unk0x1C[0x4];
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-    int n28;                                // 0x28
-    int n2C;                                // 0x2C
-    UNIT* p30;                              // 0x30
-    short n38;                              // 0x38
-    short n3A;                              // 0x3A
-    char _unk0x3C[0x4];
-    int n40;                                // 0x40
-    char _unk0x44[0x8C];
 };
 struct Object_140E8D8F0
 {
@@ -850,8 +739,8 @@ static void D2GAME_SetTrapCallback(D2ObjectParamStrc* pObjectParam, unsigned cha
 static int OBJMODE_IsLivingPlayerOrMonster(unsigned char nArg1, void* pArg2, void* pArg3);
 static int OBJMODE_IsMonsterShrineCandidate(unsigned char nArg1, UNIT* pArg2, UNIT* pArg3);
 static void* OBJMODE_ApplyShrineCurse(void* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, void* pArg7);
-static void D2GAME_SHRINES_Health(unsigned char nArg1, Object_140E885B0* pArg2, void* pArg3);
-static void D2GAME_SHRINES_FillMana(unsigned char nArg1, Object_140E88650* pArg2, void* pArg3);
+static void D2GAME_SHRINES_Health(unsigned char nArg1, D2ObjectParamStrc* pArg2, void* pArg3);
+static void D2GAME_SHRINES_FillMana(unsigned char nArg1, D2ObjectParamStrc* pArg2, void* pArg3);
 static void sub_0000000140E886F0(unsigned char nArg1, D2ObjectParamStrc* pArg2, D2ShrinesTxt* pArg3);
 void D2GAME_SHRINES_ExchangeHealth(unsigned char nArg1, Object_140E88740* pArg2, Object_140E88740_1* pArg3);
 void D2GAME_SHRINES_ExchangeMana(unsigned char nArg1, Object_140E88800* pArg2, Object_140E88800_1* pArg3);
@@ -865,8 +754,8 @@ void D2GAME_SHRINES_Exploding(unsigned char nArg1, Object_140E894A0_1* pArg2, Ob
 void D2GAME_SHRINES_Poison(unsigned char nArg1, Object_140E89940_1* pArg2, Object_140E89940_2* pArg3);
 void* sub_0000000140E89DE0(unsigned char nArg1, Object_140E89DE0_2* pArg2, Object_140E89DE0* ptShrineData);
 void sub_0000000140E89EE0(unsigned char nArg1, Object_140E89EE0_2* pArg2, Object_140E89EE0_1* pArg3);
-int D2GAME_SHRINES_CombatBoost(unsigned char nArg1, Object_140E89F70_2* pArg2, Object_140E89F70* pArg3);
-int D2GAME_SHRINES_Stamina(unsigned char nArg1, Object_140E8A0A0_2* pArg2, Object_140E8A0A0* pArg3);
+int D2GAME_SHRINES_CombatBoost(unsigned char nArg1, Object_140E89F70_2* pArg2, Object_140E89DE0* pArg3);
+int D2GAME_SHRINES_Stamina(unsigned char nArg1, Object_140E8A0A0_2* pArg2, Object_140E89DE0* pArg3);
 static void sub_0000000140E8A230(unsigned char nArg1, UNIT* pArg2, int* pArg3, int nArg4, void* hSkill, void* pArg6);
 static int sub_0000000140E8A3F0(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, void* pArg5);
 static void OBJMODE_RemoveStaminaShrine(unsigned char nDataSet, UNIT* pUnit, int nState, D2StatListStrc* pStatList);
@@ -874,7 +763,7 @@ static void sub_0000000140E8A7A0(unsigned char nDataSet, UNIT* pUnit, int nState
 static void* sub_0000000140E8A7F0(D2ObjectParamStrc* pArg1);
 int OBJMODE_ExplodeBarrel(D2ObjectParamStrc* pArg1);
 static bool sub_0000000140E8AA10(void* pArg1, void* pArg2, void* pArg3, void* pArg4);
-static int sub_0000000140E8AAA0(D2GameStrc* pArg1, UNIT* pArg2, Object_140E8AAA0* pArg3);
+static int sub_0000000140E8AAA0(D2GameStrc* pArg1, UNIT* pArg2, D2ObjectsTxt* pArg3);
 static int sub_0000000140E8AEB0(Game* pArg1, UNIT* pArg2, unsigned char nArg3, int nArg4);
 static int sub_0000000140E8D8F0(Object_140E8D8F0_3* pArg1, D2RegionMonsterStrc* pArg2);
 static D2RegionMonsterStrc* sub_0000000140E8DAF0(D2RegionMonsterStrc* pArg1, D2RegionMonsterStrc* pArg2, void* pArg3);
@@ -1061,7 +950,7 @@ void sub_0000000140E81AA0(void* pArg1, void* pArg2, void* pArg3)
     {
         return;
     }
-    Object_140E81AA0* pLocal1 = (Object_140E81AA0*)sub_00000001409FF2C0((UNIT*)pArg3);
+    Object_140D93A90* pLocal1 = (Object_140D93A90*)sub_00000001409FF2C0((UNIT*)pArg3);
     Object_140E81AA0_1* pLocal2 = (Object_140E81AA0_1*)pLocal1->p00;
     if (pArg2 && pLocal2 && SUNIT_GetServerUnit((D2GameStrc*)pArg1, 0, pLocal2->n00) != pArg2)
     {
@@ -1331,7 +1220,7 @@ void OBJMODE_ResetShrine(void* pArg1, void* pArg2)
 void OBJMODE_RegenerateWell(void* pArg1, Unit* pArg2)
 {
     unsigned char charges = sub_00000001409F4EF0((UNIT*)pArg2);
-    unsigned char maxCharges = OBJECTS_GetRegenerateMax((Object_140D8FA10*)UNITS_GetObjectTxtRecordFromObject((UNIT*)pArg2));
+    unsigned char maxCharges = OBJECTS_GetRegenerateMax((D2ObjectsTxt*)UNITS_GetObjectTxtRecordFromObject((UNIT*)pArg2));
     int nLocal1 = maxCharges / 2;
 #line 203 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     BC_ASSERT(charges < maxCharges);
@@ -1549,7 +1438,7 @@ void OBJMODE_ObjectTimer_RepeatedDrop(D2GameStrc* ptGame, UNIT* hObject)
 // 0x0000000140E83910
 void* sub_0000000140E83910(void* pArg1, void* pArg2)
 {
-    Object_140E83910 tLocal1;
+    Object_140E82610 tLocal1;
     tLocal1.p00 = pArg1;
     tLocal1.p08 = pArg2;
     tLocal1.p18 = OBJRGN_GetObjectControlFromGame((D2GameStrc*)pArg1, (ROOM*)(UnitGetRoom((UNIT*)pArg2)));
@@ -2074,7 +1963,7 @@ int sub_0000000140E85C60(Object_140E85C60_1* pObjectParam)
         sub_0000000140E8DD30(&tLocal2);
         return nLocal4;
     }
-    if ((long long)(&((Object_140E85C60_2*)PLAYERLIST_GetHostileDelay(pObjectParam->hPlayer, nullptr))->n1388) > (long long)sub_0000000143701610())
+    if ((long long)(&((Object_140CE7D40_7*)PLAYERLIST_GetHostileDelay(pObjectParam->hPlayer, nullptr))->n1388) > (long long)sub_0000000143701610())
     {
         int nLocal5 = 0;
         sub_0000000140E8DD30(&tLocal2);
@@ -2202,7 +2091,7 @@ int OBJECTS_OperateFunction22_Well(D2ObjectParamStrc* pObjectParam)
     D2ObjectsTxt* ptObjectsTxt = UNITS_GetObjectTxtRecordFromObject(pObjectParam->hObject);
     unsigned char nFilled = sub_00000001409F4EF0(pObjectParam->hObject);
     int nHalf = ((unsigned char(*)(D2ObjectsTxt*))OBJECTS_GetRegenerateMax)(ptObjectsTxt) / 2;
-    if (!nFilled || !sub_0000000140E8AAA0(pObjectParam->ptGame, pObjectParam->hPlayer, (Object_140E8AAA0*)ptObjectsTxt))
+    if (!nFilled || !sub_0000000140E8AAA0(pObjectParam->ptGame, pObjectParam->hPlayer, ptObjectsTxt))
         return nFilled > 0 ? 1 : 0;
     --nFilled;
     if (!nFilled)
@@ -2327,13 +2216,13 @@ int sub_0000000140E870F0(Object_140E870F0* pArg1)
     BC_ASSERT_TEXT(!UnitGetType((UNIT*)pArg1->hPlayer), "UnitGetType(pObjectParam->hPlayer) == UNIT_PLAYER");
 #line 3060 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     BC_ASSERT_TEXT(DrlgGetActNum(pArg1->p00->gameVersion, 73) < (int)(long long)DataTablesGetNumActs(pArg1->p00->gameVersion), "DrlgGetActNum(pObjectParam->ptGame->gameVersion, LEVEL_ID_ACT2_DURIELS_LAIR) < DataTablesGetNumActs(pObjectParam->ptGame->gameVersion)");
-    Object_140E870F0_3 tLocal7 = {};
+    D2CoordStrc tLocal7 = {};
     int nLocal1 = GetCachedSizeX((UNIT*)pArg1->hPlayer);
     void* pLocal2 = &pArg1->p00->tActs;
     void* pLocal3 = (void*)(unsigned long long)(unsigned int)DrlgGetActNum(pArg1->p00->gameVersion, 73);
-    void* pLocal4 = ((Object_140E870F0_2*)((Class_140BA3D00*)pLocal2)->operator[](pLocal3))->p00;
+    void* pLocal4 = (*(void **)&((DRLG*)((Class_140BA3D00*)pLocal2)->operator[](pLocal3))->tSeed);
     unsigned char nLocal5 = pArg1->p00->gameVersion;
-    void* targetRoom = sub_000000014090BF60(nLocal5, pLocal4, 73, 0, (Object_14090BF60_1*)(&tLocal7), (Object_14090BF60_2*)(&tLocal7.n04), nLocal1);
+    void* targetRoom = sub_000000014090BF60(nLocal5, pLocal4, 73, 0, (D2CoordStrc*)(&tLocal7), (Object_14090BF60_2*)(&tLocal7.nY), nLocal1);
 #line 3066 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     BC_ASSERT(targetRoom);
     targetRoom = COLLISION_FindFreeSpotWithStep((ROOM*)targetRoom, (D2CoordStrc*)(&tLocal7), GetCachedSizeX((UNIT*)pArg1->hPlayer), 0x1C09, 0);
@@ -2344,7 +2233,7 @@ int sub_0000000140E870F0(Object_140E870F0* pArg1)
     unsigned char nLocal8 = (unsigned char)(ObjectGetFlag((UNIT*)pArg1->p08) | 1 | 4);
     void* pLocal9 = pArg1->p08;
     ObjectSetFlag((UNIT*)pLocal9, nLocal8);
-    int warped = PlayerTrackMovement_ValidateMove(pArg1->p00, pArg1->hPlayer, targetRoom, tLocal7.n00, tLocal7.n04, 0, 0);
+    int warped = PlayerTrackMovement_ValidateMove(pArg1->p00, pArg1->hPlayer, targetRoom, tLocal7.nX, tLocal7.nY, 0, 0);
     if (false)
     {
         sub_0000000140DFE360(&warped);
@@ -2479,11 +2368,11 @@ static void sub_0000000140E87DE0(UNIT* pArg1, UNIT* pArg2, ROOM* pArg3)
         return;
     if (!PlayerTrackMovement_ValidateMove(SUNIT_GetGameFromUnit(pArg1), pArg1, pArg3, tLocal1.nX, tLocal1.nY, 0, 0))
         return;
-    Object_140E87DE0 tLocal2;
+    Object_140A37C60 tLocal2;
     DUNGEON_GetRoomCoordinates(pArg3, (D2RoomCoordsStrc*)(&tLocal2));
     int nLocal3 = RoomGetLevelID(pArg3);
     D2ClientStrc* pLocal4 = UnitGetClient(pArg1);
-    sub_0000000140C78EA0(pLocal4, nLocal3, tLocal2.n10, tLocal2.n14);
+    sub_0000000140C78EA0(pLocal4, nLocal3, (*(short*)&tLocal2.n10), (*(short*)&tLocal2.n14));
     sub_00000001409F5BD0(pArg1, 1);
 }
 
@@ -2623,55 +2512,55 @@ static int OBJMODE_IsMonsterShrineCandidate(unsigned char nArg1, UNIT* pArg2, UN
 // 0x0000000140E88510
 static void* OBJMODE_ApplyShrineCurse(void* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, void* pArg7)
 {
-    Object_140E88510 tLocal1;
+    D2CurseStrc tLocal1;
     memset(&tLocal1, 0, 48);
-    tLocal1.p00 = pArg1;
-    tLocal1.p08 = pArg2;
-    tLocal1.n10 = 0;
-    tLocal1.n14 = 0;
-    tLocal1.n18 = nArg3;
-    tLocal1.n1C = nArg5;
-    tLocal1.n20 = nArg4;
-    tLocal1.n24 = nArg6;
-    tLocal1.p28 = pArg7;
+    (*(void **)&tLocal1.hOwner) = pArg1;
+    (*(void **)&tLocal1.hUnit) = pArg2;
+    tLocal1.nSkillId = 0;
+    tLocal1.nSkillLevel = 0;
+    tLocal1.nLength = nArg3;
+    tLocal1.nStat = nArg5;
+    tLocal1.nValue = nArg4;
+    tLocal1.nState = nArg6;
+    tLocal1.pfnRemove = pArg7;
     return SKILLS_ApplyStateEffect(&tLocal1);
 }
 
 // 0x0000000140E885B0
-static void D2GAME_SHRINES_Health(unsigned char nArg1, Object_140E885B0* pArg2, void* pArg3)
+static void D2GAME_SHRINES_Health(unsigned char nArg1, D2ObjectParamStrc* pArg2, void* pArg3)
 {
     int nLocal1 = 0;
     int nLocal2 = 0;
     int nLocal3 = 0;
-    nLocal1 = StatsGetCurrentStat((UNIT*)pArg2->p10, 6, 0);
-    nLocal2 = StatsGetCurrentMaxHP((UNIT*)pArg2->p10);
+    nLocal1 = StatsGetCurrentStat((UNIT*)pArg2->hPlayer, 6, 0);
+    nLocal2 = StatsGetCurrentMaxHP((UNIT*)pArg2->hPlayer);
     nLocal3 = nLocal2 - nLocal1;
     if (nLocal3)
     {
-        sub_0000000140912830((UNIT*)pArg2->p10, 6, nLocal3, 0);
+        sub_0000000140912830((UNIT*)pArg2->hPlayer, 6, nLocal3, 0);
     }
 }
 
 // 0x0000000140E88650
-static void D2GAME_SHRINES_FillMana(unsigned char nArg1, Object_140E88650* pArg2, void* pArg3)
+static void D2GAME_SHRINES_FillMana(unsigned char nArg1, D2ObjectParamStrc* pArg2, void* pArg3)
 {
     int nLocal1 = 0;
     int nLocal2 = 0;
     int nLocal3 = 0;
-    nLocal1 = StatsGetCurrentStat((UNIT*)pArg2->p10, 8, 0);
-    nLocal2 = sub_0000000140916110((UNIT*)pArg2->p10);
+    nLocal1 = StatsGetCurrentStat((UNIT*)pArg2->hPlayer, 8, 0);
+    nLocal2 = sub_0000000140916110((UNIT*)pArg2->hPlayer);
     nLocal3 = nLocal2 - nLocal1;
     if (nLocal3)
     {
-        sub_0000000140912830((UNIT*)pArg2->p10, 8, nLocal3, 0);
+        sub_0000000140912830((UNIT*)pArg2->hPlayer, 8, nLocal3, 0);
     }
 }
 
 // 0x0000000140E886F0
 static void sub_0000000140E886F0(unsigned char nArg1, D2ObjectParamStrc* pArg2, D2ShrinesTxt* pArg3)
 {
-    D2GAME_SHRINES_Health(nArg1, (Object_140E885B0*)pArg2, pArg3);
-    D2GAME_SHRINES_FillMana(nArg1, (Object_140E88650*)pArg2, pArg3);
+    D2GAME_SHRINES_Health(nArg1, pArg2, pArg3);
+    D2GAME_SHRINES_FillMana(nArg1, pArg2, pArg3);
 }
 
 // 0x0000000140E88740
@@ -2860,9 +2749,9 @@ void D2GAME_SHRINES_Storm(unsigned char nArg1, Object_140E88FF0* pArg2, Object_1
     tLocal4.n3C = pArg3->n08;
     UNITFINDS_InitializeUnitFindData(nArg1, (Object_140AE6180*)(&tLocal4));
     void* pLocal5 = &tLocal4;
-    Object_140E88FF0_3* pLocal6 = (Object_140E88FF0_3*)sub_000000014048D3C0(pLocal5);
+    Object_140C51060_1* pLocal6 = (Object_140C51060_1*)sub_000000014048D3C0(pLocal5);
     void* pLocal7 = sub_000000014048D490(pLocal5);
-    for (; pLocal6 != pLocal7; pLocal6 = (Object_140E88FF0_3*)(&pLocal6->n08))
+    for (; pLocal6 != pLocal7; pLocal6 = (Object_140C51060_1*)(&pLocal6->n08))
     {
         void* pLocal8 = pLocal6->p00;
         if (pLocal8)
@@ -3123,7 +3012,7 @@ void sub_0000000140E89EE0(unsigned char nArg1, Object_140E89EE0_2* pArg2, Object
 }
 
 // 0x0000000140E89F70
-int D2GAME_SHRINES_CombatBoost(unsigned char nArg1, Object_140E89F70_2* pArg2, Object_140E89F70* ptShrineData)
+int D2GAME_SHRINES_CombatBoost(unsigned char nArg1, Object_140E89F70_2* pArg2, Object_140E89DE0* ptShrineData)
 {
 #line 2307 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     BC_ASSERT(ptShrineData->bCode < sgnShrineChartSize);
@@ -3134,7 +3023,7 @@ int D2GAME_SHRINES_CombatBoost(unsigned char nArg1, Object_140E89F70_2* pArg2, O
 }
 
 // 0x0000000140E8A0A0
-int D2GAME_SHRINES_Stamina(unsigned char nArg1, Object_140E8A0A0_2* pArg2, Object_140E8A0A0* ptShrineData)
+int D2GAME_SHRINES_Stamina(unsigned char nArg1, Object_140E8A0A0_2* pArg2, Object_140E89DE0* ptShrineData)
 {
 #line 2346 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     BC_ASSERT(ptShrineData->bCode < sgnShrineChartSize);
@@ -3267,7 +3156,7 @@ static void* sub_0000000140E8A7F0(D2ObjectParamStrc* pArg1)
 // 0x0000000140E8A840
 int OBJMODE_ExplodeBarrel(D2ObjectParamStrc* pArg1)
 {
-    Object_140E8A840 tLocal1;
+    Object_140E82610 tLocal1;
     memcpy(&tLocal1, (const void*)pArg1, 40);
     void* pLocal2;
     UNITS_GetCoords(pArg1->hObject, (D2CoordStrc*)((Object_1409F7650_1*)(&pLocal2)));
@@ -3294,7 +3183,7 @@ int OBJMODE_ExplodeBarrel(D2ObjectParamStrc* pArg1)
         }
         else if (nLocal5 == 2 && UnitGetClassEx(pLocal4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0xAD5) == 11 && !UnitGetMode((UNIT const*)pLocal4) && sub_00000001409A26A0((UNIT*)pArg1->hObject, pLocal4) <= 2)
         {
-            tLocal1.p08 = pLocal4;
+            (*(UNIT **)&tLocal1.p08) = pLocal4;
             OBJECTS_OperateFunction_ExplodingBarrel((D2ObjectParamStrc*)(&tLocal1));
         }
         pLocal4 = sub_00000001409F4150(pLocal4);
@@ -3317,16 +3206,16 @@ static bool sub_0000000140E8AA10(void* pArg1, void* pArg2, void* pArg3, void* pA
 }
 
 // 0x0000000140E8AAA0
-static int sub_0000000140E8AAA0(D2GameStrc* pArg1, UNIT* pArg2, Object_140E8AAA0* pArg3)
+static int sub_0000000140E8AAA0(D2GameStrc* pArg1, UNIT* pArg2, D2ObjectsTxt* pArg3)
 {
     int nLocal1 = 0;
     unsigned int nLocal2 = StatsGetCurrentMaxHP(pArg2);
     unsigned int nLocal3 = StatsGetCurrentStat(pArg2, 6, 0);
-    int nLocal4 = pArg3->an134[3];
+    int nLocal4 = pArg3->Parm[3];
     unsigned int nLocal5;
     if (nLocal3 < nLocal2 && nLocal4 & 2)
     {
-        nLocal5 = nLocal3 + (nLocal2 * pArg3->an134[1] >> 8);
+        nLocal5 = nLocal3 + (nLocal2 * pArg3->Parm[1] >> 8);
         if (nLocal5 > nLocal2)
             nLocal5 = nLocal2;
         STATLIST_SetUnitStat(pArg2, 6, nLocal5, 0);
@@ -3337,7 +3226,7 @@ static int sub_0000000140E8AAA0(D2GameStrc* pArg1, UNIT* pArg2, Object_140E8AAA0
     nLocal3 = StatsGetCurrentStat(pArg2, 8, 0);
     if (nLocal3 < nLocal2 && nLocal4 & 1)
     {
-        nLocal5 = nLocal3 + (nLocal2 * pArg3->an134[1] >> 8);
+        nLocal5 = nLocal3 + (nLocal2 * pArg3->Parm[1] >> 8);
         if (nLocal5 > nLocal2)
             nLocal5 = nLocal2;
         STATLIST_SetUnitStat(pArg2, 8, nLocal5, 0);
@@ -3348,7 +3237,7 @@ static int sub_0000000140E8AAA0(D2GameStrc* pArg1, UNIT* pArg2, Object_140E8AAA0
     nLocal3 = StatsGetCurrentStat(pArg2, 10, 0);
     if (nLocal3 < nLocal2)
     {
-        nLocal5 = nLocal3 + (nLocal2 * pArg3->an134[1] >> 8);
+        nLocal5 = nLocal3 + (nLocal2 * pArg3->Parm[1] >> 8);
         if (nLocal5 > nLocal2)
             nLocal5 = nLocal2;
         STATLIST_SetUnitStat(pArg2, 10, nLocal5, 0);
@@ -3372,7 +3261,7 @@ void* sub_0000000140E8AD40(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     UNIT* pLocal3 = GameGetActiveRoom(pArg1, UnitGetRoom(pArg2), (D2CoordStrc*)(&pLocal1), &tLocal2, 1);
     if (!pLocal3)
         return nullptr;
-    Object_140E8AD40 tLocal4;
+    Object_140BCFD40 tLocal4;
     memset(&tLocal4, 0, 200);
     tLocal4.p00 = pArg2;
     tLocal4.p08 = nullptr;

@@ -7,29 +7,31 @@
 #include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2Game/MonsterPrivate.h"
+#include "D2R/Drlg.h"
+#include "D2Game/Types.h"
 
 
 struct D2ActInfoStrc;
 struct Element_1403B01F0;
 struct Game;
 struct Object_14090D790;
-struct Object_140BCA770;
+struct D2MonsterRegionStrc;
 struct Object_140D8B680;
 struct Object_140D8C5E0;
 struct Object_140D8C5E0_2;
-struct Object_140D8C5E0_3;
+struct DrlgCoords;
 struct Object_140D8C5E0_5;
 struct Object_140D8CB70;
 struct Object_140D8CB70_1;
 struct Object_140D8CB70_2;
 struct Object_140D8CB70_in8C3A0;
 struct Object_140D8CCB0;
-struct Object_140D8CCB0_2;
-struct Object_140D8CEC0;
+struct D2GameStrc;
+struct Object_140CA4480;
 struct Object_140D8DF40_3;
 struct Object_140D8DF40_4;
 struct Object_140D8E140_2;
-struct Object_140D8E140_4;
+struct D2MonsterRegionListStrc;
 struct Object_140E7F720;
 struct Unit;
 struct Vector_1403B01F0;
@@ -77,13 +79,6 @@ struct Object_140D8C5E0_2
     char _unk0x2C[0x4];
     void* p30;                          // 0x30
 };
-struct Object_140D8C5E0_3
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-};
 struct Object_140D8C5E0_5
 {
     char _unk0x00[0x65];
@@ -124,19 +119,6 @@ struct Object_140D8CCB0
     char _unk0x28[0x20];
     int n48;                                // 0x48
 };
-struct Object_140D8CCB0_2
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
-    char _unk0x107[0x89];
-    unsigned char n190;                     // 0x190
-};
-struct Object_140D8CEC0
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    char _unk0x08[0x4];
-};
 struct Object_140D8DF40_3
 {
     char _unk0x00[0x14];
@@ -153,10 +135,6 @@ struct Object_140D8E140_2
     int n1C;                            // 0x1C
     int n20;                            // 0x20
 };
-struct Object_140D8E140_4
-{
-    long long _unk0x00[1];
-};
 struct Vector_1403B01F0
 {
     D2ActInfoStrc& operator[](int nIndex);   // 0x00000001403B01F0
@@ -171,8 +149,8 @@ extern int gbPlaceMonsters;   // 0x00000001499C32B0
 
 
 static void sub_0000000140D8CB70(void* pArg1, Object_140D8CB70* pArg2, int* pArg3, int* pArg4, int* pArg5, int* pArg6);
-static int sub_0000000140D8CCB0(Object_140D8CCB0_2* pArg1, ROOM* pArg2, int nArg3, int nArg4);
-static int sub_0000000140D8CEC0(void* pArg1, ROOM* pArg2, Object_140D8CB70* pArg3, int nArg4, Object_140D8CEC0* pArg5, int* pArg6, int* pArg7);
+static int sub_0000000140D8CCB0(D2GameStrc* pArg1, ROOM* pArg2, int nArg3, int nArg4);
+static int sub_0000000140D8CEC0(void* pArg1, ROOM* pArg2, Object_140D8CB70* pArg3, int nArg4, Object_140CA4480* pArg5, int* pArg6, int* pArg7);
 static void* sub_0000000140D8D1B0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4, unsigned char nArg5, unsigned char nArg6);
 static void* sub_0000000140D8D420(D2GameStrc* pArg1, ROOM* pArg2, int nArg3, int nArg4, int nArg5, unsigned short nArg6);
 static int sub_0000000140D8D5F0(void* pArg1, void* pArg2, int nArg3, void* pArg4);
@@ -484,7 +462,7 @@ int sub_0000000140D8C3A0(void* pArg1, ROOM* pArg2, Object_140D8CB70* pArg3, int 
     {
         nLocal9 = nLocal3 + sub_0000000140491090((D2SeedStrc*)pLocal7, nLocal4);
         nLocal10 = nLocal1 + sub_0000000140491090((D2SeedStrc*)pLocal7, nLocal2);
-        if (nArg7 != 0 && sub_0000000140D8CCB0((Object_140D8CCB0_2*)pArg1, pArg2, nLocal9, nLocal10))
+        if (nArg7 != 0 && sub_0000000140D8CCB0((D2GameStrc*)pArg1, pArg2, nLocal9, nLocal10))
             continue;
         if (nLocal5 != 0)
         {
@@ -534,15 +512,15 @@ void sub_0000000140D8C5E0(Object_140D8C5E0* pArg1, void* pArg2)
         {
             continue;
         }
-        Object_140D8C5E0_3 tLocal4;
-        tLocal4 = *(Object_140D8C5E0_3*)(&pLocal1->n10);
-        if (!tLocal4.n00 && !tLocal4.n08)
+        DrlgCoords tLocal4;
+        tLocal4 = *(DrlgCoords*)(&pLocal1->n10);
+        if (!tLocal4.nBackCornerTileX && !tLocal4.nSizeTileX)
         {
             continue;
         }
-        SKILLS_GameTileToSubtileCoords((int*)(&tLocal4), &tLocal4.n04);
-        SKILLS_GameTileToSubtileCoords(&tLocal4.n08, &tLocal4.n0C);
-        int nLocal5 = (tLocal4.n0C - tLocal4.n04) / 3 * ((tLocal4.n08 - tLocal4.n00) / 3);
+        SKILLS_GameTileToSubtileCoords((int*)(&tLocal4), &tLocal4.nBackCornerTileY);
+        SKILLS_GameTileToSubtileCoords(&tLocal4.nSizeTileX, &tLocal4.nSizeTileY);
+        int nLocal5 = (tLocal4.nSizeTileY - tLocal4.nBackCornerTileY) / 3 * ((tLocal4.nSizeTileX - tLocal4.nBackCornerTileX) / 3);
         int nLocal6 = nLocal5;
         void* pLocal7 = sub_0000000140BA5230(pArg1);
         while (nLocal6 > 0)
@@ -558,7 +536,7 @@ void sub_0000000140D8C5E0(Object_140D8C5E0* pArg1, void* pArg2)
             {
                 return;
             }
-            int nLocal10 = sub_0000000140BCA770((Object_140BCA770*)pLocal2, (ROOM*)pArg2);
+            int nLocal10 = sub_0000000140BCA770(pLocal2, (ROOM*)pArg2);
             if (nLocal10 == 1)
             {
                 nLocal10 = 2;
@@ -660,7 +638,7 @@ static void sub_0000000140D8CB70(void* pArg1, Object_140D8CB70* pArg2, int* pArg
 }
 
 // 0x0000000140D8CCB0
-static int sub_0000000140D8CCB0(Object_140D8CCB0_2* pArg1, ROOM* pArg2, int nArg3, int nArg4)
+static int sub_0000000140D8CCB0(D2GameStrc* pArg1, ROOM* pArg2, int nArg3, int nArg4)
 {
     if (!pArg2)
         return 0;
@@ -670,7 +648,7 @@ static int sub_0000000140D8CCB0(Object_140D8CCB0_2* pArg1, ROOM* pArg2, int nArg
     Object_140D8CCB0* pLocal2 = (Object_140D8CCB0*)sub_000000014090D520(pArg2);
     if (!pLocal2)
         return 0;
-    D2LevelsTxt* pLocal3 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(pArg1->n106, nLocal1);
+    D2LevelsTxt* pLocal3 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(pArg1->gameVersion, nLocal1);
     int nLocal4 = pLocal3->WarpDist;
     for (int nLocal5 = 0; nLocal5 < pLocal2->n48; ++nLocal5)
     {
@@ -679,9 +657,9 @@ static int sub_0000000140D8CCB0(Object_140D8CCB0_2* pArg1, ROOM* pArg2, int nArg
         if (nLocal6 * nLocal6 + nLocal7 * nLocal7 < nLocal4)
             return 1;
     }
-    void* pLocal8 = &pArg1->n190;
-    void* pLocal9 = *(void**)sub_0000000140BA3D00(pLocal8, (void*)(unsigned long long)((bool(*)(unsigned char, int))DrlgGetActNum)(pArg1->n106, nLocal1));
-    unsigned char nLocal10 = pArg1->n106;
+    void* pLocal8 = &pArg1->tActs;
+    void* pLocal9 = *(void**)sub_0000000140BA3D00(pLocal8, (void*)(unsigned long long)((bool(*)(unsigned char, int))DrlgGetActNum)(pArg1->gameVersion, nLocal1));
+    unsigned char nLocal10 = pArg1->gameVersion;
     int nLocal11;
     int nLocal12;
     sub_000000014090C0D0(nLocal10, pLocal9, nLocal1, 11, &nLocal12, &nLocal11);
@@ -697,7 +675,7 @@ static int sub_0000000140D8CCB0(Object_140D8CCB0_2* pArg1, ROOM* pArg2, int nArg
 }
 
 // 0x0000000140D8CEC0
-static int sub_0000000140D8CEC0(void* pArg1, ROOM* pArg2, Object_140D8CB70* pArg3, int nArg4, Object_140D8CEC0* pArg5, int* pArg6, int* pArg7)
+static int sub_0000000140D8CEC0(void* pArg1, ROOM* pArg2, Object_140D8CB70* pArg3, int nArg4, Object_140CA4480* pArg5, int* pArg6, int* pArg7)
 {
     int nLocal1;
     int nLocal2;
@@ -721,7 +699,7 @@ static int sub_0000000140D8CEC0(void* pArg1, ROOM* pArg2, Object_140D8CB70* pArg
         nLocal9 = nLocal3 + sub_0000000140491090((D2SeedStrc*)pLocal7, nLocal4);
         nLocal10 = nLocal1 + sub_0000000140491090((D2SeedStrc*)pLocal7, nLocal2);
         int nLocal12 = 1;
-        Object_140D8CEC0* pLocal13 = pArg5;
+        Object_140CA4480* pLocal13 = pArg5;
         for (int nLocal14 = 0; nLocal14 < nLocal8; ++nLocal14)
         {
             if (nLocal5 != 0)
@@ -805,9 +783,9 @@ static int sub_0000000140D8D5F0(void* pArg1, void* pArg2, int nArg3, void* pArg4
 {
     int nLocal1;
     int nLocal2;
-    if (!sub_0000000140D8CEC0(pArg1, (ROOM*)pArg2, nullptr, nArg3, (Object_140D8CEC0*)pArg4, (int*)(&nLocal1), (int*)(&nLocal2)))
+    if (!sub_0000000140D8CEC0(pArg1, (ROOM*)pArg2, nullptr, nArg3, (Object_140CA4480*)pArg4, (int*)(&nLocal1), (int*)(&nLocal2)))
         return 0;
-    return sub_0000000140CA4CD0(pArg1, pArg2, nLocal1, nLocal2, nullptr, nArg3, 1, (Object_140CA4CD0*)pArg4, 16);
+    return sub_0000000140CA4CD0(pArg1, pArg2, nLocal1, nLocal2, nullptr, nArg3, 1, (Object_140CA4480*)pArg4, 16);
 }
 
 // 0x0000000140D8D6A0
@@ -1010,7 +988,7 @@ static void sub_0000000140D8E140(D2GameStrc* pArg1, ROOM* pArg2, int nArg3, D2Le
     void* pLocal4;
     if (nLocal3 < ((Object_140D8E140_2*)&((Vector_1403B01F0_in8DF40*)(pLocal4 = (unsigned char*)&pLocal2->tbl0100))->operator[]((unsigned long long)(unsigned int)nLocal1))->n1C)
     {
-        D2MonsterRegionStrc* pLocal5 = (D2MonsterRegionStrc*)MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&((Object_140D8E140_4*)&pArg1->aptMonsterRegions)[0]), nArg3);
+        D2MonsterRegionStrc* pLocal5 = (D2MonsterRegionStrc*)MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&((D2MonsterRegionListStrc*)&pArg1->aptMonsterRegions)[0]), nArg3);
         void* pLocal6 = (unsigned char*)&pLocal2->tbl0100;
         if (pLocal5->n2C4 >= ((Object_140D8E140_2*)&((Vector_1403B01F0_in8DF40*)pLocal6)->operator[]((unsigned long long)(unsigned int)nLocal1))->n20)
         {

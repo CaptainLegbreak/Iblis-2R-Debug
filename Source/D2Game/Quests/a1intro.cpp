@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2Game/QuestsPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct Object_140F14640;
@@ -17,8 +18,6 @@ struct Object_140F14640
     char _unk0x20[0x8];
     void* p28;                              // 0x28
 };
-
-
 
 
 void sub_0000000140F14640(void* pArg1, Object_140F14640* pArg2);

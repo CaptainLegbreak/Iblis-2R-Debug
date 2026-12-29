@@ -11,11 +11,13 @@
 #include "D2Game/Damage.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/SkillsPrivate.h"
+#include "D2Game/Types.h"
+#include "D2Common/Types.h"
 
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 
-struct Defaults_140377340_1404118E0;
+struct D2GameStrc;
 struct Game;
 struct Group_140E25110_5;
 struct MissileParams;
@@ -26,10 +28,10 @@ struct Object_140E25110_2;
 struct Object_140E260D0;
 struct Object_140E260D0_1;
 struct Object_140E260D0_2;
-struct Object_140E27360;
+struct Object_140B52FB0;
 struct Object_140E28BA0;
 struct Object_140E28BA0_1;
-struct Object_140E28BA0_2;
+struct Object_140C28460;
 struct Object_140E28BA0_3;
 struct Unit;
 
@@ -83,13 +85,6 @@ struct Object_140E260D0_2
 {
     char _unk0x00[0x18];
 };
-struct Object_140E27360
-{
-    char _unk0x00[0x8];
-    unsigned int n08;                       // 0x08
-    char _unk0x0C[0x4];
-    unsigned char an10[1];                  // 0x10
-};
 struct Object_140E28BA0
 {
     int n00;                                // 0x00
@@ -106,18 +101,6 @@ struct Object_140E28BA0_1
     void* p08;                              // 0x08
     char _unk0x10[0x8];
     Object_140E28BA0* p18;                  // 0x18
-};
-struct Object_140E28BA0_2
-{
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-    void* _unk0x28[2];
 };
 struct Object_140E28BA0_3
 {
@@ -637,11 +620,11 @@ int SKILLS_SrvDo012_Strafe(D2GameStrc* ptGame, UNIT* pArg2, int nArg3, int nArg4
         pLocal3->n2C = UnitGetType(pLocal6);
         pLocal3->n30 = UnitGetIdEx(pLocal6, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAma.cpp", 952);
         unsigned int nLocal12 = 0;
-        Object_140E27360* pLocal13 = (*(Object_140E27360**)&pArg2->pUpdateUnit);
+        Object_140B52FB0* pLocal13 = (*(Object_140B52FB0**)&pArg2->pUpdateUnit);
         nLocal12 = 0;
-        for (; nLocal12 < pLocal13->n08; ++nLocal12)
+        for (; nLocal12 < (*(unsigned int*)&pLocal13->n08); ++nLocal12)
         {
-            if (pLocal13->an10[(unsigned long long)nLocal12])
+            if (pLocal13->a10[(unsigned long long)nLocal12])
                 break;
         }
         int nLocal14 = nLocal12 * (100 - sub_0000000140899EF0(ptGame->gameVersion, nArg3)) / 100;
@@ -786,7 +769,7 @@ int SKILLS_SrvDo015_Dopplezon(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int
     STATLIST_SetUnitStat(hPet, 7, nLife, 0);
     int nLevel = StatsGetCurrentStat(hUnit, 12, 0);
     STATLIST_SetUnitStat(hPet, 12, nLevel, 0);
-    D2GAME_SKILLS_SetSummonBaseStats((D2GameStrc*)((Defaults_140377340_1404118E0*)ptGame), (UNIT*)((Unit*)hUnit), (UNIT*)((Unit*)hPet), 0, nSkillLevel);
+    D2GAME_SKILLS_SetSummonBaseStats((D2GameStrc*)(ptGame), (UNIT*)((Unit*)hUnit), (UNIT*)((Unit*)hPet), 0, nSkillLevel);
     D2GAME_SetSummonPassiveStats(ptGame, hUnit, hPet, nSkillId, nSkillLevel, GetUnitCastId(hUnit), 0);
     int nFrames = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->calc[1]), nSkillId, nSkillLevel);
     EVENT_SetEvent((Game*)ptGame, (Unit*)hPet, 7, ptGame->nFrame + nFrames, 21, 0, 0);
@@ -827,7 +810,7 @@ int SKILLS_SrvDo016_Valkyrie(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int 
     UNIT* hPet = (UNIT*)D2GAME_SummonPet(ptGame, &tSummon);
     if (!hPet)
         return 0;
-    D2GAME_SKILLS_SetSummonBaseStats((D2GameStrc*)((Defaults_140377340_1404118E0*)ptGame), (UNIT*)((Unit*)hUnit), (UNIT*)((Unit*)hPet), 0, nSkillLevel);
+    D2GAME_SKILLS_SetSummonBaseStats((D2GameStrc*)(ptGame), (UNIT*)((Unit*)hUnit), (UNIT*)((Unit*)hPet), 0, nSkillLevel);
     int nArg7 = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->calc[1]), nSkillId, nSkillLevel);
     D2GAME_SetSummonPassiveStats(ptGame, hUnit, hPet, nSkillId, nSkillLevel, GetUnitCastId(hUnit), nArg7);
     EVENT_DeleteEvent(ptGame, hPet, 2, 0);
@@ -874,10 +857,10 @@ static void sub_0000000140E28A10(void* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg
 static int sub_0000000140E28BA0(Object_140E28BA0_1* pArg1, void* pArg2)
 {
     Object_140E28BA0* pLocal1 = pArg1->p18;
-    Object_140E28BA0_2 tLocal2;
+    Object_140C28460 tLocal2;
     memset(&tLocal2, 0, 48);
-    tLocal2.p00 = pArg1->p08;
-    tLocal2.p08 = pArg2;
+    (*(void **)&tLocal2.p00) = pArg1->p08;
+    (*(void **)&tLocal2.p08) = pArg2;
     tLocal2.n10 = pLocal1->n00;
     tLocal2.n14 = pLocal1->n04;
     tLocal2.n18 = pLocal1->n08;

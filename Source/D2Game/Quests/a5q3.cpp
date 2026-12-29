@@ -7,6 +7,7 @@
 #include "D2R/Game.h"
 #include "D2R/Records.h"
 #include "D2Game/QuestsPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct D2Act5Quest3StateStrc;
@@ -47,7 +48,7 @@ struct Object_140E11600;
 struct Object_140E11790;
 struct Object_140E11790_2;
 struct Object_140E11B00;
-struct Object_140E127E0;
+struct Object_140D9F560;
 struct Object_140E127E0_1;
 struct Object_140E127E0_2;
 struct Object_140E12BD0;
@@ -65,7 +66,6 @@ struct Object_140E13410;
 struct Object_140E13410_1;
 struct Object_140E13410_2;
 struct Object_140E13410_3;
-struct Object_140E13410_4;
 struct Object_140E13720_1;
 struct Object_140E13790;
 struct Object_140E13790_1;
@@ -388,7 +388,7 @@ struct Object_140E11B00
     char _unk0xA0[0x7C];
     int n11C;                               // 0x11C
 };
-struct Object_140E127E0
+struct Object_140E13410_2
 {
     char _unk0x00[0x8];
     void* p08;                              // 0x08
@@ -398,8 +398,6 @@ struct Object_140E127E0
     unsigned char n14;                      // 0x14
     char _unk0x15[0xB];
     unsigned char n20;                      // 0x20
-    char _unk0x21[0x2CF];
-    int n2F0;                               // 0x2F0
 };
 struct Object_140E127E0_1
 {
@@ -509,24 +507,10 @@ struct Object_140E13410_1
     char _unk0x08[0x10];
     void* p18;                          // 0x18
 };
-struct Object_140E13410_2
-{
-    char _unk0x00[0x20];
-    unsigned char n20;                  // 0x20
-};
 struct Object_140E13410_3
 {
     char _unk0x00[0xD8];
     int nD8;                            // 0xD8
-};
-struct Object_140E13410_4
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
-    char _unk0x10[0x1];
-    unsigned char n11;                  // 0x11
-    char _unk0x12[0x2];
-    unsigned char n14;                  // 0x14
 };
 struct Object_140E13720_1
 {
@@ -624,7 +608,7 @@ static void ACT5Q3_RemoveTownNpcs(D2QuestDataStrc* pArg1);
 void ACT5Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pArgs);
 static int ACT5Q3_UnitIterate_SetPrimaryGoalDoneForPartyMembers(void* pArg1, void* pArg2, void* pArg3);
 static int ACT5Q3_UnitIterate_SetCompletionFlag(void* pArg1, void* pArg2, void* pArg3);
-void ACT5Q3_Callback00_NpcActivate(Object_140E127E0* pArg1, Object_140E127E0_1* pArg2);
+void ACT5Q3_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140E127E0_1* pArg2);
 void ACT5Q3_Callback10_PlayerLeavesGame(Object_140E12BD0* pArg1, Object_140E12BD0_1* pArg2);
 void ACT5Q3_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg2);
 void ACT5Q3_Callback13_PlayerStartedGame(void* pArg1, Object_140E130E0_1* pArg2);
@@ -1065,7 +1049,7 @@ static void ACT5Q3_RemoveTownNpcs(D2QuestDataStrc* pArg1)
 void ACT5Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pArgs)
 {
     D2QuestDataStrc* pQuest = pQuestData;
-    D2Act5Quest3StateStrc* pState = (D2Act5Quest3StateStrc*)(char*)&pQuest->tState;
+    D2Act5Quest3StateStrc* pState = (D2Act5Quest3StateStrc*)&pQuest->tState;
     short nNpcId = pArgs->nNpcId;
     unsigned short nMessage = pArgs->nMessage;
     void* hQuestRecord = sub_0000000140BC9360((D2GameStrc*)(pArgs->ptGame), pArgs->hPlayer);
@@ -1219,9 +1203,9 @@ static int ACT5Q3_UnitIterate_SetCompletionFlag(void* pArg1, void* pArg2, void* 
 }
 
 // 0x0000000140E127E0
-void ACT5Q3_Callback00_NpcActivate(Object_140E127E0* pArg1, Object_140E127E0_1* pArg2)
+void ACT5Q3_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140E127E0_1* pArg2)
 {
-    Object_140E127E0* pLocal1 = pArg1;
+    Object_140D9F560* pLocal1 = pArg1;
     void* pLocal2 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pLocal1->p08, pArg2->p18);
     int nLocal3 = sub_00000001409A5180(pLocal2, pLocal1->n2F0, 0);
     int nLocal4 = sub_00000001409A5180(pLocal2, pLocal1->n2F0, 13);
@@ -1442,7 +1426,7 @@ void ACT5Q3_Callback14_PlayerJoinedGame(void* pArg1, Object_140E13410_1* pArg2)
         Object_140E13410_3* pLocal15 = (Object_140E13410_3*)(&pLocal14->n20);
         ++pLocal15->nD8;
     }
-    Object_140E13410_4* pLocal16 = (Object_140E13410_4*)pArg1;
+    Object_140E13410_2* pLocal16 = (Object_140E13410_2*)pArg1;
     if (!pLocal16->n11 || pLocal16->n14 >= 5)
     {
         D2QuestDataStrc* pLocal17 = (D2QuestDataStrc*)QUESTS_GetQuestData((D2GameStrc*)pLocal16->p08, 34);

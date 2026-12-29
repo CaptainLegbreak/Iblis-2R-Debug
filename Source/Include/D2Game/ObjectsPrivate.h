@@ -1,4 +1,6 @@
 #pragma once
+#include "D2Common/Types.h"
+#include "D2Game/Types.h"
 // What the files of D2Game/Objects share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
@@ -29,7 +31,7 @@ struct D2UnitStrc;
 struct D2Value_140D97070;
 struct IAllocator;
 struct MissileParams;
-struct Object_14090BF60_1;
+struct D2CoordStrc;
 struct Object_14090BF60_2;
 struct Object_140914E60;
 struct Object_140915950;
@@ -40,15 +42,13 @@ struct Object_140ADBD30;
 struct Object_140AE6180;
 struct Object_140BC19B0;
 struct Object_140C1F9A0;
-struct Object_140C78580;
-struct Object_140D8F560;
-struct Object_140D8FA10;
+struct Object_140BAA550;
+struct D2GameStrc;
+struct D2ObjectsTxt;
 struct Object_140D93A90;
-struct Object_140D996D0;
 struct Object_140D9A080;
 struct Object_140E8D940;
 struct Unit;
-struct sub_00000001409FF2C0_Record;
 
 // ObjEval.cpp
 void OBJEVAL_ApplyTrapObjectDamage(D2GameStrc* pArg1, UNIT* pArg2, UNIT* hEnemy, int nArg4);   // 0x0000000140F43D80
@@ -70,11 +70,11 @@ int sub_0000000140E8DA60(void* pArg1);   // 0x0000000140E8DA60
 void sub_0000000140D8EE70(D2GameStrc* pArg1, void* pArg2);   // 0x0000000140D8EE70
 void sub_0000000140D8F240(D2GameStrc* pArg1, void* pArg2, int nArg3);   // 0x0000000140D8F240
 void sub_0000000140D8F350(D2GameStrc* pArg1, void* pArg2, unsigned int nArg3);   // 0x0000000140D8F350
-void sub_0000000140D8F560(Object_140D8F560* pArg1);   // 0x0000000140D8F560
+void sub_0000000140D8F560(D2GameStrc* pArg1);   // 0x0000000140D8F560
 void OBJECTS_InitHandler(D2GameStrc* pArg1, void* pArg2, int nArg3, void* pArg4, int nArg5, int nArg6);   // 0x0000000140D8F5E0
 int sub_0000000140D8F920(void* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6);   // 0x0000000140D8F920
 void sub_0000000140D8F9B0(void* pArg1, UNIT* pArg2);   // 0x0000000140D8F9B0
-int OBJECTS_GetRegenerateMax(Object_140D8FA10* pArg1);   // 0x0000000140D8FA10
+int OBJECTS_GetRegenerateMax(D2ObjectsTxt* pArg1);   // 0x0000000140D8FA10
 void sub_0000000140D8FA40(UNIT* pUnit, int nValue);   // 0x0000000140D8FA40
 int sub_0000000140D8FA80(void* pUnit);   // 0x0000000140D8FA80
 void sub_0000000140D8FAC0(void* pArg1, void* pArg2, int nArg3);   // 0x0000000140D8FAC0
@@ -85,7 +85,7 @@ void* sub_0000000140D97070(void*, void*, void*);   // 0x0000000140D97070
 
 // objrgn.cpp
 int sub_0000000140D99310(D2GameStrc* ptGame);   // 0x0000000140D99310
-void GameFree_ObjectControl(Object_140D996D0* ptGame);   // 0x0000000140D996D0
+void GameFree_ObjectControl(D2GameStrc* ptGame);   // 0x0000000140D996D0
 void sub_0000000140D998C0(D2GameStrc* pArg1);   // 0x0000000140D998C0
 void sub_0000000140D99A20(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);   // 0x0000000140D99A20
 void OBJECTS_InitFunction17_Waypoint(D2ObjectInitStrc* pObjectParam);   // 0x0000000140D99AC0
@@ -117,7 +117,7 @@ void* sub_000000014065AEC0(void*, void*, void*);   // 0x000000014065AEC0
 int sub_000000014065B080(void*, int, int);   // 0x000000014065B080
 void* DUNGEON_GetRoomCoordinates(ROOM*, D2RoomCoordsStrc*);   // 0x000000014090B9F0
 void RoomGetClientRooms(ROOM*, ROOM***, int*);   // 0x000000014090BA80
-ROOM* sub_000000014090BF60(unsigned char, void*, int, int, Object_14090BF60_1*, Object_14090BF60_2*, int);   // 0x000000014090BF60
+ROOM* sub_000000014090BF60(unsigned char, void*, int, int, D2CoordStrc*, Object_14090BF60_2*, int);   // 0x000000014090BF60
 void* sub_000000014090C0D0(unsigned char, void*, int, int, void*, void*);   // 0x000000014090C0D0
 int sub_000000014090C150(void*);   // 0x000000014090C150
 int RoomGetLevelID(ROOM*);   // 0x000000014090C630
@@ -210,7 +210,7 @@ bool sub_00000001409FD3D0(void*);   // 0x00000001409FD3D0
 void* Weapon(UNIT*);   // 0x00000001409FD420
 int UNITS_TestCollisionBetweenInteractingUnits(UNIT*, UNIT*, int);   // 0x00000001409FE3D0
 void UNITS_SetTimerArg(Object_1409FF260*, void*);   // 0x00000001409FF260
-sub_00000001409FF2C0_Record* sub_00000001409FF2C0(UNIT*);   // 0x00000001409FF2C0
+Object_140D93A90* sub_00000001409FF2C0(UNIT*);   // 0x00000001409FF2C0
 D2ObjectsTxt* UNITS_GetObjectTxtRecordFromObject(UNIT*);   // 0x00000001409FF8A0
 int sub_0000000140A0A6C0(void*, int*);   // 0x0000000140A0A6C0
 int sub_0000000140A20210(void*, int);   // 0x0000000140A20210
@@ -284,7 +284,7 @@ int D2GAME_DoKeyCheck(D2GameStrc*, UNIT*);   // 0x0000000140C646C0
 bool ITEMMODE_MoveItems(UNIT*, void*, void*, int*, int*, unsigned long long, unsigned long long, bool);   // 0x0000000140C66C50
 void sub_0000000140C753D0(void*, unsigned char, unsigned char, int, unsigned char, unsigned char, int);   // 0x0000000140C753D0
 void D2GAME_PACKETS_SendPacket0x0D(void*, unsigned char, unsigned char, int, unsigned char, unsigned short, unsigned short, unsigned char, unsigned char);   // 0x0000000140C75460
-void sub_0000000140C78580(void*, Object_140C78580*);   // 0x0000000140C78580
+void sub_0000000140C78580(void*, Object_140BAA550*);   // 0x0000000140C78580
 void sub_0000000140C78EA0(void*, int, unsigned short, unsigned short);   // 0x0000000140C78EA0
 void SCMD_SendUnitActionAtPosition(void*, unsigned char, int, unsigned short, unsigned short, int, unsigned short, unsigned short, unsigned short, unsigned char, int);   // 0x0000000140C78F60
 void SCMD_SendPortalState(void*, void*, unsigned char, unsigned short, unsigned short);   // 0x0000000140C79C70

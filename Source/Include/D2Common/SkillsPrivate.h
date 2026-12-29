@@ -1,4 +1,5 @@
 #pragma once
+#include "D2Common/Types.h"
 // What the files of D2Common/Skills share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
@@ -45,12 +46,10 @@ struct Object_1409DC410_1;
 struct Object_1409DC410_3;
 struct Object_1409E2C60;
 struct Object_1409E4400;
-struct Object_1409E4400_1;
-struct Object_1409E46C0;
+struct Object_14091DE30;
 struct Object_1409E4840;
 struct Object_1409E4880;
-struct Object_1409E4A10;
-struct Object_1409E4A10_1;
+struct Object_1409E3970;
 struct Object_1409E4A70;
 struct Object_1409E4A70_1;
 struct Object_1409E8EF0;
@@ -204,11 +203,11 @@ int sub_00000001409E3380(unsigned char nArg1, int nArg2);   // 0x00000001409E338
 int sub_00000001409E33D0(unsigned char nArg1, int nArg2);   // 0x00000001409E33D0
 void* sub_00000001409E3D40(void* pArg1);   // 0x00000001409E3D40
 void sub_00000001409E3D90(void* pArg1);   // 0x00000001409E3D90
-void* sub_00000001409E4400(Object_1409E4400* pArg1, Object_1409E4400_1* pArg2);   // 0x00000001409E4400
-void* sub_00000001409E46C0(Object_1409E46C0* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x00000001409E46C0
+void* sub_00000001409E4400(Object_1409E4400* pArg1, Object_1409E4400* pArg2);   // 0x00000001409E4400
+void* sub_00000001409E46C0(Object_14091DE30* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x00000001409E46C0
 void* sub_00000001409E4840(Object_1409E4840* pArg1);   // 0x00000001409E4840
 void* sub_00000001409E4880(Object_1409E4880* pArg1);   // 0x00000001409E4880
-void* sub_00000001409E4A10(Object_1409E4A10* pArg1, Object_1409E4A10_1* pArg2);   // 0x00000001409E4A10
+void* sub_00000001409E4A10(Object_1409E3970* pArg1, Object_1409E3970* pArg2);   // 0x00000001409E4A10
 void* sub_00000001409E4A70(Object_1409E4A70* pArg1, Object_1409E4A70_1* pArg2);   // 0x00000001409E4A70
 int DataTablesGetNumItemTypes(unsigned char nArg1);   // 0x00000001409E5DA0
 int sub_00000001409E5DE0(unsigned char nArg1);   // 0x00000001409E5DE0

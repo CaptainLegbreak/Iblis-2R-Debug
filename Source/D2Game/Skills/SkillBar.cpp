@@ -10,6 +10,8 @@
 #include "D2Game/Damage.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/SkillsPrivate.h"
+#include "D2Game/Types.h"
+#include "D2Common/Types.h"
 
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -56,19 +58,18 @@ struct NullOptStrc;
 struct Object_140915950;
 struct Object_1409E85E0;
 struct Object_1409E8A10;
-struct Object_1409E9450;
+struct Object_1409E9060;
 struct Object_1409E9480;
 struct Object_1409E97E0;
-struct Object_140C1E5D0;
+struct Object_140BC19B0;
 struct Object_140E3EE50;
 struct Object_140E3EE50_1;
 struct Object_140E3EE50_2;
 struct Object_140E3FE90;
 struct Object_140E416B0;
-struct Object_140E416B0_1;
+struct D2GameStrc;
 struct Object_140E438D0;
-struct Object_140E44060;
-struct Object_140E448C0;
+struct D2SkillStrc;
 struct Room;
 struct Room_140263330;
 struct StatList;
@@ -166,17 +167,6 @@ struct Object_140E416B0
     int n24;                                // 0x24
     void* _unk0x28[2];
 };
-struct Object_140E416B0_1
-{
-    char _unk0x00[0x1A668];
-    unsigned char n1A668;                   // 0x1A668
-};
-struct Object_140E44060
-{
-    char _unk0x00[0x2C];
-    int n2C;                                // 0x2C
-    int n30;                                // 0x30
-};
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern const NullOptStrc g_0000000145D6C383;   // 0x0000000145D6C383
@@ -192,7 +182,7 @@ static int sub_0000000140E433B0(UNIT* hUnit, UNIT* hWeapon);
 static int sub_0000000140E43650(UNIT* pArg1);
 static int sub_0000000140E43750(D2GameStrc* ptGame, UNIT* hUnit, D2SkillStrc* hSkill);
 static int SKILLS_FindLeapTargetPosition(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel, int* pnX, int* pnY);
-static int SKILLS_StartMonsterLeapAttack(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140E44060* pArg4);
+static int SKILLS_StartMonsterLeapAttack(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, D2SkillStrc* pArg4);
 static int SKILLS_CanLeapToPosition(UNIT* pArg1, int nArg2, int nArg3, int nArg4);
 static int sub_0000000140E44220(D2GameStrc* ptGame, UNIT* hUnit, D2SkillStrc* hSkill);
 static int SKILLS_ApplySandLeaperKnockback(void* pArg1, UNIT* pArg2, D2SkillStrc* hSkill, int nArg4, int nArg5);
@@ -692,23 +682,23 @@ int SKILLS_SrvSt38_Whirlwind(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg
         PATH_SetTargetPos(pLocal8, nLocal5, nLocal4);
     int nLocal10 = nLocal9 != 0 ? 0x1C09 : 0x3C01;
     int nLocal11 = 0xC01;
-    PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)((Object_1409E9450*)pLocal8), nLocal11);
+    PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)((Object_1409E9060*)pLocal8), nLocal11);
     PATH_SetType((D2DynamicPathStrc*)((Object_1409E9480*)pLocal8), nLocal9 != 0 ? sub_00000001409EAE00() : 7);
     if (!PATH_CalculatePath(pLocal8, pArg2, 0, 1))
     {
         SUNITMSG_QueueSkillStop(pArg2, nArg3);
-        PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)((Object_1409E9450*)pLocal8), nLocal10);
+        PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)((Object_1409E9060*)pLocal8), nLocal10);
         return 0;
     }
     PATH_SetVelocity((D2DynamicPathStrc*)((Object_1409E85E0*)pLocal8), SKILLS_GetBaseWalkVelocity(pArg2), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillBar.cpp", 0x450);
     nLocal11 &= -2049;
-    PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)((Object_1409E9450*)pLocal8), nLocal11);
+    PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)((Object_1409E9060*)pLocal8), nLocal11);
     Object_140E3FE90* pLocal12;
     int nLocal13 = PATH_GetPathPoints((Object_1409E8A10*)pLocal8, (void**)(&pLocal12));
     if (nLocal13 <= 0)
     {
         SUNITMSG_QueueSkillStop(pArg2, nArg3);
-        PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)((Object_1409E9450*)pLocal8), nLocal10);
+        PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)((Object_1409E9060*)pLocal8), nLocal10);
         return 0;
     }
     nLocal5 = pLocal12[nLocal13 - 1].n00;
@@ -831,7 +821,7 @@ int SKILLS_SrvDo076_Whirlwind(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int
             unsigned char nSrcDamage = ptSkillsTxt->SrcDam;
             if (!nSrcDamage)
                 nSrcDamage = 128;
-            SUNITDMG_AllocCombat(ptGame, hUnit, hTarget, (D2DamageStrc*)((Object_140C1E5D0*)&tDamage), nSrcDamage);
+            SUNITDMG_AllocCombat(ptGame, hUnit, hTarget, (D2DamageStrc*)((Object_140BC19B0*)&tDamage), nSrcDamage);
             ((bool(*)(D2GameStrc*, UNIT*, UNIT*, int, unsigned char))Drain)(ptGame, hUnit, hTarget, 0, true);
         }
         hSkill = SKILLS_GetHighestLevelSkillFromUnitAndId(hUnit, nSkillId, 0);
@@ -948,7 +938,7 @@ int GAME_ProcessSkillBar(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
 }
 
 // 0x0000000140E416B0
-int sub_0000000140E416B0(Object_140E416B0_1* pArg1, UNIT* pArg2, unsigned short nArg3, D2SkillStrc* pArg4)
+int sub_0000000140E416B0(D2GameStrc* pArg1, UNIT* pArg2, unsigned short nArg3, D2SkillStrc* pArg4)
 {
     int nLocal1 = UnitGetGameX(pArg2);
     int nLocal2 = UnitGetGameY(pArg2);
@@ -962,7 +952,7 @@ int sub_0000000140E416B0(Object_140E416B0_1* pArg1, UNIT* pArg2, unsigned short 
     tLocal3.n1C = nLocal1;
     tLocal3.n20 = nLocal2;
     tLocal3.n24 = 0;
-    UNIT* pLocal4 = (UNIT*)D2GAME_SummonPet((D2GameStrc*)pArg1, (D2SummonStrc*)(&tLocal3));
+    UNIT* pLocal4 = (UNIT*)D2GAME_SummonPet(pArg1, (D2SummonStrc*)(&tLocal3));
     if (!pLocal4)
         return 0;
     UNITS_StoreOwner((D2UnitStrc*)pLocal4, pArg2);
@@ -1003,7 +993,7 @@ int SKILLS_SrvSt40_Leap(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkil
         }
         else
         {
-            SKILLS_StartMonsterLeapAttack(ptGame, hUnit, hTarget, (Object_140E44060*)hSkill);
+            SKILLS_StartMonsterLeapAttack(ptGame, hUnit, hTarget, (D2SkillStrc*)hSkill);
             if (UnitIsDead(hUnit))
                 return 0;
             nX = UnitGetGameX(hTarget);
@@ -1188,7 +1178,7 @@ int SKILLS_SrvDo078_LeapAttack(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, in
                 if (nMissileId >= 0 && nMissileId < DataTablesGetNumMissileStats(ptGame->gameVersion))
                     sub_0000000140BF3390(ptGame, hUnit, hUnit, nMissileId, nSkillId, nSkillLevel, GetUnitCastId(hUnit), 0);
             }
-            void* hTarget = SKILLS_FindLeapAttackTarget(ptGame, hUnit, (D2SkillStrc*)((Object_140E448C0*)hSkill));
+            void* hTarget = SKILLS_FindLeapAttackTarget(ptGame, hUnit, (D2SkillStrc*)(hSkill));
             if (!hTarget)
             {
                 EVENT_DeleteEvent(ptGame, hUnit, 1, 0);
@@ -1543,11 +1533,11 @@ static int SKILLS_FindLeapTargetPosition(D2GameStrc* ptGame, UNIT* hUnit, int nS
 }
 
 // 0x0000000140E44060
-static int SKILLS_StartMonsterLeapAttack(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140E44060* pArg4)
+static int SKILLS_StartMonsterLeapAttack(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, D2SkillStrc* pArg4)
 {
     if (!pArg3 || !pArg4)
         return 0;
-    Object_140E44060* pLocal1 = pArg4;
+    D2SkillStrc* pLocal1 = pArg4;
     MONSTERMODE_UpdateModeAttackStats(pArg2, 4);
     MONSTERMODE_AllocateTargetCombat(pArg2, pArg1);
     Drain(pArg1, pArg2, pArg3, 0, true);
@@ -1660,7 +1650,7 @@ static int SKILLS_Leap(D2GameStrc* pArg1, UNIT* pArg2, D2SkillStrc* pArg3)
         {
             COLLISION_ResetMaskWithPattern(hRoom, nLocal1, nLocal2, PATH_GetUnitCollisionPattern(pArg2), (unsigned int)256);
             PATH_SetFootprintCollisionMask(hPath, 256);
-            PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)((Object_1409E9450*)hPath), 0x3C01);
+            PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)((Object_1409E9060*)hPath), 0x3C01);
             PATH_SetType((D2DynamicPathStrc*)((Object_1409E9480*)hPath), 2);
             if (nLocal7 == 78)
                 SKILLS_ApplySandLeaperKnockback(pArg1, pArg2, pArg3, nLocal1, nLocal2);
@@ -1674,7 +1664,7 @@ static int SKILLS_Leap(D2GameStrc* pArg1, UNIT* pArg2, D2SkillStrc* pArg3)
         {
             COLLISION_ResetMaskWithPattern(hRoom, nLocal1, nLocal2, PATH_GetUnitCollisionPattern(pArg2), (unsigned int)128);
             PATH_SetFootprintCollisionMask(hPath, 128);
-            PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)((Object_1409E9450*)hPath), 0x1C09);
+            PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)((Object_1409E9060*)hPath), 0x1C09);
             PATH_SetType((D2DynamicPathStrc*)((Object_1409E9480*)hPath), sub_00000001409EAE00());
             SKILLS_SetFlags(pArg3, 512);
             EVENT_DeleteEvent(pArg1, pArg2, 1, 0);

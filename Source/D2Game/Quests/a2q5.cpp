@@ -6,10 +6,11 @@
 #include "bc/assert.h"
 #include "D2R/Game.h"
 #include "D2Game/QuestsPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct Object_140EA1AC0;
-struct Object_140EAA5A0;
+struct Object_140D9F560;
 struct Object_140EAA5A0_1;
 struct Object_140EAA8B0;
 struct Object_140EAAA90;
@@ -23,13 +24,6 @@ struct Object_140EA1AC0
 {
     char _unk0x00[0x1];
     unsigned char n01;                      // 0x01
-};
-struct Object_140EAA5A0
-{
-    char _unk0x00[0x11];
-    unsigned char n11;                      // 0x11
-    char _unk0x12[0x2];
-    unsigned char n14;                      // 0x14
 };
 struct Object_140EAA5A0_1
 {
@@ -80,7 +74,7 @@ extern int g_00000001499E7900[];   // 0x00000001499E7900
 
 void QUESTS_UnitIterate(D2QuestDataStrc* pArg1, int nArg2, UNIT* pArg3, int (*pfnIterate)(D2GameStrc*, UNIT*, void*), bool bArg5);   // 0x0000000140DA0340
 
-void ACT2Q5_Callback00_NpcActivate(Object_140EAA5A0* pArg1, Object_140EAA5A0_1* pArg2);
+void ACT2Q5_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140EAA5A0_1* pArg2);
 static int ACT2Q5_UnitIterate_StatusCyclerEx(void* pArg1, void* pArg2, void* pArg3);
 static int ACT2Q5_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pArg1, void* pArg2, void* pArg3);
 void ACT2Q5_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140EAA8B0* pArg2);
@@ -124,9 +118,9 @@ void sub_0000000140EA1AC0(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3)
 }
 
 // 0x0000000140EAA5A0
-void ACT2Q5_Callback00_NpcActivate(Object_140EAA5A0* pArg1, Object_140EAA5A0_1* pArg2)
+void ACT2Q5_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140EAA5A0_1* pArg2)
 {
-    Object_140EAA5A0* pLocal1 = pArg1;
+    Object_140D9F560* pLocal1 = pArg1;
     void* pLocal2 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArg2->p00, pArg2->p18);
     short nLocal3 = UnitGetClassEx(pArg2->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q5.cpp", 119);
     if (sub_00000001409A5180(pLocal2, 13, 1))

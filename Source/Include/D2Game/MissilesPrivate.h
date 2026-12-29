@@ -1,4 +1,5 @@
 #pragma once
+#include "D2Game/Types.h"
 // What the files of D2Game/Missiles share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
@@ -33,17 +34,11 @@ struct Object_140A3EC90;
 struct Object_140AF4810;
 struct Object_140AF4850_1;
 struct Object_140AF6210;
-struct Object_140B99640;
+struct D2GameStrc;
 struct Object_140BC19B0;
 struct Object_140C026E0;
-struct Object_140C241D0_1;
-struct Object_140C328E0_1;
-struct Object_140C32D60_1;
-struct Object_140C32E40_1;
 struct Object_140C33020;
 struct Object_140C33020_1;
-struct Object_140C33180;
-struct Object_140C33380_1;
 struct Object_140C406F0;
 struct Object_140C40DF0;
 struct Object_140C41D00;
@@ -56,21 +51,18 @@ struct Object_140C42290;
 struct Object_140C42440;
 struct Object_140C42520;
 struct Object_140C426B0;
-struct Object_140C427B0;
 struct Object_140C42870;
 struct Object_140C42870_1;
-struct Object_140C4D310_Arg2;
+struct Object_140C45F70;
 struct Object_140C505E0;
 struct Object_140C50670;
 struct Object_140C50750;
 struct Object_140C507A0;
-struct Object_140C507E0;
+struct Object_140C30350;
 struct Object_140C50950;
 struct Object_140C54270;
 struct Object_140CAB2E0;
-struct Object_140D8A3C0;
 struct Object_140DDB830;
-struct Object_140DDB860;
 struct Object_140E770C0_1;
 struct Object_140E7F720;
 struct Unit;
@@ -86,12 +78,12 @@ int sub_0000000140C30AF0(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, int nArg4,
 int sub_0000000140C30D70(D2GameStrc* pArg1, UNIT* pArg2);   // 0x0000000140C30D70
 int sub_0000000140C31FB0(UNIT* hMissile);   // 0x0000000140C31FB0
 void MISSMODE_FillDamageParams(D2GameStrc* ptGame, UNIT* hOwner, UNIT* hMissile, UNIT* hTarget, D2DamageStrc* ptDamage);   // 0x0000000140C32240
-int MISSMODE_GetDamageValue(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140C328E0_1* pArg4);   // 0x0000000140C328E0
-void MISSMODE_SetElementalLength(D2GameStrc* pArg1, void* pArg2, void* pArg3, Object_140C32D60_1* pArg4, int nArg5);   // 0x0000000140C32D60
-void sub_0000000140C32E40(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, Object_140C32E40_1* pArg4, int nArg5);   // 0x0000000140C32E40
+int MISSMODE_GetDamageValue(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140BC19B0* pArg4);   // 0x0000000140C328E0
+void MISSMODE_SetElementalLength(D2GameStrc* pArg1, void* pArg2, void* pArg3, Object_140BC19B0* pArg4, int nArg5);   // 0x0000000140C32D60
+void sub_0000000140C32E40(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, Object_140BC19B0* pArg4, int nArg5);   // 0x0000000140C32E40
 int sub_0000000140C33020(Object_140C33020* pArg1, UNIT* pArg2, void* pArg3, Object_140C33020_1* pArg4);   // 0x0000000140C33020
-void sub_0000000140C33180(D2GameStrc* pArg1, UNIT* pArg2, Object_140C33180* pArg3);   // 0x0000000140C33180
-void sub_0000000140C33380(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, Object_140C33380_1* pArg4, int nArg5);   // 0x0000000140C33380
+void sub_0000000140C33180(D2GameStrc* pArg1, UNIT* pArg2, Object_140BC19B0* pArg3);   // 0x0000000140C33180
+void sub_0000000140C33380(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, Object_140BC19B0* pArg4, int nArg5);   // 0x0000000140C33380
 void MISSMODE_CreateImmolationArrowHitSubmissiles(D2GameStrc* ptGame, UNIT* hMissile, int nRange, int nMissile, int nFrames);   // 0x0000000140C33640
 void MISSMODE_CreatePlagueJavelin_PoisonJavelin_PoisonTrapHitSubmissiles(D2GameStrc* ptGame, UNIT* hMissile, int nMissile, int nFrames, int nRange);   // 0x0000000140C33BE0
 int sub_0000000140C33D70(D2GameStrc* pArg1, UNIT* pArg2);   // 0x0000000140C33D70
@@ -191,7 +183,7 @@ void MISSMODE_SrvDmg07_Warcry_ShockWave(D2GameStrc* pArg1, UNIT* hMissile, void*
 void sub_0000000140C42440(Object_140C42440* pArg1, UNIT* hMissile, void* pArg3, void* pArg4);   // 0x0000000140C42440
 void MISSMODE_SrvDmg09_Twister(D2GameStrc* pArg1, UNIT* hMissile, void* pArg3, Object_140C42520* pArg4);   // 0x0000000140C42520
 void MISSMODE_SrvDmg11_RabiesContagion(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, Object_140C426B0* pArg4);   // 0x0000000140C426B0
-void MISSMODE_SrvDmg13_BlessedHammerEx(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140C427B0* pArg4);   // 0x0000000140C427B0
+void MISSMODE_SrvDmg13_BlessedHammerEx(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140BC19B0* pArg4);   // 0x0000000140C427B0
 void MISSMODE_SrvDmg14_MoltenBoulder(Object_140C42870* pArg1, UNIT* hMissile, UNIT* pArg3, Object_140C42870_1* pArg4);   // 0x0000000140C42870
 void sub_0000000140C42C20(D2GameStrc* pArg1, UNIT* hMissile, UNIT* pArg3, void* pArg4);   // 0x0000000140C42C20
 void MISSMODE_InitDamage(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hTarget, D2DamageStrc* ptDamage);   // 0x0000000140C42EA0
@@ -216,7 +208,7 @@ void* sub_0000000140C50670(Object_140C50670* pArg1);   // 0x0000000140C50670
 sub_0000000140C50720_Flags* sub_0000000140C50720(sub_0000000140C50720_Flags* pFlags);   // 0x0000000140C50720
 void* sub_0000000140C50750(Object_140C50750* pArg1);   // 0x0000000140C50750
 void* sub_0000000140C507A0(Object_140C507A0* pArg1);   // 0x0000000140C507A0
-void* sub_0000000140C507E0(Object_140C507E0* pArg1);   // 0x0000000140C507E0
+void* sub_0000000140C507E0(Object_140C30350* pArg1);   // 0x0000000140C507E0
 void* sub_0000000140C50950(Object_140C50950* pArg1);   // 0x0000000140C50950
 void* sub_0000000140C50EB0(void*, void*);   // 0x0000000140C50EB0
 void sub_0000000140C51820(void*, void*);   // 0x0000000140C51820
@@ -226,7 +218,7 @@ void sub_0000000140C54270(Object_140C54270* pArg1);   // 0x0000000140C54270
 void sub_0000000140DDB700(void* pArg1, UNIT* hUnit, int nArg3);   // 0x0000000140DDB700
 void sub_0000000140DDB7C0(void* pArg1, UNIT* hMissile);   // 0x0000000140DDB7C0
 void* sub_0000000140DDB830(Object_140DDB830* pArg1);   // 0x0000000140DDB830
-void MISSILES_RemoveAll(Object_140DDB860* pArg1);   // 0x0000000140DDB860
+void MISSILES_RemoveAll(D2GameStrc* pArg1);   // 0x0000000140DDB860
 UNIT* MISSILES_CreateMissileFromParams(D2GameStrc* ptGame, MissileParams* ptCreate);   // 0x0000000140DDB8E0
 UNIT* sub_0000000140DDC790(void* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x0000000140DDC790
 bool sub_0000000140DDC830(void* pArg1, void* pArg2);   // 0x0000000140DDC830
@@ -425,7 +417,7 @@ void sub_0000000140AF76A0(void*, void*, void*, int);   // 0x0000000140AF76A0
 void* sub_0000000140AF7D60(UNIT*);   // 0x0000000140AF7D60
 void* sub_0000000140AF7F00(UNIT*);   // 0x0000000140AF7F00
 int sub_0000000140AF8310(UNIT*);   // 0x0000000140AF8310
-int GameGetNextCastId(Object_140B99640*);   // 0x0000000140B99640
+int GameGetNextCastId(D2GameStrc*);   // 0x0000000140B99640
 void* sub_0000000140BC1400(void*);   // 0x0000000140BC1400
 void sub_0000000140BC19B0(Object_140BC19B0*);   // 0x0000000140BC19B0
 UNIT* sub_0000000140BE2AC0(UNIT*);   // 0x0000000140BE2AC0
@@ -460,14 +452,14 @@ void SUNITDMG_ExecuteMissileDamage(D2GameStrc*, UNIT*, UNIT*, D2DamageStrc*);   
 int SUNITDMG_ApplyBlockOrDodge(D2GameStrc*, UNIT*, UNIT*, int, int);   // 0x0000000140C23060
 void* sub_0000000140C23EE0(void*, void*, unsigned char);   // 0x0000000140C23EE0
 void SUNITDMG_ScaleDamage(void*, float);   // 0x0000000140C23FC0
-int sub_0000000140C241D0(void*, int, void*, void*, Object_140C241D0_1*);   // 0x0000000140C241D0
+int sub_0000000140C241D0(void*, int, void*, void*, Object_140BC19B0*);   // 0x0000000140C241D0
 int sub_0000000140C2EF60(unsigned char, int, int);   // 0x0000000140C2EF60
 bool sub_0000000140C31330(D2MissileLinkStrc*, UNIT*);   // 0x0000000140C31330
 int MISSMODE_CheckDistanceAndLineOfSight(ROOM*, int, int, int, int, int);   // 0x0000000140C33580
 int sub_0000000140C43900(void*, void*);   // 0x0000000140C43900
 void sub_0000000140C4C880(void*, void*);   // 0x0000000140C4C880
 void sub_0000000140C4CEB0(void*, void*);   // 0x0000000140C4CEB0
-void* sub_0000000140C4D310(void*, Object_140C4D310_Arg2);   // 0x0000000140C4D310
+void* sub_0000000140C4D310(void*, Object_140C45F70);   // 0x0000000140C4D310
 void* sub_0000000140C4D700(void*, void*);   // 0x0000000140C4D700
 bool sub_0000000140C4D880(bcErrorRecord*, const char*, ...);   // 0x0000000140C4D880
 void* sub_0000000140C4F400(void*);   // 0x0000000140C4F400
@@ -531,7 +523,7 @@ void D2GAME_BOSSES_AssignUMod(Object_140CAB2E0*, UNIT*, int, int);   // 0x000000
 void MONSTERUNIQUE_ExecuteUModMissileCallbacks(D2GameStrc*, UNIT*, UNIT*);   // 0x0000000140CA9ED0
 void sub_0000000140CC45A0(void*, UNIT*, int, int, int, int);   // 0x0000000140CC45A0
 void AIGENERAL_AllocMinionList(void*, void*, void*);   // 0x0000000140CC4750
-int sub_0000000140D8A3C0(Object_140D8A3C0*, int, unsigned char, int);   // 0x0000000140D8A3C0
+int sub_0000000140D8A3C0(D2GameStrc*, int, unsigned char, int);   // 0x0000000140D8A3C0
 void* sub_0000000140D8B680(void*, void*, int, int, int, int, unsigned short);   // 0x0000000140D8B680
 int sub_0000000140D9B420(D2GameStrc*, int);   // 0x0000000140D9B420
 void sub_0000000140DDCEE0(void*, void*);   // 0x0000000140DDCEE0

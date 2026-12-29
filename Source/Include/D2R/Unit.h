@@ -55,7 +55,8 @@ struct UNIT
     void* pE0;                              // 0xE0
     int nE8;                                // 0xE8
     int nEC;                                // 0xEC
-    char _unk0xF0[0x8];
+    int nF0;                                // 0xF0
+    int nF4;                                // 0xF4
     void* pHoverText;                       // 0xF8
     D2SkillListStrc* pSkills;               // 0x100
     void* p108;                             // 0x108

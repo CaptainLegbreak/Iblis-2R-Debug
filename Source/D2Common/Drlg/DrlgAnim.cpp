@@ -7,6 +7,7 @@
 #include "D2HaltAssert.h"
 #include "stdarg.h"
 #include "D2Common/DrlgPrivate.h"
+#include "D2Common/Types.h"
 
 
 struct Object_140B50A30;
@@ -17,8 +18,8 @@ struct Object_140B50A30_4;
 struct Object_140B50A30_5;
 struct Object_140B50A30_6;
 struct Object_140B50A30_7;
-struct Object_140B50BC0_1;
-struct Object_140B50BC0_2;
+struct Object_140B4F140;
+struct Object_140B70660;
 struct Object_140B50BC0_3;
 struct Object_140B50F60_1;
 struct Object_140B50F60_2;
@@ -26,17 +27,14 @@ struct Object_140B51160;
 struct Object_140B51160_1;
 struct Object_140B51160_2;
 struct Object_140B51160_3;
-struct Object_140B512E0;
+struct Object_140A39AA0;
 struct Object_140B512E0_1;
-struct Object_140B512E0_2;
+struct Object_1409C3C30;
 struct Object_140B512E0_4;
-struct Object_140B512E0_5;
 struct Object_140B512E0_6;
 struct Object_140B520E0;
 struct Object_140B523B0;
 struct Object_140B6FC50_3;
-struct Object_140B6FF90_4;
-struct Object_140B701A0_4;
 struct Object_143EAE470;
 struct sub_0000000143EAE510_Object;
 
@@ -83,15 +81,6 @@ struct Object_140B50A30_7
     char _unk0x10[0x8];
     Object_140B50A30_7* p18;                // 0x18
 };
-struct Object_140B50BC0_1
-{
-    char _unk0x00[0x20];
-    unsigned char n20;                  // 0x20
-};
-struct Object_140B50BC0_2
-{
-    unsigned char n00;                  // 0x00
-};
 struct Object_140B50BC0_3
 {
     char _unk0x00[0x18];
@@ -100,15 +89,6 @@ struct Object_140B50BC0_3
     void* p38;                          // 0x38
     char _unk0x40[0x18];
     void* p58;                          // 0x58
-};
-struct Object_140B50F60_1
-{
-    char _unk0x00[0x10];
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    char _unk0x1C[0x4];
-    unsigned char n20;                      // 0x20
 };
 struct Object_140B50F60_2
 {
@@ -144,11 +124,6 @@ struct Object_140B51160_3
     char _unk0x00[0x18];
     int n18;                                // 0x18
 };
-struct Object_140B512E0
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x47];
-};
 struct Object_140B512E0_1
 {
     char _unk0x00[0x8];
@@ -160,11 +135,6 @@ struct Object_140B512E0_1
     void* p20;                          // 0x20
     int n28;                            // 0x28
 };
-struct Object_140B512E0_2
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x27];
-};
 struct Object_140B512E0_4
 {
     void* p00;                          // 0x00
@@ -173,16 +143,6 @@ struct Object_140B512E0_4
     int n10;                            // 0x10
     char _unk0x14[0x4];
     void* p18;                          // 0x18
-};
-struct Object_140B512E0_5
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
-};
-struct Object_140B512E0_6
-{
-    char _unk0x00[0x18];
-    int n18;                            // 0x18
 };
 struct Object_140B520E0
 {
@@ -200,7 +160,6 @@ struct Object_140B523B0
 
 extern char g_00000001499BAB00[];   // 0x00000001499BAB00
 extern char g_00000001499BAAC0[];   // 0x00000001499BAAC0
-
 
 
 static void sub_0000000140B51160(Object_140B51160* pArg1, float fArg2);
@@ -269,10 +228,10 @@ void sub_0000000140B50BC0(DRLG_ROOM* ptRoom, void* pArg2, void* pArg3, int nArg4
 #line 23 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgAnim.cpp"
     D2_HALT_ASSERT(ptRoom);
 #line 24 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgAnim.cpp"
-    D2_HALT_ASSERT_TEXT((Object_140B50BC0_1*)ptRoom->ptDrlgTiles, "ptRoom->ptDrlgTiles");
+    D2_HALT_ASSERT_TEXT((Object_140B4F140*)ptRoom->ptDrlgTiles, "ptRoom->ptDrlgTiles");
     int nLocal1 = ptRoom->tCoords.nSizeTileX + (nArg5 ? 0 : 1);
     int nLocal2 = ptRoom->tCoords.nSizeTileY + (nArg6 ? 0 : 1);
-    Object_140B50BC0_3* pLocal3 = (Object_140B50BC0_3*)(&((Object_140B50BC0_1*)ptRoom->ptDrlgTiles)->n20);
+    Object_140B50BC0_3* pLocal3 = (Object_140B50BC0_3*)(&((Object_140B4F140*)ptRoom->ptDrlgTiles)->n20);
     int nLocal4 = nArg4;
     int nLocal5 = 0;
     for (; nLocal5 < nLocal2; ++nLocal5)
@@ -316,7 +275,7 @@ void sub_0000000140B50BC0(DRLG_ROOM* ptRoom, void* pArg2, void* pArg3, int nArg4
             }
             unsigned char nLocal13 = *(unsigned char*)((char*)&pLocal12 + 0);
             long long aLocal15[40];
-            int nLocal14 = sub_0000000143EAEA60((void**)(&((Object_140B50BC0_2*)(&ptRoom->nB8))->n00), nLocal4, nLocal11, nLocal13, (void**)aLocal15, 40);
+            int nLocal14 = sub_0000000143EAEA60((void**)(&((Object_140B70660*)(&ptRoom->nB8))->n00), nLocal4, nLocal11, nLocal13, (void**)aLocal15, 40);
             if (!nLocal14)
             {
                 continue;
@@ -400,7 +359,7 @@ static void sub_0000000140B512E0(unsigned char nArg1, DRLG_ROOM* pArg2, int nArg
     int nLocal1 = 0;
     for (; nLocal1 < nArg5; ++nLocal1)
     {
-        Object_140B512E0_1* pLocal2 = (Object_140B512E0_1*)(&((Object_140B512E0*)pArg4)[nLocal1].n00);
+        Object_140B512E0_1* pLocal2 = (Object_140B512E0_1*)(&((Object_140A39AA0*)pArg4)[nLocal1].n00);
         if (!pLocal2->p20)
         {
             continue;
@@ -414,7 +373,7 @@ static void sub_0000000140B512E0(unsigned char nArg1, DRLG_ROOM* pArg2, int nArg
         D2_HALT_ASSERT_TEXT(nLocal3 >= 0, "nLayer >= 0");
 #line 165 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgAnim.cpp"
         D2_HALT_ASSERT_TEXT(nLocal3 < nArg7, "nLayer < nLayers");
-        void* pLocal4 = GridGetVal((D2DrlgGridStrc*)(&((Object_140B512E0_2*)pArg6)[nLocal3].n00), pLocal2->n08, pLocal2->n0C);
+        void* pLocal4 = GridGetVal((D2DrlgGridStrc*)(&((Object_1409C3C30*)pArg6)[nLocal3].n00), pLocal2->n08, pLocal2->n0C);
         void* pLocal5 = pLocal4;
         void* pLocal6;
         if (pLocal5)
@@ -446,8 +405,8 @@ static void sub_0000000140B512E0(unsigned char nArg1, DRLG_ROOM* pArg2, int nArg
         void* pLocal13 = sub_0000000141A00380();
         pLocal12->p00 = sub_0000000140B51EF0(pLocal13, (void*)(unsigned long long)nSize);
         pLocal12->n10 = nArg3;
-        pLocal12->p18 = (*(Object_140B512E0_5 **)&pArg2->ptDrlgTiles)->p08;
-        (*(Object_140B512E0_5 **)&pArg2->ptDrlgTiles)->p08 = pLocal12;
+        pLocal12->p18 = (*(Object_140B50F60_1 **)&pArg2->ptDrlgTiles)->p08;
+        (*(Object_140B50F60_1 **)&pArg2->ptDrlgTiles)->p08 = pLocal12;
         unsigned int jj = 0;
         jj = 0;
         for (; jj < nSize; ++jj)

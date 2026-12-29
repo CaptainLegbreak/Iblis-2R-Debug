@@ -6,14 +6,6 @@
 #include "D2Common/RandomPrivate.h"
 
 
-
-
-
-
-
-
-
-
 // 0x0000000140A3ED90
 int sub_0000000140A3ED90(void* pArg1, int nArg2)
 {

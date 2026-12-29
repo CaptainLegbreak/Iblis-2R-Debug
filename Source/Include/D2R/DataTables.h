@@ -547,9 +547,12 @@ struct D2DataTablesStrc
     void* p15C8;                                    // 0x15C8
     blz::vector<D2Table15D0Row> tbl15D0;            // 0x15D0
     blz::vector<D2Table15E8Row> itemMods;            // 0x15E8
-    char _unk0x1600[0x18];
+    void* p1600;                            // 0x1600
+    void* p1608;                            // 0x1608
+    void* p1610;                            // 0x1610
     blz::vector<D2Table1618Row> tbl1618;            // 0x1618
-    char _unk0x1630[0x10];
+    void* p1630;                            // 0x1630
+    void* p1638;                            // 0x1638
     blz::vector<D2Table1640Row> tbl1640;            // 0x1640
     blz::vector<D2Table1658Row> tbl1658;            // 0x1658
     blz::vector<D2Table1670Row> tbl1670;            // 0x1670

@@ -5,13 +5,15 @@
 #include <cstring>
 #include "bc/assert.h"
 #include "D2Game/PlayerPrivate.h"
+#include "D2Game/Types.h"
+#include "D2Common/Types.h"
 
 
 struct Game;
-struct Object_140F247D0;
+struct Object_140CCF550;
 struct Object_140F24C90;
 struct Object_140F24DF0;
-struct Object_140F25590;
+struct Object_140B3C0C0;
 struct Room;
 struct Unit;
 
@@ -29,17 +31,6 @@ struct Game
     char _unk0x174[0x54F4];
     int dwGameFlags;                        // 0x5668
 };
-#pragma pack(push, 1)
-struct Object_140F247D0
-{
-    unsigned char n00;                  // 0x00
-    unsigned char n01;                  // 0x01
-    unsigned char n02;                  // 0x02
-    int n03;                            // 0x03
-    unsigned char n07;                  // 0x07
-    char _unk0x08[0x20];
-};
-#pragma pack(pop)
 struct Object_140F24C90
 {
     UNIT* p00;                              // 0x00
@@ -54,11 +45,6 @@ struct Object_140F24DF0
     short _unk0x12;
     int _unk0x14;
     void* _unk0x18[1];
-};
-struct Object_140F25590
-{
-    char _unk0x00[0xEA60];
-    unsigned char nEA60;                    // 0xEA60
 };
 
 extern char g_0000000145D7ED70[];   // 0x0000000145D7ED70
@@ -97,7 +83,7 @@ void sub_0000000140F24740(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4
 // 0x0000000140F247D0
 static void PARTYSCREEN_SendEventUpdateToClient(void* pArg1, int nArg2, int nArg3)
 {
-    Object_140F247D0 tLocal1;
+    Object_140CCF550 tLocal1;
     memset(&tLocal1, 0, 34);
     tLocal1.n00 = 90;
     tLocal1.n01 = 7;
@@ -436,7 +422,7 @@ bool PARTYSCREEN_ToggleHostile(void* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4)
         }
         else
         {
-            PLAYERLIST_SetHostileDelay(pArg2, pArg3, &((Object_140F25590*)((unsigned long long(*)())sub_0000000143701610)())->nEA60);
+            PLAYERLIST_SetHostileDelay(pArg2, pArg3, &((Object_140B3C0C0*)((unsigned long long(*)())sub_0000000143701610)())->nEA60);
             PARTYSCREEN_OpenHostilityWithPlayerOrParty(pArg1, pArg2, pArg3);
             PLAYER_RemoveTownPortal((D2GameStrc*)pArg1, pArg2);
         }

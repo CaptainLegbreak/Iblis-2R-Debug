@@ -30,8 +30,6 @@ struct Object_1409A5930
 };
 
 
-
-
 static int sub_00000001409A5630(int nArg1, int nArg2);
 
 

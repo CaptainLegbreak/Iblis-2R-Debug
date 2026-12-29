@@ -5,6 +5,7 @@
 #include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/DataTblsPrivate.h"
+#include "D2Common/Types.h"
 
 
 struct D2AnimSeqRecordStrc;
@@ -13,9 +14,7 @@ struct D2SkillStrc;
 struct Object_1409F4B40;
 struct Object_140B18C00;
 struct Object_140B18C50;
-struct Object_140B18DE0;
 struct Object_140B18E80;
-struct Object_140B18F20;
 struct Object_140B18F20_1;
 
 
@@ -27,31 +26,14 @@ struct D2AnimSeqRecordStrc
 };
 struct Object_140B18C00
 {
-    char _unk0x00[0x10];
-    unsigned int n10;                   // 0x10
-};
-struct Object_140B18C50
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                      // 0x02
-    unsigned char n03;                      // 0x03
-    unsigned char n04;                      // 0x04
-    unsigned char n05;                      // 0x05
-};
-struct Object_140B18DE0
-{
-    char _unk0x00[0x5];
-    unsigned char n05;                      // 0x05
+    Object_140B18F20_1* p00;                // 0x00
+    char _unk0x08[0x8];
+    unsigned int n10;                       // 0x10
 };
 struct Object_140B18E80
 {
     int n00;                            // 0x00
     int n04;                            // 0x04
-};
-struct Object_140B18F20
-{
-    Object_140B18F20_1* p00;                // 0x00
-    char _unk0x08[0x10];
 };
 struct Object_140B18F20_1
 {
@@ -60,8 +42,8 @@ struct Object_140B18F20_1
 };
 
 extern char g_00000001499B41B0[];   // 0x00000001499B41B0
-extern Object_140B18F20* g_00000001499B40D0[];   // 0x00000001499B40D0
-
+extern Object_140B18C00* g_00000001499B40D0[];   // 0x00000001499B40D0
+// iblis: differs one merged record; the single source has its own placeholder of it
 
 
 static int sub_0000000140B18E80(void* pArg1, int nArg2);
@@ -143,15 +125,15 @@ void DATATBLS_ComputeSequenceAnimation(Object_140B18C50* pArg1, int nArg2, int n
 }
 
 // 0x0000000140B18DE0
-void DATATBLS_GetSequenceEvent(Object_140B18DE0* pArg1, int nArg2, int* pArg3)
+void DATATBLS_GetSequenceEvent(Object_140B18C50* pArg1, int nArg2, int* pArg3)
 {
     if (!pArg1)
     {
         *pArg3 = 0;
         return;
     }
-    Object_140B18DE0* pLocal1 = pArg1;
-    Object_140B18DE0* ptSeq = &pLocal1[nArg2 >> 8];
+    Object_140B18C50* pLocal1 = pArg1;
+    Object_140B18C50* ptSeq = &pLocal1[nArg2 >> 8];
 #line 1777 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Sequence.cpp"
     BC_ASSERT(ptSeq);
     *pArg3 = ptSeq->n05;
@@ -183,7 +165,7 @@ static const D2AnimSeqRecordStrc* DATATBLS_GetSeqRecordFromUnit(UNIT* pArg1)
     if (nLocal2 <= 0)
         return nullptr;
     int nLocal3 = UnitGetType(pArg1);
-    Object_140B18F20* pLocal4 = nullptr;
+    Object_140B18C00* pLocal4 = nullptr;
     if (nLocal3 == 0)
     {
         pLocal4 = g_00000001499B40D0[nLocal2];
@@ -198,7 +180,7 @@ static const D2AnimSeqRecordStrc* DATATBLS_GetSeqRecordFromUnit(UNIT* pArg1)
         int nLocal7;
         unsigned char nLocal8;
         if (nLocal3 == 1 && (pLocal6 = (nLocal7 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Sequence.cpp", 0x683), (nLocal8 = UnitGetGameVersion((UNIT const*)pArg1), ((void*)DATATBLS_GetMonStatsTxtRecord(nLocal8, nLocal7))))))
-            pLocal4 = (Object_140B18F20*)sub_0000000140A8E730(UnitGetGameVersion((UNIT const*)pArg1), nLocal2);
+            pLocal4 = (Object_140B18C00*)sub_0000000140A8E730(UnitGetGameVersion((UNIT const*)pArg1), nLocal2);
     }
     return (const D2AnimSeqRecordStrc*)(pLocal4);
 }

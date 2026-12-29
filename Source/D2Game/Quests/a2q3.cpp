@@ -5,26 +5,27 @@
 #include "D2R/Quest.h"
 #include "D2R/Game.h"
 #include "D2Game/QuestsPrivate.h"
+#include "D2R/Records.h"
+#include "D2Game/Types.h"
 
 
-struct Object_140DA0860;
-struct Object_140EA0810;
+struct Object_140DA07C0;
+struct D2ObjectParamStrc;
 struct Object_140EA0810_1;
 struct Object_140EA3920;
-struct Object_140EA3920_1;
+struct Object_140D9DF40;
 struct Object_140EA7690;
 struct Object_140EA7930;
-struct Object_140EA7C50;
+struct Object_140DA0B80;
 struct Object_140EA7C50_1;
-struct Object_140EA7C50_2;
+struct Object_140DA0B80_1;
 struct Object_140EA7EC0;
 struct Object_140EA7EC0_1;
 struct Object_140EA7EC0_2;
-struct Object_140EA7FD0;
 struct Object_140EA8060;
 struct Object_140EA8170_1;
 struct Object_140EA81F0_1;
-struct Object_140EA8280;
+struct Object_140D9F560;
 struct Object_140EA8280_1;
 struct Object_140EA8420_1;
 struct Object_140EA8530;
@@ -35,12 +36,6 @@ struct Quest;
 
 
 typedef void (*Fn_140EA7930)(void*);
-struct Object_140EA0810
-{
-    D2GameStrc* p00;                        // 0x00
-    UNIT* p08;                              // 0x08
-    UNIT* p10;                              // 0x10
-};
 struct Object_140EA0810_1
 {
     char _unk0x00[0x4];
@@ -65,11 +60,6 @@ struct Object_140EA3920
     int n08;                                // 0x08
     int n0C;                                // 0x0C
 };
-struct Object_140EA3920_1
-{
-    char _unk0x00[0x8];
-    UNIT* p08;                              // 0x08
-};
 struct Object_140EA7690
 {
     char _unk0x00[0x3];
@@ -86,31 +76,11 @@ struct Object_140EA7930
     char _unk0x2A[0x6];
     unsigned short n30;                     // 0x30
 };
-struct Object_140EA7C50
-{
-    char _unk0x00[0x20];
-    unsigned char n20;                  // 0x20
-};
 struct Object_140EA7C50_1
 {
     char _unk0x00[0x18];
     unsigned char n18;                  // 0x18
 };
-struct Object_140EA7C50_2
-{
-    char _unk0x00[0x18];
-    void* p18;                          // 0x18
-};
-#pragma pack(push, 1)
-struct Object_140EA7EC0
-{
-    unsigned char n00;                      // 0x00
-    int n01;                                // 0x01
-    int n05;                                // 0x05
-    unsigned char n09;                      // 0x09
-    char _unk0x0A[0x6];
-};
-#pragma pack(pop)
 struct Object_140EA7EC0_1
 {
     unsigned char n00;                      // 0x00
@@ -124,16 +94,6 @@ struct Object_140EA7EC0_2
     char _unk0x00[0x2];
     unsigned char n02;                      // 0x02
 };
-#pragma pack(push, 1)
-struct Object_140EA7FD0
-{
-    unsigned char n00;                  // 0x00
-    int n01;                            // 0x01
-    int n05;                            // 0x05
-    unsigned char n09;                  // 0x09
-    char _unk0x0A[0x6];
-};
-#pragma pack(pop)
 struct Object_140EA8060
 {
     char _unk0x00[0x14];
@@ -152,15 +112,6 @@ struct Object_140EA81F0_1
 {
     char _unk0x00[0x1];
     unsigned char n01;                  // 0x01
-};
-struct Object_140EA8280
-{
-    char _unk0x00[0x11];
-    unsigned char n11;                      // 0x11
-    char _unk0x12[0x2];
-    unsigned char n14;                      // 0x14
-    char _unk0x15[0x2DB];
-    int n2F0;                               // 0x2F0
 };
 struct Object_140EA8280_1
 {
@@ -211,14 +162,14 @@ static unsigned char ACT2Q3_ApplyDarkness(D2QuestDataStrc* pArg1);
 static int sub_0000000140EA7780(D2GameStrc* pArg1, void* pArg2, void* pArg3);
 static int ACT2Q3_UnitIterate_StatusCyclerEx(void* pArg1, void* pArg2, void* pArg3);
 void sub_0000000140EA7930(D2QuestDataStrc* pArg1, Object_140EA7930* pArg2);
-int ACT2Q3_Callback10_PlayerLeavesGame(void* pArg1, Object_140EA7C50_2* pArg2);
+int ACT2Q3_Callback10_PlayerLeavesGame(void* pArg1, Object_140DA0B80_1* pArg2);
 static int ACT2Q3_UnitIterate_SetCompletionFlag(void* pArg1, void* pArg2, void* pArg3);
 static int ACT2Q3_UnitIterate_SetPrimaryGoalDoneForPartyMembers(void* pArg1, void* pArg2, void* pArg3);
 static int ACT2Q3_UnitIterate_UpdateClient(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);
 static int ACT2Q3_UnitIterate_SendPacket0x53ToClient(void* pArg1, void* pArg2, void* pArg3);
 static bool sub_0000000140EA8170(void* pArg1, D2QuestDataStrc* pArg2);
 static void sub_0000000140EA81F0(D2QuestDataStrc* pArg1);
-void ACT2Q3_Callback00_NpcActivate(Object_140EA8280* pArg1, Object_140EA8280_1* pArg2);
+void ACT2Q3_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140EA8280_1* pArg2);
 void sub_0000000140EA8420(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg2);
 static void* ACT2Q3_EndTaintedSun(D2GameStrc* pArg1, D2QuestDataStrc* pArg2);
 static void ACT2Q3_StartDarknessForPlayer(D2QuestDataStrc* pArg1, void* pArg2);
@@ -226,29 +177,29 @@ void ACT2Q3_Callback13_PlayerStartedGame(D2QuestDataStrc* pArg1, Object_140EA870
 
 
 // 0x0000000140EA0810
-int sub_0000000140EA0810(Object_140EA0810* pArg1)
+int sub_0000000140EA0810(D2ObjectParamStrc* pArg1)
 {
-    if (UnitGetMode((UNIT const*)pArg1->p08))
+    if (UnitGetMode((UNIT const*)pArg1->hObject))
         return 0;
-    void* pLocal1 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArg1->p00, pArg1->p10);
-    if ((sub_00000001409A5180(pLocal1, 11, 1) || sub_00000001409A5180(pLocal1, 11, 0)) && (sub_00000001409A5180(pLocal1, 10, 0) || ((void*(*)(void*, void*, int))sub_0000000140C08760)(pArg1->p00, pArg1->p10, 0x20706976) || ((void*(*)(void*, void*, int))sub_0000000140C08760)(pArg1->p00, pArg1->p10, 0x20747368)))
+    void* pLocal1 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArg1->ptGame, pArg1->hPlayer);
+    if ((sub_00000001409A5180(pLocal1, 11, 1) || sub_00000001409A5180(pLocal1, 11, 0)) && (sub_00000001409A5180(pLocal1, 10, 0) || ((void*(*)(void*, void*, int))sub_0000000140C08760)(pArg1->ptGame, pArg1->hPlayer, 0x20706976) || ((void*(*)(void*, void*, int))sub_0000000140C08760)(pArg1->ptGame, pArg1->hPlayer, 0x20747368)))
     {
-        SUNIT_AttachSound(pArg1->p10, 20, pArg1->p10);
+        SUNIT_AttachSound(pArg1->hPlayer, 20, pArg1->hPlayer);
         return 0;
     }
-    D2QuestDataStrc* pLocal2 = QUESTS_GetQuestData(pArg1->p00, 10);
+    D2QuestDataStrc* pLocal2 = QUESTS_GetQuestData(pArg1->ptGame, 10);
     Object_140EA0810_1* pLocal3 = (Object_140EA0810_1*)(&pLocal2->tState);
-    ((void(*)(UNIT*, int))UNITS_ChangeAnimMode)(pArg1->p08, 1);
+    ((void(*)(UNIT*, int))UNITS_ChangeAnimMode)(pArg1->hObject, 1);
     pLocal3->n08 = 2;
     pLocal3->nA0 = 0;
     pLocal3->n04 = 1;
-    ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pArg1->p00, 0, pArg1->p10, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140EA8A00);
-    int nLocal4 = RoomGetLevelID(UnitGetRoom(pArg1->p08));
+    ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pArg1->ptGame, 0, pArg1->hPlayer, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140EA8A00);
+    int nLocal4 = RoomGetLevelID(UnitGetRoom(pArg1->hObject));
     int nLocal5 = nLocal4;
-    UnitSetTickCount(pArg1->p08, 0x20706976);
+    UnitSetTickCount(pArg1->hObject, 0x20706976);
     for (int nLocal6 = 0; nLocal6 < pLocal3->nA0; ++nLocal6)
     {
-        UNIT* pLocal7 = (UNIT*)((void*(*)(void*, void*, int, void*, void*, int, int))D2GAME_DropItemAtUnit)(pArg1->p00, pArg1->p08, 7, &nLocal5, nullptr, -1, 0);
+        UNIT* pLocal7 = (UNIT*)((void*(*)(void*, void*, int, void*, void*, int, int))D2GAME_DropItemAtUnit)(pArg1->ptGame, pArg1->hObject, 7, &nLocal5, nullptr, -1, 0);
         if (pLocal7)
         {
             ItemSetFlags(pLocal7, 16, 1);
@@ -256,17 +207,17 @@ int sub_0000000140EA0810(Object_140EA0810* pArg1)
         }
     }
     OBJMODE_DropFromChestTCWithQuality(pArg1, 4);
-    int nLocal8 = sub_0000000140A3ED60(((void*(*)(void*))QUESTS_GetGlobalSeed)(pArg1->p00), 5) + 5;
+    int nLocal8 = sub_0000000140A3ED60(((void*(*)(void*))QUESTS_GetGlobalSeed)(pArg1->ptGame), 5) + 5;
     for (int nLocal9 = 0; nLocal9 < nLocal8; ++nLocal9)
     {
-        sub_0000000140E82250(pArg1->p00, pArg1->p08, 0x20646C67, 2);
+        sub_0000000140E82250(pArg1->ptGame, pArg1->hObject, 0x20646C67, 2);
     }
     if (!pLocal2->bNotIntro)
         return 1;
-    pLocal3->p10 = UnitGetRoom(pArg1->p08);
+    pLocal3->p10 = UnitGetRoom(pArg1->hObject);
     pLocal3->n9C = RoomGetLevelID(pLocal3->p10);
     pLocal3->n05 = 1;
-    pLocal3->n0C = ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg1->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q3.cpp", 906);
+    pLocal3->n0C = ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg1->hObject, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q3.cpp", 906);
     pLocal3->n04 = 1;
     ACT2Q3_EndTaintedSun(pLocal2->pGame, pLocal2);
     QUESTS_DebugOutput(pLocal2->pGame, (void*)"Finished quest", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q3.cpp", 910);
@@ -278,17 +229,17 @@ int sub_0000000140EA0810(Object_140EA0810* pArg1)
         sub_00000001409A5220(pLocal1, 11, 13);
         sub_00000001409A52B0(pLocal1, 11, 14);
     }
-    ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pArg1->p00, 0, pArg1->p08, (int(*)(D2GameStrc*,UNIT*,void*))ACT2Q3_UnitIterate_SetRewardPending);
-    ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pArg1->p00, 0, pArg1->p08, (int(*)(D2GameStrc*,UNIT*,void*))ACT2Q3_UnitIterate_SetPrimaryGoalDoneForPartyMembers);
-    ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pArg1->p00, 0, pArg1->p08, (int(*)(D2GameStrc*,UNIT*,void*))ACT2Q3_UnitIterate_AttachCompletionSound);
-    sub_0000000140DA0740(pArg1->p00, pLocal2->nQuestFlag, 13);
+    ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pArg1->ptGame, 0, pArg1->hObject, (int(*)(D2GameStrc*,UNIT*,void*))ACT2Q3_UnitIterate_SetRewardPending);
+    ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pArg1->ptGame, 0, pArg1->hObject, (int(*)(D2GameStrc*,UNIT*,void*))ACT2Q3_UnitIterate_SetPrimaryGoalDoneForPartyMembers);
+    ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pArg1->ptGame, 0, pArg1->hObject, (int(*)(D2GameStrc*,UNIT*,void*))ACT2Q3_UnitIterate_AttachCompletionSound);
+    sub_0000000140DA0740(pArg1->ptGame, pLocal2->nQuestFlag, 13);
     ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pLocal2->pGame, 0, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT2Q3_UnitIterate_SetCompletionFlag);
     QUESTS_CreateTimer((Quest*)pLocal2, (void*)((bool(*)(void*, void*))ACT2Q3_Timer_StatusCycler), 10);
     return 1;
 }
 
 // 0x0000000140EA3920
-void sub_0000000140EA3920(D2QuestDataStrc* pArg1, Object_140EA3920_1* pArg2)
+void sub_0000000140EA3920(D2QuestDataStrc* pArg1, Object_140D9DF40* pArg2)
 {
     Object_140EA3920* pLocal1 = (Object_140EA3920*)(&pArg1->tState);
     pLocal1->n05 = 1;
@@ -433,12 +384,12 @@ void sub_0000000140EA7930(D2QuestDataStrc* pArg1, Object_140EA7930* pArg2)
 }
 
 // 0x0000000140EA7C50
-int ACT2Q3_Callback10_PlayerLeavesGame(void* pArg1, Object_140EA7C50_2* pArg2)
+int ACT2Q3_Callback10_PlayerLeavesGame(void* pArg1, Object_140DA0B80_1* pArg2)
 {
-    Object_140EA7C50* pLocal1 = (Object_140EA7C50*)pArg1;
-    QUESTS_RemovePlayerGUID((Object_140DA0B80*)pLocal1, (Object_140DA0B80_1*)pArg2);
+    Object_140DA0B80* pLocal1 = (Object_140DA0B80*)pArg1;
+    QUESTS_RemovePlayerGUID(pLocal1, pArg2);
     Object_140EA7C50_1* pLocal2 = (Object_140EA7C50_1*)(&pLocal1->n20);
-    return QUESTS_FastRemovePlayerGUID((Object_140DA0860*)(&pLocal2->n18), UnitGetIdEx((UNIT*)pArg2->p18, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q3.cpp", 236));
+    return QUESTS_FastRemovePlayerGUID((Object_140DA07C0*)(&pLocal2->n18), UnitGetIdEx((UNIT*)pArg2->p18, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q3.cpp", 236));
 }
 
 // 0x0000000140EA7CC0
@@ -517,7 +468,7 @@ static int ACT2Q3_UnitIterate_SendPacket0x53ToClient(void* pArg1, void* pArg2, v
     {
         return 0;
     }
-    Object_140EA7FD0 tLocal3;
+    Object_140EA7EC0 tLocal3;
     tLocal3.n00 = 83;
     tLocal3.n01 = 2;
     tLocal3.n05 = 0;
@@ -571,9 +522,9 @@ static void sub_0000000140EA81F0(D2QuestDataStrc* pArg1)
 }
 
 // 0x0000000140EA8280
-void ACT2Q3_Callback00_NpcActivate(Object_140EA8280* pArg1, Object_140EA8280_1* pArg2)
+void ACT2Q3_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140EA8280_1* pArg2)
 {
-    Object_140EA8280* pLocal1 = pArg1;
+    Object_140D9F560* pLocal1 = pArg1;
     void* pLocal2 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArg2->p00, pArg2->p18);
     short nLocal3 = UnitGetClassEx(pArg2->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q3.cpp", 440);
     if (sub_00000001409A5180(pLocal2, 11, 1))

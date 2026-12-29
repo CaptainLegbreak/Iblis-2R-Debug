@@ -6,6 +6,7 @@
 #include "D2R/Quest.h"
 #include "D2R/Game.h"
 #include "D2Game/QuestsPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct D2Act3Quest3StateStrc;
@@ -18,7 +19,7 @@ struct D2QuestDataStrc_a3q3;
 struct D2QuestRewardCallStrc;
 struct D2QuestRewardStrc;
 struct Object_140ADBD30;
-struct Object_140C9B880;
+struct D2GameStrc;
 struct Object_140F324C0;
 struct Object_140F324C0_2;
 struct Object_140F33B10;
@@ -29,7 +30,7 @@ struct Object_140F37D60;
 struct Object_140F37D60_1;
 struct Object_140F37F70;
 struct Object_140F37F70_1;
-struct Object_140F380B0;
+struct Object_140D9F560;
 struct Object_140F380B0_1;
 struct Object_140F38DF0;
 struct Object_140F39030;
@@ -211,11 +212,6 @@ struct Object_140F37F70_1
     void* p00;                              // 0x00
     void* _unk0x08[1];
 };
-struct Object_140F380B0
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                      // 0x14
-};
 struct Object_140F380B0_1
 {
     void* p00;                              // 0x00
@@ -355,7 +351,7 @@ extern const D2NoValueStrc g_0000000145D80283;   // 0x0000000145D80283
 void QUESTS_UnitIterate(D2QuestDataStrc* pArg1, int nArg2, UNIT* pArg3, int (*pfnIterate)(D2GameStrc*, UNIT*, void*), bool bArg5);   // 0x0000000140DA0340
 
 void ACT3Q3_Callback02_NpcDeactivate(D2QuestDataStrc* pArg1, Object_140F37C80* pArg2);
-void ACT3Q3_Callback00_NpcActivate(Object_140F380B0* pArg1, Object_140F380B0_1* pArg2);
+void ACT3Q3_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140F380B0_1* pArg2);
 void ACT3Q3_Callback03_ChangedLevel(void* pArg1, D2QuestArgStrc* pArg2);
 static int ACT3Q3_UnitIterate_SetCompletionFlag(void* pArg1, void* pArg2, void* pArg3);
 void ACT3Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pArgs);
@@ -374,7 +370,7 @@ void ACT3Q3_Timer_OpenObject(D2GameStrc* ptGame)
     D2QuestDataStrc* pQuest = QUESTS_GetQuestData(ptGame, 17);
     if (pQuest)
     {
-        D2Act3Quest3StateStrc* pState = (D2Act3Quest3StateStrc*)(char*)&pQuest->tState;
+        D2Act3Quest3StateStrc* pState = (D2Act3Quest3StateStrc*)&pQuest->tState;
         pState->bTimer = 0;
         UNIT* hObject = SUNIT_GetServerUnit(ptGame, 2, pState->nObjectGUID);
         if (hObject)
@@ -520,9 +516,9 @@ bool ACT3Q3_ActiveFilterCallback(Object_140F37F70* pArg1, short nArg2, void* pAr
 }
 
 // 0x0000000140F380B0
-void ACT3Q3_Callback00_NpcActivate(Object_140F380B0* pArg1, Object_140F380B0_1* pArg2)
+void ACT3Q3_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140F380B0_1* pArg2)
 {
-    Object_140F380B0* pLocal1 = pArg1;
+    Object_140D9F560* pLocal1 = pArg1;
     void* pLocal2 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArg2->p00, pArg2->p18);
     int nLocal3 = sub_00000001409A5180(pLocal2, 19, 0);
     short nLocal4 = UnitGetClassEx(pArg2->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q3.cpp", 348);
@@ -587,7 +583,7 @@ void ACT3Q3_Callback03_ChangedLevel(void* pArg1, D2QuestArgStrc* pArg2)
                 return;
             }
             QUESTS_StateDebug(pLocal1, 3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q3.cpp", 445);
-            SUNIT_IterateUnitsOfType((D2GameStrc*)((Object_140C9B880*)(*(void**)&pLocal1->pGame)), 0, 0, (void*)ACT3Q3_UnitIterate_UpdateQuestStateFlags);
+            SUNIT_IterateUnitsOfType((D2GameStrc*)((D2GameStrc*)(*(void**)&pLocal1->pGame)), 0, 0, (void*)ACT3Q3_UnitIterate_UpdateQuestStateFlags);
             return;
         }
         if (pLocal1->fState == 5)

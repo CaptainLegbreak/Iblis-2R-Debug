@@ -7,6 +7,7 @@
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/AiPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct D2AiParamStrc;
@@ -61,17 +62,6 @@ struct Object_140CC7B00_2
 {
     long long _unk0x00[2];
 };
-struct Object_140CC81C0
-{
-    int n00;                            // 0x00
-};
-struct Object_140CC8240
-{
-    void* p00;                          // 0x00
-    char _unk0x08[0x10];
-    int n18;                            // 0x18
-    char _unk0x1C[0x54];
-};
 struct Object_140CC8240_1
 {
     int n00;                            // 0x00
@@ -82,8 +72,6 @@ struct Object_140CC9D60_1
     char _unk0x08[0x10];
     int n18;                                // 0x18
 };
-
-
 
 
 static void* sub_0000000140CC9D60(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, Object_140CC9D60_1* pArg4);
@@ -162,7 +150,7 @@ int sub_0000000140CC7D20(D2GameStrc* pArg1, UNIT* pArg2, unsigned char bMode, in
 // 0x0000000140CC7E70
 void* sub_0000000140CC7E70(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4, int* pArg5, void* pArg6, unsigned char nArg7)
 {
-    void* pLocal1 = sub_0000000140E8F560(pArg1, pArg2, pArg3, (Object_140E8F560_6*)pArg5, (Object_140E8F560_5*)pArg6, nArg7);
+    void* pLocal1 = sub_0000000140E8F560(pArg1, pArg2, pArg3, (Object_140CC81C0*)pArg5, (Object_140E8F560_5*)pArg6, nArg7);
     if (pLocal1)
         return pLocal1;
     int nLocal2;
@@ -200,7 +188,7 @@ void* sub_0000000140CC7E70(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg
 // 0x0000000140CC8080
 void* sub_0000000140CC8080(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, void* pArg4, void* pArg5, unsigned char nArg6)
 {
-    void* pLocal1 = sub_0000000140E8F560(pArg1, pArg2, pArg3, (Object_140E8F560_6*)pArg4, (Object_140E8F560_5*)pArg5, nArg6);
+    void* pLocal1 = sub_0000000140E8F560(pArg1, pArg2, pArg3, (Object_140CC81C0*)pArg4, (Object_140E8F560_5*)pArg5, nArg6);
     if (pLocal1)
         return pLocal1;
     int nLocal2 = PATH_GetUnitCollisionPattern(pArg2);
@@ -221,8 +209,8 @@ void* sub_0000000140CC8080(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, void* pA
 // 0x0000000140CC81C0
 void* sub_0000000140CC81C0(void* pArg1, void* pArg2, void* pArg3, Object_140CC81C0* pArg4, void* pArg5, int nArg6, unsigned char nArg7)
 {
-    void* pLocal1 = sub_0000000140E8F560(pArg1, pArg2, pArg3, (Object_140E8F560_6*)pArg4, (Object_140E8F560_5*)pArg5, nArg7);
-    if (!pLocal1 || pArg4->n00 > nArg6)
+    void* pLocal1 = sub_0000000140E8F560(pArg1, pArg2, pArg3, pArg4, (Object_140E8F560_5*)pArg5, nArg7);
+    if (!pLocal1 || (*(int*)&pArg4->n00) > nArg6)
     {
         return 0;
     }

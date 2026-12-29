@@ -5,6 +5,8 @@
 #include <cstring>
 #include "bc/assert.h"
 #include "D2Common/CollisnPrivate.h"
+#include "D2R/Records.h"
+#include "D2Common/Types.h"
 
 
 struct D2CoordStrc;
@@ -13,48 +15,31 @@ struct D2RoomCollisionGridStrc;
 struct Frame_140A35960_1;
 struct Object_14090B810;
 struct Object_14090B890;
-struct Object_14090B940;
+struct ROOM;
 struct Object_14090B9F0;
 struct Object_14090BA80;
-struct Object_14090D950;
 struct Object_140A35690;
 struct Object_140A35960;
 struct Object_140A35960_1;
 struct Object_140A35960_2;
-struct Object_140A360B0;
-struct Object_140A36420;
 struct Object_140A36750;
-struct Object_140A36750_1;
 struct Object_140A36750_2;
-struct Object_140A36AA0;
+struct Object_1409D8330;
 struct Object_140A36AA0_10;
-struct Object_140A36AA0_11;
-struct Object_140A36AA0_12;
-struct Object_140A36AA0_1;
-struct Object_140A36AA0_3;
-struct Object_140A36AA0_4;
-struct Object_140A36AA0_5;
-struct Object_140A36AA0_6;
-struct Object_140A36AA0_7;
-struct Object_140A36AA0_8;
-struct Object_140A36AA0_9;
-struct Object_140A37C60;
-struct Object_140A37C60_1;
-struct Object_140A37C60_2;
 struct Object_140A37ED0;
-struct Object_140A385A0;
+struct Object_140A36AA0_12;
+struct Object_1409D8330_1;
+struct Object_140A36AA0_4;
+struct Object_140A36AA0_6;
+struct Object_140A36AA0_8;
+struct Object_140A37C60;
 struct Object_140A38620;
 struct Object_140A38620_1;
 struct Object_140A38620_2;
-struct Object_140A392D0;
 struct Object_140A392D0_1;
-struct Object_140A394F0;
 struct Object_140A394F0_1;
-struct Object_140A39710;
 struct Object_140A39710_1;
-struct Object_140A39920;
 struct Object_140A39AA0;
-struct Object_140A39AA0_1;
 struct Object_140A39AA0_2;
 struct Object_140A39C40;
 struct Object_140A39C40_1;
@@ -68,30 +53,19 @@ struct Object_140A3A160;
 struct Object_140A3A160_1;
 struct Object_140A3A160_2;
 struct Object_140A3A3D0;
-struct Object_140A3A3D0_1;
 struct Object_140A3A3D0_2;
 struct Object_140A3A630;
 struct Object_140A3A630_1;
 struct Object_140A3A630_2;
-struct Object_140A3A880;
 struct Object_140A3A880_1;
 struct Object_140A3A880_2;
-struct Object_140A3ABE0;
-struct Object_140A3ABE0_1;
 struct Object_140A3ABE0_2;
-struct Object_140A3AD60;
-struct Object_140A3AD60_1;
 struct Object_140A3AD60_2;
-struct Object_140A3AEE0;
-struct Object_140A3AEE0_1;
 struct Object_140A3AEE0_2;
-struct Object_140A3B180;
 struct Object_140A3B210;
 struct Object_140A3B210_1;
 struct Object_140A3B210_2;
-struct Object_140A3BA50;
 struct Object_140A3BA50_1;
-struct Object_140A3BA50_2;
 struct Room_140263330;
 
 enum { NUM_COLLISION_SIZES = 4 };
@@ -105,13 +79,31 @@ struct Frame_140A35960_1
     unsigned short nLocal1;
     unsigned short nLocal2;
 };
+struct Object_140A37ED0
+{
+    char _unk0x00[0x8];
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    char _unk0x10[0x10];
+    void* pwMap;                            // 0x20
+    int n28;                                // 0x28
+    char _unk0x2C[0x4];
+    unsigned char n30;                      // 0x30
+};
+struct Object_140A3A160_1
+{
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+    long long _unk0x10[4];
+};
 struct Object_140A35690
 {
-    char _unk0x00[0x10];
-};
-struct Object_140A35960
-{
-    unsigned short n00;                 // 0x00
+    int left;                               // 0x00
+    int top;                                // 0x04
+    int right;                              // 0x08
+    int bottom;                             // 0x0C
 };
 struct Object_140A35960_1
 {
@@ -123,20 +115,7 @@ struct Object_140A35960_2
     unsigned short n04;                 // 0x04
     unsigned short n06;                 // 0x06
 };
-struct Object_140A360B0
-{
-    char _unk0x00[0x10];
-};
-struct Object_140A36420
-{
-    char _unk0x00[0x10];
-};
 struct Object_140A36750
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-};
-struct Object_140A36750_1
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
@@ -149,102 +128,25 @@ struct Object_140A36750_2
     int n0C;                                // 0x0C
     char _unk0x10[0x10];
 };
-struct Object_140A36AA0
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-};
-struct Object_140A36AA0_1
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-};
 struct Object_140A36AA0_10
 {
     unsigned short n00;                 // 0x00
-};
-struct Object_140A36AA0_11
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    char _unk0x10[0x10];
-    void* pwMap;                          // 0x20
 };
 struct Object_140A36AA0_12
 {
     unsigned short n00;                 // 0x00
 };
-struct Object_140A36AA0_3
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-    char _unk0x0C[0x14];
-    void* p20;                          // 0x20
-};
 struct Object_140A36AA0_4
 {
     unsigned short n00;                 // 0x00
-};
-struct Object_140A36AA0_5
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    char _unk0x10[0x10];
-    void* pwMap;                          // 0x20
 };
 struct Object_140A36AA0_6
 {
     unsigned short n00;                 // 0x00
 };
-struct Object_140A36AA0_7
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    char _unk0x10[0x10];
-    void* pwMap;                          // 0x20
-};
 struct Object_140A36AA0_8
 {
     unsigned short n00;                 // 0x00
-};
-struct Object_140A36AA0_9
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    char _unk0x10[0x10];
-    void* pwMap;                          // 0x20
-};
-struct Object_140A37C60
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    char _unk0x10[0x10];
-};
-struct Object_140A37C60_1
-{
-    long long _unk0x00[4];
-};
-struct Object_140A37C60_2
-{
-    char _unk0x00[0x20];
-    void* p20;                          // 0x20
-    int n28;                            // 0x28
-    char _unk0x2C[0x4];
-    unsigned char n30;                  // 0x30
-};
-struct Object_140A37ED0
-{
-    char _unk0x00[0x28];
-    int n28;                                // 0x28
-};
-struct Object_140A385A0
-{
-    char _unk0x00[0x10];
 };
 struct Object_140A38620
 {
@@ -264,62 +166,17 @@ struct Object_140A38620_2
 {
     unsigned short n00;                 // 0x00
 };
-struct Object_140A392D0
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-    char _unk0x0C[0x14];
-    void* pwMap;                          // 0x20
-};
 struct Object_140A392D0_1
 {
     unsigned char n00;                  // 0x00
-};
-struct Object_140A394F0
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-    char _unk0x0C[0x14];
-    void* pwMap;                          // 0x20
 };
 struct Object_140A394F0_1
 {
     unsigned char n00;                  // 0x00
 };
-struct Object_140A39710
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-    char _unk0x0C[0x14];
-    void* pwMap;                          // 0x20
-};
 struct Object_140A39710_1
 {
     unsigned char n00;                  // 0x00
-};
-struct Object_140A39920
-{
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-    char _unk0x0C[0x14];
-    short* pwMap;                           // 0x20
-};
-struct Object_140A39AA0
-{
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    char _unk0x10[0x8];
-    int n18;                                // 0x18
-    char _unk0x1C[0x4];
-    void* p20;                              // 0x20
-    char _unk0x28[0x20];
-};
-struct Object_140A39AA0_1
-{
-    char _unk0x00[0x10];
-    int n10;                                // 0x10
-    int n14;                                // 0x14
 };
 struct Object_140A39AA0_2
 {
@@ -387,13 +244,6 @@ struct Object_140A3A160
     char _unk0x10[0x10];
     void* pwMap;                          // 0x20
 };
-struct Object_140A3A160_1
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-};
 struct Object_140A3A160_2
 {
     unsigned short n00;                 // 0x00
@@ -407,13 +257,6 @@ struct Object_140A3A3D0
     int nSizeGameY;                            // 0x0C
     char _unk0x10[0x10];
     void* pwMap;                          // 0x20
-};
-struct Object_140A3A3D0_1
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
 };
 struct Object_140A3A3D0_2
 {
@@ -441,13 +284,6 @@ struct Object_140A3A630_2
     unsigned short n00;                 // 0x00
     unsigned char n02;                  // 0x02
 };
-struct Object_140A3A880
-{
-    int left;                               // 0x00
-    int top;                                // 0x04
-    int right;                              // 0x08
-    int bottom;                             // 0x0C
-};
 struct Object_140A3A880_1
 {
     int n00;                                // 0x00
@@ -462,51 +298,17 @@ struct Object_140A3A880_2
     int n08;                                // 0x08
     int n0C;                                // 0x0C
 };
-struct Object_140A3ABE0
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-};
 struct Object_140A3ABE0_2
 {
     long long _unk0x00[2];
-};
-struct Object_140A3ABE0_1
-{
-    Object_140A3ABE0_2 a00[3];
-};
-struct Object_140A3AD60
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
 };
 struct Object_140A3AD60_2
 {
     long long _unk0x00[2];
 };
-struct Object_140A3AD60_1
-{
-    Object_140A3AD60_2 a00[3];
-};
-struct Object_140A3AEE0
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-};
 struct Object_140A3AEE0_2
 {
     long long _unk0x00[2];
-};
-struct Object_140A3AEE0_1
-{
-    Object_140A3AEE0_2 a00[3];
-};
-struct Object_140A3B180
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
 };
 struct Object_140A3B210
 {
@@ -526,17 +328,7 @@ struct Object_140A3B210_2
 {
     unsigned short n00;                 // 0x00
 };
-struct Object_140A3BA50
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-};
 struct Object_140A3BA50_1
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-};
-struct Object_140A3BA50_2
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
@@ -545,29 +337,28 @@ struct Object_140A3BA50_2
 extern int g_0000000149E9203C;   // 0x0000000149E9203C
 
 
-
 static unsigned short sTestCross(void* pArg1, int nArg2, int nArg3, int nArg4);
 static void sub_0000000140A385A0(void* pArg1, int nArg2, int nArg3, int nArg4);
 static int sub_0000000140A38620(void* pArg1, int nArg2, int nArg3, int nArg4);
 static void sub_0000000140A391A0(ROOM* room, int x, int y, unsigned int mask);
-static void sub_0000000140A392D0(Object_140A392D0* pArg1, void* pArg2, int nArg3, int nArg4);
-static void sub_0000000140A394F0(Object_140A394F0* pArg1, void* pArg2, int nArg3, int nArg4);
-static void sub_0000000140A39710(Object_140A39710* pArg1, void* pArg2, int nArg3, int nArg4);
-static void sub_0000000140A39920(Object_140A39920* ptCol, int nArg2, int nArg3, int nArg4);
-static void sub_0000000140A39AA0(Object_140A39AA0_2* pArg1, Object_140A39AA0_1* pArg2, Object_140A39AA0* pArg3, int nArg4, int nArg5);
+static void sub_0000000140A392D0(Object_140A37ED0* pArg1, void* pArg2, int nArg3, int nArg4);
+static void sub_0000000140A394F0(Object_140A37ED0* pArg1, void* pArg2, int nArg3, int nArg4);
+static void sub_0000000140A39710(Object_140A37ED0* pArg1, void* pArg2, int nArg3, int nArg4);
+static void sub_0000000140A39920(Object_140A37ED0* ptCol, int nArg2, int nArg3, int nArg4);
+static void sub_0000000140A39AA0(Object_140A39AA0_2* pArg1, Object_140A37C60* pArg2, Object_140A39AA0* pArg3, int nArg4, int nArg5);
 static unsigned short COLLISION_GetNearbyMaskedCell(ROOM* pArg1, int nArg2, int nArg3, int nArg4);
 static void Set_2ACB80(ROOM* pArg1, int nArg2, int nArg3, int nArg4);
 static void sub_0000000140A3A040(void* pArg1, int nArg2, int nArg3, int nArg4);
 static int sub_0000000140A3A160(Object_140A3A160* pArg1, Object_140A3A160_1* ptRect, int nArg3);
-static void sub_0000000140A3A3D0(Object_140A3A3D0* pArg1, Object_140A3A3D0_1* ptRect, int nArg3);
+static void sub_0000000140A3A3D0(Object_140A3A3D0* pArg1, Object_140A3A160_1* ptRect, int nArg3);
 void sub_0000000140A3A630(Object_140A3A630* pArg1, Object_140A3A630_1* ptRect, int nArg3);
-static int sub_0000000140A3A880(ROOM* hRoom, Object_140A3A880* ptRect, Object_140A3A880_2* pArg3);
-static unsigned short sub_0000000140A3ABE0(void* pArg1, Object_140A3ABE0* pArg2, int nArg3);
-int sub_0000000140A3AD60(void* pArg1, Object_140A3AD60* pArg2, int nArg3);
-static void sub_0000000140A3AEE0(void* pArg1, Object_140A3AEE0* pArg2, int nArg3);
-static void sub_0000000140A3B180(Object_140A3B180* pArg1, int nArg2, int nArg3, int nArg4, int nArg5);
+static int sub_0000000140A3A880(ROOM* hRoom, Object_140A35690* ptRect, Object_140A3A880_2* pArg3);
+static unsigned short sub_0000000140A3ABE0(void* pArg1, Object_140A35690* pArg2, int nArg3);
+int sub_0000000140A3AD60(void* pArg1, Object_140A35690* pArg2, int nArg3);
+static void sub_0000000140A3AEE0(void* pArg1, Object_140A35690* pArg2, int nArg3);
+static void sub_0000000140A3B180(Object_140A35690* pArg1, int nArg2, int nArg3, int nArg4, int nArg5);
 static int sub_0000000140A3B210(void* pArg1, int nArg2, int nArg3, int nArg4);
-static ROOM* sub_0000000140A3BA50(ROOM* pArg1, Object_140A3BA50* ptSpawnPoint, Object_140A3BA50_2* pArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8, int nArg9);
+static ROOM* sub_0000000140A3BA50(ROOM* pArg1, D2CoordStrc* ptSpawnPoint, D2CoordStrc* pArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8, int nArg9);
 
 
 // 0x0000000140A35560
@@ -606,8 +397,8 @@ void COLLISION_CheckMaskWithSizeXY(ROOM* pArg1, int nArg2, int nArg3, int nArg4,
     else
     {
         Object_140A35690 tLocal1;
-        sub_0000000140A3B180((Object_140A3B180*)(&tLocal1), nArg2, nArg3, nArg4, nArg5);
-        sub_0000000140A3ABE0(pArg1, (Object_140A3ABE0*)(&tLocal1), nArg6);
+        sub_0000000140A3B180((Object_140A35690*)(&tLocal1), nArg2, nArg3, nArg4, nArg5);
+        sub_0000000140A3ABE0(pArg1, (Object_140A35690*)(&tLocal1), nArg6);
     }
 }
 
@@ -828,9 +619,9 @@ void sub_0000000140A360B0(ROOM* pArg1, int nArg2, int nArg3, int nArg4, int nArg
         Set_2ACB80(pArg1, nArg2, nArg3, (int)nArg6);
         return;
     }
-    Object_140A360B0 tLocal1;
-    sub_0000000140A3B180((Object_140A3B180*)(&tLocal1), nArg2, nArg3, nArg4, nArg5);
-    sub_0000000140A3AEE0(pArg1, (Object_140A3AEE0*)(&tLocal1), nArg6);
+    Object_140A35690 tLocal1;
+    sub_0000000140A3B180((Object_140A35690*)(&tLocal1), nArg2, nArg3, nArg4, nArg5);
+    sub_0000000140A3AEE0(pArg1, (Object_140A35690*)(&tLocal1), nArg6);
 }
 
 // 0x0000000140A36170
@@ -910,8 +701,8 @@ void sub_0000000140A36420(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg
         sub_0000000140A3A040(pArg1, nArg2, nArg3, (int)nArg6);
         return;
     }
-    Object_140A36420 tLocal1;
-    sub_0000000140A3B180((Object_140A3B180*)(&tLocal1), nArg2, nArg3, nArg4, nArg5);
+    Object_140A35690 tLocal1;
+    sub_0000000140A3B180((Object_140A35690*)(&tLocal1), nArg2, nArg3, nArg4, nArg5);
     sub_0000000140A3B030(pArg1, &tLocal1, nArg6);
 }
 
@@ -969,11 +760,11 @@ ROOM* COLLISION_FindFreeSpotWithStep(ROOM* pRoom, D2CoordStrc* pCoord, int nSize
 // 0x0000000140A366E0
 void* sub_0000000140A366E0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6)
 {
-    return sub_0000000140A3BA50((ROOM*)pArg1, (Object_140A3BA50*)pArg2, 0, nArg3, nArg4, nArg4, nArg5, nArg6, 1);
+    return sub_0000000140A3BA50((ROOM*)pArg1, (D2CoordStrc*)pArg2, 0, nArg3, nArg4, nArg4, nArg5, nArg6, 1);
 }
 
 // 0x0000000140A36750
-void sub_0000000140A36750(ROOM* pArg1, Object_140A36750_1* pArg2, int nArg3, int nArg4, ROOM** pArg5)
+void sub_0000000140A36750(ROOM* pArg1, D2CoordStrc* pArg2, int nArg3, int nArg4, ROOM** pArg5)
 {
     Object_140A36750 tLocal1;
     memcpy(&tLocal1, (const void*)pArg2, 8);
@@ -984,21 +775,21 @@ void sub_0000000140A36750(ROOM* pArg1, Object_140A36750_1* pArg2, int nArg3, int
         for (int nLocal4 = -nLocal3; nLocal4 < nLocal3; nLocal4 += 2)
         {
             ROOM* pLocal5 = pArg1;
-            pArg2->n04 = tLocal1.n04 + nLocal4;
-            if (pArg2->n04 < tLocal2.n04 || pArg2->n04 >= tLocal2.n04 + tLocal2.n0C)
-                pLocal5 = COLLISION_GetRoomBySubTileCoordinates(pArg1, pArg2->n00, pArg2->n04);
+            pArg2->nY = tLocal1.n04 + nLocal4;
+            if (pArg2->nY < tLocal2.n04 || pArg2->nY >= tLocal2.n04 + tLocal2.n0C)
+                pLocal5 = COLLISION_GetRoomBySubTileCoordinates(pArg1, pArg2->nX, pArg2->nY);
             if (!pLocal5)
                 continue;
             for (int nLocal6 = -nLocal3; nLocal6 < nLocal3; nLocal6 += 2)
             {
                 ROOM* pLocal7 = pLocal5;
                 DUNGEON_GetRoomCoordinates(pLocal7, &tLocal2);
-                pArg2->n00 = tLocal1.n00 + nLocal6;
-                if (pArg2->n00 < tLocal2.n00 || pArg2->n00 >= tLocal2.n00 + tLocal2.n08)
-                    pLocal7 = COLLISION_GetRoomBySubTileCoordinates(pLocal5, pArg2->n00, pArg2->n04);
+                pArg2->nX = tLocal1.n00 + nLocal6;
+                if (pArg2->nX < tLocal2.n00 || pArg2->nX >= tLocal2.n00 + tLocal2.n08)
+                    pLocal7 = COLLISION_GetRoomBySubTileCoordinates(pLocal5, pArg2->nX, pArg2->nY);
                 if (!pLocal7)
                     continue;
-                if (!((unsigned short(*)(ROOM*, int, int, int, int, int))COLLISION_CheckMaskWithSizeXY)(pLocal7, pArg2->n00, pArg2->n04, nArg3 + 2, nArg3 + 2, nArg4))
+                if (!((unsigned short(*)(ROOM*, int, int, int, int, int))COLLISION_CheckMaskWithSizeXY)(pLocal7, pArg2->nX, pArg2->nY, nArg3 + 2, nArg3 + 2, nArg4))
                 {
                     *pArg5 = pLocal7;
                     return;
@@ -1018,11 +809,11 @@ ROOM* COLLISION_FindFreeSpot(ROOM* pRoom, D2CoordStrc* pCoord, int nSize, int nM
 // 0x0000000140A36A30
 void* sub_0000000140A36A30(void* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7)
 {
-    return sub_0000000140A3BA50((ROOM*)pArg1, (Object_140A3BA50*)pArg2, (Object_140A3BA50_2*)pArg3, nArg4, nArg5, nArg6, nArg7, 50, 1);
+    return sub_0000000140A3BA50((ROOM*)pArg1, (D2CoordStrc*)pArg2, (D2CoordStrc*)pArg3, nArg4, nArg5, nArg6, nArg7, 50, 1);
 }
 
 // 0x0000000140A36AA0
-int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_1* pArg3, int nArg4)
+int sub_0000000140A36AA0(ROOM* pArg1, Object_1409D8330* pArg2, Object_1409D8330_1* pArg3, int nArg4)
 {
     int nLocal1 = pArg2->n00;
     int nLocal2 = pArg2->n04;
@@ -1070,9 +861,9 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
     {
         if (!nLocal6)
         {
-            Object_140A36AA0_3* pLocal13 = (Object_140A36AA0_3*)sub_000000014090D900(pArg1);
+            Object_140A37ED0* pLocal13 = (Object_140A37ED0*)sub_000000014090D900(pArg1);
             int nLocal14 = pLocal13->n08;
-            Object_140A36AA0_4* pLocal15 = (Object_140A36AA0_4*)((short*)((short*)pLocal13->p20 + ((nLocal2 - ry1) * nLocal14)) + (nLocal1 - rx1));
+            Object_140A36AA0_4* pLocal15 = (Object_140A36AA0_4*)((short*)((short*)pLocal13->pwMap + ((nLocal2 - ry1) * nLocal14)) + (nLocal1 - rx1));
             if (pLocal15->n00 & nArg4)
             {
                 goto L_A37C2B;
@@ -1103,7 +894,7 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
             }
 #line 2131 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
             BC_ASSERT_TEXT(nLocal2 >= ry1 && nLocal1 >= rx1 && nLocal2 < ry2 && nLocal1 < rx2, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
-            Object_140A36AA0_5* pLocal19 = (Object_140A36AA0_5*)sub_000000014090D900(pArg1);
+            Object_140A37ED0* pLocal19 = (Object_140A37ED0*)sub_000000014090D900(pArg1);
             int nLocal20 = pLocal19->n08;
             Object_140A36AA0_6* pLocal21 = (Object_140A36AA0_6*)((short*)((short*)pLocal19->pwMap + ((nLocal2 - ry1) * nLocal20)) + (nLocal1 - rx1));
             int nLocal22 = pArg1->tCoords.nSizeGameX * nLocal8;
@@ -1169,7 +960,7 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
                 }
 #line 2193 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
                 BC_ASSERT_TEXT(nLocal2 >= ry1 && nLocal1 >= rx1 && nLocal2 < ry2 && nLocal1 < rx2, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
-                Object_140A36AA0_7* pLocal27 = (Object_140A36AA0_7*)sub_000000014090D900(pArg1);
+                Object_140A37ED0* pLocal27 = (Object_140A37ED0*)sub_000000014090D900(pArg1);
                 int nLocal28 = pLocal27->n08;
                 Object_140A36AA0_8* pLocal29 = (Object_140A36AA0_8*)((short*)((short*)pLocal27->pwMap + ((nLocal2 - ry1) * nLocal28)) + (nLocal1 - rx1));
                 void* pLocal30 = (short*)pLocal29 + (nLocal5 * nLocal7);
@@ -1240,7 +1031,7 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
                     {
                         goto L_A37C2B;
                     }
-                    Object_140A36AA0_9* pLocal36 = (Object_140A36AA0_9*)sub_000000014090D900(pArg1);
+                    Object_140A37ED0* pLocal36 = (Object_140A37ED0*)sub_000000014090D900(pArg1);
                     int nLocal37 = pLocal36->n08;
                     Object_140A36AA0_10* pLocal38 = (Object_140A36AA0_10*)((short*)((short*)pLocal36->pwMap + ((nLocal2 - ry1) * nLocal37)) + (nLocal1 - rx1));
                     int nLocal39 = pArg1->tCoords.nSizeGameX * nLocal8;
@@ -1319,7 +1110,7 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
                     {
                         goto L_A37C2B;
                     }
-                    Object_140A36AA0_11* pLocal45 = (Object_140A36AA0_11*)sub_000000014090D900(pArg1);
+                    Object_140A37ED0* pLocal45 = (Object_140A37ED0*)sub_000000014090D900(pArg1);
                     int nLocal46 = pLocal45->n08;
                     Object_140A36AA0_12* pLocal47 = (Object_140A36AA0_12*)((short*)((short*)pLocal45->pwMap + ((nLocal2 - ry1) * nLocal46)) + (nLocal1 - rx1));
                     int nLocal48 = pArg1->tCoords.nSizeGameX * nLocal8;
@@ -1390,11 +1181,11 @@ void sub_0000000140A37C60(void* hRoomCenter)
     int nLocal3 = tLocal1.n0C;
     void* pLocal4 = (void*)((long long)nLocal2 * 2 + ((long long)nLocal3 << 2) + 48);
     void* pLocal5 = sub_0000000141A00380();
-    Object_140A37C60_2* pLocal6 = (Object_140A37C60_2*)sub_0000000140A3DB40(pLocal5, pLocal4);
+    Object_140A37ED0* pLocal6 = (Object_140A37ED0*)sub_0000000140A3DB40(pLocal5, pLocal4);
     sub_00000001403361E0(pLocal6, pLocal4);
-    *(Object_140A37C60_1*)pLocal6 = *(Object_140A37C60_1*)(&tLocal1);
-    sub_000000014090D950((Object_14090D950*)hRoomCenter, pLocal6);
-    pLocal6->p20 = &pLocal6->n30;
+    *(Object_140A37C60*)pLocal6 = *(Object_140A37C60*)(&tLocal1);
+    sub_000000014090D950((ROOM*)hRoomCenter, pLocal6);
+    pLocal6->pwMap = &pLocal6->n30;
     int nLocal8;
     void* pLocal7;
     RoomGetClientRooms((Object_14090BA80*)hRoomCenter, &pLocal7, &nLocal8);
@@ -1404,11 +1195,11 @@ void sub_0000000140A37C60(void* hRoomCenter)
         void* pLocal10 = sub_000000014090D900((void*)((long long*)pLocal7)[nLocal9]);
         int nLocal12;
         void* pLocal11 = DungeonGetRoomFloorTiles((Object_14090B890*)((long long*)pLocal7)[nLocal9], &nLocal12);
-        sub_0000000140A39AA0((Object_140A39AA0_2*)pLocal6, (Object_140A39AA0_1*)pLocal10, (Object_140A39AA0*)pLocal11, nLocal12, 0);
+        sub_0000000140A39AA0((Object_140A39AA0_2*)pLocal6, (Object_140A37C60*)pLocal10, (Object_140A39AA0*)pLocal11, nLocal12, 0);
         pLocal11 = DUNGEON_GetWallTilesFromRoom((Object_14090B810*)((long long*)pLocal7)[nLocal9], &nLocal12);
-        sub_0000000140A39AA0((Object_140A39AA0_2*)pLocal6, (Object_140A39AA0_1*)pLocal10, (Object_140A39AA0*)pLocal11, nLocal12, 0);
-        pLocal11 = sub_000000014090B940((Object_14090B940*)((long long*)pLocal7)[nLocal9], &nLocal12);
-        sub_0000000140A39AA0((Object_140A39AA0_2*)pLocal6, (Object_140A39AA0_1*)pLocal10, (Object_140A39AA0*)pLocal11, nLocal12, 0);
+        sub_0000000140A39AA0((Object_140A39AA0_2*)pLocal6, (Object_140A37C60*)pLocal10, (Object_140A39AA0*)pLocal11, nLocal12, 0);
+        pLocal11 = sub_000000014090B940((ROOM*)((long long*)pLocal7)[nLocal9], &nLocal12);
+        sub_0000000140A39AA0((Object_140A39AA0_2*)pLocal6, (Object_140A37C60*)pLocal10, (Object_140A39AA0*)pLocal11, nLocal12, 0);
     }
     pLocal6->n28 = (int)((long long)nLocal2 << 1);
     g_0000000149E9203C += pLocal6->n28;
@@ -1518,9 +1309,9 @@ static unsigned short sTestCross(void* pArg1, int nArg2, int nArg3, int nArg4)
 // 0x0000000140A385A0
 static void sub_0000000140A385A0(void* pArg1, int nArg2, int nArg3, int nArg4)
 {
-    Object_140A385A0 tLocal1;
-    sub_0000000140A3B180((Object_140A3B180*)(&tLocal1), nArg2, nArg3, 3, 3);
-    sub_0000000140A3ABE0(pArg1, (Object_140A3ABE0*)(&tLocal1), nArg4);
+    Object_140A35690 tLocal1;
+    sub_0000000140A3B180((Object_140A35690*)(&tLocal1), nArg2, nArg3, 3, 3);
+    sub_0000000140A3ABE0(pArg1, (Object_140A35690*)(&tLocal1), nArg4);
 }
 
 // 0x0000000140A38620
@@ -1625,7 +1416,7 @@ static int sub_0000000140A38620(void* pArg1, int nArg2, int nArg3, int nArg4)
 static void sub_0000000140A391A0(ROOM*room,int x,int y,unsigned mask){Set_2ACB80(room,x-1,y,(int)mask);Set_2ACB80(room,x,y,(int)mask);Set_2ACB80(room,x+1,y,(int)mask);Set_2ACB80(room,x,y-1,(int)mask);Set_2ACB80(room,x,y+1,(int)mask);}
 
 // 0x0000000140A392D0
-static void sub_0000000140A392D0(Object_140A392D0* ptCol, void* pArg2, int nArg3, int nArg4)
+static void sub_0000000140A392D0(Object_140A37ED0* ptCol, void* pArg2, int nArg3, int nArg4)
 {
 #line 108 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
     BC_ASSERT(ptCol && ptCol->pwMap);
@@ -1659,7 +1450,7 @@ static void sub_0000000140A392D0(Object_140A392D0* ptCol, void* pArg2, int nArg3
 }
 
 // 0x0000000140A394F0
-static void sub_0000000140A394F0(Object_140A394F0* ptCol, void* pArg2, int nArg3, int nArg4)
+static void sub_0000000140A394F0(Object_140A37ED0* ptCol, void* pArg2, int nArg3, int nArg4)
 {
 #line 148 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
     BC_ASSERT(ptCol && ptCol->pwMap);
@@ -1693,7 +1484,7 @@ static void sub_0000000140A394F0(Object_140A394F0* ptCol, void* pArg2, int nArg3
 }
 
 // 0x0000000140A39710
-static void sub_0000000140A39710(Object_140A39710* ptCol, void* pArg2, int nArg3, int nArg4)
+static void sub_0000000140A39710(Object_140A37ED0* ptCol, void* pArg2, int nArg3, int nArg4)
 {
 #line 188 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
     BC_ASSERT(ptCol && ptCol->pwMap);
@@ -1727,11 +1518,11 @@ static void sub_0000000140A39710(Object_140A39710* ptCol, void* pArg2, int nArg3
 }
 
 // 0x0000000140A39920
-static void sub_0000000140A39920(Object_140A39920* ptCol, int nArg2, int nArg3, int nArg4)
+static void sub_0000000140A39920(Object_140A37ED0* ptCol, int nArg2, int nArg3, int nArg4)
 {
 #line 228 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
     BC_ASSERT(ptCol && ptCol->pwMap);
-    if (!ptCol || !ptCol->pwMap)
+    if (!ptCol || !((short *)ptCol->pwMap))
         return;
     int nLocal1 = ptCol->n08;
     int nLocal2 = nArg3 > 0 ? nArg3 : 0;
@@ -1741,7 +1532,7 @@ static void sub_0000000140A39920(Object_140A39920* ptCol, int nArg2, int nArg3, 
     int nLocal6 = nLocal2 * nLocal1;
     for (int nLocal7 = nLocal2; nLocal7 < nLocal3; ++nLocal7)
     {
-        unsigned short* pLocal8 = (unsigned short*)(&ptCol->pwMap[nLocal6]);
+        unsigned short* pLocal8 = (unsigned short*)(&((short *)ptCol->pwMap)[nLocal6]);
         for (int nLocal9 = nLocal4; nLocal9 < nLocal5; ++nLocal9)
         {
             pLocal8[nLocal9] |= nArg4;
@@ -1751,7 +1542,7 @@ static void sub_0000000140A39920(Object_140A39920* ptCol, int nArg2, int nArg3, 
 }
 
 // 0x0000000140A39AA0
-static void sub_0000000140A39AA0(Object_140A39AA0_2* pArg1, Object_140A39AA0_1* pArg2, Object_140A39AA0* pArg3, int nArg4, int nArg5)
+static void sub_0000000140A39AA0(Object_140A39AA0_2* pArg1, Object_140A37C60* pArg2, Object_140A39AA0* pArg3, int nArg4, int nArg5)
 {
     for (int nLocal1 = 0; nLocal1 < nArg4; ++nLocal1)
     {
@@ -1764,9 +1555,9 @@ static void sub_0000000140A39AA0(Object_140A39AA0_2* pArg1, Object_140A39AA0_1* 
             int nLocal5 = nLocal3 - pArg1->n00;
             int nLocal6 = nLocal4 - pArg1->n04;
             if (nArg5 != 0)
-                sub_0000000140A39710((Object_140A39710*)pArg1, pLocal2->p20, nLocal5, nLocal6);
+                sub_0000000140A39710((Object_140A37ED0*)pArg1, pLocal2->p20, nLocal5, nLocal6);
             else
-                sub_0000000140A392D0((Object_140A392D0*)pArg1, pLocal2->p20, nLocal5, nLocal6);
+                sub_0000000140A392D0((Object_140A37ED0*)pArg1, pLocal2->p20, nLocal5, nLocal6);
             int nLocal7 = 0;
             if (pLocal2->n18 & 2)
                 nLocal7 |= 16;
@@ -1775,7 +1566,7 @@ static void sub_0000000140A39AA0(Object_140A39AA0_2* pArg1, Object_140A39AA0_1* 
             if (pLocal2->n18 & 0x80)
                 nLocal7 |= 4;
             if (nLocal7 != 0)
-                sub_0000000140A39920((Object_140A39920*)pArg1, nLocal5, nLocal6, nLocal7);
+                sub_0000000140A39920((Object_140A37ED0*)pArg1, nLocal5, nLocal6, nLocal7);
         }
     }
 }
@@ -1805,9 +1596,9 @@ void sub_0000000140A39C40(ROOM* hRoom, Object_140A39C40_1* pArg2, void* pArg3)
         return;
     int nLocal3 = nLocal1 - ptCol->n00;
     int nLocal4 = nLocal2 - ptCol->n04;
-    sub_0000000140A394F0((Object_140A394F0*)ptCol, pArg2->p20, nLocal3, nLocal4);
+    sub_0000000140A394F0((Object_140A37ED0*)ptCol, pArg2->p20, nLocal3, nLocal4);
     if (pArg3)
-        sub_0000000140A392D0((Object_140A392D0*)ptCol, pArg3, nLocal3, nLocal4);
+        sub_0000000140A392D0((Object_140A37ED0*)ptCol, pArg3, nLocal3, nLocal4);
 }
 
 // 0x0000000140A39E00
@@ -1910,7 +1701,7 @@ static int sub_0000000140A3A160(Object_140A3A160* ptCol, Object_140A3A160_1* ptR
 }
 
 // 0x0000000140A3A3D0
-static void sub_0000000140A3A3D0(Object_140A3A3D0* ptCol, Object_140A3A3D0_1* ptRect, int nArg3)
+static void sub_0000000140A3A3D0(Object_140A3A3D0* ptCol, Object_140A3A160_1* ptRect, int nArg3)
 {
 #line 607 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
     BC_ASSERT(ptCol && ptCol->pwMap);
@@ -1977,7 +1768,7 @@ void sub_0000000140A3A630(Object_140A3A630* ptCol, Object_140A3A630_1* ptRect, i
 }
 
 // 0x0000000140A3A880
-static int sub_0000000140A3A880(ROOM* hRoom, Object_140A3A880* ptRect, Object_140A3A880_2* pArg3)
+static int sub_0000000140A3A880(ROOM* hRoom, Object_140A35690* ptRect, Object_140A3A880_2* pArg3)
 {
 #line 679 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
     BC_ASSERT(ptRect->top <= ptRect->bottom);
@@ -2019,9 +1810,9 @@ static int sub_0000000140A3A880(ROOM* hRoom, Object_140A3A880* ptRect, Object_14
 }
 
 // 0x0000000140A3ABE0
-static unsigned short sub_0000000140A3ABE0(void* pArg1, Object_140A3ABE0* pArg2, int nArg3)
+static unsigned short sub_0000000140A3ABE0(void* pArg1, Object_140A35690* pArg2, int nArg3)
 {
-    pArg1 = COLLISION_GetRoomBySubTileCoordinates((ROOM*)pArg1, pArg2->n00, pArg2->n04);
+    pArg1 = COLLISION_GetRoomBySubTileCoordinates((ROOM*)pArg1, pArg2->left, pArg2->top);
     if (!pArg1)
     {
         return 39;
@@ -2033,8 +1824,8 @@ static unsigned short sub_0000000140A3ABE0(void* pArg1, Object_140A3ABE0* pArg2,
     {
         return 39;
     }
-    Object_140A3ABE0_1 tLocal3;
-    int nLocal2 = sub_0000000140A3A880((ROOM*)pArg1, (Object_140A3A880*)pArg2, (Object_140A3A880_2*)(&tLocal3));
+    Object_140A3A160_1 tLocal3;
+    int nLocal2 = sub_0000000140A3A880((ROOM*)pArg1, pArg2, (Object_140A3A880_2*)(&tLocal3));
     if (nLocal2 <= 0)
     {
         return 39;
@@ -2043,15 +1834,15 @@ static unsigned short sub_0000000140A3ABE0(void* pArg1, Object_140A3ABE0* pArg2,
     int nLocal5 = 1;
     for (; nLocal5 < nLocal2; ++nLocal5)
     {
-        nLocal4 |= sub_0000000140A3ABE0(pArg1, (Object_140A3ABE0*)(&tLocal3.a00[nLocal5]), nArg3);
+        nLocal4 |= sub_0000000140A3ABE0(pArg1, (Object_140A35690*)(&((Object_140A3ABE0_2*)&tLocal3.n00)[nLocal5]), nArg3);
     }
     return (unsigned short)nLocal4;
 }
 
 // 0x0000000140A3AD60
-int sub_0000000140A3AD60(void* pArg1, Object_140A3AD60* pArg2, int nArg3)
+int sub_0000000140A3AD60(void* pArg1, Object_140A35690* pArg2, int nArg3)
 {
-    pArg1 = COLLISION_GetRoomBySubTileCoordinates((ROOM*)pArg1, pArg2->n00, pArg2->n04);
+    pArg1 = COLLISION_GetRoomBySubTileCoordinates((ROOM*)pArg1, pArg2->left, pArg2->top);
     if (!pArg1)
     {
         return 1;
@@ -2063,8 +1854,8 @@ int sub_0000000140A3AD60(void* pArg1, Object_140A3AD60* pArg2, int nArg3)
     {
         return 1;
     }
-    Object_140A3AD60_1 tLocal3;
-    int nLocal2 = sub_0000000140A3A880((ROOM*)pArg1, (Object_140A3A880*)pArg2, (Object_140A3A880_2*)(&tLocal3));
+    Object_140A3A160_1 tLocal3;
+    int nLocal2 = sub_0000000140A3A880((ROOM*)pArg1, pArg2, (Object_140A3A880_2*)(&tLocal3));
     if (nLocal2 <= 0)
     {
         return 1;
@@ -2076,7 +1867,7 @@ int sub_0000000140A3AD60(void* pArg1, Object_140A3AD60* pArg2, int nArg3)
     int nLocal4 = 1;
     for (; nLocal4 < nLocal2; ++nLocal4)
     {
-        if (sub_0000000140A3AD60(pArg1, (Object_140A3AD60*)(&tLocal3.a00[nLocal4]), nArg3))
+        if (sub_0000000140A3AD60(pArg1, (Object_140A35690*)(&((Object_140A3AD60_2*)&tLocal3.n00)[nLocal4]), nArg3))
         {
             return 1;
         }
@@ -2085,9 +1876,9 @@ int sub_0000000140A3AD60(void* pArg1, Object_140A3AD60* pArg2, int nArg3)
 }
 
 // 0x0000000140A3AEE0
-static void sub_0000000140A3AEE0(void* pArg1, Object_140A3AEE0* pArg2, int nArg3)
+static void sub_0000000140A3AEE0(void* pArg1, Object_140A35690* pArg2, int nArg3)
 {
-    pArg1 = COLLISION_GetRoomBySubTileCoordinates((ROOM*)pArg1, pArg2->n00, pArg2->n04);
+    pArg1 = COLLISION_GetRoomBySubTileCoordinates((ROOM*)pArg1, pArg2->left, pArg2->top);
     if (!pArg1)
     {
         return;
@@ -2099,27 +1890,27 @@ static void sub_0000000140A3AEE0(void* pArg1, Object_140A3AEE0* pArg2, int nArg3
     {
         return;
     }
-    Object_140A3AEE0_1 tLocal3;
-    int nLocal2 = sub_0000000140A3A880((ROOM*)pArg1, (Object_140A3A880*)pArg2, (Object_140A3A880_2*)(&tLocal3));
+    Object_140A3A160_1 tLocal3;
+    int nLocal2 = sub_0000000140A3A880((ROOM*)pArg1, pArg2, (Object_140A3A880_2*)(&tLocal3));
     if (nLocal2 <= 0)
     {
         return;
     }
-    sub_0000000140A3A3D0((Object_140A3A3D0*)ptCol, (Object_140A3A3D0_1*)(&tLocal3), nArg3);
+    sub_0000000140A3A3D0((Object_140A3A3D0*)ptCol, (Object_140A3A160_1*)(&tLocal3), nArg3);
     int nLocal4 = 1;
     for (; nLocal4 < nLocal2; ++nLocal4)
     {
-        sub_0000000140A3AEE0(pArg1, (Object_140A3AEE0*)(&tLocal3.a00[nLocal4]), nArg3);
+        sub_0000000140A3AEE0(pArg1, (Object_140A35690*)(&((Object_140A3AEE0_2*)&tLocal3.n00)[nLocal4]), nArg3);
     }
 }
 
 // 0x0000000140A3B180
-static void sub_0000000140A3B180(Object_140A3B180* pArg1, int nArg2, int nArg3, int nArg4, int nArg5)
+static void sub_0000000140A3B180(Object_140A35690* pArg1, int nArg2, int nArg3, int nArg4, int nArg5)
 {
-    pArg1->n00 = nArg2 - (unsigned int)nArg4 / 2;
-    pArg1->n08 = pArg1->n00 + nArg4 - 1;
-    pArg1->n04 = nArg3 - (unsigned int)nArg5 / 2;
-    pArg1->n0C = pArg1->n04 + nArg5 - 1;
+    pArg1->left = nArg2 - (unsigned int)nArg4 / 2;
+    pArg1->right = pArg1->left + nArg4 - 1;
+    pArg1->top = nArg3 - (unsigned int)nArg5 / 2;
+    pArg1->bottom = pArg1->top + nArg5 - 1;
 }
 
 // 0x0000000140A3B210
@@ -2217,7 +2008,7 @@ static int sub_0000000140A3B210(void* pArg1, int nArg2, int nArg3, int nArg4)
 }
 
 // 0x0000000140A3BA50
-static ROOM* sub_0000000140A3BA50(ROOM* pArg1, Object_140A3BA50* ptSpawnPoint, Object_140A3BA50_2* pArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8, int nArg9)
+static ROOM* sub_0000000140A3BA50(ROOM* pArg1, D2CoordStrc* ptSpawnPoint, D2CoordStrc* pArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8, int nArg9)
 {
 #line 1862 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
     BC_ASSERT(ptSpawnPoint);
@@ -2229,10 +2020,10 @@ static ROOM* sub_0000000140A3BA50(ROOM* pArg1, Object_140A3BA50* ptSpawnPoint, O
         hField = (D2FieldStrc*)sub_0000000140B52720();
 #line 1872 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
         BC_ASSERT(hField);
-        sub_0000000140B52830(hField, pArg3->n00, pArg3->n04);
+        sub_0000000140B52830(hField, pArg3->nX, pArg3->nY);
     }
-    pArg1 = COLLISION_GetRoomBySubTileCoordinates(pArg1, ptSpawnPoint->n00, ptSpawnPoint->n04);
-    if (pArg1 && !(unsigned short)sub_0000000140A355A0(pArg1, ptSpawnPoint->n00, ptSpawnPoint->n04, nArg4, nArg5) && (!pArg3 || !D2Common_11099(hField, pArg1, ptSpawnPoint->n00, ptSpawnPoint->n04, nArg6)))
+    pArg1 = COLLISION_GetRoomBySubTileCoordinates(pArg1, ptSpawnPoint->nX, ptSpawnPoint->nY);
+    if (pArg1 && !(unsigned short)sub_0000000140A355A0(pArg1, ptSpawnPoint->nX, ptSpawnPoint->nY, nArg4, nArg5) && (!pArg3 || !D2Common_11099(hField, pArg1, ptSpawnPoint->nX, ptSpawnPoint->nY, nArg6)))
     {
         if (hField)
             sub_0000000140B527B0(hField);
@@ -2256,8 +2047,8 @@ static ROOM* sub_0000000140A3BA50(ROOM* pArg1, Object_140A3BA50* ptSpawnPoint, O
                     int nLocal7 = sub_000000014041DF40(nLocal6 - tLocal1.n00) + sub_000000014041DF40(nLocal4 - tLocal1.n04);
                     if (nLocal2 == -1 || nLocal7 < nLocal2)
                     {
-                        ptSpawnPoint->n00 = nLocal6;
-                        ptSpawnPoint->n04 = nLocal4;
+                        ptSpawnPoint->nX = nLocal6;
+                        ptSpawnPoint->nY = nLocal4;
                         nLocal2 = nLocal7;
                     }
                 }
@@ -2276,8 +2067,8 @@ static ROOM* sub_0000000140A3BA50(ROOM* pArg1, Object_140A3BA50* ptSpawnPoint, O
                     int nLocal10 = sub_000000014041DF40(nLocal8 - tLocal1.n00) + sub_000000014041DF40(nLocal9 - tLocal1.n04);
                     if (nLocal2 == -1 || nLocal10 < nLocal2)
                     {
-                        ptSpawnPoint->n00 = nLocal8;
-                        ptSpawnPoint->n04 = nLocal9;
+                        ptSpawnPoint->nX = nLocal8;
+                        ptSpawnPoint->nY = nLocal9;
                         nLocal2 = nLocal10;
                     }
                 }
@@ -2289,9 +2080,9 @@ static ROOM* sub_0000000140A3BA50(ROOM* pArg1, Object_140A3BA50* ptSpawnPoint, O
     if (hField)
         sub_0000000140B527B0(hField);
     if (nLocal2 != -1)
-        return (ROOM*)(COLLISION_GetRoomBySubTileCoordinates(pArg1, ptSpawnPoint->n00, ptSpawnPoint->n04));
+        return (ROOM*)(COLLISION_GetRoomBySubTileCoordinates(pArg1, ptSpawnPoint->nX, ptSpawnPoint->nY));
     if (nArg7 != 0)
-        return (ROOM*)(COLLISION_GetRoomBySubTileCoordinates(pArg1, ptSpawnPoint->n00, ptSpawnPoint->n04));
+        return (ROOM*)(COLLISION_GetRoomBySubTileCoordinates(pArg1, ptSpawnPoint->nX, ptSpawnPoint->nY));
     else
         return nullptr;
 }

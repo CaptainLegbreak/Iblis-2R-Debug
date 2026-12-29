@@ -383,3 +383,14 @@
 - 632 casts to a class's own base went, 247 placeholder types nobody uses any more too.
 - `X_View` structs in eight files hold a member the class in Widgets.h doesn't have yet. `SkillSelectPanelEntry` was never a widget: an entry of a table that the lump had swallowed.
 - Not proven: the class behind `LevelUpButtonWidget`+0xD60, `OptionsPanel`+0x178 and the widget PartyPanel's sub_0000000143ED9550 takes.
+
+**2026-12-28: D2Common's and D2Game's records are merged** (owner's yes in chat, 21:54 Pacific)
+
+- 3,188 placeholder types, each one file's or one function's view of a record, are 876 merged ones (454 used by several files); another 466 are the record we already knew (`D2GameStrc` 105 of them, then `D2DataTablesStrc`, `D2ClientStrc`, `D2AiCmdStrc`, `DRLG`, `UNIT`, ...).
+  Placeholder types in the two modules: 11,734 before, 8,938 now. What several files use is in `D2Common/Types.h` and `D2Game/Types.h`; a type of one file stays in it.
+- Same record means the code hands the pointer on: parameter to argument, return value to variable, member to member. Two types are kept apart when their members' names, sizes or places disagree. 169 more had to stay private: their function's
+  code needs a local of just that size (stack guard, alignment).
+- Named, because the code says what they are: `D2InventoryGridStrc`, `D2DrlgVertexStrc`, `D2RoomTileStrc`, `D2PartyStrc`. The names are ours or D2MOO's, not Blizzard's.
+- A shared record's member has one type, so some uses need a cast now. 916 casts of a variable to its own type went; in all 25,069 casts to record types, 25,517 before.
+- Asserts print Blizzard's member names, and for four known records ours differ: `UNIT::eType` (ours dwUnitType), `D2EventTimerStrc::hUnit` (pUnit), `D2QuestDataStrc::Id` (nQuestId), `D2ClientStrc::bAct` (n2B8). Six asserts give the text by hand for that.
+- 16 globals and callbacks carry `iblis: differs`: their single source has its own placeholder of the merged record.

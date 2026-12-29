@@ -5,6 +5,7 @@
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "D2Common/PathPrivate.h"
+#include "D2Common/Types.h"
 
 
 struct D2Coord;
@@ -13,7 +14,7 @@ struct D2DynamicPathStrc_in65B80;
 struct D2DynamicPathStrc_in66A10;
 struct D2DynamicPathStrc_in66B70;
 struct D2DynamicPathStrc_in67B00;
-struct D2DynamicPathStrc_in67CD0;
+struct Object_1409E9060;
 struct D2FixedCoord;
 struct D2FixedPointCoords;
 struct D2FixedPointStrc;
@@ -34,7 +35,7 @@ struct Object_1409EDA90;
 struct Object_140A35960;
 struct Object_140A35960_1;
 struct Object_140A651C0_2;
-struct Object_140A65470;
+struct Object_1409AC930;
 struct Object_140A655B0_1;
 struct Object_140A65620_1;
 struct Object_140A65690_1;
@@ -42,14 +43,10 @@ struct Object_140A65700;
 struct Object_140A658C0_1;
 struct Object_140A65B80;
 struct Object_140A65CD0;
-struct Object_140A65CD0_1;
+struct Object_140B08A30;
 struct Object_140A65CD0_2;
 struct Object_140A65CD0_3;
-struct Object_140A65CD0_V;
-struct Object_140A66210;
-struct Object_140A66210_1;
-struct Object_140A66210_2;
-struct Object_140A66210_3;
+struct Object_140AD95B0;
 struct Object_140A66210_4;
 struct Object_140A66420;
 struct Object_140A66420_1;
@@ -63,22 +60,18 @@ struct Object_140A66B70_1;
 struct Object_140A66B70_2;
 struct Object_140A66B70_3;
 struct Object_140A66E60;
-struct Object_140A66E60_1;
 struct Object_140A679E0_1;
 struct Object_140A679E0_2;
 struct Object_140A67C10;
 struct Object_140A67CD0;
 struct Object_140A67CD0_2;
-struct Object_140A67CD0_3;
 struct Object_140A67CD0_4;
 struct Object_140A67CD0_5;
-struct Object_140A67CD0_6;
-struct Object_140A67F60_1;
+struct Object_140AD46A0;
 struct Object_140A684E0;
 struct Object_140A684E0_1;
 struct Object_140AD4390;
 struct Object_140B08390;
-struct Object_140B08390_1;
 struct Room_140263330;
 struct Vec2;
 
@@ -268,30 +261,15 @@ struct D2DynamicPathStrc_in67B00
 };
 #pragma pack(pop)
 #pragma pack(push, 1)
-struct D2DynamicPathStrc_in67CD0
+struct Object_140A66B70_3
 {
-    char _unk0x00[0x20];
-    void* p20;                          // 0x20
-    char _unk0x28[0x34];
-    int n5C;                            // 0x5C
-    char _unk0x60[0x4];
-    int n64;                            // 0x64
-    char _unk0x68[0x26];
-    int n8E;                            // 0x8E
-    int n92;                            // 0x92
-    char _unk0x96[0x196];
-    void* p22C;                         // 0x22C
+    int n00;                                // 0x00
 };
 #pragma pack(pop)
 struct D2FixedCoord
 {
     int nX;                                 // 0x00
     int nY;                                 // 0x04
-};
-struct D2FixedPointCoords
-{
-    unsigned int nX;
-    unsigned int nY;
 };
 struct D2FixedPointStrc
 {
@@ -335,14 +313,6 @@ struct Group_140A684E0_2
     unsigned short nLocal2;
     unsigned short nLocal3;
 };
-struct Object_140A651C0_2
-{
-    int n00;                            // 0x00
-};
-struct Object_140A65470
-{
-    void* _unk0x00[2];
-};
 struct Object_140A655B0_1
 {
     short n00;                              // 0x00
@@ -373,68 +343,15 @@ struct Object_140A65CD0
     unsigned int n00;                   // 0x00
     unsigned int n04;                   // 0x04
 };
-struct Object_140A65CD0_V
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-};
 struct Object_140A65CD0_2
 {
     unsigned short n00;                 // 0x00
     unsigned short n02;                 // 0x02
 };
-#pragma pack(push, 1)
-struct Object_140A65CD0_1
-{
-    unsigned int n00;                   // 0x00
-    unsigned int n04;                   // 0x04
-    char _unk0x08[0x28];
-    int n30;                            // 0x30
-    int n34;                            // 0x34
-    char _unk0x38[0x8];
-    Object_140A65CD0_3* p40;            // 0x40
-    int n48;                            // 0x48
-    char _unk0x4C[0x4];
-    int n50;                            // 0x50
-    char _unk0x54[0x3A];
-    Object_140A65CD0_V t8E;                          // 0x8E
-    Object_140A65CD0_V t96;                          // 0x96
-    char _unk0x9E[0x2];
-    int nA0;                            // 0xA0
-    char _unk0xA4[0x24];
-    Object_140A65CD0_2 aC8[91];
-    float f234;                         // 0x234
-    unsigned char n238;                 // 0x238
-};
-#pragma pack(pop)
 struct Object_140A65CD0_3
 {
     int n00;                            // 0x00
     int n04;                            // 0x04
-};
-struct Object_140A66210
-{
-    unsigned int n00;                   // 0x00
-    unsigned int n04;                   // 0x04
-};
-struct Object_140A66210_1
-{
-    unsigned int n00;                   // 0x00
-    unsigned int n04;                   // 0x04
-};
-struct Object_140A66210_2
-{
-    float f00;                          // 0x00
-    float f04;                          // 0x04
-};
-struct Object_140A66210_3
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-};
-struct Object_140A66210_4
-{
-    int n00;                            // 0x00
 };
 struct Object_140A66420
 {
@@ -508,10 +425,6 @@ struct Object_140A66B70_2
     int n00;                            // 0x00
     int n04;                            // 0x04
 };
-struct Object_140A66B70_3
-{
-    int n00;                            // 0x00
-};
 #pragma pack(push, 1)
 struct Object_140A66E60
 {
@@ -546,10 +459,6 @@ struct Object_140A66E60
     unsigned char n381;                 // 0x381
 };
 #pragma pack(pop)
-struct Object_140A66E60_1
-{
-    int n00;                            // 0x00
-};
 struct Object_140A679E0_1
 {
     int n00;                            // 0x00
@@ -584,10 +493,6 @@ struct Object_140A67CD0_2
 {
     double f00;                         // 0x00
 };
-struct Object_140A67CD0_3
-{
-    float f00;                          // 0x00
-};
 struct Object_140A67CD0_4
 {
     double f00;                         // 0x00
@@ -595,17 +500,6 @@ struct Object_140A67CD0_4
 struct Object_140A67CD0_5
 {
     unsigned int n00;                   // 0x00
-};
-struct Object_140A67CD0_6
-{
-    unsigned short _unk0x00;
-    unsigned char n02;                  // 0x02
-    unsigned char _unk0x03;
-};
-struct Object_140A67F60_1
-{
-    float f00;                          // 0x00
-    float f04;                          // 0x04
 };
 struct Object_140A684E0
 {
@@ -626,15 +520,11 @@ struct Object_140A684E0
     char _unk0x54[0x1C];
     void* p70;                          // 0x70
 };
-struct Object_140A684E0_1
-{
-    unsigned short n00;                 // 0x00
-    unsigned short n02;                 // 0x02
-};
 
 extern unsigned char g_0000000149947545;   // 0x0000000149947545
 extern char g_0000000145CE18F0[];   // 0x0000000145CE18F0
-extern Object_140A65CD0_V g_0000000145CE11B8;   // 0x0000000145CE11B8
+extern D2FixedPointCoords g_0000000145CE11B8;   // 0x0000000145CE11B8
+// iblis: differs one merged record; the single source has its own placeholder of it
 extern unsigned short g_0000000145CE0E74;   // 0x0000000145CE0E74
 extern unsigned short g_0000000145CE0E76;   // 0x0000000145CE0E76
 
@@ -659,7 +549,7 @@ static int sub_0000000140A667B0(D2DynamicPathStrc* ptPath, unsigned int nArg2, u
 static int sub_0000000140A66A10(D2DynamicPathStrc* pArg1, Object_140A66A10* pArg2);
 static int sub_0000000140A66B70(D2DynamicPathStrc* pArg1, void* pArg2, Object_140A66B70_2* pArg3, Object_140A66B70_3* pArg4);
 static int sub_0000000140A66DD0(D2DynamicPathStrc* pArg1, UNIT* pArg2);
-static int sub_0000000140A66E60(Object_140A66E60* pArg1, D2FixedCoord* pArg2, Object_140A66E60_1* pArg3);
+static int sub_0000000140A66E60(Object_140A66E60* pArg1, D2FixedCoord* pArg2, Object_140A66B70_3* pArg3);
 static int sub_0000000140A679E0(D2DynamicPathStrc* pArg1, Object_140A679E0_1* pArg2, unsigned char nArg3);
 static void sub_0000000140A67B00(D2DynamicPathStrc* pArg1);
 static void* sub_0000000140A67C10(Object_140A67C10 tArg1, float fArg2);
@@ -706,11 +596,11 @@ int sub_0000000140A651C0(UNIT* pArg1, float fArg2, unsigned char nArg3)
     }
     int nLocal6;
     void* pLocal5;
-    int nLocal4 = sub_0000000140A66E60((Object_140A66E60*)pLocal1, (D2FixedCoord*)(&pLocal5), (Object_140A66E60_1*)(&nLocal6));
+    int nLocal4 = sub_0000000140A66E60((Object_140A66E60*)pLocal1, (D2FixedCoord*)(&pLocal5), (Object_140A66B70_3*)(&nLocal6));
     sub_0000000140A66650((Object_140A66650*)pLocal1, pLocal5, 0);
     if (pLocal1->n50 != 4 && pLocal1->n30 < pLocal1->n34)
     {
-        sub_0000000140A65CD0((Object_140A65CD0_1*)pLocal1, nArg3, nArg3);
+        sub_0000000140A65CD0((Object_140B08A30*)pLocal1, nArg3, nArg3);
     }
     if (!(pLocal1->n48 & 16) && pArg1->dwUnitType == 1)
     {
@@ -736,7 +626,7 @@ L_A6544D:;
 // 0x0000000140A65470
 void PathStepVisual(UNIT* pArg1, float fArg2, unsigned char nArg3, unsigned char nArg4)
 {
-    Object_140A65470 tLocal1;
+    Object_1409AC930 tLocal1;
     sub_000000014033A3B0(&tLocal1, g_0000000145CE18F0, 1);
     D2DynamicPathStrc* pLocal2 = UnitGetPath(pArg1);
     if (!pLocal2 || !(pLocal2->n48 & 0x20) || pLocal2->n34 <= 0 || pLocal2->nA0 == 0 || pLocal2->n30 >= pLocal2->n34)
@@ -754,7 +644,7 @@ void PathStepVisual(UNIT* pArg1, float fArg2, unsigned char nArg3, unsigned char
     sub_0000000140A679E0(pLocal2, (Object_140A679E0_1*)(&pLocal3), nArg4);
     sub_0000000140A66740((Object_140A66740*)pLocal2, pLocal3, nullptr);
     if (nArg4 && pLocal2->n50 != 4 && pLocal2->n30 < pLocal2->n34)
-        sub_0000000140A65CD0((Object_140A65CD0_1*)pLocal2, nArg3, nArg3);
+        sub_0000000140A65CD0((Object_140B08A30*)pLocal2, nArg3, nArg3);
     sub_000000014033AAB0(&tLocal1);
 }
 
@@ -915,14 +805,14 @@ int sub_0000000140A65B80(UNIT* pArg1, int nArg2)
 }
 
 // 0x0000000140A65CD0
-int sub_0000000140A65CD0(Object_140A65CD0_1* pArg1, int nArg2, int nArg3)
+int sub_0000000140A65CD0(Object_140B08A30* pArg1, int nArg2, int nArg3)
 {
     Object_140A65CD0 tTarget;
-    Object_140A65CD0_V tBase;
-    Object_140A65CD0_V tVelocity;
+    D2FixedPointCoords tBase;
+    D2FixedPointCoords tVelocity;
     int nDirection;
-    tTarget.n00 = (pArg1->aC8[pArg1->n30].n00 << 16) + 0x8000;
-    tTarget.n04 = (pArg1->aC8[pArg1->n30].n02 << 16) + 0x8000;
+    tTarget.n00 = (((Object_140A65CD0_2*)pArg1->aC8)[pArg1->n30].n00 << 16) + 0x8000;
+    tTarget.n04 = (((Object_140A65CD0_2*)pArg1->aC8)[pArg1->n30].n02 << 16) + 0x8000;
     while (tTarget.n00 == pArg1->n00 && tTarget.n04 == pArg1->n04)
     {
         if (pArg1->n30 >= pArg1->n34 - 1)
@@ -934,8 +824,8 @@ int sub_0000000140A65CD0(Object_140A65CD0_1* pArg1, int nArg2, int nArg3)
             return 1;
         }
         ++pArg1->n30;
-        tTarget.n00 = (pArg1->aC8[pArg1->n30].n00 << 16) + 0x8000;
-        tTarget.n04 = (pArg1->aC8[pArg1->n30].n02 << 16) + 0x8000;
+        tTarget.n00 = (((Object_140A65CD0_2*)pArg1->aC8)[pArg1->n30].n00 << 16) + 0x8000;
+        tTarget.n04 = (((Object_140A65CD0_2*)pArg1->aC8)[pArg1->n30].n02 << 16) + 0x8000;
     }
     ((void(*)(void*, void*, void*, void*))sub_0000000140A66210)((void*)(*(long long*)((char*)pArg1 + 0)), (void*)(*(long long*)&tTarget), &tBase, &nDirection);
     pArg1->t8E = tBase;
@@ -943,17 +833,17 @@ int sub_0000000140A65CD0(Object_140A65CD0_1* pArg1, int nArg2, int nArg3)
     {
         nDirection = nDirection + 32 & 63;
     }
-    tVelocity.n00 = tBase.n00 * pArg1->nA0 >> 8;
-    tVelocity.n04 = tBase.n04 * pArg1->nA0 >> 8;
+    tVelocity.nXV = tBase.nXV * pArg1->nA0 >> 8;
+    tVelocity.nYV = tBase.nYV * pArg1->nA0 >> 8;
     pArg1->t96 = tVelocity;
-    if ((sub_000000014041DF40(tVelocity.n00) > sub_000000014041DF40(tVelocity.n04) ? sub_000000014041DF40(tVelocity.n00) : sub_000000014041DF40(tVelocity.n04)) > 0x200000)
+    if ((sub_000000014041DF40(tVelocity.nXV) > sub_000000014041DF40(tVelocity.nYV) ? sub_000000014041DF40(tVelocity.nXV) : sub_000000014041DF40(tVelocity.nYV)) > 0x200000)
     {
-        LogWrite("Path", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 318, "Path Velocity Exceeded (Unit Type %d ; Unit Class %d) - BaseVel:(%d,%d)  PathVel:%d  Dir:%d  Start:(%d,%d)  End:(%d,%d)\n", pArg1->p40->n00, pArg1->p40->n04, tBase.n00, tBase.n04, pArg1->nA0, nDirection, (unsigned short)(pArg1->n00 >> 16), (unsigned short)(pArg1->n04 >> 16), (unsigned short)(tTarget.n00 >> 16), (unsigned short)(tTarget.n04 >> 16));
+        LogWrite("Path", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 318, "Path Velocity Exceeded (Unit Type %d ; Unit Class %d) - BaseVel:(%d,%d)  PathVel:%d  Dir:%d  Start:(%d,%d)  End:(%d,%d)\n", ((Object_140A65CD0_3 *)pArg1->hUnit)->n00, ((Object_140A65CD0_3 *)pArg1->hUnit)->n04, tBase.nXV, tBase.nYV, pArg1->nA0, nDirection, (unsigned short)(pArg1->n00 >> 16), (unsigned short)(pArg1->n04 >> 16), (unsigned short)(tTarget.n00 >> 16), (unsigned short)(tTarget.n04 >> 16));
     }
-    int bSame = (unsigned short)(tTarget.n00 >> 16) == (unsigned short)(pArg1->n00 + tVelocity.n00 >> 16) && (unsigned short)(tTarget.n04 >> 16) == (unsigned short)(pArg1->n04 + tVelocity.n04 >> 16);
+    int bSame = (unsigned short)(tTarget.n00 >> 16) == (unsigned short)(pArg1->n00 + tVelocity.nXV >> 16) && (unsigned short)(tTarget.n04 >> 16) == (unsigned short)(pArg1->n04 + tVelocity.nYV >> 16);
     if (nArg3 || (bSame && nArg2))
     {
-        if (pArg1->n50 == 17)
+        if (pArg1->eType == 17)
         {
             void* pLocal3;
             int nLocal2;
@@ -982,45 +872,45 @@ int PATH_GetDirectionBetweenFixedPoints(D2FixedPointCoords tFrom, D2FixedPointCo
 }
 
 // 0x0000000140A66210
-void sub_0000000140A66210(Object_140A66210 tArg1, Object_140A66210_1 tArg2, Object_140A66210_3* pArg3, Object_140A66210_4* pArg4)
+void sub_0000000140A66210(D2FixedPointCoords tArg1, D2FixedPointCoords tArg2, D2FixedPointCoords* pArg3, Object_140A66210_4* pArg4)
 {
     float fLocal1 = 0.0f;
     float fLocal2 = 0.0f;
-    if (tArg1.n00 > tArg2.n00)
+    if ((*(unsigned int*)&tArg1.nXV) > (*(unsigned int*)&tArg2.nXV))
     {
-        fLocal1 = -1.0f * (float)(tArg1.n00 - tArg2.n00);
+        fLocal1 = -1.0f * (float)((*(unsigned int*)&tArg1.nXV) - (*(unsigned int*)&tArg2.nXV));
     }
     else
     {
-        fLocal1 = (float)(tArg2.n00 - tArg1.n00);
+        fLocal1 = (float)((*(unsigned int*)&tArg2.nXV) - (*(unsigned int*)&tArg1.nXV));
     }
-    if (tArg1.n04 > tArg2.n04)
+    if ((*(unsigned int*)&tArg1.nYV) > (*(unsigned int*)&tArg2.nYV))
     {
-        fLocal2 = -1.0f * (float)(tArg1.n04 - tArg2.n04);
+        fLocal2 = -1.0f * (float)((*(unsigned int*)&tArg1.nYV) - (*(unsigned int*)&tArg2.nYV));
     }
     else
     {
-        fLocal2 = (float)(tArg2.n04 - tArg1.n04);
+        fLocal2 = (float)((*(unsigned int*)&tArg2.nYV) - (*(unsigned int*)&tArg1.nYV));
     }
-    Object_140A66210_2 tLocal3;
+    Object_140AD95B0 tLocal3;
     tLocal3.f00 = fLocal1 / 65536.0f;
     tLocal3.f04 = fLocal2 / 65536.0f;
     if (sub_00000001405349A0(&tLocal3))
     {
         void* pLocal4 = sub_0000000140534B10((Object_140534B10*)(&tLocal3));
         *(long long*)((char*)&tLocal3 + 0) = (long long)pLocal4;
-        pArg3->n00 = (int)(tLocal3.f00 * 4096.0f);
-        pArg3->n04 = (int)(tLocal3.f04 * 4096.0f);
+        pArg3->nXV = (int)(tLocal3.f00 * 4096.0f);
+        pArg3->nYV = (int)(tLocal3.f04 * 4096.0f);
     }
     else
     {
-        pArg3->n00 = 0;
-        pArg3->n04 = 0;
+        pArg3->nXV = 0;
+        pArg3->nYV = 0;
     }
     float fLocal5 = 2.3561945f;
     float fLocal6 = -atan2f(tLocal3.f00, tLocal3.f04);
     float fLocal7 = sub_00000001409F1D60(sub_00000001409F3520(fLocal6 - 2.3561945f), -3.14159274f, 3.14159274f, 0.0f, 64.0f);
-    pArg4->n00 = (unsigned char)((int)roundf(fLocal7) & 63);
+    (*(int*)&pArg4->n00) = (unsigned char)((int)roundf(fLocal7) & 63);
 }
 
 // 0x0000000140A66420
@@ -1227,7 +1117,7 @@ static int sub_0000000140A66DD0(D2DynamicPathStrc* pArg1, UNIT* pArg2)
 }
 
 // 0x0000000140A66E60
-static int sub_0000000140A66E60(Object_140A66E60* pArg1, D2FixedCoord* pArg2, Object_140A66E60_1* pArg3)
+static int sub_0000000140A66E60(Object_140A66E60* pArg1, D2FixedCoord* pArg2, Object_140A66B70_3* pArg3)
 {
     UNIT* pLocal1 = (UNIT*)pArg1->p40;
     pArg1->n68 = 0;
@@ -1266,7 +1156,7 @@ static int sub_0000000140A66E60(Object_140A66E60* pArg1, D2FixedCoord* pArg2, Ob
                 --pArg1->nBC;
             }
         }
-        if (((int(*)(D2DynamicPathStrc*, D2FixedCoord, D2FixedCoord*, Object_140A66B70_3*))sub_0000000140A66B70)((D2DynamicPathStrc*)pArg1, tDelta, pArg2, (Object_140A66B70_3*)pArg3))
+        if (((int(*)(D2DynamicPathStrc*, D2FixedCoord, D2FixedCoord*, Object_140A66B70_3*))sub_0000000140A66B70)((D2DynamicPathStrc*)pArg1, tDelta, pArg2, pArg3))
         {
             if (sub_0000000140A66DD0((D2DynamicPathStrc*)pArg1, pLocal1))
             {
@@ -1433,19 +1323,19 @@ static bool sub_0000000140A67CD0(D2DynamicPathStrc* pArg1)
 {
     float fLocal1 = 0.785398185f;
     Object_140A67CD0 tLocal2;
-    tLocal2.f00 = (float)((D2DynamicPathStrc_in67CD0*)pArg1)->n8E;
-    tLocal2.f04 = (float)((D2DynamicPathStrc_in67CD0*)pArg1)->n92;
+    tLocal2.f00 = (float)((Object_1409E9060*)pArg1)->n8E;
+    tLocal2.f04 = (float)((Object_1409E9060*)pArg1)->n92;
     void* pLocal3 = sub_0000000140534B80((void**)(&tLocal2));
     *(long long*)((char*)&tLocal2 + 0) = (long long)pLocal3;
     Object_140A67CD0_2 tLocal4;
     *(void**)&tLocal4.f00 = ((void*(*)(void*, float))sub_0000000140A67C10)((void*)(*(long long*)((char*)&tLocal2 + 0)), 0.785398185f);
     void* pLocal5 = sub_000000014040E7A0((Object_14040E7A0_1*)(&tLocal4), 1.0f);
     void* pLocal8 = &(((Direction_140A67CD0*)(&pLocal5))->operator /= ((((const float&(*)(const float&, const float&))sub_0000000140547790)(bcAbs(*(float*)&*(int*)((char*)&tLocal4 + 0)), bcAbs(*(float*)&*(int*)((char*)&tLocal4 + 4))))));
-    unsigned int nLocal9 = sub_00000001409E8CC0(((D2DynamicPathStrc_in67CD0*)pArg1));
+    unsigned int nLocal9 = sub_00000001409E8CC0(((Object_1409E9060*)pArg1));
     void* pLocal10 = sub_0000000140B085C0(nLocal9);
     void* pLocal11 = sub_000000014040E800((Object_14040E800_1*)(&pLocal10), (Object_14040E800_2*)(&pLocal8));
     Object_140A67CD0_4 tLocal12;
-    *(void**)&tLocal12.f00 = ((void*(*)(void*, float))sub_0000000140A67C10)(((D2DynamicPathStrc_in67CD0*)pArg1)->p22C, 0.785398185f);
+    *(void**)&tLocal12.f00 = ((void*(*)(void*, float))sub_0000000140A67C10)(((Object_1409E9060*)pArg1)->p22C, 0.785398185f);
     float fLocal13 = 3.0f;
     void* pLocal14 = sub_000000014040E7A0((Object_14040E7A0_1*)(&tLocal12), 1.0f);
     void* pLocal17 = &(((Direction_140A67CD0*)(&pLocal14))->operator /= ((((const float&(*)(const float&, const float&))sub_0000000140547790)(bcAbs(*(float*)&*(int*)((char*)&tLocal12 + 0)), bcAbs(*(float*)&*(int*)((char*)&tLocal12 + 4))))));
@@ -1453,9 +1343,9 @@ static bool sub_0000000140A67CD0(D2DynamicPathStrc* pArg1)
     void* pLocal19 = sub_000000014040E800((Object_14040E800_1*)(&pLocal11), (Object_14040E800_2*)(&pLocal18));
     Object_140A67CD0_5 tLocal20;
     tLocal20.n00 = sub_0000000140B08610(pLocal11);
-    Object_140A67CD0_6 tLocal21;
+    Object_140A35960 tLocal21;
     *(int*)((char*)&tLocal21 + 0) = sub_0000000140B08610(pLocal19);
-    return sub_0000000140A35960(((D2DynamicPathStrc_in67CD0*)pArg1)->p20, *(unsigned short*)((char*)&tLocal20 + 0), *(unsigned short*)((char*)&tLocal20 + 2), (Object_140A35960*)(&tLocal21), (Object_140A35960_1*)(&tLocal21.n02), ((D2DynamicPathStrc_in67CD0*)pArg1)->n5C, ((D2DynamicPathStrc_in67CD0*)pArg1)->n64) ? true : false;
+    return sub_0000000140A35960(((Object_1409E9060*)pArg1)->p20, *(unsigned short*)((char*)&tLocal20 + 0), *(unsigned short*)((char*)&tLocal20 + 2), (Object_140A35960*)(&tLocal21), (Object_140A35960_1*)(&tLocal21.n02), ((Object_1409E9060*)pArg1)->n5C, ((Object_1409E9060*)pArg1)->n64) ? true : false;
 }
 
 // 0x0000000140A67F60
@@ -1500,7 +1390,7 @@ static void sub_0000000140A67F60(D2DynamicPathStrc* pArg1, float fArg2)
                 fLocal6 = cosf(1.57079637f);
                 fLocal7 = cosf(0.785398185f);
             }
-            Object_140A67F60_1 tLocal8;
+            Object_140AD46A0 tLocal8;
             tLocal8.f00 = (float)pArg1->n8E;
             tLocal8.f04 = (float)pArg1->n92;
             void* pLocal9 = sub_0000000140534B80((void**)(&tLocal8));
@@ -1591,7 +1481,7 @@ static int sub_0000000140A684E0(Object_140A684E0* pArg1, int nArg2)
         tGroup2.nLocal2 = (unsigned short)(pArg1->n00 >> 16);
         tGroup2.nLocal3 = (unsigned short)(pArg1->n04 >> 16);
             Object_140A684E0_1 tLocal4;
-        sub_0000000140B08390((Object_140B08390_1*)(&tLocal4), (Object_140B08390*)pArg1);
+        sub_0000000140B08390((Object_140A684E0_1*)(&tLocal4), (Object_140B08390*)pArg1);
         switch (UnitGetType((UNIT*)pArg1->p70))
         {
         case 0:

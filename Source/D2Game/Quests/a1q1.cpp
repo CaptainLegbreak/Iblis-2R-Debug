@@ -7,15 +7,16 @@
 #include "D2R/Game.h"
 #include "D2R/Records.h"
 #include "D2Game/QuestsPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct D2BitBufferStrc;
-struct Object_140DA09B0;
+struct Object_140DA07C0;
 struct Object_140F14AA0;
 struct Object_140F14AA0_1;
 struct Object_140F14C60;
 struct Object_140F14C60_1;
-struct Object_140F14F10;
+struct Object_140D9F560;
 struct Object_140F14F10_1;
 struct Object_140F15310;
 struct Object_140F15310_1;
@@ -53,17 +54,6 @@ struct Object_140F14C60_1
     short n28;                              // 0x28
     char _unk0x2A[0x6];
     unsigned short n30;                     // 0x30
-};
-struct Object_140F14F10
-{
-    char _unk0x00[0x8];
-    void* p08;                              // 0x08
-    char _unk0x10[0x1];
-    unsigned char n11;                      // 0x11
-    char _unk0x12[0x2];
-    unsigned char n14;                      // 0x14
-    char _unk0x15[0x2DB];
-    int n2F0;                               // 0x2F0
 };
 struct Object_140F14F10_1
 {
@@ -124,7 +114,7 @@ void QUESTS_UnitIterate(D2QuestDataStrc* pArg1, int nArg2, UNIT* pArg3, int (*pf
 void sub_0000000140F14AA0(D2QuestDataStrc* pArg1, Object_140F14AA0* pArg2);
 static int sub_0000000140F14B60(D2GameStrc* pArg1, void* pArg2, void* pArg3);
 void ACT1Q1_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140F14C60_1* pArg2);
-void ACT1Q1_Callback00_NpcActivate(Object_140F14F10* pArg1, Object_140F14F10_1* pArg2);
+void ACT1Q1_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140F14F10_1* pArg2);
 static int ACT1Q1_UnitIterate_SetCompletionFlag(void* pArg1, void* pArg2, void* pArg3);
 static int ACT1Q1_UnitIterate_AttachCompletionSound(D2GameStrc* ptGame, UNIT* hUnit, void* pData);
 static int ACT1Q1_UnitIterate_SetPrimaryGoalDoneForPartyMembers(void* pArg1, void* pArg2, void* pArg3);
@@ -237,9 +227,9 @@ void ACT1Q1_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140F14C60_1*
 }
 
 // 0x0000000140F14F10
-void ACT1Q1_Callback00_NpcActivate(Object_140F14F10* pArg1, Object_140F14F10_1* pArg2)
+void ACT1Q1_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140F14F10_1* pArg2)
 {
-    Object_140F14F10* pLocal1 = pArg1;
+    Object_140D9F560* pLocal1 = pArg1;
     void* pLocal2 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pLocal1->p08, pArg2->p18);
     int nLocal3 = sub_00000001409A5180(pLocal2, pLocal1->n2F0, 0);
     int nLocal4 = sub_00000001409A5180(pLocal2, pLocal1->n2F0, 13);
@@ -373,7 +363,7 @@ void ACT1Q1_Callback08_MonsterKilled(D2QuestDataStrc* pArg1, Object_140F15410_1*
         ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q1.cpp", 469);
         ((void**)&pLocal1->apfnCallbacks)[8] = nullptr;
         sub_0000000140DA0740(pArg2->p00, pLocal1->nQuestFlag, 13);
-        sub_0000000140DA09B0(pArg2->p00, (Object_140DA09B0*)(&pLocal2->n00), pLocal1->nQuestFlag, 0);
+        sub_0000000140DA09B0(pArg2->p00, (Object_140DA07C0*)(&pLocal2->n00), pLocal1->nQuestFlag, 0);
         ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pArg2->p00, 0, pArg2->p10, (int(*)(D2GameStrc*,UNIT*,void*))ACT1Q1_UnitIterate_SetPrimaryGoalDoneForPartyMembers);
         ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pArg2->p00, 0, pArg2->p10, (int(*)(D2GameStrc*,UNIT*,void*))ACT1Q1_UnitIterate_SetCompletionFlag);
         ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pArg2->p00, 0, pArg2->p10, (int(*)(D2GameStrc*,UNIT*,void*))ACT1Q1_UnitIterate_AttachCompletionSound);

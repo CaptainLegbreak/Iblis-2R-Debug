@@ -12,6 +12,8 @@
 #include "D2Game/Damage.h"
 #include "intrin.h"
 #include "D2Game/MonsterPrivate.h"
+#include "D2Game/Types.h"
+#include "D2Common/Types.h"
 
 
 struct D2AiParamStrc;
@@ -26,39 +28,32 @@ struct Game;
 struct GameCreateInfo;
 struct IAllocator;
 struct Local;
-struct Object_140914810;
+struct D2StatListStrc;
 struct Object_1409E8EF0;
 struct Object_1409E97E0;
 struct Object_140A3EBC0;
 struct Object_140ADBD30;
 struct Object_140C16DB0;
-struct Object_140C16F40;
-struct Object_140C16F40_1;
+struct D2MonsterModeEvent;
 struct Object_140C173C0;
 struct Object_140C17420;
-struct Object_140C174A0;
 struct Object_140C17510;
 struct Object_140C17510_1;
 struct Object_140C17510_2;
 struct Object_140C17510_3;
 struct Object_140C17800;
 struct Object_140C17800_1;
-struct Object_140C17800_2;
+struct D2GameStrc;
 struct Object_140C17FA0;
-struct Object_140C180E0;
 struct Object_140C180E0_1;
 struct Object_140C180E0_2;
 struct Object_140C180E0_3;
 struct Object_140C18170;
-struct Object_140C18190;
 struct Object_140C18400_1;
 struct Object_140C190E0;
-struct Object_140C191D0;
-struct Object_140C191D0_1;
+struct Object_140CADE90;
 struct Object_140C191D0_2;
 struct Object_140C191D0_3;
-struct Object_140C19500;
-struct Object_140C19960;
 struct Object_140C1A570;
 struct Object_140C1A890;
 struct Object_140C1AB20;
@@ -75,10 +70,8 @@ struct Object_140C1B820_2;
 struct Object_140C1B820_3;
 struct Object_140C1B820_4;
 struct Object_140C1BB60;
-struct Object_140C1BBF0;
-struct Object_140C1BD20;
 struct Object_140C1D510;
-struct Object_140C1D510_1;
+struct Object_140A04810_1;
 struct Object_140C1F9A0;
 struct Object_140C9B2D0;
 struct Object_140E7FC10;
@@ -161,44 +154,24 @@ struct Object_140C16DB0
     char _unk0x22[0x7];
     unsigned char n29;                  // 0x29
 };
-struct Object_140C16F40
+struct Object_140C17420
 {
-    int n00;                                // 0x00
-    char _unk0x04[0x4];
-    UNIT* p08;                              // 0x08
-    void* p10;                              // 0x10
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    char _unk0x20[0x1];
-    unsigned char n21;                      // 0x21
-    char _unk0x22[0x2];
+    unsigned char n00;                      // 0x00
+    unsigned char n01;                      // 0x01
+    void* p08;                              // 0x08
+    int n10;                                // 0x10
+    int n14;                                // 0x14
+    char _unk0x18[0x8];
+    int n20;                                // 0x20
     int n24;                                // 0x24
     unsigned char n28;                      // 0x28
 };
-struct Object_140C16F40_1
-{
-    Fn_140C16F40 pfnStart;                  // 0x00
-    char _unk0x08[0x10];
-    int n18;                                // 0x18
-};
 struct Object_140C173C0
 {
-    char _unk0x00[0x18];
-    int n18;                            // 0x18
-};
-struct Object_140C17420
-{
-    char _unk0x00[0x20];
-    int n20;                            // 0x20
-    int n24;                            // 0x24
-    unsigned char n28;                  // 0x28
-};
-struct Object_140C174A0
-{
-    char _unk0x00[0x20];
-    int n20;                            // 0x20
-    int n24;                            // 0x24
-    unsigned char n28;                  // 0x28
+    void* pfnStart;                         // 0x00
+    void* pfnDo;                            // 0x08
+    void* p10;                              // 0x10
+    int n18;                                // 0x18
 };
 struct Object_140C17510
 {
@@ -219,37 +192,12 @@ struct Object_140C17510_3
 {
     unsigned char n00;                  // 0x00
 };
-struct Object_140C17800
-{
-    int _unk0x00[3];
-};
-struct Object_140C17800_1
-{
-    unsigned char n00;                  // 0x00
-    unsigned char _unk0x01;
-    unsigned short _unk0x02;
-    int _unk0x04;
-    void* _unk0x08[1];
-    unsigned char n10;                  // 0x10
-};
-struct Object_140C17800_2
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
-};
 struct Object_140C17FA0
 {
     void* _unk0x00[1];
     void* p08;                              // 0x08
     void* p10;                              // 0x10
     void* _unk0x18[4];
-};
-struct Object_140C180E0
-{
-    char _unk0x00[0x20];
-    int n20;                            // 0x20
-    int n24;                            // 0x24
-    unsigned char n28;                  // 0x28
 };
 struct Object_140C180E0_1
 {
@@ -268,15 +216,6 @@ struct Object_140C18170
     char _unk0x00[0x1C];
     unsigned char n1C;                      // 0x1C
 };
-struct Object_140C18190
-{
-    unsigned char n00;                      // 0x00
-    unsigned char n01;                      // 0x01
-    char _unk0x02[0x6];
-    void* p08;                              // 0x08
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-};
 struct Object_140C18400_1
 {
     char _unk0x00[0x56B8];
@@ -287,17 +226,6 @@ struct Object_140C190E0
     int n00;                                // 0x00
     int n04;                                // 0x04
     int n08;                                // 0x08
-};
-struct Object_140C191D0
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
-};
-struct Object_140C191D0_1
-{
-    char _unk0x00[0x4];
-    int n04;                            // 0x04
-    char _unk0x08[0x8];
 };
 struct Object_140C191D0_2
 {
@@ -311,17 +239,6 @@ struct Object_140C191D0_2
 struct Object_140C191D0_3
 {
     void* _unk0x00[2];
-};
-struct Object_140C19500
-{
-    char _unk0x00[0x8];
-    void* p08;                              // 0x08
-};
-struct Object_140C19960
-{
-    void* _unk0x00[2];
-    void* p10;                          // 0x10
-    void* _unk0x18[3];
 };
 struct Object_140C1A570
 {
@@ -405,24 +322,10 @@ struct Object_140C1BB60
     UNIT* p08;                              // 0x08
     void* _unk0x10[4];
 };
-struct Object_140C1BBF0
-{
-    char _unk0x00[0x8];
-    Fn_140C1BBF0 pfnDo;                     // 0x08
-};
-struct Object_140C1BD20
-{
-    char _unk0x00[0x10];
-    Fn_140C1BD20 p10;                       // 0x10
-};
 struct Object_140C1D510
 {
     char _unk0x00[0x8];
     void* p08;                          // 0x08
-};
-struct Object_140C1D510_1
-{
-    Object_140C1D510* p00;              // 0x00
 };
 
 extern char g_0000000145D1BBC0[];   // 0x0000000145D1BBC0
@@ -437,8 +340,8 @@ extern Object_140C1B820_4 g_0000000145D1B1E0[];   // 0x0000000145D1B1E0
 extern int g_0000000149E9F2F8;   // 0x0000000149E9F2F8
 
 
-static void sub_0000000140C180E0(Object_140C180E0* pArg1, Object_140C180E0_1* pArg2, Object_140C180E0_2* pArg3, Object_140C180E0_3* pArg4);
-static int MONSTERMODE_ComputePath(UNIT* pArg1, int nArg2, Object_140C18190* pArg3, unsigned char nArg4);
+static void sub_0000000140C180E0(Object_140C17420* pArg1, Object_140C180E0_1* pArg2, Object_140C180E0_2* pArg3, Object_140C180E0_3* pArg4);
+static int MONSTERMODE_ComputePath(UNIT* pArg1, int nArg2, Object_140C17420* pArg3, unsigned char nArg4);
 static void MONSTERMODE_SetVelocityPercent(UNIT* pArg1, D2AiParamStrc* pArg2);
 static void MONSTERMODE_UpdateModePath(Object_140C18400_1* pArg1, UNIT* pArg2, D2AiParamStrc* pArg3, int nArg4, int nArg5, unsigned char nArg6);
 static int MONSTERMODE_IsActionFrame(UNIT* hUnit);
@@ -447,7 +350,7 @@ static void* MONSTERMODE_DropTreasure(D2GameStrc* ptGame, UNIT* hUnit, int nArg3
 static void MONSTERMODE_SetAiStateForMode(void* pUnit, int nMode);
 void MONSTERMODE_ApplyStatRegen(D2GameStrc* ptGame, UNIT* hUnit, int nArg3, int nArg4);
 static int MONSTERMODE_IsModeEventEnabled(UNIT* pArg1, int nArg2);
-static void MONSTERMODE_FireMissileVolley(Object_140C191D0* pArg1, void* pArg2, int nArg3);
+static void MONSTERMODE_FireMissileVolley(D2GameStrc* pArg1, void* pArg2, int nArg3);
 static void sub_0000000140C19500(UNIT* pArg1, int nArg2);
 static void sub_0000000140C195B0(UNIT* pArg1, int nArg2);
 static void sub_0000000140C19640(D2GameStrc* pArg1, UNIT* pArg2);
@@ -509,15 +412,15 @@ void MONSTERMODE_GetModeChangeInfo(UNIT* hMonster, int eMode, Object_140C16DB0* 
 }
 
 // 0x0000000140C16F40
-int D2GAME_ModeChange(Object_140C18400_1* pArg1, Object_140C16F40* pArg2, int nArg3)
+int D2GAME_ModeChange(Object_140C18400_1* pArg1, D2MonsterModeEvent* pArg2, int nArg3)
 {
-    UNIT* hMonster = pArg2->p08;
+    UNIT* hMonster = pArg2->pUnit;
 #line 2063 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     BC_ASSERT(UnitGetType(hMonster) == UNIT_MONSTER);
     if (UnitGetType(hMonster) != 1)
         return 0;
     D2DynamicPathStrc* pLocal1 = UnitGetPath(hMonster);
-    int nLocal2 = pArg2->n00;
+    int nLocal2 = pArg2->nMode;
     if (StatsGetState(hMonster, 54))
     {
         SUNIT_EndStun(hMonster, 0);
@@ -532,17 +435,17 @@ int D2GAME_ModeChange(Object_140C18400_1* pArg1, Object_140C16F40* pArg2, int nA
     D2AiParamStrc* pLocal4 = nullptr;
     if (nLocal2 != 3)
     {
-        if (pArg2->p10)
-            PATH_SetPathTarget(pLocal1, pArg2->p10);
+        if (((void *)pArg2->pOwner))
+            PATH_SetPathTarget(pLocal1, pArg2->pOwner);
         else
-            PATH_SetTargetPos(pLocal1, pArg2->n18, pArg2->n1C);
+            PATH_SetTargetPos(pLocal1, pArg2->nX, pArg2->nY);
         sub_00000001409EA170(pLocal1, 20);
         pLocal4 = MONSTER_GetAiParam(hMonster);
-        MONSTERMODE_UpdateModePath(pArg1, hMonster, pLocal4, pArg2->n21, pArg2->n24, pArg2->n28);
+        MONSTERMODE_UpdateModePath(pArg1, hMonster, pLocal4, pArg2->nPathType, pArg2->n24, pArg2->n28);
         MONSTERMODE_UpdateModeAttackStats(hMonster, nLocal2);
         MONSTERUNIQUE_ExecuteUModModeStartCallbacks((D2GameStrc*)pArg1, hMonster);
     }
-    Object_140C16F40_1* cptModeEntry = (Object_140C16F40_1*)MONSTERMODE_GetCallbackTableRecord(hMonster, nLocal2);
+    Object_140C173C0* cptModeEntry = (Object_140C173C0*)MONSTERMODE_GetCallbackTableRecord(hMonster, nLocal2);
 #line 2109 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     BC_ASSERT(cptModeEntry);
     if (!cptModeEntry)
@@ -552,12 +455,12 @@ int D2GAME_ModeChange(Object_140C18400_1* pArg1, Object_140C16F40* pArg2, int nA
     }
 #line 2115 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     BC_ASSERT(cptModeEntry->pfnStart);
-    if (!cptModeEntry->pfnStart)
+    if (!((Fn_140C16F40)cptModeEntry->pfnStart))
     {
         MONSTERMODE_StartNeutralUnlessDead(pArg1, hMonster, nLocal2);
         return 0;
     }
-    int nLocal5 = cptModeEntry->pfnStart(pArg1, pArg2);
+    int nLocal5 = ((Fn_140C16F40)cptModeEntry->pfnStart)(pArg1, pArg2);
     if (nLocal5 == 0)
     {
         UNITS_SetUsedSkill(hMonster, nullptr, -1);
@@ -575,7 +478,7 @@ int D2GAME_ModeChange(Object_140C18400_1* pArg1, Object_140C16F40* pArg2, int nA
     if (nArg3 != 0 && nLocal2 == nLocal3)
         UNITS_SetUsedSkill(hMonster, nullptr, -1);
     D2GAME_DeletePlayerPerFrameEvents((D2GameStrc*)pArg1, hMonster);
-    cptModeEntry = (Object_140C16F40_1*)MONSTERMODE_GetCallbackTableRecord(hMonster, nLocal3);
+    cptModeEntry = (Object_140C173C0*)MONSTERMODE_GetCallbackTableRecord(hMonster, nLocal3);
 #line 2159 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     BC_ASSERT(cptModeEntry);
     if (!cptModeEntry)
@@ -635,7 +538,7 @@ void MONSTERMODE_SetVelocityParams(void* pArg1, int nArg2, int nArg3, unsigned c
 void sub_0000000140C174A0(void* pArg1)
 {
     void* pLocal1 = MONSTER_GetAiParam((UNIT*)pArg1);
-    Object_140C174A0* pLocal2 = (Object_140C174A0*)pLocal1;
+    Object_140C17420* pLocal2 = (Object_140C17420*)pLocal1;
     pLocal2->n20 = 0;
     pLocal2->n24 = 0;
     pLocal2->n28 = 0;
@@ -709,7 +612,7 @@ void sub_0000000140C17570(D2GameStrc* pArg1, void* pArg2, int eEvent, int nArg4,
 }
 
 // 0x0000000140C17800
-int sub_0000000140C17800(Object_140C17800_2* pArg1, void* hUnit, int nArg3)
+int sub_0000000140C17800(D2GameStrc* pArg1, void* hUnit, int nArg3)
 {
 #line 850 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     BC_ASSERT(hUnit);
@@ -725,20 +628,20 @@ int sub_0000000140C17800(Object_140C17800_2* pArg1, void* hUnit, int nArg3)
     Object_140C17800_1 tLocal2;
     *(Object_140C17800*)(&tLocal2) = *(Object_140C17800*)((void*(*)(void*, void*, void*))sub_0000000140C99B60)(&tLocal2.n10, pArg1, hUnit);
     unsigned char nLocal3 = tLocal2.n00;
-    D2DifficultyLevelsTxt* pLocal4 = (D2DifficultyLevelsTxt*)DATATBLS_GetDifficultyLevelsTxtRecord(pArg1->n106, nLocal3);
+    D2DifficultyLevelsTxt* pLocal4 = (D2DifficultyLevelsTxt*)DATATBLS_GetDifficultyLevelsTxtRecord(pArg1->gameVersion, nLocal3);
     int nLocal5 = pLocal4->MonsterSkillBonus + 1;
     if (sub_00000001409F5900(hUnit))
     {
         nLocal5 = StatsGetCurrentStat((UNIT*)hUnit, 12, 0);
     }
-    UNIT* pLocal6 = (UNIT*)SKILLS_CreateMissileAtOffset((D2GameStrc*)pArg1, nLocal1, (UNIT*)hUnit, 0, nLocal5, GetUnitCastId((UNIT*)hUnit), 0, 0, 0, 0, 1);
+    UNIT* pLocal6 = (UNIT*)SKILLS_CreateMissileAtOffset(pArg1, nLocal1, (UNIT*)hUnit, 0, nLocal5, GetUnitCastId((UNIT*)hUnit), 0, 0, 0, 0, 1);
     if (pLocal6)
     {
         if (nLocal1 != 238 && nLocal1 != 239 && nLocal1 != 406)
         {
             pLocal6->n1B4 = 1;
         }
-        MONSTERMODE_FireMissileVolley((Object_140C191D0*)pArg1, hUnit, nLocal1);
+        MONSTERMODE_FireMissileVolley(pArg1, hUnit, nLocal1);
     }
     return 1;
 }
@@ -866,7 +769,7 @@ void* sub_0000000140C18070(void* pArg1)
 }
 
 // 0x0000000140C180E0
-static void sub_0000000140C180E0(Object_140C180E0* pArg1, Object_140C180E0_1* pArg2, Object_140C180E0_2* pArg3, Object_140C180E0_3* pArg4)
+static void sub_0000000140C180E0(Object_140C17420* pArg1, Object_140C180E0_1* pArg2, Object_140C180E0_2* pArg3, Object_140C180E0_3* pArg4)
 {
     if (pArg1->n20)
     {
@@ -892,7 +795,7 @@ void* sub_0000000140C18170(Object_140C18170* pArg1)
 }
 
 // 0x0000000140C18190
-static int MONSTERMODE_ComputePath(UNIT* pArg1, int nArg2, Object_140C18190* pArg3, unsigned char nArg4)
+static int MONSTERMODE_ComputePath(UNIT* pArg1, int nArg2, Object_140C17420* pArg3, unsigned char nArg4)
 {
     D2DynamicPathStrc* pLocal1 = UnitGetPath(pArg1);
     PATH_SetNewDistance(pLocal1, nArg4);
@@ -952,7 +855,7 @@ static void MONSTERMODE_SetVelocityPercent(UNIT* pArg1, D2AiParamStrc* pArg2)
 // 0x0000000140C18400
 static void MONSTERMODE_UpdateModePath(Object_140C18400_1* pArg1, UNIT* pArg2, D2AiParamStrc* pArg3, int nArg4, int nArg5, unsigned char nArg6)
 {
-    sub_0000000140C180E0((Object_140C180E0*)pArg3, (Object_140C180E0_1*)(&nArg4), (Object_140C180E0_2*)(&nArg5), (Object_140C180E0_3*)(&nArg6));
+    sub_0000000140C180E0((Object_140C17420*)pArg3, (Object_140C180E0_1*)(&nArg4), (Object_140C180E0_2*)(&nArg5), (Object_140C180E0_3*)(&nArg6));
     D2DynamicPathStrc* pLocal1 = UnitGetPath(pArg2);
     int nLocal2 = -1;
     if (nArg4 == 100)
@@ -967,7 +870,7 @@ static void MONSTERMODE_UpdateModePath(Object_140C18400_1* pArg1, UNIT* pArg2, D
             nArg6 = 5;
         if (nArg4 == 101)
             nArg4 = 13;
-        nArg4 = MONSTERMODE_ComputePath(pArg2, nArg4, (Object_140C18190*)pArg3, nArg6);
+        nArg4 = MONSTERMODE_ComputePath(pArg2, nArg4, (Object_140C17420*)pArg3, nArg6);
         if (nArg4 != 1 && PATH_GetTargetUnit(pLocal1))
             nLocal2 = 10;
     }
@@ -1140,7 +1043,7 @@ void MONSTERMODE_ApplyStatRegen(D2GameStrc* ptGame, UNIT* hUnit, int nArg3, int 
         UNIT* hKiller = nullptr;
         if (hStatList)
         {
-            hKiller = (UNIT*)SUNIT_GetServerUnit(ptGame, sub_0000000140914810((D2StatListStrc*)((Object_140914810*)hStatList)), sub_0000000140914850((D2StatListStrc*)hStatList));
+            hKiller = (UNIT*)SUNIT_GetServerUnit(ptGame, sub_0000000140914810((D2StatListStrc*)((D2StatListStrc*)hStatList)), sub_0000000140914850((D2StatListStrc*)hStatList));
         }
         if (StatsGetState(hUnit, 54))
         {
@@ -1180,14 +1083,14 @@ static int MONSTERMODE_IsModeEventEnabled(UNIT* pArg1, int nArg2)
 }
 
 // 0x0000000140C191D0
-static void MONSTERMODE_FireMissileVolley(Object_140C191D0* pArg1, void* pArg2, int nArg3)
+static void MONSTERMODE_FireMissileVolley(D2GameStrc* pArg1, void* pArg2, int nArg3)
 {
     int nLocal1 = sub_00000001403A8EA0((UNIT*)pArg2);
-    unsigned char nLocal2 = pArg1->n106;
+    unsigned char nLocal2 = pArg1->gameVersion;
     if (sub_00000001403A8E10(nLocal2, nLocal1) == 63)
     {
         void* pLocal3 = UnitGetPath((UNIT*)pArg2);
-        void* pLocal4 = SUNIT_GetTargetUnit((D2GameStrc*)pArg1, (UNIT*)pArg2);
+        void* pLocal4 = SUNIT_GetTargetUnit(pArg1, (UNIT*)pArg2);
         int nLocal5;
         int nLocal6;
         if (!pLocal4)
@@ -1203,13 +1106,13 @@ static void MONSTERMODE_FireMissileVolley(Object_140C191D0* pArg1, void* pArg2, 
         int nLocal7 = 5;
         int nLocal8 = 5;
         PATH_SetPathTarget(pLocal3, 0);
-        Object_140C191D0_1 tLocal10;
+        Object_140CADE90 tLocal10;
         void* pLocal9 = &tLocal10;
         sub_0000000140A3EBC0((D2SeedStrc*)((Object_140A3EBC0*)pLocal9));
         sub_0000000140A3EC10((D2SeedStrc*)pLocal9, 0x53454953);
         tLocal10.n04 = UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp", 825);
         int nLocal11 = (short)UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp", 828);
-        unsigned char nLocal12 = pArg1->n106;
+        unsigned char nLocal12 = pArg1->gameVersion;
         D2MonStatsTxt* pLocal13 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal12, nLocal11));
         Object_140C191D0_3 tLocal14;
         Object_140C191D0_2 tLocal15;
@@ -1227,7 +1130,7 @@ static void MONSTERMODE_FireMissileVolley(Object_140C191D0* pArg1, void* pArg2, 
                 nLocal8 = -nLocal8;
             }
             PATH_SetTargetPos((Object_1409E8EF0*)pLocal3, nLocal5 + nLocal7, nLocal6 + nLocal8);
-            SKILLS_CreateMissileAtOffset((D2GameStrc*)pArg1, nArg3, (UNIT*)pArg2, 0, 1, GetUnitCastId((UNIT*)pArg2), 0, 0, 0, 0, 0);
+            SKILLS_CreateMissileAtOffset(pArg1, nArg3, (UNIT*)pArg2, 0, 1, GetUnitCastId((UNIT*)pArg2), 0, 0, 0, 0, 0);
         }
         PATH_SetPathTarget(pLocal3, pLocal4);
     }
@@ -1236,8 +1139,8 @@ static void MONSTERMODE_FireMissileVolley(Object_140C191D0* pArg1, void* pArg2, 
 // 0x0000000140C19500
 static void sub_0000000140C19500(UNIT* pArg1, int nArg2)
 {
-    Object_140C19500* pLocal1 = (Object_140C19500*)MONSTERMODE_GetCallbackTableRecord(pArg1, nArg2);
-    if (pLocal1->p08 == (void*)((int(*)(void*, void*, int, int))MONSTERMODE_UpdateAttackOrSkill))
+    Object_140C173C0* pLocal1 = (Object_140C173C0*)MONSTERMODE_GetCallbackTableRecord(pArg1, nArg2);
+    if (pLocal1->pfnDo == (void*)((int(*)(void*, void*, int, int))MONSTERMODE_UpdateAttackOrSkill))
     {
         D2SkillStrc* pLocal2 = UNITS_GetUsedSkill(pArg1);
         D2SkillsTxt* pLocal3 = pLocal2 ? (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pLocal2) : nullptr;
@@ -1313,17 +1216,17 @@ static void sub_0000000140C19640(D2GameStrc* pArg1, UNIT* pArg2)
     D2MonsterModeEvent tLocal5;
     MONSTERMODE_GetModeChangeInfo(pArg2, 1, (Object_140C16DB0*)(&tLocal5));
     tLocal5.pOwner = SUNIT_GetTargetUnit(pArg1, pArg2);
-    D2GAME_ModeChange((Object_140C18400_1*)pArg1, (Object_140C16F40*)(&tLocal5), 1);
+    D2GAME_ModeChange((Object_140C18400_1*)pArg1, (D2MonsterModeEvent*)(&tLocal5), 1);
 }
 
 // 0x0000000140C19960
 void sub_0000000140C19960(void* pArg1, void* pArg2)
 {
     sub_0000000140C19500((UNIT*)pArg2, UnitGetMode((UNIT const*)pArg2));
-    Object_140C19960 tLocal1;
+    D2MonsterModeEvent tLocal1;
     MONSTERMODE_GetModeChangeInfo((UNIT*)pArg2, 8, (Object_140C16DB0*)(&tLocal1));
-    tLocal1.p10 = SUNIT_GetTargetUnit((D2GameStrc*)pArg1, (UNIT*)pArg2);
-    D2GAME_ModeChange((Object_140C18400_1*)pArg1, (Object_140C16F40*)(&tLocal1), 1);
+    (*(void **)&tLocal1.pOwner) = SUNIT_GetTargetUnit((D2GameStrc*)pArg1, (UNIT*)pArg2);
+    D2GAME_ModeChange((Object_140C18400_1*)pArg1, (D2MonsterModeEvent*)(&tLocal1), 1);
     sub_0000000140C17570((D2GameStrc*)pArg1, pArg2, 2, 0, 0, 0);
 }
 
@@ -1723,7 +1626,7 @@ static int MONSTERMODE_UpdateAttackOrSkill(D2GameStrc* pArg1, UNIT* pArg2, int n
             int nLocal7 = GetUnitCastId(pArg2);
             int nLocal8 = GameGetNextCastId(pArg1);
             UnitSetCastId(pArg2, nLocal8);
-            if (!sub_0000000140C17800((Object_140C17800_2*)pArg1, pArg2, nLocal6))
+            if (!sub_0000000140C17800(pArg1, pArg2, nLocal6))
             {
                 sub_0000000140C195B0(pArg2, nArg4);
                 MONSTERMODE_AllocateTargetCombat(pArg2, pArg1);
@@ -1791,7 +1694,7 @@ static void sub_0000000140C1B450(Game* pArg1, UNIT* pArg2)
         D2MonsterModeEvent tLocal6;
         MONSTERMODE_GetModeChangeInfo(pArg2, 3, (Object_140C16DB0*)(&tLocal6));
         UnitSetNodeIndex(pArg2, 160);
-        D2GAME_ModeChange((Object_140C18400_1*)((D2GameStrc*)pArg1), (Object_140C16F40*)(&tLocal6), 1);
+        D2GAME_ModeChange((Object_140C18400_1*)((D2GameStrc*)pArg1), (D2MonsterModeEvent*)(&tLocal6), 1);
         return;
     }
     EVENT_SetEvent(pArg1, (UNIT*)((Unit*)pArg2), 2, StatsGetState(pArg2, 21) ? pArg1->n170 + 45 : pArg1->n170 + 15, 0, 0, 0);
@@ -1930,7 +1833,7 @@ void MONSTERMODE_EventModeChange(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     if (g_0000000149E9F2F8 == 1 || g_0000000149E9F2F8 == 2 && StatsGetAlignment(pArg2) != 2)
         return;
     unsigned int nLocal1 = UnitGetMode((UNIT const*)pArg2);
-    Object_140C1BBF0* cptModeEntry = (Object_140C1BBF0*)MONSTERMODE_GetCallbackTableRecord(pArg2, nLocal1);
+    Object_140C173C0* cptModeEntry = (Object_140C173C0*)MONSTERMODE_GetCallbackTableRecord(pArg2, nLocal1);
 #line 2000 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     BC_ASSERT(cptModeEntry);
     if (!cptModeEntry)
@@ -1940,12 +1843,12 @@ void MONSTERMODE_EventModeChange(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     }
 #line 2006 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     BC_ASSERT(cptModeEntry->pfnDo);
-    if (!cptModeEntry->pfnDo)
+    if (!((Fn_140C1BBF0)cptModeEntry->pfnDo))
     {
         MONSTERMODE_StartNeutralUnlessDead(pArg1, pArg2, nLocal1);
         return;
     }
-    cptModeEntry->pfnDo(pArg1, pArg2, nArg3, nArg4);
+    ((Fn_140C1BBF0)cptModeEntry->pfnDo)(pArg1, pArg2, nArg3, nArg4);
 }
 
 // 0x0000000140C1BD20
@@ -1954,7 +1857,7 @@ void MONSTERMODE_EventEndAnimation(void* pArg1, UNIT* pArg2, int nArg3, int nArg
     if (g_0000000149E9F2F8 == 1 || g_0000000149E9F2F8 == 2 && StatsGetAlignment(pArg2) != 2)
         return;
     unsigned int nLocal1 = UnitGetMode((UNIT const*)pArg2);
-    Object_140C1BD20* cptModeEntry = (Object_140C1BD20*)MONSTERMODE_GetCallbackTableRecord(pArg2, nLocal1);
+    Object_140C173C0* cptModeEntry = (Object_140C173C0*)MONSTERMODE_GetCallbackTableRecord(pArg2, nLocal1);
 #line 2035 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     BC_ASSERT(cptModeEntry);
     if (!cptModeEntry)
@@ -1962,14 +1865,14 @@ void MONSTERMODE_EventEndAnimation(void* pArg1, UNIT* pArg2, int nArg3, int nArg
         MONSTERMODE_StartNeutralUnlessDead(pArg1, pArg2, nLocal1);
         return;
     }
-    if (!cptModeEntry->p10)
+    if (!((Fn_140C1BD20)cptModeEntry->p10))
         DebugTrace((char const*)"Invalid monster mode end for monster:%d  mode:%d", UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp", 0x7FC), nLocal1);
-    if (!cptModeEntry->p10)
+    if (!((Fn_140C1BD20)cptModeEntry->p10))
     {
         MONSTERMODE_StartNeutralUnlessDead(pArg1, pArg2, nLocal1);
         return;
     }
-    cptModeEntry->p10(pArg1, pArg2);
+    ((Fn_140C1BD20)cptModeEntry->p10)(pArg1, pArg2);
 }
 
 // 0x0000000140C1BF50
@@ -2011,8 +1914,8 @@ unsigned char sub_0000000140C1BF80(int nArg1, void* pArg2)
 // 0x0000000140C1D510
 void* sub_0000000140C1D510(void* pArg1)
 {
-    Object_140C1D510_1* pLocal1 = (Object_140C1D510_1*)sub_0000000141A00430();
-    void* pLocal3 = operator new(48, ((void* (*)(void*, int, int))pLocal1->p00->p08)(pLocal1, 48, 16));
+    Object_140A04810_1* pLocal1 = (Object_140A04810_1*)sub_0000000141A00430();
+    void* pLocal3 = operator new(48, ((void* (*)(void*, int, int))((Object_140C1D510 *)pLocal1->p00)->p08)(pLocal1, 48, 16));
     __stosb((unsigned char*)pLocal3, 0, 48);
     void* pLocal4 = pLocal3;
     return pLocal4;

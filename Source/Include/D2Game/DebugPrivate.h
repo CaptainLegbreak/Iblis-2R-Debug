@@ -1,4 +1,6 @@
 #pragma once
+#include "D2Common/Types.h"
+#include "D2Game/Types.h"
 // What the files of D2Game/Debug share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
@@ -27,25 +29,24 @@ struct Object_140877F30;
 struct Object_14090BC00;
 struct Object_1409E9F30;
 struct Object_140A0D9D0_1;
-struct Object_140B159B0;
+struct Object_140B14680;
 struct Object_140B159B0_3;
-struct Object_140BC54A0_2;
-struct Object_140BC5B00_1;
+struct Object_140BC19B0;
+struct Object_140C11280;
 struct Object_140BC80B0;
 struct Object_140BC8910;
 struct Object_140BC8910_2;
 struct Object_140BC8C10;
 struct Object_140BC8C10_2;
-struct Object_140BC9B00;
 struct Object_140BC9B00_1;
 struct Object_140BC9B00_2;
-struct Object_140C941A0_1;
+struct Object_140C92980;
 struct Object_140DAA7F0_3;
-struct Object_140DAD380;
+struct Object_14091DE30;
 struct Object_140DAD600;
 struct Object_140DAD7F0;
 struct Object_140DADC00;
-struct Object_140DAFB90_Arg3;
+struct Object_140DABE70_2;
 struct Object_14379ECC0;
 struct sub_0000000140914D20_Object;
 struct sub_0000000140914D70_Object;
@@ -64,8 +65,8 @@ void* sub_0000000140BC50B0();   // 0x0000000140BC50B0
 void sub_0000000140BC5100(void* pArg1);   // 0x0000000140BC5100
 void sub_0000000140BC5190(void* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5);   // 0x0000000140BC5190
 void sub_0000000140BC5310(void* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, void* pArg6);   // 0x0000000140BC5310
-void sub_0000000140BC54A0(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7, void* pArg8, Object_140BC54A0_2* pArg9, int nArg10);   // 0x0000000140BC54A0
-void sub_0000000140BC5B00(D2GameStrc* pArg1, void* pArg2, Object_140BC5B00_1* pArg3, int nArg4, int nArg5);   // 0x0000000140BC5B00
+void sub_0000000140BC54A0(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7, void* pArg8, Object_140BC19B0* pArg9, int nArg10);   // 0x0000000140BC54A0
+void sub_0000000140BC5B00(D2GameStrc* pArg1, void* pArg2, Object_140C11280* pArg3, int nArg4, int nArg5);   // 0x0000000140BC5B00
 void sub_0000000140BC5D20(void* pArg1, void* pArg2, void* pArg3, int nArg4, void* pArg5);   // 0x0000000140BC5D20
 void sub_0000000140BC5E70(void* pArg1, void* pArg2);   // 0x0000000140BC5E70
 void sub_0000000140BC5F60(void* pArg1, void* pArg2);   // 0x0000000140BC5F60
@@ -89,12 +90,12 @@ void* sub_0000000140BC8B80(void* pArg1, void* pArg2);   // 0x0000000140BC8B80
 void* sub_0000000140BC8C10(Object_140BC8C10* pArg1, Object_140BC8C10_2* pArg2);   // 0x0000000140BC8C10
 void* sub_0000000140BC9360(D2GameStrc* pArg1, void* pArg2);   // 0x0000000140BC9360
 bool sub_0000000140BC93D0(unsigned short nArg1);   // 0x0000000140BC93D0
-void* sub_0000000140BC9B00(Object_140BC9B00_1* pArg1, Object_140BC9B00_2* pArg2, Object_140BC9B00* pArg3, long long nArg4);   // 0x0000000140BC9B00
+void* sub_0000000140BC9B00(Object_140BC9B00_1* pArg1, Object_140BC9B00_2* pArg2, Object_140BC80B0* pArg3, long long nArg4);   // 0x0000000140BC9B00
 
 // SDebugReader.cpp
 void GAME_SendDebugData(Object_140DAA7F0_3* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5);   // 0x0000000140DAA7F0
 void* sub_0000000140DACFA0(void* pArg1);   // 0x0000000140DACFA0
-void* sub_0000000140DAD380(Object_140DAD380* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x0000000140DAD380
+void* sub_0000000140DAD380(Object_14091DE30* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x0000000140DAD380
 void* sub_0000000140DAD600(Object_140DAD600* pArg1, void* pArg2);   // 0x0000000140DAD600
 int sub_0000000140DAD7F0(Object_140DAD7F0* pArg1);   // 0x0000000140DAD7F0
 bool sub_0000000140DADC00(Object_140DADC00* pArg1, ...);   // 0x0000000140DADC00
@@ -168,7 +169,7 @@ void sub_0000000140B15820(void*, void*, unsigned short, int);   // 0x0000000140B
 void sub_0000000140B15870(void*, void*, int, int);   // 0x0000000140B15870
 void sub_0000000140B15910(void*, void*, float, int);   // 0x0000000140B15910
 void sub_0000000140B15960(void*, void*, void*, int);   // 0x0000000140B15960
-void sub_0000000140B159B0(Object_140B159B0*, unsigned int, void*, Object_140B159B0_3*);   // 0x0000000140B159B0
+void sub_0000000140B159B0(Object_140B14680*, unsigned int, void*, Object_140B159B0_3*);   // 0x0000000140B159B0
 void* sub_0000000140B9AAF0();   // 0x0000000140B9AAF0
 bool sub_0000000140BC5040();   // 0x0000000140BC5040
 void sub_0000000140BC7FD0(void*, void*, sub_0000000140BC9910_Allocator);   // 0x0000000140BC7FD0
@@ -206,7 +207,7 @@ void* ClientGetPlayerName(void*);   // 0x0000000140C831A0
 void* sub_0000000140C94130(void*);   // 0x0000000140C94130
 void* sub_0000000140C94150(void*);   // 0x0000000140C94150
 void* sub_0000000140C94170(void*);   // 0x0000000140C94170
-void* sub_0000000140C941A0(Object_140C941A0_1*);   // 0x0000000140C941A0
+void* sub_0000000140C941A0(Object_140C92980*);   // 0x0000000140C941A0
 D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void* SUNIT_GetNextUnitFromList(UNIT*);   // 0x0000000140C99A20
 UNIT* SUNIT_GetServerUnit(D2GameStrc*, int, int);   // 0x0000000140C99C80
@@ -240,7 +241,7 @@ void* sub_0000000140DAF790(void*);   // 0x0000000140DAF790
 void* sub_0000000140DAFA80(void*);   // 0x0000000140DAFA80
 void* sub_0000000140DAFB00(void*, void*);   // 0x0000000140DAFB00
 void* sub_0000000140DAFB70(void*);   // 0x0000000140DAFB70
-void* sub_0000000140DAFB90(void*, void*, Object_140DAFB90_Arg3);   // 0x0000000140DAFB90
+void* sub_0000000140DAFB90(void*, void*, Object_140DABE70_2);   // 0x0000000140DAFB90
 void* sub_0000000140DAFDA0(void*, void*, void*);   // 0x0000000140DAFDA0
 void* sub_0000000140DAFF10(void*);   // 0x0000000140DAFF10
 void* StrGetStringById(unsigned short);   // 0x0000000140F44550

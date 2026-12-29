@@ -1,4 +1,5 @@
 #pragma once
+#include "D2Common/Types.h"
 // Small functions the optimizer always folds into their callers: Blizzard has them in headers (Debug keeps one copy of each, among the first files
 // that use it). Which headers isn't known, so they stand together here. tools/file_check.py --headers compares every one with Debug.
 #include "bc/assert.h"
@@ -60,12 +61,11 @@ struct Object_14073B010;
 struct Object_14073B010_1;
 struct Object_14073B180_1;
 struct Object_14086F3F0;
-struct Object_14086F3F0_1;
+struct Object_14093B600;
 struct Object_140956B70;
 struct Object_140958C00;
-struct Object_140958C00_1;
+struct Object_14093C620;
 struct Object_1409998F0;
-struct Object_1409998F0_1;
 struct Object_140999AE0;
 struct Object_140999AE0_1;
 struct Object_140999B30;
@@ -79,13 +79,11 @@ struct Object_140A6A120_1;
 struct Object_140A6A180;
 struct Object_140A806F0;
 struct Object_140AC97F0;
-struct Object_140AC97F0_1;
 struct Object_140AC9A30;
 struct Object_140AC9A30_1;
 struct Object_140ADF5A0;
 struct Object_1419D8A20;
 struct Object_1419D8AB0;
-struct Object_1419D9910;
 struct Registry_1409A3300;
 struct Room;
 struct D2Record1412C6E60Strc
@@ -109,11 +107,6 @@ struct Object_140385380
 {
     unsigned char n00;                      // 0x00
     char _unk0x01[0x7];
-    unsigned char n08;                      // 0x08
-};
-struct Object_1403853E0
-{
-    char _unk0x00[0x8];
     unsigned char n08;                      // 0x08
 };
 struct Object_140388C40
@@ -164,11 +157,6 @@ struct Object_1403A6350
 {
     char _unk0x00[0x1];
     unsigned char n01;                      // 0x01
-};
-struct Object_1403B12F0
-{
-    char _unk0x00[0x5C8];
-    unsigned char n5C8;                     // 0x5C8
 };
 struct Object_1403ED400
 {
@@ -346,33 +334,13 @@ struct Object_14086F3F0
 {
     char _unk0x00[0x160];
 };
-struct Object_14086F3F0_1
-{
-    Object_14086F3F0* p00;                  // 0x00
-    void* p08;                              // 0x08
-};
-struct Object_140956B70
-{
-    void* p00;                          // 0x00
-    unsigned long long n08;             // 0x08
-};
 struct Object_140958C00
 {
     char _unk0x00[0x2EC];
 };
-struct Object_140958C00_1
-{
-    Object_140958C00* p00;                  // 0x00
-    void* p08;                              // 0x08
-};
 struct Object_1409998F0
 {
     char _unk0x00[0xC];
-};
-struct Object_1409998F0_1
-{
-    Object_1409998F0* p00;                  // 0x00
-    void* p08;                              // 0x08
 };
 struct Object_140999AE0
 {
@@ -438,11 +406,6 @@ struct Object_140AC97F0
 {
     char _unk0x00[0x150];
 };
-struct Object_140AC97F0_1
-{
-    Object_140AC97F0* p00;                  // 0x00
-    void* p08;                              // 0x08
-};
 struct Object_140AC9A30
 {
     char _unk0x00[0x4C];
@@ -461,16 +424,6 @@ struct Object_1419D8A20
 {
     char _unk0x00[0x20];
     int n20;                                // 0x20
-};
-struct Object_1419D8AB0
-{
-    char _unk0x00[0x18];
-    unsigned char n18;                      // 0x18
-};
-struct Object_1419D9910
-{
-    char _unk0x00[0x18];
-    unsigned char n18;                      // 0x18
 };
 struct sub_000000014033A950_Object
 {
@@ -1053,9 +1006,9 @@ inline void* sub_000000014073B180(Object_14073B180_1* pArg1)
 }
 
 // 0x000000014086F3F0
-inline void* sub_000000014086F3F0(Object_14086F3F0_1* pArg1)
+inline void* sub_000000014086F3F0(Object_14093B600* pArg1)
 {
-    return &pArg1->p00[(long long)pArg1->p08];
+    return &((Object_14086F3F0 *)pArg1->p00)[(long long)pArg1->p08];
 }
 
 // 0x00000001408AC130
@@ -1082,15 +1035,15 @@ inline void sub_0000000140956B70(Object_140956B70* pArg1)
 }
 
 // 0x0000000140958C00
-inline void* sub_0000000140958C00(Object_140958C00_1* pArg1)
+inline void* sub_0000000140958C00(Object_14093C620* pArg1)
 {
     return &pArg1->p00[(long long)pArg1->p08];
 }
 
 // 0x00000001409998F0
-inline void* sub_00000001409998F0(Object_1409998F0_1* pArg1)
+inline void* sub_00000001409998F0(Object_14093B600* pArg1)
 {
-    return &pArg1->p00[(long long)pArg1->p08];
+    return &((Object_1409998F0 *)pArg1->p00)[(long long)pArg1->p08];
 }
 
 // 0x0000000140999AE0
@@ -1151,9 +1104,9 @@ inline unsigned short sub_0000000140A806F0(void* pArg1)
 }
 
 // 0x0000000140AC97F0
-inline void* sub_0000000140AC97F0(Object_140AC97F0_1* pArg1)
+inline void* sub_0000000140AC97F0(Object_14093B600* pArg1)
 {
-    return &pArg1->p00[(long long)pArg1->p08];
+    return &((Object_140AC97F0 *)pArg1->p00)[(long long)pArg1->p08];
 }
 
 // 0x0000000140AC9A30
@@ -1213,9 +1166,9 @@ inline void sub_00000001419D8B70(void* pArg1)
 }
 
 // 0x00000001419D9910
-inline void* sub_00000001419D9910(Object_1419D9910* pArg1)
+inline void* sub_00000001419D9910(Object_1419D8AB0* pArg1)
 {
-    Object_1419D9910* pLocal1 = pArg1;
+    Object_1419D8AB0* pLocal1 = pArg1;
     if (pLocal1)
         return sub_00000001406BAB00(&pLocal1->n18);
     return nullptr;

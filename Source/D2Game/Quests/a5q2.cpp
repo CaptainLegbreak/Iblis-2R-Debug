@@ -7,28 +7,30 @@
 #include "intrin.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/QuestsPrivate.h"
+#include "D2R/Records.h"
+#include "D2Game/Types.h"
 
 
 struct D2QuestDataStrc_a5q2;
 struct Game;
 struct Object_14090BA80;
 struct Object_1409F7650_1;
-struct Object_140C9B880;
+struct D2GameStrc;
 struct Object_140DA07C0;
 struct Object_140E09E80;
 struct Object_140E09E80_1;
 struct Object_140E0AA20_1;
-struct Object_140E0AA20_2;
+struct D2CoordStrc;
 struct Object_140E0AA20_3;
 struct Object_140E0AA20_4;
 struct Object_140E0DB30;
 struct Object_140E0FC80;
 struct Object_140E0FC80_1;
-struct Object_140E0FE20;
+struct D2QuestDataStrc;
 struct Object_140E0FE20_1;
 struct Object_140E0FE20_2;
 struct Object_140E0FE20_3;
-struct Object_140E101D0;
+struct Object_140D9F560;
 struct Object_140E101D0_1;
 struct Object_140E103D0_2;
 struct Object_140E10540;
@@ -127,11 +129,6 @@ struct Object_140E0AA20_1
     unsigned char aF8[22];
     unsigned char a10E[1];
 };
-struct Object_140E0AA20_2
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-};
 struct Object_140E0DB30
 {
     char _unk0x00[0xEC];
@@ -154,24 +151,6 @@ struct Object_140E0FC80_1
     unsigned char n84;                      // 0x84
     char _unk0x85[0x23];
     int nA8;                                // 0xA8
-};
-struct Object_140E0FE20
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
-    char _unk0x10[0x4];
-    unsigned char n14;                  // 0x14
-    char _unk0x15[0x7];
-    unsigned char n1C;                  // 0x1C
-    char _unk0x1D[0x3];
-    unsigned char n20;                  // 0x20
-    char _unk0x21[0x1C7];
-    unsigned char n1E8;                 // 0x1E8
-    char _unk0x1E9[0x87];
-    long long a270[16];
-    int n2F0;                           // 0x2F0
-    char _unk0x2F4[0x14];
-    void* p308;                         // 0x308
 };
 struct Object_140E0FE20_1
 {
@@ -200,17 +179,6 @@ struct Object_140E0FE20_3
     unsigned short n08;                 // 0x08
     short _unk0x0A;
     int _unk0x0C;
-};
-struct Object_140E101D0
-{
-    char _unk0x00[0x8];
-    void* p08;                              // 0x08
-    char _unk0x10[0x1];
-    unsigned char n11;                      // 0x11
-    char _unk0x12[0x2];
-    unsigned char n14;                      // 0x14
-    char _unk0x15[0x2DB];
-    int n2F0;                               // 0x2F0
 };
 struct Object_140E101D0_1
 {
@@ -348,7 +316,7 @@ void QUESTS_UnitIterate(D2QuestDataStrc* pArg1, int nArg2, UNIT* pArg3, int (*pf
 void sub_0000000140E0FC80(D2QuestDataStrc* pArg1, Object_140E0FC80* pArg2);
 static int sub_0000000140E0FD50(D2GameStrc* pArg1, void* pArg2, void* pArg3);
 void ACT5Q2_Callback11_ScrollMessage(void* pArg1, Object_140E0FE20_1* pArg2);
-void ACT5Q2_Callback00_NpcActivate(Object_140E101D0* pArg1, Object_140E101D0_1* pArg2);
+void ACT5Q2_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140E101D0_1* pArg2);
 int sub_0000000140E10540(Object_140E10540* pArg1, Object_140E10540_1* pArg2);
 static int ACT5Q2_UnitIterate_SetCompletionFlag(void* pArg1, void* pArg2, void* pArg3);
 static void ACT5Q2_GetWussieGroupIndex(D2QuestDataStrc* pArg1, void* pArg2);
@@ -440,9 +408,9 @@ void sub_0000000140E0AA20(void* pArg1, void* pArg2, void* pArg3)
             {
                 return;
             }
-            Object_140E0AA20_2 tLocal4;
-            tLocal4.n00 = pLocal2->a88[nLocal3].n04 + 12;
-            tLocal4.n04 = pLocal2->a90[nLocal3].n00;
+            D2CoordStrc tLocal4;
+            tLocal4.nX = pLocal2->a88[nLocal3].n04 + 12;
+            tLocal4.nY = pLocal2->a90[nLocal3].n00;
             void* pLocal5 = UnitGetRoom((UNIT*)pArg3);
             void* pLocal6 = UnitGetRoom((UNIT*)pArg2);
             unsigned char nLocal7 = 0;
@@ -466,7 +434,7 @@ void sub_0000000140E0AA20(void* pArg1, void* pArg2, void* pArg3)
                             }
                             pLocal5 = UnitGetRoom((UNIT*)pLocal11);
                             UNITS_GetCoords((UNIT*)pLocal11, (D2CoordStrc*)((Object_1409F7650_1*)(&tLocal4)));
-                            tLocal4.n00 += 2;
+                            tLocal4.nX += 2;
                             nLocal7 = 1;
                             break;
                         }
@@ -479,22 +447,22 @@ void sub_0000000140E0AA20(void* pArg1, void* pArg2, void* pArg3)
                 return;
             }
             pLocal2->a10E[nLocal3] = 1;
-            void* pLocal12 = COLLISION_GetRoomBySubTileCoordinates((ROOM*)pLocal5, tLocal4.n00, tLocal4.n04);
-            void* pLocal13 = sub_0000000140C98E50(2, 189, tLocal4.n00, tLocal4.n04, (D2GameStrc*)pLocal1->pGame, (UNIT*)pLocal12, 1, 1, 0, 0);
+            void* pLocal12 = COLLISION_GetRoomBySubTileCoordinates((ROOM*)pLocal5, tLocal4.nX, tLocal4.nY);
+            void* pLocal13 = sub_0000000140C98E50(2, 189, tLocal4.nX, tLocal4.nY, (D2GameStrc*)pLocal1->pGame, (UNIT*)pLocal12, 1, 1, 0, 0);
             if (!pLocal13)
             {
-                pLocal13 = sub_0000000140C98E50(2, 189, tLocal4.n00 - 2, tLocal4.n04, (D2GameStrc*)pLocal1->pGame, (UNIT*)pLocal12, 1, 1, 0, 0);
+                pLocal13 = sub_0000000140C98E50(2, 189, tLocal4.nX - 2, tLocal4.nY, (D2GameStrc*)pLocal1->pGame, (UNIT*)pLocal12, 1, 1, 0, 0);
                 if (!pLocal13 && pLocal12)
                 {
                     void* pLocal14 = pLocal12;
                     ((void(*)(void*, void*, void*, int, int, void*, int, int))QUESTS_GetFreePosition)(pArg1, pLocal12, &tLocal4, 2, 0x8000, &pLocal14, 17, 100);
                     if (pLocal14)
                     {
-                        pLocal13 = sub_0000000140C98E50(2, 189, tLocal4.n00, tLocal4.n04, (D2GameStrc*)pLocal1->pGame, (UNIT*)pLocal14, 1, 1, 0, 0);
+                        pLocal13 = sub_0000000140C98E50(2, 189, tLocal4.nX, tLocal4.nY, (D2GameStrc*)pLocal1->pGame, (UNIT*)pLocal14, 1, 1, 0, 0);
                     }
                     else
                     {
-                        pLocal13 = sub_0000000140C98E50(2, 189, tLocal4.n00, tLocal4.n04, (D2GameStrc*)pLocal1->pGame, (UNIT*)pLocal12, 1, 1, 0, 0);
+                        pLocal13 = sub_0000000140C98E50(2, 189, tLocal4.nX, tLocal4.nY, (D2GameStrc*)pLocal1->pGame, (UNIT*)pLocal12, 1, 1, 0, 0);
                     }
                 }
             }
@@ -532,13 +500,13 @@ void sub_0000000140E0AA20(void* pArg1, void* pArg2, void* pArg3)
                             }
                         }
                     }
-                    SUNIT_IterateUnitsOfType((D2GameStrc*)((Object_140C9B880*)pArg1), 0, pArg2, (void*)ACT5Q2_UnitIterate_SetPrimaryGoalDoneForPartyMembers);
-                    SUNIT_IterateUnitsOfType((D2GameStrc*)((Object_140C9B880*)pArg1), 0, pArg2, (void*)ACT5Q2_UnitIterate_SetCompletionFlag);
-                    SUNIT_IterateUnitsOfType((D2GameStrc*)((Object_140C9B880*)pArg1), 0, pArg2, (void*)ACT5Q2_UnitIterate_AttachCompletionSound);
+                    SUNIT_IterateUnitsOfType((D2GameStrc*)((D2GameStrc*)pArg1), 0, pArg2, (void*)ACT5Q2_UnitIterate_SetPrimaryGoalDoneForPartyMembers);
+                    SUNIT_IterateUnitsOfType((D2GameStrc*)((D2GameStrc*)pArg1), 0, pArg2, (void*)ACT5Q2_UnitIterate_SetCompletionFlag);
+                    SUNIT_IterateUnitsOfType((D2GameStrc*)((D2GameStrc*)pArg1), 0, pArg2, (void*)ACT5Q2_UnitIterate_AttachCompletionSound);
                 }
                 else
                 {
-                    SUNIT_IterateUnitsOfType((D2GameStrc*)((Object_140C9B880*)pArg1), 0, pArg2, (void*)ACT5Q2_UnitIterate_SetCompletionFlag);
+                    SUNIT_IterateUnitsOfType((D2GameStrc*)((D2GameStrc*)pArg1), 0, pArg2, (void*)ACT5Q2_UnitIterate_SetCompletionFlag);
                 }
                 return;
             }
@@ -629,37 +597,37 @@ static int sub_0000000140E0FD50(D2GameStrc* pArg1, void* pArg2, void* pArg3)
 // 0x0000000140E0FE20
 void ACT5Q2_Callback11_ScrollMessage(void* pArg1, Object_140E0FE20_1* pArg2)
 {
-    Object_140E0FE20* pLocal1 = (Object_140E0FE20*)pArg1;
-    Object_140E0FE20_2* pLocal2 = (Object_140E0FE20_2*)(&pLocal1->n20);
+    D2QuestDataStrc* pLocal1 = (D2QuestDataStrc*)pArg1;
+    Object_140E0FE20_2* pLocal2 = (Object_140E0FE20_2*)(&pLocal1->tState);
     short nLocal3 = (short)pArg2->n28;
     unsigned short nLocal4 = pArg2->n30;
     if (nLocal3 == 515)
     {
-        void* pLocal5 = sub_0000000140BC9360((D2GameStrc*)(pLocal1->p08), pArg2->p18);
+        void* pLocal5 = sub_0000000140BC9360((D2GameStrc*)(pLocal1->pGame), pArg2->p18);
         if (nLocal4 == 0x4E80)
         {
             pLocal2->n84 = 1;
-            QUESTS_StateDebug((D2QuestDataStrc*)pLocal1, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q2.cpp", 220);
-            SUNIT_IterateUnitsOfType((D2GameStrc*)((Object_140C9B880*)pLocal1->p08), 0, 0, (void*)sub_0000000140E0FD50);
+            QUESTS_StateDebug(pLocal1, 2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q2.cpp", 220);
+            SUNIT_IterateUnitsOfType((D2GameStrc*)((D2GameStrc*)pLocal1->pGame), 0, 0, (void*)sub_0000000140E0FD50);
             QUESTS_NPCActivateSpeeches(pArg2->p00, pArg2->p18, pArg2->p10);
             return;
         }
-        if (nLocal4 == 0x4E8E && sub_00000001409A5180((void**)pLocal5, pLocal1->n2F0, 1) == 1)
+        if (nLocal4 == 0x4E8E && sub_00000001409A5180((void**)pLocal5, pLocal1->nQuestFlag, 1) == 1)
         {
             void* pLocal6 = g_00000001499DDBA0;
             Object_140E0FE20_3 tLocal7;
             tLocal7.n08 = 3;
             unsigned char nLocal8 = 0;
-            if (sub_00000001409A5180((void**)pLocal5, pLocal1->n2F0, 13))
+            if (sub_00000001409A5180((void**)pLocal5, pLocal1->nQuestFlag, 13))
             {
-                if (pLocal1->n14 != 5)
+                if (pLocal1->fState != 5)
                 {
-                    QUESTS_StateDebug((D2QuestDataStrc*)pLocal1, 5, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q2.cpp", 259);
-                    ((void (*)(void*))pLocal1->p308)(pLocal1);
-                    pLocal1->n1C = 0;
-                    QUESTS_UnitIterate((D2QuestDataStrc*)pLocal1, 13, 0, (int(*)(D2GameStrc*,UNIT*,void*))ACT5Q2_UnitIterate_StatusCyclerEx, 0);
+                    QUESTS_StateDebug(pLocal1, 5, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q2.cpp", 259);
+                    ((void (*)(void*))(*(void **)&pLocal1->pfnStatus))(pLocal1);
+                    pLocal1->nStatusFlags = 0;
+                    QUESTS_UnitIterate(pLocal1, 13, 0, (int(*)(D2GameStrc*,UNIT*,void*))ACT5Q2_UnitIterate_StatusCyclerEx, 0);
                 }
-                pLocal1->a270[2] = 0;
+                ((long long*)pLocal1->apfnCallbacks)[2] = 0;
             }
             int nLocal9 = 3;
             if (sub_00000001409A5180((void**)pLocal5, 36, 6))
@@ -684,10 +652,10 @@ void ACT5Q2_Callback11_ScrollMessage(void* pArg1, Object_140E0FE20_1* pArg2)
             }
             if (nLocal8)
             {
-                sub_00000001409A5220(pLocal5, pLocal1->n2F0, 0);
-                sub_00000001409A52B0(pLocal5, pLocal1->n2F0, 1);
-                sub_00000001409A5340(pLocal5, pLocal1->n2F0);
-                QUESTS_AddPlayerGUID((Object_140DA07C0*)(&pLocal1->n1E8), UnitGetIdEx((UNIT*)pArg2->p18, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q2.cpp", 289));
+                sub_00000001409A5220(pLocal5, pLocal1->nQuestFlag, 0);
+                sub_00000001409A52B0(pLocal5, pLocal1->nQuestFlag, 1);
+                sub_00000001409A5340(pLocal5, pLocal1->nQuestFlag);
+                QUESTS_AddPlayerGUID((Object_140DA07C0*)(&pLocal1->tPlayerGUIDs), UnitGetIdEx((UNIT*)pArg2->p18, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q2.cpp", 289));
                 __stosb((unsigned char*)(&tLocal7), 0, 6);
                 tLocal7.n00 = 93;
                 tLocal7.n01 = 32;
@@ -700,9 +668,9 @@ void ACT5Q2_Callback11_ScrollMessage(void* pArg1, Object_140E0FE20_1* pArg2)
 }
 
 // 0x0000000140E101D0
-void ACT5Q2_Callback00_NpcActivate(Object_140E101D0* pArg1, Object_140E101D0_1* pArg2)
+void ACT5Q2_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140E101D0_1* pArg2)
 {
-    Object_140E101D0* pLocal1 = pArg1;
+    Object_140D9F560* pLocal1 = pArg1;
     void* pLocal2 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pLocal1->p08, pArg2->p18);
     int nLocal3 = sub_00000001409A5180(pLocal2, pLocal1->n2F0, 0);
     int nLocal4 = sub_00000001409A5180(pLocal2, pLocal1->n2F0, 13);

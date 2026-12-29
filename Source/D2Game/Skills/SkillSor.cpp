@@ -10,6 +10,7 @@
 #include "D2Game/Damage.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/SkillsPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct D2DynamicPathStrc;
@@ -23,10 +24,10 @@ struct MissileParams;
 struct Object_140915950;
 struct Object_140BF7980;
 struct Object_140E1E4D0;
-struct Object_140E1E4D0_1;
+struct D2SkillStrc;
 struct Object_140E1E600_2;
-struct Object_140E1FE50;
-struct Object_140E20ED0;
+struct Object_140C28460;
+struct D2SummonStrc;
 struct Room;
 struct StatList;
 struct Unit;
@@ -76,13 +77,6 @@ struct Object_140E1E4D0
     char _unk0x00[0x106];
     unsigned char n106;                     // 0x106
 };
-struct Object_140E1E4D0_1
-{
-    char _unk0x00[0x28];
-    unsigned char n28;                      // 0x28
-    char _unk0x29[0x7];
-    int n30;                                // 0x30
-};
 struct Object_140E1E600_2
 {
     int n00;                            // 0x00
@@ -101,33 +95,6 @@ struct Object_140E1E600_2
     int n70;                            // 0x70
     int n74;                            // 0x74
     char _unk0x78[0x28];
-};
-struct Object_140E1FE50
-{
-    UNIT* p00;                              // 0x00
-    UNIT* p08;                              // 0x08
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    int _unk0x20;
-    int n24;                                // 0x24
-    void* _unk0x28[2];
-};
-struct Object_140E20ED0
-{
-    int n00;                                // 0x00
-    int _unk0x04;
-    UNIT* p08;                              // 0x08
-    short n10;                              // 0x10
-    short _unk0x12;
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-    int n28;                                // 0x28
-    int _unk0x2C;
 };
 enum UNITEVENT
 {
@@ -256,11 +223,11 @@ int SKILLS_SrvSt13_ThunderStorm(Object_140E1E4D0* pArg1, void* pArg2, int nArg3,
     D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->n106, nArg3);
     if (!pLocal1)
         return 0;
-    Object_140E1E4D0_1* pLocal2 = (Object_140E1E4D0_1*)SKILLS_GetHighestLevelSkillFromUnitAndId(pArg2, nArg3, 0);
+    D2SkillStrc* pLocal2 = (D2SkillStrc*)SKILLS_GetHighestLevelSkillFromUnitAndId(pArg2, nArg3, 0);
     if (!pLocal2)
         return 0;
-    Object_140E1E4D0_1* pLocal3 = pLocal2;
-    pLocal3->n28 = 1;
+    D2SkillStrc* pLocal3 = pLocal2;
+    (*(unsigned char*)&pLocal3->n28) = 1;
     pLocal3->n30 = -1;
     return 1;
 }
@@ -611,7 +578,7 @@ int SKILLS_SrvDo025_Enchant(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4
         pLocal2 = pArg2;
     if (!pLocal2)
         pLocal2 = pArg2;
-    Object_140E1FE50 tLocal3;
+    Object_140C28460 tLocal3;
     memset(&tLocal3, 0, 48);
     tLocal3.p00 = pArg2;
     tLocal3.p08 = pLocal2;
@@ -830,20 +797,20 @@ int SKILLS_SrvDo144_Hydra(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
             pArg2 = pLocal7;
     }
     int nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->calc)[0]), nArg3, nArg4) + pArg1->nFrame;
-    Object_140E20ED0 tLocal9;
+    D2SummonStrc tLocal9;
     memset(&tLocal9, 0, 48);
-    tLocal9.n00 |= 1;
-    tLocal9.p08 = pArg2;
-    tLocal9.n14 = 0;
-    tLocal9.n18 = nLocal2;
-    tLocal9.n24 = nLocal3;
-    tLocal9.n28 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(pLocal1->petmax), nArg3, nArg4);
+    tLocal9.nFlags |= 1;
+    tLocal9.hOwner = pArg2;
+    tLocal9.nMonAI = 0;
+    tLocal9.nMonMode = nLocal2;
+    tLocal9.nPetType = nLocal3;
+    tLocal9.nPetMax = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(pLocal1->petmax), nArg3, nArg4);
     int nLocal10 = 0;
     for (int nLocal11 = 0; nLocal11 < 3; ++nLocal11)
     {
-        tLocal9.n10 = (short)(nMonster + nLocal11);
-        tLocal9.n1C = nLocal6 + g_0000000145D697F8[nLocal11];
-        tLocal9.n20 = nLocal5 + g_0000000145D69808[nLocal11];
+        (*(short*)&tLocal9.wMonster) = (short)(nMonster + nLocal11);
+        tLocal9.nX = nLocal6 + g_0000000145D697F8[nLocal11];
+        tLocal9.nY = nLocal5 + g_0000000145D69808[nLocal11];
         UNIT* pLocal12 = (UNIT*)D2GAME_SummonPet(pArg1, (D2SummonStrc*)(&tLocal9));
         if (pLocal12)
         {

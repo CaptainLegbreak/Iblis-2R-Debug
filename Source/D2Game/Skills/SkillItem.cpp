@@ -11,6 +11,8 @@
 #include "D2Game/Damage.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/SkillsPrivate.h"
+#include "D2Game/Types.h"
+#include "D2Common/Types.h"
 
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -21,12 +23,11 @@ struct D2SpellStatCheck;
 struct D2UnitStrc;
 struct Game;
 struct Object_140915950;
-struct Object_1409F65C0;
+struct UNIT;
 struct Object_140ADBD30;
-struct Object_140C941A0_1;
-struct Object_140E662D0;
-struct Object_140E662D0_1;
-struct Object_140E66500;
+struct Object_140C92980;
+struct Object_140923CC0;
+struct D2GameStrc;
 struct Object_140E67040;
 struct Object_140E67040_1;
 struct Object_140E67560;
@@ -35,28 +36,21 @@ struct Object_140E684D0;
 struct Object_140E687B0_1;
 struct Object_140E68AD0_1;
 struct Object_140E6AA60;
-struct Object_140E6AF40;
-struct Object_140E6AF40_1;
+struct Object_140949200;
 struct Object_140E6AF40_2;
 struct Object_140E6AF40_3;
-struct Object_140E6AF40_4;
-struct Object_140E6AF40_5;
-struct Object_140E6B0C0_1;
+struct Object_140C941A0;
+struct Object_140E70020;
 struct Object_140E6B0C0_2;
 struct Object_140E6B220_1;
-struct Object_140E6B220_2;
 struct Object_140E6B660_1;
 struct Object_140E6BA50;
 struct Object_140E6BA50_1;
 struct Object_140E6BA50_2;
-struct Object_140E6BD50_1;
 struct Object_140E6E320_Arg3;
-struct Object_140E6E320_Arg3_in6BA50;
 struct Object_140E6E3A0;
 struct Object_140E6EFE0;
-struct Object_140E70020;
 struct Object_140E70020_1;
-struct Object_140E70020_2;
 struct Unit;
 
 
@@ -84,20 +78,25 @@ struct Game
     char _unk0x107[0x69];
     int n170;                               // 0x170
 };
-struct Object_140E662D0
+struct Object_140E6B660_1
 {
-    char _unk0x00[0x4];
-    int n04;                                // 0x04
+    short n00;                              // 0x00
 };
-struct Object_140E662D0_1
+struct Object_140E6AF40_2
 {
-    char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    void* _unk0x00[4];
 };
-struct Object_140E66500
+struct Object_140E70020_1
 {
-    char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
+    void* _unk0x00[3];
+};
+struct Object_140E6B0C0_2
+{
+    void* _unk0x00[4];
+};
+struct Object_140E6BA50_2
+{
+    void* _unk0x00[4];
 };
 struct Object_140E67040
 {
@@ -144,57 +143,13 @@ struct Object_140E6AA60
 {
     short n00;                              // 0x00
 };
-struct Object_140E6AF40
-{
-    char _unk0x00[0x5830];
-    unsigned char n5830;                    // 0x5830
-    char _unk0x5831[0x1F07];
-    unsigned char n7738;                    // 0x7738
-};
-struct Object_140E6AF40_1
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x7];
-    unsigned char n08;                      // 0x08
-    char _unk0x09[0x87];
-};
-struct Object_140E6AF40_2
-{
-    void* _unk0x00[4];
-};
 struct Object_140E6AF40_3
-{
-    void* _unk0x00[4];
-};
-struct Object_140E6AF40_4
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
-    char _unk0x09[0x787];
-};
-struct Object_140E6AF40_5
-{
-    void* _unk0x00[4];
-};
-struct Object_140E6B0C0_1
-{
-    void* _unk0x00[5];
-};
-struct Object_140E6B0C0_2
 {
     void* _unk0x00[4];
 };
 struct Object_140E6B220_1
 {
     void* _unk0x00[4];
-};
-struct Object_140E6B220_2
-{
-    void* _unk0x00[4];
-};
-struct Object_140E6B660_1
-{
-    short n00;                              // 0x00
 };
 struct Object_140E6BA50
 {
@@ -205,22 +160,10 @@ struct Object_140E6BA50_1
 {
     void* _unk0x00[4];
 };
-struct Object_140E6BA50_2
-{
-    void* _unk0x00[4];
-};
-struct Object_140E6BD50_1
-{
-    short n00;                              // 0x00
-};
 struct Object_140E6E320_Arg3
 {
     void* apCaptured[4];                    // 0x00
     bool operator()(const short& wStat);   // 0x0000000140E6E1F0
-};
-struct Object_140E6E320_Arg3_in6BA50
-{
-    char _unk0x00[0x20];
 };
 struct Object_140E6E3A0
 {
@@ -230,20 +173,6 @@ struct Object_140E6E3A0
 struct Object_140E6EFE0
 {
     void* p00;                          // 0x00
-};
-struct Object_140E70020
-{
-    long long n00;                          // 0x00
-    void** p08;                             // 0x08
-    long long n10;                          // 0x10
-};
-struct Object_140E70020_1
-{
-    void* _unk0x00[3];
-};
-struct Object_140E70020_2
-{
-    void* _unk0x00[3];
 };
 
 extern char g_0000000145D6F5E0[];   // 0x0000000145D6F5E0
@@ -258,7 +187,7 @@ bool sub_0000000140E692B0(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3);
 bool sub_0000000140E69B70(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3);
 bool sub_0000000140E6A2E0(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3);
 static bool sub_0000000140E6AA60(Game* game, D2UnitStrc* pArg2, UNIT* pArg3);
-static void sub_0000000140E6AF40(Object_140E6AF40* pArg1, void* pArg2, void* pArg3);
+static void sub_0000000140E6AF40(D2GameStrc* pArg1, void* pArg2, void* pArg3);
 bool sub_0000000140E6B0C0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3);
 bool sub_0000000140E6B220(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3);
 bool sub_0000000140E6B3C0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hItem);
@@ -299,9 +228,9 @@ void SKILLITEM_ActivateAura(D2GameStrc* pArg1, UNIT* hUnit, int nArg3, int nArg4
     if (((unsigned char*)&pLocal1->flags)[1] & gdwBitMasks[7])
     {
         int nLocal3 = GetUnitCastId(hUnit);
-        UnitSetCastId((UNIT*)((Object_1409F65C0*)hUnit), nArg6);
+        UnitSetCastId((UNIT*)(hUnit), nArg6);
         SKILLS_ExecuteSkill(pArg1, hUnit, nArg4, nArg5, 1, 1, 0);
-        UnitSetCastId((UNIT*)((Object_1409F65C0*)hUnit), nLocal3);
+        UnitSetCastId((UNIT*)(hUnit), nLocal3);
     }
 }
 
@@ -330,17 +259,17 @@ void SKILLITEM_DeactivateAura(D2GameStrc* pArg1, D2UnitStrc* hUnit, int nArg3, i
 }
 
 // 0x0000000140E662D0
-void sub_0000000140E662D0(Object_140E662D0_1* pArg1, void* pArg2, UNIT* pArg3, UNIT* pArg4)
+void sub_0000000140E662D0(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, UNIT* pArg4)
 {
 #line 938 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
     BC_ASSERT_TEXT(!ITEMSIsA(pArg3, 18) || StatsGetCurrentStat(pArg3, 70, 0) > 0, "!ITEMSIsA(item, ITEMTYPE_BOOK) || StatsGetCurrentStat(item, STATS_QUANTITY) > 0");
-    Object_140E662D0* spellStats = (Object_140E662D0*)sub_0000000140923BE0(pArg1->n106, pArg3);
+    Object_140923CC0* spellStats = (Object_140923CC0*)sub_0000000140923BE0(pArg1->gameVersion, pArg3);
 #line 942 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
     BC_ASSERT(spellStats);
     if (spellStats->n04 < 0 || (unsigned long long)(long long)spellStats->n04 >= (unsigned long long)sub_0000000140E710C0(g_0000000145D6F5E0))
         return;
     int nLocal1 = UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp", 947);
-    unsigned char nLocal2 = pArg1->n106;
+    unsigned char nLocal2 = pArg1->gameVersion;
     bool bLocal3 = DataTables_GetItemsTxt(nLocal2, nLocal1)->spellicon != 255;
     bool success = (*(Fn_140E662D0*)sub_0000000140E6E910(g_0000000145D6F5E0, (void*)(long long)spellStats->n04))(pArg1, pArg2, bLocal3 ? pArg4 : pArg3);
 #line 950 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
@@ -352,25 +281,25 @@ void sub_0000000140E662D0(Object_140E662D0_1* pArg1, void* pArg2, UNIT* pArg3, U
 }
 
 // 0x0000000140E66500
-bool sub_0000000140E66500(Object_140E66500* pArg1, UNIT* pArg2, UNIT* pArg3, UNIT* pArg4)
+bool sub_0000000140E66500(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, UNIT* pArg4)
 {
     if (ITEMSIsA(pArg3, 18) && StatsGetCurrentStat(pArg3, 70, 0) <= 0)
         return false;
-    int* pLocal1 = (int*)sub_0000000140923BE0(pArg1->n106, pArg3);
+    int* pLocal1 = (int*)sub_0000000140923BE0(pArg1->gameVersion, pArg3);
     if (!pLocal1)
         return false;
     if (*pLocal1 < 0 || (unsigned long long)(long long)*pLocal1 >= ((unsigned long long(*)(void*))sub_0000000140E710D0)(g_0000000145D6F580))
         return false;
     int nLocal2 = UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp", 918);
-    unsigned char nLocal3 = pArg1->n106;
+    unsigned char nLocal3 = pArg1->gameVersion;
     bool bLocal4 = DataTables_GetItemsTxt(nLocal3, nLocal2)->spellicon != 255;
     if (bLocal4 != (pArg4 ? true : false))
         return false;
     int nLocal5 = UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp", 923);
-    unsigned char nLocal6 = pArg1->n106;
+    unsigned char nLocal6 = pArg1->gameVersion;
     D2ItemsTxt* pLocal7 = DataTables_GetItemsTxt(nLocal6, nLocal5);
     int nLocal8;
-    if (pLocal7 && pLocal7->UsageConditionCalc != -1 && (nLocal8 = sub_0000000140AE77B0(pArg1->n106, pArg2, pArg3, (unsigned int)(pLocal7->UsageConditionCalc))) == 0)
+    if (pLocal7 && pLocal7->UsageConditionCalc != -1 && (nLocal8 = sub_0000000140AE77B0(pArg1->gameVersion, pArg2, pArg3, (unsigned int)(pLocal7->UsageConditionCalc))) == 0)
     {
         SUNIT_AttachSound(pArg2, 20, nullptr);
         return false;
@@ -1447,27 +1376,27 @@ static bool sub_0000000140E6AA60(Game* game, D2UnitStrc* pArg2, UNIT* pArg3)
 }
 
 // 0x0000000140E6AF40
-static void sub_0000000140E6AF40(Object_140E6AF40* pArg1, void* pArg2, void* pArg3)
+static void sub_0000000140E6AF40(D2GameStrc* pArg1, void* pArg2, void* pArg3)
 {
     sub_0000000140E6FCC0(pArg2);
     sub_0000000140E6FDC0(pArg3);
     sub_0000000140E71000(pArg3, sub_0000000140C820E0(&pArg1->n5830));
     void* pLocal1 = &pArg1->n5830;
-    Object_140E6AF40_1* pLocal2 = (Object_140E6AF40_1*)sub_0000000140C94130(pLocal1);
-    for (Object_140E6AF40_1* pLocal3 = (Object_140E6AF40_1*)sub_0000000140C94170(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    Object_140949200* pLocal2 = (Object_140949200*)sub_0000000140C94130(pLocal1);
+    for (Object_140949200* pLocal3 = (Object_140949200*)sub_0000000140C94170(pLocal1); pLocal2 != pLocal3; ++pLocal2)
     {
-        Object_140E6AF40_1* pLocal4 = pLocal2;
+        Object_140949200* pLocal4 = pLocal2;
         Object_140E6AF40_2 tLocal5;
         sub_0000000140E70020((Object_140E70020*)pArg2, &tLocal5, &pLocal4->n08);
         Object_140E6AF40_3 tLocal6;
         sub_0000000140E702C0(pArg3, &tLocal6, &pLocal4->n00);
     }
-    Object_140C941A0_1* pLocal7 = (Object_140C941A0_1*)(&pArg1->n7738);
-    Object_140E6AF40_4* pLocal8 = (Object_140E6AF40_4*)sub_0000000140C94150(pLocal7);
-    for (Object_140E6AF40_4* pLocal9 = (Object_140E6AF40_4*)sub_0000000140C941A0(pLocal7); pLocal8 != pLocal9; ++pLocal8)
+    Object_140C92980* pLocal7 = (Object_140C92980*)(&pArg1->n7738);
+    Object_140C941A0* pLocal8 = (Object_140C941A0*)sub_0000000140C94150(pLocal7);
+    for (Object_140C941A0* pLocal9 = (Object_140C941A0*)sub_0000000140C941A0(pLocal7); pLocal8 != pLocal9; ++pLocal8)
     {
-        Object_140E6AF40_4* pLocal10 = pLocal8;
-        Object_140E6AF40_5 tLocal11;
+        Object_140C941A0* pLocal10 = pLocal8;
+        Object_140E6AF40_2 tLocal11;
         sub_0000000140E70020((Object_140E70020*)pArg2, &tLocal11, &pLocal10->n08);
     }
 }
@@ -1483,11 +1412,11 @@ bool sub_0000000140E6B0C0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
         if (pLocal3)
         {
             int nLocal4 = sub_0000000140AE77B0(pArg1->gameVersion, pArg2, pArg3, (unsigned int)(((int*)&pLocal3->calc)[0]));
-            Object_140E6B0C0_1 tLocal5;
+            Object_140E70020 tLocal5;
             sub_0000000140E6E7F0(&tLocal5);
             Object_140E6B0C0_2 tLocal6;
             sub_0000000140E6E840(&tLocal6);
-            sub_0000000140E6AF40((Object_140E6AF40*)pArg1, &tLocal5, &tLocal6);
+            sub_0000000140E6AF40(pArg1, &tLocal5, &tLocal6);
             if (sub_0000000140A0DBC0(nLocal4, &tLocal5, &tLocal6))
             {
                 bool bLocal7 = true;
@@ -1518,9 +1447,9 @@ bool sub_0000000140E6B220(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
         return false;
     Object_140E6B220_1 tLocal5;
     sub_0000000140E6E7F0(&tLocal5);
-    Object_140E6B220_2 tLocal6;
+    Object_140E6B0C0_2 tLocal6;
     sub_0000000140E6E840(&tLocal6);
-    sub_0000000140E6AF40((Object_140E6AF40*)pArg1, &tLocal5, &tLocal6);
+    sub_0000000140E6AF40(pArg1, &tLocal5, &tLocal6);
     void* pLocal7 = DesecrateGetManualZoneForZoneGroup(nLocal4, UNITS_GetSeed(pArg2), &tLocal5, &tLocal6);
     if (!pLocal7)
     {
@@ -1679,7 +1608,7 @@ bool sub_0000000140E6BA50(Object_140E6BA50* pArg1, void* pArg2, UNIT* pArg3)
         tLocal6 = tLocal5;
         void* pLocal7 = sub_0000000140E6E3A0((Object_140E6E3A0*)((unsigned char*)&pLocal3->stat));
         void* pLocal8 = sub_0000000140E6E390((unsigned char*)&pLocal3->stat);
-        return ((bool(*)(void*, void*, Object_140E6E320_Arg3_in6BA50))sub_0000000140E6E320)(pLocal8, pLocal7, *(Object_140E6E320_Arg3_in6BA50*)(&tLocal6));
+        return ((bool(*)(void*, void*, Object_140E6BA50_2))sub_0000000140E6E320)(pLocal8, pLocal7, *(Object_140E6BA50_2*)(&tLocal6));
     }
     return false;
 }
@@ -1713,11 +1642,11 @@ bool sub_0000000140E6BD50(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3)
     if (!BC_VERIFY(itemStats))
         return false;
     unsigned char nLocal3 = 0;
-    Object_140E6BD50_1* pLocal4 = (Object_140E6BD50_1*)(&itemStats->cstate1);
-    Object_140E6BD50_1* pLocal5 = pLocal4;
-    for (Object_140E6BD50_1* pLocal6 = pLocal4 + 2; pLocal5 != pLocal6; ++pLocal5)
+    Object_140E6B660_1* pLocal4 = (Object_140E6B660_1*)(&itemStats->cstate1);
+    Object_140E6B660_1* pLocal5 = pLocal4;
+    for (Object_140E6B660_1* pLocal6 = pLocal4 + 2; pLocal5 != pLocal6; ++pLocal5)
     {
-        Object_140E6BD50_1* pLocal7 = pLocal5;
+        Object_140E6B660_1* pLocal7 = pLocal5;
         if (pLocal7->n00 < 0)
             continue;
 #line 843 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
@@ -1872,7 +1801,7 @@ void* sub_0000000140E70020(Object_140E70020* pArg1, void* pArg2, void* pArg3)
     if (sub_0000000140E6F460(pArg1))
         pLocal5 = sub_0000000140E6F960(pArg1, pLocal4);
     unsigned char nLocal12 = 1;
-    Object_140E70020_2 tLocal13;
+    Object_140E70020_1 tLocal13;
     sub_0000000140E6E0D0(pArg2, sub_0000000140A18F10(&tLocal13, pLocal10, pLocal5, &pArg1->p08[pArg1->n00]), &nLocal12);
     return pArg2;
 }

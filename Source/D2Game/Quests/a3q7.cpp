@@ -20,10 +20,6 @@ struct Object_140F31610_1
 };
 
 
-
-
-
-
 // 0x0000000140F31610
 void sub_0000000140F31610(void* pArg1, void* pArg2)
 {

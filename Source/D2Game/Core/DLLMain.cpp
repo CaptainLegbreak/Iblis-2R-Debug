@@ -6,11 +6,12 @@
 #include "D2Common/CmnAccess.h"
 #include "D2Game/CorePrivate.h"
 #include "D2R/TableRows.h"
+#include "D2Common/Types.h"
 
 
 struct Object_140B91C50;
 struct Object_140B91C50_1;
-struct Object_140B92200;
+struct Object_1409FB510;
 struct Object_140CAB2E0;
 
 
@@ -37,11 +38,6 @@ struct Object_140B91C50_1
     void* p10;                          // 0x10
     int n18;                            // 0x18
     int _unk0x1C;
-};
-struct Object_140B92200
-{
-    char _unk0x00[0x1C4];
-    short an1C4[1];                         // 0x1C4
 };
 
 extern void* g_0000000149E92DE0;   // 0x0000000149E92DE0
@@ -187,28 +183,28 @@ void sub_0000000140B92200(void** pArg1, int nArg2)
                 sub_0000000140CC8CD0(pLocal1, (UNIT*)g_0000000149E92DE0, pLocal2);
                 break;
             case 8:
-                if ((*(*(Object_140B92200***)&((UNIT*)g_0000000149E92DE0)->uTypeData))->an1C4[0] < 0)
+                if ((*(*(Object_1409FB510***)&((UNIT*)g_0000000149E92DE0)->uTypeData))->a1C4[0] < 0)
                     sub_0000000140CC9740(pLocal1, (UNIT*)g_0000000149E92DE0, nLocal3, pLocal2);
                 else
-                    sub_0000000140CC9800(pLocal1, (UNIT*)g_0000000149E92DE0, (*(*(Object_140B92200***)&((UNIT*)g_0000000149E92DE0)->uTypeData))->an1C4[0], pLocal2, 0, 0);
+                    sub_0000000140CC9800(pLocal1, (UNIT*)g_0000000149E92DE0, (*(*(Object_1409FB510***)&((UNIT*)g_0000000149E92DE0)->uTypeData))->a1C4[0], pLocal2, 0, 0);
                 break;
             case 9:
-                if ((*(*(Object_140B92200***)&((UNIT*)g_0000000149E92DE0)->uTypeData))->an1C4[1] < 0)
+                if ((*(*(Object_1409FB510***)&((UNIT*)g_0000000149E92DE0)->uTypeData))->a1C4[1] < 0)
                     sub_0000000140CC9740(pLocal1, (UNIT*)g_0000000149E92DE0, nLocal3, pLocal2);
                 else
-                    sub_0000000140CC9800(pLocal1, (UNIT*)g_0000000149E92DE0, (*(*(Object_140B92200***)&((UNIT*)g_0000000149E92DE0)->uTypeData))->an1C4[1], pLocal2, 0, 0);
+                    sub_0000000140CC9800(pLocal1, (UNIT*)g_0000000149E92DE0, (*(*(Object_1409FB510***)&((UNIT*)g_0000000149E92DE0)->uTypeData))->a1C4[1], pLocal2, 0, 0);
                 break;
             case 10:
-                if ((*(*(Object_140B92200***)&((UNIT*)g_0000000149E92DE0)->uTypeData))->an1C4[2] < 0)
+                if ((*(*(Object_1409FB510***)&((UNIT*)g_0000000149E92DE0)->uTypeData))->a1C4[2] < 0)
                     sub_0000000140CC9740(pLocal1, (UNIT*)g_0000000149E92DE0, nLocal3, pLocal2);
                 else
-                    sub_0000000140CC9800(pLocal1, (UNIT*)g_0000000149E92DE0, (*(*(Object_140B92200***)&((UNIT*)g_0000000149E92DE0)->uTypeData))->an1C4[2], pLocal2, 0, 0);
+                    sub_0000000140CC9800(pLocal1, (UNIT*)g_0000000149E92DE0, (*(*(Object_1409FB510***)&((UNIT*)g_0000000149E92DE0)->uTypeData))->a1C4[2], pLocal2, 0, 0);
                 break;
             case 11:
-                if ((*(*(Object_140B92200***)&((UNIT*)g_0000000149E92DE0)->uTypeData))->an1C4[3] < 0)
+                if ((*(*(Object_1409FB510***)&((UNIT*)g_0000000149E92DE0)->uTypeData))->a1C4[3] < 0)
                     sub_0000000140CC9740(pLocal1, (UNIT*)g_0000000149E92DE0, nLocal3, pLocal2);
                 else
-                    sub_0000000140CC9800(pLocal1, (UNIT*)g_0000000149E92DE0, (*(*(Object_140B92200***)&((UNIT*)g_0000000149E92DE0)->uTypeData))->an1C4[3], pLocal2, 0, 0);
+                    sub_0000000140CC9800(pLocal1, (UNIT*)g_0000000149E92DE0, (*(*(Object_1409FB510***)&((UNIT*)g_0000000149E92DE0)->uTypeData))->a1C4[3], pLocal2, 0, 0);
                 break;
             default:
                 sub_0000000140CC9740(pLocal1, (UNIT*)g_0000000149E92DE0, nLocal3, pLocal2);

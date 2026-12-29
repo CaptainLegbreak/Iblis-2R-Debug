@@ -6,14 +6,15 @@
 #include "bc/assert.h"
 #include "D2R/Game.h"
 #include "D2Game/QuestsPrivate.h"
+#include "D2Game/Types.h"
 
 
-struct Object_140DA0860;
+struct Object_140DA07C0;
 struct Object_140F15E60;
 struct Object_140F15E60_1;
 struct Object_140F15F40;
 struct Object_140F15F40_1;
-struct Object_140F161A0;
+struct Object_140D9F560;
 struct Object_140F161A0_1;
 struct Object_140F16370;
 struct Object_140F16370_1;
@@ -52,13 +53,6 @@ struct Object_140F15F40_1
 {
     char _unk0x00[0x3];
     unsigned char n03;                      // 0x03
-};
-struct Object_140F161A0
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                      // 0x14
-    char _unk0x15[0x2DB];
-    int n2F0;                               // 0x2F0
 };
 struct Object_140F161A0_1
 {
@@ -116,7 +110,7 @@ void QUESTS_UnitIterate(D2QuestDataStrc* pArg1, int nArg2, UNIT* pArg3, int (*pf
 
 void* ACT1Q2_Callback02_NpcDeactivate(D2QuestDataStrc* pArg1, Object_140F15E60* pArg2);
 void ACT1Q2_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140F15F40* pArg2);
-void ACT1Q2_Callback00_NpcActivate(Object_140F161A0* pArg1, Object_140F161A0_1* pArg2);
+void ACT1Q2_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140F161A0_1* pArg2);
 static bool ACT1Q2_Timer_StatusCycler(void* pArgs, D2QuestDataStrc* pQuestData);
 int ACT1Q2_Callback10_PlayerLeavesGame(void* pArg1, Object_140F16370_1* pArg2);
 static int ACT1Q2_UnitIterate_SetRewardPending(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);
@@ -185,9 +179,9 @@ void ACT1Q2_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140F15F40* p
 }
 
 // 0x0000000140F161A0
-void ACT1Q2_Callback00_NpcActivate(Object_140F161A0* pArg1, Object_140F161A0_1* pArg2)
+void ACT1Q2_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140F161A0_1* pArg2)
 {
-    Object_140F161A0* pLocal1 = pArg1;
+    Object_140D9F560* pLocal1 = pArg1;
     short nLocal2 = UnitGetClassEx(pArg2->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q2.cpp", 205);
     void* pLocal3 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArg2->p00, pArg2->p18);
     int nLocal4 = sub_00000001409A5180(pLocal3, pLocal1->n2F0, 0);
@@ -224,7 +218,7 @@ static bool ACT1Q2_Timer_StatusCycler(void* pArgs, D2QuestDataStrc* pQuestData)
 int ACT1Q2_Callback10_PlayerLeavesGame(void* pArg1, Object_140F16370_1* pArg2)
 {
     Object_140F16370* pLocal1 = (Object_140F16370*)pArg1;
-    return QUESTS_FastRemovePlayerGUID((Object_140DA0860*)(&pLocal1->n1E8), UnitGetIdEx((UNIT*)pArg2->p18, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q2.cpp", 262));
+    return QUESTS_FastRemovePlayerGUID((Object_140DA07C0*)(&pLocal1->n1E8), UnitGetIdEx((UNIT*)pArg2->p18, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q2.cpp", 262));
 }
 
 // 0x0000000140F163D0

@@ -9,14 +9,13 @@
 #include "D2R/Game.h"
 #include "intrin.h"
 #include "D2Game/GamePrivate.h"
+#include "D2Common/Types.h"
 
 
 struct D2EventTimerQueueStrc;
-struct D2EventTimerStrc_in95990;
+struct D2EventTimerStrc;
 struct Game;
 struct IAllocator;
-struct Object_140C94700;
-struct Object_140C94950;
 struct Object_140C94E70;
 struct Object_140C94E70_2;
 struct Object_140C95080_1;
@@ -28,17 +27,13 @@ struct Object_140C95390;
 struct Object_140C95390_1;
 struct Object_140C95480;
 struct Object_140C95480_1;
-struct Object_140C95480_2;
 struct Object_140C95530;
 struct Object_140C95530_2;
-struct Object_140C95590_1;
 struct Object_140C95590_2;
 struct Object_140C956A0;
-struct Object_140C96970;
 struct Object_140C97B70;
-struct Object_140C97B70_1;
+struct Object_140A04810_1;
 struct Object_140C97C00;
-struct Object_140C97C00_1;
 
 enum
 {
@@ -53,39 +48,15 @@ struct D2EventTimerQueueStrc
     D2EventTimerStrc* pCurrent;             // 0x1430
     Object_140C956A0* p1438;                // 0x1438
 };
-struct D2EventTimerStrc_in95990
+struct Object_140C95480_1
 {
-    char _unk0x00[0x2];
-    unsigned short nFlags;              // 0x02
-    char _unk0x04[0x4];
-    UNIT* pUnit;                        // 0x08
-    int n10;                            // 0x10
-    int nExpireFrame;                   // 0x14
-    char _unk0x18[0x20];
-    D2EventTimerStrc_in95990* pNext;            // 0x38
-    void* pPrevious;                    // 0x40
-};
-struct Object_140C94700
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x3];
-    int n04;                                // 0x04
-    void* hUnit;                            // 0x08
-    char _unk0x10[0x8];
-    int an18[1];                            // 0x18
-    char _unk0x1C[0x1C];
-    Object_140C94700* p38;                  // 0x38
-};
-struct Object_140C94950
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x3];
-    int n04;                                // 0x04
-    void* hUnit;                            // 0x08
-    char _unk0x10[0x8];
-    int an18[1];                            // 0x18
-    char _unk0x1C[0x1C];
-    Object_140C94950* p38;                  // 0x38
+    char _unk0x00[0x28];
+    void* p28;                              // 0x28
+    char _unk0x30[0x20];
+    unsigned char n50;                      // 0x50
+    char _unk0x51[0xBB2F];
+    Object_140C95590_2* pBB80;              // 0xBB80
+    Object_140C95480_1* pBB88;              // 0xBB88
 };
 struct Object_140C94E70_2
 {
@@ -135,18 +106,6 @@ struct Object_140C95480
 {
     long long _unk0x00[10];
 };
-struct Object_140C95480_1
-{
-    char _unk0x00[0xBB80];
-    void* pBB80;                        // 0xBB80
-};
-struct Object_140C95480_2
-{
-    char _unk0x00[0x28];
-    void* p28;                          // 0x28
-    char _unk0x30[0x20];
-    unsigned char n50;                  // 0x50
-};
 struct Object_140C95530
 {
     void* p00;                          // 0x00
@@ -155,12 +114,6 @@ struct Object_140C95530_2
 {
     char _unk0x00[0x30];
     void* p30;                          // 0x30
-};
-struct Object_140C95590_1
-{
-    char _unk0x00[0xBB80];
-    Object_140C95590_2* pBB80;              // 0xBB80
-    Object_140C95590_1* pBB88;              // 0xBB88
 };
 struct Object_140C95590_2
 {
@@ -172,35 +125,18 @@ struct Object_140C956A0
     char _unk0x00[0xBB80];
     D2EventTimerStrc* pBB80;                // 0xBB80
 };
-struct Object_140C96970
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x7];
-    UNIT* hUnit;                            // 0x08
-    char _unk0x10[0x28];
-    Object_140C96970* p38;                  // 0x38
-};
 struct Object_140C97B70
 {
     char _unk0x00[0x8];
     void* p08;                          // 0x08
-};
-struct Object_140C97B70_1
-{
-    Object_140C97B70* p00;              // 0x00
 };
 struct Object_140C97C00
 {
     char _unk0x00[0x8];
     void* p08;                          // 0x08
 };
-struct Object_140C97C00_1
-{
-    Object_140C97C00* p00;              // 0x00
-};
 
 extern int g_0000000145D2C278[];   // 0x0000000145D2C278
-
 
 
 static D2EventTimerQueueStrc* GameGetEvents(D2GameStrc* ptGame);
@@ -245,14 +181,14 @@ void sub_0000000140C94690(void* pArg1, void* pArg2, int nArg3, int nArg4, void* 
 // 0x0000000140C94700
 bool sub_0000000140C94700(void* pArg1, void* hUnit, int nArg3, void* pArg4, void* pArg5, void* pArg6)
 {
-    Object_140C94700* ptEvent = (Object_140C94700*)UnitGetEventList(hUnit);
+    D2EventTimerStrc* ptEvent = (D2EventTimerStrc*)UnitGetEventList(hUnit);
     int nLocal1 = 0;
     while (ptEvent)
     {
-        Object_140C94700* pLocal2 = ptEvent->p38;
+        D2EventTimerStrc* pLocal2 = ptEvent->pNext;
 #line 873 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-        BC_ASSERT(ptEvent->hUnit == hUnit);
-        if (ptEvent->n00 == nArg3 && ptEvent->n04 > 0 && (ptEvent->n04 < nLocal1 || nLocal1 == 0) && (!sub_0000000140561840(pArg4) || ptEvent->an18[0] == *(int*)sub_0000000140562960(pArg4)) && (!sub_0000000140561840(pArg5) || ptEvent->an18[1] == *(int*)sub_0000000140562960(pArg5)) && (!sub_0000000140561840(pArg6) || ptEvent->an18[2] == *(int*)sub_0000000140562960(pArg6)))
+        BC_ASSERT_TEXT(ptEvent->pUnit == hUnit, "ptEvent->hUnit == hUnit");
+        if (ptEvent->n00 == nArg3 && ptEvent->nUnitType > 0 && (ptEvent->nUnitType < nLocal1 || nLocal1 == 0) && (!sub_0000000140561840(pArg4) || ptEvent->an18[0] == *(int*)sub_0000000140562960(pArg4)) && (!sub_0000000140561840(pArg5) || ptEvent->an18[1] == *(int*)sub_0000000140562960(pArg5)) && (!sub_0000000140561840(pArg6) || ptEvent->an18[2] == *(int*)sub_0000000140562960(pArg6)))
         {
             if (!sub_0000000140561840(pArg4))
                 sub_0000000140C979C0(pArg4, &ptEvent->an18[0]);
@@ -270,15 +206,15 @@ bool sub_0000000140C94700(void* pArg1, void* hUnit, int nArg3, void* pArg4, void
 // 0x0000000140C94950
 int EVENT_GetEventFrame(void* pArg1, void* hUnit, int nArg3, int nArg4)
 {
-    Object_140C94950* ptEvent = (Object_140C94950*)UnitGetEventList(hUnit);
+    D2EventTimerStrc* ptEvent = (D2EventTimerStrc*)UnitGetEventList(hUnit);
     int nLocal1 = 0;
     while (ptEvent)
     {
-        Object_140C94950* pLocal2 = ptEvent->p38;
+        D2EventTimerStrc* pLocal2 = ptEvent->pNext;
 #line 913 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-        BC_ASSERT(ptEvent->hUnit == hUnit);
-        if (ptEvent->n00 == nArg3 && ptEvent->n04 > 0 && (ptEvent->n04 < nLocal1 || nLocal1 == 0) && (nArg4 == 0 || ptEvent->an18[0] == nArg4))
-            nLocal1 = ptEvent->n04;
+        BC_ASSERT_TEXT(ptEvent->pUnit == hUnit, "ptEvent->hUnit == hUnit");
+        if (ptEvent->n00 == nArg3 && ptEvent->nUnitType > 0 && (ptEvent->nUnitType < nLocal1 || nLocal1 == 0) && (nArg4 == 0 || ptEvent->an18[0] == nArg4))
+            nLocal1 = ptEvent->nUnitType;
         ptEvent = pLocal2;
     }
     return nLocal1;
@@ -463,13 +399,13 @@ static D2EventTimerStrc** sub_0000000140C95390(D2GameStrc* pArg1, int eTOU, int 
 static void* sub_0000000140C95480(void* pArg1)
 {
     Object_140C95480_1* pLocal1 = (Object_140C95480_1*)sub_0000000140C97B70(sub_0000000141A00380());
-    Object_140C95480_2* pLocal2 = (Object_140C95480_2*)(&((Object_140C95480*)pLocal1)[0]);
-    pLocal1->pBB80 = pLocal2;
+    Object_140C95480_1* pLocal2 = (Object_140C95480_1*)(&((Object_140C95480*)pLocal1)[0]);
+    (*(void **)&pLocal1->pBB80) = pLocal2;
     int nLocal3 = 0;
     for (; nLocal3 < 599; ++nLocal3)
     {
         pLocal2->p28 = &pLocal2->n50;
-        pLocal2 = (Object_140C95480_2*)(&pLocal2->n50);
+        pLocal2 = (Object_140C95480_1*)(&pLocal2->n50);
     }
     pLocal2->p28 = 0;
     return pLocal1;
@@ -493,7 +429,7 @@ static void* sub_0000000140C95590(void* pArg1, D2EventTimerQueueStrc* ptGameEven
 {
 #line 203 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
     BC_ASSERT(ptGameEventList);
-    Object_140C95590_1* pLocal1 = (*(Object_140C95590_1**)&ptGameEventList->p1438);
+    Object_140C95480_1* pLocal1 = (*(Object_140C95480_1**)&ptGameEventList->p1438);
     while (pLocal1)
     {
         if (pLocal1->pBB80)
@@ -502,9 +438,9 @@ static void* sub_0000000140C95590(void* pArg1, D2EventTimerQueueStrc* ptGameEven
     }
     if (!pLocal1)
     {
-        pLocal1 = (Object_140C95590_1*)sub_0000000140C95480(pArg1);
-        pLocal1->pBB88 = (*(Object_140C95590_1**)&ptGameEventList->p1438)->pBB88;
-        (*(Object_140C95590_1**)&ptGameEventList->p1438)->pBB88 = pLocal1;
+        pLocal1 = (Object_140C95480_1*)sub_0000000140C95480(pArg1);
+        pLocal1->pBB88 = (*(Object_140C95480_1**)&ptGameEventList->p1438)->pBB88;
+        (*(Object_140C95480_1**)&ptGameEventList->p1438)->pBB88 = pLocal1;
     }
     Object_140C95590_2* pLocal2 = pLocal1->pBB80;
     pLocal1->pBB80 = pLocal2->p28;
@@ -585,13 +521,13 @@ static void* sub_0000000140C95990(D2GameStrc* pArg1, UNIT* pArg2)
     D2EventTimerQueueStrc* ptGameEventList = GameGetEvents(pArg1);
 #line 321 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
     BC_ASSERT(ptGameEventList);
-    D2EventTimerStrc_in95990* pLocal1 = (D2EventTimerStrc_in95990*)((void*(*)(void*, void*))sub_0000000140C95590)(pArg1, ptGameEventList);
+    D2EventTimerStrc* pLocal1 = (D2EventTimerStrc*)((void*(*)(void*, void*))sub_0000000140C95590)(pArg1, ptGameEventList);
     pLocal1->pUnit = pArg2;
-    pLocal1->pNext = (D2EventTimerStrc_in95990*)UnitGetEventList(pArg2);
+    pLocal1->pNext = (D2EventTimerStrc*)UnitGetEventList(pArg2);
     if (pLocal1->pNext)
-        pLocal1->pNext->pPrevious = pLocal1;
-    pLocal1->pPrevious = nullptr;
-    ((void(*)(UNIT*, D2EventTimerStrc_in95990*))sub_0000000140C9B7A0)(pArg2, pLocal1);
+        (*(void **)&pLocal1->pNext->pPrevious) = pLocal1;
+    (*(void **)&pLocal1->pPrevious) = nullptr;
+    ((void(*)(UNIT*, D2EventTimerStrc*))sub_0000000140C9B7A0)(pArg2, pLocal1);
     pLocal1->nExpireFrame = UnitGetType(pArg2);
     pLocal1->n10 = ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp", 336);
     pLocal1->nFlags &= -3;
@@ -693,12 +629,12 @@ static void Event(D2GameStrc* ptGame, UNIT* hUnit, int eEventType, int nArg4, vo
     if (eEventType == 2)
     {
         int nCount = 0;
-        Object_140C96970* ptEvent = (Object_140C96970*)UnitGetEventList(hUnit);
+        D2EventTimerStrc* ptEvent = (D2EventTimerStrc*)UnitGetEventList(hUnit);
         while (ptEvent)
         {
-            Object_140C96970* pLocal1 = ptEvent->p38;
+            D2EventTimerStrc* pLocal1 = ptEvent->pNext;
 #line 957 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-            BC_ASSERT(ptEvent->hUnit == hUnit);
+            BC_ASSERT_TEXT(ptEvent->pUnit == hUnit, "ptEvent->hUnit == hUnit");
             if (ptEvent->n00 == 2)
                 ++nCount;
             ptEvent = pLocal1;
@@ -772,8 +708,8 @@ static void EVENT_InsertInfiniteTimer(D2GameStrc* ptGame, UNIT* hUnit, int eEven
 // 0x0000000140C97B70
 void* sub_0000000140C97B70(void* pArg1)
 {
-    Object_140C97B70_1* pLocal2 = (Object_140C97B70_1*)sub_0000000141A00430();
-    void* pLocal4 = operator new(48016, ((void* (*)(void*, int, int))pLocal2->p00->p08)(pLocal2, 0xBB90, 16));
+    Object_140A04810_1* pLocal2 = (Object_140A04810_1*)sub_0000000141A00430();
+    void* pLocal4 = operator new(48016, ((void* (*)(void*, int, int))((Object_140C97B70 *)pLocal2->p00)->p08)(pLocal2, 0xBB90, 16));
     __stosb((unsigned char*)pLocal4, 0, 48016);
     void* pLocal1 = pLocal4;
     return pLocal1;
@@ -782,8 +718,8 @@ void* sub_0000000140C97B70(void* pArg1)
 // 0x0000000140C97C00
 void* sub_0000000140C97C00(void* pArg1)
 {
-    Object_140C97C00_1* pLocal2 = (Object_140C97C00_1*)sub_0000000141A00430();
-    void* pLocal4 = operator new(5184, ((void* (*)(void*, int, int))pLocal2->p00->p08)(pLocal2, 0x1440, 16));
+    Object_140A04810_1* pLocal2 = (Object_140A04810_1*)sub_0000000141A00430();
+    void* pLocal4 = operator new(5184, ((void* (*)(void*, int, int))((Object_140C97C00 *)pLocal2->p00)->p08)(pLocal2, 0x1440, 16));
     __stosb((unsigned char*)pLocal4, 0, 5184);
     void* pLocal1 = pLocal4;
     return pLocal1;

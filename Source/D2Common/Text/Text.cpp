@@ -5,14 +5,13 @@
 #include <cstring>
 #include "bc/assert.h"
 #include "D2Common/TextPrivate.h"
+#include "D2Common/Types.h"
 
 
 struct D2ItemStrc;
 struct Object_140B00AA0;
 struct Object_140B00AA0_1;
 struct Object_140B00B60;
-struct Object_140B00B60_1;
-struct Object_140B00C70;
 struct Object_140B00C70_1;
 struct Object_140B00C70_2;
 struct Object_140B00C70_3;
@@ -22,14 +21,10 @@ struct Object_140B00ED0;
 struct Object_140B00ED0_1;
 struct Object_140B00F40;
 struct Object_140B00F40_1;
-struct Object_140B00FC0;
 struct Object_140B00FC0_1;
-struct Object_140B01040;
 struct Object_140B01040_1;
 struct Object_140B010C0;
 struct Object_140B010C0_1;
-struct Object_140B01260;
-struct Object_140B01260_1;
 struct Object_140B01320;
 struct Object_140B01320_1;
 struct Object_140B01AD0;
@@ -43,12 +38,6 @@ struct D2ItemStrc
     int n04;                                // 0x04
     char _unk0x08[0x8];
 };
-struct Object_140B00AA0
-{
-    short n00;                              // 0x00
-    char _unk0x02[0x6];
-    Object_140B00AA0_1* p08;                // 0x08
-};
 struct Object_140B00AA0_1
 {
     unsigned short n00;                     // 0x00
@@ -60,19 +49,7 @@ struct Object_140B00B60
 {
     short n00;                              // 0x00
     char _unk0x02[0x6];
-    Object_140B00B60_1* p08;                // 0x08
-};
-struct Object_140B00B60_1
-{
-    unsigned short n00;                     // 0x00
-    char _unk0x02[0x6];
-    Object_140B00B60_1* p08;                // 0x08
-};
-struct Object_140B00C70
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x7];
-    Object_140B00C70_2* p08;                // 0x08
+    Object_140B00AA0* p08;                // 0x08
 };
 struct Object_140B00C70_3
 {
@@ -110,11 +87,6 @@ struct Object_140B00DC0
     Object_140B00DC0_1 at02[1];             // 0x02
 };
 #pragma pack(pop)
-struct Object_140B00ED0
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
-};
 struct Object_140B00ED0_1
 {
     char _unk0x00[0x4];
@@ -133,22 +105,12 @@ struct Object_140B00F40_1
     int n04;                                // 0x04
     Object_140B00F40_1* p08;                // 0x08
 };
-struct Object_140B00FC0
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
-};
 struct Object_140B00FC0_1
 {
     unsigned short n00;                 // 0x00
     char _unk0x02[0x2];
     int n04;                            // 0x04
     void* p08;                          // 0x08
-};
-struct Object_140B01040
-{
-    char _unk0x00[0x8];
-    Object_140B01040_1* p08;                // 0x08
 };
 struct Object_140B01040_1
 {
@@ -169,17 +131,6 @@ struct Object_140B010C0_1
     char _unk0x02[0x2];
     int n04;                                // 0x04
     Object_140B010C0_1* p08;                // 0x08
-};
-struct Object_140B01260
-{
-    unsigned short n00;                 // 0x00
-    char _unk0x02[0x6];
-    void* p08;                          // 0x08
-};
-struct Object_140B01260_1
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
 };
 struct Object_140B01320
 {
@@ -214,9 +165,7 @@ struct Object_140B01AD0_1
 };
 
 
-
-
-static void sub_0000000140B01260(Object_140B01260* pArg1);
+static void sub_0000000140B01260(Object_140B00AA0* pArg1);
 static void sub_0000000140B01320(void* pArg1, void* pArg2, unsigned short nArg3);
 void sub_0000000140B01AD0(Object_140B01AD0_1* pArg1, void* pArg2);
 
@@ -227,7 +176,7 @@ void sub_0000000140B00A30(Unk_1401979B0_Cache* pArg1)
     Unk_1401979B0_Cache* pTextHead = pArg1;
 #line 74 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Text\\Text.cpp"
     BC_ASSERT(pTextHead);
-    sub_0000000140B01260((Object_140B01260*)((Object_140B01260_1*)pTextHead));
+    sub_0000000140B01260((Object_140B00AA0*)((Object_140B00AA0*)pTextHead));
     void* pLocal1 = sub_0000000141A00380();
     sub_0000000140B01840(pLocal1, pTextHead);
 }
@@ -238,13 +187,13 @@ void sub_0000000140B00AA0(Object_140B00AA0* pArg1, unsigned short nArg2, int nAr
     Object_140B00AA0* pTextHead = pArg1;
 #line 87 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Text\\Text.cpp"
     BC_ASSERT(pTextHead);
-    Object_140B00AA0_1* pLocal1 = pTextHead->p08;
+    Object_140B00AA0_1* pLocal1 = ((Object_140B00AA0_1 *)pTextHead->p08);
     Object_140B00AA0_1* pLocal2 = (Object_140B00AA0_1*)sub_0000000140B01A40(sub_0000000141A00380());
     pLocal2->p08 = pLocal1;
     pLocal2->n00 = nArg2;
     pLocal2->n04 = nArg3;
-    pTextHead->p08 = pLocal2;
-    ++pTextHead->n00;
+    (*(Object_140B00AA0_1 **)&pTextHead->p08) = pLocal2;
+    ++(*(short*)&pTextHead->n00);
 }
 
 // 0x0000000140B00B60
@@ -253,8 +202,8 @@ void sub_0000000140B00B60(Object_140B00B60* pArg1, unsigned short nArg2)
     Object_140B00B60* pTextHead = pArg1;
 #line 105 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Text\\Text.cpp"
     BC_ASSERT(pTextHead);
-    Object_140B00B60_1* pLocal1 = nullptr;
-    Object_140B00B60_1* pLocal2 = pTextHead->p08;
+    Object_140B00AA0* pLocal1 = nullptr;
+    Object_140B00AA0* pLocal2 = pTextHead->p08;
     while (pLocal2)
     {
         if (pLocal2->n00 == nArg2)
@@ -275,16 +224,16 @@ void sub_0000000140B00B60(Object_140B00B60* pArg1, unsigned short nArg2)
 }
 
 // 0x0000000140B00C70
-void sub_0000000140B00C70(Object_140B00C70* pArg1, Object_140B00C70_1* pMsgList)
+void sub_0000000140B00C70(Object_140B00AA0* pArg1, Object_140B00C70_1* pMsgList)
 {
-    Object_140B00C70* pTextHead = pArg1;
+    Object_140B00AA0* pTextHead = pArg1;
 #line 228 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Text\\Text.cpp"
     BC_ASSERT(pTextHead != nullptr);
 #line 229 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Text\\Text.cpp"
     BC_ASSERT(pMsgList != nullptr);
     memset(pMsgList, 0, 34);
-    Object_140B00C70_2* pLocal1 = pTextHead->p08;
-    pMsgList->n00 = pTextHead->n00;
+    Object_140B00C70_2* pLocal1 = ((Object_140B00C70_2 *)pTextHead->p08);
+    pMsgList->n00 = (*(unsigned char*)&pTextHead->n00);
     int Offset = 0;
     while (pLocal1)
     {
@@ -307,7 +256,7 @@ void sub_0000000140B00DC0(Object_140B00AA0* pArg1, Object_140B00DC0* pMsgList)
     BC_ASSERT(pTextHead != nullptr);
 #line 257 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Text\\Text.cpp"
     BC_ASSERT(pMsgList != nullptr);
-    sub_0000000140B01260((Object_140B01260*)pTextHead);
+    sub_0000000140B01260(pTextHead);
 #line 262 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Text\\Text.cpp"
     BC_ASSERT(pMsgList->bCount < 8);
     for (int nLocal1 = 0; nLocal1 < pMsgList->bCount; ++nLocal1)
@@ -355,7 +304,7 @@ unsigned short sub_0000000140B00F40(Object_140B00F40* pArg1, int nArg2)
 // 0x0000000140B00FC0
 unsigned short sub_0000000140B00FC0(void* pArg1, int nArg2)
 {
-    Object_140B00FC0* pLocal1 = (Object_140B00FC0*)pArg1;
+    Object_140B00ED0* pLocal1 = (Object_140B00ED0*)pArg1;
     Object_140B00FC0_1* pLocal2 = (Object_140B00FC0_1*)pLocal1->p08;
     int nLocal3 = 0;
     while (pLocal2)
@@ -374,10 +323,10 @@ unsigned short sub_0000000140B00FC0(void* pArg1, int nArg2)
 }
 
 // 0x0000000140B01040
-unsigned short sub_0000000140B01040(Object_140B01040* pArg1, int nArg2)
+unsigned short sub_0000000140B01040(Object_140B00ED0* pArg1, int nArg2)
 {
-    Object_140B01040* pLocal1 = pArg1;
-    Object_140B01040_1* pLocal2 = pLocal1->p08;
+    Object_140B00ED0* pLocal1 = pArg1;
+    Object_140B01040_1* pLocal2 = ((Object_140B01040_1 *)pLocal1->p08);
     int nLocal3 = 0;
     while (pLocal2)
     {
@@ -426,15 +375,15 @@ void sub_0000000140B010C0(Object_140B010C0* pArg1)
 }
 
 // 0x0000000140B01260
-static void sub_0000000140B01260(Object_140B01260* pArg1)
+static void sub_0000000140B01260(Object_140B00AA0* pArg1)
 {
-    Object_140B01260_1* pLocal1 = (Object_140B01260_1*)pArg1->p08;
+    Object_140B00AA0* pLocal1 = (Object_140B00AA0*)pArg1->p08;
     while (pLocal1)
     {
-        void* pLocal2 = pLocal1->p08;
+        void* pLocal2 = ((void *)pLocal1->p08);
         void* pLocal3 = sub_0000000141A00380();
         sub_0000000140B018D0(pLocal3, pLocal1);
-        pLocal1 = (Object_140B01260_1*)pLocal2;
+        pLocal1 = (Object_140B00AA0*)pLocal2;
     }
     pArg1->n00 = 0;
 }

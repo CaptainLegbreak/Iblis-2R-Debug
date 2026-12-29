@@ -9,13 +9,14 @@
 #include "D2HaltAssert.h"
 #include "D2Common/DrlgPrivate.h"
 #include "D2R/TableRows.h"
+#include "D2Common/Types.h"
 
 
 struct D2ItemStrc;
 struct IAllocator;
 struct Interface_140B8A490;
 struct Object_140B88700_2;
-struct Object_140B893D0_1;
+struct Object_140B3E9D0_1;
 struct Object_140B893D0_2;
 struct Object_140B893D0_3;
 
@@ -37,12 +38,6 @@ struct Object_140B88700_2
 {
     int an00[1];                            // 0x00
     char _unk0x04[0x8];
-};
-struct Object_140B893D0_1
-{
-    char _unk0x00[0xB0];
-    int nB0;                            // 0xB0
-    int nB4;                            // 0xB4
 };
 struct Object_140B893D0_2
 {
@@ -217,7 +212,7 @@ void sub_0000000140B890E0(unsigned char nArg1, DRLG_LEVEL* pArg2)
 // 0x0000000140B893D0
 void sub_0000000140B893D0(unsigned char nArg1, DRLG_LEVEL* pArg2, int nArg3, int nArg4, int nArg5)
 {
-    Object_140B893D0_1* pLocal1 = (Object_140B893D0_1*)pArg2->p18;
+    Object_140B3E9D0_1* pLocal1 = (Object_140B3E9D0_1*)pArg2->p18;
     int nLocal2 = nArg4 - nArg3 + 1;
     int nLocal3 = 0;
     int nLocal4 = pLocal1->nB0;
@@ -251,7 +246,7 @@ void sub_0000000140B893D0(unsigned char nArg1, DRLG_LEVEL* pArg2, int nArg3, int
         int nLocal13 = ((Object_140B893D0_2*)pLocal8)[nLocal9].n00;
         int nLocal14 = ((Object_140B893D0_2*)pLocal8)[nLocal9].n04;
         int nLocal15 = nArg3 + sub_0000000140491100(&pArg2->tSeed, nLocal2);
-        if (DRLGOUTDOORS_TestOutdoorLevelPreset(nArg1, (Object_140B62580*)pArg2, nLocal13, nLocal14, nLocal15, 0, 15))
+        if (DRLGOUTDOORS_TestOutdoorLevelPreset(nArg1, pArg2, nLocal13, nLocal14, nLocal15, 0, 15))
         {
             DRLGOUTDOORS_SpawnOutdoorLevelPresetEx(nArg1, pArg2, nLocal13, nLocal14, nLocal15, -1, 0);
             ++nLocal3;

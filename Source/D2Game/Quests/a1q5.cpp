@@ -7,6 +7,7 @@
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/QuestsPrivate.h"
+#include "D2Game/Types.h"
 
 
 struct D2Act1Quest5StateStrc;
@@ -17,14 +18,13 @@ struct Object_140F11CF0;
 struct Object_140F11CF0_1;
 struct Object_140F1B4D0;
 struct Object_140F1B570;
-struct Object_140F1B570_ACT1Q5_Callback11_ScrollMessage;
 struct Object_140F1B570_ACT1Q5_Callback03_ChangedLevel;
 struct Object_140F1B6B0;
 struct Object_140F1B940;
 struct Object_140F1BC40;
 struct Object_140F1BC40_1;
 struct Object_140F1BC40_2;
-struct Object_140F1BCF0;
+struct Object_140D9F560;
 struct Object_140F1BCF0_1;
 struct Object_140F1BEE0;
 struct Object_140F1C170_1;
@@ -106,18 +106,15 @@ struct Object_140F1B570
     char _unk0x38[0x2C];
     unsigned short n64;                     // 0x64
 };
-struct Object_140F1B570_ACT1Q5_Callback11_ScrollMessage
-{
-    char _unk0x00[0x11A];
-    unsigned char n11A;                     // 0x11A
-    unsigned char n11B;                     // 0x11B
-};
 struct Object_140F1B570_ACT1Q5_Callback03_ChangedLevel
 {
     char _unk0x00[0x30];
     unsigned short n30;                     // 0x30
     char _unk0x32[0x32];
     unsigned short n64;                     // 0x64
+    char _unk0x66[0xB4];
+    unsigned char n11A;                     // 0x11A
+    unsigned char n11B;                     // 0x11B
 };
 struct Object_140F1B6B0
 {
@@ -153,15 +150,6 @@ struct Object_140F1BC40_2
 {
     char _unk0x00[0x8C];
     unsigned char n8C;                      // 0x8C
-};
-struct Object_140F1BCF0
-{
-    char _unk0x00[0x11];
-    unsigned char n11;                      // 0x11
-    char _unk0x12[0x2];
-    unsigned char n14;                      // 0x14
-    char _unk0x15[0xB];
-    unsigned char n20;                      // 0x20
 };
 struct Object_140F1BCF0_1
 {
@@ -263,7 +251,7 @@ static int ACT1Q5_UnitIterate_StatusCyclerEx(void* pArg1, void* pArg2, void* pAr
 static int ACT1Q5_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pArg1, void* pArg2, void* pArg3);
 void ACT1Q5_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140F1B940* pArg2);
 static int sub_0000000140F1BC40(Object_140F1BC40* pArg1, Object_140F1BC40_1* pArg2);
-void ACT1Q5_Callback00_NpcActivate(Object_140F1BCF0* pArg1, Object_140F1BCF0_1* pArg2);
+void ACT1Q5_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140F1BCF0_1* pArg2);
 static int ACT1Q5_UnitIterate_SetRewardGranted(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);
 static int ACT1Q5_UnitIterate_AttachCompletionSound(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);
 static void ACT1Q5_FinishCountessQuest(D2QuestDataStrc* pArg1);
@@ -297,7 +285,7 @@ int ACT1Q5_ObjectOperate_Moldy(D2QuestObjectArgStrc* pObjectParam)
         QUESTS_StateDebug(pQuest, 2, __FILE__, __LINE__);
         if (pQuest->fLastState < 1)
         {
-            D2Act1Quest5StateStrc* pState = (D2Act1Quest5StateStrc*)(char*)&pQuest->tState;
+            D2Act1Quest5StateStrc* pState = (D2Act1Quest5StateStrc*)&pQuest->tState;
             pState->bRead = 1;
         }
     }
@@ -472,7 +460,7 @@ void ACT1Q5_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140F1B940* p
     D2QuestDataStrc* pLocal1 = pArg1;
     short nLocal2 = pArg2->n28;
     unsigned short nLocal3 = pArg2->n30;
-    Object_140F1B570_ACT1Q5_Callback11_ScrollMessage* pLocal4 = (Object_140F1B570_ACT1Q5_Callback11_ScrollMessage*)(&pLocal1->tState);
+    Object_140F1B570_ACT1Q5_Callback03_ChangedLevel* pLocal4 = (Object_140F1B570_ACT1Q5_Callback03_ChangedLevel*)(&pLocal1->tState);
     if (nLocal3 == 127 && pLocal1->bNotIntro)
     {
         unsigned char nLocal5 = 0;
@@ -511,7 +499,7 @@ void ACT1Q5_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140F1B940* p
             (*(Fn_140F1B940*)&pLocal1->pfnStatus)(pLocal1);
         }
         int nLocal7 = ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg2->p18, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q5.cpp", 297);
-        if (((int(*)(void*, int, int))sub_0000000140F1B6B0)(pLocal4, nLocal7, 1) && ((int(*)(Object_140F1B570_ACT1Q5_Callback11_ScrollMessage*, int, int))ACT1Q5_UpdateUnitGUIDLists)(pLocal4, nLocal7, 1))
+        if (((int(*)(void*, int, int))sub_0000000140F1B6B0)(pLocal4, nLocal7, 1) && ((int(*)(Object_140F1B570_ACT1Q5_Callback03_ChangedLevel*, int, int))ACT1Q5_UpdateUnitGUIDLists)(pLocal4, nLocal7, 1))
             ((void(*)(void*, int, int))sub_0000000140F1B4D0)(pLocal4, nLocal7, 0);
     }
 }
@@ -528,9 +516,9 @@ static int sub_0000000140F1BC40(Object_140F1BC40* pArg1, Object_140F1BC40_1* pAr
 }
 
 // 0x0000000140F1BCF0
-void ACT1Q5_Callback00_NpcActivate(Object_140F1BCF0* pArg1, Object_140F1BCF0_1* pArg2)
+void ACT1Q5_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140F1BCF0_1* pArg2)
 {
-    Object_140F1BCF0* pLocal1 = pArg1;
+    Object_140D9F560* pLocal1 = pArg1;
     if (!pLocal1->n11)
         return;
     void* pLocal2 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArg2->p00, pArg2->p18);

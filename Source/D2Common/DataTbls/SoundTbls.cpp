@@ -6,29 +6,26 @@
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "D2Common/DataTblsPrivate.h"
+#include "D2R/DataTables.h"
+#include "D2Common/Types.h"
 
 
 struct BinField;
 struct Element_140AE3E00;
 struct Object_140ADF6E0;
-struct Object_140ADF6E0_1;
 struct Object_140ADF6E0_2;
 struct Object_140ADF6E0_3;
 struct Object_140ADF6E0_4;
 struct Object_140ADF6E0_5;
-struct Object_140AE0180;
 struct Object_140AE0180_1;
-struct Object_140AE0B60;
+struct D2DataTablesStrc;
 struct Object_140AE0BC0;
 struct Object_140AE0BC0_1;
 struct Object_140AE0BC0_2;
 struct Object_140AE1930;
 struct Object_140AE1930_1;
-struct Object_140AE1930_2;
 struct Object_140AE25B0;
 struct Object_140AE2970;
-struct Object_140AE30B0;
-struct Object_140AE30B0_1;
 struct Object_140AE5010;
 struct Vector_140AE3E00;
 
@@ -41,32 +38,30 @@ struct BinField
     long long nOffset;                      // 0x10
     void* pLink;                            // 0x18
 };
-struct Object_140ADF6E0
+struct Object_140ADF6E0_4
 {
-    char _unk0x00[0x4E0];
-    unsigned char n4E0;                 // 0x4E0
-    char _unk0x4E1[0x17];
-    void* p4F8;                         // 0x4F8
+    Object_140AE1930_1** p00;               // 0x00
+    int* p08;                               // 0x08
+    int* p10;                               // 0x10
 };
-struct Object_140ADF6E0_1
+#pragma pack(push, 1)
+struct Object_140AE1930
 {
-    void* _unk0x00[3];
-    unsigned char n18;                  // 0x18
-    unsigned char _unk0x19;
-    unsigned short _unk0x1A;
-    int _unk0x1C;
-    void* _unk0x20[2];
-    unsigned char n30;                  // 0x30
-    unsigned char _unk0x31;
-    unsigned short _unk0x32;
-    int _unk0x34;
-    void* _unk0x38[2];
-    unsigned char n48;                  // 0x48
-    unsigned char _unk0x49;
-    unsigned short _unk0x4A;
-    int _unk0x4C;
-    void* _unk0x50[3];
+    char _unk0x00[0x96];
+    unsigned char n96;                      // 0x96
+    char _unk0x97[0xC];
+    int aA3[1];                             // 0xA3
+    char _unk0xA7[0x14];
+    int nBB;                                // 0xBB
+    int nBF;                                // 0xBF
+    char _unk0xC3[0x4];
+    int nC7;                                // 0xC7
+    char _unk0xCB[0x8];
+    unsigned char nD3;                      // 0xD3
+    unsigned char nD4;                      // 0xD4
+    char _unk0xD5[0x63];
 };
+#pragma pack(pop)
 struct Object_140ADF6E0_2
 {
     void* p00;                          // 0x00
@@ -77,31 +72,13 @@ struct Object_140ADF6E0_3
 {
     void* _unk0x00[3];
 };
-struct Object_140ADF6E0_4
-{
-    void* _unk0x00[3];
-};
 struct Object_140ADF6E0_5 : Object_140ADF6E0_2
 {
     void* p18;                          // 0x18
 };
-struct Object_140AE0180
-{
-    char _unk0x00[0x4F8];
-    unsigned char n4F8;                 // 0x4F8
-    char _unk0x4F9[0x7];
-    unsigned char n500;                 // 0x500
-    char _unk0x501[0x17];
-    void* p518;                         // 0x518
-};
 struct Object_140AE0180_1
 {
     void* _unk0x00[4];
-};
-struct Object_140AE0B60
-{
-    char _unk0x00[0x4E0];
-    unsigned char n4E0;                 // 0x4E0
 };
 struct Object_140AE0BC0
 {
@@ -117,33 +94,10 @@ struct Object_140AE0BC0_2
 {
     int n00;                            // 0x00
 };
-#pragma pack(push, 1)
-struct Object_140AE1930
-{
-    char _unk0x00[0x96];
-    unsigned char n96;                      // 0x96
-    char _unk0x97[0xC];
-    int anA3[1];                            // 0xA3
-    char _unk0xA7[0x14];
-    int nBB;                                // 0xBB
-    int nBF;                                // 0xBF
-    char _unk0xC3[0x4];
-    int nC7;                                // 0xC7
-    char _unk0xCB[0x8];
-    unsigned char nD3;                      // 0xD3
-    unsigned char nD4;                      // 0xD4
-};
-#pragma pack(pop)
 struct Object_140AE1930_1
 {
     char _unk0x00[0x4E0];
     unsigned char n4E0;                     // 0x4E0
-};
-struct Object_140AE1930_2
-{
-    Object_140AE1930_1** p00;               // 0x00
-    int* p08;                               // 0x08
-    int* p10;                               // 0x10
 };
 struct Object_140AE25B0
 {
@@ -152,14 +106,6 @@ struct Object_140AE25B0
 struct Object_140AE2970
 {
     char _unk0x00[0x138];
-};
-struct Object_140AE30B0
-{
-    char _unk0x00[0x138];
-};
-struct Object_140AE30B0_1
-{
-    char _unk0x00[0x18];
 };
 struct Object_140AE5010
 {
@@ -172,11 +118,9 @@ struct Vector_140AE3E00
 };
 
 
-
-
 static int sub_0000000140AE0D20(void* pArg1);
-static void sub_0000000140AE1930(Object_140AE1930_2* pArg1, Object_140AE1930* pArg2);
-static void* sub_0000000140AE30B0(Object_140AE30B0_1* pArg1, Object_140AE30B0* pArg2, Object_140AE30B0* pArg3, Object_140AE30B0_1* pArg4);
+static void sub_0000000140AE1930(Object_140ADF6E0_4* pArg1, Object_140AE1930* pArg2);
+static void* sub_0000000140AE30B0(Object_140ADF6E0_4* pArg1, Object_140AE1930* pArg2, Object_140AE1930* pArg3, Object_140ADF6E0_4* pArg4);
 
 
 // 0x0000000140ADF6E0
@@ -184,14 +128,14 @@ void sub_0000000140ADF6E0(Object_140ADF6E0* pArg1)
 {
     BinField aLocal4[] = 
     {
-        {"Sound", 19, 47, 0, &pArg1->p4F8},
+        {"Sound", 19, 47, 0, (void **)&pArg1->n4F8},
         {"Filename", 1, 99, 50, nullptr},
         {"Volume Min", 4, 0, 181, nullptr},
         {"Volume Max", 4, 0, 182, nullptr},
         {"Group Weight", 4, 0, 179, nullptr},
         {"Pitch Min", 3, 0, 183, nullptr},
         {"Pitch Max", 3, 0, 185, nullptr},
-        {"Redirect", 21, 0, 187, &pArg1->p4F8},
+        {"Redirect", 21, 0, 187, (void **)&pArg1->n4F8},
         {"Channel", 1, 99, 212, nullptr},
         {"IsMusic", 29, 0, 175, nullptr},
         {"IsLocal", 29, 1, 175, nullptr},
@@ -223,9 +167,9 @@ void sub_0000000140ADF6E0(Object_140ADF6E0* pArg1)
         {"end", 0, 0, 0, nullptr}
     };
     sub_0000000140AE5120(&pArg1->n4E0);
-    sub_00000001419D8B70(pArg1->p4F8);
+    sub_00000001419D8B70((*(void **)&pArg1->n4F8));
     void* pLocal1 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SoundTbls.cpp", 95);
-    pArg1->p4F8 = pLocal1;
+    (*(void **)&pArg1->n4F8) = pLocal1;
     Object_140ADF6E0_2 tLocal3;
     void* pLocal2 = sub_0000000140AE2120(&tLocal3, 3, (void*)"sounds", aLocal4);
     sub_0000000140AE3D30(&pArg1->n4E0, pLocal2);
@@ -245,11 +189,11 @@ void sub_0000000140ADF6E0(Object_140ADF6E0* pArg1)
     Object_140ADF6E0_5 tC;
     (Object_140ADF6E0_2&)tC = tB;
     Object_140ADF6E0_4 tLocal10;
-    sub_0000000140AE30B0((Object_140AE30B0_1*)(&tLocal10), (Object_140AE30B0*)pLocal9, (Object_140AE30B0*)pLocal8, (Object_140AE30B0_1*)(&tC));
+    sub_0000000140AE30B0((Object_140ADF6E0_4*)(&tLocal10), (Object_140AE1930*)pLocal9, (Object_140AE1930*)pLocal8, (Object_140ADF6E0_4*)(&tC));
 }
 
 // 0x0000000140AE0180
-void sub_0000000140AE0180(Object_140AE0180* pArg1)
+void sub_0000000140AE0180(Object_140ADF6E0* pArg1)
 {
     BinField aLocal2[] = 
     {
@@ -302,10 +246,10 @@ void sub_0000000140AE0180(Object_140AE0180* pArg1)
 // 0x0000000140AE0B60
 void* sub_0000000140AE0B60(int nArg1)
 {
-    Object_140AE0B60* pLocal1 = (Object_140AE0B60*)DataTablesGetInstance(3);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(3);
     if (nArg1 >= 0 && nArg1 < sub_0000000140ADF5A0())
     {
-        return ((void*)&((D2DataTablesStrc*)pLocal1)->tbl04E0[nArg1]);
+        return ((void*)&(pLocal1)->tbl04E0[nArg1]);
     }
     return 0;
 }
@@ -347,7 +291,7 @@ static int sub_0000000140AE0D20(void* pArg1)
 }
 
 // 0x0000000140AE1930
-static void sub_0000000140AE1930(Object_140AE1930_2* pArg1, Object_140AE1930* pArg2)
+static void sub_0000000140AE1930(Object_140ADF6E0_4* pArg1, Object_140AE1930* pArg2)
 {
     pArg2->nBF = sub_0000000140AE0D20(&pArg2->nD4);
     int nLocal1 = sub_0000000140AE2F50(sub_0000000140AE2F20(&(*pArg1->p00)->n4E0), pArg2);
@@ -365,7 +309,7 @@ static void sub_0000000140AE1930(Object_140AE1930_2* pArg1, Object_140AE1930* pA
     else
         pArg2->n96 = 1;
     unsigned char nLocal2 = 0;
-    while (nLocal2 < 3 && pArg2->anA3[(unsigned long long)(unsigned int)nLocal2] != -1)
+    while (nLocal2 < 3 && pArg2->aA3[(unsigned long long)(unsigned int)nLocal2] != -1)
     {
         ++nLocal2;
     }
@@ -385,11 +329,11 @@ void* sub_0000000140AE2970(Object_140AE2970* pArg1, Object_140AE2970* pArg2, uns
 }
 
 // 0x0000000140AE30B0
-static void* sub_0000000140AE30B0(Object_140AE30B0_1* pArg1, Object_140AE30B0* pArg2, Object_140AE30B0* pArg3, Object_140AE30B0_1* pArg4)
+static void* sub_0000000140AE30B0(Object_140ADF6E0_4* pArg1, Object_140AE1930* pArg2, Object_140AE1930* pArg3, Object_140ADF6E0_4* pArg4)
 {
     for (; pArg2 != pArg3; ++pArg2)
     {
-        sub_0000000140AE1930((Object_140AE1930_2*)pArg4, (Object_140AE1930*)pArg2);
+        sub_0000000140AE1930(pArg4, pArg2);
     }
     *pArg1 = *pArg4;
     return pArg1;
