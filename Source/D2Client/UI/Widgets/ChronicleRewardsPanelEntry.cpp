@@ -26,7 +26,6 @@ struct Interface_143EF1D50;
 struct Object_140336000;
 struct Object_14038FF10;
 struct Object_1408C77A0_3;
-struct Object_1415B8DB0_1;
 struct Object_1415DAAE0;
 struct Object_143EF14C0;
 struct Object_143EF1AD0;
@@ -296,7 +295,7 @@ void sub_0000000143EF14C0(Object_143EF14C0* pArg1)
     if (pArg1->p568)
     {
         void* pLocal3 = pArg1->p568;
-        sub_00000001415B8DB0((Object_1415B8DB0_1*)pLocal3, fLocal2);
+        sub_00000001415B8DB0((Widget*)pLocal3, fLocal2);
         ((Interface_143EF14C0*)pArg1->p568)->vf3();
     }
     if (pArg1->p570)
@@ -307,7 +306,7 @@ void sub_0000000143EF14C0(Object_143EF14C0* pArg1)
         void* pLocal7 = pArg1->p570;
         D2StringViewStrc tLocal8;
         sub_0000000140384160((Object_140384160*)(&tLocal8), c_str(&tLocal4));
-        sub_00000001415D8460((Object_140533780*)pLocal7, &tLocal8);
+        sub_00000001415D8460((TextBoxWidget*)pLocal7, &tLocal8);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal4));
     }
     if (pArg1->p588)
@@ -318,7 +317,7 @@ void sub_0000000143EF14C0(Object_143EF14C0* pArg1)
         }
         else
         {
-            sub_00000001415DAAE0((Object_1415DAAE0*)pArg1->p588);
+            sub_00000001415DAAE0((Widget*)pArg1->p588);
         }
         switch (pArg1->m_chronicleRewardType)
         {
@@ -347,9 +346,9 @@ void sub_0000000143EF14C0(Object_143EF14C0* pArg1)
 }
 
 // 0x0000000143EF1870
-void sub_0000000143EF1870(Object_143EF1870* pArg1)
+void sub_0000000143EF1870(ChronicleRewardsPanelEntry* pArg1)
 {
-    bool bLocal1 = sub_000000014074C0B0(pArg1->p588);
+    bool bLocal1 = sub_000000014074C0B0((*(ToggleButtonWidget **)&pArg1->m_skillSelectedCheckbox));
     switch (Byte(pArg1->n558))
     {
     case Byte(1):
@@ -387,7 +386,7 @@ void sub_0000000143EF1870(Object_143EF1870* pArg1)
 }
 
 // 0x0000000143EF1A90
-void sub_0000000143EF1A90(Object_143EF1870* pArg1, void* pArg2, unsigned char nArg3)
+void sub_0000000143EF1A90(ChronicleRewardsPanelEntry* pArg1, void* pArg2, unsigned char nArg3)
 {
     pArg1->p560 = pArg2;
     pArg1->n558 = nArg3;
@@ -402,8 +401,8 @@ void sub_0000000143EF1AD0(ChronicleRewardsPanelEntry* pThis, Object_143EF1AD0* p
     Object_140365B90 tLocal4;
     Object_143EF1AD0_3* pLocal5;
     void* pLocal6;
-    if (sub_00000001403670A0(pLocal2, sub_000000014035B680_Arg(&tLocal4, (void*)"InputMessage", (void*)12)) && (pLocal6 = &pArg2->n88, sub_00000001403670A0(pLocal6, sub_000000014035B680_Arg(&tLocal3, (void*)"ControllerActionBegin", (void*)21))) && !sub_000000014158EA50() && (pLocal5 = (Object_143EF1AD0_3*)sub_0000000140699530(pArg2))->n10 == 0 && (Object_143EF3760*)pThis->m_skillSelectedCheckbox && sub_0000000143EF3760((Object_143EF3760*)pThis->m_skillSelectedCheckbox) && sub_00000001415E72F0((D2UIWidgetStrc*)pThis))
-        sub_00000001416A17F0((Object_143EF3760*)pThis->m_skillSelectedCheckbox);
+    if (sub_00000001403670A0(pLocal2, sub_000000014035B680_Arg(&tLocal4, (void*)"InputMessage", (void*)12)) && (pLocal6 = &pArg2->n88, sub_00000001403670A0(pLocal6, sub_000000014035B680_Arg(&tLocal3, (void*)"ControllerActionBegin", (void*)21))) && !sub_000000014158EA50() && (pLocal5 = (Object_143EF1AD0_3*)sub_0000000140699530(pArg2))->n10 == 0 && (Object_143EF3760*)pThis->m_skillSelectedCheckbox && sub_0000000143EF3760((ButtonWidget*)pThis->m_skillSelectedCheckbox) && sub_00000001415E72F0((D2UIWidgetStrc*)pThis))
+        sub_00000001416A17F0((Widget*)pThis->m_skillSelectedCheckbox);
     Object_140365B90 tLocal7;
     Object_143EF1AD0* pLocal8;
     if (nLocal1 && (pLocal8 = pArg2, sub_00000001403670A0(pLocal8, sub_000000014035B680_Arg(&tLocal7, (void*)"InputMessage", (void*)12))))
@@ -439,7 +438,7 @@ void sub_0000000143EF1D50(ChronicleRewardsPanelEntry* pThis)
         {
             tFrame1.pLocal2 = &pThis->n608;
             tFrame1.pLocal3 = pThis->m_rewardAnimation;
-            sub_00000001404109E0(tFrame1.pLocal2, (void*)"%s", c_str(sub_00000001408C2CC0((Object_140533780*)tFrame1.pLocal3, &tFrame1.tLocal4)));
+            sub_00000001404109E0(tFrame1.pLocal2, (void*)"%s", c_str(sub_00000001408C2CC0((ImageWidget*)tFrame1.pLocal3, &tFrame1.tLocal4)));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tFrame1.tLocal4));
             tFrame1.nLocal5 = tFrame1.pLocal1->n04;
             tFrame1.pLocal6 = &pThis->n608;
@@ -453,12 +452,12 @@ void sub_0000000143EF1D50(ChronicleRewardsPanelEntry* pThis)
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tFrame1.tLocal14));
             tFrame1.pLocal15 = pThis->m_rewardAnimation;
             D2StringStrc tLocal17;
-            tFrame1.nLocal16 = (unsigned char)sub_00000001406085D0(&pThis->n608, c_str(sub_00000001408C2CC0((Object_140533780*)tFrame1.pLocal15, &tLocal17)));
+            tFrame1.nLocal16 = (unsigned char)sub_00000001406085D0(&pThis->n608, c_str(sub_00000001408C2CC0((ImageWidget*)tFrame1.pLocal15, &tLocal17)));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal17));
             if (tFrame1.nLocal16)
             {
                 tFrame1.pLocal18 = pThis->m_rewardAnimation;
-                sub_00000001408C2D20((Object_140533780*)tFrame1.pLocal18, &pThis->n608);
+                sub_00000001408C2D20((ImageWidget*)tFrame1.pLocal18, &pThis->n608);
                 ((Interface_143EF1D50*)pThis->m_rewardAnimation)->vf1();
             }
         }
@@ -551,7 +550,7 @@ void* sub_0000000143EF2D90(ChronicleRewardsPanelEntry* pThis, void* pArg2, void*
     sub_000000014199B5A0(&pThis->n608);
     void* pLocal1 = &pThis->n930;
     sub_0000000143EF2C40(pLocal1, std::initializer_list<Element_143EF2680>{ Element_143EF2680{ 0, (unsigned char)97 }, Element_143EF2680{ 1, (unsigned char)115 }, Element_143EF2680{ 2, (unsigned char)110 }, Element_143EF2680{ 3, (unsigned char)112 }, Element_143EF2680{ 4, (unsigned char)98 }, Element_143EF2680{ 5, (unsigned char)100 }, Element_143EF2680{ 6, (unsigned char)105 }, Element_143EF2680{ 7, (unsigned char)119 } }, Extra2_143EF2C40(), Extra3_143EF2C40());
-    return (Type_143EF2D90*)pThis;
+    return pThis;
 }
 
 // 0x0000000143EF3200
@@ -601,7 +600,7 @@ Object_143EF36F0* sub_0000000143EF36F0(void* pOwner, void* pFirst, void* pSecond
 }
 
 // 0x0000000143EF3760
-bool sub_0000000143EF3760(Object_143EF3760* pArg1)
+bool sub_0000000143EF3760(ButtonWidget* pArg1)
 {
     return pArg1->n67A == 0;
 }

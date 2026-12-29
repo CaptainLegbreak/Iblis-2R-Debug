@@ -17,7 +17,6 @@ struct Interface_143F76A00;
 struct Interface_143F76A00_1;
 struct Object_1415B5BF0;
 struct Object_143F76A00_2;
-struct Object_143F76A00_3;
 struct sub_00000001403C03E0_Pair;
 
 
@@ -64,11 +63,6 @@ struct Object_1415B5BF0
 struct Object_143F76A00_2
 {
     void* _unk0x00[2];
-};
-struct Object_143F76A00_3
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
 };
 struct sub_00000001403C03E0_Pair
 {
@@ -135,7 +129,7 @@ void sub_0000000143F76A00(LevelNamePanel* pThis)
                     void* pLocal7 = (unsigned char*)&pThis->m_denOfEvilQuestHack.pData;
                     Object_143F76A00_2 tLocal8;
                     ((sub_00000001403C03E0_Pair*)pLocal7)->Make(&tLocal8);
-                    sub_00000001415D8460((Object_140533780*)pLocal6, &tLocal8);
+                    sub_00000001415D8460((TextBoxWidget*)pLocal6, &tLocal8);
                 }
                 else
                 {
@@ -144,7 +138,7 @@ void sub_0000000143F76A00(LevelNamePanel* pThis)
                     void* pLocal11 = pThis->m_textWidget;
                     D2StringViewStrc tLocal12;
                     sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal12)), StrGetStringByKey(blz::string_view((const char*)pLocal10)));
-                    sub_00000001415D8460((Object_140533780*)pLocal11, &tLocal12);
+                    sub_00000001415D8460((TextBoxWidget*)pLocal11, &tLocal12);
                 }
                 ((Interface_143F76A00_1*)pThis->m_textWidget)->vf9(1);
                 ((Interface_143F76A00_1*)pThis->m_textWidget)->vf10(1);
@@ -153,7 +147,7 @@ void sub_0000000143F76A00(LevelNamePanel* pThis)
                     void* pLocal13 = pThis->m_desecratedTextWidget;
                     D2StringViewStrc tLocal14;
                     sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal14)), StrGetStringByKey(blz::string_view("EnteringDesecratedLevelNotification")));
-                    sub_00000001415D8460((Object_140533780*)pLocal13, &tLocal14);
+                    sub_00000001415D8460((TextBoxWidget*)pLocal13, &tLocal14);
                     ((Interface_143F76A00*)pThis->m_desecratedTextWidget)->vf9(1);
                     ((Interface_143F76A00*)pThis->m_desecratedTextWidget)->vf10(1);
                 }
@@ -237,7 +231,7 @@ void* sub_0000000143F77810(LevelNamePanel* pThis, void* pArg2, void* pArg3)
     pThis->m_textWidget = nullptr;
     pThis->m_desecratedTextWidget = nullptr;
     __stosb((unsigned char*)(&pThis->p1A8), 0, 8);
-    return (Object_1415B5BF0*)pThis;
+    return pThis;
 }
 
 // 0x0000000143F778F0

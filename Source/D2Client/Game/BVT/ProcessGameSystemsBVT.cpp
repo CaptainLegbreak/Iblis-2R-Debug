@@ -9,6 +9,7 @@
 #include "D2R/Records.h"
 #include "D2Client/BVTPrivate.h"
 #include "D2Client/Types.h"
+#include "D2UI/Widgets.h"
 
 
 struct D2InventoryStrc;
@@ -839,7 +840,7 @@ void sub_00000001407AF900(void* pArg1)
     g_0000000149E8DEC8 = UISystem::GetPanel("NpcDialogPanel");
 #line 438 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
     BC_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
-    Object_1407BC9C0* pLocal1 = (Object_1407BC9C0*)sub_00000001407A4320(g_0000000149E8DEC8, (void*)"List");
+    ListWidget* pLocal1 = (ListWidget*)sub_00000001407A4320(g_0000000149E8DEC8, (void*)"List");
     sub_00000001415E7330(sub_00000001407BC9C0(pLocal1, 1));
     sub_0000000141600C40(pLocal1, 1);
     Object_140356B90 tLocal2;
@@ -1058,7 +1059,7 @@ void sub_00000001407B2490(void* pArg1)
     g_0000000149E8DEC8 = UISystem::GetPanel("ScrollSpeechPanel");
 #line 559 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
     BC_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
-    sub_00000001408DB240((Object_140533780*)sub_00000001407A4360(g_0000000149E8DEC8, (void*)"ScrollSpeechWidget"));
+    sub_00000001408DB240((ScrollingSpeechWidget*)sub_00000001407A4360(g_0000000149E8DEC8, (void*)"ScrollSpeechWidget"));
     sub_00000001404BA3C0(g_0000000149E8DDFC);
 }
 
@@ -1068,7 +1069,7 @@ void sub_00000001407B2540(void* pArg1)
     g_0000000149E8DEC8 = UISystem::GetPanel("ScrollSpeechPanel");
 #line 332 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
     BC_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
-    sub_00000001408DB240((Object_140533780*)sub_00000001407A4360(g_0000000149E8DEC8, (void*)"ScrollSpeechWidget"));
+    sub_00000001408DB240((ScrollingSpeechWidget*)sub_00000001407A4360(g_0000000149E8DEC8, (void*)"ScrollSpeechWidget"));
 }
 
 // 0x00000001407B2960
@@ -1207,7 +1208,7 @@ void sub_00000001407B3970(void* pArg1)
 #line 590 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
     BC_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
     void* pLocal1 = sub_00000001407A4320(g_0000000149E8DEC8, (void*)"List");
-    sub_00000001415E7330((Object_1415E7330**)sub_00000001407BC9C0((Object_1407BC9C0*)pLocal1, 0));
+    sub_00000001415E7330((Object_1415E7330**)sub_00000001407BC9C0((ListWidget*)pLocal1, 0));
     sub_0000000141600C40(pLocal1, 1);
     Object_140365B90 tLocal2;
     Object_1407B3970 tLocal3;
@@ -1325,7 +1326,7 @@ bool sub_00000001407B4710(void* pArg1)
 #line 261 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
     BC_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
     void* pLocal1 = sub_00000001407A4320(g_0000000149E8DEC8, (void*)"List");
-    sub_00000001415E7330(sub_00000001407BC9C0((Object_1407BC9C0*)pLocal1, 0));
+    sub_00000001415E7330(sub_00000001407BC9C0((ListWidget*)pLocal1, 0));
     sub_0000000141600C40(pLocal1, 1);
     Object_140365B90 tLocal2;
     Object_1407B4710 tLocal3;
@@ -1584,7 +1585,7 @@ void sub_00000001407B7820(void* pArg1)
     g_0000000149E8DEC8 = UISystem::GetPanel("NpcDialogPanel");
 #line 459 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameSystemsBVT.cpp"
     BC_ASSERT_TEXT(g_0000000149E8DEC8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DEC8), "currPanel && currPanel->GetVisible()");
-    Object_1407BC9C0* pLocal1 = (Object_1407BC9C0*)sub_00000001407A4320(g_0000000149E8DEC8, (void*)"List");
+    ListWidget* pLocal1 = (ListWidget*)sub_00000001407A4320(g_0000000149E8DEC8, (void*)"List");
     sub_00000001415E7330(sub_00000001407BC9C0(pLocal1, 0));
     sub_0000000141600C40(pLocal1, 1);
     Object_140356B90 tLocal2;
@@ -1597,9 +1598,9 @@ void sub_00000001407B7820(void* pArg1)
 }
 
 // 0x00000001407BC9C0
-void* sub_00000001407BC9C0(Object_1407BC9C0* pArg1, int nArg2)
+void* sub_00000001407BC9C0(ListWidget* pArg1, int nArg2)
 {
-    void* pLocal1 = pArg1->pD8;
+    void* pLocal1 = pArg1->nD8;
     return sub_00000001415B1770(pLocal1, nArg2);
 }
 

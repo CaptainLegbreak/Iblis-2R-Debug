@@ -17,7 +17,6 @@ struct Object_140356B90;
 struct Object_14057EBF0_2;
 struct Object_143F93B40;
 struct Object_143F93C30_2;
-struct Object_143F942A0;
 struct sub_00000001403C03E0_Pair;
 struct sub_00000001415F2B80_Object;
 
@@ -73,15 +72,6 @@ struct Object_143F93C30_2
     unsigned short _unk0x1B2;
     int _unk0x1B4;
     void* _unk0x1B8[17];
-};
-struct Object_143F942A0
-{
-    void* p00;                          // 0x00
-    char _unk0x08[0x160];
-    void* p168;                         // 0x168
-    int n170;                           // 0x170
-    char _unk0x174[0x4];
-    unsigned char n178;                 // 0x178
 };
 struct sub_00000001403C03E0_Pair
 {
@@ -160,7 +150,7 @@ void sub_0000000143F93C30(EndGameTimerPanel* pThis)
                 void* pLocal16 = c_str(&pThis->n178);
                 void* pLocal17 = sub_00000001404109E0(&tLocal13, pLocal16, pLocal15);
                 ((sub_00000001403C03E0_Pair*)pLocal17)->Make(&tLocal18);
-                sub_00000001415D8460((Object_140533780*)pLocal14, &tLocal18);
+                sub_00000001415D8460((TextBoxWidget*)pLocal14, &tLocal18);
                 ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal13));
             }
         }
@@ -191,6 +181,6 @@ void* sub_0000000143F942A0(EndGameTimerPanel* pThis, void* pArg2, void* pArg3)
     pThis->p168 = 0;
     pThis->m_diabloDeathAnimTimerDelay = 10;
     sub_0000000140339830(&pThis->n178);
-    return (Object_143F942A0*)pThis;
+    return pThis;
 }
 

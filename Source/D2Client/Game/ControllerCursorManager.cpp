@@ -901,12 +901,6 @@ static float sub_00000001407388E0(void* pArg1, void* pArg2, void* pArg3)
     return sub_0000000140396180((Object_140396180*)(&pLocal2));
 }
 
-struct Object_140738940;
-struct Object_140738940_1;
-struct Object_140738940_4;
-struct Object_140738940_5;
-struct Object_140738940_6;
-struct Object_140738940_7;
 struct Rect_140738940
 {
     D2PointFStrc sub_000000014073B5A0();   // 0x000000014073B5A0
@@ -914,31 +908,6 @@ struct Rect_140738940
     D2PointFStrc sub_000000014073BB90();   // 0x000000014073BB90
     D2PointFStrc sub_000000014073BBE0();   // 0x000000014073BBE0
 };
-struct Object_140738940
-{
-    void* p00;                          // 0x00
-};
-struct Object_140738940_1
-{
-    void* p00;                          // 0x00
-};
-struct Object_140738940_4
-{
-    void* p00;                          // 0x00
-};
-struct Object_140738940_5
-{
-    void* p00;                          // 0x00
-};
-struct Object_140738940_6
-{
-    void* p00;                          // 0x00
-};
-struct Object_140738940_7
-{
-    void* p00;                          // 0x00
-};
-
 float sub_0000000140396180(const D2PointFStrc&);   // 0x0000000140396180
 // iblis: differs its types are the ones of the function below
 

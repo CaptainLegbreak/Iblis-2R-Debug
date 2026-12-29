@@ -251,7 +251,7 @@ void sub_0000000143F4DFB0(AttributeBallWidget* pThis)
                 int nLocal18 = 1;
                 nLocal13 = ((Object_1403B8CA0_7*)sub_00000001403BE2E0(&nLocal18, &nLocal13))->n00;
             }
-            void* pLocal19 = sub_00000001407447A0((Object_140533780*)pThis->p618);
+            void* pLocal19 = sub_00000001407447A0((TextBoxWidget*)pThis->p618);
             int nLocal20 = nLocal13;
             void* pLocal21 = StrGetStringById(((Object_143F4DFB0*)sub_0000000143F50BD0(pThis))->n1C);
             sub_00000001404109E0(pLocal19, pLocal21, nLocal20, nLocal16);
@@ -298,12 +298,12 @@ void sub_0000000143F4E3C0(AttributeBallWidget* pThis)
                 if (pThis->p630)
                 {
                     void* pLocal8 = pThis->p630;
-                    sub_0000000143EF7430((Object_140533780*)pLocal8, 1, (Object_14040DCE0*)&aLocal9, (Object_143EF7430_2*)(&pThis->m_poisonHsvTransform.x));
+                    sub_0000000143EF7430((AbstractImageWidget*)pLocal8, 1, (Object_14040DCE0*)&aLocal9, (Object_143EF7430_2*)(&pThis->m_poisonHsvTransform.x));
                 }
                 if (pThis->p638)
                 {
                     void* pLocal10 = pThis->p638;
-                    sub_0000000143EF7430((Object_140533780*)pLocal10, 1, (Object_14040DCE0*)&aLocal9, (Object_143EF7430_2*)(&pThis->m_poisonHsvTransform.x));
+                    sub_0000000143EF7430((AbstractImageWidget*)pLocal10, 1, (Object_14040DCE0*)&aLocal9, (Object_143EF7430_2*)(&pThis->m_poisonHsvTransform.x));
                 }
             }
             else
@@ -320,7 +320,7 @@ void sub_0000000143F4E3C0(AttributeBallWidget* pThis)
                         Object_143F4E3C0_5 tLocal14 = {};
                         void* pLocal12 = pThis->p630;
                         void* pLocal13 = sub_000000014040DCE0((Object_14040DCE0*)(&tLocal14));
-                        sub_0000000143EF7430((Object_140533780*)pLocal12, 0, (Object_14040DCE0*)pLocal13, (Object_143EF7430_2*)(&tLocal11));
+                        sub_0000000143EF7430((AbstractImageWidget*)pLocal12, 0, (Object_14040DCE0*)pLocal13, (Object_143EF7430_2*)(&tLocal11));
                     }
                     if (pThis->p638)
                     {
@@ -331,7 +331,7 @@ void sub_0000000143F4E3C0(AttributeBallWidget* pThis)
                         Object_143F4E3C0_6 tLocal17 = {};
                         void* pLocal15 = pThis->p638;
                         void* pLocal16 = sub_000000014040DCE0((Object_14040DCE0*)(&tLocal17));
-                        sub_0000000143EF7430((Object_140533780*)pLocal15, 0, (Object_14040DCE0*)pLocal16, (Object_143EF7430_2*)(&tLocal11.f10));
+                        sub_0000000143EF7430((AbstractImageWidget*)pLocal15, 0, (Object_14040DCE0*)pLocal16, (Object_143EF7430_2*)(&tLocal11.f10));
                     }
                 }
             }
@@ -350,9 +350,9 @@ void sub_0000000143F4E3C0(AttributeBallWidget* pThis)
                     if (pThis->p630)
                     {
                         void* pLocal25 = pThis->p630;
-                        sub_0000000143F088D0((Object_140533780*)pLocal25, (Object_143F088D0_1*)(&tLocal24));
+                        sub_0000000143F088D0((AbstractImageWidget*)pLocal25, (Object_143F088D0_1*)(&tLocal24));
                         void* pLocal26 = pThis->p630;
-                        sub_000000014069E5A0((Object_14069E5A0*)pLocal26, pThis->m_potionPreviewTransparency);
+                        sub_000000014069E5A0((AbstractImageWidget*)pLocal26, pThis->m_potionPreviewTransparency);
                         ((Interface_143F4E3C0_1*)pThis->p630)->vf3();
                     }
                     else
@@ -375,9 +375,9 @@ void sub_0000000143F4E3C0(AttributeBallWidget* pThis)
                 if (pThis->p630)
                 {
                     void* pLocal31 = pThis->p630;
-                    sub_000000014069E5A0((Object_14069E5A0*)pLocal31, 1.0f);
+                    sub_000000014069E5A0((AbstractImageWidget*)pLocal31, 1.0f);
                     void* pLocal32 = pThis->p630;
-                    sub_0000000143F088D0((Object_140533780*)pLocal32, (Object_143F088D0_1*)(&tLocal30));
+                    sub_0000000143F088D0((AbstractImageWidget*)pLocal32, (Object_143F088D0_1*)(&tLocal30));
                 }
                 else
                 {
@@ -395,8 +395,8 @@ void sub_0000000143F4E3C0(AttributeBallWidget* pThis)
                     ((Interface_143F4E3C0*)pThis->p638)->vf10(1);
                     int nLocal37 = (int)((float)sub_00000001408DC000(pThis) * (1.0f - fLocal36) - (float)sub_00000001408DC000(pThis->p638) * sub_000000014069E330((Object_14069E330*)pThis->p638) / 2.0f);
                     void* pLocal38 = pThis->p638;
-                    sub_00000001415B0C20((Object_140533780*)pLocal38, pThis->n640 + nLocal37);
-                    int nLocal39 = sub_0000000140FB2240((Object_140533780*)pThis->p638);
+                    sub_00000001415B0C20((Widget*)pLocal38, pThis->n640 + nLocal37);
+                    int nLocal39 = sub_0000000140FB2240((Widget*)pThis->p638);
                     int nLocal40 = 0;
                     if (0.5f > fLocal36)
                     {
@@ -484,24 +484,24 @@ static void* sub_0000000143F4F690(void* pArg1, D2RectStrc* pArg2, int nArg3, int
 }
 
 // 0x0000000143F50570
-void* sub_0000000143F50570(Object_143F50570* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F50570(AttributeBallWidget* pArg1, void* pArg2, void* pArg3)
 {
-    Object_1415E8B70((FocusableWidget*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489C7350;
-    pArg1->n558 = 2;
-    pArg1->n55C = 0;
-    (*(float*)&pArg1->n560) = 0.25f;
-    (*(float*)&pArg1->n564) = 1.0f;
-    (*(float*)&pArg1->n568) = 1.0f;
-    pArg1->n56C = 1;
-    void* pLocal1 = &pArg1->n570;
+    Object_1415E8B70(pArg1, pArg2, pArg3);
+    (*(void **)&pArg1->pVTable) = g_00000001489C7350;
+    (*(int*)&pArg1->m_attribute) = 2;
+    pArg1->m_minLiquidHeight = 0;
+    (*(float*)&pArg1->m_potionPreviewTransparency) = 0.25f;
+    (*(float*)&pArg1->m_maxSmoothingSeconds) = 1.0f;
+    (*(float*)&pArg1->m_jumpSmoothingSeconds) = 1.0f;
+    (*(unsigned char*)&pArg1->m_smoothDecrease) = 1;
+    void* pLocal1 = &pArg1->m_textDisplayName.pData;
     unsigned char nLocal2;
     ((void*(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(pLocal1, (void const*)"ValueDisplay", (unsigned long long)sub_0000000140335370(&nLocal2));
-    sub_0000000140339830(&pArg1->n598);
+    sub_0000000140339830(&pArg1->m_filename.pData);
     sub_000000014041C410(&pArg1->n5C0);
     sub_0000000143F50750(&pArg1->n5D0);
     pArg1->p618 = nullptr;
-    __stosb((unsigned char*)(&pArg1->n620), 0, 16);
+    __stosb((unsigned char*)(&pArg1->m_poisonHsvTransform.x), 0, 16);
     pArg1->p630 = nullptr;
     pArg1->p638 = nullptr;
     pArg1->n640 = 0;

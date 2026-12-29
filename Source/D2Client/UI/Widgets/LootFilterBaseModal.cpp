@@ -13,7 +13,6 @@ struct D2Record1403C3FE0Strc;
 struct Object_140356B90;
 struct Object_143F38800;
 struct Object_143F38800_4;
-struct Object_143F38FE0;
 struct PropertyStore;
 struct Temp_140335510;
 
@@ -31,13 +30,6 @@ struct Object_143F38800_4
 {
     char _unk0x00[0x10];
     int n10;                                // 0x10
-};
-struct Object_143F38FE0
-{
-    void* p00;                          // 0x00
-    char _unk0x08[0x298];
-    void* p2A0;                         // 0x2A0
-    void* p2A8;                         // 0x2A8
 };
 struct Temp_140335510
 {
@@ -147,6 +139,6 @@ void* sub_0000000143F38FE0(LootFilterBaseModal* pThis, void* pArg2, void* pArg3)
     (void*&)pThis->pVTable = g_00000001489C21F8;
     pThis->m_parent = 0;
     pThis->m_viewModel = 0;
-    return (Object_143F38FE0*)pThis;
+    return (LootFilterBaseModal*)pThis;
 }
 

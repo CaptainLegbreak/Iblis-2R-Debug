@@ -14,6 +14,13 @@
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 
+#pragma pack(push, 1)
+struct VideoOptionsPanel_View                 // members of a widget here that its class does not name yet
+{
+    char _unk0x00[0xAC];
+    Object_143F088D0_1 tAC;                 // 0xAC
+};
+#pragma pack(pop)
 struct Buffer;
 struct ColorParts_143EFF950;
 struct D2ButtonWidgetStrc;
@@ -37,7 +44,6 @@ struct Object_14069E5A0;
 struct Object_1410249B0;
 struct Object_1415B0AE0;
 struct Object_1415DAAE0;
-struct Object_14161BE80_1;
 struct Object_14169F850;
 struct Object_1416B4AB0;
 struct Object_142A48110;
@@ -134,7 +140,6 @@ struct Object_143F01650_8;
 struct Object_143F01650_9;
 struct Object_143F01A40_1;
 struct Object_143F03150;
-struct Object_143F074F0;
 struct Object_143F07670_1;
 struct Object_143F082E0;
 struct Object_143F08470;
@@ -716,33 +721,6 @@ struct Object_143F03150
     char _unk0x00[0x28];
     void* p28;                              // 0x28
 };
-struct Object_143F074F0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x198];
-    void* p1A0;                             // 0x1A0
-    unsigned char n1A8;                     // 0x1A8
-    char _unk0x1A9[0xF];
-    unsigned char n1B8;                     // 0x1B8
-    char _unk0x1B9[0xF];
-    unsigned char n1C8;                     // 0x1C8
-    char _unk0x1C9[0x7];
-    unsigned char n1D0;                     // 0x1D0
-    char _unk0x1D1[0x1F];
-    unsigned char n1F0;                     // 0x1F0
-    char _unk0x1F1[0x17];
-    unsigned char n208;                     // 0x208
-    char _unk0x209[0x17];
-    unsigned char n220;                     // 0x220
-    char _unk0x221[0x17];
-    unsigned char n238;                     // 0x238
-    char _unk0x239[0x17];
-    unsigned char n250;                     // 0x250
-    char _unk0x251[0x17];
-    unsigned char n268;                     // 0x268
-    char _unk0x269[0x17];
-    unsigned char n280;                     // 0x280
-};
 struct Object_143F082E0
 {
     char aData[0x298];
@@ -932,14 +910,14 @@ void sub_0000000143EFDD80(VideoOptionsPanel* pThis)
     if (!sub_0000000140336690())
     {
         void* pLocal38 = sub_00000001437D54F0(280);
-        sub_0000000143EDE5E0((Object_143F01BE0*)pThis, pLocal38 ? (Object_143EDE5E0*)sub_0000000143F07670((Object_143EE2A40*)pLocal38) : 0);
+        sub_0000000143EDE5E0(pThis, pLocal38 ? (Object_143EDE5E0*)sub_0000000143F07670((Object_143EE2A40*)pLocal38) : 0);
         D2StringViewStrc tLocal40;
         void* pLocal39 = &tLocal40;
         Object_143EFDD80_23 tLocal42;
         void* pLocal41 = &tLocal42;
         Object_143EFDD80_24 tLocal47 = {};
         void* pLocal43 = sub_00000001437D54F0(280);
-        void* pLocal44 = sub_0000000143EDE5E0((Object_143F01BE0*)pThis, pLocal43 ? (Object_143EDE5E0*)sub_0000000143F073B0((void**)pLocal43) : 0);
+        void* pLocal44 = sub_0000000143EDE5E0(pThis, pLocal43 ? (Object_143EDE5E0*)sub_0000000143F073B0((void**)pLocal43) : 0);
         void* pLocal45 = sub_0000000140384160((Object_140384160*)pLocal39, g_00000001489B8B53);
         void* pLocal46 = sub_0000000143F03E50(pLocal41, tLocal47.n00);
         sub_0000000143EDE1C0((Object_143F080B0*)pLocal44, pLocal46, pLocal45);
@@ -1250,7 +1228,7 @@ void sub_0000000143EFDD80(VideoOptionsPanel* pThis)
         sub_0000000143F04C00(pLocal230, &tLocal232, (void*)"FramerateTarget", &pLocal231);
     }
     sub_0000000143F01650(pThis);
-    sub_0000000143F01BE0((Object_143F01BE0*)pThis);
+    sub_0000000143F01BE0(pThis);
     sub_0000000143EDC4C0(pThis);
 }
 
@@ -1266,13 +1244,13 @@ void sub_0000000143EFF950(VideoOptionsPanel* pThis)
     {
         nMode = OsWindow::CurrentWindowMode(OsGetMainWindow());
         int nLocal3 = nMode;
-        if (nLocal3 != sub_000000014169F8A0((Object_14169F8A0*)pLocal1))
+        if (nLocal3 != sub_000000014169F8A0((Widget*)pLocal1))
         {
             if (!pThis->b198)
             {
-                sub_00000001416B4890((Object_14169F8A0*)pLocal1, nLocal3);
+                sub_00000001416B4890((DropdownListWidget*)pLocal1, nLocal3);
             }
-            void* pLocal4 = ((void*(*)(Object_143EE5090*, blz::string_view))sub_0000000143EDE720)((Object_143EE5090*)pThis, blz::string_view("ScreenResolution"));
+            void* pLocal4 = ((void*(*)(OptionsPanel*, blz::string_view))sub_0000000143EDE720)(pThis, blz::string_view("ScreenResolution"));
             if (pLocal4)
             {
                 ((Interface_143EFF950*)pLocal4)->vf2(pThis);
@@ -1306,19 +1284,19 @@ void sub_0000000143EFF950(VideoOptionsPanel* pThis)
                 sub_000000014376CC50(&tLocal10, (void*)"%dx%d", *(int*)((char*)&tLocal9 + 0), *(int*)((char*)&tLocal9 + 4));
                 Object_143EFF950_5 tLocal12;
                 void* pLocal11 = &tLocal12;
-                int nLocal13 = sub_00000001416B4C50((Object_14169F8A0*)pLocal5, ((sub_00000001403C03E0_Pair*)(&tLocal10))->Make(pLocal11));
+                int nLocal13 = sub_00000001416B4C50((DropdownListWidget*)pLocal5, ((sub_00000001403C03E0_Pair*)(&tLocal10))->Make(pLocal11));
                 if (nLocal13 != -1)
                 {
-                    sub_00000001416B4890((Object_14169F8A0*)pLocal5, nLocal13);
+                    sub_00000001416B4890((DropdownListWidget*)pLocal5, nLocal13);
                 }
                 else
                 {
-                    sub_00000001416B4BF0((Object_14169F8A0*)pLocal5, &tLocal10);
+                    sub_00000001416B4BF0((DropdownListWidget*)pLocal5, &tLocal10);
                 }
                 ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal10));
             }
         }
-        sub_000000014169F850((Object_14169F850*)pLocal5, &tText);
+        sub_000000014169F850((Widget*)pLocal5, &tText);
         if (sub_00000001403C2B70((D2StringStrc*)(&tText), (void*)"?"))
         {
             D2StringStrc tLocal15;
@@ -1349,7 +1327,7 @@ void sub_0000000143EFF950(VideoOptionsPanel* pThis)
         }
         else
         {
-            fLocal23 = (float)sub_00000001407715D0((Object_1407715D0*)pLocal22);
+            fLocal23 = (float)sub_00000001407715D0((SliderWidget*)pLocal22);
             ((Interface_143EFF950_1*)pLocal22)->vf25();
         }
         void* pLocal24 = sub_0000000142B78350();
@@ -1363,7 +1341,7 @@ void sub_0000000143EFF950(VideoOptionsPanel* pThis)
         {
             Object_1404EA4F0* pLocal27 = (Object_1404EA4F0*)sub_0000000142B782F0();
             ((Interface_143EFF950_2*)pLocal27->p10)->vf47(&tMemory.n00);
-            Object_143EFC460_2* pLocal28 = (Object_143EFC460_2*)((void*(*)(Object_143EE5090*, blz::string_view))sub_0000000143EDE720)((Object_143EE5090*)pThis, blz::string_view("TextureQuality"));
+            Object_143EFC460_2* pLocal28 = (Object_143EFC460_2*)((void*(*)(OptionsPanel*, blz::string_view))sub_0000000143EDE720)(pThis, blz::string_view("TextureQuality"));
             if (pLocal28)
             {
                 void* pLocal29 = FindDescendant(pThis, (char const*)c_str(&pLocal28->n98));
@@ -1374,7 +1352,7 @@ void sub_0000000143EFF950(VideoOptionsPanel* pThis)
                     {
                         Object_143EFF950_13 tLocal32;
                         void* pLocal31 = &tLocal32;
-                        int nLocal33 = (int)(long long)sub_000000014161BE80((Object_14161BE80_1*)pLocal30, sub_0000000143EE4E10((Object_143EE4E10*)pLocal30, pLocal31));
+                        int nLocal33 = (int)(long long)sub_000000014161BE80((CarouselWidget*)pLocal30, sub_0000000143EE4E10((CarouselWidget*)pLocal30, pLocal31));
                         void* pLocal34 = sub_0000000142B78350();
                         sub_0000000143F08960((Object_1403673C0*)pLocal34, nLocal33);
                     }
@@ -1441,14 +1419,14 @@ void sub_0000000143EFF950(VideoOptionsPanel* pThis)
                         tColor = *(Object_143EFF950_19*)(&tTo);
                     }
                 }
-                ((void(*)(Object_140533780*, Object_143EFF950_19))sub_0000000140744860)((Object_140533780*)pLocal38, tColor);
-                sub_0000000143F088D0((Object_140533780*)pLocal38, (Object_143F088D0_1*)(&tLocal2));
+                ((void(*)(AbstractImageWidget*, Object_143EFF950_19))sub_0000000140744860)((AbstractImageWidget*)pLocal38, tColor);
+                sub_0000000143F088D0((AbstractImageWidget*)pLocal38, (Object_143F088D0_1*)(&tLocal2));
                 Object_143EFF950_21 tLocal58;
                 tLocal58.n00 = pThis->m_vramUsageBarOffset.x;
                 tLocal58.n04 = pThis->m_vramUsageBarOffset.y;
                 ((Object_1415B0AE0*)pLocal38)->sub_00000001415B0AE0((void**)(&tLocal58));
-                sub_000000014162E310((Object_140533780*)pLocal38, 0.99000001f);
-                sub_000000014069E5A0((Object_14069E5A0*)pLocal38, 1.0f);
+                sub_000000014162E310((Widget*)pLocal38, 0.99000001f);
+                sub_000000014069E5A0((AbstractImageWidget*)pLocal38, 1.0f);
                 ((Interface_143EFF950_3*)pLocal38)->vf3();
             }
         }
@@ -1458,11 +1436,11 @@ void sub_0000000143EFF950(VideoOptionsPanel* pThis)
     {
         if (nLocal21)
         {
-            ((void(*)(Object_14161B5B0*, blz::string_view))sub_000000014161B5B0)((Object_14161B5B0*)pLocal59, blz::string_view("Off"));
+            ((void(*)(CarouselWidget*, blz::string_view))sub_000000014161B5B0)((CarouselWidget*)pLocal59, blz::string_view("Off"));
         }
         else
         {
-            sub_000000014161B680((Object_14161B5B0*)pLocal59);
+            sub_000000014161B680((CarouselWidget*)pLocal59);
         }
     }
     void* pLocal60 = sub_00000001406A2C30(pThis, (void*)"DynamicResolutionScaling");
@@ -1470,7 +1448,7 @@ void sub_0000000143EFF950(VideoOptionsPanel* pThis)
     {
         if (nLocal21)
         {
-            sub_00000001415DAAE0((Object_1415DAAE0*)pLocal60);
+            sub_00000001415DAAE0((Widget*)pLocal60);
         }
         else
         {
@@ -1581,7 +1559,7 @@ void sub_0000000143F005C0(VideoOptionsPanel* pThis, Object_14069B370* pArg2)
         }
         if (nLocal3)
         {
-            void* pLocal32 = ((void*(*)(Object_143EE5090*, blz::string_view))sub_0000000143EDE720)((Object_143EE5090*)pThis, blz::string_view("ScreenResolution"));
+            void* pLocal32 = ((void*(*)(OptionsPanel*, blz::string_view))sub_0000000143EDE720)(pThis, blz::string_view("ScreenResolution"));
             if (pLocal32)
             {
                 ((Interface_143F005C0_2*)pLocal32)->vf2(pThis);
@@ -1595,7 +1573,7 @@ void sub_0000000143F005C0(VideoOptionsPanel* pThis, Object_14069B370* pArg2)
 }
 
 // 0x0000000143F00E40
-void sub_0000000143F00E40(Object_143EE5090* pArg1)
+void sub_0000000143F00E40(VideoOptionsPanel* pArg1)
 {
     int nLocal1 = sub_0000000142A47E70((Object_14044F180*)&((Setting_14042D110&(*)())sub_000000014042D110)());
     void* pLocal2 = 0;
@@ -1638,7 +1616,7 @@ void sub_0000000143F00E40(Object_143EE5090* pArg1)
     }
     if (pLocal2)
     {
-        pArg1->n198 = 1;
+        (*(unsigned char*)&pArg1->b198) = 1;
         int nLocal3 = 0;
         for (; (void*)(long long)nLocal3 < sub_0000000143F09270(pLocal2); ++nLocal3)
         {
@@ -1659,7 +1637,7 @@ void sub_0000000143F00E40(Object_143EE5090* pArg1)
                         Object_143F00E40_4 tLocal11;
                         void* pLocal10 = &tLocal11;
                         void* pLocal12 = &((Object_143F00E40_5*)sub_0000000143F091D0(pLocal2, (void*)(long long)nLocal3))->n28;
-                        nLocal13 = (int)(long long)sub_000000014161BE80((Object_14161BE80_1*)pLocal9, ((sub_00000001403C03E0_Pair*)pLocal12)->Make(pLocal10));
+                        nLocal13 = (int)(long long)sub_000000014161BE80((CarouselWidget*)pLocal9, ((sub_00000001403C03E0_Pair*)pLocal12)->Make(pLocal10));
                         ((Object_142A48110*)pLocal8)->sub_0000000142A48110(nLocal13);
                         sub_000000014161B270(pLocal9, nLocal13);
                     }
@@ -1684,10 +1662,10 @@ void sub_0000000143F00E40(Object_143EE5090* pArg1)
                 }
             }
         }
-        Object_143EFC460_2* pLocal16 = (Object_143EFC460_2*)((void*(*)(Object_143EE5090*, blz::string_view))sub_0000000143EDE720)((Object_143EE5090*)pArg1, blz::string_view("TextureQuality"));
+        Object_143EFC460_2* pLocal16 = (Object_143EFC460_2*)((void*(*)(OptionsPanel*, blz::string_view))sub_0000000143EDE720)(pArg1, blz::string_view("TextureQuality"));
         if (pLocal16)
         {
-            void* pLocal17 = FindDescendant((Widget*)pArg1, (char const*)c_str(&pLocal16->n98));
+            void* pLocal17 = FindDescendant(pArg1, (char const*)c_str(&pLocal16->n98));
             if (pLocal17 && pLocal16->p90)
             {
                 void* pLocal18 = sub_0000000140FAE4D0(pLocal17);
@@ -1697,10 +1675,10 @@ void sub_0000000143F00E40(Object_143EE5090* pArg1)
                 }
             }
         }
-        Object_143EFC460_2* pLocal19 = (Object_143EFC460_2*)((void*(*)(Object_143EE5090*, blz::string_view))sub_0000000143EDE720)((Object_143EE5090*)pArg1, blz::string_view("GraphicPresets"));
+        Object_143EFC460_2* pLocal19 = (Object_143EFC460_2*)((void*(*)(OptionsPanel*, blz::string_view))sub_0000000143EDE720)(pArg1, blz::string_view("GraphicPresets"));
         if (pLocal19)
         {
-            void* pLocal20 = FindDescendant((Widget*)pArg1, (char const*)c_str(&pLocal19->n98));
+            void* pLocal20 = FindDescendant(pArg1, (char const*)c_str(&pLocal19->n98));
             if (pLocal20 && pLocal19->p90)
             {
                 void* pLocal21 = sub_0000000140FAE4D0(pLocal20);
@@ -1792,7 +1770,7 @@ void sub_0000000143F01650(void* pArg1)
             sub_0000000143F06BE0(&tLocal20, sub_000000014376CC50(&tLocal23, (void*)"%dx%d", *(int*)((char*)&tFrame1.tLocal14 + 16), *(int*)((char*)&tFrame1.tLocal14 + 20)));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal23));
         }
-        sub_00000001416B4AB0((Object_1416B4AB0*)tFrame1.pLocal1, &tLocal20);
+        sub_00000001416B4AB0((DropdownListWidget*)tFrame1.pLocal1, &tLocal20);
         ((SharedPtr_141472710*)(&tLocal20))->SharedPtr_141472710::~SharedPtr_141472710();
         sub_0000000142F43F00(&tFrame1.tLocal4);
         sub_0000000142F43EA0(&tLocal2);
@@ -1804,7 +1782,7 @@ void sub_0000000143F01A00(VideoOptionsPanel* pThis, void* pArg2)
 {
     sub_0000000143EDEC10(pThis, pArg2);
     sub_000000014042C060();
-    sub_0000000143F00E40((Object_143EE5090*)pThis);
+    sub_0000000143F00E40(pThis);
 }
 
 // 0x0000000143F01A40
@@ -1846,7 +1824,7 @@ void sub_0000000143F01A40(VideoOptionsPanel* pThis)
 }
 
 // 0x0000000143F01BE0
-void sub_0000000143F01BE0(Object_143F01BE0* pArg1)
+void sub_0000000143F01BE0(VideoOptionsPanel* pArg1)
 {
     sub_000000014042BC00(0, &pArg1->n1F0);
     sub_000000014042BC00(1, &pArg1->n208);
@@ -1858,7 +1836,7 @@ void sub_0000000143F01BE0(Object_143F01BE0* pArg1)
     int nLocal1 = sub_0000000142A47E70(sub_000000014042D110());
     if (sub_0000000140481490())
     {
-        Object_14161BE80_1* pLocal2 = (Object_14161BE80_1*)sub_0000000140FAE950(pArg1, (void*)"GraphicPresets");
+        CarouselWidget* pLocal2 = (CarouselWidget*)sub_0000000140FAE950(pArg1, (void*)"GraphicPresets");
         if (pLocal2)
         {
             D2StringViewStrc tLocal3;
@@ -1878,7 +1856,7 @@ void sub_0000000143F01BE0(Object_143F01BE0* pArg1)
         }
         return;
     }
-    Object_14161BE80_1* pLocal11 = (Object_14161BE80_1*)sub_0000000140FAE950(pArg1, (void*)"GraphicPresets");
+    CarouselWidget* pLocal11 = (CarouselWidget*)sub_0000000140FAE950(pArg1, (void*)"GraphicPresets");
     if (pLocal11)
     {
         D2StringViewStrc tLocal12;
@@ -1900,7 +1878,7 @@ static void sub_0000000143F01E80(void* pArg1)
 {
     void* pLocal1 = sub_0000000143F04720((void*)"VideoOptionsPanel");
     if (pLocal1)
-        sub_0000000143F00E40((Object_143EE5090*)pLocal1);
+        sub_0000000143F00E40((VideoOptionsPanel*)pLocal1);
 }
 
 // 0x0000000143F03150
@@ -1934,14 +1912,14 @@ void* sub_0000000143F073B0(void** pArg1)
 }
 
 // 0x0000000143F074F0
-void* sub_0000000143F074F0(Object_143F074F0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F074F0(VideoOptionsPanel* pArg1, void* pArg2, void* pArg3)
 {
-    sub_0000000143ECFE30((OptionsPanel*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489BA8C8;
+    sub_0000000143ECFE30(pArg1, pArg2, pArg3);
+    (*(void **)&pArg1->pVTable) = g_00000001489BA8C8;
     pArg1->p1A0 = nullptr;
-    __stosb((unsigned char*)(&pArg1->n1A8), 0, 16);
-    __stosb((unsigned char*)(&pArg1->n1B8), 0, 16);
-    __stosb((unsigned char*)(&pArg1->n1C8), 0, 8);
+    __stosb((unsigned char*)(&pArg1->m_vramUsageBarTintColor.r), 0, 16);
+    __stosb((unsigned char*)(&pArg1->m_vramUsageBarDefaultTintColor.r), 0, 16);
+    __stosb((unsigned char*)(&pArg1->m_vramUsageBarOffset.x), 0, 8);
     sub_0000000140587340(&pArg1->n1D0);
     sub_0000000140444520(&pArg1->n1F0);
     sub_0000000140444520(&pArg1->n208);
@@ -2010,9 +1988,9 @@ void sub_0000000143F08470(Object_143F08470* pArg1, void* pArg2)
 }
 
 // 0x0000000143F085A0
-void sub_0000000143F085A0(Object_143F085A0* pArg1, Object_143EE5090* pArg2)
+void sub_0000000143F085A0(Object_143F085A0* pArg1, OptionsPanel* pArg2)
 {
-    Object_14169F850* pLocal1 = (Object_14169F850*)sub_000000014169D6C0(pArg2, c_str(&pArg1->n98));
+    DropdownListWidget* pLocal1 = (DropdownListWidget*)sub_000000014169D6C0(pArg2, c_str(&pArg1->n98));
     if (pLocal1 && pArg1->p90)
     {
         pArg1->p90->Slot1();
@@ -2053,7 +2031,7 @@ void sub_0000000143F08820(void* pArg1, void* pArg2)
     {
         Object_14037A410 tLocal2;
         void* pLocal1 = &tLocal2;
-        Object_143EFC460_2* pLocal3 = (Object_143EFC460_2*)sub_0000000143EDE720((Object_143EE5090*)pArg2, sub_0000000140384160((Object_140384160*)pLocal1, (void*)"ScreenResolution"));
+        Object_143EFC460_2* pLocal3 = (Object_143EFC460_2*)sub_0000000143EDE720((OptionsPanel*)pArg2, sub_0000000140384160((Object_140384160*)pLocal1, (void*)"ScreenResolution"));
         if (pLocal3)
         {
             void* pLocal4 = &pLocal3->nC0;
@@ -2063,9 +2041,9 @@ void sub_0000000143F08820(void* pArg1, void* pArg2)
 }
 
 // 0x0000000143F088D0
-void sub_0000000143F088D0(Object_140533780* pArg1, Object_143F088D0_1* pArg2)
+void sub_0000000143F088D0(AbstractImageWidget* pArg1, Object_143F088D0_1* pArg2)
 {
-    pArg1->tAC = *pArg2;
+    ((VideoOptionsPanel_View*)pArg1)->tAC = *pArg2;
 }
 
 // 0x0000000143F08900
@@ -2087,10 +2065,10 @@ void sub_0000000143F08960(Object_1403673C0* pArg1, int nArg2)
 }
 
 // 0x0000000143F08A40
-unsigned char sub_0000000143F08A40(Object_143F08A40* pArg1, Object_143EE5090* pArg2)
+unsigned char sub_0000000143F08A40(Object_143F08A40* pArg1, OptionsPanel* pArg2)
 {
     unsigned char nLocal1 = 0;
-    Object_14169F850* pLocal2 = (Object_14169F850*)sub_000000014169D6C0(pArg2, c_str(&pArg1->n98));
+    DropdownListWidget* pLocal2 = (DropdownListWidget*)sub_000000014169D6C0(pArg2, c_str(&pArg1->n98));
     if (pLocal2)
     {
         if (!sub_0000000142A47E70(sub_000000014042CFB0()))
@@ -2121,11 +2099,11 @@ unsigned char sub_0000000143F08BB0(Object_143F08BB0* pArg1, void* pArg2)
     {
         void* pLocal3 = sub_000000014042CFB0();
         nLocal1 = 1;
-        if (sub_000000014169F8A0((Object_14169F8A0*)pLocal2) >= 1)
+        if (sub_000000014169F8A0((Widget*)pLocal2) >= 1)
         {
             ((Object_142A48110*)pLocal3)->sub_0000000142A48110(0);
-            ((Object_142A48110*)pLocal3)->sub_0000000142A48110(sub_000000014169F8A0((Object_14169F8A0*)pLocal2));
-            if (sub_0000000143EE5090((Object_143EE5090*)pArg2))
+            ((Object_142A48110*)pLocal3)->sub_0000000142A48110(sub_000000014169F8A0((Widget*)pLocal2));
+            if (sub_0000000143EE5090((OptionsPanel*)pArg2))
             {
                 ((void(*)(Object_14044F180*))sub_0000000142A48330)((Object_14044F180*)pLocal3);
                 D2WidgetMessageStrc tLocal5;
@@ -2136,9 +2114,9 @@ unsigned char sub_0000000143F08BB0(Object_143F08BB0* pArg1, void* pArg2)
         }
         else
         {
-            ((Object_142A48110*)pLocal3)->sub_0000000142A48110(sub_000000014169F8A0((Object_14169F8A0*)pLocal2));
+            ((Object_142A48110*)pLocal3)->sub_0000000142A48110(sub_000000014169F8A0((Widget*)pLocal2));
         }
-        void* pLocal6 = ((void*(*)(Object_143EE5090*, blz::string_view))sub_0000000143EDE720)((Object_143EE5090*)pArg2, blz::string_view("ScreenResolution"));
+        void* pLocal6 = ((void*(*)(OptionsPanel*, blz::string_view))sub_0000000143EDE720)((OptionsPanel*)pArg2, blz::string_view("ScreenResolution"));
         if (pLocal6)
         {
             ((Interface_143F08BB0*)pLocal6)->vf2(pArg2);

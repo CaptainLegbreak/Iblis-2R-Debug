@@ -74,14 +74,11 @@ struct Object_1404BF680;
 struct Object_1404BF720_4;
 struct Object_1404BF720_6;
 struct Object_1404BFE80;
-struct Object_1404BFFC0;
 struct Object_1404BFFC0_3;
 struct Object_1404BFFC0_4;
-struct Object_1404C0320;
 struct Object_1404C0320_1;
 struct Object_1404C0320_2;
 struct Object_1404C0320_3;
-struct Object_1404C0840;
 struct Object_1404C0840_2;
 struct Object_1404C0A90;
 struct Object_1404C0E50;
@@ -446,11 +443,6 @@ struct Object_1404BFE80
     char _unk0x07[0x29];
 };
 #pragma pack(pop)
-struct Object_1404BFFC0
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
 struct Object_1404BFFC0_3
 {
     short n00;                          // 0x00
@@ -467,11 +459,6 @@ struct Object_1404BFFC0_4
     void* p30 = 0;                      // 0x30
     void* p38 = 0;                      // 0x38
     char a40[8] = {};                    // 0x40
-};
-struct Object_1404C0320
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
 };
 struct Object_1404C0320_1
 {
@@ -503,11 +490,6 @@ struct Object_1404C0320_3
     unsigned char n1A;                  // 0x1A
     unsigned char n1B;                  // 0x1B
     unsigned char n1C;                  // 0x1C
-};
-struct Object_1404C0840
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
 };
 struct Object_1404C0840_2
 {

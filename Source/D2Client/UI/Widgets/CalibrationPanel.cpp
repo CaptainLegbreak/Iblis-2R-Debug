@@ -16,7 +16,6 @@ struct Object_143F402E0;
 struct Object_143F40390;
 struct Object_143F40390_1;
 struct Object_143F40390_3;
-struct Object_143F40850;
 struct Reported;
 struct TypeField;
 
@@ -84,18 +83,6 @@ struct Object_143F40390_3
     virtual void Slot19();
     virtual void Slot20();
     char _unk0x08[0x1D0];
-    unsigned char n1D8;                     // 0x1D8
-};
-struct Object_143F40850
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x198];
-    unsigned char n1A0;                     // 0x1A0
-    char _unk0x1A1[0x27];
-    unsigned char n1C8;                     // 0x1C8
-    char _unk0x1C9[0x7];
-    unsigned char n1D0;                     // 0x1D0
-    char _unk0x1D1[0x7];
     unsigned char n1D8;                     // 0x1D8
 };
 struct Reported
@@ -203,6 +190,6 @@ void* sub_0000000143F40850(CalibrationPanel* pThis, void* pArg2, void* pArg3)
     __stosb((unsigned char*)(&pThis->m_saveAndClosePosition.x), 0, 8);
     __stosb((unsigned char*)(&pThis->m_continuePosition.x), 0, 8);
     pThis->n1D8 = 0;
-    return (Object_143F40850*)pThis;
+    return pThis;
 }
 

@@ -58,9 +58,7 @@ struct Object_14069D990;
 struct Object_14069E330;
 struct Object_14069E350;
 struct Object_14073D290;
-struct Object_14088CEF0;
 struct Object_14088DC80_3;
-struct Object_140892700;
 struct Object_140892700_1;
 struct Object_1408B86F0_1;
 struct Object_1408B86F0_3;
@@ -504,37 +502,6 @@ struct Object_14069E330
 {
     void sub_00000001415B0FE0(D2PointStrc*);   // 0x00000001415B0FE0
     void* _unk0x00[1];
-};
-struct Object_14088CEF0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x5D0];
-    unsigned char n5D8;                     // 0x5D8
-    char _unk0x5D9[0xF];
-    unsigned char n5E8;                     // 0x5E8
-    char _unk0x5E9[0xF];
-    unsigned char n5F8;                     // 0x5F8
-    char _unk0x5F9[0x1F];
-    int n618;                               // 0x618
-    float f61C;                             // 0x61C
-    float f620;                             // 0x620
-    unsigned char n624;                     // 0x624
-    unsigned char n625;                     // 0x625
-    unsigned char n626;                     // 0x626
-    char _unk0x627[0x1];
-    unsigned char n628;                     // 0x628
-    char _unk0x629[0x7];
-    unsigned char n630;                     // 0x630
-    unsigned char n631;                     // 0x631
-    unsigned char n632;                     // 0x632
-    unsigned char n633;                     // 0x633
-    unsigned char n634;                     // 0x634
-    char _unk0x635[0xB];
-    unsigned char n640;                     // 0x640
-    char _unk0x641[0x57];
-    unsigned char n698;                     // 0x698
-    char _unk0x699[0x37];
-    unsigned char n6D0;                     // 0x6D0
 };
 struct Object_1408B86F0_1
 {
@@ -1043,7 +1010,7 @@ void sub_00000001408B86F0(InventoryGridWidget* pThis)
             pLocal2->n1BC = 1;
         }
     }
-    void* pLocal3 = sub_000000014088DBF0((Object_140533780*)pThis);
+    void* pLocal3 = sub_000000014088DBF0(pThis);
     if (!pLocal3)
     {
         return;
@@ -1067,7 +1034,7 @@ void sub_00000001408B86F0(InventoryGridWidget* pThis)
             sub_00000001408C2380(&pThis->n5D8, g_0000000145CA8A8B);
         }
     }
-    void* pLocal20 = sub_000000014088DC80((Object_140533780*)pThis, 0);
+    void* pLocal20 = sub_000000014088DC80(pThis, 0);
     if (pLocal20)
     {
         void* pLocal21 = UnitGetInventoryEx((UNIT*)pLocal3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 98);
@@ -1091,13 +1058,13 @@ void sub_00000001408B86F0(InventoryGridWidget* pThis)
 // 0x00000001408B8BB0
 void sub_00000001408B8BB0(InventoryGridWidget* pThis)
 {
-    void* pLocal1 = sub_000000014088DBF0((Object_140533780*)pThis);
+    void* pLocal1 = sub_000000014088DBF0(pThis);
     if (!pLocal1 || !UnitGetControl(UnitGetControlIndex()))
     {
         return;
     }
     Object_1408B8BB0 tLocal3;
-    void* pLocal2 = sub_000000014088DC80((Object_140533780*)pThis, (Object_14088DC80_3*)(&tLocal3));
+    void* pLocal2 = sub_000000014088DC80(pThis, (Object_14088DC80_3*)(&tLocal3));
     unsigned char nLocal4 = 0;
     void* pLocal5 = UnitGetInventoryEx((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 125);
     if (pLocal5)
@@ -1220,7 +1187,7 @@ void sub_00000001408B93D0(InventoryGridWidget* pThis, Object_1408B93D0_1* pArg2)
             {
                 void* pLocal13;
                 unsigned char nLocal14;
-                if (pLocal5->n10 == 4 && bLocal8 && pLocal5->n19 && (nLocal14 = pThis->n630, (pLocal13 = sub_000000014088DBF0((Object_140533780*)pThis), sub_0000000140551FE0((UNIT*)pLocal13, nLocal14))))
+                if (pLocal5->n10 == 4 && bLocal8 && pLocal5->n19 && (nLocal14 = pThis->n630, (pLocal13 = sub_000000014088DBF0(pThis), sub_0000000140551FE0((UNIT*)pLocal13, nLocal14))))
                     sub_0000000140552100(pThis->n5C4, pThis->n630);
             }
         }
@@ -1251,7 +1218,7 @@ void* sub_00000001408B9690(InventoryGridWidget* pThis, void* pArg2, void* pArg3)
         void* pLocal5 = ((void*(*)(D2PointStrc*))sub_00000001403916E0)((D2PointStrc*)(&pLocal3));
         void* pLocal6 = sub_0000000140531CE0(&pLocal5, 2.0f);
         void* pLocal8;
-        void* pLocal7 = ((void*(*)(Object_14041CDC0_1*, Object_14041CDC0_2*))sub_000000014041CDC0)((Object_14041CDC0_1*)(&pLocal6), (Object_14041CDC0_2*)((void*(*)(Object_140892700*, Object_140892700_1*))sub_0000000140892700)((Object_140892700*)pThis, (Object_140892700_1*)(&pLocal8)));
+        void* pLocal7 = ((void*(*)(Object_14041CDC0_1*, Object_14041CDC0_2*))sub_000000014041CDC0)((Object_14041CDC0_1*)(&pLocal6), (Object_14041CDC0_2*)((void*(*)(InventoryItemWidget*, Object_140892700_1*))sub_0000000140892700)(pThis, (Object_140892700_1*)(&pLocal8)));
         void* pLocal9 = ((void*(*)(Object_14040F410_1*))sub_000000014040F410)((Object_14040F410_1*)(&pLocal7));
         void* pLocal11;
         void* pLocal10 = ((void*(*)(Object_1403576C0_1*, Object_1403576C0_2*))sub_00000001403576C0)((Object_1403576C0_1*)sub_000000014041E570((Object_14041E570_1*)(&tLocal1), (Object_14041E570*)(&pLocal11)), (Object_1403576C0_2*)(&pLocal9));
@@ -1326,7 +1293,7 @@ void* sub_00000001408B9A40()
 void* sub_00000001408B9F20(InventoryGridWidget* pThis, Object_1408B9F20_1* pArg2)
 {
     void* pLocal1 = nullptr;
-    UNIT* pLocal2 = (UNIT*)sub_000000014088DBF0((Object_140533780*)pThis);
+    UNIT* pLocal2 = (UNIT*)sub_000000014088DBF0(pThis);
     if (pLocal2)
     {
         int nLocal3 = 0;
@@ -1433,7 +1400,7 @@ bool sub_00000001408BA3B0(InventoryGridWidget* pThis, void* pArg2)
         void* pLocal5 = sub_000000014055D020(pLocal4, g_0000000145CA8A8B);
         unsigned char nLocal6 = ItemGetInvPage(pLocal2);
         unsigned char nLocal7 = pThis->n630;
-        void* pLocal8 = sub_000000014088DBF0((Object_140533780*)pThis);
+        void* pLocal8 = sub_000000014088DBF0(pThis);
         return sub_0000000140551310(pLocal2, pLocal8, nLocal7, nLocal6, 0, pLocal5);
     }
 }
@@ -1445,7 +1412,7 @@ void sub_00000001408BA480(InventoryGridWidget* pThis)
     void* pLocal1 = sub_00000001406B4530();
     if (pLocal1)
     {
-        void* pLocal2 = sub_000000014088DC80((Object_140533780*)pThis, 0);
+        void* pLocal2 = sub_000000014088DC80(pThis, 0);
         Object_1408C9900 tLocal5;
         if (pThis->n631 && !GetItemInCursor())
         {
@@ -1501,7 +1468,7 @@ void sub_00000001408BA480(InventoryGridWidget* pThis)
                 sub_00000001415DE6A0(pLocal1, 10);
             }
         }
-        void* pLocal19 = sub_000000014088DBF0((Object_140533780*)pThis);
+        void* pLocal19 = sub_000000014088DBF0(pThis);
         int nLocal20;
         if (pLocal19 && (pLocal19 == UnitGetControl(UnitGetControlIndex()) || (StatsGetState((UNIT*)pLocal19, 186) && INVENTORYGetLinkUnitId((D2InventoryStrc*)((Object_140A70680*)UnitGetInventoryEx((UNIT*)pLocal19, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 0x4FA))) == UnitGetIdEx(UnitGetControl(UnitGetControlIndex()), "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 0x4FA))))
         {
@@ -1613,7 +1580,7 @@ void sub_00000001408BAD80(InventoryGridWidget* pThis, void* pArg2)
     {
         return;
     }
-    void* pLocal1 = sub_000000014088DBF0((Object_140533780*)pThis);
+    void* pLocal1 = sub_000000014088DBF0(pThis);
     void* pLocal2 = ((void*(*)(UNIT*, void*, int))UnitGetInventoryEx)((UNIT*)UnitGetControl(UnitGetControlIndex()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 386);
     void* pLocal3 = ((void*(*)(D2InventoryStrc*))INVENTORYGetHandItem)((D2InventoryStrc*)pLocal2);
     bool nLocal4 = pLocal1 == UnitGetControl(UnitGetControlIndex());
@@ -1986,10 +1953,10 @@ void* sub_00000001408BC0F0(InventoryGridWidget* pThis, void* pArg2)
 // 0x00000001408BC170
 void sub_00000001408BC170(InventoryGridWidget* pThis, UNIT* pArg2)
 {
-    if (sub_0000000140363840(&((Object_140533780*)pThis)->n558) > nullptr && pArg2 && !sub_00000001406509C0(pArg2) && !GetItemInCursor())
+    if (sub_0000000140363840(&(pThis)->n558) > nullptr && pArg2 && !sub_00000001406509C0(pArg2) && !GetItemInCursor())
     {
         D2RectStrc tLocal1;
-        sub_000000014088E200((Interface_14088E200*)((Object_140533780*)pThis), &tLocal1, pArg2);
+        sub_000000014088E200((Interface_14088E200*)(pThis), &tLocal1, pArg2);
         Object_1404043D0_9 tLocal2;
         sub_000000014040DFB0(&tLocal2);
         unsigned char nLocal3;
@@ -2012,7 +1979,7 @@ void sub_00000001408BC170(InventoryGridWidget* pThis, UNIT* pArg2)
                 tLocal9 = tLocal1;
                 D2RectStrc tLocal10;
                 tLocal10 = tLocal9;
-                void* pLocal11 = c_str(&((Object_140533780*)pThis)->n558);
+                void* pLocal11 = c_str(&(pThis)->n558);
                 D2RectStrc tLocal12;
                 tLocal12 = tLocal10;
                 sub_000000014158FB40(pLocal11, &tLocal12, &tLocal2, pLocal8);
@@ -2022,13 +1989,13 @@ void sub_00000001408BC170(InventoryGridWidget* pThis, UNIT* pArg2)
             {
                 D2RectStrc tLocal13;
                 tLocal13 = tLocal1;
-                void* pLocal14 = c_str(&((Object_140533780*)pThis)->n558);
+                void* pLocal14 = c_str(&(pThis)->n558);
                 D2RectStrc tLocal15;
                 tLocal15 = tLocal13;
                 sub_000000014158FB40(pLocal14, &tLocal15, &tLocal2, g_0000000145CA8B0F);
             }
             PropertyStore* pLocal16;
-            if (((Object_140533780*)pThis)->n631 && (sub_0000000140363840(&tLocal5) > nullptr || sub_0000000140363840(&tLocal6) > nullptr) && !(pLocal16 = UISystem::GetPropertyStore(), sub_000000014040C970(pLocal16, (void*)0x182055E62062653)) && (OsInputIsKeyDown(16) || ((Object_140533780*)pThis)->n632))
+            if ((pThis)->n631 && (sub_0000000140363840(&tLocal5) > nullptr || sub_0000000140363840(&tLocal6) > nullptr) && !(pLocal16 = UISystem::GetPropertyStore(), sub_000000014040C970(pLocal16, (void*)0x182055E62062653)) && (OsInputIsKeyDown(16) || (pThis)->n632))
             {
                 tLocal2.n144 = 0;
                 if (sub_0000000140363840(&tLocal5) > nullptr)
@@ -2041,7 +2008,7 @@ void sub_00000001408BC170(InventoryGridWidget* pThis, UNIT* pArg2)
         {
             D2RectStrc tLocal17;
             tLocal17 = tLocal1;
-            void* pLocal18 = c_str(&((Object_140533780*)pThis)->n558);
+            void* pLocal18 = c_str(&(pThis)->n558);
             D2RectStrc tLocal19;
             tLocal19 = tLocal17;
             sub_000000014158FB40(pLocal18, &tLocal19, &tLocal2, g_0000000145CA8B2F);
@@ -2102,7 +2069,7 @@ void* sub_00000001408BC7F0(InventoryGridWidget* pThis, D2PointStrc* pArg2)
 // 0x00000001408BC890
 void sub_00000001408BC890(InventoryGridWidget* pThis, Object_1403851E0_1* pArg2)
 {
-    void* pLocal1 = sub_000000014088DBF0((Object_140533780*)pThis);
+    void* pLocal1 = sub_000000014088DBF0(pThis);
     void* pLocal2 = UnitGetInventoryEx((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 624);
     void* pLocal3 = INVENTORYGetHandItem((D2InventoryStrc*)UnitGetInventoryEx((UNIT*)UnitGetControl(UnitGetControlIndex()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 625));
     int nLocal4 = sub_00000001409F8DC0((UNIT*)pLocal1, pThis->n630, !sub_000000014036B040());
@@ -2255,7 +2222,7 @@ void sub_00000001408BC890(InventoryGridWidget* pThis, Object_1403851E0_1* pArg2)
 bool sub_00000001408BD290(InventoryGridWidget* pThis, Object_1403851E0_1* pArg2)
 {
     unsigned char nLocal1 = 0;
-    void* activeUnit = sub_000000014088DBF0((Object_140533780*)pThis);
+    void* activeUnit = sub_000000014088DBF0(pThis);
 #line 725 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp"
     BC_ASSERT(activeUnit, "Active unit was nullptr. This is bad as we expect it to exist.");
     void* pLocal3 = UnitGetInventoryEx((UNIT*)activeUnit, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 726);
@@ -2308,7 +2275,7 @@ void sub_00000001408BD5C0(InventoryGridWidget* pThis, void* pArg2, UNIT* pArg3, 
 {
     int nLocal1 = 0;
     int nLocal2 = 0;
-    UNIT* pLocal3 = (UNIT*)sub_000000014088DBF0((Object_140533780*)pThis);
+    UNIT* pLocal3 = (UNIT*)sub_000000014088DBF0(pThis);
     int nLocal4 = sub_00000001409F8DC0(pLocal3, 3, !sub_000000014036B040() ? 1 : 0);
     if (!sub_00000001404032B0(22) && INVENTORY_GetFreePosition(pArg2, pArg3, nLocal4, &nLocal1, &nLocal2, 3))
     {
@@ -2348,7 +2315,7 @@ bool sub_00000001408BD840(InventoryGridWidget* pThis)
 {
     bool bLocal1 = true;
     void* pLocal2 = sub_0000000140536350();
-    UNIT* pLocal3 = (UNIT*)sub_000000014088DBF0((Object_140533780*)pThis);
+    UNIT* pLocal3 = (UNIT*)sub_000000014088DBF0(pThis);
     if (pLocal3 && UnitGetType(pLocal3) == 1 && pLocal2)
         bLocal1 = false;
     return bLocal1;
@@ -2388,7 +2355,7 @@ void* sub_00000001408BDA30(InventoryGridWidget* pThis, void* pArg2, UNIT* pArg3)
     sub_0000000140A42160(pArg3, &nLocal9, &nLocal10);
     void* pLocal13 = StrGetStringByKey(blz::string_view("newline"));
     UNIT* pLocal14 = UnitGetControl(UnitGetControlIndex());
-    UNIT* pLocal15 = (UNIT*)sub_000000014088DBF0((Object_140533780*)pThis);
+    UNIT* pLocal15 = (UNIT*)sub_000000014088DBF0(pThis);
     bool bLocal16 = pLocal15 == pLocal14;
     bool bLocal17 = bLocal16 || sub_00000001405526A0(pLocal15);
     UNIT* pLocal18 = pLocal14;
@@ -2609,7 +2576,7 @@ void sub_00000001408BE920(InventoryGridWidget* pThis, float fArg2, float fArg3)
     bool nLocal5 = fArg2 > fLocal1;
     void* pLocal6 = sub_000000014158F8B0();
     Object_1408BE920 tLocal8;
-    void* pLocal7 = sub_000000014088DC80((Object_140533780*)pThis, (Object_14088DC80_3*)(&tLocal8));
+    void* pLocal7 = sub_000000014088DC80(pThis, (Object_14088DC80_3*)(&tLocal8));
     if (pLocal7)
     {
         unsigned char nLocal9 = 1;
@@ -2741,7 +2708,7 @@ void* sub_00000001408BF0E0(InventoryGridWidget* pThis, Object_1408BE920_4* pArg2
     Object_1408BF0E0 tLocal2;
     tLocal2.n00 = -1;
     tLocal2.n04 = -1;
-    void* pLocal3 = sub_000000014088DC80((Object_140533780*)pThis, 0);
+    void* pLocal3 = sub_000000014088DC80(pThis, 0);
     void* pLocal4;
     sub_00000001408C1D40(&pLocal4, pArg3);
     int nLocal5 = pArg6->nA;
@@ -2800,14 +2767,14 @@ void sub_00000001408BF370(InventoryGridWidget* pThis, void* pArg2, unsigned char
         ITEMS_GetDimensions(pArg4, &nLocal3, &nLocal4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnItems.h"), 0x7AC);
         void* pLocal5 = &pThis->n640;
         D2StringStrc tLocal6;
-        sub_00000001404109E0(pLocal5, (void*)"%s", c_str(sub_00000001408C2CC0((Object_140533780*)pArg2, &tLocal6)));
+        sub_00000001404109E0(pLocal5, (void*)"%s", c_str(sub_00000001408C2CC0((ImageWidget*)pArg2, &tLocal6)));
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal6));
         void* pLocal7 = &pThis->n6D0;
         sub_00000001404109E0(pLocal7, (void*)"%dx%d", nLocal3, nLocal4);
         void* pLocal8 = sub_000000014033EFC0(&pThis->n6D0);
         void* pLocal9 = &pThis->n640;
         sub_00000001403C3A70(pLocal9, (void*)((char*)sub_000000014033EFC0(&pThis->n640) - (char*)pLocal8), pLocal8, (D2StringStrc*)(&pThis->n6D0));
-        sub_00000001408C2D20((Object_140533780*)pArg2, &pThis->n640);
+        sub_00000001408C2D20((ImageWidget*)pArg2, &pThis->n640);
         ((Interface_1408BF370_1*)pArg2)->vf1();
         void* pLocal10;
         tLocal2.n00 += (int)((float)(tLocal2.n08 * nLocal3 - ((Object_1407481A0_1*)sub_000000014069E460(pArg2, &pLocal10))->n00) * 0.5f + pThis->m_chronicleFlourishOffset.x);
@@ -2818,12 +2785,12 @@ void sub_00000001408BF370(InventoryGridWidget* pThis, void* pArg2, unsigned char
         sub_00000001415B7850((Object_1415B7850*)pArg2, 0);
         ((Interface_1408BF370_1*)pArg2)->vf9(1);
         ((Interface_1408BF370_1*)pArg2)->vf10(1);
-        sub_00000001415FD260((Object_140533780*)pArg2, 1);
+        sub_00000001415FD260((AnimatedImageWidget*)pArg2, 1);
         return;
     }
     ((Interface_1408BF370_1*)pArg2)->vf9(0);
     ((Interface_1408BF370_1*)pArg2)->vf10(0);
-    sub_00000001415FD260((Object_140533780*)pArg2, 0);
+    sub_00000001415FD260((AnimatedImageWidget*)pArg2, 0);
 }
 
 // 0x00000001408BF7B0
@@ -2852,11 +2819,11 @@ void sub_00000001408BF7B0(InventoryGridWidget* pThis, unsigned char nArg2)
                 }
             }
         }
-        int nLocal9 = (int)(long long)sub_000000014069E350((Object_14069E350*)pThis) - 1;
+        int nLocal9 = (int)(long long)sub_000000014069E350(pThis) - 1;
         for (; nLocal9 >= 0; --nLocal9)
         {
             void* pLocal10 = sub_0000000140752900(sub_00000001415B1770(pThis, nLocal9));
-            if (pLocal10 && pLocal10 != pLocal1 && (!sub_00000001408C2D00((Object_1408C2D00*)pLocal10) || nArg2))
+            if (pLocal10 && pLocal10 != pLocal1 && (!sub_00000001408C2D00((AnimatedImageWidget*)pLocal10) || nArg2))
             {
                 sub_00000001415B1A20(pThis, nLocal9);
             }
@@ -2909,7 +2876,7 @@ void* sub_00000001408C2020(InventoryGridWidget* pThis, void* pArg2, void* pArg3)
     sub_00000001405715E0(&pThis->n640);
     Text_1404B0220(&pThis->n698);
     sub_00000001408C1EA0(&pThis->n6D0);
-    return (Object_14088CEF0*)pThis;
+    return pThis;
 }
 
 // 0x00000001408C2290
@@ -2922,7 +2889,7 @@ float sub_00000001408C2290(InventoryGridWidget* pThis)
     sub_00000001408C2270(&pThis->n5F8);
     sub_00000001405186A0(&pThis->n5E8);
     sub_00000001405186A0(&pThis->n5D8);
-    return sub_0000000140727BC0((Object_140727BC0*)pThis);
+    return sub_0000000140727BC0(pThis);
 }
 
 // 0x00000001408C2380
@@ -3025,22 +2992,22 @@ bool sub_00000001408C2C60(void* pArg1, unsigned int nArg2, int nArg3)
 }
 
 // 0x00000001408C2CC0
-void* sub_00000001408C2CC0(Object_140533780* pArg1, void* pArg2)
+void* sub_00000001408C2CC0(ImageWidget* pArg1, void* pArg2)
 {
-    D2Value1414FAA90Strc(pArg2, &pArg1->n108);
+    D2Value1414FAA90Strc(pArg2, &pArg1->m_filename.pData);
     return pArg2;
 }
 
 // 0x00000001408C2D00
-bool sub_00000001408C2D00(Object_1408C2D00* pArg1)
+bool sub_00000001408C2D00(AnimatedImageWidget* pArg1)
 {
-    return pArg1->b145;
+    return pArg1->m_playing;
 }
 
 // 0x00000001408C2D20
-void* sub_00000001408C2D20(Object_140533780* pArg1, void* pArg2)
+void* sub_00000001408C2D20(ImageWidget* pArg1, void* pArg2)
 {
-    return Erase(&pArg1->n108, pArg2);
+    return Erase(&pArg1->m_filename.pData, pArg2);
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001408C2B30

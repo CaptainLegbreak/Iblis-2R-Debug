@@ -12,7 +12,6 @@
 
 struct D2DataArrayStrc;
 struct D2DrlgActStrc;
-struct Object_1404913D0;
 struct Object_140491950;
 struct Object_140491950_1;
 struct Object_140491E50;
@@ -44,11 +43,6 @@ struct D2DataArrayStrc
     int n114;                               // 0x114
     char _unk0x118[0x8];
     Object_140493B60* p120;                 // 0x120
-};
-struct Object_1404913D0
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
 };
 struct D2WeatherParticlesStrc
 {

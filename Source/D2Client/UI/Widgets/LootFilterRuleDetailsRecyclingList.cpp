@@ -19,9 +19,7 @@ struct Interface_143F22420;
 struct Interface_143F22420_1;
 struct Interface_143F22420_2;
 struct Object_141614900;
-struct Object_1416171B0;
 struct Object_141687830_1;
-struct Object_1416891F0;
 struct Object_143F217B0_1;
 struct Object_143F217B0_2;
 struct Object_143F217B0_5;
@@ -31,7 +29,6 @@ struct Object_143F22030;
 struct Object_143F22330;
 struct Object_143F22420;
 struct Object_143F227E0;
-struct Object_143F24630;
 struct Object_143F24C60;
 struct Object_143F250C0;
 struct Object_143F25190_1;
@@ -211,20 +208,6 @@ struct Object_143F227E0
 {
     void* _unk0x00[2];
 };
-struct Object_143F24630
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x2F8];
-    void* p300;                             // 0x300
-    int n308;                               // 0x308
-    int n30C;                               // 0x30C
-    int n310;                               // 0x310
-    int n314;                               // 0x314
-    int n318;                               // 0x318
-    int n31C;                               // 0x31C
-    void* p320;                             // 0x320
-    unsigned char n328;                     // 0x328
-};
 struct Object_143F24C60
 {
     void* p00;                          // 0x00
@@ -350,7 +333,7 @@ void* sub_0000000143F217B0(LootFilterRuleDetailsRecyclingList* pThis, Object_140
         pLocal9 = ((Object_143F217B0_2*)sub_000000014160FC60(pLocal7, &pLocal10))->p00;
         void* pLocal11 = pThis->m_template;
         D2RectStrc tLocal12;
-        *(int*)((char*)&pLocal9 + 0) = sub_000000014041E520(GetRect((Object_140533780*)pLocal11, (D2RectStrc*)(&tLocal12))) + sub_0000000143F22380(pThis, (unsigned char)sub_0000000143F20AA0(listEntry));
+        *(int*)((char*)&pLocal9 + 0) = sub_000000014041E520(GetRect((Widget*)pLocal11, (D2RectStrc*)(&tLocal12))) + sub_0000000143F22380(pThis, (unsigned char)sub_0000000143F20AA0(listEntry));
     }
     else
     {
@@ -371,12 +354,12 @@ void sub_0000000143F21C10(LootFilterRuleDetailsRecyclingList* pThis)
     Object_143F21C10 tLocal2;
     sub_00000001404443E0(&tLocal2, &pThis->n118);
     int nLocal3 = sub_000000014069E540(pThis->pD8);
-    int nLocal4 = sub_00000001416891F0((Object_1416891F0*)pThis);
+    int nLocal4 = sub_00000001416891F0(pThis);
     ((Interface_143F21C10*)pThis)->vf23();
     if (pThis->p320)
     {
         void* pLocal5 = pThis->p320;
-        sub_00000001415B0A30((Object_140533780*)pLocal5, &pThis->n328);
+        sub_00000001415B0A30((Widget*)pLocal5, &pThis->n328);
         ((Interface_143F21C10_1*)pThis->p320)->vf9(1);
         ((Interface_143F21C10_1*)pThis->p320)->vf10(1);
         void* pLocal6 = &pThis->n2E8;
@@ -388,7 +371,7 @@ void sub_0000000143F21C10(LootFilterRuleDetailsRecyclingList* pThis)
     {
         ((Interface_143F21C10*)pThis)->vf20(nLocal7);
     }
-    int nLocal8 = sub_00000001416891F0((Object_1416891F0*)pThis);
+    int nLocal8 = sub_00000001416891F0(pThis);
     float fLocal9 = 0.0f;
     if ((float)nLocal8 != 0.0f)
     {
@@ -400,7 +383,7 @@ void sub_0000000143F21C10(LootFilterRuleDetailsRecyclingList* pThis)
     if (pThis->pC0)
     {
         void* pLocal13 = pThis->pC0;
-        sub_00000001416172B0((Object_1416171B0*)pLocal13, fLocal9, 1);
+        sub_00000001416172B0((Widget*)pLocal13, fLocal9, 1);
     }
     else
     {
@@ -422,7 +405,7 @@ void sub_0000000143F21F90(LootFilterRuleDetailsRecyclingList* pThis, int nArg2)
         if (sub_0000000143F23820(&pThis->n118, &nLocal1) && !nArg2 && pThis->p320)
         {
             sub_00000001416872D0(pThis, 0, 0, 2);
-            sub_0000000143F20D00((Object_140533780*)pThis->p320);
+            sub_0000000143F20D00((RuleDetailsListItemContainer*)pThis->p320);
             return;
         }
     }
@@ -534,7 +517,7 @@ void sub_0000000143F22420(LootFilterRuleDetailsRecyclingList* pThis, Object_143F
     {
         if (sub_0000000143F25310((Object_143F25310*)pLocal7) && sub_0000000143F25270(pLocal7) == sub_0000000143F25270(pArg3))
         {
-            sub_00000001416872D0((Object_140533780*)pThis, nLocal4, 0, 2);
+            sub_00000001416872D0(pThis, nLocal4, 0, 2);
             sub_000000014158F900();
             nLocal5 = 1;
         }
@@ -545,7 +528,7 @@ void sub_0000000143F22420(LootFilterRuleDetailsRecyclingList* pThis, Object_143F
                 void* pLocal9 = (void*)((long long)nLocal4 + (long long)((Interface_143F22420*)sub_0000000143F25270(pLocal7))->vf8() - (unsigned long long)(unsigned int)((Interface_143F22420_1*)pLocal7)->vf11());
                 if (pLocal9 < (void*)(long long)((Interface_143F22420_2*)pThis)->vf25())
                 {
-                    sub_00000001416872D0((Object_140533780*)pThis, sub_0000000140382210((unsigned long long)pLocal9), 0, 2);
+                    sub_00000001416872D0(pThis, sub_0000000140382210((unsigned long long)pLocal9), 0, 2);
                     sub_000000014158F900();
                     nLocal5 = 1;
                 }
@@ -565,7 +548,7 @@ void sub_0000000143F22420(LootFilterRuleDetailsRecyclingList* pThis, Object_143F
             }
             if (!sub_0000000143F25310((Object_143F25310*)pLocal14) && (E8)(unsigned char)sub_0000000143F20AA0(pLocal14) != (E8)3)
             {
-                sub_00000001416872D0((Object_140533780*)pThis, nLocal11, 0, 2);
+                sub_00000001416872D0(pThis, nLocal11, 0, 2);
                 sub_000000014158F900();
                 return;
             }
@@ -597,17 +580,17 @@ void sub_0000000143F227E0(LootFilterRuleDetailsRecyclingList* pThis, int* pArg2)
 }
 
 // 0x0000000143F24630
-void* sub_0000000143F24630(Object_143F24630* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F24630(LootFilterRuleDetailsRecyclingList* pArg1, void* pArg2, void* pArg3)
 {
-    sub_00000001415A0060((RecyclingListWidget*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489BFF20;
+    sub_00000001415A0060(pArg1, pArg2, pArg3);
+    (*(void **)&pArg1->pVTable) = g_00000001489BFF20;
     pArg1->p300 = nullptr;
-    pArg1->n308 = 0;
-    pArg1->n30C = 15;
-    pArg1->n310 = 3;
-    pArg1->n314 = 0;
-    pArg1->n318 = 94;
-    pArg1->n31C = 190;
+    (*(int*)&pArg1->m_listType) = 0;
+    pArg1->m_horizontalItemPadding = 15;
+    pArg1->m_numItemColumns = 3;
+    pArg1->m_parentCategoryOffset = 0;
+    pArg1->m_subCategoryOffset = 94;
+    pArg1->m_itemOffset = 190;
     pArg1->p320 = nullptr;
     sub_000000014041BE00(&pArg1->n328);
     return pArg1;

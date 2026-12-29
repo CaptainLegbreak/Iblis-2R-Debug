@@ -9,7 +9,6 @@
 
 struct Buffer;
 struct Object_143F20CC0;
-struct Object_143F20DC0;
 struct S;
 struct sub_00000001415F2B80_Object;
 
@@ -18,14 +17,6 @@ struct Object_143F20CC0
 {
     char _unk0x00[0x880];
     void* p880;                             // 0x880
-};
-struct Object_143F20DC0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x828];
-    unsigned char n830;                     // 0x830
-    char _unk0x831[0x27];
-    unsigned char n858;                     // 0x858
 };
 struct S
 {
@@ -89,7 +80,7 @@ void sub_0000000143F20CC0(Object_143F20CC0* pArg1)
 }
 
 // 0x0000000143F20D00
-void sub_0000000143F20D00(Object_140533780* pArg1)
+void sub_0000000143F20D00(RuleDetailsListItemContainer* pArg1)
 {
     if (pArg1->p888)
         sub_00000001415E7330(pArg1->p888);
@@ -102,7 +93,7 @@ void* sub_0000000143F20DC0(RuleDetailsListItemContainer* pThis, void* pArg2, voi
     (void*&)pThis->pVTable = g_00000001489BFA78;
     sub_0000000140339830(&pThis->m_topWidgetName.pData);
     sub_0000000140339830(&pThis->m_bottomWidgetName.pData);
-    return (Object_143F20DC0*)pThis;
+    return pThis;
 }
 
 // 0x0000000143F20EA0

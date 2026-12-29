@@ -10,7 +10,6 @@
 struct Buffer;
 struct Object_143F3C7A0_3;
 struct Object_143F3C7A0_5;
-struct Object_143F3CC50;
 struct sub_00000001403C03E0_Pair;
 
 
@@ -21,14 +20,6 @@ struct Object_143F3C7A0_3
 struct Object_143F3C7A0_5
 {
     void* _unk0x00[2];
-};
-struct Object_143F3CC50
-{
-    void* p00;                          // 0x00
-    char _unk0x08[0x2A8];
-    unsigned char n2B0;                 // 0x2B0
-    char _unk0x2B1[0x27];
-    void* p2D8;                         // 0x2D8
 };
 struct sub_00000001403C03E0_Pair
 {
@@ -64,7 +55,7 @@ void sub_0000000143F3C7A0(LootFilterExportProfileModal* pThis)
     void* pLocal9 = pThis->p2D8;
     Object_143F3C7A0_5 tLocal10;
     ((sub_00000001403C03E0_Pair*)(&tLocal2))->Make(&tLocal10);
-    sub_00000001415D8460((Object_140533780*)pLocal9, &tLocal10);
+    sub_00000001415D8460((TextBoxWidget*)pLocal9, &tLocal10);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal2));
 }
 
@@ -97,7 +88,7 @@ void* sub_0000000143F3CC50(LootFilterExportProfileModal* pThis, void* pArg2, voi
     (void*&)pThis->pVTable = g_00000001489C36A8;
     sub_0000000140339830(&pThis->n2B0);
     pThis->p2D8 = 0;
-    return (Object_143F3CC50*)pThis;
+    return pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F3C720

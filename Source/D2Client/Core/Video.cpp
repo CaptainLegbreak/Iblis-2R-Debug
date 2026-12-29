@@ -14,7 +14,6 @@ struct Object_140356B90;
 struct Object_1404873C0;
 struct Object_1404873C0_1;
 struct Object_1404873C0_2;
-struct Object_140488790;
 struct Object_140488860;
 struct sub_0000000149D56C18_Static;
 
@@ -35,13 +34,6 @@ struct Object_1404873C0_1
 struct Object_1404873C0_2
 {
     void* _unk0x00[2];
-};
-struct Object_140488790
-{
-    void* p00;                          // 0x00
-    char _unk0x08[0x80];
-    int n88;                            // 0x88
-    int n8C;                            // 0x8C
 };
 struct Object_140488860
 {
@@ -286,7 +278,7 @@ void* Object_140488A50(ProgressionVideoHelperWidget* pThis, void* pArg2, void* p
     (void*&)pThis->pVTable = g_0000000145BF1FF8;
     pThis->n88 = 0;
     pThis->n8C = 0;
-    return (Object_140488790*)pThis;
+    return pThis;
 }
 
 // 0x0000000140488860

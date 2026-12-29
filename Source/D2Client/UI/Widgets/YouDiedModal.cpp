@@ -10,7 +10,6 @@
 
 
 struct Object_1406BC500;
-struct Object_1406BCAF0;
 
 
 struct Object_1406BC500
@@ -19,21 +18,6 @@ struct Object_1406BC500
     unsigned char n01;                  // 0x01
     char _unk0x02[0x1FE];
 };
-struct Object_1406BCAF0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x80];
-    int n88;                                // 0x88
-    char _unk0x8C[0xDC];
-    unsigned char n168;                     // 0x168
-    unsigned char n169;                     // 0x169
-    char _unk0x16A[0x6];
-    void* p170;                             // 0x170
-    unsigned char n178;                     // 0x178
-    char _unk0x179[0x7];
-    unsigned char n180;                     // 0x180
-};
-
 extern unsigned char g_0000000145C73286;   // 0x0000000145C73286
 extern char g_0000000145C73450[];   // 0x0000000145C73450
 
@@ -82,7 +66,7 @@ void* sub_00000001406BCAF0(Modal* pThis, void* pArg2, void* pArg3)
     pThis->n178 = 0;
     sub_0000000140385CB0(&pThis->m_dismissMessage);
     pThis->m_priority = 0x77359400;
-    return (Object_1406BCAF0*)pThis;
+    return (Modal*)pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001406BCD30

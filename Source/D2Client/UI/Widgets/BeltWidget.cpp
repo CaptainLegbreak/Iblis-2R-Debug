@@ -72,11 +72,8 @@ struct Object_1407256A0_2;
 struct Object_1407262E0;
 struct Object_1407262E0_1;
 struct Object_1407262E0_2;
-struct Object_140727BC0;
 struct Object_140727C70;
-struct Object_140728110;
 struct Object_140728290_1;
-struct Object_14088CEF0;
 struct Object_140A74310;
 struct Object_1415B6B30_1;
 struct Object_1415B7510;
@@ -454,47 +451,10 @@ struct Object_1407262E0_2
 {
     void* _unk0x00[8];
 };
-struct Object_140727BC0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x550];
-    unsigned char n558;                     // 0x558
-    char _unk0x559[0x27];
-    unsigned char n580;                     // 0x580
-    char _unk0x581[0x27];
-    unsigned char n5A8;                     // 0x5A8
-};
 struct Object_140727C70
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
-};
-struct Object_14088CEF0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x5D0];
-    unsigned char n5D8;                     // 0x5D8
-    char _unk0x5D9[0x27];
-    unsigned char n600;                     // 0x600
-    char _unk0x601[0x27];
-    unsigned char n628;                     // 0x628
-    char _unk0x629[0x7];
-    unsigned char n630;                     // 0x630
-    char _unk0x631[0x7];
-    unsigned char n638;                     // 0x638
-    char _unk0x639[0x7];
-    unsigned char n640;                     // 0x640
-    char _unk0x641[0xF];
-    unsigned char n650;                     // 0x650
-    char _unk0x651[0xF];
-    unsigned char n660;                     // 0x660
-    char _unk0x661[0x1F];
-    unsigned char n680;                     // 0x680
-    char _unk0x681[0x1F];
-    unsigned char n6A0;                     // 0x6A0
-    char _unk0x6A1[0x3];
-    int n6A4;                               // 0x6A4
-    float f6A8;                             // 0x6A8
 };
 struct Rect_140723740
 {
@@ -572,7 +532,7 @@ D2PointStrc sub_0000000140727C70(const D2PointStrc&, float);   // 0x000000014072
 void sub_00000001407229B0(BeltWidget* pThis)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
-    sub_000000014088DB70((Object_140533780*)pThis, (UNIT*)pLocal1);
+    sub_000000014088DB70(pThis, (UNIT*)pLocal1);
     pThis->p5D0 = pLocal1;
     if (!pLocal1)
     {
@@ -623,7 +583,7 @@ void sub_00000001407229B0(BeltWidget* pThis)
                     void* pLocal9 = (void*)pThis->n660[nLocal5];
                     D2StringViewStrc tLocal10;
                     sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal10)), pLocal8);
-                    sub_00000001415D8460((Object_140533780*)pLocal9, &tLocal10);
+                    sub_00000001415D8460((TextBoxWidget*)pLocal9, &tLocal10);
                 }
             }
         }
@@ -645,7 +605,7 @@ void sub_00000001407229B0(BeltWidget* pThis)
             void* pLocal16 = sub_000000014376CC50(&tLocal17, pLocal15, nLocal11, nLocal14);
             Object_1407229B0_3 tLocal18;
             ((sub_00000001403C03E0_Pair*)pLocal16)->Make(&tLocal18);
-            sub_00000001415D8460((Object_140533780*)pLocal13, &tLocal18);
+            sub_00000001415D8460((TextBoxWidget*)pLocal13, &tLocal18);
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal17));
         }
     }
@@ -678,7 +638,7 @@ void sub_00000001407229B0(BeltWidget* pThis)
 void sub_0000000140722F80(BeltWidget* pThis)
 {
     Frame_140722F80_1 tFrame1;
-    tFrame1.pLocal1 = sub_000000014088DBF0((Object_140533780*)pThis);
+    tFrame1.pLocal1 = sub_000000014088DBF0(pThis);
     if (!tFrame1.pLocal1)
     {
         return;
@@ -837,7 +797,7 @@ bool sub_0000000140723700(BeltWidget* pThis, void* pArg2)
 void* sub_0000000140723740(BeltWidget* pThis, Object_140723740_3* pArg2, void* pArg3)
 {
     D2PointStrc tLocal1 = By_23740::sub_0000000140357670((D2PointStrc*)(&pArg3), ((Widget_140723740*)pThis)->GetRect());
-    tLocal1.nY += ((int(*)(Object_140728110*))sub_0000000140728110)((Object_140728110*)pThis) + sub_0000000140728520(pThis);
+    tLocal1.nY += ((int(*)(BeltWidget*))sub_0000000140728110)(pThis) + sub_0000000140728520(pThis);
     tLocal1 = By_23740::sub_0000000140727C70(tLocal1, sub_000000014069E380((Object_14069E330*)pThis));
     sub_000000014041DD50((D2PointStrc*)(&tLocal1), (D2PointStrc*)(&pThis->m_cellOffsetInRow.x));
     if (tLocal1.nX < 0 || tLocal1.nY < 0)
@@ -878,7 +838,7 @@ void* sub_0000000140723740(BeltWidget* pThis, Object_140723740_3* pArg2, void* p
 // 0x0000000140723950
 void sub_0000000140723950(BeltWidget* pThis, void* pArg2)
 {
-    void* pLocal1 = sub_000000014088DBF0((Object_140533780*)pThis);
+    void* pLocal1 = sub_000000014088DBF0(pThis);
     if (sub_0000000140368D00() || !pLocal1 || UnitIsDead((UNIT*)pLocal1) || sub_0000000140536D40() == 5 || *(int*)&pArg2 < 0)
     {
         return;
@@ -972,7 +932,7 @@ void sub_0000000140723950(BeltWidget* pThis, void* pArg2)
 // 0x0000000140723D40
 void sub_0000000140723D40(BeltWidget* pThis, void* pArg2)
 {
-    UNIT* pLocal1 = (UNIT*)sub_000000014088DBF0((Object_140533780*)pThis);
+    UNIT* pLocal1 = (UNIT*)sub_000000014088DBF0(pThis);
     if (sub_0000000140368D00() || !pLocal1 || UnitIsDead(pLocal1) || sub_0000000140536D40() == 5)
         return;
     int nLocal2 = (int)pArg2;
@@ -1011,7 +971,7 @@ void* sub_0000000140724220(BeltWidget* pThis, Object_140724220* pArg2)
 {
     void* pLocal1 = 0;
     int nLocal2 = pArg2->n00;
-    void* pLocal3 = sub_000000014088DBF0((Object_140533780*)pThis);
+    void* pLocal3 = sub_000000014088DBF0(pThis);
     if (pLocal3 && nLocal2 >= 0)
     {
         pLocal1 = sub_0000000140A6E210(UnitGetInventoryEx((UNIT*)pLocal3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 476), nLocal2);
@@ -1032,7 +992,7 @@ void sub_00000001407242A0(BeltWidget* pThis, void* pArg2)
             return;
         }
         Object_1407242A0 tLocal2;
-        sub_000000014064A870((Object_140656C00*)(&tLocal2), UnitGetInventoryEx((UNIT*)sub_000000014088DBF0((Object_140533780*)pThis), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 496), (UNIT*)beltItem);
+        sub_000000014064A870((Object_140656C00*)(&tLocal2), UnitGetInventoryEx((UNIT*)sub_000000014088DBF0(pThis), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 496), (UNIT*)beltItem);
         void* pLocal3 = sub_0000000140560FA0(&tLocal2.n18);
         void* pLocal4 = sub_0000000140560FA0(&tLocal2.n0C);
         void* pLocal5 = sub_0000000140560FA0(&tLocal2);
@@ -1086,7 +1046,7 @@ void* sub_0000000140724430(BeltWidget* pThis, void* pArg2, unsigned char nArg3)
                 if (sub_0000000140552AD0((UNIT*)pLocal3, pLocal2, nArg3, (Object_140552AD0*)(&tLocal8)))
                 {
                     Object_1407242A0 tLocal9;
-                    sub_000000014064A870((Object_140656C00*)(&tLocal9), UnitGetInventoryEx((UNIT*)sub_000000014088DBF0((Object_140533780*)pThis), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 541), (UNIT*)pLocal2);
+                    sub_000000014064A870((Object_140656C00*)(&tLocal9), UnitGetInventoryEx((UNIT*)sub_000000014088DBF0(pThis), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 541), (UNIT*)pLocal2);
                     void* pLocal10 = sub_0000000140560FA0(&tLocal9.n18);
                     void* pLocal11 = sub_0000000140560FA0(&tLocal9.n0C);
                     void* pLocal12 = sub_0000000140560FA0(&tLocal9);
@@ -1169,7 +1129,7 @@ void sub_00000001407249D0(BeltWidget* pThis)
 // 0x0000000140724A10
 void sub_0000000140724A10(void* pArg1, int nArg2, unsigned char nArg3)
 {
-    void* pLocal1 = sub_000000014088DBF0((Object_140533780*)pArg1);
+    void* pLocal1 = sub_000000014088DBF0((InventoryItemWidget*)pArg1);
     if (sub_0000000140368D00() || CUNIT_IsPlayerDeadOrMissing(UnitGetControlIndex()) || !pLocal1)
     {
         return;
@@ -1365,7 +1325,7 @@ void* sub_0000000140725340(BeltWidget* pThis, void* pArg2, int nArg3)
 // 0x00000001407253B0
 void sub_00000001407253B0(BeltWidget* pThis, int nArg2)
 {
-    void* pLocal1 = sub_0000000140A6E210(UnitGetInventoryEx((UNIT*)sub_000000014088DBF0((Object_140533780*)pThis), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 763), nArg2);
+    void* pLocal1 = sub_0000000140A6E210(UnitGetInventoryEx((UNIT*)sub_000000014088DBF0(pThis), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 763), nArg2);
     if (sub_0000000140363840(&pThis->n558) > (void*)0 && pLocal1 && !sub_00000001406509C0(pLocal1) && !GetItemInCursor())
     {
         D2RectStrc tLocal2;
@@ -1427,7 +1387,7 @@ void sub_00000001407256A0(BeltWidget* pThis, int nArg2, int nArg3)
             }
         }
         int nLocal1 = nArg2 % 4;
-        void* pLocal2 = UnitGetInventoryEx((UNIT*)sub_000000014088DBF0((Object_140533780*)pThis), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 927);
+        void* pLocal2 = UnitGetInventoryEx((UNIT*)sub_000000014088DBF0(pThis), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 927);
         if (nArg2 < 4 && !sub_0000000140A6E210(pLocal2, nLocal1))
         {
             void* pLocal3 = sub_0000000140725D60(pThis, nLocal1, (unsigned char)sub_000000014051ED70(), 0);
@@ -1530,7 +1490,7 @@ void* sub_0000000140725D60(void* pArg1, int column, unsigned char nArg3, void* p
     void* pLocal1 = 0;
     void* pLocal2;
 #line 945 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp"
-    if (BC_VERIFY_TEXT(column >= 0 && column < 4, "column >= 0 && column < INV_BELT_COLUMNS", "Belt column out of range") && (pLocal2 = sub_000000014088DBF0((Object_140533780*)pArg1), pLocal2))
+    if (BC_VERIFY_TEXT(column >= 0 && column < 4, "column >= 0 && column < INV_BELT_COLUMNS", "Belt column out of range") && (pLocal2 = sub_000000014088DBF0((InventoryItemWidget*)pArg1), pLocal2))
     {
         void* pLocal3 = UnitGetInventoryEx((UNIT*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 950);
         void* pLocal4 = 0;
@@ -1643,7 +1603,7 @@ bool sub_0000000140726220(BeltWidget* pThis)
 // 0x00000001407262E0
 void sub_00000001407262E0(BeltWidget* pThis)
 {
-    UNIT* pLocal1 = (UNIT*)sub_000000014088DBF0((Object_140533780*)pThis);
+    UNIT* pLocal1 = (UNIT*)sub_000000014088DBF0(pThis);
     if (INVENTORYGetHandItem((D2InventoryStrc*)(UnitGetInventoryEx(pLocal1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp"), 0x426))))
         return;
     int nLocal2 = 0;
@@ -1696,15 +1656,15 @@ void* sub_00000001407279E0(BeltWidget* pThis, void* pArg2, void* pArg3)
     pThis->n6A0 = 0;
     pThis->n6A4 = 0;
     pThis->m_controllerDefaultItemTransparency = 0.5f;
-    return (Object_14088CEF0*)pThis;
+    return pThis;
 }
 
 // 0x0000000140727BC0
-float sub_0000000140727BC0(Object_140727BC0* pArg1)
+float sub_0000000140727BC0(InventoryItemWidget* pArg1)
 {
-    pArg1->p00 = g_0000000145C81108;
+    (*(void **)&pArg1->pVTable) = g_0000000145C81108;
     sub_00000001415B67F0(&pArg1->n5A8);
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->n580));
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->m_gemSocketFilename.pData));
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pArg1->n558));
     return sub_00000001415E6640(pArg1);
 }

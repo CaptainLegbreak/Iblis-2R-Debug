@@ -7,6 +7,7 @@
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2Client/Types.h"
+#include "D2UI/Widgets.h"
 
 
 struct D2ButtonWidgetStrc;
@@ -14,7 +15,6 @@ struct Interface_143F0B490;
 struct Interface_143F0B490_1;
 struct Object_140384120_1;
 struct Object_1415DAAE0;
-struct Object_14161BE80_1;
 struct Object_143EE4E10;
 struct Object_143F0B340;
 struct Object_143F0B340_3;
@@ -81,23 +81,23 @@ struct Object_143F0B700_1
 };
 
 
-void sub_0000000143F0B340(Object_143EE5090* pArg1);
+void sub_0000000143F0B340(OptionsPanel* pArg1);
 void sub_0000000143F0B490(void* pArg1);
 void sub_0000000143F0B700(void* pArg1);
 void sub_0000000143F0B840(void* pArg1);
 
 
 // 0x0000000143F0B340
-void sub_0000000143F0B340(Object_143EE5090* pArg1)
+void sub_0000000143F0B340(OptionsPanel* pArg1)
 {
     void* size = sub_0000000140FAE950(pArg1, (void*)"AutomapSize");
-    Object_14161BE80_1* fade = (Object_14161BE80_1*)sub_0000000140FAE950(pArg1, (void*)"AutomapFade");
+    CarouselWidget* fade = (CarouselWidget*)sub_0000000140FAE950(pArg1, (void*)"AutomapFade");
 #line 30 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\GameplayOptionsPanel.cpp"
     if (BC_VERIFY(size && fade, "Expected GameplayOptionsPanel to have CarouselWidget childs named AutomapSize and AutomapFade"))
     {
         Object_143F0B340 tLocal1;
         Object_143F0B340* pLocal2 = &tLocal1;
-        if (sub_0000000143F0C290(sub_0000000143EE4E10((Object_143EE4E10*)size, pLocal2), (void*)"FullScreen"))
+        if (sub_0000000143F0C290(sub_0000000143EE4E10((CarouselWidget*)size, pLocal2), (void*)"FullScreen"))
         {
             D2StringViewStrc tLocal3;
             D2StringViewStrc* pLocal4 = &tLocal3;
@@ -122,11 +122,11 @@ void sub_0000000143F0B490(void* pArg1)
 #line 52 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\GameplayOptionsPanel.cpp"
         if (BC_VERIFY_TEXT(pLocal1 && pLocal2, "showParty && showNames", "Expected GameplayOptionsPanel to have ToggleButtonWidget childs named ShowParty and ShowNames"))
         {
-            if (!sub_000000014074C0B0((Object_14074C0B0*)pLocal1))
+            if (!sub_000000014074C0B0((ToggleButtonWidget*)pLocal1))
             {
                 sub_00000001415FBDC0((Object_1415FD020*)pLocal2, 0);
-                sub_00000001415DAAE0((Object_1415DAAE0*)pLocal2);
-                void* pLocal3 = ((void*(*)(Object_143EE5090*, blz::string_view))sub_0000000143EDE720)((Object_143EE5090*)pArg1, blz::string_view("ShowNames"));
+                sub_00000001415DAAE0((Widget*)pLocal2);
+                void* pLocal3 = ((void*(*)(OptionsPanel*, blz::string_view))sub_0000000143EDE720)((OptionsPanel*)pArg1, blz::string_view("ShowNames"));
                 ((Interface_143F0B490*)pLocal3)->vf1(pArg1);
             }
             else
@@ -143,14 +143,14 @@ void sub_0000000143F0B490(void* pArg1)
     {
         Object_143F0B490 tLocal7;
         void* pLocal6 = &tLocal7;
-        if (sub_0000000140F4CCF0(sub_0000000143EE4E10((Object_143EE4E10*)pLocal4, pLocal6), (void*)"No"))
+        if (sub_0000000140F4CCF0(sub_0000000143EE4E10((CarouselWidget*)pLocal4, pLocal6), (void*)"No"))
         {
-            ((void(*)(Object_14161B5B0*, blz::string_view))sub_000000014161B5B0)((Object_14161B5B0*)pLocal5, blz::string_view("No"));
-            void* pLocal8 = ((void*(*)(Object_143EE5090*, blz::string_view))sub_0000000143EDE720)((Object_143EE5090*)pArg1, blz::string_view("ShowNames"));
+            ((void(*)(CarouselWidget*, blz::string_view))sub_000000014161B5B0)((CarouselWidget*)pLocal5, blz::string_view("No"));
+            void* pLocal8 = ((void*(*)(OptionsPanel*, blz::string_view))sub_0000000143EDE720)((OptionsPanel*)pArg1, blz::string_view("ShowNames"));
             ((Interface_143F0B490_1*)pLocal8)->vf1(pArg1);
             return;
         }
-        sub_000000014161B680((Object_14161B5B0*)pLocal5);
+        sub_000000014161B680((CarouselWidget*)pLocal5);
     }
 }
 
@@ -166,7 +166,7 @@ void sub_0000000143F0B700(void* pArg1)
         {
             Object_143F0B700_1 tLocal2;
             Object_143F0B700_1* pLocal3 = &tLocal2;
-            if (sub_0000000140F4CCF0(sub_0000000143EE4E10((Object_143EE4E10*)fade, pLocal3), (void*)"Everything"))
+            if (sub_0000000140F4CCF0(sub_0000000143EE4E10((CarouselWidget*)fade, pLocal3), (void*)"Everything"))
             {
                 void* pLocal4 = sub_000000014069D660(fade, (void*)"CarouselText");
                 D2StringViewStrc tLocal7;
@@ -183,7 +183,7 @@ void sub_0000000143F0B700(void* pArg1)
 // 0x0000000143F0B840
 void sub_0000000143F0B840(void* pArg1)
 {
-    Object_14161BE80_1* carousel = (Object_14161BE80_1*)sub_0000000140FAE950(pArg1, (void*)"DefaultKeyBindings");
+    CarouselWidget* carousel = (CarouselWidget*)sub_0000000140FAE950(pArg1, (void*)"DefaultKeyBindings");
 #line 114 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\GameplayOptionsPanel.cpp"
     if (BC_VERIFY(carousel, "Expected GameplayOptionsPanel to have CarouselWidget child named DefaultKeyBindings"))
     {

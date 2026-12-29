@@ -164,13 +164,13 @@ void sub_00000001408C6BD0(HoradricCubePanel* pThis)
         void* pLocal2 = sub_0000000140355A80(&tLocal1, D2UINameStrc("PanelManager", 12), D2UINameStrc("OpenPanel", 9));
         UISystem::Broadcast(sub_0000000140390D80(pLocal2, (void*)"ControllerOverlay"));
         sub_0000000140356B90(&tLocal1);
-        Object_140533780* pLocal3 = (Object_140533780*)sub_0000000140699590((void*)"ControllerOverlay");
+        ControllerOverlayPanel* pLocal3 = (ControllerOverlayPanel*)sub_0000000140699590((void*)"ControllerOverlay");
         if (pLocal3)
         {
             sub_00000001406999A0(pLocal3);
-            sub_00000001406B4850((Object_140533780*)pLocal3);
-            sub_00000001406B4580((Object_140533780*)pLocal3, 25);
-            sub_00000001406B4580((Object_140533780*)pLocal3, 1);
+            sub_00000001406B4850(pLocal3);
+            sub_00000001406B4580(pLocal3, 25);
+            sub_00000001406B4580(pLocal3, 1);
         }
         sub_00000001415B5F80((D2UIWidgetStrc*)pThis);
         sub_00000001408C7560(pThis);
@@ -318,9 +318,9 @@ void sub_00000001408C7670(HoradricCubePanel* pThis, void* pArg2)
     void* pLocal1 = sub_000000014072BAE0(pThis, (void*)"grid");
     if (pLocal1)
     {
-        sub_000000014088DB70((Object_140533780*)pLocal1, (UNIT*)pArg2);
+        sub_000000014088DB70((InventoryItemWidget*)pLocal1, (UNIT*)pArg2);
         sub_000000014072C310(pLocal1, pArg2);
-        sub_000000014072C270((Object_140533780*)pLocal1, 3);
+        sub_000000014072C270((InventoryGridWidget*)pLocal1, 3);
     }
 }
 
@@ -532,7 +532,7 @@ static bool sub_00000001408C9900(void* pArg1, void* pArg2)
         void* pLocal2 = sub_000000014072BAE0(pArg2, (void*)"grid");
         if (pLocal2)
         {
-            void* pLocal3 = sub_000000014088DC80((Object_140533780*)pLocal2, 0);
+            void* pLocal3 = sub_000000014088DC80((InventoryItemWidget*)pLocal2, 0);
             if (pLocal3)
             {
                 Object_1408C9900 tLocal4;

@@ -21,7 +21,6 @@ struct Object_1415B7850;
 struct Object_143EF3760;
 struct Object_143F6BDD0;
 struct Object_143F6F410;
-struct Object_143F6FAE0;
 struct StringView_1406013D0;
 struct TypeField;
 struct sub_0000000140384160_Arg;
@@ -89,27 +88,6 @@ struct Object_143F6F410
     char _unk0xBB1[0xF];
     Object_14038FF10* pBC0;                 // 0xBC0
 };
-struct Object_143F6FAE0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0xB80];
-    int nB88;                               // 0xB88
-    int nB8C;                               // 0xB8C
-    int nB90;                               // 0xB90
-    int nB94;                               // 0xB94
-    int nB98;                               // 0xB98
-    int nB9C;                               // 0xB9C
-    int nBA0;                               // 0xBA0
-    int nBA4;                               // 0xBA4
-    int nBA8;                               // 0xBA8
-    int nBAC;                               // 0xBAC
-    unsigned char nBB0;                     // 0xBB0
-    char _unk0xBB1[0x3];
-    int nBB4;                               // 0xBB4
-    int nBB8;                               // 0xBB8
-    char _unk0xBBC[0x4];
-    void* pBC0;                             // 0xBC0
-};
 struct StringView_1406013D0
 {
     char _unk0x00[0x28];
@@ -162,7 +140,7 @@ void sub_0000000143F6F2C0(QuestLogButtonWidget* pThis)
     if (pLocal1)
     {
         Object_14038FF10* pLocal2 = (Object_14038FF10*)sub_0000000143F6FA90(14);
-        bool bLocal3 = pLocal2 && sub_000000014038FF10(pLocal2) && sub_0000000143F6BDD0((Object_143F6BDD0*)pLocal2, nullptr);
+        bool bLocal3 = pLocal2 && sub_000000014038FF10(pLocal2) && sub_0000000143F6BDD0((QuestLogPanel*)pLocal2, nullptr);
         if (sub_00000001415E72F0((D2UIWidgetStrc*)pThis) && !pThis->n67A && bLocal3)
         {
             StringView_1406013D0 tLocal4;
@@ -216,7 +194,7 @@ void* sub_0000000143F6FAE0(QuestLogButtonWidget* pThis, void* pArg2, void* pArg3
     pThis->nBB4 = -1;
     pThis->nBB8 = 0;
     pThis->pBC0 = nullptr;
-    return (Object_143F6FAE0*)pThis;
+    return pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F6FD30

@@ -11,7 +11,6 @@
 struct Buffer;
 struct Object_140384160_in3B100;
 struct Object_143F3B100_3;
-struct Object_143F3B600;
 struct sub_00000001403C03E0_Pair;
 
 
@@ -24,13 +23,6 @@ struct Object_140384160_in3B100
 struct Object_143F3B100_3
 {
     void* _unk0x00[2];
-};
-struct Object_143F3B600
-{
-    void* p00;                          // 0x00
-    char _unk0x08[0x2A8];
-    void* p2B0;                         // 0x2B0
-    unsigned char n2B8;                 // 0x2B8
 };
 struct sub_00000001403C03E0_Pair
 {
@@ -60,7 +52,7 @@ void sub_0000000143F3B100(LootFilterDeleteProfileModal* pThis)
         void* pLocal5 = pThis->m_labelTextBox;
         Object_143F3B100_3 tLocal6;
         ((sub_00000001403C03E0_Pair*)(&tLocal2))->Make(&tLocal6);
-        sub_00000001415D8460((Object_140533780*)pLocal5, &tLocal6);
+        sub_00000001415D8460((TextBoxWidget*)pLocal5, &tLocal6);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal2));
     }
 }
@@ -88,7 +80,7 @@ void* sub_0000000143F3B600(LootFilterDeleteProfileModal* pThis, void* pArg2, voi
     (void*&)pThis->pVTable = g_00000001489C2D18;
     pThis->m_labelTextBox = 0;
     sub_0000000140339830(&pThis->n2B8);
-    return (Object_143F3B600*)pThis;
+    return pThis;
 }
 
 // 0x0000000143F3B6E0

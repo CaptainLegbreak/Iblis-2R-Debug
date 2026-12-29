@@ -310,10 +310,10 @@ void sub_00000001408AD0A0(NpcDialogPanel* pThis, Object_1408AD0A0* pArg2)
         pThis->p250 = pLocal6;
     if (pThis->n239)
     {
-        if ((Object_1408AF210*)pThis->p248 && sub_00000001408AF210((Object_1408AF210*)pThis->p248) > 0)
+        if ((Object_1408AF210*)pThis->p248 && sub_00000001408AF210((Widget*)pThis->p248) > 0)
         {
-            Object_1408AF210* pLocal7 = (Object_1408AF210*)pThis->p248;
-            sub_00000001415E7330(sub_00000001407BC9C0((Object_1407BC9C0*)pLocal7, 0));
+            ListWidget* pLocal7 = (ListWidget*)pThis->p248;
+            sub_00000001415E7330(sub_00000001407BC9C0(pLocal7, 0));
         }
     }
     else
@@ -326,7 +326,7 @@ void sub_00000001408AD0A0(NpcDialogPanel* pThis, Object_1408AD0A0* pArg2)
     sub_00000001415CD220(pLocal9, 1);
     if ((Object_1408AF210*)pThis->p248)
     {
-        Object_1408AF210* pLocal10 = (Object_1408AF210*)pThis->p248;
+        ListWidget* pLocal10 = (ListWidget*)pThis->p248;
         sub_0000000141600C40(pLocal10, 0);
     }
     Object_14038FF10* pLocal11 = (Object_14038FF10*)UISystem::GetPanel("ControllerReconnectPanel");
@@ -347,7 +347,7 @@ void sub_00000001408AD0A0(NpcDialogPanel* pThis, Object_1408AD0A0* pArg2)
 void sub_00000001408AD570(NpcDialogPanel* pThis)
 {
     Object_1408AD570 tLocal1;
-    GetRect((Object_140533780*)pThis, (D2RectStrc*)(&tLocal1.n08));
+    GetRect(pThis, (D2RectStrc*)(&tLocal1.n08));
     tLocal1.n08 = pThis->n220;
     tLocal1.n0C = pThis->n224 - pThis->m_verticalOffset;
     if (UISystem::GetRenderingToHD())
@@ -369,7 +369,7 @@ void sub_00000001408AD570(NpcDialogPanel* pThis)
     {
         tLocal1.n0C -= tLocal1.n14 / 2;
     }
-    sub_00000001415B0A30((Object_140533780*)pThis, &tLocal1.n08);
+    sub_00000001415B0A30(pThis, &tLocal1.n08);
     sub_00000001408ADD70(pThis);
 }
 
@@ -407,14 +407,14 @@ void sub_00000001408ADD70(NpcDialogPanel* pThis)
     float fLocal3 = (float)sub_00000001403487C0();
     int nLocal4 = (int)(fLocal3 / GetScale_14019F160());
     Object_1408ADD70 tLocal5;
-    GetRect((Object_140533780*)pThis, (D2RectStrc*)(&tLocal5));
+    GetRect(pThis, (D2RectStrc*)(&tLocal5));
     int nLocal6 = nLocal2 - tLocal5.n08;
     int nLocal7 = 0;
     tLocal5.n00 = ((Object_140578E70*)sub_0000000140352A80(&tLocal5, &nLocal7, &nLocal6))->n00;
     int nLocal8 = nLocal4 - tLocal5.n0C;
     int nLocal9 = 0;
     tLocal5.n04 = ((Object_140578E70*)sub_0000000140352A80(&tLocal5.n04, &nLocal9, &nLocal8))->n00;
-    sub_00000001415B0A30((Object_140533780*)pThis, &tLocal5);
+    sub_00000001415B0A30(pThis, &tLocal5);
 }
 
 // 0x00000001408ADE60
@@ -502,7 +502,7 @@ void* sub_00000001408AEDC0(NpcDialogPanel* pThis, void* pArg2, void* pArg3)
     pThis->p240 = nullptr;
     pThis->p248 = nullptr;
     pThis->p250 = nullptr;
-    return (Object_1415B5BF0*)pThis;
+    return pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001408ACA70, 0x00000001408AD810, 0x00000001408AF0B0

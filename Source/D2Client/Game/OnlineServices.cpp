@@ -66,7 +66,6 @@ struct Object_1403FF1C0;
 struct Object_1403FF1C0_1;
 struct Object_1403FF3B0;
 struct Object_1403FF4D0;
-struct Object_1403FFC80;
 struct Object_140400050;
 struct Object_1404004A0;
 struct Object_141321170_1403FCB70;
@@ -417,11 +416,6 @@ struct Object_1403FF4D0
 {
     char _unk0x00[0x8];
     unsigned char n08;                  // 0x08
-};
-struct Object_1403FFC80
-{
-    char _unk0x00[0xB64];
-    unsigned char nB64;                 // 0xB64
 };
 struct Object_140400050
 {

@@ -11,7 +11,6 @@
 
 struct Buffer;
 struct Object_143F63C50_2;
-struct Object_143F63D90;
 struct TypeField;
 struct sub_00000001403C03E0_Pair;
 
@@ -19,12 +18,6 @@ struct sub_00000001403C03E0_Pair;
 struct Object_143F63C50_2
 {
     void* _unk0x00[2];
-};
-struct Object_143F63D90
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x228];
-    int n230;                               // 0x230
 };
 struct TypeField
 {
@@ -81,7 +74,7 @@ void sub_0000000143F63C50(SkillButtonPromptWidget* pThis)
     void* pLocal1 = sub_000000014051EA30(&tLocal2, pThis->m_skillButton, 1);
     Object_143F63C50_2 tLocal3;
     ((sub_00000001403C03E0_Pair*)pLocal1)->Make(&tLocal3);
-    sub_00000001415D8460((Object_140533780*)pThis, &tLocal3);
+    sub_00000001415D8460(pThis, &tLocal3);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal2));
 }
 
@@ -91,7 +84,7 @@ void* sub_0000000143F63D90(SkillButtonPromptWidget* pThis, void* pArg2, void* pA
     Control_14064A530(pThis, pArg2, pArg3);
     (void*&)pThis->pVTable = g_00000001489CB678;
     (int&)pThis->m_skillButton = -1;
-    return (Object_143F63D90*)pThis;
+    return pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F63F30

@@ -10,39 +10,9 @@
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
 
-struct Object_143F52650;
 struct TypeField;
 
 
-struct Object_143F52650
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x150];
-    float f158;                             // 0x158
-    float f15C;                             // 0x15C
-    float f160;                             // 0x160
-    float f164;                             // 0x164
-    float f168;                             // 0x168
-    unsigned char n16C;                     // 0x16C
-    char _unk0x16D[0x3];
-    float f170;                             // 0x170
-    float f174;                             // 0x174
-    float f178;                             // 0x178
-    unsigned char n17C;                     // 0x17C
-    char _unk0x17D[0x3];
-    float f180;                             // 0x180
-    float f184;                             // 0x184
-    float f188;                             // 0x188
-    unsigned char n18C;                     // 0x18C
-    char _unk0x18D[0x3];
-    unsigned char n190;                     // 0x190
-    char _unk0x191[0x47];
-    int n1D8;                               // 0x1D8
-    int n1DC;                               // 0x1DC
-    unsigned char n1E0;                     // 0x1E0
-    char _unk0x1E1[0x7];
-    void* p1E8;                             // 0x1E8
-};
 struct TypeField
 {
     const char* szName;                     // 0x00
@@ -104,6 +74,6 @@ void* sub_0000000143F52650(StaminaBarWidget* pThis, void* pArg2, void* pArg3)
     pThis->n1DC = 0;
     pThis->n1E0 = 0;
     pThis->p1E8 = nullptr;
-    return (Object_143F52650*)pThis;
+    return pThis;
 }
 

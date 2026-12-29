@@ -11,6 +11,7 @@
 #include "D2R/Records.h"
 #include "D2Client/BVTPrivate.h"
 #include "D2Client/Types.h"
+#include "D2UI/Widgets.h"
 
 #define UnitGetClass(u) UnitGetClassEx((u), __FILE__, __LINE__)
 
@@ -24,12 +25,8 @@ struct Interface_14082F850;
 struct Interface_14082FCB0;
 struct LootFilterString;
 struct Object_14038FF10;
-struct Object_140828B90_2;
-struct Object_140828EA0_3;
 struct Object_140828EA0_4;
-struct Object_140829230;
 struct Object_140829230_1;
-struct Object_140829380;
 struct Object_140829380_1;
 struct Object_14082A200;
 struct Object_14082A400;
@@ -42,7 +39,6 @@ struct Object_14082AB00;
 struct Object_14082AC00;
 struct Object_14082AE00;
 struct Object_14082AF00;
-struct Object_14082F320;
 struct Object_14082F510;
 struct OnlineServices;
 struct sub_00000001403C03E0_Pair;
@@ -208,33 +204,13 @@ struct Object_14038FF10
     virtual void Slot23();
     virtual void Slot24();
 };
-struct Object_140828B90_2
-{
-    char _unk0x00[0x11F8];
-    int n11F8;                          // 0x11F8
-};
-struct Object_140828EA0_3
-{
-    char _unk0x00[0x11F8];
-    int n11F8;                          // 0x11F8
-};
 struct Object_140828EA0_4
 {
     long long _unk0x00[7];
 };
-struct Object_140829230
-{
-    char _unk0x00[0x11FD];
-    unsigned char n11FD;                // 0x11FD
-};
 struct Object_140829230_1
 {
     void* _unk0x00[5];
-};
-struct Object_140829380
-{
-    char _unk0x00[0x140D];
-    unsigned char n140D;                // 0x140D
 };
 struct Object_140829380_1
 {
@@ -305,11 +281,6 @@ struct Object_14082AF00
     Object_14082AF00(Empty);   // 0x000000014082AF00
     Object_14082AF00(const Object_14082AF00&);
     void* _unk0x00[5];
-};
-struct Object_14082F320
-{
-    char _unk0x00[0x11FD];
-    unsigned char n11FD;                // 0x11FD
 };
 struct Object_14082F510
 {
@@ -607,7 +578,7 @@ void sub_000000014082FCB0(void* pArg1)
 #line 118 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
         BC_ASSERT_TEXT(lobbyBackgroundPanel && sub_000000014038FF10((Object_14038FF10*)lobbyBackgroundPanel), "lobbyBackgroundPanel && lobbyBackgroundPanel->GetVisible()", "We are not on the lobby screen when we expected to be");
         void* pLocal2 = sub_00000001406B5E40(lobbyBackgroundPanel, (void*)"LobbyTabs");
-        sub_00000001415EB2B0((Object_1415EC9C0*)pLocal2, 0, 0);
+        sub_00000001415EB2B0((TabBarWidget*)pLocal2, 0, 0);
         return;
     }
     void* playPanel = UISystem::GetPanel("PlayPanel");

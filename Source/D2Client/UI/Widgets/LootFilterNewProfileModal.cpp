@@ -17,7 +17,6 @@ struct Object_14169F850;
 struct Object_143F15EF0;
 struct Object_143F38800;
 struct Object_143F39890_1;
-struct Object_143F39DD0;
 
 
 struct Buffer
@@ -37,15 +36,6 @@ struct Object_143F39890_1
 {
     char _unk0x00[0x30];
 };
-struct Object_143F39DD0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x2A8];
-    void* p2B0;                             // 0x2B0
-    void* p2B8;                             // 0x2B8
-    void* p2C0;                             // 0x2C0
-};
-
 extern char g_00000001489C24D8[];   // 0x00000001489C24D8
 
 
@@ -58,7 +48,7 @@ void sub_0000000143F39400(LootFilterNewProfileModal* pThis)
         Object_140FC36C0* pLocal1 = (Object_140FC36C0*)pThis->m_profileNameTextBox;
         Object_143F2D300_1 tLocal2;
         sub_0000000143F2F740(&tLocal2, (void*)sub_0000000140C555F0);
-        sub_0000000140FC36C0(pLocal1, &tLocal2);
+        sub_0000000140FC36C0((Widget*)pLocal1, &tLocal2);
         DestroyHeld(&tLocal2);
     }
     sub_0000000143F39890(pThis);
@@ -96,11 +86,11 @@ void sub_0000000143F39680(LootFilterNewProfileModal* pThis)
     unsigned char nLocal2 = 0;
     if (
 #line 70 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterNewProfileModal.cpp"
-        BC_VERIFY_TEXT((Object_14169F8A0*)pThis->m_profileDropdownWidget, "m_profileDropdownWidget") && sub_000000014169F8A0((Object_14169F8A0*)pThis->m_profileDropdownWidget))
+        BC_VERIFY_TEXT((Object_14169F8A0*)pThis->m_profileDropdownWidget, "m_profileDropdownWidget") && sub_000000014169F8A0((Widget*)pThis->m_profileDropdownWidget))
     {
         Object_14169F8A0* pLocal3 = (Object_14169F8A0*)pThis->m_profileDropdownWidget;
         Buffer tLocal4;
-        sub_000000014169F850((Object_14169F850*)pLocal3, &tLocal4);
+        sub_000000014169F850((Widget*)pLocal3, &tLocal4);
         Buffer* pLocal5 = &tLocal4;
         void* pLocal6 = pThis->m_viewModel;
         nLocal2 = sub_0000000143FABA30((void**)pLocal6, pLocal1, pLocal5);
@@ -141,10 +131,10 @@ void sub_0000000143F39890(LootFilterNewProfileModal* pThis)
         sub_00000001415DAB10((D2ButtonWidgetStrc*)pThis->p2C0);
     else
     {
-        sub_00000001415DAAE0((Object_1415DAAE0*)(D2ButtonWidgetStrc*)pThis->p2C0);
+        sub_00000001415DAAE0((Widget*)(D2ButtonWidgetStrc*)pThis->p2C0);
         D2ButtonWidgetStrc* pLocal9 = (D2ButtonWidgetStrc*)pThis->p2C0;
         void* pLocal10 = sub_00000001406BAC60(&tLocal2);
-        sub_000000014072C2D0((Object_14072C2D0*)pLocal9, pLocal10);
+        sub_000000014072C2D0((Widget*)pLocal9, pLocal10);
     }
     sub_00000001403A6F00(&tLocal2);
 }
@@ -157,7 +147,7 @@ void* sub_0000000143F39DD0(LootFilterNewProfileModal* pThis, void* pArg2, void* 
     pThis->m_profileDropdownWidget = nullptr;
     pThis->m_profileNameTextBox = nullptr;
     pThis->p2C0 = nullptr;
-    return (Object_143F39DD0*)pThis;
+    return pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F392E0, 0x0000000143F39A30

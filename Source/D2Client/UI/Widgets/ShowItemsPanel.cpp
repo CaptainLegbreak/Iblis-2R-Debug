@@ -9,7 +9,6 @@
 
 
 struct Object_143F926B0;
-struct Object_143F92AD0;
 
 enum class Byte : unsigned char {};
 
@@ -18,15 +17,6 @@ struct Object_143F926B0
     char _unk0x00[0x88];
     unsigned char n88;                      // 0x88
 };
-struct Object_143F92AD0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x160];
-    unsigned char n168;                     // 0x168
-    char _unk0x169[0x7];
-    unsigned char n170;                     // 0x170
-};
-
 extern char g_00000001489D5670[];   // 0x00000001489D5670
 
 
@@ -91,7 +81,7 @@ void* sub_0000000143F92AD0(ShowItemsPanel* pThis, void* pArg2, void* pArg3)
     (void*&)pThis->pVTable = g_00000001489D5670;
     __stosb((unsigned char*)(&pThis->p168), 0, 8);
     __stosb((unsigned char*)(&pThis->p170), 0, 8);
-    return (Object_143F92AD0*)pThis;
+    return pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F924D0

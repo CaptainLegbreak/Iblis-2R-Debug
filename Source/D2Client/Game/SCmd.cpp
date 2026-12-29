@@ -56,7 +56,6 @@ struct Object_1404F1730_9;
 struct Object_1404F1BE0_1;
 struct Object_1404F1CE0_1;
 struct Object_1404F1CE0_2;
-struct Object_1404F1CE0_3;
 struct Object_1404F1CE0_4;
 struct Object_1404F1CE0_5;
 struct Object_1404F1CE0_6;
@@ -214,7 +213,6 @@ struct Object_1404FBCF0_1;
 struct Object_1404FBCF0_2;
 struct Object_1404FBF30_1;
 struct Object_1404FBF30_2;
-struct Object_1404FBF30_3;
 struct Object_1404FBF30_5;
 struct Object_1404FCB70;
 struct Object_1404FCBC0;
@@ -594,13 +592,6 @@ struct Object_1404F1CE0_2
 {
     char _unk0x00[0x18];
     unsigned short n18;                 // 0x18
-};
-struct Object_1404F1CE0_3
-{
-    char _unk0x00[0x65C];
-    unsigned short n65C;                // 0x65C
-    char _unk0x65E[0x371];
-    E8 n9CF;                            // 0x9CF
 };
 struct Object_1404F1CE0_4
 {
@@ -1883,11 +1874,6 @@ struct Object_1404FBF30_1
 struct Object_1404FBF30_2
 {
     void* _unk0x00[5];
-};
-struct Object_1404FBF30_3
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
 };
 struct Object_1404FBF30_5
 {

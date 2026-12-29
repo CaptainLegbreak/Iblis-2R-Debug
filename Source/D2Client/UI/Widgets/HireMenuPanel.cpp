@@ -27,21 +27,17 @@ struct Object_1408AF240;
 struct Object_1415E7330;
 struct Object_143F8D9F0_1;
 struct Object_143F8D9F0_2;
-struct Object_143F8D9F0_4;
 struct Object_143F8D9F0_6;
 struct Object_143F8DE40_11;
-struct Object_143F8DE40_12;
 struct Object_143F8DE40_1;
 struct Object_143F8DE40_2;
 struct Object_143F8DE40_3;
 struct Object_143F8DE40_6;
 struct Object_143F8DE40_9;
-struct Object_143F8E460_10;
 struct Object_143F8E460_1;
 struct Object_143F8EB20;
 struct Object_143F8EB20_1;
 struct Object_143F8EB20_3;
-struct Object_143F8F7A0;
 struct StringView_1406013D0;
 struct sub_0000000140384160_Arg;
 struct sub_00000001403C03E0_Pair;
@@ -123,11 +119,6 @@ struct Object_143F8D9F0_2
 {
     int _unk0x00[75];
 };
-struct Object_143F8D9F0_4
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
 struct Object_143F8DE40_1
 {
     void* _unk0x00[2];
@@ -135,11 +126,6 @@ struct Object_143F8DE40_1
 struct Object_143F8DE40_11
 {
     void* _unk0x00[2];
-};
-struct Object_143F8DE40_12
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
 };
 struct Object_143F8DE40_2
 {
@@ -161,11 +147,6 @@ struct Object_143F8E460_1
 {
     long long _unk0x00[5];
 };
-struct Object_143F8E460_10
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
 struct Object_143F8EB20
 {
     long long _unk0x00[2];
@@ -182,13 +163,6 @@ struct Object_143F8EB20_1
 struct Object_143F8EB20_3
 {
     void* _unk0x00[2];
-};
-struct Object_143F8F7A0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x160];
-    void* p168;                             // 0x168
-    int n170;                               // 0x170
 };
 struct StringView_1406013D0
 {
@@ -259,7 +233,7 @@ void sub_0000000143F8D9A0(HireMenuPanel* pThis)
 void sub_0000000143F8D9F0(HireMenuPanel* pThis)
 {
     void* pLocal1 = sub_00000001407A4320(pThis, (void*)"ListContainer");
-    sub_00000001416007A0((Object_1408AF210*)pLocal1);
+    sub_00000001416007A0((ListWidget*)pLocal1);
     void* pLocal2 = sub_00000001406994F0(pThis, (void*)"GoldText");
     int nLocal3 = StatsGetCurrentStat(UnitGetControl(UnitGetControlIndex()), 15, 0);
     int nLocal4 = nLocal3 + StatsGetCurrentStat(UnitGetControl(UnitGetControlIndex()), 14, 0);
@@ -269,7 +243,7 @@ void sub_0000000143F8D9F0(HireMenuPanel* pThis)
         void* pLocal5 = sub_000000014376F6D0(&tLocal6, nLocal4);
         Object_143F8D9F0_1 tLocal7;
         ((sub_00000001403C03E0_Pair*)pLocal5)->Make(&tLocal7);
-        sub_00000001415D8460((Object_140533780*)pLocal2, &tLocal7);
+        sub_00000001415D8460((TextBoxWidget*)pLocal2, &tLocal7);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal6));
     }
     else
@@ -278,7 +252,7 @@ void sub_0000000143F8D9F0(HireMenuPanel* pThis)
         sub_000000014057A700(*(char(*)[0x12C])&tLocal8, (char const*)StrGetStringById(0xD24), nLocal4);
         D2StringViewStrc tLocal9;
         sub_0000000140384160((Object_140384160*)(&tLocal9), &tLocal8);
-        sub_00000001415D8460((Object_140533780*)pLocal2, &tLocal9);
+        sub_00000001415D8460((TextBoxWidget*)pLocal2, &tLocal9);
     }
     unsigned char nLocal10 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     pThis->n170 = 0;
@@ -307,17 +281,17 @@ void sub_0000000143F8D9F0(HireMenuPanel* pThis)
         void* pLocal17 = sub_00000001406994F0(pThis, (void*)"NoHiresAlert");
         D2StringViewStrc tLocal18;
         sub_0000000140384160((Object_140384160*)(&tLocal18), StrGetStringById(0xD25));
-        sub_00000001415D8460((Object_140533780*)pLocal17, &tLocal18);
+        sub_00000001415D8460((TextBoxWidget*)pLocal17, &tLocal18);
     }
     else
     {
         void* pLocal19 = sub_00000001406994F0(pThis, (void*)"NoHiresAlert");
         ((Interface_143F8D9F0_1*)pLocal19)->vf10(0);
     }
-    if (sub_00000001408AF210((Object_1408AF210*)pLocal1) > 0)
+    if (sub_00000001408AF210((Widget*)pLocal1) > 0)
     {
-        sub_00000001415E7330((Object_1415E7330**)sub_00000001407BC9C0((Object_1407BC9C0*)pLocal1, 0));
-        sub_00000001416007D0((Object_1408AF210*)pLocal1, 0, 1, 1);
+        sub_00000001415E7330((Object_1415E7330**)sub_00000001407BC9C0((ListWidget*)pLocal1, 0));
+        sub_00000001416007D0((ListWidget*)pLocal1, 0, 1, 1);
     }
     if (sub_0000000140336790())
     {
@@ -338,7 +312,7 @@ void sub_0000000143F8DE40(HireMenuPanel* pThis, int nArg2, Object_143F8E460* pAr
         void* pLocal5 = sub_0000000143F8E460(pThis, &tLocal6, (Object_143F8E460*)pArg3);
         Object_143F8DE40_1 tLocal7;
         ((sub_00000001403C03E0_Pair*)pLocal5)->Make(&tLocal7);
-        sub_00000001415D8460((Object_140533780*)pLocal4, &tLocal7);
+        sub_00000001415D8460((TextBoxWidget*)pLocal4, &tLocal7);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal6));
         return;
     }
@@ -350,7 +324,7 @@ void sub_0000000143F8DE40(HireMenuPanel* pThis, int nArg2, Object_143F8E460* pAr
     void* pLocal10 = sub_000000014069D660(pLocal2, (void*)"HireName");
     Object_143F8DE40_6 tLocal11;
     ((sub_00000001403C03E0_Pair*)(&tLocal8))->Make(&tLocal11);
-    sub_00000001415D8460((Object_140533780*)pLocal10, &tLocal11);
+    sub_00000001415D8460((TextBoxWidget*)pLocal10, &tLocal11);
     sub_0000000140387B90((LootFilterString*)(&tLocal9), StrGetStringByKey(blz::string_view("strchrlvl")));
     sub_00000001403FEA90(&tLocal9, StrGetStringByKey(blz::string_view("space")));
     D2StringStrc tLocal12;
@@ -359,13 +333,13 @@ void sub_0000000143F8DE40(HireMenuPanel* pThis, int nArg2, Object_143F8E460* pAr
     void* pLocal13 = sub_000000014069D660(pLocal2, (void*)"HireLevel");
     Object_143F8DE40_9 tLocal14;
     ((sub_00000001403C03E0_Pair*)(&tLocal9))->Make(&tLocal14);
-    sub_00000001415D8460((Object_140533780*)pLocal13, &tLocal14);
+    sub_00000001415D8460((TextBoxWidget*)pLocal13, &tLocal14);
     void* pLocal15 = sub_000000014069D660(pLocal2, (void*)"HireCost");
     D2StringStrc tLocal17;
     void* pLocal16 = sub_000000014376F6D0(&tLocal17, pArg3->n14);
     Object_143F8DE40_11 tLocal18;
     ((sub_00000001403C03E0_Pair*)pLocal16)->Make(&tLocal18);
-    sub_00000001415D8460((Object_140533780*)pLocal15, &tLocal18);
+    sub_00000001415D8460((TextBoxWidget*)pLocal15, &tLocal18);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal17));
     int nLocal19 = 0;
     for (; nLocal19 < 256; ++nLocal19)
@@ -404,7 +378,7 @@ void sub_0000000143F8DE40(HireMenuPanel* pThis, int nArg2, Object_143F8E460* pAr
                     {
                         int nLocal33 = pArg3->n04;
                         void* pLocal34 = UnitGetControl(UnitGetControlIndex());
-                        sub_0000000143F83560((Object_140533780*)pLocal32, (UNIT*)pLocal34, nLocal28, nLocal29, nLocal33);
+                        sub_0000000143F83560((HirelingSkillIconWidget*)pLocal32, (UNIT*)pLocal34, nLocal28, nLocal29, nLocal33);
                         ((Interface_143F8DE40_1*)pLocal32)->vf9(1);
                         ((Interface_143F8DE40_1*)pLocal32)->vf10(1);
                         ++nLocal25;
@@ -491,10 +465,10 @@ void sub_0000000143F8EB20(HireMenuPanel* pThis)
     void* pLocal1 = sub_00000001407A4320(pThis, (void*)"ListContainer");
     if (pLocal1)
     {
-        int nLocal2 = sub_00000001408AF240((Object_1408AF240*)pLocal1);
-        if (nLocal2 >= 0 && nLocal2 < sub_00000001408AF210((Object_1408AF210*)pLocal1))
+        int nLocal2 = sub_00000001408AF240((Widget*)pLocal1);
+        if (nLocal2 >= 0 && nLocal2 < sub_00000001408AF210((Widget*)pLocal1))
         {
-            void* pLocal3 = sub_00000001407BC9C0((Object_1407BC9C0*)pLocal1, nLocal2);
+            void* pLocal3 = sub_00000001407BC9C0((ListWidget*)pLocal1, nLocal2);
             if (pLocal3)
             {
                 unsigned char nLocal4 = 0;
@@ -507,8 +481,8 @@ void sub_0000000143F8EB20(HireMenuPanel* pThis)
                     if (pLocal7 && sub_000000014038FF10((Object_14038FF10*)pLocal7))
                     {
                         Object_143F8EB20_1 tLocal8;
-                        sub_0000000143F837A0((Object_140533780*)pLocal7, &tLocal8, UnitGetControl(UnitGetControlIndex()));
-                        sub_0000000143F83860((Object_140533780*)pLocal7, (Object_14040DFB0*)(&tLocal8.n30));
+                        sub_0000000143F837A0((HirelingSkillIconWidget*)pLocal7, &tLocal8, UnitGetControl(UnitGetControlIndex()));
+                        sub_0000000143F83860((HirelingSkillIconWidget*)pLocal7, (Object_14040DFB0*)(&tLocal8.n30));
                         if (!nLocal4)
                         {
                             Object_143F8EB20_3 tLocal9;
@@ -545,7 +519,7 @@ void* sub_0000000143F8F7A0(HireMenuPanel* pThis, void* pArg2, void* pArg3)
     (void*&)pThis->pVTable = g_00000001489D3DB0;
     pThis->p168 = nullptr;
     pThis->n170 = 0;
-    return (Object_143F8F7A0*)pThis;
+    return pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F8D600

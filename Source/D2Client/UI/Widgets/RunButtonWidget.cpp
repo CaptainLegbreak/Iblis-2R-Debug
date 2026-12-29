@@ -7,20 +7,7 @@
 
 
 struct Object_140385240;
-struct Object_143F58B80;
 
-
-struct Object_143F58B80
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0xB80];
-    int nB88;                               // 0xB88
-    int nB8C;                               // 0xB8C
-    int nB90;                               // 0xB90
-    int nB94;                               // 0xB94
-    int nB98;                               // 0xB98
-    int nB9C;                               // 0xB9C
-};
 
 extern unsigned char g_00000001489C8FD0;   // 0x00000001489C8FD0
 extern char g_00000001489C9138[];   // 0x00000001489C9138
@@ -61,7 +48,7 @@ void* sub_0000000143F58B80(RunButtonWidget* pThis, void* pArg2, void* pArg3)
     pThis->m_activeNormalFrame = 2;
     pThis->m_activePressedFrame = 3;
     pThis->m_activeHoveredFrame = -1;
-    return (Object_143F58B80*)pThis;
+    return pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F58D30

@@ -47,7 +47,6 @@ struct Object_143F1F7C0_2;
 struct Object_143F1FC50;
 struct Object_143F1FC50_in1F7C0;
 struct Object_143F1FD10;
-struct Object_143F204D0;
 struct StringView_1406013D0;
 struct sub_0000000140384160_Arg;
 
@@ -164,19 +163,6 @@ struct Object_143F1FD10
     virtual void Slot8();
     virtual void Slot9(bool);
     virtual void Slot10(bool);
-};
-struct Object_143F204D0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x828];
-    void* p830;                             // 0x830
-    void* p838;                             // 0x838
-    void* p840;                             // 0x840
-    void* p848;                             // 0x848
-    void* p850;                             // 0x850
-    void* p858;                             // 0x858
-    void* p860;                             // 0x860
-    void* p868;                             // 0x868
 };
 struct StringView_1406013D0
 {
@@ -307,19 +293,19 @@ void sub_0000000143F1F7C0(D2LootFilterRuleDetailsListItemStrc* pArg1, void* entr
     ((Class_sub_00000001415D8460*)(((void*)(pArg1->m_textWidget))))->sub_00000001415D8460(((void*)(sub_0000000143F20AC0(entryData))));
     D2StringStrc tLocal3;
     unsigned char nLocal4;
-    ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal3, sub_00000001415EF2B0((Object_1415EF2B0*)pArg1->m_textWidget) && !sub_0000000140C613B0(sub_0000000143F20AC0(entryData)) ? (void*)sub_0000000140396840(sub_0000000143F20AC0(entryData)) : (void*)g_00000001489BF314, (unsigned long long)sub_0000000140335370(&nLocal4));
-    sub_0000000141614940((Object_140533780*)pArg1, &tLocal3);
+    ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal3, sub_00000001415EF2B0((Widget*)pArg1->m_textWidget) && !sub_0000000140C613B0(sub_0000000143F20AC0(entryData)) ? (void*)sub_0000000140396840(sub_0000000143F20AC0(entryData)) : (void*)g_00000001489BF314, (unsigned long long)sub_0000000140335370(&nLocal4));
+    sub_0000000141614940((Widget*)pArg1, &tLocal3);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal3));
-    ((Class_sub_0000000143F20AE0*)(((void*)(pArg1->m_checkbox))))->sub_0000000143F20AE0(((unsigned short)((unsigned short)sub_00000001415A2C20((Object_140533780*)pArg1))));
+    ((Class_sub_0000000143F20AE0*)(((void*)(pArg1->m_checkbox))))->sub_0000000143F20AE0(((unsigned short)((unsigned short)sub_00000001415A2C20((Widget*)pArg1))));
     void* pLocal7 = pArg1->m_backgroundImage;
-    sub_000000014069E5A0((Object_14069E5A0*)pLocal7, (E8)sub_0000000143F20A80(entryData) == E8() ? pArg1->f874 : (*(float*)&pArg1->n870));
+    sub_000000014069E5A0((AbstractImageWidget*)pLocal7, (E8)sub_0000000143F20A80(entryData) == E8() ? pArg1->f874 : (*(float*)&pArg1->n870));
     if (pArg1->p860)
     {
         void* pLocal8 = pArg1->p860;
-        unsigned short nLocal9 = (unsigned short)sub_00000001415A2C20((Object_140533780*)pArg1);
+        unsigned short nLocal9 = (unsigned short)sub_00000001415A2C20((Widget*)pArg1);
         D2WidgetMessageStrc tLocal11;
         void* pLocal10 = ((void*(*)(void*, Object_143F1F7C0_2, Object_143F1F7C0_2, void*))sub_0000000143EF8CB0)(&tLocal11, By_1F7C0::sub_000000014035B680_Arg((void*)"LootFilterItemPanelMessage", (void*)26), By_1F7C0::sub_000000014035B680_Arg((void*)"ExpandCategory", (void*)14), &nLocal9);
-        sub_00000001406A3DF0((Object_140533780*)pLocal8, pLocal10);
+        sub_00000001406A3DF0((ButtonWidget*)pLocal8, pLocal10);
         ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal11));
         ((Class_sub_00000001415FBDC0*)(((void*)(pArg1->p860))))->sub_00000001415FBDC0(((unsigned char)((unsigned char)((Interface_143F1F7C0*)entryData)->vf5())));
     }
@@ -379,7 +365,7 @@ void sub_0000000143F1FF60(LootFilterRuleDetailsListItem* pThis)
     if (pLocal1)
     {
         void* pLocal2;
-        if (!sub_000000014074C0B0((Object_14074C0B0*)pThis->p860))
+        if (!sub_000000014074C0B0((ToggleButtonWidget*)pThis->p860))
             pLocal2 = StrGetStringByKey(blz::string_view("LootFilterExpandCategory"));
         else
             pLocal2 = StrGetStringByKey(blz::string_view("LootFilterCollapseCategory"));
@@ -405,7 +391,7 @@ void* sub_0000000143F204D0(LootFilterRuleDetailsListItem* pThis, void* pArg2, vo
     pThis->p858 = nullptr;
     pThis->p860 = nullptr;
     pThis->p868 = nullptr;
-    return (Object_143F204D0*)pThis;
+    return pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F1FD80

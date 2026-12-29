@@ -126,6 +126,6 @@ void* sub_0000000143F98030(DamageIndicatorWidget* pThis, void* pArg2, void* pArg
     pThis->nE4 = 0;
     pThis->nE8 = 0;
     pThis->nEC = 0;
-    return (Object_1415B00B0*)pThis;
+    return pThis;
 }
 

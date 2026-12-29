@@ -75,7 +75,7 @@ void sub_0000000143F3DEC0(LootFilterCopyRuleModal* pThis)
         void* pLocal7 = pThis->m_labelTextBox;
         Object_143F3DEC0_3 tLocal8;
         ((sub_00000001403C03E0_Pair*)(&tLocal4))->Make(&tLocal8);
-        sub_00000001415D8460((Object_140533780*)pLocal7, &tLocal8);
+        sub_00000001415D8460((TextBoxWidget*)pLocal7, &tLocal8);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal4));
     }
     ((Object_143F3E630_in3DEC0*)pThis)->sub_0000000143F3E4B0();
@@ -121,7 +121,7 @@ void sub_0000000143F3E2A0(LootFilterCopyRuleModal* pThis)
     {
         void* pLocal2 = pThis->m_profileDropdownWidget;
         D2StringStrc tLocal3;
-        sub_000000014169F850((Object_14169F850*)pLocal2, &tLocal3);
+        sub_000000014169F850((Widget*)pLocal2, &tLocal3);
         void* pLocal4 = &tLocal3;
         void* pLocal5 = pThis->m_viewModel;
         pLocal1 = sub_0000000143FAB160(pLocal5, pLocal4);
@@ -141,7 +141,7 @@ void sub_0000000143F3E2A0(LootFilterCopyRuleModal* pThis)
 #line 95 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterCopyRuleModal.cpp"
     if (BC_VERIFY_TEXT(pThis->m_parent, "m_parent"))
     {
-        sub_0000000143F16120((Object_143F16120*)(pThis->m_parent));
+        sub_0000000143F16120((LootFilterProfilePanel*)(pThis->m_parent));
     }
     sub_00000001404774B0((Object_140471D70*)(&tLocal8));
 }
@@ -154,7 +154,7 @@ void sub_0000000143F3E630(LootFilterCopyRuleModal* pThis)
         void* pLocal1 = pThis->m_viewModel;
         Object_14169F850* pLocal2 = (Object_14169F850*)pThis->m_profileDropdownWidget;
         Buffer tLocal3;
-        void* pLocal4 = sub_000000014169F850(pLocal2, &tLocal3);
+        void* pLocal4 = sub_000000014169F850((Widget*)pLocal2, &tLocal3);
         Object_143F3E630_1 tLocal5;
         tLocal5.p00 = (Object_14046E160*)sub_0000000143FAB160(pLocal1, pLocal4);
         Object_143F3E630_1* pLocal6 = &tLocal5;
@@ -164,10 +164,10 @@ void sub_0000000143F3E630(LootFilterCopyRuleModal* pThis)
         {
             if (sub_0000000140646270(pLocal6->p00))
             {
-                sub_00000001415DAAE0((Object_1415DAAE0*)pThis->p2C0);
+                sub_00000001415DAAE0((Widget*)pThis->p2C0);
                 return;
             }
-            sub_00000001415DAB10((D2ButtonWidgetStrc*)(Object_1415DAAE0*)pThis->p2C0);
+            sub_00000001415DAB10((D2ButtonWidgetStrc*)(Widget*)pThis->p2C0);
         }
     }
 }

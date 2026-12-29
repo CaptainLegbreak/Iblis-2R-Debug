@@ -24,7 +24,6 @@ struct Object_140384120;
 struct Object_140384120_1;
 struct Object_140476C20;
 struct Object_143FAB100;
-struct Object_143FAC1D0;
 struct Object_143FAC1D0_10;
 struct Object_143FAC1D0_11;
 struct Object_143FAC1D0_12;
@@ -98,11 +97,6 @@ struct Object_143FAEC00_3
 struct Object_143FAC1D0_8
 {
     void* _unk0x00[3];
-};
-struct Object_143FAC1D0
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
 };
 struct Object_143FAC1D0_10
 {
@@ -526,8 +520,8 @@ void sub_0000000143FABFC0(Object_143FAB1A0* pArg1, unsigned char nArg2)
             void* pLocal3 = sub_0000000143F27080((void*)"LootFilterRuleDetailsPanel");
             if (pLocal3)
             {
-                sub_0000000143F2D9F0((Object_143F2D9F0*)pLocal3, sub_0000000143FB1FE0(pLocal1, (void*)(unsigned long long)(unsigned int)nArg2), 0);
-                sub_0000000143F2DB90((Object_143F2D9F0*)pLocal3, sub_0000000143F1D4A0(pArg1));
+                sub_0000000143F2D9F0((LootFilterRuleDetailsPanel*)pLocal3, sub_0000000143FB1FE0(pLocal1, (void*)(unsigned long long)(unsigned int)nArg2), 0);
+                sub_0000000143F2DB90((LootFilterRuleDetailsPanel*)pLocal3, sub_0000000143F1D4A0(pArg1));
             }
         }
         return;

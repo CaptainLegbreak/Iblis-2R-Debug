@@ -13,7 +13,6 @@ struct Class_140597370;
 struct Made_1403837F0;
 struct Object_140383FB0;
 struct Object_1403880B0;
-struct Object_140594230;
 struct Object_140594230_10;
 struct Object_140594230_12;
 struct Object_140594230_8;
@@ -47,23 +46,6 @@ struct Object_1403880B0
     void* sub_00000001403880B0(unsigned long long);   // 0x00000001403880B0
     void* _unk0x00[1];
 };
-#pragma pack(push, 1)
-struct Object_140594230
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-    char _unk0x9D0[0x51B];
-    E8 nEEB;                            // 0xEEB
-    char _unk0xEEC[0x419];
-    int n1305;                          // 0x1305
-    unsigned char n1309;                // 0x1309
-    char _unk0x130A[0x61D];
-    E8 n1927;                           // 0x1927
-    char _unk0x1928[0x104];
-    int n1A2C;                          // 0x1A2C
-    int n1A30;                          // 0x1A30
-};
-#pragma pack(pop)
 struct Object_140594230_10
 {
     long long _unk0x00[32];

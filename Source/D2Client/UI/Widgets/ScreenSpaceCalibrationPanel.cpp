@@ -12,7 +12,6 @@ struct Object_140356B90;
 struct Object_143F40390_1;
 struct Object_143F41FF0_1;
 struct Object_143F42110_2;
-struct Object_143F42510;
 
 
 struct Object_140356B90
@@ -28,17 +27,6 @@ struct Object_143F41FF0_1
     char _unk0x00[0x10];
     int n10;                            // 0x10
 };
-struct Object_143F42510
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x1D8];
-    float f1E0;                             // 0x1E0
-    float f1E4;                             // 0x1E4
-    float f1E8;                             // 0x1E8
-    float f1EC;                             // 0x1EC
-    int n1F0;                               // 0x1F0
-};
-
 extern char g_00000001489C4FA0[];   // 0x00000001489C4FA0
 
 
@@ -147,7 +135,7 @@ void* sub_0000000143F42510(ScreenSpaceCalibrationPanel* pThis, void* pArg2, void
     pThis->m_maxScreenPercent = 1.0f;
     pThis->m_percentStepAmount = 0.025f;
     pThis->n1F0 = 100;
-    return (Object_143F42510*)pThis;
+    return pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F426D0

@@ -7,6 +7,7 @@
 #include "bc/assert.h"
 #include "D2Client/BVTPrivate.h"
 #include "D2Client/Types.h"
+#include "D2UI/Widgets.h"
 
 
 struct Element_1403D49E0;
@@ -695,7 +696,7 @@ void sub_000000014076AC20(void* pArg1)
 #line 92 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
     BC_ASSERT_TEXT(sub_0000000142A47E70(MasterVolume()) > 0, "Settings::MasterVolume().Get() > 0");
 #line 93 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    BC_ASSERT_TEXT(sub_00000001407715D0((Object_1407715D0*)sub_0000000140762AD0(g_0000000149E8DCF8, (void*)"Sound")) > 0, "currPanel->FindDescendant<SettingsSliderWidget>(\"Sound\")->GetValue() > 0");
+    BC_ASSERT_TEXT(sub_00000001407715D0((SliderWidget*)sub_0000000140762AD0(g_0000000149E8DCF8, (void*)"Sound")) > 0, "currPanel->FindDescendant<SettingsSliderWidget>(\"Sound\")->GetValue() > 0");
 }
 
 // 0x000000014076ADB0
@@ -808,7 +809,7 @@ void sub_000000014076BDA0(void* pArg1)
 #line 190 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
     BC_ASSERT_TEXT(!sub_0000000142A47E70(AutomapFadeAllOpacity()), "Settings::AutomapFadeAllOpacity().Get() == 0");
 #line 191 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    BC_ASSERT_TEXT(!sub_00000001407715D0((Object_1407715D0*)sub_0000000140762AD0(g_0000000149E8DCF8, (void*)"AutomapFadeAllOpacity")), "currPanel->FindDescendant<SettingsSliderWidget>(\"AutomapFadeAllOpacity\")->GetValue() == 0");
+    BC_ASSERT_TEXT(!sub_00000001407715D0((SliderWidget*)sub_0000000140762AD0(g_0000000149E8DCF8, (void*)"AutomapFadeAllOpacity")), "currPanel->FindDescendant<SettingsSliderWidget>(\"AutomapFadeAllOpacity\")->GetValue() == 0");
     for (int nLocal1 = 0; nLocal1 < 21; ++nLocal1)
     {
         Object_140356B90 tLocal2;
@@ -881,7 +882,7 @@ void sub_000000014076D330(void* pArg1)
 #line 200 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
     BC_ASSERT_TEXT(sub_0000000142A47E70((Object_14044F180*)AutomapFadeAllOpacity()) == 100, "Settings::AutomapFadeAllOpacity().Get() == 100");
 #line 201 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
-    BC_ASSERT_TEXT(sub_00000001407715D0((Object_1407715D0*)sub_0000000140762AD0(g_0000000149E8DCF8, (void*)"AutomapFadeAllOpacity")) == 100, "currPanel->FindDescendant<SettingsSliderWidget>(\"AutomapFadeAllOpacity\")->GetValue() == 100");
+    BC_ASSERT_TEXT(sub_00000001407715D0((SliderWidget*)sub_0000000140762AD0(g_0000000149E8DCF8, (void*)"AutomapFadeAllOpacity")) == 100, "currPanel->FindDescendant<SettingsSliderWidget>(\"AutomapFadeAllOpacity\")->GetValue() == 100");
 }
 
 // 0x000000014076D4A0
@@ -911,7 +912,7 @@ void sub_000000014076D6B0(void* pArg1)
 void sub_000000014076DA20(void* pArg1)
 {
     g_0000000149E8DCF8 = UISystem::GetPanel("VideoOptionsPanel");
-    Object_14074C0B0* pLocal1 = (Object_14074C0B0*)sub_000000014074ADB0(g_0000000149E8DCF8, (void*)"BlendedShadows");
+    ToggleButtonWidget* pLocal1 = (ToggleButtonWidget*)sub_000000014074ADB0(g_0000000149E8DCF8, (void*)"BlendedShadows");
 #line 151 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
     BC_ASSERT_TEXT(g_0000000149E8DCF8 && sub_000000014038FF10((Object_14038FF10*)g_0000000149E8DCF8), "currPanel && currPanel->GetVisible()");
 #line 153 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessUIBVT.cpp"
@@ -929,7 +930,7 @@ void sub_000000014076DDC0(void* pArg1)
 }
 
 // 0x00000001407715D0
-int sub_00000001407715D0(Object_1407715D0* pArg1)
+int sub_00000001407715D0(SliderWidget* pArg1)
 {
     return pArg1->n6C4;
 }

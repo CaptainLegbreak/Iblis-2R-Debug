@@ -19,7 +19,6 @@ struct Object_1407533A0_1;
 struct Object_1407533A0_3;
 struct Object_1407533A0_4;
 struct Object_140754350;
-struct Object_140754450;
 struct Object_140754D70_1;
 struct Object_140754D70_3;
 struct Object_140754E20;
@@ -83,14 +82,6 @@ struct Object_1407533A0_4
 struct Object_140754350
 {
     char _unk0x00[0x120];
-};
-struct Object_140754450
-{
-    char _unk0x00[0x170];
-    unsigned char n170;                     // 0x170
-    char _unk0x171[0x11F];
-    void* p290;                             // 0x290
-    unsigned char n298;                     // 0x298
 };
 struct Object_140754D70_1
 {
@@ -236,7 +227,7 @@ void sub_00000001407533A0(NotificationPanel* pThis)
                 tLocal2.p10 = (Object_1407533A0_4*)sub_0000000140755E00(&pThis->n2B0);
                 tLocal2.p40 = sub_00000001406A3090(&tLocal2.p10->n00);
                 tLocal2.p48 = c_str(&tLocal2.p10->n120);
-                sub_0000000140754450((Object_140754450*)pThis, tLocal2.p48, tLocal2.p40);
+                sub_0000000140754450(pThis, tLocal2.p48, tLocal2.p40);
                 sub_0000000140755E30(&pThis->n2B0);
             }
             else
@@ -411,17 +402,17 @@ void sub_00000001407541F0(void* pArg1, void* pArg2)
     void* pLocal2 = sub_0000000140355A80(&tLocal1, D2UINameStrc("PanelManager", 12), D2UINameStrc("OpenPanel", 9));
     UISystem::Broadcast(sub_0000000140390D80(pLocal2, (void*)"NotificationPanel"));
     sub_0000000140356B90(&tLocal1);
-    Object_140754450* pLocal3 = (Object_140754450*)sub_0000000140754A90((void*)"NotificationPanel");
+    NotificationPanel* pLocal3 = (NotificationPanel*)sub_0000000140754A90((void*)"NotificationPanel");
     if (pLocal3)
         sub_0000000140754350(pLocal3, pArg1, sub_00000001406A3090(pArg2));
 }
 
 // 0x0000000140754350
-void sub_0000000140754350(Object_140754450* pArg1, void* pArg2, void* pArg3)
+void sub_0000000140754350(NotificationPanel* pArg1, void* pArg2, void* pArg3)
 {
-    if (((Object_140533780*)pArg1)->n299)
+    if ((pArg1)->n299)
     {
-        void* pLocal1 = &((Object_140533780*)pArg1)->n2B0;
+        void* pLocal1 = &(pArg1)->n2B0;
         Object_140754D70 tLocal2;
         sub_0000000140754D70((Object_140754D70*)(&tLocal2), (Object_1406A35C0_2*)(sub_00000001406A3090(pArg3)));
         Object_140754350 tLocal3;
@@ -431,12 +422,12 @@ void sub_0000000140754350(Object_140754450* pArg1, void* pArg2, void* pArg3)
         sub_0000000140755090((Object_140755090*)(&tLocal2));
         return;
     }
-    sub_0000000140754450((Object_140754450*)((Object_140533780*)pArg1), pArg2, sub_00000001406A3090(pArg3));
-    ((Object_140533780*)pArg1)->n299 = 1;
+    sub_0000000140754450((pArg1), pArg2, sub_00000001406A3090(pArg3));
+    (pArg1)->n299 = 1;
 }
 
 // 0x0000000140754450
-void sub_0000000140754450(Object_140754450* pArg1, void* pArg2, void* pArg3)
+void sub_0000000140754450(NotificationPanel* pArg1, void* pArg2, void* pArg3)
 {
     pArg1->n298 = 1;
     void* pLocal1 = (void*)TIME_GetNanoseconds();
@@ -445,7 +436,7 @@ void sub_0000000140754450(Object_140754450* pArg1, void* pArg2, void* pArg3)
         sub_00000001406A35C0((Object_1406A35C0*)(&pArg1->n170), (Object_1406A35C0_2*)(sub_00000001406A3090(pArg3)));
     else
     {
-        Object_140533780* pLocal2 = (Object_140533780*)sub_00000001406A2C30(pArg1, (void*)"Confirm");
+        ButtonWidget* pLocal2 = (ButtonWidget*)sub_00000001406A2C30(pArg1, (void*)"Confirm");
         if (pLocal2)
             sub_00000001406A3DF0(pLocal2, sub_00000001406A3090(pArg3));
     }
@@ -502,7 +493,7 @@ void* sub_0000000140754EA0(NotificationPanel* pThis, void* pArg2, void* pArg3)
     __stosb((unsigned char*)(&pThis->p2A0), 0, 8);
     (void*&)pThis->m_notificationDuration = sub_000000014038CF00((void*)5);
     sub_0000000140754CF0(&pThis->n2B0);
-    return (Object_1415B5BF0*)pThis;
+    return pThis;
 }
 
 // 0x0000000140755090

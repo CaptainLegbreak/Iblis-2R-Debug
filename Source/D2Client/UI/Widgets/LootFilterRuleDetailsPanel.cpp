@@ -23,12 +23,10 @@ struct Object_140F86460;
 struct Object_140FC36C0;
 struct Object_1415B5BF0;
 struct Object_1415DAAE0;
-struct Object_1415EB980;
 struct Object_141614900;
 struct Object_143EF3760;
 struct Object_143F2CF10_1;
 struct Object_143F2D710;
-struct Object_143F2DDE0;
 struct Object_143F2E280_1;
 struct Object_143F2E3A0;
 struct Object_143F2E570;
@@ -46,7 +44,6 @@ struct Object_143F31300;
 struct Object_143F31900;
 struct Object_143F31FD0;
 struct Object_143F328C0;
-struct Object_143F32AB0;
 struct Owner_00000001413418C0;
 struct Reported;
 struct S;
@@ -173,14 +170,6 @@ struct Object_143F2D710
     char _unk0x1C[0x4];
     unsigned char n20;                  // 0x20
 };
-struct Object_143F2DDE0
-{
-    char _unk0x00[0x168];
-    unsigned char n168;                     // 0x168
-    char _unk0x169[0x267];
-    sub_00000001415FBD30_Object* p3D0;      // 0x3D0
-    sub_00000001415FBD30_Object* p3D8;      // 0x3D8
-};
 struct Object_143F2E280_1
 {
     int n00;                            // 0x00
@@ -270,11 +259,6 @@ struct Object_143F328C0
     void* operator new(unsigned long long nSize) noexcept;   // 0x0000000140367000
 
     Object_143F328C0(void* pFirst, void* pSecond);   // 0x0000000143F311B0
-};
-struct Object_143F32AB0
-{
-    char _unk0x00[0x580];
-    void* p580;                             // 0x580
 };
 struct Owner_00000001413418C0
 {
@@ -434,9 +418,9 @@ void sub_0000000143F2D300(LootFilterRuleDetailsPanel* pThis)
         void* pLocal1 = pThis->m_ruleNameTextBox;
         Object_143F2D300_1 tLocal2;
         sub_0000000143F2F740(&tLocal2, (void*)((void(*)(int))sub_0000000140C55640));
-        sub_0000000140FC36C0((Object_140FC36C0*)pLocal1, &tLocal2);
+        sub_0000000140FC36C0((Widget*)pLocal1, &tLocal2);
         DestroyHeld((Tagged14005F1C0*)(&tLocal2));
-        sub_0000000143F32AB0((Object_143F32AB0*)pThis->m_ruleNameTextBox);
+        sub_0000000143F32AB0((InputTextBoxWidget*)pThis->m_ruleNameTextBox);
     }
 }
 
@@ -445,7 +429,7 @@ void sub_0000000143F2D3A0(LootFilterRuleDetailsPanel* pThis)
 {
     sub_0000000143F2E1B0(pThis);
     sub_0000000143F2E240(pThis);
-    sub_0000000143F2EA10((Object_143F2D9F0*)pThis);
+    sub_0000000143F2EA10(pThis);
     if (sub_0000000143F31BA0(&pThis->m_viewModel))
     {
         sub_0000000143FB5330((Object_143FB36B0*)(sub_0000000143F31C10(&pThis->m_viewModel)));
@@ -508,7 +492,7 @@ void sub_0000000143F2D710(LootFilterRuleDetailsPanel* pThis, void* pArg2)
         sub_0000000143F31AA0(&pThis->m_viewModel, sub_0000000143F30770(&pLocal1->n10));
 #line 172 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsPanel.cpp"
         BC_ASSERT_TEXT(sub_0000000143F31BA0(&pThis->m_viewModel), "m_viewModel");
-        sub_0000000143F2D9F0((Object_143F2D9F0*)pThis, ((Object_143FB36B0*)sub_0000000143F31C10(&pThis->m_viewModel))->m_rule, !sub_0000000143F32980(sub_0000000143F31C10(&pThis->m_viewModel)) ? 0 : 1);
+        sub_0000000143F2D9F0(pThis, ((Object_143FB36B0*)sub_0000000143F31C10(&pThis->m_viewModel))->m_rule, !sub_0000000143F32980(sub_0000000143F31C10(&pThis->m_viewModel)) ? 0 : 1);
         if (pLocal1->n18 > -1)
         {
             void* pLocal2 = sub_0000000143F2E810(pThis);
@@ -518,7 +502,7 @@ void sub_0000000143F2D710(LootFilterRuleDetailsPanel* pThis, void* pArg2)
                 if (pLocal3)
                 {
                     sub_00000001415B5F80((D2UIWidgetStrc*)pLocal2);
-                    sub_00000001416872D0((Object_140533780*)pLocal3, pLocal1->n18, 0, 2);
+                    sub_00000001416872D0((RecyclingListWidget*)pLocal3, pLocal1->n18, 0, 2);
                 }
             }
         }
@@ -540,19 +524,19 @@ void sub_0000000143F2D710(LootFilterRuleDetailsPanel* pThis, void* pArg2)
 }
 
 // 0x0000000143F2D9F0
-void sub_0000000143F2D9F0(Object_143F2D9F0* pArg1, void* pArg2, int nArg3)
+void sub_0000000143F2D9F0(LootFilterRuleDetailsPanel* pArg1, void* pArg2, int nArg3)
 {
-    if (!sub_0000000143F31BA0(&pArg1->n168) || !pArg2)
+    if (!sub_0000000143F31BA0(&pArg1->m_viewModel) || !pArg2)
     {
         return;
     }
-    void* pLocal1 = sub_0000000143F31C10(&pArg1->n168);
+    void* pLocal1 = sub_0000000143F31C10(&pArg1->m_viewModel);
     sub_0000000143FB36B0((Object_143FB36B0*)pLocal1, pArg2);
-    sub_0000000143F2E850((Object_143F2D9F0*)pArg1, nArg3);
-    sub_0000000143F2DDE0((Object_143F2DDE0*)pArg1);
-    if (pArg1->p3E8 && pArg2)
+    sub_0000000143F2E850(pArg1, nArg3);
+    sub_0000000143F2DDE0(pArg1);
+    if (pArg1->m_ruleNameTextBox && pArg2)
     {
-        void* pLocal2 = pArg1->p3E8;
+        void* pLocal2 = pArg1->m_ruleNameTextBox;
         D2StringStrc tLocal4;
         void* pLocal3 = sub_0000000140479B10(pArg2, &tLocal4);
         D2StringViewStrc tLocal5;
@@ -560,22 +544,22 @@ void sub_0000000143F2D9F0(Object_143F2D9F0* pArg1, void* pArg2, int nArg3)
         sub_0000000141603830(pLocal2, &tLocal5);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal4));
     }
-    if (pArg1->p3E0)
+    if (pArg1->m_itemListTabs)
     {
-        void* pLocal6 = pArg1->p3E0;
-        sub_00000001415EB2B0((Object_1415EC9C0*)pLocal6, pArg1->n3FC, 0);
-        sub_0000000143F2DED0((Object_143F2D9F0*)pArg1, 0);
-        sub_0000000143F2DED0((Object_143F2D9F0*)pArg1, 1);
+        void* pLocal6 = pArg1->m_itemListTabs;
+        sub_00000001415EB2B0((TabBarWidget*)pLocal6, pArg1->n3FC, 0);
+        sub_0000000143F2DED0(pArg1, 0);
+        sub_0000000143F2DED0(pArg1, 1);
     }
     sub_00000001415B5F80((D2UIWidgetStrc*)pArg1);
 }
 
 // 0x0000000143F2DB90
-void sub_0000000143F2DB90(Object_143F2D9F0* pArg1, void* pArg2)
+void sub_0000000143F2DB90(LootFilterRuleDetailsPanel* pArg1, void* pArg2)
 {
-    if (sub_0000000143F31BA0(&pArg1->n168))
+    if (sub_0000000143F31BA0(&pArg1->m_viewModel))
     {
-        void* pLocal1 = sub_0000000143F31C10(&pArg1->n168);
+        void* pLocal1 = sub_0000000143F31C10(&pArg1->m_viewModel);
         sub_0000000143FB3750(pLocal1, pArg2);
     }
 }
@@ -583,42 +567,42 @@ void sub_0000000143F2DB90(Object_143F2D9F0* pArg1, void* pArg2)
 // 0x0000000143F2DBF0
 void sub_0000000143F2DBF0(LootFilterRuleDetailsPanel* pThis, int nArg2)
 {
-    if (!sub_0000000143F31BA0(&((Object_143F2D9F0*)pThis)->n168))
+    if (!sub_0000000143F31BA0(&(pThis)->m_viewModel))
         return;
-    void* pLocal1 = sub_0000000143F31C10(&((Object_143F2D9F0*)pThis)->n168);
+    void* pLocal1 = sub_0000000143F31C10(&(pThis)->m_viewModel);
     sub_0000000143FB4A60((Object_143FB36B0*)pLocal1, nArg2);
-    sub_0000000143F2DDE0((Object_143F2DDE0*)((Object_143F2D9F0*)pThis));
+    sub_0000000143F2DDE0((pThis));
     Object_140356B90 tLocal2;
     UISystem::Broadcast(sub_0000000140355A80(&tLocal2, D2UINameStrc("LootFilterItemPanelMessage", 26), D2UINameStrc("RuleTypeUpdated", 15)));
     sub_0000000140356B90(&tLocal2);
 }
 
 // 0x0000000143F2DDE0
-void sub_0000000143F2DDE0(Object_143F2DDE0* pArg1)
+void sub_0000000143F2DDE0(LootFilterRuleDetailsPanel* pArg1)
 {
-    if (pArg1->p3D0 && pArg1->p3D8 && sub_0000000143F31BA0(&pArg1->n168))
+    if ((*(sub_00000001415FBD30_Object **)&pArg1->m_showRuleTypeBtn) && (*(sub_00000001415FBD30_Object **)&pArg1->m_hideRuleTypeBtn) && sub_0000000143F31BA0(&pArg1->m_viewModel))
     {
-        bool bLocal1 = !sub_0000000143F329F0(sub_0000000143F31C10(&pArg1->n168));
-        sub_00000001415FBD30_Object* pLocal2 = pArg1->p3D0;
+        bool bLocal1 = !sub_0000000143F329F0(sub_0000000143F31C10(&pArg1->m_viewModel));
+        sub_00000001415FBD30_Object* pLocal2 = (*(sub_00000001415FBD30_Object **)&pArg1->m_showRuleTypeBtn);
         sub_00000001415FBDC0((Object_1415FD020*)pLocal2, bLocal1);
-        sub_00000001415FBD30_Object* pLocal3 = pArg1->p3D8;
+        sub_00000001415FBD30_Object* pLocal3 = (*(sub_00000001415FBD30_Object **)&pArg1->m_hideRuleTypeBtn);
         sub_00000001415FBDC0((Object_1415FD020*)pLocal3, !bLocal1 ? true : false);
     }
 }
 
 // 0x0000000143F2DED0
-void sub_0000000143F2DED0(Object_143F2D9F0* pArg1, int nArg2)
+void sub_0000000143F2DED0(LootFilterRuleDetailsPanel* pArg1, int nArg2)
 {
-    if (pArg1->p3E0 && sub_0000000143F31BA0(&pArg1->n168))
+    if (pArg1->m_itemListTabs && sub_0000000143F31BA0(&pArg1->m_viewModel))
     {
-        void* pLocal1 = sub_0000000143F31C10(&pArg1->n168);
+        void* pLocal1 = sub_0000000143F31C10(&pArg1->m_viewModel);
         unsigned short nLocal2 = sub_0000000143FB50D0((Object_143FB36B0*)pLocal1, nArg2);
         unsigned char nLocal4;
         D2StringStrc tLocal3;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal3, !nArg2 ? StrGetStringByKey(blz::string_view("LootFilterEquipment")) : StrGetStringByKey(blz::string_view("LootFilterMiscItems")), (unsigned long long)sub_0000000140335370(&nLocal4));
         sub_000000014033DA40(&tLocal3, StrGetStringByKey(blz::string_view("LootFilterItemCount")), nLocal2);
-        void* pLocal5 = pArg1->p3E0;
-        sub_00000001415EB980((Object_1415EB980*)pLocal5, nArg2, &tLocal3);
+        void* pLocal5 = pArg1->m_itemListTabs;
+        sub_00000001415EB980((TabBarWidget*)pLocal5, nArg2, &tLocal3);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal3));
     }
 }
@@ -644,8 +628,8 @@ void sub_0000000143F2E080(LootFilterRuleDetailsPanel* pThis)
     {
         void* pLocal4 = pThis->m_backButton;
         void* pLocal5 = sub_0000000143C7D7D0(&tLocal3);
-        sub_000000014072C2D0((Object_14072C2D0*)pLocal4, pLocal5);
-        sub_00000001415DAAE0((Object_1415DAAE0*)pThis->m_backButton);
+        sub_000000014072C2D0((Widget*)pLocal4, pLocal5);
+        sub_00000001415DAAE0((Widget*)pThis->m_backButton);
         pThis->n3F8 = 0;
     }
     ((sub_0000000149E89E30_Static*)(&tLocal3))->sub_0000000149E89E30_Static::~sub_0000000149E89E30_Static();
@@ -679,7 +663,7 @@ bool sub_0000000143F2E280(LootFilterRuleDetailsPanel* pThis, Object_14069B370* p
     switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
     {
     case -7191983171731521299:
-        sub_0000000143F2E850((Object_143F2D9F0*)pThis, sub_0000000143F2E710(pThis, ((Object_140F86460*)pArg2)->sub_0000000140F86460()));
+        sub_0000000143F2E850(pThis, sub_0000000143F2E710(pThis, ((Object_140F86460*)pArg2)->sub_0000000140F86460()));
         break;
     case 1779481750774948618:
         sub_0000000143F2DBF0(pThis, sub_0000000143F2DD60(pThis, ((Object_140F86460*)pArg2)->sub_0000000140F86460()));
@@ -688,7 +672,7 @@ bool sub_0000000143F2E280(LootFilterRuleDetailsPanel* pThis, Object_14069B370* p
         sub_0000000143F2E080(pThis);
         break;
     case -5228893168337281225:
-        sub_0000000143F2DED0((Object_143F2D9F0*)pThis, ((Object_143F2E280_1*)sub_0000000143F30120(pArg2))->n00);
+        sub_0000000143F2DED0(pThis, ((Object_143F2E280_1*)sub_0000000143F30120(pArg2))->n00);
         break;
     default:
     {
@@ -799,16 +783,16 @@ int sub_0000000143F2E710(LootFilterRuleDetailsPanel* pThis, void* pArg2)
 // 0x0000000143F2E810
 void* sub_0000000143F2E810(void* pArg1)
 {
-    return sub_0000000143F2FEE0(UISystem::GetPanel(sub_0000000143F2E570(pArg1, ((Object_143F2D9F0*)pArg1)->n3FC)));
+    return sub_0000000143F2FEE0(UISystem::GetPanel(sub_0000000143F2E570(pArg1, ((LootFilterRuleDetailsPanel*)pArg1)->n3FC)));
 }
 
 // 0x0000000143F2E850
-void sub_0000000143F2E850(Object_143F2D9F0* pArg1, int nArg2)
+void sub_0000000143F2E850(LootFilterRuleDetailsPanel* pArg1, int nArg2)
 {
     int nLocal1 = pArg1->n3FC;
     if (nLocal1 == nArg2 || nArg2 == 2)
         return;
-    sub_0000000143F2EA10((Object_143F2D9F0*)pArg1);
+    sub_0000000143F2EA10(pArg1);
     pArg1->n3FC = nArg2;
     Object_140356B90 tLocal2;
     void* pLocal3 = sub_0000000140355A80(&tLocal2, D2UINameStrc("PanelManager", 12), D2UINameStrc("OpenPanel", 9));
@@ -820,7 +804,7 @@ void sub_0000000143F2E850(Object_143F2D9F0* pArg1, int nArg2)
 }
 
 // 0x0000000143F2EA10
-void sub_0000000143F2EA10(Object_143F2D9F0* pArg1)
+void sub_0000000143F2EA10(LootFilterRuleDetailsPanel* pArg1)
 {
     if (pArg1->n3FC != 2)
     {
@@ -838,7 +822,7 @@ void sub_0000000143F2EB70(void* pArg)
 {
     if (void* pObject = sub_0000000143F2E810(pArg))
     {
-        sub_0000000143F269B0((Object_140533780*)pObject);
+        sub_0000000143F269B0((LootFilterItemPanel*)pObject);
     }
 }
 
@@ -954,19 +938,19 @@ void* sub_0000000143F306F0(void* pArg1)
 }
 
 // 0x0000000143F311B0
-void* sub_0000000143F311B0(Object_1415B5BF0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F311B0(LootFilterRuleDetailsPanel* pArg1, void* pArg2, void* pArg3)
 {
-    sub_00000001415B5BF0((Panel*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489C1710;
-    void* pLocal1 = &pArg1->n168;
+    sub_00000001415B5BF0(pArg1, pArg2, pArg3);
+    (*(void **)&pArg1->pVTable) = g_00000001489C1710;
+    void* pLocal1 = &pArg1->m_viewModel;
     sub_0000000143F2F5C0(pLocal1, nullptr);
     pArg1->n170 = 0;
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n178, 40, 15, (void(*)(void*))(void*)sub_0000000140339830);
-    pArg1->p3D0 = nullptr;
-    pArg1->p3D8 = nullptr;
-    pArg1->p3E0 = nullptr;
-    pArg1->p3E8 = nullptr;
-    pArg1->p3F0 = nullptr;
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&((Object_1415B5BF0*)pArg1)->n178, 40, 15, (void(*)(void*))(void*)sub_0000000140339830);
+    pArg1->m_showRuleTypeBtn = nullptr;
+    pArg1->m_hideRuleTypeBtn = nullptr;
+    pArg1->m_itemListTabs = nullptr;
+    pArg1->m_ruleNameTextBox = nullptr;
+    pArg1->m_backButton = nullptr;
     pArg1->n3F8 = 0;
     pArg1->n3FC = 2;
     pArg1->n8C = 1;
@@ -1033,9 +1017,9 @@ int sub_0000000143F329F0(void* pArg1)
 }
 
 // 0x0000000143F32AB0
-void sub_0000000143F32AB0(Object_143F32AB0* pArg1)
+void sub_0000000143F32AB0(InputTextBoxWidget* pArg1)
 {
-    pArg1->p580 = nullptr;
+    pArg1->n580 = nullptr;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F326A0

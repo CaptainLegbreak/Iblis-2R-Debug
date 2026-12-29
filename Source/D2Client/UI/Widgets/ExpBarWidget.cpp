@@ -10,11 +10,9 @@
 
 
 struct Interface_143F52BE0;
-struct Object_1415B8DB0_1;
 struct Object_143F52DA0_1;
 struct Object_143F52DA0_2;
 struct Object_143F52DA0_4;
-struct Object_143F53330;
 struct Static_140339830;
 
 
@@ -44,15 +42,6 @@ struct Object_143F52DA0_4
 {
     void* _unk0x00[2];
 };
-struct Object_143F53330
-{
-    void* p00;                          // 0x00
-    char _unk0x08[0x150];
-    int n158;                           // 0x158
-    int n15C;                           // 0x15C
-    void* p160;                         // 0x160
-    unsigned char n168;                 // 0x168
-};
 struct Static_140339830
 {
     Static_140339830();   // 0x0000000140339830
@@ -78,7 +67,7 @@ void sub_0000000143F52BE0(ExpBarWidget* pThis)
             int nLocal3 = STATLIST_GetUnitBaseStat((UNIT*)pLocal1, 12, 0);
             unsigned int nLocal4 = StatsGetCurrentStat((UNIT*)pLocal1, 13, 0);
             int nLocal5 = 0;
-            sub_00000001415B8DB0((Object_1415B8DB0_1*)pThis, 0.0f);
+            sub_00000001415B8DB0(pThis, 0.0f);
             unsigned char nLocal6;
             if (nLocal3 < DATATBLS_GetMaxLevel((nLocal6 = UnitGetGameVersion((UNIT const*)pLocal1)), nLocal2))
             {
@@ -136,13 +125,13 @@ void* sub_0000000143F52DA0(ExpBarWidget* pThis)
 }
 
 // 0x0000000143F52FE0
-void sub_0000000143F52FE0(Object_143F52FE0* pArg1, int nArg2)
+void sub_0000000143F52FE0(ExpBarWidget* pArg1, int nArg2)
 {
     pArg1->n158 = nArg2;
 }
 
 // 0x0000000143F53000
-void sub_0000000143F53000(Object_143F52FE0* pArg1, int nArg2)
+void sub_0000000143F53000(ExpBarWidget* pArg1, int nArg2)
 {
     pArg1->n15C = nArg2;
 }
@@ -163,6 +152,6 @@ void* sub_0000000143F53330(ExpBarWidget* pThis, void* pArg2, void* pArg3)
     pThis->n15C = 0;
     pThis->p160 = 0;
     pThis->m_isHireling = 0;
-    return (Object_143F53330*)pThis;
+    return pThis;
 }
 

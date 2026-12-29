@@ -12,6 +12,11 @@
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
 
+struct LevelUpButtonWidget_View                 // members of a widget here that its class does not name yet
+{
+    char _unk0x00[0x144];
+    unsigned char n144;                     // 0x144
+};
 struct Buffer;
 struct D2ButtonWidgetStrc;
 struct Interface_143F59020;
@@ -29,7 +34,6 @@ struct Object_1415DAAE0;
 struct Object_1415E6640;
 struct Object_143F59020_2;
 struct Object_143F59980_1;
-struct Object_143F5A340_in5A340;
 struct Object_143F5C0F0;
 struct Object_143F5C360;
 struct Object_143F5C3D0_in5A340;
@@ -102,12 +106,6 @@ struct Object_143F59980_1
     char _unk0x234[0x11C];
 };
 #pragma pack(pop)
-struct Object_143F5A340_in5A340
-{
-    char _unk0x00[0xD60];
-    Object_143F5C3D0_in5A340* pD60;                 // 0xD60
-    void* pD68;                             // 0xD68
-};
 struct Object_143F5C0F0
 {
     char _unk0x00[0xD5C];
@@ -279,7 +277,7 @@ void sub_0000000143F59020(LevelUpButtonWidget* pThis)
     {
         if (sub_0000000140336790())
         {
-            sub_00000001415DAC90((Object_140533780*)pThis);
+            sub_00000001415DAC90(pThis);
         }
         else
         {
@@ -288,11 +286,11 @@ void sub_0000000143F59020(LevelUpButtonWidget* pThis)
     }
     else
     {
-        sub_00000001415DAAE0((Object_1415DAAE0*)pThis);
+        sub_00000001415DAAE0(pThis);
         if (pThis->pD60 && sub_000000014040F370(pThis->pD60))
         {
             void* pLocal33 = pThis->pD60;
-            sub_0000000143F5C3D0((Object_140533780*)pLocal33, 0);
+            sub_0000000143F5C3D0((Widget*)pLocal33, 0);
         }
         pThis->n679 = 0;
     }
@@ -313,7 +311,7 @@ void sub_0000000143F59020(LevelUpButtonWidget* pThis)
                 void* pLocal35 = &((D2StringStrc(&)[8])pThis->m_labels)[pThis->m_activeTypesBitfield];
                 Object_143F59020_2 tLocal36;
                 ((sub_00000001403C03E0_Pair*)pLocal35)->Make(&tLocal36);
-                sub_00000001415D8460((Object_140533780*)pLocal34, &tLocal36);
+                sub_00000001415D8460((TextBoxWidget*)pLocal34, &tLocal36);
                 ((Interface_143F59020_1*)pThis->pD50)->vf9(1);
                 ((Interface_143F59020_1*)pThis->pD50)->vf10(1);
             }
@@ -338,7 +336,7 @@ void sub_0000000143F59020(LevelUpButtonWidget* pThis)
             if (!sub_00000001406B4920())
             {
                 void* pLocal37 = pThis->pD60;
-                sub_0000000143F5C3D0((Object_140533780*)pLocal37, 0);
+                sub_0000000143F5C3D0((Widget*)pLocal37, 0);
             }
         }
         else
@@ -348,7 +346,7 @@ void sub_0000000143F59020(LevelUpButtonWidget* pThis)
             if (fLocal38 >= 60.0f)
             {
                 void* pLocal39 = pThis->pD60;
-                sub_0000000143F5C3D0((Object_140533780*)pLocal39, 0);
+                sub_0000000143F5C3D0((Widget*)pLocal39, 0);
             }
         }
     }
@@ -408,9 +406,9 @@ void sub_0000000143F59BC0(LevelUpButtonWidget* pThis)
                 sub_00000001404035E0(16, 0);
                 sub_0000000140403610(14, false);
             }
-            if ((Object_140533780*)pThis->pD60 && sub_000000014040F370((Object_140533780*)pThis->pD60))
+            if ((Widget*)pThis->pD60 && sub_000000014040F370((Widget*)pThis->pD60))
             {
-                Object_140533780* pLocal4 = (Object_140533780*)pThis->pD60;
+                Widget* pLocal4 = (Widget*)pThis->pD60;
                 sub_0000000143F5C3D0(pLocal4, 0);
             }
         }
@@ -443,18 +441,18 @@ void* sub_0000000143F59CF0()
 // 0x0000000143F5A340
 void sub_0000000143F5A340(void* pArg1)
 {
-    if (((Object_143F5A340_in5A340*)pArg1)->pD60)
+    if ((*(Object_143F5C3D0_in5A340 **)&((LevelUpButtonWidget*)pArg1)->pD60))
     {
-        ((Object_143F5A340_in5A340*)pArg1)->pD60->Slot9(true);
-        ((Object_143F5A340_in5A340*)pArg1)->pD60->Slot10(true);
-        Object_143F5C3D0_in5A340* pLocal1 = ((Object_143F5A340_in5A340*)pArg1)->pD60;
+        (*(Object_143F5C3D0_in5A340 **)&((LevelUpButtonWidget*)pArg1)->pD60)->Slot9(true);
+        (*(Object_143F5C3D0_in5A340 **)&((LevelUpButtonWidget*)pArg1)->pD60)->Slot10(true);
+        Object_143F5C3D0_in5A340* pLocal1 = (*(Object_143F5C3D0_in5A340 **)&((LevelUpButtonWidget*)pArg1)->pD60);
         sub_00000001415FD260(pLocal1, 1);
-        Object_143F5C3D0_in5A340* pLocal2 = ((Object_143F5A340_in5A340*)pArg1)->pD60;
-        sub_0000000143F5C3D0((Object_140533780*)pLocal2, 1);
-        Object_143F5C3D0_in5A340* pLocal3 = ((Object_143F5A340_in5A340*)pArg1)->pD60;
+        Object_143F5C3D0_in5A340* pLocal2 = (*(Object_143F5C3D0_in5A340 **)&((LevelUpButtonWidget*)pArg1)->pD60);
+        sub_0000000143F5C3D0((Widget*)pLocal2, 1);
+        Object_143F5C3D0_in5A340* pLocal3 = (*(Object_143F5C3D0_in5A340 **)&((LevelUpButtonWidget*)pArg1)->pD60);
         sub_00000001415B7850((Object_1415B7850*)pLocal3, 0);
         void* pLocal4 = (void*)TIME_GetNanoseconds();
-        ((Object_143F5A340_in5A340*)pArg1)->pD68 = pLocal4;
+        ((LevelUpButtonWidget*)pArg1)->pD68 = pLocal4;
     }
 }
 
@@ -564,34 +562,34 @@ int sub_0000000143F5A630(LevelUpButtonWidget* pThis)
 }
 
 // 0x0000000143F5BC70
-void* sub_0000000143F5BC70(Object_143F552C0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F5BC70(LevelUpButtonWidget* pArg1, void* pArg2, void* pArg3)
 {
-    sub_00000001415D9970((ButtonWidget*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489C95B8;
-    __stosb((unsigned char*)(&pArg1->nB88), 0, 12);
-    pArg1->nB94 = 0;
-    pArg1->nB98 = 0;
-    pArg1->nB9C = 0;
-    pArg1->nBA0 = 0;
-    pArg1->nBA4 = 0;
-    pArg1->nBA8 = 0;
-    pArg1->nBAC = 0;
-    pArg1->nBB0 = 0;
-    pArg1->nBB4 = 0;
-    pArg1->nBB8 = 0;
-    sub_0000000140339830(&pArg1->nBC0);
-    pArg1->nBE8 = 0;
-    pArg1->nBEC = 0;
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->nBF0, 40, 8, (void(*)(void*))(void*)sub_0000000140339830);
-    __stosb((unsigned char*)(&pArg1->nD30), 0, 8);
-    pArg1->nD38 = 0;
-    pArg1->nD3C = 0;
+    sub_00000001415D9970(pArg1, pArg2, pArg3);
+    (*(void **)&pArg1->pVTable) = g_00000001489C95B8;
+    __stosb((unsigned char*)(&pArg1->m_type), 0, 12);
+    (*(int*)&pArg1->m_typeCount) = 0;
+    (*(unsigned char*)&pArg1->m_isFloating) = 0;
+    pArg1->m_leftPanelOffset.x = 0;
+    pArg1->m_leftPanelOffset.y = 0;
+    pArg1->m_leftPanel800BonusOffset.x = 0;
+    pArg1->m_leftPanel800BonusOffset.y = 0;
+    pArg1->m_rightPanelOffset.x = 0;
+    pArg1->m_rightPanelOffset.y = 0;
+    pArg1->m_rightPanel800BonusOffset.x = 0;
+    pArg1->m_rightPanel800BonusOffset.y = 0;
+    sub_0000000140339830(&pArg1->m_socketFilename.pData);
+    pArg1->m_socketOffset.x = 0;
+    pArg1->m_socketOffset.y = 0;
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&((Object_143F552C0*)pArg1)->nBF0, 40, 8, (void(*)(void*))(void*)sub_0000000140339830);
+    __stosb((unsigned char*)(&pArg1->m_tooltipOffset.x), 0, 8);
+    pArg1->m_newStatsButtonOverlapOffset.x = 0;
+    pArg1->m_newStatsButtonOverlapOffset.y = 0;
     sub_000000014041C410(&pArg1->nD40);
     pArg1->pD50 = nullptr;
     pArg1->nD58 = 0;
     pArg1->nD59 = 0;
     pArg1->nD5A = 0;
-    pArg1->nD5C = 0;
+    (*(int*)&pArg1->m_activeTypesBitfield) = 0;
     pArg1->pD60 = nullptr;
     pArg1->pD68 = nullptr;
     return pArg1;
@@ -604,7 +602,7 @@ void sub_0000000143F5BFE0(LevelUpButtonWidget* pThis)
     sub_00000001415B67F0(&pThis->nD40);
     VectorDestructorIterator((long long)(&pThis->m_labels), 40, 8, (void(*)(void*))(void*)((void(*)(Buffer&))FreeBuffer));
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->m_socketFilename.pData));
-    sub_0000000140743EA0((Object_1415E6640*)pThis);
+    sub_0000000140743EA0(pThis);
 }
 
 // 0x0000000143F5C0F0
@@ -620,9 +618,9 @@ Object_143F5C360* sub_0000000143F5C360(void* pOwner, void* pFirst, void* pSecond
 }
 
 // 0x0000000143F5C3D0
-void sub_0000000143F5C3D0(Object_140533780* pArg1, unsigned char nArg2)
+void sub_0000000143F5C3D0(Widget* pArg1, unsigned char nArg2)
 {
-    pArg1->n144 = nArg2;
+    ((LevelUpButtonWidget_View*)pArg1)->n144 = nArg2;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F58E60, 0x0000000143F5C280

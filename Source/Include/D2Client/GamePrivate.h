@@ -16,6 +16,8 @@ enum class GameVersion : unsigned char { Invalid = 0, Classic = 1, First = Class
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
 enum class E8 : unsigned char {};
 
+struct FatalErrorPanel;
+struct SkillSelectButtonWidget;
 struct Array_140394B90;
 struct Array_140394C60;
 struct Array_140395700;
@@ -127,7 +129,6 @@ struct Object_140390C50;
 struct Object_140390C80;
 struct Object_140390CB0;
 struct Object_140390CE0;
-struct Object_140390DB0;
 struct Object_140392330;
 struct Object_1403938D0;
 struct Object_140393990;
@@ -357,7 +358,6 @@ struct Object_14073CCA0;
 struct Object_14073D050;
 struct Object_14073D370;
 struct Object_14073D6A0;
-struct Object_1407406B0;
 struct Object_14090AF00;
 struct Object_14090B890;
 struct Object_14090D430;
@@ -705,7 +705,7 @@ float sub_0000000140533620(void* pObject);   // 0x0000000140533620
 void* sub_0000000140533650(Object_140533650* pArg1);   // 0x0000000140533650
 void* sub_0000000140533680(Object_140533680_1* pArg1, Object_140533680* pArg2);   // 0x0000000140533680
 void* sub_00000001405336B0(Object_1405336B0* pArg1, void* pArg2);   // 0x00000001405336B0
-int sub_0000000140533780(Object_140533780* pArg1);   // 0x0000000140533780
+int sub_0000000140533780(SkillSelectButtonWidget* pArg1);   // 0x0000000140533780
 int sub_00000001405337A0(Object_1405337A0* pArg1);   // 0x00000001405337A0
 bool sub_00000001405338A0(Object_1405334B0* pArg1);   // 0x00000001405338A0
 bool sub_00000001405339C0(void* pArg1, void* pArg2);   // 0x00000001405339C0
@@ -1064,7 +1064,7 @@ float sub_0000000140390C50(Object_140390C50* pArg1);   // 0x0000000140390C50
 float sub_0000000140390C80(Object_140390C80* pArg1);   // 0x0000000140390C80
 float sub_0000000140390CB0(Object_140390CB0* pArg1);   // 0x0000000140390CB0
 float sub_0000000140390CE0(Object_140390CE0* pArg1);   // 0x0000000140390CE0
-void* sub_0000000140390DB0(Object_140390DB0* pArg1, void* pArg2);   // 0x0000000140390DB0
+void* sub_0000000140390DB0(FatalErrorPanel* pArg1, void* pArg2);   // 0x0000000140390DB0
 void sub_0000000140390DF0(void* pArg1);   // 0x0000000140390DF0
 void* sub_0000000140391220(Object_14038F3F0* pArg1);   // 0x0000000140391220
 void* sub_0000000140391480(Object_14038F670* pArg1);   // 0x0000000140391480
@@ -2918,7 +2918,7 @@ void sub_000000014073D370(Object_14073D370*, int);   // 0x000000014073D370
 void sub_000000014073D450(void*, unsigned char, void*);   // 0x000000014073D450
 void sub_000000014073D6A0(Object_14073D6A0*, void*);   // 0x000000014073D6A0
 void sub_000000014073D6E0(void*, void*, int);   // 0x000000014073D6E0
-bool sub_00000001407406B0(Object_1407406B0*, int);   // 0x00000001407406B0
+bool sub_00000001407406B0(SkillSelectButtonWidget*, int);   // 0x00000001407406B0
 void sub_00000001407567D0(int, unsigned char);   // 0x00000001407567D0
 void sub_0000000140823980(int, int, bool);   // 0x0000000140823980
 void* sub_00000001408FF9F0();   // 0x00000001408FF9F0

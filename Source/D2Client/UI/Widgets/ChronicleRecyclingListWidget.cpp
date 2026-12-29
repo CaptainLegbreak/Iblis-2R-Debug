@@ -6,16 +6,7 @@
 #include "D2UI/Widgets.h"
 
 
-struct Object_143F8FFB0;
 
-
-struct Object_143F8FFB0
-{
-    void* p00;                          // 0x00
-    char _unk0x08[0x2F8];
-    void* p300;                         // 0x300
-    int n308;                           // 0x308
-};
 
 extern char g_00000001489D4030[];   // 0x00000001489D4030
 
@@ -27,7 +18,7 @@ void* Object_143F901E0(ChronicleRecyclingListWidget* pThis, void* pArg2, void* p
     (void*&)pThis->pVTable = g_00000001489D4030;
     pThis->p300 = 0;
     pThis->n308 = 0;
-    return (Object_143F8FFB0*)pThis;
+    return pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F90120

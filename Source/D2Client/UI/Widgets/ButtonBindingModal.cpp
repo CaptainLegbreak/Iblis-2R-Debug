@@ -10,8 +10,6 @@
 
 
 struct Object_140356B90;
-struct Object_140741AD0;
-struct Object_140892770;
 struct Object_143F6A940_1;
 struct Object_143F6A940_2;
 struct Object_143F6A940_3;
@@ -53,16 +51,16 @@ void sub_0000000143F6A7D0(ButtonBindingModal* pThis)
     BC_ASSERT_TEXT(newSkillType != -1, "newSkillType != INVALID_SKILL", "ButtonBindingModal requires the skill it should display to be set in PropertyStore::ButtonBindingModalSkillType before it is opened");
     if (sub_00000001409DC850(newSkillType))
     {
-        sub_0000000140741020((Object_140741AD0*)currentSkill, newSkillType);
+        sub_0000000140741020((SkillSelectButtonWidget*)currentSkill, newSkillType);
     }
     else
     {
         void* pLocal8 = sub_00000001409D4A50(UnitGetControl(UnitGetControlIndex()), newSkillType, nLocal5);
-        sub_0000000140740770((Object_140533780*)currentSkill, pLocal8, nLocal7);
+        sub_0000000140740770((SkillSelectButtonWidget*)currentSkill, pLocal8, nLocal7);
     }
     if (sub_0000000140336790())
     {
-        sub_0000000140892770((Object_140892770*)currentSkill, 0);
+        sub_0000000140892770((Widget*)currentSkill, 0);
     }
     sub_00000001415F20C0(pThis);
 }

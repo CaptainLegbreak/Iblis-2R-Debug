@@ -254,10 +254,6 @@ void sub_0000000140498730(unsigned char nArg1)
 struct Object_140498850;
 struct Object_140498850_1;
 struct Object_140498850_3;
-struct Object_140498850_4;
-struct Object_140498850_5;
-struct Object_140498850_6;
-struct Object_140498850_7;
 struct Object_140498850
 {
     void* _unk0x00[2];
@@ -270,24 +266,6 @@ struct Object_140498850_3
 {
     char _unk0x00[0x1008];
     void* p1008;                        // 0x1008
-};
-struct Object_140498850_4
-{
-    char _unk0x00[0x20];
-    void* p20;                          // 0x20
-};
-struct Object_140498850_5
-{
-    Object_140498850_4* p00;            // 0x00
-};
-struct Object_140498850_6
-{
-    char _unk0x00[0x20];
-    void* p20;                          // 0x20
-};
-struct Object_140498850_7
-{
-    Object_140498850_6* p00;            // 0x00
 };
 struct Interface_140498850
 {

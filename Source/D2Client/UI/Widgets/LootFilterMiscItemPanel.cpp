@@ -16,9 +16,7 @@ struct Interface_143F2C1F0_1;
 struct Object_1415DAAE0;
 struct Object_143F2BEB0;
 struct Object_143F2BEB0_3;
-struct Object_143F2C530_in2BEB0;
 struct Object_143F2C650_2;
-struct Object_143F2CA70;
 struct sub_00000001403C03E0_Pair;
 struct sub_00000001415FBD30_Object;
 
@@ -76,26 +74,9 @@ struct Object_143F2BEB0_3
     char _unk0x00[0x10];
     int n10;                                // 0x10
 };
-struct Object_143F2C530_in2BEB0
-{
-    char _unk0x00[0x190];
-    D2UIWidgetStrc* p190;                   // 0x190
-    char _unk0x198[0x10];
-    void* p1A8;                             // 0x1A8
-};
 struct Object_143F2C650_2
 {
     void* _unk0x00[2];
-};
-struct Object_143F2CA70
-{
-    void* p00;                          // 0x00
-    char _unk0x08[0x180];
-    void* p188;                         // 0x188
-    void* p190;                         // 0x190
-    void* p198;                         // 0x198
-    void* p1A0;                         // 0x1A0
-    void* p1A8;                         // 0x1A8
 };
 struct sub_00000001403C03E0_Pair
 {
@@ -164,9 +145,9 @@ void sub_0000000143F2BEB0(LootFilterMiscItemPanel* pThis, Object_143F2BEB0* pArg
             Object_143F2BEB0_3* pLocal6 = (Object_143F2BEB0_3*)sub_0000000140699530(pArg2);
             void* pLocal7 = &pArg2->n88;
             Object_140365B90 tLocal8;
-            if (sub_00000001403670A0(pLocal7, sub_000000014035B680_Arg(&tLocal8, (void*)"ControllerActionBegin", (void*)21)) && (pLocal6->n10 == 23 || pLocal6->n10 == 0) && sub_00000001415E72F0(((Object_143F2C530_in2BEB0*)pThis)->p190))
+            if (sub_00000001403670A0(pLocal7, sub_000000014035B680_Arg(&tLocal8, (void*)"ControllerActionBegin", (void*)21)) && (pLocal6->n10 == 23 || pLocal6->n10 == 0) && sub_00000001415E72F0((*(D2UIWidgetStrc **)&(pThis)->p190)))
             {
-                sub_00000001415E7330(((Object_143F2C530_in2BEB0*)pThis)->p1A8);
+                sub_00000001415E7330((pThis)->p1A8);
                 sub_000000014158F900();
                 nLocal1 = 1;
             }
@@ -194,10 +175,10 @@ void sub_0000000143F2C1F0(LootFilterMiscItemPanel* pThis, unsigned char nArg2)
     void* pLocal1 = pThis->p198;
     Object_14037A410 tLocal2;
     sub_0000000140384160((Object_140384160*)(&tLocal2), g_00000001489C0E44);
-    sub_00000001415D8460((Object_140533780*)pLocal1, &tLocal2);
+    sub_00000001415D8460((TextBoxWidget*)pLocal1, &tLocal2);
     if (pThis->p1A8 && sub_0000000140336790())
     {
-        sub_00000001415DAAE0((Object_1415DAAE0*)pThis->p1A8);
+        sub_00000001415DAAE0((Widget*)pThis->p1A8);
         ((Interface_143F2C1F0_1*)pThis->p1A8)->vf10(0);
     }
 }
@@ -238,17 +219,17 @@ void sub_0000000143F2C650(LootFilterMiscItemPanel* pThis)
     {
         void* pLocal1 = pThis->p198;
         D2StringStrc tLocal3;
-        void* pLocal2 = sub_000000014376F6D0(&tLocal3, sub_00000001407715D0((Object_1407715D0*)pThis->p190));
+        void* pLocal2 = sub_000000014376F6D0(&tLocal3, sub_00000001407715D0((SliderWidget*)pThis->p190));
         Object_143F2C650_2 tLocal4;
         ((sub_00000001403C03E0_Pair*)pLocal2)->Make(&tLocal4);
-        sub_00000001415D8460((Object_140533780*)pLocal1, &tLocal4);
+        sub_00000001415D8460((TextBoxWidget*)pLocal1, &tLocal4);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal3));
         if (pThis->p1A8 && sub_0000000140336790())
         {
             sub_00000001415D8BF0(pThis->p198);
             void* pLocal5 = pThis->p1A8;
             int nLocal6 = sub_0000000140847840(pThis->p198) + pThis->n1B0;
-            sub_00000001415B0C80((Object_140533780*)pLocal5, nLocal6);
+            sub_00000001415B0C80((Widget*)pLocal5, nLocal6);
         }
     }
 }
@@ -263,7 +244,7 @@ void* sub_0000000143F2CA70(LootFilterMiscItemPanel* pThis, void* pArg2, void* pA
     pThis->p198 = 0;
     pThis->p1A0 = 0;
     pThis->p1A8 = 0;
-    return (Object_143F2CA70*)pThis;
+    return pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F2BB80, 0x0000000143F2C360, 0x0000000143F2C460

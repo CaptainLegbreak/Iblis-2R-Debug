@@ -27,7 +27,6 @@ struct Object_140578EC0;
 struct Object_140578EC0_1;
 struct Object_140579000_14;
 struct Object_140579000_19;
-struct Object_140579000_1;
 struct Object_140579000_20;
 struct Object_140579DC0_2;
 struct Object_14057A8B0;
@@ -98,13 +97,6 @@ struct Object_1405784B0_2
 struct Object_140578EC0
 {
     char _unk0x00[0x10];
-};
-struct Object_140579000_1
-{
-    char _unk0x00[0x65C];
-    unsigned char n65C;                 // 0x65C
-    char _unk0x65D[0x372];
-    unsigned char n9CF;                 // 0x9CF
 };
 struct Object_140579000_14
 {

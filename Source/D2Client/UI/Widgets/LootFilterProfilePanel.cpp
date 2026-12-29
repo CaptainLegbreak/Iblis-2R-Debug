@@ -31,7 +31,6 @@ struct Object_143F15C80_5;
 struct Object_143F15DE0;
 struct Object_143F15DE0_1;
 struct Object_143F15E50;
-struct Object_143F16120;
 struct Object_143F16120_2;
 struct Object_143F16810_2;
 struct Object_143F16810_9;
@@ -184,16 +183,6 @@ struct Object_143F15E50
 {
     char _unk0x00[0x10];
     int n10;                                // 0x10
-};
-struct Object_143F16120
-{
-    char _unk0x00[0x168];
-    unsigned char n168;                 // 0x168
-    char _unk0x169[0x1F];
-    void* m_noRulesTextWidget;                         // 0x188
-    void* m_rulesList;                         // 0x190
-    char _unk0x198[0x20];
-    void* p1B8;                         // 0x1B8
 };
 struct Object_143F16120_2
 {
@@ -476,7 +465,7 @@ void sub_0000000143F15C80(LootFilterProfilePanel* pThis, Object_143F15C80_2* pAr
         }
         return;
     }
-    OnMessage((Widget*)pThis, pArg2);
+    OnMessage(pThis, pArg2);
 }
 
 // 0x0000000143F15DE0
@@ -510,19 +499,19 @@ void sub_0000000143F15E50(LootFilterProfilePanel* pThis, void* pArg2)
 }
 
 // 0x0000000143F16120
-void sub_0000000143F16120(Object_143F16120* pArg1)
+void sub_0000000143F16120(LootFilterProfilePanel* pArg1)
 {
 #line 214 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterProfilePanel.cpp"
-    if (BC_VERIFY_TEXT(pArg1->m_rulesList && pArg1->m_noRulesTextWidget, "m_rulesList && m_noRulesTextWidget"))
+    if (BC_VERIFY_TEXT(pArg1->p190 && pArg1->p188, "m_rulesList && m_noRulesTextWidget"))
     {
-        int nLocal1 = sub_0000000141614900((Object_141614900*)pArg1->m_rulesList);
-        ((Interface_143F16120*)pArg1->m_rulesList)->vf23();
+        int nLocal1 = sub_0000000141614900((Object_141614900*)pArg1->p190);
+        ((Interface_143F16120*)pArg1->p190)->vf23();
         int nLocal2 = sub_0000000143FAB1A0((Object_143FAB1A0*)(&pArg1->n168));
         if (pArg1->p1B8)
         {
             if ((unsigned long long)(long long)nLocal2 >= 32)
             {
-                sub_00000001415DAAE0((Object_1415DAAE0*)pArg1->p1B8);
+                sub_00000001415DAAE0((Widget*)pArg1->p1B8);
             }
             else
             {
@@ -535,11 +524,11 @@ void sub_0000000143F16120(Object_143F16120* pArg1)
             int nLocal3 = 0;
             for (; nLocal3 < nLocal2; ++nLocal3)
             {
-                ((Interface_143F16120*)pArg1->m_rulesList)->vf20(nLocal3);
+                ((Interface_143F16120*)pArg1->p190)->vf20(nLocal3);
             }
-            void* pLocal4 = pArg1->m_rulesList;
-            sub_00000001416872D0((Object_140533780*)pLocal4, nLocal1, 0, 2);
-            sub_0000000141687270((Object_140533780*)pArg1->m_rulesList);
+            void* pLocal4 = pArg1->p190;
+            sub_00000001416872D0((RecyclingListWidget*)pLocal4, nLocal1, 0, 2);
+            sub_0000000141687270((Widget*)pArg1->p190);
             return;
         }
         unsigned char nLocal5 = sub_0000000143F1D4A0(&pArg1->n168) ? true : false;
@@ -547,10 +536,10 @@ void sub_0000000143F16120(Object_143F16120* pArg1)
         unsigned char nLocal7;
         D2StringStrc tLocal6;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal6, nLocal5 ? StrGetStringByKey(blz::string_view("ProfileNoRules")) : StrGetStringByKey(blz::string_view("NoProfileSelected")), (unsigned long long)sub_0000000140335370(&nLocal7));
-        void* pLocal8 = pArg1->m_noRulesTextWidget;
+        void* pLocal8 = pArg1->p188;
         Object_143F16120_2 tLocal9;
         ((sub_00000001403C03E0_Pair*)(&tLocal6))->Make(&tLocal9);
-        sub_00000001415D8460((Object_140533780*)pLocal8, &tLocal9);
+        sub_00000001415D8460((TextBoxWidget*)pLocal8, &tLocal9);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal6));
     }
 }
@@ -570,7 +559,7 @@ void sub_0000000143F16810(Object_1415B61E0* pArg1)
         *(Object_143ECE520*)(&tLocal4.n140) = *(Object_143ECE520*)(&tLocal4.n28);
         *(Object_143ECE520*)(&tLocal4.n1D0) = *(Object_143ECE520*)(&tLocal4.nB0);
         D2WidgetMessageStrc tLocal6;
-        sub_00000001406A3DF0((Object_140533780*)pLocal1, sub_0000000143ECF230(&tLocal6, &tLocal4.n1D0, &tLocal4.n140, &nLocal2));
+        sub_00000001406A3DF0((ButtonWidget*)pLocal1, sub_0000000143ECF230(&tLocal6, &tLocal4.n1D0, &tLocal4.n140, &nLocal2));
         sub_0000000140356B90((Object_140356B90*)(&tLocal6));
     }
     void* pLocal7 = sub_00000001406A2C30(pArg1, (void*)"DisableAll");
@@ -584,7 +573,7 @@ void sub_0000000143F16810(Object_1415B61E0* pArg1)
         *(Object_143ECE520*)(&tLocal4.n370) = *(Object_143ECE520*)(&tLocal4.n260);
         *(Object_143ECE520*)(&tLocal4.n400) = *(Object_143ECE520*)(&tLocal4.n2E8);
         D2WidgetMessageStrc tLocal11;
-        sub_00000001406A3DF0((Object_140533780*)pLocal7, sub_0000000143ECF230(&tLocal11, &tLocal4.n400, &tLocal4.n370, &nLocal8));
+        sub_00000001406A3DF0((ButtonWidget*)pLocal7, sub_0000000143ECF230(&tLocal11, &tLocal4.n400, &tLocal4.n370, &nLocal8));
         sub_0000000140356B90((Object_140356B90*)(&tLocal11));
     }
     Object_143F16810_9 tLocal15 = {};
@@ -594,7 +583,7 @@ void sub_0000000143F16810(Object_1415B61E0* pArg1)
     sub_00000001415A32F0(pLocal12, pLocal14);
     if (sub_0000000140336790())
     {
-        sub_00000001415B61E0((Object_1415B61E0*)pArg1, pArg1->p178);
+        sub_00000001415B61E0((Panel*)pArg1, pArg1->p178);
     }
     if (sub_0000000140336690() && pArg1->p1B0)
     {
@@ -728,10 +717,10 @@ void sub_0000000143F17A90(Object_143F17A90* pArg1, void* pArg2)
 // 0x0000000143F17B60
 void sub_0000000143F17B60(Object_143F17B60* pArg1, void* pArg2)
 {
-    Object_140533780* pLocal1 = (Object_140533780*)sub_000000014168BDA0(pArg1->p190);
+    Widget* pLocal1 = (Widget*)sub_000000014168BDA0(pArg1->p190);
     if (pLocal1)
     {
-        Object_14074C0B0* pLocal2 = (Object_14074C0B0*)sub_000000014074ADB0(pLocal1, (void*)"EnableRuleToggle");
+        ToggleButtonWidget* pLocal2 = (ToggleButtonWidget*)sub_000000014074ADB0(pLocal1, (void*)"EnableRuleToggle");
         if (pLocal2)
         {
             unsigned char nLocal3 = sub_00000001415A2C20(pLocal1);
@@ -751,7 +740,7 @@ int sub_0000000143F17C30(void* pArg1, void* pArg2)
 // 0x0000000143F17C60
 void sub_0000000143F17C60(Object_143F17C60* pArg1, void* pArg2)
 {
-    void* pLocal1 = ((void*(*)(Object_140533780*))sub_000000014168BDA0)((Object_140533780*)pArg1->p190);
+    void* pLocal1 = ((void*(*)(RecyclingListWidget*))sub_000000014168BDA0)((RecyclingListWidget*)pArg1->p190);
     if (pLocal1)
     {
         void* pLocal2 = FindDescendant((Widget*)pLocal1, "RuleOptions");
@@ -781,7 +770,7 @@ void sub_0000000143F17C60(Object_143F17C60* pArg1, void* pArg2)
             void* pLocal15 = StrGetStringByKey(blz::string_view("EditRule"));
             D2StringStrc tLocal16;
             ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal16, pLocal15, (unsigned long long)pLocal13);
-            int nLocal17 = sub_00000001415A2C20((Object_140533780*)pLocal1);
+            int nLocal17 = sub_00000001415A2C20((Widget*)pLocal1);
             D2WidgetMessageStrc tLocal18;
             ((void(*)(Object_141692740*, void*, void*))sub_0000000141692740)((Object_141692740*)(&tLocal12), &tLocal16, ((void*(*)(void*, Object_143F17C60_6, Object_143F17C60_6, void*))sub_0000000143F148C0)(&tLocal18, By_17C60::sub_000000014035B680_Arg((void*)"LootFilterProfilePanelMessage", (void*)29), By_17C60::sub_000000014035B680_Arg((void*)"OpenEditRulePanel", (void*)17), &nLocal17));
             ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal18));
@@ -792,7 +781,7 @@ void sub_0000000143F17C60(Object_143F17C60* pArg1, void* pArg2)
         void* pLocal21 = StrGetStringByKey(blz::string_view("RenameRule"));
         D2StringStrc tLocal22;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal22, pLocal21, (unsigned long long)pLocal19);
-        int nLocal23 = sub_00000001415A2C20((Object_140533780*)pLocal1);
+        int nLocal23 = sub_00000001415A2C20((Widget*)pLocal1);
         D2WidgetMessageStrc tLocal24;
         ((void(*)(Object_141692740*, void*, void*))sub_0000000141692740)((Object_141692740*)(&tLocal12), &tLocal22, ((void*(*)(void*, Object_143F17C60_6, Object_143F17C60_6, void*))sub_0000000143F148C0)(&tLocal24, By_17C60::sub_000000014035B680_Arg((void*)"LootFilterProfilePanelMessage", (void*)29), By_17C60::sub_000000014035B680_Arg((void*)"OpenRenameRuleDialog", (void*)20), &nLocal23));
         ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal24));
@@ -801,7 +790,7 @@ void sub_0000000143F17C60(Object_143F17C60* pArg1, void* pArg2)
         void* pLocal27 = StrGetStringByKey(blz::string_view("CopyRule"));
         D2StringStrc tLocal28;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal28, pLocal27, (unsigned long long)pLocal25);
-        int nLocal29 = sub_00000001415A2C20((Object_140533780*)pLocal1);
+        int nLocal29 = sub_00000001415A2C20((Widget*)pLocal1);
         D2WidgetMessageStrc tLocal30;
         ((void(*)(Object_141692740*, void*, void*))sub_0000000141692740)((Object_141692740*)(&tLocal12), &tLocal28, ((void*(*)(void*, Object_143F17C60_6, Object_143F17C60_6, void*))sub_0000000143F148C0)(&tLocal30, By_17C60::sub_000000014035B680_Arg((void*)"LootFilterProfilePanelMessage", (void*)29), By_17C60::sub_000000014035B680_Arg((void*)"OpenCopyRuleDialog", (void*)18), &nLocal29));
         ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal30));
@@ -810,7 +799,7 @@ void sub_0000000143F17C60(Object_143F17C60* pArg1, void* pArg2)
         void* pLocal33 = StrGetStringByKey(blz::string_view("DeleteRule"));
         D2StringStrc tLocal34;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal34, pLocal33, (unsigned long long)pLocal31);
-        int nLocal35 = sub_00000001415A2C20((Object_140533780*)pLocal1);
+        int nLocal35 = sub_00000001415A2C20((Widget*)pLocal1);
         D2WidgetMessageStrc tLocal36;
         ((void(*)(Object_141692740*, void*, void*))sub_0000000141692740)((Object_141692740*)(&tLocal12), &tLocal34, ((void*(*)(void*, Object_143F17C60_6, Object_143F17C60_6, void*))sub_0000000143F148C0)(&tLocal36, By_17C60::sub_000000014035B680_Arg((void*)"LootFilterProfilePanelMessage", (void*)29), By_17C60::sub_000000014035B680_Arg((void*)"OpenDeleteRuleDialog", (void*)20), &nLocal35));
         ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal36));
@@ -893,7 +882,7 @@ void* sub_0000000143F1BBC0(LootFilterProfilePanel* pThis, void* pArg2, void* pAr
     pThis->p1B8 = nullptr;
     sub_0000000143F1BB70(&pThis->n1C0);
     pThis->n8C = 1;
-    return (Object_1415B5BF0*)pThis;
+    return pThis;
 }
 
 // 0x0000000143F1C0A0
@@ -921,7 +910,7 @@ void sub_0000000143F1C7F0(void* pArg1, void* pArg2, int nArg3)
     {
         void* pLocal2 = sub_0000000143F1A1A0(pArg2);
         if (pLocal2)
-            sub_0000000143F14270((Object_143F14270*)pLocal2, sub_0000000140477A50(pLocal1, (void*)(long long)nArg3));
+            sub_0000000143F14270((LootFilterRuleSummaryListItem*)pLocal2, sub_0000000140477A50(pLocal1, (void*)(long long)nArg3));
     }
 }
 

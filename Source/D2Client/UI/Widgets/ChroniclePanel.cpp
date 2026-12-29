@@ -24,16 +24,13 @@ struct Object_14069E350;
 struct Object_1406A3D90;
 struct Object_1406A3DD0;
 struct Object_140F86460;
-struct Object_1415A2DD0;
 struct Object_1415B0AE0;
 struct Object_1415E7330;
 struct Object_1416876B0;
 struct Object_143ECCD60;
-struct Object_143ECD570;
 struct Object_143ECD570_1;
 struct Object_143ECD570_2;
 struct Object_143ECD570_3;
-struct Object_143ECD620;
 struct Object_143ECD800_1;
 struct Object_143ECD800_3;
 struct Object_143ECD800_6;
@@ -54,7 +51,6 @@ struct Object_143ECF030_1;
 struct Object_143ECF150;
 struct Object_143ECF150_1;
 struct Object_143ECFCB0;
-struct Object_143ECFE30;
 struct Object_143ED0160_inD00B0;
 struct Object_143ED06E0;
 struct Object_143EDCC90;
@@ -116,11 +112,6 @@ struct Object_143ECCD60
     virtual void Slot9(bool);
     virtual void Slot10(bool);
 };
-struct Object_143ECD570
-{
-    char _unk0x00[0x340];
-    unsigned char n340;                     // 0x340
-};
 struct Object_143ECD570_1
 {
     void* _unk0x00[3];
@@ -133,15 +124,6 @@ struct Object_143ECD570_3
 {
     char _unk0x00[0x50];
     int n50;                                // 0x50
-};
-struct Object_143ECD620
-{
-    char _unk0x00[0x360];
-    unsigned char n360;                     // 0x360
-    char _unk0x361[0x4F];
-    unsigned char n3B0;                     // 0x3B0
-    char _unk0x3B1[0x4F];
-    unsigned char n400;                     // 0x400
 };
 struct Object_143ECD800_1
 {
@@ -275,18 +257,6 @@ struct Object_143ECFCB0
     char _unk0x3B1[0x4F];
     unsigned char n400;                     // 0x400
 };
-struct Object_143ECFE30
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x160];
-    void* p168;                             // 0x168
-    void* p170;                             // 0x170
-    void* p178;                             // 0x178
-    unsigned char n180;                     // 0x180
-    char _unk0x181[0x17];
-    unsigned char n198;                     // 0x198
-    unsigned char n199;                     // 0x199
-};
 struct Object_143ED0160_inD00B0
 {
     char _unk0x00[0x1B0];
@@ -338,16 +308,16 @@ void sub_0000000143ECCD60(ChroniclePanel* pThis)
     if (sub_0000000140336790())
     {
         sub_0000000140536DD0(0);
-        ((Object_143ECDF90*)pThis)->n1A4 = 0;
+        (pThis)->n1A4 = 0;
     }
-    else if (((Object_143ECDF90*)pThis)->n1A4)
+    else if ((pThis)->n1A4)
     {
         Object_140356B90 tLocal1;
         void* pLocal2 = sub_0000000140355A80(&tLocal1, D2UINameStrc("PanelManager", 12), D2UINameStrc("OpenPanel", 9));
         UISystem::Broadcast(sub_0000000140390D80(pLocal2, (void*)"ChronicleRewardsPanel"));
         sub_0000000140356B90(&tLocal1);
     }
-    Object_143ECCD60* pLocal3 = (Object_143ECCD60*)sub_00000001415B16D0(((Object_143ECDF90*)pThis), (void*)"Background");
+    Object_143ECCD60* pLocal3 = (Object_143ECCD60*)sub_00000001415B16D0((pThis), (void*)"Background");
     if (pLocal3)
     {
         Object_14038FF10* pLocal4 = (Object_14038FF10*)UISystem::GetPanel("UISwitcher");
@@ -355,16 +325,16 @@ void sub_0000000143ECCD60(ChroniclePanel* pThis)
         pLocal3->Slot9(!bLocal5 ? true : false);
         pLocal3->Slot10(!bLocal5 ? true : false);
     }
-    sub_0000000143ECDD10(((Object_143ECDF90*)pThis), 0);
-    sub_0000000143ECC9C0((Object_143ECD570*)((Object_143ECDF90*)pThis));
+    sub_0000000143ECDD10((pThis), 0);
+    sub_0000000143ECC9C0((pThis));
     sub_0000000143EDC980(pThis);
-    if (((Object_143ECDF90*)pThis)->n1A0 == 3)
+    if ((pThis)->n1A0 == 3)
     {
-        Object_1406A3DD0* pLocal6 = (Object_1406A3DD0*)sub_00000001406A2CF0(((Object_143ECDF90*)pThis), (void*)"ChronicleTabs");
+        TabBarWidget* pLocal6 = (TabBarWidget*)sub_00000001406A2CF0((pThis), (void*)"ChronicleTabs");
         if (pLocal6 && sub_00000001406A3DD0(pLocal6) > 0)
         {
             void* pLocal7 = sub_00000001415EBC50(pLocal6, 0);
-            sub_0000000143ECE0D0((Object_143ECDF90*)((Object_143ECDF90*)pThis), sub_0000000140F86460(pLocal7));
+            sub_0000000143ECE0D0((pThis), sub_0000000140F86460(pLocal7));
         }
     }
 }
@@ -374,8 +344,8 @@ void sub_0000000143ECD020(ChroniclePanel* pThis)
 {
     if (sub_0000000140336790())
         sub_0000000140536DD0(1);
-    sub_0000000143ECDE10((Object_143ECD620*)pThis);
-    sub_0000000143ECDF90((Object_143ECDF90*)pThis);
+    sub_0000000143ECDE10(pThis);
+    sub_0000000143ECDF90(pThis);
     sub_0000000143ECDD10(pThis, 1);
     if (sub_0000000140336790())
     {
@@ -408,7 +378,7 @@ void sub_0000000143ECD020(ChroniclePanel* pThis)
 }
 
 // 0x0000000143ECD570
-int sub_0000000143ECD570(Object_143ECD570* pArg1, void* pArg2)
+int sub_0000000143ECD570(ChroniclePanel* pArg1, void* pArg2)
 {
     void* pLocal1 = &pArg1->n340;
     Object_143ECD570_1 tLocal2;
@@ -421,7 +391,7 @@ int sub_0000000143ECD570(Object_143ECD570* pArg1, void* pArg2)
 }
 
 // 0x0000000143ECD620
-void* sub_0000000143ECD620(Object_143ECD620* pArg1, void* pArg2, int nArg3)
+void* sub_0000000143ECD620(ChroniclePanel* pArg1, void* pArg2, int nArg3)
 {
     switch (nArg3)
     {
@@ -455,7 +425,7 @@ void sub_0000000143ECD770(ChroniclePanel* pThis, Object_14069B370* pArg2)
     switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
     {
     case -7191983171731521299:
-        sub_0000000143ECE0D0((Object_143ECDF90*)pThis, ((Object_140F86460*)pArg2)->sub_0000000140F86460());
+        sub_0000000143ECE0D0(pThis, ((Object_140F86460*)pArg2)->sub_0000000140F86460());
         return;
     case 4351850441633869483:
         sub_0000000143ECE520(pThis);
@@ -481,14 +451,14 @@ void sub_0000000143ECD800(ChroniclePanel* pThis, Object_14069B370* pArg2)
         if (pLocal2->n10 == 23)
         {
             void* pLocal3 = sub_000000014159DDA0(sub_0000000140533650((Object_140533650*)sub_000000014158F8B0()));
-            void* pLocal4 = pLocal3 ? sub_0000000143ECF380(sub_00000001415A2DD0((Object_1415A2DD0*)pLocal3)) : 0;
+            void* pLocal4 = pLocal3 ? sub_0000000143ECF380(sub_00000001415A2DD0((Widget*)pLocal3)) : 0;
             if (pLocal3 && pLocal4)
             {
                 void* pLocal5 = sub_00000001408D9F50(pLocal4);
                 if (pLocal5)
                 {
                     sub_00000001416876B0((Object_1416876B0*)pLocal4);
-                    ((void(*)(Object_1415E7330**))sub_00000001415E7330)((Object_1415E7330**)pLocal5);
+                    ((void(*)(Widget**))sub_00000001415E7330)((Widget**)pLocal5);
                     void* pLocal6 = sub_00000001406B4530();
                     if (pLocal6)
                     {
@@ -512,11 +482,11 @@ void sub_0000000143ECD800(ChroniclePanel* pThis, Object_14069B370* pArg2)
                     UISystem::Broadcast(((void*(*)(void*, Object_143ECD800_3, Object_143ECD800_3, void*))sub_0000000143ECF230)(&tLocal12, By_CD800::sub_000000014035B680_Arg((void*)"ChroniclePanelMessage", (void*)21), By_CD800::sub_000000014035B680_Arg((void*)"ToggleRewards", (void*)13), &nLocal11));
                     ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal12));
                         Object_143ECD800_6 tLocal14;
-                    void* pLocal13 = UISystem::GetPanel(c_str(sub_0000000143ECD620((Object_143ECD620*)pThis, &tLocal14, pThis->n1A0)));
+                    void* pLocal13 = UISystem::GetPanel(c_str(sub_0000000143ECD620(pThis, &tLocal14, pThis->n1A0)));
                     sub_00000001415A0560(&tLocal14);
-                    if (pLocal13 && sub_00000001406A3D90((Object_1406A3D90*)pLocal13))
+                    if (pLocal13 && sub_00000001406A3D90((Panel*)pLocal13))
                     {
-                        ((void(*)(Object_1415E7330**))sub_00000001415E7330)((Object_1415E7330**)sub_00000001406A3D90((Object_1406A3D90*)pLocal13));
+                        ((void(*)(Widget**))sub_00000001415E7330)((Widget**)sub_00000001406A3D90((Panel*)pLocal13));
                     }
                     nLocal1 = 1;
                 }
@@ -527,7 +497,7 @@ void sub_0000000143ECD800(ChroniclePanel* pThis, Object_14069B370* pArg2)
                 void* pLocal15 = ((void*(*)(Object_140355A80*, Object_143ECD800_3, Object_143ECD800_3))sub_0000000140355A80)((Object_140355A80*)(&tLocal16), By_CD800::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), By_CD800::sub_000000014035B680_Arg((void*)"ClosePanel", (void*)10));
                 UISystem::Broadcast(sub_0000000140390D80(pLocal15, (void*)"ChroniclePanel"));
                 ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal16));
-                sub_0000000143ECDF90((Object_143ECDF90*)pThis);
+                sub_0000000143ECDF90(pThis);
                 nLocal1 = 1;
             }
             break;
@@ -538,9 +508,9 @@ void sub_0000000143ECD800(ChroniclePanel* pThis, Object_14069B370* pArg2)
             if (pLocal17)
             {
                 void* pLocal18 = sub_0000000143ECF480(pLocal17);
-                if (pLocal18 && sub_000000014069E350((Object_14069E350*)pLocal18) > (void*)0)
+                if (pLocal18 && sub_000000014069E350((Widget*)pLocal18) > (void*)0)
                 {
-                    ((int(*)(Object_140533780*, int, unsigned char, int))sub_00000001416872D0)((Object_140533780*)pLocal18, 0, 0, 2);
+                    ((int(*)(RecyclingListWidget*, int, unsigned char, int))sub_00000001416872D0)((RecyclingListWidget*)pLocal18, 0, 0, 2);
                     nLocal1 = 1;
                 }
             }
@@ -573,32 +543,32 @@ void sub_0000000143ECDD10(void* pArg1, unsigned char nArg2)
 }
 
 // 0x0000000143ECDD80
-void* sub_0000000143ECDD80(Object_143ECDF90* pArg1)
+void* sub_0000000143ECDD80(ChroniclePanel* pArg1)
 {
     Object_143ECDD80 tLocal1;
-    void* pLocal2 = sub_0000000143ECF590(c_str(sub_0000000143ECD620((Object_143ECD620*)pArg1, &tLocal1, pArg1->n1A0)));
+    void* pLocal2 = sub_0000000143ECF590(c_str(sub_0000000143ECD620(pArg1, &tLocal1, pArg1->n1A0)));
     sub_00000001415A0560(&tLocal1);
     return pLocal2;
 }
 
 // 0x0000000143ECDE10
-void sub_0000000143ECDE10(Object_143ECD620* pArg1)
+void sub_0000000143ECDE10(ChroniclePanel* pArg1)
 {
-    if (((Object_143ECDF90*)pArg1)->n1A0 != 3)
+    if ((pArg1)->n1A0 != 3)
     {
         Object_140356B90 tLocal1;
         void* pLocal2 = sub_0000000140355A80(&tLocal1, D2UINameStrc("PanelManager", 12), D2UINameStrc("ClosePanel", 10));
         Object_143ECDE10 tLocal3;
-        void* pLocal4 = c_str(sub_0000000143ECD620((Object_143ECD620*)((Object_143ECDF90*)pArg1), &tLocal3, ((Object_143ECDF90*)pArg1)->n1A0));
+        void* pLocal4 = c_str(sub_0000000143ECD620((pArg1), &tLocal3, (pArg1)->n1A0));
         UISystem::Broadcast(sub_0000000140390D80(pLocal2, pLocal4));
         sub_00000001415A0560(&tLocal3);
         sub_0000000140356B90(&tLocal1);
     }
-    ((Object_143ECDF90*)pArg1)->n1A0 = 3;
+    (pArg1)->n1A0 = 3;
 }
 
 // 0x0000000143ECDF90
-void sub_0000000143ECDF90(Object_143ECDF90* pArg1)
+void sub_0000000143ECDF90(ChroniclePanel* pArg1)
 {
     (*(bool*)&pArg1->n1A4) = sub_0000000143ECD710(pArg1);
     Object_140356B90 tLocal1;
@@ -608,33 +578,33 @@ void sub_0000000143ECDF90(Object_143ECDF90* pArg1)
 }
 
 // 0x0000000143ECE0D0
-void sub_0000000143ECE0D0(Object_143ECDF90* pArg1, void* panelName)
+void sub_0000000143ECE0D0(ChroniclePanel* pArg1, void* panelName)
 {
-    int nLocal1 = ((int(*)(Object_143ECD570*, Name_14162A850))sub_0000000143ECD570)((Object_143ECD570*)pArg1, panelName);
+    int nLocal1 = ((int(*)(ChroniclePanel*, Name_14162A850))sub_0000000143ECD570)(pArg1, panelName);
     if (pArg1->n1A0 != nLocal1)
     {
         if (sub_0000000143ECD710(pArg1) && !sub_0000000140336790())
         {
             Object_143ECE0D0_1 tLocal4;
-            void* pLocal3 = sub_0000000143ECF590(c_str(sub_0000000143ECD620((Object_143ECD620*)pArg1, &tLocal4, pArg1->n1A0)));
+            void* pLocal3 = sub_0000000143ECF590(c_str(sub_0000000143ECD620(pArg1, &tLocal4, pArg1->n1A0)));
             void* pLocal5 = pLocal3;
             sub_00000001415A0560(&tLocal4);
             if (pLocal3)
             {
                 Object_143ECE0D0_2 tLocal6;
                 sub_0000000140728570(pLocal3, &tLocal6);
-                tLocal6.n00 -= pArg1->n1A8;
+                tLocal6.n00 -= pArg1->m_rewardsOffset;
                 ((Object_1415B0AE0*)pLocal3)->sub_00000001415B0AE0((void**)(&tLocal6));
             }
         }
-        sub_0000000143ECDE10((Object_143ECD620*)pArg1);
+        sub_0000000143ECDE10(pArg1);
     }
     else
     {
         return;
     }
 #line 351 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChroniclePanel.cpp"
-    BC_ASSERT_NAMED(((Names_143ED0F00*)pArg1->m_tabNameToEnum)->sub_0000000143ED0F00(panelName) != ((Names_143ED0F00*)pArg1->m_tabNameToEnum)->sub_0000000143ED0E20(), "m_tabNameToEnum.find(panelName) != m_tabNameToEnum.end()", "\"Name of toggled panel is not a child of ChroniclePanel\"\0panelName\0", "Name of toggled panel is not a child of ChroniclePanel", *(char const* const*)&panelName);
+    BC_ASSERT_NAMED(((Names_143ED0F00*)(*(char(*)[8])&pArg1->n340))->sub_0000000143ED0F00(panelName) != ((Names_143ED0F00*)(*(char(*)[8])&pArg1->n340))->sub_0000000143ED0E20(), "m_tabNameToEnum.find(panelName) != m_tabNameToEnum.end()", "\"Name of toggled panel is not a child of ChroniclePanel\"\0panelName\0", "Name of toggled panel is not a child of ChroniclePanel", *(char const* const*)&panelName);
     pArg1->n1A0 = nLocal1;
     D2WidgetMessageStrc tLocal16;
     void* pLocal15 = ((void*(*)(Object_140355A80*, Object_1404061A0, Object_1404061A0))sub_0000000140355A80)((Object_140355A80*)(&tLocal16), (const Object_1404061A0&)By_CE0D0::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), (const Object_1404061A0&)By_CE0D0::sub_000000014035B680_Arg((void*)"OpenPanel", (void*)9));
@@ -644,14 +614,14 @@ void sub_0000000143ECE0D0(Object_143ECDF90* pArg1, void* panelName)
     if (sub_0000000143ECD710(pArg1) && !sub_0000000140336790())
     {
         Object_143ECE0D0_8 tLocal19;
-        void* pLocal18 = sub_0000000143ECF590(c_str(sub_0000000143ECD620((Object_143ECD620*)pArg1, &tLocal19, pArg1->n1A0)));
+        void* pLocal18 = sub_0000000143ECF590(c_str(sub_0000000143ECD620(pArg1, &tLocal19, pArg1->n1A0)));
         void* pLocal20 = pLocal18;
         sub_00000001415A0560(&tLocal19);
         if (pLocal18)
         {
             Object_143ECE0D0_9 tLocal21;
             sub_0000000140728570(pLocal18, &tLocal21);
-            tLocal21.n00 += pArg1->n1A8;
+            tLocal21.n00 += pArg1->m_rewardsOffset;
             ((Object_1415B0AE0*)pLocal18)->sub_00000001415B0AE0((void**)(&tLocal21));
         }
     }
@@ -693,7 +663,7 @@ void sub_0000000143ECE520(ChroniclePanel* pThis)
             }
         }
         Object_143ECE520_9 tLocal10;
-        void* pLocal9 = sub_0000000143ECF590(c_str(sub_0000000143ECD620((Object_143ECD620*)pThis, &tLocal10, pThis->n1A0)));
+        void* pLocal9 = sub_0000000143ECF590(c_str(sub_0000000143ECD620(pThis, &tLocal10, pThis->n1A0)));
         tLocal2.p28 = pLocal9;
         sub_00000001415A0560(&tLocal10);
         if (pLocal9)
@@ -701,7 +671,7 @@ void sub_0000000143ECE520(ChroniclePanel* pThis)
             sub_0000000140728570(pLocal9, &tLocal2);
             tLocal2.n00 += nLocal5;
             ((Object_1415B0AE0*)pLocal9)->sub_00000001415B0AE0((void**)(&tLocal2));
-            sub_0000000143EE9850((Object_143EE9850*)pLocal9);
+            sub_0000000143EE9850((ChronicleBaseListPanel*)pLocal9);
         }
     }
 }
@@ -725,14 +695,14 @@ void* sub_0000000143ECF150(Object_143ECF150* pArg1, Object_143ECF150_1* pArg2)
 }
 
 // 0x0000000143ECFCB0
-void* sub_0000000143ECFCB0(Object_143ECFCB0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143ECFCB0(ChroniclePanel* pArg1, void* pArg2, void* pArg3)
 {
-    sub_0000000143ECFE30((OptionsPanel*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489B13B0;
+    sub_0000000143ECFE30(pArg1, pArg2, pArg3);
+    (*(void **)&pArg1->pVTable) = g_00000001489B13B0;
     pArg1->n1A0 = 3;
     pArg1->n1A4 = 0;
-    pArg1->n1A8 = 0;
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n1B0, 40, 10, (void(*)(void*))(void*)sub_0000000140339830);
+    pArg1->m_rewardsOffset = 0;
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&((Object_143ECFCB0*)pArg1)->n1B0, 40, 10, (void(*)(void*))(void*)sub_0000000140339830);
     sub_0000000143ECFC30(&pArg1->n340);
     void* pLocal1 = &pArg1->n360;
     unsigned char nLocal2;
@@ -757,16 +727,16 @@ void* sub_0000000143ECFE30(OptionsPanel* pThis, void* pArg2, void* pArg3)
     sub_0000000143ECFC80(&pThis->n180);
     pThis->b198 = 0;
     pThis->m_applySettingsImmediately = 1;
-    return (Object_143ECFE30*)pThis;
+    return pThis;
 }
 
 // 0x0000000143ED00B0
 void sub_0000000143ED00B0(ChroniclePanel* pThis)
 {
-    sub_00000001415A0560(&((Object_143ED0160_inD00B0*)pThis)->n400);
-    sub_00000001415A0560(&((Object_143ED0160_inD00B0*)pThis)->n3B0);
-    sub_00000001415A0560(&((Object_143ED0160_inD00B0*)pThis)->n360);
-    sub_0000000143ED0070(&((Object_143ED0160_inD00B0*)pThis)->n340);
+    sub_00000001415A0560(&(pThis)->n400);
+    sub_00000001415A0560(&(pThis)->n3B0);
+    sub_00000001415A0560(&(pThis)->n360);
+    sub_0000000143ED0070(&(pThis)->n340);
     VectorDestructorIterator((long long)(&((Object_143ED0160_inD00B0*)pThis)->n1B0), 40, 10, (void(*)(void*))(void*)((void(*)(Buffer&))FreeBuffer));
     sub_0000000143ED0160(pThis);
 }

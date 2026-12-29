@@ -5,6 +5,7 @@
 #include <new>
 #include "D2Client/WidgetsPrivate.h"
 #include "D2Client/Types.h"
+#include "D2UI/Widgets.h"
 
 
 struct Buffer;
@@ -59,7 +60,7 @@ struct Object_143EFD590_1
 extern char g_00000001489B8A98[];   // 0x00000001489B8A98
 
 
-void sub_0000000143EFC460(Object_143EFC460* pArg1, Object_143EE5090* pArg2);
+void sub_0000000143EFC460(Object_143EFC460* pArg1, OptionsPanel* pArg2);
 
 
 // 0x0000000143EFAB50
@@ -94,7 +95,7 @@ void* sub_0000000143EFBFD0(Object_143EE2A40* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x0000000143EFC460
-void sub_0000000143EFC460(Object_143EFC460* pArg1, Object_143EE5090* pArg2)
+void sub_0000000143EFC460(Object_143EFC460* pArg1, OptionsPanel* pArg2)
 {
     int nLocal1 = pArg1->p00 ? sub_0000000142A47E70(pArg1->p00) : 100;
     void* pLocal2 = &pArg1->n08;
@@ -131,7 +132,7 @@ void sub_0000000143EFC460(Object_143EFC460* pArg1, Object_143EE5090* pArg2)
 bool sub_0000000143EFCBB0(Object_143EDD880* pArg1, void* pArg2)
 {
     bool bLocal1 = false;
-    Object_1407715D0* pLocal2 = (Object_1407715D0*)sub_0000000140762AD0(pArg2, c_str(&pArg1->n98));
+    SettingsSliderWidget* pLocal2 = (SettingsSliderWidget*)sub_0000000140762AD0(pArg2, c_str(&pArg1->n98));
     if (pLocal2)
     {
         Buffer tLocal3;

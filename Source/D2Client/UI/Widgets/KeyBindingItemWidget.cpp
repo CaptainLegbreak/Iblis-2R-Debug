@@ -16,12 +16,9 @@ struct Buffer;
 struct Object_140356B90;
 struct Object_14041E4B0;
 struct Object_14041E610;
-struct Object_140699A10;
-struct Object_14069E520;
 struct Object_1415EF2B0;
 struct Object_143F60810;
 struct Object_143F609D0_7;
-struct Object_143F611B0;
 struct Object_143F611B0_1;
 struct Object_143F611B0_3;
 struct Object_143F611B0_4;
@@ -58,14 +55,6 @@ struct Object_143F609D0_7
     int n08;                                // 0x08
     int n0C;                                // 0x0C
 };
-struct Object_143F611B0
-{
-    char _unk0x00[0x5A0];
-    int n5A0;                               // 0x5A0
-    char _unk0x5A4[0x4];
-    void* p5A8;                             // 0x5A8
-    Object_1415EF2B0* p5B0;                 // 0x5B0
-};
 struct Object_143F611B0_3
 {
     void* _unk0x00[2];
@@ -94,8 +83,8 @@ struct TipWidget_140603F60
     char _unk0x5A4[0x4];
     Object_143F60810* p5A8;                 // 0x5A8
     void* p5B0;                             // 0x5B0
-    Object_14069E520* p5B8;                 // 0x5B8
-    Object_14069E520* p5C0;                 // 0x5C0
+    TextBoxWidget* p5B8;                 // 0x5B8
+    TextBoxWidget* p5C0;                 // 0x5C0
 };
 struct TypeField
 {
@@ -157,21 +146,21 @@ void sub_0000000143F609D0(KeyBindingItemWidget* pThis)
     D2StringViewStrc tLocal2;
     sub_0000000140384160((Object_140384160*)(&tLocal2), sub_0000000143F61860(pThis->n5A0));
     sub_00000001415D8460(pLocal1, &tLocal2);
-    Object_14069E520* pLocal3 = (Object_14069E520*)pThis->m_primaryKeyName;
+    TextBoxWidget* pLocal3 = (TextBoxWidget*)pThis->m_primaryKeyName;
     D2StringViewStrc tLocal4;
     sub_0000000140384160((Object_140384160*)(&tLocal4), sub_00000001404D5900(pThis->n5A0, 1, 0));
     sub_00000001415D8460(pLocal3, &tLocal4);
-    Object_14069E520* pLocal5 = (Object_14069E520*)pThis->m_secondaryKeyName;
+    TextBoxWidget* pLocal5 = (TextBoxWidget*)pThis->m_secondaryKeyName;
     D2StringViewStrc tLocal6;
     sub_0000000140384160((Object_140384160*)(&tLocal6), sub_00000001404D5900(pThis->n5A0, 0, 0));
     sub_00000001415D8460(pLocal5, &tLocal6);
     D2RectStrc tLocal7;
     tLocal7 = *(D2RectStrc*)sub_0000000143F616D0(pThis, 1);
-    (*(D2RectStrc*)&((Object_14040DB70*)sub_000000014069E520((Object_14069E520*)pThis->m_primaryKeyName))->n08) = tLocal7;
+    (*(D2RectStrc*)&((Object_14040DB70*)sub_000000014069E520((TextBoxWidget*)pThis->m_primaryKeyName))->n08) = tLocal7;
     D2RectStrc tLocal8;
     tLocal8 = *(D2RectStrc*)sub_0000000143F616D0(pThis, 0);
-    (*(D2RectStrc*)&((Object_14040DB70*)sub_000000014069E520((Object_14069E520*)pThis->m_secondaryKeyName))->n08) = tLocal8;
-    if ((void*)sub_0000000143F5EE90((Object_143F5EE90*)((Object_143F60810*)pThis->p5A8)) == (void*)pThis)
+    (*(D2RectStrc*)&((Object_14040DB70*)sub_000000014069E520((TextBoxWidget*)pThis->m_secondaryKeyName))->n08) = tLocal8;
+    if ((void*)sub_0000000143F5EE90(((KeyBindingPanel*)pThis->p5A8)) == (void*)pThis)
     {
         Object_14041E4B0 tLocal9;
         sub_000000014069E3F0(pThis, &tLocal9);
@@ -181,7 +170,7 @@ void sub_0000000143F609D0(KeyBindingItemWidget* pThis)
         int nLocal13 = sub_000000014041E520(&tLocal9);
         sub_0000000141002B60(nLocal13, nLocal12, nLocal11, nLocal10, 0, 1, 1);
     }
-    if (sub_0000000143F60810((Object_143F60810*)pThis->p5A8) == pThis->n5A0)
+    if (sub_0000000143F60810((Widget*)pThis->p5A8) == pThis->n5A0)
     {
         void* pLocal14 = sub_0000000143F617F0(pThis->m_blinkOffSeconds);
         void* pLocal15 = sub_0000000143F617F0(pThis->m_blinkOnSeconds);
@@ -190,7 +179,7 @@ void sub_0000000143F609D0(KeyBindingItemWidget* pThis)
         void* pLocal18 = ((void*(*)(void*, void*))sub_0000000143F61820)(pLocal17, pLocal16);
         if (sub_0000000140755210((long long)pLocal18, (long long)pLocal15))
         {
-            Object_14069E520* pLocal19 = sub_0000000143F634F0((Object_143F60810*)pThis->p5A8) ? (Object_14069E520*&)pThis->m_primaryKeyName : (Object_14069E520*&)pThis->m_secondaryKeyName;
+            TextBoxWidget* pLocal19 = sub_0000000143F634F0((Object_143F60810*)pThis->p5A8) ? (TextBoxWidget*&)pThis->m_primaryKeyName : (TextBoxWidget*&)pThis->m_secondaryKeyName;
             Object_143F609D0_7 tLocal20;
             tLocal20.n00 = 0;
             tLocal20.n04 = 0;
@@ -221,12 +210,12 @@ void* sub_0000000143F60DA0()
 }
 
 // 0x0000000143F611B0
-void sub_0000000143F611B0(Object_143F611B0* pArg1, void* pArg2, int nArg3, int nArg4)
+void sub_0000000143F611B0(KeyBindingItemWidget* pArg1, void* pArg2, int nArg3, int nArg4)
 {
     pArg1->p5A8 = pArg2;
     pArg1->n5A0 = nArg4;
-    Object_140533780* primaryButton = (Object_140533780*)sub_00000001406A2C30(pArg1, (void*)"PrimaryKeyButton");
-    Object_140533780* secondaryButton = (Object_140533780*)sub_00000001406A2C30(pArg1, (void*)"SecondaryKeyButton");
+    ButtonWidget* primaryButton = (ButtonWidget*)sub_00000001406A2C30(pArg1, (void*)"PrimaryKeyButton");
+    ButtonWidget* secondaryButton = (ButtonWidget*)sub_00000001406A2C30(pArg1, (void*)"SecondaryKeyButton");
 #line 136 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\KeyBindingItemWidget.cpp"
     BC_ASSERT(primaryButton && secondaryButton, "KeyBindingItemWidget must have PrimaryKeyButton, SecondaryKeyButton");
     sub_0000000140355A80_Arg tLocal1{By_611B0::sub_000000014035B680_Arg((void*)"KeyBindingPanelMessage", (void*)22), By_611B0::sub_000000014035B680_Arg((void*)"StartBinding", (void*)12)};
@@ -248,15 +237,15 @@ void sub_0000000143F611B0(Object_143F611B0* pArg1, void* pArg2, int nArg3, int n
     void* pLocal5 = sub_0000000143F61860(pArg1->n5A0);
     void** pLocal6 = &pLocal5;
     bool bLocal7 = false;
-    if (pArg1->p5B0)
+    if ((*(Object_1415EF2B0 **)&pArg1->m_bindingName))
     {
-        Object_1415EF2B0* pLocal8 = pArg1->p5B0;
+        TextBoxWidget* pLocal8 = (*(TextBoxWidget **)&pArg1->m_bindingName);
         Object_143F611B0_3 tLocal9;
         ((void*(*)(void*, void*))sub_0000000140384160)(&tLocal9, *pLocal6);
         sub_00000001415D8460(pLocal8, &tLocal9);
-        bLocal7 = sub_00000001415EF2B0(pArg1->p5B0);
+        bLocal7 = sub_00000001415EF2B0((*(Widget **)&pArg1->m_bindingName));
     }
-    Object_140699A10* pLocal10 = (Object_140699A10*)sub_00000001406A2C30(pArg1, (void*)"BindingNameWrapper");
+    ButtonWidget* pLocal10 = (ButtonWidget*)sub_00000001406A2C30(pArg1, (void*)"BindingNameWrapper");
     if (pLocal10)
     {
         unsigned char nLocal11;
@@ -269,7 +258,7 @@ void sub_0000000143F611B0(Object_143F611B0* pArg1, void* pArg2, int nArg3, int n
         tLocal14.n04 = nArg3;
         tLocal14.n08 = 1;
         Object_140356B90 tLocal15;
-        sub_00000001406A3DF0((Object_140533780*)pLocal10, sub_0000000143F62E20(&tLocal15, D2UINameStrc("KeyBindingPanelMessage", 22), D2UINameStrc("StartBinding", 12), &tLocal14));
+        sub_00000001406A3DF0(pLocal10, sub_0000000143F62E20(&tLocal15, D2UINameStrc("KeyBindingPanelMessage", 22), D2UINameStrc("StartBinding", 12), &tLocal14));
         ((void(*)(Object_140356B90*))sub_0000000140356B90)(&tLocal15);
     }
 }
@@ -277,7 +266,7 @@ void sub_0000000143F611B0(Object_143F611B0* pArg1, void* pArg2, int nArg3, int n
 // 0x0000000143F616D0
 void* sub_0000000143F616D0(KeyBindingItemWidget* pThis, unsigned char nArg2)
 {
-    if ((void*)sub_0000000143F5EE90((Object_143F5EE90*)((Object_143F60810*)pThis->p5A8)) == (void*)pThis && sub_0000000143F634F0((Object_143F60810*)pThis->p5A8) == nArg2 || sub_0000000143F60810((Object_143F60810*)pThis->p5A8) == pThis->n5A0)
+    if ((void*)sub_0000000143F5EE90(((KeyBindingPanel*)pThis->p5A8)) == (void*)pThis && sub_0000000143F634F0((Object_143F60810*)pThis->p5A8) == nArg2 || sub_0000000143F60810((Widget*)pThis->p5A8) == pThis->n5A0)
         return (unsigned char*)&pThis->m_selectedColor.r;
     else if (sub_00000001404D5820(pThis->n5A0, nArg2 ? 1 : 0))
         return (unsigned char*)&pThis->m_boundColor.r;
@@ -442,33 +431,33 @@ static void* sub_0000000143F61860(unsigned int binding)
 }
 
 // 0x0000000143F62FD0
-void* sub_0000000143F62FD0(Object_143F50570* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F62FD0(KeyBindingItemWidget* pArg1, void* pArg2, void* pArg3)
 {
-    Object_1415E8B70((FocusableWidget*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489CACF8;
-    pArg1->n558 = 255;
-    pArg1->n55C = 255;
-    pArg1->n560 = 255;
-    pArg1->n564 = 255;
-    pArg1->n568 = 255;
-    (*(int*)&pArg1->n56C) = 255;
-    (*(int*)&pArg1->n570) = 255;
-    pArg1->n574 = 255;
-    pArg1->n578 = 255;
-    pArg1->n57C = 255;
-    pArg1->n580 = 255;
-    pArg1->n584 = 255;
-    pArg1->n588 = 255;
-    pArg1->n58C = 255;
-    pArg1->n590 = 255;
-    pArg1->n594 = 255;
-    (*(float*)&pArg1->n598) = 0.48f;
-    pArg1->f59C = 0.16f;
+    Object_1415E8B70(pArg1, pArg2, pArg3);
+    (*(void **)&pArg1->pVTable) = g_00000001489CACF8;
+    pArg1->m_selectedColor.r = 255;
+    pArg1->m_selectedColor.g = 255;
+    pArg1->m_selectedColor.b = 255;
+    pArg1->m_selectedColor.a = 255;
+    pArg1->m_boundColor.r = 255;
+    (*(int*)&pArg1->m_boundColor.g) = 255;
+    (*(int*)&pArg1->m_boundColor.b) = 255;
+    pArg1->m_boundColor.a = 255;
+    pArg1->m_unboundColor.r = 255;
+    pArg1->m_unboundColor.g = 255;
+    pArg1->m_unboundColor.b = 255;
+    pArg1->m_unboundColor.a = 255;
+    pArg1->m_allUnboundColor.r = 255;
+    pArg1->m_allUnboundColor.g = 255;
+    pArg1->m_allUnboundColor.b = 255;
+    pArg1->m_allUnboundColor.a = 255;
+    (*(float*)&pArg1->m_blinkOnSeconds) = 0.48f;
+    pArg1->m_blinkOffSeconds = 0.16f;
     pArg1->n5A0 = 69;
     pArg1->p5A8 = nullptr;
-    pArg1->p5B0 = nullptr;
-    pArg1->p5B8 = nullptr;
-    (*(void **)&pArg1->n5C0) = nullptr;
+    pArg1->m_bindingName = nullptr;
+    pArg1->m_primaryKeyName = nullptr;
+    (*(void **)&pArg1->m_secondaryKeyName) = nullptr;
     return pArg1;
 }
 

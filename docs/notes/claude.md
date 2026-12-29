@@ -373,3 +373,13 @@
   LootFilterRuleDetailsListItem, AdvancedStashSlotWidget. The rest of it still is many widgets under one name, so don't name its members beyond the base class's.
 - Not used: a name an assert has for a local value rather than a member, `m_...` names for our parameters, and names that already mean something else in the function.
 - D2SkillDescTxt joined `D2R/TableRows.h` (its `wDescMissile` in an assert is the column descmissile1). Six names of members that single sources call otherwise are in `build/member_names.csv`.
+
+**2026-12-28: widgets have their own classes** (owner's yes in chat, 20:53 Pacific)
+
+- `Object_140533780`, the type that stood for every widget at once, is gone. Its uses, and those of other placeholders, now name the class in `D2UI/Widgets.h`: 3,148 uses of real widget classes in D2Client, 1,718 before.
+- Where the classes come from. Proven: a function in a class's virtual table; a constructor; a cast (130 functions compare a widget's type with one class's registration, and 144 "find the child with this name" functions end in such a cast).
+  Worked out from those: a method's class is an ancestor of every class that calls it, and at least as far down as the class that owns the members it reads. A method that reads no member and whose file says nothing is a `Widget*`: true, but the
+  real class may be further down.
+- 632 casts to a class's own base went, 247 placeholder types nobody uses any more too.
+- `X_View` structs in eight files hold a member the class in Widgets.h doesn't have yet. `SkillSelectPanelEntry` was never a widget: an entry of a table that the lump had swallowed.
+- Not proven: the class behind `LevelUpButtonWidget`+0xD60, `OptionsPanel`+0x178 and the widget PartyPanel's sub_0000000143ED9550 takes.

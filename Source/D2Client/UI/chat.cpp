@@ -34,8 +34,6 @@ struct Object_1405E0170_4;
 struct Object_1405E0170_5;
 struct Object_1405E08E0;
 struct Object_1405E09A0_2;
-struct Object_1405E09A0_3;
-struct Object_1405E09A0_4;
 struct Object_1405E09A0_5;
 struct Object_1405E4370;
 struct Object_1405E4370_1;
@@ -118,18 +116,6 @@ struct Object_1405E09A0_2
 {
     unsigned short n00;                 // 0x00
     unsigned short n02;                 // 0x02
-};
-struct Object_1405E09A0_3
-{
-    char _unk0x00[0x65C];
-    unsigned char n65C;                 // 0x65C
-};
-struct Object_1405E09A0_4
-{
-    char _unk0x00[0x65E];
-    unsigned char n65E;                 // 0x65E
-    char _unk0x65F[0x370];
-    unsigned char n9CF;                 // 0x9CF
 };
 struct Object_1405E09A0_5
 {
@@ -265,14 +251,8 @@ static int sub_00000001405E0170(Object_1405E0170* pArg1, Object_1405E0170_2* pAr
 }
 
 struct D2ClientGlobalsStrc;
-struct Object_1405E0460;
 struct Object_1405E0460_1;
 struct Object_1405E0460_2;
-struct Object_1405E0460
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
 struct Object_1405E0460_1
 {
     unsigned char n00;                  // 0x00

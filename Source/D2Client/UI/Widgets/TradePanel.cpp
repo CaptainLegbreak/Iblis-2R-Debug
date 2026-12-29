@@ -112,7 +112,7 @@ void sub_00000001408F51F0(TradePanel* pThis, Object_14069B370* pArg2)
             sub_00000001408F5A20(pThis, (Object_14069B370*)pArg2);
             return;
         default:
-            OnMessage((Widget*)pThis, pArg2);
+            OnMessage(pThis, pArg2);
         }
     }
 }
@@ -157,19 +157,19 @@ void sub_00000001408F5540(TradePanel* pThis)
 // 0x00000001408F55F0
 void sub_00000001408F55F0(TradePanel* pThis, void* pArg2)
 {
-    Object_140533780* pLocal1 = (Object_140533780*)sub_000000014072BAE0(pThis, (void*)"grid_them");
+    InventoryGridWidget* pLocal1 = (InventoryGridWidget*)sub_000000014072BAE0(pThis, (void*)"grid_them");
     if (pLocal1)
     {
-        sub_000000014088DB70((Object_140533780*)pLocal1, (UNIT*)pArg2);
+        sub_000000014088DB70(pLocal1, (UNIT*)pArg2);
         sub_000000014072C310(pLocal1, pArg2);
-        sub_000000014072C270((Object_140533780*)pLocal1, 1);
+        sub_000000014072C270(pLocal1, 1);
     }
-    Object_140533780* pLocal2 = (Object_140533780*)sub_000000014072BAE0(pThis, (void*)"grid_us");
+    InventoryGridWidget* pLocal2 = (InventoryGridWidget*)sub_000000014072BAE0(pThis, (void*)"grid_us");
     if (pLocal2)
     {
-        sub_000000014088DB70((Object_140533780*)pLocal2, (UNIT*)pArg2);
+        sub_000000014088DB70(pLocal2, (UNIT*)pArg2);
         sub_000000014072C310(pLocal2, pArg2);
-        sub_000000014072C270((Object_140533780*)pLocal2, 2);
+        sub_000000014072C270(pLocal2, 2);
     }
 }
 
@@ -191,10 +191,10 @@ void sub_00000001408F56A0(TradePanel* pThis, unsigned char nArg2)
                 pLocal2 = (Object_14038FF10*)sub_0000000140699590((void*)"ControllerOverlay");
                 if (pLocal2)
                 {
-                    sub_00000001406999A0((Object_140533780*)pLocal2);
-                    sub_00000001406B4850((Object_140533780*)pLocal2);
-                    sub_00000001406B4580((Object_140533780*)pLocal2, 22);
-                    sub_00000001406B4580((Object_140533780*)pLocal2, 1);
+                    sub_00000001406999A0((Widget*)pLocal2);
+                    sub_00000001406B4850((ControllerOverlayPanel*)pLocal2);
+                    sub_00000001406B4580((ControllerOverlayPanel*)pLocal2, 22);
+                    sub_00000001406B4580((ControllerOverlayPanel*)pLocal2, 1);
                 }
                 sub_00000001415B5F80((D2UIWidgetStrc*)pThis);
             }
@@ -319,7 +319,7 @@ void sub_00000001408F5A20(TradePanel* pThis, Object_14069B370* pArg2)
         sub_000000014158F900();
         return;
     }
-    OnMessage((Widget*)pThis, pArg2);
+    OnMessage(pThis, pArg2);
 }
 
 // 0x00000001408F5F50
@@ -381,7 +381,7 @@ void* sub_00000001408F6990(TradePanel* pThis, void* pArg2, void* pArg3)
     pThis->m_disabledTint.a = 1.0f;
     pThis->n188 = 0;
     pThis->n189 = 0;
-    return (Object_1415B5BF0*)pThis;
+    return pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001408F6C50

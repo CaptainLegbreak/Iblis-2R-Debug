@@ -27,7 +27,6 @@ struct Object_140845890;
 struct Object_140845890_2;
 struct Object_140845890_3;
 struct Object_140845CB0_1;
-struct Object_140847390;
 struct Object_140847840;
 struct Text10;
 struct Text12;
@@ -87,25 +86,6 @@ struct Object_140845CB0_1
     int n00;                                // 0x00
     int n04;                                // 0x04
 };
-struct Object_140847390
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x160];
-    unsigned char n168;                     // 0x168
-    char _unk0x169[0x1F];
-    int n188;                               // 0x188
-    unsigned char n18C;                     // 0x18C
-    char _unk0x18D[0x1F];
-    int n1AC;                               // 0x1AC
-    int n1B0;                               // 0x1B0
-    unsigned char n1B4;                     // 0x1B4
-    char _unk0x1B5[0x3];
-    int n1B8;                               // 0x1B8
-    unsigned char n1BC;                     // 0x1BC
-    char _unk0x1BD[0x3];
-    void* p1C0;                             // 0x1C0
-    void* p1C8;                             // 0x1C8
-};
 struct Object_140847840
 {
     void* _unk0x00[2];
@@ -146,17 +126,17 @@ void* sub_0000000140845530()
 }
 
 // 0x00000001408457E0
-void* sub_00000001408457E0(Object_140533780* pArg1)
+void* sub_00000001408457E0(UISwitcherPanel* pArg1)
 {
-    return pArg1->n1B8 != -1 ? sub_000000014158F7B0(pArg1->a168[pArg1->n1B8]) : 0;
+    return pArg1->n1B8 != -1 ? sub_000000014158F7B0((*(int(*)[1])&pArg1->m_panels)[pArg1->n1B8]) : 0;
 }
 
 // 0x0000000140845840
 void sub_0000000140845840(void* pArg1, int nArg2)
 {
-    int nLocal1 = sub_0000000140845C00((Object_140533780*)pArg1, nArg2);
+    int nLocal1 = sub_0000000140845C00((UISwitcherPanel*)pArg1, nArg2);
     if (nLocal1 != -1)
-        sub_0000000140845CB0((Object_140533780*)pArg1, nLocal1, 1);
+        sub_0000000140845CB0((UISwitcherPanel*)pArg1, nLocal1, 1);
 }
 
 // 0x0000000140845890
@@ -185,14 +165,14 @@ void sub_0000000140845890(UISwitcherPanel* pThis, Object_14069B370* pArg2)
         case 19:
             if (!bLocal5 && !pLocal1->n18)
             {
-                sub_0000000140845CB0((Object_140533780*)pThis, pThis->n1B8 > 0 ? pThis->n1B8 - 1 : (int)pThis->m_panelsCount - 1, 0);
+                sub_0000000140845CB0(pThis, pThis->n1B8 > 0 ? pThis->n1B8 - 1 : (int)pThis->m_panelsCount - 1, 0);
                 nLocal2 = 1;
             }
             break;
         case 20:
             if (!bLocal5 && !pLocal1->n18)
             {
-                sub_0000000140845CB0((Object_140533780*)pThis, pThis->n1B8 < (int)pThis->m_panelsCount ? pThis->n1B8 + 1 : 0, 1);
+                sub_0000000140845CB0(pThis, pThis->n1B8 < (int)pThis->m_panelsCount ? pThis->n1B8 + 1 : 0, 1);
                 nLocal2 = 1;
             }
         }
@@ -203,7 +183,7 @@ void sub_0000000140845890(UISwitcherPanel* pThis, Object_14069B370* pArg2)
         Object_140845890_3 tLocal9;
         if (sub_00000001403670A0(pLocal8, sub_000000014035B680_Arg(&tLocal9, (void*)"LeftMouseButtonDown", (void*)19)))
         {
-            D2UIWidgetStrc* pLocal10 = (D2UIWidgetStrc*)sub_00000001408457E0((Object_140533780*)pThis);
+            D2UIWidgetStrc* pLocal10 = (D2UIWidgetStrc*)sub_00000001408457E0(pThis);
             if (pLocal10 && sub_00000001415B5DA0(pLocal10))
                 sub_00000001415B5F80(pLocal10);
         }
@@ -217,12 +197,12 @@ void sub_0000000140845890(UISwitcherPanel* pThis, Object_14069B370* pArg2)
 }
 
 // 0x0000000140845C00
-int sub_0000000140845C00(Object_140533780* pArg1, int nArg2)
+int sub_0000000140845C00(UISwitcherPanel* pArg1, int nArg2)
 {
     int nLocal1 = -1;
-    for (int nLocal2 = 0; nLocal2 < pArg1->n188; ++nLocal2)
+    for (int nLocal2 = 0; nLocal2 < (*(int*)&pArg1->m_panelsCount); ++nLocal2)
     {
-        if (pArg1->a168[nLocal2] == nArg2)
+        if ((*(int(*)[1])&pArg1->m_panels)[nLocal2] == nArg2)
         {
             nLocal1 = nLocal2;
             break;
@@ -234,38 +214,38 @@ int sub_0000000140845C00(Object_140533780* pArg1, int nArg2)
 // 0x0000000140845C70
 int sub_0000000140845C70(UISwitcherPanel* pThis)
 {
-    int nLocal1 = sub_0000000140845C00((Object_140533780*)pThis, pThis->n1B0);
+    int nLocal1 = sub_0000000140845C00(pThis, pThis->n1B0);
     if (nLocal1 == -1)
         nLocal1 = 0;
     return nLocal1;
 }
 
 // 0x0000000140845CB0
-void sub_0000000140845CB0(Object_140533780* pArg1, int nArg2, unsigned char nArg3)
+void sub_0000000140845CB0(UISwitcherPanel* pArg1, int nArg2, unsigned char nArg3)
 {
     if (pArg1->n1B8 != -1)
     {
-        D2UIWidgetStrc* pLocal1 = (D2UIWidgetStrc*)sub_00000001408457E0((Object_140533780*)pArg1);
+        D2UIWidgetStrc* pLocal1 = (D2UIWidgetStrc*)sub_00000001408457E0(pArg1);
         if (pLocal1)
             sub_00000001415B5FB0(pLocal1);
-        sub_00000001404035E0(pArg1->a168[pArg1->n1B8], 0);
+        sub_00000001404035E0((*(int(*)[1])&pArg1->m_panels)[pArg1->n1B8], 0);
         pArg1->n1B8 = -1;
     }
     if (nArg2 != -1)
     {
-        for (int nLocal2 = 0; nLocal2 < pArg1->n188; ++nLocal2)
+        for (int nLocal2 = 0; nLocal2 < (*(int*)&pArg1->m_panelsCount); ++nLocal2)
         {
-            int nLocal3 = (nArg2 + (nArg3 ? nLocal2 : -nLocal2)) % pArg1->n188;
+            int nLocal3 = (nArg2 + (nArg3 ? nLocal2 : -nLocal2)) % (*(int*)&pArg1->m_panelsCount);
             if (nLocal3 < 0)
-                nLocal3 += pArg1->n188;
-            if (sub_00000001408460B0(pArg1->a168[nLocal3]))
+                nLocal3 += (*(int*)&pArg1->m_panelsCount);
+            if (sub_00000001408460B0((*(int(*)[1])&pArg1->m_panels)[nLocal3]))
             {
                 pArg1->n1B8 = nLocal3;
-                sub_00000001404035B0(pArg1->a168[pArg1->n1B8], 0);
-                Object_14069E330* pLocal4 = (Object_14069E330*)sub_00000001408457E0((Object_140533780*)pArg1);
+                sub_00000001404035B0((*(int(*)[1])&pArg1->m_panels)[pArg1->n1B8], 0);
+                Object_14069E330* pLocal4 = (Object_14069E330*)sub_00000001408457E0(pArg1);
                 if (pLocal4)
                 {
-                    if (pArg1->a168[pArg1->n1B8] == 1)
+                    if ((*(int(*)[1])&pArg1->m_panels)[pArg1->n1B8] == 1)
                     {
                         float fLocal5 = (float)(-sub_0000000140847840(pLocal4) / 2);
                         Object_140845CB0_1 tLocal6;
@@ -289,13 +269,13 @@ void sub_0000000140845CB0(Object_140533780* pArg1, int nArg2, unsigned char nArg
         UISystem::Broadcast(sub_0000000140390D80(pLocal10, (void*)"MessageLogPanel"));
         sub_0000000140356B90(&tLocal9);
     }
-    Object_140533780* pLocal11 = (Object_140533780*)sub_0000000140699590((void*)"ControllerOverlay");
+    ControllerOverlayPanel* pLocal11 = (ControllerOverlayPanel*)sub_0000000140699590((void*)"ControllerOverlay");
     if (pLocal11)
     {
-        if (pArg1->n1B8 != -1 && pArg1->a168[pArg1->n1B8] == 30)
+        if (pArg1->n1B8 != -1 && (*(int(*)[1])&pArg1->m_panels)[pArg1->n1B8] == 30)
             sub_00000001406999A0(pLocal11);
         else
-            sub_00000001406A3E30((Object_140533780*)pLocal11);
+            sub_00000001406A3E30(pLocal11);
     }
     D2UIManagerStrc* pLocal12 = sub_000000014158F8B0();
     sub_00000001415CD220(pLocal12, 1);
@@ -336,7 +316,7 @@ void* sub_0000000140847390(UISwitcherPanel* pThis, void* pArg2, void* pArg3)
     pThis->n1BC = 1;
     pThis->p1C0 = nullptr;
     pThis->p1C8 = nullptr;
-    return (Object_140847390*)pThis;
+    return pThis;
 }
 
 // 0x0000000140847840

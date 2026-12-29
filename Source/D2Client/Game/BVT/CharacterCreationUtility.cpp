@@ -10,6 +10,7 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 #include "bc/assert.h"
 #include "D2Client/BVTPrivate.h"
 #include "D2Client/Types.h"
+#include "D2UI/Widgets.h"
 
 
 struct Frame_1408CFA80_1;
@@ -26,7 +27,6 @@ struct Object_1408CF2C0_1;
 struct Object_1408CF380;
 struct Object_1408CF460;
 struct Object_1408CF500;
-struct Object_1408CFA80;
 struct Object_1408CFA80_1;
 struct Object_1408CFA80_2;
 struct Object_1408D0170;
@@ -47,7 +47,6 @@ struct Object_1408D84F0;
 struct Object_1408D8580;
 struct Object_1408D8580_1;
 struct Object_1408D8580_5;
-struct Object_1408D8580_8;
 struct Object_1408D8580_9;
 struct Object_1408D95F0;
 struct Object_1408D9F70;
@@ -234,10 +233,6 @@ struct Object_1408CF500
 {
     char _unk0x00[0x30];
 };
-struct Object_1408CFA80
-{
-    long long _unk0x00[973];
-};
 struct Object_1408D0170_1
 {
     void* _unk0x00[6];
@@ -368,11 +363,6 @@ struct Object_1408D8580_5
     unsigned short _unk0x1C2;
     int _unk0x1C4;
     void* _unk0x1C8[17];
-};
-struct Object_1408D8580_8
-{
-    char _unk0x00[0xD2];
-    unsigned char nD2;                  // 0xD2
 };
 struct Object_1408D8580_9
 {
@@ -626,7 +616,7 @@ void sub_00000001408CF780(int nArg1)
         void* pLocal5 = sub_00000001406B5E40(pLocal4, (void*)"Tabs");
         if (pLocal5)
         {
-            sub_00000001415EB2B0((Object_1415EC9C0*)pLocal5, nArg1, 0);
+            sub_00000001415EB2B0((TabBarWidget*)pLocal5, nArg1, 0);
             return;
         }
 #line 260 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
@@ -1055,7 +1045,7 @@ void sub_00000001408D8580(Object_1408D8580* pArg1)
         if (sub_0000000140790B80(&tLocal1))
         {
             void* pLocal2 = sub_00000001407A4320(g_0000000149E90418, (void*)"CharacterList");
-            sub_00000001416007D0((Object_1408AF210*)pLocal2, ((Object_1408CF2C0_1*)sub_00000001408D7570(&tLocal1))->n08, 0, 1);
+            sub_00000001416007D0((ListWidget*)pLocal2, ((Object_1408CF2C0_1*)sub_00000001408D7570(&tLocal1))->n08, 0, 1);
             Object_140365B90 tLocal3;
             *(Object_143ECE520*)(&tLocal4.nA0) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal3, (void*)"CharacterSelect", (void*)15);
             Object_140365B90 tLocal5;

@@ -34,7 +34,6 @@ struct Object_143EDA220_5;
 struct Object_143EDA220_7;
 struct Object_143EDAC30_10;
 struct Object_143EDAC30_11;
-struct Object_143EDAC30_1;
 struct Object_143EDAC30_2;
 struct Object_143EDAC30_3;
 struct Object_143EDAC30_5;
@@ -181,11 +180,6 @@ struct Object_143EDA220_7
 {
     void* _unk0x00[2];
 };
-struct Object_143EDAC30_1
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
 struct Object_143EDAC30_10
 {
     long long _unk0x00[8];
@@ -288,7 +282,7 @@ void sub_0000000143EDA220(HUDWarningsPanel* pThis)
         void* pLocal2 = &pThis->n198;
         Object_143EDA220_1 tLocal3;
         ((sub_00000001403C03E0_Pair*)pLocal2)->Make(&tLocal3);
-        sub_00000001415D8460((Object_140533780*)pLocal1, &tLocal3);
+        sub_00000001415D8460((TextBoxWidget*)pLocal1, &tLocal3);
         ((Interface_143EDA220*)pThis->m_infoTextWidget)->vf10(1);
         if (pThis->p180)
         {
@@ -296,7 +290,7 @@ void sub_0000000143EDA220(HUDWarningsPanel* pThis)
             void* pLocal5 = &pThis->n1E8;
             Object_143EDA220_2 tLocal6;
             ((sub_00000001403C03E0_Pair*)pLocal5)->Make(&tLocal6);
-            sub_00000001415D8460((Object_140533780*)pLocal4, &tLocal6);
+            sub_00000001415D8460((TextBoxWidget*)pLocal4, &tLocal6);
             ((Interface_143EDA220_1*)pThis->p180)->vf10(!sub_00000001403975D0(&pThis->n1E8) ? true : false);
         }
     }
@@ -311,7 +305,7 @@ void sub_0000000143EDA220(HUDWarningsPanel* pThis)
             void* pLocal8 = &pThis->n198;
             Object_143EDA220_3 tLocal9;
             ((sub_00000001403C03E0_Pair*)pLocal8)->Make(&tLocal9);
-            sub_00000001415D8460((Object_140533780*)pLocal7, &tLocal9);
+            sub_00000001415D8460((TextBoxWidget*)pLocal7, &tLocal9);
             ((Interface_143EDA220*)pThis->m_infoTextWidget)->vf10(1);
             if (pThis->p180)
             {
@@ -352,7 +346,7 @@ void sub_0000000143EDA220(HUDWarningsPanel* pThis)
                 void* pLocal15 = &pThis->n1C0;
                 Object_143EDA220_7 tLocal16;
                 ((sub_00000001403C03E0_Pair*)pLocal15)->Make(&tLocal16);
-                sub_00000001415D8460((Object_140533780*)pLocal14, &tLocal16);
+                sub_00000001415D8460((TextBoxWidget*)pLocal14, &tLocal16);
                 ((Interface_143EDA220_2*)pThis->p178)->vf10(1);
             }
             else
@@ -394,7 +388,7 @@ void sub_0000000143EDA220(HUDWarningsPanel* pThis)
             float fLocal23 = sub_000000014069E330((Object_14069E330*)sub_000000014069DE00(pLocal21));
             void* pLocal24 = sub_000000014069DE00(pLocal21);
             D2RectStrc tLocal25;
-            GetRect((Object_140533780*)pLocal24, (D2RectStrc*)(&tLocal25));
+            GetRect((Widget*)pLocal24, (D2RectStrc*)(&tLocal25));
             void* pLocal27;
             void* pLocal26 = sub_000000014041CE20((D2PointStrc*)sub_000000014041E630((Object_14041E630_1*)(&tLocal25), (Object_14041E630*)(&pLocal27)), fLocal23);
             void* pLocal28 = sub_000000014069DE00(pLocal21);
@@ -618,7 +612,7 @@ void* sub_0000000143EDBF00(HUDWarningsPanel* pThis, void* pArg2, void* pArg3)
     void* pLocal1 = &pThis->n210;
     unsigned char nLocal2;
     sub_0000000140FAFD00(pLocal1, gszEmptyAssertText, sub_0000000140335370(&nLocal2));
-    return (Object_1415B5BF0*)pThis;
+    return pThis;
 }
 
 // 0x0000000143EDC1E0

@@ -11,58 +11,10 @@
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
 
-struct Object_140894A70;
-struct Object_140894C60;
-struct Object_140894CE0;
 struct Object_1415B00B0;
 struct TypeField;
 
 
-struct Object_140894A70
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x150];
-    int n158;                               // 0x158
-    int n15C;                               // 0x15C
-    float f160;                             // 0x160
-    float f164;                             // 0x164
-    float f168;                             // 0x168
-    unsigned char n16C;                     // 0x16C
-    char _unk0x16D[0x3];
-    float f170;                             // 0x170
-    float f174;                             // 0x174
-    float f178;                             // 0x178
-    unsigned char n17C;                     // 0x17C
-    char _unk0x17D[0x3];
-    float f180;                             // 0x180
-    float f184;                             // 0x184
-    float f188;                             // 0x188
-    unsigned char n18C;                     // 0x18C
-    char _unk0x18D[0x3];
-    unsigned char n190;                     // 0x190
-    char _unk0x191[0x3];
-    int n194;                               // 0x194
-    void* p198;                             // 0x198
-    float f1A0;                             // 0x1A0
-};
-struct Object_140894C60
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x100];
-    unsigned char n108;                     // 0x108
-    char _unk0x109[0x27];
-    unsigned char n130;                     // 0x130
-};
-struct Object_140894CE0
-{
-    void* p00;                          // 0x00
-    char _unk0x08[0x138];
-    unsigned char n140;                 // 0x140
-    char _unk0x141[0xF];
-    unsigned char n150;                 // 0x150
-    char _unk0x151[0x3];
-    float f154;                         // 0x154
-};
 struct Object_1415B00B0
 {
     void* p00;                              // 0x00
@@ -163,7 +115,7 @@ void* sub_0000000140894850(AbstractImageWidget* pThis, void* pArg2, void* pArg3)
     pThis->m_isIndent = 0;
     pThis->m_isUnlocked = 0;
     __stosb((unsigned char*)(&pThis->nEC), 0, 24);
-    return (Object_1415B00B0*)pThis;
+    return pThis;
 }
 
 // 0x0000000140894A70
@@ -189,7 +141,7 @@ void* sub_0000000140894A70(HealthBarWidget* pThis, void* pArg2, void* pArg3)
     pThis->n194 = 0;
     pThis->p198 = nullptr;
     pThis->m_backgroundTransparency = 1.0f;
-    return (Object_140894A70*)pThis;
+    return pThis;
 }
 
 // 0x0000000140894C60
@@ -199,7 +151,7 @@ void* sub_0000000140894C60(ImageWidget* pThis, void* pArg2, void* pArg3)
     (void*&)pThis->pVTable = g_0000000145C84178;
     sub_0000000140339830(&pThis->m_filename.pData);
     sub_000000014041C410(&pThis->n130);
-    return (Object_140894C60*)pThis;
+    return pThis;
 }
 
 // 0x0000000140894CE0
@@ -210,7 +162,7 @@ void* Object_1415B9390(ProgressBarWidget* pThis, void* pArg2, void* pArg3)
     *(D2RectStrc*)(&pThis->m_color.r) = *(D2RectStrc*)g_00000001499F5678;
     pThis->m_isHorizontal = 1;
     pThis->f154 = 0.0f;
-    return (Object_140894CE0*)pThis;
+    return pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140894EA0, 0x0000000140894F10

@@ -488,7 +488,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
         void* pLocal8 = FindTile_140496060(pThis, "ControllerImage");
         if (pLocal8)
         {
-            sub_00000001408C2D20((Object_140533780*)pLocal8, &tLocal6);
+            sub_00000001408C2D20((ImageWidget*)pLocal8, &tLocal6);
             ((Interface_143F0E9B0*)pLocal8)->vf1();
         }
         void* pLocal9 = sub_000000014069D660(pThis, (void*)"PlatformLabel");
@@ -496,7 +496,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
         {
             Object_143F0E9B0_7 tLocal10;
             ((sub_00000001403C03E0_Pair*)(&tLocal7))->Make(&tLocal10);
-            ((void(*)(Object_140533780*, void*))sub_00000001415D8460)((Object_140533780*)pLocal9, &tLocal10);
+            ((void(*)(TextBoxWidget*, void*))sub_00000001415D8460)((TextBoxWidget*)pLocal9, &tLocal10);
         }
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal7));
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal6));
@@ -585,7 +585,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
                         }
                         Object_143F0E9B0_25 tLocal40;
                         ((sub_00000001403C03E0_Pair*)(&tLocal36))->Make(&tLocal40);
-                        ((void(*)(Object_140533780*, void*))sub_00000001415D8460)((Object_140533780*)pLocal35, &tLocal40);
+                        ((void(*)(TextBoxWidget*, void*))sub_00000001415D8460)((TextBoxWidget*)pLocal35, &tLocal40);
                         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal36));
                     }
                 }
@@ -604,17 +604,17 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
 #line 232 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HelpPanel.cpp"
                             if (BC_VERIFY_TEXT(pLocal46, "textBox", "Expected HelpPanel child with command option set to be a TextBoxWidget"))
                             {
-                                void* pLocal47 = sub_00000001407447A0((Object_140533780*)pLocal46);
+                                void* pLocal47 = sub_00000001407447A0((TextBoxWidget*)pLocal46);
                                 void* pLocal48 = StrGetStringByKey(blz::string_view("ControllerHelpInteract"));
                                 if (sub_000000014033E540((D2StringStrc*)pLocal47, pLocal48, 0) == (void*)-1)
                                 {
                                     D2StringStrc tLocal49;
-                                    D2Value1414FAA90Strc(&tLocal49, sub_00000001407447A0((Object_140533780*)pLocal46));
+                                    D2Value1414FAA90Strc(&tLocal49, sub_00000001407447A0((TextBoxWidget*)pLocal46));
                                     sub_00000001403FEA90(&tLocal49, (void*)"/");
                                     sub_00000001403FEA90(&tLocal49, StrGetStringByKey(blz::string_view("ControllerHelpInteract")));
                                     Object_143F0E9B0_29 tLocal50;
                                     ((sub_00000001403C03E0_Pair*)(&tLocal49))->Make(&tLocal50);
-                                    ((void(*)(Object_140533780*, void*))sub_00000001415D8460)((Object_140533780*)pLocal46, &tLocal50);
+                                    ((void(*)(TextBoxWidget*, void*))sub_00000001415D8460)((TextBoxWidget*)pLocal46, &tLocal50);
                                     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal49));
                                 }
                             }
@@ -632,15 +632,15 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
         if (pLocal51 && pLocal52)
         {
             Object_140348EF0 tLocal53;
-            D2Value1414FAA90Strc(&tLocal53, sub_00000001407447A0((Object_140533780*)pLocal51));
+            D2Value1414FAA90Strc(&tLocal53, sub_00000001407447A0((TextBoxWidget*)pLocal51));
             D2StringStrc tLocal54;
-            D2Value1414FAA90Strc(&tLocal54, sub_00000001407447A0((Object_140533780*)pLocal52));
+            D2Value1414FAA90Strc(&tLocal54, sub_00000001407447A0((TextBoxWidget*)pLocal52));
             Object_143F0E9B0_32 tLocal55;
             ((sub_00000001403C03E0_Pair*)(&tLocal54))->Make(&tLocal55);
-            ((void(*)(Object_140533780*, void*))sub_00000001415D8460)((Object_140533780*)pLocal51, &tLocal55);
+            ((void(*)(TextBoxWidget*, void*))sub_00000001415D8460)((TextBoxWidget*)pLocal51, &tLocal55);
             Object_143F0E9B0_33 tLocal56;
             ((sub_00000001403C03E0_Pair*)(&tLocal53))->Make(&tLocal56);
-            ((void(*)(Object_140533780*, void*))sub_00000001415D8460)((Object_140533780*)pLocal52, &tLocal56);
+            ((void(*)(TextBoxWidget*, void*))sub_00000001415D8460)((TextBoxWidget*)pLocal52, &tLocal56);
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal54));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal53));
         }
@@ -714,58 +714,58 @@ void* sub_0000000143F106A0(Object_143F106A0* pArg1, Object_143F106A0_2* pArg2)
 }
 
 // 0x0000000143F10BF0
-void* sub_0000000143F10BF0(Object_1415B5BF0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F10BF0(HelpPanel* pArg1, void* pArg2, void* pArg3)
 {
-    sub_00000001415B5BF0((Panel*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489BCCB0;
-    pArg1->n168 = 0;
-    pArg1->n16C = 0;
-    __stosb((unsigned char*)(&pArg1->n170), 0, 11760);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n170, 168, 70, (void(*)(void*))sub_0000000143F11190);
-    __stosb((unsigned char*)(&pArg1->n2F60), 0, 11760);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n2F60, 168, 70, (void(*)(void*))sub_0000000143F11190);
-    pArg1->n5D50 = 0;
-    pArg1->n5D54 = 0;
-    pArg1->n5D58 = 0;
-    pArg1->n5D5C = 0;
-    pArg1->n5D60 = 0;
-    pArg1->n5D64 = 0;
-    pArg1->n5D68 = 0;
-    pArg1->n5D6C = 0;
-    __stosb((unsigned char*)(&pArg1->n5D70), 0, 11760);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n5D70, 168, 70, (void(*)(void*))sub_0000000143F11190);
-    __stosb((unsigned char*)(&pArg1->n8B60), 0, 11760);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n8B60, 168, 70, (void(*)(void*))sub_0000000143F11190);
-    __stosb((unsigned char*)(&pArg1->nB950), 0, 11760);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->nB950, 168, 70, (void(*)(void*))sub_0000000143F11190);
-    __stosb((unsigned char*)(&pArg1->nE740), 0, 11760);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->nE740, 168, 70, (void(*)(void*))sub_0000000143F11190);
-    __stosb((unsigned char*)(&pArg1->n11530), 0, 11760);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n11530, 168, 70, (void(*)(void*))sub_0000000143F11190);
-    __stosb((unsigned char*)(&pArg1->n14320), 0, 11760);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n14320, 168, 70, (void(*)(void*))sub_0000000143F11190);
-    __stosb((unsigned char*)(&pArg1->n17110), 0, 11760);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n17110, 168, 70, (void(*)(void*))sub_0000000143F11190);
-    __stosb((unsigned char*)(&pArg1->n19F00), 0, 11760);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n19F00, 168, 70, (void(*)(void*))sub_0000000143F11190);
+    sub_00000001415B5BF0(pArg1, pArg2, pArg3);
+    (*(void **)&pArg1->pVTable) = g_00000001489BCCB0;
+    (*(int*)&pArg1->m_childFormatsCount) = 0;
+    (*(int*)&pArg1->m_childFormats640Count) = 0;
+    __stosb((unsigned char*)(&((Object_1415B5BF0*)pArg1)->n170), 0, 11760);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&((Object_1415B5BF0*)pArg1)->n170, 168, 70, (void(*)(void*))sub_0000000143F11190);
+    __stosb((unsigned char*)(&((Object_1415B5BF0*)pArg1)->n2F60), 0, 11760);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&((Object_1415B5BF0*)pArg1)->n2F60, 168, 70, (void(*)(void*))sub_0000000143F11190);
+    (*(int*)&pArg1->m_childFormatsXboxCount) = 0;
+    (*(int*)&pArg1->m_childFormatsXboxSeriesXCount) = 0;
+    (*(int*)&pArg1->m_childFormatsDualshock4Count) = 0;
+    (*(int*)&pArg1->m_childFormatsDualsenseCount) = 0;
+    (*(int*)&pArg1->m_childFormatsSwitchFullkeyCount) = 0;
+    (*(int*)&pArg1->m_childFormatsSwitchDualJoyConCount) = 0;
+    (*(int*)&pArg1->m_childFormatsSwitchSingleJoyConCount) = 0;
+    (*(int*)&pArg1->m_childFormatsSwitchHandheldCount) = 0;
+    __stosb((unsigned char*)(&((Object_1415B5BF0*)pArg1)->n5D70), 0, 11760);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&((Object_1415B5BF0*)pArg1)->n5D70, 168, 70, (void(*)(void*))sub_0000000143F11190);
+    __stosb((unsigned char*)(&((Object_1415B5BF0*)pArg1)->n8B60), 0, 11760);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&((Object_1415B5BF0*)pArg1)->n8B60, 168, 70, (void(*)(void*))sub_0000000143F11190);
+    __stosb((unsigned char*)(&((Object_1415B5BF0*)pArg1)->nB950), 0, 11760);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&((Object_1415B5BF0*)pArg1)->nB950, 168, 70, (void(*)(void*))sub_0000000143F11190);
+    __stosb((unsigned char*)(&((Object_1415B5BF0*)pArg1)->nE740), 0, 11760);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&((Object_1415B5BF0*)pArg1)->nE740, 168, 70, (void(*)(void*))sub_0000000143F11190);
+    __stosb((unsigned char*)(&((Object_1415B5BF0*)pArg1)->n11530), 0, 11760);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&((Object_1415B5BF0*)pArg1)->n11530, 168, 70, (void(*)(void*))sub_0000000143F11190);
+    __stosb((unsigned char*)(&((Object_1415B5BF0*)pArg1)->n14320), 0, 11760);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&((Object_1415B5BF0*)pArg1)->n14320, 168, 70, (void(*)(void*))sub_0000000143F11190);
+    __stosb((unsigned char*)(&((Object_1415B5BF0*)pArg1)->n17110), 0, 11760);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&((Object_1415B5BF0*)pArg1)->n17110, 168, 70, (void(*)(void*))sub_0000000143F11190);
+    __stosb((unsigned char*)(&((Object_1415B5BF0*)pArg1)->n19F00), 0, 11760);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&((Object_1415B5BF0*)pArg1)->n19F00, 168, 70, (void(*)(void*))sub_0000000143F11190);
     pArg1->n1CCF0 = 0;
     pArg1->n1CCF1 = 0;
-    sub_0000000140339830(&pArg1->n1CCF8);
-    sub_0000000140339830(&pArg1->n1CD20);
-    sub_0000000140339830(&pArg1->n1CD48);
-    sub_0000000140339830(&pArg1->n1CD70);
-    sub_0000000140339830(&pArg1->n1CD98);
-    sub_0000000140339830(&pArg1->n1CDC0);
-    sub_0000000140339830(&pArg1->n1CDE8);
-    sub_0000000140339830(&pArg1->n1CE10);
-    sub_0000000140339830(&pArg1->n1CE38);
-    sub_0000000140339830(&pArg1->n1CE60);
-    sub_0000000140339830(&pArg1->n1CE88);
-    sub_0000000140339830(&pArg1->n1CEB0);
-    sub_0000000140339830(&pArg1->n1CED8);
-    sub_0000000140339830(&pArg1->n1CF00);
-    sub_0000000140339830(&pArg1->n1CF28);
-    sub_0000000140339830(&pArg1->n1CF50);
+    sub_0000000140339830(&pArg1->m_controllerXboxFilename.pData);
+    sub_0000000140339830(&pArg1->m_controllerXboxSeriesXFilename.pData);
+    sub_0000000140339830(&pArg1->m_controllerDualshock4Filename.pData);
+    sub_0000000140339830(&pArg1->m_controllerDualsenseFilename.pData);
+    sub_0000000140339830(&pArg1->m_controllerSwitchFullFilename.pData);
+    sub_0000000140339830(&pArg1->m_controllerSwitchDualFilename.pData);
+    sub_0000000140339830(&pArg1->m_controllerSwitchSingleFilename.pData);
+    sub_0000000140339830(&pArg1->m_controllerSwitchHandheldFilename.pData);
+    sub_0000000140339830(&pArg1->m_controllerXboxString.pData);
+    sub_0000000140339830(&pArg1->m_controllerXboxSeriesXString.pData);
+    sub_0000000140339830(&pArg1->m_controllerDualshock4String.pData);
+    sub_0000000140339830(&pArg1->m_controllerDualsenseString.pData);
+    sub_0000000140339830(&pArg1->m_controllerSwitchFullString.pData);
+    sub_0000000140339830(&pArg1->m_controllerSwitchDualString.pData);
+    sub_0000000140339830(&pArg1->m_controllerSwitchSingleString.pData);
+    sub_0000000140339830(&pArg1->m_controllerSwitchHandheldString.pData);
     return pArg1;
 }
 

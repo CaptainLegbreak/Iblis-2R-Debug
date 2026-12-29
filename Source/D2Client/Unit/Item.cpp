@@ -16,27 +16,9 @@ struct D2DynamicPathStrc;
 struct D2InventoryStrc;
 struct D2UnitStrc;
 struct Object_140356B90;
-struct Object_14064AAF0_1;
 struct Object_14064AAF0_2;
-struct Object_14064AC50_1;
-struct Object_14064AFF0_1;
 struct Object_14064AFF0_3;
-struct Object_14064B5D0_1;
-struct Object_14064B780_1;
-struct Object_14064B9D0_1;
-struct Object_14064BCB0_1;
-struct Object_14064C160_1;
-struct Object_14064C790_1;
-struct Object_14064CFE0_1;
 struct Object_14064CFE0_3;
-struct Object_14064D550_1;
-struct Object_14064DB60_1;
-struct Object_14064E050_1;
-struct Object_14064E210_1;
-struct Object_14064E490_1;
-struct Object_14064E8E0_1;
-struct Object_14064F6A0_1;
-struct Object_14064FC00_1;
 struct Object_14064FDE0;
 struct Object_14064FF50_1;
 struct Object_14064FF50_4;
@@ -94,103 +76,13 @@ struct Object_1406519D0
     int n20;                                // 0x20
     int n24;                                // 0x24
 };
-struct Object_14064AAF0_1
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
-struct Object_14064AC50_1
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
-struct Object_14064AFF0_1
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
 struct Object_14064AFF0_3
 {
     long long _unk0x00[64];
 };
-struct Object_14064B5D0_1
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
-struct Object_14064B780_1
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
-struct Object_14064B9D0_1
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
-struct Object_14064BCB0_1
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
-struct Object_14064C160_1
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
-struct Object_14064C790_1
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
-struct Object_14064CFE0_1
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
 struct Object_14064CFE0_3
 {
     long long _unk0x00[64];
-};
-struct Object_14064D550_1
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
-struct Object_14064DB60_1
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
-struct Object_14064E050_1
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
-struct Object_14064E210_1
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
-struct Object_14064E490_1
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
-struct Object_14064E8E0_1
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
-struct Object_14064F6A0_1
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
-struct Object_14064FC00_1
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
 };
 #pragma pack(push, 1)
 struct Object_14064FDE0

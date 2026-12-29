@@ -25,10 +25,7 @@ struct Object_1407BC9C0;
 struct Object_1408AF210;
 struct Object_1408E0D90;
 struct Object_1415B0CE0;
-struct Object_1415B16D0;
 struct Object_1415B5BF0;
-struct Object_1415B8DB0_1;
-struct Object_1415F6FC0;
 struct Object_143F7EBD0_10;
 struct Object_143F7EBD0_1;
 struct Object_143F7EBD0_3;
@@ -36,7 +33,6 @@ struct Object_143F7EBD0_5;
 struct Object_143F7F790_2;
 struct Object_143F7F790_3;
 struct Object_143F7F790_5;
-struct Object_143F7F990;
 struct Object_143F7F990_4;
 struct Object_143F7FA20_11;
 struct Object_143F7FA20_1;
@@ -132,11 +128,6 @@ struct Object_143F7F790_5
     int n04;                            // 0x04
     int _unk0x08;
     int n0C;                            // 0x0C
-};
-struct Object_143F7F990
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
 };
 struct Object_143F7F990_4
 {
@@ -344,16 +335,16 @@ void sub_0000000143F7EBD0(AdvancedStatsPanel* pThis)
     {
         void* pLocal7 = pLocal5;
         void* pLocal8 = pThis->p170;
-        void* pLocal9 = sub_00000001407BC9C0((Object_1407BC9C0*)pLocal8, nLocal3);
+        void* pLocal9 = sub_00000001407BC9C0((ListWidget*)pLocal8, nLocal3);
         void* pLocal10 = sub_00000001406994F0(pLocal9, (void*)"StatText");
 #line 44 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStatsPanel.cpp"
         if (BC_VERIFY_TEXT(pLocal10, "statsTextbox"))
         {
             D2StringStrc tLocal12;
-            void* pLocal11 = sub_0000000143F7FA20((Object_140533780*)pThis, &tLocal12, (Object_1408E0D90*)pLocal7);
+            void* pLocal11 = sub_0000000143F7FA20(pThis, &tLocal12, (Object_1408E0D90*)pLocal7);
             Object_143F7EBD0_5 tLocal13;
             ((sub_00000001403C03E0_Pair*)pLocal11)->Make(&tLocal13);
-            ((void(*)(Object_140533780*, void*))sub_00000001415D8460)((Object_140533780*)pLocal10, &tLocal13);
+            ((void(*)(TextBoxWidget*, void*))sub_00000001415D8460)((TextBoxWidget*)pLocal10, &tLocal13);
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal12));
         }
         ++nLocal3;
@@ -365,7 +356,7 @@ void sub_0000000143F7EBD0(AdvancedStatsPanel* pThis)
     for (; pLocal15 != pLocal16; pLocal15 = (Object_143F7EBD0_3*)(&pLocal15->n144))
     {
         D2ItemStatCostTxt* pLocal17 = (D2ItemStatCostTxt*)pLocal15;
-        if (sub_0000000143F7F990((Object_140533780*)pThis, (D2ItemStatCostTxt*)pLocal17))
+        if (sub_0000000143F7F990(pThis, (D2ItemStatCostTxt*)pLocal17))
         {
             void* pLocal18 = &pThis->n1A8;
             int nLocal19 = pLocal17->stat;
@@ -380,20 +371,20 @@ void sub_0000000143F7EBD0(AdvancedStatsPanel* pThis)
         for (; pLocal21 != pLocal22; pLocal21 = (Object_143F7EBD0_3*)(&pLocal21->n144))
         {
             void* pLocal23 = pLocal21;
-            int nLocal24 = sub_0000000143F7F990((Object_140533780*)pThis, (D2ItemStatCostTxt*)pLocal23);
+            int nLocal24 = sub_0000000143F7F990(pThis, (D2ItemStatCostTxt*)pLocal23);
             if (nLocal24)
             {
                 void* pLocal25 = pThis->p170;
-                void* pLocal26 = sub_00000001407BC9C0((Object_1407BC9C0*)pLocal25, nLocal3);
+                void* pLocal26 = sub_00000001407BC9C0((ListWidget*)pLocal25, nLocal3);
                 void* pLocal27 = sub_00000001406994F0(pLocal26, (void*)"StatText");
 #line 70 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStatsPanel.cpp"
                 if (BC_VERIFY_TEXT(pLocal27, "statsTextbox"))
                 {
                     D2StringStrc tLocal29;
-                    void* pLocal28 = sub_0000000143F7FA20((Object_140533780*)pThis, &tLocal29, (Object_1408E0D90*)pLocal23);
+                    void* pLocal28 = sub_0000000143F7FA20(pThis, &tLocal29, (Object_1408E0D90*)pLocal23);
                     Object_143F7EBD0_10 tLocal30;
                     ((sub_00000001403C03E0_Pair*)pLocal28)->Make(&tLocal30);
-                    ((void(*)(Object_140533780*, void*))sub_00000001415D8460)((Object_140533780*)pLocal27, &tLocal30);
+                    ((void(*)(TextBoxWidget*, void*))sub_00000001415D8460)((TextBoxWidget*)pLocal27, &tLocal30);
                     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal29));
                 }
                 ++nLocal3;
@@ -402,13 +393,13 @@ void sub_0000000143F7EBD0(AdvancedStatsPanel* pThis)
     }
     else
     {
-        sub_00000001416007A0((Object_1408AF210*)pThis->p170);
-        sub_0000000143F7F590((Object_140533780*)pThis);
+        sub_00000001416007A0((ListWidget*)pThis->p170);
+        sub_0000000143F7F590(pThis);
     }
     void* pLocal31 = sub_0000000140739950((void*)"TooltipsPanel");
     if (pLocal31 && ((bool(*)(Object_14038FF10*))sub_000000014038FF10)((Object_14038FF10*)pThis))
     {
-        sub_00000001415F6FC0((Object_1415F6FC0*)pLocal31);
+        sub_00000001415F6FC0((TooltipsPanel*)pLocal31);
     }
     Update_1415B02A0(pThis);
 }
@@ -459,13 +450,13 @@ void sub_0000000143F7F440(void* pArg1)
     sub_0000000140356B90(&tLocal1);
     void* pLocal3 = sub_0000000143F81490((void*)"AdvancedStatsPanel");
     if (pLocal3)
-        sub_0000000143F80000((Object_140533780*)pLocal3, pArg1);
+        sub_0000000143F80000((AdvancedStatsPanel*)pLocal3, pArg1);
 }
 
 // 0x0000000143F7F590
-void sub_0000000143F7F590(Object_140533780* pArg1)
+void sub_0000000143F7F590(AdvancedStatsPanel* pArg1)
 {
-    sub_0000000140999340(&pArg1->pChild);
+    sub_0000000140999340(&pArg1->n178);
     sub_0000000140999340(&pArg1->n190);
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(GetGlobalInitParams().gameVersion);
     Object_140999B30_1* pLocal2 = (Object_140999B30_1*)((unsigned char*)&pLocal1->statsTbl);
@@ -475,9 +466,9 @@ void sub_0000000143F7F590(Object_140533780* pArg1)
         D2ItemStatCostTxt* pLocal5 = pLocal3;
         if (pLocal5->advdisplay == 1)
         {
-            Object_140395660* pLocal6 = (Object_140395660*)(&pArg1->pChild);
+            Object_140395660* pLocal6 = (Object_140395660*)(&pArg1->n178);
             sub_0000000143F81CF0(pLocal6, pLocal5);
-            sub_0000000143F7F790((Object_140533780*)pArg1, pLocal5);
+            sub_0000000143F7F790(pArg1, pLocal5);
         }
     }
     sub_000000014059C2D0(&pArg1->n1C0);
@@ -490,9 +481,9 @@ void sub_0000000143F7F590(Object_140533780* pArg1)
         {
             Object_140395660* pLocal11 = (Object_140395660*)(&pArg1->n190);
             sub_0000000143F81CF0(pLocal11, pLocal10);
-            if (sub_0000000143F7F990((Object_140533780*)pArg1, (D2ItemStatCostTxt*)pLocal10))
+            if (sub_0000000143F7F990(pArg1, (D2ItemStatCostTxt*)pLocal10))
             {
-                sub_0000000143F7F790((Object_140533780*)pArg1, pLocal10);
+                sub_0000000143F7F790(pArg1, pLocal10);
                 void* pLocal12 = &pArg1->n1C0;
                 int nLocal13 = pLocal10->stat;
                 sub_0000000140398420(pLocal12, &nLocal13);
@@ -502,7 +493,7 @@ void sub_0000000143F7F590(Object_140533780* pArg1)
 }
 
 // 0x0000000143F7F790
-void sub_0000000143F7F790(Object_140533780* pArg1, void* pArg2)
+void sub_0000000143F7F790(AdvancedStatsPanel* pArg1, void* pArg2)
 {
     void* pLocal1 = sub_0000000141600200(pArg1->p170);
     void* textbox = sub_00000001406994F0(pLocal1, (void*)"StatText");
@@ -510,49 +501,49 @@ void sub_0000000143F7F790(Object_140533780* pArg1, void* pArg2)
     if (BC_VERIFY(textbox))
     {
         D2StringStrc tLocal4;
-        void* pLocal3 = sub_0000000143F7FA20((Object_140533780*)pArg1, &tLocal4, (Object_1408E0D90*)pArg2);
+        void* pLocal3 = sub_0000000143F7FA20(pArg1, &tLocal4, (Object_1408E0D90*)pArg2);
         Object_143F7F790_2 tLocal5;
         ((sub_00000001403C03E0_Pair*)pLocal3)->Make(&tLocal5);
-        sub_00000001415D8460((Object_140533780*)textbox, &tLocal5);
+        sub_00000001415D8460((TextBoxWidget*)textbox, &tLocal5);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal4));
         Object_1408F38A0_3 tLocal7;
-        int nLocal6 = (int)((float)((Object_143F7F790_3*)sub_00000001415D84B0((Object_140533780*)textbox, &tLocal7))->n0C / sub_000000014069E380((Object_14069E330*)pArg1));
+        int nLocal6 = (int)((float)((Object_143F7F790_3*)sub_00000001415D84B0((TextBoxWidget*)textbox, &tLocal7))->n0C / sub_000000014069E380((Object_14069E330*)pArg1));
         Object_143F7F790_5 tLocal8;
-        GetRect((Object_140533780*)textbox, (D2RectStrc*)(&tLocal8));
+        GetRect((Widget*)textbox, (D2RectStrc*)(&tLocal8));
         if (nLocal6 > tLocal8.n0C)
         {
             tLocal8.n0C = nLocal6;
         }
-        tLocal8.n04 += pArg1->n1D8;
-        sub_00000001415B0A30((Object_140533780*)textbox, &tLocal8);
-        ((Object_1415B0CE0*)pLocal1)->sub_00000001415B0CE0(tLocal8.n0C + pArg1->n1D8 * 2);
-        void* pLocal9 = sub_00000001415B16D0((Object_1415B16D0*)pLocal1, (void*)"TextContainer");
+        tLocal8.n04 += pArg1->m_textPadding;
+        sub_00000001415B0A30((Widget*)textbox, &tLocal8);
+        ((Object_1415B0CE0*)pLocal1)->sub_00000001415B0CE0(tLocal8.n0C + pArg1->m_textPadding * 2);
+        void* pLocal9 = sub_00000001415B16D0((Widget*)pLocal1, (void*)"TextContainer");
         if (pLocal9)
         {
             ((Object_1415B0CE0*)pLocal9)->sub_00000001415B0CE0(tLocal8.n0C);
-            sub_00000001415B0C20((Object_140533780*)pLocal9, tLocal8.n04);
+            sub_00000001415B0C20((Widget*)pLocal9, tLocal8.n04);
         }
     }
     if (g_0000000149E9F0AF)
     {
-        sub_0000000143F80160((Object_140533780*)pArg1, (short*)pArg2, (Object_140533780*)pLocal1);
+        sub_0000000143F80160(pArg1, (short*)pArg2, (Widget*)pLocal1);
     }
 }
 
 // 0x0000000143F7F990
-int sub_0000000143F7F990(Object_140533780* pArg1, D2ItemStatCostTxt* pArg2)
+int sub_0000000143F7F990(AdvancedStatsPanel* pArg1, D2ItemStatCostTxt* pArg2)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(GetGlobalInitParams().gameVersion);
-    int nLocal2 = StatsGetCurrentStat((UNIT*)(*(void **)&pArg1->a168), pArg2->stat, 0);
+    int nLocal2 = StatsGetCurrentStat((UNIT*)(*(void **)&pArg1->p168), pArg2->stat, 0);
     void* pLocal3 = (unsigned char*)&pLocal1->statsTbl;
     nLocal2 >>= ((Object_143F7F990_4*)&((Vector_140505520*)pLocal3)->operator[]((long long)pArg2->stat))->n14;
     return nLocal2;
 }
 
 // 0x0000000143F7FA20
-void* sub_0000000143F7FA20(Object_140533780* pArg1, void* pArg2, Object_1408E0D90* pArg3)
+void* sub_0000000143F7FA20(AdvancedStatsPanel* pArg1, void* pArg2, Object_1408E0D90* pArg3)
 {
-    int nLocal1 = StatsGetCurrentStat((*(UNIT **)&pArg1->a168), pArg3->n00, 0);
+    int nLocal1 = StatsGetCurrentStat((*(UNIT **)&pArg1->p168), pArg3->n00, 0);
     LootFilterString tLocal2;
     sub_0000000140339830(&tLocal2);
     int nLocal3 = 0;
@@ -626,12 +617,12 @@ void* sub_0000000143F7FA20(Object_140533780* pArg1, void* pArg2, Object_1408E0D9
 }
 
 // 0x0000000143F80000
-void sub_0000000143F80000(Object_140533780* pArg1, void* pArg2)
+void sub_0000000143F80000(AdvancedStatsPanel* pArg1, void* pArg2)
 {
     if (pArg2)
     {
-        (*(void **)&pArg1->a168) = pArg2;
-        sub_0000000143F7F590((Object_140533780*)pArg1);
+        (*(void **)&pArg1->p168) = pArg2;
+        sub_0000000143F7F590(pArg1);
         return;
     }
     Object_140356B90 tLocal1;
@@ -641,7 +632,7 @@ void sub_0000000143F80000(Object_140533780* pArg1, void* pArg2)
 }
 
 // 0x0000000143F80160
-void sub_0000000143F80160(Object_140533780* pArg1, short* pArg2, Object_140533780* pArg3)
+void sub_0000000143F80160(AdvancedStatsPanel* pArg1, short* pArg2, Widget* pArg3)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(GetGlobalInitParams().gameVersion);
     unsigned char nLocal2;
@@ -651,8 +642,8 @@ void sub_0000000143F80160(Object_140533780* pArg1, short* pArg2, Object_14053378
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal5, (void const*)pLocal4, (unsigned long long)pLocal3);
     sub_000000014033D8E0(&tLocal5, StrGetStringByKey(blz::string_view("newline")));
     int nLocal6 = *pArg2;
-    int nLocal7 = sub_0000000143F7F990((Object_140533780*)pArg1, (D2ItemStatCostTxt*)pArg2);
-    int nLocal8 = STATLIST_GetUnitBaseStat((*(UNIT **)&pArg1->a168), *pArg2, 0);
+    int nLocal7 = sub_0000000143F7F990(pArg1, (D2ItemStatCostTxt*)pArg2);
+    int nLocal8 = STATLIST_GetUnitBaseStat((*(UNIT **)&pArg1->p168), *pArg2, 0);
     nLocal7 >>= ((Object_143F80160_1*)((void*)&pLocal1->statsTbl[(long long)*pArg2]))->n14;
     Buffer tLocal10;
     sub_0000000140339830(&tLocal10);
@@ -681,40 +672,40 @@ void sub_0000000143F80370(AdvancedStatsPanel* pThis)
             void* pLocal7 = sub_00000001406994F0(pLocal1, (void*)"CharacterName");
             if (pLocal7)
             {
-                void* pLocal8 = sub_00000001407447A0((Object_140533780*)pLocal7);
+                void* pLocal8 = sub_00000001407447A0((TextBoxWidget*)pLocal7);
                 if (pLocal8)
                 {
                     Object_143F80370 tLocal9;
                     ((sub_00000001403C03E0_Pair*)pLocal8)->Make(&tLocal9);
-                    sub_00000001415D8460((Object_140533780*)pLocal3, &tLocal9);
+                    sub_00000001415D8460((TextBoxWidget*)pLocal3, &tLocal9);
                 }
             }
             void* pLocal10 = sub_00000001406994F0(pLocal1, (void*)"FullClassInfo");
             if (pLocal10)
             {
-                void* pLocal11 = sub_00000001407447A0((Object_140533780*)pLocal10);
+                void* pLocal11 = sub_00000001407447A0((TextBoxWidget*)pLocal10);
                 if (pLocal11)
                 {
                     Object_143F80370_1 tLocal12;
                     ((sub_00000001403C03E0_Pair*)pLocal11)->Make(&tLocal12);
-                    sub_00000001415D8460((Object_140533780*)pLocal4, &tLocal12);
+                    sub_00000001415D8460((TextBoxWidget*)pLocal4, &tLocal12);
                 }
             }
             void* pLocal13 = sub_00000001406994F0(pLocal1, (void*)"CombinedXP");
             if (pLocal13)
             {
-                void* pLocal14 = sub_00000001407447A0((Object_140533780*)pLocal13);
+                void* pLocal14 = sub_00000001407447A0((TextBoxWidget*)pLocal13);
                 if (pLocal14)
                 {
                     Object_143F80370_2 tLocal15;
                     ((sub_00000001403C03E0_Pair*)pLocal14)->Make(&tLocal15);
-                    sub_00000001415D8460((Object_140533780*)pLocal5, &tLocal15);
+                    sub_00000001415D8460((TextBoxWidget*)pLocal5, &tLocal15);
                 }
             }
             void* pLocal16 = sub_0000000140366750(pLocal1, (void*)"XpProgress");
             if (pLocal16)
             {
-                sub_00000001415B8DB0((Object_1415B8DB0_1*)pLocal6, sub_0000000143F81CD0(pLocal16));
+                sub_00000001415B8DB0((Widget*)pLocal6, sub_0000000143F81CD0(pLocal16));
             }
             return;
         }
@@ -723,33 +714,33 @@ void sub_0000000143F80370(AdvancedStatsPanel* pThis)
             void* pLocal17 = sub_00000001406994F0(pLocal2, (void*)"CharacterName");
             if (pLocal17)
             {
-                void* pLocal18 = sub_00000001407447A0((Object_140533780*)pLocal17);
+                void* pLocal18 = sub_00000001407447A0((TextBoxWidget*)pLocal17);
                 if (pLocal18)
                 {
                     Object_143F80370_3 tLocal19;
                     ((sub_00000001403C03E0_Pair*)pLocal18)->Make(&tLocal19);
-                    sub_00000001415D8460((Object_140533780*)pLocal3, &tLocal19);
+                    sub_00000001415D8460((TextBoxWidget*)pLocal3, &tLocal19);
                 }
             }
             void* pLocal20 = sub_00000001406994F0(pLocal2, (void*)"HireTypeText");
             if (pLocal20)
             {
-                void* pLocal21 = sub_00000001407447A0((Object_140533780*)pLocal20);
+                void* pLocal21 = sub_00000001407447A0((TextBoxWidget*)pLocal20);
                 if (pLocal21)
                 {
                     Object_143F80370_4 tLocal22;
                     ((sub_00000001403C03E0_Pair*)pLocal21)->Make(&tLocal22);
-                    sub_00000001415D8460((Object_140533780*)pLocal4, &tLocal22);
+                    sub_00000001415D8460((TextBoxWidget*)pLocal4, &tLocal22);
                 }
             }
             void* pLocal23 = sub_0000000140366750(pLocal2, (void*)"XpProgress");
             if (pLocal23)
             {
-                sub_00000001415B8DB0((Object_1415B8DB0_1*)pLocal6, sub_0000000143F81CD0(pLocal23));
+                sub_00000001415B8DB0((Widget*)pLocal6, sub_0000000143F81CD0(pLocal23));
             }
             D2StringViewStrc tLocal24;
             sub_0000000140384160((Object_140384160*)(&tLocal24), g_00000001489CFEE2);
-            sub_00000001415D8460((Object_140533780*)pLocal5, &tLocal24);
+            sub_00000001415D8460((TextBoxWidget*)pLocal5, &tLocal24);
         }
     }
 }
@@ -812,7 +803,7 @@ void* sub_0000000143F81810(AdvancedStatsPanel* pThis, void* pArg2, void* pArg3)
     sub_00000001403857A0(&pThis->n1A8);
     sub_00000001403857A0(&pThis->n1C0);
     pThis->m_textPadding = 0;
-    return (Object_1415B5BF0*)pThis;
+    return pThis;
 }
 
 // 0x0000000143F81960

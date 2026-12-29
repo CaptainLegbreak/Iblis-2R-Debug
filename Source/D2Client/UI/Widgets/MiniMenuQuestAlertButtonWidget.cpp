@@ -8,7 +8,6 @@
 
 
 struct Maker_143F540B0;
-struct Object_143F56860;
 struct Temp_140335510;
 
 
@@ -16,19 +15,6 @@ struct Maker_143F540B0
 {
     Temp_140335510 Make();   // 0x0000000143F540B0
     // iblis: differs a constructor
-};
-struct Object_143F56860
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0xBC8];
-    unsigned char nBD0;                     // 0xBD0
-    char _unk0xBD1[0x27];
-    int nBF8;                               // 0xBF8
-    int nBFC;                               // 0xBFC
-    unsigned char nC00;                     // 0xC00
-    char _unk0xC01[0x3];
-    int nC04;                               // 0xC04
-    int nC08;                               // 0xC08
 };
 struct Temp_140335510
 {
@@ -51,7 +37,7 @@ void* sub_0000000143F56650(MiniMenuQuestAlertButtonWidget* pThis, void* pArg2)
 // 0x0000000143F56860
 void* sub_0000000143F56860(MiniMenuQuestAlertButtonWidget* pThis, void* pArg2, void* pArg3)
 {
-    sub_0000000143F552C0((Object_143F552C0*)pThis, pArg2, pArg3);
+    sub_0000000143F552C0(pThis, pArg2, pArg3);
     (void*&)pThis->pVTable = g_00000001489C8448;
     sub_0000000140339830(&pThis->m_tooltipAlert.pData);
     pThis->nBF8 = 2;
@@ -59,7 +45,7 @@ void* sub_0000000143F56860(MiniMenuQuestAlertButtonWidget* pThis, void* pArg2, v
     pThis->nC00 = 0;
     pThis->nC04 = 0;
     pThis->nC08 = 0;
-    return (Object_143F56860*)pThis;
+    return pThis;
 }
 
 // 0x0000000143F56990

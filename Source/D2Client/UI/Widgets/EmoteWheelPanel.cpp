@@ -11,16 +11,18 @@
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 
+struct EmoteWheelPanel_View                 // members of a widget here that its class does not name yet
+{
+    char _unk0x00[0x178];
+    void* pChild;                           // 0x178
+};
 struct Buffer;
 struct Object_140512E70_1;
-struct Object_140895440;
 struct Object_1408954B0_1;
 struct Object_140895620;
 struct Object_140895690;
 struct Object_1408957E0_1;
-struct Object_1408957E0_in95B70;
 struct Object_1408958B0_5;
-struct Object_140896410;
 struct Object_1415B0AE0;
 struct Object_1415B7850;
 struct Object_1415E7330;
@@ -30,11 +32,6 @@ struct Object_143F90E30;
 struct TypeField;
 
 
-struct Object_140895440
-{
-    char _unk0x00[0x168];
-    void* p168;                             // 0x168
-};
 struct Object_1408954B0_1
 {
     char _unk0x00[0x10];
@@ -75,22 +72,9 @@ struct Object_1408957E0_1
     virtual void Slot9(int);
     virtual void Slot10(int);
 };
-struct Object_1408957E0_in95B70
-{
-    char _unk0x00[0x170];
-    void* p170;                             // 0x170
-};
 struct Object_1408958B0_5
 {
     long long _unk0x00[1];
-};
-struct Object_140896410
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x160];
-    void* p168;                             // 0x168
-    void* p170;                             // 0x170
-    unsigned char n178;                     // 0x178
 };
 struct Object_1415B0AE0
 {
@@ -137,7 +121,7 @@ void* sub_0000000140895270()
 }
 
 // 0x0000000140895440
-bool sub_0000000140895440(Object_140895440* pArg1)
+bool sub_0000000140895440(EmoteWheelPanel* pArg1)
 {
     return pArg1->p168 && sub_000000014038FF10(pArg1->p168) && sub_000000014040F370(pArg1->p168);
 }
@@ -155,21 +139,21 @@ void sub_00000001408954B0(EmoteWheelPanel* pThis, Object_14069B370* pArg2)
             switch (pLocal2->n10)
             {
             case 0:
-                if (sub_0000000140895440((Object_140895440*)pThis))
+                if (sub_0000000140895440(pThis))
                 {
                     sub_0000000140895B70(pThis);
                     nLocal1 = 1;
                 }
                 break;
             case 23:
-                if (sub_0000000140895440((Object_140895440*)pThis))
+                if (sub_0000000140895440(pThis))
                 {
                     sub_00000001408957E0(pThis);
                     nLocal1 = 1;
                 }
                 break;
             case 4:
-                if (sub_0000000140895440((Object_140895440*)pThis))
+                if (sub_0000000140895440(pThis))
                 {
                     if (pLocal2->n19)
                         sub_00000001408957E0(pThis);
@@ -210,19 +194,19 @@ void sub_0000000140895620(EmoteWheelPanel* pThis, Object_140895620* pArg2)
 // 0x0000000140895690
 void sub_0000000140895690(EmoteWheelPanel* pThis)
 {
-    if ((*(Object_140895690 **)&((Object_140533780*)pThis)->a168) && !sub_0000000140895440((Object_140895440*)((Object_140533780*)pThis)))
+    if ((*(Object_140895690 **)&(pThis)->p168) && !sub_0000000140895440((pThis)))
     {
-        (*(Object_140895690 **)&((Object_140533780*)pThis)->a168)->Slot9(true);
-        (*(Object_140895690 **)&((Object_140533780*)pThis)->a168)->Slot10(true);
+        (*(Object_140895690 **)&(pThis)->p168)->Slot9(true);
+        (*(Object_140895690 **)&(pThis)->p168)->Slot10(true);
         sub_00000001404D6190(0, 1);
         sub_0000000140513110((Object_140513110*)sub_0000000140512880());
         sub_0000000140895FD0(pThis);
         sub_00000001408958B0(pThis);
-        Object_140533780* pLocal1 = ((Object_140533780*)FindTile_140496060((Widget*)((Object_140533780*)pThis), (char const*)"Arrow"));
-        if (pLocal1 && ((Object_140533780*)pThis)->n1D8 >= 0 && ((Object_140533780*)pThis)->n1D8 < 12)
+        ImageWidget* pLocal1 = ((ImageWidget*)FindTile_140496060((pThis), (char const*)"Arrow"));
+        if (pLocal1 && (pThis)->n1D8 >= 0 && (pThis)->n1D8 < 12)
         {
-            sub_00000001415B7850((Object_1415B7850*)pLocal1, ((Object_140533780*)pThis)->n1D8);
-            sub_00000001415B0AE0(pLocal1, &((void**)&((Object_140533780*)pThis)->pChild)[((Object_140533780*)pThis)->n1D8]);
+            sub_00000001415B7850((Object_1415B7850*)pLocal1, (pThis)->n1D8);
+            sub_00000001415B0AE0(pLocal1, &((void**)&((EmoteWheelPanel_View*)pThis)->pChild)[(pThis)->n1D8]);
         }
     }
 }
@@ -230,7 +214,7 @@ void sub_0000000140895690(EmoteWheelPanel* pThis)
 // 0x00000001408957E0
 void sub_00000001408957E0(EmoteWheelPanel* pThis)
 {
-    if ((Object_1408957E0_1*)pThis->p168 && sub_0000000140895440((Object_140895440*)pThis))
+    if ((Object_1408957E0_1*)pThis->p168 && sub_0000000140895440(pThis))
     {
         ((Object_1408957E0_1*)pThis->p168)->Slot9(0);
         ((Object_1408957E0_1*)pThis->p168)->Slot10(0);
@@ -243,7 +227,7 @@ void sub_00000001408957E0(EmoteWheelPanel* pThis)
 // 0x00000001408958B0
 void sub_00000001408958B0(EmoteWheelPanel* pThis)
 {
-    if (sub_0000000140895440((Object_140895440*)pThis))
+    if (sub_0000000140895440(pThis))
     {
         unsigned char nLocal1 = 0;
         void* pLocal2 = sub_0000000140512880();
@@ -310,9 +294,9 @@ void sub_00000001408958B0(EmoteWheelPanel* pThis)
 // 0x0000000140895B70
 void sub_0000000140895B70(EmoteWheelPanel* pThis)
 {
-    if (((Object_1408957E0_in95B70*)pThis)->p170)
+    if ((pThis)->p170)
     {
-        void* pLocal1 = c_str(sub_00000001408966D0(((Object_1408957E0_in95B70*)pThis)->p170));
+        void* pLocal1 = c_str(sub_00000001408966D0((pThis)->p170));
         if (!bcStrCmp(pLocal1, StrGetStringByKey(blz::string_view("EmoteHelp"))))
             MSG_SendWord(61, 26);
         else
@@ -403,6 +387,6 @@ void* sub_0000000140896410(EmoteWheelPanel* pThis, void* pArg2, void* pArg3)
     pThis->p168 = nullptr;
     pThis->p170 = nullptr;
     __stosb((unsigned char*)(&pThis->m_arrowPositions), 0, 96);
-    return (Object_140896410*)pThis;
+    return pThis;
 }
 

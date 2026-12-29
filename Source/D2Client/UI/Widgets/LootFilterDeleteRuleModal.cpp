@@ -12,7 +12,6 @@
 struct Buffer;
 struct Object_140384160_in3EFF0;
 struct Object_143F3EFF0_3;
-struct Object_143F3F5A0;
 struct sub_00000001403C03E0_Pair;
 
 
@@ -25,13 +24,6 @@ struct Object_140384160_in3EFF0
 struct Object_143F3EFF0_3
 {
     void* _unk0x00[2];
-};
-struct Object_143F3F5A0
-{
-    void* p00;                          // 0x00
-    char _unk0x08[0x2A8];
-    void* p2B0;                         // 0x2B0
-    void* p2B8;                         // 0x2B8
 };
 struct sub_00000001403C03E0_Pair
 {
@@ -66,7 +58,7 @@ void sub_0000000143F3EFF0(LootFilterDeleteRuleModal* pThis)
         void* pLocal8 = pThis->m_labelTextBox;
         Object_143F3EFF0_3 tLocal9;
         ((sub_00000001403C03E0_Pair*)(&tLocal5))->Make(&tLocal9);
-        sub_00000001415D8460((Object_140533780*)pLocal8, &tLocal9);
+        sub_00000001415D8460((TextBoxWidget*)pLocal8, &tLocal9);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal5));
     }
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal3));
@@ -95,7 +87,7 @@ void* Object_143F3F8D0(LootFilterDeleteRuleModal* pThis, void* pArg2, void* pArg
     (void*&)pThis->pVTable = g_00000001489C40D0;
     pThis->m_labelTextBox = 0;
     pThis->p2B8 = 0;
-    return (Object_143F3F5A0*)pThis;
+    return pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F3F3C0, 0x0000000143F3F810

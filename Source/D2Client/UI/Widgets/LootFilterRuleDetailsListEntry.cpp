@@ -63,7 +63,6 @@ struct Object_143FCC320;
 struct Object_143FCC4E0;
 struct Object_143FCC5B0;
 struct Object_143FCC5B0_1;
-struct Object_143FCC6D0;
 struct Object_143FCC6D0_2;
 struct Object_143FCC6D0_3;
 struct Object_143FCC7B0;
@@ -540,11 +539,6 @@ struct Object_143FCC5B0
     unsigned char n28;                      // 0x28
     char _unk0x29[0x1F];
     unsigned char n48;                      // 0x48
-};
-struct Object_143FCC6D0
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
 };
 struct alignas(8) Object_143FCC6D0_2
 {
@@ -1583,17 +1577,6 @@ unsigned short sub_0000000143FCCAD0(Object_143FCCAD0* pArg1)
 
 typedef void (*Fn_143FCCB90)(void*, void*);
 struct Object_143FCCB90_1;
-struct Object_143FCCB90_3;
-struct Object_143FCCB90_4;
-struct Object_143FCCB90_4
-{
-    void* _unk0x00[5];
-};
-struct Object_143FCCB90_3
-{
-    char _unk0x00[0x78];
-    Fn_143FCCB90 p78;                       // 0x78
-};
 struct Object_143FCCB90_1
 {
     unsigned char n00;                      // 0x00

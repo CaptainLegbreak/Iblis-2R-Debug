@@ -118,7 +118,7 @@ void sub_0000000143F56EE0(MiniMenuPanel* pThis)
         }
         void* pLocal4 = pThis->p1E8;
         int nLocal5 = nLocal3 - sub_0000000140847840(pThis->p1E8) / 2;
-        sub_00000001415B0BC0((Object_140533780*)pLocal4, nLocal5);
+        sub_00000001415B0BC0((Widget*)pLocal4, nLocal5);
     }
     Update_1415B02A0(pThis);
 }
@@ -176,15 +176,15 @@ static void sub_0000000143F571A0(Object_143F571A0_1* left, Object_143F571A0_2* r
 }
 
 // 0x0000000143F57970
-void* sub_0000000143F57970(Object_1415B5BF0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F57970(MiniMenuPanel* pArg1, void* pArg2, void* pArg3)
 {
-    sub_00000001415B5BF0((Panel*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489C8978;
-    sub_0000000140339830(&pArg1->n168);
-    sub_0000000140339830(&pArg1->n190);
-    sub_0000000140339830(&pArg1->n1B8);
-    pArg1->n1E0 = 130;
-    pArg1->n1E4 = 1;
+    sub_00000001415B5BF0(pArg1, pArg2, pArg3);
+    (*(void **)&pArg1->pVTable) = g_00000001489C8978;
+    sub_0000000140339830(&pArg1->m_buttonsFilename.pData);
+    sub_0000000140339830(&pArg1->m_singleplayerBackgroundFilename.pData);
+    sub_0000000140339830(&pArg1->m_multiplayerBackgroundFilename.pData);
+    pArg1->m_sidewaysOffset = 130;
+    pArg1->m_spacing = 1;
     pArg1->p1E8 = nullptr;
     sub_000000014041C410(&pArg1->n1F0);
     return pArg1;

@@ -40,7 +40,6 @@ struct Object_1406A6C80_1;
 struct Object_1406A7000_1;
 struct Object_1406A7000_2;
 struct Object_1406A7000_3;
-struct Object_1406A72F0;
 struct Object_1406A72F0_10;
 struct Object_1406A72F0_11;
 struct Object_1406A72F0_12;
@@ -357,11 +356,6 @@ struct Object_1406A7000_3
 {
     char _unk0x00[0x6];
     unsigned char n06;                      // 0x06
-};
-struct Object_1406A72F0
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
 };
 #pragma pack(push, 1)
 struct Object_1406A72F0_1

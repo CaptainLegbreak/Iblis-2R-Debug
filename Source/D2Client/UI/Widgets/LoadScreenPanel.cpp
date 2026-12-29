@@ -14,11 +14,9 @@ struct Object_140365630;
 struct Object_140365630_1;
 struct Object_1403658D0;
 struct Object_1403658D0_1;
-struct Object_140365D40;
 struct Object_140365E40;
 struct Object_140365E40_1;
 struct Object_1403669A0;
-struct Object_140366DC0;
 struct Object_140367000;
 struct Object_140367050;
 struct Object_1415B7850;
@@ -89,11 +87,6 @@ struct Object_1403658D0_1
     virtual void Slot9(bool);
     virtual void Slot10(bool);
 };
-struct Object_140365D40
-{
-    char _unk0x00[0x168];
-    Object_1415B7850* p168;                 // 0x168
-};
 struct Object_140365E40
 {
     char _unk0x00[0x110];
@@ -105,17 +98,6 @@ struct Object_140365E40_1
 struct Object_1403669A0
 {
     char _unk0x00[0xB8];
-};
-struct Object_140366DC0
-{
-    void* p00;                          // 0x00
-    char _unk0x08[0x160];
-    void* p168;                         // 0x168
-    void* p170;                         // 0x170
-    void* p178;                         // 0x178
-    unsigned char n180;                 // 0x180
-    char _unk0x181[0x27];
-    unsigned char n1A8;                 // 0x1A8
 };
 struct Object_140367000
 {
@@ -299,16 +281,16 @@ void sub_0000000140365B90(LoadScreenPanel* pThis, void* pArg2)
         sub_000000014158F900();
         return;
     }
-    OnMessage((Widget*)pThis, pArg2);
+    OnMessage(pThis, pArg2);
 }
 
 // 0x0000000140365D40
-void sub_0000000140365D40(Object_140365D40* pArg1, int nArg2)
+void sub_0000000140365D40(LoadScreenPanel* pArg1, int nArg2)
 {
-    if (pArg1->p168)
+    if ((*(Object_1415B7850 **)&pArg1->m_loadingScreenImage))
     {
-        int nLocal1 = sub_00000001415B69A0(sub_0000000140367480(pArg1->p168));
-        Object_1415B7850* pLocal2 = pArg1->p168;
+        int nLocal1 = sub_00000001415B69A0(sub_0000000140367480((*(Object_1415B7850 **)&pArg1->m_loadingScreenImage)));
+        Object_1415B7850* pLocal2 = (*(Object_1415B7850 **)&pArg1->m_loadingScreenImage);
         int nLocal3 = nLocal1 - 1;
         int nLocal4 = 0;
         int nLocal5 = *(int*)sub_0000000140352A80(&nArg2, &nLocal4, &nLocal3);
@@ -371,7 +353,7 @@ void* Object_1403673E0(LoadScreenPanel* pThis, void* pArg2, void* pArg3)
     pThis->p178 = 0;
     sub_0000000140339830(&pThis->m_englishFilename.pData);
     sub_0000000140339830(&pThis->m_nonEnglishFilename.pData);
-    return (Object_140366DC0*)pThis;
+    return pThis;
 }
 
 // 0x0000000140366F80

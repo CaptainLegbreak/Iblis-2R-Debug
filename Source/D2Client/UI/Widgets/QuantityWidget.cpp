@@ -232,7 +232,7 @@ void sub_0000000143F72D70(QuantityWidget* pThis)
             sub_00000001415B6B30((Object_1415B69A0*)pLocal8, (Object_1415B6B30_1*)(&tLocal5), (Object_1415B7510*)(&tLocal6), fLocal1);
         }
     }
-    Draw_1415B0380((Object_140533780*)pThis);
+    Draw_1415B0380(pThis);
 }
 
 // 0x0000000143F72F20
@@ -278,26 +278,26 @@ int sub_0000000143F73460(Object_143F73460* pArg1)
 }
 
 // 0x0000000143F73A80
-void* sub_0000000143F73A80(Object_1415B00B0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F73A80(QuantityWidget* pArg1, void* pArg2, void* pArg3)
 {
-    Base_14064A530((Widget*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489CDB70;
-    pArg1->n88 = 5;
-    pArg1->n8C = 50;
-    pArg1->n90 = 25;
-    pArg1->n94 = 10;
-    pArg1->n98 = 15;
-    pArg1->n9C = 10;
-    pArg1->nA0 = 5;
-    pArg1->nA4 = 5;
-    pArg1->nA8 = 4;
-    pArg1->nAC = 2;
-    pArg1->nB0 = 15;
-    pArg1->nB4 = 10;
-    pArg1->nB8 = 5;
-    pArg1->nBC = 5;
-    pArg1->nC0 = 4;
-    pArg1->nC4 = 2;
+    Base_14064A530(pArg1, pArg2, pArg3);
+    (*(void **)&pArg1->pVTable) = g_00000001489CDB70;
+    pArg1->m_spaceBetween = 5;
+    pArg1->m_amountsArrowsBolts.low = 50;
+    pArg1->m_amountsArrowsBolts.medium = 25;
+    pArg1->m_amountsArrowsBolts.high = 10;
+    pArg1->m_amountsJavelins.low = 15;
+    pArg1->m_amountsJavelins.medium = 10;
+    pArg1->m_amountsJavelins.high = 5;
+    pArg1->m_amountsPotions.low = 5;
+    pArg1->m_amountsPotions.medium = 4;
+    pArg1->m_amountsPotions.high = 2;
+    pArg1->m_amountsThrowingKnives.low = 15;
+    pArg1->m_amountsThrowingKnives.medium = 10;
+    pArg1->m_amountsThrowingKnives.high = 5;
+    pArg1->m_amountsThrowingAxes.low = 5;
+    pArg1->m_amountsThrowingAxes.medium = 4;
+    pArg1->m_amountsThrowingAxes.high = 2;
     void* pLocal1 = &pArg1->nC8;
     sub_00000001415B66B0(pLocal1, (void*)"PANEL/invwarn");
     sub_0000000143F73A50(&pArg1->nD8);

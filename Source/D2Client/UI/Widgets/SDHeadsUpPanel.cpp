@@ -14,7 +14,6 @@ struct Buffer;
 struct Object_1403576C0_1;
 struct Object_1403576C0_2;
 struct Object_1415B0AE0;
-struct Object_1415B16D0;
 struct Object_1415B5BF0;
 struct Object_143F4CC30_1;
 struct Object_143F4CC30_2;
@@ -132,7 +131,7 @@ void sub_0000000143F4CC30(SDHeadsUpPanel* pThis)
     unsigned char nLocal1 = pThis->n240;
     pThis->n240 = sub_00000001416CC840() == 1 ? 1 : 0;
     Object_143F4CC30_1 tLocal2;
-    GetRect((Object_140533780*)pThis, (D2RectStrc*)(&tLocal2));
+    GetRect(pThis, (D2RectStrc*)(&tLocal2));
     if (pThis->n240)
     {
         tLocal2.n08 = 800;
@@ -148,7 +147,7 @@ void sub_0000000143F4CC30(SDHeadsUpPanel* pThis)
     if (pThis->p258)
     {
         void* pLocal5 = pThis->p258;
-        sub_0000000143F4DC10((Object_140533780*)pLocal5, !pThis->n240 ? true : false);
+        sub_0000000143F4DC10((Widget*)pLocal5, !pThis->n240 ? true : false);
         void* pLocal6 = pThis->p258;
         void* pLocal7 = pThis->n240 ? (void*)(&pThis->n270) : (void*)(&pThis->m_statUpFloatingPos.x);
         ((Object_1415B0AE0*)pLocal6)->sub_00000001415B0AE0((void**)pLocal7);
@@ -156,7 +155,7 @@ void sub_0000000143F4CC30(SDHeadsUpPanel* pThis)
     if (pThis->p260)
     {
         void* pLocal8 = pThis->p260;
-        sub_0000000143F4DC10((Object_140533780*)pLocal8, !pThis->n240 ? true : false);
+        sub_0000000143F4DC10((Widget*)pLocal8, !pThis->n240 ? true : false);
         void* pLocal9 = pThis->p260;
         void* pLocal10 = pThis->n240 ? (void*)(&pThis->n278) : (void*)(&pThis->m_skillUpFloatingPos.x);
         ((Object_1415B0AE0*)pLocal9)->sub_00000001415B0AE0((void**)pLocal10);
@@ -183,28 +182,28 @@ void sub_0000000143F4CC30(SDHeadsUpPanel* pThis)
         ((Object_1415B0AE0*)pLocal18)->sub_00000001415B0AE0(&pLocal17);
     }
     tLocal2.n00 = -tLocal2.n08 / 2;
-    void* left = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"Left");
+    void* left = sub_00000001415B16D0(pThis, (void*)"Left");
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SDHeadsUpPanel.cpp"
     BC_ASSERT(left);
     Object_143F4CC30_2 tLocal20;
     tLocal20.n00 = 0;
     tLocal20.n04 = tLocal2.n0C - sub_00000001408DC000(left);
     ((Object_1415B0AE0*)left)->sub_00000001415B0AE0((void**)(&tLocal20));
-    void* middle = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"Middle");
+    void* middle = sub_00000001415B16D0(pThis, (void*)"Middle");
 #line 103 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SDHeadsUpPanel.cpp"
     BC_ASSERT(middle);
     Object_143F4CC30_3 tLocal22;
     tLocal22.n00 = (tLocal2.n08 - sub_0000000140847840(middle)) / 2;
     tLocal22.n04 = tLocal2.n0C - sub_00000001408DC000(middle);
     ((Object_1415B0AE0*)middle)->sub_00000001415B0AE0((void**)(&tLocal22));
-    void* right = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"Right");
+    void* right = sub_00000001415B16D0(pThis, (void*)"Right");
 #line 108 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SDHeadsUpPanel.cpp"
     BC_ASSERT(right);
     Object_143F4CC30_4 tLocal24;
     tLocal24.n00 = tLocal2.n08 - sub_0000000140847840(right);
     tLocal24.n04 = tLocal2.n0C - sub_00000001408DC000(right);
     ((Object_1415B0AE0*)right)->sub_00000001415B0AE0((void**)(&tLocal24));
-    sub_00000001415B0A30((Object_140533780*)pThis, &tLocal2);
+    sub_00000001415B0A30(pThis, &tLocal2);
 }
 
 // 0x0000000143F4D6A0
@@ -236,7 +235,7 @@ void* sub_0000000143F4D6A0(SDHeadsUpPanel* pThis, void* pArg2, void* pArg3)
     pThis->n274 = 0;
     pThis->n278 = 0;
     pThis->n27C = 0;
-    return (Object_1415B5BF0*)pThis;
+    return pThis;
 }
 
 // 0x0000000143F4D930

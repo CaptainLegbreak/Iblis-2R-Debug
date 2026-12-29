@@ -9,20 +9,12 @@
 
 
 struct Object_140356B90;
-struct Object_143F41400;
 
 
 struct Object_140356B90
 {
     char _unk0x00[0x120];
 };
-struct Object_143F41400
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x1D8];
-    int n1E0;                               // 0x1E0
-};
-
 extern char g_00000001489C4990[];   // 0x00000001489C4990
 
 
@@ -68,6 +60,6 @@ void* sub_0000000143F41400(GammaCalibrationPanel* pThis, void* pArg2, void* pArg
     sub_0000000143F40850(pThis, pArg2, pArg3);
     (void*&)pThis->pVTable = g_00000001489C4990;
     pThis->n1E0 = 0;
-    return (Object_143F41400*)pThis;
+    return pThis;
 }
 

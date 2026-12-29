@@ -14,7 +14,6 @@ struct Interface_143EC7320_1;
 struct Interface_143EC7320_2;
 struct Object_14033A3B0;
 struct Object_1419A8F70_1;
-struct Object_143EC6F10_3;
 struct Object_143EC7240;
 struct Object_143EC7240_1;
 struct Object_143EC7320_1;
@@ -80,11 +79,6 @@ struct Interface_143EC7320_2
     virtual void vf2();
     virtual void vf3();
     virtual void vf4(Temp);
-};
-struct Object_143EC6F10_3
-{
-    char _unk0x00[0x28];
-    void* p28;                          // 0x28
 };
    // eight bytes passed as an object
 struct Object_143EC7320_1

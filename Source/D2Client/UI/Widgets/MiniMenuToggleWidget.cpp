@@ -8,26 +8,9 @@
 
 struct Buffer;
 struct Object_140385240;
-struct Object_140699A10;
-struct Object_143F58100;
 struct S;
 
 
-struct Object_140699A10
-{
-    char _unk0x00[0xB88];
-    unsigned char nB88;                     // 0xB88
-    char _unk0xB89[0x27];
-    unsigned char nBB0;                     // 0xBB0
-};
-struct Object_143F58100
-{
-    void* p00;                          // 0x00
-    char _unk0x08[0xB80];
-    unsigned char nB88;                 // 0xB88
-    char _unk0xB89[0x27];
-    unsigned char nBB0;                 // 0xBB0
-};
 struct S
 {
     char base;                              // 0x00
@@ -68,7 +51,7 @@ void sub_0000000143F57F10(MiniMenuToggleWidget* pThis)
 {
     if (sub_00000001404032B0(20))
     {
-        sub_0000000140699A10((Object_140699A10*)pThis, &pThis->m_openedTooltip.pData);
+        sub_0000000140699A10(pThis, &pThis->m_openedTooltip.pData);
         void* pLocal1;
         Object_140385240* pLocal2 = (Object_140385240*)(&pLocal1);
         void* pLocal3 = sub_0000000140385240(pLocal2, g_00000001489C8D0E);
@@ -78,7 +61,7 @@ void sub_0000000143F57F10(MiniMenuToggleWidget* pThis)
         sub_00000001415DAFF0((D2UIWidgetStrc*)pThis, 2, 3, pLocal6, pLocal3);
         return;
     }
-    sub_0000000140699A10((Object_140699A10*)pThis, &pThis->m_closedTooltip.pData);
+    sub_0000000140699A10(pThis, &pThis->m_closedTooltip.pData);
     void* pLocal7;
     Object_140385240* pLocal8 = (Object_140385240*)(&pLocal7);
     void* pLocal9 = sub_0000000140385240(pLocal8, g_00000001489C8D0E);
@@ -95,7 +78,7 @@ void* Object_143F58360(MiniMenuToggleWidget* pThis, void* pArg2, void* pArg3)
     (void*&)pThis->pVTable = g_00000001489C8D68;
     sub_0000000140339830(&pThis->m_closedTooltip.pData);
     sub_0000000140339830(&pThis->m_openedTooltip.pData);
-    return (Object_143F58100*)pThis;
+    return pThis;
 }
 
 // 0x0000000143F581E0
@@ -103,7 +86,7 @@ void sub_0000000143F581E0(MiniMenuToggleWidget* pThis)
 {
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)&pThis->m_openedTooltip.pData);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)&pThis->m_closedTooltip.pData);
-    sub_0000000140743EA0((Object_1415E6640*)pThis);
+    sub_0000000140743EA0(pThis);
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F582A0

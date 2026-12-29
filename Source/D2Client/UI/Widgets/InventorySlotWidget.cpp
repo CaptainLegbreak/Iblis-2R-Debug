@@ -30,8 +30,6 @@ struct Object_1408C4750;
 struct Object_1408C52E0_3;
 struct Object_1408C55A0;
 struct Object_1408C55A0_1;
-struct Object_1408C61C0;
-struct Object_1408C65E0;
 struct Object_1415B6B30_1;
 struct Object_1415B7510;
 struct PropertyStore;
@@ -140,26 +138,6 @@ struct Object_1408C55A0_1
 {
     long long _unk0x00[5];
 };
-struct Object_1408C61C0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x5D0];
-    int n5D8;                               // 0x5D8
-    int n5DC;                               // 0x5DC
-    int n5E0;                               // 0x5E0
-    int n5E4;                               // 0x5E4
-    int n5E8;                               // 0x5E8
-    int n5EC;                               // 0x5EC
-    int n5F0;                               // 0x5F0
-    float f5F4;                             // 0x5F4
-    unsigned char n5F8;                     // 0x5F8
-    char _unk0x5F9[0x27];
-    int n620;                               // 0x620
-    char _unk0x624[0x4];
-    unsigned char n628;                     // 0x628
-    char _unk0x629[0xF];
-    unsigned char n638;                     // 0x638
-};
 struct SharedRef_1407E4300
 {
     ~SharedRef_1407E4300();   // 0x0000000140335510
@@ -199,7 +177,7 @@ extern char g_0000000145CAEEB0[];   // 0x0000000145CAEEB0
 // 0x00000001408C3A80
 void sub_00000001408C3A80(InventorySlotWidget* pThis)
 {
-    void* pLocal1 = sub_000000014088DBF0((Object_140533780*)pThis);
+    void* pLocal1 = sub_000000014088DBF0(pThis);
     if (!pLocal1)
     {
         return;
@@ -285,7 +263,7 @@ void sub_00000001408C3A80(InventorySlotWidget* pThis)
         }
         else
         {
-            if (pThis->m_isHireable && nLocal15 && sub_000000014054F2C0((UNIT*)sub_000000014088DBF0((Object_140533780*)pThis), (UNIT*)pLocal6))
+            if (pThis->m_isHireable && nLocal15 && sub_000000014054F2C0((UNIT*)sub_000000014088DBF0(pThis), (UNIT*)pLocal6))
             {
                 sub_00000001408C5540(pThis, 1);
             }
@@ -332,7 +310,7 @@ void* sub_00000001408C4010()
 // 0x00000001408C4500
 void* sub_00000001408C4500(InventorySlotWidget* pThis, void* pArg2)
 {
-    void* pLocal2 = sub_000000014088DBF0((Object_140533780*)pThis);
+    void* pLocal2 = sub_000000014088DBF0(pThis);
     void* pLocal1;
     if (pLocal2)
     {
@@ -351,7 +329,7 @@ void* sub_00000001408C4500(InventorySlotWidget* pThis, void* pArg2)
 void sub_00000001408C4580(InventorySlotWidget* pThis, void* pArg2)
 {
     unsigned char nLocal1 = 0;
-    void* pLocal2 = sub_000000014088DBF0((Object_140533780*)pThis);
+    void* pLocal2 = sub_000000014088DBF0(pThis);
     if (pLocal2 == UnitGetControl(UnitGetControlIndex()))
     {
         sub_000000014054D320(0, pThis->m_location, 0, -1, 255);
@@ -364,7 +342,7 @@ void sub_00000001408C4580(InventorySlotWidget* pThis, void* pArg2)
 void sub_00000001408C4600(InventorySlotWidget* pThis, void* pArg2, unsigned char nArg3)
 {
     unsigned char nLocal1 = 1;
-    void* pLocal2 = sub_000000014088DBF0((Object_140533780*)pThis);
+    void* pLocal2 = sub_000000014088DBF0(pThis);
     if (pLocal2 == UnitGetControl(UnitGetControlIndex()))
     {
         int nLocal3 = -1;
@@ -413,8 +391,8 @@ bool sub_00000001408C47D0(InventorySlotWidget* pThis, void* pArg2)
         unsigned char nLocal3 = 0;
         unsigned char nLocal4 = 0;
         sub_0000000140A42160(pLocal1, &nLocal3, &nLocal4);
-        if (sub_00000001408C65E0((Object_1408C65E0*)pThis))
-            return nLocal3 == sub_00000001408C65E0((Object_1408C65E0*)pThis) || nLocal4 == sub_00000001408C65E0((Object_1408C65E0*)pThis);
+        if (sub_00000001408C65E0(pThis))
+            return nLocal3 == sub_00000001408C65E0(pThis) || nLocal4 == sub_00000001408C65E0(pThis);
         else
             return false;
     }
@@ -447,7 +425,7 @@ void sub_00000001408C48B0(InventorySlotWidget* pThis, int nArg2)
 // 0x00000001408C49D0
 void sub_00000001408C49D0(InventorySlotWidget* pThis, void* pArg2)
 {
-    void* pLocal1 = sub_000000014088DBF0((Object_140533780*)pThis);
+    void* pLocal1 = sub_000000014088DBF0(pThis);
     void* pLocal2 = UnitGetInventoryEx((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventorySlotWidget.cpp", 282);
     void* pLocal3 = sub_0000000140A6C8B0(pLocal2, pThis->m_location);
     void* pLocal4 = GetItemInCursor();
@@ -687,7 +665,7 @@ void* sub_00000001408C55A0(InventorySlotWidget* pThis, void* pArg2, void* pArg3)
     Object_1408C55A0_1 tLocal3;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal3, g_0000000145CAE796, (unsigned long long)sub_0000000140335370(&nLocal4));
     void* pLocal5 = StrGetStringByKey(blz::string_view("newline"));
-    bool nLocal6 = sub_000000014088DBF0((Object_140533780*)pThis) == UnitGetControl(UnitGetControlIndex());
+    bool nLocal6 = sub_000000014088DBF0(pThis) == UnitGetControl(UnitGetControlIndex());
     if (sub_00000001404032B0(24))
     {
         if (sub_0000000140550CC0(pArg3))
@@ -761,7 +739,7 @@ void* sub_00000001408C61C0(InventorySlotWidget* pThis, void* pArg2, void* pArg3)
     pThis->m_backgroundFrame = 0;
     sub_000000014041C410(&pThis->n628);
     pThis->m_isHireable = 0;
-    return (Object_1408C61C0*)pThis;
+    return pThis;
 }
 
 // 0x00000001408C6360

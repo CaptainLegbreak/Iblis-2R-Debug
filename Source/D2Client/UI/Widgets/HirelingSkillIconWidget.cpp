@@ -29,7 +29,7 @@ extern char g_000000014ABD0140[];   // 0x000000014ABD0140
 
 
 // 0x0000000143F83560
-void sub_0000000143F83560(Object_140533780* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5)
+void sub_0000000143F83560(HirelingSkillIconWidget* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5)
 {
     int nLocal1 = -1;
     pArg1->n960 = nArg3;
@@ -47,22 +47,22 @@ void sub_0000000143F83560(Object_140533780* pArg1, UNIT* pArg2, int nArg3, int n
             Object_1415B7850* pLocal5 = (Object_1415B7850*)(&pArg1->n558);
             sub_00000001415B7850(pLocal5, nLocal1);
             Buffer tLocal6;
-            String_000000014005D040(&pArg1->n698, sub_0000000143F837A0((Object_140533780*)pArg1, &tLocal6, pArg2));
+            String_000000014005D040(&pArg1->n698, sub_0000000143F837A0(pArg1, &tLocal6, pArg2));
             ((void(*)(Buffer&))FreeBuffer)(tLocal6);
             if (pArg1->n968 < pArg1->n96C)
             {
-                Object_140533780* pLocal7 = (Object_140533780*)(&pArg1->n558);
-                ((void(*)(Object_140533780*, Object_140744860_Arg2))sub_0000000140744860)(pLocal7, *(Object_140744860_Arg2*)(&pArg1->n928));
+                AbstractImageWidget* pLocal7 = (AbstractImageWidget*)(&pArg1->n558);
+                ((void(*)(AbstractImageWidget*, Object_140744860_Arg2))sub_0000000140744860)(pLocal7, *(Object_140744860_Arg2*)(&pArg1->n928));
                 return;
             }
-            Object_140533780* pLocal8 = (Object_140533780*)(&pArg1->n558);
-            ((void(*)(Object_140533780*, Object_140744860_Arg2))sub_0000000140744860)(pLocal8, *(Object_140744860_Arg2*)(&pArg1->n918));
+            AbstractImageWidget* pLocal8 = (AbstractImageWidget*)(&pArg1->n558);
+            ((void(*)(AbstractImageWidget*, Object_140744860_Arg2))sub_0000000140744860)(pLocal8, *(Object_140744860_Arg2*)(&pArg1->n918));
         }
     }
 }
 
 // 0x0000000143F837A0
-void* sub_0000000143F837A0(Object_140533780* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F837A0(HirelingSkillIconWidget* pArg1, void* pArg2, void* pArg3)
 {
     *(Object_14040DFB0*)(&pArg1->n6C0) = *(Object_14040DFB0*)g_000000014ABD0140;
     if (pArg1->n968 < pArg1->n96C)
@@ -74,7 +74,7 @@ void* sub_0000000143F837A0(Object_140533780* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x0000000143F83860
-void* sub_0000000143F83860(Object_140533780* pArg1, Object_14040DFB0* pArg2)
+void* sub_0000000143F83860(HirelingSkillIconWidget* pArg1, Object_14040DFB0* pArg2)
 {
     *pArg2 = (*(Object_14040DFB0*)&pArg1->n6C0);
     return pArg2;

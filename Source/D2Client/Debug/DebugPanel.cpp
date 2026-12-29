@@ -134,7 +134,6 @@ struct Object_140660D60_18;
 struct Object_140661EC0;
 struct Object_140661EC0_1;
 struct Object_140662060_1;
-struct Object_140662490;
 struct Object_140662D30;
 struct Object_140662F20_3;
 struct Object_140662F20_6;
@@ -1260,11 +1259,6 @@ struct Object_140661EC0_1
 struct Object_140662060_1
 {
     unsigned short n00;                 // 0x00
-};
-struct Object_140662490
-{
-    char _unk0x00[0x9CF];
-    E8 n9CF;                            // 0x9CF
 };
 struct Object_140662D30
 {

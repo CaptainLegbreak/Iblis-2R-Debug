@@ -41,7 +41,6 @@ struct Object_1405F82F0_11;
 struct Object_1405F82F0_12;
 struct Object_1405F82F0_1;
 struct Object_1405F82F0_2;
-struct Object_1405F82F0_4;
 struct Object_1405F82F0_7;
 struct Object_1405F9360_1;
 struct Object_1405F9E90;
@@ -220,11 +219,6 @@ struct Object_1405F82F0_11
 struct Object_1405F82F0_2
 {
     long long _unk0x00[2];
-};
-struct Object_1405F82F0_4
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
 };
 struct Object_1405F82F0_7
 {

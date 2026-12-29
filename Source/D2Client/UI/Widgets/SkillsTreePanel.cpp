@@ -16,6 +16,11 @@
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
 
+struct SkillsTreePanel_View                 // members of a widget here that its class does not name yet
+{
+    char _unk0x00[0x534];
+    D2RectStrc t534;                        // 0x534
+};
 struct Buffer;
 struct D2ButtonWidgetStrc;
 struct D2UIManagerStrc;
@@ -47,18 +52,13 @@ struct Object_14069E350;
 struct Object_14069E520;
 struct Object_14069E570;
 struct Object_1406A3D90;
-struct Object_140741AD0;
 struct Object_140744820;
-struct Object_1408F6DB0;
 struct Object_1409D5AE0;
 struct Object_1415B0AE0;
-struct Object_1415B16D0;
-struct Object_1415B1AB0_1;
 struct Object_1415B5BF0;
 struct Object_1415B8980;
 struct Object_1415DAAE0;
 struct Object_1415EF2B0;
-struct Object_1416B72A0;
 struct Object_143F44670_2;
 struct Object_143F44A80;
 struct Object_143F44A80_4;
@@ -572,7 +572,7 @@ int sub_00000001404E7DE0(char (&)[32], const char*, ...);   // 0x00000001404E7DE
 
 static void sub_0000000143F4B2E0(void* pArg1, void* pArg2, D2PointStrc* pArg3, D2PointStrc* pArg4);
 static void* sub_0000000143F4B6D0(void* pArg1, void* pArg2, void* pArg3);
-static void sub_0000000143F4B7A0(void** pArg1, Object_14069E350* pArg2);
+static void sub_0000000143F4B7A0(void** pArg1, Widget* pArg2);
 Object_143F4B970* sub_0000000143F4B970(void* pOwner, void* pFirst, void* pSecond);
 
 extern "C" unsigned long long strlen(const char*);
@@ -585,15 +585,15 @@ void SkillsTreePanel_Draw(SkillsTreePanel* pThis)
     unsigned long long nLocal2 = strlen((const char*)c_str(&pThis->n8));
     void* pLocal3 = c_str(&pThis->n8);
     sub_000000014069E5D0((Object_140349500*)(&tLocal1), pLocal3, nLocal2);
-    Draw_1415B0380((Object_140533780*)pThis);
+    Draw_1415B0380(pThis);
     void* pLocal4 = sub_0000000143F45C90(pThis, g_000000014B844D1C);
     if (pLocal4)
     {
-        void* pLocal5 = sub_00000001415B16D0((Object_1415B16D0*)pLocal4, g_0000000149C90218);
+        void* pLocal5 = sub_00000001415B16D0((Widget*)pLocal4, g_0000000149C90218);
         if (pLocal5 && g_000000014B844D1C != 3)
         {
             unsigned int nLocal6 = 0;
-            for (; (void*)(unsigned long long)nLocal6 < sub_000000014069E350((Object_14069E350*)pLocal5); ++nLocal6)
+            for (; (void*)(unsigned long long)nLocal6 < sub_000000014069E350((Widget*)pLocal5); ++nLocal6)
             {
                 void* pLocal7 = sub_00000001406A2CB0(pLocal5, nLocal6);
                 if (sub_00000001415E72B0(pLocal7) || sub_00000001415E72F0((D2UIWidgetStrc*)pLocal7))
@@ -610,7 +610,7 @@ void SkillsTreePanel_Draw(SkillsTreePanel* pThis)
                     tLocal13.n138 = 0;
                     D2RectStrc tLocal14;
                     sub_000000014069E3F0(pLocal7, &tLocal14);
-                    if ((nLocal11 > 0 && !SkillsGetLevel((UNIT*)pLocal8, (Object_1409D5AE0*)pLocal10, 0, 0)) || !sub_00000001406A3D40((Object_140533780*)pLocal7))
+                    if ((nLocal11 > 0 && !SkillsGetLevel((UNIT*)pLocal8, (Object_1409D5AE0*)pLocal10, 0, 0)) || !sub_00000001406A3D40((ButtonWidget*)pLocal7))
                     {
                         D2StringStrc tLocal15;
                         String_000000014005D040(&tLocal12, sub_00000001408485D0(&tLocal15, pLocal8, nLocal9, nLocal11, 0));
@@ -830,7 +830,7 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
     void* pLocal4 = sub_0000000140366710(pThis, (void*)"Background");
     if (pLocal4)
     {
-        sub_00000001415B8980((Object_1415B8980*)pLocal4, &((Object_143F45D90_1(&)[8])pThis->m_skillBackgroundFile)[nLocal2]);
+        sub_00000001415B8980((ImageWidget*)pLocal4, &((Object_143F45D90_1(&)[8])pThis->m_skillBackgroundFile)[nLocal2]);
     }
     void* templateCounter = sub_000000014069D660(pThis, (void*)"CounterTemplate");
 #line 312 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillsTreePanel.cpp"
@@ -843,8 +843,8 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
     {
         void* pLocal7 = &((D2StringStrc(&)[8])pThis->m_textTab0)[nLocal2];
         ((sub_00000001403C03E0_Pair*)pLocal7)->Make(&tLocal8.n18);
-        sub_00000001415D8460((Object_140533780*)pLocal6, &tLocal8.n18);
-        if (sub_00000001415EF2B0((Object_1415EF2B0*)pLocal6))
+        sub_00000001415D8460((TextBoxWidget*)pLocal6, &tLocal8.n18);
+        if (sub_00000001415EF2B0((Widget*)pLocal6))
         {
             void* pLocal9 = sub_0000000143F45C90(pThis, 0);
             sub_000000014072C340(pLocal9, &((D2StringStrc(&)[8])pThis->m_textTab0)[nLocal2]);
@@ -855,8 +855,8 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
     {
         void* pLocal11 = &((D2StringStrc(&)[8])pThis->m_textTab1)[nLocal2];
         ((sub_00000001403C03E0_Pair*)pLocal11)->Make(&tLocal8.n28);
-        sub_00000001415D8460((Object_140533780*)pLocal10, &tLocal8.n28);
-        if (sub_00000001415EF2B0((Object_1415EF2B0*)pLocal10))
+        sub_00000001415D8460((TextBoxWidget*)pLocal10, &tLocal8.n28);
+        if (sub_00000001415EF2B0((Widget*)pLocal10))
         {
             void* pLocal12 = sub_0000000143F45C90(pThis, 1);
             sub_000000014072C340(pLocal12, &((D2StringStrc(&)[8])pThis->m_textTab1)[nLocal2]);
@@ -867,8 +867,8 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
     {
         void* pLocal14 = &((D2StringStrc(&)[8])pThis->m_textTab2)[nLocal2];
         ((sub_00000001403C03E0_Pair*)pLocal14)->Make(&tLocal8.n38);
-        sub_00000001415D8460((Object_140533780*)pLocal13, &tLocal8.n38);
-        if (sub_00000001415EF2B0((Object_1415EF2B0*)pLocal13))
+        sub_00000001415D8460((TextBoxWidget*)pLocal13, &tLocal8.n38);
+        if (sub_00000001415EF2B0((Widget*)pLocal13))
         {
             void* pLocal15 = sub_0000000143F45C90(pThis, 2);
             sub_000000014072C340(pLocal15, &((D2StringStrc(&)[8])pThis->m_textTab2)[nLocal2]);
@@ -879,7 +879,7 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
         sub_00000001415B6180(pThis);
     }
     unsigned char nLocal16;
-    ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal8.n2D8, sub_00000001406A3D90((Object_1406A3D90*)pThis) ? (void*)sub_0000000140699950(sub_00000001406A3D90((Object_1406A3D90*)pThis)) : (void*)g_00000001489C5AD9, (unsigned long long)sub_0000000140335370(&nLocal16));
+    ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal8.n2D8, sub_00000001406A3D90(pThis) ? (void*)sub_0000000140699950(sub_00000001406A3D90(pThis)) : (void*)g_00000001489C5AD9, (unsigned long long)sub_0000000140335370(&nLocal16));
     int nLocal17 = 0;
     for (; nLocal17 < 3; ++nLocal17)
     {
@@ -890,11 +890,11 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
             void* pLocal19 = ((void*(*)(void*))sub_0000000140367000)((void*)136);
             void* pLocal20 = pLocal19 ? Base_14064A530((Widget*)pLocal19, g_0000000149C90218, pLocal18) : 0;
             ((Interface_143F45D90_1*)pLocal20)->vf1();
-            sub_00000001415B1300((Object_140533780*)pLocal18, pLocal20);
+            sub_00000001415B1300((Widget*)pLocal18, pLocal20);
             void* pLocal21 = sub_0000000140366710(pLocal18, (void*)"Background");
             if (pLocal21)
             {
-                sub_00000001415B8980((Object_1415B8980*)pLocal21, &((Object_143F45D90_1(&)[8])pThis->m_skillBackgroundFile)[nLocal2]);
+                sub_00000001415B8980((ImageWidget*)pLocal21, &((Object_143F45D90_1(&)[8])pThis->m_skillBackgroundFile)[nLocal2]);
             }
             Object_143F45D90_14 tLocal22 = {};
             int nLocal23 = 0;
@@ -921,13 +921,13 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
                         pLocal31 = 0;
                     }
                     void* pLocal32 = pLocal31;
-                    sub_0000000140744820((Object_140744820*)pLocal32, &((Object_14073F240_1(&)[8])pThis->m_skillButtonFile)[nLocal2]);
+                    sub_0000000140744820((SkillSelectButtonWidget*)pLocal32, &((Object_14073F240_1(&)[8])pThis->m_skillButtonFile)[nLocal2]);
                     void* pLocal34;
                     void* pLocal33 = &pLocal34;
                     void* pLocal35 = sub_0000000140385240((Object_140385240*)pLocal33, g_00000001489C5ADE);
                     ((void(*)(D2UIWidgetStrc*, int, int, Object_140385240, void*))sub_00000001415DAFF0)((D2UIWidgetStrc*)pLocal32, pLocal25->iconcel, pLocal25->iconcel + 1, Object_140385240(g_00000001489C5ADE), pLocal35);
                     *(D2RectStrc*)(&tLocal8.n48) = *(D2RectStrc*)(&pThis->m_disabledButtonTint.r);
-                    sub_00000001408F6D80((Object_140533780*)pLocal32, (D2RectStrc*)(&tLocal8.n48));
+                    sub_00000001408F6D80((Widget*)pLocal32, (D2RectStrc*)(&tLocal8.n48));
                     Object_143F45D90_10 tLocal36;
                     *(Object_143ECE520*)(&tLocal8.n58) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal36, (void*)"UseSkillPoint", (void*)13);
                     Object_143F45D90_11 tLocal37;
@@ -937,7 +937,7 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
                     Object_143F45D90_12 tLocal38;
                     ((void*(*)(Object_140355A80*, Object_143ECE520*, Object_143ECE520*))sub_0000000140355A80)((Object_140355A80*)(&tLocal38), (Object_143ECE520*)(&tLocal8.n1F8), (Object_143ECE520*)(&tLocal8.n168));
                     sub_000000014040CB30((D2WidgetMessageStrc*)(&tLocal38), &nLocal24);
-                    sub_00000001406A3DF0((Object_140533780*)pLocal32, sub_00000001406A3090(&tLocal38));
+                    sub_00000001406A3DF0((ButtonWidget*)pLocal32, sub_00000001406A3090(&tLocal38));
                     Object_143F45D90_13 tLocal39;
                     tLocal39.n00 = ((int(&)[4])pThis->m_skillColumn)[nLocal27];
                     tLocal39.n04 = pThis->m_skillRow[nLocal28];
@@ -946,10 +946,10 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
                     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal8.n2B0, (void const*)"drop", (unsigned long long)sub_0000000140335370(&nLocal40));
                     sub_00000001415FD020((Object_1415FD020*)pLocal32, &tLocal8.n2B0);
                     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal8.n2B0));
-                    sub_00000001415E7760((Object_140533780*)pLocal32, &pThis->m_focusIndicatorFilename.pData);
-                    sub_0000000140FC3610((Object_140533780*)pLocal32, (D2PointStrc*)(&pThis->m_focusIndicatorOffset.x));
-                    sub_0000000143F4BA20((Object_140533780*)pLocal32, (D2RectStrc*)(&pThis->m_focusIndicatorPadding.left));
-                    sub_0000000143F4BA00((Object_140533780*)pLocal32, 1);
+                    sub_00000001415E7760((FocusableWidget*)pLocal32, &pThis->m_focusIndicatorFilename.pData);
+                    sub_0000000140FC3610((Widget*)pLocal32, (D2PointStrc*)(&pThis->m_focusIndicatorOffset.x));
+                    sub_0000000143F4BA20((FocusableWidget*)pLocal32, (D2RectStrc*)(&pThis->m_focusIndicatorPadding.left));
+                    sub_0000000143F4BA00((ButtonWidget*)pLocal32, 1);
                     ((Interface_143F45D90_2*)pLocal32)->vf1();
                     sub_0000000140727640(pLocal32, templateCounter, (void*)"Counter");
                     if (pThis->p8F8)
@@ -961,7 +961,7 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
                             sub_0000000140727640(pLocal32, pLocal42, (void*)"HotkeyText");
                         }
                     }
-                    sub_00000001415B1300((Object_140533780*)pLocal20, pLocal32);
+                    sub_00000001415B1300((Widget*)pLocal20, pLocal32);
                     ((long long*)(&tLocal22.a00[nLocal27]))[nLocal28] = (long long)pLocal32;
                     sub_0000000140356B90((Object_140356B90*)(&tLocal38));
                     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal8.n288));
@@ -983,7 +983,7 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
         if (pLocal45)
         {
             sub_00000001415D8E20(pLocal45);
-            if (sub_00000001415EF2B0((Object_1415EF2B0*)pLocal45))
+            if (sub_00000001415EF2B0((Widget*)pLocal45))
             {
                 sub_000000014072C340(pLocal44, sub_00000001415EF2D0(pLocal45));
             }
@@ -991,7 +991,7 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
         void* pLocal46 = sub_0000000140366710(pLocal44, (void*)"Background");
         if (pLocal46)
         {
-            sub_00000001415B8980((Object_1415B8980*)pLocal46, &((Object_143F45D90_1(&)[8])pThis->m_skillBackgroundFile)[nLocal2]);
+            sub_00000001415B8980((ImageWidget*)pLocal46, &((Object_143F45D90_1(&)[8])pThis->m_skillBackgroundFile)[nLocal2]);
         }
         int nLocal47 = UnitGetClassEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillsTreePanel.cpp", 435);
         void* pLocal48 = UISystem::GetPropertyStore();
@@ -1051,12 +1051,12 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
         void* pLocal77 = &((Object_143F4C0C0*)(s_t14B844E30))[3];
         int nLocal78 = 364;
         sub_0000000140593E60(pLocal77, &nLocal78);
-        void* pLocal79 = sub_00000001415B16D0((Object_1415B16D0*)pLocal44, (void*)"CommonSkillsContainer");
-        void* pLocal80 = sub_00000001415B16D0((Object_1415B16D0*)pLocal44, (void*)"ItemSkillsContainer");
+        void* pLocal79 = sub_00000001415B16D0((Widget*)pLocal44, (void*)"CommonSkillsContainer");
+        void* pLocal80 = sub_00000001415B16D0((Widget*)pLocal44, (void*)"ItemSkillsContainer");
         if (pThis->p8F8 && pLocal79 && pLocal80)
         {
-            DeleteChildren((Object_1415B1AB0_1*)pLocal79);
-            DeleteChildren((Object_1415B1AB0_1*)pLocal80);
+            DeleteChildren((Widget*)pLocal79);
+            DeleteChildren((Widget*)pLocal80);
             void* pLocal81 = pLocal79;
             Object_143F45D90_23 tLocal88 = {};
             int nLocal82 = 3;
@@ -1081,8 +1081,8 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
                 for (; sub_0000000143F49F10(&pLocal85, sub_0000000143F4C110(&tLocal84, &pLocal86)); sub_0000000143F4B280(&pLocal85))
                 {
                     void* pLocal87 = sub_0000000143F4B6D0(&tLocal88, pLocal81, pThis->p8F8);
-                    unsigned char nLocal89 = (unsigned char)sub_0000000140741450((Object_140533780*)pLocal87, ((Object_143F45D90_24*)sub_0000000143F4B200(&pLocal85))->p00, nLocal49);
-                    sub_0000000140740770((Object_140533780*)pLocal87, ((Object_143F45D90_24*)sub_0000000143F4B200(&pLocal85))->p00, nLocal89);
+                    unsigned char nLocal89 = (unsigned char)sub_0000000140741450((SkillSelectButtonWidget*)pLocal87, ((Object_143F45D90_24*)sub_0000000143F4B200(&pLocal85))->p00, nLocal49);
+                    sub_0000000140740770((SkillSelectButtonWidget*)pLocal87, ((Object_143F45D90_24*)sub_0000000143F4B200(&pLocal85))->p00, nLocal89);
                 }
                 void* pLocal90 = (Object_143F4C0C0*)(s_t14B844E30) + nLocal82;
                 void* pLocal91;
@@ -1090,7 +1090,7 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
                 for (; sub_0000000143F49F70(&pLocal91, sub_0000000143F4C150(pLocal90, &tLocal8)); sub_0000000143F4B2B0(&pLocal91))
                 {
                     void* pLocal92 = sub_0000000143F4B6D0(&tLocal88, pLocal81, pThis->p8F8);
-                    sub_0000000140741020((Object_140741AD0*)pLocal92, (*(int*)&((Object_1403D44C0*)sub_0000000143F4B240(&pLocal91))->p00));
+                    sub_0000000140741020((SkillSelectButtonWidget*)pLocal92, (*(int*)&((Object_1403D44C0*)sub_0000000143F4B240(&pLocal91))->p00));
                 }
                 sub_0000000143F4B080(&tLocal84);
             }
@@ -1120,10 +1120,10 @@ void sub_0000000143F473C0(SkillsTreePanel* pThis)
     int nLocal7 = 0;
     int nLocal8 = nLocal3 % 10 - 1;
     nLocal3 = ((Object_140578E70*)sub_0000000140352A80(bcMax(&nLocal8, &nLocal7), &nLocal6, &nLocal5))->n00;
-    void* pLocal9 = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"Cancel");
+    void* pLocal9 = sub_00000001415B16D0(pThis, (void*)"Cancel");
     if (pLocal9)
     {
-        sub_00000001415B0BC0((Object_140533780*)pLocal9, pThis->m_cancelPositionX[nLocal3]);
+        sub_00000001415B0BC0((Widget*)pLocal9, pThis->m_cancelPositionX[nLocal3]);
         ((Interface_143F473C0*)pLocal9)->vf1();
     }
     int nLocal10 = 0;
@@ -1132,13 +1132,13 @@ void sub_0000000143F473C0(SkillsTreePanel* pThis)
         void* pLocal11 = sub_0000000143F45C90(pThis, nLocal10);
         if (pLocal11)
         {
-            sub_00000001416B72A0((Object_1416B72A0*)pLocal11, nLocal10 == g_000000014B844D1C ? true : false);
+            sub_00000001416B72A0((Widget*)pLocal11, nLocal10 == g_000000014B844D1C ? true : false);
         }
         void* pLocal12 = sub_0000000143F45D10(pThis, nLocal10);
         if (pLocal12)
         {
             void* pLocal13 = nLocal10 == g_000000014B844D1C ? (void*)(&pThis->m_activeTabFontColor.r) : (void*)(&pThis->m_inactiveTabFontColor.r);
-            *(D2RectStrc*)(&((Object_14040DB70*)sub_000000014069E520((Object_14069E520*)pLocal12))->n08) = *(D2RectStrc*)pLocal13;
+            *(D2RectStrc*)(&((Object_14040DB70*)sub_000000014069E520((TextBoxWidget*)pLocal12))->n08) = *(D2RectStrc*)pLocal13;
         }
     }
     void* pLocal14 = sub_00000001406994F0(pThis, (void*)"SkillCounter");
@@ -1159,9 +1159,9 @@ void sub_0000000143F473C0(SkillsTreePanel* pThis)
             sub_00000001404109E0(&tLocal20, pLocal19, nLocal15);
             Object_143F473C0_6 tLocal21;
             ((sub_00000001403C03E0_Pair*)(&tLocal20))->Make(&tLocal21);
-            sub_00000001415D8460((Object_140533780*)pLocal14, &tLocal21);
+            sub_00000001415D8460((TextBoxWidget*)pLocal14, &tLocal21);
             Object_143F473C0_7 tLocal22;
-            tLocal22 = *(Object_143F473C0_7*)sub_000000014069E520((Object_14069E520*)pLocal14);
+            tLocal22 = *(Object_143F473C0_7*)sub_000000014069E520((TextBoxWidget*)pLocal14);
             if (nLocal15 > 0)
             {
                 *(D2RectStrc*)(&tLocal22.n08) = *(D2RectStrc*)(&pThis->m_skillChoicesRemainingActiveFontColor.r);
@@ -1170,7 +1170,7 @@ void sub_0000000143F473C0(SkillsTreePanel* pThis)
             {
                 *(D2RectStrc*)(&tLocal22.n08) = *(D2RectStrc*)(&pThis->m_skillChoicesRemainingInactiveFontColor.r);
             }
-            sub_000000014069E570((Object_14069E570*)pLocal14, (Object_14040DB70*)(&tLocal22));
+            sub_000000014069E570((TextBoxWidget*)pLocal14, (Object_14040DB70*)(&tLocal22));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal20));
         }
         else
@@ -1179,15 +1179,15 @@ void sub_0000000143F473C0(SkillsTreePanel* pThis)
             void* pLocal23 = sub_000000014376F6D0(&tLocal24, nLocal15);
             Object_143F473C0_10 tLocal25;
             ((sub_00000001403C03E0_Pair*)pLocal23)->Make(&tLocal25);
-            sub_00000001415D8460((Object_140533780*)pLocal14, &tLocal25);
+            sub_00000001415D8460((TextBoxWidget*)pLocal14, &tLocal25);
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal24));
             if (StatsGetState((UNIT*)pLocal1, 54) && nLocal15 > 0)
             {
-                *(D2RectStrc*)(&((Object_14040DB70*)sub_000000014069E520((Object_14069E520*)pLocal14))->n08) = *(D2RectStrc*)(&pThis->m_lockedColor.r);
+                *(D2RectStrc*)(&((Object_14040DB70*)sub_000000014069E520((TextBoxWidget*)pLocal14))->n08) = *(D2RectStrc*)(&pThis->m_lockedColor.r);
             }
             else
             {
-                *(D2RectStrc*)(&((Object_14040DB70*)sub_000000014069E520((Object_14069E520*)pLocal14))->n08) = *(D2RectStrc*)(&pThis->n8E8);
+                *(D2RectStrc*)(&((Object_14040DB70*)sub_000000014069E520((TextBoxWidget*)pLocal14))->n08) = *(D2RectStrc*)(&pThis->n8E8);
             }
         }
     }
@@ -1210,17 +1210,17 @@ void sub_0000000143F473C0(SkillsTreePanel* pThis)
         {
             void* pLocal28;
             sub_0000000143F4A900(&pLocal28, pThis);
-            sub_0000000143F4B7A0(&pLocal28, (Object_14069E350*)sub_00000001415B16D0((Object_1415B16D0*)pLocal27, (void*)"CommonSkillsContainer"));
-            sub_0000000143F4B7A0(&pLocal28, (Object_14069E350*)sub_00000001415B16D0((Object_1415B16D0*)pLocal27, (void*)"ItemSkillsContainer"));
+            sub_0000000143F4B7A0(&pLocal28, (Widget*)sub_00000001415B16D0((Widget*)pLocal27, (void*)"CommonSkillsContainer"));
+            sub_0000000143F4B7A0(&pLocal28, (Widget*)sub_00000001415B16D0((Widget*)pLocal27, (void*)"ItemSkillsContainer"));
         }
         else
         {
-            void* pLocal29 = sub_00000001415B16D0((Object_1415B16D0*)pLocal27, g_0000000149C90218);
+            void* pLocal29 = sub_00000001415B16D0((Widget*)pLocal27, g_0000000149C90218);
             if (pLocal29)
             {
                 unsigned char nLocal30 = UnitGetGameVersion((UNIT const*)pLocal1);
                 unsigned int nLocal31 = 0;
-                for (; (void*)(unsigned long long)nLocal31 < sub_000000014069E350((Object_14069E350*)pLocal29); ++nLocal31)
+                for (; (void*)(unsigned long long)nLocal31 < sub_000000014069E350((Widget*)pLocal29); ++nLocal31)
                 {
                     void* pLocal32 = sub_00000001406A2CB0(pLocal29, nLocal31);
                     int nLocal33 = ((Object_143F44670_2*)sub_00000001404C5B80(sub_00000001416C6200(pLocal32)))->n00;
@@ -1229,15 +1229,15 @@ void sub_0000000143F473C0(SkillsTreePanel* pThis)
                     int nLocal36 = sub_00000001409D8980(pLocal1, nLocal33, 0);
                     if (sub_00000001415E72B0(pLocal32) || sub_00000001415E72F0((D2UIWidgetStrc*)pLocal32))
                     {
-                        sub_00000001408F6DB0((Object_1408F6DB0*)pLocal32, *(D2RectStrc*)(&pThis->m_hoverButtonTint.r));
-                        ((void(*)(Object_140533780*, D2RectStrc))sub_00000001408F6D80)((Object_140533780*)pLocal32, *(D2RectStrc*)(&pThis->m_hoverButtonTint.r));
+                        sub_00000001408F6DB0((Widget*)pLocal32, *(D2RectStrc*)(&pThis->m_hoverButtonTint.r));
+                        ((void(*)(Widget*, D2RectStrc))sub_00000001408F6D80)((Widget*)pLocal32, *(D2RectStrc*)(&pThis->m_hoverButtonTint.r));
                     }
                     else
                     {
                         if (nLocal15 > 0 && !nLocal35 && nLocal36)
                         {
-                            sub_00000001408F6DB0((Object_1408F6DB0*)pLocal32, *(D2RectStrc*)(&pThis->m_grantedButtonTint.r));
-                            ((void(*)(Object_140533780*, D2RectStrc))sub_00000001408F6D80)((Object_140533780*)pLocal32, *(D2RectStrc*)(&pThis->m_grantedButtonTint.r));
+                            sub_00000001408F6DB0((Widget*)pLocal32, *(D2RectStrc*)(&pThis->m_grantedButtonTint.r));
+                            ((void(*)(Widget*, D2RectStrc))sub_00000001408F6D80)((Widget*)pLocal32, *(D2RectStrc*)(&pThis->m_grantedButtonTint.r));
                         }
                         else
                         {
@@ -1246,8 +1246,8 @@ void sub_0000000143F473C0(SkillsTreePanel* pThis)
                             tLocal37.f04 = 1.0f;
                             tLocal37.f08 = 1.0f;
                             tLocal37.f0C = 1.0f;
-                            sub_00000001408F6DB0((Object_1408F6DB0*)pLocal32, *(D2RectStrc*)(&tLocal37));
-                            ((void(*)(Object_140533780*, D2RectStrc))sub_00000001408F6D80)((Object_140533780*)pLocal32, *(D2RectStrc*)(&pThis->m_disabledButtonTint.r));
+                            sub_00000001408F6DB0((Widget*)pLocal32, *(D2RectStrc*)(&tLocal37));
+                            ((void(*)(Widget*, D2RectStrc))sub_00000001408F6D80)((Widget*)pLocal32, *(D2RectStrc*)(&pThis->m_disabledButtonTint.r));
                         }
                     }
                     D2SkillsTxt* pLocal38 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal30, nLocal33);
@@ -1261,15 +1261,15 @@ void sub_0000000143F473C0(SkillsTreePanel* pThis)
                         }
                         if (nLocal39)
                         {
-                            sub_00000001415DAAE0((Object_1415DAAE0*)pLocal32);
+                            sub_00000001415DAAE0((Widget*)pLocal32);
                         }
                     }
                     else
                     {
-                        sub_00000001415DAAE0((Object_1415DAAE0*)pLocal32);
+                        sub_00000001415DAAE0((Widget*)pLocal32);
                         if (nLocal34 > 0)
                         {
-                            sub_00000001415DAC90((Object_140533780*)pLocal32);
+                            sub_00000001415DAC90((Widget*)pLocal32);
                         }
                     }
                     void* pLocal40 = sub_00000001406994F0(pLocal32, (void*)"Counter");
@@ -1277,17 +1277,17 @@ void sub_0000000143F473C0(SkillsTreePanel* pThis)
                     sub_00000001404E7DE0(*(char(*)[0x20])aLocal41, "%d", nLocal34);
                     D2StringViewStrc tLocal42;
                     sub_0000000140384160((Object_140384160*)(&tLocal42), !nLocal34 && !nLocal35 ? (void*)g_00000001489C5ADD : (void*)aLocal41);
-                    sub_00000001415D8460((Object_140533780*)pLocal40, &tLocal42);
-                    *(D2RectStrc*)(&((Object_14040DB70*)sub_000000014069E520((Object_14069E520*)pLocal40))->n08) = *(D2RectStrc*)(&pThis->n8D8);
+                    sub_00000001415D8460((TextBoxWidget*)pLocal40, &tLocal42);
+                    *(D2RectStrc*)(&((Object_14040DB70*)sub_000000014069E520((TextBoxWidget*)pLocal40))->n08) = *(D2RectStrc*)(&pThis->n8D8);
                     if (nLocal36 > 0)
                     {
-                        *(D2RectStrc*)(&((Object_14040DB70*)sub_000000014069E520((Object_14069E520*)pLocal40))->n08) = *(D2RectStrc*)(&pThis->m_grantedColor.r);
+                        *(D2RectStrc*)(&((Object_14040DB70*)sub_000000014069E520((TextBoxWidget*)pLocal40))->n08) = *(D2RectStrc*)(&pThis->m_grantedColor.r);
                     }
                     else
                     {
                         if (nLocal36 < 0)
                         {
-                            *(D2RectStrc*)(&((Object_14040DB70*)sub_000000014069E520((Object_14069E520*)pLocal40))->n08) = *(D2RectStrc*)(&pThis->m_lockedColor.r);
+                            *(D2RectStrc*)(&((Object_14040DB70*)sub_000000014069E520((TextBoxWidget*)pLocal40))->n08) = *(D2RectStrc*)(&pThis->m_lockedColor.r);
                         }
                     }
                     D2SkillStrc* pLocal43 = (D2SkillStrc*)SKILLS_GetHighestLevelSkillFromUnitAndId(pLocal1, nLocal33, 0);
@@ -1415,7 +1415,7 @@ bool sub_0000000143F48640(SkillsTreePanel* pThis, int* pArg2, int* pArg3, bool* 
     if (!pLocal1 || pLocal2 && sub_000000014038FF10(pLocal2))
         return false;
     bool bLocal3 = false;
-    Object_140533780* pLocal4 = (Object_140533780*)sub_000000014052AF90(pLocal1);
+    SkillSelectButtonWidget* pLocal4 = (SkillSelectButtonWidget*)sub_000000014052AF90(pLocal1);
     if (pLocal4)
     {
         if (sub_0000000140741610(sub_0000000140533780(pLocal4)))
@@ -1425,7 +1425,7 @@ bool sub_0000000143F48640(SkillsTreePanel* pThis, int* pArg2, int* pArg3, bool* 
             if (pArg3)
                 *pArg3 = sub_0000000143F4B9E0(pLocal4);
             if (pArg4)
-                *pArg4 = sub_0000000140741450((Object_140533780*)pLocal4, nullptr, 0);
+                *pArg4 = sub_0000000140741450(pLocal4, nullptr, 0);
             bLocal3 = true;
         }
     }
@@ -1500,65 +1500,65 @@ void sub_0000000143F48B60(void* pArg1, void* pArg2, unsigned char nArg3, int nAr
             void* pLocal3 = sub_000000014051EA30(&tLocal4, nLocal1, 1);
             Object_143F48B60_1 tLocal5;
             ((sub_00000001403C03E0_Pair*)pLocal3)->Make(&tLocal5);
-            sub_00000001415D8460((Object_140533780*)pLocal2, &tLocal5);
+            sub_00000001415D8460((TextBoxWidget*)pLocal2, &tLocal5);
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal4));
         }
     }
 }
 
 // 0x0000000143F4AA70
-void* sub_0000000143F4AA70(Object_1415B5BF0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F4AA70(SkillsTreePanel* pArg1, void* pArg2, void* pArg3)
 {
-    sub_00000001415B5BF0((Panel*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489C6730;
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n190, 40, 8, (void(*)(void*))(void*)sub_0000000140339830);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n2D0, 40, 8, (void(*)(void*))(void*)sub_0000000140339830);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n410, 40, 8, (void(*)(void*))(void*)sub_0000000140339830);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n550, 40, 8, (void(*)(void*))(void*)sub_0000000140339830);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n690, 40, 8, (void(*)(void*))(void*)sub_0000000140339830);
-    pArg1->n7D0 = 255;
-    pArg1->n7D4 = 0;
-    pArg1->n7D8 = 0;
-    pArg1->n7DC = 255;
-    pArg1->n7E0 = 0;
-    pArg1->n7E4 = 0;
-    pArg1->n7E8 = 255;
-    pArg1->n7EC = 255;
-    pArg1->f7F0 = 0.5f;
-    pArg1->f7F4 = 0.5f;
-    pArg1->f7F8 = 0.5f;
-    pArg1->f7FC = 1.0f;
-    pArg1->f800 = 0.4f;
-    pArg1->f804 = 0.4f;
-    pArg1->f808 = 1.0f;
-    pArg1->f80C = 1.0f;
-    pArg1->f810 = 0.4f;
-    pArg1->f814 = 0.4f;
-    pArg1->f818 = 1.0f;
-    pArg1->f81C = 1.0f;
-    pArg1->n820 = 255;
-    pArg1->n824 = 255;
-    pArg1->n828 = 255;
-    pArg1->n82C = 255;
-    pArg1->n830 = 255;
-    pArg1->n834 = 255;
-    pArg1->n838 = 255;
-    pArg1->n83C = 255;
-    pArg1->n840 = 255;
-    pArg1->n844 = 255;
-    pArg1->n848 = 255;
-    pArg1->n84C = 255;
-    pArg1->n850 = 255;
-    pArg1->n854 = 255;
-    pArg1->n858 = 255;
-    pArg1->n85C = 255;
-    __stosb((unsigned char*)(&pArg1->n860), 0, 12);
-    __stosb((unsigned char*)(&pArg1->n86C), 0, 32);
-    __stosb((unsigned char*)(&pArg1->n88C), 0, 8);
-    sub_0000000140339830(&pArg1->n898);
-    __stosb((unsigned char*)(&pArg1->n8C0), 0, 8);
-    __stosb((unsigned char*)(&pArg1->n8C8), 0, 16);
-    sub_000000014040D6D0((D2RectStrc*)(&pArg1->n8C8));
+    sub_00000001415B5BF0(pArg1, pArg2, pArg3);
+    (*(void **)&pArg1->pVTable) = g_00000001489C6730;
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&((Object_1415B5BF0*)pArg1)->n190, 40, 8, (void(*)(void*))(void*)sub_0000000140339830);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&((Object_1415B5BF0*)pArg1)->n2D0, 40, 8, (void(*)(void*))(void*)sub_0000000140339830);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&((Object_1415B5BF0*)pArg1)->n410, 40, 8, (void(*)(void*))(void*)sub_0000000140339830);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&((Object_1415B5BF0*)pArg1)->n550, 40, 8, (void(*)(void*))(void*)sub_0000000140339830);
+    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&((Object_1415B5BF0*)pArg1)->n690, 40, 8, (void(*)(void*))(void*)sub_0000000140339830);
+    pArg1->m_lockedColor.r = 255;
+    pArg1->m_lockedColor.g = 0;
+    pArg1->m_lockedColor.b = 0;
+    pArg1->m_lockedColor.a = 255;
+    pArg1->m_grantedColor.r = 0;
+    pArg1->m_grantedColor.g = 0;
+    pArg1->m_grantedColor.b = 255;
+    pArg1->m_grantedColor.a = 255;
+    pArg1->m_disabledButtonTint.r = 0.5f;
+    pArg1->m_disabledButtonTint.g = 0.5f;
+    pArg1->m_disabledButtonTint.b = 0.5f;
+    pArg1->m_disabledButtonTint.a = 1.0f;
+    pArg1->m_hoverButtonTint.r = 0.4f;
+    pArg1->m_hoverButtonTint.g = 0.4f;
+    pArg1->m_hoverButtonTint.b = 1.0f;
+    pArg1->m_hoverButtonTint.a = 1.0f;
+    pArg1->m_grantedButtonTint.r = 0.4f;
+    pArg1->m_grantedButtonTint.g = 0.4f;
+    pArg1->m_grantedButtonTint.b = 1.0f;
+    pArg1->m_grantedButtonTint.a = 1.0f;
+    pArg1->m_activeTabFontColor.r = 255;
+    pArg1->m_activeTabFontColor.g = 255;
+    pArg1->m_activeTabFontColor.b = 255;
+    pArg1->m_activeTabFontColor.a = 255;
+    pArg1->m_inactiveTabFontColor.r = 255;
+    pArg1->m_inactiveTabFontColor.g = 255;
+    pArg1->m_inactiveTabFontColor.b = 255;
+    pArg1->m_inactiveTabFontColor.a = 255;
+    pArg1->m_skillChoicesRemainingActiveFontColor.r = 255;
+    pArg1->m_skillChoicesRemainingActiveFontColor.g = 255;
+    pArg1->m_skillChoicesRemainingActiveFontColor.b = 255;
+    pArg1->m_skillChoicesRemainingActiveFontColor.a = 255;
+    pArg1->m_skillChoicesRemainingInactiveFontColor.r = 255;
+    pArg1->m_skillChoicesRemainingInactiveFontColor.g = 255;
+    pArg1->m_skillChoicesRemainingInactiveFontColor.b = 255;
+    pArg1->m_skillChoicesRemainingInactiveFontColor.a = 255;
+    __stosb((unsigned char*)(&pArg1->m_cancelPositionX), 0, 12);
+    __stosb((unsigned char*)(&pArg1->m_cancelPositionCode), 0, 32);
+    __stosb((unsigned char*)(&pArg1->m_skillButtonPadding.x), 0, 8);
+    sub_0000000140339830(&pArg1->m_focusIndicatorFilename.pData);
+    __stosb((unsigned char*)(&pArg1->m_focusIndicatorOffset.x), 0, 8);
+    __stosb((unsigned char*)(&pArg1->m_focusIndicatorPadding.left), 0, 16);
+    sub_000000014040D6D0((D2RectStrc*)(&pArg1->m_focusIndicatorPadding.left));
     pArg1->n8D8 = 255;
     pArg1->n8DC = 255;
     pArg1->n8E0 = 255;
@@ -1588,12 +1588,12 @@ float sub_0000000143F4B0A0(SkillsTreePanel* pThis)
 // 0x0000000143F4B2E0
 static void sub_0000000143F4B2E0(void* pArg1, void* pArg2, D2PointStrc* pArg3, D2PointStrc* pArg4)
 {
-    int nLocal1 = (int)(long long)sub_000000014069E350((Object_14069E350*)pArg2);
+    int nLocal1 = (int)(long long)sub_000000014069E350((Widget*)pArg2);
     if (nLocal1 > 0)
     {
         Object_143F4B2E0 tLocal2;
         tLocal2.p00 = sub_00000001403576C0((Object_1403576C0_1*)pArg3, (Object_1403576C0_2*)pArg4);
-        GetRect((Object_140533780*)pArg2, (D2RectStrc*)(&tLocal2.n30));
+        GetRect((Widget*)pArg2, (D2RectStrc*)(&tLocal2.n30));
         int nLocal3 = 0;
         int nLocal4 = pArg3->nX;
         while (nLocal4 + *(int*)((char*)&tLocal2 + 0) < tLocal2.n38)
@@ -1642,19 +1642,19 @@ static void* sub_0000000143F4B6D0(void* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x0000000143F4B7A0
-static void sub_0000000143F4B7A0(void** pArg1, Object_14069E350* pArg2)
+static void sub_0000000143F4B7A0(void** pArg1, Widget* pArg2)
 {
     if (pArg2)
     {
         for (unsigned int nLocal1 = 0; (unsigned long long)nLocal1 < (unsigned long long)sub_000000014069E350(pArg2); ++nLocal1)
         {
-            Object_140533780* pLocal2 = (Object_140533780*)sub_0000000143F4A110(pArg2, nLocal1);
+            SkillSelectButtonWidget* pLocal2 = (SkillSelectButtonWidget*)sub_0000000143F4A110(pArg2, nLocal1);
             if (pLocal2)
             {
                 void* pLocal3 = *pArg1;
                 int nLocal4 = sub_0000000143F4B9E0(pLocal2);
                 int nLocal5 = sub_0000000140533780(pLocal2);
-                bool bLocal6 = sub_0000000140741450((Object_140533780*)pLocal2, nullptr, 0);
+                bool bLocal6 = sub_0000000140741450(pLocal2, nullptr, 0);
                 sub_0000000143F48B60(pLocal3, pLocal2, bLocal6, nLocal5, nLocal4);
             }
         }
@@ -1668,15 +1668,15 @@ Object_143F4B970* sub_0000000143F4B970(void* pOwner, void* pFirst, void* pSecond
 }
 
 // 0x0000000143F4BA00
-void sub_0000000143F4BA00(Object_140533780* pArg1, unsigned char nArg2)
+void sub_0000000143F4BA00(ButtonWidget* pArg1, unsigned char nArg2)
 {
-    pArg1->n67D = nArg2;
+    (*(unsigned char*)&pArg1->m_controllerRequireHold) = nArg2;
 }
 
 // 0x0000000143F4BA20
-void sub_0000000143F4BA20(Object_140533780* pArg1, D2RectStrc* pArg2)
+void sub_0000000143F4BA20(FocusableWidget* pArg1, D2RectStrc* pArg2)
 {
-    pArg1->t534 = *pArg2;
+    ((SkillsTreePanel_View*)pArg1)->t534 = *pArg2;
 }
 
 // 0x0000000143F4C0C0

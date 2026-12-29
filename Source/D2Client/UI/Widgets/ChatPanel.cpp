@@ -15,13 +15,11 @@ struct Object_140356B90;
 struct Object_14038FF10;
 struct Object_14055F7C0;
 struct Object_14069E330;
-struct Object_14069E570;
 struct Object_1408F26B0_5;
 struct Object_1408F2EB0;
 struct Object_1408F38A0_2;
 struct Object_1408F3A80_4;
 struct Object_1408F3A80_5;
-struct Object_1408F4480;
 struct Object_1408F4840;
 struct Object_1408F4840_1;
 struct Object_1408F4AD0;
@@ -66,16 +64,6 @@ struct Object_1408F2EB0
 struct Object_1408F38A0_2
 {
     void* _unk0x00[2];
-};
-struct Object_1408F4480
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x160];
-    int n168;                               // 0x168
-    char _unk0x16C[0x4];
-    void* p170;                             // 0x170
-    void* p178;                             // 0x178
-    int n180;                               // 0x180
 };
 struct Object_1408F4840
 {
@@ -217,9 +205,9 @@ void sub_00000001408F29B0(ChatPanel* pThis)
         tLocal2.n04 = sub_00000001408F4A50(pLocal3, nLocal4);
         Object_1408F4AD0* pLocal5 = (*(Object_1408F4AD0**)&pThis->m_inputTextbox);
         sub_0000000141603AA0((Object_141603AA0*)pLocal5, &tLocal2);
-        if ((*(Object_14069E570**)&pThis->p178))
+        if ((*(TextBoxWidget**)&pThis->p178))
         {
-            Object_14069E570* pLocal6 = (*(Object_14069E570**)&pThis->p178);
+            TextBoxWidget* pLocal6 = (*(TextBoxWidget**)&pThis->p178);
             sub_000000014069E570(pLocal6, (Object_14040DB70*)(&tLocal2));
         }
         Object_140356B90 tLocal7;
@@ -251,9 +239,9 @@ void sub_00000001408F2BF0(ChatPanel* pThis)
 }
 
 // 0x00000001408F2D70
-void sub_00000001408F2D70(Object_140533780* pArg1, void* pArg2, void* pArg3)
+void sub_00000001408F2D70(ChatPanel* pArg1, void* pArg2, void* pArg3)
 {
-    void* pLocal1 = pArg1->p170;
+    void* pLocal1 = pArg1->m_inputTextbox;
     sub_0000000141603BB0(pLocal1, pArg2, pArg3);
 }
 
@@ -304,13 +292,6 @@ struct Object_1408F30D0
 {
     char _unk0x00[0x10];
     unsigned char n10;                  // 0x10
-};
-struct Object_1408F30D0_1
-{
-    char _unk0x00[0x168];
-    int m_currentStoredMessageIndex;                           // 0x168
-    char _unk0x16C[0x4];
-    void* p170;                         // 0x170
 };
 struct Object_1408F30D0_2
 {
@@ -371,7 +352,7 @@ void* sub_000000014040CB30(D2WidgetMessageStrc*, void*);   // 0x000000014040CB30
 void* sub_000000014055F7C0(Object_14055F7C0*);   // 0x000000014055F7C0
 void* SOUNDINST_PlaySound(int, UNIT*, int, int, unsigned char);   // 0x0000000140601530
 void sub_00000001408F2EB0(void*, void*, void*);   // 0x00000001408F2EB0
-void sub_00000001408F3A80(Object_1408F3A80_6*, void*);   // 0x00000001408F3A80
+void sub_00000001408F3A80(ChatPanel*, void*);   // 0x00000001408F3A80
 void* sub_00000001408F4520(Object_1408F4520*, Object_1408F4520_1*);   // 0x00000001408F4520
 void sub_00000001408F4630(Object_1408F4520*);   // 0x00000001408F4630
 namespace UISystem { 
@@ -385,17 +366,17 @@ bool operator==(const Class_1403BD260&, const char*);   // 0x00000001403BD260
 void * substr(void *,void *,void *,void *);   // 0x000000014039A230
 // iblis: differs its types are the ones of the function below
 // 0x00000001408F30D0
-void sub_00000001408F30D0(Object_1408F30D0_1* pArg1, Object_14069B370* pArg2)
+void sub_00000001408F30D0(ChatPanel* pArg1, Object_14069B370* pArg2)
 {
     unsigned char nLocal1 = 0;
     unsigned char nLocal2 = 0;
     Object_1408F30D0_2* pLocal3 = (Object_1408F30D0_2*)(&((Object_1408F30D0*)sub_0000000140699530(pArg2))->n10);
-    void* pLocal4 = sub_00000001408F4370(pArg1->p170);
+    void* pLocal4 = sub_00000001408F4370(pArg1->m_inputTextbox);
     if (pLocal4)
     {
         if (pLocal3->n00 == 13)
         {
-            sub_0000000141618FE0((Object_141618FE0*)pLocal4);
+            sub_0000000141618FE0((AutocompleteInputTextBoxWidget*)pLocal4);
             sub_0000000141618E90((Widget*)pLocal4, 0);
         }
         nLocal2 = (unsigned char)sub_0000000141618E50(pLocal4);
@@ -417,14 +398,14 @@ void sub_00000001408F30D0(Object_1408F30D0_1* pArg1, Object_14069B370* pArg2)
             if (sub_00000001408F4C60(pLocal5) > (void*)0)
             {
 #line 232 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChatPanel.cpp"
-                BC_ASSERT_TEXT(pArg1->m_currentStoredMessageIndex >= 0 && (void*)(long long)pArg1->m_currentStoredMessageIndex < sub_00000001408F4C60(pLocal5), "m_currentStoredMessageIndex >= 0 && m_currentStoredMessageIndex < recentlySentMessages.size()", "Recently sent message index out of range");
-                sub_00000001408F3A80((Object_1408F3A80_6*)pArg1, ((Object_1408F46A0*)pLocal5)->sub_00000001408F46A0((long long)pArg1->m_currentStoredMessageIndex));
-                sub_00000001408F4B10((Object_141603B20*)pArg1->p170);
-                sub_0000000141603B20((Object_141603B20*)pArg1->p170);
-                --pArg1->m_currentStoredMessageIndex;
-                if (pArg1->m_currentStoredMessageIndex < 0)
+                BC_ASSERT_TEXT(pArg1->n168 >= 0 && (void*)(long long)pArg1->n168 < sub_00000001408F4C60(pLocal5), "m_currentStoredMessageIndex >= 0 && m_currentStoredMessageIndex < recentlySentMessages.size()", "Recently sent message index out of range");
+                sub_00000001408F3A80(pArg1, ((Object_1408F46A0*)pLocal5)->sub_00000001408F46A0((long long)pArg1->n168));
+                sub_00000001408F4B10((Object_141603B20*)pArg1->m_inputTextbox);
+                sub_0000000141603B20((Object_141603B20*)pArg1->m_inputTextbox);
+                --pArg1->n168;
+                if (pArg1->n168 < 0)
                 {
-                    pArg1->m_currentStoredMessageIndex = (int)(long long)((char*)sub_00000001408F4C60(pLocal5) - 1);
+                    pArg1->n168 = (int)(long long)((char*)sub_00000001408F4C60(pLocal5) - 1);
                 }
             }
             nLocal1 = 1;
@@ -434,16 +415,16 @@ void sub_00000001408F30D0(Object_1408F30D0_1* pArg1, Object_14069B370* pArg2)
         {
             if (sub_00000001408F4C60(pLocal5) > (void*)0)
             {
-                ++pArg1->m_currentStoredMessageIndex;
-                if ((void*)(long long)pArg1->m_currentStoredMessageIndex >= sub_00000001408F4C60(pLocal5))
+                ++pArg1->n168;
+                if ((void*)(long long)pArg1->n168 >= sub_00000001408F4C60(pLocal5))
                 {
-                    pArg1->m_currentStoredMessageIndex = 0;
+                    pArg1->n168 = 0;
                 }
 #line 258 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChatPanel.cpp"
-                BC_ASSERT_TEXT(pArg1->m_currentStoredMessageIndex >= 0 && (void*)(long long)pArg1->m_currentStoredMessageIndex < sub_00000001408F4C60(pLocal5), "m_currentStoredMessageIndex >= 0 && m_currentStoredMessageIndex < recentlySentMessages.size()", "Recently sent message index out of range");
-                sub_00000001408F3A80((Object_1408F3A80_6*)pArg1, ((Object_1408F46A0*)pLocal5)->sub_00000001408F46A0((long long)pArg1->m_currentStoredMessageIndex));
-                sub_00000001408F4B10((Object_141603B20*)pArg1->p170);
-                sub_0000000141603B20((Object_141603B20*)pArg1->p170);
+                BC_ASSERT_TEXT(pArg1->n168 >= 0 && (void*)(long long)pArg1->n168 < sub_00000001408F4C60(pLocal5), "m_currentStoredMessageIndex >= 0 && m_currentStoredMessageIndex < recentlySentMessages.size()", "Recently sent message index out of range");
+                sub_00000001408F3A80(pArg1, ((Object_1408F46A0*)pLocal5)->sub_00000001408F46A0((long long)pArg1->n168));
+                sub_00000001408F4B10((Object_141603B20*)pArg1->m_inputTextbox);
+                sub_0000000141603B20((Object_141603B20*)pArg1->m_inputTextbox);
             }
             nLocal1 = 1;
             break;
@@ -453,7 +434,7 @@ void sub_00000001408F30D0(Object_1408F30D0_1* pArg1, Object_14069B370* pArg2)
                 Object_1408F30D0_6 tLocal7;
             tLocal7 = *(Object_1408F30D0_6*)sub_0000000140699530(pArg2);
                 Object_1408F30D0_8 tLocal8;
-            D2Value1414FAA90Strc(&tLocal8, sub_00000001408F4AF0(pArg1->p170));
+            D2Value1414FAA90Strc(&tLocal8, sub_00000001408F4AF0(pArg1->m_inputTextbox));
             unsigned char nLocal9 = (unsigned char)(*(const Class_1403BD260*)substr((Object_14039A230*)(&tLocal8), &tLocal8.n88, 0, (void*)5) == "spam ");
             FreeBuffer(*(Buffer*)(&tLocal8.n88));
             if (nLocal9)
@@ -466,11 +447,11 @@ void sub_00000001408F30D0(Object_1408F30D0_1* pArg1, Object_14069B370* pArg2)
                 sub_0000000140356B90((Object_140356B90*)(&tLocal12));
                 FreeBuffer(*(Buffer*)(&tLocal8.n60));
             }
-            if (sub_00000001408F4C40(&((Object_1408F4520_1*)sub_0000000141603D60((Object_141603B20*)pArg1->p170))->n04) && sub_0000000143C63550((int*)sub_000000014055F7C0((Object_14055F7C0*)sub_00000001415BA5F0())))
+            if (sub_00000001408F4C40(&((Object_1408F4520_1*)sub_0000000141603D60((Object_141603B20*)pArg1->m_inputTextbox))->n04) && sub_0000000143C63550((int*)sub_000000014055F7C0((Object_14055F7C0*)sub_00000001415BA5F0())))
             {
                     Object_1408F30D0_11 tLocal13;
                 sub_00000001403BE870(&tLocal13, &tLocal8);
-                sub_00000001408F4520((Object_1408F4520*)(&tLocal8.n28), (Object_1408F4520_1*)sub_0000000141603D60((Object_141603B20*)pArg1->p170));
+                sub_00000001408F4520((Object_1408F4520*)(&tLocal8.n28), (Object_1408F4520_1*)sub_0000000141603D60((Object_141603B20*)pArg1->m_inputTextbox));
                 void* pLocal14 = c_str(&tLocal8.n38);
                 int nLocal15 = ((Object_1408F30D0_12*)sub_00000001408F4C80(&tLocal8.n2C))->n00;
                 void* pLocal16 = g_0000000145C83470;
@@ -492,9 +473,9 @@ void sub_00000001408F30D0(Object_1408F30D0_1* pArg1, Object_14069B370* pArg2)
         }
         case 9:
         {
-            if (pArg1->p170)
+            if (pArg1->m_inputTextbox)
             {
-                void* pLocal17 = sub_00000001408F4370(pArg1->p170);
+                void* pLocal17 = sub_00000001408F4370(pArg1->m_inputTextbox);
                 if (pLocal17 && !sub_0000000141618E50(pLocal17))
                 {
                     void* pLocal18 = sub_00000001415BA5F0();
@@ -510,7 +491,7 @@ void sub_00000001408F30D0(Object_1408F30D0_1* pArg1, Object_14069B370* pArg2)
         ((void(*)())sub_000000014158F900)();
         return;
     }
-    OnMessage((Widget*)pArg1, pArg2);
+    OnMessage(pArg1, pArg2);
 }
 
 // 0x00000001408F38A0
@@ -524,20 +505,20 @@ void sub_00000001408F38A0(ChatPanel* pThis)
         void* pLocal3 = sub_0000000140583050(sub_00000001415BBFC0((Object_14055F7C0*)pLocal2, &tLocal4), (void*)" ");
         Object_1408F38A0_2 tLocal5;
         ((sub_00000001403C03E0_Pair*)pLocal3)->Make(&tLocal5);
-        sub_00000001415D8460((Object_140533780*)pLocal1, &tLocal5);
+        sub_00000001415D8460((TextBoxWidget*)pLocal1, &tLocal5);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal4));
         void* pLocal6 = pThis->p178;
         Object_1408F38A0_3 tLocal7;
-        sub_00000001415D84B0((Object_140533780*)pLocal6, &tLocal7);
+        sub_00000001415D84B0((TextBoxWidget*)pLocal6, &tLocal7);
         void* pLocal8 = pThis->p178;
         int nLocal9 = (int)((float)tLocal7.n08 / sub_000000014069E380((Object_14069E330*)pThis));
-        sub_00000001415B0C80((Object_140533780*)pLocal8, nLocal9);
+        sub_00000001415B0C80((Widget*)pLocal8, nLocal9);
         void* pLocal10 = pThis->m_inputTextbox;
         int nLocal11 = sub_00000001406BBDB0(pThis->p178) + sub_0000000140847840(pThis->p178);
-        sub_00000001415B0BC0((Object_140533780*)pLocal10, nLocal11);
+        sub_00000001415B0BC0((Widget*)pLocal10, nLocal11);
         void* pLocal12 = pThis->m_inputTextbox;
         int nLocal13 = pThis->n180 - sub_0000000140847840(pThis->p178);
-        sub_00000001415B0C80((Object_140533780*)pLocal12, nLocal13);
+        sub_00000001415B0C80((Widget*)pLocal12, nLocal13);
     }
 }
 
@@ -568,7 +549,7 @@ void sub_00000001408F3A80(ChatPanel* pThis, void* pArg2)
         sub_0000000140867C90(&tGroup11.tLocal11.n04, &nLocal8);
         D2Value1414FAA90Strc(&tGroup11.tLocal12, aLocal10);
         void* pLocal13 = pThis->m_inputTextbox;
-        sub_0000000141603D20((Object_140533780*)pLocal13, &tGroup11.tLocal11);
+        sub_0000000141603D20((InputTextBoxWidget*)pLocal13, &tGroup11.tLocal11);
         void* pLocal14 = pThis->m_inputTextbox;
         char aLocal16[40];
         void* pLocal15 = ((void*(*)(void*, void*, void*, void*))substr)(pArg2, aLocal16, 0, pLocal1);
@@ -602,7 +583,7 @@ void* sub_00000001408F4480(ChatPanel* pThis, void* pArg2, void* pArg3)
     pThis->m_inputTextbox = nullptr;
     pThis->p178 = nullptr;
     pThis->n180 = 0;
-    return (Object_1408F4480*)pThis;
+    return pThis;
 }
 
 // 0x00000001408F4520

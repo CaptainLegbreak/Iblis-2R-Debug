@@ -17,7 +17,6 @@ struct Object_140FC36C0;
 struct Object_1415DAAE0;
 struct Object_143F38800;
 struct Object_143F3D070_3;
-struct Object_143F3D920;
 struct Tagged14005F1C0;
 struct sub_00000001403C03E0_Pair;
 struct sub_0000000149E89E30_Static;
@@ -32,15 +31,6 @@ struct Object_140384160_in3D070
 struct Object_143F3D070_3
 {
     void* _unk0x00[2];
-};
-struct Object_143F3D920
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x2A8];
-    void* p2B0;                             // 0x2B0
-    void* p2B8;                             // 0x2B8
-    void* p2C0;                             // 0x2C0
-    void* p2C8;                             // 0x2C8
 };
 struct sub_00000001403C03E0_Pair
 {
@@ -79,7 +69,7 @@ void sub_0000000143F3D070(LootFilterRenameRuleModal* pThis)
         void* pLocal8 = pThis->p2B0;
         Object_143F3D070_3 tLocal9;
         ((sub_00000001403C03E0_Pair*)(&tLocal5))->Make(&tLocal9);
-        sub_00000001415D8460((Object_140533780*)pLocal8, &tLocal9);
+        sub_00000001415D8460((TextBoxWidget*)pLocal8, &tLocal9);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal5));
     }
     if (pThis->m_ruleNameTextBox)
@@ -91,7 +81,7 @@ void sub_0000000143F3D070(LootFilterRenameRuleModal* pThis)
         void* pLocal12 = pThis->m_ruleNameTextBox;
         Object_143F2D300_1 tLocal13;
         sub_0000000143F2F740(&tLocal13, (void*)sub_0000000140C55640);
-        sub_0000000140FC36C0((Object_140FC36C0*)pLocal12, &tLocal13);
+        sub_0000000140FC36C0((Widget*)pLocal12, &tLocal13);
         DestroyHeld((Tagged14005F1C0*)(&tLocal13));
     }
     sub_0000000143F3D5D0(pThis);
@@ -132,7 +122,7 @@ void sub_0000000143F3D4B0(LootFilterRenameRuleModal* pThis)
 #line 86 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRenameRuleModal.cpp"
         BC_VERIFY_TEXT(pThis->m_parent, "m_parent"))
     {
-        sub_0000000143F16120((Object_143F16120*)(pThis->m_parent));
+        sub_0000000143F16120((LootFilterProfilePanel*)(pThis->m_parent));
         sub_0000000143F38C30(pThis);
     }
 }
@@ -151,10 +141,10 @@ void sub_0000000143F3D5D0(LootFilterRenameRuleModal* pThis)
     }
     else
     {
-        sub_00000001415DAAE0((Object_1415DAAE0*)pThis->p2C0);
+        sub_00000001415DAAE0((Widget*)pThis->p2C0);
         void* pLocal4 = pThis->p2C0;
         void* pLocal5 = sub_0000000143C7D7D0(&tLocal3);
-        sub_000000014072C2D0((Object_14072C2D0*)pLocal4, pLocal5);
+        sub_000000014072C2D0((Widget*)pLocal4, pLocal5);
     }
     ((sub_0000000149E89E30_Static*)(&tLocal3))->sub_0000000149E89E30_Static::~sub_0000000149E89E30_Static();
 }
@@ -177,6 +167,6 @@ void* sub_0000000143F3D920(LootFilterRenameRuleModal* pThis, void* pArg2, void* 
     pThis->m_ruleNameTextBox = nullptr;
     pThis->p2C0 = nullptr;
     pThis->p2C8 = nullptr;
-    return (Object_143F3D920*)pThis;
+    return pThis;
 }
 

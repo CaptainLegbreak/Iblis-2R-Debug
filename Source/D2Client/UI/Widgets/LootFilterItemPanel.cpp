@@ -14,7 +14,6 @@ struct Object_143F26740_1;
 struct Object_143F26AF0_1;
 struct Object_143F26AF0_2;
 struct Object_143F26C20_2;
-struct Object_143F270B0;
 
 
 struct Interface_143F26AA0
@@ -114,18 +113,6 @@ struct Object_143F26C20_2
     char _unk0x00[0x10];
     int n10;                                // 0x10
 };
-struct Object_143F270B0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x85];
-    unsigned char n8D;                      // 0x8D
-    char _unk0x8E[0xDA];
-    void* p168;                             // 0x168
-    void* p170;                             // 0x170
-    void* p178;                             // 0x178
-    unsigned char n180;                     // 0x180
-};
-
 extern char g_00000001489C04F0[];   // 0x00000001489C04F0
 
 
@@ -176,12 +163,12 @@ void sub_0000000143F267B0(LootFilterItemPanel* pThis, void* pArg2)
 }
 
 // 0x0000000143F269B0
-void sub_0000000143F269B0(Object_140533780* pThis)
+void sub_0000000143F269B0(LootFilterItemPanel* pThis)
 {
     sub_00000001415B5F80(reinterpret_cast<D2UIWidgetStrc*>(pThis));   // the widget base
-    if (pThis->pChild)
+    if (pThis->p178)
     {
-        sub_0000000143F22330(pThis->pChild);
+        sub_0000000143F22330(pThis->p178);
     }
 }
 
@@ -277,7 +264,7 @@ void* sub_0000000143F270B0(LootFilterItemPanel* pThis, void* pArg2, void* pArg3)
     pThis->p178 = nullptr;
     pThis->n180 = 1;
     pThis->n8D = 1;
-    return (Object_143F270B0*)pThis;
+    return pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F26560

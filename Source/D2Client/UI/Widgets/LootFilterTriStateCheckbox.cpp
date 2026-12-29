@@ -11,7 +11,6 @@
 struct Frame_143F1EA40_1;
 struct Object_140356B90;
 struct Object_143F1EA40_8;
-struct Object_143F1EF00;
 struct Object_143F1EF70;
 
 
@@ -39,12 +38,6 @@ struct Frame_143F1EA40_1
     Object_140365B90 tLocal5;
     Object_140365B90 tLocal8;
     D2WidgetMessageStrc tLocal12;
-};
-struct Object_143F1EF00
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0xCC8];
-    short nCD0;                             // 0xCD0
 };
 struct Object_143F1EF70
 {
@@ -76,7 +69,7 @@ void sub_0000000143F1EA40(LootFilterTriStateCheckbox* pThis)
     tFrame1.tLocal10 = tFrame1.tLocal9;
     *(Object_143ECE520*)(&tFrame1.tLocal11) = tFrame1.tLocal7;
     *(Object_143ECE520*)(&tFrame1.tLocal11.n90) = tFrame1.tLocal10;
-    sub_00000001406A3DF0((Object_140533780*)pThis, sub_0000000143F1ED40(&tFrame1.tLocal12, &tFrame1.tLocal11.n90, &tFrame1.tLocal11, tFrame1.pLocal3));
+    sub_00000001406A3DF0(pThis, sub_0000000143F1ED40(&tFrame1.tLocal12, &tFrame1.tLocal11.n90, &tFrame1.tLocal11, tFrame1.pLocal3));
     sub_0000000140356B90((Object_140356B90*)(&tFrame1.tLocal12));
     if (sub_0000000140699710(&pThis->m_onClickMessage) && sub_0000000140699710(&*(unsigned char*)((char*)pThis + 0x5E0)))
     {
@@ -96,7 +89,7 @@ void* sub_0000000143F1EF00(LootFilterTriStateCheckbox* pThis, void* pArg2, void*
     sub_00000001416AE100(pThis, pArg2, pArg3);
     (void*&)pThis->pVTable = g_00000001489BEF08;
     pThis->nCD0 = 0;
-    return (Object_143F1EF00*)pThis;
+    return pThis;
 }
 
 // 0x0000000143F1EF70

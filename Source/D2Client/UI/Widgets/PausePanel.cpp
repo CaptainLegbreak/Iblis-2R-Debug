@@ -15,7 +15,6 @@ struct Object_140355A80;
 struct Object_140356B90;
 struct Object_143F12BC0;
 struct Object_143F12BC0_1;
-struct Object_143F13230;
 struct Reported;
 struct TypeField;
 
@@ -34,15 +33,6 @@ struct Object_143F12BC0_1
     Object_143F12BC0_1() = default;
     Object_143F12BC0_1(int, int, int);
     long long _unk0x00[17];
-};
-struct Object_143F13230
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x198];
-    unsigned char n1A0;                     // 0x1A0
-    char _unk0x1A1[0x7];
-    void* p1A8;                             // 0x1A8
-    void* p1B0;                             // 0x1B0
 };
 struct Reported
 {
@@ -155,7 +145,7 @@ void* sub_0000000143F13230(PausePanel* pThis, void* pArg2, void* pArg3)
     __stosb((unsigned char*)(&pThis->m_onlineLogoWidgetPosition.x), 0, 8);
     pThis->p1A8 = nullptr;
     pThis->p1B0 = nullptr;
-    return (Object_143F13230*)pThis;
+    return pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F13400

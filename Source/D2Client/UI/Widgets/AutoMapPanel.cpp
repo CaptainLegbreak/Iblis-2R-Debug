@@ -254,7 +254,7 @@ void AutoMapPanel_Draw(AutoMapPanel* pThis)
         float aLocal13[] = { sub_000000014069E380((Object_14069E330*)pThis) * pThis->m_tileScale, pThis->m_maxOpacity, pThis->m_highOpacity, pThis->m_lowOpacity, pThis->m_minOpacity, fLocal5 };
         sub_0000000140411890(&tLocal11, &tLocal12, aLocal13);
     }
-    Draw_1415B0380((Object_140533780*)pThis);
+    Draw_1415B0380(pThis);
     sub_000000014033AAB0(&tLocal1);
 }
 
@@ -315,24 +315,24 @@ void sub_0000000143F75A00(AutoMapPanel* pThis, unsigned char nArg2)
 }
 
 // 0x0000000143F76280
-void* sub_0000000143F76280(Object_14072BEB0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F76280(AutoMapPanel* pArg1, void* pArg2, void* pArg3)
 {
-    sub_00000001415B5BF0((Panel*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489CE3B8;
-    VectorConstructorIterator((long long)(&pArg1->n168), 0x510, 4, (void(*)(void*))StringSets_140C3E810::StringSets_140C3E810);
-    pArg1->f15A8 = 1.0f;
-    pArg1->f15AC = 1.0f;
-    pArg1->f15B0 = 0.0f;
-    pArg1->f15B4 = 0.5f;
-    pArg1->f15B8 = 0.375f;
-    pArg1->f15BC = 0.25f;
-    pArg1->f15C0 = 0.125f;
-    __stosb((unsigned char*)(&pArg1->n15C4), 0, 8);
-    __stosb((unsigned char*)(&pArg1->n15CC), 0, 8);
-    pArg1->n15D4 = 6;
-    pArg1->n15D8 = 10;
-    pArg1->f15DC = 0.0f;
-    pArg1->n15E0 = 0;
+    sub_00000001415B5BF0(pArg1, pArg2, pArg3);
+    (*(void **)&pArg1->pVTable) = g_00000001489CE3B8;
+    VectorConstructorIterator((long long)(&((Object_14072BEB0*)pArg1)->n168), 0x510, 4, (void(*)(void*))StringSets_140C3E810::StringSets_140C3E810);
+    pArg1->m_tileScale = 1.0f;
+    pArg1->m_miniTileScale = 1.0f;
+    pArg1->m_miniScreenSizeFraction = 0.0f;
+    pArg1->m_maxOpacity = 0.5f;
+    pArg1->m_highOpacity = 0.375f;
+    pArg1->m_lowOpacity = 0.25f;
+    pArg1->m_minOpacity = 0.125f;
+    __stosb((unsigned char*)(&pArg1->m_miniOffsetLeft.x), 0, 8);
+    __stosb((unsigned char*)(&pArg1->m_miniOffsetRight.x), 0, 8);
+    (*(int*)&pArg1->m_unitLabelFont) = 6;
+    pArg1->m_unitLabelOffset = 10;
+    pArg1->m_unitLabelBackgroundOpacity = 0.0f;
+    (*(unsigned char*)&pArg1->b15E0) = 0;
     return pArg1;
 }
 

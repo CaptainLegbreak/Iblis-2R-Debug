@@ -157,8 +157,6 @@ struct Object_1403E75A0;
 struct Object_1403E75A0_3;
 struct Object_1403E7730;
 struct Object_1403E8B60_1;
-struct Object_140487CB0;
-struct Object_140488790;
 struct Object_140906290;
 struct Object_14102D080;
 struct Object_1415B00B0;

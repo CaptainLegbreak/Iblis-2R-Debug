@@ -22,7 +22,6 @@ struct Object_143F27F20_1;
 struct Object_143F27F20_2;
 struct Object_143F280E0_1;
 struct Object_143F280E0_2;
-struct Object_143F29400;
 struct sub_00000001406FA4C0_Object;
 struct sub_00000001415FBD30_Object;
 
@@ -52,12 +51,12 @@ struct Object_143F27850
 struct Object_143F27F20_2
 {
     char _unk0x00[0x8];
-    Object_14074C0B0* p08;                  // 0x08
+    ToggleButtonWidget* p08;                  // 0x08
 };
 struct Object_143F280E0_2
 {
     char _unk0x00[0x8];
-    Object_14074C0B0* p08;                  // 0x08
+    ToggleButtonWidget* p08;                  // 0x08
 };
 struct Object_143F27850_3
 {
@@ -93,16 +92,6 @@ struct Object_143F280E0_1
 {
     void* _unk0x00[2];
 };
-struct Object_143F29400
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x180];
-    unsigned char n188;                     // 0x188
-    char _unk0x189[0x27];
-    void* p1B0;                             // 0x1B0
-    unsigned char n1B8;                     // 0x1B8
-};
-
 extern char g_00000001489C09F8[];   // 0x00000001489C09F8
 
 
@@ -252,7 +241,7 @@ void sub_0000000143F27F20(LootFilterEquipmentPanel* pThis, int nArg2)
     Object_143F27F20_1 tLocal6;
     if (sub_0000000143F29620(&pLocal2, sub_0000000143F2B840(pLocal5, &tLocal6)))
         return;
-    Object_14074C0B0* pLocal7 = ((Object_143F27F20_2*)sub_0000000143F29760(&pLocal2))->p08;
+    ToggleButtonWidget* pLocal7 = ((Object_143F27F20_2*)sub_0000000143F29760(&pLocal2))->p08;
     if (pThis->p170 && pLocal7)
     {
         void* pLocal8 = pThis->p170;
@@ -268,7 +257,7 @@ void sub_0000000143F28070(LootFilterEquipmentPanel* pThis)
     if (pThis->p170 && pThis->m_ethSocketedChbx)
     {
         void* pLocal1 = pThis->p170;
-        bool bLocal2 = sub_000000014074C0B0((Object_14074C0B0*)(pThis->m_ethSocketedChbx));
+        bool bLocal2 = sub_000000014074C0B0((ToggleButtonWidget*)(pThis->m_ethSocketedChbx));
         sub_0000000143FB4C10((Object_143FB35E0*)pLocal1, bLocal2, 0);
     }
 }
@@ -287,7 +276,7 @@ void sub_0000000143F280E0(LootFilterEquipmentPanel* pThis, int nArg2)
     Object_143F280E0_1 tLocal6;
     if (sub_0000000143F29670(&pLocal2, sub_0000000143F2B880(pLocal5, &tLocal6)))
         return;
-    Object_14074C0B0* pLocal7 = ((Object_143F280E0_2*)sub_0000000143F29790(&pLocal2))->p08;
+    ToggleButtonWidget* pLocal7 = ((Object_143F280E0_2*)sub_0000000143F29790(&pLocal2))->p08;
     if (pThis->p170 && pLocal7)
     {
         void* pLocal8 = pThis->p170;
@@ -371,7 +360,7 @@ void* sub_0000000143F29400(LootFilterEquipmentPanel* pThis, void* pArg2, void* p
     sub_0000000143F29220(&pThis->n188);
     pThis->m_ethSocketedChbx = nullptr;
     sub_0000000143F29260(&pThis->n1B8);
-    return (Object_143F29400*)pThis;
+    return pThis;
 }
 
 // 0x0000000143F295A0

@@ -9,7 +9,6 @@
 
 struct Object_140356B90;
 struct Object_14074C0B0;
-struct Object_143F43480;
 struct Setting_0000000140098A80;
 struct Setting_0000000140098BA0;
 
@@ -18,14 +17,6 @@ struct Object_140356B90
 {
     char _unk0x00[0x120];
 };
-struct Object_143F43480
-{
-    void* p00;                          // 0x00
-    char _unk0x08[0x1D8];
-    int n1E0;                           // 0x1E0
-    int n1E4;                           // 0x1E4
-};
-
 extern char g_00000001489C5480[];   // 0x00000001489C5480
 
 
@@ -66,7 +57,7 @@ void sub_0000000143F42DE0(ColorBlindCalibrationPanel* pThis)
 // 0x0000000143F42FD0
 void sub_0000000143F42FD0(ColorBlindCalibrationPanel* pThis)
 {
-    Object_14074C0B0* pLocal1 = (Object_14074C0B0*)sub_000000014074ADB0(pThis, (void*)"TextToSpeechToggle");
+    ToggleButtonWidget* pLocal1 = (ToggleButtonWidget*)sub_000000014074ADB0(pThis, (void*)"TextToSpeechToggle");
     if (pLocal1)
     {
         void* pLocal2 = sub_0000000140580530();
@@ -89,6 +80,6 @@ void* sub_0000000143F43480(ColorBlindCalibrationPanel* pThis, void* pArg2, void*
     (void*&)pThis->pVTable = g_00000001489C5480;
     pThis->n1E0 = 0;
     pThis->n1E4 = 0;
-    return (Object_143F43480*)pThis;
+    return pThis;
 }
 

@@ -20,7 +20,6 @@ struct D2GfxLightStrc;
 struct D2UnitStrc;
 struct Item_14011C0A0;
 struct Object_140619D70;
-struct Object_14061AB90_1;
 struct Object_14061BEF0_2;
 struct Object_14061BFB0;
 struct Object_14061BFB0_1;
@@ -108,13 +107,6 @@ struct Object_14061C070
 {
     void* p00;                              // 0x00
     int n08;                                // 0x08
-};
-struct Object_14061AB90_1
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-    char _unk0x9D0[0x519];
-    unsigned char nEE9;                 // 0xEE9
 };
 struct Object_14061BEF0_2
 {

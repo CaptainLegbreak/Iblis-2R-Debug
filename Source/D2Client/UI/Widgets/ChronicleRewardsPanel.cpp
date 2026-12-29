@@ -8,20 +8,10 @@
 #include "D2Client/Types.h"
 
 
-struct Object_143EF0D60;
 struct Panel_140C8F130;
 struct Part_140C486C0;
 
 
-struct Object_143EF0D60
-{
-    void* p00;                          // 0x00
-    char _unk0x08[0x198];
-    void* p1A0;                         // 0x1A0
-    void* p1A8;                         // 0x1A8
-    void* p1B0;                         // 0x1B0
-    void* p1B8;                         // 0x1B8
-};
 struct Panel_140C8F130
 {
     char pad0[0x1A0];
@@ -62,20 +52,20 @@ void sub_0000000143EF07C0(ChronicleRewardsPanel* pThis)
         return;
     }
     void* pLocal2 = pThis->m_uniquesRewardEntry;
-    sub_0000000143EF1A90((Object_143EF1870*)pLocal2, pThis->m_chronData, 1);
+    sub_0000000143EF1A90((ChronicleRewardsPanelEntry*)pLocal2, pThis->m_chronData, 1);
     void* pLocal3 = pThis->m_setsRewardEntry;
-    sub_0000000143EF1A90((Object_143EF1870*)pLocal3, pThis->m_chronData, 0);
+    sub_0000000143EF1A90((ChronicleRewardsPanelEntry*)pLocal3, pThis->m_chronData, 0);
     void* pLocal4 = pThis->m_runewordsRewardEntry;
-    sub_0000000143EF1A90((Object_143EF1870*)pLocal4, pThis->m_chronData, 2);
+    sub_0000000143EF1A90((ChronicleRewardsPanelEntry*)pLocal4, pThis->m_chronData, 2);
 }
 
 // 0x0000000143EF0A60
 void sub_0000000143EF0A60(ChronicleRewardsPanel* pThis)
 {
     sub_0000000143EDCC00(pThis);
-    sub_0000000143EF1870((Object_143EF1870*)((Part_140C486C0*)pThis->m_uniquesRewardEntry));
-    sub_0000000143EF1870((Object_143EF1870*)((Part_140C486C0*)pThis->m_setsRewardEntry));
-    sub_0000000143EF1870((Object_143EF1870*)((Part_140C486C0*)pThis->m_runewordsRewardEntry));
+    sub_0000000143EF1870(((ChronicleRewardsPanelEntry*)pThis->m_uniquesRewardEntry));
+    sub_0000000143EF1870(((ChronicleRewardsPanelEntry*)pThis->m_setsRewardEntry));
+    sub_0000000143EF1870(((ChronicleRewardsPanelEntry*)pThis->m_runewordsRewardEntry));
 }
 
 // 0x0000000143EF0D60
@@ -87,6 +77,6 @@ void* sub_0000000143EF0D60(ChronicleRewardsPanel* pThis, void* pArg2, void* pArg
     pThis->m_setsRewardEntry = 0;
     pThis->m_runewordsRewardEntry = 0;
     pThis->m_chronData = 0;
-    return (Object_143EF0D60*)pThis;
+    return pThis;
 }
 

@@ -31,7 +31,6 @@ struct Object_14050BB80;
 struct Object_14050BCB0;
 struct Object_14050BE60_1;
 struct Object_14050BE60_2;
-struct Object_14050BF00;
 struct Object_14050C200;
 struct Object_14050C720_1;
 struct Object_14050CB50;
@@ -166,13 +165,6 @@ struct Object_14050BE60_2
 {
     int n00;                            // 0x00
 };
-#pragma pack(push, 1)
-struct Object_14050BF00
-{
-    char _unk0x00[0x39];
-    int n39;                            // 0x39
-};
-#pragma pack(pop)
 struct Object_14050C200
 {
     char _unk0x00[0x5A];

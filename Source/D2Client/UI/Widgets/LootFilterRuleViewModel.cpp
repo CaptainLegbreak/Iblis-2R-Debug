@@ -21,7 +21,6 @@ struct Object_140384120;
 struct Object_140384120_1;
 struct Object_143FB37C0_1;
 struct Object_143FB3810;
-struct Object_143FB3E50_1;
 struct Object_143FB3E50_2;
 struct Object_143FB3E50_6;
 struct Object_143FB4320;
@@ -126,11 +125,6 @@ struct Object_143FB3810
 {
     void sub_0000000143FB3810();   // 0x0000000143FB3810
     void* _unk0x00[1];
-};
-struct Object_143FB3E50_1
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
 };
 struct Object_143FB3E50_6
 {

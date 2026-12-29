@@ -51,7 +51,6 @@ struct Object_14088FA20;
 struct Object_140890770;
 struct Object_140890BA0;
 struct Object_140890D60;
-struct Object_1408926E0;
 struct Object_140C6BB50;
 struct Object_1415B6B30_1;
 struct Object_1415B7510;
@@ -595,7 +594,7 @@ void* sub_000000014088D930()
 }
 
 // 0x000000014088DB70
-void sub_000000014088DB70(Object_140533780* pArg1, UNIT* pArg2)
+void sub_000000014088DB70(InventoryItemWidget* pArg1, UNIT* pArg2)
 {
     if (pArg2)
     {
@@ -608,7 +607,7 @@ void sub_000000014088DB70(Object_140533780* pArg1, UNIT* pArg2)
 }
 
 // 0x000000014088DBF0
-void* sub_000000014088DBF0(Object_140533780* pArg1)
+void* sub_000000014088DBF0(InventoryItemWidget* pArg1)
 {
     void* activeUnit = nullptr;
     if (pArg1->n5C4 != -1 || pArg1->n5C8 != 6)
@@ -621,7 +620,7 @@ void* sub_000000014088DBF0(Object_140533780* pArg1)
 }
 
 // 0x000000014088DC80
-void* sub_000000014088DC80(Object_140533780* pArg1, Object_14088DC80_3* pArg2)
+void* sub_000000014088DC80(InventoryItemWidget* pArg1, Object_14088DC80_3* pArg2)
 {
     void* pLocal1 = 0;
     void* pLocal2;
@@ -645,7 +644,7 @@ void* sub_000000014088DC80(Object_140533780* pArg1, Object_14088DC80_3* pArg2)
     {
         if (sub_00000001415E72F0((D2UIWidgetStrc*)pArg1))
         {
-            pLocal3 = pArg1->p544;
+            pLocal3 = (*(void **)&pArg1->n544);
         }
     }
     if (*(int*)((char*)&pLocal3 + 0) != -1 && *(int*)((char*)&pLocal3 + 4) != -1)
@@ -811,30 +810,12 @@ void* sub_000000014088E200(Interface_14088E200* pArg1, void* pArg2, void* pArg3)
     return pArg2;
 }
 
-struct Object_14088E300;
 struct Object_14088E300_1;
-struct Object_14088E300_3;
-struct Object_14088E300_5;
-struct Object_14088E300
-{
-    char _unk0x00[0x40];
-    void* p40;                          // 0x40
-};
 struct Object_14088E300_2
 {
     char _unk0x00[0x4];
     int n04;                            // 0x04
     int n08;                            // 0x08
-};
-struct Object_14088E300_3
-{
-    char _unk0x00[0x40];
-    void* p40;                          // 0x40
-};
-struct Object_14088E300_5
-{
-    char _unk0x00[0x40];
-    void* p40;                          // 0x40
 };
 struct Interface_14088E300
 {
@@ -892,11 +873,11 @@ struct Interface_14088E300_1
 // 0x000000014088E300
 unsigned char sub_000000014088E300(void* pArg1, Object_14088E300_2* pArg2)
 {
-    Object_14088E300_1* pLocal1 = (Object_14088E300_1*)sub_00000001415B12B0((Object_1415B12B0_1*)pArg1);
-    void* pLocal2 = sub_00000001415B12B0((Object_1415B12B0_1*)pArg1);
-    Object_14088E300_1* pLocal3 = (Object_14088E300_1*)FindDescendant((Widget*)pLocal2, "BankTabs");
-    void* pLocal4 = sub_00000001415B12B0((Object_1415B12B0_1*)pArg1);
-    Object_14088E300_1* pLocal5 = (Object_14088E300_1*)FindDescendant((Widget*)pLocal4, "close");
+    Object_14088E300_1* pLocal1 = (Object_14088E300_1*)sub_00000001415B12B0((Widget*)pArg1);
+    void* pLocal2 = sub_00000001415B12B0((Widget*)pArg1);
+    Widget* pLocal3 = FindDescendant((Widget*)pLocal2, "BankTabs");
+    void* pLocal4 = sub_00000001415B12B0((Widget*)pArg1);
+    Widget* pLocal5 = FindDescendant((Widget*)pLocal4, "close");
     void* pLocal6 = sub_0000000140536350();
     if (!pLocal1 || !pLocal3 || !pLocal5 || !pLocal6)
     {
@@ -1028,7 +1009,7 @@ unsigned char sub_000000014088EAF0(InventoryItemWidget* pThis)
     unsigned char nLocal4 = (unsigned char)sub_000000014040C970(pLocal3, (void*)0x182055E62062653ULL);
     if (((pLocal2 && sub_000000014038FF10((Object_14038FF10*)pLocal2)) || nLocal4) && sub_0000000143C63550((int*)sub_000000014055F7C0((Object_14055F7C0*)sub_00000001415BA5F0())) && UISystem::GetRenderingToHD())
     {
-        void* pLocal5 = sub_000000014088DC80((Object_140533780*)pThis, 0);
+        void* pLocal5 = sub_000000014088DC80(pThis, 0);
         if (pLocal5)
         {
             unsigned char nLocal6 = UnitGetGameVersion((UNIT const*)pLocal5);
@@ -1104,7 +1085,7 @@ unsigned char sub_000000014088EAF0(InventoryItemWidget* pThis)
             }
             else
             {
-                sub_00000001408F2D70((Object_140533780*)pLocal2, &tLocal30, &tLocal7);
+                sub_00000001408F2D70((ChatPanel*)pLocal2, &tLocal30, &tLocal7);
             }
             nLocal1 = 1;
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal30));
@@ -1123,8 +1104,8 @@ void* sub_000000014088F0B0(InventoryItemWidget* pThis, void* pArg2)
     Object_14088F0B0 tLocal1;
     sub_0000000140339830(&tLocal1);
     unsigned char nLocal2 = sub_0000000140892390(pThis) ? true : false;
-    bool nLocal3 = sub_000000014088DBF0((Object_140533780*)pThis) == UnitGetControl(UnitGetControlIndex());
-    void* pLocal4 = sub_000000014088DC80((Object_140533780*)pThis, 0);
+    bool nLocal3 = sub_000000014088DBF0(pThis) == UnitGetControl(UnitGetControlIndex());
+    void* pLocal4 = sub_000000014088DC80(pThis, 0);
     void* pLocal5 = GetItemInCursor();
     if (pLocal5 && !sub_0000000140698380())
     {
@@ -1320,11 +1301,11 @@ void* sub_000000014088FA20(InventoryItemWidget* pThis, void* pArg2)
     LootFilterString tLocal1;
     sub_0000000140339830(&tLocal1);
     unsigned char nLocal2 = sub_0000000140892390(pThis) ? true : false;
-    UNIT* pLocal3 = (UNIT*)sub_000000014088DBF0((Object_140533780*)pThis);
+    UNIT* pLocal3 = (UNIT*)sub_000000014088DBF0(pThis);
     UNIT* pLocal4 = UnitGetControl(UnitGetControlIndex());
     bool bLocal5 = ((Object_14088FA20*)pThis)->Slot36();
     bool bLocal6 = pLocal3 == pLocal4 || sub_00000001405526A0(pLocal3) || bLocal5;
-    UNIT* pLocal7 = (UNIT*)sub_000000014088DC80((Object_140533780*)pThis, nullptr);
+    UNIT* pLocal7 = (UNIT*)sub_000000014088DC80(pThis, nullptr);
     if (pLocal7 && !sub_00000001406509C0(pLocal7) && sub_0000000140536D40() != 5)
     {
         if (bLocal6)
@@ -1435,7 +1416,7 @@ void* sub_000000014088FA20(InventoryItemWidget* pThis, void* pArg2)
 void* sub_00000001408901C0(InventoryItemWidget* pThis, void* pArg2)
 {
     unsigned char nLocal1 = sub_0000000140892390(pThis) ? true : false;
-    void* pLocal2 = sub_000000014088DBF0((Object_140533780*)pThis);
+    void* pLocal2 = sub_000000014088DBF0(pThis);
     void* pLocal3 = UnitGetControl(UnitGetControlIndex());
     unsigned char nLocal4 = (unsigned char)((Interface_1408901C0*)pThis)->vf36();
     bool nLocal5 = pLocal2 == pLocal3 || sub_00000001405526A0((UNIT*)pLocal2) || nLocal4;
@@ -1539,7 +1520,7 @@ void* sub_00000001408901C0(InventoryItemWidget* pThis, void* pArg2)
                                     void* pLocal14;
                                     void* pLocal13 = &pLocal14;
                                     void* pLocal15 = sub_0000000140385240((Object_140385240*)pLocal13, g_0000000145C9FFB2);
-                                    unsigned char nLocal16 = (unsigned char)sub_00000001408926E0((Object_1408926E0*)pLocal11);
+                                    unsigned char nLocal16 = (unsigned char)sub_00000001408926E0((Widget*)pLocal11);
                                     sub_0000000140551CD0(pArg2, pLocal2, nLocal16, 1, pLocal15);
                                     nLocal6 = 1;
                                 }
@@ -1561,11 +1542,11 @@ void* sub_0000000140890770(InventoryItemWidget* pThis, void* pArg2)
 {
     Object_140890770 tLocal1;
     sub_0000000140339830(&tLocal1);
-    void* pLocal2 = sub_000000014088DBF0((Object_140533780*)pThis);
+    void* pLocal2 = sub_000000014088DBF0(pThis);
     void* pLocal3 = UnitGetControl(UnitGetControlIndex());
     unsigned char nLocal4 = (unsigned char)((Interface_140890770*)pThis)->vf36();
     bool nLocal5 = pLocal2 == pLocal3 || sub_00000001405526A0((UNIT*)pLocal2) || nLocal4;
-    void* pLocal6 = sub_000000014088DC80((Object_140533780*)pThis, 0);
+    void* pLocal6 = sub_000000014088DC80(pThis, 0);
     if (pLocal6 && !sub_00000001406509C0(pLocal6) && sub_0000000140536D40() != 5 && nLocal5)
     {
         D2StringStrc tLocal7;
@@ -1651,7 +1632,7 @@ bool sub_0000000140890BA0(InventoryItemWidget* pThis, Object_140C6BB50* pArg2)
         {
             unsigned char nLocal5 = sub_0000000140892660();
             unsigned char nLocal6 = *(unsigned char*)sub_0000000140892460((unsigned char*)(&bLocal4), (unsigned char*)(&nLocal5));
-            sub_00000001408CB050((Object_1408CBF00*)pLocal1, &pLocal2, 3, nLocal6);
+            sub_00000001408CB050((AdvancedStashSlotWidget*)pLocal1, &pLocal2, 3, nLocal6);
             bLocal3 = true;
         }
     }

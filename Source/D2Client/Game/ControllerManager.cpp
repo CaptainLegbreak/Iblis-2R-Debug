@@ -16,6 +16,7 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 #include "D2UI/UISystem.h"
 #include "D2Client/GamePrivate.h"
 #include "D2Client/Types.h"
+#include "D2UI/Widgets.h"
 
 
 struct Array_1405319C0;
@@ -126,7 +127,6 @@ struct Object_140524F40_6;
 struct Object_140525A10;
 struct Object_140525D30;
 struct Object_140525E20;
-struct Object_140525FD0;
 struct Object_140526090;
 struct Object_140526090_1;
 struct Object_140526240;
@@ -234,7 +234,6 @@ struct Object_1405E6090_3;
 struct Object_1405EF310;
 struct Object_1405EF340;
 struct Object_1405EF740_1;
-struct Object_1407406B0;
 struct Object_1409D5AE0;
 struct Object_141321170_1404270D0;
 struct Object_1419C9270;
@@ -924,11 +923,6 @@ struct Object_140525D30
 {
     char _unk0x00[0x10];
     int n10;                            // 0x10
-};
-struct Object_140525FD0
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
 };
 struct Object_140526090
 {
@@ -3260,16 +3254,11 @@ void sub_0000000140521AB0(Object_14040F760* pArg1)
 }
 
 struct Element_140531960;
-struct Object_1405224A0_5;
 struct Element_140531960
 {
     int n00 = 0x1000;                   // 0x00
     int n04 = -1;                       // 0x04
     int n08 = -1;                       // 0x08
-};
-struct Object_1405224A0_5
-{
-    int _unk0x00[3];
 };
 struct Array_140531960
 {
@@ -3556,7 +3545,7 @@ unsigned char sub_0000000140523090(Object_140523090* pArg1, int nArg2, int nArg3
     if (sub_00000001404032B0(4))
     {
         Object_14038FF10* pLocal4 = (Object_14038FF10*)UISystem::GetPanel("ButtonBindingModal");
-        Object_140533780* pLocal5 = (Object_140533780*)sub_000000014052AF90(sub_0000000140533650((Object_140533650*)sub_000000014158F8B0()));
+        SkillSelectButtonWidget* pLocal5 = (SkillSelectButtonWidget*)sub_000000014052AF90(sub_0000000140533650((Object_140533650*)sub_000000014158F8B0()));
         if (nArg4 && pLocal5 && pLocal4 && sub_000000014038FF10(pLocal4))
         {
             int nLocal6 = -1;
@@ -3569,7 +3558,7 @@ unsigned char sub_0000000140523090(Object_140523090* pArg1, int nArg2, int nArg3
             bool bLocal9 = sub_0000000140533780(pLocal5) != nLocal7;
             if (bLocal8 && bLocal9)
                 sub_0000000140524040((Object_14040F760*)pArg1, nArg2, nLocal6);
-            if (sub_00000001407406B0((Object_1407406B0*)pLocal5, hotkeyIndex))
+            if (sub_00000001407406B0(pLocal5, hotkeyIndex))
             {
                 SOUNDINST_PlaySound(2, nullptr, 0, 0, 0);
                 sub_00000001404D1C10((unsigned int)(UnitGetControlIndex()));
@@ -5529,7 +5518,7 @@ void* sub_00000001405336B0(Object_1405336B0* pArg1, void* pArg2)
 }
 
 // 0x0000000140533780
-int sub_0000000140533780(Object_140533780* pArg1)
+int sub_0000000140533780(SkillSelectButtonWidget* pArg1)
 {
     return pArg1->nC08;
 }

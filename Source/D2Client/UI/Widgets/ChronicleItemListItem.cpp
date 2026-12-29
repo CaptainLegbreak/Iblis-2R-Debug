@@ -35,7 +35,7 @@ struct D2ChronicleItemListItemStrc                 // ChronicleItemListItem, as 
     void* p868;                             // 0x868
     char _unk0x870[0x18];
     void* p888;                             // 0x888
-    Object_14074C0B0* m_expandItemToggle;                 // 0x890
+    ToggleButtonWidget* m_expandItemToggle;                 // 0x890
 };
 
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
@@ -50,10 +50,7 @@ struct Interface_143EF4AE0_3;
 struct LootFilterString;
 struct Object_140356B90;
 struct Object_1415B8980;
-struct Object_1416144C0;
-struct Object_143EF4AE0;
 struct Object_143EF4AE0_2;
-struct Object_143EF5390;
 struct Object_143EF5390_1;
 struct Object_143EF5390_2;
 struct Object_143EF5390_3;
@@ -66,7 +63,6 @@ struct Object_143EF57C0_8;
 struct Object_143EF5D40_2;
 struct Object_143EF5D40_4;
 struct Object_143EF7380;
-struct Object_143EF73F0;
 struct Object_143EF7410;
 struct Object_143EF7430_2;
 struct StringView_1406013D0;
@@ -131,69 +127,11 @@ struct Interface_143EF4AE0_3
     virtual void vf9();
     virtual void vf10(unsigned char);
 };
-struct Object_1416144C0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x828];
-    unsigned char n830;                     // 0x830
-    char _unk0x831[0x7];
-    void* p838;                             // 0x838
-    void* p840;                             // 0x840
-    void* p848;                             // 0x848
-    void* p850;                             // 0x850
-    void* p858;                             // 0x858
-    void* p860;                             // 0x860
-    void* p868;                             // 0x868
-    void* p870;                             // 0x870
-    void* p878;                             // 0x878
-    void* p880;                             // 0x880
-    void* p888;                             // 0x888
-    void* p890;                             // 0x890
-    unsigned char n898;                     // 0x898
-    char _unk0x899[0xF];
-    unsigned char n8A8;                     // 0x8A8
-    char _unk0x8A9[0xF];
-    int n8B8;                               // 0x8B8
-};
-struct Object_143EF4AE0
-{
-    char _unk0x00[0x830];
-    unsigned char n830;                 // 0x830
-    char _unk0x831[0x7];
-    void* m_activeItemBgImage;                         // 0x838
-    char _unk0x840[0x10];
-    void* p850;                         // 0x850
-    char _unk0x858[0x10];
-    void* p868;                         // 0x868
-    void* p870;                         // 0x870
-    void* p878;                         // 0x878
-    void* p880;                         // 0x880
-    void* p888;                         // 0x888
-    void* m_expandItemToggle;                         // 0x890
-    char _unk0x898[0x20];
-    int n8B8;                           // 0x8B8
-};
 struct Object_143EF4AE0_2
 {
     Object_143EF4AE0_2() = default;
     Object_143EF4AE0_2(int, int, int);
     long long _unk0x00[17];
-};
-struct Object_143EF5390
-{
-    char _unk0x00[0x838];
-    void* p838;                             // 0x838
-    void* p840;                             // 0x840
-    void* p848;                             // 0x848
-    void* p850;                             // 0x850
-    void* p858;                             // 0x858
-    void* p860;                             // 0x860
-    Object_143EF5390_3* p868;               // 0x868
-    Object_143EF5390_2* p870;               // 0x870
-    Object_143EF5390_5* p878;               // 0x878
-    Object_143EF5390_4* p880;               // 0x880
-    Object_143EF5390_1* p888;               // 0x888
-    sub_00000001415FBD30_Object* p890;      // 0x890
 };
 struct Object_143EF5390_1
 {
@@ -297,11 +235,6 @@ struct Object_143EF7380
 
     Object_143EF7380(void* pFirst, void* pSecond);   // 0x0000000143EF6E00
 };
-struct Object_143EF73F0
-{
-    char _unk0x00[0x8B8];
-    int n8B8;                               // 0x8B8
-};
 struct Object_143EF7410
 {
     char _unk0x00[0x300];
@@ -368,28 +301,28 @@ Object_143EF7380* sub_0000000143EF7380(void* pOwner, void* pFirst, void* pSecond
 
 
 // 0x0000000143EF4AE0
-void sub_0000000143EF4AE0(Object_143EF4AE0* pArg1, Object_143EF4AE0_1* pArg2)
+void sub_0000000143EF4AE0(ChronicleItemListItem* pArg1, Object_143EF4AE0_1* pArg2)
 {
-    sub_0000000143EF5390((Object_143EF5390*)pArg1);
+    sub_0000000143EF5390(pArg1);
     pArg1->n830 = 0;
     unsigned char allIdentified = 1;
     if (!pArg2->n1DC)
     {
-        pArg1->m_activeItemBgImage = pArg1->p888;
-        void* pLocal2 = pArg1->m_activeItemBgImage;
+        pArg1->p838 = pArg1->p888;
+        void* pLocal2 = pArg1->p838;
         pArg1->p850 = sub_000000014069D660(pLocal2, (void*)"ItemSlotText");
 #line 148 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleItemListItem.cpp"
-        BC_ASSERT_TEXT(pArg1->m_expandItemToggle, "m_expandItemToggle");
-        if (pArg1->m_expandItemToggle)
+        BC_ASSERT_TEXT(pArg1->p890, "m_expandItemToggle");
+        if (pArg1->p890)
         {
-            ((Interface_143EF4AE0*)pArg1->m_expandItemToggle)->vf9(1);
-            ((Interface_143EF4AE0*)pArg1->m_expandItemToggle)->vf10(1);
-            void* pLocal3 = pArg1->m_expandItemToggle;
+            ((Interface_143EF4AE0*)pArg1->p890)->vf9(1);
+            ((Interface_143EF4AE0*)pArg1->p890)->vf10(1);
+            void* pLocal3 = pArg1->p890;
             sub_00000001415FBDC0((Object_1415FD020*)pLocal3, pArg2->n1E1);
-            void* pLocal4 = pArg1->m_expandItemToggle;
+            void* pLocal4 = pArg1->p890;
             D2WidgetMessageStrc tLocal6;
             void* pLocal5 = sub_0000000143EF6AA0(&tLocal6, By_F4AE0::sub_000000014035B680_Arg((void*)"ChronicleListPanelMessage", (void*)25), By_F4AE0::sub_000000014035B680_Arg((void*)"ExpandItemList", (void*)14), &pArg2->n34);
-            sub_00000001406A3DF0((Object_140533780*)pLocal4, pLocal5);
+            sub_00000001406A3DF0((ButtonWidget*)pLocal4, pLocal5);
             ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal6));
         }
     }
@@ -397,27 +330,27 @@ void sub_0000000143EF4AE0(Object_143EF4AE0* pArg1, Object_143EF4AE0_1* pArg2)
     {
         if (pArg2->n1DC == 1)
         {
-            pArg1->m_activeItemBgImage = pArg2->n1E0 ? pArg1->p870 : pArg1->p868;
-            allIdentified = (unsigned char)sub_0000000143EF6010((D2ChronicleItemListItemStrc*)pArg1, pArg1->m_activeItemBgImage, pArg2->n1E0);
+            pArg1->p838 = pArg2->n1E0 ? pArg1->p870 : pArg1->p868;
+            allIdentified = (unsigned char)sub_0000000143EF6010((D2ChronicleItemListItemStrc*)pArg1, pArg1->p838, pArg2->n1E0);
         }
         else
         {
             if (pArg2->n1DC == 2)
             {
-                pArg1->m_activeItemBgImage = pArg2->n1E0 ? pArg1->p880 : pArg1->p878;
-                allIdentified = (unsigned char)sub_0000000143EF6010((D2ChronicleItemListItemStrc*)pArg1, pArg1->m_activeItemBgImage, pArg2->n1E0);
+                pArg1->p838 = pArg2->n1E0 ? pArg1->p880 : pArg1->p878;
+                allIdentified = (unsigned char)sub_0000000143EF6010((D2ChronicleItemListItemStrc*)pArg1, pArg1->p838, pArg2->n1E0);
             }
         }
     }
 #line 169 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleItemListItem.cpp"
-    BC_ASSERT_TEXT(pArg1->m_activeItemBgImage && allIdentified, "m_activeItemBgImage && allIdentified");
-    if (!pArg1->m_activeItemBgImage || !allIdentified)
+    BC_ASSERT_TEXT(pArg1->p838 && allIdentified, "m_activeItemBgImage && allIdentified");
+    if (!pArg1->p838 || !allIdentified)
     {
         return;
     }
     pArg1->n8B8 = pArg2->n1DC;
-    ((Interface_143EF4AE0_1*)pArg1->m_activeItemBgImage)->vf10(1);
-    ((Interface_143EF4AE0_1*)pArg1->m_activeItemBgImage)->vf9(1);
+    ((Interface_143EF4AE0_1*)pArg1->p838)->vf10(1);
+    ((Interface_143EF4AE0_1*)pArg1->p838)->vf9(1);
     ((Interface_143EF4AE0_2*)pArg1->p850)->vf10(1);
     ((Interface_143EF4AE0_2*)pArg1->p850)->vf9(1);
     if (!pArg2->n1E0 && (*(E8*)&pArg2->n00) == (E8)2)
@@ -430,7 +363,7 @@ void sub_0000000143EF4AE0(Object_143EF4AE0* pArg1, Object_143EF4AE0_1* pArg2)
     ((void(*)(void*, void*))sub_0000000143EF57C0)(pArg1, pArg2);
     if (sub_00000001415E72F0((D2UIWidgetStrc*)pArg1))
     {
-        sub_0000000143EF6210((Object_143EF73F0*)pArg1);
+        sub_0000000143EF6210(pArg1);
     }
     ((Interface_143EF4AE0_3*)pArg1)->vf10(1);
 }
@@ -450,39 +383,39 @@ void* sub_0000000143EF5140()
 }
 
 // 0x0000000143EF5390
-void sub_0000000143EF5390(Object_143EF5390* pArg1)
+void sub_0000000143EF5390(ChronicleItemListItem* pArg1)
 {
-    if (pArg1->p890)
+    if ((*(sub_00000001415FBD30_Object **)&pArg1->p890))
     {
-        pArg1->p890->Slot9(0);
-        pArg1->p890->Slot10(0);
-        sub_00000001415FBD30_Object* pLocal1 = pArg1->p890;
+        (*(sub_00000001415FBD30_Object **)&pArg1->p890)->Slot9(0);
+        (*(sub_00000001415FBD30_Object **)&pArg1->p890)->Slot10(0);
+        sub_00000001415FBD30_Object* pLocal1 = (*(sub_00000001415FBD30_Object **)&pArg1->p890);
         sub_00000001415FBDC0((Object_1415FD020*)pLocal1, 0);
     }
-    if (pArg1->p888)
+    if ((*(Object_143EF5390_1 **)&pArg1->p888))
     {
-        pArg1->p888->Slot9(0);
-        pArg1->p888->Slot10(0);
+        (*(Object_143EF5390_1 **)&pArg1->p888)->Slot9(0);
+        (*(Object_143EF5390_1 **)&pArg1->p888)->Slot10(0);
     }
-    if (pArg1->p870)
+    if ((*(Object_143EF5390_2 **)&pArg1->p870))
     {
-        pArg1->p870->Slot9(0);
-        pArg1->p870->Slot10(0);
+        (*(Object_143EF5390_2 **)&pArg1->p870)->Slot9(0);
+        (*(Object_143EF5390_2 **)&pArg1->p870)->Slot10(0);
     }
-    if (pArg1->p868)
+    if ((*(Object_143EF5390_3 **)&pArg1->p868))
     {
-        pArg1->p868->Slot9(0);
-        pArg1->p868->Slot10(0);
+        (*(Object_143EF5390_3 **)&pArg1->p868)->Slot9(0);
+        (*(Object_143EF5390_3 **)&pArg1->p868)->Slot10(0);
     }
-    if (pArg1->p880)
+    if ((*(Object_143EF5390_4 **)&pArg1->p880))
     {
-        pArg1->p880->Slot9(0);
-        pArg1->p880->Slot10(0);
+        (*(Object_143EF5390_4 **)&pArg1->p880)->Slot9(0);
+        (*(Object_143EF5390_4 **)&pArg1->p880)->Slot10(0);
     }
-    if (pArg1->p878)
+    if ((*(Object_143EF5390_5 **)&pArg1->p878))
     {
-        pArg1->p878->Slot9(0);
-        pArg1->p878->Slot10(0);
+        (*(Object_143EF5390_5 **)&pArg1->p878)->Slot9(0);
+        (*(Object_143EF5390_5 **)&pArg1->p878)->Slot10(0);
     }
     pArg1->p838 = nullptr;
     pArg1->p840 = nullptr;
@@ -558,14 +491,14 @@ void sub_0000000143EF57C0(D2ChronicleItemListItemStrc* pArg1, Object_143EF4AE0_1
         sub_000000014052EE20(&tLocal16, &pArg2->n80);
         if (sub_00000001403975D0(&tLocal16))
         {
-            void* pLocal17 = sub_00000001415B6640((Object_140533780*)pArg1);
+            void* pLocal17 = sub_00000001415B6640((Widget*)pArg1);
             void* pLocal18 = FindTile_140496060((Widget*)pLocal17, "ChronicleRunewordAtlas");
             if (pLocal18)
             {
                 unsigned char nLocal20;
                 void* pLocal19 = sub_0000000140335370(&nLocal20);
                 Object_140348EF0 tLocal22;
-                void* pLocal21 = sub_000000014033DF70(sub_00000001408C2CC0((Object_140533780*)pLocal18, &tLocal22));
+                void* pLocal21 = sub_000000014033DF70(sub_00000001408C2CC0((ImageWidget*)pLocal18, &tLocal22));
                 Object_143EF57C0_10 tLocal23;
                 MoveFrom(&tLocal16, sub_0000000140354F20(&tLocal23, pLocal21, pLocal19));
                 FreeBuffer_140366EE0(*(Buffer*)(&tLocal23));
@@ -580,13 +513,13 @@ void sub_0000000143EF57C0(D2ChronicleItemListItemStrc* pArg1, Object_143EF4AE0_1
     }
     if (pArg2->n1E0)
     {
-        sub_0000000141614940((Object_140533780*)pArg1, &pArg2->n50);
+        sub_0000000141614940((Widget*)pArg1, &pArg2->n50);
         return;
     }
     unsigned char nLocal26;
     D2StringStrc tLocal25;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal25, g_00000001489B762C, (unsigned long long)sub_0000000140335370(&nLocal26));
-    sub_0000000141614940((Object_140533780*)pArg1, &tLocal25);
+    sub_0000000141614940((Widget*)pArg1, &tLocal25);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal25));
 }
 
@@ -595,7 +528,7 @@ void* sub_0000000143EF5D40(D2ChronicleItemListItemStrc* pArg1, void* pArg2, void
 {
     void* pLocal1 = sub_0000000140367480(pArg1->m_activeItemIconImage);
     void* pLocal2 = pArg1->m_activeItemIconImage;
-    sub_00000001415B8980((Object_1415B8980*)pLocal2, pArg2);
+    sub_00000001415B8980((ImageWidget*)pLocal2, pArg2);
     float fLocal5 = (float)sub_0000000140847840(pArg1->m_activeItemIconImageContainer) / (float)((const int&(*)(const int&, const int&))sub_00000001403BE3A0)(sub_000000014087AF20(pLocal1, 0), sub_0000000140728350(pLocal1, 0));
     void* pLocal6 = pArg1->m_activeItemIconImageContainer;
     void* pLocal8;
@@ -603,14 +536,14 @@ void* sub_0000000143EF5D40(D2ChronicleItemListItemStrc* pArg1, void* pArg2, void
     void* pLocal9 = pArg1->m_activeItemIconImage;
     sub_00000001415B0B50(pLocal9, &pLocal7);
     void* pLocal10 = pArg1->m_activeItemIconImage;
-    sub_000000014162E310((Object_140533780*)pLocal10, fLocal5);
+    sub_000000014162E310((Widget*)pLocal10, fLocal5);
     float aLocal14[] = { 0.0f, 0.0f, 0.0f, 0.0f };
     Object_143EF5D40_2 tLocal13 = {};
     void* pLocal11 = pArg1->m_activeItemIconImage;
     void* pLocal12 = sub_000000014040DCE0((Object_14040DCE0*)(&tLocal13));
-    sub_0000000143EF7430((Object_140533780*)pLocal11, 0, (Object_14040DCE0*)pLocal12, (Object_143EF7430_2*)aLocal14);
+    sub_0000000143EF7430((AbstractImageWidget*)pLocal11, 0, (Object_14040DCE0*)pLocal12, (Object_143EF7430_2*)aLocal14);
     void* pLocal15 = pArg1->m_activeItemIconImage;
-    sub_0000000143EF74A0((Object_140533780*)pLocal15, 1);
+    sub_0000000143EF74A0((AbstractImageWidget*)pLocal15, 1);
     void* pLocal16 = pArg1->m_activeItemIconImage;
     ((void(*)(D2ChronicleItemListItemStrc*, Object_140740770_1))sub_0000000140744860)((D2ChronicleItemListItemStrc*)pLocal16, *(Object_140740770_1*)pArg3);
     void* pLocal17 = pArg1->m_activeItemIconImage;
@@ -643,9 +576,9 @@ bool sub_0000000143EF6010(D2ChronicleItemListItemStrc* pArg1, void* pArg2, unsig
 }
 
 // 0x0000000143EF6210
-void sub_0000000143EF6210(Object_143EF73F0* pArg1)
+void sub_0000000143EF6210(ChronicleItemListItem* pArg1)
 {
-    if (!sub_0000000143EF73F0((Object_143EF73F0*)((D2ChronicleItemListItemStrc*)pArg1)))
+    if (!sub_0000000143EF73F0((ChronicleItemListItem*)((D2ChronicleItemListItemStrc*)pArg1)))
     {
         Handler_1406013D0* pLocal1 = (Handler_1406013D0*)sub_00000001406B4530();
         if (pLocal1)
@@ -718,10 +651,10 @@ void* sub_0000000143EF6C30(void* pArg1, void* pArg2)
 }
 
 // 0x0000000143EF6E00
-void* sub_0000000143EF6E00(Object_1416144C0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143EF6E00(ChronicleItemListItem* pArg1, void* pArg2, void* pArg3)
 {
-    sub_00000001416144C0((ListItemWidget*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489B7A48;
+    sub_00000001416144C0(pArg1, pArg2, pArg3);
+    (*(void **)&pArg1->pVTable) = g_00000001489B7A48;
     pArg1->n830 = 0;
     pArg1->p838 = nullptr;
     pArg1->p840 = nullptr;
@@ -735,10 +668,10 @@ void* sub_0000000143EF6E00(Object_1416144C0* pArg1, void* pArg2, void* pArg3)
     pArg1->p880 = nullptr;
     pArg1->p888 = nullptr;
     pArg1->p890 = nullptr;
-    __stosb((unsigned char*)(&pArg1->n898), 0, 16);
-    sub_000000014040D6D0((D2RectStrc*)(&pArg1->n898));
-    __stosb((unsigned char*)(&pArg1->n8A8), 0, 16);
-    sub_000000014040D6D0((D2RectStrc*)(&pArg1->n8A8));
+    __stosb((unsigned char*)(&pArg1->m_childFocusIndicatorPadding.left), 0, 16);
+    sub_000000014040D6D0((D2RectStrc*)(&pArg1->m_childFocusIndicatorPadding.left));
+    __stosb((unsigned char*)(&pArg1->m_standaloneFocusIndicatorPadding.left), 0, 16);
+    sub_000000014040D6D0((D2RectStrc*)(&pArg1->m_standaloneFocusIndicatorPadding.left));
     pArg1->n8B8 = 2;
     return pArg1;
 }
@@ -750,7 +683,7 @@ Object_143EF7380* sub_0000000143EF7380(void* pOwner, void* pFirst, void* pSecond
 }
 
 // 0x0000000143EF73F0
-int sub_0000000143EF73F0(Object_143EF73F0* pArg1)
+int sub_0000000143EF73F0(ChronicleItemListItem* pArg1)
 {
     return pArg1->n8B8;
 }
@@ -762,17 +695,17 @@ void* sub_0000000143EF7410(Object_143EF7410* pArg1)
 }
 
 // 0x0000000143EF7430
-void sub_0000000143EF7430(Object_140533780* pArg1, unsigned char nArg2, Object_14040DCE0* pArg3, Object_143EF7430_2* pArg4)
+void sub_0000000143EF7430(AbstractImageWidget* pArg1, unsigned char nArg2, Object_14040DCE0* pArg3, Object_143EF7430_2* pArg4)
 {
-    pArg1->nBD = nArg2;
-    (*(Object_14040DCE0*)&pArg1->pC0) = *pArg3;
-    (*(Object_143EF7430_2*)&pArg1->nD8) = *pArg4;
+    (*(unsigned char*)&pArg1->m_useAdvancedColoring) = nArg2;
+    (*(Object_14040DCE0*)&pArg1->m_recolorRange.hue) = *pArg3;
+    (*(Object_143EF7430_2*)&pArg1->m_hsvTransform.x) = *pArg4;
 }
 
 // 0x0000000143EF74A0
-void sub_0000000143EF74A0(Object_140533780* pArg1, unsigned char nArg2)
+void sub_0000000143EF74A0(AbstractImageWidget* pArg1, unsigned char nArg2)
 {
-    pArg1->nE8 = nArg2;
+    (*(unsigned char*)&pArg1->m_isIndent) = nArg2;
 }
 
 // 0x0000000143EF74C0

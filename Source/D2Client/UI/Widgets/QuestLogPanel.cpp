@@ -23,11 +23,9 @@ struct Object_140356B90_in6CA70;
 struct Object_1406A3DD0;
 struct Object_140895690;
 struct Object_1415B0AE0;
-struct Object_1415B16D0;
 struct Object_1415B5BF0;
 struct Object_1415B7850;
 struct Object_1415DAAE0;
-struct Object_1415EBAC0;
 struct Object_141618520;
 struct Object_143F6B350_1;
 struct Object_143F6B350_3;
@@ -48,10 +46,8 @@ struct Object_143F6C9A0_1;
 struct Object_143F6CA70_3;
 struct Object_143F6CD50;
 struct Object_143F6CE10;
-struct Object_143F6DB20;
 struct Object_143F6DFC0;
 struct Object_143F6E030;
-struct Object_143F6E0C0;
 struct Object_143F90E30;
 struct Owner_00000001413418C0;
 struct Widget_in6CE10;
@@ -265,15 +261,6 @@ struct Object_143F6CE10
 {
     char _unk0x00[0x8];
 };
-struct Object_143F6DB20
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x298];
-    unsigned char n2A0;                     // 0x2A0
-    char _unk0x2A1[0x7];
-    void* p2A8;                             // 0x2A8
-    void* p2B0;                             // 0x2B0
-};
 struct Object_143F6DFC0
 {
     char aData[0x9D8];
@@ -369,11 +356,11 @@ void* sub_0000000143F6B350(QuestLogPanel* pThis)
     if (pLocal9)
     {
         int nLocal10 = 0;
-        for (; nLocal10 < sub_00000001406A3DD0((Object_1406A3DD0*)pLocal9); ++nLocal10)
+        for (; nLocal10 < sub_00000001406A3DD0((TabBarWidget*)pLocal9); ++nLocal10)
         {
             Object_143F6B350_1 tLocal11;
             sub_00000001406A2E70(*(char(*)[0x14])&tLocal11, "Tab%d", nLocal10);
-            void* pLocal12 = sub_00000001415B16D0((Object_1415B16D0*)pThis, &tLocal11);
+            void* pLocal12 = sub_00000001415B16D0(pThis, &tLocal11);
             if (pLocal12)
             {
                 void* pLocal13 = sub_0000000141598490(pLocal12);
@@ -455,7 +442,7 @@ void sub_0000000143F6B960(QuestLogPanel* pThis, Object_14069B370* pArg2)
             break;
             break;
         case 0x6C783B699E2539D1ULL:
-            if (sub_0000000143F6BDD0((Object_143F6BDD0*)((Object_143F6BDD0_in6B960*)pThis), &nLocal5))
+            if (sub_0000000143F6BDD0((pThis), &nLocal5))
                 sub_0000000143F6BEE0(pThis, nLocal5);
             break;
         case 0x5E8250FB85D64C23ULL:
@@ -467,7 +454,7 @@ void sub_0000000143F6B960(QuestLogPanel* pThis, Object_14069B370* pArg2)
         case 0xF8CF9661C23D4267ULL:
             nLocal4 = *(int*)sub_00000001404C5B80(pArg2);
             pLocal3 = (D2QuestLogStrc*)sub_000000014065CA70(nLocal4);
-            if (!sub_0000000143F6CDB0(((Object_143F6BDD0_in6B960*)pThis)) && pLocal3 && pLocal3->n03 == ((Object_143F6BDD0_in6B960*)pThis)->n168)
+            if (!sub_0000000143F6CDB0((pThis)) && pLocal3 && pLocal3->n03 == (pThis)->n168)
             {
                 Object_140356B90 tLocal6;
                 void* pLocal7 = sub_0000000140355A80(&tLocal6, D2UINameStrc("QuestLogPanelMessage", 20), D2UINameStrc("SelectQuest", 11));
@@ -502,19 +489,19 @@ void sub_0000000143F6BCA0(QuestLogPanel* pThis)
 }
 
 // 0x0000000143F6BDD0
-bool sub_0000000143F6BDD0(Object_143F6BDD0* pArg1, int* pArg2)
+bool sub_0000000143F6BDD0(QuestLogPanel* pArg1, int* pArg2)
 {
     bool bLocal1 = false;
     if (!sub_0000000143F6CDB0(pArg1))
     {
         for (int nLocal2 = 0; nLocal2 < 6; ++nLocal2)
         {
-            if (pArg1->at39E[nLocal2].n0A != 0)
+            if (((Object_143F6BDD0*)pArg1)->at39E[nLocal2].n0A != 0)
             {
-                Object_143F6E0C0* pLocal3 = (Object_143F6E0C0*)sub_0000000143F6CD50(pArg1, pArg1->at39E[nLocal2].n03);
+                QuestLogButtonWidget* pLocal3 = (QuestLogButtonWidget*)sub_0000000143F6CD50(pArg1, ((Object_143F6BDD0*)pArg1)->at39E[nLocal2].n03);
                 if (pLocal3 && sub_0000000143F6E0C0(pLocal3))
                 {
-                    int nLocal4 = pArg1->at39E[nLocal2].n00;
+                    int nLocal4 = ((Object_143F6BDD0*)pArg1)->at39E[nLocal2].n00;
                     if (nLocal4 != 0xE8C && nLocal4 != 0xE8D)
                     {
                         if (pArg2)
@@ -568,14 +555,14 @@ void sub_0000000143F6C1F0(QuestLogPanel* pThis, int nArg2)
     Object_143F6C1F0 tLocal2;
     if (pLocal1)
     {
-        sub_00000001415EB530((Object_1415EBAC0*)pLocal1, 0, 1);
+        sub_00000001415EB530((TabBarWidget*)pLocal1, 0, 1);
         *(int*)((char*)&tLocal2 + 16) = 0;
         tLocal2.n14 = 7;
         tLocal2.n18 = 15;
         tLocal2.n1C = 23;
         tLocal2.n20 = 26;
         int nLocal3 = 1;
-        for (; nLocal3 < sub_00000001406A3DD0((Object_1406A3DD0*)pLocal1); ++nLocal3)
+        for (; nLocal3 < sub_00000001406A3DD0((TabBarWidget*)pLocal1); ++nLocal3)
         {
             int nLocal4;
             void* pLocal5;
@@ -589,12 +576,12 @@ void sub_0000000143F6C1F0(QuestLogPanel* pThis, int nArg2)
                 nLocal6 = 0;
             }
             unsigned char nLocal7 = *(unsigned char*)((char*)&nLocal6 + 0);
-            sub_00000001415EB530((Object_1415EBAC0*)pLocal1, nLocal3, nLocal7);
+            sub_00000001415EB530((TabBarWidget*)pLocal1, nLocal3, nLocal7);
         }
-        int nLocal8 = sub_00000001406A3DD0((Object_1406A3DD0*)pLocal1) - 1;
+        int nLocal8 = sub_00000001406A3DD0((TabBarWidget*)pLocal1) - 1;
         int nLocal9 = 0;
         nArg2 = ((Object_140578E70*)sub_0000000140352A80(&nArg2, &nLocal9, &nLocal8))->n00;
-        sub_00000001415EB2B0((Object_1415EC9C0*)pLocal1, nArg2, 0);
+        sub_00000001415EB2B0((TabBarWidget*)pLocal1, nArg2, 0);
     }
     if ((unsigned int)pThis->n168 != nArg2)
     {
@@ -608,7 +595,7 @@ void sub_0000000143F6C1F0(QuestLogPanel* pThis, int nArg2)
         {
             Object_143F6C1F0_3 tLocal12;
             sub_00000001406A2E70(*(char(*)[0x14])&tLocal12, "Tab%d", nLocal11);
-            void* pLocal13 = sub_00000001415B16D0((Object_1415B16D0*)pThis, &tLocal12);
+            void* pLocal13 = sub_00000001415B16D0(pThis, &tLocal12);
             if (pLocal13)
             {
                 ((Interface_143F6C1F0*)pLocal13)->vf9(nLocal11 == nArg2 ? true : false);
@@ -629,14 +616,14 @@ void sub_0000000143F6C1F0(QuestLogPanel* pThis, int nArg2)
     {
         D2StringViewStrc tLocal16;
         sub_0000000140384160((Object_140384160*)(&tLocal16), g_00000001489CC771);
-        sub_00000001415D8460((Object_140533780*)pLocal15, &tLocal16);
+        sub_00000001415D8460((TextBoxWidget*)pLocal15, &tLocal16);
     }
     void* pLocal17 = sub_00000001406994F0(pThis, (void*)"LongDescription");
     if (pLocal17)
     {
         D2StringViewStrc tLocal18;
         sub_0000000140384160((Object_140384160*)(&tLocal18), g_00000001489CC772);
-        sub_00000001415D8460((Object_140533780*)pLocal17, &tLocal18);
+        sub_00000001415D8460((TextBoxWidget*)pLocal17, &tLocal18);
     }
     bool nLocal19 = 0;
     unsigned char nLocal20 = 1;
@@ -660,17 +647,17 @@ void sub_0000000143F6C1F0(QuestLogPanel* pThis, int nArg2)
                 int nLocal29 = 0;
                 int nLocal30 = sub_0000000140578290();
                 sub_00000001415B7850((Object_1415B7850*)pLocal27, ((Object_140578E70*)sub_0000000140352A80(&nLocal30, &nLocal29, &nLocal28))->n00);
-                bool nLocal31 = pLocal26->n134 == 3 && sub_0000000143F6E0C0((Object_143F6E0C0*)pLocal25) && pLocal26->n133 == 7;
+                bool nLocal31 = pLocal26->n134 == 3 && sub_0000000143F6E0C0((Widget*)pLocal25) && pLocal26->n133 == 7;
                 ((Interface_143F6C1F0_1*)pLocal27)->vf10((unsigned char)nLocal31);
             }
-            if (sub_0000000143F6E0C0((Object_143F6E0C0*)pLocal25))
+            if (sub_0000000143F6E0C0((Widget*)pLocal25))
             {
                 void* pLocal32 = sub_00000001406994F0(pThis, (void*)"ShortDescription");
                 if (pLocal32)
                 {
                     D2StringViewStrc tLocal33;
                     sub_0000000140384160((Object_140384160*)(&tLocal33), pLocal26->n00 == 0xE8C ? g_00000001489CC773 : StrGetStringById(pLocal26->n00));
-                    sub_00000001415D8460((Object_140533780*)pLocal32, &tLocal33);
+                    sub_00000001415D8460((TextBoxWidget*)pLocal32, &tLocal33);
                 }
                 if (!sub_0000000143F6CDB0(pThis))
                 {
@@ -678,7 +665,7 @@ void sub_0000000143F6C1F0(QuestLogPanel* pThis, int nArg2)
                     if (pLocal34)
                     {
                         sub_0000000140384160((Object_140384160*)(&tLocal2), &pLocal26->n02);
-                        sub_00000001415D8460((Object_140533780*)pLocal34, &tLocal2);
+                        sub_00000001415D8460((TextBoxWidget*)pLocal34, &tLocal2);
                     }
                     if (pLocal22)
                     {
@@ -690,9 +677,9 @@ void sub_0000000143F6C1F0(QuestLogPanel* pThis, int nArg2)
             ++nLocal21;
         }
     }
-    if (nLocal20 && pLocal22 && !sub_00000001406A3D40((Object_140533780*)pLocal22))
+    if (nLocal20 && pLocal22 && !sub_00000001406A3D40((ButtonWidget*)pLocal22))
     {
-        sub_00000001415DAAE0((Object_1415DAAE0*)pLocal22);
+        sub_00000001415DAAE0((Widget*)pLocal22);
     }
     sub_0000000143F6CA70(pThis);
     sub_0000000140579C40();
@@ -736,7 +723,7 @@ void sub_0000000143F6CA70(QuestLogPanel* pThis)
             D2QuestLogStrc* pLocal4 = (D2QuestLogStrc*)sub_000000014065CA70(nLocal3);
             if (pLocal4->n03 == pThis->n168 && pLocal4->n00)
             {
-                Object_143F6E0C0* pLocal5 = (Object_143F6E0C0*)sub_0000000143F6CD50(pThis, pLocal4->n01);
+                QuestLogButtonWidget* pLocal5 = (QuestLogButtonWidget*)sub_0000000143F6CD50(pThis, pLocal4->n01);
                 if (pLocal5 && sub_0000000143F6E0C0(pLocal5))
                 {
                     nLocal2 = 1;
@@ -784,18 +771,18 @@ void* sub_0000000143F6CD50(void* pArg1, int nArg2)
 // 0x0000000143F6CE10
 void sub_0000000143F6CE10(QuestLogSpeechPanel* pThis)
 {
-    ((Widget_in6CE10*)pThis)->p2A8 = ((Widget_in6CE10*)FindDescendant((Widget*)((Widget_in6CE10*)pThis), (char const*)"ScrollingSpeechParent"));
-    if (((Widget_in6CE10*)pThis)->p2A8)
+    (*(Widget_in6CE10 **)&(pThis)->p2A8) = ((Widget_in6CE10*)FindDescendant((pThis), (char const*)"ScrollingSpeechParent"));
+    if ((*(Widget_in6CE10 **)&(pThis)->p2A8))
     {
-        Widget_in6CE10* pLocal1 = ((Widget_in6CE10*)pThis)->p2A8;
+        Widget* pLocal1 = (*(Widget **)&(pThis)->p2A8);
         void* pLocal2;
         ((Widget_in6CE10*)pThis)->t2A0 = *(Object_143F6CE10*)sub_0000000140728570(pLocal1, &pLocal2);
     }
-    ((Widget_in6CE10*)pThis)->p2B0 = (Object_141618520*)sub_00000001407A4360(((Widget_in6CE10*)pThis), (void*)"ScrollSpeechWidget");
-    if (((Widget_in6CE10*)pThis)->p2B0)
+    (*(Object_141618520 **)&(pThis)->p2B0) = (Object_141618520*)sub_00000001407A4360((pThis), (void*)"ScrollSpeechWidget");
+    if ((*(Object_141618520 **)&(pThis)->p2B0))
     {
-        Object_141618520* pLocal3 = ((Widget_in6CE10*)pThis)->p2B0;
-        void* pLocal4 = sub_0000000140FAE990(((Widget_in6CE10*)pThis), (void*)"ScrollController");
+        ScrollingSpeechWidget* pLocal3 = (*(ScrollingSpeechWidget **)&(pThis)->p2B0);
+        void* pLocal4 = sub_0000000140FAE990((pThis), (void*)"ScrollController");
         sub_0000000141618520(pLocal3, pLocal4);
     }
     sub_00000001415B01F0(pThis);
@@ -822,7 +809,7 @@ void sub_0000000143F6CEF0(QuestLogSpeechPanel* pThis)
     {
         void* pLocal7 = pThis->p2B0;
         int nLocal8 = *(int*)sub_0000000140868050(g_000000014B8456D8);
-        sub_00000001408DAD00((Object_140533780*)pLocal7, (int)nLocal8);
+        sub_00000001408DAD00((ScrollingSpeechWidget*)pLocal7, (int)nLocal8);
     }
 }
 
@@ -832,7 +819,7 @@ void sub_0000000143F6D020(QuestLogSpeechPanel* pThis)
     if (sub_0000000140336790())
         sub_0000000140536DD0(1);
     if (pThis->p2B0)
-        sub_00000001408DB240((Object_140533780*)(pThis->p2B0));
+        sub_00000001408DB240((ScrollingSpeechWidget*)(pThis->p2B0));
     sub_00000001415F2180(pThis);
 }
 
@@ -847,23 +834,23 @@ int sub_0000000143F6D9D0(void* pArg1, void* pArg2, ...)
 }
 
 // 0x0000000143F6DA40
-void* sub_0000000143F6DA40(Object_1415B5BF0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F6DA40(QuestLogPanel* pArg1, void* pArg2, void* pArg3)
 {
-    sub_00000001415B5BF0((Panel*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489CCBE8;
+    sub_00000001415B5BF0(pArg1, pArg2, pArg3);
+    (*(void **)&pArg1->pVTable) = g_00000001489CCBE8;
     pArg1->n168 = -1;
-    __stosb((unsigned char*)(&pArg1->n16C), 0, 12);
-    __stosb((unsigned char*)(&pArg1->n178), 0, 8);
+    __stosb((unsigned char*)(&pArg1->m_gridColumnPositions), 0, 12);
+    __stosb((unsigned char*)(&pArg1->m_gridRowPositions), 0, 8);
     __stosb((unsigned char*)(&pArg1->n180), 0, 240);
     __stosb((unsigned char*)(&pArg1->n270), 0, 1896);
     return pArg1;
 }
 
 // 0x0000000143F6DB20
-void* sub_0000000143F6DB20(Object_143F6DB20* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F6DB20(QuestLogSpeechPanel* pArg1, void* pArg2, void* pArg3)
 {
-    sub_00000001406BCAF0((Modal*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489CCC90;
+    sub_00000001406BCAF0(pArg1, pArg2, pArg3);
+    (*(void **)&pArg1->pVTable) = g_00000001489CCC90;
     __stosb((unsigned char*)(&pArg1->n2A0), 0, 8);
     pArg1->p2A8 = nullptr;
     pArg1->p2B0 = nullptr;

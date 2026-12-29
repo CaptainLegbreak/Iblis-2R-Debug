@@ -12,7 +12,6 @@
 struct Interface_143F90AC0;
 struct Object_14040D610;
 struct Object_140895690;
-struct Object_1415B16D0;
 struct Object_1415B5BF0;
 struct Object_141618520;
 struct Object_143F6CE10;
@@ -234,7 +233,7 @@ void sub_0000000143F90AC0(HUDMessagePanel* pThis)
 {
     void* pLocal1 = pThis->m_globalMessagesContainer;
     D2RectStrc tLocal3;
-    bool nLocal2 = ((Object_14069E540_1*)GetRect((Object_140533780*)pLocal1, (D2RectStrc*)(&tLocal3)))->n08 == pThis->n180;
+    bool nLocal2 = ((Object_14069E540_1*)GetRect((Widget*)pLocal1, (D2RectStrc*)(&tLocal3)))->n08 == pThis->n180;
     int nLocal4 = pThis->n184;
     int nLocal5 = pThis->n188;
     int nLocal6 = pThis->n180;
@@ -246,7 +245,7 @@ void sub_0000000143F90AC0(HUDMessagePanel* pThis)
     {
         void* pLocal9 = pThis->p170;
         D2RectStrc tLocal11;
-        pLocal10 = GetRect((Object_140533780*)pLocal9, (D2RectStrc*)(&tLocal11));
+        pLocal10 = GetRect((Widget*)pLocal9, (D2RectStrc*)(&tLocal11));
     }
     else
     {
@@ -274,18 +273,18 @@ void sub_0000000143F90AC0(HUDMessagePanel* pThis)
         tLocal8.n04 = pThis->n18C;
     }
     void* pLocal16 = pThis->m_globalMessagesContainer;
-    sub_00000001415B0A30((Object_140533780*)pLocal16, &tLocal8);
+    sub_00000001415B0A30((Widget*)pLocal16, &tLocal8);
     bool nLocal17 = tLocal8.n08 == pThis->n180;
     if (nLocal2 != nLocal17)
     {
         void* pLocal18 = pThis->m_globalMessagesContainer;
-        void* pLocal19 = sub_00000001415B16D0((Object_1415B16D0*)pLocal18, (void*)"ChatEntryTemplate");
+        void* pLocal19 = sub_00000001415B16D0((Widget*)pLocal18, (void*)"ChatEntryTemplate");
         if (pLocal19)
         {
             D2RectStrc tLocal20;
-            GetRect((Object_140533780*)pLocal19, (D2RectStrc*)(&tLocal20));
+            GetRect((Widget*)pLocal19, (D2RectStrc*)(&tLocal20));
             tLocal20.nC = tLocal8.n08 - pThis->m_horizontalPadding;
-            sub_00000001415B0A30((Object_140533780*)pLocal19, &tLocal20);
+            sub_00000001415B0A30((Widget*)pLocal19, &tLocal20);
             ((Interface_143F90AC0*)pThis->m_globalMessagesContainer)->vf24();
         }
     }
@@ -297,23 +296,23 @@ void sub_0000000143F90AC0(HUDMessagePanel* pThis)
     if (pThis->p170)
     {
         void* pLocal21 = pThis->p170;
-        sub_00000001415B0A30((Object_140533780*)pLocal21, &tLocal14);
+        sub_00000001415B0A30((Widget*)pLocal21, &tLocal14);
     }
 }
 
 // 0x0000000143F90E30
 void sub_0000000143F90E30(HUDMessagePanel* pThis)
 {
-    if (((Widget_in90E30*)pThis)->p178)
+    if ((*(Object_143F90E30 **)&(pThis)->p178))
     {
-        ((Widget_in90E30*)pThis)->p178->Slot9(sub_0000000142A47E70(sub_0000000140452D80()) ? true : false);
-        ((Widget_in90E30*)pThis)->p178->Slot10(sub_0000000142A47E70(sub_0000000140452D80()) ? true : false);
-        if (sub_000000014040F370(((Widget_in90E30*)pThis)->p178))
+        (*(Object_143F90E30 **)&(pThis)->p178)->Slot9(sub_0000000142A47E70(sub_0000000140452D80()) ? true : false);
+        (*(Object_143F90E30 **)&(pThis)->p178)->Slot10(sub_0000000142A47E70(sub_0000000140452D80()) ? true : false);
+        if (sub_000000014040F370((*(Object_143F90E30 **)&(pThis)->p178)))
         {
-            Widget_in90E30* pLocal1 = ((Widget_in90E30*)FindDescendant((Widget*)((Widget_in90E30*)pThis), (char const*)"Container"));
+            Widget* pLocal1 = (FindDescendant((pThis), (char const*)"Container"));
             if (pLocal1)
             {
-                Object_143F90E30* pLocal2 = ((Widget_in90E30*)pThis)->p178;
+                Object_143F90E30* pLocal2 = (*(Object_143F90E30 **)&(pThis)->p178);
                 Object_143F90E30_1 tLocal3;
                 void* pLocal4 = GetRect(pLocal1, &tLocal3);
                 sub_00000001415B0A30(pLocal2, pLocal4);
@@ -335,6 +334,6 @@ void* sub_0000000143F91250(HUDMessagePanel* pThis, void* pArg2, void* pArg3)
     pThis->n188 = 20;
     pThis->n18C = 78;
     pThis->m_horizontalPadding = 0;
-    return (Object_1415B5BF0*)pThis;
+    return pThis;
 }
 

@@ -11,7 +11,6 @@
 
 
 struct Interface_143EEFA20;
-struct Object_143EEFA20;
 
 
 struct Interface_143EEFA20
@@ -42,12 +41,6 @@ struct Interface_143EEFA20
     virtual void vf23();
     virtual void vf24();
 };
-struct Object_143EEFA20
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
-
 
 // 0x0000000143EEFA20
 void sub_0000000143EEFA20(ChronicleSetsListPanel* pThis, unsigned char nArg2, int nArg3)
@@ -73,6 +66,6 @@ void sub_0000000143EEFA20(ChronicleSetsListPanel* pThis, unsigned char nArg2, in
         return;
     }
     void* pLocal8 = pThis->m_itemListWidget;
-    sub_00000001416872D0((Object_140533780*)pLocal8, nLocal6, 0, 0);
+    sub_00000001416872D0((RecyclingListWidget*)pLocal8, nLocal6, 0, 0);
 }
 

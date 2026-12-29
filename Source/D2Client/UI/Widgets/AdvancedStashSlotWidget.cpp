@@ -34,15 +34,12 @@ struct Object_14038C1A0;
 struct Object_14041E570;
 struct Object_14041E570_1;
 struct Object_14069E570;
-struct Object_14088CEF0;
-struct Object_1408CA670;
 struct Object_1408CA670_2;
 struct Object_1408CA670_4;
 struct Object_1408CA870_3;
 struct Object_1408CAA20;
 struct Object_1408CB6E0_2;
 struct Object_1408CBB30;
-struct Object_1408CBF00;
 struct Object_1408CBF00_inCAA20;
 struct Object_1408CBF00_inCAF40;
 struct Object_1408CBF20_1;
@@ -96,23 +93,6 @@ struct Interface_1408CB3B0
     virtual void vf26(void*);
     virtual void vf27(void*, unsigned char);
 };
-struct Object_14088CEF0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x5D0];
-    unsigned char n5D8;                     // 0x5D8
-    char _unk0x5D9[0x27];
-    void* p600;                             // 0x600
-    void* p608;                             // 0x608
-    float f610;                             // 0x610
-    char _unk0x614[0x4];
-    unsigned char n618;                     // 0x618
-};
-struct Object_1408CA670
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
 struct Object_1408CA670_2
 {
     Object_1408CA670_2() = default; Object_1408CA670_2(int);
@@ -144,11 +124,6 @@ struct Object_1408CB6E0_2
 struct Object_1408CBB30
 {
     void* _unk0x00[2];
-};
-struct Object_1408CBF00
-{
-    char _unk0x00[0x608];
-    void* p608;                             // 0x608
 };
 struct Object_1408CBF00_inCAA20
 {
@@ -326,7 +301,7 @@ float sub_00000001408CA5F0(AdvancedStashSlotWidget* pThis)
         sub_00000001409F6330(pThis->p600);
     sub_0000000140744050((S*)(&pThis->m_textBox.pVTable));
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->m_itemCode.pData));
-    return sub_0000000140727BC0((Object_140727BC0*)pThis);
+    return sub_0000000140727BC0(pThis);
 }
 
 // 0x00000001408CA670
@@ -350,7 +325,7 @@ void sub_00000001408CA670(AdvancedStashSlotWidget* pThis)
     (*(int*)&tLocal4.n28) = 2;
     tLocal4.n2C = 2;
     void* pLocal5 = (unsigned char*)&pThis->m_textBox.pVTable;
-    sub_000000014069E570((Object_14069E570*)pLocal5, (Object_14040DB70*)(&tLocal4));
+    sub_000000014069E570((TextBoxWidget*)pLocal5, (Object_14040DB70*)(&tLocal4));
     if (!pThis->m_cellSize.x && !pThis->m_cellSize.y)
     {
         void* pLocal7;
@@ -370,7 +345,7 @@ void sub_00000001408CA870(AdvancedStashSlotWidget* pThis)
     {
         return;
     }
-    sub_000000014088DB70((Object_140533780*)pThis, (UNIT*)pLocal1);
+    sub_000000014088DB70(pThis, (UNIT*)pLocal1);
     int nLocal2 = sub_00000001408CB310((D2AdvancedStashSlotWidgetStrc*)pThis);
     void* pLocal3 = AdvancedStashGetItem((UNIT*)pLocal1, nLocal2);
     pThis->p608 = pLocal3;
@@ -395,11 +370,11 @@ void sub_00000001408CA870(AdvancedStashSlotWidget* pThis)
 // 0x00000001408CAA20
 void sub_00000001408CAA20(AdvancedStashSlotWidget* pThis)
 {
-    Object_140C6BB50* pLocal1 = (Object_140C6BB50*)sub_00000001408CBF00((Object_1408CBF00*)((Object_1408CBF00_inCAA20*)pThis));
+    Object_140C6BB50* pLocal1 = (Object_140C6BB50*)sub_00000001408CBF00((pThis));
     bool bLocal2 = sub_0000000140C6BB50(pLocal1);
     unsigned char nLocal3 = pLocal1 && bLocal2 ? false : true;
     UNIT* pLocal4 = (UNIT*)GetItemInCursor();
-    unsigned char nLocal5 = !sub_00000001415E72B0(((Object_1408CBF00_inCAA20*)pThis)) && !sub_00000001415E72F0((D2UIWidgetStrc*)((Object_1408CBF00_inCAA20*)pThis)) ? false : true;
+    unsigned char nLocal5 = !sub_00000001415E72B0((pThis)) && !sub_00000001415E72F0((D2UIWidgetStrc*)(pThis)) ? false : true;
     if (nLocal3)
     {
         if (sub_0000000140336790() && nLocal5 && !pLocal4)
@@ -450,7 +425,7 @@ void* sub_00000001408CAEA0(AdvancedStashSlotWidget* pThis, void* pArg2)
 // 0x00000001408CAEE0
 void sub_00000001408CAEE0(AdvancedStashSlotWidget* pThis, void* pArg2)
 {
-    void* pLocal1 = sub_00000001408CBF00((Object_1408CBF00*)pThis);
+    void* pLocal1 = sub_00000001408CBF00(pThis);
     void* pLocal2 = sub_00000001408CBE70(pThis);
     if (!sub_0000000140C6BB50(pLocal1))
         return;
@@ -460,8 +435,8 @@ void sub_00000001408CAEE0(AdvancedStashSlotWidget* pThis, void* pArg2)
 // 0x00000001408CAF40
 void sub_00000001408CAF40(AdvancedStashSlotWidget* pThis, void* pArg2, unsigned char page)
 {
-    Object_140C6BB50* pLocal1 = (Object_140C6BB50*)sub_00000001408CBF00((Object_1408CBF00*)((Object_1408CBF00_inCAF40*)pThis));
-    void* pLocal2 = sub_00000001408CBE70(((Object_1408CBF00_inCAF40*)pThis));
+    Object_140C6BB50* pLocal1 = (Object_140C6BB50*)sub_00000001408CBF00((pThis));
+    void* pLocal2 = sub_00000001408CBE70((pThis));
     if (!sub_0000000140C6BB50(pLocal1))
         return;
     switch (Byte(page))
@@ -483,7 +458,7 @@ void sub_00000001408CAF40(AdvancedStashSlotWidget* pThis, void* pArg2, unsigned 
 }
 
 // 0x00000001408CB050
-void sub_00000001408CB050(Object_1408CBF00* pArg1, void* pArg2, unsigned char page, unsigned char nArg4)
+void sub_00000001408CB050(AdvancedStashSlotWidget* pArg1, void* pArg2, unsigned char page, unsigned char nArg4)
 {
     Object_140C6BB50* pLocal1 = (Object_140C6BB50*)sub_00000001408CBF00(pArg1);
     void* pLocal2 = sub_00000001408CBE70(pArg1);
@@ -511,7 +486,7 @@ void sub_00000001408CB050(Object_1408CBF00* pArg1, void* pArg2, unsigned char pa
 // 0x00000001408CB180
 void sub_00000001408CB180(AdvancedStashSlotWidget* pThis)
 {
-    Object_140C6BB50* pLocal1 = (Object_140C6BB50*)sub_00000001408CBF00((Object_1408CBF00*)pThis);
+    Object_140C6BB50* pLocal1 = (Object_140C6BB50*)sub_00000001408CBF00(pThis);
     void* pLocal2 = sub_00000001408CBE70(pThis);
     if (!sub_0000000140C6BB50(pLocal1))
         return;
@@ -542,7 +517,7 @@ int sub_00000001408CB310(D2AdvancedStashSlotWidgetStrc* pArg1)
 void sub_00000001408CB3B0(AdvancedStashSlotWidget* pThis, void* pArg2)
 {
     void* pLocal1 = sub_00000001408CBE70(pThis);
-    void* pLocal2 = sub_00000001408CBF00((Object_1408CBF00*)pThis);
+    void* pLocal2 = sub_00000001408CBF00(pThis);
     unsigned char nLocal3 = (unsigned char)sub_0000000140C6BB50((Object_140C6BB50*)pLocal2);
     void* pLocal4 = GetItemInCursor();
     if (!pLocal4 && nLocal3)
@@ -599,7 +574,7 @@ void sub_00000001408CB3B0(AdvancedStashSlotWidget* pThis, void* pArg2)
 // 0x00000001408CB5C0
 void* sub_00000001408CB5C0(AdvancedStashSlotWidget* pThis, void* pArg2)
 {
-    Object_140C6BB50* pLocal1 = (Object_140C6BB50*)sub_00000001408CBF00((Object_1408CBF00*)pThis);
+    Object_140C6BB50* pLocal1 = (Object_140C6BB50*)sub_00000001408CBF00(pThis);
     unsigned char nLocal2 = sub_0000000140892660();
     bool bLocal3 = sub_0000000140C6BB50(pLocal1);
     unsigned char nLocal4 = *(unsigned char*)sub_0000000140892460((unsigned char*)(&bLocal3), (unsigned char*)(&nLocal2));
@@ -611,12 +586,12 @@ void* sub_00000001408CB5C0(AdvancedStashSlotWidget* pThis, void* pArg2)
         {
             if (OsInputIsKeyDown(16) && sub_0000000140746560())
             {
-                sub_00000001408CB050((Object_1408CBF00*)pThis, &pArg2, 3, nLocal4);
+                sub_00000001408CB050(pThis, &pArg2, 3, nLocal4);
                 nLocal6 = 1;
             }
             else if (sub_0000000140550B90(pLocal1))
             {
-                sub_00000001408CB050((Object_1408CBF00*)pThis, &pArg2, 0, nLocal4);
+                sub_00000001408CB050(pThis, &pArg2, 0, nLocal4);
                 nLocal6 = 1;
             }
         }
@@ -753,7 +728,7 @@ void* sub_00000001408CBE70(void* pArg1)
 }
 
 // 0x00000001408CBF00
-void* sub_00000001408CBF00(Object_1408CBF00* pArg1)
+void* sub_00000001408CBF00(AdvancedStashSlotWidget* pArg1)
 {
     return pArg1->p608;
 }
@@ -789,7 +764,7 @@ void* sub_00000001408CC740(AdvancedStashSlotWidget* pThis, void* pArg2, void* pA
     pThis->m_emptyOpacity = 0.2f;
     void* pLocal1 = (unsigned char*)&pThis->m_textBox.pVTable;
     Control_14064A530((TextBoxWidget*)pLocal1, (void*)"countText", pThis);
-    return (Object_14088CEF0*)pThis;
+    return pThis;
 }
 
 // 0x00000001408CC820
@@ -877,7 +852,7 @@ void* Control_14064A530(TextBoxWidget* pThis, void* pArg2, void* pArg3)
     sub_0000000140339830(&pThis->n200);
     pThis->n228 = 0;
     pThis->n22C = 0;
-    return (Object_1415B00B0*)pThis;
+    return pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001408CD0B0, 0x00000001408CD120

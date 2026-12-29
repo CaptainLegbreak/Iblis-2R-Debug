@@ -10,9 +10,7 @@
 
 
 struct Object_140356B90;
-struct Object_141598790;
 struct Object_143F82650;
-struct Object_143F82E70;
 
 
 struct Object_140356B90
@@ -24,13 +22,6 @@ struct Object_143F82650
     int n00;                                // 0x00
     int n04;                                // 0x04
 };
-struct Object_143F82E70
-{
-    void* p00;                          // 0x00
-    char _unk0x08[0xB80];
-    int nB88;                           // 0xB88
-};
-
 extern char g_00000001489D09B0[];   // 0x00000001489D09B0
 
 
@@ -50,7 +41,7 @@ void sub_0000000143F82650(CharacterStatLevelUpButtonWidget* pThis)
     sub_00000001415907E0(pLocal13, pLocal10, pLocal7, pLocal4, &tLocal2, 1);
     sub_0000000140356B90(&tLocal3);
     sub_0000000140356B90(&tLocal2);
-    Object_141598790* modal = (Object_141598790*)sub_00000001415969B0((void*)"ConfirmationModal");
+    ConfirmationModal* modal = (ConfirmationModal*)sub_00000001415969B0((void*)"ConfirmationModal");
 #line 96 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\CharacterStatLevelUpButtonWidget.cpp"
     if (BC_VERIFY(modal))
     {
@@ -72,6 +63,6 @@ void* sub_0000000143F82E70(CharacterStatLevelUpButtonWidget* pThis, void* pArg2,
     sub_00000001415D9970(pThis, pArg2, pArg3);
     (void*&)pThis->pVTable = g_00000001489D09B0;
     pThis->m_statsIndex = 0;
-    return (Object_143F82E70*)pThis;
+    return pThis;
 }
 

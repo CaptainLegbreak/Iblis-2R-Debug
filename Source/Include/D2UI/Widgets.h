@@ -449,7 +449,8 @@ struct Panel : Widget
     char _unk0x8E[0x2];
     WidgetString m_defaultWidget[5];                // 0x90
     unsigned int m_defaultWidgetCount;              // 0x158
-    char _unk0x15C[0xC];
+    char _unk0x15C[0x4];
+    void * n160;                                    // 0x160
 };
 
 struct LoadScreenPanel : Panel
@@ -588,7 +589,8 @@ struct InventoryItemWidget : FocusableWidget
     IntPoint m_cellSize;                            // 0x5B8
     int n5C0;                                       // 0x5C0
     int n5C4;                                       // 0x5C4
-    char _unk0x5C8[0x8];
+    int n5C8;                                       // 0x5C8
+    char _unk0x5CC[0x4];
     void* p5D0;                                     // 0x5D0
 };
 
@@ -648,7 +650,9 @@ struct ButtonWidget : FocusableWidget
     bool m_acceptsReturnKey;                        // 0x67B
     bool m_acceptsEscKeyEverywhere;                 // 0x67C
     bool m_controllerRequireHold;                   // 0x67D
-    char _unk0x67E[0x142];
+    char _unk0x67E[0x2];
+    unsigned char n680;                             // 0x680
+    char _unk0x681[0x13F];
     WidgetString m_filename;                        // 0x7C0
     int m_normalFrame;                              // 0x7E8
     int m_pressedFrame;                             // 0x7EC
@@ -670,7 +674,8 @@ struct ButtonWidget : FocusableWidget
     int m_pointSize;                                // 0xABC
     IntRectMargin m_textMargin;                     // 0xAC0
     D2WinFontColor m_tooltipColor;                  // 0xAD0
-    char _unk0xAE0[0x28];
+    unsigned char nAE0;                             // 0xAE0
+    char _unk0xAE1[0x27];
     WidgetString m_disabledTooltipString;           // 0xB08
     IntPoint m_tooltipOffset;                       // 0xB30
     bool m_tooltipIsTopAligned;                     // 0xB38
@@ -1275,7 +1280,9 @@ struct TabBarWidget : FocusableWidget
     IntPoint m_tabRightIndicatorPosition;           // 0x16B8
     bool m_truncateText;                            // 0x16C0
     bool m_showFullTextWhenTabActive;               // 0x16C1
-    char _unk0x16C2[0xE6];
+    char _unk0x16C2[0x2];
+    int n16C4;                                      // 0x16C4
+    char _unk0x16C8[0xE0];
 };
 
 struct ButtonLegendScrollWidget : ButtonLegendWidget
@@ -1340,7 +1347,8 @@ struct SliderWidget : FocusableWidget
     char _unk0x589[0x7];
     WidgetMessage m_onUpdateMessage;                // 0x590
     int m_increment;                                // 0x6B0
-    char _unk0x6B4[0x14];
+    char _unk0x6B4[0x10];
+    int n6C4;                                       // 0x6C4
 };
 
 struct GridImageWidget : ImageWidget
@@ -1368,7 +1376,8 @@ struct SettingsSliderWidget : SliderWidget
 
 struct ListWidget : ScrollViewWidget
 {
-    char _unk0xD0[0x10];
+    char _unk0xD0[0x8];
+    void * nD8;                                     // 0xD8
     WidgetMessage m_itemSelectionMessage;           // 0xE0
     bool m_isHoverList;                             // 0x200
     bool m_selectItemsOnControllerFocus;            // 0x201
@@ -1391,7 +1400,8 @@ struct CandidateListPanel : Panel
 
 struct InputTextBoxWidget : FocusableWidget
 {
-    char _unk0x558[0x30];
+    char _unk0x558[0x28];
+    void * n580;                                    // 0x580
     bool m_alwaysAcceptsKeyInput;                   // 0x588
     char _unk0x589[0x3];
     OsVirtualKeyboard::Type m_virtualKeyboardType;  // 0x58C
@@ -1472,7 +1482,7 @@ struct CarouselWidget : FocusableWidget
     WidgetString m_states[16];                      // 0x558
     char _unk0x7D8[0x10];
     unsigned int m_statesCount;                     // 0x7E8
-    char _unk0x7EC[0x4];
+    int n7EC;                                       // 0x7EC
     bool m_textClickedChangesState;                 // 0x7F0
     char _unk0x7F1[0xF];
     D2WinFontStyle m_style;                         // 0x800
@@ -1896,7 +1906,8 @@ struct ChronicleRewardsPanel : OptionsPanel
 
 struct ChronicleRewardsPanelEntry : FocusableWidget
 {
-    char _unk0x558[0x8];
+    unsigned char n558;                             // 0x558
+    char _unk0x559[0x7];
     void* p560;                                     // 0x560
     void* m_progressBar;                            // 0x568
     void* m_completionText;                         // 0x570
@@ -2532,7 +2543,8 @@ struct SkillSelectPanel : Panel
     void* m_buttonTemplate;                         // 0xC88
     void* m_selectionTray;                          // 0xC90
     void* pC98;                                     // 0xC98
-    char _unk0xCA0[0x18];
+    unsigned char nCA0;                             // 0xCA0
+    char _unk0xCA1[0x17];
     void* pCB8;                                     // 0xCB8
     bool m_wrapFocusHorizontal;                     // 0xCC0
     bool m_wrapFocusVertical;                       // 0xCC1
@@ -2548,12 +2560,16 @@ struct QuestLogPanel : Panel
     int n168;                                       // 0x168
     int m_gridColumnPositions[3];                   // 0x16C
     int m_gridRowPositions[2];                      // 0x178
-    char _unk0x180[0x858];
+    unsigned char n180;                             // 0x180
+    char _unk0x181[0xEF];
+    unsigned char n270;                             // 0x270
+    char _unk0x271[0x767];
 };
 
 struct QuestLogSpeechPanel : Modal
 {
-    char _unk0x2A0[0x8];
+    unsigned char n2A0;                             // 0x2A0
+    char _unk0x2A1[0x7];
     void* p2A8;                                     // 0x2A8
     void* p2B0;                                     // 0x2B0
 };
@@ -2707,9 +2723,20 @@ struct HirelingSkillIconWidget : FocusableWidget
     unsigned char n558;                             // 0x558
     char _unk0x559[0x13F];
     unsigned char n698;                             // 0x698
-    char _unk0x699[0x29F];
+    char _unk0x699[0x27];
+    unsigned char n6C0;                             // 0x6C0
+    char _unk0x6C1[0x9F];
+    int n760;                                       // 0x760
+    char _unk0x764[0x1B4];
+    unsigned char n918;                             // 0x918
+    char _unk0x919[0xF];
+    unsigned char n928;                             // 0x928
+    char _unk0x929[0xF];
     WidgetString m_skillIconFilename;               // 0x938
-    char _unk0x960[0x10];
+    int n960;                                       // 0x960
+    int n964;                                       // 0x964
+    int n968;                                       // 0x968
+    int n96C;                                       // 0x96C
 };
 
 struct HirelingInventoryPanel : Panel

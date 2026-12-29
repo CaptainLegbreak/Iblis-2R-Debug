@@ -23,7 +23,6 @@ struct Object_140468DB0;
 struct Object_140468F30;
 struct Object_140468FB0;
 struct Object_140469030;
-struct Object_140469250;
 struct Object_140469250_1;
 struct Object_140469250_2;
 struct Object_140469250_3;
@@ -155,11 +154,6 @@ struct Object_140469030
     unsigned char n25;                      // 0x25
     unsigned char n26;                      // 0x26
     unsigned char n27;                      // 0x27
-};
-struct Object_140469250
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
 };
 struct Object_140469250_1
 {

@@ -155,7 +155,7 @@ void sub_0000000140751500(ScrollOfInifussPanel* pThis)
                     float fLocal18 = ((Object_1403BE340*)sub_000000014060B0C0(&fLocal17, &fLocal16))->f00;
                     pThis->f170[stone] = fLocal18;
                     void* pLocal19 = (void*)((long long(&)[1])pThis->p1C0)[stone];
-                    sub_000000014069E5A0((Object_14069E5A0*)pLocal19, fLocal18);
+                    sub_000000014069E5A0((AbstractImageWidget*)pLocal19, fLocal18);
                 }
             }
             else
@@ -210,7 +210,7 @@ void sub_0000000140751A20(ScrollOfInifussPanel* pThis, Object_14069B370* pArg2)
         sub_000000014158F900();
         return;
     }
-    OnMessage((Widget*)pThis, pArg2);
+    OnMessage(pThis, pArg2);
 }
 
 // 0x0000000140751AF0
@@ -316,7 +316,7 @@ void* sub_0000000140752E80(ScrollOfInifussPanel* pThis, void* pArg2, void* pArg3
     __stosb((unsigned char*)(&pThis->p190), 0, 8);
     __stosb((unsigned char*)(&pThis->p198), 0, 40);
     __stosb((unsigned char*)(&pThis->p1C0), 0, 40);
-    return (Object_1415B5BF0*)pThis;
+    return pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140752E30

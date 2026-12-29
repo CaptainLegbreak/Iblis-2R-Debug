@@ -49,7 +49,6 @@ struct Object_140411890_6;
 struct Object_140411890_7;
 struct Object_140411890_8;
 struct Object_140412150;
-struct Object_140412660;
 struct Object_140412660_2;
 struct Object_140412BB0_1;
 struct Object_140413090;
@@ -94,7 +93,6 @@ struct Object_140416A20_5;
 struct Object_140416A20_6;
 struct Object_140416A20_7;
 struct Object_140416E80;
-struct Object_140417200;
 struct Object_140417200_2;
 struct Object_140418E30_1;
 struct Object_140418F90;
@@ -522,11 +520,6 @@ struct Object_140412150
     int n00;                                // 0x00
     int n04;                                // 0x04
 };
-struct Object_140412660
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
 struct Object_140412660_2
 {
     void* p00;                          // 0x00
@@ -736,11 +729,6 @@ struct Object_140416E80
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
-};
-struct Object_140417200
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
 };
 struct Object_140417200_2
 {

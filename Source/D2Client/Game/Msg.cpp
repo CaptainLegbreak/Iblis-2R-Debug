@@ -68,17 +68,14 @@ struct Object_140483290_1;
 struct Object_140483350;
 struct Object_140483350_1;
 struct Object_1404833E0;
-struct Object_1404833E0_1;
 struct Object_140483560;
 struct Object_140483560_1;
-struct Object_140483560_2;
 struct Object_140483840_1;
 struct Object_140483840_2;
 struct Object_140483BF0;
 struct Object_140483BF0_10;
 struct Object_140483BF0_1;
 struct Object_140483BF0_2;
-struct Object_140483BF0_3;
 struct Object_140483BF0_4;
 struct Object_140483BF0_5;
 struct Object_140483BF0_6;
@@ -644,25 +641,6 @@ struct Object_1404833E0
     char _unk0x95[0x10B];
 };
 #pragma pack(pop)
-#pragma pack(push, 1)
-struct Object_1404833E0_1
-{
-    char _unk0x00[0x45];
-    unsigned char n45;                  // 0x45
-    char _unk0x46[0x5FD];
-    int n643;                           // 0x643
-    char _unk0x647[0x388];
-    unsigned char n9CF;                 // 0x9CF
-    char _unk0x9D0[0x1A];
-    unsigned char n9EA;                 // 0x9EA
-    char _unk0x9EB[0x17];
-    unsigned char nA02;                 // 0xA02
-    char _unk0xA03[0x10F];
-    unsigned char nB12;                 // 0xB12
-    char _unk0xB13[0x3];
-    unsigned char nB16;                 // 0xB16
-};
-#pragma pack(pop)
 struct Object_140483560
 {
     unsigned char n00;                  // 0x00
@@ -682,15 +660,6 @@ struct Object_140483560_1
     void* p10;                          // 0x10
     unsigned char n18;                  // 0x18
     char _unk0x19[0x47];
-};
-#pragma pack(pop)
-#pragma pack(push, 1)
-struct Object_140483560_2
-{
-    char _unk0x00[0x41];
-    unsigned short n41;                 // 0x41
-    char _unk0x43[0x9A7];
-    unsigned char n9EA;                 // 0x9EA
 };
 #pragma pack(pop)
 struct Object_140483840_1
@@ -719,13 +688,6 @@ struct Object_140483BF0_10
 struct Object_140483BF0_2
 {
     void* p00;                          // 0x00
-};
-struct Object_140483BF0_3
-{
-    char _unk0x00[0x65C];
-    unsigned short n65C;                // 0x65C
-    char _unk0x65E[0x371];
-    E8 n9CF;                            // 0x9CF
 };
 struct Object_140484050
 {

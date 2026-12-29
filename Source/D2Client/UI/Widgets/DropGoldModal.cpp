@@ -18,7 +18,6 @@ struct Object_1415E7330;
 struct Object_143F89020;
 struct Object_143F897E0_1;
 struct Object_143F89B30_1;
-struct Object_143F8AC20;
 struct Object_143F8AE50;
 struct Object_143F8AE50_1;
 struct Object_143F8B1B0;
@@ -49,14 +48,6 @@ struct Object_143F897E0_1
 struct Object_143F89B30_1
 {
     void* p00;                          // 0x00
-};
-struct Object_143F8AC20
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x500];
-    int n508;                               // 0x508
-    int n50C;                               // 0x50C
-    void* p510;                             // 0x510
 };
 struct Object_143F8AE50
 {
@@ -136,7 +127,7 @@ void sub_0000000143F88980(DropGoldModal* pThis)
     if (sub_0000000140336790() && pThis->p510)
     {
         void* pLocal1 = pThis->p510;
-        sub_0000000141603AD0((Object_141603AD0*)pLocal1, 1);
+        sub_0000000141603AD0((InputTextBoxWidget*)pLocal1, 1);
     }
     sub_00000001404D6190(0, 1);
     void* pLocal2 = UISystem::GetPropertyStore();
@@ -202,7 +193,7 @@ void sub_0000000143F88980(DropGoldModal* pThis)
     {
         D2StringViewStrc tLocal16;
         sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal16)), pLocal3);
-        sub_00000001415D8460((Object_140533780*)pLocal15, &tLocal16);
+        sub_00000001415D8460((TextBoxWidget*)pLocal15, &tLocal16);
     }
     else
     {
@@ -211,7 +202,7 @@ void sub_0000000143F88980(DropGoldModal* pThis)
         {
             D2StringViewStrc tLocal18;
             sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal18)), pLocal4);
-            sub_00000001415D8460((Object_140533780*)pLocal17, &tLocal18);
+            sub_00000001415D8460((TextBoxWidget*)pLocal17, &tLocal18);
         }
     }
     void* pLocal19 = pThis->p510;
@@ -221,7 +212,7 @@ void sub_0000000143F88980(DropGoldModal* pThis)
     if (nLocal21)
     {
         void* pLocal22 = pThis->p510;
-        sub_000000014161E570((Object_141603AD0*)pLocal22, nLocal21);
+        sub_000000014161E570((NumericInputTextBoxWidget*)pLocal22, nLocal21);
     }
     sub_00000001415F20C0(pThis);
     sub_00000001415E7330((Object_1415E7330**)pThis->p510);
@@ -253,7 +244,7 @@ void sub_0000000143F89020(DropGoldModal* pThis, Object_143F89020* pArg2)
         void* pLocal8;
         if (sub_00000001403670A0(pLocal5, sub_000000014035B680_Arg(&tLocal7, (void*)"SystemMessage", (void*)13)) && (pLocal8 = &pArg2->n88, sub_00000001403670A0(pLocal8, sub_000000014035B680_Arg(&tLocal6, (void*)"RenderingToHDChanged", (void*)20))))
         {
-            void* pLocal9 = sub_0000000140FC3390((Object_140FC3390*)pThis->p510);
+            void* pLocal9 = sub_0000000140FC3390((Widget*)pThis->p510);
             if (sub_0000000140561820(pLocal9))
             {
                 PropertyStore* pLocal10 = UISystem::GetPropertyStore();
@@ -268,7 +259,7 @@ void sub_0000000143F89020(DropGoldModal* pThis, Object_143F89020* pArg2)
 // 0x0000000143F892D0
 void sub_0000000143F892D0(DropGoldModal* pThis)
 {
-    void* pLocal1 = sub_0000000140FC3390((Object_140FC3390*)pThis->p510);
+    void* pLocal1 = sub_0000000140FC3390((Widget*)pThis->p510);
     int nLocal2 = 0;
     int dropGoldAmount = sub_0000000140FAF850(pLocal1, &nLocal2);
 #line 145 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp"
@@ -482,12 +473,12 @@ void* sub_0000000143F8AA70(int* pArg1, int* pArg2)
 }
 
 // 0x0000000143F8AC20
-void* sub_0000000143F8AC20(Object_143F8AC20* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F8AC20(DropGoldModal* pArg1, void* pArg2, void* pArg3)
 {
-    Object_141633AC0((ConfirmationModal*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489D25A8;
+    Object_141633AC0(pArg1, pArg2, pArg3);
+    (*(void **)&pArg1->pVTable) = g_00000001489D25A8;
     pArg1->n508 = 0;
-    pArg1->n50C = 0;
+    pArg1->m_maxGold = 0;
     pArg1->p510 = nullptr;
     return pArg1;
 }

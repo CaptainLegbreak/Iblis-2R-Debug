@@ -26,8 +26,6 @@ struct Object_143F94BB0_3;
 struct Object_143F94BB0_4;
 struct Object_143F94BB0_8;
 struct Object_143F95870;
-struct Object_143F95B10;
-struct Object_143F96820;
 struct bcDateTime;
 struct sub_00000001415F2B80_Object;
 
@@ -178,25 +176,6 @@ struct Object_143F95870
     virtual void Slot9(int);
     virtual void Slot10(int);
 };
-struct Object_143F95B10
-{
-    char _unk0x00[0x168];
-    Object_1415B7850* p168;                 // 0x168
-    Object_1415B7850* p170;                 // 0x170
-    Object_1415B7850* p178;                 // 0x178
-    void* p180;                             // 0x180
-};
-struct Object_143F96820
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x160];
-    void* p168;                             // 0x168
-    void* p170;                             // 0x170
-    void* p178;                             // 0x178
-    void* p180;                             // 0x180
-    int n188;                               // 0x188
-    int n18C;                               // 0x18C
-};
 struct bcDateTime
 {
     char _unk0x00[0x10];
@@ -243,7 +222,7 @@ void sub_0000000143F94BB0(HUDPanelHD* pThis)
     sub_0000000143F95DF0(pThis);
     if (pThis->n188 != -1 && nLocal1 > pThis->n188)
     {
-        sub_0000000143F95B10((Object_143F95B10*)pThis);
+        sub_0000000143F95B10(pThis);
         if (sub_0000000140336790())
         {
             Object_143F94BB0_2 tLocal3{By_94BB0::sub_000000014035B680_Arg((void*)"NotificationMessage", (void*)19), By_94BB0::sub_000000014035B680_Arg((void*)"LevelUp", (void*)7)};
@@ -255,7 +234,7 @@ void sub_0000000143F94BB0(HUDPanelHD* pThis)
         }
     }
     pThis->n188 = nLocal1;
-    if (g_000000014B8463C0 && !sub_00000001408C2D00((Object_1408C2D00*)pThis->p170) && !sub_00000001408C2D00((Object_1408C2D00*)pThis->p178) && pThis->p168 && !sub_00000001408C2D00((Object_1408C2D00*)pThis->p168))
+    if (g_000000014B8463C0 && !sub_00000001408C2D00((AnimatedImageWidget*)pThis->p170) && !sub_00000001408C2D00((AnimatedImageWidget*)pThis->p178) && pThis->p168 && !sub_00000001408C2D00((AnimatedImageWidget*)pThis->p168))
     {
         g_000000014B8463C0 = 0;
     }
@@ -304,10 +283,10 @@ void sub_0000000143F94BB0(HUDPanelHD* pThis)
                     ((bool(*)(void*, void*, unsigned char))sub_0000000140740770)(pLocal19, pLocal17, nLocal20);
                     void* pLocal21 = (void*)pThis->n190[nLocal13];
                     int nLocal22 = (int)((float)sub_000000014069E540(pLocal8) - (float)sub_00000001408DC000(pLocal8) * sub_000000014069E330((Object_14069E330*)pLocal8) * (float)(nLocal9 / nLocal10));
-                    sub_00000001415B0C20((Object_140533780*)pLocal21, nLocal22);
+                    sub_00000001415B0C20((Widget*)pLocal21, nLocal22);
                     void* pLocal23 = (void*)pThis->n190[nLocal13];
                     int nLocal24 = (int)((float)sub_00000001406BBDB0(pLocal8) + (float)sub_0000000140847840(pLocal8) * sub_000000014069E330((Object_14069E330*)pLocal8) * (float)(nLocal9 % nLocal10));
-                    ((void(*)(Object_140533780*, int))sub_00000001415B0BC0)((Object_140533780*)pLocal23, nLocal24);
+                    ((void(*)(Widget*, int))sub_00000001415B0BC0)((Widget*)pLocal23, nLocal24);
                     ++nLocal9;
                 }
                 else
@@ -386,37 +365,37 @@ void sub_0000000143F95AB0(void* pArg1)
 }
 
 // 0x0000000143F95B10
-void sub_0000000143F95B10(Object_143F95B10* pArg1)
+void sub_0000000143F95B10(HUDPanelHD* pArg1)
 {
     void* pLocal1 = (void*)TIME_GetNanoseconds();
     g_000000014B8463C0 = pLocal1;
-    if (pArg1->p168)
+    if ((*(Object_1415B7850 **)&pArg1->p168))
     {
-        pArg1->p168->Slot9(true);
-        pArg1->p168->Slot10(true);
-        Object_1415B7850* pLocal2 = pArg1->p168;
+        (*(Object_1415B7850 **)&pArg1->p168)->Slot9(true);
+        (*(Object_1415B7850 **)&pArg1->p168)->Slot10(true);
+        Object_1415B7850* pLocal2 = (*(Object_1415B7850 **)&pArg1->p168);
         sub_00000001415FD260(pLocal2, 1);
-        Object_1415B7850* pLocal3 = pArg1->p168;
+        Object_1415B7850* pLocal3 = (*(Object_1415B7850 **)&pArg1->p168);
         sub_00000001415B7850(pLocal3, 0);
     }
     if (pArg1->p180)
         sub_0000000143F5A340(pArg1->p180);
-    if (pArg1->p170)
+    if ((*(Object_1415B7850 **)&pArg1->p170))
     {
-        pArg1->p170->Slot9(true);
-        pArg1->p170->Slot10(true);
-        Object_1415B7850* pLocal4 = pArg1->p170;
+        (*(Object_1415B7850 **)&pArg1->p170)->Slot9(true);
+        (*(Object_1415B7850 **)&pArg1->p170)->Slot10(true);
+        Object_1415B7850* pLocal4 = (*(Object_1415B7850 **)&pArg1->p170);
         sub_00000001415FD260(pLocal4, 1);
-        Object_1415B7850* pLocal5 = pArg1->p170;
+        Object_1415B7850* pLocal5 = (*(Object_1415B7850 **)&pArg1->p170);
         sub_00000001415B7850(pLocal5, 0);
     }
-    if (pArg1->p178)
+    if ((*(Object_1415B7850 **)&pArg1->p178))
     {
-        pArg1->p178->Slot9(true);
-        pArg1->p178->Slot10(true);
-        Object_1415B7850* pLocal6 = pArg1->p178;
+        (*(Object_1415B7850 **)&pArg1->p178)->Slot9(true);
+        (*(Object_1415B7850 **)&pArg1->p178)->Slot10(true);
+        Object_1415B7850* pLocal6 = (*(Object_1415B7850 **)&pArg1->p178);
         sub_00000001415FD260(pLocal6, 1);
-        Object_1415B7850* pLocal7 = pArg1->p178;
+        Object_1415B7850* pLocal7 = (*(Object_1415B7850 **)&pArg1->p178);
         sub_00000001415B7850(pLocal7, 0);
     }
 }
@@ -492,6 +471,6 @@ void* sub_0000000143F96820(HUDPanelHD* pThis, void* pArg2, void* pArg3)
     pThis->p180 = nullptr;
     pThis->n188 = -1;
     pThis->m_skillsOnRow = 8;
-    return (Object_143F96820*)pThis;
+    return pThis;
 }
 

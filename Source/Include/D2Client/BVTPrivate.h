@@ -16,6 +16,10 @@ enum class GameVersion : unsigned char { Invalid = 0, Classic = 1, First = Class
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
 enum class E8 : unsigned char {};
 
+struct ListWidget;
+struct ScrollingSpeechWidget;
+struct SliderWidget;
+struct ToggleButtonWidget;
 struct Buffer;
 struct Capture_1407731A0;
 struct Capture_140773410;
@@ -167,7 +171,7 @@ void sub_0000000140791520();   // 0x0000000140791520
 void sub_0000000140791870();   // 0x0000000140791870
 void sub_0000000140792040();   // 0x0000000140792040
 void sub_00000001407926B0();   // 0x00000001407926B0
-void* sub_00000001407BC9C0(Object_1407BC9C0* pArg1, int nArg2);   // 0x00000001407BC9C0
+void* sub_00000001407BC9C0(ListWidget* pArg1, int nArg2);   // 0x00000001407BC9C0
 
 // ProcessGameplayBVT.cpp
 void sub_0000000140823980(int nTest, int nArg2, bool bLast);   // 0x0000000140823980
@@ -205,7 +209,7 @@ void sub_0000000140757C90();   // 0x0000000140757C90
 void sub_0000000140757DF0();   // 0x0000000140757DF0
 void sub_0000000140757FA0(int nArg1);   // 0x0000000140757FA0
 void* sub_00000001407657B0(Object_1407657B0** pArg1, Object_1407657B0* pArg2, void* pArg3, void* pArg4);   // 0x00000001407657B0
-int sub_00000001407715D0(Object_1407715D0* pArg1);   // 0x00000001407715D0
+int sub_00000001407715D0(SliderWidget* pArg1);   // 0x00000001407715D0
 
 // ProcessWarlockBVT.cpp
 void sub_00000001408152C0();   // 0x00000001408152C0
@@ -299,7 +303,7 @@ void* sub_00000001406A2C30(void*, void*);   // 0x00000001406A2C30
 void* sub_00000001406B5E40(void*, void*);   // 0x00000001406B5E40
 void* sub_000000014074AD70(void*, void*);   // 0x000000014074AD70
 void* sub_000000014074ADB0(void*, void*);   // 0x000000014074ADB0
-bool sub_000000014074C0B0(Object_14074C0B0*);   // 0x000000014074C0B0
+bool sub_000000014074C0B0(ToggleButtonWidget*);   // 0x000000014074C0B0
 bool sub_00000001407560A0(int);   // 0x00000001407560A0
 bool sub_0000000140756680(int);   // 0x0000000140756680
 void* sub_0000000140762AD0(void*, void*);   // 0x0000000140762AD0
@@ -443,7 +447,7 @@ void* sub_00000001408D7570(void*);   // 0x00000001408D7570
 void* sub_00000001408D75E0(void*);   // 0x00000001408D75E0
 void* sub_00000001408D9BC0(void*);   // 0x00000001408D9BC0
 void* sub_00000001408D9F50(void*);   // 0x00000001408D9F50
-void sub_00000001408DB240(Object_140533780*);   // 0x00000001408DB240
+void sub_00000001408DB240(ScrollingSpeechWidget*);   // 0x00000001408DB240
 void* sub_00000001408DC090(void*, void*, void*);   // 0x00000001408DC090
 void sub_00000001408DC2F0(void*);   // 0x00000001408DC2F0
 int StatsGetCurrentStat(UNIT*, int, unsigned short = 0);   // 0x0000000140912380

@@ -9,22 +9,12 @@
 
 
 struct Object_140356B90;
-struct Object_143F44260;
 
 
 struct Object_140356B90
 {
     char _unk0x00[0x120];
 };
-struct Object_143F44260
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x1D8];
-    int n1E0;                               // 0x1E0
-    int n1E4;                               // 0x1E4
-    int n1E8;                               // 0x1E8
-};
-
 extern char g_00000001489C58D8[];   // 0x00000001489C58D8
 
 
@@ -63,6 +53,6 @@ void* sub_0000000143F44260(HDRCalibrationPanel* pThis, void* pArg2, void* pArg3)
     pThis->n1E0 = 0;
     pThis->n1E4 = 0;
     pThis->n1E8 = 0;
-    return (Object_143F44260*)pThis;
+    return pThis;
 }
 

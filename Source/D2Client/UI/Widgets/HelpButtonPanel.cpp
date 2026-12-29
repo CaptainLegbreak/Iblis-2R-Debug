@@ -13,11 +13,9 @@ struct Interface_143F11A40;
 struct Object_140355A80;
 struct Object_140356B90;
 struct Object_14038FF10;
-struct Object_1415B16D0;
 struct Object_143F119F0;
 struct Object_143F119F0_1;
 struct Object_143F11A40_2;
-struct Object_143F120B0;
 struct sub_00000001403C03E0_Pair;
 struct sub_00000001415F2B80_Object;
 
@@ -68,17 +66,6 @@ struct Object_143F11A40_2
     int _unk0x1B4;
     void* _unk0x1B8[17];
 };
-struct Object_143F120B0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x160];
-    int n168;                               // 0x168
-    int n16C;                               // 0x16C
-    int n170;                               // 0x170
-    int n174;                               // 0x174
-    int n178;                               // 0x178
-    int n17C;                               // 0x17C
-};
 struct sub_00000001403C03E0_Pair
 {
     void* Make(void*);   // 0x00000001403C03E0
@@ -125,7 +112,7 @@ void sub_0000000143F11A40(HelpButtonPanel* pThis)
     }
     else
     {
-        void* pLocal8 = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"Help");
+        void* pLocal8 = sub_00000001415B16D0(pThis, (void*)"Help");
         if (pLocal8)
         {
             void* pLocal9 = sub_00000001406994F0(pLocal8, (void*)"Label");
@@ -136,9 +123,9 @@ void sub_0000000143F11A40(HelpButtonPanel* pThis)
                 {
                     Object_140348EF0 tLocal11;
                     sub_0000000140339830(&tLocal11);
-                    sub_00000001404109E0(&tLocal11, c_str(sub_00000001407447A0((Object_140533780*)pLocal9)), pLocal10);
+                    sub_00000001404109E0(&tLocal11, c_str(sub_00000001407447A0((TextBoxWidget*)pLocal9)), pLocal10);
                     ((sub_00000001403C03E0_Pair*)(&tLocal11))->Make(&tLocal3);
-                    sub_00000001415D8460((Object_140533780*)pLocal9, &tLocal3);
+                    sub_00000001415D8460((TextBoxWidget*)pLocal9, &tLocal3);
                     ((Interface_143F11A40*)pLocal9)->vf10(1);
                     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal11));
                 }
@@ -193,7 +180,7 @@ void* sub_0000000143F120B0(HelpButtonPanel* pThis, void* pArg2, void* pArg3)
     pThis->m_resolution640x480HelpPanelPosition.y = 0;
     pThis->n178 = 0;
     pThis->n17C = 0;
-    return (Object_143F120B0*)pThis;
+    return pThis;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F12270

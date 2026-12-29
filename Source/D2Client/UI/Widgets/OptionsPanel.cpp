@@ -12,6 +12,11 @@
 #include "D2Client/Types.h"
 
 
+struct OptionsPanel_View                 // members of a widget here that its class does not name yet
+{
+    char _unk0x00[0xD0];
+    float fD0;                              // 0xD0
+};
 struct Buffer;
 struct Buffer_inE3F50;
 struct D2ButtonWidgetStrc;
@@ -27,16 +32,12 @@ struct Object_140384120_1;
 struct Object_14038FF10;
 struct Object_14041E750;
 struct Object_14069E350;
-struct Object_140892770;
-struct Object_140FB2290;
 struct Object_140FC3390;
 struct Object_1415DAAE0;
 struct Object_142A48110;
 struct Object_142A481A0;
 struct Object_142A481A0_inDED40;
-struct Object_143ECD570;
 struct Object_143EDC4C0;
-struct Object_143EDC6A0;
 struct Object_143EDC6A0_1;
 struct Object_143EDC6A0_3;
 struct Object_143EDC980;
@@ -48,11 +49,9 @@ struct Object_143EDD020_6;
 struct Object_143EDD020_7;
 struct Object_143EDD020_8;
 struct Object_143EDD260_3;
-struct Object_143EDD260_inDC980;
 struct Object_143EDD360_2;
 struct Object_143EDD400_1;
 struct Object_143EDD400_2;
-struct Object_143EDD4A0;
 struct Object_143EDD4A0_1;
 struct Object_143EDD4A0_2;
 struct Object_143EDD4A0_3;
@@ -196,14 +195,6 @@ struct Object_143EDC4C0
 {
     char _unk0x00[0x88];
 };
-struct Object_143EDC6A0
-{
-    char _unk0x00[0x168];
-    void* p168;                         // 0x168
-    void* p170;                         // 0x170
-    char _unk0x178[0x20];
-    unsigned char n198;                 // 0x198
-};
 struct Object_143EDC6A0_1
 {
     Object_143EDC6A0_1();
@@ -275,14 +266,6 @@ struct Object_143EDD260_3
     virtual void Slot1();
     virtual void Slot2(void*);
 };
-struct Object_143EDD260_inDC980
-{
-    char _unk0x00[0x51];
-    unsigned char n51;                      // 0x51
-    char _unk0x52[0x126];
-    Object_14069E350* p178;                 // 0x178
-    unsigned char n180;                     // 0x180
-};
 struct Object_143EDD360_2
 {
     virtual void Slot0();
@@ -317,11 +300,6 @@ struct Object_143EDD400_2
     virtual void Slot8();
     virtual void Slot9();
     virtual void Slot10(bool);
-};
-struct Object_143EDD4A0
-{
-    char _unk0x00[0x198];
-    unsigned char n198;                     // 0x198
 };
 struct Object_143EDD4A0_1
 {
@@ -700,7 +678,7 @@ void sub_0000000143EDC4C0(OptionsPanel* pThis)
     }
     if ((Object_143EE4FD0*)pThis->p178 && bLocal1)
     {
-        Object_143EE4FD0* pLocal5 = (Object_143EE4FD0*)pThis->p178;
+        TableWidget* pLocal5 = (TableWidget*)pThis->p178;
         sub_0000000143EE4FD0(pLocal5, 1);
     }
     sub_00000001415B01F0(pThis);
@@ -723,7 +701,7 @@ void sub_0000000143EDC6A0(OptionsPanel* pThis)
     else
     {
         void* pLocal8 = sub_0000000143EDECB0(pThis);
-        if (pLocal8 && pLocal8 != (Object_143EDC6A0*)pThis)
+        if (pLocal8 && pLocal8 != (SettingsPanel*)pThis)
         {
             sub_0000000143EE6800(pLocal8, pThis->b198);
         }
@@ -751,27 +729,27 @@ void sub_0000000143EDC6A0(OptionsPanel* pThis)
 // 0x0000000143EDC980
 void sub_0000000143EDC980(OptionsPanel* pThis)
 {
-    if (((Object_143EDD260_inDC980*)pThis)->n51)
+    if ((pThis)->n51)
     {
-        Object_14038FF10* pLocal1 = (Object_14038FF10*)sub_0000000143EDECB0(((Object_143EDD260_inDC980*)pThis));
+        Object_14038FF10* pLocal1 = (Object_14038FF10*)sub_0000000143EDECB0((pThis));
         if (pLocal1)
             sub_0000000143EE6690(pLocal1);
-        Object_143ECD570* pLocal2 = (Object_143ECD570*)sub_0000000143EDED10(((Object_143EDD260_inDC980*)pThis));
+        ChroniclePanel* pLocal2 = (ChroniclePanel*)sub_0000000143EDED10((pThis));
         if (pLocal2)
             sub_0000000143ECC9C0(pLocal2);
     }
-    if (((Object_143EDD260_inDC980*)pThis)->p178)
+    if ((*(Object_14069E350 **)&(pThis)->p178))
     {
         sub_00000001415B6180(pThis);
-        for (int nLocal3 = 0; (unsigned long long)(long long)nLocal3 < (unsigned long long)sub_000000014069E350(((Object_143EDD260_inDC980*)pThis)->p178); ++nLocal3)
+        for (int nLocal3 = 0; (unsigned long long)(long long)nLocal3 < (unsigned long long)sub_000000014069E350((*(Widget **)&(pThis)->p178)); ++nLocal3)
         {
-            Object_14069E350* pLocal4 = ((Object_143EDD260_inDC980*)pThis)->p178;
+            Object_14069E350* pLocal4 = (*(Object_14069E350 **)&(pThis)->p178);
             WidgetSlots* pLocal5 = (WidgetSlots*)sub_00000001415B1770(pLocal4, nLocal3);
             void* pLocal6 = sub_00000001416B0720(pLocal5);
             if (pLocal6)
             {
                 unsigned char nLocal7 = 0;
-                void* pLocal8 = &((Object_143EDD260_inDC980*)pThis)->n180;
+                void* pLocal8 = &(pThis)->n180;
                 Object_143EDC980* pLocal9 = (Object_143EDC980*)sub_0000000143EE5800(pLocal8);
                 for (Object_143EDC980* pLocal10 = (Object_143EDC980*)sub_0000000143EE5A00(pLocal8); pLocal9 != pLocal10; ++pLocal9)
                 {
@@ -783,17 +761,17 @@ void sub_0000000143EDC980(OptionsPanel* pThis)
                         break;
                     }
                 }
-                Object_14069E350* pLocal13 = ((Object_143EDD260_inDC980*)pThis)->p178;
+                Object_14069E350* pLocal13 = (*(Object_14069E350 **)&(pThis)->p178);
                 sub_00000001416AF490(pLocal13, nLocal3, nLocal7);
-                if (nLocal7 && !sub_0000000143EE4CB0(((Object_143EDD260_inDC980*)pThis)) && sub_0000000143EE4CD0((Object_140533780*)((Object_143EDD260_inDC980*)pThis)->p178))
-                    sub_00000001415B61E0(((Object_143EDD260_inDC980*)pThis), pLocal6);
+                if (nLocal7 && !sub_0000000143EE4CB0((pThis)) && sub_0000000143EE4CD0((Widget*)(*(Object_14069E350 **)&(pThis)->p178)))
+                    sub_00000001415B61E0((pThis), pLocal6);
             }
         }
     }
     D2StringViewStrc tLocal14;
     D2StringViewStrc* pLocal15 = &tLocal14;
     sub_0000000143EDD260(pThis, (Object_140384120_1*)sub_0000000140384160((Object_140384160*)pLocal15, g_00000001489B308A));
-    sub_00000001415B5F80((D2UIWidgetStrc*)((Object_143EDD260_inDC980*)pThis));
+    sub_00000001415B5F80((D2UIWidgetStrc*)(pThis));
     OnOpened(pThis);
 }
 
@@ -940,19 +918,19 @@ void sub_0000000143EDD360(OptionsPanel* pThis)
 }
 
 // 0x0000000143EDD400
-void sub_0000000143EDD400(Object_140533780* pArg1, unsigned char nArg2)
+void sub_0000000143EDD400(OptionsPanel* pArg1, unsigned char nArg2)
 {
     if (!UISystem::GetRenderingToHD())
     {
-        (*(Object_143EDD400_1 **)&pArg1->a168)->Slot10(*(bool*)&nArg2);
-        ((Object_143EDD400_2 *)pArg1->p170)->Slot10(*(bool*)&nArg2);
+        (*(Object_143EDD400_1 **)&pArg1->m_leftPentagram)->Slot10(*(bool*)&nArg2);
+        ((Object_143EDD400_2 *)pArg1->m_rightPentagram)->Slot10(*(bool*)&nArg2);
     }
 }
 
 // 0x0000000143EDD4A0
-void sub_0000000143EDD4A0(Object_143EDD4A0* pArg1, void* pArg2)
+void sub_0000000143EDD4A0(OptionsPanel* pArg1, void* pArg2)
 {
-    if (pArg1->n198)
+    if ((*(unsigned char*)&pArg1->b198))
     {
         sub_0000000140355A80_Arg tLocal1{By_DD4A0::sub_000000014035B680_Arg((void*)"OptionsPanelMessage", (void*)19), By_DD4A0::sub_000000014035B680_Arg((void*)"CancelChanges", (void*)13)};
         sub_0000000140390D80(&tLocal1, pArg2);
@@ -989,7 +967,7 @@ bool sub_0000000143EDD880(Object_143EDD880* pArg1, void* pArg2)
         if (pLocal4)
         {
             int nLocal5;
-            if (nLocal3 != (nLocal5 = sub_0000000140FB2290((Object_140FB2290*)pLocal4)))
+            if (nLocal3 != (nLocal5 = sub_0000000140FB2290((Widget*)pLocal4)))
             {
                 void* pLocal6 = pArg1->p90;
                 ((Object_142A48110*)pLocal6)->sub_0000000142A48110(nLocal5);
@@ -1002,7 +980,7 @@ bool sub_0000000143EDD880(Object_143EDD880* pArg1, void* pArg2)
             if (pLocal7)
             {
                 int nLocal8;
-                if (nLocal3 != (nLocal8 = sub_00000001407715D0((Object_1407715D0*)pLocal7)))
+                if (nLocal3 != (nLocal8 = sub_00000001407715D0((SliderWidget*)pLocal7)))
                 {
                     void* pLocal9 = pArg1->p90;
                     ((Object_142A48110*)pLocal9)->sub_0000000142A48110(nLocal8);
@@ -1015,7 +993,7 @@ bool sub_0000000143EDD880(Object_143EDD880* pArg1, void* pArg2)
                 if (pLocal10)
                 {
                     int nLocal11;
-                    if (nLocal3 != (nLocal11 = sub_000000014169F8A0((Object_14169F8A0*)pLocal10)))
+                    if (nLocal3 != (nLocal11 = sub_000000014169F8A0((Widget*)pLocal10)))
                     {
                         void* pLocal12 = pArg1->p90;
                         ((Object_142A48110*)pLocal12)->sub_0000000142A48110(nLocal11);
@@ -1028,7 +1006,7 @@ bool sub_0000000143EDD880(Object_143EDD880* pArg1, void* pArg2)
                     if (pLocal13)
                     {
                         int nLocal14;
-                        if (sub_0000000140561820(sub_0000000140FC3390((Object_140FC3390*)pLocal13)) && nLocal3 != (nLocal14 = ((Object_143EDAC30_4*)sub_0000000140FC3D40(sub_0000000140FC3390((Object_140FC3390*)pLocal13)))->n00))
+                        if (sub_0000000140561820(sub_0000000140FC3390((Widget*)pLocal13)) && nLocal3 != (nLocal14 = ((Object_143EDAC30_4*)sub_0000000140FC3D40(sub_0000000140FC3390((Widget*)pLocal13)))->n00))
                         {
                             void* pLocal15 = pArg1->p90;
                             ((Object_142A48110*)pLocal15)->sub_0000000142A48110(nLocal14);
@@ -1041,7 +1019,7 @@ bool sub_0000000143EDD880(Object_143EDD880* pArg1, void* pArg2)
                         if (pLocal16)
                         {
                             int nLocal17;
-                            if (nLocal3 != (nLocal17 = sub_000000014074C0B0((Object_14074C0B0*)pLocal16)))
+                            if (nLocal3 != (nLocal17 = sub_000000014074C0B0((ToggleButtonWidget*)pLocal16)))
                             {
                                 void* pLocal18 = pArg1->p90;
                                 ((Object_142A48110*)pLocal18)->sub_0000000142A48110(nLocal17);
@@ -1059,7 +1037,7 @@ bool sub_0000000143EDD880(Object_143EDD880* pArg1, void* pArg2)
         }
         if (nLocal1)
         {
-            if (!sub_0000000143EE4AF0(pArg1->p90) && (sub_0000000143EE5090((Object_143EE5090*)pArg2) || pArg1->n110))
+            if (!sub_0000000143EE4AF0(pArg1->p90) && (sub_0000000143EE5090((OptionsPanel*)pArg2) || pArg1->n110))
             {
                 sub_0000000142A48330((Object_14044F180*)pArg1->p90);
             }
@@ -1088,21 +1066,21 @@ void sub_0000000143EDDBF0(Object_143EDDBF0* pArg1, void* pArg2)
             void* pLocal3 = sub_0000000143EE0A60(pLocal1);
             if (pLocal3)
             {
-                sub_0000000141697CE0((Object_1407715D0*)pLocal3, sub_000000014041E750((Object_14041E750*)pArg1->p90), 1, 0);
+                sub_0000000141697CE0((Widget*)pLocal3, sub_000000014041E750((Object_14041E750*)pArg1->p90), 1, 0);
             }
             else
             {
                 void* pLocal4 = sub_000000014169D2C0(pLocal1);
                 if (pLocal4)
                 {
-                    sub_00000001416B4890((Object_14169F8A0*)pLocal4, sub_000000014041E750((Object_14041E750*)pArg1->p90));
+                    sub_00000001416B4890((DropdownListWidget*)pLocal4, sub_000000014041E750((Object_14041E750*)pArg1->p90));
                 }
                 else
                 {
                     void* pLocal5 = sub_0000000140FBFED0(pLocal1);
                     if (pLocal5)
                     {
-                        sub_000000014161E570((Object_141603AD0*)pLocal5, sub_000000014041E750((Object_14041E750*)pArg1->p90));
+                        sub_000000014161E570((NumericInputTextBoxWidget*)pLocal5, sub_000000014041E750((Object_14041E750*)pArg1->p90));
                     }
                     else
                     {
@@ -1149,7 +1127,7 @@ void sub_0000000143EDDE20(Object_143EDDE20* pArg1, void* pArg2)
             void* pLocal3 = sub_0000000143EE0A60(pLocal1);
             if (pLocal3)
             {
-                sub_0000000141697CE0((Object_1407715D0*)pLocal3, sub_0000000142A47E70((Object_14044F180*)pArg1->p90), 1, 0);
+                sub_0000000141697CE0((Widget*)pLocal3, sub_0000000142A47E70((Object_14044F180*)pArg1->p90), 1, 0);
             }
             else
             {
@@ -1158,15 +1136,15 @@ void sub_0000000143EDDE20(Object_143EDDE20* pArg1, void* pArg2)
                 {
                     if (sub_0000000143EE4EE0(pArg1->p90))
                     {
-                        int nLocal5 = ((int(*)(Object_14169F8A0*, blz::string_view))sub_00000001416B4C50)((Object_14169F8A0*)pLocal4, blz::string_view((const char*)(((Object_142A481A0*)pArg1->p90)->sub_0000000142A481A0())));
+                        int nLocal5 = ((int(*)(DropdownListWidget*, blz::string_view))sub_00000001416B4C50)((DropdownListWidget*)pLocal4, blz::string_view((const char*)(((Object_142A481A0*)pArg1->p90)->sub_0000000142A481A0())));
                         if (nLocal5 >= 0)
                         {
-                            sub_00000001416B4890((Object_14169F8A0*)pLocal4, nLocal5);
+                            sub_00000001416B4890((DropdownListWidget*)pLocal4, nLocal5);
                         }
                     }
                     else
                     {
-                        sub_00000001416B4890((Object_14169F8A0*)pLocal4, sub_0000000142A47E70((Object_14044F180*)pArg1->p90));
+                        sub_00000001416B4890((DropdownListWidget*)pLocal4, sub_0000000142A47E70((Object_14044F180*)pArg1->p90));
                     }
                 }
                 else
@@ -1174,7 +1152,7 @@ void sub_0000000143EDDE20(Object_143EDDE20* pArg1, void* pArg2)
                     void* pLocal6 = sub_0000000140FBFED0(pLocal1);
                     if (pLocal6)
                     {
-                        sub_000000014161E570((Object_141603AD0*)pLocal6, sub_0000000142A47E70((Object_14044F180*)pArg1->p90));
+                        sub_000000014161E570((NumericInputTextBoxWidget*)pLocal6, sub_0000000142A47E70((Object_14044F180*)pArg1->p90));
                     }
                     else
                     {
@@ -1237,16 +1215,16 @@ void sub_0000000143EDE1C0(Object_143F080B0* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x0000000143EDE2A0
-void sub_0000000143EDE2A0(Object_143EDE2A0* pArg1, Object_143EE5090* pArg2, int nArg3)
+void sub_0000000143EDE2A0(Object_143EDE2A0* pArg1, OptionsPanel* pArg2, int nArg3)
 {
-    void* pLocal1 = FindDescendant((Widget*)pArg2, (char const*)c_str(&pArg1->n98));
+    void* pLocal1 = FindDescendant(pArg2, (char const*)c_str(&pArg1->n98));
     if (pLocal1 && pArg1->p90)
     {
         unsigned char nLocal2 = 0;
         void* pLocal3 = sub_0000000140FAE4D0(pLocal1);
         if (pLocal3)
         {
-            int nLocal4 = sub_0000000140FB2290((Object_140FB2290*)pLocal3);
+            int nLocal4 = sub_0000000140FB2290((Widget*)pLocal3);
             if (nLocal4 != nArg3)
             {
                 sub_000000014161B270(pLocal3, nArg3);
@@ -1258,10 +1236,10 @@ void sub_0000000143EDE2A0(Object_143EDE2A0* pArg1, Object_143EE5090* pArg2, int 
             void* pLocal5 = sub_0000000143EE0A60(pLocal1);
             if (pLocal5)
             {
-                int nLocal6 = sub_00000001407715D0((Object_1407715D0*)pLocal5);
+                int nLocal6 = sub_00000001407715D0((SliderWidget*)pLocal5);
                 if (nLocal6 != nArg3)
                 {
-                    sub_0000000141697CE0((Object_1407715D0*)pLocal5, nArg3, 1, 1);
+                    sub_0000000141697CE0((Widget*)pLocal5, nArg3, 1, 1);
                     nLocal2 = 1;
                 }
             }
@@ -1270,10 +1248,10 @@ void sub_0000000143EDE2A0(Object_143EDE2A0* pArg1, Object_143EE5090* pArg2, int 
                 void* pLocal7 = sub_000000014169D2C0(pLocal1);
                 if (pLocal7)
                 {
-                    int nLocal8 = sub_000000014169F8A0((Object_14169F8A0*)pLocal7);
+                    int nLocal8 = sub_000000014169F8A0((Widget*)pLocal7);
                     if (nLocal8 != nArg3)
                     {
-                        sub_00000001416B4890((Object_14169F8A0*)pLocal7, nArg3);
+                        sub_00000001416B4890((DropdownListWidget*)pLocal7, nArg3);
                         nLocal2 = 1;
                     }
                 }
@@ -1282,10 +1260,10 @@ void sub_0000000143EDE2A0(Object_143EDE2A0* pArg1, Object_143EE5090* pArg2, int 
                     void* pLocal9 = sub_0000000140FBFED0(pLocal1);
                     if (pLocal9)
                     {
-                        int nLocal10 = sub_0000000140561820(sub_0000000140FC3390((Object_140FC3390*)pLocal9)) ? ((Object_143EDAC30_4*)sub_0000000140FC3D40(sub_0000000140FC3390((Object_140FC3390*)pLocal9)))->n00 : -1;
+                        int nLocal10 = sub_0000000140561820(sub_0000000140FC3390((Widget*)pLocal9)) ? ((Object_143EDAC30_4*)sub_0000000140FC3D40(sub_0000000140FC3390((Widget*)pLocal9)))->n00 : -1;
                         if (nLocal10 != nArg3)
                         {
-                            sub_000000014161E570((Object_141603AD0*)pLocal9, nArg3);
+                            sub_000000014161E570((NumericInputTextBoxWidget*)pLocal9, nArg3);
                             nLocal2 = 1;
                         }
                     }
@@ -1294,7 +1272,7 @@ void sub_0000000143EDE2A0(Object_143EDE2A0* pArg1, Object_143EE5090* pArg2, int 
                         void* pLocal11 = sub_000000014074AC70(pLocal1);
                         if (pLocal11)
                         {
-                            int nLocal12 = sub_000000014074C0B0((Object_14074C0B0*)pLocal11);
+                            int nLocal12 = sub_000000014074C0B0((ToggleButtonWidget*)pLocal11);
                             if (nLocal12 != nArg3)
                             {
                                 sub_00000001415FBDC0((Object_1415FD020*)pLocal11, nArg3 ? true : false);
@@ -1316,7 +1294,7 @@ void sub_0000000143EDE2A0(Object_143EDE2A0* pArg1, Object_143EE5090* pArg2, int 
         }
         if (nLocal2)
         {
-            if (sub_0000000143EE5090((Object_143EE5090*)pArg2) || pArg1->n110)
+            if (sub_0000000143EE5090(pArg2) || pArg1->n110)
             {
                 sub_0000000142A48330((Object_14044F180*)pArg1->p90);
             }
@@ -1324,13 +1302,13 @@ void sub_0000000143EDE2A0(Object_143EDE2A0* pArg1, Object_143EE5090* pArg2, int 
             sub_0000000143EE41B0(pLocal13, pArg2);
             void* pLocal14 = &pArg1->nE8;
             sub_0000000143EE41B0(pLocal14, pArg2);
-            pArg2->n198 = 1;
+            (*(unsigned char*)&pArg2->b198) = 1;
         }
     }
 }
 
 // 0x0000000143EDE5E0
-void* sub_0000000143EDE5E0(Object_143F01BE0* pArg1, Object_143EDE5E0* pArg2)
+void* sub_0000000143EDE5E0(OptionsPanel* pArg1, Object_143EDE5E0* pArg2)
 {
     void* pLocal1 = sub_0000000140762AD0(pArg1, c_str(&pArg2->n98));
     if (pLocal1)
@@ -1355,11 +1333,11 @@ void* sub_0000000143EDE670(void* pArg1, Object_143EE2A40_1* pArg2, void* pArg3, 
     else
         pLocal2 = nullptr;
     void* pLocal4 = pLocal2;
-    return sub_0000000143EDE5E0((Object_143F01BE0*)pArg1, (Object_143EDE5E0*)pLocal4);
+    return sub_0000000143EDE5E0((OptionsPanel*)pArg1, (Object_143EDE5E0*)pLocal4);
 }
 
 // 0x0000000143EDE720
-void* sub_0000000143EDE720(Object_143EE5090* pArg1, void* pArg2)
+void* sub_0000000143EDE720(OptionsPanel* pArg1, void* pArg2)
 {
     Object_143EDE720 tLocal1;
     void* pLocal2 = *(void**)sub_0000000143EE1F90(&tLocal1, pArg2);
@@ -1397,9 +1375,9 @@ void sub_0000000143EDE7E0(void* pArg1)
 // 0x0000000143EDE920
 void sub_0000000143EDE920(OptionsPanel* pThis, unsigned char nArg2)
 {
-    for (int nLocal1 = 0; (unsigned long long)(long long)nLocal1 < (unsigned long long)sub_000000014069E350((Object_14069E350*)pThis); ++nLocal1)
+    for (int nLocal1 = 0; (unsigned long long)(long long)nLocal1 < (unsigned long long)sub_000000014069E350(pThis); ++nLocal1)
     {
-        Object_140892770* pLocal2 = (Object_140892770*)sub_00000001408AEB00(pThis, nLocal1);
+        FocusableWidget* pLocal2 = (FocusableWidget*)sub_00000001408AEB00(pThis, nLocal1);
         if (pLocal2)
             sub_0000000140892770(pLocal2, nArg2);
         sub_0000000143EDE920((OptionsPanel*)sub_00000001415B1770(pThis, nLocal1), nArg2);
@@ -1645,7 +1623,7 @@ void sub_0000000143EE3920(Object_143EE3920* pArg1, void* pArg2)
     {
         if (sub_000000014055F040(&pArg1->n28))
         {
-            sub_000000014161B680((Object_14161B5B0*)pLocal1);
+            sub_000000014161B680((CarouselWidget*)pLocal1);
         }
         else
         {
@@ -1653,8 +1631,8 @@ void sub_0000000143EE3920(Object_143EE3920* pArg1, void* pArg2)
             void* pLocal2 = &tLocal3;
             Object_143EE3920_1 tLocal6;
             Object_143EE3920_2 tLocal5;
-            void* pLocal4 = sub_0000000140C613B0(&pArg1->n50) ? sub_0000000143EE4E10((Object_143EE4E10*)pLocal1, &tLocal5) : Handle_141293D00((Object_140384120*)(&tLocal6), (Object_140384120_1*)(&pArg1->n50));
-            sub_000000014161B5B0((Object_14161B5B0*)pLocal1, (Object_140384120_1*)Handle_141293D00((Object_140384120*)pLocal2, (Object_140384120_1*)pLocal4));
+            void* pLocal4 = sub_0000000140C613B0(&pArg1->n50) ? sub_0000000143EE4E10((CarouselWidget*)pLocal1, &tLocal5) : Handle_141293D00((Object_140384120*)(&tLocal6), (Object_140384120_1*)(&pArg1->n50));
+            sub_000000014161B5B0((CarouselWidget*)pLocal1, (Object_140384120_1*)Handle_141293D00((Object_140384120*)pLocal2, (Object_140384120_1*)pLocal4));
         }
         return;
     }
@@ -1667,7 +1645,7 @@ void sub_0000000143EE3920(Object_143EE3920* pArg1, void* pArg2)
         }
         else
         {
-            sub_00000001415DAAE0((Object_1415DAAE0*)pLocal7);
+            sub_00000001415DAAE0((Widget*)pLocal7);
         }
         return;
     }
@@ -1716,29 +1694,29 @@ void sub_0000000143EE3F50(void* pArg1, void* pArg2)
 }
 
 // 0x0000000143EE4CD0
-bool sub_0000000143EE4CD0(Object_140533780* pArg1)
+bool sub_0000000143EE4CD0(Widget* pArg1)
 {
-    return (*(bool*)&pArg1->fD0);
+    return (*(bool*)&((OptionsPanel_View*)pArg1)->fD0);
 }
 
 // 0x0000000143EE4E10
-void* sub_0000000143EE4E10(Object_143EE4E10* pArg1, void* pArg2)
+void* sub_0000000143EE4E10(CarouselWidget* pArg1, void* pArg2)
 {
-    void* pLocal1 = &pArg1->a558[pArg1->n7EC];
+    void* pLocal1 = &((Object_143EE4E10*)pArg1)->a558[pArg1->n7EC];
     ((sub_00000001403C03E0_Pair*)pLocal1)->Make(pArg2);
     return pArg2;
 }
 
 // 0x0000000143EE4FD0
-void sub_0000000143EE4FD0(Object_143EE4FD0* pArg1, unsigned char nArg2)
+void sub_0000000143EE4FD0(TableWidget* pArg1, unsigned char nArg2)
 {
-    pArg1->nD0 = nArg2;
+    (*(unsigned char*)&pArg1->m_generateFocusLinks) = nArg2;
     sub_00000001416AF620(pArg1);
 }
 
 // 0x0000000143EE5090
-bool sub_0000000143EE5090(Object_143EE5090* pArg1)
+bool sub_0000000143EE5090(OptionsPanel* pArg1)
 {
-    return pArg1->b199;
+    return pArg1->m_applySettingsImmediately;
 }
 

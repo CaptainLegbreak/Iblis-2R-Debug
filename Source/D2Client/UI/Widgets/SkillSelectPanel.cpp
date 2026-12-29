@@ -14,6 +14,10 @@
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
 
+struct SkillSelectPanelEntry                 // an entry of its table
+{
+    void* p00;                              // 0x00
+};
 struct Allocator_140335370;
 struct Buffer;
 struct Class_143F665F0_143F68E40;
@@ -35,15 +39,12 @@ struct Lambda_143F68510_in64DF0;
 struct LootFilterString;
 struct Object_140513140;
 struct Object_140513140_in64840;
-struct Object_1415B16D0;
 struct Object_143F64350_1;
 struct Object_143F64350_2;
 struct Object_143F64350_3;
 struct Object_143F64620;
-struct Object_143F665F0;
 struct Object_143F66C50_1;
 struct Object_143F66C50_2;
-struct Object_143F66F20;
 struct Object_143F66F20_1;
 struct Object_143F68D50;
 struct Object_143F68FF0;
@@ -196,15 +197,6 @@ struct Object_143F64620
     char _unk0x00[0x88];
     unsigned char n88;                      // 0x88
 };
-struct Object_143F665F0
-{
-    char _unk0x00[0xCA0];
-    unsigned char nCA0;                 // 0xCA0
-    char _unk0xCA1[0x17];
-    void* pCB8;                         // 0xCB8
-    unsigned char nCC0;                 // 0xCC0
-    unsigned char nCC1;                 // 0xCC1
-};
 struct Object_143F66C50_1
 {
     int n00;                                // 0x00
@@ -216,11 +208,6 @@ struct Object_143F66C50_2
     int n00;                                // 0x00
     int n04;                                // 0x04
     void* _unk0x08[1];
-};
-struct Object_143F66F20
-{
-    char _unk0x00[0xCA0];
-    unsigned char nCA0;                     // 0xCA0
 };
 struct Object_143F66F20_1
 {
@@ -457,12 +444,12 @@ void sub_0000000143F64350(SkillSelectPanel* pThis)
 {
     pThis->pCB8 = 0;
     pThis->m_buttonTemplate = sub_0000000143F4A150(pThis, (void*)"ButtonTemplate");
-    pThis->m_selectionTray = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"SelectionTray");
+    pThis->m_selectionTray = sub_00000001415B16D0(pThis, (void*)"SelectionTray");
     void* pLocal2;
     if (pThis->m_selectionTray)
     {
         void* pLocal1 = pThis->m_selectionTray;
-        pLocal2 = sub_00000001415B16D0((Object_1415B16D0*)pLocal1, (void*)"SelectionHighlight");
+        pLocal2 = sub_00000001415B16D0((Widget*)pLocal1, (void*)"SelectionHighlight");
     }
     else
     {
@@ -803,101 +790,101 @@ int sub_0000000143F66380(D2SkillStrc* pArg1, unsigned char nArg2, int nArg3)
 }
 
 // 0x0000000143F665F0
-void sub_0000000143F665F0(Object_143F665F0* pArg1, int nArg2)
+void sub_0000000143F665F0(SkillSelectPanel* pArg1, int nArg2)
 {
     int nLocal1 = 0;
     for (; nLocal1 < nArg2; ++nLocal1)
     {
-        void* pLocal2 = sub_0000000143F66E30((SkillSelectPanel*)pArg1, nLocal1, 0);
+        void* pLocal2 = sub_0000000143F66E30(pArg1, nLocal1, 0);
         if (pLocal2)
         {
             void* pLocal3 = sub_0000000140699950(pLocal2);
             void* pLocal4 = &pArg1->nCA0;
-            sub_0000000140387B90((LootFilterString*)(&((Object_1408BE920_5*)sub_00000001406A3DB0(((Object_140533780*)((Class_143F665F0_143F68E40*)(pLocal4))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00))->n60), pLocal3);
+            sub_0000000140387B90((LootFilterString*)(&((Object_1408BE920_5*)sub_00000001406A3DB0(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal4))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00))->n60), pLocal3);
         }
         else
         {
-            if (pArg1->nCC0)
+            if ((*(unsigned char*)&pArg1->m_wrapFocusHorizontal))
             {
                 int nLocal5 = nArg2 - 1;
                 for (; nLocal5 >= 0; --nLocal5)
                 {
                     void* pLocal6 = &pArg1->nCA0;
-                    if (sub_000000014069E540(((Object_140533780*)((Class_143F665F0_143F68E40*)(pLocal6))->sub_0000000143F68E40((void*)(long long)nLocal5))->p00) == sub_000000014069E540(((Object_140533780*)((Class_143F665F0_143F68E40*)(&pArg1->nCA0))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00))
+                    if (sub_000000014069E540(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal6))->sub_0000000143F68E40((void*)(long long)nLocal5))->p00) == sub_000000014069E540(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(&pArg1->nCA0))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00))
                     {
                         void* pLocal8 = &pArg1->nCA0;
-                        void* pLocal9 = sub_0000000140699950(((Object_140533780*)((Class_143F665F0_143F68E40*)(pLocal8))->sub_0000000143F68E40((void*)(long long)nLocal5))->p00);
+                        void* pLocal9 = sub_0000000140699950(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal8))->sub_0000000143F68E40((void*)(long long)nLocal5))->p00);
                         void* pLocal10 = &pArg1->nCA0;
-                        sub_0000000140387B90((LootFilterString*)(&((Object_1408BE920_5*)sub_00000001406A3DB0(((Object_140533780*)((Class_143F665F0_143F68E40*)(pLocal10))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00))->n60), pLocal9);
+                        sub_0000000140387B90((LootFilterString*)(&((Object_1408BE920_5*)sub_00000001406A3DB0(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal10))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00))->n60), pLocal9);
                         break;
                     }
                 }
             }
         }
-        void* pLocal11 = sub_0000000143F66E30((SkillSelectPanel*)pArg1, nLocal1, 1);
+        void* pLocal11 = sub_0000000143F66E30(pArg1, nLocal1, 1);
         if (pLocal11)
         {
             void* pLocal12 = sub_0000000140699950(pLocal11);
             void* pLocal13 = &pArg1->nCA0;
-            sub_0000000140387B90((LootFilterString*)(&((Object_1408BE920_5*)sub_00000001406A3DB0(((Object_140533780*)((Class_143F665F0_143F68E40*)(pLocal13))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00))->n90), pLocal12);
+            sub_0000000140387B90((LootFilterString*)(&((Object_1408BE920_5*)sub_00000001406A3DB0(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal13))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00))->n90), pLocal12);
         }
         else
         {
-            if (pArg1->nCC0)
+            if ((*(unsigned char*)&pArg1->m_wrapFocusHorizontal))
             {
                 int nLocal14 = 0;
                 for (; nLocal14 < nArg2; ++nLocal14)
                 {
                     void* pLocal15 = &pArg1->nCA0;
-                    if (sub_000000014069E540(((Object_140533780*)((Class_143F665F0_143F68E40*)(pLocal15))->sub_0000000143F68E40((void*)(long long)nLocal14))->p00) == ((Class_sub_000000014069E540*)(((Object_140533780*)((Class_143F665F0_143F68E40*)(((void*)(&pArg1->nCA0))))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00))->sub_000000014069E540())
+                    if (sub_000000014069E540(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal15))->sub_0000000143F68E40((void*)(long long)nLocal14))->p00) == ((Class_sub_000000014069E540*)(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(((void*)(&pArg1->nCA0))))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00))->sub_000000014069E540())
                     {
                         void* pLocal17 = &pArg1->nCA0;
-                        void* pLocal18 = sub_0000000140699950(((Object_140533780*)((Class_143F665F0_143F68E40*)(pLocal17))->sub_0000000143F68E40((void*)(long long)nLocal14))->p00);
+                        void* pLocal18 = sub_0000000140699950(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal17))->sub_0000000143F68E40((void*)(long long)nLocal14))->p00);
                         void* pLocal19 = &pArg1->nCA0;
-                        sub_0000000140387B90((LootFilterString*)(&((Object_1408BE920_5*)sub_00000001406A3DB0(((Object_140533780*)((Class_143F665F0_143F68E40*)(pLocal19))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00))->n90), pLocal18);
+                        sub_0000000140387B90((LootFilterString*)(&((Object_1408BE920_5*)sub_00000001406A3DB0(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal19))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00))->n90), pLocal18);
                         break;
                     }
                 }
             }
         }
-        void* pLocal20 = sub_0000000143F66C50((SkillSelectPanel*)pArg1, nLocal1, 0);
+        void* pLocal20 = sub_0000000143F66C50(pArg1, nLocal1, 0);
         if (pLocal20)
         {
             void* pLocal21 = sub_0000000140699950(pLocal20);
             void* pLocal22 = &pArg1->nCA0;
-            sub_0000000140387B90((LootFilterString*)sub_00000001406A3DB0(((Object_140533780*)((Class_143F665F0_143F68E40*)(pLocal22))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00), pLocal21);
+            sub_0000000140387B90((LootFilterString*)sub_00000001406A3DB0(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal22))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00), pLocal21);
         }
         else
         {
-            if (pArg1->nCC1)
+            if ((*(unsigned char*)&pArg1->m_wrapFocusVertical))
             {
-                void* pLocal25 = ((Class_sub_0000000143F66F20*)(pArg1))->sub_0000000143F66F20(sub_00000001406BBDB0(((Object_140533780*)((Class_143F665F0_143F68E40*)(((void*)(&pArg1->nCA0))))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00), ((int)(nArg2 - 1)), 0);
+                void* pLocal25 = ((Class_sub_0000000143F66F20*)(pArg1))->sub_0000000143F66F20(sub_00000001406BBDB0(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(((void*)(&pArg1->nCA0))))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00), ((int)(nArg2 - 1)), 0);
                 if (pLocal25)
                 {
                     void* pLocal26 = sub_0000000140699950(pLocal25);
                     void* pLocal27 = &pArg1->nCA0;
-                    sub_0000000140387B90((LootFilterString*)sub_00000001406A3DB0(((Object_140533780*)((Class_143F665F0_143F68E40*)(pLocal27))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00), pLocal26);
+                    sub_0000000140387B90((LootFilterString*)sub_00000001406A3DB0(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal27))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00), pLocal26);
                 }
             }
         }
-        void* pLocal28 = sub_0000000143F66C50((SkillSelectPanel*)pArg1, nLocal1, 1);
+        void* pLocal28 = sub_0000000143F66C50(pArg1, nLocal1, 1);
         if (pLocal28)
         {
             void* pLocal29 = sub_0000000140699950(pLocal28);
             void* pLocal30 = &pArg1->nCA0;
-            sub_0000000140387B90((LootFilterString*)(&((Object_1408BE920_5*)sub_00000001406A3DB0(((Object_140533780*)((Class_143F665F0_143F68E40*)(pLocal30))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00))->n30), pLocal29);
+            sub_0000000140387B90((LootFilterString*)(&((Object_1408BE920_5*)sub_00000001406A3DB0(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal30))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00))->n30), pLocal29);
         }
         else
         {
-            if (pArg1->nCC1)
+            if ((*(unsigned char*)&pArg1->m_wrapFocusVertical))
             {
                 void* pLocal31 = &pArg1->nCA0;
-                void* pLocal32 = sub_0000000143F66F20((Object_143F66F20*)pArg1, sub_00000001406BBDB0(((Object_140533780*)((Class_143F665F0_143F68E40*)(pLocal31))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00), 0, 1);
+                void* pLocal32 = sub_0000000143F66F20(pArg1, sub_00000001406BBDB0(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal31))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00), 0, 1);
                 if (pLocal32)
                 {
                     void* pLocal33 = sub_0000000140699950(pLocal32);
                     void* pLocal34 = &pArg1->nCA0;
-                    sub_0000000140387B90((LootFilterString*)(&((Object_1408BE920_5*)sub_00000001406A3DB0(((Object_140533780*)((Class_143F665F0_143F68E40*)(pLocal34))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00))->n30), pLocal33);
+                    sub_0000000140387B90((LootFilterString*)(&((Object_1408BE920_5*)sub_00000001406A3DB0(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal34))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00))->n30), pLocal33);
                 }
             }
         }
@@ -945,8 +932,8 @@ void* sub_0000000143F66E30(SkillSelectPanel* pThis, int nArg2, unsigned char nAr
     int nLocal2 = nArg2 + (nArg3 ? 1 : -1);
     if (nLocal2 >= 0 && (void*)(long long)nLocal2 < sub_0000000143F6A7B0(&*(unsigned char*)((char*)pThis + 0xCA0)))
     {
-        void* pLocal1 = ((Object_140533780*)((Class_143F66E30_143F68E40*)(&*(unsigned char*)((char*)pThis + 0xCA0)))->sub_0000000143F68E40((void*)(long long)nLocal2))->p00;
-        if (sub_000000014069E540(pLocal1) == sub_000000014069E540(((Object_140533780*)((Class_143F66E30_143F68E40*)(&*(unsigned char*)((char*)pThis + 0xCA0)))->sub_0000000143F68E40((void*)(long long)nArg2))->p00))
+        void* pLocal1 = ((SkillSelectPanelEntry*)((Class_143F66E30_143F68E40*)(&*(unsigned char*)((char*)pThis + 0xCA0)))->sub_0000000143F68E40((void*)(long long)nLocal2))->p00;
+        if (sub_000000014069E540(pLocal1) == sub_000000014069E540(((SkillSelectPanelEntry*)((Class_143F66E30_143F68E40*)(&*(unsigned char*)((char*)pThis + 0xCA0)))->sub_0000000143F68E40((void*)(long long)nArg2))->p00))
         {
             return pLocal1;
         }
@@ -955,7 +942,7 @@ void* sub_0000000143F66E30(SkillSelectPanel* pThis, int nArg2, unsigned char nAr
 }
 
 // 0x0000000143F66F20
-void* sub_0000000143F66F20(Object_143F66F20* pArg1, int nArg2, int nArg3, unsigned char nArg4)
+void* sub_0000000143F66F20(SkillSelectPanel* pArg1, int nArg2, int nArg3, unsigned char nArg4)
 {
     int nLocal1 = 0x7FFFFFFF;
     void* pLocal2 = nullptr;
@@ -988,27 +975,27 @@ void* sub_0000000143F670C0()
 }
 
 // 0x0000000143F68A70
-void* sub_0000000143F68A70(Object_14072BEB0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F68A70(SkillSelectPanel* pArg1, void* pArg2, void* pArg3)
 {
-    sub_00000001415B5BF0((Panel*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489CBE60;
-    VectorConstructorIterator((long long)(&pArg1->n168), 400, 7, (void(*)(void*))Object_140C448F0::Object_140C448F0);
-    pArg1->nC58 = 0;
-    pArg1->nC5C = 0;
-    pArg1->nC60 = 0;
-    pArg1->nC64 = 0;
-    void* pLocal1 = &pArg1->nC68;
+    sub_00000001415B5BF0(pArg1, pArg2, pArg3);
+    (*(void **)&pArg1->pVTable) = g_00000001489CBE60;
+    VectorConstructorIterator((long long)(&((Object_14072BEB0*)pArg1)->n168), 400, 7, (void(*)(void*))Object_140C448F0::Object_140C448F0);
+    (*(int*)&pArg1->m_displayGroupsCount) = 0;
+    (*(unsigned char*)&pArg1->m_centerMirrorSkills) = 0;
+    pArg1->m_centerMirrorGapWidth = 0;
+    (*(unsigned char*)&pArg1->m_leftAlignSkills) = 0;
+    void* pLocal1 = &pArg1->m_titlePadding.left;
     sub_0000000140600DA0(pLocal1, 0, 0, 0, 0);
-    pArg1->nC78 = 0;
-    pArg1->nC7C = 0;
-    pArg1->nC80 = 0x7FFFFFFF;
-    pArg1->pC88 = 0;
-    pArg1->pC90 = 0;
+    pArg1->m_skillPadding.x = 0;
+    pArg1->m_skillPadding.y = 0;
+    pArg1->m_forceTrayMargin = 0x7FFFFFFF;
+    pArg1->m_buttonTemplate = 0;
+    pArg1->m_selectionTray = 0;
     pArg1->pC98 = 0;
     sub_0000000143F689C0(&pArg1->nCA0);
     pArg1->pCB8 = 0;
-    pArg1->nCC0 = 0;
-    pArg1->nCC1 = 0;
+    (*(unsigned char*)&pArg1->m_wrapFocusHorizontal) = 0;
+    (*(unsigned char*)&pArg1->m_wrapFocusVertical) = 0;
     return pArg1;
 }
 

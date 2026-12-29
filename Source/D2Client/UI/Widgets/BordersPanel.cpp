@@ -21,7 +21,6 @@ struct Object_14040DD50;
 struct Object_140896890_3;
 struct Object_140896890_4;
 struct Object_140897AB0;
-struct Object_1415B16D0;
 struct Object_1415B5BF0;
 struct Object_1415B6B30_1;
 struct Object_1415B7510;
@@ -156,8 +155,8 @@ void sub_0000000140896730(BordersPanel* pThis)
     pThis->m_leftClickCatcher = FindDescendant(pThis, "LeftClickCatcher");
 #line 23 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BordersPanel.cpp"
     BC_ASSERT_TEXT(pThis->m_leftClickCatcher && pThis->m_rightClickCatcher, "m_leftClickCatcher && m_rightClickCatcher", "Panel borders need click catchers");
-    pThis->m_leftBorderHD = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"LeftAnchor");
-    pThis->m_rightBorderHD = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"RightAnchor");
+    pThis->m_leftBorderHD = sub_00000001415B16D0(pThis, (void*)"LeftAnchor");
+    pThis->m_rightBorderHD = sub_00000001415B16D0(pThis, (void*)"RightAnchor");
 #line 28 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BordersPanel.cpp"
     BC_ASSERT_TEXT((!UISystem::GetRenderingToHD() || (pThis->m_leftBorderHD && pThis->m_rightBorderHD)), "m_leftBorderHD && m_rightBorderHD", "HD panel borders are not valid");
     sub_00000001415B01F0(pThis);
@@ -231,7 +230,7 @@ void BordersPanel_Draw(BordersPanel* pThis)
             ((Interface_140896890_3*)pThis->m_rightClickCatcher)->vf10(0);
         }
     }
-    Draw_1415B0380((Object_140533780*)pThis);
+    Draw_1415B0380(pThis);
     sub_000000014033AAB0(&tLocal1);
 }
 
@@ -253,22 +252,22 @@ void* sub_0000000140896F40()
 }
 
 // 0x00000001408976F0
-void* sub_00000001408976F0(Object_1415B5BF0* pArg1, void* pArg2, void* pArg3)
+void* sub_00000001408976F0(BordersPanel* pArg1, void* pArg2, void* pArg3)
 {
-    sub_00000001415B5BF0((Panel*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_0000000145CA3280;
-    sub_0000000140339830(&pArg1->n168);
-    __stosb((unsigned char*)(&pArg1->n190), 0, 40);
-    pArg1->n1B8 = 0;
-    pArg1->n1BC = 0;
-    __stosb((unsigned char*)(&pArg1->n1C0), 0, 40);
-    pArg1->n1E8 = 0;
-    pArg1->n1EC = 0;
+    sub_00000001415B5BF0(pArg1, pArg2, pArg3);
+    (*(void **)&pArg1->pVTable) = g_0000000145CA3280;
+    sub_0000000140339830(&pArg1->m_filename.pData);
+    __stosb((unsigned char*)(&((Object_1415B5BF0*)pArg1)->n190), 0, 40);
+    (*(int*)&pArg1->m_leftPositionsCount) = 0;
+    pArg1->m_leftStartFrame = 0;
+    __stosb((unsigned char*)(&((Object_1415B5BF0*)pArg1)->n1C0), 0, 40);
+    (*(int*)&pArg1->m_rightPositionsCount) = 0;
+    pArg1->m_rightStartFrame = 0;
     sub_000000014041C410(&pArg1->n1F0);
-    pArg1->p200 = nullptr;
-    pArg1->p208 = nullptr;
-    pArg1->p210 = nullptr;
-    pArg1->p218 = nullptr;
+    pArg1->m_leftClickCatcher = nullptr;
+    pArg1->m_rightClickCatcher = nullptr;
+    pArg1->m_leftBorderHD = nullptr;
+    pArg1->m_rightBorderHD = nullptr;
     return pArg1;
 }
 

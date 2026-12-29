@@ -76,7 +76,6 @@ struct Object_140787E90_2;
 struct Object_140787E90_3;
 struct Object_140788210;
 struct Object_140788210_1;
-struct Object_1407882F0;
 struct Object_1407882F0_1;
 struct Object_140788340;
 struct Object_140788430;
@@ -86,9 +85,7 @@ struct Object_140788430_3;
 struct Object_1407897F0;
 struct Object_1407898B0;
 struct Object_140789A40;
-struct Object_140789D50;
 struct Object_140789D50_1;
-struct Object_14078A7F0;
 struct Object_14078A7F0_1;
 struct D2FrontEndCharacterStrc;
 struct Object_14078ABE0_1;
@@ -469,11 +466,6 @@ struct Object_140788210_1
 {
     void* _unk0x00[2];
 };
-struct Object_1407882F0
-{
-    char _unk0x00[0xD2];
-    unsigned char nD2;                  // 0xD2
-};
 struct Object_1407882F0_1
 {
     unsigned char n00;                  // 0x00
@@ -514,19 +506,9 @@ struct Object_140789A40
 {
     unsigned char n00;                      // 0x00
 };
-struct Object_140789D50
-{
-    char _unk0x00[0xD2];
-    unsigned char nD2;                  // 0xD2
-};
 struct Object_140789D50_1
 {
     void* p00;                          // 0x00
-};
-struct Object_14078A7F0
-{
-    char _unk0x00[0xD2];
-    unsigned char nD2;                  // 0xD2
 };
 struct Object_14078A7F0_1
 {

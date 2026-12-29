@@ -14,7 +14,6 @@ struct Object_140FC36C0;
 struct Object_143F15EF0;
 struct Object_143F38800;
 struct Object_143F3A3E0_3;
-struct Object_143F3AC50;
 struct Tagged14005F1C0;
 struct sub_00000001403C03E0_Pair;
 
@@ -32,15 +31,6 @@ struct Object_143F15EF0
 struct Object_143F3A3E0_3
 {
     void* _unk0x00[2];
-};
-struct Object_143F3AC50
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x2A8];
-    void* p2B0;                             // 0x2B0
-    void* p2B8;                             // 0x2B8
-    void* p2C0;                             // 0x2C0
-    unsigned char n2C8;                     // 0x2C8
 };
 struct sub_00000001403C03E0_Pair
 {
@@ -69,7 +59,7 @@ void sub_0000000143F3A3E0(LootFilterRenameProfileModal* pThis)
         void* pLocal5 = pThis->p2B0;
         Object_143F3A3E0_3 tLocal6;
         ((sub_00000001403C03E0_Pair*)(&tLocal2))->Make(&tLocal6);
-        sub_00000001415D8460((Object_140533780*)pLocal5, &tLocal6);
+        sub_00000001415D8460((TextBoxWidget*)pLocal5, &tLocal6);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal2));
     }
     if (pThis->m_profileNameTextBox)
@@ -77,7 +67,7 @@ void sub_0000000143F3A3E0(LootFilterRenameProfileModal* pThis)
         void* pLocal7 = pThis->m_profileNameTextBox;
         Object_143F2D300_1 tLocal8;
         sub_0000000143F2F740(&tLocal8, (void*)sub_0000000140C555F0);
-        sub_0000000140FC36C0((Object_140FC36C0*)pLocal7, &tLocal8);
+        sub_0000000140FC36C0((Widget*)pLocal7, &tLocal8);
         DestroyHeld((Tagged14005F1C0*)(&tLocal8));
         void* pLocal9 = pThis->m_profileNameTextBox;
         void* pLocal10 = &pThis->n2C8;
@@ -136,7 +126,7 @@ void* sub_0000000143F3AC50(LootFilterRenameProfileModal* pThis, void* pArg2, voi
     pThis->m_profileNameTextBox = nullptr;
     pThis->p2C0 = nullptr;
     sub_0000000140339830(&pThis->n2C8);
-    return (Object_143F3AC50*)pThis;
+    return pThis;
 }
 
 // 0x0000000143F3AD60

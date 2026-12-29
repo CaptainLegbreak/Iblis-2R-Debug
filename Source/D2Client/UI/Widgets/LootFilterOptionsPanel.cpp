@@ -14,9 +14,7 @@ struct Object_140356B90;
 struct Object_140F86460;
 struct Object_143F35060_4;
 struct Object_143F35430;
-struct Object_143F35A20;
 struct Object_143F35C50_1;
-struct Object_143F36D70;
 struct Reported;
 
 
@@ -54,22 +52,9 @@ struct Object_143F35430
     char _unk0x00[0x10];
     int n10;                                // 0x10
 };
-struct Object_143F35A20
-{
-    char _unk0x00[0x16C];
-    int n16C;                               // 0x16C
-};
 struct Object_143F35C50_1
 {
     char _unk0x00[0x16C];
-    int n16C;                           // 0x16C
-};
-struct Object_143F36D70
-{
-    void* p00;                          // 0x00
-    char _unk0x08[0x160];
-    unsigned char n168;                 // 0x168
-    char _unk0x169[0x3];
     int n16C;                           // 0x16C
 };
 struct Reported
@@ -162,7 +147,7 @@ void sub_0000000143F35060(LootFilterOptionsPanel* pThis, Object_14069B370* pArg2
     }
     if (!nLocal1)
     {
-        OnMessage((Widget*)pThis, pArg2);
+        OnMessage(pThis, pArg2);
     }
 }
 
@@ -181,7 +166,7 @@ void sub_0000000143F35890(LootFilterOptionsPanel* pThis, int nArg2)
     int nLocal1 = pThis->n16C;
     if (nLocal1 == nArg2 || nArg2 == 2)
         return;
-    sub_0000000143F35A20((Object_143F35A20*)pThis);
+    sub_0000000143F35A20(pThis);
     pThis->n16C = nArg2;
     Object_140356B90 tLocal2;
     void* pLocal3 = sub_0000000140355A80(&tLocal2, D2UINameStrc("PanelManager", 12), D2UINameStrc("OpenPanel", 9));
@@ -191,7 +176,7 @@ void sub_0000000143F35890(LootFilterOptionsPanel* pThis, int nArg2)
 }
 
 // 0x0000000143F35A20
-void sub_0000000143F35A20(Object_143F35A20* pArg1)
+void sub_0000000143F35A20(LootFilterOptionsPanel* pArg1)
 {
     if (pArg1->n16C != 2)
     {
@@ -243,6 +228,6 @@ void* sub_0000000143F36D70(LootFilterOptionsPanel* pThis, void* pArg2, void* pAr
     (void*&)pThis->pVTable = g_00000001489C1E90;
     pThis->n168 = 0;
     pThis->n16C = 2;
-    return (Object_143F36D70*)pThis;
+    return pThis;
 }
 

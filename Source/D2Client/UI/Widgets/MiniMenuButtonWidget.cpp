@@ -16,7 +16,6 @@ struct Buffer;
 struct LootFilterString;
 struct Object_1415DAAE0;
 struct Object_143F53C10_1;
-struct Object_143F540B0;
 struct Object_143F55790;
 struct TypeField;
 struct sub_0000000140384160_Arg;
@@ -31,13 +30,6 @@ struct Object_143F53C10_1
     void* p00;                              // 0x00
     int n08;                                // 0x08
     int n0C;                                // 0x0C
-};
-struct Object_143F540B0
-{
-    char _unk0x00[0xB88];
-    int nB88;                               // 0xB88
-    char _unk0xB8C[0x4];
-    unsigned char nB90;                     // 0xB90
 };
 struct Object_143F55790
 {
@@ -151,11 +143,11 @@ void* sub_0000000143F53D90()
 }
 
 // 0x0000000143F540B0
-void* sub_0000000143F540B0(Object_143F540B0* pArg1, void* pArg2)
+void* sub_0000000143F540B0(MiniMenuButtonWidget* pArg1, void* pArg2)
 {
     Buffer tLocal1;
     D2Value1414FAA90Strc(&tLocal1, &pArg1->nB90);
-    int nLocal2 = g_00000001489C7E00[pArg1->nB88].n08;
+    int nLocal2 = g_00000001489C7E00[(*(int*)&pArg1->m_menu)].n08;
     if (nLocal2 != 69)
     {
         void* pLocal3 = StrGetStringByKey(blz::string_view("minipanelspecial"));
@@ -178,7 +170,7 @@ void sub_0000000143F541F0(Object_14072C2D0* pArg1, int nArg2)
         sub_0000000140387B90((LootFilterString*)(&pArg1->nB90), StrGetStringByKey(blz::string_view((const char*)(((Object_143F53C10_1*)g_00000001489C7E00)[pArg1->nB88].p00))));
         if (nArg2 == 3 && GameIsSinglePlayer())
         {
-            sub_00000001415DAAE0((Object_1415DAAE0*)pArg1);
+            sub_00000001415DAAE0((Widget*)pArg1);
         }
         return;
     }
@@ -187,18 +179,18 @@ void sub_0000000143F541F0(Object_14072C2D0* pArg1, int nArg2)
 }
 
 // 0x0000000143F552C0
-void* sub_0000000143F552C0(Object_143F552C0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F552C0(MiniMenuButtonWidget* pArg1, void* pArg2, void* pArg3)
 {
-    sub_00000001415D9970((ButtonWidget*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489C8050;
-    (*(int*)&pArg1->nB88) = 8;
+    sub_00000001415D9970(pArg1, pArg2, pArg3);
+    (*(void **)&pArg1->pVTable) = g_00000001489C8050;
+    (*(int*)&pArg1->m_menu) = 8;
     sub_0000000140339830(&pArg1->nB90);
     pArg1->nBB8 = 0;
     pArg1->nBBC = 0;
     (*(int*)&pArg1->nBC0) = 0;
-    pArg1->nBC4 = 0;
-    pArg1->nBC8 = 0;
-    pArg1->nBCC = 0;
+    pArg1->m_statusUpdateNormalFrame = 0;
+    pArg1->m_statusUpdatePressedFrame = 0;
+    pArg1->m_statusUpdateHoveredFrame = 0;
     return pArg1;
 }
 
@@ -207,7 +199,7 @@ void sub_0000000143F554B0(MiniMenuButtonWidget* pThis)
 {
     (void*&)pThis->pVTable = g_00000001489C8050;
     FreeBuffer(&pThis->nB90);
-    sub_0000000140743EA0((Object_1415E6640*)pThis);
+    sub_0000000140743EA0(pThis);
 }
 
 // 0x0000000143F55790

@@ -236,7 +236,7 @@ void sub_0000000143EE6950(SettingsPanel* pThis)
     sub_0000000143EDC980(pThis);
     if (sub_00000001403975D0(g_000000014B843258))
     {
-        Object_1406A3DD0* pLocal12 = (Object_1406A3DD0*)sub_00000001406A2CF0(pThis, (void*)"OptionsTabs");
+        TabBarWidget* pLocal12 = (TabBarWidget*)sub_00000001406A2CF0(pThis, (void*)"OptionsTabs");
         if (pLocal12 && sub_00000001406A3DD0(pLocal12) > 0)
         {
             void* pLocal13 = sub_00000001415EBC50(pLocal12, 0);
@@ -348,7 +348,7 @@ void sub_0000000143EE72B0(Object_14038FF10* pArg1, bool bArg2)
         pArg1->p178->Slot10(bArg2);
         pArg1->p178->Slot9(bArg2);
     }
-    sub_0000000143EDD400((Object_140533780*)pArg1, bArg2);
+    sub_0000000143EDD400((OptionsPanel*)pArg1, bArg2);
     if (bLocal1 && sub_000000014038FF10(pArg1))
         sub_00000001415B5F80((D2UIWidgetStrc*)pArg1);
 }
@@ -400,7 +400,7 @@ void sub_0000000143EE77F0(SettingsPanel* pThis, void* pArg2)
     void* pLocal1 = sub_0000000143EE8250(c_str(g_000000014B843258));
     if (pLocal1)
     {
-        sub_0000000143EDD4A0((Object_143EDD4A0*)pLocal1, pArg2);
+        sub_0000000143EDD4A0((OptionsPanel*)pLocal1, pArg2);
         return;
     }
     if (!pArg2 || sub_0000000140362490(pArg2, (void*)"Close"))
@@ -420,7 +420,7 @@ void sub_0000000143EE77F0(SettingsPanel* pThis, void* pArg2)
 }
 
 // 0x0000000143EE79C0
-void sub_0000000143EE79C0(void* pArg1, Object_140533780* pArg2, unsigned char nArg3)
+void sub_0000000143EE79C0(void* pArg1, ButtonWidget* pArg2, unsigned char nArg3)
 {
     if (pArg2)
     {
@@ -430,7 +430,7 @@ void sub_0000000143EE79C0(void* pArg1, Object_140533780* pArg2, unsigned char nA
             return;
         }
         if (!nArg3 && !sub_00000001406A3D40(pArg2))
-            sub_00000001415DAAE0((Object_1415DAAE0*)pArg2);
+            sub_00000001415DAAE0(pArg2);
     }
 }
 

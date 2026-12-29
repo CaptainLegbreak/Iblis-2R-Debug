@@ -14,10 +14,8 @@ struct Handler_1406013D0;
 struct Object_140384160_in14270;
 struct Object_14069E330;
 struct Object_14069E520;
-struct Object_1416144C0;
 struct Object_143F13530_4;
 struct Object_143F13530_5;
-struct Object_143F14270;
 struct Object_143F14270_2;
 struct Object_143F14270_4;
 struct Object_143F14E10;
@@ -40,18 +38,6 @@ struct Object_14069E330
     void sub_00000001415B0FE0(D2PointStrc*);   // 0x00000001415B0FE0
     void* _unk0x00[1];
 };
-struct Object_1416144C0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x828];
-    void* p830;                             // 0x830
-    void* p838;                             // 0x838
-    void* p840;                             // 0x840
-    void* p848;                             // 0x848
-    void* p850;                             // 0x850
-    void* p858;                             // 0x858
-    unsigned char n860;                     // 0x860
-};
 struct Object_143F13530_4
 {
     Object_143F13530_4() = default; Object_143F13530_4(int);
@@ -64,13 +50,6 @@ struct Object_143F13530_5
 {
     Object_143F13530_5(int, int, int, int);   // 0x000000014040D610
     int n00, n04, n08, n0C;             // 0x00
-};
-struct Object_143F14270
-{
-    char _unk0x00[0x830];
-    void* m_enabledToggle;                         // 0x830
-    void* p838;                         // 0x838
-    void* p840;                         // 0x840
 };
 struct Object_143F14270_2
 {
@@ -155,11 +134,11 @@ void sub_0000000143F13530(LootFilterRuleSummaryListItem* pThis)
     Object_1407481A0_1 tLocal2;
     sub_000000014069E460(pLocal1, (void**)(&tLocal2));
     tLocal2.f08 = sub_000000014069E380((Object_14069E330*)pThis->m_ruleTypeText);
-    void* pLocal3 = sub_000000014069E520((Object_14069E520*)pThis->m_ruleTypeText);
+    void* pLocal3 = sub_000000014069E520((TextBoxWidget*)pThis->m_ruleTypeText);
     void* pLocal4 = StrGetStringByKey(blz::string_view("ShowRule"));
     void* pLocal5 = sub_00000001416D2A00(pLocal4, pLocal3, tLocal2.f08, &tLocal2);
     tLocal2.f0C = sub_000000014069E380((Object_14069E330*)pThis->m_ruleTypeText);
-    void* pLocal6 = sub_000000014069E520((Object_14069E520*)pThis->m_ruleTypeText);
+    void* pLocal6 = sub_000000014069E520((TextBoxWidget*)pThis->m_ruleTypeText);
     void* pLocal7 = StrGetStringByKey(blz::string_view("HideRule"));
     void* pLocal8 = sub_00000001416D2A00(pLocal7, pLocal6, tLocal2.f0C, &tLocal2);
     int nLocal9 = ((Object_1403B8CA0_7*)sub_00000001403BE2E0(&pLocal5, &pLocal8))->n00;
@@ -169,7 +148,7 @@ void sub_0000000143F13530(LootFilterRuleSummaryListItem* pThis)
         void* pLocal11 = pThis->m_ruleTypeText;
         tLocal2.n18 = nLocal9;
         tLocal2.n1C = tLocal2.n04;
-        sub_00000001415B4760((Object_140533780*)pLocal11, &tLocal2.n18);
+        sub_00000001415B4760((Widget*)pLocal11, &tLocal2.n18);
         tLocal2.p10 = FindDescendant(pThis, "ruleDiv");
         if (tLocal2.p10)
         {
@@ -186,7 +165,7 @@ void sub_0000000143F13530(LootFilterRuleSummaryListItem* pThis)
             sub_000000014069E3F0(pLocal13, &tLocal14);
             void* pLocal15 = pThis->m_ruleNameText;
             Object_143F13530_5 tLocal16{ tLocal14.n00 + nLocal10, tLocal14.n04, tLocal14.n08 - nLocal10, tLocal14.n0C };
-            sub_00000001415B1220((Object_140533780*)pLocal15, &tLocal16);
+            sub_00000001415B1220((Widget*)pLocal15, &tLocal16);
         }
     }
 }
@@ -225,7 +204,7 @@ struct Object_140356B90
 struct D2UIWidgetStrc
 {
     char _unk0x00[0x830];
-    Object_14074C0B0* p830;                 // 0x830
+    ToggleButtonWidget* p830;                 // 0x830
     char _unk0x838[0x10];
     void* p848;                             // 0x848
     void* p850;                             // 0x850
@@ -237,7 +216,8 @@ void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
 void* Str_14035B680(void*, void*, void*);   // 0x000000014035B680
 void* from_c_str(void*, void*);   // 0x0000000140384160
 // iblis: differs its types are the ones of the function below
-bool sub_000000014074C0B0(Object_14074C0B0*);   // 0x000000014074C0B0
+bool sub_000000014074C0B0(ToggleButtonWidget*);   // 0x000000014074C0B0
+// iblis: differs the widget class its callers and members prove
 
 void sub_00000001415DE3C0(Handler_1406013D0*, int, Object_140348EF0 const*);   // 0x00000001415DE3C0
 // iblis: differs its types are the ones of the function below
@@ -293,7 +273,7 @@ void sub_0000000143F13980(D2UIWidgetStrc* pArg1, Object_14069B370* pArg2)
         }
         if (pLocal6->n10 == 1)
         {
-            int nLocal16 = sub_00000001415A2C20((Object_140533780*)pArg1);
+            int nLocal16 = sub_00000001415A2C20((Widget*)pArg1);
             Object_140356B90 tLocal17;
             UISystem::Broadcast(sub_0000000143F148C0(&tLocal17, static_cast<const Name_14035B680_Base&>(Name_14035B680((void*)"LootFilterProfilePanelMessage", (void*)29)), static_cast<const Name_14035B680_Base&>(Name_14035B680((void*)"OpenEditRulePanel", (void*)17)), &nLocal16));
             sub_0000000140356B90(&tLocal17);
@@ -336,7 +316,7 @@ void sub_0000000143F13EB0(LootFilterRuleSummaryListItem* pThis)
             unsigned char nLocal2;
             void* pLocal3 = sub_0000000140335370(&nLocal2);
             void* pLocal4;
-            if (sub_000000014074C0B0((Object_14074C0B0*)pThis->m_enabledToggle))
+            if (sub_000000014074C0B0((ToggleButtonWidget*)pThis->m_enabledToggle))
                 pLocal4 = StrGetStringByKey(blz::string_view("LootFilterDisableRule"));
             else
                 pLocal4 = StrGetStringByKey(blz::string_view("LootFilterEnableRule"));
@@ -387,7 +367,7 @@ void sub_0000000143F141E0(LootFilterRuleSummaryListItem* pThis)
 }
 
 // 0x0000000143F14270
-void sub_0000000143F14270(Object_143F14270* pArg1, void* pArg2)
+void sub_0000000143F14270(LootFilterRuleSummaryListItem* pArg1, void* pArg2)
 {
 #line 164 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleSummaryListItem.cpp"
     if (BC_VERIFY_HAND(pArg1->m_enabledToggle, (&c0 = *(const Reported*)pArg1), "m_enabledToggle", "m_ruleTypeText", sub_0000000143F14A20, &c0.n838, &c0.n840))
@@ -398,32 +378,32 @@ void sub_0000000143F14270(Object_143F14270* pArg1, void* pArg2)
         unsigned char nLocal4;
         D2StringStrc tLocal5;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal5, sub_0000000140646410((Object_140471D70*)pArg2) ? ((void*(*)(Object_140384160_in14270))(void*(*)(void*))StrGetStringByKey)(Object_140384160_in14270((void*)"ShowRule")) : ((void*(*)(Object_140384160_in14270))(void*(*)(void*))StrGetStringByKey)(Object_140384160_in14270((void*)"HideRule")), (unsigned long long)sub_0000000140335370(&nLocal4));
-        void* pLocal6 = pArg1->p838;
+        void* pLocal6 = pArg1->m_ruleTypeText;
         Object_143F14270_2 tLocal7;
         ((sub_00000001403C03E0_Pair*)(&tLocal5))->Make(&tLocal7);
-        sub_00000001415D8460((Object_140533780*)pLocal6, &tLocal7);
-        void* pLocal8 = pArg1->p840;
+        sub_00000001415D8460((TextBoxWidget*)pLocal6, &tLocal7);
+        void* pLocal8 = pArg1->m_ruleNameText;
         D2StringStrc tLocal10;
         void* pLocal9 = sub_0000000140479B10(pArg2, &tLocal10);
         Object_143F14270_4 tLocal11;
         ((sub_00000001403C03E0_Pair*)pLocal9)->Make(&tLocal11);
-        sub_00000001415D8460((Object_140533780*)pLocal8, &tLocal11);
+        sub_00000001415D8460((TextBoxWidget*)pLocal8, &tLocal11);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal10));
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal5));
     }
 }
 
 // 0x0000000143F14C00
-void* sub_0000000143F14C00(Object_1416144C0* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000143F14C00(LootFilterRuleSummaryListItem* pArg1, void* pArg2, void* pArg3)
 {
-    sub_00000001416144C0((ListItemWidget*)pArg1, pArg2, pArg3);
-    pArg1->p00 = g_00000001489BDBC0;
-    pArg1->p830 = nullptr;
-    pArg1->p838 = nullptr;
-    pArg1->p840 = nullptr;
-    pArg1->p848 = nullptr;
-    pArg1->p850 = nullptr;
-    pArg1->p858 = nullptr;
+    sub_00000001416144C0(pArg1, pArg2, pArg3);
+    (*(void **)&pArg1->pVTable) = g_00000001489BDBC0;
+    pArg1->m_enabledToggle = nullptr;
+    pArg1->m_ruleTypeText = nullptr;
+    pArg1->m_ruleNameText = nullptr;
+    pArg1->m_moveRuleUpButton = nullptr;
+    pArg1->m_moveRuleDownButton = nullptr;
+    pArg1->m_ruleOptionsButton = nullptr;
     sub_0000000143F14BD0(&pArg1->n860);
     return pArg1;
 }

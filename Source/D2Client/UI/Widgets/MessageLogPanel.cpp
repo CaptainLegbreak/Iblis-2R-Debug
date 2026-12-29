@@ -303,7 +303,7 @@ void sub_0000000143F917C0(Widget_in917C0* pArg1, Object_143F917C0* pArg2)
                 }
                 else if (pLocal5->n14 == 3)
                 {
-                    Object_141618470* pLocal17 = (Object_141618470*)sub_0000000140FAE990(pArg1, (void*)"ScrollBar");
+                    ScrollControllerWidget* pLocal17 = (ScrollControllerWidget*)sub_0000000140FAE990(pArg1, (void*)"ScrollBar");
                     if (pLocal17)
                         bLocal2 = sub_0000000141617480(pLocal17, pLocal5);
                 }
@@ -347,7 +347,7 @@ void sub_0000000143F91D80(MessageLogPanel* pThis)
     void* pLocal1 = sub_000000014072BA60(pThis, (void*)"CancelButton");
     if (pLocal1)
     {
-        Object_14069E520* pLocal2 = (Object_14069E520*)sub_0000000143F8F700(pLocal1, 0);
+        TextBoxWidget* pLocal2 = (TextBoxWidget*)sub_0000000143F8F700(pLocal1, 0);
         if (pLocal2)
         {
             int nLocal3 = sub_00000001415E72B0(pLocal1) ? 3 : 0;

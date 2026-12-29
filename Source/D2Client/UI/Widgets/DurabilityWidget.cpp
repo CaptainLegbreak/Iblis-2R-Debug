@@ -395,7 +395,7 @@ void* sub_0000000143F716A0(DurabilityWidget* pThis, void* pArg2, void* pArg3)
     __stosb((unsigned char*)(&*(unsigned char*)((char*)pThis + 0xBC)), 0, 24);
     pThis->nD4 = 0;
     pThis->nD8 = 0;
-    return (Object_1415B00B0*)pThis;
+    return pThis;
 }
 
 // 0x0000000143F71930

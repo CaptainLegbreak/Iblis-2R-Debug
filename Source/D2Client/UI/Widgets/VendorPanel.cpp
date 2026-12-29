@@ -30,19 +30,13 @@ struct Interface_14074D0F0_7;
 struct LootFilterString;
 struct MsgT_140355A80;
 struct Object_140356B90;
-struct Object_140699A10;
 struct Object_1406A3D20;
 struct Object_1406A3DD0;
 struct Object_14074C8C0_1;
-struct Object_14074C8C0_3;
 struct Object_14074D0F0_1;
 struct Object_14074F240;
 struct Object_14074F420;
-struct Object_14074F5A0;
-struct Object_140750770;
 struct Object_1407508C0;
-struct Object_140750C00;
-struct Object_1415B16D0;
 struct Object_1415DAAE0;
 struct PropertyStore;
 struct Reported;
@@ -191,11 +185,6 @@ struct Object_14074C8C0_1
     Object_14074C8C0_1(int, int, int);
     void* _unk0x00[2];
 };
-struct Object_14074C8C0_3
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
 struct Object_14074D0F0_1
 {
     Object_14074D0F0_1() = default;
@@ -211,26 +200,6 @@ struct Object_14074F420
 {
     char ac00[1];                           // 0x00
     char _unk0x01[0x3FF];
-};
-struct Object_14074F5A0
-{
-    char _unk0x00[0x16C];
-    unsigned char n16C;                     // 0x16C
-    unsigned char n16D;                     // 0x16D
-    unsigned char n16E;                     // 0x16E
-};
-struct Object_140750770
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x160];
-    int n168;                               // 0x168
-    unsigned char n16C;                     // 0x16C
-    unsigned char n16D;                     // 0x16D
-    unsigned char n16E;                     // 0x16E
-    char _unk0x16F[0x1];
-    unsigned char n170;                     // 0x170
-    char _unk0x171[0x27];
-    unsigned char n198;                     // 0x198
 };
 struct Object_1407508C0
 {
@@ -293,12 +262,12 @@ void sub_000000014074C8C0(VendorPanel* pThis)
     {
         if (pLocal1)
         {
-            sub_000000014072C270((Object_140533780*)pLocal1, (unsigned char)sub_00000001406A3D20((Object_1406A3D20*)pLocal2));
+            sub_000000014072C270((InventoryGridWidget*)pLocal1, (unsigned char)sub_00000001406A3D20((TabBarWidget*)pLocal2));
         }
         void* pLocal3 = UISystem::GetPropertyStore();
         if (sub_000000014040C970(pLocal3, (void*)0x6EC266C97AC2A9D4ULL))
         {
-            sub_000000014074F240(pThis, sub_00000001406A3D20((Object_1406A3D20*)pLocal2));
+            sub_000000014074F240(pThis, sub_00000001406A3D20((TabBarWidget*)pLocal2));
             void* pLocal4 = UISystem::GetPropertyStore();
             sub_000000014055F4C0(pLocal4, (void*)0x6EC266C97AC2A9D4ULL);
         }
@@ -311,7 +280,7 @@ void sub_000000014074C8C0(VendorPanel* pThis)
         sub_00000001406A2E70(*(char(*)[0x14])aLocal7, "%u", nLocal6);
         D2StringViewStrc tLocal8;
         sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal8)), aLocal7);
-        sub_00000001415D8460((Object_140533780*)pLocal5, &tLocal8);
+        sub_00000001415D8460((TextBoxWidget*)pLocal5, &tLocal8);
     }
     void* pLocal9 = sub_000000014072BAA0(pThis, (void*)"StashWidget");
     if (pLocal9 && (sub_00000001415E72B0(pLocal9) || sub_00000001415E72F0((D2UIWidgetStrc*)pLocal9)))
@@ -340,7 +309,7 @@ void sub_000000014074C8C0(VendorPanel* pThis)
             int nLocal17 = sub_000000014074F4F0(pThis);
             void* pLocal18 = StrGetStringById(0x276F);
             sub_00000001404109E0(&tLocal16, pLocal18, nLocal17);
-            sub_0000000140699A10((Object_140699A10*)pLocal15, &tLocal16);
+            sub_0000000140699A10((Widget*)pLocal15, &tLocal16);
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal16));
         }
         D2MonStatsTxt* pLocal19 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal14, UnitGetClassEx((UNIT*)pLocal13, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VendorPanel.cpp", 119)));
@@ -350,15 +319,15 @@ void sub_000000014074C8C0(VendorPanel* pThis)
         {
             D2StringViewStrc tLocal22;
             sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal22)), pLocal20);
-            sub_00000001415D8460((Object_140533780*)pLocal21, &tLocal22);
+            sub_00000001415D8460((TextBoxWidget*)pLocal21, &tLocal22);
         }
         if (sub_0000000140336790())
         {
             void* pLocal23 = sub_0000000140699590((void*)"ControllerOverlay");
             if (pLocal23)
             {
-                sub_00000001406999A0((Object_140533780*)pLocal23);
-                sub_00000001406B4850((Object_140533780*)pLocal23);
+                sub_00000001406999A0((Widget*)pLocal23);
+                sub_00000001406B4850((ControllerOverlayPanel*)pLocal23);
                 void* pLocal25;
                 void* pLocal24 = &pLocal25;
                 void* pLocal26 = sub_00000001406995F0(pLocal24, g_0000000145C8948F);
@@ -370,10 +339,10 @@ void sub_000000014074C8C0(VendorPanel* pThis)
                 void* pLocal31 = sub_0000000140699950(pThis);
                 D2StringStrc tLocal32;
                 ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal32, pLocal31, (unsigned long long)pLocal29);
-                sub_00000001406B46A0((Object_140533780*)pLocal23, &tLocal32, &tLocal27, pLocal26);
+                sub_00000001406B46A0((ControllerOverlayPanel*)pLocal23, &tLocal32, &tLocal27, pLocal26);
                 ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal32));
                 ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal27));
-                sub_00000001406B4580((Object_140533780*)pLocal23, 1);
+                sub_00000001406B4580((ControllerOverlayPanel*)pLocal23, 1);
             }
         }
     }
@@ -386,16 +355,16 @@ void sub_000000014074C8C0(VendorPanel* pThis)
     {
         if (pThis->n168 == 2)
         {
-            void* pLocal33 = sub_000000014088DC80((Object_140533780*)pLocal1, 0);
+            void* pLocal33 = sub_000000014088DC80((InventoryItemWidget*)pLocal1, 0);
             void* pLocal34 = UnitGetInventoryEx((UNIT*)pLocal13, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VendorPanel.cpp", 152);
             void* pLocal35 = UnitGetControl(UnitGetControlIndex());
             D2StringStrc tLocal37;
             void* pLocal36 = sub_00000001408AF540(&tLocal37, (UNIT*)pLocal35, pLocal34, (UNIT*)pLocal33);
-            String_000000014005D040(sub_000000014072C250((Object_140533780*)pLocal1), pLocal36);
+            String_000000014005D040(sub_000000014072C250((InventoryItemWidget*)pLocal1), pLocal36);
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal37));
         }
-        void* pLocal38 = sub_000000014088DC80((Object_140533780*)pLocal1, 0);
-        void* pLocal39 = sub_000000014072C250((Object_140533780*)pLocal1);
+        void* pLocal38 = sub_000000014088DC80((InventoryItemWidget*)pLocal1, 0);
+        void* pLocal39 = sub_000000014072C250((InventoryItemWidget*)pLocal1);
         sub_00000001408AF330(pLocal39, (UNIT*)pLocal38, 0);
     }
 }
@@ -453,48 +422,48 @@ void sub_000000014074D0F0(VendorPanel* pThis)
                 BC_ASSERT_SAY(false, (&c0 = *(D2AutomapTilesetStrc*)(&pLocal1)), "false", "\"Unexpected NPC vendor class %d\"", unsigned short nLocal1 = (unsigned short)UnitGetClassEx((UNIT*)(*(void **)&(&c0)->tileChunkPaths), "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VendorPanel.cpp", 210); return sub_0000000140750350(&record, (void*)"Unexpected NPC vendor class %d", &nLocal1););
             }
         }
-        void* pLocal2 = ((void*(*)(Object_1415B16D0*, void*))sub_00000001415B16D0)((Object_1415B16D0*)pThis, (void*)"tabs");
+        void* pLocal2 = ((void*(*)(Widget*, void*))sub_00000001415B16D0)(pThis, (void*)"tabs");
         if (pLocal2)
         {
             ((Interface_14074D0F0*)pLocal2)->vf9(pThis->n168 != 2 ? true : false);
             ((Interface_14074D0F0*)pLocal2)->vf10(pThis->n168 != 2 ? true : false);
         }
-        void* pLocal3 = ((void*(*)(Object_1415B16D0*, void*))sub_00000001415B16D0)((Object_1415B16D0*)pThis, (void*)"button_blank");
+        void* pLocal3 = ((void*(*)(Widget*, void*))sub_00000001415B16D0)(pThis, (void*)"button_blank");
         if (pLocal3)
         {
             ((Interface_14074D0F0_1*)pLocal3)->vf9(pThis->n168 != 1 ? true : false);
             ((Interface_14074D0F0_1*)pLocal3)->vf10(pThis->n168 != 1 ? true : false);
         }
-        void* pLocal4 = ((void*(*)(Object_1415B16D0*, void*))sub_00000001415B16D0)((Object_1415B16D0*)pThis, (void*)"button_refresh");
+        void* pLocal4 = ((void*(*)(Widget*, void*))sub_00000001415B16D0)(pThis, (void*)"button_refresh");
         if (pLocal4)
         {
             ((Interface_14074D0F0_2*)pLocal4)->vf9(pThis->n168 == 2 ? true : false);
             ((Interface_14074D0F0_2*)pLocal4)->vf10(pThis->n168 == 2 ? true : false);
         }
-        void* pLocal5 = ((void*(*)(Object_1415B16D0*, void*))sub_00000001415B16D0)((Object_1415B16D0*)pThis, (void*)"button_repair");
+        void* pLocal5 = ((void*(*)(Widget*, void*))sub_00000001415B16D0)(pThis, (void*)"button_repair");
         if (pLocal5)
         {
             ((Interface_14074D0F0_3*)pLocal5)->vf9(pThis->n168 == 1 ? true : false);
             ((Interface_14074D0F0_3*)pLocal5)->vf10(pThis->n168 == 1 ? true : false);
         }
-        void* pLocal6 = ((void*(*)(Object_1415B16D0*, void*))sub_00000001415B16D0)((Object_1415B16D0*)pThis, (void*)"button_repair_all");
+        void* pLocal6 = ((void*(*)(Widget*, void*))sub_00000001415B16D0)(pThis, (void*)"button_repair_all");
         if (pLocal6)
         {
             ((Interface_14074D0F0_4*)pLocal6)->vf9(pThis->n168 == 1 ? true : false);
             ((Interface_14074D0F0_4*)pLocal6)->vf10(pThis->n168 == 1 ? true : false);
         }
-        void* pLocal7 = ((void*(*)(Object_1415B16D0*, void*))sub_00000001415B16D0)((Object_1415B16D0*)pThis, (void*)"button_close");
+        void* pLocal7 = ((void*(*)(Widget*, void*))sub_00000001415B16D0)(pThis, (void*)"button_close");
         if (pLocal7)
         {
             ((Interface_14074D0F0_5*)pLocal7)->vf9(pThis->n168 != 1 ? true : false);
             ((Interface_14074D0F0_5*)pLocal7)->vf10(pThis->n168 != 1 ? true : false);
         }
-        void* pLocal8 = ((void*(*)(Object_1415B16D0*, void*))sub_00000001415B16D0)((Object_1415B16D0*)pThis, (void*)"background_repair");
+        void* pLocal8 = ((void*(*)(Widget*, void*))sub_00000001415B16D0)(pThis, (void*)"background_repair");
         if (pLocal8)
         {
             ((Interface_14074D0F0_6*)pLocal8)->vf9(pThis->n168 == 1 ? true : false);
             ((Interface_14074D0F0_6*)pLocal8)->vf10(pThis->n168 == 1 ? true : false);
-            void* pLocal9 = ((void*(*)(Object_1415B16D0*, void*))sub_00000001415B16D0)((Object_1415B16D0*)pThis, (void*)"background");
+            void* pLocal9 = ((void*(*)(Widget*, void*))sub_00000001415B16D0)(pThis, (void*)"background");
             if (pLocal9)
             {
                 ((Interface_14074D0F0_7*)pLocal9)->vf9(pThis->n168 != 1 ? true : false);
@@ -528,7 +497,7 @@ void sub_000000014074D0F0(VendorPanel* pThis)
     void* pLocal10 = sub_000000014072BAE0(pThis, (void*)"grid");
     if (pLocal10)
     {
-        sub_0000000140750C00((Object_140750C00*)pLocal10, pThis->n168 != 2 ? true : false);
+        sub_0000000140750C00((Widget*)pLocal10, pThis->n168 != 2 ? true : false);
     }
     void* pLocal11 = UnitGetControl(UnitGetControlIndex());
     void* pLocal12 = pLocal1;
@@ -540,10 +509,10 @@ void sub_000000014074D0F0(VendorPanel* pThis)
         void* pLocal15 = sub_0000000140699590((void*)"ControllerOverlay");
         if (pLocal15)
         {
-            sub_00000001406999A0((Object_140533780*)pLocal15);
-            sub_00000001406B4850((Object_140533780*)pLocal15);
-            sub_00000001406B4580((Object_140533780*)pLocal15, 11);
-            sub_00000001406B4580((Object_140533780*)pLocal15, 1);
+            sub_00000001406999A0((Widget*)pLocal15);
+            sub_00000001406B4850((ControllerOverlayPanel*)pLocal15);
+            sub_00000001406B4580((ControllerOverlayPanel*)pLocal15, 11);
+            sub_00000001406B4580((ControllerOverlayPanel*)pLocal15, 1);
         }
         sub_000000014074DF10(pThis);
         sub_00000001415B5F80((D2UIWidgetStrc*)pThis);
@@ -614,8 +583,8 @@ void sub_000000014074DF10(VendorPanel* pThis)
             sub_0000000140339830(&tLocal5);
             void* pLocal6 = StrGetStringByKey(blz::string_view("strrepairallequip"));
             void* pLocal7 = sub_000000014069F740(sub_0000000140533650((Object_140533650*)sub_000000014158F8B0()));
-            void* pLocal8 = pLocal7 && (unsigned long long)sub_000000014088DBF0((Object_140533780*)pLocal7) == (unsigned long long)UnitGetControl(UnitGetControlIndex()) ? sub_000000014088DC80((Object_140533780*)pLocal7, nullptr) : nullptr;
-            if (pLocal8 && sub_000000014074F420(pThis, sub_000000014088DC80((Object_140533780*)pLocal7, nullptr), 0) && bLocal3)
+            void* pLocal8 = pLocal7 && (unsigned long long)sub_000000014088DBF0((InventoryItemWidget*)pLocal7) == (unsigned long long)UnitGetControl(UnitGetControlIndex()) ? sub_000000014088DC80((InventoryItemWidget*)pLocal7, nullptr) : nullptr;
+            if (pLocal8 && sub_000000014074F420(pThis, sub_000000014088DC80((InventoryItemWidget*)pLocal7, nullptr), 0) && bLocal3)
                 sub_0000000140387B90(&tLocal5, StrGetStringByKey(blz::string_view("NPCRepairItems")));
             if (sub_000000014074F4F0(pThis) > 0)
             {
@@ -655,14 +624,14 @@ void sub_000000014074E2D0(VendorPanel* pThis)
 // 0x000000014074E310
 void sub_000000014074E310(VendorPanel* pThis, void* pArg2, void* pArg3)
 {
-    Object_140533780* pLocal1 = (Object_140533780*)sub_000000014072BAE0(pThis, (void*)"grid");
+    InventoryGridWidget* pLocal1 = (InventoryGridWidget*)sub_000000014072BAE0(pThis, (void*)"grid");
     if (pLocal1)
     {
-        sub_000000014088DB70((Object_140533780*)pLocal1, (UNIT*)pArg2);
+        sub_000000014088DB70(pLocal1, (UNIT*)pArg2);
         sub_000000014072C310(pLocal1, pArg3);
-        Object_1406A3D20* pLocal2 = (Object_1406A3D20*)sub_00000001406A2CF0(pThis, (void*)"tabs");
+        TabBarWidget* pLocal2 = (TabBarWidget*)sub_00000001406A2CF0(pThis, (void*)"tabs");
         if (pLocal2)
-            sub_000000014072C270((Object_140533780*)pLocal1, sub_00000001406A3D20(pLocal2));
+            sub_000000014072C270(pLocal1, sub_00000001406A3D20(pLocal2));
     }
 }
 
@@ -673,7 +642,7 @@ bool sub_000000014074E3A0(VendorPanel* pThis, Object_14074E3A0* pArg2)
     {
     case 1615177193989834667:
     {
-        ((bool(*)(Object_14074F5A0*, unsigned char))sub_000000014074F5A0)((Object_14074F5A0*)pThis, 0);
+        ((bool(*)(VendorPanel*, unsigned char))sub_000000014074F5A0)(pThis, 0);
         void* pLocal1 = UISystem::GetPropertyStore();
         int nLocal2 = 1;
         sub_00000001404C5F30(pLocal1, (void*)0x838E27F92C679132ULL, &nLocal2);
@@ -681,14 +650,14 @@ bool sub_000000014074E3A0(VendorPanel* pThis, Object_14074E3A0* pArg2)
         void* pLocal3 = sub_0000000140699470(pThis, (void*)"button_buy");
         if (pLocal3)
         {
-            sub_00000001415DB1B0((Object_140740FA0*)pLocal3);
+            sub_00000001415DB1B0((Widget*)pLocal3);
             pThis->n16C = 1;
         }
         break;
     }
     case 6315981976238442853:
     {
-        ((bool(*)(Object_14074F5A0*, unsigned char))sub_000000014074F5A0)((Object_14074F5A0*)pThis, 0);
+        ((bool(*)(VendorPanel*, unsigned char))sub_000000014074F5A0)(pThis, 0);
         void* pLocal4 = UISystem::GetPropertyStore();
         int nLocal5 = 2;
         sub_00000001404C5F30(pLocal4, (void*)0x838E27F92C679132ULL, &nLocal5);
@@ -696,14 +665,14 @@ bool sub_000000014074E3A0(VendorPanel* pThis, Object_14074E3A0* pArg2)
         void* pLocal6 = sub_0000000140699470(pThis, (void*)"button_sell");
         if (pLocal6)
         {
-            sub_00000001415DB1B0((Object_140740FA0*)pLocal6);
+            sub_00000001415DB1B0((Widget*)pLocal6);
             pThis->n16D = 1;
         }
         break;
     }
     case 2358437193313989428:
     {
-        ((bool(*)(Object_14074F5A0*, unsigned char))sub_000000014074F5A0)((Object_14074F5A0*)pThis, 0);
+        ((bool(*)(VendorPanel*, unsigned char))sub_000000014074F5A0)(pThis, 0);
         void* pLocal7 = UISystem::GetPropertyStore();
         int nLocal8 = 3;
         sub_00000001404C5F30(pLocal7, (void*)0x838E27F92C679132ULL, &nLocal8);
@@ -711,7 +680,7 @@ bool sub_000000014074E3A0(VendorPanel* pThis, Object_14074E3A0* pArg2)
         void* pLocal9 = sub_0000000140699470(pThis, (void*)"button_repair");
         if (pLocal9)
         {
-            sub_00000001415DB1B0((Object_140740FA0*)pLocal9);
+            sub_00000001415DB1B0((Widget*)pLocal9);
             pThis->n16E = 1;
         }
         break;
@@ -719,12 +688,12 @@ bool sub_000000014074E3A0(VendorPanel* pThis, Object_14074E3A0* pArg2)
     case 6233208797303488559:
         return ((bool(*)(void*, void*, int, unsigned char, int, unsigned char))sub_00000001404B81F0)(UnitGetControl(UnitGetControlIndex()), 0, 1, OsInputIsKeyDown(16) ? true : false, 1, 1);
     case 1772739622393573407:
-        return ((bool(*)(Object_14074F5A0*, unsigned char))sub_000000014074F5A0)((Object_14074F5A0*)pThis, 0);
+        return ((bool(*)(VendorPanel*, unsigned char))sub_000000014074F5A0)(pThis, 0);
     case 6810094627750038563:
         sub_00000001404035E0(11, 0);
         return sub_000000014158F900();
     case -5212328017125245777:
-        ((bool(*)(Object_14074F5A0*, unsigned char))sub_000000014074F5A0)((Object_14074F5A0*)pThis, 0);
+        ((bool(*)(VendorPanel*, unsigned char))sub_000000014074F5A0)(pThis, 0);
         return sub_00000001404B96A0();
     default:
 #line 499 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VendorPanel.cpp"
@@ -737,7 +706,6 @@ struct D2ClientGlobalsStrc;
 struct Object_14074E6D0;
 struct Object_14074E6D0_2;
 struct Object_14074E6D0_3;
-struct Object_14074F5A0_in4E6D0;
 struct Object_1409F4B40;
 struct Object_14074E6D0_3
 {
@@ -764,26 +732,16 @@ struct D2ClientGlobalsStrc
     char _unk0x00[0x9CF];
     unsigned char n9CF;                     // 0x9CF
 };
-struct Object_14074F5A0_in4E6D0
-{
-    Object_14074E6D0_3* p00;                // 0x00
-    char _unk0x08[0x160];
-    int n168;                               // 0x168
-    char _unk0x16C[0x4];
-    unsigned char n170;                     // 0x170
-    char _unk0x171[0x27];
-    unsigned char n198;                     // 0x198
-};
 bool empty(void*);   // 0x00000001403975D0
 
 void* get(void*);   // 0x0000000140699710
 void sub_000000014074DE30(void*, void*, void*, unsigned char, unsigned char, unsigned char);   // 0x000000014074DE30
-bool sub_000000014074EF90(Object_14074F5A0_in4E6D0*, int);   // 0x000000014074EF90
+bool sub_000000014074EF90(VendorPanel*, int);   // 0x000000014074EF90
 void* sub_000000014074F3D0(void*);   // 0x000000014074F3D0
 bool sub_000000014074F420(void*, void*, int);   // 0x000000014074F420
 int sub_000000014074F4F0(void*);   // 0x000000014074F4F0
-void sub_000000014074F5A0(Object_14074F5A0_in4E6D0*, unsigned char);   // 0x000000014074F5A0
-void* sub_000000014088DBF0(Object_140533780*);   // 0x000000014088DBF0
+void sub_000000014074F5A0(VendorPanel*, unsigned char);   // 0x000000014074F5A0
+void* sub_000000014088DBF0(InventoryItemWidget*);   // 0x000000014088DBF0
 // iblis: differs the same type under the one name it has in these files
 void* sub_000000014088DC80(void*, void*);   // 0x000000014088DC80
 // iblis: differs its types are the ones of the function below
@@ -808,7 +766,7 @@ struct Interface_14074E6D0
 };
 
 // 0x000000014074E6D0
-void sub_000000014074E6D0(Object_14074F5A0_in4E6D0* pArg1, Object_14069B370* pArg2)
+void sub_000000014074E6D0(VendorPanel* pArg1, Object_14069B370* pArg2)
 {
     Object_14074E6D0* pLocal1 = (Object_14074E6D0*)sub_0000000140699530(pArg2);
     Object_1404AA420* pLocal2 = (Object_1404AA420 *)UISystem::GetPropertyStore();
@@ -916,7 +874,7 @@ void sub_000000014074E6D0(Object_14074F5A0_in4E6D0* pArg1, Object_14069B370* pAr
                     }
                     else
                     {
-                        Object_140533780* pLocal22 = (Object_140533780*)sub_000000014069F740(sub_0000000140533650((Object_140533650*)sub_000000014158F8B0()));
+                        InventoryItemWidget* pLocal22 = (InventoryItemWidget*)sub_000000014069F740(sub_0000000140533650((Object_140533650*)sub_000000014158F8B0()));
                         void* pLocal23 = pLocal22 && (void*)sub_000000014088DBF0(pLocal22) == (void*)pLocal20 ? sub_000000014088DC80(pLocal22, nullptr) : nullptr;
                         if (pLocal23 && sub_000000014074F420(pArg1, pLocal23, 0))
                         {
@@ -933,10 +891,10 @@ void sub_000000014074E6D0(Object_14074F5A0_in4E6D0* pArg1, Object_14069B370* pAr
                 {
                     bool bLocal26 = sub_000000014158F0F0();
                     bool bLocal27 = UISystem::GetRenderingToHD();
-                    if (!empty(&pArg1->n170) && bLocal27 && !bLocal26)
-                        sub_00000001406014D0(c_str(&pArg1->n170), nullptr, 0, 0);
-                    else if (!empty(&pArg1->n198) && (bLocal26 || !bLocal27))
-                        sub_00000001406014D0(c_str(&pArg1->n198), nullptr, 0, 0);
+                    if (!empty(&pArg1->m_controllerGambleRefreshSoundHD.pData) && bLocal27 && !bLocal26)
+                        sub_00000001406014D0(c_str(&pArg1->m_controllerGambleRefreshSoundHD.pData), nullptr, 0, 0);
+                    else if (!empty(&pArg1->m_controllerGambleRefreshSoundSD.pData) && (bLocal26 || !bLocal27))
+                        sub_00000001406014D0(c_str(&pArg1->m_controllerGambleRefreshSoundSD.pData), nullptr, 0, 0);
                     sub_000000014074F5A0(pArg1, 0);
                     ((void(*)())sub_00000001404B96A0)();
                     bLocal4 = true;
@@ -954,7 +912,7 @@ void sub_000000014074E6D0(Object_14074F5A0_in4E6D0* pArg1, Object_14069B370* pAr
         ((void(*)())sub_000000014158F900)();
         return;
     }
-    OnMessage((Widget*)pArg1, pArg2);
+    OnMessage(pArg1, pArg2);
 }
 
 // 0x000000014074EF90
@@ -986,7 +944,7 @@ bool sub_000000014074EF90(VendorPanel* pThis, int nArg2)
                     sub_000000014074DE30(pThis, pLocal5, pLocal7, 1, 1, 0);
             }
             else if (nLocal3 == 0 || nLocal3 == 1)
-                sub_000000014074DE30(pThis, pLocal5, sub_000000014088DC80((Object_140533780*)pLocal4, nullptr), 0, nArg2 == 2 ? true : false, 0);
+                sub_000000014074DE30(pThis, pLocal5, sub_000000014088DC80((InventoryItemWidget*)pLocal4, nullptr), 0, nArg2 == 2 ? true : false, 0);
         }
         bLocal1 = true;
     }
@@ -1026,7 +984,7 @@ void sub_000000014074F240(VendorPanel* pThis, int nArg2)
     UNIT* pLocal1 = (UNIT*)sub_000000014074F3D0(pThis);
     if (!pLocal1)
         return;
-    Object_1406A3DD0* pLocal2 = (Object_1406A3DD0*)sub_00000001406A2CF0(pThis, (void*)"tabs");
+    TabBarWidget* pLocal2 = (TabBarWidget*)sub_00000001406A2CF0(pThis, (void*)"tabs");
     if (pLocal2)
     {
         UNIT* pLocal3 = INVENTORY_GetFirstItem((D2InventoryStrc const*)UnitGetInventoryEx(pLocal1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VendorPanel.cpp"), 779));
@@ -1139,7 +1097,7 @@ void* sub_0000000140750770(VendorPanel* pThis, void* pArg2, void* pArg3)
     pThis->n16E = 0;
     sub_0000000140339830(&pThis->m_controllerGambleRefreshSoundHD.pData);
     sub_0000000140339830(&pThis->m_controllerGambleRefreshSoundSD.pData);
-    return (Object_140750770*)pThis;
+    return pThis;
 }
 
 // 0x00000001407508C0
@@ -1151,7 +1109,7 @@ static void sub_00000001407508C0(Object_1407508C0* pArg1, void* pArg2)
     {
         if (INVENTORYGetHandItem((D2InventoryStrc*)UnitGetInventoryEx((UNIT*)UnitGetControl(UnitGetControlIndex()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VendorPanel.cpp", 88)))
         {
-            sub_00000001415DAAE0((Object_1415DAAE0*)pLocal2);
+            sub_00000001415DAAE0((Widget*)pLocal2);
             return;
         }
         sub_00000001415DAB10((D2ButtonWidgetStrc*)pLocal2);

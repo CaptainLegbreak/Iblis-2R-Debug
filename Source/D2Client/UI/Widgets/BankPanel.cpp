@@ -55,18 +55,15 @@ struct Object_1407478C0;
 struct Object_140747CD0_1;
 struct Object_140747FA0_1;
 struct Object_140748A70;
-struct Object_140748C70;
 struct Object_14074A6A0_1;
 struct Object_14074B4B0;
 struct Object_14074B8F0;
 struct Object_14074BA00;
 struct Object_14074BC70;
-struct Object_14074C120;
 struct Object_14074C620;
 struct Object_1415B5BF0;
 struct Object_1415B8980;
 struct Object_1415DAAE0;
-struct Object_1415EBAC0;
 struct Owner_141465320;
 struct PropertyStore;
 struct Reported;
@@ -316,19 +313,6 @@ struct Object_140748A70
     char _unk0x00[0x1];
     unsigned char n01;                      // 0x01
 };
-struct Object_140748C70
-{
-    char _unk0x00[0x240];
-    float f240;                         // 0x240
-    int n244;                           // 0x244
-    char _unk0x248[0x8];
-    void* p250;                         // 0x250
-    void* p258;                         // 0x258
-    unsigned char n260;                 // 0x260
-    char _unk0x261[0x7];
-    void* p268;                         // 0x268
-    unsigned char n270;                 // 0x270
-};
 struct Object_14074A6A0_1
 {
     char _unk0x00[8];
@@ -371,11 +355,6 @@ struct Object_14074C0D0_1
 {
     char _unk0x00[0x18];
     Fn_14074C0D0 p18;                       // 0x18
-};
-struct Object_14074C120
-{
-    char _unk0x00[0x633];
-    unsigned char n633;                     // 0x633
 };
 struct Object_1415B5BF0
 {
@@ -502,7 +481,7 @@ void sub_00000001407455E0(BankPanel* pThis)
 #line 438 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BankPanel.cpp"
             BC_ASSERT(widget);
             int nLocal12 = 0;
-            for (; (void*)(long long)nLocal12 < sub_000000014069E350((Object_14069E350*)widget); ++nLocal12)
+            for (; (void*)(long long)nLocal12 < sub_000000014069E350((Widget*)widget); ++nLocal12)
             {
                 void* pLocal13 = sub_000000014074AE30(widget, nLocal12);
                 int nLocal14 = sub_00000001408CB310((D2AdvancedStashSlotWidgetStrc*)pLocal13);
@@ -537,7 +516,7 @@ void sub_00000001407459C0(BankPanel* pThis)
     {
         D2StringViewStrc tLocal3;
         sub_0000000140384160((Object_140384160*)((Object_140384160_in459C0*)(&tLocal3)), sub_0000000140749430((unsigned char)sub_0000000140748E60(pThis)));
-        sub_00000001415D8460((Object_140533780*)pLocal2, &tLocal3);
+        sub_00000001415D8460((TextBoxWidget*)pLocal2, &tLocal3);
     }
     int nLocal4 = 0;
     if (sub_0000000140748E20(pThis))
@@ -566,7 +545,7 @@ void sub_00000001407459C0(BankPanel* pThis)
         sub_00000001406A2E70(*(char(*)[0x14])&tLocal7, "%u", sub_0000000140571070(nLocal4));
         D2StringViewStrc tLocal8;
         sub_0000000140384160((Object_140384160*)((Object_140384160_in459C0*)(&tLocal8)), &tLocal7);
-        sub_00000001415D8460((Object_140533780*)pLocal6, &tLocal8);
+        sub_00000001415D8460((TextBoxWidget*)pLocal6, &tLocal8);
     }
     void* pLocal9 = sub_00000001406A2C30(pThis, (void*)"gold_withdraw");
     if (pLocal9)
@@ -576,11 +555,11 @@ void sub_00000001407459C0(BankPanel* pThis)
         void* pLocal12 = ((void*(*)(Object_140384160_in459C0))(void*(*)(void*))StrGetStringByKey)(Object_140384160_in459C0((void*)"disabledGoldWithdraw"));
         Object_1407459C0_4 tLocal13;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal13, pLocal12, (unsigned long long)pLocal10);
-        sub_000000014072C2D0((Object_14072C2D0*)pLocal9, &tLocal13);
+        sub_000000014072C2D0((Widget*)pLocal9, &tLocal13);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal13));
         if (!nLocal4)
         {
-            sub_00000001415DAAE0((Object_1415DAAE0*)pLocal9);
+            sub_00000001415DAAE0((Widget*)pLocal9);
         }
         else
         {
@@ -623,13 +602,13 @@ void sub_0000000140745E80(BankPanel* pThis)
         void* pLocal2 = sub_0000000140355A80(&tLocal1, D2UINameStrc("PanelManager", 12), D2UINameStrc("OpenPanel", 9));
         UISystem::Broadcast(sub_0000000140390D80(pLocal2, (void*)"ControllerOverlay"));
         sub_0000000140356B90(&tLocal1);
-        Object_140533780* pLocal3 = (Object_140533780*)sub_0000000140699590((void*)"ControllerOverlay");
+        ControllerOverlayPanel* pLocal3 = (ControllerOverlayPanel*)sub_0000000140699590((void*)"ControllerOverlay");
         if (pLocal3)
         {
             sub_00000001406999A0(pLocal3);
-            sub_00000001406B4850((Object_140533780*)pLocal3);
-            sub_00000001406B4580((Object_140533780*)pLocal3, 24);
-            sub_00000001406B4580((Object_140533780*)pLocal3, 1);
+            sub_00000001406B4850(pLocal3);
+            sub_00000001406B4580(pLocal3, 24);
+            sub_00000001406B4580(pLocal3, 1);
         }
         sub_00000001415B5F80((D2UIWidgetStrc*)pThis);
     }
@@ -665,7 +644,7 @@ bool sub_00000001407463E0(void* pArg1)
     void* pLocal1 = sub_00000001406B5E40(pArg1, (void*)"BankTabs");
     if (pLocal1)
     {
-        return sub_000000014074B420(sub_00000001406A3D20((Object_1406A3D20*)pLocal1));
+        return sub_000000014074B420(sub_00000001406A3D20((TabBarWidget*)pLocal1));
     }
     return false;
 }
@@ -739,7 +718,7 @@ void sub_00000001407466C0(unsigned char nArg1)
             nLocal2 = 4;
         }
         if (nLocal2 < 5)
-            sub_0000000140748C70((Object_140748C70*)pLocal1, nLocal2);
+            sub_0000000140748C70((BankPanel*)pLocal1, nLocal2);
     }
 }
 
@@ -766,7 +745,7 @@ void sub_0000000140746760(BankPanel* pThis, UNIT* pArg2)
         void* pLocal8 = sub_000000014074AD70(pLocal7, (void*)"horadriccube_grid");
         if (pLocal8 && sub_000000014040F370(pLocal8))
         {
-            sub_000000014074C120((Object_14074C120*)pLocal8, (unsigned char)sub_0000000140748EA0(pThis));
+            sub_000000014074C120((InventoryGridWidget*)pLocal8, (unsigned char)sub_0000000140748EA0(pThis));
         }
     }
     void* pLocal9 = &pThis->n278;
@@ -796,10 +775,10 @@ void sub_0000000140746760(BankPanel* pThis, UNIT* pArg2)
                 }
             }
         }
-        sub_000000014088DB70((Object_140533780*)pLocal13, (UNIT*)pLocal14);
-        sub_000000014072C310((Object_140533780*)pLocal13, pArg2);
-        sub_000000014072C270((Object_140533780*)pLocal13, 4);
-        sub_0000000140728650((Object_140533780*)pLocal13, 3);
+        sub_000000014088DB70((InventoryItemWidget*)pLocal13, (UNIT*)pLocal14);
+        sub_000000014072C310((Widget*)pLocal13, pArg2);
+        sub_000000014072C270((InventoryGridWidget*)pLocal13, 4);
+        sub_0000000140728650((Widget*)pLocal13, 3);
     }
     if (sub_0000000140748EA0(pThis))
     {
@@ -847,20 +826,20 @@ void sub_0000000140746760(BankPanel* pThis, UNIT* pArg2)
 // 0x0000000140746D50
 void sub_0000000140746D50(BankPanel* pThis, void* pArg2)
 {
-    Object_140533780* pLocal1;
+    InventoryGridWidget* pLocal1;
     if (pThis->m_horadricCube)
     {
         void* pLocal2 = pThis->m_horadricCube;
-        pLocal1 = (Object_140533780*)sub_000000014072BAE0(pLocal2, (void*)"horadriccube_grid");
+        pLocal1 = (InventoryGridWidget*)sub_000000014072BAE0(pLocal2, (void*)"horadriccube_grid");
     }
     else
         pLocal1 = nullptr;
-    Object_140533780* pLocal3 = pLocal1;
+    InventoryGridWidget* pLocal3 = pLocal1;
     if (pLocal3)
     {
-        sub_000000014088DB70((Object_140533780*)pLocal3, (UNIT*)pArg2);
+        sub_000000014088DB70(pLocal3, (UNIT*)pArg2);
         sub_000000014072C310(pLocal3, pArg2);
-        sub_000000014072C270((Object_140533780*)pLocal3, 3);
+        sub_000000014072C270(pLocal3, 3);
     }
 }
 
@@ -909,10 +888,10 @@ void sub_0000000140747030(BankPanel* pThis)
     switch (sub_00000001407463E0(pThis))
     {
     case 0:
-        sub_00000001415B8980((Object_1415B8980*)pLocal1, &((Object_140747220(&)[1])pThis->m_backgroundFile)[0]);
+        sub_00000001415B8980((ImageWidget*)pLocal1, &((Object_140747220(&)[1])pThis->m_backgroundFile)[0]);
         return;
     case 1:
-        sub_00000001415B8980((Object_1415B8980*)pLocal1, &((Object_140747220(&)[1])pThis->m_backgroundFile)[1]);
+        sub_00000001415B8980((ImageWidget*)pLocal1, &((Object_140747220(&)[1])pThis->m_backgroundFile)[1]);
         if (pLocal2)
         {
             ((Interface_140747030*)pLocal2)->vf10(1);
@@ -921,13 +900,13 @@ void sub_0000000140747030(BankPanel* pThis)
         }
         break;
     case 2:
-        sub_00000001415B8980((Object_1415B8980*)pLocal1, &((Object_140747220(&)[1])pThis->m_backgroundFile)[2]);
+        sub_00000001415B8980((ImageWidget*)pLocal1, &((Object_140747220(&)[1])pThis->m_backgroundFile)[2]);
         return;
     case 3:
-        sub_00000001415B8980((Object_1415B8980*)pLocal1, &((Object_140747220(&)[1])pThis->m_backgroundFile)[3]);
+        sub_00000001415B8980((ImageWidget*)pLocal1, &((Object_140747220(&)[1])pThis->m_backgroundFile)[3]);
         return;
     case 4:
-        sub_00000001415B8980((Object_1415B8980*)pLocal1, &((Object_140747220(&)[1])pThis->m_backgroundFile)[4]);
+        sub_00000001415B8980((ImageWidget*)pLocal1, &((Object_140747220(&)[1])pThis->m_backgroundFile)[4]);
     }
 }
 
@@ -963,7 +942,7 @@ void sub_00000001407472A0(BankPanel* pThis)
         sub_00000001406A2E70(*(char(*)[0x14])&tLocal8, (char const*)pLocal7, (void*)nLocal4, pLocal3);
         D2StringViewStrc tLocal9;
         sub_0000000140384160((Object_140384160*)(&tLocal9), &tLocal8);
-        sub_00000001415D8460((Object_140533780*)pLocal2, &tLocal9);
+        sub_00000001415D8460((TextBoxWidget*)pLocal2, &tLocal9);
     }
     void* pLocal10 = sub_00000001406A2C30(pLocal1, (void*)"StashLeftArrow");
     if (pLocal10)
@@ -974,7 +953,7 @@ void sub_00000001407472A0(BankPanel* pThis)
         }
         else
         {
-            sub_00000001415DAAE0((Object_1415DAAE0*)pLocal10);
+            sub_00000001415DAAE0((Widget*)pLocal10);
         }
     }
     void* pLocal11 = sub_00000001406A2C30(pLocal1, (void*)"StashRightArrow");
@@ -986,7 +965,7 @@ void sub_00000001407472A0(BankPanel* pThis)
             sub_00000001415DAB10((D2ButtonWidgetStrc*)pLocal11);
             return;
         }
-        sub_00000001415DAAE0((Object_1415DAAE0*)pLocal11);
+        sub_00000001415DAAE0((Widget*)pLocal11);
     }
 }
 
@@ -1043,7 +1022,7 @@ void sub_0000000140747460(BankPanel* pThis, unsigned char nArg2)
 // 0x00000001407477E0
 void sub_00000001407477E0(BankPanel* pThis)
 {
-    Object_14074C0B0* pLocal1 = (Object_14074C0B0*)sub_000000014074ADB0(pThis, (void*)"ShowPreviousLadderSeasonToggle");
+    ToggleButtonWidget* pLocal1 = (ToggleButtonWidget*)sub_000000014074ADB0(pThis, (void*)"ShowPreviousLadderSeasonToggle");
     if (pLocal1 && sub_000000014074C0B0(pLocal1))
     {
         UNIT* pLocal2 = UnitGetControl(UnitGetControlIndex());
@@ -1096,7 +1075,7 @@ void sub_0000000140747A50(BankPanel* pThis)
     {
         if (pLocal4)
         {
-            sub_00000001415EBAC0((Object_1415EBAC0*)pLocal4, pThis->n260, 0);
+            sub_00000001415EBAC0((TabBarWidget*)pLocal4, pThis->n260, 0);
         }
         pThis->p268 = 0;
         pThis->n260 = 5;
@@ -1129,7 +1108,7 @@ void sub_0000000140747A50(BankPanel* pThis)
         }
     }
     float fLocal7 = pLocal5 > (void*)0 ? (float)(unsigned long long)pThis->p268 / (float)(unsigned long long)pLocal5 : 0.0f;
-    sub_00000001415EBBA0((Object_140533780*)pLocal4, pThis->n260, fLocal7);
+    sub_00000001415EBBA0((TabBarWidget*)pLocal4, pThis->n260, fLocal7);
 }
 
 // 0x0000000140747CD0
@@ -1151,13 +1130,13 @@ bool sub_0000000140747CD0(BankPanel* pThis, Object_140747CD0* pArg2)
         sub_00000001404035E0(24, 0);
         return sub_000000014158F900();
     case -3552552695210913020:
-        return ((bool(*)(BankPanel*))sub_0000000140748990)((BankPanel*)pThis);
+        return ((bool(*)(BankPanel*))sub_0000000140748990)(pThis);
     case 7603138321473099645:
-        return ((bool(*)(BankPanel*))sub_0000000140748A30)((BankPanel*)pThis);
+        return ((bool(*)(BankPanel*))sub_0000000140748A30)(pThis);
     case -2297769903418607600:
-        return ((bool(*)(BankPanel*, unsigned char, unsigned char))sub_0000000140748A70)((BankPanel*)pThis, 0, 0);
+        return ((bool(*)(BankPanel*, unsigned char, unsigned char))sub_0000000140748A70)(pThis, 0, 0);
     case 909243388236228325:
-        return ((bool(*)(BankPanel*, unsigned char, unsigned char))sub_0000000140748A70)((BankPanel*)pThis, 1, 0);
+        return ((bool(*)(BankPanel*, unsigned char, unsigned char))sub_0000000140748A70)(pThis, 1, 0);
     case -428861903092069992:
         sub_00000001408C7140();
         return ((bool(*)())sub_00000001408C7230)();
@@ -1198,7 +1177,7 @@ void sub_0000000140747FA0(BankPanel* pThis, Object_14069B370* pArg2)
                 pLocal4 = (Object_14038FF10*)sub_000000014074ADB0(pThis, (void*)"ShowPreviousLadderSeasonToggle");
                 if (pLocal4 && sub_000000014038FF10(pLocal4))
                 {
-                    sub_00000001415FBDC0((Object_1415FD020*)pLocal4, !sub_000000014074C0B0((Object_14074C0B0*)pLocal4) ? true : false);
+                    sub_00000001415FBDC0((Object_1415FD020*)pLocal4, !sub_000000014074C0B0((ToggleButtonWidget*)pLocal4) ? true : false);
                     sub_0000000140748A30(pThis);
                 }
                 break;
@@ -1241,9 +1220,9 @@ void sub_00000001407481A0(BankPanel* pThis)
         {
             void* pLocal4;
             Object_1407481A0_1* pLocal3 = (Object_1407481A0_1*)sub_000000014069E460(pLocal2, &pLocal4);
-            int nLocal5 = pLocal3->n00 / sub_00000001406A3DD0((Object_1406A3DD0*)pLocal2);
+            int nLocal5 = pLocal3->n00 / sub_00000001406A3DD0((TabBarWidget*)pLocal2);
             Object_14040DB70 tLocal6;
-            sub_000000014074C070((Object_140533780*)pLocal2, (Object_14040DB70*)(&tLocal6));
+            sub_000000014074C070((TabBarWidget*)pLocal2, (Object_14040DB70*)(&tLocal6));
             float fLocal7 = sub_000000014069E380((Object_14069E330*)pLocal2);
             void* pLocal10 = sub_00000001404D02D0(((void*(*)(Value_1407481A0))(void*(*)(void*))StrGetStringByKey)(By_481A0::from_c_str((void*)"personal")));
             int nLocal11 = sub_00000001416D2380(pLocal10, &tLocal6, fLocal7);
@@ -1270,7 +1249,7 @@ void sub_00000001407481A0(BankPanel* pThis)
                 void* pLocal37 = sub_00000001404D02D0(((void*(*)(Value_1407481A0))(void*(*)(void*))StrGetStringByKey)(By_481A0::from_c_str((void*)"personal")));
                 D2StringStrc tLocal38;
                 ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal38, pLocal37, (unsigned long long)pLocal33);
-                ((void*(*)(Object_140533780*, int, void*))sub_00000001415EB9F0)((Object_140533780*)pLocal2, 0, &tLocal38);
+                ((void*(*)(TabBarWidget*, int, void*))sub_00000001415EB9F0)((TabBarWidget*)pLocal2, 0, &tLocal38);
                 ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal38));
             }
             if (nLocal16 > nLocal5)
@@ -1298,7 +1277,7 @@ void sub_00000001407481A0(BankPanel* pThis)
                 void* pLocal55 = sub_00000001404D02D0(((void*(*)(Value_1407481A0))(void*(*)(void*))StrGetStringByKey)(By_481A0::from_c_str((void*)"materials")));
                 D2StringStrc tLocal56;
                 ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal56, pLocal55, (unsigned long long)pLocal51);
-                ((void*(*)(Object_140533780*, int, void*))sub_00000001415EB9F0)((Object_140533780*)pLocal2, 3, &tLocal56);
+                ((void*(*)(TabBarWidget*, int, void*))sub_00000001415EB9F0)((TabBarWidget*)pLocal2, 3, &tLocal56);
                 ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal56));
             }
             if (nLocal26 > nLocal5)
@@ -1315,7 +1294,7 @@ void sub_00000001407481A0(BankPanel* pThis)
                 void* pLocal67 = sub_00000001404D02D0(((void*(*)(Value_1407481A0))(void*(*)(void*))StrGetStringByKey)(By_481A0::from_c_str((void*)"gems")));
                 D2StringStrc tLocal68;
                 ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal68, pLocal67, (unsigned long long)pLocal63);
-                ((void*(*)(Object_140533780*, int, void*))sub_00000001415EB9F0)((Object_140533780*)pLocal2, 2, &tLocal68);
+                ((void*(*)(TabBarWidget*, int, void*))sub_00000001415EB9F0)((TabBarWidget*)pLocal2, 2, &tLocal68);
                 ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal68));
             }
         }
@@ -1327,13 +1306,13 @@ void sub_00000001407481A0(BankPanel* pThis)
         }
         else
         {
-            ((void(*)(Object_1415EBAC0*, int, unsigned char))sub_00000001415EB530)((Object_1415EBAC0*)pLocal2, 1, 0);
+            ((void(*)(TabBarWidget*, int, unsigned char))sub_00000001415EB530)((TabBarWidget*)pLocal2, 1, 0);
         }
         if (!IsFeatureAvailable(GameGetVersion(), 2) && pThis->n2A8)
         {
-            sub_00000001415EB890((Object_140533780*)pLocal2, 2);
-            sub_00000001415EB890((Object_140533780*)pLocal2, 3);
-            sub_00000001415EB890((Object_140533780*)pLocal2, 4);
+            sub_00000001415EB890((TabBarWidget*)pLocal2, 2);
+            sub_00000001415EB890((TabBarWidget*)pLocal2, 3);
+            sub_00000001415EB890((TabBarWidget*)pLocal2, 4);
         }
     }
     sub_0000000140747460(pThis, nLocal1);
@@ -1342,7 +1321,7 @@ void sub_00000001407481A0(BankPanel* pThis)
 // 0x0000000140748990
 void sub_0000000140748990(BankPanel* pThis)
 {
-    Object_1406A3D20* pLocal1 = (Object_1406A3D20*)sub_00000001406B5E40(pThis, (void*)"BankTabs");
+    TabBarWidget* pLocal1 = (TabBarWidget*)sub_00000001406B5E40(pThis, (void*)"BankTabs");
     if (pLocal1 && sub_00000001406A3D20(pLocal1) == pThis->n260)
     {
         sub_00000001415EBAC0(pLocal1, sub_00000001406A3D20(pLocal1), 0);
@@ -1409,7 +1388,7 @@ void sub_0000000140748BD0(BankPanel* pThis)
 }
 
 // 0x0000000140748C70
-void sub_0000000140748C70(Object_140748C70* pArg1, unsigned char nArg2)
+void sub_0000000140748C70(BankPanel* pArg1, unsigned char nArg2)
 {
     if (nArg2 == sub_00000001407463E0(pArg1) || nArg2 == pArg1->n260)
     {
@@ -1418,9 +1397,9 @@ void sub_0000000140748C70(Object_140748C70* pArg1, unsigned char nArg2)
     pArg1->n260 = nArg2;
     void* pLocal1 = (void*)TIME_GetNanoseconds();
     pArg1->p250 = pLocal1;
-    unsigned long long nPeriod = (unsigned long long)((double)pArg1->f240 * 1000000000.0);
-    void* pLocal2 = (void*)(nPeriod * (long long)pArg1->n244 << 1);
-    pArg1->p258 = (void*)((long long)pArg1->p250 + (long long)pLocal2);
+    unsigned long long nPeriod = (unsigned long long)((double)pArg1->m_tabNotificationDurationSeconds * 1000000000.0);
+    void* pLocal2 = (void*)(nPeriod * (long long)pArg1->m_tabNotificationFadeOccurrences << 1);
+    (*(void **)&pArg1->n258) = (void*)((long long)pArg1->p250 + (long long)pLocal2);
     pArg1->n270 = 1;
     pArg1->p268 = 0;
     void* pLocal3 = sub_00000001406B5E40(pArg1, (void*)"BankTabs");
@@ -1430,7 +1409,7 @@ void sub_0000000140748C70(Object_140748C70* pArg1, unsigned char nArg2)
         for (; nLocal4 < 5; ++nLocal4)
         {
             bool nLocal5 = nLocal4 == pArg1->n260;
-            sub_00000001415EBAC0((Object_1415EBAC0*)pLocal3, nLocal4, (unsigned char)nLocal5);
+            sub_00000001415EBAC0((TabBarWidget*)pLocal3, nLocal4, (unsigned char)nLocal5);
         }
     }
 }
@@ -1467,7 +1446,7 @@ bool sub_0000000140748EE0(void* pArg1)
     void* pLocal2 = sub_000000014074ADB0(pArg1, (void*)"ShowPreviousLadderSeasonToggle");
     if (pLocal2)
     {
-        nLocal1 = (unsigned char)sub_000000014074C0B0((Object_14074C0B0*)pLocal2);
+        nLocal1 = (unsigned char)sub_000000014074C0B0((ToggleButtonWidget*)pLocal2);
     }
     return *(bool*)&nLocal1;
 }
@@ -1514,7 +1493,7 @@ void sub_0000000140749090(BankPanel* pThis)
                 unsigned char nLocal4 = 0;
                 sub_000000014074A730(g_0000000149E8DA78, &nLocal4);
             }
-            sub_00000001415EB2B0((Object_1415EC9C0*)pLocal1, pLocal3->n00, 0);
+            sub_00000001415EB2B0((TabBarWidget*)pLocal1, pLocal3->n00, 0);
         }
     }
     unsigned char nLocal5 = 0;
@@ -1676,7 +1655,7 @@ void* sub_000000014074B780(BankPanel* pThis, void* pArg2, void* pArg3)
     pThis->n270 = 1;
     pThis->m_horadricCube = nullptr;
     pThis->n2A8 = 1;
-    return (Object_1415B5BF0*)pThis;
+    return pThis;
 }
 
 // 0x000000014074B8F0
@@ -1721,16 +1700,16 @@ Object_14074C000* sub_000000014074C000(void* pOwner, void* pFirst, void* pSecond
 }
 
 // 0x000000014074C070
-void* sub_000000014074C070(Object_140533780* pArg1, Object_14040DB70* pArg2)
+void* sub_000000014074C070(TabBarWidget* pArg1, Object_14040DB70* pArg2)
 {
-    *pArg2 = (*(Object_14040DB70*)&pArg1->n7F8);
+    *pArg2 = (*(Object_14040DB70*)&pArg1->m_textStyle.fontFace);
     return pArg2;
 }
 
 // 0x000000014074C0B0
-bool sub_000000014074C0B0(Object_14074C0B0* pArg1)
+bool sub_000000014074C0B0(ToggleButtonWidget* pArg1)
 {
-    return pArg1->bB88;
+    return pArg1->m_isToggled;
 }
 
 // 0x000000014074C0D0
@@ -1741,7 +1720,7 @@ void sub_000000014074C0D0(Object_1404B73B0* pArg1)
 }
 
 // 0x000000014074C120
-void sub_000000014074C120(Object_14074C120* pArg1, unsigned char nArg2)
+void sub_000000014074C120(InventoryGridWidget* pArg1, unsigned char nArg2)
 {
     pArg1->n633 = nArg2;
 }

@@ -26,7 +26,6 @@ struct Object_143F9BA70;
 struct Object_143F9BA70_1;
 struct Object_143F9BB80;
 struct Object_143F9BBF0;
-struct Object_143F9BFC0_1;
 struct Object_143F9BFC0_2;
 struct Object_143F9BFC0_3;
 struct Object_143F9BFC0_4;
@@ -38,7 +37,6 @@ struct Object_143F9C3F0_2;
 struct Object_143F9C3F0_3;
 struct Object_143F9C3F0_4;
 struct Object_143F9C3F0_8;
-struct Object_143F9CB50;
 struct Object_143F9CB50_3;
 struct Object_143F9CB50_4;
 struct Object_143F9CB50_5;
@@ -51,7 +49,6 @@ struct Object_143F9D640_1;
 struct Object_143F9D8E0_3;
 struct Object_143F9D8E0_4;
 struct Object_143F9D8E0_5;
-struct Object_143F9DAC0;
 struct Object_143F9DAC0_2;
 struct Object_143F9DAC0_3;
 struct Object_143F9DD40;
@@ -234,11 +231,6 @@ struct Object_143F9BB80
     unsigned short n84;                     // 0x84
     unsigned short n86;                     // 0x86
 };
-struct Object_143F9BFC0_1
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
 struct alignas(8) Object_143F9BFC0_2
 {
     void* p00;                          // 0x00
@@ -306,11 +298,6 @@ struct Object_143F9C3F0_8
 {
     char _unk0x00[0x4];
 };
-struct Object_143F9CB50
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
 struct Object_143F9CB50_3
 {
     unsigned char n00;                  // 0x00
@@ -359,11 +346,6 @@ struct Object_143F9D8E0_5
 {
     short n00;                          // 0x00
     unsigned char n02;                  // 0x02
-};
-struct Object_143F9DAC0
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
 };
 struct Object_143F9DAC0_2
 {

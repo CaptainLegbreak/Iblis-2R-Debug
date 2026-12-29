@@ -46,7 +46,6 @@ struct Object_140348D30_4;
 struct Object_140348EF0_1;
 struct Object_140348EF0_2;
 struct Object_140348EF0_3;
-struct Object_140349160_1;
 struct Object_140349160_2;
 struct Object_140349500_2;
 struct Object_140349500_3;
@@ -70,7 +69,6 @@ struct Object_140349BD0_6;
 struct Object_140349BD0_7;
 struct Object_140349BD0_8;
 struct Object_140349F90_10;
-struct Object_140349F90_2;
 struct Object_140349F90_3;
 struct Object_140349F90_5;
 struct Object_140349F90_6;
@@ -442,14 +440,6 @@ struct Object_140348EF0_3
     char _unk0x00[0x28];
     int n28;                            // 0x28
 };
-struct Object_140349160_1
-{
-    char _unk0x00[0x628];
-    unsigned char a628[78];
-    unsigned char n676;                 // 0x676
-    char _unk0x677[0xFF];
-    unsigned char n776;                 // 0x776
-};
 struct Object_140349500_2
 {
     char _unk0x00[0xC];
@@ -543,13 +533,6 @@ struct Object_140349BD0_8
 struct Object_140349F90_10
 {
     unsigned char n00;                  // 0x00
-};
-struct Object_140349F90_2
-{
-    char _unk0x00[0xF7];
-    unsigned char nF7;                  // 0xF7
-    char _unk0xF8[0x6];
-    unsigned char nFE;                  // 0xFE
 };
 struct Object_140349F90_3
 {

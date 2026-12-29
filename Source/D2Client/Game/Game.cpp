@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 429 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2UI/Widgets.h"
 #include <cstring>
 #include <initializer_list>
 #include <new>
@@ -70,7 +71,6 @@ struct Object_140368350;
 struct Object_140368650;
 struct Object_140368650_1;
 struct Object_1403688D0_1;
-struct Object_1403691A0_1;
 struct Object_1403692A0_1;
 struct Object_1403692A0_3;
 struct Object_140369D20;
@@ -81,13 +81,11 @@ struct Object_14036A370_1;
 struct Object_14036A8A0;
 struct Object_14036A9D0;
 struct Object_14036A9D0_1;
-struct Object_14036AB20;
 struct Object_14036ABB0;
 struct Object_14036ACF0;
 struct Object_14036ACF0_1;
 struct Object_14036AD70;
 struct Object_14036AED0;
-struct Object_14036B300;
 struct Object_14036B570;
 struct Object_14036B840;
 struct Object_14036B8E0_1;
@@ -96,17 +94,14 @@ struct Object_14036BC60_2;
 struct Object_14036BEA0_1;
 struct Object_14036BEA0_2;
 struct Object_14036C4E0;
-struct Object_14036C4E0_1;
 struct Object_14036CC60_1;
 struct Object_14036D1D0;
 struct Object_14036D2F0_1;
 struct Object_14036DB00_1;
-struct Object_14036DC80;
 struct Object_14036DC80_3;
 struct Object_14036DC80_5;
 struct Object_14036DC80_6;
 struct Object_14036E5A0_1;
-struct Object_14036E5A0_5;
 struct Object_14036F120;
 struct Object_14036F300;
 struct Object_14036F400;
@@ -132,7 +127,6 @@ struct Object_1403700D0;
 struct Object_140370300_1;
 struct Object_140370600_1;
 struct Object_1403708C0_4;
-struct Object_1403708C0_5;
 struct Object_1403708C0_6;
 struct Object_1403708C0_7;
 struct Object_140370EC0;
@@ -141,7 +135,6 @@ struct Object_140370EC0_11;
 struct Object_140370EC0_12;
 struct Object_140370EC0_13;
 struct Object_140370EC0_1;
-struct Object_140370EC0_2;
 struct Object_140370EC0_3;
 struct Object_140370EC0_4;
 struct Object_140370EC0_5;
@@ -155,14 +148,10 @@ struct Object_140371310_4;
 struct Object_140371310_5;
 struct Object_140371310_6;
 struct Object_140371310_7;
-struct Object_140371310_8;
-struct Object_1403719D0;
 struct Object_1403719D0_1;
 struct Object_1403719D0_5;
 struct Object_1403719D0_8;
-struct Object_140372140_2;
 struct Object_140372140_4;
-struct Object_140372EB0;
 struct Object_140372EB0_1;
 struct Object_140372EB0_2;
 struct Object_140372EB0_3;
@@ -174,7 +163,6 @@ struct Object_140372EB0_9;
 struct Object_140373290_2;
 struct Object_1403734B0;
 struct Object_1403734B0_1;
-struct Object_1403735C0_1;
 struct Object_1403735C0_3;
 struct Object_1403735C0_6;
 struct Object_1403735C0_7;
@@ -306,7 +294,6 @@ struct Object_140390C50;
 struct Object_140390C80;
 struct Object_140390CB0;
 struct Object_140390CE0;
-struct Object_140390DB0;
 struct Object_140390DB0_in71C70;
 struct Object_1403916E0;
 struct Object_140391BE0;
@@ -853,11 +840,6 @@ struct Object_1403688D0_1
 {
     unsigned char n00;                  // 0x00
 };
-struct Object_1403691A0_1
-{
-    char _unk0x00[0x65C];
-    unsigned short n65C;                // 0x65C
-};
 #pragma pack(push, 1)
 struct Object_1403692A0_1
 {
@@ -917,15 +899,6 @@ struct Object_14036A9D0_1
 {
     unsigned char n00;                      // 0x00
 };
-struct Object_14036AB20
-{
-    char _unk0x00[0xEEB];
-    unsigned char nEEB;                 // 0xEEB
-    char _unk0xEEC[0x521];
-    unsigned char n140D;                // 0x140D
-    char _unk0x140E[0x103];
-    unsigned char n1511;                // 0x1511
-};
 struct Object_14036ABB0
 {
     char _unk0x00[0x18];
@@ -944,11 +917,6 @@ struct Object_14036AED0
     unsigned char n08;                  // 0x08
     unsigned char _unk0x09;
     unsigned short _unk0x0A;
-};
-struct Object_14036B300
-{
-    char _unk0x00[0x1E67];
-    unsigned char n1E67;                // 0x1E67
 };
 struct Object_14036B570
 {
@@ -986,15 +954,6 @@ struct Object_14036C4E0
 {
     void* p00;                          // 0x00
 };
-#pragma pack(push, 1)
-struct Object_14036C4E0_1
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-    char _unk0x9D0[0x156];
-    int nB26;                           // 0xB26
-};
-#pragma pack(pop)
 struct Object_14036CC60_1
 {
     char _unk0x00[0x20];
@@ -1012,22 +971,6 @@ struct Object_14036D2F0_1
     int n08;                            // 0x08
     int n0C;                            // 0x0C
 };
-#pragma pack(push, 1)
-struct Object_14036DC80
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-    char _unk0x9D0[0x51B];
-    E8 nEEB;                            // 0xEEB
-    char _unk0xEEC[0x419];
-    int n1305;                          // 0x1305
-    unsigned char n1309;                // 0x1309
-    char _unk0x130A[0x30D];
-    int n1617;                          // 0x1617
-    char _unk0x161B[0x30C];
-    unsigned char n1927;                // 0x1927
-};
-#pragma pack(pop)
 struct Object_14036DC80_3
 {
     int n00;                            // 0x00
@@ -1053,19 +996,6 @@ struct alignas(8) Object_14036E5A0_1
     unsigned char n11F;                 // 0x11F
     char _unk0x120[0x8];
 };
-#pragma pack(push, 1)
-struct Object_14036E5A0_5
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-    char _unk0x9D0[0x2CF];
-    int nC9F;                           // 0xC9F
-    int nCA3;                           // 0xCA3
-    int nCA7;                           // 0xCA7
-    int nCAB;                           // 0xCAB
-    int nCAF;                           // 0xCAF
-};
-#pragma pack(pop)
 struct Object_14036F120
 {
     char _unk0x00[0x4];
@@ -1233,11 +1163,6 @@ struct Object_1403708C0_4
 {
     int n00;                            // 0x00
 };
-struct Object_1403708C0_5
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
 struct Object_1403708C0_6
 {
     int n00;                            // 0x00
@@ -1270,11 +1195,6 @@ struct Object_140370EC0_13
     unsigned short _unk0x04;
     unsigned short _unk0x06;
     unsigned short _unk0x08;
-};
-struct Object_140370EC0_2
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
 };
 struct Object_140370EC0_3
 {
@@ -1354,40 +1274,10 @@ struct Object_140371310_7
 {
     long long _unk0x00[5];
 };
-struct Object_140371310_8
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-};
-struct Object_1403719D0
-{
-    long long _unk0x00[973];
-};
-#pragma pack(push, 1)
-struct Object_140372140_2
-{
-    char _unk0x00[0xC9E];
-    unsigned char nC9E;                 // 0xC9E
-    char _unk0xC9F[0x248];
-    unsigned char nEE7;                 // 0xEE7
-    char _unk0xEE8[0x1];
-    unsigned char nEE9;                 // 0xEE9
-    unsigned char nEEA;                 // 0xEEA
-    char _unk0xEEB[0x416];
-    int n1301;                          // 0x1301
-};
-#pragma pack(pop)
 struct Object_140372140_4
 {
     Object_140372140_4() = default; Object_140372140_4(int);
     int _unk0x00, _unk0x04, _unk0x08;
-};
-struct Object_140372EB0
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-    char _unk0x9D0[0x518];
-    unsigned char nEE8;                 // 0xEE8
 };
 struct Object_140372EB0_1
 {
@@ -1411,19 +1301,6 @@ struct Object_1403734B0
 struct Object_1403734B0_1
 {
     char _unk0x00[0x100];
-};
-struct Object_1403735C0_1
-{
-    char _unk0x00[0x9CF];
-    unsigned char n9CF;                 // 0x9CF
-    char _unk0x9D0[0xB42];
-    unsigned char n1512;                // 0x1512
-    char _unk0x1513[0x103];
-    E8 n1616;                           // 0x1616
-    char _unk0x1617[0x4];
-    unsigned char n161B;                // 0x161B
-    char _unk0x161C[0x103];
-    unsigned char n171F;                // 0x171F
 };
 struct Object_1403735C0_3
 {
@@ -2109,11 +1986,6 @@ struct Object_140390CE0
 {
     char _unk0x00[0x60];
     int n60;                                // 0x60
-};
-struct Object_140390DB0
-{
-    char _unk0x00[0x168];
-    unsigned char n168;                     // 0x168
 };
 struct Object_140390DB0_in71C70
 {
@@ -6092,7 +5964,7 @@ static void* sub_0000000140371C70(void* pArg1, void* pArg2)
                 else if (g_0000000149D2C158 == 22)
                     pLocal6 = StrGetStringById(0x5521);
             }
-            sub_0000000140390DB0((Object_140390DB0*)pLocal5, pLocal6);
+            sub_0000000140390DB0((FatalErrorPanel*)pLocal5, pLocal6);
             if (PrismStartDraw(1, 0, 0, 0))
             {
                 pLocal5->Slot3();
@@ -8849,9 +8721,9 @@ float sub_0000000140390CE0(Object_140390CE0* pArg1)
 }
 
 // 0x0000000140390DB0
-void* sub_0000000140390DB0(Object_140390DB0* pArg1, void* pArg2)
+void* sub_0000000140390DB0(FatalErrorPanel* pArg1, void* pArg2)
 {
-    return sub_0000000140387B90((LootFilterString*)(&pArg1->n168), pArg2);
+    return sub_0000000140387B90((LootFilterString*)(&pArg1->m_errorText.pData), pArg2);
 }
 
 // 0x0000000140390DF0
