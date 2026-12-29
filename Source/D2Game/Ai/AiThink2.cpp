@@ -238,14 +238,11 @@ struct Object_140ECDCD0_1;
 struct Object_140ECDCD0_2;
 struct Object_140ECE110;
 struct Object_140ECE110_1;
-struct Object_140ECE200;
 struct Object_140ECE200_1;
 struct Object_140ECE200_3;
-struct Object_140ECE290_1;
 struct Object_140ECE430;
 struct Object_140ECE4E0;
 struct Object_140ECE4E0_1;
-struct Object_140ECE660;
 struct Object_140ECE660_1;
 struct Object_140ECE660_2;
 struct Object_140ECEB30;
@@ -2564,11 +2561,6 @@ struct Object_140ECE110_1
     char _unk0x92[0x4];
     short an96[1];                          // 0x96
 };
-struct Object_140ECE200
-{
-    char _unk0x00[0x3C];
-    int n3C;                            // 0x3C
-};
 struct Object_140ECE200_1
 {
     int n00;                            // 0x00
@@ -2576,12 +2568,6 @@ struct Object_140ECE200_1
 struct Object_140ECE200_3
 {
     int n00;                            // 0x00
-};
-struct Object_140ECE290_1
-{
-    char _unk0x00[0x62];
-    unsigned char n62;                      // 0x62
-    unsigned char n63;                      // 0x63
 };
 struct Object_140ECE430
 {
@@ -2603,11 +2589,6 @@ struct Object_140ECE4E0_1
     int n20;                                // 0x20
     char _unk0x24[0x10];
     int n34;                                // 0x34
-};
-struct Object_140ECE660
-{
-    char _unk0x00[0x3C];
-    unsigned char an3C[1];                  // 0x3C
 };
 struct Object_140ECE660_1
 {
@@ -4541,7 +4522,7 @@ void AITHINK_Fn_HellBovine(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick
                 ptAiControl->nParam0 = 3;
                 return;
             }
-            else if (sub_0000000140491090(ptSeed, 100) < ptStats->anAiParams1[nDifficulty])
+            else if (sub_0000000140491090(ptSeed, 100) < ptStats->aip1[nDifficulty])
             {
                 ((int(*)(D2GameStrc*, UNIT*, int, UNIT*))sub_0000000140CC9740)(ptGame, hUnit, 8, nullptr);
                 ptAiControl->nParam0 = 2;
@@ -4549,7 +4530,7 @@ void AITHINK_Fn_HellBovine(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick
             }
         }
         ptAiControl->nParam1--;
-        if (sub_0000000140491090(UNITS_GetSeed(hUnit), 100) < ptStats->anAiParams3[nDifficulty])
+        if (sub_0000000140491090(UNITS_GetSeed(hUnit), 100) < ptStats->aip3[nDifficulty])
         {
             ptAiControl->nParam0 = 1;
             sub_0000000140CC8380(ptGame, hUnit, hTarget, 0);
@@ -4562,19 +4543,19 @@ void AITHINK_Fn_HellBovine(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick
             return;
         }
     }
-    else if (!bCombat && (ptAiControl->nParam0 == 2 || sub_0000000140491090(ptSeed, 100) < ptStats->anAiParams1[nDifficulty]))
+    else if (!bCombat && (ptAiControl->nParam0 == 2 || sub_0000000140491090(ptSeed, 100) < ptStats->aip1[nDifficulty]))
     {
         ((int(*)(D2GameStrc*, UNIT*, int, UNIT*))sub_0000000140CC9740)(ptGame, hUnit, 7, hTarget);
         ptAiControl->nParam0 = 0;
         return;
     }
-    else if (bCombat && (ptAiControl->nParam0 == 3 || sub_0000000140491090(ptSeed, 100) < ptStats->anAiParams2[nDifficulty]))
+    else if (bCombat && (ptAiControl->nParam0 == 3 || sub_0000000140491090(ptSeed, 100) < ptStats->aip2[nDifficulty]))
     {
         ((int(*)(D2GameStrc*, UNIT*, int, UNIT*))sub_0000000140CC9740)(ptGame, hUnit, 4, hTarget);
         ptAiControl->nParam0 = 0;
         return;
     }
-    else if (sub_0000000140491090(ptSeed, 100) < ptStats->anAiParams3[nDifficulty])
+    else if (sub_0000000140491090(ptSeed, 100) < ptStats->aip3[nDifficulty])
     {
         ptAiControl->nParam0 = 1;
         sub_0000000140CC8380(ptGame, hUnit, hTarget, 0);
@@ -7657,7 +7638,7 @@ void sub_0000000140ECE110(D2GameStrc* pArg1, UNIT* pArg2, Object_140ECE110* pArg
 // 0x0000000140ECE200
 static void sub_0000000140ECE200(D2GameStrc* pArg1, void* pArg2, Object_140ECE200_1* pArg3)
 {
-    Object_140ECE200* pLocal1 = (Object_140ECE200*)sub_0000000140A8FA20(pArg2);
+    D2MonStatsExTxt* pLocal1 = (D2MonStatsExTxt*)sub_0000000140A8FA20(pArg2);
     if (!pLocal1)
     {
         return;
@@ -7679,12 +7660,12 @@ static void sub_0000000140ECE290(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, vo
     unsigned int nLocal1 = sub_0000000140CC4DE0(pArg1, pArg2);
     int nLocal2 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink2.cpp", 61);
     unsigned char nLocal3 = pArg1->gameVersion;
-    Object_140ECE290_1* ptStats = (Object_140ECE290_1*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal3, nLocal2));
+    D2MonStatsTxt* ptStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal3, nLocal2));
 #line 62 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink2.cpp"
     BC_ASSERT(ptStats != nullptr);
     if (!ptStats)
         return;
-    unsigned int nLocal4 = (ptStats->n62 + ptStats->n63) / 2;
+    unsigned int nLocal4 = (ptStats->PartyMin + ptStats->PartyMax) / 2;
     sub_0000000140ECE200(pArg1, pArg2, (Object_140ECE200_1*)(&nLocal4));
     if (nLocal1 >= nLocal4)
         return;
@@ -7783,13 +7764,13 @@ int sub_0000000140ECE660(Object_140ECE660_1* pArg1, UNIT* pArg2, UNIT* pArg3, Ob
         return 0;
     if (sub_00000001409D30D0(pArg3))
         return 0;
-    Object_140ECE660* pLocal1 = (Object_140ECE660*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->n106, UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink2.cpp", 0x7C9)));
+    D2MonStatsTxt* pLocal1 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->n106, UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink2.cpp", 0x7C9)));
     if (pArg4->n28)
     {
         if (!MONSTERS_IsUndead(pArg3))
             return 0;
     }
-    else if (!(pLocal1->an3C[1] & gdwBitMasks[3]))
+    else if (!(pLocal1->pdwFlags[1] & gdwBitMasks[3]))
         return 0;
     if (!pArg4->n30 && MonsterUniqueTestFlag(pArg3, 8))
         return 0;

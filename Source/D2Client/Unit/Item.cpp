@@ -41,13 +41,8 @@ struct Object_14064FDE0;
 struct Object_14064FF50_1;
 struct Object_14064FF50_4;
 struct Object_1406507E0;
-struct Object_140650DB0;
 struct Object_1406519D0;
 struct Object_140651D90;
-struct Object_140652590;
-struct Object_140652590_1;
-struct Object_140652770;
-struct Object_140652770_1;
 struct Object_140656970;
 struct Object_140656C00;
 struct Object_140915950;
@@ -221,41 +216,10 @@ struct Object_1406507E0
     int n02;                                // 0x02
 };
 #pragma pack(pop)
-struct Object_140650DB0
-{
-    char _unk0x00[0x24];
-    unsigned char an24[1];                  // 0x24
-};
 struct Object_140651D90
 {
     bool ab00[1];                           // 0x00
     char _unk0x01[0xF];
-};
-struct Object_140652590
-{
-    char _unk0x00[0x88];
-    short n88;                              // 0x88
-    char _unk0x8A[0xA];
-    unsigned char n94;                      // 0x94
-};
-struct Object_140652590_1
-{
-    char _unk0x00[0x86];
-    short n86;                              // 0x86
-    char _unk0x88[0xC];
-    unsigned char n94;                      // 0x94
-};
-struct Object_140652770
-{
-    char _unk0x00[0x88];
-    short n88;                              // 0x88
-    short n8A;                              // 0x8A
-};
-struct Object_140652770_1
-{
-    char _unk0x00[0x86];
-    short n86;                              // 0x86
-    short n88;                              // 0x88
 };
 struct Object_140656970
 {
@@ -2102,7 +2066,7 @@ bool sub_0000000140650470(UNIT* pArg1)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2ItemsTxt* pLocal2 = DataTables_GetItemsTxt(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xA28));
-    if (pLocal2->n144 >= 0 && pLocal2->n144 < 10)
+    if (pLocal2->spellicon >= 0 && pLocal2->spellicon < 10)
     {
         if (!sub_00000001404032B0(1))
         {
@@ -2116,7 +2080,7 @@ bool sub_0000000140650470(UNIT* pArg1)
             else
                 sub_00000001404035B0(1, 0);
         }
-        sub_0000000140536180(pLocal2->n144, pArg1);
+        sub_0000000140536180(pLocal2->spellicon, pArg1);
         return true;
     }
     return false;
@@ -2302,7 +2266,7 @@ static void sub_0000000140650DB0(UNIT* pArg1)
     if (UnitGetType(pArg1))
         return;
     bool bLocal1 = true;
-    Object_140650DB0* pLocal2;
+    D2SkillsTxt* pLocal2;
     D2SkillStrc* pLocal3;
     switch (pArg1->dwAnimMode)
     {
@@ -2321,8 +2285,8 @@ static void sub_0000000140650DB0(UNIT* pArg1)
         break;
     case 13:
         pLocal3 = UNITS_GetUsedSkill(pArg1);
-        pLocal2 = pLocal3 ? (Object_140650DB0*)SKILLS_GetSkillsTxtRecordFromSkill(pLocal3) : nullptr;
-        bLocal1 = !pLocal2 || !(pLocal2->an24[0] & gdwBitMasks[4]);
+        pLocal2 = pLocal3 ? (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pLocal3) : nullptr;
+        bLocal1 = !pLocal2 || !(pLocal2->flags[0] & gdwBitMasks[4]);
     }
     if (bLocal1)
         sub_000000014053D890(pArg1);
@@ -2339,7 +2303,7 @@ static void ITEM_ApplyItemStats(UNIT* pArg1, UNIT* pArg2, int nArg3, int nArg4)
             (void)(UnitGetType(pArg2) == 4 || (_wassert((wchar_t const*)L"UnitGetType(hUnit) == UNIT_ITEM", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 106), 0));
             D2ItemsTxt* pLocal2 = DataTables_GetItemsTxt(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 107));
             (void)(pLocal2 || (_wassert((wchar_t const*)L"ptItemStats", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 108), 0));
-            void* pLocal3 = sub_000000014095ED90(nLocal1, pLocal2->nF8);
+            void* pLocal3 = sub_000000014095ED90(nLocal1, pLocal2->gemoffset);
             (void)(pLocal3 || (_wassert((wchar_t const*)L"ptGemMods", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 110), 0));
             sub_0000000140B1AF00(2, nullptr, pArg1, pLocal3, ITEMS_GetGemApplyTypeFromItemId(pArg2), 0);
         }
@@ -2348,7 +2312,7 @@ static void ITEM_ApplyItemStats(UNIT* pArg1, UNIT* pArg2, int nArg3, int nArg4)
             (void)(UnitGetType(pArg2) == 4 || (_wassert((wchar_t const*)L"UnitGetType(hUnit) == UNIT_ITEM", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 116), 0));
             D2ItemsTxt* pLocal4 = DataTables_GetItemsTxt(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 117));
             (void)(pLocal4 || (_wassert((wchar_t const*)L"ptItemStats", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 118), 0));
-            void* pLocal5 = sub_000000014095ED90(nLocal1, pLocal4->nF8);
+            void* pLocal5 = sub_000000014095ED90(nLocal1, pLocal4->gemoffset);
             (void)(pLocal5 || (_wassert((wchar_t const*)L"ptGemMods", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 120), 0));
             sub_0000000140B1AF00(5, pArg2, pArg1, pLocal5, ITEMS_GetGemApplyTypeFromItemId(pArg2), 0);
         }
@@ -2693,34 +2657,34 @@ static int sub_0000000140652590(UNIT* pArg1, int* pArg2)
         *pArg2 = 12;
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     D2ItemsTxt* pLocal3 = DataTables_GetItemsTxt(nLocal2, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 667));
-    if (pLocal3 && pLocal3->n134 > 0)
+    if (pLocal3 && pLocal3->dropsound > 0)
     {
-        if (pArg2 && pLocal3->n138 > 0)
-            *pArg2 = pLocal3->n138;
-        nLocal1 = pLocal3->n134;
+        if (pArg2 && pLocal3->dropsfxframe > 0)
+            *pArg2 = pLocal3->dropsfxframe;
+        nLocal1 = pLocal3->dropsound;
     }
     if (ItemGetQuality(pArg1) == 7)
     {
         int nLocal4;
         if ((nLocal4 = ItemGetFileIndex(pArg1)) >= 0)
         {
-            Object_140652590* pLocal5 = (Object_140652590*)((void*)sub_000000014040F100(nLocal2, ItemGetFileIndex(pArg1)));
-            if (pLocal5 && pLocal5->n88 > 0)
+            D2UniqueItemsTxt* pLocal5 = (D2UniqueItemsTxt*)((void*)sub_000000014040F100(nLocal2, ItemGetFileIndex(pArg1)));
+            if (pLocal5 && pLocal5->dropsound > 0)
             {
-                if (pArg2 && pLocal5->n94 > 0)
-                    *pArg2 = pLocal5->n94;
-                nLocal1 = pLocal5->n88;
+                if (pArg2 && pLocal5->dropsfxframe > 0)
+                    *pArg2 = pLocal5->dropsfxframe;
+                nLocal1 = pLocal5->dropsound;
             }
         }
     }
     else if (ItemGetQuality(pArg1) == 5)
     {
-        Object_140652590_1* pLocal6 = (Object_140652590_1*)((void*)sub_000000014040F000(nLocal2, ItemGetFileIndex(pArg1)));
-        if (pLocal6 && pLocal6->n86 > 0)
+        D2SetItemsTxt* pLocal6 = (D2SetItemsTxt*)((void*)sub_000000014040F000(nLocal2, ItemGetFileIndex(pArg1)));
+        if (pLocal6 && pLocal6->dropsound > 0)
         {
-            if (pArg2 && pLocal6->n94 > 0)
-                *pArg2 = pLocal6->n94;
-            nLocal1 = pLocal6->n86;
+            if (pArg2 && pLocal6->dropsfxframe > 0)
+                *pArg2 = pLocal6->dropsfxframe;
+            nLocal1 = pLocal6->dropsound;
         }
     }
     return nLocal1;
@@ -2732,19 +2696,19 @@ int sub_0000000140652770(UNIT* pArg1)
     int nLocal1 = 0;
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     D2ItemsTxt* pLocal3 = DataTables_GetItemsTxt(nLocal2, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 719));
-    if (pLocal3 && pLocal3->n134 > 0)
-        nLocal1 = pLocal3->n136;
+    if (pLocal3 && pLocal3->dropsound > 0)
+        nLocal1 = pLocal3->usesound;
     if (ItemGetQuality(pArg1) == 7)
     {
-        Object_140652770* pLocal4 = (Object_140652770*)((void*)sub_000000014040F100(nLocal2, ItemGetFileIndex(pArg1)));
-        if (pLocal4 && pLocal4->n88 > 0)
-            nLocal1 = pLocal4->n8A;
+        D2UniqueItemsTxt* pLocal4 = (D2UniqueItemsTxt*)((void*)sub_000000014040F100(nLocal2, ItemGetFileIndex(pArg1)));
+        if (pLocal4 && pLocal4->dropsound > 0)
+            nLocal1 = pLocal4->usesound;
     }
     else if (ItemGetQuality(pArg1) == 5)
     {
-        Object_140652770_1* pLocal5 = (Object_140652770_1*)((void*)sub_000000014040F000(nLocal2, ItemGetFileIndex(pArg1)));
-        if (pLocal5 && pLocal5->n86 > 0)
-            nLocal1 = pLocal5->n88;
+        D2SetItemsTxt* pLocal5 = (D2SetItemsTxt*)((void*)sub_000000014040F000(nLocal2, ItemGetFileIndex(pArg1)));
+        if (pLocal5 && pLocal5->dropsound > 0)
+            nLocal1 = pLocal5->usesound;
     }
     return nLocal1;
 }
@@ -2794,16 +2758,16 @@ static void ITEM_PlaceItemAt(unsigned short nArg1, unsigned short nArg2, unsigne
         {
             unsigned char nLocal5 = UnitGetGameVersion((UNIT const*)pArg4);
             D2ItemsTxt* pLocal6 = DataTables_GetItemsTxt(nLocal5, UnitGetClassEx(pArg5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x46B));
-            if (pLocal6->n80 == 0x20747368 || pLocal6->n80 == 0x20326671)
+            if (pLocal6->code == 0x20747368 || pLocal6->code == 0x20326671)
             {
                 void* pLocal7 = sub_00000001404BA630();
-                if (pLocal6->n80 == 0x20747368)
+                if (pLocal6->code == 0x20747368)
                 {
                     if (!pLocal7 || sub_00000001409A5180(pLocal7, 10, 11))
                         return;
                     sub_00000001409A5220(pLocal7, 10, 11);
                 }
-                else if (pLocal6->n80 == 0x20326671)
+                else if (pLocal6->code == 0x20326671)
                 {
                     if (!pLocal7 || sub_00000001409A5180(pLocal7, 18, 11))
                         return;

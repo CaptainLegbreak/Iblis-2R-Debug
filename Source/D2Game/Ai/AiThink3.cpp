@@ -17,7 +17,6 @@ struct D2AiParamStrc;
 struct D2DynamicPathStrc;
 struct D2GameCreateInfoStrc;
 struct D2HirelingAttackStrc;
-struct D2HirelingTxt;
 struct D2MinionBindStrc;
 struct D2MinionFunctionStrc;
 struct D2MonStats2Txt;
@@ -35,7 +34,6 @@ struct Object_140ED6A40;
 struct Object_140ED6A40_1;
 struct Object_140ED6A40_2;
 struct Object_140ED6A40_4;
-struct Object_140ED6A40_5;
 struct Object_140ED7250;
 struct Object_140ED7250_1;
 struct Object_140ED7250_2;
@@ -86,13 +84,11 @@ struct Object_140EDAB60_3;
 struct Object_140EDAC70;
 struct Object_140EDAC70_1;
 struct Object_140EDAC70_2;
-struct Object_140EDAC70_3;
 struct Object_140EDB180;
 struct Object_140EDB1B0;
 struct Object_140EDB1B0_1;
 struct Object_140EDB1B0_2;
 struct Object_140EDB1B0_3;
-struct Object_140EDB1B0_4;
 struct Object_140EDBA00;
 struct Object_140EDBA00_1;
 struct Object_140EDBAA0;
@@ -206,18 +202,6 @@ struct D2HirelingAttackStrc
     short nSkillSlot;                       // 0x02
     short nMode;                            // 0x04
 };
-struct D2HirelingTxt
-{
-    char _unk0x00[0x1C];
-    int nLevel;                             // 0x1C
-    char _unk0x20[0x58];
-    int nDefaultChance;                     // 0x78
-    char _unk0x7C[0x14];
-    int nSkill[6];                          // 0x90
-    int nChance[6];                         // 0xA8
-    int nChancePerLevel[6];                 // 0xC0
-    unsigned char nMode[6];                 // 0xD8
-};
 struct D2MinionBindStrc
 {
     void* ap00[3];                          // 0x00
@@ -293,11 +277,6 @@ struct Object_140ED6A40_4
     char _unk0x24[0x14];
     int n38;                            // 0x38
     char _unk0x3C[0x34];
-};
-struct Object_140ED6A40_5
-{
-    char _unk0x00[0xC];
-    int n0C;                            // 0x0C
 };
 struct Object_140ED7250
 {
@@ -791,21 +770,8 @@ struct Object_140EDAC70_1
 };
 struct Object_140EDAC70_2
 {
-    Object_140EDAC70_3* ap00[1];            // 0x00
+    D2MonStatsTxt* ap00[1];            // 0x00
     void* _unk0x08[1];
-};
-struct Object_140EDAC70_3
-{
-    char _unk0x00[0x96];
-    short an96[1];                          // 0x96
-    char _unk0x98[0x4];
-    short an9C[1];                          // 0x9C
-    char _unk0x9E[0x4];
-    short anA2[1];                          // 0xA2
-    char _unk0xA4[0x120];
-    short an1C4[1];                         // 0x1C4
-    char _unk0x1C6[0xE];
-    char ac1D4[1];                          // 0x1D4
 };
 struct Object_140EDB180
 {
@@ -838,19 +804,8 @@ struct Object_140EDB1B0_2
 };
 struct Object_140EDB1B0_3
 {
-    Object_140EDB1B0_4* ap00[1];            // 0x00
+    D2MonStatsTxt* ap00[1];            // 0x00
     char _unk0x08[0x18];
-};
-struct Object_140EDB1B0_4
-{
-    char _unk0x00[0x90];
-    short an90[1];                          // 0x90
-    char _unk0x92[0x4];
-    short an96[1];                          // 0x96
-    char _unk0x98[0x4];
-    short an9C[1];                          // 0x9C
-    char _unk0x9E[0x4];
-    short anA2[1];                          // 0xA2
 };
 struct Object_140EDBA00
 {
@@ -1445,9 +1400,9 @@ void sub_0000000140ED6A40(D2GameStrc* pArg1, void* pArg2, Object_140ED6A40* pArg
             D2MissilesTxt* pLocal13 = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(pArg1->gameVersion, pLocal5->n74));
             if (pLocal13)
             {
-                Object_140ED6A40_5* pLocal14 = (Object_140ED6A40_5*)DATATBLS_GetDifficultyLevelsTxtRecord(pArg1->gameVersion, nLocal7);
-                int nLocal15 = (pLocal14 ? pLocal14->n0C : 0) + 1;
-                int nLocal16 = sub_0000000140AE7410(pArg1->gameVersion, 0, (UNIT*)pArg2, (unsigned int)(pLocal13->dwRangeCalc), pLocal5->n74, nLocal15);
+                D2DifficultyLevelsTxt* pLocal14 = (D2DifficultyLevelsTxt*)DATATBLS_GetDifficultyLevelsTxtRecord(pArg1->gameVersion, nLocal7);
+                int nLocal15 = (pLocal14 ? pLocal14->MonsterSkillBonus : 0) + 1;
+                int nLocal16 = sub_0000000140AE7410(pArg1->gameVersion, 0, (UNIT*)pArg2, (unsigned int)(pLocal13->Range), pLocal5->n74, nLocal15);
                 if (nLocal1 < nLocal16 - 2 && sub_0000000140491090((D2SeedStrc*)pLocal4, 100) < (short)pLocal5->aA8[nLocal7])
                 {
                     sub_0000000140CC9740(pArg1, (UNIT*)pArg2, 8, (UNIT*)pLocal3);
@@ -2362,23 +2317,23 @@ void sub_0000000140EDAC70(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDAC70* pArg
     int nLocal7 = sub_0000000140ADECE0(pArg1->gameVersion, 492);
     unsigned char nLocal8 = pArg1->gameVersion;
     Object_140EDAC70_2 tLocal9;
-    tLocal9.ap00[0] = (Object_140EDAC70_3*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal8, nLocal7));
+    tLocal9.ap00[0] = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal8, nLocal7));
     int nLocal10 = sub_0000000140ADECE0(pArg1->gameVersion, 493);
     unsigned char nLocal11 = pArg1->gameVersion;
-    tLocal9.ap00[1] = (Object_140EDAC70_3*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal11, nLocal10));
+    tLocal9.ap00[1] = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal11, nLocal10));
     if (nLocal1 > 24 || UnitIsDead(pLocal6) || StatsGetAlignment(pLocal6))
     {
-        sub_0000000140CC9C80(pArg2, tLocal9.ap00[0]->an96[(unsigned long long)(unsigned int)nLocal5], tLocal9.ap00[0]->an1C4[0], tLocal9.ap00[0]->ac1D4[0]);
+        sub_0000000140CC9C80(pArg2, tLocal9.ap00[0]->aip2[(unsigned long long)(unsigned int)nLocal5], tLocal9.ap00[0]->nSkills[0], ((char*)&tLocal9.ap00[0]->nSkillModes)[0]);
         sub_0000000140EDF7C0(pArg2, nullptr);
         return;
     }
     if (pLocal4->n48 == 0)
     {
-        sub_0000000140CC9C80(pArg2, tLocal9.ap00[0]->an96[(unsigned long long)(unsigned int)nLocal5], tLocal9.ap00[0]->an1C4[0], tLocal9.ap00[0]->ac1D4[0]);
+        sub_0000000140CC9C80(pArg2, tLocal9.ap00[0]->aip2[(unsigned long long)(unsigned int)nLocal5], tLocal9.ap00[0]->nSkills[0], ((char*)&tLocal9.ap00[0]->nSkillModes)[0]);
         sub_0000000140EDF7C0(pArg2, nullptr);
         return;
     }
-    if (nLocal1 < tLocal9.ap00[1]->an96[(unsigned long long)(unsigned int)nLocal5] && sub_0000000140491090(pLocal3, 100) < tLocal9.ap00[1]->an9C[(unsigned long long)(unsigned int)nLocal5])
+    if (nLocal1 < tLocal9.ap00[1]->aip2[(unsigned long long)(unsigned int)nLocal5] && sub_0000000140491090(pLocal3, 100) < tLocal9.ap00[1]->aip3[(unsigned long long)(unsigned int)nLocal5])
     {
         int nLocal12 = pArg3->p00->n48;
         int nLocal13 = pArg3->p00->n4C;
@@ -2386,12 +2341,12 @@ void sub_0000000140EDAC70(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDAC70* pArg
         int nLocal15 = UnitGetGameY(pLocal2);
         if (nLocal13 != 0)
         {
-            nLocal14 += sub_0000000140491090(pLocal3, tLocal9.ap00[1]->anA2[(unsigned long long)(unsigned int)nLocal5] << 1) - tLocal9.ap00[1]->anA2[(unsigned long long)(unsigned int)nLocal5];
-            nLocal15 += sub_0000000140491090(pLocal3, tLocal9.ap00[1]->anA2[(unsigned long long)(unsigned int)nLocal5] << 1) - tLocal9.ap00[1]->anA2[(unsigned long long)(unsigned int)nLocal5];
+            nLocal14 += sub_0000000140491090(pLocal3, tLocal9.ap00[1]->aip4[(unsigned long long)(unsigned int)nLocal5] << 1) - tLocal9.ap00[1]->aip4[(unsigned long long)(unsigned int)nLocal5];
+            nLocal15 += sub_0000000140491090(pLocal3, tLocal9.ap00[1]->aip4[(unsigned long long)(unsigned int)nLocal5] << 1) - tLocal9.ap00[1]->aip4[(unsigned long long)(unsigned int)nLocal5];
         }
-        if (tLocal9.ap00[0]->an1C4[nLocal12] >= 0)
+        if (tLocal9.ap00[0]->nSkills[nLocal12] >= 0)
         {
-            sub_0000000140CC7D20(pArg1, pArg2, tLocal9.ap00[0]->ac1D4[nLocal12], tLocal9.ap00[0]->an1C4[nLocal12], pLocal2, 0, 0, 0);
+            sub_0000000140CC7D20(pArg1, pArg2, ((char*)&tLocal9.ap00[0]->nSkillModes)[nLocal12], tLocal9.ap00[0]->nSkills[nLocal12], pLocal2, 0, 0, 0);
             return;
         }
     }
@@ -2422,23 +2377,23 @@ void sub_0000000140EDB1B0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDB1B0* pArg
     int nLocal8 = sub_0000000140ADECE0(pArg1->gameVersion, 492);
     unsigned char nLocal9 = pArg1->gameVersion;
     Object_140EDB1B0_3 tLocal10;
-    tLocal10.ap00[0] = (Object_140EDB1B0_4*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal9, nLocal8));
+    tLocal10.ap00[0] = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal9, nLocal8));
     int nLocal11 = sub_0000000140ADECE0(pArg1->gameVersion, 493);
     unsigned char nLocal12 = pArg1->gameVersion;
-    tLocal10.ap00[1] = (Object_140EDB1B0_4*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal12, nLocal11));
+    tLocal10.ap00[1] = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal12, nLocal11));
     int nLocal13 = sub_0000000140ADECE0(pArg1->gameVersion, 494);
     unsigned char nLocal14 = pArg1->gameVersion;
-    tLocal10.ap00[2] = (Object_140EDB1B0_4*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal14, nLocal13));
+    tLocal10.ap00[2] = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal14, nLocal13));
     int nLocal15 = sub_0000000140ADECE0(pArg1->gameVersion, 495);
     unsigned char nLocal16 = pArg1->gameVersion;
-    tLocal10.ap00[3] = (Object_140EDB1B0_4*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal16, nLocal15));
+    tLocal10.ap00[3] = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal16, nLocal15));
     if (pLocal5->n44 != -1 && !StatsGetAlignment(pArg2))
     {
         int nLocal17 = pLocal5->n44;
         UNIT* pLocal18 = (UNIT*)SUNIT_GetServerUnit(pArg1, 1, nLocal17);
         if (!pLocal18 || UnitIsDead(pLocal18) || SUNIT_GetOwner(pArg1, pLocal18) || StatsGetAlignment(pLocal18))
             sub_0000000140EDF7C0(pArg2, nullptr);
-        else if (sub_0000000140CC37F0(pArg2, pLocal18) > tLocal10.ap00[1]->an90[(unsigned long long)(unsigned int)nLocal7] * tLocal10.ap00[1]->an90[(unsigned long long)(unsigned int)nLocal7])
+        else if (sub_0000000140CC37F0(pArg2, pLocal18) > tLocal10.ap00[1]->aip1[(unsigned long long)(unsigned int)nLocal7] * tLocal10.ap00[1]->aip1[(unsigned long long)(unsigned int)nLocal7])
         {
             sub_0000000140CC8380(pArg1, pArg2, pLocal18, 0);
             return;
@@ -2451,20 +2406,20 @@ void sub_0000000140EDB1B0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDB1B0* pArg
     }
     if (nLocal2 != 0)
     {
-        if (pLocal6->an1C4[0] >= 0 && sub_0000000140E90640(pArg2) < tLocal10.ap00[0]->an90[(unsigned long long)(unsigned int)nLocal7])
+        if (pLocal6->an1C4[0] >= 0 && sub_0000000140E90640(pArg2) < tLocal10.ap00[0]->aip1[(unsigned long long)(unsigned int)nLocal7])
         {
-            sub_0000000140CC9C80(pArg2, tLocal10.ap00[0]->an96[(unsigned long long)(unsigned int)nLocal7], pLocal6->an1C4[0], pLocal6->ac1D4[0]);
+            sub_0000000140CC9C80(pArg2, tLocal10.ap00[0]->aip2[(unsigned long long)(unsigned int)nLocal7], pLocal6->an1C4[0], pLocal6->ac1D4[0]);
             return;
         }
-        if (sub_0000000140491090(pLocal4, 100) < tLocal10.ap00[2]->an96[(unsigned long long)(unsigned int)nLocal7] && sub_0000000140CC88D0(pArg1, pArg2, pLocal3, 5, 1))
+        if (sub_0000000140491090(pLocal4, 100) < tLocal10.ap00[2]->aip2[(unsigned long long)(unsigned int)nLocal7] && sub_0000000140CC88D0(pArg1, pArg2, pLocal3, 5, 1))
             return;
     }
-    if (pLocal6->an1C4[0] >= 0 && sub_0000000140491090(pLocal4, 100) < tLocal10.ap00[0]->an9C[(unsigned long long)(unsigned int)nLocal7])
+    if (pLocal6->an1C4[0] >= 0 && sub_0000000140491090(pLocal4, 100) < tLocal10.ap00[0]->aip3[(unsigned long long)(unsigned int)nLocal7])
     {
-        sub_0000000140CC9C80(pArg2, tLocal10.ap00[0]->an96[(unsigned long long)(unsigned int)nLocal7], pLocal6->an1C4[0], pLocal6->ac1D4[0]);
+        sub_0000000140CC9C80(pArg2, tLocal10.ap00[0]->aip2[(unsigned long long)(unsigned int)nLocal7], pLocal6->an1C4[0], pLocal6->ac1D4[0]);
         return;
     }
-    if (nLocal1 < tLocal10.ap00[2]->an90[(unsigned long long)(unsigned int)nLocal7] && sub_0000000140491090(pLocal4, 100) < tLocal10.ap00[2]->an96[(unsigned long long)(unsigned int)nLocal7])
+    if (nLocal1 < tLocal10.ap00[2]->aip1[(unsigned long long)(unsigned int)nLocal7] && sub_0000000140491090(pLocal4, 100) < tLocal10.ap00[2]->aip2[(unsigned long long)(unsigned int)nLocal7])
     {
         sub_0000000140CC88D0(pArg1, pArg2, pLocal3, 5, 0);
         return;
@@ -2474,15 +2429,15 @@ void sub_0000000140EDB1B0(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDB1B0* pArg
         void* pLocal19 = AIUTIL_SelectAiTargetWithCollisionCheck(pArg1, pArg2, (int*)(&nLocal1), nullptr);
         if (pLocal19)
         {
-            if (nLocal1 < tLocal10.ap00[2]->an9C[(unsigned long long)(unsigned int)nLocal7])
+            if (nLocal1 < tLocal10.ap00[2]->aip3[(unsigned long long)(unsigned int)nLocal7])
             {
-                if (sub_0000000140491090(pLocal4, 100) < tLocal10.ap00[2]->anA2[(unsigned long long)(unsigned int)nLocal7])
+                if (sub_0000000140491090(pLocal4, 100) < tLocal10.ap00[2]->aip4[(unsigned long long)(unsigned int)nLocal7])
                 {
                     sub_0000000140CC7D20(pArg1, pArg2, pLocal6->ac1D4[3], pLocal6->an1C4[3], (UNIT*)pLocal19, 0, 0, 0);
                     return;
                 }
             }
-            else if (nLocal1 < tLocal10.ap00[3]->an9C[(unsigned long long)(unsigned int)nLocal7] && sub_0000000140491090(pLocal4, 100) < tLocal10.ap00[3]->anA2[(unsigned long long)(unsigned int)nLocal7])
+            else if (nLocal1 < tLocal10.ap00[3]->aip3[(unsigned long long)(unsigned int)nLocal7] && sub_0000000140491090(pLocal4, 100) < tLocal10.ap00[3]->aip4[(unsigned long long)(unsigned int)nLocal7])
             {
                 sub_0000000140CC7D20(pArg1, pArg2, pLocal6->ac1D4[3], pLocal6->an1C4[3], (UNIT*)pLocal19, 0, 0, 0);
                 return;
@@ -4197,13 +4152,13 @@ UNIT* sub_0000000140EE0DE0(D2GameStrc* pArg1, UNIT* pArg2, D2SkillsTxt* pArg3)
     if (pArg2)
     {
         UNIT* pLocal1 = (UNIT*)AIGENERAL_GetMinionOwner(pArg2);
-        if (pLocal1 && !StatsGetState(pLocal1, pArg3->wAuraState) && ((unsigned char*)&pArg3->anFlags)[3] & gdwBitMasks[2])
+        if (pLocal1 && !StatsGetState(pLocal1, pArg3->wAuraState) && ((unsigned char*)&pArg3->flags)[3] & gdwBitMasks[2])
             return (UNIT*)(pLocal1);
         if (!StatsGetState(pArg2, pArg3->wAuraState))
             return (UNIT*)(pArg2);
         if (pLocal1)
         {
-            if (((unsigned char*)&pArg3->anFlags)[3] & gdwBitMasks[2])
+            if (((unsigned char*)&pArg3->flags)[3] & gdwBitMasks[2])
             {
                 Object_140EE0DE0_1 tLocal2;
                 sub_0000000140EE7610(&tLocal2);
@@ -4212,7 +4167,7 @@ UNIT* sub_0000000140EE0DE0(D2GameStrc* pArg1, UNIT* pArg2, D2SkillsTxt* pArg3)
                 if (tLocal2.p00)
                     return (UNIT*)(tLocal2.p00);
             }
-            if (((unsigned char*)&pArg3->anFlags)[3] & gdwBitMasks[1])
+            if (((unsigned char*)&pArg3->flags)[3] & gdwBitMasks[1])
             {
                 Object_140EE0DE0_3 tLocal3;
                 sub_0000000140EE7610(&tLocal3);
@@ -4259,8 +4214,8 @@ void AITHINK_HirelingFight(D2GameStrc* ptGame, UNIT* hUnit, short nClass, int nH
     D2HirelingTxt* ptHireStats = sub_0000000140A8CB10(ptGame->gameVersion, tInfo.nVersion != GameVersion::Classic, nHireDifficulty, nLevel);
     if (!ptHireStats)
         return;
-    int nTotal = ptHireStats->nDefaultChance;
-    int nLevelsAbove = nLevel - ptHireStats->nLevel;
+    int nTotal = ptHireStats->defaultchance;
+    int nLevelsAbove = nLevel - ptHireStats->level;
     if (nLevelsAbove < 0)
         nLevelsAbove = 0;
     int anChances[6];
@@ -4286,9 +4241,9 @@ void AITHINK_HirelingFight(D2GameStrc* ptGame, UNIT* hUnit, short nClass, int nH
                 continue;
             if (SkillsGetLevel(hUnit, ptSkill, 1, 0) <= 0)
                 continue;
-            if (ptSkillsTxt->nAiKind == 1 && ptSkillsTxt->wAuraState >= 0 && ptSkillsTxt->wAuraState < DataTablesGetNumStates(ptGame->gameVersion) && !sub_0000000140EE0DE0(ptGame, hUnit, ptSkillsTxt))
+            if (ptSkillsTxt->aitype == 1 && ptSkillsTxt->wAuraState >= 0 && ptSkillsTxt->wAuraState < DataTablesGetNumStates(ptGame->gameVersion) && !sub_0000000140EE0DE0(ptGame, hUnit, ptSkillsTxt))
                 continue;
-            if (ptSkillsTxt->nAiKind == 2 && sub_0000000140EE1070(hTarget, ptSkillsTxt))
+            if (ptSkillsTxt->aitype == 2 && sub_0000000140EE1070(hTarget, ptSkillsTxt))
                 continue;
             switch (nSkillId)
             {
@@ -4300,12 +4255,12 @@ void AITHINK_HirelingFight(D2GameStrc* ptGame, UNIT* hUnit, short nClass, int nH
                 break;
             }
             }
-            nTotal += ptHireStats->nChance[i] + ptHireStats->nChancePerLevel[i] * nLevelsAbove / 4;
+            nTotal += ptHireStats->chance[i] + ptHireStats->chanceperlvl[i] * nLevelsAbove / 4;
             anChances[i] = nTotal;
         }
     }
     int nRoll = sub_0000000140491090(pSeed, nTotal + 1);
-    if (nRoll >= ptHireStats->nDefaultChance)
+    if (nRoll >= ptHireStats->defaultchance)
     {
         i = 0;
         while (nRoll > anChances[i] && i < 6)
@@ -4314,23 +4269,23 @@ void AITHINK_HirelingFight(D2GameStrc* ptGame, UNIT* hUnit, short nClass, int nH
         {
             int nSkillId = ptHireStats->nSkill[i];
             ptSkillsTxt = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId));
-            if (ptSkillsTxt->nAiKind == 1)
+            if (ptSkillsTxt->aitype == 1)
             {
                 UNIT* hFriend = sub_0000000140EE0DE0(ptGame, hUnit, ptSkillsTxt);
                 if (hFriend)
                 {
-                    sub_0000000140CC7D20(ptGame, hUnit, ptHireStats->nMode[i], nSkillId, hFriend, 0, 0, 0);
+                    sub_0000000140CC7D20(ptGame, hUnit, ((unsigned char*)ptHireStats->bSkillMode)[i], nSkillId, hFriend, 0, 0, 0);
                     return;
                 }
             }
-            if (ptSkillsTxt->anFlags[0] & gdwBitMasks[5])
+            if (ptSkillsTxt->flags[0] & gdwBitMasks[5])
             {
                 D2GAME_AssignSkill(hUnit, 0, nSkillId, -1);
                 sub_0000000140CC9980(ptGame, hUnit, 10);
             }
             else
             {
-                sub_0000000140CC7D20(ptGame, hUnit, ptHireStats->nMode[i], nSkillId, hTarget, 0, 0, 0);
+                sub_0000000140CC7D20(ptGame, hUnit, ((unsigned char*)ptHireStats->bSkillMode)[i], nSkillId, hTarget, 0, 0, 0);
             }
             return;
         }
@@ -4341,7 +4296,7 @@ void AITHINK_HirelingFight(D2GameStrc* ptGame, UNIT* hUnit, short nClass, int nH
         if (ptAttack->nSkillSlot > 0)
         {
             int nSlot = ptAttack->nSkillSlot - 1;
-            sub_0000000140CC7D20(ptGame, hUnit, ptStats->nSkillModes[nSlot], ptStats->nSkills[nSlot], hTarget, 0, 0, 0);
+            sub_0000000140CC7D20(ptGame, hUnit, ((char*)&ptStats->nSkillModes)[nSlot], ptStats->nSkills[nSlot], hTarget, 0, 0, 0);
             return;
         }
         else

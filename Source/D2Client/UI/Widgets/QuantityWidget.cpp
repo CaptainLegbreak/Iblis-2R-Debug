@@ -168,7 +168,7 @@ void sub_0000000143F72870(QuantityWidget* pThis)
                     if (pLocal18 != pLocal11 && !ItemGetInvPage((UNIT*)pLocal18))
                     {
                         D2ItemsTxt* pLocal19 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal13, UnitGetClassEx((UNIT*)pLocal18, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\QuantityWidget.cpp", 90));
-                        if (pLocal19->n80 == pLocal15->n80)
+                        if (pLocal19->code == pLocal15->code)
                         {
                             nLocal16 += StatsGetCurrentStat((UNIT*)pLocal18, 70, 0);
                         }

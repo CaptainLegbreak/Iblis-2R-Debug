@@ -32,8 +32,6 @@ struct Game;
 struct Guid;
 struct Interface_140BD6700;
 struct Inventory;
-struct ItemStatCostTxt;
-struct ItemsTxt;
 struct MagicAffix;
 struct MagicAffixTable;
 struct Object_1404D3960;
@@ -45,7 +43,6 @@ struct Object_140BCB140;
 struct Object_140BCB140_1;
 struct Object_140BCB140_3;
 struct Object_140BCB140_4;
-struct Object_140BCB140_5;
 struct Object_140BCB140_6;
 struct Object_140BCB140_7;
 struct Object_140BCB140_8;
@@ -94,7 +91,6 @@ struct Object_140BD3510;
 struct Object_140BD3510_1;
 struct Object_140BD35B0;
 struct Object_140BD35B0_2;
-struct Object_140BD3980_2;
 struct Object_140BD3980_3;
 struct Object_140BD3C20;
 struct Object_140BD3C20_10;
@@ -125,9 +121,6 @@ struct Object_140BD61D0_1;
 struct Object_140BD6700;
 struct Object_140BD6700_10;
 struct Object_140BD6700_11;
-struct Object_140BD6700_2;
-struct Object_140BD6700_3;
-struct Object_140BD6700_4;
 struct Object_140BD6700_5;
 struct Object_140BD6700_6;
 struct Object_140BD8740;
@@ -138,20 +131,15 @@ struct Object_140BD8740_13;
 struct Object_140BD8740_15;
 struct Object_140BD8740_2;
 struct Object_140BD8740_3;
-struct Object_140BD8740_5;
-struct Object_140BD8740_6;
-struct Object_140BD8740_7;
 struct Object_140BD8740_8;
 struct Object_140BD8740_9;
 struct Object_140BD9EB0;
 struct Object_140BD9EB0_1;
-struct Object_140BDA620;
 struct Object_140BDA730;
 struct Object_140BDA730_1;
 struct Object_140BDA730_2;
 struct Object_140BDA730_3;
 struct Object_140BDA730_4;
-struct Object_140BDA730_6;
 struct Object_140BDAE60;
 struct Object_140BDAE60_1;
 struct Object_140BDAE60_2;
@@ -174,11 +162,8 @@ struct Object_140C83A00;
 struct Object_140D77610_1;
 struct Object_1419F3B90;
 struct Registry_1409A3300;
-struct RunesTxt;
-struct SetItemsTxt;
 struct StatEntry;
 struct StatList;
-struct UniqueItemsTxt;
 struct sub_0000000140A6AC50_Record;
 
 typedef struct D2GameStrc D2GameStrc;
@@ -269,21 +254,6 @@ struct Interface_140BD6700
     virtual void vf3();
     virtual void vf4(void*);
 };
-struct ItemStatCostTxt
-{
-    char _unk0x00[0x14];
-    unsigned char nValShift;                // 0x14
-    unsigned char nSaveBits[3];             // 0x15
-    int n18[2];                             // 0x18
-    int n20[2];                             // 0x20
-};
-struct ItemsTxt
-{
-    char _unk0x00[0xFC];
-    unsigned short wNameStr;                // 0xFC
-    char _unk0xFE[0x55];
-    unsigned char bCompactSave;             // 0x153
-};
 struct MagicAffix
 {
     char a[140];                            // 0x00
@@ -313,13 +283,6 @@ struct Object_140BCB140_3
 struct Object_140BCB140_4
 {
     void* _unk0x00[2];
-};
-struct Object_140BCB140_5
-{
-    char _unk0x00[0x40];
-    short n40;                          // 0x40
-    char _unk0x42[0x4];
-    unsigned short n46;                 // 0x46
 };
 struct Object_140BCB140_6
 {
@@ -579,11 +542,6 @@ struct Object_140BD35B0_2
 {
     unsigned char n00;                  // 0x00
 };
-struct Object_140BD3980_2
-{
-    char _unk0x00[0xB0];
-    short nB0;                          // 0xB0
-};
 struct Object_140BD3980_3
 {
     void* p00;                          // 0x00
@@ -782,21 +740,6 @@ struct Object_140BD6700_11
 {
     unsigned char n00;                  // 0x00
 };
-struct Object_140BD6700_2
-{
-    char _unk0x00[0x24];
-    unsigned short n24;                 // 0x24
-};
-struct Object_140BD6700_3
-{
-    char _unk0x00[0x98];
-    unsigned char n98;                  // 0x98
-};
-struct Object_140BD6700_4
-{
-    char _unk0x00[0x98];
-    unsigned char n98;                  // 0x98
-};
 struct Object_140BD6700_6
 {
     int n00;                            // 0x00
@@ -856,23 +799,6 @@ struct Object_140BD8740_3
     char _unk0x120[0x23];
     unsigned char n143;                 // 0x143
 };
-struct Object_140BD8740_5
-{
-    char _unk0x00[0x2C];
-    unsigned char n2C;                  // 0x2C
-};
-struct Object_140BD8740_6
-{
-    char _unk0x00[0x2C];
-    unsigned char n2C;                  // 0x2C
-};
-struct Object_140BD8740_7
-{
-    char _unk0x00[0x40];
-    short n40;                          // 0x40
-    char _unk0x42[0x4];
-    unsigned short n46;                 // 0x46
-};
 struct Object_140BD8740_8
 {
     void* _unk0x00[2];
@@ -889,11 +815,6 @@ struct Object_140BD9EB0
 struct Object_140BD9EB0_1
 {
     char _unk0x00[0xC];
-};
-struct Object_140BDA620
-{
-    char _unk0x00[0x20];
-    int n20;                                // 0x20
 };
 struct Object_140BDA730
 {
@@ -937,16 +858,6 @@ struct Object_140BDA730_4
     int n0E;                            // 0x0E
 };
 #pragma pack(pop)
-struct Object_140BDA730_6
-{
-    char _unk0x00[0x8];
-    unsigned int n08;                   // 0x08
-    char _unk0x0C[0x14];
-    int n20;                            // 0x20
-    char _unk0x24[0x128];
-    unsigned short n14C;                // 0x14C
-    unsigned short n14E;                // 0x14E
-};
 struct Object_140BDAE60
 {
     int n00;                            // 0x00
@@ -1021,25 +932,10 @@ struct Object_1419F3B90
 {
     void* _unk0x00[5];
 };
-struct RunesTxt
-{
-    char _unk0x00[0x46];
-    unsigned short wRuneId;                 // 0x46
-};
-struct SetItemsTxt
-{
-    char _unk0x00[0x24];
-    unsigned short wNameStr;                // 0x24
-};
 struct StatEntry
 {
     int nKey;                               // 0x00
     int nValue;                             // 0x04
-};
-struct UniqueItemsTxt
-{
-    char _unk0x00[0x22];
-    unsigned short wNameStr;                // 0x22
 };
 
 extern char g_0000000145D0D7BF[];   // 0x0000000145D0D7BF
@@ -1258,14 +1154,14 @@ int sub_0000000140BCB140(D2GameStrc* pArg1, void* pArg2, int nArg3, Object_140BC
         if (pLocal17 && ITEMSDataGetFlags((UNIT*)pLocal17) & 0x4000000)
         {
             unsigned char nLocal22 = 0;
-            Object_140BCB140_5* pLocal23 = (Object_140BCB140_5*)ITEMS_GetRunesTxtRecordFromItem((UNIT*)pLocal17);
+            D2RunesTxt* pLocal23 = (D2RunesTxt*)ITEMS_GetRunesTxtRecordFromItem((UNIT*)pLocal17);
             if (!pLocal23)
             {
                 nLocal22 = 1;
             }
             else
             {
-                if (pLocal23->n40 && (*(E8*)&pArg1->nGameType) == E8() && !pArg1->bIsLadderGame && sub_0000000140B990D0() == 1)
+                if (pLocal23->firstLadderSeason && (*(E8*)&pArg1->nGameType) == E8() && !pArg1->bIsLadderGame && sub_0000000140B990D0() == 1)
                 {
                     if (StatsGetState((UNIT*)pArg2, 186))
                     {
@@ -1298,7 +1194,7 @@ int sub_0000000140BCB140(D2GameStrc* pArg1, void* pArg2, int nArg3, Object_140BC
                 Object_140BCB140_7* pLocal32 = UnitGetType((UNIT*)pArg2) == 1 ? (Object_140BCB140_7*)UnitGetClient((UNIT*)AIGENERAL_GetMinionOwner((UNIT*)pArg2)) : (Object_140BCB140_7*)UnitGetClient((UNIT*)pArg2);
                 if (pLocal32)
                 {
-                    LOGMANAGER_LogWritePrefixedLine("ITEM", "5E67D28D-4FE0-4B63-B302-83767B9B9DB5 Game Account Id: %llu, NameId: %04X", pLocal32->p18, pLocal23 ? pLocal23->n46 : (unsigned short)65535);
+                    LOGMANAGER_LogWritePrefixedLine("ITEM", "5E67D28D-4FE0-4B63-B302-83767B9B9DB5 Game Account Id: %llu, NameId: %04X", pLocal32->p18, pLocal23 ? pLocal23->wRuneId : (unsigned short)65535);
                 }
             }
         }
@@ -1357,10 +1253,10 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
         nCost = sub_0000000140A45C20(hPlayer, hItem, 3, ((void*(*)(Game*, UNIT*))sub_0000000140BC9360)(ptGame, hPlayer), 0x201, 0);
     }
     unsigned int dwFlags = ((unsigned int(*)(UNIT*))ITEMSDataGetFlags)(hItem);
-    ItemsTxt* ptItemsTxt = ((ItemsTxt*(*)(unsigned char, int))DataTables_GetItemsTxt)(ptGame->nDataFlag, UnitGetClassEx(hItem, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 1120));
+    D2ItemsTxt* ptItemsTxt = ((D2ItemsTxt*(*)(unsigned char, int))DataTables_GetItemsTxt)(ptGame->nDataFlag, UnitGetClassEx(hItem, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 1120));
     false ? (dwFlags |= 0x80000) : (dwFlags &= ~0x80000);
     true ? (dwFlags |= 0x800000) : (dwFlags &= ~0x800000);
-    if (ptItemsTxt->bCompactSave)
+    if (ptItemsTxt->compactsave)
     {
         true ? (dwFlags |= 0x200000) : (dwFlags &= ~0x200000);
     }
@@ -1385,7 +1281,7 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
         {
             wchar_t wszName[0x100];
             char szName[0x100];
-            ((void(*)(wchar_t*, const wchar_t*))sub_00000001403BE0F0)(wszName, ((const wchar_t*(*)(unsigned short))StrGetStringById)(ptItemsTxt->wNameStr));
+            ((void(*)(wchar_t*, const wchar_t*))sub_00000001403BE0F0)(wszName, ((const wchar_t*(*)(unsigned short))StrGetStringById)(ptItemsTxt->namestr));
             ((void(*)(char*, const wchar_t*))sub_00000001403BE0C0)(szName, wszName);
             szCode[0] = *((char*)&dwCode + 0) != ' ' ? *((char*)&dwCode + 0) : 0;
             szCode[1] = *((char*)&dwCode + 1) != ' ' ? *((char*)&dwCode + 1) : 0;
@@ -1420,7 +1316,7 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
         nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
         SStrPrintf(szBuf + nLen, nSize - nLen, "Item:");
         int nMode = ((int(*)(UNIT*))UnitGetMode)(hItem);
-        ((void(*)(wchar_t*, const wchar_t*))sub_00000001403BE0F0)(wszName, ((const wchar_t*(*)(unsigned short))StrGetStringById)(ptItemsTxt->wNameStr));
+        ((void(*)(wchar_t*, const wchar_t*))sub_00000001403BE0F0)(wszName, ((const wchar_t*(*)(unsigned short))StrGetStringById)(ptItemsTxt->namestr));
         ((void(*)(char*, const wchar_t*))sub_00000001403BE0C0)(szName, wszName);
         szCode[0] = *((char*)&dwCode + 0) != ' ' ? *((char*)&dwCode + 0) : 0;
         szCode[1] = *((char*)&dwCode + 1) != ' ' ? *((char*)&dwCode + 1) : 0;
@@ -1527,14 +1423,14 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
             {
                 if (ItemGetFileIndex(hItem) < 0)
                 {
-                    ((void(*)(wchar_t*, const wchar_t*))sub_00000001403BE0F0)(wszName, ((const wchar_t*(*)(unsigned short))StrGetStringById)(ptItemsTxt->wNameStr));
+                    ((void(*)(wchar_t*, const wchar_t*))sub_00000001403BE0F0)(wszName, ((const wchar_t*(*)(unsigned short))StrGetStringById)(ptItemsTxt->namestr));
                 }
                 else
                 {
-                    UniqueItemsTxt* ptUnique = ((UniqueItemsTxt*)sub_000000014040F100(ptGame->nDataFlag, ItemGetFileIndex(hItem)));
+                    D2UniqueItemsTxt* ptUnique = ((D2UniqueItemsTxt*)sub_000000014040F100(ptGame->nDataFlag, ItemGetFileIndex(hItem)));
                     if (!ptUnique)
                     {
-                        ((void(*)(wchar_t*, const wchar_t*))sub_00000001403BE0F0)(wszName, ((const wchar_t*(*)(unsigned short))StrGetStringById)(ptItemsTxt->wNameStr));
+                        ((void(*)(wchar_t*, const wchar_t*))sub_00000001403BE0F0)(wszName, ((const wchar_t*(*)(unsigned short))StrGetStringById)(ptItemsTxt->namestr));
                     }
                     else
                     {
@@ -1553,7 +1449,7 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
             }
         case 5:
             {
-                SetItemsTxt* ptSet = ((SetItemsTxt*)sub_000000014040F000(ptGame->nDataFlag, ItemGetFileIndex(hItem)));
+                D2SetItemsTxt* ptSet = ((D2SetItemsTxt*)sub_000000014040F000(ptGame->nDataFlag, ItemGetFileIndex(hItem)));
                 if (nFileIndex < 0)
                 {
                     nFileIndex = 0xFFF;
@@ -1566,7 +1462,7 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
                 szItemName[0] = 0;
                 if (ptSet)
                 {
-                    ((void(*)(char*, const wchar_t*))sub_00000001403BE0C0)(szItemName, ((const wchar_t*(*)(unsigned short))StrGetStringById)(ptItemsTxt->wNameStr));
+                    ((void(*)(char*, const wchar_t*))sub_00000001403BE0C0)(szItemName, ((const wchar_t*(*)(unsigned short))StrGetStringById)(ptItemsTxt->namestr));
                 }
                 nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
                 SStrPrintf(szBuf + nLen, nSize - nLen, "    modClass      = %d %s (%s)", nFileIndex, szItemName, szSetName);
@@ -1610,7 +1506,7 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
         }
         if (((unsigned int(*)(UNIT*))ITEMSDataGetFlags)(hItem) & 0x4000000)
         {
-            RunesTxt* ptRunes = ((RunesTxt*(*)(UNIT*))ITEMS_GetRunesTxtRecordFromItem)(hItem);
+            D2RunesTxt* ptRunes = ((D2RunesTxt*(*)(UNIT*))ITEMS_GetRunesTxtRecordFromItem)(hItem);
             unsigned short wRuneId = ptRunes ? ptRunes->wRuneId : (unsigned short)-1;
             nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
             SStrPrintf(szBuf + nLen, nSize - nLen, "    runeId        = %d", wRuneId);
@@ -1631,35 +1527,35 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
         {
             SStrPrintf(szBuf + nLen, nSize - nLen, "    tGuid   = %02hhX%02hhX%02hhX%02hhX%02hhX%02hhX%02hhX%02hhX%02hhX%02hhX%02hhX%02hhX%02hhX%02hhX%02hhX%02hhX \n", tGuid.a[0], tGuid.a[1], tGuid.a[2], tGuid.a[3], tGuid.a[4], tGuid.a[5], tGuid.a[6], tGuid.a[7], tGuid.a[8], tGuid.a[9], tGuid.a[10], tGuid.a[11], tGuid.a[12], tGuid.a[13], tGuid.a[14], tGuid.a[15]);
         }
-        ItemStatCostTxt* ptStat;
+        D2ItemStatCostTxt* ptStat;
         if (ITEMSIsA(hItem, 50))
         {
-            ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, 31));
-            int nArmorClass = STATLIST_GetUnitBaseStat(hItem, 31, 0) + ptStat->n18[0];
-            ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, 73));
-            int nMax = STATLIST_GetUnitBaseStat(hItem, 0x49, 0) + ptStat->n18[0];
-            int nMaxDurability = nMax + ptStat->n18[0];
+            ptStat = ((D2ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, 31));
+            int nArmorClass = STATLIST_GetUnitBaseStat(hItem, 31, 0) + ((int*)&ptStat->saveAdd)[0];
+            ptStat = ((D2ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, 73));
+            int nMax = STATLIST_GetUnitBaseStat(hItem, 0x49, 0) + ((int*)&ptStat->saveAdd)[0];
+            int nMaxDurability = nMax + ((int*)&ptStat->saveAdd)[0];
             nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
             SStrPrintf(szBuf + nLen, nSize - nLen, "    STATS_ARMORCLASS    = %d    STATS_MAXDURABILITY = %d", nArmorClass, nMaxDurability);
             if (nMax != 0)
             {
-                ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, 72));
-                int nDurability = StatsGetCurrentStat(hItem, 0x48, 0) + ptStat->n18[0];
+                ptStat = ((D2ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, 72));
+                int nDurability = StatsGetCurrentStat(hItem, 0x48, 0) + ((int*)&ptStat->saveAdd)[0];
                 nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
                 SStrPrintf(szBuf + nLen, nSize - nLen, "    STATS_DURABILITY    = %d", nDurability);
             }
         }
         else if (ITEMSIsA(hItem, 45))
         {
-            ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, 73));
-            int nMax = STATLIST_GetUnitBaseStat(hItem, 0x49, 0) + ptStat->n18[0];
-            int nMaxDurability = nMax + ptStat->n18[0];
+            ptStat = ((D2ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, 73));
+            int nMax = STATLIST_GetUnitBaseStat(hItem, 0x49, 0) + ((int*)&ptStat->saveAdd)[0];
+            int nMaxDurability = nMax + ((int*)&ptStat->saveAdd)[0];
             nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
             SStrPrintf(szBuf + nLen, nSize - nLen, "    STATS_MAXDURABILITY = %d", nMaxDurability);
             if (nMax != 0)
             {
-                ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, 72));
-                int nDurability = StatsGetCurrentStat(hItem, 0x48, 0) + ptStat->n18[0];
+                ptStat = ((D2ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, 72));
+                int nDurability = StatsGetCurrentStat(hItem, 0x48, 0) + ((int*)&ptStat->saveAdd)[0];
                 nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
                 SStrPrintf(szBuf + nLen, nSize - nLen, "    STATS_DURABILITY    = %d", nDurability);
             }
@@ -1676,7 +1572,7 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
         }
         if (((unsigned int(*)(UNIT*))ITEMSDataGetFlags)(hItem) & 0x800)
         {
-            ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, 194));
+            ptStat = ((D2ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, 194));
             nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
             SStrPrintf(szBuf + nLen, nSize - nLen, "    STATS_ITEM_NUMSOCKETS = %d", STATLIST_GetUnitBaseStat(hItem, 194, 0));
         }
@@ -1734,12 +1630,12 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
                 {
                     int nStat = (aEntries[j].nKey >> 16) & 0xFFFF;
                     unsigned short wParam = aEntries[j].nKey & 0xFFFF;
-                    ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
-                    if (!ptStat->nSaveBits[0])
+                    ptStat = ((D2ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
+                    if (!((unsigned char*)&ptStat->saveBits)[0])
                     {
                         continue;
                     }
-                    int nValue = aEntries[j].nValue >> ptStat->nValShift;
+                    int nValue = aEntries[j].nValue >> ptStat->valshift;
                     if (!nValue)
                     {
                         continue;
@@ -1753,194 +1649,194 @@ char* sub_0000000140BCBCC0(Game* ptGame, UNIT* hItem, UNIT* hPlayer, char* szBuf
                     {
                     case 17:
                         nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
-                        if (ptStat->n18[0] == 0)
+                        if (((int*)&ptStat->saveAdd)[0] == 0)
                         {
                             SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue);
                         }
                         else
                         {
-                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ptStat->n18[0]);
+                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ((int*)&ptStat->saveAdd)[0]);
                         }
                         nStat = 18;
-                        ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
+                        ptStat = ((D2ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
                         nValue = ((int(*)(unsigned char, StatList*, int, unsigned short))STATLIST_GetStatValue)(ptGame->nDataFlag, pList, nStat, 0);
                         aStats[nStat] = nValue;
                         nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
-                        if (ptStat->n18[0] == 0)
+                        if (((int*)&ptStat->saveAdd)[0] == 0)
                         {
                             SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue);
                         }
                         else
                         {
-                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ptStat->n18[0]);
+                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ((int*)&ptStat->saveAdd)[0]);
                         }
                         break;
                     case 48:
                         nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
-                        if (ptStat->n18[0] == 0)
+                        if (((int*)&ptStat->saveAdd)[0] == 0)
                         {
                             SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue);
                         }
                         else
                         {
-                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ptStat->n18[0]);
+                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ((int*)&ptStat->saveAdd)[0]);
                         }
                         nStat = 49;
-                        ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
+                        ptStat = ((D2ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
                         nValue = ((int(*)(unsigned char, StatList*, int, unsigned short))STATLIST_GetStatValue)(ptGame->nDataFlag, pList, nStat, 0);
                         aStats[nStat] = nValue;
                         nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
-                        if (ptStat->n18[0] == 0)
+                        if (((int*)&ptStat->saveAdd)[0] == 0)
                         {
                             SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue);
                         }
                         else
                         {
-                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ptStat->n18[0]);
+                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ((int*)&ptStat->saveAdd)[0]);
                         }
                         break;
                     case 50:
                         nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
-                        if (ptStat->n18[0] == 0)
+                        if (((int*)&ptStat->saveAdd)[0] == 0)
                         {
                             SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue);
                         }
                         else
                         {
-                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ptStat->n18[0]);
+                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ((int*)&ptStat->saveAdd)[0]);
                         }
                         nStat = 51;
-                        ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
+                        ptStat = ((D2ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
                         nValue = ((int(*)(unsigned char, StatList*, int, unsigned short))STATLIST_GetStatValue)(ptGame->nDataFlag, pList, nStat, 0);
                         aStats[nStat] = nValue;
                         nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
-                        if (ptStat->n18[0] == 0)
+                        if (((int*)&ptStat->saveAdd)[0] == 0)
                         {
                             SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue);
                         }
                         else
                         {
-                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ptStat->n18[0]);
+                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ((int*)&ptStat->saveAdd)[0]);
                         }
                         break;
                     case 52:
                         nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
-                        if (ptStat->n18[0] == 0)
+                        if (((int*)&ptStat->saveAdd)[0] == 0)
                         {
                             SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue);
                         }
                         else
                         {
-                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ptStat->n18[0]);
+                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ((int*)&ptStat->saveAdd)[0]);
                         }
                         nStat = 53;
-                        ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
+                        ptStat = ((D2ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
                         nValue = ((int(*)(unsigned char, StatList*, int, unsigned short))STATLIST_GetStatValue)(ptGame->nDataFlag, pList, nStat, 0);
                         aStats[nStat] = nValue;
                         nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
-                        if (ptStat->n18[0] == 0)
+                        if (((int*)&ptStat->saveAdd)[0] == 0)
                         {
                             SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue);
                         }
                         else
                         {
-                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ptStat->n18[0]);
+                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ((int*)&ptStat->saveAdd)[0]);
                         }
                         break;
                     case 54:
                         nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
-                        if (ptStat->n18[0] == 0)
+                        if (((int*)&ptStat->saveAdd)[0] == 0)
                         {
                             SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue);
                         }
                         else
                         {
-                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ptStat->n18[0]);
+                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ((int*)&ptStat->saveAdd)[0]);
                         }
                         nStat = 55;
-                        ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
+                        ptStat = ((D2ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
                         nValue = ((int(*)(unsigned char, StatList*, int, unsigned short))STATLIST_GetStatValue)(ptGame->nDataFlag, pList, nStat, 0);
                         aStats[nStat] = nValue;
                         nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
-                        if (ptStat->n18[0] == 0)
+                        if (((int*)&ptStat->saveAdd)[0] == 0)
                         {
                             SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue);
                         }
                         else
                         {
-                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ptStat->n18[0]);
+                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ((int*)&ptStat->saveAdd)[0]);
                         }
                         nStat = 56;
-                        ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
+                        ptStat = ((D2ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
                         nValue = ((int(*)(unsigned char, StatList*, int, unsigned short))STATLIST_GetStatValue)(ptGame->nDataFlag, pList, nStat, 0);
                         aStats[nStat] = nValue;
                         nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
-                        if (ptStat->n18[0] == 0)
+                        if (((int*)&ptStat->saveAdd)[0] == 0)
                         {
                             SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue);
                         }
                         else
                         {
-                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ptStat->n18[0]);
+                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ((int*)&ptStat->saveAdd)[0]);
                         }
                         break;
                     case 57:
                         nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
-                        if (ptStat->n18[0] == 0)
+                        if (((int*)&ptStat->saveAdd)[0] == 0)
                         {
                             SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue);
                         }
                         else
                         {
-                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ptStat->n18[0]);
+                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ((int*)&ptStat->saveAdd)[0]);
                         }
                         nStat = 58;
-                        ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
+                        ptStat = ((D2ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
                         nValue = ((int(*)(unsigned char, StatList*, int, unsigned short))STATLIST_GetStatValue)(ptGame->nDataFlag, pList, nStat, 0);
                         aStats[nStat] = nValue;
                         nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
-                        if (ptStat->n18[0] == 0)
+                        if (((int*)&ptStat->saveAdd)[0] == 0)
                         {
                             SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue);
                         }
                         else
                         {
-                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ptStat->n18[0]);
+                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ((int*)&ptStat->saveAdd)[0]);
                         }
                         nStat = 59;
-                        ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
+                        ptStat = ((D2ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->nDataFlag, nStat));
                         nValue = ((int(*)(unsigned char, StatList*, int, unsigned short))STATLIST_GetStatValue)(ptGame->nDataFlag, pList, nStat, 0);
                         aStats[nStat] = nValue;
                         nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
-                        if (ptStat->n18[0] == 0)
+                        if (((int*)&ptStat->saveAdd)[0] == 0)
                         {
                             SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue);
                         }
                         else
                         {
-                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ptStat->n18[0]);
+                            SStrPrintf(szBuf + nLen, nSize - nLen, "    %s = %d + %d\n", ((const char*(*)(int))GetStatEnumName)(nStat), nValue, ((int*)&ptStat->saveAdd)[0]);
                         }
                         break;
                     case 326:
                         break;
                     default:
-                        if (ptStat->n20[0] > 0 || ptStat->nSaveBits[0] > 0)
+                        if (((int*)&ptStat->saveParamBits)[0] > 0 || ((unsigned char*)&ptStat->saveBits)[0] > 0)
                         {
                             nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
                             SStrPrintf(szBuf + nLen, nSize - nLen, "  ");
-                            if (ptStat->n20[0] > 0)
+                            if (((int*)&ptStat->saveParamBits)[0] > 0)
                             {
                                 nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
                                 SStrPrintf(szBuf + nLen, nSize - nLen, "  wParam = %u", wParam);
                             }
-                            if (ptStat->nSaveBits[0] > 0)
+                            if (((unsigned char*)&ptStat->saveBits)[0] > 0)
                             {
                                 nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
-                                SStrPrintf(szBuf + nLen, nSize - nLen, "  %s = %d", ((const char*(*)(int))GetStatEnumName)(nStat), nValue + ptStat->n18[0]);
+                                SStrPrintf(szBuf + nLen, nSize - nLen, "  %s = %d", ((const char*(*)(int))GetStatEnumName)(nStat), nValue + ((int*)&ptStat->saveAdd)[0]);
                                 nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
-                                if (ptStat->n18[0])
+                                if (((int*)&ptStat->saveAdd)[0])
                                 {
-                                    SStrPrintf(szBuf + nLen, nSize - nLen, " + %d", ptStat->n18[0]);
+                                    SStrPrintf(szBuf + nLen, nSize - nLen, " + %d", ((int*)&ptStat->saveAdd)[0]);
                                 }
                             }
                             nLen = ((unsigned long long(*)(const char*))SStrLen)(szBuf);
@@ -2137,7 +2033,7 @@ int PLRSAVE_PlacePlayerItem(D2GameStrc* pArg1, void* pArg2, Object_140BD0490_1* 
         if (!sub_0000000140C6BCC0((UNIT*)pArg2, nLocal2))
         {
             D2ItemsTxt* pLocal3 = (D2ItemsTxt*)DataTables_GetItemsTxt(pArg1->gameVersion, nLocal2);
-            if (!pLocal3 || !pLocal3->n1BD)
+            if (!pLocal3 || !pLocal3->AdvancedStashStackable)
             {
                 LogWrite("AdvancedStash", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 383, "Found non stackable item in stash itemClass=%d item=%p", nLocal2, pArg3->p00);
 #line 384 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
@@ -3299,11 +3195,11 @@ static int PLRSAVE_CreateNewPlayer(D2GameStrc* pArg1, void* pArg2, Object_140BD3
     {
         int nLocal5 = UnitGetClassEx((UNIT*)pLocal2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0xAFD);
         unsigned char nLocal6 = (unsigned char)(*(E8*)&pArg1->gameVersion);
-        Object_140BD3980_2* pLocal7 = (Object_140BD3980_2*)((void*)sub_000000014038E4C0(nLocal6, nLocal5));
-        if (pLocal7 && pLocal7->nB0 && SKILLS_GetHighestLevelSkillFromUnitAndId((UNIT*)pLocal2, pLocal7->nB0, 0))
+        D2CharStatsTxt* pLocal7 = (D2CharStatsTxt*)((void*)sub_000000014038E4C0(nLocal6, nLocal5));
+        if (pLocal7 && pLocal7->StartSkill && SKILLS_GetHighestLevelSkillFromUnitAndId((UNIT*)pLocal2, pLocal7->StartSkill, 0))
         {
-            D2GAME_AssignSkill((UNIT*)pLocal2, 0, pLocal7->nB0, -1);
-            pLocal4->nRightSkillId = pLocal7->nB0;
+            D2GAME_AssignSkill((UNIT*)pLocal2, 0, pLocal7->StartSkill, -1);
+            pLocal4->nRightSkillId = pLocal7->StartSkill;
         }
     }
     if (sub_0000000140336860() && (*(E8*)&pArg1->gameVersion) != (E8)1)
@@ -3790,7 +3686,7 @@ int PLRSAVE_ReadLegacyItemData(unsigned char nArg1, Object_140BD4E60* pArg2, voi
                 {
                     D2ItemsTxt* pLocal9 = DataTables_GetItemsTxt(nArg1, pArg2->n06);
                     if (pLocal9)
-                        pArg2->n71 = pLocal9->n80;
+                        pArg2->n71 = pLocal9->code;
                     else
                     {
                         pArg2->n06 = -1;
@@ -4099,7 +3995,7 @@ int sub_0000000140BD6700(Object_140BD6700* pArg1, void* pArg2, void* pArg3, unsi
             }
             else
             {
-                if (pLocal12->nVersion >= 100)
+                if (pLocal12->version >= 100)
                 {
                     nLocal1 = 1;
                     nLocal3 = 0xFE1;
@@ -4110,8 +4006,8 @@ int sub_0000000140BD6700(Object_140BD6700* pArg1, void* pArg2, void* pArg3, unsi
                 int nLocal13 = ItemGetFileIndex((UNIT*)pArg3);
                 if (nLocal13 > 0)
                 {
-                    Object_140BD6700_2* pLocal14 = (Object_140BD6700_2*)sub_000000014040F100(pArg1->n106, nLocal13);
-                    if (pLocal14 && pLocal14->n24 >= 100)
+                    D2UniqueItemsTxt* pLocal14 = (D2UniqueItemsTxt*)sub_000000014040F100(pArg1->n106, nLocal13);
+                    if (pLocal14 && pLocal14->wVersion >= 100)
                     {
                         nLocal1 = 1;
                         nLocal3 = 0xFEC;
@@ -4121,13 +4017,13 @@ int sub_0000000140BD6700(Object_140BD6700* pArg1, void* pArg2, void* pArg3, unsi
         }
         int nLocal15 = ItemGetQuality((UNIT*)pArg3);
         int nLocal16 = ItemGetFileIndex((UNIT*)pArg3);
-        Object_140BD6700_3* pLocal17 = 0;
-        Object_140BD6700_4* pLocal18 = 0;
+        D2UniqueItemsTxt* pLocal17 = 0;
+        D2SetItemsTxt* pLocal18 = 0;
         switch (nLocal15)
         {
         case 7:
         {
-            pLocal17 = (Object_140BD6700_3*)sub_000000014040F100(pArg1->n106, nLocal16);
+            pLocal17 = (D2UniqueItemsTxt*)sub_000000014040F100(pArg1->n106, nLocal16);
             if (!pLocal17)
             {
                 nLocal1 = 1;
@@ -4137,7 +4033,7 @@ int sub_0000000140BD6700(Object_140BD6700* pArg1, void* pArg2, void* pArg3, unsi
         }
         case 5:
         {
-            pLocal18 = (Object_140BD6700_4*)sub_000000014040F000(pArg1->n106, nLocal16);
+            pLocal18 = (D2SetItemsTxt*)sub_000000014040F000(pArg1->n106, nLocal16);
             if (!pLocal18)
             {
                 nLocal1 = 1;
@@ -4157,7 +4053,7 @@ int sub_0000000140BD6700(Object_140BD6700* pArg1, void* pArg2, void* pArg3, unsi
             {
                 if (nLocal15 == 7 && pLocal17)
                 {
-                    if (nLocal19 > sub_0000000140BD61D0(pArg1->n106, 194, (Object_140BD61D0*)(&pLocal17->n98), 12) + 1)
+                    if (nLocal19 > sub_0000000140BD61D0(pArg1->n106, 194, (Object_140BD61D0*)(&pLocal17->prop1), 12) + 1)
                     {
                         nLocal1 = 1;
                         nLocal3 = 0x1019;
@@ -4165,7 +4061,7 @@ int sub_0000000140BD6700(Object_140BD6700* pArg1, void* pArg2, void* pArg3, unsi
                 }
                 else
                 {
-                    if (nLocal15 == 5 && pLocal18 && nLocal19 > sub_0000000140BD61D0(pArg1->n106, 194, (Object_140BD61D0*)(&pLocal18->n98), 9) + 1)
+                    if (nLocal15 == 5 && pLocal18 && nLocal19 > sub_0000000140BD61D0(pArg1->n106, 194, (Object_140BD61D0*)(&pLocal18->prop1), 9) + 1)
                     {
                         nLocal1 = 1;
                         nLocal3 = 0x1020;
@@ -5095,8 +4991,8 @@ int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, u
                 {
                     int nLocal24 = ItemGetFileIndex((UNIT*)pLocal21);
                     unsigned char nLocal25 = pArg1->gameVersion;
-                    Object_140BD8740_5* pLocal26 = (Object_140BD8740_5*)((void*)sub_000000014040F100(nLocal25, nLocal24));
-                    if (pLocal26 && !sub_0000000140A45150(&pLocal26->n2C))
+                    D2UniqueItemsTxt* pLocal26 = (D2UniqueItemsTxt*)((void*)sub_000000014040F100(nLocal25, nLocal24));
+                    if (pLocal26 && !sub_0000000140A45150(&pLocal26->flags0))
                     {
                         nLocal20 = 1;
                     }
@@ -5107,8 +5003,8 @@ int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, u
                     {
                         int nLocal27 = ItemGetFileIndex((UNIT*)pLocal21);
                         unsigned char nLocal28 = pArg1->gameVersion;
-                        Object_140BD8740_6* pLocal29 = (Object_140BD8740_6*)((void*)sub_000000014040F000(nLocal28, nLocal27));
-                        if (pLocal29 && !sub_0000000140A45150(&pLocal29->n2C))
+                        D2SetItemsTxt* pLocal29 = (D2SetItemsTxt*)((void*)sub_000000014040F000(nLocal28, nLocal27));
+                        if (pLocal29 && !sub_0000000140A45150(&pLocal29->flags0))
                         {
                             nLocal20 = 1;
                         }
@@ -5283,14 +5179,14 @@ int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, u
         if (pLocal59 && ITEMSDataGetFlags((UNIT*)pLocal59) & 0x4000000)
         {
             unsigned char nLocal64 = 0;
-            Object_140BD8740_7* pLocal65 = (Object_140BD8740_7*)ITEMS_GetRunesTxtRecordFromItem((UNIT*)pLocal59);
+            D2RunesTxt* pLocal65 = (D2RunesTxt*)ITEMS_GetRunesTxtRecordFromItem((UNIT*)pLocal59);
             if (!pLocal65)
             {
                 nLocal64 = 1;
             }
             else
             {
-                if (pLocal65->n40 && (*(E8*)&pArg1->nGameType) == E8() && !pArg1->bIsLadderGame && sub_0000000140B990D0() == 1)
+                if (pLocal65->firstLadderSeason && (*(E8*)&pArg1->nGameType) == E8() && !pArg1->bIsLadderGame && sub_0000000140B990D0() == 1)
                 {
                     if (StatsGetState((UNIT*)pArg2, 186))
                     {
@@ -5323,7 +5219,7 @@ int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, u
                 Object_140BD8740_9* pLocal74 = UnitGetType((UNIT*)pArg2) == 1 ? (Object_140BD8740_9*)UnitGetClient((UNIT*)AIGENERAL_GetMinionOwner((UNIT*)pArg2)) : (Object_140BD8740_9*)UnitGetClient((UNIT*)pArg2);
                 if (pLocal74)
                 {
-                    LOGMANAGER_LogWritePrefixedLine("ITEM", "03662289-16C3-4080-B4B9-AD13AC8182ED Game Account Id: %llu, NameId: %04X", pLocal74->p18, pLocal65 ? pLocal65->n46 : (unsigned short)65535);
+                    LOGMANAGER_LogWritePrefixedLine("ITEM", "03662289-16C3-4080-B4B9-AD13AC8182ED Game Account Id: %llu, NameId: %04X", pLocal74->p18, pLocal65 ? pLocal65->wRuneId : (unsigned short)65535);
                 }
             }
         }
@@ -5555,10 +5451,10 @@ int PLRSAVE_ConvertLegacyHirelingExperience(D2GameStrc* pArg1, unsigned short nA
         unsigned int nLocal3 = PLRSAVE_CalcValue(nLocal1 + 1, nLocal2);
         if (nLocal3 > nArg3 || nLocal1 >= 98)
         {
-            Object_140BDA620* pLocal5 = (Object_140BDA620*)sub_0000000140A8CB10(pArg1->gameVersion, Byte(pArg1->gameVersion) != Byte(1) ? 1 : 0, nArg2, nLocal1);
+            D2HirelingTxt* pLocal5 = (D2HirelingTxt*)sub_0000000140A8CB10(pArg1->gameVersion, Byte(pArg1->gameVersion) != Byte(1) ? 1 : 0, nArg2, nLocal1);
             if (!pLocal5)
                 return nArg3;
-            unsigned int nLocal6 = sub_0000000140B007E0(nLocal1, pLocal5->n20);
+            unsigned int nLocal6 = sub_0000000140B007E0(nLocal1, pLocal5->expLvl);
             if (nLocal6 > nArg3)
                 return nLocal6;
             return nArg3;
@@ -5610,7 +5506,7 @@ static int PLRSAVE_ReadLegacyMerc(D2GameStrc* pArg1, void* pArg2, Object_140BDA7
         Object_140BDA730_4* pLocal4 = (Object_140BDA730_4*)pArg3;
         pArg3 = pArg3 + 1;
         int nLocal5 = pLocal4->n02 & 0x10000;
-        Object_140BDA730_6* ptMercStats = (Object_140BDA730_6*)sub_0000000140A8CB10((unsigned char)(*(E8*)&pArg1->gameVersion), (*(E8*)&pArg1->gameVersion) != (E8)1, pLocal4->n0C, 1);
+        D2HirelingTxt* ptMercStats = (D2HirelingTxt*)sub_0000000140A8CB10((unsigned char)(*(E8*)&pArg1->gameVersion), (*(E8*)&pArg1->gameVersion) != (E8)1, pLocal4->n0C, 1);
         if (!ptMercStats)
         {
             DebugTrace("Unable to load merc.");
@@ -5625,7 +5521,7 @@ static int PLRSAVE_ReadLegacyMerc(D2GameStrc* pArg1, void* pArg2, Object_140BDA7
         {
             pLocal4->n0A = ptMercStats->n14C;
         }
-        void* pLocal8 = D2GAME_MERCS_Create(pArg1, (UNIT*)pArg2, pLocal4->n0A, pLocal4->n06, pLocal4->n0C, ptMercStats->n08, nLocal5);
+        void* pLocal8 = D2GAME_MERCS_Create(pArg1, (UNIT*)pArg2, pLocal4->n0A, pLocal4->n06, pLocal4->n0C, (*(unsigned int*)&ptMercStats->class_), nLocal5);
         if (!pLocal8)
         {
             pArg6->n00 = sub_0000000140340BA0((void*)((char*)pArg3 - (char*)tLocal3.p08));
@@ -5646,7 +5542,7 @@ static int PLRSAVE_ReadLegacyMerc(D2GameStrc* pArg1, void* pArg2, Object_140BDA7
         D2GAME_MERCS_SendStat((UNIT*)pLocal8, 13, nLocal11);
         while (true)
         {
-            ptMercStats = (Object_140BDA730_6*)sub_0000000140A8CB10((unsigned char)(*(E8*)&pArg1->gameVersion), (*(E8*)&pArg1->gameVersion) != (E8)1, pLocal4->n0C, nLocal10);
+            ptMercStats = (D2HirelingTxt*)sub_0000000140A8CB10((unsigned char)(*(E8*)&pArg1->gameVersion), (*(E8*)&pArg1->gameVersion) != (E8)1, pLocal4->n0C, nLocal10);
 #line 5781 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
             BC_ASSERT(ptMercStats);
             int nLocal13 = nLocal10 + 1;
@@ -5654,7 +5550,7 @@ static int PLRSAVE_ReadLegacyMerc(D2GameStrc* pArg1, void* pArg2, Object_140BDA7
             {
                 break;
             }
-            unsigned int nLocal14 = sub_0000000140B007E0(nLocal13, ptMercStats->n20);
+            unsigned int nLocal14 = sub_0000000140B007E0(nLocal13, ptMercStats->expLvl);
             if (nLocal11 < nLocal14)
             {
                 break;

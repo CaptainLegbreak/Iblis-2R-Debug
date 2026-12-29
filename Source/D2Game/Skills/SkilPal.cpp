@@ -18,11 +18,9 @@
 struct D2AnimSeqTxt;
 struct D2AuraHitStrc;
 struct D2AuraPulseStrc;
-struct D2CharStatsTxt;
 struct D2DynamicPathStrc;
 struct D2HolyFreezeStrc;
 struct D2InventoryStrc;
-struct D2ItemStatCostTxt;
 struct D2SeqFrameStrc;
 struct D2UnitLevelSettingsStrc;
 struct D2UnitStrc;
@@ -77,12 +75,6 @@ struct D2AuraPulseStrc
     int n90;                                // 0x90
     void* pfnRemove;                        // 0x98
 };
-struct D2CharStatsTxt
-{
-    char _unk0x00[0x3C];
-    unsigned char n3C;                      // 0x3C
-    unsigned char nRunSpeed;                // 0x3D
-};
 struct D2HolyFreezeStrc
 {
     int nState;                             // 0x00
@@ -96,16 +88,6 @@ struct D2HolyFreezeStrc
     int n48;                                // 0x48
     int bHasStats;                          // 0x4C
     D2DamageStrc* ptDamage;                 // 0x50
-};
-struct D2ItemStatCostTxt
-{
-    int _unk0x00;
-    unsigned char anFlags[4];               // 0x04
-    char _unk0x08[0x26];
-    unsigned short wMaxStat;                // 0x2E
-    char _unk0x30[0x14];
-    short awItemEvent[2];                   // 0x44
-    short awItemEventFunc[2];               // 0x48
 };
 struct D2SeqFrameStrc
 {
@@ -162,21 +144,21 @@ int SKILLS_SrvSt29_Sacrifice(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int 
     if (!hTarget)
         return 1;
     D2DamageStrc tDamage = {};
-    tDamage.wResultFlags = ((short(*)(D2GameStrc*, UNIT*, UNIT*, int, bool, int))SUNITDMG_GetResultFlags)(ptGame, hUnit, hTarget, SKILLS_GetToHitFactor(hUnit, nSkillId, nSkillLevel), ((unsigned char*)&ptSkillsTxt->anFlags)[5] & gdwBitMasks[0] ? true : false, 0);
+    tDamage.wResultFlags = ((short(*)(D2GameStrc*, UNIT*, UNIT*, int, bool, int))SUNITDMG_GetResultFlags)(ptGame, hUnit, hTarget, SKILLS_GetToHitFactor(hUnit, nSkillId, nSkillLevel), ((unsigned char*)&ptSkillsTxt->flags)[5] & gdwBitMasks[0] ? true : false, 0);
     if (tDamage.wResultFlags & 1)
     {
-        int nPercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->dwCalc[0]), nSkillId, nSkillLevel);
-        tDamage.nPhysicalDamage = SUNITDMG_ApplyDamageBonuses(hUnit, 1, nullptr, 0, 0, nPercent, 0, ptSkillsTxt->nSrcDamage);
-        if (ptSkillsTxt->n284 > 0)
+        int nPercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->calc[0]), nSkillId, nSkillLevel);
+        tDamage.nPhysicalDamage = SUNITDMG_ApplyDamageBonuses(hUnit, 1, nullptr, 0, 0, nPercent, 0, ptSkillsTxt->SrcDam);
+        if (ptSkillsTxt->EType > 0)
         {
-            tDamage.nConversionPct = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->dwCalc[3]), nSkillId, nSkillLevel);
+            tDamage.nConversionPct = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->calc[3]), nSkillId, nSkillLevel);
             if (tDamage.nConversionPct > 0)
-                tDamage.nConversionType = ptSkillsTxt->n284;
+                tDamage.nConversionType = ptSkillsTxt->EType;
         }
         D2GAME_RollElementalDamage(hUnit, (D2DamageStrc*)(&tDamage), nSkillId, nSkillLevel);
         tDamage.dwHitFlags = 1;
-        tDamage.wResultFlags |= ptSkillsTxt->wResultFlags;
-        tDamage.dwHitFlags |= (*(int*)&ptSkillsTxt->dwHitFlags);
+        tDamage.wResultFlags |= ptSkillsTxt->ResultFlags;
+        tDamage.dwHitFlags |= (*(int*)&ptSkillsTxt->HitFlags);
     }
     SUNITDMG_AllocCombat(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, 128);
     return 1;
@@ -197,10 +179,10 @@ int SKILLS_SrvDo064_Sacrifice(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int
     D2DamageStrc tDamage = {};
     tDamage.dwHitFlags |= 0x1000;
     int nDamage = D2_MIN(StatsGetCurrentStat(hTarget, 6, 0), ptDone->nPhysicalDamage);
-    int nPercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->dwCalc[1]), nSkillId, nSkillLevel);
+    int nPercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->calc[1]), nSkillId, nSkillLevel);
 #line 110 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
     tDamage.nPhysicalDamage = ((int(*)(int, int, int, const char*, int))sub_000000014040F460)(nDamage, nPercent, 100, __FILE__, __LINE__);
-    int nLeast = ptSkillsTxt->dwParam[3] << 8;
+    int nLeast = ptSkillsTxt->Param[3] << 8;
     tDamage.nPhysicalDamage = D2_MAX(0, D2_MIN(tDamage.nPhysicalDamage, StatsGetCurrentStat(hUnit, 6, 0) - nLeast));
     tDamage.nTotalDamage = tDamage.nPhysicalDamage;
     SUNITDMG_ExecuteEvents(ptGame, hUnit, hUnit, 0, &tDamage);
@@ -232,8 +214,8 @@ int SKILLS_SrvDo150_Smite(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSk
         D2ItemsTxt* ptItemsTxt = DataTables_GetItemsTxt(ptGame->gameVersion, UnitGetClassEx(hShield, __FILE__, __LINE__));
         if (!ptItemsTxt)
             return 0;
-        int nMinimum = ptItemsTxt->nMinDamage << 8;
-        int nMaximum = ptItemsTxt->nMaxDamage << 8;
+        int nMinimum = ptItemsTxt->mindam << 8;
+        int nMaximum = ptItemsTxt->maxdam << 8;
         if (StatsGetState(hUnit, 101))
         {
             void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, 101);
@@ -245,32 +227,32 @@ int SKILLS_SrvDo150_Smite(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSk
                 nMaximum += SKILLS_GetMaxPhysDamage(ptGame->gameVersion, hUnit, nShieldSkill, nShieldLevel, 1);
             }
         }
-        int nPercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->dwCalc[0]), nSkillId, nSkillLevel);
+        int nPercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->calc[0]), nSkillId, nSkillLevel);
         tDamage.nPhysicalDamage = SUNITDMG_ApplyDamageBonuses(hUnit, 0, hShield, nMinimum, nMaximum, nPercent, 0, 128);
-        int nStunLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->dwCalc[1]), nSkillId, nSkillLevel);
-        if (ptSkillsTxt->n284 > 0)
+        int nStunLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->calc[1]), nSkillId, nSkillLevel);
+        if (ptSkillsTxt->EType > 0)
         {
-            tDamage.nConversionPct = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->dwCalc[3]), nSkillId, nSkillLevel);
+            tDamage.nConversionPct = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->calc[3]), nSkillId, nSkillLevel);
             if (tDamage.nConversionPct > 0)
-                tDamage.nConversionType = ptSkillsTxt->n284;
+                tDamage.nConversionType = ptSkillsTxt->EType;
         }
         D2GAME_RollElementalDamage(hUnit, &tDamage, nSkillId, nSkillLevel);
         tDamage.nStunLength = nStunLength;
         tDamage.dwHitFlags = 2;
-        tDamage.wResultFlags = ((unsigned short(*)(D2GameStrc*, UNIT*, UNIT*, int, unsigned char, int))SUNITDMG_GetResultFlags)(ptGame, hUnit, hTarget, 0, ((unsigned char*)&ptSkillsTxt->anFlags)[5] & gdwBitMasks[0] ? true : false, 0);
+        tDamage.wResultFlags = ((unsigned short(*)(D2GameStrc*, UNIT*, UNIT*, int, unsigned char, int))SUNITDMG_GetResultFlags)(ptGame, hUnit, hTarget, 0, ((unsigned char*)&ptSkillsTxt->flags)[5] & gdwBitMasks[0] ? true : false, 0);
         tDamage.wResultFlags |= 1;
     }
     else
     {
         MONSTERMODE_UpdateModeAttackStats(hUnit, 5);
-        int nStunLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->dwCalc[1]), nSkillId, nSkillLevel);
+        int nStunLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->calc[1]), nSkillId, nSkillLevel);
         tDamage.nStunLength = nStunLength;
-        tDamage.wResultFlags = ((unsigned short(*)(D2GameStrc*, UNIT*, UNIT*, int, unsigned char, int))SUNITDMG_GetResultFlags)(ptGame, hUnit, hTarget, 0, ((unsigned char*)&ptSkillsTxt->anFlags)[5] & gdwBitMasks[0] ? true : false, 0);
+        tDamage.wResultFlags = ((unsigned short(*)(D2GameStrc*, UNIT*, UNIT*, int, unsigned char, int))SUNITDMG_GetResultFlags)(ptGame, hUnit, hTarget, 0, ((unsigned char*)&ptSkillsTxt->flags)[5] & gdwBitMasks[0] ? true : false, 0);
     }
     if (tDamage.wResultFlags & 1)
     {
-        tDamage.wResultFlags |= ptSkillsTxt->wResultFlags;
-        tDamage.dwHitFlags |= ptSkillsTxt->dwHitFlags;
+        tDamage.wResultFlags |= ptSkillsTxt->ResultFlags;
+        tDamage.dwHitFlags |= ptSkillsTxt->HitFlags;
     }
     tDamage.nHitClass = 101;
     SUNITDMG_AllocCombat(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, 128);
@@ -292,8 +274,8 @@ int SKILLS_SrvDo065_BasicAura(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int
     tPulse.nSkillLevel = nSkillLevel;
     tPulse.nCastId = GetUnitCastId(hUnit);
     tPulse.nLength = sub_0000000140BF8520(ptGame, hUnit, ptSkill, nSkillId, nSkillLevel) - ptGame->nFrame + 1;
-    if (ptSkill->wAuraEvent > 0)
-        tPulse.n90 = ptSkill->wAuraEvent;
+    if (ptSkill->wPassiveState > 0)
+        tPulse.n90 = ptSkill->wPassiveState;
     if (UnitGetType(hUnit) != 0 || nMana >= nManaCost)
     {
         for (int i = 0; i < 6; ++i)
@@ -302,7 +284,7 @@ int SKILLS_SrvDo065_BasicAura(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int
             if (nStat < 0)
                 break;
             tPulse.anStat[i] = nStat;
-            tPulse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwAuraStatCalc[i]), nSkillId, nSkillLevel);
+            tPulse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->aurastatcalc[i]), nSkillId, nSkillLevel);
         }
     }
 #line 552 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
@@ -311,12 +293,12 @@ int SKILLS_SrvDo065_BasicAura(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int
     {
         tPulse.nState = ptSkill->wAuraState;
         sub_0000000140BF3D20(ptGame, hUnit, (AuraCallback)&sub_0000000140E3A5A0, &tPulse);
-        if (tPulse.hStatList && nMana > nManaCost && ptSkill->wAuraEvent <= 0)
+        if (tPulse.hStatList && nMana > nManaCost && ptSkill->wPassiveState <= 0)
         {
             for (int i = 0; i < 14; ++i)
             {
-                int nStat = ptSkill->awPassiveStat[i];
-                int nValue = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwPassiveCalc[i]), nSkillId, nSkillLevel);
+                int nStat = ptSkill->wPassiveStat[i];
+                int nValue = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->passivecalc[i]), nSkillId, nSkillLevel);
                 if (nValue && nStat > 0 && nStat < DataTablesGetNumStats(ptGame->gameVersion))
                     StatListSetStat(ptGame->gameVersion, tPulse.hStatList, nStat, nValue, 0);
             }
@@ -327,10 +309,10 @@ int SKILLS_SrvDo065_BasicAura(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int
     if (ptSkill->wAuraTargetState < 0 || ptSkill->wAuraTargetState >= DataTablesGetNumStates(ptGame->gameVersion))
         return 1;
     tPulse.nState = ptSkill->wAuraTargetState;
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwAuraRangeCalc), nSkillId, nSkillLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->aurarangecalc), nSkillId, nSkillLevel);
     if (!sub_0000000140BF4C70(ptGame, hUnit, (D2SkillsTxt*)ptSkill, nSkillId, nSkillLevel))
 #line 582 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-        sub_0000000140BF3D90(ptGame, hUnit, 0, 0, nRange, ptSkill->dwAuraFilter, (void*)&sub_0000000140E3A5A0, &tPulse, 1, (void*)__FILE__, __LINE__);
+        sub_0000000140BF3D90(ptGame, hUnit, 0, 0, nRange, ptSkill->aurafilter, (void*)&sub_0000000140E3A5A0, &tPulse, 1, (void*)__FILE__, __LINE__);
     if (nManaCost > 0 && UnitGetType(hUnit) == 0)
     {
         if (tPulse.nApplied > 0)
@@ -366,14 +348,14 @@ int SKILLS_SrvDo066_HolyFire_HolyShock_Sanctuary_Conviction(D2GameStrc* ptGame, 
     tPulse.nCastId = GetUnitCastId(hUnit);
     tPulse.nState = ptSkill->wAuraState;
     tPulse.nLength = nLength;
-    if (ptSkill->wAuraEvent > 0)
-        tPulse.n90 = ptSkill->wAuraEvent;
+    if (ptSkill->wPassiveState > 0)
+        tPulse.n90 = ptSkill->wPassiveState;
     for (int i = 0; i < 14; ++i)
     {
-        int nStat = ptSkill->awPassiveStat[i];
+        int nStat = ptSkill->wPassiveStat[i];
         tPulse.anStat[i] = nStat;
         if (UnitGetType(hUnit) != 0 || nMana >= nManaCost)
-            tPulse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwPassiveCalc[i]), nSkillId, nSkillLevel);
+            tPulse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->passivecalc[i]), nSkillId, nSkillLevel);
     }
     sub_0000000140BF3D20(ptGame, hUnit, (AuraCallback)&sub_0000000140E3A5A0, &tPulse);
     if (!sub_0000000140E3AFE0(hUnit))
@@ -397,7 +379,7 @@ int SKILLS_SrvDo066_HolyFire_HolyShock_Sanctuary_Conviction(D2GameStrc* ptGame, 
             tAura.anStat[i] = nStat;
             if (nMana >= nManaCost)
             {
-                tAura.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwAuraStatCalc[i]), nSkillId, nSkillLevel);
+                tAura.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->aurastatcalc[i]), nSkillId, nSkillLevel);
                 if (tAura.anValue[i])
                     tAura.bHasStats = 1;
             }
@@ -411,16 +393,16 @@ int SKILLS_SrvDo066_HolyFire_HolyShock_Sanctuary_Conviction(D2GameStrc* ptGame, 
     if (D2GAME_RollElementalDamage(hUnit, &tDamage, nSkillId, nSkillLevel))
     {
         tDamage.nHitClass |= 13;
-        if (ptSkill->dwHitClass)
-            tDamage.nHitClass = ptSkill->dwHitClass;
-        tDamage.wResultFlags |= ptSkill->wResultFlags | 32;
-        tDamage.dwHitFlags |= ptSkill->dwHitFlags;
+        if (ptSkill->HitClass)
+            tDamage.nHitClass = ptSkill->HitClass;
+        tDamage.wResultFlags |= ptSkill->ResultFlags | 32;
+        tDamage.dwHitFlags |= ptSkill->HitFlags;
         tAura.ptDamage = &tDamage;
     }
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwAuraRangeCalc), nSkillId, nSkillLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->aurarangecalc), nSkillId, nSkillLevel);
     if (!sub_0000000140BF4C70(ptGame, hUnit, (D2SkillsTxt*)ptSkill, nSkillId, nSkillLevel))
 #line 855 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-        sub_0000000140BF3D90(ptGame, hUnit, 0, 0, nRange, ptSkill->dwAuraFilter, (void*)&sub_0000000140E3B360, &tAura, 0, (void*)__FILE__, __LINE__);
+        sub_0000000140BF3D90(ptGame, hUnit, 0, 0, nRange, ptSkill->aurafilter, (void*)&sub_0000000140E3B360, &tAura, 0, (void*)__FILE__, __LINE__);
     if (nManaCost > 0 && UnitGetType(hUnit) == 0)
     {
         if (tAura.nApplied > 0)
@@ -500,7 +482,7 @@ int SKILLS_SrvSt31_Charge(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSk
 #line 952 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
         D2CharStatsTxt* ptCharStatsTxt = (D2CharStatsTxt*)sub_000000014038E4C0(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__));
         if (ptCharStatsTxt)
-            nVelocity = ptCharStatsTxt->nRunSpeed << 8;
+            nVelocity = ptCharStatsTxt->RunVelocity << 8;
     }
     else
     {
@@ -508,7 +490,7 @@ int SKILLS_SrvSt31_Charge(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSk
         D2MonStatsTxt* ptMonStatsTxt = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__));
         if (ptMonStatsTxt)
         {
-            nVelocity = ptMonStatsTxt->nRunSpeed << 8;
+            nVelocity = ptMonStatsTxt->Run << 8;
 #line 964 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
             if (UnitGetClassEx(hUnit, __FILE__, __LINE__) == 211)
                 ptSkillData->n28 = 15;
@@ -518,7 +500,7 @@ int SKILLS_SrvSt31_Charge(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSk
     }
     int nPercent = StatsGetCurrentStat(hUnit, 67, 0);
     nPercent = D2_MAX(nPercent, 50);
-    nPercent += sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwCalc[1]), nSkillId, nSkillLevel);
+    nPercent += sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->calc[1]), nSkillId, nSkillLevel);
 #line 976 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
     int nSpeed = ((int(*)(int, int, int, const char*, int))sub_000000014040F460)(nVelocity, nPercent, 100, __FILE__, __LINE__);
 #line 977 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
@@ -624,19 +606,19 @@ int SKILLS_SrvDo067_Charge(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nS
             D2DamageStrc tDamage = {};
             if (UnitGetType(hUnit) == 0)
             {
-                tDamage.wResultFlags = ((unsigned short(*)(D2GameStrc*, UNIT*, UNIT*, int, unsigned char, int))SUNITDMG_GetResultFlags)(ptGame, hUnit, hTarget, SKILLS_GetToHitFactor(hUnit, nSkillId, nSkillLevel), ((unsigned char*)&ptSkillsTxt->anFlags)[5] & gdwBitMasks[0] ? true : false, 0);
+                tDamage.wResultFlags = ((unsigned short(*)(D2GameStrc*, UNIT*, UNIT*, int, unsigned char, int))SUNITDMG_GetResultFlags)(ptGame, hUnit, hTarget, SKILLS_GetToHitFactor(hUnit, nSkillId, nSkillLevel), ((unsigned char*)&ptSkillsTxt->flags)[5] & gdwBitMasks[0] ? true : false, 0);
                 tDamage.wResultFlags |= 8;
             }
             else
             {
                 tDamage.wResultFlags = 9;
             }
-            tDamage.nEnhancedDamagePct = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->dwCalc[0]), nSkillId, nSkillLevel);
-        if (ptSkillsTxt->n284 > 0)
+            tDamage.nEnhancedDamagePct = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->calc[0]), nSkillId, nSkillLevel);
+        if (ptSkillsTxt->EType > 0)
         {
-            tDamage.nConversionPct = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->dwCalc[3]), nSkillId, nSkillLevel);
+            tDamage.nConversionPct = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->calc[3]), nSkillId, nSkillLevel);
             if (tDamage.nConversionPct > 0)
-                tDamage.nConversionType = ptSkillsTxt->n284;
+                tDamage.nConversionType = ptSkillsTxt->EType;
         }
             D2GAME_RollElementalDamage(hUnit, &tDamage, nSkillId, nSkillLevel);
             if (UnitGetType(hUnit) == 1)
@@ -657,7 +639,7 @@ int SKILLS_SrvDo067_Charge(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nS
                 }
             }
             tDamage.nHitClass = 112;
-            SUNITDMG_AllocCombat(ptGame, hUnit, hTarget, (D2DamageStrc*)((Object_140C1E5D0*)&tDamage), ptSkillsTxt->nSrcDamage);
+            SUNITDMG_AllocCombat(ptGame, hUnit, hTarget, (D2DamageStrc*)((Object_140C1E5D0*)&tDamage), ptSkillsTxt->SrcDam);
             ((bool(*)(D2GameStrc*, UNIT*, UNIT*, int, unsigned char))Drain)(ptGame, hUnit, hTarget, 0, true);
             UNITS_SetOverlay(hTarget, (int)147, 0);
         }
@@ -680,15 +662,15 @@ int SKILLS_SrvSt35_Vengeance(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int 
     if (!hTarget)
         return 1;
     D2DamageStrc tDamage = {};
-    tDamage.wResultFlags = ((short(*)(D2GameStrc*, UNIT*, UNIT*, int, bool, int))SUNITDMG_GetResultFlags)(ptGame, hUnit, hTarget, SKILLS_GetToHitFactor(hUnit, nSkillId, nSkillLevel), ((unsigned char*)&ptSkill->anFlags)[5] & gdwBitMasks[0] ? true : false, 0);
+    tDamage.wResultFlags = ((short(*)(D2GameStrc*, UNIT*, UNIT*, int, bool, int))SUNITDMG_GetResultFlags)(ptGame, hUnit, hTarget, SKILLS_GetToHitFactor(hUnit, nSkillId, nSkillLevel), ((unsigned char*)&ptSkill->flags)[5] & gdwBitMasks[0] ? true : false, 0);
     if (tDamage.wResultFlags & 1)
     {
-        tDamage.nPhysicalDamage = SUNITDMG_ApplyDamageBonuses(hUnit, 1, nullptr, 0, 0, 0, 0, ptSkill->nSrcDamage);
+        tDamage.nPhysicalDamage = SUNITDMG_ApplyDamageBonuses(hUnit, 1, nullptr, 0, 0, 0, 0, ptSkill->SrcDam);
         tDamage.dwHitFlags = 1;
-        tDamage.wResultFlags |= ptSkill->wResultFlags;
-        tDamage.dwHitFlags |= ptSkill->dwHitFlags;
+        tDamage.wResultFlags |= ptSkill->ResultFlags;
+        tDamage.dwHitFlags |= ptSkill->HitFlags;
         int nWeaponDamage = sub_0000000140E3B660(hUnit);
-        int nFirePercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwCalc[0]), nSkillId, nSkillLevel);
+        int nFirePercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->calc[0]), nSkillId, nSkillLevel);
         if (nFirePercent)
         {
             int nMastery = StatsGetCurrentStat(hUnit, 329, 0);
@@ -698,7 +680,7 @@ int SKILLS_SrvSt35_Vengeance(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int 
         }
 #line 1298 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
         tDamage.nFireDamage += ((int(*)(int, int, int, const char*, int))sub_000000014040F460)(nWeaponDamage, nFirePercent, 100, __FILE__, __LINE__);
-        int nColdPercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwCalc[1]), nSkillId, nSkillLevel);
+        int nColdPercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->calc[1]), nSkillId, nSkillLevel);
         if (nColdPercent)
         {
             int nMastery = StatsGetCurrentStat(hUnit, 331, 0);
@@ -708,7 +690,7 @@ int SKILLS_SrvSt35_Vengeance(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int 
         }
 #line 1309 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
         tDamage.nColdDamage += ((int(*)(int, int, int, const char*, int))sub_000000014040F460)(nWeaponDamage, nColdPercent, 100, __FILE__, __LINE__);
-        int nLightningPercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwCalc[2]), nSkillId, nSkillLevel);
+        int nLightningPercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->calc[2]), nSkillId, nSkillLevel);
         if (nLightningPercent)
         {
             int nMastery = StatsGetCurrentStat(hUnit, 330, 0);
@@ -819,7 +801,7 @@ int SKILLS_SrvDo079_Conversion(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, in
         ((bool(*)(D2GameStrc*, UNIT*, UNIT*, int, unsigned char))Drain)(ptGame, hUnit, hTarget, 0, true);
         return 1;
     }
-    int nExpire = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)((Object_1401B5340*)hUnit), (unsigned int)(ptSkill->dwAuraLenCalc), nSkillId, nSkillLevel) + ptGame->nFrame;
+    int nExpire = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)((Object_1401B5340*)hUnit), (unsigned int)(ptSkill->auralencalc), nSkillId, nSkillLevel) + ptGame->nFrame;
     nExpire = D2_MAX(nExpire, ptGame->nFrame + 1);
     void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hTarget, ptSkill->wAuraTargetState);
     if (!hStatList)
@@ -835,10 +817,10 @@ int SKILLS_SrvDo079_Conversion(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, in
         sub_0000000140911120(hTarget, (D2StatListExStrc*)((Object_1409176B0*)hStatList), 1);
         SKILLS_GetPassiveState(hTarget, ptSkill->wAuraTargetState, 1);
     }
-    sub_00000001409165B0(hStatList, ptSkill->awPassiveState[0]);
-    int nPassiveLevel = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)((Object_1401B5340*)hUnit), (unsigned int)(((int*)&ptSkill->adwSumSkillCalc)[0]), nSkillId, nSkillLevel);
+    sub_00000001409165B0(hStatList, ptSkill->sumskill[0]);
+    int nPassiveLevel = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)((Object_1401B5340*)hUnit), (unsigned int)(((int*)&(*(const int(*)[5])&ptSkill->sumsk1calc))[0]), nSkillId, nSkillLevel);
     if (nPassiveLevel > 0)
-        nPassiveLevel = (nPassiveLevel << 1) | (ptSkill->dwParam[4] == 1);
+        nPassiveLevel = (nPassiveLevel << 1) | (ptSkill->Param[4] == 1);
     sub_0000000140916670(hStatList, nPassiveLevel);
     sub_00000001409164B0(hStatList, nExpire);
     EVENT_SetEvent((Game*)ptGame, (Unit*)hTarget, 12, nExpire, 0, 0, 0);
@@ -908,8 +890,8 @@ int SKILLS_SrvDo080_FistOfTheHeavens(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, 
         return 0;
     sub_0000000140AF1D20(pLocal5, UnitGetType(pLocal3));
     sub_0000000140AF23A0(pLocal5, UnitGetIdEx(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp", 0x6A4));
-    if (pLocal1->wTargetOverlay >= 0 && pLocal1->wTargetOverlay < DataTablesGetNumOverlays(pArg1->gameVersion))
-        UNITS_SetOverlay(pLocal3, (int)(pLocal1->wTargetOverlay), 0);
+    if (pLocal1->srvoverlay >= 0 && pLocal1->srvoverlay < DataTablesGetNumOverlays(pArg1->gameVersion))
+        UNITS_SetOverlay(pLocal3, (int)(pLocal1->srvoverlay), 0);
     return 1;
 }
 
@@ -934,14 +916,14 @@ int sub_0000000140E39790(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tPulse.nLength = nLength;
     tPulse.nState = ptSkill->wAuraState;
     tPulse.pfnRemove = (void*)&SKILLS_CurseStateCallback_HolyFreeze;
-    if (ptSkill->wAuraEvent > 0)
-        tPulse.n90 = ptSkill->wAuraEvent;
+    if (ptSkill->wPassiveState > 0)
+        tPulse.n90 = ptSkill->wPassiveState;
     for (int i = 0; i < 14; ++i)
     {
-        int nStat = ptSkill->awPassiveStat[i];
+        int nStat = ptSkill->wPassiveStat[i];
         tPulse.anStat[i] = nStat;
         if (UnitGetType(hUnit) != 0 || nMana >= nManaCost)
-            tPulse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwPassiveCalc[i]), nSkillId, nSkillLevel);
+            tPulse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->passivecalc[i]), nSkillId, nSkillLevel);
     }
     sub_0000000140BF3D20(ptGame, hUnit, (AuraCallback)&sub_0000000140E3A5A0, &tPulse);
     if (!sub_0000000140E3AFE0(hUnit))
@@ -963,7 +945,7 @@ int sub_0000000140E39790(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
             tAura.anStat[i] = nStat;
             if (nMana >= nManaCost)
             {
-                tAura.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwAuraStatCalc[i]), nSkillId, nSkillLevel);
+                tAura.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->aurastatcalc[i]), nSkillId, nSkillLevel);
                 if (tAura.anValue[i])
                     tAura.bHasStats = 1;
             }
@@ -973,17 +955,17 @@ int sub_0000000140E39790(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (D2GAME_RollElementalDamage(hUnit, &tDamage, nSkillId, nSkillLevel))
     {
         tDamage.nHitClass |= 13;
-        if (ptSkill->dwHitClass)
-            tDamage.nHitClass = ptSkill->dwHitClass;
-        tDamage.wResultFlags |= ptSkill->wResultFlags;
+        if (ptSkill->HitClass)
+            tDamage.nHitClass = ptSkill->HitClass;
+        tDamage.wResultFlags |= ptSkill->ResultFlags;
         tDamage.wResultFlags |= 32;
-        tDamage.dwHitFlags |= ptSkill->dwHitFlags;
+        tDamage.dwHitFlags |= ptSkill->HitFlags;
         tAura.ptDamage = &tDamage;
     }
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwAuraRangeCalc), nSkillId, nSkillLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->aurarangecalc), nSkillId, nSkillLevel);
     if (!sub_0000000140BF4C70(ptGame, hUnit, (D2SkillsTxt*)ptSkill, nSkillId, nSkillLevel))
 #line 1919 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-        sub_0000000140BF3D90(ptGame, hUnit, 0, 0, nRange, ptSkill->dwAuraFilter, (void*)&SKILLS_AuraCallback_HolyFreeze, &tAura, 0, (void*)__FILE__, __LINE__);
+        sub_0000000140BF3D90(ptGame, hUnit, 0, 0, nRange, ptSkill->aurafilter, (void*)&SKILLS_AuraCallback_HolyFreeze, &tAura, 0, (void*)__FILE__, __LINE__);
     if (nManaCost > 0 && UnitGetType(hUnit) == 0)
     {
         if (tAura.nApplied > 0)
@@ -1019,14 +1001,14 @@ int sub_0000000140E39F00(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tPulse.nCastId = GetUnitCastId(hUnit);
     tPulse.nLength = nLength;
     tPulse.nState = ptSkill->wAuraState;
-    if (ptSkill->wAuraEvent > 0)
-        tPulse.n90 = ptSkill->wAuraEvent;
+    if (ptSkill->wPassiveState > 0)
+        tPulse.n90 = ptSkill->wPassiveState;
     for (int i = 0; i < 14; ++i)
     {
-        int nStat = ptSkill->awPassiveStat[i];
+        int nStat = ptSkill->wPassiveStat[i];
         tPulse.anStat[i] = nStat;
         if (nStat >= 0 && (UnitGetType(hUnit) != 0 || nMana >= nManaCost))
-            tPulse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwPassiveCalc[i]), nSkillId, nSkillLevel);
+            tPulse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->passivecalc[i]), nSkillId, nSkillLevel);
     }
     ((void(*)(D2GameStrc*, UNIT*, void*, void*))sub_0000000140BF3D20)(ptGame, hUnit, (void*)((int(*)(D2AuraPulseStrc*, UNIT*))sub_0000000140E3A5A0), &tPulse);
     if (!sub_0000000140E3AFE0(hUnit))
@@ -1035,10 +1017,10 @@ int sub_0000000140E39F00(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tHit.nSkillId = nSkillId;
     tHit.nSkillLevel = nSkillLevel;
     tHit.nCastId = GetUnitCastId(hUnit);
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwAuraRangeCalc), nSkillId, nSkillLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->aurarangecalc), nSkillId, nSkillLevel);
     if (!sub_0000000140BF4C70(ptGame, hUnit, (D2SkillsTxt*)ptSkill, nSkillId, nSkillLevel))
 #line 2079 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-        sub_0000000140BF3D90(ptGame, hUnit, 0, 0, nRange, ptSkill->dwAuraFilter, (void*)((int(*)(D2AuraHitStrc*, UNIT*))sub_0000000140E3C000), &tHit, 1, (void*)__FILE__, __LINE__);
+        sub_0000000140BF3D90(ptGame, hUnit, 0, 0, nRange, ptSkill->aurafilter, (void*)((int(*)(D2AuraHitStrc*, UNIT*))sub_0000000140E3C000), &tHit, 1, (void*)__FILE__, __LINE__);
     if (nManaCost > 0 && UnitGetType(hUnit) == 0)
     {
         if (tHit.nHits > 0)
@@ -1138,7 +1120,7 @@ static int sub_0000000140E3A5A0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
                 continue;
             int nValue = 0;
             D2ItemStatCostTxt* ptItemStatCostTxt = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(pAuraCallback->pGame->gameVersion, nStat));
-            if (ptItemStatCostTxt && !(ptItemStatCostTxt->anFlags[0] & gdwBitMasks[3]))
+            if (ptItemStatCostTxt && !(ptItemStatCostTxt->flags[0] & gdwBitMasks[3]))
             {
                 if (STATLIST_GetStatValue(pAuraCallback->pGame->gameVersion, (D2StatListStrc*)hStatList, nStat, 0))
                     sub_00000001409D1D40(hUnit, tCurse.nState, 1);
@@ -1196,7 +1178,7 @@ static int sub_0000000140E3A5A0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
         D2ItemStatCostTxt* ptItemStatCostTxt = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(pAuraCallback->pGame->gameVersion, nStat));
         if (!ptItemStatCostTxt)
             continue;
-        if (!(ptItemStatCostTxt->anFlags[0] & gdwBitMasks[3]))
+        if (!(ptItemStatCostTxt->flags[0] & gdwBitMasks[3]))
         {
             int nOldValue = STATLIST_GetStatValue(pAuraCallback->pGame->gameVersion, (D2StatListStrc*)hStatList, nStat, 0);
             if (nOldValue != nValue)
@@ -1299,14 +1281,14 @@ void sub_0000000140E3B090(D2GameStrc* pArg1, UNIT* attacker, UNIT* target, int n
         BC_ASSERT(nParamIndex >= 0 && nParamIndex < 8);
         return;
     }
-    float fLocal1 = (float)((int*)&skillData->dwParam)[nParamIndex] / 1e+02f;
+    float fLocal1 = (float)((int*)&skillData->Param)[nParamIndex] / 1e+02f;
     float fLocal2 = fLocal1;
     int nLocal3 = UnitGetGameX(attacker);
     int nLocal4 = UnitGetGameY(attacker);
     int nLocal5 = UnitGetGameX(target);
     int nLocal6 = UnitGetGameY(target);
     int nLocal7 = PATH_ComputeSquaredDistance(nLocal3, nLocal4, nLocal5, nLocal6);
-    int nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, attacker, (unsigned int)(skillData->dwAuraRangeCalc), nArg4, nArg5);
+    int nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, attacker, (unsigned int)(skillData->aurarangecalc), nArg4, nArg5);
     int maxRadiusSq = nLocal8 * nLocal8;
     if (maxRadiusSq <= 5)
     {
@@ -1482,7 +1464,7 @@ static int SKILLS_CanConvertTarget(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, 
         return 0;
     if (!sub_00000001409F6620(pArg3, 1, 1, 1, 1))
         return 0;
-    int nLocal2 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->dwCalc)[0]), nArg4, nArg5);
+    int nLocal2 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->calc)[0]), nArg4, nArg5);
     if (nArg7 != 0 && sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 100) >= nLocal2)
         return 0;
     return 1;
@@ -1513,7 +1495,7 @@ static int SKILLS_AuraCallback_HolyFreeze(D2AuraCallbackStrc* pAuraCallback, UNI
         D2MonStatsTxt* ptMonStatsTxt = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__)));
         if (!ptMonStatsTxt)
             return 0;
-        if (ptMonStatsTxt->anColdEffect[nDifficulty] >= 0)
+        if (((signed char*)ptMonStatsTxt->ColdEffect)[nDifficulty] >= 0)
             return 0;
     }
     if (ptFreeze->bHasStats)

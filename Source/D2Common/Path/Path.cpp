@@ -11,6 +11,7 @@
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "D2Common/PathPrivate.h"
+#include "D2R/TableRows.h"
 
 #define PATH_MISSILE_MASK 0x40000
 
@@ -90,7 +91,6 @@ struct Object_1409EA170;
 struct Object_1409EA2D0;
 struct Object_1409EA830;
 struct Object_1409EA860;
-struct Object_1409EA890;
 struct Object_1409EAAD0;
 struct Object_1409EAB70;
 struct Object_1409EACE0;
@@ -156,7 +156,6 @@ struct Object_1409EEBC0_1;
 struct Object_1409EEBC0_1_inEECD0;
 struct Object_1409EECD0;
 struct Object_1409EEE00;
-struct Object_1409EEF60;
 struct Object_1409EF020;
 struct Object_1409EF050;
 struct Object_1409EF0A0;
@@ -970,13 +969,6 @@ struct Object_1409EA860
     char _unk0x00[0x1A];
     unsigned short n1A;                     // 0x1A
 };
-struct Object_1409EA890
-{
-    char _unk0x00[0x4];
-    unsigned char an04[1];                  // 0x04
-    char _unk0x05[0x3];
-    char c08;                               // 0x08
-};
 struct Object_1409EAAD0
 {
     int n00;                                // 0x00
@@ -1561,11 +1553,6 @@ struct Object_1409EEE00
     unsigned short n06;                     // 0x06
     ROOM* p08;                              // 0x08
     ROOM* p10;                              // 0x10
-};
-struct Object_1409EEF60
-{
-    char _unk0x00[0x3C];
-    unsigned char an3C[1];                  // 0x3C
 };
 struct Object_1409EF020
 {
@@ -3038,14 +3025,14 @@ int sub_00000001409EA860(Object_1409EA860* pArg1)
 // 0x00000001409EA890
 int sub_00000001409EA890(unsigned char nArg1, int nArg2)
 {
-    Object_1409EA890* pLocal1 = (Object_1409EA890*)((void*)sub_00000001403A83B0(nArg1, nArg2));
+    D2MonStatsExTxt* pLocal1 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nArg1, nArg2));
     if (!pLocal1)
         return 1;
-    int nLocal2 = pLocal1->c08;
+    int nLocal2 = pLocal1->SizeX;
     if (nLocal2 < 0 || nLocal2 >= 4)
         return 1;
     int nLocal3 = g_0000000145CCF3B0[nLocal2];
-    if ((pLocal1->an04[1] & gdwBitMasks[0] || pLocal1->an04[1] & gdwBitMasks[2]) && !(pLocal1->an04[1] & gdwBitMasks[1]))
+    if ((pLocal1->flags4[1] & gdwBitMasks[0] || pLocal1->flags4[1] & gdwBitMasks[2]) && !(pLocal1->flags4[1] & gdwBitMasks[1]))
     {
         switch (nLocal3)
         {
@@ -4113,10 +4100,10 @@ static int sub_00000001409EEF60(UNIT* pArg1)
 {
     int nLocal1 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Path.cpp", 0x5AD);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_1409EEF60* pLocal3 = (Object_1409EEF60*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
-    if (pLocal3->an3C[1] & gdwBitMasks[6])
+    D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
+    if (pLocal3->pdwFlags[1] & gdwBitMasks[6])
         return 0x1804;
-    else if (pLocal3->an3C[0] & gdwBitMasks[3])
+    else if (pLocal3->pdwFlags[0] & gdwBitMasks[3])
         return 0x3401;
     else
         return 0x3C01;

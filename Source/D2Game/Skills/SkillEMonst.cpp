@@ -54,9 +54,7 @@ struct Object_1401B5340;
 struct Object_1409E8EF0;
 struct Object_140CC5260_1;
 struct Object_140E716F0;
-struct Object_140E71810_1;
 struct Object_140E71810_2;
-struct Object_140E71810_3;
 struct Object_140E71810_4;
 struct Object_140E72BF0;
 struct Object_140E74070;
@@ -116,12 +114,6 @@ struct Object_140E716F0
     char _unk0x107[0x69];
     int n170;                               // 0x170
 };
-struct Object_140E71810_1
-{
-    char _unk0x00[0x68];
-    unsigned short a68[148];
-    int a190[1];
-};
 struct Object_140E71810_2
 {
     int n00;                            // 0x00
@@ -138,14 +130,6 @@ struct Object_140E71810_2
     int n3C;                            // 0x3C
     int n40;                            // 0x40
     char _unk0x44[0x5C];
-};
-struct Object_140E71810_3
-{
-    char _unk0x00[0x5C];
-    int a5C[2];                         // 0x5C
-    char _unk0x64[0x5C];
-    unsigned char nC0;                  // 0xC0
-    unsigned char nC1;                  // 0xC1
 };
 struct Object_140E71810_4
 {
@@ -196,7 +180,6 @@ extern const NullOptStrc g_0000000145D70113;   // 0x0000000145D70113
 extern const D2OffsetTableStrc gtTowerOffsets;   // 0x0000000145D70490
 
 
-
 static void sub_0000000140E74190(D2GameStrc* ptGame, UNIT* hUnit);
 static void sub_0000000140E74210(D2GameStrc* ptGame, UNIT* hImp, UNIT* hTower, int nEvent, int nArg5, int nArg6);
 static void sub_0000000140E743D0(D2GameStrc* ptGame, UNIT* hImp, UNIT* hTower, int nEvent);
@@ -222,7 +205,7 @@ int sub_0000000140E712D0(D2UnitStrc* pArg1, int nArg2)
     {
         sub_0000000140912830((UNIT*)pArg1, 6, -nArg2, 0);
         D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal2);
-        if (StatsGetCurrentStat((UNIT*)pArg1, 6, 0) < ((int*)&pLocal3->dwParam)[4] << 8)
+        if (StatsGetCurrentStat((UNIT*)pArg1, 6, 0) < ((int*)&pLocal3->Param)[4] << 8)
             sub_0000000140E74C80((UNIT*)pArg1);
         return 1;
     }
@@ -300,7 +283,7 @@ int sub_0000000140E716F0(Object_140E716F0* pArg1, UNIT* pArg2, int nArg3, int nA
     if (!pLocal2)
         return 0;
     D2SkillStrc* pLocal3 = pLocal2;
-    int nLocal4 = sub_0000000140AE7590(pArg1->n106, pArg2, (unsigned int)(((int*)&pLocal1->dwCalc)[0]), nArg3, nArg4);
+    int nLocal4 = sub_0000000140AE7590(pArg1->n106, pArg2, (unsigned int)(((int*)&pLocal1->calc)[0]), nArg3, nArg4);
     nLocal4 = nLocal4 < 1 ? 1 : nLocal4;
     pLocal3->nParam1 = pArg1->n170 + nLocal4;
     if (!StatsGetState(pArg2, 12))
@@ -311,17 +294,17 @@ int sub_0000000140E716F0(Object_140E716F0* pArg1, UNIT* pArg2, int nArg3, int nA
 // 0x0000000140E71810
 int SKILLITEM_HandleItemEffectSkill(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4)
 {
-    Object_140E71810_1* pLocal1 = (Object_140E71810_1*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
+    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
     if (!pLocal1)
     {
         return 0;
     }
-    int nLocal2 = (short)pLocal1->a68[0];
+    int nLocal2 = (short)((unsigned short*)pLocal1->wSrvMissileEx)[0];
     if (nLocal2 <= 0 || nLocal2 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
     {
         return 0;
     }
-    Object_140E71810_3* pLocal3 = (Object_140E71810_3*)((D2MissilesTxt*)DataTables_GetMissileTxt(pArg1->gameVersion, nLocal2));
+    D2MissilesTxt* pLocal3 = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(pArg1->gameVersion, nLocal2));
     if (!pLocal3)
     {
         return 0;
@@ -356,13 +339,13 @@ int SKILLITEM_HandleItemEffectSkill(D2GameStrc* pArg1, void* pArg2, int nArg3, i
     tLocal10.n3C = nArg3;
     tLocal10.n40 = nArg4;
     tLocal10.n20 = nLocal2;
-    tLocal10.n38 = pLocal3->nC0 + pLocal3->nC1 * nArg4 / 8;
+    tLocal10.n38 = pLocal3->Vel + pLocal3->VelLev * nArg4 / 8;
     tLocal10.n2C = sub_00000001409F5770(pArg2);
     tLocal10.n30 = sub_00000001409F57A0(pArg2);
     void* pLocal12 = MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal10));
     if (pLocal12)
     {
-        int nLocal14 = pLocal3->a5C[1] + sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->a190[1], nArg3, nArg4);
+        int nLocal14 = pLocal3->Param[1] + sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, pLocal1->calc[1], nArg3, nArg4);
         PATH_SetNewDistance(UnitGetPath((UNIT*)pLocal12), *(unsigned char*)((char*)&nLocal14 + 0));
         MISSILE_SetTotalFrames((UNIT*)pLocal12, nLocal14);
         MISSILE_SetCurrentFrame((UNIT*)pLocal12, nLocal14);
@@ -394,15 +377,15 @@ int sub_0000000140E71C60(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (tDamage.wResultFlags & 1)
     {
         tDamage.dwHitFlags |= 2;
-        tDamage.dwHitFlags |= ptSkillsTxt->dwHitFlags;
-        if (ptSkillsTxt->dwHitClass)
-            tDamage.nHitClass = ptSkillsTxt->dwHitClass;
+        tDamage.dwHitFlags |= ptSkillsTxt->HitFlags;
+        if (ptSkillsTxt->HitClass)
+            tDamage.nHitClass = ptSkillsTxt->HitClass;
         sub_0000000140C23590(ptGame, hUnit, hTarget, nSkillId, nSkillLevel, (D2DamageStrc*)&tDamage);
-        int nPercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->dwCalc[0]), nSkillId, nSkillLevel);
+        int nPercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->calc[0]), nSkillId, nSkillLevel);
 #line 226 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillEMonst.cpp"
         tDamage.nPhysicalDamage += ((int(*)(int, int, int, const char*, int))sub_000000014040F460)(tDamage.nPhysicalDamage, nPercent, 100, __FILE__, __LINE__);
-        int nBonus1 = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->dwCalc[1]), nSkillId, nSkillLevel);
-        int nBonus2 = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->dwCalc[2]), nSkillId, nSkillLevel);
+        int nBonus1 = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->calc[1]), nSkillId, nSkillLevel);
+        int nBonus2 = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->calc[2]), nSkillId, nSkillLevel);
         tDamage.nLifeLeech += nBonus1;
         tDamage.nManaLeech += nBonus2;
         SUNITDMG_AllocCombat(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, 128);
@@ -435,7 +418,7 @@ int sub_0000000140E71F90(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         int nLocal5 = StatsGetCurrentStat(pLocal4, 6, 0);
         int nLocal6 = StatsGetCurrentMaxHP(pLocal4);
         int nLocal7 = pLocal3->nPhysicalDamage < StatsGetCurrentStat(pLocal2, 6, 0) ? pLocal3->nPhysicalDamage : StatsGetCurrentStat(pLocal2, 6, 0);
-        int nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->dwCalc)[0]), nArg3, nArg4);
+        int nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->calc)[0]), nArg3, nArg4);
         int nLocal9 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal7, nLocal8, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillEMonst.cpp", 282);
         nLocal5 += nLocal9;
         nLocal5 = (nLocal5 < 1 ? 1 : nLocal5) < nLocal6 ? nLocal5 < 1 ? 1 : nLocal5 : nLocal6;
@@ -460,11 +443,11 @@ int sub_0000000140E72220(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     tLocal3.n10 = 1;
     tLocal3.n14 = UnitGetType(pLocal2);
     tLocal3.n18 = UnitGetIdEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillEMonst.cpp", 320);
-    int nLocal4 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->dwCalc)[0]), nArg3, nArg4);
+    int nLocal4 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->calc)[0]), nArg3, nArg4);
     tLocal3.n1C = pArg1->nFrame + (nLocal4 < 1 ? 1 : nLocal4);
     sub_0000000140CC5260(pArg1, pArg2, &tLocal3);
-    if (pLocal1->wTargetOverlay > 0 && pLocal1->wTargetOverlay < DataTablesGetNumOverlays(pArg1->gameVersion))
-        UNITS_SetOverlay(pLocal2, (int)(pLocal1->wTargetOverlay), 0);
+    if (pLocal1->srvoverlay > 0 && pLocal1->srvoverlay < DataTablesGetNumOverlays(pArg1->gameVersion))
+        UNITS_SetOverlay(pLocal2, (int)(pLocal1->srvoverlay), 0);
     return 1;
 }
 
@@ -529,7 +512,7 @@ int sub_0000000140E726E0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     if (nLocal2 <= 0 || nLocal2 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 0;
     UNITS_SetUnitFlag40(pArg2, 1);
-    int nLocal3 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->dwCalc)[0]), nArg3, nArg4);
+    int nLocal3 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->calc)[0]), nArg3, nArg4);
     if (nLocal3 <= 0)
         return 0;
     sub_0000000140E74580(pArg1, pArg2, nLocal2, nLocal3, nArg3, nArg4);
@@ -560,7 +543,7 @@ int sub_0000000140E727F0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
             nLocal3 = 1;
         else
         {
-            int nLocal6 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->dwCalc)[0]), nArg3, nArg4);
+            int nLocal6 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->calc)[0]), nArg3, nArg4);
             nLocal3 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 100) < nLocal6 ? 1 : 0;
         }
     }
@@ -627,13 +610,13 @@ int SKILLS_SrvDo134_SiegeBeastStomp(D2GameStrc* ptGame, UNIT* hUnit, int nSkillI
     UNITS_SetUnitFlag40(hUnit, 1);
     D2DamageStrc tDamage = {};
     tDamage.dwHitFlags |= 1;
-    tDamage.wResultFlags |= ptSkillsTxt->wResultFlags;
-    tDamage.dwHitFlags |= ptSkillsTxt->dwHitFlags;
-    if (ptSkillsTxt->dwHitClass)
-        tDamage.nHitClass = ptSkillsTxt->dwHitClass;
+    tDamage.wResultFlags |= ptSkillsTxt->ResultFlags;
+    tDamage.dwHitFlags |= ptSkillsTxt->HitFlags;
+    if (ptSkillsTxt->HitClass)
+        tDamage.nHitClass = ptSkillsTxt->HitClass;
     D2GAME_RollPhysicalDamage(hUnit, (D2DamageStrc*)(&tDamage), nSkillId, nSkillLevel);
     D2GAME_RollElementalDamage(hUnit, (D2DamageStrc*)(&tDamage), nSkillId, nSkillLevel);
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->dwAuraRangeCalc), nSkillId, nSkillLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->aurarangecalc), nSkillId, nSkillLevel);
     sub_0000000140BF3B60(ptGame, hUnit, 0, 0, nRange, &tDamage, 0, g_0000000145D70113);
     return 1;
 }
@@ -681,8 +664,8 @@ int sub_0000000140E73000(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     sub_00000001409F45B0(hMonster, 1);
     sub_00000001409F4550(hMonster, 1);
     UNITS_StoreOwner((D2UnitStrc*)hMonster, hUnit);
-    if (ptSkillsTxt->nSumOverlay >= 0 && ptSkillsTxt->nSumOverlay < DataTablesGetNumOverlays(ptGame->gameVersion))
-        UNITS_SetOverlay(hMonster, (int)(ptSkillsTxt->nSumOverlay), 0);
+    if (ptSkillsTxt->sumoverlay >= 0 && ptSkillsTxt->sumoverlay < DataTablesGetNumOverlays(ptGame->gameVersion))
+        UNITS_SetOverlay(hMonster, (int)(ptSkillsTxt->sumoverlay), 0);
     return 1;
 }
 
@@ -703,7 +686,7 @@ int sub_0000000140E73210(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     UNIT* pLocal5 = (UNIT*)D2GAME_CreateMissile(pArg1, pArg2, nArg3, nArg4, GetUnitCastId(pArg2), nLocal2, 0, 0);
     if (!pLocal5)
         return 0;
-    int nLocal6 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->dwCalc)[0]), nArg3, nArg4);
+    int nLocal6 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->calc)[0]), nArg3, nArg4);
     if (nLocal6 > 0)
         sub_00000001409F9A70(pLocal5, nLocal6);
     int nLocal7 = MISSILE_GetTotalFrames(pLocal5);
@@ -740,7 +723,7 @@ int sub_0000000140E73440(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     sub_0000000140BF8050((Game*)ptGame, (UNIT*)((Object_1401B5340*)hUnit), (Unit*)hUnit, ptSkill->wAuraState, nSkillId, nSkillLevel);
     int nState = ptSkill->wAuraState;
     int nCastId = GetUnitCastId(hUnit);
-    sub_0000000140BF4AA0(ptGame, hUnit, nSkillId, nSkillLevel, nCastId, 1, nState, (const short*)ptSkill->awAuraEvent, (const short*)((int*)&ptSkill->awAuraEventFunc), 4);
+    sub_0000000140BF4AA0(ptGame, hUnit, nSkillId, nSkillLevel, nCastId, 1, nState, (const short*)ptSkill->auraevent, (const short*)((int*)&ptSkill->auraeventfunc), 4);
     return 1;
 }
 
@@ -761,10 +744,10 @@ int sub_0000000140E73680(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     int nLocal6 = nLocal3 - UnitGetGameY(pArg2);
     sub_00000001409DCC90(&nLocal5, &nLocal6);
     sub_00000001409DCD40(&nLocal5, &nLocal6);
-    int nLocal7 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->dwCalc)[0]), nArg3, nArg4);
+    int nLocal7 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->calc)[0]), nArg3, nArg4);
     nLocal4 -= nLocal5 * nLocal7 / 2;
     nLocal3 -= nLocal6 * nLocal7 / 2;
-    int nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->dwCalc)[1]), nArg3, nArg4);
+    int nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->calc)[1]), nArg3, nArg4);
     D2MissileStrc tLocal9;
     memset(&tLocal9, 0, sizeof(D2MissileStrc));
     tLocal9.nFlags = 32;
@@ -1017,7 +1000,7 @@ static void sub_0000000140E74720(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, in
     tLocal2.p08 = pArg3;
     tLocal2.n10 = nArg4;
     tLocal2.n14 = nArg5;
-    tLocal2.n18 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(pLocal1->dwAuraLenCalc), nArg4, nArg5);
+    tLocal2.n18 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(pLocal1->auralencalc), nArg4, nArg5);
     tLocal2.n1C = -1;
     tLocal2.n24 = pLocal1->wAuraTargetState;
     void* pLocal3 = SKILLS_ApplyStateEffect((D2CurseStrc*)(&tLocal2));
@@ -1060,7 +1043,7 @@ static void sub_0000000140E74850(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, in
         sub_0000000140914A40(pLocal10, 142);
         StatListSetStat(pArg1->gameVersion, pLocal10, 355, nLocal6, 0);
     }
-    int nLocal11 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(pLocal1->dwSumUModCalc), nArg4, nArg5);
+    int nLocal11 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(pLocal1->sumumod), nArg4, nArg5);
     if (nLocal11 > 0 && nLocal11 < DataTablesGetNumMonUniqueMods(pArg1->gameVersion))
         D2GAME_BOSSES_AssignUMod(pArg1, pArg3, nLocal11, 0);
 }
@@ -1079,8 +1062,8 @@ static void sub_0000000140E74B50(unsigned char nVersion, UNIT* hUnit, int nState
         {
             if (ptSkillsTxt->wSummon > 0 && ptSkillsTxt->wSummon < DataTablesGetMonsterCount(nVersion))
                 nMonster = ptSkillsTxt->wSummon;
-            if ((*(signed char*)&ptSkillsTxt->bSummonMode) >= 0 && (*(signed char*)&ptSkillsTxt->bSummonMode) < 16)
-                nMode = (*(signed char*)&ptSkillsTxt->bSummonMode);
+            if ((*(signed char*)&ptSkillsTxt->summode) >= 0 && (*(signed char*)&ptSkillsTxt->summode) < 16)
+                nMode = (*(signed char*)&ptSkillsTxt->summode);
         }
     }
     if (UnitIsDead(hUnit))

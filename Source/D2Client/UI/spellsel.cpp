@@ -28,7 +28,6 @@ struct Object_1404D1D80_6;
 struct Object_1404D2850;
 struct Object_1404D2940_3;
 struct Object_1404D2BA0_1;
-struct Object_1404D2DB0_1;
 struct Object_1404D3960;
 struct Object_1404D3A20;
 struct Object_1404D3B50;
@@ -134,11 +133,6 @@ struct Object_1404D1D80_6
 struct Object_1404D2940_3
 {
     long long _unk0x00[3];
-};
-struct Object_1404D2DB0_1
-{
-    char _unk0x00[0x2C];
-    char n2C;                           // 0x2C
 };
 struct Object_1404D3960
 {
@@ -707,11 +701,11 @@ void sub_00000001404D25F0()
     for (D2SkillStrc* pLocal2 = UNITS_GetStartSkill(pLocal1); pLocal2; pLocal2 = (D2SkillStrc*)SKILLS_GetNextSkill(pLocal2))
     {
         D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pLocal2);
-        if (((unsigned char*)&pLocal3->anFlags)[4] & gdwBitMasks[4] && sub_00000001409D7780(pLocal2) <= 0)
+        if (((unsigned char*)&pLocal3->flags)[4] & gdwBitMasks[4] && sub_00000001409D7780(pLocal2) <= 0)
         {
             for (int nLocal4 = 0; nLocal4 < 16; ++nLocal4)
             {
-                if (*(int*)sub_00000001404D2760(nLocal4) == pLocal3->n00)
+                if (*(int*)sub_00000001404D2760(nLocal4) == pLocal3->skill)
                     sub_00000001404D2300(nLocal4);
             }
         }
@@ -893,7 +887,7 @@ static void sub_00000001404D2DB0()
         int nLocal6 = ((Object_1404D1610*)g_0000000149D5FC70)[nLocal5].n00;
         if (nLocal6 != -1)
         {
-            int nLocal7 = ((Object_1404D2DB0_1*)SKILLS_GetSkillsTxtRecord(nLocal3, nLocal6))->n2C;
+            int nLocal7 = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal3, nLocal6))->charclass;
             if (nLocal7 != -1 && nLocal2 != nLocal7)
             {
                 sub_00000001405E7AE0((Object_1405E7AB0*)pLocal4, nLocal7);

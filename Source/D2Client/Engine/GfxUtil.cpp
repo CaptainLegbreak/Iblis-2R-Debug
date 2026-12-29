@@ -18,20 +18,11 @@ struct Object_1405F3310_1;
 struct Object_1405F3400;
 struct Object_1405F3460;
 struct Object_1405F3460_1;
-struct Object_1405F38F0;
 struct Object_1405F3F90_1;
 struct Object_1405F45D0_2;
 struct Object_1405F4C30;
 struct Object_1405F4E80_1;
 struct Object_1405F4E80_2;
-struct Object_1405F50C0_1;
-struct Object_1405F5360_1;
-struct Object_1405F5360_2;
-struct Object_1405F5360_3;
-struct Object_1405F5360_4;
-struct Object_1405F57C0_1;
-struct Object_1405F5810;
-struct Object_1405F5860;
 struct Object_1405F5A40_2;
 struct Object_1405F5A40_3;
 struct Object_1405F63E0_2;
@@ -92,11 +83,6 @@ struct Object_1405F3460_1
     char _unk0x00[0x20];
     Fn_1405F3460 p20;                       // 0x20
 };
-struct Object_1405F38F0
-{
-    char _unk0x00[0xE8];
-    unsigned char aE8[1];
-};
 struct Object_1405F3F90_1
 {
     char _unk0x00[0x9];
@@ -118,46 +104,6 @@ struct Object_1405F4E80_2
 {
     char _unk0x00[0x4];
     int n04;                            // 0x04
-};
-struct Object_1405F50C0_1
-{
-    char _unk0x00[0x44];
-    int n44;                                // 0x44
-};
-struct Object_1405F5360_1
-{
-    char _unk0x00[0x66];
-    char ac66[1];                           // 0x66
-};
-struct Object_1405F5360_2
-{
-    char _unk0x00[0x5E];
-    char ac5E[1];                           // 0x5E
-};
-struct Object_1405F5360_3
-{
-    char _unk0x00[0x3E];
-    char ac3E[1];                           // 0x3E
-};
-struct Object_1405F5360_4
-{
-    char _unk0x00[0x46];
-    char ac46[1];                           // 0x46
-};
-struct Object_1405F57C0_1
-{
-    char _unk0x00[0x32];
-    unsigned char n32;                  // 0x32
-};
-struct Object_1405F5810
-{
-    char _unk0x00[0xD8];
-    unsigned char nD8;                  // 0xD8
-};
-struct Object_1405F5860
-{
-    char _unk0x00[0xF4];
-    unsigned char anF4[1];                  // 0xF4
 };
 struct Object_1405F5A40_2
 {
@@ -377,7 +323,7 @@ int GFXUTIL_GetWeaponClassToken(UNIT* pArg1, unsigned char nArg2)
             D2ItemsTxt* pLocal6 = DataTables_GetItemsTxt(nLocal4, UnitGetClassEx(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 517));
             if (!pLocal6)
                 return 0x2074696C;
-            return pLocal6->dwAltCode != 0 ? pLocal6->dwAltCode : pLocal6->n80;
+            return pLocal6->alternategfx != 0 ? pLocal6->alternategfx : pLocal6->code;
         }
         else
         {
@@ -422,8 +368,8 @@ int GFXUTIL_UnitSupportsMode(void* pArg1, unsigned char nArg2)
         break;
     case 1:
     {
-        Object_1405F38F0* pLocal5 = (Object_1405F38F0*)((void*)sub_00000001403A83B0(nLocal4, nLocal2));
-        if (pLocal5 && pLocal5->aE8[nArg2 >> 3] & ((int*)gdwBitMasks)[nArg2 & 7])
+        D2MonStatsExTxt* pLocal5 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nLocal4, nLocal2));
+        if (pLocal5 && pLocal5->flagsE8[nArg2 >> 3] & ((int*)gdwBitMasks)[nArg2 & 7])
         {
             return 1;
         }
@@ -431,13 +377,13 @@ int GFXUTIL_UnitSupportsMode(void* pArg1, unsigned char nArg2)
     }
     case 2:
     {
-        Object_14039D3B0* pLocal6 = (Object_14039D3B0*)sub_0000000140A82780(nLocal4, nLocal2);
+        D2ObjectsTxt* pLocal6 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal4, nLocal2);
         pLocal6 || (_wassert(L"ptStats", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 593), 0);
         if (!pLocal6)
         {
             return 0;
         }
-        void* pLocal7 = &pLocal6->n111;
+        void* pLocal7 = &pLocal6->HD;
         if (((unsigned char*)pLocal7)[(unsigned int)nArg2] == 1)
         {
             return 1;
@@ -799,9 +745,9 @@ int GFXUTIL_GetCompTransparency(UNIT* pArg1, unsigned char nArg2, int* pArg3, in
     if (nArg4 != -1)
     {
         D2ItemsTxt* pLocal7 = DataTables_GetItemsTxt(UnitGetGameVersion((UNIT const*)pArg1), nArg4);
-        if (pLocal7 && pLocal7->n13C)
+        if (pLocal7 && pLocal7->transparent)
         {
-            *pArg3 = pLocal7->n13D;
+            *pArg3 = pLocal7->transtbl;
             return 1;
         }
     }
@@ -963,7 +909,7 @@ static void sub_00000001405F4FF0(UNIT* pArg1, Object_140494310* pArg2)
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3)
         return;
-    (*(void **)&pArg2->p30) = &pLocal3->n160;
+    (*(void **)&pArg2->p30) = &pLocal3->CelFile;
 }
 
 // 0x00000001405F50C0
@@ -971,17 +917,17 @@ int sub_00000001405F50C0(UNIT* pArg1, int nArg2, int nArg3)
 {
     Object_1405F3080* pLocal1 = nullptr;
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_1405F50C0_1* pLocal3;
+    D2MonStatsTxt* pLocal3;
     switch (nArg2)
     {
     case 0:
         pLocal1 = (Object_1405F3080*)sub_0000000140B09CA0(nLocal2, nArg3, 0);
         break;
     case 1:
-        pLocal3 = (Object_1405F50C0_1*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nArg3));
+        pLocal3 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nArg3));
         if (!pLocal3)
             return 0;
-        return pLocal3->n44;
+        return pLocal3->Code;
         break;
     case 2:
         pLocal1 = (Object_1405F3080*)sub_0000000140B09DE0(nLocal2, nArg3, 0);
@@ -1028,7 +974,7 @@ void sub_00000001405F5250(void* pArg1, void* pArg2, int nArg3, unsigned char* pA
         D2ItemsTxt* pLocal4 = DataTables_GetItemsTxt(nLocal3, nLocal2);
         if (!pLocal4)
             return;
-        unsigned char* pLocal5 = &pLocal4->n125;
+        unsigned char* pLocal5 = &pLocal4->rArm;
         unsigned char* pLocal6 = pArg4;
         for (int nLocal7 = 0; nLocal7 < 6; ++nLocal7)
         {
@@ -1053,17 +999,17 @@ static void sub_00000001405F5360(UNIT* pArg1, Object_140494310* pArg2)
         int nLocal4 = 0;
         if (nLocal4 == 0 && ITEMSDataTestFlagsDebug(pArg1, 16, 369, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp") && ItemGetQuality(pArg1) == 5)
         {
-            Object_1405F5360_1* pLocal5 = (Object_1405F5360_1*)((void*)sub_000000014040F000(nLocal1, ItemGetFileIndex(pArg1)));
-            if (pLocal5 && pLocal5->ac66[0])
+            D2SetItemsTxt* pLocal5 = (D2SetItemsTxt*)((void*)sub_000000014040F000(nLocal1, ItemGetFileIndex(pArg1)));
+            if (pLocal5 && pLocal5->invfile[0])
             {
                 pArg2->n08 |= 16;
-                pArg2->p30 = pLocal5->ac66;
+                pArg2->p30 = pLocal5->invfile;
                 nLocal4 = 1;
             }
-            if (nLocal4 == 0 && pLocal2->ac60[0])
+            if (nLocal4 == 0 && pLocal2->setinvfile[0])
             {
                 pArg2->n08 |= 16;
-                pArg2->p30 = pLocal2->ac60;
+                pArg2->p30 = pLocal2->setinvfile;
                 nLocal4 = 1;
             }
         }
@@ -1072,18 +1018,18 @@ static void sub_00000001405F5360(UNIT* pArg1, Object_140494310* pArg2)
             int nLocal6 = ItemGetFileIndex(pArg1);
             if (nLocal6 > 0)
             {
-                Object_1405F5360_2* pLocal7 = (Object_1405F5360_2*)((void*)sub_000000014040F100(nLocal1, nLocal6));
-                if (pLocal7 && pLocal7->ac5E[0])
+                D2UniqueItemsTxt* pLocal7 = (D2UniqueItemsTxt*)((void*)sub_000000014040F100(nLocal1, nLocal6));
+                if (pLocal7 && pLocal7->invfile[0])
                 {
                     pArg2->n08 |= 1;
-                    pArg2->p30 = pLocal7->ac5E;
+                    pArg2->p30 = pLocal7->invfile;
                     nLocal4 = 1;
                 }
             }
-            if (nLocal4 == 0 && pLocal2->ac40[0])
+            if (nLocal4 == 0 && pLocal2->uniqueinvfile[0])
             {
                 pArg2->n08 |= 1;
-                pArg2->p30 = pLocal2->ac40;
+                pArg2->p30 = pLocal2->uniqueinvfile;
                 nLocal4 = 1;
             }
         }
@@ -1093,26 +1039,26 @@ static void sub_00000001405F5360(UNIT* pArg1, Object_140494310* pArg2)
             nLocal4 = 1;
         }
         if (nLocal4 == 0)
-            pArg2->p30 = (char*)((unsigned char*)&pLocal2->ac20);
+            pArg2->p30 = (char*)((unsigned char*)&pLocal2->invfile);
     }
     else if (pArg2->n14 == 3)
     {
-        pArg2->p30 = (char*)((unsigned char*)&pLocal2->ac00);
+        pArg2->p30 = (char*)((unsigned char*)&pLocal2->flippyfile);
         if (ItemGetQuality(pArg1) == 7)
         {
             int nLocal8;
             if ((nLocal8 = ItemGetFileIndex(pArg1)) >= 0)
             {
-                Object_1405F5360_3* pLocal9 = (Object_1405F5360_3*)((void*)sub_000000014040F100(nLocal1, ItemGetFileIndex(pArg1)));
-                if (pLocal9 && pLocal9->ac3E[0])
-                    pArg2->p30 = pLocal9->ac3E;
+                D2UniqueItemsTxt* pLocal9 = (D2UniqueItemsTxt*)((void*)sub_000000014040F100(nLocal1, ItemGetFileIndex(pArg1)));
+                if (pLocal9 && pLocal9->flippyfile[0])
+                    pArg2->p30 = pLocal9->flippyfile;
             }
         }
         else if (ItemGetQuality(pArg1) == 5)
         {
-            Object_1405F5360_4* pLocal10 = (Object_1405F5360_4*)((void*)sub_000000014040F000(nLocal1, ItemGetFileIndex(pArg1)));
-            if (pLocal10 && pLocal10->ac46[0])
-                pArg2->p30 = pLocal10->ac46;
+            D2SetItemsTxt* pLocal10 = (D2SetItemsTxt*)((void*)sub_000000014040F000(nLocal1, ItemGetFileIndex(pArg1)));
+            if (pLocal10 && pLocal10->flippyfile[0])
+                pArg2->p30 = pLocal10->flippyfile;
         }
     }
     else
@@ -1124,23 +1070,23 @@ static void sub_00000001405F5360(UNIT* pArg1, Object_140494310* pArg2)
 // 0x00000001405F57C0
 static void sub_00000001405F57C0(unsigned char nArg1, Object_140494310* pArg2)
 {
-    Object_1405F57C0_1* pLocal1 = (Object_1405F57C0_1*)((void*)sub_00000001403A86A0(nArg1, pArg2->n18));
+    D2OverlayTxt* pLocal1 = (D2OverlayTxt*)((void*)sub_00000001403A86A0(nArg1, pArg2->n18));
     if (!pLocal1)
     {
         return;
     }
-    (*(void **)&pArg2->p30) = &pLocal1->n32;
+    (*(void **)&pArg2->p30) = &pLocal1->Filename;
 }
 
 // 0x00000001405F5810
 static int sub_00000001405F5810(unsigned char nArg1, int nArg2)
 {
-    Object_1405F5810* pLocal1 = (Object_1405F5810*)((void*)sub_00000001403A86A0(nArg1, nArg2));
+    D2OverlayTxt* pLocal1 = (D2OverlayTxt*)((void*)sub_00000001403A86A0(nArg1, nArg2));
     if (!pLocal1)
     {
         return 1;
     }
-    return pLocal1->nD8;
+    return pLocal1->NumDirections;
 }
 
 // 0x00000001405F5860
@@ -1152,7 +1098,7 @@ static int sub_00000001405F5860(UNIT* pArg1, int nArg2, int nArg3, int nArg4)
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     int nLocal2 = 1;
     D2MissilesTxt* pLocal3;
-    Object_1405F5860* pLocal4;
+    D2MonStatsExTxt* pLocal4;
     switch (nArg2)
     {
     case 0:
@@ -1162,9 +1108,9 @@ static int sub_00000001405F5860(UNIT* pArg1, int nArg2, int nArg3, int nArg4)
             nLocal2 = 16;
         break;
     case 1:
-        pLocal4 = (Object_1405F5860*)((void*)sub_00000001403A83B0(nLocal1, nArg3));
+        pLocal4 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nLocal1, nArg3));
         if (pLocal4)
-            nLocal2 = pLocal4->anF4[nArg4];
+            nLocal2 = ((unsigned char*)&pLocal4->dDT)[nArg4];
         if (nLocal2 == 8)
         {
             int* pLocal5 = (int*)sub_000000014053E400(nArg3);
@@ -1180,7 +1126,7 @@ static int sub_00000001405F5860(UNIT* pArg1, int nArg2, int nArg3, int nArg4)
     case 3:
         pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal1, nArg3));
         if (pLocal3)
-            nLocal2 = pLocal3->n1C4;
+            nLocal2 = pLocal3->NumDirections;
         break;
     case 6:
         nLocal2 = sub_00000001405F5810(nLocal1, nArg3);

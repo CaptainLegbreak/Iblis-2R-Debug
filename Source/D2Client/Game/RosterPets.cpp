@@ -7,10 +7,10 @@
 #include "bc/assert.h"
 #include "D2Client/GamePrivate.h"
 #include "D2Client/Types.h"
+#include "D2R/TableRows.h"
 
 
 struct D2ClientEntryStrc;
-struct D2PetTypeTxt;
 struct D2RosterPetStrc;
 struct IAllocator_415AEB00;
 struct Interface_140511A50;
@@ -28,11 +28,6 @@ typedef void (*Fn_140511FB0)(void*, void*);
 struct D2ClientEntryStrc
 {
     int nValues[3];                         // 0x00
-};
-struct D2PetTypeTxt
-{
-    int _unk0x00;
-    unsigned char an04[1];                  // 0x04
 };
 struct D2RosterPetStrc
 {
@@ -136,7 +131,7 @@ int ROSTERPETS_GetPetRelation(int nArg1)
         D2PetTypeTxt* pLocal4 = (D2PetTypeTxt*)((unsigned long long)sub_0000000140512730(nLocal3, nLocal2));
         if (!pLocal4)
             return 3;
-        if (!(pLocal4->an04[0] & gdwBitMasks[4]))
+        if (!(pLocal4->flags[0] & gdwBitMasks[4]))
             return 3;
         int nLocal5 = UnitGetIdEx(UnitGetControl(UnitGetControlIndex()), (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\RosterPets.cpp"), 278);
         if (pLocal1->dwOwnerId == nLocal5)
@@ -184,9 +179,9 @@ int RosterPetsCountOfType(UNIT* pArg1, int nArg2, unsigned char nArg3)
     int nLocal2 = UnitGetIdEx(pArg1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\RosterPets.cpp"), 342);
     int nLocal3 = 0;
     int nLocal4 = 0;
-    Object_140510FF0* pLocal5 = (Object_140510FF0*)((unsigned long long)sub_0000000140512730(UnitGetGameVersion((UNIT const*)pArg1), nArg2));
+    D2PetTypeTxt* pLocal5 = (D2PetTypeTxt*)((unsigned long long)sub_0000000140512730(UnitGetGameVersion((UNIT const*)pArg1), nArg2));
     if (pLocal5)
-        nLocal4 = pLocal5->n08;
+        nLocal4 = pLocal5->pool;
     while (pLocal1)
     {
         if (pLocal1->n0C == nLocal2)
@@ -197,8 +192,8 @@ int RosterPetsCountOfType(UNIT* pArg1, int nArg2, unsigned char nArg3)
             {
                 int nLocal6 = pLocal1->n04;
                 unsigned char nLocal7 = UnitGetGameVersion((UNIT const*)pArg1);
-                Object_140510FF0* pLocal8 = (Object_140510FF0*)((unsigned long long)sub_0000000140512730(nLocal7, nLocal6));
-                if (pLocal8 && pLocal8->n08 == nLocal4)
+                D2PetTypeTxt* pLocal8 = (D2PetTypeTxt*)((unsigned long long)sub_0000000140512730(nLocal7, nLocal6));
+                if (pLocal8 && pLocal8->pool == nLocal4)
                     ++nLocal3;
             }
         }
@@ -424,9 +419,9 @@ void sub_00000001405117D0(UNIT* pArg1, Fn_1405117D0 pArg2, void* pArg3, int nArg
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     int nLocal2 = 0;
-    Object_140510FF0* pLocal3 = (Object_140510FF0*)((unsigned long long)sub_0000000140512730(nLocal1, nArg4));
+    D2PetTypeTxt* pLocal3 = (D2PetTypeTxt*)((unsigned long long)sub_0000000140512730(nLocal1, nArg4));
     if (pLocal3)
-        nLocal2 = pLocal3->n08;
+        nLocal2 = pLocal3->pool;
     Object_140511120* pLocal4 = (*(Object_140511120**)&g_0000000149D809E8);
     int nLocal5 = UnitGetIdEx(pArg1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\RosterPets.cpp"), 703);
     while (pLocal4)
@@ -439,8 +434,8 @@ void sub_00000001405117D0(UNIT* pArg1, Fn_1405117D0 pArg2, void* pArg3, int nArg
                 nLocal7 = 1;
             else if (nArg5 && nLocal2 != 0)
             {
-                Object_140510FF0* pLocal8 = (Object_140510FF0*)((unsigned long long)sub_0000000140512730(nLocal1, pLocal4->n04));
-                if (pLocal8 && pLocal8->n08 == nLocal2)
+                D2PetTypeTxt* pLocal8 = (D2PetTypeTxt*)((unsigned long long)sub_0000000140512730(nLocal1, pLocal4->n04));
+                if (pLocal8 && pLocal8->pool == nLocal2)
                     nLocal7 = 1;
             }
             if (nLocal7)
@@ -466,13 +461,13 @@ unsigned char sub_0000000140511940(UNIT* pArg1, int nArg2, int nArg3, unsigned c
     {
         if (nArg4)
         {
-            Object_140510FF0* pLocal2 = (Object_140510FF0*)((void*)sub_0000000140512730(UnitGetGameVersion((UNIT const*)pArg1), nArg3));
-            if (pLocal2 && pLocal2->n08 != 0)
+            D2PetTypeTxt* pLocal2 = (D2PetTypeTxt*)((void*)sub_0000000140512730(UnitGetGameVersion((UNIT const*)pArg1), nArg3));
+            if (pLocal2 && pLocal2->pool != 0)
             {
                 int nLocal3 = pLocal1->nType;
                 unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
-                Object_140510FF0* pLocal5 = (Object_140510FF0*)((void*)sub_0000000140512730(nLocal4, nLocal3));
-                if (pLocal5 && pLocal5->n08 == pLocal2->n08)
+                D2PetTypeTxt* pLocal5 = (D2PetTypeTxt*)((void*)sub_0000000140512730(nLocal4, nLocal3));
+                if (pLocal5 && pLocal5->pool == pLocal2->pool)
                     return 1;
             }
         }

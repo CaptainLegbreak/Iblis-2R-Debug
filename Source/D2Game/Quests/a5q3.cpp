@@ -1596,8 +1596,8 @@ void sub_0000000140E1D9D0(Object_140E1D9D0* pArg1, unsigned char nArg2)
             int nLocal7 = UnitGetClassEx(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q3.cpp", 797);
             unsigned char nLocal8 = pArg1->p08->gameVersion;
             D2ItemsTxt* pLocal9 = DataTables_GetItemsTxt(nLocal8, nLocal7);
-            if (pLocal9 && pLocal9->n134 > 0)
-                tLocal6.n04 = pLocal9->n134;
+            if (pLocal9 && pLocal9->dropsound > 0)
+                tLocal6.n04 = pLocal9->dropsound;
             SCMD_SendPacket0x5D(UnitGetClient(pLocal1), &tLocal6);
         }
     }

@@ -14,7 +14,6 @@
 
 struct D2HirelingDataStrc;
 struct D2HirelingStrc;
-struct D2MercStatsTxt;
 struct D2PetInfoStrc;
 struct D2UnitStrc;
 struct MonsterData;
@@ -52,39 +51,6 @@ struct D2HirelingStrc
     unsigned short wName;                   // 0x00
     int nSeed;                              // 0x04
 };
-struct D2MercStatsTxt
-{
-    char _unk0x00[0x1C];
-    int nLevel;                             // 0x1C
-    int nExperience;                        // 0x20
-    int nLife;                              // 0x24
-    int nLifePerLevel;                      // 0x28
-    int nDefense;                           // 0x2C
-    int nDefensePerLevel;                   // 0x30
-    int nStrength;                          // 0x34
-    int nStrengthPerLevel;                  // 0x38
-    int nDexterity;                         // 0x3C
-    int nDexterityPerLevel;                 // 0x40
-    int nAttackRating;                      // 0x44
-    int nAttackRatingPerLevel;              // 0x48
-    int nMinDamage;                         // 0x4C
-    int nMaxDamage;                         // 0x50
-    int nDamagePerLevel;                    // 0x54
-    int nResistFire;                        // 0x58
-    int nResistFirePerLevel;                // 0x5C
-    int nResistCold;                        // 0x60
-    int nResistColdPerLevel;                // 0x64
-    int nResistLightning;                   // 0x68
-    int nResistLightningPerLevel;           // 0x6C
-    int nResistPoison;                      // 0x70
-    int nResistPoisonPerLevel;              // 0x74
-    char _unk0x78[0x18];
-    int nSkill[6];                          // 0x90
-    char _unk0xA8[0x30];
-    char bSkillMode[6];                     // 0xD8
-    char nSkillLevel[6];                    // 0xDE
-    char nSkillLevelPerLevel[6];            // 0xE4
-};
 struct D2PetInfoStrc
 {
     int nSeed;                              // 0x00
@@ -113,8 +79,6 @@ struct Object_140E08080
     int n40;                            // 0x40
     int n44;                            // 0x44
 };
-
-
 
 
 static int sub_0000000140E08230(UNIT* hMonster);
@@ -216,54 +180,54 @@ void MONSTERAI_UpdateMercStatsAndSkills(D2GameStrc* ptGame, UNIT* hPlayer, UNIT*
     STATLIST_SetUnitStat(hUnit, 12, nLevel, 0);
 #line 284 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterAI.cpp"
     D2PetInfoStrc* ptPetInfo = (D2PetInfoStrc*)PLAYERPETS_GetPetInfoFromPetGUID(hPlayer, UnitGetIdEx(hUnit, __FILE__, __LINE__));
-    D2MercStatsTxt* ptMercStats = (D2MercStatsTxt*)sub_0000000140A8CB10(ptGame->gameVersion, (D2DataSet)ptGame->gameVersion != D2DataSet::Classic, ptPetInfo->nId, nLevel);
+    D2HirelingTxt* ptMercStats = (D2HirelingTxt*)sub_0000000140A8CB10(ptGame->gameVersion, (D2DataSet)ptGame->gameVersion != D2DataSet::Classic, ptPetInfo->nId, nLevel);
     if (!ptMercStats)
         return;
-    int nLevels = nLevel - ptMercStats->nLevel;
+    int nLevels = nLevel - ptMercStats->level;
     int nValue;
     if (nLevel >= DATATBLS_GetMaxLevel(ptGame->gameVersion, 0) - 1)
         nValue = 0;
     else
     {
         int nNextLevel = nLevel + 1;
-        nValue = sub_0000000140B007E0(nNextLevel, ptMercStats->nExperience);
+        nValue = sub_0000000140B007E0(nNextLevel, ptMercStats->expLvl);
     }
     STATLIST_SetUnitStat(hUnit, 30, nValue, 0);
-    int nExperience = sub_0000000140B007E0(nLevel, ptMercStats->nExperience);
+    int nExperience = sub_0000000140B007E0(nLevel, ptMercStats->expLvl);
     if (StatsGetCurrentStat(hUnit, 13, 0) < nExperience)
         STATLIST_SetUnitStat(hUnit, 13, nExperience, 0);
-    nValue = nLevels * ptMercStats->nStrengthPerLevel / 8 + ptMercStats->nStrength;
+    nValue = nLevels * ptMercStats->strLvl / 8 + ptMercStats->str;
     nValue = D2_ATLEAST(nValue, 10);
     STATLIST_SetUnitStat(hUnit, 0, nValue, 0);
-    nValue = nLevels * ptMercStats->nDexterityPerLevel / 8 + ptMercStats->nDexterity;
+    nValue = nLevels * ptMercStats->dexLvl / 8 + ptMercStats->dex;
     nValue = D2_ATLEAST(nValue, 10);
     STATLIST_SetUnitStat(hUnit, 2, nValue, 0);
-    nValue = (ptMercStats->nLife << 8) + nLevels * (ptMercStats->nLifePerLevel << 8);
+    nValue = (ptMercStats->hp << 8) + nLevels * (ptMercStats->hpLvl << 8);
     nValue = D2_ATLEAST(nValue, 0x2800);
     STATLIST_SetUnitStat(hUnit, 7, nValue, 0);
     STATLIST_SetUnitStat(hUnit, 6, nValue, 0);
-    nValue = nLevels * ptMercStats->nDefensePerLevel + ptMercStats->nDefense;
+    nValue = nLevels * ptMercStats->defLvl + ptMercStats->defense;
     nValue = D2_ATLEAST(nValue, 0);
     STATLIST_SetUnitStat(hUnit, 31, nValue, 0);
-    nValue = nLevels * ptMercStats->nDamagePerLevel / 8 + ptMercStats->nMinDamage;
+    nValue = nLevels * ptMercStats->dmgLvl / 8 + ptMercStats->dmgMin;
     nValue = D2_ATLEAST(nValue, 0);
     STATLIST_SetUnitStat(hUnit, 185, nValue, 0);
-    nValue = nLevels * ptMercStats->nDamagePerLevel / 8 + ptMercStats->nMaxDamage;
+    nValue = nLevels * ptMercStats->dmgLvl / 8 + ptMercStats->dmgMax;
     nValue = D2_ATLEAST(nValue, 1);
     STATLIST_SetUnitStat(hUnit, 186, nValue, 0);
-    nValue = nLevels * ptMercStats->nAttackRatingPerLevel + ptMercStats->nAttackRating;
+    nValue = nLevels * ptMercStats->arLvl + ptMercStats->ar;
     nValue = D2_ATLEAST(nValue, 0);
     STATLIST_SetUnitStat(hUnit, 19, nValue, 0);
-    nValue = nLevels * ptMercStats->nResistFirePerLevel / 4 + ptMercStats->nResistFire;
+    nValue = nLevels * ptMercStats->ResistFireLvl / 4 + ptMercStats->ResistFire;
     nValue = D2_ATLEAST(nValue, 0);
     STATLIST_SetUnitStat(hUnit, 39, nValue, 0);
-    nValue = nLevels * ptMercStats->nResistColdPerLevel / 4 + ptMercStats->nResistCold;
+    nValue = nLevels * ptMercStats->ResistColdLvl / 4 + ptMercStats->ResistCold;
     nValue = D2_ATLEAST(nValue, 0);
     STATLIST_SetUnitStat(hUnit, 43, nValue, 0);
-    nValue = nLevels * ptMercStats->nResistLightningPerLevel / 4 + ptMercStats->nResistLightning;
+    nValue = nLevels * ptMercStats->ResistLightningLvl / 4 + ptMercStats->ResistLightning;
     nValue = D2_ATLEAST(nValue, 0);
     STATLIST_SetUnitStat(hUnit, 41, nValue, 0);
-    nValue = nLevels * ptMercStats->nResistPoisonPerLevel / 4 + ptMercStats->nResistPoison;
+    nValue = nLevels * ptMercStats->ResistPoisonLvl / 4 + ptMercStats->ResistPoison;
     nValue = D2_ATLEAST(nValue, 0);
     STATLIST_SetUnitStat(hUnit, 45, nValue, 0);
     nValue = STATLIST_GetUnitBaseStat(hUnit, 7, 0) / 2000;
@@ -283,9 +247,9 @@ void MONSTERAI_UpdateMercStatsAndSkills(D2GameStrc* ptGame, UNIT* hPlayer, UNIT*
             break;
         int nSkillId = ptMercStats->nSkill[i];
         const D2SkillsTxt* ptSkill = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
-        if (ptSkill && nLevel >= ptSkill->nAiRating)
+        if (ptSkill && nLevel >= ptSkill->reqlevel)
         {
-            int nSkillLevel = ptMercStats->nSkillLevel[i] + (ptMercStats->nSkillLevelPerLevel[i] * nLevels >> 5);
+            int nSkillLevel = ((char*)ptMercStats->level_)[i] + (((char*)ptMercStats->lvlperlvl)[i] * nLevels >> 5);
             nSkillLevel = D2_MAX(nSkillLevel, 0);
             if (nSkillLevel > 0)
                 sub_0000000140BF28F0(hUnit, nSkillId, nSkillLevel, 0);

@@ -11,10 +11,8 @@
 
 struct Object_140A8D820_1;
 struct Object_143FBE470;
-struct Object_143FBE470_5;
 struct Object_143FBE470_6;
 struct Object_143FBE830;
-struct Object_143FBE830_5;
 struct Object_143FBE830_6;
 struct Object_143FBEED0;
 struct Object_143FBEED0_1;
@@ -26,13 +24,6 @@ struct Object_143FBE470
     Object_143FBE470() = default; Object_143FBE470(int);
     int _unk0x00, _unk0x04, _unk0x08;
 };
-struct Object_143FBE470_5
-{
-    char _unk0x00[0x87];
-    unsigned char n87;                  // 0x87
-    char _unk0x88[0x74];
-    unsigned short aFC[1];
-};
 struct Object_143FBE470_6
 {
     long long _unk0x00[1];
@@ -41,13 +32,6 @@ struct Object_143FBE830
 {
     Object_143FBE830() = default; Object_143FBE830(int);
     int _unk0x00, _unk0x04, _unk0x08;
-};
-struct Object_143FBE830_5
-{
-    char _unk0x00[0x87];
-    unsigned char n87;                  // 0x87
-    char _unk0x88[0x74];
-    unsigned short aFC[1];
 };
 struct Object_143FBE830_6
 {
@@ -94,10 +78,10 @@ int sub_0000000143FBE470(int nArg1)
     BC_ASSERT_TEXT(nLocal8 < 3, "difficultyLevel < (3)");
     unsigned char nLocal9 = UnitGetGameVersion((UNIT const*)pLocal2);
     short nLocal10 = (short)sub_0000000140488EC0(nLocal1);
-    Object_143FBE470_5* ptStats = (Object_143FBE470_5*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal9, nLocal10));
+    D2MonStatsTxt* ptStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal9, nLocal10));
 #line 206 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\char.cpp"
     BC_ASSERT(ptStats);
-    int nLocal12 = (short)ptStats->aFC[nLocal8];
+    int nLocal12 = (short)((unsigned short*)ptStats->Level)[nLocal8];
     void* pLocal13 = UnitGetRoom((UNIT*)pLocal2);
     if (pLocal13)
     {
@@ -113,7 +97,7 @@ int sub_0000000143FBE470(int nArg1)
     Object_1404078F0_5 tLocal16 = {};
     DATATBLS_CalculateMonsterStatsByLevel(nLocal9, nLocal10, sub_000000014036B170(), nLocal8, nLocal12, 2, (Object_140A8D820_1*)(&tLocal16), 0);
     int nLocal17 = tLocal16.n08;
-    if (ptStats->n87 != 1 && (*(E8*)&pLocal7->n01) == (E8)1 && pLocal7->n00)
+    if (ptStats->Align != 1 && (*(E8*)&pLocal7->n01) == (E8)1 && pLocal7->n00)
     {
         nLocal17 = nLocal17 * 10 / 12;
     }
@@ -159,12 +143,12 @@ int sub_0000000143FBE830()
     BC_ASSERT_TEXT(nLocal9 < 3, "nDifficultyLevel < (3)");
     unsigned char nLocal10 = UnitGetGameVersion((UNIT const*)pLocal2);
     short nLocal11 = (short)sub_0000000140488EF0(nLocal1);
-    Object_143FBE830_5* pLocal12 = (Object_143FBE830_5*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal10, nLocal11));
+    D2MonStatsTxt* pLocal12 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal10, nLocal11));
     if (!pLocal12)
     {
         return 0;
     }
-    int nLocal13 = (short)pLocal12->aFC[nLocal9];
+    int nLocal13 = (short)((unsigned short*)pLocal12->Level)[nLocal9];
     void* pLocal14 = UnitGetRoom((UNIT*)pLocal2);
     if (pLocal14)
     {
@@ -194,7 +178,7 @@ int sub_0000000143FBE830()
         DATATBLS_CalculateMonsterStatsByLevel(nLocal10, nLocal11, sub_000000014036B170(), nLocal9, nLocal13, 32, (Object_140A8D820_1*)(&tLocal17), 0);
         nLocal18 = tLocal17.n0C;
     }
-    if (pLocal12->n87 != 1 && (*(E8*)&pLocal8->n01) == (E8)1 && pLocal8->n00)
+    if (pLocal12->Align != 1 && (*(E8*)&pLocal8->n01) == (E8)1 && pLocal8->n00)
     {
         nLocal18 = nLocal18 * 10 / 15;
     }
@@ -246,9 +230,9 @@ int sub_0000000143FBECA0(int nArg1, void* pArg2)
     BC_ASSERT(statsTable);
     if (nLocal5)
     {
-        return sub_0000000141611170(pArg2, (void*)128, StrGetStringById(0x2779), nLocal5, sub_00000001404D02D0(StrGetStringById(statsTable->wNameStr)), nArg1);
+        return sub_0000000141611170(pArg2, (void*)128, StrGetStringById(0x2779), nLocal5, sub_00000001404D02D0(StrGetStringById(statsTable->NameStr)), nArg1);
     }
-    return sub_0000000141610DE0(pArg2, (void*)128, StrGetStringById(0x2778), sub_00000001404D02D0(StrGetStringById(statsTable->wNameStr)), nArg1);
+    return sub_0000000141610DE0(pArg2, (void*)128, StrGetStringById(0x2778), sub_00000001404D02D0(StrGetStringById(statsTable->NameStr)), nArg1);
 }
 
 // 0x0000000143FBEED0
@@ -308,9 +292,9 @@ static int sub_0000000143FBF0A0(UNIT* pArg1, int nArg2)
     {
         int nLocal1 = UnitGetClassEx(pArg1, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\char.cpp"), 161);
         unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-        Object_1404A0D10* pLocal3 = (Object_1404A0D10*)((void*)sub_000000014038E4C0(nLocal2, nLocal1));
+        D2CharStatsTxt* pLocal3 = (D2CharStatsTxt*)((void*)sub_000000014038E4C0(nLocal2, nLocal1));
         if (pLocal3)
-            nArg2 += pLocal3->n38;
+            nArg2 += pLocal3->ToHitFactor;
     }
     return nArg2;
 }

@@ -26,7 +26,6 @@ struct Class_140A6A550;
 struct D2DynamicPathStrc;
 struct D2FoundPlaceStrc;
 struct D2HirelingDataStrc;
-struct D2HirelingTxt;
 struct D2InventoryStrc;
 struct D2NpcMenuRowStrc;
 struct D2NpcMenuTable;
@@ -171,11 +170,6 @@ struct D2FoundPlaceStrc
 {
     ~D2FoundPlaceStrc();   // 0x00000001404C8680
     void* _unk0x00[1];
-};
-struct D2HirelingTxt
-{
-    char _unk0x00[0xC];
-    int dwAct;                              // 0x0C
 };
 struct D2NpcMenuRowStrc
 {
@@ -2384,8 +2378,8 @@ static unsigned char sub_00000001404BBCA0(unsigned char nArg1)
 static bool sub_00000001404BBD90(unsigned char nArg1)
 {
     Object_1404BBD90* pLocal1 = (Object_1404BBD90*)sub_0000000140A8D100(nArg1, (short)g_0000000149D5F8C4);
-    Object_140371BB0* pLocal2 = pLocal1 && pLocal1->n0C != 0 ? (Object_140371BB0*)DATATBLS_GetLevelsTxtRecord(nArg1, pLocal1->n0C) : nullptr;
-    if (pLocal2 && sub_00000001419FC520(pLocal2->n0D + 1))
+    D2LevelsTxt* pLocal2 = pLocal1 && pLocal1->n0C != 0 ? (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(nArg1, pLocal1->n0C) : nullptr;
+    if (pLocal2 && sub_00000001419FC520(pLocal2->Act + 1))
     {
         sub_00000001404BB820(nArg1);
         MSG_SendTwoDwords(55, g_0000000149D5F8BC, pLocal1->n0C);
@@ -3646,7 +3640,7 @@ static void NPCMENU_HireMercWait(unsigned char nArg1)
         return;
     }
     Object_143F8E460 tLocal8;
-    if (!sub_0000000140B000E0(nLocal3, (UNIT*)pLocal4, pLocal2->n04, pLocal6->dwAct - 1, nLocal5, (D2HirelingDataStrc*)(&tLocal8)))
+    if (!sub_0000000140B000E0(nLocal3, (UNIT*)pLocal4, pLocal2->n04, pLocal6->act - 1, nLocal5, (D2HirelingDataStrc*)(&tLocal8)))
     {
         return;
     }
@@ -4160,7 +4154,7 @@ static void NPCMENU_SendTradeRequest(unsigned char nArg1, unsigned char nArg2, u
         int nSlot33;
         int nX33;
         int nY33;
-        if (nArg3 && pLocal32 && pLocal32->bBuyStack && !g_0000000149D5F968 && sub_0000000140A72B50(nArg1, (unsigned char)sub_000000014036AEC0(), (short)g_0000000149D5F8C4, (UNIT*)pLocal26))
+        if (nArg3 && pLocal32 && pLocal32->multibuy && !g_0000000149D5F968 && sub_0000000140A72B50(nArg1, (unsigned char)sub_000000014036AEC0(), (short)g_0000000149D5F8C4, (UNIT*)pLocal26))
         {
             nLocal31 |= 2;
         }

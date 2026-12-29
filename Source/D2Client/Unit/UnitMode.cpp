@@ -646,7 +646,7 @@ void UNITMODE_InteractWithUnit(unsigned short nArg1, int nArg2)
     {
     case 2:
     {
-        if (((Object_14039D3B0*)sub_0000000140A82780(nLocal4, UnitGetClassEx((UNIT*)pLocal2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp", 589)))->n15E == 46 && !sub_00000001419FC520(4))
+        if (((D2ObjectsTxt*)sub_0000000140A82780(nLocal4, UnitGetClassEx((UNIT*)pLocal2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp", 589)))->OperateFn == 46 && !sub_00000001419FC520(4))
         {
             UNITSND_PlayPlayerSpeech(pLocal1, 20);
             return;
@@ -1124,7 +1124,7 @@ static int UNITMODE_IsTargetInRange(UNIT* pArg1, UNIT* pArg2, int nArg3)
     if (pLocal1)
     {
         D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pLocal1);
-        if (pLocal2 && pLocal2->wSrvDoFunc == 19)
+        if (pLocal2 && pLocal2->srvdofunc == 19)
         {
             int nLocal3;
             int nLocal4;
@@ -1233,7 +1233,7 @@ static int sub_000000014049DA00(UNIT* pArg1, UNIT* pArg2, int nArg3, int nArg4, 
             SELECT_RefreshHoverUnit(nLocal2, nullptr);
             return 0;
         }
-        if (!(((unsigned char*)&pLocal5->anFlags)[3] & gdwBitMasks[0]))
+        if (!(((unsigned char*)&pLocal5->flags)[3] & gdwBitMasks[0]))
         {
             SELECT_RefreshHoverUnit(nLocal2, nullptr);
             return 0;

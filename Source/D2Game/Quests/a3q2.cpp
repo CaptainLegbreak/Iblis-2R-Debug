@@ -107,7 +107,6 @@ struct Object_140F43930
 };
 
 
-
 void QUESTS_UnitIterate(D2QuestDataStrc* pArg1, int nArg2, UNIT* pArg3, int (*pfnIterate)(D2GameStrc*, UNIT*, void*), bool bArg5);   // 0x0000000140DA0340
 
 void sub_0000000140F36270(Object_140F36270* pArg1, Object_140F36270_1* pArg2);
@@ -155,7 +154,7 @@ void ACT3Q2_OpenObject(D2QuestDataStrc* pQuest, void* pArgs)
             pState->nMode = 2;
 #line 981 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q2.cpp"
             D2ObjectsTxt* ptObjectsTxt = (D2ObjectsTxt*)sub_0000000140A82780(pQuest->pGame->gameVersion, UnitGetClassEx(hObject, __FILE__, __LINE__));
-            EVENT_SetEvent(pQuest->pGame, hObject, 1, pQuest->pGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+            EVENT_SetEvent(pQuest->pGame, hObject, 1, pQuest->pGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
         }
     }
 }

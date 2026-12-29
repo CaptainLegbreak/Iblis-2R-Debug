@@ -810,11 +810,11 @@ void sub_0000000143F790A0(CharacterStatsPanel* pThis, void* pArg2)
     sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal3)), ROSTER_GetUnitName((UNIT*)pArg2));
     sub_00000001415D8460((Object_140533780*)pLocal2, &tLocal3);
     int nLocal4 = STATLIST_GetUnitBaseStat((UNIT*)pArg2, 12, 0);
-    Object_1404A0D10* pLocal5 = (Object_1404A0D10*)((void*)sub_000000014038E4C0(nLocal1, UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\CharacterStatsPanel.cpp", 279)));
+    D2CharStatsTxt* pLocal5 = (D2CharStatsTxt*)((void*)sub_000000014038E4C0(nLocal1, UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\CharacterStatsPanel.cpp", 279)));
     void* pLocal6 = sub_00000001406994F0(pThis, (void*)"FullClassInfo");
     if (pLocal6)
     {
-        void* pLocal7 = StrGetStringByKey(blz::string_view((const char*)(&pLocal5->n20)));
+        void* pLocal7 = StrGetStringByKey(blz::string_view((const char*)(&pLocal5->class_)));
         void* pLocal8 = StrGetStringByKey(blz::string_view("LevelAndClassDescription"));
         Object_143F790A0_2 tLocal9;
         sub_0000000140F7B5A0(&tLocal9, pLocal8, nLocal4, pLocal7);
@@ -832,7 +832,7 @@ void sub_0000000143F790A0(CharacterStatsPanel* pThis, void* pArg2)
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal13));
     void* pLocal15 = sub_00000001406994F0(pThis, (void*)"ClassInfo");
     D2StringViewStrc tLocal16;
-    sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal16)), StrGetStringByKey(blz::string_view((const char*)(&pLocal5->n20))));
+    sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal16)), StrGetStringByKey(blz::string_view((const char*)(&pLocal5->class_))));
     sub_00000001415D8460((Object_140533780*)pLocal15, &tLocal16);
 }
 
@@ -906,15 +906,15 @@ void FreeBuffer(Buffer_in7C5B0 &);   // 0x0000000140335510
 void sub_0000000143F79310(Object_143F79310_5* pArg1, void* pArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg2);
-    Object_140405290* pLocal2 = (Object_140405290*)DATATBLS_GetDifficultyLevelsTxtRecord(nLocal1, sub_000000014036AEC0());
+    D2DifficultyLevelsTxt* pLocal2 = (D2DifficultyLevelsTxt*)DATATBLS_GetDifficultyLevelsTxtRecord(nLocal1, sub_000000014036AEC0());
     int nLocal3 = 0;
     if (!sub_000000014036B040())
     {
-        nLocal3 = pLocal2->n00;
+        nLocal3 = pLocal2->ResistPenalty;
     }
     else
     {
-        nLocal3 = pLocal2->n04;
+        nLocal3 = pLocal2->ResistPenaltyNonExpansion;
     }
     D2Array_143F7E610 aLocal5 = { 37, 39, 43, 41, 45 };
     unsigned int nLocal4 = 0;
@@ -2093,7 +2093,7 @@ void* sub_0000000143F7C6D0(CharacterStatsPanel* pThis, void* pArg2, UNIT* pArg3,
     BC_ASSERT(monsterStats);
     Object_143F7C6D0_1 tLocal7 = { "" };
     int nLocal8 = nLocal1;
-    void* pLocal9 = sub_00000001404D02D0(StrGetStringById((*(short*)&monsterStats->wNameStr)));
+    void* pLocal9 = sub_00000001404D02D0(StrGetStringById((*(short*)&monsterStats->NameStr)));
     void* pLocal12 = StrGetStringByKey(blz::string_view("charmonsterX"));
     Object_143F7C6D0_3 tLocal13;
     sub_0000000140381040(&tLocal13, pLocal12, pLocal9, nLocal8);

@@ -72,7 +72,6 @@ struct Object_14051E4A0_1;
 struct Object_14051E700;
 struct Object_14051E700_1;
 struct Object_14051E700_3;
-struct Object_14051E700_4;
 struct Object_14051E700_5;
 struct Object_14051E890_1;
 struct Object_14051EF20_1;
@@ -125,7 +124,6 @@ struct Object_140524D30_3;
 struct Object_140524F40;
 struct Object_140524F40_6;
 struct Object_140525A10;
-struct Object_140525A80_3;
 struct Object_140525D30;
 struct Object_140525E20;
 struct Object_140525FD0;
@@ -646,11 +644,6 @@ struct Object_14051E700_3
 {
     int n00;                            // 0x00
 };
-struct Object_14051E700_4
-{
-    char _unk0x00[0x24];
-    unsigned char a24[1];
-};
 struct Object_14051EF20_1
 {
     char _unk0x00[0x20];
@@ -926,11 +919,6 @@ struct Object_140525A10
     float f14;                          // 0x14
     int n18;                            // 0x18
     int n1C;                            // 0x1C
-};
-struct Object_140525A80_3
-{
-    char _unk0x00[0x4E];
-    short n4E;                              // 0x4E
 };
 struct Object_140525D30
 {
@@ -2122,10 +2110,10 @@ void sub_000000014051E700(Object_14051E700* pArg1, unsigned char nArg2, void* pA
         if (nLocal4 != -1)
         {
             unsigned char nLocal5 = 1;
-            Object_14051E700_4* pLocal6 = (Object_14051E700_4*)SKILLS_GetSkillsTxtRecord(nArg2, nLocal4);
+            D2SkillsTxt* pLocal6 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nArg2, nLocal4);
             if (pLocal6)
             {
-                nLocal5 = pLocal6->a24[3] & ((int*)gdwBitMasks)[6] ? true : false;
+                nLocal5 = pLocal6->flags[3] & ((int*)gdwBitMasks)[6] ? true : false;
             }
             Object_14051E700_5 tLocal7;
             tLocal7.n00 = ((Object_14051E700_3*)&((D2Array_140531B60*)(&tLocal2))->operator[]((long long)nLocal3))->n00;
@@ -2527,7 +2515,7 @@ float sub_000000014051FA70(Object_1403A8960* pArg1, UNIT* pArg2, unsigned char n
             {
             case 132:
                 nLocal17 = pLocal3->n24;
-                nLocal16 = pLocal9->dwAuraRangeCalc;
+                nLocal16 = pLocal9->aurarangecalc;
                 nLocal18 = UnitGetGameVersion((UNIT const*)pArg2);
                 fLocal5 = (float)sub_0000000140AE7590(nLocal18, (Object_1401B5340*)pArg2, (unsigned int)nLocal16, nLocal17, nLocal11);
                 break;
@@ -2565,7 +2553,7 @@ float sub_000000014051FD20(Object_1403A8960* pArg1, UNIT* pArg2)
             {
             case 132:
                 nLocal14 = pLocal3->n24;
-                nLocal13 = pLocal9->dwAuraRangeCalc;
+                nLocal13 = pLocal9->aurarangecalc;
                 nLocal15 = UnitGetGameVersion((UNIT const*)pArg2);
                 fLocal5 = (float)sub_0000000140AE7590(nLocal15, (Object_1401B5340*)pArg2, (unsigned int)nLocal13, nLocal14, nLocal11);
                 break;
@@ -4219,8 +4207,8 @@ void sub_0000000140525A80(Object_14040F760* pArg1, int nArg2, unsigned char* pAr
         return;
     }
     void* pLocal8 = sub_00000001404D1630(pLocal2->n1C) ? UNITS_GetLeftSkill(pLocal3) : UNITS_GetRightSkill(pLocal3);
-    Object_140525A80_3* pLocal9 = (Object_140525A80_3*)SKILLS_GetSkillsTxtRecordFromSkill(pLocal8);
-    if (pLocal9 && pLocal9->n4E == 19)
+    D2SkillsTxt* pLocal9 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pLocal8);
+    if (pLocal9 && pLocal9->srvdofunc == 19)
     {
         Object_14040F760* pLocal10 = pArg1;
         void* pLocal11 = sub_00000001405E4FF0((TargetingController*)pLocal10, nArg2);

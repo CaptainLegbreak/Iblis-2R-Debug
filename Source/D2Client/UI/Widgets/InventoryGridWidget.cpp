@@ -66,7 +66,6 @@ struct Object_1408B86F0_1;
 struct Object_1408B86F0_3;
 struct Object_1408B8BB0;
 struct Object_1408B8BB0_3;
-struct Object_1408B8BB0_4;
 struct Object_1408B93D0_1;
 struct Object_1408B93D0_2;
 struct Object_1408B9690_3;
@@ -91,7 +90,6 @@ struct Object_1408BC590_1;
 struct Object_1408BC590_2;
 struct Object_1408BC590_3;
 struct Object_1408BC590_4;
-struct Object_1408BC890_2;
 struct Object_1408BE5F0;
 struct Object_1408BE5F0_2;
 struct Object_1408BE5F0_4;
@@ -556,11 +554,6 @@ struct Object_1408B8BB0_3
 {
     void* _unk0x00[2];
 };
-struct Object_1408B8BB0_4
-{
-    char _unk0x00[0x80];
-    int n80;                            // 0x80
-};
 struct Object_1408B93D0_1
 {
     char _unk0x00[0x88];
@@ -804,11 +797,6 @@ struct Object_1408BC590_3
 struct Object_1408BC590_4
 {
     void* _unk0x00[3];
-};
-struct Object_1408BC890_2
-{
-    char _unk0x00[0x80];
-    int n80;                            // 0x80
 };
 struct Object_1408BE5F0
 {
@@ -1148,7 +1136,7 @@ void sub_00000001408B8BB0(InventoryGridWidget* pThis)
                             int nLocal15 = UnitGetClassEx((UNIT*)pLocal11, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 162);
                             unsigned char nLocal16 = UnitGetGameVersion((UNIT const*)pLocal11);
                             D2ItemsTxt* pLocal17 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal16, nLocal15);
-                            sub_00000001408BC590(pThis, (Object_1408BC590*)(&pLocal12), pLocal11, pLocal17->n13A && sub_00000001408BD760(pThis, pLocal17) ? 0 : 2);
+                            sub_00000001408BC590(pThis, (Object_1408BC590*)(&pLocal12), pLocal11, pLocal17->quest && sub_00000001408BD760(pThis, pLocal17) ? 0 : 2);
                         }
                     }
                     else
@@ -1186,7 +1174,7 @@ void sub_00000001408B8BB0(InventoryGridWidget* pThis)
                     unsigned char nLocal25 = INVENTORY_CanItemsBeExchanged((Object_140A74310*)pLocal5, (UNIT*)pLocal7, tLocal3.n00, tLocal3.n04, nLocal22, (UNIT**)(&pLocal24), pThis->n630, 1) ? true : false;
                     int nLocal26;
                     unsigned char nLocal27;
-                    if (pLocal24 && (nLocal25 || (nLocal26 = UnitGetClassEx((UNIT*)pLocal24, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 209), nLocal27 = UnitGetGameVersion((UNIT const*)pLocal24), ((Object_1408B8BB0_4*)DataTables_GetItemsTxt(nLocal27, nLocal26))->n80 == 0x20786F62)))
+                    if (pLocal24 && (nLocal25 || (nLocal26 = UnitGetClassEx((UNIT*)pLocal24, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 209), nLocal27 = UnitGetGameVersion((UNIT const*)pLocal24), ((D2ItemsTxt*)DataTables_GetItemsTxt(nLocal27, nLocal26))->code == 0x20786F62)))
                     {
                         void* pLocal28;
                         ((Interface_1408B8BB0*)pThis)->vf24(&pLocal28, pLocal24);
@@ -2129,7 +2117,7 @@ void sub_00000001408BC890(InventoryGridWidget* pThis, Object_1403851E0_1* pArg2)
         {
             int nLocal8 = UnitGetClassEx((UNIT*)pLocal7, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 636);
             unsigned char nLocal9 = UnitGetGameVersion((UNIT const*)pLocal7);
-            if (((Object_1408BC890_2*)DataTables_GetItemsTxt(nLocal9, nLocal8))->n80 == 0x20786F62)
+            if (((D2ItemsTxt*)DataTables_GetItemsTxt(nLocal9, nLocal8))->code == 0x20786F62)
             {
                 sub_00000001408BD5C0(pThis, pLocal2, (UNIT*)pLocal3, (UNIT*)pLocal7);
             }
@@ -2216,7 +2204,7 @@ void sub_00000001408BC890(InventoryGridWidget* pThis, Object_1403851E0_1* pArg2)
                     {
                         int nLocal43 = UnitGetClassEx((UNIT*)pLocal5, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 679);
                         unsigned char nLocal44 = UnitGetGameVersion((UNIT const*)pLocal5);
-                        if (((Object_1408BC890_2*)DataTables_GetItemsTxt(nLocal44, nLocal43))->n80 == 0x20786F62)
+                        if (((D2ItemsTxt*)DataTables_GetItemsTxt(nLocal44, nLocal43))->code == 0x20786F62)
                         {
                             sub_00000001408BD5C0(pThis, pLocal2, (UNIT*)pLocal3, (UNIT*)pLocal5);
                         }
@@ -2279,7 +2267,7 @@ bool sub_00000001408BD290(InventoryGridWidget* pThis, Object_1403851E0_1* pArg2)
     int nLocal7 = UnitGetClassEx((UNIT*)pLocal5, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 733);
     unsigned char nLocal8 = UnitGetGameVersion((UNIT const*)pLocal5);
     D2ItemsTxt* pLocal9 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal8, nLocal7);
-    if (pThis->n630 == 3 && pLocal9 && pLocal9->n80 == 0x20786F62)
+    if (pThis->n630 == 3 && pLocal9 && pLocal9->code == 0x20786F62)
     {
     }
     else
@@ -2340,17 +2328,17 @@ void sub_00000001408BD5C0(InventoryGridWidget* pThis, void* pArg2, UNIT* pArg3, 
 // 0x00000001408BD760
 unsigned char sub_00000001408BD760(InventoryGridWidget* pThis, D2ItemsTxt* pArg2)
 {
-    if (pArg2->n80 == 0x20737361)
+    if (pArg2->code == 0x20737361)
     {
         if (!sub_00000001409A5180(sub_00000001404BA630(), 9, 5))
             return 1;
     }
-    else if (pArg2->n80 == 0x207A7978)
+    else if (pArg2->code == 0x207A7978)
     {
         if (!sub_00000001409A5180(sub_00000001404BA630(), 20, 5))
             return 1;
     }
-    else if (pArg2->n80 == 0x20327274 && (!sub_00000001409A5180(sub_00000001404BA630(), 37, 8) || sub_00000001409A5180(sub_00000001404BA630(), 37, 7)))
+    else if (pArg2->code == 0x20327274 && (!sub_00000001409A5180(sub_00000001404BA630(), 37, 8) || sub_00000001409A5180(sub_00000001404BA630(), 37, 7)))
         return 1;
     return 0;
 }

@@ -69,7 +69,6 @@ struct Object_140EA6890
 extern unsigned char g_0000000145D74E33;   // 0x0000000145D74E33
 
 
-
 void ACT2Q2_Callback11_ScrollMessage(Object_140EA6080* pArg1, Object_140EA6080_1* pArg2);
 void ACT2Q2_Callback00_NpcActivate(void* pArg1, Object_140EA6360* pArg2);
 int ACT2Q2_Callback03_ChangedLevel(void* pArg1, D2QuestArgStrc* pArg2);
@@ -231,13 +230,13 @@ void ACT2Q2_Callback04_ItemPickedUp(D2QuestDataStrc* pQuestData, D2QuestArgStrc*
         if (sub_0000000140EA5AA0(pArgs->ptGame, pArgs->hPlayer))
             bInAct = 1;
     }
-    if (ptItemsTxt->n80 == ' 1rt' && !bHasStaff)
+    if (ptItemsTxt->code == ' 1rt' && !bHasStaff)
     {
         pQuest->fLastState = 1;
         sub_0000000140EA5B40(pQuest->pGame, pArgs->hPlayer, nullptr);
         return;
     }
-    if (ptItemsTxt->n80 == ' piv')
+    if (ptItemsTxt->code == ' piv')
     {
         if (bHasStaff)
         {
@@ -252,7 +251,7 @@ void ACT2Q2_Callback04_ItemPickedUp(D2QuestDataStrc* pQuestData, D2QuestArgStrc*
             return;
         }
     }
-    if (ptItemsTxt->n80 == ' xob')
+    if (ptItemsTxt->code == ' xob')
     {
         if (!bHasStaff)
         {
@@ -266,7 +265,7 @@ void ACT2Q2_Callback04_ItemPickedUp(D2QuestDataStrc* pQuestData, D2QuestArgStrc*
         }
         return;
     }
-    if (ptItemsTxt->n80 == ' fsm')
+    if (ptItemsTxt->code == ' fsm')
     {
         if (!bHasStaff)
         {
@@ -288,11 +287,11 @@ void sub_0000000140EA6890(void* pArg1, Object_140EA6890* pArg2)
     unsigned char nLocal2 = pArg2->p00->gameVersion;
     D2ItemsTxt* pLocal3 = DataTables_GetItemsTxt(nLocal2, nLocal1);
     void* pLocal4 = sub_0000000140BC9360((D2GameStrc*)(pArg2->p00), pArg2->p18);
-    if (pLocal3->n80 == 0x20706976 && sub_00000001409A5180(pLocal4, 10, 4))
+    if (pLocal3->code == 0x20706976 && sub_00000001409A5180(pLocal4, 10, 4))
         sub_00000001409A52B0(pLocal4, 10, 4);
-    if (pLocal3->n80 == 0x20786F62 && sub_00000001409A5180(pLocal4, 10, 6))
+    if (pLocal3->code == 0x20786F62 && sub_00000001409A5180(pLocal4, 10, 6))
         sub_00000001409A52B0(pLocal4, 10, 6);
-    if (pLocal3->n80 == 0x2066736D && sub_00000001409A5180(pLocal4, 10, 5))
+    if (pLocal3->code == 0x2066736D && sub_00000001409A5180(pLocal4, 10, 5))
         sub_00000001409A52B0(pLocal4, 10, 5);
 }
 

@@ -4971,14 +4971,14 @@ static void sub_000000014036DC80()
             g_0000000149D2C618 = ((Object_14036DC80_3*)((Object_140388510*)(&s_t149D2C5F8))->sub_0000000140388510(nLocal29))->n00;
             int nLocal30 = g_0000000149D2C618;
             unsigned char nLocal31 = GetGlobalInitParams().gameVersion;
-            Object_140371BB0* pLocal32 = (Object_140371BB0*)DATATBLS_GetLevelsTxtRecord(nLocal31, nLocal30);
+            D2LevelsTxt* pLocal32 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(nLocal31, nLocal30);
             if (pLocal32)
             {
-                int nLocal33 = pLocal32->n0D + 1;
+                int nLocal33 = pLocal32->Act + 1;
                 Object_14036DC80_5 tLocal34;
-                sub_0000000140340B00(&tLocal34, (void*)"Act_%i_%s", nLocal33, &pLocal32->nFD);
+                sub_0000000140340B00(&tLocal34, (void*)"Act_%i_%s", nLocal33, &(*(unsigned char*)&pLocal32->LevelName));
                 Object_14036DC80_6 tLocal35;
-                sub_0000000140381040(*(char(*)[0x100])&tLocal35, "goto %i", pLocal32->n04);
+                sub_0000000140381040(*(char(*)[0x100])&tLocal35, "goto %i", (*(unsigned short*)&pLocal32->Id));
                 unsigned char nLocal36;
                 ((bool(*)(Object_140383FB0))sub_000000014036A8A0)(Object_140383FB0(&tLocal35, sub_0000000140335370(&nLocal36)));
                 g_0000000149D2C61E = 1;
@@ -5150,11 +5150,11 @@ static void sub_000000014036E5A0()
         }
         int nLocal32 = s_t149D2C670;
         unsigned char nLocal33 = GetGlobalInitParams().gameVersion;
-        Object_140371BB0* pLocal34 = (Object_140371BB0*)DATATBLS_GetLevelsTxtRecord(nLocal33, nLocal32);
+        D2LevelsTxt* pLocal34 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(nLocal33, nLocal32);
         if (pLocal34)
         {
             char tLocal35[256];
-            sub_0000000140381040(tLocal35, "goto %i", pLocal34->n04);
+            sub_0000000140381040(tLocal35, "goto %i", (*(unsigned short*)&pLocal34->Id));
             unsigned char nLocal36;
             ((bool(*)(Object_140383FB0_in6E5A0))sub_000000014036A8A0)(Object_140383FB0_in6E5A0(tLocal35, sub_0000000140335370(&nLocal36)));
             g_0000000149D2C699 = 1;
@@ -6000,8 +6000,8 @@ void* sub_0000000140371310(void* pArg1)
     {
         int nLocal10 = UnitGetClassEx(pLocal9, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp", 0x829);
         unsigned char nLocal11 = GetGlobalInitParams().gameVersion;
-        Object_1404A0D10* pLocal12 = (Object_1404A0D10*)sub_000000014038E4C0(nLocal11, nLocal10);
-        sub_0000000140387B90((LootFilterString*)(&tLocal3), &pLocal12->n20);
+        D2CharStatsTxt* pLocal12 = (D2CharStatsTxt*)sub_000000014038E4C0(nLocal11, nLocal10);
+        sub_0000000140387B90((LootFilterString*)(&tLocal3), &pLocal12->class_);
         void* aLocal13[] = { (void*)"EVENTTYPE_NONE", (void*)"EVENTTYPE_ATTACK", (void*)"EVENTTYPE_MISSILE", (void*)"EVENTTYPE_SOUND", (void*)"EVENTTYPE_DOSKILL" };
         void* aLocal14[] = { (void*)"PMODE_DEATH", (void*)"PMODE_NEUTRAL", (void*)"PMODE_WALK", (void*)"PMODE_RUN", (void*)"PMODE_GETHIT", (void*)"PMODE_TOWNNEUTRAL", (void*)"PMODE_TOWNWALK", (void*)"PMODE_ATTACK1", (void*)"PMODE_ATTACK2", (void*)"PMODE_BLOCK", (void*)"PMODE_CAST", (void*)"PMODE_THROW", (void*)"PMODE_KICK", (void*)"PMODE_SKILL1", (void*)"PMODE_SKILL2", (void*)"PMODE_SKILL3", (void*)"PMODE_SKILL4", (void*)"PMODE_DEAD", (void*)"PMODE_SEQUENCE", (void*)"PMODE_KNOCKBACK" };
         void* aLocal15[] = { (void*)"MISSILE_NOCOLLIDE", (void*)"MISSILE_PLAYERKILL", (void*)"MISSILE_MONSTERKILL", (void*)"MISSILE_ALLKILL", (void*)"MISSILE_NOKILL", (void*)"MISSILE_SAFE", (void*)"MISSILE_BARRIERCOLLIDE", (void*)"MISSILE_MISSILEKILL", (void*)"MISSILE_WALLKILL" };
@@ -6063,9 +6063,9 @@ static int GAME_GetLevelBlankScreen()
         return 0;
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     int nLocal3 = RoomGetLevelID(pLocal1);
-    Object_140371BB0* pLocal4 = (Object_140371BB0*)DATATBLS_GetLevelsTxtRecord(nLocal2, nLocal3);
+    D2LevelsTxt* pLocal4 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(nLocal2, nLocal3);
     (void)(pLocal4 || (_wassert((wchar_t const*)L"ptLevelData", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp", 0xAB3), 0));
-    return pLocal4->n180;
+    return pLocal4->BlankScreen;
 }
 
 // 0x0000000140371C70
@@ -6702,25 +6702,25 @@ void sub_00000001403735C0(void* pArg1)
         int nLocal27 = nLocal26;
         while (nLocal26 < DataTablesGetNumLevels(GetGlobalInitParams().gameVersion))
         {
-            Object_140412580* pLocal28 = (Object_140412580*)DATATBLS_GetLevelDefRecord(GetGlobalInitParams().gameVersion, nLocal27);
+            D2LevelDefTxt* pLocal28 = (D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(GetGlobalInitParams().gameVersion, nLocal27);
             D2LevelsTxt* pLocal29 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(GetGlobalInitParams().gameVersion, nLocal27);
             bool nLocal30 = 1;
             if (sub_000000014039A0F0(&tLocal1) > (void*)0)
             {
-                int nLocal31 = pLocal29->nAct + 1;
+                int nLocal31 = pLocal29->Act + 1;
                 nLocal30 = sub_0000000140381410((unsigned char*)sub_0000000140396380(&tLocal1), (unsigned char*)sub_00000001403977C0(&tLocal1), &nLocal31) != sub_00000001403977C0(&tLocal1);
             }
             if (nLocal30 && nLocal9)
             {
-                nLocal30 = sub_0000000140381470((Object_140381470*)sub_0000000140396460(&tLocal10), sub_00000001403978F0(&tLocal10), (Object_140381470_1*)(&pLocal28->n34)) == sub_00000001403978F0(&tLocal10);
+                nLocal30 = sub_0000000140381470((Object_140381470*)sub_0000000140396460(&tLocal10), sub_00000001403978F0(&tLocal10), (Object_140381470_1*)(&pLocal28->LevelType)) == sub_00000001403978F0(&tLocal10);
                 if (nLocal30)
                 {
-                    sub_0000000140398A90(&tLocal10, &pLocal28->n34);
+                    sub_0000000140398A90(&tLocal10, &pLocal28->LevelType);
                 }
             }
             if (nLocal30 && sub_000000014039A210(&tLocal11) > (void*)0)
             {
-                nLocal30 = sub_0000000140381470((Object_140381470*)sub_0000000140396460(&tLocal11), sub_00000001403978F0(&tLocal11), (Object_140381470_1*)(&pLocal28->n34)) != sub_00000001403978F0(&tLocal11);
+                nLocal30 = sub_0000000140381470((Object_140381470*)sub_0000000140396460(&tLocal11), sub_00000001403978F0(&tLocal11), (Object_140381470_1*)(&pLocal28->LevelType)) != sub_00000001403978F0(&tLocal11);
             }
             if (nLocal30)
             {
@@ -8597,7 +8597,7 @@ void* sub_000000014038E6C0(unsigned char nArg1, int nArg2)
     D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nArg1, nArg2);
     if (!pLocal1)
         return nullptr;
-    int nLocal2 = pLocal1->n23C;
+    int nLocal2 = pLocal1->skilldesc;
     D2DataTablesStrc* pLocal3 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 1092 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT_TEXT(nLocal2 >= 0 && (unsigned long long)(long long)nLocal2 < (unsigned long long)((void*)pLocal3->tbl1190.size()), "nDesc >= 0 && size_t(nDesc) < dataTable->skillDescTbl.size()");

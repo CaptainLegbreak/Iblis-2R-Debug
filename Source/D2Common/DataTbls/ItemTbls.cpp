@@ -12,10 +12,10 @@
 #include "Fog/NarrowCast.h"
 #include "intrin.h"
 #include "D2Common/DataTblsPrivate.h"
+#include "D2R/TableRows.h"
 
 
 struct BinField;
-struct D2ItemsTxt;
 struct D2Object140A44CB0Strc;
 struct D2RareAffixTable;
 struct D2RareAffixTxt;
@@ -83,7 +83,6 @@ struct Object_1409679C0_1;
 struct Object_140967F10_1;
 struct Object_140967F10_2;
 struct Object_140967F10_3;
-struct Object_140967F10_4;
 struct Object_140967F10_5;
 struct Object_140968B80;
 struct Object_140968B80_1;
@@ -384,22 +383,6 @@ struct BinField
     int nLength;                            // 0x0C
     long long nOffset;                      // 0x10
     void* pLink;                            // 0x18
-};
-struct D2ItemsTxt
-{
-    unsigned char ac00[252];                // 0x00
-    unsigned short wNameStr;                // 0xFC
-    unsigned short nVersion;                // 0xFE
-    char _unk0x100[0x4];
-    int n104;                               // 0x104
-    char _unk0x108[0x5];
-    unsigned char n10D;                     // 0x10D
-    char _unk0x10E[0x20];
-    short nGemOffset;                       // 0x12E
-    char _unk0x130[0xA];
-    unsigned char n13A;                     // 0x13A
-    char _unk0x13B[0x8];
-    unsigned char bSpawnable;               // 0x143
 };
 struct D2Object140A44CB0Strc
 {
@@ -757,11 +740,6 @@ struct Object_140967F10_3
     char _unk0x00[0x28];
     int n28;                            // 0x28
     unsigned short n2C;                 // 0x2C
-};
-struct Object_140967F10_4
-{
-    char _unk0x00[0xF8];
-    int nF8;                            // 0xF8
 };
 struct Object_140967F10_5
 {
@@ -2674,7 +2652,7 @@ void sub_000000014095EF90(unsigned char nArg1)
     {
         void* pLocal17 = &pLocal1->n15A0;
         D2ItemsTxt* pLocal18 = (D2ItemsTxt*)sub_000000014098BBE0(pLocal17, (void*)nLocal16);
-        if (!pLocal18->nVersion)
+        if (!pLocal18->version)
         {
             void* pLocal19 = &pLocal1->n15D0;
             void* pLocal20 = (void*)(long long)nLocal15;
@@ -3285,14 +3263,14 @@ void DATATBLS_LoadGemsTxt(unsigned char nArg1)
     for (; (void*)nLocal9 < sub_00000001409A1B10((unsigned char*)&pLocal1->tbl1658); ++nLocal9)
     {
         void* pLocal10 = (unsigned char*)&pLocal1->tbl15A0;
-        ((Object_140967F10_4*)sub_000000014098BBE0(pLocal10, (void*)nLocal9))->nF8 = -1;
+        ((D2ItemsTxt*)sub_000000014098BBE0(pLocal10, (void*)nLocal9))->gemoffset = -1;
         void* pLocal11 = (unsigned char*)&pLocal1->tbl1658;
         if ((int)((Object_140967F10_5*)&((Vector_14098BA20*)pLocal11)->operator[](nLocal9))->n28 >= 0)
         {
             int nLocal12 = sub_0000000140382210((unsigned long long)((void*)nLocal9));
             void* pLocal13 = (unsigned char*)&pLocal1->tbl15A0;
             void* pLocal14 = (unsigned char*)&pLocal1->tbl1658;
-            ((Object_140967F10_4*)sub_000000014098BBE0(pLocal13, (void*)(unsigned long long)((Object_140967F10_5*)&((Vector_14098BA20*)pLocal14)->operator[](nLocal9))->n28))->nF8 = nLocal12;
+            ((D2ItemsTxt*)sub_000000014098BBE0(pLocal13, (void*)(unsigned long long)((Object_140967F10_5*)&((Vector_14098BA20*)pLocal14)->operator[](nLocal9))->n28))->gemoffset = nLocal12;
         }
     }
 }
@@ -3807,7 +3785,7 @@ void DATATBLS_LoadGambleTxt(unsigned char nArg1)
             D2ItemsTxt* ptItemStats = (D2ItemsTxt*)DataTablesGetItemStatsByCode(nArg1, pLocal8->n00, (Object_14095E090_1*)(&nLocal10));
 #line 1932 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
             BC_ASSERT_TEXT(ptItemStats, "ptItemStats != nullptr");
-            pLocal8->n04 = ptItemStats->n10D;
+            pLocal8->n04 = ptItemStats->level;
             pLocal8->n08 = nLocal10;
         }
         void* pLocal11 = sub_00000001409A1B50(&tLocal2);

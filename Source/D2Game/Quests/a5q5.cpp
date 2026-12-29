@@ -40,7 +40,6 @@ struct Object_140E0C320;
 struct Object_140E0C320_1;
 struct Object_140E150D0;
 struct Object_140E150D0_1;
-struct Object_140E150D0_2;
 struct Object_140E15340;
 struct Object_140E15340_2;
 struct Object_140E154B0;
@@ -241,11 +240,6 @@ struct Object_140E150D0_1
     D2GameStrc* p08;                  // 0x08
     char _unk0x10[0x10];
     unsigned char n20;                      // 0x20
-};
-struct Object_140E150D0_2
-{
-    char _unk0x00[0x98];
-    unsigned int an98[1];                   // 0x98
 };
 struct Object_140E15340
 {
@@ -632,7 +626,7 @@ int OBJECTS_OperateFrozenAnya(D2QuestObjectArgStrc* pObjectParam)
     {
         UNITS_ChangeAnimMode((UNIT*)(pObjectParam->hObject), 1);
         DUNGEON_ToggleHasPortalFlag(UnitGetRoom(pObjectParam->hObject), 0);
-        EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 1, pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+        EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 1, pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
         return 1;
     }
     sub_0000000140EA3DD0(pObjectParam);
@@ -741,8 +735,8 @@ static bool sub_0000000140E150D0(Game* pArg1, Object_140E150D0_1* pArg2)
                 UNITS_ChangeAnimMode(pLocal4, 1);
                 int nLocal5 = UnitGetClassEx(pLocal4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q5.cpp", 108);
                 unsigned char nLocal6 = pArg1->gameVersion;
-                Object_140E150D0_2* pLocal7 = (Object_140E150D0_2*)sub_0000000140A82780(nLocal6, (unsigned int)nLocal5);
-                EVENT_SetEvent((D2GameStrc*)pArg1, (UNIT*)((Unit*)pLocal4), 1, (pLocal7->an98[1] >> 8) + pArg1->n170, 0, 0, 0);
+                D2ObjectsTxt* pLocal7 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal6, (unsigned int)nLocal5);
+                EVENT_SetEvent((D2GameStrc*)pArg1, (UNIT*)((Unit*)pLocal4), 1, (pLocal7->FrameCnt[1] >> 8) + pArg1->n170, 0, 0, 0);
                 pLocal1->an3C[nLocal3] = 0;
                 pLocal1->an30[nLocal3] = 2;
             }

@@ -825,7 +825,7 @@ void* GetInteractionTarget(TargetingController* pArg1, int nArg2)
             {
                 int nLocal7 = UnitGetClassEx(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp", 375);
                 D2ObjectsTxt* pLocal8 = (D2ObjectsTxt*)sub_0000000140A82780(UnitGetGameVersion((UNIT const*)pLocal3), (unsigned int)nLocal7);
-                if (pLocal8->nOperateFlags & 4 || pLocal8->nOperateFlags & 1 || pLocal8->nOperateFlags & 0x20 || pLocal8->nFA)
+                if (pLocal8->SubClass & 4 || pLocal8->SubClass & 1 || pLocal8->SubClass & 0x20 || pLocal8->IsDoor)
                     nLocal5 = 1;
             }
             else if (nLocal6 == 4)
@@ -1117,7 +1117,7 @@ unsigned char sub_00000001405E7730(void* pArg1)
         if (sub_000000014051EED0(pLocal4, nLocal3))
         {
             D2SkillsTxt* pLocal5 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nLocal3);
-            if (pLocal5 && ((unsigned char*)&pLocal5->anFlags)[3] & gdwBitMasks[1])
+            if (pLocal5 && ((unsigned char*)&pLocal5->flags)[3] & gdwBitMasks[1])
                 return 1;
         }
     }
@@ -1132,7 +1132,7 @@ unsigned char sub_00000001405E7820(void* pArg1, int nArg2)
     {
         unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
         D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal2, nArg2);
-        if (pLocal3 && ((unsigned char*)&pLocal3->anFlags)[3] & gdwBitMasks[1])
+        if (pLocal3 && ((unsigned char*)&pLocal3->flags)[3] & gdwBitMasks[1])
             return 1;
     }
     return 0;
@@ -1149,7 +1149,7 @@ unsigned char sub_00000001405E78F0(void* pArg1)
         if (sub_000000014051EED0(pLocal4, nLocal3))
         {
             D2SkillsTxt* pLocal5 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nLocal3);
-            if (pLocal5 && ((unsigned char*)&pLocal5->anFlags)[3] & gdwBitMasks[2])
+            if (pLocal5 && ((unsigned char*)&pLocal5->flags)[3] & gdwBitMasks[2])
                 return 1;
         }
     }
@@ -1164,7 +1164,7 @@ unsigned char sub_00000001405E79E0(void* pArg1, int nArg2)
     if (sub_000000014051EED0(pLocal2, nArg2))
     {
         D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
-        if (pLocal3 && ((unsigned char*)&pLocal3->anFlags)[3] & gdwBitMasks[2])
+        if (pLocal3 && ((unsigned char*)&pLocal3->flags)[3] & gdwBitMasks[2])
             return 1;
     }
     return 0;
@@ -2018,7 +2018,7 @@ void sub_00000001405EA540(void* pArg1, UNIT* pArg2, void* pArg3, int nArg4, int 
     D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg2), nArg4);
     if (!pLocal1)
         return;
-    int nLocal2 = pLocal1->wSrvMissile;
+    int nLocal2 = pLocal1->srvmissile;
     if (nLocal2 == -1 && (nArg4 == 0 && COMPOSITIsRangedAttack(pArg2) || nArg4 != 0))
     {
         UNIT* pLocal3 = Weapon(pArg2);
@@ -2051,7 +2051,7 @@ unsigned char sub_00000001405EA6A0(void* pArg1, UNIT* pArg2, int nArg3, int nArg
     pLocal6 = COLLISION_GetRoomBySubTileCoordinates(pLocal6, nArg3, nArg4);
     if (!pLocal6)
         return 0;
-    if (!(((unsigned char*)&pLocal5->anFlags)[1] & gdwBitMasks[0]) && DungeonTestRoomTown((Room*)pLocal6))
+    if (!(((unsigned char*)&pLocal5->flags)[1] & gdwBitMasks[0]) && DungeonTestRoomTown((Room*)pLocal6))
         return 0;
     return 1;
 }
@@ -2066,10 +2066,10 @@ bool sub_00000001405EA7A0(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     D2SkillsTxt* pLocal5 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal4, nLocal3);
     if (!pLocal5)
         return false;
-    if (pLocal5->nSelectProc)
+    if (pLocal5->lineofsight)
     {
         int nLocal6;
-        switch (Byte(pLocal5->nSelectProc))
+        switch (Byte(pLocal5->lineofsight))
         {
         case Byte(1):
             nLocal6 = 4;
@@ -2101,7 +2101,7 @@ bool sub_00000001405EA8D0(void* pArg1, UNIT* pArg2, float fArg3, UNIT* pArg4, fl
     if (UnitGetType(pArg2) == 4 && UnitGetType(pArg4) == 2)
     {
         D2ObjectsTxt* pLocal2 = (D2ObjectsTxt*)sub_0000000140A82780(UnitGetGameVersion((UNIT const*)pArg2), (unsigned int)(UnitGetClassEx(pArg4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp", 0x5D8)));
-        if (pLocal2 && pLocal2->nOperateFlags & 4)
+        if (pLocal2 && pLocal2->SubClass & 4)
             bLocal1 = false;
     }
     if (UnitGetType(pArg2) != UnitGetType(pArg4) && (!UnitGetType(pArg2) || !UnitGetType(pArg4)))
@@ -2139,7 +2139,7 @@ float sub_00000001405EAAC0(TargetingController* pArg1, UNIT* pArg2, UNIT* pArg3)
 float sub_00000001405EAB80(TargetingController* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4)
 {
     float fLocal1 = -1.0f;
-    int nLocal2 = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg2), nArg4))->nCharClass;
+    int nLocal2 = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg2), nArg4))->charclass;
     for (int* pLocal3 = (int*)sub_00000001403963A0(&pArg1->n1760); (void*)pLocal3 != (void*)sub_00000001403977E0((Object_1403977E0*)(&pArg1->n1760)); ++pLocal3)
     {
         if (nLocal2 == *pLocal3)

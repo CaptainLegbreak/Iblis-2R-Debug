@@ -18,7 +18,6 @@ struct D2DataTables;
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2PetInfoStrc;
-struct D2PetTypeTxt;
 struct D2PlayerPairStrc;
 struct D2PlayerPairStrc_in78D60;
 struct D2PlayerPairStrc_New;
@@ -51,7 +50,6 @@ struct Object_140D77610_1;
 struct Object_140D776F0;
 struct Object_140D77830_1;
 struct Object_140D77830_4;
-struct Object_140D77830_5;
 struct Object_140D77E60;
 struct Object_140D780D0;
 struct Object_140D780D0_1;
@@ -74,10 +72,8 @@ struct Object_140D78A80;
 struct Object_140D78B10_1;
 struct Object_140D78B10_2;
 struct Object_140D78CD0_1;
-struct Object_140D78D60_2;
 struct Object_140D78D60_3;
 struct Object_140D78D60_4;
-struct Object_140D79000_1;
 struct Object_140D79090;
 struct Object_140D79090_1;
 struct Object_140D79100;
@@ -86,7 +82,6 @@ struct Object_140D79100_2;
 struct Object_140D79100_3;
 struct Object_140D79100_4;
 struct Object_140D79100_7;
-struct Object_140D794D0;
 struct Object_140D79640;
 struct Object_140D79640_1;
 struct Object_140D79640_2;
@@ -157,11 +152,6 @@ struct D2PetInfoStrc
 {
     char _unk0x00[0x8];
     int nId;                                // 0x08
-};
-struct D2PetTypeTxt
-{
-    int _unk0x00;
-    unsigned char an04[1];                  // 0x04
 };
 struct D2PlayerPairStrc
 {
@@ -334,11 +324,6 @@ struct Object_140D77830_4
 {
     int n00;                            // 0x00
 };
-struct Object_140D77830_5
-{
-    char _unk0x00[0xE];
-    short n0E;                          // 0x0E
-};
 struct Object_140D77E60
 {
     int n00;                                // 0x00
@@ -470,11 +455,6 @@ struct Object_140D78CD0_1
 {
     void* _unk0x00[4];
 };
-struct Object_140D78D60_2
-{
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-};
 struct Object_140D78D60_3
 {
     int n00;                                // 0x00
@@ -486,11 +466,6 @@ struct Object_140D78D60_4
     char _unk0x00[0x10];
     Object_140D78D60_3* ptPool;             // 0x10
     unsigned char n18;                      // 0x18
-};
-struct Object_140D79000_1
-{
-    char _unk0x00[0xE];
-    short n0E;                          // 0x0E
 };
 struct Object_140D79090
 {
@@ -548,11 +523,6 @@ struct Object_140D79100_7
 {
     char _unk0x00[0x8];
     int n08;                            // 0x08
-};
-struct Object_140D794D0
-{
-    char _unk0x00[0xC];
-    short n0C;                              // 0x0C
 };
 struct Object_140D79640
 {
@@ -1266,7 +1236,7 @@ void sub_0000000140D77830(D2GameStrc* pArg1, void* pArg2)
         int nLocal10 = SkillsGetLevel((UNIT*)pArg2, (D2SkillStrc*)((Object_1409D5AE0*)pLocal7), 1, 0);
         pLocal7 = pLocal8;
         D2SkillsTxt* pLocal11 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal9);
-        if (!pLocal11 || (*(unsigned int*)&pLocal11->dwPetMax) == -1)
+        if (!pLocal11 || (*(unsigned int*)&pLocal11->petmax) == -1)
         {
             continue;
         }
@@ -1274,7 +1244,7 @@ void sub_0000000140D77830(D2GameStrc* pArg1, void* pArg2)
         {
             continue;
         }
-        int nLocal12 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (*(unsigned int*)&pLocal11->dwPetMax), nLocal9, nLocal10);
+        int nLocal12 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (*(unsigned int*)&pLocal11->petmax), nLocal9, nLocal10);
         nLocal12 = nLocal12 < 1 ? 1 : nLocal12;
         if (nLocal12 > ((Object_140D77830_4*)((Class_140597370*)(&tLocal4))->operator[]((void*)(unsigned long long)(unsigned int)(unsigned char)pLocal11->bPetType))->n00)
         {
@@ -1289,12 +1259,12 @@ void sub_0000000140D77830(D2GameStrc* pArg1, void* pArg2)
         {
             continue;
         }
-        Object_140D77830_5* pLocal14 = (Object_140D77830_5*)((void*)sub_0000000140512730(pArg1->gameVersion, nLocal13));
+        D2PetTypeTxt* pLocal14 = (D2PetTypeTxt*)((void*)sub_0000000140512730(pArg1->gameVersion, nLocal13));
         if (!pLocal14)
         {
             continue;
         }
-        sub_0000000140D79B50(pArg1, pArg2, nLocal13, pLocal14->n0E);
+        sub_0000000140D79B50(pArg1, pArg2, nLocal13, pLocal14->basemax);
     }
     int nLocal15 = 0;
     for (; nLocal15 < DataTablesGetNumPetTypes(pArg1->gameVersion); ++nLocal15)
@@ -1322,9 +1292,9 @@ void sub_0000000140D77CD0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
             D2PetTypeTxt* pLocal6 = (D2PetTypeTxt*)((unsigned long long)sub_0000000140512730(pArg1->gameVersion, nLocal4));
             if (!pLocal6)
                 continue;
-            if (pLocal6->an04[0] & gdwBitMasks[0])
+            if (pLocal6->flags[0] & gdwBitMasks[0])
                 sub_0000000140D7AA50(pArg1, (Object_140D7AA50**)pLocal5, pLocal3, nArg3, nArg4);
-            else if (pLocal6->an04[0] & gdwBitMasks[1])
+            else if (pLocal6->flags[0] & gdwBitMasks[1])
                 sub_0000000140D7A920(pArg1, pArg2, (Object_140D7A920*)pLocal5, 0x640);
             else
                 sub_0000000140D7A5A0(pArg1, pLocal5);
@@ -1349,7 +1319,7 @@ void sub_0000000140D77E60(D2GameStrc* pArg1, UNIT* pArg2)
         D2PetTypeTxt* pLocal6 = (D2PetTypeTxt*)((unsigned long long)sub_0000000140512730(pArg1->gameVersion, nLocal4));
         if (!pLocal6)
             continue;
-        if (!(pLocal6->an04[0] & gdwBitMasks[2]))
+        if (!(pLocal6->flags[0] & gdwBitMasks[2]))
             continue;
         Object_140D77E60* pLocal7 = *pLocal5;
         while (pLocal7)
@@ -1693,10 +1663,10 @@ void sub_0000000140D78D60(unsigned char nArg1, D2PlayerPetListStrc* ptList)
     }
     for (int nLocal5 = 0; nLocal5 < DataTablesGetNumPetTypes(nArg1); ++nLocal5)
     {
-        Object_140D78D60_2* pLocal6 = (Object_140D78D60_2*)((unsigned long long)sub_0000000140512730(nArg1, nLocal5));
+        D2PetTypeTxt* pLocal6 = (D2PetTypeTxt*)((unsigned long long)sub_0000000140512730(nArg1, nLocal5));
         if (!pLocal6)
             continue;
-        int nLocal7 = pLocal6->n08;
+        int nLocal7 = pLocal6->pool;
         if (nLocal7 == 0)
             continue;
         int nLocal8;
@@ -1727,12 +1697,12 @@ void sub_0000000140D79000(D2GameStrc* pArg1, void* pArg2)
     int nLocal1 = 0;
     for (; nLocal1 < DataTablesGetNumPetTypes(pArg1->gameVersion); ++nLocal1)
     {
-        Object_140D79000_1* pLocal2 = (Object_140D79000_1*)((void*)sub_0000000140512730(pArg1->gameVersion, nLocal1));
+        D2PetTypeTxt* pLocal2 = (D2PetTypeTxt*)((void*)sub_0000000140512730(pArg1->gameVersion, nLocal1));
         if (!pLocal2)
         {
             continue;
         }
-        sub_0000000140D76B10(pArg1, pArg2, nLocal1, pLocal2->n0E);
+        sub_0000000140D76B10(pArg1, pArg2, nLocal1, pLocal2->basemax);
     }
 }
 
@@ -1838,20 +1808,20 @@ static void sub_0000000140D794D0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
 {
     if (UnitGetType(pArg2))
         return;
-    Object_140D794D0* pLocal1 = (Object_140D794D0*)((unsigned long long)sub_0000000140512730(pArg1->gameVersion, nArg3));
+    D2PetTypeTxt* pLocal1 = (D2PetTypeTxt*)((unsigned long long)sub_0000000140512730(pArg1->gameVersion, nArg3));
     if (!pLocal1)
         return;
-    int nLocal2 = pLocal1->n0C;
+    int nLocal2 = pLocal1->group;
     if (nLocal2 <= 0)
         return;
     for (int nLocal3 = 0; nLocal3 < DataTablesGetNumPetTypes(pArg1->gameVersion); ++nLocal3)
     {
         if (nLocal3 == nArg3)
             continue;
-        pLocal1 = (Object_140D794D0*)((unsigned long long)sub_0000000140512730(pArg1->gameVersion, nLocal3));
+        pLocal1 = (D2PetTypeTxt*)((unsigned long long)sub_0000000140512730(pArg1->gameVersion, nLocal3));
         if (!pLocal1)
             continue;
-        if (pLocal1->n0C == nLocal2)
+        if (pLocal1->group == nLocal2)
         {
             int nLocal4 = nLocal3;
             UNIT* pLocal5 = sub_0000000140D78200(pArg1, pArg2, nLocal4, 1);

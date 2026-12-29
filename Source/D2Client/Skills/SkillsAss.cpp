@@ -16,8 +16,6 @@ struct D2UnitStrc;
 struct DynamicPath;
 struct Object_1407210D0;
 struct Object_14089DE10_1;
-struct Object_14089E9B0;
-struct Object_14089ED90;
 struct Object_140915950;
 struct StaticPath;
 
@@ -51,26 +49,6 @@ struct Object_14089DE10_1
     int n60;                            // 0x60
     char _unk0x64[0x5C];
 };
-struct Object_14089E9B0
-{
-    char _unk0x00[0x24];
-    unsigned char a24[80];
-    unsigned short a74[22];
-    short nA0;                          // 0xA0
-    char _unk0xA2[0xC0];
-    short n162;                         // 0x162
-    short n164;                         // 0x164
-};
-struct Object_14089ED90
-{
-    char _unk0x00[0x24];
-    unsigned char a24[80];
-    unsigned short a74[22];
-    short nA0;                          // 0xA0
-    char _unk0xA2[0xC0];
-    short n162;                         // 0x162
-    short n164;                         // 0x164
-};
 struct StaticPath{char unknown0[0x10];int x,y;};
 
 extern int g_0000000145CA4000[];   // 0x0000000145CA4000
@@ -101,7 +79,7 @@ int sub_000000014089D9F0(UNIT* pArg1, int nArg2, int nArg3)
     D2SkillStrc* pSkill = pLocal3;
 #line 91 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp"
     BC_ASSERT(pSkill);
-    int nLocal4 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(((int*)&pLocal2->dwCalc)[0]), nArg2, nArg3);
+    int nLocal4 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(((int*)&pLocal2->calc)[0]), nArg2, nArg3);
     pSkill->nParam1 = nLocal4;
     pSkill->n28 = nLocal4;
     return 1;
@@ -145,7 +123,7 @@ int sub_000000014089DBC0(UNIT* pArg1, int nArg2, int nArg3)
     int nLocal4 = sub_000000014089F5B0(pArg1, nArg2, nArg3);
     if (nLocal4 <= 0)
         return 0;
-    int nLocal5 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(pLocal2->dwAuraRangeCalc), nArg2, nArg3);
+    int nLocal5 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(pLocal2->aurarangecalc), nArg2, nArg3);
     sub_0000000140705360(pArg1, nLocal3, nLocal4, nLocal5, nArg2, nArg3, GetUnitCastId(pArg1));
     return 1;
 }
@@ -223,12 +201,12 @@ int sub_000000014089DE10(void* pArg1, int nArg2, int nArg3)
     {
         if (UnitGetControl(UnitGetControlIndex()) != pArg1)
         {
-            UNITS_SetAnimationFrame((UNIT*)pArg1, pLocal2->n36 - 1);
+            UNITS_SetAnimationFrame((UNIT*)pArg1, pLocal2->seqinput - 1);
             UNITS_SetFrameCount((UNIT*)pArg1, 8);
         }
         sub_00000001407210D0((Object_1407210D0*)(&tLocal10));
         tLocal10.p00 = pArg1;
-        tLocal10.n08 = pLocal4->pSkillsTxt->n00;
+        tLocal10.n08 = pLocal4->pSkillsTxt->skill;
         tLocal10.n0C = 1;
         void* pLocal12 = sub_0000000140721DF0(sub_0000000140A2E750());
         sub_0000000140721CC0(pLocal12, &tLocal10);
@@ -273,13 +251,13 @@ int sub_000000014089E210(UNIT* pArg1, int nArg2, int nArg3)
     int nLocal4;
     if (!sub_0000000140704960(pArg1, &nLocal4, &nLocal3))
         return 0;
-    int nLocal5 = pLocal2->an140[0];
+    int nLocal5 = ((short*)&pLocal2->cltmissilea)[0];
     if (nLocal5 < 0)
         return 0;
-    int nLocal6 = pLocal2->an140[1];
+    int nLocal6 = ((short*)&pLocal2->cltmissilea)[1];
     if (nLocal6 < 0)
         return 0;
-    int nLocal7 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(pLocal2->dwAuraRangeCalc), nArg2, nArg3);
+    int nLocal7 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(pLocal2->aurarangecalc), nArg2, nArg3);
     D2MissileStrc tLocal8;
     memset(&tLocal8, 0, sizeof(D2MissileStrc));
     tLocal8.nFlags = 1;
@@ -292,7 +270,7 @@ int sub_000000014089E210(UNIT* pArg1, int nArg2, int nArg3)
     UNIT* pLocal9 = (UNIT*)sub_000000014061AB90(&tLocal8, 0);
     if (pLocal9)
     {
-        sub_0000000140AF10C0(pLocal9, (int)(pLocal2->an140[1]));
+        sub_0000000140AF10C0(pLocal9, (int)(((short*)&pLocal2->cltmissilea)[1]));
         sub_0000000140AF12B0(pLocal9, nLocal7);
     }
     return 1;
@@ -314,7 +292,7 @@ int sub_000000014089E3F0(void* pArg1, int nArg2, int nArg3)
 }
 
 // 0x000000014089E450
-int SKILLDESC_CltDoMissileScatterAtTarget(UNIT*u,int id,int level){auto v=UnitGetGameVersion(u);auto row=SKILLS_GetSkillsTxtRecord(v,id);if(!row)return 0;const int missile=sub_000000014089F2E0(u,id);if(missile<0)return 0;int count=sub_000000014089F5B0(u,id,level);if(count<=0)count=sub_0000000140AE7590(v,reinterpret_cast<UNIT*>(u),(unsigned int)(row->dwAuraRangeCalc),id,level);int x,y;auto target=UnitGetEnemy(u);if(target){x=UnitGetGameX(target);y=UnitGetGameY(target);}else if(!sub_0000000140704960(u,&x,&y))return 0;SKILLDESC_MissileScatter(u,x,missile,x,y,count,id,level);return 1;}
+int SKILLDESC_CltDoMissileScatterAtTarget(UNIT*u,int id,int level){auto v=UnitGetGameVersion(u);auto row=SKILLS_GetSkillsTxtRecord(v,id);if(!row)return 0;const int missile=sub_000000014089F2E0(u,id);if(missile<0)return 0;int count=sub_000000014089F5B0(u,id,level);if(count<=0)count=sub_0000000140AE7590(v,reinterpret_cast<UNIT*>(u),(unsigned int)(row->aurarangecalc),id,level);int x,y;auto target=UnitGetEnemy(u);if(target){x=UnitGetGameX(target);y=UnitGetGameY(target);}else if(!sub_0000000140704960(u,&x,&y))return 0;SKILLDESC_MissileScatter(u,x,missile,x,y,count,id,level);return 1;}
 
 // 0x000000014089E5D0
 int sub_000000014089E5D0(UNIT* pArg1, int nArg2, int nArg3)
@@ -350,7 +328,7 @@ int sub_000000014089E6D0(UNIT* pArg1, int nArg2, int nArg3)
         return 0;
     int nLocal5 = sub_000000014089F5B0(pArg1, nArg2, nArg3);
     if (nLocal5 <= 0)
-        nLocal5 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(pLocal2->dwAuraRangeCalc), nArg2, nArg3);
+        nLocal5 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(pLocal2->aurarangecalc), nArg2, nArg3);
     unsigned int nLocal6 = ((unsigned int(*)(UNIT*))UnitGetDwGameVersion)(pArg1);
     int nLocal7 = UnitGetGameX(pLocal4);
     int nLocal8 = UnitGetGameY(pLocal4);
@@ -362,7 +340,7 @@ int sub_000000014089E6D0(UNIT* pArg1, int nArg2, int nArg3)
 int sub_000000014089E9B0(void* pArg1, int nArg2, int nArg3)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14089E9B0* pLocal2 = (Object_14089E9B0*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
+    D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
     if (!pLocal2)
     {
         return 0;
@@ -376,39 +354,39 @@ int sub_000000014089E9B0(void* pArg1, int nArg2, int nArg3)
     int nLocal5 = 0;
     int nLocal6 = 0;
     void* pLocal7 = 0;
-    if (!(pLocal2->a24[0] & ((int*)gdwBitMasks)[2]))
+    if (!(pLocal2->flags[0] & ((int*)gdwBitMasks)[2]))
     {
-        nLocal4 = pLocal2->n162;
-        nLocal5 = pLocal2->n164;
+        nLocal4 = pLocal2->prgoverlay;
+        nLocal5 = pLocal2->prgsound;
         goto L_89ED21;
     }
 #line 870 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp"
-    BC_ASSERT_TEXT(pLocal2->nA0 >= 0 && pLocal2->nA0 < DataTablesGetNumStates(nLocal1), "ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ver)");
-    if (pLocal2->nA0 < 0 || pLocal2->nA0 >= DataTablesGetNumStates(nLocal1))
+    BC_ASSERT_TEXT(pLocal2->wAuraState >= 0 && pLocal2->wAuraState < DataTablesGetNumStates(nLocal1), "ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ver)");
+    if (pLocal2->wAuraState < 0 || pLocal2->wAuraState >= DataTablesGetNumStates(nLocal1))
     {
-        nLocal4 = pLocal2->n162;
-        nLocal5 = pLocal2->n164;
+        nLocal4 = pLocal2->prgoverlay;
+        nLocal5 = pLocal2->prgsound;
         goto L_89ED21;
     }
 #line 877 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp"
-    BC_ASSERT_TEXT((short)pLocal2->a74[0] >= 0 && (short)pLocal2->a74[0] < DataTablesGetNumStats(nLocal1), "ptSkill->wAuraStat[0] >= 0 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ver)");
-    if ((short)pLocal2->a74[0] < 0 || (short)pLocal2->a74[0] >= DataTablesGetNumStats(nLocal1))
+    BC_ASSERT_TEXT((short)((unsigned short*)pLocal2->wAuraStat)[0] >= 0 && (short)((unsigned short*)pLocal2->wAuraStat)[0] < DataTablesGetNumStats(nLocal1), "ptSkill->wAuraStat[0] >= 0 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ver)");
+    if ((short)((unsigned short*)pLocal2->wAuraStat)[0] < 0 || (short)((unsigned short*)pLocal2->wAuraStat)[0] >= DataTablesGetNumStats(nLocal1))
     {
-        nLocal4 = pLocal2->n162;
-        nLocal5 = pLocal2->n164;
+        nLocal4 = pLocal2->prgoverlay;
+        nLocal5 = pLocal2->prgsound;
         goto L_89ED21;
     }
-    pLocal7 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, pLocal2->nA0);
+    pLocal7 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, pLocal2->wAuraState);
     if (!pLocal7)
     {
-        nLocal4 = pLocal2->n162;
-        nLocal5 = pLocal2->n164;
+        nLocal4 = pLocal2->prgoverlay;
+        nLocal5 = pLocal2->prgsound;
         goto L_89ED21;
     }
-    nLocal6 = STATLIST_GetStatValue(nLocal1, (D2StatListStrc*)pLocal7, (short)pLocal2->a74[0], 0);
+    nLocal6 = STATLIST_GetStatValue(nLocal1, (D2StatListStrc*)pLocal7, (short)((unsigned short*)pLocal2->wAuraStat)[0], 0);
     nLocal6 = ((nLocal6 > 1 ? nLocal6 : 1) < 3 ? (nLocal6 > 1 ? nLocal6 : 1) : 3) - 1;
-    nLocal4 = pLocal2->n162 + nLocal6;
-    nLocal5 = pLocal2->n164 + nLocal6;
+    nLocal4 = pLocal2->prgoverlay + nLocal6;
+    nLocal5 = pLocal2->prgsound + nLocal6;
 L_89ED21:;
     sub_000000014053BCA0(pLocal3, nLocal4, 2, 0, 0, 0, 0);
     SOUNDINST_PlaySound(nLocal5, (UNIT*)pArg1, 0, 0, 0);
@@ -419,7 +397,7 @@ L_89ED21:;
 int sub_000000014089ED90(void* pArg1, int nArg2, int nArg3)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14089ED90* pLocal2 = (Object_14089ED90*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
+    D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
     if (!pLocal2)
     {
         return 0;
@@ -428,39 +406,39 @@ int sub_000000014089ED90(void* pArg1, int nArg2, int nArg3)
     int nLocal4 = 0;
     void* pLocal5 = 0;
     int nLocal6 = 0;
-    if (!(pLocal2->a24[0] & ((int*)gdwBitMasks)[2]))
+    if (!(pLocal2->flags[0] & ((int*)gdwBitMasks)[2]))
     {
-        nLocal3 = pLocal2->n162;
-        nLocal4 = pLocal2->n164;
+        nLocal3 = pLocal2->prgoverlay;
+        nLocal4 = pLocal2->prgsound;
         goto L_89F0DA;
     }
 #line 927 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp"
-    BC_ASSERT_TEXT(pLocal2->nA0 >= 0 && pLocal2->nA0 < DataTablesGetNumStates(nLocal1), "ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ver)");
-    if (pLocal2->nA0 < 0 || pLocal2->nA0 >= DataTablesGetNumStates(nLocal1))
+    BC_ASSERT_TEXT(pLocal2->wAuraState >= 0 && pLocal2->wAuraState < DataTablesGetNumStates(nLocal1), "ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ver)");
+    if (pLocal2->wAuraState < 0 || pLocal2->wAuraState >= DataTablesGetNumStates(nLocal1))
     {
-        nLocal3 = pLocal2->n162;
-        nLocal4 = pLocal2->n164;
+        nLocal3 = pLocal2->prgoverlay;
+        nLocal4 = pLocal2->prgsound;
         goto L_89F0DA;
     }
 #line 934 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp"
-    BC_ASSERT_TEXT((short)pLocal2->a74[0] >= 0 && (short)pLocal2->a74[0] < DataTablesGetNumStats(nLocal1), "ptSkill->wAuraStat[0] >= 0 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ver)");
-    if ((short)pLocal2->a74[0] < 0 || (short)pLocal2->a74[0] >= DataTablesGetNumStats(nLocal1))
+    BC_ASSERT_TEXT((short)((unsigned short*)pLocal2->wAuraStat)[0] >= 0 && (short)((unsigned short*)pLocal2->wAuraStat)[0] < DataTablesGetNumStats(nLocal1), "ptSkill->wAuraStat[0] >= 0 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ver)");
+    if ((short)((unsigned short*)pLocal2->wAuraStat)[0] < 0 || (short)((unsigned short*)pLocal2->wAuraStat)[0] >= DataTablesGetNumStats(nLocal1))
     {
-        nLocal3 = pLocal2->n162;
-        nLocal4 = pLocal2->n164;
+        nLocal3 = pLocal2->prgoverlay;
+        nLocal4 = pLocal2->prgsound;
         goto L_89F0DA;
     }
-    pLocal5 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, pLocal2->nA0);
+    pLocal5 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, pLocal2->wAuraState);
     if (!pLocal5)
     {
-        nLocal3 = pLocal2->n162;
-        nLocal4 = pLocal2->n164;
+        nLocal3 = pLocal2->prgoverlay;
+        nLocal4 = pLocal2->prgsound;
         goto L_89F0DA;
     }
-    nLocal6 = STATLIST_GetStatValue(nLocal1, (D2StatListStrc*)pLocal5, (short)pLocal2->a74[0], 0);
+    nLocal6 = STATLIST_GetStatValue(nLocal1, (D2StatListStrc*)pLocal5, (short)((unsigned short*)pLocal2->wAuraStat)[0], 0);
     nLocal6 = ((nLocal6 > 1 ? nLocal6 : 1) < 3 ? (nLocal6 > 1 ? nLocal6 : 1) : 3) - 1;
-    nLocal3 = pLocal2->n162 + nLocal6;
-    nLocal4 = pLocal2->n164 + nLocal6;
+    nLocal3 = pLocal2->prgoverlay + nLocal6;
+    nLocal4 = pLocal2->prgsound + nLocal6;
 L_89F0DA:;
     sub_000000014053BCA0(pArg1, nLocal3, 2, 0, 0, 0, 0);
     SOUNDINST_PlaySound(nLocal4, (UNIT*)pArg1, 0, 0, 0);
@@ -513,22 +491,22 @@ int sub_000000014089F2E0(UNIT* pArg1, int nArg2)
     D2SkillsTxt* ptSkill = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ver, nArg2);
     if (!ptSkill)
         return -1;
-    if (!(((unsigned char*)&ptSkill->anFlags)[0] & gdwBitMasks[2]))
-        return ptSkill->an140[0];
+    if (!(((unsigned char*)&ptSkill->flags)[0] & gdwBitMasks[2]))
+        return ((short*)&ptSkill->cltmissilea)[0];
 #line 155 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp"
     BC_ASSERT(ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ver));
     if (ptSkill->wAuraState < 0 || ptSkill->wAuraState >= DataTablesGetNumStates(ver))
-        return ptSkill->an140[0];
+        return ((short*)&ptSkill->cltmissilea)[0];
 #line 160 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp"
     BC_ASSERT_TEXT(((short*)&ptSkill->wAuraStat)[0] >= 0 && ((short*)&ptSkill->wAuraStat)[0] < DataTablesGetNumStats(ver), "ptSkill->wAuraStat[0] >= 0 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ver)");
     if (((short*)&ptSkill->wAuraStat)[0] < 0 || ((short*)&ptSkill->wAuraStat)[0] >= DataTablesGetNumStats(ver))
-        return ptSkill->an140[0];
+        return ((short*)&ptSkill->cltmissilea)[0];
     D2StatListStrc* pLocal1 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, ptSkill->wAuraState);
     if (!pLocal1)
-        return ptSkill->an140[0];
+        return ((short*)&ptSkill->cltmissilea)[0];
     int nLocal2 = STATLIST_GetStatValue(ver, pLocal1, ((short*)&ptSkill->wAuraStat)[0], 0);
     nLocal2 = ((nLocal2 > 1 ? nLocal2 : 1) < 3 ? nLocal2 > 1 ? nLocal2 : 1 : 3) - 1;
-    return ptSkill->an140[nLocal2];
+    return ((short*)&ptSkill->cltmissilea)[nLocal2];
 }
 
 // 0x000000014089F5B0
@@ -538,22 +516,22 @@ int sub_000000014089F5B0(UNIT* pArg1, int nArg2, int nArg3)
     D2SkillsTxt* ptSkill = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ver, nArg2);
     if (!ptSkill)
         return 0;
-    if (!(((unsigned char*)&ptSkill->anFlags)[0] & gdwBitMasks[2]))
-        return sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&ptSkill->adw58)[0]), nArg2, nArg3);
+    if (!(((unsigned char*)&ptSkill->flags)[0] & gdwBitMasks[2]))
+        return sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&ptSkill->wProgCalc)[0]), nArg2, nArg3);
 #line 193 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp"
     BC_ASSERT(ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ver));
     if (ptSkill->wAuraState < 0 || ptSkill->wAuraState >= DataTablesGetNumStates(ver))
-        return sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&ptSkill->adw58)[0]), nArg2, nArg3);
+        return sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&ptSkill->wProgCalc)[0]), nArg2, nArg3);
 #line 198 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp"
     BC_ASSERT_TEXT(((short*)&ptSkill->wAuraStat)[0] >= 0 && ((short*)&ptSkill->wAuraStat)[0] < DataTablesGetNumStats(ver), "ptSkill->wAuraStat[0] >= 0 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ver)");
     if (((short*)&ptSkill->wAuraStat)[0] < 0 || ((short*)&ptSkill->wAuraStat)[0] >= DataTablesGetNumStats(ver))
-        return sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&ptSkill->adw58)[0]), nArg2, nArg3);
+        return sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&ptSkill->wProgCalc)[0]), nArg2, nArg3);
     D2StatListStrc* pLocal1 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, ptSkill->wAuraState);
     if (!pLocal1)
-        return sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&ptSkill->adw58)[0]), nArg2, nArg3);
+        return sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&ptSkill->wProgCalc)[0]), nArg2, nArg3);
     int nLocal2 = STATLIST_GetStatValue(ver, pLocal1, ((short*)&ptSkill->wAuraStat)[0], 0);
     nLocal2 = ((nLocal2 > 1 ? nLocal2 : 1) < 3 ? nLocal2 > 1 ? nLocal2 : 1 : 3) - 1;
-    return sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&ptSkill->adw58)[nLocal2]), nArg2, nArg3);
+    return sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&ptSkill->wProgCalc)[nLocal2]), nArg2, nArg3);
 }
 
 // 0x000000014089F970
@@ -565,10 +543,10 @@ int sub_000000014089F970(UNIT* pArg1, int nArg2, int nArg3)
         return 0;
     if (!StatsGetState(pArg1, 12))
     {
-        if (pLocal2->wPrgOverlay > 0 && pLocal2->wPrgOverlay < DataTablesGetNumOverlays(nLocal1))
-            sub_000000014053BCA0(pArg1, pLocal2->wPrgOverlay, 2, 0, 0, 0, 0);
-        if (pLocal2->n164 > 0)
-            SOUNDINST_PlaySound(pLocal2->n164, nullptr, 0, 0, 0);
+        if (pLocal2->prgoverlay > 0 && pLocal2->prgoverlay < DataTablesGetNumOverlays(nLocal1))
+            sub_000000014053BCA0(pArg1, pLocal2->prgoverlay, 2, 0, 0, 0, 0);
+        if (pLocal2->prgsound > 0)
+            SOUNDINST_PlaySound(pLocal2->prgsound, nullptr, 0, 0, 0);
     }
     D2StatListStrc* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 12);
     if (!pLocal3)
@@ -590,7 +568,7 @@ int sub_000000014089F970(UNIT* pArg1, int nArg2, int nArg3)
     }
     else
     {
-        UNITS_SetAnimationFrame(pArg1, pLocal2->n36 - 1);
+        UNITS_SetAnimationFrame(pArg1, pLocal2->seqinput - 1);
         UNITS_SetFrameCount(pArg1, 8);
         sub_00000001409164B0(pLocal3, 7);
     }

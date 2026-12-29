@@ -847,19 +847,19 @@ void* sub_0000000143FCA1F0(Object_143FB8990* pArg1, D2ItemsTxt* pArg2, void* pAr
     pArg1->p10 = pArg3;
     pArg1->n08 = 2;
     D2StringViewStrc tLocal1;
-    sub_0000000140384160((Object_140384160*)(&tLocal1), sub_00000001404D02D0(StrGetStringById((*(short*)&pArg1->p40->wNameStr))));
+    sub_0000000140384160((Object_140384160*)(&tLocal1), sub_00000001404D02D0(StrGetStringById((*(short*)&pArg1->p40->namestr))));
     sub_0000000140387BE0(&pArg1->n18, &tLocal1);
     pArg1->p30 = pArg4;
     Object_143FD2330* pLocal2 = (Object_143FD2330*)sub_0000000143F25270(pArg4);
     if (pLocal2 && (Byte(sub_0000000143FD2330(pLocal2)) == Byte(1) || Byte(sub_0000000143FD2330(pLocal2)) == Byte(14)))
     {
         pArg1->n4C = sub_0000000140A41AB0(pArg1->p40);
-        int nLocal3 = pArg1->p40->n84;
+        int nLocal3 = pArg1->p40->normcode;
         unsigned char nLocal4 = GetGlobalInitParams().gameVersion;
         int nLocal5;
         D2ItemsTxt* pLocal6 = (D2ItemsTxt*)DataTablesGetItemStatsByCode(nLocal4, (unsigned int)nLocal3, &nLocal5);
         if (pLocal6)
-            pArg1->n50 = pLocal6->n10D;
+            pArg1->n50 = pLocal6->level;
     }
     return pArg1;
 }

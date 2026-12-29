@@ -382,7 +382,7 @@ void ACT3Q3_Timer_OpenObject(D2GameStrc* ptGame)
             UNITS_ChangeAnimMode(hObject, 1);
 #line 1130 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q3.cpp"
             D2ObjectsTxt* ptObjectsTxt = (D2ObjectsTxt*)sub_0000000140A82780(ptGame->gameVersion, UnitGetClassEx(hObject, __FILE__, __LINE__));
-            EVENT_SetEvent(ptGame, hObject, 1, 1 + ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+            EVENT_SetEvent(ptGame, hObject, 1, 1 + ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
             pState->nObjectMode = 2;
         }
     }
@@ -737,7 +737,7 @@ void* ACT3Q3_Callback04_ItemPickedUp(D2QuestDataStrc* pArg1, Object_140F38DF0* p
     int nLocal2 = UnitGetClassEx(pArg2->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q3.cpp", 648);
     unsigned char nLocal3 = pLocal1->pGame->gameVersion;
     D2ItemsTxt* pLocal4 = DataTables_GetItemsTxt(nLocal3, nLocal2);
-    if (pLocal1->bNotIntro && pLocal4->n80 == 0x20333367 && pLocal1->bNotIntro)
+    if (pLocal1->bNotIntro && pLocal4->code == 0x20333367 && pLocal1->bNotIntro)
     {
         pLocal1->nStatusFlags = 0;
         QUESTS_UnitIterate(pLocal1, 4, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT3Q3_UnitIterate_StatusCyclerEx, true);

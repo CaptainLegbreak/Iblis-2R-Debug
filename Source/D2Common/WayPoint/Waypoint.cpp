@@ -5,9 +5,9 @@
 #include <cstring>
 #include "bc/assert.h"
 #include "D2Common/WayPointPrivate.h"
+#include "D2R/TableRows.h"
 
 
-struct D2LevelsTxt;
 struct Object_140B2B240;
 struct Object_140B2B240_1;
 struct Object_140B2B330;
@@ -19,11 +19,6 @@ struct Object_140B2B520;
 struct Object_140B2B6B0;
 
 
-struct D2LevelsTxt
-{
-    char _unk0x00[0xEC];
-    unsigned char nEC;                      // 0xEC
-};
 struct Object_140B2B240_1
 {
     unsigned short n00;                 // 0x00
@@ -67,7 +62,6 @@ struct Object_140B2B6B0
 
 extern Object_140B2B520 g_00000001499B8190[];   // 0x00000001499B8190
 extern int g_00000001499B8350;   // 0x00000001499B8350
-
 
 
 static int sub_0000000140B2B750(unsigned short* pArg1);
@@ -154,7 +148,7 @@ int WaypointRecordConvertLevelId(unsigned char nArg1, int nArg2, unsigned short*
         D2LevelsTxt* pLocal1 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(nArg1, nArg2);
         if (pLocal1)
         {
-            *pArg3 = (unsigned short)pLocal1->nEC;
+            *pArg3 = (unsigned short)pLocal1->Waypoint;
             if (*pArg3 != 255)
                 return 1;
         }
@@ -172,7 +166,7 @@ int sub_0000000140B2B6B0(unsigned char nArg1, unsigned short nArg2, Object_140B2
         for (; nLocal1 < DataTablesGetNumLevels(nArg1); ++nLocal1)
         {
             D2LevelsTxt* pLocal2 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(nArg1, nLocal1);
-            if (pLocal2->nEC == nArg2)
+            if (pLocal2->Waypoint == nArg2)
             {
                 pArg3->n00 = nLocal1;
                 return 1;

@@ -215,9 +215,7 @@ struct Object_1404FBCF0_2;
 struct Object_1404FBF30_1;
 struct Object_1404FBF30_2;
 struct Object_1404FBF30_3;
-struct Object_1404FBF30_4;
 struct Object_1404FBF30_5;
-struct Object_1404FBF30_9;
 struct Object_1404FCB70;
 struct Object_1404FCBC0;
 struct Object_1404FCBC0_1;
@@ -1891,11 +1889,6 @@ struct Object_1404FBF30_3
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
 };
-struct Object_1404FBF30_4
-{
-    char _unk0x00[0x15];
-    unsigned char a15[1];
-};
 struct Object_1404FBF30_5
 {
     Object_1404FBF30_5() = default;
@@ -1907,13 +1900,6 @@ struct Object_1404FBF30_5
     unsigned char n08;                  // 0x08
     unsigned char _unk0x09;
     unsigned short _unk0x0A;
-};
-struct Object_1404FBF30_9
-{
-    char _unk0x00[0x4];
-    unsigned char a04[4];
-    unsigned char n08;                  // 0x08
-    unsigned char n09;                  // 0x09
 };
 struct Object_1404FCB70
 {
@@ -3938,7 +3924,7 @@ void Handle_SCMD_PROGRESSIVE_SKILL(void* pArg1)
     {
         return;
     }
-    if (((unsigned char*)&pLocal11->anFlags)[0] & ((int*)gdwBitMasks)[2])
+    if (((unsigned char*)&pLocal11->flags)[0] & ((int*)gdwBitMasks)[2])
     {
         sub_0000000140705C70(pLocal5, pLocal7, nLocal8, nLocal9, nLocal1, (unsigned int)nLocal2, pLocal3->n01);
         return;
@@ -3978,9 +3964,9 @@ void Handle_SCMD_FORCESTOPSKILL(void* pArg1)
             unsigned int nLocal10 = nLocal5 > 0 ? nLocal5 : (unsigned int)sub_000000014036AD40();
             nLocal8 = nLocal10 >= (unsigned int)nLocal9;
         }
-        if ((pLocal6->wSrvDoFunc == 67 || pLocal6->wSrvDoFunc == 77 || pLocal6->wSrvDoFunc == 78 || pLocal6->wSrvDoFunc == 76) && (UnitGetControl(UnitGetControlIndex()) != pLocal2 || nLocal8))
+        if ((pLocal6->srvdofunc == 67 || pLocal6->srvdofunc == 77 || pLocal6->srvdofunc == 78 || pLocal6->srvdofunc == 76) && (UnitGetControl(UnitGetControlIndex()) != pLocal2 || nLocal8))
         {
-            switch ((int)pLocal6->wSrvDoFunc)
+            switch ((int)pLocal6->srvdofunc)
             {
             case 67:
                 sub_000000014072C7D0((UNIT*)pLocal2, nLocal4);
@@ -5594,15 +5580,6 @@ void Handle_SCMD_UNITSTATE_ON_EX(Object_1404FB470* pArg1)
 }
 
 struct D2ClientGlobalsStrc;
-struct Object_1404FB500_2;
-struct Object_1404FB500_2
-{
-    char _unk0x00[0x4];
-    unsigned char an04[1];                  // 0x04
-    char _unk0x05[0x3];
-    unsigned char n08;                      // 0x08
-    unsigned char n09;                      // 0x09
-};
 struct D2ClientGlobalsStrc
 {
     char _unk0x00[0x9CF];
@@ -5629,41 +5606,32 @@ void sub_00000001404FB500(Object_1404FB500* pArg1)
     unsigned char nLocal8 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     while (nLocal7 < 511)
     {
-        Object_1404FB500_2* pLocal9 = (Object_1404FB500_2*)DataTablesGetItemStatCost(nLocal8, nLocal7);
+        D2ItemStatCostTxt* pLocal9 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(nLocal8, nLocal7);
         if (!pLocal9)
         {
             DebugTrace((char const*)"WARNING: sSCmd_UnitStateOnValEx, Attempt to set an invalid stat!  Type: %d, Id: %u, Stat: %d\n", pLocal1->n01, pLocal1->n05, nLocal7);
             return;
         }
-        (void)(pLocal9->n08 > 0 || (_wassert((wchar_t const*)L"ptStat->bSendBits > 0", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12CA), 0));
-        if (pLocal9->n08 <= 0)
+        (void)(pLocal9->bSendBits > 0 || (_wassert((wchar_t const*)L"ptStat->bSendBits > 0", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12CA), 0));
+        if (pLocal9->bSendBits <= 0)
         {
             DebugTrace((char const*)"WARNING: sSCmd_UnitStateOnValEx, Attempt to set an invalid stat!  Type: %d, Id: %u, Stat: %d\n", pLocal1->n01, pLocal1->n05, nLocal7);
             return;
         }
         short nLocal10 = 0;
-        if (pLocal9->n09 > 0)
-            nLocal10 = BITMANIP_ReadSigned(pLocal5, (void*)(unsigned long long)(unsigned int)pLocal9->n09, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12D5);
+        if (pLocal9->bSendParamBits > 0)
+            nLocal10 = BITMANIP_ReadSigned(pLocal5, (void*)(unsigned long long)(unsigned int)pLocal9->bSendParamBits, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12D5);
         int nValue;
-        if (pLocal9->n08 < 32 && pLocal9->an04[0] & gdwBitMasks[1])
-            nValue = BITMANIP_ReadSigned(pLocal5, (void*)(unsigned long long)(unsigned int)pLocal9->n08, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12DA);
+        if (pLocal9->bSendBits < 32 && pLocal9->flags[0] & gdwBitMasks[1])
+            nValue = BITMANIP_ReadSigned(pLocal5, (void*)(unsigned long long)(unsigned int)pLocal9->bSendBits, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12DA);
         else
-            nValue = BITMANIP_Read(pLocal5, (void*)(unsigned long long)(unsigned int)pLocal9->n08, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12DE);
+            nValue = BITMANIP_Read(pLocal5, (void*)(unsigned long long)(unsigned int)pLocal9->bSendBits, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12DE);
         pLocal6 = PLRSKILLS_SetStateStat(pLocal2, pLocal6, nLocal3, nLocal7, nValue, nLocal10);
         nLocal7 = BITMANIP_Read(pLocal5, (void*)9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x12E2);
     }
     PLRSKILLS_StartClientState(pLocal2, nLocal3);
 }
 
-struct Object_1404FB890_2;
-struct Object_1404FB890_2
-{
-    char _unk0x00[0x4];
-    unsigned char an04[1];                  // 0x04
-    char _unk0x05[0x3];
-    unsigned char n08;                      // 0x08
-    unsigned char n09;                      // 0x09
-};
 
 // 0x00000001404FB890
 void sub_00000001404FB890(Object_1404FB890* pArg1)
@@ -5691,26 +5659,26 @@ void sub_00000001404FB890(Object_1404FB890* pArg1)
             int nLocal10 = BITMANIP_Read(pLocal5, (void*)9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x131E);
             while (nLocal10 < 511)
             {
-                Object_1404FB890_2* pLocal11 = (Object_1404FB890_2*)DataTablesGetItemStatCost(nLocal6, nLocal10);
+                D2ItemStatCostTxt* pLocal11 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(nLocal6, nLocal10);
                 if (!pLocal11)
                 {
                     DebugTrace((char const*)"WARNING: sSCmd_UnitStateAllEx, Attempt to set an invalid stat!  Type: %d, Id: %u, Stat: %d\n", pLocal1->n01, pLocal1->n02, nLocal10);
                     return;
                 }
-                (void)(pLocal11->n08 > 0 || (_wassert((wchar_t const*)L"ptStat->bSendBits > 0", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1329), 0));
-                if (pLocal11->n08 <= 0)
+                (void)(pLocal11->bSendBits > 0 || (_wassert((wchar_t const*)L"ptStat->bSendBits > 0", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1329), 0));
+                if (pLocal11->bSendBits <= 0)
                 {
                     DebugTrace((char const*)"WARNING: sSCmd_UnitStateOnValEx, Attempt to set an invalid stat!  Type: %d, Id: %u, Stat: %d\n", pLocal1->n01, pLocal1->n02, nLocal10);
                     return;
                 }
                 short nLocal12 = 0;
-                if (pLocal11->n09 > 0)
-                    nLocal12 = BITMANIP_ReadSigned(pLocal5, (void*)(unsigned long long)(unsigned int)pLocal11->n09, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1334);
+                if (pLocal11->bSendParamBits > 0)
+                    nLocal12 = BITMANIP_ReadSigned(pLocal5, (void*)(unsigned long long)(unsigned int)pLocal11->bSendParamBits, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1334);
                 int nValue;
-                if (pLocal11->n08 < 32 && pLocal11->an04[0] & gdwBitMasks[1])
-                    nValue = BITMANIP_ReadSigned(pLocal5, (void*)(unsigned long long)(unsigned int)pLocal11->n08, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1339);
+                if (pLocal11->bSendBits < 32 && pLocal11->flags[0] & gdwBitMasks[1])
+                    nValue = BITMANIP_ReadSigned(pLocal5, (void*)(unsigned long long)(unsigned int)pLocal11->bSendBits, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1339);
                 else
-                    nValue = BITMANIP_Read(pLocal5, (void*)(unsigned long long)(unsigned int)pLocal11->n08, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x133D);
+                    nValue = BITMANIP_Read(pLocal5, (void*)(unsigned long long)(unsigned int)pLocal11->bSendBits, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x133D);
                 pLocal9 = PLRSKILLS_SetStateStat(pLocal2, pLocal9, nLocal7, nLocal10, nValue, nLocal12);
                 nLocal10 = BITMANIP_Read(pLocal5, (void*)9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1341);
             }
@@ -5788,7 +5756,7 @@ void sSCmd_NewMonsterEx(void* pArg1)
     unsigned char nLocal11 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     if (BITMANIP_Read(pLocal7, (void*)1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x13A9))
     {
-        Object_1404FBF30_4* pLocal12 = (Object_1404FBF30_4*)((void*)sub_00000001403A83B0(nLocal11, nLocal4));
+        D2MonStatsExTxt* pLocal12 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nLocal11, nLocal4));
         if (!pLocal12)
         {
             sub_000000014033AAB0(&tLocal1);
@@ -5799,7 +5767,7 @@ void sSCmd_NewMonsterEx(void* pArg1)
         int nLocal14 = 0;
         for (; nLocal14 < 16; ++nLocal14)
         {
-            unsigned char nLocal15 = pLocal12->a15[nLocal14];
+            unsigned char nLocal15 = ((unsigned char*)&pLocal12->n15)[nLocal14];
             unsigned int nLocal16 = nLocal15 < 3 ? 1 : (unsigned int)sub_0000000140507130(nLocal15 - 1);
             aLocal13[nLocal14] = (unsigned char)BITMANIP_Read(pLocal7, (void*)(unsigned long long)nLocal16, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x13B5);
         }
@@ -5890,33 +5858,33 @@ void sSCmd_NewMonsterEx(void* pArg1)
         int nLocal35 = BITMANIP_Read(pLocal7, (void*)9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x141C);
         while (nLocal35 < 511)
         {
-            Object_1404FBF30_9* pLocal36 = (Object_1404FBF30_9*)((void*)DataTablesGetItemStatCost(nLocal11, nLocal35));
+            D2ItemStatCostTxt* pLocal36 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(nLocal11, nLocal35));
             if (!pLocal36)
             {
                 DebugTrace("WARNING: sSCmd_NewMonsterEx, Attempt to set an invalid stat!  Class: %d, Stat: %d\n", pLocal2->n05, nLocal35);
                 sub_000000014033AAB0(&tLocal1);
                 return;
             }
-            pLocal36->n08 > 0 || (_wassert(L"ptStat->bSendBits > 0", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1427), 0);
-            if (pLocal36->n08 <= 0)
+            pLocal36->bSendBits > 0 || (_wassert(L"ptStat->bSendBits > 0", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1427), 0);
+            if (pLocal36->bSendBits <= 0)
             {
                 DebugTrace("WARNING: sSCmd_NewMonsterEx, Attempt to set an invalid stat!  Class: %d, Stat: %d\n", pLocal2->n05, nLocal35);
                 sub_000000014033AAB0(&tLocal1);
                 return;
             }
             unsigned short nLocal37 = 0;
-            if (pLocal36->n09 > 0)
+            if (pLocal36->bSendParamBits > 0)
             {
-                nLocal37 = (unsigned short)BITMANIP_ReadSigned(pLocal7, (void*)(unsigned long long)(unsigned int)pLocal36->n09, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1432);
+                nLocal37 = (unsigned short)BITMANIP_ReadSigned(pLocal7, (void*)(unsigned long long)(unsigned int)pLocal36->bSendParamBits, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1432);
             }
             int nLocal38;
-            if (pLocal36->n08 < 32 && pLocal36->a04[0] & ((int*)gdwBitMasks)[1])
+            if (pLocal36->bSendBits < 32 && pLocal36->flags[0] & ((int*)gdwBitMasks)[1])
             {
-                nLocal38 = BITMANIP_ReadSigned(pLocal7, (void*)(unsigned long long)(unsigned int)pLocal36->n08, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1437);
+                nLocal38 = BITMANIP_ReadSigned(pLocal7, (void*)(unsigned long long)(unsigned int)pLocal36->bSendBits, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1437);
             }
             else
             {
-                nLocal38 = BITMANIP_Read(pLocal7, (void*)(unsigned long long)(unsigned int)pLocal36->n08, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x143B);
+                nLocal38 = BITMANIP_Read(pLocal7, (void*)(unsigned long long)(unsigned int)pLocal36->bSendBits, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x143B);
             }
             if (!pLocal34)
             {

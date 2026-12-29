@@ -10,23 +10,13 @@
 #include "D2Game/MonsterPrivate.h"
 
 
-struct Object_140BCA290_1;
 struct Object_140BCA290_2;
 struct Object_140BCA290_3;
 struct Object_140BCA290_4;
 struct Object_140BCA770;
-struct Object_140BCA880_1;
 struct Object_140BCA880_3;
-struct Object_140BCA880_4;
 
 
-struct Object_140BCA290_1
-{
-    char _unk0x00[0x15];
-    unsigned char n15;                  // 0x15
-    char _unk0x16[0xF];
-    unsigned char n25;                  // 0x25
-};
 struct Object_140BCA290_2
 {
     char _unk0x00[0x10];
@@ -52,31 +42,15 @@ struct Object_140BCA770
     char _unk0x2BE[0xA];
     unsigned char n2C8;                     // 0x2C8
 };
-struct Object_140BCA880_1
-{
-    char _unk0x00[0x3D];
-    unsigned char n3D;                      // 0x3D
-    char _unk0x3E[0x64];
-    short anA2[1];                          // 0xA2
-};
 struct Object_140BCA880_3
 {
     short n00;                              // 0x00
     unsigned char n02;                      // 0x02
     char _unk0x03[0x31];
 };
-struct Object_140BCA880_4
-{
-    char _unk0x00[0x3C];
-    unsigned char an3C[1];                  // 0x3C
-    char _unk0x3D[0x17];
-    short n54;                              // 0x54
-};
 
 extern char g_00000001499C32B8[];   // 0x00000001499C32B8
 extern short g_00000001499C32AC;   // 0x00000001499C32AC
-
-
 
 
 extern "C" int memcmp(const void*, const void*, unsigned long long);
@@ -88,7 +62,7 @@ void sub_0000000140BCA290(unsigned char nArg1, D2SeedStrc* hRand, D2RegionMonste
     BC_ASSERT(hRand);
 #line 112 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterChoose.cpp"
     BC_ASSERT(ptMonsterNode);
-    Object_140BCA290_1* pLocal1 = (Object_140BCA290_1*)((void*)sub_00000001403A83B0(nArg1, ptMonsterNode->nMonsterId));
+    D2MonStatsExTxt* pLocal1 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nArg1, ptMonsterNode->nMonsterId));
     if (!pLocal1)
     {
         return;
@@ -238,11 +212,11 @@ int sub_0000000140BCA880(D2GameStrc* pArg1, D2MonsterRegionStrc* pArg2, ROOM* pA
     void* pLocal1 = sub_000000014090DF90(pArg3);
     if (nArg6 != 0 && !pArg1->bDifficultyLevel)
     {
-        Object_140BCA880_1* pLocal2 = (Object_140BCA880_1*)DATATBLS_GetLevelsTxtRecord(pArg1->gameVersion, pArg2->nLevel);
+        D2LevelsTxt* pLocal2 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(pArg1->gameVersion, pArg2->nLevel);
         if (pLocal2->n3D)
         {
             int nLocal3 = sub_0000000140491100(pLocal1, pLocal2->n3D);
-            int nLocal4 = pLocal2->anA2[nLocal3];
+            int nLocal4 = pLocal2->umon[nLocal3];
             *pArg4 = ((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nLocal4));
             return nLocal4;
         }
@@ -264,9 +238,9 @@ int sub_0000000140BCA880(D2GameStrc* pArg1, D2MonsterRegionStrc* pArg2, ROOM* pA
         ++pLocal6;
     }
     short nLocal8 = pLocal6->n00;
-    Object_140BCA880_4* pLocal9 = (Object_140BCA880_4*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nLocal8));
-    if (pLocal9 && pLocal9->n54 >= 0 && pLocal9->an3C[2] & gdwBitMasks[7] && sub_0000000140491090((D2SeedStrc*)pLocal1, 100) > nArg5)
-        nLocal8 = pLocal9->n54;
+    D2MonStatsTxt* pLocal9 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nLocal8));
+    if (pLocal9 && pLocal9->spawn >= 0 && pLocal9->pdwFlags[2] & gdwBitMasks[7] && sub_0000000140491090((D2SeedStrc*)pLocal1, 100) > nArg5)
+        nLocal8 = pLocal9->spawn;
     if (g_00000001499C32AC != -1)
         nLocal8 = g_00000001499C32AC;
     *pArg4 = ((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nLocal8));

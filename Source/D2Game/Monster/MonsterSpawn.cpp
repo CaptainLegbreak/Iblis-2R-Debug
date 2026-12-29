@@ -12,7 +12,6 @@
 
 
 struct D2AncientItemsStrc;
-struct D2MonStats2Txt;
 struct D2MonsterCreateStrc;
 struct D2PetItemStrc;
 struct D2RectStrc;
@@ -25,12 +24,9 @@ struct Object_14090B890;
 struct Object_14090B9F0;
 struct Object_14095E090_1;
 struct Object_140CA4480;
-struct Object_140CA4570;
-struct Object_140CA4570_2;
 struct Object_140CA47B0;
 struct Object_140CA47B0_1;
 struct Object_140CA4CD0;
-struct Object_140CA53D0_1;
 struct Object_140CA65C0;
 struct Object_140CA65C0_1;
 struct Object_140CA65C0_2;
@@ -49,14 +45,6 @@ struct D2PetItemStrc
 struct D2AncientItemsStrc
 {
     D2PetItemStrc atItems[3];               // 0x00
-};
-struct D2MonStats2Txt
-{
-    int _unk0x00;
-    unsigned char anFlags[4];               // 0x04
-    char nSizeX;                            // 0x08
-    char _unk0x09[0x1];
-    unsigned char nSpawnCollision;          // 0x0A
 };
 struct D2MonsterCreateStrc
 {
@@ -117,18 +105,6 @@ struct Object_140CA4480
 {
     char _unk0x00[0xC];
 };
-struct Object_140CA4570
-{
-    char _unk0x00[0x3B];
-    unsigned char bMonTot;                  // 0x3B
-    char _unk0x3C[0x2];
-    short an3E[1];                          // 0x3E
-};
-struct Object_140CA4570_2
-{
-    char _unk0x00[0x3C];
-    unsigned char an3C[1];                  // 0x3C
-};
 struct Object_140CA47B0
 {
     int n00;                            // 0x00
@@ -143,16 +119,6 @@ struct Object_140CA4CD0
     int n00;                                // 0x00
     int n04;                                // 0x04
     int n08;                                // 0x08
-};
-struct Object_140CA53D0_1
-{
-    char _unk0x00[0x3C];
-    unsigned char an3C[1];                  // 0x3C
-    char _unk0x3D[0x1D];
-    short an5A[1];                          // 0x5A
-    char _unk0x5C[0x6];
-    unsigned char n62;                      // 0x62
-    unsigned char n63;                      // 0x63
 };
 struct Object_140CA65C0
 {
@@ -201,7 +167,6 @@ extern char g_0000000145D2DB90[];   // 0x0000000145D2DB90
 extern const D2AncientItemsStrc gatAncientItems[];   // 0x0000000145D2DB10
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern int g_0000000149EAA2EC;   // 0x0000000149EAA2EC
-
 
 
 static void MONSTERSPAWN_EquipAncientBarbarians(UNIT* hUnit, short nFirstClass);
@@ -372,7 +337,7 @@ int sub_0000000140CA4480(void* pArg1, void* pArg2, int nArg3, int nArg4, UNIT* p
 int sub_0000000140CA4570(D2GameStrc* pArg1, ROOM* pArg2, int nArg3, int nArg4)
 {
     int nLocal1 = RoomGetLevelID(pArg2);
-    Object_140CA4570* ptLevelData = (Object_140CA4570*)DATATBLS_GetLevelsTxtRecord(pArg1->gameVersion, nLocal1);
+    D2LevelsTxt* ptLevelData = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(pArg1->gameVersion, nLocal1);
     short nLocal2 = -1;
 #line 1457 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterSpawn.cpp"
     BC_VERIFY(ptLevelData->bMonTot);
@@ -387,9 +352,9 @@ int sub_0000000140CA4570(D2GameStrc* pArg1, ROOM* pArg2, int nArg3, int nArg4)
         ++nLocal5;
         if (nLocal5 >= ptLevelData->bMonTot)
             nLocal5 = 0;
-        nLocal2 = ptLevelData->an3E[nLocal5];
-        Object_140CA4570_2* pLocal6 = (Object_140CA4570_2*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nLocal2));
-        if (pLocal6->an3C[0] & gdwBitMasks[0])
+        nLocal2 = ptLevelData->mon[nLocal5];
+        D2MonStatsTxt* pLocal6 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nLocal2));
+        if (pLocal6->pdwFlags[0] & gdwBitMasks[0])
             break;
     }
     if (nLocal2 == -1)
@@ -576,10 +541,10 @@ static void MONSTERSPAWN_EquipAncientBarbarians(UNIT* hUnit, short nFirstClass)
         switch (gameCreateInfo.bDifficultyLevel)
         {
         case 1:
-            tItem.dwItemCode = ptItemsTxt->n88;
+            tItem.dwItemCode = ptItemsTxt->ubercode;
             break;
         case 2:
-            tItem.dwItemCode = ptItemsTxt->n8C;
+            tItem.dwItemCode = ptItemsTxt->ultracode;
             break;
         }
         MONSTERAI_CreateAndEquipItem((Object_140E045F0*)(ptGame), hUnit, (Object_140E045F0_1*)((D2PetItemStrc*)&tItem), nItemLevel, sub_0000000140CA51E0((short)nFirstClass));
@@ -590,7 +555,7 @@ static void MONSTERSPAWN_EquipAncientBarbarians(UNIT* hUnit, short nFirstClass)
 static void sub_0000000140CA53D0(D2SpawnStrc* pArg1, UNIT* pArg2)
 {
     int nLocal1 = pArg1->nClassId;
-    Object_140CA53D0_1* pLocal2 = (Object_140CA53D0_1*)DATATBLS_GetMonStatsTxtRecord(pArg1->ptGame->gameVersion, nLocal1);
+    D2MonStatsTxt* pLocal2 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(pArg1->ptGame->gameVersion, nLocal1);
     if (!pLocal2)
         return;
     int nLocal3;
@@ -599,40 +564,40 @@ static void sub_0000000140CA53D0(D2SpawnStrc* pArg1, UNIT* pArg2)
     unsigned short nLocal5 = 64;
     if (pArg1->wFlags & 0x10)
         nLocal5 |= 16;
-    if (pLocal2->an5A[0] >= 0 && pLocal2->an5A[0] < DataTablesGetMonsterCount(pArg1->ptGame->gameVersion))
+    if (pLocal2->minion[0] >= 0 && pLocal2->minion[0] < DataTablesGetMonsterCount(pArg1->ptGame->gameVersion))
     {
         int nLocal6;
         unsigned char nLocal7;
         if ((nLocal6 = sub_00000001403A84D0(pArg1->ptGame->gameVersion, nLocal1), (nLocal7 = pArg1->ptGame->gameVersion, sub_00000001403A8E10(nLocal7, (int)nLocal6))) == 261)
         {
-            int nLocal8 = pLocal2->an3C[0] & gdwBitMasks[5];
+            int nLocal8 = pLocal2->pdwFlags[0] & gdwBitMasks[5];
             int nLocal9 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterSpawn.cpp", 150);
             sub_0000000140CC45A0(pLocal4, pArg2, nLocal9, 1, 1, nLocal8);
-            int nLocal10 = pLocal2->n63;
-            int nLocal11 = pLocal2->n62;
+            int nLocal10 = pLocal2->PartyMax;
+            int nLocal11 = pLocal2->PartyMin;
             D2SeedStrc* pLocal12 = UNITS_GetSeed(pArg2);
             int nLocal13 = sub_000000014063A140(pLocal12, nLocal11, nLocal10);
-            sub_0000000140CA47B0(pLocal4, pArg2, pLocal2->an5A[0], 1, nLocal13, pArg1->wFlags & 4 ? 0 : 1, nLocal5);
+            sub_0000000140CA47B0(pLocal4, pArg2, pLocal2->minion[0], 1, nLocal13, pArg1->wFlags & 4 ? 0 : 1, nLocal5);
             return;
         }
-        if (pLocal2->an3C[0] & gdwBitMasks[4])
+        if (pLocal2->pdwFlags[0] & gdwBitMasks[4])
         {
-            int nLocal15 = pLocal2->an3C[0] & gdwBitMasks[5];
+            int nLocal15 = pLocal2->pdwFlags[0] & gdwBitMasks[5];
             int nLocal16 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterSpawn.cpp", 158);
             sub_0000000140CC45A0(pLocal4, pArg2, nLocal16, 1, 1, nLocal15);
         }
         int nLocal17 = 0;
         int nLocal18 = 0;
-        if (pLocal2->an5A[1] >= 0 && pLocal2->an5A[1] < DataTablesGetMonsterCount(pArg1->ptGame->gameVersion))
+        if (pLocal2->minion[1] >= 0 && pLocal2->minion[1] < DataTablesGetMonsterCount(pArg1->ptGame->gameVersion))
             ++nLocal18;
-        int nLocal19 = pLocal2->n63;
-        int nLocal20 = pLocal2->n62;
+        int nLocal19 = pLocal2->PartyMax;
+        int nLocal20 = pLocal2->PartyMin;
         D2SeedStrc* pLocal21 = UNITS_GetSeed(pArg2);
         int nLocal22 = sub_000000014063A140(pLocal21, nLocal20, nLocal19);
         for (int nLocal23 = 0; nLocal23 < nLocal22; ++nLocal23)
         {
-            UNIT* pLocal24 = (UNIT*)((void*(*)(void*, void*, int, int, int, unsigned short))sub_0000000140CA4040)(pLocal4, pArg2, pLocal2->an5A[nLocal17], 1, 4, nLocal5);
-            if (pLocal24 && pLocal2->an3C[0] & gdwBitMasks[4])
+            UNIT* pLocal24 = (UNIT*)((void*(*)(void*, void*, int, int, int, unsigned short))sub_0000000140CA4040)(pLocal4, pArg2, pLocal2->minion[nLocal17], 1, 4, nLocal5);
+            if (pLocal24 && pLocal2->pdwFlags[0] & gdwBitMasks[4])
             {
                 sub_0000000140CC45A0(pLocal4, pLocal24, UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterSpawn.cpp", 173), 1, 0, 0);
                 AIGENERAL_AllocMinionList(pLocal4, pArg2, pLocal24);
@@ -911,13 +876,13 @@ static UNIT* D2GAME_SpawnNormalMonster(D2SpawnStrc* ptSpawn)
     D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(ptSpawn->ptGame->gameVersion, ptSpawn->nClassId));
     if (!ptMonsterStats)
         return nullptr;
-    D2MonStats2Txt* ptMonsterStats2 = (D2MonStats2Txt*)((void*)sub_00000001403A83B0(ptSpawn->ptGame->gameVersion, ptSpawn->nClassId));
+    D2MonStatsExTxt* ptMonsterStats2 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(ptSpawn->ptGame->gameVersion, ptSpawn->nClassId));
     if (!ptMonsterStats2)
         return nullptr;
     ROOM* hRoom = ptSpawn->hRoom;
     unsigned short wFlags = ptSpawn->wFlags;
     int nCollision;
-    switch (ptMonsterStats2->nSpawnCollision)
+    switch (ptMonsterStats2->spawnCol)
     {
     case 0:
         nCollision = 0x3C01;
@@ -973,7 +938,7 @@ static UNIT* D2GAME_SpawnNormalMonster(D2SpawnStrc* ptSpawn)
     int nFoundX;
     int nFoundY;
     nFoundX = nFoundY = 0;
-    if (ptMonsterStats2->nSpawnCollision == 1 && (ptSpawn->nClassId < 258 || ptSpawn->nClassId > 263) && ptSpawn->nClassId != 153)
+    if (ptMonsterStats2->spawnCol == 1 && (ptSpawn->nClassId < 258 || ptSpawn->nClassId > 263) && ptSpawn->nClassId != 153)
     {
         nRadius = 0x7FFFFFFF;
         nMaxRadius = 0;
@@ -1058,7 +1023,7 @@ static UNIT* D2GAME_SpawnNormalMonster(D2SpawnStrc* ptSpawn)
             }
             if (bFree)
                 bFree = sub_0000000140EB2C20(ptSpawn->ptGame->gameVersion, ptSpawn->nClassId, hRoom, tPos.nX, tPos.nY, 1);
-            if (bFree && (!((unsigned short(*)(void*, int, int, int, int))sub_0000000140A355A0)(hRoom, tPos.nX, tPos.nY, ptMonsterStats2->nSizeX, nCollision) || ptSpawn->wFlags & 0x80))
+            if (bFree && (!((unsigned short(*)(void*, int, int, int, int))sub_0000000140A355A0)(hRoom, tPos.nX, tPos.nY, ptMonsterStats2->SizeX, nCollision) || ptSpawn->wFlags & 0x80))
             {
                 nFoundX = tPos.nX;
                 nFoundY = tPos.nY;
@@ -1085,7 +1050,7 @@ static UNIT* D2GAME_SpawnNormalMonster(D2SpawnStrc* ptSpawn)
         if (hUnit)
         {
             int bNoCount = wFlags & 8;
-            if (ptMonsterStats->anFlags[2] & gdwBitMasks[2])
+            if (ptMonsterStats->pdwFlags[2] & gdwBitMasks[2])
                 bNoCount = 1;
             MonsterRegion_IncSpawnCount(&((void**)&ptSpawn->ptGame->aptMonsterRegions)[0], hRoom, hUnit, bNoCount);
             void* ptCoordList;
@@ -1094,7 +1059,7 @@ static UNIT* D2GAME_SpawnNormalMonster(D2SpawnStrc* ptSpawn)
             else
                 ptCoordList = DUNGEON_GetRoomCoordListAtSubtile(hRoom, nFoundX, nFoundY);
             sub_0000000140CA3CE0(hUnit, ptCoordList);
-            switch (ptMonsterStats->nAlign)
+            switch (ptMonsterStats->Align)
             {
             case 1:
                 SUNIT_SetAlignment(hUnit, 2, 1);

@@ -8,12 +8,12 @@
 #include "D2Common/CmnRand.h"
 #include "D2HaltAssert.h"
 #include "D2Common/DrlgPrivate.h"
+#include "D2R/TableRows.h"
 
 
 struct D2ItemStrc;
 struct IAllocator;
 struct Interface_140B8A490;
-struct Object_140B88700;
 struct Object_140B88700_2;
 struct Object_140B893D0_1;
 struct Object_140B893D0_2;
@@ -32,13 +32,6 @@ struct Interface_140B8A490
 {
     virtual void vf0();
     virtual void vf1(void*, int);
-};
-struct Object_140B88700
-{
-    char _unk0x00[0xC];
-    int an0C[1];                            // 0x0C
-    char _unk0x10[0x8];
-    int an18[1];                            // 0x18
 };
 struct Object_140B88700_2
 {
@@ -65,7 +58,6 @@ extern int g_0000000145D00420[];   // 0x0000000145D00420
 extern Object_140B88700_2 g_0000000145D00430[];   // 0x0000000145D00430
 
 
-
 void sub_0000000140B8A490(void* pArg1, void* pArg2);
 static D2ItemStrc* sub_0000000140B8A4E0(const char* szName, unsigned long long nCount);
 
@@ -73,7 +65,7 @@ static D2ItemStrc* sub_0000000140B8A4E0(const char* szName, unsigned long long n
 // 0x0000000140B88700
 void sub_0000000140B88700(unsigned char nArg1, DRLG_LEVEL* ptDrlgLevel)
 {
-    Object_140B88700* pLocal1;
+    D2LevelDefTxt* pLocal1;
     DRLG* pLocal2;
     int nLocal3;
     int nLocal4;
@@ -86,10 +78,10 @@ void sub_0000000140B88700(unsigned char nArg1, DRLG_LEVEL* ptDrlgLevel)
     case 76:
     case 77:
     case 78:
-        pLocal1 = (Object_140B88700*)DATATBLS_GetLevelDefRecord(nArg1, 76);
+        pLocal1 = (D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nArg1, 76);
         pLocal2 = ptDrlgLevel->ptDrlg;
-        nLocal4 = pLocal1->an0C[(unsigned long long)(unsigned int)pLocal2->n850] / 32;
-        nLocal5 = pLocal1->an18[(unsigned long long)(unsigned int)pLocal2->n850] / 32;
+        nLocal4 = pLocal1->SizeX[(unsigned long long)(unsigned int)pLocal2->n850] / 32;
+        nLocal5 = pLocal1->SizeY[(unsigned long long)(unsigned int)pLocal2->n850] / 32;
         nLocal6 = 0;
         nLocal3 = sub_0000000140491090((D2SeedStrc*)(&ptDrlgLevel->tSeed), ptDrlgLevel->n1D0 == 3 ? 6 : 2);
         nFileIndex = 0;

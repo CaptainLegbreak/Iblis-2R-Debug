@@ -6,11 +6,11 @@
 #include <intrin.h>
 #include "D2Common/CmnAccess.h"
 #include "D2Common/DataTblsPrivate.h"
+#include "D2R/TableRows.h"
 
 
 struct Array_140B2E0A0;
 struct BinField;
-struct D2ItemTypesTxt;
 struct Element_140B2E0A0;
 struct Object_140B2BEA0;
 struct Object_140B2BEA0_1;
@@ -55,13 +55,6 @@ struct BinField
     int nLength;                            // 0x0C
     long long nOffset;                      // 0x10
     void* pLink;                            // 0x18
-};
-struct D2ItemTypesTxt
-{
-    char _unk0x00[0xA4];
-    unsigned char nA4;                      // 0xA4
-    char _unk0xA5[0x2F];
-    unsigned char nD4;                      // 0xD4
 };
 struct Element_140B2E0A0
 {
@@ -203,9 +196,6 @@ struct sub_0000000140B2E500_Vector
 };
 
 
-
-
-
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x0000000140B2BEA0
@@ -259,13 +249,13 @@ void sub_0000000140B2C570(unsigned char nArg1)
 // 0x0000000140B2C5D0
 int sub_0000000140B2C5D0_GetItemTypeThrowable(unsigned char nDataFlag, int nItemType)
 {
-    D2ItemTypesTxt* pItemTypesTxtRecord = ((D2ItemTypesTxt*)sub_00000001403A86A0(nDataFlag, nItemType));
+    D2OverlayTxt* pItemTypesTxtRecord = ((D2OverlayTxt*)sub_00000001403A86A0(nDataFlag, nItemType));
     if (!pItemTypesTxtRecord)
     {
         return 0;
     }
 
-    return pItemTypesTxtRecord->nA4;
+    return pItemTypesTxtRecord->PreDraw;
 }
 
 // 0x0000000140B2C620
@@ -293,13 +283,13 @@ int sub_0000000140B2C670(unsigned char nArg1, int nArg2)
 // 0x0000000140B2C6C0
 int sub_0000000140B2C6C0_GetItemTypeThrowable(unsigned char nDataFlag, int nItemType)
 {
-    D2ItemTypesTxt* pItemTypesTxtRecord = ((D2ItemTypesTxt*)sub_00000001403A86A0(nDataFlag, nItemType));
+    D2OverlayTxt* pItemTypesTxtRecord = ((D2OverlayTxt*)sub_00000001403A86A0(nDataFlag, nItemType));
     if (!pItemTypesTxtRecord)
     {
         return 0;
     }
 
-    return pItemTypesTxtRecord->nD4;
+    return pItemTypesTxtRecord->Trans;
 }
 
 // 0x0000000140B2C710

@@ -16,7 +16,6 @@
 
 struct Buffer;
 struct Class_1403BD260;
-struct D2DifficultyLevelsTxt;
 struct D2InventoryStrc;
 struct D2UnitStrc;
 struct LootFilterString;
@@ -132,7 +131,6 @@ struct Object_1408576D0_3;
 struct Object_1408576D0_4;
 struct Object_140857A50;
 struct Object_140857A50_2;
-struct Object_140857D80;
 struct Object_140857D80_2;
 struct Object_140857F40;
 struct Object_1408581F0;
@@ -145,16 +143,12 @@ struct Object_140859220;
 struct Object_140859220_1;
 struct Object_140859220_2;
 struct Object_140859410;
-struct Object_1408594D0_1;
-struct Object_1408597A0;
 struct Object_1408597A0_3;
-struct Object_140859B80_1;
 struct Object_140859B80_3;
 struct Object_140859FB0_1;
 struct Object_14085A120;
 struct Object_14085A120_1;
 struct Object_14085A120_2;
-struct Object_14085A120_3;
 struct Object_14085A120_5;
 struct Object_14085A120_7;
 struct Object_14085A120_9;
@@ -180,11 +174,6 @@ struct Class_1403BD260
 {
     bool operator==(void*);   // 0x00000001403BD260
     void* _unk0x00[1];
-};
-struct D2DifficultyLevelsTxt
-{
-    char _unk0x00[0x18];
-    int dwAiCurseDivisor;                   // 0x18
 };
 struct LootFilterString
 {
@@ -684,11 +673,6 @@ struct Object_140857A50_2
 {
     char _unk0x00[0x20];
 };
-struct Object_140857D80
-{
-    char _unk0x00[0xFC];
-    short anFC[1];                          // 0xFC
-};
 struct Object_140857D80_2
 {
     char _unk0x00[0x100];
@@ -733,24 +717,9 @@ struct Object_140859410
 {
     char _unk0x00[0x100];
 };
-struct Object_1408594D0_1
-{
-    char _unk0x00[0xFC];
-    unsigned short aFC[1];
-};
-struct Object_1408597A0
-{
-    char _unk0x00[0xFC];
-    short anFC[1];                          // 0xFC
-};
 struct Object_1408597A0_3
 {
     char _unk0x00[0x100];
-};
-struct Object_140859B80_1
-{
-    char _unk0x00[0xFC];
-    unsigned short aFC[1];
 };
 struct Object_140859B80_3
 {
@@ -778,15 +747,6 @@ struct Object_14085A120_1
 struct Object_14085A120_2
 {
     char _unk0x00[0x18];
-};
-struct Object_14085A120_3
-{
-    char _unk0x00[0x8];
-    unsigned short an08[1];                 // 0x08
-    char _unk0x0A[0xA];
-    int an14[1];                            // 0x14
-    char _unk0x18[0x10];
-    int an28[1];                            // 0x28
 };
 struct Object_14085A120_5
 {
@@ -943,11 +903,11 @@ static void* sub_0000000140858F10(void* pArg1, unsigned short nArg2, unsigned sh
 static void sub_0000000140859030(void* pArg1, unsigned short nArg2, unsigned short nArg3, int nArg4, unsigned char nArg5, unsigned char nArg6);
 static void sub_0000000140859220(void* pArg1, unsigned short nArg2, unsigned short nArg3, int nArg4, int nArg5);
 static void sub_0000000140859410(void* pArg1, unsigned short nArg2, int nArg3);
-static void SKILLDESC_AddSummonDamage(void* pArg1, void* pArg2, int nArg3, Object_1407034E0* pArg4, int nArg5);
+static void SKILLDESC_AddSummonDamage(void* pArg1, void* pArg2, int nArg3, D2SkillsTxt* pArg4, int nArg5);
 static void sub_00000001408597A0(UNIT* pArg1, void* pArg2, int nArg3, D2SkillsTxt* pArg4, unsigned short nArg5, int nArg6, int nArg7, int nArg8);
 static void* SKILLDESC_AddNextLevelParam(unsigned char nArg1, void* pArg2, int nArg3, int nArg4);
 static void SKILLDESC_AddAttackInfo(unsigned char nArg1, void* pArg2, void* pArg3, int nArg4, D2SkillsTxt* pArg5, int nArg6);
-static void sub_0000000140859B80(void* pArg1, void* pArg2, int nArg3, Object_1407034E0* pArg4, unsigned short nArg5, int nArg6);
+static void sub_0000000140859B80(void* pArg1, void* pArg2, int nArg3, D2SkillsTxt* pArg4, unsigned short nArg5, int nArg6);
 static void* sub_0000000140859FB0(void* pArg1, void* pArg2, int nArg3, unsigned short nArg4);
 static void sub_000000014085A120(UNIT* pArg1, UNIT* pArg2, Object_14085A120* pArg3);
 static void sub_000000014085A630(void* pArg1, void* pArg2, D2SkillsTxt* pArg3, unsigned short nArg4, unsigned short nArg5, unsigned char nArg6);
@@ -1181,7 +1141,7 @@ void* sub_0000000140848EA0(void* pArg1, void* pArg2, int nArg3, int nArg4, int n
     }
     else
     {
-        int nLocal17 = pLocal3->nAiRating + nArg4;
+        int nLocal17 = pLocal3->reqlevel + nArg4;
         void* pLocal18 = StrGetStringByKey(blz::string_view("skilldesc3"));
         Object_140848EA0_3 tLocal19;
         ((int(*)(char (&)[256], const char*, ...))sub_0000000140381040)(*(char(*)[0x100])&tLocal19, (char const*)pLocal18, nLocal17);
@@ -1278,7 +1238,7 @@ void* sub_0000000140849AB0(void* pArg1, void* pArg2, int nArg3, int nArg4, int n
     }
     Object_140849AB0 tLocal5;
     sub_000000014040D2D0(&tLocal5, StrGetStringById(0x109C));
-    bool nLocal6 = nArg5 >= pLocal3->nAiRating;
+    bool nLocal6 = nArg5 >= pLocal3->reqlevel;
     unsigned char nLocal7 = 0;
     unsigned char nLocal8 = 1;
     int nLocal9 = 0;
@@ -1310,7 +1270,7 @@ void* sub_0000000140849AB0(void* pArg1, void* pArg2, int nArg3, int nArg4, int n
     }
     if (!nLocal6)
     {
-        int nLocal11 = pLocal3->nAiRating;
+        int nLocal11 = pLocal3->reqlevel;
         void* pLocal12 = StrGetStringByKey(blz::string_view("skilldesc3"));
         Object_140849AB0_3 tLocal13;
         bcSPrintf(&tLocal13, (void*)2048, pLocal12, nLocal11);
@@ -1628,14 +1588,14 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     case 23:
     {
         int nLocal10 = (short)pLocal1->a38[0];
-        Object_14061DA60* missileStats = (Object_14061DA60*)((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, nLocal10));
+        D2MissilesTxt* missileStats = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, nLocal10));
 #line 3733 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         BC_ASSERT(missileStats);
         if (!missileStats)
         {
             return false;
         }
-        int nLocal13 = sub_0000000140AE7410(nArg1, 0, pArg2, missileStats->nBC, nLocal10, nArg6);
+        int nLocal13 = sub_0000000140AE7410(nArg1, 0, pArg2, (*(unsigned int*)&missileStats->Range), nLocal10, nArg6);
 #line 3739 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
         sub_000000014084E960(pArg3, nLocal4, nLocal13, 0);
@@ -1692,20 +1652,20 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         break;
     case 28:
     {
-        Object_14061DA60* missileStats = (Object_14061DA60*)((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, (short)pLocal1->a38[0]));
+        D2MissilesTxt* missileStats = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, (short)pLocal1->a38[0]));
 #line 3795 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         BC_ASSERT(missileStats);
         if (!missileStats)
         {
             return false;
         }
-        sub_000000014084FC30(pArg3, 0x10AE, ((Object_14061DA60*)missileStats)->a5C[0]);
+        sub_000000014084FC30(pArg3, 0x10AE, ((D2MissilesTxt*)missileStats)->Param[0]);
         break;
     }
     case 29:
     {
         int nLocal17 = (short)pLocal1->a38[0];
-        Object_14061DA60* missileStats = (Object_14061DA60*)((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, nLocal17));
+        D2MissilesTxt* missileStats = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, nLocal17));
 #line 3807 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         BC_ASSERT(missileStats);
         if (!missileStats)
@@ -1716,26 +1676,26 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         {
             sub_000000014040D240(pArg3, StrGetStringById(nLocal4));
         }
-        int nLocal20 = (sub_0000000140AE7410(nArg1, 0, pArg2, missileStats->nBC, nLocal17, nArg6 - 1) << 1) / 3;
+        int nLocal20 = (sub_0000000140AE7410(nArg1, 0, pArg2, (*(unsigned int*)&missileStats->Range), nLocal17, nArg6 - 1) << 1) / 3;
         sub_000000014084F2B0(pArg3, 0x10B6, nLocal20, 0);
         break;
     }
     case 30:
     {
-        Object_14061DA60* missileStats = (Object_14061DA60*)((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, (short)pLocal1->a38[0]));
+        D2MissilesTxt* missileStats = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, (short)pLocal1->a38[0]));
 #line 3823 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         BC_ASSERT(missileStats);
         if (!missileStats)
         {
             return false;
         }
-        int nLocal23 = (short)missileStats->a3A[0];
+        int nLocal23 = (short)((unsigned short*)missileStats->SubMissile)[0];
         void* pLocal24 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, nLocal23));
         if (!pLocal24)
         {
             return false;
         }
-        int nLocal26 = sub_0000000140AE7410(nArg1, 0, pArg2, missileStats->nBC, nLocal23, nArg6);
+        int nLocal26 = sub_0000000140AE7410(nArg1, 0, pArg2, (*(unsigned int*)&missileStats->Range), nLocal23, nArg6);
 #line 3835 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
         sub_000000014084E960(pArg3, nLocal4, nLocal26, 0);
@@ -1778,7 +1738,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         {
             return false;
         }
-        sub_0000000140859B80(pArg2, pArg3, nArg5, (Object_1407034E0*)pArg4, nLocal4, nArg6);
+        sub_0000000140859B80(pArg2, pArg3, nArg5, (D2SkillsTxt*)pArg4, nLocal4, nArg6);
         break;
     }
     case 35:
@@ -1814,7 +1774,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         sub_000000014084F760(pArg3, nLocal4, nLocal5, nLocal2, nLocal3, 0);
         break;
     case 39:
-        ((void(*)(void*, void*, int, Object_1407034E0*, int, int))SKILLDESC_AddSummonDamage)(pArg2, pArg3, nArg5, (Object_1407034E0*)pArg4, nArg6, nArg7);
+        ((void(*)(void*, void*, int, D2SkillsTxt*, int, int))SKILLDESC_AddSummonDamage)(pArg2, pArg3, nArg5, (D2SkillsTxt*)pArg4, nArg6, nArg7);
         break;
     case 40:
     {
@@ -1946,7 +1906,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         }
 #line 4021 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        SKILLDESC_AddElemRange(pArg3, nLocal2, nLocal3, pArg4->n284, nLocal4);
+        SKILLDESC_AddElemRange(pArg3, nLocal2, nLocal3, pArg4->EType, nLocal4);
         break;
     case 60:
     {
@@ -2196,15 +2156,15 @@ static int sub_000000014084D720(unsigned char nArg1, int nArg2)
 static int sub_000000014084D780(unsigned char nArg1, int nArg2)
 {
     D2DifficultyLevelsTxt* pLocal1 = DATATBLS_GetDifficultyLevelsTxtRecord(nArg1, sub_000000014036AEC0());
-    if (pLocal1->dwAiCurseDivisor <= 0)
+    if (pLocal1->AiCurseDivisor <= 0)
         return nArg2;
-    return nArg2 / pLocal1->dwAiCurseDivisor;
+    return nArg2 / pLocal1->AiCurseDivisor;
 }
 
 // 0x000000014084D7D0
 static void SKILLDESC_ApplyFireMasteryBonus(D2SkillsTxt* pArg1, int* pArg2, int* pArg3)
 {
-    if (!pArg1 || pArg1->n284 != 1)
+    if (!pArg1 || pArg1->EType != 1)
         return;
     int nLocal1 = StatsGetCurrentStat((UNIT*)(UnitGetControl(UnitGetControlIndex())), 329, 0);
     if (nLocal1 != 0)
@@ -2221,7 +2181,7 @@ static void SKILLDESC_ApplyFireMasteryBonus(D2SkillsTxt* pArg1, int* pArg2, int*
 // 0x000000014084D8D0
 static void SKILLDESC_ApplyLightningMasteryBonus(D2SkillsTxt* pArg1, int* pArg2, int* pArg3)
 {
-    if (!pArg1 || pArg1->n284 != 2)
+    if (!pArg1 || pArg1->EType != 2)
         return;
     int nLocal1 = StatsGetCurrentStat((UNIT*)(UnitGetControl(UnitGetControlIndex())), 330, 0);
     if (nLocal1 != 0)
@@ -2304,7 +2264,7 @@ static int SKILLDESC_SumProgressiveBonus()
         int nLocal12 = STATLIST_GetStatValue(nLocal2, pLocal9, 351, 0);
         if (nLocal12 <= 0)
             continue;
-        if (pLocal11->n64 == 1)
+        if (pLocal11->prgdam == 1)
         {
 #line 195 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
             BC_ASSERT_TEXT(((short*)&pLocal11->wAuraStat)[0] >= 0 && ((short*)&pLocal11->wAuraStat)[0] < DataTablesGetNumStats(nLocal2), "skillData->wAuraStat[0] >= 0 && skillData->wAuraStat[0] < DataTablesGetNumStats(ver)");
@@ -2379,23 +2339,23 @@ static void SKILLDESC_GetElemDamage(unsigned char nArg1, void* pArg2, D2SkillsTx
 {
     int nLocal1 = 0;
     int nLocal2 = 0;
-    if (pArg3->n284 == 5)
+    if (pArg3->EType == 5)
     {
-        int nLocal3 = SKILLS_GetElementalLength(nArg1, pArg2, pArg3->n00, nArg4, 1);
+        int nLocal3 = SKILLS_GetElementalLength(nArg1, pArg2, pArg3->skill, nArg4, 1);
         *pArg7 = 2;
-        nLocal1 = SKILLS_GetMinElemDamage(nArg1, pArg2, pArg3->n00, nArg4, 1);
-        nLocal2 = SKILLS_GetMaxElemDamage(nArg1, pArg2, pArg3->n00, nArg4, 1);
+        nLocal1 = SKILLS_GetMinElemDamage(nArg1, pArg2, pArg3->skill, nArg4, 1);
+        nLocal2 = SKILLS_GetMaxElemDamage(nArg1, pArg2, pArg3->skill, nArg4, 1);
         nLocal1 = nLocal1 * nLocal3 >> 8;
         nLocal2 = nLocal2 * nLocal3 >> 8;
     }
     else
     {
-        nLocal1 = SKILLS_GetMinElemDamage(nArg1, pArg2, pArg3->n00, nArg4, 1) >> 8;
-        nLocal2 = SKILLS_GetMaxElemDamage(nArg1, pArg2, pArg3->n00, nArg4, 1) >> 8;
+        nLocal1 = SKILLS_GetMinElemDamage(nArg1, pArg2, pArg3->skill, nArg4, 1) >> 8;
+        nLocal2 = SKILLS_GetMaxElemDamage(nArg1, pArg2, pArg3->skill, nArg4, 1) >> 8;
     }
     if (pArg7)
     {
-        int nLocal4 = SKILLDESC_GetETypeColor(pArg3->n284);
+        int nLocal4 = SKILLDESC_GetETypeColor(pArg3->EType);
         if (nLocal4 != 0)
             *pArg7 = nLocal4;
     }
@@ -2413,18 +2373,18 @@ static void sub_000000014084E3B0(unsigned char nArg1, void* pArg2, int nArg3, in
     {
         if (pArg2)
         {
-            int nLocal2 = SKILLS_CalculateMasteryBonus(pArg2, pLocal1->n10C);
+            int nLocal2 = SKILLS_CalculateMasteryBonus(pArg2, pLocal1->EType);
             int nLocal3 = *pArg7;
             int nLocal4 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal3, nLocal2, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 317);
             int nLocal5 = *pArg7;
             *pArg7 = nLocal5 + nLocal4;
-            int nLocal6 = SKILLS_CalculateMasteryBonus(pArg2, pLocal1->n10C);
+            int nLocal6 = SKILLS_CalculateMasteryBonus(pArg2, pLocal1->EType);
             int nLocal7 = *pArg8;
             int nLocal8 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal7, nLocal6, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 318);
             int nLocal9 = *pArg8;
             *pArg8 = nLocal9 + nLocal8;
         }
-        *pArg9 = SKILLDESC_GetETypeColor(pLocal1->n10C);
+        *pArg9 = SKILLDESC_GetETypeColor(pLocal1->EType);
     }
     else
         *pArg9 = 0;
@@ -2890,7 +2850,7 @@ static void SKILLDESC_AppendManaValue(void* pArg1, int nArg2)
 // 0x00000001408501D0
 static void SKILLDESC_AppendManaCost(void* pArg1, unsigned short nArg2, D2SkillsTxt* pArg3, int nArg4, int nArg5, int nArg6)
 {
-    if (!pArg3->nMana && !pArg3->nLevelMana)
+    if (!pArg3->mana && !pArg3->lvlmana)
     {
         return;
     }
@@ -2901,10 +2861,10 @@ static void SKILLDESC_AppendManaCost(void* pArg1, unsigned short nArg2, D2Skills
     }
     if (nArg2)
     {
-        int nLocal1 = pArg3->nLevelMana << pArg3->nManaShift;
-        int nLocal2 = pArg3->nMana + (nArg4 - 1) * pArg3->nLevelMana << pArg3->nManaShift;
-        nLocal2 = pArg3->n226 << 8 > nLocal2 ? pArg3->n226 << 8 : nLocal2;
-        if (pArg3->nManaShift == 8 || nLocal1 > 256 || nLocal2 > 0x1900)
+        int nLocal1 = pArg3->lvlmana << pArg3->manashift;
+        int nLocal2 = pArg3->mana + (nArg4 - 1) * pArg3->lvlmana << pArg3->manashift;
+        nLocal2 = pArg3->minmana << 8 > nLocal2 ? pArg3->minmana << 8 : nLocal2;
+        if (pArg3->manashift == 8 || nLocal1 > 256 || nLocal2 > 0x1900)
         {
             sub_000000014084EFC0(pArg1, nArg2, nLocal2 >> 8, 0);
             return;
@@ -2926,7 +2886,7 @@ static void sub_00000001408503A0(unsigned char nArg1, void* pArg2, void* pArg3, 
     int nLocal1 = SKILLS_GetElementalLength(nArg1, pArg2, nArg4, nArg6, 0);
     if (nLocal1 != 0)
     {
-        switch (Byte(pArg5->n284))
+        switch (Byte(pArg5->EType))
         {
         case Byte(4):
             sub_000000014084E960(pArg3, 0x10A9, nLocal1, 0);
@@ -2988,7 +2948,7 @@ static void SKILLDESC_GetWeaponDamage(UNIT* pArg1, int* pArg2, int* pArg3, int* 
     nLocal5 += nLocal8;
     nLocal6 += nLocal9;
     if (nArg8 == 0)
-        nArg8 = pLocal1->nSrcDamage;
+        nArg8 = pLocal1->SrcDam;
     if (nArg8 != 128)
     {
         nLocal5 = nLocal5 * nArg8 / 128;
@@ -3003,7 +2963,7 @@ static void SKILLDESC_GetWeaponDamage(UNIT* pArg1, int* pArg2, int* pArg3, int* 
     nArg5 += SKILLS_GetWeaponMasteryBonus(pArg1, pArg9, pArg7, 1);
     int nLocal10 = ((unsigned long long(*)(UNIT*, int, unsigned short))StatsGetCurrentStat)(pArg1, 18, 0);
     int nLocal11 = ((unsigned long long(*)(UNIT*, int, unsigned short))StatsGetCurrentStat)(pArg1, 17, 0);
-    if (((unsigned char*)&pLocal1->anFlags)[0] & gdwBitMasks[3])
+    if (((unsigned char*)&pLocal1->flags)[0] & gdwBitMasks[3])
     {
         int nLocal12 = SKILLDESC_SumProgressiveBonus();
         if (nLocal12 != 0)
@@ -3094,7 +3054,7 @@ static void SKILLDESC_GetElementalDamage(void* pArg1, Object_140850AA0_1* pArg2,
     if (pArg6)
     {
         D2SkillsTxt* pLocal11 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pArg6);
-        if (pLocal11 && ((unsigned char*)&pLocal11->anFlags)[0] & ((int*)gdwBitMasks)[3])
+        if (pLocal11 && ((unsigned char*)&pLocal11->flags)[0] & ((int*)gdwBitMasks)[3])
         {
             SKILLDESC_AddProgressiveDamage((UNIT*)pArg1, (int*)pArg2, (int*)pArg3, (int*)pArg4);
         }
@@ -3206,8 +3166,8 @@ static void SKILLDESC_GetAttackRatingValues(UNIT* pArg1, int* pArg2, int* pArg3,
     }
     int nLocal3 = SKILLS_GetWeaponMasteryBonus(pArg1, pArg6, pArg5, 0);
     nLocal3 += sub_0000000140912590(pArg1, 119, 0);
-    nLocal3 += SKILLS_GetToHitFactor(pArg1, pLocal1->n00, nArg4);
-    if (pLocal1 && ((unsigned char*)&pLocal1->anFlags)[0] & gdwBitMasks[3])
+    nLocal3 += SKILLS_GetToHitFactor(pArg1, pLocal1->skill, nArg4);
+    if (pLocal1 && ((unsigned char*)&pLocal1->flags)[0] & gdwBitMasks[3])
     {
         int nLocal4 = StatsGetCurrentStat(pArg1, 325, 0);
         if (nLocal4 != 0)
@@ -3500,7 +3460,7 @@ static void sub_0000000140852560(unsigned char nArg1, void* pArg2, void* pArg3, 
     if (nArg13)
         SKILLDESC_GetElemDamage(nArg1, pArg2, pArg4, nArg5, &nLocal1, &nLocal2, pArg11);
     *pArg12 = *pArg11;
-    int nLocal3 = pArg4->nSrcDamage;
+    int nLocal3 = pArg4->SrcDam;
     int nLocal4 = 0;
     int nLocal5 = 0;
     int nLocal6 = 0;
@@ -3597,7 +3557,7 @@ static void sub_0000000140852C30(unsigned char nArg1, void* pArg2, void* pArg3, 
 {
     if (!pArg3 || !pArg4)
         return;
-    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, pArg4->n00);
+    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, pArg4->skill);
     if (!pLocal1)
         return;
     int nLocal2 = 0;
@@ -3610,21 +3570,21 @@ static void sub_0000000140852C30(unsigned char nArg1, void* pArg2, void* pArg3, 
     int nLocal8 = pLocal1->a14[1];
     int nLocal9 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal8, nLocal7, nArg5);
     SKILLDESC_WeaponDamageCallback(nArg1, pArg2, &nLocal2, &nLocal3, pArg8, nLocal6, nLocal9, pArg3, 128, nullptr);
-    if (pArg4->nSrcDamage != 128)
+    if (pArg4->SrcDam != 128)
     {
-        nLocal2 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal2, pArg4->nSrcDamage, 128, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x6D1);
-        nLocal3 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal3, pArg4->nSrcDamage, 128, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x6D2);
+        nLocal2 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal2, pArg4->SrcDam, 128, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x6D1);
+        nLocal3 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal3, pArg4->SrcDam, 128, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x6D2);
     }
-    int nLocal10 = SKILLS_GetMinPhysDamage(nArg1, pArg2, pArg4->n00, nArg5, 0) >> 8;
+    int nLocal10 = SKILLS_GetMinPhysDamage(nArg1, pArg2, pArg4->skill, nArg5, 0) >> 8;
     int nLocal11 = nLocal2;
     nLocal2 = nLocal11 + nLocal10;
-    int nLocal12 = SKILLS_GetMaxPhysDamage(nArg1, pArg2, pArg4->n00, nArg5, 0) >> 8;
+    int nLocal12 = SKILLS_GetMaxPhysDamage(nArg1, pArg2, pArg4->skill, nArg5, 0) >> 8;
     int nLocal13 = nLocal3;
     nLocal3 = nLocal13 + nLocal12;
-    int nLocal14 = SKILLS_GetMinElemDamage(nArg1, pArg2, pArg4->n00, nArg5, 1) >> 8;
+    int nLocal14 = SKILLS_GetMinElemDamage(nArg1, pArg2, pArg4->skill, nArg5, 1) >> 8;
     int nLocal15 = nLocal2;
     nLocal2 = nLocal15 + nLocal14;
-    int nLocal16 = SKILLS_GetMaxElemDamage(nArg1, pArg2, pArg4->n00, nArg5, 1) >> 8;
+    int nLocal16 = SKILLS_GetMaxElemDamage(nArg1, pArg2, pArg4->skill, nArg5, 1) >> 8;
     int nLocal17 = nLocal3;
     nLocal3 = nLocal17 + nLocal16;
     Object_140852C30_2 tLocal18;
@@ -3639,7 +3599,7 @@ void sub_0000000140853010(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     {
         return;
     }
-    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, pArg4->n00);
+    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, pArg4->skill);
     if (!pLocal1)
     {
         return;
@@ -3665,7 +3625,7 @@ void sub_0000000140853260(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     {
         return;
     }
-    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, pArg4->n00);
+    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, pArg4->skill);
     if (!pLocal1)
     {
         return;
@@ -3857,11 +3817,11 @@ void SKILLDESC_DrawWeaponStatDamage(unsigned char nArg1, UNIT* pArg2, void* pArg
     int nLocal11 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal2, nLocal5, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x7F2);
     int nLocal12 = nLocal2;
     nLocal2 = nLocal12 + nLocal11;
-    SKILLDESC_AddElementalStatDamage(pArg2, &nLocal1, &nLocal2, pArg4->n284);
+    SKILLDESC_AddElementalStatDamage(pArg2, &nLocal1, &nLocal2, pArg4->EType);
     if (nLocal2 < nLocal1)
         nLocal2 = nLocal1;
     SKILLDESC_GetElemDamage(nArg1, pArg2, pArg4, nArg5, &nLocal1, &nLocal2, pArg8);
-    int nLocal13 = pArg4->nSrcDamage;
+    int nLocal13 = pArg4->SrcDam;
     nLocal1 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal1, nLocal13, 128, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x7FD);
     nLocal2 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal2, nLocal13, 128, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x7FE);
     Object_140853F30 tLocal14;
@@ -3879,7 +3839,7 @@ void SKILLDESC_DrawSkillDamage(unsigned char nArg1, void* pArg2, void* pArg3, D2
     int nLocal1 = 0;
     int nLocal2 = 0;
     pArg8->n00 = 0;
-    int nLocal3 = pArg4->nSrcDamage;
+    int nLocal3 = pArg4->SrcDam;
     int nLocal4;
     int nLocal5;
     ((void(*)(unsigned char, UNIT*, int*, int*, int*, int, int, void*, int, UNIT*))SKILLDESC_ThrowDamageCallback)(nArg1, (UNIT*)pArg2, &nLocal4, &nLocal5, (int*)pArg8, 0, 0, pArg3, 0, 0);
@@ -3922,7 +3882,7 @@ void SKILLDESC_DrawThrowAndElemDamage(unsigned char nArg1, void* pArg2, void* pA
     int nLocal1 = 0;
     int nLocal2 = 0;
     pArg8->n00 = 0;
-    int nLocal3 = pArg4->nSrcDamage;
+    int nLocal3 = pArg4->SrcDam;
     ((void(*)(unsigned char, UNIT*, int*, int*, int*, int, int, void*, int, UNIT*))SKILLDESC_ThrowDamageCallback)(nArg1, (UNIT*)pArg2, &nLocal1, &nLocal2, (int*)pArg8, 0, 0, pArg3, 0, 0);
     nLocal1 = (int)(long long)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal1, nLocal3, 128, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x842);
     nLocal2 = (int)(long long)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal2, nLocal3, 128, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x843);
@@ -4146,7 +4106,7 @@ void sub_00000001408554A0(unsigned char nArg1, void* pArg2, void* pArg3, Object_
 // 0x00000001408557F0
 void SKILLDESC_DrawSkillWeaponDamage(unsigned char nArg1, UNIT* pArg2, void* pArg3, D2SkillsTxt* pArg4, int nArg5, void* pArg6, void* pArg7, void* pArg8, void* pArg9)
 {
-    int nLocal1 = sub_0000000140AE7590(nArg1, pArg2, (unsigned int)(((int*)&pArg4->dwCalc)[0]), pArg4->n00, nArg5);
+    int nLocal1 = sub_0000000140AE7590(nArg1, pArg2, (unsigned int)(((int*)&pArg4->calc)[0]), pArg4->skill, nArg5);
     sub_0000000140852560(nArg1, pArg2, pArg3, pArg4, nArg5, (void*)((void(*)(unsigned char, void*, void*, void*, void*, int, void*, void*, void*, void*))SKILLDESC_ThrowDamageCallback), nLocal1, 0, (LootFilterString*)pArg6, (LootFilterString*)pArg7, (int*)pArg8, (int*)pArg9, 1);
 }
 
@@ -4208,8 +4168,8 @@ void SKILLDESC_DrawThrowDamage(unsigned char nArg1, UNIT* pArg2, void* pArg3, sh
     if (!INVENTORY_GetEquippedShield(UnitGetInventoryEx(pArg2, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"), 0x96D), &pLocal1))
         return;
     D2ItemsTxt* pLocal2 = DataTables_GetItemsTxt(nArg1, UnitGetClassEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x972));
-    int nLocal3 = pLocal2->nMinDamage;
-    int nLocal4 = pLocal2->nMaxDamage;
+    int nLocal3 = pLocal2->mindam;
+    int nLocal4 = pLocal2->maxdam;
     Object_1409D5AE0* pLocal5 = (Object_1409D5AE0*)sub_00000001409D4A50(pArg2, 117, -1);
     if (pLocal5 && StatsGetState(pArg2, 101))
     {
@@ -4502,7 +4462,7 @@ void sub_0000000140857340(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
 {
     if (!pArg3 || !pArg4)
         return;
-    int nLocal1 = pArg4->n00;
+    int nLocal1 = pArg4->skill;
     Object_1407054E0* pLocal2 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, nLocal1);
     if (pLocal2)
     {
@@ -4547,7 +4507,7 @@ void sub_0000000140857610(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     {
         return;
     }
-    void* pLocal1 = sub_000000014038E6C0(nArg1, pArg4->n00);
+    void* pLocal1 = sub_000000014038E6C0(nArg1, pArg4->skill);
     if (pLocal1)
     {
         ((void(*)(unsigned char, void*, void*, D2SkillsTxt*, int, LootFilterString*, void*, int*, void*))sub_0000000140852C30)(nArg1, pArg2, pArg3, pArg4, nArg5, (LootFilterString*)pArg6, pArg7, (int*)pArg8, pArg9);
@@ -4638,12 +4598,12 @@ void sub_0000000140857A50(unsigned char nArg1, void* pArg2, void* pArg3, Object_
 // 0x0000000140857D80
 static void SKILLDESC_AddSummonLife(unsigned char nArg1, void* pArg2, unsigned short nArg3, int nArg4, int nArg5, int nArg6)
 {
-    Object_140857D80* pLocal1 = (Object_140857D80*)((void*)DATATBLS_GetMonStatsTxtRecord(nArg1, nArg4));
+    D2MonStatsTxt* pLocal1 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nArg1, nArg4));
     if (!pLocal1)
         return;
     int nLocal2 = sub_000000014036AEC0();
     Object_1404078F0_5 tLocal3 = {};
-    int nLocal4 = pLocal1->anFC[nLocal2];
+    int nLocal4 = pLocal1->Level[nLocal2];
     int nLocal5 = sub_000000014036B170();
     if (!DATATBLS_CalculateMonsterStatsByLevel(nArg1, nArg4, nLocal5, nLocal2, nLocal4, 1, &tLocal3, 0))
         return;
@@ -4686,7 +4646,7 @@ static void SKILLDESC_AddSkillElemDamage(unsigned char nArg1, void* pArg2, void*
     {
         nLocal1 >>= 8;
         nLocal2 >>= 8;
-        SKILLDESC_AddElemRange(pArg3, nLocal1, nLocal2, pArg5->n284, nArg7);
+        SKILLDESC_AddElemRange(pArg3, nLocal1, nLocal2, pArg5->EType, nArg7);
     }
 }
 
@@ -4771,7 +4731,7 @@ static void SKILLDESC_AddSkillElemRate(unsigned char nArg1, void* pArg2, void* p
     int nLocal2 = SKILLS_GetMaxElemDamage(nArg1, pArg2, nArg4, nArg6, 1);
     nLocal2 = nLocal2 * 25 * 3;
     nLocal2 >>= 8;
-    unsigned short nLocal3 = SKILLDESC_GetETypeDamageStr(pArg5->n284);
+    unsigned short nLocal3 = SKILLDESC_GetETypeDamageStr(pArg5->EType);
     if (!nLocal3)
         nLocal3 = 0x10A1;
     SKILLDESC_AddElemRatePerSecond(pArg3, nLocal1, nLocal2, 0x10A1);
@@ -4786,7 +4746,7 @@ static void sub_0000000140858760(unsigned char nArg1, void* pArg2, void* pArg3, 
     nLocal2 = nLocal2 * nLocal1 >> 8;
     nLocal3 = nLocal3 * nLocal1 >> 8;
     sub_000000014084E960(pArg3, 0x2B0E, nLocal1, 0);
-    SKILLDESC_AddElemRange(pArg3, nLocal2, nLocal3, pArg5->n284, 0);
+    SKILLDESC_AddElemRange(pArg3, nLocal2, nLocal3, pArg5->EType, 0);
 }
 
 // 0x0000000140858850
@@ -4796,7 +4756,7 @@ static void SKILLDESC_AddSkillElemRateByType(unsigned char nArg1, void* pArg2, v
     int nLocal2 = SKILLS_GetMaxElemDamage(nArg1, pArg2, nArg4, nArg6, 1);
     nLocal1 = nLocal1 * 25 >> 8;
     nLocal2 = nLocal2 * 25 >> 8;
-    unsigned short nLocal3 = SKILLDESC_GetETypeDamageStr(pArg5->n284);
+    unsigned short nLocal3 = SKILLDESC_GetETypeDamageStr(pArg5->EType);
     if (!nLocal3)
         nLocal3 = 0x10A1;
     SKILLDESC_AddElemRatePerSecond(pArg3, nLocal1, nLocal2, nLocal3);
@@ -4947,19 +4907,19 @@ static void sub_0000000140859410(void* pArg1, unsigned short nArg2, int nArg3)
 }
 
 // 0x00000001408594D0
-static void SKILLDESC_AddSummonDamage(void* pArg1, void* pArg2, int nArg3, Object_1407034E0* pArg4, int nArg5)
+static void SKILLDESC_AddSummonDamage(void* pArg1, void* pArg2, int nArg3, D2SkillsTxt* pArg4, int nArg5)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_1408594D0_1* pLocal2 = (Object_1408594D0_1*)DATATBLS_GetMonStatsTxtRecord(nLocal1, pArg4->n110);
+    D2MonStatsTxt* pLocal2 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(nLocal1, pArg4->wSummon);
     if (!pLocal2)
     {
         return;
     }
     Object_1404078F0_5 tLocal7 = {};
-    int nLocal3 = (short)pLocal2->aFC[sub_000000014036AEC0()];
+    int nLocal3 = (short)((unsigned short*)pLocal2->Level)[sub_000000014036AEC0()];
     int nLocal4 = sub_000000014036AEC0();
     int nLocal5 = sub_000000014036B170();
-    int nLocal6 = pArg4->n110;
+    int nLocal6 = pArg4->wSummon;
     DATATBLS_CalculateMonsterStatsByLevel(nLocal1, nLocal6, nLocal5, nLocal4, nLocal3, 8, &tLocal7, 0);
     int nLocal8 = tLocal7.n14;
     int nLocal9 = tLocal7.n18;
@@ -4967,17 +4927,17 @@ static void SKILLDESC_AddSummonDamage(void* pArg1, void* pArg2, int nArg3, Objec
     int nLocal11 = 0;
     for (; nLocal11 < 6; ++nLocal11)
     {
-        if ((short)pArg4->a74[nLocal11] == 25)
+        if ((short)((unsigned short*)pArg4->wAuraStat)[nLocal11] == 25)
         {
-            nLocal10 += sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pArg4->a88[nLocal11], nArg3, nArg5);
+            nLocal10 += sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pArg4->aurastatcalc[nLocal11], nArg3, nArg5);
         }
     }
     int nLocal12 = 0;
     for (; nLocal12 < 14; ++nLocal12)
     {
-        if ((short)pArg4->aBA[nLocal12] == 25)
+        if ((short)((unsigned short*)pArg4->wPassiveStat)[nLocal12] == 25)
         {
-            nLocal10 += sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pArg4->aD8[nLocal12], nArg3, nArg5);
+            nLocal10 += sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pArg4->passivecalc[nLocal12], nArg3, nArg5);
         }
     }
     if (nLocal10)
@@ -4993,12 +4953,12 @@ static void SKILLDESC_AddSummonDamage(void* pArg1, void* pArg2, int nArg3, Objec
 static void sub_00000001408597A0(UNIT* pArg1, void* pArg2, int nArg3, D2SkillsTxt* pArg4, unsigned short nArg5, int nArg6, int nArg7, int nArg8)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_1408597A0* pLocal2 = (Object_1408597A0*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal1, pArg4->wSummon));
+    D2MonStatsTxt* pLocal2 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal1, pArg4->wSummon));
     if (!pLocal2)
         return;
     int nLocal3 = sub_000000014036AEC0();
     Object_1404078F0_5 tLocal4 = {};
-    int nLocal5 = pLocal2->anFC[nLocal3];
+    int nLocal5 = pLocal2->Level[nLocal3];
     int nLocal6 = sub_000000014036B170();
     if (!DATATBLS_CalculateMonsterStatsByLevel(nLocal1, nArg6, nLocal6, nLocal3, nLocal5, 8, &tLocal4, 0))
         return;
@@ -5042,19 +5002,19 @@ static void SKILLDESC_AddAttackInfo(unsigned char nArg1, void* pArg2, void* pArg
 }
 
 // 0x0000000140859B80
-static void sub_0000000140859B80(void* pArg1, void* pArg2, int nArg3, Object_1407034E0* pArg4, unsigned short nArg5, int nArg6)
+static void sub_0000000140859B80(void* pArg1, void* pArg2, int nArg3, D2SkillsTxt* pArg4, unsigned short nArg5, int nArg6)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_140859B80_1* pLocal2 = (Object_140859B80_1*)DATATBLS_GetMonStatsTxtRecord(nLocal1, pArg4->n110);
+    D2MonStatsTxt* pLocal2 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(nLocal1, pArg4->wSummon);
     if (!pLocal2)
     {
         return;
     }
     Object_1404078F0_5 tLocal7 = {};
-    int nLocal3 = (short)pLocal2->aFC[(unsigned int)sub_000000014036AEC0()];
+    int nLocal3 = (short)((unsigned short*)pLocal2->Level)[(unsigned int)sub_000000014036AEC0()];
     int nLocal4 = sub_000000014036AEC0();
     int nLocal5 = sub_000000014036B170();
-    int nLocal6 = pArg4->n110;
+    int nLocal6 = pArg4->wSummon;
     DATATBLS_CalculateMonsterStatsByLevel(nLocal1, nLocal6, nLocal5, nLocal4, nLocal3, 8, &tLocal7, 0);
     int nLocal8 = tLocal7.n14;
     int nLocal9 = tLocal7.n18;
@@ -5062,13 +5022,13 @@ static void sub_0000000140859B80(void* pArg1, void* pArg2, int nArg3, Object_140
     int nLocal11 = 0;
     for (; nLocal11 < 6; ++nLocal11)
     {
-        if ((short)pArg4->a74[nLocal11] == 25)
+        if ((short)((unsigned short*)pArg4->wAuraStat)[nLocal11] == 25)
         {
-            nLocal10 += sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pArg4->a88[nLocal11], nArg3, nArg6);
+            nLocal10 += sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pArg4->aurastatcalc[nLocal11], nArg3, nArg6);
         }
-        if ((short)pArg4->a74[nLocal11] == 111)
+        if ((short)((unsigned short*)pArg4->wAuraStat)[nLocal11] == 111)
         {
-            int nLocal12 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pArg4->a88[nLocal11], nArg3, nArg6);
+            int nLocal12 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pArg4->aurastatcalc[nLocal11], nArg3, nArg6);
             nLocal8 += nLocal12;
             nLocal9 += nLocal12;
         }
@@ -5076,13 +5036,13 @@ static void sub_0000000140859B80(void* pArg1, void* pArg2, int nArg3, Object_140
     int nLocal13 = 0;
     for (; nLocal13 < 14; ++nLocal13)
     {
-        if ((short)pArg4->aBA[nLocal13] == 25)
+        if ((short)((unsigned short*)pArg4->wPassiveStat)[nLocal13] == 25)
         {
-            nLocal10 += sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pArg4->aD8[nLocal13], nArg3, nArg6);
+            nLocal10 += sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pArg4->passivecalc[nLocal13], nArg3, nArg6);
         }
-        if ((short)pArg4->aBA[nLocal13] == 111)
+        if ((short)((unsigned short*)pArg4->wPassiveStat)[nLocal13] == 111)
         {
-            int nLocal14 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pArg4->aD8[nLocal13], nArg3, nArg6);
+            int nLocal14 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pArg4->passivecalc[nLocal13], nArg3, nArg6);
             nLocal8 += nLocal14;
             nLocal9 += nLocal14;
         }
@@ -5109,7 +5069,7 @@ static void* sub_0000000140859FB0(void* pArg1, void* pArg2, int nArg3, unsigned 
         for (; pLocal2; pLocal2 = SKILLS_GetNextSkill((D2SkillStrc*)pLocal2))
         {
             D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pLocal2);
-            if (pLocal3 && pLocal3->n00 == nArg3)
+            if (pLocal3 && pLocal3->skill == nArg3)
             {
                 int nLocal4 = sub_00000001409D7780(pLocal2);
                 if (nLocal4 > 0)
@@ -5141,7 +5101,7 @@ static void sub_000000014085A120(UNIT* pArg1, UNIT* pArg2, Object_14085A120* pAr
     void* pLocal10 = sub_00000001408611A0(pLocal8, &tLocal9);
     if (sub_000000014085FB20(pLocal7, pLocal10))
     {
-        Object_14085A120_3* pLocal11 = (Object_14085A120_3*)sub_0000000140A8FA20(pArg2);
+        D2MonStatsExTxt* pLocal11 = (D2MonStatsExTxt*)sub_0000000140A8FA20(pArg2);
         if (pLocal11)
         {
             if (pLocal1->n18 == 0 && pLocal1->n1C)
@@ -5154,14 +5114,14 @@ static void sub_000000014085A120(UNIT* pArg1, UNIT* pArg2, Object_14085A120* pAr
             void* pLocal17 = CUNIT_GetUnitName(pArg2);
             for (int nLocal18 = 0; nLocal18 < 5; ++nLocal18)
             {
-                int nLocal19 = pLocal11->an08[nLocal18];
+                int nLocal19 = ((unsigned short*)&pLocal11->SizeX)[nLocal18];
                 if (nLocal19 < 0 || nLocal19 >= DataTablesGetNumStats(nLocal3))
                     continue;
                 Object_1408E0D90* pLocal20 = (Object_1408E0D90*)((void*)DataTablesGetItemStatCost(nLocal3, nLocal19));
                 if (!pLocal20)
                     continue;
-                int nLocal21 = sub_0000000140AE79A0(nLocal3, pArg2, pArg1, (unsigned int)(pLocal11->an28[nLocal18]));
-                int nLocal22 = pLocal11->an14[nLocal18];
+                int nLocal21 = sub_0000000140AE79A0(nLocal3, pArg2, pArg1, (unsigned int)(((int*)&pLocal11->anCalc)[nLocal18]));
+                int nLocal22 = ((int*)&pLocal11->HitClass)[nLocal18];
                 Object_14085A120_5 tLocal23;
                 if (sub_00000001408E0D90(pLocal20, nLocal21, &tLocal23, nLocal22))
                 {
@@ -5238,7 +5198,7 @@ static unsigned char sub_000000014085A7D0(UNIT* pArg1)
         D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nLocal2);
         if (!pLocal3)
             continue;
-        if (pLocal3->nCharClass == ((char)UnitGetClassEx((UNIT*)((Object_1409F3E10*)pArg1), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"), 0x10BC)))
+        if (pLocal3->charclass == ((char)UnitGetClassEx((UNIT*)((Object_1409F3E10*)pArg1), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"), 0x10BC)))
         {
             void* pLocal4 = sub_00000001409D4A50(pArg1, nLocal2, -1);
             if (pLocal4 && SkillsGetLevel(pArg1, pLocal4, 0, 0))
@@ -5371,7 +5331,7 @@ int sub_0000000140860C00(unsigned char nArg1, int nArg2, int nArg3)
     {
         return 0;
     }
-    return ((int*)&pLocal1->dwParam)[0] + (nArg3 - 1) * ((int*)&pLocal1->dwParam)[1];
+    return ((int*)&pLocal1->Param)[0] + (nArg3 - 1) * ((int*)&pLocal1->Param)[1];
 }
 
 // 0x0000000140860CA0
@@ -5382,6 +5342,6 @@ int sub_0000000140860CA0(unsigned char nArg1, int nArg2)
     {
         return 0;
     }
-    return ((int*)&pLocal1->dwParam)[4];
+    return ((int*)&pLocal1->Param)[4];
 }
 

@@ -7,8 +7,7 @@
 #include "D2Common/CmnAccess.h"
 #include "D2Client/UnitPrivate.h"
 #include "D2Client/Types.h"
-
-
+#include "D2R/TableRows.h"
 
 
 extern unsigned char g_0000000149971A49;   // 0x0000000149971A49
@@ -132,9 +131,9 @@ void sub_000000014065B480(UNIT* pArg1, int nArg2, int nArg3)
         {
             unsigned int nLocal6 = UnitGetClassEx(pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitGfx.cpp", 309);
             unsigned char nLocal7 = UnitGetGameVersion((UNIT const*)pArg1);
-            Object_14039D3B0* pLocal8 = (Object_14039D3B0*)sub_0000000140A82780(nLocal7, nLocal6);
+            D2ObjectsTxt* pLocal8 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal7, nLocal6);
             unsigned int nLocal9 = UNITS_GetAnimOrSeqMode(pArg1);
-            if (pLocal8->aF1[nLocal9] == 2)
+            if (pLocal8->OrderFlag[nLocal9] == 2)
             {
                 nLocal5 = 1;
             }
@@ -181,19 +180,19 @@ void sub_000000014065B480(UNIT* pArg1, int nArg2, int nArg3)
     {
         int nLocal17 = UnitGetClassEx(pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitGfx.cpp", 356);
         unsigned char nLocal18 = UnitGetGameVersion((UNIT const*)pArg1);
-        Object_14061DA60* pLocal19 = (Object_14061DA60*)((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal18, nLocal17));
+        D2MissilesTxt* pLocal19 = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal18, nLocal17));
         if (!pLocal19)
         {
             break;
         }
-        if (sub_000000014053B0F0(pArg1, nArg2, nLocal10 + pLocal19->nC8, nLocal11 + pLocal19->nCA + pLocal19->nCC, 0, 1))
+        if (sub_000000014053B0F0(pArg1, nArg2, nLocal10 + pLocal19->xoffset, nLocal11 + pLocal19->yoffset + pLocal19->zoffset, 0, 1))
         {
             sub_00000001409F59F0(pArg1, 1);
         }
         if (sub_0000000142AE5380() && sub_0000000142AE5380() < 4)
         {
-            int nLocal20 = nLocal10 - sub_00000001403F3050() + pLocal19->nC8;
-            int nLocal21 = nLocal11 - sub_00000001403F3070() + pLocal19->nCA;
+            int nLocal20 = nLocal10 - sub_00000001403F3050() + pLocal19->xoffset;
+            int nLocal21 = nLocal11 - sub_00000001403F3070() + pLocal19->yoffset;
             sub_00000001404E6370(nLocal20, nLocal21, pArg1);
         }
         break;

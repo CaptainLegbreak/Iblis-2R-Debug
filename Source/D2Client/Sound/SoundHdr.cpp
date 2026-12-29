@@ -7,6 +7,7 @@
 #include "bc/assert.h"
 #include "D2Client/SoundPrivate.h"
 #include "D2Client/Types.h"
+#include "D2R/TableRows.h"
 
 
 struct Array_140429660;
@@ -625,8 +626,8 @@ int sub_0000000140421910()
     int nLocal5 = sub_0000000140421EC0();
     if (nLocal5 == 0)
         return 0;
-    Object_140371BB0* pLocal6 = (Object_140371BB0*)DATATBLS_GetLevelsTxtRecord(3, nLocal5);
-    unsigned char nLocal7 = pLocal6->n188;
+    D2LevelsTxt* pLocal6 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(3, nLocal5);
+    unsigned char nLocal7 = pLocal6->SoundEnv;
     return nLocal7;
 }
 

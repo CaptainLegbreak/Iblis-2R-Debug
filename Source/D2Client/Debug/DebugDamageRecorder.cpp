@@ -326,7 +326,7 @@ static void* sub_0000000140876120(void* pArg1, UNIT* pArg2)
         nLocal6 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugDamageRecorder.cpp", 108);
         nLocal7 = UnitGetGameVersion((UNIT const*)pArg2);
         pLocal5 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(nLocal7, nLocal6);
-        sub_0000000140387B90(&tLocal1, pLocal5 ? StrGetStringById((*(short*)&pLocal5->wNameStr)) : g_0000000145C9E116);
+        sub_0000000140387B90(&tLocal1, pLocal5 ? StrGetStringById((*(short*)&pLocal5->NameStr)) : g_0000000145C9E116);
         sub_0000000140387B90(&tLocal3, pArg2 ? CUNIT_GetUnitName(pArg2) : g_0000000145C9E117);
     }
     Buffer tLocal8;

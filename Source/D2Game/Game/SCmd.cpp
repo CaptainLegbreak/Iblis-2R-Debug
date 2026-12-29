@@ -162,12 +162,10 @@ struct Object_140C7B3B0_2;
 struct Object_140C7B3B0_3;
 struct Object_140C7B3B0_5;
 struct Object_140C7B3B0_6;
-struct Object_140C7B3B0_7;
 struct Object_140C7C140;
 struct Object_140C7C240;
 struct Object_140C7C280;
 struct Object_140C7C2D0;
-struct Object_140C7C370;
 struct Object_140C7C370_1;
 struct Object_140C7C530;
 struct Object_140C7C650_1;
@@ -208,8 +206,6 @@ struct Object_140C7E1A0_1;
 struct Object_140C80D30;
 struct Object_140C80D30_in7A070;
 struct Object_140C81380;
-struct Object_140C81380_1;
-struct Object_140C81380_2;
 struct Object_140C82090;
 struct Object_140C82090_1;
 struct Object_140C83480;
@@ -1532,13 +1528,6 @@ struct Object_140C7B3B0_5
 {
     Object_140C7B3B0_6 a00[16];
 };
-struct Object_140C7B3B0_7
-{
-    char _unk0x00[0x4];
-    unsigned char a04[4];
-    unsigned char n08;                  // 0x08
-    unsigned char n09;                  // 0x09
-};
 #pragma pack(push, 1)
 struct Object_140C7C140
 {
@@ -1565,11 +1554,6 @@ struct Object_140C7C2D0
 {
     char _unk0x00[0x6];
     unsigned char n06;                      // 0x06
-};
-struct Object_140C7C370
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                      // 0x02
 };
 struct Object_140C7C370_1
 {
@@ -1848,16 +1832,6 @@ struct Object_140C81380
 {
     UNIT** p00;                             // 0x00
     unsigned char* p08;                     // 0x08
-};
-struct Object_140C81380_1
-{
-    char _unk0x00[0x30];
-    short n30;                              // 0x30
-};
-struct Object_140C81380_2
-{
-    char _unk0x00[0xC];
-    int n0C;                                // 0x0C
 };
 struct Object_140C82090
 {
@@ -3964,30 +3938,30 @@ void SCMD_SendMonsterAssign(void* pArg1, UNIT* pArg2)
                 int nLocal25 = tLocal23.a00[nLocal24].n00 >> 16 & 0xFFFF;
                 unsigned short nLocal26 = (unsigned short)(tLocal23.a00[nLocal24].n00 & 0xFFFF);
                 int nLocal27 = tLocal23.a00[nLocal24].n04;
-                Object_140C7B3B0_7* pLocal28 = (Object_140C7B3B0_7*)DataTablesGetItemStatCost(nLocal1, nLocal25);
+                D2ItemStatCostTxt* pLocal28 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(nLocal1, nLocal25);
                 if (!pLocal28)
                 {
                     continue;
                 }
-                if (!(pLocal28->a04[0] & ((int*)gdwBitMasks)[0]))
+                if (!(pLocal28->flags[0] & ((int*)gdwBitMasks)[0]))
                 {
                     continue;
                 }
-                if (pLocal28->n08 <= 0)
+                if (pLocal28->bSendBits <= 0)
                 {
                     continue;
                 }
-                if (pLocal28->n08 < 32)
+                if (pLocal28->bSendBits < 32)
                 {
-                    if (pLocal28->a04[0] & ((int*)gdwBitMasks)[1])
+                    if (pLocal28->flags[0] & ((int*)gdwBitMasks)[1])
                     {
 #line 4031 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-                        BC_ASSERT_TEXT(nLocal27 > -(1 << pLocal28->n08 - 1) && nLocal27 < 1 << pLocal28->n08 - 1, "nValue > -(1 << (ptStat->bSendBits - 1)) && nValue < (1 << (ptStat->bSendBits - 1))");
+                        BC_ASSERT_TEXT(nLocal27 > -(1 << pLocal28->bSendBits - 1) && nLocal27 < 1 << pLocal28->bSendBits - 1, "nValue > -(1 << (ptStat->bSendBits - 1)) && nValue < (1 << (ptStat->bSendBits - 1))");
                     }
                     else
                     {
 #line 4035 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-                        BC_ASSERT_TEXT(nLocal27 >= 0 && nLocal27 < 1 << pLocal28->n08, "nValue >= 0 && nValue < (1 << ptStat->bSendBits)");
+                        BC_ASSERT_TEXT(nLocal27 >= 0 && nLocal27 < 1 << pLocal28->bSendBits, "nValue >= 0 && nValue < (1 << ptStat->bSendBits)");
                     }
                 }
                 if (!nLocal20)
@@ -3996,13 +3970,13 @@ void SCMD_SendMonsterAssign(void* pArg1, UNIT* pArg2)
                     BitBufferPushInt((Object_1419F3BD0*)pLocal3, 1, 1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0xFCA);
                 }
                 BitBufferPushInt((Object_1419F3BD0*)pLocal3, nLocal25, 9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0xFCD);
-                if (pLocal28->n09)
+                if (pLocal28->bSendParamBits)
                 {
 #line 4048 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-                    BC_ASSERT_TEXT(nLocal26 < 1 << pLocal28->n09, "wParam < (1 << ptStat->bSendParamBits)");
-                    BitBufferPushInt((Object_1419F3BD0*)pLocal3, nLocal26, (unsigned long long)(unsigned int)pLocal28->n09, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0xFD1);
+                    BC_ASSERT_TEXT(nLocal26 < 1 << pLocal28->bSendParamBits, "wParam < (1 << ptStat->bSendParamBits)");
+                    BitBufferPushInt((Object_1419F3BD0*)pLocal3, nLocal26, (unsigned long long)(unsigned int)pLocal28->bSendParamBits, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0xFD1);
                 }
-                BitBufferPushInt((Object_1419F3BD0*)pLocal3, nLocal27, (unsigned long long)(unsigned int)pLocal28->n08, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0xFD3);
+                BitBufferPushInt((Object_1419F3BD0*)pLocal3, nLocal27, (unsigned long long)(unsigned int)pLocal28->bSendBits, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0xFD3);
             }
             if (nLocal20)
             {
@@ -4098,8 +4072,8 @@ void sub_0000000140C7C370(D2ClientStrc* pArg1, UNIT* pArg2, UNIT* pArg3, unsigne
         unsigned char nLocal4 = nLocal3 != -1 ? true : false;
         if (nLocal4)
         {
-            Object_140C7C370* pLocal5 = (Object_140C7C370*)((void*)sub_000000014040F100(nLocal1, nLocal3));
-            if (pLocal5 && !bcStrCmp(&pLocal5->n02, g_0000000145D276F8))
+            D2UniqueItemsTxt* pLocal5 = (D2UniqueItemsTxt*)((void*)sub_000000014040F100(nLocal1, nLocal3));
+            if (pLocal5 && !bcStrCmp(&pLocal5->index, g_0000000145D276F8))
                 sub_0000000140C7C240(pArg1, 27);
         }
         else if (UnitGetItemCode(pArg3) == 0x20647473)
@@ -4814,10 +4788,10 @@ static void sub_0000000140C81380(Object_140C81380* pArg1, UNIT* pArg2)
     unsigned char nLocal2 = *pArg1->p00 && pArg2 && ItemGetQuality(pArg2) == 5 && !*pArg1->p08 ? true : false;
     if (nLocal2)
     {
-        Object_140C81380_1* pLocal3 = (Object_140C81380_1*)((void*)sub_000000014040F000(nLocal1, ItemGetFileIndex(pArg2)));
+        D2SetItemsTxt* pLocal3 = (D2SetItemsTxt*)((void*)sub_000000014040F000(nLocal1, ItemGetFileIndex(pArg2)));
         if (pLocal3)
         {
-            Object_140C81380_2* pLocal4 = (Object_140C81380_2*)((void*)sub_00000001408B8550(nLocal1, pLocal3->n30));
+            D2SetsTxt* pLocal4 = (D2SetsTxt*)((void*)sub_00000001408B8550(nLocal1, pLocal3->set));
             if (pLocal4)
             {
                 int nLocal5 = pLocal4->n0C;

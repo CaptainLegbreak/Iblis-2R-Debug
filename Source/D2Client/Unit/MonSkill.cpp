@@ -8,8 +8,6 @@
 #include "D2Client/Types.h"
 
 
-
-
 // 0x00000001408C6710
 int sub_00000001408C6710(UNIT* pArg1, int nArg2)
 {
@@ -17,7 +15,7 @@ int sub_00000001408C6710(UNIT* pArg1, int nArg2)
     D2MonStatsTxt* pLocal2 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\MonSkill.cpp", 52)));
     if (!pLocal2)
         return 0;
-    Object_1404B0050* pLocal3 = (Object_1404B0050*)DATATBLS_GetMonSoundsTxtRecordFromSoundId(nLocal1, pLocal2->n48);
+    Object_1404B0050* pLocal3 = (Object_1404B0050*)DATATBLS_GetMonSoundsTxtRecordFromSoundId(nLocal1, pLocal2->MonSound);
     if (!pLocal3)
         return 0;
     int nLocal4 = 0;

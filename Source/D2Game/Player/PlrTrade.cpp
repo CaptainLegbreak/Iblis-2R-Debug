@@ -53,7 +53,6 @@ struct D2TradeStateStrc;
 struct D2UndoA;
 struct D2UndoB;
 struct D2UndoBuffer;
-struct D2UniqueItemsTxt;
 struct Game;
 struct Object_140385240;
 struct Object_1404863D0;
@@ -79,31 +78,10 @@ struct Object_140DB14A0_6;
 struct Object_140DB14A0_8;
 struct Object_140DB14A0_9;
 struct Object_140DB2610;
-struct Object_140DB2610_10;
-struct Object_140DB2610_11;
-struct Object_140DB2610_12;
-struct Object_140DB2610_13;
-struct Object_140DB2610_14;
 struct Object_140DB2610_1;
-struct Object_140DB2610_3;
-struct Object_140DB2610_4;
-struct Object_140DB2610_5;
-struct Object_140DB2610_6;
-struct Object_140DB2610_7;
-struct Object_140DB2610_8;
-struct Object_140DB2610_9;
 struct Object_140DB52E0;
 struct Object_140DB5380;
 struct Object_140DB5450;
-struct Object_140DB5450_10;
-struct Object_140DB5450_11;
-struct Object_140DB5450_12;
-struct Object_140DB5450_13;
-struct Object_140DB5450_14;
-struct Object_140DB5450_15;
-struct Object_140DB5450_16;
-struct Object_140DB5450_17;
-struct Object_140DB5450_18;
 struct Object_140DB5450_19;
 struct Object_140DB5450_1;
 struct Object_140DB5450_20;
@@ -111,12 +89,8 @@ struct Object_140DB5450_21;
 struct Object_140DB5450_2;
 struct Object_140DB5450_3;
 struct Object_140DB5450_6;
-struct Object_140DB5450_7;
-struct Object_140DB5450_8;
-struct Object_140DB5450_9;
 struct Object_140DB6A40;
 struct Object_140DB6B20_1;
-struct Object_140DB6B20_2;
 struct Object_140DB6E60;
 struct Object_140DB7030;
 struct Object_140DB70E0;
@@ -609,11 +583,6 @@ struct D2TradeStateStrc
     D2TradeItemsStrc tItems;                // 0x48
     D2TradePlacesStrc tPlaces;              // 0x60
 };
-struct D2UniqueItemsTxt
-{
-    char _unk0x00[0x30];
-    int nCarryOne;                          // 0x30
-};
 struct Object_140DB13D0
 {
     char _unk0x00[0x10];
@@ -721,66 +690,6 @@ struct Object_140DB2610_1
     int n08;                            // 0x08
     char _unk0x0C[0x4];
 };
-struct Object_140DB2610_10
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-};
-struct Object_140DB2610_11
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-};
-struct Object_140DB2610_12
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-};
-struct Object_140DB2610_13
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-};
-struct Object_140DB2610_14
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-};
-struct Object_140DB2610_3
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-};
-struct Object_140DB2610_4
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-};
-struct Object_140DB2610_5
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-};
-struct Object_140DB2610_6
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-};
-struct Object_140DB2610_7
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-};
-struct Object_140DB2610_8
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-};
-struct Object_140DB2610_9
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-};
 #pragma pack(push, 1)
 struct Object_140DB52E0
 {
@@ -812,51 +721,6 @@ struct Object_140DB5450
     char _unk0x0C[0x8];
     Object_140DB5450_1 a14[7];
     unsigned char n4C;                  // 0x4C
-};
-struct Object_140DB5450_10
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-};
-struct Object_140DB5450_11
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-};
-struct Object_140DB5450_12
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-};
-struct Object_140DB5450_13
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-};
-struct Object_140DB5450_14
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-};
-struct Object_140DB5450_15
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-};
-struct Object_140DB5450_16
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-};
-struct Object_140DB5450_17
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-};
-struct Object_140DB5450_18
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
 };
 struct Object_140DB5450_19
 {
@@ -898,21 +762,6 @@ struct Object_140DB5450_6
     char _unk0x06[0x7];
     unsigned char n0D;                  // 0x0D
 };
-struct Object_140DB5450_7
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-};
-struct Object_140DB5450_8
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-};
-struct Object_140DB5450_9
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-};
 struct Object_140DB6A40
 {
     char _unk0x00[0xC0];
@@ -920,15 +769,6 @@ struct Object_140DB6A40
 struct Object_140DB6B20_1
 {
     unsigned char n00;                  // 0x00
-};
-struct Object_140DB6B20_2
-{
-    char _unk0x00[0xFE];
-    unsigned short nFE;                 // 0xFE
-    char _unk0x100[0xD];
-    unsigned char n10D;                 // 0x10D
-    char _unk0x10E[0x35];
-    unsigned char n143;                 // 0x143
 };
 struct Object_140DB6E60
 {
@@ -2181,12 +2021,12 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
             if (pLocal6->n04 >= 0 && pLocal6->n04 <= DataTablesGetNumStats((unsigned char)pArg2->n106))
             {
                 int nLocal7 = pLocal6->n08;
-                Object_140DB2610_3* pLocal8 = (Object_140DB2610_3*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
+                D2ItemStatCostTxt* pLocal8 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
                 if (!pLocal8)
                 {
                     continue;
                 }
-                nLocal7 >>= pLocal8->n14;
+                nLocal7 >>= pLocal8->valshift;
                 if (StatsGetCurrentStat((UNIT*)pArg3, pLocal6->n04, 0) < nLocal7)
                 {
                     continue;
@@ -2199,12 +2039,12 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
             if (pLocal6->n04 >= 0 && pLocal6->n04 <= DataTablesGetNumStats((unsigned char)pArg2->n106))
             {
                 int nLocal9 = pLocal6->n08;
-                Object_140DB2610_4* pLocal10 = (Object_140DB2610_4*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
+                D2ItemStatCostTxt* pLocal10 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
                 if (!pLocal10)
                 {
                     continue;
                 }
-                nLocal9 >>= pLocal10->n14;
+                nLocal9 >>= pLocal10->valshift;
                 if (StatsGetCurrentStat((UNIT*)pArg3, pLocal6->n04, 0) > nLocal9)
                 {
                     continue;
@@ -2217,12 +2057,12 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
             if (pLocal6->n04 >= 0 && pLocal6->n04 <= DataTablesGetNumStats((unsigned char)pArg2->n106))
             {
                 int nLocal11 = pLocal6->n08;
-                Object_140DB2610_5* pLocal12 = (Object_140DB2610_5*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
+                D2ItemStatCostTxt* pLocal12 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
                 if (!pLocal12)
                 {
                     continue;
                 }
-                nLocal11 >>= pLocal12->n14;
+                nLocal11 >>= pLocal12->valshift;
                 if (StatsGetCurrentStat((UNIT*)pArg3, pLocal6->n04, 0) == nLocal11)
                 {
                     continue;
@@ -2235,12 +2075,12 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
             if (pLocal6->n04 >= 0 && pLocal6->n04 <= DataTablesGetNumStats((unsigned char)pArg2->n106))
             {
                 int nLocal13 = pLocal6->n08;
-                Object_140DB2610_6* pLocal14 = (Object_140DB2610_6*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
+                D2ItemStatCostTxt* pLocal14 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
                 if (!pLocal14)
                 {
                     continue;
                 }
-                nLocal13 >>= pLocal14->n14;
+                nLocal13 >>= pLocal14->valshift;
                 if (StatsGetCurrentStat((UNIT*)pArg3, pLocal6->n04, 0) != nLocal13)
                 {
                     continue;
@@ -2253,12 +2093,12 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
             if (pLocal6->n04 >= 0 && pLocal6->n04 <= DataTablesGetNumStats((unsigned char)pArg2->n106))
             {
                 int nLocal15 = pLocal6->n08;
-                Object_140DB2610_7* pLocal16 = (Object_140DB2610_7*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
+                D2ItemStatCostTxt* pLocal16 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
                 if (!pLocal16)
                 {
                     continue;
                 }
-                nLocal15 >>= pLocal16->n14;
+                nLocal15 >>= pLocal16->valshift;
                 if (STATLIST_GetUnitBaseStat((UNIT*)pArg3, pLocal6->n04, 0) < nLocal15)
                 {
                     continue;
@@ -2271,12 +2111,12 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
             if (pLocal6->n04 >= 0 && pLocal6->n04 <= DataTablesGetNumStats((unsigned char)pArg2->n106))
             {
                 int nLocal17 = pLocal6->n08;
-                Object_140DB2610_8* pLocal18 = (Object_140DB2610_8*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
+                D2ItemStatCostTxt* pLocal18 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
                 if (!pLocal18)
                 {
                     continue;
                 }
-                nLocal17 >>= pLocal18->n14;
+                nLocal17 >>= pLocal18->valshift;
                 if (STATLIST_GetUnitBaseStat((UNIT*)pArg3, pLocal6->n04, 0) > nLocal17)
                 {
                     continue;
@@ -2289,12 +2129,12 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
             if (pLocal6->n04 >= 0 && pLocal6->n04 <= DataTablesGetNumStats((unsigned char)pArg2->n106))
             {
                 int nLocal19 = pLocal6->n08;
-                Object_140DB2610_9* pLocal20 = (Object_140DB2610_9*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
+                D2ItemStatCostTxt* pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
                 if (!pLocal20)
                 {
                     continue;
                 }
-                nLocal19 >>= pLocal20->n14;
+                nLocal19 >>= pLocal20->valshift;
                 if (STATLIST_GetUnitBaseStat((UNIT*)pArg3, pLocal6->n04, 0) == nLocal19)
                 {
                     continue;
@@ -2307,12 +2147,12 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
             if (pLocal6->n04 >= 0 && pLocal6->n04 <= DataTablesGetNumStats((unsigned char)pArg2->n106))
             {
                 int nLocal21 = pLocal6->n08;
-                Object_140DB2610_10* pLocal22 = (Object_140DB2610_10*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
+                D2ItemStatCostTxt* pLocal22 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
                 if (!pLocal22)
                 {
                     continue;
                 }
-                nLocal21 >>= pLocal22->n14;
+                nLocal21 >>= pLocal22->valshift;
                 if (STATLIST_GetUnitBaseStat((UNIT*)pArg3, pLocal6->n04, 0) != nLocal21)
                 {
                     continue;
@@ -2325,12 +2165,12 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
             if (pLocal6->n04 >= 0 && pLocal6->n04 <= DataTablesGetNumStats((unsigned char)pArg2->n106))
             {
                 int nLocal23 = pLocal6->n08;
-                Object_140DB2610_11* pLocal24 = (Object_140DB2610_11*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
+                D2ItemStatCostTxt* pLocal24 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
                 if (!pLocal24)
                 {
                     continue;
                 }
-                nLocal23 >>= pLocal24->n14;
+                nLocal23 >>= pLocal24->valshift;
                 if (sub_0000000140912A20(pArg3, pLocal6->n04, 0) < nLocal23)
                 {
                     continue;
@@ -2343,12 +2183,12 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
             if (pLocal6->n04 >= 0 && pLocal6->n04 <= DataTablesGetNumStats((unsigned char)pArg2->n106))
             {
                 int nLocal25 = pLocal6->n08;
-                Object_140DB2610_12* pLocal26 = (Object_140DB2610_12*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
+                D2ItemStatCostTxt* pLocal26 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
                 if (!pLocal26)
                 {
                     continue;
                 }
-                nLocal25 >>= pLocal26->n14;
+                nLocal25 >>= pLocal26->valshift;
                 if (sub_0000000140912A20(pArg3, pLocal6->n04, 0) > nLocal25)
                 {
                     continue;
@@ -2361,12 +2201,12 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
             if (pLocal6->n04 >= 0 && pLocal6->n04 <= DataTablesGetNumStats((unsigned char)pArg2->n106))
             {
                 int nLocal27 = pLocal6->n08;
-                Object_140DB2610_13* pLocal28 = (Object_140DB2610_13*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
+                D2ItemStatCostTxt* pLocal28 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
                 if (!pLocal28)
                 {
                     continue;
                 }
-                nLocal27 >>= pLocal28->n14;
+                nLocal27 >>= pLocal28->valshift;
                 if (sub_0000000140912A20(pArg3, pLocal6->n04, 0) == nLocal27)
                 {
                     continue;
@@ -2379,12 +2219,12 @@ void* sub_0000000140DB2610(void* pArg1, Object_140DB2610* pArg2, void* pArg3, vo
             if (pLocal6->n04 >= 0 && pLocal6->n04 <= DataTablesGetNumStats((unsigned char)pArg2->n106))
             {
                 int nLocal29 = pLocal6->n08;
-                Object_140DB2610_14* pLocal30 = (Object_140DB2610_14*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
+                D2ItemStatCostTxt* pLocal30 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost((unsigned char)pArg2->n106, pLocal6->n04));
                 if (!pLocal30)
                 {
                     continue;
                 }
-                nLocal29 >>= pLocal30->n14;
+                nLocal29 >>= pLocal30->valshift;
                 if (sub_0000000140912A20(pArg3, pLocal6->n04, 0) != nLocal29)
                 {
                     continue;
@@ -2617,7 +2457,7 @@ UNIT* PLRTRADE_CreateCubeOutputs(D2GameStrc* pGame, UNIT* hPlayer, D2RecipeStrc*
                 {
                     nUnique = nIndex;
                     D2UniqueItemsTxt* ptUnique = ((D2UniqueItemsTxt*(*)(GameVersion, int))sub_000000014040F100)((*(GameVersion*)&pGame->gameVersion), nIndex);
-                    if (ptUnique && ptUnique->nCarryOne > 0)
+                    if (ptUnique && ptUnique->carry1 > 0)
                     {
 #line 971 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
                         for (UNIT* hItem = INVENTORY_GetFirstItem((const D2InventoryStrc*)(UNITS_GetInventory(hPlayer, __FILE__, __LINE__))); hItem; hItem = ItemGetNextItem(hItem))
@@ -2777,11 +2617,11 @@ UNIT* PLRTRADE_CreateCubeOutputs(D2GameStrc* pGame, UNIT* hPlayer, D2RecipeStrc*
             ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)(pGame, hPlayer, hNewItems[ii], 0, 2, atTo->nMode, atTo->nPage, atTo->nBodyLoc, atTo->tCell);
 #line 1153 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
             D2ItemsTxt* ptItem = ((D2ItemsTxt*(*)(GameVersion, int))DataTables_GetItemsTxt)((*(GameVersion*)&pGame->gameVersion), UnitGetClassEx(hNewItems[ii], __FILE__, __LINE__));
-            if (ptItem->n13A)
+            if (ptItem->quest)
             {
-                if (ptItem->n80 == ' tsh')
+                if (ptItem->code == ' tsh')
                     ACT2Q2_UnitIterate_DetermineHoradricScrollDropCount(pGame, hPlayer);
-                else if (ptItem->n80 == ' 2fq')
+                else if (ptItem->code == ' 2fq')
                     sub_0000000140F2FEE0(pGame, hPlayer);
             }
             if (ITEMSIsA(hNewItems[ii], 96))
@@ -2921,27 +2761,27 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
             {
                 if (pLocal1->n00 & 128)
                 {
-                    if (nLocal12 == pLocal11->n84)
+                    if (nLocal12 == pLocal11->normcode)
                     {
-                        if (pLocal5->n80 != pLocal11->n84)
+                        if (pLocal5->code != pLocal11->normcode)
                         {
                             continue;
                         }
                     }
                     else
                     {
-                        if (nLocal12 == (*(unsigned int*)&pLocal11->n88))
+                        if (nLocal12 == (*(unsigned int*)&pLocal11->ubercode))
                         {
-                            if (pLocal5->n80 != pLocal11->n84 && pLocal5->n80 != (*(unsigned int*)&pLocal11->n88))
+                            if (pLocal5->code != pLocal11->normcode && pLocal5->code != (*(unsigned int*)&pLocal11->ubercode))
                             {
                                 continue;
                             }
                         }
                         else
                         {
-                            if (nLocal12 == (*(unsigned int*)&pLocal11->n8C))
+                            if (nLocal12 == (*(unsigned int*)&pLocal11->ultracode))
                             {
-                                if (pLocal5->n80 != pLocal11->n84 && pLocal5->n80 != (*(unsigned int*)&pLocal11->n88) && pLocal5->n80 != (*(unsigned int*)&pLocal11->n8C))
+                                if (pLocal5->code != pLocal11->normcode && pLocal5->code != (*(unsigned int*)&pLocal11->ubercode) && pLocal5->code != (*(unsigned int*)&pLocal11->ultracode))
                                 {
                                     continue;
                                 }
@@ -3015,7 +2855,7 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
         }
         if (pLocal1->n00 & 256)
         {
-            if (nLocal12 != pLocal11->n84)
+            if (nLocal12 != pLocal11->normcode)
             {
                 continue;
             }
@@ -3024,14 +2864,14 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
         {
             if (pLocal1->n00 & 512)
             {
-                if (nLocal12 != (*(unsigned int*)&pLocal11->n88))
+                if (nLocal12 != (*(unsigned int*)&pLocal11->ubercode))
                 {
                     continue;
                 }
             }
             else
             {
-                if (pLocal1->n00 & 0x400 && nLocal12 != (*(unsigned int*)&pLocal11->n8C))
+                if (pLocal1->n00 & 0x400 && nLocal12 != (*(unsigned int*)&pLocal11->ultracode))
                 {
                     continue;
                 }
@@ -3045,7 +2885,7 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
         {
             continue;
         }
-        if (pArg3->n03 == 28 && pLocal11->n13A && pLocal11->bQuestDifficulty && StatsGetCurrentStat((UNIT*)pLocal8, 356, 0) != pArg1->n104)
+        if (pArg3->n03 == 28 && pLocal11->quest && pLocal11->questdiffcheck && StatsGetCurrentStat((UNIT*)pLocal8, 356, 0) != pArg1->n104)
         {
             continue;
         }
@@ -3056,7 +2896,7 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
             {
                 continue;
             }
-            if (pLocal14->n04 & 1 && pLocal11->n13A)
+            if (pLocal14->n04 & 1 && pLocal11->quest)
             {
                 continue;
             }
@@ -3074,12 +2914,12 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                 if (pArg3->n04 >= 0 && pArg3->n04 <= DataTablesGetNumStats((unsigned char)pArg1->n106))
                 {
                     int nLocal15 = pArg3->n08;
-                    Object_140DB5450_7* pLocal16 = (Object_140DB5450_7*)((void*)DataTablesGetItemStatCost((unsigned char)pArg1->n106, pArg3->n04));
+                    D2ItemStatCostTxt* pLocal16 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost((unsigned char)pArg1->n106, pArg3->n04));
                     if (!pLocal16)
                     {
                         continue;
                     }
-                    nLocal15 >>= pLocal16->n14;
+                    nLocal15 >>= pLocal16->valshift;
                     if (StatsGetCurrentStat((UNIT*)pLocal8, pArg3->n04, 0) < nLocal15)
                     {
                         continue;
@@ -3092,12 +2932,12 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                 if (pArg3->n04 >= 0 && pArg3->n04 <= DataTablesGetNumStats((unsigned char)pArg1->n106))
                 {
                     int nLocal17 = pArg3->n08;
-                    Object_140DB5450_8* pLocal18 = (Object_140DB5450_8*)((void*)DataTablesGetItemStatCost((unsigned char)pArg1->n106, pArg3->n04));
+                    D2ItemStatCostTxt* pLocal18 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost((unsigned char)pArg1->n106, pArg3->n04));
                     if (!pLocal18)
                     {
                         continue;
                     }
-                    nLocal17 >>= pLocal18->n14;
+                    nLocal17 >>= pLocal18->valshift;
                     if (StatsGetCurrentStat((UNIT*)pLocal8, pArg3->n04, 0) > nLocal17)
                     {
                         continue;
@@ -3110,12 +2950,12 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                 if (pArg3->n04 >= 0 && pArg3->n04 <= DataTablesGetNumStats((unsigned char)pArg1->n106))
                 {
                     int nLocal19 = pArg3->n08;
-                    Object_140DB5450_9* pLocal20 = (Object_140DB5450_9*)((void*)DataTablesGetItemStatCost((unsigned char)pArg1->n106, pArg3->n04));
+                    D2ItemStatCostTxt* pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost((unsigned char)pArg1->n106, pArg3->n04));
                     if (!pLocal20)
                     {
                         continue;
                     }
-                    nLocal19 >>= pLocal20->n14;
+                    nLocal19 >>= pLocal20->valshift;
                     if (StatsGetCurrentStat((UNIT*)pLocal8, pArg3->n04, 0) == nLocal19)
                     {
                         continue;
@@ -3128,12 +2968,12 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                 if (pArg3->n04 >= 0 && pArg3->n04 <= DataTablesGetNumStats((unsigned char)pArg1->n106))
                 {
                     int nLocal21 = pArg3->n08;
-                    Object_140DB5450_10* pLocal22 = (Object_140DB5450_10*)((void*)DataTablesGetItemStatCost((unsigned char)pArg1->n106, pArg3->n04));
+                    D2ItemStatCostTxt* pLocal22 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost((unsigned char)pArg1->n106, pArg3->n04));
                     if (!pLocal22)
                     {
                         continue;
                     }
-                    nLocal21 >>= pLocal22->n14;
+                    nLocal21 >>= pLocal22->valshift;
                     if (StatsGetCurrentStat((UNIT*)pLocal8, pArg3->n04, 0) != nLocal21)
                     {
                         continue;
@@ -3146,12 +2986,12 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                 if (pArg3->n04 >= 0 && pArg3->n04 <= DataTablesGetNumStats((unsigned char)pArg1->n106))
                 {
                     int nLocal23 = pArg3->n08;
-                    Object_140DB5450_11* pLocal24 = (Object_140DB5450_11*)((void*)DataTablesGetItemStatCost((unsigned char)pArg1->n106, pArg3->n04));
+                    D2ItemStatCostTxt* pLocal24 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost((unsigned char)pArg1->n106, pArg3->n04));
                     if (!pLocal24)
                     {
                         continue;
                     }
-                    nLocal23 >>= pLocal24->n14;
+                    nLocal23 >>= pLocal24->valshift;
                     if (STATLIST_GetUnitBaseStat((UNIT*)pLocal8, pArg3->n04, 0) < nLocal23)
                     {
                         continue;
@@ -3164,12 +3004,12 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                 if (pArg3->n04 >= 0 && pArg3->n04 <= DataTablesGetNumStats((unsigned char)pArg1->n106))
                 {
                     int nLocal25 = pArg3->n08;
-                    Object_140DB5450_12* pLocal26 = (Object_140DB5450_12*)((void*)DataTablesGetItemStatCost((unsigned char)pArg1->n106, pArg3->n04));
+                    D2ItemStatCostTxt* pLocal26 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost((unsigned char)pArg1->n106, pArg3->n04));
                     if (!pLocal26)
                     {
                         continue;
                     }
-                    nLocal25 >>= pLocal26->n14;
+                    nLocal25 >>= pLocal26->valshift;
                     if (STATLIST_GetUnitBaseStat((UNIT*)pLocal8, pArg3->n04, 0) > nLocal25)
                     {
                         continue;
@@ -3182,12 +3022,12 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                 if (pArg3->n04 >= 0 && pArg3->n04 <= DataTablesGetNumStats((unsigned char)pArg1->n106))
                 {
                     int nLocal27 = pArg3->n08;
-                    Object_140DB5450_13* pLocal28 = (Object_140DB5450_13*)((void*)DataTablesGetItemStatCost((unsigned char)pArg1->n106, pArg3->n04));
+                    D2ItemStatCostTxt* pLocal28 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost((unsigned char)pArg1->n106, pArg3->n04));
                     if (!pLocal28)
                     {
                         continue;
                     }
-                    nLocal27 >>= pLocal28->n14;
+                    nLocal27 >>= pLocal28->valshift;
                     if (STATLIST_GetUnitBaseStat((UNIT*)pLocal8, pArg3->n04, 0) == nLocal27)
                     {
                         continue;
@@ -3200,12 +3040,12 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                 if (pArg3->n04 >= 0 && pArg3->n04 <= DataTablesGetNumStats((unsigned char)pArg1->n106))
                 {
                     int nLocal29 = pArg3->n08;
-                    Object_140DB5450_14* pLocal30 = (Object_140DB5450_14*)((void*)DataTablesGetItemStatCost((unsigned char)pArg1->n106, pArg3->n04));
+                    D2ItemStatCostTxt* pLocal30 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost((unsigned char)pArg1->n106, pArg3->n04));
                     if (!pLocal30)
                     {
                         continue;
                     }
-                    nLocal29 >>= pLocal30->n14;
+                    nLocal29 >>= pLocal30->valshift;
                     if (STATLIST_GetUnitBaseStat((UNIT*)pLocal8, pArg3->n04, 0) != nLocal29)
                     {
                         continue;
@@ -3218,12 +3058,12 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                 if (pArg3->n04 >= 0 && pArg3->n04 <= DataTablesGetNumStats((unsigned char)pArg1->n106))
                 {
                     int nLocal31 = pArg3->n08;
-                    Object_140DB5450_15* pLocal32 = (Object_140DB5450_15*)((void*)DataTablesGetItemStatCost((unsigned char)pArg1->n106, pArg3->n04));
+                    D2ItemStatCostTxt* pLocal32 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost((unsigned char)pArg1->n106, pArg3->n04));
                     if (!pLocal32)
                     {
                         continue;
                     }
-                    nLocal31 >>= pLocal32->n14;
+                    nLocal31 >>= pLocal32->valshift;
                     if (sub_0000000140912A20(pLocal8, pArg3->n04, 0) < nLocal31)
                     {
                         continue;
@@ -3236,12 +3076,12 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                 if (pArg3->n04 >= 0 && pArg3->n04 <= DataTablesGetNumStats((unsigned char)pArg1->n106))
                 {
                     int nLocal33 = pArg3->n08;
-                    Object_140DB5450_16* pLocal34 = (Object_140DB5450_16*)((void*)DataTablesGetItemStatCost((unsigned char)pArg1->n106, pArg3->n04));
+                    D2ItemStatCostTxt* pLocal34 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost((unsigned char)pArg1->n106, pArg3->n04));
                     if (!pLocal34)
                     {
                         continue;
                     }
-                    nLocal33 >>= pLocal34->n14;
+                    nLocal33 >>= pLocal34->valshift;
                     if (sub_0000000140912A20(pLocal8, pArg3->n04, 0) > nLocal33)
                     {
                         continue;
@@ -3254,12 +3094,12 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                 if (pArg3->n04 >= 0 && pArg3->n04 <= DataTablesGetNumStats((unsigned char)pArg1->n106))
                 {
                     int nLocal35 = pArg3->n08;
-                    Object_140DB5450_17* pLocal36 = (Object_140DB5450_17*)((void*)DataTablesGetItemStatCost((unsigned char)pArg1->n106, pArg3->n04));
+                    D2ItemStatCostTxt* pLocal36 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost((unsigned char)pArg1->n106, pArg3->n04));
                     if (!pLocal36)
                     {
                         continue;
                     }
-                    nLocal35 >>= pLocal36->n14;
+                    nLocal35 >>= pLocal36->valshift;
                     if (sub_0000000140912A20(pLocal8, pArg3->n04, 0) == nLocal35)
                     {
                         continue;
@@ -3272,12 +3112,12 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                 if (pArg3->n04 >= 0 && pArg3->n04 <= DataTablesGetNumStats((unsigned char)pArg1->n106))
                 {
                     int nLocal37 = pArg3->n08;
-                    Object_140DB5450_18* pLocal38 = (Object_140DB5450_18*)((void*)DataTablesGetItemStatCost((unsigned char)pArg1->n106, pArg3->n04));
+                    D2ItemStatCostTxt* pLocal38 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost((unsigned char)pArg1->n106, pArg3->n04));
                     if (!pLocal38)
                     {
                         continue;
                     }
-                    nLocal37 >>= pLocal38->n14;
+                    nLocal37 >>= pLocal38->valshift;
                     if (sub_0000000140912A20(pLocal8, pArg3->n04, 0) != nLocal37)
                     {
                         continue;
@@ -3309,15 +3149,15 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                     ((Object_140DB5450_19*)pArg5)[nLocal40].n08 = UnitGetClassEx((UNIT*)pLocal8, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp", 531);
                     if (pLocal39->n04 & 128)
                     {
-                        if ((*(unsigned int*)&pLocal11->n88) != 0x20202020)
+                        if ((*(unsigned int*)&pLocal11->ubercode) != 0x20202020)
                         {
-                            unsigned int nLocal41 = (*(unsigned int*)&pLocal11->n88);
+                            unsigned int nLocal41 = (*(unsigned int*)&pLocal11->ubercode);
                             void* pLocal42 = ((Object_140DB5450_21*)DataTablesGetInstance((unsigned char)pArg1->n106))->p220;
                             int nLocal43 = FOG_GetLinkIndexByCode((Object_1419D8BC0*)pLocal42, nLocal41, 0);
                             if (nLocal43 >= 0)
                             {
                                 D2ItemsTxt* pLocal44 = (D2ItemsTxt*)DataTables_GetItemsTxt((unsigned char)pArg1->n106, nLocal43);
-                                if (pLocal44 && (pArg1->n106 != (E8)1 || pLocal44->nVersion < 100))
+                                if (pLocal44 && (pArg1->n106 != (E8)1 || pLocal44->version < 100))
                                 {
                                     ((Object_140DB5450_19*)pArg5)[nLocal40].n08 = nLocal43;
                                 }
@@ -3326,15 +3166,15 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                     }
                     else
                     {
-                        if (pLocal39->n04 & 256 && (*(unsigned int*)&pLocal11->n8C) != 0x20202020)
+                        if (pLocal39->n04 & 256 && (*(unsigned int*)&pLocal11->ultracode) != 0x20202020)
                         {
-                            unsigned int nLocal45 = (*(unsigned int*)&pLocal11->n8C);
+                            unsigned int nLocal45 = (*(unsigned int*)&pLocal11->ultracode);
                             void* pLocal46 = ((Object_140DB5450_21*)DataTablesGetInstance((unsigned char)pArg1->n106))->p220;
                             int nLocal47 = FOG_GetLinkIndexByCode((Object_1419D8BC0*)pLocal46, nLocal45, 0);
                             if (nLocal47 >= 0)
                             {
                                 D2ItemsTxt* pLocal48 = (D2ItemsTxt*)DataTables_GetItemsTxt((unsigned char)pArg1->n106, nLocal47);
-                                if (pLocal48 && (pArg1->n106 != (E8)1 || pLocal48->nVersion < 100))
+                                if (pLocal48 && (pArg1->n106 != (E8)1 || pLocal48->version < 100))
                                 {
                                     ((Object_140DB5450_19*)pArg5)[nLocal40].n08 = nLocal47;
                                 }
@@ -3350,15 +3190,15 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                         ((Object_140DB5450_19*)pArg5)[nLocal40].n08 = -1;
                         if (pLocal39->n04 & 128)
                         {
-                            if ((*(unsigned int*)&pLocal11->n88) != 0x20202020)
+                            if ((*(unsigned int*)&pLocal11->ubercode) != 0x20202020)
                             {
-                                unsigned int nLocal49 = (*(unsigned int*)&pLocal11->n88);
+                                unsigned int nLocal49 = (*(unsigned int*)&pLocal11->ubercode);
                                 void* pLocal50 = ((Object_140DB5450_21*)DataTablesGetInstance((unsigned char)pArg1->n106))->p220;
                                 int nLocal51 = FOG_GetLinkIndexByCode((Object_1419D8BC0*)pLocal50, nLocal49, 0);
                                 if (nLocal51 >= 0)
                                 {
                                     D2ItemsTxt* pLocal52 = (D2ItemsTxt*)DataTables_GetItemsTxt((unsigned char)pArg1->n106, nLocal51);
-                                    if (pLocal52 && (pArg1->n106 != (E8)1 || pLocal52->nVersion < 100))
+                                    if (pLocal52 && (pArg1->n106 != (E8)1 || pLocal52->version < 100))
                                     {
                                         ((Object_140DB5450_19*)pArg5)[nLocal40].n08 = nLocal51;
                                     }
@@ -3367,15 +3207,15 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                         }
                         else
                         {
-                            if (pLocal39->n04 & 256 && (*(unsigned int*)&pLocal11->n8C) != 0x20202020)
+                            if (pLocal39->n04 & 256 && (*(unsigned int*)&pLocal11->ultracode) != 0x20202020)
                             {
-                                unsigned int nLocal53 = (*(unsigned int*)&pLocal11->n8C);
+                                unsigned int nLocal53 = (*(unsigned int*)&pLocal11->ultracode);
                                 void* pLocal54 = ((Object_140DB5450_21*)DataTablesGetInstance((unsigned char)pArg1->n106))->p220;
                                 int nLocal55 = FOG_GetLinkIndexByCode((Object_1419D8BC0*)pLocal54, nLocal53, 0);
                                 if (nLocal55 >= 0)
                                 {
                                     D2ItemsTxt* pLocal56 = (D2ItemsTxt*)DataTables_GetItemsTxt((unsigned char)pArg1->n106, nLocal55);
-                                    if (pLocal56 && (pArg1->n106 != (E8)1 || pLocal56->nVersion < 100))
+                                    if (pLocal56 && (pArg1->n106 != (E8)1 || pLocal56->version < 100))
                                     {
                                         ((Object_140DB5450_19*)pArg5)[nLocal40].n08 = nLocal55;
                                     }
@@ -3437,16 +3277,16 @@ int PLRTRADE_RollRandomItemClassOfSameType(D2GameStrc* pArg1, int nArg2, int nAr
         if (ITEMS_CheckItemTypeIdByItemId(nLocal10, nLocal9, nArg3))
         {
             void* pLocal11 = ptItemStats;
-            Object_140DB6B20_2* pLocal12 = (Object_140DB6B20_2*)((Class_14098BBE0*)pLocal11)->operator[]((void*)nLocal2);
-            if (!pLocal12->n143)
+            D2ItemsTxt* pLocal12 = (D2ItemsTxt*)((Class_14098BBE0*)pLocal11)->operator[]((void*)nLocal2);
+            if (!pLocal12->spawnable)
             {
                 goto L_DB6CFB;
             }
-            if (pLocal12->nFE >= 100 && pArg1->wVersion < 100)
+            if (pLocal12->version >= 100 && pArg1->wVersion < 100)
             {
                 goto L_DB6CFB;
             }
-            if (pLocal12->n10D > nArg2)
+            if (pLocal12->level > nArg2)
             {
                 goto L_DB6CFB;
             }
@@ -4596,17 +4436,17 @@ static int sub_0000000140DBAD90(UNIT* pArg1, int nArg2)
     switch (nArg2)
     {
     case 0:
-        if (pLocal2->n84 != 0 && nLocal3 == pLocal2->n84)
+        if (pLocal2->normcode != 0 && nLocal3 == pLocal2->normcode)
             return nLocal1;
-        if (nLocal3 == pLocal2->n80)
+        if (nLocal3 == pLocal2->code)
             return nLocal1;
         break;
     case 1:
-        if (nLocal3 == pLocal2->n88)
+        if (nLocal3 == pLocal2->ubercode)
             return nLocal1;
         break;
     case 2:
-        if (nLocal3 == pLocal2->n8C)
+        if (nLocal3 == pLocal2->ultracode)
             return nLocal1;
         break;
     case 3:

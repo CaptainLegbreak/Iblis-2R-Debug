@@ -24,8 +24,6 @@ struct Object_140488E00;
 struct Object_140488EC0;
 struct Object_140488EF0;
 struct Object_140489440;
-struct Object_140489440_2;
-struct Object_140489440_3;
 struct Object_140489F30_1;
 struct Object_14048A6E0_1;
 struct Object_14048C3E0;
@@ -106,17 +104,6 @@ struct Object_140489440
     int n08;                            // 0x08
     unsigned short n0C;                 // 0x0C
     unsigned short n0E;                 // 0x0E
-};
-struct Object_140489440_2
-{
-    char _unk0x00[0x3C];
-    unsigned char a3C[75];
-    unsigned char n87;                  // 0x87
-};
-struct Object_140489440_3
-{
-    char _unk0x00[0x4];
-    unsigned char a04[1];
 };
 struct Object_140489F30_1
 {
@@ -345,7 +332,7 @@ void* sub_0000000140489040(int nArg1, void* pArg2, UNIT* pArg3, int* pArg4, int*
     UNIT* pLocal2 = UnitGetControl(nArg1);
     if (pArg3 && !UnitGetType(pArg3) && UnitIsDead(pArg3))
         return pArg3;
-    if (pArg3 && !(((unsigned char*)&pLocal1->anFlags)[3] & gdwBitMasks[0]) && UnitIsDead(pArg3))
+    if (pArg3 && !(((unsigned char*)&pLocal1->flags)[3] & gdwBitMasks[0]) && UnitIsDead(pArg3))
     {
         SELECT_SetHoverUnit((unsigned int)nArg1, nullptr);
         *pArg4 = UnitGetGameX(pArg3);
@@ -360,11 +347,11 @@ void* sub_0000000140489040(int nArg1, void* pArg2, UNIT* pArg3, int* pArg4, int*
         return pArg3;
     if (nArg7 != 0)
     {
-        if (((unsigned char*)&pLocal1->anFlags)[2] & gdwBitMasks[6])
+        if (((unsigned char*)&pLocal1->flags)[2] & gdwBitMasks[6])
             return SELECT_FindSkillTarget(GameGetVersion(), pArg2, pArg3, pArg4, pArg5, pLocal1);
-        if (!pArg3 && ((unsigned char*)&pLocal1->anFlags)[2] & gdwBitMasks[5])
+        if (!pArg3 && ((unsigned char*)&pLocal1->flags)[2] & gdwBitMasks[5])
             return SELECT_FindAdjacentTarget(GameGetVersion(), pLocal2, pLocal1);
-        if (((unsigned char*)&pLocal1->anFlags)[2] & gdwBitMasks[7])
+        if (((unsigned char*)&pLocal1->flags)[2] & gdwBitMasks[7])
             return sub_000000014048ACB0(pArg3, pArg4, pArg5);
     }
     return pArg3;
@@ -469,21 +456,21 @@ static void SELECT_SetHoverUnit(unsigned int nArg1, void* pArg2)
             unsigned short nLocal12 = (unsigned short)UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Select.cpp", 190);
             int nLocal13 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Select.cpp", 192);
             unsigned char nLocal14 = UnitGetGameVersion((UNIT const*)pArg2);
-            Object_140489440_2* pLocal15 = (Object_140489440_2*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal14, nLocal13));
+            D2MonStatsTxt* pLocal15 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal14, nLocal13));
             if (!pLocal15)
             {
                 break;
             }
             int nLocal16 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Select.cpp", 197);
             unsigned char nLocal17 = UnitGetGameVersion((UNIT const*)pArg2);
-            Object_140489440_3* pLocal18 = (Object_140489440_3*)((void*)sub_00000001403A83B0(nLocal17, nLocal16));
+            D2MonStatsExTxt* pLocal18 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nLocal17, nLocal16));
             if (!pLocal18)
             {
                 break;
             }
-            if (!(pLocal15->a3C[1] & ((int*)gdwBitMasks)[0]) && pLocal15->n87 != 1 && pLocal18->a04[1] & ((int*)gdwBitMasks)[1])
+            if (!(pLocal15->pdwFlags[1] & ((int*)gdwBitMasks)[0]) && pLocal15->Align != 1 && pLocal18->flags4[1] & ((int*)gdwBitMasks)[1])
             {
-                if (!(pLocal18->a04[2] & ((int*)gdwBitMasks)[1]))
+                if (!(pLocal18->flags4[2] & ((int*)gdwBitMasks)[1]))
                 {
                     ((Object_140489440*)&((Array_14048CD30*)g_0000000149D56C50)->operator[]((unsigned long long)nArg1))->n0E = nLocal12;
                 }
@@ -641,7 +628,7 @@ static int SELECT_CheckDoorSideB(void* pArg1, void* pArg2)
     UNITS_GetCoords((UNIT*)pArg1, (D2CoordStrc*)((Object_1409F7650_1*)(&tGroup6.nLocal6)));
     Group_140489D40_7 tGroup7;
     UNITS_GetCoords((UNIT*)pArg2, (D2CoordStrc*)((Object_1409F7650_1*)(&tGroup7.nLocal7)));
-    if (pLocal2->nFC == 1)
+    if (pLocal2->Orientation == 1)
     {
         if ((tGroup7.nLocal8 > tGroup6.nLocal9 && tGroup6.nLocal9 > tGroup4.nLocal5) || (tGroup7.nLocal8 < tGroup6.nLocal9 && tGroup6.nLocal9 < tGroup4.nLocal5))
         {
@@ -896,7 +883,7 @@ static int sub_000000014048A660(unsigned char nArg1, UNIT* pArg2, void* pArg3)
 // 0x000000014048A6E0
 static void* SELECT_FindSkillTarget(unsigned char nArg1, void* pArg2, UNIT* pArg3, int* pArg4, int* pArg5, D2SkillsTxt* pArg6)
 {
-    if (pArg3 && ((unsigned char*)&pArg6->anFlags)[3] & gdwBitMasks[0] && UnitIsDead(pArg3))
+    if (pArg3 && ((unsigned char*)&pArg6->flags)[3] & gdwBitMasks[0] && UnitIsDead(pArg3))
         return pArg3;
     if (pArg3)
     {
@@ -904,7 +891,7 @@ static void* SELECT_FindSkillTarget(unsigned char nArg1, void* pArg2, UNIT* pArg
         *pArg5 = UnitGetGameY(pArg3);
     }
     int nLocal1 = 0x2002;
-    if (((unsigned char*)&pArg6->anFlags)[3] & gdwBitMasks[0])
+    if (((unsigned char*)&pArg6->flags)[3] & gdwBitMasks[0])
         nLocal1 |= 0x1000;
     else
         nLocal1 |= 1;
@@ -976,7 +963,7 @@ static void* SELECT_FindAdjacentTarget(unsigned char nArg1, UNIT* pArg2, D2Skill
             continue;
         if (!sub_00000001409F4750(pLocal8))
             continue;
-        if (((unsigned char*)&pArg3->anFlags)[2] & gdwBitMasks[4] && (UnitGetType(pLocal8) != 1 || !sub_00000001403A8D60(nArg1, UnitGetClassEx(pLocal8, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Select.cpp", 1004), 6)) && !CUNIT_IsHostileTo(pArg2, pLocal8, pArg3->n00))
+        if (((unsigned char*)&pArg3->flags)[2] & gdwBitMasks[4] && (UnitGetType(pLocal8) != 1 || !sub_00000001403A8D60(nArg1, UnitGetClassEx(pLocal8, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Select.cpp", 1004), 6)) && !CUNIT_IsHostileTo(pArg2, pLocal8, pArg3->skill))
             continue;
         UNITS_SetTargetUnitForDynamicUnit(pArg2, pLocal8);
         return pLocal8;

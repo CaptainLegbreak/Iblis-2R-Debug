@@ -38,7 +38,6 @@ struct Object_140A3EBC0;
 struct Object_140B00AA0;
 struct Object_140B00C70;
 struct Object_140B00C70_1;
-struct Object_140D9AFE0;
 struct Object_140D9B350;
 struct Object_140D9B350_1;
 struct Object_140D9B510;
@@ -49,7 +48,6 @@ struct Object_140D9B790;
 struct Object_140D9B790_1;
 struct Object_140D9B790_2;
 struct Object_140D9B790_3;
-struct Object_140D9B880_2;
 struct Object_140D9B9B0_1;
 struct Object_140D9B9B0_2;
 struct Object_140D9BA50;
@@ -294,11 +292,6 @@ struct Group_140DA0C40_3
     unsigned int nLocal3;
     int nLocal4;
 };
-struct Object_140D9AFE0
-{
-    char _unk0x00[0x15E];
-    unsigned char n15E;                     // 0x15E
-};
 struct Object_140D9B350
 {
     char _unk0x00[0xC];
@@ -366,11 +359,6 @@ struct Object_140D9B790_3
 {
     char _unk0x00[0x18];
     Object_140D9B790_3* p18;                // 0x18
-};
-struct Object_140D9B880_2
-{
-    char _unk0x00[0x3C];
-    unsigned char a3C[1];
 };
 struct Object_140D9B9B0_1
 {
@@ -1066,7 +1054,7 @@ bool sub_0000000140D9AFE0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4
 {
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp", 156);
     unsigned char nLocal2 = pArg1->gameVersion;
-    Object_140D9AFE0* pLocal3 = (Object_140D9AFE0*)sub_0000000140A82780(nLocal2, (unsigned int)nLocal1);
+    D2ObjectsTxt* pLocal3 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal2, (unsigned int)nLocal1);
     int nLocal4 = 6;
     int nLocal5 = 65;
     int nLocal6 = 67;
@@ -1080,18 +1068,18 @@ bool sub_0000000140D9AFE0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4
     {
     case 127:
         pLocal9 = ((D2QuestDataStrc_Quests*)QUESTS_GetQuestData(pArg1, 5));
-        return pLocal3->n15E == 6 && UnitGetMode((UNIT const*)pArg2) > 0 && pLocal9 && pLocal9->bNotIntro;
+        return pLocal3->OperateFn == 6 && UnitGetMode((UNIT const*)pArg2) > 0 && pLocal9 && pLocal9->bNotIntro;
     case 20002:
         pLocal12 = ((D2QuestDataStrc_Quests*)QUESTS_GetQuestData(pArg1, 35));
-        return pLocal12 && (!pLocal12->bNotIntro || pLocal12->fState < 4) && pLocal3->n15E == 65 && UnitGetMode((UNIT const*)pArg2) > 0 && pLocal12->n6C == 2;
+        return pLocal12 && (!pLocal12->bNotIntro || pLocal12->fState < 4) && pLocal3->OperateFn == 65 && UnitGetMode((UNIT const*)pArg2) > 0 && pLocal12->n6C == 2;
     case 20169:
         pLocal11 = ((D2QuestDataStrc_Quests*)QUESTS_GetQuestData(pArg1, 35));
-        return pLocal11 && pLocal11->n64 == 0 && pLocal11->n20 && pLocal11->bNotIntro && pLocal3->n15E == 69 && sub_00000001409A5180(sub_0000000140BC9360(pArg1, pArg3), 39, 0) && !sub_00000001409A5180(sub_0000000140BC9360(pArg1, pArg3), 39, 4);
+        return pLocal11 && pLocal11->n64 == 0 && pLocal11->n20 && pLocal11->bNotIntro && pLocal3->OperateFn == 69 && sub_00000001409A5180(sub_0000000140BC9360(pArg1, pArg3), 39, 0) && !sub_00000001409A5180(sub_0000000140BC9360(pArg1, pArg3), 39, 4);
     case 20131:
         pLocal10 = ((D2QuestDataStrc_Quests*)QUESTS_GetQuestData(pArg1, 33));
-        return pLocal10 && pLocal3->n15E == 67 && pLocal10->bNotIntro && pLocal10->nC4 && !sub_0000000140C08760(pArg1, pArg3, 0x20656369);
+        return pLocal10 && pLocal3->OperateFn == 67 && pLocal10->bNotIntro && pLocal10->nC4 && !sub_0000000140C08760(pArg1, pArg3, 0x20656369);
     case 396:
-        return pLocal3->n15E == 42 && UnitGetMode((UNIT const*)pArg2) > 0;
+        return pLocal3->OperateFn == 42 && UnitGetMode((UNIT const*)pArg2) > 0;
     }
     return false;
 }
@@ -1228,12 +1216,12 @@ void sub_0000000140D9B880(D2GameStrc* pArg1, void* pArg2)
         D2QuestDataStrc* pLocal4 = (D2QuestDataStrc*)QUESTS_GetQuestData(pArg1, 18);
         int nLocal5 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp", 0x9E9);
         unsigned char nLocal6 = pArg1->gameVersion;
-        Object_140D9B880_2* pLocal7 = (Object_140D9B880_2*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal6, nLocal5));
+        D2MonStatsTxt* pLocal7 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal6, nLocal5));
         if (!pLocal7)
         {
             return;
         }
-        if (pLocal4 && pLocal4->bNotIntro == 1 && UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp", 0x9EF) != 407 && !(pLocal7->a3C[1] & ((int*)gdwBitMasks)[6]))
+        if (pLocal4 && pLocal4->bNotIntro == 1 && UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp", 0x9EF) != 407 && !(pLocal7->pdwFlags[1] & ((int*)gdwBitMasks)[6]))
         {
             nLocal3 = sub_0000000140F33A30(pLocal4, (UNIT*)pArg2);
         }
@@ -1423,9 +1411,9 @@ void sub_0000000140D9BF70(D2GameStrc* pArg1, UNIT* pArg2)
         int nLocal6 = UnitGetClassEx(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp", 720);
         unsigned char nLocal7 = pArg1->gameVersion;
         D2ItemsTxt* pLocal8 = DataTables_GetItemsTxt(nLocal7, nLocal6);
-        if (pLocal8 && pLocal8->n13A && (!pLocal8->bQuestDifficulty || StatsGetCurrentStat(pLocal5, 356, 0) == pArg1->bDifficultyLevel))
+        if (pLocal8 && pLocal8->quest && (!pLocal8->questdiffcheck || StatsGetCurrentStat(pLocal5, 356, 0) == pArg1->bDifficultyLevel))
         {
-            D2QuestDataStrc* pLocal9 = QUESTS_GetQuestData(pArg1, pLocal8->n13A - 1);
+            D2QuestDataStrc* pLocal9 = QUESTS_GetQuestData(pArg1, pLocal8->quest - 1);
             tLocal1.p10 = pLocal5;
             if (pLocal9 && ((Fn_140D9BF70*)&pLocal9->apfnCallbacks)[9])
                 ((Fn_140D9BF70*)&pLocal9->apfnCallbacks)[9](pLocal9, &tLocal1);
@@ -1827,18 +1815,18 @@ void sub_0000000140D9D600(D2GameStrc* pArg1, void* pArg2, ROOM* pArg3, int nArg4
     if (nLocal1 == 0)
         return;
     D2LevelsTxt* pLocal2 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(pArg1->gameVersion, nLocal1);
-    if (pLocal2->n38)
+    if (pLocal2->Quest)
     {
         if (nArg4 != 0)
         {
-            if (!QUESTS_CreateChainRecord(pArg1, (UNIT*)pArg2, pLocal2->n38))
+            if (!QUESTS_CreateChainRecord(pArg1, (UNIT*)pArg2, pLocal2->Quest))
             {
                 QUESTS_DebugOutput(pArg1, (void*)"Error attaching to unit", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp", 232);
                 return;
             }
             return;
         }
-        if (QUESTS_CreateChainRecord(pArg1, (UNIT*)pArg2, pLocal2->n38) == 1)
+        if (QUESTS_CreateChainRecord(pArg1, (UNIT*)pArg2, pLocal2->Quest) == 1)
             QUESTS_DebugOutput(pArg1, (void*)"Error attaching to unit", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp", 240);
     }
 }
@@ -2980,9 +2968,9 @@ int QUESTS_SetObjectSelection(D2QuestObjectArgStrc* pObjectParam)
     if (UnitGetMode(pObjectParam->hObject))
         return 0;
     D2ObjectsTxt* ptObjectsTxt = (D2ObjectsTxt*)sub_0000000140A82780(pObjectParam->ptGame->gameVersion, pObjectParam->nObjectId);
-    UNITS_ChangeAnimMode((UNIT*)(pObjectParam->hObject), ptObjectsTxt->abOperable[1] ? 1 : 2);
-    if (ptObjectsTxt->abOperable[1])
-        EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 1, pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+    UNITS_ChangeAnimMode((UNIT*)(pObjectParam->hObject), ptObjectsTxt->Mode[1] ? 1 : 2);
+    if (ptObjectsTxt->Mode[1])
+        EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 1, pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
 #line 3305 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
     BC_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);
     return 1;
@@ -3128,7 +3116,7 @@ static void sub_0000000140DA1AE0(Object_140DA1AE0* pArg1, unsigned char nArg2)
         int nLocal1 = UnitGetClassEx(pArg1->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp", 575);
         unsigned char nLocal2 = pArg1->p00->n106;
         D2ItemsTxt* pLocal3 = DataTables_GetItemsTxt(nLocal2, nLocal1);
-        if (pLocal3->n13A && pLocal3->bQuestDifficulty && StatsGetCurrentStat(pArg1->p10, 356, 0) != pArg1->p00->n104)
+        if (pLocal3->quest && pLocal3->questdiffcheck && StatsGetCurrentStat(pArg1->p10, 356, 0) != pArg1->p00->n104)
             return;
     }
     Object_140DA1AE0_2* pLocal4 = (Object_140DA1AE0_2*)UnitGetQuestEventList((UNIT*)(pArg1->p10));
@@ -3517,7 +3505,7 @@ int sub_0000000140DA2D40(UNIT* pArg1)
         UNIT* pLocal3;
         int nLocal4;
         unsigned char nLocal5;
-        if ((pLocal2 = (nLocal4 = (pLocal3 = (UNIT*)INVENTORY_UnitIsItem(pLocal1), UnitGetClassEx(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp", 0xB3F)), (nLocal5 = UnitGetGameVersion((UNIT const*)pArg1), DataTables_GetItemsTxt(nLocal5, nLocal4))))->nE4 & 2)
+        if ((pLocal2 = (nLocal4 = (pLocal3 = (UNIT*)INVENTORY_UnitIsItem(pLocal1), UnitGetClassEx(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp", 0xB3F)), (nLocal5 = UnitGetGameVersion((UNIT const*)pArg1), DataTables_GetItemsTxt(nLocal5, nLocal4))))->bitfield1 & 2)
             return 1;
         pLocal1 = (UNIT*)ItemGetNextItem(pLocal1);
     }

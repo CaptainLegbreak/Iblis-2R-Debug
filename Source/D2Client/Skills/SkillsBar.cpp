@@ -9,15 +9,12 @@
 #include "D2Client/Types.h"
 
 
-struct D2CharStatsTxt;
 struct D2DynamicPathStrc;
 struct Group_14072F360_7;
 struct Group_14072FA10_12;
 struct Group_1407305F0_9;
 struct Object_140391BE0;
 struct Object_1407210D0;
-struct Object_14072F020_2;
-struct Object_140730010_1;
 struct Object_140730010_2;
 struct Object_140730C20_1;
 struct Object_1407317A0;
@@ -27,12 +24,6 @@ struct Room;
 struct UNIT_in2F360;
 
 
-struct D2CharStatsTxt
-{
-    char _unk0x00[0x3C];
-    unsigned char n3C;                      // 0x3C
-    unsigned char nRunSpeed;                // 0x3D
-};
 struct Group_14072F360_7
 {
     int nLocal7;
@@ -55,16 +46,6 @@ struct Object_1407210D0
     int n0C;                                // 0x0C
     int n10;                                // 0x10
     unsigned char n14;                      // 0x14
-};
-struct Object_14072F020_2
-{
-    char _unk0x00[0x4];
-    unsigned char a04[1];
-};
-struct Object_140730010_1
-{
-    char _unk0x00[0x68];
-    short n68;                              // 0x68
 };
 struct Object_140730010_2
 {
@@ -209,7 +190,7 @@ int sub_000000014072EB70(void* pArg1, int nArg2, int nArg3)
     {
         return 0;
     }
-    int nLocal3 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, (unsigned int)(((int*)&pLocal2->calc)[0]), nArg2, nArg3);
+    int nLocal3 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, (unsigned int)(((int*)&pLocal2->cltcalc)[0]), nArg2, nArg3);
     sub_0000000140707C40((UNIT*)pArg1, nLocal3);
     return 1;
 }
@@ -334,21 +315,21 @@ int sub_000000014072F020(void* pArg1, int nArg2, int nArg3)
     {
         return 0;
     }
-    int nLocal6 = (short)((unsigned short*)&pLocal2->an140)[0];
-    Object_14072F020_2* pLocal7 = (Object_14072F020_2*)((void*)sub_00000001403A83B0(nLocal1, UnitGetClassEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 272)));
+    int nLocal6 = (short)((unsigned short*)&(*(short(*)[1])&pLocal2->cltmissilea))[0];
+    D2MonStatsExTxt* pLocal7 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nLocal1, UnitGetClassEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 272)));
     if (!pLocal7)
     {
         return 0;
     }
-    if (pLocal7->a04[1] & ((int*)gdwBitMasks)[3])
+    if (pLocal7->flags4[1] & ((int*)gdwBitMasks)[3])
     {
-        nLocal6 = (short)((unsigned short*)&pLocal2->an140)[2];
+        nLocal6 = (short)((unsigned short*)&(*(short(*)[1])&pLocal2->cltmissilea))[2];
     }
     else
     {
-        if (pLocal7->a04[1] & ((int*)gdwBitMasks)[2])
+        if (pLocal7->flags4[1] & ((int*)gdwBitMasks)[2])
         {
-            nLocal6 = (short)((unsigned short*)&pLocal2->an140)[1];
+            nLocal6 = (short)((unsigned short*)&(*(short(*)[1])&pLocal2->cltmissilea))[1];
         }
     }
 #line 285 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp"
@@ -516,7 +497,7 @@ int sub_000000014072F740(void* pArg1, int nArg2, int nArg3)
         Object_1407316C0 tLocal7;
         sub_00000001407210D0((Object_1407210D0*)(&tLocal7));
         tLocal7.p00 = pArg1;
-        tLocal7.n08 = pLocal1->pSkillsTxt->n00;
+        tLocal7.n08 = pLocal1->pSkillsTxt->skill;
         tLocal7.n0C = 1;
         void* pLocal8 = sub_0000000140721DF0(sub_0000000140A2E750());
         sub_0000000140721CC0(pLocal8, &tLocal7);
@@ -695,12 +676,12 @@ int sub_0000000140730010(UNIT* hUnit, int nArg2, int nArg3)
     {
         D2CharStatsTxt* pLocal14 = (D2CharStatsTxt*)((void*)sub_000000014038E4C0(nLocal13, UnitGetClassEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 0x54D)));
         if (pLocal14)
-            PATH_SetVelocity(pLocal2, pLocal14->n3C << 8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 0x550);
+            PATH_SetVelocity(pLocal2, pLocal14->WalkVelocity << 8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 0x550);
     }
     else
     {
-        Object_140730010_1* pLocal15 = (Object_140730010_1*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal13, UnitGetClassEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 0x555)));
-        PATH_SetVelocity(pLocal2, pLocal15->n68 << 8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 0x556);
+        D2MonStatsTxt* pLocal15 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal13, UnitGetClassEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 0x555)));
+        PATH_SetVelocity(pLocal2, pLocal15->Velocity << 8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 0x556);
     }
     nLocal12 &= -2049;
     PATH_SetMoveTestCollisionMask(pLocal2, nLocal12);
@@ -761,7 +742,7 @@ static int SKILLS_AdjustTargetPosition(void* pArg1, int nArg2, int nArg3, Object
     }
     int nLocal3 = UnitGetGameX((UNIT*)pArg1);
     int nLocal4 = UnitGetGameY((UNIT*)pArg1);
-    int nLocal5 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, (*(unsigned int*)&pLocal2->dwAuraRangeCalc), nArg2, nArg3);
+    int nLocal5 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, (*(unsigned int*)&pLocal2->aurarangecalc), nArg2, nArg3);
     int nLocal6 = sub_00000001409A27E0((UNIT*)pArg1, pArg4->n00, pArg5->n00);
     nLocal6 = nLocal6 > 1 ? nLocal6 : 1;
     int nLocal7;
@@ -840,7 +821,7 @@ static int SKILLSBAR_CanTargetRoom(UNIT* pArg1, int nArg2, int nArg3, int nArg4)
     pLocal3 = COLLISION_GetRoomBySubTileCoordinates(pLocal3, nArg3, nArg4);
     if (!pLocal3)
         return 0;
-    if (!(((unsigned char*)&pLocal2->anFlags)[1] & gdwBitMasks[0]) && DungeonTestRoomTown((Room*)pLocal3))
+    if (!(((unsigned char*)&pLocal2->flags)[1] & gdwBitMasks[0]) && DungeonTestRoomTown((Room*)pLocal3))
         return 0;
     return 1;
 }
@@ -1073,7 +1054,7 @@ static void sub_00000001407316C0(void* pArg1, D2SkillStrc* pArg2)
     Object_1407316C0 tLocal1;
     sub_00000001407210D0((Object_1407210D0*)(&tLocal1));
     tLocal1.p00 = pArg1;
-    tLocal1.n08 = pArg2->pSkillsTxt->n00;
+    tLocal1.n08 = pArg2->pSkillsTxt->skill;
     tLocal1.n0C = 2;
     void* pLocal2 = sub_0000000140721DF0(sub_0000000140A2E750());
     sub_0000000140721CC0(pLocal2, &tLocal1);
@@ -1085,7 +1066,7 @@ static void sub_0000000140731730(void* pArg1, D2SkillStrc* pArg2)
     Object_1407316C0 tLocal1;
     sub_00000001407210D0((Object_1407210D0*)(&tLocal1));
     tLocal1.p00 = pArg1;
-    tLocal1.n08 = pArg2->pSkillsTxt->n00;
+    tLocal1.n08 = pArg2->pSkillsTxt->skill;
     tLocal1.n0C = 3;
     void* pLocal2 = sub_0000000140721DF0(sub_0000000140A2E750());
     sub_0000000140721CC0(pLocal2, &tLocal1);

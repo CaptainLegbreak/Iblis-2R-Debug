@@ -20,7 +20,6 @@ struct D2InactiveListStrc;
 struct D2InactiveMonsterStrc;
 struct D2MapAIStrc;
 struct D2ObjectDataStrc;
-struct D2PetTypeTxt;
 struct D2SavedItemStrc;
 struct D2StateListStrc;
 struct D2UnitStrc;
@@ -29,7 +28,6 @@ struct IAllocator;
 struct Object_14090B9F0;
 struct Object_14090BC00;
 struct Object_140B3BC30;
-struct Object_140D80700;
 struct Object_140D80980;
 struct Object_140D80980_1;
 struct Object_140D80980_2;
@@ -38,7 +36,6 @@ struct Object_140D80980_4;
 struct Object_140D80980_5;
 struct Object_140D80B00;
 struct Object_140D80B00_1;
-struct Object_140D80B00_4;
 struct Object_140D80B00_5;
 struct Object_140D81190;
 struct Object_140D81190_1;
@@ -52,7 +49,6 @@ struct Object_140D81690;
 struct Object_140D81690_1;
 struct Object_140D82BF0;
 struct Object_140D82BF0_1;
-struct Object_140D82C70;
 struct Object_140D83020;
 struct Object_140D83020_1;
 struct Object_140D83140;
@@ -68,16 +64,13 @@ struct Object_140D83910;
 struct Object_140D83910_1;
 struct Object_140D83910_2;
 struct Object_140D83910_3;
-struct Object_140D83910_4;
 struct Object_140D83DC0;
 struct Object_140D83FA0;
 struct Object_140D83FA0_1;
 struct Object_140D84110;
-struct Object_140D841C0;
 struct Object_140D841C0_2;
 struct Object_140D841C0_3;
 struct Object_140D841C0_4;
-struct Object_140D844C0;
 struct Object_140D844C0_2;
 struct Object_140D844C0_3;
 struct Object_140D844C0_4;
@@ -141,11 +134,6 @@ struct D2InactiveMonsterStrc
     char tRoom[36];                         // 0xAC
     D2InactiveMonsterStrc* pNext;           // 0xD0
 };
-struct D2PetTypeTxt
-{
-    int _unk0x00;
-    unsigned char an04[1];                  // 0x04
-};
 struct D2SavedItemStrc
 {
     char _unk0x00[0x14];
@@ -176,12 +164,6 @@ struct D2UnitStrc
     unsigned int dwFlagsEx;                 // 0x128
     char _unk0x12C[0x2C];
     D2UnitStrc* ptNext;                     // 0x158
-};
-struct Object_140D80700
-{
-    char _unk0x00[0x131];
-    unsigned char n131;                     // 0x131
-    unsigned char n132;                     // 0x132
 };
 struct Object_140D80980
 {
@@ -236,13 +218,6 @@ struct Object_140D80B00_1
     unsigned char n28;                  // 0x28
     char _unk0x29[0x3];
     unsigned int n2C;                   // 0x2C
-};
-struct Object_140D80B00_4
-{
-    char _unk0x00[0x127];
-    unsigned char n127;                 // 0x127
-    char _unk0x128[0xC];
-    int a134[1];
 };
 struct Object_140D80B00_5
 {
@@ -318,11 +293,6 @@ struct Object_140D82BF0_1
 {
     char _unk0x00[0xD0];
     void* pD0;                          // 0xD0
-};
-struct Object_140D82C70
-{
-    char _unk0x00[0x125];
-    unsigned char n125;                     // 0x125
 };
 struct Object_140D83020
 {
@@ -434,13 +404,6 @@ struct Object_140D83910_3
     unsigned int n2C;                       // 0x2C
     Object_140D83910_3* p30;                // 0x30
 };
-struct Object_140D83910_4
-{
-    char _unk0x00[0xC8];
-    unsigned char anC8[1];                  // 0xC8
-    char _unk0xC9[0x35];
-    unsigned char anFE[1];                  // 0xFE
-};
 struct Object_140D83DC0
 {
     unsigned int n00;                       // 0x00
@@ -467,11 +430,6 @@ struct Object_140D84110
     int n04;                                // 0x04
     char _unk0x08[0x18];
 };
-struct Object_140D841C0
-{
-    char _unk0x00[0x3C];
-    unsigned char an3C[1];                  // 0x3C
-};
 struct Object_140D841C0_2
 {
     char _unk0x00[0x14];
@@ -495,11 +453,6 @@ struct Object_140D841C0_4
     char _unk0x00[0x14];
     int n14;                                // 0x14
     int n18;                                // 0x18
-};
-struct Object_140D844C0
-{
-    char _unk0x00[0x3C];
-    unsigned char an3C[1];                  // 0x3C
 };
 struct Object_140D844C0_2
 {
@@ -628,7 +581,7 @@ void sub_0000000140D80700(D2GameStrc* pArg1, UNIT* pArg2)
     unsigned char nLocal8 = pArg1->gameVersion;
     if (DRLG_GetSaveMonstersFromLevelId(nLocal8, nLocal7) || pLocal2->dwFlags & 0x2000000)
         nLocal5 = 1;
-    Object_140D80700* pLocal9;
+    D2ObjectsTxt* pLocal9;
     switch (nLocal3)
     {
     case 2:
@@ -639,10 +592,10 @@ void sub_0000000140D80700(D2GameStrc* pArg1, UNIT* pArg2)
             EVENT_DeleteEvent(pArg1, pArg2, 1, 0);
             break;
         }
-        pLocal9 = (Object_140D80700*)sub_0000000140A82780(pArg1->gameVersion, (unsigned int)nLocal4);
-        if (!pLocal9->n131 || D2GAME_CheckIfSparklyChest(pArg2) & 2)
+        pLocal9 = (D2ObjectsTxt*)sub_0000000140A82780(pArg1->gameVersion, (unsigned int)nLocal4);
+        if (!pLocal9->Restore || D2GAME_CheckIfSparklyChest(pArg2) & 2)
             nLocal5 = 0;
-        if (pLocal9->n132 && UnitGetMode((UNIT const*)pArg2))
+        if (pLocal9->RestoreVirgins && UnitGetMode((UNIT const*)pArg2))
             nLocal5 = 0;
         EVENT_DeleteEvent(pArg1, pArg2, 1, 0);
         break;
@@ -763,7 +716,7 @@ void SUNITINACTIVE_RestoreInactiveUnits(D2GameStrc* pArg1, void* pArg2)
 #line 389 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
             BC_ASSERT(hUnit);
             UNIT* pLocal8 = (UNIT*)hUnit;
-            Object_140D80B00_4* pLocal9 = (Object_140D80B00_4*)sub_0000000140A82780(pArg1->gameVersion, (*(unsigned int*)&pLocal8->dwClassId));
+            D2ObjectsTxt* pLocal9 = (D2ObjectsTxt*)sub_0000000140A82780(pArg1->gameVersion, (*(unsigned int*)&pLocal8->dwClassId));
             if (sub_00000001409F8C20(hUnit) && pLocal2->n14)
             {
                 int nLocal10 = pLocal2->n24 | *(unsigned short*)((char*)pLocal2 + 32) << 16;
@@ -779,12 +732,12 @@ void SUNITINACTIVE_RestoreInactiveUnits(D2GameStrc* pArg1, void* pArg2)
                 sub_00000001409FC8D0((UNIT*)hUnit, sub_0000000140A828D0(pArg1->gameVersion, pLocal2->n28));
                 break;
             }
-            if (pLocal9->n127 & 32)
+            if (pLocal9->SubClass & 32)
             {
                 unsigned char nLocal11 = (unsigned char)((bool(*)(Object_140D8FA10*))OBJECTS_GetRegenerateMax)((Object_140D8FA10*)pLocal9);
                 if (pLocal2->n28 < nLocal11)
                 {
-                    int nFrameDelta = pLocal9->a134[0];
+                    int nFrameDelta = pLocal9->Parm[0];
 #line 416 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
                     BC_ASSERT(nFrameDelta);
                         unsigned char nLocal16;
@@ -1026,7 +979,7 @@ static void SUNITINACTIVE_RestoreInactiveMonsters(D2GameStrc* ptGame, ROOM* hRoo
         if (ptInactive->dwTypeFlags & 64)
             wFlags |= 8;
         D2MonStatsTxt* ptMonStatsTxt = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, nClassId));
-        if (ptMonStatsTxt->anFlags[1] & gdwBitMasks[6])
+        if (ptMonStatsTxt->pdwFlags[1] & gdwBitMasks[6])
             wFlags |= 0x80;
         int nKind = 0;
         if (ptInactive->dwTypeFlags & 1)
@@ -1316,10 +1269,10 @@ static void SUNITINACTIVE_CompressMonsterIfNeeded(D2GameStrc* pArg1, UNIT* pArg2
         nLocal6 = 0;
     if (sub_00000001409F5900(pArg2))
         nLocal6 = 0;
-    Object_140D82C70* pLocal13 = (Object_140D82C70*)sub_00000001403A83B0(pArg1->gameVersion, pLocal3->dwClassId);
-    if (!pLocal13 || !pLocal13->n125)
+    D2MonStatsExTxt* pLocal13 = (D2MonStatsExTxt*)sub_00000001403A83B0(pArg1->gameVersion, pLocal3->dwClassId);
+    if (!pLocal13 || !pLocal13->restore)
         nLocal6 = 0;
-    else if (pLocal13->n125 == 2)
+    else if (pLocal13->restore == 2)
         nLocal6 = 1;
     if (nLocal7 != 0)
     {
@@ -1563,12 +1516,12 @@ static void SUNITINACTIVE_CompressInactiveUnit(Object_140D83910* pArg1, UNIT* pA
     pLocal12->n04 = UnitGetGameY(pLocal1);
     pLocal12->n08 = nLocal11;
     pLocal12->n0C = pArg2->dwClassId;
-    Object_140D83910_4* pLocal13;
+    D2ObjectsTxt* pLocal13;
     switch (nLocal11)
     {
     case 2:
-        pLocal13 = (Object_140D83910_4*)sub_0000000140A82780(pArg1->n106, (unsigned int)(pArg2->dwClassId));
-        if (pArg2->dwAnimMode == 1 && !pLocal13->anC8[1] && pLocal13->anFE[2])
+        pLocal13 = (D2ObjectsTxt*)sub_0000000140A82780(pArg1->n106, (unsigned int)(pArg2->dwClassId));
+        if (pArg2->dwAnimMode == 1 && !pLocal13->CycleAnim[1] && pLocal13->Mode[2])
             pArg2->dwAnimMode = 2;
         pLocal12->n10 = pArg2->dwAnimMode;
         if (sub_00000001409F8C20(pLocal1))
@@ -1627,7 +1580,7 @@ static bool sub_0000000140D83E80(UNIT* pArg1, UNIT* pArg2, unsigned char* pArg3)
         nLocal3 = UnitGetGameVersion((UNIT const*)pArg2);
         pLocal1 = (D2PetTypeTxt*)((unsigned long long)sub_0000000140512730(nLocal3, nLocal2));
         if (pLocal1)
-            *pArg3 = pLocal1->an04[0] & gdwBitMasks[0] ? true : false;
+            *pArg3 = pLocal1->flags[0] & gdwBitMasks[0] ? true : false;
         return true;
     case 1:
         if ((unsigned int)sub_0000000140CC5010(pArg1) > 0)
@@ -1695,8 +1648,8 @@ static void sub_0000000140D841C0(D2GameStrc* pArg1, UNIT* pArg2, Object_140D841C
 {
     short nLocal1 = (*(short*)&pArg2->dwClassId);
     UNIT* pLocal2 = pArg2;
-    Object_140D841C0* pLocal3 = (Object_140D841C0*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nLocal1);
-    if (pLocal3->an3C[1] & gdwBitMasks[1] || pLocal3->an3C[1] & gdwBitMasks[0] || pLocal3->an3C[1] & gdwBitMasks[2])
+    D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nLocal1);
+    if (pLocal3->pdwFlags[1] & gdwBitMasks[1] || pLocal3->pdwFlags[1] & gdwBitMasks[0] || pLocal3->pdwFlags[1] & gdwBitMasks[2])
     {
         Object_140D841C0_2* pLocal4 = (Object_140D841C0_2*)sub_0000000140CC51D0(pArg1, pLocal2, 7, 0);
         if (pLocal4)
@@ -1743,8 +1696,8 @@ static void sub_0000000140D844C0(D2GameStrc* pArg1, UNIT* pArg2, Object_140D844C
 {
     short nLocal1 = (*(short*)&pArg2->dwClassId);
     UNIT* pLocal2 = pArg2;
-    Object_140D844C0* pLocal3 = (Object_140D844C0*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nLocal1);
-    if (pLocal3->an3C[1] & gdwBitMasks[1] || pLocal3->an3C[1] & gdwBitMasks[0] || pLocal3->an3C[1] & gdwBitMasks[2])
+    D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nLocal1);
+    if (pLocal3->pdwFlags[1] & gdwBitMasks[1] || pLocal3->pdwFlags[1] & gdwBitMasks[0] || pLocal3->pdwFlags[1] & gdwBitMasks[2])
     {
         Object_140D844C0_2* pLocal4 = (Object_140D844C0_2*)sub_0000000140CC51D0(pArg1, pLocal2, 7, 0);
         if (pLocal4 && pLocal4->n14 != 0)

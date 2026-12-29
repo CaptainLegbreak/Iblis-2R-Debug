@@ -278,7 +278,7 @@ int ACT3Q5_OperateCompellingOrb(D2QuestObjectArgStrc* pObjectParam)
         return 0;
 #line 753 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q5.cpp"
     D2ItemsTxt* ptItemsTxt = DataTables_GetItemsTxt(pObjectParam->ptGame->gameVersion, UnitGetClassEx(hFlail, __FILE__, __LINE__));
-    if (ptItemsTxt->n13A && ptItemsTxt->bQuestDifficulty && StatsGetCurrentStat(hFlail, 356, 0) != pObjectParam->ptGame->bDifficultyLevel)
+    if (ptItemsTxt->quest && ptItemsTxt->questdiffcheck && StatsGetCurrentStat(hFlail, 356, 0) != pObjectParam->ptGame->bDifficultyLevel)
         return 0;
 #line 755 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q5.cpp"
     if (INVENTORY_GetLeftHandWeapon(UNITS_GetInventory((UNIT*)pObjectParam->hPlayer, __FILE__, __LINE__)) != hFlail)
@@ -311,7 +311,7 @@ int ACT3Q5_OperateCompellingOrb(D2QuestObjectArgStrc* pObjectParam)
     ((int(*)(void*, int))UNITS_ChangeAnimMode)(pObjectParam->hObject, 1);
 #line 783 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q5.cpp"
     D2ObjectsTxt* ptObjectsTxt = (D2ObjectsTxt*)sub_0000000140A82780(pObjectParam->ptGame->gameVersion, UnitGetClassEx(pObjectParam->hObject, __FILE__, __LINE__));
-    EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 1, pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+    EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 1, pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
     pState->bBroken = 1;
     ((void*(*)(void*, unsigned char))QUESTS_TriggerFX)(pQuest->pGame, 10);
     pQuest->pfnStatus(pQuest);

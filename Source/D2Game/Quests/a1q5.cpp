@@ -288,7 +288,7 @@ int ACT1Q5_ObjectOperate_Moldy(D2QuestObjectArgStrc* pObjectParam)
     {
         UNITS_ChangeAnimMode((UNIT*)(pObjectParam->hObject), 1);
         D2ObjectsTxt* ptObjectsTxt = (D2ObjectsTxt*)sub_0000000140A82780(pObjectParam->ptGame->gameVersion, pObjectParam->nObjectId);
-        EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 1, pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+        EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 1, pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
     }
     QUESTS_SendScrollMessage(pObjectParam->ptGame, pObjectParam->hPlayer, pObjectParam->hObject, 127);
     if (pQuest->fState <= 1)

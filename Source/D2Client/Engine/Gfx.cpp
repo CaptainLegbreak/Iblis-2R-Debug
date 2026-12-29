@@ -19,7 +19,6 @@ struct Class_14049A420;
 struct D2HashedFileEntryStrc;
 struct D2HashedFileStrc;
 struct D2InventoryStrc;
-struct D2ItemTypesTxt;
 struct Element_1403B01F0;
 struct Element_140547C80;
 struct Group_14053BCA0_10;
@@ -34,7 +33,6 @@ struct Object_1403558F0;
 struct Object_140468C10;
 struct Object_14053A070;
 struct Object_14053A170_1;
-struct Object_14053BCA0;
 struct Object_14053BCA0_1;
 struct Object_14053BCA0_2;
 struct Object_14053BCA0_3;
@@ -45,7 +43,6 @@ struct Object_14053CB60_1;
 struct Object_14053CB60_2;
 struct Object_14053CE30;
 struct Object_14053D130;
-struct Object_14053D6B0;
 struct Object_14053D6B0_1;
 struct Object_14053D8E0_2;
 struct Object_14053D9E0_1;
@@ -90,20 +87,15 @@ struct Object_14053FEB0_4;
 struct Object_14053FEB0_5;
 struct Object_140540260;
 struct Object_140540550_1;
-struct Object_140540800_2;
 struct Object_140541640_2;
 struct Object_140541700;
 struct Object_140541700_2;
-struct Object_140541DF0_2;
 struct Object_140541F50;
 struct Object_140541F50_1;
-struct Object_140542390;
 struct Object_1405425B0_1;
 struct Object_140542FD0;
 struct Object_140542FD0_2;
 struct Object_1405430C0;
-struct Object_1405430C0_1;
-struct Object_1405430C0_3;
 struct Object_1405430C0_4;
 struct Object_1405430C0_5;
 struct Object_140543590;
@@ -177,13 +169,6 @@ struct D2HashedFileStrc
 {
     char _unk0x00[0x18];
     D2HashedFileEntryStrc* apEntries[512];  // 0x18
-};
-struct D2ItemTypesTxt
-{
-    char _unk0x00[0xD4];
-    unsigned char nD4;                      // 0xD4
-    char _unk0xD5[0x4];
-    unsigned char nD9;                      // 0xD9
 };
 struct Object_14053E7C0_4
 {
@@ -278,26 +263,6 @@ struct Interface_14053EBF0_2
     virtual void vf3();
     virtual void vf4(Temp);
 };
-struct Object_14053BCA0
-{
-    char _unk0x00[0xA4];
-    unsigned char nA4;                  // 0xA4
-    char _unk0xA5[0x7];
-    int nAC;                            // 0xAC
-    int nB0;                            // 0xB0
-    int nB4;                            // 0xB4
-    int nB8;                            // 0xB8
-    int nBC;                            // 0xBC
-    int nC0;                            // 0xC0
-    int nC4;                            // 0xC4
-    int nC8;                            // 0xC8
-    int nCC;                            // 0xCC
-    int nD0;                            // 0xD0
-    char _unk0xD4[0x1];
-    unsigned char nD5;                  // 0xD5
-    unsigned char nD6;                  // 0xD6
-    unsigned char nD7;                  // 0xD7
-};
 struct Object_14053BCA0_1
 {
     void* p00;                          // 0x00
@@ -379,11 +344,6 @@ struct Object_14053CE30
 struct Object_14053D130
 {
     int n00;                            // 0x00
-};
-struct Object_14053D6B0
-{
-    char _unk0x00[0xF0];
-    unsigned char anF0[1];                  // 0xF0
 };
 struct Object_14053D6B0_1
 {
@@ -638,11 +598,6 @@ struct Object_140540550_1
 {
     long long _unk0x00[32];
 };
-struct Object_140540800_2
-{
-    char _unk0x00[0x11C];
-    unsigned char n11C;                 // 0x11C
-};
 struct Object_140541640_2
 {
     void* p00;                              // 0x00
@@ -670,11 +625,6 @@ struct Object_140541700_2
     int _unk0x68;
     int n6C;                            // 0x6C
 };
-struct Object_140541DF0_2
-{
-    char _unk0x00[0xF0];
-    unsigned char aF0[1];
-};
 struct Object_140541F50
 {
     int an00[1];                            // 0x00
@@ -687,11 +637,6 @@ struct Object_140541F50_1
     int n00;                                // 0x00
     int _unk0x04;
     void* _unk0x08[1];
-};
-struct Object_140542390
-{
-    char _unk0x00[0x3C];
-    unsigned char a3C[1];
 };
 struct Object_1405425B0_1
 {
@@ -718,17 +663,6 @@ struct Object_1405430C0
 {
     int n00;                            // 0x00
     int n04;                            // 0x04
-};
-struct Object_1405430C0_1
-{
-    char _unk0x00[0x44];
-    int n44;                            // 0x44
-};
-struct Object_1405430C0_3
-{
-    char _unk0x00[0x4];
-    unsigned char a04[12];
-    int n10;                            // 0x10
 };
 struct Object_1405430C0_4
 {
@@ -1072,14 +1006,14 @@ int sub_000000014053A230(void* pArg1)
     int nLocal7 = 0;
     if (nLocal1 == 2)
     {
-        Object_14039D3B0* pLocal8 = (Object_14039D3B0*)sub_0000000140A82780(nLocal4, nLocal2);
+        D2ObjectsTxt* pLocal8 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal4, nLocal2);
         pLocal8 || (_wassert(L"ptStats", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0x985), 0);
-        if (!pLocal8->n110 || !pLocal8->aD8[nLocal3])
+        if (!pLocal8->Draw || !pLocal8->BlocksLight[nLocal3])
         {
             return 0;
         }
-        nLocal6 = pLocal8->n108;
-        nLocal7 = pLocal8->n10C;
+        nLocal6 = pLocal8->Xoffset;
+        nLocal7 = pLocal8->Yoffset;
     }
     int nLocal9 = UNITS_GetClientCoordX((UNIT const*)pArg1);
     int nLocal10 = nLocal9 - sub_00000001403F3050() + nLocal6;
@@ -1192,9 +1126,9 @@ int sub_000000014053A580(void* pArg1)
     unsigned char nLocal24 = UnitGetGameVersion((UNIT const*)pArg1);
     if (UnitGetType((UNIT*)pArg1) == 2)
     {
-        Object_14039D3B0* pLocal25 = (Object_14039D3B0*)sub_0000000140A82780(nLocal24, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xA0F));
-        nLocal22 += pLocal25->n108;
-        nLocal23 += pLocal25->n10C;
+        D2ObjectsTxt* pLocal25 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal24, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xA0F));
+        nLocal22 += pLocal25->Xoffset;
+        nLocal23 += pLocal25->Yoffset;
     }
     if (nLocal3)
     {
@@ -1375,17 +1309,17 @@ int sub_000000014053B0F0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5
     unsigned char nLocal12 = UnitGetGameVersion((UNIT const*)pArg1);
     if (nLocal5 == 2)
     {
-        Object_14039D3B0* pLocal13 = (Object_14039D3B0*)sub_0000000140A82780(nLocal12, nLocal6);
+        D2ObjectsTxt* pLocal13 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal12, nLocal6);
         pLocal13 || (_wassert(L"ptStats", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xC13), 0);
-        if (!pLocal13->n110)
+        if (!pLocal13->Draw)
         {
             int nLocal14 = 0;
             sub_0000000140548BD0(&nLocal2);
             sub_0000000140490D60(&nLocal1);
             return nLocal14;
         }
-        nLocal8 = pLocal13->n108;
-        nLocal9 = pLocal13->n10C;
+        nLocal8 = pLocal13->Xoffset;
+        nLocal9 = pLocal13->Yoffset;
         nArg3 += nLocal8;
         nArg4 += nLocal9;
     }
@@ -1470,13 +1404,13 @@ int sub_000000014053B0F0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5
     }
     if (nLocal5 == 3)
     {
-        Object_14061DA60* pLocal33 = (Object_14061DA60*)((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal12, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xC7D)));
+        D2MissilesTxt* pLocal33 = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal12, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xC7D)));
         int nLocal34 = 5;
-        if (pLocal33->n1B5 == 1)
+        if (pLocal33->Trans == 1)
         {
             nLocal34 = 3;
         }
-        if (pLocal33->n1B5 == 2)
+        if (pLocal33->Trans == 2)
         {
             nLocal34 = 4;
         }
@@ -1484,7 +1418,7 @@ int sub_000000014053B0F0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5
         {
             nLocal34 = 7;
         }
-        if (pLocal33->n1C6 && sub_000000014036A030())
+        if (pLocal33->LocalBlood && sub_000000014036A030())
         {
             pLocal20 = sub_0000000140499080();
         }
@@ -1605,7 +1539,7 @@ void sub_000000014053BC30(void* pArg1, void* pArg2)
 // 0x000000014053BCA0
 void sub_000000014053BCA0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7)
 {
-    Object_14053BCA0* pLocal1 = (Object_14053BCA0*)((void*)sub_00000001403A86A0(UnitGetGameVersion((UNIT const*)pArg1), nArg2));
+    D2OverlayTxt* pLocal1 = (D2OverlayTxt*)((void*)sub_00000001403A86A0(UnitGetGameVersion((UNIT const*)pArg1), nArg2));
     if (!pLocal1)
     {
         return;
@@ -1631,7 +1565,7 @@ void sub_000000014053BCA0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg
     case 158:
         break;
     default:
-        AUTOMAP_RemoveUnitOverlay((UNIT*)pArg1, pLocal1->nA4, nArg2);
+        AUTOMAP_RemoveUnitOverlay((UNIT*)pArg1, pLocal1->PreDraw, nArg2);
     }
     Object_14053BCA0_3* pLocal3 = (Object_14053BCA0_3*)sub_0000000140546DB0(g_0000000149DC7450);
     pLocal3 || (_wassert(L"ptOverlay", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xD4C), 0);
@@ -1659,36 +1593,36 @@ void sub_000000014053BCA0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg
         pLocal3->n0C = nArg6;
         pLocal3->n10 = nArg7;
     }
-    pLocal3->n20 = pLocal1->nAC;
-    pLocal3->n24 = pLocal1->nB0;
+    pLocal3->n20 = pLocal1->Xoffset;
+    pLocal3->n24 = pLocal1->Yoffset;
     switch (UNITS_GetOverlayHeight((UNIT*)pArg1))
     {
     case -1:
         pLocal3->n24 += 75;
         break;
     case 0:
-        pLocal3->n24 += pLocal1->nB4;
+        pLocal3->n24 += pLocal1->Height1;
         break;
     case 1:
-        pLocal3->n24 += pLocal1->nB8;
+        pLocal3->n24 += pLocal1->Height2;
         break;
     case 2:
-        pLocal3->n24 += pLocal1->nBC;
+        pLocal3->n24 += pLocal1->Height3;
         break;
     case 3:
-        pLocal3->n24 += pLocal1->nC0;
+        pLocal3->n24 += pLocal1->Height4;
     }
-    if (pLocal1->nCC)
+    if (pLocal1->Radius)
     {
-        pLocal3->p40 = DLIGHTMAP_MakeLightEntry((UNIT*)pArg1, 1, pLocal1->nC8, 255, pLocal1->nD5, pLocal1->nD6, pLocal1->nD7);
-        if (pLocal1->nCC != pLocal1->nC8)
+        pLocal3->p40 = DLIGHTMAP_MakeLightEntry((UNIT*)pArg1, 1, pLocal1->InitRadius, 255, pLocal1->Red, pLocal1->Green, pLocal1->Blue);
+        if (pLocal1->Radius != pLocal1->InitRadius)
         {
-            DLIGHTMAP_SetLightSize((Object_140468D10*)pLocal3->p40, pLocal1->nCC);
+            DLIGHTMAP_SetLightSize((Object_140468D10*)pLocal3->p40, pLocal1->Radius);
         }
     }
     Object_14053A070* pLocal7 = (Object_14053A070*)sub_000000014039D1F0(pArg1);
     pLocal7 || (_wassert(L"ptGfxInfo", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xD7E), 0);
-    pLocal3->n34 = pLocal1->nA4;
+    pLocal3->n34 = pLocal1->PreDraw;
     pLocal3->pB0 = ((void *)pLocal7->p440);
     (*(void **)&pLocal7->p440) = pLocal3;
     if (pLocal3->n00 == 8)
@@ -1700,8 +1634,8 @@ void sub_000000014053BCA0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg
     {
         pLocal3->n18 = sub_0000000140491100(UNITS_GetSeed((UNIT*)pLocal2), (int)(nArg4 << 8));
     }
-    pLocal3->n14 = pLocal1->nC4 << 4;
-    pLocal3->n28 = pLocal1->nD0;
+    pLocal3->n14 = pLocal1->AnimRate << 4;
+    pLocal3->n28 = pLocal1->LoopWaitTime;
     void* pLocal9 = sub_000000014054AC70(sub_0000000140A2E750());
     Group_14053BCA0_10 tGroup10;
     tGroup10.pLocal10 = pArg1;
@@ -2159,13 +2093,13 @@ void sub_000000014053D6B0(unsigned char nArg1, unsigned int nArg2, int nArg3)
     void* pLocal1 = ((void*)DATATBLS_GetMonStatsTxtRecord(nArg1, nArg2));
     if (!pLocal1)
         return;
-    Object_14053D6B0* pLocal2 = (Object_14053D6B0*)((void*)sub_00000001403A83B0(nArg1, nArg2));
+    D2MonStatsExTxt* pLocal2 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nArg1, nArg2));
     if (!pLocal2)
         return;
     for (int nLocal3 = 0; nLocal3 < g_0000000149965FE4; ++nLocal3)
     {
         int nLocal4 = g_0000000149965FA8[nLocal3];
-        if (pLocal2->anF0[nLocal4 >> 3] & gdwBitMasks[nLocal4 & 7])
+        if (pLocal2->flagsF0[nLocal4 >> 3] & gdwBitMasks[nLocal4 & 7])
         {
             nArg3 = nArg3 == 0 && sub_0000000140FFCA80() ? 0 : 1;
             Object_14053D6B0_1 tLocal5 = {};
@@ -2324,7 +2258,7 @@ void sub_000000014053DEB0(void* pArg1, int nArg2, int nArg3, int nArg4)
                 int nLocal5 = pLocal2->n18 >> 8;
                 int nLocal6 = pLocal2->n04;
                 unsigned char nLocal7 = UnitGetGameVersion((UNIT const*)pArg1);
-                D2ItemTypesTxt* pLocal8 = (D2ItemTypesTxt*)((void*)sub_00000001403A86A0(nLocal7, nLocal6));
+                D2OverlayTxt* pLocal8 = (D2OverlayTxt*)((void*)sub_00000001403A86A0(nLocal7, nLocal6));
                 if (!pLocal8)
                 {
                     return;
@@ -2339,7 +2273,7 @@ void sub_000000014053DEB0(void* pArg1, int nArg2, int nArg3, int nArg4)
                 if (sub_000000014053F750(pArg1, (D2SkillStrc*)pLocal2) && nLocal5 < pLocal2->n1C >> 8)
                 {
                     int nLocal11 = -128;
-                    sub_00000001410016E0(&tLocal9, nArg3 + pLocal2->n20, nArg4 + pLocal2->n24, nLocal11, pLocal8->nD4, 0);
+                    sub_00000001410016E0(&tLocal9, nArg3 + pLocal2->n20, nArg4 + pLocal2->n24, nLocal11, pLocal8->Trans, 0);
                 }
             }
             pLocal2 = (Object_14053DEB0_1*)pLocal2->pB0;
@@ -2867,7 +2801,7 @@ static void GFX_DrawUnitOverlays(void* pArg1, int nArg2, int nArg3, int nArg4, i
         if (nLocal12)
         {
             int nLocal13 = pLocal3->n18 >> 8;
-            D2ItemTypesTxt* pLocal14 = (D2ItemTypesTxt*)((void*)sub_00000001403A86A0(nLocal11, pLocal3->n04));
+            D2OverlayTxt* pLocal14 = (D2OverlayTxt*)((void*)sub_00000001403A86A0(nLocal11, pLocal3->n04));
             pLocal14 || (_wassert(L"ptStats", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0x408), 0);
             Object_140494310 tLocal15 = {};
             tLocal15.n18 = pLocal3->n04;
@@ -2879,11 +2813,11 @@ static void GFX_DrawUnitOverlays(void* pArg1, int nArg2, int nArg3, int nArg4, i
             if (sub_000000014053F750(pArg1, (D2SkillStrc*)pLocal3) && nLocal13 < pLocal3->n1C >> 8)
             {
                 void* pLocal17 = 0;
-                if (pLocal14->nD9 && sub_000000014036A030())
+                if (pLocal14->LocalBlood && sub_000000014036A030())
                 {
                     pLocal17 = sub_0000000140499080();
                 }
-                sub_00000001410016E0(&tLocal15, nLocal4 + pLocal3->n20, nLocal5 + pLocal3->n24, nArg2, pLocal14->nD4, 0);
+                sub_00000001410016E0(&tLocal15, nLocal4 + pLocal3->n20, nLocal5 + pLocal3->n24, nArg2, pLocal14->Trans, 0);
             }
         }
         if (sub_0000000142AE5380() && sub_0000000142AE5380() < 4)
@@ -3075,9 +3009,9 @@ static int GFX_LoadObjectGfx(void* pArg1, unsigned int nArg2)
     int nLocal3 = UNITS_GetAnimOrSeqMode((UNIT*)pArg1);
     D2COMMON_11013_ConvertMode(pArg1, (Object_1409D7940_3*)(&nLocal1), (Object_1409D7940_4*)(&nLocal2), (Object_1409D7940_5*)(&nLocal3), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0x5F3);
     unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14039D3B0* pLocal5 = (Object_14039D3B0*)sub_0000000140A82780(nLocal4, nLocal2);
+    D2ObjectsTxt* pLocal5 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal4, nLocal2);
     pLocal5 || (_wassert(L"ptStats", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0x5F8), 0);
-    void* pLocal6 = &pLocal5->aFE[0];
+    void* pLocal6 = &((char*)pLocal5->Mode)[0];
     int nLocal7 = 0;
     if (((unsigned char*)pLocal6)[nArg2] == 1)
     {
@@ -3219,8 +3153,8 @@ static int sub_0000000140540800(void* pArg1, int nArg2, int nArg3, int nArg4, in
     int nLocal33 = 0;
     if (nLocal6 == 2)
     {
-        Object_14039D3B0* pLocal34 = (Object_14039D3B0*)sub_0000000140A82780(nLocal32, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0x6CB));
-        if (pLocal34->aF1[nLocal8] == 1)
+        D2ObjectsTxt* pLocal34 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal32, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0x6CB));
+        if (pLocal34->OrderFlag[nLocal8] == 1)
         {
             nLocal33 = 1;
         }
@@ -3241,8 +3175,8 @@ static int sub_0000000140540800(void* pArg1, int nArg2, int nArg3, int nArg4, in
             pLocal38 = 0;
             if (nLocal6 == 1)
             {
-                Object_140540800_2* pLocal39 = (Object_140540800_2*)((void*)sub_00000001403A83B0(nLocal32, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0x6EB)));
-                if (pLocal39 && pLocal39->n11C && sub_000000014036A030())
+                D2MonStatsExTxt* pLocal39 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nLocal32, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0x6EB)));
+                if (pLocal39 && pLocal39->localBlood && sub_000000014036A030())
                 {
                     pLocal38 = sub_0000000140499080();
                 }
@@ -3521,7 +3455,7 @@ static void sProcessMonsterUnit(void* pArg1, int nArg2)
     ZoneScoped(&tLocal1, g_0000000145C2B880, 1);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     int nLocal3 = sub_000000014054A220((UNIT*)pArg1);
-    Object_140541DF0_2* pLocal4 = (Object_140541DF0_2*)((void*)sub_00000001403A83B0(nLocal2, nLocal3));
+    D2MonStatsExTxt* pLocal4 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nLocal2, nLocal3));
     if (!pLocal4)
     {
         sub_000000014033AAB0(&tLocal1);
@@ -3534,7 +3468,7 @@ static void sProcessMonsterUnit(void* pArg1, int nArg2)
     for (; nLocal7 < (unsigned int)g_0000000149965FE4; ++nLocal7)
     {
         int nLocal8 = ((int*)g_0000000149965FA8)[nLocal7];
-        if (pLocal4->aF0[nLocal8 >> 3] & ((int*)gdwBitMasks)[nLocal8 & 7])
+        if (pLocal4->flagsF0[nLocal8 >> 3] & ((int*)gdwBitMasks)[nLocal8 & 7])
         {
             bool nLocal9 = nArg2 || nLocal8 != nLocal6 || !sub_0000000140FFCA80();
             sub_0000000140541C30((UNIT*)pArg1, nLocal8, nLocal9);
@@ -3651,8 +3585,8 @@ static unsigned char GFX_GetHealthBarColor(void* pArg1)
     unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
     if (nLocal1 == 1)
     {
-        Object_140542390* pLocal5 = (Object_140542390*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal4, nLocal2));
-        if (pLocal5->a3C[1] & ((int*)gdwBitMasks)[1])
+        D2MonStatsTxt* pLocal5 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal4, nLocal2));
+        if (pLocal5->pdwFlags[1] & ((int*)gdwBitMasks)[1])
         {
             return (unsigned char)((unsigned char*)g_0000000149DC75C4)[3];
         }
@@ -3688,14 +3622,14 @@ int GFX_GetHealthBarOffset(void* pArg1)
     int nLocal7 = sub_00000001416CC9D0();
     if (nLocal3 == 2)
     {
-        Object_14039D3B0* pLocal8 = (Object_14039D3B0*)sub_0000000140A82780(nLocal6, nLocal4);
+        D2ObjectsTxt* pLocal8 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal6, nLocal4);
         pLocal8 || (_wassert(L"ptStats", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xACC), 0);
-        if (!pLocal8->n110 || !pLocal8->aD8[nLocal5])
+        if (!pLocal8->Draw || !pLocal8->BlocksLight[nLocal5])
         {
             return 0;
         }
-        nLocal1 = pLocal8->n108;
-        nLocal2 = pLocal8->n10C;
+        nLocal1 = pLocal8->Xoffset;
+        nLocal2 = pLocal8->Yoffset;
     }
     int nLocal9 = UNITS_GetClientCoordX((UNIT const*)pArg1);
     int nLocal10 = nLocal9 - sub_00000001403F3050() + nLocal1;
@@ -3885,28 +3819,28 @@ static void sub_0000000140542FD0(Object_14053EBF0* pArg1)
 static void sub_00000001405430C0(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, Object_1405430C0_4* pArg5, void* pArg6, void* pArg7)
 {
     pArg2 || (_wassert(L"ptMonStats", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xF82), 0);
-    Object_1405430C0_1* pLocal1 = (Object_1405430C0_1*)((void*)DATATBLS_GetMonStatsTxtRecord(nArg1, nArg3));
+    D2MonStatsTxt* pLocal1 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nArg1, nArg3));
     pLocal1 || (_wassert(L"ptStats", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xF8C), 0);
     if (!pLocal1)
     {
         return;
     }
-    Object_1405430C0_3* pLocal2 = (Object_1405430C0_3*)((void*)sub_00000001403A83B0(nArg1, nArg3));
+    D2MonStatsExTxt* pLocal2 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nArg1, nArg3));
     pLocal2 || (_wassert(L"ptMonst2", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xF92), 0);
     if (!pLocal2)
     {
         return;
     }
     Object_1405430C0 tLocal3;
-    tLocal3.n04 = pLocal1->n44;
+    tLocal3.n04 = pLocal1->Code;
     Object_1405F3080* pLocal4 = (Object_1405F3080*)sub_0000000140B09D40(nArg1, nArg4, 1);
     pLocal4 || (_wassert(L"ptToken", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xF9A), 0);
     tLocal3.n00 = pLocal4->n20;
     if (!nArg4 || nArg4 == 12)
     {
-        if (pLocal2->a04[2] & ((int*)gdwBitMasks)[0])
+        if (pLocal2->flags4[2] & ((int*)gdwBitMasks)[0])
         {
-            pArg5->n00 = pLocal2->n10;
+            pArg5->n00 = pLocal2->BaseW;
         }
         else
         {
@@ -3915,7 +3849,7 @@ static void sub_00000001405430C0(unsigned char nArg1, void* pArg2, int nArg3, in
     }
     else
     {
-        pArg5->n00 = pLocal2->n10;
+        pArg5->n00 = pLocal2->BaseW;
     }
     unsigned int nLocal5 = 0;
     for (; nLocal5 < g_00000001499661CC; ++nLocal5)

@@ -24,7 +24,6 @@ struct D2ClientEntryStrc;
 struct D2HirelingDataStrc;
 struct D2InventoryStrc;
 struct D2ItemSpotStrc;
-struct D2ItemTypesTxt;
 struct D2ItemsTable;
 struct D2LootFilterRuleLess;
 struct D2LootFilterRuleStrc;
@@ -898,7 +897,7 @@ void sub_0000000143F7F180(AdvancedStatsPanel* pThis);   // 0x0000000143F7F180
 void sub_0000000143F7F440(void* pArg1);   // 0x0000000143F7F440
 void sub_0000000143F7F590(Object_140533780* pArg1);   // 0x0000000143F7F590
 void sub_0000000143F7F790(Object_140533780* pArg1, void* pArg2);   // 0x0000000143F7F790
-int sub_0000000143F7F990(Object_140533780* pArg1, Object_1408E1EE0* pArg2);   // 0x0000000143F7F990
+int sub_0000000143F7F990(Object_140533780* pArg1, D2ItemStatCostTxt* pArg2);   // 0x0000000143F7F990
 void* sub_0000000143F7FA20(Object_140533780* pArg1, void* pArg2, Object_1408E0D90* pArg3);   // 0x0000000143F7FA20
 void sub_0000000143F80000(Object_140533780* pArg1, void* pArg2);   // 0x0000000143F80000
 void sub_0000000143F80160(Object_140533780* pArg1, short* pArg2, Object_140533780* pArg3);   // 0x0000000143F80160

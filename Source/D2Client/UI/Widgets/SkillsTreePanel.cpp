@@ -80,7 +80,6 @@ struct Object_143F473C0_10;
 struct Object_143F473C0_12;
 struct Object_143F473C0_6;
 struct Object_143F473C0_7;
-struct Object_143F48640_2;
 struct Object_143F48B60_1;
 struct Object_143F4B2E0;
 struct Object_143F4B970;
@@ -489,11 +488,6 @@ struct Object_143F473C0_7
     char _unk0x00[0x8];
     unsigned char n08;                  // 0x08
     char _unk0x09[0x97];
-};
-struct Object_143F48640_2
-{
-    char _unk0x00[0x24];
-    unsigned char an24[1];                  // 0x24
 };
 struct Object_143F48B60_1
 {
@@ -1260,7 +1254,7 @@ void sub_0000000143F473C0(SkillsTreePanel* pThis)
                     if (nLocal15 > 0)
                     {
                         unsigned char nLocal39 = 1;
-                        if (SKILLS_CheckRequiredSkills((UNIT*)pLocal1, nLocal33) && nLocal35 < DataTablesGetSkillMax(nLocal30, pLocal38->n00) && SKILLS_CheckRequiredAttributes((UNIT*)pLocal1, nLocal33) && nLocal15 >= ((*(unsigned int*)&pLocal38->dwSkillPoints) != -1 ? sub_0000000140AE7590(nLocal30, (UNIT*)pLocal1, (*(unsigned int*)&pLocal38->dwSkillPoints), nLocal33, nLocal35) : 1))
+                        if (SKILLS_CheckRequiredSkills((UNIT*)pLocal1, nLocal33) && nLocal35 < DataTablesGetSkillMax(nLocal30, pLocal38->skill) && SKILLS_CheckRequiredAttributes((UNIT*)pLocal1, nLocal33) && nLocal15 >= ((*(unsigned int*)&pLocal38->skpoints) != -1 ? sub_0000000140AE7590(nLocal30, (UNIT*)pLocal1, (*(unsigned int*)&pLocal38->skpoints), nLocal33, nLocal35) : 1))
                         {
                             nLocal39 = 0;
                             sub_00000001415DAB10((D2ButtonWidgetStrc*)pLocal32);
@@ -1299,7 +1293,7 @@ void sub_0000000143F473C0(SkillsTreePanel* pThis)
                     D2SkillStrc* pLocal43 = (D2SkillStrc*)SKILLS_GetHighestLevelSkillFromUnitAndId(pLocal1, nLocal33, 0);
                     if (pLocal43 && sub_0000000140336790())
                     {
-                        int nLocal44 = pLocal43->pSkillsTxt->n00;
+                        int nLocal44 = pLocal43->pSkillsTxt->skill;
                         void* pLocal45 = UISystem::GetPropertyStore();
                         int nLocal46 = sub_0000000140743640(pLocal45, (void*)0x7D8F57E3857C067DULL);
                         bool nLocal47 = nLocal46 == 1;
@@ -1310,7 +1304,7 @@ void sub_0000000143F473C0(SkillsTreePanel* pThis)
                             D2SkillsTxt* pLocal49 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pLocal43);
                             if (pLocal49)
                             {
-                                nLocal47 = ((unsigned char*)&pLocal49->anFlags)[3] & ((int*)gdwBitMasks)[6] ? true : false;
+                                nLocal47 = ((unsigned char*)&pLocal49->flags)[3] & ((int*)gdwBitMasks)[6] ? true : false;
                             }
                             sub_0000000143F48B60(pThis, pLocal32, (unsigned char)nLocal47, nLocal44, nLocal48);
                         }
@@ -1364,20 +1358,20 @@ int sub_0000000143F482A0(D2SkillStrc* pArg1, unsigned char nArg2, int nArg3)
         BC_ASSERT_WITH(0, "false", "\"Skill has no associated data!\"", ((bool(*)(bcErrorRecord*, const char*, D2SkillStrc*const&))sub_0000000140742F70), "Skill has no associated data!", pArg1);
         return 7;
     }
-    Object_1407054E0* pLocal3 = (Object_1407054E0*)sub_000000014038E6C0(nLocal1, pLocal2->n00);
+    Object_1407054E0* pLocal3 = (Object_1407054E0*)sub_000000014038E6C0(nLocal1, pLocal2->skill);
     if (!pLocal3)
     {
 #line 719 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillsTreePanel.cpp"
         BC_ASSERT_WITH(0, "false", "\"Skill has no associated description!\"", ((bool(*)(bcErrorRecord*, const char*, D2SkillStrc*const&))sub_00000001407430D0), "Skill has no associated description!", pArg1);
         return 7;
     }
-    if (nArg2 && !(((unsigned char*)&pLocal2->anFlags)[3] & gdwBitMasks[6]))
+    if (nArg2 && !(((unsigned char*)&pLocal2->flags)[3] & gdwBitMasks[6]))
         return 7;
-    if (((unsigned char*)&pLocal2->anFlags)[0] & gdwBitMasks[4])
+    if (((unsigned char*)&pLocal2->flags)[0] & gdwBitMasks[4])
         return 7;
     if (SKILLS_GetSkillInfo(pArg1, nullptr, nullptr, nullptr, nullptr))
         return 5;
-    if (((unsigned char*)&pLocal2->anFlags)[4] & gdwBitMasks[4])
+    if (((unsigned char*)&pLocal2->flags)[4] & gdwBitMasks[4])
     {
         if (nArg2 || sub_00000001409D7780(pArg1) <= 0)
             return 7;
@@ -1387,7 +1381,7 @@ int sub_0000000143F482A0(D2SkillStrc* pArg1, unsigned char nArg2, int nArg3)
         return 3;
     if (pLocal3->n05 >= 1 && pLocal3->n05 <= 3)
     {
-        if (pLocal2->nCharClass != nArg3)
+        if (pLocal2->charclass != nArg3)
             return 6;
         return 2 - pLocal3->n05 + 1;
     }
@@ -1407,7 +1401,7 @@ bool sub_0000000143F48510(int nArg1)
         if (pLocal5)
         {
             int nLocal6 = SkillsGetLevel(pLocal2, sub_00000001409D4A50(pLocal2, nArg1, -1), 0, 0);
-            bLocal1 = (pLocal5->dwSkillPoints == -1 || nLocal4 >= sub_0000000140AE7590(nLocal3, pLocal2, (unsigned int)(pLocal5->dwSkillPoints), nArg1, nLocal6)) && nLocal6 <= DataTablesGetSkillMax(nLocal3, pLocal5->n00) && !StatsGetState(pLocal2, 54);
+            bLocal1 = (pLocal5->skpoints == -1 || nLocal4 >= sub_0000000140AE7590(nLocal3, pLocal2, (unsigned int)(pLocal5->skpoints), nArg1, nLocal6)) && nLocal6 <= DataTablesGetSkillMax(nLocal3, pLocal5->skill) && !StatsGetState(pLocal2, 54);
         }
     }
     return bLocal1;
@@ -1440,21 +1434,21 @@ bool sub_0000000143F48640(SkillsTreePanel* pThis, int* pArg2, int* pArg3, bool* 
         int nLocal5 = *(int*)sub_00000001404C5B80(sub_00000001416C6200(pLocal1));
         UNIT* pLocal6 = UnitGetControl(UnitGetControlIndex());
         Object_1409D5AE0* pLocal7 = (Object_1409D5AE0*)SKILLS_GetHighestLevelSkillFromUnitAndId(pLocal6, nLocal5, 0);
-        if (SkillsGetLevel(pLocal6, pLocal7, 1, 0) && !(((unsigned char*)&pLocal7->p00->anFlags)[0] & gdwBitMasks[4]))
+        if (SkillsGetLevel(pLocal6, pLocal7, 1, 0) && !(((unsigned char*)&pLocal7->p00->flags)[0] & gdwBitMasks[4]))
         {
             PropertyStore* pLocal8;
             int nLocal9;
             bool bLocal10 = (nLocal9 = (pLocal8 = UISystem::GetPropertyStore(), sub_0000000140743640(pLocal8, (void*)0x7D8F57E3857C067D))) == 1;
-            int nLocal11 = pLocal7->p00->n00;
+            int nLocal11 = pLocal7->p00->skill;
             if (pLocal7 || nLocal11 != -1)
             {
                 int nLocal12 = -1;
                 SKILLS_GetSkillInfo((D2SkillStrc*)pLocal7, &nLocal12, nullptr, nullptr, nullptr);
                 if (!pLocal7)
                     pLocal7 = (Object_1409D5AE0*)sub_00000001409D4A50(pLocal6, nLocal11, nLocal12);
-                Object_143F48640_2* pLocal13 = pLocal7 ? (Object_143F48640_2*)SKILLS_GetSkillsTxtRecordFromSkill(pLocal7) : nullptr;
+                D2SkillsTxt* pLocal13 = pLocal7 ? (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pLocal7) : nullptr;
                 if (pLocal13)
-                    bLocal10 = pLocal13->an24[3] & gdwBitMasks[6] ? true : false;
+                    bLocal10 = pLocal13->flags[3] & gdwBitMasks[6] ? true : false;
             }
             if (pArg2)
                 *pArg2 = nLocal11;

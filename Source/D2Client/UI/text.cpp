@@ -18,7 +18,6 @@
 struct Bits32_31_1;
 struct Buffer;
 struct D2HoverTextStrc;
-struct D2SuperUniquesTxt;
 struct Group_1405FBF10_17;
 struct IAllocator_415AEB00;
 struct Inner_141321170;
@@ -97,11 +96,6 @@ struct Bits32_31_1 { unsigned int : 31; unsigned int b : 1; };
 struct Buffer
 {
     char _unk0x00[0x28];
-};
-struct D2SuperUniquesTxt
-{
-    char _unk0x00[0x2];
-    short nNameStr;                         // 0x02
 };
 struct Object_1405FBF10_3
 {
@@ -684,7 +678,7 @@ void sub_00000001405F82F0(Object_1405FCCB0* pArg1)
         }
         case 2:
         {
-            Object_14039D3B0* pLocal12 = (Object_14039D3B0*)sub_0000000140A82780(nLocal6, pArg1->n03);
+            D2ObjectsTxt* pLocal12 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal6, pArg1->n03);
             if (!pLocal12)
             {
                 nLocal11 = 1;
@@ -697,7 +691,7 @@ void sub_00000001405F82F0(Object_1405FCCB0* pArg1)
             }
             else
             {
-                pLocal8 = StrGetStringByKey(blz::string_view((const char*)(&pLocal12->n42)));
+                pLocal8 = StrGetStringByKey(blz::string_view((const char*)(&pLocal12->Name)));
             }
             break;
         }
@@ -2124,7 +2118,7 @@ static bool sub_00000001405FCB70(Object_1405FCCB0* pArg1, unsigned char nArg2, s
         pLocal2 = (D2SuperUniquesTxt*)DATATBLS_GetSuperUniquesTxtRecord(nArg2, pArg1->n20);
         if (!pLocal2)
             return false;
-        *pArg4 = sub_00000001404D02D0(StrGetStringById(pLocal2->nNameStr));
+        *pArg4 = sub_00000001404D02D0(StrGetStringById((*(short*)&pLocal2->Name)));
         break;
     case 0:
     default:
@@ -2132,7 +2126,7 @@ static bool sub_00000001405FCB70(Object_1405FCCB0* pArg1, unsigned char nArg2, s
         if (!pLocal1)
             return false;
         *pArg3 = 0xE3F;
-        *pArg4 = sub_00000001404D02D0(StrGetStringById((*(short*)&pLocal1->wNameStr)));
+        *pArg4 = sub_00000001404D02D0(StrGetStringById((*(short*)&pLocal1->NameStr)));
     }
     return true;
 }

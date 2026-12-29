@@ -1707,11 +1707,11 @@ static void sub_00000001406A6D90()
 static unsigned char sub_00000001406A6E10(unsigned char nArg1, int nArg2, int nArg3)
 {
     D2ItemsTxt* pLocal1 = DataTables_GetItemsTxt(nArg1, nArg3);
-    if (pLocal1->n84 != 0 && nArg2 == pLocal1->n84 || pLocal1->n84 == 0 && nArg2 == pLocal1->n80)
+    if (pLocal1->normcode != 0 && nArg2 == pLocal1->normcode || pLocal1->normcode == 0 && nArg2 == pLocal1->code)
         return 0;
-    else if (nArg2 == pLocal1->n88)
+    else if (nArg2 == pLocal1->ubercode)
         return 1;
-    else if (nArg2 == pLocal1->n8C)
+    else if (nArg2 == pLocal1->ultracode)
         return 2;
     else
         return 3;

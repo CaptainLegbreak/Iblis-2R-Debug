@@ -6,25 +6,13 @@
 #include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/MonsterPrivate.h"
+#include "D2R/TableRows.h"
 
-
-struct Object_140EB2AA0_1;
 
 enum
 {
     NUM_MONSTERMODES = 16,
 };
-
-struct Object_140EB2AA0_1
-{
-    char _unk0x00[0x10B];
-    unsigned char bResurrectMode;           // 0x10B
-    unsigned short n10C;                    // 0x10C
-};
-
-
-
-
 
 
 // 0x0000000140EB2AA0
@@ -34,12 +22,12 @@ int sub_0000000140EB2AA0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
     {
         int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterSkill.cpp", 290);
         unsigned char nLocal2 = pArg1->gameVersion;
-        Object_140EB2AA0_1* ptMonster2 = (Object_140EB2AA0_1*)((void*)sub_00000001403A83B0(nLocal2, nLocal1));
+        D2MonStatsExTxt* ptMonster2 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nLocal2, nLocal1));
         if (!ptMonster2)
             return 1;
-        if (ptMonster2->n10C > 0 && ptMonster2->n10C < DataTablesGetNumSkills(pArg1->gameVersion))
+        if (ptMonster2->ResurrectSkill > 0 && ptMonster2->ResurrectSkill < DataTablesGetNumSkills(pArg1->gameVersion))
         {
-            void* pLocal3 = SKILLS_GetHighestLevelSkillFromUnitAndId(pArg2, ptMonster2->n10C, 0);
+            void* pLocal3 = SKILLS_GetHighestLevelSkillFromUnitAndId(pArg2, ptMonster2->ResurrectSkill, 0);
             UNITS_SetUsedSkill(pArg2, pLocal3, GameGetNextCastId(pArg1));
         }
 #line 300 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterSkill.cpp"

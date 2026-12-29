@@ -37,7 +37,6 @@ struct Object_140CC0620;
 struct Object_140CC0680;
 struct Object_140CC07B0;
 struct Object_140CC0970;
-struct Object_140CC09C0;
 struct Object_140CC09C0_1;
 struct Object_140CC09C0_2;
 struct Object_140CC0AD0;
@@ -45,7 +44,6 @@ struct Object_140CC0B40;
 struct Object_140CC0CC0;
 struct Object_140CC0CC0_1;
 struct Object_140CC0CC0_2;
-struct Object_140CC0CC0_4;
 struct Object_140CC0E60;
 struct Object_140CC10A0;
 struct Object_140CC17A0_2;
@@ -224,11 +222,6 @@ struct Object_140CC0970
 {
     void* _unk0x00[2];
 };
-struct Object_140CC09C0
-{
-    char _unk0x00[0x52];
-    short n52;                              // 0x52
-};
 struct Object_140CC09C0_1
 {
     char _unk0x00[0x20];
@@ -265,11 +258,6 @@ struct Object_140CC0CC0_2
     char _unk0x08[0x10];
     int n18;                            // 0x18
     char _unk0x1C[0x54];
-};
-struct Object_140CC0CC0_4
-{
-    char _unk0x00[0x12D];
-    unsigned char n12D;                 // 0x12D
 };
 struct Object_140CC0E60
 {
@@ -353,7 +341,6 @@ extern char g_00000001499D10A0[];   // 0x00000001499D10A0
 extern Object_140CC09C0_2 g_00000001499D10D0[];   // 0x00000001499D10D0
 extern Object_140CC09C0_1 g_00000001499D2810[];   // 0x00000001499D2810
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-
 
 
 static bool sub_0000000140CC0A80(void* pArg1, int nArg2);
@@ -628,15 +615,15 @@ D2AiFunctionRecordStrc* sub_0000000140CC0970(int nArg1)
 // 0x0000000140CC09C0
 void* sub_0000000140CC09C0(void* pArg1, int nArg2)
 {
-    Object_140CC09C0* pLocal1 = (Object_140CC09C0*)sub_0000000140C1DDE0((UNIT*)pArg1);
+    D2MonStatsTxt* pLocal1 = (D2MonStatsTxt*)sub_0000000140C1DDE0((UNIT*)pArg1);
     int nLocal2 = AITHINK_CanUnitSwitchAi(pArg1, pLocal1, nArg2);
     if (nLocal2 == 0)
         nArg2 = 0;
     if (nArg2 != 0)
         return &g_00000001499D2810[nArg2];
-    if (pLocal1->n52 < 0 || (unsigned long long)(long long)pLocal1->n52 >= 155)
+    if (pLocal1->AI < 0 || (unsigned long long)(long long)pLocal1->AI >= 155)
         return g_00000001499D10D0;
-    Object_140CC09C0_2* pLocal3 = &g_00000001499D10D0[pLocal1->n52];
+    Object_140CC09C0_2* pLocal3 = &g_00000001499D10D0[pLocal1->AI];
     return pLocal3;
 }
 
@@ -702,8 +689,8 @@ int AITHINK_TryOpenNearbyDoor(D2GameStrc* pArg1, void* pArg2, Object_140CC0CC0* 
             if (pLocal4)
             {
                 int nLocal5 = UnitGetClassEx((UNIT*)pLocal4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp", 651);
-                Object_140CC0CC0_4* pLocal6 = (Object_140CC0CC0_4*)sub_0000000140A82780(pArg1->gameVersion, (unsigned int)nLocal5);
-                if (pLocal6->n12D)
+                D2ObjectsTxt* pLocal6 = (D2ObjectsTxt*)sub_0000000140A82780(pArg1->gameVersion, (unsigned int)nLocal5);
+                if (pLocal6->MonsterOK)
                 {
                     if (sub_00000001409FF940((UNIT*)pArg2, (UNIT*)pLocal4))
                     {
@@ -906,7 +893,7 @@ int AITHINK_HandleMonsterAiPreActions(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickSt
         int nLocal6 = RoomGetLevelID(pLocal5);
         unsigned char nLocal7 = pArg1->gameVersion;
         D2LevelsTxt* pLocal8 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(nLocal7, nLocal6);
-        unsigned int nLocal9 = pLocal8->n37;
+        unsigned int nLocal9 = pLocal8->MonSpcWalk;
         if ((int)nLocal9 <= 0)
             break;
         if (pArg3->nDistance <= nLocal9)

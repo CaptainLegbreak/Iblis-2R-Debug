@@ -8,6 +8,7 @@
 #include "D2Common/CmnRand.h"
 #include "D2Client/GamePrivate.h"
 #include "D2Client/Types.h"
+#include "D2R/TableRows.h"
 
 
 struct Buffer;
@@ -27,10 +28,8 @@ struct Object_140498BA0_3;
 struct Object_140498BA0_5;
 struct Object_140498BA0_6;
 struct Object_140498BA0_7;
-struct Object_140498BA0_8;
 struct Object_140498BA0_9;
 struct Object_1404991F0;
-struct Object_140499280;
 struct Object_140499280_1;
 struct Object_140499280_2;
 struct Object_140499280_3;
@@ -117,11 +116,6 @@ struct Object_140498BA0_7
 {
     long long _unk0x00[32];
 };
-struct Object_140498BA0_8
-{
-    char _unk0x00[0x11C];
-    unsigned char n11C;                 // 0x11C
-};
 struct Object_140498BA0_9
 {
     char _unk0x00[0x804];
@@ -132,11 +126,6 @@ struct Object_1404991F0
     int n00;                            // 0x00
     char _unk0x04[0x1004];
     void* p1008;                        // 0x1008
-};
-struct Object_140499280
-{
-    char _unk0x00[0x11C];
-    unsigned char n11C;                     // 0x11C
 };
 struct Object_140499280_3
 {
@@ -469,8 +458,8 @@ void* PalShiftGetMonsterTable(void* pArg1)
     {
         int nLocal17 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\PalShift.cpp", 412);
         unsigned char nLocal18 = UnitGetGameVersion((UNIT const*)pArg1);
-        Object_140498BA0_8* pLocal19 = (Object_140498BA0_8*)((void*)sub_00000001403A83B0(nLocal18, nLocal17));
-        if (pLocal19 && pLocal19->n11C == 2)
+        D2MonStatsExTxt* pLocal19 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nLocal18, nLocal17));
+        if (pLocal19 && pLocal19->localBlood == 2)
         {
             void* pLocal20 = &pLocal11->a804[nLocal13];
             sub_00000001403AAEF0(&tLocal1);
@@ -554,8 +543,8 @@ static void* sub_00000001404991F0(int nArg1)
 // 0x0000000140499280
 static void sub_0000000140499280(unsigned char nArg1, int nArg2, Object_140499280_1* pArg3)
 {
-    Object_140499280* pLocal1 = (Object_140499280*)((void*)sub_00000001403A83B0(nArg1, nArg2));
-    if (!pLocal1 || pLocal1->n11C != 2)
+    D2MonStatsExTxt* pLocal1 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nArg1, nArg2));
+    if (!pLocal1 || pLocal1->localBlood != 2)
         return;
     memcpy(pArg3->at804, (const void*)pArg3->at04, 0x800);
     unsigned char* pLocal2 = g_0000000149D5D970;

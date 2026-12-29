@@ -1227,13 +1227,13 @@ void* sub_000000014088F0B0(InventoryItemWidget* pThis, void* pArg2)
                                         int nLocal9 = UnitGetClassEx((UNIT*)pLocal4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemWidget.cpp", 777);
                                         unsigned char nLocal10 = UnitGetGameVersion((UNIT const*)pLocal4);
                                         D2ItemsTxt* pLocal11 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal10, nLocal9);
-                                        if (pLocal11 && pLocal11->n80 == 0x20646B62)
+                                        if (pLocal11 && pLocal11->code == 0x20646B62)
                                         {
                                             pLocal6 = StrGetStringByKey(blz::string_view("ControllerPromptItemRead"));
                                         }
                                         else
                                         {
-                                            if (pLocal11 && pLocal11->n80 == 0x20786F62)
+                                            if (pLocal11 && pLocal11->code == 0x20786F62)
                                             {
                                                 pLocal6 = StrGetStringByKey(blz::string_view("ControllerPromptItemOpen"));
                                             }
@@ -1418,7 +1418,7 @@ void* sub_000000014088FA20(InventoryItemWidget* pThis, void* pArg2)
             int nLocal41;
             unsigned char nLocal42;
             bool bLocal43;
-            if (pLocal40 && pLocal40->bBuyStack && (nLocal41 = (short)sub_00000001404B9340(), (bLocal43 = sub_000000014036AEC0(), (nLocal42 = UnitGetGameVersion((UNIT const*)pLocal7), sub_0000000140A72B50(nLocal42, bLocal43, nLocal41, pLocal7)))))
+            if (pLocal40 && pLocal40->multibuy && (nLocal41 = (short)sub_00000001404B9340(), (bLocal43 = sub_000000014036AEC0(), (nLocal42 = UnitGetGameVersion((UNIT const*)pLocal7), sub_0000000140A72B50(nLocal42, bLocal43, nLocal41, pLocal7)))))
             {
                 void* pLocal46 = StrGetStringByKey(blz::string_view("NPCBulkBuy"));
                 void* pLocal49 = StrGetStringByKey(blz::string_view("ControllerPromptHoldFormatStringStandalone"));

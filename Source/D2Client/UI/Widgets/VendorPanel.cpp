@@ -344,7 +344,7 @@ void sub_000000014074C8C0(VendorPanel* pThis)
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal16));
         }
         D2MonStatsTxt* pLocal19 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal14, UnitGetClassEx((UNIT*)pLocal13, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VendorPanel.cpp", 119)));
-        void* pLocal20 = pLocal19 ? (void*)StrGetStringById(pLocal19->wNameStr) : (void*)g_0000000145C89486;
+        void* pLocal20 = pLocal19 ? (void*)StrGetStringById(pLocal19->NameStr) : (void*)g_0000000145C89486;
         void* pLocal21 = sub_00000001406994F0(pThis, (void*)"title");
         if (pLocal21)
         {
@@ -734,7 +734,6 @@ bool sub_000000014074E3A0(VendorPanel* pThis, Object_14074E3A0* pArg2)
 
 typedef bool (*Fn_14074E6D0)(void*, void*);
 struct D2ClientGlobalsStrc;
-struct D2ItemsTxt_in4E6D0;
 struct Object_14074E6D0;
 struct Object_14074E6D0_2;
 struct Object_14074E6D0_3;
@@ -774,11 +773,6 @@ struct Object_14074F5A0_in4E6D0
     unsigned char n170;                     // 0x170
     char _unk0x171[0x27];
     unsigned char n198;                     // 0x198
-};
-struct D2ItemsTxt_in4E6D0
-{
-    char _unk0x00[0x1B5];
-    unsigned char bBuyStack;            // 0x1B5
 };
 bool empty(void*);   // 0x00000001403975D0
 
@@ -879,10 +873,10 @@ void sub_000000014074E6D0(Object_14074F5A0_in4E6D0* pArg1, Object_14069B370* pAr
                     UNIT* pLocal14 = sub_00000001415E72F0(pLocal12) ? (UNIT*)sub_000000014088DC80(pLocal12, nullptr) : nullptr;
                     if (pLocal13 && pLocal14)
                     {
-                        D2ItemsTxt_in4E6D0* pLocal15 = (D2ItemsTxt_in4E6D0*)DataTables_GetItemsTxt(nLocal5, UnitGetClassEx(pLocal14, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VendorPanel.cpp", 578));
+                        D2ItemsTxt* pLocal15 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal5, UnitGetClassEx(pLocal14, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VendorPanel.cpp", 578));
                         int nLocal16;
                         bool bLocal17;
-                        if (pLocal15 && pLocal15->bBuyStack && (nLocal16 = (short)sub_00000001404B9340(), (bLocal17 = sub_000000014036AEC0(), sub_0000000140A72B50(nLocal5, bLocal17, nLocal16, pLocal14))) && sub_000000014074F420(pArg1, pLocal14, 1))
+                        if (pLocal15 && pLocal15->multibuy && (nLocal16 = (short)sub_00000001404B9340(), (bLocal17 = sub_000000014036AEC0(), sub_0000000140A72B50(nLocal5, bLocal17, nLocal16, pLocal14))) && sub_000000014074F420(pArg1, pLocal14, 1))
                         {
                             Object_1404AA420* pLocal18 = (Object_1404AA420 *)UISystem::GetPropertyStore();
                             int nLocal19 = 1;

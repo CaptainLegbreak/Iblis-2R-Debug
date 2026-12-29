@@ -11,16 +11,14 @@
 #include "intrin.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/DrlgPrivate.h"
+#include "D2R/TableRows.h"
 
 
 struct IAllocator;
 struct Interface_1409A9C80;
 struct Object_14090E210;
-struct Object_1409A5BA0;
 struct Object_1409A5C40;
-struct Object_1409A5CB0;
 struct Object_1409A5CF0;
-struct Object_1409A5D30;
 struct Object_1409A5D70;
 struct Object_1409A5D70_1;
 struct Object_1409A6030;
@@ -46,13 +44,10 @@ struct Object_1409A6F10;
 struct Object_1409A6F10_1;
 struct Object_1409A70A0;
 struct Object_1409A7220;
-struct Object_1409A7220_1;
-struct Object_1409A7380;
 struct Object_1409A7420_1;
 struct Object_1409A7420_2;
 struct Object_1409A7420_3;
 struct Object_1409A75F0;
-struct Object_1409A75F0_2;
 struct Object_1409A7770;
 struct Object_1409A7AA0_2;
 struct Object_1409A7C40;
@@ -119,30 +114,15 @@ struct Interface_1409A9C80
     virtual void vf0();
     virtual void vf1(void*, int);
 };
-struct Object_1409A5BA0
-{
-    char _unk0x00[0x34];
-    int n34;                            // 0x34
-};
 struct Object_1409A5C40
 {
     char _unk0x00[0x4];
     int n04;                                // 0x04
 };
-struct Object_1409A5CB0
-{
-    char _unk0x00[0x94];
-    int n94;                                // 0x94
-};
 struct Object_1409A5CF0
 {
     char _unk0x00[0x780];
     bool b780;                              // 0x780
-};
-struct Object_1409A5D30
-{
-    char _unk0x00[0x98];
-    int n98;                                // 0x98
 };
 struct Object_1409A5D70
 {
@@ -286,22 +266,6 @@ struct Object_1409A7220
     int n08;                                // 0x08
     int n0C;                                // 0x0C
 };
-struct Object_1409A7220_1
-{
-    char _unk0x00[0xC];
-    int an0C[1];                            // 0x0C
-    char _unk0x10[0x8];
-    int an18[1];                            // 0x18
-    char _unk0x1C[0x8];
-    int n24;                                // 0x24
-    int n28;                                // 0x28
-    int n2C;                                // 0x2C
-};
-struct Object_1409A7380
-{
-    char _unk0x00[0x30];
-    int n30;                            // 0x30
-};
 struct Object_1409A7420_1
 {
     int n00;                            // 0x00
@@ -329,13 +293,6 @@ struct Object_1409A75F0
     int an24[1];                            // 0x24
     char _unk0x28[0x20];
     Object_1409A75F0* p48;                  // 0x48
-};
-struct Object_1409A75F0_2
-{
-    char _unk0x00[0x48];
-    int an48[1];                            // 0x48
-    char _unk0x4C[0x1C];
-    int an68[1];                            // 0x68
 };
 struct Object_1409A7770
 {
@@ -751,8 +708,8 @@ int sub_00000001409A5BA0(unsigned char nArg1, int nArg2)
 {
 #line 971 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
     D2_HALT_ASSERT_TEXT(nArg2 < DataTablesGetNumLevels(nArg1), "eLevelId < DataTablesGetNumLevels(ver)");
-    Object_1409A5BA0* pLocal1 = (Object_1409A5BA0*)DATATBLS_GetLevelDefRecord(nArg1, nArg2);
-    return pLocal1->n34;
+    D2LevelDefTxt* pLocal1 = (D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nArg1, nArg2);
+    return pLocal1->LevelType;
 }
 
 // 0x00000001409A5C40
@@ -770,8 +727,8 @@ unsigned char DrlgGetActNum(unsigned char nArg1, int nArg2)
 // 0x00000001409A5CB0
 int DRLG_GetSaveMonstersFromLevelId(unsigned char nArg1, int nArg2)
 {
-    Object_1409A5CB0* pLocal1 = (Object_1409A5CB0*)DATATBLS_GetLevelDefRecord(nArg1, nArg2);
-    return pLocal1->n94;
+    D2LevelDefTxt* pLocal1 = (D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nArg1, nArg2);
+    return pLocal1->SaveMonsters;
 }
 
 // 0x00000001409A5CF0
@@ -784,8 +741,8 @@ bool sub_00000001409A5CF0(unsigned char nArg1, int nArg2)
 // 0x00000001409A5D30
 int DRLG_GetLOSDrawFromLevelId(unsigned char nArg1, int nArg2)
 {
-    Object_1409A5D30* pLocal1 = (Object_1409A5D30*)DATATBLS_GetLevelDefRecord(nArg1, nArg2);
-    return pLocal1->n98;
+    D2LevelDefTxt* pLocal1 = (D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nArg1, nArg2);
+    return pLocal1->LOSDraw;
 }
 
 // 0x00000001409A5D70
@@ -1183,12 +1140,12 @@ void* sub_00000001409A70A0(unsigned char nArg1, int nArg2, int nArg3, void* ptDr
 void DRLG_SetLevelPositionAndSize(unsigned char nArg1, DRLG* ptDrlg, Object_1409A8770* pArg3)
 {
     Object_1409A7220* pLocal1 = (Object_1409A7220*)(&((Object_1409A8770_inA7220*)pArg3)->n24);
-    Object_1409A7220_1* pLocal2 = (Object_1409A7220_1*)DATATBLS_GetLevelDefRecord(nArg1, ((Object_1409A8770_inA7220*)pArg3)->n1F8);
-    int nLocal3 = pLocal2->n2C;
+    D2LevelDefTxt* pLocal2 = (D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nArg1, ((Object_1409A8770_inA7220*)pArg3)->n1F8);
+    int nLocal3 = pLocal2->Depend;
     int nLocal4 = 0;
     int nLocal5 = 0;
-    pLocal1->n08 = pLocal2->an0C[(unsigned long long)(unsigned int)ptDrlg->n850];
-    pLocal1->n0C = pLocal2->an18[(unsigned long long)(unsigned int)ptDrlg->n850];
+    pLocal1->n08 = pLocal2->SizeX[(unsigned long long)(unsigned int)ptDrlg->n850];
+    pLocal1->n0C = pLocal2->SizeY[(unsigned long long)(unsigned int)ptDrlg->n850];
     if (nLocal3 != 0)
     {
 #line 1026 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
@@ -1197,8 +1154,8 @@ void DRLG_SetLevelPositionAndSize(unsigned char nArg1, DRLG* ptDrlg, Object_1409
         nLocal4 = pLocal6->tCoords.nBackCornerTileX;
         nLocal5 = pLocal6->tCoords.nBackCornerTileY;
     }
-    pLocal1->n00 = nLocal4 + pLocal2->n24;
-    pLocal1->n04 = nLocal5 + pLocal2->n28;
+    pLocal1->n00 = nLocal4 + pLocal2->OffsetX;
+    pLocal1->n04 = nLocal5 + pLocal2->OffsetY;
     sub_00000001409A8770(ptDrlg, (Object_1409A8770*)((Object_1409A8770_inA7220*)pArg3));
 }
 
@@ -1207,8 +1164,8 @@ int sub_00000001409A7380(unsigned char nArg1, int nArg2)
 {
 #line 985 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
     D2_HALT_ASSERT_TEXT(nArg2 < DataTablesGetNumLevels(nArg1), "eLevelId < DataTablesGetNumLevels(ver)");
-    Object_1409A7380* pLocal1 = (Object_1409A7380*)DATATBLS_GetLevelDefRecord(nArg1, nArg2);
-    return pLocal1->n30;
+    D2LevelDefTxt* pLocal1 = (D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nArg1, nArg2);
+    return pLocal1->DrlgType;
 }
 
 // 0x00000001409A7420
@@ -1248,15 +1205,15 @@ D2DrlgWarpStrc* sub_00000001409A75F0(unsigned char nArg1, DRLG* pArg2, int nArg3
             return (D2DrlgWarpStrc*)(pLocal1);
         pLocal1 = pLocal1->p48;
     }
-    Object_1409A75F0_2* pLocal2 = (Object_1409A75F0_2*)DATATBLS_GetLevelDefRecord(nArg1, nArg3);
+    D2LevelDefTxt* pLocal2 = (D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nArg1, nArg3);
     pLocal1 = (Object_1409A75F0*)sub_00000001409A9C50(g_0000000149E90DF0);
     Object_1409A75F0 tLocal3 = {};
     *pLocal1 = tLocal3;
     pLocal1->n00 = nArg3;
     for (int nLocal4 = 0; nLocal4 < 8; ++nLocal4)
     {
-        pLocal1->an04[nLocal4] = pLocal2->an48[nLocal4];
-        pLocal1->an24[nLocal4] = pLocal2->an68[nLocal4];
+        pLocal1->an04[nLocal4] = pLocal2->Vis[nLocal4];
+        pLocal1->an24[nLocal4] = pLocal2->Warp[nLocal4];
     }
     pLocal1->p48 = (*(Object_1409A75F0 **)&pArg2->p118);
     (*(Object_1409A75F0 **)&pArg2->p118) = pLocal1;

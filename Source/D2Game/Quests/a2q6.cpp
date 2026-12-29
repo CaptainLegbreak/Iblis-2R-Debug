@@ -39,7 +39,6 @@ struct Object_140EABFB0;
 struct Object_140EABFB0_1;
 struct Object_140EAC7F0_1;
 struct Object_140EACAB0_2;
-struct Object_140EACAB0_4;
 struct Object_140EACE00_1;
 struct Object_140EAD110;
 struct Object_140EAD110_1;
@@ -268,11 +267,6 @@ struct Object_140EACAB0_2
     int n2C;                            // 0x2C
     char _unk0x30[0x38];
     void* p68;                          // 0x68
-};
-struct Object_140EACAB0_4
-{
-    char _unk0x00[0x98];
-    int a98[1];
 };
 struct Object_140EACE00_1
 {
@@ -925,8 +919,8 @@ void ACT2Q6_Callback08_MonsterKilled(void* pArg1, D2QuestArgStrc* pArg2)
             UNITS_ChangeAnimMode((UNIT*)((UNIT*)pLocal5), 1);
             int nLocal6 = UnitGetClassEx((UNIT*)pLocal5, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q6.cpp", 722);
             unsigned char nLocal7 = pLocal1->pGame->gameVersion;
-            Object_140EACAB0_4* pLocal8 = (Object_140EACAB0_4*)sub_0000000140A82780(nLocal7, nLocal6);
-            EVENT_SetEvent((D2GameStrc*)((Game*)pLocal1->pGame), (UNIT*)((Unit*)pLocal5), 1, pLocal1->pGame->nFrame + ((unsigned int)pLocal8->a98[1] >> 8), 0, 0, 0);
+            D2ObjectsTxt* pLocal8 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal7, nLocal6);
+            EVENT_SetEvent((D2GameStrc*)((Game*)pLocal1->pGame), (UNIT*)((Unit*)pLocal5), 1, pLocal1->pGame->nFrame + ((unsigned int)((int*)pLocal8->FrameCnt)[1] >> 8), 0, 0, 0);
             pLocal4->n18 = 2;
         }
         else
@@ -1135,7 +1129,7 @@ static bool ACT2Q6_Timer_UpdateObjects(D2GameStrc* ptGame, D2QuestDataStrc* pQue
                         UNITS_ChangeAnimMode(hDoor, 1);
 #line 1206 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q6.cpp"
                         D2ObjectsTxt* ptObjectsTxt = (D2ObjectsTxt*)sub_0000000140A82780(ptGame->gameVersion, UnitGetClassEx(hDoor, __FILE__, __LINE__));
-                        EVENT_SetEvent(pQuest->pGame, hDoor, 1, pQuest->pGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+                        EVENT_SetEvent(pQuest->pGame, hDoor, 1, pQuest->pGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
                     }
                 }
             }
@@ -1163,7 +1157,7 @@ static bool ACT2Q6_Timer_UpdateObjects(D2GameStrc* ptGame, D2QuestDataStrc* pQue
                             UNITS_ChangeAnimMode(hPortal, 1);
 #line 1243 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q6.cpp"
                             D2ObjectsTxt* ptObjectsTxt = (D2ObjectsTxt*)sub_0000000140A82780(ptGame->gameVersion, UnitGetClassEx(hPortal, __FILE__, __LINE__));
-                            EVENT_SetEvent(pQuest->pGame, hPortal, 1, pQuest->pGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+                            EVENT_SetEvent(pQuest->pGame, hPortal, 1, pQuest->pGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
                             DUNGEON_ToggleHasPortalFlag(UnitGetRoom(hObject), 1);
                             DUNGEON_ToggleHasPortalFlag(hRoom, 1);
                         }

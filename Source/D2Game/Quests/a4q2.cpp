@@ -347,7 +347,7 @@ int ACT4Q2_OperateSeal(D2QuestObjectArgStrc* pObjectParam)
         return 0;
     UNITS_ChangeAnimMode((UNIT*)(pObjectParam->hObject), 1);
     D2ObjectsTxt* ptObjectsTxt = (D2ObjectsTxt*)sub_0000000140A82780(pObjectParam->ptGame->gameVersion, pObjectParam->nObjectId);
-    EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 1, pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 7), 0, 0, 0);
+    EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 1, pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 7), 0, 0, 0);
     D2QuestDataStrc* pQuest = QUESTS_GetQuestData(pObjectParam->ptGame, 23);
     D2Act4Quest2StateStrc* pState = (D2Act4Quest2StateStrc*)(char*)&pQuest->tState;
 #line 1100 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q2.cpp"
@@ -387,7 +387,7 @@ void ACT4Q2_InitializeObject(D2QuestObjectArgStrc* pObjectParam)
         UNITS_ChangeAnimMode((UNIT*)(pObjectParam->hObject), 1);
 #line 1204 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q2.cpp"
         D2ObjectsTxt* ptObjectsTxt = (D2ObjectsTxt*)sub_0000000140A82780(pObjectParam->ptGame->gameVersion, UnitGetClassEx(pObjectParam->hObject, __FILE__, __LINE__));
-        EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 1, pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 7), 0, 0, 0);
+        EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 1, pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 7), 0, 0, 0);
     }
     else
     {
@@ -472,7 +472,7 @@ static void ACT4Q2_SpawnPortalToHarrogath(D2QuestDataStrc* pQuest, D2Act4Quest2S
     {
         D2UnitStrc* ptPortal = (D2UnitStrc*)sub_0000000140C98E50(2, 566, tCoords.nX, tCoords.nY, pArgs->ptGame, (UNIT*)hRoom, 1, 1, 0, 0);
         D2ObjectsTxt* ptObjectsTxt = (D2ObjectsTxt*)sub_0000000140A82780(pArgs->ptGame->gameVersion, 566);
-        EVENT_SetEvent(pArgs->ptGame, (UNIT*)ptPortal, 1, pArgs->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 7), 0, 0, 0);
+        EVENT_SetEvent(pArgs->ptGame, (UNIT*)ptPortal, 1, pArgs->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 7), 0, 0, 0);
         if (ptPortal)
         {
             pState->bPortalPending = 0;

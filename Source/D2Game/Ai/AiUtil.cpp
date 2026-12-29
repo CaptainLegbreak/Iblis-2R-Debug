@@ -25,7 +25,6 @@ struct Object_140E8E9D0;
 struct Object_140E8EBD0;
 struct Object_140E8F560;
 struct Object_140E8F560_1;
-struct Object_140E8F560_2;
 struct Object_140E8F560_3;
 struct Object_140E8F560_4;
 struct Object_140E8F560_5;
@@ -126,11 +125,6 @@ struct Object_140E8F560_1
 {
     void* p00;                          // 0x00
     unsigned char n08;                  // 0x08
-};
-struct Object_140E8F560_2
-{
-    char _unk0x00[0x8D];
-    unsigned char a8D[1];
 };
 struct Object_140E8F560_3
 {
@@ -560,7 +554,7 @@ int sub_0000000140E8F300(UNIT* pArg1)
         {
             return 0;
         }
-        return pLocal3->nThreat;
+        return pLocal3->threat;
     }
     }
     return 0;
@@ -653,10 +647,10 @@ void* sub_0000000140E8F560(void* pArg1, void* pArg2, void* pArg3, Object_140E8F5
             Object_140E8F560_3* pLocal10 = (Object_140E8F560_3*)pLocal9->p00;
             pLocal5 = 0;
             nLocal7 = 35;
-            Object_140E8F560_2* pLocal11 = (Object_140E8F560_2*)sub_0000000140C1DDE0((UNIT*)pArg2);
-            if (pLocal11 && pLocal11->a8D[nArg6])
+            D2MonStatsTxt* pLocal11 = (D2MonStatsTxt*)sub_0000000140C1DDE0((UNIT*)pArg2);
+            if (pLocal11 && pLocal11->aidist[nArg6])
             {
-                nLocal7 = pLocal11->a8D[nArg6];
+                nLocal7 = pLocal11->aidist[nArg6];
             }
             unsigned char nLocal12 = UnitGetAct((UNIT*)pArg2);
             int nLocal13 = UnitGetGameX((UNIT*)pArg2);

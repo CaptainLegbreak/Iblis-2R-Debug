@@ -8,6 +8,7 @@
 #include "D2Common/CmnRand.h"
 #include "D2HaltAssert.h"
 #include "D2Common/DrlgPrivate.h"
+#include "D2R/TableRows.h"
 
 
 struct Context;
@@ -32,7 +33,6 @@ struct Object_140B8B2F0_4;
 struct Object_140B8B410;
 struct Object_140B8B410_1;
 struct Object_140B8B410_2;
-struct Object_140B8B410_3;
 struct Object_140B8B5A0;
 struct Object_140B8B650;
 struct Object_140B8B650_1;
@@ -162,12 +162,6 @@ struct Object_140B8B410_2
 {
     char _unk0x00[0xC];
     int n0C;                            // 0x0C
-};
-struct Object_140B8B410_3
-{
-    char _unk0x00[0x24];
-    int n24;                            // 0x24
-    int n28;                            // 0x28
 };
 struct Object_140B8B5A0
 {
@@ -327,7 +321,6 @@ extern Object_140B8C420_1 g_0000000145D00AD0[];   // 0x0000000145D00AD0
 extern Object_140B8C720_1 g_0000000145D00BC0[];   // 0x0000000145D00BC0
 
 
-
 static void sub_0000000140B8B5A0(Object_140B8B5A0* pArg1, int nArg2);
 static void sub_0000000140B8B650(Object_140B8B650_1* pArg1, Object_140B8B650* pArg2, int nArg3, int nArg4);
 static void DRLGOUTSIEGE_PlaceCaves(unsigned char nArg1, DRLG_LEVEL* pArg2);
@@ -409,11 +402,11 @@ int sub_0000000140B8B410(unsigned char nArg1, Object_140B8B410* pArg2)
     pArg2->a144[pArg2->n1F8] = nLocal1;
     void* pLocal2 = &pArg2->a0C[pArg2->n1F8];
     sub_0000000140B8B5A0((Object_140B8B5A0*)pLocal2, nLocal1);
-    Object_140B8B410_3* ptLevelDef = (Object_140B8B410_3*)DATATBLS_GetLevelDefRecord(nArg1, pArg2->n1FC);
+    D2LevelDefTxt* ptLevelDef = (D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nArg1, pArg2->n1FC);
 #line 124 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
     D2_HALT_ASSERT(ptLevelDef);
-    ((Object_140B8B410_2*)pArg2)[pArg2->n1F8].n0C = ptLevelDef->n24;
-    pArg2->a0C[pArg2->n1F8].n04 = ptLevelDef->n28;
+    ((Object_140B8B410_2*)pArg2)[pArg2->n1F8].n0C = ptLevelDef->OffsetX;
+    pArg2->a0C[pArg2->n1F8].n04 = ptLevelDef->OffsetY;
     return 1;
 }
 

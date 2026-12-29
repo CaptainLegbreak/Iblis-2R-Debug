@@ -6,6 +6,7 @@
 #include "intrin.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/ObjectsPrivate.h"
+#include "D2R/TableRows.h"
 
 
 struct Object_140BC19B0;
@@ -13,7 +14,6 @@ struct Object_140C1F9A0;
 struct Object_140F43D80;
 struct Object_140F43D80_1;
 struct Object_140F43D80_2;
-struct Object_140F44190;
 struct Room;
 
 
@@ -68,14 +68,8 @@ struct Object_140F43D80_2
 {
     long long _unk0x00[5];
 };
-struct Object_140F44190
-{
-    char _unk0x00[0x148];
-    unsigned char bDamage;                  // 0x148
-};
 
 extern unsigned char g_0000000149E9F2F4;   // 0x0000000149E9F2F4
-
 
 
 static int sub_0000000140F44190(UNIT* pArg1, unsigned int nMinD, int nMaxD);
@@ -167,7 +161,7 @@ static int sub_0000000140F44190(UNIT* pArg1, unsigned int nMinD, int nMaxD)
 #line 23 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjEval.cpp"
     BC_ASSERT(nMinD <= nMaxD);
     int nLocal1 = sub_0000000140491100(UNITS_GetSeed(pArg1), nMaxD - nMinD + 256) + nMinD;
-    Object_140F44190* ptObjectData = (Object_140F44190*)sub_0000000140A82780(UnitGetGameVersion((UNIT const*)pArg1), (unsigned int)(UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjEval.cpp", 28)));
+    D2ObjectsTxt* ptObjectData = (D2ObjectsTxt*)sub_0000000140A82780(UnitGetGameVersion((UNIT const*)pArg1), (unsigned int)(UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjEval.cpp", 28)));
     nLocal1 = (unsigned int)(nLocal1 * ptObjectData->bDamage) / 100;
 #line 30 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjEval.cpp"
     BC_VERIFY(ptObjectData->bDamage);

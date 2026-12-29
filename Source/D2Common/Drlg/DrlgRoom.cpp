@@ -9,6 +9,7 @@
 #include "bc/assert.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/DrlgPrivate.h"
+#include "D2R/TableRows.h"
 
 
 struct Object_140A29E70_1;
@@ -19,10 +20,8 @@ struct Object_140A2A1D0;
 struct Object_140A2A1D0_1;
 struct Object_140A2A260;
 struct Object_140A2A780;
-struct Object_140A2A780_1;
 struct Object_140A2A780_2;
 struct Object_140A2A820;
-struct Object_140A2A820_2;
 struct Object_140A2A9E0;
 struct Object_140A2ACE0;
 struct Object_140A2ACE0_1;
@@ -57,7 +56,6 @@ struct Object_140A2C220_2;
 struct Object_140A2C220_3;
 struct Object_140A2C3D0;
 struct Object_140A2C880;
-struct Object_140A2C880_1;
 struct Object_140A2C880_2;
 struct Object_140A2D5F0;
 
@@ -106,14 +104,6 @@ struct Object_140A2A780
     char _unk0x00[0x98];
     Object_140A2A780_2* p98;                // 0x98
 };
-struct Object_140A2A780_1
-{
-    char _unk0x00[0x88];
-    unsigned char n88;                      // 0x88
-    unsigned char n89;                      // 0x89
-    unsigned char n8A;                      // 0x8A
-    unsigned char n8B;                      // 0x8B
-};
 struct Object_140A2A780_2
 {
     char _unk0x00[0x1F8];
@@ -125,11 +115,6 @@ struct Object_140A2A820
     unsigned char n04;                      // 0x04
     char _unk0x05[0x43];
     Object_140A2A820* p48;                  // 0x48
-};
-struct Object_140A2A820_2
-{
-    char _unk0x00[0x48];
-    unsigned char n48;                      // 0x48
 };
 struct Object_140A2A9E0
 {
@@ -355,11 +340,6 @@ struct Object_140A2C880
     char _unk0x00[0x98];
     Object_140A2C880_2* p98;                // 0x98
 };
-struct Object_140A2C880_1
-{
-    char _unk0x00[0x30];
-    int n30;                                // 0x30
-};
 struct Object_140A2C880_2
 {
     char _unk0x00[0x1F8];
@@ -372,7 +352,6 @@ struct Object_140A2D5F0
 };
 
 extern char g_0000000149E91908[];   // 0x0000000149E91908
-
 
 
 static void sub_0000000140A2BC60(Object_140A2BC60** ptRoomA, void* ptRoomB);
@@ -571,11 +550,11 @@ int sub_0000000140A2A710(DRLG_ROOM* pArg1)
 void sub_0000000140A2A780(unsigned char nArg1, Object_140A2A780* pArg2, unsigned char* pArg3, unsigned char* pArg4, unsigned char* pArg5, unsigned char* pArg6)
 {
     Object_140A2A780* pLocal1 = pArg2;
-    Object_140A2A780_1* pLocal2 = (Object_140A2A780_1*)DATATBLS_GetLevelDefRecord(nArg1, pLocal1->p98->n1F8);
-    *pArg3 = pLocal2->n88;
-    *pArg4 = pLocal2->n89;
-    *pArg5 = pLocal2->n8A;
-    *pArg6 = pLocal2->n8B;
+    D2LevelDefTxt* pLocal2 = (D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nArg1, pLocal1->p98->n1F8);
+    *pArg3 = pLocal2->Intensity;
+    *pArg4 = pLocal2->Red;
+    *pArg5 = pLocal2->Green;
+    *pArg6 = pLocal2->Blue;
 }
 
 // 0x0000000140A2A820
@@ -590,8 +569,8 @@ void* sub_0000000140A2A820(unsigned char nArg1, DRLG* pArg2, int nArg3)
             return &ptVisInfo->n04;
         ptVisInfo = ptVisInfo->p48;
     }
-    Object_140A2A820_2* pLocal1 = (Object_140A2A820_2*)DATATBLS_GetLevelDefRecord(nArg1, nArg3);
-    return &pLocal1->n48;
+    D2LevelDefTxt* pLocal1 = (D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nArg1, nArg3);
+    return &pLocal1->Vis0;
 }
 
 // 0x0000000140A2A910
@@ -1237,8 +1216,8 @@ static void sub_0000000140A2C570(unsigned char nArg1, DRLG_ROOM* ptRoom1, unsign
 int sub_0000000140A2C880(unsigned char nArg1, Object_140A2C880* pArg2)
 {
     Object_140A2C880* pLocal1 = pArg2;
-    Object_140A2C880_1* pLocal2 = (Object_140A2C880_1*)DATATBLS_GetLevelDefRecord(nArg1, pLocal1->p98->n1F8);
-    return pLocal2->n30;
+    D2LevelDefTxt* pLocal2 = (D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nArg1, pLocal1->p98->n1F8);
+    return pLocal2->DrlgType;
 }
 
 // 0x0000000140A2D5F0

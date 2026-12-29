@@ -35,8 +35,6 @@ struct Object_1404055B0_4;
 struct Object_1404055B0_5;
 struct Object_1404055B0_6;
 struct Object_1404055B0_7;
-struct Object_140405A10;
-struct Object_140405A10_1;
 struct Object_140405A10_2;
 struct Object_140405FE0;
 struct Object_140405FE0_2;
@@ -58,7 +56,6 @@ struct Object_140407660;
 struct Object_140407830;
 struct Object_140407830_1;
 struct Object_1404078F0_12;
-struct Object_1404078F0_1;
 struct Object_1404078F0_2;
 struct Object_1404078F0_3;
 struct Object_1404078F0_4;
@@ -202,16 +199,6 @@ struct Object_1404055B0_7
     char _unk0x04[0x1DC];
     int n1E0;                           // 0x1E0
 };
-struct Object_140405A10
-{
-    char _unk0x00[0x66];
-    char ac66[1];                           // 0x66
-};
-struct Object_140405A10_1
-{
-    char _unk0x00[0x5E];
-    char ac5E[1];                           // 0x5E
-};
 struct Object_140405A10_2
 {
     char _unk0x00[0x9B];
@@ -294,11 +281,6 @@ struct Object_140407830_1
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
-};
-struct Object_1404078F0_1
-{
-    char _unk0x00[0x38];
-    unsigned short n38;                 // 0x38
 };
 struct Object_1404078F0_12 : Object_1404061A0
 {
@@ -1043,10 +1025,10 @@ const wchar_t* sub_0000000140403810(unsigned char nDataSet, int nLevelGroup)
 // 0x0000000140403860
 void* sub_0000000140403860(unsigned char nArg1, int nArg2)
 {
-    Object_140371BB0* pLocal1 = (Object_140371BB0*)DATATBLS_GetLevelsTxtRecord(nArg1, nArg2);
+    D2LevelsTxt* pLocal1 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(nArg1, nArg2);
     if (pLocal1)
     {
-        return StrGetStringByKey(blz::string_view((const char*)((const char*)(&pLocal1->nFD))));
+        return StrGetStringByKey(blz::string_view((const char*)((const char*)(&pLocal1->LevelName))));
     }
     return StrGetStringById(0x150D);
 }
@@ -1206,14 +1188,11 @@ int INV_GetScreenHeightMinusPanel()
     return sub_00000001403487C0() - 0x31;
 }
 
-struct D2MonStatsTxt_in043D0;
 struct Object_140384160_in043D0;
 struct Object_1404043D0;
 struct Object_1404043D0_11;
 struct Object_1404043D0_13;
 struct Object_1404043D0_1;
-struct Object_1404043D0_4;
-struct Object_1404043D0_5;
 struct Object_1404043D0_8;
 struct Object_140384160_in043D0
 {
@@ -1236,23 +1215,6 @@ struct Object_1404043D0_1
         };
         long long nBoth;                // 0x00
     };
-};
-struct D2MonStatsTxt_in043D0
-{
-    char _unk0x00[0x36];
-    unsigned short n36;                 // 0x36
-};
-struct Object_1404043D0_4
-{
-    char _unk0x00[0xD];
-    unsigned char n0D;                  // 0x0D
-};
-struct Object_1404043D0_5
-{
-    char _unk0x00[0x36];
-    unsigned short n36;                 // 0x36
-    char _unk0x38[0x4];
-    unsigned char a3C[1];
 };
 struct Object_1404043D0_8
 {
@@ -1410,10 +1372,10 @@ void sub_00000001404043D0(void* pArg1)
             {
                 int nLocal25 = (short)UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp", 991);
                 unsigned char nLocal26 = UnitGetGameVersion((UNIT const*)pArg1);
-                D2MonStatsTxt_in043D0* pLocal27 = (D2MonStatsTxt_in043D0*)(void*)DATATBLS_GetMonStatsTxtRecord(nLocal26, nLocal25);
+                D2MonStatsTxt* pLocal27 = (D2MonStatsTxt*)(void*)DATATBLS_GetMonStatsTxtRecord(nLocal26, nLocal25);
                 if (pLocal27)
                 {
-                    sub_0000000140ADD870((UNIT*)pArg1, pLocal27->n36);
+                    sub_0000000140ADD870((UNIT*)pArg1, pLocal27->NameStr);
                     sub_0000000140408CC0(pArg1, &tLocal24, &nLocal15);
                     tLocal16.n04 -= 72;
                 }
@@ -1443,14 +1405,14 @@ void sub_00000001404043D0(void* pArg1)
                 break;
             }
             short nLocal28 = (short)UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp", 0x40B);
-            Object_1404043D0_5* pLocal29 = (Object_1404043D0_5*)(void*)DATATBLS_GetMonStatsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal28);
-            Object_1404043D0_4* pLocal30 = (Object_1404043D0_4*)(void*)sub_00000001403A83B0(UnitGetGameVersion((UNIT const*)pArg1), nLocal28);
+            D2MonStatsTxt* pLocal29 = (D2MonStatsTxt*)(void*)DATATBLS_GetMonStatsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal28);
+            D2MonStatsExTxt* pLocal30 = (D2MonStatsExTxt*)(void*)sub_00000001403A83B0(UnitGetGameVersion((UNIT const*)pArg1), nLocal28);
             if (pLocal30)
             {
-                tLocal16.n04 -= pLocal30->n0D;
+                tLocal16.n04 -= pLocal30->pixHeight;
             }
             g_0000000149D3B030[0] = 0;
-            if (!(pLocal29->a3C[1] & ((int*)gdwBitMasks)[1]) && pLocal29->a3C[1] & ((int*)gdwBitMasks)[7] && pLocal29->n36)
+            if (!(pLocal29->pdwFlags[1] & ((int*)gdwBitMasks)[1]) && pLocal29->pdwFlags[1] & ((int*)gdwBitMasks)[7] && pLocal29->NameStr)
             {
                 if (UISystem::GetRenderingToHD())
                 {
@@ -1479,7 +1441,7 @@ void sub_00000001404043D0(void* pArg1)
             void* pLocal33 = UnitGetRoom((UNIT*)pArg1);
             int nLocal34 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp", 0x435);
             int nLocal35 = sub_000000014090C6D0(UnitGetGameVersion((UNIT const*)pArg1), (Object_14090C6D0*)pLocal33, nLocal34);
-            Object_140371BB0* pLocal36 = (Object_140371BB0*)DATATBLS_GetLevelsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal35);
+            D2LevelsTxt* pLocal36 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal35);
             if (!pLocal36)
             {
                 break;
@@ -1489,7 +1451,7 @@ void sub_00000001404043D0(void* pArg1)
             {
                 break;
             }
-            void* pLocal38 = StrGetStringByKey(Object_140384160_in043D0(&pLocal36->n125));
+            void* pLocal38 = StrGetStringByKey(Object_140384160_in043D0(&pLocal36->LevelWarp));
             sub_000000014040D2A0(&tLocal24, pLocal38);
             tLocal16.n00 += pLocal37->n30 + (*(unsigned int*)&pLocal37->n38) / 2;
             tLocal16.n04 += pLocal37->n34 + (*(unsigned int*)&pLocal37->n3C) / 2;
@@ -1613,7 +1575,7 @@ void* sub_0000000140405290(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         return pArg1;
     }
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg2);
-    Object_140405290* pLocal3 = (Object_140405290*)DATATBLS_GetDifficultyLevelsTxtRecord(nLocal2, sub_000000014036AEC0());
+    D2DifficultyLevelsTxt* pLocal3 = (D2DifficultyLevelsTxt*)DATATBLS_GetDifficultyLevelsTxtRecord(nLocal2, sub_000000014036AEC0());
     int nLocal4 = StatsGetCurrentStat(pArg2, nArg3, 0);
     int nLocal5 = 0;
     int nLocal6 = StatsGetCurrentStat(pArg2, nArg4, 0);
@@ -1622,9 +1584,9 @@ void* sub_0000000140405290(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     if (nLocal6 > 0)
         sub_00000001404109E0(&tLocal7, StrGetStringByKey(blz::string_view("TooltipResistanceMaximum")), nLocal6);
     if (!sub_000000014036B040())
-        nLocal5 = pLocal3->n00;
+        nLocal5 = pLocal3->ResistPenalty;
     else
-        nLocal5 = pLocal3->n04;
+        nLocal5 = pLocal3->ResistPenaltyNonExpansion;
     if (nLocal5 != 0)
     {
         Buffer tLocal8;
@@ -1685,13 +1647,13 @@ void* sub_00000001404055B0(UNIT* pArg1)
         unsigned short nLocal2 = (unsigned short)UnitGetClassEx(pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp", 0x4AA);
         D2ObjectsTxt* pLocal3 = (D2ObjectsTxt*)sub_0000000140A82780(UnitGetGameVersion((UNIT const*)pArg1), (unsigned int)nLocal2);
         pLocal1 = (void*)"ControllerInteractButton";
-        if (pLocal3->n163)
+        if (pLocal3->OpenWarp)
         {
             pLocal1 = (void*)"ControllerInteractButton";
         }
         else
         {
-            if (pLocal3->nFA)
+            if (pLocal3->IsDoor)
             {
                 if (pArg1->dwAnimMode == 2 || !pArg1->dwAnimMode || pArg1->dwAnimMode == 6)
                 {
@@ -1704,7 +1666,7 @@ void* sub_00000001404055B0(UNIT* pArg1)
             }
             else
             {
-                if (pLocal3->nOperateFlags & 64)
+                if (pLocal3->SubClass & 64)
                 {
                     pLocal1 = (void*)"ControllerInteractButton";
                 }
@@ -1771,14 +1733,14 @@ void* sub_0000000140405A10(void* pArg1, UNIT* pArg2)
     bool bLocal4 = false;
     if (ITEMSDataTestFlagsDebug(pArg2, 16, 0xD54, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp") && ItemGetQuality(pArg2) == 5)
     {
-        Object_140405A10* pLocal5 = (Object_140405A10*)sub_000000014040F000(nLocal1, ItemGetFileIndex(pArg2));
-        bLocal3 = pLocal5 && pLocal5->ac66[0] || pLocal2 && pLocal2->ac60[0];
+        D2SetItemsTxt* pLocal5 = (D2SetItemsTxt*)sub_000000014040F000(nLocal1, ItemGetFileIndex(pArg2));
+        bLocal3 = pLocal5 && pLocal5->invfile[0] || pLocal2 && pLocal2->setinvfile[0];
     }
     if (ITEMSDataTestFlagsDebug(pArg2, 16, 0xD5C, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp") && ItemGetQuality(pArg2) == 7)
     {
         int nLocal6 = ItemGetFileIndex(pArg2);
-        Object_140405A10_1* pLocal7 = nLocal6 > 0 ? (Object_140405A10_1*)sub_000000014040F100(nLocal1, nLocal6) : nullptr;
-        bLocal4 = pLocal7 && pLocal7->ac5E[0] || pLocal2 && pLocal2->ac40[0];
+        D2UniqueItemsTxt* pLocal7 = nLocal6 > 0 ? (D2UniqueItemsTxt*)sub_000000014040F100(nLocal1, nLocal6) : nullptr;
+        bLocal4 = pLocal7 && pLocal7->invfile[0] || pLocal2 && pLocal2->uniqueinvfile[0];
     }
     void* pLocal8 = sub_0000000140FFCD70();
     void* pLocal9 = (void*)((unsigned long long(*)(void*, UNIT*))sub_000000014102D6B0)(pLocal8, pArg2);
@@ -1975,7 +1937,7 @@ void sub_0000000140406630(void* pArg1, void* pArg2)
     unsigned short nLocal2 = (unsigned short)UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp", 0x4EC);
     unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg2);
     D2ObjectsTxt* pLocal4 = (D2ObjectsTxt*)sub_0000000140A82780(UnitGetGameVersion((UNIT const*)pArg2), nLocal2);
-    if (pLocal4->nOperateFlags & 4)
+    if (pLocal4->SubClass & 4)
     {
         sub_000000014040D2A0(pArg1, sub_0000000140403860(nLocal3, sub_00000001409F4EF0((Unit*)pArg2)));
         if (!GameIsSinglePlayer())
@@ -2011,13 +1973,13 @@ void sub_0000000140406630(void* pArg1, void* pArg2)
     }
     else
     {
-        if (pLocal4->nOperateFlags & 128)
+        if (pLocal4->SubClass & 128)
         {
             return;
         }
         else
         {
-            if (pLocal4->nOperateFlags & 64)
+            if (pLocal4->SubClass & 64)
             {
                 void* pLocal9 = UnitGetRoom((UNIT*)pArg2);
                 if (!pLocal9)
@@ -2026,11 +1988,11 @@ void sub_0000000140406630(void* pArg1, void* pArg2)
                 }
                 void* pLocal10 = CUNIT_GetUnitName((UNIT*)pArg2);
                 int nLocal11 = RoomGetLevelID((ROOM*)pLocal9);
-                Object_140371BB0* pLocal12 = (Object_140371BB0*)DATATBLS_GetLevelsTxtRecord(UnitGetGameVersion((UNIT const*)pArg2), nLocal11);
+                D2LevelsTxt* pLocal12 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(UnitGetGameVersion((UNIT const*)pArg2), nLocal11);
                 sub_000000014040D2A0(pArg1, pLocal10);
                 sub_000000014040D210(pArg1, StrGetStringByKey(blz::string_view("space")));
                 sub_000000014040D210(pArg1, StrGetStringByKey(blz::string_view("newline")));
-                sub_000000014040D210(pArg1, StrGetStringByKey(blz::string_view((const char*)(&pLocal12->nFD))));
+                sub_000000014040D210(pArg1, StrGetStringByKey(blz::string_view((const char*)(&pLocal12->LevelName))));
                 return;
             }
         }
@@ -2184,9 +2146,9 @@ int sub_0000000140406E30(UNIT* hSelected)
     }
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)hSelected);
     D2ItemsTxt* pLocal3 = DataTables_GetItemsTxt(nLocal2, UnitGetClassEx(hSelected, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp", 750));
-    if (pLocal3->n13A && pLocal3->n80 != 0x2067656C)
+    if (pLocal3->quest && pLocal3->code != 0x2067656C)
         nLocal1 = 14;
-    if (pLocal3->n156)
+    if (pLocal3->EventItem)
         nLocal1 = 28;
     else if (ITEMSIsA(hSelected, 75))
         nLocal1 = 26;
@@ -2350,7 +2312,7 @@ void sub_00000001404078F0(void* pArg1, void* pArg2, unsigned char nArg3)
     int nLocal1 = sub_00000001416D0C20(1);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     short nLocal3 = (short)UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp", 403);
-    Object_1404078F0_1* pLocal4 = (Object_1404078F0_1*)((void*(*)(unsigned char, int))DATATBLS_GetMonStatsTxtRecord)(nLocal2, nLocal3);
+    D2MonStatsTxt* pLocal4 = (D2MonStatsTxt*)((void*(*)(unsigned char, int))DATATBLS_GetMonStatsTxtRecord)(nLocal2, nLocal3);
     void* pLocal5 = CUNIT_GetUnitName((UNIT*)pArg1);
     g_0000000149D3B030[0] = 0;
     void* pLocal6 = StrGetStringByKey(blz::string_view("space"));
@@ -2455,7 +2417,7 @@ void sub_00000001404078F0(void* pArg1, void* pArg2, unsigned char nArg3)
                 ((Class_1403FEA90*)(&tLocal17))->operator+=(sub_00000001404D02D0(StrGetStringByKey(blz::string_view((const char*)pLocal14))));
                 ((Class_1403FEA90*)(&tLocal17))->operator+=(pLocal6);
             }
-            if (pLocal4->n38 != 0x1506)
+            if (pLocal4->DescStr != 0x1506)
             {
                 if (!sub_00000001403975D0(&tLocal17) && UISystem::GetRenderingToHD())
                 {
@@ -2464,14 +2426,14 @@ void sub_00000001404078F0(void* pArg1, void* pArg2, unsigned char nArg3)
                     void* pLocal19 = &tLocal18;
                     sub_000000014038C1A0(&tLocal17, (Object_14038C1A0*)pLocal19);
                     char aLocal20[1024];
-                    sub_000000014040D2A0(aLocal20, StrGetStringById(pLocal4->n38));
+                    sub_000000014040D2A0(aLocal20, StrGetStringById(pLocal4->DescStr));
                     sub_0000000140406C30((char*)aLocal20, 0);
                     ((Class_1403FEA90*)(&tLocal17))->operator+=(aLocal20);
                     ((Array_14040E250*)(&tLocal18))->Array_14040E250::~Array_14040E250();
                 }
                 else
                 {
-                    ((Class_1403FEA90*)(&tLocal17))->operator+=(StrGetStringById(pLocal4->n38));
+                    ((Class_1403FEA90*)(&tLocal17))->operator+=(StrGetStringById(pLocal4->DescStr));
                 }
             }
             tLocal17.n118 = nLocal13;

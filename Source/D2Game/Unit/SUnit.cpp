@@ -38,11 +38,9 @@ struct Object_1409F84E0;
 struct Object_140A3EBC0;
 struct Object_140C05330;
 struct Object_140C09890;
-struct Object_140C98890;
 struct Object_140C98E50;
 struct Object_140C98E50_1;
 struct Object_140C992A0;
-struct Object_140C992A0_1;
 struct Object_140C992A0_in98E50;
 struct Object_140C999B0;
 struct Object_140C99C80;
@@ -75,7 +73,6 @@ struct Object_140C9D150_2;
 struct Object_140C9D1B0;
 struct Object_140C9D1B0_1;
 struct Object_140C9D250;
-struct Object_140C9D2A0;
 struct Object_140C9E4F0;
 struct Object_140C9E8B0_2;
 struct Object_140C9EC90_1;
@@ -180,11 +177,6 @@ struct Game
     char _unk0x174[0x1C];
     unsigned char n190;                     // 0x190
 };
-struct Object_140C98890
-{
-    char _unk0x00[0xE0];
-    unsigned char anE0[1];                  // 0xE0
-};
 struct Object_140C98E50
 {
     char _unk0x00;
@@ -203,11 +195,6 @@ struct Object_140C992A0
     unsigned short n18;                     // 0x18
     char _unk0x1A[0x6];
     int n20;                                // 0x20
-};
-struct Object_140C992A0_1
-{
-    char _unk0x00[0x3C];
-    unsigned char an3C[1];                  // 0x3C
 };
 struct Object_140C992A0_in98E50
 {
@@ -412,11 +399,6 @@ struct Object_140C9D250
     int nAC;                            // 0xAC
     unsigned char nB0;                  // 0xB0
 };
-struct Object_140C9D2A0
-{
-    char _unk0x00[0xE0];
-    unsigned char anE0[1];                  // 0xE0
-};
 struct Object_140C9E4F0
 {
     char _unk0x00[0x144];
@@ -581,7 +563,7 @@ void sub_0000000140C98890(UNIT* pArg1, int nArg2, int nArg3, Game* ptGame, ROOM*
     bool bLocal3 = ((bool(*)(unsigned char, int))DrlgGetActNum)(nLocal2, nLocal1);
     void* pLocal4 = &ptGame->n190;
     UNITS_SetDrlgAct(pArg1, bLocal3, *(D2DrlgActStrc**)sub_0000000140BA3D00(pLocal4, (void*)(unsigned long long)bLocal3));
-    Object_140C98890* pLocal5;
+    D2ObjectsTxt* pLocal5;
     switch (ptUnit->dwUnitType)
     {
     case 0:
@@ -597,9 +579,9 @@ void sub_0000000140C98890(UNIT* pArg1, int nArg2, int nArg3, Game* ptGame, ROOM*
             SUNIT_ClearUpdateData(ptGame, ptUnit);
         break;
     case 2:
-        pLocal5 = (Object_140C98890*)sub_0000000140A82780(ptGame->gameVersion, (unsigned int)(ptUnit->dwClassId));
+        pLocal5 = (D2ObjectsTxt*)sub_0000000140A82780(ptGame->gameVersion, (unsigned int)(ptUnit->dwClassId));
         sub_00000001409F84E0((Object_1409F84E0*)pArg1, hRoom, nArg2, nArg3);
-        if (pLocal5->anE0[(unsigned long long)(*(unsigned int*)&ptUnit->dwAnimMode)])
+        if (pLocal5->HasCollision[(unsigned long long)(*(unsigned int*)&ptUnit->dwAnimMode)])
             UNITS_BlockCollisionPath(pArg1, hRoom, nArg2, nArg3);
 #line 984 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
         BC_ASSERT(hRoom);
@@ -770,7 +752,7 @@ void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, void* pAr
     ROOM* pLocal5 = pArg2->p10;
     unsigned short nLocal6 = pArg2->n18;
     int nLocal7 = pArg2->n20;
-    Object_140C992A0_1* pLocal8;
+    D2MonStatsTxt* pLocal8;
     switch (nLocal1)
     {
     case 0:
@@ -784,7 +766,7 @@ void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, void* pAr
         }
         break;
     case 1:
-        pLocal8 = (Object_140C992A0_1*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nLocal2);
+        pLocal8 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nLocal2);
         if (!pLocal8)
         {
             void* pLocal10 = nullptr;
@@ -792,8 +774,8 @@ void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, void* pAr
             return pLocal10;
         }
 #line 587 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-        BC_ASSERT_TEXT(pLocal8->an3C[3] & gdwBitMasks[1], "(((BYTE*)(ptStats->pdwFlags))[(MONFLAG_ENABLED) >> 3] & gdwBitMasks[(MONFLAG_ENABLED)&7])");
-        if (!(pLocal8->an3C[3] & gdwBitMasks[1]))
+        BC_ASSERT_TEXT(pLocal8->pdwFlags[3] & gdwBitMasks[1], "(((BYTE*)(ptStats->pdwFlags))[(MONFLAG_ENABLED) >> 3] & gdwBitMasks[(MONFLAG_ENABLED)&7])");
+        if (!(pLocal8->pdwFlags[3] & gdwBitMasks[1]))
         {
             void* pLocal11 = nullptr;
             sub_0000000140CA1D70(pArg3);
@@ -2150,7 +2132,7 @@ void SUNIT_Restore(Game* ptGame, UNIT* hUnit, ROOM* pArg3, int nArg4, int nArg5)
     void* pLocal5 = &ptGame->n190;
     UNITS_SetDrlgAct(hUnit, bLocal4, *(D2DrlgActStrc**)sub_0000000140BA3D00(pLocal5, (void*)(unsigned long long)bLocal4));
     UNITS_SetFlag(hUnit, 256, 0);
-    Object_140C9D2A0* pLocal6;
+    D2ObjectsTxt* pLocal6;
     switch (pLocal1->dwUnitType)
     {
     case 0:
@@ -2182,9 +2164,9 @@ void SUNIT_Restore(Game* ptGame, UNIT* hUnit, ROOM* pArg3, int nArg4, int nArg5)
         }
         break;
     case 2:
-        pLocal6 = (Object_140C9D2A0*)sub_0000000140A82780(ptGame->gameVersion, (unsigned int)(pLocal1->dwClassId));
+        pLocal6 = (D2ObjectsTxt*)sub_0000000140A82780(ptGame->gameVersion, (unsigned int)(pLocal1->dwClassId));
         sub_00000001409F84E0((Object_1409F84E0*)hUnit, pArg3, nArg4, nArg5);
-        if (pLocal6->anE0[(unsigned long long)(*(unsigned int*)&pLocal1->dwAnimMode)])
+        if (pLocal6->HasCollision[(unsigned long long)(*(unsigned int*)&pLocal1->dwAnimMode)])
             UNITS_BlockCollisionPath(hUnit, pArg3, nArg4, nArg5);
         sub_0000000140A81540(hUnit, pArg3);
         break;
@@ -2294,7 +2276,7 @@ int SUNIT_CanPetBeTargetedBySkill(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, i
     if (UnitGetType(pArg2) && UnitGetType(pArg3) != 1)
         return 0;
     D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg4);
-    if (!pLocal1 || !(((unsigned char*)&pLocal1->anFlags)[3] & gdwBitMasks[1]))
+    if (!pLocal1 || !(((unsigned char*)&pLocal1->flags)[3] & gdwBitMasks[1]))
         return 0;
     int nLocal2;
     int nLocal3;
@@ -2321,7 +2303,7 @@ int SUNIT_CanAllyBeTargetedBySkill(D2GameStrc* pArg1, void* pArg2, void* pArg3, 
         return 0;
     }
     D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg4);
-    if (!pLocal2 || !(((unsigned char*)&pLocal2->anFlags)[3] & ((int*)gdwBitMasks)[2]))
+    if (!pLocal2 || !(((unsigned char*)&pLocal2->flags)[3] & ((int*)gdwBitMasks)[2]))
     {
         return 0;
     }
@@ -2779,7 +2761,7 @@ static int sub_0000000140C9F070(void* pArg1, UNIT* pArg2)
 void sub_0000000140C9F0D0(unsigned char nArg1, void* pArg2, int nArg3)
 {
     D2ObjectsTxt* pLocal1 = (D2ObjectsTxt*)sub_0000000140A82780(nArg1, (unsigned int)nArg3);
-    if (pLocal1->nOperateFlags & 1)
+    if (pLocal1->SubClass & 1)
     {
         DebugTrace("%s failed on shrine %d\n", pArg2, nArg3);
         return;

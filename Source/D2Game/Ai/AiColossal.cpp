@@ -572,7 +572,6 @@ struct Object_140E9DD50_1
 extern unsigned char g_0000000145D73F13;   // 0x0000000145D73F13
 
 
-
 static void sub_0000000140E99FB0(Object_140E99FB0_1* pArg1, void* pArg2);
 static bool sub_0000000140E9A290(void* pArg1, UNIT* pArg2);
 static bool sub_0000000140E9A4F0(D2GameStrc* pArg1, UNIT* pArg2);
@@ -717,7 +716,7 @@ void AICOLOSSAL_Think_Leaper(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTi
         D2SkillsTxt* ptSkill = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, ptStats->nSkills[3]));
 #line 700 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
         BC_ASSERT(ptSkill);
-        if (ptSkill && !StatsGetState(hUnit, ptSkill->wAuraState) && sub_0000000140CC7D20(ptGame, hUnit, ptStats->nSkillModes[3], ptStats->nSkills[3], hTarget, 0, 0, 0))
+        if (ptSkill && !StatsGetState(hUnit, ptSkill->wAuraState) && sub_0000000140CC7D20(ptGame, hUnit, ((char*)&ptStats->nSkillModes)[3], ptStats->nSkills[3], hTarget, 0, 0, 0))
             return;
     }
     if (sub_0000000140E9A770(ptGame, hUnit, ptTick, nFrame))
@@ -730,16 +729,16 @@ void AICOLOSSAL_Think_Leaper(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTi
         BC_ASSERT(AiHasSkill(hUnit, ptStats->nSkills[0]));
         if (!AiHasSkill(hUnit, ptStats->nSkills[0]))
             break;
-        if (nDistance >= ptStats->anAiParams1[2])
+        if (nDistance >= ptStats->aip1[2])
             break;
-        if (ptStats->anAiParams2[2] <= sub_0000000140491090(pSeed, 100))
+        if (ptStats->aip2[2] <= sub_0000000140491090(pSeed, 100))
             break;
         if (sub_0000000140E9DCF0(hUnit, 1))
         {
             D2SkillStrc* ptSummon = SKILLS_GetHighestLevelSkillFromUnitAndId(hUnit, ptStats->nSkills[1], 0);
             if (ptSummon)
             {
-                int nMaxSummoned = ptStats->anAiParams6[2];
+                int nMaxSummoned = ptStats->aip6[2];
                 int nSummoned = sub_0000000140E9DC40((Object_140E9DC40_1*)ptGame, hUnit);
                 if (nSummoned < nMaxSummoned && sub_0000000140E416B0(ptGame, hUnit, 748, ptSummon))
                     sub_0000000140E9DD50((Object_140E9DD50_1*)ptGame, hUnit, 1);
@@ -747,14 +746,14 @@ void AICOLOSSAL_Think_Leaper(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTi
             D2SkillsTxt* ptSkillsTxt = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, ptStats->nSkills[0]));
             if (ptSkillsTxt)
             {
-                int nChance = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(((int*)&ptSkillsTxt->dwCalc)[4]), ptStats->nSkills[0], ptStats->awLevel[0]);
+                int nChance = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(((int*)&ptSkillsTxt->calc)[4]), ptStats->nSkills[0], ptStats->Level[0]);
                 int nRoll = sub_0000000140491090(UNITS_GetSeed(hUnit), 100);
                 bool bSuccess = nRoll < nChance ? true : false;
                 sub_0000000140BC6210(ptGame, hUnit, nullptr, "Escalation 2 Skill Success", nRoll, "<", nChance, bSuccess);
                 if (bSuccess)
                 {
-                    int nCount = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(((int*)&ptSkillsTxt->dwCalc)[6]), ptStats->nSkills[0], ptStats->awLevel[0]);
-                    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(((int*)&ptSkillsTxt->dwCalc)[3]), ptStats->nSkills[0], ptStats->awLevel[0]);
+                    int nCount = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(((int*)&ptSkillsTxt->calc)[6]), ptStats->nSkills[0], ptStats->Level[0]);
+                    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(((int*)&ptSkillsTxt->calc)[3]), ptStats->nSkills[0], ptStats->Level[0]);
                     sub_0000000140E42AB0(ptGame, hUnit, nCount, nRange);
                 }
             }
@@ -765,12 +764,12 @@ void AICOLOSSAL_Think_Leaper(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTi
         int nOffsetY = nTargetY - UnitGetGameY(hUnit);
         int nLength = sub_00000001409A27E0(hUnit, nTargetX, nTargetY);
         int nDivisor = nLength ? nLength : 1;
-        nOffsetX = nOffsetX * ptStats->anAiParams4[2] / nDivisor;
-        nOffsetY = nOffsetY * ptStats->anAiParams4[2] / nDivisor;
+        nOffsetX = nOffsetX * ptStats->aip4[2] / nDivisor;
+        nOffsetY = nOffsetY * ptStats->aip4[2] / nDivisor;
         D2SkillStrc* ptLeap = SKILLS_GetHighestLevelSkillFromUnitAndId(hUnit, ptStats->nSkills[0], 0);
         (*(void (**)(D2GameStrc*, UNIT*))&ptLeap->pfnDone) = ((void(*)(D2GameStrc*, UNIT*))sub_0000000140E9A6F0);
         D2ModeChangeStrc tModeChange;
-        MONSTERMODE_GetModeChangeInfo(hUnit, ptStats->nSkillModes[0], &tModeChange);
+        MONSTERMODE_GetModeChangeInfo(hUnit, ((char*)&ptStats->nSkillModes)[0], &tModeChange);
         UNITS_SetUsedSkill(hUnit, ptLeap, GameGetNextCastId(ptGame));
         PATH_SetStepNum((D2DynamicPathStrc*)(UnitGetPath(hUnit)), (unsigned char)true);
         tModeChange.nX = nTargetX + nOffsetX;
@@ -779,7 +778,7 @@ void AICOLOSSAL_Think_Leaper(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTi
         D2GAME_ModeChange(ptGame, &tModeChange, 0);
         return;
     } while (0);
-    if (bInMelee && sub_0000000140491090(pSeed, 100) < ptStats->anAiParams3[2])
+    if (bInMelee && sub_0000000140491090(pSeed, 100) < ptStats->aip3[2])
     {
         if (sub_0000000140491090(pSeed, 2))
             ((int(*)(D2GameStrc*, UNIT*, int, UNIT*))sub_0000000140CC9740)(ptGame, hUnit, 4, hTarget);
@@ -826,7 +825,7 @@ void AICOLOSSAL_Think_Caster(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTi
         D2SkillsTxt* ptSkill = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, ptStats->nSkills[2]));
 #line 878 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
         BC_ASSERT(ptSkill);
-        if (ptSkill && !StatsGetState(hUnit, ptSkill->wAuraState) && sub_0000000140CC7D20(ptGame, hUnit, ptStats->nSkillModes[2], ptStats->nSkills[2], hTarget, 0, 0, 0))
+        if (ptSkill && !StatsGetState(hUnit, ptSkill->wAuraState) && sub_0000000140CC7D20(ptGame, hUnit, ((char*)&ptStats->nSkillModes)[2], ptStats->nSkills[2], hTarget, 0, 0, 0))
             return;
     }
     if (sub_0000000140E9DCF0(hUnit, 2) && AiHasSkill(hUnit, ptStats->nSkills[3]))
@@ -835,7 +834,7 @@ void AICOLOSSAL_Think_Caster(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTi
         D2SkillsTxt* ptSkill = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, ptStats->nSkills[3]));
 #line 893 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
         BC_ASSERT(ptSkill);
-        if (ptSkill && !StatsGetState(hUnit, ptSkill->wAuraState) && sub_0000000140CC7D20(ptGame, hUnit, ptStats->nSkillModes[3], ptStats->nSkills[3], hTarget, 0, 0, 0))
+        if (ptSkill && !StatsGetState(hUnit, ptSkill->wAuraState) && sub_0000000140CC7D20(ptGame, hUnit, ((char*)&ptStats->nSkillModes)[3], ptStats->nSkills[3], hTarget, 0, 0, 0))
             return;
     }
     if (sub_0000000140E9D630(ptGame, hUnit, ptStats, (unsigned long long)4))
@@ -844,7 +843,7 @@ void AICOLOSSAL_Think_Caster(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTi
         return;
     int bInMelee = UNITS_IsInMeleeRange(hUnit, hTarget, 0, nullptr);
     int nDistance = sub_00000001409A26A0(hUnit, hTarget);
-    if (bInMelee && sub_0000000140491090(pSeed, 100) < ptStats->anAiParams4[2] && sub_0000000140CC88D0(ptGame, hUnit, hTarget, (unsigned char)ptStats->anAiParams5[2], 1))
+    if (bInMelee && sub_0000000140491090(pSeed, 100) < ptStats->aip4[2] && sub_0000000140CC88D0(ptGame, hUnit, hTarget, (unsigned char)ptStats->aip5[2], 1))
     {
         sub_0000000140CC98F0(ptGame, hUnit, 25);
         return;
@@ -861,21 +860,21 @@ void AICOLOSSAL_Think_Caster(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTi
             break;
         if (ptSkillsTxt->wAuraTargetState > 0 && ptSkillsTxt->wAuraTargetState <= DataTablesGetNumStates(ptGame->gameVersion) && hTarget && StatsGetState(hTarget, ptSkillsTxt->wAuraTargetState))
             break;
-        if (sub_0000000140491090(pSeed, 100) >= ptStats->anAiParams3[2])
+        if (sub_0000000140491090(pSeed, 100) >= ptStats->aip3[2])
             break;
-        if (sub_0000000140CC7D20(ptGame, hUnit, ptStats->nSkillModes[0], nSkillId, hTarget, 0, 0, 0))
+        if (sub_0000000140CC7D20(ptGame, hUnit, ((char*)&ptStats->nSkillModes)[0], nSkillId, hTarget, 0, 0, 0))
             return;
     } while (0);
-    if (ptTick->bCombat && ptTick->hTarget && AIUTIL_IsGettingHit(hUnit) && sub_0000000140491090(pSeed, 100) < ptStats->anAiParams2[2] && sub_0000000140CC9470(ptGame, hUnit, (unsigned int)(UnitGetGameX(hTarget)), (unsigned int)(UnitGetGameY(hTarget)), 3, 0, 4))
+    if (ptTick->bCombat && ptTick->hTarget && AIUTIL_IsGettingHit(hUnit) && sub_0000000140491090(pSeed, 100) < ptStats->aip2[2] && sub_0000000140CC9470(ptGame, hUnit, (unsigned int)(UnitGetGameX(hTarget)), (unsigned int)(UnitGetGameY(hTarget)), 3, 0, 4))
         return;
-    if (nDistance < ptStats->anAiParams1[2] && sub_0000000140491090(pSeed, 100) < ptStats->anAiParams2[2])
+    if (nDistance < ptStats->aip1[2] && sub_0000000140491090(pSeed, 100) < ptStats->aip2[2])
     {
         if (sub_0000000140E9DCF0(hUnit, 1))
         {
             D2SkillStrc* ptSummon = SKILLS_GetHighestLevelSkillFromUnitAndId(hUnit, ptStats->nSkills[1], 0);
             if (ptSummon)
             {
-                int nMaxSummoned = ptStats->anAiParams6[2];
+                int nMaxSummoned = ptStats->aip6[2];
                 int nSummoned = sub_0000000140E9DC40((Object_140E9DC40_1*)ptGame, hUnit);
                 if (nSummoned < nMaxSummoned && sub_0000000140E416B0(ptGame, hUnit, 749, ptSummon))
                     sub_0000000140E9DD50((Object_140E9DD50_1*)ptGame, hUnit, 1);
@@ -884,9 +883,9 @@ void AICOLOSSAL_Think_Caster(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTi
         int nAttackMode = sub_0000000140E9DCF0(hUnit, 1) ? 4 : 5;
         short nMissile;
         if (nAttackMode == 4)
-            nMissile = ptStats->nMissile1;
+            nMissile = ptStats->MissA1;
         else
-            nMissile = ptStats->nMissile2;
+            nMissile = ptStats->MissA2;
         int nMissileId = nMissile;
         if (nMissileId >= 0)
         {
@@ -895,7 +894,7 @@ void AICOLOSSAL_Think_Caster(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTi
             {
                 D2LinkCollideStrc tCollide;
                 tCollide.nCollision = 5;
-                tCollide.nSize = ptMissilesTxt->nSize;
+                tCollide.nSize = ptMissilesTxt->Size;
                 UNIT* hBlocking = nullptr;
                 if (!sub_00000001409EB2E0(UnitGetGameVersion(hUnit), hUnit, UnitGetGameX(hTarget), UnitGetGameY(hTarget), &tCollide, &hBlocking) && (!hBlocking || hBlocking != hTarget))
                 {
@@ -918,7 +917,7 @@ void AICOLOSSAL_Think_Caster(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTi
         if (((int(*)(D2GameStrc*, UNIT*, int, UNIT*))sub_0000000140CC9740)(ptGame, hUnit, nAttackMode, hTarget))
             return;
     }
-    if (nDistance >= ptStats->anAiParams1[2] && sub_0000000140CC8B30(ptGame, hUnit, hTarget, (unsigned char)(nDistance - ptStats->anAiParams1[2])))
+    if (nDistance >= ptStats->aip1[2] && sub_0000000140CC8B30(ptGame, hUnit, hTarget, (unsigned char)(nDistance - ptStats->aip1[2])))
         return;
     sub_0000000140CC9980(ptGame, hUnit, 10);
 }

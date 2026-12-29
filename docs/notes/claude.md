@@ -350,3 +350,15 @@
 - About 330 types that belong to a family by what the program does with them stay apart: as a local in one function they need another layout or guard than the family has. That says the family's layout isn't complete yet.
 - Left out on purpose: the widget classes (Widgets.h), where a base class's function would get a derived class's name, and parameters that take anything (`Destroy(void*)`-like helpers), which would tie everything together.
 - 22 declarations carry `iblis: differs the same type under the one name it has in these files`: the single sources in queue/ keep their own names.
+
+**2026-12-28: the data tables' rows, whole and with Blizzard's column names** (owner's yes in chat, 16:07 Pacific: name the shared types)
+
+- The program hands its table reader a list for every table: column name, kind, offset, link. These `BinField` lists stand in our equal D2Common/DataTbls sources. All 3,217 columns are in `refs/tables/columns.csv`.
+- `Source/Include/D2R/TableRows.h` has 26 rows built from them (skills, monstats, monstats2, missiles, items, objects, levels, states and so on); where a table's size is known, the columns end within it. 664 private versions of these
+  rows in D2Client, D2Common and D2Game are gone; 6,690 uses of their members go through the one definition, 3,516 of which had been `n1C4`-like. The seven rows in Records.h moved there; their old names, partly guesses, gave way to the columns.
+- A type was taken for a table's row because a function that returns this row returned it, and because the members it uses start where columns start. Names of variables misled twice: OverlayTbls.cpp and Gfx.cpp called an overlay's row
+  D2ItemTypesTxt. The offsets showed it.
+- 33 members have the name an assert prints instead (`wAuraState` for `aurastate`, `bInitFunction` for `InitFn`, `bCSaveBits` for `csvbits`). The rest are the column's own name. `no column` marks members the game fills in itself.
+- Numbered columns, and the three difficulties (`X`, `X(N)`, `X(H)`), are arrays where the code indexes them. A union stands where some code also reads one of them by itself: `/Od` multiplies out even a constant index, so the two aren't the same.
+- `text` columns: a length of 31, 47 or 63 leaves room for one more byte, 32, 48 or 64 doesn't.
+- The npc table isn't used: the types called D2NpcTxt read other offsets than its columns. The rows in `D2R/DataTables.h` (`D2SkillsTxtRow`) are still separate types, because the vectors' instance marks name them.

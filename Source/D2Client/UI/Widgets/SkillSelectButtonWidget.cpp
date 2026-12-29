@@ -40,7 +40,6 @@ struct Object_140740770_8;
 struct Object_140740F40;
 struct Object_140740FA0_1;
 struct Object_140741020;
-struct Object_140741450_1;
 struct Object_1407416D0;
 struct Object_1407416D0_2;
 struct Object_1407416D0_3;
@@ -238,11 +237,6 @@ struct Object_140740FA0_1
 struct Object_140741020
 {
     char _unk0x00[0x10];
-};
-struct Object_140741450_1
-{
-    char _unk0x00[0x24];
-    unsigned char an24[1];                  // 0x24
 };
 struct Object_1407416D0_3
 {
@@ -549,7 +543,7 @@ void sub_000000014073F310(SkillSelectButtonWidget* pThis)
             D2SkillsTxt* pLocal10 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal2, pThis->nC08);
             if (pLocal10)
             {
-                Object_1407054E0* pLocal11 = (Object_1407054E0*)sub_000000014038E6C0(nLocal2, pLocal10->n00);
+                Object_1407054E0* pLocal11 = (Object_1407054E0*)sub_000000014038E6C0(nLocal2, pLocal10->skill);
                 if (pLocal11)
                 {
                     sub_0000000140741AD0((Object_140741AD0*)pThis, (unsigned char)pLocal11->n06, pLocal11->n06 + 1);
@@ -774,7 +768,7 @@ bool sub_0000000140740770(Object_140533780* pArg1, void* pArg2, unsigned char nA
         return false;
     }
     unsigned char nLocal6 = UnitGetGameVersion((UNIT const*)pLocal1);
-    Object_1407054E0* pLocal7 = (Object_1407054E0*)sub_000000014038E6C0(nLocal6, pLocal5->n00);
+    Object_1407054E0* pLocal7 = (Object_1407054E0*)sub_000000014038E6C0(nLocal6, pLocal5->skill);
     if (!pLocal7)
     {
 #line 556 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectButtonWidget.cpp"
@@ -814,7 +808,7 @@ bool sub_0000000140740770(Object_140533780* pArg1, void* pArg2, unsigned char nA
         BC_ASSERT_WITH(false, "false", "\"Unhandled skill status\"", sub_0000000140742E00, "Unhandled skill status", &pArg2, &nLocal8);
         return false;
     }
-    if (pArg1->nB88 && !(((unsigned char*)&pLocal5->anFlags)[1] & ((int*)gdwBitMasks)[0]))
+    if (pArg1->nB88 && !(((unsigned char*)&pLocal5->flags)[1] & ((int*)gdwBitMasks)[0]))
     {
         void* pLocal10 = UnitGetRoom((UNIT*)pLocal1);
         if (pLocal10 && DungeonTestRoomTown((Room*)pLocal10))
@@ -828,7 +822,7 @@ bool sub_0000000140740770(Object_140533780* pArg1, void* pArg2, unsigned char nA
     {
         pArg1->nC10 = sub_00000001409D7780(pArg2);
     }
-    int nLocal12 = pLocal5->n00;
+    int nLocal12 = pLocal5->skill;
     sub_0000000140741C40((Object_140533780*)pArg1);
     if (pArg1->pBF8)
     {
@@ -1004,9 +998,9 @@ bool sub_0000000140741450(Object_140533780* pArg1, void* pArg2, int nArg3)
             pLocal2 = sub_00000001409D4A50(pLocal5, nLocal4, nLocal3);
         }
         pArg2 = pLocal2;
-        Object_140741450_1* pLocal6 = pArg2 ? (Object_140741450_1*)SKILLS_GetSkillsTxtRecordFromSkill(pArg2) : nullptr;
+        D2SkillsTxt* pLocal6 = pArg2 ? (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pArg2) : nullptr;
         if (pLocal6)
-            bLocal1 = pLocal6->an24[3] & gdwBitMasks[6] ? true : false;
+            bLocal1 = pLocal6->flags[3] & gdwBitMasks[6] ? true : false;
     }
     return bLocal1;
 }

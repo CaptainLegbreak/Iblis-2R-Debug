@@ -328,7 +328,7 @@ int OBJECTS_OperateHorazonsJournal(D2QuestObjectArgStrc* pObjectParam)
     {
         UNITS_ChangeAnimMode((UNIT*)(pObjectParam->hObject), 1);
         D2ObjectsTxt* ptObjectsTxt = (D2ObjectsTxt*)sub_0000000140A82780(pObjectParam->ptGame->gameVersion, pObjectParam->nObjectId);
-        EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 1, pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+        EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 1, pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
     }
     QUESTS_SendScrollMessage(pObjectParam->ptGame, pObjectParam->hPlayer, pObjectParam->hObject, 396);
     D2QuestDataStrc_a2q4* pQuest = ((D2QuestDataStrc_a2q4*)QUESTS_GetQuestData(pObjectParam->ptGame, 11));
@@ -362,7 +362,7 @@ void OBJECTS_InitializeArcanePortal(D2QuestObjectArgStrc* pObjectParam)
             pState->nSanctuaryMode = 2;
 #line 1374 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q4.cpp"
             D2ObjectsTxt* ptObjectsTxt = (D2ObjectsTxt*)sub_0000000140A82780(pObjectParam->ptGame->gameVersion, UnitGetClassEx(pObjectParam->hObject, __FILE__, __LINE__));
-            EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8) , 0, 0, 0);
+            EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8) , 0, 0, 0);
         }
         return;
     }
@@ -374,7 +374,7 @@ void OBJECTS_InitializeArcanePortal(D2QuestObjectArgStrc* pObjectParam)
             pState->nPalaceMode = 2;
 #line 1385 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q4.cpp"
             D2ObjectsTxt* ptObjectsTxt = (D2ObjectsTxt*)sub_0000000140A82780(pObjectParam->ptGame->gameVersion, UnitGetClassEx(pObjectParam->hObject, __FILE__, __LINE__));
-            EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8) , 0, 0, 0);
+            EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8) , 0, 0, 0);
         }
     }
 }

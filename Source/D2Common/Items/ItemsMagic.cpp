@@ -5,6 +5,7 @@
 #include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/ItemsPrivate.h"
+#include "D2R/TableRows.h"
 
 
 struct D2InventoryStrc;
@@ -12,7 +13,6 @@ struct D2StatListStrc;
 struct D2UnitStrc;
 struct Object_140915220;
 struct Object_140B2A8F0;
-struct Object_140B2AB00;
 
 enum class Byte : unsigned char {};
 
@@ -21,16 +21,8 @@ struct Object_140B2A8F0
     char _unk0x00[0x95];
     unsigned char n95;                      // 0x95
 };
-struct Object_140B2AB00
-{
-    char _unk0x00[0x30];
-    short n30;                              // 0x30
-};
 
 extern int g_0000000145CF5178[];   // 0x0000000145CF5178
-
-
-
 
 
 // 0x0000000140B2A730
@@ -135,10 +127,10 @@ int sub_0000000140B2AB00(UNIT* hUnit, UNIT* pArg2, int nArg3)
         return 0;
     int nLocal1 = ItemGetFileIndex(pArg2);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)hUnit);
-    Object_140B2AB00* pLocal3 = (Object_140B2AB00*)sub_000000014040F000(nLocal2, nLocal1);
+    D2SetItemsTxt* pLocal3 = (D2SetItemsTxt*)sub_000000014040F000(nLocal2, nLocal1);
     if (!pLocal3)
         return 0;
-    int nLocal4 = pLocal3->n30;
+    int nLocal4 = pLocal3->set;
     D2DataTablesStrc* pLocal5 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)hUnit));
 #line 199 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemsMagic.cpp"
     BC_ASSERT_TEXT(nLocal4 >= 0 && (unsigned long long)(long long)nLocal4 < (unsigned long long)((void*)pLocal5->setsTbl.size()), "nSet >= 0 && size_t(nSet) < dataTable->setsTbl.size()");

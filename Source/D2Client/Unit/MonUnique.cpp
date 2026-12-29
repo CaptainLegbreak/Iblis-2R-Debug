@@ -15,7 +15,6 @@ struct Array_14040E250;
 struct Buffer;
 struct Container_140695FB0;
 struct D2DynamicPathStrc;
-struct D2SuperUniquesTxt;
 struct Element_140695870;
 struct Extra1_140695FB0;
 struct Extra2_140695FB0;
@@ -38,12 +37,10 @@ struct Object_140692970_3;
 struct Object_140692970_5;
 struct Object_140692970_6;
 struct Object_140692970_7;
-struct Object_140693000;
 struct Object_140693180;
 struct Object_140693D50;
 struct Object_140693EA0;
 struct Object_1406946D0_1;
-struct Object_1406946D0_2;
 struct Object_140694930;
 struct Object_140694AB0;
 struct Object_140694AB0_1;
@@ -69,11 +66,6 @@ struct Container_140695FB0
     Container_140695FB0(std::initializer_list<Element_140695870>, void*, const Extra1_140695FB0&, const Extra2_140695FB0&, const Extra3_140695FB0&);   // 0x0000000140695FB0
     ~Container_140695FB0();   // 0x00000001406960D0
     void* _unk0x00[1];
-};
-struct D2SuperUniquesTxt
-{
-    char _unk0x00[0x2];
-    unsigned short nNameStr;                // 0x02
 };
 struct Element_140695870
 {
@@ -156,13 +148,6 @@ struct Object_140692970_7
     char _unk0x00[0x2];
     unsigned short n02;                 // 0x02
 };
-struct Object_140693000
-{
-    char _unk0x00[0x11F];
-    unsigned char n11F;                     // 0x11F
-    unsigned char n120;                     // 0x120
-    unsigned char n121;                     // 0x121
-};
 struct Object_140693180
 {
     char _unk0x00[0x1C];
@@ -210,11 +195,6 @@ struct Object_1406946D0_1
     int _unk0x04;
     void* _unk0x08[1];
     unsigned char n10;                  // 0x10
-};
-struct Object_1406946D0_2
-{
-    char _unk0x00[0x90];
-    unsigned short a90[1];
 };
 struct Object_140694930
 {
@@ -516,13 +496,13 @@ void MONUNIQUE_SetMonsterHoverName(void* pArg1, int nArg2, int nArg3)
         D2SuperUniquesTxt* pRecord = (D2SuperUniquesTxt*)DATATBLS_GetSuperUniquesTxtRecord(nValue00, (short)MonsterGetBossHcIdx((UNIT*)pArg1));
         if (pRecord)
         {
-            if (!pRecord->nNameStr)
+            if (!pRecord->Name)
             {
                 sub_0000000140ADD870((UNIT*)pArg1, 0x1506);
             }
             else
             {
-                sub_0000000140ADD870((UNIT*)pArg1, pRecord->nNameStr);
+                sub_0000000140ADD870((UNIT*)pArg1, pRecord->Name);
             }
         }
         return;
@@ -539,7 +519,7 @@ void MONUNIQUE_SetMonsterHoverName(void* pArg1, int nArg2, int nArg3)
             }
         }
         D2MonStatsTxt* pLocal5 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nValue00, nValue04));
-        sub_0000000140ADD940((UNIT*)pArg1, 0x2B40, ((Object_140692970_3*)g_0000000145C6D318)[nValue10].n04, pLocal5->wNameStr, 0);
+        sub_0000000140ADD940((UNIT*)pArg1, 0x2B40, ((Object_140692970_3*)g_0000000145C6D318)[nValue10].n04, pLocal5->NameStr, 0);
         return;
     }
     sub_0000000140A3EC10((D2SeedStrc*)pLocal1, nLocal2);
@@ -585,10 +565,10 @@ void MONUNIQUE_InitUModLight(UNIT* pArg1, int nArg2, int nArg3)
     }
     else
     {
-        Object_140693000* pLocal7 = (Object_140693000*)((void*)sub_00000001403A83B0(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\MonUnique.cpp", 219)));
+        D2MonStatsExTxt* pLocal7 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\MonUnique.cpp", 219)));
         if (!pLocal7)
             return;
-        pLocal2 = DLIGHTMAP_MakeLightEntry(pArg1, 0, 7, 255, pLocal7->n11F, pLocal7->n120, pLocal7->n121);
+        pLocal2 = DLIGHTMAP_MakeLightEntry(pArg1, 0, 7, 255, pLocal7->lightR, pLocal7->lightG, pLocal7->lightB);
     }
     UnitSetSfxData(pArg1, pLocal2);
     CUNIT_SetStartLight((Object_14039F580*)pArg1, DLIGHTMAP_GetLightSize(pLocal2));
@@ -911,7 +891,7 @@ void NPCMENU_StateMissileSplit(UNIT* pArg1, int nArg2, int nArg3)
     D2MissilesTxt* pLocal4 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal3, nLocal1));
     if (!pLocal4)
         return;
-    if (pLocal4->an24[1] & gdwBitMasks[4])
+    if (pLocal4->flags[1] & gdwBitMasks[4])
         return;
     if (MonsterUniqueTestFlag(pLocal2, 128))
         return;
@@ -982,11 +962,11 @@ void* NPCMENU_StateOverlayAtPath(UNIT* pArg1, int nArg2, int nArg3)
 void* NPCMENU_StateMonOverlay(void* pArg1, int nArg2, int nArg3)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_1406946D0_2* pLocal2 = (Object_1406946D0_2*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal1, (short)UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\MonUnique.cpp", 808)));
+    D2MonStatsTxt* pLocal2 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal1, (short)UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\MonUnique.cpp", 808)));
     Object_1406946D0_1 tLocal3;
     *(Object_1406946D0*)(&tLocal3) = *(Object_1406946D0*)sub_000000014039B4A0((Object_1406946D0*)(&tLocal3.n10), pArg1);
     unsigned char nLocal4 = tLocal3.n00;
-    int nLocal5 = (short)pLocal2->a90[(unsigned int)nLocal4];
+    int nLocal5 = (short)((unsigned short*)pLocal2->aip1)[(unsigned int)nLocal4];
     if (!UnitGetMode((UNIT const*)pArg1) && sub_00000001409FB8D0(pArg1, 4))
     {
         int nLocal6 = sub_000000014036B240();

@@ -10,7 +10,6 @@
 #include "D2Game/PlayerPrivate.h"
 
 
-struct D2DifficultyLevelsTxt;
 struct D2DynamicPathStrc;
 struct D2GameCreateInfoStrc;
 struct D2HoverTextStrc;
@@ -20,7 +19,6 @@ struct Game;
 struct Object_1409F7650_1;
 struct Object_140A70680;
 struct Object_140BE1720;
-struct Object_140BE18C0_1;
 struct Object_140BE18C0_2;
 struct Object_140BE2220;
 struct Object_140BE2E20;
@@ -30,7 +28,6 @@ struct Object_140BE3220_1;
 struct Object_140BE34F0;
 struct Object_140BE34F0_1;
 struct Object_140BE37B0;
-struct Object_140BE37B0_1;
 struct Object_140BE37B0_inE2760;
 struct Object_140BE3920;
 struct Object_140BE3B10;
@@ -43,11 +40,6 @@ struct sub_0000000140A6AC50_Record;
 
 enum class Byte : unsigned char {};
 
-struct D2DifficultyLevelsTxt
-{
-    char _unk0x00[0x8];
-    unsigned int nDeathExpPenalty;          // 0x08
-};
 struct D2GameCreateInfoStrc
 {
     unsigned char nDifficulty = 0;          // 0x00
@@ -61,7 +53,7 @@ struct Frame_140BE18C0_1
     int nLocal5;
     unsigned char nLocal1;
     int nLocal2;
-    Object_140BE18C0_1* pLocal4;
+    D2CharStatsTxt* pLocal4;
     void* pLocal6;
 };
 struct Game
@@ -81,11 +73,6 @@ struct Object_140BE1720
 struct Object_140BE18C0_2
 {
     long long _unk0x00[1];
-};
-struct Object_140BE18C0_1
-{
-    char _unk0x00[0x60];
-    Object_140BE18C0_2 a60[1];
 };
 struct Object_140BE2220
 {
@@ -135,11 +122,6 @@ struct Object_140BE37B0
     int n11;                                // 0x11
 };
 #pragma pack(pop)
-struct Object_140BE37B0_1
-{
-    char _unk0x00[0x46];
-    short n46;                              // 0x46
-};
 #pragma pack(push, 1)
 struct Object_140BE37B0_inE2760
 {
@@ -207,7 +189,7 @@ bool sub_0000000140BE1470(void* pArg1, void* pArg2)
     int nLocal1 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 0x4CC);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     D2ItemsTxt* pLocal3 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal2, nLocal1);
-    if (pLocal3 && pLocal3->n13A)
+    if (pLocal3 && pLocal3->quest)
     {
         return false;
     }
@@ -296,7 +278,7 @@ void PLAYER_CreateStartItemsFromCharStatsTxt(void* pArg1, D2GameStrc* pArg2, uns
     tFrame1.nLocal1 = nArg3;
     tFrame1.nLocal2 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 300);
     tFrame1.nLocal3 = pArg2->gameVersion;
-    tFrame1.pLocal4 = (Object_140BE18C0_1*)((void*)sub_000000014038E4C0(tFrame1.nLocal3, tFrame1.nLocal2));
+    tFrame1.pLocal4 = (D2CharStatsTxt*)((void*)sub_000000014038E4C0(tFrame1.nLocal3, tFrame1.nLocal2));
     if (!tFrame1.pLocal4)
     {
         return;
@@ -304,7 +286,7 @@ void PLAYER_CreateStartItemsFromCharStatsTxt(void* pArg1, D2GameStrc* pArg2, uns
     tFrame1.nLocal5 = 0;
     for (; tFrame1.nLocal5 < 10; ++tFrame1.nLocal5)
     {
-        tFrame1.pLocal6 = &tFrame1.pLocal4->a60[tFrame1.nLocal5];
+        tFrame1.pLocal6 = &((Object_140BE18C0_2*)&tFrame1.pLocal4->item1)[tFrame1.nLocal5];
         sub_0000000140BE2E20((Object_140BE2E20_1*)pArg2, pArg1, tFrame1.pLocal4, tFrame1.nLocal5, (Object_140BE2E20*)tFrame1.pLocal6);
     }
 }
@@ -887,11 +869,11 @@ static void sub_0000000140BE37B0(UNIT* pArg1, Object_140BE37B0* pArg2)
     void* pLocal3;
     int nLocal4;
     pArg2->n0D = sub_000000014065C780(sub_0000000140A5F7A0(&nLocal4, SinceEpoch(pLocal2, &pLocal3)));
-    Object_140BE37B0_1* pLocal5 = (Object_140BE37B0_1*)ITEMS_GetRunesTxtRecordFromItem(pArg1);
+    D2RunesTxt* pLocal5 = (D2RunesTxt*)ITEMS_GetRunesTxtRecordFromItem(pArg1);
     if (pLocal5)
     {
         pArg2->n0C = 2;
-        pArg2->n0A = pLocal5->n46;
+        pArg2->n0A = (*(short*)&pLocal5->wRuneId);
         pArg2->n06 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 436);
         pArg2->n11 = 0;
         return;
@@ -1033,7 +1015,7 @@ static void PLAYER_ApplyDeathExperienceLoss(D2GameStrc* ptGame, UNIT* hPlayer)
         unsigned int nNextThreshold = ((unsigned int(*)(unsigned char, int, int))DATATBLS_GetLevelThreshold)(ptGame->gameVersion, nClass, nLevel);
         unsigned int nLevelExp = nNextThreshold - nThreshold;
         unsigned int nExp = StatsGetCurrentStat(hPlayer, 13, 0);
-        int nLoss = nLevelExp * ptDifficulty->nDeathExpPenalty / 100;
+        int nLoss = nLevelExp * ptDifficulty->DeathExpPenalty / 100;
         if (nLoss)
         {
             nExp -= nLoss;

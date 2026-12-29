@@ -16,8 +16,6 @@
 struct Array_140E7EF00;
 struct D2DynamicPathStrc;
 struct D2RareAffixTable;
-struct D2SetItemsTxt;
-struct D2SkillsTxt_in7A240;
 struct D2StatListExStrc;
 struct D2WeightedRowStrc;
 struct Element_140E7EF00;
@@ -86,34 +84,9 @@ struct D2RareAffixTable
     Object_140B1B990* p18;                  // 0x18
     Object_140B1B990* p20;                  // 0x20
 };
-struct D2SetItemsTxt
-{
-    char _unk0x00[0x22];
-    unsigned short nVersion;                // 0x22
-    int _unk0x24;
-    int dwItemCode;                         // 0x28
-    unsigned char anFlags[4];               // 0x2C
-    short nSetId;                           // 0x30
-    char _unk0x32[0x2];
-    short nLevel;                           // 0x34
-    int nRarity;                            // 0x38
-    char _unk0x3C[0x4E];
-    unsigned short nSeasonFirst;            // 0x8A
-    unsigned short nSeasonLast;             // 0x8C
-    int nCondition;                         // 0x90
-    char _unk0x94[0x138];
-};
 struct Object_140E7A240_5
 {
     char _unk0x00[0x6];
-};
-struct D2SkillsTxt_in7A240
-{
-    short n00;                          // 0x00
-    char _unk0x02[0x36];
-    Object_140E7A240_5 a38[1];          // 0x38
-    char _unk0x3E[0x1D6];
-    short n214;                         // 0x214
 };
 struct D2WeightedRowStrc
 {
@@ -496,13 +469,13 @@ int ITEMS_FindBookRecordIndex(UNIT* pArg1, int nArg2)
         Object_140E795C0_1* pLocal7 = &pLocal5[nLocal6];
         if (nArg2 != 0)
         {
-            if (pLocal3->n80 == pLocal7->n18)
+            if (pLocal3->code == pLocal7->n18)
             {
                 nLocal4 = nLocal6;
                 break;
             }
         }
-        else if (pLocal3->n80 == pLocal7->n1C)
+        else if (pLocal3->code == pLocal7->n1C)
         {
             nLocal4 = nLocal6;
             break;
@@ -873,7 +846,7 @@ static void ITEMS_AssignModernStaffMods(D2GameStrc* pArg1, void* pArg2, int nArg
             int nLocal10 = nArg4;
             for (; nLocal10 < nArg4 + nArg5; ++nLocal10)
             {
-                D2SkillsTxt_in7A240* pLocal11 = (D2SkillsTxt_in7A240*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal10);
+                D2SkillsTxt* pLocal11 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal10);
                 if (!pLocal11)
                 {
                     sub_0000000140E7EEE0(&tLocal9);
@@ -885,13 +858,13 @@ static void ITEMS_AssignModernStaffMods(D2GameStrc* pArg1, void* pArg2, int nArg
                 int nLocal15 = 18;
                 int nLocal16 = 24;
                 int nLocal17 = 30;
-                switch ((int)pLocal11->n214)
+                switch ((int)pLocal11->reqlevel)
                 {
                 case 1:
                 {
                     void* pLocal18 = sub_0000000140E7EF60((Object_140E7EF60*)(&tLocal9));
                     void* pLocal19 = &((Array_140E7EF00*)pLocal18)->operator[](0);
-                    int nLocal20 = pLocal11->n00;
+                    int nLocal20 = pLocal11->skill;
                     sub_0000000140398420(pLocal19, &nLocal20);
                     break;
                 }
@@ -899,7 +872,7 @@ static void ITEMS_AssignModernStaffMods(D2GameStrc* pArg1, void* pArg2, int nArg
                 {
                     void* pLocal21 = sub_0000000140E7EF60((Object_140E7EF60*)(&tLocal9));
                     void* pLocal22 = &((Array_140E7EF00*)pLocal21)->operator[](1);
-                    int nLocal23 = pLocal11->n00;
+                    int nLocal23 = pLocal11->skill;
                     sub_0000000140398420(pLocal22, &nLocal23);
                     break;
                 }
@@ -907,7 +880,7 @@ static void ITEMS_AssignModernStaffMods(D2GameStrc* pArg1, void* pArg2, int nArg
                 {
                     void* pLocal24 = sub_0000000140E7EF60((Object_140E7EF60*)(&tLocal9));
                     void* pLocal25 = &((Array_140E7EF00*)pLocal24)->operator[](2);
-                    int nLocal26 = pLocal11->n00;
+                    int nLocal26 = pLocal11->skill;
                     sub_0000000140398420(pLocal25, &nLocal26);
                     break;
                 }
@@ -915,7 +888,7 @@ static void ITEMS_AssignModernStaffMods(D2GameStrc* pArg1, void* pArg2, int nArg
                 {
                     void* pLocal27 = sub_0000000140E7EF60((Object_140E7EF60*)(&tLocal9));
                     void* pLocal28 = &((Array_140E7EF00*)pLocal27)->operator[](3);
-                    int nLocal29 = pLocal11->n00;
+                    int nLocal29 = pLocal11->skill;
                     sub_0000000140398420(pLocal28, &nLocal29);
                     break;
                 }
@@ -923,7 +896,7 @@ static void ITEMS_AssignModernStaffMods(D2GameStrc* pArg1, void* pArg2, int nArg
                 {
                     void* pLocal30 = sub_0000000140E7EF60((Object_140E7EF60*)(&tLocal9));
                     void* pLocal31 = &((Array_140E7EF00*)pLocal30)->operator[](4);
-                    int nLocal32 = pLocal11->n00;
+                    int nLocal32 = pLocal11->skill;
                     sub_0000000140398420(pLocal31, &nLocal32);
                     break;
                 }
@@ -931,7 +904,7 @@ static void ITEMS_AssignModernStaffMods(D2GameStrc* pArg1, void* pArg2, int nArg
                 {
                     void* pLocal33 = sub_0000000140E7EF60((Object_140E7EF60*)(&tLocal9));
                     void* pLocal34 = &((Array_140E7EF00*)pLocal33)->operator[](5);
-                    int nLocal35 = pLocal11->n00;
+                    int nLocal35 = pLocal11->skill;
                     sub_0000000140398420(pLocal34, &nLocal35);
                 }
                 }
@@ -966,8 +939,8 @@ static void ITEMS_AssignModernStaffMods(D2GameStrc* pArg1, void* pArg2, int nArg
             {
                 nLocal6 = nArg4 + sub_0000000140A3ED60((D2SeedStrc*)(ITEMS_GetItemSeed((UNIT*)pArg2)), 5) + (nLocal7 - 1) * 5;
             }
-            D2SkillsTxt_in7A240* pLocal45 = (D2SkillsTxt_in7A240*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal6);
-            if (pLocal45 && (short)((unsigned short*)(&pLocal45->a38[0]))[0] > 0 && !ITEMSIsA((UNIT*)pArg2, (short)((unsigned short*)(&pLocal45->a38[0]))[0]))
+            D2SkillsTxt* pLocal45 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal6);
+            if (pLocal45 && (short)((unsigned short*)(&((Object_140E7A240_5*)pLocal45->itypea)[0]))[0] > 0 && !ITEMSIsA((UNIT*)pArg2, (short)((unsigned short*)(&((Object_140E7A240_5*)pLocal45->itypea)[0]))[0]))
             {
                 --nLocal36;
                 continue;
@@ -1184,7 +1157,7 @@ static unsigned short ITEMS_RollMagicAffixesNew(UNIT* pArg1, int nArg2, int nArg
         if (!ptStats)
             return 0;
         nLocal14 = nLocal14 > nLocal11 ? nLocal14 : nLocal11;
-        nLocal12 = ptStats->n150;
+        nLocal12 = ptStats->magicLvl;
         if (nLocal12 != 0)
             nLocal14 += nLocal12;
         else
@@ -1595,7 +1568,7 @@ static int ITEMS_RollSetItemRecord(D2GameStrc* ptGame, UNIT* hItem, D2ItemCreate
     if (!ptItemsTxt)
         return 0;
     unsigned short nFormat = ItemGetVersion(hItem);
-    int n80 = ptItemsTxt->n80;
+    int n80 = ptItemsTxt->code;
     int nItemLevel = ItemGetItemLevel(hItem);
     char* ptTables = ((char*)DataTablesGetInstance(ptGame->gameVersion));
     D2SetItemsTxt* ptSetItems = sub_00000001409995C0(ptTables + 0x13A8);
@@ -1603,30 +1576,30 @@ static int ITEMS_RollSetItemRecord(D2GameStrc* ptGame, UNIT* hItem, D2ItemCreate
     for (unsigned long long i = 0; i < sub_0000000140411070(ptTables + 0x13A8); ++i)
     {
         D2SetItemsTxt* ptSetItem = &ptSetItems[i];
-        if (n80 != ptSetItem->dwItemCode)
+        if (n80 != ptSetItem->item)
             continue;
         if (ptSetItem->nVersion >= 100 && nFormat < 100)
             continue;
-        if (!sub_0000000140A45150(ptSetItem->anFlags))
+        if (!sub_0000000140A45150(ptSetItem->flags))
             continue;
-        if (!sub_0000000140B995C0(ptGame, (short)(ptSetItem->nSeasonFirst), (short)(ptSetItem->nSeasonLast)))
+        if (!sub_0000000140B995C0(ptGame, (short)(ptSetItem->firstLadderSeason), (short)(ptSetItem->lastLadderSeason)))
             continue;
-        if (ptSetItem->nLevel > nItemLevel)
+        if (ptSetItem->lvl > nItemLevel)
             continue;
-        if (ptSetItem->nSetId == 29 && !(ptCreate->dwFlags & 1))
+        if (ptSetItem->set == 29 && !(ptCreate->dwFlags & 1))
             continue;
         if (ptCreate->nFileIndex > 0 && ptCreate->nFileIndex - 1 == i)
         {
             nForced = sub_0000000140382210(i);
             break;
         }
-        if (!(ptSetItem->anFlags[0] & gdwBitMasks[0]))
+        if (!(ptSetItem->flags[0] & gdwBitMasks[0]))
             continue;
-        if (ptSetItem->nCondition != -1 && !sub_0000000140AE78B0(ptGame->gameVersion, ptCreate->hSpawner, (unsigned int)(ptSetItem->nCondition)))
+        if (ptSetItem->DropConditionCalc != -1 && !sub_0000000140AE78B0(ptGame->gameVersion, ptCreate->hSpawner, (unsigned int)(ptSetItem->DropConditionCalc)))
             continue;
         atRows[nRows].nRow = sub_0000000140382210(i);
-        atRows[nRows].nWeight = ptSetItem->nRarity;
-        if (!ptSetItem->nRarity)
+        atRows[nRows].nWeight = ptSetItem->rarity;
+        if (!ptSetItem->rarity)
             atRows[nRows].nWeight = 1;
         nTotal += atRows[nRows].nWeight;
         ++nRows;
@@ -1702,7 +1675,7 @@ static int sub_0000000140E7CBE0(D2GameStrc* pArg1, UNIT* pArg2, void** pArg3)
         for (int nLocal19 = 0; nLocal19 < pLocal18->n0C; ++nLocal19)
         {
             Object_140E7CBE0_2* pLocal20 = pLocal18->ap130[nLocal19];
-            if (ptItemStats->n80 != pLocal20->n28)
+            if (ptItemStats->code != pLocal20->n28)
                 continue;
             if (!sub_0000000140A45150(pLocal20->an2C))
                 continue;
@@ -1740,7 +1713,7 @@ static int ITEMS_RollSuperiorItemRecord(UNIT* pArg1, void* pArg2)
     Object_140E7D090_1 tLocal4;
     memset(&tLocal4, 0, 10);
     long long nLocal5 = (long long)sub_00000001409A1B30(&pLocal2->n00);
-    if (ITEMS_CheckIfThrowable(pArg1) || pLocal3->n122)
+    if (ITEMS_CheckIfThrowable(pArg1) || pLocal3->nodurability)
         nLocal5 = 4;
     while (true)
     {
@@ -1805,7 +1778,7 @@ int ITEMS_ApplyLegacyLowQuality(void* pArg1, void* pArg2)
         pLocal4 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal2, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemsMagic.cpp", 0x626));
         if (pLocal4)
         {
-            unsigned int nLocal8 = pLocal4->n121 / 3;
+            unsigned int nLocal8 = pLocal4->durability / 3;
             if (nLocal8 <= 0)
             {
                 nLocal8 = 1;
@@ -1880,7 +1853,7 @@ int ITEMS_ApplyLowQuality(void* pArg1, void* pArg2)
         D2ItemsTxt* pLocal8 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal2, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemsMagic.cpp", 0x667));
         if (pLocal8)
         {
-            unsigned int nLocal9 = SKILLITEM_PercentWithMinimum(pLocal8->n121, 33, 1);
+            unsigned int nLocal9 = SKILLITEM_PercentWithMinimum(pLocal8->durability, 33, 1);
             unsigned int nLocal11 = sub_0000000140A20210(UNITS_GetSeed((UNIT*)pArg1), (nLocal9 >> 1)) + (nLocal9 >> 1);
             if (nLocal11 <= 0)
             {

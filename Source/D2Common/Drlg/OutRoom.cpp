@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "D2HaltAssert.h"
 #include "D2Common/DrlgPrivate.h"
+#include "D2R/TableRows.h"
 
 
 struct Allocator;
@@ -17,14 +18,12 @@ struct Object_140B75830;
 struct Object_140B7F480_1;
 struct Object_140B7F480_2;
 struct Object_140B7F480_3;
-struct Object_140B7F480_5;
 struct Object_140B7F480_6;
 struct Object_140B7F950;
 struct Object_140B7F950_1;
 struct Object_140B7F950_2;
 struct Object_140B7FC90;
 struct Object_140B7FCC0_2;
-struct Object_140B7FCC0_3;
 struct Object_140B80270;
 struct Object_140B81950;
 struct Object_140B82960;
@@ -67,12 +66,6 @@ struct Object_140B7F480_3
     int n60;                            // 0x60
     int n64;                            // 0x64
     void* _unk0x68[1];
-};
-struct Object_140B7F480_5
-{
-    char _unk0x00[0x40];
-    int n40;                            // 0x40
-    int n44;                            // 0x44
 };
 struct Object_140B7F480_6
 {
@@ -121,20 +114,12 @@ struct Object_140B7FCC0_2
     int nC8;                                // 0xC8
     int nCC;                                // 0xCC
 };
-struct Object_140B7FCC0_3
-{
-    char _unk0x00[0x38];
-    int n38;                                // 0x38
-    int n3C;                                // 0x3C
-};
 struct Object_140B80270
 {
     virtual void Slot0();
     virtual void* Slot1(int, int);
 };
 struct Owner{Container a,b,c,d;char tail[8];};
-
-
 
 
 static void sub_0000000140B7FE90(Owner* owner);
@@ -169,7 +154,7 @@ void sub_0000000140B7F480(unsigned char nArg1, DRLG_ROOM* pArg2)
     unsigned char nLocal3 = DrlgGetActNum(nArg1, nLocal2);
     Object_140B7F480_6* pLocal4 = (Object_140B7F480_6*)pArg2->p48;
     Object_140B7F480_2* pLocal5 = (Object_140B7F480_2*)pLocal4;
-    Object_140B7F480_5* pLocal6 = (Object_140B7F480_5*)DATATBLS_GetLevelDefRecord(nArg1, nLocal2);
+    D2LevelDefTxt* pLocal6 = (D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nArg1, nLocal2);
     int nLocal7 = pArg2->tCoords.nSizeTileX + 1;
     int nLocal8 = pArg2->tCoords.nSizeTileY + 1;
     int nLocal9 = 0;
@@ -204,14 +189,14 @@ void sub_0000000140B7F480(unsigned char nArg1, DRLG_ROOM* pArg2)
     tLocal14.n58 = 1;
     if (nLocal11)
     {
-        tLocal14.n5C = pLocal6->n40;
+        tLocal14.n5C = pLocal6->SubWaypoint;
         tLocal14.n60 = 0;
         tLocal14.n64 = nLocal11;
         sub_0000000140B75830(nArg1, (Object_140B75830*)(&tLocal14));
     }
     if (nLocal12)
     {
-        tLocal14.n5C = pLocal6->n44;
+        tLocal14.n5C = pLocal6->SubShrine;
         tLocal14.n60 = 0;
         tLocal14.n64 = nLocal12;
         sub_0000000140B75830(nArg1, (Object_140B75830*)(&tLocal14));
@@ -334,10 +319,10 @@ void* sub_0000000140B7FCC0(unsigned char nArg1, DRLG_LEVEL* pArg2, int nArg3, in
     D2_HALT_ASSERT(ptOutdoor);
     ptOutdoor->nA8 = ((int(*)(void*))sub_00000001403D26B0)(pArg8);
     ptOutdoor->pB0 = pArg9;
-    Object_140B7FCC0_3* pLocal3 = (Object_140B7FCC0_3*)DATATBLS_GetLevelDefRecord(nArg1, pArg2->eLevelId);
-    ptOutdoor->nC4 = pLocal3->n38;
-    ptOutdoor->nC8 = pLocal3->n3C;
-    ptOutdoor->nCC = sub_0000000140B75910(nArg1, pLocal1, pLocal3->n38, pLocal3->n3C);
+    D2LevelDefTxt* pLocal3 = (D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nArg1, pArg2->eLevelId);
+    ptOutdoor->nC4 = pLocal3->SubType;
+    ptOutdoor->nC8 = pLocal3->SubTheme;
+    ptOutdoor->nCC = sub_0000000140B75910(nArg1, pLocal1, pLocal3->SubType, pLocal3->SubTheme);
     void* pLocal4 = sub_0000000140B4B770(sub_0000000140A2E750());
     DRLG_ROOM* pLocal5 = pLocal1;
     sub_0000000140B4B610(pLocal4, &pLocal5);

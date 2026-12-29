@@ -10,6 +10,7 @@
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2Client/Types.h"
+#include "D2R/TableRows.h"
 
 
 struct Interface_143F76A00;
@@ -139,7 +140,7 @@ void sub_0000000143F76A00(LevelNamePanel* pThis)
                 else
                 {
                     unsigned char nLocal9 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-                    void* pLocal10 = &((Object_140371BB0*)DATATBLS_GetLevelsTxtRecord(nLocal9, nLocal1))->n14D;
+                    void* pLocal10 = &((D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(nLocal9, nLocal1))->LevelEntry;
                     void* pLocal11 = pThis->m_textWidget;
                     D2StringViewStrc tLocal12;
                     sub_0000000140384160((Object_140384160*)((blz::string_view*)(&tLocal12)), StrGetStringByKey(blz::string_view((const char*)pLocal10)));

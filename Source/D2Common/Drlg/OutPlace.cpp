@@ -9,6 +9,7 @@
 #include "D2Common/CmnRand.h"
 #include "bc/assert.h"
 #include "D2Common/DrlgPrivate.h"
+#include "D2R/TableRows.h"
 
 #define LEVEL_VIS_MAX 8
 #define MAX_POINT_LIST 256
@@ -20,7 +21,6 @@ struct D2DrlgOutdoorStrc;
 struct D2DrlgPresetStrc;
 struct D2DrlgWarpStrc;
 struct D2LevelCoordsStrc;
-struct D2LevelDefTxt;
 struct D2OutdoorLinkDataStrc;
 struct D2OutdoorPosChart;
 struct Layout_1402AF080;
@@ -48,7 +48,6 @@ struct Object_140B673D0;
 struct Object_140B673D0_1;
 struct Object_140B67880;
 struct Object_140B67880_1;
-struct Object_140B67880_2;
 struct Object_140B67880_3;
 struct Object_140B67990;
 struct Object_140B67990_1;
@@ -102,7 +101,6 @@ struct Object_140B69E40_1;
 struct Object_140B69F70;
 struct Object_140B69F70_1;
 struct Object_140B69FD0_10;
-struct Object_140B69FD0_1;
 struct Object_140B69FD0_3;
 struct Object_140B69FD0_4;
 struct Object_140B69FD0_5;
@@ -110,8 +108,6 @@ struct Object_140B69FD0_6;
 struct Object_140B69FD0_7;
 struct Object_140B69FD0_8;
 struct Object_140B69FD0_9;
-struct Object_140B6C640_1;
-struct Object_140B6C800_1;
 struct Object_140B80A30;
 struct Unit_1402AF680;
 
@@ -142,12 +138,6 @@ struct D2LevelCoordsStrc
     int nY;                                 // 0x04
     int nWidth;                             // 0x08
     int nHeight;                            // 0x0C
-};
-struct D2LevelDefTxt
-{
-    char ab00[12];                          // 0x00
-    int anWidth[3];                         // 0x0C
-    int anHeight[3];                        // 0x18
 };
 struct D2OutdoorLinkDataStrc
 {
@@ -319,12 +309,6 @@ struct Object_140B67880_1
 {
     char _unk0x00[0xC];
     int n0C;                            // 0x0C
-};
-struct Object_140B67880_2
-{
-    char _unk0x00[0x24];
-    int n24;                            // 0x24
-    int n28;                            // 0x28
 };
 struct Object_140B67990_3
 {
@@ -642,12 +626,6 @@ struct Object_140B69F70_1
     int n00;                                // 0x00
     int n04;                                // 0x04
 };
-struct Object_140B69FD0_1
-{
-    char _unk0x00[0xC];
-    int a0C[3];
-    int a18[1];
-};
 struct Object_140B69FD0_10
 {
     void* _unk0x00[10];
@@ -696,22 +674,6 @@ struct Object_140B69FD0_9
 {
     long long _unk0x00[2];
 };
-struct Object_140B6C640_1
-{
-    char _unk0x00[0xC];
-    int a0C[3];
-    int a18[1];
-};
-struct Object_140B6C800_1
-{
-    char _unk0x00[0xC];
-    int an0C[1];                            // 0x0C
-    char _unk0x10[0x8];
-    int an18[1];                            // 0x18
-    char _unk0x1C[0x8];
-    int n24;                                // 0x24
-    int n28;                                // 0x28
-};
 
 extern char g_0000000145CFCAB8[];   // 0x0000000145CFCAB8
 extern char g_0000000145CFB240[];   // 0x0000000145CFB240
@@ -732,7 +694,6 @@ extern char g_0000000145CFBBB0[];   // 0x0000000145CFBBB0
 extern D2DrlgLinkStrc gAct5UbersDrlgLink[];   // 0x0000000145CFB8D0
 extern D2DrlgLinkStrc gAct5OutdoorDrlgLink[];   // 0x0000000145CFBD20
 extern D2DrlgLinkStrc gAct5TundraDrlgLink[];   // 0x0000000145CFBE90
-
 
 
 static void DRLGOUTPLACE_Place(Object_140B67030_1* pArg1, Object_140B67030* pArg2, int nArg3, int nArg4);
@@ -1205,11 +1166,11 @@ int DRLGOUTPLACE_PlaceAtLevelDefOffset(unsigned char nArg1, Object_140B67880* pA
     {
         pArg2->a108[pArg2->n1F8] = pArg2->a144[pArg2->n1F8];
     }
-    Object_140B67880_2* ptLevelDef = (Object_140B67880_2*)DATATBLS_GetLevelDefRecord(nArg1, pArg2->n1FC);
+    D2LevelDefTxt* ptLevelDef = (D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nArg1, pArg2->n1FC);
 #line 1017 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"
     D2_HALT_ASSERT(ptLevelDef);
-    ((Object_140B67880_1*)pArg2)[pArg2->n1F8].n0C = ptLevelDef->n24;
-    pArg2->a10[pArg2->n1F8].n00 = ptLevelDef->n28;
+    ((Object_140B67880_1*)pArg2)[pArg2->n1F8].n0C = ptLevelDef->OffsetX;
+    pArg2->a10[pArg2->n1F8].n00 = ptLevelDef->OffsetY;
     return 1;
 }
 
@@ -1558,8 +1519,8 @@ static void DRLGOUTPLACE_InitLevelLinks(unsigned char nVersion, DRLG* ptDrlg, co
     {
         int nLevel = cptPosChart->nLevel;
         D2LevelDefTxt* ptLevelDef = DATATBLS_GetLevelDefRecord(nVersion, nLevel);
-        tData.atCoords[nIndex].nWidth = ptLevelDef->anWidth[ptDrlg->n850];
-        tData.atCoords[nIndex].nHeight = ptLevelDef->anHeight[ptDrlg->n850];
+        tData.atCoords[nIndex].nWidth = ptLevelDef->SizeX[ptDrlg->n850];
+        tData.atCoords[nIndex].nHeight = ptLevelDef->SizeY[ptDrlg->n850];
         ++nIndex;
     }
     for (nIndex = 0, cptPosChart = &cptOutdoorPosChart[nIndex]; cptPosChart->nLevel; cptPosChart = &cptOutdoorPosChart[nIndex])
@@ -1762,13 +1723,13 @@ static int sub_0000000140B69F70(Object_140B69F70* pArg1, Object_140B69F70_1* pAr
 // 0x0000000140B69FD0
 static void* DRLG_GenerateJungles(unsigned char nArg1, DRLG_LEVEL* pArg2)
 {
-    Object_140B69FD0_1* pLocal1 = (Object_140B69FD0_1*)DATATBLS_GetLevelDefRecord(nArg1, 76);
+    D2LevelDefTxt* pLocal1 = (D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nArg1, 76);
     int nLocal2 = 32;
     int nLocal3 = 3;
     int nLocal4 = 1;
     DRLG* pLocal5 = (DRLG*)(*(void **)&pArg2->ptDrlg);
-    int nLocal6 = pLocal1->a0C[(unsigned int)pLocal5->n850];
-    int nLocal7 = pLocal1->a18[(unsigned int)pLocal5->n850];
+    int nLocal6 = pLocal1->SizeX[(unsigned int)pLocal5->n850];
+    int nLocal7 = pLocal1->SizeY[(unsigned int)pLocal5->n850];
     int nLocal8 = nLocal6 / 32;
     int nLocal9 = nLocal7 / 32;
     int nLocal10 = pArg2->tCoords.nBackCornerTileX;
@@ -2333,9 +2294,9 @@ static void* DRLGOUTPLACE_PlaceKurastLevels(unsigned char nArg1, DRLG_LEVEL* pAr
     for (; nLocal6 < 5; ++nLocal6)
     {
         int nLocal7 = nLocal6 + 79;
-        Object_140B6C640_1* pLocal8 = (Object_140B6C640_1*)DATATBLS_GetLevelDefRecord(nArg1, nLocal7);
-        int nLocal9 = pLocal8->a0C[pLocal2->n850];
-        int nLocal10 = pLocal8->a18[pLocal2->n850];
+        D2LevelDefTxt* pLocal8 = (D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nArg1, nLocal7);
+        int nLocal9 = pLocal8->SizeX[pLocal2->n850];
+        int nLocal10 = pLocal8->SizeY[pLocal2->n850];
 #line 2785 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"
         D2_HALT_ASSERT_TEXT(!((nLocal3 - nLocal9) % 16), "(nBaseX - nSizeX) % 16 == 0");
         nLocal4 = nLocal3 - nLocal9 / 2;
@@ -2353,15 +2314,15 @@ static void* DRLGOUTPLACE_PlaceKurastLevels(unsigned char nArg1, DRLG_LEVEL* pAr
 static void DRLGOUTPLACE_CreateAct3LevelConnections(unsigned char nArg1, DRLG* pArg2)
 {
     DRLG_LEVEL* ptDrlgLevel = (DRLG_LEVEL*)DRLG_GetLevel(nArg1, pArg2, 75);
-    Object_140B6C800_1* ptLevelDef = (Object_140B6C800_1*)DATATBLS_GetLevelDefRecord(nArg1, 75);
+    D2LevelDefTxt* ptLevelDef = (D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nArg1, 75);
 #line 2810 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"
     D2_HALT_ASSERT(ptDrlgLevel);
 #line 2811 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"
     D2_HALT_ASSERT(ptLevelDef);
-    ptDrlgLevel->tCoords.nBackCornerTileX = ptLevelDef->n24;
-    ptDrlgLevel->tCoords.nBackCornerTileY = ptLevelDef->n28;
-    ptDrlgLevel->tCoords.nSizeTileX = ptLevelDef->an0C[(unsigned long long)(unsigned int)pArg2->n850];
-    ptDrlgLevel->tCoords.nSizeTileY = ptLevelDef->an18[(unsigned long long)(unsigned int)pArg2->n850];
+    ptDrlgLevel->tCoords.nBackCornerTileX = ptLevelDef->OffsetX;
+    ptDrlgLevel->tCoords.nBackCornerTileY = ptLevelDef->OffsetY;
+    ptDrlgLevel->tCoords.nSizeTileX = ptLevelDef->SizeX[(unsigned long long)(unsigned int)pArg2->n850];
+    ptDrlgLevel->tCoords.nSizeTileY = ptLevelDef->SizeY[(unsigned long long)(unsigned int)pArg2->n850];
     ptDrlgLevel = (DRLG_LEVEL*)DRLG_GenerateJungles(nArg1, ptDrlgLevel);
     ptDrlgLevel = (DRLG_LEVEL*)DRLGOUTPLACE_PlaceKurastLevels(nArg1, ptDrlgLevel);
     DRLGOUTPLACE_SetOverlapWarps(nArg1, pArg2, 75, 83);

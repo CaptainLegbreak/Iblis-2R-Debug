@@ -5,11 +5,11 @@
 #include "D2R/Game.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/CorePrivate.h"
+#include "D2R/TableRows.h"
 
 
 struct Object_140B91C50;
 struct Object_140B91C50_1;
-struct Object_140B91C50_3;
 struct Object_140B92200;
 struct Object_140CAB2E0;
 
@@ -38,11 +38,6 @@ struct Object_140B91C50_1
     int n18;                            // 0x18
     int _unk0x1C;
 };
-struct Object_140B91C50_3
-{
-    char _unk0x00[0x58];
-    char n58;                           // 0x58
-};
 struct Object_140B92200
 {
     char _unk0x00[0x1C4];
@@ -50,9 +45,6 @@ struct Object_140B92200
 };
 
 extern void* g_0000000149E92DE0;   // 0x0000000149E92DE0
-
-
-
 
 
 // 0x0000000140B91C50
@@ -87,7 +79,7 @@ void sub_0000000140B91C50(void* pArg1, int nArg2)
                 sub_0000000140B90C40(pLocal2, (void*)"Error: Invalid monster id", 1);
                 return;
             }
-            Object_140B91C50_3* pLocal5 = (Object_140B91C50_3*)((void*)DATATBLS_GetMonStatsTxtRecord(pLocal2->gameVersion, (short)(*(unsigned short*)((char*)&nLocal4 + 0))));
+            D2MonStatsTxt* pLocal5 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(pLocal2->gameVersion, (short)(*(unsigned short*)((char*)&nLocal4 + 0))));
             if (!pLocal5)
             {
                 sub_0000000140B90C40(pLocal2, (void*)"Error: Monster has no stats", 1);
@@ -109,9 +101,9 @@ void sub_0000000140B91C50(void* pArg1, int nArg2)
                 else
                 {
                     tLocal3.n18 = 1;
-                    if (pLocal5->n58 >= 0 && pLocal5->n58 < 16)
+                    if (pLocal5->spawnmode >= 0 && pLocal5->spawnmode < 16)
                     {
-                        tLocal3.n18 = pLocal5->n58;
+                        tLocal3.n18 = pLocal5->spawnmode;
                     }
                     g_0000000149E92DE0 = D2GAME_SpawnMonster(pLocal2, tLocal1.p00, tLocal3.n00, tLocal3.n04, (short)(*(unsigned short*)((char*)&nLocal4 + 0)), tLocal3.n18, -1, 128);
                 }

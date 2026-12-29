@@ -6,6 +6,7 @@
 #include "Fog/NarrowCast.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/UnitsPrivate.h"
+#include "D2R/TableRows.h"
 
 
 struct D2FieldStrc;
@@ -14,7 +15,6 @@ struct Object_140AE6180;
 struct Object_140AE6460;
 struct Object_140AE6900;
 struct Object_140AE69C0;
-struct Record_1400C5F30;
 struct Room;
 
 
@@ -63,15 +63,9 @@ struct Object_140AE69C0
     int n0C;                                // 0x0C
     char _unk0x10[0x10];
 };
-struct Record_1400C5F30
-{
-    char _unk0x00[0x24];
-    unsigned char an24[1];                  // 0x24
-};
 
 extern char g_0000000145CEDBF3[];   // 0x0000000145CEDBF3
 extern char g_0000000145CEDBF4[];   // 0x0000000145CEDBF4
-
 
 
 static int sub_0000000140AE6900(void* pArg1, int nArg2, int nArg3, int nArg4);
@@ -227,7 +221,7 @@ int UNITFINDS_TestUnit(UNIT* pArg1, Object_140AE6460* pArg2)
     int nLocal4 = nLocal2 - ptData->n24;
     if (nLocal3 * nLocal3 + nLocal4 * nLocal4 > ptData->n28 * ptData->n28)
         return 0;
-    Record_1400C5F30* ptMissile;
+    D2MissilesTxt* ptMissile;
     int nLocal5;
     unsigned int nLocal6;
     unsigned int nLocal7;
@@ -271,10 +265,10 @@ int UNITFINDS_TestUnit(UNIT* pArg1, Object_140AE6460* pArg2)
             return 0;
         nLocal5 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitFinds.cpp", 350);
         nLocal8 = UnitGetGameVersion((UNIT const*)pArg1);
-        ptMissile = ((Record_1400C5F30*)DataTables_GetMissileTxt(nLocal8, nLocal5));
+        ptMissile = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal8, nLocal5));
 #line 351 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitFinds.cpp"
         BC_ASSERT(ptMissile);
-        if (!ptMissile || ptMissile->an24[0] & gdwBitMasks[1])
+        if (!ptMissile || ptMissile->flags[0] & gdwBitMasks[1])
             return 0;
         break;
     case 4:

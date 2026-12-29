@@ -12,7 +12,6 @@
 
 
 struct D2DynamicPathStrc;
-struct Object_1408A7C80;
 struct Object_1408A9610;
 struct Object_1408AA060;
 struct Object_1408AABC0_1;
@@ -21,12 +20,6 @@ struct Object_1409E8EF0;
 struct Object_140AE6180;
 
 
-struct Object_1408A7C80
-{
-    char _unk0x00[0x140];
-    unsigned short a140[22];
-    int a16C[1];
-};
 struct Object_1408A9610
 {
     char _unk0x00[0x24];
@@ -120,24 +113,24 @@ int sub_00000001408A7A80(UNIT* pArg1, int nArg2, int nArg3)
 int sub_00000001408A7C80(void* pArg1, int nArg2, int nArg3)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_1408A7C80* pLocal2 = (Object_1408A7C80*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
+    D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
     if (!pLocal2)
     {
         return 0;
     }
-    int nLocal3 = (short)pLocal2->a140[0];
+    int nLocal3 = (short)((unsigned short*)&pLocal2->cltmissilea)[0];
 #line 80 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsEMon.cpp"
     BC_ASSERT_TEXT(nLocal3 >= 0 && nLocal3 < DataTablesGetNumMissileStats(nLocal1), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver)");
     if (nLocal3 < 0 || nLocal3 >= DataTablesGetNumMissileStats(nLocal1))
     {
         return 0;
     }
-    Object_14061DA60* pLocal4 = (Object_14061DA60*)((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal1, nLocal3));
+    D2MissilesTxt* pLocal4 = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal1, nLocal3));
     if (!pLocal4)
     {
         return 0;
     }
-    int nLocal5 = (short)pLocal2->a140[1];
+    int nLocal5 = (short)((unsigned short*)&pLocal2->cltmissilea)[1];
     if (nLocal5 < 0 || nLocal5 >= DataTablesGetNumMissileStats(nLocal1))
     {
         nLocal5 = -1;
@@ -172,9 +165,9 @@ int sub_00000001408A7C80(void* pArg1, int nArg2, int nArg3)
     tLocal12.n40 = nArg3;
     tLocal12.n2C = nLocal10;
     tLocal12.n30 = nLocal11;
-    int nLocal13 = GFXUTIL_GetMotionAZ((UNIT*)pArg1) + sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->a16C[0], nArg2, nArg3);
-    int nLocal14 = pLocal4->a5C[1] + sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->a16C[1], nArg2, nArg3);
-    int nLocal15 = pLocal4->n1A0 << 8;
+    int nLocal13 = GFXUTIL_GetMotionAZ((UNIT*)pArg1) + sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->cltcalc[0], nArg2, nArg3);
+    int nLocal14 = pLocal4->Param[1] + sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->cltcalc[1], nArg2, nArg3);
+    int nLocal15 = pLocal4->AnimLen << 8;
     int nLocal16 = -nLocal13 << 1;
     if (nLocal14)
     {
@@ -189,7 +182,7 @@ int sub_00000001408A7C80(void* pArg1, int nArg2, int nArg3)
         {
             tLocal12.n20 = nLocal5;
         }
-        tLocal12.n38 = pLocal4->nC0 + ((int*)g_0000000145CA6400)[sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 5)];
+        tLocal12.n38 = pLocal4->Vel + ((int*)g_0000000145CA6400)[sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 5)];
         void* pLocal19 = sub_000000014061AB90((Object_14061AB90*)(&tLocal12), 0);
         if (!pLocal19)
         {
@@ -227,7 +220,7 @@ int sub_00000001408A8170(UNIT* pArg1, int nArg2, int nArg3)
     if (!pLocal4)
         return 0;
     int nLocal5 = MISSILE_GetTotalFrames(pLocal4);
-    int nLocal6 = GFXUTIL_GetMotionAZ(pArg1) + sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&pLocal1->calc)[1]), nArg2, nArg3);
+    int nLocal6 = GFXUTIL_GetMotionAZ(pArg1) + sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&pLocal1->cltcalc)[1]), nArg2, nArg3);
     int nLocal7 = nLocal5 != 0 ? -nLocal6 / nLocal5 : -nLocal6 / 2;
     GFXUTIL_SetMotionVectorA(pLocal4, 0, 0, nLocal6);
     GFXUTIL_SetMotionVectorB(pLocal4, 0, 0, nLocal7, 1);
@@ -247,8 +240,8 @@ int sub_00000001408A8390(UNIT* pArg1, int nArg2, int nArg3)
     BC_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver));
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ver))
         return 0;
-    if (pLocal1->n164 > 0)
-        SOUNDINST_PlaySound(pLocal1->n164, nullptr, 0, 0, 0);
+    if (pLocal1->prgsound > 0)
+        SOUNDINST_PlaySound(pLocal1->prgsound, nullptr, 0, 0, 0);
     return 1;
 }
 
@@ -277,9 +270,9 @@ int sub_00000001408A8480(UNIT* pArg1, int nArg2, int nArg3)
     void* pLocal3 = sub_0000000140705260(pArg1, nMissile, nArg2, nArg3, GetUnitCastId(pArg1));
     if (!pLocal3)
         return 0;
-    int nLocal4 = sub_0000000140AE7410(ver, pLocal3, pArg1, (unsigned int)(pLocal2->dwRangeCalc), nMissile, nArg3);
+    int nLocal4 = sub_0000000140AE7410(ver, pLocal3, pArg1, (unsigned int)(pLocal2->Range), nMissile, nArg3);
     nLocal4 = nLocal4 < 1 ? 1 : nLocal4;
-    int nLocal5 = sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&pLocal1->calc)[0]), nArg2, nArg3);
+    int nLocal5 = sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&pLocal1->cltcalc)[0]), nArg2, nArg3);
     int nLocal6 = nLocal5 * nLocal4;
     int nLocal7 = 1;
     int nLocal8 = nLocal7 * nLocal4;
@@ -302,7 +295,7 @@ int sub_00000001408A87A0(UNIT* pArg1, int nArg2, int nArg3)
     D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
     if (!pLocal2)
         return 0;
-    int nLocal3 = pLocal2->an140[0];
+    int nLocal3 = ((short*)&pLocal2->cltmissilea)[0];
 #line 309 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsEMon.cpp"
     BC_ASSERT_TEXT(nLocal3 >= -1 && nLocal3 < DataTablesGetNumMissileStats(nLocal1), "nMissile >= -1 && nMissile < DataTablesGetNumMissileStats(ver)");
     if (nLocal3 < 0 || nLocal3 >= DataTablesGetNumMissileStats(nLocal1))
@@ -321,7 +314,7 @@ int sub_00000001408A88F0(UNIT* pArg1, int nArg2, int nArg3)
     D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
     if (!pLocal2)
         return 0;
-    int nLocal3 = pLocal2->an140[1];
+    int nLocal3 = ((short*)&pLocal2->cltmissilea)[1];
     if (nLocal3 < 0 || nLocal3 >= DataTablesGetNumMissileStats(nLocal1))
         return 1;
     int nLocal4 = GetUnitCastId(pArg1);
@@ -340,7 +333,7 @@ int SKILLSEMON_CreateTargetMissile(UNIT* pArg1, int nArg2, int nArg3)
     D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ver, nArg2);
     if (!pLocal1)
         return 0;
-    int nMissile = pLocal1->an140[1];
+    int nMissile = ((short*)&pLocal1->cltmissilea)[1];
 #line 361 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsEMon.cpp"
     BC_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver));
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ver))
@@ -367,17 +360,17 @@ int sub_00000001408A8B80(UNIT* pArg1, int nArg2, int nArg3)
     if (!pLocal2)
         return 0;
     UNITS_SetUnitFlag40(pArg1, 1);
-    int nLocal3 = pLocal2->an140[0];
+    int nLocal3 = ((short*)&pLocal2->cltmissilea)[0];
 #line 472 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsEMon.cpp"
     BC_ASSERT_TEXT(nLocal3 >= -1 && nLocal3 < DataTablesGetNumMissileStats(nLocal1), "nMissile >= -1 && nMissile < DataTablesGetNumMissileStats(ver)");
     if (nLocal3 >= 0 && nLocal3 < DataTablesGetNumMissileStats(nLocal1))
         SKILLSEMON_CreateMissileRequest(pArg1, nLocal3, nArg2, nArg3, 0);
-    nLocal3 = pLocal2->an140[1];
+    nLocal3 = ((short*)&pLocal2->cltmissilea)[1];
 #line 479 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsEMon.cpp"
     BC_ASSERT_TEXT(nLocal3 >= -1 && nLocal3 < DataTablesGetNumMissileStats(nLocal1), "nMissile >= -1 && nMissile < DataTablesGetNumMissileStats(ver)");
     if (nLocal3 >= 0 && nLocal3 < DataTablesGetNumMissileStats(nLocal1))
     {
-        int nLocal4 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(((int*)&pLocal2->calc)[0]), nArg2, nArg3);
+        int nLocal4 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(((int*)&pLocal2->cltcalc)[0]), nArg2, nArg3);
         sub_00000001408AABC0(pArg1, nLocal3, nLocal4, nArg2, nArg3, GetUnitCastId(pArg1));
     }
     return 1;
@@ -402,7 +395,7 @@ int sub_00000001408A8E10(UNIT* pArg1, int nArg2, int nArg3)
     D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ver, nArg2);
     if (!pLocal1)
         return 0;
-    int nMissile = pLocal1->an140[1];
+    int nMissile = ((short*)&pLocal1->cltmissilea)[1];
 #line 527 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsEMon.cpp"
     BC_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver));
     D2MissilesTxt* pLocal2 = ((D2MissilesTxt*)DataTables_GetMissileTxt(ver, nMissile));
@@ -418,8 +411,8 @@ int sub_00000001408A8E10(UNIT* pArg1, int nArg2, int nArg3)
     int nLocal7 = UnitGetGameY(pArg1);
     int nLocal8 = (nLocal4 - nLocal6) * 100 / nLocal5;
     int nLocal9 = (nLocal3 - nLocal7) * 100 / nLocal5;
-    int nLocal10 = ((int*)&pLocal2->dwPar)[0] < 1 ? 1 : ((int*)&pLocal2->dwPar)[0];
-    int nLocal11 = ((int*)&pLocal2->dwPar)[1] < 1 ? 1 : ((int*)&pLocal2->dwPar)[1];
+    int nLocal10 = ((int*)&pLocal2->Param)[0] < 1 ? 1 : ((int*)&pLocal2->Param)[0];
+    int nLocal11 = ((int*)&pLocal2->Param)[1] < 1 ? 1 : ((int*)&pLocal2->Param)[1];
     int nLocal12 = nLocal10;
     int nLocal13 = 0;
     for (; nLocal12 < nLocal5; nLocal12 += nLocal10, ++nLocal13)
@@ -438,7 +431,7 @@ int sub_00000001408A8E10(UNIT* pArg1, int nArg2, int nArg3)
         sub_0000000140AF1490(pLocal16, nLocal19 - nLocal13 * nLocal11);
         sub_00000001409F4060(pLocal16, 1);
     }
-    nMissile = pLocal1->an140[0];
+    nMissile = ((short*)&pLocal1->cltmissilea)[0];
 #line 573 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsEMon.cpp"
     BC_ASSERT(nMissile >= -1 && nMissile < DataTablesGetNumMissileStats(ver));
     if (nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver))
@@ -446,7 +439,7 @@ int sub_00000001408A8E10(UNIT* pArg1, int nArg2, int nArg3)
         UNIT* pLocal20 = (UNIT*)sub_0000000140705260(pArg1, nMissile, nArg2, nArg3, GetUnitCastId(pArg1));
         if (!pLocal20)
             return 0;
-        int nLocal21 = sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&pLocal1->dwCalc)[0]), nArg2, nArg3);
+        int nLocal21 = sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&pLocal1->calc)[0]), nArg2, nArg3);
         if (nLocal21 > 0)
             sub_00000001409F9A70(pLocal20, nLocal21);
         int nLocal22 = MISSILE_GetTotalFrames(pLocal20);
@@ -469,7 +462,7 @@ int sub_00000001408A93C0(UNIT* pArg1, int nArg2, int nArg3)
     if (!pLocal3)
         return 0;
     D2SkillStrc* pLocal4 = pLocal3;
-    int nLocal5 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(((int*)&pLocal2->dwCalc)[1]), nArg2, nArg3);
+    int nLocal5 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(((int*)&pLocal2->calc)[1]), nArg2, nArg3);
     nLocal5 = nLocal5 < 1 ? 1 : nLocal5;
     pLocal4->nParam1 = sub_0000000140369110() + nLocal5 * 40;
     if (!StatsGetState(pArg1, 12))
@@ -497,7 +490,7 @@ int sub_00000001408A94D0(UNIT* pArg1, int nArg2, int nArg3)
     if (!pLocal5)
         return 0;
     sub_00000001405F0EB0(pLocal5);
-    int nLocal6 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(((int*)&pLocal2->calc)[0]), nArg2, nArg3);
+    int nLocal6 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(((int*)&pLocal2->cltcalc)[0]), nArg2, nArg3);
     GFXUTIL_SetMotionVectorA(pLocal5, 0, 0, nLocal6);
     GFXUTIL_SetMotionFlagMask(pLocal5, 1);
     UNITS_SetUnitFlag40(pArg1, 0);
@@ -538,7 +531,7 @@ int sub_00000001408A96A0(UNIT* pArg1, int nArg2, int nArg3)
     int nLocal6 = pLocal4->n28;
     if (nLocal5 == 0 || nLocal6 == 0)
         return 0;
-    int nLocal7 = pLocal2->an140[0];
+    int nLocal7 = ((short*)&pLocal2->cltmissilea)[0];
 #line 729 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsEMon.cpp"
     BC_ASSERT_TEXT(nLocal7 >= -1 && nLocal7 < DataTablesGetNumMissileStats(nLocal1), "nMissile >= -1 && nMissile < DataTablesGetNumMissileStats(ver)");
     if (nLocal7 >= 0 && nLocal7 < DataTablesGetNumMissileStats(nLocal1))
@@ -546,10 +539,10 @@ int sub_00000001408A96A0(UNIT* pArg1, int nArg2, int nArg3)
         UNIT* pLocal8 = (UNIT*)MISSILE_SubmitMissileRequest(pArg1, nLocal7, nLocal5, nLocal6, nArg2, nArg3, GetUnitCastId(pArg1), 0, 0);
         if (!pLocal8)
             return 0;
-        if (pLocal2->n164 > 0)
-            SOUNDINST_PlaySound(pLocal2->n164, pLocal8, 0, 0, 0);
+        if (pLocal2->prgsound > 0)
+            SOUNDINST_PlaySound(pLocal2->prgsound, pLocal8, 0, 0, 0);
     }
-    nLocal7 = pLocal2->an140[1];
+    nLocal7 = ((short*)&pLocal2->cltmissilea)[1];
 #line 743 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsEMon.cpp"
     BC_ASSERT_TEXT(nLocal7 >= -1 && nLocal7 < DataTablesGetNumMissileStats(nLocal1), "nMissile >= -1 && nMissile < DataTablesGetNumMissileStats(ver)");
     if (nLocal7 >= 0 && nLocal7 < DataTablesGetNumMissileStats(nLocal1))
@@ -589,7 +582,7 @@ int sub_00000001408A99F0(UNIT* pArg1, int nArg2, int nArg3)
     if (nLocal4 == 0 || nLocal5 == 0)
         return 0;
     sub_00000001409F5730(pArg1, (unsigned int)nLocal4, (unsigned int)nLocal5);
-    int nMissile = pLocal1->an140[0];
+    int nMissile = ((short*)&pLocal1->cltmissilea)[0];
 #line 809 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsEMon.cpp"
     BC_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver));
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ver))
@@ -614,14 +607,14 @@ int sub_00000001408A9B90(UNIT* pArg1, int nArg2, int nArg3)
     int nLocal3;
     if (!sub_0000000140704960(pArg1, &nLocal3, &nLocal2))
         return 0;
-    int nLocal4 = sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&pLocal1->dwCalc)[0]), nArg2, nArg3);
+    int nLocal4 = sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&pLocal1->calc)[0]), nArg2, nArg3);
     int nLocal5 = nLocal3 - UnitGetGameX(pArg1);
     int nLocal6 = nLocal2 - UnitGetGameY(pArg1);
     sub_00000001409DCC90(&nLocal5, &nLocal6);
     sub_00000001409DCD40(&nLocal5, &nLocal6);
     nLocal3 -= nLocal5 * nLocal4 / 2;
     nLocal2 -= nLocal6 * nLocal4 / 2;
-    int nLocal7 = sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&pLocal1->dwCalc)[1]), nArg2, nArg3);
+    int nLocal7 = sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&pLocal1->calc)[1]), nArg2, nArg3);
     D2MissileStrc tLocal8;
     memset(&tLocal8, 0, sizeof(D2MissileStrc));
     tLocal8.nFlags = 32;
@@ -761,10 +754,10 @@ int sub_00000001408AA360(UNIT* hUnit, int nArg2, int nArg3)
     D2SkillsTxt* pLocal8 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal7, nArg2);
     if (!pLocal8)
         return 0;
-    int nLocal9 = sub_0000000140AE7590(nLocal7, hUnit, (unsigned int)(((int*)&pLocal8->calc)[1]), nArg2, nArg3);
+    int nLocal9 = sub_0000000140AE7590(nLocal7, hUnit, (unsigned int)(((int*)&pLocal8->cltcalc)[1]), nArg2, nArg3);
     if (nLocal3 >= nLocal9)
         nLocal6 = 1;
-    int nLocal10 = sub_0000000140AE7590(nLocal7, hUnit, (unsigned int)(((int*)&pLocal8->calc)[1]), nArg2, nArg3);
+    int nLocal10 = sub_0000000140AE7590(nLocal7, hUnit, (unsigned int)(((int*)&pLocal8->cltcalc)[1]), nArg2, nArg3);
     if (sub_00000001409A27E0(hUnit, nLocal4, nLocal5) >= nLocal10)
         nLocal6 = 1;
     int nLocal11 = -1;
@@ -774,7 +767,7 @@ int sub_00000001408AA360(UNIT* hUnit, int nArg2, int nArg3)
     {
     case 2:
         nLocal12 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(hUnit)), 2);
-        nLocal11 = pLocal8->an140[2] + nLocal12;
+        nLocal11 = ((short*)&pLocal8->cltmissilea)[2] + nLocal12;
         break;
     case 1:
         if (nLocal6 != 0)
@@ -786,13 +779,13 @@ int sub_00000001408AA360(UNIT* hUnit, int nArg2, int nArg3)
             if (pLocal17)
                 sub_00000001406198A0(pLocal17, nullptr, 0);
         }
-        nLocal11 = pLocal8->an140[3];
+        nLocal11 = ((short*)&pLocal8->cltmissilea)[3];
         break;
     case 8:
         pLocal13 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal7, 469));
         if (pLocal13)
         {
-            int nLocal18 = pLocal13->n1C5 > 0 ? (pLocal13->n1A0 << 8) / (pLocal13->n1C5 << 4) : 0;
+            int nLocal18 = pLocal13->AnimSpeed > 0 ? (pLocal13->AnimLen << 8) / (pLocal13->AnimSpeed << 4) : 0;
             if (nLocal3 > nLocal9 - nLocal18)
                 pLocal1->n2C -= nLocal18;
         }
@@ -816,7 +809,7 @@ int sub_00000001408AA870(UNIT* pArg1, int nArg2, int nArg3)
     D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
     if (!pLocal2)
         return 0;
-    if (pLocal2->an140[1] < 0 || pLocal2->an140[1] >= DataTablesGetNumMissileStats(nLocal1))
+    if (((short*)&pLocal2->cltmissilea)[1] < 0 || ((short*)&pLocal2->cltmissilea)[1] >= DataTablesGetNumMissileStats(nLocal1))
         return 0;
     UNIT* pLocal3 = UnitGetEnemy(pArg1);
     if (!pLocal3)
@@ -824,7 +817,7 @@ int sub_00000001408AA870(UNIT* pArg1, int nArg2, int nArg3)
     sub_000000014060FFE0(pLocal3, 3, 0);
     D2MissileStrc tLocal4;
     memset(&tLocal4, 0, sizeof(D2MissileStrc));
-    tLocal4.n20 = pLocal2->an140[1];
+    tLocal4.n20 = ((short*)&pLocal2->cltmissilea)[1];
     tLocal4.n3C = nArg2;
     tLocal4.n40 = nArg3;
     tLocal4.p08 = pLocal3;
@@ -846,7 +839,7 @@ int sub_00000001408AA9E0(UNIT* pArg1, int nArg2, int nArg3)
     BC_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver));
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ver))
         return 0;
-    int nLocal2 = sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&pLocal1->dwCalc)[0]), nArg2, nArg3);
+    int nLocal2 = sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&pLocal1->calc)[0]), nArg2, nArg3);
     D2MissileStrc tLocal3;
     memset(&tLocal3, 0, sizeof(D2MissileStrc));
     tLocal3.nFlags = 3;

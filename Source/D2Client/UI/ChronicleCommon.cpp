@@ -17,13 +17,10 @@ struct D2InventoryStrc;
 struct Object_1404AAC70;
 struct Object_14055F7C0;
 struct Object_140732E40_1;
-struct Object_140733680;
-struct Object_140733680_1;
 struct Object_1407338C0;
 struct Object_1407338C0_1;
 struct Object_1407338C0_3;
 struct Object_140733AA0;
-struct Object_140733E60;
 struct Object_140734C80;
 struct Object_140734DE0;
 struct Object_140735170;
@@ -40,20 +37,6 @@ struct Object_140732E40_1
     char _unk0x31[0x40F];
     unsigned char n440;                 // 0x440
     char _unk0x441[0x3FF];
-};
-struct Object_140733680
-{
-    char _unk0x00[0x28];
-    int n28;                                // 0x28
-    char _unk0x2C[0x8];
-    short n34;                              // 0x34
-};
-struct Object_140733680_1
-{
-    char _unk0x00[0x28];
-    int n28;                                // 0x28
-    char _unk0x2C[0xC];
-    short n38;                              // 0x38
 };
 struct Object_1407338C0
 {
@@ -80,11 +63,6 @@ struct Object_140733AA0
     int an5C[1];                            // 0x5C
     char _unk0x60[0x14];
     unsigned char n74;                      // 0x74
-};
-struct Object_140733E60
-{
-    char _unk0x00[0x46];
-    unsigned short n46;                 // 0x46
 };
 struct Object_140734C80
 {
@@ -262,22 +240,22 @@ void* sub_0000000140733680(Object_140732E40* pArg1, unsigned char nArg2, int nAr
     Object_140733AA0* pLocal5;
     D2ItemsTxt* pLocal6;
     D2ItemsTxt* pLocal7;
-    Object_140733680* pLocal8;
-    Object_140733680_1* pLocal9;
+    D2SetItemsTxt* pLocal8;
+    D2UniqueItemsTxt* pLocal9;
     switch (Byte(nArg2))
     {
     case Byte(1):
-        pLocal9 = (Object_140733680_1*)((void*)sub_000000014040F100(nLocal2, nArg3));
-        nLocal3 = DATATBLS_GetItemIdFromItemCode(nLocal2, pLocal9->n28);
+        pLocal9 = (D2UniqueItemsTxt*)((void*)sub_000000014040F100(nLocal2, nArg3));
+        nLocal3 = DATATBLS_GetItemIdFromItemCode(nLocal2, pLocal9->code);
         pLocal7 = DataTables_GetItemsTxt(nLocal2, nLocal3);
-        nLocal4 = pLocal9->n38 > pLocal7->n10D ? pLocal9->n38 : pLocal7->n10D;
+        nLocal4 = pLocal9->lvl > pLocal7->level ? pLocal9->lvl : pLocal7->level;
         nLocal1 = 7;
         break;
     case Byte(0):
-        pLocal8 = (Object_140733680*)((void*)sub_000000014040F000(nLocal2, nArg3));
-        nLocal3 = DATATBLS_GetItemIdFromItemCode(nLocal2, pLocal8->n28);
+        pLocal8 = (D2SetItemsTxt*)((void*)sub_000000014040F000(nLocal2, nArg3));
+        nLocal3 = DATATBLS_GetItemIdFromItemCode(nLocal2, pLocal8->item);
         pLocal6 = DataTables_GetItemsTxt(nLocal2, nLocal3);
-        nLocal4 = pLocal8->n34 > pLocal6->n10D ? pLocal8->n34 : pLocal6->n10D;
+        nLocal4 = pLocal8->lvl > pLocal6->level ? pLocal8->lvl : pLocal6->level;
         nLocal1 = 5;
         break;
     case Byte(2):
@@ -397,8 +375,8 @@ int sub_0000000140733E60(void* pArg1)
     E8 nLocal2 = (E8)(unsigned char)((bool(*)(void*))sub_0000000140733E00)(pArg1);
     if (nLocal2 == (E8)2)
     {
-        Object_140733E60* pLocal1 = (Object_140733E60*)ITEMS_GetRunesTxtRecordFromItem(pArg1);
-        return pLocal1->n46;
+        D2RunesTxt* pLocal1 = (D2RunesTxt*)ITEMS_GetRunesTxtRecordFromItem(pArg1);
+        return pLocal1->wRuneId;
     }
     return ItemGetFileIndex((UNIT*)pArg1);
 }

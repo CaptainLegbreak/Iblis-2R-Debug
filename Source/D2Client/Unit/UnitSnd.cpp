@@ -34,7 +34,6 @@ struct Object_1404B15D0;
 struct Object_1404B17B0_1;
 struct Object_1404B17B0_2;
 struct Object_1404B2860;
-struct Object_1404B3060_1;
 struct Object_1404B36B0;
 struct Object_1404B3700;
 struct Object_1404B3760;
@@ -176,11 +175,6 @@ struct Object_1404B2860
 {
     char _unk0x00[0x14];
     int n14;                                // 0x14
-};
-struct Object_1404B3060_1
-{
-    char _unk0x00[0x4A];
-    short n4A;                          // 0x4A
 };
 struct Object_1404B36B0
 {
@@ -1306,15 +1300,15 @@ void UNITSND_PlayEventSound(int nArg1, unsigned char nArg2, unsigned short nArg3
                 D2SkillsTxt* pLocal8 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal5, nLocal6);
                 if (pLocal8)
                 {
-                    if ((*(short*)&pLocal8->n154) > 0 && !UnitGetType((UNIT*)pLocal1) && UnitGetClassEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitSnd.cpp", 0x132F) == (*(unsigned char*)&pLocal8->nCharClass))
+                    if ((*(short*)&pLocal8->stsoundclass) > 0 && !UnitGetType((UNIT*)pLocal1) && UnitGetClassEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitSnd.cpp", 0x132F) == (*(unsigned char*)&pLocal8->charclass))
                     {
-                        SOUNDINST_PlaySound((*(short*)&pLocal8->n154), (UNIT*)pLocal1, 0, 0, 0);
+                        SOUNDINST_PlaySound((*(short*)&pLocal8->stsoundclass), (UNIT*)pLocal1, 0, 0, 0);
                     }
                     else
                     {
-                        if (pLocal8->n152 > 0)
+                        if (pLocal8->stsound > 0)
                         {
-                            SOUNDINST_PlaySound(pLocal8->n152, (UNIT*)pLocal1, 0, 0, 0);
+                            SOUNDINST_PlaySound(pLocal8->stsound, (UNIT*)pLocal1, 0, 0, 0);
                         }
                     }
                 }
@@ -1618,22 +1612,22 @@ static void* UNITSND_GetMonSoundsRecord(void* pArg1)
         if (MONSTER_IsSuperUniqueMonster(pArg1))
         {
             int nLocal3 = (short)MonsterGetBossHcIdx((UNIT*)pArg1);
-            Object_1404B3060* pLocal4 = (Object_1404B3060*)DATATBLS_GetSuperUniquesTxtRecord(nLocal1, nLocal3);
-            if (pLocal4 && pLocal4->n1C > 0)
+            D2SuperUniquesTxt* pLocal4 = (D2SuperUniquesTxt*)DATATBLS_GetSuperUniquesTxtRecord(nLocal1, nLocal3);
+            if (pLocal4 && pLocal4->MonSound > 0)
             {
-                return DATATBLS_GetMonSoundsTxtRecordFromSoundId(nLocal1, pLocal4->n1C);
+                return DATATBLS_GetMonSoundsTxtRecordFromSoundId(nLocal1, pLocal4->MonSound);
             }
         }
         if (MONSTER_IsUniqueMonster(pArg1) || MONSTER_IsMinionMonster(pArg1))
         {
-            Object_1404B3060_1* pLocal5 = (Object_1404B3060_1*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal1, (short)(*(unsigned short*)((char*)&nLocal2 + 0))));
+            D2MonStatsTxt* pLocal5 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal1, (short)(*(unsigned short*)((char*)&nLocal2 + 0))));
             if (!pLocal5)
             {
                 return DATATBLS_GetMonSoundsTxtRecordFromSoundId(nLocal1, 0);
             }
-            if (pLocal5->n4A > 0)
+            if (pLocal5->UMonSound > 0)
             {
-                return DATATBLS_GetMonSoundsTxtRecordFromSoundId(nLocal1, pLocal5->n4A);
+                return DATATBLS_GetMonSoundsTxtRecordFromSoundId(nLocal1, pLocal5->UMonSound);
             }
         }
     }

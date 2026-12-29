@@ -4,38 +4,20 @@
 // iblis: std:c++17
 #include "D2Common/CmnAccess.h"
 #include "D2Common/MonstersPrivate.h"
+#include "D2R/TableRows.h"
 
 
-struct Object_140B196D0;
-struct Object_140B19760;
 struct Object_140B19760_1;
 
 
-struct Object_140B196D0
-{
-    char _unk0x00[0x15];
-    unsigned char an15[1];                  // 0x15
-};
 struct Object_140B19760_1
 {
     unsigned char an00[1];                  // 0x00
     char _unk0x01[0xB];
 };
-#pragma pack(push, 1)
-struct Object_140B19760
-{
-    char _unk0x00[0x15];
-    unsigned char an15[1];                  // 0x15
-    char _unk0x16[0x10];
-    Object_140B19760_1 at26[1];             // 0x26
-};
-#pragma pack(pop)
 
 extern int* g_00000001499B4F00[];   // 0x00000001499B4F00
 extern int* g_00000001499B4F80[];   // 0x00000001499B4F80
-
-
-
 
 
 // 0x0000000140B196D0
@@ -46,10 +28,10 @@ int sub_0000000140B196D0(UNIT* pArg1, unsigned int nArg2)
     if (nArg2 >= 16)
         return 0;
     int nLocal1 = UnitGetClassEx(pArg1, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\MonsterRand.cpp"), 81);
-    Object_140B196D0* pLocal2 = (Object_140B196D0*)((void*)sub_00000001403A83B0(UnitGetGameVersion((UNIT const*)pArg1), nLocal1));
+    D2MonStatsExTxt* pLocal2 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(UnitGetGameVersion((UNIT const*)pArg1), nLocal1));
     if (!pLocal2)
         return 0;
-    return pLocal2->an15[(unsigned long long)nArg2];
+    return ((unsigned char*)&pLocal2->n15)[(unsigned long long)nArg2];
 }
 
 // 0x0000000140B19760
@@ -61,12 +43,12 @@ int sub_0000000140B19760(UNIT* pArg1, unsigned int nArg2, unsigned int nArg3)
         return 0;
     int nLocal1 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\MonsterRand.cpp", 129);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_140B19760* pLocal3 = (Object_140B19760*)((void*)sub_00000001403A83B0(nLocal2, nLocal1));
+    D2MonStatsExTxt* pLocal3 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nLocal2, nLocal1));
     if (!pLocal3)
         return 0;
-    if (pLocal3->an15[(unsigned long long)nArg2] <= nArg3)
+    if (((unsigned char*)&pLocal3->n15)[(unsigned long long)nArg2] <= nArg3)
         return 0;
-    void* pLocal4 = (void*)(unsigned long long)(unsigned int)(&pLocal3->at26[(unsigned long long)nArg2])->an00[(unsigned long long)nArg3];
+    void* pLocal4 = (void*)(unsigned long long)(unsigned int)(&((Object_140B19760_1*)&pLocal3->n26)[(unsigned long long)nArg2])->an00[(unsigned long long)nArg3];
     unsigned char nLocal5 = UnitGetGameVersion((UNIT const*)pArg1);
     int nLocal6 = sub_0000000140924AD0(nLocal5, pLocal4);
     ROOM* pLocal7 = UnitGetRoom(pArg1);

@@ -8,6 +8,7 @@
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2Client/Types.h"
+#include "D2R/TableRows.h"
 
 
 struct Buffer;
@@ -30,7 +31,6 @@ struct Object_143F8D9F0_4;
 struct Object_143F8D9F0_6;
 struct Object_143F8DE40_11;
 struct Object_143F8DE40_12;
-struct Object_143F8DE40_13;
 struct Object_143F8DE40_1;
 struct Object_143F8DE40_2;
 struct Object_143F8DE40_3;
@@ -140,16 +140,6 @@ struct Object_143F8DE40_12
 {
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
-};
-struct Object_143F8DE40_13
-{
-    char _unk0x00[0x1C];
-    int n1C;                            // 0x1C
-    char _unk0x20[0x70];
-    int a90[19];
-    char _unk0xDC[0x2];
-    unsigned char aDE[6];
-    unsigned char aE4[1];
 };
 struct Object_143F8DE40_2
 {
@@ -391,20 +381,20 @@ void sub_0000000143F8DE40(HireMenuPanel* pThis, int nArg2, Object_143F8E460* pAr
     }
     unsigned char nLocal22 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     int nLocal23 = pArg3->n04;
-    Object_143F8DE40_13* pLocal24 = (Object_143F8DE40_13*)sub_0000000140A8CB10(nLocal22, !sub_000000014036B040(), pArg3->n00, nLocal23);
+    D2HirelingTxt* pLocal24 = (D2HirelingTxt*)sub_0000000140A8CB10(nLocal22, !sub_000000014036B040(), pArg3->n00, nLocal23);
     if (pLocal24)
     {
         int nLocal25 = 0;
         int nLocal26 = 0;
         for (; nLocal26 < 6; ++nLocal26)
         {
-            if (pLocal24 && pLocal24->a90[nLocal26] >= 0)
+            if (pLocal24 && pLocal24->nSkill[nLocal26] >= 0)
             {
                 unsigned long long nLocal27 = (long long)nLocal26;
-                if (pLocal24->a90[nLocal27] < DataTablesGetNumSkills(nLocal22))
+                if (pLocal24->nSkill[nLocal27] < DataTablesGetNumSkills(nLocal22))
                 {
-                    int nLocal28 = pLocal24->a90[nLocal26];
-                    int nLocal29 = (char)pLocal24->aDE[nLocal26] + ((char)pLocal24->aE4[nLocal26] * (pArg3->n04 - pLocal24->n1C) >> 5);
+                    int nLocal28 = pLocal24->nSkill[nLocal26];
+                    int nLocal29 = (char)pLocal24->level_[nLocal26] + ((char)pLocal24->lvlperlvl[nLocal26] * (pArg3->n04 - pLocal24->level) >> 5);
                     D2StringStrc tLocal30;
                     sub_0000000140339830(&tLocal30);
                     char aLocal31[16];

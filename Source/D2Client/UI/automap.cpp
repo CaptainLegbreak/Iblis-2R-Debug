@@ -81,7 +81,6 @@ struct Object_1404148C0_6;
 struct Object_140414AF0;
 struct Object_140414AF0_3;
 struct Object_140415660;
-struct Object_140415990_1;
 struct Object_140415DA0_1;
 struct Object_140415DA0_2;
 struct Object_140415F50_1;
@@ -675,11 +674,6 @@ struct Object_140414AF0_3
 struct Object_140415660
 {
     void* _unk0x00[2];
-};
-struct Object_140415990_1
-{
-    char _unk0x00[0x118];
-    int n118;                           // 0x118
 };
 struct Object_140415DA0_1
 {
@@ -1556,13 +1550,13 @@ void AutoMapUpdate()
             unsigned int nLocal9 = 0;
             RoomGetClientRooms(pLocal7, &pLocal8, (int*)(&nLocal9));
             int nLocal10 = RoomGetLevelID(pLocal7);
-            int nLocal11 = ((Object_140412580*)DATATBLS_GetLevelDefRecord(nLocal3, nLocal10))->n08;
+            int nLocal11 = ((D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nLocal3, nLocal10))->Layer;
             Object_140413640* pLocal12 = (Object_140413640*)sub_0000000140415910(nLocal11);
             for (unsigned int nLocal13 = 0; nLocal13 < nLocal9; ++nLocal13)
             {
                 int nLocal14;
                 int nLocal15;
-                if (nLocal11 == (nLocal14 = ((Object_140412580*)(nLocal15 = RoomGetLevelID(pLocal8[(unsigned long long)nLocal13]), DATATBLS_GetLevelDefRecord(nLocal3, nLocal15)))->n08))
+                if (nLocal11 == (nLocal14 = ((D2LevelDefTxt*)(nLocal15 = RoomGetLevelID(pLocal8[(unsigned long long)nLocal13]), DATATBLS_GetLevelDefRecord(nLocal3, nLocal15)))->Layer))
                     AUTOMAP_RevealRoomTiles(nLocal3, (Object_1404AEA20*)pLocal8[(unsigned long long)nLocal13], 0, pLocal12);
             }
         }
@@ -1582,7 +1576,7 @@ void* sub_0000000140412580(void* pArg1)
     unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     int nLocal2 = g_0000000149D3D4B8 ? *g_0000000149D3D4B8 : -1;
     int nLocal3 = RoomGetLevelID((ROOM*)pArg1);
-    int nLocal4 = ((Object_140412580*)DATATBLS_GetLevelDefRecord(nLocal1, nLocal3))->n08;
+    int nLocal4 = ((D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nLocal1, nLocal3))->Layer;
     void* pLocal5 = sub_0000000140415910(nLocal4);
     AUTOMAP_RevealRoomTiles(nLocal1, (Object_1404AEA20*)pArg1, 1, (Object_140413640*)pLocal5);
     if (nLocal2 != -1)
@@ -1595,7 +1589,7 @@ void sub_0000000140412660(int nArg1, int nArg2, int nArg3, int nArg4)
     unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     int nLocal2 = g_0000000149D3D4B8 ? ((Object_140413640*)g_0000000149D3D4B8)->n00 : -1;
     Object_140412660_2 tLocal3;
-    tLocal3.n08 = ((Object_140412580*)DATATBLS_GetLevelDefRecord(nLocal1, nArg1))->n08;
+    tLocal3.n08 = ((D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nLocal1, nArg1))->Layer;
     Object_140413640* pLocal4 = (Object_140413640*)sub_0000000140415910(tLocal3.n08);
     void* pLocal5 = 0;
     int nLocal6 = 0;
@@ -2458,15 +2452,15 @@ static void AUTOMAP_RevealRoomObjects(void* pArg1, void* pArg2)
             case 2:
             {
                 unsigned int nLocal5 = UnitGetClassEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp", 0x5F9);
-                Object_14039D3B0* pLocal6 = (Object_14039D3B0*)sub_0000000140A82780(nLocal2, nLocal5);
-                if (pLocal6->n164)
+                D2ObjectsTxt* pLocal6 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal2, nLocal5);
+                if (pLocal6->AutoMap)
                 {
                     switch (nLocal5)
                     {
                     case 402:
                         if (RoomGetLevelID((ROOM*)pArg1) == 74)
                         {
-                            AUTOMAP_AddUnitAutomapCell((const UNIT*)pLocal1, pLocal6->n164, pArg2);
+                            AUTOMAP_AddUnitAutomapCell((const UNIT*)pLocal1, pLocal6->AutoMap, pArg2);
                         }
                         break;
                     case 267:
@@ -2474,28 +2468,28 @@ static void AUTOMAP_RevealRoomObjects(void* pArg1, void* pArg2)
                         unsigned char nLocal7 = DrlgGetActNum(nLocal2, RoomGetLevelID((ROOM*)pArg1));
                         if (nLocal7 == 2 || nLocal7 == 3)
                         {
-                            AUTOMAP_AddUnitAutomapCell((const UNIT*)pLocal1, pLocal6->n164, pArg2);
+                            AUTOMAP_AddUnitAutomapCell((const UNIT*)pLocal1, pLocal6->AutoMap, pArg2);
                         }
                         break;
                     }
                     case 366:
                         if (UnitGetMode((UNIT const*)pLocal1) == 2)
                         {
-                            AUTOMAP_AddUnitAutomapCell((const UNIT*)pLocal1, pLocal6->n164, pArg2);
+                            AUTOMAP_AddUnitAutomapCell((const UNIT*)pLocal1, pLocal6->AutoMap, pArg2);
                         }
                         break;
                     default:
-                        AUTOMAP_AddUnitAutomapCell((const UNIT*)pLocal1, pLocal6->n164, pArg2);
+                        AUTOMAP_AddUnitAutomapCell((const UNIT*)pLocal1, pLocal6->AutoMap, pArg2);
                     }
                 }
                 break;
             }
             case 1:
             {
-                Object_140415990_1* pLocal8 = (Object_140415990_1*)((void*)sub_00000001403A83B0(nLocal2, UnitGetClassEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp", 0x621)));
-                if (pLocal8 && pLocal8->n118)
+                D2MonStatsExTxt* pLocal8 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nLocal2, UnitGetClassEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp", 0x621)));
+                if (pLocal8 && pLocal8->automapCel)
                 {
-                    AUTOMAP_AddUnitAutomapCell((const UNIT*)pLocal1, pLocal8->n118, pArg2);
+                    AUTOMAP_AddUnitAutomapCell((const UNIT*)pLocal1, pLocal8->automapCel, pArg2);
                 }
             }
             }
@@ -2916,7 +2910,7 @@ static void sub_0000000140417200(void* pArg1, Object_140413190* pArg2)
     int nLocal1 = RoomGetLevelID((ROOM*)(UnitGetRoom(UnitGetControl(UnitGetControlIndex()))));
     int nLocal2 = ROSTER_GetLevelId((D2RosterUnitStrc*)pArg1);
     unsigned char nLocal3 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    if (DrlgGetActNum(nLocal3, nLocal1) != DrlgGetActNum(nLocal3, nLocal2) || ((Object_140412580*)DATATBLS_GetLevelDefRecord(nLocal3, nLocal1))->n08 != ((Object_140412580*)DATATBLS_GetLevelDefRecord(nLocal3, nLocal2))->n08)
+    if (DrlgGetActNum(nLocal3, nLocal1) != DrlgGetActNum(nLocal3, nLocal2) || ((D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nLocal3, nLocal1))->Layer != ((D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nLocal3, nLocal2))->Layer)
     {
         return;
     }

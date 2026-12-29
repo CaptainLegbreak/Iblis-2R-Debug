@@ -1257,7 +1257,7 @@ int ACT1Q4_OperateCainGibbet(D2QuestObjectArgStrc* pObjectParam)
     }
     D2ObjectsTxt* ptObjectsTxt = (D2ObjectsTxt*)sub_0000000140A82780(pObjectParam->ptGame->gameVersion, pObjectParam->nObjectId);
     UNITS_ChangeAnimMode((UNIT*)(pObjectParam->hObject), 1);
-    EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 1, pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+    EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 1, pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
     pState->nGibbetMode = 3;
 #line 1463 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp"
     pState->nPlayerGUID = UnitGetIdEx(pObjectParam->hPlayer, __FILE__, __LINE__);

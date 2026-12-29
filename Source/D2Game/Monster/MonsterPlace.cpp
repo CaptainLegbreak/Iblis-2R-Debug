@@ -15,7 +15,6 @@ struct Game;
 struct Object_14090D790;
 struct Object_140BCA770;
 struct Object_140D8B680;
-struct Object_140D8B680_1;
 struct Object_140D8C5E0;
 struct Object_140D8C5E0_2;
 struct Object_140D8C5E0_3;
@@ -25,11 +24,8 @@ struct Object_140D8CB70_1;
 struct Object_140D8CB70_2;
 struct Object_140D8CB70_in8C3A0;
 struct Object_140D8CCB0;
-struct Object_140D8CCB0_1;
 struct Object_140D8CCB0_2;
 struct Object_140D8CEC0;
-struct Object_140D8D420;
-struct Object_140D8DA50;
 struct Object_140D8DF40_3;
 struct Object_140D8DF40_4;
 struct Object_140D8E140_2;
@@ -62,11 +58,6 @@ struct Object_140D8B680
     int n170;                           // 0x170
     char _unk0x174[0x64];
     unsigned char n1D8;                 // 0x1D8
-};
-struct Object_140D8B680_1
-{
-    char _unk0x00[0x3C];
-    unsigned char a3C[1];
 };
 struct Object_140D8C5E0
 {
@@ -133,11 +124,6 @@ struct Object_140D8CCB0
     char _unk0x28[0x20];
     int n48;                                // 0x48
 };
-struct Object_140D8CCB0_1
-{
-    char _unk0x00[0x14];
-    int n14;                                // 0x14
-};
 struct Object_140D8CCB0_2
 {
     char _unk0x00[0x106];
@@ -150,17 +136,6 @@ struct Object_140D8CEC0
     int n00;                                // 0x00
     int n04;                                // 0x04
     char _unk0x08[0x4];
-};
-struct Object_140D8D420
-{
-    char _unk0x00[0x65];
-    unsigned char n65;                      // 0x65
-    unsigned char n66;                      // 0x66
-};
-struct Object_140D8DA50
-{
-    char _unk0x00[0x3C];
-    unsigned char an3C[1];                  // 0x3C
 };
 struct Object_140D8DF40_3
 {
@@ -193,7 +168,6 @@ struct Vector_1403B01F0_in8DF40
 };
 
 extern int gbPlaceMonsters;   // 0x00000001499C32B0
-
 
 
 static void sub_0000000140D8CB70(void* pArg1, Object_140D8CB70* pArg2, int* pArg3, int* pArg4, int* pArg5, int* pArg6);
@@ -436,8 +410,8 @@ void* sub_0000000140D8B680(Object_140D8B680* pArg1, void* pArg2, int nArg3, int 
         unsigned char nLocal16 = pArg1->n106;
         nArg3 = sub_0000000140ADD550(nLocal16, (ROOM*)pArg2, nLocal15);
         nArg3 = sub_0000000140D8D830(pArg1->n106, nArg3, nLocal5);
-        Object_140D8B680_1* pLocal17 = (Object_140D8B680_1*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->n106, nArg3));
-        if (pLocal17->a3C[2] & ((int*)gdwBitMasks)[2])
+        D2MonStatsTxt* pLocal17 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->n106, nArg3));
+        if (pLocal17->pdwFlags[2] & ((int*)gdwBitMasks)[2])
         {
             nArg7 = (unsigned short)(nArg7 | 8);
         }
@@ -640,7 +614,7 @@ void MONSTERPLACE_PopulateRoom(D2GameStrc* ptGame, ROOM* hRoom)
         return;
     int nLevelId = RoomGetLevelID(hRoom);
     D2LevelsTxt* ptLevel = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(ptGame->gameVersion, nLevelId);
-    unsigned char nAct = ptLevel->nAct;
+    unsigned char nAct = ptLevel->Act;
     if (nAct >= ((int(*)(unsigned char))DataTablesGetNumActs)(ptGame->gameVersion))
         return;
     D2DataTablesStrc* ptDataTables = (D2DataTablesStrc*)DataTablesGetInstance(ptGame->gameVersion);
@@ -655,9 +629,9 @@ void MONSTERPLACE_PopulateRoom(D2GameStrc* ptGame, ROOM* hRoom)
     sub_000000014090DCB0(hRoom, &p58, &p50);
     if (p50)
         return;
-    if (!ptLevel->nMonsters)
+    if (!ptLevel->MonWndr)
         return;
-    if (!((int*)&ptLevel->anMonsterSpawn)[ptGame->bDifficultyLevel])
+    if (!((int*)&ptLevel->MonDen)[ptGame->bDifficultyLevel])
         return;
     sub_0000000140D8E140(ptGame, hRoom, nLevelId, ptLevel);
 }
@@ -696,8 +670,8 @@ static int sub_0000000140D8CCB0(Object_140D8CCB0_2* pArg1, ROOM* pArg2, int nArg
     Object_140D8CCB0* pLocal2 = (Object_140D8CCB0*)sub_000000014090D520(pArg2);
     if (!pLocal2)
         return 0;
-    Object_140D8CCB0_1* pLocal3 = (Object_140D8CCB0_1*)DATATBLS_GetLevelsTxtRecord(pArg1->n106, nLocal1);
-    int nLocal4 = pLocal3->n14;
+    D2LevelsTxt* pLocal3 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(pArg1->n106, nLocal1);
+    int nLocal4 = pLocal3->WarpDist;
     for (int nLocal5 = 0; nLocal5 < pLocal2->n48; ++nLocal5)
     {
         int nLocal6 = nArg3 - pLocal2->an00[nLocal5];
@@ -806,9 +780,9 @@ static void* sub_0000000140D8D1B0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, i
 // 0x0000000140D8D420
 static void* sub_0000000140D8D420(D2GameStrc* pArg1, ROOM* pArg2, int nArg3, int nArg4, int nArg5, unsigned short nArg6)
 {
-    Object_140D8D420* pLocal1 = (Object_140D8D420*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nArg3));
-    unsigned char nLocal2 = pLocal1->n65;
-    unsigned char nLocal3 = pLocal1->n66;
+    D2MonStatsTxt* pLocal1 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nArg3));
+    unsigned char nLocal2 = pLocal1->MinGrp;
+    unsigned char nLocal3 = pLocal1->MaxGrp;
     if (!nLocal2 || !nLocal3 || nLocal3 < nLocal2)
         return nullptr;
     void* pLocal4 = DUNGEON_GetRoomCoordListAtSubtile(pArg2, nArg4, nArg5);
@@ -912,7 +886,7 @@ static int sub_0000000140D8D910(unsigned char nArg1, int nArg2)
 // 0x0000000140D8DA50
 static void* sub_0000000140D8DA50(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, unsigned short nArg7)
 {
-    Object_140D8DA50* pLocal1 = (Object_140D8DA50*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nArg3));
+    D2MonStatsTxt* pLocal1 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nArg3));
     if (!pLocal1)
         return nullptr;
     if (sub_00000001403A8E10(pArg1->gameVersion, (int)nArg3) == 434)
@@ -923,7 +897,7 @@ static void* sub_0000000140D8DA50(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4
     }
     if (sub_00000001403A8D60(pArg1->gameVersion, nArg3, 13))
         return nullptr;
-    if (pLocal1->an3C[2] & gdwBitMasks[2])
+    if (pLocal1->pdwFlags[2] & gdwBitMasks[2])
         nArg7 |= 8;
     UNIT* pLocal2 = (UNIT*)((void*(*)(void*, void*, int, int, int, int, int, unsigned short))D2GAME_SpawnMonster)(pArg1, pArg2, nArg4, nArg5, nArg3, nArg6, -1, nArg7);
     if (!pLocal2 && sub_0000000140D8D910(pArg1->gameVersion, nArg3))
@@ -993,7 +967,7 @@ static int sub_0000000140D8DEF0(unsigned char nArg1, int nArg2)
 // 0x0000000140D8DF40
 static void sub_0000000140D8DF40(D2GameStrc* pArg1, void* pArg2, D2MonsterRegionStrc* pArg3, D2LevelsTxt* pArg4)
 {
-    unsigned char nLocal1 = pArg4->nAct;
+    unsigned char nLocal1 = pArg4->Act;
     if (nLocal1 >= (int)(long long)DataTablesGetNumActs(pArg1->gameVersion))
     {
         return;
@@ -1026,7 +1000,7 @@ static void sub_0000000140D8DF40(D2GameStrc* pArg1, void* pArg2, D2MonsterRegion
 // 0x0000000140D8E140
 static void sub_0000000140D8E140(D2GameStrc* pArg1, ROOM* pArg2, int nArg3, D2LevelsTxt* pArg4)
 {
-    unsigned char nLocal1 = pArg4->nAct;
+    unsigned char nLocal1 = pArg4->Act;
     if (nLocal1 >= (int)(long long)DataTablesGetNumActs(pArg1->gameVersion))
     {
         return;

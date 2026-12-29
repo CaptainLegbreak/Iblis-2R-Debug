@@ -46,7 +46,7 @@ int sub_000000014089C250(UNIT* pArg1, int nArg2, int nArg3)
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ver))
         return 0;
     UNITS_SetUnitFlag40(pArg1, 1);
-    int nLocal2 = sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&pLocal1->dwCalc)[0]), nArg2, nArg3);
+    int nLocal2 = sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&pLocal1->calc)[0]), nArg2, nArg3);
     if (nLocal2 <= 0)
         return 0;
     return sub_000000014089CE10(pArg1, nLocal2, nMissile, nArg2, nArg3, 512, 1, 0);
@@ -65,7 +65,7 @@ int sub_000000014089C3A0(UNIT* pArg1, int nArg2, int nArg3)
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ver))
         return 0;
     UNITS_SetUnitFlag40(pArg1, 1);
-    int nLocal2 = sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&pLocal1->dwCalc)[0]), nArg2, nArg3);
+    int nLocal2 = sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&pLocal1->calc)[0]), nArg2, nArg3);
     if (nLocal2 <= 0)
         return 0;
     return sub_000000014089CE10(pArg1, nLocal2, nMissile, nArg2, nArg3, 256, 0, 1);
@@ -84,14 +84,14 @@ int sub_000000014089C4F0(UNIT* pArg1, int nArg2, int nArg3)
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ver))
         return 0;
     UNITS_SetUnitFlag40(pArg1, 1);
-    int nLocal2 = sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&pLocal1->dwCalc)[0]), nArg2, nArg3);
+    int nLocal2 = sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&pLocal1->calc)[0]), nArg2, nArg3);
     if (nLocal2 <= 0)
         return 0;
     return sub_000000014089CE10(pArg1, nLocal2, nMissile, nArg2, nArg3, 512, 0, 1);
 }
 
 // 0x000000014089C640
-int sub_000000014089C640(Unit*u,int id,int level){auto v=UnitGetGameVersion((const UNIT*)u);auto row=((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(v,id));if(!row)return 0;auto room=((Room*)UnitGetRoom((UNIT*)u));int town=!room||DungeonTestRoomTown(room);if(row->n164>0){auto handle=((void*)sub_00000001404AFE40(reinterpret_cast<UNIT*>(u), row->n164));if(town){if(handle)sub_0000000140601B50(handle, reinterpret_cast<UNIT*>(u), 1);}else if(!handle)((void(*)(int, void*, void*, void*, bool))SOUNDINST_PlaySound)(row->n164,u,nullptr,nullptr,false);}if(town)return 0;int passes=sub_0000000140AE7590(v,reinterpret_cast<UNIT*>(u),(unsigned int)(row->calc[0]),id,level);for(int i=0;i<passes;++i){sub_000000014089D040((UNIT*)u,row,id,level);sub_000000014089D040((UNIT*)u,row,id,level);sub_000000014089D040((UNIT*)u,row,id,level);}return 1;}
+int sub_000000014089C640(Unit*u,int id,int level){auto v=UnitGetGameVersion((const UNIT*)u);auto row=((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(v,id));if(!row)return 0;auto room=((Room*)UnitGetRoom((UNIT*)u));int town=!room||DungeonTestRoomTown(room);if(row->prgsound>0){auto handle=((void*)sub_00000001404AFE40(reinterpret_cast<UNIT*>(u), row->prgsound));if(town){if(handle)sub_0000000140601B50(handle, reinterpret_cast<UNIT*>(u), 1);}else if(!handle)((void(*)(int, void*, void*, void*, bool))SOUNDINST_PlaySound)(row->prgsound,u,nullptr,nullptr,false);}if(town)return 0;int passes=sub_0000000140AE7590(v,reinterpret_cast<UNIT*>(u),(unsigned int)(row->cltcalc[0]),id,level);for(int i=0;i<passes;++i){sub_000000014089D040((UNIT*)u,row,id,level);sub_000000014089D040((UNIT*)u,row,id,level);sub_000000014089D040((UNIT*)u,row,id,level);}return 1;}
 
 // 0x000000014089C810
 int sub_000000014089C810(UNIT* pArg1, int nArg2, int nArg3)
@@ -100,16 +100,16 @@ int sub_000000014089C810(UNIT* pArg1, int nArg2, int nArg3)
     D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
     if (!pLocal2)
         return 0;
-    int nLocal3 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(pLocal2->dwAuraRangeCalc), nArg2, nArg3);
+    int nLocal3 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(pLocal2->aurarangecalc), nArg2, nArg3);
     if (nLocal3 <= 0)
         return 0;
-    int nLocal4 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(((int*)&pLocal2->calc)[0]), nArg2, nArg3);
+    int nLocal4 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(((int*)&pLocal2->cltcalc)[0]), nArg2, nArg3);
     if (nLocal4 <= 0)
         return 0;
-    int nLocal5 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(((int*)&pLocal2->calc)[1]), nArg2, nArg3);
+    int nLocal5 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(((int*)&pLocal2->cltcalc)[1]), nArg2, nArg3);
     if (nLocal5 <= 0)
         return 0;
-    int nLocal6 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(((int*)&pLocal2->calc)[2]), nArg2, nArg3);
+    int nLocal6 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(((int*)&pLocal2->cltcalc)[2]), nArg2, nArg3);
     if (nLocal6 <= 0)
         return 0;
     int nLocal7 = nLocal5 * nLocal4;
@@ -126,9 +126,9 @@ int sub_000000014089C810(UNIT* pArg1, int nArg2, int nArg3)
     tLocal11.n28 = nLocal9;
     tLocal11.n3C = nArg2;
     tLocal11.n40 = nArg3;
-    if (pLocal2->an140[0] >= 0)
+    if (((short*)&pLocal2->cltmissilea)[0] >= 0)
     {
-        tLocal11.n20 = pLocal2->an140[0];
+        tLocal11.n20 = ((short*)&pLocal2->cltmissilea)[0];
         void* pLocal12 = sub_000000014061AB90(&tLocal11, 0);
         if (pLocal12)
         {
@@ -136,9 +136,9 @@ int sub_000000014089C810(UNIT* pArg1, int nArg2, int nArg3)
             GFXUTIL_SetMotionVectorB((UNIT*)pLocal12, -nLocal6, 0, -nLocal5, 1);
         }
     }
-    if (pLocal2->an140[1] >= 0)
+    if (((short*)&pLocal2->cltmissilea)[1] >= 0)
     {
-        tLocal11.n20 = pLocal2->an140[1];
+        tLocal11.n20 = ((short*)&pLocal2->cltmissilea)[1];
         void* pLocal13 = sub_000000014061AB90(&tLocal11, 0);
         if (pLocal13)
         {
@@ -183,14 +183,14 @@ int sub_000000014089CC10(UNIT* pArg1, int nArg2, int nArg3)
     tLocal5.n28 = nLocal3;
     tLocal5.n3C = nArg2;
     tLocal5.n40 = nArg3;
-    if (pLocal2->an140[1] >= 0 && pLocal2->an140[1] < DataTablesGetNumMissileStats(nLocal1))
+    if (((short*)&pLocal2->cltmissilea)[1] >= 0 && ((short*)&pLocal2->cltmissilea)[1] < DataTablesGetNumMissileStats(nLocal1))
     {
-        tLocal5.n20 = pLocal2->an140[1];
+        tLocal5.n20 = ((short*)&pLocal2->cltmissilea)[1];
         sub_000000014061AB90(&tLocal5, 0);
     }
-    if (pLocal2->an140[0] >= 0 && pLocal2->an140[0] < DataTablesGetNumMissileStats(nLocal1))
+    if (((short*)&pLocal2->cltmissilea)[0] >= 0 && ((short*)&pLocal2->cltmissilea)[0] < DataTablesGetNumMissileStats(nLocal1))
     {
-        tLocal5.n20 = pLocal2->an140[0];
+        tLocal5.n20 = ((short*)&pLocal2->cltmissilea)[0];
         void* pLocal6 = sub_000000014061AB90(&tLocal5, 0);
         if (pLocal6)
             sub_0000000140AF1C20(pLocal6, ((unsigned int(*)(UNIT*))UnitGetDwGameVersion)(pArg1));
@@ -253,20 +253,20 @@ static void sub_000000014089D040(UNIT* pArg1, D2SkillsTxt* pArg2, int nArg3, int
     int nLocal5 = g_0000000145CA3E30[nLocal1];
     int nLocal6 = nLocal2 + nLocal4;
     int nLocal7 = nLocal3 + nLocal5;
-    int nLocal8 = pArg2->an140[0];
+    int nLocal8 = ((short*)&pArg2->cltmissilea)[0];
     if (nLocal8 < 0)
         return;
-    if (pArg2->an140[1] >= 0)
+    if (((short*)&pArg2->cltmissilea)[1] >= 0)
     {
-        if (pArg2->an140[2] >= 0)
+        if (((short*)&pArg2->cltmissilea)[2] >= 0)
         {
             switch (sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg1)), 3))
             {
             case 0:
-                nLocal8 = pArg2->an140[1];
+                nLocal8 = ((short*)&pArg2->cltmissilea)[1];
                 break;
             case 1:
-                nLocal8 = pArg2->an140[2];
+                nLocal8 = ((short*)&pArg2->cltmissilea)[2];
             }
         }
         else
@@ -274,7 +274,7 @@ static void sub_000000014089D040(UNIT* pArg1, D2SkillsTxt* pArg2, int nArg3, int
             switch (sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg1)), 2))
             {
             case 0:
-                nLocal8 = pArg2->an140[1];
+                nLocal8 = ((short*)&pArg2->cltmissilea)[1];
             }
         }
     }
@@ -291,7 +291,7 @@ static void sub_000000014089D040(UNIT* pArg1, D2SkillsTxt* pArg2, int nArg3, int
     void* pLocal10 = sub_000000014061AB90(&tLocal9, 0);
     if (!pLocal10)
         return;
-    int nLocal11 = ((int*)&pArg2->calc)[1];
+    int nLocal11 = ((int*)&pArg2->cltcalc)[1];
     unsigned char nLocal12 = UnitGetGameVersion((UNIT const*)pArg1);
     int nLocal13 = sub_0000000140AE7590(nLocal12, pArg1, (unsigned int)nLocal11, nArg3, nArg4);
     int nLocal14 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg1)), nLocal13);

@@ -6,6 +6,7 @@
 #include "D2Common/CmnAccess.h"
 #include "Fog/NarrowCast.h"
 #include "D2Common/ItemsPrivate.h"
+#include "D2R/TableRows.h"
 
 #define MAX_UNIQUE_ITEM_PROPERTIES 12
 
@@ -13,11 +14,8 @@ struct D2GemPropertyListsStrc;
 struct D2InventoryStrc;
 struct D2ItemKindFlagsStrc;
 struct D2ItemKindStrc;
-struct D2ItemsTxt;
 struct D2PropertyStrc;
-struct D2SkillsTxt_in22240;
 struct D2StatListStrc;
-struct ItemStatCostTxt;
 struct Object_140915220;
 struct Object_140949BF0;
 struct Object_140A7FFC0;
@@ -25,9 +23,7 @@ struct Object_140B1AC30;
 struct Object_140B1AC30_1;
 struct Object_140B1AC30_2;
 struct Object_140B1AC30_3;
-struct Object_140B1AF00;
 struct Object_140B1AF00_1;
-struct Object_140B1AF00_2;
 struct Object_140B1AF00_3;
 struct Object_140B1AF00_4;
 struct Object_140B1B6F0;
@@ -39,10 +35,7 @@ struct Object_140B1BD20;
 struct Object_140B1BDE0;
 struct Object_140B1BDE0_1;
 struct Object_140B1BDE0_2;
-struct Object_140B1C240;
 struct Object_140B1C240_1;
-struct Object_140B1C8A0;
-struct Object_140B1C8A0_1;
 struct Object_140B1C8A0_2;
 struct Object_140B1C8A0_3;
 struct Object_140B1CE30;
@@ -168,96 +161,6 @@ struct D2ItemKindStrc
     bool bSet;                              // 0x00
     int nItemType;                          // 0x04
 };
-struct D2ItemsTxt
-{
-    char _unk0x00[0x80];
-    int n80;                                // 0x80
-    int n84;                                // 0x84
-    int n88;                                // 0x88
-    int n8C;                                // 0x8C
-    int dwAltCode;                          // 0x90
-    char _unk0x94[0x34];
-    int nC8;                                // 0xC8
-    int nCC;                                // 0xCC
-    char _unk0xD0[0x4];
-    int nD4;                                // 0xD4
-    int nD8;                                // 0xD8
-    int nDC;                                // 0xDC
-    int nE0;                                // 0xE0
-    int nE4;                                // 0xE4
-    int nE8;                                // 0xE8
-    int nEC;                                // 0xEC
-    int nF0;                                // 0xF0
-    char _unk0xF4[0x4];
-    int nF8;                                // 0xF8
-    char _unk0xFC[0x6];
-    unsigned short n102;                    // 0x102
-    char _unk0x104[0x9];
-    unsigned char n10D;                     // 0x10D
-    char _unk0x10E[0x1];
-    unsigned char nMinDamage;               // 0x10F
-    unsigned char nMaxDamage;               // 0x110
-    unsigned char n111;                     // 0x111
-    unsigned char n112;                     // 0x112
-    unsigned char n113;                     // 0x113
-    unsigned char n114;                     // 0x114
-    unsigned char n115;                     // 0x115
-    unsigned short n116;                    // 0x116
-    unsigned short n118;                    // 0x118
-    unsigned short n11A;                    // 0x11A
-    unsigned short n11C;                    // 0x11C
-    unsigned char n11E;                     // 0x11E
-    unsigned char n11F;                     // 0x11F
-    char _unk0x120[0x1];
-    unsigned char n121;                     // 0x121
-    unsigned char n122;                     // 0x122
-    char _unk0x123[0x1];
-    bool b124;                              // 0x124
-    char _unk0x125[0x7];
-    unsigned char n12C;                     // 0x12C
-    short nGemOffset;                       // 0x12E
-    short n130;                             // 0x130
-    char _unk0x132[0x7];
-    unsigned char n139;                     // 0x139
-    unsigned char n13A;                     // 0x13A
-    unsigned char bQuestDifficulty;         // 0x13B
-    char _unk0x13C[0x5];
-    unsigned char n141;                     // 0x141
-    unsigned char n142;                     // 0x142
-    char _unk0x143[0x1];
-    unsigned char n144;                     // 0x144
-    bool b145;                              // 0x145
-    bool b146;                              // 0x146
-    unsigned char n147;                     // 0x147
-    unsigned char n148;                     // 0x148
-    unsigned char n149;                     // 0x149
-    char _unk0x14A[0x2];
-    bool b14C;                              // 0x14C
-    unsigned char n14D;                     // 0x14D
-    char _unk0x14E[0x3];
-    unsigned char n151;                     // 0x151
-    unsigned char n152;                     // 0x152
-    char _unk0x153[0x2];
-    unsigned char n155;                     // 0x155
-    char _unk0x156[0x67];
-    unsigned char n1BD;                     // 0x1BD
-};
-struct D2SkillsTxt_in22240
-{
-    char _unk0x00[0x2C];
-    char nCharClass;                        // 0x2C
-    char _unk0x2D[0x1DD];
-    short nItemEffect;                      // 0x20A
-    char _unk0x20C[0x8];
-    short nAiRating;                        // 0x214
-    char _unk0x216[0x26];
-    short n23C;                             // 0x23C
-};
-struct ItemStatCostTxt
-{
-    char _unk0x00[0x14];
-    unsigned char nValShift;                // 0x14
-};
 struct Object_140949BF0
 {
     void* sub_0000000140949BF0(unsigned long long);   // 0x0000000140949BF0
@@ -283,11 +186,6 @@ struct Object_140B1AF00_1
 {
     long long _unk0x00[2];
 };
-struct Object_140B1AF00
-{
-    char _unk0x00[0x98];
-    Object_140B1AF00_1 a98[1];
-};
 struct Object_140B1AF00_3
 {
     long long _unk0x00[2];
@@ -295,14 +193,6 @@ struct Object_140B1AF00_3
 struct Object_140B1AF00_4
 {
     long long _unk0x00[2];
-};
-struct Object_140B1AF00_2
-{
-    char _unk0x00[0x95];
-    unsigned char n95;                  // 0x95
-    char _unk0x96[0x2];
-    Object_140B1AF00_3 a98[9];
-    Object_140B1AF00_4 a128[1];
 };
 struct Object_140B1B6F0
 {
@@ -371,18 +261,6 @@ struct Object_140B1C240_1
 {
     char _unk0x00[0x10];
 };
-#pragma pack(push, 1)
-struct Object_140B1C240
-{
-    char _unk0x00[0x74];
-    Object_140B1C240_1 at74[1];             // 0x74
-};
-#pragma pack(pop)
-struct Object_140B1C8A0
-{
-    char _unk0x00[0x30];
-    short n30;                          // 0x30
-};
 struct Object_140B1C8A0_2
 {
     char _unk0x00[16];
@@ -390,14 +268,6 @@ struct Object_140B1C8A0_2
 struct Object_140B1C8A0_3
 {
     char _unk0x00[16];
-};
-struct Object_140B1C8A0_1
-{
-    char _unk0x00[0xC];
-    int n0C;                            // 0x0C
-    char _unk0x10[0x4];
-    Object_140B1C8A0_2 a14[8];
-    Object_140B1C8A0_3 a94[1];
 };
 struct Object_140B1CE30_1
 {
@@ -903,7 +773,6 @@ extern Fn_140B24000 g_00000001499B50B0[];   // 0x00000001499B50B0
 extern int g_00000001499B51D8;   // 0x00000001499B51D8
 
 
-
 static int ITEMMODS_RollItemRange(UNIT* pArg1, int nMin, int nMax);
 static void* ITEMMODS_GetAffixProperty(Object_140B1CE30* ptMods, unsigned int nMod);
 static D2PropertyStrc* ITEMMODS_GetGradeProperty(Object_140B1CEC0* pRecord, unsigned int nMod);
@@ -1135,7 +1004,7 @@ void sub_0000000140B1AF00(int nArg1, void* pArg2, void* hItem, void* pMods, int 
         {
             break;
         }
-        Object_140B1AF00* pLocal4 = (Object_140B1AF00*)((void*)sub_000000014040F100(nLocal1, ItemGetFileIndex((UNIT*)hItem)));
+        D2UniqueItemsTxt* pLocal4 = (D2UniqueItemsTxt*)((void*)sub_000000014040F100(nLocal1, ItemGetFileIndex((UNIT*)hItem)));
         if (!pLocal4)
         {
             break;
@@ -1143,18 +1012,18 @@ void sub_0000000140B1AF00(int nArg1, void* pArg2, void* hItem, void* pMods, int 
         int nLocal5 = 0;
         for (; nLocal5 < 12; ++nLocal5)
         {
-            if (sub_0000000140A406E0(hItem) && ITEMMODSIsPropertyGroup(&pLocal4->a98[nLocal5]))
+            if (sub_0000000140A406E0(hItem) && ITEMMODSIsPropertyGroup(&((Object_140B1AF00_1*)&pLocal4->prop1)[nLocal5]))
             {
                 continue;
             }
-            ITEMMODS_DispatchPropertyAssign(nLocal1, nArg1, 0, (UNIT*)hItem, 0, 0, 0, nArg6, (short*)(&pLocal4->a98[nLocal5]), 0, 64, 0);
+            ITEMMODS_DispatchPropertyAssign(nLocal1, nArg1, 0, (UNIT*)hItem, 0, 0, 0, nArg6, (short*)(&((Object_140B1AF00_1*)&pLocal4->prop1)[nLocal5]), 0, 64, 0);
         }
         return;
     }
     case 4:
     {
         int nLocal6 = ItemGetFileIndex((UNIT*)hItem);
-        Object_140B1AF00_2* pLocal7 = (Object_140B1AF00_2*)((void*)sub_000000014040F000(nLocal1, nLocal6));
+        D2SetItemsTxt* pLocal7 = (D2SetItemsTxt*)((void*)sub_000000014040F000(nLocal1, nLocal6));
         if (!pLocal7)
         {
             return;
@@ -1164,7 +1033,7 @@ void sub_0000000140B1AF00(int nArg1, void* pArg2, void* hItem, void* pMods, int 
             int nLocal8 = 0;
             for (; nLocal8 < 2; ++nLocal8)
             {
-                ITEMMODS_DispatchPropertyAssign(nLocal1, nArg1, 0, (UNIT*)hItem, 0, 0, 0, nArg6, (short*)(&pLocal7->a98[nLocal8]), 0, 64, 0);
+                ITEMMODS_DispatchPropertyAssign(nLocal1, nArg1, 0, (UNIT*)hItem, 0, 0, 0, nArg6, (short*)(&((Object_140B1AF00_3*)&pLocal7->prop1)[nLocal8]), 0, 64, 0);
             }
         }
         else
@@ -1172,21 +1041,21 @@ void sub_0000000140B1AF00(int nArg1, void* pArg2, void* hItem, void* pMods, int 
             int nLocal9 = 0;
             for (; nLocal9 < 9; ++nLocal9)
             {
-                if (sub_0000000140A406E0(hItem) && ITEMMODSIsPropertyGroup(&pLocal7->a98[nLocal9]))
+                if (sub_0000000140A406E0(hItem) && ITEMMODSIsPropertyGroup(&((Object_140B1AF00_3*)&pLocal7->prop1)[nLocal9]))
                 {
                     continue;
                 }
-                ITEMMODS_DispatchPropertyAssign(nLocal1, nArg1, 0, (UNIT*)hItem, 0, 0, 0, nArg6, (short*)(&pLocal7->a98[nLocal9]), 0, 64, 0);
+                ITEMMODS_DispatchPropertyAssign(nLocal1, nArg1, 0, (UNIT*)hItem, 0, 0, 0, nArg6, (short*)(&((Object_140B1AF00_3*)&pLocal7->prop1)[nLocal9]), 0, 64, 0);
             }
             int nLocal10 = 0;
             for (; nLocal10 < 10; ++nLocal10)
             {
-                if (sub_0000000140A406E0(hItem) && ITEMMODSIsPropertyGroup(&pLocal7->a98[nLocal10]))
+                if (sub_0000000140A406E0(hItem) && ITEMMODSIsPropertyGroup(&((Object_140B1AF00_3*)&pLocal7->prop1)[nLocal10]))
                 {
                     continue;
                 }
                 int nLocal11 = nLocal10 / 2 + 2;
-                ITEMMODS_DispatchPropertyAssign(nLocal1, nArg1, 0, (UNIT*)hItem, 0, 0, 0, nArg6, (short*)(&pLocal7->a128[nLocal10]), !pLocal7->n95 ? 0 : g_0000000145CF4DF0[nLocal11], !pLocal7->n95 ? 64 : g_0000000145CF4DC8[nLocal11], 0);
+                ITEMMODS_DispatchPropertyAssign(nLocal1, nArg1, 0, (UNIT*)hItem, 0, 0, 0, nArg6, (short*)(&((Object_140B1AF00_4*)&pLocal7->aprop1a)[nLocal10]), !pLocal7->addFunc ? 0 : g_0000000145CF4DF0[nLocal11], !pLocal7->addFunc ? 64 : g_0000000145CF4DC8[nLocal11], 0);
             }
         }
         return;
@@ -1218,7 +1087,7 @@ void sub_0000000140B1B580(void* pArg1, UNIT* pArg2)
         D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 1628 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
         BC_ASSERT(ptItemStats);
-        sub_00000001409127B0(pArg2, 31, ITEMSDataTestFlagsDebug(pArg2, 0x10000000, 0x65D, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp") ? ptItemStats->nD8 : ptItemStats->nD4, 0);
+        sub_00000001409127B0(pArg2, 31, ITEMSDataTestFlagsDebug(pArg2, 0x10000000, 0x65D, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp") ? ptItemStats->maxac : ptItemStats->minac, 0);
     }
     if (ItemGetQuality(pArg2) != 2)
     {
@@ -1436,7 +1305,7 @@ void sub_0000000140B1C070(int nArg1, void* pArg2, UNIT* hItem, void* pArg4, int 
 // 0x0000000140B1C240
 int sub_0000000140B1C240(UNIT* pArg1, void* pArg2, int nArg3)
 {
-    Object_140B1C240* pLocal1 = (Object_140B1C240*)ITEMS_GetRunesTxtRecordFromItem(pArg1);
+    D2RunesTxt* pLocal1 = (D2RunesTxt*)ITEMS_GetRunesTxtRecordFromItem(pArg1);
     if (!pLocal1)
         return 0;
     void* pLocal2 = (void*)((unsigned long long(*)(UNIT*, int, int))StatsGetListWithStateOrFlag)(pArg1, 171, 64);
@@ -1448,9 +1317,9 @@ int sub_0000000140B1C240(UNIT* pArg1, void* pArg2, int nArg3)
     if (pLocal4)
         sub_0000000140916380(pLocal4, pArg1);
     int nLocal5 = 0;
-    while (nLocal5 < 7 && sub_0000000140B1BD60((short*)(&pLocal1->at74[nLocal5])))
+    while (nLocal5 < 7 && sub_0000000140B1BD60((short*)(&((Object_140B1C240_1*)&pLocal1->t1code1)[nLocal5])))
     {
-        Object_140B1C240_1* pLocal6 = &pLocal1->at74[nLocal5];
+        Object_140B1C240_1* pLocal6 = &((Object_140B1C240_1*)&pLocal1->t1code1)[nLocal5];
         sub_0000000140B1C070(6, pArg1, (UNIT*)pArg2, nullptr, nLocal5, 0, pLocal6, 171, 64, nullptr);
         ++nLocal5;
     }
@@ -1555,12 +1424,12 @@ void sub_0000000140B1C8A0(void* pArg1, void* pArg2, int nArg3)
         return;
     }
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg2);
-    Object_140B1C8A0* pLocal2 = (Object_140B1C8A0*)((void*)sub_000000014040F000(nLocal1, ItemGetFileIndex((UNIT*)pArg2)));
+    D2SetItemsTxt* pLocal2 = (D2SetItemsTxt*)((void*)sub_000000014040F000(nLocal1, ItemGetFileIndex((UNIT*)pArg2)));
     if (!pLocal2)
     {
         return;
     }
-    Object_140B1C8A0_1* pLocal3 = (Object_140B1C8A0_1*)((void*)sub_00000001408B8550(nLocal1, pLocal2->n30));
+    D2SetsTxt* pLocal3 = (D2SetsTxt*)((void*)sub_00000001408B8550(nLocal1, pLocal2->set));
     if (!pLocal3)
     {
         return;
@@ -1571,7 +1440,7 @@ void sub_0000000140B1C8A0(void* pArg1, void* pArg2, int nArg3)
     int nLocal7 = 0;
     for (; nLocal7 < nLocal6 << 1; ++nLocal7)
     {
-        void* pLocal8 = &pLocal3->a14[nLocal7];
+        void* pLocal8 = &((Object_140B1C8A0_2*)&pLocal3->pcode2a)[nLocal7];
         if (sub_0000000140B1BD60((short*)pLocal8))
         {
             ITEMMODS_DispatchPropertyAssign(nLocal1, 4, pArg1, (UNIT*)pArg2, 0, nLocal7, 0, 0, (short*)pLocal8, nArg3, 0, 0);
@@ -1584,7 +1453,7 @@ void sub_0000000140B1C8A0(void* pArg1, void* pArg2, int nArg3)
     int nLocal9 = 0;
     for (; nLocal9 < 8; ++nLocal9)
     {
-        void* pLocal10 = &pLocal3->a94[nLocal9];
+        void* pLocal10 = &((Object_140B1C8A0_3*)&pLocal3->fcode1)[nLocal9];
         if (!sub_0000000140B1BD60((short*)pLocal10))
         {
             break;
@@ -1730,11 +1599,11 @@ static void ITEMMODS_SetItemBaseStats(unsigned char nArg1, UNIT* pArg2, int nArg
     {
     case 16:
     case 31:
-        if (ITEMSIsA(pArg2, 50) && pLocal2->nD8 != 0)
+        if (ITEMSIsA(pArg2, 50) && pLocal2->maxac != 0)
         {
             int nLocal3 = STATLIST_GetUnitBaseStat(pArg2, 31, 0);
-            if (nLocal3 <= pLocal2->nD8)
-                nLocal3 = pLocal2->nD8 + 1;
+            if (nLocal3 <= pLocal2->maxac)
+                nLocal3 = pLocal2->maxac + 1;
             STATLIST_SetUnitStat(pArg2, 31, nLocal3, 0);
         }
         break;
@@ -1742,24 +1611,24 @@ static void ITEMMODS_SetItemBaseStats(unsigned char nArg1, UNIT* pArg2, int nArg
     case 22:
         if (ITEMSIsA(pArg2, 45))
         {
-            if (pLocal2->nMaxDamage)
-                STATLIST_SetUnitStat(pArg2, 22, pLocal2->nMaxDamage, 0);
-            if (pLocal2->n114)
-                STATLIST_SetUnitStat(pArg2, 24, pLocal2->n114, 0);
-            if (ITEMS_CheckIfThrowable(pArg2) && pLocal2->n112)
-                STATLIST_SetUnitStat(pArg2, 160, pLocal2->n112, 0);
+            if (pLocal2->maxdam)
+                STATLIST_SetUnitStat(pArg2, 22, pLocal2->maxdam, 0);
+            if (pLocal2->n2handmaxdam)
+                STATLIST_SetUnitStat(pArg2, 24, pLocal2->n2handmaxdam, 0);
+            if (ITEMS_CheckIfThrowable(pArg2) && pLocal2->maxmisdam)
+                STATLIST_SetUnitStat(pArg2, 160, pLocal2->maxmisdam, 0);
         }
         break;
     case 18:
     case 21:
         if (ITEMSIsA(pArg2, 45))
         {
-            if (pLocal2->nMinDamage)
-                STATLIST_SetUnitStat(pArg2, 21, pLocal2->nMinDamage, 0);
-            if (pLocal2->n113)
-                STATLIST_SetUnitStat(pArg2, 23, pLocal2->n113, 0);
-            if (ITEMS_CheckIfThrowable(pArg2) && pLocal2->n111)
-                STATLIST_SetUnitStat(pArg2, 159, pLocal2->n111, 0);
+            if (pLocal2->mindam)
+                STATLIST_SetUnitStat(pArg2, 21, pLocal2->mindam, 0);
+            if (pLocal2->n2handmindam)
+                STATLIST_SetUnitStat(pArg2, 23, pLocal2->n2handmindam, 0);
+            if (ITEMS_CheckIfThrowable(pArg2) && pLocal2->minmisdam)
+                STATLIST_SetUnitStat(pArg2, 159, pLocal2->minmisdam, 0);
         }
     }
 }
@@ -1969,11 +1838,11 @@ int ITEMMODS_AssignMinDamage(unsigned char nArg1, int nArg2, void* pArg3, void* 
     {
         pLocal2 = (D2ItemsTxt*)DataTables_GetItemsTxt(nArg1, UnitGetClassEx((UNIT*)pArg4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp", 871));
     }
-    if (!ITEMSIsA((UNIT*)pArg4, 45) || pLocal2->nMinDamage || !pLocal2->n113)
+    if (!ITEMSIsA((UNIT*)pArg4, 45) || pLocal2->mindam || !pLocal2->n2handmindam)
     {
         ((int(*)(unsigned char, int, void*, void*, int, int, int, int, int, int, void*))ITEMMODS_AddValueStatEx)(nArg1, nArg2, pArg3, pArg4, nLocal1, 21, nArg7, 0, nArg8, nArg9, pArg10);
     }
-    if (!ITEMSIsA((UNIT*)pArg4, 45) || pLocal2->n113 || !pLocal2->nMinDamage)
+    if (!ITEMSIsA((UNIT*)pArg4, 45) || pLocal2->n2handmindam || !pLocal2->mindam)
     {
         ((int(*)(unsigned char, int, void*, void*, int, int, int, int, int, int, void*))ITEMMODS_AddValueStatEx)(nArg1, nArg2, pArg3, pArg4, nLocal1, 23, nArg7, 0, nArg8, nArg9, pArg10);
     }
@@ -1999,11 +1868,11 @@ int ITEMMODS_AssignMaxDamage(unsigned char nArg1, int nArg2, void* pArg3, void* 
     {
         pLocal2 = (D2ItemsTxt*)DataTables_GetItemsTxt(nArg1, UnitGetClassEx((UNIT*)pArg4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp", 896));
     }
-    if (!ITEMSIsA((UNIT*)pArg4, 45) || pLocal2->nMaxDamage || !pLocal2->n114)
+    if (!ITEMSIsA((UNIT*)pArg4, 45) || pLocal2->maxdam || !pLocal2->n2handmaxdam)
     {
         ((int(*)(unsigned char, int, void*, void*, int, int, int, int, int, int, void*))ITEMMODS_AddValueStatEx)(nArg1, nArg2, pArg3, pArg4, nLocal1, 22, nArg7, 0, nArg8, nArg9, pArg10);
     }
-    if (!ITEMSIsA((UNIT*)pArg4, 45) || pLocal2->n114 || !pLocal2->nMinDamage)
+    if (!ITEMSIsA((UNIT*)pArg4, 45) || pLocal2->n2handmaxdam || !pLocal2->mindam)
     {
         ((int(*)(unsigned char, int, void*, void*, int, int, int, int, int, int, void*))ITEMMODS_AddValueStatEx)(nArg1, nArg2, pArg3, pArg4, nLocal1, 24, nArg7, 0, nArg8, nArg9, pArg10);
     }
@@ -2033,15 +1902,15 @@ int ITEMMODS_AssignDamagePercent(unsigned char nArg1, int nArg2, void* pArg3, vo
         }
 #line 926 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
         BC_ASSERT(ptItemStats);
-        int nLocal3 = ptItemStats->n114 > ptItemStats->nMaxDamage ? ptItemStats->n114 : ptItemStats->nMaxDamage;
+        int nLocal3 = ptItemStats->n2handmaxdam > ptItemStats->maxdam ? ptItemStats->n2handmaxdam : ptItemStats->maxdam;
         int nLocal4 = nLocal3 + nLocal3 * nLocal1 / 100;
         if (ITEMSIsA((UNIT*)pArg4, 45) && nLocal4 <= nLocal3)
         {
-            if (ptItemStats->nMinDamage)
+            if (ptItemStats->mindam)
             {
                 ((int(*)(unsigned char, int, void*, void*, int, int, int, int, int, int, void*))ITEMMODS_AddValueStatEx)(nArg1, nArg2, pArg3, pArg4, 1, 22, nArg7, 0, nArg8, nArg9, pArg10);
             }
-            if (ptItemStats->n113)
+            if (ptItemStats->n2handmindam)
             {
                 ((int(*)(unsigned char, int, void*, void*, int, int, int, int, int, int, void*))ITEMMODS_AddValueStatEx)(nArg1, nArg2, pArg3, pArg4, 1, 24, nArg7, 0, nArg8, nArg9, pArg10);
             }
@@ -2189,12 +2058,12 @@ int ITEMMODS_AssignStatPair(unsigned char nArg1, int nArg2, void* pArg3, void* p
         {
             pLocal5 = (D2ItemsTxt*)DataTables_GetItemsTxt(nArg1, UnitGetClassEx((UNIT*)pArg4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp", 0x44B));
         }
-        if (!ITEMSIsA((UNIT*)pArg4, 45) || pLocal5->nMaxDamage || !pLocal5->n114)
+        if (!ITEMSIsA((UNIT*)pArg4, 45) || pLocal5->maxdam || !pLocal5->n2handmaxdam)
         {
             ((int(*)(unsigned char, int, void*, void*, int, int, int, int, int, int, void*))ITEMMODS_AddValueStatEx)(nArg1, nArg2, pArg3, pArg4, nLocal1, 21, nArg7, 0, nArg8, nArg9, pArg10);
             ((int(*)(unsigned char, int, void*, void*, int, int, int, int, int, int, void*))ITEMMODS_AddValueStatEx)(nArg1, nArg2, pArg3, pArg4, nLocal2, 22, nArg7, 0, nArg8, nArg9, pArg10);
         }
-        if (!ITEMSIsA((UNIT*)pArg4, 45) || pLocal5->n114 || !pLocal5->nMinDamage)
+        if (!ITEMSIsA((UNIT*)pArg4, 45) || pLocal5->n2handmaxdam || !pLocal5->mindam)
         {
             ((int(*)(unsigned char, int, void*, void*, int, int, int, int, int, int, void*))ITEMMODS_AddValueStatEx)(nArg1, nArg2, pArg3, pArg4, nLocal1, 23, nArg7, 0, nArg8, nArg9, pArg10);
             ((int(*)(unsigned char, int, void*, void*, int, int, int, int, int, int, void*))ITEMMODS_AddValueStatEx)(nArg1, nArg2, pArg3, pArg4, nLocal2, 24, nArg7, 0, nArg8, nArg9, pArg10);
@@ -2446,7 +2315,7 @@ static int ItemModsAddProperty(GameVersion ver, int nUnused, UNIT* hUnit, UNIT* 
         return 0;
 #line 2293 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
     BC_ASSERT(ver != GameVersion::Invalid);
-    ItemStatCostTxt* ptStat = ((ItemStatCostTxt*)DataTablesGetItemStatCost((unsigned char)ver, nStat));
+    D2ItemStatCostTxt* ptStat = ((D2ItemStatCostTxt*)DataTablesGetItemStatCost((unsigned char)ver, nStat));
     if (!ptStat)
         return 0;
     StatList* hList = ((StatList*)ITEMMODS_GetOrCreateStatList(hUnit, hItem, nState, nFlags));
@@ -2456,13 +2325,13 @@ static int ItemModsAddProperty(GameVersion ver, int nUnused, UNIT* hUnit, UNIT* 
         return 0;
     if (bSet)
     {
-        StatListSetStat((unsigned char)ver, hList, nStat, nValue << ptStat->nValShift, nParam);
+        StatListSetStat((unsigned char)ver, hList, nStat, nValue << ptStat->valshift, nParam);
         if (nStat == 58 && !STATLIST_GetStatValue((unsigned char)ver, (D2StatListStrc*)hList, 326, 0))
             StatListSetStat((unsigned char)ver, hList, 326, 1, 0);
     }
     else
     {
-        StatListAddStat((unsigned char)ver, hList, nStat, nValue << ptStat->nValShift, nParam);
+        StatListAddStat((unsigned char)ver, hList, nStat, nValue << ptStat->valshift, nParam);
         if (nStat == 58)
             StatListAddStat((unsigned char)ver, hList, 326, 1, 0);
     }
@@ -2829,7 +2698,7 @@ int ITEMMODS_PropertyFunc11(unsigned char nArg1, int nArg2, void* pArg3, void* p
     int nLocal3 = ItemGetItemLevel((UNIT*)pArg4);
     int nLocal4 = ptProperty->n0C;
     int nLocal5 = sub_0000000140B1C740(nArg1, nLocal4, nLocal3, nLocal1);
-    D2SkillsTxt_in22240* pLocal6 = (D2SkillsTxt_in22240*)SKILLS_GetSkillsTxtRecord(nArg1, nLocal1);
+    D2SkillsTxt* pLocal6 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nArg1, nLocal1);
 #line 2926 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
     BC_ASSERT_TEXT(pLocal6 && pLocal6->nItemEffect, "ptSkill && ptSkill->nItemEffect != 0");
     int nLocal7 = (nLocal1 << 6) + (nLocal5 & 63);

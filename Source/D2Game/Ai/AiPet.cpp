@@ -17,7 +17,6 @@ struct D2GameCreateInfoStrc;
 struct D2IsRecentTarget;
 struct D2MatchesTarget;
 struct D2MonStats2Txt;
-struct D2MonsterRowStrc;
 struct D2PetAiParamsStrc;
 struct D2PetEntriesStrc;
 struct D2PetGoalStrc;
@@ -73,7 +72,6 @@ struct Object_140F01AC0_13;
 struct Object_140F01AC0_14;
 struct Object_140F01AC0_1;
 struct Object_140F01AC0_2;
-struct Object_140F01AC0_4;
 struct Object_140F01AC0_5;
 struct Object_140F01AC0_8;
 struct Object_140F01AC0_9;
@@ -193,11 +191,6 @@ struct D2MatchesTarget
     UNIT** phTarget;                        // 0x00
 
     D2MatchesTarget(UNIT*& hTarget);   // 0x0000000140F0B580
-};
-struct D2MonsterRowStrc
-{
-    char _unk0x00[0xF2];
-    unsigned char anDrain[3];               // 0xF2
 };
 struct D2RecentTargetsStrc
 {
@@ -553,12 +546,6 @@ struct Object_140F01AC0_2
     char _unk0x18[0xC];
     unsigned char n24;                  // 0x24
     unsigned char n25;                  // 0x25
-};
-struct Object_140F01AC0_4
-{
-    char _unk0x00[0x24];
-    unsigned char a24[124];
-    short nA0;                          // 0xA0
 };
 struct Object_140F01AC0_5
 {
@@ -1585,26 +1572,26 @@ static void AIPET_InitParamsFromStats(D2GameStrc* ptGame, UNIT* hPet, UNIT* hOwn
     *ptParams = D2PetAiParamsStrc{};
     if (ptTick->ptStats)
     {
-        ptParams->nMaxDistanceSq = ptTick->ptStats->anAiParams1[0] * ptTick->ptStats->anAiParams1[0];
-        ptParams->nTeleportDistanceSq = ptTick->ptStats->anAiParams1[1] * ptTick->ptStats->anAiParams1[1];
-        ptParams->nSpeed = ptTick->ptStats->anAiParams1[2];
-        ptParams->nWanderChance = ptTick->ptStats->anAiParams2[0];
-        ptParams->n10 = ptTick->ptStats->anAiParams2[1];
-        ptParams->nFlags = ptTick->ptStats->anAiParams2[2];
-        ptParams->n18 = ((const int&(*)(const int&, const int&, const int&))sub_0000000140502C70)(ptTick->ptStats->anAiParams3[0], sub_0000000140F0AA20(0), sub_0000000140F0AA20(2));
-        ptParams->b1C = ptTick->ptStats->anAiParams3[1];
-        ptParams->n20 = ((const int&(*)(const int&, const int&, const int&))sub_0000000140502C70)(ptTick->ptStats->anAiParams3[2], sub_0000000140F0AA10(0), sub_0000000140F0AA10(1));
-        ptParams->n24 = ptTick->ptStats->anAiParams4[0];
-        ptParams->n28 = (unsigned char)((const int&(*)(const int&, const int&, const int&))sub_0000000140502C70)(ptTick->ptStats->anAiParams4[1], 0, 13);
-        ptParams->nBaseScore = ptTick->ptStats->anAiParams4[2];
-        ptParams->n30 = ptTick->ptStats->anAiParams5[0] * ptTick->ptStats->anAiParams5[0];
-        ptParams->n34 = ptTick->ptStats->anAiParams5[1] * ptTick->ptStats->anAiParams5[1];
-        ptParams->n38 = ptTick->ptStats->anAiParams5[2];
-        ptParams->nMinDistanceSq = ptTick->ptStats->anAiParams6[0] * ptTick->ptStats->anAiParams6[0];
-        ptParams->nTooFar = ptTick->ptStats->anAiParams6[1] * ptTick->ptStats->anAiParams6[1];
-        ptParams->n44 = ptTick->ptStats->anAiParams6[2];
-        ptParams->nRandom = ptTick->ptStats->anAiParams7[0];
-        ptParams->n4C = ptTick->ptStats->anAiParams7[1];
+        ptParams->nMaxDistanceSq = ptTick->ptStats->aip1[0] * ptTick->ptStats->aip1[0];
+        ptParams->nTeleportDistanceSq = ptTick->ptStats->aip1[1] * ptTick->ptStats->aip1[1];
+        ptParams->nSpeed = ptTick->ptStats->aip1[2];
+        ptParams->nWanderChance = ptTick->ptStats->aip2[0];
+        ptParams->n10 = ptTick->ptStats->aip2[1];
+        ptParams->nFlags = ptTick->ptStats->aip2[2];
+        ptParams->n18 = ((const int&(*)(const int&, const int&, const int&))sub_0000000140502C70)(ptTick->ptStats->aip3[0], sub_0000000140F0AA20(0), sub_0000000140F0AA20(2));
+        ptParams->b1C = ptTick->ptStats->aip3[1];
+        ptParams->n20 = ((const int&(*)(const int&, const int&, const int&))sub_0000000140502C70)(ptTick->ptStats->aip3[2], sub_0000000140F0AA10(0), sub_0000000140F0AA10(1));
+        ptParams->n24 = ptTick->ptStats->aip4[0];
+        ptParams->n28 = (unsigned char)((const int&(*)(const int&, const int&, const int&))sub_0000000140502C70)(ptTick->ptStats->aip4[1], 0, 13);
+        ptParams->nBaseScore = ptTick->ptStats->aip4[2];
+        ptParams->n30 = ptTick->ptStats->aip5[0] * ptTick->ptStats->aip5[0];
+        ptParams->n34 = ptTick->ptStats->aip5[1] * ptTick->ptStats->aip5[1];
+        ptParams->n38 = ptTick->ptStats->aip5[2];
+        ptParams->nMinDistanceSq = ptTick->ptStats->aip6[0] * ptTick->ptStats->aip6[0];
+        ptParams->nTooFar = ptTick->ptStats->aip6[1] * ptTick->ptStats->aip6[1];
+        ptParams->n44 = ptTick->ptStats->aip6[2];
+        ptParams->nRandom = ptTick->ptStats->aip7[0];
+        ptParams->n4C = ptTick->ptStats->aip7[1];
     }
     ptParams->hTarget = sub_0000000140EFF030_GetOwner(ptGame, hPet);
     ptParams->n58 = ptTick->ptAiControl->nParam0;
@@ -2069,36 +2056,36 @@ static void sub_0000000140F01AC0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, D2
         if (pLocal8->n24 == 1 && !pLocal8->n25)
         {
             pLocal8->p00 = 0;
-            Object_140F01AC0_4* pLocal9 = (Object_140F01AC0_4*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, pLocal8->n14);
-            if (!pLocal9 || pLocal9->nA0 < 0 || pLocal9->nA0 >= DataTablesGetNumStates(pArg1->gameVersion))
+            D2SkillsTxt* pLocal9 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, pLocal8->n14);
+            if (!pLocal9 || pLocal9->wAuraState < 0 || pLocal9->wAuraState >= DataTablesGetNumStates(pArg1->gameVersion))
             {
                 continue;
             }
-            D2StatesTxt* pLocal10 = (D2StatesTxt*)((void*)sub_000000014070C680(pArg1->gameVersion, pLocal9->nA0));
+            D2StatesTxt* pLocal10 = (D2StatesTxt*)((void*)sub_000000014070C680(pArg1->gameVersion, pLocal9->wAuraState));
             if (!pLocal10)
             {
                 continue;
             }
             Object_140F01AC0_5* pLocal11 = (Object_140F01AC0_5*)sub_0000000140F0AB60((Object_140F0AB60*)(&tLocal1), pLocal8);
-            if (pLocal9->a24[3] & ((int*)gdwBitMasks)[2])
+            if (pLocal9->flags[3] & ((int*)gdwBitMasks)[2])
             {
                 pLocal11->n4C = 1;
                 nLocal3 = 1;
             }
-            if (pLocal9->a24[3] & ((int*)gdwBitMasks)[1])
+            if (pLocal9->flags[3] & ((int*)gdwBitMasks)[1])
             {
                 pLocal11->n4D = 1;
                 nLocal4 = 1;
             }
-            if (pLocal10->wGroup)
+            if (pLocal10->group)
             {
-                pLocal11->n48 = pLocal10->wGroup;
+                pLocal11->n48 = pLocal10->group;
                 nLocal2 = 1;
             }
             else
             {
                 void* pLocal12 = &pLocal11->n08;
-                int nLocal13 = pLocal9->nA0;
+                int nLocal13 = pLocal9->wAuraState;
                 sub_0000000140F0F450(pLocal12, &nLocal13);
             }
         }
@@ -2114,7 +2101,7 @@ static void sub_0000000140F01AC0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, D2
         for (; nLocal14 < DataTablesGetNumStates(pArg1->gameVersion); ++nLocal14)
         {
             D2StatesTxt* pLocal15 = (D2StatesTxt*)((void*)sub_000000014070C680(pArg1->gameVersion, nLocal14));
-            if (!pLocal15 || !pLocal15->wGroup)
+            if (!pLocal15 || !pLocal15->group)
             {
                 continue;
             }
@@ -2124,7 +2111,7 @@ static void sub_0000000140F01AC0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, D2
             for (; pLocal17 != pLocal18; pLocal17 = (Object_140F01AC0_8*)(&pLocal17->n50))
             {
                 Object_140F01AC0_9* pLocal19 = (Object_140F01AC0_9*)pLocal17;
-                if (pLocal19->n48 && pLocal15->wGroup == pLocal19->n48)
+                if (pLocal19->n48 && pLocal15->group == pLocal19->n48)
                 {
                     void* pLocal20 = &pLocal19->n08;
                     int nLocal21 = nLocal14;
@@ -2188,9 +2175,9 @@ static void sub_0000000140F02070(unsigned char nArg1, void* pArg2, Object_140F0A
             if (!pLocal7)
                 continue;
             Object_140F02070_2* pLocal8 = (Object_140F02070_2*)sub_0000000140F0AB60(pArg3, pLocal5);
-            if (pLocal7->wGroup)
+            if (pLocal7->group)
             {
-                pLocal8->n48 = pLocal7->wGroup;
+                pLocal8->n48 = pLocal7->group;
                 nLocal1 = 1;
             }
             else
@@ -2208,14 +2195,14 @@ static void sub_0000000140F02070(unsigned char nArg1, void* pArg2, Object_140F0A
         for (int nLocal11 = 0; nLocal11 < DataTablesGetNumStates(nArg1); ++nLocal11)
         {
             D2StatesTxt* pLocal12 = (D2StatesTxt*)((void*)sub_000000014070C680(nArg1, nLocal11));
-            if (!pLocal12 || !pLocal12->wGroup)
+            if (!pLocal12 || !pLocal12->group)
                 continue;
             Object_140F0AB60* pLocal13 = pArg3;
             Object_140F02070_4* pLocal14 = (Object_140F02070_4*)sub_0000000140F0EC40(pLocal13);
             for (Object_140F02070_4* pLocal15 = (Object_140F02070_4*)sub_0000000140F0EFB0((Object_140F0EFB0_1*)pLocal13); pLocal14 != pLocal15; ++pLocal14)
             {
                 Object_140F02070_4* pLocal16 = pLocal14;
-                if (pLocal16->n48 != 0 && pLocal12->wGroup == pLocal16->n48)
+                if (pLocal16->n48 != 0 && pLocal12->group == pLocal16->n48)
                 {
                     void* pLocal17 = &pLocal16->n08;
                     int nLocal18 = nLocal11;
@@ -2233,7 +2220,7 @@ int sub_0000000140F02360(unsigned char nArg1, Object_140F02360* pArg2, Object_14
     if (!pArg2->n25)
     {
         D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nArg1, pArg2->n14);
-        if (pLocal2 && ((unsigned char*)&pLocal2->anFlags)[3] & gdwBitMasks[0])
+        if (pLocal2 && ((unsigned char*)&pLocal2->flags)[3] & gdwBitMasks[0])
             nLocal1 |= sub_0000000140F0AA50(8);
     }
     int nLocal3;
@@ -2346,7 +2333,7 @@ static int AIPET_SearchCallback(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, 
         if (ptSearch->nWanted & (sub_0000000140F0AA50(8) | sub_0000000140F0AA50(1)))
         {
             D2LevelsTxt* ptLevelsTxt = DATATBLS_GetLevelsTxtRecord(ptGame->gameVersion, RoomGetLevelID((ROOM*)(UnitGetRoom(hUnit))));
-            if (ptLevelsTxt && ptLevelsTxt->n37 > 0 && nDistance > ptLevelsTxt->n37 * ptLevelsTxt->n37)
+            if (ptLevelsTxt && ptLevelsTxt->MonSpcWalk > 0 && nDistance > ptLevelsTxt->MonSpcWalk * ptLevelsTxt->MonSpcWalk)
                 bCanShoot = AIUTIL_HasClearApproachToTarget(hUnit, hTarget) ? true : false;
             else
                 bCanShoot = !UNITS_TestCollisionWithUnit(hUnit, hTarget, 4);
@@ -2701,8 +2688,8 @@ static void AIPET_RateSkill(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hOwner, D2Pet
         skillData = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, outRating.nSkill));
         if (skillData)
         {
-            nScore = skillData->nAiRating / 4 + outRating.nLevel + skillData->n2DA;
-            if (skillData->anFlags[0] & gdwBitMasks[2])
+            nScore = skillData->reqlevel / 4 + outRating.nLevel + skillData->aibonus;
+            if (skillData->flags[0] & gdwBitMasks[2])
             {
                 int nSummoned = sub_00000001409D61F0(hUnit, outRating.nSkill);
                 if (nSummoned > 3)
@@ -2712,7 +2699,7 @@ static void AIPET_RateSkill(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hOwner, D2Pet
                 }
                 nScore += ptParams->n4C;
             }
-            if (skillData->anFlags[0] & gdwBitMasks[3])
+            if (skillData->flags[0] & gdwBitMasks[3])
             {
                 if (ptParams->n6C > 0)
                     nScore += ptParams->n6C * (sub_0000000140F0AA30(5) / 2);
@@ -2722,7 +2709,7 @@ static void AIPET_RateSkill(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hOwner, D2Pet
             if (outRating.target)
             {
                 int nResist = 0;
-                switch (skillData->n284)
+                switch (skillData->EType)
                 {
                 case 0:
             nResist = StatsGetCurrentStat(outRating.target, 36, 0);
@@ -2770,13 +2757,13 @@ static void AIPET_RateSkill(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hOwner, D2Pet
             return;
         bool bHasState = false;
         D2StatesTxt* ptStatesTxt = ((D2StatesTxt*)sub_000000014070C680(ptGame->gameVersion, skillData->wAuraTargetState));
-        if (ptStatesTxt && ptStatesTxt->wGroup)
+        if (ptStatesTxt && ptStatesTxt->group)
         {
-            int nGroup = ptStatesTxt->wGroup;
+            int nGroup = ptStatesTxt->group;
             for (int i = 0; i < DataTablesGetNumStates(ptGame->gameVersion); i++)
             {
                 ptStatesTxt = ((D2StatesTxt*)sub_000000014070C680(ptGame->gameVersion, i));
-                if (!ptStatesTxt || ptStatesTxt->wGroup != nGroup)
+                if (!ptStatesTxt || ptStatesTxt->group != nGroup)
                     continue;
                 if (StatsGetState(outRating.target, i))
                 {
@@ -2808,7 +2795,7 @@ static void AIPET_RateSkill(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hOwner, D2Pet
             }
             const unsigned char bAll = 1;
             int nPets = sub_0000000140D78400(hOwner, skillData->bPetType, bAll);
-            int nMaxPets = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(skillData->dwPetMax), outRating.nSkill, outRating.nLevel);
+            int nMaxPets = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(skillData->petmax), outRating.nSkill, outRating.nLevel);
             if (nPets >= nMaxPets)
             {
                 outRating.nScore = sub_0000000140F0AA30((int)0x80000000);
@@ -2913,7 +2900,7 @@ static void AIPET_RateSkill(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hOwner, D2Pet
             hWounded = hUnit;
             nLifePercent = ptParams->nLifePercent;
         }
-        else if (skillData && (skillData->anFlags[3] & gdwBitMasks[2]) && hOwner && ptParams->nOwnerLifePercent <= 66)
+        else if (skillData && (skillData->flags[3] & gdwBitMasks[2]) && hOwner && ptParams->nOwnerLifePercent <= 66)
         {
             hWounded = hOwner;
             nLifePercent = ptParams->nOwnerLifePercent;
@@ -2936,11 +2923,11 @@ static void AIPET_RateSkill(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hOwner, D2Pet
         BC_ASSERT(outRating.target);
         if (UnitGetType(outRating.target) == 1)
         {
-            D2MonsterRowStrc* ptMonster = ((D2MonsterRowStrc*)sub_0000000140C1DDE0(outRating.target));
+            D2MonStatsTxt* ptMonster = ((D2MonStatsTxt*)sub_0000000140C1DDE0(outRating.target));
             if (ptMonster)
             {
                 const D2GameCreateInfoStrc& tInfo = ((D2GameCreateInfoStrc(*)(D2GameStrc*, UNIT*))sub_0000000140C99B60)(ptGame, outRating.target);
-                if (ptMonster->anDrain[tInfo.nDifficulty] < 25)
+                if (ptMonster->Drain[tInfo.nDifficulty] < 25)
                 {
                     outRating.nScore = sub_0000000140F0AA30((int)0x80000000);
                     return;
@@ -2981,7 +2968,7 @@ static void AIPET_RateSkill(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hOwner, D2Pet
 void sub_0000000140F05150(D2GameStrc* pArg1, void* pArg2, void* pArg3, D2PetAiParamsStrc* pArg4, Object_140F05150_2* pArg5, Object_140F05150* pArg6)
 {
     D2SkillsTxt* pLocal1 = pArg6->n25 ? nullptr : (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, pArg6->n14);
-    if (pLocal1 && ((unsigned char*)&pLocal1->anFlags)[3] & gdwBitMasks[0] && pArg5->p18)
+    if (pLocal1 && ((unsigned char*)&pLocal1->flags)[3] & gdwBitMasks[0] && pArg5->p18)
     {
         pArg6->p00 = pArg5->p18;
         ((void(*)(void*, void*, void*, void*, void*, void*))AIPET_RateSkill)(pArg1, pArg2, pArg3, pArg4, &pArg5->n28, pArg6);
@@ -3090,7 +3077,7 @@ bool sub_0000000140F05760(D2GameStrc* pArg1, UNIT* pArg2, D2PetAiParamsStrc* pAr
             else
                 nLocal2 = ((int(*)(D2GameStrc*, UNIT*, int, UNIT*))sub_0000000140CC9740)(pArg1, pArg2, pArg5->n1C, pArg5->hTarget) ? true : false;
             D2SkillsTxt* pLocal5 = pArg5->n25 ? nullptr : (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, pArg5->n14);
-            if (nLocal2 && pLocal5 && ((unsigned char*)&pLocal5->anFlags)[1] & gdwBitMasks[3])
+            if (nLocal2 && pLocal5 && ((unsigned char*)&pLocal5->flags)[1] & gdwBitMasks[3])
                 nLocal1 = 1;
         }
     }
@@ -3826,8 +3813,8 @@ void sub_0000000140F0CF80(Object_140F0CF80* pArg1, void* pArg2)
         D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(*pArg1->p10, tLocal2.n14);
         if (pLocal3)
         {
-            tLocal2.n24 = pLocal3->nAiKind;
-            if (((unsigned char*)&pLocal3->anFlags)[0] & gdwBitMasks[2])
+            tLocal2.n24 = pLocal3->aitype;
+            if (((unsigned char*)&pLocal3->flags)[0] & gdwBitMasks[2])
             {
                 int nLocal4 = sub_00000001409D61F0((UNIT*)(*pArg1->p00), tLocal2.n14);
                 pArg1->p08->n6C += nLocal4;

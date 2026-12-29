@@ -6,21 +6,14 @@
 #include "bc/assert.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/MonstersPrivate.h"
+#include "D2R/TableRows.h"
 
 
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
-struct D2SkillsTxt_inDC0E0;
 struct Object_14095E090_1;
 struct Object_140ADB6F0;
-struct Object_140ADB6F0_1;
 struct Object_140ADB7C0;
-struct Object_140ADB9C0;
-struct Object_140ADBBB0;
-struct Object_140ADBC60;
-struct Object_140ADBD30;
-struct Object_140ADBEE0;
-struct Object_140ADC0E0;
 struct Object_140ADC300;
 struct Object_140ADC300_1;
 struct Object_140ADC300_2;
@@ -28,14 +21,7 @@ struct Object_140ADC300_3;
 struct Object_140ADCE90;
 struct Object_140ADCE90_1;
 struct Object_140ADCFD0;
-struct Object_140ADD070;
-struct Object_140ADD130;
-struct Object_140ADD1C0;
-struct Object_140ADD250;
-struct Object_140ADD320;
 struct Object_140ADD320_1;
-struct Object_140ADD550;
-struct Object_140ADD550_1;
 struct Object_140ADD870;
 struct Object_140ADD940;
 struct Object_140ADDA40;
@@ -45,60 +31,15 @@ struct Source_140ADDB10;
 enum { MONMODE_DEATH = 0, MONMODE_DEAD = 12 };
 enum class Byte : unsigned char {};
 
-struct D2SkillsTxt_inDC0E0
-{
-    char _unk0x00[0x110];
-    short nSummon;                          // 0x110
-    char _unk0x112[0x1];
-    char bSummonMode;                       // 0x113
-};
 struct Object_140ADB6F0
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
 };
-struct Object_140ADB6F0_1
-{
-    char _unk0x00[0x104];
-    unsigned char an104[1];                 // 0x104
-};
 struct Object_140ADB7C0
 {
     char _unk0x00[0x2C];
     int n2C;                                // 0x2C
-};
-struct Object_140ADB9C0
-{
-    char _unk0x00[0x13F];
-    unsigned char n13F;                 // 0x13F
-};
-struct Object_140ADBBB0
-{
-    char _unk0x00[0x3C];
-    unsigned char an3C[1];                  // 0x3C
-};
-struct Object_140ADBC60
-{
-    char _unk0x00[0x3C];
-    unsigned char an3C[1];                  // 0x3C
-};
-struct Object_140ADBD30
-{
-    char _unk0x00[0x3C];
-    unsigned char an3C[1];                  // 0x3C
-};
-struct Object_140ADBEE0
-{
-    char _unk0x00[0x3C];
-    unsigned char an3C[1];                  // 0x3C
-};
-struct Object_140ADC0E0
-{
-    char _unk0x00[0x54];
-    short n54;                              // 0x54
-    char c56;                               // 0x56
-    char c57;                               // 0x57
-    char c58;                               // 0x58
 };
 struct Object_140ADC300
 {
@@ -129,34 +70,6 @@ struct Object_140ADCFD0
     char _unk0x00[0xC];
     int n0C;                                // 0x0C
 };
-struct Object_140ADD070
-{
-    char _unk0x00[0x80];
-    short n80;                              // 0x80
-    short n82;                              // 0x82
-};
-struct Object_140ADD130
-{
-    char _unk0x00[0x80];
-    short n80;                          // 0x80
-};
-struct Object_140ADD1C0
-{
-    char _unk0x00[0x82];
-    short n82;                              // 0x82
-};
-struct Object_140ADD250
-{
-    char _unk0x00[0x3C];
-    unsigned char an3C[1];                  // 0x3C
-};
-struct Object_140ADD320
-{
-    char _unk0x00[0x87];
-    unsigned char n87;                      // 0x87
-    char _unk0x88[0x74];
-    short anFC[1];                          // 0xFC
-};
 struct Object_140ADD320_1
 {
     int n00;                                // 0x00
@@ -164,22 +77,6 @@ struct Object_140ADD320_1
     int n08;                                // 0x08
     int n0C;                                // 0x0C
     int n10;                                // 0x10
-};
-struct Object_140ADD550
-{
-    char _unk0x00[0x1E];
-    short an1E[1];                          // 0x1E
-    char _unk0x20[0x1B];
-    unsigned char n3B;                      // 0x3B
-    char _unk0x3C[0x2];
-    short an3E[1];                          // 0x3E
-};
-struct Object_140ADD550_1
-{
-    char _unk0x00[0x34];
-    short n34;                              // 0x34
-    char _unk0x36[0xC6];
-    short anFC[1];                          // 0xFC
 };
 struct Object_140ADD870
 {
@@ -224,9 +121,6 @@ extern int g_0000000145CECD60[];   // 0x0000000145CECD60
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 
 
-
-
-
 // 0x0000000140ADB6F0
 int sub_0000000140ADB6F0(UNIT* pArg1, Object_140ADB6F0* pArg2)
 {
@@ -236,10 +130,10 @@ int sub_0000000140ADB6F0(UNIT* pArg1, Object_140ADB6F0* pArg2)
         return 0;
     int nLocal1 = UnitGetClassEx(pArg1, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp"), 0x408);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_140ADB6F0_1* pLocal3 = (Object_140ADB6F0_1*)((void*)sub_00000001403A83B0(nLocal2, nLocal1));
+    D2MonStatsExTxt* pLocal3 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nLocal2, nLocal1));
     if (!pLocal3)
         return 0;
-    return pLocal3->an104[pArg2->n00 >> 3] & gdwBitMasks[pArg2->n00 & 7];
+    return pLocal3->flags104[pArg2->n00 >> 3] & gdwBitMasks[pArg2->n00 & 7];
 }
 
 // 0x0000000140ADB7C0
@@ -315,10 +209,10 @@ bool sub_0000000140ADB9C0(void* pArg1)
         if (nLocal5 && nLocal5 != 0x2074696C && nLocal5 != 0x2064656D && nLocal5 != 0x20797668)
         {
             int nLocal7;
-            Object_140ADB9C0* pLocal6 = (Object_140ADB9C0*)DataTablesGetItemStatsByCode(UnitGetGameVersion((UNIT const*)pArg1), nLocal5, (Object_14095E090_1*)(&nLocal7));
-            if (pLocal6 && pLocal6->n13F > nLocal1)
+            D2ItemsTxt* pLocal6 = (D2ItemsTxt*)DataTablesGetItemStatsByCode(UnitGetGameVersion((UNIT const*)pArg1), nLocal5, (Object_14095E090_1*)(&nLocal7));
+            if (pLocal6 && pLocal6->lightradius > nLocal1)
             {
-                nLocal1 = pLocal6->n13F;
+                nLocal1 = pLocal6->lightradius;
             }
         }
     }
@@ -351,10 +245,10 @@ int MONSTERS_IsDemon(UNIT* pArg1)
         return 0;
     int nLocal1 = UnitGetClassEx(pArg1, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp"), 286);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_140ADBBB0* pLocal3 = (Object_140ADBBB0*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
+    D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
     if (!pLocal3)
         return 0;
-    if (pLocal3->an3C[1] & gdwBitMasks[5])
+    if (pLocal3->pdwFlags[1] & gdwBitMasks[5])
         return 1;
     return 0;
 }
@@ -366,16 +260,16 @@ int MONSTERS_IsUndead(UNIT* pArg1)
         return 0;
     int nLocal1 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp", 309);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_140ADBC60* pLocal3 = (Object_140ADBC60*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
+    D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
     if (!pLocal3)
         return 0;
-    if (pLocal3->an3C[1] & gdwBitMasks[3] || pLocal3->an3C[1] & gdwBitMasks[4])
+    if (pLocal3->pdwFlags[1] & gdwBitMasks[3] || pLocal3->pdwFlags[1] & gdwBitMasks[4])
         return 1;
     return 0;
 }
 
 // 0x0000000140ADBD30
-int MONSTERS_IsBoss(Object_140ADBD30* pArg1, UNIT* hUnit)
+int MONSTERS_IsBoss(D2MonStatsTxt* pArg1, UNIT* hUnit)
 {
 #line 329 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp"
     BC_ASSERT(hUnit);
@@ -385,11 +279,11 @@ int MONSTERS_IsBoss(Object_140ADBD30* pArg1, UNIT* hUnit)
     {
         int nLocal1 = UnitGetClassEx(hUnit, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp"), 336);
         unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)hUnit);
-        pArg1 = (Object_140ADBD30*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
+        pArg1 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
         if (!pArg1)
             return 0;
     }
-    return pArg1->an3C[0] & gdwBitMasks[6];
+    return pArg1->pdwFlags[0] & gdwBitMasks[6];
 }
 
 // 0x0000000140ADBE10
@@ -398,7 +292,7 @@ unsigned char sub_0000000140ADBE10(void* pArg1, void* pArg2)
     short nLocal1 = UnitGetClassEx((UNIT*)pArg2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp"), 350);
     bool bLocal2 = nLocal1 >= 546 && nLocal1 <= 550;
     if (!bLocal2)
-        return MONSTERS_IsBoss((Object_140ADBD30*)pArg1, (UNIT*)pArg2) ? true : false;
+        return MONSTERS_IsBoss((D2MonStatsTxt*)pArg1, (UNIT*)pArg2) ? true : false;
     return 0;
 }
 
@@ -416,12 +310,12 @@ int sub_0000000140ADBEE0(UNIT* pArg1)
         return 0;
     int nLocal1 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp", 236);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_140ADBEE0* pLocal3 = (Object_140ADBEE0*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
+    D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
     if (!pLocal3)
         return 0;
-    if (pLocal3->an3C[1] & gdwBitMasks[0])
+    if (pLocal3->pdwFlags[1] & gdwBitMasks[0])
         return 1;
-    if (pLocal3->an3C[1] & gdwBitMasks[2])
+    if (pLocal3->pdwFlags[1] & gdwBitMasks[2])
         return 1;
     if (UnitTestFlag(pArg1, (unsigned int)0x80000000))
         return 1;
@@ -469,17 +363,17 @@ int sub_0000000140ADC0E0(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int* pArg
     {
         int nLocal1 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp", 412);
         unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-        Object_140ADC0E0* pLocal3 = (Object_140ADC0E0*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
+        D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
         if (!pLocal3)
             return -1;
-        int nLocal4 = pLocal3->n54;
+        int nLocal4 = pLocal3->spawn;
         if (pArg6)
-            *pArg6 = UnitGetGameX(pArg1) + pLocal3->c56;
+            *pArg6 = UnitGetGameX(pArg1) + pLocal3->spawnx;
         if (pArg7)
-            *pArg7 = UnitGetGameY(pArg1) + pLocal3->c57;
+            *pArg7 = UnitGetGameY(pArg1) + pLocal3->spawny;
         if (pArg5)
         {
-            *pArg5 = pLocal3->c58;
+            *pArg5 = pLocal3->spawnmode;
             if (*pArg5 < 0 || *pArg5 >= 16)
                 *pArg5 = 1;
         }
@@ -487,10 +381,10 @@ int sub_0000000140ADC0E0(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int* pArg
     }
     else
     {
-        D2SkillsTxt_inDC0E0* pLocal5 = (D2SkillsTxt_inDC0E0*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nArg3);
+        D2SkillsTxt* pLocal5 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nArg3);
         if (!pLocal5)
             return -1;
-        if (pLocal5->nSummon < 0 || pLocal5->nSummon >= DataTablesGetMonsterCount(UnitGetGameVersion((UNIT const*)pArg1)))
+        if (pLocal5->wSummon < 0 || pLocal5->wSummon >= DataTablesGetMonsterCount(UnitGetGameVersion((UNIT const*)pArg1)))
             return -1;
         if (pArg6)
             *pArg6 = UnitGetGameX(pArg1);
@@ -498,11 +392,11 @@ int sub_0000000140ADC0E0(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int* pArg
             *pArg7 = UnitGetGameY(pArg1);
         if (pArg5)
         {
-            *pArg5 = pLocal5->bSummonMode;
+            *pArg5 = (*(char*)&pLocal5->summode);
             if (*pArg5 < 0 || *pArg5 >= 16)
                 *pArg5 = 1;
         }
-        return pLocal5->nSummon;
+        return pLocal5->wSummon;
     }
 }
 
@@ -724,11 +618,11 @@ void sub_0000000140ADD070(UNIT* pArg1, int* pArg2, int* pArg3)
     {
         int nLocal1 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp", 792);
         unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-        Object_140ADD070* pLocal3 = (Object_140ADD070*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
+        D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
         if (pLocal3)
         {
-            *pArg2 = pLocal3->n80;
-            *pArg3 = pLocal3->n82;
+            *pArg2 = pLocal3->rightArmItemType;
+            *pArg3 = pLocal3->leftArmItemType;
             return;
         }
     }
@@ -743,10 +637,10 @@ int sub_0000000140ADD130(void* pArg1)
     {
         int nLocal1 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp", 811);
         unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-        Object_140ADD130* pLocal3 = (Object_140ADD130*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
+        D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
         if (pLocal3)
         {
-            return pLocal3->n80;
+            return pLocal3->rightArmItemType;
         }
     }
     return -1;
@@ -759,9 +653,9 @@ int sub_0000000140ADD1C0(UNIT* pArg1)
     {
         int nLocal1 = UnitGetClassEx(pArg1, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp"), 826);
         unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-        Object_140ADD1C0* pLocal3 = (Object_140ADD1C0*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
+        D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
         if (pLocal3)
-            return pLocal3->n82;
+            return pLocal3->leftArmItemType;
     }
     return -1;
 }
@@ -773,8 +667,8 @@ D2InventoryStrc* sub_0000000140ADD250(UNIT* pArg1)
     {
         int nLocal1 = UnitGetClassEx(pArg1, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp"), 841);
         unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-        Object_140ADD250* pLocal3 = (Object_140ADD250*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
-        if (pLocal3 && pLocal3->an3C[3] & gdwBitMasks[0] || MonsterIsHireable(pArg1))
+        D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
+        if (pLocal3 && pLocal3->pdwFlags[3] & gdwBitMasks[0] || MonsterIsHireable(pArg1))
             return UnitGetInventoryEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp", 844);
     }
     return nullptr;
@@ -793,10 +687,10 @@ void sub_0000000140ADD320(UNIT* hMonster, int nArg2, unsigned char nArg3)
         return;
     int nLocal1 = UnitGetClassEx(hMonster, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp", 876);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)hMonster);
-    Object_140ADD320* pLocal3 = (Object_140ADD320*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1);
+    D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1);
     if (!pLocal3)
         return;
-    if (pLocal3->n87 == 1)
+    if (pLocal3->Align == 1)
         return;
     Object_140ADD320_1* pLocal4 = (Object_140ADD320_1*)g_0000000145CECD00;
     for (int nLocal5 = 0; nLocal5 < 3; ++nLocal5, ++pLocal4)
@@ -819,40 +713,40 @@ void sub_0000000140ADD320(UNIT* hMonster, int nArg2, unsigned char nArg3)
         nLocal6 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal6, nLocal7, div, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp", 937);
         STATLIST_SetUnitStat(hMonster, pLocal4->n00, nLocal6, 0);
     }
-    int nLocal8 = pLocal3->anFC[0] + nArg3 * 25;
+    int nLocal8 = pLocal3->Level[0] + nArg3 * 25;
     STATLIST_SetUnitStat(hMonster, 12, nLocal8, 0);
 }
 
 // 0x0000000140ADD550
 int sub_0000000140ADD550(unsigned char nArg1, ROOM* pArg2, int nArg3)
 {
-    Object_140ADD550* pLocal1 = (Object_140ADD550*)DATATBLS_GetLevelsTxtRecord(nArg1, RoomGetLevelID(pArg2));
-    if (!pLocal1->n3B)
+    D2LevelsTxt* pLocal1 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(nArg1, RoomGetLevelID(pArg2));
+    if (!pLocal1->bMonTot)
         return nArg3;
     int nLocal2 = sub_00000001403A84D0(nArg1, nArg3);
-    Object_140ADD550_1* pLocal3 = (Object_140ADD550_1*)((void*)DATATBLS_GetMonStatsTxtRecord(nArg1, nLocal2));
+    D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nArg1, nLocal2));
     if (!pLocal3)
         return nArg3;
-    for (int nLocal4 = 0; nLocal4 < pLocal1->n3B; ++nLocal4)
+    for (int nLocal4 = 0; nLocal4 < pLocal1->bMonTot; ++nLocal4)
     {
-        int nLocal5 = pLocal1->an3E[nLocal4];
+        int nLocal5 = pLocal1->mon[nLocal4];
         if (sub_00000001403A84D0(nArg1, nLocal5) == nLocal2)
             return nLocal5;
     }
-    int nLocal6 = pLocal3->n34;
+    int nLocal6 = pLocal3->NextInClass;
     int nLocal7;
     DATATBLS_GetMonsterChainInfo(nArg1, nArg3, &nLocal7, nullptr);
     for (int nLocal8 = 0; nLocal8 < nLocal7; ++nLocal8)
     {
         if (nLocal6 < 0)
             return nArg3;
-        pLocal3 = (Object_140ADD550_1*)((void*)DATATBLS_GetMonStatsTxtRecord(nArg1, nLocal6));
+        pLocal3 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nArg1, nLocal6));
         if (!pLocal3)
             return nArg3;
-        if (pLocal3->anFC[0] > pLocal1->an1E[0] + 1)
+        if (pLocal3->Level[0] > pLocal1->MonLvlEx[0] + 1)
             return nArg3;
         nArg3 = nLocal6;
-        nLocal6 = pLocal3->n34;
+        nLocal6 = pLocal3->NextInClass;
     }
     return nArg3;
 }

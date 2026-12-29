@@ -26,7 +26,6 @@ struct D2ObjOperateStrc;
 struct D2SearchStrc;
 struct D2ShrineFunctionStrc;
 struct D2ShrineTextStrc;
-struct D2ShrinesTxt;
 struct D2TreasureClassStrc;
 struct D2UnitStrc;
 struct Game;
@@ -41,19 +40,14 @@ struct Object_140A74310;
 struct Object_140ADBD30;
 struct Object_140AE6180;
 struct Object_140D8FA10;
-struct Object_140E81360;
 struct Object_140E81360_1;
 struct Object_140E81460;
-struct Object_140E81460_2;
 struct Object_140E81AA0;
 struct Object_140E81AA0_1;
 struct Object_140E823E0;
 struct Object_140E82610;
 struct Object_140E82C40;
-struct Object_140E82C40_1;
-struct Object_140E82C40_3;
 struct Object_140E82C40_4;
-struct Object_140E82F70_1;
 struct Object_140E83910;
 struct Object_140E83EB0;
 struct Object_140E84CB0;
@@ -62,14 +56,12 @@ struct Object_140E85AA0;
 struct Object_140E85C60;
 struct Object_140E85C60_1;
 struct Object_140E85C60_2;
-struct Object_140E85C60_4;
 struct Object_140E86B40;
 struct Object_140E86B40_2;
 struct Object_140E870F0;
 struct Object_140E870F0_2;
 struct Object_140E870F0_3;
 struct Object_140E87DE0;
-struct Object_140E88350;
 struct Object_140E88510;
 struct Object_140E885B0;
 struct Object_140E88650;
@@ -81,7 +73,6 @@ struct Object_140E888B0;
 struct Object_140E888B0_1;
 struct Object_140E88910;
 struct Object_140E88D50;
-struct Object_140E88D50_2;
 struct Object_140E88FF0;
 struct Object_140E88FF0_1;
 struct Object_140E88FF0_2;
@@ -110,7 +101,6 @@ struct Object_140E8A0A0_1;
 struct Object_140E8A0A0_2;
 struct Object_140E8A0A0_3;
 struct Object_140E8A0A0_4;
-struct Object_140E8A230_1;
 struct Object_140E8A840;
 struct Object_140E8AA10;
 struct Object_140E8AAA0;
@@ -205,14 +195,6 @@ struct D2ShrineTextStrc
 
     D2ShrineTextStrc(int nSize, unsigned short nStringId);   // 0x0000000140E8E990
 };
-struct D2ShrinesTxt
-{
-    unsigned char nCode;                    // 0x00
-    char _unk0x01[0xF];
-    unsigned char nResetMinutes;            // 0x10
-    char _unk0x11[0x3];
-    unsigned short nNameStr;                // 0x14
-};
 struct Game
 {
     char _unk0x00[0x106];
@@ -229,11 +211,6 @@ struct Object_1409F7650_1
     int n00;                                // 0x00
     int n04;                                // 0x04
 };
-struct Object_140E81360
-{
-    char _unk0x00[0x15E];
-    unsigned char n15E;                     // 0x15E
-};
 struct Object_140E81360_1
 {
     D2GameStrc* p00;                    // 0x00
@@ -246,12 +223,6 @@ struct Object_140E81360_1
 struct Object_140E81460
 {
     unsigned int n00;                   // 0x00
-};
-struct Object_140E81460_2
-{
-    char _unk0x00[0x85];
-    unsigned char a85[217];
-    unsigned char n15E;                 // 0x15E
 };
 struct Object_140E81AA0
 {
@@ -281,25 +252,9 @@ struct Object_140E82C40
     char _unk0x00[0x106];
     unsigned char n106;                 // 0x106
 };
-struct Object_140E82C40_1
-{
-    char _unk0x00[0xE0];
-    unsigned char aE0[30];
-    unsigned char aFE[1];
-};
-struct Object_140E82C40_3
-{
-    char _unk0x00[0x85];
-    unsigned char n85;                  // 0x85
-};
 struct Object_140E82C40_4
 {
     unsigned char n00;                  // 0x00
-};
-struct Object_140E82F70_1
-{
-    char _unk0x00[0x134];
-    int an134[1];                           // 0x134
 };
 struct Object_140E83910
 {
@@ -349,11 +304,6 @@ struct Object_140E85C60_2
     char _unk0x00[0x1388];
     unsigned char n1388;                    // 0x1388
 };
-struct Object_140E85C60_4
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-};
 struct Object_140E86B40
 {
     D2GameStrc* p00;                    // 0x00
@@ -387,11 +337,6 @@ struct Object_140E87DE0
     char _unk0x12[0x2];
     short n14;                              // 0x14
     char _unk0x16[0xA];
-};
-struct Object_140E88350
-{
-    char _unk0x00[0xB];
-    unsigned char n0B;                      // 0x0B
 };
 struct Object_140E88510
 {
@@ -457,11 +402,6 @@ struct Object_140E88D50
     D2GameStrc* p00;                    // 0x00
     char _unk0x08[0x8];
     void* p10;                          // 0x10
-};
-struct Object_140E88D50_2
-{
-    char _unk0x00[0xC4];
-    int nC4;                            // 0xC4
 };
 struct Object_140E88FF0
 {
@@ -755,11 +695,6 @@ struct Object_140E8A0A0_4
     char _unk0x00[0x106];
     unsigned char n106;                 // 0x106
 };
-struct Object_140E8A230_1
-{
-    char _unk0x00[0x38];
-    int n38;                                // 0x38
-};
 struct Object_140E8A840
 {
     void* _unk0x00[1];
@@ -964,9 +899,9 @@ void sub_0000000140E810A0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
     int nLocal5 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 551);
     unsigned char nLocal6 = pArg1->gameVersion;
     D2ObjectsTxt* pLocal7 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal6, (unsigned int)nLocal5);
-    if (pLocal7->nOperateFlags)
+    if (pLocal7->SubClass)
     {
-        if (pLocal7->nOperateFlags & 4)
+        if (pLocal7->SubClass & 4)
         {
             Object_1409F7650_1 tLocal8 = {};
             unsigned char nLocal9 = 255;
@@ -983,7 +918,7 @@ void sub_0000000140E810A0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
             SCMD_SendPortalState(pArg3, pArg2, nLocal9, (*(short*)&tLocal8.n00), (*(short*)&tLocal8.n04));
             return;
         }
-        if (pLocal1->dwAnimMode == 1 && pLocal7->nOperateFlags & 1)
+        if (pLocal1->dwAnimMode == 1 && pLocal7->SubClass & 1)
         {
             unsigned char* pLocal12 = (unsigned char*)sub_00000001409FC830(pArg2);
             unsigned char nLocal13 = 0;
@@ -999,10 +934,10 @@ void sub_0000000140E810A0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
 // 0x0000000140E81360
 int sub_0000000140E81360(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3)
 {
-    Object_140E81360* pLocal1 = (Object_140E81360*)UNITS_GetObjectTxtRecordFromObject(pArg3);
-    if ((unsigned long long)(unsigned int)pLocal1->n15E >= 75)
+    D2ObjectsTxt* pLocal1 = (D2ObjectsTxt*)UNITS_GetObjectTxtRecordFromObject(pArg3);
+    if ((unsigned long long)(unsigned int)pLocal1->OperateFn >= 75)
         return 1;
-    Fn_140E81360 pLocal2 = g_00000001499E4630[(unsigned long long)(unsigned int)pLocal1->n15E];
+    Fn_140E81360 pLocal2 = g_00000001499E4630[(unsigned long long)(unsigned int)pLocal1->OperateFn];
     if (!pLocal2)
         return 1;
     Object_140E81360_1 tLocal3;
@@ -1042,7 +977,7 @@ int sub_0000000140E81460(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, u
     }
     int nLocal6 = UnitGetClassEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0xB16);
     unsigned char nLocal7 = pArg1->gameVersion;
-    Object_140E81460_2* pLocal8 = (Object_140E81460_2*)sub_0000000140A82780(nLocal7, (unsigned int)nLocal6);
+    D2ObjectsTxt* pLocal8 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal7, (unsigned int)nLocal6);
     if (!pLocal8)
     {
         return 1;
@@ -1059,7 +994,7 @@ int sub_0000000140E81460(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, u
         {
             return 1;
         }
-        if (!pLocal8->a85[UnitGetMode((UNIT const*)pLocal3)])
+        if (!pLocal8->Selectable[UnitGetMode((UNIT const*)pLocal3)])
         {
             return 1;
         }
@@ -1067,7 +1002,7 @@ int sub_0000000140E81460(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, u
         {
             return 1;
         }
-        if (INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0xB28)) && pLocal8->n15E != 25)
+        if (INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0xB28)) && pLocal8->OperateFn != 25)
         {
             return 1;
         }
@@ -1163,10 +1098,10 @@ void OBJMODE_OpenSparklyChest(D2ObjectParamStrc* pObjectParam)
         UnitSetTickCount(pObjectParam->hObject, (unsigned int)dwCode);
         D2GAME_DropItemAtUnit(pObjectParam->ptGame, pObjectParam->hObject, 2, &nItemLevel, nullptr, -1, 1);
         D2GAME_DropItemAtUnit(pObjectParam->ptGame, pObjectParam->hObject, 2, &nItemLevel, nullptr, -1, 1);
-        if (ptObjectsTxt->abOperable[1])
+        if (ptObjectsTxt->Mode[1])
         {
             UNITS_ChangeAnimMode(pObjectParam->hObject, 1);
-            EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+            EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
         }
         else
         {
@@ -1300,7 +1235,7 @@ void OBJMODE_ObjectTimer_Light(D2GameStrc* ptGame, UNIT* hObject)
             UNITS_ChangeAnimMode(hObject, 1);
 #line 90 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     D2ObjectsTxt* ptObjectsTxt = sub_0000000140A82780(ptGame->gameVersion, (unsigned int)(UnitGetClassEx(hObject, __FILE__, __LINE__)));
-            EVENT_SetEvent((D2GameStrc*)((Game*)ptGame), (UNIT*)((Unit*)hObject), 1, 1 + ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+            EVENT_SetEvent((D2GameStrc*)((Game*)ptGame), (UNIT*)((Unit*)hObject), 1, 1 + ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
             break;
         }
         }
@@ -1323,7 +1258,7 @@ void OBJMODE_ObjectTimer_Light(D2GameStrc* ptGame, UNIT* hObject)
             UNITS_ChangeAnimMode(hObject, 1);
 #line 116 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     D2ObjectsTxt* ptObjectsTxt = sub_0000000140A82780(ptGame->gameVersion, (unsigned int)(UnitGetClassEx(hObject, __FILE__, __LINE__)));
-            EVENT_SetEvent((D2GameStrc*)((Game*)ptGame), (UNIT*)((Unit*)hObject), 1, 1 + ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+            EVENT_SetEvent((D2GameStrc*)((Game*)ptGame), (UNIT*)((Unit*)hObject), 1, 1 + ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
         }
         EVENT_SetEvent((D2GameStrc*)((Game*)ptGame), (UNIT*)((Unit*)hObject), 8, ptGame->nFrame + 1000, 0, 0, 0);
         return;
@@ -1363,16 +1298,16 @@ void sub_0000000140E82C40(Object_140E82C40* pArg1, UNIT* pArg2)
     {
         int nLocal2 = UnitGetClassEx(pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 166);
         unsigned char nLocal3 = pArg1->n106;
-        Object_140E82C40_1* pLocal4 = (Object_140E82C40_1*)sub_0000000140A82780(nLocal3, (unsigned int)nLocal2);
-        if (pLocal4->aFE[2])
+        D2ObjectsTxt* pLocal4 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal3, (unsigned int)nLocal2);
+        if (pLocal4->Mode[2])
         {
             pArg2->dwAnimMode = 2;
             int nLocal5 = UnitGetClassEx(pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 170);
             unsigned char nLocal6 = pArg1->n106;
-            void* pLocal7 = &((Object_140E82C40_3*)sub_0000000140A82780(nLocal6, (unsigned int)nLocal5))->n85;
+            void* pLocal7 = &((D2ObjectsTxt*)sub_0000000140A82780(nLocal6, (unsigned int)nLocal5))->Selectable0;
             unsigned long long nLocal8 = (unsigned long long)UnitGetMode((UNIT const*)pArg2);
             sub_00000001409F4720(pArg2, ((Object_140E82C40_4*)((char*)pLocal7 + nLocal8))->n00);
-            if (!pLocal4->aE0[2])
+            if (!pLocal4->HasCollision[2])
             {
                 UNITS_FreeCollisionPath(pArg2);
             }
@@ -1436,7 +1371,7 @@ static void OBJMODE_DamagePlayersInRange(D2GameStrc* pArg1, UNIT* pArg2, D2SeedS
     ROOM* pLocal1 = UnitGetRoom(pArg2);
     int nLocal2 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 272);
     unsigned char nLocal3 = pArg1->gameVersion;
-    Object_140E82F70_1* pLocal4 = (Object_140E82F70_1*)sub_0000000140A82780(nLocal3, (unsigned int)nLocal2);
+    D2ObjectsTxt* pLocal4 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal3, (unsigned int)nLocal2);
     void* pLocal5;
     UNITS_GetCoords(pArg2, (D2CoordStrc*)(&pLocal5));
     UNIT* pLocal6 = (UNIT*)sub_000000014090E170(pLocal1);
@@ -1444,7 +1379,7 @@ static void OBJMODE_DamagePlayersInRange(D2GameStrc* pArg1, UNIT* pArg2, D2SeedS
     {
         int nLocal7 = UnitGetType(pLocal6);
         unsigned int nLocal8 = UnitGetMode((UNIT const*)pLocal6);
-        if (nLocal7 == 0 && nLocal8 != 17 && sub_00000001409A26A0(pArg2, pLocal6) <= pLocal4->an134[0] + 1)
+        if (nLocal7 == 0 && nLocal8 != 17 && sub_00000001409A26A0(pArg2, pLocal6) <= pLocal4->Parm[0] + 1)
             OBJEVAL_ApplyTrapObjectDamage(pArg1, pArg2, pLocal6, 1);
         pLocal6 = sub_00000001409F4150(pLocal6);
     }
@@ -1560,7 +1495,7 @@ void D2GAME_SpikeTraps(D2GameStrc* ptGame, UNIT* hObject)
             UnitSetObjectInteractType(hObject, 0);
         }
 #line 435 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
-        EVENT_SetEvent((D2GameStrc*)((Game*)ptGame), (UNIT*)((Unit*)hObject), 3, 1 + ptGame->nFrame + (sub_0000000140A82780(ptGame->gameVersion, (unsigned int)(UnitGetClassEx(hObject, __FILE__, __LINE__)))->dwFrameCnt[1] >> 8), 0, 0, 0);
+        EVENT_SetEvent((D2GameStrc*)((Game*)ptGame), (UNIT*)((Unit*)hObject), 3, 1 + ptGame->nFrame + (sub_0000000140A82780(ptGame->gameVersion, (unsigned int)(UnitGetClassEx(hObject, __FILE__, __LINE__)))->FrameCnt[1] >> 8), 0, 0, 0);
         return;
     }
     EVENT_SetEvent((D2GameStrc*)((Game*)ptGame), (UNIT*)((Unit*)hObject), 3, ptGame->nFrame + 15, 0, 0, 0);
@@ -1594,7 +1529,7 @@ void OBJMODE_ObjectTimer_RepeatedDrop(D2GameStrc* ptGame, UNIT* hObject)
             if (OBJMODE_DropFromChestTCWithQuality(&tParam, 0))
             {
                 UNITS_ChangeAnimMode(hObject, 3);
-                EVENT_SetEvent((D2GameStrc*)((Game*)ptGame), (UNIT*)((Unit*)hObject), 9, 1 + ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[3] >> 8), 0, 0, 0);
+                EVENT_SetEvent((D2GameStrc*)((Game*)ptGame), (UNIT*)((Unit*)hObject), 9, 1 + ptGame->nFrame + (ptObjectsTxt->FrameCnt[3] >> 8), 0, 0, 0);
             }
         }
         else
@@ -1631,7 +1566,7 @@ int OBJECTS_OperateFunction30_ExplodingChest(D2ObjectParamStrc* pObjectParam)
     OBJEVAL_ApplyTrapObjectDamage(pObjectParam->ptGame, pObjectParam->hObject, pObjectParam->hPlayer, 1);
     UNITS_ChangeAnimMode(pObjectParam->hObject, 1);
     D2ObjectsTxt* ptObjectsTxt = sub_0000000140A82780(pObjectParam->ptGame->gameVersion, (unsigned int)(pObjectParam->nObjectId));
-    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
 #line 833 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     BC_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);
     return 1;
@@ -1643,8 +1578,8 @@ int OBJECTS_OperateFunction_OpenAndFinish(D2ObjectParamStrc* pObjectParam)
     if (UnitGetMode(pObjectParam->hObject))
         return 0;
     UNITS_ChangeAnimMode(pObjectParam->hObject, 1);
-    if (sub_0000000140A82780(pObjectParam->ptGame->gameVersion, (unsigned int)(pObjectParam->nObjectId))->abOperable[2])
-        EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (sub_0000000140A82780(pObjectParam->ptGame->gameVersion, (unsigned int)(pObjectParam->nObjectId))->dwFrameCnt[1] >> 8), 0, 0, 0);
+    if (sub_0000000140A82780(pObjectParam->ptGame->gameVersion, (unsigned int)(pObjectParam->nObjectId))->Mode[2])
+        EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (sub_0000000140A82780(pObjectParam->ptGame->gameVersion, (unsigned int)(pObjectParam->nObjectId))->FrameCnt[1] >> 8), 0, 0, 0);
 #line 969 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     BC_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);
     return 1;
@@ -1739,10 +1674,10 @@ int sub_0000000140E83FB0_OpenChest(D2ObjOperateStrc* ptOp)
         return 1;
     }
     D2ChestGuard tGuard(D2ChestDone{ ptOp });
-    if (ptObjectsTxt->abOperable[1])
+    if (ptObjectsTxt->Mode[1])
     {
         UNITS_ChangeAnimMode(ptOp->hObject, 1);
-        EVENT_SetEvent(ptOp->ptGame, ptOp->hObject, 1, (unsigned int)(ptOp->ptGame->nFrame + 1 + (ptObjectsTxt->dwFrameCnt[1] >> 8)), 0, 0, 0);
+        EVENT_SetEvent(ptOp->ptGame, ptOp->hObject, 1, (unsigned int)(ptOp->ptGame->nFrame + 1 + (ptObjectsTxt->FrameCnt[1] >> 8)), 0, 0, 0);
     }
     else
         UNITS_ChangeAnimMode(ptOp->hObject, 2);
@@ -1917,7 +1852,7 @@ int OBJECTS_OperateFunction_Barrel(D2ObjectParamStrc* pObjectParam)
         sub_0000000140E87F70(pObjectParam, OBJRGN_GetTrapMonsterId(pObjectParam), 8);
     sub_0000000140E8A7F0(pObjectParam);
     D2ObjectsTxt* ptObjectsTxt = sub_0000000140A82780(pObjectParam->ptGame->gameVersion, (unsigned int)(pObjectParam->nObjectId));
-    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
 #line 2727 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     BC_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);
     return 1;
@@ -1931,7 +1866,7 @@ int OBJECTS_OperateFunction_ExplodingBarrel(D2ObjectParamStrc* pObjectParam)
     UNITS_ChangeAnimMode(pObjectParam->hObject, 1);
     OBJMODE_ExplodeBarrel(pObjectParam);
     D2ObjectsTxt* ptObjectsTxt = sub_0000000140A82780(pObjectParam->ptGame->gameVersion, (unsigned int)(pObjectParam->nObjectId));
-    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
 #line 2796 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     BC_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);
     return 1;
@@ -1974,7 +1909,7 @@ int OBJECTS_OperateFunction_GidbinnAltarDecoy(D2ObjectParamStrc* pObjectParam)
         return 0;
     UNITS_ChangeAnimMode(pObjectParam->hObject, 1);
     D2ObjectsTxt* ptObjectsTxt = sub_0000000140A82780(pObjectParam->ptGame->gameVersion, (unsigned int)(pObjectParam->nObjectId));
-    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
     EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 7, pObjectParam->ptGame->nFrame + 10, 0, 0, 0);
     return 1;
 }
@@ -1988,7 +1923,7 @@ int OBJECTS_OperateFunction_ChestWithMonster(D2ObjectParamStrc* pObjectParam)
         return 1;
     UNITS_ChangeAnimMode(pObjectParam->hObject, 1);
     D2ObjectsTxt* ptObjectsTxt = sub_0000000140A82780(pObjectParam->ptGame->gameVersion, (unsigned int)(pObjectParam->nObjectId));
-    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
     if (sub_0000000140A3ED60(pObjectParam->pSeed, 10000) >> 13)
         sub_0000000140E87F70(pObjectParam, OBJRGN_GetTrapMonsterId(pObjectParam), 8);
     D2GAME_SetTrapCallback(pObjectParam, sub_00000001409F4EF0(pObjectParam->hObject) & ~0x80);
@@ -2005,7 +1940,7 @@ int OBJECTS_OperateFunction_ChestWithTrap(D2ObjectParamStrc* pObjectParam)
     OBJMODE_DropFromChestTCWithQuality(pObjectParam, 0);
     D2ObjectsTxt* ptObjectsTxt = sub_0000000140A82780(pObjectParam->ptGame->gameVersion, (unsigned int)(pObjectParam->nObjectId));
     UNITS_ChangeAnimMode(pObjectParam->hObject, 1);
-    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
     D2GAME_SetTrapCallback(pObjectParam, sub_00000001409F4EF0(pObjectParam->hObject) & ~0x80);
 #line 2564 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     BC_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);
@@ -2024,7 +1959,7 @@ int OBJECTS_OperateFunction_ArcanePortal(D2ObjectParamStrc* pObjectParam)
     {
         UNITS_ChangeAnimMode(pObjectParam->hObject, 1);
         D2ObjectsTxt* ptObjectsTxt = sub_0000000140A82780(pObjectParam->ptGame->gameVersion, (unsigned int)(pObjectParam->nObjectId));
-        EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+        EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
         return 1;
     }
     if (nLevelId == 54)
@@ -2063,7 +1998,7 @@ int OBJECTS_OperateFunction_OpenAndTrap(D2ObjectParamStrc* pObjectParam)
         return 0;
     UNITS_ChangeAnimMode(pObjectParam->hObject, 1);
     D2ObjectsTxt* ptObjectsTxt = sub_0000000140A82780(pObjectParam->ptGame->gameVersion, (unsigned int)(pObjectParam->nObjectId));
-    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
     sub_0000000140E8A7F0(pObjectParam);
     D2GAME_SetTrapCallback(pObjectParam, sub_00000001409F4EF0(pObjectParam->hObject) & ~0x80);
 #line 2542 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
@@ -2082,22 +2017,22 @@ int OBJECTS_OperateFunction2_Shrine(D2ObjectParamStrc* pObjectParam)
     UnitSetObjectActivator(pObjectParam->hObject, UnitGetIdEx(pObjectParam->hPlayer, __FILE__, __LINE__));
     UNITS_ChangeAnimMode(pObjectParam->hObject, 1);
     D2ObjectsTxt* ptObjectsTxt = sub_0000000140A82780(pObjectParam->ptGame->gameVersion, (unsigned int)(pObjectParam->nObjectId));
-    if (!ptObjectsTxt->abHasCollision[1] && ptObjectsTxt->abOperable[2])
-        EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+    if (!ptObjectsTxt->CycleAnim[1] && ptObjectsTxt->Mode[2])
+        EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
     D2HoverTextStrc* ptOldText = UNITS_GetHoverText(pObjectParam->hObject);
     if (ptOldText)
         sub_0000000140B19370(ptOldText);
     D2ShrinesTxt* ptShrinesTxt = sub_00000001409FC830(pObjectParam->hObject);
-    D2ShrineTextStrc tText(20, ptShrinesTxt->nNameStr);
+    D2ShrineTextStrc tText(20, ptShrinesTxt->StringPhrase);
     sub_00000001409F3B40(pObjectParam->hObject, sub_0000000140B19280(&tText, pObjectParam->ptGame->nFrame));
     sub_00000001409F48D0(pObjectParam->hObject, 1);
     EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 6, pObjectParam->ptGame->nFrame + 300, 0, 0, 0);
-    if (ptShrinesTxt->nCode < sizeof(g_0000000145D71E60) / sizeof(g_0000000145D71E60[0]) && g_0000000145D71E60[ptShrinesTxt->nCode].pfnShrine)
-        g_0000000145D71E60[ptShrinesTxt->nCode].pfnShrine(pObjectParam->ptGame->gameVersion, pObjectParam, ptShrinesTxt);
+    if (ptShrinesTxt->Code < sizeof(g_0000000145D71E60) / sizeof(g_0000000145D71E60[0]) && g_0000000145D71E60[ptShrinesTxt->Code].pfnShrine)
+        g_0000000145D71E60[ptShrinesTxt->Code].pfnShrine(pObjectParam->ptGame->gameVersion, pObjectParam, ptShrinesTxt);
     else
         sub_0000000140E886F0(pObjectParam->ptGame->gameVersion, pObjectParam, ptShrinesTxt);
-    if (ptShrinesTxt->nResetMinutes)
-        EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 5, 1 + pObjectParam->ptGame->nFrame + ptShrinesTxt->nResetMinutes * 1200, 0, 0, 0);
+    if (ptShrinesTxt->resetTimeInMinutes)
+        EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 5, 1 + pObjectParam->ptGame->nFrame + ptShrinesTxt->resetTimeInMinutes * 1200, 0, 0, 0);
 #line 2440 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     BC_ASSERT(UnitGetMode(pObjectParam->hObject) == OBJECT_MODE_OPERATING);
     return 1;
@@ -2172,7 +2107,7 @@ int sub_0000000140E85C60(Object_140E85C60_1* pObjectParam)
 #line 2974 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     BC_ASSERT(UnitGetType(other) == UNIT_OBJECT);
     D2LevelsTxt* pLocal11 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(pObjectParam->p00->gameVersion, sub_00000001409F4EF0((UNIT*)((Unit*)pObjectParam->p08)));
-    if (!pLocal11 || Byte(pObjectParam->p00->gameVersion) == Byte(1) && pLocal11->nAct == 4)
+    if (!pLocal11 || Byte(pObjectParam->p00->gameVersion) == Byte(1) && pLocal11->Act == 4)
     {
         int nLocal12 = 0;
         sub_0000000140E8DD30(&tLocal2);
@@ -2183,14 +2118,14 @@ int sub_0000000140E85C60(Object_140E85C60_1* pObjectParam)
     {
 #line 2986 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
         BC_ASSERT(questRecord);
-        Object_140E85C60_4* pLocal13 = (Object_140E85C60_4*)DATATBLS_GetLevelDefRecord(pObjectParam->p00->gameVersion, sub_00000001409F4EF0((UNIT*)((Unit*)pObjectParam->p08)));
+        D2LevelDefTxt* pLocal13 = (D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(pObjectParam->p00->gameVersion, sub_00000001409F4EF0((UNIT*)((Unit*)pObjectParam->p08)));
         if (!pLocal13)
         {
             int nLocal14 = 0;
             sub_0000000140E8DD30(&tLocal2);
             return nLocal14;
         }
-        int nLocal15 = Byte(pObjectParam->p00->gameVersion) != Byte(1) ? pLocal13->n04 : pLocal13->n00;
+        int nLocal15 = Byte(pObjectParam->p00->gameVersion) != Byte(1) ? pLocal13->QuestFlagEx : pLocal13->QuestFlag;
         if (nLocal15 >= 42)
         {
             int nLocal16 = 0;
@@ -2275,7 +2210,7 @@ int OBJECTS_OperateFunction22_Well(D2ObjectParamStrc* pObjectParam)
     else if (nFilled == nHalf)
         UNITS_ChangeAnimMode(pObjectParam->hObject, 1);
     UnitSetObjectInteractType(pObjectParam->hObject, nFilled);
-    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 2, 1 + pObjectParam->ptGame->nFrame + ptObjectsTxt->anParams[0], 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 2, 1 + pObjectParam->ptGame->nFrame + ptObjectsTxt->Parm[0], 0, 0, 0);
     return 1;
 }
 
@@ -2297,7 +2232,7 @@ int OBJECTS_OperateFunction23_Waypoint(D2ObjectParamStrc* pObjectParam)
     UNITS_ChangeAnimMode(pObjectParam->hObject, 1);
 #line 3100 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     D2ObjectsTxt* ptObjectsTxt = sub_0000000140A82780(pObjectParam->ptGame->gameVersion, (unsigned int)(UnitGetClassEx(pObjectParam->hObject, __FILE__, __LINE__)));
-    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
     return 1;
 }
 
@@ -2345,7 +2280,7 @@ int OBJECTS_OperateFunction_Open(D2ObjectParamStrc* pObjectParam)
         return 0;
     UNITS_ChangeAnimMode(pObjectParam->hObject, 1);
     D2ObjectsTxt* ptObjectsTxt = sub_0000000140A82780(pObjectParam->ptGame->gameVersion, (unsigned int)(pObjectParam->nObjectId));
-    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
 #line 2615 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     BC_ASSERT(UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL);
     return 1;
@@ -2360,7 +2295,7 @@ static int OBJECTS_OperateFunction_WarpPortal(D2ObjectParamStrc* pObjectParam)
     {
         UNITS_ChangeAnimMode(pObjectParam->hObject, 1);
         D2ObjectsTxt* ptObjectsTxt = sub_0000000140A82780(pObjectParam->ptGame->gameVersion, (unsigned int)(pObjectParam->nObjectId));
-        EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+        EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
         return 1;
     }
     ROOM** ahRooms = nullptr;
@@ -2434,7 +2369,7 @@ int OBJECTS_OperateFunction_DropOrOpen(D2ObjectParamStrc* pObjectParam)
 #line 3288 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     D2ObjectsTxt* ptObjectsTxt = sub_0000000140A82780(pObjectParam->ptGame->gameVersion, (unsigned int)(UnitGetClassEx(pObjectParam->hObject, __FILE__, __LINE__)));
     UNITS_ChangeAnimMode(pObjectParam->hObject, 1);
-    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
     EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 9, pObjectParam->ptGame->nFrame + 20, 0, 0, 0);
     return 1;
 }
@@ -2446,8 +2381,8 @@ int OBJECTS_OperateFunction_OpenForPlayer(D2ObjectParamStrc* pObjectParam)
         return 0;
     UNITS_ChangeAnimMode(pObjectParam->hObject, 1);
     D2ObjectsTxt* ptObjectsTxt = sub_0000000140A82780(pObjectParam->ptGame->gameVersion, (unsigned int)(pObjectParam->nObjectId));
-    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
-    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 10, 1 + pObjectParam->ptGame->nFrame + ptObjectsTxt->anParams[1], 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 10, 1 + pObjectParam->ptGame->nFrame + ptObjectsTxt->Parm[1], 0, 0, 0);
     D2GAME_SetTrapCallback(pObjectParam, sub_00000001409F4EF0(pObjectParam->hObject) & ~0x80);
 #line 2597 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     sub_0000000140D8FA40(pObjectParam->hObject, UnitGetIdEx(pObjectParam->hPlayer, __FILE__, __LINE__));
@@ -2472,7 +2407,7 @@ int OBJECTS_OperateFunction_OpenOnly(D2ObjectParamStrc* pObjectParam)
         return 0;
     D2ObjectsTxt* ptObjectsTxt = sub_0000000140A82780(pObjectParam->ptGame->gameVersion, (unsigned int)(pObjectParam->nObjectId));
     UNITS_ChangeAnimMode(pObjectParam->hObject, 1);
-    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
 #line 943 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     BC_ASSERT(UnitGetMode(pObjectParam->hPlayer) != OBJECT_MODE_NEUTRAL);
     return 1;
@@ -2487,8 +2422,8 @@ int OBJECTS_OperateFunction_ChestWithUnique(D2ObjectParamStrc* pObjectParam)
         return 1;
     UNITS_ChangeAnimMode(pObjectParam->hObject, 1);
     D2ObjectsTxt* ptObjectsTxt = sub_0000000140A82780(pObjectParam->ptGame->gameVersion, (unsigned int)(pObjectParam->nObjectId));
-    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
-    if (sub_0000000140A3ED60(pObjectParam->pSeed, 255) <= ptObjectsTxt->anParams[4])
+    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
+    if (sub_0000000140A3ED60(pObjectParam->pSeed, 255) <= ptObjectsTxt->Parm[4])
     {
         D2MonsterRegionStrc* ptRegion = MonsterRegion_GetByLevelId(&pObjectParam->ptGame->aptMonsterRegions[0], RoomGetLevelID((ROOM*)(UnitGetRoom(pObjectParam->hObject))));
         D2RegionMonsterStrc* ptFirst = sub_0000000140E8DAE0(ptRegion->atMonsters);
@@ -2528,7 +2463,7 @@ int OBJECTS_OperateFunction_StartThree(D2ObjectParamStrc* pObjectParam)
     UNITS_ChangeAnimMode(pObjectParam->hObject, 1);
 #line 3515 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     D2ObjectsTxt* ptObjectsTxt = sub_0000000140A82780(pObjectParam->ptGame->gameVersion, (unsigned int)(UnitGetClassEx(pObjectParam->hObject, __FILE__, __LINE__)));
-    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
     ptGame->nMainObjectMode = 2;
 #line 3520 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     BC_ASSERT_TEXT(((int(*)(UNIT*))UnitGetMode)(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL, "UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL");
@@ -2656,7 +2591,7 @@ static int OBJMODE_IsMonsterShrineCandidate(unsigned char nArg1, UNIT* pArg2, UN
     if (MONSTERS_IsDead(pArg2))
         return 0;
     Object_140ADBD30* pLocal3;
-    Object_140E88350* pLocal4;
+    D2MonStatsExTxt* pLocal4;
     unsigned char nLocal5;
     switch ((int)UnitGetMode((UNIT const*)pArg2))
     {
@@ -2666,8 +2601,8 @@ static int OBJMODE_IsMonsterShrineCandidate(unsigned char nArg1, UNIT* pArg2, UN
     case 2:
         if (!sub_000000014049F0B0(nArg1, UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0x5FE), 2))
             return 0;
-        pLocal4 = (Object_140E88350*)((void*)sub_00000001403A83B0(nArg1, UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0x605)));
-        if (!pLocal4 || !pLocal4->n0B)
+        pLocal4 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nArg1, UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0x605)));
+        if (!pLocal4 || !pLocal4->Height)
             return 0;
         pLocal3 = (Object_140ADBD30*)sub_0000000140C1DDE0(pArg2);
         if (!pLocal3)
@@ -2843,10 +2778,10 @@ void D2GAME_SHRINES_Gem(unsigned char nArg1, Object_140E88D50* pArg2, void* pArg
     {
         int nLocal4 = UnitGetClassEx((UNIT*)pLocal2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0x6D6);
         unsigned char nLocal5 = pArg2->p00->gameVersion;
-        Object_140E88D50_2* pLocal6 = (Object_140E88D50_2*)DataTables_GetItemsTxt(nLocal5, nLocal4);
-        if (pLocal6->nC4 != 0x206E6F6E)
+        D2ItemsTxt* pLocal6 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal5, nLocal4);
+        if (pLocal6->BetterGem != 0x206E6F6E)
         {
-            int nLocal7 = DATATBLS_GetItemIdFromItemCode(pArg2->p00->gameVersion, pLocal6->nC4);
+            int nLocal7 = DATATBLS_GetItemIdFromItemCode(pArg2->p00->gameVersion, pLocal6->BetterGem);
 #line 1754 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
             BC_ASSERT_TEXT(nLocal7 != -1, "nBetterGemIndex != -1");
             if (OBJMODE_DropShrineGem((D2GameStrc*)(pArg2->p00), (UNIT*)(pArg2->p10), nLocal7, (UNIT*)pLocal2))
@@ -3229,13 +3164,13 @@ static void sub_0000000140E8A230(unsigned char nArg1, UNIT* pArg2, int* pArg3, i
     nLocal1 += SKILLS_GetWeaponMasteryBonus(pArg2, pArg6, hSkill, 0);
     nLocal1 += sub_0000000140912590(pArg2, 119, 0);
     D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(hSkill);
-    nLocal1 += pLocal3->n240 + pLocal3->n244 * (nArg4 - 1);
+    nLocal1 += pLocal3->ToHit + pLocal3->LevToHit * (nArg4 - 1);
     *pArg3 = *pArg3 * nLocal1 / 100 + *pArg3;
     if (!UnitGetType(pArg2))
     {
-        Object_140E8A230_1* pLocal4 = (Object_140E8A230_1*)((void*)sub_000000014038E4C0(nArg1, UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0x8B7)));
+        D2CharStatsTxt* pLocal4 = (D2CharStatsTxt*)((void*)sub_000000014038E4C0(nArg1, UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0x8B7)));
         if (pLocal4)
-            *pArg3 += pLocal4->n38;
+            *pArg3 += pLocal4->ToHitFactor;
     }
 }
 

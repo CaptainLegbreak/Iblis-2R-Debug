@@ -568,13 +568,13 @@ void ACT3Q4_Callback04_ItemPickedUp(D2QuestDataStrc* pArg1, Object_140F3AB40* pA
     int nLocal3 = UnitGetClassEx(pArg2->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q4.cpp", 571);
     unsigned char nLocal4 = pArg2->p00->gameVersion;
     D2ItemsTxt* pLocal5 = DataTables_GetItemsTxt(nLocal4, nLocal3);
-    if (pLocal5->n80 == 0x20343367)
+    if (pLocal5->code == 0x20343367)
     {
         ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q4.cpp", 575);
         QUESTS_UnitIterate(pLocal1, 3, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT3Q4_UnitIterate_StatusCyclerEx, true);
         return;
     }
-    else if (pLocal5->n80 == 0x2034336A)
+    else if (pLocal5->code == 0x2034336A)
     {
         QUESTS_UnitIterate(pLocal1, 1, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT3Q4_UnitIterate_StatusCyclerEx, true);
         ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q4.cpp", 585);

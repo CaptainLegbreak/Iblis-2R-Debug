@@ -32,7 +32,6 @@ struct Object_140BC5310_2;
 struct Object_140BC54A0;
 struct Object_140BC54A0_1;
 struct Object_140BC54A0_2;
-struct Object_140BC54A0_4;
 struct Object_140BC54A0_6;
 struct Object_140BC54A0_7;
 struct Object_140BC5B00;
@@ -70,7 +69,6 @@ struct Object_140BC6AA0_2;
 struct Object_140BC6AA0_3;
 struct Object_140BC6AA0_4;
 struct Object_140BC6AA0_5;
-struct Object_140BC6EB0_1;
 struct Object_140BC7290;
 struct Object_140BC80B0;
 struct Object_140BC80B0_1;
@@ -221,11 +219,6 @@ struct Object_140BC54A0_2
     int n08;                            // 0x08
     char _unk0x0C[0x4];
     int n10;                            // 0x10
-};
-struct Object_140BC54A0_4
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                  // 0x02
 };
 struct Object_140BC54A0_6
 {
@@ -434,11 +427,6 @@ struct Object_140BC6AA0_5
 {
     unsigned char n00;                  // 0x00
 };
-struct Object_140BC6EB0_1
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                  // 0x02
-};
 struct Object_140BC7290
 {
     char _unk0x00[0x8];
@@ -594,7 +582,6 @@ extern int g_0000000149E9F2C4;   // 0x0000000149E9F2C4
 extern int g_0000000149E9F2C8;   // 0x0000000149E9F2C8
 extern int g_0000000149E9F2CC;   // 0x0000000149E9F2CC
 extern void* g_00000001499C2F60;   // 0x00000001499C2F60
-
 
 
 static void sub_0000000140BC71D0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4);
@@ -797,7 +784,7 @@ void sub_0000000140BC54A0(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4
     int nLocal11 = sub_0000000140BC86C0(pArg9->n08);
     if (nLocal10 > 0 && nLocal10 < DataTablesGetNumMissileStats(pArg1->gameVersion))
     {
-        Object_140BC54A0_4* pLocal12 = (Object_140BC54A0_4*)((D2MissilesTxt*)DataTables_GetMissileTxt(pArg1->gameVersion, pArg9->n10));
+        D2MissilesTxt* pLocal12 = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(pArg1->gameVersion, pArg9->n10));
         if (pLocal12)
         {
             pLocal9 = &pLocal12->n02;
@@ -1230,8 +1217,8 @@ void* sub_0000000140BC6EB0(void* pArg1, void* pArg2)
     case 1:
     {
         D2MonStatsTxt* pLocal5 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal1, (short)UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\Debug.cpp", 208)));
-        void* pLocal6 = StrGetStringById(pLocal5->wNameStr);
-        if (!sub_0000000140BC93D0(pLocal5->wNameStr) && pLocal6)
+        void* pLocal6 = StrGetStringById(pLocal5->NameStr);
+        if (!sub_0000000140BC93D0(pLocal5->NameStr) && pLocal6)
         {
             sub_00000001404109E0(pArg2, (void*)"%s (%d)", pLocal6, UnitGetIdEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\Debug.cpp", 212));
         }
@@ -1247,7 +1234,7 @@ void* sub_0000000140BC6EB0(void* pArg1, void* pArg2)
         break;
     case 3:
     {
-        Object_140BC6EB0_1* pLocal9 = (Object_140BC6EB0_1*)((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal1, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\Debug.cpp", 229)));
+        D2MissilesTxt* pLocal9 = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal1, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\Debug.cpp", 229)));
         void* pLocal10 = &pLocal9->n02;
         if (pLocal10)
         {
@@ -1311,7 +1298,7 @@ void* sub_0000000140BC7290(D2GameStrc* pArg1, sub_0000000140914D20_Object* pArg2
         ((void*(*)(void*, void*, void*))bcStrCopy)(pArg3, (void*)128, (void*)"item");
         UNIT* pLocal5 = (UNIT*)SUNIT_GetServerUnit(pArg1, 4, nLocal4);
         D2ItemsTxt* pLocal6 = DataTables_GetItemsTxt(pArg1->gameVersion, pLocal5->dwClassId);
-        return ((void*(*)(void*, void*, void*))bcStrCopy)(pArg4, (void*)128, StrGetStringById((*(short*)&pLocal6->wNameStr)));
+        return ((void*(*)(void*, void*, void*))bcStrCopy)(pArg4, (void*)128, StrGetStringById((*(short*)&pLocal6->namestr)));
     }
 }
 

@@ -7,6 +7,7 @@
 #include "bc/assert.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/DrlgPrivate.h"
+#include "D2R/TableRows.h"
 
 
 struct Object_1409A70A0;
@@ -18,7 +19,6 @@ struct Object_140B39770_1;
 struct Object_140B39770_2;
 struct Object_140B39850;
 struct Object_140B39850_1;
-struct Object_140B398B0;
 struct Object_140B39B50_1;
 struct Object_140B39B50_2;
 struct Object_140B39C60;
@@ -31,7 +31,6 @@ struct Object_140B39D90_2;
 struct Object_140B39D90_3;
 struct Object_140B39EC0;
 struct Object_140B39EC0_1;
-struct Object_140B39EC0_2;
 struct Object_140B39F70;
 struct Object_140B3A1A0;
 struct Object_140B3A1A0_1;
@@ -39,7 +38,6 @@ struct Object_140B3A1A0_2;
 struct Object_140B3A1A0_3;
 struct Object_140B3A490_1;
 struct Object_140B3A490_2;
-struct Object_140B3A490_3;
 struct Object_140B3A690;
 struct Object_140B3A9A0_1;
 
@@ -80,11 +78,6 @@ struct Object_140B39850_1
     char _unk0x00[0x8];
     void* p08;                          // 0x08
     int n10;                            // 0x10
-};
-struct Object_140B398B0
-{
-    char _unk0x00[0x90];
-    int n90;                                // 0x90
 };
 struct Object_140B39B50_1
 {
@@ -165,11 +158,6 @@ struct Object_140B39EC0_1
     char _unk0x00[0x118];
     Object_140B39EC0* p118;                 // 0x118
 };
-struct Object_140B39EC0_2
-{
-    char _unk0x00[0x68];
-    unsigned char n68;                      // 0x68
-};
 struct Object_140B39F70
 {
     char _unk0x00[0x1C8];
@@ -211,13 +199,8 @@ struct Object_140B3A490_1
 };
 struct Object_140B3A490_2
 {
-    Object_140B3A490_3* p00;                // 0x00
+    D2ObjectsTxt* p00;                // 0x00
     void* _unk0x08[1];
-};
-struct Object_140B3A490_3
-{
-    char _unk0x00[0x127];
-    unsigned char n127;                     // 0x127
 };
 struct Object_140B3A690
 {
@@ -235,7 +218,6 @@ struct Object_140B3A9A0_1
 };
 
 extern void* g_0000000145CF63C0[];   // 0x0000000145CF63C0
-
 
 
 static void* sub_0000000140B3A0E0(unsigned char nArg1, DRLG_ROOM* ptRoom);
@@ -322,7 +304,7 @@ void* sub_0000000140B398B0(unsigned char nArg1, void* pArg2, int nArg3, int nArg
 {
     void* ptDrlg = pArg2;
     DRLG_LEVEL* pLocal2 = nullptr;
-    Object_140B398B0* pLocal3 = (Object_140B398B0*)DATATBLS_GetLevelDefRecord(nArg1, nArg3);
+    D2LevelDefTxt* pLocal3 = (D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nArg1, nArg3);
     DRLG_ROOM* ptRoom = nullptr;
 #line 393 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgWarp.cpp"
     D2_HALT_ASSERT(ptDrlg);
@@ -331,7 +313,7 @@ void* sub_0000000140B398B0(unsigned char nArg1, void* pArg2, int nArg3, int nArg
     pLocal2 = (DRLG_LEVEL*)DRLG_GetLevel(nArg1, (DRLG*)ptDrlg, nArg3);
     if (!pLocal2->ptRoomFirst)
         sub_00000001409A6E50(nArg1, pLocal2);
-    if (pLocal3->n90 != 0)
+    if (pLocal3->Position != 0)
     {
         if (nArg4 == 13)
             ptRoom = (DRLG_ROOM*)sub_0000000140B3A490(nArg1, pLocal2, pArg5, pArg6);
@@ -452,8 +434,8 @@ void* sub_0000000140B39EC0(unsigned char nArg1, void* pArg2, int nArg3)
             return &ptVisInfo->n24;
         ptVisInfo = ptVisInfo->p48;
     }
-    Object_140B39EC0_2* pLocal1 = (Object_140B39EC0_2*)DATATBLS_GetLevelDefRecord(nArg1, nArg3);
-    return &pLocal1->n68;
+    D2LevelDefTxt* pLocal1 = (D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nArg1, nArg3);
+    return &pLocal1->Warp0;
 }
 
 // 0x0000000140B39F70
@@ -540,7 +522,7 @@ static void* sub_0000000140B3A490(unsigned char nArg1, DRLG_LEVEL* pArg2, int* p
             while (pLocal2)
             {
                 Object_140B3A490_2 tLocal3;
-                if (pLocal2->n20 == 2 && pLocal2->n04 < DataTablesGetNumObjects(nArg1) && (tLocal3.p00 = (Object_140B3A490_3*)sub_0000000140A82780(nArg1, (unsigned int)(pLocal2->n04)))->n127 & 0x40)
+                if (pLocal2->n20 == 2 && pLocal2->n04 < DataTablesGetNumObjects(nArg1) && (tLocal3.p00 = (D2ObjectsTxt*)sub_0000000140A82780(nArg1, (unsigned int)(pLocal2->n04)))->SubClass & 0x40)
                 {
                     *pArg3 = pLocal2->n08 / 5 + pLocal1->tCoords.nBackCornerTileX;
                     *pArg4 = pLocal2->n24 / 5 + pLocal1->tCoords.nBackCornerTileY;

@@ -14,8 +14,6 @@
 
 struct D2DynamicPathStrc;
 struct D2DynamicPathStrc_inAE680;
-struct D2MonStats2Txt;
-struct Object_1404AD4E0_1;
 struct Object_1404AD780;
 struct Object_1404ADBD0;
 struct Object_1404AE0A0;
@@ -35,17 +33,6 @@ struct D2DynamicPathStrc
     unsigned short wPosY;    // 0x06
 };
 struct D2DynamicPathStrc_inAE680 { unsigned short wOffsetX,wPosX,wOffsetY,wPosY; };
-struct D2MonStats2Txt
-{
-    char _unk0x00[0x8];
-    char nSizeX;                            // 0x08
-};
-struct Object_1404AD4E0_1
-{
-    char _unk0x00[0x65];
-    unsigned char n65;                      // 0x65
-    unsigned char n66;                      // 0x66
-};
 struct Object_1404AD780
 {
     int n00;                            // 0x00
@@ -128,21 +115,21 @@ void sub_00000001404AD4E0(ROOM* pArg1)
     if (nLocal1 == 0)
         return;
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    Object_140371BB0* pLocal3 = (Object_140371BB0*)DATATBLS_GetLevelsTxtRecord(nLocal2, nLocal1);
+    D2LevelsTxt* pLocal3 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(nLocal2, nLocal1);
     void* pLocal4 = sub_000000014090DF90(pArg1);
     for (int nLocal5 = 0; nLocal5 < 4; ++nLocal5)
     {
-        if (pLocal3->aD4[nLocal5] < 0)
+        if (pLocal3->cmon[nLocal5] < 0)
             break;
-        if ((unsigned int)sub_0000000140491100(pLocal4, 100) < pLocal3->aDC[nLocal5])
+        if ((unsigned int)sub_0000000140491100(pLocal4, 100) < pLocal3->cpct[nLocal5])
         {
-            Object_1404AD4E0_1* pLocal6 = (Object_1404AD4E0_1*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, pLocal3->aD4[nLocal5]));
-            int nLocal7 = sub_0000000140491100(pLocal4, pLocal6->n66 - pLocal6->n65) + pLocal6->n65;
-            if (pLocal3->aE4[nLocal5])
-                nLocal7 *= pLocal3->aE4[nLocal5];
+            D2MonStatsTxt* pLocal6 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, pLocal3->cmon[nLocal5]));
+            int nLocal7 = sub_0000000140491100(pLocal4, pLocal6->MaxGrp - pLocal6->MinGrp) + pLocal6->MinGrp;
+            if (pLocal3->camt[nLocal5])
+                nLocal7 *= pLocal3->camt[nLocal5];
             for (; nLocal7 > 0; --nLocal7)
             {
-                sub_00000001404ADBD0(nLocal2, pArg1, pLocal4, pLocal3->aD4[nLocal5]);
+                sub_00000001404ADBD0(nLocal2, pArg1, pLocal4, pLocal3->cmon[nLocal5]);
             }
         }
     }
@@ -292,10 +279,10 @@ static void sub_00000001404ADBD0(unsigned char nArg1, void* pArg2, void* pArg3, 
     int nLocal3 = tLocal1.n04;
     int nLocal4 = tLocal1.n08 - 1;
     int nLocal5 = tLocal1.n0C - 1;
-    D2MonStats2Txt* pLocal6 = (D2MonStats2Txt*)((void*)sub_00000001403A83B0(nArg1, nArg4));
+    D2MonStatsExTxt* pLocal6 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nArg1, nArg4));
     if (!pLocal6)
         return;
-    int nLocal7 = pLocal6->nSizeX;
+    int nLocal7 = pLocal6->SizeX;
     int nLocal8 = 0;
     int nLocal9 = nLocal8;
     int nLocal10 = 0;
@@ -315,7 +302,7 @@ static void sub_00000001404ADBD0(unsigned char nArg1, void* pArg2, void* pArg3, 
 void sub_00000001404ADD50(UNIT* pArg1, short nArg2, int nArg3)
 {
     ROOM* pLocal1 = UnitGetRoom(pArg1);
-    D2MonStats2Txt* pLocal2 = (D2MonStats2Txt*)((void*)sub_00000001403A83B0(UnitGetGameVersion((UNIT const*)pArg1), nArg2));
+    D2MonStatsExTxt* pLocal2 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(UnitGetGameVersion((UNIT const*)pArg1), nArg2));
     if (!pLocal2)
         return;
     D2SeedStrc* pLocal3 = UNITS_GetSeed(pArg1);
@@ -326,7 +313,7 @@ void sub_00000001404ADD50(UNIT* pArg1, short nArg2, int nArg3)
         int nLocal6 = tLocal4.nX + (int)sub_0000000140491090(pLocal3, 5) - 2;
         int nLocal7 = tLocal4.nY + (int)sub_0000000140491090(pLocal3, 5) - 2;
         pLocal1 = COLLISION_GetRoomBySubTileCoordinates(pLocal1, nLocal6, nLocal7);
-        if (!(unsigned short)sub_0000000140A355A0(pLocal1, nLocal6, nLocal7, pLocal2->nSizeX, 0x3F11))
+        if (!(unsigned short)sub_0000000140A355A0(pLocal1, nLocal6, nLocal7, pLocal2->SizeX, 0x3F11))
         {
             sub_000000014039B510(nArg2, nLocal6, nLocal7, 1, 0);
             --nArg3;

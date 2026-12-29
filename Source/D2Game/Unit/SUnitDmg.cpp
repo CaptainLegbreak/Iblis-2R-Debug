@@ -16,7 +16,6 @@
 
 struct D2DamageInfoStrc;
 struct D2DamageStatTableStrc;
-struct D2DifficultyLevelsTxt;
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
 struct D2PetInfoStrc;
@@ -44,7 +43,6 @@ struct Object_140C1F9A0;
 struct Object_140C1F9A0_2;
 struct Object_140C1F9A0_3;
 struct Object_140C1F9A0_4;
-struct Object_140C1F9A0_5;
 struct Object_140C22720;
 struct Object_140C22C80_1;
 struct Object_140C22DB0_2;
@@ -53,8 +51,6 @@ struct Object_140C22F00_1;
 struct Object_140C22F00_2;
 struct Object_140C231B0;
 struct Object_140C231B0_1;
-struct Object_140C23980_1;
-struct Object_140C23C10_1;
 struct Object_140C23EE0;
 struct Object_140C23EE0_1;
 struct Object_140C23EE0_2;
@@ -62,14 +58,11 @@ struct Object_140C240C0;
 struct Object_140C240C0_1;
 struct Object_140C24140;
 struct Object_140C241D0;
-struct Object_140C247A0;
 struct Object_140C247A0_2;
-struct Object_140C247A0_3;
 struct Object_140C24EA0;
 struct Object_140C24EA0_1;
 struct Object_140C24EA0_2;
 struct Object_140C24EA0_3;
-struct Object_140C25410;
 struct Object_140C25DD0;
 struct Object_140C25E40;
 struct Object_140C25E40_SUNITDMG_FillDamageValues;
@@ -87,8 +80,6 @@ struct Object_140C26CB0_1;
 struct Object_140C26EE0_1;
 struct Object_140C27030;
 struct Object_140C27030_1;
-struct Object_140C27030_2;
-struct Object_140C270C0_1;
 struct Object_140C27790_1;
 struct Object_140C27CE0;
 struct Object_140C27CE0_1;
@@ -101,11 +92,9 @@ struct Object_140C281F0_1;
 struct Object_140C28460;
 struct Object_140C28790;
 struct Object_140C28790_1;
-struct Object_140C29110_1;
 struct Object_140C293B0_1;
 struct Object_140C29590;
 struct Object_140C29730;
-struct Object_140C29AB0_1;
 struct Object_140C29AB0_2;
 struct Object_140C2D2A0;
 struct Object_140C2D2A0_1;
@@ -171,11 +160,6 @@ struct D2DamageStatTableStrc
     int bDamage;                            // 0x28
     void* p30;                              // 0x30
     unsigned char n38;                      // 0x38
-};
-struct D2DifficultyLevelsTxt
-{
-    char _unk0x00[0x10];
-    int nMonsterFreezeDivisor;              // 0x10
 };
 struct D2PetInfoStrc
 {
@@ -246,12 +230,6 @@ struct Object_140C1F9A0_3
 struct Object_140C1F9A0_4
 {
     void* _unk0x00[6];
-};
-struct Object_140C1F9A0_5
-{
-    char _unk0x00[0x38];
-    int n38;                            // 0x38
-    int n3C;                            // 0x3C
 };
 struct Object_140C22720
 {
@@ -327,16 +305,6 @@ struct Object_140C231B0_1
     int n20;                                // 0x20
     int n24;                                // 0x24
 };
-struct Object_140C23980_1
-{
-    char _unk0x00[0x20];
-    int n20;                                // 0x20
-};
-struct Object_140C23C10_1
-{
-    char _unk0x00[0x1BA];
-    char ac1BA[1];                          // 0x1BA
-};
 struct Object_140C23EE0
 {
     void* _unk0x00[3];
@@ -386,19 +354,9 @@ struct Object_140C241D0
 {
     char _unk0x00[0x28];
 };
-struct Object_140C247A0
-{
-    char _unk0x00[0x68];
-    short n68;                          // 0x68
-};
 struct Object_140C247A0_2
 {
     int n00;                            // 0x00
-};
-struct Object_140C247A0_3
-{
-    char _unk0x00[0x4C];
-    unsigned char n4C;                  // 0x4C
 };
 struct Object_140C24EA0
 {
@@ -424,11 +382,6 @@ struct Object_140C24EA0_2
 struct Object_140C24EA0_3
 {
     void* _unk0x00[4];
-};
-struct Object_140C25410
-{
-    char _unk0x00[0x14];
-    int nMonsterColdDivisor;                // 0x14
 };
 struct Object_140C25DD0
 {
@@ -562,17 +515,6 @@ struct Object_140C27030_1
     void* _unk0x08[1];
     unsigned char n10;                  // 0x10
 };
-struct Object_140C27030_2
-{
-    char _unk0x00[0xF2];
-    unsigned char aF2[1];
-};
-struct Object_140C270C0_1
-{
-    char _unk0x00[0x1C];
-    int n1C;                                // 0x1C
-    int n20;                                // 0x20
-};
 struct Object_140C27790_1
 {
     void* p00;                              // 0x00
@@ -677,11 +619,6 @@ struct Object_140C28790
 {
     Object_140C28790_1 a00[32];
 };
-struct Object_140C29110_1
-{
-    char _unk0x00[0x20];
-    int n20;                                // 0x20
-};
 struct Object_140C293B0_1
 {
     char _unk0x00[0x28];
@@ -703,11 +640,6 @@ struct Object_140C29730
     int a48[8];
     int n68;                            // 0x68
     int n6C;                            // 0x6C
-};
-struct Object_140C29AB0_1
-{
-    char _unk0x00[0x20];
-    int n20;                                // 0x20
 };
 struct Object_140C29AB0_2
 {
@@ -1051,9 +983,9 @@ int SUNITDMG_IsHitSuccessful(void* pArg1, void* pArg2, int nArg3, int nArg4)
             int nLocal11 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 0xCFE);
             unsigned char nLocal12 = UnitGetGameVersion((UNIT const*)pArg2);
             D2MonStatsTxt* pLocal13 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(nLocal12, nLocal11);
-            if (pLocal13 && pLocal13->wMonStatsEx > 0)
+            if (pLocal13 && pLocal13->MonType > 0)
             {
-                int nLocal14 = pLocal13->wMonStatsEx;
+                int nLocal14 = pLocal13->MonType;
                 Object_140C1E060_1 tLocal16;
                 int nLocal15 = sub_0000000140916770((UNIT*)pArg1, 179, &tLocal16, 128);
                 int nLocal17 = 0;
@@ -1612,10 +1544,10 @@ void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, 
     {
         int nLocal13 = StatsGetCurrentStat(pArg3, 183, 0);
         int nLocal14 = 10;
-        Object_140C1F9A0_5* pLocal15 = (Object_140C1F9A0_5*)DATATBLS_GetDifficultyLevelsTxtRecord(pArg1->gameVersion, pArg1->bDifficultyLevel);
+        D2DifficultyLevelsTxt* pLocal15 = (D2DifficultyLevelsTxt*)DATATBLS_GetDifficultyLevelsTxtRecord(pArg1->gameVersion, pArg1->bDifficultyLevel);
         if (pLocal15)
         {
-            nLocal14 = !UnitGetType(pArg2) ? pLocal15->n38 : pLocal15->n3C;
+            nLocal14 = !UnitGetType(pArg2) ? pLocal15->PlayerHitReactBufferVSPlayer : pLocal15->PlayerHitReactBufferVSMonster;
         }
         unsigned char nLocal16 = !sub_00000001409FF140(pArg3) && pArg1->nFrame >= nLocal13 + nLocal14 ? true : false;
         if (pArg4->n04 & 128 || pArg4->n04 & 256 || pArg4->n04 & 512)
@@ -1665,7 +1597,7 @@ void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, 
                     if (!nLocal23)
                     {
                         D2SkillsTxt* pLocal27 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal21);
-                        if (pLocal27 && pLocal27->n152 > 0)
+                        if (pLocal27 && pLocal27->stsound > 0)
                         {
                             SUNIT_AttachSound(pArg3, 12, pArg3);
                         }
@@ -2392,11 +2324,11 @@ void sub_0000000140C23980(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
     D2PetInfoStrc* pLocal6 = (D2PetInfoStrc*)PLAYERPETS_GetPetInfoFromPetGUID(pLocal5, UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 0x11EA));
     if (!pLocal6)
         return;
-    Object_140C23980_1* pLocal8 = (Object_140C23980_1*)sub_0000000140A8CB10(pArg1->gameVersion, Byte(pArg1->gameVersion) != Byte(1) ? 1 : 0, pLocal6->nId, nLocal1);
+    D2HirelingTxt* pLocal8 = (D2HirelingTxt*)sub_0000000140A8CB10(pArg1->gameVersion, Byte(pArg1->gameVersion) != Byte(1) ? 1 : 0, pLocal6->nId, nLocal1);
     if (!pLocal8)
         return;
     int nLocal9 = STATLIST_GetUnitBaseStat(pArg2, 13, 0);
-    int nLocal10 = sub_0000000140B007E0(nArg3, pLocal8->n20);
+    int nLocal10 = sub_0000000140B007E0(nArg3, pLocal8->expLvl);
     int nLocal11 = (int)(long long)((float)(unsigned int)(nLocal10 - nLocal9) / 2.0f + 0.5f);
     SUNITDMG_AddExperienceForHireling(pArg1, pLocal5, pArg2, nLocal1, nLocal11);
 }
@@ -2408,10 +2340,10 @@ int sub_0000000140C23C10(D2GameStrc* pArg1, UNIT* pArg2)
     {
         int nLocal1 = UnitGetClassEx(pArg2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"), 539);
         unsigned char nLocal2 = pArg1->gameVersion;
-        Object_140C23C10_1* pLocal3 = (Object_140C23C10_1*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
+        D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
         if (!pLocal3)
             return -50;
-        return pLocal3->ac1BA[(unsigned long long)(unsigned int)pArg1->bDifficultyLevel];
+        return pLocal3->ColdEffect[(unsigned long long)(unsigned int)pArg1->bDifficultyLevel];
     }
     else
         return -50;
@@ -2683,16 +2615,16 @@ static void SUNITDMG_ApplyStun(UNIT* pArg1, UNIT* pArg2, int nArg3)
         }
         int nLocal1 = (short)UnitGetClassEx(pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 266);
         unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-        Object_140C247A0* pLocal3 = (Object_140C247A0*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
-        if (!pLocal3->n68)
+        D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
+        if (!pLocal3->Velocity)
         {
             return;
         }
         if (MonsterIsHireable(pArg2))
         {
             D2GameStrc* pLocal4 = (D2GameStrc*)SUNIT_GetGameFromUnit(pArg2);
-            Object_140C247A0_3* pLocal5 = (Object_140C247A0_3*)DATATBLS_GetDifficultyLevelsTxtRecord(pLocal4->gameVersion, pLocal4->bDifficultyLevel);
-            nArg3 = ((Object_140C247A0_2*)sub_0000000140618580((Object_140618580*)(&nArg3), (Object_140618580_1*)(&pLocal5->n4C)))->n00;
+            D2DifficultyLevelsTxt* pLocal5 = (D2DifficultyLevelsTxt*)DATATBLS_GetDifficultyLevelsTxtRecord(pLocal4->gameVersion, pLocal4->bDifficultyLevel);
+            nArg3 = ((Object_140C247A0_2*)sub_0000000140618580((Object_140618580*)(&nArg3), (Object_140618580_1*)(&pLocal5->MercenaryMaxStunLength)))->n00;
         }
     }
     if (nArg3 <= 0)
@@ -2876,7 +2808,7 @@ static void SUNITDMG_ApplyColdState(UNIT* pArg1, D2UnitStrc* pArg2, int nArg3)
         return;
     if (UnitGetType((UNIT*)pArg2) == 1 && nLocal3 < 0)
     {
-        Object_140C25410* ptDifficultyLevel = (Object_140C25410*)DATATBLS_GetDifficultyLevelsTxtRecord(pLocal2->gameVersion, pLocal2->bDifficultyLevel);
+        D2DifficultyLevelsTxt* ptDifficultyLevel = (D2DifficultyLevelsTxt*)DATATBLS_GetDifficultyLevelsTxtRecord(pLocal2->gameVersion, pLocal2->bDifficultyLevel);
 #line 574 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
         BC_ASSERT(ptDifficultyLevel->nMonsterColdDivisor);
         if (ptDifficultyLevel->nMonsterColdDivisor != 0)
@@ -2934,9 +2866,9 @@ static void SUNITDMG_RemoveFreezeState(unsigned char nVersion, UNIT* hUnit, int 
                 const GameCreateInfo& gameCreateInfo = ((GameCreateInfo(*)(D2GameStrc*, UNIT*))sub_0000000140C99B60)(ptGame, hUnit);
                 int nDelay;
                 if (gameCreateInfo.eGameType == GameType::Local && gameCreateInfo.bExpansion == 0)
-                    nDelay = ptMonStatsTxt->anAIDelay[0];
+                    nDelay = ptMonStatsTxt->aidel[0];
                 else
-                    nDelay = ptMonStatsTxt->anAIDelay[gameCreateInfo.bDifficultyLevel];
+                    nDelay = ptMonStatsTxt->aidel[gameCreateInfo.bDifficultyLevel];
                 if (nDelay <= 0)
                     nDelay = 15;
                 EVENT_DeleteEvent(ptGame, hUnit, 2, 0);
@@ -3050,9 +2982,9 @@ static void SUNITDMG_AddMonTypeDamagePercent(void* pArg1, void* pArg2, Object_14
     int nLocal1 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 947);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
-    if (pLocal3 && pLocal3->wMonStatsEx > 0)
+    if (pLocal3 && pLocal3->MonType > 0)
     {
-        int nLocal4 = pLocal3->wMonStatsEx;
+        int nLocal4 = pLocal3->MonType;
         Object_140C25EF0_1 tLocal6;
         int nLocal5 = sub_0000000140916770((UNIT*)pArg1, 180, &tLocal6, 128);
         int nLocal7 = 0;
@@ -3340,7 +3272,7 @@ static int SUNITDMG_GetMonsterDrain(void* pArg1, void* pArg2)
     {
         return 100;
     }
-    Object_140C27030_2* pLocal1 = (Object_140C27030_2*)sub_0000000140C1DDE0((UNIT*)pArg2);
+    D2MonStatsTxt* pLocal1 = (D2MonStatsTxt*)sub_0000000140C1DDE0((UNIT*)pArg2);
     if (!pLocal1)
     {
         return 0;
@@ -3348,7 +3280,7 @@ static int SUNITDMG_GetMonsterDrain(void* pArg1, void* pArg2)
     Object_140C27030_1 tLocal2;
     *(Object_140C27030*)(&tLocal2) = *(Object_140C27030*)((void*(*)(void*, void*, void*))sub_0000000140C99B60)(&tLocal2.n10, pArg1, pArg2);
     unsigned char nLocal3 = tLocal2.n00;
-    return pLocal1->aF2[(unsigned int)nLocal3];
+    return pLocal1->Drain[(unsigned int)nLocal3];
 }
 
 // 0x0000000140C270C0
@@ -3366,11 +3298,11 @@ static void SUNITDMG_ApplyLeech(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, D2D
     {
         nLocal2 = 1;
         D2GameStrc* pLocal3 = SUNIT_GetGameFromUnit(pArg2);
-        Object_140C270C0_1* pLocal4 = (Object_140C270C0_1*)DATATBLS_GetDifficultyLevelsTxtRecord(pLocal3->gameVersion, pLocal3->bDifficultyLevel);
-        if (pLocal4->n1C != 0)
-            pArg4->nLifeLeech /= pLocal4->n1C;
-        if (pLocal4->n20 != 0)
-            pArg4->nManaLeech /= pLocal4->n20;
+        D2DifficultyLevelsTxt* pLocal4 = (D2DifficultyLevelsTxt*)DATATBLS_GetDifficultyLevelsTxtRecord(pLocal3->gameVersion, pLocal3->bDifficultyLevel);
+        if (pLocal4->LifeStealDivisor != 0)
+            pArg4->nLifeLeech /= pLocal4->LifeStealDivisor;
+        if (pLocal4->ManaStealDivisor != 0)
+            pArg4->nManaLeech /= pLocal4->ManaStealDivisor;
     }
     else if (UnitGetType(pArg2) == 1 && MonsterIsHireable(pArg2))
         nLocal2 = 1;
@@ -3984,11 +3916,11 @@ static int SUNITDMG_CapHirelingExperience(D2GameStrc* pArg1, UNIT* pArg2, int nA
         D2PetInfoStrc* pLocal2 = (D2PetInfoStrc*)PLAYERPETS_GetPetInfoFromPetGUID(pLocal1, UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 0xFFE));
         if (!pLocal2)
             return 0;
-        Object_140C29110_1* pLocal4 = (Object_140C29110_1*)sub_0000000140A8CB10(pArg1->gameVersion, Byte(pArg1->gameVersion) != Byte(1) ? 1 : 0, pLocal2->nId, nArg3);
+        D2HirelingTxt* pLocal4 = (D2HirelingTxt*)sub_0000000140A8CB10(pArg1->gameVersion, Byte(pArg1->gameVersion) != Byte(1) ? 1 : 0, pLocal2->nId, nArg3);
         if (!pLocal4)
             return 0;
-        int nLocal5 = sub_0000000140B007E0(nArg3, pLocal4->n20);
-        int nLocal6 = sub_0000000140B007E0(nArg3 + 1, pLocal4->n20);
+        int nLocal5 = sub_0000000140B007E0(nArg3, pLocal4->expLvl);
+        int nLocal6 = sub_0000000140B007E0(nArg3 + 1, pLocal4->expLvl);
         unsigned int nLocal7 = (unsigned int)(nLocal6 - nLocal5) / 64;
         if (nArg4 > nLocal7)
             nArg4 = nLocal7;
@@ -4168,7 +4100,7 @@ static void SUNITDMG_AddExperienceForHireling(D2GameStrc* pArg1, UNIT* pArg2, UN
     D2PetInfoStrc* pLocal1 = (D2PetInfoStrc*)PLAYERPETS_GetPetInfoFromPetGUID(pArg2, UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 0x112B));
     if (!pLocal1)
         return;
-    Object_140C29AB0_1* pLocal3 = (Object_140C29AB0_1*)sub_0000000140A8CB10(pArg1->gameVersion, Byte(pArg1->gameVersion) != Byte(1) ? 1 : 0, pLocal1->nId, nArg4);
+    D2HirelingTxt* pLocal3 = (D2HirelingTxt*)sub_0000000140A8CB10(pArg1->gameVersion, Byte(pArg1->gameVersion) != Byte(1) ? 1 : 0, pLocal1->nId, nArg4);
     if (!pLocal3)
         return;
     int nLocal4 = StatsGetCurrentStat(pArg2, 12, 0);
@@ -4184,7 +4116,7 @@ static void SUNITDMG_AddExperienceForHireling(D2GameStrc* pArg1, UNIT* pArg2, UN
     int nLocal8 = nArg4;
     do
     {
-        unsigned int nLocal9 = sub_0000000140B007E0(nLocal8 + 1, pLocal3->n20);
+        unsigned int nLocal9 = sub_0000000140B007E0(nLocal8 + 1, pLocal3->expLvl);
         if (nLocal9 > nLocal6)
             break;
         ++nLocal8;
@@ -4313,7 +4245,7 @@ static bool sub_0000000140C2E660(Object_140C2E660* pArg1, int nArg2)
         return false;
     }
     D2StatesTxt* pLocal1 = (D2StatesTxt*)((void*)sub_000000014070C680(pArg1->n01, nArg2));
-    if (!pLocal1 || !(((unsigned char*)&pLocal1->anFlags)[5] & ((int*)gdwBitMasks)[2]))
+    if (!pLocal1 || !(((unsigned char*)&pLocal1->pdwFlags)[5] & ((int*)gdwBitMasks)[2]))
     {
         return false;
     }
@@ -4355,7 +4287,7 @@ static bool sub_0000000140C2EDF0(Object_140C2EDF0* pArg1, int nArg2)
         return false;
     }
     D2StatesTxt* pLocal1 = (D2StatesTxt*)((void*)sub_000000014070C680(pArg1->n01, nArg2));
-    if (!pLocal1 || !(((unsigned char*)&pLocal1->anFlags)[5] & ((int*)gdwBitMasks)[1]))
+    if (!pLocal1 || !(((unsigned char*)&pLocal1->pdwFlags)[5] & ((int*)gdwBitMasks)[1]))
     {
         return false;
     }

@@ -10,16 +10,15 @@
 #include "Fog/NarrowCast.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/ChroniclePrivate.h"
+#include "D2R/TableRows.h"
 
 
-struct D2ItemsTxt;
 struct D2Record1414811A0Strc;
 struct Element_14040E610;
 struct Group_140B300D0_13;
 struct Group_140B303F0_10;
 struct Joined_tLocal9_tLocal12;
 struct Left_140B2F590_140B2F520;
-struct Object_140B2F0F0;
 struct Object_140B2F1E0;
 struct Object_140B2F1E0_1;
 struct Object_140B2F1E0_2;
@@ -141,11 +140,6 @@ struct Vector_14040E610;
 enum class Byte : unsigned char {};
 
 typedef void (*Fn_140B325A0)(void*, void*, void*);
-struct D2ItemsTxt
-{
-    char _unk0x00[0x13A];
-    unsigned char n13A;                     // 0x13A
-};
 struct D2Record1414811A0Strc
 {
     unsigned char pad0x00[0x30];        // 0x00
@@ -175,11 +169,6 @@ struct Joined_tLocal9_tLocal12
     Object_140B2F590_5 b;                   // 0x10
 };
 struct Left_140B2F590_140B2F520 { void* p; };
-struct Object_140B2F0F0
-{
-    char _unk0x00[0x46];
-    unsigned short n46;                     // 0x46
-};
 struct Object_140B2F1E0
 {
     void* p00;                          // 0x00
@@ -797,7 +786,6 @@ extern char g_0000000149E92B58[];   // 0x0000000149E92B58
 extern char g_0000000149E92B70[];   // 0x0000000149E92B70
 
 
-
 static bool sValidateChronicalEntry(Object_140B30870* pArg1);
 static bool sub_0000000140B32B50(Object_140B32B50* pArg1, void* pArg2, unsigned char nArg3);
 static unsigned char sub_0000000140B32BC0(short* pArg1, short* pArg2, short nArg3);
@@ -824,11 +812,11 @@ void* sub_0000000140B2F0F0(void* pArg1, UNIT* pArg2)
     unsigned char nLocal2;
     if (ITEMSDataTestFlagsDebug(pArg2, 0x4000000, 95, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Chronicle\\Chronicle.cpp"))
     {
-        Object_140B2F0F0* pLocal3 = (Object_140B2F0F0*)ITEMS_GetRunesTxtRecordFromItem(pArg2);
+        D2RunesTxt* pLocal3 = (D2RunesTxt*)ITEMS_GetRunesTxtRecordFromItem(pArg2);
         if (!pLocal3)
             return nullptr;
         nLocal2 = 2;
-        nLocal1 = pLocal3->n46;
+        nLocal1 = pLocal3->wRuneId;
     }
     else
     {
@@ -1130,7 +1118,7 @@ int sub_0000000140B300D0()
             continue;
         }
         D2ItemsTxt* pLocal6 = (D2ItemsTxt*)DataTables_GetItemsTxt(3, nLocal5);
-        if (pLocal6->n13A)
+        if (pLocal6->quest)
         {
             continue;
         }

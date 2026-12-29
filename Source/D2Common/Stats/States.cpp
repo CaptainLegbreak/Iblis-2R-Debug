@@ -5,6 +5,7 @@
 #include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/StatsPrivate.h"
+#include "D2R/TableRows.h"
 
 
 struct Object_1409D25A0;
@@ -39,7 +40,6 @@ struct Object_1409D3120;
 struct Object_1409D3240;
 struct Object_1409D32C0;
 struct Object_1409D32C0_1;
-struct Object_1409D32C0_2;
 struct Unit;
 
 enum { NUM_STATEFLAGS = 43 };
@@ -204,16 +204,10 @@ struct Object_1409D32C0_1
     unsigned short n00;                 // 0x00
     unsigned char n02;                  // 0x02
 };
-struct Object_1409D32C0_2
-{
-    char _unk0x00[0x40];
-    int n40;                            // 0x40
-};
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern char g_00000001460164C0[];   // 0x00000001460164C0
 // iblis: differs this file reads it as another type
-
 
 
 static int sub_00000001409D33A0(UNIT* pArg1, int* pArg2);
@@ -676,8 +670,8 @@ int sub_00000001409D32C0(void* pArg1)
         short nLocal6 = (short)pLocal4->n00;
         if (sub_00000001409D1C80((UNIT*)pArg1, nLocal6))
         {
-            Object_1409D32C0_2* pLocal7 = (Object_1409D32C0_2*)((void*)sub_000000014070C680(UnitGetGameVersion((UNIT const*)pArg1), nLocal6));
-            nLocal1 = pLocal7->n40;
+            D2StatesTxt* pLocal7 = (D2StatesTxt*)((void*)sub_000000014070C680(UnitGetGameVersion((UNIT const*)pArg1), nLocal6));
+            nLocal1 = pLocal7->vfxweaponstate;
             break;
         }
     }

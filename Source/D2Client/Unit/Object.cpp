@@ -15,7 +15,6 @@
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2GfxLightStrc;
-struct D2ShrinesTxt;
 struct D2UnitStrc;
 struct IAllocator_415AEB00;
 struct Object_140656E00;
@@ -51,10 +50,6 @@ struct Unit;
 typedef void* (*Fn_140656E70)(void*, int, int);
 typedef void (*Fn_1406573D0)(void*, void*);
 typedef bool (*Fn_1406577F0)(void*);
-struct D2ShrinesTxt
-{
-    unsigned char nCode;                    // 0x00
-};
 struct D2UnitStrc
 {
     char _unk0x00[0x10];
@@ -124,7 +119,7 @@ struct Object_140656E30_1
 };
 struct Object_140656E70
 {
-    Object_14039D3B0* p00;                // 0x00
+    D2ObjectsTxt* p00;                // 0x00
     char _unk0x08[0x14];
     int n1C;                                // 0x1C
     int n20;                                // 0x20
@@ -396,22 +391,22 @@ void OBJECT_InitObject(UNIT* pArg1, ROOM* pArg2, int nArg3, int nArg4, int nArg5
     sub_00000001403361E0((*(Object_140656E70**)&pArg1->uTypeData), (void*)120);
     (*(Object_140656E70**)&pArg1->uTypeData)->n1C = 0;
     (*(Object_140656E70**)&pArg1->uTypeData)->n20 = 0;
-    Object_14039D3B0* pLocal3 = (Object_14039D3B0*)sub_0000000140A82780(nLocal1, (unsigned int)nArg5);
-    sub_00000001409F4720(pArg1, pLocal3->a85[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)]);
+    D2ObjectsTxt* pLocal3 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal1, (unsigned int)nArg5);
+    sub_00000001409F4720(pArg1, pLocal3->Selectable[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)]);
     (*(Object_140656E70**)&pArg1->uTypeData)->p00 = pLocal3;
     pArg1->cachedType = pArg1->dwUnitType;
     pArg1->cachedKind = pArg1->dwClassId;
     pArg1->cachedSizeX = UnitCalculateSizeX(pArg1);
     pArg1->cachedSizeY = UnitCalculateSizeY(pArg1);
     sub_00000001409F84E0((UNIT*)((Object_1409F84E0*)pArg1), pArg2, nArg3, nArg4);
-    if (pLocal3->aE0[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)])
+    if (pLocal3->HasCollision[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)])
         UNITS_BlockCollisionPath(pArg1, pArg2, nArg3, nArg4);
-    UNITS_SetUnitFlag04(pArg1, pLocal3->nE8);
+    UNITS_SetUnitFlag04(pArg1, pLocal3->IsAttackable0);
     sub_0000000140A81540(pArg1, pArg2);
     sub_00000001409F47E0(pArg1, 0);
     sub_00000001403A02E0(pArg1);
-    sub_00000001409F4840(pArg1, !pLocal3->aD8[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] ? 1 : 0);
-    if (pLocal3->aF1[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] == 1)
+    sub_00000001409F4840(pArg1, !pLocal3->BlocksLight[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] ? 1 : 0);
+    if (pLocal3->OrderFlag[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] == 1)
         sub_00000001409F44F0(pArg1, 1);
     int nLocal4;
     int nLocal5;
@@ -437,7 +432,7 @@ void OBJECT_InitObject(UNIT* pArg1, ROOM* pArg2, int nArg3, int nArg4, int nArg5
             sub_00000001409F4F80(pArg1, 38);
     }
     if (!sub_00000001406575D0(pArg1, 1))
-        OBJECT_UpdateObjectLight(pArg1, (unsigned short)pLocal3->aD0[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)], pLocal3->n124, pLocal3->n125, pLocal3->n126);
+        OBJECT_UpdateObjectLight(pArg1, (unsigned short)pLocal3->Lit[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)], pLocal3->Red, pLocal3->Green, pLocal3->Blue);
 }
 
 // 0x0000000140657260
@@ -576,15 +571,15 @@ int sub_00000001406575D0(UNIT* pArg1, int nArg2)
 unsigned char sub_00000001406577F0(UNIT* pArg1)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14039D3B0* pLocal2 = (Object_14039D3B0*)sub_0000000140A82780(nLocal1, (unsigned int)(pArg1->dwClassId));
-    if ((unsigned long long)(unsigned int)pLocal2->n15F >= 19)
+    D2ObjectsTxt* pLocal2 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal1, (unsigned int)(pArg1->dwClassId));
+    if ((unsigned long long)(unsigned int)pLocal2->ClientFn >= 19)
     {
-        (void)((unsigned long long)(unsigned int)pLocal2->n15F < 19 || (_wassert((wchar_t const*)L"ptTypeData->bClientProcessFunction < sizeof(sgpfnProcessFunctions) / sizeof(ptClientObjectProcess)", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 0x57A), 0));
+        (void)((unsigned long long)(unsigned int)pLocal2->ClientFn < 19 || (_wassert((wchar_t const*)L"ptTypeData->bClientProcessFunction < sizeof(sgpfnProcessFunctions) / sizeof(ptClientObjectProcess)", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 0x57A), 0));
         return 1;
     }
-    if (!pLocal2->n15F || (unsigned long long)(unsigned int)pLocal2->n15F >= 19)
+    if (!pLocal2->ClientFn || (unsigned long long)(unsigned int)pLocal2->ClientFn >= 19)
         return 1;
-    return g_0000000149971910[(unsigned long long)(unsigned int)pLocal2->n15F](pArg1);
+    return g_0000000149971910[(unsigned long long)(unsigned int)pLocal2->ClientFn](pArg1);
 }
 
 // 0x00000001406578C0
@@ -601,8 +596,8 @@ static void sub_0000000140657920(void* pArg1)
 {
     D2ShrinesTxt* pLocal1 = (D2ShrinesTxt*)sub_00000001409FC830((UNIT*)pArg1);
     pLocal1 || (_wassert(L"ptShrineData", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 964), 0);
-    pLocal1->nCode < g_0000000149971900 || (_wassert(L"ptShrineData->bCode < sgnShrineChartSize", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 965), 0);
-    Object_140657920_2* pLocal2 = (Object_140657920_2*)(g_0000000145C63ED0 + (pLocal1->nCode));
+    pLocal1->Code < g_0000000149971900 || (_wassert(L"ptShrineData->bCode < sgnShrineChartSize", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 965), 0);
+    Object_140657920_2* pLocal2 = (Object_140657920_2*)(g_0000000145C63ED0 + (pLocal1->Code));
     if (pLocal2->p00)
     {
         ((void (*)(void*, void*))pLocal2->p00)(pArg1, pLocal1);
@@ -1118,14 +1113,14 @@ static void sub_0000000140659310(void* pArg1, Object_140659310_2* pArg2)
     if (sub_00000001409F8C20(pLocal2))
     {
         pLocal3 = (D2ShrinesTxt*)sub_00000001409FC830((UNIT*)pLocal2);
-        nLocal1 = pLocal3->nCode;
+        nLocal1 = pLocal3->Code;
     }
     else
     {
         unsigned int nLocal4 = UnitGetClassEx((UNIT*)pLocal2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 942);
         unsigned char nLocal5 = UnitGetGameVersion((UNIT const*)pArg1);
-        Object_14039D3B0* pLocal6 = (Object_14039D3B0*)sub_0000000140A82780(nLocal5, nLocal4);
-        nLocal1 = pLocal6->n12E;
+        D2ObjectsTxt* pLocal6 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal5, nLocal4);
+        nLocal1 = pLocal6->ShrineFunction;
     }
     void* pLocal7 = UnitGetFromId(pArg2->n00, 0);
     pLocal7 || (_wassert(L"hPlayer", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 947), 0);

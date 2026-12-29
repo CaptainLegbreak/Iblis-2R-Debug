@@ -497,7 +497,7 @@ bool sub_00000001406983C0(UNIT* pArg1)
                 else if ((short)sub_00000001404B9340() == 512 && sub_0000000140A49E00(pArg1))
                     bLocal1 = true;
             }
-            else if (g_0000000149E89AC8 == 0 && pLocal3->n80 == 0x20747368)
+            else if (g_0000000149E89AC8 == 0 && pLocal3->code == 0x20747368)
                 bLocal1 = true;
         }
     }

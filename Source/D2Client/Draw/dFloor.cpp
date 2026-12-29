@@ -5,6 +5,7 @@
 #include "D2Common/CmnAccess.h"
 #include "D2Client/DrawPrivate.h"
 #include "D2Client/Types.h"
+#include "D2R/TableRows.h"
 
 
 struct D2DrlgActStrc;
@@ -313,9 +314,9 @@ void sub_0000000140714910(Object_140715020_2* pArg1, Object_140714910* pArg2)
     RoomGetClientRooms(pLocal4, (ROOM***)(&pLocal5), &nLocal6);
     int nLocal7 = RoomGetLevelID(pLocal4);
     unsigned char nLocal8 = UnitGetGameVersion((UNIT const*)pLocal3);
-    Object_140371BB0* pLocal9 = (Object_140371BB0*)DATATBLS_GetLevelsTxtRecord(nLocal8, nLocal7);
+    D2LevelsTxt* pLocal9 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(nLocal8, nLocal7);
     (void)(pLocal9 || (_wassert((wchar_t const*)L"ptLvlData", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dFloor.cpp", 313), 0));
-    int nLocal10 = pLocal9->n17C == 0 ? 1 : 0;
+    int nLocal10 = pLocal9->FloorFilter == 0 ? 1 : 0;
     for (int nLocal11 = 0; nLocal11 < nLocal6; ++nLocal11)
     {
         Object_140714910_2 tLocal12;
@@ -631,8 +632,8 @@ static int sub_0000000140715EA0(int nArg1)
         return 0;
     }
     int nLocal2 = RoomGetLevelID((ROOM*)pLocal1);
-    Object_140371BB0* pLocal3 = (Object_140371BB0*)DATATBLS_GetLevelsTxtRecord(UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())), nLocal2);
-    int nLocal4 = pLocal3->n12;
+    D2LevelsTxt* pLocal3 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())), nLocal2);
+    int nLocal4 = pLocal3->DrawEdges;
     if (nLocal4 && !nArg1 && sub_00000001416CC840() == 1)
     {
         return 1;

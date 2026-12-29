@@ -18,11 +18,6 @@ enum class D2ItemTargetType : unsigned char
 };
 
 
-
-
-
-
-
 // 0x0000000140E78560
 int sub_0000000140E78560(UNIT* hUnit, int nSkillId, int nSkillLevel, UNIT* hTarget, int nArg5)
 {
@@ -84,7 +79,7 @@ int sub_0000000140E78860(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     BC_ASSERT(ptSkill->nItemEffect != 0);
     if (ptSkill->nItemEffect == 0)
         return 0;
-    if ((((unsigned char*)&ptSkill->anFlags)[4] & gdwBitMasks[1]) && !sub_00000001409D8800(hUnit, nSkillId))
+    if ((((unsigned char*)&ptSkill->flags)[4] & gdwBitMasks[1]) && !sub_00000001409D8800(hUnit, nSkillId))
         return 0;
     UNIT* hOldTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     int nOldX = sub_00000001409F5770(hUnit);
@@ -107,7 +102,7 @@ int sub_0000000140E78860(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     int nResult = 0;
     int nCastId = -1;
     int nOldCastId = GetUnitCastId(hUnit);
-    switch ((*(D2ItemTargetType*)&ptSkill->nItemTarget))
+    switch ((*(D2ItemTargetType*)&ptSkill->ItemTarget))
     {
     case (D2ItemTargetType)1:
         UNITS_SetTargetUnitForDynamicUnit(hUnit, hUnit);
@@ -143,7 +138,7 @@ int sub_0000000140E78860(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     }
     nCastId = GameGetNextCastId(ptGame);
     UnitSetCastId(hUnit, nCastId);
-    if ((((unsigned char*)&ptSkill->anFlags)[4] & gdwBitMasks[2]) && !SKILLS_StartSkill(ptGame, hUnit, nSkillId, nSkillLevel, 1))
+    if ((((unsigned char*)&ptSkill->flags)[4] & gdwBitMasks[2]) && !SKILLS_StartSkill(ptGame, hUnit, nSkillId, nSkillLevel, 1))
     {
         goto Restore;
     }

@@ -6,6 +6,7 @@
 #include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CompositPrivate.h"
+#include "D2R/TableRows.h"
 
 
 struct D2InventoryStrc;
@@ -15,12 +16,9 @@ struct Object_140AED840_1;
 struct Object_140AED840_2;
 struct Object_140AED840_3;
 struct Object_140AED840_4;
-struct Object_140AED840_5;
 struct Object_140AED840_6;
 struct Object_140AEE8C0;
 struct Object_140AEE920;
-struct Object_140AEE920_1;
-struct Object_140AEE920_2;
 struct Object_140AEF0E0;
 struct Object_140AEF200;
 
@@ -48,11 +46,6 @@ struct Object_140AED840_4
     int n00;                            // 0x00
     int n04;                            // 0x04
 };
-struct Object_140AED840_5
-{
-    char _unk0x00[0x44];
-    int n44;                            // 0x44
-};
 struct Object_140AED840_6
 {
     int n00;                            // 0x00
@@ -66,17 +59,6 @@ struct Object_140AEE8C0
 struct Object_140AEE920
 {
     int n00;                            // 0x00
-};
-struct Object_140AEE920_1
-{
-    char _unk0x00[0x48];
-    int n48;                            // 0x48
-};
-struct Object_140AEE920_2
-{
-    char _unk0x00[0x4];
-    unsigned char a04[12];
-    int n10;                            // 0x10
 };
 struct Object_140AEF0E0
 {
@@ -97,7 +79,6 @@ extern unsigned int g_00000001499AD784;   // 0x00000001499AD784
 extern char g_00000001499AD788[];   // 0x00000001499AD788
 extern unsigned int g_00000001499AD794;   // 0x00000001499AD794
 extern Object_140AEE8C0 g_0000000145CEFD30[];   // 0x0000000145CEFD30
-
 
 
 static void sub_0000000140AEF200(Object_140AEF200* pArg1, int nArg2);
@@ -169,12 +150,12 @@ void D2Common_10884_COMPOSIT_unk(UNIT* pArg1, int nArg2, int nArg3, int nArg4, D
     }
     case 1:
     {
-        Object_140AED840_5* pLocal9 = (Object_140AED840_5*)((void*)DATATBLS_GetMonStatsTxtRecord(nArg11, nArg2));
+        D2MonStatsTxt* pLocal9 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nArg11, nArg2));
         if (!pLocal9)
         {
             break;
         }
-        tLocal2.n00 = pLocal9->n44;
+        tLocal2.n00 = pLocal9->Code;
         ptToken = (Object_140AED840_1*)sub_0000000140B09D40(nArg11, nArg3, 1);
 #line 161 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Composit\\Composit.cpp"
         BC_ASSERT(ptToken);
@@ -353,11 +334,11 @@ int COMPOSIT_GetWeaponClassCode(void* pArg1, int nArg2, int nArg3, int nArg4, vo
                 }
             }
         }
-        Object_140AEE920_1* pLocal4 = (Object_140AEE920_1*)((void*)sub_000000014038E4C0(UnitGetGameVersion((UNIT const*)pArg1), nArg3));
+        D2CharStatsTxt* pLocal4 = (D2CharStatsTxt*)((void*)sub_000000014038E4C0(UnitGetGameVersion((UNIT const*)pArg1), nArg3));
         if (!nArg4 || nArg4 == 17)
         {
-            pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(pLocal4->n48);
-            return pLocal4->n48;
+            pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(pLocal4->basewclass);
+            return pLocal4->basewclass;
         }
         if (pLocal3)
         {
@@ -448,32 +429,32 @@ int COMPOSIT_GetWeaponClassCode(void* pArg1, int nArg2, int nArg3, int nArg4, vo
             }
             else
             {
-                pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(pLocal4->n48);
-                return pLocal4->n48;
+                pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(pLocal4->basewclass);
+                return pLocal4->basewclass;
             }
         }
         else
         {
-            pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(pLocal4->n48);
-            return pLocal4->n48;
+            pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(pLocal4->basewclass);
+            return pLocal4->basewclass;
         }
         break;
     }
     case 1:
     {
-        Object_140AEE920_2* pLocal11 = (Object_140AEE920_2*)((void*)sub_00000001403A83B0(nArg7, nArg3));
+        D2MonStatsExTxt* pLocal11 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nArg7, nArg3));
         if (!pLocal11)
         {
             pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(0x20687468);
             return 0x20687468;
         }
-        if ((!nArg4 || nArg4 == 12) && !(pLocal11->a04[2] & ((int*)gdwBitMasks)[0]))
+        if ((!nArg4 || nArg4 == 12) && !(pLocal11->flags4[2] & ((int*)gdwBitMasks)[0]))
         {
             pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(0x20687468);
             return 0x20687468;
         }
-        pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(pLocal11->n10);
-        return pLocal11->n10;
+        pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(pLocal11->BaseW);
+        return pLocal11->BaseW;
     }
     case 2:
         pArg6->n00 = COMPOSIT_GetWeaponClassIdFromCode(0x20687468);

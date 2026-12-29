@@ -8,6 +8,7 @@
 #include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2Client/Types.h"
+#include "D2R/TableRows.h"
 
 
 struct Interface_140751500;
@@ -15,7 +16,6 @@ struct Object_14069E5A0;
 struct Object_140751A20_1;
 struct Object_140751AF0_1;
 struct Object_140751AF0_2;
-struct Object_140751CD0;
 struct Object_140751CD0_1;
 struct Object_140752980_2;
 struct Object_140752980_4;
@@ -65,11 +65,6 @@ struct Object_140751AF0_2
     virtual void Slot8();
     virtual void Slot9(bool);
     virtual void Slot10(bool);
-};
-struct Object_140751CD0
-{
-    char _unk0x00[0x80];
-    int n80;                            // 0x80
 };
 struct Object_140751CD0_1
 {
@@ -241,7 +236,7 @@ void sub_0000000140751CD0(void* pArg1)
     sub_000000014036ADF0();
     int nLocal1 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ScrollOfInifussPanel.cpp", 38);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    int nLocal3 = ((Object_140751CD0*)DataTables_GetItemsTxt(nLocal2, nLocal1))->n80;
+    int nLocal3 = ((D2ItemsTxt*)DataTables_GetItemsTxt(nLocal2, nLocal1))->code;
 #line 39 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ScrollOfInifussPanel.cpp"
     BC_ASSERT_WITH((nLocal3 == 0x20646B62 || nLocal3 == 0x20736B62), "itemCode == MAKECODE('bkd ') || itemCode == MAKECODE('bks ')", "\"Item is not a Scroll of Inifuss\"", sub_00000001407526B0, "Item is not a Scroll of Inifuss", &pArg1, &nLocal3);
     bool nLocal4 = nLocal3 == 0x20646B62;

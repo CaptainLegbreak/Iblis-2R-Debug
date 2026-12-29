@@ -27,7 +27,6 @@ struct D2HoursStrc;
 struct D2InventoryStrc;
 struct D2ItemBelowStrc;
 struct D2ItemRecordsStrc;
-struct D2ItemTypesTxt;
 struct D2ItemsTable;
 struct D2ItemsTableStrc;
 struct D2MagicFindStrc;
@@ -37,7 +36,6 @@ struct D2PlayerInfoStrc;
 struct D2SpawnerStrc;
 struct D2StatListExStrc;
 struct D2StreamOptionsStrc;
-struct D2SuperUniquesTxt;
 struct D2TextStrc;
 struct D2TreasureClassItemStrc;
 struct D2TreasureClassItemsStrc;
@@ -77,7 +75,6 @@ struct Object_140C0A320;
 struct Object_140C0A440;
 struct Object_140C0A440_1;
 struct Object_140C0ABD0;
-struct Object_140C0C580_1;
 struct Object_140C0C580_2;
 struct Object_140C0C860;
 struct Object_140C0C910;
@@ -89,12 +86,9 @@ struct Object_140C0CA60_4;
 struct Object_140C0CA60_5;
 struct Object_140C0D3A0;
 struct Object_140C0D450;
-struct Object_140C0D450_1;
 struct Object_140C0D5F0;
-struct Object_140C0D7B0_2;
 struct Object_140C0D7B0_3;
 struct Object_140C0D7B0_4;
-struct Object_140C0D7B0_5;
 struct Object_140C0E3E0_1;
 struct Object_140C0E900_1;
 struct Object_140C0E900_2;
@@ -102,8 +96,6 @@ struct Object_140C0ED60_1;
 struct Object_140C0F310;
 struct Object_140C0F3A0;
 struct Object_140C0F6B0;
-struct Object_140C0F6B0_3;
-struct Object_140C104A0_1;
 struct Object_140C107F0;
 struct Object_140C10B30_3;
 struct Object_140C11280;
@@ -196,13 +188,6 @@ struct D2ItemRecordsStrc
 {
     const D2ItemsTxt& operator[](unsigned long long nIndex) const;   // 0x000000014098BBE0
 };
-struct D2ItemTypesTxt
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                      // 0x14
-    unsigned char n15;                      // 0x15
-    unsigned char n16;                      // 0x16
-};
 struct D2ItemsTableStrc
 {
     D2ItemRecordsStrc tRecords;             // 0x00
@@ -238,11 +223,6 @@ struct D2StreamOptionsStrc
     unsigned long long n00;                 // 0x00
 
     D2StreamOptionsStrc();   // 0x0000000140BC1730
-};
-struct D2SuperUniquesTxt
-{
-    char _unk0x00[0x2];
-    unsigned short nNameStr;                // 0x02
 };
 struct D2TextStrc
 {
@@ -508,11 +488,6 @@ struct Object_140C0ABD0
 {
     char _unk0x00[0x400];
 };
-struct Object_140C0C580_1
-{
-    char _unk0x00[0x3C];
-    unsigned char a3C[1];
-};
 struct Object_140C0C580_2
 {
     char _unk0x00[0x20];
@@ -578,24 +553,12 @@ struct Object_140C0D450
     char _unk0x107[0x3539];
     int a3640[1];
 };
-struct Object_140C0D450_1
-{
-    char _unk0x00[0x2C];
-    unsigned char a2C[1];
-};
 struct Object_140C0D5F0
 {
     char _unk0x00[0xA8];
     int anA8[1];                            // 0xA8
     char _unk0xAC[0x8];
     int anB4[1];                            // 0xB4
-};
-struct Object_140C0D7B0_2
-{
-    char _unk0x00[0x24];
-    unsigned short wVersion;                // 0x24
-    char _unk0x26[0x2];
-    int n28;                                // 0x28
 };
 struct Object_140C0D7B0_3
 {
@@ -617,11 +580,6 @@ struct Object_140C0D7B0_4
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
-};
-struct Object_140C0D7B0_5
-{
-    char _unk0x00[0x28];
-    int n28;                                // 0x28
 };
 struct Object_140C0E3E0_1
 {
@@ -667,16 +625,6 @@ struct Object_140C0F3A0
 struct Object_140C0F6B0
 {
     void* p00;                          // 0x00
-};
-struct Object_140C0F6B0_3
-{
-    char _unk0x00[0x100];
-    unsigned short n100;                // 0x100
-};
-struct Object_140C104A0_1
-{
-    char _unk0x00[0x2C];
-    unsigned char n2C;                      // 0x2C
 };
 struct Object_140C107F0
 {
@@ -927,8 +875,8 @@ void sub_0000000140C05330(UNIT* pArg1, D2GameStrc* pArg2, int nArg3, void* pArg4
     int nLocal1 = UnitGetClassEx((UNIT*)((Object_1409F3E10*)pArg1), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"), 144);
     unsigned char nLocal2 = pArg2->gameVersion;
     D2ItemsTxt* pLocal3 = DataTables_GetItemsTxt(nLocal2, nLocal1);
-    if (pLocal3->n13A)
-        QUESTS_CreateChainRecord(pArg2, pArg1, pLocal3->n13A - 1);
+    if (pLocal3->quest)
+        QUESTS_CreateChainRecord(pArg2, pArg1, pLocal3->quest - 1);
     sub_0000000140C94D70(pArg2, pArg1);
 }
 
@@ -1003,9 +951,9 @@ int D2GAME_InitItemStats(D2GameStrc* pArg1, Object_140C05510* pArg2, D2ItemCreat
             unsigned int nLocal8;
             if (ITEMSIsA((UNIT*)pArg2->p00, 50))
             {
-                sub_00000001409127B0((UNIT*)pArg2->p00, 20, ptItemStats->n120, 0);
-                sub_00000001409127B0((UNIT*)pArg2->p00, 67, -ptItemStats->nE0, 0);
-                nLocal7 = ptItemStats->n121;
+                sub_00000001409127B0((UNIT*)pArg2->p00, 20, ptItemStats->block, 0);
+                sub_00000001409127B0((UNIT*)pArg2->p00, 67, -ptItemStats->speed, 0);
+                nLocal7 = ptItemStats->durability;
                 nLocal8 = sub_0000000140A20210(UNITS_GetSeed((UNIT*)pArg2->p00), nLocal7 >> 1) + (nLocal7 >> 1);
                 sub_00000001409127B0((UNIT*)pArg2->p00, 72, nLocal8 < 255 ? (int)nLocal8 : 255, 0);
                 sub_00000001409127B0((UNIT*)pArg2->p00, 73, nLocal7 < 255 ? (int)nLocal7 : 255, 0);
@@ -1033,12 +981,12 @@ int D2GAME_InitItemStats(D2GameStrc* pArg1, Object_140C05510* pArg2, D2ItemCreat
                         }
                         sub_00000001409127B0((UNIT*)pArg2->p00, 70, nLocal11, 0);
                     }
-                    nLocal7 = ptItemStats->n121;
+                    nLocal7 = ptItemStats->durability;
                     nLocal8 = sub_0000000140A20210(UNITS_GetSeed((UNIT*)pArg2->p00), nLocal7 >> 1) + (nLocal7 >> 1);
                     sub_00000001409127B0((UNIT*)pArg2->p00, 72, nLocal8 < 255 ? (int)nLocal8 : 255, 0);
                     sub_00000001409127B0((UNIT*)pArg2->p00, 73, nLocal7 < 255 ? (int)nLocal7 : 255, 0);
                     ITEMS_SetWeaponDamage((UNIT*)pArg2->p00);
-                    sub_00000001409127B0((UNIT*)pArg2->p00, 68, -ptItemStats->nE0, 0);
+                    sub_00000001409127B0((UNIT*)pArg2->p00, 68, -ptItemStats->speed, 0);
                 }
                 else
                 {
@@ -1080,7 +1028,7 @@ int D2GAME_InitItemStats(D2GameStrc* pArg1, Object_140C05510* pArg2, D2ItemCreat
     {
         nLocal16 = ITEMMODE_AssignItemQualityAndProperties(pArg1, (Object_140C0F6B0*)pArg2, (D2ItemDropStrc*)pArg3);
         D2ItemsTxt* pLocal17 = (D2ItemsTxt*)DataTables_GetItemsTxt(pArg1->gameVersion, UnitGetClassEx((UNIT*)pArg2->p00, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0x728));
-        if (pLocal17 && pLocal17->n13A && pLocal17->bQuestDifficulty)
+        if (pLocal17 && pLocal17->quest && pLocal17->questdiffcheck)
         {
             void* pLocal18 = ((void*(*)(UNIT*, int, int))StatsGetListWithStateOrFlag)((UNIT*)pArg2->p00, 0, 64);
             if (!pLocal18)
@@ -1103,7 +1051,7 @@ UNIT* GAME_CreateItemEx(D2GameStrc* ptGame, D2ItemCreateStrc* ptCreate, int bKee
         D2ItemsTxt* ptItemsTxt = DataTables_GetItemsTxt((unsigned char)(*(GameVersion*)&ptGame->gameVersion), (*(unsigned int*)&ptCreate->nItemId));
         if (!ptItemsTxt)
             return nullptr;
-        if (ptItemsTxt->nVersion >= 100)
+        if (ptItemsTxt->version >= 100)
             return nullptr;
     }
     D2ItemsTableStrc* ptItemStats = DATATBLS_GetItemsTable((unsigned char)(*(GameVersion*)&ptGame->gameVersion));
@@ -1142,7 +1090,7 @@ UNIT* GAME_CreateItemEx(D2GameStrc* ptGame, D2ItemCreateStrc* ptCreate, int bKee
         GameFreeUnit(ptGame, hNewItem);
         return nullptr;
     }
-    if (((bool(*)(D2GameStrc*, UNIT*, bool))sub_0000000140C104A0)(ptGame, hNewItem, (*(D2ItemQuest*)&ptItemStats->tRecords[(unsigned int)ptCreate->nItemId].n13A) != D2ItemQuest::None ? true : false))
+    if (((bool(*)(D2GameStrc*, UNIT*, bool))sub_0000000140C104A0)(ptGame, hNewItem, (*(D2ItemQuest*)&ptItemStats->tRecords[(unsigned int)ptCreate->nItemId].quest) != D2ItemQuest::None ? true : false))
     {
         ITEMSDataChronicleInit(hNewItem);
         ItemSetFlags(hNewItem, 0x10000000, 1);
@@ -1154,19 +1102,19 @@ UNIT* GAME_CreateItemEx(D2GameStrc* ptGame, D2ItemCreateStrc* ptCreate, int bKee
             switch (((D2SpawnerStrc*)ptCreate->hSpawner)->nType)
             {
             case UNIT_MONSTER:
-                sub_0000000140A446E0(hNewItem, ((D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord((unsigned char)(*(GameVersion*)&ptGame->gameVersion), ((D2SpawnerStrc*)ptCreate->hSpawner)->nClass))->wNameStr);
+                sub_0000000140A446E0(hNewItem, ((D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord((unsigned char)(*(GameVersion*)&ptGame->gameVersion), ((D2SpawnerStrc*)ptCreate->hSpawner)->nClass))->NameStr);
                 if (MonsterUniqueTestFlag(ptCreate->hSpawner, 2))
                 {
                     D2MonsterDataStrc* ptMonsterData = ((D2MonsterDataStrc*)UnitGetMonsterData(ptCreate->hSpawner));
                     if (!ptMonsterData || !ptMonsterData->nSuperUnique)
                         break;
                     D2SuperUniquesTxt* ptSuperUnique = DATATBLS_GetSuperUniquesTxtRecord((unsigned char)(*(GameVersion*)&ptGame->gameVersion), ptMonsterData->nSuperUnique);
-                    if (ptSuperUnique && ptSuperUnique->nNameStr)
-                        sub_0000000140A446E0(hNewItem, ptSuperUnique->nNameStr);
+                    if (ptSuperUnique && ptSuperUnique->Name)
+                        sub_0000000140A446E0(hNewItem, ptSuperUnique->Name);
                 }
                 break;
             case UNIT_OBJECT:
-                sub_0000000140A446E0(hNewItem, sub_0000000140F449C0(((D2SpawnerStrc*)ptCreate->hSpawner)->ptObjectInfo->ptObjectsTxt->szName));
+                sub_0000000140A446E0(hNewItem, sub_0000000140F449C0(((D2SpawnerStrc*)ptCreate->hSpawner)->ptObjectInfo->ptObjectsTxt->Name));
                 break;
             case UNIT_PLAYER:
                 sub_0000000140A446E0(hNewItem, 3060);
@@ -1386,7 +1334,7 @@ void* D2GAME_DropItemAtUnit(D2GameStrc* ptGame, UNIT* pArg2, int nArg3, int* pAr
         {
             int nLocal5 = 0;
             D2ItemsTxt* pLocal6 = DataTables_GetItemsTxt(ptGame->gameVersion, nLocal4);
-            while (!pLocal6 || !(pLocal6->nE4 & 1))
+            while (!pLocal6 || !(pLocal6->bitfield1 & 1))
             {
                 if (nLocal5 > 10)
                     nLocal4 = sub_0000000140C08D80(ptGame, pLocal1, *pArg4, nArg6, nArg7);
@@ -1446,7 +1394,7 @@ void* ITEMS_DropRandomItemNearCoordinates(D2GameStrc* pArg1, ROOM* pArg2, void* 
     {
         int nLocal5 = 0;
         D2ItemsTxt* pLocal6 = DataTables_GetItemsTxt(pArg1->gameVersion, nLocal4);
-        while (!pLocal6 || !(pLocal6->nE4 & 1))
+        while (!pLocal6 || !(pLocal6->bitfield1 & 1))
         {
             if (nLocal5 > 10)
                 nLocal4 = sub_0000000140C08D80(pArg1, pLocal3, nLocal2, -1, 0);
@@ -1775,9 +1723,9 @@ void* sub_0000000140C087C0(D2InventoryStrc* pArg1, int nArg2, unsigned char nArg
         int nLocal2 = UnitGetClassEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0xC83);
         unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pLocal1);
         D2ItemsTxt* pLocal4 = DataTables_GetItemsTxt(nLocal3, nLocal2);
-        if (pLocal4->n13A && pLocal4->bQuestDifficulty && StatsGetCurrentStat(pLocal1, 356, 0) == nArg3)
+        if (pLocal4->quest && pLocal4->questdiffcheck && StatsGetCurrentStat(pLocal1, 356, 0) == nArg3)
             return pLocal1;
-        else if (!pLocal4->n13A || !pLocal4->bQuestDifficulty)
+        else if (!pLocal4->quest || !pLocal4->questdiffcheck)
             return pLocal1;
     }
     for (UNIT* pLocal5 = INVENTORY_GetFirstItem((D2InventoryStrc const*)pArg1); pLocal5; pLocal5 = (UNIT*)ItemGetNextItem(pLocal5))
@@ -1787,9 +1735,9 @@ void* sub_0000000140C087C0(D2InventoryStrc* pArg1, int nArg2, unsigned char nArg
         int nLocal6 = UnitGetClassEx(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0xC8D);
         unsigned char nLocal7 = UnitGetGameVersion((UNIT const*)pLocal5);
         D2ItemsTxt* pLocal8 = DataTables_GetItemsTxt(nLocal7, nLocal6);
-        if (pLocal8->n13A && pLocal8->bQuestDifficulty && StatsGetCurrentStat(pLocal5, 356, 0) == nArg3)
+        if (pLocal8->quest && pLocal8->questdiffcheck && StatsGetCurrentStat(pLocal5, 356, 0) == nArg3)
             return pLocal5;
-        else if (!pLocal8->n13A || !pLocal8->bQuestDifficulty)
+        else if (!pLocal8->quest || !pLocal8->questdiffcheck)
             return pLocal5;
     }
     return nullptr;
@@ -2557,7 +2505,7 @@ void D2GAME_DropTC(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hKiller, D2TreasureCla
                 D2ItemsTxt* ptItemsTxt = DataTables_GetItemsTxt((unsigned char)(*(GameVersion*)&ptGame->gameVersion), nItemId);
                 if (!ptItemsTxt)
                     continue;
-                if (ptItemsTxt->nVersion >= 100)
+                if (ptItemsTxt->version >= 100)
                     continue;
                 for (int i = 0; i < 6; ++i)
                 {
@@ -2635,8 +2583,8 @@ void* sub_0000000140C0C580(D2GameStrc* pArg1, void* pArg2, unsigned short nArg3)
     {
         int nLocal2 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0x1207);
         unsigned char nLocal3 = (unsigned char)(*(E8*)&pArg1->gameVersion);
-        Object_140C0C580_1* pLocal4 = (Object_140C0C580_1*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal3, nLocal2));
-        bool nLocal5 = (*(E8*)&pArg1->gameVersion) != (E8)1 && pArg1->bDifficultyLevel > 0 && pLocal4 && !(pLocal4->a3C[0] & ((int*)gdwBitMasks)[2]) && !(pLocal4->a3C[0] & ((int*)gdwBitMasks)[6]);
+        D2MonStatsTxt* pLocal4 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal3, nLocal2));
+        bool nLocal5 = (*(E8*)&pArg1->gameVersion) != (E8)1 && pArg1->bDifficultyLevel > 0 && pLocal4 && !(pLocal4->pdwFlags[0] & ((int*)gdwBitMasks)[2]) && !(pLocal4->pdwFlags[0] & ((int*)gdwBitMasks)[6]);
         if (nLocal5 || ((bool(*)(void*))sub_0000000140ADC090)(pArg2))
         {
             nLocal1 = StatsGetCurrentStat((UNIT*)pArg2, 12, 0);
@@ -2870,8 +2818,8 @@ static void ITEMS_RollArmorClass(UNIT* pArg1)
     D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 456 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
     BC_ASSERT(ptItemStats);
-    int nLocal3 = ptItemStats->nD4;
-    unsigned int nMaxAC = (*(unsigned int*)&ptItemStats->nD8);
+    int nLocal3 = ptItemStats->minac;
+    unsigned int nMaxAC = (*(unsigned int*)&ptItemStats->maxac);
     int nLocal4 = nMaxAC - nLocal3 + 1;
     unsigned int nACValue = sub_0000000140C16730(UNITS_GetSeed(pArg1), nLocal3, nLocal4);
 #line 461 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
@@ -2887,18 +2835,18 @@ static void ITEMS_SetWeaponDamage(UNIT* pArg1)
     D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 474 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
     BC_ASSERT(ptItemStats);
-    if (ptItemStats->nMaxDamage)
-        sub_00000001409127B0(pArg1, 22, ptItemStats->nMaxDamage, 0);
-    if (ptItemStats->nMinDamage)
-        sub_00000001409127B0(pArg1, 21, ptItemStats->nMinDamage, 0);
-    if (ptItemStats->n113)
-        sub_00000001409127B0(pArg1, 23, ptItemStats->n113, 0);
-    if (ptItemStats->n114)
-        sub_00000001409127B0(pArg1, 24, ptItemStats->n114, 0);
-    if (ptItemStats->n112)
+    if (ptItemStats->maxdam)
+        sub_00000001409127B0(pArg1, 22, ptItemStats->maxdam, 0);
+    if (ptItemStats->mindam)
+        sub_00000001409127B0(pArg1, 21, ptItemStats->mindam, 0);
+    if (ptItemStats->n2handmindam)
+        sub_00000001409127B0(pArg1, 23, ptItemStats->n2handmindam, 0);
+    if (ptItemStats->n2handmaxdam)
+        sub_00000001409127B0(pArg1, 24, ptItemStats->n2handmaxdam, 0);
+    if (ptItemStats->maxmisdam)
     {
-        sub_00000001409127B0(pArg1, 159, ptItemStats->n111, 0);
-        sub_00000001409127B0(pArg1, 160, ptItemStats->n112, 0);
+        sub_00000001409127B0(pArg1, 159, ptItemStats->minmisdam, 0);
+        sub_00000001409127B0(pArg1, 160, ptItemStats->maxmisdam, 0);
     }
 }
 
@@ -2933,16 +2881,16 @@ static int ITEMS_CanUniqueItemBeDropped(Object_140C0D450* ptGame, void* pArg2)
         return 0;
     }
     int nLocal4 = ItemGetFileIndex((UNIT*)pArg2);
-    Object_140C0D450_1* pLocal5 = (Object_140C0D450_1*)((void*)sub_000000014040F100(ptGame->n106, nLocal4));
+    D2UniqueItemsTxt* pLocal5 = (D2UniqueItemsTxt*)((void*)sub_000000014040F100(ptGame->n106, nLocal4));
     if (!pLocal5)
     {
         return 0;
     }
-    if (pLocal5->a2C[0] & ((int*)gdwBitMasks)[1])
+    if (pLocal5->flags[0] & ((int*)gdwBitMasks)[1])
     {
         return 1;
     }
-    if (pLocal3->n13A || !sub_0000000140C09810(ptGame, pArg2))
+    if (pLocal3->quest || !sub_0000000140C09810(ptGame, pArg2))
     {
         if (nLocal4 < 0 || nLocal4 > 0x1000)
         {
@@ -3008,11 +2956,11 @@ static int ITEMS_RollUniqueItem(D2GameStrc* pArg1, UNIT* pArg2, D2ItemDropStrc* 
     }
     if (pArg3->bForce != 0)
     {
-        Object_140C0D7B0_2* ptUnique = (Object_140C0D7B0_2*)sub_000000014040F100(pArg1->gameVersion, (*(unsigned int*)&pArg3->nItemIndex));
+        D2UniqueItemsTxt* ptUnique = (D2UniqueItemsTxt*)sub_000000014040F100(pArg1->gameVersion, (*(unsigned int*)&pArg3->nItemIndex));
         if (!ptUnique)
             return 0;
         ITEMS_SetItemRow(pArg2, (*(unsigned int*)&pArg3->nItemIndex));
-        if (ptUnique->n28 != ptItemStats->n80)
+        if (ptUnique->code != ptItemStats->code)
             return 1;
 #line 674 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
         BC_ASSERT(wItemVersion >= ptUnique->wVersion);
@@ -3029,7 +2977,7 @@ static int ITEMS_RollUniqueItem(D2GameStrc* pArg1, UNIT* pArg2, D2ItemDropStrc* 
             for (long long nLocal6 = 0; (unsigned long long)nLocal6 < (unsigned long long)((void*)pLocal4->uniqueItemsTbl.size()); ++nLocal6)
             {
                 Object_140C0D7B0_3* pLocal7 = &pLocal5[nLocal6];
-                if (ptItemStats->n80 != pLocal7->n28)
+                if (ptItemStats->code != pLocal7->n28)
                     continue;
                 if (pLocal7->n24 >= 100 && wItemVersion < 100)
                     continue;
@@ -3041,7 +2989,7 @@ static int ITEMS_RollUniqueItem(D2GameStrc* pArg1, UNIT* pArg2, D2ItemDropStrc* 
                     continue;
                 if (pLocal7->n90 != -1 && !sub_0000000140AE78B0(pArg1->gameVersion, (UNIT*)((*(void**)&pArg3->hUnit)), (unsigned int)(pLocal7->n90)))
                     continue;
-                if (!ITEMS_HasUniqueBeenDroppedAlready((Object_140C0D3A0*)pArg1, ((int(*)(void*))sub_0000000140382210)((void*)nLocal6)) || ptItemStats->n13A)
+                if (!ITEMS_HasUniqueBeenDroppedAlready((Object_140C0D3A0*)pArg1, ((int(*)(void*))sub_0000000140382210)((void*)nLocal6)) || ptItemStats->quest)
                 {
                     ITEMS_SetItemRow(pArg2, ((int(*)(void*))sub_0000000140382210)((void*)nLocal6));
                     ItemSetFlags(pArg2, 16, 0);
@@ -3058,7 +3006,7 @@ static int ITEMS_RollUniqueItem(D2GameStrc* pArg1, UNIT* pArg2, D2ItemDropStrc* 
             for (long long nLocal11 = 0; (unsigned long long)nLocal11 < (unsigned long long)((void*)pLocal4->uniqueItemsTbl.size()); ++nLocal11)
             {
                 Object_140C0D7B0_3* pLocal12 = &pLocal5[nLocal11];
-                if (ptItemStats->n80 != pLocal12->n28)
+                if (ptItemStats->code != pLocal12->n28)
                     continue;
                 if (pLocal12->n24 >= 100 && wItemVersion < 100)
                     continue;
@@ -3108,12 +3056,12 @@ static int ITEMS_RollUniqueItem(D2GameStrc* pArg1, UNIT* pArg2, D2ItemDropStrc* 
                 --nLocal15;
                 nLocal13 = g_0000000149E9FD00[nLocal15].n00;
             }
-            if (ptItemStats->n13A || !ITEMS_HasUniqueBeenDroppedAlready((Object_140C0D3A0*)pArg1, nLocal13))
+            if (ptItemStats->quest || !ITEMS_HasUniqueBeenDroppedAlready((Object_140C0D3A0*)pArg1, nLocal13))
             {
-                Object_140C0D7B0_5* pLocal16 = (Object_140C0D7B0_5*)sub_000000014040F100(pArg1->gameVersion, nLocal13);
+                D2UniqueItemsTxt* pLocal16 = (D2UniqueItemsTxt*)sub_000000014040F100(pArg1->gameVersion, nLocal13);
                 if (!pLocal16)
                     return 0;
-                if (ptItemStats->n80 != pLocal16->n28)
+                if (ptItemStats->code != pLocal16->code)
                     return 0;
                 ITEMS_SetItemRow(pArg2, nLocal13);
                 if (ITEMS_CanUniqueItemBeDropped((Object_140C0D450*)pArg1, pArg2))
@@ -3408,7 +3356,7 @@ static int ITEMS_RollItemQuality(UNIT* pArg1, D2ItemDropStrc* pArg2)
     D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0x4C1));
 #line 1218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
     BC_ASSERT(ptItemStats);
-    if (ptItemStats->n13A)
+    if (ptItemStats->quest)
         return 2;
     int nLocal5 = 0;
     int nLocal6 = pArg2->nItemLvl;
@@ -3417,7 +3365,7 @@ static int ITEMS_RollItemQuality(UNIT* pArg1, D2ItemDropStrc* pArg2)
         if (ITEMSIsA(pArg1, 52))
             nLocal6 = 1;
         else
-            nLocal6 = nLocal6 - ptItemStats->n10D < 1 ? 1 : nLocal6 - ptItemStats->n10D;
+            nLocal6 = nLocal6 - ptItemStats->level < 1 ? 1 : nLocal6 - ptItemStats->level;
     }
     int nLocal7 = 1;
     if (ItemGetVersion(pArg1) >= 1)
@@ -3580,7 +3528,7 @@ int ITEMMODE_AssignItemQualityAndProperties(D2GameStrc* pArg1, Object_140C0F6B0*
     }
     int nLocal1 = UnitGetClassEx((UNIT*)pArg2->p00, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp", 0x582);
     unsigned char nLocal2 = pArg1->gameVersion;
-    Object_140C0F6B0_3* ptItemStats = (Object_140C0F6B0_3*)DataTables_GetItemsTxt(nLocal2, nLocal1);
+    D2ItemsTxt* ptItemStats = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 1411 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
     BC_ASSERT(ptItemStats);
     if (!ptItemStats)
@@ -3823,7 +3771,7 @@ int ITEMMODE_AssignItemQualityAndProperties(D2GameStrc* pArg1, Object_140C0F6B0*
         case 8:
         case 9:
         {
-            int nLocal15 = ptItemStats->n100;
+            int nLocal15 = ptItemStats->autoPrefix;
             if (nLocal15)
             {
                 unsigned short nLocal16 = sub_0000000140E79470(pArg2->p00, 0, 1, 0, 1, 0, nLocal15);
@@ -3866,7 +3814,7 @@ static unsigned char sub_0000000140C104A0(D2GameStrc* pArg1, UNIT* pArg2, unsign
     if (!IsFeatureAvailable(pArg1->gameVersion, 4))
         return 0;
     int nLocal1 = ItemGetQuality(pArg2);
-    Object_140C104A0_1* pLocal2;
+    D2UniqueItemsTxt* pLocal2;
     int nLocal3;
     unsigned char nLocal4;
     switch (nLocal1)
@@ -3880,8 +3828,8 @@ static unsigned char sub_0000000140C104A0(D2GameStrc* pArg1, UNIT* pArg2, unsign
             return 0;
         nLocal3 = ItemGetFileIndex(pArg2);
         nLocal4 = pArg1->gameVersion;
-        pLocal2 = (Object_140C104A0_1*)((void*)sub_000000014040F100(nLocal4, nLocal3));
-        if (!pLocal2 || !sub_0000000140A45250(&pLocal2->n2C))
+        pLocal2 = (D2UniqueItemsTxt*)((void*)sub_000000014040F100(nLocal4, nLocal3));
+        if (!pLocal2 || !sub_0000000140A45250(&pLocal2->flags0))
             return 0;
         return 1;
     }
@@ -4044,22 +3992,22 @@ static int ITEMS_RollDropQuality(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, in
     {
         return 0;
     }
-    if (pLocal5->n16)
+    if (pLocal5->normal)
     {
         return 2;
     }
-    if (pLocal3->n139)
+    if (pLocal3->unique)
     {
         return 7;
     }
-    if (pLocal5->n14 && pLocal3->n13A)
+    if (pLocal5->magic && pLocal3->quest)
     {
         return 7;
     }
     Object_140C10B30_3* ptRatio = (Object_140C10B30_3*)DATATBLS_GetItemRatioTxtRecord(pArg1->gameVersion, nArg5, pArg1->bDifficultyLevel, 100);
 #line 4009 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
     BC_ASSERT(ptRatio);
-    int nLocal7 = nArg4 - pLocal3->n10D;
+    int nLocal7 = nArg4 - pLocal3->level;
     int nLocal8 = ITEMS_GetMagicFindBonus(pArg3);
     if (nLocal8)
     {
@@ -4108,7 +4056,7 @@ static int ITEMS_RollDropQuality(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, in
     {
         return 5;
     }
-    if (pLocal5->n15)
+    if (pLocal5->rare)
     {
         nLocal1 = (ptRatio->n0C - nLocal7 / ptRatio->n10) * 128;
         if (nLocal2)
@@ -4130,7 +4078,7 @@ static int ITEMS_RollDropQuality(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, in
             return 6;
         }
     }
-    if (pLocal5->n14)
+    if (pLocal5->magic)
     {
         return 4;
     }
@@ -4226,7 +4174,7 @@ static bool sub_0000000140C113E0(D2GameStrc* pArg1, D2TreasureClassItemStrc* pAr
         else if (!(pArg2->nFlags & 3) && sub_0000000140C15200(sub_0000000140C15210(pArg2->n0D, 4)))
         {
             D2ItemsTxt* pLocal2 = DataTables_GetItemsTxt(pArg1->gameVersion, pArg2->nItemId);
-            if (pLocal2 && !sub_0000000140AE78B0(pArg1->gameVersion, pArg3, (unsigned int)(pLocal2->n104)))
+            if (pLocal2 && !sub_0000000140AE78B0(pArg1->gameVersion, pArg3, (unsigned int)(pLocal2->DropConditionCalc)))
                 return false;
         }
     }

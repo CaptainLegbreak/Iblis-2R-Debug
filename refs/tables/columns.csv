@@ -1,0 +1,3218 @@
+table,column,offset,kind,size,bit,loader
+belts,numboxes,0x4,byte,1,,0x0000000140B10AE0
+belts,box1left,0x8,int,4,,0x0000000140B10AE0
+belts,box1right,0xC,int,4,,0x0000000140B10AE0
+belts,box1top,0x10,int,4,,0x0000000140B10AE0
+belts,box1bottom,0x14,int,4,,0x0000000140B10AE0
+belts,box2left,0x18,int,4,,0x0000000140B10AE0
+belts,box2right,0x1C,int,4,,0x0000000140B10AE0
+belts,box2top,0x20,int,4,,0x0000000140B10AE0
+belts,box2bottom,0x24,int,4,,0x0000000140B10AE0
+belts,box3left,0x28,int,4,,0x0000000140B10AE0
+belts,box3right,0x2C,int,4,,0x0000000140B10AE0
+belts,box3top,0x30,int,4,,0x0000000140B10AE0
+belts,box3bottom,0x34,int,4,,0x0000000140B10AE0
+belts,box4left,0x38,int,4,,0x0000000140B10AE0
+belts,box4right,0x3C,int,4,,0x0000000140B10AE0
+belts,box4top,0x40,int,4,,0x0000000140B10AE0
+belts,box4bottom,0x44,int,4,,0x0000000140B10AE0
+belts,box5left,0x48,int,4,,0x0000000140B10AE0
+belts,box5right,0x4C,int,4,,0x0000000140B10AE0
+belts,box5top,0x50,int,4,,0x0000000140B10AE0
+belts,box5bottom,0x54,int,4,,0x0000000140B10AE0
+belts,box6left,0x58,int,4,,0x0000000140B10AE0
+belts,box6right,0x5C,int,4,,0x0000000140B10AE0
+belts,box6top,0x60,int,4,,0x0000000140B10AE0
+belts,box6bottom,0x64,int,4,,0x0000000140B10AE0
+belts,box7left,0x68,int,4,,0x0000000140B10AE0
+belts,box7right,0x6C,int,4,,0x0000000140B10AE0
+belts,box7top,0x70,int,4,,0x0000000140B10AE0
+belts,box7bottom,0x74,int,4,,0x0000000140B10AE0
+belts,box8left,0x78,int,4,,0x0000000140B10AE0
+belts,box8right,0x7C,int,4,,0x0000000140B10AE0
+belts,box8top,0x80,int,4,,0x0000000140B10AE0
+belts,box8bottom,0x84,int,4,,0x0000000140B10AE0
+belts,box9left,0x88,int,4,,0x0000000140B10AE0
+belts,box9right,0x8C,int,4,,0x0000000140B10AE0
+belts,box9top,0x90,int,4,,0x0000000140B10AE0
+belts,box9bottom,0x94,int,4,,0x0000000140B10AE0
+belts,box10left,0x98,int,4,,0x0000000140B10AE0
+belts,box10right,0x9C,int,4,,0x0000000140B10AE0
+belts,box10top,0xA0,int,4,,0x0000000140B10AE0
+belts,box10bottom,0xA4,int,4,,0x0000000140B10AE0
+belts,box11left,0xA8,int,4,,0x0000000140B10AE0
+belts,box11right,0xAC,int,4,,0x0000000140B10AE0
+belts,box11top,0xB0,int,4,,0x0000000140B10AE0
+belts,box11bottom,0xB4,int,4,,0x0000000140B10AE0
+belts,box12left,0xB8,int,4,,0x0000000140B10AE0
+belts,box12right,0xBC,int,4,,0x0000000140B10AE0
+belts,box12top,0xC0,int,4,,0x0000000140B10AE0
+belts,box12bottom,0xC4,int,4,,0x0000000140B10AE0
+belts,box13left,0xC8,int,4,,0x0000000140B10AE0
+belts,box13right,0xCC,int,4,,0x0000000140B10AE0
+belts,box13top,0xD0,int,4,,0x0000000140B10AE0
+belts,box13bottom,0xD4,int,4,,0x0000000140B10AE0
+belts,box14left,0xD8,int,4,,0x0000000140B10AE0
+belts,box14right,0xDC,int,4,,0x0000000140B10AE0
+belts,box14top,0xE0,int,4,,0x0000000140B10AE0
+belts,box14bottom,0xE4,int,4,,0x0000000140B10AE0
+belts,box15left,0xE8,int,4,,0x0000000140B10AE0
+belts,box15right,0xEC,int,4,,0x0000000140B10AE0
+belts,box15top,0xF0,int,4,,0x0000000140B10AE0
+belts,box15bottom,0xF4,int,4,,0x0000000140B10AE0
+belts,box16left,0xF8,int,4,,0x0000000140B10AE0
+belts,box16right,0xFC,int,4,,0x0000000140B10AE0
+belts,box16top,0x100,int,4,,0x0000000140B10AE0
+belts,box16bottom,0x104,int,4,,0x0000000140B10AE0
+belts,defaultItemTypeCol1,0x118,code to short,2,,0x0000000140B10AE0
+belts,defaultItemCodeCol1,0x108,item code,4,,0x0000000140B10AE0
+belts,defaultItemTypeCol2,0x11A,code to short,2,,0x0000000140B10AE0
+belts,defaultItemCodeCol2,0x10C,item code,4,,0x0000000140B10AE0
+belts,defaultItemTypeCol3,0x11C,code to short,2,,0x0000000140B10AE0
+belts,defaultItemCodeCol3,0x110,item code,4,,0x0000000140B10AE0
+belts,defaultItemTypeCol4,0x11E,code to short,2,,0x0000000140B10AE0
+belts,defaultItemCodeCol4,0x114,item code,4,,0x0000000140B10AE0
+actinfo,act,0x0,"code, a new row",4,,0x00000001409257D0
+compcode,code,0x0,"code, a new row",4,,0x00000001409257D0
+PlayerClass,Player Class,0x0,text,48,,0x00000001409257D0
+PlayerClass,code,0x30,"code, a new row",4,,0x00000001409257D0
+bodylocs,code,0x0,"code, a new row",4,,0x00000001409257D0
+StorePage,code,0x0,"code, a new row",4,,0x00000001409257D0
+ElemTypes,code,0x0,"code, a new row",4,,0x00000001409257D0
+HitClass,code,0x0,"code, a new row",4,,0x00000001409257D0
+colors,code,0x0,"code, a new row",4,,0x00000001409257D0
+MonMode,code,0x0,"code, a new row",4,,0x00000001409257D0
+PlrMode,code,0x0,"code, a new row",4,,0x00000001409257D0
+monai,AI,0x0,"name, a new row",2,,0x00000001409257D0
+MonPlace,code,0x0,"name, a new row",2,,0x00000001409257D0
+skillcalc,code,0x0,"code, a new row",4,,0x00000001409257D0
+misscalc,code,0x0,"code, a new row",4,,0x00000001409257D0
+skills,skill,0x0,"name, a new row",2,,0x00000001409257D0
+events,event,0x0,"name, a new row",2,,0x00000001409257D0
+actinfo,town,0x0,name to int,4,,0x0000000140926B40
+actinfo,start,0x4,name to int,4,,0x0000000140926B40
+actinfo,maxnpcitemlevel,0x8,int,4,,0x0000000140926B40
+actinfo,classlevelrangestart,0xC,name to short,2,,0x0000000140926B40
+actinfo,classlevelrangeend,0x10,name to short,2,,0x0000000140926B40
+actinfo,wanderingnpcstart,0x14,int,4,,0x0000000140926B40
+actinfo,wanderingnpcrange,0x18,int,4,,0x0000000140926B40
+actinfo,commonactcof,0x28,text,64,,0x0000000140926B40
+actinfo,wanderingMonsterPopulateChance,0x1C,int,4,,0x0000000140926B40
+actinfo,wanderingMonsterRegionTotal,0x20,int,4,,0x0000000140926B40
+actinfo,wanderingPopulateRandomChance,0x24,int,4,,0x0000000140926B40
+actinfo,waypoint1,0x68,name to int,4,,0x0000000140926B40
+actinfo,waypoint2,0x6C,name to int,4,,0x0000000140926B40
+actinfo,waypoint3,0x70,name to int,4,,0x0000000140926B40
+actinfo,waypoint4,0x74,name to int,4,,0x0000000140926B40
+actinfo,waypoint5,0x78,name to int,4,,0x0000000140926B40
+actinfo,waypoint6,0x7C,name to int,4,,0x0000000140926B40
+actinfo,waypoint7,0x80,name to int,4,,0x0000000140926B40
+actinfo,waypoint8,0x84,name to int,4,,0x0000000140926B40
+actinfo,waypoint9,0x88,name to int,4,,0x0000000140926B40
+charstats,class,0x20,text,16,,0x0000000140927110
+charstats,str,0x30,byte,1,,0x0000000140927110
+charstats,dex,0x31,byte,1,,0x0000000140927110
+charstats,vit,0x33,byte,1,,0x0000000140927110
+charstats,int,0x32,byte,1,,0x0000000140927110
+charstats,stamina,0x34,byte,1,,0x0000000140927110
+charstats,hpadd,0x35,byte,1,,0x0000000140927110
+charstats,ManaRegen,0x36,byte,1,,0x0000000140927110
+charstats,ToHitFactor,0x38,int,4,,0x0000000140927110
+charstats,WalkVelocity,0x3C,byte,1,,0x0000000140927110
+charstats,RunVelocity,0x3D,byte,1,,0x0000000140927110
+charstats,RunDrain,0x3E,byte,1,,0x0000000140927110
+charstats,LifePerLevel,0x3F,byte,1,,0x0000000140927110
+charstats,StaminaPerLevel,0x40,byte,1,,0x0000000140927110
+charstats,ManaPerLevel,0x41,byte,1,,0x0000000140927110
+charstats,LifePerVitality,0x42,byte,1,,0x0000000140927110
+charstats,StaminaPerVitality,0x43,byte,1,,0x0000000140927110
+charstats,ManaPerMagic,0x44,byte,1,,0x0000000140927110
+charstats,BlockFactor,0x45,byte,1,,0x0000000140927110
+charstats,basewclass,0x48,item code,4,,0x0000000140927110
+charstats,MinimumCastingDelay,0x50,int,4,,0x0000000140927110
+charstats,StrAllSkills,0x54,"text id, short",2,,0x0000000140927110
+charstats,StrSkillTab1,0x56,"text id, short",2,,0x0000000140927110
+charstats,StrSkillTab2,0x58,"text id, short",2,,0x0000000140927110
+charstats,StrSkillTab3,0x5A,"text id, short",2,,0x0000000140927110
+charstats,StrClassOnly,0x5C,"text id, short",2,,0x0000000140927110
+charstats,StartSkill,0xB0,name to short,2,,0x0000000140927110
+charstats,Skill 1,0xB2,name to short,2,,0x0000000140927110
+charstats,Skill 2,0xB4,name to short,2,,0x0000000140927110
+charstats,Skill 3,0xB6,name to short,2,,0x0000000140927110
+charstats,Skill 4,0xB8,name to short,2,,0x0000000140927110
+charstats,Skill 5,0xBA,name to short,2,,0x0000000140927110
+charstats,Skill 6,0xBC,name to short,2,,0x0000000140927110
+charstats,Skill 7,0xBE,name to short,2,,0x0000000140927110
+charstats,Skill 8,0xC0,name to short,2,,0x0000000140927110
+charstats,Skill 9,0xC2,name to short,2,,0x0000000140927110
+charstats,Skill 10,0xC4,name to short,2,,0x0000000140927110
+charstats,StatPerLevel,0x4C,byte,1,,0x0000000140927110
+charstats,SkillsPerLevel,0x4D,byte,1,,0x0000000140927110
+charstats,LightRadius,0x4E,short,2,,0x0000000140927110
+charstats,HealthPotionPercent,0xC8,int,4,,0x0000000140927110
+charstats,ManaPotionPercent,0xCC,int,4,,0x0000000140927110
+charstats,item1loc,0x64,code to byte,1,,0x0000000140927110
+charstats,item2loc,0x6C,code to byte,1,,0x0000000140927110
+charstats,item3loc,0x74,code to byte,1,,0x0000000140927110
+charstats,item4loc,0x7C,code to byte,1,,0x0000000140927110
+charstats,item5loc,0x84,code to byte,1,,0x0000000140927110
+charstats,item6loc,0x8C,code to byte,1,,0x0000000140927110
+charstats,item7loc,0x94,code to byte,1,,0x0000000140927110
+charstats,item8loc,0x9C,code to byte,1,,0x0000000140927110
+charstats,item9loc,0xA4,code to byte,1,,0x0000000140927110
+charstats,item10loc,0xAC,code to byte,1,,0x0000000140927110
+charstats,item1,0x60,item code,4,,0x0000000140927110
+charstats,item1count,0x65,byte,1,,0x0000000140927110
+charstats,item1quality,0x66,byte,1,,0x0000000140927110
+charstats,item2,0x68,item code,4,,0x0000000140927110
+charstats,item2count,0x6D,byte,1,,0x0000000140927110
+charstats,item2quality,0x6E,byte,1,,0x0000000140927110
+charstats,item3,0x70,item code,4,,0x0000000140927110
+charstats,item3count,0x75,byte,1,,0x0000000140927110
+charstats,item3quality,0x76,byte,1,,0x0000000140927110
+charstats,item4,0x78,item code,4,,0x0000000140927110
+charstats,item4count,0x7D,byte,1,,0x0000000140927110
+charstats,item4quality,0x7E,byte,1,,0x0000000140927110
+charstats,item5,0x80,item code,4,,0x0000000140927110
+charstats,item5count,0x85,byte,1,,0x0000000140927110
+charstats,item5quality,0x86,byte,1,,0x0000000140927110
+charstats,item6,0x88,item code,4,,0x0000000140927110
+charstats,item6count,0x8D,byte,1,,0x0000000140927110
+charstats,item6quality,0x8E,byte,1,,0x0000000140927110
+charstats,item7,0x90,item code,4,,0x0000000140927110
+charstats,item7count,0x95,byte,1,,0x0000000140927110
+charstats,item7quality,0x96,byte,1,,0x0000000140927110
+charstats,item8,0x98,item code,4,,0x0000000140927110
+charstats,item8count,0x9D,byte,1,,0x0000000140927110
+charstats,item8quality,0x9E,byte,1,,0x0000000140927110
+charstats,item9,0xA0,item code,4,,0x0000000140927110
+charstats,item9count,0xA5,byte,1,,0x0000000140927110
+charstats,item9quality,0xA6,byte,1,,0x0000000140927110
+charstats,item10,0xA8,item code,4,,0x0000000140927110
+charstats,item10count,0xAD,byte,1,,0x0000000140927110
+charstats,item10quality,0xAE,byte,1,,0x0000000140927110
+experience,Amazon,0x0,int,4,,0x0000000140928640
+experience,Sorceress,0x4,int,4,,0x0000000140928640
+experience,Necromancer,0x8,int,4,,0x0000000140928640
+experience,Paladin,0xC,int,4,,0x0000000140928640
+experience,Barbarian,0x10,int,4,,0x0000000140928640
+experience,Druid,0x14,int,4,,0x0000000140928640
+experience,Assassin,0x18,int,4,,0x0000000140928640
+experience,Warlock,0x1C,int,4,,0x0000000140928640
+experience,ExpRatio,0x20,int,4,,0x0000000140928640
+skilldesc,skilldesc,0x0,"name, a new row",2,,0x0000000140928A60
+skilldesc,skillpage,0x2,byte,1,,0x0000000140928A60
+skilldesc,skillrow,0x3,byte,1,,0x0000000140928A60
+skilldesc,skillcolumn,0x4,byte,1,,0x0000000140928A60
+skilldesc,ListRow,0x5,byte,1,,0x0000000140928A60
+skilldesc,iconcel,0x6,byte,1,,0x0000000140928A60
+skilldesc,hireableiconcel,0x7,byte,1,,0x0000000140928A60
+skilldesc,str name,0x8,"text id, short",2,,0x0000000140928A60
+skilldesc,str short,0xA,"text id, short",2,,0x0000000140928A60
+skilldesc,str long,0xC,"text id, short",2,,0x0000000140928A60
+skilldesc,str alt,0xE,"text id, short",2,,0x0000000140928A60
+skilldesc,descdam,0x10,short,2,,0x0000000140928A60
+skilldesc,descatt,0x12,short,2,,0x0000000140928A60
+skilldesc,ddam calc1,0x14,formula,4,,0x0000000140928A60
+skilldesc,ddam calc2,0x18,formula,4,,0x0000000140928A60
+skilldesc,p1dmelem,0x1C,code to byte,1,,0x0000000140928A60
+skilldesc,p1dmmin,0x20,formula,4,,0x0000000140928A60
+skilldesc,p1dmmax,0x2C,formula,4,,0x0000000140928A60
+skilldesc,p2dmelem,0x1D,code to byte,1,,0x0000000140928A60
+skilldesc,p2dmmin,0x24,formula,4,,0x0000000140928A60
+skilldesc,p2dmmax,0x30,formula,4,,0x0000000140928A60
+skilldesc,p3dmelem,0x1E,code to byte,1,,0x0000000140928A60
+skilldesc,p3dmmin,0x28,formula,4,,0x0000000140928A60
+skilldesc,p3dmmax,0x34,formula,4,,0x0000000140928A60
+skilldesc,descmissile1,0x38,name to short,2,,0x0000000140928A60
+skilldesc,descmissile2,0x3A,name to short,2,,0x0000000140928A60
+skilldesc,descmissile3,0x3C,name to short,2,,0x0000000140928A60
+skilldesc,descline1,0x3E,byte,1,,0x0000000140928A60
+skilldesc,desctexta1,0x50,"text id, short",2,,0x0000000140928A60
+skilldesc,desctextb1,0x74,"text id, short",2,,0x0000000140928A60
+skilldesc,desccalca1,0x98,formula,4,,0x0000000140928A60
+skilldesc,desccalcb1,0xE0,formula,4,,0x0000000140928A60
+skilldesc,descline2,0x3F,byte,1,,0x0000000140928A60
+skilldesc,desctexta2,0x52,"text id, short",2,,0x0000000140928A60
+skilldesc,desctextb2,0x76,"text id, short",2,,0x0000000140928A60
+skilldesc,desccalca2,0x9C,formula,4,,0x0000000140928A60
+skilldesc,desccalcb2,0xE4,formula,4,,0x0000000140928A60
+skilldesc,descline3,0x40,byte,1,,0x0000000140928A60
+skilldesc,desctexta3,0x54,"text id, short",2,,0x0000000140928A60
+skilldesc,desctextb3,0x78,"text id, short",2,,0x0000000140928A60
+skilldesc,desccalca3,0xA0,formula,4,,0x0000000140928A60
+skilldesc,desccalcb3,0xE8,formula,4,,0x0000000140928A60
+skilldesc,descline4,0x41,byte,1,,0x0000000140928A60
+skilldesc,desctexta4,0x56,"text id, short",2,,0x0000000140928A60
+skilldesc,desctextb4,0x7A,"text id, short",2,,0x0000000140928A60
+skilldesc,desccalca4,0xA4,formula,4,,0x0000000140928A60
+skilldesc,desccalcb4,0xEC,formula,4,,0x0000000140928A60
+skilldesc,descline5,0x42,byte,1,,0x0000000140928A60
+skilldesc,desctexta5,0x58,"text id, short",2,,0x0000000140928A60
+skilldesc,desctextb5,0x7C,"text id, short",2,,0x0000000140928A60
+skilldesc,desccalca5,0xA8,formula,4,,0x0000000140928A60
+skilldesc,desccalcb5,0xF0,formula,4,,0x0000000140928A60
+skilldesc,descline6,0x43,byte,1,,0x0000000140928A60
+skilldesc,desctexta6,0x5A,"text id, short",2,,0x0000000140928A60
+skilldesc,desctextb6,0x7E,"text id, short",2,,0x0000000140928A60
+skilldesc,desccalca6,0xAC,formula,4,,0x0000000140928A60
+skilldesc,desccalcb6,0xF4,formula,4,,0x0000000140928A60
+skilldesc,dsc2line1,0x44,byte,1,,0x0000000140928A60
+skilldesc,dsc2texta1,0x5C,"text id, short",2,,0x0000000140928A60
+skilldesc,dsc2textb1,0x80,"text id, short",2,,0x0000000140928A60
+skilldesc,dsc2calca1,0xB0,formula,4,,0x0000000140928A60
+skilldesc,dsc2calcb1,0xF8,formula,4,,0x0000000140928A60
+skilldesc,dsc2line2,0x45,byte,1,,0x0000000140928A60
+skilldesc,dsc2texta2,0x5E,"text id, short",2,,0x0000000140928A60
+skilldesc,dsc2textb2,0x82,"text id, short",2,,0x0000000140928A60
+skilldesc,dsc2calca2,0xB4,formula,4,,0x0000000140928A60
+skilldesc,dsc2calcb2,0xFC,formula,4,,0x0000000140928A60
+skilldesc,dsc2line3,0x46,byte,1,,0x0000000140928A60
+skilldesc,dsc2texta3,0x60,"text id, short",2,,0x0000000140928A60
+skilldesc,dsc2textb3,0x84,"text id, short",2,,0x0000000140928A60
+skilldesc,dsc2calca3,0xB8,formula,4,,0x0000000140928A60
+skilldesc,dsc2calcb3,0x100,formula,4,,0x0000000140928A60
+skilldesc,dsc2line4,0x47,byte,1,,0x0000000140928A60
+skilldesc,dsc2texta4,0x62,"text id, short",2,,0x0000000140928A60
+skilldesc,dsc2textb4,0x86,"text id, short",2,,0x0000000140928A60
+skilldesc,dsc2calca4,0xBC,formula,4,,0x0000000140928A60
+skilldesc,dsc2calcb4,0x104,formula,4,,0x0000000140928A60
+skilldesc,dsc2line5,0x48,byte,1,,0x0000000140928A60
+skilldesc,dsc2texta5,0x64,"text id, short",2,,0x0000000140928A60
+skilldesc,dsc2textb5,0x88,"text id, short",2,,0x0000000140928A60
+skilldesc,dsc2calca5,0xC0,formula,4,,0x0000000140928A60
+skilldesc,dsc2calcb5,0x108,formula,4,,0x0000000140928A60
+skilldesc,dsc3line1,0x49,byte,1,,0x0000000140928A60
+skilldesc,dsc3texta1,0x66,"text id, short",2,,0x0000000140928A60
+skilldesc,dsc3textb1,0x8A,"text id, short",2,,0x0000000140928A60
+skilldesc,dsc3calca1,0xC4,formula,4,,0x0000000140928A60
+skilldesc,dsc3calcb1,0x10C,formula,4,,0x0000000140928A60
+skilldesc,dsc3line2,0x4A,byte,1,,0x0000000140928A60
+skilldesc,dsc3texta2,0x68,"text id, short",2,,0x0000000140928A60
+skilldesc,dsc3textb2,0x8C,"text id, short",2,,0x0000000140928A60
+skilldesc,dsc3calca2,0xC8,formula,4,,0x0000000140928A60
+skilldesc,dsc3calcb2,0x110,formula,4,,0x0000000140928A60
+skilldesc,dsc3line3,0x4B,byte,1,,0x0000000140928A60
+skilldesc,dsc3texta3,0x6A,"text id, short",2,,0x0000000140928A60
+skilldesc,dsc3textb3,0x8E,"text id, short",2,,0x0000000140928A60
+skilldesc,dsc3calca3,0xCC,formula,4,,0x0000000140928A60
+skilldesc,dsc3calcb3,0x114,formula,4,,0x0000000140928A60
+skilldesc,dsc3line4,0x4C,byte,1,,0x0000000140928A60
+skilldesc,dsc3texta4,0x6C,"text id, short",2,,0x0000000140928A60
+skilldesc,dsc3textb4,0x90,"text id, short",2,,0x0000000140928A60
+skilldesc,dsc3calca4,0xD0,formula,4,,0x0000000140928A60
+skilldesc,dsc3calcb4,0x118,formula,4,,0x0000000140928A60
+skilldesc,dsc3line5,0x4D,byte,1,,0x0000000140928A60
+skilldesc,dsc3texta5,0x6E,"text id, short",2,,0x0000000140928A60
+skilldesc,dsc3textb5,0x92,"text id, short",2,,0x0000000140928A60
+skilldesc,dsc3calca5,0xD4,formula,4,,0x0000000140928A60
+skilldesc,dsc3calcb5,0x11C,formula,4,,0x0000000140928A60
+skilldesc,dsc3line6,0x4E,byte,1,,0x0000000140928A60
+skilldesc,dsc3texta6,0x70,"text id, short",2,,0x0000000140928A60
+skilldesc,dsc3textb6,0x94,"text id, short",2,,0x0000000140928A60
+skilldesc,dsc3calca6,0xD8,formula,4,,0x0000000140928A60
+skilldesc,dsc3calcb6,0x120,formula,4,,0x0000000140928A60
+skilldesc,dsc3line7,0x4F,byte,1,,0x0000000140928A60
+skilldesc,dsc3texta7,0x72,"text id, short",2,,0x0000000140928A60
+skilldesc,dsc3textb7,0x96,"text id, short",2,,0x0000000140928A60
+skilldesc,dsc3calca7,0xDC,formula,4,,0x0000000140928A60
+skilldesc,dsc3calcb7,0x124,formula,4,,0x0000000140928A60
+skilldesc,item proc text,0x128,"text id, short",2,,0x0000000140928A60
+skilldesc,item proc descline count,0x12A,byte,1,,0x0000000140928A60
+skills,skill,0x0,"name, a new row, also as text",2,,0x0000000140928A60
+skills,charclass,0x2C,code to byte,1,,0x0000000140928A60
+skills,skilldesc,0x23C,name to short,2,,0x0000000140928A60
+skills,srvstfunc,0x4C,short,2,,0x0000000140928A60
+skills,srvdofunc,0x4E,short,2,,0x0000000140928A60
+skills,srvprgfunc1,0x50,short,2,,0x0000000140928A60
+skills,srvprgfunc2,0x52,short,2,,0x0000000140928A60
+skills,srvprgfunc3,0x54,short,2,,0x0000000140928A60
+skills,prgcalc1,0x58,formula,4,,0x0000000140928A60
+skills,prgcalc2,0x5C,formula,4,,0x0000000140928A60
+skills,prgcalc3,0x60,formula,4,,0x0000000140928A60
+skills,prgdam,0x64,byte,1,,0x0000000140928A60
+skills,srvmissile,0x66,name to short,2,,0x0000000140928A60
+skills,srvmissilea,0x68,name to short,2,,0x0000000140928A60
+skills,srvmissileb,0x6A,name to short,2,,0x0000000140928A60
+skills,srvmissilec,0x6C,name to short,2,,0x0000000140928A60
+skills,srvoverlay,0x6E,name to short,2,,0x0000000140928A60
+skills,lob,0x24,bit,,1,0x0000000140928A60
+skills,decquant,0x24,bit,,0,0x0000000140928A60
+skills,immediate,0x24,bit,,15,0x0000000140928A60
+skills,aurafilter,0x70,int,4,,0x0000000140928A60
+skills,aurastate,0xA0,name to short,2,,0x0000000140928A60
+skills,auratargetstate,0xA2,name to short,2,,0x0000000140928A60
+skills,auralencalc,0x80,formula,4,,0x0000000140928A60
+skills,aurarangecalc,0x84,formula,4,,0x0000000140928A60
+skills,aurastat1,0x74,name to short,2,,0x0000000140928A60
+skills,aurastatcalc1,0x88,formula,4,,0x0000000140928A60
+skills,aurastat2,0x76,name to short,2,,0x0000000140928A60
+skills,aurastatcalc2,0x8C,formula,4,,0x0000000140928A60
+skills,aurastat3,0x78,name to short,2,,0x0000000140928A60
+skills,aurastatcalc3,0x90,formula,4,,0x0000000140928A60
+skills,aurastat4,0x7A,name to short,2,,0x0000000140928A60
+skills,aurastatcalc4,0x94,formula,4,,0x0000000140928A60
+skills,aurastat5,0x7C,name to short,2,,0x0000000140928A60
+skills,aurastatcalc5,0x98,formula,4,,0x0000000140928A60
+skills,aurastat6,0x7E,name to short,2,,0x0000000140928A60
+skills,aurastatcalc6,0x9C,formula,4,,0x0000000140928A60
+skills,auraevent1,0xA4,name to short,2,,0x0000000140928A60
+skills,auraeventfunc1,0xAC,short,2,,0x0000000140928A60
+skills,auraevent2,0xA6,name to short,2,,0x0000000140928A60
+skills,auraeventfunc2,0xAE,short,2,,0x0000000140928A60
+skills,auraevent3,0xA8,name to short,2,,0x0000000140928A60
+skills,auraevent4,0xAA,name to short,2,,0x0000000140928A60
+skills,auraeventfunc4,0xB2,short,2,,0x0000000140928A60
+skills,auraeventfunc3,0xB0,short,2,,0x0000000140928A60
+skills,passivestate,0xB4,name to short,2,,0x0000000140928A60
+skills,passiveitype,0xB6,code to short,2,,0x0000000140928A60
+skills,passivereqweaponcount,0xB8,byte,1,,0x0000000140928A60
+skills,passivestat1,0xBA,name to short,2,,0x0000000140928A60
+skills,passivecalc1,0xD8,formula,4,,0x0000000140928A60
+skills,passivestat2,0xBC,name to short,2,,0x0000000140928A60
+skills,passivecalc2,0xDC,formula,4,,0x0000000140928A60
+skills,passivestat3,0xBE,name to short,2,,0x0000000140928A60
+skills,passivecalc3,0xE0,formula,4,,0x0000000140928A60
+skills,passivestat4,0xC0,name to short,2,,0x0000000140928A60
+skills,passivecalc4,0xE4,formula,4,,0x0000000140928A60
+skills,passivestat5,0xC2,name to short,2,,0x0000000140928A60
+skills,passivecalc5,0xE8,formula,4,,0x0000000140928A60
+skills,passivestat6,0xC4,name to short,2,,0x0000000140928A60
+skills,passivecalc6,0xEC,formula,4,,0x0000000140928A60
+skills,passivestat7,0xC6,name to short,2,,0x0000000140928A60
+skills,passivecalc7,0xF0,formula,4,,0x0000000140928A60
+skills,passivestat8,0xC8,name to short,2,,0x0000000140928A60
+skills,passivecalc8,0xF4,formula,4,,0x0000000140928A60
+skills,passivestat9,0xCA,name to short,2,,0x0000000140928A60
+skills,passivecalc9,0xF8,formula,4,,0x0000000140928A60
+skills,passivestat10,0xCC,name to short,2,,0x0000000140928A60
+skills,passivecalc10,0xFC,formula,4,,0x0000000140928A60
+skills,passivestat11,0xCE,name to short,2,,0x0000000140928A60
+skills,passivecalc11,0x100,formula,4,,0x0000000140928A60
+skills,passivestat12,0xD0,name to short,2,,0x0000000140928A60
+skills,passivecalc12,0x104,formula,4,,0x0000000140928A60
+skills,passivestat13,0xD2,name to short,2,,0x0000000140928A60
+skills,passivecalc13,0x108,formula,4,,0x0000000140928A60
+skills,passivestat14,0xD4,name to short,2,,0x0000000140928A60
+skills,passivecalc14,0x10C,formula,4,,0x0000000140928A60
+skills,summon,0x110,name to short,2,,0x0000000140928A60
+skills,pettype,0x112,code to byte,1,,0x0000000140928A60
+skills,summode,0x113,code to byte,1,,0x0000000140928A60
+skills,petmax,0x114,formula,4,,0x0000000140928A60
+skills,requirespettype,0x24,bit,,44,0x0000000140928A60
+skills,sumskill1,0x118,name to short,2,,0x0000000140928A60
+skills,sumsk1calc,0x124,formula,4,,0x0000000140928A60
+skills,sumskill2,0x11A,name to short,2,,0x0000000140928A60
+skills,sumsk2calc,0x128,formula,4,,0x0000000140928A60
+skills,sumskill3,0x11C,name to short,2,,0x0000000140928A60
+skills,sumsk3calc,0x12C,formula,4,,0x0000000140928A60
+skills,sumskill4,0x11E,name to short,2,,0x0000000140928A60
+skills,sumsk4calc,0x130,formula,4,,0x0000000140928A60
+skills,sumskill5,0x120,name to short,2,,0x0000000140928A60
+skills,sumsk5calc,0x134,formula,4,,0x0000000140928A60
+skills,sumumod,0x138,formula,4,,0x0000000140928A60
+skills,sumoverlay,0x13C,name to short,2,,0x0000000140928A60
+skills,cltmissile,0x13E,name to short,2,,0x0000000140928A60
+skills,cltmissilea,0x140,name to short,2,,0x0000000140928A60
+skills,cltmissileb,0x142,name to short,2,,0x0000000140928A60
+skills,cltmissilec,0x144,name to short,2,,0x0000000140928A60
+skills,cltmissiled,0x146,name to short,2,,0x0000000140928A60
+skills,cltstfunc,0x148,short,2,,0x0000000140928A60
+skills,cltdofunc,0x14A,short,2,,0x0000000140928A60
+skills,cltprgfunc1,0x14C,short,2,,0x0000000140928A60
+skills,cltprgfunc2,0x14E,short,2,,0x0000000140928A60
+skills,cltprgfunc3,0x150,short,2,,0x0000000140928A60
+skills,stsuccessonly,0x24,bit,,12,0x0000000140928A60
+skills,stsound,0x152,name to short,2,,0x0000000140928A60
+skills,stsoundclass,0x154,name to short,2,,0x0000000140928A60
+skills,stsounddelay,0x24,bit,,13,0x0000000140928A60
+skills,weaponsnd,0x24,bit,,14,0x0000000140928A60
+skills,dosound,0x156,name to short,2,,0x0000000140928A60
+skills,dosound a,0x158,name to short,2,,0x0000000140928A60
+skills,dosound b,0x15A,name to short,2,,0x0000000140928A60
+skills,tgtsound,0x160,name to short,2,,0x0000000140928A60
+skills,tgtoverlay,0x15E,name to short,2,,0x0000000140928A60
+skills,castoverlay,0x15C,name to short,2,,0x0000000140928A60
+skills,cltoverlaya,0x166,name to short,2,,0x0000000140928A60
+skills,cltoverlayb,0x168,name to short,2,,0x0000000140928A60
+skills,prgsound,0x164,name to short,2,,0x0000000140928A60
+skills,prgoverlay,0x162,name to short,2,,0x0000000140928A60
+skills,cltcalc1,0x16C,formula,4,,0x0000000140928A60
+skills,cltcalc2,0x170,formula,4,,0x0000000140928A60
+skills,cltcalc3,0x174,formula,4,,0x0000000140928A60
+skills,warp,0x24,bit,,38,0x0000000140928A60
+skills,anim,0x30,code to byte,1,,0x0000000140928A60
+skills,seqtrans,0x32,code to byte,1,,0x0000000140928A60
+skills,monanim,0x31,code to byte,1,,0x0000000140928A60
+skills,seqnum,0x33,byte,1,,0x0000000140928A60
+skills,seqinput,0x36,byte,1,,0x0000000140928A60
+skills,range,0x34,code to byte,1,,0x0000000140928A60
+skills,weapsel,0x208,byte,1,,0x0000000140928A60
+skills,requiresweapon,0x24,bit,,45,0x0000000140928A60
+skills,itypea1,0x38,code to short,2,,0x0000000140928A60
+skills,itypea2,0x3A,code to short,2,,0x0000000140928A60
+skills,itypea3,0x3C,code to short,2,,0x0000000140928A60
+skills,etypea1,0x44,code to short,2,,0x0000000140928A60
+skills,etypea2,0x46,code to short,2,,0x0000000140928A60
+skills,itypeb1,0x3E,code to short,2,,0x0000000140928A60
+skills,itypeb2,0x40,code to short,2,,0x0000000140928A60
+skills,itypeb3,0x42,code to short,2,,0x0000000140928A60
+skills,etypeb1,0x48,code to short,2,,0x0000000140928A60
+skills,etypeb2,0x4A,code to short,2,,0x0000000140928A60
+skills,maxlvl,0x184,short,2,,0x0000000140928A60
+skills,progressive,0x24,bit,,2,0x0000000140928A60
+skills,finishing,0x24,bit,,3,0x0000000140928A60
+skills,prgstack,0x24,bit,,7,0x0000000140928A60
+skills,InTown,0x24,bit,,8,0x0000000140928A60
+skills,ResultFlags,0x186,short,2,,0x0000000140928A60
+skills,HitFlags,0x188,number as text,4,,0x0000000140928A60
+skills,HitClass,0x18C,number as text,4,,0x0000000140928A60
+skills,Kick,0x24,bit,,9,0x0000000140928A60
+skills,passive,0x24,bit,,4,0x0000000140928A60
+skills,aura,0x24,bit,,5,0x0000000140928A60
+skills,periodic,0x24,bit,,6,0x0000000140928A60
+skills,perdelay,0x180,formula,4,,0x0000000140928A60
+skills,periodicClearAura,0x24,bit,,46,0x0000000140928A60
+skills,scroll,0x24,bit,,36,0x0000000140928A60
+skills,ItemEffect,0x20A,short,2,,0x0000000140928A60
+skills,ItemCltEffect,0x20C,short,2,,0x0000000140928A60
+skills,ItemTgtDo,0x24,bit,,29,0x0000000140928A60
+skills,ItemUseRestrict,0x24,bit,,33,0x0000000140928A60
+skills,ItemCheckStart,0x24,bit,,34,0x0000000140928A60
+skills,ItemCltCheckStart,0x24,bit,,35,0x0000000140928A60
+skills,ItemTarget,0x178,byte,1,,0x0000000140928A60
+skills,ItemCastSound,0x17A,name to short,2,,0x0000000140928A60
+skills,ItemCastOverlay,0x17C,name to short,2,,0x0000000140928A60
+skills,InGame,0x24,bit,,10,0x0000000140928A60
+skills,lineofsight,0x231,byte,1,,0x0000000140928A60
+skills,attackrank,0x230,byte,1,,0x0000000140928A60
+skills,noammo,0x24,bit,,16,0x0000000140928A60
+skills,enhanceable,0x24,bit,,17,0x0000000140928A60
+skills,durability,0x24,bit,,18,0x0000000140928A60
+skills,UseAttackRate,0x24,bit,,19,0x0000000140928A60
+skills,SelectProc,0x35,byte,1,,0x0000000140928A60
+skills,TargetableOnly,0x24,bit,,20,0x0000000140928A60
+skills,SearchEnemyXY,0x24,bit,,21,0x0000000140928A60
+skills,SearchEnemyNear,0x24,bit,,22,0x0000000140928A60
+skills,SearchOpenXY,0x24,bit,,23,0x0000000140928A60
+skills,TargetCorpse,0x24,bit,,24,0x0000000140928A60
+skills,TargetPet,0x24,bit,,25,0x0000000140928A60
+skills,TargetAlly,0x24,bit,,26,0x0000000140928A60
+skills,TargetItem,0x24,bit,,27,0x0000000140928A60
+skills,AttackNoMana,0x24,bit,,28,0x0000000140928A60
+skills,leftskill,0x24,bit,,30,0x0000000140928A60
+skills,rightskill,0x24,bit,,39,0x0000000140928A60
+skills,interrupt,0x24,bit,,31,0x0000000140928A60
+skills,alwayshit,0x24,bit,,40,0x0000000140928A60
+skills,TgtPlaceCheck,0x24,bit,,32,0x0000000140928A60
+skills,repeat,0x24,bit,,11,0x0000000140928A60
+skills,KeepCursorStateOnKill,0x24,bit,,41,0x0000000140928A60
+skills,ContinueCastUnselected,0x24,bit,,42,0x0000000140928A60
+skills,ClearSelectedOnHold,0x24,bit,,43,0x0000000140928A60
+skills,skpoints,0x210,formula,4,,0x0000000140928A60
+skills,reqlevel,0x214,short,2,,0x0000000140928A60
+skills,reqstr,0x216,short,2,,0x0000000140928A60
+skills,reqdex,0x218,short,2,,0x0000000140928A60
+skills,reqint,0x21A,short,2,,0x0000000140928A60
+skills,reqvit,0x21C,short,2,,0x0000000140928A60
+skills,reqskill1,0x21E,name to short,2,,0x0000000140928A60
+skills,reqskill2,0x220,name to short,2,,0x0000000140928A60
+skills,reqskill3,0x222,name to short,2,,0x0000000140928A60
+skills,globaldelay,0x234,formula,4,,0x0000000140928A60
+skills,localdelay,0x238,formula,4,,0x0000000140928A60
+skills,usemanaondo,0x24,bit,,37,0x0000000140928A60
+skills,startmana,0x224,short,2,,0x0000000140928A60
+skills,minmana,0x226,short,2,,0x0000000140928A60
+skills,manashift,0x228,short,2,,0x0000000140928A60
+skills,mana,0x22A,short,2,,0x0000000140928A60
+skills,lvlmana,0x22C,short,2,,0x0000000140928A60
+skills,prgchargestocast,0x22E,byte,1,,0x0000000140928A60
+skills,prgchargesconsumed,0x22F,byte,1,,0x0000000140928A60
+skills,Param1,0x1B8,int,4,,0x0000000140928A60
+skills,Param2,0x1BC,int,4,,0x0000000140928A60
+skills,Param3,0x1C0,int,4,,0x0000000140928A60
+skills,Param4,0x1C4,int,4,,0x0000000140928A60
+skills,Param5,0x1C8,int,4,,0x0000000140928A60
+skills,Param6,0x1CC,int,4,,0x0000000140928A60
+skills,Param7,0x1D0,int,4,,0x0000000140928A60
+skills,Param8,0x1D4,int,4,,0x0000000140928A60
+skills,Param9,0x1D8,int,4,,0x0000000140928A60
+skills,Param10,0x1DC,int,4,,0x0000000140928A60
+skills,Param11,0x1E0,int,4,,0x0000000140928A60
+skills,Param12,0x1E4,int,4,,0x0000000140928A60
+skills,Param13,0x1E8,int,4,,0x0000000140928A60
+skills,Param14,0x1EC,int,4,,0x0000000140928A60
+skills,Param15,0x1F0,int,4,,0x0000000140928A60
+skills,Param16,0x1F4,int,4,,0x0000000140928A60
+skills,Param17,0x1F8,int,4,,0x0000000140928A60
+skills,Param18,0x1FC,int,4,,0x0000000140928A60
+skills,Param19,0x200,int,4,,0x0000000140928A60
+skills,Param20,0x204,int,4,,0x0000000140928A60
+skills,calc1,0x190,formula,4,,0x0000000140928A60
+skills,calc2,0x194,formula,4,,0x0000000140928A60
+skills,calc3,0x198,formula,4,,0x0000000140928A60
+skills,calc4,0x19C,formula,4,,0x0000000140928A60
+skills,calc5,0x1A0,formula,4,,0x0000000140928A60
+skills,calc6,0x1A4,formula,4,,0x0000000140928A60
+skills,calc7,0x1A8,formula,4,,0x0000000140928A60
+skills,calc8,0x1AC,formula,4,,0x0000000140928A60
+skills,calc9,0x1B0,formula,4,,0x0000000140928A60
+skills,calc10,0x1B4,formula,4,,0x0000000140928A60
+skills,ToHit,0x240,int,4,,0x0000000140928A60
+skills,LevToHit,0x244,int,4,,0x0000000140928A60
+skills,ToHitCalc,0x248,formula,4,,0x0000000140928A60
+skills,HitShift,0x24C,byte,1,,0x0000000140928A60
+skills,SrcDam,0x24D,byte,1,,0x0000000140928A60
+skills,MinDam,0x250,int,4,,0x0000000140928A60
+skills,MinLevDam1,0x258,int,4,,0x0000000140928A60
+skills,MinLevDam2,0x25C,int,4,,0x0000000140928A60
+skills,MinLevDam3,0x260,int,4,,0x0000000140928A60
+skills,MinLevDam4,0x264,int,4,,0x0000000140928A60
+skills,MinLevDam5,0x268,int,4,,0x0000000140928A60
+skills,MaxDam,0x254,int,4,,0x0000000140928A60
+skills,MaxLevDam1,0x26C,int,4,,0x0000000140928A60
+skills,MaxLevDam2,0x270,int,4,,0x0000000140928A60
+skills,MaxLevDam3,0x274,int,4,,0x0000000140928A60
+skills,MaxLevDam4,0x278,int,4,,0x0000000140928A60
+skills,MaxLevDam5,0x27C,int,4,,0x0000000140928A60
+skills,DmgSymPerCalc,0x280,formula,4,,0x0000000140928A60
+skills,EType,0x284,code to byte,1,,0x0000000140928A60
+skills,EMin,0x288,int,4,,0x0000000140928A60
+skills,EMinLev1,0x290,int,4,,0x0000000140928A60
+skills,EMinLev2,0x294,int,4,,0x0000000140928A60
+skills,EMinLev3,0x298,int,4,,0x0000000140928A60
+skills,EMinLev4,0x29C,int,4,,0x0000000140928A60
+skills,EMinLev5,0x2A0,int,4,,0x0000000140928A60
+skills,EMax,0x28C,int,4,,0x0000000140928A60
+skills,EMaxLev1,0x2A4,int,4,,0x0000000140928A60
+skills,EMaxLev2,0x2A8,int,4,,0x0000000140928A60
+skills,EMaxLev3,0x2AC,int,4,,0x0000000140928A60
+skills,EMaxLev4,0x2B0,int,4,,0x0000000140928A60
+skills,EMaxLev5,0x2B4,int,4,,0x0000000140928A60
+skills,EDmgSymPerCalc,0x2B8,formula,4,,0x0000000140928A60
+skills,ELen,0x2BC,int,4,,0x0000000140928A60
+skills,ELevLen1,0x2C0,int,4,,0x0000000140928A60
+skills,ELevLen2,0x2C4,int,4,,0x0000000140928A60
+skills,ELevLen3,0x2C8,int,4,,0x0000000140928A60
+skills,ELenSymPerCalc,0x2CC,formula,4,,0x0000000140928A60
+skills,restrict,0x2D0,byte,1,,0x0000000140928A60
+skills,state1,0x2D2,name to short,2,,0x0000000140928A60
+skills,state2,0x2D4,name to short,2,,0x0000000140928A60
+skills,state3,0x2D6,name to short,2,,0x0000000140928A60
+skills,aitype,0x2D8,byte,1,,0x0000000140928A60
+skills,aibonus,0x2DA,short,2,,0x0000000140928A60
+skills,cost mult,0x2DC,int,4,,0x0000000140928A60
+skills,cost add,0x2E0,int,4,,0x0000000140928A60
+skills,useServerMissilesOnRemoteClients,0x2E4,byte,1,,0x0000000140928A60
+skills,srvstopfunc,0x2E6,short,2,,0x0000000140928A60
+skills,cltstopfunc,0x2E8,short,2,,0x0000000140928A60
+monstats,Id,0x0,"name, a new row",2,,0x0000000140928A60
+skilldesc,skilldesc,0x0,"name, a new row",2,,0x0000000140928A60
+difficultylevels,ResistPenalty,0x0,int,4,,0x000000014092FC30
+difficultylevels,ResistPenaltyNonExpansion,0x4,int,4,,0x000000014092FC30
+difficultylevels,DeathExpPenalty,0x8,int,4,,0x000000014092FC30
+difficultylevels,LifeStealDivisor,0x1C,int,4,,0x000000014092FC30
+difficultylevels,ManaStealDivisor,0x20,int,4,,0x000000014092FC30
+difficultylevels,MonsterSkillBonus,0xC,int,4,,0x000000014092FC30
+difficultylevels,MonsterFreezeDivisor,0x10,int,4,,0x000000014092FC30
+difficultylevels,MonsterColdDivisor,0x14,int,4,,0x000000014092FC30
+difficultylevels,AiCurseDivisor,0x18,int,4,,0x000000014092FC30
+difficultylevels,UniqueDamageBonus,0x28,int,4,,0x000000014092FC30
+difficultylevels,ChampionDamageBonus,0x24,int,4,,0x000000014092FC30
+difficultylevels,PlayerDamagePercentVSPlayer,0x2C,int,4,,0x000000014092FC30
+difficultylevels,PlayerDamagePercentVSMercenary,0x30,int,4,,0x000000014092FC30
+difficultylevels,PlayerDamagePercentVSPrimeEvil,0x34,int,4,,0x000000014092FC30
+difficultylevels,PlayerHitReactBufferVSPlayer,0x38,int,4,,0x000000014092FC30
+difficultylevels,PlayerHitReactBufferVSMonster,0x3C,int,4,,0x000000014092FC30
+difficultylevels,MercenaryDamagePercentVSPlayer,0x40,int,4,,0x000000014092FC30
+difficultylevels,MercenaryDamagePercentVSMercenary,0x44,int,4,,0x000000014092FC30
+difficultylevels,MercenaryDamagePercentVSBoss,0x48,int,4,,0x000000014092FC30
+difficultylevels,MercenaryMaxStunLength,0x4C,int,4,,0x000000014092FC30
+difficultylevels,PrimeEvilDamagePercentVSPlayer,0x50,int,4,,0x000000014092FC30
+difficultylevels,PrimeEvilDamagePercentVSMercenary,0x54,int,4,,0x000000014092FC30
+difficultylevels,PrimeEvilDamagePercentVSPet,0x58,int,4,,0x000000014092FC30
+difficultylevels,PetDamagePercentVSPlayer,0x5C,int,4,,0x000000014092FC30
+difficultylevels,MonsterCEDamagePercent,0x60,int,4,,0x000000014092FC30
+difficultylevels,MonsterFireEnchantExplosionDamagePercent,0x64,int,4,,0x000000014092FC30
+difficultylevels,StaticFieldMin,0x68,int,4,,0x000000014092FC30
+difficultylevels,GambleRare,0x6C,int,4,,0x000000014092FC30
+difficultylevels,GambleSet,0x70,int,4,,0x000000014092FC30
+difficultylevels,GambleUnique,0x74,int,4,,0x000000014092FC30
+difficultylevels,GambleUber,0x78,int,4,,0x000000014092FC30
+difficultylevels,GambleUltra,0x7C,int,4,,0x000000014092FC30
+difficultylevels,ResistFloor,0x80,int,4,,0x000000014092FC30
+states,state,0x0,"name, a new row",2,,0x0000000140930800
+states,group,0x1E,short,2,,0x0000000140930800
+states,nosend,0x10,bit,,0,0x0000000140930800
+states,hide,0x10,bit,,2,0x0000000140930800
+states,hidedead,0x10,bit,,3,0x0000000140930800
+states,transform,0x10,bit,,4,0x0000000140930800
+states,aura,0x10,bit,,1,0x0000000140930800
+states,pgsv,0x10,bit,,5,0x0000000140930800
+states,active,0x10,bit,,6,0x0000000140930800
+states,remhit,0x10,bit,,7,0x0000000140930800
+states,damblue,0x10,bit,,8,0x0000000140930800
+states,damred,0x10,bit,,9,0x0000000140930800
+states,attblue,0x10,bit,,10,0x0000000140930800
+states,attred,0x10,bit,,11,0x0000000140930800
+states,curse,0x10,bit,,12,0x0000000140930800
+states,curable,0x10,bit,,13,0x0000000140930800
+states,plrstaydeath,0x10,bit,,14,0x0000000140930800
+states,monstaydeath,0x10,bit,,15,0x0000000140930800
+states,bossstaydeath,0x10,bit,,16,0x0000000140930800
+states,disguise,0x10,bit,,17,0x0000000140930800
+states,bossinv,0x10,bit,,38,0x0000000140930800
+states,meleeonly,0x10,bit,,39,0x0000000140930800
+states,restrict,0x10,bit,,18,0x0000000140930800
+states,blue,0x10,bit,,19,0x0000000140930800
+states,armblue,0x10,bit,,20,0x0000000140930800
+states,rfblue,0x10,bit,,21,0x0000000140930800
+states,rcblue,0x10,bit,,22,0x0000000140930800
+states,rlblue,0x10,bit,,23,0x0000000140930800
+states,rpblue,0x10,bit,,24,0x0000000140930800
+states,stambarblue,0x10,bit,,25,0x0000000140930800
+states,armred,0x10,bit,,26,0x0000000140930800
+states,rfred,0x10,bit,,27,0x0000000140930800
+states,rcred,0x10,bit,,28,0x0000000140930800
+states,rlred,0x10,bit,,29,0x0000000140930800
+states,rpred,0x10,bit,,30,0x0000000140930800
+states,exp,0x10,bit,,31,0x0000000140930800
+states,shatter,0x10,bit,,32,0x0000000140930800
+states,life,0x10,bit,,33,0x0000000140930800
+states,udead,0x10,bit,,34,0x0000000140930800
+states,green,0x10,bit,,35,0x0000000140930800
+states,nooverlays,0x10,bit,,36,0x0000000140930800
+states,notondead,0x10,bit,,40,0x0000000140930800
+states,noclear,0x10,bit,,37,0x0000000140930800
+states,overlay1,0x2,name to short,2,,0x0000000140930800
+states,overlay2,0x4,name to short,2,,0x0000000140930800
+states,overlay3,0x6,name to short,2,,0x0000000140930800
+states,overlay4,0x8,name to short,2,,0x0000000140930800
+states,pgsvoverlay,0xE,name to short,2,,0x0000000140930800
+states,castoverlay,0xA,name to short,2,,0x0000000140930800
+states,removerlay,0xC,name to short,2,,0x0000000140930800
+states,stat,0x18,name to short,2,,0x0000000140930800
+states,setfunc,0x1A,short,2,,0x0000000140930800
+states,remfunc,0x1C,short,2,,0x0000000140930800
+states,missile,0x3A,name to short,2,,0x0000000140930800
+states,skill,0x38,name to short,2,,0x0000000140930800
+states,colorpri,0x20,byte,1,,0x0000000140930800
+states,colorshift,0x21,byte,1,,0x0000000140930800
+states,light-r,0x22,byte,1,,0x0000000140930800
+states,light-g,0x23,byte,1,,0x0000000140930800
+states,light-b,0x24,byte,1,,0x0000000140930800
+states,onsound,0x26,name to short,2,,0x0000000140930800
+states,offsound,0x28,name to short,2,,0x0000000140930800
+states,itemtype,0x2A,code to short,2,,0x0000000140930800
+states,itemtrans,0x2C,code to byte,1,,0x0000000140930800
+states,gfxtype,0x2D,byte,1,,0x0000000140930800
+states,gfxclass,0x2E,short,2,,0x0000000140930800
+states,cltevent,0x30,name to short,2,,0x0000000140930800
+states,clteventfunc,0x32,short,2,,0x0000000140930800
+states,cltactivefunc,0x34,short,2,,0x0000000140930800
+states,srvactivefunc,0x36,short,2,,0x0000000140930800
+states,canstack,0x3C,byte,1,,0x0000000140930800
+states,sunderfull,0x10,bit,,41,0x0000000140930800
+states,sunder-res-reduce,0x10,bit,,42,0x0000000140930800
+states,vfxweaponstate,0x40,int,4,,0x0000000140930800
+pettype,pet type,0x0,"code, a new row",4,,0x0000000140931F80
+pettype,group,0xC,short,2,,0x0000000140931F80
+pettype,pool,0x8,int,4,,0x0000000140931F80
+pettype,basemax,0xE,short,2,,0x0000000140931F80
+pettype,warp,0x4,bit,,0,0x0000000140931F80
+pettype,range,0x4,bit,,1,0x0000000140931F80
+pettype,partysend,0x4,bit,,2,0x0000000140931F80
+pettype,unsummon,0x4,bit,,3,0x0000000140931F80
+pettype,automap,0x4,bit,,4,0x0000000140931F80
+pettype,drawhp,0x4,bit,,5,0x0000000140931F80
+pettype,icontype,0x12,byte,1,,0x0000000140931F80
+pettype,baseicon,0x13,text,32,,0x0000000140931F80
+pettype,mclass1,0xB6,short,2,,0x0000000140931F80
+pettype,micon1,0x33,text,32,,0x0000000140931F80
+pettype,overridename1,0xC0,"text id, short",2,,0x0000000140931F80
+pettype,mclass2,0xB8,short,2,,0x0000000140931F80
+pettype,micon2,0x53,text,32,,0x0000000140931F80
+pettype,overridename2,0xC2,"text id, short",2,,0x0000000140931F80
+pettype,mclass3,0xBA,short,2,,0x0000000140931F80
+pettype,micon3,0x73,text,32,,0x0000000140931F80
+pettype,overridename3,0xC4,"text id, short",2,,0x0000000140931F80
+pettype,mclass4,0xBC,short,2,,0x0000000140931F80
+pettype,micon4,0x93,text,32,,0x0000000140931F80
+pettype,overridename4,0xC6,"text id, short",2,,0x0000000140931F80
+pettype,name,0x10,"text id, short",2,,0x0000000140931F80
+cubemain,enabled,0x0,byte,1,,0x0000000140B54070
+cubemain,firstLadderSeason,0x10,short,2,,0x0000000140B54070
+cubemain,lastLadderSeason,0x12,short,2,,0x0000000140B54070
+cubemain,min diff,0x1,byte,1,,0x0000000140B54070
+cubemain,op,0x3,byte,1,,0x0000000140B54070
+cubemain,param,0x4,int,4,,0x0000000140B54070
+cubemain,value,0x8,int,4,,0x0000000140B54070
+cubemain,class,0x2,code to byte,1,,0x0000000140B54070
+cubemain,numinputs,0xC,byte,1,,0x0000000140B54070
+cubemain,version,0xE,short,2,,0x0000000140B54070
+cubemain,input 1,0x0,own reader,,,0x0000000140B54070
+cubemain,input 2,0x1,own reader,,,0x0000000140B54070
+cubemain,input 3,0x2,own reader,,,0x0000000140B54070
+cubemain,input 4,0x3,own reader,,,0x0000000140B54070
+cubemain,input 5,0x4,own reader,,,0x0000000140B54070
+cubemain,input 6,0x5,own reader,,,0x0000000140B54070
+cubemain,input 7,0x6,own reader,,,0x0000000140B54070
+cubemain,output,0x0,own reader,,,0x0000000140B54070
+cubemain,lvl,0x5A,byte,1,,0x0000000140B54070
+cubemain,plvl,0x5B,byte,1,,0x0000000140B54070
+cubemain,ilvl,0x5C,byte,1,,0x0000000140B54070
+cubemain,mod 1,0x69,formula,4,,0x0000000140B54070
+cubemain,mod 1 chance,0x73,byte,1,,0x0000000140B54070
+cubemain,mod 1 param,0x6D,short,2,,0x0000000140B54070
+cubemain,mod 1 min,0x6F,short,2,,0x0000000140B54070
+cubemain,mod 1 max,0x71,short,2,,0x0000000140B54070
+cubemain,mod 2,0x75,formula,4,,0x0000000140B54070
+cubemain,mod 2 chance,0x7F,byte,1,,0x0000000140B54070
+cubemain,mod 2 param,0x79,short,2,,0x0000000140B54070
+cubemain,mod 2 min,0x7B,short,2,,0x0000000140B54070
+cubemain,mod 2 max,0x7D,short,2,,0x0000000140B54070
+cubemain,mod 3,0x81,formula,4,,0x0000000140B54070
+cubemain,mod 3 chance,0x8B,byte,1,,0x0000000140B54070
+cubemain,mod 3 param,0x85,short,2,,0x0000000140B54070
+cubemain,mod 3 min,0x87,short,2,,0x0000000140B54070
+cubemain,mod 3 max,0x89,short,2,,0x0000000140B54070
+cubemain,mod 4,0x8D,formula,4,,0x0000000140B54070
+cubemain,mod 4 chance,0x97,byte,1,,0x0000000140B54070
+cubemain,mod 4 param,0x91,short,2,,0x0000000140B54070
+cubemain,mod 4 min,0x93,short,2,,0x0000000140B54070
+cubemain,mod 4 max,0x95,short,2,,0x0000000140B54070
+cubemain,mod 5,0x99,formula,4,,0x0000000140B54070
+cubemain,mod 5 chance,0xA3,byte,1,,0x0000000140B54070
+cubemain,mod 5 param,0x9D,short,2,,0x0000000140B54070
+cubemain,mod 5 min,0x9F,short,2,,0x0000000140B54070
+cubemain,mod 5 max,0xA1,short,2,,0x0000000140B54070
+cubemain,output b,0x1,own reader,,,0x0000000140B54070
+cubemain,b lvl,0xB3,byte,1,,0x0000000140B54070
+cubemain,b plvl,0xB4,byte,1,,0x0000000140B54070
+cubemain,b ilvl,0xB5,byte,1,,0x0000000140B54070
+cubemain,b mod 1,0xC2,formula,4,,0x0000000140B54070
+cubemain,b mod 1 chance,0xCC,byte,1,,0x0000000140B54070
+cubemain,b mod 1 param,0xC6,short,2,,0x0000000140B54070
+cubemain,b mod 1 min,0xC8,short,2,,0x0000000140B54070
+cubemain,b mod 1 max,0xCA,short,2,,0x0000000140B54070
+cubemain,b mod 2,0xCE,formula,4,,0x0000000140B54070
+cubemain,b mod 2 chance,0xD8,byte,1,,0x0000000140B54070
+cubemain,b mod 2 param,0xD2,short,2,,0x0000000140B54070
+cubemain,b mod 2 min,0xD4,short,2,,0x0000000140B54070
+cubemain,b mod 2 max,0xD6,short,2,,0x0000000140B54070
+cubemain,b mod 3,0xDA,formula,4,,0x0000000140B54070
+cubemain,b mod 3 chance,0xE4,byte,1,,0x0000000140B54070
+cubemain,b mod 3 param,0xDE,short,2,,0x0000000140B54070
+cubemain,b mod 3 min,0xE0,short,2,,0x0000000140B54070
+cubemain,b mod 3 max,0xE2,short,2,,0x0000000140B54070
+cubemain,b mod 4,0xE6,formula,4,,0x0000000140B54070
+cubemain,b mod 4 chance,0xF0,byte,1,,0x0000000140B54070
+cubemain,b mod 4 param,0xEA,short,2,,0x0000000140B54070
+cubemain,b mod 4 min,0xEC,short,2,,0x0000000140B54070
+cubemain,b mod 4 max,0xEE,short,2,,0x0000000140B54070
+cubemain,b mod 5,0xF2,formula,4,,0x0000000140B54070
+cubemain,b mod 5 chance,0xFC,byte,1,,0x0000000140B54070
+cubemain,b mod 5 param,0xF6,short,2,,0x0000000140B54070
+cubemain,b mod 5 min,0xF8,short,2,,0x0000000140B54070
+cubemain,b mod 5 max,0xFA,short,2,,0x0000000140B54070
+cubemain,output c,0x2,own reader,,,0x0000000140B54070
+cubemain,c lvl,0x10C,byte,1,,0x0000000140B54070
+cubemain,c plvl,0x10D,byte,1,,0x0000000140B54070
+cubemain,c ilvl,0x10E,byte,1,,0x0000000140B54070
+cubemain,c mod 1,0x11B,formula,4,,0x0000000140B54070
+cubemain,c mod 1 chance,0x125,byte,1,,0x0000000140B54070
+cubemain,c mod 1 param,0x11F,short,2,,0x0000000140B54070
+cubemain,c mod 1 min,0x121,short,2,,0x0000000140B54070
+cubemain,c mod 1 max,0x123,short,2,,0x0000000140B54070
+cubemain,c mod 2,0x127,formula,4,,0x0000000140B54070
+cubemain,c mod 2 chance,0x131,byte,1,,0x0000000140B54070
+cubemain,c mod 2 param,0x12B,short,2,,0x0000000140B54070
+cubemain,c mod 2 min,0x12D,short,2,,0x0000000140B54070
+cubemain,c mod 2 max,0x12F,short,2,,0x0000000140B54070
+cubemain,c mod 3,0x133,formula,4,,0x0000000140B54070
+cubemain,c mod 3 chance,0x13D,byte,1,,0x0000000140B54070
+cubemain,c mod 3 param,0x137,short,2,,0x0000000140B54070
+cubemain,c mod 3 min,0x139,short,2,,0x0000000140B54070
+cubemain,c mod 3 max,0x13B,short,2,,0x0000000140B54070
+cubemain,c mod 4,0x13F,formula,4,,0x0000000140B54070
+cubemain,c mod 4 chance,0x149,byte,1,,0x0000000140B54070
+cubemain,c mod 4 param,0x143,short,2,,0x0000000140B54070
+cubemain,c mod 4 min,0x145,short,2,,0x0000000140B54070
+cubemain,c mod 4 max,0x147,short,2,,0x0000000140B54070
+cubemain,c mod 5,0x14B,formula,4,,0x0000000140B54070
+cubemain,c mod 5 chance,0x155,byte,1,,0x0000000140B54070
+cubemain,c mod 5 param,0x14F,short,2,,0x0000000140B54070
+cubemain,c mod 5 min,0x151,short,2,,0x0000000140B54070
+cubemain,c mod 5 max,0x153,short,2,,0x0000000140B54070
+inventory,invLeft,0x0,int,4,,0x0000000140B0CF10
+inventory,invRight,0x4,int,4,,0x0000000140B0CF10
+inventory,invTop,0x8,int,4,,0x0000000140B0CF10
+inventory,invBottom,0xC,int,4,,0x0000000140B0CF10
+inventory,gridX,0x10,byte,1,,0x0000000140B0CF10
+inventory,gridY,0x11,byte,1,,0x0000000140B0CF10
+inventory,gridLeft,0x14,int,4,,0x0000000140B0CF10
+inventory,gridRight,0x18,int,4,,0x0000000140B0CF10
+inventory,gridTop,0x1C,int,4,,0x0000000140B0CF10
+inventory,gridBottom,0x20,int,4,,0x0000000140B0CF10
+inventory,gridBoxWidth,0x24,byte,1,,0x0000000140B0CF10
+inventory,gridBoxHeight,0x25,byte,1,,0x0000000140B0CF10
+inventory,rArmLeft,0x28,int,4,,0x0000000140B0CF10
+inventory,rArmRight,0x2C,int,4,,0x0000000140B0CF10
+inventory,rArmTop,0x30,int,4,,0x0000000140B0CF10
+inventory,rArmBottom,0x34,int,4,,0x0000000140B0CF10
+inventory,rArmWidth,0x38,byte,1,,0x0000000140B0CF10
+inventory,rArmHeight,0x39,byte,1,,0x0000000140B0CF10
+inventory,torsoLeft,0x3C,int,4,,0x0000000140B0CF10
+inventory,torsoRight,0x40,int,4,,0x0000000140B0CF10
+inventory,torsoTop,0x44,int,4,,0x0000000140B0CF10
+inventory,torsoBottom,0x48,int,4,,0x0000000140B0CF10
+inventory,torsoWidth,0x4C,byte,1,,0x0000000140B0CF10
+inventory,torsoHeight,0x4D,byte,1,,0x0000000140B0CF10
+inventory,lArmLeft,0x50,int,4,,0x0000000140B0CF10
+inventory,lArmRight,0x54,int,4,,0x0000000140B0CF10
+inventory,lArmTop,0x58,int,4,,0x0000000140B0CF10
+inventory,lArmBottom,0x5C,int,4,,0x0000000140B0CF10
+inventory,lArmWidth,0x60,byte,1,,0x0000000140B0CF10
+inventory,lArmHeight,0x61,byte,1,,0x0000000140B0CF10
+inventory,headLeft,0x64,int,4,,0x0000000140B0CF10
+inventory,headRight,0x68,int,4,,0x0000000140B0CF10
+inventory,headTop,0x6C,int,4,,0x0000000140B0CF10
+inventory,headBottom,0x70,int,4,,0x0000000140B0CF10
+inventory,headWidth,0x74,byte,1,,0x0000000140B0CF10
+inventory,headHeight,0x75,byte,1,,0x0000000140B0CF10
+inventory,neckLeft,0x78,int,4,,0x0000000140B0CF10
+inventory,neckRight,0x7C,int,4,,0x0000000140B0CF10
+inventory,neckTop,0x80,int,4,,0x0000000140B0CF10
+inventory,neckBottom,0x84,int,4,,0x0000000140B0CF10
+inventory,neckWidth,0x88,byte,1,,0x0000000140B0CF10
+inventory,neckHeight,0x89,byte,1,,0x0000000140B0CF10
+inventory,rHandLeft,0x8C,int,4,,0x0000000140B0CF10
+inventory,rHandRight,0x90,int,4,,0x0000000140B0CF10
+inventory,rHandTop,0x94,int,4,,0x0000000140B0CF10
+inventory,rHandBottom,0x98,int,4,,0x0000000140B0CF10
+inventory,rHandWidth,0x9C,byte,1,,0x0000000140B0CF10
+inventory,rHandHeight,0x9D,byte,1,,0x0000000140B0CF10
+inventory,lHandLeft,0xA0,int,4,,0x0000000140B0CF10
+inventory,lHandRight,0xA4,int,4,,0x0000000140B0CF10
+inventory,lHandTop,0xA8,int,4,,0x0000000140B0CF10
+inventory,lHandBottom,0xAC,int,4,,0x0000000140B0CF10
+inventory,lHandWidth,0xB0,byte,1,,0x0000000140B0CF10
+inventory,lHandHeight,0xB1,byte,1,,0x0000000140B0CF10
+inventory,beltLeft,0xB4,int,4,,0x0000000140B0CF10
+inventory,beltRight,0xB8,int,4,,0x0000000140B0CF10
+inventory,beltTop,0xBC,int,4,,0x0000000140B0CF10
+inventory,beltBottom,0xC0,int,4,,0x0000000140B0CF10
+inventory,beltWidth,0xC4,byte,1,,0x0000000140B0CF10
+inventory,beltHeight,0xC5,byte,1,,0x0000000140B0CF10
+inventory,feetLeft,0xC8,int,4,,0x0000000140B0CF10
+inventory,feetRight,0xCC,int,4,,0x0000000140B0CF10
+inventory,feetTop,0xD0,int,4,,0x0000000140B0CF10
+inventory,feetBottom,0xD4,int,4,,0x0000000140B0CF10
+inventory,feetWidth,0xD8,byte,1,,0x0000000140B0CF10
+inventory,feetHeight,0xD9,byte,1,,0x0000000140B0CF10
+inventory,glovesLeft,0xDC,int,4,,0x0000000140B0CF10
+inventory,glovesRight,0xE0,int,4,,0x0000000140B0CF10
+inventory,glovesTop,0xE4,int,4,,0x0000000140B0CF10
+inventory,glovesBottom,0xE8,int,4,,0x0000000140B0CF10
+inventory,glovesWidth,0xEC,byte,1,,0x0000000140B0CF10
+inventory,glovesHeight,0xED,byte,1,,0x0000000140B0CF10
+weapons,code,0x80,"code, a new row",4,,0x000000014095EF90
+weapons,namestr,0xFC,"text id, short",2,,0x000000014095EF90
+weapons,version,0xFE,short,2,,0x000000014095EF90
+weapons,compactsave,0x153,char,1,,0x000000014095EF90
+weapons,type,0x12E,code to short,2,,0x000000014095EF90
+weapons,type2,0x130,code to short,2,,0x000000014095EF90
+weapons,hit class,0x14C,code to byte,1,,0x000000014095EF90
+weapons,gemapplytype,0x14E,byte,1,,0x000000014095EF90
+weapons,levelreq,0x14F,byte,1,,0x000000014095EF90
+weapons,magic lvl,0x150,byte,1,,0x000000014095EF90
+weapons,auto prefix,0x100,short,2,,0x000000014095EF90
+weapons,gamble cost,0xDC,int,4,,0x000000014095EF90
+weapons,alternategfx,0x90,item code,4,,0x000000014095EF90
+weapons,spawnable,0x143,byte,1,,0x000000014095EF90
+weapons,DropConditionCalc,0x104,formula,4,,0x000000014095EF90
+weapons,rarity,0x10C,byte,1,,0x000000014095EF90
+weapons,level,0x10D,byte,1,,0x000000014095EF90
+weapons,ShowLevel,0x10E,byte,1,,0x000000014095EF90
+weapons,mindam,0x10F,char,1,,0x000000014095EF90
+weapons,maxdam,0x110,char,1,,0x000000014095EF90
+weapons,2handmindam,0x113,char,1,,0x000000014095EF90
+weapons,2handmaxdam,0x114,char,1,,0x000000014095EF90
+weapons,minmisdam,0x111,byte,1,,0x000000014095EF90
+weapons,maxmisdam,0x112,byte,1,,0x000000014095EF90
+weapons,minac,0xD4,int,4,,0x000000014095EF90
+weapons,maxac,0xD8,int,4,,0x000000014095EF90
+weapons,block,0x120,char,1,,0x000000014095EF90
+weapons,rangeadder,0x115,char,1,,0x000000014095EF90
+weapons,speed,0xE0,int,4,,0x000000014095EF90
+weapons,strbonus,0x116,short,2,,0x000000014095EF90
+weapons,dexbonus,0x118,short,2,,0x000000014095EF90
+weapons,reqstr,0x11A,short,2,,0x000000014095EF90
+weapons,reqdex,0x11C,short,2,,0x000000014095EF90
+weapons,invwidth,0x11E,byte,1,,0x000000014095EF90
+weapons,invheight,0x11F,byte,1,,0x000000014095EF90
+weapons,stackable,0x142,byte,1,,0x000000014095EF90
+weapons,minstack,0xEC,int,4,,0x000000014095EF90
+weapons,maxstack,0xF0,int,4,,0x000000014095EF90
+weapons,spawnstack,0xF4,int,4,,0x000000014095EF90
+weapons,flippyfile,0x0,text,32,,0x000000014095EF90
+weapons,invfile,0x20,text,32,,0x000000014095EF90
+weapons,uniqueinvfile,0x40,text,32,,0x000000014095EF90
+weapons,setinvfile,0x60,text,32,,0x000000014095EF90
+weapons,durability,0x121,char,1,,0x000000014095EF90
+weapons,nodurability,0x122,byte,1,,0x000000014095EF90
+weapons,missile,0x123,char,1,,0x000000014095EF90
+weapons,component,0x124,byte,1,,0x000000014095EF90
+weapons,cost,0xE8,int,4,,0x000000014095EF90
+weapons,normcode,0x84,item code,4,,0x000000014095EF90
+weapons,ubercode,0x88,item code,4,,0x000000014095EF90
+weapons,ultracode,0x8C,item code,4,,0x000000014095EF90
+weapons,wclass,0xC8,item code,4,,0x000000014095EF90
+weapons,2handedwclass,0xCC,item code,4,,0x000000014095EF90
+weapons,1or2handed,0x14D,char,1,,0x000000014095EF90
+weapons,BetterGem,0xC4,item code,4,,0x000000014095EF90
+weapons,rArm,0x125,char,1,,0x000000014095EF90
+weapons,lArm,0x126,char,1,,0x000000014095EF90
+weapons,torso,0x127,char,1,,0x000000014095EF90
+weapons,legs,0x128,char,1,,0x000000014095EF90
+weapons,rspad,0x129,char,1,,0x000000014095EF90
+weapons,lspad,0x12A,char,1,,0x000000014095EF90
+weapons,2handed,0x12B,char,1,,0x000000014095EF90
+weapons,useable,0x12C,byte,1,,0x000000014095EF90
+weapons,subtype,0x132,char,1,,0x000000014095EF90
+weapons,dropsound,0x134,name to short,2,,0x000000014095EF90
+weapons,dropsfxframe,0x138,byte,1,,0x000000014095EF90
+weapons,usesound,0x136,name to short,2,,0x000000014095EF90
+weapons,unique,0x139,byte,1,,0x000000014095EF90
+weapons,quest,0x13A,byte,1,,0x000000014095EF90
+weapons,questdiffcheck,0x13B,byte,1,,0x000000014095EF90
+weapons,transparent,0x13C,byte,1,,0x000000014095EF90
+weapons,transtbl,0x13D,byte,1,,0x000000014095EF90
+weapons,lightradius,0x13F,byte,1,,0x000000014095EF90
+weapons,belt,0x140,byte,1,,0x000000014095EF90
+weapons,autobelt,0x141,byte,1,,0x000000014095EF90
+weapons,missiletype,0x102,short,2,,0x000000014095EF90
+weapons,spellicon,0x144,char,1,,0x000000014095EF90
+weapons,durwarning,0x145,byte,1,,0x000000014095EF90
+weapons,qntwarning,0x146,byte,1,,0x000000014095EF90
+weapons,hasinv,0x147,char,1,,0x000000014095EF90
+weapons,gemsockets,0x148,char,1,,0x000000014095EF90
+weapons,gemoffset,0xF8,int,4,,0x000000014095EF90
+weapons,pSpell,0x94,int,4,,0x000000014095EF90
+weapons,state,0x98,name to short,2,,0x000000014095EF90
+weapons,cstate1,0x9A,name to short,2,,0x000000014095EF90
+weapons,cstate2,0x9C,name to short,2,,0x000000014095EF90
+weapons,len,0xB0,formula,4,,0x000000014095EF90
+weapons,stat1,0x9E,name to short,2,,0x000000014095EF90
+weapons,calc1,0xA4,formula,4,,0x000000014095EF90
+weapons,stat2,0xA0,name to short,2,,0x000000014095EF90
+weapons,calc2,0xA8,formula,4,,0x000000014095EF90
+weapons,stat3,0xA2,name to short,2,,0x000000014095EF90
+weapons,calc3,0xAC,formula,4,,0x000000014095EF90
+weapons,spelldesc,0xB4,byte,1,,0x000000014095EF90
+weapons,spelldescstr,0xB6,"text id, short",2,,0x000000014095EF90
+weapons,spelldescstr2,0xB8,"text id, short",2,,0x000000014095EF90
+weapons,spelldesccalc,0xBC,formula,4,,0x000000014095EF90
+weapons,spelldesccolor,0xC0,byte,1,,0x000000014095EF90
+weapons,SkipName,0x154,byte,1,,0x000000014095EF90
+weapons,bitfield1,0xE4,int,4,,0x000000014095EF90
+weapons,CharsiMin,0x159,byte,1,,0x000000014095EF90
+weapons,CharsiMax,0x16A,byte,1,,0x000000014095EF90
+weapons,CharsiMagicMin,0x17B,byte,1,,0x000000014095EF90
+weapons,CharsiMagicMax,0x18C,byte,1,,0x000000014095EF90
+weapons,CharsiMagicLvl,0x19D,byte,1,,0x000000014095EF90
+weapons,GheedMin,0x158,byte,1,,0x000000014095EF90
+weapons,GheedMax,0x169,byte,1,,0x000000014095EF90
+weapons,GheedMagicMin,0x17A,byte,1,,0x000000014095EF90
+weapons,GheedMagicMax,0x18B,byte,1,,0x000000014095EF90
+weapons,GheedMagicLvl,0x19C,byte,1,,0x000000014095EF90
+weapons,AkaraMin,0x157,byte,1,,0x000000014095EF90
+weapons,AkaraMax,0x168,byte,1,,0x000000014095EF90
+weapons,AkaraMagicMin,0x179,byte,1,,0x000000014095EF90
+weapons,AkaraMagicMax,0x18A,byte,1,,0x000000014095EF90
+weapons,AkaraMagicLvl,0x19B,byte,1,,0x000000014095EF90
+weapons,FaraMin,0x15A,byte,1,,0x000000014095EF90
+weapons,FaraMax,0x16B,byte,1,,0x000000014095EF90
+weapons,FaraMagicMin,0x17C,byte,1,,0x000000014095EF90
+weapons,FaraMagicMax,0x18D,byte,1,,0x000000014095EF90
+weapons,FaraMagicLvl,0x19E,byte,1,,0x000000014095EF90
+weapons,LysanderMin,0x15B,byte,1,,0x000000014095EF90
+weapons,LysanderMax,0x16C,byte,1,,0x000000014095EF90
+weapons,LysanderMagicMin,0x17D,byte,1,,0x000000014095EF90
+weapons,LysanderMagicMax,0x18E,byte,1,,0x000000014095EF90
+weapons,LysanderMagicLvl,0x19F,byte,1,,0x000000014095EF90
+weapons,DrognanMin,0x15C,byte,1,,0x000000014095EF90
+weapons,DrognanMax,0x16D,byte,1,,0x000000014095EF90
+weapons,DrognanMagicMin,0x17E,byte,1,,0x000000014095EF90
+weapons,DrognanMagicMax,0x18F,byte,1,,0x000000014095EF90
+weapons,DrognanMagicLvl,0x1A0,byte,1,,0x000000014095EF90
+weapons,HratliMin,0x15D,byte,1,,0x000000014095EF90
+weapons,HratliMax,0x16E,byte,1,,0x000000014095EF90
+weapons,HratliMagicMin,0x17F,byte,1,,0x000000014095EF90
+weapons,HratliMagicMax,0x190,byte,1,,0x000000014095EF90
+weapons,HratliMagicLvl,0x1A1,byte,1,,0x000000014095EF90
+weapons,AlkorMin,0x15E,byte,1,,0x000000014095EF90
+weapons,AlkorMax,0x16F,byte,1,,0x000000014095EF90
+weapons,AlkorMagicMin,0x180,byte,1,,0x000000014095EF90
+weapons,AlkorMagicMax,0x191,byte,1,,0x000000014095EF90
+weapons,AlkorMagicLvl,0x1A2,byte,1,,0x000000014095EF90
+weapons,OrmusMin,0x15F,byte,1,,0x000000014095EF90
+weapons,OrmusMax,0x170,byte,1,,0x000000014095EF90
+weapons,OrmusMagicMin,0x181,byte,1,,0x000000014095EF90
+weapons,OrmusMagicMax,0x192,byte,1,,0x000000014095EF90
+weapons,OrmusMagicLvl,0x1A3,byte,1,,0x000000014095EF90
+weapons,ElzixMin,0x160,byte,1,,0x000000014095EF90
+weapons,ElzixMax,0x171,byte,1,,0x000000014095EF90
+weapons,ElzixMagicMin,0x182,byte,1,,0x000000014095EF90
+weapons,ElzixMagicMax,0x193,byte,1,,0x000000014095EF90
+weapons,ElzixMagicLvl,0x1A4,byte,1,,0x000000014095EF90
+weapons,AshearaMin,0x161,byte,1,,0x000000014095EF90
+weapons,AshearaMax,0x172,byte,1,,0x000000014095EF90
+weapons,AshearaMagicMin,0x183,byte,1,,0x000000014095EF90
+weapons,AshearaMagicMax,0x194,byte,1,,0x000000014095EF90
+weapons,AshearaMagicLvl,0x1A5,byte,1,,0x000000014095EF90
+weapons,CainMin,0x162,byte,1,,0x000000014095EF90
+weapons,CainMax,0x173,byte,1,,0x000000014095EF90
+weapons,CainMagicMin,0x184,byte,1,,0x000000014095EF90
+weapons,CainMagicMax,0x195,byte,1,,0x000000014095EF90
+weapons,CainMagicLvl,0x1A6,byte,1,,0x000000014095EF90
+weapons,HalbuMin,0x163,byte,1,,0x000000014095EF90
+weapons,HalbuMax,0x174,byte,1,,0x000000014095EF90
+weapons,HalbuMagicMin,0x185,byte,1,,0x000000014095EF90
+weapons,HalbuMagicMax,0x196,byte,1,,0x000000014095EF90
+weapons,HalbuMagicLvl,0x1A7,byte,1,,0x000000014095EF90
+weapons,JamellaMin,0x164,byte,1,,0x000000014095EF90
+weapons,JamellaMax,0x175,byte,1,,0x000000014095EF90
+weapons,JamellaMagicMin,0x186,byte,1,,0x000000014095EF90
+weapons,JamellaMagicMax,0x197,byte,1,,0x000000014095EF90
+weapons,JamellaMagicLvl,0x1A8,byte,1,,0x000000014095EF90
+weapons,MalahMin,0x165,byte,1,,0x000000014095EF90
+weapons,MalahMax,0x176,byte,1,,0x000000014095EF90
+weapons,MalahMagicMin,0x187,byte,1,,0x000000014095EF90
+weapons,MalahMagicMax,0x198,byte,1,,0x000000014095EF90
+weapons,MalahMagicLvl,0x1A9,byte,1,,0x000000014095EF90
+weapons,LarzukMin,0x166,byte,1,,0x000000014095EF90
+weapons,LarzukMax,0x177,byte,1,,0x000000014095EF90
+weapons,LarzukMagicMin,0x188,byte,1,,0x000000014095EF90
+weapons,LarzukMagicMax,0x199,byte,1,,0x000000014095EF90
+weapons,LarzukMagicLvl,0x1AA,byte,1,,0x000000014095EF90
+weapons,AnyaMin,0x167,byte,1,,0x000000014095EF90
+weapons,AnyaMax,0x178,byte,1,,0x000000014095EF90
+weapons,AnyaMagicMin,0x189,byte,1,,0x000000014095EF90
+weapons,AnyaMagicMax,0x19A,byte,1,,0x000000014095EF90
+weapons,AnyaMagicLvl,0x1AB,byte,1,,0x000000014095EF90
+weapons,Transmogrify,0x149,char,1,,0x000000014095EF90
+weapons,TMogType,0xD0,item code,4,,0x000000014095EF90
+weapons,TMogMin,0x14A,char,1,,0x000000014095EF90
+weapons,TMogMax,0x14B,char,1,,0x000000014095EF90
+weapons,Transform,0x151,byte,1,,0x000000014095EF90
+weapons,InvTrans,0x152,byte,1,,0x000000014095EF90
+weapons,PermStoreItem,0x1B4,byte,1,,0x000000014095EF90
+weapons,multibuy,0x1B5,byte,1,,0x000000014095EF90
+weapons,NightmareUpgrade,0x1AC,item code,4,,0x000000014095EF90
+weapons,HellUpgrade,0x1B0,item code,4,,0x000000014095EF90
+weapons,Nameable,0x155,byte,1,,0x000000014095EF90
+weapons,EventItem,0x156,byte,1,,0x000000014095EF90
+weapons,diablocloneweight,0x1B8,int,4,,0x000000014095EF90
+weapons,UICatOverride,0x1BC,code to byte,1,,0x000000014095EF90
+weapons,AdvancedStashStackable,0x1BD,byte,1,,0x000000014095EF90
+weapons,UsageConditionCalc,0x108,formula,4,,0x000000014095EF90
+MagicSuffix,name,0x0,text,32,,0x00000001409624A0
+MagicSuffix,spawnable,0x54,byte,1,,0x00000001409624A0
+MagicSuffix,level,0x58,int,4,,0x00000001409624A0
+MagicSuffix,group,0x5C,int,4,,0x00000001409624A0
+MagicSuffix,version,0x22,short,2,,0x00000001409624A0
+MagicSuffix,multiply,0x84,int,4,,0x00000001409624A0
+MagicSuffix,add,0x88,int,4,,0x00000001409624A0
+MagicSuffix,rare,0x64,byte,1,,0x00000001409624A0
+MagicSuffix,maxlevel,0x60,int,4,,0x00000001409624A0
+MagicSuffix,levelreq,0x65,byte,1,,0x00000001409624A0
+MagicSuffix,classspecific,0x66,code to byte,1,,0x00000001409624A0
+MagicSuffix,class,0x67,code to byte,1,,0x00000001409624A0
+MagicSuffix,classlevelreq,0x68,byte,1,,0x00000001409624A0
+MagicSuffix,itype1,0x6A,code to short,2,,0x00000001409624A0
+MagicSuffix,itype2,0x6C,code to short,2,,0x00000001409624A0
+MagicSuffix,itype3,0x6E,code to short,2,,0x00000001409624A0
+MagicSuffix,itype4,0x70,code to short,2,,0x00000001409624A0
+MagicSuffix,itype5,0x72,code to short,2,,0x00000001409624A0
+MagicSuffix,itype6,0x74,code to short,2,,0x00000001409624A0
+MagicSuffix,itype7,0x76,code to short,2,,0x00000001409624A0
+MagicSuffix,etype1,0x78,code to short,2,,0x00000001409624A0
+MagicSuffix,etype2,0x7A,code to short,2,,0x00000001409624A0
+MagicSuffix,etype3,0x7C,code to short,2,,0x00000001409624A0
+MagicSuffix,etype4,0x7E,code to short,2,,0x00000001409624A0
+MagicSuffix,etype5,0x80,code to short,2,,0x00000001409624A0
+MagicSuffix,transformcolor,0x56,code to byte,1,,0x00000001409624A0
+MagicSuffix,frequency,0x82,byte,1,,0x00000001409624A0
+MagicSuffix,mod1code,0x24,formula,4,,0x00000001409624A0
+MagicSuffix,mod1param,0x28,formula,4,,0x00000001409624A0
+MagicSuffix,mod1min,0x2C,int,4,,0x00000001409624A0
+MagicSuffix,mod1max,0x30,int,4,,0x00000001409624A0
+MagicSuffix,mod2code,0x34,formula,4,,0x00000001409624A0
+MagicSuffix,mod2param,0x38,formula,4,,0x00000001409624A0
+MagicSuffix,mod2min,0x3C,int,4,,0x00000001409624A0
+MagicSuffix,mod2max,0x40,int,4,,0x00000001409624A0
+MagicSuffix,mod3code,0x44,formula,4,,0x00000001409624A0
+MagicSuffix,mod3param,0x48,formula,4,,0x00000001409624A0
+MagicSuffix,mod3min,0x4C,int,4,,0x00000001409624A0
+MagicSuffix,mod3max,0x50,int,4,,0x00000001409624A0
+RareSuffix,name,0x26,text,32,,0x0000000140963240
+RareSuffix,version,0xE,short,2,,0x0000000140963240
+RareSuffix,itype1,0x10,code to short,2,,0x0000000140963240
+RareSuffix,itype2,0x12,code to short,2,,0x0000000140963240
+RareSuffix,itype3,0x14,code to short,2,,0x0000000140963240
+RareSuffix,itype4,0x16,code to short,2,,0x0000000140963240
+RareSuffix,itype5,0x18,code to short,2,,0x0000000140963240
+RareSuffix,itype6,0x1A,code to short,2,,0x0000000140963240
+RareSuffix,itype7,0x1C,code to short,2,,0x0000000140963240
+RareSuffix,etype1,0x1E,code to short,2,,0x0000000140963240
+RareSuffix,etype2,0x20,code to short,2,,0x0000000140963240
+RareSuffix,etype3,0x22,code to short,2,,0x0000000140963240
+RareSuffix,etype4,0x24,code to short,2,,0x0000000140963240
+UniqueItems,index,0x2,text,32,,0x00000001409638A0
+UniqueItems,version,0x24,short,2,,0x00000001409638A0
+UniqueItems,disabled,0x2C,bit,,2,0x00000001409638A0
+UniqueItems,spawnable,0x2C,bit,,0,0x00000001409638A0
+UniqueItems,disableChronicle,0x2C,bit,,3,0x00000001409638A0
+UniqueItems,DropConditionCalc,0x90,formula,4,,0x00000001409638A0
+UniqueItems,firstLadderSeason,0x8C,short,2,,0x00000001409638A0
+UniqueItems,lastLadderSeason,0x8E,short,2,,0x00000001409638A0
+UniqueItems,code,0x28,item code,4,,0x00000001409638A0
+UniqueItems,rarity,0x34,short,2,,0x00000001409638A0
+UniqueItems,lvl,0x38,short,2,,0x00000001409638A0
+UniqueItems,lvl req,0x3A,short,2,,0x00000001409638A0
+UniqueItems,nolimit,0x2C,bit,,1,0x00000001409638A0
+UniqueItems,carry1,0x30,int,4,,0x00000001409638A0
+UniqueItems,chrtransform,0x3C,code to byte,1,,0x00000001409638A0
+UniqueItems,invtransform,0x3D,code to byte,1,,0x00000001409638A0
+UniqueItems,flippyfile,0x3E,text,32,,0x00000001409638A0
+UniqueItems,invfile,0x5E,text,32,,0x00000001409638A0
+UniqueItems,cost mult,0x80,int,4,,0x00000001409638A0
+UniqueItems,cost add,0x84,int,4,,0x00000001409638A0
+UniqueItems,dropsound,0x88,name to short,2,,0x00000001409638A0
+UniqueItems,dropsfxframe,0x94,byte,1,,0x00000001409638A0
+UniqueItems,usesound,0x8A,name to short,2,,0x00000001409638A0
+UniqueItems,prop1,0x98,formula,4,,0x00000001409638A0
+UniqueItems,par1,0x9C,formula,4,,0x00000001409638A0
+UniqueItems,min1,0xA0,int,4,,0x00000001409638A0
+UniqueItems,max1,0xA4,int,4,,0x00000001409638A0
+UniqueItems,prop2,0xA8,formula,4,,0x00000001409638A0
+UniqueItems,par2,0xAC,formula,4,,0x00000001409638A0
+UniqueItems,min2,0xB0,int,4,,0x00000001409638A0
+UniqueItems,max2,0xB4,int,4,,0x00000001409638A0
+UniqueItems,prop3,0xB8,formula,4,,0x00000001409638A0
+UniqueItems,par3,0xBC,formula,4,,0x00000001409638A0
+UniqueItems,min3,0xC0,int,4,,0x00000001409638A0
+UniqueItems,max3,0xC4,int,4,,0x00000001409638A0
+UniqueItems,prop4,0xC8,formula,4,,0x00000001409638A0
+UniqueItems,par4,0xCC,formula,4,,0x00000001409638A0
+UniqueItems,min4,0xD0,int,4,,0x00000001409638A0
+UniqueItems,max4,0xD4,int,4,,0x00000001409638A0
+UniqueItems,prop5,0xD8,formula,4,,0x00000001409638A0
+UniqueItems,par5,0xDC,formula,4,,0x00000001409638A0
+UniqueItems,min5,0xE0,int,4,,0x00000001409638A0
+UniqueItems,max5,0xE4,int,4,,0x00000001409638A0
+UniqueItems,prop6,0xE8,formula,4,,0x00000001409638A0
+UniqueItems,par6,0xEC,formula,4,,0x00000001409638A0
+UniqueItems,min6,0xF0,int,4,,0x00000001409638A0
+UniqueItems,max6,0xF4,int,4,,0x00000001409638A0
+UniqueItems,prop7,0xF8,formula,4,,0x00000001409638A0
+UniqueItems,par7,0xFC,formula,4,,0x00000001409638A0
+UniqueItems,min7,0x100,int,4,,0x00000001409638A0
+UniqueItems,max7,0x104,int,4,,0x00000001409638A0
+UniqueItems,prop8,0x108,formula,4,,0x00000001409638A0
+UniqueItems,par8,0x10C,formula,4,,0x00000001409638A0
+UniqueItems,min8,0x110,int,4,,0x00000001409638A0
+UniqueItems,max8,0x114,int,4,,0x00000001409638A0
+UniqueItems,prop9,0x118,formula,4,,0x00000001409638A0
+UniqueItems,par9,0x11C,formula,4,,0x00000001409638A0
+UniqueItems,min9,0x120,int,4,,0x00000001409638A0
+UniqueItems,max9,0x124,int,4,,0x00000001409638A0
+UniqueItems,prop10,0x128,formula,4,,0x00000001409638A0
+UniqueItems,par10,0x12C,formula,4,,0x00000001409638A0
+UniqueItems,min10,0x130,int,4,,0x00000001409638A0
+UniqueItems,max10,0x134,int,4,,0x00000001409638A0
+UniqueItems,prop11,0x138,formula,4,,0x00000001409638A0
+UniqueItems,par11,0x13C,formula,4,,0x00000001409638A0
+UniqueItems,min11,0x140,int,4,,0x00000001409638A0
+UniqueItems,max11,0x144,int,4,,0x00000001409638A0
+UniqueItems,prop12,0x148,formula,4,,0x00000001409638A0
+UniqueItems,par12,0x14C,formula,4,,0x00000001409638A0
+UniqueItems,min12,0x150,int,4,,0x00000001409638A0
+UniqueItems,max12,0x154,int,4,,0x00000001409638A0
+UniqueItems,diablocloneweight,0x158,int,4,,0x00000001409638A0
+Sets,index,0x0,"name, a new row",2,,0x0000000140964C80
+Sets,name,0x2,"text id, short",2,,0x0000000140964C80
+Sets,version,0x4,short,2,,0x0000000140964C80
+Sets,pcode2a,0x14,formula,4,,0x0000000140964C80
+Sets,pparam2a,0x18,formula,4,,0x0000000140964C80
+Sets,pmin2a,0x1C,int,4,,0x0000000140964C80
+Sets,pmax2a,0x20,int,4,,0x0000000140964C80
+Sets,pcode2b,0x24,formula,4,,0x0000000140964C80
+Sets,pparam2b,0x28,formula,4,,0x0000000140964C80
+Sets,pmin2b,0x2C,int,4,,0x0000000140964C80
+Sets,pmax2b,0x30,int,4,,0x0000000140964C80
+Sets,pcode3a,0x34,formula,4,,0x0000000140964C80
+Sets,pparam3a,0x38,formula,4,,0x0000000140964C80
+Sets,pmin3a,0x3C,int,4,,0x0000000140964C80
+Sets,pmax3a,0x40,int,4,,0x0000000140964C80
+Sets,pcode3b,0x44,formula,4,,0x0000000140964C80
+Sets,pparam3b,0x48,formula,4,,0x0000000140964C80
+Sets,pmin3b,0x4C,int,4,,0x0000000140964C80
+Sets,pmax3b,0x50,int,4,,0x0000000140964C80
+Sets,pcode4a,0x54,formula,4,,0x0000000140964C80
+Sets,pparam4a,0x58,formula,4,,0x0000000140964C80
+Sets,pmin4a,0x5C,int,4,,0x0000000140964C80
+Sets,pmax4a,0x60,int,4,,0x0000000140964C80
+Sets,pcode4b,0x64,formula,4,,0x0000000140964C80
+Sets,pparam4b,0x68,formula,4,,0x0000000140964C80
+Sets,pmin4b,0x6C,int,4,,0x0000000140964C80
+Sets,pmax4b,0x70,int,4,,0x0000000140964C80
+Sets,pcode5a,0x74,formula,4,,0x0000000140964C80
+Sets,pparam5a,0x78,formula,4,,0x0000000140964C80
+Sets,pmin5a,0x7C,int,4,,0x0000000140964C80
+Sets,pmax5a,0x80,int,4,,0x0000000140964C80
+Sets,pcode5b,0x84,formula,4,,0x0000000140964C80
+Sets,pparam5b,0x88,formula,4,,0x0000000140964C80
+Sets,pmin5b,0x8C,int,4,,0x0000000140964C80
+Sets,pmax5b,0x90,int,4,,0x0000000140964C80
+Sets,fcode1,0x94,formula,4,,0x0000000140964C80
+Sets,fparam1,0x98,formula,4,,0x0000000140964C80
+Sets,fmin1,0x9C,int,4,,0x0000000140964C80
+Sets,fmax1,0xA0,int,4,,0x0000000140964C80
+Sets,fcode2,0xA4,formula,4,,0x0000000140964C80
+Sets,fparam2,0xA8,formula,4,,0x0000000140964C80
+Sets,fmin2,0xAC,int,4,,0x0000000140964C80
+Sets,fmax2,0xB0,int,4,,0x0000000140964C80
+Sets,fcode3,0xB4,formula,4,,0x0000000140964C80
+Sets,fparam3,0xB8,formula,4,,0x0000000140964C80
+Sets,fmin3,0xBC,int,4,,0x0000000140964C80
+Sets,fmax3,0xC0,int,4,,0x0000000140964C80
+Sets,fcode4,0xC4,formula,4,,0x0000000140964C80
+Sets,fparam4,0xC8,formula,4,,0x0000000140964C80
+Sets,fmin4,0xCC,int,4,,0x0000000140964C80
+Sets,fmax4,0xD0,int,4,,0x0000000140964C80
+Sets,fcode5,0xD4,formula,4,,0x0000000140964C80
+Sets,fparam5,0xD8,formula,4,,0x0000000140964C80
+Sets,fmin5,0xDC,int,4,,0x0000000140964C80
+Sets,fmax5,0xE0,int,4,,0x0000000140964C80
+Sets,fcode6,0xE4,formula,4,,0x0000000140964C80
+Sets,fparam6,0xE8,formula,4,,0x0000000140964C80
+Sets,fmin6,0xEC,int,4,,0x0000000140964C80
+Sets,fmax6,0xF0,int,4,,0x0000000140964C80
+Sets,fcode7,0xF4,formula,4,,0x0000000140964C80
+Sets,fparam7,0xF8,formula,4,,0x0000000140964C80
+Sets,fmin7,0xFC,int,4,,0x0000000140964C80
+Sets,fmax7,0x100,int,4,,0x0000000140964C80
+Sets,fcode8,0x104,formula,4,,0x0000000140964C80
+Sets,fparam8,0x108,formula,4,,0x0000000140964C80
+Sets,fmin8,0x10C,int,4,,0x0000000140964C80
+Sets,fmax8,0x110,int,4,,0x0000000140964C80
+Sets,uiclass,0x10,code to byte,1,,0x0000000140964C80
+SetItems,index,0x2,text,32,,0x0000000140964C80
+SetItems,item,0x28,item code,4,,0x0000000140964C80
+SetItems,set,0x30,name to short,2,,0x0000000140964C80
+SetItems,disabled,0x2C,bit,,2,0x0000000140964C80
+SetItems,spawnable,0x2C,bit,,0,0x0000000140964C80
+SetItems,disableChronicle,0x2C,bit,,3,0x0000000140964C80
+SetItems,firstLadderSeason,0x8A,short,2,,0x0000000140964C80
+SetItems,lastLadderSeason,0x8C,short,2,,0x0000000140964C80
+SetItems,DropConditionCalc,0x90,formula,4,,0x0000000140964C80
+SetItems,lvl,0x34,short,2,,0x0000000140964C80
+SetItems,lvl req,0x36,short,2,,0x0000000140964C80
+SetItems,rarity,0x38,int,4,,0x0000000140964C80
+SetItems,cost mult,0x3C,int,4,,0x0000000140964C80
+SetItems,cost add,0x40,int,4,,0x0000000140964C80
+SetItems,chrtransform,0x44,code to byte,1,,0x0000000140964C80
+SetItems,invtransform,0x45,code to byte,1,,0x0000000140964C80
+SetItems,flippyfile,0x46,text,32,,0x0000000140964C80
+SetItems,invfile,0x66,text,32,,0x0000000140964C80
+SetItems,dropsound,0x86,name to short,2,,0x0000000140964C80
+SetItems,dropsfxframe,0x94,byte,1,,0x0000000140964C80
+SetItems,usesound,0x88,name to short,2,,0x0000000140964C80
+SetItems,add func,0x95,byte,1,,0x0000000140964C80
+SetItems,prop1,0x98,formula,4,,0x0000000140964C80
+SetItems,par1,0x9C,formula,4,,0x0000000140964C80
+SetItems,min1,0xA0,int,4,,0x0000000140964C80
+SetItems,max1,0xA4,int,4,,0x0000000140964C80
+SetItems,prop2,0xA8,formula,4,,0x0000000140964C80
+SetItems,par2,0xAC,formula,4,,0x0000000140964C80
+SetItems,min2,0xB0,int,4,,0x0000000140964C80
+SetItems,max2,0xB4,int,4,,0x0000000140964C80
+SetItems,prop3,0xB8,formula,4,,0x0000000140964C80
+SetItems,par3,0xBC,formula,4,,0x0000000140964C80
+SetItems,min3,0xC0,int,4,,0x0000000140964C80
+SetItems,max3,0xC4,int,4,,0x0000000140964C80
+SetItems,prop4,0xC8,formula,4,,0x0000000140964C80
+SetItems,par4,0xCC,formula,4,,0x0000000140964C80
+SetItems,min4,0xD0,int,4,,0x0000000140964C80
+SetItems,max4,0xD4,int,4,,0x0000000140964C80
+SetItems,prop5,0xD8,formula,4,,0x0000000140964C80
+SetItems,par5,0xDC,formula,4,,0x0000000140964C80
+SetItems,min5,0xE0,int,4,,0x0000000140964C80
+SetItems,max5,0xE4,int,4,,0x0000000140964C80
+SetItems,prop6,0xE8,formula,4,,0x0000000140964C80
+SetItems,par6,0xEC,formula,4,,0x0000000140964C80
+SetItems,min6,0xF0,int,4,,0x0000000140964C80
+SetItems,max6,0xF4,int,4,,0x0000000140964C80
+SetItems,prop7,0xF8,formula,4,,0x0000000140964C80
+SetItems,par7,0xFC,formula,4,,0x0000000140964C80
+SetItems,min7,0x100,int,4,,0x0000000140964C80
+SetItems,max7,0x104,int,4,,0x0000000140964C80
+SetItems,prop8,0x108,formula,4,,0x0000000140964C80
+SetItems,par8,0x10C,formula,4,,0x0000000140964C80
+SetItems,min8,0x110,int,4,,0x0000000140964C80
+SetItems,max8,0x114,int,4,,0x0000000140964C80
+SetItems,prop9,0x118,formula,4,,0x0000000140964C80
+SetItems,par9,0x11C,formula,4,,0x0000000140964C80
+SetItems,min9,0x120,int,4,,0x0000000140964C80
+SetItems,max9,0x124,int,4,,0x0000000140964C80
+SetItems,aprop1a,0x128,formula,4,,0x0000000140964C80
+SetItems,apar1a,0x12C,formula,4,,0x0000000140964C80
+SetItems,amin1a,0x130,int,4,,0x0000000140964C80
+SetItems,amax1a,0x134,int,4,,0x0000000140964C80
+SetItems,aprop1b,0x138,formula,4,,0x0000000140964C80
+SetItems,apar1b,0x13C,formula,4,,0x0000000140964C80
+SetItems,amin1b,0x140,int,4,,0x0000000140964C80
+SetItems,amax1b,0x144,int,4,,0x0000000140964C80
+SetItems,aprop2a,0x148,formula,4,,0x0000000140964C80
+SetItems,apar2a,0x14C,formula,4,,0x0000000140964C80
+SetItems,amin2a,0x150,int,4,,0x0000000140964C80
+SetItems,amax2a,0x154,int,4,,0x0000000140964C80
+SetItems,aprop2b,0x158,formula,4,,0x0000000140964C80
+SetItems,apar2b,0x15C,formula,4,,0x0000000140964C80
+SetItems,amin2b,0x160,int,4,,0x0000000140964C80
+SetItems,amax2b,0x164,int,4,,0x0000000140964C80
+SetItems,aprop3a,0x168,formula,4,,0x0000000140964C80
+SetItems,apar3a,0x16C,formula,4,,0x0000000140964C80
+SetItems,amin3a,0x170,int,4,,0x0000000140964C80
+SetItems,amax3a,0x174,int,4,,0x0000000140964C80
+SetItems,aprop3b,0x178,formula,4,,0x0000000140964C80
+SetItems,apar3b,0x17C,formula,4,,0x0000000140964C80
+SetItems,amin3b,0x180,int,4,,0x0000000140964C80
+SetItems,amax3b,0x184,int,4,,0x0000000140964C80
+SetItems,aprop4a,0x188,formula,4,,0x0000000140964C80
+SetItems,apar4a,0x18C,formula,4,,0x0000000140964C80
+SetItems,amin4a,0x190,int,4,,0x0000000140964C80
+SetItems,amax4a,0x194,int,4,,0x0000000140964C80
+SetItems,aprop4b,0x198,formula,4,,0x0000000140964C80
+SetItems,apar4b,0x19C,formula,4,,0x0000000140964C80
+SetItems,amin4b,0x1A0,int,4,,0x0000000140964C80
+SetItems,amax4b,0x1A4,int,4,,0x0000000140964C80
+SetItems,aprop5a,0x1A8,formula,4,,0x0000000140964C80
+SetItems,apar5a,0x1AC,formula,4,,0x0000000140964C80
+SetItems,amin5a,0x1B0,int,4,,0x0000000140964C80
+SetItems,amax5a,0x1B4,int,4,,0x0000000140964C80
+SetItems,aprop5b,0x1B8,formula,4,,0x0000000140964C80
+SetItems,apar5b,0x1BC,formula,4,,0x0000000140964C80
+SetItems,amin5b,0x1C0,int,4,,0x0000000140964C80
+SetItems,amax5b,0x1C4,int,4,,0x0000000140964C80
+SetItems,diablocloneweight,0x1C8,int,4,,0x0000000140964C80
+qualityitems,mod1code,0xC,formula,4,,0x00000001409679C0
+qualityitems,mod2code,0x1C,formula,4,,0x00000001409679C0
+qualityitems,mod1param,0x10,int,4,,0x00000001409679C0
+qualityitems,mod1min,0x14,int,4,,0x00000001409679C0
+qualityitems,mod1max,0x18,int,4,,0x00000001409679C0
+qualityitems,mod2param,0x20,int,4,,0x00000001409679C0
+qualityitems,mod2min,0x24,int,4,,0x00000001409679C0
+qualityitems,mod2max,0x28,int,4,,0x00000001409679C0
+qualityitems,armor,0x0,byte,1,,0x00000001409679C0
+qualityitems,weapon,0x1,byte,1,,0x00000001409679C0
+qualityitems,shield,0x2,byte,1,,0x00000001409679C0
+qualityitems,scepter,0x3,byte,1,,0x00000001409679C0
+qualityitems,wand,0x4,byte,1,,0x00000001409679C0
+qualityitems,staff,0x5,byte,1,,0x00000001409679C0
+qualityitems,bow,0x6,byte,1,,0x00000001409679C0
+qualityitems,boots,0x7,byte,1,,0x00000001409679C0
+qualityitems,gloves,0x8,byte,1,,0x00000001409679C0
+qualityitems,belt,0x9,byte,1,,0x00000001409679C0
+gems,name,0x0,text,32,,0x0000000140967F10
+gems,letter,0x20,text,6,,0x0000000140967F10
+gems,code,0x28,item code,4,,0x0000000140967F10
+gems,transform,0x2F,byte,1,,0x0000000140967F10
+gems,weaponmod1code,0x30,formula,4,,0x0000000140967F10
+gems,weaponmod1param,0x34,formula,4,,0x0000000140967F10
+gems,weaponmod1min,0x38,int,4,,0x0000000140967F10
+gems,weaponmod1max,0x3C,int,4,,0x0000000140967F10
+gems,weaponmod2code,0x40,formula,4,,0x0000000140967F10
+gems,weaponmod2param,0x44,formula,4,,0x0000000140967F10
+gems,weaponmod2min,0x48,int,4,,0x0000000140967F10
+gems,weaponmod2max,0x4C,int,4,,0x0000000140967F10
+gems,weaponmod3code,0x50,formula,4,,0x0000000140967F10
+gems,weaponmod3param,0x54,formula,4,,0x0000000140967F10
+gems,weaponmod3min,0x58,int,4,,0x0000000140967F10
+gems,weaponmod3max,0x5C,int,4,,0x0000000140967F10
+gems,helmmod1code,0x60,formula,4,,0x0000000140967F10
+gems,helmmod1param,0x64,formula,4,,0x0000000140967F10
+gems,helmmod1min,0x68,int,4,,0x0000000140967F10
+gems,helmmod1max,0x6C,int,4,,0x0000000140967F10
+gems,helmmod2code,0x70,formula,4,,0x0000000140967F10
+gems,helmmod2param,0x74,formula,4,,0x0000000140967F10
+gems,helmmod2min,0x78,int,4,,0x0000000140967F10
+gems,helmmod2max,0x7C,int,4,,0x0000000140967F10
+gems,helmmod3code,0x80,formula,4,,0x0000000140967F10
+gems,helmmod3param,0x84,formula,4,,0x0000000140967F10
+gems,helmmod3min,0x88,int,4,,0x0000000140967F10
+gems,helmmod3max,0x8C,int,4,,0x0000000140967F10
+gems,shieldmod1code,0x90,formula,4,,0x0000000140967F10
+gems,shieldmod1param,0x94,formula,4,,0x0000000140967F10
+gems,shieldmod1min,0x98,int,4,,0x0000000140967F10
+gems,shieldmod1max,0x9C,int,4,,0x0000000140967F10
+gems,shieldmod2code,0xA0,formula,4,,0x0000000140967F10
+gems,shieldmod2param,0xA4,formula,4,,0x0000000140967F10
+gems,shieldmod2min,0xA8,int,4,,0x0000000140967F10
+gems,shieldmod2max,0xAC,int,4,,0x0000000140967F10
+gems,shieldmod3code,0xB0,formula,4,,0x0000000140967F10
+gems,shieldmod3param,0xB4,formula,4,,0x0000000140967F10
+gems,shieldmod3min,0xB8,int,4,,0x0000000140967F10
+gems,shieldmod3max,0xBC,int,4,,0x0000000140967F10
+books,name,0x0,"text id, short",2,,0x0000000140968B80
+books,scrollspellcode,0x18,item code,4,,0x0000000140968B80
+books,bookspellcode,0x1C,item code,4,,0x0000000140968B80
+books,pSpell,0x4,int,4,,0x0000000140968B80
+books,scrollskill,0x8,name to int,4,,0x0000000140968B80
+books,bookskill,0xC,name to int,4,,0x0000000140968B80
+books,spellicon,0x2,byte,1,,0x0000000140968B80
+books,basecost,0x10,int,4,,0x0000000140968B80
+books,costpercharge,0x14,int,4,,0x0000000140968B80
+itemratio,Version,0x40,short,2,,0x0000000140969060
+itemratio,Uber,0x42,byte,1,,0x0000000140969060
+itemratio,Class Specific,0x43,byte,1,,0x0000000140969060
+itemratio,Unique,0x0,int,4,,0x0000000140969060
+itemratio,UniqueDivisor,0x4,int,4,,0x0000000140969060
+itemratio,UniqueMin,0x8,int,4,,0x0000000140969060
+itemratio,Rare,0xC,int,4,,0x0000000140969060
+itemratio,RareDivisor,0x10,int,4,,0x0000000140969060
+itemratio,RareMin,0x14,int,4,,0x0000000140969060
+itemratio,Set,0x18,int,4,,0x0000000140969060
+itemratio,SetDivisor,0x1C,int,4,,0x0000000140969060
+itemratio,SetMin,0x20,int,4,,0x0000000140969060
+itemratio,Magic,0x24,int,4,,0x0000000140969060
+itemratio,MagicDivisor,0x28,int,4,,0x0000000140969060
+itemratio,MagicMin,0x2C,int,4,,0x0000000140969060
+itemratio,HiQuality,0x30,int,4,,0x0000000140969060
+itemratio,HiQualityDivisor,0x34,int,4,,0x0000000140969060
+itemratio,Normal,0x38,int,4,,0x0000000140969060
+itemratio,NormalDivisor,0x3C,int,4,,0x0000000140969060
+ItemStatCost,stat,0x0,"name, a new row",2,,0x00000001409695E0
+ItemStatCost,send bits,0x8,byte,1,,0x00000001409695E0
+ItemStatCost,send param bits,0x9,byte,1,,0x00000001409695E0
+ItemStatCost,multiply,0xC,int,4,,0x00000001409695E0
+ItemStatCost,add,0x10,int,4,,0x00000001409695E0
+ItemStatCost,valshift,0x14,byte,1,,0x00000001409695E0
+ItemStatCost,minaccr,0x28,int,4,,0x00000001409695E0
+ItemStatCost,save bits,0x15,byte,1,,0x00000001409695E0
+ItemStatCost,save add,0x18,int,4,,0x00000001409695E0
+ItemStatCost,save param bits,0x20,int,4,,0x00000001409695E0
+ItemStatCost,1.09-save bits,0x16,byte,1,,0x00000001409695E0
+ItemStatCost,1.09-save add,0x1C,int,4,,0x00000001409695E0
+ItemStatCost,encode,0x2C,byte,1,,0x00000001409695E0
+ItemStatCost,send other,0x4,bit,,0,0x00000001409695E0
+ItemStatCost,signed,0x4,bit,,1,0x00000001409695E0
+ItemStatCost,updateanimrate,0x4,bit,,8,0x00000001409695E0
+ItemStatCost,fmin,0x4,bit,,9,0x00000001409695E0
+ItemStatCost,damagerelated,0x4,bit,,2,0x00000001409695E0
+ItemStatCost,direct,0x4,bit,,3,0x00000001409695E0
+ItemStatCost,fcallback,0x4,bit,,10,0x00000001409695E0
+ItemStatCost,saved,0x4,bit,,11,0x00000001409695E0
+ItemStatCost,csvsigned,0x4,bit,,12,0x00000001409695E0
+ItemStatCost,csvbits,0xA,byte,1,,0x00000001409695E0
+ItemStatCost,csvparam,0xB,byte,1,,0x00000001409695E0
+ItemStatCost,maxstat,0x2E,name to short,2,,0x00000001409695E0
+ItemStatCost,itemevent1,0x44,name to short,2,,0x00000001409695E0
+ItemStatCost,itemeventfunc1,0x48,short,2,,0x00000001409695E0
+ItemStatCost,itemevent2,0x46,name to short,2,,0x00000001409695E0
+ItemStatCost,itemeventfunc2,0x4A,short,2,,0x00000001409695E0
+ItemStatCost,descpriority,0x30,short,2,,0x00000001409695E0
+ItemStatCost,descfunc,0x32,byte,1,,0x00000001409695E0
+ItemStatCost,descval,0x33,byte,1,,0x00000001409695E0
+ItemStatCost,descstrpos,0x34,"text id, short",2,,0x00000001409695E0
+ItemStatCost,descstrneg,0x36,"text id, short",2,,0x00000001409695E0
+ItemStatCost,descstr2,0x38,"text id, short",2,,0x00000001409695E0
+ItemStatCost,dgrp,0x3A,short,2,,0x00000001409695E0
+ItemStatCost,dgrpfunc,0x3C,byte,1,,0x00000001409695E0
+ItemStatCost,dgrpval,0x3D,byte,1,,0x00000001409695E0
+ItemStatCost,dgrpstrpos,0x3E,"text id, short",2,,0x00000001409695E0
+ItemStatCost,dgrpstrneg,0x40,"text id, short",2,,0x00000001409695E0
+ItemStatCost,dgrpstr2,0x42,"text id, short",2,,0x00000001409695E0
+ItemStatCost,keepzero,0x4C,byte,1,,0x00000001409695E0
+ItemStatCost,op,0x50,byte,1,,0x00000001409695E0
+ItemStatCost,op base,0x52,name to short,2,,0x00000001409695E0
+ItemStatCost,op param,0x51,byte,1,,0x00000001409695E0
+ItemStatCost,op stat1,0x54,name to short,2,,0x00000001409695E0
+ItemStatCost,op stat2,0x56,name to short,2,,0x00000001409695E0
+ItemStatCost,op stat3,0x58,name to short,2,,0x00000001409695E0
+ItemStatCost,stuff,0x13C,int,4,,0x00000001409695E0
+ItemStatCost,advdisplay,0x140,byte,1,,0x00000001409695E0
+Properties,code,0x0,"name, a new row",2,,0x000000014096AB60
+Properties,set1,0x2,byte,1,,0x000000014096AB60
+Properties,val1,0xA,short,2,,0x000000014096AB60
+Properties,func1,0x18,byte,1,,0x000000014096AB60
+Properties,stat1,0x20,name to short,2,,0x000000014096AB60
+Properties,set2,0x3,byte,1,,0x000000014096AB60
+Properties,val2,0xC,short,2,,0x000000014096AB60
+Properties,func2,0x19,byte,1,,0x000000014096AB60
+Properties,stat2,0x22,name to short,2,,0x000000014096AB60
+Properties,set3,0x4,byte,1,,0x000000014096AB60
+Properties,val3,0xE,short,2,,0x000000014096AB60
+Properties,func3,0x1A,byte,1,,0x000000014096AB60
+Properties,stat3,0x24,name to short,2,,0x000000014096AB60
+Properties,set4,0x5,byte,1,,0x000000014096AB60
+Properties,val4,0x10,short,2,,0x000000014096AB60
+Properties,func4,0x1B,byte,1,,0x000000014096AB60
+Properties,stat4,0x26,name to short,2,,0x000000014096AB60
+Properties,set5,0x6,byte,1,,0x000000014096AB60
+Properties,val5,0x12,short,2,,0x000000014096AB60
+Properties,func5,0x1C,byte,1,,0x000000014096AB60
+Properties,stat5,0x28,name to short,2,,0x000000014096AB60
+Properties,set6,0x7,byte,1,,0x000000014096AB60
+Properties,val6,0x14,short,2,,0x000000014096AB60
+Properties,func6,0x1D,byte,1,,0x000000014096AB60
+Properties,stat6,0x2A,name to short,2,,0x000000014096AB60
+Properties,set7,0x8,byte,1,,0x000000014096AB60
+Properties,val7,0x16,short,2,,0x000000014096AB60
+Properties,func7,0x1E,byte,1,,0x000000014096AB60
+Properties,stat7,0x2C,name to short,2,,0x000000014096AB60
+Properties,uiRangeType,0x2E,short,2,,0x000000014096AB60
+PropertyGroups,code,0x0,"code, a new row",4,,0x000000014096AB60
+PropertyGroups,pickmode,0x4,byte,1,,0x000000014096AB60
+PropertyGroups,prop1,0x8,formula,4,,0x000000014096AB60
+PropertyGroups,parMin1,0xC,formula,4,,0x000000014096AB60
+PropertyGroups,parMax1,0x10,formula,4,,0x000000014096AB60
+PropertyGroups,modMin1,0x14,int,4,,0x000000014096AB60
+PropertyGroups,modMax1,0x18,int,4,,0x000000014096AB60
+PropertyGroups,chance1,0x1C,int,4,,0x000000014096AB60
+PropertyGroups,prop2,0x20,formula,4,,0x000000014096AB60
+PropertyGroups,parMin2,0x24,formula,4,,0x000000014096AB60
+PropertyGroups,parMax2,0x28,formula,4,,0x000000014096AB60
+PropertyGroups,modMin2,0x2C,int,4,,0x000000014096AB60
+PropertyGroups,modMax2,0x30,int,4,,0x000000014096AB60
+PropertyGroups,chance2,0x34,int,4,,0x000000014096AB60
+PropertyGroups,prop3,0x38,formula,4,,0x000000014096AB60
+PropertyGroups,parMin3,0x3C,formula,4,,0x000000014096AB60
+PropertyGroups,parMax3,0x40,formula,4,,0x000000014096AB60
+PropertyGroups,modMin3,0x44,int,4,,0x000000014096AB60
+PropertyGroups,modMax3,0x48,int,4,,0x000000014096AB60
+PropertyGroups,chance3,0x4C,int,4,,0x000000014096AB60
+PropertyGroups,prop4,0x50,formula,4,,0x000000014096AB60
+PropertyGroups,parMin4,0x54,formula,4,,0x000000014096AB60
+PropertyGroups,parMax4,0x58,formula,4,,0x000000014096AB60
+PropertyGroups,modMin4,0x5C,int,4,,0x000000014096AB60
+PropertyGroups,modMax4,0x60,int,4,,0x000000014096AB60
+PropertyGroups,chance4,0x64,int,4,,0x000000014096AB60
+PropertyGroups,prop5,0x68,formula,4,,0x000000014096AB60
+PropertyGroups,parMin5,0x6C,formula,4,,0x000000014096AB60
+PropertyGroups,parMax5,0x70,formula,4,,0x000000014096AB60
+PropertyGroups,modMin5,0x74,int,4,,0x000000014096AB60
+PropertyGroups,modMax5,0x78,int,4,,0x000000014096AB60
+PropertyGroups,chance5,0x7C,int,4,,0x000000014096AB60
+PropertyGroups,prop6,0x80,formula,4,,0x000000014096AB60
+PropertyGroups,parMin6,0x84,formula,4,,0x000000014096AB60
+PropertyGroups,parMax6,0x88,formula,4,,0x000000014096AB60
+PropertyGroups,modMin6,0x8C,int,4,,0x000000014096AB60
+PropertyGroups,modMax6,0x90,int,4,,0x000000014096AB60
+PropertyGroups,chance6,0x94,int,4,,0x000000014096AB60
+PropertyGroups,prop7,0x98,formula,4,,0x000000014096AB60
+PropertyGroups,parMin7,0x9C,formula,4,,0x000000014096AB60
+PropertyGroups,parMax7,0xA0,formula,4,,0x000000014096AB60
+PropertyGroups,modMin7,0xA4,int,4,,0x000000014096AB60
+PropertyGroups,modMax7,0xA8,int,4,,0x000000014096AB60
+PropertyGroups,chance7,0xAC,int,4,,0x000000014096AB60
+PropertyGroups,prop8,0xB0,formula,4,,0x000000014096AB60
+PropertyGroups,parMin8,0xB4,formula,4,,0x000000014096AB60
+PropertyGroups,parMax8,0xB8,formula,4,,0x000000014096AB60
+PropertyGroups,modMin8,0xBC,int,4,,0x000000014096AB60
+PropertyGroups,modMax8,0xC0,int,4,,0x000000014096AB60
+PropertyGroups,chance8,0xC4,int,4,,0x000000014096AB60
+gamble,code,0x0,item code,4,,0x000000014096C480
+ItemUICategories,Name,0x0,"name, a new row, also as text",2,,0x000000014096C840
+ItemUICategories,isEquipment,0x8,byte,1,,0x000000014096C840
+ItemUICategories,ParentCategory,0x9,code to byte,1,,0x000000014096C840
+ItemUICategories,QualityFilter,0xA,byte,1,,0x000000014096C840
+ItemUICategories,NumColumns,0xB,byte,1,,0x000000014096C840
+ItemTypes,code,0x0,"code, a new row",4,,0x000000014096CDA0
+ItemTypes,equiv1,0x4,code to short,2,,0x000000014096CDA0
+ItemTypes,equiv2,0x6,code to short,2,,0x000000014096CDA0
+ItemTypes,repair,0x8,byte,1,,0x000000014096CDA0
+ItemTypes,body,0x9,byte,1,,0x000000014096CDA0
+ItemTypes,bodyloc1,0xA,code to byte,1,,0x000000014096CDA0
+ItemTypes,bodyloc2,0xB,code to byte,1,,0x000000014096CDA0
+ItemTypes,shoots,0xC,code to short,2,,0x000000014096CDA0
+ItemTypes,quiver,0xE,code to short,2,,0x000000014096CDA0
+ItemTypes,throwable,0x10,byte,1,,0x000000014096CDA0
+ItemTypes,reload,0x11,byte,1,,0x000000014096CDA0
+ItemTypes,reequip,0x12,byte,1,,0x000000014096CDA0
+ItemTypes,autostack,0x13,byte,1,,0x000000014096CDA0
+ItemTypes,magic,0x14,byte,1,,0x000000014096CDA0
+ItemTypes,rare,0x15,byte,1,,0x000000014096CDA0
+ItemTypes,normal,0x16,byte,1,,0x000000014096CDA0
+ItemTypes,beltable,0x17,byte,1,,0x000000014096CDA0
+ItemTypes,MaxSockets1,0x18,byte,1,,0x000000014096CDA0
+ItemTypes,MaxSocketsLevelThreshold1,0x1B,byte,1,,0x000000014096CDA0
+ItemTypes,MaxSockets2,0x19,byte,1,,0x000000014096CDA0
+ItemTypes,MaxSocketsLevelThreshold2,0x1C,byte,1,,0x000000014096CDA0
+ItemTypes,MaxSockets3,0x1A,byte,1,,0x000000014096CDA0
+ItemTypes,treasureclass,0x1D,byte,1,,0x000000014096CDA0
+ItemTypes,rarity,0x1E,byte,1,,0x000000014096CDA0
+ItemTypes,staffmods,0x1F,code to byte,1,,0x000000014096CDA0
+ItemTypes,class,0x20,code to byte,1,,0x000000014096CDA0
+ItemTypes,storepage,0x21,code to byte,1,,0x000000014096CDA0
+ItemTypes,varinvgfx,0x22,byte,1,,0x000000014096CDA0
+ItemTypes,invgfx1,0x23,text,32,,0x000000014096CDA0
+ItemTypes,invgfx2,0x43,text,32,,0x000000014096CDA0
+ItemTypes,invgfx3,0x63,text,32,,0x000000014096CDA0
+ItemTypes,invgfx4,0x83,text,32,,0x000000014096CDA0
+ItemTypes,invgfx5,0xA3,text,32,,0x000000014096CDA0
+ItemTypes,invgfx6,0xC3,text,32,,0x000000014096CDA0
+ItemTypes,UICategory,0xE3,code to byte,1,,0x000000014096CDA0
+ItemTypes,RunewordCategory1,0xE4,code to byte,1,,0x000000014096CDA0
+ItemTypes,RunewordCategory2,0xE5,code to byte,1,,0x000000014096CDA0
+ItemTypes,Restricted,0xE6,byte,1,,0x000000014096CDA0
+runes,name,0x0,text,64,,0x000000014096DA40
+runes,complete,0x44,byte,1,,0x000000014096DA40
+runes,disallowCraftingInLadder,0xE4,bit,,1,0x000000014096DA40
+runes,disallowCraftingInNonLadder,0xE4,bit,,2,0x000000014096DA40
+runes,firstLadderSeason,0x40,short,2,,0x000000014096DA40
+runes,lastLadderSeason,0x42,short,2,,0x000000014096DA40
+runes,itype1,0x4A,code to short,2,,0x000000014096DA40
+runes,itype2,0x4C,code to short,2,,0x000000014096DA40
+runes,itype3,0x4E,code to short,2,,0x000000014096DA40
+runes,itype4,0x50,code to short,2,,0x000000014096DA40
+runes,itype5,0x52,code to short,2,,0x000000014096DA40
+runes,itype6,0x54,code to short,2,,0x000000014096DA40
+runes,etype1,0x56,code to short,2,,0x000000014096DA40
+runes,etype2,0x58,code to short,2,,0x000000014096DA40
+runes,etype3,0x5A,code to short,2,,0x000000014096DA40
+runes,rune1,0x5C,item code,4,,0x000000014096DA40
+runes,rune2,0x60,item code,4,,0x000000014096DA40
+runes,rune3,0x64,item code,4,,0x000000014096DA40
+runes,rune4,0x68,item code,4,,0x000000014096DA40
+runes,rune5,0x6C,item code,4,,0x000000014096DA40
+runes,rune6,0x70,item code,4,,0x000000014096DA40
+runes,t1code1,0x74,formula,4,,0x000000014096DA40
+runes,t1param1,0x78,formula,4,,0x000000014096DA40
+runes,t1min1,0x7C,int,4,,0x000000014096DA40
+runes,t1max1,0x80,int,4,,0x000000014096DA40
+runes,t1code2,0x84,formula,4,,0x000000014096DA40
+runes,t1param2,0x88,formula,4,,0x000000014096DA40
+runes,t1min2,0x8C,int,4,,0x000000014096DA40
+runes,t1max2,0x90,int,4,,0x000000014096DA40
+runes,t1code3,0x94,formula,4,,0x000000014096DA40
+runes,t1param3,0x98,formula,4,,0x000000014096DA40
+runes,t1min3,0x9C,int,4,,0x000000014096DA40
+runes,t1max3,0xA0,int,4,,0x000000014096DA40
+runes,t1code4,0xA4,formula,4,,0x000000014096DA40
+runes,t1param4,0xA8,formula,4,,0x000000014096DA40
+runes,t1min4,0xAC,int,4,,0x000000014096DA40
+runes,t1max4,0xB0,int,4,,0x000000014096DA40
+runes,t1code5,0xB4,formula,4,,0x000000014096DA40
+runes,t1param5,0xB8,formula,4,,0x000000014096DA40
+runes,t1min5,0xBC,int,4,,0x000000014096DA40
+runes,t1max5,0xC0,int,4,,0x000000014096DA40
+runes,t1code6,0xC4,formula,4,,0x000000014096DA40
+runes,t1param6,0xC8,formula,4,,0x000000014096DA40
+runes,t1min6,0xCC,int,4,,0x000000014096DA40
+runes,t1max6,0xD0,int,4,,0x000000014096DA40
+runes,t1code7,0xD4,formula,4,,0x000000014096DA40
+runes,t1param7,0xD8,formula,4,,0x000000014096DA40
+runes,t1min7,0xDC,int,4,,0x000000014096DA40
+runes,t1max7,0xE0,int,4,,0x000000014096DA40
+LevelGroups,LevelGroupId,0x0,"code, a new row",4,,0x00000001409AFE00
+LevelGroups,ParentLevelGroupId,0x4,name to int,4,,0x00000001409AFE00
+LevelGroups,CompleteThreshold,0x8,int,4,,0x00000001409AFE00
+LevelGroups,Effect,0xC,int,4,,0x00000001409AFE00
+LevelGroups,NameString,0x10,"text id, short",2,,0x00000001409AFE00
+Levels,Name,0x0,"name, a new row",2,,0x00000001409B01A0
+Levels,Id,0x4,byte,1,,0x00000001409B01A0
+Levels,Pal,0xC,byte,1,,0x00000001409B01A0
+Levels,Act,0xD,byte,1,,0x00000001409B01A0
+Levels,Teleport,0xE,byte,1,,0x00000001409B01A0
+Levels,Rain,0xF,byte,1,,0x00000001409B01A0
+Levels,Mud,0x10,byte,1,,0x00000001409B01A0
+Levels,NoPer,0x11,byte,1,,0x00000001409B01A0
+Levels,DrawEdges,0x12,byte,1,,0x00000001409B01A0
+Levels,WarpDist,0x14,int,4,,0x00000001409B01A0
+Levels,MonLvl,0x18,short,2,,0x00000001409B01A0
+Levels,MonLvl(N),0x1A,short,2,,0x00000001409B01A0
+Levels,MonLvl(H),0x1C,short,2,,0x00000001409B01A0
+Levels,MonLvlEx,0x1E,short,2,,0x00000001409B01A0
+Levels,MonLvlEx(N),0x20,short,2,,0x00000001409B01A0
+Levels,MonLvlEx(H),0x22,short,2,,0x00000001409B01A0
+Levels,MonDen,0x24,int,4,,0x00000001409B01A0
+Levels,MonDen(N),0x28,int,4,,0x00000001409B01A0
+Levels,MonDen(H),0x2C,int,4,,0x00000001409B01A0
+Levels,MonUMin,0x30,byte,1,,0x00000001409B01A0
+Levels,MonUMax,0x33,byte,1,,0x00000001409B01A0
+Levels,MonUMin(N),0x31,byte,1,,0x00000001409B01A0
+Levels,MonUMax(N),0x34,byte,1,,0x00000001409B01A0
+Levels,MonUMin(H),0x32,byte,1,,0x00000001409B01A0
+Levels,MonUMax(H),0x35,byte,1,,0x00000001409B01A0
+Levels,MonWndr,0x36,byte,1,,0x00000001409B01A0
+Levels,MonSpcWalk,0x37,byte,1,,0x00000001409B01A0
+Levels,ObjGrp0,0xED,byte,1,,0x00000001409B01A0
+Levels,ObjGrp1,0xEE,byte,1,,0x00000001409B01A0
+Levels,ObjGrp2,0xEF,byte,1,,0x00000001409B01A0
+Levels,ObjGrp3,0xF0,byte,1,,0x00000001409B01A0
+Levels,ObjGrp4,0xF1,byte,1,,0x00000001409B01A0
+Levels,ObjGrp5,0xF2,byte,1,,0x00000001409B01A0
+Levels,ObjGrp6,0xF3,byte,1,,0x00000001409B01A0
+Levels,ObjGrp7,0xF4,byte,1,,0x00000001409B01A0
+Levels,ObjPrb0,0xF5,byte,1,,0x00000001409B01A0
+Levels,ObjPrb1,0xF6,byte,1,,0x00000001409B01A0
+Levels,ObjPrb2,0xF7,byte,1,,0x00000001409B01A0
+Levels,ObjPrb3,0xF8,byte,1,,0x00000001409B01A0
+Levels,ObjPrb4,0xF9,byte,1,,0x00000001409B01A0
+Levels,ObjPrb5,0xFA,byte,1,,0x00000001409B01A0
+Levels,ObjPrb6,0xFB,byte,1,,0x00000001409B01A0
+Levels,ObjPrb7,0xFC,byte,1,,0x00000001409B01A0
+Levels,Quest,0x38,byte,1,,0x00000001409B01A0
+Levels,NumMon,0x3A,byte,1,,0x00000001409B01A0
+Levels,mon1,0x3E,name to short,2,,0x00000001409B01A0
+Levels,mon2,0x40,name to short,2,,0x00000001409B01A0
+Levels,mon3,0x42,name to short,2,,0x00000001409B01A0
+Levels,mon4,0x44,name to short,2,,0x00000001409B01A0
+Levels,mon5,0x46,name to short,2,,0x00000001409B01A0
+Levels,mon6,0x48,name to short,2,,0x00000001409B01A0
+Levels,mon7,0x4A,name to short,2,,0x00000001409B01A0
+Levels,mon8,0x4C,name to short,2,,0x00000001409B01A0
+Levels,mon9,0x4E,name to short,2,,0x00000001409B01A0
+Levels,mon10,0x50,name to short,2,,0x00000001409B01A0
+Levels,mon11,0x52,name to short,2,,0x00000001409B01A0
+Levels,mon12,0x54,name to short,2,,0x00000001409B01A0
+Levels,mon13,0x56,name to short,2,,0x00000001409B01A0
+Levels,mon14,0x58,name to short,2,,0x00000001409B01A0
+Levels,mon15,0x5A,name to short,2,,0x00000001409B01A0
+Levels,mon16,0x5C,name to short,2,,0x00000001409B01A0
+Levels,mon17,0x5E,name to short,2,,0x00000001409B01A0
+Levels,mon18,0x60,name to short,2,,0x00000001409B01A0
+Levels,mon19,0x62,name to short,2,,0x00000001409B01A0
+Levels,mon20,0x64,name to short,2,,0x00000001409B01A0
+Levels,mon21,0x66,name to short,2,,0x00000001409B01A0
+Levels,mon22,0x68,name to short,2,,0x00000001409B01A0
+Levels,mon23,0x6A,name to short,2,,0x00000001409B01A0
+Levels,mon24,0x6C,name to short,2,,0x00000001409B01A0
+Levels,mon25,0x6E,name to short,2,,0x00000001409B01A0
+Levels,rangedspawn,0x39,byte,1,,0x00000001409B01A0
+Levels,nmon1,0x70,name to short,2,,0x00000001409B01A0
+Levels,nmon2,0x72,name to short,2,,0x00000001409B01A0
+Levels,nmon3,0x74,name to short,2,,0x00000001409B01A0
+Levels,nmon4,0x76,name to short,2,,0x00000001409B01A0
+Levels,nmon5,0x78,name to short,2,,0x00000001409B01A0
+Levels,nmon6,0x7A,name to short,2,,0x00000001409B01A0
+Levels,nmon7,0x7C,name to short,2,,0x00000001409B01A0
+Levels,nmon8,0x7E,name to short,2,,0x00000001409B01A0
+Levels,nmon9,0x80,name to short,2,,0x00000001409B01A0
+Levels,nmon10,0x82,name to short,2,,0x00000001409B01A0
+Levels,nmon11,0x84,name to short,2,,0x00000001409B01A0
+Levels,nmon12,0x86,name to short,2,,0x00000001409B01A0
+Levels,nmon13,0x88,name to short,2,,0x00000001409B01A0
+Levels,nmon14,0x8A,name to short,2,,0x00000001409B01A0
+Levels,nmon15,0x8C,name to short,2,,0x00000001409B01A0
+Levels,nmon16,0x8E,name to short,2,,0x00000001409B01A0
+Levels,nmon17,0x90,name to short,2,,0x00000001409B01A0
+Levels,nmon18,0x92,name to short,2,,0x00000001409B01A0
+Levels,nmon19,0x94,name to short,2,,0x00000001409B01A0
+Levels,nmon20,0x96,name to short,2,,0x00000001409B01A0
+Levels,nmon21,0x98,name to short,2,,0x00000001409B01A0
+Levels,nmon22,0x9A,name to short,2,,0x00000001409B01A0
+Levels,nmon23,0x9C,name to short,2,,0x00000001409B01A0
+Levels,nmon24,0x9E,name to short,2,,0x00000001409B01A0
+Levels,nmon25,0xA0,name to short,2,,0x00000001409B01A0
+Levels,umon1,0xA2,name to short,2,,0x00000001409B01A0
+Levels,umon2,0xA4,name to short,2,,0x00000001409B01A0
+Levels,umon3,0xA6,name to short,2,,0x00000001409B01A0
+Levels,umon4,0xA8,name to short,2,,0x00000001409B01A0
+Levels,umon5,0xAA,name to short,2,,0x00000001409B01A0
+Levels,umon6,0xAC,name to short,2,,0x00000001409B01A0
+Levels,umon7,0xAE,name to short,2,,0x00000001409B01A0
+Levels,umon8,0xB0,name to short,2,,0x00000001409B01A0
+Levels,umon9,0xB2,name to short,2,,0x00000001409B01A0
+Levels,umon10,0xB4,name to short,2,,0x00000001409B01A0
+Levels,umon11,0xB6,name to short,2,,0x00000001409B01A0
+Levels,umon12,0xB8,name to short,2,,0x00000001409B01A0
+Levels,umon13,0xBA,name to short,2,,0x00000001409B01A0
+Levels,umon14,0xBC,name to short,2,,0x00000001409B01A0
+Levels,umon15,0xBE,name to short,2,,0x00000001409B01A0
+Levels,umon16,0xC0,name to short,2,,0x00000001409B01A0
+Levels,umon17,0xC2,name to short,2,,0x00000001409B01A0
+Levels,umon18,0xC4,name to short,2,,0x00000001409B01A0
+Levels,umon19,0xC6,name to short,2,,0x00000001409B01A0
+Levels,umon20,0xC8,name to short,2,,0x00000001409B01A0
+Levels,umon21,0xCA,name to short,2,,0x00000001409B01A0
+Levels,umon22,0xCC,name to short,2,,0x00000001409B01A0
+Levels,umon23,0xCE,name to short,2,,0x00000001409B01A0
+Levels,umon24,0xD0,name to short,2,,0x00000001409B01A0
+Levels,umon25,0xD2,name to short,2,,0x00000001409B01A0
+Levels,cmon1,0xD4,name to short,2,,0x00000001409B01A0
+Levels,cmon2,0xD6,name to short,2,,0x00000001409B01A0
+Levels,cmon3,0xD8,name to short,2,,0x00000001409B01A0
+Levels,cmon4,0xDA,name to short,2,,0x00000001409B01A0
+Levels,cpct1,0xDC,short,2,,0x00000001409B01A0
+Levels,cpct2,0xDE,short,2,,0x00000001409B01A0
+Levels,cpct3,0xE0,short,2,,0x00000001409B01A0
+Levels,cpct4,0xE2,short,2,,0x00000001409B01A0
+Levels,camt1,0xE4,short,2,,0x00000001409B01A0
+Levels,camt2,0xE6,short,2,,0x00000001409B01A0
+Levels,camt3,0xE8,short,2,,0x00000001409B01A0
+Levels,camt4,0xEA,short,2,,0x00000001409B01A0
+Levels,Themes,0x178,int,4,,0x00000001409B01A0
+Levels,FloorFilter,0x17C,int,4,,0x00000001409B01A0
+Levels,BlankScreen,0x180,int,4,,0x00000001409B01A0
+Levels,SoundEnv,0x188,byte,1,,0x00000001409B01A0
+Levels,Waypoint,0xEC,byte,1,,0x00000001409B01A0
+Levels,LevelName,0xFD,text,40,,0x00000001409B01A0
+Levels,LevelWarp,0x125,text,40,,0x00000001409B01A0
+Levels,LevelEntry,0x14D,text,40,,0x00000001409B01A0
+Levels,LevelGroup,0x8,name to int,4,,0x00000001409B01A0
+Levels,PreventTownPortal,0x184,int,4,,0x00000001409B01A0
+leveldefs,QuestFlag,0x0,int,4,,0x00000001409B2A20
+leveldefs,QuestFlagEx,0x4,int,4,,0x00000001409B2A20
+leveldefs,Layer,0x8,int,4,,0x00000001409B2A20
+leveldefs,SizeX,0xC,int,4,,0x00000001409B2A20
+leveldefs,SizeY,0x18,int,4,,0x00000001409B2A20
+leveldefs,SizeX(N),0x10,int,4,,0x00000001409B2A20
+leveldefs,SizeY(N),0x1C,int,4,,0x00000001409B2A20
+leveldefs,SizeX(H),0x14,int,4,,0x00000001409B2A20
+leveldefs,SizeY(H),0x20,int,4,,0x00000001409B2A20
+leveldefs,OffsetX,0x24,int,4,,0x00000001409B2A20
+leveldefs,OffsetY,0x28,int,4,,0x00000001409B2A20
+leveldefs,Depend,0x2C,int,4,,0x00000001409B2A20
+leveldefs,DrlgType,0x30,int,4,,0x00000001409B2A20
+leveldefs,LevelType,0x34,int,4,,0x00000001409B2A20
+leveldefs,SubType,0x38,int,4,,0x00000001409B2A20
+leveldefs,SubTheme,0x3C,int,4,,0x00000001409B2A20
+leveldefs,SubWaypoint,0x40,int,4,,0x00000001409B2A20
+leveldefs,SubShrine,0x44,int,4,,0x00000001409B2A20
+leveldefs,Vis0,0x48,int,4,,0x00000001409B2A20
+leveldefs,Vis1,0x4C,int,4,,0x00000001409B2A20
+leveldefs,Vis2,0x50,int,4,,0x00000001409B2A20
+leveldefs,Vis3,0x54,int,4,,0x00000001409B2A20
+leveldefs,Vis4,0x58,int,4,,0x00000001409B2A20
+leveldefs,Vis5,0x5C,int,4,,0x00000001409B2A20
+leveldefs,Vis6,0x60,int,4,,0x00000001409B2A20
+leveldefs,Vis7,0x64,int,4,,0x00000001409B2A20
+leveldefs,Warp0,0x68,int,4,,0x00000001409B2A20
+leveldefs,Warp1,0x6C,int,4,,0x00000001409B2A20
+leveldefs,Warp2,0x70,int,4,,0x00000001409B2A20
+leveldefs,Warp3,0x74,int,4,,0x00000001409B2A20
+leveldefs,Warp4,0x78,int,4,,0x00000001409B2A20
+leveldefs,Warp5,0x7C,int,4,,0x00000001409B2A20
+leveldefs,Warp6,0x80,int,4,,0x00000001409B2A20
+leveldefs,Warp7,0x84,int,4,,0x00000001409B2A20
+leveldefs,Intensity,0x88,byte,1,,0x00000001409B2A20
+leveldefs,Red,0x89,byte,1,,0x00000001409B2A20
+leveldefs,Green,0x8A,byte,1,,0x00000001409B2A20
+leveldefs,Blue,0x8B,byte,1,,0x00000001409B2A20
+leveldefs,Portal,0x8C,int,4,,0x00000001409B2A20
+leveldefs,Position,0x90,int,4,,0x00000001409B2A20
+leveldefs,SaveMonsters,0x94,int,4,,0x00000001409B2A20
+leveldefs,LOSDraw,0x98,int,4,,0x00000001409B2A20
+LvlTypes,File 1,0x0,text,60,,0x00000001409B3580
+LvlTypes,File 2,0x3C,text,60,,0x00000001409B3580
+LvlTypes,File 3,0x78,text,60,,0x00000001409B3580
+LvlTypes,File 4,0xB4,text,60,,0x00000001409B3580
+LvlTypes,File 5,0xF0,text,60,,0x00000001409B3580
+LvlTypes,File 6,0x12C,text,60,,0x00000001409B3580
+LvlTypes,File 7,0x168,text,60,,0x00000001409B3580
+LvlTypes,File 8,0x1A4,text,60,,0x00000001409B3580
+LvlTypes,File 9,0x1E0,text,60,,0x00000001409B3580
+LvlTypes,File 10,0x21C,text,60,,0x00000001409B3580
+LvlTypes,File 11,0x258,text,60,,0x00000001409B3580
+LvlTypes,File 12,0x294,text,60,,0x00000001409B3580
+LvlTypes,File 13,0x2D0,text,60,,0x00000001409B3580
+LvlTypes,File 14,0x30C,text,60,,0x00000001409B3580
+LvlTypes,File 15,0x348,text,60,,0x00000001409B3580
+LvlTypes,File 16,0x384,text,60,,0x00000001409B3580
+LvlTypes,File 17,0x3C0,text,60,,0x00000001409B3580
+LvlTypes,File 18,0x3FC,text,60,,0x00000001409B3580
+LvlTypes,File 19,0x438,text,60,,0x00000001409B3580
+LvlTypes,File 20,0x474,text,60,,0x00000001409B3580
+LvlTypes,File 21,0x4B0,text,60,,0x00000001409B3580
+LvlTypes,File 22,0x4EC,text,60,,0x00000001409B3580
+LvlTypes,File 23,0x528,text,60,,0x00000001409B3580
+LvlTypes,File 24,0x564,text,60,,0x00000001409B3580
+LvlTypes,File 25,0x5A0,text,60,,0x00000001409B3580
+LvlTypes,File 26,0x5DC,text,60,,0x00000001409B3580
+LvlTypes,File 27,0x618,text,60,,0x00000001409B3580
+LvlTypes,File 28,0x654,text,60,,0x00000001409B3580
+LvlTypes,File 29,0x690,text,60,,0x00000001409B3580
+LvlTypes,File 30,0x6CC,text,60,,0x00000001409B3580
+LvlTypes,File 31,0x708,text,60,,0x00000001409B3580
+LvlTypes,File 32,0x744,text,60,,0x00000001409B3580
+LvlTypes,Act,0x780,byte,1,,0x00000001409B3580
+LvlPrest,Def,0x0,int,4,,0x00000001409B3F10
+LvlPrest,LevelId,0x4,int,4,,0x00000001409B3F10
+LvlPrest,Populate,0x8,int,4,,0x00000001409B3F10
+LvlPrest,Logicals,0xC,int,4,,0x00000001409B3F10
+LvlPrest,Outdoors,0x10,int,4,,0x00000001409B3F10
+LvlPrest,Animate,0x14,int,4,,0x00000001409B3F10
+LvlPrest,KillEdge,0x18,int,4,,0x00000001409B3F10
+LvlPrest,FillBlanks,0x1C,int,4,,0x00000001409B3F10
+LvlPrest,SizeX,0x24,int,4,,0x00000001409B3F10
+LvlPrest,SizeY,0x28,int,4,,0x00000001409B3F10
+LvlPrest,AutoMap,0x2C,int,4,,0x00000001409B3F10
+LvlPrest,Scan,0x30,int,4,,0x00000001409B3F10
+LvlPrest,Pops,0x34,int,4,,0x00000001409B3F10
+LvlPrest,PopPad,0x38,int,4,,0x00000001409B3F10
+LvlPrest,Files,0x3C,int,4,,0x00000001409B3F10
+LvlPrest,File1,0x40,text,60,,0x00000001409B3F10
+LvlPrest,File2,0x7C,text,60,,0x00000001409B3F10
+LvlPrest,File3,0xB8,text,60,,0x00000001409B3F10
+LvlPrest,File4,0xF4,text,60,,0x00000001409B3F10
+LvlPrest,File5,0x130,text,60,,0x00000001409B3F10
+LvlPrest,File6,0x16C,text,60,,0x00000001409B3F10
+LvlPrest,Dt1Mask,0x1A8,int,4,,0x00000001409B3F10
+LvlWarp,Name,0x0,text,40,,0x00000001409B4810
+LvlWarp,Id,0x2C,int,4,,0x00000001409B4810
+LvlWarp,SelectX,0x30,int,4,,0x00000001409B4810
+LvlWarp,SelectY,0x34,int,4,,0x00000001409B4810
+LvlWarp,SelectDX,0x38,int,4,,0x00000001409B4810
+LvlWarp,SelectDY,0x3C,int,4,,0x00000001409B4810
+LvlWarp,ExitWalkX,0x40,int,4,,0x00000001409B4810
+LvlWarp,ExitWalkY,0x44,int,4,,0x00000001409B4810
+LvlWarp,OffsetX,0x48,int,4,,0x00000001409B4810
+LvlWarp,OffsetY,0x4C,int,4,,0x00000001409B4810
+LvlWarp,LitVersion,0x50,int,4,,0x00000001409B4810
+LvlWarp,Tiles,0x54,int,4,,0x00000001409B4810
+LvlWarp,NoInteract,0x58,int,4,,0x00000001409B4810
+LvlWarp,Direction,0x5C,text,2,,0x00000001409B4810
+LvlWarp,UniqueId,0x28,int,4,,0x00000001409B4810
+LvlMaze,Level,0x0,int,4,,0x00000001409B4CA0
+LvlMaze,Rooms,0x4,int,4,,0x00000001409B4CA0
+LvlMaze,Rooms(N),0x8,int,4,,0x00000001409B4CA0
+LvlMaze,Rooms(H),0xC,int,4,,0x00000001409B4CA0
+LvlMaze,SizeX,0x10,int,4,,0x00000001409B4CA0
+LvlMaze,SizeY,0x14,int,4,,0x00000001409B4CA0
+LvlMaze,Merge,0x18,int,4,,0x00000001409B4CA0
+LvlSub,Type,0x0,int,4,,0x00000001409B4F50
+LvlSub,File,0x4,text,60,,0x00000001409B4F50
+LvlSub,CheckAll,0x40,int,4,,0x00000001409B4F50
+LvlSub,BordType,0x44,int,4,,0x00000001409B4F50
+LvlSub,GridSize,0x4C,int,4,,0x00000001409B4F50
+LvlSub,Dt1Mask,0x48,int,4,,0x00000001409B4F50
+LvlSub,Prob0,0x11C,int,4,,0x00000001409B4F50
+LvlSub,Trials0,0x130,int,4,,0x00000001409B4F50
+LvlSub,Max0,0x144,int,4,,0x00000001409B4F50
+LvlSub,Prob1,0x120,int,4,,0x00000001409B4F50
+LvlSub,Trials1,0x134,int,4,,0x00000001409B4F50
+LvlSub,Max1,0x148,int,4,,0x00000001409B4F50
+LvlSub,Prob2,0x124,int,4,,0x00000001409B4F50
+LvlSub,Trials2,0x138,int,4,,0x00000001409B4F50
+LvlSub,Max2,0x14C,int,4,,0x00000001409B4F50
+LvlSub,Prob3,0x128,int,4,,0x00000001409B4F50
+LvlSub,Trials3,0x13C,int,4,,0x00000001409B4F50
+LvlSub,Max3,0x150,int,4,,0x00000001409B4F50
+LvlSub,Prob4,0x12C,int,4,,0x00000001409B4F50
+LvlSub,Trials4,0x140,int,4,,0x00000001409B4F50
+LvlSub,Max4,0x154,int,4,,0x00000001409B4F50
+AutoMap,LevelName,0x0,text,16,,0x00000001409B5CB0
+AutoMap,TileName,0x10,text,8,,0x00000001409B5CB0
+AutoMap,Style,0x18,byte,1,,0x00000001409B5CB0
+AutoMap,StartSequence,0x19,byte,1,,0x00000001409B5CB0
+AutoMap,EndSequence,0x1A,byte,1,,0x00000001409B5CB0
+AutoMap,Cel1,0x1C,int,4,,0x00000001409B5CB0
+AutoMap,Cel2,0x20,int,4,,0x00000001409B5CB0
+AutoMap,Cel3,0x24,int,4,,0x00000001409B5CB0
+AutoMap,Cel4,0x28,int,4,,0x00000001409B5CB0
+missiles,Missile,0x0,"name, a new row, also as text",2,,0x0000000140B02020
+missiles,LastCollide,0x24,bit,,0,0x0000000140B02020
+missiles,Explosion,0x24,bit,,1,0x0000000140B02020
+missiles,Pierce,0x24,bit,,2,0x0000000140B02020
+missiles,CanSlow,0x24,bit,,3,0x0000000140B02020
+missiles,CanDestroy,0x24,bit,,4,0x0000000140B02020
+missiles,NoMultiShot,0x24,bit,,12,0x0000000140B02020
+missiles,NoUniqueMod,0x24,bit,,13,0x0000000140B02020
+missiles,ClientSend,0x24,bit,,5,0x0000000140B02020
+missiles,GetHit,0x24,bit,,6,0x0000000140B02020
+missiles,SoftHit,0x24,bit,,7,0x0000000140B02020
+missiles,ApplyMastery,0x24,bit,,8,0x0000000140B02020
+missiles,ReturnFire,0x24,bit,,9,0x0000000140B02020
+missiles,Town,0x24,bit,,10,0x0000000140B02020
+missiles,SrcTown,0x24,bit,,11,0x0000000140B02020
+missiles,pCltDoFunc,0x28,short,2,,0x0000000140B02020
+missiles,pCltHitFunc,0x2A,short,2,,0x0000000140B02020
+missiles,pSrvDoFunc,0x2C,short,2,,0x0000000140B02020
+missiles,pSrvHitFunc,0x2E,short,2,,0x0000000140B02020
+missiles,pSrvDmgFunc,0x30,short,2,,0x0000000140B02020
+missiles,Param1,0x5C,int,4,,0x0000000140B02020
+missiles,Param2,0x60,int,4,,0x0000000140B02020
+missiles,Param3,0x64,int,4,,0x0000000140B02020
+missiles,Param4,0x68,int,4,,0x0000000140B02020
+missiles,Param5,0x6C,int,4,,0x0000000140B02020
+missiles,SrvCalc1,0xA4,formula,4,,0x0000000140B02020
+missiles,CltParam1,0x7C,int,4,,0x0000000140B02020
+missiles,CltParam2,0x80,int,4,,0x0000000140B02020
+missiles,CltParam3,0x84,int,4,,0x0000000140B02020
+missiles,CltParam4,0x88,int,4,,0x0000000140B02020
+missiles,CltParam5,0x8C,int,4,,0x0000000140B02020
+missiles,CltCalc1,0xA8,formula,4,,0x0000000140B02020
+missiles,sHitPar1,0x70,int,4,,0x0000000140B02020
+missiles,sHitPar2,0x74,int,4,,0x0000000140B02020
+missiles,sHitPar3,0x78,int,4,,0x0000000140B02020
+missiles,SHitCalc1,0xAC,formula,4,,0x0000000140B02020
+missiles,cHitPar1,0x90,int,4,,0x0000000140B02020
+missiles,cHitPar2,0x94,int,4,,0x0000000140B02020
+missiles,cHitPar3,0x98,int,4,,0x0000000140B02020
+missiles,CHitCalc1,0xB0,formula,4,,0x0000000140B02020
+missiles,dParam1,0x9C,int,4,,0x0000000140B02020
+missiles,dParam2,0xA0,int,4,,0x0000000140B02020
+missiles,DmgCalc1,0xB4,formula,4,,0x0000000140B02020
+missiles,TravelSound,0x32,name to short,2,,0x0000000140B02020
+missiles,HitSound,0x34,name to short,2,,0x0000000140B02020
+missiles,OnDiedSound,0x36,name to short,2,,0x0000000140B02020
+missiles,ProgSound,0x56,name to short,2,,0x0000000140B02020
+missiles,ProgOverlay,0x58,name to short,2,,0x0000000140B02020
+missiles,ExplosionMissile,0x38,name to short,2,,0x0000000140B02020
+missiles,SubMissile1,0x3A,name to short,2,,0x0000000140B02020
+missiles,SubMissile2,0x3C,name to short,2,,0x0000000140B02020
+missiles,SubMissile3,0x3E,name to short,2,,0x0000000140B02020
+missiles,HitSubMissile1,0x46,name to short,2,,0x0000000140B02020
+missiles,HitSubMissile2,0x48,name to short,2,,0x0000000140B02020
+missiles,HitSubMissile3,0x4A,name to short,2,,0x0000000140B02020
+missiles,HitSubMissile4,0x4C,name to short,2,,0x0000000140B02020
+missiles,CltSubMissile1,0x40,name to short,2,,0x0000000140B02020
+missiles,CltSubMissile2,0x42,name to short,2,,0x0000000140B02020
+missiles,CltSubMissile3,0x44,name to short,2,,0x0000000140B02020
+missiles,CltHitSubMissile1,0x4E,name to short,2,,0x0000000140B02020
+missiles,CltHitSubMissile2,0x50,name to short,2,,0x0000000140B02020
+missiles,CltHitSubMissile3,0x52,name to short,2,,0x0000000140B02020
+missiles,CltHitSubMissile4,0x54,name to short,2,,0x0000000140B02020
+missiles,ResultFlags,0xD4,short,2,,0x0000000140B02020
+missiles,HitFlags,0xD0,number as text,4,,0x0000000140B02020
+missiles,HitClass,0xB8,byte,1,,0x0000000140B02020
+missiles,Range,0xBC,formula,4,,0x0000000140B02020
+missiles,KnockBack,0xD6,byte,1,,0x0000000140B02020
+missiles,animrate,0xC6,short,2,,0x0000000140B02020
+missiles,xoffset,0xC8,short,2,,0x0000000140B02020
+missiles,yoffset,0xCA,short,2,,0x0000000140B02020
+missiles,zoffset,0xCC,short,2,,0x0000000140B02020
+missiles,MissileSkill,0x24,bit,,15,0x0000000140B02020
+missiles,Skill,0x1B6,name to short,2,,0x0000000140B02020
+missiles,MinDamage,0xD8,int,4,,0x0000000140B02020
+missiles,MinLevDam1,0xE0,int,4,,0x0000000140B02020
+missiles,MinLevDam2,0xE4,int,4,,0x0000000140B02020
+missiles,MinLevDam3,0xE8,int,4,,0x0000000140B02020
+missiles,MinLevDam4,0xEC,int,4,,0x0000000140B02020
+missiles,MinLevDam5,0xF0,int,4,,0x0000000140B02020
+missiles,MaxDamage,0xDC,int,4,,0x0000000140B02020
+missiles,MaxLevDam1,0xF4,int,4,,0x0000000140B02020
+missiles,MaxLevDam2,0xF8,int,4,,0x0000000140B02020
+missiles,MaxLevDam3,0xFC,int,4,,0x0000000140B02020
+missiles,MaxLevDam4,0x100,int,4,,0x0000000140B02020
+missiles,MaxLevDam5,0x104,int,4,,0x0000000140B02020
+missiles,DmgSymPerCalc,0x108,formula,4,,0x0000000140B02020
+missiles,EType,0x10C,code to byte,1,,0x0000000140B02020
+missiles,EMin,0x110,int,4,,0x0000000140B02020
+missiles,MinELev1,0x118,int,4,,0x0000000140B02020
+missiles,MinELev2,0x11C,int,4,,0x0000000140B02020
+missiles,MinELev3,0x120,int,4,,0x0000000140B02020
+missiles,MinELev4,0x124,int,4,,0x0000000140B02020
+missiles,MinELev5,0x128,int,4,,0x0000000140B02020
+missiles,EMax,0x114,int,4,,0x0000000140B02020
+missiles,MaxELev1,0x12C,int,4,,0x0000000140B02020
+missiles,MaxELev2,0x130,int,4,,0x0000000140B02020
+missiles,MaxELev3,0x134,int,4,,0x0000000140B02020
+missiles,MaxELev4,0x138,int,4,,0x0000000140B02020
+missiles,MaxELev5,0x13C,int,4,,0x0000000140B02020
+missiles,EDmgSymPerCalc,0x140,formula,4,,0x0000000140B02020
+missiles,ELen,0x144,int,4,,0x0000000140B02020
+missiles,ELevLen1,0x148,int,4,,0x0000000140B02020
+missiles,ELevLen2,0x14C,int,4,,0x0000000140B02020
+missiles,ELevLen3,0x150,int,4,,0x0000000140B02020
+missiles,CltSrcTown,0x154,byte,1,,0x0000000140B02020
+missiles,SrcDamage,0x155,byte,1,,0x0000000140B02020
+missiles,SrcMissDmg,0x156,byte,1,,0x0000000140B02020
+missiles,Half2HSrc,0x24,bit,,14,0x0000000140B02020
+missiles,Vel,0xC0,byte,1,,0x0000000140B02020
+missiles,VelLev,0xC1,byte,1,,0x0000000140B02020
+missiles,MaxVel,0xC2,byte,1,,0x0000000140B02020
+missiles,Accel,0xC4,short,2,,0x0000000140B02020
+missiles,Holy,0x157,byte,1,,0x0000000140B02020
+missiles,Light,0x158,byte,1,,0x0000000140B02020
+missiles,Flicker,0x159,byte,1,,0x0000000140B02020
+missiles,Red,0x15A,byte,1,,0x0000000140B02020
+missiles,Green,0x15B,byte,1,,0x0000000140B02020
+missiles,Blue,0x15C,byte,1,,0x0000000140B02020
+missiles,InitSteps,0x15D,byte,1,,0x0000000140B02020
+missiles,Activate,0x15E,byte,1,,0x0000000140B02020
+missiles,LoopAnim,0x15F,byte,1,,0x0000000140B02020
+missiles,CelFile,0x160,text,64,,0x0000000140B02020
+missiles,AnimLen,0x1A0,byte,1,,0x0000000140B02020
+missiles,RandStart,0x1A4,int,4,,0x0000000140B02020
+missiles,SubLoop,0x1A8,byte,1,,0x0000000140B02020
+missiles,SubStart,0x1A9,byte,1,,0x0000000140B02020
+missiles,SubStop,0x1AA,byte,1,,0x0000000140B02020
+missiles,CollideType,0x1AB,byte,1,,0x0000000140B02020
+missiles,CollideKill,0x1AE,byte,1,,0x0000000140B02020
+missiles,CollideFriend,0x1AF,byte,1,,0x0000000140B02020
+missiles,Collision,0x1AC,byte,1,,0x0000000140B02020
+missiles,ClientCol,0x1AD,byte,1,,0x0000000140B02020
+missiles,CollisionOverlap,0x24,bit,,17,0x0000000140B02020
+missiles,NextHit,0x1B0,byte,1,,0x0000000140B02020
+missiles,NextDelay,0x1B1,byte,1,,0x0000000140B02020
+missiles,Size,0x1B2,byte,1,,0x0000000140B02020
+missiles,ToHit,0x1B3,byte,1,,0x0000000140B02020
+missiles,AlwaysExplode,0x1B4,byte,1,,0x0000000140B02020
+missiles,Trans,0x1B5,byte,1,,0x0000000140B02020
+missiles,HitShift,0x1B8,byte,1,,0x0000000140B02020
+missiles,NumDirections,0x1C4,byte,1,,0x0000000140B02020
+missiles,AnimSpeed,0x1C5,byte,1,,0x0000000140B02020
+missiles,LocalBlood,0x1C6,byte,1,,0x0000000140B02020
+missiles,DamageRate,0x1C0,int,4,,0x0000000140B02020
+missiles,Radius,0x1C8,formula,4,,0x0000000140B02020
+missiles,MissileWeaponVFX,0x24,bit,,16,0x0000000140B02020
+MonType,type,0x0,"name, a new row",2,,0x0000000140A8EFA0
+MonType,equiv1,0x2,name to short,2,,0x0000000140A8EFA0
+MonType,equiv2,0x4,name to short,2,,0x0000000140A8EFA0
+MonType,equiv3,0x6,name to short,2,,0x0000000140A8EFA0
+MonType,strplur,0x8,"text id, short",2,,0x0000000140A8EFA0
+MonType,element,0xA,code to byte,1,,0x0000000140A8EFA0
+customnpcs,class,0x0,"name, a new row",2,,0x0000000140A8F440
+customnpcs,shouldtalk,0x2,byte,1,,0x0000000140A8F440
+customnpcs,talkact,0x3,byte,1,,0x0000000140A8F440
+customnpcs,talkfile,0x4,text,260,,0x0000000140A8F440
+customnpcs,talkplayerread,0x108,byte,1,,0x0000000140A8F440
+customnpcs,talkwelcomegreeting,0x109,byte,1,,0x0000000140A8F440
+customnpcs,talktransporter,0x10A,byte,1,,0x0000000140A8F440
+customnpcs,talknointro,0x10B,byte,1,,0x0000000140A8F440
+customnpcs,talkgreetthistime,0x10C,byte,1,,0x0000000140A8F440
+monstats,Id,0x0,"name, a new row, also as text",2,,0x0000000140A90740
+monstats,BaseId,0x32,name to short,2,,0x0000000140A90740
+monstats,NextInClass,0x34,name to short,2,,0x0000000140A90740
+monstats,NameStr,0x36,"text id, short",2,,0x0000000140A90740
+monstats,DescStr,0x38,"text id, short",2,,0x0000000140A90740
+monstats,Code,0x44,item code,4,,0x0000000140A90740
+monstats,TransLvl,0x88,byte,1,,0x0000000140A90740
+monstats,MonSound,0x48,name to short,2,,0x0000000140A90740
+monstats,UMonSound,0x4A,name to short,2,,0x0000000140A90740
+monstats,MonStatsEx,0x4C,name to short,2,,0x0000000140A90740
+monstats,MonType,0x50,name to short,2,,0x0000000140A90740
+monstats,MonProp,0x4E,name to short,2,,0x0000000140A90740
+monstats,AI,0x52,name to short,2,,0x0000000140A90740
+monstats,spawn,0x54,name to short,2,,0x0000000140A90740
+monstats,spawnx,0x56,byte,1,,0x0000000140A90740
+monstats,spawny,0x57,byte,1,,0x0000000140A90740
+monstats,spawnmode,0x58,code to byte,1,,0x0000000140A90740
+monstats,minion1,0x5A,name to short,2,,0x0000000140A90740
+monstats,minion2,0x5C,name to short,2,,0x0000000140A90740
+monstats,PartyMin,0x62,byte,1,,0x0000000140A90740
+monstats,PartyMax,0x63,byte,1,,0x0000000140A90740
+monstats,Rarity,0x64,byte,1,,0x0000000140A90740
+monstats,MinGrp,0x65,byte,1,,0x0000000140A90740
+monstats,MaxGrp,0x66,byte,1,,0x0000000140A90740
+monstats,sparsePopulate,0x67,byte,1,,0x0000000140A90740
+monstats,Velocity,0x68,short,2,,0x0000000140A90740
+monstats,Run,0x6A,short,2,,0x0000000140A90740
+monstats,Align,0x87,byte,1,,0x0000000140A90740
+monstats,enabled,0x3C,bit,,25,0x0000000140A90740
+monstats,rangedtype,0x3C,bit,,28,0x0000000140A90740
+monstats,placespawn,0x3C,bit,,23,0x0000000140A90740
+monstats,isSpawn,0x3C,bit,,0,0x0000000140A90740
+monstats,isMelee,0x3C,bit,,1,0x0000000140A90740
+monstats,noRatio,0x3C,bit,,2,0x0000000140A90740
+monstats,SetBoss,0x3C,bit,,4,0x0000000140A90740
+monstats,BossXfer,0x3C,bit,,5,0x0000000140A90740
+monstats,boss,0x3C,bit,,6,0x0000000140A90740
+monstats,primeevil,0x3C,bit,,7,0x0000000140A90740
+monstats,opendoors,0x3C,bit,,3,0x0000000140A90740
+monstats,npc,0x3C,bit,,8,0x0000000140A90740
+monstats,interact,0x3C,bit,,9,0x0000000140A90740
+monstats,inventory,0x3C,bit,,24,0x0000000140A90740
+monstats,inTown,0x3C,bit,,10,0x0000000140A90740
+monstats,lUndead,0x3C,bit,,11,0x0000000140A90740
+monstats,hUndead,0x3C,bit,,12,0x0000000140A90740
+monstats,demon,0x3C,bit,,13,0x0000000140A90740
+monstats,flying,0x3C,bit,,14,0x0000000140A90740
+monstats,killable,0x3C,bit,,15,0x0000000140A90740
+monstats,switchai,0x3C,bit,,16,0x0000000140A90740
+monstats,noaura,0x3C,bit,,27,0x0000000140A90740
+monstats,nomultishot,0x3C,bit,,17,0x0000000140A90740
+monstats,nopreventmonsterheal,0x3C,bit,,32,0x0000000140A90740
+monstats,neverCount,0x3C,bit,,18,0x0000000140A90740
+monstats,petIgnore,0x3C,bit,,19,0x0000000140A90740
+monstats,deathDmg,0x3C,bit,,20,0x0000000140A90740
+monstats,genericSpawn,0x3C,bit,,21,0x0000000140A90740
+monstats,zoo,0x3C,bit,,22,0x0000000140A90740
+monstats,CannotDesecrate,0x3C,bit,,30,0x0000000140A90740
+monstats,CannotHerald,0x3C,bit,,31,0x0000000140A90740
+monstats,rightArmItemType,0x80,code to short,2,,0x0000000140A90740
+monstats,leftArmItemType,0x82,code to short,2,,0x0000000140A90740
+monstats,canNotUseTwoHandedItems,0x3C,bit,,29,0x0000000140A90740
+monstats,MissA1,0x70,name to short,2,,0x0000000140A90740
+monstats,MissA2,0x72,name to short,2,,0x0000000140A90740
+monstats,MissS1,0x74,name to short,2,,0x0000000140A90740
+monstats,MissS2,0x76,name to short,2,,0x0000000140A90740
+monstats,MissS3,0x78,name to short,2,,0x0000000140A90740
+monstats,MissS4,0x7A,name to short,2,,0x0000000140A90740
+monstats,MissC,0x7C,name to short,2,,0x0000000140A90740
+monstats,MissSQ,0x7E,name to short,2,,0x0000000140A90740
+monstats,TreasureClass,0xC0,name to short,2,,0x0000000140A90740
+monstats,TreasureClassChamp,0xC2,name to short,2,,0x0000000140A90740
+monstats,TreasureClassUnique,0xC4,name to short,2,,0x0000000140A90740
+monstats,TreasureClassQuest,0xC6,name to short,2,,0x0000000140A90740
+monstats,TreasureClassDesecrated,0xC8,name to short,2,,0x0000000140A90740
+monstats,TreasureClassDesecratedChamp,0xCA,name to short,2,,0x0000000140A90740
+monstats,TreasureClassDesecratedUnique,0xCC,name to short,2,,0x0000000140A90740
+monstats,TreasureClassHerald,0xCE,name to short,2,,0x0000000140A90740
+monstats,TreasureClass(N),0xD0,name to short,2,,0x0000000140A90740
+monstats,TreasureClassChamp(N),0xD2,name to short,2,,0x0000000140A90740
+monstats,TreasureClassUnique(N),0xD4,name to short,2,,0x0000000140A90740
+monstats,TreasureClassQuest(N),0xD6,name to short,2,,0x0000000140A90740
+monstats,TreasureClassDesecrated(N),0xD8,name to short,2,,0x0000000140A90740
+monstats,TreasureClassDesecratedChamp(N),0xDA,name to short,2,,0x0000000140A90740
+monstats,TreasureClassDesecratedUnique(N),0xDC,name to short,2,,0x0000000140A90740
+monstats,TreasureClassHerald(N),0xDE,name to short,2,,0x0000000140A90740
+monstats,TreasureClass(H),0xE0,name to short,2,,0x0000000140A90740
+monstats,TreasureClassChamp(H),0xE2,name to short,2,,0x0000000140A90740
+monstats,TreasureClassUnique(H),0xE4,name to short,2,,0x0000000140A90740
+monstats,TreasureClassQuest(H),0xE6,name to short,2,,0x0000000140A90740
+monstats,TreasureClassDesecrated(H),0xE8,name to short,2,,0x0000000140A90740
+monstats,TreasureClassDesecratedChamp(H),0xEA,name to short,2,,0x0000000140A90740
+monstats,TreasureClassDesecratedUnique(H),0xEC,name to short,2,,0x0000000140A90740
+monstats,TreasureClassHerald(H),0xEE,name to short,2,,0x0000000140A90740
+monstats,TCQuestId,0xF0,byte,1,,0x0000000140A90740
+monstats,TCQuestCP,0xF1,byte,1,,0x0000000140A90740
+monstats,threat,0x89,byte,1,,0x0000000140A90740
+monstats,aidel,0x8A,byte,1,,0x0000000140A90740
+monstats,aidel(N),0x8B,byte,1,,0x0000000140A90740
+monstats,aidel(H),0x8C,byte,1,,0x0000000140A90740
+monstats,aidist,0x8D,byte,1,,0x0000000140A90740
+monstats,aidist(N),0x8E,byte,1,,0x0000000140A90740
+monstats,aidist(H),0x8F,byte,1,,0x0000000140A90740
+monstats,aip1,0x90,short,2,,0x0000000140A90740
+monstats,aip1(N),0x92,short,2,,0x0000000140A90740
+monstats,aip1(H),0x94,short,2,,0x0000000140A90740
+monstats,aip2,0x96,short,2,,0x0000000140A90740
+monstats,aip2(N),0x98,short,2,,0x0000000140A90740
+monstats,aip2(H),0x9A,short,2,,0x0000000140A90740
+monstats,aip3,0x9C,short,2,,0x0000000140A90740
+monstats,aip3(N),0x9E,short,2,,0x0000000140A90740
+monstats,aip3(H),0xA0,short,2,,0x0000000140A90740
+monstats,aip4,0xA2,short,2,,0x0000000140A90740
+monstats,aip4(N),0xA4,short,2,,0x0000000140A90740
+monstats,aip4(H),0xA6,short,2,,0x0000000140A90740
+monstats,aip5,0xA8,short,2,,0x0000000140A90740
+monstats,aip5(N),0xAA,short,2,,0x0000000140A90740
+monstats,aip5(H),0xAC,short,2,,0x0000000140A90740
+monstats,aip6,0xAE,short,2,,0x0000000140A90740
+monstats,aip6(N),0xB0,short,2,,0x0000000140A90740
+monstats,aip6(H),0xB2,short,2,,0x0000000140A90740
+monstats,aip7,0xB4,short,2,,0x0000000140A90740
+monstats,aip7(N),0xB6,short,2,,0x0000000140A90740
+monstats,aip7(H),0xB8,short,2,,0x0000000140A90740
+monstats,aip8,0xBA,short,2,,0x0000000140A90740
+monstats,aip8(N),0xBC,short,2,,0x0000000140A90740
+monstats,aip8(H),0xBE,short,2,,0x0000000140A90740
+monstats,Level,0xFC,short,2,,0x0000000140A90740
+monstats,Level(N),0xFE,short,2,,0x0000000140A90740
+monstats,Level(H),0x100,short,2,,0x0000000140A90740
+monstats,SkillDamage,0xFA,name to short,2,,0x0000000140A90740
+monstats,ShieldBlockOverride,0x84,byte,1,,0x0000000140A90740
+monstats,Drain,0xF2,byte,1,,0x0000000140A90740
+monstats,Drain(N),0xF3,byte,1,,0x0000000140A90740
+monstats,Drain(H),0xF4,byte,1,,0x0000000140A90740
+monstats,ToBlock,0xF5,byte,1,,0x0000000140A90740
+monstats,ToBlock(N),0xF6,byte,1,,0x0000000140A90740
+monstats,ToBlock(H),0xF7,byte,1,,0x0000000140A90740
+monstats,Crit,0xF8,byte,1,,0x0000000140A90740
+monstats,MinHP,0x102,short,2,,0x0000000140A90740
+monstats,MinHP(N),0x104,short,2,,0x0000000140A90740
+monstats,MinHP(H),0x106,short,2,,0x0000000140A90740
+monstats,MaxHP,0x108,short,2,,0x0000000140A90740
+monstats,MaxHP(N),0x10A,short,2,,0x0000000140A90740
+monstats,MaxHP(H),0x10C,short,2,,0x0000000140A90740
+monstats,AC,0x10E,short,2,,0x0000000140A90740
+monstats,AC(N),0x110,short,2,,0x0000000140A90740
+monstats,AC(H),0x112,short,2,,0x0000000140A90740
+monstats,Exp,0x126,short,2,,0x0000000140A90740
+monstats,Exp(N),0x128,short,2,,0x0000000140A90740
+monstats,Exp(H),0x12A,short,2,,0x0000000140A90740
+monstats,A1TH,0x114,short,2,,0x0000000140A90740
+monstats,A1TH(N),0x116,short,2,,0x0000000140A90740
+monstats,A1TH(H),0x118,short,2,,0x0000000140A90740
+monstats,A1MinD,0x12C,short,2,,0x0000000140A90740
+monstats,A1MinD(N),0x12E,short,2,,0x0000000140A90740
+monstats,A1MinD(H),0x130,short,2,,0x0000000140A90740
+monstats,A1MaxD,0x132,short,2,,0x0000000140A90740
+monstats,A1MaxD(N),0x134,short,2,,0x0000000140A90740
+monstats,A1MaxD(H),0x136,short,2,,0x0000000140A90740
+monstats,A2TH,0x11A,short,2,,0x0000000140A90740
+monstats,A2TH(N),0x11C,short,2,,0x0000000140A90740
+monstats,A2TH(H),0x11E,short,2,,0x0000000140A90740
+monstats,A2MinD,0x138,short,2,,0x0000000140A90740
+monstats,A2MinD(N),0x13A,short,2,,0x0000000140A90740
+monstats,A2MinD(H),0x13C,short,2,,0x0000000140A90740
+monstats,A2MaxD,0x13E,short,2,,0x0000000140A90740
+monstats,A2MaxD(N),0x140,short,2,,0x0000000140A90740
+monstats,A2MaxD(H),0x142,short,2,,0x0000000140A90740
+monstats,S1TH,0x120,short,2,,0x0000000140A90740
+monstats,S1TH(N),0x122,short,2,,0x0000000140A90740
+monstats,S1TH(H),0x124,short,2,,0x0000000140A90740
+monstats,S1MinD,0x144,short,2,,0x0000000140A90740
+monstats,S1MinD(N),0x146,short,2,,0x0000000140A90740
+monstats,S1MinD(H),0x148,short,2,,0x0000000140A90740
+monstats,S1MaxD,0x14A,short,2,,0x0000000140A90740
+monstats,S1MaxD(N),0x14C,short,2,,0x0000000140A90740
+monstats,S1MaxD(H),0x14E,short,2,,0x0000000140A90740
+monstats,El1Mode,0x150,code to byte,1,,0x0000000140A90740
+monstats,El1Type,0x153,code to byte,1,,0x0000000140A90740
+monstats,El1Pct,0x156,byte,1,,0x0000000140A90740
+monstats,El1Pct(N),0x157,byte,1,,0x0000000140A90740
+monstats,El1Pct(H),0x158,byte,1,,0x0000000140A90740
+monstats,El1MinD,0x160,short,2,,0x0000000140A90740
+monstats,El1MinD(N),0x162,short,2,,0x0000000140A90740
+monstats,El1MinD(H),0x164,short,2,,0x0000000140A90740
+monstats,El1MaxD,0x172,short,2,,0x0000000140A90740
+monstats,El1MaxD(N),0x174,short,2,,0x0000000140A90740
+monstats,El1MaxD(H),0x176,short,2,,0x0000000140A90740
+monstats,El1Dur,0x184,short,2,,0x0000000140A90740
+monstats,El1Dur(N),0x186,short,2,,0x0000000140A90740
+monstats,El1Dur(H),0x188,short,2,,0x0000000140A90740
+monstats,El2Mode,0x151,code to byte,1,,0x0000000140A90740
+monstats,El2Type,0x154,code to byte,1,,0x0000000140A90740
+monstats,El2Pct,0x159,byte,1,,0x0000000140A90740
+monstats,El2Pct(N),0x15A,byte,1,,0x0000000140A90740
+monstats,El2Pct(H),0x15B,byte,1,,0x0000000140A90740
+monstats,El2MinD,0x166,short,2,,0x0000000140A90740
+monstats,El2MinD(N),0x168,short,2,,0x0000000140A90740
+monstats,El2MinD(H),0x16A,short,2,,0x0000000140A90740
+monstats,El2MaxD,0x178,short,2,,0x0000000140A90740
+monstats,El2MaxD(N),0x17A,short,2,,0x0000000140A90740
+monstats,El2MaxD(H),0x17C,short,2,,0x0000000140A90740
+monstats,El2Dur,0x18A,short,2,,0x0000000140A90740
+monstats,El2Dur(N),0x18C,short,2,,0x0000000140A90740
+monstats,El2Dur(H),0x18E,short,2,,0x0000000140A90740
+monstats,El3Mode,0x152,code to byte,1,,0x0000000140A90740
+monstats,El3Type,0x155,code to byte,1,,0x0000000140A90740
+monstats,El3Pct,0x15C,byte,1,,0x0000000140A90740
+monstats,El3Pct(N),0x15D,byte,1,,0x0000000140A90740
+monstats,El3Pct(H),0x15E,byte,1,,0x0000000140A90740
+monstats,El3MinD,0x16C,short,2,,0x0000000140A90740
+monstats,El3MinD(N),0x16E,short,2,,0x0000000140A90740
+monstats,El3MinD(H),0x170,short,2,,0x0000000140A90740
+monstats,El3MaxD,0x17E,short,2,,0x0000000140A90740
+monstats,El3MaxD(N),0x180,short,2,,0x0000000140A90740
+monstats,El3MaxD(H),0x182,short,2,,0x0000000140A90740
+monstats,El3Dur,0x190,short,2,,0x0000000140A90740
+monstats,El3Dur(N),0x192,short,2,,0x0000000140A90740
+monstats,El3Dur(H),0x194,short,2,,0x0000000140A90740
+monstats,ColdEffect,0x1BA,byte,1,,0x0000000140A90740
+monstats,ColdEffect(N),0x1BB,byte,1,,0x0000000140A90740
+monstats,ColdEffect(H),0x1BC,byte,1,,0x0000000140A90740
+monstats,ResDm,0x196,short,2,,0x0000000140A90740
+monstats,ResDm(N),0x198,short,2,,0x0000000140A90740
+monstats,ResDm(H),0x19A,short,2,,0x0000000140A90740
+monstats,ResMa,0x19C,short,2,,0x0000000140A90740
+monstats,ResMa(N),0x19E,short,2,,0x0000000140A90740
+monstats,ResMa(H),0x1A0,short,2,,0x0000000140A90740
+monstats,ResFi,0x1A2,short,2,,0x0000000140A90740
+monstats,ResFi(N),0x1A4,short,2,,0x0000000140A90740
+monstats,ResFi(H),0x1A6,short,2,,0x0000000140A90740
+monstats,ResLi,0x1A8,short,2,,0x0000000140A90740
+monstats,ResLi(N),0x1AA,short,2,,0x0000000140A90740
+monstats,ResLi(H),0x1AC,short,2,,0x0000000140A90740
+monstats,ResCo,0x1AE,short,2,,0x0000000140A90740
+monstats,ResCo(N),0x1B0,short,2,,0x0000000140A90740
+monstats,ResCo(H),0x1B2,short,2,,0x0000000140A90740
+monstats,ResPo,0x1B4,short,2,,0x0000000140A90740
+monstats,ResPo(N),0x1B6,short,2,,0x0000000140A90740
+monstats,ResPo(H),0x1B8,short,2,,0x0000000140A90740
+monstats,SendSkills,0x1C0,number as text,4,,0x0000000140A90740
+monstats,Skill1,0x1C4,name to short,2,,0x0000000140A90740
+monstats,Sk1mode,0x0,own reader,,,0x0000000140A90740
+monstats,Sk1lvl,0x1EC,byte,1,,0x0000000140A90740
+monstats,Skill2,0x1C6,name to short,2,,0x0000000140A90740
+monstats,Sk2mode,0x1,own reader,,,0x0000000140A90740
+monstats,Sk2lvl,0x1ED,byte,1,,0x0000000140A90740
+monstats,Skill3,0x1C8,name to short,2,,0x0000000140A90740
+monstats,Sk3mode,0x2,own reader,,,0x0000000140A90740
+monstats,Sk3lvl,0x1EE,byte,1,,0x0000000140A90740
+monstats,Skill4,0x1CA,name to short,2,,0x0000000140A90740
+monstats,Sk4mode,0x3,own reader,,,0x0000000140A90740
+monstats,Sk4lvl,0x1EF,byte,1,,0x0000000140A90740
+monstats,Skill5,0x1CC,name to short,2,,0x0000000140A90740
+monstats,Sk5mode,0x4,own reader,,,0x0000000140A90740
+monstats,Sk5lvl,0x1F0,byte,1,,0x0000000140A90740
+monstats,Skill6,0x1CE,name to short,2,,0x0000000140A90740
+monstats,Sk6mode,0x5,own reader,,,0x0000000140A90740
+monstats,Sk6lvl,0x1F1,byte,1,,0x0000000140A90740
+monstats,Skill7,0x1D0,name to short,2,,0x0000000140A90740
+monstats,Sk7mode,0x6,own reader,,,0x0000000140A90740
+monstats,Sk7lvl,0x1F2,byte,1,,0x0000000140A90740
+monstats,Skill8,0x1D2,name to short,2,,0x0000000140A90740
+monstats,Sk8mode,0x7,own reader,,,0x0000000140A90740
+monstats,Sk8lvl,0x1F3,byte,1,,0x0000000140A90740
+monstats,DamageRegen,0x1F4,int,4,,0x0000000140A90740
+monstats,SplEndDeath,0x1F8,byte,1,,0x0000000140A90740
+monstats,SplGetModeChart,0x1F9,byte,1,,0x0000000140A90740
+monstats,SplEndGeneric,0x1FA,byte,1,,0x0000000140A90740
+monstats,SplClientEnd,0x1FB,byte,1,,0x0000000140A90740
+wanderingmon,class,0x0,name to short,2,,0x0000000140A90740
+TreasureClassEx,treasure class,0x0,text,48,,0x0000000140A960E0
+TreasureClassEx,group,0x34,short,2,,0x0000000140A960E0
+TreasureClassEx,level,0x36,short,2,,0x0000000140A960E0
+TreasureClassEx,picks,0x30,int,4,,0x0000000140A960E0
+TreasureClassEx,unique,0x3E,short,2,,0x0000000140A960E0
+TreasureClassEx,set,0x3C,short,2,,0x0000000140A960E0
+TreasureClassEx,rare,0x3A,short,2,,0x0000000140A960E0
+TreasureClassEx,magic,0x38,short,2,,0x0000000140A960E0
+TreasureClassEx,nodrop,0x44,int,4,,0x0000000140A960E0
+TreasureClassEx,item1,0x48,text,64,,0x0000000140A960E0
+TreasureClassEx,prob1,0x2C8,int,4,,0x0000000140A960E0
+TreasureClassEx,item2,0x88,text,64,,0x0000000140A960E0
+TreasureClassEx,prob2,0x2CC,int,4,,0x0000000140A960E0
+TreasureClassEx,item3,0xC8,text,64,,0x0000000140A960E0
+TreasureClassEx,prob3,0x2D0,int,4,,0x0000000140A960E0
+TreasureClassEx,item4,0x108,text,64,,0x0000000140A960E0
+TreasureClassEx,prob4,0x2D4,int,4,,0x0000000140A960E0
+TreasureClassEx,item5,0x148,text,64,,0x0000000140A960E0
+TreasureClassEx,prob5,0x2D8,int,4,,0x0000000140A960E0
+TreasureClassEx,item6,0x188,text,64,,0x0000000140A960E0
+TreasureClassEx,prob6,0x2DC,int,4,,0x0000000140A960E0
+TreasureClassEx,item7,0x1C8,text,64,,0x0000000140A960E0
+TreasureClassEx,prob7,0x2E0,int,4,,0x0000000140A960E0
+TreasureClassEx,item8,0x208,text,64,,0x0000000140A960E0
+TreasureClassEx,prob8,0x2E4,int,4,,0x0000000140A960E0
+TreasureClassEx,item9,0x248,text,64,,0x0000000140A960E0
+TreasureClassEx,prob9,0x2E8,int,4,,0x0000000140A960E0
+TreasureClassEx,item10,0x288,text,64,,0x0000000140A960E0
+TreasureClassEx,prob10,0x2EC,int,4,,0x0000000140A960E0
+TreasureClassEx,ConditionCalc,0x2FC,formula,4,,0x0000000140A960E0
+TreasureClassEx,firstLadderSeason,0x2F0,short,2,,0x0000000140A960E0
+TreasureClassEx,lastLadderSeason,0x2F2,short,2,,0x0000000140A960E0
+TreasureClassEx,noAlwaysSpawn,0x300,byte,1,,0x0000000140A960E0
+TreasureClassEx,QuestFlag,0x2F4,int,4,,0x0000000140A960E0
+TreasureClassEx,QuestFlagEx,0x2F8,int,4,,0x0000000140A960E0
+monumod,uniquemod,0x0,"name, a new row",2,,0x0000000140A97370
+monumod,version,0x4,short,2,,0x0000000140A97370
+monumod,enabled,0x6,byte,1,,0x0000000140A97370
+monumod,xfer,0x7,byte,1,,0x0000000140A97370
+monumod,champion,0x8,byte,1,,0x0000000140A97370
+monumod,fpick,0x9,byte,1,,0x0000000140A97370
+monumod,exclude1,0xA,name to short,2,,0x0000000140A97370
+monumod,exclude2,0xC,name to short,2,,0x0000000140A97370
+monumod,cpick,0xE,short,2,,0x0000000140A97370
+monumod,cpick (N),0x10,short,2,,0x0000000140A97370
+monumod,cpick (H),0x12,short,2,,0x0000000140A97370
+monumod,upick,0x14,short,2,,0x0000000140A97370
+monumod,upick (N),0x16,short,2,,0x0000000140A97370
+monumod,upick (H),0x18,short,2,,0x0000000140A97370
+monumod,constants,0x1C,int,4,,0x0000000140A97370
+SuperUniques,Superunique,0x0,"name, a new row",2,,0x0000000140A978B0
+SuperUniques,Name,0x2,"text id, short",2,,0x0000000140A978B0
+SuperUniques,Class,0x8,name to int,4,,0x0000000140A978B0
+SuperUniques,hcIdx,0xC,int,4,,0x0000000140A978B0
+SuperUniques,MonSound,0x1C,name to int,4,,0x0000000140A978B0
+SuperUniques,Mod1,0x10,int,4,,0x0000000140A978B0
+SuperUniques,Mod2,0x14,int,4,,0x0000000140A978B0
+SuperUniques,Mod3,0x18,int,4,,0x0000000140A978B0
+SuperUniques,MinGrp,0x20,int,4,,0x0000000140A978B0
+SuperUniques,MaxGrp,0x24,int,4,,0x0000000140A978B0
+SuperUniques,AutoPos,0x28,byte,1,,0x0000000140A978B0
+SuperUniques,Stacks,0x29,byte,1,,0x0000000140A978B0
+SuperUniques,Replaceable,0x2A,byte,1,,0x0000000140A978B0
+SuperUniques,Utrans,0x2B,byte,1,,0x0000000140A978B0
+SuperUniques,Utrans(N),0x2C,byte,1,,0x0000000140A978B0
+SuperUniques,Utrans(H),0x2D,byte,1,,0x0000000140A978B0
+SuperUniques,TC,0x2E,name to short,2,,0x0000000140A978B0
+SuperUniques,TC Desecrated,0x30,name to short,2,,0x0000000140A978B0
+SuperUniques,TC(N),0x32,name to short,2,,0x0000000140A978B0
+SuperUniques,TC(N) Desecrated,0x34,name to short,2,,0x0000000140A978B0
+SuperUniques,TC(H),0x36,name to short,2,,0x0000000140A978B0
+SuperUniques,TC(H) Desecrated,0x38,name to short,2,,0x0000000140A978B0
+hireling,version,0x0,short,2,,0x0000000140A98180
+hireling,id,0x4,int,4,,0x0000000140A98180
+hireling,class,0x8,int,4,,0x0000000140A98180
+hireling,act,0xC,int,4,,0x0000000140A98180
+hireling,difficulty,0x10,int,4,,0x0000000140A98180
+hireling,seller,0x14,int,4,,0x0000000140A98180
+hireling,gold,0x18,int,4,,0x0000000140A98180
+hireling,level,0x1C,int,4,,0x0000000140A98180
+hireling,namefirst,0xEC,text,48,,0x0000000140A98180
+hireling,namelast,0x11C,text,48,,0x0000000140A98180
+hireling,exp/lvl,0x20,int,4,,0x0000000140A98180
+hireling,hp,0x24,int,4,,0x0000000140A98180
+hireling,hp/lvl,0x28,int,4,,0x0000000140A98180
+hireling,defense,0x2C,int,4,,0x0000000140A98180
+hireling,def/lvl,0x30,int,4,,0x0000000140A98180
+hireling,str,0x34,int,4,,0x0000000140A98180
+hireling,str/lvl,0x38,int,4,,0x0000000140A98180
+hireling,dex,0x3C,int,4,,0x0000000140A98180
+hireling,dex/lvl,0x40,int,4,,0x0000000140A98180
+hireling,ar,0x44,int,4,,0x0000000140A98180
+hireling,ar/lvl,0x48,int,4,,0x0000000140A98180
+hireling,dmg-min,0x4C,int,4,,0x0000000140A98180
+hireling,dmg-max,0x50,int,4,,0x0000000140A98180
+hireling,dmg/lvl,0x54,int,4,,0x0000000140A98180
+hireling,ResistFire,0x58,int,4,,0x0000000140A98180
+hireling,ResistFire/Lvl,0x5C,int,4,,0x0000000140A98180
+hireling,ResistCold,0x60,int,4,,0x0000000140A98180
+hireling,ResistCold/Lvl,0x64,int,4,,0x0000000140A98180
+hireling,ResistLightning,0x68,int,4,,0x0000000140A98180
+hireling,ResistLightning/Lvl,0x6C,int,4,,0x0000000140A98180
+hireling,ResistPoison,0x70,int,4,,0x0000000140A98180
+hireling,ResistPoison/Lvl,0x74,int,4,,0x0000000140A98180
+hireling,hiredesc,0xEA,"text id, short",2,,0x0000000140A98180
+hireling,defaultchance,0x78,int,4,,0x0000000140A98180
+hireling,skill1,0x90,name to int,4,,0x0000000140A98180
+hireling,mode1,0xD8,byte,1,,0x0000000140A98180
+hireling,chance1,0xA8,int,4,,0x0000000140A98180
+hireling,chanceperlvl1,0xC0,int,4,,0x0000000140A98180
+hireling,level1,0xDE,byte,1,,0x0000000140A98180
+hireling,lvlperlvl1,0xE4,byte,1,,0x0000000140A98180
+hireling,skill2,0x94,name to int,4,,0x0000000140A98180
+hireling,mode2,0xD9,byte,1,,0x0000000140A98180
+hireling,chance2,0xAC,int,4,,0x0000000140A98180
+hireling,chanceperlvl2,0xC4,int,4,,0x0000000140A98180
+hireling,level2,0xDF,byte,1,,0x0000000140A98180
+hireling,lvlperlvl2,0xE5,byte,1,,0x0000000140A98180
+hireling,skill3,0x98,name to int,4,,0x0000000140A98180
+hireling,mode3,0xDA,byte,1,,0x0000000140A98180
+hireling,chance3,0xB0,int,4,,0x0000000140A98180
+hireling,chanceperlvl3,0xC8,int,4,,0x0000000140A98180
+hireling,level3,0xE0,byte,1,,0x0000000140A98180
+hireling,lvlperlvl3,0xE6,byte,1,,0x0000000140A98180
+hireling,skill4,0x9C,name to int,4,,0x0000000140A98180
+hireling,mode4,0xDB,byte,1,,0x0000000140A98180
+hireling,chance4,0xB4,int,4,,0x0000000140A98180
+hireling,chanceperlvl4,0xCC,int,4,,0x0000000140A98180
+hireling,level4,0xE1,byte,1,,0x0000000140A98180
+hireling,lvlperlvl4,0xE7,byte,1,,0x0000000140A98180
+hireling,skill5,0xA0,name to int,4,,0x0000000140A98180
+hireling,mode5,0xDC,byte,1,,0x0000000140A98180
+hireling,chance5,0xB8,int,4,,0x0000000140A98180
+hireling,chanceperlvl5,0xD0,int,4,,0x0000000140A98180
+hireling,level5,0xE2,byte,1,,0x0000000140A98180
+hireling,lvlperlvl5,0xE8,byte,1,,0x0000000140A98180
+hireling,skill6,0xA4,name to int,4,,0x0000000140A98180
+hireling,mode6,0xDD,byte,1,,0x0000000140A98180
+hireling,chance6,0xBC,int,4,,0x0000000140A98180
+hireling,chanceperlvl6,0xD4,int,4,,0x0000000140A98180
+hireling,level6,0xE3,byte,1,,0x0000000140A98180
+hireling,lvlperlvl6,0xE9,byte,1,,0x0000000140A98180
+hireling,HiringMaxLevelDifference,0x7C,int,4,,0x0000000140A98180
+hireling,resurrectcostmultiplier,0x80,int,4,,0x0000000140A98180
+hireling,resurrectcostdivisor,0x84,int,4,,0x0000000140A98180
+hireling,resurrectcostmax,0x88,int,4,,0x0000000140A98180
+hireling,equivalentcharclass,0x8C,code to byte,1,,0x0000000140A98180
+npc,npc,0x0,name to int,4,,0x0000000140A99920
+npc,sell mult,0x4,int,4,,0x0000000140A99920
+npc,buy mult,0x8,int,4,,0x0000000140A99920
+npc,rep mult,0xC,int,4,,0x0000000140A99920
+npc,questflag A,0x10,int,4,,0x0000000140A99920
+npc,questflag B,0x14,int,4,,0x0000000140A99920
+npc,questflag C,0x18,int,4,,0x0000000140A99920
+npc,questsellmult A,0x1C,int,4,,0x0000000140A99920
+npc,questsellmult B,0x20,int,4,,0x0000000140A99920
+npc,questsellmult C,0x24,int,4,,0x0000000140A99920
+npc,questbuymult A,0x28,int,4,,0x0000000140A99920
+npc,questbuymult B,0x2C,int,4,,0x0000000140A99920
+npc,questbuymult C,0x30,int,4,,0x0000000140A99920
+npc,questrepmult A,0x34,int,4,,0x0000000140A99920
+npc,questrepmult B,0x38,int,4,,0x0000000140A99920
+npc,questrepmult C,0x3C,int,4,,0x0000000140A99920
+npc,max buy,0x40,int,4,,0x0000000140A99920
+npc,max buy (N),0x44,int,4,,0x0000000140A99920
+npc,max buy (H),0x48,int,4,,0x0000000140A99920
+monsounds,Id,0x0,"name, a new row",2,,0x0000000140A99ED0
+monsounds,Attack1,0x4,name to int,4,,0x0000000140A99ED0
+monsounds,Att1Del,0x8,int,4,,0x0000000140A99ED0
+monsounds,Att1Prb,0xC,int,4,,0x0000000140A99ED0
+monsounds,Attack2,0x1C,name to int,4,,0x0000000140A99ED0
+monsounds,Att2Del,0x20,int,4,,0x0000000140A99ED0
+monsounds,Att2Prb,0x24,int,4,,0x0000000140A99ED0
+monsounds,Weapon1,0x10,name to int,4,,0x0000000140A99ED0
+monsounds,Wea1Del,0x14,int,4,,0x0000000140A99ED0
+monsounds,Wea1Vol,0x18,int,4,,0x0000000140A99ED0
+monsounds,Weapon2,0x28,name to int,4,,0x0000000140A99ED0
+monsounds,Wea2Del,0x2C,int,4,,0x0000000140A99ED0
+monsounds,Wea2Vol,0x30,int,4,,0x0000000140A99ED0
+monsounds,HitSound,0x34,name to int,4,,0x0000000140A99ED0
+monsounds,HitDelay,0x38,int,4,,0x0000000140A99ED0
+monsounds,DeathSound,0x3C,name to int,4,,0x0000000140A99ED0
+monsounds,DeaDelay,0x40,int,4,,0x0000000140A99ED0
+monsounds,Skill1,0x44,name to int,4,,0x0000000140A99ED0
+monsounds,Skill2,0x48,name to int,4,,0x0000000140A99ED0
+monsounds,Skill3,0x4C,name to int,4,,0x0000000140A99ED0
+monsounds,Skill4,0x50,name to int,4,,0x0000000140A99ED0
+monsounds,Footstep,0x54,name to int,4,,0x0000000140A99ED0
+monsounds,FootstepLayer,0x58,name to int,4,,0x0000000140A99ED0
+monsounds,FsCnt,0x5C,int,4,,0x0000000140A99ED0
+monsounds,FsOff,0x60,int,4,,0x0000000140A99ED0
+monsounds,FsPrb,0x64,int,4,,0x0000000140A99ED0
+monsounds,Neutral,0x68,name to int,4,,0x0000000140A99ED0
+monsounds,NeuTime,0x6C,int,4,,0x0000000140A99ED0
+monsounds,Init,0x70,name to int,4,,0x0000000140A99ED0
+monsounds,Taunt,0x74,name to int,4,,0x0000000140A99ED0
+monsounds,Flee,0x78,name to int,4,,0x0000000140A99ED0
+monsounds,CvtMo1,0x7C,code to byte,1,,0x0000000140A99ED0
+monsounds,CvtMo2,0x84,code to byte,1,,0x0000000140A99ED0
+monsounds,CvtMo3,0x8C,code to byte,1,,0x0000000140A99ED0
+monsounds,CvtSk1,0x80,name to int,4,,0x0000000140A99ED0
+monsounds,CvtSk2,0x88,name to int,4,,0x0000000140A99ED0
+monsounds,CvtSk3,0x90,name to int,4,,0x0000000140A99ED0
+monsounds,CvtTgt1,0x7D,code to byte,1,,0x0000000140A99ED0
+monsounds,CvtTgt2,0x85,code to byte,1,,0x0000000140A99ED0
+monsounds,CvtTgt3,0x8D,code to byte,1,,0x0000000140A99ED0
+monstats2,Id,0x0,"name, a new row",2,,0x0000000140A9AC90
+monstats2,Height,0xB,byte,1,,0x0000000140A9AC90
+monstats2,overlayHeight,0xC,byte,1,,0x0000000140A9AC90
+monstats2,pixHeight,0xD,byte,1,,0x0000000140A9AC90
+monstats2,SizeX,0x8,byte,1,,0x0000000140A9AC90
+monstats2,SizeY,0x9,byte,1,,0x0000000140A9AC90
+monstats2,spawnCol,0xA,byte,1,,0x0000000140A9AC90
+monstats2,MeleeRng,0xE,byte,1,,0x0000000140A9AC90
+monstats2,BaseW,0x10,item code,4,,0x0000000140A9AC90
+monstats2,HitClass,0x14,byte,1,,0x0000000140A9AC90
+monstats2,HDv,0x0,own reader,,,0x0000000140A9AC90
+monstats2,TRv,0x1,own reader,,,0x0000000140A9AC90
+monstats2,LGv,0x2,own reader,,,0x0000000140A9AC90
+monstats2,Rav,0x3,own reader,,,0x0000000140A9AC90
+monstats2,Lav,0x4,own reader,,,0x0000000140A9AC90
+monstats2,RHv,0x5,own reader,,,0x0000000140A9AC90
+monstats2,LHv,0x6,own reader,,,0x0000000140A9AC90
+monstats2,SHv,0x7,own reader,,,0x0000000140A9AC90
+monstats2,S1v,0x8,own reader,,,0x0000000140A9AC90
+monstats2,S2v,0x9,own reader,,,0x0000000140A9AC90
+monstats2,S3v,0xA,own reader,,,0x0000000140A9AC90
+monstats2,S4v,0xB,own reader,,,0x0000000140A9AC90
+monstats2,S5v,0xC,own reader,,,0x0000000140A9AC90
+monstats2,S6v,0xD,own reader,,,0x0000000140A9AC90
+monstats2,S7v,0xE,own reader,,,0x0000000140A9AC90
+monstats2,S8v,0xF,own reader,,,0x0000000140A9AC90
+monstats2,HD,0xE8,bit,,0,0x0000000140A9AC90
+monstats2,TR,0xE8,bit,,1,0x0000000140A9AC90
+monstats2,LG,0xE8,bit,,2,0x0000000140A9AC90
+monstats2,RA,0xE8,bit,,3,0x0000000140A9AC90
+monstats2,LA,0xE8,bit,,4,0x0000000140A9AC90
+monstats2,RH,0xE8,bit,,5,0x0000000140A9AC90
+monstats2,LH,0xE8,bit,,6,0x0000000140A9AC90
+monstats2,SH,0xE8,bit,,7,0x0000000140A9AC90
+monstats2,S1,0xE8,bit,,8,0x0000000140A9AC90
+monstats2,S2,0xE8,bit,,9,0x0000000140A9AC90
+monstats2,S3,0xE8,bit,,10,0x0000000140A9AC90
+monstats2,S4,0xE8,bit,,11,0x0000000140A9AC90
+monstats2,S5,0xE8,bit,,12,0x0000000140A9AC90
+monstats2,S6,0xE8,bit,,13,0x0000000140A9AC90
+monstats2,S7,0xE8,bit,,14,0x0000000140A9AC90
+monstats2,S8,0xE8,bit,,15,0x0000000140A9AC90
+monstats2,TotalPieces,0xEC,byte,1,,0x0000000140A9AC90
+monstats2,mDT,0xF0,bit,,0,0x0000000140A9AC90
+monstats2,mNU,0xF0,bit,,1,0x0000000140A9AC90
+monstats2,mWL,0xF0,bit,,2,0x0000000140A9AC90
+monstats2,mGH,0xF0,bit,,3,0x0000000140A9AC90
+monstats2,mA1,0xF0,bit,,4,0x0000000140A9AC90
+monstats2,mA2,0xF0,bit,,5,0x0000000140A9AC90
+monstats2,mBL,0xF0,bit,,6,0x0000000140A9AC90
+monstats2,mSC,0xF0,bit,,7,0x0000000140A9AC90
+monstats2,mS1,0xF0,bit,,8,0x0000000140A9AC90
+monstats2,mS2,0xF0,bit,,9,0x0000000140A9AC90
+monstats2,mS3,0xF0,bit,,10,0x0000000140A9AC90
+monstats2,mS4,0xF0,bit,,11,0x0000000140A9AC90
+monstats2,mDD,0xF0,bit,,12,0x0000000140A9AC90
+monstats2,mKB,0xF0,bit,,13,0x0000000140A9AC90
+monstats2,mSQ,0xF0,bit,,14,0x0000000140A9AC90
+monstats2,mRN,0xF0,bit,,15,0x0000000140A9AC90
+monstats2,dDT,0xF4,byte,1,,0x0000000140A9AC90
+monstats2,dNU,0xF5,byte,1,,0x0000000140A9AC90
+monstats2,dWL,0xF6,byte,1,,0x0000000140A9AC90
+monstats2,dGH,0xF7,byte,1,,0x0000000140A9AC90
+monstats2,dA1,0xF8,byte,1,,0x0000000140A9AC90
+monstats2,dA2,0xF9,byte,1,,0x0000000140A9AC90
+monstats2,dBL,0xFA,byte,1,,0x0000000140A9AC90
+monstats2,dSC,0xFB,byte,1,,0x0000000140A9AC90
+monstats2,dS1,0xFC,byte,1,,0x0000000140A9AC90
+monstats2,dS2,0xFD,byte,1,,0x0000000140A9AC90
+monstats2,dS3,0xFE,byte,1,,0x0000000140A9AC90
+monstats2,dS4,0xFF,byte,1,,0x0000000140A9AC90
+monstats2,dDD,0x100,byte,1,,0x0000000140A9AC90
+monstats2,dKB,0x101,byte,1,,0x0000000140A9AC90
+monstats2,dSQ,0x102,byte,1,,0x0000000140A9AC90
+monstats2,dRN,0x103,byte,1,,0x0000000140A9AC90
+monstats2,A1mv,0x104,bit,,4,0x0000000140A9AC90
+monstats2,A2mv,0x104,bit,,5,0x0000000140A9AC90
+monstats2,SCmv,0x104,bit,,7,0x0000000140A9AC90
+monstats2,S1mv,0x104,bit,,8,0x0000000140A9AC90
+monstats2,S2mv,0x104,bit,,9,0x0000000140A9AC90
+monstats2,S3mv,0x104,bit,,10,0x0000000140A9AC90
+monstats2,S4mv,0x104,bit,,11,0x0000000140A9AC90
+monstats2,noGfxHitTest,0x4,bit,,0,0x0000000140A9AC90
+monstats2,htTop,0x10E,short,2,,0x0000000140A9AC90
+monstats2,htLeft,0x110,short,2,,0x0000000140A9AC90
+monstats2,htWidth,0x112,short,2,,0x0000000140A9AC90
+monstats2,htHeight,0x114,short,2,,0x0000000140A9AC90
+monstats2,restore,0x125,byte,1,,0x0000000140A9AC90
+monstats2,automapCel,0x118,int,4,,0x0000000140A9AC90
+monstats2,noMap,0x4,bit,,1,0x0000000140A9AC90
+monstats2,noOvly,0x4,bit,,2,0x0000000140A9AC90
+monstats2,isSel,0x4,bit,,3,0x0000000140A9AC90
+monstats2,alSel,0x4,bit,,4,0x0000000140A9AC90
+monstats2,noSel,0x4,bit,,5,0x0000000140A9AC90
+monstats2,shiftSel,0x4,bit,,6,0x0000000140A9AC90
+monstats2,corpseSel,0x4,bit,,7,0x0000000140A9AC90
+monstats2,revive,0x4,bit,,8,0x0000000140A9AC90
+monstats2,limitCorpses,0x4,bit,,21,0x0000000140A9AC90
+monstats2,isAtt,0x4,bit,,9,0x0000000140A9AC90
+monstats2,large,0x4,bit,,11,0x0000000140A9AC90
+monstats2,small,0x4,bit,,10,0x0000000140A9AC90
+monstats2,soft,0x4,bit,,12,0x0000000140A9AC90
+monstats2,critter,0x4,bit,,13,0x0000000140A9AC90
+monstats2,inert,0x4,bit,,17,0x0000000140A9AC90
+monstats2,objCol,0x4,bit,,18,0x0000000140A9AC90
+monstats2,deadCol,0x4,bit,,19,0x0000000140A9AC90
+monstats2,unflatDead,0x4,bit,,20,0x0000000140A9AC90
+monstats2,shadow,0x4,bit,,14,0x0000000140A9AC90
+monstats2,noUniqueShift,0x4,bit,,15,0x0000000140A9AC90
+monstats2,compositeDeath,0x4,bit,,16,0x0000000140A9AC90
+monstats2,localBlood,0x11C,byte,1,,0x0000000140A9AC90
+monstats2,bleed,0x11D,byte,1,,0x0000000140A9AC90
+monstats2,light,0x11E,byte,1,,0x0000000140A9AC90
+monstats2,light-r,0x11F,byte,1,,0x0000000140A9AC90
+monstats2,light-g,0x120,byte,1,,0x0000000140A9AC90
+monstats2,light-b,0x121,byte,1,,0x0000000140A9AC90
+monstats2,Utrans,0x122,byte,1,,0x0000000140A9AC90
+monstats2,Utrans(N),0x123,byte,1,,0x0000000140A9AC90
+monstats2,Utrans(H),0x124,byte,1,,0x0000000140A9AC90
+monstats2,InfernoLen,0x108,byte,1,,0x0000000140A9AC90
+monstats2,InfernoAnim,0x109,byte,1,,0x0000000140A9AC90
+monstats2,InfernoRollback,0x10A,byte,1,,0x0000000140A9AC90
+monstats2,ResurrectMode,0x10B,code to byte,1,,0x0000000140A9AC90
+monstats2,ResurrectSkill,0x10C,name to short,2,,0x0000000140A9AC90
+monstats2,SpawnUniqueMod,0x126,name to short,2,,0x0000000140A9AC90
+MonProp,Id,0x0,"code, a new row",4,,0x0000000140A9CEE0
+MonProp,prop1,0x4,formula,4,,0x0000000140A9CEE0
+MonProp,par1,0x8,int,4,,0x0000000140A9CEE0
+MonProp,chance1,0x124,byte,1,,0x0000000140A9CEE0
+MonProp,min1,0xC,int,4,,0x0000000140A9CEE0
+MonProp,max1,0x10,int,4,,0x0000000140A9CEE0
+MonProp,prop2,0x14,formula,4,,0x0000000140A9CEE0
+MonProp,chance2,0x125,byte,1,,0x0000000140A9CEE0
+MonProp,par2,0x18,int,4,,0x0000000140A9CEE0
+MonProp,min2,0x1C,int,4,,0x0000000140A9CEE0
+MonProp,max2,0x20,int,4,,0x0000000140A9CEE0
+MonProp,prop3,0x24,formula,4,,0x0000000140A9CEE0
+MonProp,chance3,0x126,byte,1,,0x0000000140A9CEE0
+MonProp,par3,0x28,int,4,,0x0000000140A9CEE0
+MonProp,min3,0x2C,int,4,,0x0000000140A9CEE0
+MonProp,max3,0x30,int,4,,0x0000000140A9CEE0
+MonProp,prop4,0x34,formula,4,,0x0000000140A9CEE0
+MonProp,chance4,0x127,byte,1,,0x0000000140A9CEE0
+MonProp,par4,0x38,int,4,,0x0000000140A9CEE0
+MonProp,min4,0x3C,int,4,,0x0000000140A9CEE0
+MonProp,max4,0x40,int,4,,0x0000000140A9CEE0
+MonProp,prop5,0x44,formula,4,,0x0000000140A9CEE0
+MonProp,chance5,0x128,byte,1,,0x0000000140A9CEE0
+MonProp,par5,0x48,int,4,,0x0000000140A9CEE0
+MonProp,min5,0x4C,int,4,,0x0000000140A9CEE0
+MonProp,max5,0x50,int,4,,0x0000000140A9CEE0
+MonProp,prop6,0x54,formula,4,,0x0000000140A9CEE0
+MonProp,chance6,0x129,byte,1,,0x0000000140A9CEE0
+MonProp,par6,0x58,int,4,,0x0000000140A9CEE0
+MonProp,min6,0x5C,int,4,,0x0000000140A9CEE0
+MonProp,max6,0x60,int,4,,0x0000000140A9CEE0
+MonProp,prop1 (N),0x64,formula,4,,0x0000000140A9CEE0
+MonProp,chance1 (N),0x12A,byte,1,,0x0000000140A9CEE0
+MonProp,par1 (N),0x68,int,4,,0x0000000140A9CEE0
+MonProp,min1 (N),0x6C,int,4,,0x0000000140A9CEE0
+MonProp,max1 (N),0x70,int,4,,0x0000000140A9CEE0
+MonProp,prop2 (N),0x74,formula,4,,0x0000000140A9CEE0
+MonProp,chance2 (N),0x12B,byte,1,,0x0000000140A9CEE0
+MonProp,par2 (N),0x78,int,4,,0x0000000140A9CEE0
+MonProp,min2 (N),0x7C,int,4,,0x0000000140A9CEE0
+MonProp,max2 (N),0x80,int,4,,0x0000000140A9CEE0
+MonProp,prop3 (N),0x84,formula,4,,0x0000000140A9CEE0
+MonProp,chance3 (N),0x12C,byte,1,,0x0000000140A9CEE0
+MonProp,par3 (N),0x88,int,4,,0x0000000140A9CEE0
+MonProp,min3 (N),0x8C,int,4,,0x0000000140A9CEE0
+MonProp,max3 (N),0x90,int,4,,0x0000000140A9CEE0
+MonProp,prop4 (N),0x94,formula,4,,0x0000000140A9CEE0
+MonProp,chance4 (N),0x12D,byte,1,,0x0000000140A9CEE0
+MonProp,par4 (N),0x98,int,4,,0x0000000140A9CEE0
+MonProp,min4 (N),0x9C,int,4,,0x0000000140A9CEE0
+MonProp,max4 (N),0xA0,int,4,,0x0000000140A9CEE0
+MonProp,prop5 (N),0xA4,formula,4,,0x0000000140A9CEE0
+MonProp,chance5 (N),0x12E,byte,1,,0x0000000140A9CEE0
+MonProp,par5 (N),0xA8,int,4,,0x0000000140A9CEE0
+MonProp,min5 (N),0xAC,int,4,,0x0000000140A9CEE0
+MonProp,max5 (N),0xB0,int,4,,0x0000000140A9CEE0
+MonProp,prop6 (N),0xB4,formula,4,,0x0000000140A9CEE0
+MonProp,chance6 (N),0x12F,byte,1,,0x0000000140A9CEE0
+MonProp,par6 (N),0xB8,int,4,,0x0000000140A9CEE0
+MonProp,min6 (N),0xBC,int,4,,0x0000000140A9CEE0
+MonProp,max6 (N),0xC0,int,4,,0x0000000140A9CEE0
+MonProp,prop1 (H),0xC4,formula,4,,0x0000000140A9CEE0
+MonProp,chance1 (H),0x130,byte,1,,0x0000000140A9CEE0
+MonProp,par1 (H),0xC8,int,4,,0x0000000140A9CEE0
+MonProp,min1 (H),0xCC,int,4,,0x0000000140A9CEE0
+MonProp,max1 (H),0xD0,int,4,,0x0000000140A9CEE0
+MonProp,prop2 (H),0xD4,formula,4,,0x0000000140A9CEE0
+MonProp,chance2 (H),0x131,byte,1,,0x0000000140A9CEE0
+MonProp,par2 (H),0xD8,int,4,,0x0000000140A9CEE0
+MonProp,min2 (H),0xDC,int,4,,0x0000000140A9CEE0
+MonProp,max2 (H),0xE0,int,4,,0x0000000140A9CEE0
+MonProp,prop3 (H),0xE4,formula,4,,0x0000000140A9CEE0
+MonProp,chance3 (H),0x132,byte,1,,0x0000000140A9CEE0
+MonProp,par3 (H),0xE8,int,4,,0x0000000140A9CEE0
+MonProp,min3 (H),0xEC,int,4,,0x0000000140A9CEE0
+MonProp,max3 (H),0xF0,int,4,,0x0000000140A9CEE0
+MonProp,prop4 (H),0xF4,formula,4,,0x0000000140A9CEE0
+MonProp,chance4 (H),0x133,byte,1,,0x0000000140A9CEE0
+MonProp,par4 (H),0xF8,int,4,,0x0000000140A9CEE0
+MonProp,min4 (H),0xFC,int,4,,0x0000000140A9CEE0
+MonProp,max4 (H),0x100,int,4,,0x0000000140A9CEE0
+MonProp,prop5 (H),0x104,formula,4,,0x0000000140A9CEE0
+MonProp,chance5 (H),0x134,byte,1,,0x0000000140A9CEE0
+MonProp,par5 (H),0x108,int,4,,0x0000000140A9CEE0
+MonProp,min5 (H),0x10C,int,4,,0x0000000140A9CEE0
+MonProp,max5 (H),0x110,int,4,,0x0000000140A9CEE0
+MonProp,prop6 (H),0x114,formula,4,,0x0000000140A9CEE0
+MonProp,chance6 (H),0x135,byte,1,,0x0000000140A9CEE0
+MonProp,par6 (H),0x118,int,4,,0x0000000140A9CEE0
+MonProp,min6 (H),0x11C,int,4,,0x0000000140A9CEE0
+MonProp,max6 (H),0x120,int,4,,0x0000000140A9CEE0
+MonLvl,AC,0x0,int,4,,0x0000000140A9E600
+MonLvl,AC(N),0x4,int,4,,0x0000000140A9E600
+MonLvl,AC(H),0x8,int,4,,0x0000000140A9E600
+MonLvl,TH,0x18,int,4,,0x0000000140A9E600
+MonLvl,TH(N),0x1C,int,4,,0x0000000140A9E600
+MonLvl,TH(H),0x20,int,4,,0x0000000140A9E600
+MonLvl,HP,0x30,int,4,,0x0000000140A9E600
+MonLvl,HP(N),0x34,int,4,,0x0000000140A9E600
+MonLvl,HP(H),0x38,int,4,,0x0000000140A9E600
+MonLvl,DM,0x48,int,4,,0x0000000140A9E600
+MonLvl,DM(N),0x4C,int,4,,0x0000000140A9E600
+MonLvl,DM(H),0x50,int,4,,0x0000000140A9E600
+MonLvl,XP,0x60,int,4,,0x0000000140A9E600
+MonLvl,XP(N),0x64,int,4,,0x0000000140A9E600
+MonLvl,XP(H),0x68,int,4,,0x0000000140A9E600
+MonLvl,L-AC,0xC,int,4,,0x0000000140A9E600
+MonLvl,L-AC(N),0x10,int,4,,0x0000000140A9E600
+MonLvl,L-AC(H),0x14,int,4,,0x0000000140A9E600
+MonLvl,L-TH,0x24,int,4,,0x0000000140A9E600
+MonLvl,L-TH(N),0x28,int,4,,0x0000000140A9E600
+MonLvl,L-TH(H),0x2C,int,4,,0x0000000140A9E600
+MonLvl,L-HP,0x3C,int,4,,0x0000000140A9E600
+MonLvl,L-HP(N),0x40,int,4,,0x0000000140A9E600
+MonLvl,L-HP(H),0x44,int,4,,0x0000000140A9E600
+MonLvl,L-DM,0x54,int,4,,0x0000000140A9E600
+MonLvl,L-DM(N),0x58,int,4,,0x0000000140A9E600
+MonLvl,L-DM(H),0x5C,int,4,,0x0000000140A9E600
+MonLvl,L-XP,0x6C,int,4,,0x0000000140A9E600
+MonLvl,L-XP(N),0x70,int,4,,0x0000000140A9E600
+MonLvl,L-XP(H),0x74,int,4,,0x0000000140A9E600
+MonPreset,Act,0x0,byte,1,,0x0000000140A9EF80
+MonPreset,Place,0x0,own reader,,,0x0000000140A9EF80
+monseq,sequence,0x0,"name, a new row",2,,0x0000000140A9F3A0
+monseq,mode,0x2,code to byte,1,,0x0000000140A9F3A0
+monseq,frame,0x3,byte,1,,0x0000000140A9F3A0
+monseq,dir,0x4,byte,1,,0x0000000140A9F3A0
+monseq,event,0x5,byte,1,,0x0000000140A9F3A0
+monequip,monster,0x0,name to short,2,,0x0000000140A9F810
+monequip,level,0x2,short,2,,0x0000000140A9F810
+monequip,oninit,0x4,byte,1,,0x0000000140A9F810
+monequip,item1,0x8,item code,4,,0x0000000140A9F810
+monequip,loc1,0x14,code to byte,1,,0x0000000140A9F810
+monequip,mod1,0x17,byte,1,,0x0000000140A9F810
+monequip,item2,0xC,item code,4,,0x0000000140A9F810
+monequip,loc2,0x15,code to byte,1,,0x0000000140A9F810
+monequip,mod2,0x18,byte,1,,0x0000000140A9F810
+monequip,item3,0x10,item code,4,,0x0000000140A9F810
+monequip,loc3,0x16,code to byte,1,,0x0000000140A9F810
+monequip,mod3,0x19,byte,1,,0x0000000140A9F810
+MonPet,monster,0x0,formula,4,,0x0000000140A9FEB0
+MonPet,hirelingAlternateVoice,0x4,bit,,0,0x0000000140A9FEB0
+MonPet,consumestat1,0x8,name to short,2,,0x0000000140A9FEB0
+MonPet,consumepar1,0x14,formula,4,,0x0000000140A9FEB0
+MonPet,consumecalc1,0x28,formula,4,,0x0000000140A9FEB0
+MonPet,consumestat2,0xA,name to short,2,,0x0000000140A9FEB0
+MonPet,consumepar2,0x18,formula,4,,0x0000000140A9FEB0
+MonPet,consumecalc2,0x2C,formula,4,,0x0000000140A9FEB0
+MonPet,consumestat3,0xC,name to short,2,,0x0000000140A9FEB0
+MonPet,consumepar3,0x1C,formula,4,,0x0000000140A9FEB0
+MonPet,consumecalc3,0x30,formula,4,,0x0000000140A9FEB0
+MonPet,consumestat4,0xE,name to short,2,,0x0000000140A9FEB0
+MonPet,consumepar4,0x20,formula,4,,0x0000000140A9FEB0
+MonPet,consumecalc4,0x34,formula,4,,0x0000000140A9FEB0
+MonPet,consumestat5,0x10,name to short,2,,0x0000000140A9FEB0
+MonPet,consumepar5,0x24,formula,4,,0x0000000140A9FEB0
+MonPet,consumecalc5,0x38,formula,4,,0x0000000140A9FEB0
+MonPet,numunderlingcalc,0x3C,formula,4,,0x0000000140A9FEB0
+MonPet,bindchancecalc,0x40,formula,4,,0x0000000140A9FEB0
+objects,Class,0x0,"name, a new row, also as text",2,,0x0000000140A829B0
+objects,Name,0x42,text,64,,0x0000000140A829B0
+objects,Token,0x82,text,2,,0x0000000140A829B0
+objects,Selectable0,0x85,byte,1,,0x0000000140A829B0
+objects,Selectable1,0x86,byte,1,,0x0000000140A829B0
+objects,Selectable2,0x87,byte,1,,0x0000000140A829B0
+objects,Selectable3,0x88,byte,1,,0x0000000140A829B0
+objects,Selectable4,0x89,byte,1,,0x0000000140A829B0
+objects,Selectable5,0x8A,byte,1,,0x0000000140A829B0
+objects,Selectable6,0x8B,byte,1,,0x0000000140A829B0
+objects,Selectable7,0x8C,byte,1,,0x0000000140A829B0
+objects,SizeX,0x90,int,4,,0x0000000140A829B0
+objects,SizeY,0x94,int,4,,0x0000000140A829B0
+objects,FrameCnt0,0x98,int,4,,0x0000000140A829B0
+objects,FrameCnt1,0x9C,int,4,,0x0000000140A829B0
+objects,FrameCnt2,0xA0,int,4,,0x0000000140A829B0
+objects,FrameCnt3,0xA4,int,4,,0x0000000140A829B0
+objects,FrameCnt4,0xA8,int,4,,0x0000000140A829B0
+objects,FrameCnt5,0xAC,int,4,,0x0000000140A829B0
+objects,FrameCnt6,0xB0,int,4,,0x0000000140A829B0
+objects,FrameCnt7,0xB4,int,4,,0x0000000140A829B0
+objects,FrameDelta0,0xB8,short,2,,0x0000000140A829B0
+objects,FrameDelta1,0xBA,short,2,,0x0000000140A829B0
+objects,FrameDelta2,0xBC,short,2,,0x0000000140A829B0
+objects,FrameDelta3,0xBE,short,2,,0x0000000140A829B0
+objects,FrameDelta4,0xC0,short,2,,0x0000000140A829B0
+objects,FrameDelta5,0xC2,short,2,,0x0000000140A829B0
+objects,FrameDelta6,0xC4,short,2,,0x0000000140A829B0
+objects,FrameDelta7,0xC6,short,2,,0x0000000140A829B0
+objects,CycleAnim0,0xC8,byte,1,,0x0000000140A829B0
+objects,CycleAnim1,0xC9,byte,1,,0x0000000140A829B0
+objects,CycleAnim2,0xCA,byte,1,,0x0000000140A829B0
+objects,CycleAnim3,0xCB,byte,1,,0x0000000140A829B0
+objects,CycleAnim4,0xCC,byte,1,,0x0000000140A829B0
+objects,CycleAnim5,0xCD,byte,1,,0x0000000140A829B0
+objects,CycleAnim6,0xCE,byte,1,,0x0000000140A829B0
+objects,CycleAnim7,0xCF,byte,1,,0x0000000140A829B0
+objects,Lit0,0xD0,byte,1,,0x0000000140A829B0
+objects,Lit1,0xD1,byte,1,,0x0000000140A829B0
+objects,Lit2,0xD2,byte,1,,0x0000000140A829B0
+objects,Lit3,0xD3,byte,1,,0x0000000140A829B0
+objects,Lit4,0xD4,byte,1,,0x0000000140A829B0
+objects,Lit5,0xD5,byte,1,,0x0000000140A829B0
+objects,Lit6,0xD6,byte,1,,0x0000000140A829B0
+objects,Lit7,0xD7,byte,1,,0x0000000140A829B0
+objects,BlocksLight0,0xD8,byte,1,,0x0000000140A829B0
+objects,BlocksLight1,0xD9,byte,1,,0x0000000140A829B0
+objects,BlocksLight2,0xDA,byte,1,,0x0000000140A829B0
+objects,BlocksLight3,0xDB,byte,1,,0x0000000140A829B0
+objects,BlocksLight4,0xDC,byte,1,,0x0000000140A829B0
+objects,BlocksLight5,0xDD,byte,1,,0x0000000140A829B0
+objects,BlocksLight6,0xDE,byte,1,,0x0000000140A829B0
+objects,BlocksLight7,0xDF,byte,1,,0x0000000140A829B0
+objects,HasCollision0,0xE0,byte,1,,0x0000000140A829B0
+objects,HasCollision1,0xE1,byte,1,,0x0000000140A829B0
+objects,HasCollision2,0xE2,byte,1,,0x0000000140A829B0
+objects,HasCollision3,0xE3,byte,1,,0x0000000140A829B0
+objects,HasCollision4,0xE4,byte,1,,0x0000000140A829B0
+objects,HasCollision5,0xE5,byte,1,,0x0000000140A829B0
+objects,HasCollision6,0xE6,byte,1,,0x0000000140A829B0
+objects,HasCollision7,0xE7,byte,1,,0x0000000140A829B0
+objects,IsAttackable0,0xE8,byte,1,,0x0000000140A829B0
+objects,Start0,0xE9,byte,1,,0x0000000140A829B0
+objects,Start1,0xEA,byte,1,,0x0000000140A829B0
+objects,Start2,0xEB,byte,1,,0x0000000140A829B0
+objects,Start3,0xEC,byte,1,,0x0000000140A829B0
+objects,Start4,0xED,byte,1,,0x0000000140A829B0
+objects,Start5,0xEE,byte,1,,0x0000000140A829B0
+objects,Start6,0xEF,byte,1,,0x0000000140A829B0
+objects,Start7,0xF0,byte,1,,0x0000000140A829B0
+objects,OrderFlag0,0xF1,byte,1,,0x0000000140A829B0
+objects,OrderFlag1,0xF2,byte,1,,0x0000000140A829B0
+objects,OrderFlag2,0xF3,byte,1,,0x0000000140A829B0
+objects,OrderFlag3,0xF4,byte,1,,0x0000000140A829B0
+objects,OrderFlag4,0xF5,byte,1,,0x0000000140A829B0
+objects,OrderFlag5,0xF6,byte,1,,0x0000000140A829B0
+objects,OrderFlag6,0xF7,byte,1,,0x0000000140A829B0
+objects,OrderFlag7,0xF8,byte,1,,0x0000000140A829B0
+objects,EnvEffect,0xF9,byte,1,,0x0000000140A829B0
+objects,IsDoor,0xFA,byte,1,,0x0000000140A829B0
+objects,BlocksVis,0xFB,byte,1,,0x0000000140A829B0
+objects,Orientation,0xFC,byte,1,,0x0000000140A829B0
+objects,PreOperate,0xFD,byte,1,,0x0000000140A829B0
+objects,Mode0,0xFE,byte,1,,0x0000000140A829B0
+objects,Mode1,0xFF,byte,1,,0x0000000140A829B0
+objects,Mode2,0x100,byte,1,,0x0000000140A829B0
+objects,Mode3,0x101,byte,1,,0x0000000140A829B0
+objects,Mode4,0x102,byte,1,,0x0000000140A829B0
+objects,Mode5,0x103,byte,1,,0x0000000140A829B0
+objects,Mode6,0x104,byte,1,,0x0000000140A829B0
+objects,Mode7,0x105,byte,1,,0x0000000140A829B0
+objects,Xoffset,0x108,int,4,,0x0000000140A829B0
+objects,Yoffset,0x10C,int,4,,0x0000000140A829B0
+objects,Draw,0x110,byte,1,,0x0000000140A829B0
+objects,HD,0x111,byte,1,,0x0000000140A829B0
+objects,TR,0x112,byte,1,,0x0000000140A829B0
+objects,LG,0x113,byte,1,,0x0000000140A829B0
+objects,RA,0x114,byte,1,,0x0000000140A829B0
+objects,LA,0x115,byte,1,,0x0000000140A829B0
+objects,RH,0x116,byte,1,,0x0000000140A829B0
+objects,LH,0x117,byte,1,,0x0000000140A829B0
+objects,SH,0x118,byte,1,,0x0000000140A829B0
+objects,S1,0x119,byte,1,,0x0000000140A829B0
+objects,S2,0x11A,byte,1,,0x0000000140A829B0
+objects,S3,0x11B,byte,1,,0x0000000140A829B0
+objects,S4,0x11C,byte,1,,0x0000000140A829B0
+objects,S5,0x11D,byte,1,,0x0000000140A829B0
+objects,S6,0x11E,byte,1,,0x0000000140A829B0
+objects,S7,0x11F,byte,1,,0x0000000140A829B0
+objects,S8,0x120,byte,1,,0x0000000140A829B0
+objects,TotalPieces,0x121,byte,1,,0x0000000140A829B0
+objects,XSpace,0x122,byte,1,,0x0000000140A829B0
+objects,YSpace,0x123,byte,1,,0x0000000140A829B0
+objects,Red,0x124,byte,1,,0x0000000140A829B0
+objects,Green,0x125,byte,1,,0x0000000140A829B0
+objects,Blue,0x126,byte,1,,0x0000000140A829B0
+objects,SubClass,0x127,byte,1,,0x0000000140A829B0
+objects,NameOffset,0x128,int,4,,0x0000000140A829B0
+objects,MonsterOK,0x12D,byte,1,,0x0000000140A829B0
+objects,ShrineFunction,0x12E,byte,1,,0x0000000140A829B0
+objects,Restore,0x131,byte,1,,0x0000000140A829B0
+objects,RestoreVirgins,0x132,byte,1,,0x0000000140A829B0
+objects,Parm0,0x134,int,4,,0x0000000140A829B0
+objects,Parm1,0x138,int,4,,0x0000000140A829B0
+objects,Parm2,0x13C,int,4,,0x0000000140A829B0
+objects,Parm3,0x140,int,4,,0x0000000140A829B0
+objects,Parm4,0x144,int,4,,0x0000000140A829B0
+objects,Lockable,0x12F,byte,1,,0x0000000140A829B0
+objects,Gore,0x130,byte,1,,0x0000000140A829B0
+objects,Sync,0x133,byte,1,,0x0000000140A829B0
+objects,Damage,0x148,byte,1,,0x0000000140A829B0
+objects,CollisionSubst,0x149,byte,1,,0x0000000140A829B0
+objects,Left,0x14C,int,4,,0x0000000140A829B0
+objects,Top,0x150,int,4,,0x0000000140A829B0
+objects,Width,0x154,int,4,,0x0000000140A829B0
+objects,Height,0x158,int,4,,0x0000000140A829B0
+objects,OperateFn,0x15E,byte,1,,0x0000000140A829B0
+objects,PopulateFn,0x15D,byte,1,,0x0000000140A829B0
+objects,ClientFn,0x15F,byte,1,,0x0000000140A829B0
+objects,InitFn,0x15C,byte,1,,0x0000000140A829B0
+objects,Overlay,0x160,byte,1,,0x0000000140A829B0
+objects,BlockMissile,0x161,byte,1,,0x0000000140A829B0
+objects,DrawUnder,0x162,byte,1,,0x0000000140A829B0
+objects,OpenWarp,0x163,byte,1,,0x0000000140A829B0
+objects,AutoMap,0x164,int,4,,0x0000000140A829B0
+objgroup,ID0,0x0,int,4,,0x0000000140A84E20
+objgroup,DENSITY0,0x20,byte,1,,0x0000000140A84E20
+objgroup,PROB0,0x28,byte,1,,0x0000000140A84E20
+objgroup,ID1,0x4,int,4,,0x0000000140A84E20
+objgroup,DENSITY1,0x21,byte,1,,0x0000000140A84E20
+objgroup,PROB1,0x29,byte,1,,0x0000000140A84E20
+objgroup,ID2,0x8,int,4,,0x0000000140A84E20
+objgroup,DENSITY2,0x22,byte,1,,0x0000000140A84E20
+objgroup,PROB2,0x2A,byte,1,,0x0000000140A84E20
+objgroup,ID3,0xC,int,4,,0x0000000140A84E20
+objgroup,DENSITY3,0x23,byte,1,,0x0000000140A84E20
+objgroup,PROB3,0x2B,byte,1,,0x0000000140A84E20
+objgroup,ID4,0x10,int,4,,0x0000000140A84E20
+objgroup,DENSITY4,0x24,byte,1,,0x0000000140A84E20
+objgroup,PROB4,0x2C,byte,1,,0x0000000140A84E20
+objgroup,ID5,0x14,int,4,,0x0000000140A84E20
+objgroup,DENSITY5,0x25,byte,1,,0x0000000140A84E20
+objgroup,PROB5,0x2D,byte,1,,0x0000000140A84E20
+objgroup,ID6,0x18,int,4,,0x0000000140A84E20
+objgroup,DENSITY6,0x26,byte,1,,0x0000000140A84E20
+objgroup,PROB6,0x2E,byte,1,,0x0000000140A84E20
+objgroup,ID7,0x1C,int,4,,0x0000000140A84E20
+objgroup,DENSITY7,0x27,byte,1,,0x0000000140A84E20
+objgroup,PROB7,0x2F,byte,1,,0x0000000140A84E20
+shrines,Code,0x0,byte,1,,0x0000000140A854D0
+shrines,Arg0,0x4,int,4,,0x0000000140A854D0
+shrines,Arg1,0x8,int,4,,0x0000000140A854D0
+shrines,Duration in frames,0xC,int,4,,0x0000000140A854D0
+shrines,reset time in minutes,0x10,byte,1,,0x0000000140A854D0
+shrines,StringName,0x12,"text id, short",2,,0x0000000140A854D0
+shrines,StringPhrase,0x14,"text id, short",2,,0x0000000140A854D0
+shrines,effectclass,0x16,byte,1,,0x0000000140A854D0
+shrines,LevelMin,0x18,int,4,,0x0000000140A854D0
+Overlay,overlay,0x0,"name, a new row, also as text",2,,0x0000000140B2BEA0
+Overlay,Filename,0x32,text,64,,0x0000000140B2BEA0
+Overlay,version,0x72,short,2,,0x0000000140B2BEA0
+Overlay,Character,0x74,text,48,,0x0000000140B2BEA0
+Overlay,PreDraw,0xA4,byte,1,,0x0000000140B2BEA0
+Overlay,1ofN,0xA8,int,4,,0x0000000140B2BEA0
+Overlay,Xoffset,0xAC,int,4,,0x0000000140B2BEA0
+Overlay,Yoffset,0xB0,int,4,,0x0000000140B2BEA0
+Overlay,Height1,0xB4,int,4,,0x0000000140B2BEA0
+Overlay,Height2,0xB8,int,4,,0x0000000140B2BEA0
+Overlay,Height3,0xBC,int,4,,0x0000000140B2BEA0
+Overlay,Height4,0xC0,int,4,,0x0000000140B2BEA0
+Overlay,AnimRate,0xC4,int,4,,0x0000000140B2BEA0
+Overlay,LoopWaitTime,0xD0,int,4,,0x0000000140B2BEA0
+Overlay,Trans,0xD4,byte,1,,0x0000000140B2BEA0
+Overlay,InitRadius,0xC8,int,4,,0x0000000140B2BEA0
+Overlay,Radius,0xCC,int,4,,0x0000000140B2BEA0
+Overlay,Red,0xD5,byte,1,,0x0000000140B2BEA0
+Overlay,Green,0xD6,byte,1,,0x0000000140B2BEA0
+Overlay,Blue,0xD7,byte,1,,0x0000000140B2BEA0
+Overlay,NumDirections,0xD8,byte,1,,0x0000000140B2BEA0
+Overlay,LocalBlood,0xD9,byte,1,,0x0000000140B2BEA0
+Overlay,WeaponStateFlags,0xDA,byte,1,,0x0000000140B2BEA0
+Overlay,WeaponStateGroup,0xDB,byte,1,,0x0000000140B2BEA0
+Overlay,StartSound,0xDC,name to short,2,,0x0000000140B2BEA0
+sounds,Sound,0x0,"name, a new row, also as text",2,,0x0000000140ADF6E0
+sounds,Filename,0x32,text,100,,0x0000000140ADF6E0
+sounds,Volume Min,0xB5,byte,1,,0x0000000140ADF6E0
+sounds,Volume Max,0xB6,byte,1,,0x0000000140ADF6E0
+sounds,Group Weight,0xB3,byte,1,,0x0000000140ADF6E0
+sounds,Pitch Min,0xB7,short,2,,0x0000000140ADF6E0
+sounds,Pitch Max,0xB9,short,2,,0x0000000140ADF6E0
+sounds,Redirect,0xBB,name to int,4,,0x0000000140ADF6E0
+sounds,Channel,0xD4,text,100,,0x0000000140ADF6E0
+sounds,IsMusic,0xAF,bit,,0,0x0000000140ADF6E0
+sounds,IsLocal,0xAF,bit,,1,0x0000000140ADF6E0
+sounds,IsAmbientScene,0xAF,bit,,2,0x0000000140ADF6E0
+sounds,IsAmbientEvent,0xAF,bit,,3,0x0000000140ADF6E0
+sounds,IsUI,0xAF,bit,,4,0x0000000140ADF6E0
+sounds,Group Size,0x96,byte,1,,0x0000000140ADF6E0
+sounds,Loop,0xAF,bit,,12,0x0000000140ADF6E0
+sounds,Fade In,0x97,byte,1,,0x0000000140ADF6E0
+sounds,Fade Out,0x98,byte,1,,0x0000000140ADF6E0
+sounds,Defer Inst,0xAF,bit,,6,0x0000000140ADF6E0
+sounds,Stop Inst,0xAF,bit,,7,0x0000000140ADF6E0
+sounds,Duration,0x9A,short,2,,0x0000000140ADF6E0
+sounds,Compound,0x9C,short,2,,0x0000000140ADF6E0
+sounds,Falloff,0x9E,int,4,,0x0000000140ADF6E0
+sounds,Priority,0xA2,byte,1,,0x0000000140ADF6E0
+sounds,LFEMix,0xC3,short,2,,0x0000000140ADF6E0
+sounds,Stream,0xAF,bit,,5,0x0000000140ADF6E0
+sounds,HDOptOut,0xAF,bit,,13,0x0000000140ADF6E0
+sounds,Is2D,0xAF,bit,,8,0x0000000140ADF6E0
+sounds,Tracking,0xAF,bit,,9,0x0000000140ADF6E0
+sounds,3dSpread,0xC5,short,2,,0x0000000140ADF6E0
+sounds,Solo,0xAF,bit,,10,0x0000000140ADF6E0
+sounds,Music Vol,0xAF,bit,,11,0x0000000140ADF6E0
+sounds,Block 1,0xA3,int,4,,0x0000000140ADF6E0
+sounds,Block 2,0xA7,int,4,,0x0000000140ADF6E0
+sounds,Block 3,0xAB,int,4,,0x0000000140ADF6E0
+sounds,Delay,0x99,byte,1,,0x0000000140ADF6E0
+soundenviron,Handle,0x0,"name, a new row, also as text",2,,0x0000000140AE0180
+soundenviron,Song,0x34,name to int,4,,0x0000000140AE0180
+soundenviron,Indoors,0x38,byte,1,,0x0000000140AE0180
+soundenviron,Day Ambience,0x3C,name to int,4,,0x0000000140AE0180
+soundenviron,Night Ambience,0x40,name to int,4,,0x0000000140AE0180
+soundenviron,Day Event,0x44,name to int,4,,0x0000000140AE0180
+soundenviron,Night Event,0x48,name to int,4,,0x0000000140AE0180
+soundenviron,Event Delay,0x4C,int,4,,0x0000000140AE0180
+soundenviron,Material 1,0x50,int,4,,0x0000000140AE0180
+soundenviron,Material 2,0x54,int,4,,0x0000000140AE0180
+soundenviron,HD Day Ambience,0x58,name to int,4,,0x0000000140AE0180
+soundenviron,HD Night Ambience,0x5C,name to int,4,,0x0000000140AE0180
+soundenviron,HD Day Event,0x60,name to int,4,,0x0000000140AE0180
+soundenviron,HD Night Event,0x64,name to int,4,,0x0000000140AE0180
+soundenviron,HD Event Delay,0x68,int,4,,0x0000000140AE0180
+soundenviron,HD Material 1,0x6C,int,4,,0x0000000140AE0180
+soundenviron,HD Material 2,0x70,int,4,,0x0000000140AE0180
+soundenviron,SFX EAX Environ,0x74,int,4,,0x0000000140AE0180
+soundenviron,SFX EAX Room Vol,0x78,int,4,,0x0000000140AE0180
+soundenviron,SFX EAX Room HF,0x7C,int,4,,0x0000000140AE0180
+soundenviron,SFX EAX Decay Time,0x80,int,4,,0x0000000140AE0180
+soundenviron,SFX EAX Decay HF,0x84,int,4,,0x0000000140AE0180
+soundenviron,SFX EAX Reflect,0x88,int,4,,0x0000000140AE0180
+soundenviron,SFX EAX Reflect Delay,0x8C,int,4,,0x0000000140AE0180
+soundenviron,SFX EAX Reverb,0x90,int,4,,0x0000000140AE0180
+soundenviron,SFX EAX Rev Delay,0x94,int,4,,0x0000000140AE0180
+soundenviron,VOX EAX Environ,0x98,int,4,,0x0000000140AE0180
+soundenviron,VOX EAX Room Vol,0x9C,int,4,,0x0000000140AE0180
+soundenviron,VOX EAX Room HF,0xA0,int,4,,0x0000000140AE0180
+soundenviron,VOX EAX Decay Time,0xA4,int,4,,0x0000000140AE0180
+soundenviron,VOX EAX Decay HF,0xA8,int,4,,0x0000000140AE0180
+soundenviron,VOX EAX Reflect,0xAC,int,4,,0x0000000140AE0180
+soundenviron,VOX EAX Reflect Delay,0xB0,int,4,,0x0000000140AE0180
+soundenviron,VOX EAX Reverb,0xB4,int,4,,0x0000000140AE0180
+soundenviron,VOX EAX Rev Delay,0xB8,int,4,,0x0000000140AE0180
+soundenviron,InheritEnvrionment,0xBC,int,4,,0x0000000140AE0180
+objpreset,Index,0x0,number as text,4,,0x0000000140B3F3D0
+objpreset,Act,0x4,number as text,4,,0x0000000140B3F3D0
+objpreset,ObjectClass,0x8,name to int,4,,0x0000000140B3F3D0

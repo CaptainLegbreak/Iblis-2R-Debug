@@ -1206,7 +1206,7 @@ void sub_0000000140724A10(void* pArg1, int nArg2, unsigned char nArg3)
         int nLocal6 = UnitGetClassEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 657);
         unsigned char nLocal7 = UnitGetGameVersion((UNIT const*)pLocal3);
         D2ItemsTxt* pLocal8 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal7, nLocal6);
-        if (!pLocal8 || !pLocal8->n12C)
+        if (!pLocal8 || !pLocal8->useable)
         {
             UNITSND_PlayPlayerSpeech(pLocal1, 21);
             return;

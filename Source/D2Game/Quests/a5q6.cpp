@@ -170,7 +170,7 @@ static int ACT5Q6_UnitIterate_CreateLastPortal(D2GameStrc* ptGame, UNIT* hPlayer
                 {
 #line 132 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q6.cpp"
                     D2ObjectsTxt* ptObjectsTxt = (D2ObjectsTxt*)sub_0000000140A82780(ptGame->gameVersion, UnitGetClassEx(hPortal, __FILE__, __LINE__));
-                    EVENT_SetEvent(ptGame, hPortal, 1, 1 + ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8) , 0, 0, 0);
+                    EVENT_SetEvent(ptGame, hPortal, 1, 1 + ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8) , 0, 0, 0);
                 }
             }
             return 1;

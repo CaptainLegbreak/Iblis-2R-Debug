@@ -582,7 +582,7 @@ static int AIBAAL_GetUberTargetScore(UNIT* hUnit, UNIT* hTarget)
         nLeftLevel = SkillsGetLevel(hTarget, ptLeftSkill, 1, 0);
 #line 118 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiBaal.cpp"
         ptSkillsTxt = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nVersion, sub_00000001409D54B0(ptLeftSkill, __FILE__, __LINE__)));
-        nLeftBonus = ptSkillsTxt->nAiBonus;
+        nLeftBonus = ptSkillsTxt->attackrank;
     }
     D2SkillStrc* ptRightSkill = UNITS_GetRightSkill(hTarget);
     if (ptRightSkill)
@@ -590,7 +590,7 @@ static int AIBAAL_GetUberTargetScore(UNIT* hUnit, UNIT* hTarget)
         nRightLevel = SkillsGetLevel(hTarget, ptRightSkill, 1, 0);
 #line 125 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiBaal.cpp"
         ptSkillsTxt = ((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nVersion, sub_00000001409D54B0(ptRightSkill, __FILE__, __LINE__)));
-        nRightBonus = ptSkillsTxt->nAiBonus;
+        nRightBonus = ptSkillsTxt->attackrank;
     }
     int nSkillScore = (nLeftLevel * nLeftBonus + nRightLevel * nRightBonus) / 4;
     int nReachScore = 0;
@@ -604,7 +604,7 @@ static int AIBAAL_GetUberTargetScore(UNIT* hUnit, UNIT* hTarget)
         D2MonStatsTxt* ptMonStatsTxt = ((D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(nVersion, UnitGetClassEx(hTarget, __FILE__, __LINE__)));
         if (!ptMonStatsTxt)
             return 0;
-        if (ptMonStatsTxt->nThreat <= 1)
+        if (ptMonStatsTxt->threat <= 1)
             return 0;
     }
     int nScore = ((nReachScore + nHomeScore) * 5 + nFrozenScore * 4 + nLifeScore * 3 + (nResistScore + (nSkillScore + nDamageScore) * 2)) / 22;
@@ -1310,12 +1310,12 @@ static void AIBAAL_MainSkillHandler(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStr
         }
         if (ptStats->nSkills[5] > 0 && (StatsGetCurrentMaxHP(hTarget) > sub_0000000140916110(hTarget) || UnitGetType(hTarget) != 0))
         {
-            sub_0000000140CC7D20(ptGame, hUnit, ptStats->nSkillModes[5], ptStats->nSkills[5], hTarget, 0, 0, 0);
+            sub_0000000140CC7D20(ptGame, hUnit, ((char*)&ptStats->nSkillModes)[5], ptStats->nSkills[5], hTarget, 0, 0, 0);
             return;
         }
         else if (ptStats->nSkills[6] > 0 && UnitGetType(hTarget) == 0)
         {
-            sub_0000000140CC7D20(ptGame, hUnit, ptStats->nSkillModes[6], ptStats->nSkills[6], hTarget, 0, 0, 0);
+            sub_0000000140CC7D20(ptGame, hUnit, ((char*)&ptStats->nSkillModes)[6], ptStats->nSkills[6], hTarget, 0, 0, 0);
             return;
         }
         break;
@@ -1337,10 +1337,10 @@ static void AIBAAL_MainSkillHandler(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStr
         int nAwayY = nY + (nY - nTargetY) * 25 / nDistance;
 #line 1243 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiBaal.cpp"
         if (UnitGetClassEx(hUnit, __FILE__, __LINE__) == 709)
-            sub_0000000140CC7D20(ptGame, hUnit, ptStats->nSkillModes[4], ptStats->nSkills[4], nullptr, nTargetX, nTargetY, 0);
+            sub_0000000140CC7D20(ptGame, hUnit, ((char*)&ptStats->nSkillModes)[4], ptStats->nSkills[4], nullptr, nTargetX, nTargetY, 0);
 #line 1247 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiBaal.cpp"
         else if (sub_0000000140D8C3A0(ptGame, UnitGetRoom(hUnit), nullptr, (short)UnitGetClassEx(hUnit, __FILE__, __LINE__), &nAwayX, &nAwayY, 0))
-            sub_0000000140CC7D20(ptGame, hUnit, ptStats->nSkillModes[4], ptStats->nSkills[4], nullptr, nAwayX, nAwayY, 0);
+            sub_0000000140CC7D20(ptGame, hUnit, ((char*)&ptStats->nSkillModes)[4], ptStats->nSkills[4], nullptr, nAwayX, nAwayY, 0);
         else
             AIBAAL_MainSkillHandler(ptGame, hUnit, ptTick, hTarget, 0, ptCmd);
         break;

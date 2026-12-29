@@ -43,7 +43,7 @@ void sub_0000000143F83560(Object_140533780* pArg1, UNIT* pArg2, int nArg3, int n
         if (nLocal1 >= 0)
         {
             D2SkillsTxt* pLocal4 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal2, pArg1->n960);
-            pArg1->n96C = pLocal4 ? pLocal4->nAiRating : 0;
+            pArg1->n96C = pLocal4 ? pLocal4->reqlevel : 0;
             Object_1415B7850* pLocal5 = (Object_1415B7850*)(&pArg1->n558);
             sub_00000001415B7850(pLocal5, nLocal1);
             Buffer tLocal6;

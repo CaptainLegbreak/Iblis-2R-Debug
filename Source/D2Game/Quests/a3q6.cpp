@@ -584,7 +584,7 @@ void ACT3Q6_Callback08_MonsterKilled(D2QuestDataStrc* pQuestData, D2QuestArgStrc
             UNITS_ChangeAnimMode(hBridge, 1);
 #line 602 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q6.cpp"
             D2ObjectsTxt* ptObjectsTxt = (D2ObjectsTxt*)sub_0000000140A82780(pQuest->pGame->gameVersion, UnitGetClassEx(hBridge, __FILE__, __LINE__));
-            EVENT_SetEvent(pQuest->pGame, hBridge, 1, pQuest->pGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+            EVENT_SetEvent(pQuest->pGame, hBridge, 1, pQuest->pGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
         }
     }
     pState->nBridgeMode = 2;

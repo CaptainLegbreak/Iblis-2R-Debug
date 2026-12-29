@@ -23,7 +23,6 @@ struct GameCreateInfo;
 struct Local;
 struct Member_140BC1330;
 struct Member_140BC1400;
-struct Object_140E770C0;
 struct Object_140E770C0_1;
 struct Original;
 
@@ -82,11 +81,6 @@ struct GameCreateInfo
     int bExpansion = 0;                     // 0x04
     GameType eGameType = GameType::Local;   // 0x08
 };
-struct Object_140E770C0
-{
-    char _unk0x00[0xF8];
-    unsigned char nF8;                      // 0xF8
-};
 struct Object_140E770C0_1
 {
     char _unk0x00[0x18];
@@ -101,7 +95,6 @@ struct Object_140E770C0_1
 };
 
 extern int g_0000000145D70980[];   // 0x0000000145D70980
-
 
 
 static int sub_0000000140E77F60(unsigned char nArg1, int nArg2);
@@ -174,10 +167,10 @@ void D2GAME_MONSTER_ApplyCriticalDamage(UNIT* pArg1, void* pArg2, Object_140E770
         return;
     int nLocal1 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterEval.cpp", 327);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_140E770C0* pLocal3 = (Object_140E770C0*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
-    if (!pLocal3 || !pLocal3->nF8)
+    D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
+    if (!pLocal3 || !pLocal3->Crit)
         return;
-    if ((unsigned char)sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg1)), 100) < pLocal3->nF8)
+    if ((unsigned char)sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg1)), 100) < pLocal3->Crit)
     {
         pArg3->n18 += pArg3->n18;
         pArg3->n20 += pArg3->n20;
@@ -259,7 +252,7 @@ void MONSTERMODE_UpdateModeAttackStats(UNIT* hMonster, int nMode)
         break;
     }
     }
-    if (gameCreateInfo.bVersion == GameVersion::Classic && gameCreateInfo.bDifficultyLevel != 0 && ptStats->nAlign != 1)
+    if (gameCreateInfo.bVersion == GameVersion::Classic && gameCreateInfo.bDifficultyLevel != 0 && ptStats->Align != 1)
     {
         nMinimum = nMinimum * 10 / 12;
         nMaximum = nMaximum * 10 / 12;
@@ -279,7 +272,7 @@ void MONSTERMODE_UpdateModeAttackStats(UNIT* hMonster, int nMode)
     }
     for (int i = 0; i < 3; ++i)
     {
-        if (ptStats->anElementMode[i] > 0 && nMode == ptStats->anElementMode[i] && ptStats->anElementChance[i][nDifficulty] > 0 && (ptStats->anElementChance[i][nDifficulty] >= 100 || sub_0000000140491090(UNITS_GetSeed(hMonster), 100) < ptStats->anElementChance[i][nDifficulty]))
+        if (((unsigned char*)&ptStats->El1Mode)[i] > 0 && nMode == ((unsigned char*)&ptStats->El1Mode)[i] && (*(unsigned char(*)[3][3])&ptStats->El1Pct)[i][nDifficulty] > 0 && ((*(unsigned char(*)[3][3])&ptStats->El1Pct)[i][nDifficulty] >= 100 || sub_0000000140491090(UNITS_GetSeed(hMonster), 100) < (*(unsigned char(*)[3][3])&ptStats->El1Pct)[i][nDifficulty]))
         {
         D2MonsterInitStrc tElement = {};
 #line 208 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterEval.cpp"
@@ -293,7 +286,7 @@ void MONSTERMODE_UpdateModeAttackStats(UNIT* hMonster, int nMode)
             nMaximum += nMaximum * nBonus / 128;
             nLength += nLength * nBonus / 128;
         }
-        unsigned char nElement = ptStats->anElementType[i];
+        unsigned char nElement = ((unsigned char*)&ptStats->El1Type)[i];
         if (nElement == 10)
         {
             nElement = sub_0000000140491090(UNITS_GetSeed(hMonster), 5) + 1;

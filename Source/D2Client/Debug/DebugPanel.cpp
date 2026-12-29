@@ -26,7 +26,6 @@ struct Arg_1406711E0;
 struct Buffer;
 struct Buffer_in7BC40;
 struct D2DrlgActStrc;
-struct D2ItemTypesTxt;
 struct D2LogLockStrc;
 struct D2Record1403C3FE0Strc;
 struct Elem_149E89510;
@@ -302,7 +301,6 @@ struct Object_14067B990_2;
 struct Object_14067BC40;
 struct Object_14067BC40_1;
 struct Object_14067C200;
-struct Object_14067C200_1;
 struct Object_14067C200_2;
 struct Object_14067C4C0;
 struct Object_14067CF40;
@@ -701,11 +699,6 @@ struct Object_14065F740
     void* p18;                              // 0x18
     void* p20;                              // 0x20
     void* p28;                              // 0x28
-};
-struct D2ItemTypesTxt
-{
-    char _unk0x00[0x20];
-    unsigned char n20;                      // 0x20
 };
 struct Member_1403353E0
 {
@@ -2168,13 +2161,6 @@ struct Object_14067C200
     int n00;                                // 0x00
     int n04;                                // 0x04
 };
-struct Object_14067C200_1
-{
-    char _unk0x00[0x4];
-    unsigned char an04[1];                  // 0x04
-    char _unk0x05[0xF];
-    unsigned char n14;                      // 0x14
-};
 struct Object_14067C200_2
 {
     char _unk0x00[0x60];
@@ -3406,7 +3392,7 @@ bool sub_000000014065F5E0(unsigned char nArg1, Object_14065F5E0* pArg2, Object_1
         return false;
     if (!pArg3->n82)
         return false;
-    int nLocal3 = pLocal2 && pLocal2->n20 >= 0 && pLocal2->n20 < DataTablesGetNumPlayerClass(nArg1) ? pLocal2->n20 : DataTablesGetNumPlayerClass(nArg1);
+    int nLocal3 = pLocal2 && pLocal2->class_ >= 0 && pLocal2->class_ < DataTablesGetNumPlayerClass(nArg1) ? pLocal2->class_ : DataTablesGetNumPlayerClass(nArg1);
     if (pArg3->n66 != 255 && nLocal3 != 8 && pArg3->n66 != nLocal3)
         return false;
     return true;
@@ -6981,7 +6967,7 @@ void sub_000000014067C200(unsigned char* pArg1, Object_14067C200* pArg2)
 {
     int nLocal1 = pArg2->n00 >> 16 & 0xFFFF;
     int nLocal2 = (unsigned short)(pArg2->n00 & 0xFFFF);
-    Object_14067C200_1* pLocal3 = (Object_14067C200_1*)DataTablesGetItemStatCost(*pArg1, nLocal1);
+    D2ItemStatCostTxt* pLocal3 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(*pArg1, nLocal1);
     if (!pLocal3)
         return;
     D2DataTablesStrc* pLocal4 = (D2DataTablesStrc*)DataTablesGetInstance(*pArg1);
@@ -6996,9 +6982,9 @@ void sub_000000014067C200(unsigned char* pArg1, Object_14067C200* pArg2)
     sub_000000014294E2A0(sub_000000014033DC20(&tLocal6), nullptr);
     sub_000000014295CC70();
     int nLocal7 = pArg2->n04;
-    nLocal7 >>= pLocal3->n14;
+    nLocal7 >>= pLocal3->valshift;
     sub_00000001403965F0(&tLocal6);
-    if (pLocal3->an04[0] & gdwBitMasks[1])
+    if (pLocal3->flags[0] & gdwBitMasks[1])
         sub_000000014033DA40(&tLocal6, (void*)"%d", nLocal7);
     else
         sub_000000014033DA40(&tLocal6, (void*)"%u", nLocal7);

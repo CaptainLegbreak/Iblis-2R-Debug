@@ -60,7 +60,6 @@ struct D2CCmd_SWAPITEMBODY;
 struct D2CCmd_SWAPITEMINVGRID;
 struct D2CCmd_SWAPITEMSHAREDSTASH;
 struct D2CCmd_WEAPONSWAP;
-struct D2CharStatsTxt;
 struct D2ClassError;
 struct D2ClockHolderStrc;
 struct D2CloneError;
@@ -449,7 +448,6 @@ struct Object_140CD10B0_3;
 struct Object_140CD10B0_4;
 struct Object_140CD1340;
 struct Object_140CD1340_1;
-struct Object_140CD1340_2;
 struct Object_140CD1340_3;
 struct Object_140CD1340_4;
 struct Object_140CD1340_5;
@@ -783,7 +781,6 @@ struct Object_140CE7740_2;
 struct Object_140CE7D40;
 struct Object_140CE7D40_11;
 struct Object_140CE7D40_12;
-struct Object_140CE7D40_13;
 struct Object_140CE7D40_14;
 struct Object_140CE7D40_15;
 struct Object_140CE7D40_16;
@@ -795,7 +792,6 @@ struct Object_140CE7D40_5;
 struct Object_140CE7D40_6;
 struct Object_140CE7D40_7;
 struct Object_140CE7D40_8;
-struct Object_140CE7D40_9;
 struct Object_140CE8630;
 struct Object_140CE8630_1;
 struct Object_140CE8630_2;
@@ -3221,11 +3217,6 @@ struct D2CCmd_WEAPONSWAP
     bool bOther;                            // 0x1D
 };
 #pragma pack(pop)
-struct D2CharStatsTxt
-{
-    char _unk0x00[0x36];
-    unsigned char nManaRegen;               // 0x36
-};
 struct D2ClassError
 {
     void* ap00[4];                          // 0x00
@@ -5496,13 +5487,6 @@ struct Object_140CD1340_1
 {
     void* _unk0x00[3];
 };
-struct Object_140CD1340_2
-{
-    char _unk0x00[0x85];
-    unsigned char an85[1];                  // 0x85
-    char _unk0x86[0xD8];
-    unsigned char n15E;                     // 0x15E
-};
 struct Object_140CD1340_3
 {
     void* _unk0x00[3];
@@ -7247,11 +7231,6 @@ struct Object_140CE7D40_12
 {
     void* _unk0x00[3];
 };
-struct Object_140CE7D40_13
-{
-    char _unk0x00[0x85];
-    unsigned char a85[1];
-};
 struct Object_140CE7D40_14
 {
     void* _unk0x00[3];
@@ -7292,11 +7271,6 @@ struct Object_140CE7D40_7
 struct Object_140CE7D40_8
 {
     void* _unk0x00[3];
-};
-struct Object_140CE7D40_9
-{
-    char _unk0x00[0x127];
-    unsigned char n127;                 // 0x127
 };
 #pragma pack(push, 1)
 struct Object_140CE8630
@@ -24424,7 +24398,7 @@ static unsigned char UnitGetPotionManaPercent(UNIT* hUnit)
     D2CharStatsTxt* ptCharStats = ((D2CharStatsTxt*)sub_000000014038E4C0(nVersion, nClass));
     if (!ptCharStats)
         return 0;
-    int nRegenTime = ptCharStats->nManaRegen * 25;
+    int nRegenTime = ptCharStats->ManaRegen * 25;
     if (!nRegenTime)
         nRegenTime = 7500;
     int nRegen = ((const int&(*)(const int&, const int&))bcMax)(1, nMaxMana / nRegenTime);
@@ -25098,7 +25072,7 @@ static int PLRMSG_UseSkillAtPosition(UNIT* pArg1, Object_1409D4600** pArg2, unsi
     case 1:
     case 2:
     case 4:
-        if (((unsigned char*)&pLocal2->anFlags)[3] & gdwBitMasks[4])
+        if (((unsigned char*)&pLocal2->flags)[3] & gdwBitMasks[4])
         {
             *pArg2 = (Object_1409D4600*)sub_00000001409D4A50(pArg1, 0, -1);
             nLocal1 = SKILLS_GetUseState(pArg1, *pArg2);
@@ -25188,7 +25162,7 @@ static int sub_0000000140CCF8C0(void* pArg1, void* pArg2, Object_140CCF8C0* pArg
     case 2:
     case 4:
     {
-        if (((unsigned char*)&pLocal5->anFlags)[3] & ((int*)gdwBitMasks)[4])
+        if (((unsigned char*)&pLocal5->flags)[3] & ((int*)gdwBitMasks)[4])
         {
             pArg3->p00 = sub_00000001409D4A50((UNIT*)pArg2, 0, -1);
             nLocal4 = SKILLS_GetUseState((UNIT*)pArg2, (Object_1409D5AE0*)pArg3->p00);
@@ -25205,7 +25179,7 @@ static int sub_0000000140CCF8C0(void* pArg1, void* pArg2, Object_140CCF8C0* pArg
     {
         return 2;
     }
-    if (!(((unsigned char*)&pLocal5->anFlags)[3] & ((int*)gdwBitMasks)[3]))
+    if (!(((unsigned char*)&pLocal5->flags)[3] & ((int*)gdwBitMasks)[3]))
     {
         switch (pArg5->n00)
         {
@@ -25724,13 +25698,13 @@ int Handle_CCMD_OPERATE_OBJECT(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int 
     }
     int nLocal4 = UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xA4B);
     unsigned char nLocal5 = pArg1->gameVersion;
-    Object_140CD1340_2* pLocal6 = (Object_140CD1340_2*)sub_0000000140A82780(nLocal5, (unsigned int)nLocal4);
+    D2ObjectsTxt* pLocal6 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal5, (unsigned int)nLocal4);
     if (!pLocal6)
     {
         Object_140CD1340_3 tLocal7;
         return sub_0000000140D4DB60((Object_140D4DB60_2*)sub_0000000140D05C90(&tLocal7, &pArg1, &pArg2, &tLocal1));
     }
-    if (tLocal1.n05 >= 8 || !pLocal6->an85[(unsigned long long)tLocal1.n05] && UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xA4E) != 561)
+    if (tLocal1.n05 >= 8 || !pLocal6->Selectable[(unsigned long long)tLocal1.n05] && UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xA4E) != 561)
     {
         Object_140CD1340_4 tLocal8;
         return sub_0000000140D68000((Object_140D68000_2*)sub_0000000140D08D80(&tLocal8, &pArg1, &pArg2, &tLocal1));
@@ -25744,7 +25718,7 @@ int Handle_CCMD_OPERATE_OBJECT(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int 
     UNIT* pLocal11;
     void* pLocal12;
     int nLocal13;
-    switch (pLocal6->n15E)
+    switch (pLocal6->OperateFn)
     {
     case 5:
         pLocal12 = sub_00000001409D4A50(pArg2, 1, -1);
@@ -28437,7 +28411,7 @@ static int sub_0000000140CE0350_UseItem(D2GameStrc* ptGame, UNIT* hPlayer, D2Use
         return ((int(*)(const D2Error2_UseItem&))sub_0000000140D3B8A0)(D2Error2_UseItem(ptGame, hPlayer, hItem, ptCommand));
 #line 5264 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     D2ItemsTxt* ptItem = DataTables_GetItemsTxt((unsigned char)(*(GameVersion*)&ptGame->gameVersion), UnitGetClassEx(hItem, __FILE__, __LINE__));
-    if (ptItem->n13A && ptItem->bQuestDifficulty && StatsGetCurrentStat(hItem, 356, 0) != ptGame->bDifficultyLevel)
+    if (ptItem->quest && ptItem->questdiffcheck && StatsGetCurrentStat(hItem, 356, 0) != ptGame->bDifficultyLevel)
     {
         SUNIT_AttachSound(hPlayer, 20, hPlayer);
         return ((int(*)(const D2Error3_UseItem&))sub_0000000140D56650)(D2Error3_UseItem(ptGame, hPlayer, ptItem, hItem));
@@ -29489,7 +29463,7 @@ int Handle_CCMD_TRAVEL(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
         return sub_0000000140D2CFC0((Object_140D2CFC0_2*)sub_0000000140D02030(&tLocal8, &pArg1, &pArg2, &tLocal1));
     }
     D2LevelsTxt* pLocal9 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(pArg1->gameVersion, pLocal6->n0C);
-    if (!pLocal9 || Byte(pArg1->gameVersion) == Byte(1) && pLocal9->nAct == 4)
+    if (!pLocal9 || Byte(pArg1->gameVersion) == Byte(1) && pLocal9->Act == 4)
     {
         Object_140CE52E0_6 tLocal10;
         return sub_0000000140D514F0((Object_140D514F0_2*)sub_0000000140D062E0(&tLocal10, &pArg1, &pArg2, &tLocal1));
@@ -29508,11 +29482,11 @@ int Handle_CCMD_TRAVEL(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
     if (pLocal6->n10 && (nLocal15 = pLocal6->n10 - 1, (pLocal14 = sub_0000000140BC9360(pArg1, pArg2), sub_00000001409A5180((D2QuestFlagsStrc*)pLocal14, nLocal15, 0))))
     {
         int nLocal16 = DUNGEON_GetTownLevelIdFromActNo(pArg1->gameVersion, pLocal6->n0A);
-        int nLocal17 = DUNGEON_GetTownLevelIdFromActNo(pArg1->gameVersion, pLocal9->nAct);
+        int nLocal17 = DUNGEON_GetTownLevelIdFromActNo(pArg1->gameVersion, pLocal9->Act);
         UNIT* pLocal18 = pArg2;
         D2GameStrc* pLocal19 = pArg1;
         sub_0000000140D9CF70(pLocal19, pLocal18, pLocal2, nLocal17, nLocal16);
-        int nLocal20 = DUNGEON_GetTownLevelIdFromActNo(pArg1->gameVersion, pLocal9->nAct);
+        int nLocal20 = DUNGEON_GetTownLevelIdFromActNo(pArg1->gameVersion, pLocal9->Act);
         unsigned char nLocal21 = pArg1->gameVersion;
         short nLocal22;
         if (WaypointRecordConvertLevelId(nLocal21, nLocal20, &nLocal22))
@@ -30060,7 +30034,7 @@ int Handle_CCMD_WARP_TO_WAYPOINT(D2GameStrc* pArg1, void* pArg2, void* pArg3, in
         return nLocal1;
     }
     D2LevelsTxt* pLocal20 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord((unsigned char)(*(E8*)&pArg1->gameVersion), tLocal15.n01);
-    if (!pLocal20 || ((*(E8*)&pArg1->gameVersion) == (E8)1 && pLocal20->nAct == 4) || pLocal20->nEC == 255)
+    if (!pLocal20 || ((*(E8*)&pArg1->gameVersion) == (E8)1 && pLocal20->Act == 4) || pLocal20->Waypoint == 255)
     {
         Object_140CE7D40_5 tLocal21;
         int nLocal2 = sub_0000000140D5D650((Object_140D5D650_2*)sub_0000000140D07910(&tLocal21, &pArg1, &pArg2, &tLocal15));
@@ -30096,12 +30070,12 @@ int Handle_CCMD_WARP_TO_WAYPOINT(D2GameStrc* pArg1, void* pArg2, void* pArg3, in
             {
                 unsigned int nLocal30 = UnitGetClassEx((UNIT*)pLocal29, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1AAF);
                 unsigned char nLocal31 = (unsigned char)(*(E8*)&pArg1->gameVersion);
-                if (((Object_140CE7D40_9*)sub_0000000140A82780(nLocal31, nLocal30))->n127 & 64 && (unsigned int)sub_00000001409A2640((UNIT*)pArg2, (UNIT*)pLocal29) <= 50)
+                if (((D2ObjectsTxt*)sub_0000000140A82780(nLocal31, nLocal30))->SubClass & 64 && (unsigned int)sub_00000001409A2640((UNIT*)pArg2, (UNIT*)pLocal29) <= 50)
                 {
                     int nLocal32 = RoomGetLevelID((ROOM*)((void*)((long long*)pLocal25)[nLocal28]));
                     D2LevelsTxt* pLocal33 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord((unsigned char)(*(E8*)&pArg1->gameVersion), nLocal32);
                     unsigned short nLocal34;
-                    if (pLocal33->nEC != 255 && ((*(E8*)&pArg1->gameVersion) != (E8)1 || pLocal33->nAct != 4) && WaypointRecordConvertLevelId((unsigned char)(*(E8*)&pArg1->gameVersion), nLocal32, &nLocal34) && WaypointRecordTestFlag(pLocal18, nLocal34))
+                    if (pLocal33->Waypoint != 255 && ((*(E8*)&pArg1->gameVersion) != (E8)1 || pLocal33->Act != 4) && WaypointRecordConvertLevelId((unsigned char)(*(E8*)&pArg1->gameVersion), nLocal32, &nLocal34) && WaypointRecordTestFlag(pLocal18, nLocal34))
                     {
                         pLocal27 = pLocal29;
                     }
@@ -30118,7 +30092,7 @@ int Handle_CCMD_WARP_TO_WAYPOINT(D2GameStrc* pArg1, void* pArg2, void* pArg3, in
     }
     unsigned int nLocal36 = UnitGetClassEx((UNIT*)pLocal27, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1ABF);
     unsigned char nLocal37 = (unsigned char)(*(E8*)&pArg1->gameVersion);
-    Object_140CE7D40_13* pLocal38 = (Object_140CE7D40_13*)sub_0000000140A82780(nLocal37, nLocal36);
+    D2ObjectsTxt* pLocal38 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal37, nLocal36);
     if (!pLocal38)
     {
         Object_140CE7D40_12 tLocal39;
@@ -30126,7 +30100,7 @@ int Handle_CCMD_WARP_TO_WAYPOINT(D2GameStrc* pArg1, void* pArg2, void* pArg3, in
         sub_0000000140D0BBB0(&tLocal16);
         return nLocal6;
     }
-    if (!pLocal38->a85[UnitGetMode((UNIT const*)pLocal27)])
+    if (!pLocal38->Selectable[UnitGetMode((UNIT const*)pLocal27)])
     {
         Object_140CE7D40_14 tLocal40;
         int nLocal7 = sub_0000000140D54AA0((Object_140D54AA0_2*)sub_0000000140D068C0(&tLocal40, &pArg1, &pArg2, &tLocal15));

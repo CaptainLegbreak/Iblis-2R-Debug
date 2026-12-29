@@ -12,6 +12,7 @@
 #include "intrin.h"
 #include "Fog/NarrowCast.h"
 #include "D2Common/DataTblsPrivate.h"
+#include "D2R/TableRows.h"
 
 
 struct Array_140949B90;
@@ -19,9 +20,6 @@ struct BinField;
 struct Buffer;
 struct Buffer_140077640;
 struct Class_140597370;
-struct D2ItemsTxt;
-struct D2ItemsTxt_in23BE0;
-struct D2MonStatsTxt;
 struct Element_1403883C0;
 struct Element_140949B90;
 struct Element_140949CD0;
@@ -127,10 +125,7 @@ struct Object_140930800_8;
 struct Object_140930800_9;
 struct Object_140931F80_1;
 struct Object_140931F80_2;
-struct Object_140931F80_3;
 struct Object_140931F80_4;
-struct Object_140932790;
-struct Object_1409328E0;
 struct Object_140932A80;
 struct Object_140932B30;
 struct Object_140932D00;
@@ -374,32 +369,6 @@ struct Class_140597370
 {
     void* operator[](void*);   // 0x0000000140597370
     void* _unk0x00[1];
-};
-struct D2ItemsTxt
-{
-    unsigned char ac00[252];                // 0x00
-    unsigned short wNameStr;                // 0xFC
-    unsigned short nVersion;                // 0xFE
-    char _unk0x100[0x4];
-    int n104;                               // 0x104
-    char _unk0x108[0x5];
-    unsigned char n10D;                     // 0x10D
-    char _unk0x10E[0x20];
-    short nGemOffset;                       // 0x12E
-    char _unk0x130[0xA];
-    unsigned char n13A;                     // 0x13A
-    char _unk0x13B[0x8];
-    unsigned char bSpawnable;               // 0x143
-};
-struct D2ItemsTxt_in23BE0
-{
-    char _unk0x00[0x94];
-    int n94;                                // 0x94
-};
-struct D2MonStatsTxt
-{
-    char _unk0x00[0x36];
-    unsigned short nNameStr;                // 0x36
 };
 struct Object_140925410_2
 {
@@ -959,24 +928,9 @@ struct Object_140931F80_2
 {
     void* _unk0x00[4];
 };
-struct Object_140931F80_3
-{
-    char _unk0x00[0x8];
-    int n08;                            // 0x08
-};
 struct Object_140931F80_4
 {
     void* _unk0x00[4];
-};
-struct Object_140932790
-{
-    char _unk0x00[0x20];
-    unsigned char a20[1];
-};
-struct Object_1409328E0
-{
-    char _unk0x00[0x42];
-    unsigned char a42[1];
 };
 struct Object_140932A80
 {
@@ -2434,9 +2388,9 @@ void* sub_0000000140923BE0(unsigned char nArg1, UNIT* pArg2)
     }
     if (!pLocal1)
     {
-        D2ItemsTxt_in23BE0* pLocal3 = ((D2ItemsTxt_in23BE0*)DataTables_GetItemsTxt(nArg1, UnitGetClassEx(pArg2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"), 726)));
+        D2ItemsTxt* pLocal3 = ((D2ItemsTxt*)DataTables_GetItemsTxt(nArg1, UnitGetClassEx(pArg2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"), 726)));
         if (pLocal3)
-            pLocal1 = sub_0000000140923B80(pLocal3->n94);
+            pLocal1 = sub_0000000140923B80(pLocal3->pSpell);
     }
     return pLocal1;
 }
@@ -4237,12 +4191,12 @@ void DATATBLS_LoadPetTypeTxt(unsigned char nArg1)
     int nLocal5 = 0;
     for (; nLocal5 < DataTablesGetNumPetTypes(nArg1); ++nLocal5)
     {
-        Object_140931F80_3* pLocal6 = (Object_140931F80_3*)sub_0000000140512730(nArg1, nLocal5);
+        D2PetTypeTxt* pLocal6 = (D2PetTypeTxt*)sub_0000000140512730(nArg1, nLocal5);
         if (!pLocal6)
         {
             continue;
         }
-        int nLocal7 = pLocal6->n08;
+        int nLocal7 = pLocal6->pool;
         if (!nLocal7)
         {
             continue;
@@ -4268,10 +4222,10 @@ static void* sub_0000000140932790(unsigned char nArg1, void* pArg2, int nArg3, i
 {
     if (nArg3 > 0)
     {
-        Object_140932790* pLocal1 = (Object_140932790*)((void*)sub_000000014038E4C0(nArg1, nArg4));
-        if (pLocal1 && (char)pLocal1->a20[0])
+        D2CharStatsTxt* pLocal1 = (D2CharStatsTxt*)((void*)sub_000000014038E4C0(nArg1, nArg4));
+        if (pLocal1 && (char)((unsigned char*)pLocal1->class_)[0])
         {
-            return bcStrNCopy(pArg2, 32, pLocal1->a20, (void*)(long long)nArg3);
+            return bcStrNCopy(pArg2, 32, ((unsigned char*)pLocal1->class_), (void*)(long long)nArg3);
         }
         return bcSNPrintf(pArg2, (void*)(long long)nArg3, (void*)"player %d", nArg4);
     }
@@ -4283,9 +4237,9 @@ static int sub_0000000140932830(unsigned char nArg1, void* pArg2, int nArg3, int
     if (nArg3 > 0)
     {
         D2MonStatsTxt* pLocal1 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nArg1, nArg4));
-        if (pLocal1 && pLocal1->nNameStr != 0x1506)
+        if (pLocal1 && pLocal1->NameStr != 0x1506)
         {
-            void* pLocal2 = StrGetStringById(pLocal1->nNameStr);
+            void* pLocal2 = StrGetStringById(pLocal1->NameStr);
             return (int)((void*(*)(void*, void*, void*))bcStrCopy)(pArg2, (void*)(long long)nArg3, pLocal2);
         }
         if (nArg3 > 0)
@@ -4298,10 +4252,10 @@ static void* sub_00000001409328E0(unsigned char nArg1, void* pArg2, int nArg3, i
 {
     if (nArg3 > 0)
     {
-        Object_1409328E0* pLocal1 = (Object_1409328E0*)sub_0000000140A82780(nArg1, nArg4);
-        if (pLocal1 && (char)pLocal1->a42[0])
+        D2ObjectsTxt* pLocal1 = (D2ObjectsTxt*)sub_0000000140A82780(nArg1, nArg4);
+        if (pLocal1 && (char)((unsigned char*)pLocal1->Name)[0])
         {
-            return bcStrNCopy(pArg2, 32, pLocal1->a42, (void*)(long long)nArg3);
+            return bcStrNCopy(pArg2, 32, ((unsigned char*)pLocal1->Name), (void*)(long long)nArg3);
         }
         return bcSNPrintf(pArg2, (void*)(long long)nArg3, (void*)"object %d", nArg4);
     }
@@ -4311,9 +4265,9 @@ static void* sub_00000001409328E0(unsigned char nArg1, void* pArg2, int nArg3, i
 static void DATATBLS_GetItemDebugName(unsigned char nDataFlag, char* szBuffer, int nLength, int nItemId)
 {
     D2ItemsTxt* pRecord = DataTables_GetItemsTxt(nDataFlag, nItemId);
-    if (pRecord && pRecord->wNameStr != 0x1506)
+    if (pRecord && pRecord->namestr != 0x1506)
     {
-        const unsigned short* pName = ((const unsigned short*)StrGetStringById(pRecord->wNameStr));
+        const unsigned short* pName = ((const unsigned short*)StrGetStringById(pRecord->namestr));
         ((void(*)(char*, unsigned long long, const unsigned short*))bcStrCopy)(szBuffer, nLength, pName);
         return;
     }

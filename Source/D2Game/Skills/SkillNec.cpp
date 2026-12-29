@@ -25,7 +25,6 @@ struct D2CriticalSectionStrc;
 struct D2CurseAuraStrc;
 struct D2DataTables;
 struct D2DataTablesSlotStrc;
-struct D2DifficultyLevelsTxt;
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2EventTimerQueueStrc;
@@ -36,9 +35,7 @@ struct D2HoverTextStrc;
 struct D2InactiveUnitListStrc;
 struct D2InventoryStrc;
 struct D2ItemDataStrc;
-struct D2ItemStatCostTxt;
 struct D2MissileDataStrc;
-struct D2MonStats2Txt;
 struct D2MonsterDataStrc;
 struct D2MonsterInitStrc;
 struct D2NpcControlStrc;
@@ -46,7 +43,6 @@ struct D2ObjectControlStrc;
 struct D2ObjectDataStrc;
 struct D2PacketListStrc;
 struct D2PartyControlStrc;
-struct D2PetLevelStrc;
 struct D2QuestChainStrc;
 struct D2QuestInfoStrc;
 struct D2StatListExStrc;
@@ -129,15 +125,6 @@ struct D2DataTablesSlotStrc
     D2DataTablesStrc* pDataTables;          // 0x00
     void* pUnused;                          // 0x08
 };
-struct D2DifficultyLevelsTxt
-{
-    char _unk0x00[0x18];
-    int dwAiCurseDivisor;                   // 0x18
-    int nLifeStealDivisor;                  // 0x1C
-    char _unk0x20[0x48];
-    int nStaticFieldMin;                    // 0x68
-    char _unk0x6C[0x18];
-};
 struct D2ExplosionStrc
 {
     D2DamageStrc* ptDamage;                 // 0x00
@@ -150,25 +137,6 @@ struct D2GameLinkStrc
     D2GameLinkStrc* pPrevLink;              // 0x00
     D2GameStrc* pNext;                      // 0x08
 };
-struct D2ItemStatCostTxt
-{
-    int _unk0x00;
-    unsigned char anFlags[4];               // 0x04
-    char _unk0x08[0x26];
-    unsigned short wMaxStat;                // 0x2E
-    char _unk0x30[0x14];
-    short awItemEvent[2];                   // 0x44
-    short awItemEventFunc[2];               // 0x48
-};
-struct D2MonStats2Txt
-{
-    int _unk0x00;
-    unsigned char anFlags[4];               // 0x04
-    char _unk0x08[0x2];
-    unsigned char nHeight;                  // 0x0A
-    char _unk0x0B[0x35];
-    int n40;                                // 0x40
-};
 struct D2MonsterInitStrc
 {
     int nMinimumLife;                       // 0x00
@@ -178,11 +146,6 @@ struct D2MonsterInitStrc
 enum D2MonsterMode
 {
     NUM_MONSTERMODES = 16
-};
-struct D2PetLevelStrc
-{
-    int anDefence[2][3];                    // 0x00
-    int anToHit[2][3];                      // 0x18
 };
 struct D2UnitLevelSettingsStrc
 {
@@ -383,16 +346,16 @@ int D2GAME_SetSummonPassiveStats(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hPet, in
         return 0;
     for (int i = 0; i < 14; ++i)
     {
-        if (ptSkillsTxt->awPassiveStat[i] >= 0 && ptSkillsTxt->awPassiveStat[i] < DataTablesGetNumStats(ptGame->gameVersion))
+        if (ptSkillsTxt->wPassiveStat[i] >= 0 && ptSkillsTxt->wPassiveStat[i] < DataTablesGetNumStats(ptGame->gameVersion))
         {
-            int nStat = ptSkillsTxt->awPassiveStat[i];
+            int nStat = ptSkillsTxt->wPassiveStat[i];
             D2ItemStatCostTxt* ptItemStatCostTxt = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->gameVersion, nStat);
             if (!ptItemStatCostTxt)
                 continue;
-            int nValue = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->dwPassiveCalc[i]), nSkillId, nSkillLevel);
+            int nValue = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->passivecalc[i]), nSkillId, nSkillLevel);
             sub_0000000140912830(hPet, nStat, nValue, 0);
 #line 1453 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-            sub_0000000140BF4B40(ptGame, hPet, nStat, 2, UnitGetIdEx(hPet, __FILE__, __LINE__), ptItemStatCostTxt->awItemEvent, ptItemStatCostTxt->awItemEventFunc, 2);
+            sub_0000000140BF4B40(ptGame, hPet, nStat, 2, UnitGetIdEx(hPet, __FILE__, __LINE__), ptItemStatCostTxt->itemevent, ptItemStatCostTxt->itemeventfunc, 2);
         }
     }
     void* hStatList = nullptr;
@@ -405,7 +368,7 @@ int D2GAME_SetSummonPassiveStats(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hPet, in
             D2ItemStatCostTxt* ptItemStatCostTxt = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(ptGame->gameVersion, nStat);
             if (!ptItemStatCostTxt)
                 continue;
-            int nValue = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->dwAuraStatCalc[i]), nSkillId, nSkillLevel);
+            int nValue = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->aurastatcalc[i]), nSkillId, nSkillLevel);
             if (nValue != 0)
             {
                 if (!hStatList)
@@ -421,7 +384,7 @@ int D2GAME_SetSummonPassiveStats(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hPet, in
                 ((int(*)(GameVersion, StatList*, int, int, unsigned short))StatListSetStat)((GameVersion)ptGame->gameVersion, (StatList*)hStatList, nStat, nValue, 0);
                 bHasStats = 1;
 #line 1487 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-                sub_0000000140BF4B40(ptGame, hPet, nStat, 2, UnitGetIdEx(hPet, __FILE__, __LINE__), ptItemStatCostTxt->awItemEvent, ptItemStatCostTxt->awItemEventFunc, 2);
+                sub_0000000140BF4B40(ptGame, hPet, nStat, 2, UnitGetIdEx(hPet, __FILE__, __LINE__), ptItemStatCostTxt->itemevent, ptItemStatCostTxt->itemeventfunc, 2);
             }
         }
     }
@@ -431,7 +394,7 @@ int D2GAME_SetSummonPassiveStats(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hPet, in
         if (hStatList)
             sub_0000000140914A40((D2StatListStrc*)hStatList, ptSkillsTxt->wAuraState);
     }
-    int nLifePercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->dwCalc[0]), nSkillId, nSkillLevel);
+    int nLifePercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->calc[0]), nSkillId, nSkillLevel);
     int nLife = StatsGetCurrentMaxHP(hPet);
 #line 1503 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
     nLife += ((int(*)(int, int, int, const char*, int))sub_000000014040F460)(nLife, nLifePercent, 100, __FILE__, __LINE__);
@@ -439,27 +402,27 @@ int D2GAME_SetSummonPassiveStats(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hPet, in
     STATLIST_SetUnitStat(hPet, 6, nLife, 0);
     for (int i = 0; i < 5; ++i)
     {
-        if (((short*)&ptSkillsTxt->awPassiveState)[i] <= 0 || ((short*)&ptSkillsTxt->awPassiveState)[i] >= DataTablesGetNumSkills(ptGame->gameVersion))
+        if (((short*)&ptSkillsTxt->sumskill)[i] <= 0 || ((short*)&ptSkillsTxt->sumskill)[i] >= DataTablesGetNumSkills(ptGame->gameVersion))
             continue;
-        int nLevel = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->adwSumSkillCalc[i]), nSkillId, nSkillLevel);
+        int nLevel = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(((const int*)&ptSkillsTxt->sumsk1calc)[i]), nSkillId, nSkillLevel);
         if (nLevel <= 0)
         {
-            sub_0000000140BF28F0(hPet, ((short*)&ptSkillsTxt->awPassiveState)[i], 0, 1);
+            sub_0000000140BF28F0(hPet, ((short*)&ptSkillsTxt->sumskill)[i], 0, 1);
             continue;
         }
-        const D2SkillsTxt* ptSumSkillsTxt = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, ((short*)&ptSkillsTxt->awPassiveState)[i]);
+        const D2SkillsTxt* ptSumSkillsTxt = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, ((short*)&ptSkillsTxt->sumskill)[i]);
         if (!ptSumSkillsTxt)
             continue;
-        sub_0000000140BF28F0(hPet, ((short*)&ptSkillsTxt->awPassiveState)[i], nLevel, 0);
-        if (((unsigned char*)&ptSumSkillsTxt->anFlags)[0] & gdwBitMasks[5])
-            D2GAME_AssignSkill(hPet, 0, ((short*)&ptSkillsTxt->awPassiveState)[i], -1);
+        sub_0000000140BF28F0(hPet, ((short*)&ptSkillsTxt->sumskill)[i], nLevel, 0);
+        if (((unsigned char*)&ptSumSkillsTxt->flags)[0] & gdwBitMasks[5])
+            D2GAME_AssignSkill(hPet, 0, ((short*)&ptSkillsTxt->sumskill)[i], -1);
     }
-    sub_0000000140BF4AA0(ptGame, hPet, nSkillId, nSkillLevel, nCastId, 1, ptSkillsTxt->wAuraState, ptSkillsTxt->awAuraEvent, ptSkillsTxt->awAuraEventFunc, 4);
-    int nUniqueMod = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->dwSumUModCalc), nSkillId, nSkillLevel);
+    sub_0000000140BF4AA0(ptGame, hPet, nSkillId, nSkillLevel, nCastId, 1, ptSkillsTxt->wAuraState, ptSkillsTxt->auraevent, ptSkillsTxt->auraeventfunc, 4);
+    int nUniqueMod = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->sumumod), nSkillId, nSkillLevel);
     if (nUniqueMod > 0 && nUniqueMod < DataTablesGetNumMonUniqueMods(ptGame->gameVersion))
         D2GAME_BOSSES_AssignUMod(ptGame, hPet, nUniqueMod, 1);
-    if (ptSkillsTxt->nSumOverlay > 0 && ptSkillsTxt->nSumOverlay < DataTablesGetNumOverlays(ptGame->gameVersion))
-        UNITS_SetOverlay(hPet, (int)(ptSkillsTxt->nSumOverlay), 0);
+    if (ptSkillsTxt->sumoverlay > 0 && ptSkillsTxt->sumoverlay < DataTablesGetNumOverlays(ptGame->gameVersion))
+        UNITS_SetOverlay(hPet, (int)(ptSkillsTxt->sumoverlay), 0);
     if (!nItemLevel)
     {
         int nUnitLevel = StatsGetCurrentStat(hUnit, 12, 0);
@@ -506,14 +469,14 @@ int D2GAME_SKILLS_SetSummonBaseStats(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hPet
     if (nLevel)
         STATLIST_SetUnitStat(hPet, 12, nLevel, 0);
     int nRecord = D2_MIN(nLevel, sub_0000000140AC1780(ptGame->gameVersion) - 1);
-    D2PetLevelStrc* ptPetLevel = (D2PetLevelStrc*)((D2PetLevelStrc*)sub_0000000140AC17C0(ptGame->gameVersion, nRecord));
+    D2MonLvlTxt* ptPetLevel = (D2MonLvlTxt*)((D2MonLvlTxt*)sub_0000000140AC17C0(ptGame->gameVersion, nRecord));
     if (!ptPetLevel)
         return 0;
     int nDifficulty = D2_MIN(D2_MAX(tLevelSettings.nDifficulty, 0), 2);
     int bExpansion = tLevelSettings.nField08 == GameType::Local && tLevelSettings.nField04 == 0 ? 0 : 1;
-    int nDefence = ptPetLevel->anDefence[bExpansion][nDifficulty];
+    int nDefence = (*(int(*)[2][3])&ptPetLevel->AC)[bExpansion][nDifficulty];
     sub_0000000140912830(hPet, 31, nDefence, 0);
-    int nToHit = ptPetLevel->anToHit[bExpansion][nDifficulty];
+    int nToHit = (*(int(*)[2][3])&ptPetLevel->TH)[bExpansion][nDifficulty];
     sub_0000000140912830(hPet, 19, nToHit, 0);
     return 1;
 }
@@ -620,19 +583,19 @@ int SKILLS_SrvSt16_PoisonDagger(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, i
     if (DungeonTestRoomTown((Room*)UnitGetRoom(hTarget)))
         return 0;
     D2DamageStrc tDamage = {};
-    tDamage.wResultFlags = ((short(*)(D2GameStrc*, UNIT*, UNIT*, int, bool, int))SUNITDMG_GetResultFlags)(ptGame, hUnit, hTarget, SKILLS_GetToHitFactor(hUnit, nSkillId, nSkillLevel), ((unsigned char*)&ptSkillsTxt->anFlags)[5] & gdwBitMasks[0] ? true : false, 0);
+    tDamage.wResultFlags = ((short(*)(D2GameStrc*, UNIT*, UNIT*, int, bool, int))SUNITDMG_GetResultFlags)(ptGame, hUnit, hTarget, SKILLS_GetToHitFactor(hUnit, nSkillId, nSkillLevel), ((unsigned char*)&ptSkillsTxt->flags)[5] & gdwBitMasks[0] ? true : false, 0);
     if (tDamage.wResultFlags & 1)
     {
-        tDamage.nEnhancedDamagePct = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->dwCalc[0]), nSkillId, nSkillLevel);
-        if (ptSkillsTxt->n284 > 0)
+        tDamage.nEnhancedDamagePct = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->calc[0]), nSkillId, nSkillLevel);
+        if (ptSkillsTxt->EType > 0)
         {
-            tDamage.nConversionPct = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->dwCalc[3]), nSkillId, nSkillLevel);
+            tDamage.nConversionPct = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->calc[3]), nSkillId, nSkillLevel);
             if (tDamage.nConversionPct > 0)
-                tDamage.nConversionType = ptSkillsTxt->n284;
+                tDamage.nConversionType = ptSkillsTxt->EType;
             D2GAME_RollElementalDamage(hUnit, (D2DamageStrc*)(&tDamage), nSkillId, nSkillLevel);
         }
     }
-    unsigned char nSrcDamage = ptSkillsTxt->nSrcDamage;
+    unsigned char nSrcDamage = ptSkillsTxt->SrcDam;
     if (!nSrcDamage)
         nSrcDamage = 128;
     SUNITDMG_AllocCombat(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, nSrcDamage);
@@ -711,8 +674,8 @@ int sub_0000000140E2C030(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     unsigned char nDifficulty = sub_0000000140C99B60(ptGame, hUnit).nDifficulty;
     UNITS_SetUnitFlag40(hUnit, 1);
     int bAiCurse = SKILLS_IsDimVisionOrTerrorState(ptSkill->wAuraTargetState);
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwAuraRangeCalc), nSkillId, nSkillLevel);
-    int nLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwAuraLenCalc), nSkillId, nSkillLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->aurarangecalc), nSkillId, nSkillLevel);
+    int nLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->auralencalc), nSkillId, nSkillLevel);
     if (bAiCurse)
         nLength = sub_0000000140E313E0(ptGame->gameVersion, nDifficulty, nLength);
     D2CurseAuraStrc tCurse;
@@ -735,19 +698,19 @@ int sub_0000000140E2C030(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         D2ItemStatCostTxt* ptItemStatCostTxt = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(ptGame->gameVersion, ptSkill->wAuraStat[i]));
         if (!ptItemStatCostTxt)
             break;
-        if (ptItemStatCostTxt->anFlags[1] & gdwBitMasks[0])
+        if (ptItemStatCostTxt->flags[1] & gdwBitMasks[0])
             tCurse.bUpdate = 1;
         tCurse.anStat[i] = ptSkill->wAuraStat[i];
         UNIT* hOwner = UnitGetType(hUnit) == 3 ? SUNIT_GetOwner(ptGame, hUnit) : hUnit;
-        tCurse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->dwAuraStatCalc[i]), nSkillId, nSkillLevel);
+        tCurse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->aurastatcalc[i]), nSkillId, nSkillLevel);
     }
     tCurse.nState = ptSkill->wAuraTargetState;
     for (int i = 0; i < 4; ++i)
     {
-        tCurse.awEvent[i] = ptSkill->awAuraEvent[i];
-        tCurse.awEventFunc[i] = ptSkill->awAuraEventFunc[i];
+        tCurse.awEvent[i] = ptSkill->auraevent[i];
+        tCurse.awEventFunc[i] = ptSkill->auraeventfunc[i];
     }
-    return sub_0000000140BF6D90(ptGame, ptSkill->dwAuraFilter, hUnit, nRange, (Fn_140BF6D90)&sub_0000000140E2B430, &tCurse);
+    return sub_0000000140BF6D90(ptGame, ptSkill->aurafilter, hUnit, nRange, (Fn_140BF6D90)&sub_0000000140E2B430, &tCurse);
 }
 
 // 0x0000000140E2C5F0
@@ -778,8 +741,8 @@ int sub_0000000140E2C5F0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     int nY = UnitGetGameY(hCorpse);
 #line 1643 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
     D2MonStatsTxt* ptMonStatsTxt = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, UnitGetClassEx(hCorpse, __FILE__, __LINE__)));
-    D2MonStats2Txt* ptMonStats2Txt = (D2MonStats2Txt*)sub_00000001408ED390(ptGame->gameVersion, ptMonStatsTxt->wMonStatsEx);
-    int nHeight = ptMonStats2Txt->nHeight;
+    D2MonStatsExTxt* ptMonStats2Txt = (D2MonStatsExTxt*)sub_00000001408ED390(ptGame->gameVersion, ptMonStatsTxt->MonType);
+    int nHeight = ptMonStats2Txt->spawnCol;
     if (UnitGetType(hCorpse) == 1)
         SKILLS_ClearMonsterMinionOwnership(hCorpse);
 #line 1653 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
@@ -795,7 +758,7 @@ int sub_0000000140E2C5F0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tSummon.nX = nX;
     tSummon.nY = nY;
     tSummon.nPetType = nType;
-    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwPetMax), nSkillId, nSkillLevel);
+    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->petmax), nSkillId, nSkillLevel);
     UNIT* hPet = (UNIT*)D2GAME_SummonPet(ptGame, &tSummon);
     if (!hPet)
         return 0;
@@ -847,13 +810,13 @@ int sub_0000000140E2CBF0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nSk
     }
     int nX = UnitGetGameX(hTarget);
     int nY = UnitGetGameY(hTarget);
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->dwAuraRangeCalc), nSkillId, nSkillLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->aurarangecalc), nSkillId, nSkillLevel);
     int nInnerRange = nRange / 2;
     int nOuterRange = (nRange + 1) / 2;
 #line 1806 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    int nMinimum = ((int(*)(int, int, int, const char*, int))sub_000000014040F460)(sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->dwCalc[0]), nSkillId, nSkillLevel), nCorpseLife, 100, __FILE__, __LINE__);
+    int nMinimum = ((int(*)(int, int, int, const char*, int))sub_000000014040F460)(sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->calc[0]), nSkillId, nSkillLevel), nCorpseLife, 100, __FILE__, __LINE__);
 #line 1807 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    int nMaximum = ((int(*)(int, int, int, const char*, int))sub_000000014040F460)(sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->dwCalc[1]), nSkillId, nSkillLevel), nCorpseLife, 100, __FILE__, __LINE__);
+    int nMaximum = ((int(*)(int, int, int, const char*, int))sub_000000014040F460)(sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->calc[1]), nSkillId, nSkillLevel), nCorpseLife, 100, __FILE__, __LINE__);
     int nDamage = nMinimum + sub_0000000140491100(UNITS_GetSeed(hTarget), nMaximum - nMinimum);
     int nTargetLevel = StatsGetCurrentStat(hTarget, 12, 0);
     int nUnitLevel = StatsGetCurrentStat(hUnit, 12, 0);
@@ -863,17 +826,17 @@ int sub_0000000140E2CBF0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nSk
     D2DamageStrc tDamage = {};
     if (bSkillFlags)
     {
-        tDamage.dwHitFlags |= ptSkillsTxt->dwHitFlags;
-        tDamage.wResultFlags |= ptSkillsTxt->wResultFlags;
+        tDamage.dwHitFlags |= ptSkillsTxt->HitFlags;
+        tDamage.wResultFlags |= ptSkillsTxt->ResultFlags;
     }
-    int nElementPercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->dwCalc[2]), nSkillId, nSkillLevel);
+    int nElementPercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->calc[2]), nSkillId, nSkillLevel);
     nElementPercent = D2_MIN(D2_MAX(nElementPercent, 0), 100);
-    if (nElementPercent > 0 && ptSkillsTxt->n284)
+    if (nElementPercent > 0 && ptSkillsTxt->EType)
     {
 #line 1829 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
         int nElementDamage = ((int(*)(int, int, int, const char*, int))sub_000000014040F460)(nDamage, nElementPercent, 100, __FILE__, __LINE__);
         int nLength = SKILLS_GetElementalLength(ptGame->gameVersion, hUnit, nSkillId, nSkillLevel, 1);
-        SKILLS_AddElementalDamage(hUnit, (Object_140BF7980*)&tDamage, ptSkillsTxt->n284, nElementDamage, nLength, nullptr, nullptr);
+        SKILLS_AddElementalDamage(hUnit, (Object_140BF7980*)&tDamage, ptSkillsTxt->EType, nElementDamage, nLength, nullptr, nullptr);
 #line 1833 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
         nDamage = ((int(*)(int, int, int, const char*, int))sub_000000014040F460)(nDamage, 100 - nElementPercent, 100, __FILE__, __LINE__);
     }
@@ -885,7 +848,7 @@ int sub_0000000140E2CBF0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nSk
     tExplosion.nY = nY;
     if (!sub_0000000140BF4C70(ptGame, hUnit, (D2SkillsTxt*)ptSkillsTxt, nSkillId, nSkillLevel))
 #line 1845 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-        sub_0000000140BF3D90(ptGame, hUnit, nX, nY, nOuterRange, ptSkillsTxt->dwAuraFilter, (void*)((int(*)(void*, UNIT*))SKILLS_AuraCallback_ApplyCorpseExplosionDamage), &tExplosion, 0, (void*)__FILE__, __LINE__);
+        sub_0000000140BF3D90(ptGame, hUnit, nX, nY, nOuterRange, ptSkillsTxt->aurafilter, (void*)((int(*)(void*, UNIT*))SKILLS_AuraCallback_ApplyCorpseExplosionDamage), &tExplosion, 0, (void*)__FILE__, __LINE__);
     return 1;
 }
 
@@ -900,7 +863,7 @@ int sub_0000000140E2D3B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     BC_ASSERT(ptSkill->wSummon >= 0 && ptSkill->wSummon < DataTablesGetMonsterCount(ptGame->gameVersion));
     if (ptSkill->wSummon < 0 || ptSkill->wSummon >= DataTablesGetMonsterCount(ptGame->gameVersion))
         return 0;
-    bool bCorpse = (((unsigned char*)&ptSkill->anFlags)[2] & gdwBitMasks[4]) && (((unsigned char*)&ptSkill->anFlags)[3] & gdwBitMasks[0]);
+    bool bCorpse = (((unsigned char*)&ptSkill->flags)[2] & gdwBitMasks[4]) && (((unsigned char*)&ptSkill->flags)[3] & gdwBitMasks[0]);
     UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     if (bCorpse)
     {
@@ -922,7 +885,7 @@ int sub_0000000140E2D3B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     BC_ASSERT(ptSkill->bPetType >= 0 && ptSkill->bPetType < DataTablesGetNumPetTypes(ptGame->gameVersion));
     if (nPetType < 0 || nPetType >= DataTablesGetNumPetTypes(ptGame->gameVersion))
         nPetType = 0;
-    unsigned char bSummonMode = ptSkill->bSummonMode;
+    unsigned char bSummonMode = ptSkill->summode;
 #line 1939 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
     BC_ASSERT(bSummonMode >= 0 && bSummonMode < NUM_MONSTERMODES);
     if (bSummonMode < 0 || bSummonMode >= NUM_MONSTERMODES)
@@ -934,7 +897,7 @@ int sub_0000000140E2D3B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tSummon.nMonAI = 0;
     tSummon.nMonMode = bSummonMode;
     tSummon.nPetType = nPetType;
-    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwPetMax), nSkillId, nSkillLevel);
+    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->petmax), nSkillId, nSkillLevel);
     UNIT* hGolem = (UNIT*)D2GAME_SummonPet(ptGame, &tSummon);
     if (!hGolem)
         return 0;
@@ -984,7 +947,7 @@ int sub_0000000140E2D8F0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tSummon.nFlags |= 1;
     tSummon.nX = UnitGetGameX(hUnit);
     tSummon.nY = UnitGetGameY(hUnit);
-    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwPetMax), nSkillId, nSkillLevel);
+    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->petmax), nSkillId, nSkillLevel);
     UNIT* hItem = SUNIT_GetTargetUnit(ptGame, hUnit);
     unsigned char nBodyLoc;
     unsigned char nBodyLoc2;
@@ -1046,7 +1009,7 @@ int sub_0000000140E2DD00(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     }
     D2GAME_SetSummonPassiveStats(ptGame, hUnit, hTarget, nSkillId, nSkillLevel, GetUnitCastId(hUnit), 0);
     SKILLS_InitializeRevivedMonster(ptGame, hUnit, hTarget, nSkillId, nSkillLevel);
-    int nPetMax = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwPetMax), nSkillId, nSkillLevel);
+    int nPetMax = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->petmax), nSkillId, nSkillLevel);
     sub_0000000140D770D0(ptGame, hUnit, hTarget, nPetType, nPetMax);
     sub_0000000140E7F4E0(ptGame, hTarget, 0, UnitGetTargetListNo(hUnit));
     sub_00000001409E82A0(hTarget);
@@ -1075,8 +1038,8 @@ int sub_0000000140E2E210(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     SUNIT_SetAlignment(hTarget, 1, 1);
     sub_0000000140E7F720((Object_140E7F720*)ptGame, hTarget, 0, 9);
     SKILLS_ClearMonsterMinionOwnership(hTarget);
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwAuraRangeCalc), nSkillId, nSkillLevel);
-    int nLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwAuraLenCalc), nSkillId, nSkillLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->aurarangecalc), nSkillId, nSkillLevel);
+    int nLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->auralencalc), nSkillId, nSkillLevel);
     nLength = sub_0000000140E313E0(ptGame->gameVersion, nDifficulty, nLength);
     D2AttractStrc tAttract;
     tAttract.ptGame = ptGame;
@@ -1087,7 +1050,7 @@ int sub_0000000140E2E210(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tAttract.nTargetType = UnitGetType(hTarget);
 #line 849 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
     tAttract.nTargetId = UnitGetIdEx(hTarget, __FILE__, __LINE__);
-    ((int(*)(D2GameStrc*, unsigned int, UNIT*, int, void*, void*))sub_0000000140BF6D90)(ptGame, ptSkill->dwAuraFilter, hUnit, nRange, (void*)&SKILLS_AuraCallback_SetAttractTarget, &tAttract);
+    ((int(*)(D2GameStrc*, unsigned int, UNIT*, int, void*, void*))sub_0000000140BF6D90)(ptGame, ptSkill->aurafilter, hUnit, nRange, (void*)&SKILLS_AuraCallback_SetAttractTarget, &tAttract);
     D2CurseStrc tCurse;
     memset(&tCurse, 0, sizeof(tCurse));
     tCurse.hOwner = hUnit;
@@ -1140,7 +1103,7 @@ int sub_0000000140E2E670(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     tLocal10.nX = nLocal2;
     tLocal10.nY = nLocal1;
     tLocal10.nPetType = (unsigned char)cLocal9;
-    tLocal10.nPetMax = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(pLocal7->dwPetMax), nArg3, nArg4);
+    tLocal10.nPetMax = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(pLocal7->petmax), nArg3, nArg4);
     UNIT* pLocal11 = D2GAME_SummonPet(pArg1, &tLocal10);
     if (!pLocal11)
         return 0;
@@ -1154,7 +1117,7 @@ int sub_0000000140E2E670(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     nLocal1 = UnitGetGameY(pLocal11);
     if (!pLocal6 || DungeonTestRoomTown((Room*)pLocal6))
         return 0;
-    int nLocal14 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal7->dwCalc)[1]), nArg3, nArg4) / 2;
+    int nLocal14 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal7->calc)[1]), nArg3, nArg4) / 2;
     if (nLocal14 <= 1)
         return 1;
 #line 2302 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
@@ -1208,8 +1171,8 @@ int sub_0000000140E2EDC0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (ptSkill->wAuraTargetState < 0 || ptSkill->wAuraTargetState >= DataTablesGetNumStates(ptGame->gameVersion))
         return 0;
     UNITS_SetUnitFlag40(hUnit, 1);
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwAuraRangeCalc), nSkillId, nSkillLevel);
-    int nLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwAuraLenCalc), nSkillId, nSkillLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->aurarangecalc), nSkillId, nSkillLevel);
+    int nLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->auralencalc), nSkillId, nSkillLevel);
     int nState = ptSkill->wAuraTargetState;
     if (sub_00000001409D2420(ptGame->gameVersion, nState))
     {
@@ -1233,14 +1196,14 @@ int sub_0000000140E2EDC0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         D2ItemStatCostTxt* ptItemStatCostTxt = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(ptGame->gameVersion, ptSkill->wAuraStat[i]));
         if (!ptItemStatCostTxt)
             break;
-        if (ptItemStatCostTxt->anFlags[1] & gdwBitMasks[0])
+        if (ptItemStatCostTxt->flags[1] & gdwBitMasks[0])
             tCurse.bUpdate = 1;
         tCurse.anStat[i] = ptSkill->wAuraStat[i];
-        tCurse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwAuraStatCalc[i]), nSkillId, nSkillLevel);
+        tCurse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->aurastatcalc[i]), nSkillId, nSkillLevel);
     }
     tCurse.nState = nState;
-    tCurse.nChance = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwCalc[0]), nSkillId, nSkillLevel);
-    return sub_0000000140BF6D90(ptGame, ptSkill->dwAuraFilter, hUnit, nRange, (Fn_140BF6D90)&SKILLS_AuraCallback_ApplyConfuse, &tCurse);
+    tCurse.nChance = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->calc[0]), nSkillId, nSkillLevel);
+    return sub_0000000140BF6D90(ptGame, ptSkill->aurafilter, hUnit, nRange, (Fn_140BF6D90)&SKILLS_AuraCallback_ApplyConfuse, &tCurse);
 }
 
 // 0x0000000140E2F320
@@ -1337,30 +1300,30 @@ int sub_0000000140E2F7C0(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTar
             if (UnitGetType(hTarget) == 0)
             {
 #line 2701 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-                nReflected = ((int(*)(int, int, int, const char*, int))sub_000000014040F460)(ptDamage->nPhysicalDamage, sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->dwCalc[1]), nSkillId, nLevel), 100, __FILE__, __LINE__);
+                nReflected = ((int(*)(int, int, int, const char*, int))sub_000000014040F460)(ptDamage->nPhysicalDamage, sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->calc[1]), nSkillId, nLevel), 100, __FILE__, __LINE__);
             }
             else
             {
 #line 2705 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-                nReflected = ((int(*)(int, int, int, const char*, int))sub_000000014040F460)(ptDamage->nPhysicalDamage, sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->dwCalc[2]), nSkillId, nLevel), 100, __FILE__, __LINE__);
+                nReflected = ((int(*)(int, int, int, const char*, int))sub_000000014040F460)(ptDamage->nPhysicalDamage, sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->calc[2]), nSkillId, nLevel), 100, __FILE__, __LINE__);
             }
         }
         else
         {
 #line 2710 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-            nReflected = ((int(*)(int, int, int, const char*, int))sub_000000014040F460)(ptDamage->nPhysicalDamage, sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->dwCalc[0]), nSkillId, nLevel), 100, __FILE__, __LINE__);
+            nReflected = ((int(*)(int, int, int, const char*, int))sub_000000014040F460)(ptDamage->nPhysicalDamage, sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->calc[0]), nSkillId, nLevel), 100, __FILE__, __LINE__);
         }
     }
-    nBonus = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->dwCalc[3]), nSkillId, nLevel) << 8;
+    nBonus = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->calc[3]), nSkillId, nLevel) << 8;
     int nTotal = nReflected + nBonus;
     if (nTotal <= 0)
         return 0;
     D2DamageStrc tDamage = {};
     tDamage.nPhysicalDamage = nTotal;
-    tDamage.wResultFlags |= ptSkill->wResultFlags;
+    tDamage.wResultFlags |= ptSkill->ResultFlags;
     tDamage.wResultFlags |= 32;
-    tDamage.dwHitFlags |= ptSkill->dwHitFlags;
-    tDamage.nHitClass = ptSkill->dwHitClass;
+    tDamage.dwHitFlags |= ptSkill->HitFlags;
+    tDamage.nHitClass = ptSkill->HitClass;
     int nOldCastId = GetUnitCastId(hTarget);
     UnitSetCastId(hTarget, nCastId);
     SUNITDMG_ExecuteEvents(ptGame, hTarget, hUnit, 1, &tDamage);
@@ -1404,7 +1367,7 @@ int sub_0000000140E2FD70(D2GameStrc* pArg1, int nArg2, UNIT* pArg3, UNIT* pArg4,
     int nLocal5 = sub_0000000140914850(pLocal4);
     int nLocal6 = sub_0000000140914810(pLocal4);
     UNIT* pLocal7 = (UNIT*)SUNIT_GetServerUnit(pArg1, nLocal6, nLocal5);
-    int nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, pLocal7, (unsigned int)(((int*)&pLocal3->dwCalc)[0]), nLocal2, nLevel);
+    int nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, pLocal7, (unsigned int)(((int*)&pLocal3->calc)[0]), nLocal2, nLevel);
     int nLocal9 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(pLocal1->n18, nLocal8, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp", 0xB0B);
     int nLocal10 = StatsGetCurrentStat(pArg4, 6, 0);
     int nLocal11 = StatsGetCurrentMaxHP(pArg4);
@@ -1413,8 +1376,8 @@ int sub_0000000140E2FD70(D2GameStrc* pArg1, int nArg2, UNIT* pArg3, UNIT* pArg4,
     nLocal10 += nLocal9;
     nLocal10 = (nLocal10 < 1 ? 1 : nLocal10) < nLocal11 ? nLocal10 < 1 ? 1 : nLocal10 : nLocal11;
     STATLIST_SetUnitStat(pArg4, 6, nLocal10, 0);
-    if (pLocal3->wPrgOverlay > 0 && pLocal3->wPrgOverlay < DataTablesGetNumOverlays(pArg1->gameVersion))
-        UNITS_SetOverlay(pArg4, (int)(pLocal3->wPrgOverlay), 0);
+    if (pLocal3->prgoverlay > 0 && pLocal3->prgoverlay < DataTablesGetNumOverlays(pArg1->gameVersion))
+        UNITS_SetOverlay(pArg4, (int)(pLocal3->prgoverlay), 0);
     return 1;
 }
 
@@ -1496,8 +1459,8 @@ int sub_0000000140E30570(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTar
         return 0;
     D2DamageStrc* ptDamage = (D2DamageStrc*)pDamage;
     UNIT* hOwner = (UNIT*)AIGENERAL_GetMinionOwner(hUnit);
-    int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)(hOwner ? hOwner : hUnit), (unsigned int)(ptSkillsTxt->dwCalc[1]), nSkillId, nSkillLevel);
-    int nMaximum = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)(hOwner ? hOwner : hUnit), (unsigned int)(ptSkillsTxt->dwCalc[2]), nSkillId, nSkillLevel);
+    int nPercent = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)(hOwner ? hOwner : hUnit), (unsigned int)(ptSkillsTxt->calc[1]), nSkillId, nSkillLevel);
+    int nMaximum = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)(hOwner ? hOwner : hUnit), (unsigned int)(ptSkillsTxt->calc[2]), nSkillId, nSkillLevel);
     int nLife = StatsGetCurrentStat(hTarget, 6, 0);
     return D2GAME_EventFunc23(ptGame, hUnit, hTarget, ptDamage->nPhysicalDamage, nPercent, nMaximum, nLife) ? 1 : 0;
 }
@@ -1631,7 +1594,7 @@ void sub_0000000140E30D80(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nS
     if (!ptSkill)
         return;
     unsigned char nDifficulty = sub_0000000140C99B60(ptGame, hUnit).nDifficulty;
-    int nLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwAuraLenCalc), nSkillId, nSkillLevel);
+    int nLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->auralencalc), nSkillId, nSkillLevel);
     nLength = sub_0000000140E313E0(ptGame->gameVersion, nDifficulty, nLength);
     D2CurseAuraStrc tCurse;
     memset(&tCurse, 0, sizeof(tCurse));
@@ -1653,10 +1616,10 @@ void sub_0000000140E30D80(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nS
         D2ItemStatCostTxt* ptItemStatCostTxt = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(ptGame->gameVersion, ptSkill->wAuraStat[i]));
         if (!ptItemStatCostTxt)
             break;
-        if (ptItemStatCostTxt->anFlags[1] & gdwBitMasks[0])
+        if (ptItemStatCostTxt->flags[1] & gdwBitMasks[0])
             tCurse.bUpdate = 1;
         tCurse.anStat[i] = ptSkill->wAuraStat[i];
-        tCurse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwAuraStatCalc[i]), nSkillId, nSkillLevel);
+        tCurse.anValue[i] = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->aurastatcalc[i]), nSkillId, nSkillLevel);
     }
     tCurse.nState = ptSkill->wAuraTargetState;
     sub_0000000140E2B430(hTarget, (Object_140E2B430*)&tCurse);
@@ -1740,9 +1703,9 @@ void sub_0000000140E31350(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nS
 static int sub_0000000140E313E0(unsigned char nVersion, unsigned char nDifficulty, int nLength)
 {
     D2DifficultyLevelsTxt* pRecord = DATATBLS_GetDifficultyLevelsTxtRecord(nVersion, nDifficulty);
-    if (!pRecord || !pRecord->dwAiCurseDivisor)
+    if (!pRecord || !pRecord->AiCurseDivisor)
         return nLength;
-    return nLength / pRecord->dwAiCurseDivisor;
+    return nLength / pRecord->AiCurseDivisor;
 }
 
 // 0x0000000140E31440
@@ -1902,7 +1865,7 @@ static void SKILLS_SetSkeletonComponents(D2GameStrc* pArg1, UNIT* pArg2, void* p
     }
     int nLocal5 = 0;
     int nLocal6;
-    if (nArg6 > 2 && (nLocal6 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->dwCalc)[1]), nArg5, nArg6), sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 100) < nLocal6))
+    if (nArg6 > 2 && (nLocal6 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->calc)[1]), nArg5, nArg6), sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 100) < nLocal6))
         nLocal5 = 1;
     D2GAME_SetUnitComponent(pArg2, (UNIT*)pArg3, nArg4, nLocal3, nLocal5, 0);
 }
@@ -2018,7 +1981,7 @@ static void SKILLS_InitializeRevivedMonster(D2GameStrc* pArg1, UNIT* pArg2, UNIT
     MONSTERAI_ClearTargetOverride(pArg3);
     sub_00000001409F3A00(pArg3, 0x80000000, 1);
     SKILLS_GetPassiveState(pArg3, 96, 1);
-    int nLocal4 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->dwCalc)[1]), nArg4, nArg5);
+    int nLocal4 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->calc)[1]), nArg4, nArg5);
     if (nLocal4 > 0)
     {
         D2GAME_BOSSES_AssignUMod(pArg1, pArg3, 21, 0);
@@ -2056,7 +2019,7 @@ static UNIT* SKILLS_SpawnBonePrisonPet(D2GameStrc* ptGame, UNIT* hUnit, int nX, 
     tSummon.nPetType = nPetType;
     tSummon.nX = nX;
     tSummon.nY = nY;
-    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->dwPetMax), nSkillId, nSkillLevel);
+    tSummon.nPetMax = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->petmax), nSkillId, nSkillLevel);
     UNIT* hPet = (UNIT*)D2GAME_SummonPet(ptGame, (D2SummonStrc*)(&tSummon));
     if (!hPet)
         return nullptr;
@@ -2105,7 +2068,7 @@ static bool D2GAME_EventFunc23(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, i
         if (!ptMonStatsTxt)
             return false;
         unsigned char nDifficulty = sub_0000000140C99B60(ptGame, hTarget).nDifficulty;
-        nDrain = ptMonStatsTxt->anDrain[nDifficulty];
+        nDrain = ptMonStatsTxt->Drain[nDifficulty];
         if (nDrain <= 0)
             return false;
     }
@@ -2114,8 +2077,8 @@ static bool D2GAME_EventFunc23(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, i
         nDamage = ((int(*)(int, int, int, const char*, int))sub_000000014040F460)(nDamage, nDrain, 100, __FILE__, __LINE__);
     nDamage = nDamage < nTargetLife ? nDamage : nTargetLife;
     D2DifficultyLevelsTxt* ptDifficultyLevelsTxt = (D2DifficultyLevelsTxt*)DATATBLS_GetDifficultyLevelsTxtRecord(ptGame->gameVersion, ptGame->bDifficultyLevel);
-    if (ptDifficultyLevelsTxt->nLifeStealDivisor)
-        nDamage /= ptDifficultyLevelsTxt->nLifeStealDivisor;
+    if (ptDifficultyLevelsTxt->LifeStealDivisor)
+        nDamage /= ptDifficultyLevelsTxt->LifeStealDivisor;
 #line 2596 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
     int nLife = ((int(*)(int, int, int, const char*, int))sub_000000014040F460)(nDamage, nPercent, 100, __FILE__, __LINE__);
     if (nLife <= 0)

@@ -19,8 +19,6 @@ struct Object_1404CE460_12;
 struct Object_1404CE460_15;
 struct Object_1404CE460_20;
 struct Object_1404CE460_25;
-struct Object_1404CE460_26;
-struct Object_1404CE460_30;
 struct Object_1404CE460_3;
 struct Object_1404D02D0;
 struct Object_1404D0550;
@@ -57,20 +55,10 @@ struct Object_1404CE460_20
     char _unk0x00[0x3];
     unsigned char n03;                  // 0x03
 };
-struct Object_1404CE460_26
-{
-    char _unk0x00[0x22];
-    unsigned short n22;                 // 0x22
-};
 struct Object_1404CE460_3
 {
     char _unk0x00[0x20];
     unsigned short n20;                 // 0x20
-};
-struct Object_1404CE460_30
-{
-    char _unk0x00[0x24];
-    unsigned short n24;                 // 0x24
 };
 struct Object_1404D02D0
 {
@@ -136,7 +124,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
     if (ITEMSDataTestFlagsDebug((UNIT*)pArg1, 0x4000000, 164, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp"))
     {
         char tLocal10[512];
-        sub_00000001403BE0F0(tLocal10, StrGetStringById(ptItemStats->wNameStr));
+        sub_00000001403BE0F0(tLocal10, StrGetStringById(ptItemStats->namestr));
         sub_00000001403BE0F0(aLocal1, sub_00000001404D02D0(tLocal10));
         sub_000000014040D1E0(aLocal1, pLocal4);
         void* pLocal11 = StrGetStringById(ItemGetMagicPrefix((UNIT*)pArg1, 0));
@@ -174,7 +162,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                 BC_ASSERT(pPrefix);
                 if (pPrefix)
                 {
-                    void* pLocal14 = StrGetStringById(ptItemStats->wNameStr);
+                    void* pLocal14 = StrGetStringById(ptItemStats->namestr);
                     void* pLocal15 = StrGetStringById(pPrefix->n20);
                     void* pLocal16 = StrGetStringById(0x6B0);
                     sub_0000000140ADADD0(pArg2, pLocal16, pLocal15, pLocal14, 0);
@@ -226,7 +214,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                         sub_000000014040D210(pArg2, sub_00000001404D0460(ItemGetFileIndex((UNIT*)pArg1)));
                         sub_000000014040D210(pArg2, pLocal4);
                             char tLocal23[512];
-                        sub_00000001403BE0F0(tLocal23, StrGetStringById(ptItemStats->wNameStr));
+                        sub_00000001403BE0F0(tLocal23, StrGetStringById(ptItemStats->namestr));
                         char tLocal24[1024] = {};
                         sub_0000000140F4D040(tLocal24, tLocal22, tLocal23, sub_0000000140F44B20(), 1);
                         sub_000000014040D210(pArg2, tLocal24);
@@ -236,8 +224,8 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                         if (ITEMSIsA((UNIT*)pArg1, 40))
                         {
                             D2MonStatsTxt* pLocal25 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal7, (short)ItemGetFileIndex((UNIT*)pArg1)));
-                            void* pLocal26 = StrGetStringById(ptItemStats->wNameStr);
-                            void* pLocal27 = StrGetStringById(pLocal25->wNameStr);
+                            void* pLocal26 = StrGetStringById(ptItemStats->namestr);
+                            void* pLocal27 = StrGetStringById(pLocal25->NameStr);
                             void* pLocal28 = StrGetStringById(0x6B4);
                             sub_0000000140ADADD0(pArg2, pLocal28, pLocal27, pLocal26, 0);
                         }
@@ -246,7 +234,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                             void* pLocal29 = UnitGetInventoryEx((UNIT*)pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp", 276);
                             if (ITEMSDataTestFlagsDebug((UNIT*)pArg1, 0x800, 277, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp") && pLocal29 && INVENTORY_GetItemCount((D2InventoryStrc*)pLocal29))
                             {
-                                void* pLocal30 = StrGetStringById(ptItemStats->wNameStr);
+                                void* pLocal30 = StrGetStringById(ptItemStats->namestr);
                                 void* pLocal31 = StrGetStringById(0x6C0);
                                 void* pLocal32 = StrGetStringById(0x6B3);
                                 sub_0000000140ADADD0(pArg2, pLocal32, pLocal31, pLocal30, 0);
@@ -254,7 +242,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                             else
                             {
                                     char tLocal33[512];
-                                sub_00000001403BE0F0(tLocal33, StrGetStringById(ptItemStats->wNameStr));
+                                sub_00000001403BE0F0(tLocal33, StrGetStringById(ptItemStats->namestr));
                                 sub_000000014040D2A0(pArg2, sub_00000001404D02D0(tLocal33));
                             }
                         }
@@ -264,7 +252,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
             }
             case 3:
             {
-                void* pLocal34 = StrGetStringById(ptItemStats->wNameStr);
+                void* pLocal34 = StrGetStringById(ptItemStats->namestr);
                 void* pLocal35 = StrGetStringById(0x6BF);
                 void* pLocal36 = StrGetStringById(0x6AF);
                 sub_0000000140ADADD0(pArg2, pLocal36, pLocal35, pLocal34, 0);
@@ -380,17 +368,17 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                 {
                     aLocal2[0] = 0;
                 }
-                pLocal6 = (Object_1404CE460_20*)((char*)pLocal6 + strlen((const char*)StrGetStringById(ptItemStats->wNameStr)));
+                pLocal6 = (Object_1404CE460_20*)((char*)pLocal6 + strlen((const char*)StrGetStringById(ptItemStats->namestr)));
                 pLocal6 = (Object_1404CE460_20*)(&pLocal6->n03);
                 if (pLocal6 >= (void*)0x400)
                 {
 #line 412 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp"
                     BC_ASSERT_TEXT(pLocal6 < (void*)0x400, "Len < sizeof(pszBuf)");
-                    sub_000000014040D2A0(pArg2, StrGetStringById(ptItemStats->wNameStr));
+                    sub_000000014040D2A0(pArg2, StrGetStringById(ptItemStats->namestr));
                     return;
                 }
                     char tLocal49[512];
-                sub_00000001403BE0F0(tLocal49, StrGetStringById(ptItemStats->wNameStr));
+                sub_00000001403BE0F0(tLocal49, StrGetStringById(ptItemStats->namestr));
                 sub_000000014040D2A0(tLocal12, sub_00000001404D02D0(tLocal49));
                 sub_000000014040D210(tLocal12, pLocal4);
                 char tLocal50[1024] = {};
@@ -410,31 +398,31 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
             case 7:
             {
                     char tLocal52[512];
-                sub_00000001403BE0F0(tLocal52, StrGetStringById(ptItemStats->wNameStr));
+                sub_00000001403BE0F0(tLocal52, StrGetStringById(ptItemStats->namestr));
                 if (ItemGetFileIndex((UNIT*)pArg1) < 0)
                 {
                     sub_000000014040D2A0(pArg2, sub_00000001404D02D0(tLocal52));
                     break;
                 }
-                Object_1404CE460_26* pLocal53 = (Object_1404CE460_26*)((void*)sub_000000014040F100(nLocal7, ItemGetFileIndex((UNIT*)pArg1)));
+                D2UniqueItemsTxt* pLocal53 = (D2UniqueItemsTxt*)((void*)sub_000000014040F100(nLocal7, ItemGetFileIndex((UNIT*)pArg1)));
                 if (!pLocal53)
                 {
                     sub_000000014040D2A0(pArg2, sub_00000001404D02D0(tLocal52));
                     break;
                 }
-                if (!ptItemStats->n154)
+                if (!ptItemStats->SkipName)
                 {
                     sub_000000014040D2A0(pArg2, sub_00000001404D02D0(tLocal52));
                     sub_000000014040D210(pArg2, pLocal4);
                 }
                     char tLocal54[1024];
-                if (sub_00000001404D0660((UNIT*)pArg1, tLocal54, sub_00000001404D02D0(StrGetStringById(pLocal53->n22))))
+                if (sub_00000001404D0660((UNIT*)pArg1, tLocal54, sub_00000001404D02D0(StrGetStringById(pLocal53->wNameStr))))
                 {
                     sub_000000014040D210(pArg2, tLocal54);
                 }
                 else
                 {
-                    sub_000000014040D210(pArg2, sub_00000001404D02D0(StrGetStringById(pLocal53->n22)));
+                    sub_000000014040D210(pArg2, sub_00000001404D02D0(StrGetStringById(pLocal53->wNameStr)));
                 }
                 if (g_0000000149D5FA5E)
                 {
@@ -450,19 +438,19 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
             }
             case 5:
             {
-                Object_1404CE460_30* pLocal59 = (Object_1404CE460_30*)((void*)sub_000000014040F000(nLocal7, ItemGetFileIndex((UNIT*)pArg1)));
+                D2SetItemsTxt* pLocal59 = (D2SetItemsTxt*)((void*)sub_000000014040F000(nLocal7, ItemGetFileIndex((UNIT*)pArg1)));
                 if (!pLocal59)
                 {
                     break;
                 }
                     char tLocal60[512];
-                sub_00000001403BE0F0(tLocal60, StrGetStringById(ptItemStats->wNameStr));
+                sub_00000001403BE0F0(tLocal60, StrGetStringById(ptItemStats->namestr));
                 sub_000000014040D2A0(pArg2, sub_00000001404D02D0(tLocal60));
                 sub_000000014040D210(pArg2, pLocal4);
-                if (pLocal59->n24)
+                if (pLocal59->wNameStr)
                 {
                         char tLocal61[512];
-                    sub_00000001403BE0F0(tLocal61, StrGetStringById(pLocal59->n24));
+                    sub_00000001403BE0F0(tLocal61, StrGetStringById(pLocal59->wNameStr));
                         char tLocal62[1024];
                     if (sub_00000001404D0660((UNIT*)pArg1, tLocal62, tLocal61))
                     {
@@ -525,18 +513,18 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                 {
                     aLocal2[0] = 0;
                 }
-                pLocal6 = (Object_1404CE460_20*)((char*)pLocal6 + strlen((const char*)StrGetStringById(ptItemStats->wNameStr)));
+                pLocal6 = (Object_1404CE460_20*)((char*)pLocal6 + strlen((const char*)StrGetStringById(ptItemStats->namestr)));
                 pLocal6 = (Object_1404CE460_20*)(&pLocal6->n03);
                 if (pLocal6 >= (void*)0x400)
                 {
 #line 574 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp"
                     BC_ASSERT_TEXT(pLocal6 < (void*)0x400, "Len < sizeof(pszBuf)");
-                    sub_000000014040D2A0(pArg2, StrGetStringById(ptItemStats->wNameStr));
+                    sub_000000014040D2A0(pArg2, StrGetStringById(ptItemStats->namestr));
                     return;
                 }
                 if (pLocal64 && !pLocal65)
                 {
-                    void* pLocal69 = StrGetStringById(ptItemStats->wNameStr);
+                    void* pLocal69 = StrGetStringById(ptItemStats->namestr);
                     void* pLocal70 = StrGetStringByKey(blz::string_view("ItemNameMagicFormatPrefixOnly"));
                     sub_0000000140ADADD0(pArg2, pLocal70, aLocal1, pLocal69, 0);
                 }
@@ -544,13 +532,13 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
                 {
                     if (!pLocal64 && pLocal65)
                     {
-                        void* pLocal71 = StrGetStringById(ptItemStats->wNameStr);
+                        void* pLocal71 = StrGetStringById(ptItemStats->namestr);
                         void* pLocal72 = StrGetStringByKey(blz::string_view("ItemNameMagicFormatSuffixOnly"));
                         sub_0000000140ADADD0(pArg2, pLocal72, pLocal71, aLocal2, 0);
                     }
                     else
                     {
-                        void* pLocal73 = StrGetStringById(ptItemStats->wNameStr);
+                        void* pLocal73 = StrGetStringById(ptItemStats->namestr);
                         void* pLocal74 = StrGetStringById(0x6B2);
                         sub_0000000140ADADD0(pArg2, pLocal74, aLocal1, pLocal73, aLocal2, 0);
                     }
@@ -565,7 +553,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
         else
         {
             char tLocal75[512];
-            sub_00000001403BE0F0(tLocal75, StrGetStringById(ptItemStats->wNameStr));
+            sub_00000001403BE0F0(tLocal75, StrGetStringById(ptItemStats->namestr));
             sub_000000014040D2A0(pArg2, sub_00000001404D02D0(tLocal75));
         }
     }
@@ -579,7 +567,7 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
         sub_00000001403BE0F0(tLocal78, tLocal77);
         sub_000000014040D210(pArg2, tLocal78);
     }
-    if (ptItemStats->n10E)
+    if (ptItemStats->ShowLevel)
     {
         char tLocal79[10];
         sub_000000014040D060(tLocal79, "(%i)", ItemGetItemLevel((UNIT*)pArg1));
@@ -588,26 +576,26 @@ void sub_00000001404CE460(void* pArg1, void* pArg2)
         sub_000000014040D210(pArg2, StrGetStringByKey(blz::string_view("space")));
         sub_000000014040D210(pArg2, tLocal80);
     }
-    if (ptItemStats->n13A)
+    if (ptItemStats->quest)
     {
-        if (ptItemStats->bQuestDifficulty && StatsGetCurrentStat((UNIT*)pArg1, 356, 0) != sub_000000014036AEC0())
+        if (ptItemStats->questdiffcheck && StatsGetCurrentStat((UNIT*)pArg1, 356, 0) != sub_000000014036AEC0())
         {
             sub_0000000140406C30((char*)pArg2, 1);
         }
         else
         {
-            if (ptItemStats->n80 != 0x2067656C)
+            if (ptItemStats->code != 0x2067656C)
             {
                 sub_0000000140406C30((char*)pArg2, 14);
             }
         }
     }
-    if ((*(unsigned int*)&ptItemStats->n108) != -1)
+    if ((*(unsigned int*)&ptItemStats->UsageConditionCalc) != -1)
     {
         void* pLocal81 = UnitGetControl(UnitGetControlIndex());
         if (pLocal81)
         {
-            unsigned int nLocal82 = (*(unsigned int*)&ptItemStats->n108);
+            unsigned int nLocal82 = (*(unsigned int*)&ptItemStats->UsageConditionCalc);
             unsigned char nLocal83 = UnitGetGameVersion((UNIT const*)pLocal81);
             int nLocal84 = sub_0000000140AE77B0(nLocal83, pLocal81, pArg1, nLocal82);
             if (!nLocal84)

@@ -11,6 +11,7 @@
 #include "bc/assert.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/DrlgPrivate.h"
+#include "D2R/TableRows.h"
 
 #define LEVEL_VIS_MAX 8
 #define MAX_POINT_LIST 256
@@ -22,7 +23,6 @@ struct BinField;
 struct Buffer;
 struct D2ItemStrc;
 struct D2ItemStrc_in46F30;
-struct D2ObjectsTxt;
 struct D2PresetFileStrc;
 struct D2PresetRegionStrc;
 struct D2PresetRegionStrc_in41A60;
@@ -292,11 +292,6 @@ struct D2ItemStrc
 struct D2ItemStrc_in46F30
 {
     int an00[3];                            // 0x00
-};
-struct D2ObjectsTxt
-{
-    char _unk0x00[0x127];
-    unsigned char nOperateFlags;            // 0x127
 };
 struct D2PresetFileStrc
 {
@@ -3751,7 +3746,7 @@ static void sub_0000000140B42600(unsigned char nArg1, DRLG_LEVEL* pArg2, void* p
             if (pLocal31->n20 == 2 && pLocal31->n04 < DataTablesGetNumObjects(nArg1))
             {
                 D2ObjectsTxt* pLocal32 = (D2ObjectsTxt*)sub_0000000140A82780(nArg1, pLocal31->n04);
-                if (pLocal32->nOperateFlags & 64)
+                if (pLocal32->SubClass & 64)
                 {
                     int nLocal33 = nArg6 ? 0 : pLocal31->n08 / 5 / 8;
                     int nLocal34 = nArg6 ? 0 : pLocal31->n24 / 5 / 8;

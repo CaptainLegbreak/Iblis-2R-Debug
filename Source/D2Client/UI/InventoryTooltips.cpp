@@ -110,7 +110,6 @@ struct Object_1408B4B10_4;
 struct Object_1408B4B10_5;
 struct Object_1408B4B10_6;
 struct Object_1408B5030_1;
-struct Object_1408B5030_2;
 struct Object_1408B5030_5;
 struct Object_1408B5030_6;
 struct Object_1408B7E90_Arg3;
@@ -556,11 +555,6 @@ struct Object_1408B5030_1
 {
     long long _unk0x00[68];
 };
-struct Object_1408B5030_2
-{
-    char _unk0x00[0x30];
-    short n30;                          // 0x30
-};
 struct Object_1408B5030_5
 {
     long long _unk0x00[128];
@@ -863,15 +857,15 @@ void* sub_00000001408AF790(void* pArg1, void* wearer, void* requirementsUnit, vo
             int nLocal35 = sub_0000000140A428C0(requirementsUnit, selectedItem);
             if (nLocal35)
             {
-                nLocal33 = (int)(long long)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(pLocal5->n11A, nLocal35, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 0x6E5);
-                nLocal34 = (int)(long long)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(pLocal5->n11C, nLocal35, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 0x6E6);
+                nLocal33 = (int)(long long)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(pLocal5->reqstr, nLocal35, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 0x6E5);
+                nLocal34 = (int)(long long)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(pLocal5->reqdex, nLocal35, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 0x6E6);
             }
             if (ITEMSDataTestFlagsDebug((UNIT*)selectedItem, 0x400000, 0x6E8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp"))
             {
                 nLocal33 -= 10;
                 nLocal34 -= 10;
             }
-            if (pLocal5->n11C > 0)
+            if (pLocal5->reqdex > 0)
             {
                 if (!nLocal25)
                 {
@@ -879,7 +873,7 @@ void* sub_00000001408AF790(void* pArg1, void* wearer, void* requirementsUnit, vo
                 }
                 sub_00000001408B2310((unsigned char*)(&tLocal36), pLocal5, nLocal34);
             }
-            if (pLocal5->n11A > 0)
+            if (pLocal5->reqstr > 0)
             {
                 if (!nLocal24)
                 {
@@ -1109,7 +1103,7 @@ void* sub_00000001408B0910(void* pArg1, void* selectedItem, int nArg3, unsigned 
                 nLocal29 -= 10;
                 nLocal30 -= 10;
             }
-            if (pLocal4->n11C > 0)
+            if (pLocal4->reqdex > 0)
             {
                 if (!nLocal23)
                 {
@@ -1117,7 +1111,7 @@ void* sub_00000001408B0910(void* pArg1, void* selectedItem, int nArg3, unsigned 
                 }
                 sub_00000001408B2310((unsigned char*)(&tLocal31), pLocal4, nLocal30);
             }
-            if (pLocal4->n11A > 0)
+            if (pLocal4->reqstr > 0)
             {
                 if (!nLocal22)
                 {
@@ -1266,7 +1260,7 @@ int sub_00000001408B18E0(UNIT* pArg1, D2ItemsTxt* pArg2, int nArg3)
     }
     if (ITEMSDataTestFlagsDebug(pArg1, 256, 0x8A9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp"))
         nLocal1 = 1;
-    else if (pArg2->n156)
+    else if (pArg2->EventItem)
         nLocal1 = 28;
     if (ITEMSIsA(pArg1, 75))
         nLocal1 = 26;
@@ -1383,7 +1377,7 @@ static void sub_00000001408B2150(void* pArg1, int nArg2)
 // 0x00000001408B2210
 static void sub_00000001408B2210(unsigned char* pArg1, D2ItemsTxt* pArg2, int nArg3)
 {
-    int nLocal1 = pArg2->n11A + nArg3;
+    int nLocal1 = pArg2->reqstr + nArg3;
     if (nLocal1 <= 0)
     {
         pArg1[0] = 0;
@@ -1398,7 +1392,7 @@ static void sub_00000001408B2210(unsigned char* pArg1, D2ItemsTxt* pArg2, int nA
 // 0x00000001408B2310
 static void sub_00000001408B2310(unsigned char* pArg1, D2ItemsTxt* pArg2, int nArg3)
 {
-    int nLocal1 = pArg2->n11C + nArg3;
+    int nLocal1 = pArg2->reqdex + nArg3;
     if (nLocal1 <= 0)
     {
         pArg1[0] = 0;
@@ -1648,8 +1642,8 @@ static void sub_00000001408B3210(UNIT* pArg1, void* pArg2, D2ItemsTxt* pArg3)
     if (pLocal2)
     {
         unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pLocal2);
-        Object_1404A0D10* pLocal4 = (Object_1404A0D10*)((void*)sub_000000014038E4C0(nLocal3, UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 633)));
-        nLocal1 += pLocal4->n45;
+        D2CharStatsTxt* pLocal4 = (D2CharStatsTxt*)((void*)sub_000000014038E4C0(nLocal3, UnitGetClassEx(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 633)));
+        nLocal1 += pLocal4->BlockFactor;
         Object_1409D5AE0* pLocal5 = (Object_1409D5AE0*)SKILLS_GetHighestLevelSkillFromUnitAndId(pLocal2, 117, 0);
         if (pLocal5 && StatsGetState(pLocal2, 101))
         {
@@ -1665,7 +1659,7 @@ static void sub_00000001408B3210(UNIT* pArg1, void* pArg2, D2ItemsTxt* pArg3)
         Object_1408B3210_2 tLocal10;
         sub_000000014040D2A0(&tLocal10, StrGetStringByKey(blz::string_view("ItemStats1r")));
         pLocal7 = sub_0000000143776810(&tLocal10, (void*)"%d");
-        if (nLocal1 > pArg3->n120 && pLocal7)
+        if (nLocal1 > pArg3->block && pLocal7)
             sub_0000000140406D30((char*)pLocal7, 3);
         Object_1408B3210_4 tLocal11;
         ((int(*)(void*, void*, ...))sub_00000001404C72F0)(&tLocal11, &tLocal10, nLocal1);
@@ -1678,8 +1672,8 @@ static void sub_00000001408B3210(UNIT* pArg1, void* pArg2, D2ItemsTxt* pArg3)
 static void sub_00000001408B3450(unsigned char nArg1, UNIT* pArg2, void* pArg3, D2ItemsTxt* pArg4)
 {
     Object_1408B3450 tLocal1 = {};
-    int nLocal2 = pArg4->nMinDamage;
-    int nLocal3 = pArg4->nMaxDamage;
+    int nLocal2 = pArg4->mindam;
+    int nLocal3 = pArg4->maxdam;
     if (ITEMSIsA(pArg2, 51))
     {
         UNIT* pLocal4 = UnitGetControl(UnitGetControlIndex());
@@ -1999,9 +1993,9 @@ static void sub_00000001408B46F0(UNIT* pArg1, void* pArg2, void* pArg3)
             if (ITEMSIsA(pLocal5, 75))
             {
                 D2ItemsTxt* pLocal6 = DataTables_GetItemsTxt(nLocal1, UnitGetClassEx(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 0x428));
-                if (pLocal6->nF8 > 0)
+                if (pLocal6->gemoffset > 0)
                 {
-                    Object_1408B46F0* pLocal7 = (Object_1408B46F0*)sub_000000014095ED90(nLocal1, pLocal6->nF8);
+                    Object_1408B46F0* pLocal7 = (Object_1408B46F0*)sub_000000014095ED90(nLocal1, pLocal6->gemoffset);
                     if (pLocal7)
                     {
                         if (!nLocal3)
@@ -2218,7 +2212,7 @@ void* sub_00000001408B5030(void* pArg1, void* pArg2, void* pArg3, void* pArg4, v
     D2ItemsTxt* pLocal28 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal27, nLocal26);
     if (pLocal28)
     {
-        Object_1408B5030_2* pLocal29 = (Object_1408B5030_2*)sub_000000014040F000(nLocal27, ItemGetFileIndex((UNIT*)pArg3));
+        D2SetItemsTxt* pLocal29 = (D2SetItemsTxt*)sub_000000014040F000(nLocal27, ItemGetFileIndex((UNIT*)pArg3));
         if (!pLocal29)
         {
             sub_0000000140335390(pArg1, &tLocal1);
@@ -2226,7 +2220,7 @@ void* sub_00000001408B5030(void* pArg1, void* pArg2, void* pArg3, void* pArg4, v
             ((Static_1404AAC00*)pArg5)->Static_1404AAC00::~Static_1404AAC00();
             return pArg1;
         }
-        Object_1408B5030_3* pLocal30 = (Object_1408B5030_3*)sub_00000001408B8550(nLocal27, pLocal29->n30);
+        D2SetsTxt* pLocal30 = (D2SetsTxt*)sub_00000001408B8550(nLocal27, pLocal29->set);
         if (!pLocal30)
         {
             sub_0000000140335390(pArg1, &tLocal1);
@@ -2235,7 +2229,7 @@ void* sub_00000001408B5030(void* pArg1, void* pArg2, void* pArg3, void* pArg4, v
             return pArg1;
         }
         unsigned char nLocal31 = (unsigned char)sub_0000000140A406E0(pArg3);
-        sub_000000014040D2A0(aLocal7, StrGetStringById((*(unsigned short*)&pLocal30->n02)));
+        sub_000000014040D2A0(aLocal7, StrGetStringById((*(unsigned short*)&pLocal30->name)));
         sub_000000014040D210(aLocal7, pLocal24);
         int nLocal32;
         int nLocal33;
@@ -2273,15 +2267,15 @@ void* sub_00000001408B5030(void* pArg1, void* pArg2, void* pArg3, void* pArg4, v
             int nLocal41 = sub_0000000140A428C0(pLocal25, pArg3);
             if (nLocal41)
             {
-                nLocal39 = ((int(*)(int, int, int, void*, int))sub_000000014040F460)(pLocal28->n11A, nLocal41, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 0x574);
-                nLocal40 = ((int(*)(int, int, int, void*, int))sub_000000014040F460)(pLocal28->n11C, nLocal41, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 0x575);
+                nLocal39 = ((int(*)(int, int, int, void*, int))sub_000000014040F460)(pLocal28->reqstr, nLocal41, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 0x574);
+                nLocal40 = ((int(*)(int, int, int, void*, int))sub_000000014040F460)(pLocal28->reqdex, nLocal41, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp", 0x575);
             }
             if (ITEMSDataTestFlagsDebug((UNIT*)pArg3, 0x400000, 0x577, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp"))
             {
                 nLocal39 -= 10;
                 nLocal40 -= 10;
             }
-            if (pLocal28->n11A > 0)
+            if (pLocal28->reqstr > 0)
             {
                 if (!nLocal32)
                 {
@@ -2289,7 +2283,7 @@ void* sub_00000001408B5030(void* pArg1, void* pArg2, void* pArg3, void* pArg4, v
                 }
                 sub_00000001408B2210((unsigned char*)aLocal11, pLocal28, nLocal39);
             }
-            if (pLocal28->n11C > 0)
+            if (pLocal28->reqdex > 0)
             {
                 if (!nLocal33)
                 {
@@ -2377,7 +2371,7 @@ void* sub_00000001408B5030(void* pArg1, void* pArg2, void* pArg3, void* pArg4, v
         int nLocal45 = 0;
         for (; nLocal45 < pLocal30->n0C; ++nLocal45)
         {
-            Object_1408B5030_6* pLocal46 = (Object_1408B5030_6*)pLocal30->a130[nLocal45];
+            Object_1408B5030_6* pLocal46 = (Object_1408B5030_6*)((long long*)&pLocal30->n130)[nLocal45];
             if (!pLocal46)
             {
                 break;

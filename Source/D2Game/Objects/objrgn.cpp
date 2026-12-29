@@ -288,7 +288,6 @@ struct Object_140D9ACC0_1
 };
 
 
-
 void GameIterateClients(Object_140B99210*, void (*)(void*, void*), void*, bool (*)(void*));   // 0x0000000140B99210
 
 static void sub_0000000140D9A470(void* pArg1, void* pArg2);
@@ -316,7 +315,7 @@ int sub_0000000140D99310(D2GameStrc* ptGame)
         Object_140D99310_1* pLocal5 = (Object_140D99310_1*)sub_0000000140D9AC30(sub_0000000141A00380());
         D2LevelsTxt* pLocal6 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(ptGame->gameVersion, nLocal4);
         pLocal5->n1C = -1;
-        pLocal5->n00 = pLocal6->nAct;
+        pLocal5->n00 = pLocal6->Act;
         pLocal5->n08 = 0x7FFFFFFF;
         pLocal1->ap70[nLocal4] = pLocal5;
     }
@@ -445,7 +444,7 @@ void OBJECTS_InitFunction17_Waypoint(D2ObjectInitStrc* pObjectParam)
                 UNITS_ChangeAnimMode(pObjectParam->hObject, 1);
 #line 298 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\objrgn.cpp"
                 D2ObjectsTxt* ptObjectsTxt = sub_0000000140A82780(nVersion, (unsigned int)(UnitGetClassEx(pObjectParam->hObject, __FILE__, __LINE__)));
-                EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+                EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
             }
             if (pPrevious)
             {

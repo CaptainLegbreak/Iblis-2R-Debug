@@ -40,16 +40,11 @@ struct Object_1404A0B50_2;
 struct Object_1404A0B50_3;
 struct Object_1404A1230_2;
 struct Object_1404A13E0;
-struct Object_1404A2E70_1;
 struct Object_1404A3AF0;
 struct Object_1404A3CF0;
 struct Object_1404A3D30;
-struct Object_1404A51A0_1;
-struct Object_1404A51A0_2;
 struct Object_1404A5CE0_2;
 struct Object_1404A64A0;
-struct Object_1404A6520_4;
-struct Object_1404A6520_5;
 struct Object_1404A6E70;
 struct Object_1404A7260;
 struct Object_1404A7260_1;
@@ -228,11 +223,6 @@ struct Object_1404A1230_2
 {
     unsigned short n00;                 // 0x00
 };
-struct Object_1404A2E70_1
-{
-    char _unk0x00[0x11E];
-    unsigned char n11E;                     // 0x11E
-};
 struct Object_1404A3AF0
 {
     unsigned short n00;                     // 0x00
@@ -253,16 +243,6 @@ struct Object_1404A3D30
     char _unk0x0C[0x14];
     int n20;                                // 0x20
 };
-struct Object_1404A51A0_1
-{
-    char _unk0x00[0x3C];
-    unsigned char a3C[1];
-};
-struct Object_1404A51A0_2
-{
-    char _unk0x00[0x3C];
-    unsigned char a3C[1];
-};
 struct Object_1404A5CE0_2
 {
     void* p00;                              // 0x00
@@ -272,16 +252,6 @@ struct Object_1404A64A0
 {
     D2SkillsTxt* p00;                       // 0x00
     void* _unk0x08[1];
-};
-struct Object_1404A6520_4
-{
-    char _unk0x00[0x24];
-    unsigned char a24[1];
-};
-struct Object_1404A6520_5
-{
-    char _unk0x00[0x3C];
-    unsigned char a3C[1];
 };
 struct Object_1404A6E70
 {
@@ -734,8 +704,8 @@ int PLAYER_IsInAuraRange(void* pArg1, void* pArg2, int* pArg3, int* pArg4)
     if (!pLocal2)
         return 0;
     int nLocal3 = SkillsGetLevel(pLocal1, pArg1, 1, 0);
-    int nLocal4 = pLocal2->n00;
-    int nLocal5 = pLocal2->dwAuraRangeCalc;
+    int nLocal4 = pLocal2->skill;
+    int nLocal5 = pLocal2->aurarangecalc;
     unsigned char nLocal6 = UnitGetGameVersion((UNIT const*)pLocal1);
     *pArg3 = sub_0000000140AE7590(nLocal6, pLocal1, (unsigned int)nLocal5, nLocal4, nLocal3);
     *pArg4 = sub_00000001409A26A0(pLocal1, (UNIT*)pArg2);
@@ -800,7 +770,7 @@ bool sub_00000001404A0320(UNIT* player)
         else
             pLocal3 = nullptr;
         pLocal2 = pLocal3;
-        bLocal1 = pLocal2 && !(((unsigned char*)&pLocal2->anFlags)[3] & gdwBitMasks[7]);
+        bLocal1 = pLocal2 && !(((unsigned char*)&pLocal2->flags)[3] & gdwBitMasks[7]);
     }
     return bLocal1;
 }
@@ -838,14 +808,14 @@ bool sub_00000001404A0540(UNIT* player, UNIT* townPortal)
 #line 1982 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
     BC_ASSERT(townPortal->portalDestLevelId != INVALID_BYTE_LINK);
     D2LevelsTxt* pLocal4 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(nLocal3, townPortal->portalDestLevelId);
-    if (!pLocal4 || sub_000000014036B040() && pLocal4->nAct == 4)
+    if (!pLocal4 || sub_000000014036B040() && pLocal4->Act == 4)
         return false;
     if (!bLocal2)
     {
-        Object_140412580* pLocal5 = (Object_140412580*)DATATBLS_GetLevelDefRecord(nLocal3, townPortal->portalDestLevelId);
+        D2LevelDefTxt* pLocal5 = (D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(nLocal3, townPortal->portalDestLevelId);
         if (!pLocal5)
             return false;
-        int nLocal6 = !sub_000000014036B040() ? pLocal5->n04 : pLocal5->n00;
+        int nLocal6 = !sub_000000014036B040() ? pLocal5->QuestFlagEx : pLocal5->QuestFlag;
         if (nLocal6 != 0)
         {
             if (nLocal6 >= 42)
@@ -991,7 +961,7 @@ void PLAYER_InitClientPlayer(UNIT* pArg1, Room* pArg2, int nArg3, int nArg4)
     UNIT* pLocal3 = UnitGetControl(UnitGetControlIndex());
     if (!sub_000000014090D400(pArg2))
     {
-        short nLocal4 = ((Object_1404A0D10*)((void*)sub_000000014038E4C0(nLocal2, UnitGetClassEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 335))))->n4E;
+        short nLocal4 = ((D2CharStatsTxt*)((void*)sub_000000014038E4C0(nLocal2, UnitGetClassEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 335))))->LightRadius;
         void* pLocal5;
         if (!pLocal3 || pLocal1 == pLocal3)
         {
@@ -1296,7 +1266,7 @@ int sub_00000001404A1AD0(int nArg1, UNIT* pArg2, Object_1404A3D30* pArg3, int nA
                 if (((Object_1404A2B40*)pArg3)->n00 == sub_00000001409D54B0(pLocal7, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0x461))
                 {
                     D2SkillsTxt* pLocal8 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pLocal7);
-                    nLocal5 = (unsigned char)(pLocal8 ? pLocal8->n36 <= 0 ? 1 : 0 : 1);
+                    nLocal5 = (unsigned char)(pLocal8 ? pLocal8->seqinput <= 0 ? 1 : 0 : 1);
                 }
                 else
                     nLocal5 = 1;
@@ -1341,7 +1311,7 @@ int sub_00000001404A1AD0(int nArg1, UNIT* pArg2, Object_1404A3D30* pArg3, int nA
         nLocal20 = 0;
         newSkillType = ((Object_1404A2B40*)pArg3)->n00;
         pLocal13 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal12, newSkillType);
-        if (pLocal13 && ((unsigned char*)&pLocal13->anFlags)[0] & gdwBitMasks[4])
+        if (pLocal13 && ((unsigned char*)&pLocal13->flags)[0] & gdwBitMasks[4])
         {
             nLocal20 = 1;
 #line 1175 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
@@ -1485,7 +1455,7 @@ int sub_00000001404A1AD0(int nArg1, UNIT* pArg2, Object_1404A3D30* pArg3, int nA
             if (sub_000000014036BA00() & 8 || sub_000000014036BA10() & 8)
             {
                 D2SkillStrc* pLocal23 = ((D2SkillStrc*(*)(UNIT_inA1AD0*))UNITS_GetUsedSkill)(((UNIT_inA1AD0*(*)(int))UnitGetControl)(UnitGetControlIndex()));
-                bLocal22 = !pLocal23 || !(((unsigned char*)&pLocal23->pSkillsTxt->anFlags)[5] & gdwBitMasks[1]);
+                bLocal22 = !pLocal23 || !(((unsigned char*)&pLocal23->pSkillsTxt->flags)[5] & gdwBitMasks[1]);
             }
             if (bLocal22)
             {
@@ -1659,15 +1629,15 @@ void sub_00000001404A2E70(UNIT* pArg1, int nArg2)
     int nLocal2 = 0;
     unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg1);
     if (!UnitGetType(pArg1))
-        nLocal2 = ((Object_1404A0D10*)((void*)sub_000000014038E4C0(nLocal3, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 142))))->n4E;
+        nLocal2 = ((D2CharStatsTxt*)((void*)sub_000000014038E4C0(nLocal3, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 142))))->LightRadius;
     else
     {
-        Object_1404A2E70_1* pLocal4 = (Object_1404A2E70_1*)((void*)sub_00000001403A83B0(nLocal3, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 146)));
+        D2MonStatsExTxt* pLocal4 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nLocal3, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 146)));
         if (!pLocal4)
             return;
         nLocal2 = sub_0000000140ADB9C0(pArg1);
-        if (nLocal2 < pLocal4->n11E)
-            nLocal2 = pLocal4->n11E;
+        if (nLocal2 < pLocal4->light)
+            nLocal2 = pLocal4->light;
     }
     nLocal2 += nArg2;
     nLocal2 = nLocal2 > 0 ? nLocal2 : 0;
@@ -1722,13 +1692,13 @@ void sub_00000001404A3090(void* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4, void
             {
                 if (pLocal4 && SkillsGetLevel(pArg2, pLocal4, 0, 0) <= 0)
                 {
-                    int nLocal6 = pLocal5->nCharClass == UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 233) ? StatsGetCurrentStat(pArg2, 107, (unsigned short)nLocal3) : 0;
+                    int nLocal6 = pLocal5->charclass == UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 233) ? StatsGetCurrentStat(pArg2, 107, (unsigned short)nLocal3) : 0;
                     int nLocal7 = StatsGetCurrentStat(pArg2, 97, (unsigned short)nLocal3);
                     if (nLocal6 + nLocal7 <= 0)
                         sub_00000001409D4AC0(pArg2, nLocal3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 240);
                 }
             }
-            else if (!pLocal4 && (nLocal1 == 97 || pLocal5 && pLocal5->nCharClass == UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 246)))
+            else if (!pLocal4 && (nLocal1 == 97 || pLocal5 && pLocal5->charclass == UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 246)))
                 SKILLS_AssignSkill(pArg2, nLocal3, 0, 0, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 248);
         }
         break;
@@ -1933,7 +1903,7 @@ static int PLAYER_CheckSkillUse(UNIT* pArg1, void** pArg2, int* pArg3)
     case 1:
     case 2:
     case 4:
-        if (((unsigned char*)&pLocal2->anFlags)[3] & gdwBitMasks[4])
+        if (((unsigned char*)&pLocal2->flags)[3] & gdwBitMasks[4])
         {
             *pArg2 = SKILLS_GetHighestLevelSkillFromUnitAndId(pArg1, 0, 0);
             nLocal1 = sub_000000014070C7A0(pArg1, *pArg2);
@@ -2340,7 +2310,7 @@ static void PLAYER_UseSkillOnTarget(Object_1404A3CF0* pArg1, int nArg2, int nArg
     D2SkillsTxt* pLocal3 = nullptr;
     if (((Object_1404A00B0*)pArg1)->p28)
         pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(((Object_1404A00B0*)pArg1)->p28);
-    if (pLocal3 && pLocal3->wSrvDoFunc == 76)
+    if (pLocal3 && pLocal3->srvdofunc == 76)
     {
         sub_00000001404A4E10(((Object_1404A00B0*)pArg1));
         return;
@@ -2351,7 +2321,7 @@ static void PLAYER_UseSkillOnTarget(Object_1404A3CF0* pArg1, int nArg2, int nArg
         PLAYER_SendCommand((Object_1404A00B0*)((Object_1404A00B0*)pArg1), 1);
         return;
     }
-    if (pLocal3 && pLocal3->wSrvDoFunc == 19)
+    if (pLocal3 && pLocal3->srvdofunc == 19)
     {
         PLAYER_ApproachForAura((Object_1404A00B0*)((Object_1404A00B0*)pArg1), nArg2, nArg3);
         return;
@@ -2577,8 +2547,8 @@ static void PLAYER_InteractWithUnit(Object_1404A00B0* pArg1, int nArg2, int nArg
     }
     case 1:
     {
-        Object_1404A51A0_1* pLocal49 = (Object_1404A51A0_1*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, (short)UnitGetClassEx((UNIT*)pArg1->p10, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0x877)));
-        if (pLocal49 && pLocal49->a3C[1] & ((int*)gdwBitMasks)[1])
+        D2MonStatsTxt* pLocal49 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, (short)UnitGetClassEx((UNIT*)pArg1->p10, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0x877)));
+        if (pLocal49 && pLocal49->pdwFlags[1] & ((int*)gdwBitMasks)[1])
         {
             nLocal17 = 2;
         }
@@ -2595,8 +2565,8 @@ static void PLAYER_InteractWithUnit(Object_1404A00B0* pArg1, int nArg2, int nArg
     }
     if (UnitGetType((UNIT*)pArg1->p10) == 1)
     {
-        Object_1404A51A0_2* pLocal50 = (Object_1404A51A0_2*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, (short)UnitGetClassEx((UNIT*)pArg1->p10, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0x886)));
-        if (pLocal50 && pLocal50->a3C[1] & ((int*)gdwBitMasks)[1] && pLocal50->a3C[1] & ((int*)gdwBitMasks)[0])
+        D2MonStatsTxt* pLocal50 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, (short)UnitGetClassEx((UNIT*)pArg1->p10, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0x886)));
+        if (pLocal50 && pLocal50->pdwFlags[1] & ((int*)gdwBitMasks)[1] && pLocal50->pdwFlags[1] & ((int*)gdwBitMasks)[0])
         {
             sub_0000000140481EC0(77, UnitGetIdEx((UNIT*)pArg1->p10, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0x889));
         }
@@ -2633,12 +2603,12 @@ static int PLAYER_PrepareCommand(Object_1404A00B0* pArg1)
         if (!pLocal2)
             return 0;
         ROOM* pLocal3 = UnitGetRoom(pArg1->p08);
-        if (!(((unsigned char*)&pLocal2->anFlags)[1] & gdwBitMasks[0]) && DungeonTestRoomTown((Room*)pLocal3))
+        if (!(((unsigned char*)&pLocal2->flags)[1] & gdwBitMasks[0]) && DungeonTestRoomTown((Room*)pLocal3))
         {
             UNITSND_PlayPlayerSpeech(pArg1->p08, 25);
             return 0;
         }
-        else if (SKILLS_GetSkillRange((UNIT*)(pArg1->p08), pArg1->p28) != 1 && ((unsigned char*)&pLocal2->anFlags)[0] & gdwBitMasks[4])
+        else if (SKILLS_GetSkillRange((UNIT*)(pArg1->p08), pArg1->p28) != 1 && ((unsigned char*)&pLocal2->flags)[0] & gdwBitMasks[4])
             return 0;
     }
     if (pArg1->n00 & 0x40)
@@ -2773,7 +2743,7 @@ static int PLAYER_ClampTarget(UNIT* pArg1, Object_1404A00B0* pArg2)
 static int PLAYER_IsSkillFlagSet(unsigned char nArg1, void* pArg2)
 {
     Object_1404A64A0 tLocal1;
-    if (pArg2 && ((unsigned char*)&(tLocal1.p00 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nArg1, sub_00000001409D54B0(pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0x98A)))->anFlags)[1] & gdwBitMasks[0])
+    if (pArg2 && ((unsigned char*)&(tLocal1.p00 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nArg1, sub_00000001409D54B0(pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0x98A)))->flags)[1] & gdwBitMasks[0])
         return 1;
     return 0;
 }
@@ -2827,7 +2797,7 @@ static void PLAYER_ExecuteCommand(Object_1404A00B0* pArg1)
             case 2:
             case 4:
             {
-                if (((unsigned char*)&pLocal11->anFlags)[3] & ((int*)gdwBitMasks)[3])
+                if (((unsigned char*)&pLocal11->flags)[3] & ((int*)gdwBitMasks)[3])
                 {
                     nLocal9 = 1;
                     break;
@@ -2842,7 +2812,7 @@ static void PLAYER_ExecuteCommand(Object_1404A00B0* pArg1)
             }
             }
         }
-        if (pLocal6 && UnitGetType((UNIT*)pLocal6) == 1 && UnitIsDead((UNIT*)pLocal6) && !(((unsigned char*)&pLocal11->anFlags)[3] & ((int*)gdwBitMasks)[0]))
+        if (pLocal6 && UnitGetType((UNIT*)pLocal6) == 1 && UnitIsDead((UNIT*)pLocal6) && !(((unsigned char*)&pLocal11->flags)[3] & ((int*)gdwBitMasks)[0]))
         {
             pLocal6 = 0;
         }
@@ -2888,7 +2858,7 @@ static void PLAYER_ExecuteCommand(Object_1404A00B0* pArg1)
                 return;
             }
             D2SkillStrc* pLocal15 = (D2SkillStrc*)UNITS_GetUsedSkill((UNIT*)pArg1->p08);
-            if (pLocal15 && ((unsigned char*)&pLocal15->pSkillsTxt->anFlags)[5] & ((int*)gdwBitMasks)[2] && sub_00000001409D54B0(pArg1->p28, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0xA15) == sub_00000001409D54B0(pLocal15, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0xA15))
+            if (pLocal15 && ((unsigned char*)&pLocal15->pSkillsTxt->flags)[5] & ((int*)gdwBitMasks)[2] && sub_00000001409D54B0(pArg1->p28, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0xA15) == sub_00000001409D54B0(pLocal15, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0xA15))
             {
                 PLAYER_SendCommand((Object_1404A00B0*)pArg1, 0);
                 SELECT_RefreshHoverUnit(pArg1->n30, 0);
@@ -2920,8 +2890,8 @@ static void PLAYER_ExecuteCommand(Object_1404A00B0* pArg1)
     if (SKILLS_GetSkillModeFromUnit(pLocal7, (Object_1409D4600*)pArg1->p28))
     {
         unsigned char nLocal18 = UnitGetGameVersion((UNIT const*)pLocal7);
-        Object_1404A6520_4* pLocal19;
-        if (pArg1->p28 && (pLocal19 = (Object_1404A6520_4*)SKILLS_GetSkillsTxtRecordFromSkill(pArg1->p28), pLocal19) && pLocal19->a24[3] & ((int*)gdwBitMasks)[3])
+        D2SkillsTxt* pLocal19;
+        if (pArg1->p28 && (pLocal19 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pArg1->p28), pLocal19) && pLocal19->flags[3] & ((int*)gdwBitMasks)[3])
         {
             if (PLAYER_CheckCommandSkill((Object_1404A3CF0*)pArg1, 0))
             {
@@ -2930,7 +2900,7 @@ static void PLAYER_ExecuteCommand(Object_1404A00B0* pArg1)
             return;
         }
         int nLocal20 = sub_00000001409F4750(pLocal6);
-        if (nLocal20 && !(((unsigned char*)&pLocal11->anFlags)[3] & ((int*)gdwBitMasks)[1]) && !(((unsigned char*)&pLocal11->anFlags)[3] & ((int*)gdwBitMasks)[2]))
+        if (nLocal20 && !(((unsigned char*)&pLocal11->flags)[3] & ((int*)gdwBitMasks)[1]) && !(((unsigned char*)&pLocal11->flags)[3] & ((int*)gdwBitMasks)[2]))
         {
             nLocal20 = CUNIT_IsHostileTo((UNIT*)pLocal7, (UNIT*)pLocal6, -1);
         }
@@ -2996,8 +2966,8 @@ static void PLAYER_ExecuteCommand(Object_1404A00B0* pArg1)
         {
             int nLocal21 = (short)UnitGetClassEx((UNIT*)pLocal6, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0xA94);
             unsigned char nLocal22 = UnitGetGameVersion((UNIT const*)pLocal6);
-            Object_1404A6520_5* pLocal23 = (Object_1404A6520_5*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal22, nLocal21));
-            if (pLocal23 && pLocal23->a3C[1] & ((int*)gdwBitMasks)[1])
+            D2MonStatsTxt* pLocal23 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal22, nLocal21));
+            if (pLocal23 && pLocal23->pdwFlags[1] & ((int*)gdwBitMasks)[1])
             {
                 PLAYER_InteractWithUnit((Object_1404A00B0*)pArg1, nLocal16, nLocal17);
                 return;
@@ -3067,7 +3037,7 @@ static int sub_00000001404A7000(void* pArg1, void* pArg2)
         int nLocal2 = sub_00000001409D54B0(((Object_1404A00B0*)pArg1)->p28, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0xBA5);
         unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)((Object_1404A00B0*)pArg1)->p08);
         pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal3, nLocal2);
-        switch (Byte((*(unsigned char*)&pLocal1->n34)))
+        switch (Byte((*(unsigned char*)&pLocal1->range)))
         {
         case Byte(1):
             if (!(((Object_1404A00B0*)pArg1)->n00 & 0x40))
@@ -3084,7 +3054,7 @@ int sub_00000001404A7100(Object_1404A00B0* pArg1, void* pArg2)
 {
     D2SkillsTxt* pLocal1 = nullptr;
     D2SkillStrc* pLocal2 = UNITS_GetUsedSkill(pArg1->p08);
-    if (pArg1->p10 && pLocal2 && ((unsigned char*)&pLocal2->pSkillsTxt->anFlags)[5] & gdwBitMasks[3])
+    if (pArg1->p10 && pLocal2 && ((unsigned char*)&pLocal2->pSkillsTxt->flags)[5] & gdwBitMasks[3])
         sub_0000000140489010(sub_000000014039CF70(pArg1->p08));
     if (!PLAYER_FilterCommandMessage((Object_1404A6E70*)pArg1))
         return 1;
@@ -3094,7 +3064,7 @@ int sub_00000001404A7100(Object_1404A00B0* pArg1, void* pArg2)
         int nLocal3 = sub_00000001409D54B0(pArg1->p28, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0xBC8);
         unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1->p08);
         pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal4, nLocal3);
-        switch (Byte((*(unsigned char*)&pLocal1->n34)))
+        switch (Byte((*(unsigned char*)&pLocal1->range)))
         {
         case Byte(1):
             if (!(pArg1->n00 & 0x40))
@@ -3164,7 +3134,7 @@ static int PLAYER_CmdLeftSkillMove(Object_1404A6E70* pArg1)
 {
     int nLocal1 = 0;
     D2SkillStrc* pLocal2 = UNITS_GetUsedSkill(((Object_1404A00B0*)pArg1)->p08);
-    if (((UNIT *)((Object_1404A00B0*)pArg1)->p10) && pLocal2 && ((unsigned char*)&pLocal2->pSkillsTxt->anFlags)[5] & gdwBitMasks[3])
+    if (((UNIT *)((Object_1404A00B0*)pArg1)->p10) && pLocal2 && ((unsigned char*)&pLocal2->pSkillsTxt->flags)[5] & gdwBitMasks[3])
         sub_0000000140489010(sub_000000014039CF70(((Object_1404A00B0*)pArg1)->p08));
     if (!PLAYER_FilterCommandMessage((Object_1404A6E70*)((Object_1404A00B0*)pArg1)))
         return 1;

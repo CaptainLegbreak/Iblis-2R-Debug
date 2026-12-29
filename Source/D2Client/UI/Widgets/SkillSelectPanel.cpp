@@ -772,20 +772,20 @@ int sub_0000000143F66380(D2SkillStrc* pArg1, unsigned char nArg2, int nArg3)
         BC_ASSERT_WITH(0, "false", "\"Skill has no associated data!\"", ((bool(*)(bcErrorRecord*, const char*, D2SkillStrc*const&))sub_0000000140742F70), "Skill has no associated data!", pArg1);
         return 7;
     }
-    Object_1407054E0* pLocal3 = (Object_1407054E0*)sub_000000014038E6C0(nLocal1, pLocal2->n00);
+    Object_1407054E0* pLocal3 = (Object_1407054E0*)sub_000000014038E6C0(nLocal1, pLocal2->skill);
     if (!pLocal3)
     {
 #line 411 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectPanel.cpp"
         BC_ASSERT_WITH(0, "false", "\"Skill has no associated description!\"", ((bool(*)(bcErrorRecord*, const char*, D2SkillStrc*const&))sub_00000001407430D0), "Skill has no associated description!", pArg1);
         return 7;
     }
-    if (nArg2 && !(((unsigned char*)&pLocal2->anFlags)[3] & gdwBitMasks[6]))
+    if (nArg2 && !(((unsigned char*)&pLocal2->flags)[3] & gdwBitMasks[6]))
         return 7;
-    if (((unsigned char*)&pLocal2->anFlags)[0] & gdwBitMasks[4])
+    if (((unsigned char*)&pLocal2->flags)[0] & gdwBitMasks[4])
         return 7;
     if (SKILLS_GetSkillInfo(pArg1, nullptr, nullptr, nullptr, nullptr))
         return 5;
-    if (((unsigned char*)&pLocal2->anFlags)[4] & gdwBitMasks[4])
+    if (((unsigned char*)&pLocal2->flags)[4] & gdwBitMasks[4])
     {
         if (nArg2 || sub_00000001409D7780(pArg1) <= 0)
             return 7;
@@ -795,7 +795,7 @@ int sub_0000000143F66380(D2SkillStrc* pArg1, unsigned char nArg2, int nArg3)
         return 0;
     if (pLocal3->n05 >= 1 && pLocal3->n05 <= 3)
     {
-        if (pLocal2->nCharClass != nArg3)
+        if (pLocal2->charclass != nArg3)
             return 6;
         return 3 - pLocal3->n05 + 1;
     }

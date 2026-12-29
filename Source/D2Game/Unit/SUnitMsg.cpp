@@ -25,7 +25,6 @@ struct D2BitBufferStrc;
 struct D2DynamicPathStrc;
 struct D2HoverTextStrc;
 struct D2InventoryStrc;
-struct D2ItemStatCostTxt;
 struct D2ObjectDataStrc;
 struct D2StatEx;
 struct D2StatePacketStrc;
@@ -60,13 +59,6 @@ struct Object_140DF1520_1;
 struct D2BitBufferStrc
 {
     void* ap00[6];                          // 0x00
-};
-struct D2ItemStatCostTxt
-{
-    int _unk0x00;
-    unsigned char anFlags[4];               // 0x04
-    unsigned char bSendBits;                // 0x08
-    unsigned char bSendParamBits;           // 0x09
 };
 struct D2ObjectDataStrc
 {
@@ -329,7 +321,6 @@ extern unsigned int g_00000001460164C0[];   // 0x00000001460164C0
 // iblis: differs this file reads it as another type
 
 
-
 static void SUNITMSG_AppendUnitMessage(void* pArg1, void* pArg2);
 
 extern "C" void* memset(void*, int, unsigned long long);
@@ -365,7 +356,7 @@ void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, D2ClientStrc* hC
         break;
     case 2:
         D2GAME_PACKETS_SendPacket0x51(hClient, 81, 2, ptUnit->dwId, ptUnit->nClassId, tCoords.nX, tCoords.nY, ptUnit->nMode, ptUnit->pData->nInteractType);
-        if (ptUnit->pData->ptObjectsTxt->nOperateFlags & 4)
+        if (ptUnit->pData->ptObjectsTxt->SubClass & 4)
         {
             D2CoordStrc tPortal = {};
             D2CoordStrc tOwner = {};
@@ -416,7 +407,7 @@ void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, D2ClientStrc* hC
         {
             for (int i = 0; i < 8; ++i)
             {
-                if (!(ptMonStatsTxt->anSkillFlags[i >> 3] & gdwBitMasks[i & 7]))
+                if (!(((unsigned char*)&ptMonStatsTxt->SendSkills)[i >> 3] & gdwBitMasks[i & 7]))
                     continue;
                 short nSkillId = ptMonStatsTxt->nSkills[i];
                 if (nSkillId < 0 || nSkillId >= DataTablesGetNumSkills(ptGame->gameVersion))
@@ -883,7 +874,7 @@ void UnitSendStates(UNIT* hUnit, D2ClientStrc* hClient)
                 tStats.clear();
                 int state = flag + nFirst;
                 D2StatesTxt* ptStatesTxt = ((D2StatesTxt*)sub_000000014070C680(UnitGetGameVersion(hUnit), state));
-                if (!ptStatesTxt || ptStatesTxt->anFlags[0] & gdwBitMasks[0])
+                if (!ptStatesTxt || ptStatesTxt->pdwFlags[0] & gdwBitMasks[0])
                 {
                     (&adwStates[block])[flag >> 5] &= g_00000001460164C0[flag & 31];
                     flag = BITMANIP_GetLowestSetBit((int)(adwStates[block]));
@@ -911,7 +902,7 @@ void UnitSendStates(UNIT* hUnit, D2ClientStrc* hClient)
                                 continue;
                             if (ptStat->bSendBits < 32)
                             {
-                                if (ptStat->anFlags[0] & gdwBitMasks[1])
+                                if (ptStat->flags[0] & gdwBitMasks[1])
                                 {
 #line 459 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
                                     BC_ASSERT(nValue > -(1 << (ptStat->bSendBits - 1)) && nValue < (1 << (ptStat->bSendBits - 1)));
@@ -1028,7 +1019,7 @@ void UnitSendStatesChangeEx(UNIT* hUnit, D2ClientStrc* hClient)
                 flag = BITMANIP_GetLowestSetBit((int)(adwStates[block]));
                 continue;
             }
-            if (ptStatesTxt->anFlags[0] & gdwBitMasks[0])
+            if (ptStatesTxt->pdwFlags[0] & gdwBitMasks[0])
             {
                 flag = BITMANIP_GetLowestSetBit((int)(adwStates[block]));
                 continue;
@@ -1062,7 +1053,7 @@ void UnitSendStatesChangeEx(UNIT* hUnit, D2ClientStrc* hClient)
                                 continue;
                             if (ptStat->bSendBits < 32)
                             {
-                                if (ptStat->anFlags[0] & gdwBitMasks[1])
+                                if (ptStat->flags[0] & gdwBitMasks[1])
                                 {
                                     if (nValue <= -(1 << (ptStat->bSendBits - 1)) || nValue >= (1 << (ptStat->bSendBits - 1)))
                                         DebugTrace("Stat:%d value:%d out of bounds in UnitSendStatesChangeEx", nStat, nValue);

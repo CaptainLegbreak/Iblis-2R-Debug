@@ -10,6 +10,7 @@
 #include "bc/assert.h"
 #include "intrin.h"
 #include "D2Common/InventoryPrivate.h"
+#include "D2R/TableRows.h"
 
 #define DEBUG_MAGIC_TAG 0x1020304
 #define sGetInvData(h) ((InvData*)ItemGetInvDataEx(h, __FILE__, __LINE__))
@@ -18,7 +19,6 @@ struct D2InventoryStrc;
 struct D2ItemCellStrc;
 struct D2ItemSpotStrc;
 struct D2ItemsTable;
-struct D2ItemsTxt;
 struct GridInfo;
 struct IAllocator;
 struct InvData;
@@ -124,8 +124,6 @@ struct Object_140A72870;
 struct Object_140A728E0;
 struct Object_140A72950;
 struct Object_140A729C0;
-struct Object_140A72A20;
-struct Object_140A72A20_1;
 struct Object_140A72C10;
 struct Object_140A72C10_1;
 struct Object_140A72C10_2;
@@ -201,7 +199,6 @@ struct Object_140A76C90_4;
 struct Object_140A77040;
 struct Object_140A77380;
 struct Object_140A77380_1;
-struct Object_140A77670;
 struct Object_140A77670_1;
 struct Object_140A7B010;
 struct Object_140A7B010_1;
@@ -210,7 +207,6 @@ struct Object_140A7B580;
 struct Object_140A7B580_1;
 struct Object_140A7B800;
 struct Object_140A7B850;
-struct Object_140A7F770;
 struct Object_140A7FD80;
 struct Object_140A7FD80_1;
 struct Object_140A7FFC0;
@@ -252,30 +248,6 @@ struct D2ItemSpotStrc
     char _unk0x00[0x8];
     unsigned short n08;                     // 0x08
     unsigned short n0A;                     // 0x0A
-};
-struct D2ItemsTxt
-{
-    char _unk0x00[0x80];
-    int n80;                                // 0x80
-    char n84[12];                           // 0x84
-    int dwAltCode;                          // 0x90
-    char _unk0x94[0x91];
-    unsigned char n125;                     // 0x125
-    char _unk0x126[0x6];
-    unsigned char n12C;                     // 0x12C
-    short nGemOffset;                       // 0x12E
-    char _unk0x130[0x10];
-    unsigned char n140;                     // 0x140
-    unsigned char n141;                     // 0x141
-    char _unk0x142[0x1];
-    unsigned char bSpawnable;               // 0x143
-    char _unk0x144[0x24];
-    unsigned char an168[1];                 // 0x168
-    char _unk0x169[0x21];
-    unsigned char an18A[1];                 // 0x18A
-    char _unk0x18B[0x29];
-    unsigned char n1B4;                     // 0x1B4
-    int n1B8;                               // 0x1B8
 };
 struct InvData { char _unk0x00[0x28]; UNIT* hNext; };
 struct InvGrid
@@ -814,16 +786,6 @@ struct Object_140A729C0
 {
     int n00;                            // 0x00
 };
-struct Object_140A72A20
-{
-    char _unk0x00[0x1C8];
-    int n1C8;                               // 0x1C8
-};
-struct Object_140A72A20_1
-{
-    char _unk0x00[0x158];
-    int n158;                               // 0x158
-};
 struct Object_140A72C10
 {
     unsigned short n00;                 // 0x00
@@ -1254,11 +1216,6 @@ struct Object_140A77380_1
 {
     void* _unk0x00[2];
 };
-struct Object_140A77670
-{
-    char _unk0x00[0x3C];
-    unsigned char an3C[1];                  // 0x3C
-};
 struct Object_140A77670_1
 {
     char _unk0x00[0x18];
@@ -1296,11 +1253,6 @@ struct Object_140A7B850
 {
     char _unk0x00[0x20];
     unsigned char n20;                      // 0x20
-};
-struct Object_140A7F770
-{
-    char _unk0x00[0x30];
-    int n30;                                // 0x30
 };
 struct Object_140A7FD80
 {
@@ -1914,7 +1866,7 @@ int INVENTORY_CanItemsBeExchanged(Object_140A74310* hInventory, UNIT* hItem, int
                 int nLocal9 = UnitGetClassEx(pLocal8, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 0x78C);
                 unsigned char nLocal10 = UnitGetGameVersion((UNIT const*)hItem);
                 D2ItemsTxt* pLocal11 = DataTables_GetItemsTxt(nLocal10, nLocal9);
-                if (nArg8 != 0 && pLocal11->n80 == 0x20786F62)
+                if (nArg8 != 0 && pLocal11->code == 0x20786F62)
                     return 0;
                 if (pLocal8 != pLocal4)
                 {
@@ -2571,7 +2523,7 @@ int sub_0000000140A6DDF0(Object_140A6DDF0_inventory* hInventory, UNIT* hItem, in
         int nLocal10 = UnitGetClassEx(hItem, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 0xBBD);
         unsigned char nLocal11 = UnitGetGameVersion((UNIT const*)hItem);
         D2ItemsTxt* pLocal12 = DataTables_GetItemsTxt(nLocal11, nLocal10);
-        if (!pLocal12 || !pLocal12->n141)
+        if (!pLocal12 || !pLocal12->autobelt)
             return 0;
     }
     for (int nLocal13 = 0; nLocal13 < 4; ++nLocal13)
@@ -2646,7 +2598,7 @@ int sub_0000000140A6E330(Object_140A74310* hInventory, UNIT* hItem, int nArg3)
     int nLocal4 = UnitGetClassEx(hItem, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 0xC27);
     unsigned char nLocal5 = UnitGetGameVersion((UNIT const*)hItem);
     D2ItemsTxt* pLocal6 = DataTables_GetItemsTxt(nLocal5, nLocal4);
-    if (!pLocal6 || pLocal6->n12C != 1 || pLocal6->n140 != 1)
+    if (!pLocal6 || pLocal6->useable != 1 || pLocal6->belt != 1)
         return 0;
     return 1;
 }
@@ -3554,7 +3506,7 @@ void sub_0000000140A70CA0(void* pArg1, void* pArg2, void* pArg3)
             unsigned char nLocal7 = ItemGetBodyLoc((UNIT*)pLocal3);
             if (nLocal7 == 1 || nLocal7 == 4 || nLocal7 == 5)
             {
-                int nLocal8 = ptItemStats->nGemOffset;
+                int nLocal8 = ptItemStats->type;
                 unsigned char nLocal9 = UnitGetGameVersion((UNIT const*)pArg1);
                 if (!ITEMS_CheckType(nLocal9, nLocal8, 76))
                 {
@@ -4162,10 +4114,10 @@ int sub_0000000140A72A20(UNIT* pArg1)
     int nLocal1 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 0x176F);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     D2ItemsTxt* pLocal3 = DataTables_GetItemsTxt(nLocal2, nLocal1);
-    if (pLocal3 && pLocal3->n1B8 > 0)
-        return pLocal3->n1B8;
-    Object_140A72A20* pLocal4;
-    Object_140A72A20_1* pLocal5;
+    if (pLocal3 && pLocal3->diablocloneweight > 0)
+        return pLocal3->diablocloneweight;
+    D2SetItemsTxt* pLocal4;
+    D2UniqueItemsTxt* pLocal5;
     int nLocal6;
     int nLocal7;
     unsigned char nLocal8;
@@ -4175,16 +4127,16 @@ int sub_0000000140A72A20(UNIT* pArg1)
     case 7:
         nLocal7 = ItemGetFileIndex(pArg1);
         nLocal9 = UnitGetGameVersion((UNIT const*)pArg1);
-        pLocal5 = (Object_140A72A20_1*)((void*)sub_000000014040F100(nLocal9, nLocal7));
+        pLocal5 = (D2UniqueItemsTxt*)((void*)sub_000000014040F100(nLocal9, nLocal7));
         if (pLocal5)
-            return pLocal5->n158;
+            return pLocal5->diablocloneweight;
         break;
     case 5:
         nLocal6 = ItemGetFileIndex(pArg1);
         nLocal8 = UnitGetGameVersion((UNIT const*)pArg1);
-        pLocal4 = (Object_140A72A20*)((void*)sub_000000014040F000(nLocal8, nLocal6));
+        pLocal4 = (D2SetItemsTxt*)((void*)sub_000000014040F000(nLocal8, nLocal6));
         if (pLocal4)
-            return pLocal4->n1C8;
+            return pLocal4->diablocloneweight;
     }
     return 0;
 }
@@ -5101,7 +5053,7 @@ void INVENTORY_GetArmorComponents(unsigned char nArg1, int nArg2, unsigned char*
     D2ItemsTxt* ptStats = DataTables_GetItemsTxt(nArg1, nArg2);
 #line 4381 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
     BC_ASSERT(ptStats);
-    unsigned char* pLocal1 = &ptStats->n125;
+    unsigned char* pLocal1 = &ptStats->rArm;
     unsigned char* pLocal2 = pArg3;
     for (int nLocal3 = 0; nLocal3 < 6; ++nLocal3)
     {
@@ -5217,8 +5169,8 @@ static void INVENTORY_SetBowHandComponents(UNIT* hUnit, unsigned char* anCompone
             D2ItemsTxt* ptStats = DataTables_GetItemsTxt(UnitGetGameVersion(hUnit), nShieldClass);
 #line 4816 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
             BC_ASSERT(ptStats);
-            int n80 = ptStats->n80;
-            int dwAltCode = ptStats->dwAltCode;
+            int n80 = ptStats->code;
+            int dwAltCode = ptStats->alternategfx;
             unsigned char nVersion = UnitGetGameVersion(hUnit);
             int nArrayIndex = INVENTORY_FindComponentArrayIndex(nVersion, dwAltCode, n80);
             if (nArrayIndex <= 0)
@@ -5244,8 +5196,8 @@ static void INVENTORY_SetBowHandComponents(UNIT* hUnit, unsigned char* anCompone
         D2ItemsTxt* ptQuiver = DataTablesGetItemStatsByCode(UnitGetGameVersion(hUnit), (unsigned int)(' til'), (Object_14095E090_1*)(&nQuiverClass));
         if (ptQuiver)
         {
-            int n80 = ptQuiver->n80;
-            int dwAltCode = ptQuiver->dwAltCode;
+            int n80 = ptQuiver->code;
+            int dwAltCode = ptQuiver->alternategfx;
             unsigned char nVersion = UnitGetGameVersion(hUnit);
             int nArrayIndex = INVENTORY_FindComponentArrayIndex(nVersion, dwAltCode, n80);
             if (!nArrayIndex)
@@ -5274,8 +5226,8 @@ static void INVENTORY_FillItemComponentGfxInfo(UNIT* pArg1, unsigned char* pArg2
 #line 4875 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
     BC_ASSERT(ptItemStats);
     unsigned char nLocal5 = ITEMS_GetComponent(pArg4);
-    int nLocal6 = ptItemStats->n80;
-    int nLocal7 = ptItemStats->dwAltCode;
+    int nLocal6 = ptItemStats->code;
+    int nLocal7 = ptItemStats->alternategfx;
     unsigned char nLocal8 = UnitGetGameVersion((UNIT const*)pArg1);
     int nLocal9 = INVENTORY_FindComponentArrayIndex(nLocal8, nLocal7, nLocal6);
     if (nLocal9 == 0)
@@ -5577,13 +5529,13 @@ bool sub_0000000140A77670(unsigned char nArg1, int nArg2, int nArg3)
     D2ItemsTxt* pLocal1 = DataTables_GetItemsTxt(nArg1, nArg3);
     if (!pLocal1)
         return false;
-    Object_140A77670* pLocal2 = (Object_140A77670*)((void*)DATATBLS_GetMonStatsTxtRecord(nArg1, nArg2));
-    if (!pLocal2 || !(pLocal2->an3C[1] & gdwBitMasks[1]))
+    D2MonStatsTxt* pLocal2 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nArg1, nArg2));
+    if (!pLocal2 || !(pLocal2->pdwFlags[1] & gdwBitMasks[1]))
         return false;
     Object_140A77670_1* pLocal3 = (Object_140A77670_1*)sub_0000000140A8D100(nArg1, nArg2);
     if (!pLocal3 || pLocal3->n18 < 0)
         return false;
-    return pLocal1->bSpawnable && (pLocal1->an168[pLocal3->n18] || pLocal1->an18A[pLocal3->n18]) && pLocal1->n1B4;
+    return pLocal1->spawnable && (((unsigned char*)&pLocal1->AkaraMax)[pLocal3->n18] || ((unsigned char*)&pLocal1->AkaraMagicMax)[pLocal3->n18]) && pLocal1->PermStoreItem;
 }
 
 // 0x0000000140A7B010
@@ -5648,10 +5600,10 @@ int sub_0000000140A7F770(unsigned char nArg1, UNIT* pArg2)
         return 0;
     if (ItemGetFileIndex(pArg2) < 0)
         return 0;
-    Object_140A7F770* pLocal1 = (Object_140A7F770*)((void*)sub_000000014040F100(nArg1, ItemGetFileIndex(pArg2)));
+    D2UniqueItemsTxt* pLocal1 = (D2UniqueItemsTxt*)((void*)sub_000000014040F100(nArg1, ItemGetFileIndex(pArg2)));
     if (!pLocal1)
         return 0;
-    if (pLocal1->n30 <= 0)
+    if (pLocal1->carry1 <= 0)
         return 0;
     return 1;
 }

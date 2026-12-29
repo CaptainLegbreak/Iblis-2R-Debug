@@ -842,7 +842,7 @@ void sub_0000000143F9BBF0(Object_143F9DD40* pArg1)
         {
             D2ItemsTxt* pLocal9 = DataTables_GetItemsTxt(nLocal2, nLocal4);
             if (pLocal9)
-                tLocal5.n30 = (*(short*)&pLocal9->wNameStr);
+                tLocal5.n30 = (*(short*)&pLocal9->namestr);
         }
         tLocal5.n04 = nLocal4;
         tLocal5.n08 = pArg1->n88;
@@ -1107,7 +1107,7 @@ void* sub_0000000143F9CD40(Object_143F9DD40* pArg1, void* pArg2, Object_143F9CD4
     {
         D2ItemsTxt* pLocal4 = DataTables_GetItemsTxt(nLocal1, nLocal2);
         if (pLocal4)
-            tLocal3.n30 = (*(short*)&pLocal4->wNameStr);
+            tLocal3.n30 = (*(short*)&pLocal4->namestr);
     }
     tLocal3.n04 = nLocal2;
     tLocal3.n08 = ((Object_143F9DD40_in9CD40*)pArg1)->n88;
@@ -1210,10 +1210,10 @@ bool sub_0000000143F9D410(Object_143EECFC0* pArg1, Object_143EEBBA0* pArg2)
     {
         if (Byte(pArg2->n00) == Byte(0))
         {
-            Object_1408B5030_3* pLocal4 = (Object_1408B5030_3*)((void*)sub_00000001408B8550(nLocal1, pArg2->n34));
+            D2SetsTxt* pLocal4 = (D2SetsTxt*)((void*)sub_00000001408B8550(nLocal1, pArg2->n34));
             void* pLocal5;
             void* pLocal6;
-            if (!pLocal4 || !(pLocal6 = c_str(&pArg1->nA0), (pLocal5 = StrGetStringById(pLocal4->n02), sub_0000000143776840(pLocal5, pLocal6))))
+            if (!pLocal4 || !(pLocal6 = c_str(&pArg1->nA0), (pLocal5 = StrGetStringById(pLocal4->name), sub_0000000143776840(pLocal5, pLocal6))))
                 return true;
         }
         else

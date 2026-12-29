@@ -20,7 +20,6 @@ struct D2LevelMonstersStrc;
 struct D2MonsterRegionStrc_in8A880;
 struct D2RegionMonstersStrc;
 struct IAllocator;
-struct Object_140D89DC0_1;
 struct Object_140D8A2C0;
 struct Object_140D8A420_1;
 struct Object_140D8A420_3;
@@ -91,11 +90,6 @@ struct D2RegionMonstersStrc
     unsigned char nRarity;                  // 0x11
     unsigned char n12;                      // 0x12
     D2RegionMonsterStrc atMonsters[13];     // 0x14
-};
-struct Object_140D89DC0_1
-{
-    char _unk0x00[0xEC];
-    unsigned char nEC;                      // 0xEC
 };
 struct Object_140D8A2C0
 {
@@ -184,8 +178,6 @@ struct Object_140D8B4A0
 };
 
 
-
-
 static void MONSTERREGION_PickMonsters(unsigned char nVersion, D2LevelMonstersStrc* ptLevel, D2RegionMonstersStrc* ptRegion, D2SeedStrc* ptSeed, int bNightmare);
 
 
@@ -201,24 +193,24 @@ void MonsterRegion_InitActRegions(unsigned char nVersion, D2MonsterRegionStrc** 
     {
         D2MonsterRegionStrc* ptRegion = D2MonsterRegionStrc_ctor(sub_0000000141A00380());
         const D2LevelsTxt* ptLevel = (const D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(nVersion, i);
-        ptRegion->nAct = ptLevel->nAct;
+        ptRegion->nAct = ptLevel->Act;
         ptRegion->nLevel = i;
-        ptRegion->n2B8 = ptLevel->anMonsterSpawn[nDifficulty];
-        ptRegion->n2BC = ptLevel->an30[nDifficulty];
-        ptRegion->n2BD = ptLevel->an33[nDifficulty];
-        ptRegion->n2BE = ptLevel->nMonsters;
-        ptRegion->n2D8 = ptLevel->n38;
+        ptRegion->n2B8 = ptLevel->MonDen[nDifficulty];
+        ptRegion->n2BC = ptLevel->MonUMin[nDifficulty];
+        ptRegion->n2BD = ptLevel->MonUMax[nDifficulty];
+        ptRegion->n2BE = ptLevel->MonWndr;
+        ptRegion->n2D8 = ptLevel->Quest;
         ptRegion->n2D4 = -1;
         ptRegion->n00C = -1;
         if (bExpansion)
         {
-            ptRegion->nMonsterLevel = ptLevel->anMonsterLevelEx[nDifficulty];
-            ptRegion->n2E0 = ptLevel->anMonsterLevelEx[nDifficulty];
+            ptRegion->nMonsterLevel = ptLevel->MonLvlEx[nDifficulty];
+            ptRegion->n2E0 = ptLevel->MonLvlEx[nDifficulty];
         }
         else
         {
-            ptRegion->nMonsterLevel = ptLevel->anMonsterLevel[nDifficulty];
-            ptRegion->n2E0 = ptLevel->anMonsterLevel[nDifficulty];
+            ptRegion->nMonsterLevel = ptLevel->MonLvl[nDifficulty];
+            ptRegion->n2E0 = ptLevel->MonLvl[nDifficulty];
         }
         (*(D2DesecratedDataStrc*)&ptRegion->tDesecratedData) = D2DesecratedDataStrc{};
         MONSTERREGION_PickMonsters(nVersion, (D2LevelMonstersStrc*)ptLevel, (D2RegionMonstersStrc*)ptRegion, ptSeed, nDifficulty > 0 ? 1 : 0);
@@ -281,8 +273,8 @@ void* MonsterRegion_GetMonData(D2MonsterRegionListStrc* pArg1, ROOM* pArg2, UNIT
     }
     if (nLocal5 >= 13)
         return nullptr;
-    Object_140D89DC0_1* pLocal6 = (Object_140D89DC0_1*)((void*)sub_00000001403A83B0(nLocal2, nLocal1));
-    if (pLocal6 && pLocal6->nEC > 2)
+    D2MonStatsExTxt* pLocal6 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nLocal2, nLocal1));
+    if (pLocal6 && pLocal6->TotalPieces > 2)
     {
         pLocal4->nMonsterId = nLocal1;
         ++pLocal3->n12;
@@ -562,7 +554,7 @@ static void MONSTERREGION_PickMonsters(unsigned char nVersion, D2LevelMonstersSt
             for (int nTry = 0; nTry < 20; ++nTry)
             {
                 D2MonStatsTxt* ptStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nVersion, wClassId));
-                if (ptStats && ptStats->anFlags[3] & gdwBitMasks[4])
+                if (ptStats && ptStats->pdwFlags[3] & gdwBitMasks[4])
                     break;
                 nPick = sub_0000000140491100(ptSeed, nLeft);
                 wClassId = awMonsters[nPick];
@@ -572,11 +564,11 @@ static void MONSTERREGION_PickMonsters(unsigned char nVersion, D2LevelMonstersSt
         if (nPick < nLeft)
             memcpy(&awMonsters[nPick], &awMonsters[nPick] + 1, (nLeft - nPick) * sizeof(short));
         D2MonStatsTxt* ptMonsterStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nVersion, wClassId));
-        if (!ptMonsterStats || !(ptMonsterStats->anFlags[0] & gdwBitMasks[0]))
+        if (!ptMonsterStats || !(ptMonsterStats->pdwFlags[0] & gdwBitMasks[0]))
             continue;
         ptMonster->nMonsterId = wClassId;
-        ptMonster->nRarity = ptMonsterStats->nRarity;
-        ptRegion->nRarity = ptRegion->nRarity + ptMonsterStats->nRarity;
+        ptMonster->nRarity = ptMonsterStats->Rarity;
+        ptRegion->nRarity = ptRegion->nRarity + ptMonsterStats->Rarity;
         ++ptRegion->n12;
         ++ptRegion->nKinds;
         ++ptMonster;

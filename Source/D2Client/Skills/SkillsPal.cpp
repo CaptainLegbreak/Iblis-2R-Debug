@@ -11,19 +11,11 @@
 #include "D2Client/Types.h"
 
 
-struct D2CharStatsTxt;
 struct D2DynamicPathStrc;
 struct Object_1407210D0;
-struct Object_14072C830;
 struct Room;
 
 
-struct D2CharStatsTxt
-{
-    char _unk0x00[0x3C];
-    unsigned char n3C;                      // 0x3C
-    unsigned char nRunSpeed;                // 0x3D
-};
 struct Object_1407210D0
 {
     UNIT* p00;                              // 0x00
@@ -31,12 +23,6 @@ struct Object_1407210D0
     int n0C;                                // 0x0C
     int n10;                                // 0x10
     unsigned char n14;                      // 0x14
-};
-struct Object_14072C830
-{
-    char _unk0x00[0x140];
-    unsigned short a140[22];
-    int a16C[1];
 };
 
 extern char g_0000000145C82758[];   // 0x0000000145C82758
@@ -134,12 +120,12 @@ void sub_000000014072C7D0(UNIT* pUnit, int nSkillId)
 int sub_000000014072C830(void* pArg1, int nArg2, int nArg3)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_14072C830* pLocal2 = (Object_14072C830*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
+    D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nArg2);
     if (!pLocal2)
     {
         return 0;
     }
-    int nLocal3 = (short)pLocal2->a140[0];
+    int nLocal3 = (short)((unsigned short*)&pLocal2->cltmissilea)[0];
     if (nLocal3 < 0 || nLocal3 >= DataTablesGetNumMissileStats(nLocal1))
     {
         return 0;
@@ -167,7 +153,7 @@ int sub_000000014072C830(void* pArg1, int nArg2, int nArg3)
     nLocal5 = nLocal5 + sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 3) - 1 & 7;
     int nLocal6 = UnitGetGameX((UNIT*)pArg1) + g_0000000145C82730[nLocal5];
     int nLocal7 = UnitGetGameY((UNIT*)pArg1) + ((int*)g_0000000145C82758)[nLocal5];
-    int nLocal8 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->a16C[0], nArg2, nArg3);
+    int nLocal8 = sub_0000000140AE7590(nLocal1, (UNIT*)pArg1, pLocal2->cltcalc[0], nArg2, nArg3);
     if (nLocal8 > 0)
     {
         nLocal3 += sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), nLocal8);
@@ -274,8 +260,8 @@ int SKILLSPAL_StartCharge(UNIT* pArg1, int nArg2, int nArg3)
     }
     if (!UnitGetType(pArg1))
     {
-        if (pLocal2->an158[0] > 0)
-            SOUNDINST_PlaySound(pLocal2->an158[0], pArg1, 0, 0, 0);
+        if (((short*)&pLocal2->dosoundA)[0] > 0)
+            SOUNDINST_PlaySound(((short*)&pLocal2->dosoundA)[0], pArg1, 0, 0, 0);
     }
     else if (UnitGetType(pArg1) == 1)
     {
@@ -300,14 +286,14 @@ int SKILLSPAL_StartCharge(UNIT* pArg1, int nArg2, int nArg3)
     {
         D2CharStatsTxt* pLocal10 = (D2CharStatsTxt*)sub_000000014038E4C0(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsPal.cpp", 443));
         if (pLocal10)
-            nLocal9 = pLocal10->nRunSpeed << 8;
+            nLocal9 = pLocal10->RunVelocity << 8;
     }
     else
     {
         D2MonStatsTxt* pLocal11 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsPal.cpp", 451));
         if (pLocal11)
         {
-            nLocal9 = pLocal11->nRunSpeed << 8;
+            nLocal9 = pLocal11->Run << 8;
             if (UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsPal.cpp", 455) == 211)
                 pLocal8->n28 = 15;
             PATH_SetNewDistance(pLocal4, 20);
@@ -434,7 +420,7 @@ int sub_000000014072D380(void* pArg1, int nArg2, int nArg3)
     }
     else
     {
-        if (UnitGetSeqCurrentFrame((UNIT*)pArg1) >= pLocal9->n36)
+        if (UnitGetSeqCurrentFrame((UNIT*)pArg1) >= pLocal9->seqinput)
         {
             SKILLS_SetFlags(hSkill, 0);
             pLocal5->n2C = 0;
@@ -456,7 +442,7 @@ int sub_000000014072D380(void* pArg1, int nArg2, int nArg3)
             Object_1407316C0 tLocal16;
             sub_00000001407210D0((Object_1407210D0*)(&tLocal16));
             tLocal16.p00 = pArg1;
-            tLocal16.n08 = hSkill->pSkillsTxt->n00;
+            tLocal16.n08 = hSkill->pSkillsTxt->skill;
             tLocal16.n0C = 1;
             tLocal16.n10 = 8;
             void* pLocal17 = sub_0000000140721DF0(sub_0000000140A2E750());
@@ -481,10 +467,10 @@ int sub_000000014072D890(UNIT* pArg1, int nArg2, int nArg3)
     BC_ASSERT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ver));
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ver))
         return 0;
-    int nLocal3 = sub_0000000140AE7590(ver, pArg1, (unsigned int)(pLocal2->dwAuraRangeCalc), nArg2, nArg3);
+    int nLocal3 = sub_0000000140AE7590(ver, pArg1, (unsigned int)(pLocal2->aurarangecalc), nArg2, nArg3);
     if (nLocal3 <= 0)
         return 0;
-    int nLocal4 = sub_0000000140AE7590(ver, pArg1, (unsigned int)(pLocal2->dwAuraRangeCalc), nArg2, 1);
+    int nLocal4 = sub_0000000140AE7590(ver, pArg1, (unsigned int)(pLocal2->aurarangecalc), nArg2, 1);
     if (nLocal4 <= 0)
         return 0;
     int nLocal5 = nLocal3 * nLocal3;

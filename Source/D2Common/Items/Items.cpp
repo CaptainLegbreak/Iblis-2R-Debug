@@ -10,18 +10,14 @@
 #include "D2Common/CmnAccess.h"
 #include "Fog/NarrowCast.h"
 #include "D2Common/ItemsPrivate.h"
+#include "D2R/TableRows.h"
 
 
 struct Code;
 struct D2InventoryStrc;
-struct D2ItemTypesTxt;
-struct D2ItemsTxt;
-struct D2SkillsTxt_in4C120;
-struct D2SkillsTxt_in648C0;
 struct D2StatListExStrc;
 struct D2StatListStrc;
 struct D2StringStrc;
-struct D2UniqueItemsTxt;
 struct Interface_140A55890;
 struct Interface_140A55E60;
 struct ItemModifier;
@@ -44,13 +40,8 @@ struct Object_140A448A0;
 struct Object_140A44980;
 struct Object_140A44A90;
 struct Object_140A44B70;
-struct Object_140A453D0;
-struct Object_140A45EA0;
-struct Object_140A45F80;
 struct Object_140A46450_1;
-struct Object_140A46B40;
 struct Object_140A46D60;
-struct Object_140A47E50;
 struct Object_140A482B0;
 struct Object_140A482B0_1;
 struct Object_140A482B0_2;
@@ -58,23 +49,15 @@ struct Object_140A485B0_1;
 struct Object_140A485B0_2;
 struct Object_140A48A90;
 struct Object_140A49020;
-struct Object_140A49020_11;
 struct Object_140A49020_13;
 struct Object_140A49020_1;
-struct Object_140A49020_2;
 struct Object_140A49020_4;
 struct Object_140A49020_5;
 struct Object_140A49020_7;
-struct Object_140A49020_9;
-struct Object_140A4A230;
-struct Object_140A4A230_1;
-struct Object_140A4A610;
-struct Object_140A4A6C0;
 struct Object_140A4AB30;
 struct Object_140A4AE40;
 struct Object_140A4AE40_1;
 struct Object_140A4AE40_2;
-struct Object_140A4AF70;
 struct Object_140A4B3E0;
 struct Object_140A4B3E0_1;
 struct Object_140A4B940_1;
@@ -85,9 +68,6 @@ struct Object_140A4BC00_1;
 struct Object_140A4BC00_2;
 struct Object_140A4BD10;
 struct Object_140A4C010;
-struct Object_140A4C120;
-struct Object_140A4C120_1;
-struct Object_140A4C120_2;
 struct Object_140A4C120_3;
 struct Object_140A4C120_4;
 struct Object_140A4C120_6;
@@ -95,65 +75,45 @@ struct Object_140A4C120_7;
 struct Object_140A4CBA0;
 struct Object_140A4CBA0_1;
 struct Object_140A4CBA0_2;
-struct Object_140A4CBA0_3;
 struct Object_140A4CBA0_4;
 struct Object_140A4CBA0_5;
 struct Object_140A4CEE0;
 struct Object_140A4CEE0_1;
-struct Object_140A4CEE0_3;
 struct Object_140A4D110;
 struct Object_140A4D110_10;
 struct Object_140A4D110_11;
 struct Object_140A4D110_1;
-struct Object_140A4D110_2;
 struct Object_140A4D110_3;
-struct Object_140A4D110_4;
 struct Object_140A4D110_5;
 struct Object_140A4D110_6;
-struct Object_140A4D110_8;
-struct Object_140A4D110_9;
 struct Object_140A4E250_1;
 struct Object_140A4E250_2;
-struct Object_140A4E250_3;
 struct Object_140A4E250_4;
 struct Object_140A4E250_5;
-struct Object_140A4E250_6;
-struct Object_140A4E250_7;
 struct Object_140A4E250_8;
 struct Object_140A50290;
 struct Object_140A50290_1;
 struct Object_140A50330;
 struct Object_140A504D0;
-struct Object_140A505E0;
 struct Object_140A50C70;
 struct Object_140A50D80;
-struct Object_140A50D80_2;
 struct Object_140A516D0;
 struct Object_140A51AA0;
-struct Object_140A51AA0_12;
-struct Object_140A51AA0_13;
 struct Object_140A51AA0_1;
-struct Object_140A51AA0_3;
 struct Object_140A51AA0_4;
-struct Object_140A51AA0_5;
 struct Object_140A51AA0_6;
 struct Object_140A51AA0_7;
-struct Object_140A51AA0_8;
 struct Object_140A51AA0_9;
 struct Object_140A55100;
 struct Object_140A55350;
 struct Object_140A555D0;
 struct Object_140A55890;
-struct Object_140A55890_2;
 struct Object_140A55E60;
 struct Object_140A55E60_10;
 struct Object_140A55E60_11;
-struct Object_140A55E60_1;
 struct Object_140A55E60_2;
-struct Object_140A55E60_3;
 struct Object_140A55E60_4;
 struct Object_140A55E60_5;
-struct Object_140A55E60_6;
 struct Object_140A55E60_7;
 struct Object_140A55E60_8;
 struct Object_140A55E60_9;
@@ -197,139 +157,6 @@ struct Code { unsigned short lo; Hi hi; };
 struct Object_140A46450_1
 {
     char _unk0x00[0x20];
-};
-struct D2ItemTypesTxt
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
-    unsigned char n09;                      // 0x09
-    unsigned char n0A;                      // 0x0A
-    unsigned char n0B;                      // 0x0B
-    char _unk0x0C[0x4];
-    unsigned char nThrowable;               // 0x10
-    unsigned char n11;                      // 0x11
-    unsigned char n12;                      // 0x12
-    unsigned char n13;                      // 0x13
-    unsigned char n14;                      // 0x14
-    unsigned char n15;                      // 0x15
-    unsigned char n16;                      // 0x16
-    unsigned char n17;                      // 0x17
-    unsigned char an18[1];                  // 0x18
-    char _unk0x19[0x2];
-    unsigned char n1B;                      // 0x1B
-    unsigned char n1C;                      // 0x1C
-    char _unk0x1D[0x2];
-    unsigned char n1F;                      // 0x1F
-    unsigned char n20;                      // 0x20
-    unsigned char n21;                      // 0x21
-    unsigned char b22;                      // 0x22
-    Object_140A46450_1 a23[1];              // 0x23
-    char _unk0x43[0xA0];
-    bool bE3;                               // 0xE3
-    unsigned char anE4[1];                  // 0xE4
-    char _unk0xE5[0x1];
-    unsigned char nE6;                      // 0xE6
-};
-struct D2ItemsTxt
-{
-    char _unk0x00[0x80];
-    int n80;                                // 0x80
-    int n84;                                // 0x84
-    int n88;                                // 0x88
-    int n8C;                                // 0x8C
-    int dwAltCode;                          // 0x90
-    char _unk0x94[0x34];
-    int nC8;                                // 0xC8
-    int nCC;                                // 0xCC
-    char _unk0xD0[0x4];
-    int nD4;                                // 0xD4
-    int nD8;                                // 0xD8
-    int nDC;                                // 0xDC
-    int nE0;                                // 0xE0
-    int nE4;                                // 0xE4
-    int nE8;                                // 0xE8
-    int nEC;                                // 0xEC
-    int nF0;                                // 0xF0
-    char _unk0xF4[0x4];
-    int nF8;                                // 0xF8
-    char _unk0xFC[0x6];
-    unsigned short n102;                    // 0x102
-    char _unk0x104[0x9];
-    unsigned char n10D;                     // 0x10D
-    char _unk0x10E[0x1];
-    unsigned char nMinDamage;               // 0x10F
-    unsigned char nMaxDamage;               // 0x110
-    unsigned char n111;                     // 0x111
-    unsigned char n112;                     // 0x112
-    unsigned char n113;                     // 0x113
-    unsigned char n114;                     // 0x114
-    unsigned char n115;                     // 0x115
-    unsigned short n116;                    // 0x116
-    unsigned short n118;                    // 0x118
-    unsigned short n11A;                    // 0x11A
-    unsigned short n11C;                    // 0x11C
-    unsigned char n11E;                     // 0x11E
-    unsigned char n11F;                     // 0x11F
-    char _unk0x120[0x1];
-    unsigned char n121;                     // 0x121
-    unsigned char n122;                     // 0x122
-    char _unk0x123[0x1];
-    bool b124;                              // 0x124
-    char _unk0x125[0x7];
-    unsigned char n12C;                     // 0x12C
-    short nGemOffset;                       // 0x12E
-    short n130;                             // 0x130
-    char _unk0x132[0x7];
-    unsigned char n139;                     // 0x139
-    unsigned char n13A;                     // 0x13A
-    unsigned char bQuestDifficulty;         // 0x13B
-    char _unk0x13C[0x5];
-    unsigned char n141;                     // 0x141
-    unsigned char n142;                     // 0x142
-    char _unk0x143[0x1];
-    unsigned char n144;                     // 0x144
-    bool b145;                              // 0x145
-    bool b146;                              // 0x146
-    unsigned char n147;                     // 0x147
-    unsigned char n148;                     // 0x148
-    unsigned char n149;                     // 0x149
-    char _unk0x14A[0x2];
-    bool b14C;                              // 0x14C
-    unsigned char n14D;                     // 0x14D
-    char _unk0x14E[0x3];
-    unsigned char n151;                     // 0x151
-    unsigned char n152;                     // 0x152
-    char _unk0x153[0x2];
-    unsigned char n155;                     // 0x155
-    char _unk0x156[0x67];
-    unsigned char n1BD;                     // 0x1BD
-};
-struct D2SkillsTxt_in4C120
-{
-    char _unk0x00[0x2C];
-    char nCharClass;                        // 0x2C
-    char _unk0x2D[0x1DD];
-    short nItemEffect;                      // 0x20A
-    char _unk0x20C[0x8];
-    short nAiRating;                        // 0x214
-    char _unk0x216[0x26];
-    short n23C;                             // 0x23C
-};
-struct D2SkillsTxt_in648C0
-{
-    char _unk0x00[0x2C];
-    char nCharClass;                        // 0x2C
-    char _unk0x2D[0x1DD];
-    short nItemEffect;                      // 0x20A
-    char _unk0x20C[0x8];
-    short nAiRating;                        // 0x214
-    char _unk0x216[0x26];
-    short n23C;                             // 0x23C
-};
-struct D2UniqueItemsTxt
-{
-    char _unk0x00[0x30];
-    int nCarryOne;                          // 0x30
 };
 struct Interface_140A55890
 {
@@ -416,35 +243,10 @@ struct Object_140A44B70
     char _unk0x00[0x8];
     void* ap08[1];                          // 0x08
 };
-struct Object_140A453D0
-{
-    char _unk0x00[0x12B];
-    bool b12B;                              // 0x12B
-};
-struct Object_140A45EA0
-{
-    char _unk0x00[0xC];
-    short n0C;                          // 0x0C
-};
-struct Object_140A45F80
-{
-    char _unk0x00[0xE];
-    short n0E;                          // 0x0E
-};
-struct Object_140A46B40
-{
-    char _unk0x00[0xF4];
-    int nF4;                            // 0xF4
-};
 struct Object_140A46D60
 {
     char _unk0x00[0x2];
     unsigned char n02;                      // 0x02
-};
-struct Object_140A47E50
-{
-    char _unk0x00[0x14E];
-    unsigned char n14E;                 // 0x14E
 };
 struct Object_140A482B0
 {
@@ -487,22 +289,10 @@ struct Object_140A49020_1
     unsigned short n00;                 // 0x00
     unsigned char n02;                  // 0x02
 };
-struct Object_140A49020_11
-{
-    char _unk0x00[0x44];
-    char n44;                           // 0x44
-    char n45;                           // 0x45
-};
 struct Object_140A49020_13
 {
     char _unk0x00[0x56];
     unsigned char n56;                  // 0x56
-};
-struct Object_140A49020_2
-{
-    char _unk0x00[0x2A];
-    short n2A;                          // 0x2A
-    unsigned char n2C;                  // 0x2C
 };
 struct Object_140A49020_4
 {
@@ -517,33 +307,6 @@ struct Object_140A49020_7
 {
     char _unk0x00[0x56];
     unsigned char n56;                  // 0x56
-};
-struct Object_140A49020_9
-{
-    char _unk0x00[0x3C];
-    char n3C;                           // 0x3C
-    char n3D;                           // 0x3D
-};
-struct Object_140A4A230
-{
-    char _unk0x00[0x30];
-    short n30;                          // 0x30
-};
-struct Object_140A4A230_1
-{
-    char _unk0x00[0x30];
-    short n30;                          // 0x30
-    short n32;                          // 0x32
-};
-struct Object_140A4A610
-{
-    char _unk0x00[0xC8];
-    int nC8;                                // 0xC8
-};
-struct Object_140A4A6C0
-{
-    char _unk0x00[0xCC];
-    int nCC;                                // 0xCC
 };
 struct Object_140A4AB30
 {
@@ -561,11 +324,6 @@ struct Object_140A4AE40_2
 struct Object_140A4AE40_1
 {
     Object_140A4AE40_2 a00[64];
-};
-struct Object_140A4AF70
-{
-    char _unk0x00[0x32];
-    short n32;                              // 0x32
 };
 struct Object_140A4B3E0
 {
@@ -631,21 +389,6 @@ struct Object_140A4C010
     unsigned char n67;                      // 0x67
     unsigned char n68;                      // 0x68
 };
-struct Object_140A4C120
-{
-    char _unk0x00[0x3A];
-    short n3A;                          // 0x3A
-};
-struct Object_140A4C120_1
-{
-    char _unk0x00[0x36];
-    short n36;                          // 0x36
-};
-struct Object_140A4C120_2
-{
-    char _unk0x00[0x14F];
-    unsigned char n14F;                 // 0x14F
-};
 struct Object_140A4C120_4
 {
     int n00;                            // 0x00
@@ -677,12 +420,6 @@ struct Object_140A4CBA0_2
 {
     int n00;                            // 0x00
 };
-struct Object_140A4CBA0_3
-{
-    char _unk0x00[0x2DC];
-    int n2DC;                           // 0x2DC
-    int n2E0;                           // 0x2E0
-};
 struct Object_140A4CBA0_4
 {
     int n00;                            // 0x00
@@ -699,14 +436,6 @@ struct Object_140A4CEE0_1
 struct Object_140A4CEE0
 {
     Object_140A4CEE0_1 a00[64];
-};
-struct Object_140A4CEE0_3
-{
-    char _unk0x00[0x214];
-    short n214;                         // 0x214
-    char _unk0x216[0xC6];
-    int n2DC;                           // 0x2DC
-    int n2E0;                           // 0x2E0
 };
 struct Object_140A4D110_1
 {
@@ -725,24 +454,9 @@ struct Object_140A4D110_11
 {
     int n00;                            // 0x00
 };
-struct Object_140A4D110_2
-{
-    char _unk0x00[0xC];
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    unsigned char n14;                  // 0x14
-    char _unk0x15[0x17];
-    unsigned char n2C;                  // 0x2C
-};
 struct Object_140A4D110_3
 {
     int n00;                            // 0x00
-};
-struct Object_140A4D110_4
-{
-    char _unk0x00[0x2DC];
-    int n2DC;                           // 0x2DC
-    int n2E0;                           // 0x2E0
 };
 struct Object_140A4D110_5
 {
@@ -752,18 +466,6 @@ struct Object_140A4D110_6
 {
     int n00;                            // 0x00
 };
-struct Object_140A4D110_8
-{
-    char _unk0x00[0x2DC];
-    int n2DC;                           // 0x2DC
-    int n2E0;                           // 0x2E0
-};
-struct Object_140A4D110_9
-{
-    char _unk0x00[0x2DC];
-    int n2DC;                           // 0x2DC
-    int n2E0;                           // 0x2E0
-};
 struct Object_140A4E250_1
 {
     void* _unk0x00[5];
@@ -771,11 +473,6 @@ struct Object_140A4E250_1
 struct Object_140A4E250_2
 {
     void* _unk0x00[4];
-};
-struct Object_140A4E250_3
-{
-    char _unk0x00[0xFC];
-    unsigned short aFC[1];
 };
 struct Object_140A4E250_4
 {
@@ -787,18 +484,6 @@ struct Object_140A4E250_5
     char _unk0x00[0x84];
     int n84;                            // 0x84
     int n88;                            // 0x88
-};
-struct Object_140A4E250_6
-{
-    char _unk0x00[0x80];
-    int n80;                            // 0x80
-    int n84;                            // 0x84
-};
-struct Object_140A4E250_7
-{
-    char _unk0x00[0x3C];
-    int n3C;                            // 0x3C
-    int n40;                            // 0x40
 };
 struct Object_140A4E250_8
 {
@@ -830,11 +515,6 @@ struct Object_140A504D0
 {
     void* _unk0x00[2];
 };
-struct Object_140A505E0
-{
-    char _unk0x00[0x153];
-    unsigned char n153;                 // 0x153
-};
 struct Object_140A50C70
 {
     char _unk0x00[0x80];
@@ -845,13 +525,6 @@ struct Object_140A50C70
 struct Object_140A50D80
 {
     char n00;                           // 0x00
-};
-struct Object_140A50D80_2
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-    unsigned char a15[3];
-    int a18[1];
 };
 struct Object_140A516D0
 {
@@ -874,32 +547,11 @@ struct Object_140A51AA0_1
     void* p20;                          // 0x20
     void* p28;                          // 0x28
 };
-struct Object_140A51AA0_12
-{
-    char _unk0x00[0x10E];
-    unsigned char n10E;                 // 0x10E
-};
-struct Object_140A51AA0_13
-{
-    char _unk0x00[0x15];
-    unsigned char a15[1];
-};
-struct Object_140A51AA0_3
-{
-    char _unk0x00[0xC];
-    int n0C;                            // 0x0C
-    char _unk0x10[0x120];
-    long long a130[1];
-};
 struct Object_140A51AA0_4
 {
     short n00;                          // 0x00
     char _unk0x02[0x26];
     int n28;                            // 0x28
-};
-struct Object_140A51AA0_5
-{
-    short n00;                          // 0x00
 };
 struct Object_140A51AA0_6
 {
@@ -908,13 +560,6 @@ struct Object_140A51AA0_6
 struct Object_140A51AA0_7
 {
     char n00;                           // 0x00
-};
-struct Object_140A51AA0_8
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-    unsigned char a15[3];
-    int a18[1];
 };
 struct Object_140A51AA0_9
 {
@@ -941,13 +586,6 @@ struct Object_140A55890
 {
     char n00;                           // 0x00
 };
-struct Object_140A55890_2
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-    unsigned char a15[3];
-    int a18[1];
-};
 struct Object_140A55E60
 {
     char _unk0x00[0x4];
@@ -956,11 +594,6 @@ struct Object_140A55E60
     int n0C;                            // 0x0C
     int n10;                            // 0x10
     int n14;                            // 0x14
-};
-struct Object_140A55E60_1
-{
-    char _unk0x00[0x10E];
-    unsigned char n10E;                 // 0x10E
 };
 struct Object_140A55E60_10
 {
@@ -978,11 +611,6 @@ struct Object_140A55E60_2
     void* p20;                          // 0x20
     void* p28;                          // 0x28
 };
-struct Object_140A55E60_3
-{
-    char _unk0x00[0x46];
-    unsigned short n46;                 // 0x46
-};
 struct Object_140A55E60_4
 {
     char n00;                           // 0x00
@@ -990,14 +618,6 @@ struct Object_140A55E60_4
 struct Object_140A55E60_5
 {
     char n00;                           // 0x00
-};
-struct Object_140A55E60_6
-{
-    char _unk0x00[0x14];
-    unsigned char n14;                  // 0x14
-    unsigned char a15[3];
-    int a18[2];
-    int a20[1];
 };
 struct Object_140A55E60_8
 {
@@ -1843,7 +1463,7 @@ int ITEMS_CheckItemTypeIdByItemId(unsigned char ver, int nArg2, int nItemType)
     int* pLocal3 = (int*)((void*)&pLocal1->tbl1368[(long long)(nType * pLocal1->n1360)]);
     if (pLocal3[nItemType >> 5] & gdwBitMasks[nItemType & 0x1F])
         return 1;
-    nType = ptItem->n130;
+    nType = ptItem->type2;
     if (nType == 0 || nType >= DataTablesGetNumItemTypes(ver))
         return 0;
     pLocal3 = (int*)((void*)&pLocal1->tbl1368[(long long)(nType * pLocal1->n1360)]);
@@ -1889,9 +1509,9 @@ int ITEMSIsA(UNIT* hItem, int nArg2)
     D2ItemsTxt* pLocal9 = DataTables_GetItemsTxt(nLocal8, nLocal7);
     if (!pLocal9)
         return 0;
-    if (pLocal9->n130 <= 0 || pLocal9->n130 >= DataTablesGetNumItemTypes(UnitGetGameVersion((UNIT const*)hItem)))
+    if (pLocal9->type2 <= 0 || pLocal9->type2 >= DataTablesGetNumItemTypes(UnitGetGameVersion((UNIT const*)hItem)))
         return 0;
-    nLocal3 = pLocal9->n130;
+    nLocal3 = pLocal9->type2;
     pLocal6 = (int*)((void*)&pLocal4->tbl1368[(long long)(nLocal3 * pLocal4->n1360)]);
     return pLocal6[nArg2 >> 5] & gdwBitMasks[nArg2 & 0x1F];
 }
@@ -1913,7 +1533,7 @@ int sub_0000000140A413F0(UNIT* hItem)
     D2ItemTypesTxt* pLocal5 = DATATBLS_GetItemTypesTxtRecord(nLocal4, nLocal3);
     if (!pLocal5)
         return 0;
-    return pLocal5->n09;
+    return pLocal5->body;
 }
 
 // 0x0000000140A414E0
@@ -1922,7 +1542,7 @@ int sub_0000000140A414E0(unsigned char nArg1, int nArg2)
     D2ItemTypesTxt* pLocal1 = DATATBLS_GetItemTypesTxtRecord(nArg1, ITEMS_GetItemTypeFromItemId(nArg1, nArg2));
     if (!pLocal1)
         return 0;
-    return pLocal1->n20 >= 0 && pLocal1->n20 < DataTablesGetNumPlayerClass(nArg1) ? 1 : 0;
+    return pLocal1->class_ >= 0 && pLocal1->class_ < DataTablesGetNumPlayerClass(nArg1) ? 1 : 0;
 }
 
 // 0x0000000140A41570
@@ -1937,7 +1557,7 @@ int sub_0000000140A41570(UNIT* hItem)
     D2ItemTypesTxt* pLocal3 = DATATBLS_GetItemTypesTxtRecord(nLocal2, nLocal1);
     if (!pLocal3)
         return 0;
-    return pLocal3->n20 >= 0 && pLocal3->n20 < DataTablesGetNumPlayerClass(UnitGetGameVersion((UNIT const*)hItem)) ? 1 : 0;
+    return pLocal3->class_ >= 0 && pLocal3->class_ < DataTablesGetNumPlayerClass(UnitGetGameVersion((UNIT const*)hItem)) ? 1 : 0;
 }
 
 // 0x0000000140A41670
@@ -1952,9 +1572,9 @@ int ITEMS_GetClassOfClassSpecificItem(UNIT* hItem)
     D2ItemTypesTxt* pLocal3 = DATATBLS_GetItemTypesTxtRecord(nLocal2, nLocal1);
     if (!pLocal3)
         return DataTablesGetNumPlayerClass(UnitGetGameVersion((UNIT const*)hItem));
-    if (pLocal3->n20 < 0 || pLocal3->n20 >= DataTablesGetNumPlayerClass(UnitGetGameVersion((UNIT const*)hItem)))
+    if (pLocal3->class_ < 0 || pLocal3->class_ >= DataTablesGetNumPlayerClass(UnitGetGameVersion((UNIT const*)hItem)))
         return DataTablesGetNumPlayerClass(UnitGetGameVersion((UNIT const*)hItem));
-    return pLocal3->n20;
+    return pLocal3->class_;
 }
 
 // 0x0000000140A41790
@@ -1963,11 +1583,11 @@ int sub_0000000140A41790(unsigned char nArg1, int nArg2)
     D2ItemsTxt* pLocal1 = DataTables_GetItemsTxt(nArg1, nArg2);
     if (!ITEMS_CheckItemTypeIdByItemId(nArg1, nArg2, 50) && !ITEMS_CheckItemTypeIdByItemId(nArg1, nArg2, 45))
         return 0;
-    if (pLocal1->n88 != pLocal1->n80 && pLocal1->n8C != pLocal1->n80)
+    if (pLocal1->ubercode != pLocal1->code && pLocal1->ultracode != pLocal1->code)
         return 0;
     if (ITEMS_GetItemTypeFromItemId(nArg1, nArg2) == 38)
         return 0;
-    if (pLocal1->n13A)
+    if (pLocal1->quest)
         return 0;
     return 1;
 }
@@ -1994,10 +1614,10 @@ int sub_0000000140A41910(UNIT* hItem)
     int nLocal1 = UnitGetClassEx(hItem, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"), 0x8F4);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)hItem);
     D2ItemsTxt* pLocal3 = DataTables_GetItemsTxt(nLocal2, nLocal1);
-    if (pLocal3->n84 != 0)
-        return pLocal3->n84;
+    if (pLocal3->normcode != 0)
+        return pLocal3->normcode;
     else
-        return pLocal3->n80;
+        return pLocal3->code;
 }
 
 // 0x0000000140A419F0
@@ -2044,7 +1664,7 @@ int ITEMS_GetWeaponClassCode(UNIT* hItem)
     BC_ASSERT(ptStats);
     if (!ptStats)
         return 0;
-    return ptStats->nC8;
+    return ptStats->wclass;
 }
 
 // 0x0000000140A41C40
@@ -2059,7 +1679,7 @@ int ITEMS_Get2HandWeaponClassCode(UNIT* hItem)
     D2ItemsTxt* ptStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 1770 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptStats);
-    return ptStats->nCC;
+    return ptStats->n2handedwclass;
 }
 
 // 0x0000000140A41D30
@@ -2078,7 +1698,7 @@ int UnitGetItemCode(UNIT* hItem)
         BC_ASSERT(ptStats);
         return 0;
     }
-    return ptStats->n80;
+    return ptStats->code;
 }
 
 // 0x0000000140A41E30
@@ -2093,7 +1713,7 @@ int ITEMS_GetAltGfx(UNIT* hItem)
     D2ItemsTxt* ptStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 1800 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptStats);
-    return ptStats->dwAltCode != 0 ? ptStats->dwAltCode : ptStats->n80;
+    return ptStats->alternategfx != 0 ? ptStats->alternategfx : ptStats->code;
 }
 
 // 0x0000000140A41F50
@@ -2108,7 +1728,7 @@ bool ITEMS_GetComponent(UNIT* hItem)
     D2ItemsTxt* ptStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 1813 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptStats);
-    return ptStats->b124;
+    return ptStats->component;
 }
 
 // 0x0000000140A42040
@@ -2125,8 +1745,8 @@ void ITEMS_GetDimensions(UNIT* hItem, unsigned char* pArg2, unsigned char* pArg3
     BC_ASSERT(ptStats);
     if (ptStats)
     {
-        *pArg2 = ptStats->n11E;
-        *pArg3 = ptStats->n11F;
+        *pArg2 = ptStats->invwidth;
+        *pArg3 = ptStats->invheight;
     }
 }
 
@@ -2150,8 +1770,8 @@ void sub_0000000140A42160(UNIT* hItem, unsigned char* pArg2, unsigned char* pArg
         *pArg3 = 0;
         return;
     }
-    *pArg2 = pLocal3->n0A;
-    *pArg3 = pLocal3->n0B;
+    *pArg2 = pLocal3->bodyloc1;
+    *pArg3 = pLocal3->bodyloc2;
 }
 
 // 0x0000000140A42250
@@ -2163,7 +1783,7 @@ int sub_0000000140A42250_GetItemTypeThrowable(unsigned char nDataFlag, int nItem
         return 0;
     }
 
-    return pItemTypesTxtRecord->nThrowable;
+    return pItemTypesTxtRecord->throwable;
 }
 
 // 0x0000000140A42290
@@ -2206,8 +1826,8 @@ bool sub_0000000140A423C0(unsigned char nArg1, Object_140A423C0* ptItemStats)
     else
     {
         D2ItemTypesTxt* pLocal2 = DATATBLS_GetItemTypesTxtRecord(nArg1, ptItemStats->n12E);
-        if (pLocal2 && pLocal2->bE3 < DataTablesGetNumItemUICategories(nArg1))
-            bLocal1 = pLocal2->bE3;
+        if (pLocal2 && pLocal2->UICategory < DataTablesGetNumItemUICategories(nArg1))
+            bLocal1 = pLocal2->UICategory;
     }
     return bLocal1;
 }
@@ -2243,7 +1863,7 @@ int ITEMS_GetItemTypeFromItemId(unsigned char nArg1, int nArg2)
         BC_ASSERT(false);
         return -1;
     }
-    return pLocal1->nGemOffset;
+    return pLocal1->type;
 }
 
 // 0x0000000140A42620
@@ -2304,7 +1924,7 @@ bool ITEMS_GetItemQlvl(UNIT* hItem)
     D2ItemsTxt* ptStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 2006 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptStats);
-    return (*(bool*)&ptStats->n10D);
+    return (*(bool*)&ptStats->level);
 }
 
 // 0x0000000140A42850
@@ -2352,8 +1972,8 @@ int sub_0000000140A42910(UNIT* hItem, UNIT* pArg2, int nArg3, int* pArg4, int* p
     int nLocal4 = 1;
     int nLocal5 = 1;
     int nLocal6 = ITEMSDataTestFlagsDebug(hItem, 16, 0x835, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp");
-    int nLocal7 = ptItemStats->n11A;
-    int nLocal8 = ptItemStats->n11C;
+    int nLocal7 = ptItemStats->reqstr;
+    int nLocal8 = ptItemStats->reqdex;
     int nLocal9 = 0;
     int nLocal10 = 0;
     int nLocal11 = sub_0000000140A428C0(pArg2, hItem);
@@ -2703,7 +2323,7 @@ int ITEMS_GetMissileType(UNIT* hItem)
     int nLocal1 = UnitGetClassEx(hItem, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"), 0xA4B);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)hItem);
     D2ItemsTxt* pLocal3 = DataTables_GetItemsTxt(nLocal2, nLocal1);
-    return pLocal3->n102;
+    return pLocal3->missiletype;
 }
 
 // 0x0000000140A43C60
@@ -2716,7 +2336,7 @@ unsigned char sub_0000000140A43C60(UNIT* hItem)
     int nLocal1 = UnitGetClassEx(hItem, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"), 0xA5B);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)hItem);
     D2ItemsTxt* pLocal3 = DataTables_GetItemsTxt(nLocal2, nLocal1);
-    return pLocal3->n115;
+    return pLocal3->rangeadder;
 }
 
 // 0x0000000140A43D20
@@ -3106,7 +2726,7 @@ int ITEMS_CheckIfStackable(UNIT* hItem)
     D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 2771 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptItemStats);
-    return ptItemStats->n142;
+    return ptItemStats->stackable;
 }
 
 // 0x0000000140A45150
@@ -3139,7 +2759,7 @@ int ITEMS_CheckWeaponClassByItemId(unsigned char nArg1, int nArg2, int nArg3)
     D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nArg1, nArg2);
 #line 2661 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptItemStats);
-    if (ptItemStats->nC8 == nArg3)
+    if (ptItemStats->wclass == nArg3)
         return 1;
     return 0;
 }
@@ -3159,10 +2779,10 @@ int sub_0000000140A45320(UNIT* hItem, int nArg2)
 // 0x0000000140A453D0
 bool sub_0000000140A453D0(unsigned char nArg1, int nArg2)
 {
-    Object_140A453D0* ptItemStats = (Object_140A453D0*)DataTables_GetItemsTxt(nArg1, (int)nArg2);
+    D2ItemsTxt* ptItemStats = (D2ItemsTxt*)DataTables_GetItemsTxt(nArg1, (int)nArg2);
 #line 2743 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptItemStats);
-    return ptItemStats->b12B;
+    return ptItemStats->n2handed;
 }
 
 // 0x0000000140A45440
@@ -3177,7 +2797,7 @@ int ITEMSIsBeltable(UNIT* hItem)
     D2ItemTypesTxt* pLocal3 = DATATBLS_GetItemTypesTxtRecord(nLocal2, nLocal1);
     if (!pLocal3)
         return 0;
-    return pLocal3->n17;
+    return pLocal3->beltable;
 }
 
 // 0x0000000140A45500
@@ -3219,7 +2839,7 @@ int ITEMS_CheckIfAutoBeltable(void* pArg1, UNIT* hItem)
     D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 2848 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptItemStats);
-    if (ptItemStats->n141 || sub_0000000140A75CB0(pArg1, hItem))
+    if (ptItemStats->autobelt || sub_0000000140A75CB0(pArg1, hItem))
         return 1;
     return 0;
 }
@@ -3237,7 +2857,7 @@ int ITEMS_CheckIfUseable(UNIT* pArg1)
     D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 2878 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptItemStats);
-    return ptItemStats->n12C;
+    return ptItemStats->useable;
 }
 
 // 0x0000000140A45860
@@ -3252,7 +2872,7 @@ int ITEMS_GetUniqueColumnFromItemsTxt(UNIT* hItem)
     D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 2891 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptItemStats);
-    return ptItemStats->n139;
+    return ptItemStats->unique;
 }
 
 // 0x0000000140A45950
@@ -3267,7 +2887,7 @@ int ITEMS_IsQuestItem(UNIT* hItem)
     D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 2904 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptItemStats);
-    return ptItemStats->n13A;
+    return ptItemStats->quest;
 }
 
 // 0x0000000140A45A40
@@ -3276,7 +2896,7 @@ int sub_0000000140A45A40(unsigned char nArg1, int nArg2)
     D2ItemsTxt* ptItemStats = (D2ItemsTxt*)DataTables_GetItemsTxt(nArg1, (int)nArg2);
 #line 4760 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptItemStats);
-    return ptItemStats->nE4 & 1;
+    return ptItemStats->bitfield1 & 1;
 }
 
 // 0x0000000140A45AB0
@@ -3285,7 +2905,7 @@ int sub_0000000140A45AB0(unsigned char nArg1, int nArg2)
     D2ItemsTxt* ptItemStats = (D2ItemsTxt*)DataTables_GetItemsTxt(nArg1, (int)nArg2);
 #line 4770 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptItemStats);
-    return ptItemStats->nE4 & 2;
+    return ptItemStats->bitfield1 & 2;
 }
 
 // 0x0000000140A45B20
@@ -3294,7 +2914,7 @@ int sub_0000000140A45B20(unsigned char nArg1, int nArg2)
     D2ItemsTxt* ptItemStats = (D2ItemsTxt*)DataTables_GetItemsTxt(nArg1, (int)nArg2);
 #line 4780 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptItemStats);
-    return ptItemStats->nE4 & 4;
+    return ptItemStats->bitfield1 & 4;
 }
 
 // 0x0000000140A45B90
@@ -3307,7 +2927,7 @@ int sub_0000000140A45B90(unsigned char nArg1, int nArg2)
     {
         return 0;
     }
-    if (ptItemStats->n13A >= 1 || ptItemStats->nGemOffset == 39)
+    if (ptItemStats->quest >= 1 || ptItemStats->type == 39)
     {
         return 0;
     }
@@ -3353,7 +2973,7 @@ int ITEMS_IsRepairable(UNIT* hItem)
     int nLocal3 = ITEMSGetType(hItem);
     unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)hItem);
     D2ItemTypesTxt* pLocal5 = DATATBLS_GetItemTypesTxtRecord(nLocal4, nLocal3);
-    if (!pLocal5 || !pLocal5->n08)
+    if (!pLocal5 || !pLocal5->repair)
         return 0;
     if (sub_0000000140A4BEA0(hItem))
         return 1;
@@ -3365,12 +2985,12 @@ int ITEMS_IsRepairable(UNIT* hItem)
 // 0x0000000140A45EA0
 int sub_0000000140A45EA0(unsigned char nArg1, int nArg2)
 {
-    Object_140A45EA0* pLocal1 = (Object_140A45EA0*)DATATBLS_GetItemTypesTxtRecord(nArg1, nArg2);
+    D2ItemTypesTxt* pLocal1 = (D2ItemTypesTxt*)DATATBLS_GetItemTypesTxtRecord(nArg1, nArg2);
     if (!pLocal1)
     {
         return 0;
     }
-    return pLocal1->n0C;
+    return pLocal1->shoots;
 }
 
 // 0x0000000140A45EE0
@@ -3388,12 +3008,12 @@ int ITEMS_GetAmmoType(UNIT* hItem)
 // 0x0000000140A45F80
 int sub_0000000140A45F80(unsigned char nArg1, int nArg2)
 {
-    Object_140A45F80* pLocal1 = (Object_140A45F80*)DATATBLS_GetItemTypesTxtRecord(nArg1, nArg2);
+    D2ItemTypesTxt* pLocal1 = (D2ItemTypesTxt*)DATATBLS_GetItemTypesTxtRecord(nArg1, nArg2);
     if (!pLocal1)
     {
         return 0;
     }
-    return pLocal1->n0E;
+    return pLocal1->quiver;
 }
 
 // 0x0000000140A46060
@@ -3405,7 +3025,7 @@ int sub_0000000140A46060_GetItemTypeThrowable(unsigned char nDataFlag, int nItem
         return 0;
     }
 
-    return pItemTypesTxtRecord->n13;
+    return pItemTypesTxtRecord->autostack;
 }
 
 // 0x0000000140A46140
@@ -3420,7 +3040,7 @@ int ITEMS_GetReload(UNIT* hItem)
     D2ItemTypesTxt* pLocal3 = DATATBLS_GetItemTypesTxtRecord(nLocal2, nLocal1);
     if (!pLocal3)
         return 0;
-    return pLocal3->n11;
+    return pLocal3->reload;
 }
 
 // 0x0000000140A46200
@@ -3435,7 +3055,7 @@ int sub_0000000140A46200(UNIT* hItem)
     D2ItemTypesTxt* pLocal3 = DATATBLS_GetItemTypesTxtRecord(nLocal2, nLocal1);
     if (!pLocal3)
         return 0;
-    return pLocal3->n12;
+    return pLocal3->reequip;
 }
 
 // 0x0000000140A462C0
@@ -3450,9 +3070,9 @@ unsigned char ITEMS_GetStorePage(UNIT* hItem)
     D2ItemTypesTxt* pLocal3 = DATATBLS_GetItemTypesTxtRecord(nLocal2, nLocal1);
     if (!pLocal3)
         return 255;
-    if (pLocal3->n21 == 255)
+    if (pLocal3->storepage == 255)
         return 255;
-    return pLocal3->n21;
+    return pLocal3->storepage;
 }
 
 // 0x0000000140A46390
@@ -3467,7 +3087,7 @@ bool ITEMS_GetVarInvGfxCount(UNIT* hItem)
     D2ItemTypesTxt* pLocal3 = DATATBLS_GetItemTypesTxtRecord(nLocal2, nLocal1);
     if (!pLocal3)
         return false;
-    return (*(bool*)&pLocal3->b22);
+    return (*(bool*)&pLocal3->bVarInvGfx);
 }
 
 // 0x0000000140A46450
@@ -3487,9 +3107,9 @@ void* sub_0000000140A46450(void* pArg1, int nArg2)
         return g_00000001499A1D78;
     }
 #line 1655 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
-    BC_ASSERT_TEXT(pLocal3->b22 > 0, "ptItemType->bVarInvGfx > 0");
-    nArg2 = (nArg2 > 0 ? nArg2 : 0) < pLocal3->b22 - 1 ? (nArg2 > 0 ? nArg2 : 0) : pLocal3->b22 - 1;
-    return &pLocal3->a23[nArg2];
+    BC_ASSERT_TEXT(pLocal3->bVarInvGfx > 0, "ptItemType->bVarInvGfx > 0");
+    nArg2 = (nArg2 > 0 ? nArg2 : 0) < pLocal3->bVarInvGfx - 1 ? (nArg2 > 0 ? nArg2 : 0) : pLocal3->bVarInvGfx - 1;
+    return &((Object_140A46450_1*)pLocal3->invgfx1)[nArg2];
 }
 
 // 0x0000000140A465C0
@@ -3502,7 +3122,7 @@ bool sub_0000000140A465C0(unsigned char nArg1, short nArg2, unsigned char nArg3)
         return false;
     for (int nLocal1 = 0; nLocal1 < 2; ++nLocal1)
     {
-        if (itemTypeData->anE4[nLocal1] == nArg3)
+        if (itemTypeData->RunewordCategory[nLocal1] == nArg3)
             return true;
     }
     return false;
@@ -3520,7 +3140,7 @@ int ITEMS_CanBeRare(UNIT* hItem)
     D2ItemTypesTxt* pLocal3 = DATATBLS_GetItemTypesTxtRecord(nLocal2, nLocal1);
     if (!pLocal3)
         return 0;
-    return pLocal3->n15;
+    return pLocal3->rare;
 }
 
 // 0x0000000140A46730
@@ -3535,7 +3155,7 @@ int ITEMS_CanBeMagic(UNIT* hItem)
     D2ItemTypesTxt* pLocal3 = DATATBLS_GetItemTypesTxtRecord(nLocal2, nLocal1);
     if (!pLocal3)
         return 0;
-    return pLocal3->n14;
+    return pLocal3->magic;
 }
 
 // 0x0000000140A467F0
@@ -3550,7 +3170,7 @@ int ITEMS_CanBeNormal(UNIT* hItem)
     D2ItemTypesTxt* pLocal3 = DATATBLS_GetItemTypesTxtRecord(nLocal2, nLocal1);
     if (!pLocal3)
         return 1;
-    return pLocal3->n16;
+    return pLocal3->normal;
 }
 
 // 0x0000000140A468B0
@@ -3559,7 +3179,7 @@ int ITEMS_GetMaxStack(unsigned char nArg1, int nArg2)
     D2ItemsTxt* ptItemStats = (D2ItemsTxt*)DataTables_GetItemsTxt(nArg1, (int)nArg2);
 #line 3795 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptItemStats);
-    return ptItemStats->nF0;
+    return ptItemStats->maxstack;
 }
 
 // 0x0000000140A46920
@@ -3583,7 +3203,7 @@ int ITEMS_GetMinStackFromItemId(unsigned char nArg1, int nArg2)
     D2ItemsTxt* ptItemStats = (D2ItemsTxt*)DataTables_GetItemsTxt(nArg1, (int)nArg2);
 #line 3846 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptItemStats);
-    return ptItemStats->nEC;
+    return ptItemStats->minstack;
 }
 
 // 0x0000000140A46A90
@@ -3601,10 +3221,10 @@ int ITEMS_GetMinStack(UNIT* hItem)
 // 0x0000000140A46B40
 int sub_0000000140A46B40(unsigned char nArg1, int nArg2)
 {
-    Object_140A46B40* ptItemStats = (Object_140A46B40*)DataTables_GetItemsTxt(nArg1, nArg2);
+    D2ItemsTxt* ptItemStats = (D2ItemsTxt*)DataTables_GetItemsTxt(nArg1, nArg2);
 #line 3821 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptItemStats);
-    return ptItemStats->nF4;
+    return ptItemStats->spawnstack;
 }
 
 // 0x0000000140A46BB0
@@ -3632,7 +3252,7 @@ int sub_0000000140A46C70(UNIT* hItem)
     D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 3868 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptItemStats);
-    return ptItemStats->nE4 & 8;
+    return ptItemStats->bitfield1 & 8;
 }
 
 // 0x0000000140A46D60
@@ -3659,7 +3279,7 @@ int sub_0000000140A46D60(UNIT* hItem)
         D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nLocal6, nLocal5);
 #line 3892 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
         BC_ASSERT(ptItemStats);
-        nLocal1 = ptItemStats->n144;
+        nLocal1 = ptItemStats->spellicon;
     }
     return nLocal1;
 }
@@ -3676,7 +3296,7 @@ bool ITEMS_GetDurWarnCount(UNIT* hItem)
     D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 3906 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptItemStats);
-    return ptItemStats->b145;
+    return ptItemStats->durwarning;
 }
 
 // 0x0000000140A46FC0
@@ -3691,7 +3311,7 @@ bool ITEMS_GetQtyWarnCount(UNIT* hItem)
     D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 3918 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptItemStats);
-    return ptItemStats->b146;
+    return ptItemStats->qntwarning;
 }
 
 // 0x0000000140A470B0
@@ -3707,10 +3327,10 @@ unsigned short ITEMS_GetStrengthBonus(UNIT* hItem)
     BC_ASSERT(ptItemStats);
     if (!ptItemStats)
         return 100;
-    if ((short)ptItemStats->n116 == 1)
+    if ((short)ptItemStats->strbonus == 1)
         return 100;
     else
-        return ptItemStats->n116;
+        return ptItemStats->strbonus;
 }
 
 // 0x0000000140A471C0
@@ -3726,10 +3346,10 @@ unsigned short ITEMS_GetDexBonus(UNIT* hItem)
     BC_ASSERT(ptItemStats);
     if (!ptItemStats)
         return 100;
-    if ((short)ptItemStats->n118 == 1)
+    if ((short)ptItemStats->dexbonus == 1)
         return 100;
     else
-        return ptItemStats->n118;
+        return ptItemStats->dexbonus;
 }
 
 // 0x0000000140A472D0
@@ -3740,7 +3360,7 @@ int ITEMS_CheckIfSocketableByItemId(unsigned char nArg1, int nArg2)
     BC_ASSERT(ptItemStats);
     if (!ptItemStats)
         return 0;
-    return ptItemStats->n147;
+    return ptItemStats->hasinv;
 }
 
 // 0x0000000140A47350
@@ -3771,9 +3391,9 @@ int ITEMS_HasDurability(UNIT* hItem)
     BC_ASSERT(ptItemStats);
     if (!ptItemStats)
         return 0;
-    if (ptItemStats->n122)
+    if (ptItemStats->nodurability)
         return 0;
-    if (ptItemStats->n121 <= 0)
+    if (ptItemStats->durability <= 0)
         return 0;
     if (!StatsGetCurrentMaxDurability(hItem))
         return 0;
@@ -3794,7 +3414,7 @@ int ITEMS_GetStaffMods(UNIT* hItem)
     D2ItemTypesTxt* pLocal3 = DATATBLS_GetItemTypesTxtRecord(nLocal2, nLocal1);
     if (!pLocal3)
         return DataTablesGetNumPlayerClass(UnitGetGameVersion((UNIT const*)hItem));
-    return pLocal3->n1F;
+    return pLocal3->staffmods;
 }
 
 // 0x0000000140A47660
@@ -3805,7 +3425,7 @@ unsigned char ITEMS_GetAllowedGemSocketsFromItemId(unsigned char nArg1, int nArg
     BC_ASSERT(ptItem);
     if (!ptItem)
         return 0;
-    return ptItem->n148;
+    return ptItem->gemsockets;
 }
 
 // 0x0000000140A476E0
@@ -3825,12 +3445,12 @@ unsigned char ITEMS_GetMaxSockets(UNIT* hItem)
     int nLocal6 = ((bool(*)(unsigned char, int))ITEMS_GetAllowedGemSocketsFromItemId)(nLocal5, nLocal4);
     int nLocal7 = ItemGetItemLevel(hItem);
     int nLocal8;
-    if (nLocal7 <= pLocal3->n1B)
-        nLocal8 = pLocal3->an18[0];
-    else if (nLocal7 <= pLocal3->n1C)
-        nLocal8 = pLocal3->an18[1];
+    if (nLocal7 <= pLocal3->MaxSocketsLevelThreshold1)
+        nLocal8 = pLocal3->MaxSockets[0];
+    else if (nLocal7 <= pLocal3->MaxSocketsLevelThreshold2)
+        nLocal8 = pLocal3->MaxSockets[1];
     else
-        nLocal8 = pLocal3->an18[2];
+        nLocal8 = pLocal3->MaxSockets[2];
     nLocal6 = nLocal6 < nLocal8 ? nLocal6 : nLocal8;
     return (unsigned char)nLocal6;
 }
@@ -3941,10 +3561,10 @@ void ITEMS_SetSockets(UNIT* hItem, int nArg2)
 // 0x0000000140A47E50
 int sub_0000000140A47E50(unsigned char nArg1, int nArg2)
 {
-    Object_140A47E50* ptItemStats = (Object_140A47E50*)DataTables_GetItemsTxt(nArg1, nArg2);
+    D2ItemsTxt* ptItemStats = (D2ItemsTxt*)DataTables_GetItemsTxt(nArg1, nArg2);
 #line 4242 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptItemStats);
-    return ptItemStats->n14E;
+    return ptItemStats->gemapplytype;
 }
 
 // 0x0000000140A47EC0
@@ -3978,7 +3598,7 @@ unsigned char sub_0000000140A47FA0(UNIT* pArg1)
     D2ItemTypesTxt* pLocal4 = DATATBLS_GetItemTypesTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal3);
     if (!pLocal4)
         return 0;
-    return Byte(pLocal4->nE6) != Byte(0) ? true : false;
+    return Byte(pLocal4->Restricted) != Byte(0) ? true : false;
 }
 
 // 0x0000000140A48060
@@ -4106,9 +3726,9 @@ bool sub_0000000140A48500(D2UniqueItemsTxt* hItem, D2UniqueItemsTxt* hOtherItem)
         BC_ASSERT(hItem && hOtherItem);
         return false;
     }
-    if (hItem->nCarryOne <= 0 || hOtherItem->nCarryOne <= 0)
+    if (hItem->carry1 <= 0 || hOtherItem->carry1 <= 0)
         return false;
-    return hItem->nCarryOne == hOtherItem->nCarryOne;
+    return hItem->carry1 == hOtherItem->carry1;
 }
 
 // 0x0000000140A485B0
@@ -4132,7 +3752,7 @@ void* ITEMS_GetRunesTxtRecordFromItem(void* pArg1)
         int nLocal1 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x11B3);
         unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
         D2ItemsTxt* pLocal3 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal2, nLocal1);
-        if (pLocal3->n13A)
+        if (pLocal3->quest)
         {
             return 0;
         }
@@ -4245,7 +3865,7 @@ unsigned short ITEMS_GetWeaponClassId(unsigned char nArg1, int nArg2)
     BC_ASSERT(ptItemStats);
     for (unsigned int nLocal1 = 0; nLocal1 < g_00000001499A3F5C; ++nLocal1)
     {
-        if (ptItemStats->nC8 == g_00000001499A3F10[(unsigned long long)nLocal1].n00)
+        if (ptItemStats->wclass == g_00000001499A3F10[(unsigned long long)nLocal1].n00)
             return g_00000001499A3F10[(unsigned long long)nLocal1].n04;
     }
     return 0;
@@ -4257,7 +3877,7 @@ int ITEMS_GetTransmogrifyFromItemId(unsigned char nArg1, int nArg2)
     D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nArg1, nArg2);
 #line 5032 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptItemStats);
-    if (ptItemStats && ptItemStats->n149)
+    if (ptItemStats && ptItemStats->Transmogrify)
         return 1;
     return 0;
 }
@@ -4313,7 +3933,7 @@ bool ITEMS_GetHitClassFromItem(UNIT* hItem)
     D2ItemsTxt* ptStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 5091 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptStats);
-    return ptStats->b14C;
+    return ptStats->hitClass;
 }
 
 // 0x0000000140A48E60
@@ -4333,7 +3953,7 @@ int ITEMS_Is1Or2Handed(UNIT* hUnit, UNIT* hItem, unsigned char nArg3)
             D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nLocal3, nLocal2);
 #line 5110 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
             BC_ASSERT(ptItemStats);
-            if (ptItemStats && ptItemStats->n14D)
+            if (ptItemStats && ptItemStats->n1or2handed)
                 return 3;
         }
         if (nLocal1 == 7 && ITEMS_CheckWeaponIfTwoHanded(hItem) && ITEMSIsA(hItem, 46))
@@ -4360,23 +3980,23 @@ void* ITEMS_GetColor(void* pArg1, void* pArg2, Object_140A49020_5* pArg3, int nA
                 {
                     continue;
                 }
-                Object_140A49020_2* pLocal6 = (Object_140A49020_2*)((void*)sub_000000014070C680(UnitGetGameVersion((UNIT const*)pArg1), nLocal5));
+                D2StatesTxt* pLocal6 = (D2StatesTxt*)((void*)sub_000000014070C680(UnitGetGameVersion((UNIT const*)pArg1), nLocal5));
                 if (!pLocal6)
                 {
                     continue;
                 }
-                if (pLocal6->n2C >= 21)
+                if (pLocal6->itemtrans >= 21)
                 {
                     continue;
                 }
-                if (ITEMSIsA((UNIT*)pArg2, pLocal6->n2A))
+                if (ITEMSIsA((UNIT*)pArg2, pLocal6->itemtype))
                 {
                     int nLocal7 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x1462);
                     unsigned char nLocal8 = UnitGetGameVersion((UNIT const*)pArg2);
                     D2ItemsTxt* pLocal9 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal8, nLocal7);
                     if (pLocal9)
                     {
-                        return sub_0000000143EAA5B0(pLocal9->n151, pLocal6->n2C);
+                        return sub_0000000143EAA5B0(pLocal9->Transform, pLocal6->itemtrans);
                     }
                 }
             }
@@ -4397,14 +4017,14 @@ void* ITEMS_GetColor(void* pArg1, void* pArg2, Object_140A49020_5* pArg3, int nA
                     int nLocal14 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x1479);
                     unsigned char nLocal15 = UnitGetGameVersion((UNIT const*)pArg2);
                     D2ItemsTxt* pLocal16 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal15, nLocal14);
-                    pArg3->n00 = sub_0000000140A501F0(pLocal16->n151, pLocal13->n56);
+                    pArg3->n00 = sub_0000000140A501F0(pLocal16->Transform, pLocal13->n56);
                     if (nArg4)
                     {
-                        return sub_0000000143EAA5B0(pLocal16->n152, pLocal13->n56);
+                        return sub_0000000143EAA5B0(pLocal16->InvTrans, pLocal13->n56);
                     }
                     else
                     {
-                        return sub_0000000143EAA5B0(pLocal16->n151, pLocal13->n56);
+                        return sub_0000000143EAA5B0(pLocal16->Transform, pLocal13->n56);
                     }
                 }
             }
@@ -4419,14 +4039,14 @@ void* ITEMS_GetColor(void* pArg1, void* pArg2, Object_140A49020_5* pArg3, int nA
                     int nLocal20 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x1489);
                     unsigned char nLocal21 = UnitGetGameVersion((UNIT const*)pArg2);
                     D2ItemsTxt* pLocal22 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal21, nLocal20);
-                    pArg3->n00 = sub_0000000140A501F0(pLocal22->n151, pLocal19->n56);
+                    pArg3->n00 = sub_0000000140A501F0(pLocal22->Transform, pLocal19->n56);
                     if (nArg4)
                     {
-                        return sub_0000000143EAA5B0(pLocal22->n152, pLocal19->n56);
+                        return sub_0000000143EAA5B0(pLocal22->InvTrans, pLocal19->n56);
                     }
                     else
                     {
-                        return sub_0000000143EAA5B0(pLocal22->n151, pLocal19->n56);
+                        return sub_0000000143EAA5B0(pLocal22->Transform, pLocal19->n56);
                     }
                 }
             }
@@ -4447,22 +4067,22 @@ void* ITEMS_GetColor(void* pArg1, void* pArg2, Object_140A49020_5* pArg3, int nA
             }
             int nLocal26 = ItemGetFileIndex((UNIT*)pArg2);
             unsigned char nLocal27 = UnitGetGameVersion((UNIT const*)pArg2);
-            Object_140A49020_9* pLocal28 = (Object_140A49020_9*)((void*)sub_000000014040F100(nLocal27, nLocal26));
+            D2UniqueItemsTxt* pLocal28 = (D2UniqueItemsTxt*)((void*)sub_000000014040F100(nLocal27, nLocal26));
             if (!pLocal28)
             {
                 return 0;
             }
-            if (nArg4 && pLocal28->n3D >= 0)
+            if (nArg4 && pLocal28->invtransform >= 0)
             {
-                pArg3->n00 = sub_0000000140A501F0(pLocal25->n151, pLocal28->n3C);
-                return sub_0000000143EAA5B0(pLocal25->n152, pLocal28->n3D);
+                pArg3->n00 = sub_0000000140A501F0(pLocal25->Transform, pLocal28->chrtransform);
+                return sub_0000000143EAA5B0(pLocal25->InvTrans, pLocal28->invtransform);
             }
             else
             {
-                if (!nArg4 && pLocal28->n3C >= 0)
+                if (!nArg4 && pLocal28->chrtransform >= 0)
                 {
-                    pArg3->n00 = sub_0000000140A501F0(pLocal25->n151, pLocal28->n3C);
-                    return sub_0000000143EAA5B0(pLocal25->n151, pLocal28->n3C);
+                    pArg3->n00 = sub_0000000140A501F0(pLocal25->Transform, pLocal28->chrtransform);
+                    return sub_0000000143EAA5B0(pLocal25->Transform, pLocal28->chrtransform);
                 }
             }
             return 0;
@@ -4479,22 +4099,22 @@ void* ITEMS_GetColor(void* pArg1, void* pArg2, Object_140A49020_5* pArg3, int nA
             }
             int nLocal32 = ItemGetFileIndex((UNIT*)pArg2);
             unsigned char nLocal33 = UnitGetGameVersion((UNIT const*)pArg2);
-            Object_140A49020_11* pLocal34 = (Object_140A49020_11*)((void*)sub_000000014040F000(nLocal33, nLocal32));
+            D2SetItemsTxt* pLocal34 = (D2SetItemsTxt*)((void*)sub_000000014040F000(nLocal33, nLocal32));
             if (!pLocal34)
             {
                 return 0;
             }
-            if (nArg4 && pLocal34->n45 >= 0)
+            if (nArg4 && pLocal34->invtransform >= 0)
             {
-                pArg3->n00 = sub_0000000140A501F0(pLocal31->n151, pLocal34->n44);
-                return sub_0000000143EAA5B0(pLocal31->n152, pLocal34->n45);
+                pArg3->n00 = sub_0000000140A501F0(pLocal31->Transform, pLocal34->chrtransform);
+                return sub_0000000143EAA5B0(pLocal31->InvTrans, pLocal34->invtransform);
             }
             else
             {
-                if (!nArg4 && pLocal34->n44 >= 0)
+                if (!nArg4 && pLocal34->chrtransform >= 0)
                 {
-                    pArg3->n00 = sub_0000000140A501F0(pLocal31->n151, pLocal34->n44);
-                    return sub_0000000143EAA5B0(pLocal31->n151, pLocal34->n44);
+                    pArg3->n00 = sub_0000000140A501F0(pLocal31->Transform, pLocal34->chrtransform);
+                    return sub_0000000143EAA5B0(pLocal31->Transform, pLocal34->chrtransform);
                 }
             }
             return 0;
@@ -4526,14 +4146,14 @@ void* ITEMS_GetColor(void* pArg1, void* pArg2, Object_140A49020_5* pArg3, int nA
             int nLocal42 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x14E2);
             unsigned char nLocal43 = UnitGetGameVersion((UNIT const*)pArg2);
             D2ItemsTxt* pLocal44 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal43, nLocal42);
-            pArg3->n00 = sub_0000000140A501F0(pLocal44->n151, pLocal41->n56);
+            pArg3->n00 = sub_0000000140A501F0(pLocal44->Transform, pLocal41->n56);
             if (nArg4)
             {
-                return sub_0000000143EAA5B0(pLocal44->n152, pLocal41->n56);
+                return sub_0000000143EAA5B0(pLocal44->InvTrans, pLocal41->n56);
             }
             else
             {
-                return sub_0000000143EAA5B0(pLocal44->n151, pLocal41->n56);
+                return sub_0000000143EAA5B0(pLocal44->Transform, pLocal41->n56);
             }
         }
     }
@@ -4579,7 +4199,7 @@ int sub_0000000140A49B70(UNIT* pArg1)
     if (Byte(UnitGetGameVersion((UNIT const*)pArg1)) == Byte(1) && ITEMS_CheckIfThrowable(pArg1))
         return 0;
     D2ItemsTxt* pLocal2 = DataTables_GetItemsTxt(UnitGetGameVersion((UNIT const*)pArg1), nLocal1);
-    if (pLocal2->n13A && UnitGetItemCode(pArg1) != 0x2067656C)
+    if (pLocal2->quest && UnitGetItemCode(pArg1) != 0x2067656C)
         return 0;
     if (sub_0000000140A50560(pArg1) || ITEMSDataTestFlagsDebug(pArg1, 0x800, 0x1542, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"))
         return 0;
@@ -4598,7 +4218,7 @@ int sub_0000000140A49CD0(void* pArg1)
     }
     int nLocal1 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x1583);
     D2ItemsTxt* pLocal2 = (D2ItemsTxt*)DataTables_GetItemsTxt(UnitGetGameVersion((UNIT const*)pArg1), nLocal1);
-    if (pLocal2->n13A && UnitGetItemCode((UNIT*)pArg1) != 0x2067656C)
+    if (pLocal2->quest && UnitGetItemCode((UNIT*)pArg1) != 0x2067656C)
     {
         return 0;
     }
@@ -4636,7 +4256,7 @@ int sub_0000000140A49E00(UNIT* pArg1)
         return 0;
     int nLocal1 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x1574);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    if (!DataTables_GetItemsTxt(nLocal2, nLocal1)->n155)
+    if (!DataTables_GetItemsTxt(nLocal2, nLocal1)->Nameable)
         return 0;
     return 1;
 }
@@ -4705,12 +4325,12 @@ int ITEMS_GetSetItemsMask(void* pArg1, void* pArg2, int nArg3)
     }
     int nLocal2 = ItemGetFileIndex((UNIT*)pArg2);
     unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg2);
-    Object_140A4A230* pLocal4 = (Object_140A4A230*)((void*)sub_000000014040F000(nLocal3, nLocal2));
+    D2SetItemsTxt* pLocal4 = (D2SetItemsTxt*)((void*)sub_000000014040F000(nLocal3, nLocal2));
     if (!pLocal4)
     {
         return 0;
     }
-    int nLocal5 = pLocal4->n30;
+    int nLocal5 = pLocal4->set;
     unsigned char nLocal6 = UnitGetGameVersion((UNIT const*)pArg2);
     void* pLocal7 = ((void*)sub_00000001408B8550(nLocal6, nLocal5));
     if (!pLocal7)
@@ -4728,8 +4348,8 @@ int ITEMS_GetSetItemsMask(void* pArg1, void* pArg2, int nArg3)
             {
                 int nLocal11 = ItemGetFileIndex((UNIT*)pLocal10);
                 unsigned char nLocal12 = UnitGetGameVersion((UNIT const*)pLocal10);
-                Object_140A4A230_1* pLocal13 = (Object_140A4A230_1*)((void*)sub_000000014040F000(nLocal12, nLocal11));
-                if (pLocal13 && pLocal13->n30 == pLocal4->n30)
+                D2SetItemsTxt* pLocal13 = (D2SetItemsTxt*)((void*)sub_000000014040F000(nLocal12, nLocal11));
+                if (pLocal13 && pLocal13->set == pLocal4->set)
                 {
                     nLocal8 |= 1 << pLocal13->n32;
                 }
@@ -4794,9 +4414,9 @@ int sub_0000000140A4A610(UNIT* pArg1, int nArg2)
     {
         int nLocal2 = UnitGetClassEx(pArg1, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"), 0x16DE);
         unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg1);
-        Object_140A4A610* pLocal4 = (Object_140A4A610*)sub_000000014038E4C0(nLocal3, nLocal2);
+        D2CharStatsTxt* pLocal4 = (D2CharStatsTxt*)sub_000000014038E4C0(nLocal3, nLocal2);
         if (pLocal4)
-            nLocal1 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal1, pLocal4->nC8, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x16E1);
+            nLocal1 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal1, pLocal4->HealthPotionPercent, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x16E1);
     }
     else
         nLocal1 <<= 1;
@@ -4811,9 +4431,9 @@ int sub_0000000140A4A6C0(UNIT* pArg1, int nArg2)
     {
         int nLocal2 = UnitGetClassEx(pArg1, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"), 0x16F6);
         unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg1);
-        Object_140A4A6C0* pLocal4 = (Object_140A4A6C0*)sub_000000014038E4C0(nLocal3, nLocal2);
+        D2CharStatsTxt* pLocal4 = (D2CharStatsTxt*)sub_000000014038E4C0(nLocal3, nLocal2);
         if (pLocal4)
-            nLocal1 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal1, pLocal4->nCC, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x16F9);
+            nLocal1 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal1, pLocal4->ManaPotionPercent, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x16F9);
     }
     return nLocal1;
 }
@@ -4967,7 +4587,7 @@ int sub_0000000140A4AF70(UNIT* hItem)
         return -1;
     int nLocal1 = ItemGetFileIndex(hItem);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)hItem);
-    Object_140A4AF70* pLocal3 = (Object_140A4AF70*)((void*)sub_000000014040F000(nLocal2, nLocal1));
+    D2SetItemsTxt* pLocal3 = (D2SetItemsTxt*)((void*)sub_000000014040F000(nLocal2, nLocal1));
     if (!pLocal3)
         return -1;
     return pLocal3->n32;
@@ -5259,7 +4879,7 @@ static int sub_0000000140A4BEA0(UNIT* pArg1)
     D2ItemTypesTxt* pLocal3 = DATATBLS_GetItemTypesTxtRecord(nLocal2, nLocal1);
     if (!pLocal3)
         return 0;
-    if (!pLocal3->n08)
+    if (!pLocal3->repair)
         return 0;
     if (ITEMS_CheckIfThrowable(pArg1) && ITEMS_CheckIfStackable(pArg1) && !ITEMS_IsEthereal(pArg1))
         return 1;
@@ -5387,18 +5007,18 @@ static int ITEMS_GetRequiredLevel(void* pArg1, void* pArg2)
         }
         int nLocal31 = ItemGetFileIndex((UNIT*)pArg1);
         unsigned char nLocal32 = UnitGetGameVersion((UNIT const*)pArg1);
-        Object_140A4C120* pLocal33 = (Object_140A4C120*)sub_000000014040F100(nLocal32, nLocal31);
+        D2UniqueItemsTxt* pLocal33 = (D2UniqueItemsTxt*)sub_000000014040F100(nLocal32, nLocal31);
         if (pLocal33)
         {
             if (!pArg2)
             {
-                nLocal2 = nLocal2 > pLocal33->n3A ? nLocal2 : pLocal33->n3A;
+                nLocal2 = nLocal2 > pLocal33->lvlReq ? nLocal2 : pLocal33->lvlReq;
             }
             else
             {
                 if ((E8)UnitGetGameVersion((UNIT const*)pArg2) != (E8)1 || ItemGetVersion((UNIT*)pArg1) >= 1)
                 {
-                    nLocal2 = nLocal2 > pLocal33->n3A ? nLocal2 : pLocal33->n3A;
+                    nLocal2 = nLocal2 > pLocal33->lvlReq ? nLocal2 : pLocal33->lvlReq;
                 }
             }
         }
@@ -5408,19 +5028,19 @@ static int ITEMS_GetRequiredLevel(void* pArg1, void* pArg2)
     {
         int nLocal34 = ItemGetFileIndex((UNIT*)pArg1);
         unsigned char nLocal35 = UnitGetGameVersion((UNIT const*)pArg1);
-        Object_140A4C120_1* pLocal36 = (Object_140A4C120_1*)sub_000000014040F000(nLocal35, nLocal34);
+        D2SetItemsTxt* pLocal36 = (D2SetItemsTxt*)sub_000000014040F000(nLocal35, nLocal34);
         if (pLocal36)
         {
-            nLocal2 = nLocal2 > pLocal36->n36 ? nLocal2 : pLocal36->n36;
+            nLocal2 = nLocal2 > pLocal36->lvlReq ? nLocal2 : pLocal36->lvlReq;
         }
     }
     }
     int nLocal37 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x9A1);
     unsigned char nLocal38 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_140A4C120_2* pLocal39 = (Object_140A4C120_2*)DataTables_GetItemsTxt(nLocal38, nLocal37);
-    if (pLocal39 && pLocal39->n14F > nLocal2)
+    D2ItemsTxt* pLocal39 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal38, nLocal37);
+    if (pLocal39 && pLocal39->levelreq > nLocal2)
     {
-        nLocal2 = pLocal39->n14F;
+        nLocal2 = pLocal39->levelreq;
     }
     void* pLocal40 = UnitGetInventoryEx((UNIT*)((Object_1409F4B40*)pArg1), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x9AB);
     if (pLocal40)
@@ -5444,12 +5064,12 @@ static int ITEMS_GetRequiredLevel(void* pArg1, void* pArg2)
     for (; nLocal46 < nLocal44; ++nLocal46)
     {
         int nLocal47 = (unsigned short)(tLocal45.a00[nLocal46].n00 & 0xFFFF);
-        D2SkillsTxt_in4C120* pLocal48 = (D2SkillsTxt_in4C120*)((const D2SkillsTxt_in4C120*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal47));
+        D2SkillsTxt* pLocal48 = (D2SkillsTxt*)((const D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal47));
         if (!pLocal48)
         {
             continue;
         }
-        nLocal2 = pLocal48->nAiRating > nLocal2 ? pLocal48->nAiRating : nLocal2;
+        nLocal2 = pLocal48->reqlevel > nLocal2 ? pLocal48->reqlevel : nLocal2;
     }
     Object_140A4C120_6 tLocal50;
     int nLocal49 = sub_0000000140916770((UNIT*)pArg1, 97, &tLocal50, 64);
@@ -5457,18 +5077,18 @@ static int ITEMS_GetRequiredLevel(void* pArg1, void* pArg2)
     for (; nLocal51 < nLocal49; ++nLocal51)
     {
         int nLocal52 = (unsigned short)(tLocal50.a00[nLocal51].n00 & 0xFFFF);
-        D2SkillsTxt_in4C120* pLocal53 = (D2SkillsTxt_in4C120*)((const D2SkillsTxt_in4C120*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal52));
+        D2SkillsTxt* pLocal53 = (D2SkillsTxt*)((const D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal52));
         if (!pLocal53)
         {
             continue;
         }
-        if (pArg2 && !UnitGetType((UNIT*)pArg2) && pLocal53->nCharClass >= 0 && pLocal53->nCharClass < DataTablesGetNumPlayerClass(UnitGetGameVersion((UNIT const*)pArg2)) && (unsigned char)UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x9DC) == pLocal53->nCharClass)
+        if (pArg2 && !UnitGetType((UNIT*)pArg2) && pLocal53->charclass >= 0 && pLocal53->charclass < DataTablesGetNumPlayerClass(UnitGetGameVersion((UNIT const*)pArg2)) && (unsigned char)UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x9DC) == pLocal53->charclass)
         {
-            nLocal2 = pLocal53->nAiRating > nLocal2 ? pLocal53->nAiRating : nLocal2;
+            nLocal2 = pLocal53->reqlevel > nLocal2 ? pLocal53->reqlevel : nLocal2;
         }
         else
         {
-            nLocal2 = pLocal53->nAiRating + 6 > nLocal2 ? pLocal53->nAiRating + 6 : nLocal2;
+            nLocal2 = pLocal53->reqlevel + 6 > nLocal2 ? pLocal53->reqlevel + 6 : nLocal2;
         }
     }
     int nLocal54 = StatsGetCurrentStat((UNIT*)pArg1, 92, 0);
@@ -5502,23 +5122,23 @@ static void sub_0000000140A4CBA0(void* pArg1, Object_140A4CBA0_2* pArg2, Object_
     {
         int nLocal7 = (unsigned short)(tLocal5.a00[nLocal6].n00 & 0xFFFF);
         int nLocal8 = tLocal5.a00[nLocal6].n04;
-        Object_140A4CBA0_3* pLocal9 = (Object_140A4CBA0_3*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal7);
+        D2SkillsTxt* pLocal9 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal7);
         if (!pLocal9)
         {
             continue;
         }
         int nLocal10 = nLocal8 * 2 - 1;
-        if (pArg2->n00 > 0xFFFF && pLocal9->n2DC)
+        if (pArg2->n00 > 0xFFFF && pLocal9->costMult)
         {
-            nLocal1 += nLocal10 * (pLocal9->n2DC / 1024 * pArg2->n00 + pLocal9->n2E0);
-            nLocal2 += nLocal10 * (pLocal9->n2DC / 4096 * pArg3->n00 + pLocal9->n2E0);
-            nLocal3 += nLocal10 * (pLocal9->n2DC / 1024 * pArg4->n00 + pLocal9->n2E0);
+            nLocal1 += nLocal10 * (pLocal9->costMult / 1024 * pArg2->n00 + pLocal9->costAdd);
+            nLocal2 += nLocal10 * (pLocal9->costMult / 4096 * pArg3->n00 + pLocal9->costAdd);
+            nLocal3 += nLocal10 * (pLocal9->costMult / 1024 * pArg4->n00 + pLocal9->costAdd);
         }
         else
         {
-            nLocal1 += nLocal10 * (pLocal9->n2DC * pArg2->n00 / 1024 + pLocal9->n2E0);
-            nLocal2 += nLocal10 * (pLocal9->n2DC * pArg3->n00 / 4096 + pLocal9->n2E0);
-            nLocal3 += nLocal10 * (pLocal9->n2DC * pArg4->n00 / 1024 + pLocal9->n2E0);
+            nLocal1 += nLocal10 * (pLocal9->costMult * pArg2->n00 / 1024 + pLocal9->costAdd);
+            nLocal2 += nLocal10 * (pLocal9->costMult * pArg3->n00 / 4096 + pLocal9->costAdd);
+            nLocal3 += nLocal10 * (pLocal9->costMult * pArg4->n00 / 1024 + pLocal9->costAdd);
         }
     }
     pArg2->n00 = nLocal1 / (unsigned int)nArg5 + pArg2->n00;
@@ -5545,21 +5165,21 @@ int sub_0000000140A4CEE0(void* pArg1, int nArg2)
         {
             continue;
         }
-        Object_140A4CEE0_3* pLocal11 = (Object_140A4CEE0_3*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal7);
+        D2SkillsTxt* pLocal11 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal7);
         if (!pLocal11)
         {
             continue;
         }
-        int nLocal12 = pLocal11->n214 / 6 + 1;
+        int nLocal12 = pLocal11->reqlevel / 6 + 1;
         nLocal8 += nLocal12 * 2;
         int nLocal13 = 0;
-        if (nLocal8 * nArg2 > 0xFFFF && pLocal11->n2DC)
+        if (nLocal8 * nArg2 > 0xFFFF && pLocal11->costMult)
         {
-            nLocal13 = nLocal8 * nArg2 / 1024 * pLocal11->n2DC + pLocal11->n2E0;
+            nLocal13 = nLocal8 * nArg2 / 1024 * pLocal11->costMult + pLocal11->costAdd;
         }
         else
         {
-            nLocal13 = nLocal8 * pLocal11->n2DC * nArg2 / 1024 + pLocal11->n2E0;
+            nLocal13 = nLocal8 * pLocal11->costMult * nArg2 / 1024 + pLocal11->costAdd;
         }
         nLocal3 += nLocal13 * (nLocal9 - nLocal10) / nLocal9;
     }
@@ -5582,38 +5202,38 @@ void sub_0000000140A4D110(void* pArg1, Object_140A4D110_3* pArg2, Object_140A4D1
         int nLocal9 = sub_0000000140912A20(pArg1, nLocal8, (unsigned short)(tLocal5.a00[nLocal7].n00 & 0xFFFF));
         if (nLocal9)
         {
-            Object_140A4D110_2* pLocal10 = (Object_140A4D110_2*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal8);
+            D2ItemStatCostTxt* pLocal10 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal8);
             if (!pLocal10)
             {
                 continue;
             }
-            if (pLocal10->n14)
+            if (pLocal10->valshift)
             {
-                nLocal9 >>= pLocal10->n14;
+                nLocal9 >>= pLocal10->valshift;
             }
             int nLocal11 = nLocal9;
-            switch (pLocal10->n2C)
+            switch (pLocal10->encode)
             {
             case 1:
             {
                 int nLocal12 = (unsigned short)(tLocal5.a00[nLocal7].n00 & 0xFFFF);
                 int nLocal13 = nLocal9;
-                Object_140A4D110_4* pLocal14 = (Object_140A4D110_4*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal12);
+                D2SkillsTxt* pLocal14 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal12);
                 if (!pLocal14)
                 {
                     continue;
                 }
-                if (nLocal13 * pArg2->n00 > 0xFFFF && pLocal14->n2DC)
+                if (nLocal13 * pArg2->n00 > 0xFFFF && pLocal14->costMult)
                 {
-                    nLocal1 += nLocal13 * pArg2->n00 / 1024 * pLocal14->n2DC + pLocal14->n2E0;
-                    nLocal2 += nLocal13 * pArg3->n00 / 4096 * pLocal14->n2DC + pLocal14->n2E0;
-                    nLocal3 += nLocal13 * pArg4->n00 / 1024 * pLocal14->n2DC + pLocal14->n2E0;
+                    nLocal1 += nLocal13 * pArg2->n00 / 1024 * pLocal14->costMult + pLocal14->costAdd;
+                    nLocal2 += nLocal13 * pArg3->n00 / 4096 * pLocal14->costMult + pLocal14->costAdd;
+                    nLocal3 += nLocal13 * pArg4->n00 / 1024 * pLocal14->costMult + pLocal14->costAdd;
                 }
                 else
                 {
-                    nLocal1 += nLocal13 * pLocal14->n2DC * pArg2->n00 / 1024 + pLocal14->n2E0;
-                    nLocal2 += nLocal13 * pLocal14->n2DC * pArg3->n00 / 4096 + pLocal14->n2E0;
-                    nLocal3 += nLocal13 * pLocal14->n2DC * pArg4->n00 / 1024 + pLocal14->n2E0;
+                    nLocal1 += nLocal13 * pLocal14->costMult * pArg2->n00 / 1024 + pLocal14->costAdd;
+                    nLocal2 += nLocal13 * pLocal14->costMult * pArg3->n00 / 4096 + pLocal14->costAdd;
+                    nLocal3 += nLocal13 * pLocal14->costMult * pArg4->n00 / 1024 + pLocal14->costAdd;
                 }
                 break;
             }
@@ -5622,18 +5242,18 @@ void sub_0000000140A4D110(void* pArg1, Object_140A4D110_3* pArg2, Object_140A4D1
                 int nLocal15 = (unsigned short)(tLocal5.a00[nLocal7].n00 & 0xFFFF);
                 int nLocal16 = nLocal15 >> pLocal6->nShiftedStuff;
                 int nLocal17 = nLocal15 & pLocal6->nStuff;
-                Object_140A4D110_8* pLocal18 = (Object_140A4D110_8*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal16);
-                if (nLocal17 * pArg2->n00 > 0xFFFF && pLocal18->n2DC)
+                D2SkillsTxt* pLocal18 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal16);
+                if (nLocal17 * pArg2->n00 > 0xFFFF && pLocal18->costMult)
                 {
-                    nLocal1 += nLocal17 * pArg2->n00 / 1024 * pLocal18->n2DC + pLocal18->n2E0;
-                    nLocal2 += nLocal17 * pArg3->n00 / 4096 * pLocal18->n2DC + pLocal18->n2E0;
-                    nLocal3 += nLocal17 * pArg4->n00 / 1024 * pLocal18->n2DC + pLocal18->n2E0;
+                    nLocal1 += nLocal17 * pArg2->n00 / 1024 * pLocal18->costMult + pLocal18->costAdd;
+                    nLocal2 += nLocal17 * pArg3->n00 / 4096 * pLocal18->costMult + pLocal18->costAdd;
+                    nLocal3 += nLocal17 * pArg4->n00 / 1024 * pLocal18->costMult + pLocal18->costAdd;
                 }
                 else
                 {
-                    nLocal1 += nLocal17 * pLocal18->n2DC * pArg2->n00 / 1024 + pLocal18->n2E0;
-                    nLocal2 += nLocal17 * pLocal18->n2DC * pArg3->n00 / 4096 + pLocal18->n2E0;
-                    nLocal3 += nLocal17 * pLocal18->n2DC * pArg4->n00 / 1024 + pLocal18->n2E0;
+                    nLocal1 += nLocal17 * pLocal18->costMult * pArg2->n00 / 1024 + pLocal18->costAdd;
+                    nLocal2 += nLocal17 * pLocal18->costMult * pArg3->n00 / 4096 + pLocal18->costAdd;
+                    nLocal3 += nLocal17 * pLocal18->costMult * pArg4->n00 / 1024 + pLocal18->costAdd;
                 }
                 break;
             }
@@ -5642,18 +5262,18 @@ void sub_0000000140A4D110(void* pArg1, Object_140A4D110_3* pArg2, Object_140A4D1
                 int nLocal19 = (unsigned short)(tLocal5.a00[nLocal7].n00 & 0xFFFF);
                 int nLocal20 = nLocal19 >> pLocal6->nShiftedStuff;
                 int nLocal21 = nLocal19 & pLocal6->nStuff;
-                Object_140A4D110_9* pLocal22 = (Object_140A4D110_9*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal20);
-                if (nLocal21 * pArg2->n00 > 0xFFFF && pLocal22->n2DC)
+                D2SkillsTxt* pLocal22 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal20);
+                if (nLocal21 * pArg2->n00 > 0xFFFF && pLocal22->costMult)
                 {
-                    nLocal1 += nLocal21 * pArg2->n00 / 1024 * pLocal22->n2DC + pLocal22->n2E0;
-                    nLocal2 += nLocal21 * pArg3->n00 / 4096 * pLocal22->n2DC + pLocal22->n2E0;
-                    nLocal3 += nLocal21 * pArg4->n00 / 1024 * pLocal22->n2DC + pLocal22->n2E0;
+                    nLocal1 += nLocal21 * pArg2->n00 / 1024 * pLocal22->costMult + pLocal22->costAdd;
+                    nLocal2 += nLocal21 * pArg3->n00 / 4096 * pLocal22->costMult + pLocal22->costAdd;
+                    nLocal3 += nLocal21 * pArg4->n00 / 1024 * pLocal22->costMult + pLocal22->costAdd;
                 }
                 else
                 {
-                    nLocal1 += nLocal21 * pLocal22->n2DC * pArg2->n00 / 1024 + pLocal22->n2E0;
-                    nLocal2 += nLocal21 * pLocal22->n2DC * pArg3->n00 / 4096 + pLocal22->n2E0;
-                    nLocal3 += nLocal21 * pLocal22->n2DC * pArg4->n00 / 1024 + pLocal22->n2E0;
+                    nLocal1 += nLocal21 * pLocal22->costMult * pArg2->n00 / 1024 + pLocal22->costAdd;
+                    nLocal2 += nLocal21 * pLocal22->costMult * pArg3->n00 / 4096 + pLocal22->costAdd;
+                    nLocal3 += nLocal21 * pLocal22->costMult * pArg4->n00 / 1024 + pLocal22->costAdd;
                 }
                 break;
             }
@@ -5664,31 +5284,31 @@ void sub_0000000140A4D110(void* pArg1, Object_140A4D110_3* pArg2, Object_140A4D1
                     Object_140A4D110_10 tLocal24;
                 sub_0000000140B1ACA0(nLocal9, 0, 0, (int*)(&pLocal23), (int*)(&tLocal24), (int*)(&tLocal25));
                 nLocal11 = (tLocal24.n00 + tLocal25.n00) / 2;
-                if (nLocal11 * pArg2->n00 > 0xFFFF && pLocal10->n0C)
+                if (nLocal11 * pArg2->n00 > 0xFFFF && pLocal10->multiply)
                 {
-                    nLocal1 += pArg2->n00 * nLocal11 / 1024 * pLocal10->n0C + pLocal10->n10;
-                    nLocal2 += pArg3->n00 * nLocal11 / 1024 * pLocal10->n0C + pLocal10->n10;
-                    nLocal3 += pArg4->n00 * nLocal11 / 1024 * pLocal10->n0C + pLocal10->n10;
+                    nLocal1 += pArg2->n00 * nLocal11 / 1024 * pLocal10->multiply + pLocal10->add;
+                    nLocal2 += pArg3->n00 * nLocal11 / 1024 * pLocal10->multiply + pLocal10->add;
+                    nLocal3 += pArg4->n00 * nLocal11 / 1024 * pLocal10->multiply + pLocal10->add;
                 }
                 else
                 {
-                    nLocal1 += pArg2->n00 * nLocal11 * pLocal10->n0C / 1024 + pLocal10->n10;
-                    nLocal2 += pArg3->n00 * nLocal11 * pLocal10->n0C / 1024 + pLocal10->n10;
-                    nLocal3 += pArg4->n00 * nLocal11 * pLocal10->n0C / 1024 + pLocal10->n10;
+                    nLocal1 += pArg2->n00 * nLocal11 * pLocal10->multiply / 1024 + pLocal10->add;
+                    nLocal2 += pArg3->n00 * nLocal11 * pLocal10->multiply / 1024 + pLocal10->add;
+                    nLocal3 += pArg4->n00 * nLocal11 * pLocal10->multiply / 1024 + pLocal10->add;
                 }
                 break;
             }
             default:
-                if (nLocal11 * pArg2->n00 > 0xFFFF && pLocal10->n0C)
+                if (nLocal11 * pArg2->n00 > 0xFFFF && pLocal10->multiply)
                 {
-                    nLocal1 += pArg2->n00 * nLocal11 / 1024 * pLocal10->n0C + pLocal10->n10;
-                    nLocal2 += pArg3->n00 * nLocal11 / 1024 * pLocal10->n0C + pLocal10->n10;
-                    nLocal3 += pArg4->n00 * nLocal11 / 1024 * pLocal10->n0C + pLocal10->n10;
+                    nLocal1 += pArg2->n00 * nLocal11 / 1024 * pLocal10->multiply + pLocal10->add;
+                    nLocal2 += pArg3->n00 * nLocal11 / 1024 * pLocal10->multiply + pLocal10->add;
+                    nLocal3 += pArg4->n00 * nLocal11 / 1024 * pLocal10->multiply + pLocal10->add;
                     break;
                 }
-                nLocal1 += pArg2->n00 * nLocal11 * pLocal10->n0C / 1024 + pLocal10->n10;
-                nLocal2 += pArg3->n00 * nLocal11 * pLocal10->n0C / 1024 + pLocal10->n10;
-                nLocal3 += pArg4->n00 * nLocal11 * pLocal10->n0C / 1024 + pLocal10->n10;
+                nLocal1 += pArg2->n00 * nLocal11 * pLocal10->multiply / 1024 + pLocal10->add;
+                nLocal2 += pArg3->n00 * nLocal11 * pLocal10->multiply / 1024 + pLocal10->add;
+                nLocal3 += pArg4->n00 * nLocal11 * pLocal10->multiply / 1024 + pLocal10->add;
             }
         }
     }
@@ -5716,9 +5336,9 @@ static void sub_0000000140A4DCE0(UNIT* pArg1, int* pArg2, int* pArg3, int* pArg4
             int nLocal7 = UnitGetClassEx(pLocal6, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0xC7F);
             unsigned char nLocal8 = UnitGetGameVersion((UNIT const*)pLocal6);
             D2ItemsTxt* pLocal9 = DataTables_GetItemsTxt(nLocal8, nLocal7);
-            nLocal1 += pLocal9->nE8 / 2;
-            nLocal2 += pLocal9->nE8 / 2;
-            nLocal3 += pLocal9->nE8 / 2;
+            nLocal1 += pLocal9->cost / 2;
+            nLocal2 += pLocal9->cost / 2;
+            nLocal3 += pLocal9->cost / 2;
         }
     }
     *pArg2 += nLocal1;
@@ -5736,8 +5356,8 @@ static int sub_0000000140A4DE60(UNIT* pArg1, int nArg2)
     D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nLocal4, nLocal3);
 #line 3215 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptItemStats);
-    int nLocal5 = ptItemStats->n88;
-    int nLocal6 = ptItemStats->n8C;
+    int nLocal5 = ptItemStats->ubercode;
+    int nLocal6 = ptItemStats->ultracode;
     int nLocal7 = 0;
     int nLocal8 = 0;
     int nLocal9 = 0;
@@ -5745,35 +5365,35 @@ static int sub_0000000140A4DE60(UNIT* pArg1, int nArg2)
     int nLocal11 = 0;
     int nLocal12 = 0;
     int nLocal13 = 0;
-    if (ptItemStats->n80 == 0x206E6972 || ptItemStats->n80 == 0x20756D61)
-        return ptItemStats->nDC;
-    int nLocal14 = (ptItemStats->nF0 + ptItemStats->nEC) / 2;
+    if (ptItemStats->code == 0x206E6972 || ptItemStats->code == 0x20756D61)
+        return ptItemStats->gambleCost;
+    int nLocal14 = (ptItemStats->maxstack + ptItemStats->minstack) / 2;
     if (nLocal14 < 1)
         nLocal14 = 1;
-    int nLocal15 = ptItemStats->nE8 * nLocal14;
-    nLocal13 = ptItemStats->n10D;
-    if (nLocal5 != 0 && ptItemStats->n88 != 0x20202030)
+    int nLocal15 = ptItemStats->cost * nLocal14;
+    nLocal13 = ptItemStats->level;
+    if (nLocal5 != 0 && ptItemStats->ubercode != 0x20202030)
     {
         D2ItemsTxt* pLocal16 = (D2ItemsTxt*)DataTablesGetItemStatsByCode(UnitGetGameVersion((UNIT const*)pArg1), (unsigned int)nLocal5, &nLocal7);
         if (pLocal16)
         {
-            int nLocal17 = pLocal16->n10D;
+            int nLocal17 = pLocal16->level;
             nLocal9 = (nArg2 - nLocal17) * 100 / 2 + 1;
             if (nLocal9 < 0)
                 nLocal9 = 0;
-            nLocal11 = pLocal16->nE8;
+            nLocal11 = pLocal16->cost;
         }
     }
-    if (nLocal6 != 0 && ptItemStats->n8C != 0x20202030)
+    if (nLocal6 != 0 && ptItemStats->ultracode != 0x20202030)
     {
         D2ItemsTxt* pLocal18 = (D2ItemsTxt*)DataTablesGetItemStatsByCode(UnitGetGameVersion((UNIT const*)pArg1), (unsigned int)nLocal6, &nLocal8);
         if (pLocal18)
         {
-            int nLocal19 = pLocal18->n10D;
+            int nLocal19 = pLocal18->level;
             nLocal10 = (nArg2 - nLocal19) * 100 / 4 + 1;
             if (nLocal10 < 0)
                 nLocal10 = 0;
-            nLocal12 = pLocal18->nE8;
+            nLocal12 = pLocal18->cost;
         }
     }
     int nLocal20 = 0x2710 - nLocal9 - nLocal10;
@@ -5834,7 +5454,7 @@ int sub_0000000140A4E250(void* pArg1, void* pArg2, int nArg3, void* pArg4, int n
             int nLocal13 = DATATBLS_GetItemIdFromItemCode(nLocal12, nLocal11);
             unsigned char nLocal14 = UnitGetGameVersion((UNIT const*)pArg2);
             pLocal2 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal14, nLocal13);
-            return pLocal2->nDC;
+            return pLocal2->gambleCost;
         }
     }
     unsigned char nLocal15 = 0;
@@ -5859,7 +5479,7 @@ int sub_0000000140A4E250(void* pArg1, void* pArg2, int nArg3, void* pArg4, int n
     int nLocal25 = 1;
     if (ITEMSDataGetFlags((UNIT*)pArg2) & 0x10000)
     {
-        nLocal20 = pLocal2->nE8 * ItemGetEarLevel((UNIT*)pArg2);
+        nLocal20 = pLocal2->cost * ItemGetEarLevel((UNIT*)pArg2);
         nLocal21 = nLocal20;
     }
     else
@@ -5868,8 +5488,8 @@ int sub_0000000140A4E250(void* pArg1, void* pArg2, int nArg3, void* pArg4, int n
         {
             int nLocal26 = (short)ItemGetFileIndex((UNIT*)pArg2);
             unsigned char nLocal27 = UnitGetGameVersion((UNIT const*)pArg2);
-            Object_140A4E250_3* pLocal28 = (Object_140A4E250_3*)DATATBLS_GetMonStatsTxtRecord(nLocal27, nLocal26);
-            nLocal20 = pLocal2->nE8 + (pLocal28 ? (short)pLocal28->aFC[nArg3] << 3 : 0);
+            D2MonStatsTxt* pLocal28 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(nLocal27, nLocal26);
+            nLocal20 = pLocal2->cost + (pLocal28 ? (short)((unsigned short*)pLocal28->Level)[nArg3] << 3 : 0);
             nLocal21 = nLocal20;
         }
         else
@@ -5881,29 +5501,29 @@ int sub_0000000140A4E250(void* pArg1, void* pArg2, int nArg3, void* pArg4, int n
                 Object_140A4E250_4* ptBookMods = (Object_140A4E250_4*)((void*(*)(unsigned char, int))sub_000000014095EE40)(nLocal30, nLocal29);
 #line 3395 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
                 BC_ASSERT(ptBookMods);
-                nLocal20 = ptBookMods->n14 * nLocal9 + pLocal2->nE8;
+                nLocal20 = ptBookMods->n14 * nLocal9 + pLocal2->cost;
                 nLocal21 = nLocal20;
             }
             else
             {
                 if (sub_0000000140A45FC0(pArg2))
                 {
-                    nLocal20 = pLocal2->nE8 * nLocal9 / 1024;
+                    nLocal20 = pLocal2->cost * nLocal9 / 1024;
                     nLocal21 = nLocal20;
-                    nLocal22 = pLocal2->nE8 * ITEMSGetMaxStack((UNIT*)pArg2) / 1024;
+                    nLocal22 = pLocal2->cost * ITEMSGetMaxStack((UNIT*)pArg2) / 1024;
                 }
                 else
                 {
                     if (ITEMS_CheckIfStackable((UNIT*)pArg2))
                     {
-                        nLocal20 = pLocal2->nE8;
+                        nLocal20 = pLocal2->cost;
                         nLocal21 = nLocal20;
                         nLocal22 = nLocal20;
                         nLocal25 = ITEMSGetMaxStack((UNIT*)pArg2) > 1 ? ITEMSGetMaxStack((UNIT*)pArg2) : 1;
                     }
                     else
                     {
-                        nLocal20 = pLocal2->nE8;
+                        nLocal20 = pLocal2->cost;
                         nLocal21 = nLocal20;
                         nLocal22 = nLocal20;
                     }
@@ -5914,12 +5534,12 @@ int sub_0000000140A4E250(void* pArg1, void* pArg2, int nArg3, void* pArg4, int n
     if (ITEMSIsA((UNIT*)pArg2, 50))
     {
         int nLocal32 = STATLIST_GetUnitBaseStat((UNIT*)pArg2, 31, 0);
-        unsigned int nLocal33 = pLocal2->nD8 - pLocal2->nD4 + 1;
-        if (nLocal33 > 0 && pLocal2->nD8)
+        unsigned int nLocal33 = pLocal2->maxac - pLocal2->minac + 1;
+        if (nLocal33 > 0 && pLocal2->maxac)
         {
-            nLocal20 = pLocal2->nE8 * nLocal32 / pLocal2->nD8;
-            nLocal21 = pLocal2->nE8 * nLocal32 / pLocal2->nD8;
-            nLocal22 = pLocal2->nE8 * nLocal32 / pLocal2->nD8;
+            nLocal20 = pLocal2->cost * nLocal32 / pLocal2->maxac;
+            nLocal21 = pLocal2->cost * nLocal32 / pLocal2->maxac;
+            nLocal22 = pLocal2->cost * nLocal32 / pLocal2->maxac;
         }
     }
     int nLocal34 = ITEMSDataTestFlagsDebug((UNIT*)pArg2, 16, 0xD6B, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp");
@@ -6050,20 +5670,20 @@ L_A4EC2F:;
             }
             int nLocal52 = ItemGetFileIndex((UNIT*)pArg2);
             unsigned char nLocal53 = UnitGetGameVersion((UNIT const*)pArg2);
-            Object_140A4E250_6* pLocal54 = (Object_140A4E250_6*)sub_000000014040F100(nLocal53, nLocal52);
+            D2UniqueItemsTxt* pLocal54 = (D2UniqueItemsTxt*)sub_000000014040F100(nLocal53, nLocal52);
             if (pLocal54)
             {
-                if (nLocal20 > 0xFFFF && pLocal54->n80)
+                if (nLocal20 > 0xFFFF && pLocal54->costMult)
                 {
-                    nLocal37 += nLocal20 / 1024 * pLocal54->n80 + pLocal54->n84;
-                    nLocal38 += nLocal21 / 1024 * pLocal54->n80 + pLocal54->n84;
-                    nLocal39 += nLocal22 / 1024 * pLocal54->n80 + pLocal54->n84;
+                    nLocal37 += nLocal20 / 1024 * pLocal54->costMult + pLocal54->costAdd;
+                    nLocal38 += nLocal21 / 1024 * pLocal54->costMult + pLocal54->costAdd;
+                    nLocal39 += nLocal22 / 1024 * pLocal54->costMult + pLocal54->costAdd;
                 }
                 else
                 {
-                    nLocal37 += nLocal20 * pLocal54->n80 / 1024 + pLocal54->n84;
-                    nLocal38 += nLocal21 * pLocal54->n80 / 1024 + pLocal54->n84;
-                    nLocal39 += nLocal22 * pLocal54->n80 / 1024 + pLocal54->n84;
+                    nLocal37 += nLocal20 * pLocal54->costMult / 1024 + pLocal54->costAdd;
+                    nLocal38 += nLocal21 * pLocal54->costMult / 1024 + pLocal54->costAdd;
+                    nLocal39 += nLocal22 * pLocal54->costMult / 1024 + pLocal54->costAdd;
                 }
             }
             else
@@ -6076,20 +5696,20 @@ L_A4EC2F:;
         {
             int nLocal55 = ItemGetFileIndex((UNIT*)pArg2);
             unsigned char nLocal56 = UnitGetGameVersion((UNIT const*)pArg2);
-            Object_140A4E250_7* pLocal57 = (Object_140A4E250_7*)sub_000000014040F000(nLocal56, nLocal55);
+            D2SetItemsTxt* pLocal57 = (D2SetItemsTxt*)sub_000000014040F000(nLocal56, nLocal55);
             if (pLocal57)
             {
-                if (nLocal20 > 0xFFFF && pLocal57->n3C)
+                if (nLocal20 > 0xFFFF && pLocal57->costMult)
                 {
-                    nLocal37 += nLocal20 / 1024 * pLocal57->n3C + pLocal57->n40;
-                    nLocal38 += nLocal21 / 1024 * pLocal57->n3C + pLocal57->n40;
-                    nLocal39 += nLocal22 / 1024 * pLocal57->n3C + pLocal57->n40;
+                    nLocal37 += nLocal20 / 1024 * pLocal57->costMult + pLocal57->costAdd;
+                    nLocal38 += nLocal21 / 1024 * pLocal57->costMult + pLocal57->costAdd;
+                    nLocal39 += nLocal22 / 1024 * pLocal57->costMult + pLocal57->costAdd;
                 }
                 else
                 {
-                    nLocal37 += nLocal20 * pLocal57->n3C / 1024 + pLocal57->n40;
-                    nLocal38 += nLocal21 * pLocal57->n3C / 1024 + pLocal57->n40;
-                    nLocal39 += nLocal22 * pLocal57->n3C / 1024 + pLocal57->n40;
+                    nLocal37 += nLocal20 * pLocal57->costMult / 1024 + pLocal57->costAdd;
+                    nLocal38 += nLocal21 * pLocal57->costMult / 1024 + pLocal57->costAdd;
+                    nLocal39 += nLocal22 * pLocal57->costMult / 1024 + pLocal57->costAdd;
                 }
             }
             break;
@@ -6319,7 +5939,7 @@ int sub_0000000140A50050(UNIT* pArg1, void* pArg2)
         D2ItemsTxt* pLocal6 = DataTables_GetItemsTxt(nLocal5, nLocal4);
         if (!pLocal6)
             continue;
-        int nLocal7 = pLocal6->nGemOffset;
+        int nLocal7 = pLocal6->type;
         int nLocal8;
         int nLocal9 = *(int*)sub_0000000140A5FBB0(&nLocal8, &nLocal7);
         int nLocal10 = nLocal9;
@@ -6375,17 +5995,17 @@ static int sub_0000000140A50330(UNIT* pArg1, UNIT* pArg2, bool* pArg3, int nArg4
         D2ItemsTxt* gemItemStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 5175 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
         BC_ASSERT(gemItemStats);
-        int nLocal3 = gemItemStats->nF8;
+        int nLocal3 = gemItemStats->gemoffset;
         unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
         Object_140A50330* pLocal5 = (Object_140A50330*)sub_000000014095ED90(nLocal4, nLocal3);
         int nLocal6 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x143A);
         unsigned char nLocal7 = UnitGetGameVersion((UNIT const*)pArg1);
         D2ItemsTxt* pLocal8 = DataTables_GetItemsTxt(nLocal7, nLocal6);
-        *pArg3 = ((bool(*)(int, int))sub_0000000140A501F0)(pLocal8->n151, pLocal5->n2F);
+        *pArg3 = ((bool(*)(int, int))sub_0000000140A501F0)(pLocal8->Transform, pLocal5->n2F);
         if (nArg4 != 0)
-            return ((int(*)(int, int))sub_0000000143EAA5B0)(pLocal8->n152, pLocal5->n2F);
+            return ((int(*)(int, int))sub_0000000143EAA5B0)(pLocal8->InvTrans, pLocal5->n2F);
         else
-            return ((int(*)(int, int))sub_0000000143EAA5B0)(pLocal8->n151, pLocal5->n2F);
+            return ((int(*)(int, int))sub_0000000143EAA5B0)(pLocal8->Transform, pLocal5->n2F);
     }
     return 0;
 }
@@ -6427,10 +6047,10 @@ static int sub_0000000140A505E0(void* pArg1)
 {
     int nLocal1 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x1554);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_140A505E0* ptItemStats = (Object_140A505E0*)DataTables_GetItemsTxt(nLocal2, nLocal1);
+    D2ItemsTxt* ptItemStats = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 5461 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT(ptItemStats);
-    return ptItemStats->n153;
+    return ptItemStats->compactsave;
 }
 
 // 0x0000000140A50670
@@ -6674,13 +6294,13 @@ static int sub_0000000140A50D80(void* pArg1, void* pArg2, int nArg3, unsigned in
         {
             return -1;
         }
-        if (pLocal7->n13A && pLocal7->bQuestDifficulty)
+        if (pLocal7->quest && pLocal7->questdiffcheck)
         {
-            Object_140A50D80_2* ptStatsDesc = (Object_140A50D80_2*)((void*)DataTablesGetItemStatCost(nLocal6, 356));
+            D2ItemStatCostTxt* ptStatsDesc = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(nLocal6, 356));
 #line 6392 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
             BC_ASSERT(ptStatsDesc);
-            int nLocal10 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)ptStatsDesc->a15[0]) - ptStatsDesc->a18[0];
-            nLocal10 <<= ptStatsDesc->n14;
+            int nLocal10 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)((unsigned char*)&ptStatsDesc->saveBits)[0]) - ((int*)&ptStatsDesc->saveAdd)[0];
+            nLocal10 <<= ptStatsDesc->valshift;
             void* pLocal11 = ((void*(*)(UNIT*, int, int))StatsGetListWithStateOrFlag)((UNIT*)pArg1, 0, 64);
             if (!pLocal11)
             {
@@ -6719,11 +6339,11 @@ static void ITEMS_SetDefenseOrDamage(UNIT* pArg1, int nArg2)
     {
     case 16:
     case 31:
-        if (ITEMSIsA(pArg1, 50) && pLocal4->nD8 != 0)
+        if (ITEMSIsA(pArg1, 50) && pLocal4->maxac != 0)
         {
             int nLocal5 = STATLIST_GetUnitBaseStat(pArg1, 31, 0);
-            if (nLocal5 <= pLocal4->nD8)
-                nLocal5 = pLocal4->nD8 + 1;
+            if (nLocal5 <= pLocal4->maxac)
+                nLocal5 = pLocal4->maxac + 1;
             STATLIST_SetUnitStat(pArg1, 31, nLocal5, 0);
         }
         break;
@@ -6732,14 +6352,14 @@ static void ITEMS_SetDefenseOrDamage(UNIT* pArg1, int nArg2)
         if (ITEMSIsA(pArg1, 45))
         {
             int nLocal6 = STATLIST_GetUnitBaseStat(pArg1, 22, 0);
-            if (pLocal4->nMaxDamage && nLocal6 < pLocal4->nMaxDamage)
-                STATLIST_SetUnitStat(pArg1, 22, pLocal4->nMaxDamage, 0);
+            if (pLocal4->maxdam && nLocal6 < pLocal4->maxdam)
+                STATLIST_SetUnitStat(pArg1, 22, pLocal4->maxdam, 0);
             nLocal6 = STATLIST_GetUnitBaseStat(pArg1, 24, 0);
-            if (pLocal4->n114 && nLocal6 < pLocal4->n114)
-                STATLIST_SetUnitStat(pArg1, 24, pLocal4->n114, 0);
+            if (pLocal4->n2handmaxdam && nLocal6 < pLocal4->n2handmaxdam)
+                STATLIST_SetUnitStat(pArg1, 24, pLocal4->n2handmaxdam, 0);
             nLocal6 = STATLIST_GetUnitBaseStat(pArg1, 160, 0);
-            if (ITEMS_CheckIfThrowable(pArg1) && pLocal4->n112 && nLocal6 < pLocal4->n112)
-                STATLIST_SetUnitStat(pArg1, 160, pLocal4->n112, 0);
+            if (ITEMS_CheckIfThrowable(pArg1) && pLocal4->maxmisdam && nLocal6 < pLocal4->maxmisdam)
+                STATLIST_SetUnitStat(pArg1, 160, pLocal4->maxmisdam, 0);
         }
         break;
     case 18:
@@ -6747,14 +6367,14 @@ static void ITEMS_SetDefenseOrDamage(UNIT* pArg1, int nArg2)
         if (ITEMSIsA(pArg1, 45))
         {
             int nLocal7 = STATLIST_GetUnitBaseStat(pArg1, 21, 0);
-            if (pLocal4->nMinDamage && nLocal7 < pLocal4->nMinDamage)
-                STATLIST_SetUnitStat(pArg1, 21, pLocal4->nMinDamage, 0);
+            if (pLocal4->mindam && nLocal7 < pLocal4->mindam)
+                STATLIST_SetUnitStat(pArg1, 21, pLocal4->mindam, 0);
             nLocal7 = STATLIST_GetUnitBaseStat(pArg1, 23, 0);
-            if (pLocal4->n113 && nLocal7 < pLocal4->n113)
-                STATLIST_SetUnitStat(pArg1, 23, pLocal4->n113, 0);
+            if (pLocal4->n2handmindam && nLocal7 < pLocal4->n2handmindam)
+                STATLIST_SetUnitStat(pArg1, 23, pLocal4->n2handmindam, 0);
             nLocal7 = STATLIST_GetUnitBaseStat(pArg1, 159, 0);
-            if (ITEMS_CheckIfThrowable(pArg1) && pLocal4->n111 && nLocal7 < pLocal4->n111)
-                STATLIST_SetUnitStat(pArg1, 159, pLocal4->n111, 0);
+            if (ITEMS_CheckIfThrowable(pArg1) && pLocal4->minmisdam && nLocal7 < pLocal4->minmisdam)
+                STATLIST_SetUnitStat(pArg1, 159, pLocal4->minmisdam, 0);
         }
     }
 }
@@ -7107,7 +6727,7 @@ static int ITEMS_DecodeItemBitstreamComplete(void* pArg1, void* pArg2, int nArg3
             if (nArg6 <= 92)
             {
                 int nLocal17 = ITEMS_ReadBits(pArg2, (void*)12);
-                Object_140A51AA0_3* pLocal18 = (Object_140A51AA0_3*)sub_00000001408B8550(nLocal5, nLocal17);
+                D2SetsTxt* pLocal18 = (D2SetsTxt*)sub_00000001408B8550(nLocal5, nLocal17);
                 if (!pLocal18)
                 {
                     nLocal1 = 1;
@@ -7117,7 +6737,7 @@ static int ITEMS_DecodeItemBitstreamComplete(void* pArg1, void* pArg2, int nArg3
                 int nLocal20 = 0;
                 for (; nLocal20 < pLocal18->n0C; ++nLocal20)
                 {
-                    if (((Object_140A51AA0_4*)pLocal18->a130[nLocal20])->n28 == nLocal4)
+                    if (((Object_140A51AA0_4*)((long long*)&pLocal18->n130)[nLocal20])->n28 == nLocal4)
                     {
                         nLocal19 = nLocal20;
                         break;
@@ -7128,12 +6748,12 @@ static int ITEMS_DecodeItemBitstreamComplete(void* pArg1, void* pArg2, int nArg3
                     nLocal1 = 1;
                     break;
                 }
-                ITEMS_SetItemRow((UNIT*)pArg1, ((Object_140A51AA0_4*)pLocal18->a130[nLocal20])->n00);
+                ITEMS_SetItemRow((UNIT*)pArg1, ((Object_140A51AA0_4*)((long long*)&pLocal18->n130)[nLocal20])->n00);
             }
             else
             {
                 int nLocal21 = ITEMS_ReadBits(pArg2, (void*)12);
-                Object_140A51AA0_5* pLocal22 = (Object_140A51AA0_5*)sub_000000014040F000(nLocal5, nLocal21);
+                D2SetItemsTxt* pLocal22 = (D2SetItemsTxt*)sub_000000014040F000(nLocal5, nLocal21);
                 if (!pLocal22)
                 {
                     nLocal1 = 1;
@@ -7192,28 +6812,28 @@ static int ITEMS_DecodeItemBitstreamComplete(void* pArg1, void* pArg2, int nArg3
     }
 #line 6974 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
     BC_ASSERT_TEXT(nLocal30 >= 0 && nLocal30 < 2, "nSaveIdx >= 0 && nSaveIdx < NUM_ITEM_VERSION");
-    Object_140A51AA0_8* pLocal31;
+    D2ItemStatCostTxt* pLocal31;
     if (ITEMSIsA((UNIT*)pArg1, 50))
     {
-        pLocal31 = (Object_140A51AA0_8*)DataTablesGetItemStatCost(nLocal5, 31);
-        STATLIST_SetUnitStat((UNIT*)pArg1, 31, ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30]) - pLocal31->a18[nLocal30], 0);
+        pLocal31 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(nLocal5, 31);
+        STATLIST_SetUnitStat((UNIT*)pArg1, 31, ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30]) - ((int*)&pLocal31->saveAdd)[nLocal30], 0);
         D2ItemsTxt* ptItemStats = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal5, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x1B46));
 #line 6983 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
         BC_ASSERT(ptItemStats);
         STATLIST_SetUnitStat((UNIT*)pArg1, 20, ((Object_140A51AA0_9*)ptItemStats)->n120, 0);
-        STATLIST_SetUnitStat((UNIT*)pArg1, 67, -ptItemStats->nE0, 0);
-        pLocal31 = (Object_140A51AA0_8*)DataTablesGetItemStatCost(nLocal5, 73);
-        int nLocal33 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30]) - pLocal31->a18[nLocal30];
+        STATLIST_SetUnitStat((UNIT*)pArg1, 67, -ptItemStats->speed, 0);
+        pLocal31 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(nLocal5, 73);
+        int nLocal33 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30]) - ((int*)&pLocal31->saveAdd)[nLocal30];
         STATLIST_SetUnitStat((UNIT*)pArg1, 73, nLocal33, 0);
         if (nLocal33)
         {
-            pLocal31 = (Object_140A51AA0_8*)DataTablesGetItemStatCost(nLocal5, 72);
-            void* pLocal34 = (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30];
+            pLocal31 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(nLocal5, 72);
+            void* pLocal34 = (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30];
             if (nArg6 <= 95)
             {
                 pLocal34 = (void*)8;
             }
-            sub_00000001409127B0((UNIT*)pArg1, 72, ITEMS_ReadBits(pArg2, pLocal34) - pLocal31->a18[nLocal30], 0);
+            sub_00000001409127B0((UNIT*)pArg1, 72, ITEMS_ReadBits(pArg2, pLocal34) - ((int*)&pLocal31->saveAdd)[nLocal30], 0);
         }
     }
     else
@@ -7223,47 +6843,47 @@ static int ITEMS_DecodeItemBitstreamComplete(void* pArg1, void* pArg2, int nArg3
             D2ItemsTxt* ptItemStats = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal5, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x1B5C));
 #line 7005 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
             BC_ASSERT(ptItemStats);
-            STATLIST_SetUnitStat((UNIT*)pArg1, 68, -ptItemStats->nE0, 0);
+            STATLIST_SetUnitStat((UNIT*)pArg1, 68, -ptItemStats->speed, 0);
             if (ItemGetQuality((UNIT*)pArg1) == 1)
             {
-                if (ptItemStats->nMaxDamage)
+                if (ptItemStats->maxdam)
                 {
-                    int nLocal36 = ptItemStats->nMaxDamage * 3 / 4 < 2 ? 2 : ptItemStats->nMaxDamage * 3 / 4;
+                    int nLocal36 = ptItemStats->maxdam * 3 / 4 < 2 ? 2 : ptItemStats->maxdam * 3 / 4;
                     STATLIST_SetUnitStat((UNIT*)pArg1, 22, nLocal36, 0);
                 }
-                if (ptItemStats->nMinDamage)
+                if (ptItemStats->mindam)
                 {
-                    int nLocal37 = ptItemStats->nMinDamage * 3 / 4 < 1 ? 1 : ptItemStats->nMinDamage * 3 / 4;
+                    int nLocal37 = ptItemStats->mindam * 3 / 4 < 1 ? 1 : ptItemStats->mindam * 3 / 4;
                     STATLIST_SetUnitStat((UNIT*)pArg1, 21, nLocal37, 0);
                 }
-                if (ptItemStats->n114)
+                if (ptItemStats->n2handmaxdam)
                 {
-                    int nLocal38 = ptItemStats->n114 * 3 / 4 < 2 ? 2 : ptItemStats->n114 * 3 / 4;
+                    int nLocal38 = ptItemStats->n2handmaxdam * 3 / 4 < 2 ? 2 : ptItemStats->n2handmaxdam * 3 / 4;
                     STATLIST_SetUnitStat((UNIT*)pArg1, 24, nLocal38, 0);
                 }
-                if (ptItemStats->n113)
+                if (ptItemStats->n2handmindam)
                 {
-                    int nLocal39 = ptItemStats->n113 * 3 / 4 < 1 ? 1 : ptItemStats->n113 * 3 / 4;
+                    int nLocal39 = ptItemStats->n2handmindam * 3 / 4 < 1 ? 1 : ptItemStats->n2handmindam * 3 / 4;
                     STATLIST_SetUnitStat((UNIT*)pArg1, 23, nLocal39, 0);
                 }
-                if (ptItemStats->n112)
+                if (ptItemStats->maxmisdam)
                 {
-                    int nLocal40 = ptItemStats->n111 * 3 / 4 < 1 ? 1 : ptItemStats->n111 * 3 / 4;
+                    int nLocal40 = ptItemStats->minmisdam * 3 / 4 < 1 ? 1 : ptItemStats->minmisdam * 3 / 4;
                     STATLIST_SetUnitStat((UNIT*)pArg1, 159, nLocal40, 0);
-                    nLocal40 = ptItemStats->n112 * 3 / 4 < 2 ? 2 : ptItemStats->n112 * 3 / 4;
+                    nLocal40 = ptItemStats->maxmisdam * 3 / 4 < 2 ? 2 : ptItemStats->maxmisdam * 3 / 4;
                     STATLIST_SetUnitStat((UNIT*)pArg1, 160, nLocal40, 0);
                 }
             }
             else
             {
-                STATLIST_SetUnitStat((UNIT*)pArg1, 22, ptItemStats->nMaxDamage, 0);
-                STATLIST_SetUnitStat((UNIT*)pArg1, 21, ptItemStats->nMinDamage, 0);
-                STATLIST_SetUnitStat((UNIT*)pArg1, 24, ptItemStats->n114, 0);
-                STATLIST_SetUnitStat((UNIT*)pArg1, 23, ptItemStats->n113, 0);
-                if (ptItemStats->n112)
+                STATLIST_SetUnitStat((UNIT*)pArg1, 22, ptItemStats->maxdam, 0);
+                STATLIST_SetUnitStat((UNIT*)pArg1, 21, ptItemStats->mindam, 0);
+                STATLIST_SetUnitStat((UNIT*)pArg1, 24, ptItemStats->n2handmaxdam, 0);
+                STATLIST_SetUnitStat((UNIT*)pArg1, 23, ptItemStats->n2handmindam, 0);
+                if (ptItemStats->maxmisdam)
                 {
-                    STATLIST_SetUnitStat((UNIT*)pArg1, 159, ptItemStats->n111, 0);
-                    STATLIST_SetUnitStat((UNIT*)pArg1, 160, ptItemStats->n112, 0);
+                    STATLIST_SetUnitStat((UNIT*)pArg1, 159, ptItemStats->minmisdam, 0);
+                    STATLIST_SetUnitStat((UNIT*)pArg1, 160, ptItemStats->maxmisdam, 0);
                 }
             }
             if (ITEMS_IsEthereal(pArg1))
@@ -7275,18 +6895,18 @@ static int ITEMS_DecodeItemBitstreamComplete(void* pArg1, void* pArg2, int nArg3
                 STATLIST_SetUnitStat((UNIT*)pArg1, 159, STATLIST_GetUnitBaseStat((UNIT*)pArg1, 159, 0) * 3 / 2, 0);
                 STATLIST_SetUnitStat((UNIT*)pArg1, 160, STATLIST_GetUnitBaseStat((UNIT*)pArg1, 160, 0) * 3 / 2, 0);
             }
-            pLocal31 = (Object_140A51AA0_8*)DataTablesGetItemStatCost(nLocal5, 73);
-            int nLocal41 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30]) - pLocal31->a18[nLocal30];
+            pLocal31 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(nLocal5, 73);
+            int nLocal41 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30]) - ((int*)&pLocal31->saveAdd)[nLocal30];
             STATLIST_SetUnitStat((UNIT*)pArg1, 73, nLocal41, 0);
             if (nLocal41)
             {
-                pLocal31 = (Object_140A51AA0_8*)DataTablesGetItemStatCost(nLocal5, 72);
-                void* pLocal42 = (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30];
+                pLocal31 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(nLocal5, 72);
+                void* pLocal42 = (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30];
                 if (nArg6 <= 95)
                 {
                     pLocal42 = (void*)8;
                 }
-                sub_00000001409127B0((UNIT*)pArg1, 72, ITEMS_ReadBits(pArg2, pLocal42) - pLocal31->a18[nLocal30], 0);
+                sub_00000001409127B0((UNIT*)pArg1, 72, ITEMS_ReadBits(pArg2, pLocal42) - ((int*)&pLocal31->saveAdd)[nLocal30], 0);
             }
         }
         else
@@ -7315,7 +6935,7 @@ static int ITEMS_DecodeItemBitstreamComplete(void* pArg1, void* pArg2, int nArg3
             int nLocal43 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x1BBE);
             unsigned char nLocal44 = UnitGetGameVersion((UNIT const*)pArg1);
             D2ItemsTxt* pLocal45 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal44, nLocal43);
-            if (sub_0000000140A51A20(pLocal45->n80))
+            if (sub_0000000140A51A20(pLocal45->code))
             {
                 STATLIST_SetUnitStat((UNIT*)pArg1, 70, ITEMS_ReadBits(pArg2, (void*)9), 0);
             }
@@ -7331,18 +6951,18 @@ static int ITEMS_DecodeItemBitstreamComplete(void* pArg1, void* pArg2, int nArg3
     }
     if (ITEMSDataGetFlags((UNIT*)pArg1) & 0x800)
     {
-        pLocal31 = (Object_140A51AA0_8*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 194);
+        pLocal31 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 194);
         int nLocal47;
         unsigned char nLocal48;
-        if ((nArg3 && !sub_00000001409F4340(pArg1)) || (nLocal47 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x1BD5), nLocal48 = UnitGetGameVersion((UNIT const*)pArg1), ((Object_140A51AA0_12*)DataTables_GetItemsTxt(nLocal48, nLocal47))->n10E))
+        if ((nArg3 && !sub_00000001409F4340(pArg1)) || (nLocal47 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x1BD5), nLocal48 = UnitGetGameVersion((UNIT const*)pArg1), ((D2ItemsTxt*)DataTables_GetItemsTxt(nLocal48, nLocal47))->ShowLevel))
         {
-            ITEMS_SetSockets((UNIT*)pArg1, ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30]));
+            ITEMS_SetSockets((UNIT*)pArg1, ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30]));
         }
         else
         {
             int nLocal49 = ItemGetItemLevel((UNIT*)pArg1);
             ItemSetItemLevel((UNIT*)pArg1, 99);
-            ITEMS_SetSockets((UNIT*)pArg1, ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30]));
+            ITEMS_SetSockets((UNIT*)pArg1, ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30]));
             ItemSetItemLevel((UNIT*)pArg1, nLocal49);
         }
     }
@@ -7419,20 +7039,20 @@ static int ITEMS_DecodeItemBitstreamComplete(void* pArg1, void* pArg2, int nArg3
                     break;
                 }
                 int nLocal58 = nLocal57;
-                pLocal31 = (Object_140A51AA0_8*)DataTablesGetItemStatCost(nLocal5, nLocal58);
+                pLocal31 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(nLocal5, nLocal58);
                 if (!pLocal31)
                 {
                     break;
                 }
-                unsigned char nLocal59 = pLocal31->n14;
-                int nLocal60 = pLocal31->a18[nLocal30];
+                unsigned char nLocal59 = pLocal31->valshift;
+                int nLocal60 = ((int*)&pLocal31->saveAdd)[nLocal30];
                 switch (nLocal58)
                 {
                 case 0:
                     int nLocal61;
                 case 2:
                 {
-                    nLocal61 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30]) - pLocal31->a18[nLocal30];
+                    nLocal61 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30]) - ((int*)&pLocal31->saveAdd)[nLocal30];
                     StatListSetStat(nLocal5, pLocal53, nLocal58, nLocal61, 0);
                     if (nArg6 <= 92 && nLocal61 <= 0)
                     {
@@ -7442,13 +7062,13 @@ static int ITEMS_DecodeItemBitstreamComplete(void* pArg1, void* pArg2, int nArg3
                 }
                 case 3:
                 {
-                    nLocal61 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30]) - pLocal31->a18[nLocal30];
+                    nLocal61 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30]) - ((int*)&pLocal31->saveAdd)[nLocal30];
                     StatListSetStat(nLocal5, pLocal53, nLocal58, nLocal61, 0);
                     if (nArg6 <= 85)
                     {
                         nLocal58 = 7;
-                        pLocal31 = (Object_140A51AA0_8*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal58);
-                        nLocal61 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30]) - pLocal31->a18[nLocal30];
+                        pLocal31 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal58);
+                        nLocal61 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30]) - ((int*)&pLocal31->saveAdd)[nLocal30];
                         nLocal61 <<= 8;
                         StatListSetStat(nLocal5, pLocal53, nLocal58, nLocal61, 0);
                     }
@@ -7460,14 +7080,14 @@ static int ITEMS_DecodeItemBitstreamComplete(void* pArg1, void* pArg2, int nArg3
                 }
                 case 1:
                 {
-                    nLocal61 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30]) - pLocal31->a18[nLocal30];
+                    nLocal61 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30]) - ((int*)&pLocal31->saveAdd)[nLocal30];
                     StatListSetStat(nLocal5, pLocal53, nLocal58, nLocal61, 0);
                     if (nArg6 <= 85)
                     {
                         nLocal58 = 9;
-                        pLocal31 = (Object_140A51AA0_8*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal58);
+                        pLocal31 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal58);
                         nLocal61 <<= 8;
-                        nLocal61 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30]) - pLocal31->a18[nLocal30];
+                        nLocal61 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30]) - ((int*)&pLocal31->saveAdd)[nLocal30];
                         StatListSetStat(nLocal5, pLocal53, nLocal58, nLocal61, 0);
                     }
                     if (nArg6 <= 92 && nLocal61 <= 0)
@@ -7479,102 +7099,102 @@ static int ITEMS_DecodeItemBitstreamComplete(void* pArg1, void* pArg2, int nArg3
                 case 17:
                 {
                     ITEMS_SetDefenseOrDamage((UNIT*)pArg1, nLocal58);
-                    nLocal61 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30]) - pLocal31->a18[nLocal30];
+                    nLocal61 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30]) - ((int*)&pLocal31->saveAdd)[nLocal30];
                     StatListSetStat(nLocal5, pLocal53, nLocal58, nLocal61, 0);
                     nLocal58 = 18;
                     ITEMS_SetDefenseOrDamage((UNIT*)pArg1, nLocal58);
-                    pLocal31 = (Object_140A51AA0_8*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal58);
-                    nLocal61 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30]) - pLocal31->a18[nLocal30];
+                    pLocal31 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal58);
+                    nLocal61 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30]) - ((int*)&pLocal31->saveAdd)[nLocal30];
                     StatListSetStat(nLocal5, pLocal53, nLocal58, nLocal61, 0);
                     break;
                 }
                     void* pLocal62;
                 case 48:
                 {
-                    pLocal62 = (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30];
+                    pLocal62 = (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30];
                     if (nArg6 <= 81)
                     {
                         pLocal62 = (void*)6;
                     }
-                    nLocal61 = ITEMS_ReadBits(pArg2, pLocal62) - pLocal31->a18[nLocal30];
+                    nLocal61 = ITEMS_ReadBits(pArg2, pLocal62) - ((int*)&pLocal31->saveAdd)[nLocal30];
                     StatListSetStat(nLocal5, pLocal53, nLocal58, nLocal61, 0);
                     nLocal58 = 49;
-                    pLocal31 = (Object_140A51AA0_8*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal58);
-                    pLocal62 = (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30];
+                    pLocal31 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal58);
+                    pLocal62 = (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30];
                     if (nArg6 <= 81)
                     {
                         pLocal62 = (void*)7;
                     }
-                    nLocal61 = ITEMS_ReadBits(pArg2, pLocal62) - pLocal31->a18[nLocal30];
+                    nLocal61 = ITEMS_ReadBits(pArg2, pLocal62) - ((int*)&pLocal31->saveAdd)[nLocal30];
                     StatListSetStat(nLocal5, pLocal53, nLocal58, nLocal61, 0);
                     break;
                 }
                 case 50:
                 {
-                    pLocal62 = (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30];
-                    nLocal61 = ITEMS_ReadBits(pArg2, pLocal62) - pLocal31->a18[nLocal30];
+                    pLocal62 = (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30];
+                    nLocal61 = ITEMS_ReadBits(pArg2, pLocal62) - ((int*)&pLocal31->saveAdd)[nLocal30];
                     StatListSetStat(nLocal5, pLocal53, nLocal58, nLocal61, 0);
                     nLocal58 = 51;
-                    pLocal31 = (Object_140A51AA0_8*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal58);
-                    pLocal62 = (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30];
+                    pLocal31 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal58);
+                    pLocal62 = (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30];
                     if (nArg6 <= 81)
                     {
                         pLocal62 = (void*)7;
                     }
-                    nLocal61 = ITEMS_ReadBits(pArg2, pLocal62) - pLocal31->a18[nLocal30];
+                    nLocal61 = ITEMS_ReadBits(pArg2, pLocal62) - ((int*)&pLocal31->saveAdd)[nLocal30];
                     StatListSetStat(nLocal5, pLocal53, nLocal58, nLocal61, 0);
                     break;
                 }
                 case 52:
                 {
-                    nLocal61 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30]) - pLocal31->a18[nLocal30];
+                    nLocal61 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30]) - ((int*)&pLocal31->saveAdd)[nLocal30];
                     StatListSetStat(nLocal5, pLocal53, nLocal58, nLocal61, 0);
                     nLocal58 = 53;
-                    pLocal31 = (Object_140A51AA0_8*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal58);
-                    nLocal61 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30]) - pLocal31->a18[nLocal30];
+                    pLocal31 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal58);
+                    nLocal61 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30]) - ((int*)&pLocal31->saveAdd)[nLocal30];
                     StatListSetStat(nLocal5, pLocal53, nLocal58, nLocal61, 0);
                     break;
                 }
                 case 54:
                 {
-                    nLocal61 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30]) - pLocal31->a18[nLocal30];
+                    nLocal61 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30]) - ((int*)&pLocal31->saveAdd)[nLocal30];
                     StatListSetStat(nLocal5, pLocal53, nLocal58, nLocal61, 0);
                     nLocal58 = 55;
-                    pLocal31 = (Object_140A51AA0_8*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal58);
-                    pLocal62 = (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30];
+                    pLocal31 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal58);
+                    pLocal62 = (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30];
                     if (nArg6 <= 81)
                     {
                         pLocal62 = (void*)7;
                     }
-                    nLocal61 = ITEMS_ReadBits(pArg2, pLocal62) - pLocal31->a18[nLocal30];
+                    nLocal61 = ITEMS_ReadBits(pArg2, pLocal62) - ((int*)&pLocal31->saveAdd)[nLocal30];
                     StatListSetStat(nLocal5, pLocal53, nLocal58, nLocal61, 0);
                     nLocal58 = 56;
-                    pLocal31 = (Object_140A51AA0_8*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal58);
-                    nLocal61 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30]) - pLocal31->a18[nLocal30];
+                    pLocal31 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal58);
+                    nLocal61 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30]) - ((int*)&pLocal31->saveAdd)[nLocal30];
                     StatListSetStat(nLocal5, pLocal53, nLocal58, nLocal61, 0);
                     break;
                 }
                 case 57:
                 {
-                    pLocal62 = (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30];
+                    pLocal62 = (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30];
                     if (nArg6 <= 81)
                     {
                         pLocal62 = (void*)7;
                     }
-                    nLocal61 = ITEMS_ReadBits(pArg2, pLocal62) - pLocal31->a18[nLocal30];
+                    nLocal61 = ITEMS_ReadBits(pArg2, pLocal62) - ((int*)&pLocal31->saveAdd)[nLocal30];
                     StatListSetStat(nLocal5, pLocal53, nLocal58, nLocal61, 0);
                     nLocal58 = 58;
-                    pLocal31 = (Object_140A51AA0_8*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal58);
-                    pLocal62 = (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30];
+                    pLocal31 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal58);
+                    pLocal62 = (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30];
                     if (nArg6 <= 81)
                     {
                         pLocal62 = (void*)8;
                     }
-                    nLocal61 = ITEMS_ReadBits(pArg2, pLocal62) - pLocal31->a18[nLocal30];
+                    nLocal61 = ITEMS_ReadBits(pArg2, pLocal62) - ((int*)&pLocal31->saveAdd)[nLocal30];
                     StatListSetStat(nLocal5, pLocal53, nLocal58, nLocal61, 0);
                     nLocal58 = 59;
-                    pLocal31 = (Object_140A51AA0_8*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal58);
-                    nLocal61 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)pLocal31->a15[nLocal30]) - pLocal31->a18[nLocal30];
+                    pLocal31 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal58);
+                    nLocal61 = ITEMS_ReadBits(pArg2, (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal31->saveBits)[nLocal30]) - ((int*)&pLocal31->saveAdd)[nLocal30];
                     StatListSetStat(nLocal5, pLocal53, nLocal58, nLocal61, 0);
                     StatListSetStat(nLocal5, pLocal53, 326, 1, 0);
                     break;
@@ -7740,10 +7360,10 @@ static int ITEMS_DecodeItemBitstreamComplete(void* pArg1, void* pArg2, int nArg3
                             int nLocal66;
                         sub_0000000140B1AB80(nLocal61, &nLocal66, &nLocal67);
                         int nLocal68 = 7;
-                        Object_140A51AA0_13* pLocal69 = (Object_140A51AA0_13*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 107);
+                        D2ItemStatCostTxt* pLocal69 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 107);
                         if (pLocal69)
                         {
-                            nLocal68 = (1 << pLocal69->a15[0]) - 1;
+                            nLocal68 = (1 << ((unsigned char*)&pLocal69->saveBits)[0]) - 1;
                         }
                         if (nLocal67 <= 0 || nLocal67 > nLocal68)
                         {
@@ -8010,7 +7630,7 @@ static void sub_0000000140A556C0(UNIT* pArg1, void* pArg2, int nArg3)
 // 0x0000000140A557E0
 static void sub_0000000140A557E0(void* pArg1, void* pArg2, D2ItemsTxt* pArg3)
 {
-    if (pArg3->n1BD)
+    if (pArg3->AdvancedStashStackable)
     {
         sub_0000000140A55100(pArg2, 1, (void*)1, (void*)"D2Common/ITEMS/Items.cpp(7964u)", 0);
         sub_0000000140A55100(pArg2, ItemGetAdvancedStashStackSize((UNIT*)pArg1), (void*)8, (void*)"D2Common/ITEMS/Items.cpp(7966u)", 0);
@@ -8072,15 +7692,15 @@ static void sub_0000000140A55890(void* pArg1, void* pArg2, int nArg3, void* pArg
             sub_0000000140A554C0((UNIT*)pArg1, pArg2);
         }
     }
-    if (ptItemStats->n13A && ptItemStats->bQuestDifficulty)
+    if (ptItemStats->quest && ptItemStats->questdiffcheck)
     {
-        Object_140A55890_2* ptStatsDesc = (Object_140A55890_2*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 356));
+        D2ItemStatCostTxt* ptStatsDesc = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 356));
 #line 8032 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
         BC_ASSERT(ptStatsDesc);
         int nLocal9 = StatsGetCurrentStat((UNIT*)pArg1, 356, 0);
-        int nLocal10 = ptStatsDesc->n14;
-        int nLocal11 = (nLocal9 >> nLocal10) + ptStatsDesc->a18[0];
-        sub_0000000140A55100(pArg2, nLocal11, (void*)(unsigned long long)(unsigned int)ptStatsDesc->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8035u)", 0);
+        int nLocal10 = ptStatsDesc->valshift;
+        int nLocal11 = (nLocal9 >> nLocal10) + ((int*)&ptStatsDesc->saveAdd)[0];
+        sub_0000000140A55100(pArg2, nLocal11, (void*)(unsigned long long)(unsigned int)((unsigned char*)&ptStatsDesc->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8035u)", 0);
     }
     sub_0000000140A555D0(pArg1, pArg2, nArg3);
     sub_0000000140A557E0(pArg1, pArg2, ptItemStats);
@@ -8129,7 +7749,7 @@ static void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int nArg3, int
         {
             sub_0000000140A55100(pArg2, UnitGetDwGameVersion((UNIT*)pArg1), (void*)32, (void*)"D2Common/ITEMS/Items.cpp(8088u)", 0);
         }
-        sub_0000000140A55100(pArg2, (!nArg3 && !((Object_140A55E60_1*)DataTables_GetItemsTxt(UnitGetGameVersion((UNIT const*)pArg1), UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x1F99)))->n10E) ? 1 : (ItemGetItemLevel((UNIT*)pArg1) < 99 ? ItemGetItemLevel((UNIT*)pArg1) : 99), (void*)7, (void*)"D2Common/ITEMS/Items.cpp(8089u)", 0);
+        sub_0000000140A55100(pArg2, (!nArg3 && !((D2ItemsTxt*)DataTables_GetItemsTxt(UnitGetGameVersion((UNIT const*)pArg1), UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x1F99)))->ShowLevel) ? 1 : (ItemGetItemLevel((UNIT*)pArg1) < 99 ? ItemGetItemLevel((UNIT*)pArg1) : 99), (void*)7, (void*)"D2Common/ITEMS/Items.cpp(8089u)", 0);
         sub_0000000140A55100(pArg2, ItemGetQuality((UNIT*)pArg1), (void*)4, (void*)"D2Common/ITEMS/Items.cpp(8090u)", 0);
     }
     sub_0000000140A55100(pArg2, (ITEMS_GetVarInvGfxCount((UNIT*)pArg1) != 0), (void*)1, (void*)"D2Common/ITEMS/Items.cpp(8092u)", 0);
@@ -8283,8 +7903,8 @@ static void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int nArg3, int
     }
     if (ITEMSDataGetFlags((UNIT*)pArg1) & 0x4000000)
     {
-        Object_140A55E60_3* pLocal14 = (Object_140A55E60_3*)ITEMS_GetRunesTxtRecordFromItem(pArg1);
-        unsigned short nLocal15 = pLocal14 ? pLocal14->n46 : (unsigned short)65535;
+        D2RunesTxt* pLocal14 = (D2RunesTxt*)ITEMS_GetRunesTxtRecordFromItem(pArg1);
+        unsigned short nLocal15 = pLocal14 ? pLocal14->wRuneId : (unsigned short)65535;
         sub_0000000140A55100(pArg2, nLocal15, (void*)16, (void*)"D2Common/ITEMS/Items.cpp(8246u)", 0);
     }
     if (ITEMSDataGetFlags((UNIT*)pArg1) & 0x10000)
@@ -8317,21 +7937,21 @@ static void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int nArg3, int
         }
     }
     sub_0000000140A555D0(pArg1, pArg2, nArg3);
-    Object_140A55E60_6* pLocal20;
+    D2ItemStatCostTxt* pLocal20;
     if (ITEMSIsA((UNIT*)pArg1, 50))
     {
-        pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 31));
-        void* pLocal21 = (void*)(unsigned long long)(unsigned int)pLocal20->a15[0];
-        unsigned int nLocal22 = STATLIST_GetUnitBaseStat((UNIT*)pArg1, 31, 0) + pLocal20->a18[0];
+        pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 31));
+        void* pLocal21 = (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0];
+        unsigned int nLocal22 = STATLIST_GetUnitBaseStat((UNIT*)pArg1, 31, 0) + ((int*)&pLocal20->saveAdd)[0];
         sub_0000000140A55100(pArg2, nLocal22, pLocal21, (void*)"D2Common/ITEMS/Items.cpp(8277u)", 0);
-        pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 73));
+        pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 73));
         int nLocal23 = STATLIST_GetUnitBaseStat((UNIT*)pArg1, 73, 0);
-        sub_0000000140A55100(pArg2, (nLocal23 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8280u)", 0);
+        sub_0000000140A55100(pArg2, (nLocal23 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8280u)", 0);
         if (nLocal23)
         {
-            pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 72));
-            void* pLocal24 = (void*)(unsigned long long)(unsigned int)pLocal20->a15[0];
-            unsigned int nLocal25 = StatsGetCurrentStat((UNIT*)pArg1, 72, 0) + pLocal20->a18[0];
+            pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 72));
+            void* pLocal24 = (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0];
+            unsigned int nLocal25 = StatsGetCurrentStat((UNIT*)pArg1, 72, 0) + ((int*)&pLocal20->saveAdd)[0];
             sub_0000000140A55100(pArg2, nLocal25, pLocal24, (void*)"D2Common/ITEMS/Items.cpp(8284u)", 0);
         }
     }
@@ -8339,14 +7959,14 @@ static void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int nArg3, int
     {
         if (ITEMSIsA((UNIT*)pArg1, 45))
         {
-            pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 73));
+            pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 73));
             int nLocal26 = STATLIST_GetUnitBaseStat((UNIT*)pArg1, 73, 0);
-            sub_0000000140A55100(pArg2, (nLocal26 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8291u)", 0);
+            sub_0000000140A55100(pArg2, (nLocal26 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8291u)", 0);
             if (nLocal26)
             {
-                pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 72));
-                void* pLocal27 = (void*)(unsigned long long)(unsigned int)pLocal20->a15[0];
-                unsigned int nLocal28 = StatsGetCurrentStat((UNIT*)pArg1, 72, 0) + pLocal20->a18[0];
+                pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 72));
+                void* pLocal27 = (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0];
+                unsigned int nLocal28 = StatsGetCurrentStat((UNIT*)pArg1, 72, 0) + ((int*)&pLocal20->saveAdd)[0];
                 sub_0000000140A55100(pArg2, nLocal28, pLocal27, (void*)"D2Common/ITEMS/Items.cpp(8295u)", 0);
             }
         }
@@ -8369,8 +7989,8 @@ static void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int nArg3, int
     }
     if (ITEMSDataGetFlags((UNIT*)pArg1) & 0x800 && (nArg3 || ITEMSDataGetFlags((UNIT*)pArg1) & 16))
     {
-        pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 194));
-        void* pLocal29 = (void*)(unsigned long long)(unsigned int)pLocal20->a15[0];
+        pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 194));
+        void* pLocal29 = (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0];
         unsigned int nLocal30 = STATLIST_GetUnitBaseStat((UNIT*)pArg1, 194, 0);
         sub_0000000140A55100(pArg2, nLocal30, pLocal29, (void*)"D2Common/ITEMS/Items.cpp(8319u)", 0);
     }
@@ -8435,12 +8055,12 @@ static void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int nArg3, int
                 {
                     int nLocal40 = tLocal38[nLocal39].n00 >> 16 & 0xFFFF;
                     unsigned short nLocal41 = (unsigned short)(tLocal38[nLocal39].n00 & 0xFFFF);
-                    pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal40));
-                    if (!pLocal20->a15[0])
+                    pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), nLocal40));
+                    if (!((unsigned char*)&pLocal20->saveBits)[0])
                     {
                         continue;
                     }
-                    int nLocal42 = tLocal38[nLocal39].n04 >> pLocal20->n14;
+                    int nLocal42 = tLocal38[nLocal39].n04 >> pLocal20->valshift;
                     if (!nLocal42)
                     {
                         continue;
@@ -8454,84 +8074,84 @@ static void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int nArg3, int
                     {
                     case 17:
                     {
-                        sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8410u)", 0);
+                        sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8410u)", 0);
                         nLocal40 = 18;
-                        pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 18));
+                        pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 18));
                         nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (D2StatListStrc*)pLocal34, nLocal40, 0);
                         tLocal44[nLocal40] = nLocal42;
-                        sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8415u)", 0);
+                        sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8415u)", 0);
                         break;
                     }
                     case 48:
                     {
-                        sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8418u)", 0);
+                        sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8418u)", 0);
                         nLocal40 = 49;
-                        pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 49));
+                        pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 49));
                         nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (D2StatListStrc*)pLocal34, nLocal40, 0);
                         tLocal44[nLocal40] = nLocal42;
-                        sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8423u)", 0);
+                        sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8423u)", 0);
                         break;
                     }
                     case 50:
                     {
-                        sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8426u)", 0);
+                        sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8426u)", 0);
                         nLocal40 = 51;
-                        pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 51));
+                        pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 51));
                         nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (D2StatListStrc*)pLocal34, nLocal40, 0);
                         tLocal44[nLocal40] = nLocal42;
-                        sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8431u)", 0);
+                        sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8431u)", 0);
                         break;
                     }
                     case 52:
                     {
-                        sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8434u)", 0);
+                        sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8434u)", 0);
                         nLocal40 = 53;
-                        pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 53));
+                        pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 53));
                         nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (D2StatListStrc*)pLocal34, nLocal40, 0);
                         tLocal44[nLocal40] = nLocal42;
-                        sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8439u)", 0);
+                        sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8439u)", 0);
                         break;
                     }
                     case 54:
                     {
-                        sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8442u)", 0);
+                        sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8442u)", 0);
                         nLocal40 = 55;
-                        pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 55));
+                        pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 55));
                         nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (D2StatListStrc*)pLocal34, nLocal40, 0);
                         tLocal44[nLocal40] = nLocal42;
-                        sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8447u)", 0);
+                        sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8447u)", 0);
                         nLocal40 = 56;
-                        pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 56));
+                        pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 56));
                         nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (D2StatListStrc*)pLocal34, nLocal40, 0);
                         tLocal44[nLocal40] = nLocal42;
-                        sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8452u)", 0);
+                        sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8452u)", 0);
                         break;
                     }
                     case 57:
                     {
-                        sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8455u)", 0);
+                        sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8455u)", 0);
                         nLocal40 = 58;
-                        pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 58));
+                        pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 58));
                         nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (D2StatListStrc*)pLocal34, nLocal40, 0);
                         tLocal44[nLocal40] = nLocal42;
-                        sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8460u)", 0);
+                        sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8460u)", 0);
                         nLocal40 = 59;
-                        pLocal20 = (Object_140A55E60_6*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 59));
+                        pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 59));
                         nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (D2StatListStrc*)pLocal34, nLocal40, 0);
                         tLocal44[nLocal40] = nLocal42;
-                        sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8465u)", 0);
+                        sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8465u)", 0);
                         break;
                     }
                     case 326:
                         break;
                     default:
-                        if (pLocal20->a20[0] > 0)
+                        if (((int*)&pLocal20->saveParamBits)[0] > 0)
                         {
-                            sub_0000000140A55100(pArg2, nLocal41, (void*)(long long)pLocal20->a20[0], (void*)"D2Common/ITEMS/Items.cpp(8473u)", nLocal40);
+                            sub_0000000140A55100(pArg2, nLocal41, (void*)(long long)((int*)&pLocal20->saveParamBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8473u)", nLocal40);
                         }
-                        if (pLocal20->a15[0] > 0)
+                        if (((unsigned char*)&pLocal20->saveBits)[0] > 0)
                         {
-                            sub_0000000140A55100(pArg2, (nLocal42 + pLocal20->a18[0]), (void*)(unsigned long long)(unsigned int)pLocal20->a15[0], (void*)"D2Common/ITEMS/Items.cpp(8477u)", nLocal40);
+                            sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8477u)", nLocal40);
                         }
                     }
                 }
@@ -8900,12 +8520,12 @@ static unsigned char sub_0000000140A646A0(Object_140A646A0* pArg1, int nArg2)
 // 0x0000000140A648C0
 int sub_0000000140A648C0(unsigned char nArg1, int nArg2)
 {
-    D2SkillsTxt_in648C0* pLocal1 = (D2SkillsTxt_in648C0*)SKILLS_GetSkillsTxtRecord(nArg1, nArg2);
+    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nArg1, nArg2);
     if (!pLocal1)
     {
         return 0;
     }
-    int nLocal2 = pLocal1->n23C;
+    int nLocal2 = pLocal1->skilldesc;
     if (nLocal2 < 0 || (void*)(long long)nLocal2 >= ((void*)((D2DataTablesStrc*)DataTablesGetInstance(nArg1))->tbl1190.size()))
     {
         return 0;

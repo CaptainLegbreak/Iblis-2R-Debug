@@ -53,12 +53,10 @@ struct Object_143F84AC0_16;
 struct Object_143F84AC0_1;
 struct Object_143F84AC0_2;
 struct Object_143F84AC0_3;
-struct Object_143F84AC0_4;
 struct Object_143F84AC0_5;
 struct Object_143F84AC0_6;
 struct Object_143F84AC0_7;
 struct Object_143F84AC0_8;
-struct Object_143F84AC0_9;
 struct Object_143F86570;
 struct Object_143F86570_1;
 struct Object_143F86750_1;
@@ -396,11 +394,6 @@ struct Object_143F84AC0_3
 {
     int n00;                            // 0x00
 };
-struct Object_143F84AC0_4
-{
-    char _unk0x00[0x90];
-    unsigned short a90[1];
-};
 struct Object_143F84AC0_5
 {
     int n00;                            // 0x00
@@ -418,11 +411,6 @@ struct Object_143F84AC0_7
 struct Object_143F84AC0_8
 {
     void* _unk0x00[2];
-};
-struct Object_143F84AC0_9
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
 };
 struct Object_143F86570
 {
@@ -702,7 +690,7 @@ void* sub_0000000143F84A40(HirelingInventoryPanel* pThis, unsigned char nArg2, i
 #line 743 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HirelingInventoryPanel.cpp"
     BC_ASSERT(ptMonster, "No monster stats for hireable!");
     if (ptMonster)
-        return StrGetStringById((*(short*)&ptMonster->wNameStr));
+        return StrGetStringById((*(short*)&ptMonster->NameStr));
     return nullptr;
 }
 
@@ -916,8 +904,8 @@ void sub_0000000143F84AC0(HirelingInventoryPanel* pThis, void* pArg2, Object_143
                 }
                 else
                 {
-                    Object_143F84AC0_4* pLocal48 = (Object_143F84AC0_4*)((void*(*)(unsigned char, int))DATATBLS_GetMonStatsTxtRecord)(nLocal9, UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HirelingInventoryPanel.cpp", 471));
-                    if (pLocal48 && (short)pLocal48->a90[(unsigned int)sub_000000014036AEC0()] == 1)
+                    D2MonStatsTxt* pLocal48 = (D2MonStatsTxt*)((void*(*)(unsigned char, int))DATATBLS_GetMonStatsTxtRecord)(nLocal9, UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HirelingInventoryPanel.cpp", 471));
+                    if (pLocal48 && (short)((unsigned short*)pLocal48->aip1)[(unsigned int)sub_000000014036AEC0()] == 1)
                     {
                         int nLocal49 = StatsGetCurrentStat((UNIT*)pArg2, 2, 0);
                         int nLocal50 = nLocal34;
@@ -1049,7 +1037,7 @@ void sub_0000000143F84AC0(HirelingInventoryPanel* pThis, void* pArg2, Object_143
         case 43:
         case 45:
         {
-            Object_143F84AC0_9* pLocal77 = (Object_143F84AC0_9*)DATATBLS_GetDifficultyLevelsTxtRecord(nLocal9, sub_000000014036AEC0());
+            D2DifficultyLevelsTxt* pLocal77 = (D2DifficultyLevelsTxt*)DATATBLS_GetDifficultyLevelsTxtRecord(nLocal9, sub_000000014036AEC0());
             int nLocal78 = 0;
             switch (((Object_143F84AC0_2*)sub_0000000143F88580(g_0000000149C94370, (void*)(long long)nLocal10))->n00)
             {
@@ -1111,11 +1099,11 @@ void sub_0000000143F84AC0(HirelingInventoryPanel* pThis, void* pArg2, Object_143
             }
             if (!sub_000000014036B040())
             {
-                nLocal13 += pLocal77->n00;
+                nLocal13 += pLocal77->ResistPenalty;
             }
             else
             {
-                nLocal13 += pLocal77->n04;
+                nLocal13 += pLocal77->ResistPenaltyNonExpansion;
             }
             nLocal78 = nLocal78 + 75 < 95 ? nLocal78 + 75 : 95;
             nLocal13 = (nLocal13 > -100 ? nLocal13 : -100) < nLocal78 ? (nLocal13 > -100 ? nLocal13 : -100) : nLocal78;

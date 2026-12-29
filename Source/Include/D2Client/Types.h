@@ -1,4 +1,5 @@
 #pragma once
+#include "D2R/TableRows.h"
 // Types that several of D2Client's files share, one definition each. Two types became one where a value of the first is passed, returned or
 // stored as the second somewhere in the program and their members agree (docs/notes/claude.md, "One type instead of six").
 // A type named by an address is one nobody has named yet; nXX is a member at that offset nobody has named.
@@ -6,7 +7,6 @@
 // that size would. Which arguments the real one takes isn't known, and nothing calls this one.
 
 struct At_11;
-struct D2ItemsTxt;
 struct D2PointFStrc;
 struct D2PointStrc;
 struct D2RectStrc;
@@ -73,7 +73,6 @@ struct Object_14036DB00;
 struct Object_14036E5A0_9;
 struct Object_140370600;
 struct Object_1403719D0_4;
-struct Object_140371BB0;
 struct Object_1403735C0;
 struct Object_140377130;
 struct Object_140378310;
@@ -111,7 +110,6 @@ struct Object_140399F60;
 struct Object_14039A590;
 struct Object_14039AD60;
 struct Object_14039B4A0;
-struct Object_14039D3B0;
 struct Object_14039DD20;
 struct Object_14039EB10;
 struct Object_1403A0330;
@@ -203,7 +201,6 @@ struct Object_1403FC160;
 struct Object_1403FC230;
 struct Object_1403FF7F0;
 struct Object_1404043D0_9;
-struct Object_140405290;
 struct Object_140405F00;
 struct Object_1404061A0;
 struct Object_1404078F0;
@@ -220,7 +217,6 @@ struct Object_14040F240;
 struct Object_14040F390;
 struct Object_14040F760;
 struct Object_140411250;
-struct Object_140412580;
 struct Object_140412BB0_2;
 struct Object_140413190;
 struct Object_140413BF0;
@@ -276,7 +272,6 @@ struct Object_140494310;
 struct Object_14049C1C0;
 struct Object_14049FD50;
 struct Object_1404A0B50_5;
-struct Object_1404A0D10;
 struct Object_1404A2B40;
 struct Object_1404A7260_2;
 struct Object_1404A9F60_1;
@@ -289,7 +284,6 @@ struct Object_1404ABF50;
 struct Object_1404AEA20;
 struct Object_1404B0050;
 struct Object_1404B02C0_3;
-struct Object_1404B3060;
 struct Object_1404B73B0;
 struct Object_1404B9380;
 struct Object_1404B9600;
@@ -360,7 +354,6 @@ struct Object_140509560;
 struct Object_14050A4A0;
 struct Object_14050BE60;
 struct Object_14050C870;
-struct Object_140510FF0;
 struct Object_140511BF0;
 struct Object_140512D20;
 struct Object_140512E70;
@@ -498,7 +491,6 @@ struct Object_140616340_4;
 struct Object_14061AB90;
 struct Object_14061BEF0;
 struct Object_14061D060_1;
-struct Object_14061DA60;
 struct Object_140637E60_1;
 struct Object_14063A5A0;
 struct Object_14063B980;
@@ -633,8 +625,6 @@ struct Object_1406EBEB0;
 struct Object_1406ECE30_1;
 struct Object_1406ED230;
 struct Object_1406F9770;
-struct Object_1407034E0;
-struct Object_1407042E0;
 struct Object_140704840;
 struct Object_1407054E0;
 struct Object_1407122C0_1;
@@ -687,7 +677,6 @@ struct Object_1408A61C0;
 struct Object_1408A73E0;
 struct Object_1408A73E0_3;
 struct Object_1408B1A40;
-struct Object_1408B5030_3;
 struct Object_1408BAD80_5;
 struct Object_1408BE920_3;
 struct Object_1408BE920_4;
@@ -695,7 +684,6 @@ struct Object_1408BE920_5;
 struct Object_1408C8EB0;
 struct Object_1408C8EB0_1;
 struct Object_1408C9900;
-struct Object_1408E1EE0;
 struct Object_1408E3220;
 struct Object_1408F38A0_3;
 struct Object_1408F3A80;
@@ -904,31 +892,6 @@ struct Object_14089FBD0
     long long _unk0x08[1];
 };
 
-struct Object_1407034E0
-{
-    char _unk0x00[0x24];
-    unsigned char a24[80];                  // 0x24
-    unsigned short a74[10];                 // 0x74
-    int a88[12];                            // 0x88
-    char _unk0xB8[0x2];
-    unsigned short aBA[15];                 // 0xBA
-    int aD8[14];                            // 0xD8
-    short n110;                             // 0x110
-    char _unk0x112[0x2C];
-    short n13E;                             // 0x13E
-    char _unk0x140[0xA];
-    short n14A;                             // 0x14A
-    char _unk0x14C[0xA];
-    short n156;                             // 0x156
-    char _unk0x158[0x6];
-    short n15E;                             // 0x15E
-    short n160;                             // 0x160
-    char _unk0x162[0xAA];
-    short n20C;                             // 0x20C
-    char _unk0x20E[0x26];
-    unsigned int n234;                      // 0x234
-    unsigned int n238;                      // 0x238
-};
 
 struct Object_14061AB90
 {
@@ -964,51 +927,6 @@ struct Object_14061AB90
     char _unk0x85[0x1B];
 };
 
-struct Object_1404A0D10
-{
-    char _unk0x00[0x20];
-    unsigned char n20;                      // 0x20
-    char _unk0x21[0x17];
-    int n38;                                // 0x38
-    char _unk0x3C[0x9];
-    unsigned char n45;                      // 0x45
-    char _unk0x46[0x8];
-    short n4E;                              // 0x4E
-    unsigned char n50;                      // 0x50
-    char _unk0x51[0x3];
-    unsigned short n54;                     // 0x54
-    unsigned short a56[3];                  // 0x56
-    unsigned short n5C;                     // 0x5C
-};
-
-struct Object_1407042E0
-{
-    char _unk0x00[0x2];
-    short a02[1];                           // 0x02
-    char _unk0x04[0x6];
-    short n0A;                              // 0x0A
-    short n0C;                              // 0x0C
-    short nProgOverlay;                     // 0x0E
-    unsigned char a10[1];                   // 0x10
-    char _unk0x11[0x7];
-    short nStat;                            // 0x18
-    short n1A;                              // 0x1A
-    short n1C;                              // 0x1C
-    char _unk0x1E[0x2];
-    unsigned char n20;                      // 0x20
-    unsigned char n21;                      // 0x21
-    unsigned char a22[1];                   // 0x22
-    char _unk0x23[0x3];
-    short n26;                              // 0x26
-    short n28;                              // 0x28
-    char _unk0x2A[0x6];
-    short n30;                              // 0x30
-    short n32;                              // 0x32
-    short n34;                              // 0x34
-    char _unk0x36[0x2];
-    short n38;                              // 0x38
-    short n3A;                              // 0x3A
-};
 
 struct Object_1404AEA20
 {
@@ -1024,15 +942,6 @@ struct Object_1404AEA20
     int n8C;                                // 0x8C
 };
 
-struct Object_1408B5030_3
-{
-    char _unk0x00[0x2];
-    short n02;                              // 0x02
-    char _unk0x04[0x8];
-    int n0C;                                // 0x0C
-    char _unk0x10[0x120];
-    long long a130[1];                      // 0x130
-};
 
 struct Object_1404F4820
 {
@@ -1094,13 +1003,6 @@ struct Object_140390B90
     unsigned char n588;                     // 0x588
 };
 
-struct Object_140510FF0
-{
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-    char _unk0x0C[0x6];
-    unsigned char n12;                      // 0x12
-};
 
 struct Object_14067A890
 {
@@ -2514,14 +2416,6 @@ struct Object_1405E7AB0
     unsigned char n1760;                    // 0x1760
 };
 
-struct Object_140412580
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    char _unk0x0C[0x28];
-    unsigned char n34;                      // 0x34
-};
 
 struct Object_1403673C0
 {
@@ -3701,67 +3595,12 @@ struct Object_1404F8890
     char _unk0x02[0x10];
 };
 
-struct Object_14039D3B0
-{
-    char _unk0x00[0x2];
-    unsigned char n02;                      // 0x02
-    char _unk0x03[0x3F];
-    unsigned char n42;                      // 0x42
-    char _unk0x43[0x42];
-    unsigned char a85[1];                   // 0x85
-    char _unk0x86[0x4A];
-    unsigned char aD0[1];                   // 0xD0
-    char _unk0xD1[0x7];
-    unsigned char aD8[8];                   // 0xD8
-    unsigned char aE0[1];                   // 0xE0
-    char _unk0xE1[0x7];
-    unsigned char nE8;                      // 0xE8
-    char _unk0xE9[0x8];
-    unsigned char aF1[1];                   // 0xF1
-    char _unk0xF2[0x8];
-    unsigned char nFA;                      // 0xFA
-    char _unk0xFB[0x3];
-    char aFE[1];                            // 0xFE
-    char _unk0xFF[0x9];
-    int n108;                               // 0x108
-    int n10C;                               // 0x10C
-    unsigned char n110;                     // 0x110
-    unsigned char n111;                     // 0x111
-    char _unk0x112[0xF];
-    unsigned char n121;                     // 0x121
-    char _unk0x122[0x2];
-    unsigned char n124;                     // 0x124
-    unsigned char n125;                     // 0x125
-    unsigned char n126;                     // 0x126
-    unsigned char n127;                     // 0x127
-    char _unk0x128[0x6];
-    unsigned char n12E;                     // 0x12E
-    char _unk0x12F[0x1A];
-    unsigned char n149;                     // 0x149
-    int n14C;                               // 0x14C
-    int n150;                               // 0x150
-    int n154;                               // 0x154
-    int n158;                               // 0x158
-    char _unk0x15C[0x2];
-    unsigned char n15E;                     // 0x15E
-    unsigned char n15F;                     // 0x15F
-    char _unk0x160[0x2];
-    unsigned char n162;                     // 0x162
-    int n164;                               // 0x164
-};
 
 struct Object_1404D28A0
 {
     void* _unk0x00[2];
 };
 
-struct Object_1404B3060
-{
-    char _unk0x00[0x1C];
-    int n1C;                                // 0x1C
-    char _unk0x20[0xB];
-    unsigned char a2B[1];                   // 0x2B
-};
 
 struct Object_1403E7B90
 {
@@ -3819,13 +3658,6 @@ struct Object_140474F70
     float f18;                              // 0x18
 };
 
-struct Object_140405290
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    char _unk0x08[0x4];
-    int n0C;                                // 0x0C
-};
 
 struct Object_14061D060_1
 {
@@ -4545,69 +4377,6 @@ struct Object_1406ACD90
     unsigned char n09;                      // 0x09
 };
 
-struct Object_14061DA60
-{
-    char _unk0x00[0x24];
-    unsigned char a24[14];                  // 0x24
-    short n32;                              // 0x32
-    char _unk0x34[0x2];
-    short n36;                              // 0x36
-    char _unk0x38[0x2];
-    unsigned short a3A[3];                  // 0x3A
-    unsigned short a40[3];                  // 0x40
-    unsigned short a46[4];                  // 0x46
-    unsigned short a4E[4];                  // 0x4E
-    short n56;                              // 0x56
-    char _unk0x58[0x4];
-    int a5C[8];                             // 0x5C
-    int a7C[1];                             // 0x7C
-    char _unk0x80[0x10];
-    int a90[1];                             // 0x90
-    char _unk0x94[0x10];
-    unsigned char nA4;                      // 0xA4
-    char _unk0xA5[0x3];
-    unsigned char nA8;                      // 0xA8
-    char _unk0xA9[0x3];
-    unsigned char nAC;                      // 0xAC
-    char _unk0xAD[0x3];
-    unsigned char nB0;                      // 0xB0
-    char _unk0xB1[0x3];
-    unsigned char nB4;                      // 0xB4
-    char _unk0xB5[0x7];
-    unsigned int nBC;                       // 0xBC
-    unsigned char nC0;                      // 0xC0
-    unsigned char nC1;                      // 0xC1
-    unsigned char nC2;                      // 0xC2
-    short nC4;                              // 0xC4
-    char _unk0xC6[0x2];
-    short nC8;                              // 0xC8
-    short nCA;                              // 0xCA
-    short nCC;                              // 0xCC
-    char _unk0xCE[0x3A];
-    int n108;                               // 0x108
-    char _unk0x10C[0x34];
-    int n140;                               // 0x140
-    char _unk0x144[0x14];
-    unsigned char n158;                     // 0x158
-    unsigned char n159;                     // 0x159
-    unsigned char n15A;                     // 0x15A
-    unsigned char n15B;                     // 0x15B
-    unsigned char n15C;                     // 0x15C
-    unsigned char n15D;                     // 0x15D
-    unsigned char n15E;                     // 0x15E
-    char _unk0x15F[0x41];
-    unsigned char n1A0;                     // 0x1A0
-    char _unk0x1A1[0x7];
-    unsigned char n1A8;                     // 0x1A8
-    unsigned char n1A9;                     // 0x1A9
-    unsigned char n1AA;                     // 0x1AA
-    char _unk0x1AB[0xA];
-    unsigned char n1B5;                     // 0x1B5
-    char _unk0x1B6[0xF];
-    unsigned char n1C5;                     // 0x1C5
-    unsigned char n1C6;                     // 0x1C6
-    unsigned int n1C8;                      // 0x1C8
-};
 
 struct Object_1404CDEA0
 {
@@ -4812,31 +4581,6 @@ struct Object_1404C6EB0
     unsigned char n48;                      // 0x48
 };
 
-struct Object_1408E1EE0
-{
-    short n00;                              // 0x00
-    char _unk0x02[0x12];
-    unsigned char n14;                      // 0x14
-    char _unk0x15[0x1D];
-    unsigned char n32;                      // 0x32
-    unsigned char n33;                      // 0x33
-    unsigned short n34;                     // 0x34
-    unsigned short n36;                     // 0x36
-    unsigned short n38;                     // 0x38
-    short n3A;                              // 0x3A
-    unsigned char n3C;                      // 0x3C
-    unsigned char n3D;                      // 0x3D
-    unsigned short n3E;                     // 0x3E
-    unsigned short n40;                     // 0x40
-    unsigned short n42;                     // 0x42
-    char _unk0x44[0xC];
-    unsigned char n50;                      // 0x50
-    unsigned char n51;                      // 0x51
-    unsigned short n52;                     // 0x52
-    char _unk0x54[0xEC];
-    char n140;                              // 0x140
-    char _unk0x141[0x3];
-};
 
 struct Object_143FC2900
 {
@@ -7458,33 +7202,6 @@ struct Object_14046D6B0_4
     void* _unk0x00[2];
 };
 
-struct Object_140371BB0
-{
-    char _unk0x00[0x4];
-    unsigned short n04;                     // 0x04
-    char _unk0x06[0x6];
-    unsigned char n0C;                      // 0x0C
-    unsigned char n0D;                      // 0x0D
-    char _unk0x0E[0x4];
-    unsigned char n12;                      // 0x12
-    char _unk0x13[0xC1];
-    short aD4[1];                           // 0xD4
-    char _unk0xD6[0x6];
-    short aDC[1];                           // 0xDC
-    char _unk0xDE[0x6];
-    short aE4[1];                           // 0xE4
-    char _unk0xE6[0x17];
-    unsigned char nFD;                      // 0xFD
-    char _unk0xFE[0x27];
-    unsigned char n125;                     // 0x125
-    char _unk0x126[0x27];
-    unsigned char n14D;                     // 0x14D
-    char _unk0x14E[0x2E];
-    int n17C;                               // 0x17C
-    int n180;                               // 0x180
-    char _unk0x184[0x4];
-    unsigned char n188;                     // 0x188
-};
 
 struct Object_1405FE500
 {

@@ -10,12 +10,12 @@
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2Client/Types.h"
+#include "D2R/TableRows.h"
 
 
 struct Alloc_140335370;
 struct Buffer;
 struct Class_1403BD260;
-struct D2ItemTypesTxt;
 struct D2LootFilterRuleStrc;
 struct D2Record1403C3FE0Strc;
 struct Element_140473FA0;
@@ -73,11 +73,6 @@ struct Class_1403BD260
 {
     bool operator==(void*);   // 0x00000001403BD260
     void* _unk0x00[1];
-};
-struct D2ItemTypesTxt
-{
-    char _unk0x00[0xE3];
-    unsigned char bE3;                      // 0xE3
 };
 struct D2LootFilterRuleStrc
 {
@@ -577,7 +572,7 @@ void sub_0000000143FAC1D0(void* pArg1)
             D2ItemTypesTxt* pLocal16 = (D2ItemTypesTxt*)DATATBLS_GetItemTypesTxtRecord(nLocal1, pLocal13->n12E);
             if (pLocal16)
             {
-                UICat = (Object_143FAC1D0_7*)sub_000000014095E590(nLocal1, pLocal16->bE3);
+                UICat = (Object_143FAC1D0_7*)sub_000000014095E590(nLocal1, (*(unsigned char*)&pLocal16->UICategory));
                 if (!UICat)
                 {
                     void* pLocal17 = StrGetStringById(pLocal13->nFC);

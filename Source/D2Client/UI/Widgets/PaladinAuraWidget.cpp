@@ -33,7 +33,7 @@ void sub_0000000143F63510(PaladinAuraWidget* pThis)
         if (nLocal5 >= 0)
         {
             D2StatesTxt* pLocal6 = (D2StatesTxt*)((void*)sub_000000014070C680(UnitGetGameVersion((UNIT const*)pLocal1), nLocal5));
-            if (pLocal6 && ((unsigned char*)&pLocal6->anFlags)[0] & gdwBitMasks[1])
+            if (pLocal6 && ((unsigned char*)&pLocal6->pdwFlags)[0] & gdwBitMasks[1])
                 sub_0000000140740770((Object_140533780*)pThis, pLocal2, 0);
         }
     }

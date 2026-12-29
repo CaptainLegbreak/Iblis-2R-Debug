@@ -319,14 +319,14 @@ int ACT4Q3_OperateHellforge(D2QuestObjectArgStrc* pObjectParam)
         return 0;
 #line 184 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q3.cpp"
     D2ItemsTxt* ptItemsTxt = DataTables_GetItemsTxt(pObjectParam->ptGame->gameVersion, UnitGetClassEx(hItem, __FILE__, __LINE__));
-    if (ptItemsTxt->n13A && ptItemsTxt->bQuestDifficulty && StatsGetCurrentStat(hItem, 356, 0) != pObjectParam->ptGame->bDifficultyLevel)
+    if (ptItemsTxt->quest && ptItemsTxt->questdiffcheck && StatsGetCurrentStat(hItem, 356, 0) != pObjectParam->ptGame->bDifficultyLevel)
         return 0;
     tReady.Dismiss();
     if (UnitGetMode(pObjectParam->hObject) == 0)
     {
         tGuard.Dismiss();
         ((int(*)(void*, int))UNITS_ChangeAnimMode)(pObjectParam->hObject, 1);
-        EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 1, pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[1] >> 8), 0, 0, 0);
+        EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 1, pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
         pState->nForgeMode = 2;
         pQuest->nStatusFlags = 0;
         QUESTS_UnitIterate(pQuest, 3, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT4Q3_UnitIterate_StatusCyclerEx, true);
@@ -354,7 +354,7 @@ int ACT4Q3_OperateHellforge(D2QuestObjectArgStrc* pObjectParam)
     ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pQuest, 4, __FILE__, __LINE__);
     pQuest->nStatusFlags = 0;
     QUESTS_UnitIterate(pQuest, 13, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT4Q3_UnitIterate_StatusCyclerEx, true);
-    EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 7, pObjectParam->ptGame->nFrame + (ptObjectsTxt->dwFrameCnt[3] >> 8), 0, 0, 0);
+    EVENT_SetEvent(pObjectParam->ptGame, pObjectParam->hObject, 7, pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[3] >> 8), 0, 0, 0);
     ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pObjectParam->ptGame, 0, pObjectParam->hPlayer, (int(*)(D2GameStrc*,UNIT*,void*))ACT4Q3_UnitIterate_SetCompletionFlag);
     ((void*(*)(void*, unsigned char))QUESTS_TriggerFX)(pObjectParam->ptGame, 14);
 #line 246 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q3.cpp"

@@ -16,7 +16,6 @@ struct Object_1403880B0;
 struct Object_140594230;
 struct Object_140594230_10;
 struct Object_140594230_12;
-struct Object_140594230_7;
 struct Object_140594230_8;
 struct Object_140595290;
 struct Static_140345050;
@@ -72,14 +71,6 @@ struct Object_140594230_10
 struct Object_140594230_12
 {
     long long _unk0x00[32];
-};
-struct Object_140594230_7
-{
-    short n00;                          // 0x00
-    char _unk0x02[0x30];
-    short n32;                          // 0x32
-    char _unk0x34[0x2];
-    unsigned short n36;                 // 0x36
 };
 struct Object_140594230_8
 {
@@ -371,20 +362,20 @@ void sub_0000000140594230()
                 {
                     int nLocal47 = ((Object_140594230_5*)((Class_140597370*)(&s_t149DCE9D0))->operator[]((void*)(long long)g_0000000149DCE9CC))->n00;
                     unsigned char nLocal48 = GetGlobalInitParams().gameVersion;
-                    Object_140594230_7* pLocal49 = (Object_140594230_7*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal48, nLocal47));
-                    int nLocal50 = pLocal49->n32;
+                    D2MonStatsTxt* pLocal49 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal48, nLocal47));
+                    int nLocal50 = pLocal49->BaseId;
                     unsigned char nLocal51 = GetGlobalInitParams().gameVersion;
                     D2MonStatsTxt* pLocal52 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal51, nLocal50));
                     Object_140594230_8 tLocal53;
-                    sub_00000001403BE0C0(&tLocal53, StrGetStringById(pLocal49->n36));
+                    sub_00000001403BE0C0(&tLocal53, StrGetStringById(pLocal49->NameStr));
                     char aLocal54[780];
                     sub_0000000140340B00(aLocal54, (void*)"Monster_%s", &tLocal53);
                     char aLocal56[780] = "Unknown";
                     if (pLocal52)
                     {
                         Object_140594230_10 tLocal55;
-                        sub_00000001403BE0C0(&tLocal55, StrGetStringById(pLocal52->wNameStr));
-                        sub_0000000140340B00(aLocal56, (void*)"%s_%i", &tLocal55, pLocal49->n00);
+                        sub_00000001403BE0C0(&tLocal55, StrGetStringById(pLocal52->NameStr));
+                        sub_0000000140340B00(aLocal56, (void*)"%s_%i", &tLocal55, pLocal49->Id);
                     }
                     sub_0000000142AB9CC0(aLocal54, aLocal56, (E8)GetGlobalInitParams().perftestNoStats != E8() ? true : false);
                 }

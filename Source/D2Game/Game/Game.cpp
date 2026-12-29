@@ -122,7 +122,6 @@ struct Object_140B9C500_3;
 struct Object_140B9C9B0;
 struct Object_140B9C9B0_1;
 struct Object_140B9C9B0_in986E0;
-struct Object_140B9CCC0;
 struct Object_140B9CF50;
 struct Object_140B9ECC0;
 struct Object_140B9ECC0_1;
@@ -829,11 +828,6 @@ struct Object_140B9C9B0_in986E0
     unsigned char n0C;                      // 0x0C
     char _unk0x0D[0x83];
     Object_140B9C9B0_in986E0* p90;                  // 0x90
-};
-struct Object_140B9CCC0
-{
-    char _unk0x00[0x42];
-    unsigned char n42;                  // 0x42
 };
 struct Object_140B9CF50
 {
@@ -3588,7 +3582,7 @@ void GAME_GetMonsterDescription(unsigned char nDataSet, char* szDescription, int
     const D2MonStatsTxt* pMonStatsTxtRecord = DATATBLS_GetMonStatsTxtRecord(nDataSet, nClassId);
     if (pMonStatsTxtRecord)
     {
-        const unsigned short* pName = ((const unsigned short*)StrGetStringById(pMonStatsTxtRecord->wNameStr));
+        const unsigned short* pName = ((const unsigned short*)StrGetStringById(pMonStatsTxtRecord->NameStr));
         bcStrCopy(szDescription, (unsigned long long)64, (const char*)pName);
     }
     else
@@ -3598,11 +3592,11 @@ void GAME_GetMonsterDescription(unsigned char nDataSet, char* szDescription, int
 // 0x0000000140B9CCC0
 void GAME_GetObjectDescription(unsigned char nArg1, void* pArg2, int nArg3)
 {
-    Object_140B9CCC0* pLocal1 = 0;
-    pLocal1 = (Object_140B9CCC0*)sub_0000000140A82780(nArg1, (unsigned int)nArg3);
+    D2ObjectsTxt* pLocal1 = 0;
+    pLocal1 = (D2ObjectsTxt*)sub_0000000140A82780(nArg1, (unsigned int)nArg3);
     if (pLocal1)
     {
-        strcpy((char*)pArg2, (const char*)(&pLocal1->n42));
+        strcpy((char*)pArg2, (const char*)(&pLocal1->Name));
         return;
     }
     sub_0000000140367BA0(pArg2, (void*)"Object %d", nArg3);
@@ -3614,7 +3608,7 @@ void GAME_GetItemDescription(unsigned char nArg1, void* pArg2, int nArg3)
     D2ItemsTxt* pLocal1 = (D2ItemsTxt*)DataTables_GetItemsTxt(nArg1, nArg3);
     if (pLocal1)
     {
-        void* pLocal2 = StrGetStringById(pLocal1->wNameStr);
+        void* pLocal2 = StrGetStringById(pLocal1->namestr);
         bcStrCopy((char*)((Registry_1409A3300*)pArg2), (unsigned long long)64, (const char*)pLocal2);
         return;
     }

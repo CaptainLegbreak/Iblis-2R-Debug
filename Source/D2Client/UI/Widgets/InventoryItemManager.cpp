@@ -1891,7 +1891,7 @@ bool sub_0000000140550150(void* pArg1, void* pArg2, unsigned char nArg3)
         D2ItemsTxt* pLocal2 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal1, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x421));
         if (pLocal2)
         {
-            int nLocal3 = pLocal2->nGemOffset;
+            int nLocal3 = pLocal2->type;
             void* pLocal4 = UnitGetControl(UnitGetControlIndex());
             if (sub_0000000140554BF0(pArg2) ? sub_0000000140A481F0((UNIT*)pLocal4, nLocal3, 0) : (unsigned char)sub_0000000140A48100((UNIT*)pArg2, nLocal3))
             {

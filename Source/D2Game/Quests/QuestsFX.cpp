@@ -17,7 +17,6 @@ struct D2UnitsFoundStrc;
 struct Game;
 struct MissileParams;
 struct Object_140AE6180;
-struct Object_140EB32D0;
 struct Unit;
 
 
@@ -58,13 +57,6 @@ struct D2UnitFindStrc
     D2UnitsFoundStrc tUnits;                // 0x00
     D2UnitFindDataStrc tData;               // 0x18
 };
-struct Object_140EB32D0
-{
-    char _unk0x00[0x98];
-    unsigned int an98[1];                   // 0x98
-};
-
-
 
 
 static void QUESTSFX_MainHandler(D2GameStrc* ptGame, UNIT* hUnit, int nRange, int nDelayMin, int nDelayMax, int bUndeadOnly);
@@ -118,8 +110,8 @@ void QUESTSFX_SpawnCompellingOrbMissile(D2GameStrc* pArg1, UNIT* pArg2)
     if (!UnitGetMode((UNIT const*)hStairs))
     {
         ((void(*)(UNIT*, int))UNITS_ChangeAnimMode)(hStairs, 1);
-        Object_140EB32D0* pLocal4 = (Object_140EB32D0*)((void*(*)(unsigned char, int))sub_0000000140A82780)(pArg1->gameVersion, 386);
-        ((void(*)(Game*, Unit*, int, unsigned int, int, int, int))EVENT_SetEvent)((Game*)pArg1, (Unit*)hStairs, 1, (pLocal4->an98[1] >> 8) + pArg1->nFrame, 0, 0, 0);
+        D2ObjectsTxt* pLocal4 = (D2ObjectsTxt*)((void*(*)(unsigned char, int))sub_0000000140A82780)(pArg1->gameVersion, 386);
+        ((void(*)(Game*, Unit*, int, unsigned int, int, int, int))EVENT_SetEvent)((Game*)pArg1, (Unit*)hStairs, 1, (pLocal4->FrameCnt[1] >> 8) + pArg1->nFrame, 0, 0, 0);
     }
 }
 
@@ -133,7 +125,7 @@ void QUESTSFX_Andariel(D2GameStrc* pGame, UNIT* pUnit)
 void* QUESTSFX_SpawnRadamentDeathMissile(D2GameStrc* pArg1, UNIT* pArg2)
 {
     D2MissilesTxt* pLocal1 = ((D2MissilesTxt*)DataTables_GetMissileTxt(pArg1->gameVersion, 347));
-    int nLocal2 = sub_0000000140AE7410(pArg1->gameVersion, nullptr, nullptr, (unsigned int)(pLocal1->dwRangeCalc), 347, 1);
+    int nLocal2 = sub_0000000140AE7410(pArg1->gameVersion, nullptr, nullptr, (unsigned int)(pLocal1->Range), 347, 1);
     QUESTSFX_MainHandler(pArg1, pArg2, 35, 40, nLocal2 - 100 < 100 ? 100 : nLocal2 - 100, 0);
     int nLocal3 = GameGetNextCastId(pArg1);
     int nLocal4 = UnitGetGameY(pArg2);

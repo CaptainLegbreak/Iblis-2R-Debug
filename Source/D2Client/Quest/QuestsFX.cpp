@@ -624,9 +624,9 @@ void sub_000000014057CD00()
     unsigned char nLocal6 = UnitGetGameVersion((UNIT const*)pLocal1);
     void* pLocal7 = MISSILE_SubmitMissileRequest(pLocal1, 288, nLocal4, nLocal5, 0, 1, -1, 0, 0);
     D2MissilesTxt* pLocal8 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal6, 288));
-    int nLocal9 = sub_0000000140AE7410(nLocal6, pLocal7, nullptr, (unsigned int)(pLocal8->dwRangeCalc), 288, 1);
-    int nLocal10 = nLocal9 - (((int*)&pLocal8->dwPar)[0] << 1);
-    VIEW_StartTimedBox(((int*)&pLocal8->dwPar)[0], nLocal10, ((int*)&pLocal8->dwPar)[0], 4, 1);
+    int nLocal9 = sub_0000000140AE7410(nLocal6, pLocal7, nullptr, (unsigned int)(pLocal8->Range), 288, 1);
+    int nLocal10 = nLocal9 - (((int*)&pLocal8->Param)[0] << 1);
+    VIEW_StartTimedBox(((int*)&pLocal8->Param)[0], nLocal10, ((int*)&pLocal8->Param)[0], 4, 1);
 }
 
 // 0x000000014057CEA0

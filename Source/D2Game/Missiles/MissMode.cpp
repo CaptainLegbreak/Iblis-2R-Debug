@@ -92,7 +92,6 @@ struct Object_140BC19B0;
 struct Object_140C026E0;
 struct Object_140C026E0_in3D840;
 struct Object_140C241D0_1;
-struct Object_140C2FB30_1;
 struct Object_140C2FB30_2;
 struct Object_140C2FB30_3;
 struct Object_140C2FB30_4;
@@ -103,7 +102,6 @@ struct Object_140C2FB30_8;
 struct Object_140C30350;
 struct Object_140C30350_1;
 struct Object_140C30D70;
-struct Object_140C30D70_1;
 struct Object_140C30D70_2;
 struct Object_140C30D70_3;
 struct Object_140C30D70_4;
@@ -124,8 +122,6 @@ struct Object_140C33180;
 struct Object_140C33380_1;
 struct Object_140C339E0;
 struct Object_140C339E0_1;
-struct Object_140C34C00_1;
-struct Object_140C36D80_1;
 struct Object_140C3CF80;
 struct Object_140C3CF80_1;
 struct Object_140C3D0A0;
@@ -133,9 +129,7 @@ struct Object_140C3D470;
 struct Object_140C3D670;
 struct Object_140C3D670_1;
 struct Object_140C3D840;
-struct Object_140C3F140_1;
 struct Object_140C406F0;
-struct Object_140C406F0_1;
 struct Object_140C40DF0;
 struct Object_140C41900;
 struct Object_140C41AF0;
@@ -523,20 +517,6 @@ struct Object_140C026E0_in3D840
 {
     char _unk0x00[0x180];
 };
-struct Object_140C2FB30_1
-{
-    char _unk0x00[0x24];
-    unsigned char a24[10];
-    short n2E;                          // 0x2E
-    short n30;                          // 0x30
-    char _unk0x32[0x17C];
-    unsigned char n1AE;                 // 0x1AE
-    unsigned char n1AF;                 // 0x1AF
-    unsigned char n1B0;                 // 0x1B0
-    char _unk0x1B1[0x2];
-    unsigned char n1B3;                 // 0x1B3
-    unsigned char n1B4;                 // 0x1B4
-};
 struct Object_140C2FB30_2
 {
     void* _unk0x00[4];
@@ -582,11 +562,6 @@ struct Object_140C30350
 struct Object_140C30350_1
 {
     char _unk0x00[0x30];
-};
-struct Object_140C30D70_1
-{
-    char _unk0x00[0x24];
-    unsigned char a24[1];
 };
 struct Object_140C30D70_2
 {
@@ -779,16 +754,6 @@ struct Object_140C339E0_1
     int n08;                                // 0x08
     char _unk0x0C[0x4];
 };
-struct Object_140C34C00_1
-{
-    char _unk0x00[0x3A];
-    unsigned short a3A[1];
-};
-struct Object_140C36D80_1
-{
-    char _unk0x00[0x3A];
-    unsigned short a3A[1];
-};
 struct Object_140C3CF80
 {
     void* p00;                              // 0x00
@@ -862,20 +827,10 @@ struct Object_140C3D840
     int n28;                                // 0x28
     char _unk0x2C[0xC];
 };
-struct Object_140C3F140_1
-{
-    char _unk0x00[0x98];
-    int a98[1];
-};
 struct Object_140C406F0
 {
     char _unk0x00[0x106];
     unsigned char n106;                 // 0x106
-};
-struct Object_140C406F0_1
-{
-    char _unk0x00[0x70];
-    int a70[1];
 };
 struct Object_140C40DF0
 {
@@ -1481,8 +1436,8 @@ void sub_0000000140C2FA70(D2GameStrc* pArg1, void* pArg2, int nArg3)
     if (nArg3 != 0)
     {
         D2MissilesTxt* pLocal2 = ((D2MissilesTxt*)DataTables_GetMissileTxt(pArg1->gameVersion, nLocal1));
-        if (pLocal2 && pLocal2->wSrvHitFunc > 0 && pLocal2->wSrvHitFunc < gnMissileHitFuncs)
-            gpfnMissileHit[pLocal2->wSrvHitFunc](pArg1, pArg2, 0);
+        if (pLocal2 && pLocal2->pSrvHitFunc > 0 && pLocal2->pSrvHitFunc < gnMissileHitFuncs)
+            gpfnMissileHit[pLocal2->pSrvHitFunc](pArg1, pArg2, 0);
     }
     GameFreeUnit(pArg1, pArg2);
 }
@@ -1492,18 +1447,18 @@ int MISSMODE_SrvDmgHitHandler(D2GameStrc* pArg1, void* pArg2, void* pArg3, int n
 {
     int nLocal4 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x1F31);
     unsigned char nLocal5 = pArg1->gameVersion;
-    Object_140C2FB30_1* pLocal6 = (Object_140C2FB30_1*)((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal5, nLocal4));
+    D2MissilesTxt* pLocal6 = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal5, nLocal4));
     void* pLocal7 = SUNIT_GetOwner(pArg1, (UNIT*)pArg2);
     int nLocal8 = 2;
     int nLocal9 = 3;
     int nLocal10 = 0;
-    if (pLocal6->a24[0] & ((int*)gdwBitMasks)[1])
+    if (pLocal6->flags[0] & ((int*)gdwBitMasks)[1])
     {
         nLocal8 = 0;
     }
     if (pArg3)
     {
-        if (pLocal6->n1B0)
+        if (pLocal6->NextHit)
         {
             int nLocal11 = pArg1->nFrame;
             int nLocal12 = UnitGetType((UNIT*)pArg3);
@@ -1526,20 +1481,20 @@ int MISSMODE_SrvDmgHitHandler(D2GameStrc* pArg1, void* pArg2, void* pArg3, int n
         {
             return 1;
         }
-        if (pLocal7 && !sub_0000000140C9D9E0(pArg1, pLocal7, pArg3) && !pLocal6->n1AF)
+        if (pLocal7 && !sub_0000000140C9D9E0(pArg1, pLocal7, pArg3) && !pLocal6->CollideFriend)
         {
             return 1;
         }
     }
-    if (pLocal7 && pArg3 && pLocal6->a24[0] & ((int*)gdwBitMasks)[2] && (StatsGetCurrentStat((UNIT*)pLocal7, 166, 0) || sub_0000000140912590((UNIT*)pLocal7, 156, 0) || StatsGetCurrentStat((UNIT*)pLocal7, 166, 48)))
+    if (pLocal7 && pArg3 && pLocal6->flags[0] & ((int*)gdwBitMasks)[2] && (StatsGetCurrentStat((UNIT*)pLocal7, 166, 0) || sub_0000000140912590((UNIT*)pLocal7, 156, 0) || StatsGetCurrentStat((UNIT*)pLocal7, 166, 48)))
     {
         nLocal9 = MISSMODE_GetPierceFlags((UNIT*)pArg2);
     }
-    if (pLocal6->n1AE)
+    if (pLocal6->CollideKill)
     {
         nLocal8 |= 1;
     }
-    if (pArg3 && pLocal6->n1B3 && !MISSMODE_RollMissileHit(pLocal7, pArg3, pArg2))
+    if (pArg3 && pLocal6->ToHit && !MISSMODE_RollMissileHit(pLocal7, pArg3, pArg2))
     {
         Object_140C2FB30_2 tLocal18;
         Object_140C2FB30_3 tLocal19;
@@ -1554,9 +1509,9 @@ int MISSMODE_SrvDmgHitHandler(D2GameStrc* pArg1, void* pArg2, void* pArg3, int n
             void* pLocal22 = pArg3;
             sub_0000000140DEEE70(pLocal7, (UNIT*)pLocal22, 0, 0, 0, nLocal21);
         }
-        if (pLocal6->n1B4 && pLocal6->n2E > 0 && pLocal6->n2E < gnMissileHitFuncs)
+        if (pLocal6->AlwaysExplode && pLocal6->pSrvHitFunc > 0 && pLocal6->pSrvHitFunc < gnMissileHitFuncs)
         {
-            nLocal8 = ((int (*)(void*, void*, void*))((void*)((long long*)((Fn_gpfnMissileHit*)gpfnMissileHit))[(long long)pLocal6->n2E]))(pArg1, pArg2, pArg3);
+            nLocal8 = ((int (*)(void*, void*, void*))((void*)((long long*)((Fn_gpfnMissileHit*)gpfnMissileHit))[(long long)pLocal6->pSrvHitFunc]))(pArg1, pArg2, pArg3);
             if (nLocal8 & 12)
             {
                 int nLocal1 = 1;
@@ -1568,7 +1523,7 @@ int MISSMODE_SrvDmgHitHandler(D2GameStrc* pArg1, void* pArg2, void* pArg3, int n
         sub_0000000140C50C20((Object_140C50C20*)(&tLocal18));
         return nLocal2;
     }
-    if ((pArg3 || nArg4 || pLocal6->n1B4) && nLocal9 & 2 && !nLocal10)
+    if ((pArg3 || nArg4 || pLocal6->AlwaysExplode) && nLocal9 & 2 && !nLocal10)
     {
         Object_140C2FB30_5 tLocal23;
         Object_140C2FB30_6 tLocal24;
@@ -1577,9 +1532,9 @@ int MISSMODE_SrvDmgHitHandler(D2GameStrc* pArg1, void* pArg2, void* pArg3, int n
         sub_0000000140BC1400(&tLocal25);
         SUNITEVENT_Trigger(pArg1, 0, (UNIT*)pArg3, pArg2, 0, &tLocal25);
         ((DamageCallbackStorage*)(&tLocal25))->DamageCallbackStorage::~DamageCallbackStorage();
-        if (pLocal6->n2E > 0 && pLocal6->n2E < gnMissileHitFuncs)
+        if (pLocal6->pSrvHitFunc > 0 && pLocal6->pSrvHitFunc < gnMissileHitFuncs)
         {
-            nLocal8 = ((int (*)(void*, void*, void*))((void*)((long long*)((Fn_gpfnMissileHit*)gpfnMissileHit))[(long long)pLocal6->n2E]))(pArg1, pArg2, pArg3);
+            nLocal8 = ((int (*)(void*, void*, void*))((void*)((long long*)((Fn_gpfnMissileHit*)gpfnMissileHit))[(long long)pLocal6->pSrvHitFunc]))(pArg1, pArg2, pArg3);
             if (nLocal8 & 4)
             {
                 int nLocal3 = 1;
@@ -1595,9 +1550,9 @@ int MISSMODE_SrvDmgHitHandler(D2GameStrc* pArg1, void* pArg2, void* pArg3, int n
         Object_140C2FB30_8 tLocal26;
         sub_0000000140C026E0((Object_140C026E0*)(&tLocal26));
         MISSMODE_FillDamageParams(pArg1, (UNIT*)pLocal7, (UNIT*)pArg2, (UNIT*)pArg3, (D2DamageStrc*)(&tLocal26));
-        if (pLocal6->n30 > 0 && pLocal6->n30 < g_00000001499C8648)
+        if (pLocal6->pSrvDmgFunc > 0 && pLocal6->pSrvDmgFunc < g_00000001499C8648)
         {
-            ((void (*)(void*, void*, void*, void*))((void*)((long long*)g_00000001499C84B0)[(long long)pLocal6->n30]))(pArg1, pArg2, pArg3, &tLocal26);
+            ((void (*)(void*, void*, void*, void*))((void*)((long long*)g_00000001499C84B0)[(long long)pLocal6->pSrvDmgFunc]))(pArg1, pArg2, pArg3, &tLocal26);
         }
         MISSMODE_ApplyDamageFlagsAndTargetAc(pArg1, pArg2, (UNIT*)pArg3, &tLocal26);
         sub_0000000140BC19B0((Object_140BC19B0*)(&tLocal26));
@@ -1679,15 +1634,15 @@ void MISSMODE_SetDamageFlags(D2GameStrc* pArg1, UNIT* hMissile, UNIT* pArg3, Obj
     pArg4->n04 |= 1;
     if (!StatsGetState(pArg3, 54))
     {
-        if (ptStats->an24[0] & gdwBitMasks[6])
+        if (ptStats->flags[0] & gdwBitMasks[6])
             pArg4->n04 |= 4;
-        else if (ptStats->an24[0] & gdwBitMasks[7])
+        else if (ptStats->flags[0] & gdwBitMasks[7])
             pArg4->n04 |= 0x4000;
-        if (ptStats->nD6 > 0 && sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(hMissile)), 100) < ptStats->nD6)
+        if (ptStats->KnockBack > 0 && sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(hMissile)), 100) < ptStats->KnockBack)
             pArg4->n04 |= 8;
     }
     int nLocal4 = SUNITDMG_ApplyBlockOrDodge(pArg1, pLocal1, pArg3, 1, pArg4->n18 != 0 ? 1 : 0);
-    if (nLocal4 & 0x1F && !(ptStats->an24[0] & gdwBitMasks[6]) && !ptStats->nD6)
+    if (nLocal4 & 0x1F && !(ptStats->flags[0] & gdwBitMasks[6]) && !ptStats->KnockBack)
     {
         pArg4->n04 &= -2;
         pArg4->n04 |= 0x4000;
@@ -1746,7 +1701,7 @@ int sub_0000000140C30AF0(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, int nArg4,
     tLocal2.n3C = nArg5;
     tLocal2.n40 = nArg6;
     tLocal2.n68 = nArg7;
-    tLocal2.n38 = ((int*)&pLocal1->dwPar)[0] << 7;
+    tLocal2.n38 = ((int*)&pLocal1->Param)[0] << 7;
     nArg9 = nArg9 < 1 ? 1 : nArg9;
     for (int nLocal3 = 0; nLocal3 < 16; nLocal3 += nArg9)
     {
@@ -1756,7 +1711,7 @@ int sub_0000000140C30AF0(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, int nArg4,
     }
     if (nArg8 != 0)
     {
-        tLocal2.n38 = ((int*)&pLocal1->dwPar)[1] << 7;
+        tLocal2.n38 = ((int*)&pLocal1->Param)[1] << 7;
         for (int nLocal4 = 1; nLocal4 < 16; nLocal4 += nArg8)
         {
             tLocal2.nDX = g_0000000145D21BE0[nLocal4];
@@ -1770,14 +1725,14 @@ int sub_0000000140C30AF0(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, int nArg4,
 // 0x0000000140C30D70
 int sub_0000000140C30D70(D2GameStrc* pArg1, UNIT* pArg2)
 {
-    Object_140C30D70_1* pLocal1 = (Object_140C30D70_1*)((D2MissilesTxt*)DataTables_GetMissileTxt(pArg1->gameVersion, UnitGetClassEx(pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x501)));
+    D2MissilesTxt* pLocal1 = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(pArg1->gameVersion, UnitGetClassEx(pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x501)));
     if (!pLocal1)
     {
         return MISSMODE_SrvDmgHitHandler(pArg1, pArg2, 0, 1);
     }
     if (PATH_GetVelocity(UnitGetPath(pArg2)))
     {
-        if (pLocal1->a24[2] & ((int*)gdwBitMasks)[1])
+        if (pLocal1->flags[2] & ((int*)gdwBitMasks)[1])
         {
             void* pLocal2 = sub_0000000140C339E0(pArg1, pArg2);
             if (pLocal2)
@@ -1927,16 +1882,16 @@ static void sub_0000000140C315D0(D2GameStrc* pArg1, void* pArg2, void* pArg3, vo
     int nLocal1 = MissileGetClassIdFromUnit(pArg2);
     unsigned char nLocal2 = pArg1->gameVersion;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
-    if (pLocal3 && pLocal3->n30 > 0 && pLocal3->n30 < g_00000001499C8648)
-        ((Fn_140C315D0*)g_00000001499C84B0)[pLocal3->n30](pArg1, pArg2, pArg3, pArg4);
+    if (pLocal3 && pLocal3->pSrvDmgFunc > 0 && pLocal3->pSrvDmgFunc < g_00000001499C8648)
+        ((Fn_140C315D0*)g_00000001499C84B0)[pLocal3->pSrvDmgFunc](pArg1, pArg2, pArg3, pArg4);
 }
 
 // 0x0000000140C31680
 static void sub_0000000140C31680(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hTarget)
 {
     D2MissilesTxt* ptMissilesTxt = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(ptGame->gameVersion, MissileGetClassIdFromUnit(hMissile)));
-    if (ptMissilesTxt && ptMissilesTxt->wSrvHitFunc > 0 && ptMissilesTxt->wSrvHitFunc < gnMissileHitFuncs)
-        ((MissileHitFunction*)gpfnMissileHit)[ptMissilesTxt->wSrvHitFunc](ptGame, hMissile, hTarget);
+    if (ptMissilesTxt && ptMissilesTxt->pSrvHitFunc > 0 && ptMissilesTxt->pSrvHitFunc < gnMissileHitFuncs)
+        ((MissileHitFunction*)gpfnMissileHit)[ptMissilesTxt->pSrvHitFunc](ptGame, hMissile, hTarget);
 }
 
 // 0x0000000140C31730
@@ -2042,7 +1997,7 @@ int sub_0000000140C31BB0(unsigned char nArg1, UNIT* pArg2, void* pArg3)
     D2MissilesTxt* ptStats = ((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, UnitGetClassEx(pArg2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"), 365)));
 #line 366 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
     BC_ASSERT(ptStats);
-    if (!ptStats || !(ptStats->an24[0] & gdwBitMasks[4]))
+    if (!ptStats || !(ptStats->flags[0] & gdwBitMasks[4]))
         return 0;
     return 1;
 }
@@ -2141,14 +2096,14 @@ int sub_0000000140C31FB0(UNIT* hMissile)
     BC_ASSERT(ptStats);
     if (!ptStats)
         return -1;
-    if (ptStats->n1B6 > 0 || ptStats->an24[1] & gdwBitMasks[7])
+    if (ptStats->Skill > 0 || ptStats->flags[1] & gdwBitMasks[7])
     {
-        int nLocal2 = ptStats->n1B6;
-        if (ptStats->an24[1] & gdwBitMasks[7])
+        int nLocal2 = ptStats->Skill;
+        if (ptStats->flags[1] & gdwBitMasks[7])
         {
             nLocal2 = MISSILE_GetSkill(hMissile);
             if (nLocal2 <= 0)
-                nLocal2 = ptStats->n1B6;
+                nLocal2 = ptStats->Skill;
             return nLocal2;
         }
     }
@@ -2218,9 +2173,9 @@ void MISSMODE_FillDamageParams(D2GameStrc* ptGame, UNIT* hOwner, UNIT* hMissile,
         {
 #line 622 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
             D2MonStatsTxt* ptMonStatsTxt = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, UnitGetClassEx(hTarget, __FILE__, __LINE__)));
-            if (ptMonStatsTxt && ptMonStatsTxt->wMonStatsEx > 0)
+            if (ptMonStatsTxt && ptMonStatsTxt->MonType > 0)
             {
-                int nMonType = ptMonStatsTxt->wMonStatsEx;
+                int nMonType = ptMonStatsTxt->MonType;
                 D2LayerStatStrc atStats[128];
                 int nStats = sub_0000000140916770(hMissile, 180, atStats, 128);
                 for (int i = 0; i < nStats; ++i)
@@ -2653,15 +2608,15 @@ int sub_0000000140C33D70(D2GameStrc* pArg1, UNIT* pArg2)
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x5A8);
     unsigned char nLocal2 = pArg1->gameVersion;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
-    if (pLocal3 && ((short*)&pLocal3->awSubMissile)[0] >= 0)
+    if (pLocal3 && ((short*)&pLocal3->SubMissile)[0] >= 0)
     {
         int nLocal4 = MISSILE_GetLevel(pArg2);
         int nLocal5 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x5AB);
-        int nLocal6 = pLocal3->dwCalc[0];
+        int nLocal6 = ((int*)&pLocal3->SrvCalc1)[0];
         UNIT* pLocal7 = SUNIT_GetOwner(pArg1, pArg2);
         unsigned char nLocal8 = pArg1->gameVersion;
         int nLocal9 = sub_0000000140AE7410(nLocal8, pArg2, pLocal7, (unsigned int)nLocal6, nLocal5, nLocal4);
-        MISSMODE_CreatePlagueJavelin_PoisonJavelin_PoisonTrapHitSubmissiles(pArg1, pArg2, ((short*)&pLocal3->awSubMissile)[0], 0, nLocal9);
+        MISSMODE_CreatePlagueJavelin_PoisonJavelin_PoisonTrapHitSubmissiles(pArg1, pArg2, ((short*)&pLocal3->SubMissile)[0], 0, nLocal9);
     }
     return sub_0000000140C30D70(pArg1, pArg2);
 }
@@ -2696,19 +2651,19 @@ int sub_0000000140C33F70(D2GameStrc* pArg1, UNIT* pArg2)
     int nLocal7 = UnitGetGameX(pArg2);
     ROOM* pLocal8 = UnitGetRoom(pArg2);
     sub_0000000140A36360(pLocal8, nLocal7, nLocal6, nLocal5, 64);
-    if (nLocal4 == pLocal3->n1A9 - 1)
+    if (nLocal4 == pLocal3->SubStart - 1)
     {
-        int nLocal9 = pLocal3->n1AA - pLocal3->n1A9;
+        int nLocal9 = pLocal3->SubStop - pLocal3->SubStart;
         D2SeedStrc* pLocal10 = UNITS_GetSeed(pArg2);
         nLocal4 += sub_0000000140491100(pLocal10, nLocal9);
         sub_00000001409F5610(pArg2, nLocal4);
     }
-    else if (MISSILE_GetFramesLeft(pArg2) == pLocal3->n1A9)
+    else if (MISSILE_GetFramesLeft(pArg2) == pLocal3->SubStart)
     {
-        nLocal4 = pLocal3->n1A9 - 3;
+        nLocal4 = pLocal3->SubStart - 3;
         sub_00000001409F5610(pArg2, nLocal4);
     }
-    else if (MISSILE_GetFramesLeft(pArg2) < pLocal3->n1A9)
+    else if (MISSILE_GetFramesLeft(pArg2) < pLocal3->SubStart)
     {
         nLocal4 -= 2;
         if (nLocal4 < 0)
@@ -2727,7 +2682,7 @@ int sub_0000000140C34180(D2GameStrc* pArg1, UNIT* pArg2)
     int nLocal2 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x5FD);
     unsigned char nLocal3 = pArg1->gameVersion;
     D2MissilesTxt* pLocal4 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal3, nLocal2));
-    if (!pLocal4 || ((short*)&pLocal4->awSubMissile)[0] < 0)
+    if (!pLocal4 || ((short*)&pLocal4->SubMissile)[0] < 0)
         return 2;
     D2DynamicPathStrc* hPath = UnitGetPath(pArg2);
 #line 1540 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
@@ -2747,7 +2702,7 @@ int sub_0000000140C34180(D2GameStrc* pArg1, UNIT* pArg2)
         tLocal7.n3C = MISSILE_GetSkill(pArg2);
         tLocal7.n40 = MISSILE_GetLevel(pArg2);
         tLocal7.n68 = GetUnitCastId(pArg2);
-        tLocal7.n20 = ((short*)&pLocal4->awSubMissile)[0];
+        tLocal7.n20 = ((short*)&pLocal4->SubMissile)[0];
         tLocal7.nDX = nLocal5;
         tLocal7.nDY = nLocal6;
         UNIT* pLocal8 = MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal7));
@@ -2775,7 +2730,7 @@ int sub_0000000140C343E0(D2GameStrc* pArg1, UNIT* pArg2)
         UNIT* pLocal6 = SUNIT_GetTargetUnit(pArg1, pArg2);
         if (pLocal6 && (UnitIsDead(pLocal6) || !sub_0000000140C9D9E0(pArg1, pLocal4, pLocal6)))
             pLocal6 = nullptr;
-        int nLocal7 = ((int*)&pLocal3->dwPar)[0];
+        int nLocal7 = ((int*)&pLocal3->Param)[0];
         if (nLocal7 <= 0)
             nLocal7 = 5;
         if (pLocal6 && !(MISSILE_GetFramesLeft(pArg2) % nLocal7))
@@ -2831,13 +2786,13 @@ int MISSMODE_SrvDo_ChildMissileByLevel(D2GameStrc* ptGame, UNIT* hMissile)
 {
 #line 1701 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
     D2MissilesTxt* ptMissilesTxt = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__)));
-    if (!ptMissilesTxt && ptMissilesTxt->awSubMissile[0] < 0)
+    if (!ptMissilesTxt && ptMissilesTxt->SubMissile[0] < 0)
         return 2;
     int nLevel = MISSILE_GetLevel(hMissile);
-    int nDivisor = ptMissilesTxt->dwPar[2] < 1 ? 1 : ptMissilesTxt->dwPar[2];
-    int nRange = ptMissilesTxt->dwPar[0] + (nLevel / nDivisor < 2 ? 2 : nLevel / nDivisor);
-    int nFrames = ptMissilesTxt->dwPar[1] - nLevel / nDivisor < 3 ? 3 : ptMissilesTxt->dwPar[1] - nLevel / nDivisor;
-    MISSMODE_CreateMissileWithCollisionCheck(ptGame, hMissile, nRange, nFrames, ptMissilesTxt->awSubMissile[0], 5);
+    int nDivisor = ptMissilesTxt->Param[2] < 1 ? 1 : ptMissilesTxt->Param[2];
+    int nRange = ptMissilesTxt->Param[0] + (nLevel / nDivisor < 2 ? 2 : nLevel / nDivisor);
+    int nFrames = ptMissilesTxt->Param[1] - nLevel / nDivisor < 3 ? 3 : ptMissilesTxt->Param[1] - nLevel / nDivisor;
+    MISSMODE_CreateMissileWithCollisionCheck(ptGame, hMissile, nRange, nFrames, ptMissilesTxt->SubMissile[0], 5);
     return sub_0000000140C30D70(ptGame, hMissile);
 }
 
@@ -2847,7 +2802,7 @@ int sub_0000000140C34A40(D2GameStrc* pArg1, UNIT* pArg2)
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x6C0);
     unsigned char nLocal2 = pArg1->gameVersion;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
-    if (!pLocal3 && ((short*)&pLocal3->awSubMissile)[0] < 0)
+    if (!pLocal3 && ((short*)&pLocal3->SubMissile)[0] < 0)
         return 2;
     D2MissileStrc tLocal4;
     int nLocal5 = UnitGetGameX(pArg2);
@@ -2862,7 +2817,7 @@ int sub_0000000140C34A40(D2GameStrc* pArg1, UNIT* pArg2)
         tLocal4.n3C = MISSILE_GetSkill(pArg2);
         tLocal4.n40 = MISSILE_GetLevel(pArg2);
         tLocal4.n68 = GetUnitCastId(pArg2);
-        tLocal4.n20 = ((short*)&pLocal3->awSubMissile)[0];
+        tLocal4.n20 = ((short*)&pLocal3->SubMissile)[0];
         MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal4));
     }
     return sub_0000000140C30D70(pArg1, pArg2);
@@ -2873,8 +2828,8 @@ int sub_0000000140C34C00(D2GameStrc* pArg1, void* pArg2)
 {
     int nLocal1 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x6E2);
     unsigned char nLocal2 = pArg1->gameVersion;
-    Object_140C34C00_1* pLocal3 = (Object_140C34C00_1*)((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
-    if (!pLocal3 && (short)pLocal3->a3A[0] < 0)
+    D2MissilesTxt* pLocal3 = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
+    if (!pLocal3 && (short)((unsigned short*)pLocal3->SubMissile)[0] < 0)
     {
         return 2;
     }
@@ -2885,15 +2840,15 @@ int sub_0000000140C34C00(D2GameStrc* pArg1, void* pArg2)
         return 2;
     }
     int nLocal6 = MISSILE_GetLevel((UNIT*)pArg2);
-    int nLocal7 = ((int*)&pLocal5->dwCalc)[0];
+    int nLocal7 = ((int*)&pLocal5->calc)[0];
     void* pLocal8 = SUNIT_GetOwner(pArg1, (UNIT*)pArg2);
     unsigned char nLocal9 = pArg1->gameVersion;
     int nLocal10 = sub_0000000140AE7590(nLocal9, (UNIT*)pLocal8, (unsigned int)nLocal7, nLocal4, nLocal6);
-    int nLocal11 = ((int*)&pLocal5->dwCalc)[1];
+    int nLocal11 = ((int*)&pLocal5->calc)[1];
     void* pLocal12 = SUNIT_GetOwner(pArg1, (UNIT*)pArg2);
     unsigned char nLocal13 = pArg1->gameVersion;
     int nLocal14 = sub_0000000140AE7590(nLocal13, (UNIT*)pLocal12, (unsigned int)nLocal11, nLocal4, nLocal6);
-    MISSMODE_CreateMissileWithCollisionCheck(pArg1, (UNIT*)pArg2, nLocal10, nLocal14, (short)pLocal3->a3A[0], 5);
+    MISSMODE_CreateMissileWithCollisionCheck(pArg1, (UNIT*)pArg2, nLocal10, nLocal14, (short)((unsigned short*)pLocal3->SubMissile)[0], 5);
     return sub_0000000140C30D70(pArg1, (UNIT*)pArg2);
 }
 
@@ -2911,19 +2866,19 @@ int sub_0000000140C34E00(D2GameStrc* pArg1, UNIT* pArg2)
         pLocal4 = SUNIT_GetTargetUnit(pArg1, pLocal5);
     if (!pLocal4)
         return sub_0000000140C30D70(pArg1, pArg2);
-    int nLocal6 = ((int*)&pLocal3->dwPar)[0];
+    int nLocal6 = ((int*)&pLocal3->Param)[0];
     if (nLocal6 <= 0)
         nLocal6 = 5;
     if (MISSILE_GetFramesLeft(pArg2) % nLocal6)
         return sub_0000000140C30D70(pArg1, pArg2);
     int nLocal7 = sub_00000001409A26A0(pArg2, pLocal4);
-    if (nLocal7 <= ((int*)&pLocal3->dwPar)[1])
+    if (nLocal7 <= ((int*)&pLocal3->Param)[1])
     {
         int nLocal8 = UnitGetGameX(pArg2);
         int nLocal9 = UnitGetGameY(pArg2);
         int nLocal10 = UnitGetGameX(pLocal4);
         int nLocal11 = UnitGetGameY(pLocal4);
-        int nLocal12 = ((int*)&pLocal3->dwPar)[2] < 1 ? 1 : ((int*)&pLocal3->dwPar)[2];
+        int nLocal12 = ((int*)&pLocal3->Param)[2] < 1 ? 1 : ((int*)&pLocal3->Param)[2];
         int nLocal13 = 0;
         int nLocal14 = 0;
         if (nLocal10 > nLocal8)
@@ -2949,7 +2904,7 @@ int sub_0000000140C350E0(D2GameStrc* pArg1, UNIT* pArg2)
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x743);
     unsigned char nLocal2 = pArg1->gameVersion;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
-    if (!pLocal3 || ((short*)&pLocal3->awSubMissile)[0] < 0)
+    if (!pLocal3 || ((short*)&pLocal3->SubMissile)[0] < 0)
         return 2;
     if (!SUNIT_GetOwner(pArg1, pArg2))
         return 2;
@@ -2965,7 +2920,7 @@ int sub_0000000140C350E0(D2GameStrc* pArg1, UNIT* pArg2)
         tLocal6.n28 = nLocal5;
         tLocal6.nDX = nLocal4;
         tLocal6.nDY = nLocal5;
-        tLocal6.n20 = ((short*)&pLocal3->awSubMissile)[0];
+        tLocal6.n20 = ((short*)&pLocal3->SubMissile)[0];
         tLocal6.n3C = MISSILE_GetSkill(pArg2);
         tLocal6.n40 = MISSILE_GetLevel(pArg2);
         tLocal6.n68 = GetUnitCastId(pArg2);
@@ -3037,7 +2992,7 @@ int sub_0000000140C356E0(D2GameStrc* pArg1, UNIT* pArg2)
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3)
         return 2;
-    int nLocal4 = ((int*)&pLocal3->dwPar)[0] < 1 ? 1 : ((int*)&pLocal3->dwPar)[0];
+    int nLocal4 = ((int*)&pLocal3->Param)[0] < 1 ? 1 : ((int*)&pLocal3->Param)[0];
     if (MISSILE_GetRemainingFrames(pArg2) % nLocal4)
         return sub_0000000140C30D70(pArg1, pArg2);
     int nLocal5 = MISSILE_GetSkill(pArg2);
@@ -3045,7 +3000,7 @@ int sub_0000000140C356E0(D2GameStrc* pArg1, UNIT* pArg2)
     if (nLocal5 <= 0 || nLocal6 <= 0)
         return 2;
     int nLocal7 = GetUnitCastId(pArg2);
-    int nLocal8 = ((int*)&pLocal3->dwPar)[1];
+    int nLocal8 = ((int*)&pLocal3->Param)[1];
     sub_0000000140BF54A0(pArg1, pArg2, nLocal8, nLocal5, nLocal6, nLocal7);
     return sub_0000000140C30D70(pArg1, pArg2);
 }
@@ -3056,12 +3011,12 @@ int sub_0000000140C35840(D2GameStrc* pArg1, UNIT* pArg2)
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x7DF);
     unsigned char nLocal2 = pArg1->gameVersion;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
-    if (!pLocal3 || ((short*)&pLocal3->awSubMissile)[0] < 0)
+    if (!pLocal3 || ((short*)&pLocal3->SubMissile)[0] < 0)
         return 2;
     UNIT* pLocal4 = SUNIT_GetOwner(pArg1, pArg2);
     if (!pLocal4)
         return 2;
-    int nLocal5 = ((int*)&pLocal3->dwPar)[0] < 1 ? 1 : ((int*)&pLocal3->dwPar)[0];
+    int nLocal5 = ((int*)&pLocal3->Param)[0] < 1 ? 1 : ((int*)&pLocal3->Param)[0];
     if (MISSILE_GetRemainingFrames(pArg2) % nLocal5 > 0)
         return sub_0000000140C30D70(pArg1, pArg2);
     D2MissileStrc tLocal6;
@@ -3072,14 +3027,14 @@ int sub_0000000140C35840(D2GameStrc* pArg1, UNIT* pArg2)
     tLocal6.n3C = MISSILE_GetSkill(pArg2);
     tLocal6.n40 = MISSILE_GetLevel(pArg2);
     tLocal6.n68 = GetUnitCastId(pArg2);
-    tLocal6.n20 = ((short*)&pLocal3->awSubMissile)[0];
+    tLocal6.n20 = ((short*)&pLocal3->SubMissile)[0];
     unsigned int nDirectionIndex = sub_0000000140AF1960(pArg2);
 #line 2042 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
     BC_ASSERT(nDirectionIndex < nDirections);
     nDirectionIndex %= 64;
     tLocal6.nDX = g_0000000145D21D40[(unsigned long long)nDirectionIndex];
     tLocal6.nDY = g_0000000145D21E80[(unsigned long long)nDirectionIndex];
-    nDirectionIndex = (nDirectionIndex + ((int*)&pLocal3->dwPar)[1]) % 64;
+    nDirectionIndex = (nDirectionIndex + ((int*)&pLocal3->Param)[1]) % 64;
     sub_0000000140AF19A0(pArg2, nDirectionIndex);
     MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal6));
     return sub_0000000140C30D70(pArg1, pArg2);
@@ -3093,9 +3048,9 @@ int sub_0000000140C35B00(D2GameStrc* pArg1, UNIT* pArg2)
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3)
         return 2;
-    int nLocal4 = ((int*)&pLocal3->dwPar)[1] < 1 ? 1 : ((int*)&pLocal3->dwPar)[1];
+    int nLocal4 = ((int*)&pLocal3->Param)[1] < 1 ? 1 : ((int*)&pLocal3->Param)[1];
     int nLocal5 = MISSILE_GetRemainingFrames(pArg2);
-    if (nLocal5 >= ((int*)&pLocal3->dwPar)[0] || nLocal5 % nLocal4)
+    if (nLocal5 >= ((int*)&pLocal3->Param)[0] || nLocal5 % nLocal4)
         return sub_0000000140C30D70(pArg1, pArg2);
     int nLocal6 = sub_0000000140AF19E0(pArg2);
     int nLocal7 = sub_0000000140AF2160(pArg2);
@@ -3159,14 +3114,14 @@ int sub_0000000140C35E20(D2GameStrc* pArg1, UNIT* pArg2)
     int nLocal4 = MISSILE_GetFramesLeft(pArg2);
     int nLocal5 = MISSILE_GetLevel(pArg2);
     int nLocal6 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x860);
-    int nLocal7 = pLocal3->dwRangeCalc;
+    int nLocal7 = pLocal3->Range;
     UNIT* pLocal8 = SUNIT_GetOwner(pArg1, pArg2);
     unsigned char nLocal9 = pArg1->gameVersion;
     int nLocal10 = sub_0000000140AE7410(nLocal9, pArg2, pLocal8, (unsigned int)nLocal7, nLocal6, nLocal5);
-    if (((short*)&pLocal3->awSubMissile)[0] > 0 && nLocal4 < nLocal10 - ((int*)&pLocal3->dwPar)[0] && nLocal4 > ((int*)&pLocal3->dwPar)[0])
-        MISSMODE_CreateMissileWithCollisionCheck(pArg1, pArg2, ((int*)&pLocal3->dwPar)[2], ((int*)&pLocal3->dwPar)[1], ((short*)&pLocal3->awSubMissile)[0], 5);
-    if (((int*)&pLocal3->dwPar)[3] >= 0 && !sub_0000000140AF1EE0(pArg2) && nLocal4 <= ((int*)&pLocal3->dwPar)[0] + ((int*)&pLocal3->dwPar)[4])
-        MISSMODE_CreateCairnPortal(pArg1, pArg2, ((int*)&pLocal3->dwPar)[3]);
+    if (((short*)&pLocal3->SubMissile)[0] > 0 && nLocal4 < nLocal10 - ((int*)&pLocal3->Param)[0] && nLocal4 > ((int*)&pLocal3->Param)[0])
+        MISSMODE_CreateMissileWithCollisionCheck(pArg1, pArg2, ((int*)&pLocal3->Param)[2], ((int*)&pLocal3->Param)[1], ((short*)&pLocal3->SubMissile)[0], 5);
+    if (((int*)&pLocal3->Param)[3] >= 0 && !sub_0000000140AF1EE0(pArg2) && nLocal4 <= ((int*)&pLocal3->Param)[0] + ((int*)&pLocal3->Param)[4])
+        MISSMODE_CreateCairnPortal(pArg1, pArg2, ((int*)&pLocal3->Param)[3]);
     return sub_0000000140C30D70(pArg1, pArg2);
 }
 
@@ -3186,8 +3141,8 @@ int MISSMODE_SrvDo_DropGoldAround(D2GameStrc* ptGame, UNIT* hMissile)
             SUNIT_AttachSound(hObject, 99, nullptr);
     }
 #line 2188 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    int nFrames = sub_0000000140AE7410(ptGame->gameVersion, hMissile, SUNIT_GetOwner(ptGame, hMissile), (unsigned int)(ptMissilesTxt->dwRangeCalc), UnitGetClassEx(hMissile, __FILE__, __LINE__), MISSILE_GetLevel(hMissile));
-    if (nFrame == nFrames - ptMissilesTxt->dwPar[0])
+    int nFrames = sub_0000000140AE7410(ptGame->gameVersion, hMissile, SUNIT_GetOwner(ptGame, hMissile), (unsigned int)(ptMissilesTxt->Range), UnitGetClassEx(hMissile, __FILE__, __LINE__), MISSILE_GetLevel(hMissile));
+    if (nFrame == nFrames - ptMissilesTxt->Param[0])
     {
         int nObjectId = sub_0000000140AF1AE0(hMissile);
         D2ObjectOperateStrc tOperate;
@@ -3206,13 +3161,13 @@ int MISSMODE_SrvDo_DropGoldAround(D2GameStrc* ptGame, UNIT* hMissile)
     }
     if (sub_0000000140AF22E0(hMissile))
     {
-        int nDelay = ptMissilesTxt->dwPar[1] << 2;
+        int nDelay = ptMissilesTxt->Param[1] << 2;
         nDelay = nDelay < 1 ? 1 : nDelay;
         if (nFrame % nDelay == 0)
         {
             D2CoordStrc tCoord;
             UNITS_GetCoords(hMissile, (Object_1409F7650_1*)&tCoord);
-            int nRange = ptMissilesTxt->dwPar[2];
+            int nRange = ptMissilesTxt->Param[2];
             D2SeedStrc* ptSeed = UNITS_GetSeed(hMissile);
             tCoord.nX += sub_0000000140491100(ptSeed, nRange * 2 + 1) - nRange;
             tCoord.nY += sub_0000000140491100(ptSeed, nRange * 2 + 1) - nRange;
@@ -3290,11 +3245,11 @@ int sub_0000000140C36770(D2GameStrc* pArg1, UNIT* pArg2)
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3)
         return 2;
-    if (((short*)&pLocal3->awSubMissile)[0] && sub_0000000140A65920((D2DynamicPathStrc*)(UnitGetPath(pArg2))))
+    if (((short*)&pLocal3->SubMissile)[0] && sub_0000000140A65920((D2DynamicPathStrc*)(UnitGetPath(pArg2))))
     {
         int nLocal4 = UnitGetGameY(pArg2);
         int nLocal5 = UnitGetGameX(pArg2);
-        int nLocal6 = ((short*)&pLocal3->awSubMissile)[0];
+        int nLocal6 = ((short*)&pLocal3->SubMissile)[0];
         int nLocal7 = GetUnitCastId(pArg2);
         int nLocal8 = MISSILE_GetLevel(pArg2);
         int nLocal9 = MISSILE_GetSkill(pArg2);
@@ -3310,7 +3265,7 @@ int sub_0000000140C368F0(D2GameStrc* pArg1, UNIT* pArg2)
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x91F);
     unsigned char nLocal2 = pArg1->gameVersion;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
-    if (!pLocal3 || !((short*)&pLocal3->awSubMissile)[0])
+    if (!pLocal3 || !((short*)&pLocal3->SubMissile)[0])
         return 2;
     D2DynamicPathStrc* pLocal4 = UnitGetPath(pArg2);
     if (!pLocal4)
@@ -3335,8 +3290,8 @@ int sub_0000000140C368F0(D2GameStrc* pArg1, UNIT* pArg2)
         tLocal9.n3C = MISSILE_GetSkill(pArg2);
         tLocal9.n40 = MISSILE_GetLevel(pArg2);
         tLocal9.n68 = GetUnitCastId(pArg2);
-        tLocal9.n44 = ((int*)&pLocal3->dwPar)[0];
-        tLocal9.n20 = ((short*)&pLocal3->awSubMissile)[0];
+        tLocal9.n44 = ((int*)&pLocal3->Param)[0];
+        tLocal9.n20 = ((short*)&pLocal3->SubMissile)[0];
         tLocal9.nDX = sub_0000000140AF19E0(pArg2);
         tLocal9.nDY = sub_0000000140AF2160(pArg2);
         MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal9));
@@ -3353,17 +3308,17 @@ int sub_0000000140C36BA0(D2GameStrc* pArg1, UNIT* pArg2)
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x957);
     unsigned char nLocal2 = pArg1->gameVersion;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
-    if (!pLocal3 || !((short*)&pLocal3->awSubMissile)[0])
+    if (!pLocal3 || !((short*)&pLocal3->SubMissile)[0])
         return 2;
     if (sub_0000000140A65920((D2DynamicPathStrc*)(UnitGetPath(pArg2))))
     {
         D2MissileStrc tLocal4;
         memset(&tLocal4, 0, sizeof(D2MissileStrc));
         tLocal4.nFlags = 1;
-        if (((int*)&pLocal3->dwPar)[0] > 0)
+        if (((int*)&pLocal3->Param)[0] > 0)
         {
             tLocal4.nFlags |= 8;
-            tLocal4.n44 = ((int*)&pLocal3->dwPar)[0];
+            tLocal4.n44 = ((int*)&pLocal3->Param)[0];
         }
         tLocal4.p08 = SUNIT_GetOwner(pArg1, pArg2);
         tLocal4.n24 = UnitGetGameX(pArg2);
@@ -3371,7 +3326,7 @@ int sub_0000000140C36BA0(D2GameStrc* pArg1, UNIT* pArg2)
         tLocal4.n3C = MISSILE_GetSkill(pArg2);
         tLocal4.n40 = MISSILE_GetLevel(pArg2);
         tLocal4.n68 = GetUnitCastId(pArg2);
-        tLocal4.n20 = ((short*)&pLocal3->awSubMissile)[0];
+        tLocal4.n20 = ((short*)&pLocal3->SubMissile)[0];
         MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal4));
     }
     return sub_0000000140C30D70(pArg1, pArg2);
@@ -3382,8 +3337,8 @@ int sub_0000000140C36D80(D2GameStrc* pArg1, void* pArg2)
 {
     int nLocal1 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x97A);
     unsigned char nLocal2 = pArg1->gameVersion;
-    Object_140C36D80_1* pLocal3 = (Object_140C36D80_1*)((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
-    if (!pLocal3 || !(short)pLocal3->a3A[0])
+    D2MissilesTxt* pLocal3 = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
+    if (!pLocal3 || !(short)((unsigned short*)pLocal3->SubMissile)[0])
     {
         return 2;
     }
@@ -3394,15 +3349,15 @@ int sub_0000000140C36D80(D2GameStrc* pArg1, void* pArg2)
         return 2;
     }
     int nLocal6 = MISSILE_GetLevel((UNIT*)pArg2);
-    int nLocal7 = ((int*)&pLocal5->dwCalc)[0];
+    int nLocal7 = ((int*)&pLocal5->calc)[0];
     void* pLocal8 = SUNIT_GetOwner(pArg1, (UNIT*)pArg2);
     unsigned char nLocal9 = pArg1->gameVersion;
     int nLocal10 = sub_0000000140AE7590(nLocal9, (UNIT*)pLocal8, (unsigned int)nLocal7, nLocal4, nLocal6);
-    int nLocal11 = ((int*)&pLocal5->dwCalc)[1];
+    int nLocal11 = ((int*)&pLocal5->calc)[1];
     void* pLocal12 = SUNIT_GetOwner(pArg1, (UNIT*)pArg2);
     unsigned char nLocal13 = pArg1->gameVersion;
     int nLocal14 = sub_0000000140AE7590(nLocal13, (UNIT*)pLocal12, (unsigned int)nLocal11, nLocal4, nLocal6);
-    MISSMODE_CreateMissileWithCollisionCheck(pArg1, (UNIT*)pArg2, nLocal10, nLocal14, (short)pLocal3->a3A[0], 69);
+    MISSMODE_CreateMissileWithCollisionCheck(pArg1, (UNIT*)pArg2, nLocal10, nLocal14, (short)((unsigned short*)pLocal3->SubMissile)[0], 69);
     return sub_0000000140C30D70(pArg1, (UNIT*)pArg2);
 }
 
@@ -3412,15 +3367,15 @@ int sub_0000000140C36F80(D2GameStrc* pArg1, UNIT* pArg2)
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x998);
     unsigned char nLocal2 = pArg1->gameVersion;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
-    if (!pLocal3 || !((short*)&pLocal3->awSubMissile)[0])
+    if (!pLocal3 || !((short*)&pLocal3->SubMissile)[0])
         return 2;
     int nLocal4 = MISSILE_GetRemainingFrames(pArg2);
-    int nLocal5 = ((int*)&pLocal3->dwPar)[0] < 1 ? 1 : ((int*)&pLocal3->dwPar)[0];
+    int nLocal5 = ((int*)&pLocal3->Param)[0] < 1 ? 1 : ((int*)&pLocal3->Param)[0];
     if (!(nLocal4 % nLocal5))
     {
         int nLocal6 = UnitGetGameY(pArg2);
         int nLocal7 = UnitGetGameX(pArg2);
-        int nLocal8 = ((short*)&pLocal3->awSubMissile)[0];
+        int nLocal8 = ((short*)&pLocal3->SubMissile)[0];
         int nLocal9 = GetUnitCastId(pArg2);
         int nLocal10 = MISSILE_GetLevel(pArg2);
         int nLocal11 = MISSILE_GetSkill(pArg2);
@@ -3457,8 +3412,8 @@ int sub_0000000140C37150(D2GameStrc* pArg1, UNIT* pArg2, int nDelay, int nRadius
         Object_140C026E0 tLocal8;
         sub_0000000140C026E0(&tLocal8);
         ((void(*)(void*, void*, void*, void*, void*))MISSMODE_FillDamageParams)(pArg1, pLocal6, pArg2, nullptr, &tLocal8);
-        tLocal8.n00 |= pLocal3->dwHitFlags;
-        tLocal8.n04 |= pLocal3->wResultFlags;
+        tLocal8.n00 |= pLocal3->HitFlags;
+        tLocal8.n04 |= pLocal3->ResultFlags;
         int nLocal9 = sub_0000000140AF2B00(pArg2);
         if (nLocal9 & 0xF0 && nLocal9 & 0xF)
         {
@@ -3471,7 +3426,7 @@ int sub_0000000140C37150(D2GameStrc* pArg1, UNIT* pArg2, int nDelay, int nRadius
             nLocal10 = GetUnitCastId(pLocal6);
             ((void(*)(Object_1409F65C0*, int))UnitSetCastId)((Object_1409F65C0*)pLocal6, GetUnitCastId(pArg2));
         }
-        ((int(*)(void*, void*, int, int, int, void*, int, sub_0000000140C02660_Arg))sub_0000000140BF3B60)(pArg1, pArg2, 0, 0, nRadius, &tLocal8, pLocal5->dwAuraFilter, sub_0000000140C02660_Arg((*(unsigned char*)&g_0000000145D1DE1F)));
+        ((int(*)(void*, void*, int, int, int, void*, int, sub_0000000140C02660_Arg))sub_0000000140BF3B60)(pArg1, pArg2, 0, 0, nRadius, &tLocal8, pLocal5->aurafilter, sub_0000000140C02660_Arg((*(unsigned char*)&g_0000000145D1DE1F)));
         if (pLocal6)
             ((void(*)(Object_1409F65C0*, int))UnitSetCastId)((Object_1409F65C0*)pLocal6, nLocal10);
         sub_0000000140BC19B0((Object_140BC19B0*)(&tLocal8));
@@ -3498,8 +3453,8 @@ int MISSMODE_SrvDo_DamageUnitsOnLink(D2GameStrc* ptGame, UNIT* hMissile, int nDe
     {
         D2DamageStrc tDamage;
         MISSMODE_FillDamageParams(ptGame, hOwner, hMissile, nullptr, &tDamage);
-        tDamage.dwHitFlags |= ptMissilesTxt->dwHitFlags;
-        tDamage.wResultFlags |= ptMissilesTxt->wResultFlags;
+        tDamage.dwHitFlags |= ptMissilesTxt->HitFlags;
+        tDamage.wResultFlags |= ptMissilesTxt->ResultFlags;
         int nOldCastId = 0;
         if (hOwner)
         {
@@ -3528,16 +3483,16 @@ int sub_0000000140C37720(D2GameStrc* pArg1, UNIT* pArg2)
         return 2;
     UNIT* pLocal6 = SUNIT_GetOwner(pArg1, pArg2);
     int nLocal7 = MISSILE_GetLevel(pArg2);
-    int nLocal8 = ((int*)&pLocal3->dwPar)[0];
+    int nLocal8 = ((int*)&pLocal3->Param)[0];
     if (nLocal8 <= 0)
     {
-        nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, pLocal6, (unsigned int)(((int*)&pLocal5->dwCalc)[3]), nLocal4, nLocal7);
+        nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, pLocal6, (unsigned int)(((int*)&pLocal5->calc)[3]), nLocal4, nLocal7);
         nLocal8 = nLocal8 < 1 ? 1 : nLocal8;
     }
-    int nLocal9 = ((int*)&pLocal3->dwPar)[1];
+    int nLocal9 = ((int*)&pLocal3->Param)[1];
     if (nLocal9 <= 0)
     {
-        nLocal9 = sub_0000000140AE7590(pArg1->gameVersion, pLocal6, (unsigned int)(pLocal5->dwAuraRangeCalc), nLocal4, nLocal7);
+        nLocal9 = sub_0000000140AE7590(pArg1->gameVersion, pLocal6, (unsigned int)(pLocal5->aurarangecalc), nLocal4, nLocal7);
         nLocal9 = nLocal9 < 1 ? 1 : nLocal9;
     }
     return sub_0000000140C37150(pArg1, pArg2, nLocal8, nLocal9);
@@ -3549,7 +3504,7 @@ int sub_0000000140C37910(D2GameStrc* pArg1, UNIT* pArg2)
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0xA51);
     unsigned char nLocal2 = pArg1->gameVersion;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
-    if (!pLocal3 || ((short*)&pLocal3->awSubMissile)[0] < 0)
+    if (!pLocal3 || ((short*)&pLocal3->SubMissile)[0] < 0)
         return 2;
     int nLocal4 = MISSILE_GetSkill(pArg2);
     D2SkillsTxt* pLocal5 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal4);
@@ -3559,20 +3514,20 @@ int sub_0000000140C37910(D2GameStrc* pArg1, UNIT* pArg2)
     UNIT* pLocal7 = SUNIT_GetOwner(pArg1, pArg2);
     if (!pLocal7)
         return sub_0000000140C30D70(pArg1, pArg2);
-    int nLocal8 = ((int*)&pLocal3->dwPar)[1];
+    int nLocal8 = ((int*)&pLocal3->Param)[1];
     if (nLocal8 <= 0)
     {
-        nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, pLocal7, (unsigned int)(pLocal5->dwAuraRangeCalc), nLocal4, nLocal6);
+        nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, pLocal7, (unsigned int)(pLocal5->aurarangecalc), nLocal4, nLocal6);
         nLocal8 = nLocal8 < 1 ? 1 : nLocal8;
     }
-    int nLocal9 = ((int*)&pLocal3->dwPar)[0];
+    int nLocal9 = ((int*)&pLocal3->Param)[0];
     if (nLocal9 <= 0)
     {
-        nLocal9 = sub_0000000140AE7590(pArg1->gameVersion, pLocal7, (unsigned int)(((int*)&pLocal5->dwCalc)[3]), nLocal4, nLocal6);
+        nLocal9 = sub_0000000140AE7590(pArg1->gameVersion, pLocal7, (unsigned int)(((int*)&pLocal5->calc)[3]), nLocal4, nLocal6);
         nLocal9 = nLocal9 < 1 ? 1 : nLocal9;
     }
     int nLocal10 = MISSILE_GetRemainingFrames(pArg2);
-    if (nLocal10 > ((int*)&pLocal3->dwPar)[2] && nLocal10 < ((int*)&pLocal3->dwPar)[3] && !(nLocal10 % nLocal9))
+    if (nLocal10 > ((int*)&pLocal3->Param)[2] && nLocal10 < ((int*)&pLocal3->Param)[3] && !(nLocal10 % nLocal9))
     {
         D2SeedStrc* pLocal11 = UNITS_GetSeed(pArg2);
         int nLocal12 = sub_0000000140AF1BE0(pArg2);
@@ -3588,11 +3543,11 @@ int sub_0000000140C37910(D2GameStrc* pArg1, UNIT* pArg2)
         tLocal15.p10 = pArg2;
         tLocal15.nDX = UnitGetGameX(pArg2) + nLocal13;
         tLocal15.nDY = UnitGetGameY(pArg2) + nLocal14;
-        tLocal15.n34 = ((int*)&pLocal3->dwPar)[4];
+        tLocal15.n34 = ((int*)&pLocal3->Param)[4];
         tLocal15.n3C = nLocal4;
         tLocal15.n40 = nLocal6;
         tLocal15.n68 = GetUnitCastId(pArg2);
-        tLocal15.n20 = ((short*)&pLocal3->awSubMissile)[0];
+        tLocal15.n20 = ((short*)&pLocal3->SubMissile)[0];
         MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal15));
     }
     return sub_0000000140C30D70(pArg1, pArg2);
@@ -3614,9 +3569,9 @@ int MISSMODE_SrvDo_RegenerateLifeAndMana(D2GameStrc* ptGame, UNIT* hMissile)
         return sub_0000000140C30D70(ptGame, hMissile);
     int nLevel = MISSILE_GetLevel(hMissile);
     int nFrame = MISSILE_GetRemainingFrames(hMissile);
-    if (nFrame == ptMissilesTxt->dwPar[0])
+    if (nFrame == ptMissilesTxt->Param[0])
     {
-        int nPercentLife = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->dwCalc[0]), nSkillId, nLevel);
+        int nPercentLife = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->calc[0]), nSkillId, nLevel);
         if (nPercentLife > 0)
         {
             int nLife = StatsGetCurrentStat(hOwner, 6, 0) >> 8;
@@ -3628,11 +3583,11 @@ int MISSMODE_SrvDo_RegenerateLifeAndMana(D2GameStrc* ptGame, UNIT* hMissile)
                 nLife = nLife < nMaxLife ? nLife : nMaxLife;
                 nLife <<= 8;
                 STATLIST_SetUnitStat(hOwner, 6, nLife, 0);
-                if (ptMissilesTxt->wHitOverlay > 0 && ptMissilesTxt->wHitOverlay < DataTablesGetNumOverlays(ptGame->gameVersion))
-                    UNITS_SetOverlay(hOwner, (int)(ptMissilesTxt->wHitOverlay), 0);
+                if (ptMissilesTxt->ProgOverlay > 0 && ptMissilesTxt->ProgOverlay < DataTablesGetNumOverlays(ptGame->gameVersion))
+                    UNITS_SetOverlay(hOwner, (int)(ptMissilesTxt->ProgOverlay), 0);
             }
         }
-        int nPercentMana = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->dwCalc[1]), nSkillId, nLevel);
+        int nPercentMana = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->calc[1]), nSkillId, nLevel);
         if (nPercentMana > 0)
         {
             int nMana = StatsGetCurrentStat(hOwner, 8, 0) >> 8;
@@ -3644,8 +3599,8 @@ int MISSMODE_SrvDo_RegenerateLifeAndMana(D2GameStrc* ptGame, UNIT* hMissile)
                 nMana = nMana < nMaxMana ? nMana : nMaxMana;
                 nMana <<= 8;
                 STATLIST_SetUnitStat(hOwner, 8, nMana, 0);
-                if (ptMissilesTxt->wHitOverlay > 0 && ptMissilesTxt->wHitOverlay < DataTablesGetNumOverlays(ptGame->gameVersion))
-                    UNITS_SetOverlay(hOwner, (int)(ptMissilesTxt->wHitOverlay), 0);
+                if (ptMissilesTxt->ProgOverlay > 0 && ptMissilesTxt->ProgOverlay < DataTablesGetNumOverlays(ptGame->gameVersion))
+                    UNITS_SetOverlay(hOwner, (int)(ptMissilesTxt->ProgOverlay), 0);
             }
         }
     }
@@ -3668,28 +3623,28 @@ int MISSMODE_SrvDo_RegenerateManaAndFire(D2GameStrc* ptGame, UNIT* hMissile)
         return sub_0000000140C30D70(ptGame, hMissile);
     int nLevel = MISSILE_GetLevel(hMissile);
     int nFrame = MISSILE_GetRemainingFrames(hMissile);
-    if (nFrame == ptMissilesTxt->dwPar[0])
+    if (nFrame == ptMissilesTxt->Param[0])
     {
         int nMana = StatsGetCurrentStat(hOwner, 8, 0) >> 8;
         int nMaxMana = sub_0000000140916110(hOwner) >> 8;
         if (nMana < nMaxMana)
         {
-            int nPercentMana = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->dwCalc[1]), nSkillId, nLevel);
+            int nPercentMana = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->calc[1]), nSkillId, nLevel);
 #line 2804 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
     nMana += ((int(*)(int, int, int, const char*, int))sub_000000014040F460)(nMaxMana, nPercentMana, 100, __FILE__, __LINE__);
             nMana = nMana < nMaxMana ? nMana : nMaxMana;
             nMana <<= 8;
             STATLIST_SetUnitStat(hOwner, 8, nMana, 0);
-            if (ptMissilesTxt->wHitOverlay > 0 && ptMissilesTxt->wHitOverlay < DataTablesGetNumOverlays(ptGame->gameVersion))
-                UNITS_SetOverlay(hOwner, (int)(ptMissilesTxt->wHitOverlay), 0);
+            if (ptMissilesTxt->ProgOverlay > 0 && ptMissilesTxt->ProgOverlay < DataTablesGetNumOverlays(ptGame->gameVersion))
+                UNITS_SetOverlay(hOwner, (int)(ptMissilesTxt->ProgOverlay), 0);
         }
     }
-    if (ptMissilesTxt->awSubMissile[0] >= 0 && nFrame == ptMissilesTxt->dwPar[1])
+    if (ptMissilesTxt->SubMissile[0] >= 0 && nFrame == ptMissilesTxt->Param[1])
     {
         D2MissileStrc tMissile;
         memset(&tMissile, 0, sizeof(D2MissileStrc));
         tMissile.nFlags = 0x2000;
-        tMissile.n20 = ptMissilesTxt->awSubMissile[0];
+        tMissile.n20 = ptMissilesTxt->SubMissile[0];
         tMissile.p08 = hOwner;
         tMissile.p10 = hMissile;
         tMissile.n3C = MISSILE_GetSkill(hMissile);
@@ -3705,7 +3660,7 @@ int MISSMODE_SrvDo_RainAroundUnit(D2GameStrc* ptGame, UNIT* hMissile)
 {
 #line 2841 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
     D2MissilesTxt* ptMissilesTxt = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__)));
-    if (!ptMissilesTxt || ptMissilesTxt->awSubMissile[0] < 0)
+    if (!ptMissilesTxt || ptMissilesTxt->SubMissile[0] < 0)
         return 2;
     int nSkillId = MISSILE_GetSkill(hMissile);
     const D2SkillsTxt* ptSkill = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
@@ -3721,19 +3676,19 @@ int MISSMODE_SrvDo_RainAroundUnit(D2GameStrc* ptGame, UNIT* hMissile)
         return 2;
     }
     sub_0000000140C36680(ptGame, hMissile);
-    int nDelay = ptMissilesTxt->dwPar[0] < 1 ? 1 : ptMissilesTxt->dwPar[0];
+    int nDelay = ptMissilesTxt->Param[0] < 1 ? 1 : ptMissilesTxt->Param[0];
     if (MISSILE_GetRemainingFrames(hMissile) % nDelay == 0)
     {
         D2MissileStrc tMissile;
         memset(&tMissile, 0, sizeof(D2MissileStrc));
         tMissile.nFlags = 2;
-        tMissile.n20 = ptMissilesTxt->awSubMissile[0];
+        tMissile.n20 = ptMissilesTxt->SubMissile[0];
         tMissile.p08 = hTarget;
         tMissile.p10 = hMissile;
         tMissile.n3C = MISSILE_GetSkill(hMissile);
         tMissile.n40 = MISSILE_GetLevel(hMissile);
         tMissile.n68 = GetUnitCastId(hMissile);
-        int nRange = ptMissilesTxt->dwPar[1];
+        int nRange = ptMissilesTxt->Param[1];
         tMissile.nDX = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(hTarget)), nRange * 2 + 1) - nRange;
         tMissile.nDY = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(hTarget)), nRange * 2 + 1) - nRange;
         UNIT* hChild = MISSILES_CreateMissileFromParams(ptGame, (MissileParams*)&tMissile);
@@ -3754,7 +3709,7 @@ int sub_0000000140C38870(D2GameStrc* pArg1, UNIT* pArg2)
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0xB56);
     unsigned char nLocal2 = pArg1->gameVersion;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
-    if (!pLocal3 || ((short*)&pLocal3->awSubMissile)[0] < 0)
+    if (!pLocal3 || ((short*)&pLocal3->SubMissile)[0] < 0)
         return 2;
     UNIT* pLocal4 = SUNIT_GetOwner(pArg1, pArg2);
     if (!pLocal4)
@@ -3774,7 +3729,7 @@ int sub_0000000140C38870(D2GameStrc* pArg1, UNIT* pArg2)
         tLocal7.n3C = MISSILE_GetSkill(pArg2);
         tLocal7.n40 = MISSILE_GetLevel(pArg2);
         tLocal7.n68 = GetUnitCastId(pArg2);
-        tLocal7.n20 = ((short*)&pLocal3->awSubMissile)[0];
+        tLocal7.n20 = ((short*)&pLocal3->SubMissile)[0];
         tLocal7.nDX = nLocal5;
         tLocal7.nDY = nLocal6;
         MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal7));
@@ -3791,7 +3746,7 @@ int sub_0000000140C38A90(D2GameStrc* pArg1, UNIT* pArg2)
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0xB85);
     unsigned char nLocal2 = pArg1->gameVersion;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
-    if (!pLocal3 || ((short*)&pLocal3->awSubMissile)[0] < 0)
+    if (!pLocal3 || ((short*)&pLocal3->SubMissile)[0] < 0)
         return 2;
     if (sub_0000000140A65920((D2DynamicPathStrc*)(UnitGetPath(pArg2))))
     {
@@ -3803,7 +3758,7 @@ int sub_0000000140C38A90(D2GameStrc* pArg1, UNIT* pArg2)
         tLocal4.n3C = MISSILE_GetSkill(pArg2);
         tLocal4.n40 = MISSILE_GetLevel(pArg2);
         tLocal4.n68 = GetUnitCastId(pArg2);
-        tLocal4.n20 = ((short*)&pLocal3->awSubMissile)[0];
+        tLocal4.n20 = ((short*)&pLocal3->SubMissile)[0];
         MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal4));
     }
     return sub_0000000140C343E0(pArg1, pArg2);
@@ -3821,17 +3776,17 @@ int sub_0000000140C38C20(D2GameStrc* pArg1, UNIT* pArg2)
     int nLocal5 = 0;
     for (; nLocal5 < 3; ++nLocal5)
     {
-        if (((short*)&pLocal3->awSubMissile)[nLocal5] < 0 || ((int*)&pLocal3->dwPar)[nLocal5 + 1] <= 0)
+        if (((short*)&pLocal3->SubMissile)[nLocal5] < 0 || ((int*)&pLocal3->Param)[nLocal5 + 1] <= 0)
             break;
     }
     if (nLocal5 <= 0)
         return 2;
-    if (nLocal4 < ((int*)&pLocal3->dwPar)[0])
+    if (nLocal4 < ((int*)&pLocal3->Param)[0])
         return sub_0000000140C33EC0(pArg1, pArg2);
     int nLocal6 = UnitGetGameX(pArg2);
     sub_0000000140A3EC10(UNITS_GetSeed(pArg2), nLocal6);
     int nLocal7 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), nLocal5);
-    int nLocal8 = ((int*)&pLocal3->dwPar)[nLocal7 + 1];
+    int nLocal8 = ((int*)&pLocal3->Param)[nLocal7 + 1];
     if (nLocal4 % nLocal8)
         return sub_0000000140C33EC0(pArg1, pArg2);
     D2MissileStrc tLocal9;
@@ -3841,7 +3796,7 @@ int sub_0000000140C38C20(D2GameStrc* pArg1, UNIT* pArg2)
     tLocal9.n3C = MISSILE_GetSkill(pArg2);
     tLocal9.n40 = MISSILE_GetLevel(pArg2);
     tLocal9.n68 = GetUnitCastId(pArg2);
-    tLocal9.n20 = ((short*)&pLocal3->awSubMissile)[nLocal7];
+    tLocal9.n20 = ((short*)&pLocal3->SubMissile)[nLocal7];
     UNIT* pLocal10 = MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal9));
     if (pLocal10)
         MISSMODE_SrvDmgHitHandler(pArg1, pLocal10, nullptr, 1);
@@ -3856,7 +3811,7 @@ int sub_0000000140C38EC0(D2GameStrc* pArg1, UNIT* pArg2)
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3)
         return 2;
-    int nLocal4 = ((int*)&pLocal3->dwPar)[0] < 1 ? 1 : ((int*)&pLocal3->dwPar)[0];
+    int nLocal4 = ((int*)&pLocal3->Param)[0] < 1 ? 1 : ((int*)&pLocal3->Param)[0];
     if (MISSILE_GetRemainingFrames(pArg2) % nLocal4)
         return sub_0000000140C30D70(pArg1, pArg2);
     D2SeedStrc* pLocal5 = UNITS_GetSeed(pArg2);
@@ -3909,7 +3864,7 @@ int MISSMODE_SrvHit01_Fireball_ExplodingArrow_FreezingArrowExplosion(D2GameStrc*
     UNIT* hOwner = SUNIT_GetOwner(ptGame, hMissile);
     if (!hOwner)
         return 1;
-    int nRange = ptMissilesTxt->dwHitPar[0];
+    int nRange = ptMissilesTxt->sHitPar[0];
     if (nRange <= 0)
     {
         int nSkillId = MISSILE_GetSkill(hMissile);
@@ -3917,25 +3872,25 @@ int MISSMODE_SrvHit01_Fireball_ExplodingArrow_FreezingArrowExplosion(D2GameStrc*
         const D2SkillsTxt* ptSkill = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
         if (!ptSkill)
             return 1;
-        nRange = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->dwCalc[0]), nSkillId, nLevel);
+        nRange = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->calc[0]), nSkillId, nLevel);
         nRange = nRange < 1 ? 1 : nRange;
     }
     int nX = UnitGetGameX(hMissile);
     int nY = UnitGetGameY(hMissile);
     D2DamageStrc tDamage = {};
     MISSMODE_GetDamageValue(ptGame, hMissile, hTarget, (Object_140C328E0_1*)&tDamage);
-    tDamage.dwHitFlags |= ptMissilesTxt->dwHitFlags;
-    tDamage.wResultFlags |= ptMissilesTxt->wResultFlags;
+    tDamage.dwHitFlags |= ptMissilesTxt->HitFlags;
+    tDamage.wResultFlags |= ptMissilesTxt->ResultFlags;
     tDamage.nSkillId = MISSILE_GetSkill(hMissile);
     sub_0000000140C315D0(ptGame, hMissile, hTarget, &tDamage);
     D2OptionalAreaStrc tArea;
     unsigned int dwFilter = 0;
-    if (ptMissilesTxt->bNextHit)
+    if (ptMissilesTxt->NextHit)
     {
         dwFilter = 0x88583;
         D2AreaHitStrc tHit;
         tHit.nCastId = GetUnitCastId(hMissile);
-        tHit.nFrames = ptMissilesTxt->nNextDelay;
+        tHit.nFrames = ptMissilesTxt->NextDelay;
         tHit.hOwner = hOwner;
         tHit.nSkillId = MISSILE_GetSkill(hMissile);
         tArea = tHit;
@@ -3957,7 +3912,7 @@ int MISSMODE_SrvHit24_PantherPotOrange(D2GameStrc* ptGame, UNIT* hMissile, UNIT*
     UNIT* hOwner = SUNIT_GetOwner(ptGame, hMissile);
     if (!hOwner)
         return 1;
-    int nRange = ptMissilesTxt->dwHitPar[0];
+    int nRange = ptMissilesTxt->sHitPar[0];
     if (nRange <= 0)
     {
         int nSkillId = MISSILE_GetSkill(hMissile);
@@ -3965,15 +3920,15 @@ int MISSMODE_SrvHit24_PantherPotOrange(D2GameStrc* ptGame, UNIT* hMissile, UNIT*
         const D2SkillsTxt* ptSkill = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
         if (!ptSkill)
             return 1;
-        nRange = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->dwCalc[0]), nSkillId, nLevel);
+        nRange = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->calc[0]), nSkillId, nLevel);
         nRange = nRange < 1 ? 1 : nRange;
     }
     int nX = UnitGetGameX(hMissile);
     int nY = UnitGetGameY(hMissile);
     D2DamageStrc tDamage = {};
     MISSMODE_FillDamageParams(ptGame, hOwner, hMissile, hTarget, &tDamage);
-    tDamage.dwHitFlags |= ptMissilesTxt->dwHitFlags;
-    tDamage.wResultFlags |= ptMissilesTxt->wResultFlags;
+    tDamage.dwHitFlags |= ptMissilesTxt->HitFlags;
+    tDamage.wResultFlags |= ptMissilesTxt->ResultFlags;
     int nOldCastId = GetUnitCastId(hOwner);
     UnitSetCastId(hOwner, GetUnitCastId(hMissile));
     sub_0000000140BF3B60(ptGame, hOwner, nX, nY, nRange, &tDamage, 0, g_0000000145D1DE1F);
@@ -3990,7 +3945,7 @@ static int sub_0000000140C398A0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
     D2MissilesTxt* pLocal4 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal3, nLocal2));
     if (pLocal4)
     {
-        nLocal1 = ((int*)&pLocal4->dwHitPar)[nArg3];
+        nLocal1 = ((int*)&pLocal4->sHitPar)[nArg3];
         if (nLocal1 <= 0)
         {
             int nLocal5 = MISSILE_GetSkill(pArg2);
@@ -4000,7 +3955,7 @@ static int sub_0000000140C398A0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
                 int nLocal7 = MISSILE_GetLevel(pArg2);
                 UNIT* pLocal8 = SUNIT_GetOwner(pArg1, pArg2);
                 if (pLocal8)
-                    nLocal1 = sub_0000000140AE7590(pArg1->gameVersion, pLocal8, (unsigned int)(((int*)&pLocal6->dwCalc)[nArg3]), nLocal5, nLocal7);
+                    nLocal1 = sub_0000000140AE7590(pArg1->gameVersion, pLocal8, (unsigned int)(((int*)&pLocal6->calc)[nArg3]), nLocal5, nLocal7);
             }
         }
     }
@@ -4027,8 +3982,8 @@ int MISSMODE_SrvHit_AreaDamageWithLength(D2GameStrc* ptGame, UNIT* hMissile, UNI
     int nY = UnitGetGameY(hMissile);
     D2DamageStrc tDamage = {};
     MISSMODE_FillDamageParams(ptGame, hOwner, hMissile, hTarget, &tDamage);
-    tDamage.dwHitFlags |= ptMissilesTxt->dwHitFlags;
-    tDamage.wResultFlags |= ptMissilesTxt->wResultFlags | 1;
+    tDamage.dwHitFlags |= ptMissilesTxt->HitFlags;
+    tDamage.wResultFlags |= ptMissilesTxt->ResultFlags | 1;
     tDamage.nStunLength = nLength;
     tDamage.nHitClass = 96;
     int nOldCastId = GetUnitCastId(hOwner);
@@ -4048,9 +4003,9 @@ int sub_0000000140C39C90(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
         return 3;
     if (!pArg3)
         pArg3 = pArg2;
-    int nLocal4 = ((int*)&pLocal3->dwHitPar)[2];
-    int nLocal5 = ((int*)&pLocal3->dwHitPar)[1];
-    int nLocal6 = ((int*)&pLocal3->dwHitPar)[0];
+    int nLocal4 = ((int*)&pLocal3->sHitPar)[2];
+    int nLocal5 = ((int*)&pLocal3->sHitPar)[1];
+    int nLocal6 = ((int*)&pLocal3->sHitPar)[0];
     int nLocal7 = GetUnitCastId(pArg2);
     int nLocal8 = MISSILE_GetLevel(pArg2);
     int nLocal9 = MISSILE_GetSkill(pArg2);
@@ -4068,7 +4023,7 @@ int MISSMODE_SrvHit44_ExplodingJavelin(D2GameStrc* ptGame, UNIT* hMissile, UNIT*
     if (!ptMissilesTxt)
         return 1;
     UNIT* hOwner = SUNIT_GetOwner(ptGame, hMissile);
-    int nRange = ptMissilesTxt->dwHitPar[0];
+    int nRange = ptMissilesTxt->sHitPar[0];
     if (!nRange)
     {
         int nSkillId = MISSILE_GetSkill(hMissile);
@@ -4076,15 +4031,15 @@ int MISSMODE_SrvHit44_ExplodingJavelin(D2GameStrc* ptGame, UNIT* hMissile, UNIT*
         const D2SkillsTxt* ptSkill = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
         if (!ptSkill)
             return 1;
-        nRange = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->dwAuraRangeCalc), nSkillId, nLevel);
+        nRange = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->aurarangecalc), nSkillId, nLevel);
         nRange = nRange < 1 ? 1 : nRange;
     }
     int nX = UnitGetGameX(hMissile);
     int nY = UnitGetGameY(hMissile);
     D2DamageStrc tDamage = {};
     MISSMODE_FillDamageParams(ptGame, hOwner, hMissile, hTarget, &tDamage);
-    tDamage.wResultFlags |= ptMissilesTxt->wResultFlags;
-    tDamage.dwHitFlags |= ptMissilesTxt->dwHitFlags;
+    tDamage.wResultFlags |= ptMissilesTxt->ResultFlags;
+    tDamage.dwHitFlags |= ptMissilesTxt->HitFlags;
     int nOldCastId = GetUnitCastId(hOwner);
     UnitSetCastId(hOwner, GetUnitCastId(hMissile));
     if (!sub_0000000140BF3B60(ptGame, hOwner, nX, nY, nRange, &tDamage, 0, g_0000000145D1DE1F))
@@ -4117,13 +4072,13 @@ int MISSMODE_SrvHit07_HolyBolt_FistOfTheHeavenBolt(D2GameStrc* ptGame, UNIT* hMi
     int nSkillId = MISSILE_GetSkill(hMissile);
     int nLevel = MISSILE_GetLevel(hMissile);
     UNIT* hOwner = SUNIT_GetOwner(ptGame, hMissile);
-    if (ptMissilesTxt->dwHitPar[0] && hOwner && (SUNIT_CanPetBeTargetedBySkill(ptGame, hOwner, hTarget, nSkillId) || SUNIT_CanAllyBeTargetedBySkill(ptGame, hOwner, hTarget, nSkillId)))
+    if (ptMissilesTxt->sHitPar[0] && hOwner && (SUNIT_CanPetBeTargetedBySkill(ptGame, hOwner, hTarget, nSkillId) || SUNIT_CanAllyBeTargetedBySkill(ptGame, hOwner, hTarget, nSkillId)))
     {
         const D2SkillsTxt* ptSkill = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
         if (!ptSkill)
             return 1;
-        int nMinimum = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->dwCalc[0]), nSkillId, nLevel) << 8;
-        int nMaximum = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->dwCalc[1]), nSkillId, nLevel) << 8;
+        int nMinimum = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->calc[0]), nSkillId, nLevel) << 8;
+        int nMaximum = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->calc[1]), nSkillId, nLevel) << 8;
         int nHealing = sub_0000000140491100(UNITS_GetSeed(hMissile), nMaximum - nMinimum) + nMinimum;
         if (nHealing <= 0)
             nHealing = MISSMODE_RollDamageValue(hMissile, 21, 22, -1);
@@ -4131,9 +4086,9 @@ int MISSMODE_SrvHit07_HolyBolt_FistOfTheHeavenBolt(D2GameStrc* ptGame, UNIT* hMi
         int nMaxLife = StatsGetCurrentMaxHP(hTarget);
         nLife = nLife < nMaxLife ? nLife : nMaxLife;
         STATLIST_SetUnitStat(hTarget, 6, nLife, 0);
-        if (ptMissilesTxt->wHitOverlay > 0)
-            UNITS_SetOverlay(hTarget, (int)(ptMissilesTxt->wHitOverlay), 0);
-        if (ptMissilesTxt->dwHitPar[2] == 1 || ptMissilesTxt->dwHitPar[2] == 3)
+        if (ptMissilesTxt->ProgOverlay > 0)
+            UNITS_SetOverlay(hTarget, (int)(ptMissilesTxt->ProgOverlay), 0);
+        if (ptMissilesTxt->sHitPar[2] == 1 || ptMissilesTxt->sHitPar[2] == 3)
             return 1;
         else
             return 0;
@@ -4142,7 +4097,7 @@ int MISSMODE_SrvHit07_HolyBolt_FistOfTheHeavenBolt(D2GameStrc* ptGame, UNIT* hMi
     switch (UnitGetType(hTarget))
     {
     case 1:
-        switch (ptMissilesTxt->dwHitPar[1])
+        switch (ptMissilesTxt->sHitPar[1])
         {
         case 0:
             bHit = true;
@@ -4159,21 +4114,21 @@ int MISSMODE_SrvHit07_HolyBolt_FistOfTheHeavenBolt(D2GameStrc* ptGame, UNIT* hMi
         }
         break;
     case 0:
-        bHit = ptMissilesTxt->dwHitPar[1] == 0;
+        bHit = ptMissilesTxt->sHitPar[1] == 0;
         break;
     default:
         return 4;
     }
     if (bHit)
     {
-        if (ptMissilesTxt->dwHitPar[2] == 2 || ptMissilesTxt->dwHitPar[2] == 3)
+        if (ptMissilesTxt->sHitPar[2] == 2 || ptMissilesTxt->sHitPar[2] == 3)
             return 3;
         else
             return 2;
     }
     else
     {
-        if (ptMissilesTxt->an9C[0] > 0)
+        if (ptMissilesTxt->dParam[0] > 0)
             return 2;
     }
     return 4;
@@ -4207,14 +4162,14 @@ int MISSMODE_SrvHit06_SpawnMonster(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3)
         return 1;
-    if (((int*)&pLocal3->dwHitPar)[0] < 0 || ((int*)&pLocal3->dwHitPar)[0] >= DataTablesGetMonsterCount(pArg1->gameVersion))
+    if (((int*)&pLocal3->sHitPar)[0] < 0 || ((int*)&pLocal3->sHitPar)[0] >= DataTablesGetMonsterCount(pArg1->gameVersion))
         return 1;
     int nLocal4 = 1;
-    if (((int*)&pLocal3->dwHitPar)[1] >= 0 && ((int*)&pLocal3->dwHitPar)[1] < 16)
-        nLocal4 = ((int*)&pLocal3->dwHitPar)[1];
+    if (((int*)&pLocal3->sHitPar)[1] >= 0 && ((int*)&pLocal3->sHitPar)[1] < 16)
+        nLocal4 = ((int*)&pLocal3->sHitPar)[1];
     int nLocal5 = UnitGetGameY(pArg2);
     int nLocal6 = UnitGetGameX(pArg2);
-    int nLocal7 = ((int*)&pLocal3->dwHitPar)[0];
+    int nLocal7 = ((int*)&pLocal3->sHitPar)[0];
     ROOM* pLocal8 = UnitGetRoom(pArg2);
     sub_0000000140D8B680(pArg1, pLocal8, nLocal7, nLocal6, nLocal5, nLocal4, 0);
     return 1;
@@ -4237,26 +4192,26 @@ int MISSMODE_SrvHit09_ImmolationArrow(D2GameStrc* ptGame, UNIT* hMissile, UNIT* 
     {
         STATLIST_SetUnitStat(hMissile, 56, 0, 0);
         STATLIST_SetUnitStat(hMissile, 134, 0, 0);
-        int nFireRange = ptMissilesTxt->dwHitPar[0];
+        int nFireRange = ptMissilesTxt->sHitPar[0];
         if (nFireRange <= 0)
         {
-            nFireRange = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->dwCalc[0]), nSkillId, nLevel);
+            nFireRange = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->calc[0]), nSkillId, nLevel);
             nFireRange = nFireRange < 1 ? 1 : nFireRange;
         }
 #line 3597 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-        int nFrames = sub_0000000140AE7410(ptGame->gameVersion, hMissile, hOwner, (unsigned int)(ptMissilesTxt->dwSubCalc[0]), UnitGetClassEx(hMissile, __FILE__, __LINE__), nLevel);
+        int nFrames = sub_0000000140AE7410(ptGame->gameVersion, hMissile, hOwner, (unsigned int)(((int*)&ptMissilesTxt->SHitCalc1)[0]), UnitGetClassEx(hMissile, __FILE__, __LINE__), nLevel);
         MISSMODE_CreateImmolationArrowHitSubmissiles(ptGame, hMissile, nFireRange, ((short*)&ptMissilesTxt->nHitSubMissile)[0], nFrames);
     }
-    int nRange = ptMissilesTxt->dwHitPar[1];
+    int nRange = ptMissilesTxt->sHitPar[1];
     if (nRange <= 0)
     {
-        nRange = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->dwCalc[1]), nSkillId, nLevel);
+        nRange = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->calc[1]), nSkillId, nLevel);
         nRange = nRange < 1 ? 1 : nRange;
     }
     D2DamageStrc tDamage = {};
     MISSMODE_GetDamageValue(ptGame, hMissile, hTarget, (Object_140C328E0_1*)&tDamage);
-    tDamage.dwHitFlags |= ptMissilesTxt->dwHitFlags;
-    tDamage.wResultFlags |= ptMissilesTxt->wResultFlags;
+    tDamage.dwHitFlags |= ptMissilesTxt->HitFlags;
+    tDamage.wResultFlags |= ptMissilesTxt->ResultFlags;
     int nOldCastId = GetUnitCastId(hOwner);
     UnitSetCastId(hOwner, GetUnitCastId(hMissile));
     sub_0000000140BF3B60(ptGame, hOwner, UnitGetGameX(hMissile), UnitGetGameY(hMissile), nRange, &tDamage, 0, g_0000000145D1DE1F);
@@ -4276,7 +4231,7 @@ static void MISSMODE_SetGuidedMissileTarget(D2GameStrc* pArg1, UNIT* pArg2, UNIT
         pArg3 = nullptr;
     int nLocal4 = MISSILE_GetLevel(pArg2) - 1;
     int nLocal5 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0xE39);
-    int nLocal6 = pLocal3->dwRangeCalc;
+    int nLocal6 = pLocal3->Range;
     UNIT* pLocal7 = SUNIT_GetOwner(pArg1, pArg2);
     unsigned char nLocal8 = pArg1->gameVersion;
     int nLocal9 = sub_0000000140AE7410(nLocal8, pArg2, pLocal7, (unsigned int)nLocal6, nLocal5, nLocal4);
@@ -4315,7 +4270,7 @@ static int MISSMODE_FindGuidedMissileTarget(D2GameStrc* pArg1, UNIT* pArg2)
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3)
         return 1;
-    int nLocal4 = ((int*)&pLocal3->dwPar)[1];
+    int nLocal4 = ((int*)&pLocal3->Param)[1];
     if (sub_0000000140AF1860(pArg2) & 4)
         return 1;
     UNIT* pLocal5 = SUNIT_GetOwner(pArg1, pArg2);
@@ -4381,7 +4336,7 @@ int MISSMODE_SrvHit12_ChainLightning_LightningStrike(D2GameStrc* pArg1, UNIT* pA
         return 3;
     int nLocal6 = UnitGetGameX(pArg2);
     int nLocal7 = UnitGetGameY(pArg2);
-    int nLocal8 = ((int*)&pLocal3->dwHitPar)[0];
+    int nLocal8 = ((int*)&pLocal3->sHitPar)[0];
     if (nLocal8 <= 0)
     {
         int nLocal9 = MISSILE_GetSkill(pArg2);
@@ -4389,7 +4344,7 @@ int MISSMODE_SrvHit12_ChainLightning_LightningStrike(D2GameStrc* pArg1, UNIT* pA
         D2SkillsTxt* pLocal11 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal9);
         if (!pLocal11)
             return 3;
-        nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, pLocal4, (unsigned int)(pLocal11->dwAuraRangeCalc), nLocal9, nLocal10);
+        nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, pLocal4, (unsigned int)(pLocal11->aurarangecalc), nLocal9, nLocal10);
         nLocal8 = nLocal8 < 1 ? 1 : nLocal8;
     }
     UNIT* pLocal12 = pArg3;
@@ -4418,7 +4373,7 @@ int MISSMODE_SrvHit12_ChainLightning_LightningStrike(D2GameStrc* pArg1, UNIT* pA
     {
         sub_0000000140AF1CA0(pLocal16, nLocal5 - 1);
         D2SkillsTxt* pLocal17 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, tLocal15.n3C);
-        int nLocal18 = sub_0000000140AE7590(pArg1->gameVersion, pLocal4, (unsigned int)(((int*)&pLocal17->dwCalc)[0]), tLocal15.n3C, tLocal15.n40);
+        int nLocal18 = sub_0000000140AE7590(pArg1->gameVersion, pLocal4, (unsigned int)(((int*)&pLocal17->calc)[0]), tLocal15.n3C, tLocal15.n40);
         sub_0000000140C30350(pLocal4, (UNIT**)(&pLocal16), 1, pArg3, pLocal12, (unsigned short)(nLocal18 - (nLocal5 - 1)));
     }
     return 3;
@@ -4436,23 +4391,23 @@ int MISSMODE_SrvHit13_GlacialSpike_HellMeteorDown(D2GameStrc* ptGame, UNIT* hMis
     const D2SkillsTxt* ptSkill = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
     if (!ptSkill)
         return 1;
-    int nRange = ptMissilesTxt->dwHitPar[0];
+    int nRange = ptMissilesTxt->sHitPar[0];
     if (nRange <= 0)
     {
-        nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)SUNIT_GetOwner(ptGame, hMissile), (unsigned int)(ptSkill->dwAuraRangeCalc), nSkillId, nLevel);
+        nRange = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)SUNIT_GetOwner(ptGame, hMissile), (unsigned int)(ptSkill->aurarangecalc), nSkillId, nLevel);
         nRange = nRange < 1 ? 1 : nRange;
     }
-    int nLength = ptMissilesTxt->dwHitPar[1];
+    int nLength = ptMissilesTxt->sHitPar[1];
     if (nLength <= 0)
-        nLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)SUNIT_GetOwner(ptGame, hMissile), (unsigned int)(ptSkill->dwAuraLenCalc), nSkillId, nLevel);
+        nLength = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)SUNIT_GetOwner(ptGame, hMissile), (unsigned int)(ptSkill->auralencalc), nSkillId, nLevel);
     int nX = UnitGetGameX(hMissile);
     int nY = UnitGetGameY(hMissile);
     D2DamageStrc tDamage = {};
     MISSMODE_GetDamageValue(ptGame, hMissile, hTarget, (Object_140C328E0_1*)&tDamage);
     if (nLength > 0)
         MISSMODE_SetElementalLength(ptGame, hMissile, hTarget, (Object_140C32D60_1*)&tDamage, nLength);
-    tDamage.dwHitFlags |= ptMissilesTxt->dwHitFlags;
-    tDamage.wResultFlags |= ptMissilesTxt->wResultFlags;
+    tDamage.dwHitFlags |= ptMissilesTxt->HitFlags;
+    tDamage.wResultFlags |= ptMissilesTxt->ResultFlags;
     UNIT* hOwner = SUNIT_GetOwner(ptGame, hMissile);
     int nOldCastId = 0;
     if (hOwner)
@@ -4492,7 +4447,7 @@ int sub_0000000140C3BB80(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
             continue;
         tLocal4.n20 = ((short*)&pLocal3->nHitSubMissile)[nLocal5];
         UNIT* pLocal6 = MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal4));
-        if (pLocal6 && ((int*)&pLocal3->dwHitPar)[0] > 0)
+        if (pLocal6 && ((int*)&pLocal3->sHitPar)[0] > 0)
         {
             MISSMODE_SrvDmgHitHandler(pArg1, pLocal6, pArg3, 1);
 #line 4079 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
@@ -4524,7 +4479,7 @@ int sub_0000000140C3BD80(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
             continue;
         tLocal4.n20 = ((short*)&pLocal3->nHitSubMissile)[nLocal5];
         UNIT* pLocal6 = MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal4));
-        if (pLocal6 && ((int*)&pLocal3->dwHitPar)[0] > 0)
+        if (pLocal6 && ((int*)&pLocal3->sHitPar)[0] > 0)
             MISSMODE_SrvDmgHitHandler(pArg1, pLocal6, pArg3, 1);
     }
     return 1;
@@ -4579,16 +4534,16 @@ int MISSMODE_SrvHit14_MeteorCenter_CatapultMeteor_RoyalStrikeMeteor(D2GameStrc* 
         return 1;
     int nX = UnitGetGameX(hMissile);
     int nY = UnitGetGameY(hMissile);
-    int nRange = ptMissilesTxt->dwHitPar[0];
+    int nRange = ptMissilesTxt->sHitPar[0];
     if (nRange <= 0)
     {
-        nRange = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->dwAuraRangeCalc), nSkillId, nLevel);
+        nRange = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->aurarangecalc), nSkillId, nLevel);
         nRange = nRange < 1 ? 1 : nRange;
     }
     D2DamageStrc tDamage = {};
     MISSMODE_FillDamageParams(ptGame, hOwner, hMissile, hTarget, &tDamage);
-    tDamage.dwHitFlags |= ptMissilesTxt->dwHitFlags;
-    tDamage.wResultFlags |= ptMissilesTxt->wResultFlags;
+    tDamage.dwHitFlags |= ptMissilesTxt->HitFlags;
+    tDamage.wResultFlags |= ptMissilesTxt->ResultFlags;
     int nResult = 1;
     int nOldCastId = GetUnitCastId(hOwner);
     UnitSetCastId(hOwner, GetUnitCastId(hMissile));
@@ -4598,7 +4553,7 @@ int MISSMODE_SrvHit14_MeteorCenter_CatapultMeteor_RoyalStrikeMeteor(D2GameStrc* 
     if (((short*)&ptMissilesTxt->nHitSubMissile)[0] >= 0)
     {
         int nFireRange = MISSILE_GetSkillMissileRange(ptGame->gameVersion, nSkillId, nLevel);
-        int nFires = ptMissilesTxt->dwHitPar[1] < 1 ? 1 : ptMissilesTxt->dwHitPar[1];
+        int nFires = ptMissilesTxt->sHitPar[1] < 1 ? 1 : ptMissilesTxt->sHitPar[1];
         MISSMODE_CreateMeteor_MoltenBoulderSubmissiles(ptGame, hMissile, ((short*)&ptMissilesTxt->nHitSubMissile)[0], nFireRange, nFires);
     }
     return nResult;
@@ -4644,7 +4599,7 @@ int MISSMODE_SrvHit16_SpiderGoo_VinesTrail_VinesWither(D2GameStrc* pArg1, UNIT* 
         return 0;
     if (pLocal3->wAuraTargetState < 0 || pLocal3->wAuraTargetState >= DataTablesGetNumStates(pArg1->gameVersion))
         return 1;
-    int nLocal5 = sub_0000000140AE7590(pArg1->gameVersion, pLocal4, (unsigned int)(((int*)&pLocal3->dwCalc)[3]), nLocal1, nLocal2);
+    int nLocal5 = sub_0000000140AE7590(pArg1->gameVersion, pLocal4, (unsigned int)(((int*)&pLocal3->calc)[3]), nLocal1, nLocal2);
     nLocal5 = nLocal5 < 5 ? 5 : nLocal5;
     D2StatListStrc* pLocal6 = STATLIST_GetStatListFromUnitAndState(pArg3, pLocal3->wAuraTargetState);
     if (!pLocal6)
@@ -4687,8 +4642,8 @@ int MISSMODE_SrvHit17_Howl(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hTarget)
     int nOwnerLevel = StatsGetCurrentStat(hOwner, 12, 0) + nLevel + sub_0000000140899E90(ptGame->gameVersion, nSkillId);
     if (nOwnerLevel <= StatsGetCurrentStat(hTarget, 12, 0))
         return 0;
-    int nLength = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->dwCalc[1]), nSkillId, nLevel);
-    int nDistance = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->dwCalc[2]), nSkillId, nLevel);
+    int nLength = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->calc[1]), nSkillId, nLevel);
+    int nDistance = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->calc[2]), nSkillId, nLevel);
     sub_0000000140E8EBD0(ptGame, hOwner, hTarget, nSkillId, nLength, nDistance);
     return 0;
 }
@@ -4722,7 +4677,7 @@ int MISSMODE_SrvHit19_FingerMageSpider(D2GameStrc* pArg1, UNIT* pArg2, D2UnitStr
         return 1;
     if (pLocal3->wAuraTargetState < 0 || pLocal3->wAuraTargetState >= DataTablesGetNumStates(pArg1->gameVersion))
         return 1;
-    int nLocal5 = sub_0000000140AE7590(pArg1->gameVersion, pLocal4, (unsigned int)(pLocal3->dwAuraLenCalc), nLocal1, nLocal2);
+    int nLocal5 = sub_0000000140AE7590(pArg1->gameVersion, pLocal4, (unsigned int)(pLocal3->auralencalc), nLocal1, nLocal2);
     nLocal5 = nLocal5 < 5 ? 5 : nLocal5;
     int nLocal6 = pArg1->nFrame + nLocal5;
     D2StatListStrc* pLocal7 = STATLIST_GetStatListFromUnitAndState(pArg3, pLocal3->wAuraTargetState);
@@ -4784,19 +4739,19 @@ int MISSMODE_SrvHit20_LightningFury(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
         return 1;
     int nLocal8 = UnitGetGameX(pArg2);
     int nLocal9 = UnitGetGameY(pArg2);
-    int nLocal10 = ((int*)&pLocal3->dwHitPar)[0];
+    int nLocal10 = ((int*)&pLocal3->sHitPar)[0];
     if (nLocal10 <= 0)
     {
-        nLocal10 = sub_0000000140AE7590(pArg1->gameVersion, pLocal7, (unsigned int)(pLocal6->dwAuraRangeCalc), nLocal4, nLocal5);
+        nLocal10 = sub_0000000140AE7590(pArg1->gameVersion, pLocal7, (unsigned int)(pLocal6->aurarangecalc), nLocal4, nLocal5);
         nLocal10 = nLocal10 < 1 ? 1 : nLocal10;
     }
-    int nLocal11 = ((int*)&pLocal3->dwHitPar)[1];
+    int nLocal11 = ((int*)&pLocal3->sHitPar)[1];
     if (nLocal11 <= 0)
     {
-        nLocal11 = sub_0000000140AE7590(pArg1->gameVersion, pLocal7, (unsigned int)(((int*)&pLocal6->dwCalc)[0]), nLocal4, nLocal5);
+        nLocal11 = sub_0000000140AE7590(pArg1->gameVersion, pLocal7, (unsigned int)(((int*)&pLocal6->calc)[0]), nLocal4, nLocal5);
         nLocal11 = nLocal11 < 1 ? 1 : nLocal11;
     }
-    int nLocal12 = pLocal6->dwAuraFilter;
+    int nLocal12 = pLocal6->aurafilter;
     if (nLocal12 == 0)
         nLocal12 = 0xA783;
     Object_140C3D0A0 tLocal13;
@@ -4830,7 +4785,7 @@ int MISSMODE_SrvHit21_BattleCry(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
         return 1;
     if (pLocal4->wAuraTargetState < 0 || pLocal4->wAuraTargetState > DataTablesGetNumStates(pArg1->gameVersion))
         return 1;
-    int nLocal5 = pLocal4->dwAuraFilter;
+    int nLocal5 = pLocal4->aurafilter;
     if (nLocal5 != 0)
         nLocal5 = 0xA783;
     if (!sub_0000000140BF3CB0(pLocal1, (UNIT*)pArg3, nLocal5))
@@ -4841,7 +4796,7 @@ int MISSMODE_SrvHit21_BattleCry(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
     tLocal6.p08 = pArg3;
     tLocal6.n10 = nLocal2;
     tLocal6.n14 = nLocal3;
-    tLocal6.n18 = sub_0000000140AE7590(pArg1->gameVersion, pLocal1, (unsigned int)(pLocal4->dwAuraLenCalc), nLocal2, nLocal3);
+    tLocal6.n18 = sub_0000000140AE7590(pArg1->gameVersion, pLocal1, (unsigned int)(pLocal4->auralencalc), nLocal2, nLocal3);
     tLocal6.n24 = pLocal4->wAuraTargetState;
     tLocal6.p28 = nullptr;
     void* pLocal7 = SKILLS_ApplyStateEffect(&tLocal6);
@@ -4906,23 +4861,23 @@ int sub_0000000140C3D840(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
         return 0;
     int nLocal10 = UnitGetGameX(pArg2);
     int nLocal11 = UnitGetGameY(pArg2);
-    int nLocal12 = ((int*)&pLocal3->dwHitPar)[0];
+    int nLocal12 = ((int*)&pLocal3->sHitPar)[0];
     if (nLocal12 <= 0)
     {
-        nLocal12 = sub_0000000140AE7590(pArg1->gameVersion, pLocal4, (unsigned int)(pLocal7->dwAuraRangeCalc), nLocal5, nLocal6);
+        nLocal12 = sub_0000000140AE7590(pArg1->gameVersion, pLocal4, (unsigned int)(pLocal7->aurarangecalc), nLocal5, nLocal6);
         nLocal12 = nLocal12 < 1 ? 1 : nLocal12;
     }
-    int nLocal13 = ((int*)&pLocal3->dwHitPar)[1];
+    int nLocal13 = ((int*)&pLocal3->sHitPar)[1];
     if (nLocal13 <= 0)
     {
-        nLocal13 = sub_0000000140AE7590(pArg1->gameVersion, pLocal4, (unsigned int)(((int*)&pLocal7->dwCalc)[3]), nLocal5, nLocal6);
+        nLocal13 = sub_0000000140AE7590(pArg1->gameVersion, pLocal4, (unsigned int)(((int*)&pLocal7->calc)[3]), nLocal5, nLocal6);
         nLocal13 = nLocal13 < 1 ? 1 : nLocal13;
     }
     Object_140C026E0_in3D840 tLocal14;
     sub_0000000140C026E0((Object_140C026E0*)(&tLocal14));
     MISSMODE_FillDamageParams(pArg1, pLocal4, pArg2, pArg3, (D2DamageStrc*)(&tLocal14));
     MISSMODE_ApplyDamageFlagsAndTargetAc(pArg1, pArg2, pArg3, &tLocal14);
-    int nLocal15 = pLocal7->dwAuraFilter;
+    int nLocal15 = pLocal7->aurafilter;
     if (nLocal15 == 0)
         nLocal15 = 0xA683;
     Object_140C3D840 tLocal16;
@@ -4964,7 +4919,7 @@ int MISSMODE_CreatePantherPotGreenSubmissiles(D2GameStrc* pArg1, void* pArg2, UN
     tLocal2.n40 = nArg6;
     tLocal2.n68 = nArg7;
     tLocal2.n44 = tLocal2.n40 - 1;
-    tLocal2.n38 = ((int*)&pLocal1->dwPar)[0] << 7;
+    tLocal2.n38 = ((int*)&pLocal1->Param)[0] << 7;
     for (int nLocal3 = 0; nLocal3 < 8; nLocal3 += nArg8)
     {
         tLocal2.nDX = g_0000000145D22388[nLocal3];
@@ -4987,7 +4942,7 @@ int MISSMODE_SrvHit25_PantherPotGreen(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg
         return 1;
     if (!pArg3)
         pArg3 = pArg2;
-    int nLocal5 = ((int*)&pLocal3->dwHitPar)[0] < 1 ? 1 : ((int*)&pLocal3->dwHitPar)[0];
+    int nLocal5 = ((int*)&pLocal3->sHitPar)[0] < 1 ? 1 : ((int*)&pLocal3->sHitPar)[0];
     int nLocal6 = GetUnitCastId(pArg2);
     int nLocal7 = MISSILE_GetLevel(pArg2);
     int nLocal8 = MISSILE_GetSkill(pArg2);
@@ -5012,10 +4967,10 @@ int MISSMODE_SrvHit26_GrimWardStart(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
     D2SkillsTxt* pLocal7 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal5);
     if (!pLocal7)
         return 1;
-    int nLocal8 = ((int*)&pLocal3->dwHitPar)[0];
+    int nLocal8 = ((int*)&pLocal3->sHitPar)[0];
     if (nLocal8 <= 0)
     {
-        nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, pLocal4, (unsigned int)(((int*)&pLocal7->dwCalc)[0]), nLocal5, nLocal6);
+        nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, pLocal4, (unsigned int)(((int*)&pLocal7->calc)[0]), nLocal5, nLocal6);
         nLocal8 = nLocal8 < 5 ? 5 : nLocal8;
     }
     D2MissileStrc tLocal9;
@@ -5055,7 +5010,7 @@ int MISSMODE_SrvHit28_GrimWardScare(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hT
     UNIT* hWard = (UNIT*)SUNIT_GetServerUnit(ptGame, 3, sub_0000000140AF1AE0(hMissile));
     if (!hWard)
         return 1;
-    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->dwCalc[1]), nSkillId, nLevel);
+    int nRange = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->calc[1]), nSkillId, nLevel);
     if (PATH_ComputeSquaredDistance(UnitGetGameX(hWard), UnitGetGameY(hWard), UnitGetGameX(hTarget), UnitGetGameY(hTarget)) >= nRange * nRange)
         return 1;
     int nLength = sub_0000000140860CA0(ptGame->gameVersion, nSkillId);
@@ -5088,7 +5043,7 @@ int MISSMODE_SrvHit29_FrozenOrb(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
     tLocal7.n40 = MISSILE_GetLevel(pArg2);
     tLocal7.n68 = GetUnitCastId(pArg2);
     tLocal7.n20 = ((short*)&pLocal4->nHitSubMissile)[0];
-    int nLocal8 = ((int*)&pLocal4->dwHitPar)[0] < 1 ? 1 : ((int*)&pLocal4->dwHitPar)[0];
+    int nLocal8 = ((int*)&pLocal4->sHitPar)[0] < 1 ? 1 : ((int*)&pLocal4->sHitPar)[0];
     for (int nLocal9 = 0; nLocal9 < nLocal1; nLocal9 += nLocal8)
     {
         tLocal7.nDX = g_0000000145D223E0[nLocal9];
@@ -5124,7 +5079,7 @@ int MISSMODE_SrvHit05_CreateRadialSubmissiles(D2GameStrc* pArg1, UNIT* pArg2, vo
     tLocal6.n40 = MISSILE_GetLevel(pArg2);
     tLocal6.n68 = GetUnitCastId(pArg2);
     tLocal6.n20 = ((short*)&pLocal4->nHitSubMissile)[0];
-    int nLocal7 = ((int*)&pLocal4->dwHitPar)[0] < 1 ? 1 : ((int*)&pLocal4->dwHitPar)[0];
+    int nLocal7 = ((int*)&pLocal4->sHitPar)[0] < 1 ? 1 : ((int*)&pLocal4->sHitPar)[0];
     for (int nLocal8 = 0; nLocal8 < nLocal1; nLocal8 += nLocal7)
     {
         tLocal6.nDX = g_0000000145D22660[nLocal8];
@@ -5156,7 +5111,7 @@ int MISSMODE_SrvHit31_FireHead(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hTarget
     int nLife = StatsGetCurrentStat(hOwner, 6, 0) + nDamage;
     nLife = nLife < nMaxLife ? nLife : nMaxLife;
     STATLIST_SetUnitStat(hOwner, 6, nLife, 0);
-    if (ptMissilesTxt->bCollideKill)
+    if (ptMissilesTxt->CollideKill)
         return 3;
     else
         return 2;
@@ -5171,7 +5126,7 @@ int MISSMODE_SrvHit32_CairnStones(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
     if (!pLocal3)
         return 0;
     if (!pArg3 && !sub_0000000140AF1EE0(pArg2))
-        MISSMODE_CreateCairnPortal(pArg1, pArg2, ((int*)&pLocal3->dwPar)[3]);
+        MISSMODE_CreateCairnPortal(pArg1, pArg2, ((int*)&pLocal3->Param)[3]);
     return 0;
 }
 
@@ -5211,8 +5166,8 @@ int MISSMODE_SrvHit_DamageOncePerCast(D2GameStrc* ptGame, UNIT* hMissile, UNIT* 
                 D2MissilesTxt* ptMissilesTxt = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__)));
                 if (ptMissilesTxt)
                 {
-                    tDamage.dwHitFlags |= ptMissilesTxt->dwHitFlags;
-                    tDamage.wResultFlags |= ptMissilesTxt->wResultFlags;
+                    tDamage.dwHitFlags |= ptMissilesTxt->HitFlags;
+                    tDamage.wResultFlags |= ptMissilesTxt->ResultFlags;
                 }
                 MISSMODE_ApplyDamageFlagsAndTargetAc(ptGame, hMissile, hTarget, &tDamage);
                 if (!(MISSILE_GetHitClass(hMissile) & 4) && tDamage.wResultFlags & 1)
@@ -5259,10 +5214,10 @@ int MISSMODE_SrvHit35_OrbMist(D2GameStrc* pArg1, void* pArg2, void* pArg3)
         UNITS_ChangeAnimMode((UNIT*)pLocal1, 1);
         int nLocal3 = UnitGetClassEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x145B);
         unsigned char nLocal4 = pArg1->gameVersion;
-        Object_140C3F140_1* pLocal5 = (Object_140C3F140_1*)sub_0000000140A82780(nLocal4, (unsigned int)nLocal3);
+        D2ObjectsTxt* pLocal5 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal4, (unsigned int)nLocal3);
         if (pLocal5)
         {
-            EVENT_SetEvent((Game*)pArg1, (Unit*)pLocal1, 1, ((unsigned int)pLocal5->a98[1] >> 8) + pArg1->nFrame, 0, 0, 0);
+            EVENT_SetEvent((Game*)pArg1, (Unit*)pLocal1, 1, ((unsigned int)((int*)pLocal5->FrameCnt)[1] >> 8) + pArg1->nFrame, 0, 0, 0);
         }
     }
     return 1;
@@ -5321,7 +5276,7 @@ static int MISSMODE_SrvHit38_CatapultChargedBall(D2GameStrc* ptGame, UNIT* hMiss
     tMissile.n40 = MISSILE_GetLevel(hMissile);
     tMissile.n68 = GetUnitCastId(hMissile);
     tMissile.n70 = nArg4;
-    int nCount = ptMissilesTxt->dwHitPar[0] + ptMissilesTxt->dwHitPar[1] * (MISSILE_GetLevel(hMissile) - 1);
+    int nCount = ptMissilesTxt->sHitPar[0] + ptMissilesTxt->sHitPar[1] * (MISSILE_GetLevel(hMissile) - 1);
     if (nCount <= 0)
     {
         int nSkillId = MISSILE_GetSkill(hMissile);
@@ -5329,7 +5284,7 @@ static int MISSMODE_SrvHit38_CatapultChargedBall(D2GameStrc* ptGame, UNIT* hMiss
         const D2SkillsTxt* ptSkill = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
         if (!ptSkill)
             return 1;
-        nCount = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->dwCalc[3]), nSkillId, nLevel);
+        nCount = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->calc[3]), nSkillId, nLevel);
         nCount = nCount < 1 ? 1 : nCount;
     }
     SKILLS_CreateMissilePattern(ptGame, nCount, (MissileParams*)&tMissile);
@@ -5370,14 +5325,14 @@ int MISSMODE_SrvHit40_CatapultSpikeBall(D2GameStrc* ptGame, UNIT* hMissile, UNIT
     if (!hOwner)
         return 1;
     int nLevel = MISSILE_GetLevel(hMissile);
-    int nCount = ptMissilesTxt->dwHitPar[0] + ptMissilesTxt->dwHitPar[1] * (nLevel - 1);
+    int nCount = ptMissilesTxt->sHitPar[0] + ptMissilesTxt->sHitPar[1] * (nLevel - 1);
     if (nCount <= 0)
     {
         int nSkillId = MISSILE_GetSkill(hMissile);
         const D2SkillsTxt* ptSkill = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
         if (!ptSkill)
             return 1;
-        nCount = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->dwCalc[3]), nSkillId, nLevel);
+        nCount = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->calc[3]), nSkillId, nLevel);
         nCount = nCount < 1 ? 1 : nCount;
     }
     int nQuarter = nCount / 4;
@@ -5396,9 +5351,9 @@ int MISSMODE_SrvHit_TeleportOwnerAndExplode(D2GameStrc* ptGame, UNIT* hMissile, 
     if (!sub_0000000140C50F90(sub_0000000140C50FC0(sub_0000000140AF43E0(hMissile), 0x40000)))
     {
         D2LevelsTxt* ptLevel = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(ptGame->gameVersion, RoomGetLevelID(UnitGetRoom(hMissile)));
-        if (ptLevel && ptLevel->nTeleport > 0)
+        if (ptLevel && ptLevel->Teleport > 0)
         {
-            if (ptLevel->nTeleport == 2 && UNITS_TestCollisionByCoordinates(hOwner, tCoord.nX, tCoord.nY, 0x804))
+            if (ptLevel->Teleport == 2 && UNITS_TestCollisionByCoordinates(hOwner, tCoord.nX, tCoord.nY, 0x804))
                 return 1;
             bool bSkill = false;
             int nSkillId = MISSILE_GetSkill(hMissile);
@@ -5434,12 +5389,12 @@ int MISSMODE_SrvHit43_HealingVortex(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hT
     int nHealing = sub_0000000140491100(UNITS_GetSeed(hMissile), nMaximum - nMinimum) + nMinimum;
     int nLife = StatsGetCurrentStat(hTarget, 6, 0);
     int nMaxLife = StatsGetCurrentMaxHP(hTarget);
-    if (nLife != nMaxLife && ptMissilesTxt->wHitOverlay > 0)
-        UNITS_SetOverlay(hTarget, (int)(ptMissilesTxt->wHitOverlay), 0);
+    if (nLife != nMaxLife && ptMissilesTxt->ProgOverlay > 0)
+        UNITS_SetOverlay(hTarget, (int)(ptMissilesTxt->ProgOverlay), 0);
     nLife += nHealing;
     nLife = nLife < nMaxLife ? nLife : nMaxLife;
     STATLIST_SetUnitStat(hTarget, 6, nLife, 0);
-    if (ptMissilesTxt->bCollideKill)
+    if (ptMissilesTxt->CollideKill)
         return 1;
     else
         return 0;
@@ -5451,7 +5406,7 @@ int MISSMODE_SrvHit45_LightningTrailingJavelin(D2GameStrc* pArg1, UNIT* pArg2, v
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x156D);
     unsigned char nLocal2 = pArg1->gameVersion;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
-    if (!pLocal3 || ((short*)&pLocal3->nHitSubMissile)[0] < 0 || ((int*)&pLocal3->dwHitPar)[0] <= 0)
+    if (!pLocal3 || ((short*)&pLocal3->nHitSubMissile)[0] < 0 || ((int*)&pLocal3->sHitPar)[0] <= 0)
         return 1;
     D2MissileStrc tLocal4;
     memset(&tLocal4, 0, sizeof(D2MissileStrc));
@@ -5463,9 +5418,9 @@ int MISSMODE_SrvHit45_LightningTrailingJavelin(D2GameStrc* pArg1, UNIT* pArg2, v
     tLocal4.n20 = ((short*)&pLocal3->nHitSubMissile)[0];
     tLocal4.n40 = MISSILE_GetLevel(pArg2);
     tLocal4.n68 = GetUnitCastId(pArg2);
-    if (((int*)&pLocal3->dwHitPar)[1] != 0)
+    if (((int*)&pLocal3->sHitPar)[1] != 0)
         tLocal4.n70 = 6;
-    int nLocal5 = ((int*)&pLocal3->dwHitPar)[0];
+    int nLocal5 = ((int*)&pLocal3->sHitPar)[0];
     SKILLS_CreateMissilePattern(pArg1, nLocal5, &tLocal4);
     return 1;
 }
@@ -5498,7 +5453,7 @@ int MISSMODE_SrvHit47_MoltenBoulder(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hT
         int nResult = 1;
         D2DamageStrc tDamage = {};
         MISSMODE_FillDamageParams(ptGame, hOwner, hMissile, hTarget, &tDamage);
-        int nRange = ptMissilesTxt->dwHitPar[0];
+        int nRange = ptMissilesTxt->sHitPar[0];
         if (nRange <= 0)
         {
             int nSkillId = MISSILE_GetSkill(hMissile);
@@ -5506,17 +5461,17 @@ int MISSMODE_SrvHit47_MoltenBoulder(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hT
             const D2SkillsTxt* ptSkill = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
             if (!ptSkill)
                 return 1;
-            nRange = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->dwAuraRangeCalc), nSkillId, nLevel);
+            nRange = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->aurarangecalc), nSkillId, nLevel);
             nRange = nRange < 1 ? 1 : nRange;
         }
-        tDamage.dwHitFlags |= ptMissilesTxt->dwHitFlags;
-        tDamage.wResultFlags |= ptMissilesTxt->wResultFlags;
+        tDamage.dwHitFlags |= ptMissilesTxt->HitFlags;
+        tDamage.wResultFlags |= ptMissilesTxt->ResultFlags;
         int nOldCastId = GetUnitCastId(hOwner);
         UnitSetCastId(hOwner, GetUnitCastId(hMissile));
         if (!sub_0000000140BF3B60(ptGame, hOwner, nX, nY, nRange, &tDamage, 0, g_0000000145D1DE1F))
             nResult |= 2;
         UnitSetCastId(hOwner, nOldCastId);
-        int nFires = ptMissilesTxt->dwHitPar[1] < 1 ? 1 : ptMissilesTxt->dwHitPar[1];
+        int nFires = ptMissilesTxt->sHitPar[1] < 1 ? 1 : ptMissilesTxt->sHitPar[1];
         MISSMODE_CreateMeteor_MoltenBoulderSubmissiles(ptGame, hMissile, ((short*)&ptMissilesTxt->nHitSubMissile)[0], nRange, nFires);
         return nResult;
     }
@@ -5554,7 +5509,7 @@ int MISSMODE_SrvHit50_PlagueVinesTrail(Object_140C406F0* pArg1, void* pArg2, voi
 {
     int nLocal1 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x15F9);
     unsigned char nLocal2 = pArg1->n106;
-    Object_140C406F0_1* pLocal3 = (Object_140C406F0_1*)((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
+    D2MissilesTxt* pLocal3 = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3)
     {
         return 1;
@@ -5563,7 +5518,7 @@ int MISSMODE_SrvHit50_PlagueVinesTrail(Object_140C406F0* pArg1, void* pArg2, voi
     {
         int nLocal4 = MISSILE_GetRemainingFrames((UNIT*)pArg2);
         int nLocal5 = MISSILE_GetTotalFrames((UNIT*)pArg2);
-        if (nLocal4 < nLocal5 - pLocal3->a70[0])
+        if (nLocal4 < nLocal5 - pLocal3->sHitPar[0])
         {
             return 2;
         }
@@ -5620,7 +5575,7 @@ int MISSMODE_SrvHit52_BladeFury(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
     tLocal5.n3C = MISSILE_GetSkill(pArg2);
     tLocal5.n40 = MISSILE_GetLevel(pArg2);
     tLocal5.n68 = GetUnitCastId(pArg2);
-    int nLocal6 = ((int*)&pLocal3->dwHitPar)[0] < 1 ? 1 : ((int*)&pLocal3->dwHitPar)[0];
+    int nLocal6 = ((int*)&pLocal3->sHitPar)[0] < 1 ? 1 : ((int*)&pLocal3->sHitPar)[0];
     for (int nLocal7 = 0; nLocal7 < 8; nLocal7 += nLocal6)
     {
         tLocal5.nDX = g_0000000145D228D8[nLocal7];
@@ -5685,12 +5640,12 @@ int MISSMODE_SrvHit55_Baalnferno(Object_140C40DF0* pArg1, UNIT* pArg2, UNIT* pAr
     int nLocal1 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x16A7);
     unsigned char nLocal2 = pArg1->n106;
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
-    if (!pLocal3 || ((int*)&pLocal3->dwHitPar)[0] <= 0)
+    if (!pLocal3 || ((int*)&pLocal3->sHitPar)[0] <= 0)
         return 1;
     int nLocal4 = StatsGetCurrentStat(pArg3, 8, 0);
     if (nLocal4 <= 0)
         return 1;
-    int nLocal5 = (((int*)&pLocal3->dwHitPar)[0] > 1 ? ((int*)&pLocal3->dwHitPar)[0] : 1) < 100 ? ((int*)&pLocal3->dwHitPar)[0] > 1 ? ((int*)&pLocal3->dwHitPar)[0] : 1 : 100;
+    int nLocal5 = (((int*)&pLocal3->sHitPar)[0] > 1 ? ((int*)&pLocal3->sHitPar)[0] : 1) < 100 ? ((int*)&pLocal3->sHitPar)[0] > 1 ? ((int*)&pLocal3->sHitPar)[0] : 1 : 100;
     int nLocal6 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal4, nLocal5, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x16B2);
     nLocal6 = (nLocal6 > 1 ? nLocal6 : 1) < nLocal4 ? nLocal6 > 1 ? nLocal6 : 1 : nLocal4;
     nLocal4 -= nLocal6;
@@ -5714,17 +5669,17 @@ int MISSMODE_SrvHit56_ArmageddonControl(D2GameStrc* ptGame, UNIT* hMissile, UNIT
     int nY = UnitGetGameY(hMissile);
     D2DamageStrc tDamage;
     MISSMODE_FillDamageParams(ptGame, hOwner, hMissile, nullptr, &tDamage);
-    int nRange = ptMissilesTxt->dwHitPar[0];
+    int nRange = ptMissilesTxt->sHitPar[0];
     if (nRange <= 0)
     {
         const D2SkillsTxt* ptSkill = SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
         if (!ptSkill)
             return 1;
-        nRange = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->dwAuraRangeCalc), nSkillId, nLevel);
+        nRange = sub_0000000140AE7590(ptGame->gameVersion, hOwner, (unsigned int)(ptSkill->aurarangecalc), nSkillId, nLevel);
         nRange = nRange < 1 ? 1 : nRange;
     }
-    tDamage.dwHitFlags |= ptMissilesTxt->dwHitFlags;
-    tDamage.wResultFlags |= ptMissilesTxt->wResultFlags;
+    tDamage.dwHitFlags |= ptMissilesTxt->HitFlags;
+    tDamage.wResultFlags |= ptMissilesTxt->ResultFlags;
     int nOldCastId = GetUnitCastId(hOwner);
     UnitSetCastId(hOwner, GetUnitCastId(hMissile));
     sub_0000000140BF3B60(ptGame, hOwner, nX, nY, nRange, &tDamage, 0, g_0000000145D1DE1F);
@@ -5746,7 +5701,7 @@ int MISSMODE_SrvHit58_BaalTauntLightningControl(D2GameStrc* ptGame, UNIT* hMissi
         return 1;
     int nSeed = UnitGetGameX(hMissile);
     sub_0000000140A3EC10(UNITS_GetSeed(hMissile), nSeed);
-    int nRange = ptMissilesTxt->dwHitPar[0] < 1 ? 1 : ptMissilesTxt->dwHitPar[0];
+    int nRange = ptMissilesTxt->sHitPar[0] < 1 ? 1 : ptMissilesTxt->sHitPar[0];
     int nX = UnitGetGameX(hMissile);
     int nY = UnitGetGameY(hMissile);
     int nTargetX = nX + sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(hMissile)), nRange * 2 + 1) - nRange;
@@ -5777,7 +5732,7 @@ int MISSMODE_SrvHit59_BaalTauntPoisonControl(D2GameStrc* pArg1, UNIT* pArg2, voi
     UNIT* pLocal4 = SUNIT_GetOwner(pArg1, pArg2);
     if (!pLocal4)
         return 1;
-    int nLocal5 = ((int*)&pLocal3->dwHitPar)[0] < 1 ? 1 : ((int*)&pLocal3->dwHitPar)[0];
+    int nLocal5 = ((int*)&pLocal3->sHitPar)[0] < 1 ? 1 : ((int*)&pLocal3->sHitPar)[0];
     int nLocal6 = GetUnitCastId(pArg2);
     int nLocal7 = MISSILE_GetLevel(pArg2);
     int nLocal8 = MISSILE_GetSkill(pArg2);
@@ -5804,7 +5759,7 @@ int MISSMODE_SrvHit23_ExecuteSkillDo(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3
     if (pArg3)
         UNITS_SetTargetUnitForDynamicUnit(pArg2, pArg3);
     int nLocal7 = GetUnitCastId(pArg2);
-    int nLocal8 = ((int*)&pLocal3->dwHitPar)[0];
+    int nLocal8 = ((int*)&pLocal3->sHitPar)[0];
     sub_0000000140BF54A0(pArg1, pArg2, nLocal8, nLocal4, nLocal5, nLocal7);
     return 1;
 }
@@ -5819,7 +5774,7 @@ void MISSMODE_SrvDmg01_FireArrow_MagicArrow_ColdArrow(D2GameStrc* pArg1, UNIT* h
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3)
         return;
-    int nLocal4 = pLocal3->anB4[0];
+    int nLocal4 = ((int*)&pLocal3->DmgCalc1)[0];
     UNIT* pLocal5 = SUNIT_GetOwner(pArg1, hMissile);
     unsigned char nLocal6 = pArg1->gameVersion;
     int nLocal7 = sub_0000000140AE7410(nLocal6, hMissile, pLocal5, (unsigned int)nLocal4, -1, -1);
@@ -5842,7 +5797,7 @@ void MISSMODE_SrvDmg12_LightningJavelin(D2GameStrc* pArg1, UNIT* hMissile, void*
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3)
         return;
-    int nLocal4 = pLocal3->anB4[0];
+    int nLocal4 = ((int*)&pLocal3->DmgCalc1)[0];
     UNIT* pLocal5 = SUNIT_GetOwner(pArg1, hMissile);
     unsigned char nLocal6 = pArg1->gameVersion;
     int nLocal7 = sub_0000000140AE7410(nLocal6, hMissile, pLocal5, (unsigned int)nLocal4, -1, -1);
@@ -5867,7 +5822,7 @@ void MISSMODE_SrvDmg02_IceArrow_RoyalStrikeChaos(Object_140C41D00* pArg1, UNIT* 
     if (!pLocal3)
         return;
     int nLocal4 = StatsGetCurrentStat(hMissile, 56, 0);
-    int nLocal5 = pLocal3->an9C[0] < 0 ? 0 : pLocal3->an9C[0];
+    int nLocal5 = pLocal3->dParam[0] < 0 ? 0 : pLocal3->dParam[0];
     nLocal4 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal4, nLocal5, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x17A6);
     pArg4->n11C = nLocal4;
     pArg4->n118 = 0;
@@ -5883,7 +5838,7 @@ void sub_0000000140C41E50(Object_140C41E50* pArg1, UNIT* hMissile, void* pArg3, 
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3)
         return;
-    if ((int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(UNITS_GetSeed(hMissile)), 128, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"), 0x17BB)) < pLocal3->an9C[0])
+    if ((int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(UNITS_GetSeed(hMissile)), 128, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"), 0x17BB)) < pLocal3->dParam[0])
         pArg4->n04 |= 0x4000;
 }
 
@@ -5918,14 +5873,14 @@ void MISSMODE_SrvDmg05_BlessedHammer(D2GameStrc* pArg1, UNIT* hMissile, UNIT* pA
     if (!pLocal3)
         return;
     int nLocal4 = MISSMODE_GetDamageValue(pArg1, hMissile, pArg3, (Object_140C328E0_1*)pArg4);
-    if (pLocal3->an9C[0] > 0 && MONSTERS_IsUndead(pArg3))
+    if (pLocal3->dParam[0] > 0 && MONSTERS_IsUndead(pArg3))
     {
-        int nLocal5 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal4, pLocal3->an9C[0], 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x17F4);
+        int nLocal5 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal4, pLocal3->dParam[0], 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x17F4);
         ((int(*)(void*, void*, void*, void*, int))sub_0000000140C33380)(pArg1, hMissile, pArg3, pArg4, nLocal5);
     }
-    if (pLocal3->an9C[1] > 0 && MONSTERS_IsDemon(pArg3))
+    if (pLocal3->dParam[1] > 0 && MONSTERS_IsDemon(pArg3))
     {
-        int nLocal6 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal4, pLocal3->an9C[1], 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x17F9);
+        int nLocal6 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal4, pLocal3->dParam[1], 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x17F9);
         ((int(*)(void*, void*, void*, void*, int))sub_0000000140C33380)(pArg1, hMissile, pArg3, pArg4, nLocal6);
     }
 }
@@ -5960,13 +5915,13 @@ void MISSMODE_SrvDmg07_Warcry_ShockWave(D2GameStrc* pArg1, UNIT* hMissile, void*
         return;
     int nLocal4 = MISSILE_GetSkill(hMissile);
     int nLocal5 = MISSILE_GetLevel(hMissile);
-    int nLocal6 = pLocal3->an9C[0];
+    int nLocal6 = pLocal3->dParam[0];
     if (nLocal6 <= 0)
     {
         D2SkillsTxt* pLocal7 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal4);
         UNIT* pLocal8 = SUNIT_GetOwner(pArg1, hMissile);
         if (pLocal7 && pLocal8)
-            nLocal6 = sub_0000000140AE7590(pArg1->gameVersion, pLocal8, (unsigned int)(((int*)&pLocal7->dwCalc)[3]), nLocal4, nLocal5);
+            nLocal6 = sub_0000000140AE7590(pArg1->gameVersion, pLocal8, (unsigned int)(((int*)&pLocal7->calc)[3]), nLocal4, nLocal5);
         else
             nLocal6 = sub_0000000140860C00(pArg1->gameVersion, nLocal4, nLocal5);
     }
@@ -5984,8 +5939,8 @@ void sub_0000000140C42440(Object_140C42440* pArg1, UNIT* hMissile, void* pArg3, 
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3)
         return;
-    if (pArg3 && pLocal3->wHitOverlay > 0)
-        UNITS_SetOverlay(pArg3, (int)(pLocal3->wHitOverlay), 0);
+    if (pArg3 && pLocal3->ProgOverlay > 0)
+        UNITS_SetOverlay(pArg3, (int)(pLocal3->ProgOverlay), 0);
 }
 
 // 0x0000000140C42520
@@ -5998,7 +5953,7 @@ void MISSMODE_SrvDmg09_Twister(D2GameStrc* pArg1, UNIT* hMissile, void* pArg3, O
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3)
         return;
-    int nLocal4 = pLocal3->an9C[0];
+    int nLocal4 = pLocal3->dParam[0];
     if (nLocal4 <= 0)
     {
         int nLocal5 = MISSILE_GetSkill(hMissile);
@@ -6007,7 +5962,7 @@ void MISSMODE_SrvDmg09_Twister(D2GameStrc* pArg1, UNIT* hMissile, void* pArg3, O
         {
             int nLocal7 = MISSILE_GetLevel(hMissile);
             UNIT* pLocal8 = SUNIT_GetOwner(pArg1, hMissile);
-            nLocal4 = sub_0000000140AE7590(pArg1->gameVersion, pLocal8, (unsigned int)(((int*)&pLocal6->dwCalc)[1]), nLocal5, nLocal7);
+            nLocal4 = sub_0000000140AE7590(pArg1->gameVersion, pLocal8, (unsigned int)(((int*)&pLocal6->calc)[1]), nLocal5, nLocal7);
         }
     }
     pArg4->n12C = nLocal4;
@@ -6066,46 +6021,46 @@ void MISSMODE_SrvDmg14_MoltenBoulder(Object_140C42870* pArg1, UNIT* hMissile, UN
     int nLocal4 = 0;
     if (!UnitGetType(pArg3))
     {
-        if (pLocal3->an9C[0] >= 1)
-            nLocal4 = pLocal3->an9C[1];
+        if (pLocal3->dParam[0] >= 1)
+            nLocal4 = pLocal3->dParam[1];
     }
     else if (UnitGetType(pArg3) == 1)
     {
-        if (pLocal3->an9C[0] < 1)
+        if (pLocal3->dParam[0] < 1)
         {
             int nLocal5;
             unsigned char nLocal6;
             if ((nLocal5 = UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x18C6), (nLocal6 = pArg1->n106, sub_00000001403A8D60(nLocal6, nLocal5, 10))))
-                nLocal4 = pLocal3->an9C[1];
+                nLocal4 = pLocal3->dParam[1];
         }
-        else if (pLocal3->an9C[0] == 1)
+        else if (pLocal3->dParam[0] == 1)
         {
             int nLocal7;
             unsigned char nLocal8;
             if ((nLocal7 = UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x18CD), (nLocal8 = pArg1->n106, sub_00000001403A8D60(nLocal8, nLocal7, 10))))
-                nLocal4 = pLocal3->an9C[1] << 1;
+                nLocal4 = pLocal3->dParam[1] << 1;
             else
             {
                 int nLocal9 = UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x18D1);
                 unsigned char nLocal10 = pArg1->n106;
                 if (!sub_00000001403A8D60(nLocal10, nLocal9, 11))
-                    nLocal4 = pLocal3->an9C[1];
+                    nLocal4 = pLocal3->dParam[1];
             }
         }
-        else if (pLocal3->an9C[0] > 1)
+        else if (pLocal3->dParam[0] > 1)
         {
             int nLocal11;
             unsigned char nLocal12;
             if ((nLocal11 = UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x18D8), (nLocal12 = pArg1->n106, sub_00000001403A8D60(nLocal12, nLocal11, 10))))
-                nLocal4 = pLocal3->an9C[1] * 3;
+                nLocal4 = pLocal3->dParam[1] * 3;
             else
             {
                 int nLocal13 = UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x18DC);
                 unsigned char nLocal14 = pArg1->n106;
                 if (!sub_00000001403A8D60(nLocal14, nLocal13, 11))
-                    nLocal4 = pLocal3->an9C[1] << 1;
+                    nLocal4 = pLocal3->dParam[1] << 1;
                 else
-                    nLocal4 = pLocal3->an9C[1];
+                    nLocal4 = pLocal3->dParam[1];
             }
         }
     }
@@ -6130,7 +6085,7 @@ void sub_0000000140C42C20(D2GameStrc* pArg1, UNIT* hMissile, UNIT* pArg3, void* 
     switch (UnitGetType(pArg3))
     {
     case 1:
-        switch (((int*)&pLocal3->dwHitPar)[1])
+        switch (((int*)&pLocal3->sHitPar)[1])
         {
         case 0:
             bLocal5 = true;
@@ -6146,11 +6101,11 @@ void sub_0000000140C42C20(D2GameStrc* pArg1, UNIT* hMissile, UNIT* pArg3, void* 
         }
         break;
     case 0:
-        bLocal5 = ((int*)&pLocal3->dwHitPar)[1] == 0;
+        bLocal5 = ((int*)&pLocal3->sHitPar)[1] == 0;
     }
-    if (pLocal3->an9C[0] >= 0 && !bLocal5)
+    if (pLocal3->dParam[0] >= 0 && !bLocal5)
     {
-        int nLocal6 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal4, pLocal3->an9C[0], 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x191D);
+        int nLocal6 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal4, pLocal3->dParam[0], 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x191D);
         sub_0000000140C32E40(pArg1, hMissile, pArg3, (Object_140C32E40_1*)pArg4, nLocal6);
     }
 }
@@ -6167,7 +6122,7 @@ void MISSMODE_InitDamage(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hTarget, D2Da
         if (!ptMissilesTxt)
             return;
 #line 6456 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-        int nChance = sub_0000000140AE7410(ptGame->gameVersion, hMissile, SUNIT_GetOwner(ptGame, hMissile), (unsigned int)(ptMissilesTxt->anB4[0]), UnitGetClassEx(hMissile, __FILE__, __LINE__), MISSILE_GetLevel(hMissile));
+        int nChance = sub_0000000140AE7410(ptGame->gameVersion, hMissile, SUNIT_GetOwner(ptGame, hMissile), (unsigned int)(((int*)&ptMissilesTxt->DmgCalc1)[0]), UnitGetClassEx(hMissile, __FILE__, __LINE__), MISSILE_GetLevel(hMissile));
         if (nChance > 0 && sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(hMissile)), 100) < nChance)
             ptDamage->wResultFlags |= 0x40;
     }
@@ -6181,11 +6136,11 @@ void sub_0000000140C430D0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, void* pAr
     D2MissilesTxt* ptStats = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
 #line 6474 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
     BC_ASSERT(ptStats != nullptr);
-    if (ptStats && ptStats->anB4[0] != -1)
+    if (ptStats && ((int*)&ptStats->DmgCalc1)[0] != -1)
     {
         int nLocal3 = MISSILE_GetLevel(pArg2);
         int nLocal4 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x194F);
-        int nLocal5 = ptStats->anB4[0];
+        int nLocal5 = ((int*)&ptStats->DmgCalc1)[0];
         UNIT* pLocal6 = SUNIT_GetOwner(pArg1, pArg2);
         unsigned char nLocal7 = pArg1->gameVersion;
         int nLocal8 = sub_0000000140AE7410(nLocal7, pArg2, pLocal6, (unsigned int)nLocal5, nLocal4, nLocal3);
@@ -6270,33 +6225,33 @@ int sub_0000000140C43530(D2GameStrc* pArg1, UNIT* pArg2)
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3)
         return 2;
-    if (((short*)&pLocal3->awSubMissile)[0] > 0 && MISSILE_GetRemainingFrames(pArg2) == ((int*)&pLocal3->dwPar)[0])
+    if (((short*)&pLocal3->SubMissile)[0] > 0 && MISSILE_GetRemainingFrames(pArg2) == ((int*)&pLocal3->Param)[0])
     {
         int nLocal4 = UnitGetGameY(pArg2);
         int nLocal5 = UnitGetGameX(pArg2);
-        int nLocal6 = ((short*)&pLocal3->awSubMissile)[0];
+        int nLocal6 = ((short*)&pLocal3->SubMissile)[0];
         int nLocal7 = GetUnitCastId(pArg2);
         int nLocal8 = MISSILE_GetLevel(pArg2);
         int nLocal9 = MISSILE_GetSkill(pArg2);
         UNIT* pLocal10 = SUNIT_GetOwner(pArg1, pArg2);
         D2GAME_CreateMissile(pArg1, pLocal10, nLocal9, nLocal8, nLocal7, nLocal6, nLocal5, nLocal4);
     }
-    if (((short*)&pLocal3->awSubMissile)[1] > 0 && MISSILE_GetRemainingFrames(pArg2) == ((int*)&pLocal3->dwPar)[1])
+    if (((short*)&pLocal3->SubMissile)[1] > 0 && MISSILE_GetRemainingFrames(pArg2) == ((int*)&pLocal3->Param)[1])
     {
         int nLocal11 = UnitGetGameY(pArg2);
         int nLocal12 = UnitGetGameX(pArg2);
-        int nLocal13 = ((short*)&pLocal3->awSubMissile)[1];
+        int nLocal13 = ((short*)&pLocal3->SubMissile)[1];
         int nLocal14 = GetUnitCastId(pArg2);
         int nLocal15 = MISSILE_GetLevel(pArg2);
         int nLocal16 = MISSILE_GetSkill(pArg2);
         UNIT* pLocal17 = SUNIT_GetOwner(pArg1, pArg2);
         D2GAME_CreateMissile(pArg1, pLocal17, nLocal16, nLocal15, nLocal14, nLocal13, nLocal12, nLocal11);
     }
-    if (((short*)&pLocal3->awSubMissile)[2] > 0 && MISSILE_GetRemainingFrames(pArg2) == ((int*)&pLocal3->dwPar)[2])
+    if (((short*)&pLocal3->SubMissile)[2] > 0 && MISSILE_GetRemainingFrames(pArg2) == ((int*)&pLocal3->Param)[2])
     {
         int nLocal18 = UnitGetGameY(pArg2);
         int nLocal19 = UnitGetGameX(pArg2);
-        int nLocal20 = ((short*)&pLocal3->awSubMissile)[2];
+        int nLocal20 = ((short*)&pLocal3->SubMissile)[2];
         int nLocal21 = GetUnitCastId(pArg2);
         int nLocal22 = MISSILE_GetLevel(pArg2);
         int nLocal23 = MISSILE_GetSkill(pArg2);
@@ -6315,20 +6270,20 @@ int sub_0000000140C43930(D2GameStrc* pArg1, UNIT* pArg2)
     int nLocal2 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x1A6C);
     unsigned char nLocal3 = pArg1->gameVersion;
     D2MissilesTxt* pLocal4 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal3, nLocal2));
-    if (!pLocal4 || ((short*)&pLocal4->awSubMissile)[0] < 0)
+    if (!pLocal4 || ((short*)&pLocal4->SubMissile)[0] < 0)
         return 2;
     D2DynamicPathStrc* hPath = UnitGetPath(pArg2);
 #line 6771 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
     BC_ASSERT(hPath);
     if (!hPath)
         return 2;
-    int nLocal5 = ((short*)&pLocal4->awSubMissile)[0];
+    int nLocal5 = ((short*)&pLocal4->SubMissile)[0];
     if (nLocal5 < 0 || nLocal5 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 2;
     D2MissilesTxt* pLocal6 = ((D2MissilesTxt*)DataTables_GetMissileTxt(pArg1->gameVersion, nLocal5));
     if (!pLocal6)
         return 2;
-    int nLocal7 = ((short*)&pLocal6->awSubMissile)[0];
+    int nLocal7 = ((short*)&pLocal6->SubMissile)[0];
     Object_14063B800_1 tLocal8;
     sub_0000000140638DC0(&tLocal8);
     if (sub_0000000140AF52E0(pArg1->gameVersion, pArg2, pLocal1, nLocal5, nLocal7, &tLocal8))
@@ -6355,17 +6310,17 @@ int sub_0000000140C43BD0(D2GameStrc* pArg1, UNIT* pArg2)
     int nLocal2 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x1A9C);
     unsigned char nLocal3 = pArg1->gameVersion;
     D2MissilesTxt* pLocal4 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal3, nLocal2));
-    if (!pLocal4 || ((short*)&pLocal4->awSubMissile)[0] < 0)
+    if (!pLocal4 || ((short*)&pLocal4->SubMissile)[0] < 0)
         return 2;
     D2DynamicPathStrc* hPath = UnitGetPath(pArg2);
 #line 6819 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
     BC_ASSERT(hPath);
     if (!hPath)
         return 2;
-    int nLocal5 = ((short*)&pLocal4->awSubMissile)[0];
+    int nLocal5 = ((short*)&pLocal4->SubMissile)[0];
     int nLocal6 = nLocal5;
-    if (((short*)&pLocal4->awSubMissile)[1] >= 0 && ((short*)&pLocal4->awSubMissile)[1] < DataTablesGetNumMissileStats(pArg1->gameVersion))
-        nLocal6 = ((short*)&pLocal4->awSubMissile)[1];
+    if (((short*)&pLocal4->SubMissile)[1] >= 0 && ((short*)&pLocal4->SubMissile)[1] < DataTablesGetNumMissileStats(pArg1->gameVersion))
+        nLocal6 = ((short*)&pLocal4->SubMissile)[1];
     Object_14063B800_1 tLocal7;
     sub_0000000140638DC0(&tLocal7);
     if (sub_0000000140AF5820(pArg1->gameVersion, pArg2, pLocal1, nLocal5, nLocal6, &tLocal7))
@@ -6394,15 +6349,15 @@ int sub_0000000140C43EA0(D2GameStrc* pArg1, UNIT* pArg2)
     int nLocal2 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x1ACC);
     unsigned char nLocal3 = pArg1->gameVersion;
     D2MissilesTxt* pLocal4 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal3, nLocal2));
-    if (!pLocal4 || ((short*)&pLocal4->awSubMissile)[0] < 0)
+    if (!pLocal4 || ((short*)&pLocal4->SubMissile)[0] < 0)
         return 2;
     if (MISSILE_GetHitClass(pArg2) & 4)
         return sub_0000000140C30D70(pArg1, pArg2);
-    int nLocal5 = ((short*)&pLocal4->awSubMissile)[0];
+    int nLocal5 = ((short*)&pLocal4->SubMissile)[0];
     int nLocal6 = MISSILE_GetSkill(pArg2);
     int nLocal7 = MISSILE_GetLevel(pArg2);
     int nLocal8 = GetUnitCastId(pArg2);
-    int nLocal9 = pLocal4->n1A8;
+    int nLocal9 = pLocal4->SubLoop;
     D2MissileStrc tLocal10;
     sub_00000001403361E0(&tLocal10, (void*)152);
     tLocal10.nFlags = 1;
@@ -6433,8 +6388,8 @@ int sub_0000000140C44100(D2GameStrc* pArg1, UNIT* pArg2)
     if (!pLocal3)
         return 2;
     unsigned char nLocal4 = 1;
-    int nLocal5 = *(unsigned char*)((void*(*)(void*, void*))sub_0000000140C4F780)(&nLocal4, &pLocal3->n15D);
-    unsigned char nLocal6 = ((int*)&pLocal3->dwPar)[0] > 0 ? true : false;
+    int nLocal5 = *(unsigned char*)((void*(*)(void*, void*))sub_0000000140C4F780)(&nLocal4, &pLocal3->InitSteps);
+    unsigned char nLocal6 = ((int*)&pLocal3->Param)[0] > 0 ? true : false;
     if (nLocal6)
         return MISSMODE_SrvDo_DamageUnitsOnLink(pArg1, pArg2, nLocal5);
     else
@@ -6455,12 +6410,12 @@ int sub_0000000140C44220(D2GameStrc* pArg1, UNIT* pArg2)
     if (!pLocal3)
         return 2;
     unsigned char nLocal4 = 1;
-    int nLocal5 = *(unsigned char*)((void*(*)(void*, void*))sub_0000000140C4F780)(&nLocal4, &pLocal3->n15D);
+    int nLocal5 = *(unsigned char*)((void*(*)(void*, void*))sub_0000000140C4F780)(&nLocal4, &pLocal3->InitSteps);
     if (!(MISSILE_GetRemainingFrames(pArg2) % nLocal5))
     {
         void* pLocal6 = sub_0000000140C31C80(pArg1, pArg2);
         sub_0000000140C31680(pArg1, pArg2, (UNIT*)pLocal6);
-        unsigned char nLocal7 = ((int*)&pLocal3->dwPar)[1] > 0 ? true : false;
+        unsigned char nLocal7 = ((int*)&pLocal3->Param)[1] > 0 ? true : false;
         if (nLocal7 && sub_0000000140AF4A70(pArg2))
             sub_0000000140C31730(pArg1, pArg2, pLocal6);
     }
@@ -6475,7 +6430,7 @@ int sub_0000000140C44360(D2GameStrc* pArg1, UNIT* pArg2)
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3)
         return 2;
-    unsigned char nLocal4 = ((int*)&pLocal3->dwPar)[0] > 0 ? true : false;
+    unsigned char nLocal4 = ((int*)&pLocal3->Param)[0] > 0 ? true : false;
     UNIT* pLocal5 = (UNIT*)sub_0000000140C31C80(pArg1, pArg2);
     if (!pLocal5 && nLocal4)
     {
@@ -6609,16 +6564,16 @@ int MISSMODE_SrvDo_FireLinkedMissile(D2GameStrc* ptGame, UNIT* hMissile)
     D2MissilesTxt* ptMissilesTxt = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__)));
     if (!ptMissilesTxt)
         return 2;
-    int eSubMissileClass = ptMissilesTxt->awSubMissile[0];
+    int eSubMissileClass = ptMissilesTxt->SubMissile[0];
 #line 7189 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
     BC_ASSERT((eSubMissileClass >= 0) && (eSubMissileClass < DataTablesGetNumMissileStats(ptGame->gameVersion)));
     if (eSubMissileClass < 0 || eSubMissileClass >= DataTablesGetNumMissileStats(ptGame->gameVersion))
         return 2;
-    D2PierceStrc tPierce = sub_0000000140C444F0(ptMissilesTxt->dwPar[0], ptMissilesTxt->dwPar[1] > 0 ? true : false);
-    int nBothWays = ptMissilesTxt->dwPar[2];
-    bool bTimed = ptMissilesTxt->dwPar[3] > 0 ? true : false;
+    D2PierceStrc tPierce = sub_0000000140C444F0(ptMissilesTxt->Param[0], ptMissilesTxt->Param[1] > 0 ? true : false);
+    int nBothWays = ptMissilesTxt->Param[2];
+    bool bTimed = ptMissilesTxt->Param[3] > 0 ? true : false;
 #line 7199 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    int nRange = sub_0000000140AE7410(ptGame->gameVersion, hMissile, SUNIT_GetOwner(ptGame, hMissile), (unsigned int)(ptMissilesTxt->dwCalc[0]), UnitGetClassEx(hMissile, __FILE__, __LINE__), MISSILE_GetLevel(hMissile));
+    int nRange = sub_0000000140AE7410(ptGame->gameVersion, hMissile, SUNIT_GetOwner(ptGame, hMissile), (unsigned int)(((int*)&ptMissilesTxt->SrvCalc1)[0]), UnitGetClassEx(hMissile, __FILE__, __LINE__), MISSILE_GetLevel(hMissile));
     UNIT* hLinked = sub_0000000140C44720(ptGame, hMissile, tPierce.nCount);
     if (!hLinked)
         return 2;
@@ -6629,7 +6584,7 @@ int MISSMODE_SrvDo_FireLinkedMissile(D2GameStrc* ptGame, UNIT* hMissile)
     D2MissileLinkedStrc tLink = sub_0000000140AF4780(tEnd, nRange, bFlags);
     if (!((bool(*)(const D2MissileLinkedStrc&))MissileLinkIsValid)(tLink))
         return 2;
-    tLink.wCollision = ((D2MissileCollisionStrc*)gtMissileCollision)[ptMissilesTxt->nCollideType].wMask;
+    tLink.wCollision = ((D2MissileCollisionStrc*)gtMissileCollision)[ptMissilesTxt->CollideType].wMask;
     UNIT* hFrom = hMissile;
     UNIT* hOwner = SUNIT_GetOwner(ptGame, hMissile);
     int nSkillId = MISSILE_GetSkill(hMissile);
@@ -6723,7 +6678,7 @@ int MISSMODE_SrvHit_FireAtUnitsAround(D2GameStrc* ptGame, UNIT* hMissile, UNIT* 
     UNIT* hFrom = hTarget;
     if (!hTarget)
         hFrom = hMissile;
-    bool bFlag = ptStats->dwPar[0] > 0 ? true : false;
+    bool bFlag = ptStats->Param[0] > 0 ? true : false;
     D2MissileGroupStrc_MISSMODE_SrvHit_FireAtUnitsAround tGroup(hOwner);
     D2MissileStrc tMissile;
     ((void*(*)(void*, int))sub_00000001403361E0)(&tMissile, 152);
@@ -6739,12 +6694,12 @@ int MISSMODE_SrvHit_FireAtUnitsAround(D2GameStrc* ptGame, UNIT* hMissile, UNIT* 
     tMissile.p18 = hFrom;
     tGroup.Fire(ptGame, &tMissile, D2FirstFiredStrc(hTarget, bFlag, hFrom));
 #line 7418 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    int nMissiles = sub_0000000140AE7410(ptGame->gameVersion, hMissile, SUNIT_GetOwner(ptGame, hMissile), (unsigned int)(ptStats->dwCalc[0]), UnitGetClassEx(hMissile, __FILE__, __LINE__), MISSILE_GetLevel(hMissile));
+    int nMissiles = sub_0000000140AE7410(ptGame->gameVersion, hMissile, SUNIT_GetOwner(ptGame, hMissile), (unsigned int)(((int*)&ptStats->SrvCalc1)[0]), UnitGetClassEx(hMissile, __FILE__, __LINE__), MISSILE_GetLevel(hMissile));
     if (nMissiles > 0)
     {
-        bool bFromMissile = ptStats->dwPar[1] > 0 ? true : false;
+        bool bFromMissile = ptStats->Param[1] > 0 ? true : false;
 #line 7422 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-        int nRange = sub_0000000140AE7410(ptGame->gameVersion, hMissile, SUNIT_GetOwner(ptGame, hMissile), (unsigned int)(ptStats->dwHoming), UnitGetClassEx(hMissile, __FILE__, __LINE__), MISSILE_GetLevel(hMissile));
+        int nRange = sub_0000000140AE7410(ptGame->gameVersion, hMissile, SUNIT_GetOwner(ptGame, hMissile), (unsigned int)(ptStats->Radius), UnitGetClassEx(hMissile, __FILE__, __LINE__), MISSILE_GetLevel(hMissile));
         int nSubMissile = ptStats->nHitSubMissile[1] >= 0 ? ptStats->nHitSubMissile[1] : ptStats->nHitSubMissile[0];
         tMissile.n20 = nSubMissile;
         D2UnitListStrc_MISSMODE_SrvHit_FireAtUnitsAround* ptUnits = (D2UnitListStrc_MISSMODE_SrvHit_FireAtUnitsAround*)SKILLS_AllocUnitSearch(ptGame, hMissile, nRange, UnitGetGameX(hMissile), UnitGetGameY(hMissile));
@@ -6801,21 +6756,21 @@ int MISSMODE_SrvDo_PulseDamage(D2GameStrc* ptGame, UNIT* hMissile)
     D2MissilesTxt* ptMissilesTxt = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(ptGame->gameVersion, UnitGetClassEx(hMissile, __FILE__, __LINE__)));
     if (!ptMissilesTxt)
         return 2;
-    int nDelay = ptMissilesTxt->dwPar[0] < 1 ? 1 : ptMissilesTxt->dwPar[0];
+    int nDelay = ptMissilesTxt->Param[0] < 1 ? 1 : ptMissilesTxt->Param[0];
     if (MISSILE_GetRemainingFrames(hMissile) % nDelay)
         return sub_0000000140C30D70(ptGame, hMissile);
     int nLevel = MISSILE_GetLevel(hMissile);
     UNIT* hOwner = SUNIT_GetOwner(ptGame, hMissile);
 #line 7532 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
-    int nRange = sub_0000000140AE7410(ptGame->gameVersion, hMissile, hOwner, (unsigned int)(ptMissilesTxt->dwHoming), UnitGetClassEx(hMissile, __FILE__, __LINE__), nLevel);
+    int nRange = sub_0000000140AE7410(ptGame->gameVersion, hMissile, hOwner, (unsigned int)(ptMissilesTxt->Radius), UnitGetClassEx(hMissile, __FILE__, __LINE__), nLevel);
     if (nRange <= 0)
         return sub_0000000140C30D70(ptGame, hMissile);
     D2PulseStrc tPulse = {};
     tPulse.ptGame = ptGame;
     tPulse.hOwner = hOwner;
     MISSMODE_FillDamageParams(ptGame, hOwner, hMissile, nullptr, &tPulse.tDamage);
-    tPulse.tDamage.dwHitFlags |= ptMissilesTxt->dwHitFlags;
-    tPulse.tDamage.wResultFlags |= ptMissilesTxt->wResultFlags;
+    tPulse.tDamage.dwHitFlags |= ptMissilesTxt->HitFlags;
+    tPulse.tDamage.wResultFlags |= ptMissilesTxt->ResultFlags;
     if (MISSILE_GetHitClass(hMissile) & 4)
         false ? (tPulse.tDamage.wResultFlags |= 0x40) : (tPulse.tDamage.wResultFlags &= ~0x40);
     else
@@ -6851,7 +6806,7 @@ int sub_0000000140C45E20(D2GameStrc* pArg1, UNIT* pArg2)
                 int nLocal3 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x1DAB);
                 unsigned char nLocal4 = pArg1->gameVersion;
                 D2MissilesTxt* pLocal5 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal4, nLocal3));
-                int nLocal6 = pLocal5 ? pLocal5->n15D : 1;
+                int nLocal6 = pLocal5 ? pLocal5->InitSteps : 1;
                 int nLocal7 = 1;
                 int nLocal8 = *(int*)bcMax((int*)(&nLocal7), (int*)(&nLocal6));
                 if (!(MISSILE_GetRemainingFrames(pArg2) % nLocal8))
@@ -6916,7 +6871,7 @@ static int MISSMODE_GetPierceFlags(UNIT* pArg1)
     int nLocal2 = UnitGetClassEx(pArg1, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"), 0x1EFA);
     unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg1);
     D2MissilesTxt* pLocal4 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal3, nLocal2));
-    if (!(pLocal4->an24[0] & gdwBitMasks[2]))
+    if (!(pLocal4->flags[0] & gdwBitMasks[2]))
         return nLocal1;
     int nLocal5 = StatsGetCurrentStat(pArg1, 328, 0);
     if (nLocal5 != 0)
@@ -6937,7 +6892,7 @@ static void sub_0000000140C46240(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
     D2MissilesTxt* ptStats = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
 #line 7963 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp"
     BC_ASSERT(ptStats);
-    if (!ptStats->bNextHit || !pArg3)
+    if (!ptStats->NextHit || !pArg3)
         return;
     UNIT* pLocal3 = SUNIT_GetOwner(pArg1, pArg2);
     int nLocal4 = MISSILE_GetSkill(pArg2);
@@ -6951,7 +6906,7 @@ static void sub_0000000140C46240(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
         nLocal6 = UnitGetType(pLocal3);
     else
         nLocal6 = 6;
-    int nLocal7 = ptStats->nNextDelay;
+    int nLocal7 = ptStats->NextDelay;
     int nLocal8 = pArg1->nFrame;
     int nLocal9 = UnitGetType(pArg3);
     int nLocal10 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x1F25);
@@ -7022,7 +6977,7 @@ static void sub_0000000140C46740(D2GameStrc* pArg1, UNIT* pArg2)
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3)
         return;
-    if (pLocal3->n2C > 0 && pLocal3->n2C < g_00000001499C8640)
+    if (pLocal3->pSrvDoFunc > 0 && pLocal3->pSrvDoFunc < g_00000001499C8640)
     {
         ROOM* pLocal4 = UnitGetRoom(pArg2);
         if (!pLocal4)
@@ -7033,7 +6988,7 @@ static void sub_0000000140C46740(D2GameStrc* pArg1, UNIT* pArg2)
         }
         int nLocal7 = 0;
         UNIT* pLocal8 = SUNIT_GetOwner(pArg1, pArg2);
-        if (pLocal3->an24[1] & gdwBitMasks[3] && pLocal8)
+        if (pLocal3->flags[1] & gdwBitMasks[3] && pLocal8)
         {
             ROOM* pLocal9 = UnitGetRoom(pLocal8);
             if (pLocal9 && DungeonTestRoomTown((Room*)pLocal9))
@@ -7041,9 +6996,9 @@ static void sub_0000000140C46740(D2GameStrc* pArg1, UNIT* pArg2)
         }
         if (sub_0000000140AF4A70(pArg2) && MISSMODE_CheckMissileLink(pArg1, pArg2))
             nLocal7 = 1;
-        if (nLocal7 == 0 && !(pLocal3->an24[1] & gdwBitMasks[2]) && DungeonTestRoomTown((Room*)pLocal4))
+        if (nLocal7 == 0 && !(pLocal3->flags[1] & gdwBitMasks[2]) && DungeonTestRoomTown((Room*)pLocal4))
             nLocal7 = 1;
-        if (nLocal7 == 0 && g_00000001499C80C0[pLocal3->n2C](pArg1, pArg2) == 2)
+        if (nLocal7 == 0 && g_00000001499C80C0[pLocal3->pSrvDoFunc](pArg1, pArg2) == 2)
             nLocal7 = 1;
         if (nLocal7 != 0)
         {
